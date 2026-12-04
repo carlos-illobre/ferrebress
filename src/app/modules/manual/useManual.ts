@@ -2,6 +2,7 @@
 // dirección nombra un capítulo, ese capítulo a la vez), lleva el estado con sus acciones, baja cada
 // capítulo y el buscador del dispositivo cuando hacen falta, y escribe la dirección reemplazándola.
 // Si el índice es de otra versión, o falta un archivo que el índice nombra, pide actualizar (R5.5).
+
 import {
   type Chapter,
   type Device,
@@ -13,6 +14,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { navigate, route } from '../../platform/router.ts';
 import { appVersion, updateRequired } from '../../platform/server/api.ts';
+import { useSettled } from '../../platform/settled.ts';
 import { type Loaded, manualApi } from './files/api.ts';
 import { useOnline } from './files/online.ts';
 import { readAddress, validAddress, writeAddress } from './place/address.ts';
@@ -95,13 +97,9 @@ function useSearch(index: ManualIndex | Failure | undefined, device: Device) {
   // local: la búsqueda del manual, por ahora de cada dispositivo (T122).
   const [query, setQuery] = useState('');
   // local: lo buscado, 150 ms después.
-  const [searched, setSearched] = useState('');
+  const searched = useSettled(query, manualSettings.searchAfterMs);
   // local: lo que trae el servidor.
   const [tasks, setTasks] = useState<Partial<Record<Device, SearchTask[] | Failure>>>({});
-  useEffect(() => {
-    const wait = setTimeout(() => setSearched(query), manualSettings.searchAfterMs);
-    return () => clearTimeout(wait);
-  }, [query]);
   const ready = tasks[device];
   useEffect(() => {
     if (searched.trim().length < minQuery || (ready && ready !== 'offline')) return;

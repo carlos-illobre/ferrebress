@@ -9,6 +9,9 @@
 //   role=option, row o gridcell: Espacio lo elige, como el clic
 //   data-autofocus la caja principal: al aparecer, el cursor va ahí si no está en otra caja
 //                (00 · R2.2); en el celular la navegación no corre, así no se abre el teclado
+//   aria-controls en una caja, hacia una lista role=listbox (un buscador con su lista): ↑ y ↓
+//                tocan la opción siguiente o la anterior a la elegida (aria-selected) sin sacar el
+//                cursor de la caja; sin ninguna elegida, ↓ toca la primera
 import { topLayer, visible } from '../layers.ts';
 
 const textTypes = new Set(['text', 'search', 'email', 'number', 'tel', 'url', 'password']);
@@ -95,3 +98,26 @@ export function watchAutofocus(): () => void {
   autofocus();
   return () => observer.disconnect();
 }
+
+// ↑ y ↓ en una caja que controla una lista: tocan la opción de al lado de la elegida, como un clic.
+export function comboboxArrow(event: KeyboardEvent): boolean {
+  const box = event.target;
+  if (!isTextBox(box) || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return false;
+  const list = document.getElementById(box.getAttribute('aria-controls') ?? '');
+  if (list?.getAttribute('role') !== 'listbox') return false;
+  const options = [
+    ...list.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])'),
+  ].filter(visible);
+  const chosen = options.findIndex((one) => one.getAttribute('aria-selected') === 'true');
+  const next = options[chosen === -1 ? 0 : chosen + (event.key === 'ArrowDown' ? 1 : -1)];
+  event.preventDefault();
+  if (!next) return true;
+  next.click();
+  next.scrollIntoView?.({ block: 'nearest' });
+  return true;
+}
+
+// «/» en una caja de solo números (como la de un margen) no se escribe: lleva a la búsqueda.
+export const numbersOnly = (target: EventTarget | null): boolean =>
+  target instanceof HTMLInputElement && target.inputMode === 'numeric';
+

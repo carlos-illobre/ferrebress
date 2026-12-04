@@ -83,7 +83,10 @@ describe('el índice para buscar productos', () => {
     one.replace([doc('t2', 'Tenaza', { priced: true })], []);
     expect(one.search({ text: '', noPrice: true }).ids).toEqual([]);
     expect(one.brands()).toEqual(['Fischer']);
-    expect(one.brands()).toBe(one.brands());
+    // Las que empiezan con lo escrito, sin mayúsculas, como mucho las pedidas.
+    expect(index().brands('BR')).toEqual(['Bremen']);
+    expect(index().brands('', 1)).toEqual(['Bremen']);
+    expect(index().brands('z')).toEqual([]);
   });
 
   it('con muchos cambios juntos busca en el de antes mientras arma el nuevo, de a pedazos', async () => {
@@ -149,5 +152,26 @@ describe('el índice para buscar productos', () => {
     await one.settled();
     expect(pauses).toBeGreaterThan(4);
     expect(one.search({ text: 'producto 10000' }).ids[0]).toBe('d10000');
+  });
+
+  it('dónde sigue una lista después de un producto, aunque ya no esté en ella', () => {
+    const one = index();
+    const all = one.search({ text: '' }).ids;
+    expect(one.positionAfter(all, 'c1')).toBe(2);
+    // «Clavo» ya no está en la lista: sigue desde el primero que va después de él.
+    expect(one.positionAfter(['a1', 'm1', 't1'], 'c1')).toBe(1);
+    expect(one.positionAfter(['a1'], 't2')).toBe(1);
+    expect(one.positionAfter(all, 'nadie')).toBeUndefined();
+  });
+
+  it('las marcas se vuelven a armar solo si cambió alguna', () => {
+    const one = index();
+    expect(one.brands()).toEqual(['Bremen', 'Fischer']);
+    one.replace(
+      [doc('t1', 'Tornillo autoperforante 8 x 1', { brand: 'Fischer', priced: false })],
+      [],
+    );
+    one.replace([doc('t9', 'Tarugo', { brand: 'Acme' })], ['m1']);
+    expect(one.brands()).toEqual(['Acme', 'Bremen', 'Fischer']);
   });
 });

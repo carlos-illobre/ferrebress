@@ -6,7 +6,7 @@ import {
   type MarginBody,
   marginBody,
   type ProductChanged,
-  type ProductRow,
+  type ProductChangeResponse,
   productId,
   unitBody,
   vatBody,
@@ -93,18 +93,22 @@ async function change(
     ctx.platform.db.transaction().execute((trx) => changeIn(trx, id, { field, body } as Change)),
   );
   if ('refused' in outcome) return fail(c, refusedStatus[outcome.refused], outcome.refused);
-  const sees = seesCosts(c);
+  // El renglón y el paso de ahora: así los márgenes rápidos salen con el paso que vale.
+  const reply = (stored: StoredProduct): ProductChangeResponse => ({
+    ...rowOf(stored, seesCosts(c)),
+    stepCents: ctx.settings().roundingStep,
+  });
   if ('changed' in outcome)
     return c.json<ProductChanged>(
-      { error: 'product-changed', product: rowOf(outcome.changed, sees) },
+      { error: 'product-changed', product: reply(outcome.changed) },
       409,
     );
-  if ('same' in outcome) return c.json<ProductRow>(rowOf(outcome.same, sees));
+  if ('same' in outcome) return c.json<ProductChangeResponse>(reply(outcome.same));
   record(ctx, c, field, outcome.done);
   const { after } = outcome.done;
   // Si tiene precio, en la búsqueda: por la misma cola que las listas, así ninguna pisa a otra.
   ctx.changed([after.id]);
-  return c.json<ProductRow>(rowOf(after, sees));
+  return c.json<ProductChangeResponse>(reply(after));
 }
 
 const fields: {

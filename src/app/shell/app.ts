@@ -118,6 +118,11 @@ const early = (): StartResponse | undefined =>
 // los permisos y el vínculo con el otro dispositivo.
 const watchWhileOpen = () => [
   watchCrashes(),
+  // Una sesión que se cierra (vence, la cierran desde otro lado) borra también el aviso guardado,
+  // como «Salir» (00 · R9.4).
+  sessionClosed.subscribe((reason) => {
+    if (reason) forgetReport();
+  }),
   watchBackground(),
   watchOffline(),
   watchPermissions(),

@@ -114,4 +114,54 @@ describe('las cajas y los grupos', () => {
     press(one, '1', { code: 'Digit1' });
     expect(one.checked).toBe(true);
   });
+
+  it('catalog-E35: ↑ ↓ en una caja con su lista tocan la opción de al lado, sin salir de la caja', () => {
+    const all = page(`<div data-layer><input id="q" aria-controls="list" />
+      <div id="list" role="listbox">
+        <div id="a" role="option" aria-selected="false">A</div>
+        <div id="b" role="option" aria-selected="false">B</div>
+        <div id="c" role="option" aria-disabled="true">C</div>
+      </div><button id="other" data-mark>Otro</button></div>`);
+    // El clic en una opción también le llega a la lista, que la contiene.
+    const clicks = { toEqual: (ids: string[]) => expect(all.filter((id) => id !== 'list')).toEqual(ids) };
+    const box = byId<HTMLInputElement>('q');
+    box.focus();
+    press(box, 'ArrowDown');
+    clicks.toEqual(['a']);
+    byId('a').setAttribute('aria-selected', 'true');
+    press(box, 'ArrowDown');
+    clicks.toEqual(['a', 'b']);
+    byId('a').setAttribute('aria-selected', 'false');
+    byId('b').setAttribute('aria-selected', 'true');
+    // Al final no hay más (la deshabilitada no cuenta); ↑ vuelve.
+    press(box, 'ArrowDown');
+    press(box, 'ArrowUp');
+    clicks.toEqual(['a', 'b', 'a']);
+    expect(document.activeElement).toBe(box);
+    expect(document.querySelector('.marked')).toBeNull();
+  });
+
+  it('una caja que controla algo que no es una lista sigue como siempre', () => {
+    page(`<div data-layer><input id="q" aria-controls="x" /><div id="x"></div>
+      <button id="m" data-mark>M</button></div>`);
+    press(byId('q'), 'ArrowDown');
+    expect(document.querySelector('.marked')?.id).toBe('m');
+    page('<div data-layer><input id="q2" /><button id="m2" data-mark>M</button></div>');
+    press(byId('q2'), 'ArrowDown');
+    expect(document.querySelector('.marked')?.id).toBe('m2');
+  });
+
+  it('catalog-E34: «/» desde una caja de solo números lleva a la búsqueda; desde otra, se escribe', () => {
+    page(`<div data-layer><input id="q" data-slash /><input id="margin" inputmode="numeric" />
+      <input id="text" /></div>`);
+    const margin = byId<HTMLInputElement>('margin');
+    margin.focus();
+    press(margin, '/');
+    expect(document.activeElement?.id).toBe('q');
+    const text = byId<HTMLInputElement>('text');
+    text.focus();
+    press(text, '/');
+    expect(document.activeElement?.id).toBe('text');
+  });
 });
+

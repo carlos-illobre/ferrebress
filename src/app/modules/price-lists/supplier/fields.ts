@@ -7,7 +7,7 @@ import {
   type SupplierResponse,
   supplierValue,
 } from '@ferrebress/shared/contracts/price-lists';
-import { notify } from '../../../platform/view/notify.ts';
+import { saveChoice } from '../../../platform/view/save-choice.ts';
 import { suppliersApi } from '../api.ts';
 import { priceListsSettings } from '../settings.ts';
 import { supplierTexts as texts } from './texts.ts';
@@ -37,7 +37,6 @@ export async function changeField(
   deps: FieldDeps,
   field: SupplierField,
   raw: string,
-  undoing = false,
 ): Promise<void> {
   const supplier = deps.now() as SupplierResponse;
   const before = supplier[field] ?? null;
@@ -45,18 +44,20 @@ export async function changeField(
   if (value === undefined) return deps.say(field, invalidOf(field));
   deps.say(field, undefined);
   if (value === before) return;
-  const result = await suppliersApi.change(deps.id, { field, before, value });
-  if (!result.ok) {
-    const refusal = result as unknown as FieldChanged & { error: string };
-    if (refusal.error === 'field-changed')
-      deps.put({ ...supplier, [field]: refusal.value ?? undefined });
-    return deps.say(field, refusedText(refusal));
-  }
-  deps.put(result.data);
-  if (undoing) return;
-  notify(texts.saved(texts.fields[field]), 'check', {
-    label: texts.undo,
-    ms: priceListsSettings.undoMs,
-    run: () => void changeField(deps, field, before ?? '', true),
-  });
+  await saveChoice(
+    {
+      send: (seen, next) => suppliersApi.change(deps.id, { field, before: seen, value: next }),
+      saved: deps.put,
+      refused(refusal) {
+        const now = deps.now() as SupplierResponse;
+        if (refusal.error === 'field-changed')
+          deps.put({ ...now, [field]: (refusal as unknown as FieldChanged).value ?? undefined });
+        deps.say(field, refusedText(refusal as unknown as FieldChanged & { error: string }));
+      },
+      words: texts.saved(texts.fields[field]),
+      undo: { label: texts.undo, ms: priceListsSettings.undoMs },
+    },
+    before,
+    value,
+  );
 }

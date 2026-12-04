@@ -81,7 +81,7 @@ function exactly(vocabulary: Vocabulary, term: string): Uint32Array {
 }
 
 // La clave de orden: la descripción sin acentos ni mayúsculas, y el identificador si se repite.
-const keyOf = (doc: SearchDoc) => `${searchKey(doc.description)}\u0000${doc.id}`;
+export const keyOf = (doc: SearchDoc) => `${searchKey(doc.description)}\u0000${doc.id}`;
 
 function lengthsOf(vocabulary: Vocabulary) {
   const byLength = new Map<number, number[]>();

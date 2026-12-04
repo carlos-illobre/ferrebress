@@ -51,7 +51,7 @@ export type DiscontinuedPage = {
   limit: number;
 };
 
-export const pagesData = (db: Db) => ({
+const reads = (db: Db) => ({
   // Lo que guarda el índice, de los que no están dados de baja.
   async docs(): Promise<SearchDoc[]> {
     const { rows } = await sql<DocRow>`
@@ -78,6 +78,17 @@ export const pagesData = (db: Db) => ({
     return rows.sort((a, b) => (order.get(a.id) as number) - (order.get(b.id) as number));
   },
 
+  // Uno, para mostrarlo o para cambiarlo con la fila trabada.
+  async one(id: string, lock = false): Promise<StoredProduct | undefined> {
+    const forUpdate = lock ? sql`for update` : sql``;
+    const { rows } = await sql<StoredProduct>`
+      select ${columns} from catalog.products where id = ${id} ${forUpdate}`.execute(db);
+    return rows[0];
+  },
+});
+
+// Los dados de baja, que no están en el índice.
+const discontinuedReads = (db: Db) => ({
   // Los dados de baja, de a páginas, por su clave de orden (07 · R1.6), con las palabras empezadas en
   // la descripción, la marca o el código, y la marca. Uno de más dice si hay más.
   async discontinued(page: DiscontinuedPage) {
@@ -96,11 +107,22 @@ export const pagesData = (db: Db) => ({
     return rows;
   },
 
-  // Uno, para mostrarlo o para cambiarlo con la fila trabada.
-  async one(id: string, lock = false): Promise<StoredProduct | undefined> {
-    const forUpdate = lock ? sql`for update` : sql``;
-    const { rows } = await sql<StoredProduct>`
-      select ${columns} from catalog.products where id = ${id} ${forUpdate}`.execute(db);
-    return rows[0];
+  // Cuántos dados de baja hay, con la marca si hay (E38).
+  async discontinuedCount(brandKey: string | undefined): Promise<number> {
+    const brand = brandKey === undefined ? sql`` : sql`and brand_key = ${brandKey}`;
+    const { rows } = await sql<{ count: string }>`
+      select count(*) as count from catalog.products where discontinued ${brand}`.execute(db);
+    return Number((rows[0] as { count: string }).count);
+  },
+
+  // Las marcas de los dados de baja que empiezan con lo escrito, como mucho `max`.
+  async discontinuedBrands(prefix: string, max: number): Promise<string[]> {
+    const { rows } = await sql<{ brand: string }>`
+      select min(brand) as brand from catalog.products
+      where discontinued and brand_key like ${`${prefix.replace(/[\\%_]/g, '\\$&')}%`}
+      group by brand_key order by brand_key collate "C" limit ${max}`.execute(db);
+    return rows.map((row) => row.brand);
   },
 });
+
+export const pagesData = (db: Db) => ({ ...reads(db), ...discontinuedReads(db) });

@@ -16,8 +16,9 @@ export type CatalogDependencies = {
   costSourceOf: (productId: string) => Promise<CostSource | undefined>;
   // Lo que cambió un pedido, para la cola del índice de búsqueda.
   changed: (ids: string[]) => void;
-  // El paso del redondeo de ahora, de Administración: para los decimales del precio.
-  roundingStep: () => number;
+  // Los ajustes de ahora, de Administración: el paso del redondeo (los decimales del precio) y los
+  // márgenes rápidos.
+  settings: () => { roundingStep: number; quickMargins: readonly number[] };
 };
 
 export const createRoutesContext = (deps: CatalogDependencies) => ({
@@ -29,3 +30,4 @@ export type CatalogContext = ReturnType<typeof createRoutesContext>;
 
 // Si quien pide ve los costos (R4.1).
 export const seesCosts = (c: Context) => permissionsOf(c).includes('price-lists.costs');
+export const setsMargins = (c: Context) => permissionsOf(c).includes('catalog.margins');

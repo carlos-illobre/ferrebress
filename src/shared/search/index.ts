@@ -9,6 +9,7 @@ import {
   build,
   buildInSteps,
   type Hit,
+  keyOf,
   type Partial,
   type Query,
   type SearchDoc,
@@ -27,7 +28,6 @@ export type IndexOptions = {
   pause?: () => Promise<void>;
 };
 
-const collator = new Intl.Collator('es', { sensitivity: 'base' });
 const empty = build([]);
 
 // Junta dos listas en orden por su clave.
@@ -51,14 +51,39 @@ const together = (main: Partial, changed: Partial): Found => ({
   noPrice: main.noPrice + changed.noPrice,
 });
 
-// Las marcas, una vez cada una, en orden alfabético.
-function brandsOf(docs: Iterable<SearchDoc>): string[] {
+type Brand = { key: string; name: string };
+
+// Las marcas, una vez cada una, en orden por su clave (sin acentos ni mayúsculas).
+function brandsOf(docs: Iterable<SearchDoc>): Brand[] {
   const names = new Map<string, string>();
   for (const doc of docs)
     if (doc.brand !== null && !names.has(searchKey(doc.brand)))
       names.set(searchKey(doc.brand), doc.brand);
-  return [...names.values()].sort(collator.compare);
+  return [...names.keys()].sort().map((key) => ({ key, name: names.get(key) as string }));
 }
+
+// Las que empiezan con `prefix`, por búsqueda binaria.
+function brandsStarting(all: readonly Brand[], prefix: string, max: number): string[] {
+  const key = searchKey(prefix);
+  let low = 0;
+  let high = all.length;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    if ((all[middle] as Brand).key < key) low = middle + 1;
+    else high = middle;
+  }
+  const found: string[] = [];
+  for (let i = low; i < all.length && found.length < max; i++) {
+    const brand = all[i] as Brand;
+    if (!brand.key.startsWith(key)) break;
+    found.push(brand.name);
+  }
+  return found;
+}
+
+// Si un cambio cambia las marcas: un producto que se va con marca, o uno con otra marca.
+const brandChanged = (before: SearchDoc | undefined, after: SearchDoc | null) =>
+  (before?.brand ?? null) !== (after?.brand ?? null);
 
 // El grande, el chico con lo cambiado y cómo se vuelve a armar el grande.
 function createParts(docs: Map<string, SearchDoc>, changedMax: number, pause: () => Promise<void>) {
@@ -116,25 +141,38 @@ export function createSearchIndex(initial: readonly SearchDoc[] = [], options: I
     options;
   const docs = new Map(initial.map((doc) => [doc.id, doc]));
   const parts = createParts(docs, changedMax, pause);
-  let brands: string[] | undefined;
+  let brands: Brand[] | undefined;
   return {
     search: parts.search,
-    brands: (): string[] => {
+    // Las marcas que empiezan con lo escrito, como mucho `max`; sin nada escrito, las primeras.
+    brands(prefix = '', max = Number.POSITIVE_INFINITY): string[] {
       brands ??= brandsOf(docs.values());
-      return brands;
+      return brandsStarting(brands, prefix, max);
+    },
+    // Dónde sigue una lista después de `id`: el que le sigue en `ids`; si ya no está ahí, el primero
+    // que va después de él en orden; si ya no existe, nada.
+    positionAfter(ids: readonly string[], id: string): number | undefined {
+      const at = ids.indexOf(id);
+      if (at !== -1) return at + 1;
+      const doc = docs.get(id);
+      if (!doc) return undefined;
+      const key = keyOf(doc);
+      const next = ids.findIndex((other) => keyOf(docs.get(other) as SearchDoc) > key);
+      return next === -1 ? ids.length : next;
     },
     size: (): number => docs.size,
     // Productos nuevos o cambiados, y los que ya no están (dados de baja).
     replace(updated: readonly SearchDoc[], gone: readonly string[]): void {
       for (const id of gone) {
+        if (brandChanged(docs.get(id), null)) brands = undefined;
         docs.delete(id);
         parts.note(id, null);
       }
       for (const doc of updated) {
+        if (brandChanged(docs.get(doc.id), doc)) brands = undefined;
         docs.set(doc.id, doc);
         parts.note(doc.id, doc);
       }
-      brands = undefined;
       parts.noted();
     },
     // Espera que termine de armarse el grande, si se está armando.

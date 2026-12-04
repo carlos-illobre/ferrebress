@@ -34,20 +34,27 @@ export function rowOf(stored: StoredProduct, seesCosts: boolean): ProductRow {
   };
 }
 
-// El producto con su cuenta (R2.6); `source`, de dónde sale su costo, solo si lo ve.
+// Lo que puede ver quien pide: los costos (R4.1) y si elige márgenes (los márgenes rápidos, E32).
+export type Viewer = { seesCosts: boolean; setsMargins: boolean };
+
+// El producto con su cuenta (R2.6); `source`, de dónde sale su costo y por qué se dio de baja, solo si
+// ve los costos.
 export function productOf(
   stored: StoredProduct,
-  seesCosts: boolean,
-  stepCents: number,
+  viewer: Viewer,
+  now: { stepCents: number; quickMargins: readonly number[] },
   source: CostSource | undefined,
 ): Product {
   return {
-    ...rowOf(stored, seesCosts),
-    stepCents,
-    ...(seesCosts && {
+    ...rowOf(stored, viewer.seesCosts),
+    stepCents: now.stepCents,
+    ...(viewer.seesCosts && {
       supplier: source?.supplier ?? null,
       basis: source?.basis ?? null,
       raw: stored.raw,
+      // Solo el de un producto dado de baja: si sigue, su artículo sigue (sourceOf lo trae primero).
+      ...(source?.gone && { gone: source.gone }),
     }),
+    ...(viewer.setsMargins && { quickMargins: [...now.quickMargins] }),
   };
 }

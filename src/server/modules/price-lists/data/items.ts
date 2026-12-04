@@ -1,6 +1,7 @@
 // Las consultas de los artículos de cada proveedor (diseño de 08, § 2), en lote.
 import type { CostSource } from '@ferrebress/shared/contracts/catalog';
 import type { CostBasis } from '@ferrebress/shared/pricing/basis';
+import { businessTimeZone } from '@ferrebress/shared/time/business';
 import { sql } from 'kysely';
 import { bigText, type Db, jsonOf } from './db.ts';
 
@@ -73,14 +74,35 @@ const deactivation = (db: Db) => ({
 // De dónde sale el costo de un producto (07 · R2.6): el artículo que lo trae y su proveedor. En
 // 07a cada producto tiene uno solo.
 const source = (db: Db) => ({
+  // El artículo, venga o no en la última lista: si no viene, por qué y desde qué lista (su fecha o,
+  // si no tiene, la de cuando se aplicó, que una lista aplicada siempre tiene); dado de baja con su
+  // proveedor, sin lista.
   async sourceOf(productId: string): Promise<CostSource | undefined> {
-    const { rows } = await sql<{ id: string; name: string; basis: CostBasis }>`
-      select s.id, s.name, i.basis from price_lists.items i
+    const { rows } = await sql<{
+      id: string;
+      name: string;
+      basis: CostBasis;
+      discontinued: boolean;
+      since: string;
+      byList: boolean;
+    }>`
+      select s.id, s.name, i.basis, i.discontinued, i.discontinued_list_id is not null as "byList",
+        to_char(coalesce(l.list_date, l.decided_at)
+          at time zone ${businessTimeZone()}, 'YYYY-MM-DD') as since
+      from price_lists.items i
       join price_lists.suppliers s on s.id = i.supplier_id
-      where i.product_id = ${productId} and not i.discontinued
+      left join price_lists.lists l on l.id = i.discontinued_list_id
+      where i.product_id = ${productId}
+      order by i.discontinued
       limit 1`.execute(db);
     const row = rows[0];
-    return row && { supplier: { id: row.id, name: row.name }, basis: row.basis };
+    if (!row) return undefined;
+    const supplier = { id: row.id, name: row.name };
+    if (!row.discontinued) return { supplier, basis: row.basis };
+    const gone = row.byList
+      ? { cause: 'list' as const, since: row.since }
+      : { cause: 'supplier' as const };
+    return { supplier, basis: null, gone };
   },
 });
 

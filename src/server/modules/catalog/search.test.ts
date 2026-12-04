@@ -90,10 +90,11 @@ describe('buscar en el catálogo', () => {
       expect(names(third)).toEqual(['Torno de banco']);
       expect(third.next).toBeUndefined();
       // Otra búsqueda con `after` no reusa la anterior.
-      expect(names(await kit.search({ q: 'torn', after: '0' }))).toEqual([
-        'Tornillo autoperforante 8 x 1',
-        'Torno de banco',
-      ]);
+      expect(
+        names(
+          await kit.search({ q: 'torn', after: `0:${(second.products[0] as { id: string }).id}` }),
+        ),
+      ).toEqual(['Tornillo autoperforante 8 x 1', 'Torno de banco']);
     } finally {
       catalogSettings.page = page;
     }
@@ -167,7 +168,10 @@ describe('buscar en el catálogo', () => {
       const first = await kit.search({}, kit.seller.device);
       await kit.search({}, kit.viewer.device);
       // La del vendedor se olvidó: su página siguiente vuelve a buscar, igual que antes.
-      const again = await kit.search({ after: '0' }, kit.seller.device);
+      const again = await kit.search(
+        { after: `0:${(first.products[0] as { id: string }).id}` },
+        kit.seller.device,
+      );
       expect(again.total).toBe(first.total);
     } finally {
       catalogSettings.searchesKept = searchesKept;

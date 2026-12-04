@@ -50,8 +50,8 @@ export type Catalog = {
 export type CatalogOptions = {
   // De dónde sale el costo de un producto, de las listas de precios (07 · R2.6).
   costSourceOf: (productId: string) => Promise<CostSource | undefined>;
-  // El paso del redondeo de Administración, para la primera vez.
-  roundingStep: () => number;
+  // Los ajustes de Administración de ahora: el paso del redondeo y los márgenes rápidos.
+  settings: () => { roundingStep: number; quickMargins: readonly number[] };
 };
 
 const dbOf = (db: Kysely<unknown>) => db as Kysely<CatalogTables>;
@@ -73,7 +73,7 @@ export function createCatalogModule(options: CatalogOptions) {
     },
     async register(platform) {
       db = dbOf(platform.db);
-      await pricingData(db).start(options.roundingStep());
+      await pricingData(db).start(options.settings().roundingStep);
       index.replace(await pagesData(db).docs(), []);
       registerRoutes({ platform, db, index, changed: writes.queue, ...options });
     },

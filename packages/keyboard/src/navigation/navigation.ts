@@ -7,7 +7,9 @@
 //   data-close   lo que hace Esc en esa capa
 //   data-arrows  una capa que recorre pasos: ← y → tocan sus botones data-arrow="previous" y
 //                "next", salvo con el cursor en una caja con texto (el manual)
-//   data-slash   la caja a la que lleva / ; data-clear, la que Esc vacía antes de cerrar nada
+//   data-slash   la caja a la que lleva / (también desde una caja de solo números); data-clear, la
+//                que Esc vacía antes de cerrar nada
+//   aria-controls una caja con su lista (un buscador): ↑ ↓ eligen sin salir de la caja (boxes.ts)
 //   data-page    los botones de una lista por páginas: RePág toca "previous" y AvPág, "next"
 //   data-letters una región con letras propias, como el menú: con la marca adentro, la letra sola
 //                toca su botón data-key; una combinación (toMenu, Alt+0) lleva la marca ahí, a lo
@@ -16,7 +18,16 @@
 // En el celular no hay atajos ni marca.
 import { layers, lettersOf, topLayer, visible } from '../layers.ts';
 import { comboOf } from '../shortcuts/combo.ts';
-import { enterInBox, escapeInForm, isTextBox, roving, space, watchAutofocus } from './boxes.ts';
+import {
+  comboboxArrow,
+  enterInBox,
+  escapeInForm,
+  isTextBox,
+  numbersOnly,
+  roving,
+  space,
+  watchAutofocus,
+} from './boxes.ts';
 
 const markedClass = 'marked';
 const somethingOnTop = () => layers().length > 1;
@@ -98,7 +109,7 @@ function layerArrow(event: KeyboardEvent): boolean {
 
 function slash(event: KeyboardEvent): void {
   const box = topLayer().querySelector<HTMLElement>('[data-slash]');
-  if (!box || isTextBox(event.target)) return;
+  if (!box || (isTextBox(event.target) && !numbersOnly(event.target))) return;
   event.preventDefault();
   box.focus();
 }
@@ -119,6 +130,7 @@ function onEscape(event: KeyboardEvent): void {
 }
 
 const onArrow = (event: KeyboardEvent) => {
+  if (comboboxArrow(event)) return;
   if (sideways[event.key] && roving(event)) return;
   if (!layerArrow(event) && !caretKeepsArrow(event)) arrow(event);
 };

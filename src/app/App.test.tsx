@@ -25,12 +25,8 @@ vi.mock('./views/basic/users/index.ts', () => ({ UsersSlot: () => null }));
 vi.mock('./platform/camera/scanner.ts', () => ({ scan: vi.fn() }));
 withoutCatalog();
 
-const reading = {
-  secret: 's',
-  computer: { label: 'Chrome en Windows' },
-  holdSeconds: 120,
-  authentication: {},
-};
+const computer = { label: 'Chrome en Windows' };
+const reading = { body: { secret: 's', computer, holdSeconds: 120, authentication: {} } };
 
 describe('la aplicación al abrir', () => {
   beforeEach(() => {
@@ -175,12 +171,14 @@ describe('la aplicación al abrir', () => {
     expect(screen.queryByText('¿Entrar con la huella la próxima vez?')).toBeNull();
   });
 
-  it('R3.4: si la sesión se cierra, la entrada aparece encima del marco y se va al volver a entrar', async () => {
+  it('R3.4, app-R9.4: si la sesión se cierra, la entrada va encima del marco y el aviso guardado de «Algo salió mal» se borra', async () => {
     const google = googleFrame();
     fakeServer({ '/api/start': startReply({ person: ana }), '/api/sign-in/google': signInReply() });
     render(<App />);
     await screen.findByRole('region', { name: 'Tu sesión' });
+    store('crash-report', { code: 'F-1234', at: 0, steps: [] });
     act(() => sessionClosed.set('revoked'));
+    expect(localStorage.getItem('crash-report')).toBeNull();
     expect(await screen.findByRole('region', { name: 'Entrar' })).toBeTruthy();
     expect(screen.getByRole('region', { name: 'Tu sesión' })).toBeTruthy();
     google.ready();
@@ -192,10 +190,7 @@ describe('la aplicación al abrir', () => {
 
   it('sign-in-E13: la dirección del QR abre la hoja del código y se borra de la dirección', async () => {
     navigate('/link#c1', { replace: true });
-    fakeServer({
-      '/api/start': startReply({ person: ana }),
-      '/api/sign-in/codes/read': { body: reading },
-    });
+    fakeServer({ '/api/start': startReply({ person: ana }), '/api/sign-in/codes/read': reading });
     render(<App />);
     expect(await screen.findByText('¿Entrar en Chrome en Windows?')).toBeTruthy();
     expect(location.pathname + location.hash).toBe('/');
@@ -209,7 +204,7 @@ describe('la aplicación al abrir', () => {
       return () => {};
     });
     navigate('/link', { replace: true });
-    fakeServer({ '/api/start': startReply(), '/api/sign-in/codes/read': { body: reading } });
+    fakeServer({ '/api/start': startReply(), '/api/sign-in/codes/read': reading });
     render(<App />);
     fireEvent.click(await screen.findByRole('button', { name: /Escanear código QR/ }));
     fireEvent.click(await screen.findByRole('button', { name: 'Cerrar' }));

@@ -34,7 +34,7 @@ export function createModules(options: ModulesOptions = {}) {
   // uno de mentira. La cuenta del costo de un producto se la dan las listas.
   const catalog = createCatalogModule({
     costSourceOf: (productId) => priceLists.priceLists.costSourceOf(productId),
-    roundingStep: () => admin.administration.settings().roundingStep,
+    settings: () => admin.administration.settings(),
   });
   const admin = createAdministrationModule({
     nameOf: (id) => users.users.nameOf(id),

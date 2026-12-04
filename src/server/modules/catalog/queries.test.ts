@@ -25,11 +25,14 @@ describe('las consultas de cada pedido del catálogo', () => {
       await run();
     });
 
-  it('buscar: 1 (la página); las marcas: 0; los dados de baja: 1', async () => {
+  it('buscar: 1 (la página); las marcas: 0; los dados de baja: 2 (la página y cuántos hay)', async () => {
     expect(await count(() => kit.search({ q: 'clavo' }))).toBe(1);
     expect(await count(() => kit.search())).toBe(1);
     expect(await count(() => kit.admin.request('/api/catalog/brands'))).toBe(0);
-    expect(await count(() => kit.search({ show: 'discontinued' }))).toBe(1);
+    expect(await count(() => kit.search({ show: 'discontinued' }))).toBe(2);
+    expect(await count(() => kit.admin.request('/api/catalog/brands?show=discontinued&q=b'))).toBe(
+      1,
+    );
   });
 
   it('un producto: 1, o 2 con «Ver costos» (de dónde sale su costo)', async () => {
