@@ -4,7 +4,7 @@ Qué muestra cada pantalla y qué se puede hacer en ella, por su funcionalidad. 
 la vista es provisoria y se puede cambiar sin tocar la lógica (constitución, «Cómo se trabaja»).
 Las reglas están en [rules.md](rules.md); acá se nombran por su número.
 
-**Estado:** a2, aprobadas por Carlos; en el paso 3, el [diseño técnico](../../technical/modules/catalog-app.md). Van enteras, sin dividir: la
+**Estado:** a2, aprobadas por Carlos, con su [diseño técnico](../../technical/modules/catalog-app.md) aprobado; se están programando. Van enteras, sin dividir: la
 lista y la ficha son una sola pantalla en la computadora.
 
 Valen para todas, salvo que se diga otra cosa:
