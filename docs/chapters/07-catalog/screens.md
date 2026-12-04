@@ -1,0 +1,95 @@
+# 07 · Catálogo: pantallas
+
+Qué muestra cada pantalla y qué se puede hacer en ella, por su funcionalidad. No dice cómo se ve:
+la vista es provisoria y se puede cambiar sin tocar la lógica (constitución, «Cómo se trabaja»).
+Las reglas están en [rules.md](rules.md); acá se nombran por su número.
+
+**Estado:** a2, en el paso 1: borrador, con preguntas abiertas al final.
+
+Valen para todas, salvo que se diga otra cosa:
+
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
+  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+  celular, con una mano y sin desplazarse al costado.
+- **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
+  «Reintentar», sin poder cambiar nada, R6.2) y vacía (dice qué hacer).
+- **Se espejan** con el celular y la computadora vinculados: lo buscado, los filtros y el producto
+  elegido (R6.1).
+- **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso, y sin
+  «Ver costos» no hay margen, costo, proveedor ni «Así se calcula» (R4.1).
+- **Fuera de esta etapa:** la foto y escanear el código (b), el stock (capítulo 09), «Agregar a la
+  venta» (Vender) y elegir entre varios proveedores (c).
+
+## 1. Catálogo → Productos
+
+Lo que abre Catálogo: los productos y su búsqueda. «Listas» (08 · pantalla 1) queda como la
+segunda opción de Catálogo.
+
+**Muestra:**
+
+- Una caja para buscar (R3.1, R3.2), que busca mientras se escribe, esperando un momento entre letra
+  y letra para no pedir una vez por cada una.
+- Los filtros: por marca, «Sin precio» y «Dados de baja» (R3.4, R1.6).
+- Arriba, cuántos productos hay y cuántos están sin precio: «30 productos · 4 sin precio» (E16); con
+  una marca elegida, los de esa marca.
+- Los productos, en el orden de R3.2 con algo escrito y en orden alfabético sin nada (R3.4), cada uno
+  con su descripción, su marca, su código y su precio de venta con los decimales del paso (R2.3), o
+  «sin precio» o «sin costo» (R2.4). Con «Ver costos», también su margen.
+- De a 50: al llegar al final de la lista se trae la página siguiente sola.
+
+**Se puede:**
+
+- Elegir un producto para ver su ficha (pantalla 2). En la computadora, la ficha está siempre al lado
+  de la lista, con el elegido; en el celular, ocupa la pantalla y «atrás» vuelve a la lista, a donde
+  estaba.
+
+**Vacía:**
+
+- Sin productos en el catálogo: dice que los productos salen de las listas de precios, con un acceso
+  a Listas.
+- Sin resultados para lo buscado o los filtros: lo dice y ofrece sacar los filtros.
+
+**Teclado (computadora):**
+
+- «/» lleva a la búsqueda desde cualquier lugar de la pantalla; Esc la vacía.
+- ↑ ↓ cambian de producto sin sacar el cursor de la búsqueda, y la ficha muestra el elegido.
+
+## 2. La ficha del producto
+
+**Muestra:**
+
+- Su descripción, su marca, el código de su proveedor y su código de barras.
+- La unidad y el IVA (R1.2, R1.3), y si el IVA lo puso alguien a mano.
+- El precio de venta, con los decimales del paso, o «sin precio» o «sin costo» (R2.4).
+- Si está dado de baja: «Dado de baja desde la lista del <fecha>» (R1.6).
+- Con «Ver costos»:
+  - el margen;
+  - el proveedor, con un acceso a su pantalla (08 · pantalla 4);
+  - el costo, con sus centavos;
+  - la lista de la que sale el costo, con su fecha y un acceso a esa lista en Listas;
+  - «Así se calcula» (R2.6): el costo con su propia cuenta (08 · R3.4), × (1 + margen), × (1 + IVA),
+    el precio sin redondear y el redondeo, con sus centavos. En la computadora arranca abierto; en
+    el celular, plegado.
+
+**Se puede:**
+
+- Con «Cambiar márgenes» (R2.7): elegir uno de los cinco márgenes rápidos de Administración, cada uno
+  con el precio que daría, o escribir otro, entero de 1 a 10.000 (E09: «Un número entero de 1 a
+  10.000»). Se guarda al elegirlo, con «Deshacer» durante 5 segundos, y el precio nuevo se ve en
+  menos de 100 ms.
+- Con «Cambiar los datos de un producto» (R1.4): cambiar la unidad o el IVA, de su lista. Se guarda al
+  elegirlo, con «Deshacer» durante 5 segundos; «Deshacer» deja el IVA como estaba, de la lista o
+  puesto a mano.
+- Un producto dado de baja se cambia igual (R1.6).
+- Si otra persona lo cambió recién: «Lo cambió otra persona recién: ahora dice <valor>», con el valor
+  nuevo ya en la ficha (R1.5, E04).
+- Sin el permiso, el dato se ve y no se puede tocar.
+
+**Teclado (computadora):**
+
+- Mayús + 1 a 5 eligen el margen rápido de esa tecla.
+- F1 pliega y despliega «Así se calcula».
+
+## Preguntas abiertas
+
+Ver el final de la conversación con Carlos del paso 1 de a2; se pasan acá cuando estén contestadas.
