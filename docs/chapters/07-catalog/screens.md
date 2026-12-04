@@ -4,7 +4,8 @@ Qué muestra cada pantalla y qué se puede hacer en ella, por su funcionalidad. 
 la vista es provisoria y se puede cambiar sin tocar la lógica (constitución, «Cómo se trabaja»).
 Las reglas están en [rules.md](rules.md); acá se nombran por su número.
 
-**Estado:** a2, en el paso 1: borrador, con preguntas abiertas al final.
+**Estado:** a2, en el paso 1: escritas, falta que Carlos las apruebe. Van enteras, sin dividir: la
+lista y la ficha son una sola pantalla en la computadora.
 
 Valen para todas, salvo que se diga otra cosa:
 
@@ -29,19 +30,25 @@ segunda opción de Catálogo.
 
 - Una caja para buscar (R3.1, R3.2), que busca mientras se escribe, esperando un momento entre letra
   y letra para no pedir una vez por cada una.
-- Los filtros: por marca, «Sin precio» y «Dados de baja» (R3.4, R1.6).
+- Los filtros: por marca, «Sin precio» y «Dados de baja» (R3.4, R1.6). La marca se elige en una caja
+  que sugiere las del catálogo mientras se escribe, y se combina con cualquiera de los otros dos;
+  «Sin precio» y «Dados de baja» no van juntos: elegir uno saca el otro.
 - Arriba, cuántos productos hay y cuántos están sin precio: «30 productos · 4 sin precio» (E16); con
   una marca elegida, los de esa marca.
 - Los productos, en el orden de R3.2 con algo escrito y en orden alfabético sin nada (R3.4), cada uno
   con su descripción, su marca, su código y su precio de venta con los decimales del paso (R2.3), o
-  «sin precio» o «sin costo» (R2.4). Con «Ver costos», también su margen.
+  «sin precio» o «sin costo» (R2.4), igual para todos: elegir el margen se hace en la ficha. Con «Ver
+  costos», también su margen.
 - De a 50: al llegar al final de la lista se trae la página siguiente sola.
 
 **Se puede:**
 
 - Elegir un producto para ver su ficha (pantalla 2). En la computadora, la ficha está siempre al lado
-  de la lista, con el elegido; en el celular, ocupa la pantalla y «atrás» vuelve a la lista, a donde
-  estaba.
+  de la lista, con el elegido; al abrir la pantalla no hay ninguno elegido y la ficha dice «Elegí un
+  producto». En el celular, la ficha ocupa la pantalla y «atrás» vuelve a la lista, a donde estaba.
+- Un producto cambiado desde la ficha se queda en su lugar de la lista, ya con su precio nuevo, hasta
+  la próxima búsqueda, aunque por el filtro ya no correspondería (con «Sin precio», se le pone margen
+  a uno y se sigue con el de abajo).
 
 **Vacía:**
 
@@ -52,7 +59,8 @@ segunda opción de Catálogo.
 **Teclado (computadora):**
 
 - «/» lleva a la búsqueda desde cualquier lugar de la pantalla; Esc la vacía.
-- ↑ ↓ cambian de producto sin sacar el cursor de la búsqueda, y la ficha muestra el elegido.
+- ↑ ↓ cambian de producto sin sacar el cursor de la búsqueda, y la ficha muestra el elegido; sin
+  ninguno elegido, ↓ elige el primero.
 
 ## 2. La ficha del producto
 
@@ -83,13 +91,16 @@ segunda opción de Catálogo.
 - Un producto dado de baja se cambia igual (R1.6).
 - Si otra persona lo cambió recién: «Lo cambió otra persona recién: ahora dice <valor>», con el valor
   nuevo ya en la ficha (R1.5, E04).
-- Sin el permiso, el dato se ve y no se puede tocar.
+- Si una lista de su proveedor se está aplicando y el cambio no tuvo su turno: «Se está aplicando una
+  lista de este proveedor: probá en un momento», sin cambiar nada.
+- Si no se pudo guardar: «No se pudo guardar. Probá de nuevo.», con el valor de antes.
+- Sin el permiso, el dato se ve y no se puede tocar. Si se lo quitan con la ficha abierta, el cambio
+  no se guarda y dice qué permiso falta (R4.2).
+- Una descripción larga se parte en renglones: nunca se corta.
 
 **Teclado (computadora):**
 
 - Mayús + 1 a 5 eligen el margen rápido de esa tecla.
+- Alt + M lleva a la caja del margen: Enter guarda y Esc vuelve a la búsqueda.
+- Alt + U y Alt + I llevan a las opciones de la unidad y del IVA: ← → las recorren y Enter elige.
 - F1 pliega y despliega «Así se calcula».
-
-## Preguntas abiertas
-
-Ver el final de la conversación con Carlos del paso 1 de a2; se pasan acá cuando estén contestadas.

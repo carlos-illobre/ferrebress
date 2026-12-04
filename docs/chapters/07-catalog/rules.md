@@ -9,7 +9,8 @@ buscar** (este documento) y **a2. las pantallas** (la lista, la ficha y el tecla
 `screens.md`); **b. Código y foto**; y **c. Duplicados e historia**, que se escriben cuando les toque.
 Lo que Carlos ya confirmó de la etapa c está en el [resumen](summary.md).
 
-**Estado:** a1, reglas aprobadas y programadas; a2, b y c, por escribir.
+**Estado:** a1, reglas aprobadas y programadas; a2, las [pantallas](screens.md), escritas, por
+aprobar; b y c, por escribir.
 
 **Lo que no está acá, y por qué:**
 
@@ -185,3 +186,25 @@ Lo que Carlos ya confirmó de la etapa c está en el [resumen](summary.md).
   «Dados de baja» se busca «ganc» o se elige la marca Bremen, **entonces** aparece solo el gancho.
 - **E28** **Dado** un rol al que se le tilda «Ver quién hizo qué», **cuando** se lo mira, **entonces**
   «Ver costos» quedó tildado solo y no se puede destildar.
+
+### Las pantallas (a2)
+
+- **E29** **Dado** el catálogo abierto, **cuando** se escribe «torn» letra por letra, **entonces** la
+  lista se pone al día mientras se escribe, sin pedirle al servidor una vez por cada letra.
+- **E30** **Dado** más de 50 productos, **cuando** se llega al final de la lista, **entonces** llegan
+  los 50 siguientes solos.
+- **E31** **Dado** el filtro «Sin precio» y quien tiene «Cambiar márgenes», **cuando** le pone margen
+  100 % al primero, **entonces** ese producto se queda en su lugar con su precio nuevo y ↓ lleva al
+  siguiente.
+- **E32** **Dado** la ficha de un producto con costo $ 1.500 y los márgenes rápidos de arranque,
+  **cuando** la mira quien tiene «Cambiar márgenes», **entonces** cada margen rápido dice el precio
+  que daría, con el paso de ahora.
+- **E33** **Dado** un producto que la lista del 14/8 dejó de traer, **cuando** se abre su ficha,
+  **entonces** dice «Dado de baja desde la lista del 14/8» y se le puede cambiar el margen.
+- **E34** **Dado** la computadora con el cursor en cualquier lugar de Catálogo → Productos, **cuando**
+  se aprieta «/», **entonces** el cursor va a la búsqueda; con Esc, la búsqueda se vacía.
+- **E35** **Dado** la computadora, **cuando** se abre Catálogo, **entonces** se ve Productos, la ficha
+  dice «Elegí un producto» y ↓ elige el primero.
+- **E36** **Dado** el filtro «Sin precio», **cuando** se elige «Dados de baja», **entonces** «Sin
+  precio» se saca; la marca elegida sigue.
+
