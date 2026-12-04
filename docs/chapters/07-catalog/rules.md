@@ -200,11 +200,16 @@ diseño técnico; b y c, por escribir.
   **cuando** la mira quien tiene «Cambiar márgenes», **entonces** cada margen rápido dice el precio
   que daría, con el paso de ahora.
 - **E33** **Dado** un producto que la lista del 14/8 dejó de traer, **cuando** se abre su ficha,
-  **entonces** dice «Dado de baja desde la lista del 14/8» y se le puede cambiar el margen.
+  **entonces** dice «Dado de baja desde la lista del 14/8» a quien tiene «Ver costos», y solo «Dado
+  de baja» a quien no; y se le puede cambiar el margen.
 - **E34** **Dado** la computadora con el cursor en cualquier lugar de Catálogo → Productos, **cuando**
   se aprieta «/», **entonces** el cursor va a la búsqueda; con Esc, la búsqueda se vacía.
 - **E35** **Dado** la computadora, **cuando** se abre Catálogo, **entonces** se ve Productos, la ficha
   dice «Elegí un producto» y ↓ elige el primero.
 - **E36** **Dado** el filtro «Sin precio», **cuando** se elige «Dados de baja», **entonces** «Sin
   precio» se saca; la marca elegida sigue.
+- **E37** **Dado** la búsqueda con «caño 1/2"», **cuando** se escribe la comilla (Mayús + 2),
+  **entonces** el margen del producto elegido no cambia; con Alt + 2, sí.
+- **E38** **Dado** el filtro «Dados de baja» y 12 productos dados de baja, **cuando** se lo mira,
+  **entonces** arriba dice «12 dados de baja».
 

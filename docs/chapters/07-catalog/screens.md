@@ -15,7 +15,8 @@ Valen para todas, salvo que se diga otra cosa:
 - **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
   «Reintentar», sin poder cambiar nada, R6.2) y vacía (dice qué hacer).
 - **Se espejan** con el celular y la computadora vinculados: lo buscado, los filtros y el producto
-  elegido (R6.1).
+  elegido (R6.1). También cerrar la ficha: «atrás» en el celular deja a la computadora en «Elegí un
+  producto».
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso, y sin
   «Ver costos» no hay margen, costo, proveedor ni «Así se calcula» (R4.1).
 - **Fuera de esta etapa:** la foto y escanear el código (b), el stock (capítulo 09), «Agregar a la
@@ -34,7 +35,8 @@ segunda opción de Catálogo.
   que sugiere las del catálogo mientras se escribe, y se combina con cualquiera de los otros dos;
   «Sin precio» y «Dados de baja» no van juntos: elegir uno saca el otro.
 - Arriba, cuántos productos hay y cuántos están sin precio: «30 productos · 4 sin precio» (E16); con
-  una marca elegida, los de esa marca.
+  una marca elegida, los de esa marca. Con «Dados de baja», cuántos dados de baja hay: «12 dados de
+  baja», también con la marca.
 - Los productos, en el orden de R3.2 con algo escrito y en orden alfabético sin nada (R3.4), cada uno
   con su descripción, su marca, su código y su precio de venta con los decimales del paso (R2.3), o
   «sin precio» o «sin costo» (R2.4), igual para todos: elegir el margen se hace en la ficha. Con «Ver
@@ -69,7 +71,9 @@ segunda opción de Catálogo.
 - Su descripción, su marca, el código de su proveedor y su código de barras.
 - La unidad y el IVA (R1.2, R1.3), y si el IVA lo puso alguien a mano.
 - El precio de venta, con los decimales del paso, o «sin precio» o «sin costo» (R2.4).
-- Si está dado de baja: «Dado de baja desde la lista del <fecha>» (R1.6).
+- Si está dado de baja: «Dado de baja» (R1.6). Con «Ver costos», desde cuándo: «Dado de baja desde
+  la lista del <fecha>» (la fecha de la lista o, si no tiene, la de cuando se aplicó), o «Dado de
+  baja: su proveedor se dio de baja».
 - Con «Ver costos»:
   - el margen;
   - el proveedor, con un acceso a su pantalla (08 · pantalla 4);
@@ -100,7 +104,8 @@ segunda opción de Catálogo.
 
 **Teclado (computadora):**
 
-- Mayús + 1 a 5 eligen el margen rápido de esa tecla.
+- Alt + 1 a 5 eligen el margen rápido de esa tecla (con Alt, porque se pueden apretar mientras se
+  escribe: Mayús + 2 es la comilla).
 - Alt + M lleva a la caja del margen: Enter guarda y Esc vuelve a la búsqueda.
 - Alt + U y Alt + I llevan a las opciones de la unidad y del IVA: ← → las recorren y Enter elige.
 - F1 pliega y despliega «Así se calcula».

@@ -48,7 +48,7 @@ programada; **a2**, las pantallas, por escribir. Abajo, lo confirmado que no est
 - **Permisos:** «Cambiar márgenes» y «Cambiar los datos de un producto» (la unidad y el IVA); con
   «Ver costos» (08 · R1.2) se ven el margen, los proveedores, los costos y «Así se calcula», y sin
   él, solo el precio de venta (R4.1). Ver el catálogo y los precios de venta pide solo la sesión.
-- **Teclado en la computadora:** ↑ ↓ cambian de producto, Mayús + 1 a 5 eligen el margen y F1
+- **Teclado en la computadora:** ↑ ↓ cambian de producto, Alt + 1 a 5 eligen el margen y F1
   pliega «Así se calcula».
 
 - **Todo proveedor manda su lista:** sin lista no se sabe qué se va a facturar, así que no hay
