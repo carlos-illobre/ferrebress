@@ -2,7 +2,7 @@
 // apenas se elige, lo que ya trae su renglón; con el elegido quieto 150 ms, la ficha entera (con ↓
 // apretada no se piden fichas una tras otra). Los cambios se guardan al elegir; el precio nuevo de un
 // margen se calcula en el momento, sin esperar al servidor (R2.7), y vuelve a como estaba si no se
-// guardó. Sin conexión o sin el permiso, nada se toca.
+// guardó. Sin conexión o sin el permiso, nada se toca; sin conexión, se ve apagado.
 import {
   marginRange,
   type Product,
@@ -33,7 +33,8 @@ export type Sheet = {
   gone: () => void;
 };
 
-type Detail = { id: string; product?: Product; failed?: boolean };
+// Con qué «Ver costos» se pidió: si cambia, la que había se descarta (diseño § 3).
+type Detail = { id: string; costs: boolean; product?: Product; failed?: boolean };
 
 // Si la ficha trajo el producto más nuevo que su renglón de la lista (otra persona lo cambió).
 const newer = (row: ProductRow | undefined, product: Product) =>
@@ -46,12 +47,13 @@ type Got = Awaited<ReturnType<typeof catalogApi.product>>;
 
 // Lo que llegó de la ficha pedida: el producto (y a la lista, si es más nuevo), ya no está o no se pudo.
 function received(sheet: Sheet, asked: string, result: Got, put: (detail: Detail) => void) {
+  const { costs } = sheet.may;
   if (result.ok) {
     if (newer(sheet.row, result.data)) sheet.changed(result.data);
-    return put({ id: asked, product: result.data });
+    return put({ id: asked, costs, product: result.data });
   }
   if (result.error === 'not-found') return sheet.gone();
-  put({ id: asked, failed: true });
+  put({ id: asked, costs, failed: true });
 }
 
 function useDetail(sheet: Sheet) {
@@ -67,11 +69,15 @@ function useDetail(sheet: Sheet) {
       (result) => result && received(sheet, asked, result, setDetail),
     );
   }, [asked, sheet.may.costs, sheet.may.margins, round]);
-  const mine = detail?.id === sheet.id ? detail : undefined;
+  const mine = detail?.id === sheet.id && detail?.costs === sheet.may.costs ? detail : undefined;
   return {
     detail: mine,
     put: (row: ProductChangeResponse) =>
-      setDetail({ id: row.id, product: { ...(mine?.product as Product), ...row } }),
+      setDetail({
+        id: row.id,
+        costs: sheet.may.costs,
+        product: { ...(mine?.product as Product), ...row },
+      }),
     retry: () => setRound(round + 1),
   };
 }
@@ -116,12 +122,14 @@ function useShown(sheet: Sheet) {
   return {
     shown: base && optimistic ? withMargin(base, optimistic.margin, stepCents) : base,
     stepCents,
+    // Un margen en camino: hasta que contesta, no se manda otro (lo de antes sería el que no se guardó).
+    saving: !!optimistic,
     ...{ detail, put, retry, setPending },
   };
 }
 
 export function useProduct(sheet: Sheet) {
-  const { shown, stepCents, detail, put, retry, setPending } = useShown(sheet);
+  const { shown, stepCents, saving, detail, put, retry, setPending } = useShown(sheet);
   // local: lo que se dice de un cambio que no se guardó, en la ficha que se mira
   const [said, setSaid] = useState<{ id: string; text: string }>();
   const id = sheet.id as string;
@@ -133,7 +141,7 @@ export function useProduct(sheet: Sheet) {
   const changes = changesOf({ id, apply, say, gone: sheet.gone });
   // Lo que se puede tocar: con conexión, con el producto a la vista y con el permiso de cada cosa.
   const touchable = sheet.live ? shown : undefined;
-  const marginOf = sheet.may.margins ? touchable : undefined;
+  const marginOf = sheet.may.margins && !saving ? touchable : undefined;
   const dataOf = sheet.may.products ? touchable : undefined;
   const setMargin = async (margin: number | null) => {
     if (!marginOf || marginOf.margin === margin) return;
@@ -149,6 +157,8 @@ export function useProduct(sheet: Sheet) {
     lines: shown && sheetLines(shown, stepCents, sheet.may.costs),
     ...{ loadFailed: !!detail?.failed, retryProduct: retry },
     said: said && said.id === sheet.id ? said.text : undefined,
+    // Con «Cambiar márgenes» los márgenes se ven; se tocan con conexión y sin otro en camino.
+    showsMargin: sheet.may.margins && !!shown,
     ...{ canMargin: !!marginOf, canData: !!dataOf, setMargin, ...box },
     setUnit: (unit: Unit) => {
       if (dataOf && dataOf.unit !== unit) void changes.unit(dataOf.unit, unit);

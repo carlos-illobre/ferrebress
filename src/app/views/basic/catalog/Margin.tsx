@@ -1,7 +1,8 @@
 // El margen en la ficha (07 · R2.1, R2.7; pantalla 2), con «Ver costos»: el de ahora y, con «Cambiar
 // márgenes», los cinco rápidos con el precio que daría cada uno (Alt + 1 a 5) y otro escrito a mano
 // (Alt + M: Enter guarda y Esc vuelve a la búsqueda), o sacarlo. Todo va marcado, para que la captura
-// y los pasos de «Algo salió mal» no digan el margen (00 · R9.4).
+// y los pasos de «Algo salió mal» no digan el margen (00 · R9.4). Sin conexión, o con otro margen en
+// camino, se ven apagados.
 import { useEffect, useRef } from 'preact/hooks';
 import { catalogTexts as texts, type Products as View } from '../../../modules/catalog/model.ts';
 import { privateProps } from '../../../platform/view/private.ts';
@@ -19,6 +20,7 @@ function Quick({ view }: { view: View }) {
           class="lists-chip"
           data-mark=""
           aria-pressed={option.chosen}
+          disabled={!product.canMargin}
           onClick={() => void product.setMargin(option.margin)}
         >
           {option.label}
@@ -55,10 +57,11 @@ function Other({ view }: { view: View }) {
           inputMode="numeric"
           autocomplete="off"
           value={product.marginText}
+          disabled={!product.canMargin}
           onInput={(event) => product.typeMargin(event.currentTarget.value)}
         />
       </label>
-      <button type="submit" class="lists-button">
+      <button type="submit" class="lists-button" disabled={!product.canMargin}>
         {texts.saveMargin}
       </button>
       <button
@@ -74,6 +77,7 @@ function Other({ view }: { view: View }) {
           type="button"
           class="lists-button"
           data-mark=""
+          disabled={!product.canMargin}
           onClick={() => void product.setMargin(null)}
         >
           {texts.removeMargin}
@@ -90,8 +94,8 @@ export function Margin({ view }: { view: View }) {
       <p>
         <span>{texts.margin}</span> <b {...privateProps()}>{product.lines?.costs?.margin}</b>
       </p>
-      {product.canMargin && <Quick view={view} />}
-      {product.canMargin && <Other view={view} />}
+      {product.showsMargin && <Quick view={view} />}
+      {product.showsMargin && <Other view={view} />}
     </section>
   );
 }

@@ -5,6 +5,7 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { navigate } from '../../../platform/router.ts';
+import { online } from '../../../platform/server/api.ts';
 import { held } from '../../../testing/fake-server.ts';
 import {
   detail,
@@ -61,17 +62,32 @@ describe('Catálogo → Productos de a páginas y con la marca', () => {
     act(() => seen?.());
     fireEvent.click(await screen.findByRole('button', { name: 'Ver más' }));
     await screen.findByText('Martillo carpintero');
-    // Que no se vea no trae nada; mientras se pide una, no se pide otra; la que no llegó se vuelve a
-    // pedir al ver el último otra vez.
+    // Que no se vea no trae nada; mientras se pide una, no se pide otra; la que no llegó no se vuelve
+    // a pedir sola: lo dice y se pide con «Reintentar».
     act(() => seen?.(false));
+    act(() => {
+      seen?.();
+      seen?.();
+    });
+    expect(await screen.findByText('No se pudieron traer más productos.')).toBeTruthy();
     act(() => seen?.());
-    act(() => seen?.());
-    await waitFor(() => expect(sentAfter('p3')).toBe(1));
-    await new Promise((done) => setTimeout(done, 0));
-    act(() => seen?.());
+    expect(sentAfter('p3')).toBe(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
     await waitFor(() => expect(names()).toHaveLength(5));
     expect(sentAfter('p3')).toBe(2);
+    expect(screen.queryByText('No se pudieron traer más productos.')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Ver más' })).toBeNull();
+  });
+
+  it('sin conexión, la siguiente no se pide sola', async () => {
+    const server = openProducts({
+      [productsPath]: { body: page([rows[0] as never], { next: 'p2', total: 2 }) },
+    });
+    await screen.findByText('Arandela A12 plana');
+    act(() => online.set(false));
+    act(() => seen?.());
+    act(() => online.set(true));
+    expect(server.sent.filter((one) => one.path.includes('after='))).toEqual([]);
   });
 
   it('catalog-E31: el producto cambiado desde la ficha se queda en su lugar', async () => {

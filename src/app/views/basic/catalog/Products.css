@@ -143,6 +143,13 @@
   .catalog-more {
     justify-self: center;
   }
+  .catalog-more-failed {
+    display: flex;
+    gap: var(--s3);
+    align-items: center;
+    justify-content: center;
+    color: var(--text-2);
+  }
   .catalog-empty {
     display: grid;
     gap: var(--s3);

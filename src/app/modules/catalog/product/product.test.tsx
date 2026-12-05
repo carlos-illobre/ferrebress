@@ -43,7 +43,7 @@ describe('La ficha de un producto', () => {
     const opened = how.getAttribute('aria-expanded');
     fireEvent.click(how);
     expect(how.getAttribute('aria-expanded')).not.toBe(opened);
-    fireEvent.click(button('Ver la lista'));
+    fireEvent.click(button('De la lista del 14/08/2026'));
     expect(route.get().path).toBe('/catalog/lists/0190e000-0000-7000-8000-000000000003');
   });
 
@@ -84,7 +84,9 @@ describe('La ficha de un producto', () => {
     fireEvent.input(box, { target: { value: '150' } });
     fireEvent.click(button('Guardar el margen'));
     await waitFor(() => expect(server.bodies(`${productPath(3)}/margin`)).toHaveLength(1));
-    fireEvent.click(await within(sheet()).findByRole('button', { name: 'Sacar el margen' }));
+    // Hasta que contesta, no se manda otro.
+    await waitFor(() => expect(button('Sacar el margen')).toHaveProperty('disabled', false));
+    fireEvent.click(button('Sacar el margen'));
     await waitFor(() => expect(price()).toBe('sin precio'));
     expect(server.bodies(`${productPath(3)}/margin`)).toEqual([
       { before: 100, value: 150 },
@@ -164,13 +166,39 @@ describe('La ficha de un producto', () => {
     expect(screen.getAllByText('$ 7.000')).toHaveLength(2);
   });
 
-  it('sin «Cambiar márgenes» o sin conexión, el margen se ve pero no se toca', async () => {
+  it('sin «Cambiar márgenes», el margen se ve pero no los que lo cambian', async () => {
     open({}, only('price-lists.costs', 'catalog.products'));
     await within(sheet()).findByText('Ferretería Norte');
     expect(within(sheet()).queryByLabelText(/Otro margen/)).toBeNull();
+    expect(within(sheet()).queryByRole('button', { name: /^300 %/ })).toBeNull();
+  });
+
+  it('catalog-R6.2: sin conexión, todo se ve y nada se toca', async () => {
+    open();
+    await within(sheet()).findByText('Ferretería Norte');
     act(() => online.set(false));
-    await waitFor(() => expect(button('kg').hasAttribute('disabled')).toBe(true));
+    await waitFor(() => expect(button('kg')).toHaveProperty('disabled', true));
+    expect(button(/^300 %/)).toHaveProperty('disabled', true);
+    expect(within(sheet()).getByLabelText(/Otro margen/)).toHaveProperty('disabled', true);
+    expect(button('Sacar el margen')).toHaveProperty('disabled', true);
     act(() => online.set(true));
+    await waitFor(() => expect(button(/^300 %/)).toHaveProperty('disabled', false));
+  });
+
+  it('un margen en camino: no se manda otro hasta que conteste', async () => {
+    const server = open({ [`${productPath(3)}/margin`]: { held: new Promise(() => {}) } });
+    await within(sheet()).findByText('Ferretería Norte');
+    fireEvent.click(button(/^300 %/));
+    fireEvent.click(button(/^200 %/));
+    await waitFor(() => expect(server.bodies(`${productPath(3)}/margin`)).toHaveLength(1));
+    expect(button(/^200 %/)).toHaveProperty('disabled', true);
+    expect(server.bodies(`${productPath(3)}/margin`)).toEqual([{ before: 100, value: 300 }]);
+  });
+
+  it('la lista sin fecha se nombra sin ella', async () => {
+    const noDate = detail(rows[2] as never);
+    open({ [productPath(3)]: { body: { ...noDate, basis: { ...noDate.basis, listDate: null } } } });
+    expect(await within(sheet()).findByRole('button', { name: 'Ver la lista' })).toBeTruthy();
   });
 
   it('catalog-E17: sin «Ver costos», ni el margen ni el proveedor', async () => {

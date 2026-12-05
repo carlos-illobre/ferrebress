@@ -138,7 +138,7 @@ export function useProducts(productId: string | undefined) {
       ...{ openSupplier, openList: openReview },
       openLists: openSuppliers,
     },
-    ...{ reachedEnd: pages.reachedEnd, canShowMore: pages.canShowMore, showMore: pages.showMore },
+    ...moreOf(list),
     // En lo angosto, la lista o la ficha; en lo ancho, las dos (la lista queda montada siempre).
     ...{ narrow, listHidden: narrow && !!productId, sheetShown: !narrow || !!productId },
     ...{ live, online: list.online, fresh: !!pages.first.data, failed: pages.first.failed },
@@ -150,6 +150,19 @@ export function useProducts(productId: string | undefined) {
   };
   useScreen('catalog-products', model);
   return model;
+}
+
+// Las páginas siguientes: sin conexión, no se piden solas; la que no llegó, con «Reintentar».
+function moreOf({ online, pages }: ReturnType<typeof useList>) {
+  return {
+    reachedEnd: () => {
+      if (online) pages.reachedEnd();
+    },
+    canShowMore: pages.canShowMore,
+    showMore: pages.showMore,
+    moreFailed: pages.moreFailed,
+    retryMore: pages.retryMore,
+  };
 }
 
 function filtersOf({ filters }: ReturnType<typeof useList>) {

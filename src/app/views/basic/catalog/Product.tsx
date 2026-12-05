@@ -78,14 +78,14 @@ function Costs({ view }: { view: View }) {
       <dt>{texts.cost}</dt>
       <dd {...privateProps()}>{costs.cost}</dd>
       {costs.listId && (
-        <dd>
+        <dd class="product-list">
           <button
             type="button"
             class="lists-link"
             data-mark=""
             onClick={() => view.openList(costs.listId as string)}
           >
-            {texts.openList}
+            {costs.list}
           </button>
         </dd>
       )}

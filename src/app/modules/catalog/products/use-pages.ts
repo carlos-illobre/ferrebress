@@ -1,11 +1,11 @@
 // Las páginas de la lista (diseño de la aplicación de 07, § 1): la primera, espejada y la misma para
 // los dos dispositivos; las siguientes, de cada uno (no viajan por el espejo, que tiene un tope), con
 // la búsqueda que las pidió: una de otra búsqueda se descarta. Llegan solas de a una al ver el último
-// renglón, hasta 500; después, con «Ver más», cada 500 (E30). Lo cambiado desde la ficha se queda en
+// renglón, hasta 500; después, con «Ver más», cada 500 (E30). Una que no llega se dice, con
+// «Reintentar», y no se vuelve a pedir sola. Lo cambiado desde la ficha se queda en
 // su lugar hasta la próxima búsqueda (E31).
 import type { ProductRow, ProductsPage } from '@ferrebress/shared/contracts/catalog';
-import { useState } from 'preact/hooks';
-import { useLatest } from '../../../platform/latest.ts';
+import { useRef, useState } from 'preact/hooks';
 import { useMirroredQuery } from '../../../platform/mirror/query.ts';
 import { catalogApi, type Search } from '../api.ts';
 import { catalogSchemas } from '../schemas.ts';
@@ -25,25 +25,32 @@ const freshMore = (from: ProductsPage): More => ({
 function useMore(search: Search, first: ProductsPage | undefined) {
   // local: las páginas siguientes son de cada dispositivo
   const [kept, setKept] = useState<More>();
-  // local: si se está pidiendo una, para pedirlas de a una
-  const [asking, setAsking] = useState(false);
-  const latest = useLatest();
+  // local: si se está pidiendo una, para pedirlas de a una; una referencia, así dos avisos en el mismo
+  // momento no piden dos
+  const asking = useRef(false);
+  // local: la página siguiente que no llegó, de esa primera página: no se vuelve a pedir sola
+  const [failed, setFailed] = useState<ProductsPage>();
   const more = first && (kept?.from === first ? kept : freshMore(first));
   const ask = async (now: More) => {
-    if (!now.next || asking) return;
-    setAsking(true);
-    const result = await latest(catalogApi.page(search, now.next));
-    setAsking(false);
-    if (!result?.ok) return;
+    if (!now.next || asking.current) return;
+    asking.current = true;
+    setFailed(undefined);
+    // Una que llega de otra búsqueda no se muestra: `more` es de la primera página de ahora.
+    const result = await catalogApi.page(search, now.next);
+    asking.current = false;
+    if (!result.ok) return setFailed(now.from);
     setKept({ ...now, rows: [...now.rows, ...result.data.products], next: result.data.next });
   };
+  const moreFailed = !!first && failed === first;
   return {
     more,
-    asking,
-    // Se ve el último renglón: la siguiente, sola, mientras no se llegó al tope.
+    moreFailed,
+    // Se ve el último renglón: la siguiente, sola, mientras no se llegó al tope ni falló.
     reachedEnd: (rows: number) => {
-      if (more && rows < more.limit) void ask(more);
+      if (more && rows < more.limit && !moreFailed) void ask(more);
     },
+    // «Reintentar» la que no llegó.
+    retryMore: () => void ask(more as More),
     // «Ver más»: otros tantos. Solo se ofrece con la primera página, que trae `more`.
     showMore: () => {
       const now = more as More;
@@ -57,7 +64,7 @@ export function usePages(search: Search, key: string) {
     mode: 'forward',
     schema: catalogSchemas.page,
   });
-  const { more, asking, reachedEnd, showMore } = useMore(search, first.data);
+  const { more, moreFailed, reachedEnd, retryMore, showMore } = useMore(search, first.data);
   // local: lo cambiado desde la ficha, de esta búsqueda
   const [changed, setChanged] = useState({ key, rows: new Map<string, ProductRow>() });
   const ours = changed.key === key ? changed.rows : new Map<string, ProductRow>();
@@ -68,7 +75,8 @@ export function usePages(search: Search, key: string) {
   return {
     first,
     rows,
-    asking,
+    moreFailed,
+    retryMore,
     reachedEnd: () => reachedEnd(rows.length),
     // «Ver más», cuando hay más y ya no llegan solas.
     canShowMore: !!more?.next && rows.length >= more.limit,

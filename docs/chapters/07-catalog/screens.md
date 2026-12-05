@@ -13,7 +13,7 @@ Valen para todas, salvo que se diga otra cosa:
   computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», sin poder cambiar nada, R6.2) y vacía (dice qué hacer).
+  «Reintentar», R6.2: todo a la vista y apagado, sin poder cambiar nada) y vacía (dice qué hacer).
 - **Se espejan** con el celular y la computadora vinculados: lo buscado, los filtros y el producto
   elegido (R6.1). También cerrar la ficha: «atrás» en el celular deja a la computadora en «Elegí un
   producto».
@@ -88,7 +88,8 @@ segunda opción de Catálogo.
 - Con «Cambiar márgenes» (R2.7): elegir uno de los cinco márgenes rápidos de Administración, cada uno
   con el precio que daría, o escribir otro, entero de 1 a 10.000 (E09: «Un número entero de 1 a
   10.000»). Se guarda al elegirlo, con «Deshacer» durante 5 segundos, y el precio nuevo se ve en
-  menos de 100 ms.
+  menos de 100 ms. Mientras se guarda, los márgenes se ven apagados.
+- Con «Cambiar márgenes», si tiene margen: «Sacar el margen», que lo deja «sin precio» (R2.1).
 - Con «Cambiar los datos de un producto» (R1.4): cambiar la unidad o el IVA, de su lista. Se guarda al
   elegirlo, con «Deshacer» durante 5 segundos; «Deshacer» deja el IVA como estaba, de la lista o
   puesto a mano.

@@ -1,5 +1,6 @@
-// La caja de la marca (07 · pantalla 1, R3.4): sugiere las del catálogo mientras se escribe, en una
-// lista que se recorre con ↑ ↓ sin salir de la caja; elegir una filtra. Vaciarla, o la ×, la saca.
+// La caja de la marca (07 · pantalla 1, R3.4): sugiere las del catálogo mientras se escribe; tocar una,
+// o ↓ sin salir de la caja (que toca la primera, la regla del buscador con su lista), la elige y
+// filtra. Vaciarla, o la ×, la saca.
 import { catalogTexts as texts, type Products as View } from '../../../modules/catalog/model.ts';
 import { Icon } from '../ui/icon/Icon.tsx';
 

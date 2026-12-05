@@ -148,4 +148,21 @@ describe('la dirección espejada', () => {
     expect(route.get().path).toBe('/mas');
     unbind();
   });
+
+  it('pasar a otro de la misma lista, o volver a la lista, reemplaza el paso; abrir uno lo agrega', () => {
+    const remote = createMirror();
+    remote.attach({ leader: true, over: 'direct', send: () => {} });
+    const unbind = bindRoute(remote, () => true);
+    navigate('/catalog');
+    const steps = history.length;
+    const arrive = (path: string, c: number) =>
+      remote.receive([{ k: 'frame.route', v: { path, search: '' }, c, l: false }]);
+    arrive('/catalog/products/a', 2000);
+    expect(history.length).toBe(steps + 1);
+    arrive('/catalog/products/b', 2001);
+    arrive('/catalog', 2002);
+    expect(history.length).toBe(steps + 1);
+    expect(route.get().path).toBe('/catalog');
+    unbind();
+  });
 });

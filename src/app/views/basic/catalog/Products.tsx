@@ -81,35 +81,56 @@ function Rows({ view }: { view: View }) {
   const chosen = useRef<HTMLButtonElement>(null);
   useEffect(() => chosen.current?.scrollIntoView?.({ block: 'nearest' }), [view.chosen]);
   return (
-    <div id={listId} class="catalog-rows" role="listbox" aria-label={texts.back}>
-      {view.rows.map((row, index) => (
-        <button
-          key={row.id}
-          type="button"
-          role="option"
-          class={row.priced ? 'catalog-row' : 'catalog-row catalog-unpriced'}
-          data-mark=""
-          aria-selected={row.id === view.chosen}
-          ref={(element) => {
-            if (row.id === view.chosen) chosen.current = element;
-            if (index === view.rows.length - 1) seen(element);
-          }}
-          onClick={() => view.choose(row.id)}
-        >
-          <span class="catalog-row-name">{row.description}</span>
-          <span class="catalog-row-more">
-            {row.code}
-            {row.brand && ` · ${row.brand}`}
-          </span>
-          <span class="catalog-row-price">{row.price}</span>
-          {row.margin && (
-            <span class="catalog-row-margin" {...privateProps()}>
-              {row.margin}
+    <>
+      <div id={listId} class="catalog-rows" role="listbox" aria-label={texts.back}>
+        {view.rows.map((row) => (
+          <button
+            key={row.id}
+            type="button"
+            role="option"
+            class={row.priced ? 'catalog-row' : 'catalog-row catalog-unpriced'}
+            data-mark=""
+            aria-selected={row.id === view.chosen}
+            ref={(element) => {
+              if (row.id === view.chosen) chosen.current = element;
+            }}
+            onClick={() => view.choose(row.id)}
+          >
+            <span class="catalog-row-name">{row.description}</span>
+            <span class="catalog-row-more">
+              {row.code}
+              {row.brand && ` · ${row.brand}`}
             </span>
-          )}
+            <span class="catalog-row-price">{row.price}</span>
+            {row.margin && (
+              <span class="catalog-row-margin" {...privateProps()}>
+                {row.margin}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+      {/* vista: llegar acá pide la página que sigue; queda fija, así no se arma de nuevo en cada vuelta */}
+      <div ref={seen} aria-hidden="true" class="catalog-end" />
+    </>
+  );
+}
+
+function More({ view }: { view: View }) {
+  if (view.moreFailed)
+    return (
+      <div class="catalog-more-failed" role="alert">
+        <span>{texts.moreFailed}</span>
+        <button type="button" class="lists-button" data-mark="" onClick={view.retryMore}>
+          {texts.retry}
         </button>
-      ))}
-    </div>
+      </div>
+    );
+  if (!view.canShowMore) return null;
+  return (
+    <button type="button" class="lists-button catalog-more" data-mark="" onClick={view.showMore}>
+      {texts.more}
+    </button>
   );
 }
 
@@ -122,16 +143,7 @@ function List({ view }: { view: View }) {
     <div class={view.live ? 'catalog-body' : 'catalog-body catalog-stale'}>
       <Stale screen="catalog-products" view={view} texts={texts} />
       {view.nothing ? <Nothing view={view} /> : <Rows view={view} />}
-      {view.canShowMore && (
-        <button
-          type="button"
-          class="lists-button catalog-more"
-          data-mark=""
-          onClick={view.showMore}
-        >
-          {texts.more}
-        </button>
-      )}
+      <More view={view} />
     </div>
   );
 }
@@ -155,6 +167,7 @@ function Finder({ view }: { view: View }) {
       aria-controls={listId}
       data-slash=""
       data-clear=""
+      data-autofocus=""
     />
   );
 }

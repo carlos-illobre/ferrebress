@@ -37,7 +37,10 @@ nada. Corregido con la [revisión del diseño](catalog-app-design-review.md) y l
     descarta si ya no es la de ahora), sin repetir productos (por `id`). No viajan por el espejo: así
     el espejo no se pasa de su tope de 64 KB, y el otro dispositivo las pide si llega al final;
   - la página siguiente sale sola al ver el último renglón, de a una, hasta 500 renglones; después, un
-    botón «Ver más» (cada 500). Así una lista que se ve entera no pide páginas sin fin.
+    botón «Ver más» (cada 500). Así una lista que se ve entera no pide páginas sin fin. Lo que se
+    observa es una marca fija después del último renglón, que no se vuelve a armar en cada dibujo.
+    Una página que no llegó no se vuelve a pedir sola: dice «No se pudieron traer más productos.»
+    con «Reintentar». Sin conexión, no se pide.
 - **Lo cambiado se queda en su lugar** (E31): un mapa local `id → renglón` con cada producto cambiado
   desde la ficha (o que la ficha trajo más nuevo), que se aplica al mostrar la lista, hasta la próxima
   búsqueda o filtro. No viaja entero por el espejo: el otro dispositivo ve el cambio en su ficha.
@@ -92,8 +95,10 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
   tarea 2). Con lo que contesta:
   - `200`: la ficha junta el renglón que llega con lo que ya tenía y vuelve a calcular la cuenta; el
     aviso con «Deshacer» durante 5 s manda otro cambio con `before` igual al nuevo; el del IVA, con
-    `manual` como estaba (R1.4). Un cambio nuevo del mismo dato saca el «Deshacer» anterior: hay uno
-    solo por dato, el último;
+    `manual` como estaba (R1.4). El aviso es uno solo para toda la aplicación: un cambio nuevo, del
+    mismo dato o de otro, saca el «Deshacer» anterior, aunque no hayan pasado los 5 s. Un margen en
+    camino apaga los demás hasta que contesta: si no, el segundo mandaría como `before` el primero,
+    que todavía no se guardó, y el servidor diría «Lo cambió otra persona recién»;
   - `409 product-changed`: el producto de ahora y «Lo cambió otra persona recién: ahora dice <valor>»
     (R1.5, E04);
   - `409 list-applying`: «Se está aplicando una lista de este proveedor: probá en un momento»;
@@ -104,9 +109,11 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
   así no parece que el producto no tiene proveedor ni cuenta.
 - **Lo que ve cada uno:** el servidor no manda lo que no se ve (R4.1). El modelo, además, muestra el
   margen, el costo, el proveedor y «Así se calcula» solo si la persona tiene «Ver costos» **ahora**:
-  si se lo quitan con la pantalla abierta, desaparecen en el momento, se descarta lo que había (la
-  lista, lo cambiado, la ficha y lo último que se vio) y se pide de nuevo. Sin «Cambiar márgenes» o
-  «Cambiar los datos de un producto», el dato se ve y no se toca; sin conexión, nada se toca.
+  si se lo quitan con la pantalla abierta, desaparecen en el momento, se descarta lo cambiado, la
+  ficha (que guarda con qué «Ver costos» se pidió) y lo último que se vio, y se pide de nuevo. La
+  primera página queda en memoria hasta que llega la nueva, sin mostrar lo de costos. Sin «Cambiar
+  márgenes», los márgenes rápidos y «Otro margen» no están; sin «Cambiar los datos de un producto»,
+  el dato se ve y no se toca; sin conexión, todo se ve apagado y nada se toca.
 - **Lo último que se vio** vive en la memoria de la pestaña (`useLastSeen`, por persona), para que al
   abrir Catálogo sin conexión se vea en gris con su hora (E22). **Nada del catálogo se guarda en el
   dispositivo** (ni `localStorage` ni IndexedDB).

@@ -120,6 +120,10 @@
   .product-costs dd {
     margin: 0;
   }
+  /* La lista del costo, debajo del costo: sin rótulo, en la columna de los valores. */
+  .product-costs .product-list {
+    grid-column: 2;
+  }
   .product-how-toggle {
     justify-self: start;
     display: inline-flex;

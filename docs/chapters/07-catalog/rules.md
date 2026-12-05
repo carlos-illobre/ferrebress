@@ -48,6 +48,8 @@ diseño técnico; b y c, por escribir.
 
 - **R2.1** **El margen** es uno de los cinco márgenes rápidos de Administración (06 · R4) o un
   porcentaje entero de 1 a 10.000 escrito a mano. Un producto nuevo no tiene margen (08 · R7.2).
+  «Sacar el margen» lo deja sin margen, y por eso «sin precio» (R2.4), con «Deshacer» como cualquier
+  cambio.
 - **R2.2** **El precio de venta** es costo × (1 + margen) × (1 + IVA), con el margen sobre el costo
   sin IVA, redondeado para arriba al múltiplo del paso de Administración (06 · R3). Con costo
   $ 1.500, margen 100 % e IVA 21 %, da $ 3.630, que con el paso de $ 1.000 se cobra $ 4.000.
@@ -63,7 +65,8 @@ diseño técnico; b y c, por escribir.
   cuenta (08 · R3.4), el margen, el IVA y el redondeo.
 - **R2.7** **Cambiar el margen** pide «Cambiar márgenes», que incluye «Ver costos» (08 · R1.2): quien
   elige un margen ve el costo sobre el que lo pone. Se guarda al cambiarlo, con «Deshacer» durante 5
-  segundos, y el precio nuevo se ve en menos de 100 ms. Dos personas a la vez: R1.5.
+  segundos, y el precio nuevo se ve en menos de 100 ms. Mientras uno se guarda, no se elige otro: así
+  el segundo no sale del primero, que todavía no se guardó. Dos personas a la vez: R1.5.
 
 ## 3. Buscar
 

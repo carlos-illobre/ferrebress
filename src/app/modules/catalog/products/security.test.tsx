@@ -1,9 +1,10 @@
 // Catálogo → Productos desde el lado de quien abusa (diseño de la aplicación de 07, § 8): quitar «Ver
-// costos» con la pantalla abierta lo saca en el momento y lo vuelve a pedir; ↓ apretada no pide una
+// costos» con la pantalla abierta lo saca en el momento, descarta la ficha y la vuelve a pedir; ↓ apretada no pide una
 // ficha por tecla; lo buscado sale con el tope del contrato.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { navigate } from '../../../platform/router.ts';
+import { topScreen } from '../../../platform/screens.ts';
 import { sessionClosed } from '../../../platform/server/api.ts';
 import { keyboardForEachTest } from '../../../testing/keyboard.ts';
 import {
@@ -18,6 +19,7 @@ import {
   sheet,
 } from '../../../views/basic/catalog/products-kit.tsx';
 import { person } from '../../sign-in/index.ts';
+import type { Products } from '../model.ts';
 
 const search = () => screen.getByRole('searchbox', { name: /Buscar/ });
 
@@ -25,9 +27,9 @@ describe('Catálogo → Productos, a prueba de abusos', () => {
   keyboardForEachTest();
   afterEach(() => navigate('/', { replace: true }));
 
-  it('quitar «Ver costos» con la pantalla abierta saca el margen y el proveedor, y los pide de nuevo', async () => {
+  it('quitar «Ver costos» con la pantalla abierta descarta la ficha que había y la pide de nuevo', async () => {
     const server = openProducts(
-      { [productPath(3)]: { body: detail(rows[2] as never) } },
+      { [productPath(3)]: [{ body: detail(rows[2] as never) }, { held: new Promise(() => {}) }] },
       { path: `/catalog/products/${id(3)}` },
     );
     await within(sheet()).findByText('Ferretería Norte');
@@ -36,7 +38,14 @@ describe('Catálogo → Productos, a prueba de abusos', () => {
     act(() => person.set(only('catalog.products')));
     await waitFor(() => expect(within(sheet()).queryByText('Ferretería Norte')).toBeNull());
     expect(screen.queryByText('sin margen')).toBeNull();
+    // Mientras llega la nueva, lo que se muestra es el renglón: el proveedor ya no está.
+    expect((topScreen() as { model: () => Products }).model().product.shown).not.toHaveProperty(
+      'supplier',
+    );
     await waitFor(() => expect(asked()).toBeGreaterThan(before));
+    await waitFor(() =>
+      expect(server.sent.filter((one) => one.path === productPath(3))).toHaveLength(2),
+    );
   });
 
   it('con ↓ apretada se pide solo la ficha del producto en el que se queda', async () => {

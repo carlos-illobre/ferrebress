@@ -64,6 +64,12 @@ function costLines(product: Shown) {
     supplier: product.supplier ?? undefined,
     cost: product.cost ? formatPesos(BigInt(product.cost)) : texts.states['no-cost'],
     listId: product.basis?.listId,
+    // El acceso a la lista, con su fecha (pantalla 2).
+    list: product.basis
+      ? product.basis.listDate
+        ? texts.fromList(product.basis.listDate)
+        : texts.openList
+      : undefined,
   };
 }
 
