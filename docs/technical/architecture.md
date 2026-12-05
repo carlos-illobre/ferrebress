@@ -153,7 +153,11 @@ tiene que cumplir (el teclado, lo privado, los avisos, los textos, la accesibili
 `platform/view/` (ADR-019, «El contrato de la vista»). Cada módulo se baja recién cuando se abre
 (`platform/lazy.ts`). Lo que repiten varios modelos está una sola vez en `platform/`: si la pantalla
 es angosta, al día con la ventana (`narrow.ts`), quedarse con la respuesta del último pedido
-(`latest.ts`) y llamar desde un efecto a la función de ahora (`current.ts`).
+(`latest.ts`), esperar a que lo escrito se asiente antes de pedir (`settled.ts`) y llamar desde un
+efecto a la función de ahora (`current.ts`). Guardar al elegir, sin botón «Guardar», con el valor que
+se vio y «Deshacer» durante un rato, es una sola pieza (`view/save-choice.ts`); y una vista avisa al
+modelo que se ve el último renglón de una lista larga con `useSeen` (`view/page.ts`), para traer la
+página siguiente.
 
 **Lo que se ve vive en valores con nombre.** La dirección, lo abierto encima (una hoja, un detalle,
 una confirmación), lo escrito en un buscador o en un campo, lo elegido y lo que trajo el servidor para

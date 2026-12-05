@@ -1,0 +1,58 @@
+// Catálogo → Productos desde el lado de quien abusa (diseño de la aplicación de 07, § 8): quitar «Ver
+// costos» con la pantalla abierta lo saca en el momento y lo vuelve a pedir; ↓ apretada no pide una
+// ficha por tecla; lo buscado sale con el tope del contrato.
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
+import { afterEach, describe, expect, it } from 'vitest';
+import { navigate } from '../../../platform/router.ts';
+import { keyboardForEachTest } from '../../../testing/keyboard.ts';
+import {
+  detail,
+  id,
+  only,
+  openProducts,
+  productPath,
+  productsPath,
+  rows,
+  sheet,
+} from '../../../views/basic/catalog/products-kit.tsx';
+import { person } from '../../sign-in/index.ts';
+
+const search = () => screen.getByRole('searchbox', { name: /Buscar/ });
+
+describe('Catálogo → Productos, a prueba de abusos', () => {
+  keyboardForEachTest();
+  afterEach(() => navigate('/', { replace: true }));
+
+  it('quitar «Ver costos» con la pantalla abierta saca el margen y el proveedor, y los pide de nuevo', async () => {
+    const server = openProducts(
+      { [productPath(3)]: { body: detail(rows[2] as never) } },
+      { path: `/catalog/products/${id(3)}` },
+    );
+    await within(sheet()).findByText('Ferretería Norte');
+    const asked = () => server.sent.filter((one) => one.path === productsPath).length;
+    const before = asked();
+    act(() => person.set(only('catalog.products')));
+    await waitFor(() => expect(within(sheet()).queryByText('Ferretería Norte')).toBeNull());
+    expect(screen.queryByText('sin margen')).toBeNull();
+    await waitFor(() => expect(asked()).toBeGreaterThan(before));
+  });
+
+  it('con ↓ apretada se pide solo la ficha del producto en el que se queda', async () => {
+    const server = openProducts();
+    await screen.findByText('Arandela A12 plana');
+    search().focus();
+    for (let n = 0; n < 3; n++)
+      fireEvent.keyDown(search(), { key: 'ArrowDown', code: 'ArrowDown' });
+    await waitFor(() => expect(server.sent.map((one) => one.path)).toContain(productPath(3)));
+    expect(server.sent.filter((one) => one.path.startsWith(`${productsPath}/`))).toHaveLength(1);
+  });
+
+  it('lo buscado sale con el tope del contrato, aunque se escriba más', async () => {
+    const server = openProducts();
+    await screen.findByText('Arandela A12 plana');
+    fireEvent.input(search(), { target: { value: `${'a'.repeat(100)}<>"'` } });
+    await waitFor(() =>
+      expect(server.sent.map((one) => one.path)).toContain(`${productsPath}?q=${'a'.repeat(80)}`),
+    );
+  });
+});

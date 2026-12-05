@@ -49,8 +49,8 @@ nada. Corregido con la [revisión del diseño](catalog-app-design-review.md) y l
   calcula», los márgenes rápidos, la baja) se pide cuando el elegido se queda quieto 150 ms. Con ↓
   apretada no se piden fichas una tras otra.
 - **Las cuentas de la pantalla salen del código común:** el precio con `priceText`, la cuenta del costo
-  con `stepsLines` (que pasa de `price-lists/review/rules.ts` a `src/shared/pricing/`, para las dos
-  pantallas) y la del precio con `salePrice`; los márgenes rápidos con su precio, con `salePrice` y el
+  con `stepsLines` (la misma de ver qué cambia, que `price-lists` ofrece por su `index.ts`) y la del
+  precio con `salePrice`; los márgenes rápidos con su precio, con `salePrice` y el
   paso de ahora (E32).
 
 ## 2. Lo que cambia en el servidor
@@ -72,10 +72,9 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
 
 | Archivo | Qué hace |
 |---|---|
-| `index.ts` | Lo que va en el arranque: las pestañas de Catálogo |
 | `api.ts`, `schemas.ts` | Las llamadas y la forma de lo que se espeja. La lista se pide con una sola función (lo buscado, los filtros, `after` → la página): en 15b se cambia por el índice local sin tocar el modelo |
 | `settings.ts` | La espera de 150 ms, los 500 renglones antes de «Ver más», los 5 s de «Deshacer» |
-| `pages.ts` | Qué parte de Catálogo está abierta y qué producto, desde la dirección; abrir cada una |
+| `pages.ts` | Qué parte de Catálogo está abierta y qué producto, desde la dirección; abrir cada una; las pestañas y sus nombres |
 | `products/use-products.ts` | El modelo de la pantalla: lo buscado, los filtros, las páginas, lo cambiado, el elegido, y la ficha (de `product/`) |
 | `products/lines.ts` | Lo que dice cada renglón y arriba, sin tecnología |
 | `products/brands.ts` | Las sugerencias de marcas mientras se escribe, con la misma espera, sin espejo (son del que escribe) |
@@ -98,9 +97,11 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
   - `409 product-changed`: el producto de ahora y «Lo cambió otra persona recién: ahora dice <valor>»
     (R1.5, E04);
   - `409 list-applying`: «Se está aplicando una lista de este proveedor: probá en un momento»;
-  - `403`: qué permiso falta (R4.2); `404`: «Este producto ya no está» y, en la computadora, «Elegí un
-    producto»; `429`: «Muchos pedidos seguidos: esperá un momento»; otro error: «No se pudo guardar.
+  - `403`: qué permiso falta (R4.2); `404`: «Este producto ya no está» y la ficha se cierra (en la
+    computadora, «Elegí un producto»; en el celular, la lista); `429`: «Muchos pedidos seguidos: esperá un momento»; otro error: «No se pudo guardar.
     Probá de nuevo.».
+- **Si la ficha entera no llega,** lo dice con «Reintentar», también cuando ya se ve lo del renglón:
+  así no parece que el producto no tiene proveedor ni cuenta.
 - **Lo que ve cada uno:** el servidor no manda lo que no se ve (R4.1). El modelo, además, muestra el
   margen, el costo, el proveedor y «Así se calcula» solo si la persona tiene «Ver costos» **ahora**:
   si se lo quitan con la pantalla abierta, desaparecen en el momento, se descarta lo que había (la
@@ -113,8 +114,8 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
   lo ancho y plegado en lo angosto; no se espeja.
 - **Lo que cambia en `price-lists`:** `pageOf` reconoce `/catalog/suppliers` para Listas, y
   `openSuppliers` navega ahí (en `review.ts`, `actions.ts` y `supplier.ts`); `openSupplier` y
-  `openReview` salen por su `index.ts`, que es lo único que `catalog` puede importar de otro módulo.
-  `stepsLines` pasa a `src/shared/pricing/`.
+  `openReview` salen por su `index.ts`, que es lo único que `catalog` puede importar de otro módulo,
+  igual que `stepsLines`.
 
 ## 4. El teclado
 
@@ -137,10 +138,12 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
 |---|---|
 | `Slot.tsx` | Las pestañas Productos · Listas y la parte abierta; cada una se baja recién al abrirla |
 | `Products.tsx` | La búsqueda (combobox), los filtros, los números de arriba, la lista y, al lado o en lugar de la lista, la ficha |
-| `Product.tsx` | La ficha, en partes: los datos, el precio, el margen, el proveedor y la lista, «Así se calcula» |
+| `Product.tsx` | La ficha, en partes: los datos, el precio, el proveedor y la lista, «Así se calcula», la unidad y el IVA |
+| `Margin.tsx` | El margen: los rápidos con su precio, otro a mano y sacarlo |
+| `Brand.tsx` | La caja de la marca con sus sugerencias (combobox) |
 
 - Las piezas de siempre: el aviso de sin conexión, los botones y las opciones (`views/basic/ui/`).
-- Lo único que decide la vista es cuándo avisa que se ve el último renglón, y se lo pasa al modelo.
+- Lo único que decide la vista es cuándo se ve el último renglón (`useSeen`), y se lo avisa al modelo.
 - La captura de «Algo salió mal» tapa los importes que piden «Ver costos» (00 · R9.4): la vista marca
   esos lugares (`data-private`), como marca hoy los datos personales.
 
@@ -152,9 +155,10 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
 - **«Algo salió mal» (00 · R9.4):** la captura y los pasos tapan los importes marcados, y el aviso
   guardado se borra también cuando vence la sesión, no solo con «Salir». Vale para toda la aplicación,
   también las pantallas de 08.
-- **La pieza común de guardar al elegir:** el valor que se vio, «Deshacer», el choque y los textos de
-  error, que hoy están copiados en Administración (`saving.ts`) y en Listas (`supplier/fields.ts`):
-  pasan a la plataforma, y el catálogo es el tercero que la usa.
+- **La pieza común de guardar al elegir** (`platform/view/save-choice.ts`): manda el valor que se vio y
+  el nuevo, ofrece «Deshacer» y deja que quien la usa diga por qué no se guardó. La usan Listas
+  (`supplier/fields.ts`) y el catálogo. Administración sigue con lo suyo (`saving.ts`): sus ajustes se
+  validan antes de mandar, el redondeo pide confirmar y no lleva «Deshacer».
 
 ## 7. Metas de performance
 
@@ -199,18 +203,16 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
 | Seguridad | Quitar «Ver costos» con la pantalla abierta; un identificador que no es UUID en la dirección; lo buscado y la marca con signos raros y largos; lo que llega por el espejo pasado de los topes; ↓ apretada no pide una ficha por tecla; la captura sin importes |
 
 - **Las pruebas** son del modelo y de la pantalla con el servidor de mentira, en
-  `src/app/modules/catalog/`, y las capturas en `tests/screens/` (la lista con la ficha en la
-  computadora y la ficha en el celular).
-- **Cambian pruebas que ya existen:** `views/basic/catalog/slot.test.tsx`, `frame.test.tsx` y las de
-  `price-lists` que abren `/catalog` esperando Listas.
+  `src/app/modules/catalog/` (con su conductor, `views/basic/catalog/products-kit.tsx`), las de las
+  pestañas en `views/basic/catalog/slot.test.tsx`, y las capturas en `tests/screens/` (la lista con la
+  ficha en la computadora, y la lista y la ficha en el celular).
 - **Sin pruebas de punta a punta nuevas:** cada escenario se prueba con el servidor de mentira, y el
   servidor ya tiene las suyas (a1). Si hiciera falta alguna, se le dice a Carlos antes.
 
 ## 10. Tareas
 
-1. **Código común:** la regla del combobox en la navegación (§ 4), `useSettled`, la pieza de guardar al
-   elegir (§ 6) con Administración y Listas pasadas a ella, y `stepsLines` a `src/shared/pricing/`.
-   Independiente.
+1. **Código común:** la regla del combobox en la navegación (§ 4), `useSettled` y la pieza de guardar al
+   elegir (§ 6), con Listas pasada a ella. Independiente.
 2. **«Algo salió mal»:** tapar los importes marcados y borrar el aviso al vencer la sesión (00 · R9.4).
    Independiente.
 3. **El servidor** (§ 2): la baja y la cuenta en una lectura, los márgenes rápidos y el paso, las marcas
