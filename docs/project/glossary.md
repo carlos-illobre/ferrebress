@@ -37,6 +37,8 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Equivalencia | Que un producto es el mismo que otro; se anota al unir duplicados | `productEquivalence` |
 | Unir / separar | Juntar dos duplicados en uno, o deshacerlo | `merge` / `unmerge` |
 | Código de barras | El código impreso en el producto | `barcode` |
+| Cargado a mano | Un código de barras, una unidad o un IVA puesto por alguien, que las listas ya no tocan | `barcodeManual`, `vatManual` |
+| Cargarle un código a un producto | Guardar en un producto un código leído que ningún producto tenía | `assign` |
 | Unidad | Cómo se vende: por unidad, kilo, metro, litro | `unit` |
 | Fraccionado | Lo que se vende con decimales (por kilo, metro, litro) | `fractional` |
 | Ficha del producto | Todo lo de un producto en una pantalla | `productDetail` |

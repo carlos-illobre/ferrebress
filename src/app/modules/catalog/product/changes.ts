@@ -1,4 +1,5 @@
-// Los tres cambios de la ficha (07 · R1.4, R1.5, R2.7): el margen, la unidad y el IVA, con la pieza común
+// Los cambios de la ficha (07 · R1.4, R1.5, R2.7, R7.2): el margen, la unidad, el IVA y el código de
+// barras, con la pieza común
 // de guardar al elegir (el valor que se vio, «Deshacer» durante 5 s). Lo que contesta el servidor se
 // dice en la ficha: otra persona lo cambió recién (con el valor de ahora ya puesto), una lista de su
 // proveedor se está aplicando, falta un permiso, ya no está, muchos pedidos o no se pudo.
@@ -16,7 +17,7 @@ import { catalogSettings } from '../settings.ts';
 import { catalogTexts as texts } from '../texts.ts';
 import { vatText } from './lines.ts';
 
-export type Field = 'margin' | 'unit' | 'vat';
+export type Field = 'margin' | 'unit' | 'vat' | 'barcode';
 
 // Lo que la ficha le da a los cambios: el producto, cómo poner lo que llegó y cómo decir algo.
 export type ChangeDeps = {
@@ -32,6 +33,7 @@ export const valueText: Record<Field, (row: ProductChangeResponse) => string> = 
   margin: (row) => marginText(row.margin),
   unit: (row) => row.unit,
   vat: (row) => vatText(row.vat),
+  barcode: (row) => row.barcode ?? texts.noBarcode,
 };
 
 const missing = (refusal: Refusal) =>
@@ -83,7 +85,20 @@ export function changesOf(deps: ChangeDeps) {
   const vat = choiceOf<VatChoice>(deps, 'vat', (before, value) =>
     catalogApi.vat(id, { before: before.vat, value: value.vat, manual: value.manual }),
   );
+  // «Deshacer» deja el código como estaba (R7.3): si era el de la lista, se pide el de la lista.
+  type BarcodeChoice = { barcode: string | null; manual: boolean };
+  const barcode = choiceOf<BarcodeChoice>(deps, 'barcode', (before, value) =>
+    catalogApi.barcode(
+      id,
+      value.manual
+        ? { before: before.barcode, value: value.barcode }
+        : { before: before.barcode, fromList: true },
+    ),
+  );
   return {
+    // `value` ya pasado por barcodeOf (R7.1), o `null` para sacarlo.
+    barcode: (before: BarcodeChoice, value: string | null) =>
+      saveChoice(barcode(value ?? texts.noBarcode), before, { barcode: value, manual: true }),
     margin: (before: number | null, value: number | null) =>
       saveChoice(margin(marginText(value)), before, value),
     unit: (before: Unit, value: Unit) => saveChoice(unit(value), before, value),

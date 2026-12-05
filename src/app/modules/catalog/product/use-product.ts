@@ -20,6 +20,7 @@ import { catalogSettings } from '../settings.ts';
 import { catalogTexts as texts } from '../texts.ts';
 import { changesOf } from './changes.ts';
 import { type Shown, sheetLines } from './lines.ts';
+import { type BarcodeDeps, useBarcode } from './use-barcode.ts';
 
 export type Sheet = {
   id: string | undefined;
@@ -31,6 +32,9 @@ export type Sheet = {
   changed: (row: ProductRow) => void;
   // Ya no está.
   gone: () => void;
+  // El lector para la caja del código de este producto, y buscar un código (los repetidos, R7.4).
+  scan: (id: string, onCode: (code: string) => void) => void;
+  search: (text: string) => void;
 };
 
 // Con qué «Ver costos» se pidió: si cambia, la que había se descarta (diseño § 3).
@@ -39,9 +43,19 @@ type Detail = { id: string; costs: boolean; product?: Product; failed?: boolean 
 // Si la ficha trajo el producto más nuevo que su renglón de la lista (otra persona lo cambió).
 const newer = (row: ProductRow | undefined, product: Product) =>
   !!row &&
-  (['sale', 'state', 'margin', 'unit', 'vat', 'vatManual', 'cost'] as const).some(
-    (field) => row[field] !== product[field],
-  );
+  (
+    [
+      'sale',
+      'state',
+      'margin',
+      'unit',
+      'vat',
+      'vatManual',
+      'cost',
+      'barcode',
+      'barcodeManual',
+    ] as const
+  ).some((field) => row[field] !== product[field]);
 
 type Got = Awaited<ReturnType<typeof catalogApi.product>>;
 
@@ -129,17 +143,42 @@ function useShown(sheet: Sheet) {
   };
 }
 
+// Lo que llegó de un cambio: a la ficha y a la lista. Con otro código, la ficha se pide de nuevo, por
+// los productos que tienen el mismo (R7.4).
+function applier(
+  sheet: Sheet,
+  { detail, put, retry }: Pick<ReturnType<typeof useShown>, 'detail' | 'put' | 'retry'>,
+) {
+  return (row: ProductChangeResponse) => {
+    const recount = !!detail?.product && detail.product.barcode !== row.barcode;
+    put(row);
+    sheet.changed(row);
+    if (recount) retry();
+  };
+}
+
+// El código de barras: lo que dice, la caja y buscar los otros productos con el mismo (R7.4).
+function useBarcodeOf(sheet: Sheet, shown: Shown | undefined, deps: BarcodeDeps) {
+  return {
+    // Con el permiso, la caja, «Escanear el código» y «Sacar el código» (sin conexión, apagados).
+    showsBarcodeBox: sheet.may.products,
+    ...useBarcode(deps),
+    searchBarcode: () => shown?.barcode && sheet.search(shown.barcode),
+  };
+}
+
 export function useProduct(sheet: Sheet) {
   const { shown, stepCents, saving, detail, put, retry, setPending } = useShown(sheet);
   // local: lo que se dice de un cambio que no se guardó, en la ficha que se mira
   const [said, setSaid] = useState<{ id: string; text: string }>();
   const id = sheet.id as string;
   const say = (text: string | undefined) => setSaid(text === undefined ? undefined : { id, text });
-  const apply = (row: ProductChangeResponse) => {
-    put(row);
-    sheet.changed(row);
-  };
-  const changes = changesOf({ id, apply, say, gone: sheet.gone });
+  const changes = changesOf({
+    id,
+    apply: applier(sheet, { detail, put, retry }),
+    say,
+    gone: sheet.gone,
+  });
   // Lo que se puede tocar: con conexión, con el producto a la vista y con el permiso de cada cosa.
   const touchable = sheet.live ? shown : undefined;
   const marginOf = sheet.may.margins && !saving ? touchable : undefined;
@@ -156,6 +195,7 @@ export function useProduct(sheet: Sheet) {
   return {
     shown,
     lines: shown && sheetLines(shown, stepCents, sheet.may.costs),
+    ...useBarcodeOf(sheet, shown, { id, dataOf, changes, say, scan: sheet.scan }),
     ...{ loadFailed: !!detail?.failed, retryProduct: retry },
     // Lo que dice la ficha que no llegó.
     loadTexts: { ...texts, loadFailed: texts.productFailed },

@@ -31,6 +31,8 @@ export const keymap: Record<string, string> = {
   'catalog-products.unit': 'Alt+U',
   'catalog-products.vat': 'Alt+I',
   'catalog-products.how': 'F1',
+  'catalog-products.scan': 'Alt+E',
+  'catalog-products.barcode': 'Alt+K',
   // Catálogo → Listas (08 · pantalla 1).
   'price-lists-suppliers.retry': 'Alt+R',
   'price-lists-suppliers.add': 'Alt+N',

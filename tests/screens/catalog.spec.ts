@@ -31,6 +31,7 @@ const row = (n: number, description: string, more: Record<string, unknown> = {})
   unit: 'un.',
   vat: 210,
   vatManual: false,
+  barcodeManual: false,
   sale: '400000',
   state: 'priced',
   discontinued: false,
@@ -63,6 +64,9 @@ const product = {
   },
   raw: '363000',
   quickMargins: [300, 200, 100, 50, 25],
+  // El mismo código en otro producto (07 · R7.4).
+  sameBarcode: [{ id: id(6), description: 'Tarugo S8 con tope', discontinued: false }],
+  sameBarcodeMore: 0,
 };
 
 async function signedIn(page: Page) {
@@ -78,10 +82,14 @@ async function signedIn(page: Page) {
     });
   });
   await page.route('**/api/catalog/products?*', (route) =>
-    route.fulfill({ json: { products: rows, total: 3486, noPrice: 412, stepCents: 100_000 } }),
+    route.fulfill({
+      json: { products: rows, total: 3486, noPrice: 412, stepCents: 100_000, byCode: 0 },
+    }),
   );
   await page.route('**/api/catalog/products', (route) =>
-    route.fulfill({ json: { products: rows, total: 3486, noPrice: 412, stepCents: 100_000 } }),
+    route.fulfill({
+      json: { products: rows, total: 3486, noPrice: 412, stepCents: 100_000, byCode: 0 },
+    }),
   );
   await page.route(`**/api/catalog/products/${id(3)}`, (route) => route.fulfill({ json: product }));
   await page.clock.setFixedTime(now);
@@ -104,4 +112,48 @@ test('catalog: la lista en el celular, y tocar un producto abre su ficha', async
   await page.getByRole('option', { name: /Martillo/ }).click();
   await expect(page.getByText('Ferretería Norte')).toBeVisible();
   await expect(page).toHaveScreenshot('catalog-product-phone.png');
+});
+
+test('catalog: el código de barras en la ficha, en la computadora', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await signedIn(page);
+  await page.goto(`/catalog/products/${id(3)}`);
+  const barcode = page.locator('.product-barcode');
+  await barcode.scrollIntoViewIfNeeded();
+  await expect(barcode).toHaveScreenshot('catalog-barcode-desktop.png');
+});
+
+test('catalog: un código que ningún producto tiene, leído con el lector', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await signedIn(page);
+  await page.route('**/api/catalog/products?q=7790009999990', (route) =>
+    route.fulfill({
+      json: { products: [], total: 3486, noPrice: 412, stepCents: 100_000, byCode: 0 },
+    }),
+  );
+  await page.goto('/catalog');
+  await page.getByRole('button', { name: /^Escanear/ }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page).toHaveScreenshot('catalog-scanner-desktop.png');
+  await page.getByLabel('O escribí el código').fill('7790009999990');
+  await page.getByLabel('O escribí el código').press('Enter');
+  await expect(page.getByText('Ningún producto tiene el código 7790009999990')).toBeVisible();
+  await expect(page).toHaveScreenshot('catalog-none-has-desktop.png');
+});
+
+test('catalog: el modo de cargarle el código a un producto', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await signedIn(page);
+  await page.route('**/api/catalog/products?q=7790009999990', (route) =>
+    route.fulfill({
+      json: { products: [], total: 3486, noPrice: 412, stepCents: 100_000, byCode: 0 },
+    }),
+  );
+  await page.goto('/catalog');
+  await page.getByRole('button', { name: /^Escanear/ }).click();
+  await page.getByLabel('O escribí el código').fill('7790009999990');
+  await page.getByLabel('O escribí el código').press('Enter');
+  await page.getByRole('button', { name: 'Cargarlo a un producto' }).click();
+  await expect(page.getByText(/cargarle el código 7790009999990/)).toBeVisible();
+  await expect(page).toHaveScreenshot('catalog-assign-desktop.png');
 });

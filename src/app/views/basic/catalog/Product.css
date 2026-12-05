@@ -60,12 +60,24 @@
     font-size: 20px;
   }
   .product-margin,
+  .product-barcode,
   .product-how {
     display: grid;
     gap: var(--s2);
   }
-  .product-margin p {
+  .product-margin p,
+  .product-barcode p {
     margin: 0;
+  }
+  .product-same {
+    display: grid;
+    gap: var(--s1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .product-barcode-box input {
+    width: 14em;
   }
   .product-quick,
   .product-other {

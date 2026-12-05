@@ -10,6 +10,7 @@ import {
 } from '../../../modules/catalog/model.ts';
 import { useSeen } from '../../../platform/view/page.ts';
 import { privateProps } from '../../../platform/view/private.ts';
+import { useShortcutHints } from '../../../platform/view/shortcut-hints.ts';
 import { PhoneLight } from '../frame/index.ts';
 import { addShapes, Icon } from '../ui/icon/Icon.tsx';
 import { peopleShapes } from '../ui/icon/people-shapes.tsx';
@@ -18,6 +19,7 @@ import { Say } from '../ui/say/Say.tsx';
 import { Search } from '../ui/search/Search.tsx';
 import { Stale } from '../ui/stale/Stale.tsx';
 import { Brand } from './Brand.tsx';
+import { Assigning, Notice } from './Codes.tsx';
 import { Product } from './Product.tsx';
 import '../ui/parts/parts.css';
 import './Products.css';
@@ -94,7 +96,9 @@ function Rows({ view }: { view: View }) {
             ref={(element) => {
               if (row.id === view.chosen) chosen.current = element;
             }}
-            onClick={() => view.choose(row.id)}
+            // Con el mouse o el dedo (no con ↑ ↓, que tocan sin puntero): mientras se elige a qué
+            // producto cargarle un código, lo carga.
+            onClick={(event) => view.choose(row.id, event.detail > 0)}
           >
             <span class="catalog-row-name">{row.description}</span>
             <span class="catalog-row-more">{row.more}</span>
@@ -151,32 +155,50 @@ function Finder({ view }: { view: View }) {
   useEffect(() => {
     if (view.place.n > 0 && view.place.to === 'search') box.current?.focus();
   }, [view.place]);
+  // Enter manda el formulario (la navegación, o el navegador en el celular): un código escrito entero.
   return (
-    <Search
-      look="catalog-search"
-      icon={<Icon name="search" size="small" />}
-      placeholder={texts.search}
-      aria-label={texts.search.long}
-      value={view.q}
-      onText={view.setQ}
-      maxLength={view.searchMax}
-      ref={box}
-      aria-controls={listId}
-      data-slash=""
-      data-clear=""
-      data-autofocus=""
-    />
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        view.enter();
+      }}
+    >
+      <Search
+        look="catalog-search"
+        icon={<Icon name="search" size="small" />}
+        placeholder={texts.search}
+        aria-label={texts.search.long}
+        value={view.q}
+        onText={view.setQ}
+        maxLength={view.searchMax}
+        ref={box}
+        aria-controls={listId}
+        data-slash=""
+        data-clear=""
+        data-autofocus=""
+      />
+    </form>
   );
 }
 
 export function Products({ productId }: { productId: string | undefined }) {
   const view = useProducts(productId);
+  const keys = useShortcutHints('catalog-products');
   return (
     <div class={view.narrow ? 'catalog-products' : 'catalog-products catalog-wide'}>
       <section class="catalog-list" hidden={view.listHidden} aria-label={texts.list}>
         <header class="catalog-list-head">
           <PhoneLight />
-          <Finder view={view} />
+          <div class="catalog-find">
+            <Finder view={view} />
+            <button type="button" class="lists-button" data-mark="" onClick={view.scan}>
+              <Icon name="scan-barcode" size="small" />
+              {texts.scan}
+              {keys.scan && <kbd>{keys.scan}</kbd>}
+            </button>
+          </div>
+          <Assigning view={view} />
+          <Notice view={view} />
           <Top view={view} />
         </header>
         <List view={view} />

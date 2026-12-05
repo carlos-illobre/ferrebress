@@ -3,7 +3,7 @@
 // dirección que diga la prueba.
 import type { Product, ProductRow, ProductsPage } from '@ferrebress/shared/contracts/catalog';
 import type { PermissionId } from '@ferrebress/shared/contracts/permissions';
-import { screen } from '@testing-library/preact';
+import { fireEvent, screen } from '@testing-library/preact';
 import { useCatalogPage } from '../../../modules/catalog/model.ts';
 import { navigate } from '../../../platform/router.ts';
 import type { Reply } from '../../../testing/fake-server.ts';
@@ -117,6 +117,12 @@ export const sheet = () => screen.getByRole('region', { name: 'Ficha del product
 
 // El precio de venta de la ficha.
 export const salePrice = () => sheet().querySelector('.product-price b')?.textContent;
+
+// Lo que dice la ficha del código de barras (R7.1 a R7.4).
+export const barcodeShown = () => sheet().querySelector('.product-barcode p')?.textContent;
+
+// Manda el formulario de esa caja, como Enter.
+export const submitBox = (box: HTMLElement) => fireEvent.submit(box.closest('form') as HTMLElement);
 
 // Los precios que dicen los márgenes rápidos (E32).
 export const quickPrices = () =>

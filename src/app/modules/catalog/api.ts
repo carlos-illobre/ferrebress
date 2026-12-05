@@ -2,6 +2,7 @@
 // sola función (lo buscado, los filtros y desde dónde → la página): en 15b se cambia por el índice del
 // dispositivo sin tocar el modelo.
 import type {
+  BarcodeBody,
   BrandsResponse,
   MarginBody,
   Product,
@@ -46,4 +47,6 @@ export const catalogApi = {
     api<ProductChangeResponse>(`${base}/products/${id}/unit`, body),
   vat: (id: string, body: VatBody) =>
     api<ProductChangeResponse>(`${base}/products/${id}/vat`, body),
+  barcode: (id: string, body: BarcodeBody) =>
+    api<ProductChangeResponse>(`${base}/products/${id}/barcode`, body),
 };

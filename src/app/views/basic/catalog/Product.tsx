@@ -1,6 +1,6 @@
 // La ficha de un producto (07 · pantalla 2): sus datos, el precio, la baja, con «Ver costos» el margen
 // (con los márgenes rápidos y otro a mano), el proveedor, el costo, la lista y «Así se calcula»; la
-// unidad y el IVA. Lo que no se puede tocar se ve igual. Lo que pide «Ver costos» (los importes, el margen,
+// unidad, el IVA y el código de barras. Lo que no se puede tocar se ve igual. Lo que pide «Ver costos» (los importes, el margen,
 // el proveedor y lo que la ficha dice de ellos) va marcado, para que la captura y los pasos de «Algo
 // salió mal» lo tapen (00 · R9.4).
 import { useEffect, useRef } from 'preact/hooks';
@@ -14,6 +14,7 @@ import {
 import { privateProps } from '../../../platform/view/private.ts';
 import { useShortcutHints } from '../../../platform/view/shortcut-hints.ts';
 import { LoadState } from '../ui/load-state/LoadState.tsx';
+import { Barcode } from './Barcode.tsx';
 import { Margin } from './Margin.tsx';
 import './Product.css';
 
@@ -183,6 +184,7 @@ function Sheet({ view }: { view: View }) {
         </p>
       )}
       <Data view={view} lines={lines} />
+      <Barcode view={view} lines={lines.barcode} />
       <Costs view={view} />
       <How view={view} />
     </>

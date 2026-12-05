@@ -14,6 +14,7 @@ import { salePrice } from '@ferrebress/shared/pricing/sale';
 import { stepsLines } from '../../price-lists/index.ts';
 import { marginText, priceOf } from '../products/lines.ts';
 import { catalogTexts as texts } from '../texts.ts';
+import { barcodeLines } from './barcode.ts';
 
 // Lo que se sabe del producto: el renglón de la lista, enseguida, y la ficha entera cuando llega.
 export type Shown = ProductRow & Partial<Omit<Product, keyof ProductRow>>;
@@ -79,10 +80,8 @@ function costLines(product: Shown) {
 export function sheetLines(product: Shown, stepCents: number, seesCosts: boolean) {
   return {
     description: product.description,
-    // La marca y los códigos, en un renglón: «Fischer · Código T-3 · 7790001000017».
-    identity: [product.brand, `${texts.code} ${product.code}`, product.barcode ?? texts.noBarcode]
-      .filter(Boolean)
-      .join(' · '),
+    // La marca y el código del proveedor, en un renglón: «Fischer · Código T-3». El de barras va aparte.
+    identity: [product.brand, `${texts.code} ${product.code}`].filter(Boolean).join(' · '),
     unit: product.unit,
     vat: vatText(product.vat),
     vatValue: product.vat as Vat,
@@ -93,6 +92,8 @@ export function sheetLines(product: Shown, stepCents: number, seesCosts: boolean
     costs: seesCosts ? costLines(product) : undefined,
     how: seesCosts ? howLines(product, stepCents) : undefined,
     quick: quickOf(product, stepCents),
+    // El código de barras, aparte (R7.1 a R7.4).
+    barcode: barcodeLines(product),
   };
 }
 

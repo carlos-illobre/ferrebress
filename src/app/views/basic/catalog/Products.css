@@ -159,6 +159,34 @@
   .catalog-empty p {
     margin: 0;
   }
+  .catalog-find {
+    display: flex;
+    gap: var(--s2);
+    align-items: stretch;
+  }
+  .catalog-find > form {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .catalog-notice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2) var(--s3);
+    align-items: center;
+    padding: var(--s3) var(--s4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+  .catalog-notice p {
+    flex: 1 1 16em;
+    margin: 0;
+  }
+  .catalog-assigning {
+    border-color: var(--pine);
+    background: var(--pine-soft);
+  }
   .catalog-loading {
     color: var(--text-2);
   }

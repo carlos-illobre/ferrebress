@@ -135,10 +135,12 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 |---|---|
 | `api.ts`, `schemas.ts` | El cambio del código; `byCode` en la página; `barcodeManual` y `sameBarcode` en la ficha |
 | `product/changes.ts` | El cuarto cambio, con su texto de error de R7.1 y «Deshacer»: hacia un código a mano, con `value`; hacia el de la lista, con `fromList` |
-| `product/barcode.ts` | Nuevo, sin tecnología: el código de lo tipeado o leído, con `barcodeOf` (R7.1), lo que dice la ficha («Sin código de barras», «Cargado a mano», «También lo tiene …») y si se ofrece «Sacar el código» |
-| `product/use-product.ts` | La caja del código con su texto, guardar con Enter o con lo leído, y pedir de nuevo la ficha después de un cambio de código, para los repetidos. `newer()` compara también el código: si otro lo cambió, la ficha se pone al día |
-| `products/use-products.ts` | Lo leído en la búsqueda, `byCode` al llegar la página, Enter, y el modo «Elegí a qué producto cargarle el código» |
-| `products/assign.ts` | Nuevo, sin tecnología: qué pasa con un código según `byCode` (abrir la ficha, la lista o «Ningún producto»), y el modo de cargarlo |
+| `product/barcode.ts` | Nuevo, sin tecnología: lo que dice la ficha del código («Sin código de barras», «cargado a mano», «También lo tiene …», «y N más») y si se ofrece «Sacar el código». Va en las líneas de la ficha (`lines.ts`), aparte del renglón de la marca y el código del proveedor |
+| `product/use-barcode.ts` | Nuevo: la caja del código con su texto, guardar con Enter o con lo leído (con `barcodeOf`, R7.1) y «Sacar el código» |
+| `product/use-product.ts` | La caja, el lector para ella y buscar los repetidos; pedir de nuevo la ficha después de un cambio de código, para los repetidos. `newer()` compara también el código: si otro lo cambió, la ficha se pone al día |
+| `products/use-read.ts` | Nuevo: lo leído en la búsqueda, Enter, el aviso y el modo «Elegí a qué producto cargarle el código» |
+| `products/use-products.ts` | La marca de lo leído, la página recién llegada de lo pedido ahora y `useReconnect` |
+| `products/assign.ts` | Nuevo, sin tecnología: qué pasa con un código según `byCode` (abrir la ficha, la lista o el aviso), el texto del aviso y el esquema del modo de cargarlo |
 | `texts.ts` | Los textos nuevos, largos y cortos |
 | `shortcuts/` | Alt + E y Alt + K |
 | `scanner/` | Nuevo, la parte del catálogo del lector: sus lugares (la búsqueda y la caja del código de un producto), con su forma |
@@ -151,17 +153,24 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
   producto» y `barcodeOf` da un código (si no, solo el aviso). Si lo tiene un dado de baja, el aviso de arriba. Escribir otra letra saca la marca.
 - **Enter en la búsqueda** (R7.6, E47) hace lo mismo que lo leído con `byCode` 1, con la página que ya
   llegó para ese texto; si todavía no llegó, espera esa. Con 0 o con varios, Enter no hace nada nuevo
-  (no hay aviso: un texto escrito a mano no es un código leído).
+  (no hay aviso: un texto escrito a mano no es un código leído). La búsqueda es un formulario: Enter
+  lo manda con la navegación en la computadora y con el navegador en el celular, sin que la vista
+  escuche teclas.
 - **El modo de cargarlo** es un valor espejado (`catalog.assign`, un código ya pasado por `barcodeOf` o nada, con
-  ese esquema): pone la búsqueda
+  ese esquema; el aviso guarda ese código, y sin él no ofrece cargarlo): pone la búsqueda
   vacía con «Elegí a qué producto cargarle el código …» y «Cancelar». Elegir un producto manda el
   cambio de código con `before` igual al de su renglón, abre su ficha con «Deshacer» y sale del modo.
-  El cambio se manda al elegir (clic o Enter), no al pasar por los productos con ↑ ↓. Si no se guarda
+  El cambio se manda al elegir (clic o toque, o Enter sobre el marcado), no al pasar por los
+  productos con ↑ ↓: la lista distingue el clic del puntero del que hace la navegación con ↑ ↓ (que
+  no trae `detail`). Si el marcado ya no está en la lista (se buscó otra cosa), Enter no hace nada.
+  Si otra persona le cambió el código recién, se dice con el de ahora y el modo sigue. Si no se guarda
   (`409`, `403`, sin conexión u otro error), dice lo de siempre (diseño de 07a2, § 3) y el modo sigue,
   para elegir de nuevo o cancelar. Esc o «Cancelar» salen sin cambiar nada. Lo hace solo quien elige:
   el otro lado lo ve por el espejo.
-- **La ficha:** la caja del código muestra el de ahora; lo que se tipea se espeja como cualquier texto
-  (03 · R6). Enter guarda lo que da `barcodeOf` (R7.1); si no da nada, dice «Un código de 4 a 32 letras y números»
+- **La página que cuenta** para lo leído y para Enter es la que llega para lo pedido ahora: la que
+  se ve mientras tanto (la anterior) no abre ni avisa nada.
+- **La ficha:** el código de ahora se ve arriba de la caja, que empieza vacía; lo que se tipea es de
+  quien lo tipea y no se espeja (como la caja del margen). Enter guarda lo que da `barcodeOf` (R7.1); si no da nada, dice «Un código de 4 a 32 letras y números»
   sin mandar nada. Esc vuelve a la búsqueda sin guardar. «Escanear el código» abre el lector para la
   caja: lo leído se guarda al llegar, con la misma validación. «Sacar el código» manda `null`.
 - **Sin conexión,** lo leído queda escrito en la búsqueda en gris (R7.7, E48). **Al volver la
@@ -348,7 +357,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 | 03 · E47 a E58 | `scannerView` en cada estado; el lector con dos espejos conectados (como las pruebas del espejo): el pedido de la computadora, lo leído en el celular usado solo por la computadora, cerrar de un lado, cerrar justo cuando el otro contesta (no se usa), un `answer` que llega en la pantalla siguiente (no se usa), el pedido que espera y llega al conectar, sin el vínculo; `scanner.ts` con los formatos, el respaldo de ZXing, la doble lectura de Code 39, la pestaña oculta y el tope de tiempo |
 | Otros | `codeForms` y la búsqueda exacta con sus formas («07» no trae los UPC-A); «Dados de baja» encuentra por código de barras; la vista previa de una lista con un código a mano; el modo de cargarlo con `409` y sin conexión; `newer()` con otro código |
 | Seguridad | Un código fuera de R7.1 no llega a la base; un `before` de más de 64 da `400`; un `scanner` sin su forma no entra; un `code` para un pedido que este lado no hizo, o con otro `nonce`, no se usa; elegir otro producto con el lector abierto lo cierra; un pedido de la computadora no prende la cámara sin el toque; después de cerrar, ZXing no avisa nada y no queda leyendo; lo leído con caracteres de control, U+202E o de otro formato no entra; `catalog.assign` con un código fuera de R7.1 no entra; `codeForms` con dígitos que no son 0 a 9; `fromList` pone el de la lista y no el que manda el cliente |
-| Capturas | La ficha con código, sin código, a mano y con un repetido; «Ningún producto tiene el código»; el modo de cargarlo; el lector en sus estados, en la computadora y en el celular |
+| Capturas | La ficha con su código y un repetido; el lector en la computadora sin el celular; «Ningún producto tiene el código»; el modo de cargarlo. La cámara y los estados del lector en el celular se prueban con sus pruebas de la vista, no con capturas |
 
 Las de punta a punta, si hacen falta (el espejo del lector entre dos navegadores), se le justifican a
 Carlos antes de escribirlas.
