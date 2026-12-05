@@ -3,8 +3,8 @@
 El celular y la computadora de una misma persona trabajan juntos, en dos etapas. Reglas completas
 en [rules.md](rules.md).
 
-**Estado:** etapa a (vínculo y espejo), aprobada. La etapa b (lector de códigos y fotos) se
-escribe con el catálogo (capítulo 07).
+**Estado:** etapa a (vínculo y espejo), aprobada. Etapa b: el lector de códigos (R9), con 07b1, por
+aprobar; las fotos, con 07b2, por escribir.
 
 ## Cada regla en una línea
 
@@ -32,6 +32,9 @@ escribe con el catálogo (capítulo 07).
 - **El mecanismo:** uno solo para todo lo que llega del servidor sin pedirlo, a lo sumo un canal por
   pestaña a la vista, abierto solo mientras hace falta (R7).
 - **Auditoría:** vincular, reemplazar, desvincular y por qué terminó; no el espejo (R8).
+- **El lector de códigos:** la cámara del celular, sin internet, los códigos de artículos (no un QR);
+  lee uno y se cierra; siempre se puede tipear. La computadora lo pide al celular por el espejo, sin
+  modo aparte; sin celular ofrece vincularlo y, con el celular cerrado, dice que se lo abra (R9).
 
 ## Lo que más pesa
 

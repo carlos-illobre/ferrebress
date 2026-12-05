@@ -1,11 +1,11 @@
 # 03 · Celular y computadora: reglas
 
 El celular y la computadora de una misma persona trabajan juntos. Se construye en dos etapas
-(roadmap): **a. Vínculo y espejo**, que es lo que está escrito acá, y **b. Lector de códigos y
-fotos** (la cámara del celular lee códigos y saca fotos para la computadora), que se escribe con el
-catálogo (capítulo 07).
+(roadmap): **a. Vínculo y espejo** y **b. Lector de códigos y fotos** (la cámara del celular lee
+códigos y saca fotos para la computadora), que se escribe con el catálogo (capítulo 07): primero el
+lector de códigos (sección 9, con 07b1) y después las fotos (con 07b2).
 
-**Estado:** etapa a, aprobada.
+**Estado:** etapa a, aprobada; el lector de códigos, por aprobar; las fotos, por escribir.
 
 **La idea:** vinculados, el celular y la computadora son una sola aplicación en dos pantallas, como
 un control remoto: lo que se toca en uno se ve en el otro. Se hablan directo por el Wi-Fi del local,
@@ -201,6 +201,34 @@ quita, el resto sigue andando igual.
 - **R8.2** No se anotan el espejo, desconectar, reconectar ni los cambios entre directo y por el
   servidor: no dicen nada de lo que hizo la persona en el negocio.
 
+## 9. El lector de códigos
+
+- **R9.1** **El lector es la cámara del celular:** no hay otro lector en el local. Lee los códigos de
+  los artículos: EAN-13, EAN-8, UPC-A, UPC-E, Code 128 y Code 39. Un QR u otro código no se toma.
+  Lee sin internet: la cámara no le pide nada al servidor (qué se hace con lo leído es de cada
+  pantalla).
+- **R9.2** **Lee uno y se cierra solo:** vuelve a la pantalla con lo leído, en el lugar que lo pidió
+  (una búsqueda o una caja). Para leer otro, se lo abre de nuevo. No hay botón «Enviar».
+- **R9.3** **Siempre se puede tipear:** el lector tiene una caja para escribir el código, que se manda
+  con Enter, por si la cámara no lo lee.
+- **R9.4** **Sin cámara, o sin permiso del navegador para usarla,** el lector dice «No se puede usar la
+  cámara» y cómo darle permiso en ese navegador; la caja para tipear sigue.
+- **R9.5** **La computadora lee con el celular vinculado, por el espejo (R6):** «Escanear» en la
+  computadora abre el lector en los dos. El celular dice «La computadora quiere escanear», con «Abrir
+  la cámara» (el navegador pide un toque para abrirla); la computadora dice «Leyendo con el
+  celular…», con la caja para tipear. Lo que lee el celular queda, en los dos, en el lugar que lo
+  pidió la computadora. No hay un modo lector aparte ni un código que leer para empezar.
+- **R9.6** **Si el celular no puede leer para la computadora:**
+  - **sin celular vinculado,** «Escanear» dice que el lector es la cámara del celular y ofrece
+    «Vincular el celular» (R1); mientras tanto, el código se tipea;
+  - **vinculado pero sin conectar** (Ferrebress cerrado o la pantalla apagada), dice «Abrí Ferrebress
+    en el celular» y el pedido queda: al conectarse, el celular toma la pantalla de la computadora
+    con el lector abierto (R6.3).
+  Cerrar el lector en cualquiera de los dos, o cambiar de pantalla, lo cierra en los dos.
+- **R9.7** **En la computadora,** Alt + E abre «Escanear» donde la pantalla lo ofrece, y Esc lo cierra.
+- **R9.8** **Lo leído no va a la auditoría;** lo que se hace con eso, sí, si su capítulo lo dice (como
+  cargarle el código a un producto, 07 · R5.1).
+
 ## Escenarios
 
 ### Vincular
@@ -333,6 +361,29 @@ quita, el resto sigue andando igual.
 - **E43** **Dado** dos dispositivos vinculados con versiones distintas de la aplicación, **cuando** se
   encuentran, **entonces** no espejan, dicen «Esperando…» y el de la versión vieja se actualiza o
   avisa que hay una versión nueva; **y cuando** los dos tienen la misma, se conectan solos.
+
+### El lector de códigos
+
+- **E47** **Dado** el lector abierto en el celular, **cuando** lee un EAN-13, **entonces** se cierra
+  solo y el código queda en el lugar que lo pidió.
+- **E48** **Dado** el lector abierto, **cuando** apunta a un QR, **entonces** no lo toma y sigue
+  esperando un código de artículo.
+- **E49** **Dado** el lector abierto, **cuando** se tipea «7790001000017» y se aprieta Enter,
+  **entonces** se cierra y el código queda en el lugar que lo pidió, como si lo hubiera leído.
+- **E50** **Dado** un celular al que no se le dio permiso de usar la cámara, **cuando** se abre el
+  lector, **entonces** dice «No se puede usar la cámara» y cómo darle permiso, y deja tipear.
+- **E51** **Dado** el celular sin internet, **cuando** se abre el lector y lee un código, **entonces**
+  lo lee igual.
+- **E52** **Dado** la computadora con el celular vinculado y conectado, **cuando** se aprieta Alt + E,
+  **entonces** el celular dice «La computadora quiere escanear»; **y cuando** se toca «Abrir la
+  cámara» y lee un código, **entonces** el código queda en los dos y el lector se cierra en los dos.
+- **E53** **Dado** la computadora sin celular vinculado, **cuando** se pide escanear, **entonces** dice
+  que el lector es la cámara del celular y ofrece «Vincular el celular».
+- **E54** **Dado** el celular vinculado con Ferrebress cerrado, **cuando** la computadora pide
+  escanear, **entonces** dice «Abrí Ferrebress en el celular»; **y cuando** se lo abre, el celular
+  muestra «La computadora quiere escanear».
+- **E55** **Dado** E52 con el lector abierto, **cuando** se cierra en la computadora, **entonces** se
+  cierra también en el celular, y lo que el celular lea después no llega.
 
 ### Sin conexión
 

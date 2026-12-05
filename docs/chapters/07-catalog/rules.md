@@ -6,11 +6,12 @@ no trae (la unidad, el IVA si se cambia a mano y el margen) y calcula el precio.
 
 Se construye en tres etapas (roadmap): **a. Catálogo base**, en dos partes, **a1. el servidor y
 buscar** (este documento) y **a2. las pantallas** (la lista, la ficha y el teclado, en
-`screens.md`); **b. Código y foto**; y **c. Duplicados e historia**, que se escriben cuando les toque.
+`screens.md`); **b. Código y foto**, en dos partes, **b1. el código de barras** (sección 7) y **b2. la
+foto**; y **c. Duplicados e historia**, que se escriben cuando les toque.
 Lo que Carlos ya confirmó de la etapa c está en el [resumen](summary.md).
 
 **Estado:** a1, reglas aprobadas y programadas; a2, las [pantallas](screens.md), aprobadas, en el
-diseño técnico; b y c, por escribir.
+diseño técnico; b1, por aprobar; b2 y c, por escribir.
 
 **Lo que no está acá, y por qué:**
 
@@ -27,7 +28,7 @@ diseño técnico; b y c, por escribir.
 
 - **R1.1** **Un producto tiene:** el código de su proveedor, la descripción, la marca y el código de
   barras que pone su lista (08 · R7.2, R7.3); su costo, de esa lista; y lo que pone el catálogo: la
-  unidad, el IVA y el margen.
+  unidad, el IVA, el margen y, si se lo cargó a mano, el código de barras (R7).
 - **R1.2** **La unidad:** un., kg, m o L; todo producto arranca como «un.». Lo que va por unidad se
   vende en cantidades enteras; lo fraccionado (kg, m, L), hasta con un decimal.
 - **R1.3** **El IVA:** 21 %, 10,5 % o 27 %, el que dice la lista o el de arranque del proveedor
@@ -98,12 +99,12 @@ diseño técnico; b y c, por escribir.
   diciendo qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué
   (05 · R1.2).
 - **R4.3** **Dos permisos nuevos,** en el grupo «Catálogo»: «Cambiar márgenes» (incluye «Ver costos»)
-  y «Cambiar los datos de un producto». Como todo permiso nuevo, se le suman solos al rol
+  y «Cambiar los datos de un producto» (la unidad, el IVA y el código de barras). Como todo permiso nuevo, se le suman solos al rol
   Administrador (02 · R7.4).
 
 ## 5. Quién hizo qué
 
-- **R5.1** **Cada cambio de margen, de unidad y de IVA de un producto** va a Quién hizo qué, con quién
+- **R5.1** **Cada cambio de margen, de unidad, de IVA y de código de barras de un producto** va a Quién hizo qué, con quién
   lo hizo, el producto y el valor de antes y el de después, en el grupo «Catálogo».
 
 ## 6. El espejo y sin conexión
@@ -112,6 +113,32 @@ diseño técnico; b y c, por escribir.
   elegido se espejan como en cualquier pantalla (03 · R6).
 - **R6.2** **Sin conexión,** se ve en gris lo último que se vio, con «Reintentar», y no se puede
   cambiar nada (como 06 · R1.6).
+
+## 7. El código de barras
+
+- **R7.1** **Un producto tiene a lo sumo un código de barras:** el que pone su lista o uno cargado a
+  mano. Es de 4 a 32 letras y números; otra cosa no se guarda y se dice «Un código de 4 a 32 letras
+  y números».
+- **R7.2** **Cargarlo a mano** pide «Cambiar los datos de un producto»: en la ficha se lo escanea con
+  el lector (03 · R9) o se lo tipea, y reemplaza al que tenía. «Sacar el código» lo deja sin código.
+  Se guarda al cambiarlo, con «Deshacer» como R1.4, que lo deja como estaba. Dos personas a la vez:
+  R1.5.
+- **R7.3** **Cargado o sacado a mano, ninguna lista lo vuelve a tocar** (08 · R7.3), como la unidad y
+  el IVA. «Deshacer» devuelve también eso: si era el de la lista, la lista lo vuelve a poner.
+- **R7.4** **Si otro producto ya tiene ese código,** se guarda igual y la ficha dice cuál lo tiene,
+  con un acceso a su ficha: puede ser el mismo artículo de otro proveedor, que con la etapa c se
+  podrá unir. Mientras tanto, buscar ese código muestra los dos.
+- **R7.5** **Leer un código en la búsqueda** lo deja escrito ahí, y se busca como cualquier código
+  escrito entero (R3.2):
+  - si un solo producto lo tiene, se abre su ficha;
+  - si lo tienen varios, quedan en la lista para elegir uno;
+  - si ninguno, dice «Ningún producto tiene el código <código>» y, a quien tiene «Cambiar los datos de
+    un producto», le ofrece «Cargarlo a un producto»: se busca por palabras, se elige uno y el código
+    queda guardado en él (R7.2), con «Deshacer».
+- **R7.6** **Enter en la búsqueda,** con un código escrito entero que tiene un solo producto, abre su
+  ficha. Así anda también un lector por USB, que escribe el código y aprieta Enter.
+- **R7.7** **Sin conexión,** lo leído queda escrito en la búsqueda, en gris como todo (R6.2), y se
+  busca solo cuando vuelve. Cargar un código no se puede (R6.2).
 
 ## Escenarios
 
@@ -191,6 +218,37 @@ diseño técnico; b y c, por escribir.
   «Dados de baja» se busca «ganc» o se elige la marca Bremen, **entonces** aparece solo el gancho.
 - **E28** **Dado** un rol al que se le tilda «Ver quién hizo qué», **cuando** se lo mira, **entonces**
   «Ver costos» quedó tildado solo y no se puede destildar.
+
+### El código de barras (b1)
+
+- **E39** **Dado** un producto sin código de barras y quien tiene «Cambiar los datos de un producto»,
+  **cuando** en su ficha escanea «7790001000017», **entonces** queda guardado, con «Deshacer», y
+  buscarlo encuentra ese producto.
+- **E40** **Dado** E39, **cuando** se aplica una lista que le trae otro código, **entonces** sigue con
+  «7790001000017».
+- **E41** **Dado** un producto con el código de su lista, **cuando** se le carga otro y se toca
+  «Deshacer», **entonces** vuelve el de la lista, y la próxima lista se lo puede cambiar.
+- **E42** **Dado** un producto, **cuando** se le tipea «12 3» o un código de 33 letras, **entonces** no
+  se guarda y dice «Un código de 4 a 32 letras y números».
+- **E43** **Dado** «Tarugo S8» con el código 7790001000017, **cuando** se le carga el mismo código a
+  «Tarugo 8 mm» de otro proveedor, **entonces** se guarda y la ficha dice que también lo tiene
+  «Tarugo S8»; **y cuando** se escanea ese código en la búsqueda, quedan los dos en la lista.
+- **E44** **Dado** un producto con código, **cuando** se toca «Sacar el código», **entonces** queda sin
+  código y la próxima lista no se lo vuelve a poner.
+- **E45** **Dado** la búsqueda de Catálogo, **cuando** se escanea el código de un solo producto,
+  **entonces** el código queda escrito y se abre su ficha.
+- **E46** **Dado** la búsqueda de Catálogo y quien tiene «Cambiar los datos de un producto», **cuando**
+  se escanea un código que ningún producto tiene, **entonces** dice «Ningún producto tiene el código
+  …» con «Cargarlo a un producto»; **y cuando** se busca «martillo» y se elige uno, el código queda
+  guardado en él. Sin el permiso, solo lo dice.
+- **E47** **Dado** la computadora con un lector por USB, **cuando** lee el código de un producto (lo
+  escribe en la búsqueda y aprieta Enter), **entonces** se abre su ficha.
+- **E48** **Dado** el celular sin conexión, **cuando** escanea en la búsqueda, **entonces** el código
+  queda escrito en gris; **y cuando** vuelve la conexión, se busca solo.
+- **E49** **Dado** quien no tiene «Cambiar los datos de un producto», **cuando** le manda al servidor
+  un código para un producto, **entonces** lo rechaza sin cambiar nada (R4.2).
+- **E50** **Dado** un cambio de código de «7790001000017» a «7790001000024», **cuando** se abre Quién
+  hizo qué, **entonces** dice quién, qué producto y los dos códigos.
 
 ### Las pantallas (a2)
 

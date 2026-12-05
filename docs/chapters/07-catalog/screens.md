@@ -4,8 +4,8 @@ Qué muestra cada pantalla y qué se puede hacer en ella, por su funcionalidad. 
 la vista es provisoria y se puede cambiar sin tocar la lógica (constitución, «Cómo se trabaja»).
 Las reglas están en [rules.md](rules.md); acá se nombran por su número.
 
-**Estado:** a2, aprobadas por Carlos, con su [diseño técnico](../../technical/modules/catalog-app.md) aprobado; se están programando. Van enteras, sin dividir: la
-lista y la ficha son una sola pantalla en la computadora.
+**Estado:** a2, aprobadas y programadas; lo del código de barras (b1), por aprobar. Van enteras, sin
+dividir: la lista y la ficha son una sola pantalla en la computadora.
 
 Valen para todas, salvo que se diga otra cosa:
 
@@ -19,7 +19,7 @@ Valen para todas, salvo que se diga otra cosa:
   producto».
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso, y sin
   «Ver costos» no hay margen, costo, proveedor ni «Así se calcula» (R4.1).
-- **Fuera de esta etapa:** la foto y escanear el código (b), el stock (capítulo 09), «Agregar a la
+- **Fuera de esta etapa:** la foto (b2), el stock (capítulo 09), «Agregar a la
   venta» (Vender) y elegir entre varios proveedores (c).
 
 ## 1. Catálogo → Productos
@@ -30,7 +30,7 @@ segunda opción de Catálogo.
 **Muestra:**
 
 - Una caja para buscar (R3.1, R3.2), que busca mientras se escribe, esperando un momento entre letra
-  y letra para no pedir una vez por cada una.
+  y letra para no pedir una vez por cada una, con «Escanear» al lado (el lector, 03 · pantalla 2).
 - Los filtros: por marca, «Sin precio» y «Dados de baja» (R3.4, R1.6). La marca se elige en una caja
   que sugiere las del catálogo mientras se escribe, y se combina con cualquiera de los otros dos;
   «Sin precio» y «Dados de baja» no van juntos: elegir uno saca el otro.
@@ -45,6 +45,13 @@ segunda opción de Catálogo.
 
 **Se puede:**
 
+- «Escanear» un código: queda escrito en la búsqueda; con un solo producto, se abre su ficha; con
+  varios, quedan en la lista (R7.5). Enter en la búsqueda con un código entero de un solo producto
+  también abre su ficha (R7.6).
+- Si ningún producto tiene el código leído: «Ningún producto tiene el código <código>» y, con
+  «Cambiar los datos de un producto», «Cargarlo a un producto». Elegirlo pone la pantalla en
+  «Elegí a qué producto cargarle el código <código>», con «Cancelar»: se busca por palabras, y el
+  producto que se elige se queda con el código, con «Deshacer» (R7.5).
 - Elegir un producto para ver su ficha (pantalla 2). En la computadora, la ficha está siempre al lado
   de la lista, con el elegido; al abrir la pantalla no hay ninguno elegido y la ficha dice «Elegí un
   producto». En el celular, la ficha ocupa la pantalla y «atrás» vuelve a la lista, a donde estaba.
@@ -61,6 +68,7 @@ segunda opción de Catálogo.
 **Teclado (computadora):**
 
 - «/» lleva a la búsqueda desde cualquier lugar de la pantalla; Esc la vacía.
+- Alt + E escanea con el celular para buscar (03 · R9.5).
 - ↑ ↓ cambian de producto sin sacar el cursor de la búsqueda, y la ficha muestra el elegido; sin
   ninguno elegido, ↓ elige el primero.
 
@@ -68,7 +76,9 @@ segunda opción de Catálogo.
 
 **Muestra:**
 
-- Su descripción, su marca, el código de su proveedor y su código de barras.
+- Su descripción, su marca, el código de su proveedor y su código de barras, o «Sin código de
+  barras». Si lo cargó alguien a mano, lo dice. Si otro producto tiene el mismo código: «También lo
+  tiene <descripción>», con un acceso a su ficha (R7.4).
 - La unidad y el IVA (R1.2, R1.3), y si el IVA lo puso alguien a mano.
 - El precio de venta, con los decimales del paso, o «sin precio» o «sin costo» (R2.4).
 - Si está dado de baja: «Dado de baja» (R1.6). Con «Ver costos», desde cuándo: «Dado de baja desde
@@ -94,6 +104,9 @@ segunda opción de Catálogo.
   elegirlo, con «Deshacer» durante 5 segundos; «Deshacer» deja el IVA como estaba, de la lista o
   puesto a mano.
 - El aviso con «Deshacer» es uno solo: el cambio siguiente, de cualquier dato, lo reemplaza (R1.4).
+- Con «Cambiar los datos de un producto» (R7.2): cargarle el código de barras, escaneándolo
+  («Escanear el código») o tipeándolo en su caja (de 4 a 32 letras y números, R7.1: «Un código de 4
+  a 32 letras y números»), y «Sacar el código» si tiene uno. Se guarda al cargarlo, con «Deshacer».
 - Un producto dado de baja se cambia igual (R1.6).
 - Si otra persona lo cambió recién: «Lo cambió otra persona recién: ahora dice <valor>», con el valor
   nuevo ya en la ficha (R1.5, E04).
@@ -111,3 +124,5 @@ segunda opción de Catálogo.
 - Alt + M lleva a la caja del margen: Enter guarda y Esc vuelve a la búsqueda.
 - Alt + U y Alt + I llevan a las opciones de la unidad y del IVA: ← → las recorren y Enter elige.
 - F1 pliega y despliega «Así se calcula».
+- Alt + K lleva a la caja del código de barras: Enter guarda, Esc vuelve a la búsqueda y, con el
+  cursor ahí, Alt + E lo escanea con el celular.

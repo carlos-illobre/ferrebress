@@ -263,7 +263,8 @@ que Carlos ya confirmó de la etapa b está en el [resumen](summary.md).
   descripción, su marca, su código de barras si viene, su IVA (R3.6), su costo y la unidad «un.». No
   tiene margen: queda sin precio hasta que se le elija uno (capítulo 07).
 - **R7.3** **Producto que ya existía:** se actualizan su descripción, su marca y su código de barras
-  con lo que dice la lista, y su costo si cambió. La unidad y el IVA cambiados a mano no se tocan.
+  con lo que dice la lista, y su costo si cambió. La unidad, el IVA y el código de barras cambiados a
+  mano no se tocan (07 · R7.3).
   Si el costo es el mismo, no cambia nada.
 - **R7.4** **Producto que ya no viene** en una lista completa: pierde el costo de ese proveedor. Si
   ningún otro proveedor lo trae, queda **dado de baja**: conserva todo lo suyo y deja de aparecer en

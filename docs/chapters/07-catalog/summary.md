@@ -5,8 +5,9 @@ Productos, proveedores, costo, margen, precio, búsqueda y la ficha del producto
 
 **Estado:** etapa a hecha, en dos partes: **a1**, el servidor y buscar, con sus [reglas](rules.md)
 aprobadas; **a2**, las pantallas (Productos y la ficha, con las pestañas Productos · Listas). Carlos
-probó las dos. Abajo, lo confirmado que no está en las reglas de a1
-(sobre todo, de la etapa c).
+probó las dos. Etapa b, en dos partes: **b1**, el código de barras, con sus reglas (sección 7) por
+aprobar; **b2**, la foto, por escribir. Abajo, lo confirmado que no está en las reglas (sobre todo,
+de la etapa c).
 
 ## Lo confirmado
 
@@ -51,7 +52,13 @@ probó las dos. Abajo, lo confirmado que no está en las reglas de a1
   él, solo el precio de venta (R4.1). Ver el catálogo y los precios de venta pide solo la sesión.
 - **Teclado en la computadora:** ↑ ↓ cambian de producto sin salir de la búsqueda, «/» vuelve a
   ella, Alt + 1 a 5 eligen el margen, Alt + M lleva a otro margen, Alt + U y Alt + I a la unidad y
-  al IVA, y F1 pliega «Así se calcula».
+  al IVA, Alt + K al código de barras, Alt + E escanea con el celular y F1 pliega «Así se calcula».
+- **El código de barras (b1):** uno por producto, de 4 a 32 letras y números; lo pone la lista o se
+  carga a mano desde la ficha, escaneado o tipeado, con «Cambiar los datos de un producto». Cargado
+  o sacado a mano, ninguna lista lo vuelve a tocar. Si otro producto lo tiene, se guarda igual y se
+  avisa. Escanear en la búsqueda abre la ficha del único que lo tiene, deja la lista si son varios,
+  y si es ninguno ofrece cargárselo a uno. Enter con un código entero hace lo mismo (un lector por
+  USB anda). Sin conexión, lo leído queda escrito hasta que vuelve.
 
 - **Todo proveedor manda su lista:** sin lista no se sabe qué se va a facturar, así que no hay
   lista escrita a mano.
