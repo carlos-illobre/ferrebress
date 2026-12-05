@@ -1,13 +1,13 @@
 # Diseño técnico · 07 · Catálogo (`catalog`), parte b1: el código de barras
 
 Implementa la parte b1 del [capítulo 07](../../chapters/07-catalog/rules.md): R7.1 a R7.7, con sus
-escenarios E39 a E50, y lo que trae en R1.1, R4.3 y R5.1; el lector del
-[capítulo 03](../../chapters/03-device-link/rules.md), R9.1 a R9.8, con E47 a E55; y 08 · R7.3. Las
+escenarios E39 a E55, y lo que trae en R1.1, R4.3 y R5.1; el lector del
+[capítulo 03](../../chapters/03-device-link/rules.md), R9.1 a R9.8, con E47 a E58; y 08 · R7.3. Las
 pantallas son las de [07](../../chapters/07-catalog/screens.md) y
 [03](../../chapters/03-device-link/screens.md) (pantalla 2). Lo de antes del catálogo está en
 [catalog.md](catalog.md) (el servidor) y [catalog-app.md](catalog-app.md) (las pantallas).
 Corregido con sus dos revisiones ([diseño](catalog-barcode-design-review.md),
-[seguridad](catalog-barcode-security-review.md)); lo que decide Carlos está en § 12.
+[seguridad](catalog-barcode-security-review.md)); lo que decidió Carlos está en § 12.
 
 ## 1. La idea técnica
 
@@ -61,7 +61,14 @@ puede dar de una forma y la lista traerlo de la otra; sin esto, escanear un art�
 devuelve las formas de un código: las dos, si son 12 números o 13 que empiezan con 0, contando solo
 los dígitos del 0 al 9. **Se igualan solo al buscar un código entero,** no en el índice: así «07» no
 trae como empezados todos los UPC-A que empiezan con 7. `barcode_key` guarda la forma de 13. El UPC-E
-(el corto, de 8) no se iguala con su UPC-A. Es una pregunta para Carlos (§ 12, 1).
+(el corto, de 8) no se iguala con su UPC-A (R3.2, E51).
+
+### El código cargado a mano
+
+`barcodeOf(text)` (en `src/shared/catalog/barcode.ts`, sin tecnología, la usan el servidor y la
+aplicación): le saca los espacios y los signos ASCII (R7.1, E53: «AB-123.4» → «AB1234») y devuelve el
+código si lo que queda es `^[A-Za-z0-9]{4,32}$`, o nada. Las letras con tilde o la ñ no son signos:
+un código con ellas no se guarda. El de la lista no pasa por acá: queda como viene.
 
 ## 3. El servidor
 
@@ -71,14 +78,14 @@ Las formas y los errores, en `src/shared/contracts/catalog.ts`.
 
 | Ruta | Qué cambia | Consultas |
 |---|---|---|
-| `POST /api/catalog/products/:id/barcode` | Nueva. `{ before: string \| null, value: string \| null }` o, para «Deshacer» hacia el de la lista, `{ before: string \| null, fromList: true }`, con `before` de hasta 64 caracteres. Con «Cambiar los datos de un producto» (R7.2), el mismo límite por persona que los otros cambios. `value` es `^[A-Za-z0-9]{4,32}$` o `null` («Sacar el código»); otra cosa, `400 invalid-barcode` (E42). Con `fromList`, el servidor pone el `barcode_from_list` de ahora, tenga los signos que tenga, y lo deja de la lista. Contesta como los otros cambios: el renglón, `409 product-changed`, `409 list-applying`, `404` | 3: traba y lee el producto, escribe; más abrir y confirmar. No lee el paso del redondeo: el código no cambia el precio |
+| `POST /api/catalog/products/:id/barcode` | Nueva. `{ before: string \| null, value: string \| null }` o, para «Deshacer» hacia el de la lista, `{ before: string \| null, fromList: true }`, con `before` de hasta 64 caracteres. Con «Cambiar los datos de un producto» (R7.2), el mismo límite por persona que los otros cambios. `value` pasa por `barcodeOf` en el servidor y se guarda lo que devuelve; `null` es «Sacar el código»; si `barcodeOf` no devuelve nada, `400 invalid-barcode` (E42). Con `fromList`, el servidor pone el `barcode_from_list` de ahora, tenga los signos que tenga, y lo deja de la lista. Contesta como los otros cambios: el renglón, `409 product-changed`, `409 list-applying`, `404` | 3: traba y lee el producto, escribe; más abrir y confirmar. No lee el paso del redondeo: el código no cambia el precio |
 | `GET /api/catalog/products/:id` | La ficha suma `barcodeManual`, `sameBarcode` (hasta 3 productos con el mismo `barcode_key`, `{ id, description, discontinued }`, dados de baja también, R7.4, E43) y `sameBarcodeMore` (cuántos más) | Ninguna más: una subconsulta por el índice, en la misma |
-| `GET /api/catalog/products` | La página suma `byCode`: cuántos productos activos tienen entero el código escrito (R3.2, R7.5, R7.6), **sin mirar los filtros**, y `byCodeId`, el producto cuando es uno solo. Sale del índice y queda con el resultado el minuto por sesión | Ninguna más |
+| `GET /api/catalog/products` | La página suma `byCode`: cuántos productos activos tienen entero el código escrito (R3.2, R7.5, R7.6), **sin mirar los filtros** (E55), y `byCodeId`, el producto cuando es uno solo. Sale del índice y queda con el resultado el minuto por sesión. Con `byCode` 0 y un texto que es un código entero, suma `byCodeGone`: el primer dado de baja con ese `barcode_key` en sus formas, `{ id, description }` (R7.5, E52) | Ninguna más; con `byCode` 0, una por el índice de `barcode_key` |
 
 - **La regla del cambio** se suma a `rules/changes.ts` como un `Change` más (`field: 'barcode'`):
   choca si `before` no es el de ahora (comparado tal cual, con `null`), es `same` si no cambia, y
   escribe `{ kind: 'barcode', barcode, manual }`: con `value`, `manual` es `true`, también si es el
-  mismo que trae la lista (lo cargó alguien, R7.3; § 12, 7); con `fromList`, el de la lista y `manual`
+  mismo que trae la lista (lo cargó alguien, R7.3); con `fromList`, el de la lista y `manual`
   en `false` (E41). Quien cambia no puede marcar como «de la lista» un código que la lista no trajo: la
   próxima lista lo pisaría. `changeIn` no lee el paso ni calcula el precio para este cambio.
 - **La escritura** (`data/changes.ts`) pone `barcode`, `barcode_manual` y `barcode_key` en la misma
@@ -96,7 +103,10 @@ solo si `barcode_manual` es falso (E40). Un producto nuevo arranca con los tres 
 `barcode_key` de cada fila lo calcula `keyed()`, que ya calcula la clave de la descripción y de la
 marca. **La vista previa de una lista** (08) no muestra como cambio el código de un producto cargado
 a mano, porque no se lo va a cambiar: se comprueba en la tarea 2 y, si hoy lo muestra, se corrige ahí.
-Una lista sin la columna del código: § 12, 8.
+**Una lista sin la columna del código** no toca los códigos (08 · R7.3, E54): `price-lists` manda el
+código de cada fila como `undefined` si su lector no tiene esa columna y `null` si la celda está vacía;
+en la sentencia, una marca por fila (`hasBarcode`) deja `barcode`, `barcode_key` y `barcode_from_list`
+como estaban.
 
 ### La búsqueda
 
@@ -110,8 +120,9 @@ Una lista sin la columna del código: § 12, 8.
   activos.
 - **Al cambiar un código,** el producto se pone al día en el índice por la cola de siempre
   (`ctx.changed`), como al cambiar un margen.
-- Un producto dado de baja no está en el índice: escanear su código dice «Ningún producto tiene el
-  código» (§ 12, 2).
+- **Un producto dado de baja no está en el índice:** con `byCode` 0, la página dice si un dado de baja
+  tiene el código (`byCodeGone`), y la pantalla lo dice en vez de «Ningún producto tiene el código»,
+  con un acceso a su ficha y sin ofrecer cargarlo (R7.5, E52).
 
 ### La auditoría
 
@@ -124,7 +135,7 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 |---|---|
 | `api.ts`, `schemas.ts` | El cambio del código; `byCode` en la página; `barcodeManual` y `sameBarcode` en la ficha |
 | `product/changes.ts` | El cuarto cambio, con su texto de error de R7.1 y «Deshacer»: hacia un código a mano, con `value`; hacia el de la lista, con `fromList` |
-| `product/barcode.ts` | Nuevo, sin tecnología: si lo tipeado es un código (R7.1), lo que dice la ficha («Sin código de barras», «Cargado a mano», «También lo tiene …») y si se ofrece «Sacar el código» |
+| `product/barcode.ts` | Nuevo, sin tecnología: el código de lo tipeado o leído, con `barcodeOf` (R7.1), lo que dice la ficha («Sin código de barras», «Cargado a mano», «También lo tiene …») y si se ofrece «Sacar el código» |
 | `product/use-product.ts` | La caja del código con su texto, guardar con Enter o con lo leído, y pedir de nuevo la ficha después de un cambio de código, para los repetidos. `newer()` compara también el código: si otro lo cambió, la ficha se pone al día |
 | `products/use-products.ts` | Lo leído en la búsqueda, `byCode` al llegar la página, Enter, y el modo «Elegí a qué producto cargarle el código» |
 | `products/assign.ts` | Nuevo, sin tecnología: qué pasa con un código según `byCode` (abrir la ficha, la lista o «Ningún producto»), y el modo de cargarlo |
@@ -137,11 +148,11 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
   abre la ficha de `byCodeId` (en la computadora, al lado; en el celular, en su lugar), aunque los
   filtros lo dejen fuera de la lista; con más de 1, nada más; con 0, el aviso «Ningún producto
   tiene el código …» con «Cargarlo a un producto» si la persona tiene «Cambiar los datos de un
-  producto» y el código cumple R7.1 (si no, solo el aviso). Escribir otra letra saca la marca.
+  producto» y `barcodeOf` da un código (si no, solo el aviso). Si lo tiene un dado de baja, el aviso de arriba. Escribir otra letra saca la marca.
 - **Enter en la búsqueda** (R7.6, E47) hace lo mismo que lo leído con `byCode` 1, con la página que ya
   llegó para ese texto; si todavía no llegó, espera esa. Con 0 o con varios, Enter no hace nada nuevo
   (no hay aviso: un texto escrito a mano no es un código leído).
-- **El modo de cargarlo** es un valor espejado (`catalog.assign`, un código que cumple R7.1 o nada, con
+- **El modo de cargarlo** es un valor espejado (`catalog.assign`, un código ya pasado por `barcodeOf` o nada, con
   ese esquema): pone la búsqueda
   vacía con «Elegí a qué producto cargarle el código …» y «Cancelar». Elegir un producto manda el
   cambio de código con `before` igual al de su renglón, abre su ficha con «Deshacer» y sale del modo.
@@ -150,7 +161,7 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
   para elegir de nuevo o cancelar. Esc o «Cancelar» salen sin cambiar nada. Lo hace solo quien elige:
   el otro lado lo ve por el espejo.
 - **La ficha:** la caja del código muestra el de ahora; lo que se tipea se espeja como cualquier texto
-  (03 · R6). Enter guarda si es un código (R7.1); si no, dice «Un código de 4 a 32 letras y números»
+  (03 · R6). Enter guarda lo que da `barcodeOf` (R7.1); si no da nada, dice «Un código de 4 a 32 letras y números»
   sin mandar nada. Esc vuelve a la búsqueda sin guardar. «Escanear el código» abre el lector para la
   caja: lo leído se guarda al llegar, con la misma validación. «Sacar el código» manda `null`.
 - **Sin conexión,** lo leído queda escrito en la búsqueda en gris (R7.7, E48). **Al volver la
@@ -219,7 +230,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 | `remote` | La computadora, con su pedido y el celular conectado | «Leyendo con el celular…» y la caja para tipear |
 | `watching` | La computadora, con un pedido del celular | «Leyendo con el celular…» y la caja para tipear, que le contesta al celular |
 | `waiting` | La computadora, vinculada sin conectar (`away`) | «Abrí Ferrebress en el celular» y la caja; el pedido sigue |
-| `paused` | La computadora, con el espejo en pausa | § 12, 3; la caja |
+| `paused` | La computadora, con el espejo en pausa | «El espejo está en pausa» con «Reanudar» (`resume` de `scannerPeer`) y la caja; al reanudar, el pedido llega al celular (R9.6, E56) |
 | `unlinked` | La computadora, sin celular vinculado | Que el lector es la cámara del celular, «Vincular el celular» y la caja |
 | `typing` | La computadora sin el vínculo (`none`) | Solo la caja |
 | `blocked` | El celular, si la cámara no se pudo abrir | «No se puede usar la cámara» y cómo dar el permiso en ese navegador (R9.4); la caja sigue |
@@ -263,7 +274,8 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 
 ## 7. Conexiones y lo que cambia en otros lugares
 
-- `price-lists` no cambia: sigue pasando el código de cada artículo; el catálogo decide si lo pone.
+- `price-lists` dice si su lector tiene la columna del código (`undefined` sin ella, `null` con la
+  celda vacía, § 3); el catálogo decide si lo pone.
 - `device-link` suma `scanner/`: llena `scannerPeer` y tiene los textos del lector. Nadie lo importa.
 - La plataforma suma `scanner/` y `scannerPeer`; la arquitectura los anota entre los servicios y los
   puntos de enganche.
@@ -318,13 +330,14 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 |---|---|
 | E39, E41, E44 | La ruta: guarda, «Deshacer» vuelve al de la lista con `fromList`, sacar deja `null` a mano; la ficha con «Deshacer» |
 | E40 | Aplicar una lista sobre un código a mano: no lo toca, y guarda el de la lista aparte |
-| E42 | La regla de R7.1 (unitaria) y la ruta con `400`; la ficha no manda nada |
+| E42, E53 | `barcodeOf` (unitaria) y la ruta con `400`; la ficha no manda nada |
+| E51, E52, E54, E55 | `byCode` con las formas y con filtros, `byCodeGone`, aplicar una lista sin la columna y con la celda vacía |
 | E43 | La ficha con `sameBarcode`, `sameBarcodeMore` y su acceso; la búsqueda devuelve los dos con `byCode` 2; con un filtro puesto, `byCode` es el mismo |
 | E45, E46, E47 | El modelo de la lista con lo leído, con Enter y con el modo de cargarlo, con el servidor de mentira |
 | E48 | El modelo sin conexión: lo leído queda escrito y, al volver (`useReconnect`), se pide solo y abre la ficha |
 | E49 | La ruta sin el permiso: `403`, nada cambia, queda rechazado |
 | E50 | La auditoría del cambio y su texto en Quién hizo qué |
-| 03 · E47 a E55 | `scannerView` en cada estado; el lector con dos espejos conectados (como las pruebas del espejo): el pedido de la computadora, lo leído en el celular usado solo por la computadora, cerrar de un lado, cerrar justo cuando el otro contesta (no se usa), un `answer` que llega en la pantalla siguiente (no se usa), el pedido que espera y llega al conectar, sin el vínculo; `scanner.ts` con los formatos, el respaldo de ZXing, la doble lectura de Code 39, la pestaña oculta y el tope de tiempo |
+| 03 · E47 a E58 | `scannerView` en cada estado; el lector con dos espejos conectados (como las pruebas del espejo): el pedido de la computadora, lo leído en el celular usado solo por la computadora, cerrar de un lado, cerrar justo cuando el otro contesta (no se usa), un `answer` que llega en la pantalla siguiente (no se usa), el pedido que espera y llega al conectar, sin el vínculo; `scanner.ts` con los formatos, el respaldo de ZXing, la doble lectura de Code 39, la pestaña oculta y el tope de tiempo |
 | Otros | `codeForms` y la búsqueda exacta con sus formas («07» no trae los UPC-A); «Dados de baja» encuentra por código de barras; la vista previa de una lista con un código a mano; el modo de cargarlo con `409` y sin conexión; `newer()` con otro código |
 | Seguridad | Un código fuera de R7.1 no llega a la base; un `before` de más de 64 da `400`; un `scanner` sin su forma no entra; un `code` para un pedido que este lado no hizo, o con otro `nonce`, no se usa; elegir otro producto con el lector abierto lo cierra; un pedido de la computadora no prende la cámara sin el toque; después de cerrar, ZXing no avisa nada y no queda leyendo; lo leído con caracteres de control, U+202E o de otro formato no entra; `catalog.assign` con un código fuera de R7.1 no entra; `codeForms` con dígitos que no son 0 a 9; `fromList` pone el de la lista y no el que manda el cliente |
 | Capturas | La ficha con código, sin código, a mano y con un repetido; «Ningún producto tiene el código»; el modo de cargarlo; el lector en sus estados, en la computadora y en el celular |
@@ -336,7 +349,8 @@ Carlos antes de escribirlas.
 
 1. **Código común:** `codeForms` y `byCode` en `src/shared/search/`; `scan` con los formatos, la doble
    lectura, el ciclo propio de ZXing, la pestaña oculta y el tope de tiempo.
-2. **El servidor:** la migración, el cambio de código, las listas (y su vista previa), la ficha con los
+2. **El servidor:** `barcodeOf`, la migración, el cambio de código, las listas (con y sin la columna,
+   y su vista previa), `byCodeGone`, la ficha con los
    repetidos, `byCode` en la página, «Dados de baja» por código y la auditoría. Depende de 1.
 3. `[P]` **El lector:** `platform/scanner/` con `scannerPeer`, `device-link/scanner/`, la cámara con la
    caja para tipear y `Scanner.tsx`; la arquitectura. Depende de 1.
@@ -344,29 +358,17 @@ Carlos antes de escribirlas.
    cargarlo, el teclado y las vistas. Depende de 2 y 3.
 5. Las capturas, los documentos (el diseño de 07 y de 03, el glosario), las revisiones (paso 7).
 
-## 12. Para que decida Carlos
+## 12. Lo que decidió Carlos
 
-1. **UPC-A y EAN-13 como el mismo código** (§ 2): «036000291452» y «0036000291452» son el mismo
-   artículo. Sin esto, el mismo artículo leído con otro lector, o traído así por la lista, no se
-   encuentra.
-2. **Un código de un producto dado de baja:** hoy, escanearlo dice «Ningún producto tiene el código»,
-   porque la búsqueda no muestra los dados de baja (R1.6). La alternativa es decir «Lo tiene <producto>,
-   dado de baja», con un acceso a su ficha.
-3. **El espejo en pausa:** R9.6 cubre el celular sin vincular y sin conectar. Con el espejo en pausa
-   (R6), la propuesta es decir «El espejo está en pausa» con «Reanudar», en vez de «Abrí Ferrebress en
-   el celular».
-4. **R7.1 y los códigos de las listas:** el límite de 4 a 32 letras y números se aplica a los que se
-   cargan a mano. Las listas traen hasta 40 caracteres, con signos (08); la propuesta es dejarlos como
-   vienen.
-5. **Code 39 con signos:** ese formato admite «-», «.», espacio y otros. Uno leído con signos no se puede
-   cargar (R7.1); en la búsqueda se encuentra igual, porque buscar no mira los signos. La alternativa es
-   sacarle los signos al cargarlo.
-6. **Los topes de tiempo del lector** (revisión de seguridad, 5 y 7): la cámara se apaga sola a los 2
-   minutos sin leer nada, y un pedido de la computadora que espera al celular se cierra a los 10
-   minutos. Sin topes, la cámara puede quedar prendida en un celular olvidado y un pedido viejo
-   aparecer horas después.
-7. **Cargar a mano el mismo código que trae la lista:** queda «a mano», y la lista ya no lo cambia
-   (R7.3 dice «cargado a mano»). La alternativa es que siga siendo de la lista, porque no cambió nada.
-8. **Una lista sin la columna del código de barras** (revisión de diseño): hoy, aplicarla deja sin
-   código a los productos que no lo tienen cargado a mano. La propuesta es que una lista sin esa
-   columna no toque los códigos; una celda vacía, en cambio, sí lo saca.
+1. **UPC-A y EAN-13 son el mismo código** al buscar uno entero (§ 2; R3.2, E51).
+2. **El código de un dado de baja** dice «Lo tiene <descripción>, dado de baja», con un acceso a su
+   ficha, y no ofrece cargarlo (§ 3; R7.5, E52).
+3. **Con el espejo en pausa,** el lector dice «El espejo está en pausa» con «Reanudar» (§ 5; 03 · R9.6,
+   E56).
+4. **El límite de R7.1 es para los códigos cargados a mano;** los de las listas quedan como vienen.
+5. **Al cargar un código a mano se le sacan los signos** (`barcodeOf`, § 2; R7.1, E53).
+6. **Los topes del lector:** la cámara se apaga a los 2 minutos sin leer y un pedido que espera se
+   cierra a los 10 (§ 5; 03 · R9.2, R9.6, E57, E58).
+7. **Cargar a mano el mismo código que trae la lista lo deja a mano** (§ 3; R7.3).
+8. **Una lista sin la columna del código no toca los códigos;** una celda vacía, sí (§ 3; 08 · R7.3,
+   E54).

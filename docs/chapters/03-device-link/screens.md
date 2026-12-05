@@ -25,6 +25,7 @@ cierra solo al leer uno (R9.2). Por su funcionalidad; cómo se ve, cuando se hag
 - Sin celular vinculado: que el lector es la cámara del celular, con «Vincular el celular», y la caja
   para tipear (R9.6).
 - Vinculado y sin conectar: «Abrí Ferrebress en el celular», y la caja para tipear (R9.6).
+- Con el espejo en pausa: «El espejo está en pausa», con «Reanudar», y la caja para tipear (R9.6).
 
 **Teclado (computadora):** el cursor arranca en la caja; Enter manda lo tipeado y Esc cierra.
 

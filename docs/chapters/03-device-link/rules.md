@@ -208,7 +208,8 @@ quita, el resto sigue andando igual.
   Lee sin internet: la cámara no le pide nada al servidor (qué se hace con lo leído es de cada
   pantalla).
 - **R9.2** **Lee uno y se cierra solo:** vuelve a la pantalla con lo leído, en el lugar que lo pidió
-  (una búsqueda o una caja). Para leer otro, se lo abre de nuevo. No hay botón «Enviar».
+  (una búsqueda o una caja). Para leer otro, se lo abre de nuevo. No hay botón «Enviar». La cámara se
+  prende siempre con un toque de la persona, y se apaga sola a los 2 minutos sin leer nada.
 - **R9.3** **Siempre se puede tipear:** el lector tiene una caja para escribir el código, que se manda
   con Enter, por si la cámara no lo lee.
 - **R9.4** **Sin cámara, o sin permiso del navegador para usarla,** el lector dice «No se puede usar la
@@ -223,7 +224,9 @@ quita, el resto sigue andando igual.
     «Vincular el celular» (R1); mientras tanto, el código se tipea;
   - **vinculado pero sin conectar** (Ferrebress cerrado o la pantalla apagada), dice «Abrí Ferrebress
     en el celular» y el pedido queda: al conectarse, el celular toma la pantalla de la computadora
-    con el lector abierto (R6.3).
+    con el lector abierto (R6.3). Un pedido que espera se cierra solo a los 10 minutos;
+  - **con el espejo en pausa** (R6), dice «El espejo está en pausa», con «Reanudar»; al reanudar, el
+    celular recibe el pedido.
   Cerrar el lector en cualquiera de los dos, o cambiar de pantalla, lo cierra en los dos.
 - **R9.7** **En la computadora,** Alt + E abre «Escanear» donde la pantalla lo ofrece, y Esc lo cierra.
 - **R9.8** **Lo leído no va a la auditoría;** lo que se hace con eso, sí, si su capítulo lo dice (como
@@ -384,6 +387,13 @@ quita, el resto sigue andando igual.
   muestra «La computadora quiere escanear».
 - **E55** **Dado** E52 con el lector abierto, **cuando** se cierra en la computadora, **entonces** se
   cierra también en el celular, y lo que el celular lea después no llega.
+- **E56** **Dado** el celular y la computadora vinculados con el espejo en pausa, **cuando** se toca
+  «Escanear» en la computadora, **entonces** dice «El espejo está en pausa» con «Reanudar»; **y
+  cuando** se toca «Reanudar», el celular dice «La computadora quiere escanear».
+- **E57** **Dado** el lector abierto con la cámara, **cuando** pasan 2 minutos sin leer nada,
+  **entonces** la cámara se apaga y el lector se cierra.
+- **E58** **Dado** un pedido de la computadora esperando al celular, **cuando** pasan 10 minutos,
+  **entonces** el pedido se cierra y el celular, al abrirse, no lo muestra.
 
 ### Sin conexión
 

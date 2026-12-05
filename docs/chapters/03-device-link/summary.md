@@ -34,7 +34,9 @@ aprobado; las fotos, con 07b2, por escribir.
 - **Auditoría:** vincular, reemplazar, desvincular y por qué terminó; no el espejo (R8).
 - **El lector de códigos:** la cámara del celular, sin internet, los códigos de artículos (no un QR);
   lee uno y se cierra; siempre se puede tipear. La computadora lo pide al celular por el espejo, sin
-  modo aparte; sin celular ofrece vincularlo y, con el celular cerrado, dice que se lo abra (R9).
+  modo aparte; sin celular ofrece vincularlo, con el celular cerrado dice que se lo abra y con el
+  espejo en pausa ofrece reanudarlo. La cámara se prende con un toque y se apaga a los 2 minutos sin
+  leer; un pedido que espera se cierra a los 10 (R9).
 
 ## Lo que más pesa
 

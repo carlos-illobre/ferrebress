@@ -48,6 +48,8 @@ segunda opción de Catálogo.
 - «Escanear» un código: queda escrito en la búsqueda; con un solo producto, se abre su ficha; con
   varios, quedan en la lista (R7.5). Enter en la búsqueda con un código entero de un solo producto
   también abre su ficha (R7.6).
+- Si solo lo tiene uno dado de baja: «Lo tiene <descripción>, dado de baja», con un acceso a su
+  ficha (R7.5).
 - Si ningún producto tiene el código leído: «Ningún producto tiene el código <código>» y, con
   «Cambiar los datos de un producto», «Cargarlo a un producto». Elegirlo pone la pantalla en
   «Elegí a qué producto cargarle el código <código>», con «Cancelar»: se busca por palabras, y el

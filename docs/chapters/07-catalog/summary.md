@@ -53,19 +53,20 @@ de la etapa c).
 - **Teclado en la computadora:** ↑ ↓ cambian de producto sin salir de la búsqueda, «/» vuelve a
   ella, Alt + 1 a 5 eligen el margen, Alt + M lleva a otro margen, Alt + U y Alt + I a la unidad y
   al IVA, Alt + K al código de barras, Alt + E escanea con el celular y F1 pliega «Así se calcula».
-- **El código de barras (b1):** uno por producto, de 4 a 32 letras y números; lo pone la lista o se
-  carga a mano desde la ficha, escaneado o tipeado, con «Cambiar los datos de un producto». Cargado
+- **El código de barras (b1):** uno por producto; lo pone la lista, como viene, o se carga a mano
+  (de 4 a 32 letras y números, sin los signos) desde la ficha, escaneado o tipeado, con «Cambiar los datos de un producto». Cargado
   o sacado a mano, ninguna lista lo vuelve a tocar. Si otro producto lo tiene, se guarda igual y se
   avisa. Escanear en la búsqueda abre la ficha del único que lo tiene, deja la lista si son varios,
-  y si es ninguno ofrece cargárselo a uno. Enter con un código entero hace lo mismo (un lector por
+  y si es ninguno ofrece cargárselo a uno (si lo tiene un dado de baja, lo dice). Un UPC-A y su
+  EAN-13 con un 0 adelante son el mismo código. Una lista sin la columna del código no lo toca. Enter con un código entero hace lo mismo (un lector por
   USB anda). Sin conexión, lo leído queda escrito hasta que vuelve.
 
 - **Todo proveedor manda su lista:** sin lista no se sabe qué se va a facturar, así que no hay
   lista escrita a mano.
 - **Un producto dado de baja** deja de aparecer en la búsqueda, salvo que tenga stock (se suma con
   09); si una lista posterior lo vuelve a traer, vuelve solo, con su margen de antes.
-- **La descripción, la marca y el código de barras** los pone siempre la lista; la unidad y el IVA
-  cambiados a mano, no. Hasta que exista la ficha, todo producto arranca como «un.».
+- **La descripción, la marca y el código de barras** los pone siempre la lista; la unidad, el IVA y
+  el código de barras cambiados a mano, no. Hasta que exista la ficha, todo producto arranca como «un.».
 
 ## Lo que falta preguntar al retomarla
 

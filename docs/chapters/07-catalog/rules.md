@@ -78,7 +78,8 @@ diseño técnico; b1, aprobada; b2 y c, por escribir.
   Una palabra de 4 letras o más, escrita entera, puede tener un error de tipeo («tornilo» encuentra
   «tornillo»); una a medio escribir, no («torni» con un error no encuentra nada).
 - **R3.2** **Un código escrito entero va primero:** el del proveedor o el de barras, aunque tenga
-  signos («A-1.2» encuentra «A12»).
+  signos («A-1.2» encuentra «A12»). Un código de barras de 12 números y el mismo con un 0 adelante
+  son el mismo (UPC-A y EAN-13): «036000291452» encuentra «0036000291452».
 - **R3.3** **Necesita conexión:** el catálogo vive en el servidor y se baja de a partes. Con hasta
   100.000 productos, contesta en menos de 100 ms. Buscar sin conexión llega con la etapa b de Sin
   conexión (capítulo 15), junto con vender sin conexión (constitución, IV).
@@ -117,8 +118,9 @@ diseño técnico; b1, aprobada; b2 y c, por escribir.
 ## 7. El código de barras
 
 - **R7.1** **Un producto tiene a lo sumo un código de barras:** el que pone su lista o uno cargado a
-  mano. Es de 4 a 32 letras y números; otra cosa no se guarda y se dice «Un código de 4 a 32 letras
-  y números».
+  mano. El cargado a mano es de 4 a 32 letras y números: se le sacan los signos (espacios, guiones,
+  puntos) y, si lo que queda es otra cosa, no se guarda y se dice «Un código de 4 a 32 letras y
+  números». El de la lista queda como viene.
 - **R7.2** **Cargarlo a mano** pide «Cambiar los datos de un producto»: en la ficha se lo escanea con
   el lector (03 · R9) o se lo tipea, y reemplaza al que tenía. «Sacar el código» lo deja sin código.
   Se guarda al cambiarlo, con «Deshacer» como R1.4, que lo deja como estaba. Dos personas a la vez:
@@ -129,12 +131,14 @@ diseño técnico; b1, aprobada; b2 y c, por escribir.
   con un acceso a su ficha: puede ser el mismo artículo de otro proveedor, que con la etapa c se
   podrá unir. Mientras tanto, buscar ese código muestra los dos.
 - **R7.5** **Leer un código en la búsqueda** lo deja escrito ahí, y se busca como cualquier código
-  escrito entero (R3.2):
+  escrito entero (R3.2), aunque haya filtros puestos:
   - si un solo producto lo tiene, se abre su ficha;
   - si lo tienen varios, quedan en la lista para elegir uno;
   - si ninguno, dice «Ningún producto tiene el código <código>» y, a quien tiene «Cambiar los datos de
     un producto», le ofrece «Cargarlo a un producto»: se busca por palabras, se elige uno y el código
-    queda guardado en él (R7.2), con «Deshacer».
+    queda guardado en él (R7.2), con «Deshacer»;
+  - si ninguno activo pero sí uno dado de baja, dice «Lo tiene <descripción>, dado de baja», con un
+    acceso a su ficha, en vez de ofrecer cargarlo.
 - **R7.6** **Enter en la búsqueda,** con un código escrito entero que tiene un solo producto, abre su
   ficha. Así anda también un lector por USB, que escribe el código y aprieta Enter.
 - **R7.7** **Sin conexión,** lo leído queda escrito en la búsqueda, en gris como todo (R6.2), y se
@@ -249,6 +253,18 @@ diseño técnico; b1, aprobada; b2 y c, por escribir.
   un código para un producto, **entonces** lo rechaza sin cambiar nada (R4.2).
 - **E50** **Dado** un cambio de código de «7790001000017» a «7790001000024», **cuando** se abre Quién
   hizo qué, **entonces** dice quién, qué producto y los dos códigos.
+- **E51** **Dado** un producto con el código «0036000291452» en su lista, **cuando** se escanea
+  «036000291452», **entonces** se abre su ficha.
+- **E52** **Dado** un producto dado de baja con el código 7790001000017 y ninguno activo con ese
+  código, **cuando** se lo escanea en la búsqueda, **entonces** dice «Lo tiene <descripción>, dado
+  de baja», con un acceso a su ficha, y no ofrece cargarlo.
+- **E53** **Dado** quien tiene «Cambiar los datos de un producto», **cuando** le carga a un producto
+  «AB-123.4», **entonces** se guarda «AB1234».
+- **E54** **Dado** un producto con el código de su lista, **cuando** se aplica una lista de su
+  proveedor sin la columna del código de barras, **entonces** sigue con su código; **y cuando** se
+  aplica una con esa columna y la celda vacía, queda sin código.
+- **E55** **Dado** el filtro de la marca Bremen, **cuando** se escanea el código de un producto de otra
+  marca, **entonces** se abre su ficha.
 
 ### Las pantallas (a2)
 
