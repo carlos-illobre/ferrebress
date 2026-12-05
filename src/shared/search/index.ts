@@ -18,8 +18,16 @@ import {
 
 export type { Query, SearchDoc } from './built.ts';
 
-// Los encontrados en orden; los números, de todo el catálogo o de la marca elegida (07 · E16).
-export type Found = { ids: string[]; total: number; noPrice: number };
+// Los encontrados en orden; los números, de todo el catálogo o de la marca elegida (07 · E16); y
+// cuántos tienen entero el código buscado, sin mirar los filtros, con el producto si es uno solo
+// (07 · R7.5, R7.6).
+export type Found = {
+  ids: string[];
+  total: number;
+  noPrice: number;
+  byCode: number;
+  byCodeId?: string;
+};
 
 export type IndexOptions = {
   // Desde cuántos cambiados se vuelve a armar el grande.
@@ -46,13 +54,18 @@ function merged(a: Hit[], b: Hit[]): Hit[] {
   return out;
 }
 
-const together = (main: Partial, changed: Partial): Found => ({
-  ids: main.groups.flatMap((group, i) =>
-    merged(group, changed.groups[i] as Hit[]).map((h) => h.id),
-  ),
-  total: main.total + changed.total,
-  noPrice: main.noPrice + changed.noPrice,
-});
+function together(main: Partial, changed: Partial): Found {
+  const coded = [...main.coded, ...changed.coded];
+  return {
+    ids: main.groups.flatMap((group, i) =>
+      merged(group, changed.groups[i] as Hit[]).map((h) => h.id),
+    ),
+    total: main.total + changed.total,
+    noPrice: main.noPrice + changed.noPrice,
+    byCode: coded.length,
+    ...(coded.length === 1 && { byCodeId: coded[0] as string }),
+  };
+}
 
 type Brand = { key: string; name: string };
 

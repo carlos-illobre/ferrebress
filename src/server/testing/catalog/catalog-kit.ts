@@ -11,13 +11,14 @@ type Device = Awaited<ReturnType<typeof createListsKit>>['admin'];
 // Una fila: código, descripción, precio y, si se quiere, IVA, marca y código de barras.
 export type Row = [string, string, number, (number | string)?, string?, string?];
 
-const sheetOf = (rows: Row[]) =>
+// Sin `barcodes`, la planilla no tiene la columna del código de barras (08 · R7.3).
+const sheetOf = (rows: Row[], barcodes = true) =>
   xlsx([
     ['Lista'],
-    ['Código', 'Descripción', 'Precio', 'IVA', 'Marca', 'Código de barras'],
+    ['Código', 'Descripción', 'Precio', 'IVA', 'Marca', ...(barcodes ? ['Código de barras'] : [])],
     ...rows.map(([code, description, price, vat = '', brand = '', barcode = '']) => [
       ...[code, description, price],
-      ...[vat, brand, barcode],
+      ...[vat, brand, ...(barcodes ? [barcode] : [])],
     ]),
   ]);
 
@@ -29,10 +30,11 @@ async function applyList(
   supplierId: string,
   rows: Row[],
   scope: 'full' | 'partial' = 'full',
+  barcodes = true,
 ) {
   // Fuera del límite de subidas por minuto.
   kit.later(61_000);
-  const sent = await kit.upload(sheetOf(rows), { supplierId, scope });
+  const sent = await kit.upload(sheetOf(rows, barcodes), { supplierId, scope });
   const id = sent.body.id as string;
   const { summary } = (await kit.list(id)) as Required<ListState>;
   const expected = { new: summary.new, changed: summary.changed, gone: summary.gone };
@@ -66,7 +68,7 @@ async function setStep(kit: ListsKit, stepCents: number) {
 function requests(kit: ListsKit, margins: Device, editor: Device) {
   // Y espera que la búsqueda tenga el cambio.
   const change = async (
-    field: 'margin' | 'unit' | 'vat',
+    field: 'margin' | 'unit' | 'vat' | 'barcode',
     id: string,
     body: object,
     device: Device,
@@ -90,6 +92,13 @@ function requests(kit: ListsKit, margins: Device, editor: Device) {
       body: { before: number; value: number; manual?: boolean },
       device = editor,
     ) => change('vat', id, body, device),
+    setBarcode: (
+      id: string,
+      body:
+        | { before: string | null; value: string | null }
+        | { before: string | null; fromList: true },
+      device = editor,
+    ) => change('barcode', id, body, device),
     search: async (query: Record<string, string> = {}, device: Device = kit.admin) =>
       (await device.request(`/api/catalog/products?${new URLSearchParams(query)}`)).body,
   };
@@ -105,8 +114,8 @@ export async function createCatalogKit() {
     ...kit,
     margins,
     editor,
-    applyList: (supplierId: string, rows: Row[], scope?: 'full' | 'partial') =>
-      applyList(kit, supplierId, rows, scope),
+    applyList: (supplierId: string, rows: Row[], scope?: 'full' | 'partial', barcodes?: boolean) =>
+      applyList(kit, supplierId, rows, scope, barcodes),
     idOf: (supplierId: string, code: string) => idOf(kit, supplierId, code),
     setStep: (stepCents: number) => setStep(kit, stepCents),
     ...requests(kit, margins.device, editor.device),

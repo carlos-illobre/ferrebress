@@ -12,6 +12,23 @@ export const wordsOf = (text: string): string[] =>
 
 export const codeOf = (code: string): string => searchKey(code).replace(/[^\p{L}\p{N}]/gu, '');
 
+// Las formas de un código entero (R3.2): un UPC-A de 12 números es el mismo que el EAN-13 con un 0
+// adelante. Solo los dígitos del 0 al 9: otros números de Unicode no son un código de artículo.
+export function codeForms(text: string): string[] {
+  const code = codeOf(text);
+  if (/^[0-9]{12}$/.test(code)) return [code, `0${code}`];
+  if (/^0[0-9]{12}$/.test(code)) return [code, code.slice(1)];
+  return code ? [code] : [];
+}
+
+// La clave de un código de barras, para encontrar los repetidos (07 · R7.4): sin signos ni mayúsculas
+// y, si es un UPC-A, en su forma de EAN-13. Sin letras ni números, ninguna.
+export function barcodeKeyOf(barcode: string | null): string | null {
+  const [code] = codeForms(barcode ?? '');
+  if (code === undefined) return null;
+  return /^[0-9]{12}$/.test(code) ? `0${code}` : code;
+}
+
 // Como mucho estas palabras de lo buscado; lo demás no cuenta (R3.1).
 export const maxWords = 8;
 

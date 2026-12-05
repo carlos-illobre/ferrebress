@@ -26,6 +26,7 @@ export const row = (n: number, more: RowMore = {}): ProductRow => ({
   unit: 'un.',
   vat: 210,
   vatManual: false,
+  barcodeManual: false,
   sale: '400000',
   state: 'priced',
   discontinued: false,
@@ -45,6 +46,7 @@ export const page = (products: ProductRow[], more: Partial<ProductsPage> = {}): 
   total: products.length,
   noPrice: products.filter((one) => one.sale === undefined).length,
   stepCents: 100_000,
+  byCode: 0,
   ...more,
 });
 
@@ -52,6 +54,8 @@ export const page = (products: ProductRow[], more: Partial<ProductsPage> = {}): 
 export const detail = (base: ProductRow, more: Partial<Product> = {}): Product => ({
   ...base,
   stepCents: 100_000,
+  sameBarcode: [],
+  sameBarcodeMore: 0,
   supplier: { id: '0190d000-0000-7000-8000-000000000001', name: 'Ferretería Norte' },
   basis: {
     listPrice: '1500000000',

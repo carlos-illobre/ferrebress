@@ -53,11 +53,43 @@ describe('el índice para buscar productos', () => {
     expect(ids('8')).toEqual([]);
   });
 
+  it('catalog-E51: un UPC-A y el EAN-13 con un 0 adelante son el mismo código entero', () => {
+    const upc = createSearchIndex([
+      doc('u1', 'Pila AA', { codes: ['0036000291452'] }),
+      doc('u2', 'Pila AAA', { codes: ['036000291469'] }),
+      doc('u3', 'Pila 9V', { codes: ['7012345678901'] }),
+    ]);
+    expect(upc.search({ text: '036000291452' })).toMatchObject({ byCode: 1, byCodeId: 'u1' });
+    expect(upc.search({ text: '0036000291469' })).toMatchObject({ byCode: 1, byCodeId: 'u2' });
+    // Solo al buscarlo entero: «07» no trae como empezado el UPC-A que empieza con 7.
+    expect(upc.search({ text: '012345678901' }).byCode).toBe(0);
+    expect(upc.search({ text: '00' }).ids).toEqual(['u1']);
+  });
+
+  it('catalog-E55: cuántos tienen el código entero no depende de los filtros', () => {
+    const found = index().search({ text: '7790001000017', brand: 'Bremen', noPrice: true });
+    expect(found).toMatchObject({ ids: [], byCode: 1, byCodeId: 'c1' });
+    // Con varios, cuántos, sin cuál; los cambiados también cuentan, una sola vez.
+    const two = index();
+    two.replace(
+      [
+        doc('c2', 'Clavo largo', { codes: ['7790001000017'] }),
+        doc('c1', 'Clavo', { codes: ['A-1.2', '7790001000017'] }),
+      ],
+      [],
+    );
+    const both = two.search({ text: '7790001000017' });
+    expect(both.byCode).toBe(2);
+    expect(both.byCodeId).toBeUndefined();
+    expect(ids('a12')).toEqual(['c1', 'a1']);
+  });
+
   it('catalog-E16: sin nada escrito, todos en orden alfabético, con los números', () => {
     expect(index().search({ text: '' })).toEqual({
       ids: ['a1', 'c1', 'm1', 't1', 't2'],
       total: 5,
       noPrice: 2,
+      byCode: 0,
     });
   });
 
@@ -66,11 +98,13 @@ describe('el índice para buscar productos', () => {
       ids: ['c1', 't1'],
       total: 2,
       noPrice: 0,
+      byCode: 0,
     });
     expect(index().search({ text: '', noPrice: true })).toEqual({
       ids: ['m1', 't2'],
       total: 5,
       noPrice: 2,
+      byCode: 0,
     });
     expect(index().brands()).toEqual(['Bremen', 'Fischer']);
   });

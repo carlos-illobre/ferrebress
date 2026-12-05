@@ -11,7 +11,8 @@ const writes = (db: Db) => ({
     const rows = [
       ...products.map((one) => ({
         ...{ sheet: one.sheet, row: one.row, code: one.code, description: one.description },
-        ...{ brand: one.brand, barcode: one.barcode, key: one.searchKey },
+        ...{ brand: one.brand, barcode: one.barcode ?? null, key: one.searchKey },
+        barcodeRead: one.barcode !== undefined,
         ...{ price: one.listPrice, vat: one.vat },
       })),
       ...skipped.map((one) => ({
@@ -22,12 +23,12 @@ const writes = (db: Db) => ({
     // Un bloque sin productos ni salteadas no inserta nada.
     await sql`
       insert into price_lists.list_rows (list_id, sheet, row, supplier_code, description, brand,
-        barcode, search_key, list_price, vat, skipped, cells)
-      select ${listId}, sheet, row, left(code, 60), description, brand, barcode, key, price, vat,
-        skipped, cells
+        barcode, barcode_read, search_key, list_price, vat, skipped, cells)
+      select ${listId}, sheet, row, left(code, 60), description, brand, barcode,
+        coalesce("barcodeRead", true), key, price, vat, skipped, cells
       from jsonb_to_recordset(${jsonOf(rows)}) as v(sheet smallint, row integer, code text,
-        description text, brand text, barcode text, key text, price bigint, vat smallint,
-        skipped text, cells jsonb)`.execute(db);
+        description text, brand text, barcode text, "barcodeRead" boolean, key text, price bigint,
+        vat smallint, skipped text, cells jsonb)`.execute(db);
   },
 });
 

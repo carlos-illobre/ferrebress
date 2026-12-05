@@ -4,6 +4,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { type CatalogKit, createCatalogKit } from '../../testing/catalog/catalog-kit.ts';
 import { addPrices } from './migrations/002-prices.ts';
 import { addBrandKey } from './migrations/003-brand-key.ts';
+import { addBarcode } from './migrations/004-barcode.ts';
 import { catalogSettings } from './settings.ts';
 
 describe('los límites del catálogo', () => {
@@ -108,5 +109,20 @@ describe('los límites del catálogo', () => {
       db,
     );
     expect(rows[0]).toEqual({ brand: 'bremen', vat: 210 });
+  });
+
+  it('la migración 004: el código de la lista, guardado, y su clave, con el UPC-A como EAN-13', async () => {
+    const db = kit.server.platform.db;
+    await kit.applyList(supplierId, [['B4', 'Con código', 1]], 'partial');
+    const id = await kit.idOf(supplierId, 'B4');
+    await sql`drop index catalog.products_barcode_key`.execute(db);
+    await sql`alter table catalog.products drop column barcode_manual, drop column barcode_from_list,
+      drop column barcode_key`.execute(db);
+    await sql`update catalog.products set barcode = '036000291452' where id = ${id}`.execute(db);
+    await addBarcode.up(db);
+    const { rows } = await sql<{ list: string; key: string; manual: boolean }>`
+      select barcode_from_list as list, barcode_key as key, barcode_manual as manual
+      from catalog.products where id = ${id}`.execute(db);
+    expect(rows[0]).toEqual({ list: '036000291452', key: '0036000291452', manual: false });
   });
 });

@@ -81,6 +81,7 @@ export type PriceListsErrorCode =
   | 'confirm-costs'
   | 'confirm-deactivate'
   | 'list-applying'
+  | 'invalid-barcode'
   | 'not-inactive'
   | 'file-format'
   | 'file-too-large'

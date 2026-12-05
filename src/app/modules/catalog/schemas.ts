@@ -19,6 +19,7 @@ const row = z.object({
   unit: z.enum(units),
   vat: z.union(vats.map((vat) => z.literal(vat))),
   vatManual: z.boolean(),
+  barcodeManual: z.boolean(),
   sale: z.optional(amount),
   state: z.enum(['priced', 'no-price', 'no-cost']),
   discontinued: z.boolean(),
@@ -33,6 +34,9 @@ const page = z.object({
   noPrice: count,
   stepCents: z.int().check(z.minimum(1)),
   discontinuedTotal: z.optional(count),
+  byCode: count,
+  byCodeId: z.optional(short),
+  byCodeGone: z.optional(z.object({ id: short, description: short, discontinued: z.boolean() })),
 });
 
 export const catalogSchemas = {

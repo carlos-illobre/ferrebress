@@ -12,7 +12,7 @@ import {
   productsQuery,
 } from '@ferrebress/shared/contracts/catalog';
 import type { Found } from '@ferrebress/shared/search/index';
-import { queryWords } from '@ferrebress/shared/search/words';
+import { barcodeKeyOf, queryWords } from '@ferrebress/shared/search/words';
 import { searchKey } from '@ferrebress/shared/text/search-key';
 import type { Context } from 'hono';
 import { fail } from '../../../platform/http.ts';
@@ -79,6 +79,25 @@ function positionOf(after: string): { at: number; id: string } | undefined {
   return fits ? { at: Number(at), id: id as string } : undefined;
 }
 
+// La clave de lo escrito, si parece un código de barras entero: sin espacios en el medio y con algún
+// número (R3.2). Así una palabra («clavo») no busca además entre los dados de baja.
+function wholeCode(q: string | undefined): string | null {
+  const text = (q ?? '').trim();
+  return /\s/.test(text) || !/[0-9]/.test(text) ? null : barcodeKeyOf(text);
+}
+
+// Cuántos activos tienen entero el código escrito, del índice; si ninguno, el dado de baja que lo
+// tiene (R7.5, E52).
+async function byCodeOf(ctx: CatalogContext, query: ProductsQuery, found: Found) {
+  const key = found.byCode === 0 ? wholeCode(query.q) : null;
+  const gone = key === null ? undefined : await pagesData(ctx.db).discontinuedWith(key);
+  return {
+    byCode: found.byCode,
+    ...(found.byCodeId && { byCodeId: found.byCodeId }),
+    ...(gone && { byCodeGone: gone }),
+  };
+}
+
 const validAfter = (query: ProductsQuery) =>
   !query.after ||
   (query.show === 'discontinued'
@@ -91,12 +110,13 @@ async function discontinued(ctx: CatalogContext, c: Context, query: ProductsQuer
   const rows = await pagesData(ctx.db).discontinued({
     after: query.after ? lastOf(query.after) : undefined,
     words: queryWords(query.q ?? ''),
+    barcodeKey: wholeCode(query.q),
     brandKey: query.brand === undefined ? undefined : searchKey(query.brand),
     limit: page,
   });
   const shown = rows.slice(0, page);
   const last = shown.at(-1);
-  const counts = ctx.index.search({ text: '', brand: query.brand });
+  const counts = ctx.index.search({ text: query.q ?? '', brand: query.brand });
   const brandKey = query.brand === undefined ? undefined : searchKey(query.brand);
   return c.json<ProductsPage>({
     products: shown.map((row) => rowOf(row, seesCosts(c))),
@@ -105,6 +125,7 @@ async function discontinued(ctx: CatalogContext, c: Context, query: ProductsQuer
     noPrice: counts.noPrice,
     stepCents: ctx.settings().roundingStep,
     discontinuedTotal: await pagesData(ctx.db).discontinuedCount(brandKey),
+    ...(await byCodeOf(ctx, query, counts)),
   });
 }
 
@@ -124,6 +145,7 @@ async function foundPage(ctx: CatalogContext, c: Context, query: ProductsQuery, 
     total: found.total,
     noPrice: found.noPrice,
     stepCents: ctx.settings().roundingStep,
+    ...(await byCodeOf(ctx, query, found)),
   });
 }
 
@@ -144,7 +166,7 @@ async function brandsOf(ctx: CatalogContext, c: Context) {
 async function productPage(ctx: CatalogContext, c: Context) {
   const id = c.req.param('id') as string;
   if (!productId.safeParse(id).success) return fail(c, 404, 'not-found');
-  const stored = await pagesData(ctx.db).one(id);
+  const stored = await pagesData(ctx.db).withSame(id);
   if (!stored) return fail(c, 404, 'not-found');
   const viewer = { seesCosts: seesCosts(c), setsMargins: setsMargins(c) };
   const source = viewer.seesCosts ? await ctx.costSourceOf(id) : undefined;

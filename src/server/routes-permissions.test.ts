@@ -79,6 +79,7 @@ const routes: Record<string, Needs> = {
   'GET /api/catalog/products': 'session',
   'GET /api/catalog/products/:id': 'session',
   'GET /api/catalog/brands': 'session',
+  'POST /api/catalog/products/:id/barcode': 'catalog.products',
   'POST /api/catalog/products/:id/margin': 'catalog.margins',
   'POST /api/catalog/products/:id/unit': 'catalog.products',
   'POST /api/catalog/products/:id/vat': 'catalog.products',

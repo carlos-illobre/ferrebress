@@ -7,6 +7,7 @@ import type {
   Product,
   ProductRow,
   ProductState,
+  SameBarcode,
   Unit,
   Vat,
 } from '@ferrebress/shared/contracts/catalog';
@@ -27,6 +28,7 @@ export function rowOf(stored: StoredProduct, seesCosts: boolean): ProductRow {
     unit: stored.unit as Unit,
     vat: stored.vat as Vat,
     vatManual: stored.vatManual,
+    barcodeManual: stored.barcodeManual,
     ...(stored.sale !== null && { sale: stored.sale }),
     state: stateOf(stored),
     discontinued: stored.discontinued,
@@ -34,13 +36,16 @@ export function rowOf(stored: StoredProduct, seesCosts: boolean): ProductRow {
   };
 }
 
+// Los otros productos con el mismo código que se nombran en la ficha (R7.4); los demás, cuántos.
+const sameShown = 3;
+
 // Lo que puede ver quien pide: los costos (R4.1) y si elige márgenes (los márgenes rápidos, E32).
 export type Viewer = { seesCosts: boolean; setsMargins: boolean };
 
 // El producto con su cuenta (R2.6); `source`, de dónde sale su costo y por qué se dio de baja, solo si
 // ve los costos.
 export function productOf(
-  stored: StoredProduct,
+  stored: StoredProduct & { same: SameBarcode[]; sameCount: number },
   viewer: Viewer,
   now: { stepCents: number; quickMargins: readonly number[] },
   source: CostSource | undefined,
@@ -48,6 +53,8 @@ export function productOf(
   return {
     ...rowOf(stored, viewer.seesCosts),
     stepCents: now.stepCents,
+    sameBarcode: stored.same.slice(0, sameShown),
+    sameBarcodeMore: Math.max(0, stored.sameCount - sameShown),
     ...(viewer.seesCosts && {
       supplier: source?.supplier ?? null,
       basis: source?.basis ?? null,

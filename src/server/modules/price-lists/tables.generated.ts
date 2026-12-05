@@ -48,6 +48,7 @@ export interface PriceListsItems {
 export interface PriceListsListRows {
   abs_variation: Generated<number | null>;
   barcode: string | null;
+  barcode_read: Generated<boolean>;
   basis: Json | null;
   brand: string | null;
   cells: Json | null;

@@ -1,42 +1,26 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { camera, cleanCamera, native, zxing } from '../../testing/camera.ts';
 import { platformSettings } from '../settings.ts';
 import { scan } from './scanner.ts';
 
-describe('la cámara', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
-    vi.useRealTimers();
-  });
+const every = platformSettings.camera.scanEveryMs;
 
-  function camera() {
-    const track = { stop: vi.fn() };
-    vi.stubGlobal('navigator', {
-      ...navigator,
-      mediaDevices: { getUserMedia: vi.fn(async () => ({ getTracks: () => [track] })) },
-    });
-    const video = document.createElement('video');
-    Object.defineProperty(video, 'srcObject', { set: () => {} });
-    video.play = vi.fn(async () => {});
-    return { track, video };
-  }
+describe('la cámara', () => {
+  afterEach(cleanCamera);
 
   it('lee con BarcodeDetector cada 250 ms hasta encontrar algo, y apaga la cámara al cerrar', async () => {
     vi.useFakeTimers();
     const { track, video } = camera();
-    const detect = vi
-      .fn()
-      .mockResolvedValueOnce([])
-      .mockRejectedValueOnce(new Error('cuadro'))
-      .mockResolvedValue([{ rawValue: 'texto' }]);
-    vi.stubGlobal(
-      'BarcodeDetector',
-      class {
-        detect = detect;
-      },
+    native(
+      vi
+        .fn()
+        .mockResolvedValueOnce([])
+        .mockRejectedValueOnce(new Error('cuadro'))
+        .mockResolvedValue([{ rawValue: 'texto', format: 'qr_code' }]),
     );
     const onText = vi.fn();
     const stop = await scan(video, onText, () => {});
-    await vi.advanceTimersByTimeAsync(platformSettings.camera.scanEveryMs * 2);
+    await vi.advanceTimersByTimeAsync(every * 2);
     expect(onText).toHaveBeenCalledWith('texto');
     stop();
     expect(track.stop).toHaveBeenCalled();
@@ -45,19 +29,15 @@ describe('la cámara', () => {
   it('después de leer un QR ajeno sigue leyendo (revisión de código, 1.10)', async () => {
     vi.useFakeTimers();
     const { video } = camera();
-    const detect = vi
-      .fn()
-      .mockResolvedValueOnce([{ rawValue: 'https://otro.example/producto' }])
-      .mockResolvedValue([{ rawValue: 'el bueno' }]);
-    vi.stubGlobal(
-      'BarcodeDetector',
-      class {
-        detect = detect;
-      },
+    native(
+      vi
+        .fn()
+        .mockResolvedValueOnce([{ rawValue: 'https://otro.example/producto', format: 'qr_code' }])
+        .mockResolvedValue([{ rawValue: 'el bueno', format: 'qr_code' }]),
     );
     const onText = vi.fn();
     const stop = await scan(video, onText, () => {});
-    await vi.advanceTimersByTimeAsync(platformSettings.camera.scanEveryMs);
+    await vi.advanceTimersByTimeAsync(every);
     expect(onText.mock.calls.map(([text]) => text)).toEqual([
       'https://otro.example/producto',
       'el bueno',
@@ -65,47 +45,112 @@ describe('la cámara', () => {
     stop();
   });
 
-  it('si se cierra mientras busca, deja de leer', async () => {
+  it('si se cierra mientras busca, deja de leer y no avisa lo que llega después', async () => {
     vi.useFakeTimers();
     const { video } = camera();
-    const detect = vi.fn(async () => []);
-    vi.stubGlobal(
-      'BarcodeDetector',
-      class {
-        detect = detect;
-      },
+    let found: (hits: unknown[]) => void = () => {};
+    const detect = vi.fn(() => new Promise((done) => (found = done)));
+    native(detect);
+    const onText = vi.fn();
+    const stop = await scan(video, onText, () => {});
+    await vi.advanceTimersByTimeAsync(0);
+    stop();
+    found([{ rawValue: 'tarde', format: 'qr_code' }]);
+    await vi.advanceTimersByTimeAsync(every * 3);
+    expect(detect).toHaveBeenCalledTimes(1);
+    expect(onText).not.toHaveBeenCalled();
+  });
+
+  it('device-link-R9.1: los códigos de los artículos, sin un QR', async () => {
+    vi.useFakeTimers();
+    const { video } = camera();
+    native(
+      vi
+        .fn()
+        .mockResolvedValueOnce([{ rawValue: 'https://x.example', format: 'qr_code' }])
+        .mockResolvedValue([{ rawValue: '7790001000017', format: 'ean_13' }]),
     );
+    const onText = vi.fn();
+    const stop = await scan(video, onText, () => {}, { kind: 'products' });
+    await vi.advanceTimersByTimeAsync(every);
+    expect(onText.mock.calls).toEqual([['7790001000017']]);
+    stop();
+  });
+
+  it('se apaga sola al ocultarse la pestaña y a los 2 minutos sin leer, y lo avisa', async () => {
+    vi.useFakeTimers();
+    const first = camera();
+    native(vi.fn(async () => []));
+    const onEnd = vi.fn();
+    await scan(
+      first.video,
+      () => {},
+      () => {},
+      { onEnd },
+    );
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(onEnd).toHaveBeenCalledWith('hidden');
+    expect(first.track.stop).toHaveBeenCalled();
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
+
+    const second = camera();
+    const idle = vi.fn();
+    await scan(
+      second.video,
+      () => {},
+      () => {},
+      { onEnd: idle },
+    );
+    document.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(platformSettings.camera.openMaxMs);
+    expect(idle).toHaveBeenCalledExactlyOnceWith('idle');
+    expect(second.track.stop).toHaveBeenCalled();
+  });
+
+  it('lo que lee vuelve a contar los 2 minutos', async () => {
+    vi.useFakeTimers();
+    const { video } = camera();
+    // Lee algo al minuto: los 2 minutos se cuentan desde ahí.
+    let frames = 0;
+    const minute = 60_000 / every;
+    native(
+      vi.fn(async () => (++frames === minute ? [{ rawValue: 'algo', format: 'qr_code' }] : [])),
+    );
+    const onEnd = vi.fn();
     const stop = await scan(
       video,
       () => {},
       () => {},
+      { onEnd },
     );
-    await vi.advanceTimersByTimeAsync(0);
+    await vi.advanceTimersByTimeAsync(platformSettings.camera.openMaxMs + every);
+    expect(onEnd).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(onEnd).toHaveBeenCalledWith('idle');
     stop();
-    await vi.advanceTimersByTimeAsync(platformSettings.camera.scanEveryMs * 3);
-    expect(detect).toHaveBeenCalledTimes(1);
   });
 
-  it('donde no hay BarcodeDetector, usa ZXing', async () => {
+  it('si se apaga mientras se prende, cierra a quien lee apenas llega', async () => {
     const { video } = camera();
-    vi.doMock('@zxing/library', () => ({
-      BrowserQRCodeReader: class {
-        calls = 0;
-        decodeOnce() {
-          this.calls += 1;
-          if (this.calls === 1) return Promise.reject(new Error('nada'));
-          return Promise.resolve({ getText: () => 'zxing' });
-        }
-      },
-    }));
-    vi.useFakeTimers();
-    const onText = vi.fn();
-    const stop = await scan(video, onText, () => {});
-    await vi.advanceTimersByTimeAsync(platformSettings.camera.scanEveryMs);
-    expect(onText).toHaveBeenCalledWith('zxing');
-    stop();
-    await vi.advanceTimersByTimeAsync(platformSettings.camera.scanEveryMs);
-    vi.doUnmock('@zxing/library');
+    let granted: (stream: unknown) => void = () => {};
+    vi.stubGlobal('navigator', {
+      ...navigator,
+      mediaDevices: { getUserMedia: vi.fn(() => new Promise((done) => (granted = done))) },
+    });
+    const { reset } = zxing([]);
+    const scanning = scan(
+      video,
+      () => {},
+      () => {},
+    );
+    // Se oculta antes de tener la cámara, sin nadie que escuche cómo terminó.
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
+    granted({ getTracks: () => [] });
+    await scanning;
+    expect(reset).toHaveBeenCalled();
   });
 
   it('sin cámara o sin permiso, avisa', async () => {

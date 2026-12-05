@@ -13,6 +13,7 @@ import { createSuppliers } from './migrations/001-suppliers.ts';
 import { createLists } from './migrations/002-lists.ts';
 import { createItems } from './migrations/003-items.ts';
 import { createReaders } from './migrations/004-readers.ts';
+import { addBarcodeRead } from './migrations/005-barcode-read.ts';
 import { createReadingPool, type ReadingPool } from './reading/pool.ts';
 import { programmerReaders, resume } from './reading/resume.ts';
 import { createReading, type Reading } from './reading/service.ts';
@@ -83,6 +84,7 @@ export function createPriceListsModule(
         '002-lists': createLists,
         '003-items': createItems,
         '004-readers': createReaders,
+        '005-barcode-read': addBarcodeRead,
       },
     },
     async register(platform) {

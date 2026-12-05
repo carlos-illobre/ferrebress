@@ -1,57 +1,88 @@
-// Leer un código QR con la cámara (diseño de 01, § 10): con BarcodeDetector donde el navegador lo
-// tiene, y si no, con ZXing, que se baja recién al tocar «Escanear». Lee un cuadro cada 250 ms
-// hasta que se cierre la cámara, y avisa cada texto que lee: quien la usa decide si le sirve, así un
-// QR ajeno (el de un producto, uno de un pago) no la deja sin leer.
+// Leer un código con la cámara (diseño de 01, § 10; de 07b1, § 5): un QR, o los códigos de los
+// artículos (03 · R9.1). Lee un cuadro cada 250 ms hasta que se cierre la cámara, y avisa cada texto
+// que toma: quien la usa decide si le sirve, así un QR ajeno (el de un producto, uno de un pago) no
+// la deja sin leer. Apagada es apagada: después de `stop` no avisa nada. Se apaga sola al ocultarse
+// la pestaña y a los 2 minutos sin tomar nada, y lo avisa con `onEnd`. No le pide nada al servidor.
 import { platformSettings } from '../settings.ts';
+import { accepter } from './accept.ts';
+import { type Detector, detectorFor, type ScanKind } from './detectors.ts';
 
-type Detector = { detect(source: HTMLVideoElement): Promise<{ rawValue: string }[]> };
-type WithDetector = { BarcodeDetector?: new (options: { formats: string[] }) => Detector };
+export type { ScanKind } from './detectors.ts';
 
-async function detector(): Promise<(video: HTMLVideoElement) => Promise<string | undefined>> {
-  const Native = (globalThis as WithDetector).BarcodeDetector;
-  if (Native) {
-    const native = new Native({ formats: ['qr_code'] });
-    return async (video) => (await native.detect(video))[0]?.rawValue;
-  }
-  const { BrowserQRCodeReader } = await import('@zxing/library');
-  const reader = new BrowserQRCodeReader();
-  return async (video) => {
-    try {
-      return (await reader.decodeOnce(video)).getText();
-    } catch {
-      return undefined;
-    }
-  };
-}
+export type ScanOptions = {
+  kind?: ScanKind;
+  // Se apagó sola: la pestaña se ocultó o pasó el tiempo sin leer nada.
+  onEnd?: (why: 'hidden' | 'idle') => void;
+};
 
-// Prende la cámara de atrás en el video y avisa todo lo que lee; devuelve cómo apagarla. Si no hay
-// cámara o no dan permiso, avisa con onFail.
+// Prende la cámara de atrás en el video y avisa lo que lee; devuelve cómo apagarla. Si no hay cámara
+// o no dan permiso, avisa con onFail.
 export async function scan(
   video: HTMLVideoElement,
   onText: (text: string) => void,
   onFail: () => void,
+  { kind = 'qr', onEnd = () => {} }: ScanOptions = {},
 ): Promise<() => void> {
   let stopped = false;
   let stream: MediaStream | undefined;
+  let detector: Detector | undefined;
+  let idle: ReturnType<typeof setTimeout> | undefined;
   const stop = () => {
     stopped = true;
+    clearTimeout(idle);
+    document.removeEventListener('visibilitychange', onHidden);
+    detector?.close();
     for (const track of stream?.getTracks() ?? []) track.stop();
   };
+  // Ya apagada, no la llama nadie: `stop` saca el aviso de la pestaña y el tiempo.
+  const end = (why: 'hidden' | 'idle') => {
+    stop();
+    onEnd(why);
+  };
+  const onHidden = () => document.hidden && end('hidden');
+  const wait = () => {
+    clearTimeout(idle);
+    idle = setTimeout(() => end('idle'), platformSettings.camera.openMaxMs);
+  };
+  document.addEventListener('visibilitychange', onHidden);
+  wait();
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
     video.srcObject = stream;
     await video.play();
-    const read = await detector();
-    const tick = async () => {
-      if (stopped) return;
-      const text = await read(video).catch(() => undefined);
-      if (text) onText(text);
-      setTimeout(tick, platformSettings.camera.scanEveryMs);
-    };
-    void tick();
+    detector = await detectorFor(kind);
+    if (stopped) detector.close();
+    else
+      loop(
+        video,
+        detector,
+        accepter(kind),
+        () => stopped,
+        (text) => {
+          wait();
+          onText(text);
+        },
+      );
   } catch {
     stop();
     onFail();
   }
   return stop;
+}
+
+function loop(
+  video: HTMLVideoElement,
+  detector: Detector,
+  accept: ReturnType<typeof accepter>,
+  stopped: () => boolean,
+  onText: (text: string) => void,
+) {
+  const tick = async () => {
+    if (stopped()) return;
+    const text = accept(await detector.read(video).catch(() => undefined));
+    if (stopped()) return;
+    if (text) onText(text);
+    setTimeout(tick, platformSettings.camera.scanEveryMs);
+  };
+  void tick();
 }

@@ -1,6 +1,7 @@
 // Las consultas que leen productos para buscar y mostrar (diseño de 07, § 3 y § 5): lo que guarda el
 // índice, una página por sus identificadores (una consulta por clave) y los dados de baja, que no están
 // en el índice, de a páginas por su clave de orden, con cuántos hay y sus marcas.
+import type { SameBarcode } from '@ferrebress/shared/contracts/catalog';
 import type { SearchDoc } from '@ferrebress/shared/search/index';
 import { type Kysely, sql } from 'kysely';
 import type { CatalogTables } from './products.ts';
@@ -12,6 +13,8 @@ export type StoredProduct = {
   id: string;
   code: string;
   barcode: string | null;
+  barcodeManual: boolean;
+  barcodeFromList: string | null;
   description: string;
   brand: string | null;
   unit: string;
@@ -27,7 +30,8 @@ export type StoredProduct = {
   key: string;
 };
 
-export const columns = sql`id, supplier_code as code, barcode, description, brand, unit, vat,
+export const columns = sql`id, supplier_code as code, barcode, barcode_manual as "barcodeManual",
+  barcode_from_list as "barcodeFromList", description, brand, unit, vat,
   vat_manual as "vatManual", vat_from_list as "vatFromList", margin, cost::text as cost,
   cost_supplier_id as "supplierId", raw_cents::text as raw, sale_cents::text as sale, discontinued,
   search_key as key`;
@@ -47,6 +51,8 @@ const docColumns = sql`id, description, brand, supplier_code as code, barcode,
 export type DiscontinuedPage = {
   after: { key: string; id: string } | undefined;
   words: readonly string[];
+  // La clave del código de barras escrito entero, si lo es (07 · R3.2).
+  barcodeKey: string | null;
   brandKey: string | undefined;
   limit: number;
 };
@@ -78,11 +84,27 @@ const reads = (db: Db) => ({
     return rows.sort((a, b) => (order.get(a.id) as number) - (order.get(b.id) as number));
   },
 
-  // Uno, para mostrarlo o para cambiarlo con la fila trabada.
-  async one(id: string, lock = false): Promise<StoredProduct | undefined> {
-    const forUpdate = lock ? sql`for update` : sql``;
+  // Uno para mostrarlo, con los otros productos que tienen su código de barras (07 · R7.4): hasta 4
+  // (se muestran 3) y cuántos son, en la misma sentencia, por el índice de la clave.
+  async withSame(
+    id: string,
+  ): Promise<(StoredProduct & { same: SameBarcode[]; sameCount: number }) | undefined> {
+    const others = sql`from catalog.products o where o.barcode_key = p.barcode_key and o.id <> p.id`;
+    const { rows } = await sql<StoredProduct & { same: SameBarcode[]; sameCount: string }>`
+      select ${columns},
+        (select coalesce(json_agg(s), '[]') from (
+          select o.id, o.description, o.discontinued ${others}
+          order by o.discontinued, o.search_key collate "C", o.id limit 4) s) as same,
+        (select count(*) ${others}) as "sameCount"
+      from catalog.products p where p.id = ${id}`.execute(db);
+    const row = rows[0];
+    return row && { ...row, sameCount: Number(row.sameCount) };
+  },
+
+  // Uno, para cambiarlo, con la fila trabada.
+  async locked(id: string): Promise<StoredProduct | undefined> {
     const { rows } = await sql<StoredProduct>`
-      select ${columns} from catalog.products where id = ${id} ${forUpdate}`.execute(db);
+      select ${columns} from catalog.products where id = ${id} for update`.execute(db);
     return rows[0];
   },
 });
@@ -92,19 +114,30 @@ const discontinuedReads = (db: Db) => ({
   // Los dados de baja, de a páginas, por su clave de orden (07 · R1.6), con las palabras empezadas en
   // la descripción, la marca o el código, y la marca. Uno de más dice si hay más.
   async discontinued(page: DiscontinuedPage) {
-    const { after, words, brandKey, limit } = page;
+    const { after, words, barcodeKey, brandKey, limit } = page;
     const from = after
       ? sql`and (search_key collate "C", id) > (${after.key}, ${after.id}::uuid)`
       : sql``;
     const text = sql`(search_key || ' ' || coalesce(brand_key, '') || ' ' || lower(supplier_code))`;
     // Las palabras son solo letras y números (words.ts): van tal cual en la expresión.
-    const each = words.map((word) => sql`and ${text} ~ ${`(^|[^[:alnum:]])${word}`}`);
+    const each = words.map((word) => sql`${text} ~ ${`(^|[^[:alnum:]])${word}`}`);
+    const matches = sql.join([sql`true`, ...each], sql` and `);
+    const byBarcode = barcodeKey === null ? sql`` : sql`or barcode_key = ${barcodeKey}`;
     const brand = brandKey === undefined ? sql`` : sql`and brand_key = ${brandKey}`;
     const { rows } = await sql<StoredProduct>`
-      select ${columns} from catalog.products where discontinued ${from} ${sql.join(each, sql` `)}
+      select ${columns} from catalog.products where discontinued ${from} and (${matches} ${byBarcode})
         ${brand}
       order by search_key collate "C", id limit ${limit + 1}`.execute(db);
     return rows;
+  },
+
+  // El primer dado de baja con ese código de barras, para decir quién lo tiene (07 · R7.5, E52).
+  async discontinuedWith(barcodeKey: string): Promise<SameBarcode | undefined> {
+    const { rows } = await sql<SameBarcode>`
+      select id, description, discontinued from catalog.products
+      where discontinued and barcode_key = ${barcodeKey}
+      order by search_key collate "C", id limit 1`.execute(db);
+    return rows[0];
   },
 
   // Cuántos dados de baja hay, con la marca si hay (E38).

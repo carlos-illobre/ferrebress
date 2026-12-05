@@ -50,4 +50,13 @@ describe('los cambios de un producto en Quién hizo qué', () => {
       'Cambió el IVA de Martillo: 21 % → 10,5 %',
     );
   });
+
+  it('el código de barras, con «sin código» si no tenía o se sacó', () => {
+    expect(
+      says('products.barcode-changed', { barcode: { before: null, after: '7790001000017' } }),
+    ).toBe('Cambió el código de barras de Martillo: sin código → 7790001000017');
+    expect(
+      says('products.barcode-changed', { barcode: { before: '7790001000017', after: null } }),
+    ).toBe('Cambió el código de barras de Martillo: 7790001000017 → sin código');
+  });
 });

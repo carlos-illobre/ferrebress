@@ -47,7 +47,8 @@ export type ProductRow = {
   code: string;
   description: string;
   brand: string | null;
-  barcode: string | null;
+  // Sin la columna del código en el lector, `undefined`: la lista no dice nada del código (R7.3).
+  barcode: string | null | undefined;
   listPrice: bigint;
   vat: number | null;
   searchKey: string;
@@ -159,7 +160,7 @@ function productOf(
     code,
     description,
     brand,
-    barcode: where.barcode ? cut(textOf(at(block, where.barcode)), rowLimits.barcode) : null,
+    barcode: where.barcode ? cut(textOf(at(block, where.barcode)), rowLimits.barcode) : undefined,
     listPrice: price.price,
     vat: where.vat ? vatOf(at(block, where.vat)) : null,
     searchKey: searchKey(`${code} ${description} ${brand ?? ''}`),

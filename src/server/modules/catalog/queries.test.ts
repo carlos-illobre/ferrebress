@@ -27,6 +27,8 @@ describe('las consultas de cada pedido del catálogo', () => {
 
   it('buscar: 1 (la página); las marcas: 0; los dados de baja: 2 (la página y cuántos hay)', async () => {
     expect(await count(() => kit.search({ q: 'clavo' }))).toBe(1);
+    // Un código que ningún activo tiene: sin página, y 1 por si lo tiene un dado de baja (07 · E52).
+    expect(await count(() => kit.search({ q: '7790009999990' }))).toBe(1);
     expect(await count(() => kit.search())).toBe(1);
     expect(await count(() => kit.admin.request('/api/catalog/brands'))).toBe(0);
     expect(await count(() => kit.search({ show: 'discontinued' }))).toBe(2);
@@ -43,5 +45,12 @@ describe('las consultas de cada pedido del catálogo', () => {
   it('un cambio de margen: 4 dentro de la transacción (el paso, la espera, el producto y guardar)', async () => {
     // Abrir y confirmar la transacción son 2 más, y la búsqueda lo lee al confirmar, 1 más.
     expect(await count(() => kit.setMargin(id, null, 50))).toBe(7);
+  });
+
+  it('un cambio de código de barras: 3 dentro de la transacción (la espera, el producto y guardar)', async () => {
+    // Sin el paso del redondeo: el código no cambia el precio (diseño de 07b1, § 3). La sesión de
+    // quien cambia, ya leída.
+    await kit.product(id, kit.editor.device);
+    expect(await count(() => kit.setBarcode(id, { before: null, value: '7790001000017' }))).toBe(6);
   });
 });

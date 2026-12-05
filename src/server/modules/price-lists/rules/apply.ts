@@ -18,11 +18,12 @@ export type Batch = {
     vat: number;
     cost: bigint;
   }[];
+  // Sin la columna del código, `barcode` es `undefined`: el catálogo no lo toca (R7.3).
   updated: {
     id: string;
     description: string;
     brand: string | null;
-    barcode: string | null;
+    barcode: string | null | undefined;
     vat: number;
   }[];
   costs: { id: string; cost: bigint }[];
@@ -58,7 +59,8 @@ export function batchOf(
       ...{ code: row.code, productId, ...fields, cost, basis: row.basis },
       key: searchKey(`${row.description} ${row.code} ${row.brand ?? ''}`),
     });
-    if (had) existing(batch, had, { id: productId, ...fields }, row.cost);
+    const barcode = row.barcodeRead ? row.barcode : undefined;
+    if (had) existing(batch, had, { id: productId, ...fields, barcode }, row.cost);
     else {
       batch.created.push({ id: productId, code: row.code, ...fields, cost });
       batch.changes.push({ productId, before: null, after: row.cost });

@@ -1,8 +1,11 @@
-// Cambiar el margen, la unidad o el IVA de un producto (07 · R1.4, R1.5, R2.7, R4.2, R5.1; diseño de
-// 07, § 3): en una transacción que lee el paso compartido, traba el producto, compara lo que vio quien
-// cambia y guarda con el precio nuevo. Si una lista de su proveedor se está aplicando, espera su turno
+// Cambiar el margen, la unidad, el IVA o el código de barras de un producto (07 · R1.4, R1.5, R2.7,
+// R4.2, R5.1, R7.2; diseño de 07, § 3, y de 07b1, § 3): en una transacción que lee el paso compartido,
+// traba el producto, compara lo que vio quien cambia y guarda con el precio nuevo. Si una lista de su proveedor se está aplicando, espera su turno
 // como mucho 5 s. Contesta el producto como quedó, o el de ahora si otro lo cambió antes.
+import { barcodeOf } from '@ferrebress/shared/catalog/barcode';
 import {
+  type BarcodeBody,
+  barcodeBody,
   type MarginBody,
   marginBody,
   type ProductChanged,
@@ -21,7 +24,7 @@ import { changesData } from '../data/changes.ts';
 import { pagesData, type StoredProduct } from '../data/pages.ts';
 import { pricesOf, pricingData } from '../data/pricing.ts';
 import type { CatalogTables } from '../data/products.ts';
-import { type Change, pricedAfter, writeOf } from '../rules/changes.ts';
+import { type BarcodeChange, type Change, pricedAfter, writeOf } from '../rules/changes.ts';
 import { rowOf } from '../rules/views.ts';
 import { catalogSettings } from '../settings.ts';
 import { type CatalogContext, seesCosts } from './context.ts';
@@ -37,15 +40,17 @@ const lockTimeout = `${catalogSettings.waitListMs}ms`;
 async function changeIn(trx: Transaction<unknown>, id: string, change: Change): Promise<Outcome> {
   const db = trx as unknown as Kysely<CatalogTables>;
   // El paso primero, sin tope de espera: un recálculo del redondeo tarda segundos y después sigue.
-  // La espera de 5 s es solo para la fila del producto, que traba una lista que se aplica.
-  const step = await pricingData(db).stepForShare();
+  // La espera de 5 s es solo para la fila del producto, que traba una lista que se aplica. El código
+  // de barras no cambia el precio: no lee el paso.
+  const priced = change.field !== 'barcode';
+  const step = priced ? await pricingData(db).stepForShare() : undefined;
   await sql`select set_config('lock_timeout', ${lockTimeout}, true)`.execute(db);
-  const stored = await pagesData(db).one(id, true);
+  const stored = await pagesData(db).locked(id);
   if (!stored) return { refused: 'not-found' };
   const write = writeOf(stored, change);
   if (write === 'changed') return { changed: stored };
   if (write === 'same') return { same: stored };
-  const prices = pricesOf(pricedAfter(stored, write), step);
+  const prices = step === undefined ? undefined : pricesOf(pricedAfter(stored, write), step);
   return { done: { before: stored, after: await changesData(db).write(id, write, prices) } };
 }
 
@@ -58,10 +63,19 @@ export const orListApplying = <T>(work: Promise<T>): Promise<T | { refused: 'lis
 
 const refusedStatus = { 'not-found': 404, 'list-applying': 409 } as const;
 
+// El código que se guarda (R7.1): sin signos, de 4 a 32 letras y números, o ninguno; o el de la lista.
+function barcodeChangeOf(body: BarcodeBody): BarcodeChange | 'invalid' {
+  if ('fromList' in body) return body;
+  if (body.value === null) return { before: body.before, value: null };
+  const value = barcodeOf(body.value);
+  return value === undefined ? 'invalid' : { before: body.before, value };
+}
+
 const audited = {
   margin: { type: 'products.margin-changed', of: (p: StoredProduct) => p.margin },
   unit: { type: 'products.unit-changed', of: (p: StoredProduct) => p.unit },
   vat: { type: 'products.vat-changed', of: (p: StoredProduct) => p.vat },
+  barcode: { type: 'products.barcode-changed', of: (p: StoredProduct) => p.barcode },
 };
 
 function record(
@@ -89,8 +103,12 @@ async function change(
 ) {
   const id = c.req.param('id') as string;
   if (!productId.safeParse(id).success) return fail(c, 404, 'not-found');
+  const valid = field === 'barcode' ? barcodeChangeOf(body as BarcodeBody) : body;
+  if (valid === 'invalid') return fail(c, 400, 'invalid-barcode');
   const outcome = await orListApplying(
-    ctx.platform.db.transaction().execute((trx) => changeIn(trx, id, { field, body } as Change)),
+    ctx.platform.db
+      .transaction()
+      .execute((trx) => changeIn(trx, id, { field, body: valid } as Change)),
   );
   if ('refused' in outcome) return fail(c, refusedStatus[outcome.refused], outcome.refused);
   // El renglón y el paso de ahora: así los márgenes rápidos salen con el paso que vale.
@@ -119,6 +137,7 @@ const fields: {
   { field: 'margin', permission: 'catalog.margins', body: marginBody },
   { field: 'unit', permission: 'catalog.products', body: unitBody },
   { field: 'vat', permission: 'catalog.products', body: vatBody },
+  { field: 'barcode', permission: 'catalog.products', body: barcodeBody },
 ];
 
 export function registerChangeRoutes(ctx: CatalogContext): void {

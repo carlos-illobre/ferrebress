@@ -1,6 +1,7 @@
 // Lo que entra y sale de las rutas del catálogo (07 · R1 a R4; diseño de 07, § 3): lo comparten el
 // servidor, que valida, y la aplicación, que muestra y valida antes de mandar.
 import * as z from 'zod/mini';
+import { barcodeInputMax } from '../catalog/barcode.ts';
 import type { CostBasis } from '../pricing/basis.ts';
 
 export const units = ['un.', 'kg', 'm', 'L'] as const;
@@ -47,6 +48,15 @@ export const vatBody = z.strictObject({
   // «Deshacer» lo deja como estaba (R1.4): si era de la lista o puesto a mano. Sin esto, a mano.
   manual: z.optional(z.boolean()),
 });
+// El código de barras (R7.2): uno nuevo, tal como se escribió o se leyó (el servidor le saca los signos,
+// barcodeOf), o `null` para sacarlo; o, para «Deshacer» hacia el de la lista, `fromList` (R7.3), y el
+// servidor pone el que guardó de la lista.
+const barcodeText = z.nullable(z.string().check(z.maxLength(barcodeInputMax)));
+export const barcodeBody = z.union([
+  z.strictObject({ before: barcodeText, value: barcodeText }),
+  z.strictObject({ before: barcodeText, fromList: z.literal(true) }),
+]);
+export type BarcodeBody = z.infer<typeof barcodeBody>;
 export type MarginBody = z.infer<typeof marginBody>;
 export type UnitBody = z.infer<typeof unitBody>;
 export type VatBody = z.infer<typeof vatBody>;
@@ -64,6 +74,8 @@ export type ProductRow = {
   vat: Vat;
   // El IVA lo puso alguien a mano: ninguna lista lo cambia.
   vatManual: boolean;
+  // El código de barras lo cargó o lo sacó alguien a mano: ninguna lista lo cambia (R7.3).
+  barcodeManual: boolean;
   // En centavos, como texto; sin él, `state` dice por qué.
   sale?: string;
   state: ProductState;
@@ -83,6 +95,11 @@ export type ProductsPage = {
   stepCents: number;
   // Con «Dados de baja», cuántos hay (E38), con la marca si hay.
   discontinuedTotal?: number;
+  // Cuántos productos activos tienen entero el código buscado, sin mirar los filtros, con el producto
+  // si es uno solo (R7.5, R7.6); si ninguno, el dado de baja que lo tiene (E52).
+  byCode: number;
+  byCodeId?: string;
+  byCodeGone?: SameBarcode;
 };
 
 // Un producto con su cuenta, para quien ve los costos (R2.6).
@@ -96,7 +113,13 @@ export type Product = ProductRow & {
   gone?: Gone;
   // Los márgenes rápidos de Administración, con «Cambiar márgenes» (E32).
   quickMargins?: number[];
+  // Los otros productos con el mismo código de barras, hasta 3, y cuántos más (R7.4).
+  sameBarcode: SameBarcode[];
+  sameBarcodeMore: number;
 };
+
+// Otro producto con el mismo código de barras (R7.4), o el dado de baja que lo tiene (E52).
+export type SameBarcode = { id: string; description: string; discontinued: boolean };
 
 // Lo que contesta un cambio, y su choque: el renglón y el paso de ahora.
 export type ProductChangeResponse = ProductRow & { stepCents: number };

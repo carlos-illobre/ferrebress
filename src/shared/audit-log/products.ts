@@ -1,10 +1,11 @@
-// Los tipos de acción del catálogo (capítulo 07, R5.1) en Quién hizo qué: el margen, la unidad y el
-// IVA de un producto, con el valor de antes y el de después.
+// Los tipos de acción del catálogo (capítulo 07, R5.1) en Quién hizo qué: el margen, la unidad, el IVA
+// y el código de barras de un producto, con el valor de antes y el de después.
 import { centsText } from '../money/money.ts';
 import { type Entry, named, text, thing } from './kinds.ts';
 
 const percent = (raw: unknown) => (typeof raw === 'number' ? `${raw} %` : 'sin margen');
 const vat = (raw: unknown) => `${(Number(raw) / 10).toLocaleString('es-AR')} %`;
+const barcode = (raw: unknown) => (typeof raw === 'string' ? raw : 'sin código');
 const price = (raw: unknown) => (typeof raw === 'string' ? centsText(BigInt(raw)) : 'sin precio');
 
 type Shown = { changes: Record<string, { before?: unknown; after?: unknown } | undefined> };
@@ -54,6 +55,19 @@ export const productsTypes = {
       text(': '),
       change(e, 'vat', vat),
       ...withPrice(e),
+    ],
+  },
+  'products.barcode-changed': {
+    group: 'catalog',
+    tone: 'plain',
+    icon: 'scan-barcode',
+    name: 'Cambió el código de barras de un producto',
+    shows: [],
+    says: (e) => [
+      text('Cambió el código de barras de '),
+      named(e, 'product', 'un producto'),
+      text(': '),
+      change(e, 'barcode', barcode),
     ],
   },
 } satisfies Record<string, Entry>;

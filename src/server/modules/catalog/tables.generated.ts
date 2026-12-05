@@ -15,6 +15,9 @@ export interface CatalogPricing {
 
 export interface CatalogProducts {
   barcode: string | null;
+  barcode_from_list: string | null;
+  barcode_key: string | null;
+  barcode_manual: Generated<boolean>;
   brand: string | null;
   brand_key: string | null;
   cost: Int8 | null;

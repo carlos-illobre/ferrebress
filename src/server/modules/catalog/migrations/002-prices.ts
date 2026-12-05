@@ -5,26 +5,7 @@
 import { searchKey } from '@ferrebress/shared/text/search-key';
 import { type Kysely, sql } from 'kysely';
 import type { Migration } from 'kysely/migration';
-
-const batch = 1000;
-
-// La clave de cada descripción se arma acá, con la misma función que usa el servidor al escribir.
-async function fillKeys(db: Kysely<unknown>) {
-  for (let after = ''; ; ) {
-    const rows = (
-      await sql<{ id: string; description: string }>`
-        select id, description from catalog.products where id::text > ${after}
-        order by id::text limit ${batch}`.execute(db)
-    ).rows;
-    if (rows.length === 0) return;
-    const keys = rows.map((row) => ({ id: row.id, key: searchKey(row.description) }));
-    await sql`
-      update catalog.products p set search_key = v.key
-      from jsonb_to_recordset(${JSON.stringify(keys)}::jsonb) as v(id uuid, key text)
-      where p.id = v.id`.execute(db);
-    after = (rows.at(-1) as { id: string }).id;
-  }
-}
+import { fillColumn } from './fill-column.ts';
 
 export const addPrices: Migration = {
   async up(db: Kysely<unknown>) {
@@ -46,7 +27,7 @@ export const addPrices: Migration = {
           from price_lists.items i where i.product_id = p.id;
         end if;
       end $$`.execute(db);
-    await fillKeys(db);
+    await fillColumn(db, { from: 'description', to: 'search_key', compute: searchKey });
     await sql`
       create index products_discontinued_key on catalog.products
         (discontinued, search_key collate "C", id)`.execute(db);

@@ -3,7 +3,7 @@
 // los que la tienen, y buscar recorriéndolo una vez. Armarlo puede ir de a pedazos (`pause`), para no
 // frenar a quien lo usa mientras tanto.
 import { searchKey } from '../text/search-key.ts';
-import { codeOf, queryWords, withinOne, wordsOf } from './words.ts';
+import { codeForms, codeOf, queryWords, withinOne, wordsOf } from './words.ts';
 
 export type SearchDoc = {
   id: string;
@@ -19,7 +19,13 @@ export type Query = { text: string; brand?: string | undefined; noPrice?: boolea
 // Lo encontrado en un índice armado: en cada grupo (R3.2), en orden, con su clave para juntarlo con
 // lo de otro; y los números (E16).
 export type Hit = { key: string; id: string };
-export type Partial = { groups: [Hit[], Hit[], Hit[]]; total: number; noPrice: number };
+// `coded`: los que tienen entero el código buscado, sin mirar los filtros (07 · R7.5).
+export type Partial = {
+  groups: [Hit[], Hit[], Hit[]];
+  total: number;
+  noPrice: number;
+  coded: string[];
+};
 
 // Un vocabulario ordenado, cada entrada con los productos que la tienen (en orden de la lista), todos
 // en un solo arreglo plano: los del término `i` van de `starts[i]` a `starts[i + 1]`. Así no hay un
@@ -196,12 +202,13 @@ function grouper(built: Built, text: string) {
     markPrefix(built, word, 1 << i, exact);
     markTypos(built, word, 1 << i, typo);
   });
-  const byCode = new Set(exactly(built.codes, codeOf(text)));
-  return (ord: number): number | undefined => {
+  const byCode = new Set(codeForms(text).flatMap((form) => [...exactly(built.codes, form)]));
+  const groupOf = (ord: number): number | undefined => {
     if (byCode.has(ord)) return 0;
     if (exact[ord] === all) return 1;
     return ((exact[ord] as number) | (typo[ord] as number)) === all ? 2 : undefined;
   };
+  return { groupOf, byCode };
 }
 
 // Los que cuentan: de la marca elegida (o todos), salvo los que ya no valen acá (`skip`).
@@ -211,9 +218,12 @@ function countsIn(built: Built, brand: string | undefined, skip: Uint8Array | un
 }
 
 export function searchBuilt(built: Built, query: Query, skip?: Uint8Array): Partial {
-  const groupOf = grouper(built, query.text);
+  const { groupOf, byCode } = grouper(built, query.text);
   const counts = countsIn(built, query.brand, skip);
-  const found: Partial = { groups: [[], [], []], total: 0, noPrice: 0 };
+  const coded = [...byCode]
+    .filter((ord) => skip?.[ord] !== 1)
+    .map((ord) => built.ids[ord] as string);
+  const found: Partial = { groups: [[], [], []], total: 0, noPrice: 0, coded };
   for (let ord = 0; ord < built.ids.length; ord++) {
     if (!counts(ord)) continue;
     const priced = built.priced[ord] === 1;

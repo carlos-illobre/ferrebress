@@ -11,6 +11,8 @@ export type RowToApply = {
   description: string;
   brand: string | null;
   barcode: string | null;
+  // Si su lector tenía la columna del código (R7.3).
+  barcodeRead: boolean;
   vat: number | null;
   cost: string;
   basis: CostBasis;
@@ -35,7 +37,8 @@ export const applyData = (db: Db) => ({
   rows: async (listId: string, after: [number, number], limit: number): Promise<RowToApply[]> =>
     (
       await sql<RowToApply>`
-        select sheet, row, supplier_code as code, description, brand, barcode, vat,
+        select sheet, row, supplier_code as code, description, brand, barcode,
+          barcode_read as "barcodeRead", vat,
           cost::text as cost, basis
         from price_lists.list_rows
         where list_id = ${listId} and list_price is not null and (sheet, row) > (${after[0]}, ${after[1]})
