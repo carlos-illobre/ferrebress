@@ -7,7 +7,7 @@ Productos, proveedores, costo, margen, precio, búsqueda y la ficha del producto
 aprobadas; **a2**, las pantallas (Productos y la ficha, con las pestañas Productos · Listas). Carlos
 probó las dos. Etapa b, en dos partes: **b1**, el código de barras, con sus reglas (sección 7)
 aprobadas; **b2**, la foto, en dos: **b2a**, desde el mismo dispositivo, con sus reglas (sección 8)
-escritas, para aprobar; **b2b**, que la computadora se la pida al celular, por escribir. Abajo, lo confirmado que no está en las reglas (sobre todo,
+aprobadas; **b2b**, que la computadora se la pida al celular, por escribir. Abajo, lo confirmado que no está en las reglas (sobre todo,
 de la etapa c).
 
 ## Lo confirmado
