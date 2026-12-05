@@ -2,15 +2,15 @@
 // los formatos pedidos; si no, ZXing, que se baja recién al abrir la cámara. Los dos leen un solo
 // cuadro por vez, cuando `scan` se lo pide: ninguno sigue leyendo por su cuenta, y ZXing se cierra
 // con `reset()`. Cada lectura dice su formato, para comprobarlo después.
-export type ScanKind = 'qr' | 'products';
+// `qr`: un código QR; `linear`: los de barras de una línea que llevan los artículos de un comercio.
+export type ScanKind = 'qr' | 'linear';
 export type Read = { text: string; format: string };
 export type Detector = { read(video: HTMLVideoElement): Promise<Read | undefined>; close(): void };
 
-// Los formatos de cada uso, con los nombres de BarcodeDetector: el QR de la entrada y del vínculo, y
-// los códigos de los artículos (03 · R9.1).
+// Los formatos de cada tipo, con los nombres de BarcodeDetector (03 · R9.1).
 export const formats: Record<ScanKind, readonly string[]> = {
   qr: ['qr_code'],
-  products: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39'],
+  linear: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39'],
 };
 
 type Hit = { rawValue: string; format: string };

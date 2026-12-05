@@ -57,11 +57,11 @@
     }
   }
   /* El código de un artículo es ancho y bajo. */
-  .camera-products .camera-frame {
+  .camera-linear .camera-frame {
     width: min(320px, calc(100% - 48px));
     height: 140px;
   }
-  .camera-products .scanline {
+  .camera-linear .scanline {
     animation-name: scanline-low;
   }
   @keyframes scanline-low {

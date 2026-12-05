@@ -101,7 +101,7 @@ export function Scanner() {
   if (model.view.state === 'camera')
     return (
       <Camera
-        kind="products"
+        kind="linear"
         texts={model.camera}
         read={(text) => text}
         onCode={model.read}

@@ -1,7 +1,8 @@
 // Dos lectores con dos espejos conectados, como las pruebas del espejo: la computadora y el celular,
 // cada uno con su dirección y lo que recibió.
 import { createMirror, type Mirror } from '../platform/mirror/registry.ts';
-import { createScanner } from '../platform/scanner/scanner.ts';
+import { createScanner } from '../platform/scanner/create.ts';
+import { appScannerDeps } from '../platform/scanner/scanner.ts';
 import { createStore } from '../platform/store.ts';
 
 // Dos espejos que se pueden conectar y desconectar.
@@ -18,6 +19,7 @@ export function link() {
 export function side(mirror: Mirror, phone: boolean, connected = { now: true }) {
   const path = createStore({ path: '/catalog' });
   const scanner = createScanner({
+    ...appScannerDeps,
     mirror,
     phone: () => phone,
     path,

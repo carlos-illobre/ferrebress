@@ -198,7 +198,14 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 
 ### La cámara, `platform/camera/scan.ts`
 
-- `scan` recibe qué lee: `'qr'` o `'products'` (EAN-13, EAN-8, UPC-A, UPC-E, Code 128 y Code 39).
+La cámara no nombra nada del negocio ni lee la configuración: lo que lee, el tope de lo leído y sus
+tiempos se le pasan al llamarla, y sirve igual en otra aplicación.
+
+- `scan(video, onText, onFail, options)` recibe qué lee (`kind`): `'qr'` o `'linear'`, los de barras
+  de una línea (EAN-13, EAN-8, UPC-A, UPC-E, Code 128 y Code 39). En `options` van además el tope de
+  caracteres (`maxLength`; si falta, el de su tipo: 2000 el QR y 64 los de una línea), cada cuánto mira
+  un cuadro (`everyMs`) y a cuánto se apaga sin leer nada (`idleMs`). Las vistas la usan desde
+  `platform/view/camera.ts`, que le pone los tiempos de `platformSettings.camera`.
   `BarcodeDetector` se usa si `getSupportedFormats()` tiene todos los formatos pedidos; si no, ZXing con
   `BrowserMultiFormatReader` y esos formatos como pista. El QR queda como está.
 - **Un cuadro cada 250 ms, desde el ciclo de `scan`,** con los dos detectores: ZXing decodifica un
@@ -206,8 +213,9 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 - **Code 39 no tiene dígito de control:** se toma recién cuando dos cuadros seguidos leen lo mismo.
   Los otros cinco lo tienen y se toman al primero.
 - **Lo leído se comprueba:** que su formato sea uno de los pedidos (el que dice el detector, no solo la
-  pista que se le dio) y que sean de 1 a 64 caracteres ASCII imprimibles (0x20 a 0x7E): ni caracteres
-  de control ni los que dan vuelta el texto.
+  pista que se le dio) y que sean de 1 hasta el tope de caracteres ASCII imprimibles (0x20 a 0x7E), con
+  `isPrintable(text, max)` (`platform/camera/accept.ts`): ni caracteres de control ni los que dan
+  vuelta el texto.
 - **Apagar es apagar:** después de apagada, nada avisa un código, y una cámara que llega después de
   apagar (la persona dio el permiso tarde) se apaga apenas llega. `scan` escucha `visibilitychange` y
   se apaga al ocultarse la pestaña; también a los `camera.openMaxMs` (2 minutos) sin leer nada, y
@@ -220,6 +228,15 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 
 Un servicio de la plataforma (ADR-020, «Los servicios de plataforma»): no nombra productos ni
 ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una sola vez.
+
+- **Genérico y enganchado aparte:** `createScanner(deps)` (`platform/scanner/create.ts`) no importa
+  nada de la aplicación; recibe si este lado es el celular (`phone`), si el otro está conectado
+  (`connected`), la dirección que escucha (`path`), el tope de un código (`codeMax`) y cuánto espera un
+  pedido (`waitMs`), y opcionalmente el espejo. `platform/scanner/scanner.ts` es el de Ferrebress: lo
+  arma con `isPhone`, `scannerPeer`, el router y `platformSettings.scanner` (64 caracteres y 10
+  minutos). El esquema de lo espejado se arma con ese tope (`scannerShapeOf(codeMax)`, en `shape.ts`).
+  Lo que lo ata todavía a la plataforma: los lados se llaman celular y computadora, y usa su espejo,
+  su `createStore` y la forma de su router.
 
 - **Pedir:** `scanner.open(place, onCode)` desde el modelo de una pantalla. `place` es un texto de
   hasta 60 letras que la pantalla elige y valida (en el catálogo, `catalog.search` o
@@ -269,14 +286,14 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
   computadora, «Escanear» si lo pide el celular. Un pedido de la computadora nunca la prende solo.
 - **El pedido que espera** (`waiting`) es el `ask` de la computadora: al conectarse, el celular recibe
   la foto del espejo, va a la pantalla de la computadora (R6.3) y ve `asked`.
-- **La hoja es del marco, no del vínculo:** sus textos (`frame/scanner/texts.ts`, con cómo dar
-  permiso a la cámara según el navegador) y su modelo (`frame/scanner/use-scanner.ts`) están en el
-  módulo del marco, que es el núcleo. El modelo arma `scannerView` con lo tipeado, lo que dice cada
+- **La hoja es del marco, no del vínculo:** sus textos (`frame/scanner/texts.ts`; cómo dar permiso a
+  la cámara según el navegador es de la cámara, `platform/camera/permission.ts`) y su modelo
+  (`frame/scanner/use-scanner.ts`) están en el módulo del marco, que es el núcleo. El modelo arma `scannerView` con lo tipeado, lo que dice cada
   estado, el título de la pregunta, el tope de la caja y los textos de la cámara (largos o cortos), y
   qué pasa cuando la cámara se apaga sola. Sin el vínculo, la aplicación compila y el lector es la
   caja y la cámara de este dispositivo (ADR-020).
 - **Lo leído o tipeado se comprueba igual:** de 1 a 64 caracteres imprimibles, sin los espacios de
-  los bordes (`isProductCode`, de la cámara). Lo que no, dice «Un código de hasta 64 letras, números o
+  los bordes (`isPrintable` con `scanner.codeMax`, de la cámara). Lo que no, dice «Un código de hasta 64 letras, números o
   signos» y no se manda.
 
 ### La parte del catálogo
@@ -381,7 +398,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 | E48 | El modelo sin conexión: lo leído queda escrito y, al volver (`useReconnect`), se pide solo y abre la ficha |
 | E49 | La ruta sin el permiso: `403`, nada cambia, queda rechazado |
 | E50 | La auditoría del cambio y su texto en Quién hizo qué |
-| 03 · E47 a E58 | `scannerView` en cada estado; el lector con dos espejos conectados (como las pruebas del espejo): el pedido de la computadora, lo leído en el celular usado solo por la computadora, cerrar de un lado, cerrar justo cuando el otro contesta (no se usa), un `answer` que llega en la pantalla siguiente (no se usa), el pedido que espera y llega al conectar, sin el vínculo; `scanner.ts` con los formatos, el respaldo de ZXing, la doble lectura de Code 39, la pestaña oculta y el tope de tiempo |
+| 03 · E47 a E58 | `scannerView` en cada estado; el lector con dos espejos conectados (como las pruebas del espejo): el pedido de la computadora, lo leído en el celular usado solo por la computadora, cerrar de un lado, cerrar justo cuando el otro contesta (no se usa), un `answer` que llega en la pantalla siguiente (no se usa), el pedido que espera y llega al conectar, sin el vínculo; `camera/scan.ts` con los formatos, el respaldo de ZXing, la doble lectura de Code 39, la pestaña oculta y el tope de tiempo |
 | Otros | `codeForms` y la búsqueda exacta con sus formas («07» no trae los UPC-A); «Dados de baja» encuentra por código de barras; la vista previa de una lista con un código a mano; el modo de cargarlo con `409` y sin conexión; `newer()` con otro código |
 | Seguridad | Un código fuera de R7.1 no llega a la base; un `before` de más de 64 da `400`; un `scanner` sin su forma no entra; un `code` para un pedido que este lado no hizo, o con otro `nonce`, no se usa; elegir otro producto con el lector abierto lo cierra; un pedido de la computadora no prende la cámara sin el toque; después de cerrar, ZXing no avisa nada y no queda leyendo; lo leído con caracteres de control, U+202E o de otro formato no entra; `catalog.assign` con un código fuera de R7.1 no entra; `codeForms` con dígitos que no son 0 a 9; `fromList` pone el de la lista y no el que manda el cliente |
 | Capturas | La ficha con su código y un repetido; el lector en la computadora sin el celular; «Ningún producto tiene el código»; el modo de cargarlo; en el celular, el lector sin permiso para la cámara (`blocked`, con cómo darlo) y la pregunta de volver a abrirla (`asked`), con `getUserMedia` reemplazado. La cámara con video y los estados de la computadora con el celular vinculado (`remote`, `waiting`, `paused`) necesitan una cámara o un vínculo de verdad: se prueban con sus pruebas de la vista |

@@ -4,14 +4,15 @@
 // lector es la caja para tipear y la cámara de este dispositivo; lo del otro dispositivo llega por
 // `scannerPeer`.
 import { useEffect, useState } from 'preact/hooks';
-import { productCodeMax } from '../../../platform/camera/accept.ts';
+import { permissionHelp } from '../../../platform/camera/permission.ts';
 import { isPhone } from '../../../platform/device/device.ts';
 import { scannerPeer } from '../../../platform/scanner/peer.ts';
 import { scanner as appScanner, type Scanner } from '../../../platform/scanner/scanner.ts';
 import { scannerView } from '../../../platform/scanner/view.ts';
 import { useScreen } from '../../../platform/screens.ts';
+import { platformSettings } from '../../../platform/settings.ts';
 import { useStore } from '../../../platform/store.ts';
-import { permissionHelp, scannerTexts } from './texts.ts';
+import { scannerTexts } from './texts.ts';
 
 // Lo tipeado y si no es un código; vuelve a empezar al cerrarse.
 function useTyping(scanner: Scanner, open: boolean) {
@@ -50,7 +51,7 @@ export function useScanner(scanner: Scanner = appScanner, phone = isPhone()) {
     // propia con la cámara apagada al ocultarse la pestaña.
     says: t.says[view.state as keyof typeof t.says],
     askedTitle: local.own ? t.title : t.asked.title,
-    typingMax: productCodeMax,
+    typingMax: platformSettings.scanner.codeMax,
     camera: {
       title: t.title,
       tip: t.tip,

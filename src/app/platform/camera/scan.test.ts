@@ -71,7 +71,7 @@ describe('la cámara', () => {
         .mockResolvedValue([{ rawValue: '7790001000017', format: 'ean_13' }]),
     );
     const onText = vi.fn();
-    const stop = await scan(video, onText, () => {}, { kind: 'products' });
+    const stop = await scan(video, onText, () => {}, { kind: 'linear' });
     await vi.advanceTimersByTimeAsync(every);
     expect(onText.mock.calls).toEqual([['7790001000017']]);
     stop();

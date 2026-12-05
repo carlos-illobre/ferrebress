@@ -31,7 +31,7 @@ describe('quién lee los códigos', () => {
     zxing(['7790001000017'], 'EAN_13');
     vi.useFakeTimers();
     const onText = vi.fn();
-    const stop = await scan(video, onText, () => {}, { kind: 'products' });
+    const stop = await scan(video, onText, () => {}, { kind: 'linear' });
     await vi.advanceTimersByTimeAsync(0);
     expect(onText).toHaveBeenCalledWith('7790001000017');
     expect(detect).not.toHaveBeenCalled();

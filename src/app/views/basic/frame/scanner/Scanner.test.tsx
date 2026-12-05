@@ -144,7 +144,7 @@ describe('la hoja del lector', () => {
     render(<Scanner />);
     const got: string[] = [];
     act(() => scanner.open('catalog.search', (code) => got.push(code)));
-    expect(screen.getByLabelText('Escanear').className).toContain('camera-products');
+    expect(screen.getByLabelText('Escanear').className).toContain('camera-linear');
     await vi.waitFor(() => expect(got).toEqual(['7790001000017']));
     expect(screen.queryByRole('dialog')).toBeNull();
   });
@@ -160,7 +160,7 @@ describe('la hoja del lector', () => {
     expect(track.stop).toHaveBeenCalled();
     expect(screen.getByRole('dialog').textContent).toContain('Escanear');
     fireEvent.click(screen.getByRole('button', { name: 'Abrir la cámara' }));
-    expect(screen.getByLabelText('Escanear').className).toContain('camera-products');
+    expect(screen.getByLabelText('Escanear').className).toContain('camera-linear');
   });
 
   it('device-link-E57: a los 2 minutos sin leer, la cámara se apaga y el lector se cierra', async () => {

@@ -1,25 +1,25 @@
 // Qué lectura se toma (03 · R9.1; diseño de 07b1, § 5): solo de un formato pedido, y solo texto ASCII
-// imprimible (ni caracteres de control ni los que dan vuelta el texto), hasta 64 caracteres para un
-// código de artículo. Code 39 no tiene dígito de control: se toma cuando dos cuadros seguidos leen lo
+// imprimible (ni caracteres de control ni los que dan vuelta el texto), hasta un largo: el que pide
+// quien lee o, si no dice, el de cada tipo. Code 39 no tiene dígito de control: se toma cuando dos cuadros seguidos leen lo
 // mismo. Los otros lo tienen y se toman al primero.
 import { formats, type Read, type ScanKind } from './detectors.ts';
 
-const longest: Record<ScanKind, number> = { qr: 2000, products: 64 };
+// Lo más largo que se toma de cada tipo, si quien lee no dice otra cosa.
+export const longest: Record<ScanKind, number> = { qr: 2000, linear: 64 };
 const printable = /^[\x20-\x7e]+$/;
 
-// Un código de artículo como lo toma el lector, leído o tipeado: de 1 a 64 caracteres imprimibles.
-export const productCodeMax = longest.products;
-export const isProductCode = (text: string) =>
-  text.length <= productCodeMax && printable.test(text);
+// Un texto como lo toma un lector, leído o tipeado: de 1 a `max` caracteres imprimibles.
+export const isPrintable = (text: string, max: number) =>
+  text.length <= max && printable.test(text);
 
-export function accepter(kind: ScanKind): (read: Read | undefined) => string | undefined {
+export function accepter(
+  kind: ScanKind,
+  max = longest[kind],
+): (read: Read | undefined) => string | undefined {
   let last: string | undefined;
   return (read) => {
     const ok =
-      read !== undefined &&
-      formats[kind].includes(read.format) &&
-      read.text.length <= longest[kind] &&
-      printable.test(read.text);
+      read !== undefined && formats[kind].includes(read.format) && isPrintable(read.text, max);
     if (!ok) {
       last = undefined;
       return undefined;

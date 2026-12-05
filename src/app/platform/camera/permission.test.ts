@@ -1,7 +1,7 @@
 // Cómo darle permiso a la cámara en cada navegador (03 · R9.4), que la hoja del lector dice cuando no
 // se puede usar.
 import { describe, expect, it } from 'vitest';
-import { permissionHelp } from './texts.ts';
+import { permissionHelp } from './permission.ts';
 
 describe('el permiso de la cámara', () => {
   it('device-link-R9.4: cómo dar permiso a la cámara, según el navegador', () => {

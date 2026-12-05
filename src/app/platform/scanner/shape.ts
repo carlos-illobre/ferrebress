@@ -2,21 +2,25 @@
 // del otro y si cerró un pedido del otro, cada uno con el número del pedido (`nonce`). Lo que llega sin
 // esta forma no entra.
 import * as z from 'zod/mini';
-import { isProductCode, productCodeMax } from '../camera/accept.ts';
+import { isPrintable } from '../camera/accept.ts';
 
 const nonce = z.string().check(z.regex(/^[a-z0-9]{16}$/));
 // El lugar lo elige la pantalla que pide (por ejemplo, `catalog.search`); el lector no sabe qué es.
 export const placeShape = z.string().check(z.regex(/^[a-z0-9.:-]{1,60}$/));
-const code = z
-  .string()
-  .check(z.maxLength(productCodeMax), z.refine(isProductCode, 'Un código imprimible'));
+const codeOf = (max: number) =>
+  z.string().check(
+    z.maxLength(max),
+    z.refine((text) => isPrintable(text, max), 'Un código imprimible'),
+  );
 
-export const scannerShape = z.strictObject({
-  ask: z.nullable(z.strictObject({ nonce, place: placeShape })),
-  answer: z.nullable(z.strictObject({ nonce, code })),
-  cancel: z.nullable(nonce),
-});
-export type Shared = z.infer<typeof scannerShape>;
+// La forma, con el largo de un código de la aplicación.
+export const scannerShapeOf = (codeMax: number) =>
+  z.strictObject({
+    ask: z.nullable(z.strictObject({ nonce, place: placeShape })),
+    answer: z.nullable(z.strictObject({ nonce, code: codeOf(codeMax) })),
+    cancel: z.nullable(nonce),
+  });
+export type Shared = z.infer<ReturnType<typeof scannerShapeOf>>;
 
 export const nothingShared: Shared = { ask: null, answer: null, cancel: null };
 

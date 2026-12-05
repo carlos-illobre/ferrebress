@@ -3,8 +3,9 @@
 import { describe, expect, it } from 'vitest';
 import { link, side, two } from '../../testing/scanner-sides.ts';
 import type { Json } from '../mirror/registry.ts';
+import { createScanner } from './create.ts';
 import { scannerPeer } from './peer.ts';
-import { createScanner } from './scanner.ts';
+import { appScannerDeps } from './scanner.ts';
 
 describe('el lector y lo que llega del otro', () => {
   it('device-link-R9.5: con el vínculo sin conectar, la respuesta del otro no se usa', () => {
@@ -39,7 +40,7 @@ describe('el lector y lo que llega del otro', () => {
   it('device-link-R9.5: de arranque, mira el vínculo en scannerPeer', () => {
     const mirrors = link();
     mirrors.connect();
-    const pc = createScanner({ mirror: mirrors.computer, phone: () => false });
+    const pc = createScanner({ ...appScannerDeps, mirror: mirrors.computer, phone: () => false });
     const cel = side(mirrors.phone, true);
     const stop = pc.start();
     const got: string[] = [];

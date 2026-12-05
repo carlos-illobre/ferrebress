@@ -1,9 +1,9 @@
-// Leer un código con la cámara (diseño de 01, § 10; de 07b1, § 5): un QR, o los códigos de los
-// artículos (03 · R9.1). Lee un cuadro cada 250 ms hasta que se cierre la cámara, y avisa cada texto
+// Leer un código con la cámara (diseño de 01, § 10; de 07b1, § 5): un QR, o los de barras de una
+// línea (03 · R9.1). Lee un cuadro cada `everyMs` hasta que se cierre la cámara, y avisa cada texto
 // que toma: quien la usa decide si le sirve, así un QR ajeno (el de un producto, uno de un pago) no
 // la deja sin leer. Apagada es apagada: después de `stop` no avisa nada. Se apaga sola al ocultarse
-// la pestaña y a los 2 minutos sin tomar nada, y lo avisa con `onEnd`. No le pide nada al servidor.
-import { platformSettings } from '../settings.ts';
+// la pestaña y a los `idleMs` sin tomar nada, y lo avisa con `onEnd`. No le pide nada al servidor ni
+// sabe de qué aplicación es: los tiempos y el largo los da quien la usa.
 import { accepter } from './accept.ts';
 import { type Detector, detectorFor, type ScanKind } from './detectors.ts';
 
@@ -11,6 +11,11 @@ export type { ScanKind } from './detectors.ts';
 
 export type ScanOptions = {
   kind?: ScanKind;
+  // Cada cuánto se mira un cuadro, y cuánto sin tomar nada la apaga.
+  everyMs?: number;
+  idleMs?: number;
+  // Lo más largo que se toma (si no, el de cada tipo).
+  maxLength?: number;
   // Se apagó sola: la pestaña se ocultó o pasó el tiempo sin leer nada.
   onEnd?: (why: 'hidden' | 'idle') => void;
 };
@@ -21,7 +26,7 @@ export async function scan(
   video: HTMLVideoElement,
   onText: (text: string) => void,
   onFail: () => void,
-  { kind = 'qr', onEnd = () => {} }: ScanOptions = {},
+  { kind = 'qr', onEnd = () => {}, everyMs = 250, idleMs = 120_000, maxLength }: ScanOptions = {},
 ): Promise<() => void> {
   let stopped = false;
   let stream: MediaStream | undefined;
@@ -38,7 +43,7 @@ export async function scan(
     stop();
     onEnd(why);
   };
-  const idle = idleTimer(() => end('idle'));
+  const idle = idleTimer(idleMs, () => end('idle'));
   const onHidden = () => document.hidden && end('hidden');
   document.addEventListener('visibilitychange', onHidden);
   try {
@@ -56,7 +61,7 @@ export async function scan(
       loop(
         video,
         detector,
-        accepter(kind),
+        { accept: accepter(kind, maxLength), everyMs },
         () => stopped,
         (text) => {
           idle.restart();
@@ -71,11 +76,11 @@ export async function scan(
 }
 
 // El tope sin leer nada: empieza ya y vuelve a empezar con cada lectura.
-function idleTimer(onIdle: () => void) {
+function idleTimer(ms: number, onIdle: () => void) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const restart = () => {
     clearTimeout(timer);
-    timer = setTimeout(onIdle, platformSettings.camera.openMaxMs);
+    timer = setTimeout(onIdle, ms);
   };
   restart();
   return { restart, clear: () => clearTimeout(timer) };
@@ -84,7 +89,7 @@ function idleTimer(onIdle: () => void) {
 function loop(
   video: HTMLVideoElement,
   detector: Detector,
-  accept: ReturnType<typeof accepter>,
+  { accept, everyMs }: { accept: ReturnType<typeof accepter>; everyMs: number },
   stopped: () => boolean,
   onText: (text: string) => void,
 ) {
@@ -93,7 +98,7 @@ function loop(
     const text = accept(await detector.read(video).catch(() => undefined));
     if (stopped()) return;
     if (text) onText(text);
-    setTimeout(tick, platformSettings.camera.scanEveryMs);
+    setTimeout(tick, everyMs);
   };
   void tick();
 }

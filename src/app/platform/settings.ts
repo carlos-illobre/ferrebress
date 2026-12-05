@@ -33,6 +33,7 @@ export const platformSettings = {
   // El que sigue espera que el otro le mande lo que pidió antes de pedirlo él (diseño de 03, § 5.3).
   // Cada cuánto mira la cámara si hay un código.
   camera: { scanEveryMs: 250, openMaxMs: 2 * minute },
-  // Un pedido del lector que espera al otro dispositivo se cierra solo a los 10 minutos (03 · R9.6).
-  scanner: { waitMs: 10 * minute },
+  // Un pedido del lector que espera al otro dispositivo se cierra solo a los 10 minutos (03 · R9.6), y
+  // un código, leído o tipeado, tiene hasta 64 caracteres imprimibles (R9.1).
+  scanner: { waitMs: 10 * minute, codeMax: 64 },
 };

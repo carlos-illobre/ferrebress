@@ -3,14 +3,14 @@ import { accepter } from './accept.ts';
 
 describe('qué lectura se toma', () => {
   it('device-link-R9.1, E48: solo los formatos de los artículos; un QR no', () => {
-    const accept = accepter('products');
+    const accept = accepter('linear');
     expect(accept({ text: '7790001000017', format: 'ean_13' })).toBe('7790001000017');
     expect(accept({ text: 'https://x.example', format: 'qr_code' })).toBeUndefined();
     expect(accept(undefined)).toBeUndefined();
   });
 
   it('solo ASCII imprimible y, en un artículo, hasta 64 caracteres', () => {
-    const accept = accepter('products');
+    const accept = accepter('linear');
     expect(accept({ text: 'AB\u0007CD', format: 'code_128' })).toBeUndefined();
     expect(accept({ text: 'ABC‮DEF', format: 'code_128' })).toBeUndefined();
     expect(accept({ text: 'A'.repeat(65), format: 'code_128' })).toBeUndefined();
@@ -21,7 +21,7 @@ describe('qué lectura se toma', () => {
   });
 
   it('Code 39 se toma cuando dos cuadros seguidos leen lo mismo', () => {
-    const accept = accepter('products');
+    const accept = accepter('linear');
     const read = (text: string) => accept({ text, format: 'code_39' });
     expect(read('AB-12')).toBeUndefined();
     expect(read('AB-13')).toBeUndefined();
