@@ -1,0 +1,141 @@
+/* La ficha de un producto: al lado de la lista en lo ancho, en su lugar en lo angosto. Una
+   descripción larga se parte en renglones: nunca se corta. */
+@layer screens {
+  .product {
+    display: grid;
+    gap: var(--s4);
+    padding: var(--s5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+  .catalog-wide .product {
+    position: sticky;
+    top: var(--s4);
+    max-height: calc(100vh - 2 * var(--s4));
+    overflow-y: auto;
+  }
+  .product-none,
+  .product-loading {
+    margin: 0;
+    color: var(--text-2);
+  }
+  .product-failed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s2);
+    color: var(--text-2);
+  }
+  .product-head {
+    display: grid;
+    gap: var(--s1);
+  }
+  .product-head h2 {
+    margin: 0;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+  }
+  .product-muted {
+    margin: 0;
+    color: var(--text-2);
+  }
+  .product-gone,
+  .product-said {
+    margin: 0;
+    color: var(--urgent-text);
+    font-weight: 650;
+  }
+  .product-price {
+    display: flex;
+    gap: var(--s3);
+    align-items: baseline;
+    margin: 0;
+  }
+  .product-price b {
+    font-size: 28px;
+  }
+  .product-unpriced b {
+    color: var(--urgent-text);
+    font-size: 20px;
+  }
+  .product-margin,
+  .product-how {
+    display: grid;
+    gap: var(--s2);
+  }
+  .product-margin p {
+    margin: 0;
+  }
+  .product-quick,
+  .product-other {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: end;
+  }
+  .product-quick-price {
+    margin-left: var(--s2);
+    color: var(--text-2);
+    font-weight: 500;
+  }
+  .product-other label {
+    display: grid;
+    gap: var(--s1);
+    color: var(--text-2);
+    font-size: 14px;
+  }
+  .product-other input {
+    width: 8em;
+    padding: var(--s2);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    font: inherit;
+  }
+  .product-hidden {
+    display: none;
+  }
+  .product-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .product-choices legend {
+    margin-bottom: var(--s1);
+    color: var(--text-2);
+    font-size: 14px;
+  }
+  .product-costs {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s1) var(--s3);
+    margin: 0;
+  }
+  .product-costs dt {
+    color: var(--text-2);
+  }
+  .product-costs dd {
+    margin: 0;
+  }
+  .product-how-toggle {
+    justify-self: start;
+    display: inline-flex;
+    gap: var(--s2);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pine-text);
+    font: inherit;
+    font-weight: 650;
+  }
+  .product-how-lines {
+    display: grid;
+    gap: var(--s1);
+    margin: 0;
+    padding-left: var(--s5);
+    font-variant-numeric: tabular-nums;
+  }
+}

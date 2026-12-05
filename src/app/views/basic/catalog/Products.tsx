@@ -1,0 +1,177 @@
+// Catálogo → Productos (07 · pantallas 1 y 2): la búsqueda, los filtros, los números de arriba, la
+// lista y, al lado (en lo ancho) o en su lugar (en lo angosto), la ficha. La lista queda montada
+// siempre, así al volver de la ficha sigue donde estaba. La búsqueda es un «combobox»: ↑ ↓ eligen un
+// producto sin sacar el cursor de ella. Se baja recién al abrirla (CatalogSlot).
+import { useEffect, useRef } from 'preact/hooks';
+import {
+  catalogTexts as texts,
+  useProducts,
+  type Products as View,
+} from '../../../modules/catalog/model.ts';
+import { useSeen } from '../../../platform/view/page.ts';
+import { privateProps } from '../../../platform/view/private.ts';
+import { PhoneLight } from '../frame/index.ts';
+import { addShapes, Icon } from '../ui/icon/Icon.tsx';
+import { peopleShapes } from '../ui/icon/people-shapes.tsx';
+import { LoadState } from '../ui/load-state/LoadState.tsx';
+import { Say } from '../ui/say/Say.tsx';
+import { Search } from '../ui/search/Search.tsx';
+import { Stale } from '../ui/stale/Stale.tsx';
+import { Brand } from './Brand.tsx';
+import { Product } from './Product.tsx';
+import '../ui/parts/parts.css';
+import './Products.css';
+
+addShapes({ search: peopleShapes.search });
+
+const listId = 'catalog-results';
+
+function Top({ view }: { view: View }) {
+  return (
+    <div class="catalog-top">
+      <Brand view={view} />
+      <button
+        type="button"
+        class="lists-chip"
+        data-mark=""
+        aria-pressed={view.noPrice}
+        onClick={view.toggleNoPrice}
+      >
+        {texts.noPrice}
+      </button>
+      <button
+        type="button"
+        class="lists-chip"
+        data-mark=""
+        aria-pressed={view.discontinued}
+        onClick={view.toggleDiscontinued}
+      >
+        {texts.discontinued}
+      </button>
+      {view.head && <span class="catalog-head">{view.head}</span>}
+    </div>
+  );
+}
+
+function Nothing({ view }: { view: View }) {
+  if (view.nothing === 'empty')
+    return (
+      <div class="catalog-empty">
+        <p>
+          <Say words={texts.emptyCatalog} />
+        </p>
+        <button type="button" class="lists-button" data-mark="" onClick={view.openLists}>
+          {texts.goToLists}
+        </button>
+      </div>
+    );
+  return (
+    <div class="catalog-empty">
+      <p>{texts.noResults}</p>
+      <button type="button" class="lists-button" data-mark="" onClick={view.clearFilters}>
+        {texts.clearFilters}
+      </button>
+    </div>
+  );
+}
+
+function Rows({ view }: { view: View }) {
+  const seen = useSeen(view.reachedEnd);
+  // vista: el elegido se lleva a la vista cuando cambia con ↑ ↓
+  const chosen = useRef<HTMLButtonElement>(null);
+  useEffect(() => chosen.current?.scrollIntoView?.({ block: 'nearest' }), [view.chosen]);
+  return (
+    <div id={listId} class="catalog-rows" role="listbox" aria-label={texts.back}>
+      {view.rows.map((row, index) => (
+        <button
+          key={row.id}
+          type="button"
+          role="option"
+          class={row.priced ? 'catalog-row' : 'catalog-row catalog-unpriced'}
+          data-mark=""
+          aria-selected={row.id === view.chosen}
+          ref={(element) => {
+            if (row.id === view.chosen) chosen.current = element;
+            if (index === view.rows.length - 1) seen(element);
+          }}
+          onClick={() => view.choose(row.id)}
+        >
+          <span class="catalog-row-name">{row.description}</span>
+          <span class="catalog-row-more">
+            {row.code}
+            {row.brand && ` · ${row.brand}`}
+          </span>
+          <span class="catalog-row-price">{row.price}</span>
+          {row.margin && (
+            <span class="catalog-row-margin" {...privateProps()}>
+              {row.margin}
+            </span>
+          )}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function List({ view }: { view: View }) {
+  if (!view.loaded)
+    return (
+      <LoadState look="catalog-loading" failed={view.failed} texts={texts} retry={view.retry} />
+    );
+  return (
+    <div class={view.live ? 'catalog-body' : 'catalog-body catalog-stale'}>
+      <Stale screen="catalog-products" view={view} texts={texts} />
+      {view.nothing ? <Nothing view={view} /> : <Rows view={view} />}
+      {view.canShowMore && (
+        <button
+          type="button"
+          class="lists-button catalog-more"
+          data-mark=""
+          onClick={view.showMore}
+        >
+          {texts.more}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function Finder({ view }: { view: View }) {
+  // vista: Esc en la caja del margen trae el cursor acá
+  const box = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (view.place.n > 0 && view.place.to === 'search') box.current?.focus();
+  }, [view.place]);
+  return (
+    <Search
+      look="catalog-search"
+      icon={<Icon name="search" size="small" />}
+      placeholder={texts.search}
+      aria-label={texts.search.long}
+      value={view.q}
+      onText={view.setQ}
+      maxLength={view.searchMax}
+      ref={box}
+      aria-controls={listId}
+      data-slash=""
+      data-clear=""
+    />
+  );
+}
+
+export function Products({ productId }: { productId: string | undefined }) {
+  const view = useProducts(productId);
+  return (
+    <div class={view.narrow ? 'catalog-products' : 'catalog-products catalog-wide'}>
+      <section class="catalog-list" hidden={view.listHidden} aria-label={texts.back}>
+        <header class="catalog-list-head">
+          <PhoneLight />
+          <Finder view={view} />
+          <Top view={view} />
+        </header>
+        <List view={view} />
+      </section>
+      {view.sheetShown && <Product view={view} />}
+    </div>
+  );
+}

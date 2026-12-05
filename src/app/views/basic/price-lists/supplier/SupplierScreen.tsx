@@ -104,7 +104,7 @@ export function SupplierScreen({ supplierId }: { supplierId: string }) {
   return (
     <div class={view.live ? 'supplier-screen' : 'supplier-screen supplier-stale'}>
       <header class="supplier-head">
-        <button type="button" class="supplier-link" data-mark="" onClick={view.back}>
+        <button type="button" class="lists-link" data-mark="" onClick={view.back}>
           ‹ {texts.back}
         </button>
         <h1>{view.supplier.name}</h1>

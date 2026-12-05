@@ -1,0 +1,66 @@
+// Lo que dice la lista de productos (07 · pantalla 1), sin tecnología: cada renglón con su precio con
+// los decimales del paso (R2.3) o por qué no tiene (R2.4), y su margen solo con «Ver costos» (R4.1);
+// arriba, los números (E16, E38); y qué se dice si no hay ninguno.
+import type { ProductRow, ProductsPage } from '@ferrebress/shared/contracts/catalog';
+import { priceText } from '@ferrebress/shared/money/money';
+import type { Search } from '../api.ts';
+import { catalogTexts as texts } from '../texts.ts';
+
+export type RowLines = {
+  id: string;
+  description: string;
+  brand: string | undefined;
+  code: string;
+  price: string;
+  priced: boolean;
+  margin: string | undefined;
+  discontinued: boolean;
+};
+
+// El precio de un producto, o por qué no tiene.
+export const priceOf = (row: ProductRow, stepCents: number): string =>
+  row.sale === undefined
+    ? texts.states[row.state as 'no-price' | 'no-cost']
+    : priceText(BigInt(row.sale), stepCents);
+
+export const marginText = (margin: number | null | undefined): string =>
+  margin === null || margin === undefined ? texts.noMargin : texts.marginOf(margin);
+
+export const rowLines = (row: ProductRow, stepCents: number, seesCosts: boolean): RowLines => ({
+  id: row.id,
+  description: row.description,
+  brand: row.brand ?? undefined,
+  code: row.code,
+  price: priceOf(row, stepCents),
+  priced: row.sale !== undefined,
+  margin: seesCosts ? marginText(row.margin) : undefined,
+  discontinued: row.discontinued,
+});
+
+// Arriba: los de todo el catálogo (o de la marca), aunque haya algo escrito; con «Dados de baja»,
+// cuántos dados de baja hay.
+export function headOf(page: ProductsPage, show: Search['show']): string {
+  if (show === 'discontinued') return texts.discontinuedCount(page.discontinuedTotal ?? 0);
+  return `${texts.products(page.total)} · ${texts.withoutPrice(page.noPrice)}`;
+}
+
+// Sin renglones: el catálogo vacío (sin productos y sin marca elegida) dice de dónde salen; si no, que
+// no hay con eso, con «Sacar los filtros».
+export function nothingOf(page: ProductsPage, search: Search, rows: number) {
+  if (rows > 0) return undefined;
+  const empty = page.total === 0 && search.brand === null && search.show !== 'discontinued';
+  return empty ? ('empty' as const) : ('none' as const);
+}
+
+// Los renglones cambiados desde la ficha se quedan en su lugar, ya cambiados (E31).
+export const withChanged = (
+  rows: readonly ProductRow[],
+  changed: ReadonlyMap<string, ProductRow>,
+) => (changed.size === 0 ? rows : rows.map((row) => changed.get(row.id) ?? row));
+
+// Las páginas juntas, sin repetir productos.
+export function joined(first: readonly ProductRow[], more: readonly ProductRow[]): ProductRow[] {
+  if (more.length === 0) return [...first];
+  const seen = new Set(first.map((row) => row.id));
+  return [...first, ...more.filter((row) => !seen.has(row.id))];
+}

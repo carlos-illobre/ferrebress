@@ -1,0 +1,107 @@
+// Catálogo → Productos y la ficha (capítulo 07, pantallas 1 y 2), en la computadora (la lista con la
+// ficha al lado) y en el celular (la lista, y la ficha en su lugar): que se vea entera y que el toque le
+// llegue.
+import { expect, type Page, test } from '@playwright/test';
+import { administrator } from './person.ts';
+
+// Con los permisos del catálogo y de las listas, que el Administrador también tiene.
+const ana = {
+  userId: 'u1',
+  name: 'Ana Gómez',
+  email: 'ana@example.com',
+  ...administrator,
+  permissions: [
+    ...administrator.permissions,
+    'price-lists.costs',
+    'price-lists.suppliers',
+    'price-lists.load',
+    'catalog.margins',
+    'catalog.products',
+  ],
+};
+const now = new Date('2026-11-06T17:05:00Z');
+const id = (n: number) => `0190f000-0000-7000-8000-${String(n).padStart(12, '0')}`;
+
+const row = (n: number, description: string, more: Record<string, unknown> = {}) => ({
+  id: id(n),
+  code: `T-${n}`,
+  barcode: null,
+  description,
+  brand: 'Fischer',
+  unit: 'un.',
+  vat: 210,
+  vatManual: false,
+  sale: '400000',
+  state: 'priced',
+  discontinued: false,
+  margin: 100,
+  cost: '1500000000',
+  ...more,
+});
+
+const rows = [
+  row(1, 'Arandela plana 8 mm', { brand: 'Bremen', sale: '15000', margin: 50 }),
+  row(2, 'Clavo punta paris 2"', { brand: null, sale: undefined, state: 'no-price', margin: null }),
+  row(3, 'Martillo carpintero 27 mm', { barcode: '7790001000017' }),
+  row(4, 'Pinza universal 8"', { brand: 'Bahco', sale: '1264000', margin: 80 }),
+  row(5, 'Tornillo autoperforante 8 x 1', { sale: '2000', margin: 120 }),
+  row(6, 'Tarugo S8 con tope', { sale: undefined, state: 'no-cost', margin: 60, cost: null }),
+];
+
+const product = {
+  ...rows[2],
+  stepCents: 100_000,
+  supplier: { id: '0190d000-0000-7000-8000-000000000001', name: 'Ferretería Norte' },
+  basis: {
+    listPrice: '1500000000',
+    vatIncluded: false,
+    vat: 210,
+    brand: 'fischer',
+    discounts: [{ name: 'Contado', percent: 500 }],
+    listId: '0190e000-0000-7000-8000-000000000003',
+    listDate: '2026-08-14',
+  },
+  raw: '363000',
+  quickMargins: [300, 200, 100, 50, 25],
+};
+
+async function signedIn(page: Page) {
+  await page.addInitScript((saved) => localStorage.setItem('session', JSON.stringify(saved)), {
+    sessionId: 's',
+    person: ana,
+  });
+  await page.route('**/api/start', async (route) => {
+    const start = await (await route.fetch()).json();
+    await route.fulfill({
+      json: { ...start, person: ana },
+      headers: { 'X-Ferrebress': `v=screens; t=${now.getTime()}; e=testing` },
+    });
+  });
+  await page.route('**/api/catalog/products?*', (route) =>
+    route.fulfill({ json: { products: rows, total: 3486, noPrice: 412, stepCents: 100_000 } }),
+  );
+  await page.route('**/api/catalog/products', (route) =>
+    route.fulfill({ json: { products: rows, total: 3486, noPrice: 412, stepCents: 100_000 } }),
+  );
+  await page.route(`**/api/catalog/products/${id(3)}`, (route) => route.fulfill({ json: product }));
+  await page.clock.setFixedTime(now);
+}
+
+test('catalog: la lista con la ficha al lado, en la computadora', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await signedIn(page);
+  await page.goto(`/catalog/products/${id(3)}`);
+  await expect(page.getByText('Ferretería Norte')).toBeVisible();
+  await expect(page).toHaveScreenshot('catalog-desktop.png');
+});
+
+test('catalog: la lista en el celular, y tocar un producto abre su ficha', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await signedIn(page);
+  await page.goto('/catalog');
+  await expect(page.getByText('3.486 productos · 412 sin precio')).toBeVisible();
+  await expect(page).toHaveScreenshot('catalog-phone.png');
+  await page.getByRole('option', { name: /Martillo/ }).click();
+  await expect(page.getByText('Ferretería Norte')).toBeVisible();
+  await expect(page).toHaveScreenshot('catalog-product-phone.png');
+});

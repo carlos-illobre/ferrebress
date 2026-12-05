@@ -1,0 +1,26 @@
+/* Catálogo: las pestañas Productos · Listas, arriba de la parte abierta, con su mismo margen. */
+@layer screens {
+  .catalog-slot {
+    display: grid;
+    align-content: start;
+  }
+  .catalog-tabs {
+    display: flex;
+    gap: var(--s2);
+    padding: var(--s4) var(--s6) 0;
+  }
+  .catalog-tab {
+    padding: 6px var(--s4);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-round);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 650;
+  }
+  .catalog-tab[aria-selected="true"] {
+    border-color: var(--pine);
+    background: var(--pine-soft);
+    color: var(--pine-text);
+  }
+}

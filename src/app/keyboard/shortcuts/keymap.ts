@@ -20,6 +20,17 @@ export const keymap: Record<string, string> = {
   'administration-confirm.cancel': 'Alt+C',
   'administration-confirm.retry': 'Alt+R',
   'administration-confirm.later': 'Alt+A',
+  // Catálogo → Productos y la ficha (07 · pantallas 1 y 2).
+  'catalog-products.retry': 'Alt+R',
+  'catalog-products.quick1': 'Alt+1',
+  'catalog-products.quick2': 'Alt+2',
+  'catalog-products.quick3': 'Alt+3',
+  'catalog-products.quick4': 'Alt+4',
+  'catalog-products.quick5': 'Alt+5',
+  'catalog-products.margin': 'Alt+M',
+  'catalog-products.unit': 'Alt+U',
+  'catalog-products.vat': 'Alt+I',
+  'catalog-products.how': 'F1',
   // Catálogo → Listas (08 · pantalla 1).
   'price-lists-suppliers.retry': 'Alt+R',
   'price-lists-suppliers.add': 'Alt+N',

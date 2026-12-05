@@ -156,7 +156,7 @@ describe('ver qué cambia', () => {
     expect(await screen.findByText('No se pudo. Probá de nuevo.')).toBeTruthy();
     fireEvent.click(button('Descartar'));
     await waitFor(() => expect(toast()).toContain('Lista descartada'));
-    expect(route.get().path).toBe('/catalog');
+    expect(route.get().path).toBe('/catalog/suppliers');
   });
 
   it('price-lists-R4.11: mientras se aplica, cancelar; si volvió a esperar, dice por qué', async () => {

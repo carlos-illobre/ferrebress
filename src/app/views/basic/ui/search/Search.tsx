@@ -7,8 +7,10 @@ import type { Words } from '../say/Say.tsx';
 import './search.css';
 import { privateProps } from '../../../../platform/view/private.ts';
 
-// Lo que pasa tal cual a la caja: las marcas del teclado (/, Esc y foco al abrir) y su largo.
+// Lo que pasa tal cual a la caja: las marcas del teclado (/, Esc y foco al abrir), su largo y, en un
+// buscador con su lista de resultados, cuál es esa lista: ↑ ↓ eligen en ella (la navegación).
 type Input = {
+  'aria-controls'?: string | undefined;
   value: string;
   'aria-label': string;
   maxLength?: number;

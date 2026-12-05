@@ -126,7 +126,7 @@ describe('un proveedor: sus datos', () => {
     });
     fireEvent.click(await screen.findByRole('button', { name: 'Reintentar' }));
     fireEvent.click(await screen.findByRole('button', { name: /Listas/ }));
-    expect(route.get().path).toBe('/catalog');
+    expect(route.get().path).toBe('/catalog/suppliers');
   });
 });
 

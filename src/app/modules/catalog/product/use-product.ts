@@ -1,0 +1,163 @@
+// La ficha de un producto (07 · pantalla 2; diseño de la aplicación de 07, § 1 y § 3), en dos tiempos:
+// apenas se elige, lo que ya trae su renglón; con el elegido quieto 150 ms, la ficha entera (con ↓
+// apretada no se piden fichas una tras otra). Los cambios se guardan al elegir; el precio nuevo de un
+// margen se calcula en el momento, sin esperar al servidor (R2.7), y vuelve a como estaba si no se
+// guardó. Sin conexión o sin el permiso, nada se toca.
+import {
+  marginRange,
+  type Product,
+  type ProductChangeResponse,
+  type ProductRow,
+  type Unit,
+  type Vat,
+} from '@ferrebress/shared/contracts/catalog';
+import { salePrice } from '@ferrebress/shared/pricing/sale';
+import { useEffect, useState } from 'preact/hooks';
+import { useLatest } from '../../../platform/latest.ts';
+import { useSettled } from '../../../platform/settled.ts';
+import { catalogApi } from '../api.ts';
+import { catalogSettings } from '../settings.ts';
+import { catalogTexts as texts } from '../texts.ts';
+import { changesOf } from './changes.ts';
+import { type Shown, sheetLines } from './lines.ts';
+
+export type Sheet = {
+  id: string | undefined;
+  row: ProductRow | undefined;
+  stepCents: number;
+  may: { costs: boolean; margins: boolean; products: boolean };
+  live: boolean;
+  // El producto cambiado (o más nuevo que su renglón), para la lista.
+  changed: (row: ProductRow) => void;
+  // Ya no está.
+  gone: () => void;
+};
+
+type Detail = { id: string; product?: Product; failed?: boolean };
+
+// Si la ficha trajo el producto más nuevo que su renglón de la lista (otra persona lo cambió).
+const newer = (row: ProductRow | undefined, product: Product) =>
+  !!row &&
+  (['sale', 'state', 'margin', 'unit', 'vat', 'vatManual', 'cost'] as const).some(
+    (field) => row[field] !== product[field],
+  );
+
+type Got = Awaited<ReturnType<typeof catalogApi.product>>;
+
+// Lo que llegó de la ficha pedida: el producto (y a la lista, si es más nuevo), ya no está o no se pudo.
+function received(sheet: Sheet, asked: string, result: Got, put: (detail: Detail) => void) {
+  if (result.ok) {
+    if (newer(sheet.row, result.data)) sheet.changed(result.data);
+    return put({ id: asked, product: result.data });
+  }
+  if (result.error === 'not-found') return sheet.gone();
+  put({ id: asked, failed: true });
+}
+
+function useDetail(sheet: Sheet) {
+  // local: la ficha entera, de cada dispositivo (con los permisos de quien la mira)
+  const [detail, setDetail] = useState<Detail>();
+  // local: cuántas veces se pidió de nuevo
+  const [round, setRound] = useState(0);
+  const latest = useLatest();
+  const asked = useSettled(sheet.id, catalogSettings.settleMs);
+  useEffect(() => {
+    if (asked === undefined || asked !== sheet.id) return;
+    void latest(catalogApi.product(asked)).then(
+      (result) => result && received(sheet, asked, result, setDetail),
+    );
+  }, [asked, sheet.may.costs, sheet.may.margins, round]);
+  const mine = detail?.id === sheet.id ? detail : undefined;
+  return {
+    detail: mine,
+    put: (row: ProductChangeResponse) =>
+      setDetail({ id: row.id, product: { ...(mine?.product as Product), ...row } }),
+    retry: () => setRound(round + 1),
+  };
+}
+
+// El margen que se está guardando, con su precio calculado en el momento.
+function withMargin(shown: Shown, margin: number | null, stepCents: number): Shown {
+  if (margin === null) {
+    const { sale: _, ...unpriced } = shown;
+    return { ...unpriced, margin, state: 'no-price' };
+  }
+  if (!shown.cost) return { ...shown, margin };
+  const sale = salePrice(BigInt(shown.cost), margin, shown.vat, stepCents).sale;
+  return { ...shown, margin, sale: String(sale), state: 'priced' };
+}
+
+// «Otro margen»: un número entero de 1 a 10.000 (E09); lo que no vale se dice y no se manda.
+function useMarginBox(id: string, save: (margin: number) => unknown, say: (text: string) => void) {
+  // local: lo escrito, de la ficha que se mira
+  const [typed, setTyped] = useState({ id, text: '' });
+  const text = typed.id === id ? typed.text : '';
+  return {
+    marginText: text,
+    typeMargin: (next: string) => setTyped({ id, text: next.slice(0, 6) }),
+    submitMargin: () => {
+      const value = Number(text);
+      if (!/^\d+$/.test(text) || value < marginRange.min || value > marginRange.max)
+        return say(texts.invalidMargin);
+      setTyped({ id, text: '' });
+      void save(value);
+    },
+  };
+}
+
+// Lo que se muestra: la ficha entera si llegó, o el renglón; con el margen que se está guardando.
+function useShown(sheet: Sheet) {
+  const { detail, put, retry } = useDetail(sheet);
+  // local: el margen que se está guardando, para ver su precio enseguida
+  const [pending, setPending] = useState<{ id: string; margin: number | null }>();
+  const base: Shown | undefined = detail?.product ?? sheet.row;
+  const stepCents = detail?.product?.stepCents ?? sheet.stepCents;
+  const optimistic = pending?.id === sheet.id ? pending : undefined;
+  return {
+    shown: base && optimistic ? withMargin(base, optimistic.margin, stepCents) : base,
+    stepCents,
+    ...{ detail, put, retry, setPending },
+  };
+}
+
+export function useProduct(sheet: Sheet) {
+  const { shown, stepCents, detail, put, retry, setPending } = useShown(sheet);
+  // local: lo que se dice de un cambio que no se guardó, en la ficha que se mira
+  const [said, setSaid] = useState<{ id: string; text: string }>();
+  const id = sheet.id as string;
+  const say = (text: string | undefined) => setSaid(text === undefined ? undefined : { id, text });
+  const apply = (row: ProductChangeResponse) => {
+    put(row);
+    sheet.changed(row);
+  };
+  const changes = changesOf({ id, apply, say, gone: sheet.gone });
+  // Lo que se puede tocar: con conexión, con el producto a la vista y con el permiso de cada cosa.
+  const touchable = sheet.live ? shown : undefined;
+  const marginOf = sheet.may.margins ? touchable : undefined;
+  const dataOf = sheet.may.products ? touchable : undefined;
+  const setMargin = async (margin: number | null) => {
+    if (!marginOf || marginOf.margin === margin) return;
+    say(undefined);
+    setPending({ id, margin });
+    // Con «Cambiar márgenes», que incluye «Ver costos», el margen llega siempre (R2.7).
+    await changes.margin(marginOf.margin as number | null, margin);
+    setPending(undefined);
+  };
+  const box = useMarginBox(id, setMargin, say);
+  return {
+    shown,
+    lines: shown && sheetLines(shown, stepCents, sheet.may.costs),
+    ...{ loadFailed: !!detail?.failed, retryProduct: retry },
+    said: said && said.id === sheet.id ? said.text : undefined,
+    ...{ canMargin: !!marginOf, canData: !!dataOf, setMargin, ...box },
+    setUnit: (unit: Unit) => {
+      if (dataOf && dataOf.unit !== unit) void changes.unit(dataOf.unit, unit);
+    },
+    setVat: (vat: Vat) => {
+      if (dataOf && dataOf.vat !== vat)
+        void changes.vat({ vat: dataOf.vat, manual: dataOf.vatManual }, vat);
+    },
+  };
+}
+
+export type ProductSheet = ReturnType<typeof useProduct>;

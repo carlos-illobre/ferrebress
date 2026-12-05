@@ -41,7 +41,7 @@ export function Items({ view }: { view: Supplier }) {
               <b>{item.cost}</b>
               <button
                 type="button"
-                class="supplier-link"
+                class="lists-link"
                 data-mark=""
                 onClick={() => items.toggleCost(index)}
               >

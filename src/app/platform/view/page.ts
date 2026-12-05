@@ -1,8 +1,10 @@
 // Lo que la vista necesita de la página y no puede hacer sola (ADR-019): ir a una parte de la
-// pantalla, seguir lo que marca el teclado y lo que frena todo encima de la aplicación. Es el único
+// pantalla, seguir lo que marca el teclado, avisar cuando algo entra a la vista y lo que frena todo
+// encima de la aplicación. Es el único
 // lugar de la vista que toca document.
 import type { RefObject } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
+import { useCurrent } from '../current.ts';
 import { isPhone } from '../device/device.ts';
 import { still } from '../motion.ts';
 
@@ -72,4 +74,21 @@ export function useModal(box: RefObject<HTMLElement | null>): void {
       app.inert = false;
     };
   }, []);
+}
+
+// Avisa cuando el elemento entra a la vista (el último renglón de una lista larga, para traer la
+// página siguiente): la vista le pasa el elemento y el modelo decide qué hacer. Sin
+// IntersectionObserver no avisa.
+export function useSeen(onSeen: () => void): (element: Element | null) => void {
+  const current = useCurrent(onSeen);
+  const observer = useRef<IntersectionObserver | undefined>(undefined);
+  useEffect(() => () => observer.current?.disconnect(), []);
+  return useRef((element: Element | null) => {
+    observer.current?.disconnect();
+    if (!element || typeof IntersectionObserver === 'undefined') return;
+    observer.current = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) current();
+    });
+    observer.current.observe(element);
+  }).current;
 }

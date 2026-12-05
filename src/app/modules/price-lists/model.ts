@@ -18,7 +18,7 @@ export {
 } from './admin/readers.ts';
 export { filesTexts } from './admin/texts-files.ts';
 export { readersTexts } from './admin/texts-readers.ts';
-export { type CatalogPage, openReview, openSupplier, useCatalogPage } from './pages.ts';
+export { openReview, openSupplier } from './pages.ts';
 export { type Review, useReview } from './review/review.ts';
 export type { RowLines } from './review/rules.ts';
 export { reviewTexts } from './review/texts.ts';

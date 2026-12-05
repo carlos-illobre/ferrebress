@@ -21,6 +21,17 @@
     font: inherit;
     font-weight: 700;
   }
+  /* Un botón que se ve como un enlace: lleva a otra pantalla o vuelve. */
+  .lists-link {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--pine-text);
+    font: inherit;
+    font-weight: 650;
+    text-decoration: underline;
+  }
   /* Un número o un filtro que se toca para filtrar, y el elegido. */
   .lists-chip {
     padding: 6px var(--s3);

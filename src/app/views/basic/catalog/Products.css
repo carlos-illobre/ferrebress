@@ -1,0 +1,158 @@
+/* Catálogo → Productos: la lista con su búsqueda y sus filtros y, en lo ancho, la ficha al lado. En lo
+   angosto se ve una de las dos: la lista queda montada, escondida, mientras se ve la ficha. */
+@layer screens {
+  .catalog-products {
+    display: grid;
+    gap: var(--s4);
+    padding: var(--s4) var(--s4) var(--s10);
+  }
+  .catalog-wide {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+    align-items: start;
+    padding: var(--s4) var(--s6) var(--s10);
+  }
+  .catalog-list {
+    display: grid;
+    gap: var(--s3);
+    min-width: 0;
+  }
+  .catalog-list[hidden] {
+    display: none;
+  }
+  .catalog-list-head {
+    display: grid;
+    gap: var(--s3);
+  }
+  .catalog-search {
+    gap: var(--s2);
+    min-height: 44px;
+    padding: 0 var(--s3);
+    color: var(--text-2);
+  }
+  .catalog-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+  }
+  .catalog-head {
+    margin-left: auto;
+    color: var(--text-2);
+    font-weight: 650;
+  }
+  .catalog-brand {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .catalog-brand-box {
+    width: 14em;
+    padding: 6px var(--s3);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-round);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+  .catalog-brand-clear {
+    position: absolute;
+    right: var(--s1);
+    padding: var(--s1);
+    border: 0;
+    background: none;
+    color: var(--text-2);
+  }
+  .catalog-brand-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 2;
+    display: grid;
+    min-width: 100%;
+    margin-top: var(--s1);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-2);
+  }
+  .catalog-brand-option {
+    padding: var(--s2) var(--s3);
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+  }
+  .catalog-brand-option:hover {
+    background: var(--sunken);
+  }
+  .catalog-body {
+    display: grid;
+    gap: var(--s3);
+  }
+  .catalog-rows {
+    display: grid;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    overflow: hidden;
+  }
+  .catalog-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0 var(--s3);
+    align-items: baseline;
+    padding: var(--s3) var(--s4);
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-align: left;
+  }
+  .catalog-row:last-child {
+    border-bottom: 0;
+  }
+  .catalog-row[aria-selected="true"] {
+    background: var(--pine-soft);
+  }
+  .catalog-row-name {
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+  .catalog-row-more {
+    grid-row: 2;
+    color: var(--text-2);
+    font-size: 14px;
+  }
+  .catalog-row-price {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .catalog-unpriced .catalog-row-price {
+    color: var(--urgent-text);
+    font-weight: 600;
+  }
+  .catalog-row-margin {
+    color: var(--text-2);
+    white-space: nowrap;
+  }
+  .catalog-stale .catalog-rows {
+    opacity: 0.6;
+  }
+  .catalog-more {
+    justify-self: center;
+  }
+  .catalog-empty {
+    display: grid;
+    gap: var(--s3);
+    justify-items: start;
+    color: var(--text-2);
+  }
+  .catalog-empty p {
+    margin: 0;
+  }
+  .catalog-loading {
+    color: var(--text-2);
+  }
+}

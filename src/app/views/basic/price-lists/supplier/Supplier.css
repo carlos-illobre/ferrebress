@@ -14,16 +14,6 @@
     margin: 0;
     font-size: 26px;
   }
-  .supplier-link {
-    justify-self: start;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--pine-text);
-    font: inherit;
-    font-weight: 650;
-    text-decoration: underline;
-  }
   .supplier-inactive,
   .supplier-said {
     color: var(--urgent-text);
