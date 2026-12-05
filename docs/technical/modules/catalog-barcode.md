@@ -46,7 +46,8 @@ Corregido con sus dos revisiones ([diseño](catalog-barcode-design-review.md),
 | `barcode_key` | `text`, nulo | El código sin signos ni mayúsculas (`codeOf`, el mismo de la búsqueda), para encontrar los repetidos (R7.4) |
 
 - **La migración** llena `barcode_from_list` con el de ahora en una sola sentencia (nadie lo cambió a
-  mano todavía) y `barcode_key`, que se calcula en TypeScript, en tandas de 1000, como `003-brand-key`.
+  mano todavía) y `barcode_key`, que se calcula en TypeScript, en tandas de 1000 con `fillColumn`
+  (`migrations/fill-column.ts`, el mismo de `002` y `003`), que recorre por la clave primaria en orden.
 - **Índice:** `create index on catalog.products (barcode_key) where barcode_key is not null`. Los
   repetidos se buscan por él; son pocos por código.
 - **Sacarlo a mano** es `barcode = null, barcode_manual = true`: queda sin código y la lista no se lo
@@ -80,7 +81,7 @@ Las formas y los errores, en `src/shared/contracts/catalog.ts`.
 |---|---|---|
 | `POST /api/catalog/products/:id/barcode` | Nueva. `{ before: string \| null, value: string \| null }` o, para «Deshacer» hacia el de la lista, `{ before: string \| null, fromList: true }`, con `before` de hasta 64 caracteres. Con «Cambiar los datos de un producto» (R7.2), el mismo límite por persona que los otros cambios. `value` pasa por `barcodeOf` en el servidor y se guarda lo que devuelve; `null` es «Sacar el código»; si `barcodeOf` no devuelve nada, `400 invalid-barcode` (E42). Con `fromList`, el servidor pone el `barcode_from_list` de ahora, tenga los signos que tenga, y lo deja de la lista. Contesta como los otros cambios: el renglón, `409 product-changed`, `409 list-applying`, `404` | 3: traba y lee el producto, escribe; más abrir y confirmar. No lee el paso del redondeo: el código no cambia el precio |
 | `GET /api/catalog/products/:id` | La ficha suma `barcodeManual`, `sameBarcode` (hasta 3 productos con el mismo `barcode_key`, `{ id, description, discontinued }`, dados de baja también, R7.4, E43) y `sameBarcodeMore` (cuántos más) | Ninguna más: una subconsulta por el índice, en la misma |
-| `GET /api/catalog/products` | La página suma `byCode`: cuántos productos activos tienen entero el código escrito (R3.2, R7.5, R7.6), **sin mirar los filtros** (E55), y `byCodeId`, el producto cuando es uno solo. Sale del índice y queda con el resultado el minuto por sesión. Con `byCode` 0 y un texto que es un código entero, suma `byCodeGone`: el primer dado de baja con ese `barcode_key` en sus formas, `{ id, description }` (R7.5, E52) | Ninguna más; con `byCode` 0, una por el índice de `barcode_key` |
+| `GET /api/catalog/products` | La página suma `byCode`: cuántos productos activos tienen entero el código escrito (R3.2, R7.5, R7.6), **sin mirar los filtros** (E55), y `byCodeId`, el producto cuando es uno solo. Sale del índice y queda con el resultado el minuto por sesión. Con `byCode` 0 y un texto que es un código entero, suma `byCodeGone`: el primer dado de baja con ese `barcode_key` en sus formas, `{ id, description, discontinued }` (R7.5, E52), solo en la primera página. Es «un código entero» si no tiene espacios y tiene algún número (`rules/codes.ts`): una palabra no hace la consulta de más, y un código cargado a mano solo de letras no se busca entre los dados de baja. En «Dados de baja», `byCode` cuenta solo los códigos en el índice, sin buscar lo escrito, y los números de arriba son de todo el catálogo | Ninguna más; con `byCode` 0, una por el índice de `barcode_key` |
 
 - **La regla del cambio** se suma a `rules/changes.ts` como un `Change` más (`field: 'barcode'`):
   choca si `before` no es el de ahora (comparado tal cual, con `null`), es `same` si no cambia, y
@@ -102,11 +103,12 @@ Las formas y los errores, en `src/shared/contracts/catalog.ts`.
 solo si `barcode_manual` es falso (E40). Un producto nuevo arranca con los tres de la lista. El
 `barcode_key` de cada fila lo calcula `keyed()`, que ya calcula la clave de la descripción y de la
 marca. **La vista previa de una lista** (08) no muestra como cambio el código de un producto cargado
-a mano, porque no se lo va a cambiar: se comprueba en la tarea 2 y, si hoy lo muestra, se corrige ahí.
+a mano: no muestra el código de barras de ningún producto.
 **Una lista sin la columna del código** no toca los códigos (08 · R7.3, E54): `price-lists` manda el
 código de cada fila como `undefined` si su lector no tiene esa columna y `null` si la celda está vacía;
 en la sentencia, una marca por fila (`hasBarcode`) deja `barcode`, `barcode_key` y `barcode_from_list`
-como estaban.
+como estaban. Como la lista se aplica después de leída, `price-lists` guarda esa marca en cada fila,
+en `list_rows.barcode_read` (su migración `005-barcode-read`; diseño de 08, «`price_lists.list_rows`»).
 
 ### La búsqueda
 
@@ -311,7 +313,8 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 ## 7. Conexiones y lo que cambia en otros lugares
 
 - `price-lists` dice si su lector tiene la columna del código (`undefined` sin ella, `null` con la
-  celda vacía, § 3); el catálogo decide si lo pone.
+  celda vacía, § 3), y lo guarda en cada fila (`list_rows.barcode_read`, su migración
+  `005-barcode-read`); el catálogo decide si lo pone.
 - `device-link` suma `scanner/peer.ts`: llena `scannerPeer`. Nadie lo importa.
 - El marco suma `scanner/`: el modelo y los textos de la hoja del lector.
 - La plataforma suma `scanner/` y `scannerPeer`; la arquitectura los anota entre los servicios y los
@@ -381,7 +384,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 | 03 · E47 a E58 | `scannerView` en cada estado; el lector con dos espejos conectados (como las pruebas del espejo): el pedido de la computadora, lo leído en el celular usado solo por la computadora, cerrar de un lado, cerrar justo cuando el otro contesta (no se usa), un `answer` que llega en la pantalla siguiente (no se usa), el pedido que espera y llega al conectar, sin el vínculo; `scanner.ts` con los formatos, el respaldo de ZXing, la doble lectura de Code 39, la pestaña oculta y el tope de tiempo |
 | Otros | `codeForms` y la búsqueda exacta con sus formas («07» no trae los UPC-A); «Dados de baja» encuentra por código de barras; la vista previa de una lista con un código a mano; el modo de cargarlo con `409` y sin conexión; `newer()` con otro código |
 | Seguridad | Un código fuera de R7.1 no llega a la base; un `before` de más de 64 da `400`; un `scanner` sin su forma no entra; un `code` para un pedido que este lado no hizo, o con otro `nonce`, no se usa; elegir otro producto con el lector abierto lo cierra; un pedido de la computadora no prende la cámara sin el toque; después de cerrar, ZXing no avisa nada y no queda leyendo; lo leído con caracteres de control, U+202E o de otro formato no entra; `catalog.assign` con un código fuera de R7.1 no entra; `codeForms` con dígitos que no son 0 a 9; `fromList` pone el de la lista y no el que manda el cliente |
-| Capturas | La ficha con su código y un repetido; el lector en la computadora sin el celular; «Ningún producto tiene el código»; el modo de cargarlo. La cámara y los estados del lector en el celular se prueban con sus pruebas de la vista, no con capturas |
+| Capturas | La ficha con su código y un repetido; el lector en la computadora sin el celular; «Ningún producto tiene el código»; el modo de cargarlo; en el celular, el lector sin permiso para la cámara (`blocked`, con cómo darlo) y la pregunta de volver a abrirla (`asked`), con `getUserMedia` reemplazado. La cámara con video y los estados de la computadora con el celular vinculado (`remote`, `waiting`, `paused`) necesitan una cámara o un vínculo de verdad: se prueban con sus pruebas de la vista |
 
 Las de punta a punta, si hacen falta (el espejo del lector entre dos navegadores), se le justifican a
 Carlos antes de escribirlas.

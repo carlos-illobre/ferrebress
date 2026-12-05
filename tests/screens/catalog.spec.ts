@@ -157,3 +157,51 @@ test('catalog: el modo de cargarle el código a un producto', async ({ page }) =
   await expect(page.getByText(/cargarle el código 7790009999990/)).toBeVisible();
   await expect(page).toHaveScreenshot('catalog-assign-desktop.png');
 });
+
+// El lector en el celular (03, pantallas del lector): sin permiso para la cámara, con cómo darlo; y con
+// la pestaña oculta mientras la cámara se abría, la pregunta para volver a abrirla (R9.2). Sin cámara
+// de verdad: `getUserMedia` dice que no, o no contesta.
+test.describe('el lector en el celular', () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Chrome/141 Mobile',
+    isMobile: true,
+    hasTouch: true,
+  });
+  const camera = (page: Page, answer: 'denied' | 'never') =>
+    page.addInitScript((how) => {
+      Object.defineProperty(navigator, 'userAgentData', { get: () => ({ mobile: true }) });
+      navigator.mediaDevices.getUserMedia = () => {
+        (window as { cameraAsked?: boolean }).cameraAsked = true;
+        return how === 'denied'
+          ? Promise.reject(new DOMException('No', 'NotAllowedError'))
+          : new Promise(() => {});
+      };
+    }, answer);
+
+  test('scanner: sin permiso para la cámara', async ({ page }) => {
+    await camera(page, 'denied');
+    await signedIn(page);
+    await page.goto('/catalog');
+    await page.getByRole('button', { name: /^Escanear/ }).tap();
+    await expect(page.getByText('No se puede usar la cámara')).toBeVisible();
+    await expect(page).toHaveScreenshot('scanner-blocked-phone.png');
+  });
+
+  test('scanner: la pestaña se ocultó con la cámara abriéndose', async ({ page }) => {
+    await camera(page, 'never');
+    await signedIn(page);
+    await page.goto('/catalog');
+    await page.getByRole('button', { name: /^Escanear/ }).tap();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    // La cámara ya se pidió (y no contesta): recién ahí escucha si la pestaña se oculta.
+    await page.waitForFunction(() => (window as { cameraAsked?: boolean }).cameraAsked);
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'hidden', { get: () => true, configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+      Object.defineProperty(document, 'hidden', { get: () => false, configurable: true });
+    });
+    await expect(page.getByRole('button', { name: 'Abrir la cámara' })).toBeVisible();
+    await expect(page).toHaveScreenshot('scanner-asked-phone.png');
+  });
+});

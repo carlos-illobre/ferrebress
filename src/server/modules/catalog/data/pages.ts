@@ -1,9 +1,12 @@
-// Las consultas que leen productos para buscar y mostrar (diseño de 07, § 3 y § 5): lo que guarda el
-// índice, una página por sus identificadores (una consulta por clave) y los dados de baja, que no están
-// en el índice, de a páginas por su clave de orden, con cuántos hay y sus marcas.
+// Las consultas que leen productos para buscar y mostrar (diseño de 07, § 3 y § 5, y de 07b1, § 3): lo
+// que guarda el índice, una página por sus identificadores (una consulta por clave), un producto con los
+// otros que tienen su código de barras (`withSame`), y los dados de baja, que no están en el índice: de a
+// páginas por su clave de orden, con cuántos hay y sus marcas, y el primero con un código
+// (`discontinuedWith`).
 import type { SameBarcode } from '@ferrebress/shared/contracts/catalog';
 import type { SearchDoc } from '@ferrebress/shared/search/index';
 import { type Kysely, sql } from 'kysely';
+import { catalogSettings } from '../settings.ts';
 import type { CatalogTables } from './products.ts';
 
 type Db = Kysely<CatalogTables>;
@@ -84,8 +87,8 @@ const reads = (db: Db) => ({
     return rows.sort((a, b) => (order.get(a.id) as number) - (order.get(b.id) as number));
   },
 
-  // Uno para mostrarlo, con los otros productos que tienen su código de barras (07 · R7.4): hasta 4
-  // (se muestran 3) y cuántos son, en la misma sentencia, por el índice de la clave.
+  // Uno para mostrarlo, con los otros productos que tienen su código de barras (07 · R7.4): los que se
+  // nombran (`sameShown`) y cuántos son, en la misma sentencia, por el índice de la clave.
   async withSame(
     id: string,
   ): Promise<(StoredProduct & { same: SameBarcode[]; sameCount: number }) | undefined> {
@@ -94,7 +97,8 @@ const reads = (db: Db) => ({
       select ${columns},
         (select coalesce(json_agg(s), '[]') from (
           select o.id, o.description, o.discontinued ${others}
-          order by o.discontinued, o.search_key collate "C", o.id limit 4) s) as same,
+          order by o.discontinued, o.search_key collate "C", o.id
+          limit ${catalogSettings.sameShown}) s) as same,
         (select count(*) ${others}) as "sameCount"
       from catalog.products p where p.id = ${id}`.execute(db);
     const row = rows[0];

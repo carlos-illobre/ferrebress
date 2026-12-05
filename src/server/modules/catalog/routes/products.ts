@@ -1,6 +1,8 @@
-// Buscar y ver productos (07 · R3, R4.1; diseño de 07, § 3 y § 5): la lista de a 50 desde el índice,
-// con la página por sus identificadores; los dados de baja, desde la base; las marcas; y un producto con
-// su cuenta para quien ve los costos. Todo pide sesión (E26).
+// Buscar y ver productos (07 · R3, R4.1, R7.4, R7.5; diseño de 07, § 3 y § 5, y de 07b1, § 3): la lista
+// de a 50 desde el índice, con la página por sus identificadores; los dados de baja, desde la base; con
+// cuántos activos tienen entero el código escrito (`byCode`, `byCodeId`) y, si ninguno, el dado de baja
+// que lo tiene (`byCodeGone`); las marcas; y un producto con su cuenta para quien ve los costos y los
+// otros con su mismo código. Todo pide sesión (E26).
 import {
   type BrandsResponse,
   brandsQuery,
@@ -12,12 +14,13 @@ import {
   productsQuery,
 } from '@ferrebress/shared/contracts/catalog';
 import type { Found } from '@ferrebress/shared/search/index';
-import { barcodeKeyOf, queryWords } from '@ferrebress/shared/search/words';
+import { queryWords } from '@ferrebress/shared/search/words';
 import { searchKey } from '@ferrebress/shared/text/search-key';
 import type { Context } from 'hono';
 import { fail } from '../../../platform/http.ts';
 import { sessionOf } from '../../../platform/session.ts';
 import { pagesData } from '../data/pages.ts';
+import { wholeCode } from '../rules/codes.ts';
 import { productOf, rowOf } from '../rules/views.ts';
 import { catalogSettings } from '../settings.ts';
 import type { CatalogContext } from './context.ts';
@@ -79,17 +82,14 @@ function positionOf(after: string): { at: number; id: string } | undefined {
   return fits ? { at: Number(at), id: id as string } : undefined;
 }
 
-// La clave de lo escrito, si parece un código de barras entero: sin espacios en el medio y con algún
-// número (R3.2). Así una palabra («clavo») no busca además entre los dados de baja.
-function wholeCode(q: string | undefined): string | null {
-  const text = (q ?? '').trim();
-  return /\s/.test(text) || !/[0-9]/.test(text) ? null : barcodeKeyOf(text);
-}
-
 // Cuántos activos tienen entero el código escrito, del índice; si ninguno, el dado de baja que lo
-// tiene (R7.5, E52).
-async function byCodeOf(ctx: CatalogContext, query: ProductsQuery, found: Found) {
-  const key = found.byCode === 0 ? wholeCode(query.q) : null;
+// tiene (R7.5, E52), solo en la primera página: las que siguen no lo muestran.
+async function byCodeOf(
+  ctx: CatalogContext,
+  query: ProductsQuery,
+  found: Pick<Found, 'byCode' | 'byCodeId'>,
+) {
+  const key = found.byCode === 0 && !query.after ? wholeCode(query.q) : null;
   const gone = key === null ? undefined : await pagesData(ctx.db).discontinuedWith(key);
   return {
     byCode: found.byCode,
@@ -116,7 +116,8 @@ async function discontinued(ctx: CatalogContext, c: Context, query: ProductsQuer
   });
   const shown = rows.slice(0, page);
   const last = shown.at(-1);
-  const counts = ctx.index.search({ text: query.q ?? '', brand: query.brand });
+  // Los números de arriba son de todo el catálogo (o de la marca): no hace falta buscar lo escrito.
+  const counts = ctx.index.search({ text: '', brand: query.brand });
   const brandKey = query.brand === undefined ? undefined : searchKey(query.brand);
   return c.json<ProductsPage>({
     products: shown.map((row) => rowOf(row, seesCosts(c))),
@@ -125,7 +126,7 @@ async function discontinued(ctx: CatalogContext, c: Context, query: ProductsQuer
     noPrice: counts.noPrice,
     stepCents: ctx.settings().roundingStep,
     discontinuedTotal: await pagesData(ctx.db).discontinuedCount(brandKey),
-    ...(await byCodeOf(ctx, query, counts)),
+    ...(await byCodeOf(ctx, query, ctx.index.byCode(query.q ?? ''))),
   });
 }
 

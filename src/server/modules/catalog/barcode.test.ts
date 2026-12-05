@@ -77,11 +77,21 @@ describe('el código de barras de un producto', () => {
   });
 
   it('catalog-E42, E53: lo que no es de 4 a 32 letras y números no se guarda; los signos se sacan', async () => {
-    for (const value of ['12 3', 'A'.repeat(33), 'ÑANDU1', 'x'.repeat(65)])
+    for (const value of ['12 3', 'A'.repeat(33), 'ÑANDU1'])
       expect(await kit.setBarcode(tarugo, { before: '7790001000017', value })).toMatchObject({
         status: 400,
-        body: { error: expect.stringMatching(/invalid-barcode|bad-request/) },
+        body: { error: 'invalid-barcode' },
       });
+    // De más de 64 ni se mira: no tiene la forma del pedido.
+    expect(
+      await kit.setBarcode(tarugo, { before: '7790001000017', value: 'x'.repeat(65) }),
+    ).toMatchObject({ status: 400, body: { error: 'bad-request' } });
+    // «Deshacer» hacia la lista no lleva un valor, y uno a mano no se marca como de la lista.
+    for (const body of [
+      { before: '7790001000017', fromList: true, value: 'AB1234' },
+      { before: '7790001000017', value: 'AB1234', manual: false },
+    ])
+      expect((await kit.setBarcode(tarugo, body as never)).status).toBe(400);
     expect((await kit.setBarcode(tarugo, { before: 'x'.repeat(65), value: null })).status).toBe(
       400,
     );
@@ -109,7 +119,7 @@ describe('el código de barras de un producto', () => {
   });
 
   it('catalog-R7.4: la ficha nombra 3 y dice cuántos más', async () => {
-    const rows = ['A', 'B', 'C', 'D'].map(
+    const rows = ['A', 'B', 'C', 'D', 'E'].map(
       (letter) => [`R${letter}`, `Remache ${letter}`, 50, 21, '', '5555555555557'] as const,
     );
     await kit.applyList(sur, [
@@ -123,9 +133,16 @@ describe('el código de barras de un producto', () => {
         { description: 'Remache C' },
         { description: 'Remache D' },
       ],
-      sameBarcodeMore: 0,
+      sameBarcodeMore: 1,
     });
     expect((await kit.product(first)).sameBarcode).toHaveLength(3);
+    // Sin «Ver costos», de los otros solo el identificador, la descripción y si está dado de baja.
+    const same = (await kit.product(first, kit.editor.device)).sameBarcode;
+    expect(Object.keys((same as object[])[0] as object).sort()).toEqual([
+      'description',
+      'discontinued',
+      'id',
+    ]);
   });
 
   it('catalog-E44: «Sacar el código» lo deja sin código, y la próxima lista no se lo pone', async () => {
@@ -184,8 +201,15 @@ describe('el código de barras de un producto', () => {
       byCodeGone: { id: tarugo, description: 'Tarugo S8', discontinued: true },
     });
     expect((await kit.search({ q: 'tarugo' })).byCodeGone).toBeUndefined();
+    // Las páginas que siguen no lo buscan de nuevo.
+    const after = `50:${martillo}`;
+    expect((await kit.search({ q: '7790001000017', after })).byCodeGone).toBeUndefined();
     const gone = await kit.search({ q: '7790001000017', show: 'discontinued' });
     expect(gone.products.map((one: { id: string }) => one.id)).toEqual([tarugo]);
+    // «Dados de baja» cuenta los activos con el código, y los números son de todo el catálogo.
+    expect(gone).toMatchObject({ byCode: 0, total: (await kit.search()).total });
+    const pinzaCode = await kit.search({ q: '036000291452', show: 'discontinued' });
+    expect(pinzaCode).toMatchObject({ byCode: 1, byCodeId: pinza });
     expect((await kit.search({ q: 'Tarugo s8', show: 'discontinued' })).products).toHaveLength(1);
   });
 
@@ -201,6 +225,9 @@ describe('el código de barras de un producto', () => {
       body: { error: 'forbidden', permission: 'catalog.products' },
     });
     expect((await kit.product(martillo)).barcode).toBe('2222222222220');
+    expect(kit.audited('permission.denied').at(-1)).toMatchObject({
+      data: { permission: 'catalog.products' },
+    });
   });
 
   it('catalog-R1.5: dos personas a la vez, como los otros datos', async () => {

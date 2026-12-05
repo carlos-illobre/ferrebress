@@ -8,6 +8,7 @@ import {
   type Built,
   build,
   buildInSteps,
+  codedBuilt,
   type Hit,
   keyOf,
   type Partial,
@@ -54,6 +55,12 @@ function merged(a: Hit[], b: Hit[]): Hit[] {
   return out;
 }
 
+// Cuántos tienen el código, con el producto si es uno solo.
+const codedOf = (coded: readonly string[]) => ({
+  byCode: coded.length,
+  ...(coded.length === 1 && { byCodeId: coded[0] as string }),
+});
+
 function together(main: Partial, changed: Partial): Found {
   const coded = [...main.coded, ...changed.coded];
   return {
@@ -62,8 +69,7 @@ function together(main: Partial, changed: Partial): Found {
     ),
     total: main.total + changed.total,
     noPrice: main.noPrice + changed.noPrice,
-    byCode: coded.length,
-    ...(coded.length === 1 && { byCodeId: coded[0] as string }),
+    ...codedOf(coded),
   };
 }
 
@@ -135,10 +141,8 @@ function createParts(docs: Map<string, SearchDoc>, changedMax: number, pause: ()
     refreshSmall();
   };
   return {
-    search: (query: Query): Found =>
-      fresh()
-        ? together(searchBuilt(main, query, skip), searchBuilt(small, query))
-        : together(searchBuilt(main, query), searchBuilt(empty, query)),
+    // Dónde se busca: el grande, salvo lo cambiado, y el chico; con muchos cambios, solo el grande.
+    now: (): Now => (fresh() ? { main, skip, small } : { main, skip: undefined, small: empty }),
     note(id: string, doc: SearchDoc | null) {
       changed.set(id, doc);
       sinceRebuild?.set(id, doc);
@@ -174,6 +178,14 @@ function firstAfter(ids: readonly string[], key: string, docs: Map<string, Searc
   return low;
 }
 
+type Now = { main: Built; skip: Uint8Array | undefined; small: Built };
+
+const searchIn = ({ main, skip, small }: Now, query: Query): Found =>
+  together(searchBuilt(main, query, skip), searchBuilt(small, query));
+
+const codedIn = ({ main, skip, small }: Now, text: string): Pick<Found, 'byCode' | 'byCodeId'> =>
+  codedOf([...codedBuilt(main, text, skip), ...codedBuilt(small, text)]);
+
 export function createSearchIndex(initial: readonly SearchDoc[] = [], options: IndexOptions = {}) {
   const { changedMax = 2000, pause = () => new Promise<void>((done) => setTimeout(done, 0)) } =
     options;
@@ -181,7 +193,9 @@ export function createSearchIndex(initial: readonly SearchDoc[] = [], options: I
   const parts = createParts(docs, changedMax, pause);
   let brands: Brand[] | undefined;
   return {
-    search: parts.search,
+    search: (query: Query): Found => searchIn(parts.now(), query),
+    // Solo cuántos tienen entero el código escrito, sin buscar lo demás.
+    byCode: (text: string) => codedIn(parts.now(), text),
     // Las marcas que empiezan con lo escrito, como mucho `max`; sin nada escrito, las primeras.
     brands(prefix = '', max = Number.POSITIVE_INFINITY): string[] {
       brands ??= brandsOf(docs.values());

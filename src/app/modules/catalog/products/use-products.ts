@@ -3,7 +3,9 @@
 // enseguida y el pedido sale 150 ms después de la última letra (E29); «Sin precio» y «Dados de baja» no
 // van juntos (E36); el producto elegido va en la dirección. Sin «Ver costos» no se ve el margen, y si se
 // lo quitan con la pantalla abierta, se pide todo de nuevo. Sin conexión, lo último que se vio, en gris
-// (R6.2, E22).
+// (R6.2, E22), y la lista se pide sola cuando vuelve. Un código leído o con Enter pide su página sin
+// esperar y la usa recién cuando llega la de lo pedido ahora (diseño de 07b1, § 4; use-read.ts); el
+// lector se abre para la búsqueda o para la caja del código de la ficha.
 import type { ProductRow, ProductsPage } from '@ferrebress/shared/contracts/catalog';
 import { useRef, useState } from 'preact/hooks';
 import { useLastSeen } from '../../../platform/last-seen.ts';

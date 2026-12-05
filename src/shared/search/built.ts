@@ -202,13 +202,13 @@ function grouper(built: Built, text: string) {
     markPrefix(built, word, 1 << i, exact);
     markTypos(built, word, 1 << i, typo);
   });
-  const byCode = new Set(codeForms(text).flatMap((form) => [...exactly(built.codes, form)]));
+  const byCode = codedOrds(built, text);
   const groupOf = (ord: number): number | undefined => {
     if (byCode.has(ord)) return 0;
     if (exact[ord] === all) return 1;
     return ((exact[ord] as number) | (typo[ord] as number)) === all ? 2 : undefined;
   };
-  return { groupOf, byCode };
+  return { groupOf };
 }
 
 // Los que cuentan: de la marca elegida (o todos), salvo los que ya no valen acá (`skip`).
@@ -217,12 +217,21 @@ function countsIn(built: Built, brand: string | undefined, skip: Uint8Array | un
   return (ord: number) => skip?.[ord] !== 1 && (key === undefined || built.brands[ord] === key);
 }
 
-export function searchBuilt(built: Built, query: Query, skip?: Uint8Array): Partial {
-  const { groupOf, byCode } = grouper(built, query.text);
-  const counts = countsIn(built, query.brand, skip);
-  const coded = [...byCode]
+// Los que tienen entero el código escrito (en sus formas: UPC-A y EAN-13 son el mismo, R3.2).
+const codedOrds = (built: Built, text: string) =>
+  new Set(codeForms(text).flatMap((form) => [...exactly(built.codes, form)]));
+
+// Solo los identificadores de los que tienen el código, salvo los que ya no valen (`skip`): para
+// contarlos sin hacer la búsqueda entera.
+export const codedBuilt = (built: Built, text: string, skip?: Uint8Array): string[] =>
+  [...codedOrds(built, text)]
     .filter((ord) => skip?.[ord] !== 1)
     .map((ord) => built.ids[ord] as string);
+
+export function searchBuilt(built: Built, query: Query, skip?: Uint8Array): Partial {
+  const { groupOf } = grouper(built, query.text);
+  const counts = countsIn(built, query.brand, skip);
+  const coded = codedBuilt(built, query.text, skip);
   const found: Partial = { groups: [[], [], []], total: 0, noPrice: 0, coded };
   for (let ord = 0; ord < built.ids.length; ord++) {
     if (!counts(ord)) continue;

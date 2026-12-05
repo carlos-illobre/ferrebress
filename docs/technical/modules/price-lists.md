@@ -157,6 +157,7 @@ Lo que trajo cada fila de una lista leída y lo que le pasa, para mostrarla y ap
 | `list_id`, `sheet`, `row` | `uuid`, `smallint`, `integer`, clave | Dónde estaba, para la fila salteada |
 | `supplier_code` | `text` | Hasta 60 letras |
 | `description`, `brand`, `barcode` | `text` | Hasta 300, 80 y 40 letras |
+| `barcode_read` | `boolean not null default true` | Si el lector de la fila tenía la columna del código (migración `005-barcode-read`): sin ella, la lista no toca los códigos de barras del catálogo; con la celda vacía, sí lo saca (R7.3). Las filas de antes, como si la tuvieran |
 | `search_key` | `text` | `searchKey` del código, la descripción y la marca, para buscar en el detalle (R6.3) |
 | `list_price` | `bigint` | En millonésimos; `null` en una salteada |
 | `vat` | `smallint` | En décimos, si la lista lo dice |

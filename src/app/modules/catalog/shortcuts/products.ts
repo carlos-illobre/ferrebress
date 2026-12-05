@@ -1,8 +1,8 @@
 // Los atajos de Catálogo → Productos y la ficha (07 · pantallas 1 y 2; diseño de la aplicación de 07,
 // § 4): los cinco márgenes rápidos (con Alt, que no se escribe: Mayús + 2 es la comilla, E37), la caja
 // del margen, las opciones de la unidad y del IVA, «Reintentar» (la ficha o la lista), «Así se calcula»,
-// el lector (Alt + E: para la caja del código si el cursor está en ella; si no, para la búsqueda) y la
-// caja del código de barras (Alt + K). La
+// el lector (Alt + E: para la caja del código si el cursor está en ella; si no, para la búsqueda, salvo
+// mientras se elige a qué producto cargarle un código) y la caja del código de barras (Alt + K). La
 // búsqueda se alcanza con «/» y los productos se recorren con ↑ ↓ (la navegación). Las teclas están en
 // keyboard/shortcuts/keymap.ts.
 import { defineShortcuts } from '@ferrebress/keyboard';
@@ -30,14 +30,14 @@ export const shortcuts = defineShortcuts<Products>('catalog-products', {
   margin: (model) => model.product.canMargin && model.goTo('margin'),
   unit: (model) => !!model.product.shown && model.goTo('unit'),
   vat: (model) => !!model.product.shown && model.goTo('vat'),
-  // F1 se queda con la tecla en esta pantalla aunque no haya nada que plegar: así no abre la ayuda
-  // del navegador.
   scan: (model) => {
     if (model.inBarcode) model.product.scanBarcode();
     else if (model.canScan) model.scan();
     return true;
   },
   barcode: (model) => model.product.canData && model.goTo('barcode'),
+  // F1 se queda con la tecla en esta pantalla aunque no haya nada que plegar: así no abre la ayuda
+  // del navegador.
   how: (model) => {
     if (model.product.lines?.how) model.toggleHow();
     return true;

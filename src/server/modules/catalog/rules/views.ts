@@ -12,6 +12,7 @@ import type {
   Vat,
 } from '@ferrebress/shared/contracts/catalog';
 import type { StoredProduct } from '../data/pages.ts';
+import { catalogSettings } from '../settings.ts';
 
 const stateOf = (stored: StoredProduct): ProductState => {
   if (stored.cost === null) return 'no-cost';
@@ -36,9 +37,6 @@ export function rowOf(stored: StoredProduct, seesCosts: boolean): ProductRow {
   };
 }
 
-// Los otros productos con el mismo código que se nombran en la ficha (R7.4); los demás, cuántos.
-const sameShown = 3;
-
 // Lo que puede ver quien pide: los costos (R4.1) y si elige márgenes (los márgenes rápidos, E32).
 export type Viewer = { seesCosts: boolean; setsMargins: boolean };
 
@@ -53,8 +51,8 @@ export function productOf(
   return {
     ...rowOf(stored, viewer.seesCosts),
     stepCents: now.stepCents,
-    sameBarcode: stored.same.slice(0, sameShown),
-    sameBarcodeMore: Math.max(0, stored.sameCount - sameShown),
+    sameBarcode: stored.same.slice(0, catalogSettings.sameShown),
+    sameBarcodeMore: Math.max(0, stored.sameCount - catalogSettings.sameShown),
     ...(viewer.seesCosts && {
       supplier: source?.supplier ?? null,
       basis: source?.basis ?? null,

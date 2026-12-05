@@ -1,7 +1,9 @@
 // Cambiar el margen, la unidad, el IVA o el código de barras de un producto (07 · R1.4, R1.5, R2.7,
-// R4.2, R5.1, R7.2; diseño de 07, § 3, y de 07b1, § 3): en una transacción que lee el paso compartido,
-// traba el producto, compara lo que vio quien cambia y guarda con el precio nuevo. Si una lista de su proveedor se está aplicando, espera su turno
-// como mucho 5 s. Contesta el producto como quedó, o el de ahora si otro lo cambió antes.
+// R4.2, R5.1, R7.2; diseño de 07, § 3, y de 07b1, § 3): en una transacción que traba el producto y
+// compara lo que vio quien cambia. El margen, la unidad y el IVA leen además el paso compartido y
+// guardan con el precio nuevo; el código de barras no cambia el precio. Si una lista de su proveedor se
+// está aplicando, espera su turno como mucho 5 s. Contesta el producto como quedó, o el de ahora si
+// otro lo cambió antes.
 import { barcodeOf } from '@ferrebress/shared/catalog/barcode';
 import {
   type BarcodeBody,

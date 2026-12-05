@@ -11,6 +11,8 @@ export const catalogSettings = {
   searchKeepMs: minute,
   // Entre todas las búsquedas guardadas, como mucho tantos encontrados (unos 16 MB).
   searchesKept: 2_000_000,
+  // Los otros productos con el mismo código que se nombran en la ficha (R7.4); los demás, cuántos.
+  sameShown: 3,
   // Cuánto espera un cambio a que termine una lista que se aplica antes de rechazarse.
   waitListMs: 5 * second,
   limits: {
