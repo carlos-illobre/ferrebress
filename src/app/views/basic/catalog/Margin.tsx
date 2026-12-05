@@ -1,6 +1,7 @@
 // El margen en la ficha (07 · R2.1, R2.7; pantalla 2), con «Ver costos»: el de ahora y, con «Cambiar
 // márgenes», los cinco rápidos con el precio que daría cada uno (Alt + 1 a 5) y otro escrito a mano
-// (Alt + M: Enter guarda y Esc vuelve a la búsqueda), o sacarlo.
+// (Alt + M: Enter guarda y Esc vuelve a la búsqueda), o sacarlo. Todo va marcado, para que la captura
+// y los pasos de «Algo salió mal» no digan el margen (00 · R9.4).
 import { useEffect, useRef } from 'preact/hooks';
 import { catalogTexts as texts, type Products as View } from '../../../modules/catalog/model.ts';
 import { privateProps } from '../../../platform/view/private.ts';
@@ -10,7 +11,7 @@ function Quick({ view }: { view: View }) {
   const keys = useShortcutHints('catalog-products');
   const { product } = view;
   return (
-    <div class="product-quick">
+    <div class="product-quick" {...privateProps()}>
       {product.lines?.quick.map((option, index) => (
         <button
           key={option.margin}
@@ -21,11 +22,7 @@ function Quick({ view }: { view: View }) {
           onClick={() => void product.setMargin(option.margin)}
         >
           {option.label}
-          {option.price && (
-            <span class="product-quick-price" {...privateProps()}>
-              {option.price}
-            </span>
-          )}
+          {option.price && <span class="product-quick-price">{option.price}</span>}
           {keys[`quick${index + 1}`] && <kbd>{keys[`quick${index + 1}`]}</kbd>}
         </button>
       ))}
@@ -53,6 +50,7 @@ function Other({ view }: { view: View }) {
         {texts.otherMargin}
         {keys.margin && <kbd>{keys.margin}</kbd>}
         <input
+          {...privateProps()}
           ref={box}
           inputMode="numeric"
           autocomplete="off"

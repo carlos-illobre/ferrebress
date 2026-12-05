@@ -157,11 +157,27 @@ describe('el índice para buscar productos', () => {
   it('dónde sigue una lista después de un producto, aunque ya no esté en ella', () => {
     const one = index();
     const all = one.search({ text: '' }).ids;
-    expect(one.positionAfter(all, 'c1')).toBe(2);
+    const after = (id: string, at: number) => ({ id, at });
+    expect(one.positionAfter(all, after('c1', 1), true)).toBe(2);
     // «Clavo» ya no está en la lista: sigue desde el primero que va después de él.
-    expect(one.positionAfter(['a1', 'm1', 't1'], 'c1')).toBe(1);
-    expect(one.positionAfter(['a1'], 't2')).toBe(1);
-    expect(one.positionAfter(all, 'nadie')).toBeUndefined();
+    expect(one.positionAfter(['a1', 'm1', 't1'], after('c1', 1), true)).toBe(1);
+    expect(one.positionAfter(['a1'], after('t2', 1), true)).toBe(1);
+    // Uno que ya no existe, o una lista que no va en orden (con algo escrito): desde donde estaba.
+    expect(one.positionAfter(all, after('nadie', 2), true)).toBe(2);
+    expect(one.positionAfter(['t1', 'a1'], after('c1', 1), false)).toBe(1);
+    expect(one.positionAfter(['a1'], after('c1', 9), false)).toBe(1);
+    // Un producto de la lista que se dio de baja después de buscar cuenta como de antes.
+    one.replace([], ['a1']);
+    expect(one.positionAfter(['a1', 'm1', 't1'], after('c1', 1), true)).toBe(1);
+  });
+
+  it('busca el último cerca de donde estaba: con muchos, no recorre la lista entera', () => {
+    const many = Array.from({ length: 200_000 }, (_, n) => `p${n}`);
+    const one = index();
+    const started = performance.now();
+    for (let n = 0; n < 120; n++) one.positionAfter(many, { id: 'p199999', at: 3 }, false);
+    expect(performance.now() - started).toBeLessThan(100);
+    expect(one.positionAfter(many, { id: 'p60', at: 50 }, false)).toBe(61);
   });
 
   it('las marcas se vuelven a armar solo si cambió alguna', () => {

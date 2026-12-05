@@ -3,7 +3,6 @@
 // reactivar, con «Administrar proveedores»; subir una lista suya, con «Cargar listas». La parte que se
 // mira se espeja; sin conexión, lo último que se vio, en gris.
 
-import { can } from '@ferrebress/shared/contracts/can';
 import type { SupplierField, SupplierResponse } from '@ferrebress/shared/contracts/price-lists';
 import { useRef, useState } from 'preact/hooks';
 import { useLastSeen } from '../../../platform/last-seen.ts';
@@ -13,7 +12,7 @@ import { useScreen } from '../../../platform/screens.ts';
 import { online as onlineStore } from '../../../platform/server/api.ts';
 import { useStore } from '../../../platform/store.ts';
 import { formatTime } from '../../../platform/time.ts';
-import { person as me } from '../../sign-in/index.ts';
+import { person as me, useMay } from '../../sign-in/index.ts';
 import { suppliersApi } from '../api.ts';
 import { downloadList } from '../download.ts';
 import { openReview, openSuppliers } from '../pages.ts';
@@ -30,7 +29,7 @@ const allParts: readonly Part[] = ['data', 'terms', 'lists', 'items'];
 
 function useAccess() {
   const person = useStore(me);
-  const may = (id: Parameters<typeof can>[1]) => !!person && can(person, id);
+  const may = useMay();
   return {
     who: person as object,
     online: useStore(onlineStore),

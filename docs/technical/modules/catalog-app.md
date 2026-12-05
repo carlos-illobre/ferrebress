@@ -181,8 +181,16 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
 - **Abuso:** la ficha se pide quieto 150 ms; las páginas, de a una y hasta 500 renglones sin tocar
   nada; las marcas, con la misma espera. Los límites de a1 (buscar 120 y leer 120 por minuto por
   persona) no se alcanzan usando la pantalla.
-- **En el dispositivo:** nada del catálogo; el aviso de «Algo salió mal», sin importes de costos, y
-  borrado al terminar la sesión.
+- **En el dispositivo:** nada del catálogo; el aviso de «Algo salió mal», sin lo que pide «Ver
+  costos» (los importes, el margen y el proveedor van marcados, también lo que la ficha dice de ellos
+  y lo escrito en «Otro margen»), y borrado al terminar la sesión, también si venció con la
+  aplicación cerrada.
+- **La sesión que se cierra** con la pantalla abierta deja la entrada encima (01 · R3.4): lo que pide
+  «Ver costos» deja de mostrarse en ese momento (`useMay`, de `sign-in`), en el catálogo y en las
+  listas.
+- **La página siguiente** sigue desde el último que se vio buscándolo cerca de donde estaba (dos
+  páginas antes y después) y, sin nada escrito, con una búsqueda binaria por su clave: un `after`
+  armado a mano nunca hace recorrer lo encontrado entero.
 - **Secretos:** ninguno. **Auditoría:** nada nuevo; los cambios ya se anotan en a1.
 
 ## 9. Escenarios y pruebas

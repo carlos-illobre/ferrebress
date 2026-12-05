@@ -4,7 +4,6 @@
 // van juntos (E36); el producto elegido va en la dirección. Sin «Ver costos» no se ve el margen, y si se
 // lo quitan con la pantalla abierta, se pide todo de nuevo. Sin conexión, lo último que se vio, en gris
 // (R6.2, E22).
-import { can } from '@ferrebress/shared/contracts/can';
 import type { ProductRow } from '@ferrebress/shared/contracts/catalog';
 import { useState } from 'preact/hooks';
 import { useLastSeen } from '../../../platform/last-seen.ts';
@@ -17,7 +16,7 @@ import { useStore } from '../../../platform/store.ts';
 import { formatTime } from '../../../platform/time.ts';
 import { notify } from '../../../platform/view/notify.ts';
 import { openReview, openSupplier, openSuppliers } from '../../price-lists/index.ts';
-import { person as me } from '../../sign-in/index.ts';
+import { person as me, useMay } from '../../sign-in/index.ts';
 import type { Search, Show } from '../api.ts';
 import { backToList, closeProduct, openProduct } from '../pages.ts';
 import { useProduct } from '../product/use-product.ts';
@@ -30,7 +29,7 @@ import { usePages } from './use-pages.ts';
 
 function usePermissions() {
   const who = useStore(me);
-  const may = (id: Parameters<typeof can>[1]) => !!who && can(who, id);
+  const may = useMay();
   return {
     who: who as object,
     costs: may('price-lists.costs'),

@@ -15,6 +15,7 @@ export { signInApi } from './api.ts';
 export { linkPath } from './codes/qr.ts';
 export { usePhoneCode } from './codes/usePhoneCode.ts';
 export { useNonceRenewal } from './google/renew.ts';
+export { useMay } from './may.ts';
 export { pendingEntries } from './offline/pending.ts';
 export { sendPending } from './offline/send.ts';
 export { type OfflineRow, useOfflineSetting } from './offline/setting.ts';

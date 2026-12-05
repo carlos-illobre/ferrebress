@@ -4,8 +4,10 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { navigate } from '../../../platform/router.ts';
+import { sessionClosed } from '../../../platform/server/api.ts';
 import { keyboardForEachTest } from '../../../testing/keyboard.ts';
 import {
+  capturedText,
   detail,
   id,
   only,
@@ -54,5 +56,42 @@ describe('Catálogo → Productos, a prueba de abusos', () => {
     await waitFor(() =>
       expect(server.sent.map((one) => one.path)).toContain(`${productsPath}?q=${'a'.repeat(80)}`),
     );
+  });
+
+  it('sign-in-R3.4: con la sesión cerrada, el costo, el margen y el proveedor dejan de estar', async () => {
+    openProducts(
+      { [productPath(3)]: { body: detail(rows[2] as never) } },
+      { path: `/catalog/products/${id(3)}` },
+    );
+    await within(sheet()).findByText('Ferretería Norte');
+    act(() => sessionClosed.set('expired'));
+    await waitFor(() => expect(within(sheet()).queryByText('Ferretería Norte')).toBeNull());
+    expect(screen.queryByText('100 %')).toBeNull();
+    act(() => sessionClosed.set(undefined));
+  });
+
+  it('app-R9.4: la captura de «Algo salió mal» no muestra costos, márgenes ni el proveedor', async () => {
+    openProducts(
+      {
+        [productPath(3)]: { body: detail(rows[2] as never) },
+        [`${productPath(3)}/margin`]: {
+          status: 409,
+          body: {
+            error: 'product-changed',
+            product: { ...rows[2], stepCents: 100_000, margin: 45 },
+          },
+        },
+      },
+      { path: `/catalog/products/${id(3)}` },
+    );
+    await within(sheet()).findByText('Ferretería Norte');
+    fireEvent.input(within(sheet()).getByLabelText(/Otro margen/), { target: { value: '345' } });
+    fireEvent.click(within(sheet()).getByRole('button', { name: /^200 %/ }));
+    await within(sheet()).findByText(/ahora dice 45 %/);
+    const captured = capturedText();
+    for (const hidden of ['Ferretería Norte', '1.500', '45 %', '100 %', '200 %', '345'])
+      expect(captured).not.toContain(hidden);
+    // El precio de venta sí se ve: no pide «Ver costos».
+    expect(captured).toContain('$ 4.000');
   });
 });

@@ -113,7 +113,8 @@ async function discontinued(ctx: CatalogContext, c: Context, query: ProductsQuer
 async function foundPage(ctx: CatalogContext, c: Context, query: ProductsQuery, found: Found) {
   const { page } = catalogSettings;
   const after = query.after ? positionOf(query.after) : undefined;
-  const from = after ? (ctx.index.positionAfter(found.ids, after.id) ?? after.at) : 0;
+  const sorted = !query.q?.trim();
+  const from = after ? ctx.index.positionAfter(found.ids, after, sorted) : 0;
   const ids = found.ids.slice(from, from + page);
   const rows = await pagesData(ctx.db).byIds(ids);
   const last = ids.at(-1);

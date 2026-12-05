@@ -30,6 +30,9 @@ export type IndexOptions = {
 
 const empty = build([]);
 
+// Cuánto se busca el último que se vio, antes y después de donde estaba (dos páginas).
+const nearRows = 100;
+
 // Junta dos listas en orden por su clave.
 function merged(a: Hit[], b: Hit[]): Hit[] {
   if (b.length === 0) return a;
@@ -136,6 +139,28 @@ function createParts(docs: Map<string, SearchDoc>, changedMax: number, pause: ()
   };
 }
 
+// El lugar que sigue al último que se vio, si está cerca de donde estaba.
+function nearPosition(ids: readonly string[], last: { id: string; at: number }) {
+  const end = Math.min(ids.length, last.at + nearRows);
+  for (let at = Math.max(0, last.at - nearRows); at < end; at++)
+    if (ids[at] === last.id) return at + 1;
+  return undefined;
+}
+
+// En una lista en orden por la clave, el primero que va después de `key`, con una búsqueda binaria.
+// Uno que se dio de baja desde la búsqueda cuenta como de antes: no se repite ninguno.
+function firstAfter(ids: readonly string[], key: string, docs: Map<string, SearchDoc>) {
+  let low = 0;
+  let high = ids.length;
+  while (low < high) {
+    const middle = (low + high) >> 1;
+    const other = docs.get(ids[middle] as string);
+    if (!other || keyOf(other) <= key) low = middle + 1;
+    else high = middle;
+  }
+  return low;
+}
+
 export function createSearchIndex(initial: readonly SearchDoc[] = [], options: IndexOptions = {}) {
   const { changedMax = 2000, pause = () => new Promise<void>((done) => setTimeout(done, 0)) } =
     options;
@@ -149,16 +174,18 @@ export function createSearchIndex(initial: readonly SearchDoc[] = [], options: I
       brands ??= brandsOf(docs.values());
       return brandsStarting(brands, prefix, max);
     },
-    // Dónde sigue una lista después de `id`: el que le sigue en `ids`; si ya no está ahí, el primero
-    // que va después de él en orden; si ya no existe, nada.
-    positionAfter(ids: readonly string[], id: string): number | undefined {
-      const at = ids.indexOf(id);
-      if (at !== -1) return at + 1;
-      const doc = docs.get(id);
-      if (!doc) return undefined;
-      const key = keyOf(doc);
-      const next = ids.findIndex((other) => keyOf(docs.get(other) as SearchDoc) > key);
-      return next === -1 ? ids.length : next;
+    // Dónde sigue una lista después del último que se vio (`last`, que estaba en la posición `at`):
+    // el que le sigue, buscado cerca de donde estaba; si ya no está ahí y la lista va en orden
+    // alfabético (sin nada escrito), el primero que va después de él; si no, desde la misma
+    // posición. Nunca recorre la lista entera: lo pide cualquiera con sesión.
+    positionAfter(
+      ids: readonly string[],
+      last: { id: string; at: number },
+      sorted: boolean,
+    ): number {
+      const doc = docs.get(last.id);
+      const far = sorted && doc ? firstAfter(ids, keyOf(doc), docs) : Math.min(last.at, ids.length);
+      return nearPosition(ids, last) ?? far;
     },
     size: (): number => docs.size,
     // Productos nuevos o cambiados, y los que ya no están (dados de baja).

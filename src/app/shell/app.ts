@@ -77,6 +77,9 @@ async function boot(): Promise<StartResponse | undefined> {
   // Una sesión abierta sin conexión que todavía no se pudo confirmar sigue (15 · R2.7); una que el
   // servidor no confirmó vuelve a mostrar la entrada encima (R3.2).
   if (start.data.person || !unknownToServer()) confirmed(start.data.person);
+  // Una sesión que venció con la aplicación cerrada borra también el aviso guardado de «Algo salió
+  // mal», como la que vence con ella abierta (00 · R9.4): es de la persona anterior.
+  if (!start.data.person && !unknownToServer()) forgetReport();
   const rejected = rejectedBefore();
   if (rejected && !start.data.person) sessionClosed.set(rejected);
   return start.data;

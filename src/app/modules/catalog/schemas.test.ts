@@ -1,12 +1,23 @@
-// La primera página que llega del otro dispositivo por el espejo entra solo con su forma (ADR-019).
+// La primera página que llega del otro dispositivo por el espejo entra solo con la forma que manda el
+// servidor (ADR-019): un importe mal escrito o un renglón armado no entran.
 import { describe, expect, it } from 'vitest';
+import { page, row, rows } from '../../views/basic/catalog/products-kit.tsx';
 import { catalogSchemas } from './schemas.ts';
 
+const fits = (value: unknown) => catalogSchemas.page.safeParse(value).success;
+
 describe('la forma de la primera página', () => {
-  it('entra con sus productos; sin ellos, o sin nada, no', () => {
-    expect(catalogSchemas.page.safeParse({ products: [] }).success).toBe(true);
-    expect(catalogSchemas.page.safeParse({ products: 'x' }).success).toBe(false);
-    expect(catalogSchemas.page.safeParse(null).success).toBe(false);
-    expect(catalogSchemas.page.safeParse('x').success).toBe(false);
+  it('entra como la manda el servidor', () => {
+    expect(fits(page(rows, { next: '50:x', discontinuedTotal: 2 }))).toBe(true);
+  });
+
+  it('sin productos, con un importe mal escrito o un renglón armado, no entra', () => {
+    expect(fits(null)).toBe(false);
+    expect(fits({ ...page(rows), products: 'x' })).toBe(false);
+    expect(fits(page([row(1, { sale: '1e9' })]))).toBe(false);
+    expect(fits(page([row(1, { cost: '<b>' })]))).toBe(false);
+    expect(fits(page([{ ...row(1), vat: 300 } as never]))).toBe(false);
+    expect(fits(page([{ id: 'x' } as never]))).toBe(false);
+    expect(fits({ ...page(rows), total: -1 })).toBe(false);
   });
 });

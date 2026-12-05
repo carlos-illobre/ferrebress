@@ -198,10 +198,10 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
   que se estaba haciendo, y «Seguir sin avisar». Muestra un código del error y la hora, para
   nombrarlo si alguien pregunta.
 - **R9.4** El aviso lleva una captura de la pantalla y los últimos pasos que se hicieron (qué se
-  tocó y en qué pantalla), sin datos de clientes ni la sesión de la persona, y con tapados los
-  importes que piden «Ver costos» (costos, márgenes, y los precios que dejan sacarlos, como los de
-  los márgenes rápidos). Se guarda en el dispositivo hasta que se manda, o hasta «Salir» o hasta que
-  vence la sesión.
+  tocó y en qué pantalla), sin datos de clientes ni la sesión de la persona, y con tapado todo lo que
+  pide «Ver costos»: los importes (costos, y los precios que dejan sacarlos, como los de los
+  márgenes rápidos), los márgenes y los proveedores. Se guarda en el dispositivo hasta que se manda,
+  o hasta «Salir» o hasta que vence la sesión, también si venció con la aplicación cerrada.
 - **R9.2** Mientras no exista el módulo de mejoras y errores, el aviso guarda qué pasó para mandarlo
   cuando exista.
 - **R9.3** Lo que se estaba haciendo no se pierde por el error: la venta en curso, por ejemplo,

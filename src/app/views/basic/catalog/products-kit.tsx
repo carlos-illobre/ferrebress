@@ -119,3 +119,14 @@ export const quickPrices = () => sheet().querySelectorAll('.product-quick-price'
 
 // Si la lista está escondida (en el celular, con la ficha abierta).
 export const listHidden = () => (document.querySelector('.catalog-list') as HTMLElement).hidden;
+
+// Lo que la captura de «Algo salió mal» deja ver de la pantalla: todo menos lo marcado como privado.
+// Con lo escrito en las cajas, que la captura también muestra.
+export function capturedText(): string {
+  const copy = document.body.cloneNode(true) as HTMLElement;
+  for (const hidden of copy.querySelectorAll('[data-private]')) hidden.remove();
+  const typed = [...document.body.querySelectorAll('input')]
+    .filter((one) => !one.closest('[data-private]'))
+    .map((one) => one.value);
+  return [copy.textContent, ...typed].join(' ');
+}

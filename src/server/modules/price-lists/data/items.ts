@@ -74,9 +74,9 @@ const deactivation = (db: Db) => ({
 // De dónde sale el costo de un producto (07 · R2.6): el artículo que lo trae y su proveedor. En
 // 07a cada producto tiene uno solo.
 const source = (db: Db) => ({
-  // El artículo, venga o no en la última lista: si no viene, por qué y desde qué lista (su fecha o,
-  // si no tiene, la de cuando se aplicó, que una lista aplicada siempre tiene); dado de baja con su
-  // proveedor, sin lista.
+  // El artículo, venga o no en la última lista: si no viene, por qué y desde qué lista (su fecha tal
+  // cual, que es un día y no un momento; si no tiene, el día en que se aplicó, en la zona del negocio);
+  // dado de baja con su proveedor, sin lista.
   async sourceOf(productId: string): Promise<CostSource | undefined> {
     const { rows } = await sql<{
       id: string;
@@ -87,8 +87,8 @@ const source = (db: Db) => ({
       byList: boolean;
     }>`
       select s.id, s.name, i.basis, i.discontinued, i.discontinued_list_id is not null as "byList",
-        to_char(coalesce(l.list_date, l.decided_at)
-          at time zone ${businessTimeZone()}, 'YYYY-MM-DD') as since
+        coalesce(to_char(l.list_date, 'YYYY-MM-DD'),
+          to_char(l.decided_at at time zone ${businessTimeZone()}, 'YYYY-MM-DD')) as since
       from price_lists.items i
       join price_lists.suppliers s on s.id = i.supplier_id
       left join price_lists.lists l on l.id = i.discontinued_list_id

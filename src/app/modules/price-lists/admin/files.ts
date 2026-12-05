@@ -2,7 +2,6 @@
 // del más viejo al más nuevo, cuánto ocupan contra el espacio (E55), bajar uno y, con «Cambiar los
 // ajustes» y conexión, borrarlo con «Deshacer» (R10.2, E53). El de una lista que se lee, se aplica o
 // espera su turno no se borra, y se dice por qué (E54). La ve quien tiene «Ver costos» (R10.3).
-import { can } from '@ferrebress/shared/contracts/can';
 import type { FilesPage, ListFileView, ListStatus } from '@ferrebress/shared/contracts/price-lists';
 import { useState } from 'preact/hooks';
 import { useLastSeen } from '../../../platform/last-seen.ts';
@@ -13,7 +12,7 @@ import { useStore } from '../../../platform/store.ts';
 import { formatTime, nowMs, sinceOf } from '../../../platform/time.ts';
 import { notify } from '../../../platform/view/notify.ts';
 import { openAdminPage } from '../../administration/index.ts';
-import { person as me } from '../../sign-in/index.ts';
+import { person as me, useMay } from '../../sign-in/index.ts';
 import { filesApi } from '../api.ts';
 import { downloadList } from '../download.ts';
 import { schemas } from '../schemas.ts';
@@ -95,11 +94,12 @@ function useFilesData(who: object) {
 
 export function useListFiles() {
   const who = useStore(me);
+  const may = useMay();
   const { query, seen, mark, more } = useFilesData(who as object);
   const online = useStore(onlineStore);
   const [chosen, choose] = useState<string>(); // local: el archivo elegido con el teclado
-  const canChange = !!who && can(who, 'settings.change');
-  const canSee = !!who && can(who, 'price-lists.costs');
+  const canChange = may('settings.change');
+  const canSee = may('price-lists.costs');
   const data = query.data ?? (query.failed ? seen?.data : undefined);
   const live = online && !!query.data;
   const editable = canChange && live;

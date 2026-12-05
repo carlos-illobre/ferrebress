@@ -1,7 +1,8 @@
 // La ficha de un producto (07 · pantalla 2): sus datos, el precio, la baja, con «Ver costos» el margen
 // (con los márgenes rápidos y otro a mano), el proveedor, el costo, la lista y «Así se calcula»; la
-// unidad y el IVA. Lo que no se puede tocar se ve igual. Los importes de los costos van marcados, para
-// que la captura de «Algo salió mal» los tape (00 · R9.4).
+// unidad y el IVA. Lo que no se puede tocar se ve igual. Lo que pide «Ver costos» (los importes, el margen,
+// el proveedor y lo que la ficha dice de ellos) va marcado, para que la captura y los pasos de «Algo
+// salió mal» lo tapen (00 · R9.4).
 import { useEffect, useRef } from 'preact/hooks';
 import {
   type SheetLines,
@@ -65,6 +66,7 @@ function Costs({ view }: { view: View }) {
             type="button"
             class="lists-link"
             data-mark=""
+            {...privateProps()}
             onClick={() => view.openSupplier(costs.supplier?.id as string)}
           >
             {costs.supplier.name}
@@ -178,7 +180,7 @@ function Sheet({ view }: { view: View }) {
       )}
       {lines.costs && <Margin view={view} />}
       {product.said && (
-        <p class="product-said" role="alert">
+        <p class="product-said" role="alert" {...privateProps()}>
           {product.said}
         </p>
       )}

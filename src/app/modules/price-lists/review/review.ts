@@ -2,7 +2,6 @@
 // detalle con la cuenta de cada costo, y aplicar, cancelar mientras se aplica, descartar y bajar el
 // archivo, con «Cargar listas» y conexión. Sin conexión, lo último que se vio, en gris.
 
-import { can } from '@ferrebress/shared/contracts/can';
 import type { ListState } from '@ferrebress/shared/contracts/price-lists';
 import { useState } from 'preact/hooks';
 import { useLastSeen } from '../../../platform/last-seen.ts';
@@ -10,7 +9,7 @@ import { useScreen } from '../../../platform/screens.ts';
 import { online as onlineStore } from '../../../platform/server/api.ts';
 import { useStore } from '../../../platform/store.ts';
 import { formatTime } from '../../../platform/time.ts';
-import { person as me } from '../../sign-in/index.ts';
+import { person as me, useMay } from '../../sign-in/index.ts';
 import { downloadList } from '../download.ts';
 import { openSuppliers } from '../pages.ts';
 import { apply, cancelApply, discard } from './actions.ts';
@@ -26,19 +25,25 @@ const applyLabelFor = (may: boolean, state: ListState | undefined) =>
     ? applyLabelOf(state?.summary as NonNullable<ListState['summary']>)
     : undefined;
 
+// Las filas con sus precios; con la sesión cerrada, ninguna (01 · R3.4).
+const shownRows = (costs: boolean, page: { rows: Parameters<typeof rowLines>[0][] } | undefined) =>
+  costs ? (page?.rows ?? []).map(rowLines) : [];
+
 function usePerson(state: ListState | undefined) {
   const person = useStore(me);
   const online = useStore(onlineStore);
+  const may = useMay();
   return {
     online,
-    canLoad: !!person && can(person, 'price-lists.load'),
+    canLoad: may('price-lists.load'),
+    costs: may('price-lists.costs'),
     seen: useLastSeen<ListState>('review', person as object, state),
   };
 }
 
 export function useReview(listId: string) {
   const data = useListData(listId);
-  const { online, canLoad, seen } = usePerson(data.state.data);
+  const { online, canLoad, costs, seen } = usePerson(data.state.data);
   const [said, say] = useState<string>(); // local: lo que pasó al intentar algo
   const [opened, setOpened] = useState<string>(); // local: la cuenta que se mira
   const reload = () => {
@@ -55,9 +60,9 @@ export function useReview(listId: string) {
     view: state && viewOf(state, progress, data.show),
     // El botón de aplicar, con lo que va a pasar, solo cuando se puede (R6.5).
     applyLabel: applyLabelFor(may, state),
-    rows: (data.rows.data?.rows ?? []).map(rowLines),
+    rows: shownRows(costs, data.rows.data),
     hasMore: !!data.rows.data?.next,
-    flagged: (data.flagged?.data?.rows ?? []).map(rowLines),
+    flagged: shownRows(costs, data.flagged?.data),
     // Si hay más para revisar que los que se ven arriba, se ven todos con su filtro.
     moreFlagged: !!data.flagged?.data?.next,
     allFlagged: () => data.setShow('review'),

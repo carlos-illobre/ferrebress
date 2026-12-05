@@ -24,7 +24,11 @@ describe('la ficha de un producto', () => {
   it('catalog-E33: dado de baja por una lista, con su fecha, solo a quien ve los costos', async () => {
     const one = await kit.product(byList);
     expect(one).toMatchObject({ discontinued: true, basis: null, gone: { cause: 'list' } });
-    expect((one.gone as { since: string }).since).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    // El día de la lista tal cual, no corrido por la zona horaria.
+    const { rows } = await sql<{ day: string }>`select l.list_date::text as day
+      from price_lists.items i join price_lists.lists l on l.id = i.discontinued_list_id
+      where i.product_id = ${byList}`.execute(kit.server.platform.db);
+    expect((one.gone as { since: string }).since).toBe(rows[0]?.day);
     expect(await kit.product(byList, kit.seller.device)).not.toHaveProperty('gone');
   });
 
@@ -81,6 +85,21 @@ describe('la ficha de un producto', () => {
     expect(await brands('show=discontinued&q=b')).toEqual(['Bremen']);
     expect(await brands('show=discontinued&q=%25')).toEqual([]);
     expect((await kit.admin.request('/api/catalog/brands?show=todo')).status).toBe(400);
+    const long = 'a'.repeat(81);
+    expect((await kit.admin.request(`/api/catalog/brands?q=${long}`)).status).toBe(400);
+  });
+
+  it('un `after` mal formado no se acepta; uno de un producto que no está en lo encontrado sigue desde su posición', async () => {
+    const status = async (after: string) =>
+      (await kit.admin.request(`/api/catalog/products?q=a&after=${encodeURIComponent(after)}`))
+        .status;
+    for (const bad of ['x', '1', `1:${'no-es-un-id'}`, `99999999:${byList}`, `1:${byList}:2`])
+      expect(await status(bad)).toBe(400);
+    // El dado de baja ya no está en lo encontrado y lo escrito no va en orden: sigue desde ahí.
+    const found = await kit.search({ q: 'queda', after: `0:${byList}` });
+    expect(found.products.map((one: { description: string }) => one.description)).toEqual([
+      'Queda',
+    ]);
   });
 
   it('catalog-E38: los dados de baja dicen cuántos hay, de la marca elegida', async () => {

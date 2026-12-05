@@ -2,7 +2,6 @@
 // el filtro (que se espejan), cuántos tienen algo pendiente, los dados de baja con «Reactivar» y el
 // alta con solo el nombre. Sin conexión, lo último que se vio, en gris (R1.5, E07).
 
-import { can } from '@ferrebress/shared/contracts/can';
 import { type SuppliersResponse, supplierLimits } from '@ferrebress/shared/contracts/price-lists';
 import { useState } from 'preact/hooks';
 import { useLastSeen } from '../../../platform/last-seen.ts';
@@ -12,7 +11,7 @@ import { useScreen } from '../../../platform/screens.ts';
 import { online as onlineStore } from '../../../platform/server/api.ts';
 import { useStore } from '../../../platform/store.ts';
 import { formatTime, nowMs } from '../../../platform/time.ts';
-import { person as me } from '../../sign-in/index.ts';
+import { person as me, useMay } from '../../sign-in/index.ts';
 import { suppliersApi } from '../api.ts';
 import { openReview, openSupplier } from '../pages.ts';
 import { schemas, searchText } from '../schemas.ts';
@@ -48,7 +47,7 @@ function useLists(manage: boolean, filter: SupplierFilter) {
 
 function usePermissions() {
   const who = useStore(me);
-  const may = (id: Parameters<typeof can>[1]) => !!who && can(who, id);
+  const may = useMay();
   return {
     who: who as object,
     costs: may('price-lists.costs'),
