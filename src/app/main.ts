@@ -7,6 +7,7 @@ import { watchPreferences } from './modules/device-settings/index.ts';
 import { watchUploads } from './modules/price-lists/index.ts';
 import { watchInstall } from './platform/install.ts';
 import { watchMotion } from './platform/motion.ts';
+import { watchScanner } from './platform/scanner/scanner.ts';
 import { App } from './views/index.ts';
 
 // Antes de dibujar: el movimiento, para que nada arranque y se corte, y el aviso del navegador de que
@@ -18,6 +19,8 @@ watchInstall();
 watchAnomalies();
 // Las listas que se suben, espejadas con el otro dispositivo (08 · R1.6).
 watchUploads();
+// El lector de códigos, espejado con el otro dispositivo (03 · R9).
+watchScanner();
 // Las capas enchufables (ADR-020) se encuentran solas: cada carpeta con un index.ts que exporta start.
 const layers = import.meta.glob<{ start: () => unknown }>('./keyboard/*/index.ts', { eager: true });
 for (const layer of Object.values(layers)) layer.start();

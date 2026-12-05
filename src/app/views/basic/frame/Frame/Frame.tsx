@@ -13,6 +13,7 @@ import {
 } from '../../../../modules/frame/model.ts';
 import { isNarrow } from '../../../../platform/view/narrow.ts';
 import { notify } from '../../../../platform/view/notify.ts';
+import { Scanner } from '../../ui/scanner/Scanner.tsx';
 import { useCollapse } from '../behavior/useCollapse.ts';
 import { usePanels } from '../behavior/usePanels.ts';
 import { usePhoneMore } from '../behavior/usePhoneMore.ts';
@@ -97,6 +98,7 @@ export function Frame(props: FrameProps) {
       <PendingPanel />
       <PhoneSheets />
       {link && <link.Over />}
+      <Scanner />
       <Tips />
       {testing && <TestEnvironment />}
     </FrameContext.Provider>

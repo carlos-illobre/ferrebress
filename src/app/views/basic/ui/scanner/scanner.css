@@ -1,0 +1,51 @@
+/* El lector de códigos: la hoja con lo que pasa con el celular, y la caja para tipear (también sobre
+   la cámara). */
+@layer screens {
+  .sheet.scanner {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .sheet.scanner h2 {
+    margin: 0;
+    font-size: 19px;
+  }
+  .scanner-says,
+  .scanner-help {
+    margin: 0;
+    color: var(--ink);
+  }
+  .scanner-typing {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+    width: min(420px, calc(100% - 48px));
+  }
+  .scanner-typing label {
+    display: flex;
+    flex: 1 1 200px;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 14px;
+  }
+  .scanner-typing input {
+    min-height: 44px;
+    font-size: 17px;
+  }
+  .scanner-invalid {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--error-text);
+    font-size: 14px;
+  }
+  .camera .scanner-invalid {
+    color: var(--on-dark);
+  }
+  .scanner-foot {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}

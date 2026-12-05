@@ -56,6 +56,19 @@
       transform: translateY(210px);
     }
   }
+  /* El código de un artículo es ancho y bajo. */
+  .camera-products .camera-frame {
+    width: min(320px, calc(100% - 48px));
+    height: 140px;
+  }
+  .camera-products .scanline {
+    animation-name: scanline-low;
+  }
+  @keyframes scanline-low {
+    to {
+      transform: translateY(110px);
+    }
+  }
   .camera-close {
     position: absolute;
     top: 28px;

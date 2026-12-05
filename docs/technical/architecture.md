@@ -172,6 +172,15 @@ otro. El módulo solo dice qué comparte y qué hace con lo que llega; la pieza 
 ni cuáles son los lados, y sirve igual en otro proyecto. El teclado son
 dos capas aparte (`keyboard/`, ADR-019) y la cola sin conexión guarda comandos (ADR-007).
 
+**El lector de códigos es un servicio de la plataforma** (`platform/scanner/`, 03 · R9): una pantalla
+le pide un código para un lugar suyo (`scanner.open(place, onCode)`) y lo recibe una vez, leído con la
+cámara o tipeado, de este lado o del otro dispositivo. Se espeja con `mirrorByOwner` (lo que cada lado
+pide, contesta y cierra, con el número del pedido); el pedido abierto vive en la memoria de quien
+pide, así el otro no puede hacer usar un código que nadie pidió. Cambiar de dirección lo cierra. No
+sabe de productos ni del vínculo: el estado del otro dispositivo le llega por un punto de enganche,
+`scannerPeer`, que llena el vínculo (`modules/device-link/scanner/`); sin el vínculo, solo se tipea.
+La hoja del lector se monta una vez, en el marco.
+
 ## Las conexiones
 
 Un solo módulo, `realtime`, con cuatro formas de conectarse. Cada funcionalidad declara qué

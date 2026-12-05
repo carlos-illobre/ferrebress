@@ -206,11 +206,15 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
   solo el suyo: lo que pide (`ask`), lo que contesta a un pedido del otro (`answer`) y si cerró un
   pedido del otro (`cancel`).
 - **El pedido abierto vive fuera del espejo,** en la memoria del lado que pide: `{ nonce, place,
-  onCode }`. Un `answer` del otro se usa solo si trae ese `nonce` y llega con el otro conectado; se usa
-  una vez y cierra el pedido. Un `answer` viejo, de otro pedido o de otra pantalla, no hace nada.
+  onCode }`. Un `answer` del otro se usa solo si trae ese `nonce`; se usa una vez y cierra el pedido.
+  Un `answer` viejo, de otro pedido o de otra pantalla, no hace nada. No hace falta mirar si el otro
+  está conectado: lo del otro solo llega por el espejo, que corre mientras están conectados, y el
+  número descarta lo que llega en la foto al reconectarse. Los pedidos del otro que este lado ya
+  contestó o cerró no se vuelven a mostrar.
 - **Cerrar** (la ×, Esc o «Cancelar»): quien pidió pone `ask` en nada; el otro, `cancel` con ese
   `nonce`, y quien pidió cierra al verlo. **Cambiar de pantalla** cierra el pedido: el lector escucha
-  qué pantalla está arriba (`platform/screens.ts`). Un pedido que espera vence a los
+  la dirección (`platform/router.ts`), no lo que hay abierto encima (la hoja del propio lector o la
+  ficha al lado de la lista no cambian la pantalla). Un pedido que espera vence a los
   `scanner.waitMs` (10 minutos).
 - **Contestar desde cualquiera de los dos:** el celular, con la cámara; los dos, con la caja para
   tipear (R9.3). Si contesta el mismo lado que pidió, no pasa por el espejo.
@@ -239,8 +243,12 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
   computadora, «Escanear» si lo pide el celular. Un pedido de la computadora nunca la prende solo.
 - **El pedido que espera** (`waiting`) es el `ask` de la computadora: al conectarse, el celular recibe
   la foto del espejo, va a la pantalla de la computadora (R6.3) y ve `asked`.
-- **Los textos** son del capítulo 03: `device-link/scanner/texts.ts`, que las vistas toman de su
-  `model.ts`.
+- **Los textos** son del capítulo 03: `device-link/scanner/texts.ts`, con cómo dar permiso a la cámara
+  según el navegador. **El modelo de la hoja** también: `device-link/scanner/use-scanner.ts` arma
+  `scannerView` con lo tipeado, y las vistas lo toman de su `model.ts`.
+- **Lo leído o tipeado se comprueba igual:** de 1 a 64 caracteres imprimibles, sin los espacios de
+  los bordes (`isProductCode`, de la cámara). Lo que no, dice «Un código de hasta 64 letras, números o
+  signos» y no se manda.
 
 ### La parte del catálogo
 
@@ -254,7 +262,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 
 | Archivo | Qué muestra |
 |---|---|
-| `views/basic/ui/camera/Camera.tsx` | Suma qué lee y una caja para tipear (R9.3); el marco ancho y bajo para los códigos de artículos |
+| `views/basic/ui/camera/Camera.tsx` | Suma qué lee, lo que va debajo (la caja para tipear, R9.3), el cierre solo de `scan` y quién dice que falló; el marco ancho y bajo para los códigos de artículos |
 | `views/basic/ui/scanner/Scanner.tsx` | Nuevo: el lector según `scannerView`, en la computadora como una hoja chica sobre la pantalla y en el celular a pantalla completa. Se monta una vez, en el marco de la aplicación |
 | `views/basic/catalog/Products.tsx` | «Escanear» al lado de la búsqueda, el aviso de «Ningún producto» y el modo de cargarlo |
 | `views/basic/catalog/Product.tsx` | El renglón del código, la caja, «Escanear el código», «Sacar el código» y los repetidos con su acceso («y 2 más» si hay más de 3) |

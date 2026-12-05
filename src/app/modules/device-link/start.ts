@@ -28,6 +28,7 @@ import { takePairCode } from './pairing/pair.ts';
 import { watchReplaced } from './replaced.ts';
 import { pairingShape } from './runtime/topic.ts';
 import { createRuntime } from './runtime.ts';
+import { fillScannerPeer } from './scanner/peer.ts';
 import { createStrip, type Strip } from './strip.ts';
 import { createTabs } from './tabs.ts';
 import type { Watched } from './watch.ts';
@@ -101,7 +102,8 @@ export function startDeviceLink(): () => void {
   const unbindRoute = bindRoute(mirror, isMenuPath);
   // Lo que llega del otro nunca dispara una escritura con la sesión de este (§ 5.3).
   const unguard = guardWrites(mirror.applying);
-  const stopReplaced = watchReplaced(runtime);
+  // Quién reemplaza el vínculo, y cómo está el otro dispositivo para el lector (diseño de 07b1, § 5).
+  const watchers = [watchReplaced(runtime), fillScannerPeer(runtime)];
   const stop = watchLink({
     runtime,
     who,
@@ -117,7 +119,7 @@ export function startDeviceLink(): () => void {
     journal.stop();
     unbindRoute();
     unguard();
-    stopReplaced();
+    for (const stopWatcher of watchers) stopWatcher();
     linkRuntime.set(undefined);
   };
 }

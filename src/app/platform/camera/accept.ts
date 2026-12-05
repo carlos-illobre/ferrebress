@@ -7,6 +7,11 @@ import { formats, type Read, type ScanKind } from './detectors.ts';
 const longest: Record<ScanKind, number> = { qr: 2000, products: 64 };
 const printable = /^[\x20-\x7e]+$/;
 
+// Un código de artículo como lo toma el lector, leído o tipeado: de 1 a 64 caracteres imprimibles.
+export const productCodeMax = longest.products;
+export const isProductCode = (text: string) =>
+  text.length <= productCodeMax && printable.test(text);
+
 export function accepter(kind: ScanKind): (read: Read | undefined) => string | undefined {
   let last: string | undefined;
   return (read) => {
