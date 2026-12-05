@@ -6,6 +6,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { mirror } from '../../../platform/mirror/registry.ts';
 import { navigate, route } from '../../../platform/router.ts';
+import { scannerPeer } from '../../../platform/scanner/peer.ts';
 import { scanner } from '../../../platform/scanner/scanner.ts';
 import { online } from '../../../platform/server/api.ts';
 import { keyboardForEachTest } from '../../../testing/keyboard.ts';
@@ -48,6 +49,7 @@ describe('Un código en la búsqueda', () => {
   afterEach(() => {
     act(() => scanner.close());
     online.set(true);
+    scannerPeer.set({ kind: 'none' });
     navigate('/', { replace: true });
   });
 
@@ -85,11 +87,16 @@ describe('Un código en la búsqueda', () => {
     await screen.findByText('Arandela A12 plana');
     scan(none);
     expect(await screen.findByText(`Ningún producto tiene el código ${none}`)).toBeTruthy();
+    // El lector, abierto otra vez antes de elegir cargarlo.
+    fireEvent.click(screen.getByRole('button', { name: /^Escanear/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Cargarlo a un producto' }));
     expect(screen.getByText(/cargarle el código/)).toBeTruthy();
     expect(search().value).toBe('');
-    // Mientras se elige, lo leído no se escribe en la búsqueda.
-    scan(code);
+    // Mientras se elige, «Escanear» no está, y lo leído no se escribe en la búsqueda.
+    expect(screen.queryByRole('button', { name: /^Escanear/ })).toBeNull();
+    act(() => {
+      scanner.answer(code);
+    });
     expect(search().value).toBe('');
     fireEvent.input(search(), { target: { value: 'martillo' } });
     await waitFor(() => expect(names()).toEqual(['Martillo carpintero']));
@@ -184,11 +191,24 @@ describe('Un código en la búsqueda', () => {
   });
 
   it('catalog-R7.1: el modo de cargarlo que llega del otro con un código fuera de la regla no entra', async () => {
+    scannerPeer.set({ kind: 'connected' });
     openProducts();
     await screen.findByText('Arandela A12 plana');
     act(() => mirror.receive([{ k: 'catalog.assign', v: 'AB 12', c: 950, l: true }]));
     expect(screen.queryByText(/cargarle el código/)).toBeNull();
     act(() => mirror.receive([{ k: 'catalog.assign', v: 'AB1234', c: 951, l: true }]));
+    expect(screen.getByText(/cargarle el código AB1234/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+  });
+
+  it('catalog-R9.5: el modo de cargarlo que dejó el otro sin estar conectado no se usa', async () => {
+    scannerPeer.set({ kind: 'away' });
+    openProducts();
+    await screen.findByText('Arandela A12 plana');
+    act(() => mirror.receive([{ k: 'catalog.assign', v: 'AB1234', c: 960, l: true }]));
+    expect(screen.queryByText(/cargarle el código/)).toBeNull();
+    // Cuando se conecta, sí.
+    act(() => scannerPeer.set({ kind: 'connected' }));
     expect(screen.getByText(/cargarle el código AB1234/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
   });

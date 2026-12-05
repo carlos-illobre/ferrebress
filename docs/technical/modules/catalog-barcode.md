@@ -133,17 +133,18 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 
 | Archivo | Qué cambia |
 |---|---|
-| `api.ts`, `schemas.ts` | El cambio del código; `byCode` en la página; `barcodeManual` y `sameBarcode` en la ficha |
-| `product/changes.ts` | El cuarto cambio, con su texto de error de R7.1 y «Deshacer»: hacia un código a mano, con `value`; hacia el de la lista, con `fromList` |
+| `api.ts`, `schemas.ts` | El cambio del código; `byCode` en la página, con `byCodeId` y el `id` de `byCodeGone` como UUID (otro texto no entra); `barcodeManual` y `sameBarcode` en la ficha |
+| `product/changes.ts` | El cuarto cambio, con su texto de error de R7.1 (el servidor contesta `invalid-barcode`, un error del catálogo) y «Deshacer»: hacia un código a mano, con `value`; hacia el de la lista, con `fromList` |
 | `product/barcode.ts` | Nuevo, sin tecnología: lo que dice la ficha del código («Sin código de barras», «cargado a mano», «También lo tiene …», «y N más») y si se ofrece «Sacar el código». Va en las líneas de la ficha (`lines.ts`), aparte del renglón de la marca y el código del proveedor |
-| `product/use-barcode.ts` | Nuevo: la caja del código con su texto, guardar con Enter o con lo leído (con `barcodeOf`, R7.1) y «Sacar el código» |
-| `product/use-product.ts` | La caja, el lector para ella y buscar los repetidos; pedir de nuevo la ficha después de un cambio de código, para los repetidos. `newer()` compara también el código: si otro lo cambió, la ficha se pone al día |
+| `product/use-barcode.ts` | Nuevo: la caja del código con su texto (hasta `barcodeInputMax` letras), guardar con Enter o con lo leído (con `barcodeOf` de `shared`, R7.1) y «Sacar el código» |
+| `product/use-product.ts` | La caja, el lector para ella y buscar los repetidos; pedir de nuevo la ficha después de un cambio de código, para los repetidos. `newer()` compara también el código: si otro lo cambió, el renglón de la lista se pone al día. Compara con el renglón de cuando llega la ficha y, si la ficha llegó antes que la página, cuando llega el renglón. Lo que no se guardó del código se dice junto a su caja; lo de los otros datos, arriba de ellos |
 | `products/use-read.ts` | Nuevo: lo leído en la búsqueda, Enter, el aviso y el modo «Elegí a qué producto cargarle el código» |
+| `pages.ts` | `openProduct` no navega con un identificador que no es un UUID: se pega a la dirección |
 | `products/use-products.ts` | La marca de lo leído, la página recién llegada de lo pedido ahora y `useReconnect` |
 | `products/assign.ts` | Nuevo, sin tecnología: qué pasa con un código según `byCode` (abrir la ficha, la lista o el aviso), el texto del aviso y el esquema del modo de cargarlo |
 | `texts.ts` | Los textos nuevos, largos y cortos |
 | `shortcuts/` | Alt + E y Alt + K |
-| `scanner/` | Nuevo, la parte del catálogo del lector: sus lugares (la búsqueda y la caja del código de un producto), con su forma |
+| `scanner/` | Nuevo, la parte del catálogo del lector: sus lugares (la búsqueda y la caja del código de un producto). Se piden con `scanner.open` de la plataforma |
 
 - **Lo leído en la búsqueda** (R7.5) se escribe en la búsqueda, se pide sin la espera de 150 ms de
   lo tipeado y queda marcado como «leído». Cuando llega la página de ese texto: con `byCode` 1, se
@@ -161,15 +162,25 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
   vacía con «Elegí a qué producto cargarle el código …» y «Cancelar». Elegir un producto manda el
   cambio de código con `before` igual al de su renglón, abre su ficha con «Deshacer» y sale del modo.
   El cambio se manda al elegir (clic o toque, o Enter sobre el marcado), no al pasar por los
-  productos con ↑ ↓: la lista distingue el clic del puntero del que hace la navegación con ↑ ↓ (que
-  no trae `detail`). Si el marcado ya no está en la lista (se buscó otra cosa), Enter no hace nada.
+  productos con ↑ ↓: el modelo tiene `choose(id)` (elegir con el puntero) y `mark(id)` (marcar con
+  ↑ ↓); fuera del modo los dos abren el producto, y en el modo el primero carga el código y el segundo
+  solo marca. La vista llama a uno u otro según el clic traiga `detail` (la navegación con ↑ ↓ no lo
+  trae). Los accesos de la ficha («También lo tiene …», «y N más») y el del aviso («Ver su ficha»)
+  usan `open(id)`: siempre abren y nunca cargan. Mientras se guarda uno, elegir otro no manda nada.
+  Mientras dura el modo, «Escanear» no está y Alt + E no abre el lector para la búsqueda
+  (`canScan`). Si el marcado ya no está en la lista (se buscó otra cosa), Enter no hace nada.
   Si otra persona le cambió el código recién, se dice con el de ahora y el modo sigue. Si no se guarda
   (`409`, `403`, sin conexión u otro error), dice lo de siempre (diseño de 07a2, § 3) y el modo sigue,
   para elegir de nuevo o cancelar. Esc o «Cancelar» salen sin cambiar nada. Lo hace solo quien elige:
-  el otro lado lo ve por el espejo.
+  el otro lado lo ve por el espejo. **El modo que llega del otro dispositivo se usa solo con el
+  vínculo conectado** (`scannerPeer`, como lo que contesta el otro al lector, § 5); el que se empezó
+  en este, siempre.
 - **La página que cuenta** para lo leído y para Enter es la que llega para lo pedido ahora: la que
-  se ve mientras tanto (la anterior) no abre ni avisa nada.
-- **La ficha:** el código de ahora se ve arriba de la caja, que empieza vacía; lo que se tipea es de
+  se ve mientras tanto (la anterior) no abre ni avisa nada. Con el aviso a la vista, la lista vacía no
+  dice además «Ningún producto con eso».
+- **La ficha:** la sección del código va debajo de la descripción, antes del precio (lo decidió
+  Carlos: quien escanea en el local lo ve sin bajar). El código de ahora se ve arriba de la caja, que
+  empieza vacía; lo que se tipea es de
   quien lo tipea y no se espeja (como la caja del margen). Enter guarda lo que da `barcodeOf` (R7.1); si no da nada, dice «Un código de 4 a 32 letras y números»
   sin mandar nada. Esc vuelve a la búsqueda sin guardar. «Escanear el código» abre el lector para la
   caja: lo leído se guarda al llegar, con la misma validación. «Sacar el código» manda `null`.
@@ -286,7 +297,8 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 ## 6. El teclado
 
 - `catalog-products.scan`, **Alt + E**: con el cursor en la caja del código, el lector para la caja;
-  en cualquier otro lugar de la pantalla, para la búsqueda (R9.7). Alt + E solo se usa en
+  en cualquier otro lugar de la pantalla, para la búsqueda (R9.7), salvo en el modo de cargarlo. Si el
+  cursor está en la caja lo sabe el modelo (`inBarcode`): la vista le avisa al entrar y al salir. Alt + E solo se usa en
   `administration.entry`, otra pantalla.
 - `catalog-products.barcode`, **Alt + K**: lleva a la caja del código. Enter guarda y Esc (`data-close`)
   vuelve a la búsqueda, como la caja del margen.
@@ -320,7 +332,11 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
   - el valor espejado `scanner`: con su esquema estricto (el espejo descarta lo que no tiene su
     forma). **Un lado solo usa un código para un pedido suyo,** que guarda en su memoria y no en el
     espejo (§ 5): el otro dispositivo no puede hacer que se guarde un código que nadie pidió, ni en
-    otro producto que el del pedido;
+    otro producto que el del pedido. Lo que contesta el otro, y el modo de cargarlo que deja, se usan
+    solo con el vínculo conectado: en los minutos que un celular cortado por perdido sigue espejando
+    (03 · E39b), no deja cargar nada;
+  - los identificadores que abren una ficha (`byCodeId`, `byCodeGone.id`) tienen que ser UUID, y
+    `openProduct` no navega con otra cosa: un `../` no lleva a otra pantalla;
   - «Deshacer» hacia la lista (`fromList`) pone el código que el servidor tiene guardado de la lista:
     nadie puede marcar como de la lista uno que la lista no trajo (§ 3).
 - **Los repetidos** dicen la descripción de otro producto: cualquiera con sesión ya la ve en el
@@ -397,3 +413,10 @@ Carlos antes de escribirlas.
 7. **Cargar a mano el mismo código que trae la lista lo deja a mano** (§ 3; R7.3).
 8. **Una lista sin la columna del código no toca los códigos;** una celda vacía, sí (§ 3; 08 · R7.3,
    E54).
+9. **Lo que contesta el otro dispositivo, y el modo de cargarlo que deja, se usan solo con el vínculo
+   conectado** (§ 5 y § 8; 03 · R9.5).
+10. **Si la pestaña se oculta, la cámara se apaga y el pedido sigue,** con «Abrir la cámara» para
+    volver a prenderla (§ 5; 03 · R9.2).
+11. **La sección del código va debajo de la descripción,** antes del precio (§ 4).
+12. **La caja del código empieza vacía y no se espeja,** y **«Escanear» no está mientras se elige a qué
+    producto cargarle un código** (§ 4).

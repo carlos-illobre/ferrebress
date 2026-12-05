@@ -96,9 +96,8 @@ function Rows({ view }: { view: View }) {
             ref={(element) => {
               if (row.id === view.chosen) chosen.current = element;
             }}
-            // Con el mouse o el dedo (no con ↑ ↓, que tocan sin puntero): mientras se elige a qué
-            // producto cargarle un código, lo carga.
-            onClick={(event) => view.choose(row.id, event.detail > 0)}
+            // vista: el clic del mouse o del dedo trae `detail`; el de la navegación con ↑ ↓, no
+            onClick={(event) => (event.detail > 0 ? view.choose(row.id) : view.mark(row.id))}
           >
             <span class="catalog-row-name">{row.description}</span>
             <span class="catalog-row-more">{row.more}</span>
@@ -191,11 +190,13 @@ export function Products({ productId }: { productId: string | undefined }) {
           <PhoneLight />
           <div class="catalog-find">
             <Finder view={view} />
-            <button type="button" class="lists-button" data-mark="" onClick={view.scan}>
-              <Icon name="scan-barcode" size="small" />
-              {texts.scan}
-              {keys.scan && <kbd>{keys.scan}</kbd>}
-            </button>
+            {view.canScan && (
+              <button type="button" class="lists-button" data-mark="" onClick={view.scan}>
+                <Icon name="scan-barcode" size="small" />
+                {texts.scan}
+                {keys.scan && <kbd>{keys.scan}</kbd>}
+              </button>
+            )}
           </div>
           <Assigning view={view} />
           <Notice view={view} />

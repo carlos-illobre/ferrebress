@@ -2,9 +2,9 @@
 // Enter o con lo leído por el lector, y «Sacar el código». Lo que no da un código de 4 a 32 letras y
 // números se dice y no se manda (R7.1). Lo leído se guarda con el código que se vio al pedirlo: si
 // otra persona lo cambió mientras tanto, es el choque de siempre (R1.5).
+import { barcodeInputMax, barcodeOf } from '@ferrebress/shared/catalog/barcode';
 import { useState } from 'preact/hooks';
 import { catalogTexts as texts } from '../texts.ts';
-import { barcodeOf } from './barcode.ts';
 import type { changesOf } from './changes.ts';
 import type { Shown } from './lines.ts';
 
@@ -17,8 +17,6 @@ export type BarcodeDeps = {
   // El lector para la caja de este producto (lo abre la lista: un solo pedido por pantalla).
   scan: (id: string, onCode: (code: string) => void) => void;
 };
-
-const boxLetters = 64;
 
 export function useBarcode({ id, dataOf, changes, say, scan }: BarcodeDeps) {
   // local: lo escrito, de la ficha que se mira (como la caja del margen)
@@ -38,7 +36,7 @@ export function useBarcode({ id, dataOf, changes, say, scan }: BarcodeDeps) {
   };
   return {
     barcodeText: text,
-    typeBarcode: (next: string) => setTyped({ id, text: next.slice(0, boxLetters) }),
+    typeBarcode: (next: string) => setTyped({ id, text: next.slice(0, barcodeInputMax) }),
     submitBarcode: () => dataOf && saveText(dataOf, text),
     removeBarcode: () => dataOf && save(dataOf, null),
     // «Escanear el código»: lo leído se guarda al llegar, contra el producto como se vio al pedirlo.

@@ -9,6 +9,7 @@ import { useRef, useState } from 'preact/hooks';
 import { useLastSeen } from '../../../platform/last-seen.ts';
 import { useMirrored } from '../../../platform/mirror/use-mirrored.ts';
 import { useNarrow } from '../../../platform/narrow.ts';
+import { scanner } from '../../../platform/scanner/scanner.ts';
 import { useScreen } from '../../../platform/screens.ts';
 import { online as onlineStore } from '../../../platform/server/api.ts';
 import { useReconnect } from '../../../platform/server/reconnect.ts';
@@ -21,7 +22,7 @@ import { person as me, useMay } from '../../sign-in/index.ts';
 import type { Search, Show } from '../api.ts';
 import { backToList, closeProduct, openProduct } from '../pages.ts';
 import { useProduct } from '../product/use-product.ts';
-import { barcodePlace, scanFor } from '../scanner/places.ts';
+import { barcodePlace } from '../scanner/places.ts';
 import { catalogSchemas } from '../schemas.ts';
 import { catalogSettings } from '../settings.ts';
 import { catalogTexts as texts } from '../texts.ts';
@@ -105,18 +106,22 @@ export type Place = 'search' | 'margin' | 'unit' | 'vat' | 'barcode';
 
 // Lo de cómo se mira la ficha en este dispositivo: «Así se calcula» abierto en lo ancho y plegado en lo
 // angosto (no se espeja), y a qué lugar mandó el cursor un atajo (Alt + M, U o I) o Esc en la caja del
-// margen (la búsqueda).
+// margen (la búsqueda), y si el cursor está en la caja del código.
 function useSheetPlaces(narrow: boolean) {
   // local: plegado o abierto es de cada dispositivo
   const [howOpen, setHowOpen] = useState<boolean>();
   // local: el cursor es de este dispositivo
   const [place, setPlace] = useState<{ to: Place; n: number }>({ to: 'margin', n: 0 });
+  // local: si el cursor está en la caja del código (lo avisa la vista), para Alt + E
+  const [inBarcode, setInBarcode] = useState(false);
   const how = howOpen ?? !narrow;
   return {
     howOpen: how,
     toggleHow: () => setHowOpen(!how),
     place,
     goTo: (to: Place) => setPlace({ to, n: place.n + 1 }),
+    inBarcode,
+    barcodeFocus: setInBarcode,
   };
 }
 
@@ -136,17 +141,20 @@ function useCodes(list: ReturnType<typeof useList>, choose: (id: string) => void
   });
 }
 
-// Lo de los códigos que ve la pantalla: mientras se elige a qué producto cargarle uno, elegir lo marca
-// o lo carga, y el marcado es el elegido de la lista.
+// Lo de los códigos que ve la pantalla. Un renglón de la lista se elige con el puntero (`choose`) o se
+// marca con ↑ ↓ (`mark`): fuera del modo de cargar un código, los dos lo abren; en el modo, elegirlo lo
+// carga y marcarlo solo lo marca. Los accesos de la ficha y del aviso siempre abren (`open`).
 function codesOf(read: ReturnType<typeof useRead>, productId: string | undefined, narrow: boolean) {
-  const { pick } = read;
   const open = chooserOf(narrow);
   return {
     setQ: read.setQ,
-    ...{ scan: read.scan, enter: read.enter, notice: read.notice, assignCode: read.assignCode },
+    ...{ scan: read.scan, canScan: read.canScan, enter: read.enter },
+    ...{ notice: read.notice, assignCode: read.assignCode },
     ...{ assigning: read.assigning, cancelAssign: read.cancelAssign },
-    chosen: pick ? read.candidate : productId,
-    choose: (id: string, pointer = true) => (pick ? pick(id, pointer) : open(id)),
+    chosen: read.picking ? read.candidate : productId,
+    open,
+    choose: (id: string) => (read.picking ? read.choose(id) : open(id)),
+    mark: (id: string) => (read.picking ? read.mark(id) : open(id)),
   };
 }
 
@@ -162,7 +170,7 @@ function useSheet(
     id: productId,
     row: rows.find((row) => row.id === productId),
     ...{ stepCents, may, live, changed: pages.change, gone: goneNow },
-    scan: (id, onCode) => scanFor(barcodePlace(id), onCode),
+    scan: (id, onCode) => scanner.open(barcodePlace(id), onCode),
     search: (text) => {
       setQ(text);
       if (narrow) backToList();
@@ -187,7 +195,8 @@ export function useProducts(productId: string | undefined) {
     ...brands,
     head: page && headOf(page, filters.search.show),
     rows: rows.map((row) => rowLines(row, stepCents, may.costs)),
-    nothing: page && nothingOf(page, filters.search, rows.length),
+    // Con el aviso de lo leído, no se dice además que no hay nada.
+    nothing: page && !read.notice ? nothingOf(page, filters.search, rows.length) : undefined,
     ...{
       back: backToList,
       ...{ openSupplier, openList: openReview },

@@ -9,10 +9,6 @@ import { defineShortcuts } from '@ferrebress/keyboard';
 import type { Products } from '../products/use-products.ts';
 
 // El margen rápido de esa tecla, si hay un producto elegido (si se puede cambiar, lo decide la ficha).
-// El cursor en la caja del código de barras de la ficha.
-const inBarcodeBox = () =>
-  document.activeElement instanceof HTMLInputElement && document.activeElement.name === 'barcode';
-
 const quick = (n: number) => (model: Products) => {
   const option = model.product.lines?.quick[n];
   return !!option && !!model.product.setMargin(option.margin);
@@ -37,8 +33,8 @@ export const shortcuts = defineShortcuts<Products>('catalog-products', {
   // F1 se queda con la tecla en esta pantalla aunque no haya nada que plegar: así no abre la ayuda
   // del navegador.
   scan: (model) => {
-    if (inBarcodeBox()) model.product.scanBarcode();
-    else model.scan();
+    if (model.inBarcode) model.product.scanBarcode();
+    else if (model.canScan) model.scan();
     return true;
   },
   barcode: (model) => model.product.canData && model.goTo('barcode'),

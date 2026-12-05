@@ -1,7 +1,13 @@
 // La forma de lo que el catálogo pone en valores con nombre (ADR-019): lo buscado y los filtros, con
 // los topes del contrato (07 · R3.1), y la primera página con la forma de sus renglones. Lo que llega
 // del otro dispositivo sin esa forma no entra.
-import { type ProductsPage, searchLimits, units, vats } from '@ferrebress/shared/contracts/catalog';
+import {
+  type ProductsPage,
+  productId,
+  searchLimits,
+  units,
+  vats,
+} from '@ferrebress/shared/contracts/catalog';
 import * as z from 'zod/mini';
 
 const text = z.string().check(z.maxLength(searchLimits.letters));
@@ -35,8 +41,11 @@ const page = z.object({
   stepCents: z.int().check(z.minimum(1)),
   discontinuedTotal: z.optional(count),
   byCode: count,
-  byCodeId: z.optional(short),
-  byCodeGone: z.optional(z.object({ id: short, description: short, discontinued: z.boolean() })),
+  // Para abrir una ficha: un UUID, así no arma otra dirección.
+  byCodeId: z.optional(productId),
+  byCodeGone: z.optional(
+    z.object({ id: productId, description: short, discontinued: z.boolean() }),
+  ),
 });
 
 export const catalogSchemas = {

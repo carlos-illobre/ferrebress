@@ -15,7 +15,7 @@ export function Notice({ view }: { view: View }) {
           type="button"
           class="lists-link"
           data-mark=""
-          onClick={() => view.choose(notice.goneId as string)}
+          onClick={() => view.open(notice.goneId as string)}
         >
           {texts.openGone}
         </button>

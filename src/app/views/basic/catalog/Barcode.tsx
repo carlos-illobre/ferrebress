@@ -16,7 +16,7 @@ function Same({ view, lines }: { view: View; lines: BarcodeLines }) {
     <ul class="product-same">
       {lines.same.map((one) => (
         <li key={one.id}>
-          <button type="button" class="lists-link" data-mark="" onClick={() => view.choose(one.id)}>
+          <button type="button" class="lists-link" data-mark="" onClick={() => view.open(one.id)}>
             {one.text}
           </button>
         </li>
@@ -64,6 +64,8 @@ function Box({ view, has }: { view: View; has: boolean }) {
           value={product.barcodeText}
           disabled={!product.canData}
           onInput={(event) => product.typeBarcode(event.currentTarget.value)}
+          onFocus={() => view.barcodeFocus(true)}
+          onBlur={() => view.barcodeFocus(false)}
         />
       </label>
       <button type="submit" class="lists-button" disabled={!product.canData}>
@@ -120,6 +122,11 @@ export function Barcode({ view, lines }: { view: View; lines: BarcodeLines }) {
       </p>
       <Same view={view} lines={lines} />
       {view.product.showsBarcodeBox && <Box view={view} has={lines.has} />}
+      {view.product.barcodeSaid && (
+        <p class="product-said" role="alert">
+          {view.product.barcodeSaid}
+        </p>
+      )}
     </section>
   );
 }

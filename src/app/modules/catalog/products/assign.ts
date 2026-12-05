@@ -1,9 +1,9 @@
 // Qué pasa con un código leído en la búsqueda o con Enter (07 · R7.5, R7.6; diseño de 07b1, § 4), sin
 // tecnología: con un solo producto que lo tiene, su ficha; con varios, la lista; con ninguno (solo lo
 // leído), el aviso, que ofrece cargarlo a un producto a quien puede, o dice quién lo tiene dado de baja.
+import { barcodeOf, barcodeShape } from '@ferrebress/shared/catalog/barcode';
 import type { ProductsPage, SameBarcode } from '@ferrebress/shared/contracts/catalog';
 import * as z from 'zod/mini';
-import { barcodeOf } from '../product/barcode.ts';
 import { catalogTexts as texts } from '../texts.ts';
 
 // Lo leído (la cámara) o Enter (la caja, o un lector por USB): Enter no avisa nada nuevo.
@@ -33,4 +33,4 @@ export function noticeLines(notice: Notice) {
 export type NoticeLines = ReturnType<typeof noticeLines>;
 
 // El modo de cargarlo, espejado: el código ya pasado por barcodeOf, o nada.
-export const assignSchema = z.nullable(z.string().check(z.regex(/^[A-Za-z0-9]{4,32}$/)));
+export const assignSchema = z.nullable(z.string().check(z.regex(barcodeShape)));

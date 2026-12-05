@@ -12,7 +12,7 @@ import {
   type Vat,
 } from '@ferrebress/shared/contracts/catalog';
 import { salePrice } from '@ferrebress/shared/pricing/sale';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { useLatest } from '../../../platform/latest.ts';
 import { useSettled } from '../../../platform/settled.ts';
 import { catalogApi } from '../api.ts';
@@ -20,6 +20,7 @@ import { catalogSettings } from '../settings.ts';
 import { catalogTexts as texts } from '../texts.ts';
 import { changesOf } from './changes.ts';
 import { type Shown, sheetLines } from './lines.ts';
+import { useSaid } from './said.ts';
 import { type BarcodeDeps, useBarcode } from './use-barcode.ts';
 
 export type Sheet = {
@@ -38,7 +39,23 @@ export type Sheet = {
 };
 
 // Con qué «Ver costos» se pidió: si cambia, la que había se descarta (diseño § 3).
-type Detail = { id: string; costs: boolean; product?: Product; failed?: boolean };
+// `unchecked`: llegó antes que su renglón de la lista, y falta compararla.
+type Detail = {
+  id: string;
+  costs: boolean;
+  product?: Product;
+  failed?: boolean;
+  unchecked?: boolean;
+};
+
+// La ficha que llegó antes que la página, cuando llega su renglón.
+function useCompared(sheet: Sheet, detail: Detail | undefined, setDetail: (d: Detail) => void) {
+  useEffect(() => {
+    if (!detail?.unchecked || !detail.product || !sheet.row) return;
+    if (newer(sheet.row, detail.product)) sheet.changed(detail.product);
+    setDetail({ ...detail, unchecked: false });
+  }, [detail, sheet.row]);
+}
 
 // Si la ficha trajo el producto más nuevo que su renglón de la lista (otra persona lo cambió).
 const newer = (row: ProductRow | undefined, product: Product) =>
@@ -59,12 +76,13 @@ const newer = (row: ProductRow | undefined, product: Product) =>
 
 type Got = Awaited<ReturnType<typeof catalogApi.product>>;
 
-// Lo que llegó de la ficha pedida: el producto (y a la lista, si es más nuevo), ya no está o no se pudo.
+// Lo que llegó de la ficha pedida: el producto (y a la lista, si es más nuevo que su renglón de ahora;
+// si el renglón todavía no está, se compara cuando llega), ya no está o no se pudo.
 function received(sheet: Sheet, asked: string, result: Got, put: (detail: Detail) => void) {
   const { costs } = sheet.may;
   if (result.ok) {
     if (newer(sheet.row, result.data)) sheet.changed(result.data);
-    return put({ id: asked, costs, product: result.data });
+    return put({ id: asked, costs, product: result.data, unchecked: !sheet.row });
   }
   if (result.error === 'not-found') return sheet.gone();
   put({ id: asked, costs, failed: true });
@@ -76,14 +94,18 @@ function useDetail(sheet: Sheet) {
   // local: cuántas veces se pidió de nuevo
   const [round, setRound] = useState(0);
   const latest = useLatest();
+  // local: lo que llega se compara con el renglón de ahora, no con el del pedido
+  const now = useRef(sheet);
+  now.current = sheet;
   const asked = useSettled(sheet.id, catalogSettings.settleMs);
   useEffect(() => {
     if (asked === undefined || asked !== sheet.id) return;
     void latest(catalogApi.product(asked)).then(
-      (result) => result && received(sheet, asked, result, setDetail),
+      (result) => result && received(now.current, asked, result, setDetail),
     );
   }, [asked, sheet.may.costs, sheet.may.margins, round]);
   const mine = detail?.id === sheet.id && detail?.costs === sheet.may.costs ? detail : undefined;
+  useCompared(sheet, mine, setDetail);
   return {
     detail: mine,
     put: (row: ProductChangeResponse) =>
@@ -169,16 +191,11 @@ function useBarcodeOf(sheet: Sheet, shown: Shown | undefined, deps: BarcodeDeps)
 
 export function useProduct(sheet: Sheet) {
   const { shown, stepCents, saving, detail, put, retry, setPending } = useShown(sheet);
-  // local: lo que se dice de un cambio que no se guardó, en la ficha que se mira
-  const [said, setSaid] = useState<{ id: string; text: string }>();
   const id = sheet.id as string;
-  const say = (text: string | undefined) => setSaid(text === undefined ? undefined : { id, text });
-  const changes = changesOf({
-    id,
-    apply: applier(sheet, { detail, put, retry }),
-    say,
-    gone: sheet.gone,
-  });
+  const { say, sayBarcode, said, barcodeSaid } = useSaid(id, sheet.id);
+  const changeDeps = { id, apply: applier(sheet, { detail, put, retry }), gone: sheet.gone };
+  const changes = changesOf({ ...changeDeps, say });
+  const barcodeChanges = changesOf({ ...changeDeps, say: sayBarcode });
   // Lo que se puede tocar: con conexión, con el producto a la vista y con el permiso de cada cosa.
   const touchable = sheet.live ? shown : undefined;
   const marginOf = sheet.may.margins && !saving ? touchable : undefined;
@@ -195,11 +212,13 @@ export function useProduct(sheet: Sheet) {
   return {
     shown,
     lines: shown && sheetLines(shown, stepCents, sheet.may.costs),
-    ...useBarcodeOf(sheet, shown, { id, dataOf, changes, say, scan: sheet.scan }),
+    ...useBarcodeOf(sheet, shown, {
+      ...{ id, dataOf, changes: barcodeChanges, say: sayBarcode, scan: sheet.scan },
+    }),
     ...{ loadFailed: !!detail?.failed, retryProduct: retry },
     // Lo que dice la ficha que no llegó.
     loadTexts: { ...texts, loadFailed: texts.productFailed },
-    said: said && said.id === sheet.id ? said.text : undefined,
+    ...{ said, barcodeSaid },
     // Con «Cambiar márgenes» los márgenes se ven; se tocan con conexión y sin otro en camino.
     showsMargin: sheet.may.margins && !!shown,
     // «Sacar el margen», si tiene uno (R2.1).

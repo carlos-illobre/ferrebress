@@ -70,6 +70,9 @@ export type AdministrationErrorCode =
 // Las anomalías (06 · R9): otro la cambió antes.
 export type AnomaliesErrorCode = 'anomaly-changed';
 
+// El catálogo (capítulo 07): el código de barras cargado a mano no es de 4 a 32 letras y números.
+export type CatalogErrorCode = 'invalid-barcode';
+
 // Las listas de precios (capítulo 08): un dato que no vale, el nombre de otro, otro lo cambió antes,
 // lo que cambia costos se confirma, una lista se está aplicando y el recálculo falló.
 export type PriceListsErrorCode =
@@ -81,7 +84,6 @@ export type PriceListsErrorCode =
   | 'confirm-costs'
   | 'confirm-deactivate'
   | 'list-applying'
-  | 'invalid-barcode'
   | 'not-inactive'
   | 'file-format'
   | 'file-too-large'
@@ -101,6 +103,7 @@ export type ErrorCode =
   | DeviceLinkErrorCode
   | AdministrationErrorCode
   | AnomaliesErrorCode
+  | CatalogErrorCode
   | PriceListsErrorCode;
 
 export type ErrorBody = { error: ErrorCode } & Record<string, unknown>;

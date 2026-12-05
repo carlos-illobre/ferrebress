@@ -165,6 +165,7 @@ function Sheet({ view }: { view: View }) {
         <p class="product-muted">{lines.identity}</p>
         {lines.gone && <p class="product-gone">{lines.gone}</p>}
       </header>
+      <Barcode view={view} lines={lines.barcode} />
       <p class={lines.priced ? 'product-price' : 'product-price product-unpriced'}>
         <span>{texts.price}</span>
         <b>{lines.price}</b>
@@ -184,7 +185,6 @@ function Sheet({ view }: { view: View }) {
         </p>
       )}
       <Data view={view} lines={lines} />
-      <Barcode view={view} lines={lines.barcode} />
       <Costs view={view} />
       <How view={view} />
     </>

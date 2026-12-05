@@ -107,6 +107,27 @@ describe('El código de barras en la ficha', () => {
     expect(route.get().path).toBe(`/catalog/products/${id(1)}`);
   });
 
+  it('catalog-R7.4: con otro código, la ficha se pide de nuevo y dice quién más lo tiene', async () => {
+    const same = [{ id: id(1), description: 'Arandela A12 plana', discontinued: false }];
+    const server = open(
+      2,
+      {},
+      {
+        [productPath(2)]: [
+          { body: detail(rows[1] as never) },
+          {
+            body: detail({ ...rows[1], barcode: '7790001000017' } as never, { sameBarcode: same }),
+          },
+        ],
+        [path(2)]: saved(2, '7790001000017'),
+      },
+    );
+    await ready();
+    typeCode('7790001000017');
+    expect(await within(sheet()).findByRole('button', { name: /Arandela/ })).toBeTruthy();
+    expect(server.sent.filter((one) => one.path === productPath(2))).toHaveLength(2);
+  });
+
   it('catalog-R7.2: sin «Cambiar los datos de un producto», el código sin la caja', async () => {
     open(3, {}, {}, 'users.view');
     await within(sheet()).findByText(/7790001000017/);

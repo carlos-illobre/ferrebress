@@ -30,11 +30,14 @@ export const useCatalogPage = (): CatalogPage => pageOf(useStore(route).path);
 // Elegir un producto: desde la lista en el celular agrega un paso al historial («atrás» vuelve a la
 // lista); con ↑ ↓ o desde el espejo, lo reemplaza, así «atrás» no recorre los productos de a uno.
 // El paso agregado lleva `fromList`, que reemplazarlo conserva.
-export const openProduct = (id: string, push = false) =>
+// Uno que no es un UUID no se abre: pegado a la dirección, podría llevar a otra parte.
+export function openProduct(id: string, push = false) {
+  if (!productId.safeParse(id).success) return;
   navigate(
     `${productsPath}/products/${id}`,
     push ? { state: { fromList: true } } : { replace: true },
   );
+}
 
 // Sin ninguno elegido: la lista, y en la computadora «Elegí un producto».
 export const closeProduct = () => navigate(productsPath, { replace: true, state: {} });

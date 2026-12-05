@@ -16,4 +16,13 @@ describe('lo que no se guardó', () => {
     });
     expect(say).toHaveBeenCalledWith('Falta el permiso «nuevo.permiso».');
   });
+
+  it('catalog-R7.1: el código que el servidor no toma se dice con la regla', () => {
+    const say = vi.fn();
+    refusedOf(
+      { id: 'p', apply: vi.fn(), say, gone: vi.fn() },
+      'barcode',
+    )({ ok: false, error: 'invalid-barcode' });
+    expect(say).toHaveBeenCalledWith('Un código de 4 a 32 letras y números');
+  });
 });

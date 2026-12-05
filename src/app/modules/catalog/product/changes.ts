@@ -2,7 +2,7 @@
 // barras, con la pieza común
 // de guardar al elegir (el valor que se vio, «Deshacer» durante 5 s). Lo que contesta el servidor se
 // dice en la ficha: otra persona lo cambió recién (con el valor de ahora ya puesto), una lista de su
-// proveedor se está aplicando, falta un permiso, ya no está, muchos pedidos o no se pudo.
+// proveedor se está aplicando, el código no es de 4 a 32 letras y números (R7.1), falta un permiso, ya no está, muchos pedidos o no se pudo.
 import type {
   ProductChanged,
   ProductChangeResponse,
@@ -41,6 +41,13 @@ const missing = (refusal: Refusal) =>
     permissions.find((one) => one.id === refusal.permission)?.name ?? String(refusal.permission),
   );
 
+// Lo que se dice tal cual, sin nada del producto.
+const saidOf: Record<string, string> = {
+  'list-applying': texts.listApplying,
+  'invalid-barcode': texts.invalidBarcode,
+  'too-many-attempts': texts.tooMany,
+};
+
 export function refusedOf(deps: ChangeDeps, field: Field) {
   return (refusal: Refusal) => {
     const code = refusal.error as string;
@@ -50,9 +57,8 @@ export function refusedOf(deps: ChangeDeps, field: Field) {
       return deps.say(texts.changed(valueText[field](now)));
     }
     if (code === 'not-found') return deps.gone();
-    if (code === 'list-applying') return deps.say(texts.listApplying);
     if (code === 'forbidden') return deps.say(missing(refusal));
-    deps.say(code === 'too-many-attempts' ? texts.tooMany : texts.failed);
+    deps.say(saidOf[code] ?? texts.failed);
   };
 }
 
