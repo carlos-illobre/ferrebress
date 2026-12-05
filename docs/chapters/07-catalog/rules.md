@@ -34,7 +34,9 @@ diseño técnico; b y c, por escribir.
   (08 · R3.6). No hay productos exentos. Cambiado a mano, ninguna lista lo vuelve a tocar (08 · R7.3).
 - **R1.4** **Cambiar la unidad o el IVA** pide «Cambiar los datos de un producto». Se guarda al
   cambiarlo, sin botón «Guardar», con «Deshacer» durante 5 segundos (como 06 · R2.1). «Deshacer» lo
-  deja como estaba: un IVA que ponía la lista vuelve a ser de la lista, que lo sigue poniendo.
+  deja como estaba: un IVA que ponía la lista vuelve a ser de la lista, que lo sigue poniendo. Hay un
+  solo aviso a la vez en toda la aplicación: un cambio nuevo, de este dato o de otro, reemplaza el
+  «Deshacer» anterior aunque no hayan pasado los 5 segundos. Vale también para el margen (R2.7).
 - **R1.5** **Si dos personas cambian el mismo dato a la vez,** la segunda no pisa a la primera: su
   cambio no se guarda y se le dice «Lo cambió otra persona recién: ahora dice <valor>», con el valor
   nuevo ya en la pantalla, para que decida de nuevo (como los datos de un proveedor, 08, y los

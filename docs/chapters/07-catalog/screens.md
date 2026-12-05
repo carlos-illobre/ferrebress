@@ -93,6 +93,7 @@ segunda opción de Catálogo.
 - Con «Cambiar los datos de un producto» (R1.4): cambiar la unidad o el IVA, de su lista. Se guarda al
   elegirlo, con «Deshacer» durante 5 segundos; «Deshacer» deja el IVA como estaba, de la lista o
   puesto a mano.
+- El aviso con «Deshacer» es uno solo: el cambio siguiente, de cualquier dato, lo reemplaza (R1.4).
 - Un producto dado de baja se cambia igual (R1.6).
 - Si otra persona lo cambió recién: «Lo cambió otra persona recién: ahora dice <valor>», con el valor
   nuevo ya en la ficha (R1.5, E04).
