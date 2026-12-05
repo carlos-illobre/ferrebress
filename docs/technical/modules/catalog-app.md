@@ -60,13 +60,13 @@ nada. Corregido con la [revisión del diseño](catalog-app-design-review.md) y l
 
 | Qué | Para qué | Consultas |
 |---|---|---|
-| `Product.discontinued` pasa a decir desde cuándo: `{ since?: string; cause: 'list' \| 'supplier' }`, solo con «Ver costos». Sin él, el renglón ya dice `discontinued: true` y la ficha, solo «Dado de baja» (E33) | «Dado de baja desde la lista del…», o «su proveedor se dio de baja» | 0 más: sale de la misma lectura que `costSourceOf` |
+| `Product.gone` dice por qué y desde cuándo está dado de baja: `{ since?: string; cause: 'list' \| 'supplier' }`, solo con «Ver costos»; `discontinued` sigue diciendo si lo está. Sin «Ver costos», el renglón dice `discontinued: true` y la ficha, solo «Dado de baja» (E33) | «Dado de baja desde la lista del…», o «su proveedor se dio de baja» | 0 más: sale de la misma lectura que `costSourceOf` |
 | `costSourceOf` pasa a leer el artículo del producto haya venido o no en la última lista: el proveedor, la cuenta y, si se dio de baja, por qué y desde qué lista (su fecha o, si no tiene, la de cuando se aplicó) | Una lectura para todo lo de «Ver costos» | La ficha queda en 1, o 2 con «Ver costos» |
 | `Product.quickMargins` y `Product.stepCents`, con «Cambiar márgenes» | Los botones del margen con su precio (E32) | 0: de la memoria de Administración |
 | La respuesta de un cambio y del `409` suman `stepCents` | Que los márgenes rápidos salgan con el paso de ahora | 0 |
 | `GET /api/catalog/brands?q=&show=` | Las marcas que empiezan con lo escrito, como `searchKey`, como mucho 20, en orden. Las de los activos salen de un arreglo ordenado del índice, con búsqueda binaria, que se arma de nuevo solo si cambió alguna marca; con `show=discontinued`, de la base, por `brand_key` de los dados de baja | 0; 1 con «Dados de baja» |
 | `GET /api/catalog/products?show=discontinued` suma `discontinuedTotal` | «12 dados de baja» arriba (E38), con la marca si hay | 1 más |
-| `after` lleva la posición **y el `id` del último renglón** | Si el servidor ya olvidó la búsqueda (pasó el minuto), sigue desde ese producto en la nueva, y si ya no está, desde su clave de orden: con «Sin precio», ponerle margen a varios no hace saltear productos | 0: sobre el resultado en memoria |
+| `after` lleva la posición **y el `id` del último renglón** (`posición:identificador`). Con algo escrito, la lista no va en orden alfabético: si el servidor olvidó la búsqueda, sigue desde el mismo producto si está cerca de donde estaba, y si no, desde la misma posición | Si el servidor ya olvidó la búsqueda (pasó el minuto), sigue desde ese producto en la nueva, y si ya no está, desde su clave de orden: con «Sin precio», ponerle margen a varios no hace saltear productos | 0: sobre el resultado en memoria |
 
 El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (`q`, hasta 80 letras;
 `show`) y la forma nueva de `after`.
@@ -76,12 +76,14 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
 | Archivo | Qué hace |
 |---|---|
 | `api.ts`, `schemas.ts` | Las llamadas y la forma de lo que se espeja. La lista se pide con una sola función (lo buscado, los filtros, `after` → la página): en 15b se cambia por el índice local sin tocar el modelo |
-| `settings.ts` | La espera de 150 ms, los 500 renglones antes de «Ver más», los 5 s de «Deshacer» |
-| `pages.ts` | Qué parte de Catálogo está abierta y qué producto, desde la dirección; abrir cada una; las pestañas y sus nombres |
+| `settings.ts` | La espera de 150 ms, los 500 renglones antes de «Ver más», los 5 s de «Deshacer», las 6 letras de «Otro margen» |
+| `pages.ts` | Qué parte de Catálogo está abierta y qué producto, desde la dirección; abrir cada una; las pestañas, en su orden, con sus nombres y la abierta |
 | `products/use-products.ts` | El modelo de la pantalla: lo buscado, los filtros, las páginas, lo cambiado, el elegido, y la ficha (de `product/`) |
+| `products/use-pages.ts` | Las páginas: la primera espejada, las siguientes de cada dispositivo, la que no llegó con «Reintentar» y lo cambiado desde la ficha |
 | `products/lines.ts` | Lo que dice cada renglón y arriba, sin tecnología |
 | `products/brands.ts` | Las sugerencias de marcas mientras se escribe, con la misma espera, sin espejo (son del que escribe) |
-| `product/use-product.ts` | La ficha: el producto en dos tiempos, los tres cambios y lo que se dice si no se guardó |
+| `product/use-product.ts` | La ficha: el producto en dos tiempos, el margen en el momento y qué se puede tocar |
+| `product/changes.ts` | Los tres cambios (margen, unidad e IVA) y lo que se dice si no se guardan |
 | `product/lines.ts` | Lo que muestra la ficha: el precio o por qué no tiene, los márgenes rápidos con su precio, «Así se calcula», la unidad y el IVA con sus opciones, la baja |
 | `shortcuts/` | Los atajos de `catalog-products` |
 | `texts.ts` | Los textos, largos en la computadora y cortos en el celular |
@@ -176,7 +178,7 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
 | El precio nuevo al elegir un margen | Menos de 100 ms, sin esperar al servidor (R2.7) |
 | Consultas | La lista, 1 (con «Dados de baja», 2); la ficha, 1, o 2 con «Ver costos»; las marcas, 0, o 1 con «Dados de baja»; un cambio, 4 más abrir y confirmar, y 1 de la cola del índice |
 | Datos del celular | Una página de 50, unos 16 KB (de 3 a 5 KB comprimida); la ficha, menos de 2 KB; las marcas, menos de 1 KB. Por el espejo, solo lo buscado, los filtros y la dirección |
-| Las marcas en el servidor | Menos de 5 ms con 200.000 productos, medido en `pnpm perf` |
+| Las marcas en el servidor | Menos de 5 ms; la primera después de que cambia una marca vuelve a armar la lista ordenada, en menos de 200 ms. Medido en `pnpm perf`, con una marca distinta cada cinco productos |
 
 ## 8. Seguridad
 

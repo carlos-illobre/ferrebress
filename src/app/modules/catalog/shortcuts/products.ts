@@ -1,6 +1,6 @@
 // Los atajos de Catálogo → Productos y la ficha (07 · pantallas 1 y 2; diseño de la aplicación de 07,
 // § 4): los cinco márgenes rápidos (con Alt, que no se escribe: Mayús + 2 es la comilla, E37), la caja
-// del margen, las opciones de la unidad y del IVA, «Reintentar» sin conexión y «Así se calcula». La
+// del margen, las opciones de la unidad y del IVA, «Reintentar» (la ficha o la lista) y «Así se calcula». La
 // búsqueda se alcanza con «/» y los productos se recorren con ↑ ↓ (la navegación). Las teclas están en
 // keyboard/shortcuts/keymap.ts.
 import { defineShortcuts } from '@ferrebress/keyboard';
@@ -13,7 +13,13 @@ const quick = (n: number) => (model: Products) => {
 };
 
 export const shortcuts = defineShortcuts<Products>('catalog-products', {
-  retry: (model) => (model.failed || !model.live) && model.retry(),
+  // La ficha que no llegó o, si no, la lista.
+  retry: (model) => {
+    if (model.product.loadFailed) model.product.retryProduct();
+    else if (model.failed || !model.live) model.retry();
+    else return false;
+    return true;
+  },
   quick1: quick(0),
   quick2: quick(1),
   quick3: quick(2),

@@ -1,6 +1,6 @@
 // Las consultas que leen productos para buscar y mostrar (diseño de 07, § 3 y § 5): lo que guarda el
 // índice, una página por sus identificadores (una consulta por clave) y los dados de baja, que no están
-// en el índice, de a páginas por su clave de orden.
+// en el índice, de a páginas por su clave de orden, con cuántos hay y sus marcas.
 import type { SearchDoc } from '@ferrebress/shared/search/index';
 import { type Kysely, sql } from 'kysely';
 import type { CatalogTables } from './products.ts';

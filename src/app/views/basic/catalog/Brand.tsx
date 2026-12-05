@@ -21,7 +21,7 @@ export function Brand({ view }: { view: View }) {
         data-clear=""
         onInput={(event) => view.typeBrand(event.currentTarget.value)}
       />
-      {view.brandText !== '' && (
+      {view.canClearBrand && (
         <button
           type="button"
           class="catalog-brand-clear"

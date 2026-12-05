@@ -114,8 +114,12 @@ export const sheet = () => screen.getByRole('region', { name: 'Ficha del product
 // El precio de venta de la ficha.
 export const salePrice = () => sheet().querySelector('.product-price b')?.textContent;
 
-// Cuántos márgenes rápidos dicen su precio (E32).
-export const quickPrices = () => sheet().querySelectorAll('.product-quick-price').length;
+// Los precios que dicen los márgenes rápidos (E32).
+export const quickPrices = () =>
+  [...sheet().querySelectorAll('.product-quick-price')].map((one) => one.textContent);
+
+// Si la lista se ve en gris, como lo último que se vio (E22).
+export const listGray = () => !!document.querySelector('.catalog-body.catalog-stale');
 
 // Si la lista está escondida (en el celular, con la ficha abierta).
 export const listHidden = () => (document.querySelector('.catalog-list') as HTMLElement).hidden;

@@ -1,13 +1,13 @@
 // Catálogo → Productos (07 · pantalla 1): los productos con su precio o por qué no tienen, los números
 // de arriba, buscar con la espera (E29), los filtros (E36, E38), la lista vacía, de a páginas (E30),
 // lo cambiado que se queda en su lugar (E31), quién ve el margen (E17) y sin conexión (E22).
-import { act, fireEvent, screen, waitFor } from '@testing-library/preact';
+import { act, cleanup, fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { navigate, route } from '../../../platform/router.ts';
-import { topScreen } from '../../../platform/screens.ts';
 import { online } from '../../../platform/server/api.ts';
 import {
   id,
+  listGray,
   names,
   only,
   openProducts,
@@ -16,9 +16,7 @@ import {
   row,
   rows,
 } from '../../../views/basic/catalog/products-kit.tsx';
-import type { Products } from '../model.ts';
 
-const model = () => topScreen()?.model() as Products;
 const typeIn = (label: string, text: string) =>
   fireEvent.input(screen.getByRole('searchbox', { name: label }), { target: { value: text } });
 const search = 'Buscar por descripción, código o marca';
@@ -64,6 +62,7 @@ describe('Catálogo → Productos', () => {
   it('catalog-E36, E38: «Dados de baja» saca «Sin precio», deja la marca y dice cuántos hay', async () => {
     openProducts({
       [`${productsPath}?show=noPrice`]: { body: page([rows[1] as never]) },
+      '/api/catalog/brands?q=fi': { body: { brands: ['Fischer'] } },
       [`${productsPath}?brand=Fischer&show=noPrice`]: { body: page([]) },
       [`${productsPath}?brand=Fischer&show=discontinued`]: {
         body: page([row(7, { description: 'Gancho', discontinued: true })], {
@@ -74,17 +73,21 @@ describe('Catálogo → Productos', () => {
     await screen.findByText('Arandela A12 plana');
     fireEvent.click(screen.getByRole('button', { name: 'Sin precio' }));
     await waitFor(() => expect(names()).toEqual(['Clavo punta paris']));
-    act(() => model().chooseBrand('Fischer'));
+    const brand = screen.getByRole('searchbox', { name: 'Marca' }) as HTMLInputElement;
+    fireEvent.input(brand, { target: { value: 'fi' } });
+    fireEvent.click(await screen.findByRole('option', { name: 'Fischer' }));
     expect(await screen.findByText('Ningún producto con eso.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Dados de baja' }));
     expect(await screen.findByText('12 dados de baja')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Sin precio' }).getAttribute('aria-pressed')).toBe(
       'false',
     );
-    expect(model().brandText).toBe('Fischer');
+    expect(brand.value).toBe('Fischer');
     // Tocarlo de nuevo lo saca.
     fireEvent.click(screen.getByRole('button', { name: 'Dados de baja' }));
-    expect(model().discontinued).toBe(false);
+    expect(screen.getByRole('button', { name: 'Dados de baja' }).getAttribute('aria-pressed')).toBe(
+      'false',
+    );
   });
 
   it('sin resultados, «Sacar los filtros» saca lo buscado y los filtros', async () => {
@@ -93,7 +96,7 @@ describe('Catálogo → Productos', () => {
     typeIn(search, 'nada');
     fireEvent.click(await screen.findByRole('button', { name: 'Sacar los filtros' }));
     await screen.findByText('Arandela A12 plana');
-    expect(model().q).toBe('');
+    expect((screen.getByRole('searchbox', { name: search }) as HTMLInputElement).value).toBe('');
   });
 
   it('el catálogo vacío dice de dónde salen los productos y lleva a Listas', async () => {
@@ -113,11 +116,17 @@ describe('Catálogo → Productos', () => {
     );
   });
 
-  it('catalog-E22: sin conexión, lo último que se vio, en gris, con «Reintentar»', async () => {
+  it('catalog-E22: sin conexión, lo último que se vio, en gris, con «Reintentar»; también al volver a abrirlo', async () => {
     openProducts();
     await screen.findByText('Arandela A12 plana');
     act(() => online.set(false));
     expect(await screen.findByText(/Sin conexión: es lo último que se vio/)).toBeTruthy();
+    expect(listGray()).toBe(true);
+    expect(screen.getByRole('button', { name: /Reintentar/ })).toBeTruthy();
+    cleanup();
+    openProducts({ [productsPath]: 'offline' });
+    expect(await screen.findByText('Arandela A12 plana')).toBeTruthy();
+    expect(listGray()).toBe(true);
     act(() => online.set(true));
   });
 });

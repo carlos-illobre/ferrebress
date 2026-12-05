@@ -21,7 +21,7 @@ import {
 } from '../../../views/basic/catalog/products-kit.tsx';
 
 vi.mock('../settings.ts', () => ({
-  catalogSettings: { settleMs: 150, autoRows: 2, undoMs: 5000 },
+  catalogSettings: { settleMs: 150, autoRows: 2, undoMs: 5000, marginLetters: 6 },
 }));
 
 // Un IntersectionObserver de mentira: la prueba dice cuándo se ve lo observado.

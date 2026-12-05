@@ -32,6 +32,8 @@ export function useBrands(
   return {
     // Lo escrito mientras se escribe; si no, la elegida.
     brandText: typed ?? brand ?? '',
+    // La × de la caja, con algo escrito o elegido.
+    canClearBrand: (typed ?? brand ?? '') !== '',
     brandMax: searchLimits.letters,
     // Vaciar la caja saca la marca.
     typeBrand: (text: string) => {

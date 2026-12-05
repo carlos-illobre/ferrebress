@@ -35,10 +35,11 @@ const said = () => within(sheet()).findByRole('alert');
 describe('La ficha de un producto', () => {
   afterEach(() => navigate('/', { replace: true }));
 
-  it('con «Ver costos»: el proveedor, el costo, la lista, la cuenta y los márgenes rápidos con su precio', async () => {
+  it('catalog-E32: con «Ver costos», el proveedor, el costo, la lista, la cuenta y los márgenes rápidos con su precio', async () => {
     open();
     expect(await within(sheet()).findByText('Ferretería Norte')).toBeTruthy();
-    expect(quickPrices()).toBe(5);
+    // Costo $ 1.500, IVA 21 % y el paso de $ 1.000: 300 % da $ 7.260, que se cobra $ 8.000.
+    expect(quickPrices()).toEqual(['$ 8.000', '$ 6.000', '$ 4.000', '$ 3.000', '$ 3.000']);
     const how = button(/Así se calcula/);
     const opened = how.getAttribute('aria-expanded');
     fireEvent.click(how);
@@ -59,7 +60,8 @@ describe('La ficha de un producto', () => {
     });
     await within(sheet()).findByText('Ferretería Norte');
     fireEvent.click(button(/^200 %/));
-    expect(price()).not.toBe('$ 4.000');
+    // En el momento, el de la cuenta; después, el que dice el servidor.
+    expect(price()).toBe('$ 6.000');
     await waitFor(() => expect(price()).toBe('$ 9.000'));
     fireEvent.click(await screen.findByRole('button', { name: 'Deshacer' }));
     await waitFor(() => expect(price()).toBe('$ 4.000'));
@@ -78,9 +80,12 @@ describe('La ficha de un producto', () => {
     });
     await within(sheet()).findByText('Ferretería Norte');
     const box = within(sheet()).getByLabelText(/Otro margen/);
-    fireEvent.input(box, { target: { value: '0' } });
-    fireEvent.click(button('Guardar el margen'));
-    expect((await said()).textContent).toBe('Un número entero de 1 a 10.000');
+    for (const wrong of ['0', '10001', '12,5']) {
+      fireEvent.input(box, { target: { value: wrong } });
+      fireEvent.click(button('Guardar el margen'));
+      expect((await said()).textContent).toBe('Un número entero de 1 a 10.000');
+    }
+    expect(server.bodies(`${productPath(3)}/margin`)).toEqual([]);
     fireEvent.input(box, { target: { value: '150' } });
     fireEvent.click(button('Guardar el margen'));
     await waitFor(() => expect(server.bodies(`${productPath(3)}/margin`)).toHaveLength(1));
@@ -94,7 +99,7 @@ describe('La ficha de un producto', () => {
     ]);
   });
 
-  it('catalog-R1.4, R1.5: la unidad y el IVA se guardan al elegir; «Deshacer» deja el IVA de la lista', async () => {
+  it('catalog-R1.4, R1.5, E02, E23: la unidad y el IVA se guardan al elegir; «Deshacer» deja el IVA de la lista', async () => {
     const server = open({
       [`${productPath(3)}/unit`]: changed({ unit: 'kg' }),
       [`${productPath(3)}/vat`]: [changed({ vat: 105, vatManual: true }), changed({})],
@@ -113,7 +118,7 @@ describe('La ficha de un producto', () => {
     ]);
   });
 
-  it('lo que no se guardó se dice en la ficha', async () => {
+  it('catalog-E04: lo que no se guardó se dice en la ficha', async () => {
     const margin = `${productPath(3)}/margin`;
     open({
       [margin]: [
@@ -126,7 +131,9 @@ describe('La ficha de un producto', () => {
     });
     await within(sheet()).findByText('Ferretería Norte');
     fireEvent.click(button(/^200 %/));
+    // E04: lo dice, y el valor de ahora queda en la ficha.
     expect((await said()).textContent).toBe('Lo cambió otra persona recién: ahora dice 80 %');
+    expect(within(sheet()).getByText('80 %', { selector: 'b' })).toBeTruthy();
     for (const text of [
       'Se está aplicando una lista de este proveedor: probá en un momento',
       /^Falta el permiso «/,
@@ -173,7 +180,7 @@ describe('La ficha de un producto', () => {
     expect(within(sheet()).queryByRole('button', { name: /^300 %/ })).toBeNull();
   });
 
-  it('catalog-R6.2: sin conexión, todo se ve y nada se toca', async () => {
+  it('catalog-R6.2, E22: sin conexión, todo se ve y nada se toca', async () => {
     open();
     await within(sheet()).findByText('Ferretería Norte');
     act(() => online.set(false));

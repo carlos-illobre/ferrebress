@@ -1,7 +1,8 @@
 // Catálogo → Productos y la ficha con el teclado (07 · pantallas 1 y 2; diseño de la aplicación de 07,
 // § 4): Alt + 1 a 5 los márgenes rápidos (con Alt: la comilla de Mayús + 2 se escribe, E37), Alt + M la
 // caja del margen y Esc de vuelta a la búsqueda, Alt + U y Alt + I la unidad y el IVA, F1 la cuenta,
-// «/» la búsqueda, ↓ desde la búsqueda elige el primero (E35) y Alt + R reintenta.
+// «/» la búsqueda y Esc la vacía (E34), ↓ desde la búsqueda elige el primero (E35) o el siguiente
+// (E31) y Alt + R reintenta.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { navigate, route } from '../../../platform/router.ts';
@@ -10,10 +11,12 @@ import { keyboardForEachTest } from '../../../testing/keyboard.ts';
 import {
   detail,
   id,
+  names,
   openProducts,
   page,
   productPath,
   productsPath,
+  row,
   rows,
   sheet,
 } from '../../../views/basic/catalog/products-kit.tsx';
@@ -76,6 +79,38 @@ describe('Catálogo → Productos con el teclado', () => {
     await waitFor(() => expect(route.get().path).toBe(`/catalog/products/${id(1)}`));
   });
 
+  it('catalog-E34: Esc en la búsqueda la vacía', async () => {
+    openProducts();
+    await screen.findByText('Arandela A12 plana');
+    fireEvent.input(search(), { target: { value: 'mart' } });
+    search().focus();
+    key('Escape', 'Escape');
+    expect((search() as HTMLInputElement).value).toBe('');
+  });
+
+  it('catalog-E31: con «Sin precio», al que se le pone margen se queda en su lugar y ↓ lleva al siguiente', async () => {
+    const noPrice = { sale: undefined, state: 'no-price', margin: null } as const;
+    const first = row(2, { description: 'Clavo punta paris', ...noPrice });
+    openProducts({
+      [`${productsPath}?show=noPrice`]: {
+        body: page([first, row(4, { description: 'Tuerca', ...noPrice })]),
+      },
+      [productPath(2)]: { body: detail(first) },
+      [`${productPath(2)}/margin`]: {
+        body: { ...first, stepCents: 100_000, margin: 100, sale: '400000', state: 'priced' },
+      },
+    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Sin precio' }));
+    fireEvent.click(await screen.findByText('Clavo punta paris'));
+    await within(sheet()).findByText('Ferretería Norte');
+    fireEvent.click(within(sheet()).getByRole('button', { name: /^100 %/ }));
+    await waitFor(() => expect(names()).toEqual(['Clavo punta paris', 'Tuerca']));
+    await waitFor(() => expect(screen.getAllByText('$ 4.000').length).toBeGreaterThan(0));
+    search().focus();
+    key('ArrowDown', 'ArrowDown');
+    await waitFor(() => expect(route.get().path).toBe(`/catalog/products/${id(4)}`));
+  });
+
   it('Alt + R vuelve a pedir la lista que no llegó', async () => {
     const server = openProducts({
       [productsPath]: [{ status: 500, body: { error: 'unexpected' } }, { body: page([]) }],
@@ -85,6 +120,19 @@ describe('Catálogo → Productos con el teclado', () => {
     await waitFor(() =>
       expect(server.sent.filter((one) => one.path === productsPath)).toHaveLength(2),
     );
+  });
+
+  it('Alt + R vuelve a pedir la ficha que no llegó', async () => {
+    const server = open({
+      [productPath(3)]: [
+        { status: 500, body: { error: 'unexpected' } },
+        { body: detail(rows[2] as never) },
+      ],
+    });
+    await within(sheet()).findByRole('button', { name: /Reintentar/ });
+    alt('R');
+    expect(await within(sheet()).findByText('Ferretería Norte')).toBeTruthy();
+    expect(server.sent.filter((one) => one.path === productPath(3))).toHaveLength(2);
   });
 
   it('Alt + R con la lista al día no pide nada; sin conexión, la vuelve a pedir', async () => {

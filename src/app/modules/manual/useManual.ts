@@ -2,7 +2,6 @@
 // dirección nombra un capítulo, ese capítulo a la vez), lleva el estado con sus acciones, baja cada
 // capítulo y el buscador del dispositivo cuando hacen falta, y escribe la dirección reemplazándola.
 // Si el índice es de otra versión, o falta un archivo que el índice nombra, pide actualizar (R5.5).
-
 import {
   type Chapter,
   type Device,

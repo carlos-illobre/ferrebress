@@ -7,4 +7,7 @@ export const catalogSettings = {
   autoRows: 500,
   // Cuánto dura «Deshacer» (R1.4, R2.7).
   undoMs: 5000,
+  // Cuántas letras entran en «Otro margen»: las de 10.000, el más alto (R2.1), y una de más para que lo
+  // que se pase se diga y no se corte.
+  marginLetters: 6,
 };

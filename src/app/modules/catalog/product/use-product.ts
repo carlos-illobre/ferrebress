@@ -100,7 +100,8 @@ function useMarginBox(id: string, save: (margin: number) => unknown, say: (text:
   const text = typed.id === id ? typed.text : '';
   return {
     marginText: text,
-    typeMargin: (next: string) => setTyped({ id, text: next.slice(0, 6) }),
+    typeMargin: (next: string) =>
+      setTyped({ id, text: next.slice(0, catalogSettings.marginLetters) }),
     submitMargin: () => {
       const value = Number(text);
       if (!/^\d+$/.test(text) || value < marginRange.min || value > marginRange.max)
@@ -156,9 +157,13 @@ export function useProduct(sheet: Sheet) {
     shown,
     lines: shown && sheetLines(shown, stepCents, sheet.may.costs),
     ...{ loadFailed: !!detail?.failed, retryProduct: retry },
+    // Lo que dice la ficha que no llegó.
+    loadTexts: { ...texts, loadFailed: texts.productFailed },
     said: said && said.id === sheet.id ? said.text : undefined,
     // Con «Cambiar márgenes» los márgenes se ven; se tocan con conexión y sin otro en camino.
     showsMargin: sheet.may.margins && !!shown,
+    // «Sacar el margen», si tiene uno (R2.1).
+    canRemoveMargin: !!shown && shown.margin !== null,
     ...{ canMargin: !!marginOf, canData: !!dataOf, setMargin, ...box },
     setUnit: (unit: Unit) => {
       if (dataOf && dataOf.unit !== unit) void changes.unit(dataOf.unit, unit);

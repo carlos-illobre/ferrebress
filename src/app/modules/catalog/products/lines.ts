@@ -9,8 +9,8 @@ import { catalogTexts as texts } from '../texts.ts';
 export type RowLines = {
   id: string;
   description: string;
-  brand: string | undefined;
-  code: string;
+  // El código y la marca, juntos: «MC-1 · Fischer».
+  more: string;
   price: string;
   priced: boolean;
   margin: string | undefined;
@@ -29,8 +29,7 @@ export const marginText = (margin: number | null | undefined): string =>
 export const rowLines = (row: ProductRow, stepCents: number, seesCosts: boolean): RowLines => ({
   id: row.id,
   description: row.description,
-  brand: row.brand ?? undefined,
-  code: row.code,
+  more: [row.code, row.brand].filter(Boolean).join(' · '),
   price: priceOf(row, stepCents),
   priced: row.sale !== undefined,
   margin: seesCosts ? marginText(row.margin) : undefined,

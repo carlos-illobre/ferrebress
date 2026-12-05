@@ -26,7 +26,8 @@ export const vatOptions = vats.map((vat) => ({ value: vat as Vat, label: vatText
 
 function goneOf(gone: Gone | undefined): string {
   if (gone?.cause === 'supplier') return texts.goneWithSupplier;
-  if (gone?.cause === 'list') return gone.since ? texts.goneSince(gone.since) : texts.goneByList;
+  // Una lista aplicada siempre tiene fecha; sin ella, como a quien no ve costos.
+  if (gone?.cause === 'list' && gone.since) return texts.goneSince(gone.since);
   return texts.gone;
 }
 
@@ -46,8 +47,10 @@ function howLines(product: Shown, stepCents: number): string[] | undefined {
 // Los márgenes rápidos con el precio que daría cada uno, con el paso de ahora (E32).
 function quickOf(product: Shown, stepCents: number) {
   const cost = product.cost ? BigInt(product.cost) : undefined;
-  return (product.quickMargins ?? []).map((margin) => ({
+  return (product.quickMargins ?? []).map((margin, index) => ({
     margin,
+    // El nombre de su atajo (Alt + 1 a 5).
+    shortcut: `quick${index + 1}`,
     label: texts.marginOf(margin),
     price:
       cost === undefined
@@ -76,9 +79,10 @@ function costLines(product: Shown) {
 export function sheetLines(product: Shown, stepCents: number, seesCosts: boolean) {
   return {
     description: product.description,
-    brand: product.brand ?? undefined,
-    code: product.code,
-    barcode: product.barcode ?? texts.noBarcode,
+    // La marca y los códigos, en un renglón: «Fischer · Código T-3 · 7790001000017».
+    identity: [product.brand, `${texts.code} ${product.code}`, product.barcode ?? texts.noBarcode]
+      .filter(Boolean)
+      .join(' · '),
     unit: product.unit,
     vat: vatText(product.vat),
     vatValue: product.vat as Vat,

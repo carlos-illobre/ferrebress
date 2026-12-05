@@ -153,7 +153,7 @@ function Sheet({ view }: { view: View }) {
       <LoadState
         look="product-loading"
         failed={product.loadFailed}
-        texts={{ ...texts, loadFailed: texts.productFailed }}
+        texts={product.loadTexts}
         retry={product.retryProduct}
       />
     );
@@ -161,9 +161,7 @@ function Sheet({ view }: { view: View }) {
     <>
       <header class="product-head">
         <h2>{lines.description}</h2>
-        <p class="product-muted">
-          {[lines.brand, `${texts.code} ${lines.code}`, lines.barcode].filter(Boolean).join(' · ')}
-        </p>
+        <p class="product-muted">{lines.identity}</p>
         {lines.gone && <p class="product-gone">{lines.gone}</p>}
       </header>
       <p class={lines.priced ? 'product-price' : 'product-price product-unpriced'}>
@@ -174,7 +172,7 @@ function Sheet({ view }: { view: View }) {
         <LoadState
           look="product-failed"
           failed
-          texts={{ ...texts, loadFailed: texts.productFailed }}
+          texts={product.loadTexts}
           retry={product.retryProduct}
         />
       )}

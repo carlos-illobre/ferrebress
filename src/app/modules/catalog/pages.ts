@@ -1,7 +1,8 @@
 // Qué parte de Catálogo está abierta (07 · pantallas 1 y 2; diseño de la aplicación de 07, § 1), desde
-// la dirección: Productos es `/catalog` y, con uno elegido, `/catalog/products/<id>`; `/catalog/suppliers`
-// y `/catalog/lists/…` son de las listas de precios (Listas, un proveedor, ver qué cambia). El identificador se valida antes de pedir
-// nada: uno que no es un UUID abre Productos sin ninguno elegido.
+// la dirección: Productos es `/catalog` y, con uno elegido, `/catalog/products/<id>`;
+// `/catalog/suppliers` y `/catalog/lists/…` son de las listas de precios (Listas, un proveedor, ver qué
+// cambia). El identificador se valida antes de pedir nada: uno que no es un UUID abre Productos sin
+// ninguno elegido.
 import { productId } from '@ferrebress/shared/contracts/catalog';
 import { goBack } from '../../platform/back-step.ts';
 import { navigate, route } from '../../platform/router.ts';
@@ -47,10 +48,20 @@ export const openProducts = () => navigate(productsPath);
 
 // Las dos partes de Catálogo, en pestañas (pantalla 1): solo en Productos y en Listas; la de un
 // proveedor y la de ver qué cambia no las llevan. Sus textos viven acá porque van en el arranque.
-export type CatalogTab = 'products' | 'lists';
-export const tabNames: Record<CatalogTab, string> = { products: 'Productos', lists: 'Listas' };
+type CatalogTab = 'products' | 'lists';
+const tabNames: Record<CatalogTab, string> = { products: 'Productos', lists: 'Listas' };
 
-export const tabOf = (page: CatalogPage): CatalogTab =>
-  page.page === 'products' ? 'products' : 'lists';
+// Los textos del lugar de Catálogo, que también van en el arranque.
+export const slotTexts = {
+  tabs: 'Catálogo',
+  offline: 'Sin conexión: Catálogo vuelve solo cuando vuelva la conexión.',
+};
 
-export const openTab = (tab: CatalogTab) => (tab === 'products' ? openProducts() : openSuppliers());
+// Las pestañas, en su orden, con cuál está abierta.
+export const tabsOf = (page: CatalogPage) =>
+  (['products', 'lists'] as const).map((id) => ({
+    id,
+    name: tabNames[id],
+    open: id === (page.page === 'products' ? 'products' : 'lists'),
+    choose: id === 'products' ? openProducts : openSuppliers,
+  }));

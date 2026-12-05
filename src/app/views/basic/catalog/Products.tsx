@@ -82,7 +82,7 @@ function Rows({ view }: { view: View }) {
   useEffect(() => chosen.current?.scrollIntoView?.({ block: 'nearest' }), [view.chosen]);
   return (
     <>
-      <div id={listId} class="catalog-rows" role="listbox" aria-label={texts.back}>
+      <div id={listId} class="catalog-rows" role="listbox" aria-label={texts.list}>
         {view.rows.map((row) => (
           <button
             key={row.id}
@@ -97,10 +97,7 @@ function Rows({ view }: { view: View }) {
             onClick={() => view.choose(row.id)}
           >
             <span class="catalog-row-name">{row.description}</span>
-            <span class="catalog-row-more">
-              {row.code}
-              {row.brand && ` · ${row.brand}`}
-            </span>
+            <span class="catalog-row-more">{row.more}</span>
             <span class="catalog-row-price">{row.price}</span>
             {row.margin && (
               <span class="catalog-row-margin" {...privateProps()}>
@@ -176,7 +173,7 @@ export function Products({ productId }: { productId: string | undefined }) {
   const view = useProducts(productId);
   return (
     <div class={view.narrow ? 'catalog-products' : 'catalog-products catalog-wide'}>
-      <section class="catalog-list" hidden={view.listHidden} aria-label={texts.back}>
+      <section class="catalog-list" hidden={view.listHidden} aria-label={texts.list}>
         <header class="catalog-list-head">
           <PhoneLight />
           <Finder view={view} />

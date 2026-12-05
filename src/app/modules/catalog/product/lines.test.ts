@@ -13,7 +13,7 @@ describe('las líneas de la ficha', () => {
     expect(gone({ gone: { cause: 'list', since: '2026-08-14' } })).toBe(
       'Dado de baja desde la lista del 14/08/2026',
     );
-    expect(gone({ gone: { cause: 'list' } })).toBe('Dado de baja: una lista lo dejó de traer');
+    expect(gone({ gone: { cause: 'list' } })).toBe('Dado de baja');
     expect(gone({ gone: { cause: 'supplier' } })).toBe('Dado de baja: su proveedor se dio de baja');
     expect(gone({})).toBe('Dado de baja');
     expect(sheetLines(detail(row(1)), step, true).gone).toBeUndefined();

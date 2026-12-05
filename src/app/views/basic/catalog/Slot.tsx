@@ -3,19 +3,17 @@
 // dirección. Cada una baja su código recién al abrirla, así no pesa en el arranque. Sin red y sin
 // poder bajarla, lo dice.
 import {
-  type CatalogTab,
-  openTab,
-  tabNames,
-  tabOf,
+  type CatalogPage,
+  slotTexts,
+  tabsOf,
   useCatalogPage,
 } from '../../../modules/catalog/model.ts';
 import { useLazy } from '../../../platform/view/lazy.ts';
 import './Slot.css';
 
-const offline = 'Sin conexión: Catálogo vuelve solo cuando vuelva la conexión.';
 const Unloaded = () => (
   <p class="admin-unloaded" role="status">
-    {offline}
+    {slotTexts.offline}
   </p>
 );
 
@@ -43,20 +41,20 @@ function SupplierPage({ supplierId }: { supplierId: string }) {
   return screen ? <screen.SupplierScreen supplierId={supplierId} /> : null;
 }
 
-function Tabs({ open }: { open: CatalogTab }) {
+function Tabs({ page }: { page: CatalogPage }) {
   return (
-    <div class="catalog-tabs" role="tablist" aria-label="Catálogo">
-      {(['products', 'lists'] as const).map((tab) => (
+    <div class="catalog-tabs" role="tablist" aria-label={slotTexts.tabs}>
+      {tabsOf(page).map((tab) => (
         <button
-          key={tab}
+          key={tab.id}
           type="button"
           role="tab"
           class="catalog-tab"
           data-mark=""
-          aria-selected={tab === open}
-          onClick={() => openTab(tab)}
+          aria-selected={tab.open}
+          onClick={tab.choose}
         >
-          {tabNames[tab]}
+          {tab.name}
         </button>
       ))}
     </div>
@@ -70,7 +68,7 @@ export function CatalogSlot() {
   if (page.page === 'review') return <ReviewPage key={page.listId} listId={page.listId} />;
   return (
     <div class="catalog-slot">
-      <Tabs open={tabOf(page)} />
+      <Tabs page={page} />
       {page.page === 'products' ? <ProductsPage productId={page.productId} /> : <SuppliersPage />}
     </div>
   );

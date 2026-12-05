@@ -13,7 +13,7 @@ function Quick({ view }: { view: View }) {
   const { product } = view;
   return (
     <div class="product-quick" {...privateProps()}>
-      {product.lines?.quick.map((option, index) => (
+      {product.lines?.quick.map((option) => (
         <button
           key={option.margin}
           type="button"
@@ -25,7 +25,7 @@ function Quick({ view }: { view: View }) {
         >
           {option.label}
           {option.price && <span class="product-quick-price">{option.price}</span>}
-          {keys[`quick${index + 1}`] && <kbd>{keys[`quick${index + 1}`]}</kbd>}
+          {keys[option.shortcut] && <kbd>{keys[option.shortcut]}</kbd>}
         </button>
       ))}
     </div>
@@ -72,7 +72,7 @@ function Other({ view }: { view: View }) {
       >
         {texts.closeMargin}
       </button>
-      {product.shown?.margin !== null && (
+      {product.canRemoveMargin && (
         <button
           type="button"
           class="lists-button"

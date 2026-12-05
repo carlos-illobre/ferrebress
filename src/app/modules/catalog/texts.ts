@@ -40,6 +40,8 @@ export const catalogTexts = {
   sheet: 'Ficha del producto',
   choose: 'Elegí un producto',
   back: 'Productos',
+  // El nombre de la lista y de su lugar, para quien no ve la pantalla.
+  list: 'Productos',
   code: 'Código',
   barcode: 'Código de barras',
   noBarcode: 'Sin código de barras',
@@ -59,7 +61,6 @@ export const catalogTexts = {
   fromList: (date: string) => `De la lista del ${shownDate(date)}`,
   gone: 'Dado de baja',
   goneSince: (date: string) => `Dado de baja desde la lista del ${shownDate(date)}`,
-  goneByList: 'Dado de baja: una lista lo dejó de traer',
   goneWithSupplier: 'Dado de baja: su proveedor se dio de baja',
   howCost: 'Así se calcula',
   steps: {

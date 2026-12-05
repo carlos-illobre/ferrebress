@@ -33,7 +33,7 @@ function remember(what: string): void {
   steps.length = Math.min(steps.length, keptSteps);
 }
 
-// Lo privado (un nombre, un correo) no entra en los pasos: ni lo que está dentro de algo marcado,
+// Lo privado (un nombre, un correo, un costo o un margen) no entra en los pasos: ni lo que está dentro de algo marcado,
 // ni un botón que lleva algo marcado adentro (el renglón de una persona).
 const isPrivate = (target: Element) =>
   !!target.closest('[data-private]') || !!target.querySelector('[data-private]');

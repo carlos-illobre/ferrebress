@@ -1,5 +1,6 @@
 // El rendimiento del catálogo con 100.000 productos (07 · R3.3, E15; diseño de 07, § 10): armar el
-// índice, buscar, la memoria del índice, buscar por la ruta, contar para el redondeo y recalcular. La
+// índice, buscar, la memoria del índice, las marcas, buscar por la ruta, contar para el redondeo y
+// recalcular. La
 // base de pruebas (PGlite) es más lenta que PostgreSQL: lo que pasa acá pasa con más margen en el
 // servidor. Imprime cada medida para anotarla.
 import { setFlagsFromString } from 'node:v8';
@@ -77,6 +78,23 @@ describe('el rendimiento del catálogo, con 100.000 productos', () => {
     for (const text of ['tornillo', 'torn hexag', 'tornilo', 'arandela plana 5', 'C77', ''])
       expect((await timed(`buscar «${text}»`, () => index.search({ text }))).ms).toBeLessThan(100);
     expect(index.search({ text: 'tornilo' }).ids.length).toBeGreaterThan(0);
+  });
+
+  it('las marcas: menos de 5 ms; la primera después de que cambia una, menos de 200 ms', async () => {
+    // Una marca distinta cada cinco productos: muchas más que en una ferretería de verdad.
+    const docs = (await pagesData(db).docs()).map((doc, n) => ({
+      ...doc,
+      brand: `Marca ${n % (products / 5)}`,
+    }));
+    const index = createSearchIndex(docs);
+    const { ms: first } = await timed('las marcas, la primera vez', () =>
+      index.brands('marca 1', 20),
+    );
+    const { ms: next } = await timed('las marcas, las siguientes', () =>
+      index.brands('marca 2', 20),
+    );
+    expect(first).toBeLessThan(200);
+    expect(next).toBeLessThan(5);
   });
 
   it('poner al día el índice no frena: un producto, al instante; una lista grande, de a pedazos', async () => {

@@ -1,7 +1,6 @@
 // Lo que la vista necesita de la página y no puede hacer sola (ADR-019): ir a una parte de la
 // pantalla, seguir lo que marca el teclado, avisar cuando algo entra a la vista y lo que frena todo
-// encima de la aplicación. Es el único
-// lugar de la vista que toca document.
+// encima de la aplicación. Es el único lugar de la vista que toca document.
 import type { RefObject } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 import { useCurrent } from '../current.ts';
