@@ -49,7 +49,8 @@ pantallas son las de [07](../../chapters/07-catalog/screens.md) y
 artículos: **un UPC-A de 12 números es el mismo código que el EAN-13 con un 0 adelante**. Un lector lo
 puede dar de una forma y la lista traerlo de la otra; sin esto, escanear un artículo importado diría
 «Ningún producto tiene el código». En el índice, un código de 12 números entra también con el 0, y uno
-de 13 que empieza con 0, también sin él; `barcode_key` guarda la forma de 13. Queda en
+de 13 que empieza con 0, también sin él; `barcode_key` guarda la forma de 13. Solo cuentan los dígitos
+del 0 al 9, no otros números de Unicode. Queda en
 `src/shared/search/words.ts` (`codeForms`), sin tecnología, con sus pruebas. Es una pregunta para
 Carlos (§ 12, 1).
 
@@ -61,14 +62,15 @@ Las formas y los errores, en `src/shared/contracts/catalog.ts`.
 
 | Ruta | Qué cambia | Consultas |
 |---|---|---|
-| `POST /api/catalog/products/:id/barcode` | Nueva. `{ before: string \| null, value: string \| null, manual?: boolean }`. Con «Cambiar los datos de un producto» (R7.2), el mismo límite por persona que los otros cambios. `value` es `^[A-Za-z0-9]{4,32}$` o `null` («Sacar el código»); otra cosa, `400 invalid-barcode` (E42). Contesta como los otros cambios: el renglón, `409 product-changed`, `409 list-applying`, `404` | Las 4 de los otros cambios, más abrir y confirmar |
+| `POST /api/catalog/products/:id/barcode` | Nueva. `{ before: string \| null, value: string \| null, manual?: boolean }`, con `before` de hasta 64 caracteres. Con «Cambiar los datos de un producto» (R7.2), el mismo límite por persona que los otros cambios. `value` es `^[A-Za-z0-9]{4,32}$` o `null` («Sacar el código»); otra cosa, `400 invalid-barcode` (E42). `manual: false` («Deshacer» hacia el de la lista) se acepta solo si `value` es el `barcode_from_list` de ahora, y entonces vale aunque tenga signos; si no, `400`. Contesta como los otros cambios: el renglón, `409 product-changed`, `409 list-applying`, `404` | Las 4 de los otros cambios, más abrir y confirmar |
 | `GET /api/catalog/products/:id` | La ficha suma `barcodeManual` y `sameBarcode`: hasta 3 productos con el mismo `barcode_key` (`{ id, description, discontinued }`), dados de baja también (R7.4, E43) | Una más, por el índice |
 | `GET /api/catalog/products` | La página suma `byCode`: cuántos productos tienen entero el código escrito (R7.5, R7.6). Sale del índice, con el resto del resultado, y queda con él el minuto por sesión | Ninguna más |
 
 - **La regla del cambio** se suma a `rules/changes.ts` como un `Change` más (`field: 'barcode'`):
   choca si `before` no es el de ahora (comparado tal cual, con `null`), es `same` si no cambia, y
-  escribe `{ kind: 'barcode', barcode, manual }` con `manual` en `true` salvo «Deshacer», que manda
-  el que había (R7.3, E41). No cambia el precio: `pricedAfter` no lo mira.
+  escribe `{ kind: 'barcode', barcode, manual }` con `manual` en `true` salvo «Deshacer» hacia el de
+  la lista (R7.3, E41). Quien cambia no puede marcar como «de la lista» un código que la lista no trajo:
+  la próxima lista lo pisaría. No cambia el precio: `pricedAfter` no lo mira.
 - **La escritura** (`data/changes.ts`) pone `barcode`, `barcode_manual` y `barcode_key` en la misma
   sentencia.
 - **Se guarda como se escribió,** sin espacios alrededor: el lector y quien lo tipea lo dan igual que
@@ -116,11 +118,12 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
   llega la página de ese texto: con `byCode` 1, se abre la ficha de ese producto (en la computadora,
   al lado; en el celular, en su lugar); con más de 1, nada más; con 0, el aviso «Ningún producto
   tiene el código …» con «Cargarlo a un producto» si la persona tiene «Cambiar los datos de un
-  producto». Escribir otra letra saca la marca.
+  producto» y el código cumple R7.1 (si no, solo el aviso). Escribir otra letra saca la marca.
 - **Enter en la búsqueda** (R7.6, E47) hace lo mismo que lo leído con `byCode` 1, con la página que ya
   llegó para ese texto; si todavía no llegó, espera esa. Con 0 o con varios, Enter no hace nada nuevo
   (no hay aviso: un texto escrito a mano no es un código leído).
-- **El modo de cargarlo** es un valor espejado (`catalog.assign`, el código o nada): pone la búsqueda
+- **El modo de cargarlo** es un valor espejado (`catalog.assign`, un código que cumple R7.1 o nada, con
+  ese esquema): pone la búsqueda
   vacía con «Elegí a qué producto cargarle el código …» y «Cancelar». Elegir un producto manda el
   cambio de código con `before` igual al de su renglón, abre su ficha con «Deshacer» y sale del modo.
   Esc o «Cancelar» salen sin cambiar nada. Lo hace solo quien elige: el otro lado lo ve por el espejo.
@@ -142,6 +145,13 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
   `BrowserMultiFormatReader` y esos formatos como pista. El QR queda como está.
 - **Code 39 no tiene dígito de control:** se toma recién cuando dos cuadros seguidos leen lo mismo.
   Los otros cinco lo tienen y se toman al primero.
+- **Lo leído se comprueba:** que su formato sea uno de los pedidos (el que dice el detector, no solo la
+  pista que se le dio) y que sean de 1 a 64 caracteres ASCII imprimibles (0x20 a 0x7E): ni caracteres
+  de control ni los que dan vuelta el texto.
+- **Apagar es apagar:** ZXing lee un cuadro por vez desde el ciclo de `scan` (no con `decodeOnce`, que
+  reintenta sin fin) y se lo cierra con `reset()`; después de apagada, nada avisa un código. Se apaga
+  también al ocultarse la pestaña y a los `camera.openMaxMs` (2 minutos) sin leer nada. Vale también
+  para el QR de la entrada y del vínculo, que hoy tienen ese mismo problema.
 - La cámara no le pide nada al servidor (R9.1): lee sin internet.
 
 ### El pedido, `modules/device-link/reader/`
@@ -149,8 +159,8 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 El lector es del capítulo 03 y lo usa cualquier pantalla. Sale por `device-link/index.ts` (lo único
 que otro módulo puede importar), con `useReader(place, onCode)`:
 
-- **El valor espejado `reader`:** `{ place, by, nonce, code }` o nada. `place` dice para qué es (la
-  búsqueda o la caja del código de la ficha, hasta 40 letras), `by` qué lado lo pidió, `nonce` un
+- **El valor espejado `reader`:** `{ place, by, nonce, code }` o nada. `place` dice para qué es, de una
+  lista cerrada (la búsqueda, o la caja del código de la ficha con el `id` de ese producto), `by` qué lado lo pidió, `nonce` un
   número al azar de ese pedido y `code` lo leído (hasta 64 caracteres imprimibles). Se registra con la
   pantalla: cambiar de pantalla lo cierra en los dos (R9.6).
 - **Qué ve cada lado** (`ReaderView`, sin tecnología, de `reader/view.ts`), según quién lo pidió, en
@@ -165,15 +175,21 @@ que otro módulo puede importar), con `useReader(place, onCode)`:
 | `unlinked` | La computadora, sin celular vinculado | Que el lector es la cámara del celular, «Vincular el celular» (abre el detalle del vínculo) y la caja para tipear |
 | `blocked` | La cámara no se pudo abrir | «No se puede usar la cámara» y cómo dar el permiso en ese navegador (R9.4); la caja sigue |
 
-- **Lo leído** lo escribe el celular en `code`. **Solo el lado `by`** llama a `onCode`, una vez por
-  `nonce`, y cierra el lector en los dos (R9.2). Lo tipeado en la caja, en cualquiera de los dos, se
+- **Lo leído** lo escribe el celular en `code`. **Solo el lado que pidió** llama a `onCode`, una vez,
+  y cierra el lector en los dos (R9.2). Lo que viaja en el espejo lo puede escribir cualquiera de los
+  dos lados, así que no prueba quién pidió: quien pide guarda `{ place, nonce }` en su propia memoria,
+  fuera del espejo, y usa un `code` solo si llega con ese mismo pedido y con el vínculo conectado.
+- **El pedido de la caja es de un producto:** elegir otro producto, o cerrar la ficha, cierra el
+  lector. Lo leído se guarda con el `before` que se vio al pedirlo: si el producto cambió mientras
+  tanto, es el choque de siempre (R1.5). Lo tipeado en la caja, en cualquiera de los dos, se
   escribe igual en `code`.
 - **Cerrar** (la ×, Esc o «Cancelar», en cualquiera de los dos) borra el valor: se cierra en los dos
   (R9.6).
 - **El pedido que espera** (`waiting`) es el valor que ya está: al conectarse, el celular recibe la
-  foto del espejo, va a la pantalla de la computadora (R6.3) y ve `asked`.
-- **«Abrir la cámara»** existe porque el navegador del celular pide un toque de la persona para
-  prender la cámara la primera vez; en el celular que lo pide él, el toque es «Escanear».
+  foto del espejo, va a la pantalla de la computadora (R6.3) y ve `asked`. Vence a los
+  `reader.waitMs` (10 minutos): se cierra solo.
+- **La cámara se prende siempre con un toque en el celular:** «Abrir la cámara» con un pedido de la
+  computadora, «Escanear» si lo pide el celular. Un pedido de la computadora nunca la prende solo.
 
 ### Las vistas
 
@@ -213,12 +229,14 @@ que otro módulo puede importar), con `useReader(place, onCode)`:
     de R9.1 (un QR no entra) y hasta 64 caracteres imprimibles; se muestra siempre como texto y nunca
     se abre como dirección;
   - el valor espejado `reader`: con su esquema estricto (el espejo descarta lo que no tiene su forma);
-    `place` es uno de una lista cerrada. **Un lado solo usa un código para un pedido suyo** (su `by` y
-    su `nonce`): el otro dispositivo no puede hacer que se guarde un código que nadie pidió.
+    `place` es uno de una lista cerrada. **Un lado solo usa un código para un pedido suyo,** que
+    guarda en su memoria y no en el espejo (§ 5): el otro dispositivo no puede hacer que se guarde un
+    código que nadie pidió, ni en otro producto que el del pedido;
+  - `manual: false` solo vale para volver al código que trajo la lista (§ 3).
 - **Los repetidos** dicen la descripción de otro producto: cualquiera con sesión ya la ve en el
   catálogo. No dicen nada de costos.
-- **La cámara:** se prende solo con un toque de la persona y se apaga al cerrar el lector, al leer, al
-  cambiar de pantalla y al ocultarse la pestaña. Ningún cuadro sale del celular: viaja solo el texto
+- **La cámara:** se prende solo con un toque de la persona, cada vez, y se apaga al cerrar el lector,
+  al leer, al cambiar de pantalla, al ocultarse la pestaña y a los 2 minutos sin leer. Ningún cuadro sale del celular: viaja solo el texto
   leído.
 - **Límites:** los cambios de código cuentan en el mismo límite por persona que los otros cambios
   del catálogo (diseño de 07, § 9). La búsqueda, el suyo.
@@ -250,7 +268,7 @@ que otro módulo puede importar), con `useReader(place, onCode)`:
 | E49 | La ruta sin el permiso: `403`, nada cambia, queda rechazado |
 | E50 | La auditoría del cambio y su texto en Quién hizo qué |
 | 03 · E47 a E55 | `reader/view.ts` en cada estado; `useReader` con dos espejos conectados (como las pruebas del espejo): el pedido de la computadora, lo leído en el celular usado solo por la computadora, cerrar de un lado, el pedido que espera y llega al conectar; `scanner.ts` con los formatos, el respaldo de ZXing y la doble lectura de Code 39 |
-| Seguridad | Un código fuera de R7.1 no llega a la base; un `reader` sin su forma no entra; un `code` con otro `nonce` no se usa |
+| Seguridad | Un código fuera de R7.1 no llega a la base; `manual: false` con un código que no es el de la lista da `400`; un `before` de más de 64 da `400`; un `reader` sin su forma no entra; un `code` para un pedido que este lado no hizo, o reescrito por el otro con otro `nonce` o `place`, no se usa; elegir otro producto con el lector abierto lo cierra; un pedido de la computadora no prende la cámara sin el toque; después de cerrar, ZXing no avisa nada y no queda leyendo; lo leído con caracteres de control, U+202E o de otro formato no entra; `catalog.assign` con un código fuera de R7.1 no entra; `codeForms` con dígitos que no son 0 a 9 |
 | Capturas | La ficha con código, sin código, a mano y con un repetido; «Ningún producto tiene el código»; el modo de cargarlo; el lector en sus estados, en la computadora y en el celular |
 
 Las de punta a punta, si hacen falta (el espejo del lector entre dos navegadores), se le justifican a
@@ -284,3 +302,7 @@ Carlos antes de escribirlas.
 5. **Code 39 con signos:** ese formato admite «-», «.», espacio y otros. Uno leído con signos no se puede
    cargar (R7.1); en la búsqueda se encuentra igual, porque buscar no mira los signos. La alternativa es
    sacarle los signos al cargarlo.
+6. **Los topes de tiempo del lector** (revisión de seguridad, 5 y 7): la cámara se apaga sola a los 2
+   minutos sin leer nada, y un pedido de la computadora que espera al celular se cierra a los 10
+   minutos. Sin topes, la cámara puede quedar prendida en un celular olvidado y un pedido viejo
+   aparecer horas después.
