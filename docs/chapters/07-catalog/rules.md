@@ -7,11 +7,13 @@ no trae (la unidad, el IVA si se cambia a mano y el margen) y calcula el precio.
 Se construye en tres etapas (roadmap): **a. Catálogo base**, en dos partes, **a1. el servidor y
 buscar** (este documento) y **a2. las pantallas** (la lista, la ficha y el teclado, en
 `screens.md`); **b. Código y foto**, en dos partes, **b1. el código de barras** (sección 7) y **b2. la
-foto**; y **c. Duplicados e historia**, que se escriben cuando les toque.
+foto**, a su vez en dos: **b2a. la foto desde el mismo dispositivo** (sección 8) y **b2b. que la
+computadora se la pida al celular** (con las fotos de 03); y **c. Duplicados e historia**, que se
+escriben cuando les toque.
 Lo que Carlos ya confirmó de la etapa c está en el [resumen](summary.md).
 
 **Estado:** a1, reglas aprobadas y programadas; a2, las [pantallas](screens.md), aprobadas, en el
-diseño técnico; b1, aprobada; b2 y c, por escribir.
+diseño técnico; b1, aprobada; b2a, escrita, para aprobar; b2b y c, por escribir.
 
 **Lo que no está acá, y por qué:**
 
@@ -87,8 +89,8 @@ diseño técnico; b1, aprobada; b2 y c, por escribir.
   esperan: una lista que haría pasar ese número no se aplica, y lo dice (08 · R7.7). Los dados de baja
   no cuentan.
 - **R3.4** **Sin nada escrito,** en orden alfabético (hasta que exista Vender, que puede ordenar por lo
-  más vendido). Se filtra por marca, por «Sin precio» y por «Dados de baja». Arriba se ve cuántos
-  productos hay y cuántos están sin precio.
+  más vendido). Se filtra por marca, por «Sin precio», por «Dados de baja» y por «Sin foto» (R8.7).
+  Arriba se ve cuántos productos hay, cuántos están sin precio y cuántos sin foto.
 
 ## 4. Quién ve qué
 
@@ -100,13 +102,14 @@ diseño técnico; b1, aprobada; b2 y c, por escribir.
   diciendo qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué
   (05 · R1.2).
 - **R4.3** **Dos permisos nuevos,** en el grupo «Catálogo»: «Cambiar márgenes» (incluye «Ver costos»)
-  y «Cambiar los datos de un producto» (la unidad, el IVA y el código de barras). Como todo permiso nuevo, se le suman solos al rol
+  y «Cambiar los datos de un producto» (la unidad, el IVA, el código de barras y la foto). Como todo permiso nuevo, se le suman solos al rol
   Administrador (02 · R7.4).
 
 ## 5. Quién hizo qué
 
-- **R5.1** **Cada cambio de margen, de unidad, de IVA y de código de barras de un producto** va a Quién hizo qué, con quién
-  lo hizo, el producto y el valor de antes y el de después, en el grupo «Catálogo».
+- **R5.1** **Cada cambio de margen, de unidad, de IVA, de código de barras y de foto de un
+  producto** va a Quién hizo qué, con quién lo hizo, el producto y el valor de antes y el de después,
+  en el grupo «Catálogo». De la foto, si se puso, se cambió o se sacó, sin la imagen (R8.2).
 
 ## 6. El espejo y sin conexión
 
@@ -143,6 +146,46 @@ diseño técnico; b1, aprobada; b2 y c, por escribir.
   ficha. Así anda también un lector por USB, que escribe el código y aprieta Enter.
 - **R7.7** **Sin conexión,** lo leído queda escrito en la búsqueda, en gris como todo (R6.2), y se
   busca solo cuando vuelve. Cargar un código no se puede (R6.2).
+
+## 8. La foto
+
+- **R8.1** **Un producto tiene a lo sumo una foto,** para reconocerlo en el mostrador. La pone una
+  persona: ninguna lista trae fotos ni las toca.
+- **R8.2** **Ponerla, cambiarla o sacarla** pide «Cambiar los datos de un producto». Se guarda al
+  elegirla, sin confirmar, con «Deshacer» durante 5 segundos (R1.4), que deja la foto de antes o el
+  producto sin foto. Pasado eso, la foto de antes se borra y no se recupera. «Quitar la foto» lo deja
+  sin foto, también con «Deshacer». Dos personas a la vez: R1.5, con la foto nueva ya en la ficha.
+- **R8.3** **De dónde sale:**
+  - en el celular, «Sacar la foto» abre la cámara propia del teléfono (con su enfoque, su flash y su
+    «repetir») y, al aceptarla, queda puesta (con una foto ya puesta, dice «Sacar otra foto»); «Elegir de la galería» usa una que ya está en el
+    celular;
+  - en la computadora, se elige un archivo, se lo arrastra a la ficha o se pega una imagen copiada
+    con Ctrl + V (por ejemplo, de la página del fabricante);
+  - que la computadora se la pida al celular es de b2b.
+- **R8.4** **Se acepta una foto JPEG, PNG o WebP de hasta 20 MB.** Otra cosa no se guarda, no cambia
+  nada y dice «Una foto JPEG, PNG o WebP de hasta 20 MB». Una foto HEIC (la de un iPhone elegida de la
+  galería) dice «Ese formato no se puede usar: sacala con la cámara», que la entrega en JPEG. Un
+  archivo que dice ser una imagen y no se puede leer dice «No se pudo leer la foto».
+- **R8.5** **Se guarda como sale, sin edición:** derecha según cómo se sostuvo el celular, sin
+  recortar ni girar a mano. Se guarda achicada, en dos tamaños: la de la ficha y una miniatura
+  cuadrada, recortada al centro, para la lista. De lo que trae el archivo se guarda solo la imagen:
+  ni el lugar donde se sacó, ni el modelo del celular, ni la fecha.
+- **R8.6** **Dónde se ve,** con solo la sesión (R4.1): la miniatura en cada renglón de la lista y la
+  foto en la ficha; tocarla la abre a pantalla completa, y Esc o «atrás» la cierra. Sin foto, la ficha
+  dice «Sin foto» y el renglón deja su lugar vacío, así los renglones quedan alineados.
+- **R8.7** **El filtro «Sin foto»** se combina con todos: con la marca, con «Sin precio» y con
+  «Dados de baja». Arriba se suma cuántos están sin foto: «30 productos · 4 sin precio · 12 sin
+  foto», con la marca y los filtros elegidos.
+- **R8.8** **Mientras se sube,** la ficha muestra el avance y no deja poner otra; si se corta la
+  conexión o el servidor no la recibe, dice «No se pudo guardar. Probá de nuevo.» y la foto queda como
+  estaba. Si se elige otro producto mientras sube, la subida sigue y la foto queda en el producto
+  para el que se eligió.
+- **R8.9** **Sin conexión** se ve la foto que ya se había visto, en gris como todo (R6.2), y poner una
+  no se puede. Con el celular y la computadora vinculados, la foto nueva se ve en los dos (R6.1).
+- **R8.10** **Un producto dado de baja** se puede fotografiar igual (R1.6).
+- **R8.11** **Con el teclado (computadora):** Alt + O lleva a la foto de la ficha, Enter elige un
+  archivo, y con un producto elegido Ctrl + V pega como su foto una imagen copiada (un texto copiado se
+  pega como siempre, donde está el cursor).
 
 ## Escenarios
 
@@ -265,6 +308,47 @@ diseño técnico; b1, aprobada; b2 y c, por escribir.
   aplica una con esa columna y la celda vacía, queda sin código.
 - **E55** **Dado** el filtro de la marca Bremen, **cuando** se escanea el código de un producto de otra
   marca, **entonces** se abre su ficha.
+
+### La foto (b2a)
+
+- **E56** **Dado** un producto sin foto y quien tiene «Cambiar los datos de un producto» en el
+  celular, **cuando** toca «Sacar la foto» y acepta la que sacó, **entonces** queda puesta, con
+  «Deshacer», y se ve en su renglón y en su ficha.
+- **E57** **Dado** un producto con foto, **cuando** se le pone otra y se toca «Deshacer» antes de los 5
+  segundos, **entonces** vuelve la de antes; **y si** se dejan pasar, la de antes ya no se puede
+  recuperar.
+- **E58** **Dado** un producto con foto, **cuando** se toca «Quitar la foto», **entonces** queda sin
+  foto, con «Deshacer», y la ficha dice «Sin foto».
+- **E59** **Dado** la ficha en la computadora, **cuando** se copia una imagen de una página y se
+  aprieta Ctrl + V, **entonces** queda como la foto del producto elegido; **y cuando** se arrastra un
+  archivo JPEG a la ficha, también.
+- **E60** **Dado** la ficha, **cuando** se elige un PDF, un archivo de 21 MB o un texto con nombre
+  «.jpg», **entonces** no cambia nada y dice «Una foto JPEG, PNG o WebP de hasta 20 MB» (o «No se
+  pudo leer la foto», el del texto).
+- **E61** **Dado** el celular, **cuando** se elige de la galería una foto HEIC, **entonces** no cambia
+  nada y dice «Ese formato no se puede usar: sacala con la cámara».
+- **E62** **Dado** una foto sacada con el celular de costado y con su ubicación guardada, **cuando** se
+  pone, **entonces** se ve derecha y lo guardado no tiene la ubicación.
+- **E63** **Dado** quien no tiene «Cambiar los datos de un producto», **cuando** mira la ficha,
+  **entonces** ve la foto y no tiene cómo cambiarla; **y cuando** le manda una foto al servidor, la
+  rechaza sin cambiar nada (R4.2).
+- **E64** **Dado** 30 productos, 12 de ellos sin foto y 4 de esos sin precio, **cuando** se eligen
+  «Sin foto» y «Sin precio», **entonces** quedan los 4; y sin filtros, arriba dice «30 productos · …
+  · 12 sin foto».
+- **E65** **Dado** una foto que se está subiendo, **cuando** se corta la conexión, **entonces** dice
+  «No se pudo guardar. Probá de nuevo.» y el producto queda con la foto de antes.
+- **E66** **Dado** una foto que se está subiendo para «Martillo», **cuando** se elige otro producto,
+  **entonces** la foto queda en «Martillo» y no en el elegido.
+- **E67** **Dado** dos personas con la ficha de «Martillo» abierta, **cuando** la primera le pone una
+  foto y después la segunda otra, **entonces** queda la primera y a la segunda se le dice «Lo cambió
+  otra persona recién», con la foto nueva a la vista.
+- **E68** **Dado** el celular y la computadora vinculados, **cuando** el celular le pone una foto al
+  producto que muestran, **entonces** la computadora la ve sin hacer nada.
+- **E69** **Dado** un cambio de foto, **cuando** se abre Quién hizo qué, **entonces** dice quién, qué
+  producto y si la puso, la cambió o la sacó.
+- **E70** **Dado** la ficha en la computadora, **cuando** se aprieta Alt + O y Enter, **entonces** se
+  abre para elegir un archivo; **y cuando** se toca la foto, se ve a pantalla completa y Esc la
+  cierra.
 
 ### Las pantallas (a2)
 

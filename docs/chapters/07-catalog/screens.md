@@ -4,7 +4,8 @@ Qué muestra cada pantalla y qué se puede hacer en ella, por su funcionalidad. 
 la vista es provisoria y se puede cambiar sin tocar la lógica (constitución, «Cómo se trabaja»).
 Las reglas están en [rules.md](rules.md); acá se nombran por su número.
 
-**Estado:** a2, aprobadas y programadas; lo del código de barras (b1), aprobadas. Van enteras, sin
+**Estado:** a2, aprobadas y programadas; lo del código de barras (b1), aprobadas; lo de la foto
+(b2a), escrito, para aprobar. Van enteras, sin
 dividir: la lista y la ficha son una sola pantalla en la computadora.
 
 Valen para todas, salvo que se diga otra cosa:
@@ -19,8 +20,8 @@ Valen para todas, salvo que se diga otra cosa:
   producto».
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso, y sin
   «Ver costos» no hay margen, costo, proveedor ni «Así se calcula» (R4.1).
-- **Fuera de esta etapa:** la foto (b2), el stock (capítulo 09), «Agregar a la
-  venta» (Vender) y elegir entre varios proveedores (c).
+- **Fuera de esta etapa:** pedirle la foto al celular desde la computadora (b2b), el stock (capítulo
+  09), «Agregar a la venta» (Vender) y elegir entre varios proveedores (c).
 
 ## 1. Catálogo → Productos
 
@@ -31,14 +32,16 @@ segunda opción de Catálogo.
 
 - Una caja para buscar (R3.1, R3.2), que busca mientras se escribe, esperando un momento entre letra
   y letra para no pedir una vez por cada una, con «Escanear» al lado (el lector, 03 · pantalla 2).
-- Los filtros: por marca, «Sin precio» y «Dados de baja» (R3.4, R1.6). La marca se elige en una caja
-  que sugiere las del catálogo mientras se escribe, y se combina con cualquiera de los otros dos;
-  «Sin precio» y «Dados de baja» no van juntos: elegir uno saca el otro.
-- Arriba, cuántos productos hay y cuántos están sin precio: «30 productos · 4 sin precio» (E16); con
-  una marca elegida, los de esa marca. Con «Dados de baja», cuántos dados de baja hay: «12 dados de
+- Los filtros: por marca, «Sin precio», «Dados de baja» y «Sin foto» (R3.4, R1.6, R8.7). La marca se
+  elige en una caja que sugiere las del catálogo mientras se escribe, y se combina con cualquiera de
+  los otros; «Sin precio» y «Dados de baja» no van juntos: elegir uno saca el otro. «Sin foto» va
+  con todos.
+- Arriba, cuántos productos hay, cuántos están sin precio y cuántos sin foto: «30 productos · 4 sin
+  precio · 12 sin foto» (E16, R8.7); con una marca elegida, los de esa marca. Con «Dados de baja», cuántos dados de baja hay: «12 dados de
   baja», también con la marca.
 - Los productos, en el orden de R3.2 con algo escrito y en orden alfabético sin nada (R3.4), cada uno
-  con su descripción, su marca, su código y su precio de venta con los decimales del paso (R2.3), o
+  con su miniatura (o su lugar vacío, sin foto: R8.6), su descripción, su marca, su código y su
+  precio de venta con los decimales del paso (R2.3), o
   «sin precio» o «sin costo» (R2.4), igual para todos: elegir el margen se hace en la ficha. Con «Ver
   costos», también su margen.
 - De a 50: al llegar al final de la lista se trae la página siguiente sola.
@@ -78,6 +81,7 @@ segunda opción de Catálogo.
 
 **Muestra:**
 
+- Su foto, o «Sin foto» (R8.6). Tocarla la abre a pantalla completa; Esc o «atrás» la cierra.
 - Su descripción, su marca, el código de su proveedor y su código de barras, o «Sin código de
   barras». Si lo cargó alguien a mano, lo dice. Si otro producto tiene el mismo código: «También lo
   tiene <descripción>», con un acceso a su ficha (R7.4).
@@ -109,7 +113,13 @@ segunda opción de Catálogo.
 - Con «Cambiar los datos de un producto» (R7.2): cargarle el código de barras, escaneándolo
   («Escanear el código») o tipeándolo en su caja (de 4 a 32 letras y números, R7.1: «Un código de 4
   a 32 letras y números»), y «Sacar el código» si tiene uno. Se guarda al cargarlo, con «Deshacer».
-- Un producto dado de baja se cambia igual (R1.6).
+- Con «Cambiar los datos de un producto» (R8.2, R8.3): ponerle la foto o cambiarla. En el celular,
+  «Sacar la foto» (la cámara del teléfono) y «Elegir de la galería»; en la computadora, elegir un
+  archivo, arrastrarlo a la ficha o pegar una imagen con Ctrl + V. Con una foto puesta, la cámara
+  dice «Sacar otra foto», y «Quitar la foto» la quita. Se guarda al elegirla, con «Deshacer».
+- Mientras la foto sube, el avance, y no se puede poner otra (R8.8). Si no es una foto que sirve, el
+  mensaje de R8.4.
+- Un producto dado de baja se cambia igual (R1.6, R8.10).
 - Si otra persona lo cambió recién: «Lo cambió otra persona recién: ahora dice <valor>», con el valor
   nuevo ya en la ficha (R1.5, E04).
 - Si una lista de su proveedor se está aplicando y el cambio no tuvo su turno: «Se está aplicando una
@@ -128,3 +138,5 @@ segunda opción de Catálogo.
 - F1 pliega y despliega «Así se calcula».
 - Alt + K lleva a la caja del código de barras: Enter guarda, Esc vuelve a la búsqueda y, con el
   cursor ahí, Alt + E lo escanea con el celular.
+- Alt + O lleva a la foto: Enter elige un archivo. Ctrl + V, con una imagen copiada, la pone como foto
+  del producto elegido (R8.11).

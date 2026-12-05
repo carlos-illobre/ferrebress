@@ -6,7 +6,8 @@ Productos, proveedores, costo, margen, precio, búsqueda y la ficha del producto
 **Estado:** etapa a hecha, en dos partes: **a1**, el servidor y buscar, con sus [reglas](rules.md)
 aprobadas; **a2**, las pantallas (Productos y la ficha, con las pestañas Productos · Listas). Carlos
 probó las dos. Etapa b, en dos partes: **b1**, el código de barras, con sus reglas (sección 7)
-aprobadas; **b2**, la foto, por escribir. Abajo, lo confirmado que no está en las reglas (sobre todo,
+aprobadas; **b2**, la foto, en dos: **b2a**, desde el mismo dispositivo, con sus reglas (sección 8)
+escritas, para aprobar; **b2b**, que la computadora se la pida al celular, por escribir. Abajo, lo confirmado que no está en las reglas (sobre todo,
 de la etapa c).
 
 ## Lo confirmado
@@ -60,6 +61,12 @@ de la etapa c).
   y si es ninguno ofrece cargárselo a uno (si lo tiene un dado de baja, lo dice). Un UPC-A y su
   EAN-13 con un 0 adelante son el mismo código. Una lista sin la columna del código no lo toca. Enter con un código entero hace lo mismo (un lector por
   USB anda). Sin conexión, lo leído queda escrito hasta que vuelve.
+- **La foto (b2a):** una por producto, la pone una persona (ninguna lista), con «Cambiar los datos de
+  un producto»: en el celular con su cámara o de la galería; en la computadora, eligiendo, arrastrando
+  o pegando un archivo. JPEG, PNG o WebP de hasta 20 MB, sin edición, achicada y sin los datos del
+  archivo (ubicación). Se guarda al elegirla, con «Deshacer»; la anterior se borra. Miniatura en la
+  lista, grande en la ficha y a pantalla completa al tocarla; filtro «Sin foto», que va con todos, y
+  su cuenta arriba. Alt + O lleva a la foto.
 
 - **Todo proveedor manda su lista:** sin lista no se sabe qué se va a facturar, así que no hay
   lista escrita a mano.

@@ -3,7 +3,7 @@
 El celular y la computadora de una misma persona trabajan juntos. Se construye en dos etapas
 (roadmap): **a. Vínculo y espejo** y **b. Lector de códigos y fotos** (la cámara del celular lee
 códigos y saca fotos para la computadora), que se escribe con el catálogo (capítulo 07): primero el
-lector de códigos (sección 9, con 07b1) y después las fotos (con 07b2).
+lector de códigos (sección 9, con 07b1) y después las fotos (con 07b2b, que la computadora se la pida al celular).
 
 **Estado:** etapa a, aprobada; el lector de códigos, aprobado; las fotos, por escribir.
 
