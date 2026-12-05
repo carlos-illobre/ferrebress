@@ -5,7 +5,7 @@ El celular y la computadora de una misma persona trabajan juntos. Se construye e
 códigos y saca fotos para la computadora), que se escribe con el catálogo (capítulo 07): primero el
 lector de códigos (sección 9, con 07b1) y después las fotos (con 07b2).
 
-**Estado:** etapa a, aprobada; el lector de códigos, por aprobar; las fotos, por escribir.
+**Estado:** etapa a, aprobada; el lector de códigos, aprobado; las fotos, por escribir.
 
 **La idea:** vinculados, el celular y la computadora son una sola aplicación en dos pantallas, como
 un control remoto: lo que se toca en uno se ve en el otro. Se hablan directo por el Wi-Fi del local,

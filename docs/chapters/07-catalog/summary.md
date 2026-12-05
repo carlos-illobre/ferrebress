@@ -5,8 +5,8 @@ Productos, proveedores, costo, margen, precio, búsqueda y la ficha del producto
 
 **Estado:** etapa a hecha, en dos partes: **a1**, el servidor y buscar, con sus [reglas](rules.md)
 aprobadas; **a2**, las pantallas (Productos y la ficha, con las pestañas Productos · Listas). Carlos
-probó las dos. Etapa b, en dos partes: **b1**, el código de barras, con sus reglas (sección 7) por
-aprobar; **b2**, la foto, por escribir. Abajo, lo confirmado que no está en las reglas (sobre todo,
+probó las dos. Etapa b, en dos partes: **b1**, el código de barras, con sus reglas (sección 7)
+aprobadas; **b2**, la foto, por escribir. Abajo, lo confirmado que no está en las reglas (sobre todo,
 de la etapa c).
 
 ## Lo confirmado
