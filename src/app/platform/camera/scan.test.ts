@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { camera, cleanCamera, native, zxing } from '../../testing/camera.ts';
 import { platformSettings } from '../settings.ts';
-import { scan } from './scanner.ts';
+import { scan } from './scan.ts';
 
 const every = platformSettings.camera.scanEveryMs;
 
@@ -61,7 +61,7 @@ describe('la cámara', () => {
     expect(onText).not.toHaveBeenCalled();
   });
 
-  it('device-link-R9.1: los códigos de los artículos, sin un QR', async () => {
+  it('device-link-R9.1, E48: los códigos de los artículos, sin un QR', async () => {
     vi.useFakeTimers();
     const { video } = camera();
     native(
@@ -131,7 +131,7 @@ describe('la cámara', () => {
     stop();
   });
 
-  it('si se apaga mientras se prende, cierra a quien lee apenas llega', async () => {
+  it('device-link-R9.2: si se apaga mientras se pide el permiso, apaga la cámara apenas llega', async () => {
     const { video } = camera();
     let granted: (stream: unknown) => void = () => {};
     vi.stubGlobal('navigator', {
@@ -148,9 +148,12 @@ describe('la cámara', () => {
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
     document.dispatchEvent(new Event('visibilitychange'));
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => false });
-    granted({ getTracks: () => [] });
+    const track = { stop: vi.fn() };
+    granted({ getTracks: () => [track] });
     await scanning;
-    expect(reset).toHaveBeenCalled();
+    expect(track.stop).toHaveBeenCalled();
+    // No llega a leer: ni el video ni quien lee se prenden.
+    expect(reset).not.toHaveBeenCalled();
   });
 
   it('sin cámara o sin permiso, avisa', async () => {

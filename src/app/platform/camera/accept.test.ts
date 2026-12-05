@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { accepter } from './accept.ts';
 
 describe('qué lectura se toma', () => {
-  it('device-link-R9.1: solo los formatos de los artículos; un QR no', () => {
+  it('device-link-R9.1, E48: solo los formatos de los artículos; un QR no', () => {
     const accept = accepter('products');
     expect(accept({ text: '7790001000017', format: 'ean_13' })).toBe('7790001000017');
     expect(accept({ text: 'https://x.example', format: 'qr_code' })).toBeUndefined();

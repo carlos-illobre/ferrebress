@@ -6,6 +6,7 @@ import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { mirror } from '../../../../platform/mirror/registry.ts';
 import { scannerPeer } from '../../../../platform/scanner/peer.ts';
 import { scanner, watchScanner } from '../../../../platform/scanner/scanner.ts';
+import { online } from '../../../../platform/server/api.ts';
 import { Scanner } from './Scanner.tsx';
 
 const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) AppleWebKit/605 Mobile/15E148';
@@ -20,10 +21,43 @@ const fromComputer = (value: { ask: typeof ask | null }) =>
     ]),
   );
 
-function typeCode(text: string) {
+// El botón espera lo que hace antes de soltarse: se tipea y se espera.
+async function typeCode(text: string) {
   fireEvent.input(screen.getByLabelText('O escribí el código'), { target: { value: text } });
-  fireEvent.submit(screen.getByLabelText('O escribí el código').closest('form') as HTMLElement);
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Usar el código' }));
+  });
 }
+
+// La cámara del celular, que lee esos códigos (ninguno: no lee nada).
+function phoneCamera(codes: string[]) {
+  const track = { stop: vi.fn() };
+  vi.stubGlobal('navigator', {
+    userAgent: iphone,
+    mediaDevices: { getUserMedia: vi.fn(async () => ({ getTracks: () => [track] })) },
+  });
+  vi.stubGlobal(
+    'BarcodeDetector',
+    class {
+      static getSupportedFormats = async () => [
+        ...['qr_code', 'ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39'],
+      ];
+      detect = async () => codes.map((rawValue) => ({ rawValue, format: 'ean_13' }));
+    },
+  );
+  vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
+  const was = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'srcObject');
+  Object.defineProperty(HTMLMediaElement.prototype, 'srcObject', { set() {}, configurable: true });
+  onTestFinished(() => {
+    Object.defineProperty(HTMLMediaElement.prototype, 'srcObject', was as PropertyDescriptor);
+  });
+  return track;
+}
+
+const hide = (hidden: boolean) => {
+  Object.defineProperty(document, 'hidden', { configurable: true, get: () => hidden });
+  document.dispatchEvent(new Event('visibilitychange'));
+};
 
 describe('la hoja del lector', () => {
   let stop: () => void = () => undefined;
@@ -33,16 +67,19 @@ describe('la hoja del lector', () => {
     vi.unstubAllGlobals();
   });
 
-  it('device-link-E49: en la computadora sin el vínculo, se tipea y se usa', () => {
+  it('device-link-E49: en la computadora sin el vínculo, se tipea y se usa', async () => {
     stop = watchScanner();
     render(<Scanner />);
     expect(screen.queryByRole('dialog')).toBeNull();
     const got: string[] = [];
     act(() => scanner.open('catalog.search', (code) => got.push(code)));
     expect(screen.getByRole('dialog').textContent).toContain('Escribí el código del artículo.');
-    typeCode('a‮b');
+    await typeCode('a‮b');
     expect(screen.getByText('Un código de hasta 64 letras, números o signos')).toBeTruthy();
-    typeCode('7790001000017');
+    // Enter en la caja manda lo tipeado, como el botón.
+    const box = screen.getByLabelText('O escribí el código') as HTMLInputElement;
+    fireEvent.input(box, { target: { value: '7790001000017' } });
+    fireEvent.submit(box.form as HTMLFormElement);
     expect(got).toEqual(['7790001000017']);
     expect(screen.queryByRole('dialog')).toBeNull();
   });
@@ -84,7 +121,7 @@ describe('la hoja del lector', () => {
     // Lo tipeado le contesta a la computadora, por el espejo.
     const sent: unknown[] = [];
     mirror.attach({ leader: false, over: 'direct', send: (patches) => sent.push(...patches) });
-    typeCode('7790001000017');
+    await typeCode('7790001000017');
     mirror.detach();
     expect(sent).toContainEqual(
       expect.objectContaining({
@@ -99,42 +136,44 @@ describe('la hoja del lector', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
-  it('device-link-E47: en el celular, la cámara lee un código y se cierra', async () => {
-    const track = { stop: vi.fn() };
-    vi.stubGlobal('navigator', {
-      userAgent: iphone,
-      mediaDevices: { getUserMedia: vi.fn(async () => ({ getTracks: () => [track] })) },
-    });
-    vi.stubGlobal(
-      'BarcodeDetector',
-      class {
-        static getSupportedFormats = async () => [
-          'qr_code',
-          'ean_13',
-          'ean_8',
-          'upc_a',
-          'upc_e',
-          'code_128',
-          'code_39',
-        ];
-        detect = async () => [{ rawValue: '7790001000017', format: 'ean_13' }];
-      },
-    );
-    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue(undefined);
-    const was = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'srcObject');
-    Object.defineProperty(HTMLMediaElement.prototype, 'srcObject', {
-      set() {},
-      configurable: true,
-    });
-    onTestFinished(() => {
-      Object.defineProperty(HTMLMediaElement.prototype, 'srcObject', was as PropertyDescriptor);
-    });
+  it('device-link-E47, E51: en el celular, sin internet, la cámara lee un código y se cierra', async () => {
+    phoneCamera(['7790001000017']);
+    online.set(false);
+    onTestFinished(() => online.set(true));
     stop = watchScanner();
     render(<Scanner />);
     const got: string[] = [];
     act(() => scanner.open('catalog.search', (code) => got.push(code)));
     expect(screen.getByLabelText('Escanear').className).toContain('camera-products');
     await vi.waitFor(() => expect(got).toEqual(['7790001000017']));
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('device-link-R9.2: al ocultarse la pestaña, la cámara se apaga y el pedido sigue', async () => {
+    const track = phoneCamera([]);
+    stop = watchScanner();
+    render(<Scanner />);
+    act(() => scanner.open('catalog.search', () => undefined));
+    await vi.waitFor(() => expect(screen.getByLabelText('Escanear').className).toContain('camera'));
+    await act(async () => hide(true));
+    hide(false);
+    expect(track.stop).toHaveBeenCalled();
+    expect(screen.getByRole('dialog').textContent).toContain('Escanear');
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir la cámara' }));
+    expect(screen.getByLabelText('Escanear').className).toContain('camera-products');
+  });
+
+  it('device-link-E57: a los 2 minutos sin leer, la cámara se apaga y el lector se cierra', async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => void vi.useRealTimers());
+    const track = phoneCamera([]);
+    stop = watchScanner();
+    render(<Scanner />);
+    act(() => scanner.open('catalog.search', () => undefined));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(2 * 60_000);
+    });
+    expect(track.stop).toHaveBeenCalled();
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

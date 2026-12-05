@@ -26,10 +26,9 @@ export async function scan(
   let stopped = false;
   let stream: MediaStream | undefined;
   let detector: Detector | undefined;
-  let idle: ReturnType<typeof setTimeout> | undefined;
   const stop = () => {
     stopped = true;
-    clearTimeout(idle);
+    idle.clear();
     document.removeEventListener('visibilitychange', onHidden);
     detector?.close();
     for (const track of stream?.getTracks() ?? []) track.stop();
@@ -39,15 +38,16 @@ export async function scan(
     stop();
     onEnd(why);
   };
+  const idle = idleTimer(() => end('idle'));
   const onHidden = () => document.hidden && end('hidden');
-  const wait = () => {
-    clearTimeout(idle);
-    idle = setTimeout(() => end('idle'), platformSettings.camera.openMaxMs);
-  };
   document.addEventListener('visibilitychange', onHidden);
-  wait();
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+    // Apagada mientras se pedía el permiso: la cámara que llega tarde se apaga ahí.
+    if (stopped) {
+      stop();
+      return stop;
+    }
     video.srcObject = stream;
     await video.play();
     detector = await detectorFor(kind);
@@ -59,7 +59,7 @@ export async function scan(
         accepter(kind),
         () => stopped,
         (text) => {
-          wait();
+          idle.restart();
           onText(text);
         },
       );
@@ -68,6 +68,17 @@ export async function scan(
     onFail();
   }
   return stop;
+}
+
+// El tope sin leer nada: empieza ya y vuelve a empezar con cada lectura.
+function idleTimer(onIdle: () => void) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const restart = () => {
+    clearTimeout(timer);
+    timer = setTimeout(onIdle, platformSettings.camera.openMaxMs);
+  };
+  restart();
+  return { restart, clear: () => clearTimeout(timer) };
 }
 
 function loop(

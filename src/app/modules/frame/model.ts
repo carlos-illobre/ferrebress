@@ -30,6 +30,7 @@ export {
   useWork,
 } from './permission.ts';
 export { permissionIcons } from './permission-icons.ts';
+export { type ScannerModel, useScanner } from './scanner/use-scanner.ts';
 export { frameSettings } from './settings.ts';
 export { texts } from './texts.ts';
 export { useWaitNotice } from './wait.ts';

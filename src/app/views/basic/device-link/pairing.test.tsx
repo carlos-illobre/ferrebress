@@ -24,7 +24,7 @@ vi.mock('../../../platform/realtime/use-topic.ts', () => ({
   },
 }));
 let onText: (text: string) => void = () => undefined;
-vi.mock('../../../platform/camera/scanner.ts', () => ({
+vi.mock('../../../platform/camera/scan.ts', () => ({
   scan: vi.fn(async (_video: unknown, read: (text: string) => void) => {
     onText = read;
     return () => undefined;

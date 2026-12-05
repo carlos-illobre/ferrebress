@@ -1,7 +1,10 @@
-// La hoja del lector (pantallas de 03, § 2), sin pantallas: qué muestra según `scannerView`, la caja
-// para tipear y lo que se toca. Una sola, montada en el marco; la abre cualquier pantalla que pida
-// un código (platform/scanner/).
+// La hoja del lector (pantallas de 03, § 2), sin pantallas: qué muestra según `scannerView`, lo que
+// dice cada estado, la caja para tipear y lo que se toca. Una sola, montada en el marco; la abre
+// cualquier pantalla que pida un código (platform/scanner/). Es del marco, no del vínculo: sin él, el
+// lector es la caja para tipear y la cámara de este dispositivo; lo del otro dispositivo llega por
+// `scannerPeer`.
 import { useEffect, useState } from 'preact/hooks';
+import { productCodeMax } from '../../../platform/camera/accept.ts';
 import { isPhone } from '../../../platform/device/device.ts';
 import { scannerPeer } from '../../../platform/scanner/peer.ts';
 import { scanner as appScanner, type Scanner } from '../../../platform/scanner/scanner.ts';
@@ -37,11 +40,23 @@ export function useScanner(scanner: Scanner = appScanner, phone = isPhone()) {
   const peer = useStore(scannerPeer);
   const view = scannerView({ ...local, own: !!local.own, theirs: !!local.theirs, phone, peer });
   const open = view.state !== 'closed';
+  const t = scannerTexts;
   const model = {
     view,
     open,
     phone,
-    texts: scannerTexts,
+    texts: t,
+    // Lo que dice el estado sin la cámara, y el título de la pregunta: la de la computadora, o la
+    // propia con la cámara apagada al ocultarse la pestaña.
+    says: t.says[view.state as keyof typeof t.says],
+    askedTitle: local.own ? t.title : t.asked.title,
+    typingMax: productCodeMax,
+    camera: {
+      title: t.title,
+      tip: t.tip,
+      unavailable: phone ? t.says.blocked.short : t.says.blocked.long,
+      close: t.close,
+    },
     ...useTyping(scanner, open),
     help: view.state === 'blocked' ? permissionHelp(navigator.userAgent) : undefined,
     // Lo que lee la cámara.
@@ -49,6 +64,10 @@ export function useScanner(scanner: Scanner = appScanner, phone = isPhone()) {
     close: () => scanner.close(),
     openCamera: () => scanner.openCamera(),
     cameraFailed: () => scanner.cameraFailed(),
+    // Al ocultarse la pestaña se apaga la cámara y el pedido sigue; a los 2 minutos sin leer, se
+    // cierra (R9.2).
+    cameraEnded: (why: 'hidden' | 'idle') =>
+      why === 'hidden' ? scanner.cameraOff() : scanner.close(),
     resume: () => peer.resume?.(),
     // Vincular abre el detalle del vínculo; el pedido se cierra, para no quedar debajo.
     link() {

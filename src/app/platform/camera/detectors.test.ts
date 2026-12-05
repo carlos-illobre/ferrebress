@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { camera, cleanCamera, native, zxing } from '../../testing/camera.ts';
 import { platformSettings } from '../settings.ts';
-import { scan } from './scanner.ts';
+import { scan } from './scan.ts';
 
 const every = platformSettings.camera.scanEveryMs;
 

@@ -11,7 +11,7 @@ import { fakeServer } from './testing/fake-server.ts';
 import { withoutCatalog } from './testing/menu.ts';
 import { App } from './views/index.ts';
 
-vi.mock('./platform/camera/scanner.ts', () => ({ scan: vi.fn() }));
+vi.mock('./platform/camera/scan.ts', () => ({ scan: vi.fn() }));
 
 // Una sesión abierta sin conexión, con su entrada por confirmar.
 function enteredOffline() {

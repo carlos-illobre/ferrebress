@@ -176,10 +176,12 @@ dos capas aparte (`keyboard/`, ADR-019) y la cola sin conexión guarda comandos 
 le pide un código para un lugar suyo (`scanner.open(place, onCode)`) y lo recibe una vez, leído con la
 cámara o tipeado, de este lado o del otro dispositivo. Se espeja con `mirrorByOwner` (lo que cada lado
 pide, contesta y cierra, con el número del pedido); el pedido abierto vive en la memoria de quien
-pide, así el otro no puede hacer usar un código que nadie pidió. Cambiar de dirección lo cierra. No
-sabe de productos ni del vínculo: el estado del otro dispositivo le llega por un punto de enganche,
-`scannerPeer`, que llena el vínculo (`modules/device-link/scanner/`); sin el vínculo, solo se tipea.
-La hoja del lector se monta una vez, en el marco.
+pide, así el otro no puede hacer usar un código que nadie pidió, y su respuesta se usa solo con el
+vínculo conectado. Cambiar de dirección lo cierra. No sabe de productos ni del vínculo: el estado del
+otro dispositivo le llega por un punto de enganche, `scannerPeer`, que llena el vínculo
+(`modules/device-link/scanner/peer.ts`); sin el vínculo, el lector es la caja para tipear y la cámara
+de este dispositivo. La hoja del lector es del marco (`modules/frame/scanner/`) y se monta una vez,
+en él.
 
 ## Las conexiones
 

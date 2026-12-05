@@ -14,7 +14,6 @@ export type { PairingState } from './machine/types.ts';
 export { usePairCode } from './pairing/code.ts';
 export { useReadCode } from './pairing/useReadCode.ts';
 export type { Runtime } from './runtime.ts';
-export { type ScannerModel, useScanner } from './scanner/use-scanner.ts';
 export { deviceLinkSettings } from './settings.ts';
 export { createStrip } from './strip.ts';
 export { type Status, texts } from './texts.ts';

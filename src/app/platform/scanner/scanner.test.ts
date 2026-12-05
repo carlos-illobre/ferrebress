@@ -2,35 +2,9 @@
 // quien pidió y con su número, cerrar de cualquiera de los dos lados, cambiar de pantalla y el tope
 // de tiempo. Con dos espejos conectados, como las pruebas del espejo.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createMirror, type Mirror } from '../mirror/registry.ts';
+import { link, side, two } from '../../testing/scanner-sides.ts';
 import { platformSettings } from '../settings.ts';
-import { createStore } from '../store.ts';
-import { createScanner, scanner, watchScanner } from './scanner.ts';
-
-// Dos espejos que se pueden conectar y desconectar.
-function link() {
-  const computer = createMirror();
-  const phone = createMirror();
-  const connect = () => {
-    computer.attach({ leader: true, over: 'direct', send: (p) => phone.receive(p) });
-    phone.attach({ leader: false, over: 'direct', send: (p) => computer.receive(p) });
-  };
-  return { computer, phone, connect };
-}
-
-function side(mirror: Mirror, phone: boolean) {
-  const path = createStore({ path: '/catalog' });
-  const scanner = createScanner({ mirror, phone: () => phone, path });
-  const stop = scanner.start();
-  const got: string[] = [];
-  return { scanner, path, stop, got, onCode: (code: string) => got.push(code) };
-}
-
-function two() {
-  const mirrors = link();
-  mirrors.connect();
-  return { pc: side(mirrors.computer, false), cel: side(mirrors.phone, true), mirrors };
-}
+import { scanner, watchScanner } from './scanner.ts';
 
 describe('el lector entre los dos dispositivos', () => {
   afterEach(() => vi.useRealTimers());
@@ -119,7 +93,7 @@ describe('el lector entre los dos dispositivos', () => {
     expect(cel.scanner.state.get().theirs).toBeUndefined();
   });
 
-  it('device-link-E54: un pedido que espera llega al celular cuando se conecta', () => {
+  it('device-link-E54, E56: un pedido que espera llega al celular cuando se conecta (o se reanuda)', () => {
     const mirrors = link();
     const pc = side(mirrors.computer, false);
     pc.scanner.open('catalog.search', pc.onCode);
@@ -169,5 +143,27 @@ describe('el lector entre los dos dispositivos', () => {
     expect(scanner.state.get().own?.place).toBe('catalog.search');
     stop();
     expect(scanner.state.get().own).toBeUndefined();
+  });
+
+  it('device-link-R9.6: cambiar de pantalla cierra también el pedido del otro que se contesta', () => {
+    const { pc, cel } = two();
+    pc.scanner.open('catalog.search', pc.onCode);
+    cel.scanner.openCamera();
+    cel.path.set({ path: '/administration' });
+    expect(cel.scanner.state.get().theirs).toBeUndefined();
+    expect(pc.scanner.state.get().own).toBeUndefined();
+  });
+
+  it('device-link-R9.2: al ocultarse la pestaña la cámara se apaga y el pedido sigue', () => {
+    const { pc, cel } = two();
+    pc.scanner.open('catalog.search', pc.onCode);
+    cel.scanner.openCamera();
+    cel.scanner.cameraOff();
+    expect(cel.scanner.state.get()).toMatchObject({
+      camera: false,
+      theirs: { place: 'catalog.search' },
+    });
+    cel.scanner.openCamera();
+    expect(cel.scanner.state.get().camera).toBe(true);
   });
 });

@@ -25,7 +25,7 @@ export type ScannerInput = {
   theirs: boolean;
   phone: boolean;
   peer: ScannerPeer;
-  // Si en el celular ya se tocó «Abrir la cámara» para el pedido del otro, y si la cámara falló.
+  // Si la cámara del celular está prendida, y si falló.
   camera: boolean;
   failed: boolean;
 };
@@ -36,9 +36,9 @@ const shown = (state: ScannerState, actions: ScannerAction[] = []): ScannerView 
   actions,
 });
 
-function onPhone({ own, camera, failed }: ScannerInput): ScannerView {
+function onPhone({ camera, failed }: ScannerInput): ScannerView {
   if (failed) return shown('blocked');
-  return own || camera ? shown('camera') : shown('asked', ['openCamera']);
+  return camera ? shown('camera') : shown('asked', ['openCamera']);
 }
 
 const computerStates: Record<ScannerPeer['kind'], ScannerState> = {

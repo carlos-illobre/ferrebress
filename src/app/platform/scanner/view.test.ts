@@ -30,7 +30,9 @@ describe('lo que ve cada lado del lector', () => {
       actions: ['openCamera'],
     });
     expect(scannerView(input({ phone: true, theirs: true, camera: true })).state).toBe('camera');
-    expect(scannerView(input({ phone: true, own: true })).state).toBe('camera');
+    expect(scannerView(input({ phone: true, own: true, camera: true })).state).toBe('camera');
+    // Con la cámara apagada al ocultarse la pestaña, el pedido sigue y se vuelve a abrir con un toque.
+    expect(scannerView(input({ phone: true, own: true })).state).toBe('asked');
   });
 
   it('device-link-E50: sin cámara o sin permiso, lo dice y deja tipear', () => {

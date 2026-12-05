@@ -1,11 +1,11 @@
 // El lector de códigos (pantallas de 03, § 2): en el celular, la cámara a pantalla completa o, si lo
 // pidió la computadora, la pregunta de abrirla; en la computadora, una hoja con lo que pasa con el
 // celular. Siempre con la caja para tipear (R9.3), salvo en la pregunta. Se monta una vez, en el marco.
-import { type ScannerModel, useScanner } from '../../../../modules/device-link/model.ts';
-import { Button } from '../button/Button.tsx';
-import { Camera } from '../camera/Camera.tsx';
-import { Say } from '../say/Say.tsx';
-import { Sheet } from '../sheet/Sheet.tsx';
+import { type ScannerModel, useScanner } from '../../../../modules/frame/model.ts';
+import { Button } from '../../ui/button/Button.tsx';
+import { Camera } from '../../ui/camera/Camera.tsx';
+import { Say } from '../../ui/say/Say.tsx';
+import { Sheet } from '../../ui/sheet/Sheet.tsx';
 import './scanner.css';
 
 function Typing({ model }: { model: ScannerModel }) {
@@ -25,7 +25,7 @@ function Typing({ model }: { model: ScannerModel }) {
           onInput={(event) => model.type(event.currentTarget.value)}
           autoComplete="off"
           spellcheck={false}
-          maxLength={80}
+          maxLength={model.typingMax}
           aria-invalid={model.invalid}
           data-autofocus=""
         />
@@ -41,8 +41,8 @@ function Typing({ model }: { model: ScannerModel }) {
 function Asked({ model }: { model: ScannerModel }) {
   const t = model.texts.asked;
   return (
-    <Sheet title={t.title} onClose={model.close} className="scanner">
-      <h2>{t.title}</h2>
+    <Sheet title={model.askedTitle} onClose={model.close} className="scanner">
+      <h2>{model.askedTitle}</h2>
       <div class="scanner-foot">
         <Button look="plain" closes doing={t.cancel} onPress={model.close}>
           {t.cancel}
@@ -76,12 +76,11 @@ function Actions({ model }: { model: ScannerModel }) {
 // Sin la cámara: lo que pasa con el otro, lo que se puede hacer y la caja.
 function Says({ model }: { model: ScannerModel }) {
   const t = model.texts;
-  const says = t.says[model.view.state as keyof typeof t.says];
   return (
     <Sheet title={t.title} onClose={model.close} className="scanner">
       <h2>{t.title}</h2>
       <p class={`scanner-says scanner-${model.view.state}`}>
-        <Say words={says} />
+        <Say words={model.says} />
       </p>
       {model.help && <p class="scanner-help">{model.help}</p>}
       <Actions model={model} />
@@ -97,18 +96,18 @@ function Says({ model }: { model: ScannerModel }) {
 
 export function Scanner() {
   const model = useScanner();
-  const t = model.texts;
   if (model.view.state === 'closed') return null;
   if (model.view.state === 'asked') return <Asked model={model} />;
   if (model.view.state === 'camera')
     return (
       <Camera
         kind="products"
-        texts={{ title: t.title, tip: t.tip, unavailable: t.says.blocked.long, close: t.close }}
+        texts={model.camera}
         read={(text) => text}
         onCode={model.read}
         onClose={model.close}
         onFail={model.cameraFailed}
+        onEnd={model.cameraEnded}
       >
         <Typing model={model} />
       </Camera>

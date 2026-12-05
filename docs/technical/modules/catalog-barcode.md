@@ -183,7 +183,7 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 
 ## 5. La aplicación: el lector (03 · R9)
 
-### La cámara, `platform/camera/scanner.ts`
+### La cámara, `platform/camera/scan.ts`
 
 - `scan` recibe qué lee: `'qr'` o `'products'` (EAN-13, EAN-8, UPC-A, UPC-E, Code 128 y Code 39).
   `BarcodeDetector` se usa si `getSupportedFormats()` tiene todos los formatos pedidos; si no, ZXing con
@@ -195,9 +195,12 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 - **Lo leído se comprueba:** que su formato sea uno de los pedidos (el que dice el detector, no solo la
   pista que se le dio) y que sean de 1 a 64 caracteres ASCII imprimibles (0x20 a 0x7E): ni caracteres
   de control ni los que dan vuelta el texto.
-- **Apagar es apagar:** después de apagada, nada avisa un código. `scan` escucha `visibilitychange` y
-  se apaga al ocultarse la pestaña; también a los `camera.openMaxMs` (2 minutos) sin leer nada. Vale
-  también para el QR de la entrada y del vínculo, que hoy tienen el mismo problema con ZXing.
+- **Apagar es apagar:** después de apagada, nada avisa un código, y una cámara que llega después de
+  apagar (la persona dio el permiso tarde) se apaga apenas llega. `scan` escucha `visibilitychange` y
+  se apaga al ocultarse la pestaña; también a los `camera.openMaxMs` (2 minutos) sin leer nada, y
+  avisa por qué. La entrada y el vínculo se cierran en los dos casos; el lector, al ocultarse, solo
+  apaga la cámara: el pedido sigue y se vuelve a abrir con «Abrir la cámara» (a los 2 minutos sí se
+  cierra, E57).
 - La cámara no le pide nada al servidor (R9.1): lee sin internet.
 
 ### El pedido, `platform/scanner/`
@@ -216,20 +219,21 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
   pedido del otro (`cancel`).
 - **El pedido abierto vive fuera del espejo,** en la memoria del lado que pide: `{ nonce, place,
   onCode }`. Un `answer` del otro se usa solo si trae ese `nonce`; se usa una vez y cierra el pedido.
-  Un `answer` viejo, de otro pedido o de otra pantalla, no hace nada. No hace falta mirar si el otro
-  está conectado: lo del otro solo llega por el espejo, que corre mientras están conectados, y el
-  número descarta lo que llega en la foto al reconectarse. Los pedidos del otro que este lado ya
-  contestó o cerró no se vuelven a mostrar.
+  Un `answer` viejo, de otro pedido o de otra pantalla, no hace nada, y uno que llega con el vínculo
+  sin conectar (`scannerPeer` distinto de `connected`) tampoco: un celular cortado como perdido que
+  todavía espeja (03 · E39b) no elige el código. Los pedidos del otro que este lado ya contestó o
+  cerró no se vuelven a mostrar.
 - **Cerrar** (la ×, Esc o «Cancelar»): quien pidió pone `ask` en nada; el otro, `cancel` con ese
-  `nonce`, y quien pidió cierra al verlo. **Cambiar de pantalla** cierra el pedido: el lector escucha
-  la dirección (`platform/router.ts`), no lo que hay abierto encima (la hoja del propio lector o la
-  ficha al lado de la lista no cambian la pantalla). Un pedido que espera vence a los
+  `nonce`, y quien pidió cierra al verlo. **Cambiar de pantalla** cierra el pedido propio y el del
+  otro que se está contestando (R9.6): el lector escucha la dirección (`platform/router.ts`), no lo
+  que hay abierto encima (la hoja del propio lector no la cambia; elegir otro producto, sí, y por eso
+  cierra el pedido de la caja de la ficha). Un pedido que espera vence a los
   `scanner.waitMs` (10 minutos).
 - **Contestar desde cualquiera de los dos:** el celular, con la cámara; los dos, con la caja para
   tipear (R9.3). Si contesta el mismo lado que pidió, no pasa por el espejo.
 - **El otro dispositivo, por un punto de enganche:** `scannerPeer`, un `createStore` de la plataforma
   con `{ kind: 'none' | 'unlinked' | 'away' | 'paused' | 'connected', link?, resume? }`. Lo llena el
-  vínculo desde su carpeta `device-link/scanner/`, con su estado y sus acciones («Vincular el
+  vínculo desde su carpeta `device-link/scanner/peer.ts`, con su estado y sus acciones («Vincular el
   celular», «Reanudar»). Sin el vínculo es `none`: no se ofrece leer con otro dispositivo.
 - **Qué ve cada lado:** `scannerView` (`platform/scanner/view.ts`, puro) recibe el pedido propio, el
   `ask` del otro, si este es el celular (`isPhone`), `scannerPeer` y si la cámara falló, y devuelve el
@@ -239,7 +243,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 |---|---|---|
 | `closed` | Nadie pidió | Nada |
 | `camera` | El celular, con su propio pedido o después de «Abrir la cámara» | La cámara y la caja para tipear |
-| `asked` | El celular, con un pedido de la computadora | «La computadora quiere escanear», «Abrir la cámara» y «Cancelar» |
+| `asked` | El celular, con un pedido de la computadora, o el propio con la cámara apagada al ocultarse la pestaña | «La computadora quiere escanear» (o «Escanear», si es el propio), «Abrir la cámara» y «Cancelar» |
 | `remote` | La computadora, con su pedido y el celular conectado | «Leyendo con el celular…» y la caja para tipear |
 | `watching` | La computadora, con un pedido del celular | «Leyendo con el celular…» y la caja para tipear, que le contesta al celular |
 | `waiting` | La computadora, vinculada sin conectar (`away`) | «Abrí Ferrebress en el celular» y la caja; el pedido sigue |
@@ -252,9 +256,12 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
   computadora, «Escanear» si lo pide el celular. Un pedido de la computadora nunca la prende solo.
 - **El pedido que espera** (`waiting`) es el `ask` de la computadora: al conectarse, el celular recibe
   la foto del espejo, va a la pantalla de la computadora (R6.3) y ve `asked`.
-- **Los textos** son del capítulo 03: `device-link/scanner/texts.ts`, con cómo dar permiso a la cámara
-  según el navegador. **El modelo de la hoja** también: `device-link/scanner/use-scanner.ts` arma
-  `scannerView` con lo tipeado, y las vistas lo toman de su `model.ts`.
+- **La hoja es del marco, no del vínculo:** sus textos (`frame/scanner/texts.ts`, con cómo dar
+  permiso a la cámara según el navegador) y su modelo (`frame/scanner/use-scanner.ts`) están en el
+  módulo del marco, que es el núcleo. El modelo arma `scannerView` con lo tipeado, lo que dice cada
+  estado, el título de la pregunta, el tope de la caja y los textos de la cámara (largos o cortos), y
+  qué pasa cuando la cámara se apaga sola. Sin el vínculo, la aplicación compila y el lector es la
+  caja y la cámara de este dispositivo (ADR-020).
 - **Lo leído o tipeado se comprueba igual:** de 1 a 64 caracteres imprimibles, sin los espacios de
   los bordes (`isProductCode`, de la cámara). Lo que no, dice «Un código de hasta 64 letras, números o
   signos» y no se manda.
@@ -272,7 +279,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 | Archivo | Qué muestra |
 |---|---|
 | `views/basic/ui/camera/Camera.tsx` | Suma qué lee, lo que va debajo (la caja para tipear, R9.3), el cierre solo de `scan` y quién dice que falló; el marco ancho y bajo para los códigos de artículos |
-| `views/basic/ui/scanner/Scanner.tsx` | Nuevo: el lector según `scannerView`, en la computadora como una hoja chica sobre la pantalla y en el celular a pantalla completa. Se monta una vez, en el marco de la aplicación |
+| `views/basic/frame/scanner/Scanner.tsx` | Nuevo: el lector según `scannerView`, en la computadora como una hoja chica sobre la pantalla y en el celular a pantalla completa. Se monta una vez, en el marco de la aplicación |
 | `views/basic/catalog/Products.tsx` | «Escanear» al lado de la búsqueda, el aviso de «Ningún producto» y el modo de cargarlo |
 | `views/basic/catalog/Product.tsx` | El renglón del código, la caja, «Escanear el código», «Sacar el código» y los repetidos con su acceso («y 2 más» si hay más de 3) |
 
@@ -293,7 +300,8 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 
 - `price-lists` dice si su lector tiene la columna del código (`undefined` sin ella, `null` con la
   celda vacía, § 3); el catálogo decide si lo pone.
-- `device-link` suma `scanner/`: llena `scannerPeer` y tiene los textos del lector. Nadie lo importa.
+- `device-link` suma `scanner/peer.ts`: llena `scannerPeer`. Nadie lo importa.
+- El marco suma `scanner/`: el modelo y los textos de la hoja del lector.
 - La plataforma suma `scanner/` y `scannerPeer`; la arquitectura los anota entre los servicios y los
   puntos de enganche.
 - La auditoría suma la acción y su texto en Quién hizo qué.
@@ -369,7 +377,7 @@ Carlos antes de escribirlas.
 2. **El servidor:** `barcodeOf`, la migración, el cambio de código, las listas (con y sin la columna,
    y su vista previa), `byCodeGone`, la ficha con los
    repetidos, `byCode` en la página, «Dados de baja» por código y la auditoría. Depende de 1.
-3. `[P]` **El lector:** `platform/scanner/` con `scannerPeer`, `device-link/scanner/`, la cámara con la
+3. `[P]` **El lector:** `platform/scanner/` con `scannerPeer`, `device-link/scanner/`, `frame/scanner/`, la cámara con la
    caja para tipear y `Scanner.tsx`; la arquitectura. Depende de 1.
 4. **El catálogo:** la ficha, la búsqueda con lo leído, con Enter y con `useReconnect`, el modo de
    cargarlo, el teclado y las vistas. Depende de 2 y 3.

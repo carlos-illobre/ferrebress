@@ -3,7 +3,8 @@
 // marco ancho y bajo. Lo que lee se le pasa a `read`, que dice si es un código que le sirve; al
 // primero que sirve, se apaga y avisa. Si no hay cámara o no dan permiso, lo dice (o avisa a
 // `onFail`, si quien la usa lo dice a su modo). El botón atrás del celular la cierra, y se cierra sola
-// al ocultarse la pestaña o a los 2 minutos sin leer. Debajo, lo que se le pase (la caja para tipear).
+// al ocultarse la pestaña o a los 2 minutos sin leer (o avisa a `onEnd`, si quien la usa decide otra
+// cosa: el lector apaga la cámara al ocultarse y deja el pedido abierto). Debajo, lo que se le pase (la caja para tipear).
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useBackStep } from '../../../../platform/view/back-step.ts';
@@ -20,10 +21,21 @@ type Props = {
   onClose: () => void;
   kind?: ScanKind;
   onFail?: () => void;
+  // Se apagó sola (la pestaña se ocultó, o pasó el tiempo sin leer); si no se dice, se cierra.
+  onEnd?: (why: 'hidden' | 'idle') => void;
   children?: ComponentChildren;
 };
 
-export function Camera({ texts, read, onCode, onClose, kind = 'qr', onFail, children }: Props) {
+export function Camera({
+  texts,
+  read,
+  onCode,
+  onClose,
+  kind = 'qr',
+  onFail,
+  onEnd = onClose,
+  children,
+}: Props) {
   // vista: el video donde se ve la cámara.
   const video = useRef<HTMLVideoElement>(null);
   // vista: si la cámara no se pudo abrir, para decirlo en su lugar.
@@ -40,7 +52,7 @@ export function Camera({ texts, read, onCode, onClose, kind = 'qr', onFail, chil
         onCode(code);
       },
       () => (onFail ? onFail() : setFailed(true)),
-      { kind, onEnd: onClose },
+      { kind, onEnd },
     );
     return () => void scanning.then((stop) => stop());
   }, []);

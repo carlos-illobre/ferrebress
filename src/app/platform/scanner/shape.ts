@@ -11,9 +11,9 @@ const code = z
   .string()
   .check(z.maxLength(productCodeMax), z.refine(isProductCode, 'Un código imprimible'));
 
-export const scannerShape = z.object({
-  ask: z.nullable(z.object({ nonce, place: placeShape })),
-  answer: z.nullable(z.object({ nonce, code })),
+export const scannerShape = z.strictObject({
+  ask: z.nullable(z.strictObject({ nonce, place: placeShape })),
+  answer: z.nullable(z.strictObject({ nonce, code })),
   cancel: z.nullable(nonce),
 });
 export type Shared = z.infer<typeof scannerShape>;

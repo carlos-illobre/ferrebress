@@ -10,7 +10,7 @@ import {
   signInReply,
   startReply,
 } from './modules/sign-in/sign-in-test-kit.ts';
-import { scan } from './platform/camera/scanner.ts';
+import { scan } from './platform/camera/scan.ts';
 import { store } from './platform/device/storage.ts';
 import { navigate } from './platform/router.ts';
 import { newVersion, sessionClosed } from './platform/server/api.ts';
@@ -22,7 +22,7 @@ import { App } from './views/index.ts';
 
 // Estas pruebas son de la aplicación, no de Usuarios (la primera opción sin Catálogo): no pide nada.
 vi.mock('./views/basic/users/index.ts', () => ({ UsersSlot: () => null }));
-vi.mock('./platform/camera/scanner.ts', () => ({ scan: vi.fn() }));
+vi.mock('./platform/camera/scan.ts', () => ({ scan: vi.fn() }));
 withoutCatalog();
 
 const computer = { label: 'Chrome en Windows' };

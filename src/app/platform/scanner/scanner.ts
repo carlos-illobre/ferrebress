@@ -4,8 +4,8 @@
 //
 // El pedido abierto vive en la memoria de quien pide, no en el espejo: una respuesta del otro se usa
 // solo si trae su número, una vez. Así el otro no puede hacer que se use un código que nadie pidió.
-// Un solo pedido por dispositivo: uno nuevo cierra el anterior; cambiar de pantalla también lo cierra,
-// y uno que espera vence a los 10 minutos.
+// Un solo pedido por dispositivo: uno nuevo cierra el anterior; cambiar de pantalla cierra el propio y
+// el del otro (R9.6), y uno que espera vence a los 10 minutos.
 import { isProductCode } from '../camera/accept.ts';
 import { isPhone } from '../device/device.ts';
 import { mirrorByOwner } from '../mirror/by-owner.ts';
@@ -13,6 +13,7 @@ import type { Mirror } from '../mirror/registry.ts';
 import { route } from '../router.ts';
 import { platformSettings } from '../settings.ts';
 import { createStore, type Store } from '../store.ts';
+import { scannerPeer } from './peer.ts';
 import { newNonce, nothingShared, placeShape, type Shared, scannerShape } from './shape.ts';
 
 type Asked = { nonce: string; place: string };
@@ -21,7 +22,8 @@ type Asked = { nonce: string; place: string };
 export type ScannerLocal = {
   own: Asked | undefined;
   theirs: Asked | undefined;
-  // Se tocó «Abrir la cámara» para el pedido del otro; la cámara no se pudo abrir.
+  // La cámara del celular está prendida (al pedir desde el celular, o con «Abrir la cámara» para el
+  // pedido del otro; al ocultarse la pestaña se apaga y el pedido sigue); no se pudo abrir.
   camera: boolean;
   failed: boolean;
 };
@@ -36,6 +38,8 @@ type Ctx = {
   done: Set<string>;
   own: (Asked & { onCode: (code: string) => void }) | undefined;
   timer: ReturnType<typeof setTimeout> | undefined;
+  phone: () => boolean;
+  connected: () => boolean;
 };
 
 function change(ctx: Ctx, patch: Partial<ScannerLocal>) {
@@ -60,7 +64,7 @@ function openOwn(ctx: Ctx, place: string, onCode: (code: string) => void) {
   const nonce = newNonce();
   ctx.own = { nonce, place, onCode };
   share(ctx, { ask: { nonce, place } });
-  change(ctx, { own: { nonce, place } });
+  change(ctx, { own: { nonce, place }, camera: ctx.phone(), failed: false });
   ctx.timer = setTimeout(() => closeOwn(ctx), platformSettings.scanner.waitMs);
 }
 
@@ -90,21 +94,27 @@ function answer(ctx: Ctx, text: string): boolean {
   return true;
 }
 
-// Lo que llegó del otro: la respuesta a un pedido propio, si lo cerró, y lo que pide él.
+// Lo que llegó del otro: la respuesta a un pedido propio, si lo cerró, y lo que pide él. La respuesta
+// se usa solo con el vínculo conectado: un celular cortado que todavía espeja no elige el código.
 function receive(ctx: Ctx, other: Shared) {
   const nonce = ctx.own?.nonce;
-  if (nonce && other.answer?.nonce === nonce) useOwn(ctx, other.answer.code);
+  if (nonce && other.answer?.nonce === nonce && ctx.connected()) useOwn(ctx, other.answer.code);
   else if (nonce && other.cancel === nonce) closeOwn(ctx);
   const ask = other.ask && !ctx.done.has(other.ask.nonce) ? other.ask : undefined;
   if (ask?.nonce !== ctx.state.get().theirs?.nonce)
     change(ctx, { theirs: ask, camera: false, failed: false });
 }
 
-type Deps = { mirror?: Mirror; phone?: () => boolean; path?: Store<{ path: string }> };
+type Deps = {
+  mirror?: Mirror;
+  phone?: () => boolean;
+  connected?: () => boolean;
+  path?: Store<{ path: string }>;
+};
 
 // Al arrancar la aplicación: espeja con el otro y cierra el pedido al cambiar de pantalla.
-function start(ctx: Ctx, { mirror, phone = isPhone, path = route }: Deps): () => void {
-  const sides = phone()
+function start(ctx: Ctx, { mirror, path = route }: Deps): () => void {
+  const sides = ctx.phone()
     ? { mine: 'phone', other: 'computer' }
     : { mine: 'computer', other: 'phone' };
   const stopMirror = mirrorByOwner({
@@ -119,7 +129,10 @@ function start(ctx: Ctx, { mirror, phone = isPhone, path = route }: Deps): () =>
   });
   let where = path.get().path;
   const stopPath = path.subscribe(({ path: now }) => {
-    if (now !== where) closeOwn(ctx);
+    if (now !== where) {
+      closeOwn(ctx);
+      leaveTheirs(ctx);
+    }
     where = now;
   });
   return () => {
@@ -136,6 +149,8 @@ export function createScanner(deps: Deps = {}) {
     done: new Set(),
     own: undefined,
     timer: undefined,
+    phone: deps.phone ?? isPhone,
+    connected: deps.connected ?? (() => scannerPeer.get().kind === 'connected'),
   };
   return {
     state: ctx.state,
@@ -145,8 +160,11 @@ export function createScanner(deps: Deps = {}) {
     close: () => (ctx.own ? closeOwn(ctx) : leaveTheirs(ctx)),
     answer: (text: string) => answer(ctx, text),
     openCamera() {
-      if (ctx.state.get().theirs) change(ctx, { camera: true });
+      if (ctx.state.get().own || ctx.state.get().theirs)
+        change(ctx, { camera: true, failed: false });
     },
+    // La pestaña se ocultó: la cámara se apaga y el pedido sigue, para volver a abrirla.
+    cameraOff: () => change(ctx, { camera: false }),
     cameraFailed() {
       if (ctx.state.get().own || ctx.state.get().theirs) change(ctx, { failed: true });
     },

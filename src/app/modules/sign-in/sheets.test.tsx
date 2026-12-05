@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { scan } from '../../platform/camera/scanner.ts';
+import { scan } from '../../platform/camera/scan.ts';
 import { store } from '../../platform/device/storage.ts';
 import { fakeServer } from '../../testing/fake-server.ts';
 import { Camera, CodeSheet, OfferSheet } from '../../views/basic/sign-in/index.ts';
@@ -9,7 +9,7 @@ import { usePhoneCode } from './index.ts';
 import { hasPasskey, offerPasskey, person, wasOffered } from './session.ts';
 import { ana, fakePasskeys } from './sign-in-test-kit.ts';
 
-vi.mock('../../platform/camera/scanner.ts', () => ({ scan: vi.fn() }));
+vi.mock('../../platform/camera/scan.ts', () => ({ scan: vi.fn() }));
 
 const reading = {
   secret: 's',
