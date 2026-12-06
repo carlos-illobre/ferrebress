@@ -338,6 +338,9 @@ Se miden con `pnpm perf`.
   unos 1,4 GB.
 - **La memoria de la aplicación:** 400 miniaturas y 20 grandes, menos de 7 MB (las grandes son las del
   servidor, de 60 KB como mucho; el archivo elegido no se guarda).
+- **La versión del producto** (§ 2) se suma a cada cambio de un producto: recalcular los 100.000 por
+  el redondeo pasa de 1,2 s a 1,7 a 1,8 s, dentro de los 5 s; aplicar una lista de 10.000 y
+  recalcular 10.000 costos cambian menos que lo que varía de una medición a otra (`pnpm perf`).
 - Las pruebas cuentan las consultas de las rutas nuevas, de la página y de la ficha.
 
 ## 10. Lo que queda por mirar en el celular del local
