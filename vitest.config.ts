@@ -38,7 +38,8 @@ export default defineConfig({
       // query.test.ts, sin cobertura: la de otro hilo no se mide); price-lists/reading/process.ts conecta
       // el proceso lector con job.ts, que se prueba en el mismo proceso (y el proceso, en pool.test.ts,
       // sin cobertura: la de otro proceso no se mide), como platform/workers/child.ts, lo que hace todo
-      // proceso de un grupo, y platform/images/process.ts, el de las fotos, que conecta con job.ts;
+      // proceso de un grupo, y platform/images/process.ts, el de las fotos, que conecta con job.ts, y
+      // platform/images/serve.ts, la entrada de su contenedor, que conecta con service.ts;
       // src/app/platform/peer/rtc.ts es el
       // adaptador de WebRTC, que solo habla con el navegador: su lógica está en direct.ts, que se
       // prueba con uno de mentira (diseño de 03, § 4.2). Las configuraciones no son código.
@@ -55,6 +56,7 @@ export default defineConfig({
         'src/server/modules/price-lists/reading/process.ts',
         'src/server/platform/workers/child.ts',
         'src/server/platform/images/process.ts',
+        'src/server/platform/images/serve.ts',
         'src/app/platform/peer/rtc.ts',
         '**/*.config.ts',
         '**/*.test.{ts,tsx}',

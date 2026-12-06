@@ -9,7 +9,8 @@ import type { CostSource } from '@ferrebress/shared/contracts/catalog';
 import { createSearchIndex } from '@ferrebress/shared/search/index';
 import type { Kysely, Transaction } from 'kysely';
 import type { AfterCommit } from '../../platform/events.ts';
-import { checkImages, createImages, type Images } from '../../platform/images/images.ts';
+import { checkImages, createImages, type Shrinker } from '../../platform/images/images.ts';
+import { createRemoteImages } from '../../platform/images/remote.ts';
 import type { Platform, ServerModule } from '../../platform/modules.ts';
 import type { PriceRecalculator } from '../administration/index.ts';
 import { pagesData } from './data/pages.ts';
@@ -65,22 +66,38 @@ export type CatalogOptions = {
   checkImages: boolean;
 };
 
+// Lo que se pide, de a uno y en orden, aunque uno falle.
+function oneAtATime() {
+  let last: Promise<unknown> = Promise.resolve();
+  return <T>(job: () => Promise<T>): Promise<T> => {
+    const run = last.then(job);
+    const ignore = () => undefined;
+    last = run.then(ignore, ignore);
+    return run;
+  };
+}
+
 // Las fotos: su carpeta, sin lo que quedó a medio recibir (puede tener la ubicación, R8.5); el proceso
 // que las achica, probado al arrancar; y la limpieza.
 async function startPhotos(platform: Platform, check: boolean): Promise<Photos> {
   const files = platform.files.under('photos');
   await files.clearReceived();
-  let running: Images | undefined;
+  let running: Shrinker | undefined;
+  // En su contenedor si lo hay (ADR-023); si no (las pruebas), en un proceso de esta máquina.
+  const url = platform.config.IMAGES_URL;
   const images = () => {
-    running ??= createImages(catalogSettings.photos.images);
+    running ??= url
+      ? createRemoteImages(url, catalogSettings.photos.images)
+      : createImages(catalogSettings.photos.images);
     return running;
   };
   platform.onClose(async () => running?.close());
   if (check) await checkImages(images(), files);
+  const locked = oneAtATime();
   platform.every(catalogSettings.photos.cleanupEveryMs, () =>
-    cleanPhotos(platform.db as Kysely<CatalogTables>, files, platform.clock),
+    locked(() => cleanPhotos(platform.db as Kysely<CatalogTables>, files, platform.clock)),
   );
-  return { files, images };
+  return { files, images, locked };
 }
 
 const dbOf = (db: Kysely<unknown>) => db as Kysely<CatalogTables>;

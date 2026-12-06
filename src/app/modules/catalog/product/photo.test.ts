@@ -62,6 +62,7 @@ describe('la foto, sin pantalla', () => {
         refusal('forbidden', { permission: 'catalog.products' }),
         'Falta el permiso «Cambiar los datos de un producto».',
       ],
+      [refusal('photos-no-space'), 'No hay lugar para más fotos: avisale al administrador'],
       [refusal('photos-busy'), 'No se pudo guardar. Probá de nuevo.'],
       [refusal('network'), 'No se pudo guardar. Probá de nuevo.'],
     ];

@@ -26,10 +26,14 @@ la aplicación hace sola y lo que gastan de los datos del celular, en
                            │  un proceso,  │    └──────────────┘
                            │  un módulo por│    ┌──────────────┐
                            │  capítulo     │───▶│ SQLite       │  la auditoría
-                           └───────────────┘    └──────────────┘
+                           └───────┬───────┘    └──────────────┘
+                                   │ red interna    ┌──────────────┐
+                                   └───────────────▶│ images       │  achica las fotos
+                                                    └──────────────┘
 ```
 
-Tres contenedores: Caddy, el servidor y PostgreSQL. La auditoría es un archivo del servidor. El
+Cuatro contenedores: Caddy, el servidor, PostgreSQL e `images`, que achica las fotos que llegan de
+afuera sin ver la base, los archivos, las claves ni internet (ADR-023). La auditoría es un archivo del servidor. El
 proxy de la máquina no es parte de Ferrebress: lo comparten las aplicaciones de la VM, y Ferrebress
 le agrega un archivo con sus dominios (ADR-011).
 
@@ -45,7 +49,7 @@ src/
 │   ├── main.ts      arma el servidor: registra cada módulo
 │   ├── platform/    tecnología sin negocio: storage/ (db, audit/, files), device, http, session,
 │   │                permissions, events, realtime, config, clock, workers/ (el grupo de procesos)
-│   │                e images/ (achicar imágenes en otro proceso, ADR-023)
+│   │                e images/ (achicar imágenes; su contenedor, ADR-023)
 │   ├── adapters/    lo que habla con un proveedor que se puede cambiar; cumple una interfaz
 │   │                que define el módulo que lo usa
 │   └── modules/<module>/

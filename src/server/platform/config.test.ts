@@ -14,6 +14,7 @@ const valid = {
   GOOGLE_JWKS_URL: 'https://www.googleapis.com/oauth2/v3/certs',
   GOOGLE_SCRIPT_URL: 'https://accounts.google.com/gsi/client',
   TRUSTED_PROXY: '172.20.0.2',
+  IMAGES_URL: 'http://images:3100',
   BUSINESS_TIME_ZONE: 'America/Argentina/Buenos_Aires',
 };
 
@@ -66,5 +67,13 @@ describe('la configuración del .env', () => {
     const e2e = { ...valid, ...first, ENVIRONMENT: 'e2e', DATABASE_URL: 'memory://' };
     expect(readConfig(e2e).E2E_FIRST_ADMIN_EMAIL).toBe('admin@example.com');
     expect(() => readConfig({ ...valid, ...first })).toThrow(/solo vale con ENVIRONMENT=e2e/);
+  });
+
+  it('en pruebas y en producción, las imágenes van en su contenedor (ADR-023)', () => {
+    const { IMAGES_URL: _, ...without } = valid;
+    expect(() => readConfig(without)).toThrow(/falta IMAGES_URL/);
+    expect(() => readConfig({ ...without, ENVIRONMENT: 'production' })).toThrow(/falta IMAGES_URL/);
+    const e2e = { ...without, ENVIRONMENT: 'e2e', DATABASE_URL: 'memory://' };
+    expect(readConfig(e2e).IMAGES_URL).toBeUndefined();
   });
 });

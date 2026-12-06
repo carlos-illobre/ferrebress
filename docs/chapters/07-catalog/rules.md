@@ -167,6 +167,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b y c, por escribir.
   hasta 20 MB», con el tamaño de ahora. Una foto HEIC (la de un iPhone elegida de la
   galería) dice «Ese formato no se puede usar: sacala con la cámara», que la entrega en JPEG. Un
   archivo que dice ser una imagen y no se puede leer dice «No se pudo leer la foto».
+  Con menos de 2 GB libres en el disco del servidor no se acepta ninguna y dice «No hay lugar para
+  más fotos: avisale al administrador». Quien manda 3 archivos en 10 minutos que hacen caer al que
+  achica las fotos espera 10 minutos para subir otra («Muchos pedidos seguidos: esperá un momento.»).
 - **R8.5** **Se guarda como sale, sin edición:** derecha según cómo se sostuvo el celular, sin
   recortar ni girar a mano. **El archivo que se sube nunca se guarda:** se achica y se guarda solo
   lo achicado, en dos tamaños que fija el sistema (06 · R12.3), los justos para la ficha y la lista

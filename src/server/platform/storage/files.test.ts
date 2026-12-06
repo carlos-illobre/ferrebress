@@ -79,6 +79,10 @@ for (const [name, make] of [
       expect(await store.under('photos').list(-1)).toEqual([sha('foto')]);
       expect(() => store.under('../afuera')).toThrow('no es un nombre de carpeta');
     });
+
+    it('dice cuánto lugar queda donde guarda', async () => {
+      expect(await (await make()).under('photos').freeBytes()).toBeGreaterThan(0);
+    });
   });
 }
 

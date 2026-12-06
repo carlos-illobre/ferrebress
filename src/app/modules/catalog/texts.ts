@@ -105,6 +105,7 @@ export const catalogTexts = {
   photoFormat: (mb: number) => `Una foto JPEG, PNG o WebP de hasta ${count(mb)} MB`,
   photoHeic: 'Ese formato no se puede usar: sacala con la cámara',
   photoUnreadable: 'No se pudo leer la foto',
+  photosNoSpace: 'No hay lugar para más fotos: avisale al administrador',
   photoPut: 'Foto puesta',
   photoRemoved: 'Foto quitada',
   photoPutOn: (description: string) => `Le pusiste la foto a ${description}`,

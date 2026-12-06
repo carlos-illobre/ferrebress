@@ -6,7 +6,7 @@
 // al almacén: así no puede pisar ni borrar un archivo guardado.
 import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { mkdir, mkdtemp, open, readdir, rename, rm, stat } from 'node:fs/promises';
+import { mkdir, mkdtemp, open, readdir, rename, rm, stat, statfs } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -29,6 +29,9 @@ export type FileStore = {
   clearReceived(): Promise<void>;
   // Otro almacén, en una subcarpeta: los archivos de cada uno no se mezclan.
   under(name: string): FileStore;
+  // Cuánto queda libre en el disco del almacén, para no llenarlo (el mismo de la base). En la memoria,
+  // sin fin.
+  freeBytes(): Promise<number>;
   // Los que están guardados desde hace más de una hora, para borrar los que quedaron sin fila: uno
   // más nuevo puede ser de una subida que todavía no creó su fila. De paso borra los temporales de más
   // de una hora, que dejó una subida cortada por un reinicio.
@@ -107,6 +110,11 @@ export function diskFiles(dir: string): FileStore {
     },
     clearReceived: () => rm(join(dir, 'tmp'), { recursive: true, force: true }),
     under: (name) => diskFiles(join(dir, named(name))),
+    async freeBytes() {
+      await mkdir(dir, { recursive: true });
+      const disk = await statfs(dir);
+      return disk.bavail * disk.bsize;
+    },
     read: (sha256) => createReadStream(pathOf(sha256), { highWaterMark: 1024 * 1024 }),
     pathOf,
     remove: async (sha256) => rm(pathOf(sha256), { force: true }),
@@ -164,6 +172,7 @@ export function memoryFiles(): FileStore {
       if (bytes) yield bytes;
     },
     pathOf: () => null,
+    freeBytes: async () => Number.POSITIVE_INFINITY,
     remove: async (sha256) => {
       files.delete(checked(sha256));
     },

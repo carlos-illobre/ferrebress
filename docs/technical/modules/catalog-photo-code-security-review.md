@@ -245,6 +245,20 @@ Las de § 11, «Seguridad», están casi todas (detalle abajo). Faltan:
   ajeno (la plataforma lo prueba con un camino de mentira; con el camino real del catálogo, cuesta una
   línea).
 
+### Lo que se hizo con el paso 7
+
+- **1:** las fotos se achican en el contenedor `images`, sin la configuración del servidor, solo en una
+  red interna sin salida y con el disco de solo lectura (ADR-023). El contenedor valida otra vez el
+  trabajo, el peso y el tiempo, y el servidor sigue mirando lo que vuelve.
+- **2:** guardar una foto y la limpieza van de a uno: la limpieza no borra los archivos de una foto que
+  se está volviendo a guardar.
+- **3:** con menos de 2 GB libres no se acepta ninguna foto (`507`); quien hace caer el proceso 3 veces
+  en 10 minutos espera 10 minutos (`429`). Además, lo guardado ya no pasa de 800 px y 60 KB, y el
+  original nunca se guarda (07 · R8.5). El aviso por correo al acercarse al límite queda en el plan
+  (T143). El tope de Caddy va en MiB, como lo cuenta el servidor.
+- **4:** antes de guardar se miran otra vez la sesión (`401`) y el permiso (`403`).
+- **5 a 7:** van con las correcciones de la aplicación y las pruebas.
+
 ## Lo que pidió la revisión del paso 4, en el código
 
 | Paso 4 | En el código | Prueba |

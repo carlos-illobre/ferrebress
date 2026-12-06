@@ -67,14 +67,15 @@ Una subcarpeta del almacén que ya existe: `files.under('photos')` (`platform/st
 `FileStore` en `FILES_PATH/photos`, con su propio `tmp/`. Sin variable, sin volumen nuevo y sin tocar
 el Dockerfile (`mkdir` con `recursive` la crea como el dueño del proceso); `list()` del de las listas
 no la ve, porque mira solo nombres de 64 letras hexadecimales. La pide el catálogo al registrarse, de
-`platform.files`: la plataforma no nombra el negocio. Ahí mismo arranca el proceso de las fotos, achica
-la imagen de prueba (`CatalogOptions.checkImages`, que las pruebas apagan salvo las de las fotos) y
+`platform.files`: la plataforma no nombra el negocio. Ahí mismo se conecta con el contenedor de las
+fotos (`IMAGES_URL`; sin ella, solo en las pruebas, un proceso propio), achica la imagen de prueba (`CatalogOptions.checkImages`, que las pruebas apagan salvo las de las fotos) y
 programa la limpieza.
 
 `FileStore` suma `receive(chunks, max)`: deja lo que llega en `tmp/<uuid>`, contando los bytes, y
 devuelve su camino y cómo borrarlo; nunca lo mueve al almacén. Al arrancar, el servidor vacía el
 `tmp/` de las fotos (un original cortado por un reinicio puede tener la ubicación, R8.5). En las
-pruebas, una carpeta temporal en el disco: el proceso de las fotos necesita un camino.
+pruebas, una carpeta temporal en el disco: el proceso de las fotos necesita un camino. `freeBytes()`
+dice cuánto lugar queda en el disco del almacén (en memoria, sin fin).
 
 ## 3. El servidor
 
@@ -84,7 +85,7 @@ Las formas y los errores, en `src/shared/contracts/catalog.ts`.
 
 | Ruta | Qué hace | Consultas |
 |---|---|---|
-| `POST /api/catalog/products/:id/photo?before=<huella o none>&type=jpeg\|png\|webp` | Nueva. El cuerpo es la imagen, cruda (`application/octet-stream`, el camino de subida de `http.ts`). `type` es lo que dice ser el archivo (`File.type`): la aplicación no manda otra cosa (R8.4). Con «Cambiar los datos de un producto» (R8.2). **Antes de leer el cuerpo:** el permiso, el límite (20 por minuto por persona) y una sola subida a la vez por persona (`429`); el producto existe (`404`) y su foto es `before` (`409 product-changed` con la de ahora, sin gastar la subida); el proceso no está lleno (`503 photos-busy`); `Content-Length` no pasa el tope de 06 · R12.1 (`413 file-too-large` con `maxMb`, el mismo código que las listas). **Después:** recibe al temporal cortando en el tope, sin datos por 30 s o pasados 180 s en total; mira los primeros 16 bytes; lo achica; guarda; hace el cambio con `before` | 1 (el producto con su foto), 1 (la fila de la foto), y el cambio: 3, como el código; más abrir y confirmar |
+| `POST /api/catalog/products/:id/photo?before=<huella o none>&type=jpeg\|png\|webp` | Nueva. El cuerpo es la imagen, cruda (`application/octet-stream`, el camino de subida de `http.ts`). `type` es lo que dice ser el archivo (`File.type`): la aplicación no manda otra cosa (R8.4). Con «Cambiar los datos de un producto» (R8.2). **Antes de leer el cuerpo:** el permiso, el límite (20 por minuto por persona) y una sola subida a la vez por persona (`429`); el producto existe (`404`) y su foto es `before` (`409 product-changed` con la de ahora, sin gastar la subida); el proceso no está lleno (`503 photos-busy`); quedan 2 GB libres en el disco (`507 photos-no-space`); quien la sube no hizo caer el proceso 3 veces en los últimos 10 minutos (`429 too-many-attempts`, por 10 minutos); `Content-Length` no pasa el tope de 06 · R12.1 (`413 file-too-large` con `maxMb`, el mismo código que las listas). **Después:** recibe al temporal cortando en el tope, sin datos por 30 s o pasados 180 s en total; mira los primeros 16 bytes; lo achica; guarda; hace el cambio con `before` | 1 (el producto con su foto), 1 (la fila de la foto), y el cambio: 3, como el código; más abrir y confirmar |
 | `POST /api/catalog/products/:id/photo/choose` | Nueva. `{ before: huella \| null, value: huella \| null }`: `null` es «Quitar la foto»; una huella, «Deshacer» hacia la de antes. La huella tiene que ser la de una grande que esté en `product_photos` (`400 photo-gone`), nunca la de una miniatura. Mismo permiso y mismas respuestas | 4: ver la foto, y el cambio |
 | `GET /api/catalog/photos/:sha` | Nueva. La grande o la miniatura por su huella (64 letras hexadecimales; otra cosa, `404`). **Sin consultar la base:** en el almacén de las fotos solo hay WebP armadas por el servidor, así que se sirve lo que esté; se mira que el archivo exista antes de contestar, y `404` si no. Pide la sesión (R8.6) y su límite (1.000 por minuto por persona). `image/webp`, `Content-Disposition: inline`, `Cross-Origin-Resource-Policy: same-origin`; `nosniff`, `default-src 'none'` y `no-store` ya los pone la plataforma en `/api` | Ninguna |
 | `GET /api/catalog/products/:id` | La ficha suma `photo: { sha, thumb, width, height } \| null` | Ninguna más: una subconsulta en la misma |
@@ -101,9 +102,12 @@ Las formas y los errores, en `src/shared/contracts/catalog.ts`.
   una subconsulta a `product_photos` por la clave, la misma en `byIds`, `withSame`, `locked`, los dados
   de baja y el `returning` de `write`; `locked` traba con `for update of p`, solo el producto.
 - **El orden al subir** (`routes/photo.ts`): lo de antes del cuerpo → recibir → los primeros bytes → el
-  proceso de las fotos → mirar lo que devolvió → **la fila primero** (`insert … on conflict (sha256) do
+  contenedor de las fotos → mirar lo que devolvió → **la sesión y el permiso otra vez** (achicarla
+  lleva tiempo: si se cerró la sesión, `401 session-closed`; si se quitó el permiso, `403`; no se
+  guarda nada) → **la fila primero** (`insert … on conflict (sha256) do
   update set unused_since = <ahora>`; la transacción del cambio la deja nula enseguida) → **los
-  archivos después** → el cambio. El temporal se borra en un `finally`: es un nombre al azar, nunca una
+  archivos después** → el cambio. Guardar la fila y los archivos y la limpieza van de a uno (`locked`):
+  la limpieza nunca borra los archivos de una foto que se está volviendo a guardar. El temporal se borra en un `finally`: es un nombre al azar, nunca una
   huella.
 - **La huella de `before` se compara otra vez al final,** en la transacción: la de antes de leer ahorra
   la subida; esta es la que vale (E67).
@@ -148,7 +152,7 @@ Administración borra las filas de los dos que hubo.
 - Cada vez que el proceso de las fotos muere o se pasa de tiempo o de memoria, el registro del
   servidor lo dice con la huella del original.
 
-## 4. El proceso de las fotos
+## 4. El contenedor de las fotos
 
 - **El grupo de procesos pasa a la plataforma** (`src/server/platform/workers/`): arrancar sin entorno,
   `oom_score_adj`, el tope de memoria, un trabajo por proceso, la cola, el plazo y reemplazar al que
@@ -165,7 +169,20 @@ Administración borra las filas de los dos que hubo.
   - `images.ts`: el grupo de un proceso, con 2 esperando como mucho (el siguiente, `503`), el plazo de
     30 s y el tope de memoria (400 MB, a confirmar con la medición de la peor PNG). Mira lo que vuelve
     (que empiece con `RIFF….WEBP`, pese menos de 1 MB y no pase del tamaño pedido).
+  - `service.ts`: el servicio HTTP del contenedor (`GET /health`, `POST /shrink` con la imagen en el
+    cuerpo y el trabajo en `X-Image-Job`, en base64url): valida el trabajo con `zod` y su tope de
+    píxeles, `503` con la cola llena antes de recibir, recibe a su temporal con el tope de peso y de
+    tiempo, achica con `images.ts` y devuelve las WebP en base64. `serve.ts` es su entrada, con los
+    topes en variables `IMAGES_*`.
+  - `remote.ts`: el cliente del servidor, con la misma forma que `images.ts` (`Shrinker`): manda el
+    archivo, lleva su propia cuenta de los que esperan, corta pasado el plazo y mira lo que vuelve con
+    lo mismo que `images.ts`; cualquier otra respuesta, o sin contestar, es `crashed`.
   - Al arrancar el servidor, achica una imagen de prueba (ADR-023).
+- **El contenedor `images`** (`deploy/compose.yml`): la misma imagen que el servidor, con
+  `node src/server/platform/images/serve.ts`; solo en la red interna `photos`, a la que llega el
+  servidor (`IMAGES_URL: http://images:3100`); sin la configuración del servidor; `cap_drop: ALL`,
+  `no-new-privileges`, `read_only` con `/tmp` en memoria de 100 MB, 768 MB de memoria y 64 procesos.
+  El servidor arranca cuando el contenedor está sano.
 - **Los dos tamaños de una foto de producto** (R8.5, los fija el sistema): la de la ficha, el lado
   más largo hasta 800 px, sin agrandar, con un peso tope de 60 KB: el proceso la achica una vez y
   prueba la calidad de 80 para abajo, de a 8, hasta 40; si ni así entra (una imagen con mucho
@@ -264,8 +281,9 @@ Ctrl + V no es un atajo: es el `paste` del navegador, que llega igual con el cur
   Cambiar los topes pide «Cambiar los ajustes» (06 · R1.4).
 - **Lo que entra de afuera:**
   - la imagen: tope de 06 · R12.1 (mirado en `Content-Length` y mientras llega), 30 s sin datos o 180 s
-    en total y se corta; una sola subida a la vez por persona; los primeros bytes; el proceso aparte
-    reforzado, con solo tres lectores de imágenes y sus topes (ADR-023). **Lo que se guarda y se sirve
+    en total y se corta; una sola subida a la vez por persona; los primeros bytes; el contenedor
+    aparte, sin red ni claves, con solo tres lectores de imágenes y sus topes (ADR-023), que mira el
+    trabajo y la imagen otra vez. **Lo que se guarda y se sirve
     es siempre una WebP nueva,** nunca lo que llegó, y el original nunca entra al almacén: subir un
     archivo igual a una foto guardada no la toca;
   - las huellas (`before`, `value`, el camino de `GET`): 64 letras hexadecimales con `zod` (el camino
@@ -279,14 +297,18 @@ Ctrl + V no es un atajo: es el `paste` del navegador, que llega igual con el cur
   `Cross-Origin-Resource-Policy: same-origin`; la aplicación la muestra como `blob:` en un `<img>`,
   nunca como página.
 - **Abuso:** 20 subidas por minuto por persona y una a la vez; el proceso, de a una foto y con 2
-  esperando como mucho (`503` antes de leer el cuerpo); `before` viejo, `409` antes de leer; 1.000
-  imágenes por minuto por persona al servirlas. El disco queda acotado: una foto por producto, y las
-  que no usa nadie se borran a la hora.
+  esperando como mucho (`503` antes de leer el cuerpo); quien lo hace caer 3 veces en 10 minutos
+  espera 10 minutos (`429`); `before` viejo, `409` antes de leer; 1.000 imágenes por minuto por persona
+  al servirlas. El disco queda acotado: una foto por producto, de 70 KB como mucho, y las que no usa
+  nadie se borran a la hora; con menos de 2 GB libres (el disco es el de la base) no se acepta
+  ninguna (`507`, «No hay lugar para más fotos: avisale al administrador»).
+- **Lo que tarda:** achicarla puede llevar segundos; antes de guardar se mira otra vez que la sesión
+  siga abierta y que la persona tenga el permiso.
 - **La auditoría** dice quién, qué pasó y las huellas, sin la imagen; los rechazos de la imagen, y el
   registro, las caídas del proceso.
 - **Dependencias:** sharp 0.35.6 o más nueva y sus binarios de libvips, con su suma en el lockfile,
   sin guiones de instalación; se actualizan apenas sale un aviso (ADR-016).
-- **Secretos:** ninguno nuevo; el proceso no recibe ninguno.
+- **Secretos:** ninguno nuevo; el contenedor no recibe ninguno.
 
 ## 9. Metas de performance
 
@@ -360,7 +382,9 @@ justifican a Carlos antes de escribirlas.
    recorridos en espejo en el celular). Espejarlas habría ahorrado eso con unos 2 días más de código.
 2. **Al pegar, la imagen gana:** con el cursor en la búsqueda y texto e imagen copiados juntos, se
    pega como foto (R8.11). El riesgo de cambiar la foto sin querer queda cubierto por «Deshacer».
-3. **El proceso de las fotos es un proceso aparte reforzado,** no un contenedor aparte (ADR-023).
-4. **Los topes de la foto son ajustes de Administración,** con sus rangos: el archivo de 1 a 30 MB, la
-   grande de 640 a 2.048 px y la miniatura de 96 a 384 px (06 · R12).
-5. **Los números de arriba cuentan como hoy,** todo el catálogo o la marca, sin los filtros (R8.7).
+3. **Las fotos se achican en un contenedor aparte,** sin red ni claves (ADR-023).
+4. **El tope del archivo es un ajuste de Administración,** de 1 a 30 MB (06 · R12); el tamaño en que
+   se guarda lo fija el sistema: 800 px y 60 KB como mucho, y la miniatura de 192.
+5. **Con menos de 2 GB libres no se aceptan fotos,** y quien hace caer el proceso 3 veces en 10
+   minutos espera 10 minutos.
+6. **Los números de arriba cuentan como hoy,** todo el catálogo o la marca, sin los filtros (R8.7).

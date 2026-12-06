@@ -27,6 +27,25 @@ import type { CatalogContext } from './context.ts';
 
 type Rejection = 'heic' | 'unreadable' | 'too-big' | 'cut';
 type Upload = { id: string; name: string; before: string | null; type: PhotoType; maxMb: number };
+// Quien hace caer el proceso varias veces seguidas espera (revisión de seguridad del código, 3).
+type Crashes = { blocked(userId: string): boolean; crashed(userId: string): void };
+
+function crashCounter(now: () => number): Crashes {
+  const { max, windowMs, waitMs } = photos.crashes;
+  const seen = new Map<string, number[]>();
+  const until = new Map<string, number>();
+  return {
+    blocked: (userId) => (until.get(userId) ?? 0) > now(),
+    crashed(userId) {
+      const recent = (seen.get(userId) ?? []).filter((at) => at > now() - windowMs);
+      recent.push(now());
+      seen.set(userId, recent);
+      if (recent.length < max) return;
+      until.set(userId, now() + waitMs);
+      seen.delete(userId);
+    },
+  };
+}
 
 const { photos } = catalogSettings;
 const mb = 2 ** 20;
@@ -60,6 +79,9 @@ async function requested(ctx: CatalogContext, c: Context): Promise<Upload | Resp
   const before = query.data.before === 'none' ? null : query.data.before;
   if ((stored.photo?.sha ?? null) !== before) return productChanged(ctx, c, stored);
   if (ctx.photos.images().busy()) return fail(c, 503, 'photos-busy');
+  // Con poco lugar en el disco (el mismo de la base), no se aceptan más.
+  if ((await ctx.photos.files.freeBytes()) < photos.minFreeBytes)
+    return fail(c, 507, 'photos-no-space');
   const maxMb = ctx.settings().photoMaxMb;
   const upload = { id, name: stored.description, before, type: query.data.type, maxMb };
   if (Number(c.req.header('Content-Length') ?? 0) > maxMb * mb)
@@ -76,8 +98,10 @@ async function* once(data: Uint8Array) {
 async function store(ctx: CatalogContext, [large, thumb]: Made[]): Promise<string> {
   const sha = sha256((large as Made).data);
   const row = { sha, thumb: sha256((thumb as Made).data), ...size(large as Made) };
-  await photosData(ctx.db).save(row, ctx.platform.clock.now());
-  for (const made of [large, thumb] as Made[]) await ctx.photos.files.save(once(made.data), mb);
+  await ctx.photos.locked(async () => {
+    await photosData(ctx.db).save(row, ctx.platform.clock.now());
+    for (const made of [large, thumb] as Made[]) await ctx.photos.files.save(once(made.data), mb);
+  });
   return sha;
 }
 const size = (made: Made) => ({ width: made.width, height: made.height });
@@ -89,6 +113,7 @@ async function shrunk(
   upload: Upload,
   received: Received,
   head: Head,
+  crashes: Crashes,
 ) {
   // Dijo ser una imagen: si no es la que dijo, no se puede leer (R8.4); una HEIC lo dice aparte.
   const format = sniff(head.bytes);
@@ -101,13 +126,27 @@ async function shrunk(
   if (!Array.isArray(made)) {
     // En el registro del servidor, también si el proceso murió o se pasó de tiempo o de memoria.
     console.error(`Las fotos no pudieron con ${received.sha256}: ${made}`);
+    if (made === 'crashed') crashes.crashed(sessionOf(c).userId);
     return rejected(ctx, c, upload, 'unreadable', received.sha256);
   }
+  // Achicarla lleva tiempo: si mientras tanto se cerró la sesión o se quitó el permiso, no se guarda.
+  const refused = await stillAllowed(ctx, c);
+  if (refused) return refused;
   const value = await store(ctx, made);
   return changed(ctx, c, upload.id, { field: 'photo', body: { before: upload.before, value } });
 }
 
-async function uploaded(ctx: CatalogContext, c: Context) {
+async function stillAllowed(ctx: CatalogContext, c: Context) {
+  const { id, userId } = sessionOf(c);
+  if (!ctx.platform.sessions.isOpen(id))
+    return fail(c, 401, 'session-closed', { reason: 'unknown' });
+  const permission = 'catalog.products';
+  if (!(await ctx.platform.permissions.of(userId)).includes(permission))
+    return fail(c, 403, 'forbidden', { permission });
+  return undefined;
+}
+
+async function uploaded(ctx: CatalogContext, c: Context, crashes: Crashes) {
   const upload = await requested(ctx, c);
   if (upload instanceof Response) return upload;
   const head: Head = { bytes: new Uint8Array() };
@@ -123,7 +162,7 @@ async function uploaded(ctx: CatalogContext, c: Context) {
   }
   if (received === 'too-big') return rejected(ctx, c, upload, 'too-big');
   try {
-    return await shrunk(ctx, c, upload, received, head);
+    return await shrunk(ctx, c, upload, received, head, crashes);
   } finally {
     await received.remove();
   }
@@ -163,6 +202,7 @@ export function registerPhotoRoutes(ctx: CatalogContext): void {
   );
   // Una sola subida a la vez por persona.
   const uploading = new Set<string>();
+  const crashes = crashCounter(() => ctx.platform.clock.now().getTime());
   http.upload(
     '/api/catalog/products/:id/photo',
     sessions.require,
@@ -171,9 +211,10 @@ export function registerPhotoRoutes(ctx: CatalogContext): void {
     async (c) => {
       const { userId } = sessionOf(c);
       if (uploading.has(userId)) return fail(c, 429, 'photo-uploading');
+      if (crashes.blocked(userId)) return fail(c, 429, 'too-many-attempts');
       uploading.add(userId);
       try {
-        return await uploaded(ctx, c);
+        return await uploaded(ctx, c, crashes);
       } finally {
         uploading.delete(userId);
       }

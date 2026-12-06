@@ -36,6 +36,10 @@ export const catalogSettings = {
     // de lado más largo, baja la calidad hasta pesar 60 KB o menos; la miniatura, un cuadrado de 192.
     large: { side: 800, fit: 'inside' as const, quality: 80, minQuality: 40, maxBytes: 60 * 1024 },
     thumb: { side: 192, fit: 'cover' as const, quality: 70 },
+    // Con menos de 2 GB libres en el disco no se aceptan más fotos (el mismo disco que la base).
+    minFreeBytes: 2 * 2 ** 30,
+    // Quien hace caer el proceso 3 veces en 10 minutos espera 10 minutos para subir otra.
+    crashes: { max: 3, windowMs: 10 * minute, waitMs: 10 * minute },
     // Una foto que ningún producto usa se borra pasado esto: «Deshacer» la tiene que encontrar.
     unusedMs: 60 * minute,
     cleanupEveryMs: 60 * minute,

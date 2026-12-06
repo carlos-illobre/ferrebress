@@ -25,7 +25,7 @@ const maxOutputBytes = 2 ** 20;
 const ascii = (data: Uint8Array, from: number, to: number) =>
   String.fromCharCode(...data.subarray(from, to));
 
-const fits = (made: Made, output: Output) =>
+export const fits = (made: Made, output: Output) =>
   ascii(made.data, 0, 4) === 'RIFF' &&
   ascii(made.data, 8, 12) === 'WEBP' &&
   made.data.byteLength <= maxOutputBytes &&
@@ -63,6 +63,8 @@ export function createImages(options: ImagesOptions) {
 }
 
 export type Images = ReturnType<typeof createImages>;
+// Lo que usa quien achica, con el proceso en esta máquina o en su contenedor (remote.ts).
+export type Shrinker = Pick<Images, 'busy' | 'shrink' | 'close'>;
 
 // Una PNG de 4 × 4, para ver al arrancar que sharp anda en esta máquina (ADR-023).
 const sample = Buffer.from(
@@ -76,7 +78,7 @@ async function* sampleParts() {
 
 // Achica la imagen de prueba, recibida como cualquier otra en `files`; si no sale, el servidor no
 // arranca.
-export async function checkImages(images: Images, files: Pick<FileStore, 'receive'>) {
+export async function checkImages(images: Shrinker, files: Pick<FileStore, 'receive'>) {
   const received = await files.receive(sampleParts(), sample.byteLength);
   if (received === 'too-big') throw new Error('Las imágenes no andan: no se pudo recibir');
   try {

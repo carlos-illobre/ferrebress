@@ -64,15 +64,15 @@
 		}
 	}
 
-	# La foto de un producto (07 · R8.4): hasta apenas más que el máximo de 06 · R12.1. El servidor
-	# corta antes, con el ajuste de ahora.
+	# La foto de un producto (07 · R8.4): hasta apenas más que el máximo de 06 · R12.1 (30 MiB, contados
+	# como los cuenta el servidor). El servidor corta antes, con el ajuste de ahora.
 	@photo {
 		method POST
 		path_regexp ^/api/catalog/products/[0-9a-f-]{36}/photo$
 	}
 	handle @photo {
 		request_body {
-			max_size 31MB
+			max_size 31MiB
 		}
 		reverse_proxy server:3000 {
 			header_up X-Real-IP {client_ip}

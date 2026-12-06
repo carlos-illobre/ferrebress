@@ -6,7 +6,7 @@ import type { SearchIndex } from '@ferrebress/shared/search/index';
 import type { Context } from 'hono';
 import type { Kysely } from 'kysely';
 import { createGuards } from '../../../platform/guards.ts';
-import type { Images } from '../../../platform/images/images.ts';
+import type { Shrinker } from '../../../platform/images/images.ts';
 import type { Platform } from '../../../platform/modules.ts';
 import { permissionsOf } from '../../../platform/permissions.ts';
 import type { FileStore } from '../../../platform/storage/files.ts';
@@ -16,7 +16,13 @@ import type { CatalogTables } from '../data/products.ts';
 export type CatalogSettings = Pick<Settings, 'roundingStep' | 'quickMargins' | 'photoMaxMb'>;
 
 // Dónde se guardan las fotos y quién las achica, que arranca la primera vez que se lo pide.
-export type Photos = { files: FileStore; images: () => Images };
+export type Photos = {
+  files: FileStore;
+  images: () => Shrinker;
+  // Guardar una foto y la limpieza, de a uno: la limpieza no borra los archivos de una foto que se
+  // está volviendo a guardar.
+  locked: <T>(job: () => Promise<T>) => Promise<T>;
+};
 
 export type CatalogDependencies = {
   platform: Platform;

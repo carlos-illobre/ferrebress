@@ -27,6 +27,31 @@ async function imageOf(kit: CatalogKit, sha: string, device: Device) {
   return { status: response.status, headers: response.headers, bytes };
 }
 
+// Una subida de a partes; `length`, el largo que dice el pedido (sin decirlo, ninguno).
+async function streamed(
+  kit: CatalogKit,
+  path: string,
+  parts: AsyncIterable<Uint8Array>,
+  upload: PhotoUpload,
+  device: Device,
+) {
+  const response = await kit.server.http.request(
+    path,
+    {
+      method: 'POST',
+      body: Readable.toWeb(Readable.from(parts)),
+      duplex: 'half',
+      headers: {
+        ...deviceHeaders(device),
+        'Content-Type': 'application/octet-stream',
+        ...(upload.length !== undefined && { 'Content-Length': String(upload.length) }),
+      },
+    } as RequestInit,
+    fromCaddy,
+  );
+  return { status: response.status, body: await response.json() };
+}
+
 // Los pedidos de la foto, como los manda la aplicación.
 const requests = (kit: CatalogKit) => ({
   // Sube una foto entera.
@@ -39,25 +64,13 @@ const requests = (kit: CatalogKit) => ({
     await kit.server.catalog.indexed();
     return sent;
   },
-  // Sube de a partes, como un navegador que la manda de a trozos; `length`, el largo que dice el
-  // pedido (sin decirlo, ninguno).
-  async uploadStream(id: string, parts: AsyncIterable<Uint8Array>, upload: PhotoUpload = {}) {
-    const response = await kit.server.http.request(
-      `/api/catalog/products/${id}/photo?${queryOf(upload)}`,
-      {
-        method: 'POST',
-        body: Readable.toWeb(Readable.from(parts)),
-        duplex: 'half',
-        headers: {
-          ...deviceHeaders(kit.editor.device),
-          'Content-Type': 'application/octet-stream',
-          ...(upload.length !== undefined && { 'Content-Length': String(upload.length) }),
-        },
-      } as RequestInit,
-      fromCaddy,
-    );
-    return { status: response.status, body: await response.json() };
-  },
+  // Sube de a partes, como un navegador que la manda de a trozos.
+  uploadStream: (
+    id: string,
+    parts: AsyncIterable<Uint8Array>,
+    upload: PhotoUpload = {},
+    device = kit.editor.device,
+  ) => streamed(kit, `/api/catalog/products/${id}/photo?${queryOf(upload)}`, parts, upload, device),
   // Elige una ya guardada (`null`, la quita).
   async choose(
     id: string,

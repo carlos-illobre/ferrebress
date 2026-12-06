@@ -49,6 +49,7 @@ export function photoChecked(
 const saidOf: Record<string, string> = {
   'photo-heic': texts.photoHeic,
   'photo-unreadable': texts.photoUnreadable,
+  'photos-no-space': texts.photosNoSpace,
   'product-changed': texts.changedNow,
   'list-applying': texts.listApplying,
   'too-many-attempts': texts.tooMany,

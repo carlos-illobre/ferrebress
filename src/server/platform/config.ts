@@ -26,6 +26,9 @@ const configSchema = z.object({
   // que el comando del primer Administrador no ve (diseño de 02, § 7).
   E2E_FIRST_ADMIN_EMAIL: z.optional(z.email()),
   TRUSTED_PROXY: text,
+  // El contenedor que achica las imágenes (ADR-023). En pruebas y en producción va siempre; en las de
+  // punta a punta, sin él, se achican en un proceso de esta máquina.
+  IMAGES_URL: z.optional(z.url()),
   // La zona horaria del negocio (06 · R5): se fija al instalar y no cambia con el servidor andando.
   BUSINESS_TIME_ZONE: text.check(z.refine(isTimeZone)),
 });
@@ -52,6 +55,9 @@ export function readConfig(env: Record<string, string | undefined>): Config {
 function assertRealGoogle(config: Config): void {
   if (config.ENVIRONMENT !== 'e2e' && config.E2E_FIRST_ADMIN_EMAIL) {
     throw new ConfigError('E2E_FIRST_ADMIN_EMAIL solo vale con ENVIRONMENT=e2e');
+  }
+  if (config.ENVIRONMENT !== 'e2e' && !config.IMAGES_URL) {
+    throw new ConfigError(`Con ENVIRONMENT=${config.ENVIRONMENT}, falta IMAGES_URL`);
   }
   if (config.ENVIRONMENT === 'e2e') {
     if (config.DATABASE_URL === 'memory://') return;

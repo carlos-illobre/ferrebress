@@ -22,6 +22,8 @@ export type SignInServerOptions = {
   // Las listas de precios: dónde se guardan los archivos (el proceso lector los lee del disco), dónde
   // están los lectores de un programador y los procesos lectores.
   filesPath?: string;
+  // Dónde está el contenedor de las fotos (ADR-023); sin ella, un proceso propio.
+  imagesUrl?: string;
   priceLists?: PriceListsOptions;
   // Achicar la imagen de prueba al arrancar, como el servidor de verdad: solo las pruebas de las fotos.
   checkImages?: boolean;
@@ -50,7 +52,7 @@ type Modules = ReturnType<typeof createModules>;
 
 export async function createSignInServer(clock?: Clock, options: SignInServerOptions = {}) {
   const google = await createTestGoogle(testConfig.GOOGLE_CLIENT_ID);
-  const { filesPath, ...moduleOptions } = options;
+  const { filesPath, imagesUrl, ...moduleOptions } = options;
   const { modules, users, people, administration, anomalies, catalog, priceLists } = createModules({
     googleKeys: google.keys,
     checkImages: false,
@@ -63,7 +65,11 @@ export async function createSignInServer(clock?: Clock, options: SignInServerOpt
   };
   // Cuántas consultas a la base hizo el servidor: las pruebas miran cuántas suma cada pedido.
   const queries = { count: 0 };
-  const config = filesPath ? { ...testConfig, FILES_PATH: filesPath } : testConfig;
+  const config = {
+    ...testConfig,
+    ...(filesPath && { FILES_PATH: filesPath }),
+    ...(imagesUrl && { IMAGES_URL: imagesUrl }),
+  };
   const server = await createServer(config, modules, {
     ...(clock && { clock }),
     schedule,
