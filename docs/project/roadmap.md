@@ -177,11 +177,11 @@ paralelo»).
   de verdad y los pasos de la lectura probados por lo que se ve. Con SQL quedan solo las fallas a
   propósito, el paso del tiempo, el arranque después de un corte (necesitaría otro servidor sobre la
   misma base) y los datos de partida de las pruebas de proveedores y cómo cobran.
-- [ ] T144 [agente] Confirmar que el proxy de la máquina (el HTTPS de todas las aplicaciones, ADR-011)
+- [x] T144 [agente] Confirmar que el proxy de la máquina (el HTTPS de todas las aplicaciones, ADR-011)
   acuerda las claves con X25519MLKEM768, que resiste a una computadora cuántica: así lo que se graba
   hoy no se puede descifrar mañana. El de pruebas lo hace (Caddy 2.11.4 con Go 1.26.3, sin nada que
-  lo apague; Chrome muestra TLS 1.3 con X25519MLKEM768). Falta el dominio de producción, que no está
-  en ese Caddy.
+  lo apague; Chrome muestra TLS 1.3 con X25519MLKEM768). Producción, cuando nazca en la tercera
+  etapa, va en la misma máquina y detrás del mismo proxy (ADR-014): lo hereda.
 
 ## Tareas futuras
 
