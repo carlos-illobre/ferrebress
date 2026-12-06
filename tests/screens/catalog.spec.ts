@@ -37,6 +37,7 @@ const row = (n: number, description: string, more: Record<string, unknown> = {})
   discontinued: false,
   margin: 100,
   cost: '1500000000',
+  photo: null,
   ...more,
 });
 
@@ -83,12 +84,26 @@ async function signedIn(page: Page) {
   });
   await page.route('**/api/catalog/products?*', (route) =>
     route.fulfill({
-      json: { products: rows, total: 3486, noPrice: 412, stepCents: 100_000, byCode: 0 },
+      json: {
+        products: rows,
+        total: 3486,
+        noPrice: 412,
+        noPhoto: 3486,
+        stepCents: 100_000,
+        byCode: 0,
+      },
     }),
   );
   await page.route('**/api/catalog/products', (route) =>
     route.fulfill({
-      json: { products: rows, total: 3486, noPrice: 412, stepCents: 100_000, byCode: 0 },
+      json: {
+        products: rows,
+        total: 3486,
+        noPrice: 412,
+        noPhoto: 3486,
+        stepCents: 100_000,
+        byCode: 0,
+      },
     }),
   );
   await page.route(`**/api/catalog/products/${id(3)}`, (route) => route.fulfill({ json: product }));
@@ -107,7 +122,7 @@ test('catalog: la lista en el celular, y tocar un producto abre su ficha', async
   await page.setViewportSize({ width: 390, height: 844 });
   await signedIn(page);
   await page.goto('/catalog');
-  await expect(page.getByText('3.486 productos · 412 sin precio')).toBeVisible();
+  await expect(page.getByText('3.486 productos · 412 sin precio · 3.486 sin foto')).toBeVisible();
   await expect(page).toHaveScreenshot('catalog-phone.png');
   await page.getByRole('option', { name: /Martillo/ }).click();
   await expect(page.getByText('Ferretería Norte')).toBeVisible();
@@ -128,7 +143,14 @@ test('catalog: un código que ningún producto tiene, leído con el lector', asy
   await signedIn(page);
   await page.route('**/api/catalog/products?q=7790009999990', (route) =>
     route.fulfill({
-      json: { products: [], total: 3486, noPrice: 412, stepCents: 100_000, byCode: 0 },
+      json: {
+        products: [],
+        total: 3486,
+        noPrice: 412,
+        noPhoto: 3486,
+        stepCents: 100_000,
+        byCode: 0,
+      },
     }),
   );
   await page.goto('/catalog');
@@ -146,7 +168,14 @@ test('catalog: el modo de cargarle el código a un producto', async ({ page }) =
   await signedIn(page);
   await page.route('**/api/catalog/products?q=7790009999990', (route) =>
     route.fulfill({
-      json: { products: [], total: 3486, noPrice: 412, stepCents: 100_000, byCode: 0 },
+      json: {
+        products: [],
+        total: 3486,
+        noPrice: 412,
+        noPhoto: 3486,
+        stepCents: 100_000,
+        byCode: 0,
+      },
     }),
   );
   await page.goto('/catalog');

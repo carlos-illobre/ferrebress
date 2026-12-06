@@ -16,6 +16,7 @@ import { useShortcutHints } from '../../../platform/view/shortcut-hints.ts';
 import { LoadState } from '../ui/load-state/LoadState.tsx';
 import { Barcode } from './Barcode.tsx';
 import { Margin } from './Margin.tsx';
+import { Enlarged, Photo } from './Photo.tsx';
 import './Product.css';
 
 type Option<T> = { value: T; label: string };
@@ -160,6 +161,7 @@ function Sheet({ view }: { view: View }) {
     );
   return (
     <>
+      <Photo view={view} lines={lines} />
       <header class="product-head">
         <h2>{lines.description}</h2>
         <p class="product-muted">{lines.identity}</p>
@@ -191,9 +193,23 @@ function Sheet({ view }: { view: View }) {
   );
 }
 
+// vista: lo que se arrastra a la ficha (en la computadora) va al modelo, que toma la primera imagen
+const dropProps = (view: View) =>
+  view.narrow
+    ? {}
+    : {
+        onDragOver: (event: DragEvent) => {
+          if (event.dataTransfer?.types.includes('Files')) event.preventDefault();
+        },
+        onDrop: (event: DragEvent) => {
+          if (view.product.takeImage(event.dataTransfer?.files ?? [])) event.preventDefault();
+        },
+      };
+
 export function Product({ view }: { view: View }) {
   return (
-    <section class="product" aria-label={texts.sheet}>
+    <section class="product" aria-label={texts.sheet} {...dropProps(view)}>
+      <Enlarged view={view} />
       {view.narrow && (
         <button type="button" class="lists-link" data-mark="" onClick={view.back}>
           ‹ {texts.back}

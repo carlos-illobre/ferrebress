@@ -40,6 +40,28 @@ export function NumberField({ view, settings, name }: PanelProps & { name: Numbe
   );
 }
 
+// Los números de un panel, en sus partes, cada una con su título (también las fotos).
+export function NumberParts({
+  view,
+  settings,
+  parts,
+}: PanelProps & { parts: { title: string; keys: NumberSetting[] }[] }) {
+  return (
+    <>
+      {parts.map((part) => (
+        <section key={part.title}>
+          <Subhead>{part.title}</Subhead>
+          <div class="admin-two">
+            {part.keys.map((name) => (
+              <NumberField key={name} view={view} settings={settings} name={name} />
+            ))}
+          </div>
+        </section>
+      ))}
+    </>
+  );
+}
+
 export function ListsPanel({ view, settings }: PanelProps) {
   return (
     <>
@@ -50,16 +72,7 @@ export function ListsPanel({ view, settings }: PanelProps) {
         subtitle={texts.lists.subtitle}
         locked={locked(view)}
       />
-      {listParts.map((part) => (
-        <section key={part.title}>
-          <Subhead>{part.title}</Subhead>
-          <div class="admin-two">
-            {part.keys.map((name) => (
-              <NumberField key={name} view={view} settings={settings} name={name} />
-            ))}
-          </div>
-        </section>
-      ))}
+      <NumberParts view={view} settings={settings} parts={listParts} />
     </>
   );
 }

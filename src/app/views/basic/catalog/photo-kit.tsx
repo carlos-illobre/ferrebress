@@ -1,0 +1,87 @@
+// Lo que comparten las pruebas de la foto en Catálogo (07 · R8): fotos como las elige el navegador,
+// la subida de mentira (con su avance), las imágenes que contesta el servidor y la ficha de Martillo
+// abierta, con o sin foto. Después de cada prueba, las subidas quedan vacías.
+import type { ProductRow } from '@ferrebress/shared/contracts/catalog';
+import { fireEvent, within } from '@testing-library/preact';
+import { vi } from 'vitest';
+import { photoFailures, sending } from '../../../modules/catalog/photos/uploads.ts';
+import { navigate } from '../../../platform/router.ts';
+import { FakeRequest } from '../../../testing/fake-request.ts';
+import type { Reply } from '../../../testing/fake-server.ts';
+import type { Who } from '../screen-kit.tsx';
+import { detail, id, openProducts, page, productPath, row, rows, sheet } from './products-kit.tsx';
+
+export const sha = (letter: string) => letter.repeat(64);
+// Una foto guardada: la grande y la miniatura, por la letra de su huella.
+export const photo = (large: string, thumb: string) => ({
+  sha: sha(large),
+  thumb: sha(thumb),
+  width: 300,
+  height: 400,
+});
+
+// Una foto con su nombre, su tipo y su tamaño.
+export const file = (name: string, type = 'image/jpeg', size = 1000) => {
+  const made = new File(['x'], name, { type });
+  Object.defineProperty(made, 'size', { value: size });
+  return made;
+};
+
+// Una imagen como la sirve el servidor.
+export const image: Reply = { stream: 'webp', headers: { 'Content-Disposition': 'inline' } };
+export const imagePath = (letter: string) => `/api/catalog/photos/${sha(letter)}`;
+
+export const martillo = rows[2] as ProductRow;
+export const at = `/catalog/products/${id(3)}`;
+
+// La ficha de Martillo, con esa foto (o sin ninguna), y las subidas de mentira.
+export function openPhoto(
+  shown: ProductRow['photo'] = null,
+  routes: Record<string, Reply | Reply[]> = {},
+  { who, path = at }: { who?: Who; path?: string } = {},
+) {
+  vi.stubGlobal('XMLHttpRequest', FakeRequest);
+  const withPhoto = { ...martillo, photo: shown };
+  return openProducts(
+    {
+      '/api/catalog/products': {
+        body: page([rows[0] as ProductRow, rows[1] as ProductRow, withPhoto]),
+      },
+      [productPath(3)]: { body: detail(withPhoto) },
+      ...routes,
+    },
+    { path, ...(who && { who }) },
+  );
+}
+
+// Lo que contesta el servidor al cambiar la foto: el renglón con la de ahora.
+export const changedTo = (shown: ProductRow['photo'], base: ProductRow = martillo) => ({
+  ...base,
+  photo: shown,
+  stepCents: 100_000,
+});
+
+export const fileBoxes = () => [...sheet().querySelectorAll<HTMLInputElement>('input[type=file]')];
+
+// Elige ese archivo en la caja, como el navegador.
+export function choose(box: HTMLInputElement, chosen: File) {
+  Object.defineProperty(box, 'files', { value: [chosen], configurable: true });
+  fireEvent.change(box);
+}
+
+export const sheetButton = (name: string | RegExp) => within(sheet()).getByRole('button', { name });
+export const upload = () => FakeRequest.last;
+// La foto grande de la ficha, la de la foto entera y el lugar de la miniatura de un renglón.
+export const shownPhoto = () => sheet().querySelector<HTMLImageElement>('.product-photo-image');
+export const imageIn = (place: HTMLElement | null) => place?.querySelector('img') ?? null;
+export const thumbPlace = (row: HTMLElement) => row.querySelector('.catalog-row-thumb');
+export const rowOf = (inside: HTMLElement) => inside.closest<HTMLElement>('[role=option]');
+
+export function resetPhotos() {
+  sending.set(undefined);
+  photoFailures.set(new Map());
+  navigate('/', { replace: true });
+  FakeRequest.last = undefined as unknown as FakeRequest;
+}
+
+export { row };

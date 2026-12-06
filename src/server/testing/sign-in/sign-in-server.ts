@@ -72,9 +72,10 @@ export async function createSignInServer(clock?: Clock, options: SignInServerOpt
   // La primera persona, como la carga la instalación (02 · R1.2).
   await addFirstAdministrator(server.platform.db, server.platform.clock, 'admin@example.com');
   const deactivate = deactivator(server, users, people);
-  // Corre ya los trabajos periódicos, como si hubiera pasado su tiempo.
+  // Corre ya los trabajos periódicos, como si hubiera pasado su tiempo, y espera que terminen (cada uno
+  // devuelve su promesa); después, un momento más para lo que dejan andando.
   const runJobs = async () => {
-    for (const job of jobs) job();
+    await Promise.all(jobs.map((job) => (job as () => unknown)()));
     await new Promise((resolve) => setTimeout(resolve, 50));
   };
   // Cuántas consultas hace lo que se le pase.

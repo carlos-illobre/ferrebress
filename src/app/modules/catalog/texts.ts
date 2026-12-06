@@ -14,6 +14,8 @@ export const catalogTexts = {
   discontinued: 'Dados de baja',
   products: (n: number) => (n === 1 ? '1 producto' : `${count(n)} productos`),
   withoutPrice: (n: number) => `${count(n)} sin precio`,
+  withoutPhoto: (n: number) => `${count(n)} sin foto`,
+  noPhoto: 'Sin foto',
   discontinuedCount: (n: number) => (n === 1 ? '1 dado de baja' : `${count(n)} dados de baja`),
   // La lista vacía (pantalla 1).
   emptyCatalog: {
@@ -89,6 +91,24 @@ export const catalogTexts = {
     vat: (vat: string, amount: string) => `× (1 + IVA ${vat} %) = ${amount}, sin redondear`,
     rounded: (step: string, amount: string) => `Redondeado a ${step}: ${amount}`,
   },
+  // La foto (R8.2 a R8.8, R8.11).
+  photoOf: (description: string) => `Foto de ${description}`,
+  enlarge: (description: string) => `Ver la foto de ${description} entera`,
+  closePhoto: 'Cerrar la foto',
+  takePhoto: 'Sacar la foto',
+  takeAnother: 'Sacar otra foto',
+  gallery: 'Elegir de la galería',
+  chooseFile: 'Elegir un archivo',
+  dropOrPaste: 'También podés arrastrarla a la ficha o pegarla con Ctrl + V.',
+  removePhoto: 'Quitar la foto',
+  uploading: (percent: number) => `Subiendo la foto… ${percent} %`,
+  photoFormat: (mb: number) => `Una foto JPEG, PNG o WebP de hasta ${count(mb)} MB`,
+  photoHeic: 'Ese formato no se puede usar: sacala con la cámara',
+  photoUnreadable: 'No se pudo leer la foto',
+  photoPut: 'Foto puesta',
+  photoRemoved: 'Foto quitada',
+  photoPutOn: (description: string) => `Le pusiste la foto a ${description}`,
+  changedNow: 'Lo cambió otra persona recién',
   // Guardar (R1.4, R1.5, R2.7).
   saved: {
     margin: (value: string) => `Margen: ${value}`,

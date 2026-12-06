@@ -31,7 +31,7 @@ describe('Catálogo → Productos', () => {
     openProducts();
     await screen.findByText('Arandela A12 plana');
     expect(names()).toEqual(['Arandela A12 plana', 'Clavo punta paris', 'Martillo carpintero']);
-    expect(screen.getByText('3 productos · 1 sin precio')).toBeTruthy();
+    expect(screen.getByText('3 productos · 1 sin precio · 3 sin foto')).toBeTruthy();
     expect(screen.getAllByText('$ 4.000')).toHaveLength(2);
     expect(screen.getByText('sin precio')).toBeTruthy();
     // Con «Ver costos», el margen.
@@ -67,6 +67,7 @@ describe('Catálogo → Productos', () => {
       [`${productsPath}?brand=Fischer&show=discontinued`]: {
         body: page([row(7, { description: 'Gancho', discontinued: true })], {
           discontinuedTotal: 12,
+          discontinuedNoPhoto: 5,
         }),
       },
     });
@@ -78,7 +79,7 @@ describe('Catálogo → Productos', () => {
     fireEvent.click(await screen.findByRole('option', { name: 'Fischer' }));
     expect(await screen.findByText('Ningún producto con eso.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Dados de baja' }));
-    expect(await screen.findByText('12 dados de baja')).toBeTruthy();
+    expect(await screen.findByText('12 dados de baja · 5 sin foto')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Sin precio' }).getAttribute('aria-pressed')).toBe(
       'false',
     );

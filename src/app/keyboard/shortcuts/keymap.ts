@@ -15,6 +15,7 @@ export const keymap: Record<string, string> = {
   'administration.sessionMax': 'Alt+T',
   'administration.pairingDays': 'Alt+V',
   'administration.entry': 'Alt+E',
+  'administration.photos': 'Alt+F',
   // La confirmación del redondeo (06 · R3.4).
   'administration-confirm.confirm': 'Alt+P',
   'administration-confirm.cancel': 'Alt+C',
@@ -33,6 +34,7 @@ export const keymap: Record<string, string> = {
   'catalog-products.how': 'F1',
   'catalog-products.scan': 'Alt+E',
   'catalog-products.barcode': 'Alt+K',
+  'catalog-products.photo': 'Alt+O',
   // Catálogo → Listas (08 · pantalla 1).
   'price-lists-suppliers.retry': 'Alt+R',
   'price-lists-suppliers.add': 'Alt+N',

@@ -12,6 +12,7 @@ import { useShortcutHints } from '../../../platform/view/shortcut-hints.ts';
 import { MoreCrumb, PhoneLight } from '../frame/index.ts';
 import { administrationShapes } from '../ui/icon/administration-shapes.tsx';
 import { auditLogShapes } from '../ui/icon/audit-log-shapes.tsx';
+import { catalogShapes } from '../ui/icon/catalog-shapes.tsx';
 import { addShapes, Icon } from '../ui/icon/Icon.tsx';
 import { peopleShapes } from '../ui/icon/people-shapes.tsx';
 import { priceListsShapes } from '../ui/icon/price-lists-shapes.tsx';
@@ -23,6 +24,7 @@ import { List } from './List.tsx';
 import { ListsPanel } from './Lists.tsx';
 import { MarginsPanel } from './Margins.tsx';
 import { PairingPanel } from './Pairing.tsx';
+import { PhotosPanel } from './Photos.tsx';
 import { RoundingPanel } from './Rounding.tsx';
 import { SessionPanel } from './Session.tsx';
 import { ZonePanel } from './Zone.tsx';
@@ -37,6 +39,7 @@ addShapes({
   'chevron-left': peopleShapes['chevron-left'],
   'lock-keyhole': peopleShapes['lock-keyhole'],
   'cloud-off': auditLogShapes['cloud-off'],
+  image: catalogShapes.image,
   'file-up': priceListsShapes['file-up'],
   archive: priceListsShapes.archive,
 });
@@ -61,6 +64,7 @@ function Panel({ view, values, clock }: { view: View; values: Values; clock: str
   if (view.panel === 'session') return <SessionPanel {...props} />;
   if (view.panel === 'pairingDays') return <PairingPanel {...props} />;
   if (view.panel === 'entry') return <EntryPanel {...props} />;
+  if (view.panel === 'photos') return <PhotosPanel {...props} />;
   return <RoundingPanel {...props} />;
 }
 

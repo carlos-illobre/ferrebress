@@ -154,4 +154,73 @@
     padding-left: var(--s5);
     font-variant-numeric: tabular-nums;
   }
+  /* La foto, primera en la ficha (R8.6): deja su lugar con su tamaño. */
+  .product-photo {
+    display: grid;
+    gap: var(--s3);
+  }
+  .product-photo-open {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: none;
+    cursor: zoom-in;
+  }
+  .product-photo-image {
+    display: block;
+    max-width: 100%;
+    max-height: 320px;
+    width: auto;
+    height: auto;
+    border-radius: var(--radius-card);
+  }
+  .product-photo-wait {
+    width: 240px;
+    max-width: 100%;
+    background: var(--sunken);
+  }
+  .product-photo-none {
+    display: grid;
+    place-items: center;
+    width: 160px;
+    height: 120px;
+    margin: 0;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-card);
+    color: var(--text-2);
+  }
+  .product-photo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s2);
+    align-items: center;
+  }
+  /* La foto a pantalla completa, encima de todo. */
+  .photo-enlarged {
+    position: fixed;
+    inset: 0;
+    z-index: 650;
+    display: grid;
+    place-items: center;
+    padding: var(--s4);
+    background: #0b0f0d;
+  }
+  .photo-enlarged-image {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .photo-enlarged-close {
+    position: absolute;
+    top: var(--s3);
+    right: var(--s3);
+    padding: var(--s2);
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.15);
+    color: var(--on-dark);
+  }
 }

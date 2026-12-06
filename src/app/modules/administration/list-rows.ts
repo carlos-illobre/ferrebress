@@ -57,6 +57,17 @@ const groups: { title: string; rows: Row[] }[] = [
     ],
   },
   {
+    title: 'Catálogo',
+    rows: [
+      {
+        panel: 'photos',
+        name: names.photoMaxMb,
+        command: 'photos',
+        value: (s) => shown('photoMaxMb', s.photoMaxMb),
+      },
+    ],
+  },
+  {
     title: 'Negocio',
     rows: [{ panel: 'zone', name: names.zone, command: 'zone', value: (_, clock) => clock }],
   },

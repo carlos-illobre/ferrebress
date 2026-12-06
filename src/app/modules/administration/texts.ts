@@ -11,7 +11,8 @@ export type Panel =
   | 'zone'
   | 'session'
   | 'pairingDays'
-  | 'entry';
+  | 'entry'
+  | 'photos';
 
 export const panels: Panel[] = [
   'roundingStep',
@@ -21,6 +22,7 @@ export const panels: Panel[] = [
   'session',
   'pairingDays',
   'entry',
+  'photos',
 ];
 
 export const groupOf: Record<Panel, string> = {
@@ -31,6 +33,7 @@ export const groupOf: Record<Panel, string> = {
   session: 'Acceso',
   pairingDays: 'Acceso',
   entry: 'Acceso',
+  photos: 'Catálogo',
 };
 
 export const names: Record<SettingKey | 'zone', string> = {
@@ -170,6 +173,13 @@ export const texts = {
     subtitle:
       'Valen desde el próximo intento, sin cortar ninguna sesión; un celular sin conexión sigue con las horas que tenía hasta su próximo pedido.',
     attempts: 'Los intentos',
+  },
+  photos: {
+    title: 'Fotos de los productos',
+    subtitle:
+      'Valen desde la foto siguiente que se pone; las que ya están guardadas quedan como están. Los máximos cuidan la memoria del servidor.',
+    upload: 'Al poner una foto',
+    sizes: 'Cómo se guarda',
   },
   pairing: {
     title: 'Días del vínculo',

@@ -2,7 +2,8 @@
 // § 4): los cinco márgenes rápidos (con Alt, que no se escribe: Mayús + 2 es la comilla, E37), la caja
 // del margen, las opciones de la unidad y del IVA, «Reintentar» (la ficha o la lista), «Así se calcula»,
 // el lector (Alt + E: para la caja del código si el cursor está en ella; si no, para la búsqueda, salvo
-// mientras se elige a qué producto cargarle un código) y la caja del código de barras (Alt + K). La
+// mientras se elige a qué producto cargarle un código), la caja del código de barras (Alt + K) y la
+// foto (Alt + O; Ctrl + V no es un atajo: es pegar, use-paste.ts). La
 // búsqueda se alcanza con «/» y los productos se recorren con ↑ ↓ (la navegación). Las teclas están en
 // keyboard/shortcuts/keymap.ts.
 import { defineShortcuts } from '@ferrebress/keyboard';
@@ -36,6 +37,8 @@ export const shortcuts = defineShortcuts<Products>('catalog-products', {
     return true;
   },
   barcode: (model) => model.product.canData && model.goTo('barcode'),
+  // La foto: Enter elige un archivo (R8.11).
+  photo: (model) => model.product.canPhoto && model.goTo('photo'),
   // F1 se queda con la tecla en esta pantalla aunque no haya nada que plegar: así no abre la ayuda
   // del navegador.
   how: (model) => {

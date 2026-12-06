@@ -22,6 +22,7 @@ import { changesOf } from './changes.ts';
 import { type Shown, sheetLines } from './lines.ts';
 import { useSaid } from './said.ts';
 import { type BarcodeDeps, useBarcode } from './use-barcode.ts';
+import { usePhotoOf } from './use-photo-of.ts';
 
 export type Sheet = {
   id: string | undefined;
@@ -29,6 +30,8 @@ export type Sheet = {
   stepCents: number;
   may: { costs: boolean; margins: boolean; products: boolean };
   live: boolean;
+  // En lo angosto (el celular): la cámara y la galería; en lo ancho, el archivo.
+  narrow: boolean;
   // El producto cambiado (o más nuevo que su renglón), para la lista.
   changed: (row: ProductRow) => void;
   // Ya no está.
@@ -57,22 +60,23 @@ function useCompared(sheet: Sheet, detail: Detail | undefined, setDetail: (d: De
   }, [detail, sheet.row]);
 }
 
-// Si la ficha trajo el producto más nuevo que su renglón de la lista (otra persona lo cambió).
+// Si la ficha trajo el producto más nuevo que su renglón de la lista (otra persona lo cambió). La foto,
+// por su huella.
+const fields = [
+  'sale',
+  'state',
+  'margin',
+  'unit',
+  'vat',
+  'vatManual',
+  'cost',
+  'barcode',
+  'barcodeManual',
+] as const;
 const newer = (row: ProductRow | undefined, product: Product) =>
   !!row &&
-  (
-    [
-      'sale',
-      'state',
-      'margin',
-      'unit',
-      'vat',
-      'vatManual',
-      'cost',
-      'barcode',
-      'barcodeManual',
-    ] as const
-  ).some((field) => row[field] !== product[field]);
+  ((row.photo?.sha ?? null) !== (product.photo?.sha ?? null) ||
+    fields.some((field) => row[field] !== product[field]));
 
 type Got = Awaited<ReturnType<typeof catalogApi.product>>;
 
@@ -189,11 +193,14 @@ function useBarcodeOf(sheet: Sheet, shown: Shown | undefined, deps: BarcodeDeps)
   };
 }
 
+const loadTexts = { ...texts, loadFailed: texts.productFailed };
+
 export function useProduct(sheet: Sheet) {
   const { shown, stepCents, saving, detail, put, retry, setPending } = useShown(sheet);
   const id = sheet.id as string;
   const { say, sayBarcode, said, barcodeSaid } = useSaid(id, sheet.id);
-  const changeDeps = { id, apply: applier(sheet, { detail, put, retry }), gone: sheet.gone };
+  const apply = applier(sheet, { detail, put, retry });
+  const changeDeps = { id, apply, gone: sheet.gone };
   const changes = changesOf({ ...changeDeps, say });
   const barcodeChanges = changesOf({ ...changeDeps, say: sayBarcode });
   // Lo que se puede tocar: con conexión, con el producto a la vista y con el permiso de cada cosa.
@@ -215,10 +222,12 @@ export function useProduct(sheet: Sheet) {
     ...useBarcodeOf(sheet, shown, {
       ...{ id, dataOf, changes: barcodeChanges, say: sayBarcode, scan: sheet.scan },
     }),
+    ...usePhotoOf(sheet, shown, dataOf, apply),
+    // Lo cambiado en el otro dispositivo (E68): a la ficha, si es este producto.
+    receive: (row: ProductChangeResponse) => row.id === sheet.id && put(row),
     ...{ loadFailed: !!detail?.failed, retryProduct: retry },
-    // Lo que dice la ficha que no llegó.
-    loadTexts: { ...texts, loadFailed: texts.productFailed },
-    ...{ said, barcodeSaid },
+    // Los textos de la ficha que no llegó, y lo que no se guardó.
+    ...{ loadTexts, said, barcodeSaid },
     // Con «Cambiar márgenes» los márgenes se ven; se tocan con conexión y sin otro en camino.
     showsMargin: sheet.may.margins && !!shown,
     // «Sacar el margen», si tiene uno (R2.1).

@@ -36,7 +36,7 @@ export const valueText: Record<Field, (row: ProductChangeResponse) => string> = 
   barcode: (row) => row.barcode ?? texts.noBarcode,
 };
 
-const missing = (refusal: Refusal) =>
+export const missing = (refusal: Refusal) =>
   texts.missing(
     permissions.find((one) => one.id === refusal.permission)?.name ?? String(refusal.permission),
   );

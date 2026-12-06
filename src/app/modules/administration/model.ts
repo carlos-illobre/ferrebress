@@ -15,6 +15,7 @@ export {
   numberSettings,
   numberUnits,
   offlineHoursOptions,
+  photoParts,
   roundedTo,
   roundingSteps,
   sellsAt,

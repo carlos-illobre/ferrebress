@@ -2,6 +2,7 @@
 // los topes del contrato (07 · R3.1), y la primera página con la forma de sus renglones. Lo que llega
 // del otro dispositivo sin esa forma no entra.
 import {
+  type ProductChangeResponse,
   type ProductsPage,
   photoSha,
   productId,
@@ -59,5 +60,10 @@ export const catalogSchemas = {
   q: text,
   brand: z.nullable(text),
   show: z.enum(['all', 'noPrice', 'discontinued']),
+  noPhoto: z.boolean(),
+  // El último producto cambiado en un dispositivo, para que el otro lo vea (R6.1, E68).
+  changed: z.nullable(
+    z.extend(row, { stepCents: z.int().check(z.minimum(1)) }),
+  ) as z.ZodMiniType<ProductChangeResponse | null>,
   page: page as z.ZodMiniType<ProductsPage>,
 };

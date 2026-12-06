@@ -187,17 +187,21 @@ vuelve a bajar. Sin nada del catálogo.
 |---|---|
 | `api.ts`, `schemas.ts` | Las dos rutas de cambio, la foto en el renglón y en la ficha (huellas de 64 letras hexadecimales: otra cosa no entra), `noPhoto` y `discontinuedNoPhoto` en la página |
 | `product/photo.ts` | Nuevo, sin tecnología: qué se ofrece según el permiso, el dispositivo y si tiene foto («Sacar la foto» o «Sacar otra foto», «Elegir de la galería», «Quitar la foto»; en la computadora, «Elegir un archivo» y que se puede arrastrar o pegar); el control antes de subir (tipo y tamaño de 06 · R12.1, con los textos de R8.4); el `type` que se manda; el texto de cada error; lo que dice mientras sube («Subiendo la foto… 40 %») |
-| `photos/uploads.ts` | Nuevo: las subidas en curso, fuera de la ficha (un `createStore` del módulo, por producto), así una subida sigue aunque la ficha se cierre (en el celular, volver a la lista la desmonta). Una por producto y una a la vez (R8.8). Al terminar, el renglón que vuelve pone al día ese producto; el aviso con «Deshacer» o el error dicen el nombre del producto si ya no es el que se ve («Le pusiste la foto a Martillo», E66) |
-| `product/use-photo.ts` | Nuevo: elegir, arrastrar o pegar → `uploads.ts`; mirar el avance del producto que se ve; «Quitar» y «Deshacer» con `choose` (`said.ts`, como cualquier cambio). Con choque, «Lo cambió otra persona recién», sin valor que decir, con la foto nueva a la vista (R1.5, E67) |
+| `photos/uploads.ts` | Nuevo: las subidas en curso, fuera de la ficha (un `createStore` del módulo), así una subida sigue aunque la ficha se cierre (en el celular, volver a la lista la desmonta). Una a la vez (R8.8). Al terminar, el renglón que vuelve pone al día ese producto; el aviso con «Deshacer» o el error dicen el nombre del producto si ya no es el que se ve («Le pusiste la foto a Martillo», E66). «Quitar la foto» y «Deshacer» (`choose`, con `saveChoice`) también viven acá, para que deshacer ande aunque la ficha de ese producto ya no esté |
+| `product/use-photo.ts` | Nuevo: elegir, arrastrar o pegar → `uploads.ts`; mirar el avance del producto que se ve; «Quitar la foto» → `uploads.ts`. Con choque, «Lo cambió otra persona recién», sin valor que decir, con la foto nueva a la vista (R1.5, E67) |
+| `product/use-photo-of.ts` | Nuevo: junta en la ficha la foto, pegar, la foto entera y lo que vuelve de una subida (a la ficha si es el producto que se ve; si no, a la lista) |
+| `products/use-sheet.ts` | Nuevo: la ficha del elegido, sacada de `use-products.ts`, con `catalog.changed` (lo cambiado que se comparte entre los dos dispositivos) |
 | `product/use-paste.ts` | Nuevo: con un producto elegido y el permiso, escucha `paste` en el documento; si lo pegado trae una imagen (`clipboardData.files`), la sube y evita que se pegue el texto, también con el cursor en la búsqueda (R8.11, como lo eligió Carlos); si no, no hace nada |
 | `product/lines.ts` | La foto va primera en la ficha (R8.6), con «Sin foto» |
 | `products/lines.ts` | La miniatura de cada renglón (su huella), o el lugar vacío |
 | `products/use-products.ts`, `pages.ts` | El filtro «Sin foto», espejado como `catalog.noPhoto` (`useMirrored`, un `boolean`), aparte de `catalog.show`, porque va con todos; en la clave de la búsqueda; la cuenta de arriba (`texts.ts`: «· 12 sin foto»; con «Dados de baja», «12 dados de baja · 5 sin foto») |
-| `product/use-enlarged.ts` | Nuevo: la foto a pantalla completa, espejada como `catalog.enlarged` (lo abierto encima se espeja, 03 · R6.2); Esc o «atrás» (`back-step.ts`) la cierra; elegir otro producto, también |
+| `product/use-enlarged.ts` | Nuevo: la foto a pantalla completa, espejada como `catalog.enlarged` (lo abierto encima se espeja, 03 · R6.2); Esc o «atrás» (`back-step.ts`) la cierra; elegir otro producto, también. El paso de «atrás» recuerda la dirección en que se abrió: si al cerrarse ya se fue a otro producto, no vuelve atrás (si no, volvería al de antes) |
 | `shortcuts/products.ts`, `keymap.ts` | Alt + O lleva al botón de la foto (R8.11). Alt + O ya lo usan otras pantallas (el manual, Configuración, Roles, el código del vínculo): el mapa de atajos controla que no haya dos en la misma pantalla, y si el manual puede estar abierto encima del catálogo, se mira ahí |
 
-- **Lo que se espeja:** el filtro y la foto agrandada. La foto nueva llega al otro dispositivo como
-  cualquier cambio de la ficha, con su huella; **la imagen la pide cada dispositivo** (R8.9). El avance
+- **Lo que se espeja:** el filtro, la foto agrandada y el último producto cambiado desde este
+  dispositivo (`catalog.changed`, el renglón que devolvió el servidor): el otro lo pone al día en su
+  lista y, si lo tiene abierto, en su ficha. Así la foto nueva llega al otro dispositivo con su huella
+  (E68); los renglones propios se distinguen de los que llegan para no volver a aplicarlos; **la imagen la pide cada dispositivo** (R8.9). El avance
   de una subida no se espeja: es de quien sube.
 - **Sin conexión** (R8.9): las acciones de la foto se ven apagadas, como todo (R6.2), y pegar o
   arrastrar no hace nada.
@@ -216,7 +220,8 @@ vuelve a bajar. Sin nada del catálogo.
 
 ## 6. El teclado
 
-`keymap.ts` suma Alt + O («Ir a la foto»). Enter sobre el botón lo aprieta, como cualquier botón.
+`keymap.ts` suma Alt + O («Ir a la foto») y, en Administración, Alt + F (el panel de las fotos).
+Enter sobre el botón lo aprieta, como cualquier botón.
 Ctrl + V no es un atajo: es el `paste` del navegador, que llega igual con el cursor en la búsqueda.
 
 ## 7. Conexiones y lo que cambia en otros lugares

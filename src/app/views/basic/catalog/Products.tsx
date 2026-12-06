@@ -4,8 +4,10 @@
 // producto sin sacar el cursor de ella. Se baja recién al abrirla (CatalogSlot).
 import { useEffect, useRef } from 'preact/hooks';
 import {
+  type RowLines,
   catalogTexts as texts,
   useProducts,
+  useThumb,
   type Products as View,
 } from '../../../modules/catalog/model.ts';
 import { useSeen } from '../../../platform/view/page.ts';
@@ -50,6 +52,15 @@ function Top({ view }: { view: View }) {
       >
         {texts.discontinued}
       </button>
+      <button
+        type="button"
+        class="lists-chip"
+        data-mark=""
+        aria-pressed={view.noPhoto}
+        onClick={view.toggleNoPhoto}
+      >
+        {texts.noPhoto}
+      </button>
       {view.head && <span class="catalog-head">{view.head}</span>}
     </div>
   );
@@ -77,6 +88,17 @@ function Nothing({ view }: { view: View }) {
   );
 }
 
+// La miniatura, o su lugar vacío: los renglones quedan alineados (R8.6).
+function Thumb({ row }: { row: RowLines }) {
+  const image = useThumb(row.thumb);
+  const url = image !== null && typeof image === 'object' ? image.url : undefined;
+  return url ? (
+    <img class="catalog-row-thumb" src={url} alt={row.photoAlt} width={48} height={48} />
+  ) : (
+    <span class="catalog-row-thumb" aria-hidden="true" />
+  );
+}
+
 function Rows({ view }: { view: View }) {
   const seen = useSeen(view.reachedEnd);
   // vista: el elegido se lleva a la vista cuando cambia con ↑ ↓
@@ -99,6 +121,7 @@ function Rows({ view }: { view: View }) {
             // vista: el clic del mouse o del dedo trae `detail`; el de la navegación con ↑ ↓, no
             onClick={(event) => (event.detail > 0 ? view.choose(row.id) : view.mark(row.id))}
           >
+            <Thumb row={row} />
             <span class="catalog-row-name">{row.description}</span>
             <span class="catalog-row-more">{row.more}</span>
             <span class="catalog-row-price">{row.price}</span>

@@ -15,6 +15,9 @@ export type RowLines = {
   priced: boolean;
   margin: string | undefined;
   discontinued: boolean;
+  // La huella de su miniatura, o `null`: el renglón deja su lugar vacío (R8.6).
+  thumb: string | null;
+  photoAlt: string;
 };
 
 // El precio de un producto, o por qué no tiene.
@@ -34,13 +37,16 @@ export const rowLines = (row: ProductRow, stepCents: number, seesCosts: boolean)
   priced: row.sale !== undefined,
   margin: seesCosts ? marginText(row.margin) : undefined,
   discontinued: row.discontinued,
+  thumb: row.photo?.thumb ?? null,
+  photoAlt: texts.photoOf(row.description),
 });
 
-// Arriba: los de todo el catálogo (o de la marca), aunque haya algo escrito; con «Dados de baja»,
-// cuántos dados de baja hay.
+// Arriba: los de todo el catálogo (o de la marca), aunque haya algo escrito o un filtro; con «Dados de
+// baja», cuántos dados de baja hay. Los dos, con cuántos están sin foto (R8.7).
 export function headOf(page: ProductsPage, show: Search['show']): string {
-  if (show === 'discontinued') return texts.discontinuedCount(page.discontinuedTotal ?? 0);
-  return `${texts.products(page.total)} · ${texts.withoutPrice(page.noPrice)}`;
+  if (show === 'discontinued')
+    return `${texts.discontinuedCount(page.discontinuedTotal ?? 0)} · ${texts.withoutPhoto(page.discontinuedNoPhoto ?? 0)}`;
+  return `${texts.products(page.total)} · ${texts.withoutPrice(page.noPrice)} · ${texts.withoutPhoto(page.noPhoto)}`;
 }
 
 // Sin renglones: el catálogo vacío (sin productos y sin marca elegida) dice de dónde salen; si no, que

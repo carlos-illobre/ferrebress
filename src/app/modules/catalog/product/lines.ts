@@ -94,6 +94,10 @@ export function sheetLines(product: Shown, stepCents: number, seesCosts: boolean
     quick: quickOf(product, stepCents),
     // El código de barras, aparte (R7.1 a R7.4).
     barcode: barcodeLines(product),
+    // La foto, primera (R8.6): su huella y su tamaño, para dejar su lugar; sin foto, «Sin foto».
+    photo: product.photo,
+    photoAlt: texts.photoOf(product.description),
+    enlargeLabel: texts.enlarge(product.description),
   };
 }
 

@@ -11,20 +11,16 @@ import { useRef, useState } from 'preact/hooks';
 import { useLastSeen } from '../../../platform/last-seen.ts';
 import { useMirrored } from '../../../platform/mirror/use-mirrored.ts';
 import { useNarrow } from '../../../platform/narrow.ts';
-import { scanner } from '../../../platform/scanner/scanner.ts';
 import { useScreen } from '../../../platform/screens.ts';
 import { online as onlineStore } from '../../../platform/server/api.ts';
 import { useReconnect } from '../../../platform/server/reconnect.ts';
 import { useSettled } from '../../../platform/settled.ts';
 import { useStore } from '../../../platform/store.ts';
 import { formatTime } from '../../../platform/time.ts';
-import { notify } from '../../../platform/view/notify.ts';
 import { openReview, openSupplier, openSuppliers } from '../../price-lists/index.ts';
 import { person as me, useMay } from '../../sign-in/index.ts';
 import type { Search, Show } from '../api.ts';
-import { backToList, closeProduct, openProduct } from '../pages.ts';
-import { useProduct } from '../product/use-product.ts';
-import { barcodePlace } from '../scanner/places.ts';
+import { backToList, openProduct } from '../pages.ts';
 import { catalogSchemas } from '../schemas.ts';
 import { catalogSettings } from '../settings.ts';
 import { catalogTexts as texts } from '../texts.ts';
@@ -32,6 +28,7 @@ import { useBrands } from './brands.ts';
 import { headOf, nothingOf, rowLines } from './lines.ts';
 import { usePages } from './use-pages.ts';
 import { type Mark, useRead } from './use-read.ts';
+import { goneNow, useSheet } from './use-sheet.ts';
 
 function usePermissions() {
   const who = useStore(me);
@@ -48,16 +45,20 @@ function useSearch() {
   const [q, setQ] = useMirrored('catalog.q', '', catalogSchemas.q);
   const [brand, setBrand] = useMirrored<string | null>('catalog.brand', null, catalogSchemas.brand);
   const [show, setShow] = useMirrored<Show>('catalog.show', 'all', catalogSchemas.show);
-  const search: Search = { q, brand, show };
+  // «Sin foto» va con todos (R8.7).
+  const [noPhoto, setNoPhoto] = useMirrored('catalog.noPhoto', false, catalogSchemas.noPhoto);
+  const search: Search = { q, brand, show, noPhoto };
   return {
     search,
     ...{ setQ, setBrand, setShow },
+    toggleNoPhoto: () => setNoPhoto(!noPhoto),
     // Tocar un filtro lo pone y saca el otro; tocarlo de nuevo lo saca (E36). La marca sigue.
     toggleShow: (next: Exclude<Show, 'all'>) => setShow(show === next ? 'all' : next),
     clearFilters: () => {
       setQ('');
       setBrand(null);
       setShow('all');
+      setNoPhoto(false);
     },
   };
 }
@@ -66,11 +67,11 @@ function useSearch() {
 // leído con el lector, sin esperar (diseño de 07b1, § 4).
 function useAsked(search: Search, costs: boolean, now: boolean) {
   const key = useSettled(
-    JSON.stringify([search.q.trim(), search.brand, search.show, costs]),
+    JSON.stringify([search.q.trim(), search.brand, search.show, search.noPhoto, costs]),
     now ? 0 : catalogSettings.settleMs,
   );
-  const [q, brand, show] = JSON.parse(key) as [string, string | null, Show];
-  return { key, asked: { q, brand, show } };
+  const [q, brand, show, noPhoto] = JSON.parse(key) as [string, string | null, Show, boolean];
+  return { key, asked: { q, brand, show, noPhoto } };
 }
 
 // El elegido: desde la lista en el celular agrega un paso; con ↑ ↓ en la computadora, lo reemplaza.
@@ -104,7 +105,7 @@ function useList(productId: string | undefined) {
   };
 }
 
-export type Place = 'search' | 'margin' | 'unit' | 'vat' | 'barcode';
+export type Place = 'search' | 'margin' | 'unit' | 'vat' | 'barcode' | 'photo';
 
 // Lo de cómo se mira la ficha en este dispositivo: «Así se calcula» abierto en lo ancho y plegado en lo
 // angosto (no se espeja), y a qué lugar mandó el cursor un atajo (Alt + M, U o I) o Esc en la caja del
@@ -126,11 +127,6 @@ function useSheetPlaces(narrow: boolean) {
     barcodeFocus: setInBarcode,
   };
 }
-
-const goneNow = () => {
-  notify(texts.notFound, 'triangle-alert');
-  closeProduct();
-};
 
 // Un código en la búsqueda: lo leído, Enter, el aviso y el modo de cargarlo (use-read.ts).
 function useCodes(list: ReturnType<typeof useList>, choose: (id: string) => void) {
@@ -158,26 +154,6 @@ function codesOf(read: ReturnType<typeof useRead>, productId: string | undefined
     choose: (id: string) => (read.picking ? read.choose(id) : open(id)),
     mark: (id: string) => (read.picking ? read.mark(id) : open(id)),
   };
-}
-
-// La ficha del elegido, con el lector para su caja del código y la búsqueda de sus repetidos.
-function useSheet(
-  list: ReturnType<typeof useList>,
-  stepCents: number,
-  narrow: boolean,
-  setQ: (text: string) => void,
-) {
-  const { productId, rows, may, live, pages } = list;
-  return useProduct({
-    id: productId,
-    row: rows.find((row) => row.id === productId),
-    ...{ stepCents, may, live, changed: pages.change, gone: goneNow },
-    scan: (id, onCode) => scanner.open(barcodePlace(id), onCode),
-    search: (text) => {
-      setQ(text);
-      if (narrow) backToList();
-    },
-  });
 }
 
 export function useProducts(productId: string | undefined) {
@@ -241,6 +217,8 @@ function filtersOf({ filters }: ReturnType<typeof useList>) {
     discontinued: search.show === 'discontinued',
     toggleNoPrice: () => filters.toggleShow('noPrice'),
     toggleDiscontinued: () => filters.toggleShow('discontinued'),
+    noPhoto: search.noPhoto,
+    toggleNoPhoto: filters.toggleNoPhoto,
     clearFilters: filters.clearFilters,
   };
 }
