@@ -1,7 +1,8 @@
-// Catálogo → Productos (07 · pantallas 1 y 2): la búsqueda, los filtros, los números de arriba, la
-// lista y, al lado (en lo ancho) o en su lugar (en lo angosto), la ficha. La lista queda montada
-// siempre, así al volver de la ficha sigue donde estaba. La búsqueda es un «combobox»: ↑ ↓ eligen un
-// producto sin sacar el cursor de ella. Se baja recién al abrirla (CatalogSlot).
+// Catálogo → Productos (07 · pantallas 1 y 2): la búsqueda, los filtros (con «Sin foto»), los números
+// de arriba, la lista, cada renglón con su miniatura, y, al lado (en lo ancho) o en su lugar (en lo
+// angosto), la ficha. La lista queda montada siempre, así al volver de la ficha sigue donde estaba. La
+// búsqueda es un «combobox»: ↑ ↓ eligen un producto sin sacar el cursor de ella. Se baja recién al
+// abrirla (CatalogSlot).
 import { useEffect, useRef } from 'preact/hooks';
 import {
   type RowLines,
@@ -90,8 +91,7 @@ function Nothing({ view }: { view: View }) {
 
 // La miniatura, o su lugar vacío: los renglones quedan alineados (R8.6).
 function Thumb({ row }: { row: RowLines }) {
-  const image = useThumb(row.thumb);
-  const url = image !== null && typeof image === 'object' ? image.url : undefined;
+  const url = useThumb(row.thumb);
   return url ? (
     <img class="catalog-row-thumb" src={url} alt={row.photoAlt} width={48} height={48} />
   ) : (

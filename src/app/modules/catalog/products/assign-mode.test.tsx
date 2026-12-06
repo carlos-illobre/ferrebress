@@ -102,7 +102,7 @@ describe('El modo de cargar un código', () => {
   });
 
   it('catalog-R1.5: si la ficha llega con otro código que su renglón, el renglón se pone al día', async () => {
-    const newer = { ...rows[2], barcode: '7790001000024', barcodeManual: true };
+    const newer = { ...rows[2], barcode: '7790001000024', barcodeManual: true, version: 2 };
     const server = openThird({ status: 409, body: { error: 'list-applying' } }, newer);
     await within(sheet()).findByText('Ferretería Norte');
     // El modo llega del otro dispositivo, conectado: la búsqueda sigue como estaba.
@@ -122,7 +122,8 @@ describe('El modo de cargar un código', () => {
   ])(
     'catalog-R1.5: si la ficha llega antes que la página (%s), el renglón queda con su código',
     async (_, barcode) => {
-      const newer = { ...rows[2], barcode, barcodeManual: barcode !== '7790001000017' };
+      const same = barcode === '7790001000017';
+      const newer = { ...rows[2], barcode, barcodeManual: !same, version: same ? 1 : 2 };
       const list = held({ body: page(rows) });
       const server = openProducts(
         {

@@ -1,9 +1,11 @@
 // Las imágenes en memoria: se piden con las cabeceras de la aplicación, una vez aunque las miren varios;
-// al pasar el tope se suelta la más vieja; una que falló se vuelve a pedir al dibujar de nuevo.
-import { renderHook, waitFor } from '@testing-library/preact';
+// al pasar el tope se suelta la más vieja; una que falló se vuelve a pedir al dibujar de nuevo y al
+// volver la conexión.
+import { act, renderHook, waitFor } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fakeServer } from '../../testing/fake-server.ts';
-import { createImageCache, useImage } from './images.ts';
+import { online } from '../server/api.ts';
+import { createImageCache, urlOf, useImage } from './images.ts';
 
 const image = { stream: 'webp', headers: { 'Content-Disposition': 'inline' } };
 
@@ -33,14 +35,6 @@ describe('las imágenes en memoria', () => {
     expect(revoke).toHaveBeenCalledTimes(1);
   });
 
-  it('una que ya se tiene no se baja', () => {
-    const server = fakeServer({});
-    const cache = createImageCache(2);
-    const put = cache.put('/subida', new Blob(['webp']));
-    expect(cache.peek('/subida')).toEqual(put);
-    expect(server.sent).toEqual([]);
-  });
-
   it('la vista: cargando, la imagen; sin imagen, nada', async () => {
     fakeServer({ '/a': image });
     const cache = createImageCache(2);
@@ -65,6 +59,18 @@ describe('las imágenes en memoria', () => {
     const second = renderHook(() => useImage(cache, '/a'));
     await waitFor(() => expect(second.result.current).toMatchObject({ url: expect.any(String) }));
     expect(server.sent.filter((sent) => sent.path === '/a')).toHaveLength(2);
+  });
+
+  it('una que falló se vuelve a pedir al volver la conexión, sin dibujarla de nuevo', async () => {
+    const server = fakeServer({ '/a': ['offline', image] });
+    const cache = createImageCache(2);
+    const { result } = renderHook(() => useImage(cache, '/a'));
+    await waitFor(() => expect(result.current).toBe('failed'));
+    expect(urlOf(result.current)).toBeUndefined();
+    act(() => online.set(false));
+    act(() => online.set(true));
+    await waitFor(() => expect(urlOf(result.current)).toMatch(/^blob:/));
+    expect(server.sent.filter((sent) => sent.path === '/a').length).toBeGreaterThanOrEqual(2);
   });
 
   it('una que llega después de cambiar de imagen no pisa la nueva', async () => {

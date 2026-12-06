@@ -109,8 +109,10 @@ test('catalog-photo: la foto entera, en la computadora', async ({ page }) => {
 test('catalog-photo: subiendo, con su avance, en la computadora', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await withPictures(page);
+  // Le quitaron la foto recién: la ficha es más nueva que su renglón, y lo pone al día.
+  const removed = { ...rows[3], photo: null, version: (rows[3]?.version ?? 0) + 1 };
   await page.route(`**/api/catalog/products/${id(4)}`, (route) =>
-    route.fulfill({ json: { ...product, ...rows[3], photo: null, sameBarcode: [] } }),
+    route.fulfill({ json: { ...product, ...removed, sameBarcode: [] } }),
   );
   // La subida va por el 40 % y no termina: el pedido no sale, y el avance lo da la página.
   await page.addInitScript(() => {

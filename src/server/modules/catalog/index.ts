@@ -29,6 +29,7 @@ import { addPrices } from './migrations/002-prices.ts';
 import { addBrandKey } from './migrations/003-brand-key.ts';
 import { addBarcode } from './migrations/004-barcode.ts';
 import { addPhotos } from './migrations/005-photos.ts';
+import { addVersion } from './migrations/006-version.ts';
 import { cleanPhotos } from './photo-cleanup.ts';
 import { createRecalculator } from './recalculator.ts';
 import type { CatalogSettings, Photos } from './routes/context.ts';
@@ -117,6 +118,7 @@ export function createCatalogModule(options: CatalogOptions) {
         '003-brand-key': addBrandKey,
         '004-barcode': addBarcode,
         '005-photos': addPhotos,
+        '006-version': addVersion,
       },
     },
     async register(platform) {

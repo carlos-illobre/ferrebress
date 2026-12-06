@@ -1,8 +1,9 @@
-// Las consultas que leen productos para buscar y mostrar (diseño de 07, § 3 y § 5, y de 07b1, § 3): lo
-// que guarda el índice, una página por sus identificadores (una consulta por clave), un producto con los
-// otros que tienen su código de barras (`withSame`), y los dados de baja, que no están en el índice: de a
-// páginas por su clave de orden, con cuántos hay y sus marcas, y el primero con un código
-// (`discontinuedWith`).
+// Las consultas que leen productos para buscar y mostrar (diseño de 07, § 3 y § 5, de 07b1, § 3, y de
+// 07b2a, § 3): lo que guarda el índice, una página por sus identificadores (una consulta por clave, cada
+// producto con su foto por una subconsulta), un producto con los otros que tienen su código de barras
+// (`withSame`), y los dados de baja, que no están en el índice: de a páginas por su clave de orden, con
+// «Sin foto» si se pide, con cuántos hay y cuántos no tienen foto, y sus marcas, y el primero con un
+// código (`discontinuedWith`).
 import type { ProductPhoto, SameBarcode } from '@ferrebress/shared/contracts/catalog';
 import type { SearchDoc } from '@ferrebress/shared/search/index';
 import { type Kysely, sql } from 'kysely';
@@ -32,6 +33,7 @@ export type StoredProduct = {
   discontinued: boolean;
   key: string;
   photo: ProductPhoto | null;
+  version: number;
 };
 
 // Con su foto (07 · R8.1), por la clave, en la misma consulta. El producto se llama `p` en todas.
@@ -39,7 +41,7 @@ export const columns = sql`p.id, p.supplier_code as code, p.barcode,
   p.barcode_manual as "barcodeManual", p.barcode_from_list as "barcodeFromList", p.description,
   p.brand, p.unit, p.vat, p.vat_manual as "vatManual", p.vat_from_list as "vatFromList", p.margin,
   p.cost::text as cost, p.cost_supplier_id as "supplierId", p.raw_cents::text as raw,
-  p.sale_cents::text as sale, p.discontinued, p.search_key as key,
+  p.sale_cents::text as sale, p.discontinued, p.search_key as key, p.version,
   (select json_build_object('sha', encode(f.sha256, 'hex'), 'thumb', encode(f.thumb_sha256, 'hex'),
     'width', f.width, 'height', f.height)
    from catalog.product_photos f where f.sha256 = p.photo) as photo`;

@@ -31,7 +31,10 @@ describe('la foto en la ficha', () => {
   afterEach(resetPhotos);
 
   it('catalog-E56, E57: elegida, sube con su avance, queda puesta, y «Deshacer» la saca', async () => {
-    const server = openPhoto(null, { [choosePath]: { body: changedTo(null) } });
+    const server = openPhoto(null, {
+      [choosePath]: { body: changedTo(null) },
+      [imagePath('a')]: image,
+    });
     await ready();
     expect(within(sheet()).getByText('Sin foto')).toBeTruthy();
     choose(fileBoxes()[0] as HTMLInputElement, file('martillo.jpg'));
@@ -43,9 +46,9 @@ describe('la foto en la ficha', () => {
     // Mientras sube, no se puede poner otra (R8.8).
     expect(sheetButton('Elegir un archivo')).toHaveProperty('disabled', true);
     act(() => upload().answer(200, changedTo(photo('a', 'b'))));
-    // Quien la subió no la vuelve a bajar.
+    // Se ve la que guardó el servidor (60 KB como mucho), no el archivo elegido.
     await waitFor(() => expect(shownPhoto()?.src).toMatch(/^blob:/));
-    expect(server.sent.some((one) => one.path === imagePath('a'))).toBe(false);
+    expect(server.sent.filter((one) => one.path === imagePath('a'))).toHaveLength(1);
     expect(screen.getByText('Foto puesta')).toBeTruthy();
     act(() => undo().click());
     await waitFor(() => expect(within(sheet()).getByText('Sin foto')).toBeTruthy());

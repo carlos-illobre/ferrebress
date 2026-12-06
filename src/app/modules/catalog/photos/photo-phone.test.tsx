@@ -11,6 +11,7 @@ import {
   file,
   fileBoxes,
   image,
+  imageIn,
   imagePath,
   openPhoto,
   photo,
@@ -62,6 +63,8 @@ describe('la foto en el celular', () => {
 });
 
 describe('la foto en los dos dispositivos', () => {
+  // Acá, la computadora: la ficha y la lista a la vista.
+  beforeEach(() => stubMedia(() => false));
   afterEach(resetPhotos);
 
   it('catalog-E68: la foto que puso el otro se ve acá sin hacer nada, pedida por este', async () => {
@@ -71,7 +74,21 @@ describe('la foto en los dos dispositivos', () => {
     await waitFor(() => expect(shownPhoto()?.src).toMatch(/^blob:/));
     expect(server.sent.some((one) => one.path === imagePath('e'))).toBe(true);
     // Y su miniatura, en la lista.
-    expect(await screen.findByRole('img', { name: 'Foto de Martillo carpintero' })).toBeTruthy();
+    const inList = screen
+      .getAllByRole('option')
+      .find((one) => one.textContent?.includes('Martillo'));
+    await waitFor(() => expect(imageIn(inList ?? null)?.alt).toBe('Foto de Martillo carpintero'));
+  });
+
+  it('catalog-E68: lo que llega viejo (el espejo lo repite al reconectarse) no pisa lo que se ve', async () => {
+    const shown = photo('a', 'b');
+    openPhoto(shown, { [imagePath('a')]: image });
+    await ready();
+    await waitFor(() => expect(shownPhoto()?.src).toMatch(/^blob:/));
+    // Una versión que no es más nueva que la de la ficha: se queda la de ahora.
+    receive('catalog.changed', { ...changedTo(null), version: 0 });
+    expect(within(sheet()).queryByText('Sin foto')).toBeNull();
+    expect(shownPhoto()).toBeTruthy();
   });
 
   it('catalog-E68: lo que cambia acá va al otro; lo que llega sin su forma no entra', async () => {
@@ -88,9 +105,10 @@ describe('la foto en los dos dispositivos', () => {
         photo: { sha: 'a'.repeat(64) },
       }),
     );
+    await waitFor(() => expect(shownPhoto()?.src).toMatch(/^blob:/));
     mirror.detach();
     receive('catalog.changed', { ...changedTo(photo('c', 'd')), photo: { sha: 'no' } });
-    expect(shownPhoto()).toBeTruthy();
+    expect(shownPhoto()?.src).toMatch(/^blob:/);
     expect(within(sheet()).queryByText('Sin foto')).toBeNull();
   });
 

@@ -34,6 +34,7 @@ const row = z.object({
   sale: z.optional(amount),
   state: z.enum(['priced', 'no-price', 'no-cost']),
   discontinued: z.boolean(),
+  version: z.int().check(z.minimum(0)),
   margin: z.optional(z.nullable(z.int())),
   cost: z.optional(z.nullable(amount)),
 });

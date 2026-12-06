@@ -46,6 +46,7 @@ export interface CatalogProducts {
   vat: number;
   vat_from_list: number;
   vat_manual: Generated<boolean>;
+  version: Generated<number>;
 }
 
 export interface DB {

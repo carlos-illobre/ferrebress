@@ -1,6 +1,7 @@
-// Lo que muestra la ficha de un producto (07 · pantalla 2), sin tecnología: sus datos, el precio o por
-// qué no tiene (R2.4), con «Ver costos» el margen, el proveedor, el costo y «Así se calcula» (R2.6), los
-// márgenes rápidos con el precio que daría cada uno (E32) y si está dado de baja (E33).
+// Lo que muestra la ficha de un producto (07 · pantalla 2), sin tecnología: la foto primero (R8.6), sus
+// datos, el precio o por qué no tiene (R2.4), con «Ver costos» el margen, el proveedor, el costo y «Así
+// se calcula» (R2.6), los márgenes rápidos con el precio que daría cada uno (E32) y si está dado de baja
+// (E33).
 import {
   type Gone,
   type Product,

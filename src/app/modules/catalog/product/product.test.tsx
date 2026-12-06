@@ -163,6 +163,7 @@ describe('La ficha de un producto', () => {
               description: 'Martillo carpintero',
               margin: 120,
               sale: '700000',
+              version: 2,
             }),
           ),
         },

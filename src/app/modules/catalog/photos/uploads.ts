@@ -2,7 +2,7 @@
 // subida sigue aunque la ficha se cierre (en el celular, volver a la lista la desmonta) y queda en el
 // producto para el que se eligió (E66). Una a la vez. Lo que vuelve (el renglón del producto) se avisa
 // a quien lo muestre; el aviso con «Deshacer» o el error dicen el nombre del producto si ya no es el que
-// se ve. Lo que no se guardó queda dicho para ese producto hasta la próxima foto.
+// se ve. Lo que no se guardó queda dicho para ese producto hasta que se elige otro o la próxima foto.
 import type { ProductChangeResponse, ProductPhoto } from '@ferrebress/shared/contracts/catalog';
 import { route } from '../../../platform/router.ts';
 import { createStore } from '../../../platform/store.ts';
@@ -11,10 +11,9 @@ import { type Choice, type Refusal, saveChoice } from '../../../platform/view/sa
 import { photoMaxMb } from '../../administration/index.ts';
 import { catalogApi } from '../api.ts';
 import { pageOf } from '../pages.ts';
-import { photoChecked, photoRefusal } from '../product/photo.ts';
 import { catalogSettings } from '../settings.ts';
 import { catalogTexts as texts } from '../texts.ts';
-import { larges } from './images.ts';
+import { photoChecked, photoRefusal } from './photo.ts';
 
 // El producto como se vio al elegir la foto.
 export type PhotoTarget = { id: string; description: string; photo: ProductPhoto | null };
@@ -37,7 +36,7 @@ const landed = (row: ProductChangeResponse) => {
   for (const listener of listeners) listener(row);
 };
 
-function said(id: string, text: string | undefined) {
+export function said(id: string, text: string | undefined) {
   const next = new Map(photoFailures.get());
   if (text === undefined) next.delete(id);
   else next.set(id, text);
@@ -75,10 +74,10 @@ export function removePhoto(target: PhotoTarget, sha: string) {
 }
 
 // Subida: su aviso, con «Deshacer», que vuelve a la de antes (R8.2, E57).
-function uploaded(target: PhotoTarget, row: ProductChangeResponse, file: Blob) {
+// La grande se baja como la de cualquier otra: la que guardó el servidor pesa 60 KB como mucho, y el
+// archivo elegido, hasta el tope de Administración.
+function uploaded(target: PhotoTarget, row: ProductChangeResponse) {
   const after = (row.photo as ProductPhoto).sha;
-  // Quien la subió no la vuelve a bajar.
-  larges.put(catalogApi.image(after), file);
   landed(row);
   const words = shownNow() === target.id ? texts.photoPut : texts.photoPutOn(target.description);
   const choice = choiceOf(target, words);
@@ -111,5 +110,5 @@ export async function startUpload(target: PhotoTarget, file: File): Promise<void
   // Cortada antes de terminar: como sin conexión (R8.8).
   if (result === 'cancelled') return said(target.id, texts.failed);
   if (!result.ok) return refused(target.id, result);
-  uploaded(target, result.data, file);
+  uploaded(target, result.data);
 }

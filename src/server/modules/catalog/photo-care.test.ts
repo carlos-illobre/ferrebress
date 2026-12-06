@@ -93,11 +93,12 @@ describe('la foto de un producto: los filtros, los cuidados y la limpieza', () =
     const waiting = images.waiting;
     images.waiting = 0;
     const full = held(jpeg);
-    const busy = await kit.photos.uploadStream(martillo, full.body, {
-      before: ((await photoOf(martillo)) as Photo).sha,
-    });
-    full.release();
-    images.waiting = waiting;
+    const busy = await kit.photos
+      .uploadStream(martillo, full.body, { before: ((await photoOf(martillo)) as Photo).sha })
+      .finally(() => {
+        full.release();
+        images.waiting = waiting;
+      });
     expect(busy).toMatchObject({ status: 503, body: { error: 'photos-busy' } });
   });
 
@@ -108,9 +109,12 @@ describe('la foto de un producto: los filtros, los cuidados y la limpieza', () =
     const idle = receive.idleMs;
     receive.idleMs = 200;
     const slow = held(jpeg);
-    const cut = await kit.photos.uploadStream(martillo, slow.body, { before: before?.sha ?? null });
-    slow.release();
-    receive.idleMs = idle;
+    const cut = await kit.photos
+      .uploadStream(martillo, slow.body, { before: before?.sha ?? null })
+      .finally(() => {
+        slow.release();
+        receive.idleMs = idle;
+      });
     expect(cut).toMatchObject({ status: 400, body: { error: 'bad-request' } });
     expect(await photoOf(martillo)).toEqual(before);
     expect(kit.audited('products.photo-rejected').at(-1)?.data).toMatchObject({ reason: 'cut' });

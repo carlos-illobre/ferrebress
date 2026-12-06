@@ -79,6 +79,7 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
 | `settings.ts` | La espera de 150 ms, los 500 renglones antes de «Ver más», los 5 s de «Deshacer», las 6 letras de «Otro margen» |
 | `pages.ts` | Qué parte de Catálogo está abierta y qué producto, desde la dirección; abrir cada una; las pestañas, en su orden, con sus nombres y la abierta |
 | `products/use-products.ts` | El modelo de la pantalla: lo buscado, los filtros, las páginas, lo cambiado, el elegido, y la ficha (de `product/`) |
+| `products/use-sheet.ts` | La ficha del elegido y lo cambiado que se comparte entre los dos dispositivos: `catalog.changed`, el último renglón que devolvió el servidor por un cambio de la ficha (el margen, la unidad, el IVA, el código, la foto). El otro lo pone al día en su lista y, si lo tiene abierto, en su ficha, solo si es más nuevo que el que ve (su `version`): el espejo repite el último al reconectarse |
 | `products/use-pages.ts` | Las páginas: la primera espejada, las siguientes de cada dispositivo, la que no llegó con «Reintentar» y lo cambiado desde la ficha |
 | `products/lines.ts` | Lo que dice cada renglón y arriba, sin tecnología |
 | `products/brands.ts` | Las sugerencias de marcas mientras se escribe, con la misma espera, sin espejo (son del que escribe) |

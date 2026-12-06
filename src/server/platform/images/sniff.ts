@@ -4,9 +4,6 @@
 // otra cosa.
 export type Sniffed = 'jpeg' | 'png' | 'webp' | 'heic' | 'other';
 
-// Cuántos bytes hacen falta para decidir: la marca de una HEIC está en los bytes 8 a 11.
-export const sniffBytes = 16;
-
 const heicBrands = new Set(['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'mif1', 'msf1']);
 const png = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
 

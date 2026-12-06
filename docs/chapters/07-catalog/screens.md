@@ -37,8 +37,9 @@ segunda opción de Catálogo.
   los otros; «Sin precio» y «Dados de baja» no van juntos: elegir uno saca el otro. «Sin foto» va
   con todos.
 - Arriba, cuántos productos hay, cuántos están sin precio y cuántos sin foto: «30 productos · 4 sin
-  precio · 12 sin foto» (E16, R8.7); con una marca elegida, los de esa marca. Con «Dados de baja», cuántos dados de baja hay: «12 dados de
-  baja», también con la marca.
+  precio · 12 sin foto» (E16, R8.7); con una marca elegida, los de esa marca. Con «Dados de baja»,
+  cuántos dados de baja hay y cuántos de ellos sin foto: «12 dados de baja · 5 sin foto», también con
+  la marca.
 - Los productos, en el orden de R3.2 con algo escrito y en orden alfabético sin nada (R3.4), cada uno
   con su miniatura (o su lugar vacío, sin foto: R8.6), su descripción, su marca, su código y su
   precio de venta con los decimales del paso (R2.3), o

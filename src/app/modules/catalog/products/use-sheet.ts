@@ -6,7 +6,7 @@ import { useMirrored } from '../../../platform/mirror/use-mirrored.ts';
 import { scanner } from '../../../platform/scanner/scanner.ts';
 import { notify } from '../../../platform/view/notify.ts';
 import { backToList, closeProduct } from '../pages.ts';
-import { type Sheet, useProduct } from '../product/use-product.ts';
+import { isNewer, type Sheet, useProduct } from '../product/use-product.ts';
 import { barcodePlace } from '../scanner/places.ts';
 import { catalogSchemas } from '../schemas.ts';
 import { catalogTexts as texts } from '../texts.ts';
@@ -49,8 +49,9 @@ export function useSheet(
 }
 
 // Lo cambiado en un dispositivo se ve en el otro (R6.1, E68): el último renglón cambiado se espeja (un
-// renglón, no la lista). Lo que llega del otro va a la lista y, si es el que se ve, a la ficha.
-function useShared({ pages }: SheetList) {
+// renglón, no la lista). Lo que llega del otro va a la lista y, si es el que se ve, a la ficha; solo si
+// es más nuevo que lo que se muestra: el espejo lo vuelve a mandar al reconectarse, aunque sea viejo.
+function useShared({ pages, rows }: SheetList) {
   const [last, setLast] = useMirrored('catalog.changed', null, catalogSchemas.changed);
   // local: los que se cambiaron acá, para no tomarlos como llegados (dos cambios seguidos)
   const mine = useRef(new WeakSet<ProductChangeResponse>());
@@ -64,6 +65,13 @@ function useShared({ pages }: SheetList) {
     useArrived: (receive: (row: ProductChangeResponse) => void) =>
       useEffect(() => {
         if (!last || mine.current.has(last)) return;
+        if (
+          !isNewer(
+            last,
+            rows.find((row) => row.id === last.id),
+          )
+        )
+          return;
         pages.change(last);
         receive(last);
       }, [last]),

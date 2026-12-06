@@ -1,6 +1,8 @@
 // Subir una lista (08 · R4.1, R4.2; diseño de 08, § 3): sin permiso o pasado el límite, ni se lee el
 // cuerpo (E04); con otro formato o más grande que el máximo, no se guarda (E33, E34). La lista se crea
 // leyéndose; si se sube desde la pantalla de un proveedor, ya es suya (E32).
+
+import { megabyte } from '@ferrebress/shared/contracts/administration';
 import {
   type ListScope,
   type ListState,
@@ -40,7 +42,7 @@ async function requested(ctx: PriceListsContext, c: Context): Promise<Upload | R
   )
     return fail(c, 404, 'not-found');
   const maxMb = ctx.settings().maxFileMb;
-  if (Number(c.req.header('Content-Length') ?? 0) > maxMb * 2 ** 20)
+  if (Number(c.req.header('Content-Length') ?? 0) > maxMb * megabyte)
     return fail(c, 413, 'file-too-large', { maxMb });
   return { name, scope: query.data.scope ?? 'full', supplierId, maxMb };
 }
@@ -54,7 +56,7 @@ async function stored(
   const received = await receive(c, ctx.platform.files, {
     ...{
       name: upload.name,
-      maxBytes: upload.maxMb * 2 ** 20,
+      maxBytes: upload.maxMb * megabyte,
       idleMs: priceListsSettings.uploadIdleMs,
     },
     used: async (sha) => (await readingData(asDb(ctx.platform.db)).usesFile(sha)) > 0,

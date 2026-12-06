@@ -3,9 +3,8 @@
 // del margen, las opciones de la unidad y del IVA, «Reintentar» (la ficha o la lista), «Así se calcula»,
 // el lector (Alt + E: para la caja del código si el cursor está en ella; si no, para la búsqueda, salvo
 // mientras se elige a qué producto cargarle un código), la caja del código de barras (Alt + K) y la
-// foto (Alt + O; Ctrl + V no es un atajo: es pegar, use-paste.ts). La
-// búsqueda se alcanza con «/» y los productos se recorren con ↑ ↓ (la navegación). Las teclas están en
-// keyboard/shortcuts/keymap.ts.
+// foto (Alt + O; Ctrl + V no es un atajo: es pegar, photos/use-paste.ts). La búsqueda se alcanza con «/»
+// y los productos se recorren con ↑ ↓ (la navegación). Las teclas están en keyboard/shortcuts/keymap.ts.
 import { defineShortcuts } from '@ferrebress/keyboard';
 import type { Products } from '../products/use-products.ts';
 

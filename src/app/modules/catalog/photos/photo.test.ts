@@ -11,18 +11,19 @@ const refusal = (error: string, more: object = {}) => ({ ok: false, error, ...mo
 
 describe('la foto, sin pantalla', () => {
   it('catalog-R8.3: en el celular la cámara y la galería; en la computadora el archivo; «Quitar», si tiene', () => {
+    const fromFile = { label: 'Elegir un archivo', camera: false, keyed: true };
     expect(photoActions(true, null)).toEqual({
-      camera: 'Sacar la foto',
-      gallery: true,
-      file: false,
+      picks: [
+        { label: 'Sacar la foto', camera: true, keyed: true },
+        { label: 'Elegir de la galería', camera: false, keyed: false },
+      ],
       hint: undefined,
       remove: false,
     });
-    expect(photoActions(true, photo)).toMatchObject({ camera: 'Sacar otra foto', remove: true });
+    expect(photoActions(true, photo).picks[0]?.label).toBe('Sacar otra foto');
+    expect(photoActions(true, photo).remove).toBe(true);
     expect(photoActions(false, photo)).toEqual({
-      camera: undefined,
-      gallery: false,
-      file: true,
+      picks: [fromFile],
       hint: 'También podés arrastrarla a la ficha o pegarla con Ctrl + V.',
       remove: true,
     });

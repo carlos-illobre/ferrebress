@@ -1,6 +1,7 @@
-// Lo que dice la lista de productos (07 · pantalla 1), sin tecnología: cada renglón con su precio con
-// los decimales del paso (R2.3) o por qué no tiene (R2.4), y su margen solo con «Ver costos» (R4.1);
-// arriba, los números (E16, E38); y qué se dice si no hay ninguno.
+// Lo que dice la lista de productos (07 · pantalla 1), sin tecnología: cada renglón con su miniatura
+// (R8.6), su precio con los decimales del paso (R2.3) o por qué no tiene (R2.4), y su margen solo con
+// «Ver costos» (R4.1); arriba, los números, con cuántos no tienen precio y cuántos no tienen foto (E16,
+// E38, R8.7); y qué se dice si no hay ninguno.
 import type { ProductRow, ProductsPage } from '@ferrebress/shared/contracts/catalog';
 import { priceText } from '@ferrebress/shared/money/money';
 import type { Search } from '../api.ts';

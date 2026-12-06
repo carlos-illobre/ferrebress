@@ -5,10 +5,10 @@
 import { useEffect, useRef } from 'preact/hooks';
 import {
   type PhotoActions,
+  type PhotoPick,
   photoAccept,
   type SheetLines,
   catalogTexts as texts,
-  useLarge,
   type Products as View,
 } from '../../../modules/catalog/model.ts';
 import { useShortcutHints } from '../../../platform/view/shortcut-hints.ts';
@@ -17,9 +17,8 @@ import { Icon } from '../ui/icon/Icon.tsx';
 type Lines = Pick<SheetLines, 'photo' | 'photoAlt' | 'enlargeLabel'>;
 type Shown = NonNullable<SheetLines['photo']>;
 
-function Image({ photo, alt, look }: { photo: Shown; alt: string; look: string }) {
-  const image = useLarge(photo.sha);
-  const url = image !== null && typeof image === 'object' ? image.url : undefined;
+function Image(props: { photo: Shown; url: string | undefined; alt: string; look: string }) {
+  const { photo, url, alt, look } = props;
   return url ? (
     <img class={look} src={url} alt={alt} width={photo.width} height={photo.height} />
   ) : (
@@ -30,15 +29,14 @@ function Image({ photo, alt, look }: { photo: Shown; alt: string; look: string }
   );
 }
 
-// Un botón que abre la elección de una foto; con `capture`, la cámara del teléfono (R8.3).
-function Pick(props: { view: View; label: string; capture?: boolean; first?: boolean }) {
-  const { view, label, capture, first } = props;
+// Un botón que abre la elección de una foto.
+function Pick({ view, pick }: { view: View; pick: PhotoPick }) {
   const keys = useShortcutHints('catalog-products');
   // vista: la caja de archivos, escondida, y el botón al que lleva Alt + O
   const input = useRef<HTMLInputElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if (first && view.place.n > 0 && view.place.to === 'photo') button.current?.focus();
+    if (pick.keyed && view.place.n > 0 && view.place.to === 'photo') button.current?.focus();
   }, [view.place]);
   return (
     <>
@@ -50,14 +48,14 @@ function Pick(props: { view: View; label: string; capture?: boolean; first?: boo
         disabled={!view.product.canPhoto}
         onClick={() => input.current?.click()}
       >
-        {label}
-        {first && keys.photo && <kbd>{keys.photo}</kbd>}
+        {pick.label}
+        {pick.keyed && keys.photo && <kbd>{keys.photo}</kbd>}
       </button>
       <input
         ref={input}
         type="file"
         accept={photoAccept}
-        capture={capture ? 'environment' : undefined}
+        capture={pick.camera ? 'environment' : undefined}
         hidden
         onChange={(event) => {
           const box = event.currentTarget;
@@ -73,9 +71,9 @@ function Actions({ view, actions }: { view: View; actions: PhotoActions }) {
   const { product } = view;
   return (
     <div class="product-photo-actions">
-      {actions.camera && <Pick view={view} label={actions.camera} capture first />}
-      {actions.gallery && <Pick view={view} label={texts.gallery} />}
-      {actions.file && <Pick view={view} label={texts.chooseFile} first />}
+      {actions.picks.map((pick) => (
+        <Pick key={pick.label} view={view} pick={pick} />
+      ))}
       {actions.remove && (
         <button
           type="button"
@@ -94,17 +92,22 @@ function Actions({ view, actions }: { view: View; actions: PhotoActions }) {
 
 // La foto a pantalla completa: Esc, «atrás» o la cruz la cierran.
 export function Enlarged({ view }: { view: View }) {
-  const lines = view.product.lines;
-  if (!view.product.enlarged || !lines?.photo) return null;
+  const { enlarged } = view.product;
+  if (!enlarged) return null;
   return (
     <section
       class="photo-enlarged"
       role="dialog"
       aria-modal="true"
-      aria-label={lines.photoAlt}
+      aria-label={enlarged.alt}
       data-layer=""
     >
-      <Image photo={lines.photo} alt={lines.photoAlt} look="photo-enlarged-image" />
+      <Image
+        photo={enlarged.photo}
+        url={view.product.photoUrl}
+        alt={enlarged.alt}
+        look="photo-enlarged-image"
+      />
       <button
         type="button"
         class="photo-enlarged-close"
@@ -130,7 +133,12 @@ export function Photo({ view, lines }: { view: View; lines: Lines }) {
           aria-label={lines.enlargeLabel}
           onClick={product.enlarge}
         >
-          <Image photo={lines.photo} alt={lines.photoAlt} look="product-photo-image" />
+          <Image
+            photo={lines.photo}
+            url={product.photoUrl}
+            alt={lines.photoAlt}
+            look="product-photo-image"
+          />
         </button>
       ) : (
         <p class="product-photo-none">{texts.noPhoto}</p>

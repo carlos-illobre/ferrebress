@@ -1,7 +1,8 @@
 // Un índice armado de una vez, que no cambia (ADR-022): los productos en orden alfabético por la clave
 // de su descripción (la misma que ordena a los dados de baja en la base), cada palabra y cada código con
-// los que la tienen, y buscar recorriéndolo una vez. Armarlo puede ir de a pedazos (`pause`), para no
-// frenar a quien lo usa mientras tanto.
+// los que la tienen, si tiene precio y si tiene foto, y buscar recorriéndolo una vez, contando los que no
+// tienen precio y los que no tienen foto. Armarlo puede ir de a pedazos (`pause`), para no frenar a
+// quien lo usa mientras tanto.
 import { searchKey } from '../text/search-key.ts';
 import { add, exactly, lengthsOf, postingsOf, vocabularyOf, withPrefix } from './vocabulary.ts';
 import { codeForms, codeOf, queryWords, withinOne, wordsOf } from './words.ts';
@@ -24,12 +25,13 @@ export type Query = {
   noPhoto?: boolean;
 };
 
+const typoFrom = 4;
+const chunk = 5000;
+
 // Lo encontrado en un índice armado: en cada grupo (R3.2), en orden, con su clave para juntarlo con
 // lo de otro; y los números (E16).
 export type Hit = { key: string; id: string };
 
-const typoFrom = 4;
-const chunk = 5000;
 // `coded`: los que tienen entero el código buscado, sin mirar los filtros (07 · R7.5).
 export type Partial = {
   groups: [Hit[], Hit[], Hit[]];
@@ -177,7 +179,6 @@ function tally(built: Built, ord: number, found: Partial) {
   found.total++;
   found.noPrice += built.priced[ord] === 1 ? 0 : 1;
   found.noPhoto += built.photo[ord] === 1 ? 0 : 1;
-  return true;
 }
 
 // Si pasa «Sin precio» y «Sin foto», cuando se piden.
@@ -191,7 +192,8 @@ export function searchBuilt(built: Built, query: Query, skip?: Uint8Array): Part
   const found: Partial = { groups: [[], [], []], total: 0, noPrice: 0, noPhoto: 0, coded };
   for (let ord = 0; ord < built.ids.length; ord++) {
     if (!counts(ord)) continue;
-    const group = tally(built, ord, found) && fits(built, ord, query) ? groupOf(ord) : undefined;
+    tally(built, ord, found);
+    const group = fits(built, ord, query) ? groupOf(ord) : undefined;
     if (group !== undefined)
       (found.groups[group] as Hit[]).push({
         key: built.keys[ord] as string,

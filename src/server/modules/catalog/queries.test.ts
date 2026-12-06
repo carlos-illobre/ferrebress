@@ -1,13 +1,15 @@
-// Cuántas consultas hace cada pedido del catálogo (constitución, paso 6; diseño de 07, § 3): buscar sale
-// del índice y la página, de una consulta por clave; un pedido que empieza a hacer más falla acá.
+// Cuántas consultas hace cada pedido del catálogo (constitución, paso 6; diseños de 07 y de la foto,
+// § 3): buscar sale del índice y la página, de una consulta por clave; un pedido que empieza a hacer
+// más falla acá.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { type CatalogKit, createCatalogKit } from '../../testing/catalog/catalog-kit.ts';
+import { createPhotoKit, type PhotoKit } from '../../testing/catalog/photo-kit.ts';
+import { sideways } from '../../testing/images.ts';
 
 describe('las consultas de cada pedido del catálogo', () => {
-  let kit: CatalogKit;
+  let kit: PhotoKit;
   let id: string;
   beforeAll(async () => {
-    kit = await createCatalogKit();
+    kit = await createPhotoKit();
     const supplierId = await kit.supplier('Ferretería Norte');
     await kit.applyList(supplierId, [
       ['C1', 'Clavo', 100],
@@ -52,5 +54,20 @@ describe('las consultas de cada pedido del catálogo', () => {
     // quien cambia, ya leída.
     await kit.product(id, kit.editor.device);
     expect(await count(() => kit.setBarcode(id, { before: null, value: '7790001000017' }))).toBe(6);
+  });
+
+  it('la foto: subirla, 10 (el producto y su fila antes, 5 en la transacción); quitarla, 7', async () => {
+    // Antes del cambio, el producto con su foto y la fila de la nueva. En la transacción: el tope de
+    // espera, el producto, trabar la foto elegida, guardar y marcar la de antes sin uso. Abrir y
+    // confirmar son 2 más, y la búsqueda lo lee al confirmar, 1 más.
+    const jpeg = await sideways();
+    await kit.product(id, kit.editor.device);
+    let sha = '';
+    const upload = async () => {
+      sha = (await kit.photos.upload(id, jpeg)).body.photo.sha;
+    };
+    expect(await count(upload)).toBe(10);
+    // Quitarla: lo mismo, sin el producto antes, sin fila nueva y sin foto que trabar.
+    expect(await count(() => kit.photos.choose(id, sha, null))).toBe(7);
   });
 });

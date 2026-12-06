@@ -1,10 +1,12 @@
 // Las imágenes que muestra la aplicación, en memoria (diseño de la foto, § 5): un `<img>` no manda las
 // cabeceras de la aplicación, así que cada una se pide con `fetchFile` y se muestra como una dirección
 // `blob:`. Cada guardado tiene su tope: al pasarse, suelta la más vieja y la revoca. Una que falló no
-// se guarda: el próximo dibujo la vuelve a pedir, sin temporizador. Sin conexión, una que ya estaba se
-// sigue viendo. No sabe de qué son las imágenes.
-import { useEffect, useState } from 'preact/hooks';
+// se guarda: se vuelve a pedir al volver la conexión. Sin conexión, una que ya estaba se sigue viendo.
+// No sabe de qué son las imágenes.
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { online as onlineStore } from '../server/api.ts';
 import { fetchFile } from '../server/download.ts';
+import { useStore } from '../store.ts';
 
 export type ImageState = { url: string } | 'loading' | 'failed';
 
@@ -45,15 +47,15 @@ export function createImageCache(max: number) {
       loading.set(path, pending);
       return pending;
     },
-    // Una que ya se tiene (la que se acaba de subir): no se vuelve a bajar.
-    put: (path: string, blob: Blob) => keep(path, blob),
   };
 }
 
 export type ImageCache = ReturnType<typeof createImageCache>;
 
-// La imagen de `path`, o nada que mostrar (`null`, sin imagen).
+// La imagen de `path`, o nada que mostrar (`null`, sin imagen). Una que no llegó se vuelve a pedir
+// cuando vuelve la conexión.
 export function useImage(cache: ImageCache, path: string | null): ImageState | null {
+  const back = useBack();
   const [state, setState] = useState<ImageState | null>(() =>
     path === null ? null : (cache.peek(path) ?? 'loading'),
   );
@@ -65,6 +67,20 @@ export function useImage(cache: ImageCache, path: string | null): ImageState | n
     return () => {
       live = false;
     };
-  }, [cache, path]);
+  }, [cache, path, back]);
   return state;
 }
+
+// Cuántas veces volvió la conexión: cambia solo al volver, no al irse.
+function useBack() {
+  const online = useStore(onlineStore);
+  // local: si había conexión en el dibujo anterior, y cuántas veces volvió
+  const seen = useRef({ online, back: 0 });
+  if (online && !seen.current.online) seen.current.back += 1;
+  seen.current.online = online;
+  return seen.current.back;
+}
+
+// La dirección para mostrarla, si llegó.
+export const urlOf = (state: ImageState | null) =>
+  state !== null && typeof state === 'object' ? state.url : undefined;

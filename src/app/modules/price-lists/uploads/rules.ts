@@ -1,6 +1,8 @@
 // Lo que se dice y se pregunta de cada lista que se sube (08 · pantalla 2), resuelto para cualquier
 // vista: si el archivo se acepta antes de subirlo (R4.2), en qué va (R4.9), de quién es (R4.3) y qué
 // queda por hacer. Sin pedidos.
+
+import { megabyte } from '@ferrebress/shared/contracts/administration';
 import {
   type ListProgress,
   type ListScope,
@@ -47,7 +49,7 @@ export function refusalOf(file: { name: string; size: number }, maxMb: number | 
   const name = file.name.toLowerCase();
   if (!listExtensions.some((extension) => name.endsWith(extension)))
     return texts.notSheet(file.name);
-  if (maxMb !== undefined && file.size > maxMb * 2 ** 20) return texts.tooBig(file.name, maxMb);
+  if (maxMb !== undefined && file.size > maxMb * megabyte) return texts.tooBig(file.name, maxMb);
   return undefined;
 }
 

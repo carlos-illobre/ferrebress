@@ -34,6 +34,7 @@ export const row = (n: number, description: string, more: Record<string, unknown
   sale: '400000',
   state: 'priced',
   discontinued: false,
+  version: 1,
   margin: 100,
   cost: '1500000000',
   photo: null,

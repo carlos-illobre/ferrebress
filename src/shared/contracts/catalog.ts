@@ -106,6 +106,8 @@ export type ProductRow = {
   sale?: string;
   state: ProductState;
   discontinued: boolean;
+  // Sube con cada cambio del producto: lo que llega del otro dispositivo se aplica si es más nuevo.
+  version: number;
   // Con «Ver costos» (R4.1).
   margin?: number | null;
   // En millonésimos, como texto.

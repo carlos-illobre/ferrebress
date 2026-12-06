@@ -34,6 +34,7 @@ export function rowOf(stored: StoredProduct, seesCosts: boolean): ProductRow {
     ...(stored.sale !== null && { sale: stored.sale }),
     state: stateOf(stored),
     discontinued: stored.discontinued,
+    version: stored.version,
     ...(seesCosts && { margin: stored.margin, cost: stored.cost }),
   };
 }

@@ -428,6 +428,45 @@ No hay maqueta (los pasos 2 y 2b están en pausa): se compara con `screens.md` y
   Administración que se llama E60 solo mira que se guarde el 10. Ninguna junta «el tope en 10 MB → una
   de 12 MB dice "hasta 10 MB"», que es el escenario; basta renombrar y usar sus números.
 
+## Lo que se hizo con el paso 7
+
+- **1:** las consultas se cuentan: subir una foto, 10; quitarla o «Deshacer», 7 (`queries.test.ts`).
+- **2:** E67 con la subida retenida mientras otra persona quita la foto: `409 product-changed` con la
+  de ahora, sin guardar ni auditar nada.
+- **3:** queda para que Carlos lo vea (los cambios al diseño del paso 6 están en el diseño, § 5).
+- **4:** la grande se pide recién cuando la ficha se queda quieta 150 ms, con su prueba.
+- **5:** `photo.perf.ts` mide el proceso de verdad: la JPEG de 12 MP, 433 ms y 107 MB; la peor PNG
+  (16 bits RGBA, 50 MP), 1.895 ms y 247 MB. El tope de 400 MB alcanza (diseño, § 9).
+- **6:** cada producto tiene su `version`, que sube la base con cada cambio (migración `006-version`);
+  la ficha y la lista aplican un renglón que llega solo si es más nuevo. `catalog.changed` sigue
+  llevando cualquier cambio de la ficha (Carlos).
+- **7:** Caddy corta en `31MiB`.
+- **8:** ya no aplica: el tamaño lo fija el sistema (800 px y 60 KB como mucho).
+- **9:** quien sube baja la grande del servidor, como cualquier otro: el archivo elegido no se guarda.
+- **10:** una imagen que falló se vuelve a pedir cuando vuelve la conexión.
+- **11:** lo que no se guardó se deja de decir al elegir otro producto, como los otros avisos.
+- **12:** E57 deja pasar los 5 s; E63 retiene la subida y mira el `403` y la auditoría; E70 dice que
+  Enter lo cubre el clic; R8.1 aplica una lista sobre un producto con foto; R8.9 mira que la foto siga
+  a la vista; 06 · E60 usa sus números (10 MB y una de 12 MB). 06 · R12.4 ya no aplica: los tamaños
+  no son ajustes.
+- **13:** guardar una foto y la limpieza van de a uno.
+- **14:** el modelo dice si la ficha recibe lo arrastrado (`acceptsDrop`), los botones de la foto (una
+  lista con su texto, si abren la cámara y cuál es el de Alt + O) y la foto entera abierta, con su
+  texto.
+- **15:** las cabeceras dicen lo de ahora.
+- **16:** lo de la foto está en `modules/catalog/photos/`; `NumberParts` y `NumberField`, en
+  `administration/numbers/Numbers.tsx`, junto con los paneles de las listas y de las fotos, que son
+  solo números.
+- **17:** las pruebas buscan la foto por su rol y su nombre. `resetPhotos()` sigue vaciando los
+  almacenes a mano, como los otros juegos de pruebas (`resetOffline()`).
+- **18:** `fits` usa `sniff`; `sniffBytes` y `sampleParts` se fueron (queda `single` en
+  `platform/storage/files.ts`); `megabyte` es una constante común; `tally` es una sentencia aparte.
+  El SHA-256 doble de `store()` queda: es una vez por foto, y `files.save` nombra el archivo por lo que
+  recibe, sin depender de quien lo llama.
+- **19:** el diseño, la pantalla 1 del capítulo 07 y el diseño de la aplicación del catálogo
+  (`catalog.changed`) dicen lo de ahora.
+- **20:** queda para Carlos.
+
 ## Lo que se podría extraer a una librería
 
 El módulo agregó o cambió lo siguiente no funcional:

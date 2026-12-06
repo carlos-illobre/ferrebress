@@ -48,7 +48,8 @@ lectores de las listas (`src/server/platform/workers/`, sin nada del negocio), d
   pruebas), el servidor usa el mismo grupo en un proceso propio.
 - **El proceso de adentro, reforzado como los lectores:** arranca sin variables de entorno, con
   `serialization: 'advanced'`, sin entrada, con `oom_score_adj` en 1000 y un tope de memoria de todo el
-  proceso (`rss`, mirado cada 100 ms: libvips usa memoria fuera del motor de JavaScript). Un trabajo
+  proceso (400 MB de `rss`, mirado cada 100 ms: libvips usa memoria fuera del motor de JavaScript) y
+  otro, de 128 MB, para el motor de JavaScript. La peor PNG permitida usa 247 MB. Un trabajo
   por vez; a los 30 s, o pasado el tope, o si se cae, se lo termina y se arranca otro.
 - **Solo tres lectores de imágenes:** al arrancar, `sharp.block({ operation: ['VipsForeignLoad'] })` y
   `sharp.unblock` solo de los de JPEG, PNG y WebP. Así un archivo que dice ser PNG y es SVG, TIFF, HEIF

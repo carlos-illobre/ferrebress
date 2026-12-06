@@ -3,9 +3,10 @@
 // del plazo, pasa el tope de memoria o hace caer el proceso termina como `crashed`, y otro proceso
 // ocupa su lugar. Lo que devuelve el proceso se mira antes de creerle: tiene que ser una WebP chica y
 // del tamaño pedido. No sabe de qué son las imágenes.
-import type { FileStore } from '../storage/files.ts';
+import { type FileStore, single } from '../storage/files.ts';
 import { createWorkerPool } from '../workers/pool.ts';
 import type { ImageJob, ImageMessage, Made, Output } from './job.ts';
+import { sniff } from './sniff.ts';
 
 export type { ImageFormat, Made, Output } from './job.ts';
 
@@ -20,14 +21,11 @@ export type ImagesOptions = {
 
 export type Shrunk = Made[] | 'unreadable' | 'crashed';
 
-// Lo que pesa como mucho una WebP que devuelve el proceso.
+// Lo que pesa como mucho una WebP que devuelve el proceso: lejos de lo que pesa una buena.
 const maxOutputBytes = 2 ** 20;
-const ascii = (data: Uint8Array, from: number, to: number) =>
-  String.fromCharCode(...data.subarray(from, to));
 
 export const fits = (made: Made, output: Output) =>
-  ascii(made.data, 0, 4) === 'RIFF' &&
-  ascii(made.data, 8, 12) === 'WEBP' &&
+  sniff(made.data) === 'webp' &&
   made.data.byteLength <= maxOutputBytes &&
   made.width <= output.side &&
   made.height <= output.side;
@@ -72,14 +70,10 @@ const sample = Buffer.from(
   'base64',
 );
 
-async function* sampleParts() {
-  yield sample;
-}
-
 // Achica la imagen de prueba, recibida como cualquier otra en `files`; si no sale, el servidor no
 // arranca.
 export async function checkImages(images: Shrinker, files: Pick<FileStore, 'receive'>) {
-  const received = await files.receive(sampleParts(), sample.byteLength);
+  const received = await files.receive(single(sample), sample.byteLength);
   if (received === 'too-big') throw new Error('Las imágenes no andan: no se pudo recibir');
   try {
     const shrunk = await images.shrink({

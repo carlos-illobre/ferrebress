@@ -2,6 +2,8 @@
 // del más viejo al más nuevo, cuánto ocupan contra el espacio (E55), bajar uno y, con «Cambiar los
 // ajustes» y conexión, borrarlo con «Deshacer» (R10.2, E53). El de una lista que se lee, se aplica o
 // espera su turno no se borra, y se dice por qué (E54). La ve quien tiene «Ver costos» (R10.3).
+
+import { megabyte } from '@ferrebress/shared/contracts/administration';
 import type { FilesPage, ListFileView, ListStatus } from '@ferrebress/shared/contracts/price-lists';
 import { useState } from 'preact/hooks';
 import { useLastSeen } from '../../../platform/last-seen.ts';
@@ -25,7 +27,7 @@ export const inUse = (file: ListFileView) => file.lists.some((list) => busy.has(
 
 // En MB, con una cifra decimal debajo de 10 («0,4 MB», «80 MB»).
 export function megabytes(bytes: number): string {
-  const mb = bytes / 2 ** 20;
+  const mb = bytes / megabyte;
   const shown = mb < 10 ? Math.round(mb * 10) / 10 : Math.round(mb);
   return texts.megabytes(shown.toLocaleString('es-AR'));
 }

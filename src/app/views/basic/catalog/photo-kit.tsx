@@ -55,10 +55,13 @@ export function openPhoto(
 }
 
 // Lo que contesta el servidor al cambiar la foto: el renglón con la de ahora.
+// Cada cambio sube la versión del producto, como en el servidor.
+let versions = martillo.version;
 export const changedTo = (shown: ProductRow['photo'], base: ProductRow = martillo) => ({
   ...base,
   photo: shown,
   stepCents: 100_000,
+  version: ++versions,
 });
 
 export const fileBoxes = () => [...sheet().querySelectorAll<HTMLInputElement>('input[type=file]')];
@@ -71,10 +74,14 @@ export function choose(box: HTMLInputElement, chosen: File) {
 
 export const sheetButton = (name: string | RegExp) => within(sheet()).getByRole('button', { name });
 export const upload = () => FakeRequest.last;
-// La foto grande de la ficha, la de la foto entera y el lugar de la miniatura de un renglón.
-export const shownPhoto = () => sheet().querySelector<HTMLImageElement>('.product-photo-image');
-export const imageIn = (place: HTMLElement | null) => place?.querySelector('img') ?? null;
-export const thumbPlace = (row: HTMLElement) => row.querySelector('.catalog-row-thumb');
+// La foto grande de la ficha, si ya llegó: la imagen del botón que la abre entera.
+export function shownPhoto() {
+  const open = within(sheet()).queryByRole('button', { name: /^Ver la foto de .* entera$/ });
+  return open && (within(open).queryByRole('img') as HTMLImageElement | null);
+}
+// La imagen que hay en ese lugar (la foto entera, un renglón), si hay una.
+export const imageIn = (place: HTMLElement | null) =>
+  place && (within(place).queryByRole('img') as HTMLImageElement | null);
 export const rowOf = (inside: HTMLElement) => inside.closest<HTMLElement>('[role=option]');
 
 export function resetPhotos() {

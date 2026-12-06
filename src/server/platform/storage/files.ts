@@ -14,6 +14,11 @@ export type Stored = { sha256: string; size: number };
 // Lo recibido, en el disco hasta que se lo borra, con su huella (para anotarla, nunca para guardarlo).
 export type Received = { path: string; size: number; sha256: string; remove(): Promise<void> };
 
+// Un contenido que ya está entero en memoria, como las partes que esperan `save` y `receive`.
+export async function* single(data: Uint8Array) {
+  yield data;
+}
+
 export type FileStore = {
   // Guarda lo que llega; si pasa `max` bytes, no guarda nada.
   save(chunks: AsyncIterable<Uint8Array>, max: number): Promise<Stored | 'too-big'>;

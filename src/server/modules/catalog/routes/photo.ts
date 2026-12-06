@@ -6,6 +6,7 @@
 // original nunca entra al almacén y se borra siempre. Las fotos se sirven sin consultar la base: en su
 // almacén solo hay WebP que armó el servidor.
 import { createHash } from 'node:crypto';
+import { megabyte as mb } from '@ferrebress/shared/contracts/administration';
 import {
   type PhotoType,
   photoQuery,
@@ -17,7 +18,7 @@ import { fail } from '../../../platform/http.ts';
 import type { Made } from '../../../platform/images/images.ts';
 import { sniff } from '../../../platform/images/sniff.ts';
 import { sessionOf } from '../../../platform/session.ts';
-import type { Received } from '../../../platform/storage/files.ts';
+import { type Received, single } from '../../../platform/storage/files.ts';
 import { type Head, incoming } from '../../../platform/storage/receive.ts';
 import { pagesData } from '../data/pages.ts';
 import { photosData } from '../data/photos.ts';
@@ -48,7 +49,6 @@ function crashCounter(now: () => number): Crashes {
 }
 
 const { photos } = catalogSettings;
-const mb = 2 ** 20;
 
 // Un rechazo de la imagen: se anota una vez por ventana por persona (quien prueba imágenes armadas deja
 // varias seguidas), con la huella del original si llegó.
@@ -90,9 +90,6 @@ async function requested(ctx: CatalogContext, c: Context): Promise<Upload | Resp
 }
 
 const sha256 = (data: Uint8Array) => createHash('sha256').update(data).digest('hex');
-async function* once(data: Uint8Array) {
-  yield data;
-}
 
 // Las dos WebP, con su fila primero: si el cambio no se guarda, la limpieza las borra a la hora.
 async function store(ctx: CatalogContext, [large, thumb]: Made[]): Promise<string> {
@@ -100,7 +97,7 @@ async function store(ctx: CatalogContext, [large, thumb]: Made[]): Promise<strin
   const row = { sha, thumb: sha256((thumb as Made).data), ...size(large as Made) };
   await ctx.photos.locked(async () => {
     await photosData(ctx.db).save(row, ctx.platform.clock.now());
-    for (const made of [large, thumb] as Made[]) await ctx.photos.files.save(once(made.data), mb);
+    for (const made of [large, thumb] as Made[]) await ctx.photos.files.save(single(made.data), mb);
   });
   return sha;
 }

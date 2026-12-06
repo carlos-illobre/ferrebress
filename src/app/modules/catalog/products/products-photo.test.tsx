@@ -5,7 +5,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { mirror } from '../../../platform/mirror/registry.ts';
 import { navigate } from '../../../platform/router.ts';
-import { image, imagePath, photo, thumbPlace } from '../../../views/basic/catalog/photo-kit.tsx';
+import { image, imageIn, imagePath, photo } from '../../../views/basic/catalog/photo-kit.tsx';
 import {
   names,
   openProducts,
@@ -30,9 +30,7 @@ describe('la foto en la lista', () => {
     });
     const thumb = await screen.findByRole('img', { name: 'Foto de Pinza' });
     await waitFor(() => expect((thumb as HTMLImageElement).src).toMatch(/^blob:/));
-    const empty = thumbPlace(screen.getByRole('option', { name: /Tarugo/ }));
-    expect(empty?.tagName).toBe('SPAN');
-    expect(empty?.getAttribute('aria-hidden')).toBe('true');
+    expect(imageIn(screen.getByRole('option', { name: /Tarugo/ }))).toBeNull();
   });
 
   it('catalog-E64: «Sin foto» con «Sin precio» deja los 4, y arriba sigue diciendo los 30 y los 12', async () => {

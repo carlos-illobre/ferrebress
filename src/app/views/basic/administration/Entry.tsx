@@ -11,8 +11,8 @@ import {
   what,
 } from '../../../modules/administration/model.ts';
 import { Heading, Said, Subhead } from './Heading.tsx';
-import { NumberField } from './Lists.tsx';
 import { locked, onLook, type PanelProps } from './look.ts';
+import { NumberField } from './numbers/Numbers.tsx';
 import { Options } from './Options.tsx';
 
 export function EntryPanel({ view, settings }: PanelProps) {

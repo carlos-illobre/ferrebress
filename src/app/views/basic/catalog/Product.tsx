@@ -1,8 +1,9 @@
-// La ficha de un producto (07 · pantalla 2): sus datos, el precio, la baja, con «Ver costos» el margen
-// (con los márgenes rápidos y otro a mano), el proveedor, el costo, la lista y «Así se calcula»; la
-// unidad, el IVA y el código de barras. Lo que no se puede tocar se ve igual. Lo que pide «Ver costos» (los importes, el margen,
-// el proveedor y lo que la ficha dice de ellos) va marcado, para que la captura y los pasos de «Algo
-// salió mal» lo tapen (00 · R9.4).
+// La ficha de un producto (07 · pantalla 2): la foto (Photo.tsx), que se toca para verla entera, sus
+// datos, el precio, la baja, con «Ver costos» el margen (con los márgenes rápidos y otro a mano), el
+// proveedor, el costo, la lista y «Así se calcula»; la unidad, el IVA y el código de barras. En la
+// computadora, lo que se arrastra a la ficha va a la foto. Lo que no se puede tocar se ve igual. Lo que
+// pide «Ver costos» (los importes, el margen, el proveedor y lo que la ficha dice de ellos) va marcado,
+// para que la captura y los pasos de «Algo salió mal» lo tapen (00 · R9.4).
 import { useEffect, useRef } from 'preact/hooks';
 import {
   type SheetLines,
@@ -193,9 +194,9 @@ function Sheet({ view }: { view: View }) {
   );
 }
 
-// vista: lo que se arrastra a la ficha (en la computadora) va al modelo, que toma la primera imagen
+// vista: lo que se arrastra a la ficha va al modelo, que toma la primera imagen
 const dropProps = (view: View) =>
-  view.narrow
+  !view.product.acceptsDrop
     ? {}
     : {
         onDragOver: (event: DragEvent) => {

@@ -3,8 +3,12 @@
 import type { ProductChangeResponse, ProductRow } from '@ferrebress/shared/contracts/catalog';
 import { useEffect } from 'preact/hooks';
 import { useCurrent } from '../../../platform/current.ts';
-import { onPhotoRow } from '../photos/uploads.ts';
-import type { Shown } from './lines.ts';
+import { useSettled } from '../../../platform/settled.ts';
+import type { Shown } from '../product/lines.ts';
+import { catalogSettings } from '../settings.ts';
+import { catalogTexts as texts } from '../texts.ts';
+import { useLarge } from './images.ts';
+import { onPhotoRow } from './uploads.ts';
 import { useEnlarged } from './use-enlarged.ts';
 import { usePaste } from './use-paste.ts';
 import { usePhoto } from './use-photo.ts';
@@ -31,5 +35,15 @@ export function usePhotoOf(
     row.id === sheet.id ? apply(row) : sheet.changed(row),
   );
   useEffect(() => onPhotoRow(landed), []);
-  return { ...photo, ...useEnlarged(sheet.id, !!photo.photo) };
+  // La grande, recién cuando la ficha se queda quieta, como el resto de la ficha: con ↓ apretada no se
+  // piden fotos una tras otra.
+  const settled = useSettled(sheet.id, catalogSettings.settleMs) === sheet.id;
+  const photoUrl = useLarge(settled ? (photo.photo?.sha ?? null) : null);
+  const open = useEnlarged(sheet.id, !!photo.photo);
+  // La que se ve entera, si está abierta.
+  const enlarged =
+    open.enlarged && shown?.photo
+      ? { photo: shown.photo, alt: texts.photoOf(shown.description) }
+      : undefined;
+  return { ...photo, photoUrl, ...open, enlarged };
 }

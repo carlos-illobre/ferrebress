@@ -16,13 +16,13 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { useLatest } from '../../../platform/latest.ts';
 import { useSettled } from '../../../platform/settled.ts';
 import { catalogApi } from '../api.ts';
+import { usePhotoOf } from '../photos/use-photo-of.ts';
 import { catalogSettings } from '../settings.ts';
 import { catalogTexts as texts } from '../texts.ts';
 import { changesOf } from './changes.ts';
 import { type Shown, sheetLines } from './lines.ts';
 import { useSaid } from './said.ts';
 import { type BarcodeDeps, useBarcode } from './use-barcode.ts';
-import { usePhotoOf } from './use-photo-of.ts';
 
 export type Sheet = {
   id: string | undefined;
@@ -55,28 +55,15 @@ type Detail = {
 function useCompared(sheet: Sheet, detail: Detail | undefined, setDetail: (d: Detail) => void) {
   useEffect(() => {
     if (!detail?.unchecked || !detail.product || !sheet.row) return;
-    if (newer(sheet.row, detail.product)) sheet.changed(detail.product);
+    if (isNewer(detail.product, sheet.row)) sheet.changed(detail.product);
     setDetail({ ...detail, unchecked: false });
   }, [detail, sheet.row]);
 }
 
-// Si la ficha trajo el producto más nuevo que su renglón de la lista (otra persona lo cambió). La foto,
-// por su huella.
-const fields = [
-  'sale',
-  'state',
-  'margin',
-  'unit',
-  'vat',
-  'vatManual',
-  'cost',
-  'barcode',
-  'barcodeManual',
-] as const;
-const newer = (row: ProductRow | undefined, product: Product) =>
-  !!row &&
-  ((row.photo?.sha ?? null) !== (product.photo?.sha ?? null) ||
-    fields.some((field) => row[field] !== product[field]));
+// Si lo que llegó es más nuevo que lo que se muestra (otra persona, una lista o el otro dispositivo lo
+// cambió): la versión del producto sube con cada cambio. Sin nada a la vista, sí.
+export const isNewer = (arrived: { version: number }, shown: { version: number } | undefined) =>
+  !shown || arrived.version > shown.version;
 
 type Got = Awaited<ReturnType<typeof catalogApi.product>>;
 
@@ -85,7 +72,7 @@ type Got = Awaited<ReturnType<typeof catalogApi.product>>;
 function received(sheet: Sheet, asked: string, result: Got, put: (detail: Detail) => void) {
   const { costs } = sheet.may;
   if (result.ok) {
-    if (newer(sheet.row, result.data)) sheet.changed(result.data);
+    if (sheet.row && isNewer(result.data, sheet.row)) sheet.changed(result.data);
     return put({ id: asked, costs, product: result.data, unchecked: !sheet.row });
   }
   if (result.error === 'not-found') return sheet.gone();
@@ -223,8 +210,8 @@ export function useProduct(sheet: Sheet) {
       ...{ id, dataOf, changes: barcodeChanges, say: sayBarcode, scan: sheet.scan },
     }),
     ...usePhotoOf(sheet, shown, dataOf, apply),
-    // Lo cambiado en el otro dispositivo (E68): a la ficha, si es este producto.
-    receive: (row: ProductChangeResponse) => row.id === sheet.id && put(row),
+    // Lo cambiado en el otro dispositivo (E68): a la ficha, si es este producto y es más nuevo.
+    receive: (row: ProductChangeResponse) => row.id === sheet.id && isNewer(row, shown) && put(row),
     ...{ loadFailed: !!detail?.failed, retryProduct: retry },
     // Los textos de la ficha que no llegó, y lo que no se guardó.
     ...{ loadTexts, said, barcodeSaid },

@@ -19,13 +19,15 @@ export const reviewPercentRange = { min: 1, max: 1000 } as const;
 export const goneWarnPercentRange = { min: 1, max: 100 } as const;
 export const maxFileMbRange = { min: 1, max: 100 } as const;
 export const confirmRowsRange = { min: 1000, max: 10_000_000 } as const;
+// Los MB de los ajustes son de 1.048.576 bytes, como los cuenta el sistema operativo.
+export const megabyte = 2 ** 20;
 export const filesMbRange = { min: 10, max: 100_000 } as const;
 export const unappliedFileDaysRange = { min: 1, max: 3650 } as const;
 // La entrada (R11).
 export const offlineHoursOptions = [4, 8, 12, 24, 48, 72] as const;
 export const attemptsPerMinuteRange = { min: 3, max: 60 } as const;
 export const failedPerHourRange = { min: 5, max: 100 } as const;
-// La foto del producto (R12): el archivo que se sube, y el lado de la grande y de la miniatura.
+// La foto del producto (R12): el archivo que se sube.
 export const photoMaxMbRange = { min: 1, max: 30 } as const;
 
 const oneOf = (options: readonly number[]) => z.int().check(z.refine((n) => options.includes(n)));

@@ -1,6 +1,8 @@
 // Más → Administración → Archivos de listas (06 · R10; diseño de 08, § 3) y bajar el archivo original
 // de una lista (08 · R4.4, E40): los ve quien tiene «Ver costos»; los borra a mano, con «Deshacer», quien
 // tiene «Cambiar los ajustes»; el de una lista que se lee, se aplica o espera su turno, no (E54).
+
+import { megabyte } from '@ferrebress/shared/contracts/administration';
 import {
   type FilesPage,
   filesQuery,
@@ -68,7 +70,7 @@ async function page(ctx: PriceListsContext, c: Context) {
     files: shown.map(viewOf),
     ...(lines.length > filesPageSize && last && { next: `${last.storedAt.getTime()}_${last.sha}` }),
     totalBytes: await data.total(),
-    limitBytes: ctx.settings().filesMb * 2 ** 20,
+    limitBytes: ctx.settings().filesMb * megabyte,
   });
 }
 

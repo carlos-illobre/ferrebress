@@ -2,13 +2,12 @@
 // permiso, el dispositivo y si tiene foto; el control antes de subir (el tipo y el tamaño de 06 · R12.1,
 // con los textos de R8.4) y el tipo que se manda; el texto de cada error; y el avance.
 
-import { initialSettings } from '@ferrebress/shared/contracts/administration';
+import { initialSettings, megabyte as mb } from '@ferrebress/shared/contracts/administration';
 import type { PhotoType, ProductPhoto } from '@ferrebress/shared/contracts/catalog';
 import type { Refusal } from '../../../platform/view/save-choice.ts';
+import { missing } from '../product/changes.ts';
 import { catalogTexts as texts } from '../texts.ts';
-import { missing } from './changes.ts';
 
-const mb = 2 ** 20;
 const startMb = initialSettings().photoMaxMb;
 const typeOf: Record<string, PhotoType> = {
   'image/jpeg': 'jpeg',
@@ -16,16 +15,20 @@ const typeOf: Record<string, PhotoType> = {
   'image/webp': 'webp',
 };
 
+// Un botón que abre la elección de una foto: con `camera`, la cámara del teléfono (R8.3); con `keyed`,
+// el primero, al que lleva Alt + O.
+export type PhotoPick = { label: string; camera: boolean; keyed: boolean };
+
 // Lo que se ofrece: en el celular, la cámara («Sacar otra foto» con una puesta) y la galería; en la
 // computadora, elegir un archivo, arrastrarlo o pegarlo. «Quitar la foto», si tiene una.
 export function photoActions(narrow: boolean, photo: ProductPhoto | null) {
-  return {
-    camera: narrow ? (photo ? texts.takeAnother : texts.takePhoto) : undefined,
-    gallery: narrow,
-    file: !narrow,
-    hint: narrow ? undefined : texts.dropOrPaste,
-    remove: photo !== null,
-  };
+  const picks: PhotoPick[] = narrow
+    ? [
+        { label: photo ? texts.takeAnother : texts.takePhoto, camera: true, keyed: true },
+        { label: texts.gallery, camera: false, keyed: false },
+      ]
+    : [{ label: texts.chooseFile, camera: false, keyed: true }];
+  return { picks, hint: narrow ? undefined : texts.dropOrPaste, remove: photo !== null };
 }
 
 export type PhotoActions = ReturnType<typeof photoActions>;

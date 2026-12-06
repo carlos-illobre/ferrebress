@@ -18,11 +18,12 @@ describe('la foto de un producto', () => {
   let kit: PhotoScene['kit'];
   let martillo: string;
   let pinza: string;
+  let norte: string;
   let jpeg: Uint8Array;
   let png: Uint8Array;
   let photoOf: PhotoScene['photoOf'];
   beforeAll(async () => {
-    ({ kit, martillo, pinza, jpeg, png, photoOf } = await createPhotoScene());
+    ({ kit, martillo, pinza, norte, jpeg, png, photoOf } = await createPhotoScene());
   });
   afterAll(() => kit.server.close());
 
@@ -98,6 +99,41 @@ describe('la foto de un producto', () => {
     });
   });
 
+  it('catalog-E67: si otro la cambia mientras se achica, 409 con la de ahora y nada anotado', async () => {
+    kit.later(61_000);
+    const now = (await photoOf(martillo)) as Photo;
+    const slow = held(jpeg);
+    const sending = kit.photos.uploadStream(martillo, slow.body, { before: now.sha });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    // Otro la quita: la de antes de leer el cuerpo coincidía; la que vale es la de la transacción.
+    expect((await kit.photos.choose(martillo, now.sha, null)).status).toBe(200);
+    const count = kit.audited('products.photo-changed').length;
+    slow.release();
+    expect(await sending).toMatchObject({
+      status: 409,
+      body: { error: 'product-changed', product: { id: martillo, photo: null } },
+    });
+    expect(kit.audited('products.photo-changed')).toHaveLength(count);
+    expect((await kit.photos.choose(martillo, null, now.sha)).body.photo).toEqual(now);
+  });
+
+  it('catalog-R8.1: una lista que cambia el producto no le toca la foto; la versión sube con cada cambio', async () => {
+    const now = (await photoOf(martillo)) as Photo;
+    const version = async () => (await kit.product(martillo)).version as number;
+    const before = await version();
+    await kit.applyList(norte, [
+      ['M1', 'Martillo carpintero', 1800, 21, 'Bremen'],
+      ['P1', 'Pinza', 900, 21, 'Bremen'],
+      ['T1', 'Tarugo S8', 100, 21, 'Fischer'],
+    ]);
+    expect(await photoOf(martillo)).toEqual(now);
+    const listed = await version();
+    expect(listed).toBeGreaterThan(before);
+    await kit.photos.choose(martillo, now.sha, null);
+    expect(await version()).toBe(listed + 1);
+    await kit.photos.choose(martillo, null, now.sha);
+  });
+
   it('elegir una que no está, una miniatura o algo que no es una huella no cambia nada', async () => {
     const now = (await photoOf(martillo)) as Photo;
     for (const value of ['a'.repeat(64), now.thumb])
@@ -140,28 +176,36 @@ describe('la foto de un producto', () => {
     });
   });
 
-  it('06 · E60: con el tope en 1 MB, más grande no se lee si lo dice el pedido, y se corta si no', async () => {
+  it('06 · E60: con el tope en 10 MB, una de 12 MB no se lee si lo dice el pedido, y se corta si no', async () => {
     kit.later(61_000);
-    const setting = await kit.setting('photoMaxMb', 1);
+    const setting = await kit.setting('photoMaxMb', 10);
     expect(setting.status).toBe(200);
     const slow = held(jpeg);
-    const told = await kit.photos.uploadStream(pinza, slow.body, { length: 2 * 2 ** 20 });
+    const told = await kit.photos.uploadStream(pinza, slow.body, { length: 12 * 2 ** 20 });
     slow.release();
-    expect(told).toMatchObject({ status: 413, body: { error: 'file-too-large', maxMb: 1 } });
-    const big = new Uint8Array(2 ** 20 + 1);
+    expect(told).toMatchObject({ status: 413, body: { error: 'file-too-large', maxMb: 10 } });
+    const big = new Uint8Array(12 * 2 ** 20);
     big.set(jpeg);
     const streamed = await kit.photos.uploadStream(pinza, parts(big));
-    expect(streamed).toMatchObject({ status: 413, body: { maxMb: 1 } });
+    expect(streamed).toMatchObject({ status: 413, body: { maxMb: 10 } });
     await kit.setting('photoMaxMb', 20);
     expect(await photoOf(pinza)).toBeNull();
   });
 
-  it('catalog-E63: sin «Cambiar los datos de un producto», 403 sin leer el cuerpo y nada cambia', async () => {
+  it('catalog-E63: sin «Cambiar los datos de un producto», 403 sin leer el cuerpo, anotado, y nada cambia', async () => {
     const now = await photoOf(martillo);
-    expect(
-      (await kit.photos.upload(martillo, jpeg, { before: now?.sha ?? null }, kit.margins.device))
-        .status,
-    ).toBe(403);
+    const slow = held(jpeg);
+    const sent = await kit.photos.uploadStream(
+      martillo,
+      slow.body,
+      { before: now?.sha ?? null },
+      kit.margins.device,
+    );
+    slow.release();
+    expect(sent).toMatchObject({ status: 403, body: { permission: 'catalog.products' } });
+    expect(kit.audited('permission.denied').at(-1)?.data).toMatchObject({
+      permission: 'catalog.products',
+    });
     expect(
       (await kit.photos.choose(martillo, now?.sha ?? null, null, kit.margins.device)).status,
     ).toBe(403);

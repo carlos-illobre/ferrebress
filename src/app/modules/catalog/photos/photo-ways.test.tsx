@@ -86,6 +86,7 @@ describe('pegar, arrastrar, el teclado y verla entera', () => {
     expect(upload()).toBe(first);
   });
 
+  // Enter sobre la foto es apretar su botón: lo cubre tocarla.
   it('catalog-E70: Alt + O lleva al botón de la foto; tocar la foto la abre entera y Esc la cierra', async () => {
     openPhoto(photo('a', 'b'), { [imagePath('a')]: image });
     await ready();

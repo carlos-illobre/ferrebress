@@ -57,6 +57,11 @@ decidió Carlos está en § 13.
 - **Índice:** `create index on catalog.products (photo) where photo is not null`, para saber rápido si
   una foto la usa algún producto. La clave foránea impide borrar una que se usa.
 - Dos productos pueden tener la misma foto (la misma imagen subida dos veces): se guarda una vez.
+- **La versión** (migración `006-version`): `version integer not null default 0`, que sube de a uno
+  con cada cambio del producto (un `trigger` `before update`, cuando la fila cambia). Va en cada
+  renglón y en la ficha, para que la aplicación sepa cuál de dos renglones del mismo producto es el
+  más nuevo (§ 5). La pone la base, así ningún cambio (una lista aplicada, un margen, la foto) se la
+  olvida.
 - **Nombres:** el glosario dice «Foto del producto» → `productPhoto`; dentro del producto, la columna
   y el campo se llaman `photo`, y la tabla `product_photos`. «Miniatura» → `thumb`. «Foto» sola, en el
   espejo, sigue siendo `snapshot`: el glosario lo aclara.
@@ -85,11 +90,11 @@ Las formas y los errores, en `src/shared/contracts/catalog.ts`.
 
 | Ruta | Qué hace | Consultas |
 |---|---|---|
-| `POST /api/catalog/products/:id/photo?before=<huella o none>&type=jpeg\|png\|webp` | Nueva. El cuerpo es la imagen, cruda (`application/octet-stream`, el camino de subida de `http.ts`). `type` es lo que dice ser el archivo (`File.type`): la aplicación no manda otra cosa (R8.4). Con «Cambiar los datos de un producto» (R8.2). **Antes de leer el cuerpo:** el permiso, el límite (20 por minuto por persona) y una sola subida a la vez por persona (`429`); el producto existe (`404`) y su foto es `before` (`409 product-changed` con la de ahora, sin gastar la subida); el proceso no está lleno (`503 photos-busy`); quedan 2 GB libres en el disco (`507 photos-no-space`); quien la sube no hizo caer el proceso 3 veces en los últimos 10 minutos (`429 too-many-attempts`, por 10 minutos); `Content-Length` no pasa el tope de 06 · R12.1 (`413 file-too-large` con `maxMb`, el mismo código que las listas). **Después:** recibe al temporal cortando en el tope, sin datos por 30 s o pasados 180 s en total; mira los primeros 16 bytes; lo achica; guarda; hace el cambio con `before` | 1 (el producto con su foto), 1 (la fila de la foto), y el cambio: 3, como el código; más abrir y confirmar |
-| `POST /api/catalog/products/:id/photo/choose` | Nueva. `{ before: huella \| null, value: huella \| null }`: `null` es «Quitar la foto»; una huella, «Deshacer» hacia la de antes. La huella tiene que ser la de una grande que esté en `product_photos` (`400 photo-gone`), nunca la de una miniatura. Mismo permiso y mismas respuestas | 4: ver la foto, y el cambio |
+| `POST /api/catalog/products/:id/photo?before=<huella o none>&type=jpeg\|png\|webp` | Nueva. El cuerpo es la imagen, cruda (`application/octet-stream`, el camino de subida de `http.ts`). `type` es lo que dice ser el archivo (`File.type`): la aplicación no manda otra cosa (R8.4). Con «Cambiar los datos de un producto» (R8.2). **Antes de leer el cuerpo:** el permiso, el límite (20 por minuto por persona) y una sola subida a la vez por persona (`429`); el producto existe (`404`) y su foto es `before` (`409 product-changed` con la de ahora, sin gastar la subida); el proceso no está lleno (`503 photos-busy`); quedan 2 GB libres en el disco (`507 photos-no-space`); quien la sube no hizo caer el proceso 3 veces en los últimos 10 minutos (`429 too-many-attempts`, por 10 minutos); `Content-Length` no pasa el tope de 06 · R12.1 (`413 file-too-large` con `maxMb`, el mismo código que las listas). **Después:** recibe al temporal cortando en el tope, sin datos por 30 s o pasados 180 s en total; mira los primeros 16 bytes; lo achica; guarda; hace el cambio con `before` | 10: el producto con su foto y la fila de la foto, antes; abrir, el cambio con su foto (5) y confirmar |
+| `POST /api/catalog/products/:id/photo/choose` | Nueva. `{ before: huella \| null, value: huella \| null }`: `null` es «Quitar la foto»; una huella, «Deshacer» hacia la de antes. La huella tiene que ser la de una grande que esté en `product_photos` (`400 photo-gone`), nunca la de una miniatura. Mismo permiso y mismas respuestas | 7: ver la foto, abrir, el cambio con su foto y confirmar |
 | `GET /api/catalog/photos/:sha` | Nueva. La grande o la miniatura por su huella (64 letras hexadecimales; otra cosa, `404`). **Sin consultar la base:** en el almacén de las fotos solo hay WebP armadas por el servidor, así que se sirve lo que esté; se mira que el archivo exista antes de contestar, y `404` si no. Pide la sesión (R8.6) y su límite (1.000 por minuto por persona). `image/webp`, `Content-Disposition: inline`, `Cross-Origin-Resource-Policy: same-origin`; `nosniff`, `default-src 'none'` y `no-store` ya los pone la plataforma en `/api` | Ninguna |
 | `GET /api/catalog/products/:id` | La ficha suma `photo: { sha, thumb, width, height } \| null` | Ninguna más: una subconsulta en la misma |
-| `GET /api/catalog/products` | Cada renglón suma `photo` (lo mismo). La página suma `noPhoto`, cuántos sin foto de todo el catálogo o de la marca (R8.7, como `noPrice`), y acepta `noPhoto=1`, que se combina con `brand` y con `show=noPrice` o `show=discontinued`. Con «Dados de baja», `discontinuedNoPhoto` | Ninguna más; con «Dados de baja», una más (la cuenta sin foto) |
+| `GET /api/catalog/products` | Cada renglón suma `photo` (lo mismo). La página suma `noPhoto`, cuántos sin foto de todo el catálogo o de la marca (R8.7, como `noPrice`), y acepta `noPhoto=1`, que se combina con `brand` y con `show=noPrice` o `show=discontinued`. Con «Dados de baja», `discontinuedNoPhoto` | Ninguna más: con «Dados de baja», la cuenta sin foto va en la misma consulta que cuenta cuántos hay |
 
 - **Qué dice cada error de la imagen:** los primeros bytes son de HEIC → `400 photo-heic`; no son los
   que dijo `type` (otra imagen, un PDF o un texto llamado `.jpg`, E60), o el proceso no la pudo abrir →
@@ -167,7 +172,8 @@ Administración borra las filas de los dos que hubo.
   - `process.ts`: la entrada del proceso, de pocas líneas: `sharp.block` y `unblock`, `concurrency(1)`,
     `cache(false)`, y pasarle cada pedido a `job.ts`.
   - `images.ts`: el grupo de un proceso, con 2 esperando como mucho (el siguiente, `503`), el plazo de
-    30 s y el tope de memoria (400 MB, a confirmar con la medición de la peor PNG). Mira lo que vuelve
+    30 s y el tope de memoria (400 MB, que la peor PNG no pasa: § 9), y 128 MB para el motor de
+    JavaScript del proceso (`heapMb`: las imágenes están en la memoria de libvips, fuera de él). Mira lo que vuelve
     (que empiece con `RIFF….WEBP`, pese menos de 1 MB y no pase del tamaño pedido).
   - `service.ts`: el servicio HTTP del contenedor (`GET /health`, `POST /shrink` con la imagen en el
     cuerpo y el trabajo en `X-Image-Job`, en base64url): valida el trabajo con `zod` y su tope de
@@ -197,32 +203,36 @@ Administración borra las filas de los dos que hubo.
 `useImage(path)` pide la imagen con `fetchFile` (`platform/server/download.ts`, que ya pide un archivo
 con las cabeceras de la aplicación: un `<img>` no las manda), la convierte en una dirección `blob:` y la
 guarda en un mapa en memoria, con su tope (400 miniaturas y 20 grandes; al pasarse, suelta la más
-vieja y la revoca). Devuelve `{ url } | 'loading' | 'failed'`. Una que falló no se guarda: el próximo
-dibujo la vuelve a pedir, sin temporizador. Sin conexión, una que ya estaba se sigue viendo. Después de
-subir, la imagen que se eligió (`URL.createObjectURL(file)`) queda para su huella: quien sube no la
-vuelve a bajar. Sin nada del catálogo.
+vieja y la revoca). Devuelve `{ url } | 'loading' | 'failed'`. Una que falló no se guarda: se vuelve a
+pedir cuando vuelve la conexión (cuando `online` pasa de no a sí), sin temporizador. Sin conexión, una
+que ya estaba se sigue viendo. Quien sube baja la grande como cualquier otro, por su huella: la que
+guardó el servidor pesa 60 KB como mucho, y el archivo elegido, hasta el tope de Administración (no
+entra en el tope de 7 MB). Sin nada del catálogo.
 
 ### El catálogo
 
 | Archivo | Qué cambia |
 |---|---|
 | `api.ts`, `schemas.ts` | Las dos rutas de cambio, la foto en el renglón y en la ficha (huellas de 64 letras hexadecimales: otra cosa no entra), `noPhoto` y `discontinuedNoPhoto` en la página |
-| `product/photo.ts` | Nuevo, sin tecnología: qué se ofrece según el permiso, el dispositivo y si tiene foto («Sacar la foto» o «Sacar otra foto», «Elegir de la galería», «Quitar la foto»; en la computadora, «Elegir un archivo» y que se puede arrastrar o pegar); el control antes de subir (tipo y tamaño de 06 · R12.1, con los textos de R8.4); el `type` que se manda; el texto de cada error; lo que dice mientras sube («Subiendo la foto… 40 %») |
-| `photos/uploads.ts` | Nuevo: las subidas en curso, fuera de la ficha (un `createStore` del módulo), así una subida sigue aunque la ficha se cierre (en el celular, volver a la lista la desmonta). Una a la vez (R8.8). Al terminar, el renglón que vuelve pone al día ese producto; el aviso con «Deshacer» o el error dicen el nombre del producto si ya no es el que se ve («Le pusiste la foto a Martillo», E66). «Quitar la foto» y «Deshacer» (`choose`, con `saveChoice`) también viven acá, para que deshacer ande aunque la ficha de ese producto ya no esté |
-| `product/use-photo.ts` | Nuevo: elegir, arrastrar o pegar → `uploads.ts`; mirar el avance del producto que se ve; «Quitar la foto» → `uploads.ts`. Con choque, «Lo cambió otra persona recién», sin valor que decir, con la foto nueva a la vista (R1.5, E67) |
-| `product/use-photo-of.ts` | Nuevo: junta en la ficha la foto, pegar, la foto entera y lo que vuelve de una subida (a la ficha si es el producto que se ve; si no, a la lista) |
+| `photos/photo.ts` | Nuevo, sin tecnología: qué se ofrece según el permiso, el dispositivo y si tiene foto: la lista de botones que abren la elección, cada uno con su texto, si abre la cámara y si es al que lleva Alt + O («Sacar la foto» o «Sacar otra foto» y «Elegir de la galería» en el celular; «Elegir un archivo» en la computadora, que dice que se puede arrastrar o pegar), y «Quitar la foto»; el control antes de subir (tipo y tamaño de 06 · R12.1, con los textos de R8.4); el `type` que se manda; el texto de cada error; lo que dice mientras sube («Subiendo la foto… 40 %») |
+| `photos/uploads.ts` | Nuevo: las subidas en curso, fuera de la ficha (un `createStore` del módulo), así una subida sigue aunque la ficha se cierre (en el celular, volver a la lista la desmonta). Una a la vez (R8.8). Al terminar, el renglón que vuelve pone al día ese producto; el aviso con «Deshacer» o el error dicen el nombre del producto si ya no es el que se ve («Le pusiste la foto a Martillo», E66). «Quitar la foto» y «Deshacer» (`choose`, con `saveChoice`) también viven acá, para que deshacer ande aunque la ficha de ese producto ya no esté. Lo que no se guardó queda dicho para ese producto hasta la próxima foto o hasta que se elige otro producto, como los otros avisos de la ficha |
+| `photos/use-photo.ts` | Nuevo: elegir, arrastrar o pegar → `uploads.ts`; si la ficha recibe lo arrastrado (en la computadora); mirar el avance del producto que se ve; «Quitar la foto» → `uploads.ts`. Con choque, «Lo cambió otra persona recién», sin valor que decir, con la foto nueva a la vista (R1.5, E67) |
+| `photos/use-photo-of.ts` | Nuevo: junta en la ficha la foto, pegar, la foto entera (la foto y su texto, o nada si no está abierta) y lo que vuelve de una subida (a la ficha si es el producto que se ve; si no, a la lista). La grande se pide recién cuando la ficha se queda quieta 150 ms (`useSettled`), como el resto de la ficha |
 | `products/use-sheet.ts` | Nuevo: la ficha del elegido, sacada de `use-products.ts`, con `catalog.changed` (lo cambiado que se comparte entre los dos dispositivos) |
-| `product/use-paste.ts` | Nuevo: con un producto elegido y el permiso, escucha `paste` en el documento; si lo pegado trae una imagen (`clipboardData.files`), la sube y evita que se pegue el texto, también con el cursor en la búsqueda (R8.11, como lo eligió Carlos); si no, no hace nada |
+| `photos/use-paste.ts` | Nuevo: con un producto elegido y el permiso, escucha `paste` en el documento; si lo pegado trae una imagen (`clipboardData.files`), la sube y evita que se pegue el texto, también con el cursor en la búsqueda (R8.11, como lo eligió Carlos); si no, no hace nada |
 | `product/lines.ts` | La foto va primera en la ficha (R8.6), con «Sin foto» |
 | `products/lines.ts` | La miniatura de cada renglón (su huella), o el lugar vacío |
 | `products/use-products.ts`, `pages.ts` | El filtro «Sin foto», espejado como `catalog.noPhoto` (`useMirrored`, un `boolean`), aparte de `catalog.show`, porque va con todos; en la clave de la búsqueda; la cuenta de arriba (`texts.ts`: «· 12 sin foto»; con «Dados de baja», «12 dados de baja · 5 sin foto») |
-| `product/use-enlarged.ts` | Nuevo: la foto a pantalla completa, espejada como `catalog.enlarged` (lo abierto encima se espeja, 03 · R6.2); Esc o «atrás» (`back-step.ts`) la cierra; elegir otro producto, también. El paso de «atrás» recuerda la dirección en que se abrió: si al cerrarse ya se fue a otro producto, no vuelve atrás (si no, volvería al de antes) |
+| `photos/use-enlarged.ts` | Nuevo: la foto a pantalla completa, espejada como `catalog.enlarged` (lo abierto encima se espeja, 03 · R6.2); Esc o «atrás» (`back-step.ts`) la cierra; elegir otro producto, también. El paso de «atrás» recuerda la dirección en que se abrió: si al cerrarse ya se fue a otro producto, no vuelve atrás (si no, volvería al de antes) |
 | `shortcuts/products.ts`, `keymap.ts` | Alt + O lleva al botón de la foto (R8.11). Alt + O ya lo usan otras pantallas (el manual, Configuración, Roles, el código del vínculo): el mapa de atajos controla que no haya dos en la misma pantalla, y si el manual puede estar abierto encima del catálogo, se mira ahí |
 
 - **Lo que se espeja:** el filtro, la foto agrandada y el último producto cambiado desde este
   dispositivo (`catalog.changed`, el renglón que devolvió el servidor): el otro lo pone al día en su
   lista y, si lo tiene abierto, en su ficha. Así la foto nueva llega al otro dispositivo con su huella
-  (E68); los renglones propios se distinguen de los que llegan para no volver a aplicarlos; **la imagen la pide cada dispositivo** (R8.9). El avance
+  (E68); los renglones propios se distinguen de los que llegan para no volver a aplicarlos; **la imagen la pide cada dispositivo** (R8.9).
+  `catalog.changed` lleva cualquier cambio de la ficha, no solo la foto. **Un renglón que llega se
+  aplica solo si es más nuevo** que el que se ve (`version` mayor, § 2), en la ficha y en la lista: el
+  espejo repite el último al reconectarse, y una respuesta vieja que llega tarde no pisa una nueva. El avance
   de una subida no se espeja: es de quien sube.
 - **Sin conexión** (R8.9): las acciones de la foto se ven apagadas, como todo (R6.2), y pegar o
   arrastrar no hace nada.
@@ -314,10 +324,11 @@ Ctrl + V no es un atajo: es el `paste` del navegador, que llega igual con el cur
 
 Se miden con `pnpm perf`.
 
-- **Achicar una foto de 12 MP:** menos de 1 s en la máquina del servidor (medido acá: unos 250 ms
-  para 4.000 × 3.000). La peor PNG permitida, menos de 5 s y dentro del tope de memoria del proceso:
-  se mide la PNG de 16 bits RGBA de costado a 50 MP; si no entra, se baja `limitInputPixels` de la PNG
-  (las fotos de celular son JPEG).
+- **Achicar una foto de 12 MP:** menos de 1 s en la máquina del servidor. Medido acá
+  (`photo.perf.ts`, el proceso de verdad): una JPEG de 4.000 × 3.000, 433 ms y 107 MB de memoria como
+  máximo. La peor PNG permitida, menos de 5 s y dentro del tope de memoria del proceso (400 MB): la
+  PNG de 16 bits RGBA de 7.071 × 7.071 (50 MP), 1.895 ms y 247 MB. Entra: no hace falta bajar
+  `limitInputPixels`.
 - **Subir:** una foto de celular de 3 a 6 MB, por el Wi-Fi del local, de 1 a 3 s, con su avance.
 - **La lista:** la página no suma consultas (la foto va en la misma); cada miniatura, un pedido
   sin consultas, de 6 a 9 KB; una página de 50, unos 400 KB la primera vez y nada al volver a verla.
@@ -325,7 +336,8 @@ Se miden con `pnpm perf`.
   resto de la ficha (con ↓ apretada no se piden fotos una tras otra).
 - **El disco:** unos 70 KB por producto con foto como mucho; con 3.500, unos 230 MB, y con 20.000,
   unos 1,4 GB.
-- **La memoria de la aplicación:** 400 miniaturas y 20 grandes, menos de 7 MB.
+- **La memoria de la aplicación:** 400 miniaturas y 20 grandes, menos de 7 MB (las grandes son las del
+  servidor, de 60 KB como mucho; el archivo elegido no se guarda).
 - Las pruebas cuentan las consultas de las rutas nuevas, de la página y de la ficha.
 
 ## 10. Lo que queda por mirar en el celular del local
@@ -349,11 +361,13 @@ Se miden con `pnpm perf`.
 | E65 | El modelo con la subida cortada: dice el error y la ficha sigue con la de antes |
 | E66 | El modelo en el ancho del celular: volver a la lista y abrir otro mientras sube; la respuesta pone al día el renglón del primero y el aviso dice su nombre |
 | E67 | La ruta con un `before` viejo: `409` antes de leer el cuerpo, y en la transacción si cambió mientras se achicaba |
-| E68 | El modelo con dos espejos conectados (como las pruebas del espejo): el cambio en uno se ve en el otro, que pide la imagen |
+| E68 | El modelo con dos espejos conectados (como las pruebas del espejo): el cambio en uno se ve en el otro, que pide la imagen; un renglón que llega con una versión que no es más nueva no pisa el que se ve. En el servidor, la versión sube con la foto, con «Deshacer» y con una lista aplicada, que deja la foto como estaba (R8.1) |
 | E69 | La auditoría de las tres acciones, con las huellas guardadas y sin mostrarlas; su texto |
-| E70 | Alt + O; la foto agrandada con Esc, con «atrás» y espejada |
+| E70 | Alt + O; la foto agrandada con Esc, con «atrás» y espejada (Enter sobre la foto es apretar su botón: lo cubre tocarla) |
 | R8.10 | La ruta cambia la foto de un dado de baja |
 | Seguridad | Subir como foto de B los bytes exactos de la grande y de la miniatura de A: las de A siguen; el temporal no queda en el disco, y al arrancar se vacía; la foto de antes de un producto viejo sigue para «Deshacer» con la limpieza corriendo enseguida; el proceso arranca sin variables de entorno; una SVG, una TIFF, una GIF y una AVIF con los primeros bytes de una PNG: `photo-unreadable` sin pasar por su lector; una imagen de 60.000 × 60.000 no se abre; el proceso que tarda o se pasa de memoria se termina y el siguiente anda; con la cola llena, `503` sin leer el cuerpo; una segunda subida a la vez de la misma persona, `429`; una recepción que gotea se corta a los 180 s; una ruta JSON del catálogo sigue con el tope de 64 KB; una huella que no es hexadecimal o que no está (`404`, `photo-gone`); `choose` con una miniatura, `photo-gone`; lo servido es WebP con `nosniff` y `same-origin` aunque lo subido fuera PNG; una foto que usa otro producto no se borra; `products.photo-rejected` una vez por ventana |
+| R8.9 | Sin conexión, las acciones apagadas y la foto que ya se vio sigue a la vista; una que no llegó se vuelve a pedir al volver la conexión |
+| Consultas | Subir una foto, 10; quitarla o «Deshacer», 7 |
 | Capturas | La ficha con foto y sin foto, en la computadora y en el celular; la lista con miniaturas y con «Sin foto»; la foto agrandada; subiendo, con su avance; el panel de las fotos en Administración |
 
 La cobertura de `process.ts` (la entrada del proceso, de pocas líneas) la da la prueba con el proceso

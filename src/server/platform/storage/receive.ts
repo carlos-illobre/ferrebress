@@ -1,7 +1,7 @@
 // Lo que llega en el cuerpo de una subida, de a partes, para guardarlo o recibirlo (files.ts) sin
 // tenerlo entero en memoria: se corta si no llega nada por un rato o si pasa el tiempo total (alguien
 // que manda de a un byte no ocupa el servidor para siempre). Los primeros bytes quedan aparte, para
-// mirar qué dice ser el archivo.
+// mirar qué dice ser el archivo: 16 alcanzan (la marca de una HEIC está en los bytes 8 a 11).
 export const headBytes = 16;
 
 export type Head = { bytes: Uint8Array };

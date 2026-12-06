@@ -2,10 +2,11 @@
 // mano con el «Deshacer» vencido, los de listas que nunca se aplicaron pasados los días del ajuste, los
 // más viejos cuando entre todos pasan el tamaño, los que quedaron sin fila y las filas leídas viejas.
 // Los archivos son un respaldo: lo que importa son los productos.
+
+import { megabyte } from '@ferrebress/shared/contracts/administration';
 import type { PriceListsContext } from '../context.ts';
 import { asDb } from '../data/db.ts';
 import { filesData } from '../data/files.ts';
-
 import { priceListsSettings } from '../settings.ts';
 
 const day = 24 * 60 * 60_000;
@@ -21,7 +22,7 @@ async function remove(ctx: PriceListsContext, shas: readonly string[]) {
 
 // Al guardar uno nuevo: los más viejos, hasta quedar por debajo del tamaño (E89).
 export async function keepUnderLimit(ctx: PriceListsContext) {
-  const limit = ctx.settings().filesMb * 2 ** 20;
+  const limit = ctx.settings().filesMb * megabyte;
   await remove(ctx, await filesData(asDb(ctx.platform.db)).overflow(limit));
 }
 
