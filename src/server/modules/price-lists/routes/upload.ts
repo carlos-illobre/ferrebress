@@ -4,29 +4,10 @@
 // contenido.
 import type { Context } from 'hono';
 import type { FileStore, Stored } from '../../../platform/storage/files.ts';
+import { incoming } from '../../../platform/storage/receive.ts';
 import { formatFits } from '../rules/format.ts';
 
-// Las partes del cuerpo, cortando si no llega nada por `idleMs`; las primeras, guardadas en `head`.
-async function* body(c: Context, idleMs: number, head: { bytes: Uint8Array }) {
-  const reader = (c.req.raw.body as ReadableStream<Uint8Array>).getReader();
-  try {
-    for (;;) {
-      let timer: NodeJS.Timeout | undefined;
-      const idle = new Promise<never>((_, reject) => {
-        timer = setTimeout(() => reject(new Error('sin datos')), idleMs);
-      });
-      const part = await Promise.race([reader.read(), idle]).finally(() => clearTimeout(timer));
-      if (part.done) return;
-      if (head.bytes.length < 8)
-        head.bytes = Uint8Array.from([...head.bytes, ...part.value.slice(0, 8)]);
-      yield part.value;
-    }
-  } finally {
-    reader.releaseLock();
-  }
-}
-
-export type Received = Stored | 'too-big' | 'format' | 'cut';
+export type ListReceived = Stored | 'too-big' | 'format' | 'cut';
 
 export async function receive(
   c: Context,
@@ -37,11 +18,12 @@ export async function receive(
     idleMs: number;
     used: (sha: string) => Promise<boolean>;
   },
-): Promise<Received> {
+): Promise<ListReceived> {
   const head = { bytes: new Uint8Array() };
   let stored: Stored | 'too-big';
   try {
-    stored = await files.save(body(c, options.idleMs, head), options.maxBytes);
+    const body = c.req.raw.body as ReadableStream<Uint8Array>;
+    stored = await files.save(incoming(body, { idleMs: options.idleMs }, head), options.maxBytes);
   } catch {
     return 'cut';
   }

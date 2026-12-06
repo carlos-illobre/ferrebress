@@ -7,14 +7,15 @@ const doc = (id: string, description: string, more: Partial<SearchDoc> = {}): Se
   brand: null,
   codes: [],
   priced: true,
+  photo: true,
   ...more,
 });
 
 const index = () =>
   createSearchIndex([
     doc('t1', 'Tornillo autoperforante 8 x 1', { brand: 'Fischer', codes: ['T-81'] }),
-    doc('t2', 'Torno de banco', { brand: 'Bremen', priced: false }),
-    doc('a1', 'Arandela A12 plana', { codes: ['ARA-9'] }),
+    doc('t2', 'Torno de banco', { brand: 'Bremen', priced: false, photo: false }),
+    doc('a1', 'Arandela A12 plana', { codes: ['ARA-9'], photo: false }),
     doc('c1', 'Clavo punta paris', { codes: ['A-1.2', '7790001000017'], brand: 'fischer' }),
     doc('m1', 'Martillo carpintero', { brand: 'Bremen', priced: false }),
   ]);
@@ -89,6 +90,7 @@ describe('el índice para buscar productos', () => {
       ids: ['a1', 'c1', 'm1', 't1', 't2'],
       total: 5,
       noPrice: 2,
+      noPhoto: 2,
       byCode: 0,
     });
   });
@@ -98,15 +100,27 @@ describe('el índice para buscar productos', () => {
       ids: ['c1', 't1'],
       total: 2,
       noPrice: 0,
+      noPhoto: 0,
       byCode: 0,
     });
     expect(index().search({ text: '', noPrice: true })).toEqual({
       ids: ['m1', 't2'],
       total: 5,
       noPrice: 2,
+      noPhoto: 2,
       byCode: 0,
     });
     expect(index().brands()).toEqual(['Bremen', 'Fischer']);
+  });
+
+  it('catalog-E64: «Sin foto» solo y con «Sin precio»; la cuenta, de la marca, sin mirar los filtros', () => {
+    expect(ids('', { noPhoto: true })).toEqual(['a1', 't2']);
+    expect(ids('', { noPhoto: true, noPrice: true })).toEqual(['t2']);
+    expect(ids('ara', { noPhoto: true })).toEqual(['a1']);
+    for (const filters of [{}, { noPhoto: true }, { noPrice: true, noPhoto: true }]) {
+      const found = index().search({ text: 'torn', brand: 'Bremen', ...filters });
+      expect([found.total, found.noPrice, found.noPhoto]).toEqual([2, 2, 1]);
+    }
   });
 
   it('se pone al día: productos nuevos, cambiados y dados de baja; y si tienen precio', () => {
@@ -116,6 +130,9 @@ describe('el índice para buscar productos', () => {
     expect(one.size()).toBe(5);
     one.replace([doc('t2', 'Tenaza', { priced: true })], []);
     expect(one.search({ text: '', noPrice: true }).ids).toEqual([]);
+    one.replace([doc('t1', 'Tornillo', { brand: 'Fischer', photo: false })], []);
+    expect(one.search({ text: '', noPhoto: true }).ids).toEqual(['a1', 't1']);
+    expect(one.search({ text: '' }).noPhoto).toBe(2);
     expect(one.brands()).toEqual(['Fischer']);
     // Las que empiezan con lo escrito, sin mayúsculas, como mucho las pedidas.
     expect(index().brands('BR')).toEqual(['Bremen']);

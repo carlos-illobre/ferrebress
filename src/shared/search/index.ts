@@ -26,6 +26,7 @@ export type Found = {
   ids: string[];
   total: number;
   noPrice: number;
+  noPhoto: number;
   byCode: number;
   byCodeId?: string;
 };
@@ -69,6 +70,7 @@ function together(main: Partial, changed: Partial): Found {
     ),
     total: main.total + changed.total,
     noPrice: main.noPrice + changed.noPrice,
+    noPhoto: main.noPhoto + changed.noPhoto,
     ...codedOf(coded),
   };
 }

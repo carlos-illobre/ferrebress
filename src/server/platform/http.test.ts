@@ -1,6 +1,7 @@
 import type { AddressInfo } from 'node:net';
 import { parseServerHeader } from '@ferrebress/shared/contracts/server-header';
 import { serve } from '@hono/node-server';
+import type { Context } from 'hono';
 import { describe, expect, it, vi } from 'vitest';
 import { appHeaders } from '../testing/config.ts';
 import { createHttp } from './http.ts';
@@ -218,5 +219,22 @@ describe('el camino para subir un archivo (08, diseño § 3)', () => {
     const request = raw(10);
     request.headers.Origin = 'https://otro.example';
     expect((await http.request('/api/upload', request)).status).toBe(400);
+  });
+
+  it('un camino con parámetros recibe crudo solo con un tramo en cada uno; sus vecinos siguen en 64 KB', async () => {
+    const { http, rejected } = setUp();
+    const size = async (c: Context) => c.json({ size: (await c.req.arrayBuffer()).byteLength });
+    http.upload('/api/items/:id/photo', size);
+    http.post('/api/items/:id/photo/choose', size);
+    http.post('/api/items/:id/*', size);
+    const sizeOf = async (path: string) => (await http.request(path, raw(200 * 1024))).status;
+    expect(await sizeOf('/api/items/a1/photo')).toBe(200);
+    expect(await sizeOf('/api/items/a1/photo/choose')).toBe(400);
+    expect(await sizeOf('/api/items/a/b/photo')).toBe(400);
+    expect(await sizeOf('/api/items//photo')).toBe(400);
+    const json = post({ text: 'x'.repeat(70 * 1024) });
+    expect((await http.request('/api/items/a1/photo/choose', json)).status).toBe(400);
+    // Lo que no es el camino de subida pasa por el tope de 64 KB (un rechazo por ventana).
+    expect(rejected().map((event) => event.data?.reason)).toEqual(['size']);
   });
 });

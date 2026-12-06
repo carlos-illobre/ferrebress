@@ -83,12 +83,18 @@ export class Refused extends Error {
   }
 }
 
+// Un camino de Hono, con sus parámetros (`/api/catalog/products/:id/photo`), como expresión: cada
+// parámetro es un tramo entero, sin barras.
+const pattern = (path: string) =>
+  new RegExp(`^${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/:\w+/g, '[^/]+')}$`);
+
 export function createHttp(options: HttpOptions): Http {
-  const uploads = new Set<string>();
-  const isUpload = (c: Context) => c.req.method === 'POST' && uploads.has(c.req.path);
+  const uploads: RegExp[] = [];
+  const isUpload = (c: Context) =>
+    c.req.method === 'POST' && uploads.some((upload) => upload.test(c.req.path));
   const http = Object.assign(new Hono<{ Variables: HttpVariables }>(), {
     upload(path: string, ...handlers: Handler[]) {
-      uploads.add(path);
+      uploads.push(pattern(path));
       http.post(path, ...(handlers as [Handler]));
     },
   });

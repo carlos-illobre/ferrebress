@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readdir, utimes, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, readFile, stat, utimes, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -45,6 +45,39 @@ for (const [name, make] of [
       await store.remove(saved.sha256);
       expect(await store.list()).toEqual([]);
       await expect(store.remove('../../etc/passwd')).rejects.toThrow();
+    });
+
+    it('lo recibido queda en el disco, aparte y con otro nombre: no pisa ni borra un guardado', async () => {
+      const store = await make();
+      await store.save(parts('foto'), 10);
+      const received = await store.receive(parts('fo', 'to'), 10);
+      if (received === 'too-big') throw new Error('no');
+      expect(received.size).toBe(4);
+      expect(received.path).not.toContain(sha('foto'));
+      expect(await readFile(received.path, 'utf8')).toBe('foto');
+      await received.remove();
+      await expect(stat(received.path)).rejects.toThrow();
+      expect(await readAll(store, sha('foto'))).toBe('foto');
+      expect(await store.list(-1)).toEqual([sha('foto')]);
+    });
+
+    it('lo recibido que pasa el tope no queda; al arrancar se borran los temporales', async () => {
+      const store = await make();
+      expect(await store.receive(parts('12345', '67890'), 8)).toBe('too-big');
+      const left = await store.receive(parts('cortado'), 10);
+      if (left === 'too-big') throw new Error('no');
+      await store.clearReceived();
+      await expect(stat(left.path)).rejects.toThrow();
+      await store.clearReceived();
+    });
+
+    it('una subcarpeta es otro almacén; su nombre son solo letras', async () => {
+      const store = await make();
+      const photos = store.under('photos');
+      await photos.save(parts('foto'), 10);
+      expect(await store.list(-1)).toEqual([]);
+      expect(await store.under('photos').list(-1)).toEqual([sha('foto')]);
+      expect(() => store.under('../afuera')).toThrow('no es un nombre de carpeta');
     });
   });
 }

@@ -8,9 +8,19 @@ export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
 
 export type Int8 = ColumnType<string, bigint | number | string, bigint | number | string>;
 
+export type Timestamp = ColumnType<Date, Date | string, Date | string>;
+
 export interface CatalogPricing {
   id: Generated<boolean>;
   step_cents: number;
+}
+
+export interface CatalogProductPhotos {
+  height: number;
+  sha256: Uint8Array;
+  thumb_sha256: Uint8Array;
+  unused_since: Timestamp | null;
+  width: number;
 }
 
 export interface CatalogProducts {
@@ -26,6 +36,7 @@ export interface CatalogProducts {
   discontinued: Generated<boolean>;
   id: string;
   margin: number | null;
+  photo: Uint8Array | null;
   raw_cents: Int8 | null;
   sale_cents: Int8 | null;
   search_key: Generated<string>;
@@ -39,5 +50,6 @@ export interface CatalogProducts {
 
 export interface DB {
   "catalog.pricing": CatalogPricing;
+  "catalog.product_photos": CatalogProductPhotos;
   "catalog.products": CatalogProducts;
 }

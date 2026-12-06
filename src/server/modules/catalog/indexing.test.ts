@@ -4,7 +4,7 @@ import { refresher } from './indexing.ts';
 describe('poner al día el índice', () => {
   it('con los productos que cambiaron; si falla, el índice entero de nuevo', async () => {
     const replace = vi.fn();
-    const doc = { id: 'a', description: 'A', brand: null, codes: [], priced: false };
+    const doc = { id: 'a', description: 'A', brand: null, codes: [], priced: false, photo: false };
     const read = {
       docsOf: vi.fn(async () => ({ changed: [doc], gone: ['b'] })),
       docs: vi.fn(async () => [doc]),

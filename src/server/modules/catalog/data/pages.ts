@@ -49,7 +49,7 @@ const docOf = ({ code, barcode, discontinued: _, ...doc }: DocRow): SearchDoc =>
   codes: barcode ? [code, barcode] : [code],
 });
 const docColumns = sql`id, description, brand, supplier_code as code, barcode,
-  sale_cents is not null as priced, discontinued`;
+  sale_cents is not null as priced, photo is not null as photo, discontinued`;
 
 export type DiscontinuedPage = {
   after: { key: string; id: string } | undefined;

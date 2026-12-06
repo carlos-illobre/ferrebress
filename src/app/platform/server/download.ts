@@ -1,6 +1,7 @@
 // Bajar un archivo del servidor (08 · R4.4, E40): con las cabeceras de la aplicación, como cualquier
 // pedido, y con el nombre que dice el servidor en `Content-Disposition` (el de UTF-8 si viene). Lo que
-// no es un archivo (un error en JSON, sin conexión) se lee como cualquier respuesta (settle).
+// no es un archivo (un error en JSON, sin conexión) se lee como cualquier respuesta (settle). Una imagen
+// para mostrar llega `inline`, sin nombre: toma el de reserva.
 import { type ApiResult, online, readServerHeader, requestHeaders, settle } from './api.ts';
 
 export type Fetched = { blob: Blob; name: string };

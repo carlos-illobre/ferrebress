@@ -37,7 +37,9 @@ export default defineConfig({
       // lectura de la auditoría con query.ts, que se prueba en el mismo hilo (y el hilo, en
       // query.test.ts, sin cobertura: la de otro hilo no se mide); price-lists/reading/process.ts conecta
       // el proceso lector con job.ts, que se prueba en el mismo proceso (y el proceso, en pool.test.ts,
-      // sin cobertura: la de otro proceso no se mide); src/app/platform/peer/rtc.ts es el
+      // sin cobertura: la de otro proceso no se mide), como platform/workers/child.ts, lo que hace todo
+      // proceso de un grupo, y platform/images/process.ts, el de las fotos, que conecta con job.ts;
+      // src/app/platform/peer/rtc.ts es el
       // adaptador de WebRTC, que solo habla con el navegador: su lógica está en direct.ts, que se
       // prueba con uno de mentira (diseño de 03, § 4.2). Las configuraciones no son código.
       exclude: [
@@ -51,6 +53,8 @@ export default defineConfig({
         'src/server/testing/pglite-template.ts',
         'src/server/platform/storage/audit/thread.ts',
         'src/server/modules/price-lists/reading/process.ts',
+        'src/server/platform/workers/child.ts',
+        'src/server/platform/images/process.ts',
         'src/app/platform/peer/rtc.ts',
         '**/*.config.ts',
         '**/*.test.{ts,tsx}',
