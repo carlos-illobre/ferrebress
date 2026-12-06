@@ -162,26 +162,33 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b y c, por escribir.
   - en la computadora, se elige un archivo, se lo arrastra a la ficha o se pega una imagen copiada
     con Ctrl + V (por ejemplo, de la página del fabricante);
   - que la computadora se la pida al celular es de b2b.
-- **R8.4** **Se acepta una foto JPEG, PNG o WebP de hasta 20 MB.** Otra cosa no se guarda, no cambia
-  nada y dice «Una foto JPEG, PNG o WebP de hasta 20 MB». Una foto HEIC (la de un iPhone elegida de la
+- **R8.4** **Se acepta una foto JPEG, PNG o WebP de hasta el tamaño de Administración** (06 · R12.1;
+  de arranque, 20 MB). Otra cosa no se guarda, no cambia nada y dice «Una foto JPEG, PNG o WebP de
+  hasta 20 MB», con el tamaño de ahora. Una foto HEIC (la de un iPhone elegida de la
   galería) dice «Ese formato no se puede usar: sacala con la cámara», que la entrega en JPEG. Un
   archivo que dice ser una imagen y no se puede leer dice «No se pudo leer la foto».
 - **R8.5** **Se guarda como sale, sin edición:** derecha según cómo se sostuvo el celular, sin
-  recortar ni girar a mano. Se guarda achicada, en dos tamaños: la de la ficha y una miniatura
-  cuadrada, recortada al centro, para la lista. De lo que trae el archivo se guarda solo la imagen:
+  recortar ni girar a mano. Se guarda achicada, en dos tamaños, los de Administración (06 · R12.2,
+  R12.3): la de la ficha y una miniatura cuadrada, recortada al centro, para la lista. De lo que trae el archivo se guarda solo la imagen:
   ni el lugar donde se sacó, ni el modelo del celular, ni la fecha.
 - **R8.6** **Dónde se ve,** con solo la sesión (R4.1): la miniatura en cada renglón de la lista y la
   foto en la ficha; tocarla la abre a pantalla completa, y Esc o «atrás» la cierra. Sin foto, la ficha
   dice «Sin foto» y el renglón deja su lugar vacío, así los renglones quedan alineados.
 - **R8.7** **El filtro «Sin foto»** se combina con todos: con la marca, con «Sin precio» y con
   «Dados de baja». Arriba se suma cuántos están sin foto: «30 productos · 4 sin precio · 12 sin
-  foto», con la marca y los filtros elegidos.
+  foto». Como los otros dos números, cuenta todo el catálogo o la marca elegida, sin mirar lo buscado
+  ni los filtros (R3.4): así dice siempre cuánto falta. Con «Dados de baja»: «12 dados de baja · 5 sin
+  foto».
 - **R8.8** **Mientras se sube,** la ficha muestra el avance y no deja poner otra; si se corta la
   conexión o el servidor no la recibe, dice «No se pudo guardar. Probá de nuevo.» y la foto queda como
   estaba. Si se elige otro producto mientras sube, la subida sigue y la foto queda en el producto
   para el que se eligió.
 - **R8.9** **Sin conexión** se ve la foto que ya se había visto, en gris como todo (R6.2), y poner una
-  no se puede. Con el celular y la computadora vinculados, la foto nueva se ve en los dos (R6.1).
+  no se puede. Con el celular y la computadora vinculados, la foto nueva se ve en los dos (R6.1), y
+  **las imágenes las pide cada uno al servidor,** aunque estén conectados directo (la excepción de
+  03 · R6.2): el celular que sigue a la computadora baja las miniaturas y las fotos que ella muestra.
+  Mientras la aplicación está abierta, una imagen ya vista no se vuelve a bajar; no se guardan en el
+  dispositivo.
 - **R8.10** **Un producto dado de baja** se puede fotografiar igual (R1.6).
 - **R8.11** **Con el teclado (computadora):** Alt + O lleva a la foto de la ficha, Enter elige un
   archivo, y con un producto elegido Ctrl + V pega como su foto una imagen copiada (un texto copiado se
@@ -333,8 +340,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b y c, por escribir.
   **entonces** ve la foto y no tiene cómo cambiarla; **y cuando** le manda una foto al servidor, la
   rechaza sin cambiar nada (R4.2).
 - **E64** **Dado** 30 productos, 12 de ellos sin foto y 4 de esos sin precio, **cuando** se eligen
-  «Sin foto» y «Sin precio», **entonces** quedan los 4; y sin filtros, arriba dice «30 productos · …
-  · 12 sin foto».
+  «Sin foto» y «Sin precio», **entonces** quedan los 4 y arriba sigue diciendo «30 productos · … · 12
+  sin foto».
 - **E65** **Dado** una foto que se está subiendo, **cuando** se corta la conexión, **entonces** dice
   «No se pudo guardar. Probá de nuevo.» y el producto queda con la foto de antes.
 - **E66** **Dado** una foto que se está subiendo para «Martillo», **cuando** se elige otro producto,

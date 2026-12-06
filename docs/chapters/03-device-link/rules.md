@@ -160,7 +160,8 @@ quita, el resto sigue andando igual.
 - **R6.2** **Se espeja todo lo que se ve:** la pantalla, lo abierto encima (una hoja, un detalle, una
   confirmación) y lo escrito en un buscador o en un campo.
   - **Por la conexión directa,** el otro no repite lo que se pide al servidor: recibe lo que trajo el
-    que lo pidió, así espejar no gasta datos de internet.
+    que lo pidió, así espejar no gasta datos de internet. **Salvo las fotos de los productos,** que
+    pide cada uno (07 · R8.9).
   - **Por el servidor,** cada uno pide lo suyo y viaja solo lo que se ve (lo escrito, lo abierto, lo
     elegido): reenviar por internet una respuesta costaría más que pedirla de nuevo.
   - **Se espeja lo que eligió la persona; lo que cada pantalla elige sola por su forma, no** (cuántos
