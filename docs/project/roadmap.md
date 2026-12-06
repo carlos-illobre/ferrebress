@@ -229,7 +229,8 @@ No se construyen ahora; el diseño no les cierra la puerta.
   canales. Carlos la probó y anda; los detalles gráficos de la pantalla quedan para T128.
 - [ ] T119 [carlos] Avisarle al celular vinculado con la aplicación cerrada (03).
 - [ ] T120 [carlos] Usar la huella del celular vinculado para confirmar algo en la computadora (03).
-- [ ] T107 [carlos] Plan de copias de la base, en la etapa de pruebas reales.
+- [ ] T107 [carlos] Plan de copias de la base y de la carpeta de las fotos de los productos (07b2a: sin
+  ella, la base nombra fotos que no están), en la etapa de pruebas reales.
 - [ ] T115 [agente] La historia de un dato (05, con el módulo 07): todo lo que le pasó a una cosa,
   como el precio o el stock de un producto, leído de la auditoría. La auditoría ya guarda el dato
   afectado con su índice; falta la pantalla y su consulta, que se diseñan con un producto real.

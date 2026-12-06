@@ -43,6 +43,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Fraccionado | Lo que se vende con decimales (por kilo, metro, litro) | `fractional` |
 | Ficha del producto | Todo lo de un producto en una pantalla | `productDetail` |
 | Foto del producto | La foto que se le saca al producto | `productPhoto` |
+| Miniatura | La foto del producto achicada, cuadrada, para el renglón de la lista | `thumb` |
 
 ## Ventas
 
@@ -188,7 +189,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Transporte | Por dónde viajan los mensajes del vínculo: directo o por el servidor | `transport` |
 | Confirmación del vínculo | La respuesta del servidor de que el vínculo y la sesión del otro siguen | `pairingCheck` |
 | Valor con nombre | Algo que se ve en una pantalla y se espeja | `mirroredStore` |
-| Foto | Todos los valores con nombre de una vez, al conectarse | `snapshot` |
+| Foto (del espejo) | Todos los valores con nombre de una vez, al conectarse; no es una imagen | `snapshot` |
 | Parche | Un valor con nombre que cambió | `patch` |
 | Diario de la conexión | Las últimas entradas de lo que le pasó al vínculo en un dispositivo, sin datos personales | `linkJournal` |
 | Tira del día | Los tramos de hoy por estado del vínculo, en el detalle del indicador | `dayStrip` |

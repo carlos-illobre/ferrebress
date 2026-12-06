@@ -43,15 +43,17 @@ src/
 │   └── contracts/   la forma de lo que entra y sale por la API, por módulo
 ├── server/
 │   ├── main.ts      arma el servidor: registra cada módulo
-│   ├── platform/    tecnología sin negocio: storage/ (db, audit/), device, http, session, permissions,
-│   │                events, realtime, config, clock
+│   ├── platform/    tecnología sin negocio: storage/ (db, audit/, files), device, http, session,
+│   │                permissions, events, realtime, config, clock, workers/ (el grupo de procesos)
+│   │                e images/ (achicar imágenes en otro proceso, ADR-023)
 │   ├── adapters/    lo que habla con un proveedor que se puede cambiar; cumple una interfaz
 │   │                que define el módulo que lo usa
 │   └── modules/<module>/
 └── app/             la lógica, sin dibujo, y aparte las vistas que la dibujan (ADR-019)
     ├── main.ts      arranca la plataforma, elige la vista y la monta
     ├── platform/    tecnología sin negocio ni dibujo: api, realtime, peer, mirror, storage,
-    │                offline, camera, router, clock, meter; view/ es el contrato de las vistas
+    │                offline, camera, router, clock, meter, images (las imágenes en memoria);
+    │                view/ es el contrato de las vistas
     ├── keyboard/    el teclado, en dos capas que se ponen o se sacan: shortcuts/ (los atajos, con
     │                su mapa de teclas) y navigation/ (las reglas de las flechas, Enter y Esc, iguales para
     │                toda la aplicación, con su mapa)
@@ -215,6 +217,11 @@ que cada módulo suma a la cabecera y los códigos de 60 segundos que comparten 
   volumen del servidor (`FILES_PATH`), con cada archivo una vez por contenido (su SHA-256), guardado y
   leído como flujo, detrás de `platform/storage/files.ts` para poder pasarlo a un bucket sin tocar los
   módulos. La base guarda de cada uno su tamaño y quién lo usa, y se borran solos (diseño de 08).
+- **Las fotos de los productos**, en `photos/` del mismo almacén: de cada una, dos WebP que arma el
+  servidor (la grande y la miniatura), una vez por contenido; el original que se sube nunca se guarda.
+  El producto guarda solo su huella, y una foto que ningún producto usa se borra sola (diseño de la
+  foto del producto). Si se pierde la carpeta, la base nombra fotos que no están: entra en el plan de
+  copias.
 - **En el dispositivo**, solo si habilitó trabajar sin conexión: lo justo para atender y la cola
   de lo pendiente, en IndexedDB (ADR-007). Si no lo habilitó, solo lo que no es del negocio ni
   secreto, en `localStorage`: el identificador del dispositivo, sus preferencias, el nombre y rol de
@@ -244,6 +251,11 @@ uno con tope de memoria, y de a bloques de 5.000 filas: un CSV se lee como flujo
 memoria; un Excel, entero (ADR-021). Con más listas a la vez esperan su turno; si no alcanza, se suman
 procesos lectores, y con varias copias del servidor cada una tiene los suyos. El almacén de archivos
 tendría que ser uno solo para todas (un bucket).
+
+Las fotos de los productos se achican igual, fuera del proceso del servidor, en un proceso propio del
+grupo de procesos (`platform/workers/`), con tope de memoria y de tiempo (ADR-023). Con varias copias
+del servidor, el almacén de las fotos sería el mismo bucket, y el proceso bajaría el original a un
+temporal antes de achicarlo.
 
 ## Controles en `pnpm check`
 

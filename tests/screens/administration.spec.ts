@@ -89,3 +89,14 @@ test('administration-E18: la confirmación del redondeo se ve encima y el toque 
   await confirm.getByRole('button', { name: /Cancelar/ }).click();
   await expect(confirm).toBeHidden();
 });
+
+test('administration-R12: el panel de las fotos de los productos, en la computadora', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await signedIn(page);
+  await page.goto('/administration');
+  await page.getByRole('tab', { name: /Tamaño de una foto/ }).click();
+  await expect(page.getByRole('heading', { name: /Fotos de los productos/ })).toBeVisible();
+  await expect(page).toHaveScreenshot('administration-photos-desktop.png');
+});

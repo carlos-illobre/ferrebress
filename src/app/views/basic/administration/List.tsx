@@ -21,6 +21,7 @@ const settingIcons: Record<string, IconName> = {
   lists: 'file-text',
   'lists-upload': 'file-up',
   'lists-files': 'archive',
+  photos: 'image',
   zone: 'globe',
   sessionIdle: 'hourglass',
   sessionMax: 'timer',
