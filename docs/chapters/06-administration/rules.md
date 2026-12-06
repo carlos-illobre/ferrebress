@@ -188,13 +188,10 @@ con ese capítulo.
 ## 12. Las fotos de los productos
 
 - **R12.1** **El tamaño máximo del archivo de una foto** (07 · R8.4): de 1 a 30 MB; de arranque, 20 MB.
-- **R12.2** **El tamaño de la foto grande,** la de la ficha (07 · R8.5): el lado más largo, de 640 a
-  2.048 píxeles; de arranque, 1.280.
-- **R12.3** **El tamaño de la miniatura,** la de la lista (07 · R8.5): el lado del cuadrado, de 96 a
-  384 píxeles; de arranque, 192.
-- **R12.4** **Valen desde la foto siguiente que se pone;** las que ya están guardadas quedan como
-  están. Los máximos cuidan la memoria del servidor: más grande no entra en lo que tiene para abrir
-  fotos.
+- **R12.2** **Vale desde la foto siguiente que se pone;** las ya guardadas quedan como están. El
+  máximo cuida la memoria del servidor: más grande no entra en lo que tiene para abrir fotos.
+- **R12.3** **En qué tamaño se guarda la foto no es un ajuste:** lo fija el sistema, para ocupar en
+  el disco lo menos posible (07 · R8.5).
 
 ## Escenarios
 
@@ -373,6 +370,5 @@ con ese capítulo.
 - **E60** **Dado** quien tiene el permiso, **cuando** pone el tamaño máximo de una foto en 10 MB,
   **entonces** una foto de 12 MB no se guarda y dice «Una foto JPEG, PNG o WebP de hasta 10 MB»; las
   fotos ya guardadas siguen.
-- **E61** **Dado** quien tiene el permiso, **cuando** escribe 31 en el tamaño máximo de una foto, 600 o
-  2.049 en el de la grande, o 95 o 385 en el de la miniatura, **entonces** no se guarda y se dice el
-  rango.
+- **E61** **Dado** quien tiene el permiso, **cuando** escribe 31 en el tamaño máximo de una foto, **entonces**
+  no se guarda y se dice el rango.

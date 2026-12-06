@@ -27,8 +27,6 @@ describe('los ajustes para todos', () => {
       filesMb: 100,
       unappliedFileDays: 30,
       photoMaxMb: 20,
-      photoLargePx: 1280,
-      photoThumbPx: 192,
     });
     expect(longestSessionHours).toBe(24);
   });
@@ -106,8 +104,6 @@ describe('los ajustes para todos', () => {
       filesMb: [10, 100_000],
       unappliedFileDays: [1, 3650],
       photoMaxMb: [1, 30],
-      photoLargePx: [640, 2048],
-      photoThumbPx: [96, 384],
     } as const;
     for (const [key, [min, max]] of Object.entries(edges) as [
       keyof typeof edges,

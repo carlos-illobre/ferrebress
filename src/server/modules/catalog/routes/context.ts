@@ -13,10 +13,7 @@ import type { FileStore } from '../../../platform/storage/files.ts';
 import type { CatalogTables } from '../data/products.ts';
 
 // Los ajustes de Administración que lee el catálogo (06 · R3, R4 y R12).
-export type CatalogSettings = Pick<
-  Settings,
-  'roundingStep' | 'quickMargins' | 'photoMaxMb' | 'photoLargePx' | 'photoThumbPx'
->;
+export type CatalogSettings = Pick<Settings, 'roundingStep' | 'quickMargins' | 'photoMaxMb'>;
 
 // Dónde se guardan las fotos y quién las achica, que arranca la primera vez que se lo pide.
 export type Photos = { files: FileStore; images: () => Images };

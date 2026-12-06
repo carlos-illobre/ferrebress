@@ -131,11 +131,12 @@ con `photo is null` y una cuenta más (`discontinuedNoPhoto`).
 
 ### Los ajustes (06 · R12)
 
-`src/shared/contracts/administration.ts` suma tres al grupo nuevo `photos`: `photoMaxMb` (de 1 a 30;
-20), `photoLargePx` (de 640 a 2.048; 1.280) y `photoThumbPx` (de 96 a 384; 192), con sus textos y su
-panel en Administración, como los de las listas. El catálogo los lee con `ctx.settings()` en cada
-subida (R12.4: valen para la foto siguiente). La aplicación conoce `photoMaxMb` como el tope del
-archivo de las listas, para controlar antes de subir.
+`src/shared/contracts/administration.ts` suma uno al grupo nuevo `photos`: `photoMaxMb` (de 1 a 30;
+20), con su texto y su panel en Administración, como los de las listas. El catálogo lo lee con
+`ctx.settings()` en cada subida (R12.2: vale para la foto siguiente). La aplicación lo conoce como
+el tope del archivo de las listas, para controlar antes de subir. Los tamaños en que se guarda no
+son ajustes (R12.3): están en `catalogSettings.photos`; la migración `003-photo-sizes` de
+Administración borra las filas de los dos que hubo.
 
 ### La auditoría
 
@@ -165,9 +166,12 @@ archivo de las listas, para controlar antes de subir.
     30 s y el tope de memoria (400 MB, a confirmar con la medición de la peor PNG). Mira lo que vuelve
     (que empiece con `RIFF….WEBP`, pese menos de 1 MB y no pase del tamaño pedido).
   - Al arrancar el servidor, achica una imagen de prueba (ADR-023).
-- **Los dos tamaños de una foto de producto:** la grande, el lado más largo hasta `photoLargePx`, sin
-  agrandar, WebP calidad 78 (unos 120 a 180 KB con 1.280); la miniatura, `photoThumbPx` de lado,
-  recortada al centro (`fit: 'cover'`), calidad 70 (unos 6 a 9 KB con 192).
+- **Los dos tamaños de una foto de producto** (R8.5, los fija el sistema): la de la ficha, el lado
+  más largo hasta 800 px, sin agrandar, con un peso tope de 60 KB: el proceso la achica una vez y
+  prueba la calidad de 80 para abajo, de a 8, hasta 40; si ni así entra (una imagen con mucho
+  detalle), la achica en la proporción que le falta y vuelve a probar, hasta 4 veces. Una foto común
+  de celular queda de 800 px y unos 40 a 60 KB. La miniatura, 192 px de lado, recortada al centro
+  (`fit: 'cover'`), calidad 70 (unos 6 a 9 KB).
 
 ## 5. La aplicación
 
@@ -237,7 +241,7 @@ Ctrl + V no es un atajo: es el `paste` del navegador, que llega igual con el cur
   bytes (hoy 8).
 - **La plataforma de la aplicación** suma `images/` (`useImage`); `fetchFile` acepta
   `Content-Disposition: inline`.
-- **Administración** suma el grupo `photos` con sus tres ajustes y su panel.
+- **Administración** suma el grupo `photos` con su ajuste (el tamaño máximo del archivo) y su panel.
 - **La auditoría** suma las dos acciones y sus textos.
 - **El glosario** suma «Miniatura» (`thumb`) y aclara que «Foto» del espejo (`snapshot`) no es una
   imagen.
@@ -295,9 +299,10 @@ Se miden con `pnpm perf`.
 - **Subir:** una foto de celular de 3 a 6 MB, por el Wi-Fi del local, de 1 a 3 s, con su avance.
 - **La lista:** la página no suma consultas (la foto va en la misma); cada miniatura, un pedido
   sin consultas, de 6 a 9 KB; una página de 50, unos 400 KB la primera vez y nada al volver a verla.
-- **La ficha:** una imagen de unos 150 KB, pedida cuando la ficha se queda quieta 150 ms, como el
+- **La ficha:** una imagen de 60 KB como mucho, pedida cuando la ficha se queda quieta 150 ms, como el
   resto de la ficha (con ↓ apretada no se piden fotos una tras otra).
-- **El disco:** unos 170 KB por producto con foto; con 20.000 fotos, unos 3,5 GB.
+- **El disco:** unos 70 KB por producto con foto como mucho; con 3.500, unos 230 MB, y con 20.000,
+  unos 1,4 GB.
 - **La memoria de la aplicación:** 400 miniaturas y 20 grandes, menos de 7 MB.
 - Las pruebas cuentan las consultas de las rutas nuevas, de la página y de la ficha.
 

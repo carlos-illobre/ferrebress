@@ -7,6 +7,7 @@ import { type AdministrationDependencies, createAdministrationContext } from './
 import { createMemory } from './memory.ts';
 import { createSettings } from './migrations/001-settings.ts';
 import { stepInCents } from './migrations/002-step-cents.ts';
+import { dropPhotoSizes } from './migrations/003-photo-sizes.ts';
 import { registerRoutes } from './routes.ts';
 
 export type { PriceRecalculator } from './recalculator.ts';
@@ -18,7 +19,11 @@ export function createAdministrationModule(dependencies: AdministrationDependenc
     name: 'administration',
     schema: {
       schema: 'administration',
-      migrations: { '001-settings': createSettings, '002-step-cents': stepInCents },
+      migrations: {
+        '001-settings': createSettings,
+        '002-step-cents': stepInCents,
+        '003-photo-sizes': dropPhotoSizes,
+      },
     },
     async register(platform) {
       const ctx = createAdministrationContext(platform, memory, dependencies);

@@ -168,9 +168,12 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b y c, por escribir.
   galería) dice «Ese formato no se puede usar: sacala con la cámara», que la entrega en JPEG. Un
   archivo que dice ser una imagen y no se puede leer dice «No se pudo leer la foto».
 - **R8.5** **Se guarda como sale, sin edición:** derecha según cómo se sostuvo el celular, sin
-  recortar ni girar a mano. Se guarda achicada, en dos tamaños, los de Administración (06 · R12.2,
-  R12.3): la de la ficha y una miniatura cuadrada, recortada al centro, para la lista. De lo que trae el archivo se guarda solo la imagen:
-  ni el lugar donde se sacó, ni el modelo del celular, ni la fecha.
+  recortar ni girar a mano. **El archivo que se sube nunca se guarda:** se achica y se guarda solo
+  lo achicado, en dos tamaños que fija el sistema (06 · R12.3), los justos para la ficha y la lista
+  en el celular y la computadora: la de la ficha, de 800 píxeles de lado más largo y de 60 KB como
+  mucho (si no entra, se baja la calidad y, si hace falta, el tamaño), y una miniatura cuadrada de 192
+  píxeles, recortada al centro, para la lista. De lo que trae el archivo se guarda solo la imagen: ni
+  el lugar donde se sacó, ni el modelo del celular, ni la fecha.
 - **R8.6** **Dónde se ve,** con solo la sesión (R4.1): la miniatura en cada renglón de la lista y la
   foto en la ficha; tocarla la abre a pantalla completa, y Esc o «atrás» la cierra. Sin foto, la ficha
   dice «Sin foto» y el renglón deja su lugar vacío, así los renglones quedan alineados.

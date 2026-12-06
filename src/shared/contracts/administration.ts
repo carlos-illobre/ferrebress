@@ -27,8 +27,6 @@ export const attemptsPerMinuteRange = { min: 3, max: 60 } as const;
 export const failedPerHourRange = { min: 5, max: 100 } as const;
 // La foto del producto (R12): el archivo que se sube, y el lado de la grande y de la miniatura.
 export const photoMaxMbRange = { min: 1, max: 30 } as const;
-export const photoLargePxRange = { min: 640, max: 2048 } as const;
-export const photoThumbPxRange = { min: 96, max: 384 } as const;
 
 const oneOf = (options: readonly number[]) => z.int().check(z.refine((n) => options.includes(n)));
 const between = (range: { min: number; max: number }) =>
@@ -61,8 +59,6 @@ export const settingList = {
   filesMb: { group: 'lists', initial: 100, schema: between(filesMbRange) },
   unappliedFileDays: { group: 'lists', initial: 30, schema: between(unappliedFileDaysRange) },
   photoMaxMb: { group: 'photos', initial: 20, schema: between(photoMaxMbRange) },
-  photoLargePx: { group: 'photos', initial: 1280, schema: between(photoLargePxRange) },
-  photoThumbPx: { group: 'photos', initial: 192, schema: between(photoThumbPxRange) },
 } as const satisfies Record<
   string,
   { group: SettingGroup; initial: number | readonly number[]; schema: z.ZodMiniType }
@@ -86,8 +82,6 @@ export type Settings = {
   filesMb: number;
   unappliedFileDays: number;
   photoMaxMb: number;
-  photoLargePx: number;
-  photoThumbPx: number;
 };
 
 export const settingKeys = Object.keys(settingList) as SettingKey[];
@@ -113,8 +107,6 @@ export const initialSettings = (): Settings => ({
   filesMb: settingList.filesMb.initial,
   unappliedFileDays: settingList.unappliedFileDays.initial,
   photoMaxMb: settingList.photoMaxMb.initial,
-  photoLargePx: settingList.photoLargePx.initial,
-  photoThumbPx: settingList.photoThumbPx.initial,
 });
 
 // Solo los valores, sin las versiones.

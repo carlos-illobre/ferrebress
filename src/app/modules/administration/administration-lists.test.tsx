@@ -75,7 +75,5 @@ describe('Administración, las listas de precios', () => {
     expect(shown('unappliedFileDays', 30)).toBe('30 días');
     // Los de las fotos (R12).
     expect(shown('photoMaxMb', 20)).toBe('20 MB');
-    expect(shown('photoLargePx', 1280)).toBe('1.280 px');
-    expect(shown('photoThumbPx', 192)).toBe('192 px');
   });
 });

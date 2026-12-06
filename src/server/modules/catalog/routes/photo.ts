@@ -94,13 +94,9 @@ async function shrunk(
   const format = sniff(head.bytes);
   if (format === 'heic') return rejected(ctx, c, upload, 'heic', received.sha256);
   if (format !== upload.type) return rejected(ctx, c, upload, 'unreadable', received.sha256);
-  const { photoLargePx, photoThumbPx } = ctx.settings();
   const made = await ctx.photos.images().shrink({
     ...{ path: received.path, format, maxPixels: photos.maxPixels },
-    outputs: [
-      { side: photoLargePx, fit: 'inside', quality: photos.largeQuality },
-      { side: photoThumbPx, fit: 'cover', quality: photos.thumbQuality },
-    ],
+    outputs: [photos.large, photos.thumb],
   });
   if (!Array.isArray(made)) {
     // En el registro del servidor, también si el proceso murió o se pasó de tiempo o de memoria.

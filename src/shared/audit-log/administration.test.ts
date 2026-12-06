@@ -62,10 +62,6 @@ describe('un ajuste para todos en Quién hizo qué', () => {
 
   it('administration-R12: los de las fotos', () => {
     expect(says('photoMaxMb', 20, 10)).toBe('Cambió el tamaño máximo de una foto: 20 MB → 10 MB');
-    expect(says('photoLargePx', 1280, 2048)).toBe(
-      'Cambió el tamaño de la foto grande: 1.280 px → 2.048 px',
-    );
-    expect(says('photoThumbPx', 192, 96)).toBe('Cambió el tamaño de la miniatura: 192 px → 96 px');
   });
 
   it('administration-E19: el redondeo, con cuántos precios cambiaron', () => {

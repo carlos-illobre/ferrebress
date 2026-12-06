@@ -23,8 +23,6 @@ const settings = {
     filesMb: { value: 100, version: 0 },
     unappliedFileDays: { value: 30, version: 0 },
     photoMaxMb: { value: 20, version: 0 },
-    photoLargePx: { value: 1280, version: 0 },
-    photoThumbPx: { value: 192, version: 0 },
   },
   businessTimeZone: 'America/Argentina/Buenos_Aires',
 };

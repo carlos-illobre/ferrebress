@@ -19,8 +19,8 @@ const pictures: Record<string, string> = {
 const photo = (letter: string) => ({
   sha: sha(letter),
   thumb: sha(letter),
-  width: 1280,
-  height: 1280,
+  width: 800,
+  height: 800,
 });
 
 const withPhotos = [

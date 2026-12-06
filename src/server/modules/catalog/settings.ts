@@ -32,9 +32,10 @@ export const catalogSettings = {
     maxPixels: 50_000_000,
     // Recibir el archivo: se corta sin datos por 30 s o pasados 180 s en total.
     receive: { idleMs: 30 * second, totalMs: 180 * second },
-    // La grande y la miniatura (R8.5): su calidad.
-    largeQuality: 78,
-    thumbQuality: 70,
+    // La de la ficha y la miniatura (R8.5, 06 · R12): las fija el sistema. La de la ficha, de 800 px
+    // de lado más largo, baja la calidad hasta pesar 60 KB o menos; la miniatura, un cuadrado de 192.
+    large: { side: 800, fit: 'inside' as const, quality: 80, minQuality: 40, maxBytes: 60 * 1024 },
+    thumb: { side: 192, fit: 'cover' as const, quality: 70 },
     // Una foto que ningún producto usa se borra pasado esto: «Deshacer» la tiene que encontrar.
     unusedMs: 60 * minute,
     cleanupEveryMs: 60 * minute,

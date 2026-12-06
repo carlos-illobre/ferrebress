@@ -10,9 +10,7 @@ import {
   maxFileMbRange,
   noRounding,
   offlineHoursOptions,
-  photoLargePxRange,
   photoMaxMbRange,
-  photoThumbPxRange,
   reviewPercentRange,
   roundingSteps,
   type SettingKey,
@@ -47,8 +45,6 @@ const formats: Record<SettingKey, (value: never) => string> = {
   filesMb: (value: number) => texts.units.mb(thousands(value)),
   unappliedFileDays: (value: number) => texts.units.days(value),
   photoMaxMb: (value: number) => texts.units.mb(thousands(value)),
-  photoLargePx: (value: number) => texts.units.px(thousands(value)),
-  photoThumbPx: (value: number) => texts.units.px(thousands(value)),
 };
 
 export const shown = <K extends SettingKey>(key: K, value: Settings[K]): string =>
@@ -69,8 +65,6 @@ export const numberSettings = {
   passkeyAttempts: attemptsPerMinuteRange,
   failedAttempts: failedPerHourRange,
   photoMaxMb: photoMaxMbRange,
-  photoLargePx: photoLargePxRange,
-  photoThumbPx: photoThumbPxRange,
 } as const;
 export type NumberSetting = keyof typeof numberSettings;
 
@@ -80,10 +74,9 @@ export const listParts: { title: string; keys: NumberSetting[] }[] = [
   { title: texts.lists.upload, keys: ['maxFileMb', 'confirmRows'] },
   { title: texts.lists.files, keys: ['filesMb', 'unappliedFileDays'] },
 ];
-// El panel de las fotos (R12): el archivo, y los dos tamaños en que se guarda.
+// El panel de las fotos (R12): el archivo más grande que se acepta.
 export const photoParts: { title: string; keys: NumberSetting[] }[] = [
   { title: texts.photos.upload, keys: ['photoMaxMb'] },
-  { title: texts.photos.sizes, keys: ['photoLargePx', 'photoThumbPx'] },
 ];
 // Los intentos del panel de la entrada (R11.2, R11.3).
 export const entryAttempts: NumberSetting[] = [
@@ -103,8 +96,6 @@ export const numberUnits: Record<NumberSetting, string> = {
   passkeyAttempts: 'por minuto',
   failedAttempts: 'por hora',
   photoMaxMb: 'MB',
-  photoLargePx: 'px',
-  photoThumbPx: 'px',
 };
 
 // Las opciones de cada ajuste que se elige de una lista (R3, R6, R11.1).

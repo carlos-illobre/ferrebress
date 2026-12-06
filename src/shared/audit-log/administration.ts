@@ -51,11 +51,6 @@ const shown: Record<
     value: (raw) => `${thousands(Number(raw))} días`,
   },
   photoMaxMb: { name: 'el tamaño máximo de una foto', value: (raw) => `${raw} MB` },
-  photoLargePx: {
-    name: 'el tamaño de la foto grande',
-    value: (raw) => `${thousands(Number(raw))} px`,
-  },
-  photoThumbPx: { name: 'el tamaño de la miniatura', value: (raw) => `${raw} px` },
 };
 
 export const administrationTypes = {

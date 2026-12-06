@@ -110,4 +110,28 @@ describe('achicar una foto', () => {
     });
     expect(sent.type).toBe('done');
   });
+
+  it('catalog-R8.5: con un peso tope, la calidad baja hasta que entra, y si no alcanza se achica', async () => {
+    const photo = saved(await plain(800, 600).jpeg().toBuffer(), 'lisa.jpg');
+    const rough = saved(await noise(800).jpeg().toBuffer(), 'ruido.jpg');
+    const out = async (path: string, cap: object) => {
+      const message = await run(path, {
+        outputs: [{ side: 800, fit: 'inside', quality: 80, ...cap }],
+      });
+      if (message.type !== 'done') throw new Error('no salió');
+      return message.outputs[0] as { data: Uint8Array; width: number; height: number };
+    };
+    // Una que ya entra queda de 800 px.
+    const easy = await out(photo, { minQuality: 40, maxBytes: 60 * 1024 });
+    expect(easy.width).toBe(800);
+    // El ruido no entra ni con la calidad más baja: sale más chica, y pesa 60 KB o menos.
+    const free = await out(rough, {});
+    expect(free.data.byteLength).toBeGreaterThan(60 * 1024);
+    const capped = await out(rough, { minQuality: 40, maxBytes: 60 * 1024 });
+    expect(capped.data.byteLength).toBeLessThanOrEqual(60 * 1024);
+    expect(capped.width).toBeLessThan(800);
+    // Un tope imposible no la achica sin fin: tras unos intentos, queda la última.
+    const tiny = await out(rough, { minQuality: 40, maxBytes: 1 });
+    expect(tiny.width).toBeGreaterThan(0);
+  });
 });

@@ -54,8 +54,6 @@ export const names: Record<SettingKey | 'zone', string> = {
   filesMb: 'Espacio de los archivos',
   unappliedFileDays: 'Listas sin aplicar',
   photoMaxMb: 'Tamaño de una foto',
-  photoLargePx: 'Foto grande',
-  photoThumbPx: 'Miniatura',
 };
 
 export { what } from './what.ts';
@@ -177,9 +175,8 @@ export const texts = {
   photos: {
     title: 'Fotos de los productos',
     subtitle:
-      'Valen desde la foto siguiente que se pone; las que ya están guardadas quedan como están. Los máximos cuidan la memoria del servidor.',
+      'El archivo más grande que se acepta. La foto se guarda achicada, del tamaño justo para la ficha y la lista: el original no se guarda.',
     upload: 'Al poner una foto',
-    sizes: 'Cómo se guarda',
   },
   pairing: {
     title: 'Días del vínculo',
@@ -198,7 +195,6 @@ export const texts = {
     percent: (n: number) => `${n} %`,
     mb: (n: string) => `${n} MB`,
     rows: (n: string) => `${n} filas`,
-    px: (n: string) => `${n} px`,
   },
 };
 

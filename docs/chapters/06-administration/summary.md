@@ -34,9 +34,8 @@ construyen con el capítulo 08.
   cuántas bajas avisa una lista antes de aplicar (20 %), el tamaño máximo del archivo (30 MB), desde
   cuántas filas se avisa antes de leer (200.000), cuánto ocupan entre todos los archivos (100 MB) y a
   los cuántos días se borra el de una lista que nunca se aplicó (30) (R8).
-- **Las fotos de los productos:** el tamaño máximo del archivo (de 1 a 30 MB, 20 de arranque), el de la
-  foto grande (de 640 a 2.048 px, 1.280) y el de la miniatura (de 96 a 384 px, 192); valen para las
-  fotos nuevas (R12).
+- **Las fotos de los productos:** el tamaño máximo del archivo (de 1 a 30 MB, 20 de arranque), que vale
+  para las fotos nuevas. En qué tamaño se guarda la foto lo fija el sistema (R12).
 - **Los archivos de las listas:** en Más → Administración → Archivos de listas, cuánto ocupan y
   cada uno; quien tiene «Cambiar los ajustes» borra uno a mano (R10).
 - **Las anomalías:** lo que el sistema encontró y alguien tiene que mirar, en Más → Administración →
