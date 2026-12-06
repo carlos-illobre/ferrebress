@@ -3,9 +3,10 @@
 El celular y la computadora de una misma persona trabajan juntos. Se construye en dos etapas
 (roadmap): **a. Vínculo y espejo** y **b. Lector de códigos y fotos** (la cámara del celular lee
 códigos y saca fotos para la computadora), que se escribe con el catálogo (capítulo 07): primero el
-lector de códigos (sección 9, con 07b1) y después las fotos (con 07b2b, que la computadora se la pida al celular).
+lector de códigos (sección 9, con 07b1) y después las fotos (sección 10, con 07b2b, que la computadora
+se la pida al celular).
 
-**Estado:** etapa a, aprobada; el lector de códigos, aprobado; las fotos, por escribir.
+**Estado:** etapa a, aprobada; el lector de códigos, aprobado; las fotos, escritas, a aprobar.
 
 **La idea:** vinculados, el celular y la computadora son una sola aplicación en dos pantallas, como
 un control remoto: lo que se toca en uno se ve en el otro. Se hablan directo por el Wi-Fi del local,
@@ -233,6 +234,42 @@ quita, el resto sigue andando igual.
 - **R9.8** **Lo leído no va a la auditoría;** lo que se hace con eso, sí, si su capítulo lo dice (como
   cargarle el código a un producto, 07 · R5.1).
 
+## 10. Las fotos para la computadora
+
+- **R10.1** **La computadora le pide una foto al celular vinculado, por el espejo (R6),** para la
+  pantalla que la pide: la ficha de un producto (07 · R8.12) y, cuando se escriban, Compras (la
+  factura) y Tickets (la captura). El celular dice «La computadora quiere una foto» y para qué (lo dice
+  la pantalla: «de Martillo carpintero»), con «Sacar la foto», «Elegir de la galería» y «Cancelar»; la
+  computadora dice «Esperando la foto del celular…», con «Cancelar». No hay un modo aparte ni un código
+  que leer para empezar.
+- **R10.2** **La cámara es la propia del teléfono,** con su enfoque, su flash y su «repetir», como al
+  sacarle la foto a un producto desde el celular (07 · R8.3). No se cierra sola: el pedido espera
+  mientras está abierta. Si el teléfono recarga la página al volver de la cámara (pasa en un Android
+  con poca memoria), el pedido sigue ahí y se vuelve a mostrar.
+- **R10.3** **Una foto por pedido.** Al aceptarla en la cámara o elegirla de la galería, el celular la
+  achica en JPEG al tamaño que pide la pantalla (su lado más largo: para un producto, 1.600 píxeles) y
+  la manda; mientras va, los dos dicen «Mandando la foto… 40 %». Al llegar, el pedido se cierra en los
+  dos y la foto queda en la pantalla que la pidió, como si se hubiera elegido un archivo ahí. Así una
+  foto de 5 MB viaja en unos 400 KB: por el Wi-Fi no gasta internet, y por el servidor gasta poco.
+- **R10.4** **Qué foto se acepta:** JPEG, PNG o WebP, como en 07 · R8.4. Una HEIC elegida de la galería
+  (la de un iPhone) dice «Ese formato no se puede usar: sacala con la cámara» y no se manda; otra cosa
+  dice «Una foto JPEG, PNG o WebP». El pedido sigue abierto para elegir otra.
+- **R10.5** **Viaja directo por el Wi-Fi o, si no se puede, por el servidor, que la pasa sin
+  guardarla** (R3). Llega entera o no llega: si se corta en el camino, los dos dicen «No llegó la foto.
+  Probá de nuevo.» y el pedido sigue abierto en el celular para sacarla o elegirla otra vez.
+- **R10.6** **Si el celular no puede sacarla para la computadora,** como con el lector (R9.6): sin
+  celular vinculado, la computadora dice que la foto se saca con el celular y ofrece «Vincular el
+  celular», y mientras tanto se puede elegir un archivo; vinculado pero sin conectar, dice «Abrí
+  Ferrebress en el celular» y el pedido espera, a lo sumo 10 minutos; con el espejo en pausa, dice «El
+  espejo está en pausa», con «Reanudar».
+- **R10.7** **Cancelar en cualquiera de los dos lo cierra en los dos,** y también cambiar de pantalla
+  en la computadora. Lo que el celular saque después de cerrado no llega. Una foto que ya está
+  viajando sigue y llega a la pantalla que la pidió, que decide qué hacer (07 · R8.12).
+- **R10.8** **Un pedido a la vez:** mientras uno espera, la computadora no puede hacer otro.
+- **R10.9** **El pedido y la foto que viaja no van a la auditoría;** lo que se hace con la foto, sí, si
+  su capítulo lo dice (ponérsela a un producto, 07 · R5.1), como si se hubiera elegido en la
+  computadora: es la misma persona.
+
 ## Escenarios
 
 ### Vincular
@@ -395,6 +432,31 @@ quita, el resto sigue andando igual.
   **entonces** la cámara se apaga y el lector se cierra.
 - **E58** **Dado** un pedido de la computadora esperando al celular, **cuando** pasan 10 minutos,
   **entonces** el pedido se cierra y el celular, al abrirse, no lo muestra.
+
+### Las fotos para la computadora
+
+- **E59** **Dado** la computadora con el celular vinculado y conectado, **cuando** pide una foto,
+  **entonces** el celular dice «La computadora quiere una foto» con para qué, «Sacar la foto», «Elegir
+  de la galería» y «Cancelar», y la computadora dice «Esperando la foto del celular…».
+- **E60** **Dado** E59, **cuando** en el celular se saca la foto y se la acepta, **entonces** los dos
+  muestran el avance, la foto llega achicada a la pantalla que la pidió y el pedido se cierra en los
+  dos.
+- **E61** **Dado** E59 por el servidor (sin conexión directa), **cuando** se manda una foto de 5 MB,
+  **entonces** llega entera, achicada a 1.600 píxeles de lado más largo, y el servidor no la guarda.
+- **E62** **Dado** E59, **cuando** en el celular se elige de la galería una foto HEIC, **entonces** dice
+  «Ese formato no se puede usar: sacala con la cámara», no manda nada y el pedido sigue abierto.
+- **E63** **Dado** una foto viajando, **cuando** se corta la conexión entre los dos, **entonces** los
+  dos dicen «No llegó la foto. Probá de nuevo.», nada llega a medias y el pedido sigue abierto en el
+  celular.
+- **E64** **Dado** E59, **cuando** se toca «Cancelar» en cualquiera de los dos, **entonces** el pedido
+  se cierra en los dos, y una foto que el celular saque después no llega.
+- **E65** **Dado** el celular vinculado con Ferrebress cerrado, **cuando** la computadora pide una foto,
+  **entonces** dice «Abrí Ferrebress en el celular»; **y cuando** se lo abre, el celular muestra el
+  pedido. Pasados 10 minutos sin abrirlo, el pedido se cierra.
+- **E66** **Dado** la computadora sin celular vinculado, **cuando** pide una foto, **entonces** dice
+  que la foto se saca con el celular, ofrece «Vincular el celular» y deja elegir un archivo.
+- **E67** **Dado** E59 con la cámara del teléfono abierta, **cuando** el teléfono recarga la página al
+  volver de la cámara, **entonces** el pedido se vuelve a mostrar en el celular.
 
 ### Sin conexión
 

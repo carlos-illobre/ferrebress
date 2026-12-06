@@ -4,6 +4,7 @@
 |---|---|---|---|
 | 1 | El indicador del vínculo y su detalle | Saber siempre si el celular y la computadora trabajan juntos y cómo se hablan; desde el detalle, vincular, leer el código, desconectar, reconectar, probar la conexión directa y desvincular (R4, R5) | **Aprobada**: `mockups/device-link-indicator/final/`, la variante 1 del director («La ficha») con la tira del día de la variante 2. En la computadora, la ficha de 620 px entra sin desplazarse en 1366×657; el aviso «No se pudo» reemplaza la frase de «Por el servidor». El tramo gris de la tira se llama «Separados» y Desvincular va con Alt X (excepción a la letra de la palabra, porque las libres ya las usa el marco). En el celular, después de reemplazar el vínculo al entrar con el celular, la tostada «Ahora este celular está vinculado a Chrome en Windows» con «Desvincular», que dura 6 s (R1.5) |
 | 2 | El lector de códigos | Leer el código de un artículo con la cámara del celular, o tipearlo, para la pantalla que lo pide; en la computadora, pedírselo al celular vinculado (R9) | Sin maqueta: en pausa hasta la interfaz (constitución). Se especifica abajo |
+| 3 | La foto para la computadora | Sacar con el celular, o elegir de su galería, la foto que pide la computadora, y que llegue a la pantalla que la pidió (R10) | Sin maqueta: en pausa hasta la interfaz (constitución). Se especifica abajo |
 
 ## 2. El lector de códigos
 
@@ -31,3 +32,33 @@ cierra solo al leer uno (R9.2). Por su funcionalidad; cómo se ve, cuando se hag
 
 **Se espeja:** abierto en la computadora, se abre en el celular, y cerrarlo en uno lo cierra en los
 dos (R9.5, R9.6).
+
+## 3. La foto para la computadora
+
+Se abre encima de la pantalla que la pide, en los dos, cuando la computadora pide una foto (en el
+catálogo, «Sacar con el celular»), y se cierra sola al llegar la foto (R10.3). Por su funcionalidad;
+cómo se ve, cuando se haga la interfaz.
+
+**Muestra, en el celular:**
+
+- «La computadora quiere una foto» y para qué, como lo dice la pantalla que la pidió («de Martillo
+  carpintero») (R10.1).
+- «Sacar la foto» (la cámara propia del teléfono, R10.2), «Elegir de la galería» y «Cancelar».
+- Mientras va: «Mandando la foto… 40 %» (R10.3).
+- Si la foto no sirve: el mensaje de R10.4, y el pedido sigue para elegir otra.
+- Si se cortó en el camino: «No llegó la foto. Probá de nuevo.», y el pedido sigue (R10.5).
+
+**Muestra, en la computadora:**
+
+- Con el celular vinculado y conectado: «Esperando la foto del celular…», con «Cancelar»; mientras
+  va, «Mandando la foto… 40 %» (R10.1, R10.3).
+- Sin celular vinculado: que la foto se saca con el celular, con «Vincular el celular»; la pantalla
+  que la pidió sigue ofreciendo elegir un archivo (R10.6).
+- Vinculado y sin conectar: «Abrí Ferrebress en el celular», con «Cancelar» (R10.6).
+- Con el espejo en pausa: «El espejo está en pausa», con «Reanudar» (R10.6).
+- Si se cortó en el camino: «No llegó la foto. Probá de nuevo.» (R10.5).
+
+**Teclado (computadora):** Esc cancela el pedido.
+
+**Se espeja:** abierto en la computadora, se abre en el celular, y cancelarlo en uno lo cancela en los
+dos; cambiar de pantalla en la computadora también lo cierra (R10.7).

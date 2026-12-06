@@ -7,7 +7,7 @@ Productos, proveedores, costo, margen, precio, búsqueda y la ficha del producto
 aprobadas; **a2**, las pantallas (Productos y la ficha, con las pestañas Productos · Listas). Carlos
 probó las dos. Etapa b, en dos partes: **b1**, el código de barras, con sus reglas (sección 7)
 aprobadas; **b2**, la foto, en dos: **b2a**, desde el mismo dispositivo, con sus reglas (sección 8)
-aprobadas; **b2b**, que la computadora se la pida al celular, por escribir. Abajo, lo confirmado que no está en las reglas (sobre todo,
+aprobadas; **b2b**, que la computadora se la pida al celular, con su regla (R8.12) escrita, a aprobar. Abajo, lo confirmado que no está en las reglas (sobre todo,
 de la etapa c).
 
 ## Lo confirmado
@@ -67,6 +67,10 @@ de la etapa c).
   archivo (ubicación). Se guarda al elegirla, con «Deshacer»; la anterior se borra. Miniatura en la
   lista, grande en la ficha y a pantalla completa al tocarla; filtro «Sin foto», que va con todos, y
   su cuenta arriba. Alt + O lleva a la foto.
+- **Pedírsela al celular (b2b):** en la ficha de la computadora, «Sacar con el celular» se la pide al
+  celular vinculado (03 · R10); llega achicada a 1.600 píxeles y se sube como un archivo elegido, con
+  «Deshacer». Apagado sin conexión con el servidor. Elegir otro producto cierra el pedido; una foto ya
+  en camino queda en el producto para el que se pidió (R8.12).
 
 - **Todo proveedor manda su lista:** sin lista no se sabe qué se va a facturar, así que no hay
   lista escrita a mano.

@@ -13,7 +13,7 @@ escriben cuando les toque.
 Lo que Carlos ya confirmó de la etapa c está en el [resumen](summary.md).
 
 **Estado:** a1, reglas aprobadas y programadas; a2, las [pantallas](screens.md), aprobadas, en el
-diseño técnico; b1, aprobada; b2a, aprobada; b2b y c, por escribir.
+diseño técnico; b1, aprobada; b2a, aprobada; b2b, escrita, a aprobar; c, por escribir.
 
 **Lo que no está acá, y por qué:**
 
@@ -161,7 +161,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b y c, por escribir.
     celular;
   - en la computadora, se elige un archivo, se lo arrastra a la ficha o se pega una imagen copiada
     con Ctrl + V (por ejemplo, de la página del fabricante);
-  - que la computadora se la pida al celular es de b2b.
+  - en la computadora, también «Sacar con el celular», que se la pide al celular vinculado (R8.12).
 - **R8.4** **Se acepta una foto JPEG, PNG o WebP de hasta el tamaño de Administración** (06 · R12.1;
   de arranque, 20 MB). Otra cosa no se guarda, no cambia nada y dice «Una foto JPEG, PNG o WebP de
   hasta 20 MB», con el tamaño de ahora. Una foto HEIC (la de un iPhone elegida de la
@@ -198,7 +198,16 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b y c, por escribir.
 - **R8.10** **Un producto dado de baja** se puede fotografiar igual (R1.6).
 - **R8.11** **Con el teclado (computadora):** Alt + O lleva a la foto de la ficha, Enter elige un
   archivo, y con un producto elegido Ctrl + V pega como su foto una imagen copiada (un texto copiado se
-  pega como siempre, donde está el cursor).
+  pega como siempre, donde está el cursor). «Sacar con el celular» está al lado de «Elegir un
+  archivo»: se llega con Alt + O y Tab, sin atajo propio.
+- **R8.12** **«Sacar con el celular»** (b2b), en la ficha de la computadora, le pide la foto al celular
+  vinculado, con el servicio de 03 · R10. Lo ve quien tiene «Cambiar los datos de un producto», y está
+  apagado sin conexión con el servidor (R8.9: aunque el celular y la computadora se hablen por el
+  Wi-Fi, la foto no se podría guardar) y mientras otra foto sube (R8.8). El celular dice «La computadora
+  quiere una foto de <descripción>». La que llega, achicada a 1.600 píxeles, se sube como un archivo
+  elegido en la computadora: con su avance, sus mensajes (R8.4, R8.8) y «Deshacer». Elegir otro
+  producto en la computadora cierra el pedido en los dos; si la foto ya estaba viajando o subiendo,
+  sigue y queda en el producto para el que se pidió, con el aviso que lo nombra (E66).
 
 ## Escenarios
 
@@ -362,6 +371,25 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b y c, por escribir.
 - **E70** **Dado** la ficha en la computadora, **cuando** se aprieta Alt + O y Enter, **entonces** se
   abre para elegir un archivo; **y cuando** se toca la foto, se ve a pantalla completa y Esc la
   cierra.
+
+### Pedírsela al celular (b2b)
+
+- **E71** **Dado** la ficha de «Martillo» en la computadora, con el celular vinculado y conectado,
+  **cuando** se toca «Sacar con el celular», **entonces** el celular dice «La computadora quiere una
+  foto de Martillo carpintero»; **y cuando** se saca y se acepta, la foto queda puesta en «Martillo»,
+  se ve en los dos y la computadora ofrece «Deshacer».
+- **E72** **Dado** E71 con el pedido esperando, **cuando** en la computadora se elige otro producto,
+  **entonces** el pedido se cierra en los dos.
+- **E73** **Dado** E71 con la foto ya viajando, **cuando** en la computadora se elige otro producto,
+  **entonces** la foto queda puesta en «Martillo» y el aviso dice «Le pusiste la foto a Martillo
+  carpintero».
+- **E74** **Dado** la computadora sin conexión con el servidor y conectada directo con el celular,
+  **cuando** se mira la ficha, **entonces** «Sacar con el celular» se ve apagado.
+- **E75** **Dado** una persona sin «Cambiar los datos de un producto», **cuando** mira la ficha en la
+  computadora, **entonces** no ve «Sacar con el celular».
+- **E76** **Dado** una foto puesta con «Sacar con el celular», **cuando** se abre Quién hizo qué,
+  **entonces** dice que esa persona le puso la foto al producto, igual que si la hubiera elegido en la
+  computadora.
 
 ### Las pantallas (a2)
 

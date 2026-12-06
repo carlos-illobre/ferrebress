@@ -4,7 +4,7 @@ El celular y la computadora de una misma persona trabajan juntos, en dos etapas.
 en [rules.md](rules.md).
 
 **Estado:** etapa a (vínculo y espejo), aprobada. Etapa b: el lector de códigos (R9), con 07b1,
-aprobado; las fotos, con 07b2b (que la computadora se la pida al celular), por escribir.
+aprobado; las fotos (R10), con 07b2b (que la computadora se la pida al celular), escritas, a aprobar.
 
 ## Cada regla en una línea
 
@@ -37,6 +37,11 @@ aprobado; las fotos, con 07b2b (que la computadora se la pida al celular), por e
   modo aparte; sin celular ofrece vincularlo, con el celular cerrado dice que se lo abra y con el
   espejo en pausa ofrece reanudarlo. La cámara se prende con un toque y se apaga a los 2 minutos sin
   leer; un pedido que espera se cierra a los 10 (R9).
+- **Las fotos para la computadora:** la computadora le pide una foto al celular por el espejo; el
+  celular la saca con su cámara propia o la elige de la galería, la achica en JPEG al tamaño que pide
+  la pantalla (1.600 px para un producto) y la manda directo o por el servidor, que no la guarda.
+  Llega entera o no llega; cancelar o cambiar de pantalla cierra el pedido en los dos; uno a la vez;
+  sin celular, con el celular cerrado o en pausa, como el lector. No va a la auditoría (R10).
 
 ## Lo que más pesa
 

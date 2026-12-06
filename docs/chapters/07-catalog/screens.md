@@ -5,7 +5,7 @@ la vista es provisoria y se puede cambiar sin tocar la lógica (constitución, �
 Las reglas están en [rules.md](rules.md); acá se nombran por su número.
 
 **Estado:** a2, aprobadas y programadas; lo del código de barras (b1), aprobadas; lo de la foto
-(b2a), aprobadas. Van enteras, sin
+(b2a), aprobadas; pedírsela al celular (b2b), a aprobar. Van enteras, sin
 dividir: la lista y la ficha son una sola pantalla en la computadora.
 
 Valen para todas, salvo que se diga otra cosa:
@@ -20,7 +20,7 @@ Valen para todas, salvo que se diga otra cosa:
   producto».
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso, y sin
   «Ver costos» no hay margen, costo, proveedor ni «Así se calcula» (R4.1).
-- **Fuera de esta etapa:** pedirle la foto al celular desde la computadora (b2b), el stock (capítulo
+- **Fuera de esta etapa:** el stock (capítulo
   09), «Agregar a la venta» (Vender) y elegir entre varios proveedores (c).
 
 ## 1. Catálogo → Productos
@@ -118,6 +118,10 @@ segunda opción de Catálogo.
   «Sacar la foto» (la cámara del teléfono) y «Elegir de la galería»; en la computadora, elegir un
   archivo, arrastrarlo a la ficha o pegar una imagen con Ctrl + V. Con una foto puesta, la cámara
   dice «Sacar otra foto», y «Quitar la foto» la quita. Se guarda al elegirla, con «Deshacer».
+- En la computadora, también «Sacar con el celular» (R8.12): le pide la foto al celular vinculado, con
+  la pantalla de 03 (pantalla 3). Apagado sin conexión con el servidor y mientras otra foto sube. La
+  que llega se sube como un archivo elegido, con su avance y «Deshacer». Elegir otro producto cierra
+  el pedido.
 - Mientras la foto sube, el avance, y no se puede poner otra (R8.8). Si no es una foto que sirve, el
   mensaje de R8.4.
 - Un producto dado de baja se cambia igual (R1.6, R8.10).
@@ -139,5 +143,5 @@ segunda opción de Catálogo.
 - F1 pliega y despliega «Así se calcula».
 - Alt + K lleva a la caja del código de barras: Enter guarda, Esc vuelve a la búsqueda y, con el
   cursor ahí, Alt + E lo escanea con el celular.
-- Alt + O lleva a la foto: Enter elige un archivo. Ctrl + V, con una imagen copiada, la pone como foto
+- Alt + O lleva a la foto: Enter elige un archivo, y Tab lleva a «Sacar con el celular». Ctrl + V, con una imagen copiada, la pone como foto
   del producto elegido (R8.11).
