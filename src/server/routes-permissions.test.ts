@@ -79,6 +79,9 @@ const routes: Record<string, Needs> = {
   'GET /api/catalog/products': 'session',
   'GET /api/catalog/products/:id': 'session',
   'GET /api/catalog/brands': 'session',
+  'GET /api/catalog/photos/:sha': 'session',
+  'POST /api/catalog/products/:id/photo': 'catalog.products',
+  'POST /api/catalog/products/:id/photo/choose': 'catalog.products',
   'POST /api/catalog/products/:id/barcode': 'catalog.products',
   'POST /api/catalog/products/:id/margin': 'catalog.margins',
   'POST /api/catalog/products/:id/unit': 'catalog.products',
@@ -158,9 +161,11 @@ describe('lo que pide cada ruta de /api', () => {
     }
   });
 
-  // La subida de una lista es el único camino que recibe un archivo (diseño de 08, § 3).
+  // La subida de una lista y la de una foto son los únicos caminos que reciben un archivo (diseño de
+  // 08, § 3, y de 07b2a, § 3).
+  const uploads = ['POST /api/price-lists/lists', 'POST /api/catalog/products/:id/photo'];
   const as = (route: string) =>
-    route === 'POST /api/price-lists/lists' ? { 'Content-Type': 'application/octet-stream' } : {};
+    uploads.includes(route) ? { 'Content-Type': 'application/octet-stream' } : {};
 
   it('sin la sesión, 401', async () => {
     const stranger = createDevice(kit.server);

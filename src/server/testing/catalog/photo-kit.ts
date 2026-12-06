@@ -29,20 +29,18 @@ async function imageOf(kit: CatalogKit, sha: string, device: Device) {
 
 // Los pedidos de la foto, como los manda la aplicación.
 const requests = (kit: CatalogKit) => ({
-  // Sube una foto entera; `length`, el largo que dice el pedido (sin decirlo, ninguno).
+  // Sube una foto entera.
   async upload(id: string, data: Uint8Array, upload: PhotoUpload = {}, device = kit.editor.device) {
     const sent = await device.request(
       `/api/catalog/products/${id}/photo?${queryOf(upload)}`,
       data,
-      {
-        'Content-Type': 'application/octet-stream',
-        ...(upload.length !== undefined && { 'Content-Length': String(upload.length) }),
-      },
+      { 'Content-Type': 'application/octet-stream' },
     );
     await kit.server.catalog.indexed();
     return sent;
   },
-  // Sube de a partes, como un navegador que la manda de a trozos.
+  // Sube de a partes, como un navegador que la manda de a trozos; `length`, el largo que dice el
+  // pedido (sin decirlo, ninguno).
   async uploadStream(id: string, parts: AsyncIterable<Uint8Array>, upload: PhotoUpload = {}) {
     const response = await kit.server.http.request(
       `/api/catalog/products/${id}/photo?${queryOf(upload)}`,
