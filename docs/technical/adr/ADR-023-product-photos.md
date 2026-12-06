@@ -1,6 +1,6 @@
 # ADR-023: Las fotos se achican en el servidor, con sharp en un proceso aparte
 
-**Estado:** propuesto
+**Estado:** aceptado
 
 ## Contexto
 
