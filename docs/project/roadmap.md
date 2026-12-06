@@ -177,6 +177,9 @@ paralelo»).
   de verdad y los pasos de la lectura probados por lo que se ve. Con SQL quedan solo las fallas a
   propósito, el paso del tiempo, el arranque después de un corte (necesitaría otro servidor sobre la
   misma base) y los datos de partida de las pruebas de proveedores y cómo cobran.
+- [ ] T144 [agente] Confirmar que el proxy de la máquina (el HTTPS de todas las aplicaciones, ADR-011)
+  acuerda las claves con X25519MLKEM768, que resiste a una computadora cuántica: así lo que se graba
+  hoy no se puede descifrar mañana. Con un Caddy reciente viene prendido; si no, actualizarlo.
 
 ## Tareas futuras
 
@@ -193,6 +196,10 @@ No se construyen ahora; el diseño no les cierra la puerta.
 - [ ] T143 [agente] Mandarle un correo al Administrador cuando el disco del servidor se acerca al límite
   (el de las fotos de los productos, 07b2a: con menos de 2 GB libres no se aceptan más), antes de
   llegar, para que lo agrande o libere lugar a tiempo.
+- [ ] T145 [agente] Pasar las firmas a ML-DSA (CNSA 2.0) cuando los navegadores y WebAuthn la
+  ofrezcan: la huella (hoy ES256), la llave que prueba el dispositivo (hoy ECDSA P-256) y el
+  certificado de la conexión directa. Hoy no se puede: lo deciden los celulares y los navegadores; el
+  acuerdo de claves de HTTPS ya resiste con T144.
 - [ ] T100 [carlos] Factura electrónica de ARCA.
 - [ ] T101 [carlos] Venta online, con devoluciones.
 - [ ] T102 [carlos] Licencias para otras ferreterías, cada una con su instalación.
