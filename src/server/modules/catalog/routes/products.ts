@@ -1,8 +1,9 @@
-// Buscar y ver productos (07 · R3, R4.1, R7.4, R7.5; diseño de 07, § 3 y § 5, y de 07b1, § 3): la lista
-// de a 50 desde el índice, con la página por sus identificadores; los dados de baja, desde la base; con
-// cuántos activos tienen entero el código escrito (`byCode`, `byCodeId`) y, si ninguno, el dado de baja
-// que lo tiene (`byCodeGone`); las marcas; y un producto con su cuenta para quien ve los costos y los
-// otros con su mismo código. Todo pide sesión (E26).
+// Buscar y ver productos (07 · R3, R4.1, R7.4, R7.5, R8.7; diseño de 07, § 3 y § 5, de 07b1, § 3, y de
+// 07b2a, § 3): la lista de a 50 desde el índice, con la página por sus identificadores; los dados de
+// baja, desde la base; «Sin foto», con los dos; con cuántos activos tienen entero el código escrito
+// (`byCode`, `byCodeId`) y, si ninguno, el dado de baja que lo tiene (`byCodeGone`); las marcas; y un
+// producto con su cuenta para quien ve los costos y los otros con su mismo código. Todo pide sesión
+// (E26).
 import {
   type BrandsResponse,
   brandsQuery,
@@ -47,7 +48,7 @@ function createSearches(ctx: CatalogContext) {
   return (sessionId: string, query: ProductsQuery): Found => {
     const now = ctx.platform.clock.now().getTime();
     for (const [id, one] of kept) if (now - one.at > catalogSettings.searchKeepMs) forget(id);
-    const key = JSON.stringify([query.q ?? '', query.brand, query.show]);
+    const key = JSON.stringify([query.q ?? '', query.brand, query.show, query.noPhoto]);
     const last = kept.get(sessionId);
     const found =
       last?.key === key && query.after
@@ -56,6 +57,7 @@ function createSearches(ctx: CatalogContext) {
             text: query.q ?? '',
             brand: query.brand,
             noPrice: query.show === 'noPrice',
+            noPhoto: query.noPhoto === '1',
           });
     keep(sessionId, { key, found, at: now });
     return found;
@@ -112,6 +114,7 @@ async function discontinued(ctx: CatalogContext, c: Context, query: ProductsQuer
     words: queryWords(query.q ?? ''),
     barcodeKey: wholeCode(query.q),
     brandKey: query.brand === undefined ? undefined : searchKey(query.brand),
+    noPhoto: query.noPhoto === '1',
     limit: page,
   });
   const shown = rows.slice(0, page);
@@ -119,13 +122,16 @@ async function discontinued(ctx: CatalogContext, c: Context, query: ProductsQuer
   // Los números de arriba son de todo el catálogo (o de la marca): no hace falta buscar lo escrito.
   const counts = ctx.index.search({ text: '', brand: query.brand });
   const brandKey = query.brand === undefined ? undefined : searchKey(query.brand);
+  const gone = await pagesData(ctx.db).discontinuedCount(brandKey);
   return c.json<ProductsPage>({
     products: shown.map((row) => rowOf(row, seesCosts(c))),
     ...(rows.length > page && last && { next: JSON.stringify([last.key, last.id]) }),
     total: counts.total,
     noPrice: counts.noPrice,
+    noPhoto: counts.noPhoto,
     stepCents: ctx.settings().roundingStep,
-    discontinuedTotal: await pagesData(ctx.db).discontinuedCount(brandKey),
+    discontinuedTotal: gone.total,
+    discontinuedNoPhoto: gone.noPhoto,
     ...(await byCodeOf(ctx, query, ctx.index.byCode(query.q ?? ''))),
   });
 }
@@ -145,6 +151,7 @@ async function foundPage(ctx: CatalogContext, c: Context, query: ProductsQuery, 
     ...(from + page < found.ids.length && last && { next: `${from + page}:${last}` }),
     total: found.total,
     noPrice: found.noPrice,
+    noPhoto: found.noPhoto,
     stepCents: ctx.settings().roundingStep,
     ...(await byCodeOf(ctx, query, found)),
   });

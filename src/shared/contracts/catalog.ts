@@ -1,5 +1,5 @@
-// Lo que entra y sale de las rutas del catálogo (07 · R1 a R4; diseño de 07, § 3): lo comparten el
-// servidor, que valida, y la aplicación, que muestra y valida antes de mandar.
+// Lo que entra y sale de las rutas del catálogo (07 · R1 a R4, R7 y R8; diseño de 07, § 3): lo
+// comparten el servidor, que valida, y la aplicación, que muestra y valida antes de mandar.
 import * as z from 'zod/mini';
 import { barcodeInputMax } from '../catalog/barcode.ts';
 import type { CostBasis } from '../pricing/basis.ts';
@@ -22,6 +22,8 @@ export const productsQuery = z.strictObject({
   q: z.optional(z.string().check(z.maxLength(searchLimits.letters))),
   brand: z.optional(z.string().check(z.maxLength(searchLimits.letters))),
   show: z.optional(z.enum(['noPrice', 'discontinued'])),
+  // «Sin foto» (R8.7): se combina con la marca y con `show`.
+  noPhoto: z.optional(z.literal('1')),
   // Dónde sigue: la posición en lo encontrado y el identificador del último («50:<id>»), para seguir
   // desde él si el servidor ya olvidó la búsqueda; con «Dados de baja», la clave y el identificador del
   // último.
@@ -57,6 +59,28 @@ export const barcodeBody = z.union([
   z.strictObject({ before: barcodeText, fromList: z.literal(true) }),
 ]);
 export type BarcodeBody = z.infer<typeof barcodeBody>;
+
+// La huella de una foto (su SHA-256), en 64 letras hexadecimales.
+export const photoSha = z.string().check(z.regex(/^[0-9a-f]{64}$/));
+// Los formatos que se aceptan (R8.4), como los dice el archivo que se elige.
+export const photoTypes = ['jpeg', 'png', 'webp'] as const;
+export type PhotoType = (typeof photoTypes)[number];
+// Subir una foto: la de ahora como la vio quien sube (`none`, sin foto) y lo que dice ser el archivo.
+export const photoQuery = z.strictObject({
+  before: z.union([photoSha, z.literal('none')]),
+  type: z.enum(photoTypes),
+});
+export type PhotoQuery = z.infer<typeof photoQuery>;
+// Elegir una foto ya guardada (R8.2): `null` la quita; una huella vuelve a la de antes («Deshacer»).
+export const photoChoice = z.strictObject({
+  before: z.nullable(photoSha),
+  value: z.nullable(photoSha),
+});
+export type PhotoChoice = z.infer<typeof photoChoice>;
+
+// La foto de un producto (R8.1): la huella de la grande, la de su miniatura y el tamaño de la grande,
+// para dejarle su lugar antes de que llegue.
+export type ProductPhoto = { sha: string; thumb: string; width: number; height: number };
 export type MarginBody = z.infer<typeof marginBody>;
 export type UnitBody = z.infer<typeof unitBody>;
 export type VatBody = z.infer<typeof vatBody>;
@@ -76,6 +100,8 @@ export type ProductRow = {
   vatManual: boolean;
   // El código de barras lo cargó o lo sacó alguien a mano: ninguna lista lo cambia (R7.3).
   barcodeManual: boolean;
+  // Su foto, o ninguna (R8.1).
+  photo: ProductPhoto | null;
   // En centavos, como texto; sin él, `state` dice por qué.
   sale?: string;
   state: ProductState;
@@ -91,10 +117,13 @@ export type ProductsPage = {
   next?: string;
   total: number;
   noPrice: number;
+  // Cuántos sin foto, de todo el catálogo o de la marca, como `noPrice` (R8.7).
+  noPhoto: number;
   // El paso del redondeo, para los decimales del precio (R2.3).
   stepCents: number;
-  // Con «Dados de baja», cuántos hay (E38), con la marca si hay.
+  // Con «Dados de baja», cuántos hay (E38), con la marca si hay, y cuántos de ellos sin foto.
   discontinuedTotal?: number;
+  discontinuedNoPhoto?: number;
   // Cuántos productos activos tienen entero el código buscado, sin mirar los filtros, con el producto
   // si es uno solo (R7.5, R7.6); si ninguno, el dado de baja que lo tiene (E52).
   byCode: number;

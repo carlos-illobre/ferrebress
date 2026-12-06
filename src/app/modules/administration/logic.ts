@@ -43,6 +43,9 @@ const formats: Record<SettingKey, (value: never) => string> = {
   confirmRows: (value: number) => texts.units.rows(thousands(value)),
   filesMb: (value: number) => texts.units.mb(thousands(value)),
   unappliedFileDays: (value: number) => texts.units.days(value),
+  photoMaxMb: (value: number) => texts.units.mb(thousands(value)),
+  photoLargePx: (value: number) => texts.units.px(thousands(value)),
+  photoThumbPx: (value: number) => texts.units.px(thousands(value)),
 };
 
 export const shown = <K extends SettingKey>(key: K, value: Settings[K]): string =>

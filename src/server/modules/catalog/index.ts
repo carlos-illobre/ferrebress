@@ -1,13 +1,16 @@
 // La fachada del catálogo (07; 08 · R7; diseño de 07 y de 08, § 1): lo que hacen las listas con los
 // productos, en lote y dentro de su transacción (ADR-001), que al confirmar pone al día el índice de
 // búsqueda (`committed`); quien recalcula los precios cuando cambia el redondeo, para Administración;
-// y las rutas de buscar, ver y cambiar un producto. No conoce a las listas de precios: la cuenta del
-// costo le llega en `costSourceOf`, que conecta server/modules.ts.
+// y las rutas de buscar, ver y cambiar un producto y su foto. No conoce a las listas de precios: la
+// cuenta del costo le llega en `costSourceOf`, que conecta server/modules.ts. Las fotos van en su
+// carpeta del almacén; el proceso que las achica arranca con el servidor, que achica una imagen de
+// prueba (ADR-023), y la limpieza corre cada hora.
 import type { CostSource } from '@ferrebress/shared/contracts/catalog';
 import { createSearchIndex } from '@ferrebress/shared/search/index';
 import type { Kysely, Transaction } from 'kysely';
 import type { AfterCommit } from '../../platform/events.ts';
-import type { ServerModule } from '../../platform/modules.ts';
+import { checkImages, createImages, type Images } from '../../platform/images/images.ts';
+import type { Platform, ServerModule } from '../../platform/modules.ts';
 import type { PriceRecalculator } from '../administration/index.ts';
 import { pagesData } from './data/pages.ts';
 import { pricingData } from './data/pricing.ts';
@@ -25,8 +28,11 @@ import { addPrices } from './migrations/002-prices.ts';
 import { addBrandKey } from './migrations/003-brand-key.ts';
 import { addBarcode } from './migrations/004-barcode.ts';
 import { addPhotos } from './migrations/005-photos.ts';
+import { cleanPhotos } from './photo-cleanup.ts';
 import { createRecalculator } from './recalculator.ts';
+import type { CatalogSettings, Photos } from './routes/context.ts';
 import { registerRoutes } from './routes/index.ts';
+import { catalogSettings } from './settings.ts';
 import { createWrites } from './writes.ts';
 
 export type { NewProduct, ProductChange, ProductCost, ProductRecord } from './data/products.ts';
@@ -52,9 +58,30 @@ export type Catalog = {
 export type CatalogOptions = {
   // De dónde sale el costo de un producto, de las listas de precios (07 · R2.6).
   costSourceOf: (productId: string) => Promise<CostSource | undefined>;
-  // Los ajustes de Administración de ahora: el paso del redondeo y los márgenes rápidos.
-  settings: () => { roundingStep: number; quickMargins: readonly number[] };
+  // Los ajustes de Administración de ahora: el paso del redondeo, los márgenes rápidos y los topes de
+  // las fotos.
+  settings: () => CatalogSettings;
+  // Si achica la imagen de prueba al arrancar: las pruebas que no miran las fotos no lo hacen.
+  checkImages: boolean;
 };
+
+// Las fotos: su carpeta, sin lo que quedó a medio recibir (puede tener la ubicación, R8.5); el proceso
+// que las achica, probado al arrancar; y la limpieza.
+async function startPhotos(platform: Platform, check: boolean): Promise<Photos> {
+  const files = platform.files.under('photos');
+  await files.clearReceived();
+  let running: Images | undefined;
+  const images = () => {
+    running ??= createImages(catalogSettings.photos.images);
+    return running;
+  };
+  platform.onClose(async () => running?.close());
+  if (check) await checkImages(images(), files);
+  platform.every(catalogSettings.photos.cleanupEveryMs, () =>
+    cleanPhotos(platform.db as Kysely<CatalogTables>, files, platform.clock),
+  );
+  return { files, images };
+}
 
 const dbOf = (db: Kysely<unknown>) => db as Kysely<CatalogTables>;
 
@@ -79,7 +106,8 @@ export function createCatalogModule(options: CatalogOptions) {
       db = dbOf(platform.db);
       await pricingData(db).start(options.settings().roundingStep);
       index.replace(await pagesData(db).docs(), []);
-      registerRoutes({ platform, db, index, changed: writes.queue, ...options });
+      const photos = await startPhotos(platform, options.checkImages);
+      registerRoutes({ platform, db, index, changed: writes.queue, photos, ...options });
     },
   };
   const catalog: Catalog = {

@@ -50,6 +50,9 @@ export const names: Record<SettingKey | 'zone', string> = {
   confirmRows: 'Aviso de filas',
   filesMb: 'Espacio de los archivos',
   unappliedFileDays: 'Listas sin aplicar',
+  photoMaxMb: 'Tamaño de una foto',
+  photoLargePx: 'Foto grande',
+  photoThumbPx: 'Miniatura',
 };
 
 export { what } from './what.ts';
@@ -185,6 +188,7 @@ export const texts = {
     percent: (n: number) => `${n} %`,
     mb: (n: string) => `${n} MB`,
     rows: (n: string) => `${n} filas`,
+    px: (n: string) => `${n} px`,
   },
 };
 

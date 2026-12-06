@@ -3,6 +3,7 @@
 // del otro dispositivo sin esa forma no entra.
 import {
   type ProductsPage,
+  photoSha,
   productId,
   searchLimits,
   units,
@@ -16,6 +17,7 @@ const text = z.string().check(z.maxLength(searchLimits.letters));
 // tiraría la pantalla (los importes, en centavos o millonésimos, son números escritos).
 const amount = z.string().check(z.regex(/^-?\d{1,20}$/));
 const short = z.string().check(z.maxLength(500));
+const side = z.int().check(z.minimum(1), z.maximum(4096));
 const row = z.object({
   id: short,
   code: short,
@@ -26,6 +28,8 @@ const row = z.object({
   vat: z.union(vats.map((vat) => z.literal(vat))),
   vatManual: z.boolean(),
   barcodeManual: z.boolean(),
+  // La foto que llega del otro dispositivo: sus huellas, y un tamaño que no puede romper la pantalla.
+  photo: z.nullable(z.object({ sha: photoSha, thumb: photoSha, width: side, height: side })),
   sale: z.optional(amount),
   state: z.enum(['priced', 'no-price', 'no-cost']),
   discontinued: z.boolean(),
@@ -38,8 +42,10 @@ const page = z.object({
   next: z.optional(short),
   total: count,
   noPrice: count,
+  noPhoto: count,
   stepCents: z.int().check(z.minimum(1)),
   discontinuedTotal: z.optional(count),
+  discontinuedNoPhoto: z.optional(count),
   byCode: count,
   // Para abrir una ficha: un UUID, así no arma otra dirección.
   byCodeId: z.optional(productId),

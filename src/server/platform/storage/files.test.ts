@@ -52,7 +52,7 @@ for (const [name, make] of [
       await store.save(parts('foto'), 10);
       const received = await store.receive(parts('fo', 'to'), 10);
       if (received === 'too-big') throw new Error('no');
-      expect(received.size).toBe(4);
+      expect(received).toMatchObject({ size: 4, sha256: sha('foto') });
       expect(received.path).not.toContain(sha('foto'));
       expect(await readFile(received.path, 'utf8')).toBe('foto');
       await received.remove();

@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { noise, plain, saved, sideways } from '../../testing/images.ts';
+import { diskFiles } from '../storage/files.ts';
 import { checkImages, createImages, type ImagesOptions } from './images.ts';
 import type { ImageJob } from './job.ts';
 
@@ -77,10 +78,13 @@ describe('achicar en otro proceso', () => {
   });
 
   it('la imagen de prueba del arranque sale; si no sale, el servidor no arranca', async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'arranque-'));
-    await checkImages(images, dir);
+    const files = diskFiles(mkdtempSync(join(tmpdir(), 'arranque-')));
+    await checkImages(images, files);
     const broken = createImages({ ...options, timeMs: 1 });
-    await expect(checkImages(broken, dir)).rejects.toThrow('Las imágenes no andan: crashed');
+    await expect(checkImages(broken, files)).rejects.toThrow('Las imágenes no andan: crashed');
+    await expect(checkImages(images, { receive: async () => 'too-big' })).rejects.toThrow(
+      'no se pudo recibir',
+    );
     broken.close();
   });
 });

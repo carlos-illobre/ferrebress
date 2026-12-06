@@ -24,6 +24,8 @@ export type ModulesOptions = {
   recalculator?: PriceRecalculator;
   // Dónde están los lectores de un programador y los procesos lectores: las pruebas pasan los suyos.
   priceLists?: PriceListsOptions;
+  // Si el catálogo achica la imagen de prueba al arrancar (ADR-023); sin decirlo, sí.
+  checkImages?: boolean;
 };
 
 export function createModules(options: ModulesOptions = {}) {
@@ -35,6 +37,7 @@ export function createModules(options: ModulesOptions = {}) {
   const catalog = createCatalogModule({
     costSourceOf: (productId) => priceLists.priceLists.costSourceOf(productId),
     settings: () => admin.administration.settings(),
+    checkImages: options.checkImages ?? true,
   });
   const admin = createAdministrationModule({
     nameOf: (id) => users.users.nameOf(id),

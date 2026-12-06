@@ -3,8 +3,7 @@
 // del plazo, pasa el tope de memoria o hace caer el proceso termina como `crashed`, y otro proceso
 // ocupa su lugar. Lo que devuelve el proceso se mira antes de creerle: tiene que ser una WebP chica y
 // del tamaño pedido. No sabe de qué son las imágenes.
-import { rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import type { FileStore } from '../storage/files.ts';
 import { createWorkerPool } from '../workers/pool.ts';
 import type { ImageJob, ImageMessage, Made, Output } from './job.ts';
 
@@ -71,19 +70,24 @@ const sample = Buffer.from(
   'base64',
 );
 
-// Achica la imagen de prueba en `dir`; si no sale, el servidor no arranca.
-export async function checkImages(images: Images, dir: string) {
-  const path = join(dir, 'self-test.png');
-  await writeFile(path, sample);
+async function* sampleParts() {
+  yield sample;
+}
+
+// Achica la imagen de prueba, recibida como cualquier otra en `files`; si no sale, el servidor no
+// arranca.
+export async function checkImages(images: Images, files: Pick<FileStore, 'receive'>) {
+  const received = await files.receive(sampleParts(), sample.byteLength);
+  if (received === 'too-big') throw new Error('Las imágenes no andan: no se pudo recibir');
   try {
     const shrunk = await images.shrink({
-      path,
+      path: received.path,
       format: 'png',
       maxPixels: 16,
       outputs: [{ side: 2, fit: 'cover', quality: 70 }],
     });
     if (!Array.isArray(shrunk)) throw new Error(`Las imágenes no andan: ${shrunk}`);
   } finally {
-    await rm(path, { force: true });
+    await received.remove();
   }
 }

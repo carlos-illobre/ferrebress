@@ -1,4 +1,5 @@
-// Los números del catálogo que son iguales en todos los ambientes (diseño de 07, § 3, § 5 y § 9).
+// Los números del catálogo que son iguales en todos los ambientes (diseño de 07, § 3, § 5 y § 9, y de
+// 07b2a, § 3, § 4 y § 8).
 const second = 1000;
 const minute = 60 * second;
 
@@ -20,5 +21,22 @@ export const catalogSettings = {
     search: { max: 120, windowMs: minute },
     reads: { max: 120, windowMs: minute },
     changes: { max: 60, windowMs: minute },
+    // La foto (diseño de 07b2a, § 3 y § 8): subirla, de a una por persona, y verlas.
+    photoUploads: { max: 20, windowMs: minute },
+    photoReads: { max: 1000, windowMs: minute },
+  },
+  photos: {
+    // El proceso que las achica (ADR-023): de a una, con 2 esperando como mucho, y sus topes; una
+    // imagen de más píxeles que esto no se abre.
+    images: { memoryMb: 400, heapMb: 128, timeMs: 30 * second, waiting: 2 },
+    maxPixels: 50_000_000,
+    // Recibir el archivo: se corta sin datos por 30 s o pasados 180 s en total.
+    receive: { idleMs: 30 * second, totalMs: 180 * second },
+    // La grande y la miniatura (R8.5): su calidad.
+    largeQuality: 78,
+    thumbQuality: 70,
+    // Una foto que ningún producto usa se borra pasado esto: «Deshacer» la tiene que encontrar.
+    unusedMs: 60 * minute,
+    cleanupEveryMs: 60 * minute,
   },
 };

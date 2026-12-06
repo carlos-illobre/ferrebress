@@ -46,6 +46,8 @@ export type IconName =
   | 'globe'
   | 'history'
   | 'hourglass'
+  | 'image'
+  | 'image-off'
   | 'info'
   | 'key-round'
   | 'link'

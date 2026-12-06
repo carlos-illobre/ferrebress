@@ -1,4 +1,4 @@
-// Los ajustes para todos (06 · R1 a R8; diseño de 06, § 2 y § 3): la lista fija, con el valor de
+// Los ajustes para todos (06 · R1 a R12; diseño de 06, § 2 y § 3): la lista fija, con el valor de
 // arranque, las opciones o el rango de cada uno, y la forma de lo que entra y sale de sus rutas. La
 // comparten el servidor, que valida y guarda, y la aplicación, que muestra y valida antes de mandar.
 // Un capítulo nuevo que trae un ajuste para todos suma su fila (R1.3).
@@ -25,13 +25,17 @@ export const unappliedFileDaysRange = { min: 1, max: 3650 } as const;
 export const offlineHoursOptions = [4, 8, 12, 24, 48, 72] as const;
 export const attemptsPerMinuteRange = { min: 3, max: 60 } as const;
 export const failedPerHourRange = { min: 5, max: 100 } as const;
+// La foto del producto (R12): el archivo que se sube, y el lado de la grande y de la miniatura.
+export const photoMaxMbRange = { min: 1, max: 30 } as const;
+export const photoLargePxRange = { min: 640, max: 2048 } as const;
+export const photoThumbPxRange = { min: 96, max: 384 } as const;
 
 const oneOf = (options: readonly number[]) => z.int().check(z.refine((n) => options.includes(n)));
 const between = (range: { min: number; max: number }) =>
   z.int().check(z.minimum(range.min), z.maximum(range.max));
 const distinct = (list: number[]) => new Set(list).size === list.length;
 
-export type SettingGroup = 'prices' | 'lists' | 'business' | 'access';
+export type SettingGroup = 'prices' | 'lists' | 'photos' | 'business' | 'access';
 
 // Cada ajuste: su grupo en la pantalla, su valor de arranque y cómo se valida.
 export const settingList = {
@@ -56,6 +60,9 @@ export const settingList = {
   confirmRows: { group: 'lists', initial: 200_000, schema: between(confirmRowsRange) },
   filesMb: { group: 'lists', initial: 100, schema: between(filesMbRange) },
   unappliedFileDays: { group: 'lists', initial: 30, schema: between(unappliedFileDaysRange) },
+  photoMaxMb: { group: 'photos', initial: 20, schema: between(photoMaxMbRange) },
+  photoLargePx: { group: 'photos', initial: 1280, schema: between(photoLargePxRange) },
+  photoThumbPx: { group: 'photos', initial: 192, schema: between(photoThumbPxRange) },
 } as const satisfies Record<
   string,
   { group: SettingGroup; initial: number | readonly number[]; schema: z.ZodMiniType }
@@ -78,6 +85,9 @@ export type Settings = {
   confirmRows: number;
   filesMb: number;
   unappliedFileDays: number;
+  photoMaxMb: number;
+  photoLargePx: number;
+  photoThumbPx: number;
 };
 
 export const settingKeys = Object.keys(settingList) as SettingKey[];
@@ -102,6 +112,9 @@ export const initialSettings = (): Settings => ({
   confirmRows: settingList.confirmRows.initial,
   filesMb: settingList.filesMb.initial,
   unappliedFileDays: settingList.unappliedFileDays.initial,
+  photoMaxMb: settingList.photoMaxMb.initial,
+  photoLargePx: settingList.photoLargePx.initial,
+  photoThumbPx: settingList.photoThumbPx.initial,
 });
 
 // Solo los valores, sin las versiones.

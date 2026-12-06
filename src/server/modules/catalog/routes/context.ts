@@ -1,13 +1,25 @@
 // Lo que comparten las rutas del catálogo: la plataforma, la base, el índice, los pasos de cada ruta
-// (anotar y frenar) y lo que le llega de afuera.
+// (anotar y frenar), las fotos y lo que le llega de afuera.
+import type { Settings } from '@ferrebress/shared/contracts/administration';
 import type { CostSource } from '@ferrebress/shared/contracts/catalog';
 import type { SearchIndex } from '@ferrebress/shared/search/index';
 import type { Context } from 'hono';
 import type { Kysely } from 'kysely';
 import { createGuards } from '../../../platform/guards.ts';
+import type { Images } from '../../../platform/images/images.ts';
 import type { Platform } from '../../../platform/modules.ts';
 import { permissionsOf } from '../../../platform/permissions.ts';
+import type { FileStore } from '../../../platform/storage/files.ts';
 import type { CatalogTables } from '../data/products.ts';
+
+// Los ajustes de Administración que lee el catálogo (06 · R3, R4 y R12).
+export type CatalogSettings = Pick<
+  Settings,
+  'roundingStep' | 'quickMargins' | 'photoMaxMb' | 'photoLargePx' | 'photoThumbPx'
+>;
+
+// Dónde se guardan las fotos y quién las achica, que arranca la primera vez que se lo pide.
+export type Photos = { files: FileStore; images: () => Images };
 
 export type CatalogDependencies = {
   platform: Platform;
@@ -16,9 +28,10 @@ export type CatalogDependencies = {
   costSourceOf: (productId: string) => Promise<CostSource | undefined>;
   // Lo que cambió un pedido, para la cola del índice de búsqueda.
   changed: (ids: string[]) => void;
-  // Los ajustes de ahora, de Administración: el paso del redondeo (los decimales del precio) y los
-  // márgenes rápidos.
-  settings: () => { roundingStep: number; quickMargins: readonly number[] };
+  // Los ajustes de ahora, de Administración: el paso del redondeo (los decimales del precio), los
+  // márgenes rápidos y los topes de las fotos.
+  settings: () => CatalogSettings;
+  photos: Photos;
 };
 
 export const createRoutesContext = (deps: CatalogDependencies) => ({

@@ -37,6 +37,9 @@ describe('los ajustes para todos', () => {
         confirmRows: { value: 200_000, version: 0 },
         filesMb: { value: 100, version: 0 },
         unappliedFileDays: { value: 30, version: 0 },
+        photoMaxMb: { value: 20, version: 0 },
+        photoLargePx: { value: 1280, version: 0 },
+        photoThumbPx: { value: 192, version: 0 },
       },
       businessTimeZone: 'America/Argentina/Buenos_Aires',
     });

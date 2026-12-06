@@ -30,6 +30,7 @@ export function rowOf(stored: StoredProduct, seesCosts: boolean): ProductRow {
     vat: stored.vat as Vat,
     vatManual: stored.vatManual,
     barcodeManual: stored.barcodeManual,
+    photo: stored.photo,
     ...(stored.sale !== null && { sale: stored.sale }),
     state: stateOf(stored),
     discontinued: stored.discontinued,

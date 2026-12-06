@@ -26,6 +26,9 @@ describe('los ajustes para todos', () => {
       confirmRows: 200_000,
       filesMb: 100,
       unappliedFileDays: 30,
+      photoMaxMb: 20,
+      photoLargePx: 1280,
+      photoThumbPx: 192,
     });
     expect(longestSessionHours).toBe(24);
   });
@@ -94,7 +97,7 @@ describe('los ajustes para todos', () => {
     expect(saveSettingBody.safeParse({ value: 15, version: 0, other: 1 }).success).toBe(false);
   });
 
-  it('administration-R8: los ajustes de las listas, enteros dentro de su rango', () => {
+  it('administration-R8, R12 (E61): los de las listas y las fotos, enteros dentro de su rango', () => {
     const edges = {
       reviewPercent: [1, 1000],
       goneWarnPercent: [1, 100],
@@ -102,6 +105,9 @@ describe('los ajustes para todos', () => {
       confirmRows: [1000, 10_000_000],
       filesMb: [10, 100_000],
       unappliedFileDays: [1, 3650],
+      photoMaxMb: [1, 30],
+      photoLargePx: [640, 2048],
+      photoThumbPx: [96, 384],
     } as const;
     for (const [key, [min, max]] of Object.entries(edges) as [
       keyof typeof edges,

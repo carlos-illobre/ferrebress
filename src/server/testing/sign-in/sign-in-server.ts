@@ -23,6 +23,8 @@ export type SignInServerOptions = {
   // están los lectores de un programador y los procesos lectores.
   filesPath?: string;
   priceLists?: PriceListsOptions;
+  // Achicar la imagen de prueba al arrancar, como el servidor de verdad: solo las pruebas de las fotos.
+  checkImages?: boolean;
 };
 
 // Da de baja a alguien como lo hace Usuarios, desde otra persona activa que se suma para eso, es
@@ -51,6 +53,7 @@ export async function createSignInServer(clock?: Clock, options: SignInServerOpt
   const { filesPath, ...moduleOptions } = options;
   const { modules, users, people, administration, anomalies, catalog, priceLists } = createModules({
     googleKeys: google.keys,
+    checkImages: false,
     ...moduleOptions,
   });
   const jobs: (() => void)[] = [];

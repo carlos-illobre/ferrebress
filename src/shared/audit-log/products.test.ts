@@ -59,4 +59,37 @@ describe('los cambios de un producto en Quién hizo qué', () => {
       says('products.barcode-changed', { barcode: { before: '7790001000017', after: null } }),
     ).toBe('Cambió el código de barras de Martillo: 7790001000017 → sin código');
   });
+
+  it('catalog-E69: la foto puesta, cambiada y quitada, sin mostrar las huellas; y la rechazada', () => {
+    const photo = (change: string) =>
+      read(
+        entryOf('products.photo-changed').says({
+          ...{ id: '2026:1', at: '2026-11-07T13:00:00.000Z', type: 'products.photo-changed' },
+          ...{ tone: 'plain', actor: { kind: 'person', id: 'u-ana', name: 'Ana' } },
+          targets: [{ kind: 'product', id: 'p1', name: 'Martillo' }],
+          changes: {},
+          data: { change, before: 'a'.repeat(64), after: 'b'.repeat(64) },
+        } as AuditView),
+      );
+    expect(photo('added')).toBe('Le puso la foto a Martillo');
+    expect(photo('replaced')).toBe('Le cambió la foto a Martillo');
+    expect(photo('removed')).toBe('Le quitó la foto a Martillo');
+    expect(photo('otra')).toBe('Le cambió la foto a Martillo');
+    expect(entryOf('products.photo-changed').shows).toEqual([]);
+    const rejected = (reason: string) =>
+      read(
+        entryOf('products.photo-rejected').says({
+          ...{ id: '2026:2', at: '2026-11-07T13:00:00.000Z', type: 'products.photo-rejected' },
+          ...{ tone: 'amber', actor: { kind: 'person', id: 'u-ana', name: 'Ana' } },
+          targets: [{ kind: 'product', id: 'p1', name: 'Martillo' }],
+          changes: {},
+          data: { reason },
+        } as AuditView),
+      );
+    expect(rejected('heic')).toBe('Quiso ponerle a Martillo una foto que no se aceptó: era HEIC');
+    expect(rejected('otro')).toBe(
+      'Quiso ponerle a Martillo una foto que no se aceptó: no se pudo usar',
+    );
+    expect(entryOf('products.photo-rejected').group).toBe('refused');
+  });
 });

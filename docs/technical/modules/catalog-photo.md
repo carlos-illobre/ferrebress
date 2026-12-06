@@ -66,8 +66,10 @@ decidió Carlos está en § 13.
 Una subcarpeta del almacén que ya existe: `files.under('photos')` (`platform/storage/files.ts`) da otro
 `FileStore` en `FILES_PATH/photos`, con su propio `tmp/`. Sin variable, sin volumen nuevo y sin tocar
 el Dockerfile (`mkdir` con `recursive` la crea como el dueño del proceso); `list()` del de las listas
-no la ve, porque mira solo nombres de 64 letras hexadecimales. El catálogo lo recibe por
-`CatalogOptions`, armado en `server/modules.ts`: la plataforma no nombra el negocio.
+no la ve, porque mira solo nombres de 64 letras hexadecimales. La pide el catálogo al registrarse, de
+`platform.files`: la plataforma no nombra el negocio. Ahí mismo arranca el proceso de las fotos, achica
+la imagen de prueba (`CatalogOptions.checkImages`, que las pruebas apagan salvo las de las fotos) y
+programa la limpieza.
 
 `FileStore` suma `receive(chunks, max)`: deja lo que llega en `tmp/<uuid>`, contando los bytes, y
 devuelve su camino y cómo borrarlo; nunca lo mueve al almacén. Al arrancar, el servidor vacía el
@@ -85,19 +87,19 @@ Las formas y los errores, en `src/shared/contracts/catalog.ts`.
 | `POST /api/catalog/products/:id/photo?before=<huella o none>&type=jpeg\|png\|webp` | Nueva. El cuerpo es la imagen, cruda (`application/octet-stream`, el camino de subida de `http.ts`). `type` es lo que dice ser el archivo (`File.type`): la aplicación no manda otra cosa (R8.4). Con «Cambiar los datos de un producto» (R8.2). **Antes de leer el cuerpo:** el permiso, el límite (20 por minuto por persona) y una sola subida a la vez por persona (`429`); el producto existe (`404`) y su foto es `before` (`409 product-changed` con la de ahora, sin gastar la subida); el proceso no está lleno (`503 photos-busy`); `Content-Length` no pasa el tope de 06 · R12.1 (`413 file-too-large` con `maxMb`, el mismo código que las listas). **Después:** recibe al temporal cortando en el tope, sin datos por 30 s o pasados 180 s en total; mira los primeros 16 bytes; lo achica; guarda; hace el cambio con `before` | 1 (el producto con su foto), 1 (la fila de la foto), y el cambio: 3, como el código; más abrir y confirmar |
 | `POST /api/catalog/products/:id/photo/choose` | Nueva. `{ before: huella \| null, value: huella \| null }`: `null` es «Quitar la foto»; una huella, «Deshacer» hacia la de antes. La huella tiene que ser la de una grande que esté en `product_photos` (`400 photo-gone`), nunca la de una miniatura. Mismo permiso y mismas respuestas | 4: ver la foto, y el cambio |
 | `GET /api/catalog/photos/:sha` | Nueva. La grande o la miniatura por su huella (64 letras hexadecimales; otra cosa, `404`). **Sin consultar la base:** en el almacén de las fotos solo hay WebP armadas por el servidor, así que se sirve lo que esté; se mira que el archivo exista antes de contestar, y `404` si no. Pide la sesión (R8.6) y su límite (1.000 por minuto por persona). `image/webp`, `Content-Disposition: inline`, `Cross-Origin-Resource-Policy: same-origin`; `nosniff`, `default-src 'none'` y `no-store` ya los pone la plataforma en `/api` | Ninguna |
-| `GET /api/catalog/products/:id` | La ficha suma `photo: { sha, thumb, width, height } \| null` | Ninguna más: un `left join` nuevo en la misma consulta |
+| `GET /api/catalog/products/:id` | La ficha suma `photo: { sha, thumb, width, height } \| null` | Ninguna más: una subconsulta en la misma |
 | `GET /api/catalog/products` | Cada renglón suma `photo` (lo mismo). La página suma `noPhoto`, cuántos sin foto de todo el catálogo o de la marca (R8.7, como `noPrice`), y acepta `noPhoto=1`, que se combina con `brand` y con `show=noPrice` o `show=discontinued`. Con «Dados de baja», `discontinuedNoPhoto` | Ninguna más; con «Dados de baja», una más (la cuenta sin foto) |
 
-- **Qué dice cada error de la imagen:** los primeros bytes son de HEIC → `400 photo-heic`; son de JPEG,
-  PNG o WebP pero no los que dijo `type`, o el proceso no la pudo abrir → `400 photo-unreadable` (un
-  texto llamado `.jpg`, E60); son de otra cosa → `400 photo-format`. La aplicación no manda lo que no
-  dice ser una imagen aceptada: dice el texto de R8.4 sin subirlo.
+- **Qué dice cada error de la imagen:** los primeros bytes son de HEIC → `400 photo-heic`; no son los
+  que dijo `type` (otra imagen, un PDF o un texto llamado `.jpg`, E60), o el proceso no la pudo abrir →
+  `400 photo-unreadable`: el archivo dijo ser una imagen y no se puede leer (R8.4). La aplicación no
+  manda lo que no dice ser una imagen aceptada: dice el texto de R8.4 sin subirlo.
 - **La regla del cambio** se suma a `rules/changes.ts` como un `Change` más (`field: 'photo'`): choca
   si `before` no es la de ahora (comparada tal cual, con `null`), es `same` si no cambia, y escribe
   `{ kind: 'photo', photo }`. No lee el paso del redondeo: la foto no cambia el precio.
-- **Las consultas del producto con su foto:** `byIds`, `withSame` y `locked` suman el `left join` con
-  `product_photos`; `locked` traba con `for update of products` (PostgreSQL no traba el lado nulo de un
-  `left join`); `write` devuelve la foto con una subconsulta en el `returning`.
+- **Las consultas del producto con su foto:** las columnas del producto (`columns`) suman la foto con
+  una subconsulta a `product_photos` por la clave, la misma en `byIds`, `withSame`, `locked`, los dados
+  de baja y el `returning` de `write`; `locked` traba con `for update of p`, solo el producto.
 - **El orden al subir** (`routes/photo.ts`): lo de antes del cuerpo → recibir → los primeros bytes → el
   proceso de las fotos → mirar lo que devolvió → **la fila primero** (`insert … on conflict (sha256) do
   update set unused_since = <ahora>`; la transacción del cambio la deja nula enseguida) → **los
@@ -140,8 +142,7 @@ archivo de las listas, para controlar antes de subir.
 - `products.photo-changed` en `src/shared/audit-log/products.ts`: el producto, `change: 'added' |
   'replaced' | 'removed'` y las dos huellas (`before`, `after`), que no se muestran (R5.1, E69). En
   Quién hizo qué: «Le puso la foto», «Le cambió la foto» y «Le quitó la foto».
-- `products.photo-rejected`: quién, el producto, el motivo (`format`, `heic`, `unreadable`,
-  `too-big`, `cut`) y la huella del original, una vez por ventana por persona, como los otros
+- `products.photo-rejected`: quién, el producto, el motivo (`heic`, `unreadable`, `too-big`, `cut`) y la huella del original, una vez por ventana por persona, como los otros
   rechazos. Varias ilegibles seguidas es lo que deja quien prueba imágenes armadas.
 - Cada vez que el proceso de las fotos muere o se pasa de tiempo o de memoria, el registro del
   servidor lo dice con la huella del original.
@@ -287,7 +288,7 @@ Se miden con `pnpm perf`.
   se mide la PNG de 16 bits RGBA de costado a 50 MP; si no entra, se baja `limitInputPixels` de la PNG
   (las fotos de celular son JPEG).
 - **Subir:** una foto de celular de 3 a 6 MB, por el Wi-Fi del local, de 1 a 3 s, con su avance.
-- **La lista:** la página no suma consultas (el `left join` va en la misma); cada miniatura, un pedido
+- **La lista:** la página no suma consultas (la foto va en la misma); cada miniatura, un pedido
   sin consultas, de 6 a 9 KB; una página de 50, unos 400 KB la primera vez y nada al volver a verla.
 - **La ficha:** una imagen de unos 150 KB, pedida cuando la ficha se queda quieta 150 ms, como el
   resto de la ficha (con ↓ apretada no se piden fotos una tras otra).
@@ -309,7 +310,7 @@ Se miden con `pnpm perf`.
 |---|---|
 | E56, E57, E58 | Las rutas: subir guarda y pone la foto; `choose` con la de antes («Deshacer») y con `null` («Quitar»); la ficha con «Deshacer», y pasados los 5 s, sin cómo volver; la limpieza borra la de antes pasada la hora desde que dejó de usarse, y no antes, aunque se haya guardado hace un año |
 | E59 | El modelo: un `paste` con una imagen sube, también con texto copiado junto y el cursor en la búsqueda; uno con solo texto no hace nada; soltar un archivo sube |
-| E60, E61 | El control en el modelo (no sube) y el servidor (`413` antes de leer y mientras llega, `photo-format`, `photo-heic`, `photo-unreadable` con un texto llamado `.jpg`); 06 · E60 con el tope en 10 MB, y E61 con los rangos |
+| E60, E61 | El control en el modelo (no sube) y el servidor (`413` antes de leer y mientras llega, `photo-heic`, `photo-unreadable` con un texto o un PDF llamados `.jpg`); 06 · E60 con el tope en 10 MB, y E61 con los rangos |
 | E62 | El proceso de verdad con una JPEG de costado con ubicación en EXIF y en XMP: sale derecha, y las dos salidas sin `exif`, `xmp`, `iptc` ni `icc` |
 | E63 | La ruta sin el permiso: `403` sin leer el cuerpo, nada cambia, queda rechazado; la ficha sin acciones |
 | E64 | `search` con `noPhoto` y `noPrice` juntos, y la cuenta por marca que no cambia con los filtros; «Dados de baja» con `noPhoto` y su cuenta |

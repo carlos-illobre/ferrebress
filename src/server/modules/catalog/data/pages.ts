@@ -3,7 +3,7 @@
 // otros que tienen su código de barras (`withSame`), y los dados de baja, que no están en el índice: de a
 // páginas por su clave de orden, con cuántos hay y sus marcas, y el primero con un código
 // (`discontinuedWith`).
-import type { SameBarcode } from '@ferrebress/shared/contracts/catalog';
+import type { ProductPhoto, SameBarcode } from '@ferrebress/shared/contracts/catalog';
 import type { SearchDoc } from '@ferrebress/shared/search/index';
 import { type Kysely, sql } from 'kysely';
 import { catalogSettings } from '../settings.ts';
@@ -31,13 +31,18 @@ export type StoredProduct = {
   sale: string | null;
   discontinued: boolean;
   key: string;
+  photo: ProductPhoto | null;
 };
 
-export const columns = sql`id, supplier_code as code, barcode, barcode_manual as "barcodeManual",
-  barcode_from_list as "barcodeFromList", description, brand, unit, vat,
-  vat_manual as "vatManual", vat_from_list as "vatFromList", margin, cost::text as cost,
-  cost_supplier_id as "supplierId", raw_cents::text as raw, sale_cents::text as sale, discontinued,
-  search_key as key`;
+// Con su foto (07 · R8.1), por la clave, en la misma consulta. El producto se llama `p` en todas.
+export const columns = sql`p.id, p.supplier_code as code, p.barcode,
+  p.barcode_manual as "barcodeManual", p.barcode_from_list as "barcodeFromList", p.description,
+  p.brand, p.unit, p.vat, p.vat_manual as "vatManual", p.vat_from_list as "vatFromList", p.margin,
+  p.cost::text as cost, p.cost_supplier_id as "supplierId", p.raw_cents::text as raw,
+  p.sale_cents::text as sale, p.discontinued, p.search_key as key,
+  (select json_build_object('sha', encode(f.sha256, 'hex'), 'thumb', encode(f.thumb_sha256, 'hex'),
+    'width', f.width, 'height', f.height)
+   from catalog.product_photos f where f.sha256 = p.photo) as photo`;
 
 type DocRow = Omit<SearchDoc, 'codes'> & {
   code: string;
@@ -57,6 +62,8 @@ export type DiscontinuedPage = {
   // La clave del código de barras escrito entero, si lo es (07 · R3.2).
   barcodeKey: string | null;
   brandKey: string | undefined;
+  // Solo los que no tienen foto (R8.7).
+  noPhoto: boolean;
   limit: number;
 };
 
@@ -82,7 +89,7 @@ const reads = (db: Db) => ({
   async byIds(ids: readonly string[]): Promise<StoredProduct[]> {
     if (ids.length === 0) return [];
     const { rows } = await sql<StoredProduct>`
-      select ${columns} from catalog.products where id = any(${ids}::uuid[])`.execute(db);
+      select ${columns} from catalog.products p where id = any(${ids}::uuid[])`.execute(db);
     const order = new Map(ids.map((id, i) => [id, i]));
     return rows.sort((a, b) => (order.get(a.id) as number) - (order.get(b.id) as number));
   },
@@ -108,7 +115,7 @@ const reads = (db: Db) => ({
   // Uno, para cambiarlo, con la fila trabada.
   async locked(id: string): Promise<StoredProduct | undefined> {
     const { rows } = await sql<StoredProduct>`
-      select ${columns} from catalog.products where id = ${id} for update`.execute(db);
+      select ${columns} from catalog.products p where id = ${id} for update of p`.execute(db);
     return rows[0];
   },
 });
@@ -119,6 +126,7 @@ const discontinuedReads = (db: Db) => ({
   // la descripción, la marca o el código, y la marca. Uno de más dice si hay más.
   async discontinued(page: DiscontinuedPage) {
     const { after, words, barcodeKey, brandKey, limit } = page;
+    const noPhoto = page.noPhoto ? sql`and photo is null` : sql``;
     const from = after
       ? sql`and (search_key collate "C", id) > (${after.key}, ${after.id}::uuid)`
       : sql``;
@@ -129,8 +137,8 @@ const discontinuedReads = (db: Db) => ({
     const byBarcode = barcodeKey === null ? sql`` : sql`or barcode_key = ${barcodeKey}`;
     const brand = brandKey === undefined ? sql`` : sql`and brand_key = ${brandKey}`;
     const { rows } = await sql<StoredProduct>`
-      select ${columns} from catalog.products where discontinued ${from} and (${matches} ${byBarcode})
-        ${brand}
+      select ${columns} from catalog.products p
+      where discontinued ${from} and (${matches} ${byBarcode}) ${brand} ${noPhoto}
       order by search_key collate "C", id limit ${limit + 1}`.execute(db);
     return rows;
   },
@@ -144,12 +152,16 @@ const discontinuedReads = (db: Db) => ({
     return rows[0];
   },
 
-  // Cuántos dados de baja hay, con la marca si hay (E38).
-  async discontinuedCount(brandKey: string | undefined): Promise<number> {
+  // Cuántos dados de baja hay, con la marca si hay (E38), y cuántos de ellos sin foto (R8.7).
+  async discontinuedCount(
+    brandKey: string | undefined,
+  ): Promise<{ total: number; noPhoto: number }> {
     const brand = brandKey === undefined ? sql`` : sql`and brand_key = ${brandKey}`;
-    const { rows } = await sql<{ count: string }>`
-      select count(*) as count from catalog.products where discontinued ${brand}`.execute(db);
-    return Number((rows[0] as { count: string }).count);
+    const { rows } = await sql<{ total: string; noPhoto: string }>`
+      select count(*) as total, count(*) filter (where photo is null) as "noPhoto"
+      from catalog.products where discontinued ${brand}`.execute(db);
+    const row = rows[0] as { total: string; noPhoto: string };
+    return { total: Number(row.total), noPhoto: Number(row.noPhoto) };
   },
 
   // Las marcas de los dados de baja que empiezan con lo escrito, como mucho `max`.

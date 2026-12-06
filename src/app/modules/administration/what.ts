@@ -66,4 +66,16 @@ export const what: Record<SettingKey | 'zone', Words> = {
     long: 'El archivo de una lista que nunca se aplicó se borra pasados estos días',
     short: 'Se borran pasados los días',
   },
+  photoMaxMb: {
+    long: 'El archivo más grande que se acepta como foto de un producto',
+    short: 'El archivo más grande',
+  },
+  photoLargePx: {
+    long: 'El lado más largo de la foto de la ficha; vale desde la foto siguiente que se pone',
+    short: 'El lado más largo',
+  },
+  photoThumbPx: {
+    long: 'El lado de la miniatura de la lista; vale desde la foto siguiente que se pone',
+    short: 'El lado del cuadrado',
+  },
 };

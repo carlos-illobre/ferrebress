@@ -70,8 +70,16 @@ export type AdministrationErrorCode =
 // Las anomalías (06 · R9): otro la cambió antes.
 export type AnomaliesErrorCode = 'anomaly-changed';
 
-// El catálogo (capítulo 07): el código de barras cargado a mano no es de 4 a 32 letras y números.
-export type CatalogErrorCode = 'invalid-barcode';
+// El catálogo (capítulo 07): el código de barras cargado a mano no es de 4 a 32 letras y números; la
+// foto es HEIC o no se puede leer (R8.4); la foto elegida ya no está; el proceso de las fotos está
+// lleno, o la misma persona ya está subiendo otra.
+export type CatalogErrorCode =
+  | 'invalid-barcode'
+  | 'photo-heic'
+  | 'photo-unreadable'
+  | 'photo-gone'
+  | 'photos-busy'
+  | 'photo-uploading';
 
 // Las listas de precios (capítulo 08): un dato que no vale, el nombre de otro, otro lo cambió antes,
 // lo que cambia costos se confirma, una lista se está aplicando y el recálculo falló.

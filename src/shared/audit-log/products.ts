@@ -1,5 +1,6 @@
 // Los tipos de acción del catálogo (capítulo 07, R5.1) en Quién hizo qué: el margen, la unidad, el IVA
-// y el código de barras de un producto, con el valor de antes y el de después.
+// y el código de barras de un producto, con el valor de antes y el de después; su foto, con las dos
+// huellas guardadas y sin mostrarlas (R8.2, E69); y una foto rechazada, con el motivo.
 import { centsText } from '../money/money.ts';
 import { type Entry, named, text, thing } from './kinds.ts';
 
@@ -7,6 +8,18 @@ const percent = (raw: unknown) => (typeof raw === 'number' ? `${raw} %` : 'sin m
 const vat = (raw: unknown) => `${(Number(raw) / 10).toLocaleString('es-AR')} %`;
 const barcode = (raw: unknown) => (typeof raw === 'string' ? raw : 'sin código');
 const price = (raw: unknown) => (typeof raw === 'string' ? centsText(BigInt(raw)) : 'sin precio');
+
+const photoChanges: Record<string, string> = {
+  added: 'Le puso la foto',
+  replaced: 'Le cambió la foto',
+  removed: 'Le quitó la foto',
+};
+const photoReasons: Record<string, string> = {
+  heic: 'era HEIC',
+  unreadable: 'no se pudo abrir',
+  'too-big': 'pesaba más que el máximo',
+  cut: 'la subida se cortó',
+};
 
 type Shown = { changes: Record<string, { before?: unknown; after?: unknown } | undefined> };
 const change = (e: Shown, field: string, shown: (raw: unknown) => string) =>
@@ -68,6 +81,31 @@ export const productsTypes = {
       named(e, 'product', 'un producto'),
       text(': '),
       change(e, 'barcode', barcode),
+    ],
+  },
+  'products.photo-changed': {
+    group: 'catalog',
+    tone: 'plain',
+    icon: 'image',
+    name: 'Cambió la foto de un producto',
+    shows: [],
+    says: (e) => [
+      text(`${photoChanges[String(e.data.change)] ?? 'Le cambió la foto'} a `),
+      named(e, 'product', 'un producto'),
+    ],
+  },
+  'products.photo-rejected': {
+    group: 'refused',
+    tone: 'amber',
+    icon: 'image-off',
+    name: 'Se rechazó una foto',
+    shows: [],
+    says: (e) => [
+      text('Quiso ponerle a '),
+      named(e, 'product', 'un producto'),
+      text(
+        ` una foto que no se aceptó: ${photoReasons[String(e.data.reason)] ?? 'no se pudo usar'}`,
+      ),
     ],
   },
 } satisfies Record<string, Entry>;

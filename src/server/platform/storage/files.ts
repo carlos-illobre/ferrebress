@@ -11,8 +11,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 export type Stored = { sha256: string; size: number };
-// Lo recibido, en el disco hasta que se lo borra.
-export type Received = { path: string; size: number; remove(): Promise<void> };
+// Lo recibido, en el disco hasta que se lo borra, con su huella (para anotarla, nunca para guardarlo).
+export type Received = { path: string; size: number; sha256: string; remove(): Promise<void> };
 
 export type FileStore = {
   // Guarda lo que llega; si pasa `max` bytes, no guarda nada.
@@ -103,7 +103,7 @@ export function diskFiles(dir: string): FileStore {
       const path = temporary();
       const written = await writeTo(path, chunks, max);
       if (written === 'too-big') return written;
-      return { path, size: written.size, remove: () => rm(path, { force: true }) };
+      return { path, ...written, remove: () => rm(path, { force: true }) };
     },
     clearReceived: () => rm(join(dir, 'tmp'), { recursive: true, force: true }),
     under: (name) => diskFiles(join(dir, named(name))),
