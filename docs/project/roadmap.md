@@ -190,6 +190,9 @@ No se construyen ahora; el diseño no les cierra la puerta.
   contra una IA, comparando lo que acierta con fotos reales del mostrador, el costo por foto, qué sale
   de la ferretería y qué pasa sin conexión. La foto del documento nunca se guarda: solo los datos
   leídos, que la persona confirma.
+- [ ] T143 [agente] Mandarle un correo al Administrador cuando el disco del servidor se acerca al límite
+  (el de las fotos de los productos, 07b2a: con menos de 2 GB libres no se aceptan más), antes de
+  llegar, para que lo agrande o libere lugar a tiempo.
 - [ ] T100 [carlos] Factura electrónica de ARCA.
 - [ ] T101 [carlos] Venta online, con devoluciones.
 - [ ] T102 [carlos] Licencias para otras ferreterías, cada una con su instalación.
