@@ -179,7 +179,9 @@ paralelo»).
   misma base) y los datos de partida de las pruebas de proveedores y cómo cobran.
 - [ ] T144 [agente] Confirmar que el proxy de la máquina (el HTTPS de todas las aplicaciones, ADR-011)
   acuerda las claves con X25519MLKEM768, que resiste a una computadora cuántica: así lo que se graba
-  hoy no se puede descifrar mañana. Con un Caddy reciente viene prendido; si no, actualizarlo.
+  hoy no se puede descifrar mañana. El de pruebas lo hace (Caddy 2.11.4 con Go 1.26.3, sin nada que
+  lo apague; Chrome muestra TLS 1.3 con X25519MLKEM768). Falta el dominio de producción, que no está
+  en ese Caddy.
 
 ## Tareas futuras
 
