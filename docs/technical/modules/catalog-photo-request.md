@@ -8,30 +8,36 @@ las de [07](../../chapters/07-catalog/screens.md) (la ficha) y
 ([device-link.md](device-link.md)), en el lector ([catalog-barcode.md](catalog-barcode.md), § 5), que es
 el mismo patrón, y en la foto desde el mismo dispositivo ([catalog-photo.md](catalog-photo.md)).
 
+Las revisiones: [diseño](catalog-photo-request-design-review.md) y
+[seguridad](catalog-photo-request-security-review.md); qué se hizo con cada punto, en el § 14.
+
 ## 1. La idea técnica
 
 - **Es el lector con otra respuesta.** El lector le pide al otro dispositivo un código por el espejo
   (`platform/scanner/`); el pedido de foto (`photoRequest`, glosario) le pide una imagen, con el mismo
   esquema: un valor espejado por lado (`mirrorByOwner`), un número por pedido (`nonce`), el pedido
-  abierto en la memoria de quien lo pide, el punto de enganche con el estado del otro y cerrar al
-  cambiar de pantalla. Es un servicio de la plataforma: no sabe de productos.
-- **La imagen no viaja por el espejo.** El espejo guarda valores con nombre, que se repiten en cada
-  foto del espejo (`snapshot`) y tienen su tope; una imagen de 400 KB no es un valor. Viaja por la
-  misma conexión del vínculo (el transporte, directo o por el servidor) como **un mensaje nuevo del
-  protocolo, `file`, en partes de hasta 48 KB** (en base64, 64 KB: el tope de un mensaje). Es el punto
-  de extensión previsto («un mensaje del protocolo del vínculo», diseño de 03, § 14.1), con la misma
-  confirmación que el espejo (§ 7 de 03): nada entra ni sale sin ella. El servidor, por el respaldo,
-  la reenvía como cualquier lote, sin guardarla (R10.5).
-- **El celular la achica antes de mandarla** (R10.3): `createImageBitmap` (gira según el EXIF), un
-  `canvas` del tamaño pedido y `toBlob('image/jpeg')`. El `canvas` no copia nada del archivo: sin
-  ubicación ni modelo. Una foto de 12 MP de 5 MB sale en 1.600 px y unos 300 a 500 KB.
+  abierto en la memoria de quien lo pide y el estado del otro dispositivo (`otherDevice`). Es un
+  servicio de la plataforma: no sabe de productos.
+- **La imagen no viaja por el espejo** sino por la misma conexión del vínculo, como **un mensaje nuevo
+  del protocolo, `file`, en partes de 44 KB**. El espejo guarda valores con nombre que se repiten en
+  cada foto del espejo (`snapshot`); una imagen no es un valor. Y no es un tema del canal (como lo
+  nombraba la tabla del § 14.1 de 03) porque así, con el directo, no pasa por el servidor. Lleva la
+  misma confirmación que el espejo (§ 7 de 03): nada entra ni sale sin ella. Por el respaldo, el
+  servidor la reenvía como cualquier lote, sin guardarla (R10.5).
+- **El celular la achica antes de mandarla** (R10.3) a JPEG, con el lado más largo que pide la
+  pantalla. El dibujo en un `canvas` no copia nada del archivo: sin ubicación ni modelo.
 - **La computadora la recibe como un archivo elegido:** el pedido le entrega a la pantalla un `File`
-  JPEG, y el catálogo lo sube con `startUpload` (diseño de la foto, § 5), con todo lo de b2a: el
-  control de R8.4, el avance, «Deshacer», el choque y el aviso que nombra el producto. El servidor no
-  cambia: no sabe que la foto vino del celular (R10.9).
+  JPEG, y el catálogo lo sube con `startUpload` (diseño de la foto, § 5), con todo lo de b2a. El servidor
+  no sabe que la foto vino del celular (R10.9).
+- **Es la única excepción a «lo que llega del otro nunca escribe»** (diseño de 03, § 5.3), y está
+  acotada (§ 9): solo una foto que esta computadora pidió, con un toque de la persona, por la conexión que
+  espeja, con la confirmación al día y antes de que venza el pedido; y la subida lleva `X-Pairing`, así un
+  vínculo que terminó (un celular cortado como perdido, 03 · E39b) da 409 `pairing-ended` en el servidor.
+- **Sacar la foto oculta la página del celular** (la cámara y, en Android, la galería son otra
+  aplicación), y ocultarse corta el vínculo (R6.4). El pedido lo da por hecho: el celular avisa antes de
+  abrir la cámara, la computadora sigue esperando, y la foto sale cuando vuelven a estar conectados.
 - **Sin el vínculo, el pedido no existe** (ADR-020): la plataforma no importa nada de `device-link`;
-  el vínculo llena dos puntos de enganche (el estado del otro y cómo mandarle un archivo). Sin él, la
-  ficha no ofrece «Sacar con el celular».
+  el vínculo llena los puntos de enganche. Sin él, la ficha no ofrece «Sacar con el celular».
 
 ## 2. Entidades
 
@@ -40,183 +46,282 @@ Ninguna. Nada se guarda: ni el pedido ni la imagen que viaja.
 ## 3. El servidor
 
 - **Ninguna ruta nueva.** Por el respaldo, las partes van por `POST /api/device-link/relay`, como los
-  parches.
-- **El tope de bytes del respaldo sube de 1 MB a 3 MB por minuto y por persona**
-  (`deviceLinkSettings.limits.relayKb`). Hoy una foto de 500 KB en base64 son unos 670 KB: con 1 MB no
-  entran dos seguidas, y el espejo sigue mandando lo suyo. Con 3 MB entran cuatro fotos por minuto
-  además del espejo. El de los mensajes (600 por minuto) alcanza: una foto son unos 12.
-- **Lo que pasa por el servidor sigue sin leerse ni guardarse:** el contrato de `relay` acepta
-  cualquier mensaje de hasta 64 KB, y la seguridad la pone `members.ts` en cada lote (diseño de 03,
-  § 4.3).
+  parches. El contrato de `relay` acepta hasta 100 mensajes en un cuerpo de 64 KB (`bodyLimitBytes` y el
+  de Caddy); esos topes no cambian, porque cuidan todas las rutas JSON. La parte de 44 KB está pensada para
+  entrar en un lote (§ 4).
+- **El tope de bytes del respaldo sube de 1 MB a 2 MB por minuto, por sesión**
+  (`deviceLinkSettings.limits.relayKb`). Una foto de 1.200 px pesa de 150 a 250 KB, unos 330 KB en base64:
+  con 2 MB entran unas cinco por minuto además del espejo. El de los mensajes (600 por minuto) alcanza:
+  una foto son unos 8.
+- **El canal de la computadora no se cierra por lento** con una foto: el respaldo manda un lote por vez y
+  espera la respuesta, así que en el canal no se juntan más de dos partes (unos 120 KB, debajo de los
+  256 KB de `realtimeSettings.maxPendingBytes`). Una prueba lo comprueba con la foto más grande.
+- **La seguridad la sigue poniendo `members.ts`** en cada lote (diseño de 03, § 4.3), y la subida, la
+  ruta de b2a con `X-Pairing`.
+- **Con varias copias del servidor** el respaldo pasaría a `LISTEN/NOTIFY`, que acepta unos 8 KB por
+  aviso: ni la foto del espejo ni estas partes entrarían. No pasa hoy; queda anotado en el diseño de 03.
 
 ## 4. La aplicación: el pedido de foto (03 · R10)
+
+### Los números, en `platformSettings.photoRequest`
+
+| Número | Valor | De dónde sale |
+|---|---|---|
+| `partBytes` | 45.056 (44 KB) | El mensaje entero entra en un lote del respaldo (61.440) |
+| `maxParts` | 45 | 45 × 44 KB = 1,9 MB, el tope de lo armado |
+| `quiet` | 20 s | Sin una parte nueva, la foto no llegó (R10.5) |
+| `travelMax` | 2 min | Lo más que puede durar un envío, aunque lleguen partes |
+| `waitMs` | 10 min | Lo que espera un pedido sin foto (R10.6), como el lector |
+| `maxSide` | de 320 a 2.048 | Lo que puede pedir una pantalla; el catálogo pide 1.200 |
+| `maxSourcePixels` | 50 MP | Una foto más grande no se abre en el celular |
+| `quality` | 0,85, y baja de a 0,1 hasta 0,5 | Hasta que entre en 1,9 MB |
+| `whatMax` | 160 | Lo que muestra el celular |
 
 ### El mensaje `file`, en `device-link/wire.ts`
 
 ```ts
 file: z.strictObject({
   t: oneOf(['file']),
-  nonce,                                   // el del pedido: 16 letras y números
-  part: count(0),                          // de 0 a of - 1
-  of: count(1).check(z.maximum(40)),       // 40 × 48 KB: 1,9 MB como mucho
-  data: base64.check(z.maxLength(65_536)), // 48 KB en base64
+  nonce,                         // el del pedido
+  attempt: count(1),             // el envío: cada reintento suma uno
+  part: count(0),                // de 0 a of - 1
+  of: count(1).check(z.maximum(photoRequest.maxParts)),
+  data: base64Of(photoRequest.partBytes), // hasta 60.076 letras
 }),
 ```
 
-- **Mandar** (`runtime/files.ts`, nuevo): parte los bytes en pedazos de 48 KB y manda cada uno por la
-  conexión que espeja, con `confirm.gate` como un parche. Por el directo salen seguidos (el canal de
-  datos es ordenado y confiable); por el servidor, en lotes, de a uno por vez (`relayed.ts` ya los
-  manda en orden: «la foto en partes se perdería»).
-- **Recibir:** el manejador de `file` en `runtime/messages.ts` pasa por la misma puerta que el espejo
-  (`intoMirror`: solo por la conexión que espeja y con la confirmación al día) y se lo da al punto de
-  enganche de abajo. No arma nada: arma el pedido, que sabe qué `nonce` espera.
+- **Entra en un lote:** el `file` más grande, con el sobre, son unos 60.150 bytes, debajo de los 61.440
+  de `relayed.maxBytes`, y el lote, debajo de los 64 KB del cuerpo. Una prueba arma el más grande y lo
+  comprueba.
+- **Mandar y recibir, juntos en `device-link/photo/files.ts`:** mandar parte los bytes y manda cada
+  parte por la conexión que espeja, con `confirm.gate` como un parche; recibir es el manejador de `file`
+  en `runtime/messages.ts`, que pasa por la misma puerta que el espejo (`intoMirror`: solo por la
+  conexión que espeja y con la confirmación al día) y se lo da al punto de enganche. **Las partes de un
+  `nonce` que nadie espera se tiran antes de la puerta**, así no se retienen mientras se confirma.
+- **El orden:** por el directo, el canal es ordenado y confiable (`ordered: true` en `rtc.ts`); por el
+  servidor, `relayed.ts` manda un lote por vez y el siguiente cuando contesta el anterior.
+- **El diario** anota que salió o llegó una parte de un envío, sin `data` ni `nonce`.
 
-### El punto de enganche, `platform/peer/files.ts`
+### Lo que el vínculo arregla de paso, en código común
+
+- **Lo que llega por el directo** se mide antes de `JSON.parse`: un texto de más de `maxMessageBytes` se
+  tira y se anota (`transport.ts`, `deliver`).
+- **Lo retenido por la confirmación tiene tope** (`confirm.ts`, `held`): las 45 partes de una foto más un
+  lote de parches; pasado, la conexión se cierra con `lost`.
+- **Un 429 del respaldo no corta el vínculo:** `relayed.ts` espera el `Retry-After` y reenvía el mismo
+  lote, en vez de cerrar con `lost`. La foto puede tardar más; si pasan los 20 s sin una parte, falla.
+- **Al cerrar el respaldo no salen las partes pendientes:** solo los mensajes de control (el adiós, la
+  pausa). Una foto cortada por ocultar la página no gasta datos que ya no sirven.
+- **El dueño gana en su propio valor** (`mirror/by-owner.ts`): si la foto del espejo del otro trae un
+  valor distinto en la clave de este lado, el dueño lo vuelve a escribir con un reloj más alto. Hoy, al
+  reconectar, la foto del espejo de la computadora pisa el valor del celular, y lo que el celular escribió
+  estando oculto no llegaría nunca. Le sirve también al lector.
+
+### Los puntos de enganche, en `platform/peer/`
 
 ```ts
+// other.ts: el estado del otro dispositivo, el mismo para el lector y para la foto
+// (antes `scannerPeer`, en platform/scanner/peer.ts).
+export const otherDevice = createStore<OtherDevice>({ kind: 'none' });
+
+// files.ts: mandar y recibir archivos con el otro.
 export type PeerFiles = {
-  send(nonce: string, bytes: Uint8Array): boolean;           // false: sin conexión con el otro
-  onPart(listener: (part: FilePart) => void): () => void;
+  side: 'phone' | 'computer';                                       // el de este, según el vínculo
+  send(nonce: string, attempt: number, bytes: Uint8Array): boolean; // false: sin conexión
+  expect(nonce: string | null, listener?: (part: FilePart) => void): void;
 };
 export const peerFiles = createStore<PeerFiles | undefined>(undefined);
 ```
 
-Lo llena el vínculo mientras está vivo (`device-link/photo/files.ts`), como llena `scannerPeer`. **El
-estado del otro es el mismo para el lector y para la foto:** `scannerPeer` pasa a llamarse
-`otherDevice` (`platform/peer/other.ts`), con el mismo `{ kind, link?, resume? }`, y los dos servicios
-lo leen.
+Los llena el vínculo mientras está vivo (`device-link/photo/`). **El lado sale del vínculo**, no del
+navegador: pide la computadora del vínculo y saca la foto su celular. La computadora no muestra un pedido
+que venga del celular, y el celular no acepta partes.
 
 ### El pedido, `platform/photo-request/`
 
-Un servicio de la plataforma como el lector (`createPhotoRequest(deps)`, que no importa nada de la
-aplicación, y `photo-request.ts`, el de Ferrebress, armado con `isPhone`, `otherDevice`, `peerFiles`,
-el router y `platformSettings.photoRequest`). Arranca con la aplicación, una sola vez.
+Un servicio de la plataforma como el lector: `createPhotoRequest(deps)`, que no importa nada de la
+aplicación, y `photo-request.ts`, el de Ferrebress, armado con `otherDevice`, `peerFiles`, el router, la
+persona de la sesión y `platformSettings.photoRequest`. Arranca con la aplicación, una sola vez.
 
-- **Pedir:** `photoRequest.open({ place, what, maxSide }, onPhoto)` desde el modelo de una pantalla.
-  `place` lo elige la pantalla (`catalog.photo:<id>`) y no lo entiende el servicio; `what` es el texto
-  que muestra el celular («de Martillo carpintero», hasta 120 letras); `maxSide`, el lado más largo
-  (de 320 a 4.096 px; el catálogo pide 1.600). Un pedido abierto por dispositivo (R10.8): mientras
-  hay uno, `open` no hace nada y la pantalla tiene su botón apagado (`photoRequest.busy`).
-- **Lo que se espeja,** con `mirrorByOwner` (clave `photo-request`, un valor por lado, esquema
-  estricto):
-  `{ ask: { nonce, place, what, maxSide } | null, sending: { nonce, of } | null, got: { nonce, parts } | null, failed: nonce | null, cancel: nonce | null }`.
-  - quien pide escribe `ask` y, mientras recibe, `got` (cuántas partes llegaron: es el avance que ven
-    los dos, R10.3);
-  - quien saca la foto escribe `sending` al empezar a mandar (cuántas partes son), `cancel` si cancela;
-  - `failed` lo escribe quien pide, si la foto no llegó entera (R10.5).
-- **El pedido abierto vive fuera del espejo,** en la memoria de quien lo pide: `{ nonce, place,
-  onPhoto, parts }`. Una parte se usa solo si trae ese `nonce` y llega con el otro conectado
-  (`otherDevice` en `connected`); una parte repetida o fuera de rango no cuenta.
-- **Armar:** con las `of` partes, los bytes juntos tienen que empezar como JPEG (`FF D8 FF`) y pesar
-  menos de 1,9 MB; si no, es `failed`. Bien armada, `onPhoto(new File([bytes], 'celular.jpg', { type:
-  'image/jpeg' }))` y el pedido se cierra en los dos (`ask` en nada).
-- **No llegó entera** (R10.5): si se cierra la conexión, o pasan 20 s sin una parte nueva con
-  `sending` puesto, quien pide tira lo que tenía, escribe `failed` y **deja `ask` como estaba**: el
-  celular dice «No llegó la foto. Probá de nuevo.» y sigue con el pedido abierto (E63). Un `sending`
-  nuevo del mismo pedido empieza de cero.
-- **Cerrar:** «Cancelar» o Esc en quien pide pone `ask` en nada; en el otro, `cancel` con ese `nonce`.
-  **Cambiar de pantalla cierra el pedido** (R10.7), salvo que ya esté llegando (`sending` puesto): una
-  foto en camino termina y llega a `onPhoto`, que la pantalla dejó registrado al pedirla (E73). Un
-  pedido que espera vence a los `photoRequest.waitMs` (10 minutos, R10.6).
-- **El celular, al recibir un `ask`:** lo muestra (`asked`) con «Sacar la foto», «Elegir de la
-  galería» y «Cancelar». Con la foto elegida: la mira (§ abajo), la achica, escribe `sending` y la
-  manda con `peerFiles.send`. Mientras manda, el avance sale del `got` del otro, así los dos dicen lo
-  mismo.
-- **Si el teléfono recarga la página** al volver de la cámara (R10.2, E67): el `ask` sigue en el
-  valor de la computadora y llega con la foto del espejo; el celular lo vuelve a mostrar. Lo que no se
-  guarda es la foto sacada: hay que sacarla otra vez.
+**Lo que se espeja,** con `mirrorByOwner` (clave `photo-request`, un valor por lado, esquema estricto):
 
-### Achicar en el celular, `platform/images/shrink.ts`
+```ts
+// La computadora
+{ ask: { nonce, what, maxSide } | null,
+  got: { nonce, attempt, parts, of } | null,   // el avance que ven los dos
+  failed: { nonce, attempt } | null }
+// El celular
+{ seen: nonce | null,                          // lo mostró
+  camera: nonce | null,                        // abrió la cámara o la galería
+  cancel: nonce | null }
+```
 
-- **Qué acepta** (R10.4): mira los primeros 16 bytes del archivo (las mismas firmas del servidor:
-  JPEG, PNG, WebP; HEIC aparte). HEIC dice «Ese formato no se puede usar: sacala con la cámara»; otra
-  cosa, «Una foto JPEG, PNG o WebP». El pedido sigue abierto.
-- **Cómo:** `createImageBitmap(file, { imageOrientation: 'from-image' })`, el lado más largo a
-  `maxSide` (una más chica no se agranda), `OffscreenCanvas` (o `canvas` donde no lo hay) y
-  `convertToBlob({ type: 'image/jpeg', quality: 0.85 })`. Si pasa de 1,9 MB (no pasa con 1.600 px),
-  baja la calidad de a 0,1 hasta 0,5. Si el navegador no la puede abrir, dice «No se pudo leer la foto».
-- **Memoria:** una de 12 MP abierta son unos 48 MB, un rato; el bitmap se cierra (`close()`) apenas
-  se dibuja.
+**En la computadora:**
+
+- **Pedir:** `photoRequest.open({ what, maxSide }, onPhoto)` desde el modelo de una pantalla. `what` es
+  el texto que muestra el celular; el servicio le saca los caracteres de control y de dirección del texto
+  y lo recorta a 160 letras con «…». Un pedido abierto por dispositivo (R10.8): mientras hay uno,
+  `photoRequest.busy` es verdadero y `open` no hace nada. Escribe `ask` y llama a
+  `peerFiles.expect(nonce)`.
+- **El pedido abierto vive en su memoria:** `{ nonce, onPhoto, openedAt, travel? }`. `travel` es el
+  envío que está llegando: `{ attempt, of, parts, since, last }`.
+- **Recibir:** una parte cuenta solo con ese `nonce`, con el otro conectado y antes de que venza el
+  pedido. Una de un `attempt` más nuevo tira el envío anterior y empieza otro (libera la memoria y borra
+  `failed`); una de un `attempt` más viejo, repetida, fuera de rango o con otro `of` que la primera del
+  envío no cuenta (la última hace fallar el envío). La memoria que se reserva es la de las partes que
+  llegaron, no la que dice `of`. Escribe `got` a cada parte.
+- **Armar:** con las `of` partes, los bytes tienen que ser JPEG (`sniff`, abajo) y pesar menos de
+  1,9 MB; si no, el envío falla. Bien armada, `onPhoto(new File([bytes], 'celular.jpg', { type:
+  'image/jpeg' }))` y el pedido se cierra (`ask` en nada, `peerFiles.expect(null)`).
+- **No llegó entera** (R10.5): se cierra la conexión, pasan 20 s sin una parte nueva o el envío pasa los
+  2 minutos. Tira lo que tenía, escribe `failed` y **deja `ask` como estaba**, salvo que la pantalla ya
+  haya cambiado (abajo): entonces cierra el pedido.
+- **Cerrar:** «Cancelar» o Esc ponen `ask` en nada; un `cancel` del celular con ese `nonce`, lo mismo.
+  **Cambiar de pantalla cierra el pedido que espera** (R10.7); si ya está llegando (`travel` puesto), la
+  foto termina y llega a `onPhoto`, que la pantalla dejó registrado al pedirla (E73). Si esa foto falla,
+  el pedido se cierra: ya no hay pantalla para la que reintentar. **Vence** a los 10 minutos sin envío;
+  uno en camino no lo corta el vencimiento, solo sus 2 minutos.
+- **Cambiar la persona** (salir y entrar otra en la misma pestaña, 01 · E11) cierra el pedido, como
+  cambiar de pantalla, y no entrega nada.
+
+**En el celular:**
+
+- **Al recibir un `ask`** de su computadora (el lado del vínculo), lo muestra (`asked`) y escribe `seen`.
+  Cambiar de pantalla en el celular no lo cierra: el pedido es de la computadora.
+- **Antes de abrir la cámara o la galería** escribe `camera` con el `nonce`. Con la página oculta el
+  vínculo se corta; al volver, se reconecta solo, y la foto del espejo trae el `ask` (y, por el arreglo del
+  dueño, la computadora recibe `camera` aunque se haya escrito al ocultarse).
+- **Con la foto elegida:** la mira, la achica y la **guarda en memoria hasta que `otherDevice` esté en
+  `connected` con el pedido todavía abierto**; ahí la manda con un `attempt` nuevo. Si el pedido ya no
+  está (se canceló o venció), la tira sin mandar (E64). Si se recargó la página (R10.2, E67), el `ask`
+  vuelve con la foto del espejo y se muestra de nuevo; la foto sacada se perdió y hay que sacarla otra vez.
+- **Mientras manda,** el avance sale del `got` de la computadora. **Decide solo que no llegó:** si se
+  corta la conexión mientras manda, si `send` devuelve `false` o si pasan 20 s sin que `got` avance, dice
+  «No llegó la foto. Probá de nuevo.» y sigue con el pedido abierto (E63), sin esperar el `failed` de la
+  computadora, que con la conexión cortada no le llega. Un `failed` del envío de ahora dice lo mismo.
+- **«Cancelar»** escribe `cancel` y cierra la hoja; una foto que ya sale termina igual (R10.7).
+- **Con el lector abierto a la vez,** las dos hojas no se pisan: la última que se abrió queda encima, y
+  cerrar una deja ver la otra.
+
+### Achicar en el celular, `platform/images/`
+
+- **`sniff`** pasa de `server/platform/images/sniff.ts` a `src/shared/` (constitución XII.3): las firmas
+  de JPEG, PNG, WebP y HEIC, una sola vez para el servidor, el celular y el armado de la computadora.
+- **`shrink.ts`, puro:** qué acepta (R10.4: HEIC dice «Ese formato no se puede usar: sacala con la
+  cámara»; otra cosa, «Una foto JPEG, PNG o WebP»), las medidas de destino, el tope de píxeles de origen
+  y el lazo de la calidad. Las medidas de origen salen de la cabecera del archivo, antes de abrirlo: más
+  de 50 MP dice «La foto es demasiado grande». Si después de 0,5 sigue pasando 1,9 MB, «No se pudo
+  achicar la foto». En todos los casos el pedido sigue abierto.
+- **`canvas.ts`, el adaptador del navegador:** `createImageBitmap(file, { imageOrientation:
+  'from-image', resizeWidth, resizeHeight })`, que en Chrome decodifica ya achicado,
+  `OffscreenCanvas` (o `canvas`) y `convertToBlob({ type: 'image/jpeg', quality })`; cierra el bitmap
+  apenas lo dibuja. Si el navegador no la puede abrir, «No se pudo leer la foto». Va en la lista de
+  ADR-005 de lo que solo habla con el navegador, y se prueba en las capturas.
+- **Base64,** una sola vez en `platform/bytes.ts` (a base64 y de base64, por tramos), que usan también
+  las tres conversiones que hoy están repetidas; el esquema `base64Of(bytes)`, en `platform/schema.ts`.
 
 ### Qué ve cada lado, `platform/photo-request/view.ts` (puro)
 
 | Estado | Cuándo | Qué muestra |
 |---|---|---|
 | `closed` | Nadie pidió | Nada |
-| `asked` | El celular, con un pedido de la computadora | «La computadora quiere una foto» + `what`, «Sacar la foto», «Elegir de la galería», «Cancelar» |
+| `asked` | El celular, con un pedido de su computadora | «La computadora quiere una foto» + `what`, «Sacar la foto», «Elegir de la galería», «Cancelar» |
 | `shrinking` | El celular, achicando | «Preparando la foto…» |
-| `sending` | Los dos, mientras viaja | «Mandando la foto… 40 %» (de `got`) |
-| `failed` | Los dos, con `failed` del pedido de ahora | «No llegó la foto. Probá de nuevo.»; en el celular, además lo de `asked` |
-| `refused` | El celular, si la foto no sirve | El mensaje de R10.4 y lo de `asked` |
-| `remote` | La computadora, con su pedido y el celular conectado | «Esperando la foto del celular…» y «Cancelar» |
-| `waiting` | La computadora, vinculada sin conectar | «Abrí Ferrebress en el celular» y «Cancelar»; el pedido sigue |
+| `connecting` | El celular, con la foto lista y sin conexión con la computadora | «Conectando con la computadora…» y «Cancelar» |
+| `sending` | Los dos, mientras viaja | «Mandando la foto… 40 %» (de `got`); en la computadora, con «Cancelar» |
+| `failed` | Los dos, con el envío de ahora fallado | «No llegó la foto. Probá de nuevo.»; en el celular, además lo de `asked`; en la computadora, con «Cancelar» |
+| `refused` | El celular, si la foto no sirve | El mensaje de R10.4 o del tamaño, y lo de `asked` |
+| `remote` | La computadora, con su pedido y el celular conectado, o con el celular oculto después de `camera` | «Esperando la foto del celular…» y «Cancelar» |
+| `waiting` | La computadora, vinculada sin conectar (sin `camera` de este pedido) | «Abrí Ferrebress en el celular» y «Cancelar»; el pedido sigue |
 | `paused` | La computadora, con el espejo en pausa | «El espejo está en pausa», con «Reanudar» y «Cancelar» |
 | `unlinked` | La computadora, sin celular vinculado | Que la foto se saca con el celular, «Vincular el celular» y «Cerrar» |
 
 - **La hoja es del marco,** como la del lector: su modelo (`frame/photo-request/use-photo-request.ts`)
   y sus textos (`frame/photo-request/texts.ts`), largos en la computadora y cortos en el celular. Se
   monta una vez, en el marco.
-- **La cámara es la propia del teléfono** (R10.2): dos `<input type="file">` en la vista, uno con
-  `capture="environment"`; el archivo elegido va al modelo, como en b2a.
+- **En la computadora no es modal:** una franja sobre la pantalla, que deja usar la ficha y el teclado;
+  Esc la cancela cuando tiene el foco.
+- **La cámara es la propia del teléfono** (R10.2): «Sacar la foto» y «Elegir de la galería» son una pieza
+  de `ui/` (`PhotoInputs`), la misma que usa la ficha en b2a, con el mismo `accept`
+  (`image/jpeg,image/png,image/webp`, así la galería del iPhone entrega JPEG y no HEIC).
 
 ## 5. La aplicación: el catálogo (07 · R8.12)
 
 | Archivo | Qué cambia |
 |---|---|
-| `photos/photo.ts` | `photoActions` suma `fromPhone`: en la computadora, si hay vínculo (`otherDevice` distinto de `none`) |
-| `photos/use-photo.ts` | «Sacar con el celular»: `photoRequest.open({ place: 'catalog.photo:<id>', what: texts.photoOf(descripción), maxSide: 1600 }, (file) => startUpload(target, file))`, con el `target` de ese momento (el producto como se vio, con su foto para `before`). Apagado igual que las otras acciones (`canPhoto`: con conexión, con el permiso y sin otra subiendo) y mientras hay un pedido (`photoRequest.busy`) |
-| `settings.ts` | `photoRequestSide: 1600` |
+| `photos/photo.ts` | `photoActions` recibe el `kind` del otro dispositivo como dato (sigue puro) y suma `fromPhone` en la computadora (`isPhone` falso), si hay vínculo (`kind` distinto de `none`) |
+| `photos/use-photo.ts` | «Sacar con el celular»: `photoRequest.open({ what: texts.photoOf(descripción), maxSide: catalogSettings.photoRequestSide }, (file) => startUpload(targetNow(), file))` |
+| `settings.ts` | `photoRequestSide: 1200` |
 | `texts.ts` | «Sacar con el celular» |
 
-- **Elegir otro producto** cambia la dirección y cierra el pedido (R8.12, E72); si ya llegaba, la foto
-  va al producto del `target`, y el aviso lo nombra (E73), como una subida de b2a.
+- **El producto al que va:** al llegar, si el producto sigue a la vista, el renglón de ahora (así
+  `before` no choca por un cambio de los últimos 10 minutos); si no (E73), el de cuando se pidió, y el
+  aviso lo nombra, como una subida de b2a.
+- **Apagado** igual que las otras acciones (`canPhoto`: con conexión, con el permiso y sin otra subiendo)
+  y mientras hay un pedido abierto (`photoRequest.busy`).
+- **Elegir, arrastrar o pegar un archivo con un pedido abierto lo cierra:** la foto es la que se eligió.
+  Y **mientras una foto del celular está llegando** (`photoRequest.traveling`), las otras acciones de
+  foto están apagadas en todos los productos: así nunca llega cuando ya se está subiendo otra, que
+  `startUpload` no subiría.
+- **Elegir otro producto** cambia la dirección y cierra el pedido que espera (R8.12, E72).
 - **Sin conexión con el servidor,** `canPhoto` ya es falso (R8.9, E74), aunque el vínculo esté directo.
+  Una foto que llega con la conexión recién caída da «No se pudo guardar», como en b2a.
 
 ## 6. Las vistas
 
 | Archivo | Qué muestra |
 |---|---|
-| `views/basic/frame/photo-request/PhotoRequest.tsx` | Nuevo: la hoja según la vista del pedido; en la computadora, chica sobre la pantalla; en el celular, a pantalla completa, con las dos cajas de archivo escondidas |
-| `views/basic/catalog/Photo.tsx` | «Sacar con el celular» al lado de «Elegir un archivo», si el modelo lo ofrece |
+| `views/basic/frame/photo-request/PhotoRequest.tsx` | Nuevo: la hoja según la vista del pedido; en la computadora, una franja; en el celular, a pantalla completa, con `PhotoInputs` |
+| `views/basic/ui/PhotoInputs.tsx` | Nuevo: las dos cajas de archivo escondidas, sacadas de `Photo.tsx` |
+| `views/basic/catalog/Photo.tsx` | «Sacar con el celular» al lado de «Elegir un archivo», si el modelo lo ofrece; usa `PhotoInputs` |
 
 La vista no decide nada: lo que se ofrece, los textos y el avance salen del modelo (ADR-019).
 
 ## 7. El teclado
 
 - Alt + O lleva a la foto; Tab, a «Sacar con el celular» (R8.11). Sin atajo propio.
-- Con la hoja abierta en la computadora, Esc cancela el pedido (es una capa, como el lector).
+- Con la hoja de la computadora con el foco, Esc cancela el pedido.
 
 ## 8. Conexiones y lo que cambia en otros lugares
 
 - `platform/scanner/peer.ts` → `platform/peer/other.ts` (`otherDevice`), y `device-link/scanner/peer.ts`
   lo llena para los dos servicios. El lector no cambia de comportamiento.
-- `device-link/wire.ts` suma `file`; `runtime/messages.ts`, su manejador; `runtime/files.ts`, mandar.
-  Un dispositivo con la versión anterior no espeja con este (R6.7): no recibe partes que no conoce.
-- `deviceLinkSettings.limits.relayKb`: de 1.024 a 3.072 KB por minuto.
-- Ningún tema nuevo del canal: las partes por el respaldo van por el tema del vínculo, como los lotes.
+- `device-link/wire.ts` suma `file`; `runtime/messages.ts`, su manejador; `device-link/photo/`, mandar,
+  recibir y llenar `peerFiles`. Un dispositivo con la versión anterior no espeja con este (R6.7).
+- Código común: `transport.ts` (el tope al recibir), `confirm.ts` (el tope de lo retenido), `relayed.ts`
+  (el 429 y el cierre), `mirror/by-owner.ts` (el dueño gana), `shared/images/sniff.ts`,
+  `platform/bytes.ts`.
+- `deviceLinkSettings.limits.relayKb`: de 1.024 a 2.048 KB por minuto.
+- El diseño de 03 (§ 10.2, § 14.1 y § 18) y la arquitectura dicen lo de ahora: el servicio nuevo,
+  `otherDevice`, el mensaje `file` y el tope del respaldo.
 
 ## 9. Seguridad
 
-- **Qué datos toca:** una foto que saca la persona, que viaja entre sus dos dispositivos y termina en
-  un producto. No se guarda en el camino: ni en el servidor (el respaldo la reenvía), ni en el
-  celular (vive en memoria hasta mandarla).
+- **Qué datos toca:** una foto que saca la persona, que viaja entre sus dos dispositivos y termina en un
+  producto. No se guarda en el camino: ni en el servidor (el respaldo la reenvía), ni en el celular (vive
+  en memoria hasta mandarla). Sale sin metadatos (una prueba lo comprueba).
 - **Quién:** los dos dispositivos de la misma persona, vinculados y confirmados (diseño de 03, § 7).
-  Pedir y subir pide «Cambiar los datos de un producto» en la computadora; el servidor lo mira al
-  subir, como siempre.
-- **Lo que entra de afuera,** del otro dispositivo, que puede estar en manos de otro (un celular
-  perdido que todavía espeja, 03 · E39b):
-  - cada parte se valida con `wire.ts` (tamaños, `nonce`, base64) y entra solo por la conexión que
-    espeja con la confirmación al día; una parte de otro pedido, repetida o fuera de rango no cuenta;
-  - el total tiene tope (40 partes, 1,9 MB) y tiene que ser JPEG; la memoria que se reserva es la de
-    las partes que llegaron, no la que dice `of`;
-  - sin un pedido abierto, nada se arma: el celular no puede mandarle una foto a la computadora sin
-    que la pida (y la pide la persona, con un toque);
+  Pedir y subir pide «Cambiar los datos de un producto» en la computadora; el servidor lo mira al subir.
+- **La excepción a § 5.3, acotada:** lo que llega del otro escribe solo si es la foto de un pedido que
+  abrió esta computadora con un toque, de ese `nonce`, por la conexión que espeja, con la confirmación al
+  día, con el otro conectado y antes de que venza. **Lo que queda abierto:** un celular perdido que todavía
+  espeja (03 · E39b, hasta 4 minutos) puede contestar un pedido abierto con cualquier JPEG; la persona la
+  ve subir con «Deshacer», y si el vínculo ya terminó en el servidor, la subida da 409 por `X-Pairing`.
+- **Lo que entra de afuera,** del otro dispositivo:
+  - por el directo, un texto de más de 64 KB se tira antes de leerlo; lo retenido mientras se confirma
+    tiene tope; las partes de un `nonce` que nadie espera se tiran antes;
+  - cada parte se valida con `wire.ts`; las de otro envío, repetidas, fuera de rango o con otro `of` no
+    cuentan;
+  - el total tiene tope (45 partes, 1,9 MB), tiene que ser JPEG y la memoria es la de lo que llegó;
+  - un envío dura 2 minutos como mucho, y uno nuevo libera el anterior;
   - lo armado se sube como un archivo elegido: el servidor hace todo lo de b2a (las firmas, el
     contenedor que achica, los topes);
-  - `what` y `place` se validan con su esquema (largo y letras), y `what` se muestra como texto, nunca
-    como HTML.
-- **Abuso:** por el respaldo, los topes de 600 mensajes y 3 MB por minuto por persona; el de bytes
-  sube, pero el servidor no hace nada con lo que pasa salvo reenviarlo.
+  - `what` se limpia en la computadora y se muestra como texto; el celular descarta un `ask` que no
+    cumple el esquema (hasta 160 letras, sin caracteres de control ni de dirección del texto).
+- **En el celular:** se abre solo una foto de hasta 50 MP y se pide como mucho 2.048 px, así una imagen
+  enorme no tumba la pestaña.
+- **Abuso:** por el respaldo, los topes de 600 mensajes y 2 MB por minuto por sesión; pasarse demora la
+  foto, no corta el vínculo.
 - **Secretos:** ninguno nuevo.
 - **La auditoría:** nada del pedido ni de lo que viaja (R10.9); ponerle la foto al producto se anota
   como siempre (07 · R5.1, E76).
@@ -224,48 +329,85 @@ La vista no decide nada: lo que se ofrece, los textos y el avance salen del mode
 ## 10. Metas de performance
 
 - **Achicar en el celular** una foto de 12 MP: menos de 1 s en un celular de gama media.
-- **Mandar** 400 KB: por el directo, menos de 0,5 s en el Wi-Fi del local; por el servidor, unos 12
-  lotes en orden, de 1 a 3 s según la conexión. Por el servidor gasta unos 540 KB de subida en el
-  celular y otro tanto de bajada en la computadora, más la subida de la foto al guardarla: unos 1,5 MB
-  por foto en total, contra unos 15 MB sin achicar.
-- **La memoria de la computadora:** lo que llega, hasta 1,9 MB, mientras dura el pedido.
-- **Nada corre de fondo:** sin un pedido no hay temporizadores; el plazo de 20 s corre solo mientras
-  llega una foto.
+- **Mandar** 250 KB: por el directo, menos de 0,5 s en el Wi-Fi del local; por el servidor, unos 6
+  lotes en orden, de 1 a 2 s según la conexión. Por el servidor gasta unos 330 KB de subida en el celular
+  y otro tanto de bajada en la computadora, más la subida de la foto al guardarla: menos de 1 MB por foto,
+  contra unos 15 MB sin achicar.
+- **La memoria de la computadora:** lo que llega, hasta 1,9 MB, mientras dura el envío.
+- **Nada corre de fondo:** sin un pedido no hay temporizadores.
 - **Consultas:** ninguna nueva; subir la foto, las 10 de b2a.
 
 ## 11. Escenarios y pruebas
 
+Las pruebas corren en happy-dom (ADR-005), con dos espejos y dos transportes de mentira conectados.
+
 | Escenarios | Prueba |
 |---|---|
-| 03 · E59, E60, E64 | El pedido con dos espejos y dos transportes de mentira conectados: lo que ve cada lado, la foto que llega, el avance en los dos, cancelar en cada uno |
-| 03 · E61 | Por el respaldo de mentira: una foto de 5 MB se achica (con un `canvas` de mentira en jsdom; achicar de verdad, en la de capturas) y llega entera en partes en orden; el servidor real reenvía los lotes sin guardar nada (prueba de la ruta `relay` con partes) |
-| 03 · E62 | Una HEIC y un PDF elegidos: el mensaje, nada sale y el pedido sigue |
-| 03 · E63 | Cortar el transporte a la mitad, y un silencio de 20 s: `failed` en los dos, el pedido sigue abierto, y la segunda vez llega |
-| 03 · E65, E66 | `otherDevice` en `away`, `unlinked` y `paused`, como el lector; el pedido que vence a los 10 minutos |
-| 03 · E67 | Un celular que se arma de nuevo (la página recargada) recibe la foto del espejo y vuelve a mostrar el pedido |
-| 07 · E71 a E75 | La ficha con el pedido de mentira: «Sacar con el celular», la foto que llega se sube con `before`, «Deshacer», elegir otro producto antes y después de que empiece a llegar, sin conexión y sin el permiso |
+| 03 · E59, E60, E64 | Lo que ve cada lado, la foto que llega, el avance en los dos, cancelar en cada uno, la foto lista que se tira si el pedido se canceló |
+| 03 · E61 | Por el respaldo de mentira, la foto llega entera en partes en orden; la ruta `relay` real reenvía los lotes sin guardar nada, y la foto más grande no cierra el canal por lento |
+| 03 · E62 | Una HEIC, un PDF, una de 60 MP: el mensaje, nada sale y el pedido sigue |
+| 03 · E63 | Cortar el transporte a la mitad, un silencio de 20 s, un envío de más de 2 minutos: el celular lo dice solo, la computadora escribe `failed`, el pedido sigue y la segunda vez llega |
+| 03 · E65, E66 | `otherDevice` en `away`, `unlinked` y `paused`; el pedido que vence a los 10 minutos, y uno en camino que no vence |
+| 03 · E67 | Un celular que se arma de nuevo recibe la foto del espejo y vuelve a mostrar el pedido |
+| La cámara | `tabAway('hidden')` entre elegir y mandar, por el directo dormido y por el servidor: la computadora sigue en `remote`, el celular espera la conexión y manda |
+| El dueño gana | La foto del espejo de la computadora con un valor viejo del celular: el celular lo vuelve a escribir (`by-owner.ts`) |
+| Los topes | El `file` más grande entra en un lote y en el cuerpo; un 429 demora el lote sin cerrar; al cerrar, las partes no salen |
+| 07 · E71 a E75 | La ficha con el pedido de mentira: «Sacar con el celular», la foto que llega se sube con el `before` de ahora, «Deshacer», elegir otro producto antes y después de que empiece a llegar, elegir un archivo con el pedido abierto, las acciones apagadas mientras llega, sin conexión y sin el permiso |
 | 07 · E76 | La auditoría de la subida: la misma de b2a (ya probada) |
-| Seguridad | Partes con otro `nonce`, repetidas, fuera de rango, con `of` de más, que no son JPEG, sin pedido abierto, por una conexión que no espeja o sin confirmar: no llegan a la pantalla; `what` con HTML se muestra como texto |
-| Capturas | La hoja en el celular (`asked`, `sending`, `failed`) y en la computadora (`remote`, `waiting`, `unlinked`); la ficha con «Sacar con el celular» |
+| Seguridad | Partes con otro `nonce`, de otro envío, repetidas, fuera de rango, con otro `of` o `of` de más, que no son JPEG, sin pedido, por una conexión que no espeja o sin confirmar, un texto de más de 64 KB por el directo, más retenidas que el tope: no llegan a la pantalla; un `ask` que viene del celular no se muestra en la computadora; `what` con HTML o con U+202E; cambiar la persona cierra el pedido; la subida con un vínculo terminado da 409; la foto sale sin EXIF; el diario no anota `data` |
+| Capturas | La hoja en el celular (`asked`, `sending`, `failed`) y en la computadora (`remote`, `waiting`, `unlinked`); la ficha con «Sacar con el celular»; achicar de verdad una JPEG con orientación |
 
-La de punta a punta con los dos dispositivos de verdad (WebRTC entre dos navegadores) se justifica
-antes de escribirla: las de arriba cubren el pedido con transportes de mentira, y el directo de verdad
-ya lo prueba el espejo.
+La de punta a punta con los dos dispositivos de verdad se justifica antes de escribirla: las de arriba
+cubren el pedido con transportes de mentira, y el directo de verdad ya lo prueba el espejo.
 
 ## 12. Tareas
 
-1. **Común:** `otherDevice` (renombrar `scannerPeer`), `peerFiles`, `platform/images/shrink.ts`, el
-   tope de bytes del respaldo.
+1. **Común:** `otherDevice`, `peerFiles`, `sniff` en `shared/`, `platform/bytes.ts`, el dueño gana en
+   `by-owner.ts`, los topes de `transport.ts` y `confirm.ts`, el 429 y el cierre de `relayed.ts`, el tope
+   de bytes del respaldo.
 2. **El vínculo:** el mensaje `file`, mandar y recibir, llenar `peerFiles` (depende de 1).
-3. **El pedido:** `platform/photo-request/` (crear, forma, vista), la hoja del marco con sus textos y
-   su vista (depende de 1).
+3. **El pedido:** `platform/photo-request/` (crear, forma, vista), achicar, `PhotoInputs`, la hoja del
+   marco con sus textos y su vista (depende de 1).
 4. **El catálogo:** «Sacar con el celular» en la ficha (depende de 3).
-5. **Capturas y documentos** (depende de 2 a 4).
+5. **Capturas y documentos:** el diseño de 03, la arquitectura y R8.12 (que cita E66 donde va E73)
+   (depende de 2 a 4).
 
 ## 13. Lo que decidió Carlos
 
 - Un solo módulo, y la foto pasa por la computadora, así el mismo servicio sirve a Compras y Tickets.
-- La cámara propia del teléfono y la galería; el celular la achica a 1.600 px para un producto.
+- La cámara propia del teléfono y la galería; el celular la achica.
 - Elegir otro producto cierra el pedido; una foto en camino llega al producto para el que se pidió.
 - Sin conexión con el servidor, «Sacar con el celular» apagado; sin atajo propio; nada a la auditoría.
 - Si no llega, el pedido sigue abierto; Esc cancela; recargar la página vuelve a mostrar el pedido.
+
+## 14. Lo que se hizo con las revisiones
+
+| Punto | Qué se hizo |
+|---|---|
+| Diseño 1, seguridad 1 | Partes de 44 KB, con su prueba; los topes de 64 KB no cambian (§ 4) |
+| Diseño 2 | `camera`, la foto en memoria hasta reconectar, `connecting`, y su prueba (§ 4) |
+| Diseño 3 | El dueño gana en `by-owner.ts` (§ 4) |
+| Diseño 4, 15, seguridad 4 | `attempt` en cada parte; sin `sending`: la computadora sabe por las partes (§ 4) |
+| Diseño 5 | El celular decide solo que no llegó (§ 4) |
+| Diseño 6 | Cambiar de pantalla en el celular no cierra el pedido (§ 4) |
+| Diseño 7, 21, seguridad 9 | `what` se limpia y se recorta en la computadora (§ 4, § 9) |
+| Diseño 8, seguridad 7 | Un 429 espera, el cierre no manda las partes, el canal lento probado, «por sesión» (§ 3, § 4) |
+| Diseño 9 | 1.200 px, a confirmar con Carlos; el tope del respaldo sube solo a 2 MB |
+| Diseño 10 | Elegir un archivo cierra el pedido; mientras llega, las otras acciones apagadas; la franja no es modal (§ 5) |
+| Diseño 11 | El `before` de ahora si el producto sigue a la vista (§ 5) |
+| Diseño 12, seguridad 3 | Cambiar la persona cierra el pedido; un `failed` con la pantalla cambiada lo cierra; 2 minutos por envío (§ 4) |
+| Diseño 13 | Los bordes del pedido, escritos (§ 4) |
+| Diseño 14, seguridad 5 | Sin `place`; el lado sale del vínculo (§ 4) |
+| Diseño 16 | Mandar y recibir juntos en `device-link/photo/files.ts` (§ 4) |
+| Diseño 17, seguridad 8 | `shrink.ts` puro y `canvas.ts` en ADR-005; los números en `platformSettings`; 2.048 px y 50 MP como mucho (§ 4) |
+| Diseño 18 | `sniff` en `shared/`; usarlo también en b2a, a confirmar con Carlos |
+| Diseño 19 | `platform/bytes.ts` y `base64Of` (§ 4) |
+| Diseño 20 | `PhotoInputs` en `ui/` (§ 6) |
+| Diseño 22 | `photo.ts` recibe el `kind`; manda `isPhone` (§ 5) |
+| Diseño 23 | La conexión caída y `LISTEN/NOTIFY`, escritos (§ 3, § 5) |
+| Diseño 24 | Las citas corregidas; la tarea 5 corrige 03, la arquitectura y R8.12 |
+| Seguridad 2 | La excepción escrita y acotada, `expect`, la prueba de 409 (§ 1, § 4, § 9) |
+| Seguridad 6 | El tope antes de leer y el de lo retenido, en código común (§ 4) |
+| Seguridad 10 | El diario sin `data` ni `nonce`; la prueba sin EXIF (§ 4, § 11) |
+| Seguridad 11 | Que la auditoría diga «desde el celular»: se le ofrece a Carlos; queda como R10.9 |
+| Seguridad 12 | Las pruebas de ataque, en § 11 |
