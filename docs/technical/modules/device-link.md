@@ -224,7 +224,7 @@ comandos. Las variantes del transporte dependen de la interfaz, no al revés.
 | `modules/device-link/state.ts` | La máquina de estados del vínculo, pura | — | Estado y evento (§ 8) | Estado y comandos |
 | `modules/device-link/runtime.ts` | Ejecutar los comandos, guardar los transportes vivos y convertir lo que pasa en eventos, en una sola fila: un evento se procesa entero, con sus comandos, antes del siguiente. Sus partes, en `runtime/`: `live` (lo vivo y las dependencias), `commands` (uno por comando), `links` (abrir, cerrar, dormir y promover conexiones), `messages` (uno por mensaje del protocolo), `mirror-port` (espejo, saludo y foto) y `topic` (el tema del vínculo) | `peer`, `mirror`, `realtime`, `api`, `confirm`, `wire` | Comandos | Eventos |
 | `modules/device-link/confirm.ts` | Que nada salga ni entre por el espejo sin una confirmación del servidor de hace menos de 4 minutos (§ 7) | `api.ts`, `mirror` | Pedidos de mandar o aplicar | Sí, no, o «esperá» |
-| `modules/device-link/wire.ts` | El protocolo del vínculo (`hello`, `bye`, `pause`, `resume`, `probe`, `give-up`) y el sobre que lleva los del espejo, validados | contrato | Texto | Mensaje tipado o «desconocido» |
+| `modules/device-link/wire.ts` | El protocolo del vínculo (`hello`, `bye`, `pause`, `resume`, `probe`, `give-up`, `file`) y el sobre que lleva los del espejo, validados | contrato | Texto | Mensaje tipado o «desconocido» |
 | `modules/device-link/journal.ts` | Anotar cada evento, sin datos personales (§ 15) | `device/storage` | Evento, estado | Las últimas 300 entradas |
 | `modules/device-link/strip.ts` | La tira del día, por persona | `server/clock` | Cada cambio de estado | Tramos y totales (R4.4) |
 | `modules/device-link/tabs.ts` | Elegir la pestaña que espeja con el candado del navegador (R6.4) | Web Locks | Toques y teclas | «Esta pestaña espeja» o «ya no» |
@@ -991,7 +991,7 @@ las claves de los límites y `recordOnce` (revisión de seguridad, 4).
   de la lista de estados de ICE. Lo que no cumple da 400 y no escribe. El navegador y el sistema de cada
   uno los pone el servidor con `deviceCodes` de las dos sesiones. Solo desde un vínculo.
 - **Los límites**, por sesión: leer un código, 10 por minuto; `signal`, 30 por minuto; `relay`, 600
-  mensajes y 1 MB por minuto; `check`, 60 por minuto; `report`, 10 por hora.
+  mensajes y 2 MB por minuto (una foto para la computadora son unos 330 KB, diseño de 07b2b, § 3); `check`, 60 por minuto; `report`, 10 por hora.
 - **Un reenvío que falla no vuelca el cuerpo** al registro: el `onError` de `http.ts` anota el error sin
   el cuerpo (una prueba lo comprueba).
 
@@ -1172,11 +1172,12 @@ pastilla del celular, en un renglón debajo del estado, muestran `useRate()` del
 
 | Qué se suma | Cómo | Qué no se toca |
 |---|---|---|
-| **Un tema del canal** (T118, la foto del celular de la etapa b) | `realtime.topic({ name, param, event, authorize, onSubscribe })`, `publish(clave, datos)` y `useTopic` en la pantalla; el contrato, en `src/shared/contracts/<módulo>.ts` | El hub, el canal, los otros temas |
+| **Un tema del canal** (T118) | `realtime.topic({ name, param, event, authorize, onSubscribe })`, `publish(clave, datos)` y `useTopic` en la pantalla; el contrato, en `src/shared/contracts/<módulo>.ts` | El hub, el canal, los otros temas |
 | **Un campo en la cabecera** | `header.contribute(letra, …)` en el servidor y `onField(letra, …)` en la aplicación | `http.ts`, `api.ts` |
 | **Lo que se espeja de una pantalla nueva** | `useMirrored(clave, inicial, esquema)` y `useMirroredQuery(…, { mode })` | El espejo y `device-link` |
 | **Un motivo de fin del vínculo** | El módulo que lo causa publica su evento; `device-link` suma una fila en `endings` en `listeners.ts` y el texto en el catálogo | Los otros fines, el módulo que publica |
 | **Un mensaje del protocolo del vínculo** | Su forma en la unión del contrato y su manejador en el mapa `handlers` de `runtime.ts` | El despachador; un dispositivo con la versión anterior lo ignora |
+| **Un servicio que le pide algo al otro dispositivo** (el lector, la foto para la computadora) | En `platform/`, sin importar el vínculo: lee `otherDevice` (`platform/peer/other.ts`), espeja un valor por lado con `mirrorByOwner` y, si manda bytes, usa `peerFiles` (`platform/peer/files.ts`, el mensaje `file` en partes de 44 KB). El vínculo los llena en `device-link/other/` | El vínculo, el espejo y los otros servicios |
 | **Lo que va en `/api/start`** | `start.contribute(nombre, …)` y la interfaz `StartExtras` | `sign-in` |
 | **Una forma de transporte** | No es un punto de extensión: sería una regla nueva (R4.1 nombra cada uno). La interfaz `Transport` sirve para probar con uno de mentira | — |
 
@@ -1373,6 +1374,7 @@ Medidos en el cable: con TCP y TLS cada paquete suma unos 60 a 90 bytes, y una c
 | Canal abierto (esperando, por el servidor, código a la vista) | Latido, unos 90 bytes de bajada y su aviso de subida | **unos 8 KB de bajada y 5 KB de subida** | Quien tiene el canal; esperando, es costo puro |
 | «Por el servidor», cada cambio | Unos 750 bytes entre los dos (POST, su respuesta, el evento de vuelta, TCP y TLS); lo escrito, junto cada 150 ms | Un toque cada 5 s: **unos 540 KB entre los dos**, más el latido | Los dos |
 | «Por el servidor», lo que trae el servidor | Cada uno lo baja comprimido: lo mismo que sin espejo | — | Cada uno |
+| Una foto para la computadora (diseño de 07b2b) | Directo: **0 bytes de internet**. Por el servidor: unos 330 KB de subida en el celular y otro tanto de bajada en la computadora | — | Cada foto que se pide |
 | `/api/start` con vínculo | 180 bytes más | — | Al abrir |
 | `l=` en la cabecera | Unos 12 bytes por respuesta, con vínculo | — | — |
 | `check` después de un `l=` nuevo | Unos 700 bytes | — | Cuando cambia el vínculo |

@@ -187,10 +187,20 @@ vínculo conectado. Cambiar de dirección lo cierra. Es genérico (`createScanne
 `create.ts`, recibe lo de la aplicación) y `scanner.ts` lo engancha a Ferrebress; la cámara
 (`platform/camera/`) tampoco lee la configuración: qué lee, su tope y sus tiempos se le pasan al
 llamarla. No sabe de productos ni del vínculo: el estado del
-otro dispositivo le llega por un punto de enganche, `scannerPeer`, que llena el vínculo
-(`modules/device-link/scanner/peer.ts`); sin el vínculo, el lector es la caja para tipear y la cámara
-de este dispositivo. La hoja del lector es del marco (`modules/frame/scanner/`) y se monta una vez,
-en él.
+otro dispositivo le llega por un punto de enganche, `otherDevice` (`platform/peer/other.ts`), que llena
+el vínculo (`modules/device-link/other/fill.ts`); sin el vínculo, el lector es la caja para tipear y la
+cámara de este dispositivo. La hoja del lector es del marco (`modules/frame/scanner/`) y se monta una
+vez, en él.
+
+**La foto para la computadora es otro servicio igual** (`platform/photo-request/`, 03 · R10): la
+computadora pide una foto (`photoRequest.open({ what, maxSide }, onPhoto)`) y el celular vinculado la
+saca o la elige, la achica en su navegador (`platform/images/`) y la manda. Se espeja con
+`mirrorByOwner`, con una sola forma para los dos lados; la imagen no va por el espejo sino por el
+mensaje `file` del vínculo, en partes de 44 KB, por el otro punto de enganche, `peerFiles`
+(`platform/peer/files.ts`, que llena `modules/device-link/other/files.ts`). Lo que llega escribe solo si
+es la foto del pedido abierto de esta computadora, y se entrega como un `File` que la pantalla sube
+como un archivo elegido. No sabe de productos; su hoja (en el celular) y su franja (en la computadora)
+son del marco (`modules/frame/photo-request/`). Diseño: [catalog-photo-request.md](modules/catalog-photo-request.md).
 
 ## Las conexiones
 

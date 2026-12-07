@@ -52,7 +52,9 @@ Ninguna. Nada se guarda: ni el pedido ni la imagen que viaja.
 - **El tope de bytes del respaldo sube de 1 MB a 2 MB por minuto, por sesión**
   (`deviceLinkSettings.limits.relayKb`). Una foto de 1.200 px pesa de 150 a 250 KB, unos 330 KB en base64:
   con 2 MB entran unas cinco por minuto además del espejo. El de los mensajes (600 por minuto) alcanza:
-  una foto son unos 8.
+  una foto son unos 8. **Una foto del tope no entra por el respaldo:** 1,9 MB son unos 2,5 MB en base64,
+  más que los 2 MB de un minuto; el servidor contesta 429, el respaldo espera y reintenta tres veces, y la
+  foto falla por silencio. Por el directo llega. Al catálogo no le pasa: pide 1.200 px.
 - **El canal de la computadora no se cierra por lento** con una foto: el respaldo manda un lote por vez y
   espera la respuesta, así que en el canal no se juntan más de dos partes (unos 120 KB, debajo de los
   256 KB de `realtimeSettings.maxPendingBytes`). Una prueba lo comprueba con la foto más grande.
@@ -93,7 +95,7 @@ file: z.strictObject({
 - **Entra en un lote:** el `file` más grande, con el sobre, son unos 60.150 bytes, debajo de los 61.440
   de `relayed.maxBytes`, y el lote, debajo de los 64 KB del cuerpo. Una prueba arma el más grande y lo
   comprueba.
-- **Mandar y recibir, juntos en `device-link/photo/files.ts`:** mandar parte los bytes y manda cada
+- **Mandar y recibir, juntos en `device-link/runtime/files.ts`:** mandar parte los bytes y manda cada
   parte por la conexión que espeja, con `confirm.gate` como un parche; recibir es el manejador de `file`
   en `runtime/messages.ts`, que pasa por la misma puerta que el espejo (`intoMirror`: solo por la
   conexión que espeja y con la confirmación al día) y se lo da al punto de enganche. **Las partes de un
@@ -104,12 +106,14 @@ file: z.strictObject({
 
 ### Lo que el vínculo arregla de paso, en código común
 
-- **Lo que llega por el directo** se mide antes de `JSON.parse`: un texto de más de `maxMessageBytes` se
-  tira y se anota (`transport.ts`, `deliver`).
-- **Lo retenido por la confirmación tiene tope** (`confirm.ts`, `held`): las 45 partes de una foto más un
-  lote de parches; pasado, la conexión se cierra con `lost`.
-- **Un 429 del respaldo no corta el vínculo:** `relayed.ts` espera el `Retry-After` y reenvía el mismo
-  lote, en vez de cerrar con `lost`. La foto puede tardar más; si pasan los 20 s sin una parte, falla.
+- **Lo que llega** se mide antes de `JSON.parse`: un texto de más de `maxMessageBytes` se tira y el
+  diario anota `too-big` (`transport.ts`, `deliver`, por el directo y por el respaldo).
+- **Lo retenido por la confirmación tiene tope** (`confirm.ts`, `held`): 128 mensajes
+  (`deviceLinkSettings.confirm.heldMax`), las 45 partes de una foto con lugar para los parches; pasado,
+  `onOverflow` cierra la conexión con `lost`.
+- **Un 429 del respaldo no corta el vínculo enseguida:** `relayed.ts` espera el `Retry-After` y reenvía
+  el mismo lote, hasta tres veces (`platformSettings.relayed.retries`); a la cuarta cierra con `lost`. La
+  foto puede tardar más; si pasan los 20 s sin una parte, falla.
 - **Al cerrar el respaldo no salen las partes pendientes:** solo los mensajes de control (el adiós, la
   pausa). Una foto cortada por ocultar la página no gasta datos que ya no sirven.
 - **El dueño gana en su propio valor** (`mirror/by-owner.ts`): si la foto del espejo del otro trae un
@@ -133,7 +137,8 @@ export type PeerFiles = {
 export const peerFiles = createStore<PeerFiles | undefined>(undefined);
 ```
 
-Los llena el vínculo mientras está vivo (`device-link/photo/`). **El lado sale del vínculo**, no del
+Los llena el vínculo mientras está vivo: `otherDevice` en `device-link/other/fill.ts` y `peerFiles` en
+`device-link/other/files.ts`. **El lado sale del vínculo**, no del
 navegador: pide la computadora del vínculo y saca la foto su celular. La computadora no muestra un pedido
 que venga del celular, y el celular no acepta partes.
 
@@ -143,24 +148,28 @@ Un servicio de la plataforma como el lector: `createPhotoRequest(deps)`, que no 
 aplicación, y `photo-request.ts`, el de Ferrebress, armado con `otherDevice`, `peerFiles`, el router, la
 persona de la sesión y `platformSettings.photoRequest`. Arranca con la aplicación, una sola vez.
 
-**Lo que se espeja,** con `mirrorByOwner` (clave `photo-request`, un valor por lado, esquema estricto):
+**Lo que se espeja,** con `mirrorByOwner` (claves `photo-request.computer` y `photo-request.phone`),
+con **una sola forma estricta para los dos lados** (`shape.ts`); cada lado llena lo suyo y deja el resto
+en nada, y lee del otro solo lo que le toca:
 
 ```ts
-// La computadora
-{ ask: { nonce, what, maxSide } | null,
+{ // Lo llena la computadora
+  ask: { nonce, what, maxSide } | null,
   got: { nonce, attempt, parts, of } | null,   // el avance que ven los dos
-  failed: { nonce, attempt } | null }
-// El celular
-{ seen: nonce | null,                          // lo mostró
+  failed: { nonce, attempt } | null,
+  // Lo llena el celular
+  seen: nonce | null,                          // lo mostró
   camera: nonce | null,                        // abrió la cámara o la galería
   cancel: nonce | null }
 ```
 
+El `nonce` es el del espejo (`platform/mirror/nonce.ts`), el mismo del lector.
+
 **En la computadora:**
 
 - **Pedir:** `photoRequest.open({ what, maxSide }, onPhoto)` desde el modelo de una pantalla. `what` es
-  el texto que muestra el celular; el servicio le saca los caracteres de control y de dirección del texto
-  y lo recorta a 160 letras con «…». Un pedido abierto por dispositivo (R10.8): mientras hay uno,
+  el texto que muestra el celular; el servicio lo limpia con `cleanText` (`shared/text/clean.ts`: sin
+  caracteres de control ni de dirección del texto) y lo recorta a 160 letras con «…». Un pedido abierto por dispositivo (R10.8): mientras hay uno,
   `photoRequest.busy` es verdadero y `open` no hace nada. Escribe `ask` y llama a
   `peerFiles.expect(nonce)`.
 - **El pedido abierto vive en su memoria:** `{ nonce, onPhoto, openedAt, travel? }`. `travel` es el
@@ -176,8 +185,9 @@ persona de la sesión y `platformSettings.photoRequest`. Arranca con la aplicaci
 - **No llegó entera** (R10.5): se cierra la conexión, pasan 20 s sin una parte nueva o el envío pasa los
   2 minutos. Tira lo que tenía, escribe `failed` y **deja `ask` como estaba**, salvo que la pantalla ya
   haya cambiado (abajo): entonces cierra el pedido.
-- **Cerrar:** «Cancelar» o Esc ponen `ask` en nada; un `cancel` del celular con ese `nonce`, lo mismo.
-  **Cambiar de pantalla cierra el pedido que espera** (R10.7); si ya está llegando (`travel` puesto), la
+- **Cerrar:** «Cancelar» o Esc en la computadora cierran el pedido y cortan la foto que esté llegando.
+  Un `cancel` del celular con ese `nonce` lo trata como cambiar de pantalla: si no llega nada lo cierra;
+  si ya está llegando, la foto termina (R10.7). **Cambiar de pantalla cierra el pedido que espera** (R10.7); si ya está llegando (`travel` puesto), la
   foto termina y llega a `onPhoto`, que la pantalla dejó registrado al pedirla (E73). Si esa foto falla,
   el pedido se cierra: ya no hay pantalla para la que reintentar. **Vence** a los 10 minutos sin envío;
   uno en camino no lo corta el vencimiento, solo sus 2 minutos.
@@ -212,11 +222,13 @@ persona de la sesión y `platformSettings.photoRequest`. Arranca con la aplicaci
   y el lazo de la calidad. Las medidas de origen salen de la cabecera del archivo, antes de abrirlo: más
   de 50 MP dice «La foto es demasiado grande». Si después de 0,5 sigue pasando 1,9 MB, «No se pudo
   achicar la foto». En todos los casos el pedido sigue abierto.
+- **Las medidas de la cabecera** las lee `dimensions.ts` (JPEG, PNG y WebP), puro.
 - **`canvas.ts`, el adaptador del navegador:** `createImageBitmap(file, { imageOrientation:
-  'from-image', resizeWidth, resizeHeight })`, que en Chrome decodifica ya achicado,
-  `OffscreenCanvas` (o `canvas`) y `convertToBlob({ type: 'image/jpeg', quality })`; cierra el bitmap
-  apenas lo dibuja. Si el navegador no la puede abrir, «No se pudo leer la foto». Va en la lista de
-  ADR-005 de lo que solo habla con el navegador, y se prueba en las capturas.
+  'from-image' })`, `OffscreenCanvas` (o `canvas`) y `convertToBlob({ type: 'image/jpeg', quality })`;
+  cierra el bitmap después de la última calidad. No pide decodificar ya achicado (`resizeWidth`): no
+  respeta la orientación en todos los navegadores, y la memoria la cuida el tope de 50 MP. Si el navegador
+  no la puede abrir, «No se pudo leer la foto». Va en la lista de ADR-005 de lo que solo habla con el
+  navegador, y lo prueba una captura con una foto de 3.000 × 2.000 que llega de 1.200 × 800.
 - **Base64,** una sola vez en `platform/bytes.ts` (a base64 y de base64, por tramos), que usan también
   las tres conversiones que hoy están repetidas; el esquema `base64Of(bytes)`, en `platform/schema.ts`.
 
@@ -225,7 +237,7 @@ persona de la sesión y `platformSettings.photoRequest`. Arranca con la aplicaci
 | Estado | Cuándo | Qué muestra |
 |---|---|---|
 | `closed` | Nadie pidió | Nada |
-| `asked` | El celular, con un pedido de su computadora | «La computadora quiere una foto» + `what`, «Sacar la foto», «Elegir de la galería», «Cancelar» |
+| `asked` | El celular, con un pedido de su computadora | Una sola frase de título, «La computadora quiere una foto» + `what` («… de Martillo carpintero»); «Sacar la foto», «Elegir de la galería», «Cancelar» |
 | `shrinking` | El celular, achicando | «Preparando la foto…» |
 | `connecting` | El celular, con la foto lista y sin conexión con la computadora | «Conectando con la computadora…» y «Cancelar» |
 | `sending` | Los dos, mientras viaja | «Mandando la foto… 40 %» (de `got`); en la computadora, con «Cancelar» |
@@ -239,20 +251,24 @@ persona de la sesión y `platformSettings.photoRequest`. Arranca con la aplicaci
 - **La hoja es del marco,** como la del lector: su modelo (`frame/photo-request/use-photo-request.ts`)
   y sus textos (`frame/photo-request/texts.ts`), largos en la computadora y cortos en el celular. Se
   monta una vez, en el marco.
-- **En la computadora no es modal:** una franja sobre la pantalla, que deja usar la ficha y el teclado;
-  Esc la cancela cuando tiene el foco.
-- **La cámara es la propia del teléfono** (R10.2): «Sacar la foto» y «Elegir de la galería» son una pieza
-  de `ui/` (`PhotoInputs`), la misma que usa la ficha en b2a, con el mismo `accept`
-  (`image/jpeg,image/png,image/webp`, así la galería del iPhone entrega JPEG y no HEIC).
+- **En la computadora no es modal:** una franja sobre la pantalla, que deja usar la ficha y el teclado.
+  Es una región del teclado (`data-region`, paquete `keyboard`): Esc con el foco adentro aprieta su
+  `[data-close]`, sin que la vista escuche teclas.
+- **La cámara es la propia del teléfono** (R10.2): «Sacar la foto» y «Elegir de la galería» son cada una
+  un `PhotoPick` de `ui/` (el botón con su caja de archivo escondida), el mismo que usa la ficha en b2a,
+  con el mismo `accept` (`photoAccept`: `image/jpeg,image/png,image/webp`, así la galería del iPhone
+  entrega JPEG y no HEIC).
 
 ## 5. La aplicación: el catálogo (07 · R8.12)
 
 | Archivo | Qué cambia |
 |---|---|
 | `photos/photo.ts` | `photoActions` recibe el `kind` del otro dispositivo como dato (sigue puro) y suma `fromPhone` en la computadora (`isPhone` falso), si hay vínculo (`kind` distinto de `none`) |
-| `photos/use-photo.ts` | «Sacar con el celular»: `photoRequest.open({ what: texts.photoOf(descripción), maxSide: catalogSettings.photoRequestSide }, (file) => startUpload(targetNow(), file))` |
+| `photos/use-photo.ts` | Apaga las acciones mientras viaja una foto; elegir un archivo cierra el pedido |
+| `photos/use-phone-photo.ts` | «Sacar con el celular»: `photoRequest.open({ what: texts.fromPhoneWhat(descripción), maxSide: catalogSettings.photoRequestSide }, (file) => startUpload(…, file))` |
+| `photos/uploads.ts` | `targetOf`: el producto al que va, de lo que muestra la ficha |
 | `settings.ts` | `photoRequestSide: 1200` |
-| `texts.ts` | «Sacar con el celular» |
+| `texts.ts` | «Sacar con el celular» y «de …» |
 
 - **El producto al que va:** al llegar, si el producto sigue a la vista, el renglón de ahora (así
   `before` no choca por un cambio de los últimos 10 minutos); si no (E73), el de cuando se pidió, y el
@@ -264,6 +280,8 @@ persona de la sesión y `platformSettings.photoRequest`. Arranca con la aplicaci
   foto están apagadas en todos los productos: así nunca llega cuando ya se está subiendo otra, que
   `startUpload` no subiría.
 - **Elegir otro producto** cambia la dirección y cierra el pedido que espera (R8.12, E72).
+- **La foto se acepta por su contenido:** `photoChecked` mira los primeros 16 bytes con `sniff`, no el
+  nombre ni el tipo que dice el navegador, en las fotos de b2a y en las del celular.
 - **Sin conexión con el servidor,** `canPhoto` ya es falso (R8.9, E74), aunque el vínculo esté directo.
   Una foto que llega con la conexión recién caída da «No se pudo guardar», como en b2a.
 
@@ -271,26 +289,26 @@ persona de la sesión y `platformSettings.photoRequest`. Arranca con la aplicaci
 
 | Archivo | Qué muestra |
 |---|---|
-| `views/basic/frame/photo-request/PhotoRequest.tsx` | Nuevo: la hoja según la vista del pedido; en la computadora, una franja; en el celular, a pantalla completa, con `PhotoInputs` |
-| `views/basic/ui/PhotoInputs.tsx` | Nuevo: las dos cajas de archivo escondidas, sacadas de `Photo.tsx` |
-| `views/basic/catalog/Photo.tsx` | «Sacar con el celular» al lado de «Elegir un archivo», si el modelo lo ofrece; usa `PhotoInputs` |
+| `views/basic/frame/photo-request/PhotoRequest.tsx` | Nuevo: la hoja según la vista del pedido; en la computadora, una franja; en el celular, a pantalla completa, con dos `PhotoPick` |
+| `views/basic/ui/photo-pick/PhotoPick.tsx` | Nuevo: un botón con su caja de archivo escondida, sacado de `Photo.tsx` |
+| `views/basic/catalog/Photo.tsx` | «Sacar con el celular» al lado de «Elegir un archivo», si el modelo lo ofrece; usa `PhotoPick` |
 
 La vista no decide nada: lo que se ofrece, los textos y el avance salen del modelo (ADR-019).
 
 ## 7. El teclado
 
 - Alt + O lleva a la foto; Tab, a «Sacar con el celular» (R8.11). Sin atajo propio.
-- Con la hoja de la computadora con el foco, Esc cancela el pedido.
+- Con la franja de la computadora con el foco, Esc cancela el pedido (`data-region`, § 4).
 
 ## 8. Conexiones y lo que cambia en otros lugares
 
-- `platform/scanner/peer.ts` → `platform/peer/other.ts` (`otherDevice`), y `device-link/scanner/peer.ts`
+- `platform/scanner/peer.ts` → `platform/peer/other.ts` (`otherDevice`), y `device-link/other/fill.ts`
   lo llena para los dos servicios. El lector no cambia de comportamiento.
-- `device-link/wire.ts` suma `file`; `runtime/messages.ts`, su manejador; `device-link/photo/`, mandar,
-  recibir y llenar `peerFiles`. Un dispositivo con la versión anterior no espeja con este (R6.7).
+- `device-link/wire.ts` suma `file`; `runtime/messages.ts`, su manejador; `runtime/files.ts`, mandar y
+  recibir; `other/files.ts`, llenar `peerFiles`. Un dispositivo con la versión anterior no espeja con este (R6.7).
 - Código común: `transport.ts` (el tope al recibir), `confirm.ts` (el tope de lo retenido), `relayed.ts`
   (el 429 y el cierre), `mirror/by-owner.ts` (el dueño gana), `shared/images/sniff.ts`,
-  `platform/bytes.ts`.
+  `platform/bytes.ts`; `nonce.ts` pasa a `platform/mirror/`; el paquete `keyboard` suma `data-region`.
 - `deviceLinkSettings.limits.relayKb`: de 1.024 a 2.048 KB por minuto.
 - El diseño de 03 (§ 10.2, § 14.1 y § 18) y la arquitectura dicen lo de ahora: el servicio nuevo,
   `otherDevice`, el mensaje `file` y el tope del respaldo.
@@ -355,7 +373,7 @@ Las pruebas corren en happy-dom (ADR-005), con dos espejos y dos transportes de 
 | 07 · E71 a E75 | La ficha con el pedido de mentira: «Sacar con el celular», la foto que llega se sube con el `before` de ahora, «Deshacer», elegir otro producto antes y después de que empiece a llegar, elegir un archivo con el pedido abierto, las acciones apagadas mientras llega, sin conexión y sin el permiso |
 | 07 · E76 | La auditoría de la subida: la misma de b2a (ya probada) |
 | Seguridad | Partes con otro `nonce`, de otro envío, repetidas, fuera de rango, con otro `of` o `of` de más, que no son JPEG, sin pedido, por una conexión que no espeja o sin confirmar, un texto de más de 64 KB por el directo, más retenidas que el tope: no llegan a la pantalla; un `ask` que viene del celular no se muestra en la computadora; `what` con HTML o con U+202E; cambiar la persona cierra el pedido; la subida con un vínculo terminado da 409; la foto sale sin EXIF; el diario no anota `data` |
-| Capturas | La hoja en el celular (`asked`, `sending`, `failed`) y en la computadora (`remote`, `waiting`, `unlinked`); la ficha con «Sacar con el celular»; achicar de verdad una JPEG con orientación |
+| Capturas | La ficha con «Sacar con el celular»; la franja `unlinked`; con la computadora y el celular vinculados en dos marcos de una página (el espejo de verdad por un directo de mentira), la franja `remote`, la hoja `asked` y una foto de 3.000 × 2.000 que llega achicada a 1.200 × 800. Los otros estados de la hoja los cubren las pruebas de la vista |
 
 La de punta a punta con los dos dispositivos de verdad se justifica antes de escribirla: las de arriba
 cubren el pedido con transportes de mentira, y el directo de verdad ya lo prueba el espejo.
@@ -366,7 +384,7 @@ cubren el pedido con transportes de mentira, y el directo de verdad ya lo prueba
    `by-owner.ts`, los topes de `transport.ts` y `confirm.ts`, el 429 y el cierre de `relayed.ts`, el tope
    de bytes del respaldo.
 2. **El vínculo:** el mensaje `file`, mandar y recibir, llenar `peerFiles` (depende de 1).
-3. **El pedido:** `platform/photo-request/` (crear, forma, vista), achicar, `PhotoInputs`, la hoja del
+3. **El pedido:** `platform/photo-request/` (crear, forma, vista), achicar, `PhotoPick`, la hoja del
    marco con sus textos y su vista (depende de 1).
 4. **El catálogo:** «Sacar con el celular» en la ficha (depende de 3).
 5. **Capturas y documentos:** el diseño de 03, la arquitectura y R8.12 (que cita E66 donde va E73)
@@ -379,7 +397,7 @@ cubren el pedido con transportes de mentira, y el directo de verdad ya lo prueba
 - Elegir otro producto cierra el pedido; una foto en camino llega al producto para el que se pidió.
 - Sin conexión con el servidor, «Sacar con el celular» apagado; sin atajo propio; nada a la auditoría.
 - Si no llega, el pedido sigue abierto; Esc cancela; recargar la página vuelve a mostrar el pedido.
-- El celular la manda a 1.200 px, no a 1.600: el servidor guarda 800, y así gasta la mitad de datos.
+- El celular la manda a 1.200 px: el servidor guarda 800, y a 1.600 gastaría el doble de datos.
 - Mientras el celular tiene la cámara abierta, la computadora sigue diciendo «Esperando la foto del
   celular…».
 - Elegir, arrastrar o pegar un archivo con el pedido abierto lo cierra; mientras llega una foto del
@@ -405,11 +423,11 @@ cubren el pedido con transportes de mentira, y el directo de verdad ya lo prueba
 | Diseño 12, seguridad 3 | Cambiar la persona cierra el pedido; un `failed` con la pantalla cambiada lo cierra; 2 minutos por envío (§ 4) |
 | Diseño 13 | Los bordes del pedido, escritos (§ 4) |
 | Diseño 14, seguridad 5 | Sin `place`; el lado sale del vínculo (§ 4) |
-| Diseño 16 | Mandar y recibir juntos en `device-link/photo/files.ts` (§ 4) |
+| Diseño 16 | Mandar y recibir juntos en `device-link/runtime/files.ts` (§ 4) |
 | Diseño 17, seguridad 8 | `shrink.ts` puro y `canvas.ts` en ADR-005; los números en `platformSettings`; 2.048 px y 50 MP como mucho (§ 4) |
 | Diseño 18 | `sniff` en `shared/`, usado también en b2a, como eligió Carlos |
 | Diseño 19 | `platform/bytes.ts` y `base64Of` (§ 4) |
-| Diseño 20 | `PhotoInputs` en `ui/` (§ 6) |
+| Diseño 20 | `PhotoPick` en `ui/` (§ 6) |
 | Diseño 22 | `photo.ts` recibe el `kind`; manda `isPhone` (§ 5) |
 | Diseño 23 | La conexión caída y `LISTEN/NOTIFY`, escritos (§ 3, § 5) |
 | Diseño 24 | Las citas corregidas; la tarea 5 corrige 03, la arquitectura y R8.12 |
