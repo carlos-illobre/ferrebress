@@ -37,6 +37,9 @@ describe('los mensajes del vínculo', () => {
     for (const bad of [
       { ...ok, data: `${full}AAAA` },
       { ...ok, data: 'no es base64' },
+      // Pasa la forma de las letras pero no se puede leer: tiraría al armar la parte.
+      { ...ok, data: 'A' },
+      { ...ok, data: 'AAAAA' },
       { ...ok, data: '' },
       { ...ok, nonce: 'CORTO' },
       { ...ok, attempt: 0 },

@@ -1,9 +1,9 @@
 // El pedido de foto (03 · R10; diseño de 07b2b, § 4), un servicio de la plataforma: una pantalla de la
 // computadora le pide una foto al celular vinculado y la recibe como un archivo elegido. No sabe de
 // productos: solo «este lado», «el otro» y para qué es la foto, en palabras de la pantalla. Lo de cada
-// lado está en computer.ts y phone.ts; lo de la aplicación (si este es el celular, cómo está el otro,
-// cómo mandarle archivos y cómo achicar) lo recibe al crearlo; el de Ferrebress se arma en
-// photo-request.ts.
+// lado está en computer.ts y phone.ts; lo de la aplicación (si este es el celular según el vínculo,
+// cómo está el otro, cómo mandarle archivos y cómo achicar) lo recibe al crearlo; el de Ferrebress se
+// arma en photo-request.ts.
 import { mirrorByOwner } from '../mirror/by-owner.ts';
 import { createStore } from '../store.ts';
 import {
@@ -59,10 +59,9 @@ function watch(ctx: Ctx, who: Who): () => void {
   };
 }
 
-// Al arrancar la aplicación: espeja con el otro y mira la pantalla, el otro y la persona.
-function start(ctx: Ctx, who: Who): () => void {
-  const phone = ctx.deps.phone();
-  const stopMirror = mirrorByOwner({
+// Espeja con el otro, del lado que es este dispositivo.
+function mirrorSide(ctx: Ctx, phone: boolean): () => void {
+  return mirrorByOwner({
     key: 'photo-request',
     sides: phone ? { mine: 'phone', other: 'computer' } : { mine: 'computer', other: 'phone' },
     schema: sharedShape,
@@ -73,11 +72,27 @@ function start(ctx: Ctx, who: Who): () => void {
       phone ? receiveFromComputer(ctx, other) : receiveFromPhone(ctx, other),
     ...(ctx.deps.mirror && { mirror: ctx.deps.mirror }),
   });
+}
+
+// Al arrancar la aplicación: espeja con el otro y mira la pantalla, el otro y la persona. El lado lo
+// da el vínculo: si cambia (otro vínculo), lo de antes se cierra y se espeja del lado nuevo.
+function start(ctx: Ctx, who: Who): () => void {
+  let phone = ctx.deps.phone();
+  let stopMirror = mirrorSide(ctx, phone);
+  const stopSide = ctx.deps.files.subscribe(() => {
+    if (ctx.deps.phone() === phone) return;
+    closeOwn(ctx);
+    dropTheirs(ctx);
+    stopMirror();
+    phone = ctx.deps.phone();
+    stopMirror = mirrorSide(ctx, phone);
+  });
   const stopWatching = watch(ctx, who);
   return () => {
     closeOwn(ctx);
     dropTheirs(ctx);
     stopWatching();
+    stopSide();
     stopMirror();
   };
 }

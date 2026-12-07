@@ -62,6 +62,8 @@ export const runners: Runners = {
   openRelayed: (live, { attempt }) => openRelayed(live, attempt),
   closeTransport: (live, { keep }) => closeTransport(live, keep === true),
   bye: (live, { why }) => {
+    // Lo que el espejo juntaba sale antes del adiós: un cambio de recién (abrir la cámara) llega.
+    live.flushCoalescing?.();
     if (byes.has(why)) live.current?.transport.send({ t: 'bye', why: why as ByeReason });
   },
   send: (live, { message }) => send(live, message),

@@ -163,6 +163,8 @@ export function openRelayed(live: Live, attempt: Attempt): void {
     },
     // Las partes de una foto que ya no va a llegar no gastan datos al cerrar (diseño de 07b2b, § 4).
     droppable: (message) => (message as { t?: unknown } | null)?.t === 'file',
+    // El adiós sale ya, antes de dejar el canal: lo que el espejo juntaba (abrir la cámara) llega.
+    urgent: (message) => (message as { t?: unknown } | null)?.t === 'bye',
     tooBig: () => live.deps.journal.note('too-big'),
     subscribe: (receive) => {
       receiver = receive as (batch: unknown[]) => void;

@@ -13,8 +13,9 @@ export function fillPeerFiles(runtime: Runtime): () => void {
     if (side === peerFiles.get()?.side) return;
     peerFiles.set(side && { side, ...runtime.files });
   };
-  fill(runtime.state.get());
-  const stop = runtime.state.subscribe(fill);
+  fill(runtime.ready.get());
+  // Después de los comandos: con «conectado», el espejo ya está enganchado y se puede mandar.
+  const stop = runtime.ready.subscribe(fill);
   return () => {
     stop();
     runtime.files.expect(null);

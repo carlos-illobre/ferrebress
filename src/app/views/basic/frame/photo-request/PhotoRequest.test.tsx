@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mirror } from '../../../../platform/mirror/registry.ts';
+import { peerFiles } from '../../../../platform/peer/files.ts';
 import { otherDevice } from '../../../../platform/peer/other.ts';
 import {
   photoRequest,
@@ -36,6 +37,7 @@ describe('la foto para la computadora', () => {
     act(() => photoRequest.close());
     act(() => stop());
     otherDevice.set({ kind: 'none' });
+    peerFiles.set(undefined);
     vi.unstubAllGlobals();
   });
 
@@ -74,6 +76,8 @@ describe('la foto para la computadora', () => {
 
   it('03 · E59, E62, E64: en el celular, para qué es, la cámara avisa, la que no sirve lo dice y cancelar lo cierra', async () => {
     vi.stubGlobal('navigator', { userAgent: iphone });
+    // El celular del vínculo.
+    peerFiles.set({ side: 'phone', send: () => true, expect: () => undefined });
     stop = start();
     otherDevice.set({ kind: 'connected' });
     render(<PhotoRequest />);

@@ -71,6 +71,8 @@ export type Live = {
   retry?: ReturnType<typeof setTimeout> | undefined;
   // Lo que junta los cambios por el servidor mientras espeja por ahí; al desconectar, se para.
   stopCoalescing?: (() => void) | undefined;
+  // Mandar ya lo que el espejo juntaba por el servidor (antes de despedirse).
+  flushCoalescing?: (() => void) | undefined;
   // El pedido de archivo que espera esta computadora, y quién recibe sus partes (diseño de 07b2b, § 4).
   files?: { nonce: string; listener: (part: FilePart) => void } | undefined;
 };

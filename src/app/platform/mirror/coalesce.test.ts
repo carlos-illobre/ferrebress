@@ -29,4 +29,16 @@ describe('juntar los cambios por el servidor (diseño de 03, § 4.3)', () => {
     vi.advanceTimersByTime(1000);
     expect(send).not.toHaveBeenCalled();
   });
+
+  it('mandarlo ya: lo que esperaba sale una vez; sin nada, no manda', () => {
+    vi.useFakeTimers();
+    const send = vi.fn();
+    const out = coalesce(send, 150);
+    out.flush();
+    out.send([patch('k', 'v', 1)]);
+    out.flush();
+    expect(send).toHaveBeenCalledWith([patch('k', 'v', 1)]);
+    vi.advanceTimersByTime(1000);
+    expect(send).toHaveBeenCalledOnce();
+  });
 });

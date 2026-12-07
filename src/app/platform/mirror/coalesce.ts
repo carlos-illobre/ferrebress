@@ -21,6 +21,12 @@ export function coalesce(send: (patches: Patch[]) => void, ms: number) {
       }
       timer ??= setTimeout(flush, ms);
     },
+    // Ya, lo que esperaba: antes de despedirse al ocultarse (abrir la cámara), así no se pierde.
+    flush(): void {
+      if (timer === undefined) return;
+      clearTimeout(timer);
+      flush();
+    },
     // Al desconectar el espejo, lo que esperaba ya no sale.
     stop(): void {
       clearTimeout(timer);

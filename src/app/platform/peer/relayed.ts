@@ -6,6 +6,8 @@
 // Si el servidor dice «muchos pedidos», espera lo que dice y manda el mismo lote, hasta tres veces:
 // pasarse del tope demora, no corta (diseño de 07b2b, § 4). Cerrarlo manda lo que quedaba pendiente,
 // salvo lo que quien lo usa dice que se puede tirar (las partes de una foto que ya no va a llegar).
+// Lo urgente (el adiós) no espera los 50 ms: sale ya, con lo que se venía juntando, antes de que quien
+// se despide deje el canal.
 import type { Json } from '../mirror/registry.ts';
 import { platformSettings } from '../settings.ts';
 import { bytesOf, createTransport } from './transport.ts';
@@ -17,6 +19,7 @@ type Options = {
   send(batch: Json[]): Promise<Sent>;
   subscribe(receive: (batch: Json[]) => void): () => void;
   droppable?: (message: Json) => boolean;
+  urgent?: (message: Json) => boolean;
   // Llegó un mensaje de más de 64 KB, que no se leyó (para el diario).
   tooBig?: () => void;
 };
@@ -58,7 +61,7 @@ async function sendWithRetries(
   return false;
 }
 
-export function createRelayed({ send, subscribe, droppable, tooBig }: Options) {
+export function createRelayed({ send, subscribe, droppable, urgent, tooBig }: Options) {
   const pending: { message: Json; bytes: number }[] = [];
   let timer: ReturnType<typeof setTimeout> | undefined;
   let sending = false;
@@ -80,8 +83,13 @@ export function createRelayed({ send, subscribe, droppable, tooBig }: Options) {
   const base = createTransport(
     'relayed',
     (text) => {
-      pending.push({ message: JSON.parse(text) as Json, bytes: bytesOf(text) });
-      if (!sending) timer ??= setTimeout(() => void flush(), platformSettings.relayed.batchMs);
+      const message = JSON.parse(text) as Json;
+      pending.push({ message, bytes: bytesOf(text) });
+      if (sending) return;
+      if (urgent?.(message)) {
+        clearTimeout(timer);
+        void flush();
+      } else timer ??= setTimeout(() => void flush(), platformSettings.relayed.batchMs);
     },
     // Al cerrar, lo que quedaba por mandar sale igual (el adiós, la pausa), sin esperar respuesta.
     () => {

@@ -18,17 +18,26 @@ import { step } from './state.ts';
 
 export type { Deps } from './runtime/live.ts';
 
-// Un paso: la máquina dice el estado y los comandos; se anota, se cambia y se corren en orden.
-async function advance(live: Live, state: Store<PairingState>, event: PairingEvent) {
+type States = { state: Store<PairingState>; ready: Store<PairingState> };
+
+// Un paso: la máquina dice el estado y los comandos; se anota, se cambia y se corren en orden. `ready`
+// cambia recién después de los comandos: «conectado» ahí quiere decir que el espejo ya está enganchado
+// y se puede mandar.
+async function advance(live: Live, { state, ready }: States, event: PairingEvent) {
   const next = step(state.get(), event);
   live.deps.journal.step(event, next.state, next.commands, next.ignored);
   state.set(next.state);
-  for (const command of next.commands) await run(live, command);
+  try {
+    for (const command of next.commands) await run(live, command);
+  } finally {
+    ready.set(state.get());
+  }
   // Una oferta que llegó antes que el celular la esperara.
   answerOffer(live);
 }
 
-function createLive(deps: Deps, state: Store<PairingState>): Live {
+function createLive(deps: Deps, states: States): Live {
+  const { state } = states;
   let queue = Promise.resolve();
   const live = {
     deps,
@@ -41,7 +50,7 @@ function createLive(deps: Deps, state: Store<PairingState>): Live {
         deps.journal.note('error', { what: String(error).slice(0, 80) });
       });
     },
-    dispatch: (event: PairingEvent) => live.enqueue(() => advance(live, state, event)),
+    dispatch: (event: PairingEvent) => live.enqueue(() => advance(live, states, event)),
     async check() {
       const result = await deps.api<CheckResponse>('/api/device-link/check');
       if (result.ok) live.dispatch({ type: 'serverSaid', pairing: result.data.pairing ?? null });
@@ -76,13 +85,16 @@ function pairingChanged(live: Live): void {
 
 export function createRuntime(deps: Deps) {
   const state = createStore<PairingState>({ kind: 'asleep' });
-  const live = createLive(deps, state);
+  const ready = createStore<PairingState>({ kind: 'asleep' });
+  const live = createLive(deps, { state, ready });
   // Hay internet según el último pedido al servidor, no según el navegador (§ 8.5).
   const stopOnline = deps.online.subscribe((online) =>
     live.dispatch({ type: online ? 'internetBack' : 'internetLost' }),
   );
   return {
     state,
+    // El estado después de sus comandos: lo que miran los servicios que mandan por el vínculo.
+    ready,
     dispatch: live.dispatch,
     check: live.check,
     pairingChanged: () => pairingChanged(live),

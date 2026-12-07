@@ -83,6 +83,7 @@ export type MirroredValue<T extends Json> = {
 type State = {
   // Mientras se aplica algo que llegó del otro: ninguna escritura sale (§ 5.3).
   applying: boolean;
+  adopting: boolean;
   entries: Map<string, Entry>;
   inbox: ReturnType<typeof createInbox>;
   clock: number;
@@ -177,13 +178,18 @@ function snapshot(state: State, above: number, withQueries: boolean): Patch[] {
 
 // Tomar la foto del que manda: lo que no trae vuelve a su valor inicial.
 function adopt(state: State, photo: Patch[]): void {
-  const keys = new Set(photo.map((patch) => patch.k));
-  for (const [key, entry] of state.entries)
-    if (!keys.has(key) && !key.startsWith('q:')) {
-      state.clock += 1;
-      write(state, entry, { k: key, v: entry.initial, c: state.clock, l: false });
-    }
-  for (const patch of photo) receiveOne(state, patch);
+  state.adopting = true;
+  try {
+    const keys = new Set(photo.map((patch) => patch.k));
+    for (const [key, entry] of state.entries)
+      if (!keys.has(key) && !key.startsWith('q:')) {
+        state.clock += 1;
+        write(state, entry, { k: key, v: entry.initial, c: state.clock, l: false });
+      }
+    for (const patch of photo) receiveOne(state, patch);
+  } finally {
+    state.adopting = false;
+  }
 }
 
 // Otra persona en este dispositivo: todo vuelve a su valor inicial, también lo que trajo el
@@ -199,6 +205,7 @@ function reset(state: State): void {
 export function createMirror({ now = Date.now, onDiscard = () => undefined }: Options = {}) {
   const state: State = {
     applying: false,
+    adopting: false,
     entries: new Map(),
     inbox: createInbox(now),
     clock: 0,
@@ -227,6 +234,8 @@ export function createMirror({ now = Date.now, onDiscard = () => undefined }: Op
     reset: () => reset(state),
     // Si se está aplicando un cambio del otro: lo mira `api()` antes de una escritura (§ 5.3).
     applying: () => state.applying,
+    // Si se está tomando la foto del otro (al reconectar).
+    adopting: () => state.adopting,
     // Quién se entera de lo descartado (el diario del vínculo, sin el valor).
     onDiscard(listener: (discard: Discard) => void): void {
       state.onDiscard = listener;

@@ -30,8 +30,9 @@ export function peerOf(state: PairingState, resume: () => void): OtherDevice {
 export function fillOtherDevice(runtime: Runtime): () => void {
   const { resume } = linkActions(runtime);
   const fill = (state: PairingState) => otherDevice.set(peerOf(state, resume));
-  fill(runtime.state.get());
-  const stop = runtime.state.subscribe(fill);
+  fill(runtime.ready.get());
+  // Después de los comandos: con «conectado», el espejo ya está enganchado y se puede mandar.
+  const stop = runtime.ready.subscribe(fill);
   return () => {
     stop();
     otherDevice.set({ kind: 'none' });

@@ -24,7 +24,8 @@ function source<S>(initial: S) {
 }
 
 // Dos dispositivos conectados entre sí, cada uno con lo suyo (unos pedidos, con lo que no se comparte).
-function pair() {
+// `same`: los dos se creen el mismo lado.
+function pair(same = false) {
   const left = createMirror();
   const right = createMirror();
   const sent: Patch[] = [];
@@ -54,7 +55,7 @@ function pair() {
     });
     return { orders, got, stop };
   };
-  return { sent, a: side(left, 'a', 'b'), b: side(right, 'b', 'a') };
+  return { sent, a: side(left, 'a', 'b'), b: same ? side(right, 'a', 'b') : side(right, 'b', 'a') };
 }
 
 describe('espejar lo que tiene un dueño', () => {
@@ -139,5 +140,14 @@ describe('espejar lo que tiene un dueño', () => {
     right.attach({ leader: false, over: 'direct', send: (p) => left.receive(p) });
     right.adopt(left.snapshot(right.highestClock(), false));
     expect(got.at(-1)).toEqual(['oculto']);
+  });
+
+  it('seguridad: dos lados que se creen el mismo no se pisan sin fin', () => {
+    const { a, b, sent } = pair(true);
+    a.orders.set([{ id: '1', secret: 'x', done: false }]);
+    b.orders.set([{ id: '2', secret: 'y', done: false }]);
+    a.orders.set([{ id: '3', secret: 'x', done: false }]);
+    // Cada cambio sale una vez; nadie vuelve a escribir lo que le llegó.
+    expect(sent.length).toBeLessThanOrEqual(3);
   });
 });

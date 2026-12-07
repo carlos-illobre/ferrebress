@@ -28,12 +28,12 @@ export function tagged<S extends Schemas>(field: string, schemas: S) {
   };
 }
 
-// Bytes en base64 (con relleno), de hasta tantos: lo mide antes de leerlo.
+// Bytes en base64 (con relleno), de hasta tantos: lo mide antes de leerlo. De a cuatro letras, así
+// leerlo nunca falla.
 export const base64Of = (maxBytes: number) =>
-  z
-    .string()
-    .check(
-      z.minLength(1),
-      z.maxLength(Math.ceil(maxBytes / 3) * 4),
-      z.regex(/^[A-Za-z0-9+/]+={0,2}$/),
-    );
+  z.string().check(
+    z.minLength(1),
+    z.maxLength(Math.ceil(maxBytes / 3) * 4),
+    z.regex(/^[A-Za-z0-9+/]+={0,2}$/),
+    z.refine((text) => text.length % 4 === 0),
+  );

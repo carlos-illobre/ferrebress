@@ -43,6 +43,7 @@ export function attachMirror(live: Live, over: 'direct' | 'relayed'): void {
   // Por el servidor se paga: se junta 150 ms, de cada clave el último.
   const relayed = over === 'relayed' && coalesce(out, platformSettings.mirror.coalesceMs);
   live.stopCoalescing = relayed ? relayed.stop : undefined;
+  live.flushCoalescing = relayed ? relayed.flush : undefined;
   live.deps.mirror.attach({
     leader: isComputerHere(live),
     over,
@@ -55,6 +56,7 @@ export function detachMirror(live: Live, reset: boolean): void {
   live.deps.mirror.detach();
   live.stopCoalescing?.();
   live.stopCoalescing = undefined;
+  live.flushCoalescing = undefined;
   live.confirm.end();
   // Otra persona: todo vuelve a su valor inicial, también lo que trajo el servidor (01 · R3.4).
   if (reset) live.deps.mirror.reset();

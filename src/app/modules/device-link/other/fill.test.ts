@@ -14,7 +14,7 @@ describe('el lector sabe cómo está el otro dispositivo', () => {
   it('device-link-R9.6: sin vincular ofrece vincular; en pausa, reanudar; conectado, nada', () => {
     const state = createStore<PairingState>({ kind: 'unpaired' });
     const dispatch = vi.fn();
-    const stop = fillOtherDevice({ state, dispatch } as unknown as Runtime);
+    const stop = fillOtherDevice({ ready: state, dispatch } as unknown as Runtime);
     expect(otherDevice.get().kind).toBe('unlinked');
     otherDevice.get().link?.();
     expect(detailOpen.get()).toBe(true);
