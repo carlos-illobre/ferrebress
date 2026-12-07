@@ -1,7 +1,9 @@
 // El protocolo del vínculo (diseño de 03, § 4.4): lo que tiene su forma pasa tipado; lo demás vuelve
 // como desconocido, sin tirar; la foto se corta por bytes y se vuelve a juntar en orden.
 import { describe, expect, it } from 'vitest';
+import { base64Length } from '../../platform/bytes.ts';
 import type { Patch } from '../../platform/mirror/registry.ts';
+import { platformSettings } from '../../platform/settings.ts';
 import { createSnapAssembler, read, type Snap, snapParts } from './wire.ts';
 
 describe('los mensajes del vínculo', () => {
@@ -12,6 +14,7 @@ describe('los mensajes del vínculo', () => {
       { t: 'give-up' },
       { t: 'patch', p: [{ k: 'a', v: { x: [1] }, c: 2, l: true }] },
       { t: 'snap', p: [], part: 0, of: 1 },
+      { t: 'file', nonce: 'abcdefgh12345678', attempt: 1, part: 0, of: 1, data: 'AAAA' },
     ])
       expect(read(message)).toEqual({ ok: true, message });
   });
@@ -23,6 +26,42 @@ describe('los mensajes del vínculo', () => {
     expect(read([1])).toEqual({ ok: false, kind: 'object' });
     expect(read('hola')).toEqual({ ok: false, kind: 'string' });
     expect(read(null)).toEqual({ ok: false, kind: 'object' });
+  });
+
+  it('una parte de un archivo: con su pedido, su envío, en rango y de hasta 44 KB (diseño de 07b2b, § 4)', () => {
+    const ok = { t: 'file', nonce: 'abcdefgh12345678', attempt: 1, part: 44, of: 45, data: 'AAAA' };
+    expect(read(ok).ok).toBe(true);
+    const { partBytes, maxParts } = platformSettings.photoRequest;
+    const full = 'A'.repeat(base64Length(partBytes));
+    expect(read({ ...ok, data: full }).ok).toBe(true);
+    for (const bad of [
+      { ...ok, data: `${full}AAAA` },
+      { ...ok, data: 'no es base64' },
+      { ...ok, data: '' },
+      { ...ok, nonce: 'CORTO' },
+      { ...ok, attempt: 0 },
+      { ...ok, part: 45 },
+      { ...ok, part: -1 },
+      { ...ok, of: maxParts + 1 },
+      { ...ok, extra: 1 },
+    ])
+      expect(read(bad)).toEqual({ ok: false, kind: 'file' });
+  });
+
+  it('la parte más grande, con el sobre, entra en un lote del respaldo y en el cuerpo de 64 KB', () => {
+    const { partBytes, maxParts } = platformSettings.photoRequest;
+    const biggest = {
+      t: 'file',
+      nonce: 'abcdefgh12345678',
+      attempt: 999_999,
+      part: maxParts - 1,
+      of: maxParts,
+      data: 'A'.repeat(base64Length(partBytes)),
+    };
+    const message = new TextEncoder().encode(JSON.stringify(biggest)).length;
+    expect(message).toBeLessThanOrEqual(platformSettings.relayed.maxBytes);
+    const body = new TextEncoder().encode(JSON.stringify({ messages: [biggest] })).length;
+    expect(body).toBeLessThanOrEqual(64_000);
   });
 });
 

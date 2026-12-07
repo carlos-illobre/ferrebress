@@ -97,6 +97,25 @@ describe('el respaldo por el servidor', () => {
     await computerTab.close();
   });
 
+  it('03 · E61: una foto para la computadora en partes de 44 KB pasa entera, sin guardarse ni cerrar el canal', async () => {
+    const { phone, phoneTab, computerTab } = await together();
+    const data = 'A'.repeat(Math.ceil((44 * 1024) / 3) * 4);
+    const parts = 10;
+    for (let part = 0; part < parts; part++) {
+      const file = { t: 'file', nonce: 'abcdefgh12345678', attempt: 1, part, of: parts, data };
+      const sent = await phone.request('/api/device-link/relay', { messages: [file] });
+      expect(sent.status).toBe(200);
+    }
+    await settle();
+    const relayed = computerTab.received.filter(
+      (r) => r.event === 'device-link.pairing' && 'relay' in r.data,
+    );
+    expect(relayed).toHaveLength(parts);
+    expect(computerTab.received.some((r) => r.event === 'closed')).toBe(false);
+    await phoneTab.close();
+    await computerTab.close();
+  });
+
   it('E39: con la sesión del otro cerrada, no pasa nada; y tiene un tope por minuto', async () => {
     const { computer, phone, phoneTab, computerTab } = await together();
     const many = { messages: Array.from({ length: 100 }, (_, i) => ({ i })) };

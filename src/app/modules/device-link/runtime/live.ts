@@ -5,6 +5,7 @@
 import type { PairingView } from '@ferrebress/shared/contracts/device-link';
 import type { Mirror, Patch } from '../../../platform/mirror/registry.ts';
 import type { Direct } from '../../../platform/peer/direct.ts';
+import type { FilePart } from '../../../platform/peer/files.ts';
 import type { RtcConnection } from '../../../platform/peer/rtc.ts';
 import type { Transport } from '../../../platform/peer/transport.ts';
 import type { TopicHandler } from '../../../platform/realtime/demand.ts';
@@ -70,6 +71,8 @@ export type Live = {
   retry?: ReturnType<typeof setTimeout> | undefined;
   // Lo que junta los cambios por el servidor mientras espeja por ahí; al desconectar, se para.
   stopCoalescing?: (() => void) | undefined;
+  // El pedido de archivo que espera esta computadora, y quién recibe sus partes (diseño de 07b2b, § 4).
+  files?: { nonce: string; listener: (part: FilePart) => void } | undefined;
 };
 
 export type IceReport = {

@@ -3,8 +3,9 @@
 // esta forma no entra.
 import * as z from 'zod/mini';
 import { isPrintable } from '../camera/accept.ts';
+import { nonceShape as nonce } from '../nonce.ts';
 
-const nonce = z.string().check(z.regex(/^[a-z0-9]{16}$/));
+export { newNonce } from '../nonce.ts';
 // El lugar lo elige la pantalla que pide (por ejemplo, `catalog.search`); el lector no sabe qué es.
 export const placeShape = z.string().check(z.regex(/^[a-z0-9.:-]{1,60}$/));
 const codeOf = (max: number) =>
@@ -23,9 +24,3 @@ export const scannerShapeOf = (codeMax: number) =>
 export type Shared = z.infer<ReturnType<typeof scannerShapeOf>>;
 
 export const nothingShared: Shared = { ask: null, answer: null, cancel: null };
-
-// Un número nuevo para cada pedido: 16 letras y números al azar.
-export function newNonce(): string {
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  return Array.from(bytes, (byte) => (byte % 36).toString(36)).join('');
-}

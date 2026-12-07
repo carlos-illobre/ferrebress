@@ -5,7 +5,9 @@
 
 import * as z from 'zod/mini';
 import { type Json, type Patch, sizeOf } from '../../platform/mirror/registry.ts';
-import { flag, oneOf, type TaggedOf, tagged } from '../../platform/schema.ts';
+import { nonceShape } from '../../platform/nonce.ts';
+import { base64Of, flag, oneOf, type TaggedOf, tagged } from '../../platform/schema.ts';
+import { platformSettings } from '../../platform/settings.ts';
 
 export const protocolVersion = 1;
 
@@ -45,6 +47,16 @@ const messages = {
     p: patches,
     part: count(0),
     of: count(1).check(z.maximum(64)),
+  }),
+  // Una parte de un archivo para un pedido (diseño de 07b2b, § 4): el envío (`attempt`) cambia con cada
+  // reintento, así las partes de dos intentos no se mezclan.
+  file: z.strictObject({
+    t: oneOf(['file']),
+    nonce: nonceShape,
+    attempt: count(1),
+    part: count(0).check(z.maximum(platformSettings.photoRequest.maxParts - 1)),
+    of: count(1).check(z.maximum(platformSettings.photoRequest.maxParts)),
+    data: base64Of(platformSettings.photoRequest.partBytes),
   }),
 };
 const message = tagged('t', messages);

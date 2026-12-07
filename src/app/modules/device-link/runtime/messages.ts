@@ -4,6 +4,7 @@
 // porque la foto lo espera. Lo que llega por un directo dormido lo despierta.
 import type { Json } from '../../../platform/mirror/registry.ts';
 import { read, type WireMessage } from '../wire.ts';
+import { deliverFile, wantedFile } from './files.ts';
 import { type Link, type Live, shut } from './live.ts';
 
 type Of<T extends WireMessage['t']> = Extract<WireMessage, { t: T }>;
@@ -46,6 +47,10 @@ const handlers: Handlers = {
   snap(live, link, message) {
     const photo = link.assemble(message);
     if (photo) intoMirror(live, link, () => live.deps.mirror.adopt(photo));
+  },
+  // Una parte de un archivo pasa por la misma puerta que el espejo (diseño de 07b2b, § 4).
+  file(live, link, message) {
+    if (wantedFile(live, message)) intoMirror(live, link, () => deliverFile(live, message));
   },
 };
 

@@ -4,10 +4,12 @@
 // respuesta llegó primero. Lo que pide a la red (abrir el directo, la foto, la pausa, preguntar) no
 // frena la fila: corre aparte y avisa con otro evento cuando termina. Salir no espera a la fila. Las dependencias llegan de afuera, para probarlo con dos de estos.
 import type { CheckResponse } from '@ferrebress/shared/contracts/device-link';
+import type { FilePart } from '../../platform/peer/files.ts';
 import { createStore, type Store } from '../../platform/store.ts';
 import { createConfirm, eventOfVerdict } from './confirm.ts';
 import type { PairingEvent, PairingState } from './machine/types.ts';
 import { run } from './runtime/commands.ts';
+import { expectFiles, sendFile } from './runtime/files.ts';
 import { answerOffer, closeTransport } from './runtime/links.ts';
 import type { Deps, Live } from './runtime/live.ts';
 import { detachMirror } from './runtime/mirror-port.ts';
@@ -90,6 +92,13 @@ export function createRuntime(deps: Deps) {
     sessionLost(samePerson: boolean) {
       detachMirror(live, !samePerson);
       live.dispatch({ type: 'sessionLost', samePerson });
+    },
+    // Archivos con el otro: el celular manda, la computadora espera un pedido (diseño de 07b2b, § 4).
+    files: {
+      send: (nonce: string, attempt: number, bytes: Uint8Array) =>
+        sendFile(live, nonce, attempt, bytes),
+      expect: (nonce: string | null, listener?: (part: FilePart) => void) =>
+        expectFiles(live, nonce, listener),
     },
     // Para mostrar cuánto tarda la ruta por el directo (solo con el detalle abierto).
     roundTripMs: () => live.current?.direct?.roundTripMs() ?? Promise.resolve(undefined),

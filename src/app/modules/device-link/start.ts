@@ -24,6 +24,7 @@ import { person } from '../sign-in/index.ts';
 import { linkRuntime, linkStrip } from './current.ts';
 import { reading } from './detail/open.ts';
 import { createJournal, type Journal } from './journal.ts';
+import { fillPeerFiles } from './other/files.ts';
 import { fillOtherDevice } from './other/fill.ts';
 import { takePairCode } from './pairing/pair.ts';
 import { watchReplaced } from './replaced.ts';
@@ -102,8 +103,9 @@ export function startDeviceLink(): () => void {
   const unbindRoute = bindRoute(mirror, isMenuPath);
   // Lo que llega del otro nunca dispara una escritura con la sesión de este (§ 5.3).
   const unguard = guardWrites(mirror.applying);
-  // Quién reemplaza el vínculo, y cómo está el otro dispositivo para el lector (diseño de 07b1, § 5).
-  const watchers = [watchReplaced(runtime), fillOtherDevice(runtime)];
+  // Quién reemplaza el vínculo, cómo está el otro dispositivo para el lector y el pedido de foto, y
+  // cómo mandarle archivos (diseños de 07b1, § 5, y 07b2b, § 4).
+  const watchers = [watchReplaced(runtime), fillOtherDevice(runtime), fillPeerFiles(runtime)];
   const stop = watchLink({
     runtime,
     who,
