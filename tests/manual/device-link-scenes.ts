@@ -6,7 +6,7 @@
 
 import { expect, type Page } from '@playwright/test';
 import type { PairingView } from '../../src/shared/contracts/pairing.ts';
-import { fakeCamera, fakeWebRtc } from './device-link-fakes.ts';
+import { fakeCamera, fakeWebRtc } from '../screens/device-link-fakes.ts';
 import { ana, answerUsers, header, hour, now, type Scene, start } from './scenes.ts';
 import { button, shown } from './users-scenes.ts';
 

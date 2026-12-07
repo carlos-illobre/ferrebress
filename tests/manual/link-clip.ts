@@ -2,9 +2,10 @@
 // lado del otro (stage.ts). El guion recorre pantallas de verdad: la computadora muestra el código, el
 // celular lo lee con la cámara, quedan vinculados, se encuentran y se conectan directo; y lo que se
 // toca en el celular se ve en la computadora. La conexión directa y la cámara son de mentira
-// (device-link-fakes.ts); el directo pasa los mensajes de un marco al otro, así el espejo anda.
+// (tests/screens/device-link-fakes.ts); el directo pasa los mensajes de un marco al otro, así el
+// espejo anda.
 import { type Browser, expect, type Page } from '@playwright/test';
-import { fakeCamera, fakeWebRtc } from './device-link-fakes.ts';
+import { fakeCamera, fakeWebRtc } from '../screens/device-link-fakes.ts';
 import { pairing } from './device-link-scenes.ts';
 import { ana, answerUsers, header, start } from './scenes.ts';
 import { clip, frameOf, recording } from './stage.ts';

@@ -19,6 +19,7 @@
     "../../src/shared/time/business.ts",
     "../../tools/manual/media.ts",
     "../../tools/manual/text.ts",
-    "../screens/mine.ts"
+    "../screens/mine.ts",
+    "../screens/device-link-fakes.ts"
   ]
 }

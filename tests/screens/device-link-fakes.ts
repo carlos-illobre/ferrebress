@@ -1,8 +1,8 @@
 // Lo de mentira de las capturas del vínculo, que corre adentro de la página (addInitScript): la
 // conexión directa, que abre sola con 8 ms de latencia, y la cámara, un fondo liso. Así cada captura
-// sale igual, sin red ni cámara de verdad. En el clip, con la computadora y el celular en dos marcos
-// de la misma página, el directo pasa lo que se manda de un marco al otro (el espejo anda de
-// verdad) y la cámara del celular lee el código al rato.
+// sale igual, sin red ni cámara de verdad. Con la computadora y el celular en dos marcos de la misma
+// página (el clip del manual, la foto con el celular), el directo pasa lo que se manda de un marco al
+// otro (el espejo anda de verdad) y la cámara del celular lee el código al rato.
 
 // La conexión directa de mentira: abre sola al ofrecer o al responder, con 8 ms de latencia; lo que
 // se manda llega al otro marco de la misma página, si hay.

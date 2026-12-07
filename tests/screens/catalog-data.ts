@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test';
 import { administrator } from './person.ts';
 
 // Con los permisos del catálogo y de las listas, que el Administrador también tiene.
-const ana = {
+export const ana = {
   userId: 'u1',
   name: 'Ana Gómez',
   email: 'ana@example.com',
