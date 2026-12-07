@@ -39,7 +39,7 @@ aprobado; las fotos (R10), con 07b2b (que la computadora se la pida al celular),
   leer; un pedido que espera se cierra a los 10 (R9).
 - **Las fotos para la computadora:** la computadora le pide una foto al celular por el espejo; el
   celular la saca con su cámara propia o la elige de la galería, la achica en JPEG al tamaño que pide
-  la pantalla (1.600 px para un producto) y la manda directo o por el servidor, que no la guarda.
+  la pantalla (1.200 px para un producto) y la manda directo o por el servidor, que no la guarda.
   Llega entera o no llega; cancelar o cambiar de pantalla cierra el pedido en los dos; uno a la vez;
   sin celular, con el celular cerrado o en pausa, como el lector. No va a la auditoría (R10).
 

@@ -204,10 +204,12 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, por escribir.
   vinculado, con el servicio de 03 · R10. Lo ve quien tiene «Cambiar los datos de un producto», y está
   apagado sin conexión con el servidor (R8.9: aunque el celular y la computadora se hablen por el
   Wi-Fi, la foto no se podría guardar) y mientras otra foto sube (R8.8). El celular dice «La computadora
-  quiere una foto de <descripción>». La que llega, achicada a 1.600 píxeles, se sube como un archivo
+  quiere una foto de <descripción>». La que llega, achicada a 1.200 píxeles, se sube como un archivo
   elegido en la computadora: con su avance, sus mensajes (R8.4, R8.8) y «Deshacer». Elegir otro
   producto en la computadora cierra el pedido en los dos; si la foto ya estaba viajando o subiendo,
-  sigue y queda en el producto para el que se pidió, con el aviso que lo nombra (E66).
+  sigue y queda en el producto para el que se pidió, con el aviso que lo nombra (E73). Elegir,
+  arrastrar o pegar un archivo con el pedido abierto lo cierra: vale el archivo. Mientras una foto del
+  celular está llegando, las otras formas de poner una foto están apagadas, en todos los productos.
 
 ## Escenarios
 

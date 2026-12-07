@@ -54,7 +54,8 @@ cómo se ve, cuando se haga la interfaz.
   va, «Mandando la foto… 40 %» (R10.1, R10.3).
 - Sin celular vinculado: que la foto se saca con el celular, con «Vincular el celular»; la pantalla
   que la pidió sigue ofreciendo elegir un archivo (R10.6).
-- Vinculado y sin conectar: «Abrí Ferrebress en el celular», con «Cancelar» (R10.6).
+- Vinculado y sin conectar: «Abrí Ferrebress en el celular», con «Cancelar» (R10.6); si el celular
+  está con la cámara o la galería abierta, sigue «Esperando la foto del celular…».
 - Con el espejo en pausa: «El espejo está en pausa», con «Reanudar» (R10.6).
 - Si se cortó en el camino: «No llegó la foto. Probá de nuevo.» (R10.5).
 

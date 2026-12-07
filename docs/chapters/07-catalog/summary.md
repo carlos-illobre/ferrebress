@@ -68,7 +68,7 @@ de la etapa c).
   lista, grande en la ficha y a pantalla completa al tocarla; filtro «Sin foto», que va con todos, y
   su cuenta arriba. Alt + O lleva a la foto.
 - **Pedírsela al celular (b2b):** en la ficha de la computadora, «Sacar con el celular» se la pide al
-  celular vinculado (03 · R10); llega achicada a 1.600 píxeles y se sube como un archivo elegido, con
+  celular vinculado (03 · R10); llega achicada a 1.200 píxeles y se sube como un archivo elegido, con
   «Deshacer». Apagado sin conexión con el servidor. Elegir otro producto cierra el pedido; una foto ya
   en camino queda en el producto para el que se pidió (R8.12).
 

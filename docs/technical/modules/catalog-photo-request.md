@@ -379,6 +379,13 @@ cubren el pedido con transportes de mentira, y el directo de verdad ya lo prueba
 - Elegir otro producto cierra el pedido; una foto en camino llega al producto para el que se pidió.
 - Sin conexión con el servidor, «Sacar con el celular» apagado; sin atajo propio; nada a la auditoría.
 - Si no llega, el pedido sigue abierto; Esc cancela; recargar la página vuelve a mostrar el pedido.
+- El celular la manda a 1.200 px, no a 1.600: el servidor guarda 800, y así gasta la mitad de datos.
+- Mientras el celular tiene la cámara abierta, la computadora sigue diciendo «Esperando la foto del
+  celular…».
+- Elegir, arrastrar o pegar un archivo con el pedido abierto lo cierra; mientras llega una foto del
+  celular, las otras formas de poner una foto están apagadas.
+- La auditoría no dice que la foto vino del celular.
+- La foto desde el mismo dispositivo (b2a) mira el contenido del archivo, como esta, no su nombre.
 
 ## 14. Lo que se hizo con las revisiones
 
@@ -392,7 +399,7 @@ cubren el pedido con transportes de mentira, y el directo de verdad ya lo prueba
 | Diseño 6 | Cambiar de pantalla en el celular no cierra el pedido (§ 4) |
 | Diseño 7, 21, seguridad 9 | `what` se limpia y se recorta en la computadora (§ 4, § 9) |
 | Diseño 8, seguridad 7 | Un 429 espera, el cierre no manda las partes, el canal lento probado, «por sesión» (§ 3, § 4) |
-| Diseño 9 | 1.200 px, a confirmar con Carlos; el tope del respaldo sube solo a 2 MB |
+| Diseño 9 | 1.200 px, que eligió Carlos; el tope del respaldo sube solo a 2 MB |
 | Diseño 10 | Elegir un archivo cierra el pedido; mientras llega, las otras acciones apagadas; la franja no es modal (§ 5) |
 | Diseño 11 | El `before` de ahora si el producto sigue a la vista (§ 5) |
 | Diseño 12, seguridad 3 | Cambiar la persona cierra el pedido; un `failed` con la pantalla cambiada lo cierra; 2 minutos por envío (§ 4) |
@@ -400,7 +407,7 @@ cubren el pedido con transportes de mentira, y el directo de verdad ya lo prueba
 | Diseño 14, seguridad 5 | Sin `place`; el lado sale del vínculo (§ 4) |
 | Diseño 16 | Mandar y recibir juntos en `device-link/photo/files.ts` (§ 4) |
 | Diseño 17, seguridad 8 | `shrink.ts` puro y `canvas.ts` en ADR-005; los números en `platformSettings`; 2.048 px y 50 MP como mucho (§ 4) |
-| Diseño 18 | `sniff` en `shared/`; usarlo también en b2a, a confirmar con Carlos |
+| Diseño 18 | `sniff` en `shared/`, usado también en b2a, como eligió Carlos |
 | Diseño 19 | `platform/bytes.ts` y `base64Of` (§ 4) |
 | Diseño 20 | `PhotoInputs` en `ui/` (§ 6) |
 | Diseño 22 | `photo.ts` recibe el `kind`; manda `isPhone` (§ 5) |
@@ -409,5 +416,5 @@ cubren el pedido con transportes de mentira, y el directo de verdad ya lo prueba
 | Seguridad 2 | La excepción escrita y acotada, `expect`, la prueba de 409 (§ 1, § 4, § 9) |
 | Seguridad 6 | El tope antes de leer y el de lo retenido, en código común (§ 4) |
 | Seguridad 10 | El diario sin `data` ni `nonce`; la prueba sin EXIF (§ 4, § 11) |
-| Seguridad 11 | Que la auditoría diga «desde el celular»: se le ofrece a Carlos; queda como R10.9 |
+| Seguridad 11 | Que la auditoría diga «desde el celular»: Carlos eligió dejarla como R10.9 |
 | Seguridad 12 | Las pruebas de ataque, en § 11 |

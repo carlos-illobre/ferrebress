@@ -120,8 +120,9 @@ segunda opción de Catálogo.
   dice «Sacar otra foto», y «Quitar la foto» la quita. Se guarda al elegirla, con «Deshacer».
 - En la computadora, también «Sacar con el celular» (R8.12): le pide la foto al celular vinculado, con
   la pantalla de 03 (pantalla 3). Apagado sin conexión con el servidor y mientras otra foto sube. La
-  que llega se sube como un archivo elegido, con su avance y «Deshacer». Elegir otro producto cierra
-  el pedido.
+  que llega se sube como un archivo elegido, con su avance y «Deshacer». Elegir otro producto, o
+  elegir, arrastrar o pegar un archivo, cierra el pedido; mientras la foto del celular llega, lo demás
+  de la foto está apagado.
 - Mientras la foto sube, el avance, y no se puede poner otra (R8.8). Si no es una foto que sirve, el
   mensaje de R8.4.
 - Un producto dado de baja se cambia igual (R1.6, R8.10).

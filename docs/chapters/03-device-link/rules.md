@@ -247,10 +247,10 @@ quita, el resto sigue andando igual.
   mientras está abierta. Si el teléfono recarga la página al volver de la cámara (pasa en un Android
   con poca memoria), el pedido sigue ahí y se vuelve a mostrar.
 - **R10.3** **Una foto por pedido.** Al aceptarla en la cámara o elegirla de la galería, el celular la
-  achica en JPEG al tamaño que pide la pantalla (su lado más largo: para un producto, 1.600 píxeles) y
+  achica en JPEG al tamaño que pide la pantalla (su lado más largo: para un producto, 1.200 píxeles) y
   la manda; mientras va, los dos dicen «Mandando la foto… 40 %». Al llegar, el pedido se cierra en los
   dos y la foto queda en la pantalla que la pidió, como si se hubiera elegido un archivo ahí. Así una
-  foto de 5 MB viaja en unos 400 KB: por el Wi-Fi no gasta internet, y por el servidor gasta poco.
+  foto de 5 MB viaja en unos 200 KB: por el Wi-Fi no gasta internet, y por el servidor gasta poco.
 - **R10.4** **Qué foto se acepta:** JPEG, PNG o WebP, como en 07 · R8.4. Una HEIC elegida de la galería
   (la de un iPhone) dice «Ese formato no se puede usar: sacala con la cámara» y no se manda; otra cosa
   dice «Una foto JPEG, PNG o WebP». El pedido sigue abierto para elegir otra.
@@ -261,7 +261,9 @@ quita, el resto sigue andando igual.
   celular vinculado, la computadora dice que la foto se saca con el celular y ofrece «Vincular el
   celular», y mientras tanto se puede elegir un archivo; vinculado pero sin conectar, dice «Abrí
   Ferrebress en el celular» y el pedido espera, a lo sumo 10 minutos; con el espejo en pausa, dice «El
-  espejo está en pausa», con «Reanudar».
+  espejo está en pausa», con «Reanudar». Mientras el celular tiene abierta la cámara o la galería no se
+  ve Ferrebress y el vínculo se corta un momento: la computadora sigue diciendo «Esperando la foto del
+  celular…», y la foto sale cuando los dos vuelven a conectarse.
 - **R10.7** **Cancelar en cualquiera de los dos lo cierra en los dos,** y también cambiar de pantalla
   en la computadora. Lo que el celular saque después de cerrado no llega. Una foto que ya está
   viajando sigue y llega a la pantalla que la pidió, que decide qué hacer (07 · R8.12).
@@ -442,7 +444,7 @@ quita, el resto sigue andando igual.
   muestran el avance, la foto llega achicada a la pantalla que la pidió y el pedido se cierra en los
   dos.
 - **E61** **Dado** E59 por el servidor (sin conexión directa), **cuando** se manda una foto de 5 MB,
-  **entonces** llega entera, achicada a 1.600 píxeles de lado más largo, y el servidor no la guarda.
+  **entonces** llega entera, achicada a 1.200 píxeles de lado más largo, y el servidor no la guarda.
 - **E62** **Dado** E59, **cuando** en el celular se elige de la galería una foto HEIC, **entonces** dice
   «Ese formato no se puede usar: sacala con la cámara», no manda nada y el pedido sigue abierto.
 - **E63** **Dado** una foto viajando, **cuando** se corta la conexión entre los dos, **entonces** los
