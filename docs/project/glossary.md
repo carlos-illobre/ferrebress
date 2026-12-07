@@ -177,6 +177,8 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Espejo | Los dos vinculados en la misma parte y con el mismo trabajo en curso | `mirror` |
 | Canal | La conexión abierta por la que llegan los avisos a un dispositivo | `channel` |
 | Lector | El celular leyendo códigos de barras para la computadora | `scanner` |
+| Pedido de foto | La computadora pidiéndole al celular una foto, que el celular saca y le manda | `photoRequest` |
+| El otro dispositivo | El vinculado, visto desde este: si está, conectado o en pausa | `otherDevice` |
 | Indicador del vínculo | El punto con un texto que dice el estado del vínculo, en los dos | `pairingIndicator` |
 | Directo | Vinculados y hablando por el Wi-Fi, sin pasar por el servidor | `direct` |
 | Por el servidor | Vinculados y hablando por el servidor, de respaldo | `relayed` |
