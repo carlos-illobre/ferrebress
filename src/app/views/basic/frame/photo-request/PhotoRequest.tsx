@@ -19,24 +19,19 @@ function Says({ model }: { model: PhotoRequestModel }) {
 }
 
 function Picks({ model }: { model: PhotoRequestModel }) {
-  const t = model.texts;
   return (
     <div class="photo-request-picks">
-      <PhotoPick
-        label={t.camera}
-        accept={model.accept}
-        camera
-        className="button button-action button-large"
-        onOpen={model.openingCamera}
-        onFile={model.picked}
-      />
-      <PhotoPick
-        label={t.gallery}
-        accept={model.accept}
-        className="button button-common button-large"
-        onOpen={model.openingCamera}
-        onFile={model.picked}
-      />
+      {model.picks.map((pick) => (
+        <PhotoPick
+          key={pick.label}
+          label={pick.label}
+          accept={model.accept}
+          camera={pick.camera}
+          className={`button ${pick.camera ? 'button-action' : 'button-common'} button-large`}
+          onOpen={model.openingCamera}
+          onFile={model.picked}
+        />
+      ))}
     </div>
   );
 }
@@ -69,7 +64,7 @@ function OnPhone({ model }: { model: PhotoRequestModel }) {
     <Sheet title={model.title} onClose={model.close} className="photo-request">
       <h2>{model.title}</h2>
       <Says model={model} />
-      {model.picks && <Picks model={model} />}
+      {model.picks.length > 0 && <Picks model={model} />}
       <Actions model={model} />
     </Sheet>
   );

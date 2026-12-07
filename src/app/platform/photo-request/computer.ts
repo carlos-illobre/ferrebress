@@ -77,11 +77,10 @@ export function listen(ctx: ComputerCtx) {
 }
 
 // Esperando, se cierra; con una foto llegando, termina esa y después se cierra.
-function leave(ctx: ComputerCtx) {
+export function leaveScreen(ctx: ComputerCtx) {
   if (ctx.own?.travel) ctx.own.left = true;
   else closeOwn(ctx);
 }
-export const leaveScreen = leave;
 
 // Para qué, en a lo sumo 160 letras: si no entra, 159 y «…».
 function shortened(text: string | null): string | null {
@@ -100,7 +99,7 @@ export function openOwn(
   const { min, max } = settings.side;
   const maxSide = Math.round(Math.min(max, Math.max(min, ask.maxSide)));
   const nonce = newNonce();
-  const wait = setTimeout(() => ctx.own?.nonce === nonce && leave(ctx), settings.waitMs);
+  const wait = setTimeout(() => ctx.own?.nonce === nonce && leaveScreen(ctx), settings.waitMs);
   ctx.own = {
     nonce,
     what,
@@ -120,7 +119,7 @@ export function openOwn(
 }
 
 // Solo con una foto llegando: quien llama lo mira, y los relojes del envío se apagan con él.
-function fail(ctx: ComputerCtx) {
+export function failTravel(ctx: ComputerCtx) {
   const own = ctx.own as Own;
   stopTravel(own);
   stopMax(own);
@@ -129,13 +128,12 @@ function fail(ctx: ComputerCtx) {
   share(ctx, { got: null, failed: { nonce: own.nonce, attempt: own.attempt } });
   show(ctx);
 }
-export const failTravel = fail;
 
 function startTravel(ctx: ComputerCtx, own: Own, part: FilePart): Travel {
   stopTravel(own);
   own.attempt = part.attempt;
   own.failed = false;
-  own.max ??= setTimeout(() => fail(ctx), settings.travelMaxMs);
+  own.max ??= setTimeout(() => failTravel(ctx), settings.travelMaxMs);
   own.travel = { attempt: part.attempt, of: part.of, parts: new Map(), quiet: undefined };
   share(ctx, { failed: null });
   return own.travel;
@@ -159,10 +157,10 @@ function receivePart(ctx: ComputerCtx, part: FilePart) {
     part.part >= travel.of ||
     travel.of > settings.maxParts ||
     part.bytes.length > settings.partBytes;
-  if (odd) return fail(ctx);
+  if (odd) return failTravel(ctx);
   travel.parts.set(part.part, part.bytes);
   clearTimeout(travel.quiet);
-  travel.quiet = setTimeout(() => fail(ctx), settings.quietMs);
+  travel.quiet = setTimeout(() => failTravel(ctx), settings.quietMs);
   const got = {
     nonce: own.nonce,
     attempt: travel.attempt,
@@ -188,7 +186,7 @@ function joined(travel: Travel): Uint8Array<ArrayBuffer> {
 function arrive(ctx: ComputerCtx, own: Own, travel: Travel) {
   // Cada parte trae a lo sumo 44 KB y son a lo sumo 45 (`receivePart`): el tope ya está.
   const bytes = joined(travel);
-  if (sniff(bytes) !== 'jpeg') return fail(ctx);
+  if (sniff(bytes) !== 'jpeg') return failTravel(ctx);
   // Con qué vínculo llegó, ahora: la subida lo lleva aunque después se corte. Las partes llegan por
   // `peerFiles`, así que está.
   const vouch = (ctx.deps.files.get() as PeerFiles).vouch();
@@ -201,7 +199,7 @@ function arrive(ctx: ComputerCtx, own: Own, travel: Travel) {
 export function receiveFromPhone(ctx: ComputerCtx, phone: Shared) {
   const own = ctx.own;
   if (!own) return;
-  if (phone.cancel === own.nonce) return leave(ctx);
+  if (phone.cancel === own.nonce) return leaveScreen(ctx);
   own.camera = phone.camera === own.nonce;
   show(ctx);
 }

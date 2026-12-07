@@ -3,18 +3,17 @@
 // cuántas partes del envío llegaron (`got`, el avance que ven los dos) y si el envío de ahora no llegó
 // (`failed`). El celular, lo suyo: si abrió la cámara o la galería (`camera`) y si lo canceló (`cancel`). Cada lado lee del otro solo lo que le toca: la computadora
 // nunca mira un `ask` que venga del celular. Lo que llega sin esta forma no entra.
+import { hasUnsafe } from '@ferrebress/shared/text/clean';
 import * as z from 'zod/mini';
 import { nonceShape as nonce } from '../mirror/nonce.ts';
 import { platformSettings } from '../settings.ts';
 
 const { side, maxParts, whatMax } = platformSettings.photoRequest;
 const count = (min: number, max: number) => z.int().check(z.minimum(min), z.maximum(max));
-// Sin caracteres de control, de formato (los que dan vuelta el texto) ni de uso privado.
-const unsafe = /[\p{Cc}\p{Cf}\p{Co}\p{Cn}\p{Cs}]/u;
 const what = z.string().check(
   z.minLength(1),
   z.maxLength(whatMax * 2),
-  z.refine((text) => [...text].length <= whatMax && !unsafe.test(text)),
+  z.refine((text) => [...text].length <= whatMax && !hasUnsafe(text)),
 );
 const sent = { nonce, attempt: count(1, Number.MAX_SAFE_INTEGER) };
 

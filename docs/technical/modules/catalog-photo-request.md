@@ -55,9 +55,12 @@ Ninguna. Nada se guarda: ni el pedido ni la imagen que viaja.
   una foto son unos 8. **Una foto del tope no entra por el respaldo:** 1,9 MB son unos 2,5 MB en base64,
   más que los 2 MB de un minuto; el servidor contesta 429, el respaldo espera y reintenta tres veces, y la
   foto falla por silencio. Por el directo llega. Al catálogo no le pasa: pide 1.200 px.
-- **El canal de la computadora no se cierra por lento** con una foto: el respaldo manda un lote por vez y
-  espera la respuesta, así que en el canal no se juntan más de dos partes (unos 120 KB, debajo de los
-  256 KB de `realtimeSettings.maxPendingBytes`). Una prueba lo comprueba con la foto más grande.
+- **El canal de la computadora y el «por lento»:** el respaldo del celular manda un lote por vez y
+  espera la respuesta, pero la ruta `relay` contesta apenas publica, no cuando la computadora lo leyó.
+  Con una computadora de bajada muy mala, se podrían juntar más de 256 KB
+  (`realtimeSettings.maxPendingBytes`) y el canal se cerraría por lento; la foto fallaría y el pedido
+  seguiría. Con las fotos de 1.200 px (unos 250 KB, cinco lotes) es poco probable. No está medido: se
+  mide en el local si pasa, y la salida es que la ruta conteste cuando el canal tenga lugar.
 - **La seguridad la sigue poniendo `members.ts`** en cada lote (diseño de 03, § 4.3), y la subida, la
   ruta de b2a con `X-Pairing`.
 - **Con varias copias del servidor** el respaldo pasaría a `LISTEN/NOTIFY`, que acepta unos 8 KB por
@@ -198,6 +201,9 @@ El `nonce` es el del espejo (`platform/mirror/nonce.ts`), el mismo del lector.
   uno en camino no lo corta el vencimiento, solo los 2 minutos.
 - **Cambiar la persona** (salir y entrar otra en la misma pestaña, 01 · E11) cierra el pedido, como
   cambiar de pantalla, y no entrega nada.
+- **Cambiar el lado** (el vínculo dice que este dispositivo es el otro) cierra el pedido propio y suelta
+  el del otro, y el servicio vuelve a espejar del lado nuevo. El lado lo da `peerFiles.side`, que el
+  vínculo llena con su estado `ready` (diseño de 03, § 8.3): con el espejo ya enganchado.
 
 **En el celular:**
 
@@ -251,7 +257,7 @@ El `nonce` es el del espejo (`platform/mirror/nonce.ts`), el mismo del lector.
 | `remote` | La computadora, con su pedido y el celular conectado, o con el celular oculto después de `camera` | «Esperando la foto del celular…» y «Cancelar» |
 | `waiting` | La computadora, vinculada sin conectar (sin `camera` de este pedido) | «Abrí Ferrebress en el celular» y «Cancelar»; el pedido sigue |
 | `paused` | La computadora, con el espejo en pausa | «El espejo está en pausa», con «Reanudar» y «Cancelar» |
-| `unlinked` | La computadora, sin celular vinculado | Que la foto se saca con el celular, «Vincular el celular» y «Cerrar» |
+| `unlinked` | La computadora, sin celular vinculado | Que la foto se saca con el celular, «Vincular el celular» (cierra el pedido y abre el vínculo) y «Cerrar» |
 
 - **La hoja es del marco,** como la del lector: su modelo (`frame/photo-request/use-photo-request.ts`)
   y sus textos (`frame/photo-request/texts.ts`), largos en la computadora y cortos en el celular. Se
@@ -294,7 +300,7 @@ El `nonce` es el del espejo (`platform/mirror/nonce.ts`), el mismo del lector.
 
 | Archivo | Qué muestra |
 |---|---|
-| `views/basic/frame/photo-request/PhotoRequest.tsx` | Nuevo: la hoja según la vista del pedido; en la computadora, una franja; en el celular, a pantalla completa, con dos `PhotoPick` |
+| `views/basic/frame/photo-request/PhotoRequest.tsx` | Nuevo: la hoja según la vista del pedido; en la computadora, una franja, y mientras se ve, la pantalla deja lugar abajo (`--strip-room`) para correr lo que tapa; en el celular, a pantalla completa, con un `PhotoPick` por cada forma de elegir que da el modelo (`picks`), y atrás la cancela |
 | `views/basic/ui/photo-pick/PhotoPick.tsx` | Nuevo: un botón con su caja de archivo escondida, sacado de `Photo.tsx` |
 | `views/basic/catalog/Photo.tsx` | «Sacar con el celular» al lado de «Elegir un archivo», si el modelo lo ofrece; usa `PhotoPick` |
 
@@ -367,18 +373,19 @@ Las pruebas corren en happy-dom (ADR-005), con dos espejos y dos transportes de 
 | Escenarios | Prueba |
 |---|---|
 | 03 · E59, E60, E64 | Lo que ve cada lado, la foto que llega, el avance en los dos, cancelar en cada uno, la foto lista que se tira si el pedido se canceló |
-| 03 · E61 | Por el respaldo de mentira, la foto llega entera en partes en orden; la ruta `relay` real reenvía los lotes sin guardar nada, y la foto más grande no cierra el canal por lento |
+| 03 · E61 | Por el respaldo de mentira, la foto llega entera en partes en orden; la ruta `relay` real reenvía los lotes sin guardar nada (el canal «por lento», sin medir: § 3) |
 | 03 · E62 | Una HEIC, un PDF, una de 60 MP: el mensaje, nada sale y el pedido sigue |
-| 03 · E63 | Cortar el transporte a la mitad, un silencio de 20 s, un envío de más de 2 minutos: el celular lo dice solo, la computadora escribe `failed`, el pedido sigue y la segunda vez llega |
-| 03 · E65, E66 | `otherDevice` en `away`, `unlinked` y `paused`; el pedido que vence a los 10 minutos, y uno en camino que no vence |
-| 03 · E67 | Un celular que se arma de nuevo recibe la foto del espejo y vuelve a mostrar el pedido |
-| La cámara | `tabAway('hidden')` entre elegir y mandar, por el directo dormido y por el servidor: la computadora sigue en `remote`, el celular espera la conexión y manda |
+| 03 · E63 | Cortar el transporte a la mitad, un silencio de 20 s, un envío de más de 2 minutos, uno que cambia de envío cada 15 s: el celular lo dice solo, la computadora escribe `failed`, el pedido sigue y la segunda vez llega |
+| 03 · E65 | Sin el celular abierto, la computadora espera; un celular nuevo, sobre un espejo nuevo, muestra el pedido al conectarse; a los 10 minutos vence, y uno en camino no |
+| 03 · E66 | `otherDevice` en `unlinked` y `paused` |
+| 03 · E67 | Al volver de la cámara, un celular nuevo, sobre un espejo nuevo, vuelve a mostrar el pedido y su foto llega |
+| La cámara | Con el vínculo de verdad (`two-devices.ts`): `tabAway('hidden')` entre elegir y mandar, por el directo dormido y por el servidor: la computadora sigue en `remote`, el celular espera la conexión y manda |
 | El dueño gana | La foto del espejo de la computadora con un valor viejo del celular: el celular lo vuelve a escribir (`by-owner.ts`) |
 | Los topes | El `file` más grande entra en un lote y en el cuerpo; un 429 demora el lote sin cerrar; al cerrar, las partes no salen |
-| 07 · E71 a E75 | La ficha con el pedido de mentira: «Sacar con el celular», la foto que llega se sube con el `before` de ahora, «Deshacer», elegir otro producto antes y después de que empiece a llegar, elegir un archivo con el pedido abierto, las acciones apagadas mientras llega, sin conexión y sin el permiso |
+| 07 · E71 a E75 | La ficha con el pedido de mentira: «Sacar con el celular», la foto que llega se sube con el `before` de ahora (la foto cambió en el otro mientras esperaba), «Deshacer» vuelve a esa, elegir otro producto antes y después de que empiece a llegar, elegir, arrastrar o pegar un archivo con el pedido abierto, las acciones apagadas mientras llega, sin conexión y sin el permiso |
 | 07 · E76 | La auditoría de la subida: la misma de b2a (ya probada) |
-| Seguridad | Partes con otro `nonce`, de otro envío, repetidas, fuera de rango, con otro `of` o `of` de más, que no son JPEG, sin pedido, por una conexión que no espeja o sin confirmar, un texto de más de 64 KB por el directo, más retenidas que el tope: no llegan a la pantalla; un `ask` que viene del celular no se muestra en la computadora; `what` con HTML o con U+202E; cambiar la persona cierra el pedido; la subida con un vínculo terminado da 409; la foto sale sin EXIF; el diario no anota `data` |
-| Capturas | La ficha con «Sacar con el celular»; la franja `unlinked`; con la computadora y el celular vinculados en dos marcos de una página (el espejo de verdad por un directo de mentira), la franja `remote`, la hoja `asked` y una foto de 3.000 × 2.000 que llega achicada a 1.200 × 800. Los otros estados de la hoja los cubren las pruebas de la vista |
+| Seguridad | Partes con otro `nonce`, de otro envío, repetidas, fuera de rango, con otro `of` o `of` de más, que no son JPEG, sin pedido, por una conexión que no espeja o sin confirmar, un texto de más de 64 KB por el directo, más retenidas que el tope: no llegan a la pantalla; un `ask` que viene del celular no se muestra en la computadora; `what` con HTML o con U+202E; cambiar la persona cierra el pedido; la subida con un vínculo terminado da 409; la foto sale sin EXIF; el diario no anota `data`; una parte de más de 44 KB |
+| Capturas | La ficha con «Sacar con el celular»; la franja `unlinked`; con la computadora y el celular vinculados en dos marcos de una página (el espejo de verdad por un directo de mentira), la franja `remote`, la hoja `asked` y una foto de 3.000 × 2.000, con un EXIF que dice dónde se sacó, que llega achicada a 1.200 × 800 y sin el EXIF; y la ficha corrida hasta el final con la franja, sin que tape lo último. Los otros estados de la hoja los cubren las pruebas de la vista |
 
 La de punta a punta con los dos dispositivos de verdad se justifica antes de escribirla: las de arriba
 cubren el pedido con transportes de mentira, y el directo de verdad ya lo prueba el espejo.
@@ -438,6 +445,26 @@ cubren el pedido con transportes de mentira, y el directo de verdad ya lo prueba
 | Diseño 24 | Las citas corregidas; la tarea 5 corrige 03, la arquitectura y R8.12 |
 | Seguridad 2 | La excepción escrita y acotada, `expect`, la prueba de 409 (§ 1, § 4, § 9) |
 | Seguridad 6 | El tope antes de leer y el de lo retenido, en código común (§ 4) |
+
+Las revisiones del código ([la del código](catalog-photo-request-code-review.md) y [la de
+seguridad](catalog-photo-request-code-security-review.md)):
+
+| Punto | Qué se hizo |
+|---|---|
+| Código 1, 2 | El estado `ready` del vínculo y el aviso de la cámara antes del adiós; las pruebas de la cámara con el vínculo de verdad (diseño de 03, § 5.2 y § 8.3) |
+| Código 3, 6 | E65 y E67 con un celular nuevo; la foto sin EXIF; «Deshacer» y el `before` de ahora; arrastrar o pegar; el 409 de la subida (§ 11) |
+| Código 4 | El lado sale del vínculo (§ 4) |
+| Código 5 | El adiós por el servidor sale enseguida, después de lo que se juntaba (diseño de 03, § 5.2); a comprobar en un teléfono |
+| Código 7, 17 | Los rechazos, «Vincular» que cierra, atrás que cancela y el lugar abajo de la franja, en R10.4, R10.6, R10.7 y la pantalla 3 de 03, como eligió Carlos |
+| Código 8 a 12 | La calidad hasta 0,5; el «…»; una parte rara hace fallar el envío, escrito; sin `seen`; el tope de cada parte en el servicio (§ 4) |
+| Código 13, 15, 16, 18 | Los comentarios; sin alias; `hasUnsafe` en `clean.ts`; el diario en el diseño de 03, § 15; las formas de elegir las da el modelo |
+| Código 14 | `runtime/files.test.ts` queda: prueba las piezas que no se ven desde `runtime.files` |
+| Seguridad 1 | La subida lleva el vínculo de cuando llegó la foto (`peerFiles.vouch`) |
+| Seguridad 2 | El lado sale del vínculo, y dos lados con el mismo nombre ya no se rebotan (`adopting`) |
+| Seguridad 3 | `base64Of` pide un largo múltiplo de 4: lo que no es base64 no pasa el esquema |
+| Seguridad 4 | Los 2 minutos son del pedido, no del envío (§ 4) |
+| Seguridad 5 | Sin medir (§ 3) |
+| Seguridad 6 | Las pruebas de los ataques: el 409, un `ask` del celular, el envío que no termina, la parte grande, sin EXIF (§ 11) |
 | Seguridad 10 | El diario sin `data` ni `nonce`; la prueba sin EXIF (§ 4, § 11) |
 | Seguridad 11 | Que la auditoría diga «desde el celular»: Carlos eligió dejarla como R10.9 |
 | Seguridad 12 | Las pruebas de ataque, en § 11 |

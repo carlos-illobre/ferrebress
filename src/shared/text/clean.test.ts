@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cleanText, lettersIn, sameText } from './clean.ts';
+import { cleanText, hasUnsafe, lettersIn, sameText } from './clean.ts';
 
 describe('limpiar un texto que ven otros', () => {
   it('saca lo invisible, lo de control y los espacios de más; vacío es ninguno', () => {
@@ -24,5 +24,12 @@ describe('limpiar un texto que ven otros', () => {
     expect(cleanText('\u3164\u2800\uFFA0\u115F', 30)).toBeNull();
     expect(cleanText('Ca\uE000ja\uD800', 30)).toBe('Caja');
     expect(cleanText('a\u0301\u0301\u0301\u0301b', 30)).toBe('á\u0301\u0301b');
+  });
+
+  it('seguridad: dice si un texto trae algo que se saca, siempre igual', () => {
+    expect(hasUnsafe('de Martillo')).toBe(false);
+    expect(hasUnsafe('de\u202E Martillo')).toBe(true);
+    expect(hasUnsafe('de\u202E Martillo')).toBe(true);
+    expect(hasUnsafe('Ca\uE000ja')).toBe(true);
   });
 });

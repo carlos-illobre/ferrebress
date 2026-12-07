@@ -45,19 +45,25 @@ cómo se ve, cuando se haga la interfaz.
   carpintero») (R10.1).
 - «Sacar la foto» (la cámara propia del teléfono, R10.2), «Elegir de la galería» y «Cancelar».
 - Mientras va: «Mandando la foto… 40 %» (R10.3).
-- Si la foto no sirve: el mensaje de R10.4, y el pedido sigue para elegir otra.
+- Si la foto no sirve: el mensaje de R10.4 (el formato, demasiado grande, no se pudo leer o no se pudo
+  achicar), y el pedido sigue para elegir otra.
+- Atrás cancela el pedido, como «Cancelar» (R10.7).
 - Si se cortó en el camino: «No llegó la foto. Probá de nuevo.», y el pedido sigue (R10.5).
 
 **Muestra, en la computadora:**
 
 - Con el celular vinculado y conectado: «Esperando la foto del celular…», con «Cancelar»; mientras
   va, «Mandando la foto… 40 %» (R10.1, R10.3).
-- Sin celular vinculado: que la foto se saca con el celular, con «Vincular el celular»; la pantalla
-  que la pidió sigue ofreciendo elegir un archivo (R10.6).
+- Sin celular vinculado: que la foto se saca con el celular, con «Vincular el celular», que cierra el
+  pedido y abre el vínculo; la pantalla que la pidió sigue ofreciendo elegir un archivo (R10.6).
 - Vinculado y sin conectar: «Abrí Ferrebress en el celular», con «Cancelar» (R10.6); si el celular
   está con la cámara o la galería abierta, sigue «Esperando la foto del celular…».
 - Con el espejo en pausa: «El espejo está en pausa», con «Reanudar» (R10.6).
 - Si se cortó en el camino: «No llegó la foto. Probá de nuevo.» (R10.5).
+
+En la computadora es una franja abajo, encima de la pantalla que la pidió, que se puede seguir usando:
+mientras se ve, la pantalla deja lugar abajo para correr arriba de la franja lo que tapa (en la ficha, el
+precio).
 
 **Teclado (computadora):** Esc cancela el pedido.
 

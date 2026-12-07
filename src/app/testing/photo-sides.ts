@@ -97,18 +97,42 @@ function side(phone: boolean, mirror: Mirror, files: PeerFiles, now: () => numbe
   return { request, other, path, who, shrinks, files: filesStore, stop, shrinkTo };
 }
 
-export function photoSides() {
+// Los dos espejos, conectados como por el directo; el del celular se puede cambiar por uno nuevo.
+function mirrors() {
   const left = createMirror();
-  const right = createMirror();
-  const clock = () => 1_800_000_000_000;
-  const cable = createWire(() => phoneSide.other.get().kind === 'connected');
-  const pc = side(false, left, cable.pcFiles, clock);
-  const phoneSide = side(true, right, cable.phoneFiles, clock);
+  const pair = { left, right: createMirror() };
   const connect = () => {
-    left.attach({ leader: true, over: 'direct', send: (p) => right.receive(p) });
-    right.attach({ leader: false, over: 'direct', send: (p) => left.receive(p) });
+    left.attach({ leader: true, over: 'direct', send: (p) => pair.right.receive(p) });
+    pair.right.attach({ leader: false, over: 'direct', send: (p) => left.receive(p) });
   };
   connect();
+  return {
+    pair,
+    connect,
+    detach() {
+      left.detach();
+      pair.right.detach();
+    },
+    // Otro espejo para el celular, vacío y sin conectar.
+    renew() {
+      pair.right.detach();
+      pair.right = createMirror();
+      return pair.right;
+    },
+    // La computadora le pasa su foto del espejo al celular, como al reconectar.
+    reconnect() {
+      connect();
+      pair.right.adopt(left.snapshot(pair.right.highestClock(), false));
+    },
+  };
+}
+
+export function photoSides() {
+  const both = mirrors();
+  const clock = () => 1_800_000_000_000;
+  const cable = createWire(() => phoneSide.other.get().kind === 'connected');
+  const pc = side(false, both.pair.left, cable.pcFiles, clock);
+  const phoneSide = side(true, both.pair.right, cable.phoneFiles, clock);
   const away = (kind: OtherDevice['kind']) => {
     pc.other.set({ kind } as OtherDevice);
     phoneSide.other.set({ kind } as OtherDevice);
@@ -123,14 +147,19 @@ export function photoSides() {
     split,
     // El celular se oculta: los dos dejan de espejar y cada uno ve al otro lejos.
     hide() {
-      left.detach();
-      right.detach();
+      both.detach();
       away('away');
     },
-    // Vuelven: la computadora le pasa su foto del espejo al celular, como al reconectar.
+    // El celular recarga la página o se abre de nuevo: otro pedido sobre otro espejo, vacío, que no
+    // espeja hasta volver (`back`). Los mismos objetos, así lo que tiene la prueba sigue valiendo.
+    fresh() {
+      phoneSide.stop();
+      Object.assign(phoneSide, side(true, both.renew(), cable.phoneFiles, clock));
+      phoneSide.other.set({ kind: 'away' });
+    },
+    // Vuelven a conectarse.
     back() {
-      connect();
-      right.adopt(left.snapshot(right.highestClock(), false));
+      both.reconnect();
       away('connected');
     },
     stop() {

@@ -15,8 +15,9 @@ export function usePhonePhoto(target: Shown | undefined, current: Shown | undefi
   return {
     // Con un pedido abierto, no se pide otro.
     canAskPhone: !!target && !photoRequest.busy(),
-    // Sin producto que se pueda tocar, nada. La que llega va al producto de ahora si sigue a la vista (su versión de ahora, así no choca por un
-    // cambio de los últimos minutos); si no, al que la pidió, y el aviso lo nombra (E73).
+    // Sin producto que se pueda tocar, nada.
+    // La que llega va al producto de ahora si sigue a la vista, con su versión de ahora (así no choca
+    // por un cambio de los últimos minutos); si no, al que la pidió, y el aviso lo nombra (E73).
     askPhone:
       target &&
       (() => {

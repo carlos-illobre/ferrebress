@@ -589,6 +589,15 @@ dirección, que viaja. El manual, en T122. `pnpm check` (`tools/checks/local-sta
 - **Tope:** un valor de más de 64 KB no se espeja (queda en el diario como `too-large`): una lista así se
   pide en páginas.
 
+**Al tomar la foto del otro** (`adopt`), el espejo avisa que está adoptando (`mirror.adopting()`):
+`mirrorByOwner` reescribe su propio valor solo entonces, así dos lados que se creen el mismo no se
+rebotan su valor para siempre.
+
+**Antes de despedirse** (`bye`), lo que el espejo juntaba para mandar por el servidor (los 150 ms de
+`coalesce`) sale ya (`flushCoalescing`), y el `bye` por el servidor sale enseguida, sin esperar su lote:
+lo último que cambió (por ejemplo, el aviso de que el celular abrió la cámara) llega antes que la
+despedida.
+
 ### 5.3. Quién le pide al servidor
 
 ```mermaid
@@ -890,6 +899,11 @@ que el gráfico se lea, esas flechas no se dibujan: están en la tabla.
   (el celular con `peek`, la computadora escuchando); con otra versión, solo la que está al día. En
   cualquier otro estado, se pregunta (`check`). Así, después de reconectar desde un lado, el otro se
   entera en su próximo pedido.
+
+**Dos estados: `state` y `ready`.** `state` cambia apenas la máquina da un paso; `ready`, cuando
+terminaron sus comandos. Lo que manda por el vínculo (`otherDevice`, `peerFiles`) mira `ready`: con
+`direct`, el espejo ya está enganchado y lo que se mande sale; con `state`, podría salir antes y perderse
+(por ejemplo, la foto guardada al volver de la cámara).
 
 ### 8.4. Versiones distintas (R6.7)
 
@@ -1242,8 +1256,12 @@ useTopic(live ? 'audit-log.new' : undefined, { onEvent: () => notice() });
 ### 15.1. El diario de la conexión, en cada dispositivo
 
 - **Qué anota:** cada evento que entra a la máquina, con sus datos, el estado al que pasó y los comandos;
-  cada mensaje descartado (`unknown-message`, `invalid`, `too-large`, `ignored`) y cada espera vencida
-  (`query-timeout`, `ice-timeout`, `confirm-timeout`). Una entrada:
+  cada mensaje descartado (`unknown-message`, `invalid`, `too-large`, `ignored`; una parte de archivo
+  que no se espera, `ignored` con `why: 'file-unexpected'`) y cada espera vencida (`query-timeout`,
+  `ice-timeout`, `confirm-timeout`). De los archivos (07b2b): `file-sent` con cuántas partes salieron
+  (`of`), nunca su contenido ni su pedido; `not-sent` con `t: 'file'` si el transporte no tomó una parte;
+  `too-big` si un mensaje pasa el tope; y `held-overflow` si la bandeja de lo que llega antes que su
+  pantalla se llenó. Una entrada:
   `{ t: 51234, e: 'peerGone', w: 'lost', s: 'waiting', k: 'direct', a: 'a1b2c3d4', ice: 'disconnected' }`.
 - **Sin datos personales ni del negocio:** ni nombres, ni correos, ni identificadores de personas o de
   vínculos (el vínculo va como «el actual» o «otro»), ni valores. De una clave se guarda hasta el primer

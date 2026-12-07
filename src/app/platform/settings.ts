@@ -31,17 +31,17 @@ export const platformSettings = {
   // El directo: cuánto espera para abrir, cuánto sin respuesta lo da por perdido, cuánto espera
   // candidatos de más y el tope para juntarlos (diseño de 03, § 4.2).
   direct: { openWithinMs: 5 * second, lostAfterMs: 5 * second, quietMs: 300, capMs: second },
-  // El que sigue espera que el otro le mande lo que pidió antes de pedirlo él (diseño de 03, § 5.3).
-  // Cada cuánto mira la cámara si hay un código.
+  // Cada cuánto mira la cámara si hay un código, y cuánto puede quedar abierta.
   camera: { scanEveryMs: 250, openMaxMs: 2 * minute },
   // Un pedido del lector que espera al otro dispositivo se cierra solo a los 10 minutos (03 · R9.6), y
   // un código, leído o tipeado, tiene hasta 64 caracteres imprimibles (R9.1).
   scanner: { waitMs: 10 * minute, codeMax: 64 },
   // El pedido de foto (03 · R10; diseño de 07b2b, § 4): la foto viaja en partes de 44 KB, que con el
   // sobre entran en un lote del respaldo (60 KB), y como mucho 45 (1,9 MB). Sin una parte nueva en 20 s,
-  // o con un envío de más de 2 minutos, no llegó; un pedido sin foto espera 10 minutos. El celular abre
-  // fotos de hasta 50 MP, las achica a lo que pida la pantalla (de 320 a 2.048 px) en JPEG con calidad
-  // 0,85, que baja de a 0,1 hasta 0,5 si no entra; y muestra hasta 160 letras de para qué es.
+  // o a los 2 minutos de la primera parte (aunque cambie de envío), no llegó; un pedido sin foto espera
+  // 10 minutos. El celular abre fotos de hasta 50 MP, las achica a lo que pida la pantalla (de 320 a
+  // 2.048 px) en JPEG con calidad 0,85, que baja de a 0,1 hasta 0,5 si no entra; y muestra hasta 160
+  // letras de para qué es.
   photoRequest: {
     partBytes: 44 * 1024,
     maxParts: 45,

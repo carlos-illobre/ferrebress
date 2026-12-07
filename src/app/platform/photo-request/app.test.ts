@@ -43,3 +43,15 @@ it('seguridad: el lado sale del vínculo; si cambia, lo de antes se cierra y esp
   stop();
   peerFiles.set(undefined);
 });
+
+it('seguridad: la computadora no muestra un pedido que venga del celular', () => {
+  peerFiles.set(files('computer'));
+  const stop = watchPhotoRequest(createStore('ana'), (who) => who);
+  const ask = { nonce: 'b2c3d4e5f6g7h8i9', what: 'de Pinza', maxSide: 1200 };
+  const nothing = { ask: null, got: null, failed: null, camera: null, cancel: null };
+  mirror.receive([{ k: 'photo-request.phone', v: { ...nothing, ask }, c: 98, l: true }]);
+  expect(photoRequest.state.get().theirs).toBeUndefined();
+  expect(photoRequest.state.get().own).toBeUndefined();
+  stop();
+  peerFiles.set(undefined);
+});

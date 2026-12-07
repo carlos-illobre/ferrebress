@@ -253,19 +253,22 @@ quita, el resto sigue andando igual.
   foto de 5 MB viaja en unos 200 KB: por el Wi-Fi no gasta internet, y por el servidor gasta poco.
 - **R10.4** **Qué foto se acepta:** JPEG, PNG o WebP, como en 07 · R8.4. Una HEIC elegida de la galería
   (la de un iPhone) dice «Ese formato no se puede usar: sacala con la cámara» y no se manda; otra cosa
-  dice «Una foto JPEG, PNG o WebP». El pedido sigue abierto para elegir otra.
+  dice «Una foto JPEG, PNG o WebP». Una de más de 50 megapíxeles dice «La foto es demasiado grande»; una
+  que el celular no puede abrir, «No se pudo leer la foto»; y una que ni con la calidad más baja queda
+  chica para viajar, «No se pudo achicar la foto». En todos los casos no se manda y el pedido sigue
+  abierto para elegir otra.
 - **R10.5** **Viaja directo por el Wi-Fi o, si no se puede, por el servidor, que la pasa sin
   guardarla** (R3). Llega entera o no llega: si se corta en el camino, los dos dicen «No llegó la foto.
   Probá de nuevo.» y el pedido sigue abierto en el celular para sacarla o elegirla otra vez.
 - **R10.6** **Si el celular no puede sacarla para la computadora,** como con el lector (R9.6): sin
   celular vinculado, la computadora dice que la foto se saca con el celular y ofrece «Vincular el
-  celular», y mientras tanto se puede elegir un archivo; vinculado pero sin conectar, dice «Abrí
+  celular», que cierra el pedido y abre el vínculo, y mientras tanto se puede elegir un archivo; vinculado pero sin conectar, dice «Abrí
   Ferrebress en el celular» y el pedido espera, a lo sumo 10 minutos; con el espejo en pausa, dice «El
   espejo está en pausa», con «Reanudar». Mientras el celular tiene abierta la cámara o la galería no se
   ve Ferrebress y el vínculo se corta un momento: la computadora sigue diciendo «Esperando la foto del
   celular…», y la foto sale cuando los dos vuelven a conectarse.
 - **R10.7** **Cancelar en cualquiera de los dos lo cierra en los dos,** y también cambiar de pantalla
-  en la computadora. Lo que el celular saque después de cerrado no llega. Una foto que ya está
+  en la computadora. En el celular, el botón atrás es «Cancelar». Lo que el celular saque después de cerrado no llega. Una foto que ya está
   viajando sigue y llega a la pantalla que la pidió, que decide qué hacer (07 · R8.12).
 - **R10.8** **Un pedido a la vez:** mientras uno espera, la computadora no puede hacer otro.
 - **R10.9** **El pedido y la foto que viaja no van a la auditoría;** lo que se hace con la foto, sí, si

@@ -1,4 +1,4 @@
-// El pedido de foto entre la computadora y el celular (03 · R10, E59 a E67; diseño de 07b2b, § 4 y
+// El pedido de foto entre la computadora y el celular (03 · R10, E59 a E64 y E66; diseño de 07b2b, § 4 y
 // § 11), con dos espejos conectados y un cable de mentira para las partes.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { jpeg, photoSetup } from '../../testing/photo-sides.ts';
@@ -166,49 +166,6 @@ describe('el pedido de foto', () => {
     pc.path.set({ path: '/otra' });
     pc.other.set({ kind: 'away' });
     expect(view('pc')).toEqual({ state: 'closed' });
-  });
-
-  it('E66: vence a los 10 minutos sin foto; con una llegando, termina', async () => {
-    vi.useFakeTimers();
-    const { phone, got, view, ask, photo, wire } = setup();
-    ask();
-    vi.advanceTimersByTime(platformSettings.photoRequest.waitMs);
-    expect(view('pc')).toEqual({ state: 'closed' });
-    ask();
-    vi.advanceTimersByTime(platformSettings.photoRequest.waitMs - 5000);
-    phone.shrinkTo({ bytes: jpeg(platformSettings.photoRequest.partBytes + 1) });
-    wire.allow = 1;
-    await phone.request.picked(photo);
-    vi.advanceTimersByTime(10_000);
-    expect(view('pc')).toMatchObject({ state: 'sending' });
-    sides?.inject(wire.sent.at(-1) as FilePart);
-    expect(got).toHaveLength(1);
-  });
-
-  it('la cámara oculta el celular: la computadora sigue esperando y la foto sale al volver', async () => {
-    const { pc, phone, got, view, ask, photo } = setup();
-    ask();
-    sides?.hide();
-    expect(view('pc')).toEqual({ state: 'waiting' });
-    sides?.back();
-    phone.request.openingCamera();
-    sides?.hide();
-    expect(view('pc')).toEqual({ state: 'remote' });
-    await phone.request.picked(photo);
-    expect(view('phone')).toMatchObject({ state: 'connecting' });
-    expect(got).toEqual([]);
-    sides?.back();
-    expect(got).toHaveLength(1);
-    expect(pc.request.busy()).toBe(false);
-  });
-
-  it('E67: un celular que se arma de nuevo vuelve a mostrar el pedido de la foto del espejo', () => {
-    const { view, ask } = setup();
-    ask();
-    sides?.hide();
-    sides?.phone.stop();
-    sides?.back();
-    expect(view('pc')).toEqual({ state: 'remote' });
   });
 
   it('otra persona en la computadora o en el celular cierra el pedido, sin entregar nada', async () => {

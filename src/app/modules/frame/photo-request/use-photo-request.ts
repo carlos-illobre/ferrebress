@@ -26,6 +26,13 @@ export function photoRequestSays(view: PhotoRequestView, phone: boolean): string
 // Cuándo el celular ofrece sacar o elegir la foto: pedida, o después de una que no sirvió o no llegó.
 const picking = new Set<PhotoRequestView['state']>(['asked', 'refused', 'failed']);
 
+// Una forma de elegir la foto: con `camera`, la cámara del teléfono; si no, la galería.
+export type PhotoRequestPick = { label: string; camera: boolean };
+const bothPicks: PhotoRequestPick[] = [
+  { label: t.camera, camera: true },
+  { label: t.gallery, camera: false },
+];
+
 export function usePhotoRequest(request: PhotoRequest = appRequest, phone = isPhone()) {
   const local = useStore(request.state);
   const peer = useStore(otherDevice);
@@ -40,7 +47,8 @@ export function usePhotoRequest(request: PhotoRequest = appRequest, phone = isPh
     says: photoRequestSays(view, phone),
     // El que dice el estado es un aviso si algo salió mal.
     alert: view.state === 'refused' || view.state === 'failed',
-    picks: phone && picking.has(view.state),
+    // Las formas de elegirla, en orden: las dos avisan antes de abrirse (`openingCamera`).
+    picks: phone && picking.has(view.state) ? bothPicks : [],
     accept: photoAccept,
     resume: view.state === 'paused' ? () => peer.resume?.() : undefined,
     // Vincular abre el detalle del vínculo; el pedido se cierra, para no quedar debajo.

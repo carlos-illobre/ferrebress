@@ -52,7 +52,7 @@ function quietFrom(ctx: PhoneCtx, t: Theirs) {
   t.quiet = setTimeout(() => failed(ctx), settings.quietMs);
 }
 
-function drop(ctx: PhoneCtx) {
+export function dropTheirs(ctx: PhoneCtx) {
   const t = ctx.theirs;
   if (!t) return;
   clearTimeout(t.quiet);
@@ -92,7 +92,7 @@ export function receiveFromComputer(ctx: PhoneCtx, computer: Shared) {
   const ask = computer.ask;
   const t = ctx.theirs;
   if (t && ask?.nonce === t.nonce) return progressFrom(ctx, t, computer);
-  drop(ctx);
+  dropTheirs(ctx);
   if (ask && !ctx.done.has(ask.nonce)) take(ctx, ask);
 }
 
@@ -140,7 +140,5 @@ export function cancelTheirs(ctx: PhoneCtx) {
   const t = ctx.theirs;
   if (!t) return;
   share(ctx, { cancel: t.nonce });
-  drop(ctx);
+  dropTheirs(ctx);
 }
-
-export const dropTheirs = drop;

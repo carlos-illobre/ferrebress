@@ -110,7 +110,13 @@ async function linked(page: Page, base: string) {
   return { computer, phone, uploads };
 }
 
-// Una foto grande, de 3000 × 2000, hecha en el navegador.
+// Una foto grande, de 3000 × 2000, hecha en el navegador, con un EXIF que dice dónde se sacó.
+const exif = Buffer.concat([
+  Buffer.from([0xff, 0xe1, 0x00, 0x1b]),
+  Buffer.from('Exif\0\0GPS -34.6037 -58.38', 'latin1'),
+]);
+const withExif = (jpeg: Buffer) => Buffer.concat([jpeg.subarray(0, 2), exif, jpeg.subarray(2)]);
+
 const bigPhoto = (page: Page) =>
   page.evaluate(async () => {
     const canvas = new OffscreenCanvas(3000, 2000);
@@ -164,12 +170,16 @@ test('photo-request: la computadora pide, el celular muestra la hoja y la foto l
     { mask },
   );
   // Elegida de la galería: el celular la achica a 1200 de lado y la computadora la sube.
-  const buffer = Buffer.from(await bigPhoto(page));
+  const buffer = withExif(Buffer.from(await bigPhoto(page)));
   await sheet
     .locator('input[type=file]')
     .nth(1)
     .setInputFiles({ name: 'foto.jpg', mimeType: 'image/jpeg', buffer });
   await expect.poll(() => uploads.length, { timeout: 15_000 }).toBe(1);
   expect(await sizeOf(page, uploads[0] as Buffer)).toEqual([1200, 800]);
+  // Sale sin EXIF: dónde se sacó no viaja (diseño de 07b2b, § 9).
+  expect(buffer.includes('Exif')).toBe(true);
+  expect((uploads[0] as Buffer).includes('Exif')).toBe(false);
+  expect((uploads[0] as Buffer).includes('GPS')).toBe(false);
   await expect(sheet).toBeHidden();
 });

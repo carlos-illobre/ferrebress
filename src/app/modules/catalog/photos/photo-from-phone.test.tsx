@@ -2,8 +2,9 @@
 // pide la foto al celular vinculado, la que llega se sube como un archivo elegido, otro producto
 // cierra el pedido que espera y la que viaja queda en el que la pidió. El celular, de mentira: lo que
 // llega por el vínculo se entrega a mano.
-import { act, fireEvent, screen, waitFor } from '@testing-library/preact';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { mirror } from '../../../platform/mirror/registry.ts';
 import type { FilePart } from '../../../platform/peer/files.ts';
 import { peerFiles } from '../../../platform/peer/files.ts';
 import { otherDevice } from '../../../platform/peer/other.ts';
@@ -106,6 +107,48 @@ describe('sacar la foto con el celular', () => {
     await waitFor(() => expect(upload()?.path).toContain(id(3)));
     act(() => upload().answer(200, changedTo(photo('a', 'b'))));
     expect(await screen.findByText('Le pusiste la foto a Martillo carpintero')).toBeTruthy();
+  });
+
+  it('catalog-E71: si la foto del producto cambió en el otro, sube con la de ahora; «Deshacer» la saca', async () => {
+    const server = openPhoto(null, {
+      [imagePath('e')]: image,
+      [imagePath('a')]: image,
+      [`${productPath(3)}/photo/choose`]: { body: changedTo(photo('e', '9')) },
+    });
+    await ready();
+    act(() => fromPhone().click());
+    // Mientras espera, en el otro le ponen otra foto: la que llega no choca con ella.
+    act(() =>
+      mirror.receive([
+        {
+          k: 'catalog.changed',
+          v: changedTo(photo('e', '9')) as never,
+          c: mirror.highestClock() + 1,
+          l: true,
+        },
+      ]),
+    );
+    await waitFor(() => expect(within(sheet()).queryByText('Sin foto')).toBeNull());
+    arrive();
+    await waitFor(() => expect(upload()?.path).toContain(`before=${'e'.repeat(64)}&type=jpeg`));
+    act(() => upload().answer(200, changedTo(photo('a', 'b'))));
+    expect(await screen.findByText('Foto puesta')).toBeTruthy();
+    act(() => (screen.getAllByRole('button', { name: 'Deshacer' }).at(-1) as HTMLElement).click());
+    // Vuelve a la que había puesto el otro, no a «sin foto».
+    await waitFor(() =>
+      expect(server.bodies(`${productPath(3)}/photo/choose`)).toEqual([
+        { before: 'a'.repeat(64), value: 'e'.repeat(64) },
+      ]),
+    );
+  });
+
+  it('catalog-R8.12: arrastrar o pegar una foto con el pedido abierto lo cierra: vale la otra', async () => {
+    openPhoto();
+    await ready();
+    act(() => fromPhone().click());
+    fireEvent.drop(sheet(), { dataTransfer: { files: [file('arrastrada.png', 'image/png')] } });
+    await waitFor(() => expect(upload()?.path).toContain('type=png'));
+    expect(photoRequest.busy()).toBe(false);
   });
 
   it('catalog-R8.12: elegir un archivo con el pedido abierto lo cierra: vale el archivo', async () => {

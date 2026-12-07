@@ -5,7 +5,8 @@
 // blanco (como espacios), con a lo sumo dos marcas sobre cada letra, sin espacios de más y dentro del
 // largo, contado en letras y no en bytes. Vacío es ninguno. Lo usan el servidor y la aplicación, así
 // cuentan igual.
-const unsafe = /[\p{Cc}\p{Cf}\p{Co}\p{Cn}\p{Cs}]/gu;
+const unsafeOne = /[\p{Cc}\p{Cf}\p{Co}\p{Cn}\p{Cs}]/u;
+const unsafe = new RegExp(unsafeOne.source, 'gu');
 const blanks = /[\u115F\u1160\u2800\u3164\uFFA0]/gu;
 const piledMarks = /(\p{M}{2})\p{M}+/gu;
 
@@ -19,6 +20,9 @@ export const cleanText = (text: string | null | undefined, max: number): string 
     .trim();
   return clean === '' ? null : [...clean].slice(0, max).join('');
 };
+
+// Si tiene algo que cleanText saca por inseguro: para rechazar lo que llega en vez de limpiarlo.
+export const hasUnsafe = (text: string) => unsafeOne.test(text);
 
 // Cuántas letras tiene, como las cuenta cleanText.
 export const lettersIn = (text: string) => [...text.normalize('NFC')].length;
