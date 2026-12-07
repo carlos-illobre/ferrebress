@@ -155,6 +155,14 @@ test('photo-request: la computadora pide, el celular muestra la hoja y la foto l
     'photo-request-sheet-phone.png',
     { mask },
   );
+  // Con la franja, la ficha deja lugar abajo: corrida hasta el final, lo último queda arriba de ella.
+  await computer.locator('.product').evaluate((product) => {
+    product.scrollTop = product.scrollHeight;
+  });
+  await expect(page.locator('iframe[name=computer]')).toHaveScreenshot(
+    'photo-request-waiting-scrolled-desktop.png',
+    { mask },
+  );
   // Elegida de la galería: el celular la achica a 1200 de lado y la computadora la sube.
   const buffer = Buffer.from(await bigPhoto(page));
   await sheet

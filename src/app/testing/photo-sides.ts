@@ -47,15 +47,18 @@ function createWire(connected: () => boolean) {
     wire.sent.push(part);
     if (wire.allow-- > 0 && expected?.nonce === part.nonce) expected.listener(part);
   };
+  const vouch = () => ({ 'X-Pairing': 'p1' });
   const pcFiles: PeerFiles = {
     side: 'computer',
     send: () => false,
     expect(nonce, listener) {
       expected = nonce && listener ? { nonce, listener } : undefined;
     },
+    vouch,
   };
   const phoneFiles: PeerFiles = {
     side: 'phone',
+    vouch,
     send(nonce, attempt, bytes) {
       wire.during?.();
       if (wire.refuse || !connected()) return false;

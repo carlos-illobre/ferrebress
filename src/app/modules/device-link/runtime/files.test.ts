@@ -3,7 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fakeLink, fakeLive } from '../../../testing/live.ts';
 import { pc, phone } from '../../../testing/pairing.ts';
-import { deliverFile, expectFiles, sendFile } from './files.ts';
+import { deliverFile, expectFiles, sendFile, vouchFiles } from './files.ts';
 
 describe('archivos, pieza por pieza', () => {
   it('una parte que el transporte no toma se anota, sin su contenido', () => {
@@ -25,5 +25,12 @@ describe('archivos, pieza por pieza', () => {
     expectFiles(live, null);
     deliverFile(live, { ...part, data: 'AQID' });
     expect(got).not.toHaveBeenCalled();
+  });
+
+  it('el vínculo de ahora va en las cabeceras de lo que llegó por él; sin vínculo, ninguna', () => {
+    expect(vouchFiles(fakeLive({ kind: 'direct', pairing: pc, attempt: 'a' }).live)).toEqual({
+      'X-Pairing': pc.id,
+    });
+    expect(vouchFiles(fakeLive({ kind: 'unpaired' }).live)).toEqual({});
   });
 });

@@ -1,7 +1,8 @@
 // La foto para la computadora (pantallas de 03, § 3): en el celular, a pantalla completa, para qué es,
 // sacarla o elegirla y cómo va; en la computadora, una franja que no tapa la pantalla que la pidió, con
-// lo que pasa con el celular. Esc la cancela cuando tiene el foco. Se monta una vez, en el marco.
+// lo que pasa con el celular. Esc la cancela cuando tiene el foco; en el celular, también atrás. Se monta una vez, en el marco.
 import { type PhotoRequestModel, usePhotoRequest } from '../../../../modules/frame/model.ts';
+import { useBackStep } from '../../../../platform/view/back-step.ts';
 import { Button } from '../../ui/button/Button.tsx';
 import { Icon } from '../../ui/icon/Icon.tsx';
 import { PhotoPick } from '../../ui/photo-pick/PhotoPick.tsx';
@@ -62,6 +63,8 @@ function Actions({ model }: { model: PhotoRequestModel }) {
 }
 
 function OnPhone({ model }: { model: PhotoRequestModel }) {
+  // Atrás la cancela, como «Cancelar».
+  useBackStep(model.close);
   return (
     <Sheet title={model.title} onClose={model.close} className="photo-request">
       <h2>{model.title}</h2>

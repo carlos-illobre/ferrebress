@@ -49,4 +49,13 @@
   .photo-request-strip .photo-request-says {
     flex: 1;
   }
+  /* Con la franja a la vista, la pantalla deja lugar abajo: lo que tapa se puede correr arriba de ella.
+     `--strip-room` es lo que ocupa con su margen; las partes que tienen su propio desplazamiento (la
+     ficha del catálogo) lo suman abajo. */
+  :root:has(.photo-request-strip) {
+    --strip-room: calc(var(--s8) + 72px + var(--s3));
+  }
+  :root:has(.photo-request-strip) .work-area {
+    padding-bottom: var(--strip-room);
+  }
 }

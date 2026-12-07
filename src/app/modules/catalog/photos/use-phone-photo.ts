@@ -26,9 +26,9 @@ export function usePhonePhoto(target: Shown | undefined, current: Shown | undefi
             what: texts.fromPhoneWhat(asked.description),
             maxSide: catalogSettings.photoRequestSide,
           },
-          (file) => {
+          (file, vouch) => {
             const now = latest.current;
-            void startUpload(now?.id === asked.id ? targetOf(now) : asked, file);
+            void startUpload(now?.id === asked.id ? targetOf(now) : asked, file, vouch);
           },
         );
       }),

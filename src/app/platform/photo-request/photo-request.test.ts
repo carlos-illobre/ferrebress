@@ -55,6 +55,12 @@ describe('el pedido de foto', () => {
     const what = view('phone').what as string;
     expect(what.startsWith('<b>de Tornillo</b>')).toBe(true);
     expect([...what].length).toBe(platformSettings.photoRequest.whatMax);
+    expect(what.endsWith('x…')).toBe(true);
+    // Justo en el tope, entero y sin «…».
+    pc.request.close();
+    const exact = 'y'.repeat(platformSettings.photoRequest.whatMax);
+    ask(exact);
+    expect(view('phone').what).toBe(exact);
   });
 
   it('E62: una foto que no sirve lo dice en el celular y el pedido sigue; otra después llega', async () => {

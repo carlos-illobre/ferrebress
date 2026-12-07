@@ -4,7 +4,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { jpeg, photoSetup } from '../../testing/photo-sides.ts';
 import type { FilePart } from '../peer/files.ts';
 import { platformSettings } from '../settings.ts';
-import { photoRequestView } from './view.ts';
 
 let sides: ReturnType<typeof photoSetup> | undefined;
 afterEach(() => {

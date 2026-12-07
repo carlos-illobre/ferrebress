@@ -18,7 +18,7 @@ import { PhotoRequest } from './PhotoRequest.tsx';
 const iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) AppleWebKit/605 Mobile/15E148';
 const ask = { nonce: 'a1b2c3d4e5f6g7h8', what: 'de Martillo carpintero', maxSide: 1200 };
 let clock = 1;
-const nothing = { ask: null, got: null, failed: null, seen: null, camera: null, cancel: null };
+const nothing = { ask: null, got: null, failed: null, camera: null, cancel: null };
 
 // El pedido de la computadora, como llega por el espejo al celular.
 const fromComputer = (value: Partial<typeof nothing> | { ask: typeof ask }) =>
@@ -74,10 +74,10 @@ describe('la foto para la computadora', () => {
     expect(strip()).toBeNull();
   });
 
-  it('03 · E59, E62, E64: en el celular, para qué es, la cámara avisa, la que no sirve lo dice y cancelar lo cierra', async () => {
+  it('03 · E59, E62, E64: en el celular, para qué es, la cámara avisa, la que no sirve lo dice y atrás la cancela', async () => {
     vi.stubGlobal('navigator', { userAgent: iphone });
     // El celular del vínculo.
-    peerFiles.set({ side: 'phone', send: () => true, expect: () => undefined });
+    peerFiles.set({ side: 'phone', send: () => true, expect: () => undefined, vouch: () => ({}) });
     stop = start();
     otherDevice.set({ kind: 'connected' });
     render(<PhotoRequest />);
@@ -113,7 +113,8 @@ describe('la foto para la computadora', () => {
     choose(fileBoxes(screen.getByRole('dialog'))[1] as HTMLInputElement, []);
     await act(async () => undefined);
     expect(screen.getByRole('alert').textContent).toBe('Una foto JPEG, PNG o WebP');
-    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    // Atrás la cancela, como «Cancelar».
+    act(() => void dispatchEvent(new PopStateEvent('popstate')));
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(sent).toContainEqual(
       expect.objectContaining({ v: expect.objectContaining({ cancel: ask.nonce }) }),

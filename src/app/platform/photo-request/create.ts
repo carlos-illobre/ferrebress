@@ -12,6 +12,7 @@ import {
   failTravel,
   leaveScreen,
   listen,
+  type OnPhoto,
   openOwn,
   receiveFromPhone,
 } from './computer.ts';
@@ -112,8 +113,8 @@ export function createPhotoRequest(deps: PhotoRequestDeps) {
     state: ctx.state,
     // En la computadora: pedir una foto, para qué es en palabras de la pantalla y su lado más largo;
     // `onPhoto` la recibe una vez, como un archivo JPEG. false si no se pudo (ya hay uno, R10.8).
-    open: (ask: { what: string; maxSide: number }, onPhoto: (file: File) => void) =>
-      openOwn(ctx, ask, onPhoto),
+    // Con la foto, las cabeceras del vínculo por el que llegó: la subida las lleva (`PeerFiles.vouch`).
+    open: (ask: { what: string; maxSide: number }, onPhoto: OnPhoto) => openOwn(ctx, ask, onPhoto),
     busy,
     // Si una foto está llegando: lo demás de la foto espera (07 · R8.12).
     traveling: () => ctx.own?.travel !== undefined,

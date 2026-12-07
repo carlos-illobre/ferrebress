@@ -55,11 +55,21 @@ export const catalogApi = {
     api<ProductChangeResponse>(`${base}/products/${id}/barcode`, body),
   // La foto (07 · R8.2): subirla con su avance, con la de antes (`null`, sin foto) y su tipo; elegir
   // una guardada («Quitar» y «Deshacer»).
-  photo: (id: string, file: Blob, before: string | null, type: PhotoType, onSent: Sent) =>
+  // `vouch`: con qué vínculo llegó la foto, si vino del celular (diseño de 07b2b, § 5).
+  photo: (
+    id: string,
+    file: Blob,
+    before: string | null,
+    type: PhotoType,
+    onSent: Sent,
+    vouch: Record<string, string> = {},
+  ) =>
     upload<ProductChangeResponse>(
       withQuery(`${base}/products/${id}/photo`, { before: before ?? 'none', type }),
       file,
       onSent,
+      undefined,
+      vouch,
     ),
   choosePhoto: (id: string, body: PhotoChoice) =>
     api<ProductChangeResponse>(`${base}/products/${id}/photo/choose`, body),

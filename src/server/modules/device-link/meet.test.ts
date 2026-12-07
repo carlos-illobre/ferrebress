@@ -174,7 +174,7 @@ describe('lo que el vínculo suma a cada pedido', () => {
 
   it('una escritura con el vínculo pasa mientras sigue; terminado, o con el otro sin sesión, 409', async () => {
     const { computer, phone, phoneTab, computerTab } = await together();
-    const write = (pairing: string, path = '/api/users') =>
+    const write = (pairing: string, path = '/api/users', type = 'application/json') =>
       server.http.request(path, {
         method: 'POST',
         body: '{}',
@@ -184,7 +184,7 @@ describe('lo que el vínculo suma a cada pedido', () => {
           'User-Agent': phone.userAgent,
           Cookie: phone.cookie,
           Origin: 'https://ferrebress-pruebas.duckdns.org',
-          'Content-Type': 'application/json',
+          'Content-Type': type,
           'X-Pairing': pairing,
         },
       });
@@ -193,6 +193,11 @@ describe('lo que el vínculo suma a cada pedido', () => {
     expect((await write('otro')).status).toBe(409);
     await computer.request('/api/sign-out', {});
     expect(await (await write(id)).json()).toEqual({ error: 'pairing-ended' });
+    // La foto que llegó del celular también (diseño de 07b2b, § 5): con el vínculo de su llegada.
+    const photo = '/api/catalog/products/0190a0a0-0000-7000-8000-000000000001/photo?type=jpeg';
+    expect(await (await write(id, photo, 'application/octet-stream')).json()).toEqual({
+      error: 'pairing-ended',
+    });
     // Lo que no es del espejo pasa igual: desconectar y salir andan con el vínculo terminado.
     expect((await write(id, '/api/device-link/pause')).status).toBe(200);
     expect((await write(id, '/api/sign-out')).status).toBe(200);

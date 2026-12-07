@@ -19,6 +19,9 @@ export type PeerFiles = {
   send(nonce: string, attempt: number, bytes: Uint8Array): boolean;
   // Qué pedido se espera y quién recibe sus partes; con `null`, ninguno: lo que llegue se tira.
   expect(nonce: string | null, listener?: (part: FilePart) => void): void;
+  // Las cabeceras que dicen por qué vínculo llegó lo de ahora: lo que se guarde con ese archivo las
+  // lleva, así el servidor lo rechaza si ese vínculo ya terminó, aunque la conexión se haya cortado.
+  vouch(): Record<string, string>;
 };
 
 export const peerFiles = createStore<PeerFiles | undefined>(undefined);

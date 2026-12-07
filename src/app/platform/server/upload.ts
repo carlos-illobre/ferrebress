@@ -23,11 +23,13 @@ export function upload<T>(
   file: Blob,
   onSent: Sent,
   signal?: AbortSignal,
+  // Cabeceras de más, que pisan las de siempre: con qué vínculo llegó el archivo (`X-Pairing`).
+  extra: Record<string, string> = {},
 ): Promise<ApiResult<T> | 'cancelled'> {
   return new Promise((resolve) => {
     const request = new XMLHttpRequest();
     request.open('POST', path);
-    for (const [name, value] of Object.entries(requestHeaders(path, true)))
+    for (const [name, value] of Object.entries({ ...requestHeaders(path, true), ...extra }))
       request.setRequestHeader(name, value);
     request.setRequestHeader('Content-Type', 'application/octet-stream');
     request.upload.onprogress = (event) => onSent(event.loaded, event.total || file.size);

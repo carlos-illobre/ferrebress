@@ -43,6 +43,7 @@ beforeEach(() => {
     expect(nonce, listener) {
       waiting = nonce && listener ? { nonce, listener } : undefined;
     },
+    vouch: () => ({ 'X-Pairing': 'p1' }),
   });
   otherDevice.set({ kind: 'connected' });
   stop = watchPhotoRequest(createStore('ana'), (who) => who);
@@ -66,6 +67,17 @@ describe('sacar la foto con el celular', () => {
     await waitFor(() => expect(upload()?.path).toContain('type=jpeg'));
     expect(upload().path).toContain(id(3));
     expect(photoRequest.busy()).toBe(false);
+  });
+
+  it('seguridad: la subida lleva el vínculo por el que llegó la foto, aunque ya se haya cortado', async () => {
+    openPhoto();
+    await ready();
+    act(() => fromPhone().click());
+    arrive();
+    // El vínculo termina mientras se revisa la foto: el servidor decide con el de la llegada (409).
+    act(() => peerFiles.set(undefined));
+    await waitFor(() => expect(upload()?.path).toContain('type=jpeg'));
+    expect(upload().headers['X-Pairing']).toBe('p1');
   });
 
   it('catalog-E72: elegir otro producto con el pedido esperando lo cierra', async () => {

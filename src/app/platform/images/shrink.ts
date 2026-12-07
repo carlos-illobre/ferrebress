@@ -45,11 +45,18 @@ async function check(file: Blob): Promise<Refusal | undefined> {
   return undefined;
 }
 
+// Las calidades que se prueban: de la primera, bajando de a un paso; la última es la mínima.
+function qualities(): number[] {
+  const { start, step, min } = platformSettings.photoRequest.quality;
+  const steps = Math.ceil((start - min) / step - 1e-9);
+  return Array.from({ length: steps + 1 }, (_, at) => Math.max(min, start - at * step));
+}
+
 // Dibujarla con cada calidad hasta que entre en el tope.
 async function encodeFitting(opened: Opened, maxSide: number): Promise<Shrunk> {
-  const { partBytes, maxParts, quality } = platformSettings.photoRequest;
+  const { partBytes, maxParts } = platformSettings.photoRequest;
   const { width, height } = targetSize(opened, maxSide);
-  for (let q = quality.start; q >= quality.min - 1e-9; q -= quality.step) {
+  for (const q of qualities()) {
     const blob = await opened.encode(width, height, q);
     if (!blob) return { refused: 'unreadable' };
     if (blob.size <= partBytes * maxParts)

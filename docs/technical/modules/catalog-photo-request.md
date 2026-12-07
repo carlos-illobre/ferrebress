@@ -133,6 +133,7 @@ export type PeerFiles = {
   side: 'phone' | 'computer';                                       // el de este, según el vínculo
   send(nonce: string, attempt: number, bytes: Uint8Array): boolean; // false: sin conexión
   expect(nonce: string | null, listener?: (part: FilePart) => void): void;
+  vouch(): Record<string, string>;  // las cabeceras del vínculo de ahora (`X-Pairing`)
 };
 export const peerFiles = createStore<PeerFiles | undefined>(undefined);
 ```
@@ -158,7 +159,6 @@ en nada, y lee del otro solo lo que le toca:
   got: { nonce, attempt, parts, of } | null,   // el avance que ven los dos
   failed: { nonce, attempt } | null,
   // Lo llena el celular
-  seen: nonce | null,                          // lo mostró
   camera: nonce | null,                        // abrió la cámara o la galería
   cancel: nonce | null }
 ```
@@ -176,27 +176,32 @@ El `nonce` es el del espejo (`platform/mirror/nonce.ts`), el mismo del lector.
   envío que está llegando: `{ attempt, of, parts, since, last }`.
 - **Recibir:** una parte cuenta solo con ese `nonce`, con el otro conectado y antes de que venza el
   pedido. Una de un `attempt` más nuevo tira el envío anterior y empieza otro (libera la memoria y borra
-  `failed`); una de un `attempt` más viejo, repetida, fuera de rango o con otro `of` que la primera del
-  envío no cuenta (la última hace fallar el envío). La memoria que se reserva es la de las partes que
+  `failed`); una de un `attempt` más viejo o repetida no cuenta; una fuera de rango, con otro `of` que
+  la primera del envío, con más de 45 partes o de más de 44 KB hace fallar el envío entero (el vínculo
+  ya lo controla, pero otro que llene `peerFiles` no tiene por qué). La memoria que se reserva es la de las partes que
   llegaron, no la que dice `of`. Escribe `got` a cada parte.
 - **Armar:** con las `of` partes, los bytes tienen que ser JPEG (`sniff`, abajo) y pesar menos de
   1,9 MB; si no, el envío falla. Bien armada, `onPhoto(new File([bytes], 'celular.jpg', { type:
-  'image/jpeg' }))` y el pedido se cierra (`ask` en nada, `peerFiles.expect(null)`).
-- **No llegó entera** (R10.5): se cierra la conexión, pasan 20 s sin una parte nueva o el envío pasa los
-  2 minutos. Tira lo que tenía, escribe `failed` y **deja `ask` como estaba**, salvo que la pantalla ya
+  'image/jpeg' }), vouch)` y el pedido se cierra (`ask` en nada, `peerFiles.expect(null)`). `vouch` son
+  las cabeceras del vínculo por el que llegó (`peerFiles.vouch()`, `X-Pairing`), tomadas al llegar: la
+  subida las lleva aunque el vínculo se corte mientras se revisa la foto, y el servidor da 409 si ese
+  vínculo ya terminó.
+- **No llegó entera** (R10.5): se cierra la conexión, pasan 20 s sin una parte nueva o pasan 2 minutos
+  desde la primera parte que llegó después de abrirse o del último fallo. Un `attempt` nuevo no reinicia
+  los 2 minutos: un celular que cambia de envío sin terminar nunca falla igual. Tira lo que tenía, escribe `failed` y **deja `ask` como estaba**, salvo que la pantalla ya
   haya cambiado (abajo): entonces cierra el pedido.
 - **Cerrar:** «Cancelar» o Esc en la computadora cierran el pedido y cortan la foto que esté llegando.
   Un `cancel` del celular con ese `nonce` lo trata como cambiar de pantalla: si no llega nada lo cierra;
   si ya está llegando, la foto termina (R10.7). **Cambiar de pantalla cierra el pedido que espera** (R10.7); si ya está llegando (`travel` puesto), la
   foto termina y llega a `onPhoto`, que la pantalla dejó registrado al pedirla (E73). Si esa foto falla,
   el pedido se cierra: ya no hay pantalla para la que reintentar. **Vence** a los 10 minutos sin envío;
-  uno en camino no lo corta el vencimiento, solo sus 2 minutos.
+  uno en camino no lo corta el vencimiento, solo los 2 minutos.
 - **Cambiar la persona** (salir y entrar otra en la misma pestaña, 01 · E11) cierra el pedido, como
   cambiar de pantalla, y no entrega nada.
 
 **En el celular:**
 
-- **Al recibir un `ask`** de su computadora (el lado del vínculo), lo muestra (`asked`) y escribe `seen`.
+- **Al recibir un `ask`** de su computadora (el lado del vínculo), lo muestra (`asked`).
   Cambiar de pantalla en el celular no lo cierra: el pedido es de la computadora.
 - **Antes de abrir la cámara o la galería** escribe `camera` con el `nonce`. Con la página oculta el
   vínculo se corta; al volver, se reconecta solo, y la foto del espejo trae el `ask` (y, por el arreglo del
@@ -331,7 +336,7 @@ La vista no decide nada: lo que se ofrece, los textos y el avance salen del mode
   - cada parte se valida con `wire.ts`; las de otro envío, repetidas, fuera de rango o con otro `of` no
     cuentan;
   - el total tiene tope (45 partes, 1,9 MB), tiene que ser JPEG y la memoria es la de lo que llegó;
-  - un envío dura 2 minutos como mucho, y uno nuevo libera el anterior;
+  - 2 minutos como mucho desde la primera parte, aunque cambie de envío, y uno nuevo libera el anterior;
   - lo armado se sube como un archivo elegido: el servidor hace todo lo de b2a (las firmas, el
     contenedor que achica, los topes);
   - `what` se limpia en la computadora y se muestra como texto; el celular descarta un `ask` que no

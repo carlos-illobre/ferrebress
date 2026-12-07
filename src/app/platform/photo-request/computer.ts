@@ -1,34 +1,37 @@
 // El pedido de foto en la computadora, la que pide (03 · R10; diseño de 07b2b, § 4). El pedido abierto
 // vive acá, con quién recibe la foto: el otro no puede hacer llegar una foto que nadie pidió. Una parte
 // cuenta solo si es de este pedido, con el otro conectado, y de su envío: uno más nuevo tira el
-// anterior. Armada, tiene que ser una JPEG del tope; si no, o si se corta, o no llega nada en 20 s, o el
-// envío pasa los 2 minutos, no llegó: se dice y el pedido sigue. Cambiar de pantalla cierra el pedido
+// anterior. Armada, tiene que ser una JPEG del tope; si no, o si se corta, o no llega nada en 20 s, o pasan
+// 2 minutos desde la primera parte (aunque cambie de envío), no llegó: se dice y el pedido sigue. Cambiar de pantalla cierra el pedido
 // que espera; uno que ya llega termina y va a quien lo pidió.
 import { sniff } from '@ferrebress/shared/images/sniff';
 import { cleanText } from '@ferrebress/shared/text/clean';
 import { newNonce } from '../mirror/nonce.ts';
-import type { FilePart } from '../peer/files.ts';
+import type { FilePart, PeerFiles } from '../peer/files.ts';
 import { platformSettings } from '../settings.ts';
 import { type Common, type PhotoRequestDeps, share } from './local.ts';
 import { nothingShared, type Shared } from './shape.ts';
 
+export type OnPhoto = (file: File, vouch: Record<string, string>) => void;
 type Travel = {
   attempt: number;
   of: number;
   parts: Map<number, Uint8Array>;
   quiet: ReturnType<typeof setTimeout> | undefined;
-  max: ReturnType<typeof setTimeout>;
 };
 type Own = {
   nonce: string;
   what: string;
-  onPhoto: (file: File) => void;
+  onPhoto: OnPhoto;
   wait: ReturnType<typeof setTimeout>;
   // Se cambió de pantalla o venció con una foto llegando: termina esa y se cierra.
   left: boolean;
   // El envío más nuevo que empezó; uno igual o más viejo ya no cuenta.
   attempt: number;
   travel: Travel | undefined;
+  // Los 2 minutos, desde la primera parte que llegó después de abrirse o de fallar: un envío nuevo no
+  // los reinicia, así uno que cambia de envío sin terminar nunca falla igual.
+  max: ReturnType<typeof setTimeout> | undefined;
   failed: boolean;
   camera: boolean;
 };
@@ -47,14 +50,19 @@ function show(ctx: ComputerCtx) {
 
 function stopTravel(own: Own) {
   clearTimeout(own.travel?.quiet);
-  clearTimeout(own.travel?.max);
   own.travel = undefined;
+}
+
+function stopMax(own: Own) {
+  clearTimeout(own.max);
+  own.max = undefined;
 }
 
 export function closeOwn(ctx: ComputerCtx) {
   const own = ctx.own;
   if (!own) return;
   stopTravel(own);
+  stopMax(own);
   clearTimeout(own.wait);
   ctx.own = undefined;
   ctx.deps.files.get()?.expect(null);
@@ -75,12 +83,19 @@ function leave(ctx: ComputerCtx) {
 }
 export const leaveScreen = leave;
 
+// Para qué, en a lo sumo 160 letras: si no entra, 159 y «…».
+function shortened(text: string | null): string | null {
+  const letters = [...(text ?? '')];
+  if (letters.length <= settings.whatMax) return text;
+  return `${letters.slice(0, settings.whatMax - 1).join('')}…`;
+}
+
 export function openOwn(
   ctx: ComputerCtx,
   ask: { what: string; maxSide: number },
-  onPhoto: (file: File) => void,
+  onPhoto: OnPhoto,
 ): boolean {
-  const what = cleanText(ask.what, settings.whatMax);
+  const what = shortened(cleanText(ask.what, Number.POSITIVE_INFINITY));
   if (ctx.own || ctx.deps.phone() || !what) return false;
   const { min, max } = settings.side;
   const maxSide = Math.round(Math.min(max, Math.max(min, ask.maxSide)));
@@ -94,6 +109,7 @@ export function openOwn(
     left: false,
     attempt: 0,
     travel: undefined,
+    max: undefined,
     failed: false,
     camera: false,
   };
@@ -107,6 +123,7 @@ export function openOwn(
 function fail(ctx: ComputerCtx) {
   const own = ctx.own as Own;
   stopTravel(own);
+  stopMax(own);
   own.failed = true;
   if (own.left) return closeOwn(ctx);
   share(ctx, { got: null, failed: { nonce: own.nonce, attempt: own.attempt } });
@@ -118,8 +135,8 @@ function startTravel(ctx: ComputerCtx, own: Own, part: FilePart): Travel {
   stopTravel(own);
   own.attempt = part.attempt;
   own.failed = false;
-  const max = setTimeout(() => fail(ctx), settings.travelMaxMs);
-  own.travel = { attempt: part.attempt, of: part.of, parts: new Map(), quiet: undefined, max };
+  own.max ??= setTimeout(() => fail(ctx), settings.travelMaxMs);
+  own.travel = { attempt: part.attempt, of: part.of, parts: new Map(), quiet: undefined };
   share(ctx, { failed: null });
   return own.travel;
 }
@@ -135,7 +152,14 @@ function receivePart(ctx: ComputerCtx, part: FilePart) {
   if (!own || part.nonce !== own.nonce || ctx.deps.other.get().kind !== 'connected') return;
   const travel = travelOf(ctx, own, part);
   if (!travel || travel.parts.has(part.part)) return;
-  if (part.of !== travel.of || part.part >= travel.of) return fail(ctx);
+  // Una parte rara hace fallar el envío entero: otro total, fuera de rango, más partes que el tope o
+  // más grande que una parte (el vínculo ya lo controla, pero quien llene `peerFiles` no tiene por qué).
+  const odd =
+    part.of !== travel.of ||
+    part.part >= travel.of ||
+    travel.of > settings.maxParts ||
+    part.bytes.length > settings.partBytes;
+  if (odd) return fail(ctx);
   travel.parts.set(part.part, part.bytes);
   clearTimeout(travel.quiet);
   travel.quiet = setTimeout(() => fail(ctx), settings.quietMs);
@@ -162,11 +186,14 @@ function joined(travel: Travel): Uint8Array<ArrayBuffer> {
 }
 
 function arrive(ctx: ComputerCtx, own: Own, travel: Travel) {
-  // Cada parte trae a lo sumo 44 KB y son a lo sumo 45 (wire.ts): el tope ya está.
+  // Cada parte trae a lo sumo 44 KB y son a lo sumo 45 (`receivePart`): el tope ya está.
   const bytes = joined(travel);
   if (sniff(bytes) !== 'jpeg') return fail(ctx);
+  // Con qué vínculo llegó, ahora: la subida lo lleva aunque después se corte. Las partes llegan por
+  // `peerFiles`, así que está.
+  const vouch = (ctx.deps.files.get() as PeerFiles).vouch();
   closeOwn(ctx);
-  own.onPhoto(new File([bytes], 'celular.jpg', { type: 'image/jpeg' }));
+  own.onPhoto(new File([bytes], 'celular.jpg', { type: 'image/jpeg' }), vouch);
 }
 
 // Lo que dice el celular de este pedido: que lo canceló (una foto que ya llega termina igual, R10.7), o
@@ -175,8 +202,6 @@ export function receiveFromPhone(ctx: ComputerCtx, phone: Shared) {
   const own = ctx.own;
   if (!own) return;
   if (phone.cancel === own.nonce) return leave(ctx);
-  const camera = phone.camera === own.nonce;
-  if (camera === own.camera) return;
-  own.camera = camera;
+  own.camera = phone.camera === own.nonce;
   show(ctx);
 }

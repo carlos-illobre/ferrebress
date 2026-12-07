@@ -9,7 +9,7 @@ import { createStore, type Store } from '../../platform/store.ts';
 import { createConfirm, eventOfVerdict } from './confirm.ts';
 import type { PairingEvent, PairingState } from './machine/types.ts';
 import { run } from './runtime/commands.ts';
-import { expectFiles, sendFile } from './runtime/files.ts';
+import { expectFiles, sendFile, vouchFiles } from './runtime/files.ts';
 import { answerOffer, closeTransport } from './runtime/links.ts';
 import type { Deps, Live } from './runtime/live.ts';
 import { detachMirror } from './runtime/mirror-port.ts';
@@ -111,6 +111,7 @@ export function createRuntime(deps: Deps) {
         sendFile(live, nonce, attempt, bytes),
       expect: (nonce: string | null, listener?: (part: FilePart) => void) =>
         expectFiles(live, nonce, listener),
+      vouch: () => vouchFiles(live),
     },
     // Para mostrar cuánto tarda la ruta por el directo (solo con el detalle abierto).
     roundTripMs: () => live.current?.direct?.roundTripMs() ?? Promise.resolve(undefined),

@@ -74,7 +74,7 @@ describe('achicar en el celular', () => {
     expect(await shrinkPhoto(jpegOf(4000, 3000), 1200, never.open)).toEqual({
       refused: 'too-heavy',
     });
-    expect(never.calls.map((call) => Math.round(call.quality * 100))).toEqual([85, 75, 65, 55]);
+    expect(never.calls.map((call) => Math.round(call.quality * 100))).toEqual([85, 75, 65, 55, 50]);
   });
 
   it('R10.4: una HEIC u otra cosa no se abre', async () => {

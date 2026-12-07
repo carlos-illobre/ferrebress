@@ -97,7 +97,12 @@ function uploaded(target: PhotoTarget, row: ProductChangeResponse) {
 
 // Sube la foto elegida para ese producto, si no hay otra subiendo (R8.8). Lo que no es una foto que
 // sirve se dice sin subir nada (R8.4).
-export async function startUpload(target: PhotoTarget, file: File): Promise<void> {
+// `vouch`: las cabeceras del vínculo por el que llegó, si vino del celular.
+export async function startUpload(
+  target: PhotoTarget,
+  file: File,
+  vouch: Record<string, string> = {},
+): Promise<void> {
   if (sending.get()) return;
   sending.set({ id: target.id, sent: 0, total: file.size });
   said(target.id, undefined);
@@ -112,6 +117,7 @@ export async function startUpload(target: PhotoTarget, file: File): Promise<void
     target.photo?.sha ?? null,
     checked.type,
     (sent, total) => sending.set({ id: target.id, sent, total }),
+    vouch,
   );
   sending.set(undefined);
   // Cortada antes de terminar: como sin conexión (R8.8).

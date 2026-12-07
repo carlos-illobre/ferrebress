@@ -14,6 +14,8 @@
     top: var(--s4);
     max-height: calc(100vh - 2 * var(--s4));
     overflow-y: auto;
+    /* Con una franja abajo (la foto del celular), lugar para correr lo último arriba de ella. */
+    padding-bottom: calc(var(--s5) + var(--strip-room, 0px));
   }
   .product-none,
   .product-loading {

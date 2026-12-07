@@ -10,6 +10,7 @@ const files = (side: 'phone' | 'computer') => ({
   side,
   send: () => true,
   expect: () => undefined,
+  vouch: () => ({}),
 });
 
 it('otra persona cierra el pedido; otro aviso de la misma, no', () => {
@@ -33,7 +34,7 @@ it('seguridad: el lado sale del vínculo; si cambia, lo de antes se cierra y esp
   expect(photoRequest.open({ what: 'de Martillo', maxSide: 1200 }, () => undefined)).toBe(false);
   // Ahora lee el pedido que espeja la computadora.
   const ask = { nonce: 'a1b2c3d4e5f6g7h8', what: 'de Pinza', maxSide: 1200 };
-  const nothing = { ask: null, got: null, failed: null, seen: null, camera: null, cancel: null };
+  const nothing = { ask: null, got: null, failed: null, camera: null, cancel: null };
   mirror.receive([{ k: 'photo-request.computer', v: { ...nothing, ask }, c: 99, l: true }]);
   expect(photoRequest.state.get().theirs).toMatchObject({ what: 'de Pinza', stage: 'asked' });
   // Otro aviso del mismo lado no cambia nada.

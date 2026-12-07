@@ -58,7 +58,7 @@ function drop(ctx: PhoneCtx) {
   clearTimeout(t.quiet);
   ctx.done.add(t.nonce);
   ctx.theirs = undefined;
-  share(ctx, { seen: null, camera: null });
+  share(ctx, { camera: null });
   show(ctx);
 }
 
@@ -72,7 +72,7 @@ function take(ctx: PhoneCtx, ask: Ask) {
     progress: undefined,
     quiet: undefined,
   };
-  share(ctx, { seen: ask.nonce, camera: null, cancel: null });
+  share(ctx, { camera: null, cancel: null });
   show(ctx);
 }
 

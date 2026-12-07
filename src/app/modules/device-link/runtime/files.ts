@@ -3,6 +3,7 @@
 // solo las partes del pedido que espera: las demás se tiran antes de la confirmación, así no se
 // retienen. El diario anota cuántas partes salieron, nunca su contenido ni su pedido.
 
+import { pairingHeaderName } from '@ferrebress/shared/contracts/pairing';
 import { fromBase64, toBase64 } from '../../../platform/bytes.ts';
 import type { FilePart } from '../../../platform/peer/files.ts';
 import { platformSettings } from '../../../platform/settings.ts';
@@ -10,6 +11,12 @@ import type { WireMessage } from '../wire.ts';
 import { isComputerHere, type Link, type Live } from './live.ts';
 
 type FileMessage = Extract<WireMessage, { t: 'file' }>;
+
+// Con qué vínculo se está ahora: lo que llegó por él lo lleva al guardarse (`X-Pairing`, § 7.2).
+export function vouchFiles(live: Live): Record<string, string> {
+  const state = live.state();
+  return 'pairing' in state ? { [pairingHeaderName]: state.pairing.id } : {};
+}
 
 // Qué pedido se espera, y quién recibe sus partes; `null`, ninguno.
 export function expectFiles(
