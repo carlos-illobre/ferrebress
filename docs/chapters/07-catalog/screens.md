@@ -5,7 +5,7 @@ la vista es provisoria y se puede cambiar sin tocar la lógica (constitución, �
 Las reglas están en [rules.md](rules.md); acá se nombran por su número.
 
 **Estado:** a2, aprobadas y programadas; lo del código de barras (b1), aprobadas; lo de la foto
-(b2a), aprobadas; pedírsela al celular (b2b), a aprobar. Van enteras, sin
+(b2a), aprobadas; pedírsela al celular (b2b), aprobadas. Van enteras, sin
 dividir: la lista y la ficha son una sola pantalla en la computadora.
 
 Valen para todas, salvo que se diga otra cosa:

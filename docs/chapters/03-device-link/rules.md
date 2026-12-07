@@ -6,7 +6,7 @@ códigos y saca fotos para la computadora), que se escribe con el catálogo (cap
 lector de códigos (sección 9, con 07b1) y después las fotos (sección 10, con 07b2b, que la computadora
 se la pida al celular).
 
-**Estado:** etapa a, aprobada; el lector de códigos, aprobado; las fotos, escritas, a aprobar.
+**Estado:** etapa a, aprobada; el lector de códigos, aprobado; las fotos, aprobadas.
 
 **La idea:** vinculados, el celular y la computadora son una sola aplicación en dos pantallas, como
 un control remoto: lo que se toca en uno se ve en el otro. Se hablan directo por el Wi-Fi del local,

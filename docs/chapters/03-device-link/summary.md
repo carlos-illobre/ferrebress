@@ -4,7 +4,7 @@ El celular y la computadora de una misma persona trabajan juntos, en dos etapas.
 en [rules.md](rules.md).
 
 **Estado:** etapa a (vínculo y espejo), aprobada. Etapa b: el lector de códigos (R9), con 07b1,
-aprobado; las fotos (R10), con 07b2b (que la computadora se la pida al celular), escritas, a aprobar.
+aprobado; las fotos (R10), con 07b2b (que la computadora se la pida al celular), aprobadas.
 
 ## Cada regla en una línea
 
