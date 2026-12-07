@@ -103,13 +103,13 @@ describe('el respaldo por el servidor', () => {
     for (let i = 0; i < 6; i++) await computer.request('/api/device-link/relay', many);
     const capped = await computer.request('/api/device-link/relay', many);
     expect(capped.status).toBe(429);
-    // Y en bytes: pocos mensajes grandes también topan (1 MB por minuto).
+    // Y en bytes: pocos mensajes grandes también topan (2 MB por minuto: 33 de 61 KB).
     now += 2 * 60_000;
     const big = { messages: [{ v: 'x'.repeat(60 * 1024) }] };
     const sent = [];
-    for (let i = 0; i < 18; i++)
+    for (let i = 0; i < 34; i++)
       sent.push((await computer.request('/api/device-link/relay', big)).status);
-    expect(sent.slice(0, 16)).toEqual(Array(16).fill(200));
+    expect(sent.slice(0, 33)).toEqual(Array(33).fill(200));
     expect(sent.at(-1)).toBe(429);
     await phone.request('/api/sign-out', {});
     const gone = await computer.request('/api/device-link/relay', { messages: [1] });

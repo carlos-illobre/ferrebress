@@ -23,11 +23,13 @@ const encoder = new TextEncoder();
 export const bytesOf = (text: string) => encoder.encode(text).length;
 
 // Lo de todo transporte: los que escuchan, el tope y cerrar una vez. Cada uno da cómo escribir y qué
-// hacer al cerrar; el que lo usa le pasa lo que llega con `deliver`.
+// hacer al cerrar; el que lo usa le pasa lo que llega con `deliver`. Lo que llega de más de 64 KB no
+// se lee (el otro pudo mandar cualquier cosa): se tira y se avisa con `tooBig`.
 export function createTransport(
   kind: TransportKind,
   write: (text: string) => void,
   shut: () => void,
+  tooBig: () => void = () => undefined,
 ) {
   const messages = new Set<(message: Json) => void>();
   const closes = new Set<(why: CloseReason) => void>();
@@ -58,6 +60,8 @@ export function createTransport(
   // Lo que llegó del otro, ya como JSON; un texto que no es JSON no se entrega.
   const deliver = (text: string) => {
     if (closed) return;
+    // Cada letra es al menos un byte: un texto largo ni se mide.
+    if (text.length > maxMessageBytes || bytesOf(text) > maxMessageBytes) return tooBig();
     let message: Json;
     try {
       message = JSON.parse(text) as Json;

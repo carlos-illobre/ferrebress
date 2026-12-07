@@ -5,6 +5,7 @@
 // firma de la huella queda atada a una llave que no se puede copiar del celular. Entra directo al
 // marco, sin «Entrando».
 import { offlineChallenge } from '@ferrebress/shared/contracts/offline-sign-in';
+import { fromBase64 } from '../../../platform/bytes.ts';
 import { deviceId } from '../../../platform/device/device.ts';
 import { createProofKey } from '../../../platform/device/proof-key.ts';
 import { signWithPasskey } from '../passkeys/webauthn.ts';
@@ -14,10 +15,7 @@ import { addEntry } from './pending.ts';
 
 type Json = Record<string, unknown>;
 
-const bytes = (value: unknown) =>
-  Uint8Array.from(atob(String(value).replace(/-/g, '+').replace(/_/g, '/')), (char) =>
-    char.charCodeAt(0),
-  );
+const bytes = (value: unknown) => fromBase64(String(value));
 
 // La huella es de esta persona (su identificador, guardado al vincularla) y se verificó de verdad.
 export function isOwn(response: Json, userId: string): boolean {

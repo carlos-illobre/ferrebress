@@ -5,8 +5,9 @@ const minute = 60 * second;
 
 export const deviceLinkSettings = {
   // La confirmación del directo vale 4 minutos (R2.6); sin internet, la última buena vale hasta 30
-  // minutos sin poder confirmar (R3.4).
-  confirm: { maxAgeMs: 4 * minute, offlineMs: 30 * minute },
+  // minutos sin poder confirmar (R3.4). Mientras confirma retiene hasta 128 mensajes: la foto del espejo
+  // (64 partes) y una foto para la computadora (45), con lugar para los parches (diseño de 07b2b, § 4).
+  confirm: { maxAgeMs: 4 * minute, offlineMs: 30 * minute, heldMax: 128 },
   // Un `hello` o un `resume` del otro pide una confirmación de menos de 30 s antes de la foto (§ 7.1).
   freshMs: 30 * second,
   // El directo dormido se conserva 5 minutos (E22); la foto espera el saludo del otro hasta 5 s; el

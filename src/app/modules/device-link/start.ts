@@ -24,11 +24,11 @@ import { person } from '../sign-in/index.ts';
 import { linkRuntime, linkStrip } from './current.ts';
 import { reading } from './detail/open.ts';
 import { createJournal, type Journal } from './journal.ts';
+import { fillOtherDevice } from './other/fill.ts';
 import { takePairCode } from './pairing/pair.ts';
 import { watchReplaced } from './replaced.ts';
 import { pairingShape } from './runtime/topic.ts';
 import { createRuntime } from './runtime.ts';
-import { fillScannerPeer } from './scanner/peer.ts';
 import { createStrip, type Strip } from './strip.ts';
 import { createTabs } from './tabs.ts';
 import type { Watched } from './watch.ts';
@@ -103,7 +103,7 @@ export function startDeviceLink(): () => void {
   // Lo que llega del otro nunca dispara una escritura con la sesión de este (§ 5.3).
   const unguard = guardWrites(mirror.applying);
   // Quién reemplaza el vínculo, y cómo está el otro dispositivo para el lector (diseño de 07b1, § 5).
-  const watchers = [watchReplaced(runtime), fillScannerPeer(runtime)];
+  const watchers = [watchReplaced(runtime), fillOtherDevice(runtime)];
   const stop = watchLink({
     runtime,
     who,

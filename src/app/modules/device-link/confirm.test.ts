@@ -64,6 +64,19 @@ describe('la confirmación del vínculo', () => {
     expect(order).toEqual([1, 2, 3, 4]);
   });
 
+  it('lo retenido tiene tope: pasado, se tira todo y avisa (diseño de 07b2b, § 4)', async () => {
+    const onOverflow = vi.fn();
+    const check = vi.fn(() => new Promise<ApiResult<CheckResponse>>(() => undefined));
+    const confirm = createConfirm({ check, onVerdict: vi.fn(), onOverflow });
+    confirm.begin('fp');
+    const run = vi.fn();
+    for (let i = 0; i < deviceLinkSettings.confirm.heldMax; i++) confirm.gate(run);
+    expect(onOverflow).not.toHaveBeenCalled();
+    confirm.gate(run);
+    expect(onOverflow).toHaveBeenCalledTimes(1);
+    expect(run).not.toHaveBeenCalled();
+  });
+
   it('cuando cambia algo del vínculo, la última no vale: lo próximo espera una nueva', async () => {
     const { confirm, check, answer } = setup([ok, none]);
     confirm.begin('fp');

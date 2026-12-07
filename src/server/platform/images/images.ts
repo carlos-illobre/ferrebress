@@ -3,10 +3,11 @@
 // del plazo, pasa el tope de memoria o hace caer el proceso termina como `crashed`, y otro proceso
 // ocupa su lugar. Lo que devuelve el proceso se mira antes de creerle: tiene que ser una WebP chica y
 // del tamaño pedido. No sabe de qué son las imágenes.
+
+import { sniff } from '@ferrebress/shared/images/sniff';
 import { type FileStore, single } from '../storage/files.ts';
 import { createWorkerPool } from '../workers/pool.ts';
 import type { ImageJob, ImageMessage, Made, Output } from './job.ts';
-import { sniff } from './sniff.ts';
 
 export type { ImageFormat, Made, Output } from './job.ts';
 

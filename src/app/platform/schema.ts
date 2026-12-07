@@ -27,3 +27,13 @@ export function tagged<S extends Schemas>(field: string, schemas: S) {
       : { success: false };
   };
 }
+
+// Bytes en base64 (con relleno), de hasta tantos: lo mide antes de leerlo.
+export const base64Of = (maxBytes: number) =>
+  z
+    .string()
+    .check(
+      z.minLength(1),
+      z.maxLength(Math.ceil(maxBytes / 3) * 4),
+      z.regex(/^[A-Za-z0-9+/]+={0,2}$/),
+    );

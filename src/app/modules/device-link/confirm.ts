@@ -19,6 +19,9 @@ type Options = {
   // El otro ya no está en regla, ya no hay vínculo, o pasaron 30 minutos sin poder confirmar: lo
   // recibe la máquina.
   onVerdict(verdict: 'gone' | 'none' | 'stale', pairing: PairingView | undefined): void;
+  // Se retuvo más de lo que cabe mientras se confirmaba (el otro manda de más): se tiró todo, y quien
+  // lo usa corta la conexión (diseño de 07b2b, § 4).
+  onOverflow?: () => void;
 };
 
 // Lo de la conexión de ahora. `generation` cambia con cada una: lo que contesta una confirmación de la
@@ -72,6 +75,16 @@ async function ask(now: Connection, { check, onVerdict, now: clock }: Required<O
   return false;
 }
 
+// Retener hasta que se confirme, con tope: pasado, se tira todo (el otro manda de más).
+function hold(now: Connection, run: () => void): boolean {
+  if (now.held.length >= deviceLinkSettings.confirm.heldMax) {
+    now.held = [];
+    return false;
+  }
+  now.held.push(run);
+  return true;
+}
+
 const blank = (generation: number, fingerprint: string | undefined): Connection => ({
   generation,
   fingerprint,
@@ -81,7 +94,7 @@ const blank = (generation: number, fingerprint: string | undefined): Connection 
 });
 
 export function createConfirm(options: Options) {
-  const settings = { now: () => performance.now(), ...options };
+  const settings = { now: () => performance.now(), onOverflow: () => undefined, ...options };
   const now = blank(0, undefined);
   const reset = (fingerprint: string | undefined) =>
     void Object.assign(now, blank(now.generation + 1, fingerprint));
@@ -122,7 +135,7 @@ export function createConfirm(options: Options) {
     gate(run: () => void) {
       const open = now.held.length === 0 && fresh(deviceLinkSettings.confirm.maxAgeMs);
       if (now.fingerprint === undefined || open) return run();
-      now.held.push(run);
+      if (!hold(now, run)) return settings.onOverflow();
       if (now.held.length === 1)
         void ensure(deviceLinkSettings.confirm.maxAgeMs).then(release(now.generation));
     },

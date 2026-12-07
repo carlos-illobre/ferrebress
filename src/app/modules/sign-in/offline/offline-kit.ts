@@ -3,6 +3,7 @@
 // todo como al principio.
 import { act } from '@testing-library/preact';
 import { vi } from 'vitest';
+import { toBase64 } from '../../../platform/bytes.ts';
 import { sessionClosed } from '../../../platform/server/api.ts';
 import { opensOnUsers } from '../../../testing/person.ts';
 import { person } from '../session.ts';
@@ -17,11 +18,7 @@ export const eva = {
   offline: true as const,
 };
 
-const b64 = (bytes: Uint8Array) =>
-  btoa(String.fromCharCode(...bytes))
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/, '');
+const b64 = (bytes: Uint8Array) => toBase64(bytes, { url: true });
 
 // Lo que devuelve la huella: de quién es (`userId`) y si se verificó de verdad.
 export function assertion(userId = eva.userId, verified = true) {

@@ -3,14 +3,20 @@
 // anterior, así el servidor no los entrega en otro orden (la foto en partes se perdería). Cada lote
 // cabe en lo que el servidor acepta. Quien lo crea le da cómo mandar un lote y cómo recibir: el
 // transporte no nombra ninguna ruta ni tema. La latencia es lo que tarda el último envío, por dos.
-// Cerrarlo manda lo que quedaba pendiente.
+// Si el servidor dice «muchos pedidos», espera lo que dice y manda el mismo lote, hasta tres veces:
+// pasarse del tope demora, no corta (diseño de 07b2b, § 4). Cerrarlo manda lo que quedaba pendiente,
+// salvo lo que quien lo usa dice que se puede tirar (las partes de una foto que ya no va a llegar).
 import type { Json } from '../mirror/registry.ts';
 import { platformSettings } from '../settings.ts';
 import { bytesOf, createTransport } from './transport.ts';
 
+// Lo que contesta el servidor a un lote: lo tomó, no (se cierra), o que se espere y se vuelva a mandar.
+export type Sent = boolean | { retryInMs: number };
+
 type Options = {
-  send(batch: Json[]): Promise<boolean>;
+  send(batch: Json[]): Promise<Sent>;
   subscribe(receive: (batch: Json[]) => void): () => void;
+  droppable?: (message: Json) => boolean;
 };
 
 // El próximo lote: hasta 100 mensajes y 60 KB, en orden. Uno solo siempre entra (el transporte ya
@@ -29,7 +35,28 @@ function takeBatch(pending: { message: Json; bytes: number }[]): Json[] {
   return batch;
 }
 
-export function createRelayed({ send, subscribe }: Options) {
+const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+// Un lote, de nuevo tras lo que pida el servidor, hasta `retries` veces; true si lo tomó. Avisa cuánto
+// tardó cada envío.
+async function sendWithRetries(
+  send: Options['send'],
+  batch: Json[],
+  closed: () => boolean,
+  took: (ms: number) => void,
+): Promise<boolean> {
+  for (let tries = 0; !closed(); tries++) {
+    const started = Date.now();
+    const sent = await send(batch);
+    took(Date.now() - started);
+    if (typeof sent === 'boolean') return sent;
+    if (tries >= platformSettings.relayed.retries) return false;
+    await wait(sent.retryInMs);
+  }
+  return false;
+}
+
+export function createRelayed({ send, subscribe, droppable = () => false }: Options) {
   const pending: { message: Json; bytes: number }[] = [];
   let timer: ReturnType<typeof setTimeout> | undefined;
   let sending = false;
@@ -39,12 +66,12 @@ export function createRelayed({ send, subscribe }: Options) {
   const flush = async () => {
     timer = undefined;
     sending = true;
-    while (pending.length > 0 && !closed) {
-      const started = Date.now();
-      const ok = await send(takeBatch(pending));
-      roundTrip = (Date.now() - started) * 2;
-      if (!ok) base.transport.close('lost');
-    }
+    const took = (ms: number) => {
+      roundTrip = ms * 2;
+    };
+    while (pending.length > 0 && !closed)
+      if (!(await sendWithRetries(send, takeBatch(pending), () => closed, took)))
+        base.transport.close('lost');
     sending = false;
   };
 
@@ -58,7 +85,8 @@ export function createRelayed({ send, subscribe }: Options) {
     () => {
       closed = true;
       clearTimeout(timer);
-      while (pending.length > 0) void send(takeBatch(pending));
+      const left = pending.splice(0).filter((one) => !droppable(one.message));
+      while (left.length > 0) void send(takeBatch(left));
       stopReceiving();
     },
   );

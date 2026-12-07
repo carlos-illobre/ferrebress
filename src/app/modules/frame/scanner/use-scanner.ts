@@ -2,11 +2,11 @@
 // dice cada estado, la caja para tipear y lo que se toca. Una sola, montada en el marco; la abre
 // cualquier pantalla que pida un código (platform/scanner/). Es del marco, no del vínculo: sin él, el
 // lector es la caja para tipear y la cámara de este dispositivo; lo del otro dispositivo llega por
-// `scannerPeer`.
+// `otherDevice`.
 import { useEffect, useState } from 'preact/hooks';
 import { permissionHelp } from '../../../platform/camera/permission.ts';
 import { isPhone } from '../../../platform/device/device.ts';
-import { scannerPeer } from '../../../platform/scanner/peer.ts';
+import { otherDevice } from '../../../platform/peer/other.ts';
 import { scanner as appScanner, type Scanner } from '../../../platform/scanner/scanner.ts';
 import { scannerView } from '../../../platform/scanner/view.ts';
 import { useScreen } from '../../../platform/screens.ts';
@@ -38,7 +38,7 @@ function useTyping(scanner: Scanner, open: boolean) {
 
 export function useScanner(scanner: Scanner = appScanner, phone = isPhone()) {
   const local = useStore(scanner.state);
-  const peer = useStore(scannerPeer);
+  const peer = useStore(otherDevice);
   const view = scannerView({ ...local, own: !!local.own, theirs: !!local.theirs, phone, peer });
   const open = view.state !== 'closed';
   const t = scannerTexts;

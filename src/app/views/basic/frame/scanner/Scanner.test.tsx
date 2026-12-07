@@ -4,7 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/preact';
 import { act } from 'preact/test-utils';
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { mirror } from '../../../../platform/mirror/registry.ts';
-import { scannerPeer } from '../../../../platform/scanner/peer.ts';
+import { otherDevice } from '../../../../platform/peer/other.ts';
 import { scanner, watchScanner } from '../../../../platform/scanner/scanner.ts';
 import { online } from '../../../../platform/server/api.ts';
 import { Scanner } from './Scanner.tsx';
@@ -63,7 +63,7 @@ describe('la hoja del lector', () => {
   let stop: () => void = () => undefined;
   afterEach(() => {
     act(() => stop());
-    scannerPeer.set({ kind: 'none' });
+    otherDevice.set({ kind: 'none' });
     vi.unstubAllGlobals();
   });
 
@@ -88,18 +88,18 @@ describe('la hoja del lector', () => {
     stop = watchScanner();
     const link = vi.fn();
     const resume = vi.fn();
-    scannerPeer.set({ kind: 'unlinked', link });
+    otherDevice.set({ kind: 'unlinked', link });
     render(<Scanner />);
     act(() => scanner.open('catalog.search', () => undefined));
     expect(screen.getByRole('dialog').textContent).toContain('El lector es la cámara del celular');
     fireEvent.click(screen.getByRole('button', { name: 'Vincular el celular' }));
     expect(link).toHaveBeenCalledOnce();
     expect(screen.queryByRole('dialog')).toBeNull();
-    act(() => scannerPeer.set({ kind: 'paused', resume }));
+    act(() => otherDevice.set({ kind: 'paused', resume }));
     act(() => scanner.open('catalog.search', () => undefined));
     fireEvent.click(screen.getByRole('button', { name: 'Reanudar' }));
     expect(resume).toHaveBeenCalledOnce();
-    act(() => scannerPeer.set({ kind: 'connected' }));
+    act(() => otherDevice.set({ kind: 'connected' }));
     expect(screen.getByRole('dialog').textContent).toContain('Leyendo con el celular…');
     fireEvent.click(screen.getByRole('button', { name: 'Cerrar' }));
     expect(screen.queryByRole('dialog')).toBeNull();

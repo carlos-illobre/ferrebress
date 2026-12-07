@@ -3,6 +3,7 @@
 // sirve (una salida pendiente; en el módulo 15, lo hecho sin conexión); el servidor guarda la
 // pública. Un código malicioso en la página podría usarla mientras está abierta, pero no copiarla.
 import { product } from '@ferrebress/shared/contracts/product';
+import { toBase64 } from '../bytes.ts';
 
 const database = product.id;
 const table = 'keys';
@@ -26,11 +27,7 @@ async function request<T>(
   return settled(run(db.transaction(table, mode).objectStore(table)));
 }
 
-const base64url = (buffer: ArrayBuffer) =>
-  btoa(String.fromCharCode(...new Uint8Array(buffer)))
-    .replace(/\+/g, '-')
-    .replace(/\//g, '_')
-    .replace(/=+$/, '');
+const base64url = (buffer: ArrayBuffer) => toBase64(new Uint8Array(buffer), { url: true });
 
 // Crea la llave de una sesión nueva (pisa la anterior) y devuelve la parte pública, para el servidor.
 export async function createProofKey(): Promise<string> {

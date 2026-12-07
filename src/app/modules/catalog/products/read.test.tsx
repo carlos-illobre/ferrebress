@@ -5,8 +5,8 @@
 import { act, fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { mirror } from '../../../platform/mirror/registry.ts';
+import { otherDevice } from '../../../platform/peer/other.ts';
 import { navigate, route } from '../../../platform/router.ts';
-import { scannerPeer } from '../../../platform/scanner/peer.ts';
 import { scanner } from '../../../platform/scanner/scanner.ts';
 import { online } from '../../../platform/server/api.ts';
 import { keyboardForEachTest } from '../../../testing/keyboard.ts';
@@ -49,7 +49,7 @@ describe('Un código en la búsqueda', () => {
   afterEach(() => {
     act(() => scanner.close());
     online.set(true);
-    scannerPeer.set({ kind: 'none' });
+    otherDevice.set({ kind: 'none' });
     navigate('/', { replace: true });
   });
 
@@ -191,7 +191,7 @@ describe('Un código en la búsqueda', () => {
   });
 
   it('catalog-R7.1: el modo de cargarlo que llega del otro con un código fuera de la regla no entra', async () => {
-    scannerPeer.set({ kind: 'connected' });
+    otherDevice.set({ kind: 'connected' });
     openProducts();
     await screen.findByText('Arandela A12 plana');
     act(() => mirror.receive([{ k: 'catalog.assign', v: 'AB 12', c: 950, l: true }]));
@@ -202,13 +202,13 @@ describe('Un código en la búsqueda', () => {
   });
 
   it('catalog-R9.5: el modo de cargarlo que dejó el otro sin estar conectado no se usa', async () => {
-    scannerPeer.set({ kind: 'away' });
+    otherDevice.set({ kind: 'away' });
     openProducts();
     await screen.findByText('Arandela A12 plana');
     act(() => mirror.receive([{ k: 'catalog.assign', v: 'AB1234', c: 960, l: true }]));
     expect(screen.queryByText(/cargarle el código/)).toBeNull();
     // Cuando se conecta, sí.
-    act(() => scannerPeer.set({ kind: 'connected' }));
+    act(() => otherDevice.set({ kind: 'connected' }));
     expect(screen.getByText(/cargarle el código AB1234/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
   });

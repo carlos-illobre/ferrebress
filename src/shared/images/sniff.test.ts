@@ -4,7 +4,9 @@ import { sniff } from './sniff.ts';
 
 const bytes = (...parts: (string | number[])[]) =>
   new Uint8Array(
-    parts.flatMap((part) => (typeof part === 'string' ? [...Buffer.from(part, 'latin1')] : part)),
+    parts.flatMap((part) =>
+      typeof part === 'string' ? [...part].map((char) => char.charCodeAt(0)) : part,
+    ),
   );
 
 describe('la primera mirada a un archivo', () => {

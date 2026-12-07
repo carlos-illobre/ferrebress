@@ -3,8 +3,8 @@
 import { describe, expect, it } from 'vitest';
 import { link, side, two } from '../../testing/scanner-sides.ts';
 import type { Json } from '../mirror/registry.ts';
+import { otherDevice } from '../peer/other.ts';
 import { createScanner } from './create.ts';
-import { scannerPeer } from './peer.ts';
 import { appScannerDeps } from './scanner.ts';
 
 describe('el lector y lo que llega del otro', () => {
@@ -37,7 +37,7 @@ describe('el lector y lo que llega del otro', () => {
     expect(pc.got).toEqual(['7790001000017']);
   });
 
-  it('device-link-R9.5: de arranque, mira el vínculo en scannerPeer', () => {
+  it('device-link-R9.5: de arranque, mira el vínculo en otherDevice', () => {
     const mirrors = link();
     mirrors.connect();
     const pc = createScanner({ ...appScannerDeps, mirror: mirrors.computer, phone: () => false });
@@ -45,14 +45,14 @@ describe('el lector y lo que llega del otro', () => {
     const stop = pc.start();
     const got: string[] = [];
     pc.open('catalog.search', (code) => got.push(code));
-    scannerPeer.set({ kind: 'away' });
+    otherDevice.set({ kind: 'away' });
     cel.scanner.answer('7790001000017');
     expect(got).toEqual([]);
-    scannerPeer.set({ kind: 'connected' });
+    otherDevice.set({ kind: 'connected' });
     pc.open('catalog.search', (code) => got.push(code));
     cel.scanner.answer('7790001000024');
     expect(got).toEqual(['7790001000024']);
-    scannerPeer.set({ kind: 'none' });
+    otherDevice.set({ kind: 'none' });
     stop();
   });
 });

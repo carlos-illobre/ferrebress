@@ -22,8 +22,9 @@ export const platformSettings = {
   // conexión (TCP y TLS) a cada trozo que llega y cada cuánto se vuelve a dibujar.
   meter: { windowSeconds: 60, overheadBytes: 80, redrawMs: 5 * second },
   // El respaldo por el servidor junta lo de 50 ms en un pedido, de a uno por vez, y cada pedido lleva
-  // como mucho 100 mensajes y 60 KB: el servidor no acepta más (diseño de 03, § 4.3 y § 10.2).
-  relayed: { batchMs: 50, maxMessages: 100, maxBytes: 60 * 1024 },
+  // como mucho 100 mensajes y 60 KB: el servidor no acepta más (diseño de 03, § 4.3 y § 10.2). Con
+  // «muchos pedidos», vuelve a mandar el lote hasta 3 veces (diseño de 07b2b, § 4).
+  relayed: { batchMs: 50, maxMessages: 100, maxBytes: 60 * 1024, retries: 3 },
   // El que sigue espera que el otro le mande lo que pidió antes de pedirlo él (§ 5.3); lo que cambia
   // en el espejo por el servidor se junta 150 ms, de cada clave el último (§ 4.3).
   mirror: { followerWaitMs: 3 * second, coalesceMs: 150 },
@@ -36,4 +37,20 @@ export const platformSettings = {
   // Un pedido del lector que espera al otro dispositivo se cierra solo a los 10 minutos (03 · R9.6), y
   // un código, leído o tipeado, tiene hasta 64 caracteres imprimibles (R9.1).
   scanner: { waitMs: 10 * minute, codeMax: 64 },
+  // El pedido de foto (03 · R10; diseño de 07b2b, § 4): la foto viaja en partes de 44 KB, que con el
+  // sobre entran en un lote del respaldo (60 KB), y como mucho 45 (1,9 MB). Sin una parte nueva en 20 s,
+  // o con un envío de más de 2 minutos, no llegó; un pedido sin foto espera 10 minutos. El celular abre
+  // fotos de hasta 50 MP, las achica a lo que pida la pantalla (de 320 a 2.048 px) en JPEG con calidad
+  // 0,85, que baja de a 0,1 hasta 0,5 si no entra; y muestra hasta 160 letras de para qué es.
+  photoRequest: {
+    partBytes: 44 * 1024,
+    maxParts: 45,
+    quietMs: 20 * second,
+    travelMaxMs: 2 * minute,
+    waitMs: 10 * minute,
+    side: { min: 320, max: 2048 },
+    maxSourcePixels: 50_000_000,
+    quality: { start: 0.85, step: 0.1, min: 0.5 },
+    whatMax: 160,
+  },
 };

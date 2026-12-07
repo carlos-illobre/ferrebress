@@ -4,8 +4,8 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { mirror } from '../../../platform/mirror/registry.ts';
+import { otherDevice } from '../../../platform/peer/other.ts';
 import { navigate, route } from '../../../platform/router.ts';
-import { scannerPeer } from '../../../platform/scanner/peer.ts';
 import { scanner, watchScanner } from '../../../platform/scanner/scanner.ts';
 import { held, type Reply } from '../../../testing/fake-server.ts';
 import { keyboardForEachTest } from '../../../testing/keyboard.ts';
@@ -56,7 +56,7 @@ describe('El modo de cargar un código', () => {
   keyboardForEachTest();
   afterEach(() => {
     act(() => scanner.close());
-    scannerPeer.set({ kind: 'none' });
+    otherDevice.set({ kind: 'none' });
     navigate('/', { replace: true });
   });
 
@@ -106,7 +106,7 @@ describe('El modo de cargar un código', () => {
     const server = openThird({ status: 409, body: { error: 'list-applying' } }, newer);
     await within(sheet()).findByText('Ferretería Norte');
     // El modo llega del otro dispositivo, conectado: la búsqueda sigue como estaba.
-    scannerPeer.set({ kind: 'connected' });
+    otherDevice.set({ kind: 'connected' });
     act(() =>
       mirror.receive([{ k: 'catalog.assign', v: none, c: mirror.highestClock() + 1, l: true }]),
     );
@@ -136,7 +136,7 @@ describe('El modo de cargar un código', () => {
       await within(sheet()).findByText('Ferretería Norte');
       await act(async () => list.release());
       await waitFor(() => expect(names()).toHaveLength(3));
-      scannerPeer.set({ kind: 'connected' });
+      otherDevice.set({ kind: 'connected' });
       act(() =>
         mirror.receive([{ k: 'catalog.assign', v: none, c: mirror.highestClock() + 1, l: true }]),
       );

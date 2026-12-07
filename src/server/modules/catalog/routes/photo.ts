@@ -13,10 +13,10 @@ import {
   photoSha,
   productId,
 } from '@ferrebress/shared/contracts/catalog';
+import { sniff } from '@ferrebress/shared/images/sniff';
 import type { Context } from 'hono';
 import { fail } from '../../../platform/http.ts';
 import type { Made } from '../../../platform/images/images.ts';
-import { sniff } from '../../../platform/images/sniff.ts';
 import { sessionOf } from '../../../platform/session.ts';
 import { type Received, single } from '../../../platform/storage/files.ts';
 import { type Head, incoming } from '../../../platform/storage/receive.ts';

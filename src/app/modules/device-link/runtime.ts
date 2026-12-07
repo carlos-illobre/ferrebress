@@ -50,6 +50,10 @@ function createLive(deps: Deps, state: Store<PairingState>): Live {
     check: (fingerprint) =>
       deps.api<CheckResponse>(`/api/device-link/check?fp=${encodeURIComponent(fingerprint)}`),
     onVerdict: (verdict, pairing) => live.dispatch(eventOfVerdict(verdict, pairing)),
+    onOverflow: () => {
+      live.deps.journal.note('held-overflow');
+      live.current?.transport.close('lost');
+    },
   });
   return live;
 }

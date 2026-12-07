@@ -11,16 +11,19 @@ type Options = {
   connection: RtcConnection;
   // Cómo le llega al otro la oferta o la respuesta (por el servidor, § 4.4).
   signal(kind: 'offer' | 'answer', sdp: string): Promise<void>;
+  // Llegó un mensaje de más de 64 KB, que no se leyó (para el diario).
+  tooBig?: () => void;
 };
 
 // El transporte sobre la conexión: el canal que crea o recibe, cuándo abre y cuándo se corta.
-function watch(connection: RtcConnection) {
+function watch(connection: RtcConnection, tooBig?: () => void) {
   let channel: RtcChannel | undefined;
   const opened = Promise.withResolvers<boolean>();
   const base = createTransport(
     'direct',
     (text) => channel?.send(text),
     () => connection.close(),
+    tooBig,
   );
   let lostTimer: ReturnType<typeof setTimeout> | undefined;
   let ice: RTCIceConnectionState = 'new';
@@ -44,8 +47,8 @@ function watch(connection: RtcConnection) {
   return { base, opened, ice: () => ice };
 }
 
-export function createDirect({ connection, signal }: Options) {
-  const { base, opened, ice } = watch(connection);
+export function createDirect({ connection, signal, tooBig }: Options) {
+  const { base, opened, ice } = watch(connection, tooBig);
 
   const described = async () => {
     await connection.gathered(platformSettings.direct.quietMs, platformSettings.direct.capMs);

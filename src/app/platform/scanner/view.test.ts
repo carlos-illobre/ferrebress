@@ -1,6 +1,6 @@
 // Qué ve cada lado del lector (03 · R9.5, R9.6; diseño de 07b1, § 5).
 import { describe, expect, it } from 'vitest';
-import type { ScannerPeer } from './peer.ts';
+import type { OtherDevice } from '../peer/other.ts';
 import { type ScannerInput, scannerView } from './view.ts';
 
 const input = (more: Partial<ScannerInput>): ScannerInput => ({
@@ -12,7 +12,7 @@ const input = (more: Partial<ScannerInput>): ScannerInput => ({
   failed: false,
   ...more,
 });
-const on = (peer: ScannerPeer) => scannerView(input({ own: true, peer }));
+const on = (peer: OtherDevice) => scannerView(input({ own: true, peer }));
 
 describe('lo que ve cada lado del lector', () => {
   it('sin pedidos, nada', () => {

@@ -6,6 +6,7 @@ import { fingerprintOf } from '@ferrebress/shared/peer/candidates';
 import { createDirect, type Direct } from '../../../platform/peer/direct.ts';
 import { createRelayed } from '../../../platform/peer/relayed.ts';
 import type { Transport } from '../../../platform/peer/transport.ts';
+import { retryAfterMs } from '../../../platform/server/retry.ts';
 import type { Attempt } from '../machine/types.ts';
 import { deviceLinkSettings } from '../settings.ts';
 import { createSnapAssembler } from '../wire.ts';
@@ -58,6 +59,7 @@ async function startDirect(
       const sent = await live.deps.api('/api/device-link/signal', { attempt, kind, sdp });
       if (!sent.ok) live.deps.journal.note('signal-failed', { error: sent.error });
     },
+    tooBig: () => live.deps.journal.note('too-big'),
   });
   const extra = peerFingerprint ? { direct, peerFingerprint } : { direct };
   const link = newLink(live, attempt, direct.transport, extra);
@@ -152,7 +154,15 @@ export function openRelayed(live: Live, attempt: Attempt): void {
   live.opening = undefined;
   let receiver: ((batch: unknown[]) => void) | undefined;
   const relayed = createRelayed({
-    send: async (messages) => (await live.deps.api('/api/device-link/relay', { messages })).ok,
+    send: async (messages) => {
+      const sent = await live.deps.api('/api/device-link/relay', { messages });
+      if (sent.ok) return true;
+      return sent.error === 'too-many-attempts'
+        ? { retryInMs: retryAfterMs(sent as { retryAfterSeconds?: unknown }) }
+        : false;
+    },
+    // Las partes de una foto que ya no va a llegar no gastan datos al cerrar (diseño de 07b2b, § 4).
+    droppable: (message) => (message as { t?: unknown } | null)?.t === 'file',
     subscribe: (receive) => {
       receiver = receive as (batch: unknown[]) => void;
       return () => {

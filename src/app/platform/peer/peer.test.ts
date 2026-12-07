@@ -44,6 +44,21 @@ describe('lo común de un transporte', () => {
     stopClose();
   });
 
+  it('lo que llega de más de 64 KB no se lee: se tira y se avisa (diseño de 07b2b, § 4)', () => {
+    const tooBig = vi.fn();
+    const { transport, deliver } = createTransport('direct', () => undefined, vi.fn(), tooBig);
+    const got = vi.fn();
+    transport.onMessage(got);
+    deliver(JSON.stringify({ a: 'x'.repeat(maxMessageBytes) }));
+    expect(got).not.toHaveBeenCalled();
+    expect(tooBig).toHaveBeenCalledTimes(1);
+    // Medido en bytes, no en letras: una tilde son dos.
+    deliver(JSON.stringify({ a: 'á'.repeat(maxMessageBytes / 2) }));
+    expect(tooBig).toHaveBeenCalledTimes(2);
+    deliver('{"a":1}');
+    expect(got).toHaveBeenCalledTimes(1);
+  });
+
   it('el filtro deja solo las direcciones del Wi-Fi en UDP, y la huella sale de la descripción', () => {
     const kept = filterCandidates(sdp);
     expect(kept).toContain('abc.local');
@@ -152,15 +167,47 @@ describe('por el servidor', () => {
     expect(unsubscribed).toHaveBeenCalled();
   });
 
-  it('al cerrarlo, lo que quedaba por mandar sale igual', () => {
+  it('al cerrarlo, lo que quedaba por mandar sale igual, salvo lo que se puede tirar', () => {
     const batches: unknown[][] = [];
     const relayed = createRelayed({
       send: async (batch) => Boolean(batches.push(batch)),
       subscribe: () => () => undefined,
+      droppable: (message) => (message as { t?: string }).t === 'file',
     });
+    relayed.transport.send({ t: 'file' });
     relayed.transport.send({ t: 'bye' });
+    relayed.transport.send({ t: 'file' });
     relayed.transport.close('closed');
     expect(batches).toEqual([[{ t: 'bye' }]]);
+  });
+
+  it('con «muchos pedidos» espera lo que dice el servidor y manda el mismo lote; a la cuarta, se cierra', async () => {
+    vi.useFakeTimers();
+    const batches: unknown[][] = [];
+    let answer: boolean | { retryInMs: number } = { retryInMs: 2000 };
+    const relayed = createRelayed({
+      send: async (batch) => {
+        batches.push(batch);
+        return answer;
+      },
+      subscribe: () => () => undefined,
+    });
+    const reasons: string[] = [];
+    relayed.transport.onClose((why) => reasons.push(why));
+    relayed.transport.send({ a: 1 });
+    await vi.advanceTimersByTimeAsync(platformSettings.relayed.batchMs);
+    expect(batches).toEqual([[{ a: 1 }]]);
+    await vi.advanceTimersByTimeAsync(1999);
+    expect(batches).toHaveLength(1);
+    answer = true;
+    await vi.advanceTimersByTimeAsync(1);
+    expect(batches).toEqual([[{ a: 1 }], [{ a: 1 }]]);
+    expect(reasons).toEqual([]);
+    answer = { retryInMs: 1000 };
+    relayed.transport.send({ a: 2 });
+    await vi.advanceTimersByTimeAsync(platformSettings.relayed.batchMs + 3000);
+    expect(batches).toHaveLength(6);
+    expect(reasons).toEqual(['lost']);
   });
 
   it('un lote por vez, y cada uno con hasta 100 mensajes y 60 KB (4.4)', async () => {

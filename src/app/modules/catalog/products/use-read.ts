@@ -6,7 +6,7 @@
 import type { ProductRow, ProductsPage } from '@ferrebress/shared/contracts/catalog';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { useMirrored } from '../../../platform/mirror/use-mirrored.ts';
-import { scannerPeer } from '../../../platform/scanner/peer.ts';
+import { otherDevice } from '../../../platform/peer/other.ts';
 import { scanner } from '../../../platform/scanner/scanner.ts';
 import { useStore } from '../../../platform/store.ts';
 import { notify } from '../../../platform/view/notify.ts';
@@ -60,7 +60,7 @@ function useAssignCode() {
   const [shared, setShared] = useMirrored<string | null>('catalog.assign', null, assignSchema);
   // local: el código que puso este dispositivo
   const [mine, setMine] = useState<string | null>(null);
-  const connected = useStore(scannerPeer).kind === 'connected';
+  const connected = useStore(otherDevice).kind === 'connected';
   const assign = shared !== null && (shared === mine || connected) ? shared : null;
   const set = (code: string | null) => {
     setMine(code);

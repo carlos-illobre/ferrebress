@@ -1,7 +1,7 @@
-// Qué dice ser un archivo por sus primeros bytes (07 · R8.4; ADR-023): una JPEG, una PNG, una WebP, una
-// HEIC (la del iPhone, que tiene su propio mensaje) u otra cosa. Es solo la primera mirada: quien la abre
-// mira de nuevo que el formato sea este. Una AVIF tiene la misma caja que una HEIC, con otra marca: es
-// otra cosa.
+// Qué dice ser un archivo por sus primeros bytes (07 · R8.4, 03 · R10.4; ADR-023): una JPEG, una PNG,
+// una WebP, una HEIC (la del iPhone, que tiene su propio mensaje) u otra cosa. Es solo la primera
+// mirada: quien la abre mira de nuevo que el formato sea este. Una AVIF tiene la misma caja que una
+// HEIC, con otra marca: es otra cosa. Lo usan el servidor y la aplicación, así deciden igual.
 export type Sniffed = 'jpeg' | 'png' | 'webp' | 'heic' | 'other';
 
 const heicBrands = new Set(['heic', 'heix', 'hevc', 'hevx', 'heim', 'heis', 'mif1', 'msf1']);

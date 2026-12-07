@@ -1,7 +1,7 @@
 // Qué ve cada lado del lector (03 · R9; diseño de 07b1, § 5), sin pantallas: el estado, si hay caja
 // para tipear y qué se ofrece. La cámara se prende siempre con un toque en el celular: un pedido de la
 // computadora nunca la prende solo.
-import type { ScannerPeer } from './peer.ts';
+import type { OtherDevice } from '../peer/other.ts';
 
 export type ScannerState =
   | 'closed'
@@ -24,7 +24,7 @@ export type ScannerInput = {
   own: boolean;
   theirs: boolean;
   phone: boolean;
-  peer: ScannerPeer;
+  peer: OtherDevice;
   // Si la cámara del celular está prendida, y si falló.
   camera: boolean;
   failed: boolean;
@@ -41,7 +41,7 @@ function onPhone({ camera, failed }: ScannerInput): ScannerView {
   return camera ? shown('camera') : shown('asked', ['openCamera']);
 }
 
-const computerStates: Record<ScannerPeer['kind'], ScannerState> = {
+const computerStates: Record<OtherDevice['kind'], ScannerState> = {
   connected: 'remote',
   away: 'waiting',
   paused: 'paused',

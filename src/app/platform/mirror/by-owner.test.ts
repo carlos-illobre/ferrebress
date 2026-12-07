@@ -106,4 +106,38 @@ describe('espejar lo que tiene un dueño', () => {
     });
     app();
   });
+
+  it('el dueño gana en lo suyo: la foto del otro al reconectar no lo pisa (diseño de 07b2b, § 4)', () => {
+    const left = createMirror();
+    const right = createMirror();
+    const got: string[][] = [];
+    const theirs = source<string[]>([]);
+    mirrorByOwner({
+      key: 'k',
+      sides: { mine: 'a', other: 'b' },
+      schema: z.array(z.string()),
+      nothing: [],
+      source: source<string[]>([]),
+      share: (all) => all,
+      receive: (ids) => got.push(ids),
+      mirror: left,
+    });
+    mirrorByOwner({
+      key: 'k',
+      sides: { mine: 'b', other: 'a' },
+      schema: z.array(z.string()),
+      nothing: [],
+      source: theirs,
+      share: (all) => all,
+      receive: () => undefined,
+      mirror: right,
+    });
+    // Desconectados, el de la derecha escribe lo suyo; al volver, la de la izquierda (que manda) le
+    // pasa su foto, con lo que tenía de la derecha (nada).
+    theirs.set(['oculto']);
+    left.attach({ leader: true, over: 'direct', send: (p) => right.receive(p) });
+    right.attach({ leader: false, over: 'direct', send: (p) => left.receive(p) });
+    right.adopt(left.snapshot(right.highestClock(), false));
+    expect(got.at(-1)).toEqual(['oculto']);
+  });
 });

@@ -45,9 +45,16 @@ export function mirrorByOwner<S, T extends Json>(options: ByOwner<S, T>): () => 
   shareNow(source.get());
   const stopSource = source.subscribe(shareNow);
   const stopTheirs = theirs.subscribe((shared) => receive(shared, sides.other));
+  // El dueño gana en lo suyo: si llega otra cosa en su valor (la foto del espejo del otro al
+  // reconectar, con lo que el otro tenía de antes), lo vuelve a escribir con un reloj más alto. Si no,
+  // lo que cambió mientras estaban desconectados no le llegaría nunca al otro (diseño de 07b2b, § 4).
+  const stopMine = mine.subscribe((value) => {
+    if (JSON.stringify(value) !== last) mine.set(JSON.parse(last) as T);
+  });
   return () => {
     stopSource();
     stopTheirs();
+    stopMine();
     mine.release();
     theirs.release();
   };
