@@ -98,6 +98,9 @@ export const catalogTexts = {
   takePhoto: 'Sacar la foto',
   takeAnother: 'Sacar otra foto',
   gallery: 'Elegir de la galería',
+  // La computadora le pide la foto al celular vinculado (R8.12): «La computadora quiere una foto de …».
+  fromPhone: 'Sacar con el celular',
+  fromPhoneWhat: (description: string) => `de ${description}`,
   chooseFile: 'Elegir un archivo',
   dropOrPaste: 'También podés arrastrarla a la ficha o pegarla con Ctrl + V.',
   removePhoto: 'Quitar la foto',

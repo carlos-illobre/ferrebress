@@ -10,4 +10,6 @@ export const catalogSettings = {
   // Cuántas letras entran en «Otro margen»: las de 10.000, el más alto (R2.1), y una de más para que lo
   // que se pase se diga y no se corte.
   marginLetters: 6,
+  // El lado más largo de la foto que manda el celular (R8.12): el servidor guarda 800.
+  photoRequestSide: 1200,
 };

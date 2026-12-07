@@ -20,9 +20,16 @@ export const photo = (large: string, thumb: string) => ({
   height: 400,
 });
 
-// Una foto con su nombre, su tipo y su tamaño.
+// Los primeros bytes de cada tipo, que es lo que se mira antes de subir.
+const heads: Record<string, number[]> = {
+  'image/jpeg': [0xff, 0xd8, 0xff, 0xe0],
+  'image/png': [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+  'image/heic': [...'\0\0\0\x18ftypheic'].map((c) => c.charCodeAt(0)),
+};
+
+// Una foto con su nombre, su tipo (y sus primeros bytes) y su tamaño.
 export const file = (name: string, type = 'image/jpeg', size = 1000) => {
-  const made = new File(['x'], name, { type });
+  const made = new File([new Uint8Array(heads[type] ?? [0x78])], name, { type });
   Object.defineProperty(made, 'size', { value: size });
   return made;
 };

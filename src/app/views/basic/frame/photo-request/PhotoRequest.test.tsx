@@ -78,8 +78,9 @@ describe('la foto para la computadora', () => {
     otherDevice.set({ kind: 'connected' });
     render(<PhotoRequest />);
     fromComputer({ ask });
-    const sheet = screen.getByRole('dialog', { name: 'La computadora quiere una foto' });
-    expect(sheet.textContent).toContain('de Martillo carpintero');
+    const sheet = screen.getByRole('dialog', {
+      name: 'La computadora quiere una foto de Martillo carpintero',
+    });
     const sent: unknown[] = [];
     mirror.attach({ leader: false, over: 'direct', send: (patches) => sent.push(...patches) });
     const click = vi.spyOn(HTMLInputElement.prototype, 'click').mockImplementation(() => undefined);

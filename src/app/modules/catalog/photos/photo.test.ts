@@ -2,48 +2,69 @@
 // acepta antes de subir, cómo se dice cada rechazo del servidor y el avance.
 import { describe, expect, it } from 'vitest';
 import type { Refusal } from '../../../platform/view/save-choice.ts';
-import { photoActions, photoChecked, photoRefusal, uploadingText } from './photo.ts';
+import { headOf, photoActions, photoChecked, photoRefusal, uploadingText } from './photo.ts';
 
 const mb = 2 ** 20;
 const photo = { sha: 'a'.repeat(64), thumb: 'b'.repeat(64), width: 300, height: 400 };
-const file = (type: string, size = 1000, name = 'foto') => ({ type, size, name });
+const file = (size = 1000) => ({ size });
+// Los primeros bytes de cada formato.
+const heads = {
+  jpeg: [0xff, 0xd8, 0xff, 0xe0],
+  png: [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+  webp: [...'RIFF\0\0\0\0WEBP'].map((c) => c.charCodeAt(0)),
+  heic: [...'\0\0\0\x18ftypheic'].map((c) => c.charCodeAt(0)),
+  gif: [...'GIF89a'].map((c) => c.charCodeAt(0)),
+};
+const head = (kind: keyof typeof heads) => new Uint8Array(heads[kind]);
 const refusal = (error: string, more: object = {}) => ({ ok: false, error, ...more }) as Refusal;
 
 describe('la foto, sin pantalla', () => {
   it('catalog-R8.3: en el celular la cámara y la galería; en la computadora el archivo; «Quitar», si tiene', () => {
     const fromFile = { label: 'Elegir un archivo', camera: false, keyed: true };
-    expect(photoActions(true, null)).toEqual({
+    expect(photoActions(true, null, true, 'connected')).toEqual({
       picks: [
         { label: 'Sacar la foto', camera: true, keyed: true },
         { label: 'Elegir de la galería', camera: false, keyed: false },
       ],
+      fromPhone: false,
       hint: undefined,
       remove: false,
     });
-    expect(photoActions(true, photo).picks[0]?.label).toBe('Sacar otra foto');
-    expect(photoActions(true, photo).remove).toBe(true);
-    expect(photoActions(false, photo)).toEqual({
+    expect(photoActions(true, photo, true, 'none').picks[0]?.label).toBe('Sacar otra foto');
+    expect(photoActions(true, photo, true, 'none').remove).toBe(true);
+    expect(photoActions(false, photo, false, 'none')).toEqual({
       picks: [fromFile],
+      fromPhone: false,
       hint: 'También podés arrastrarla a la ficha o pegarla con Ctrl + V.',
       remove: true,
     });
   });
 
-  it('catalog-R8.4, E60, E61: JPEG, PNG o WebP hasta el tope; una HEIC, por su tipo o su nombre, lo dice aparte', () => {
-    expect(photoChecked(file('image/jpeg'), 20)).toEqual({ type: 'jpeg' });
-    expect(photoChecked(file('image/png'))).toEqual({ type: 'png' });
-    expect(photoChecked(file('image/webp', 20 * mb), 20)).toEqual({ type: 'webp' });
+  it('catalog-R8.12: «Sacar con el celular», en la computadora con el vínculo, aunque no esté conectado', () => {
+    expect(photoActions(false, null, false, 'connected').fromPhone).toBe(true);
+    expect(photoActions(false, null, false, 'unlinked').fromPhone).toBe(true);
+    expect(photoActions(true, null, false, 'away').fromPhone).toBe(true);
+    expect(photoActions(false, null, false, 'none').fromPhone).toBe(false);
+    expect(photoActions(true, null, true, 'connected').fromPhone).toBe(false);
+  });
+
+  it('catalog-R8.4, E60, E61: JPEG, PNG o WebP hasta el tope, por su contenido; una HEIC lo dice aparte', async () => {
+    expect(photoChecked(file(), head('jpeg'), 20)).toEqual({ type: 'jpeg' });
+    expect(photoChecked(file(), head('png'))).toEqual({ type: 'png' });
+    expect(photoChecked(file(20 * mb), head('webp'), 20)).toEqual({ type: 'webp' });
     const format = { refused: 'Una foto JPEG, PNG o WebP de hasta 20 MB' };
-    expect(photoChecked(file('application/pdf'), 20)).toEqual(format);
-    expect(photoChecked(file('image/gif'))).toEqual(format);
-    expect(photoChecked(file('image/jpeg', 21 * mb), 20)).toEqual(format);
-    expect(photoChecked(file('image/jpeg', 6 * mb), 5)).toEqual({
+    expect(photoChecked(file(), new Uint8Array([37, 80, 68, 70]), 20)).toEqual(format);
+    expect(photoChecked(file(), head('gif'))).toEqual(format);
+    expect(photoChecked(file(21 * mb), head('jpeg'), 20)).toEqual(format);
+    expect(photoChecked(file(6 * mb), head('jpeg'), 5)).toEqual({
       refused: 'Una foto JPEG, PNG o WebP de hasta 5 MB',
     });
-    const heic = { refused: 'Ese formato no se puede usar: sacala con la cámara' };
-    expect(photoChecked(file('image/heic'))).toEqual(heic);
-    expect(photoChecked(file('image/heif'))).toEqual(heic);
-    expect(photoChecked(file('', 1000, 'IMG_0001.HEIC'))).toEqual(heic);
+    expect(photoChecked(file(), head('heic'))).toEqual({
+      refused: 'Ese formato no se puede usar: sacala con la cámara',
+    });
+    // Lo que se mira son sus primeros bytes, no su nombre ni su tipo.
+    const named = new File([head('png'), new Uint8Array(100)], 'foto.jpg', { type: 'image/jpeg' });
+    expect(photoChecked(named, await headOf(named))).toEqual({ type: 'png' });
   });
 
   it('catalog-R8.4, R8.8, R1.5: lo que contesta el servidor, en palabras', () => {

@@ -60,6 +60,17 @@ function Actions({ view, actions }: { view: View; actions: PhotoActions }) {
       {actions.picks.map((pick) => (
         <Pick key={pick.label} view={view} pick={pick} />
       ))}
+      {actions.fromPhone && (
+        <button
+          type="button"
+          class="lists-button"
+          data-mark=""
+          disabled={!product.canAskPhone}
+          onClick={product.askPhone}
+        >
+          {texts.fromPhone}
+        </button>
+      )}
       {actions.remove && (
         <button
           type="button"

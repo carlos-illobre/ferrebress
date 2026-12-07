@@ -13,10 +13,17 @@ import { catalogApi } from '../api.ts';
 import { pageOf } from '../pages.ts';
 import { catalogSettings } from '../settings.ts';
 import { catalogTexts as texts } from '../texts.ts';
-import { photoChecked, photoRefusal } from './photo.ts';
+import { headOf, photoChecked, photoRefusal } from './photo.ts';
 
 // El producto como se vio al elegir la foto.
 export type PhotoTarget = { id: string; description: string; photo: ProductPhoto | null };
+
+// El producto al que va una foto, de lo que muestra la ficha.
+export const targetOf = (shown: PhotoTarget): PhotoTarget => ({
+  id: shown.id,
+  description: shown.description,
+  photo: shown.photo,
+});
 export type Sending = { id: string; sent: number; total: number };
 
 // La que se está subiendo.
@@ -94,7 +101,7 @@ export async function startUpload(target: PhotoTarget, file: File): Promise<void
   if (sending.get()) return;
   sending.set({ id: target.id, sent: 0, total: file.size });
   said(target.id, undefined);
-  const checked = photoChecked(file, await photoMaxMb());
+  const checked = photoChecked(file, await headOf(file), await photoMaxMb());
   if ('refused' in checked) {
     sending.set(undefined);
     return said(target.id, checked.refused);

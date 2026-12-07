@@ -65,7 +65,6 @@ function OnPhone({ model }: { model: PhotoRequestModel }) {
   return (
     <Sheet title={model.title} onClose={model.close} className="photo-request">
       <h2>{model.title}</h2>
-      {model.view.what && <p class="photo-request-what">{model.view.what}</p>}
       <Says model={model} />
       {model.picks && <Picks model={model} />}
       <Actions model={model} />
