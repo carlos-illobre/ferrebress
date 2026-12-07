@@ -32,7 +32,7 @@ describe('el espejo con el otro', () => {
       ok: true as const,
       data: { pairing: pc, peer: 'gone' as const },
     }));
-    live.confirm = createConfirm({ check, onVerdict: vi.fn() });
+    live.confirm = createConfirm({ check, onVerdict: vi.fn(), onOverflow: vi.fn() });
     const { link, sent } = fakeLink(live);
     live.current = link;
     attachMirror(live, 'direct');

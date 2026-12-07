@@ -34,6 +34,7 @@ export function fakeLive(
     confirm: createConfirm({
       check: vi.fn().mockResolvedValue({ ok: true, data: { pairing: pc, peer: 'ok' } }),
       onVerdict: vi.fn(),
+      onOverflow: vi.fn(),
     }),
     state: () => state,
     dispatch: (event: PairingEvent) => events.push(event),

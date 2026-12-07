@@ -100,6 +100,10 @@ export function createWifi() {
     isolate: (value: boolean) => {
       net.isolates = value;
     },
+    // Llega un texto cualquiera por todo canal abierto, como si el otro lo mandara.
+    raw: (text: string) => {
+      for (const end of net.ends) end.receive(text);
+    },
     // El Wi-Fi se corta: todo directo falla.
     cut: () => {
       for (const end of net.ends) end.fail();

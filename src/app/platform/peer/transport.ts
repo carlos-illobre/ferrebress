@@ -29,7 +29,7 @@ export function createTransport(
   kind: TransportKind,
   write: (text: string) => void,
   shut: () => void,
-  tooBig: () => void = () => undefined,
+  tooBig?: () => void,
 ) {
   const messages = new Set<(message: Json) => void>();
   const closes = new Set<(why: CloseReason) => void>();
@@ -61,7 +61,7 @@ export function createTransport(
   const deliver = (text: string) => {
     if (closed) return;
     // Cada letra es al menos un byte: un texto largo ni se mide.
-    if (text.length > maxMessageBytes || bytesOf(text) > maxMessageBytes) return tooBig();
+    if (text.length > maxMessageBytes || bytesOf(text) > maxMessageBytes) return tooBig?.();
     let message: Json;
     try {
       message = JSON.parse(text) as Json;

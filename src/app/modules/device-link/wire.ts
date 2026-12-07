@@ -4,8 +4,8 @@
 // Sumar un mensaje es sumar su esquema a la tabla: quien lo recibe no compila sin manejarlo.
 
 import * as z from 'zod/mini';
+import { nonceShape } from '../../platform/mirror/nonce.ts';
 import { type Json, type Patch, sizeOf } from '../../platform/mirror/registry.ts';
-import { nonceShape } from '../../platform/nonce.ts';
 import { base64Of, flag, oneOf, type TaggedOf, tagged } from '../../platform/schema.ts';
 import { platformSettings } from '../../platform/settings.ts';
 

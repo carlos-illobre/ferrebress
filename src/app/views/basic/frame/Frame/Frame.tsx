@@ -24,6 +24,7 @@ import { VersionNotice, WaitNotice } from '../notices/Notices.tsx';
 import { PhoneNav } from '../Phone/Phone.tsx';
 import { PhoneMore } from '../Phone/PhoneMore.tsx';
 import { PhoneSheets } from '../Phone/PhoneSheets.tsx';
+import { PhotoRequest } from '../photo-request/PhotoRequest.tsx';
 import { Side } from '../Side/Side.tsx';
 import { PendingPanel } from '../Side/SideFooter.tsx';
 import { Scanner } from '../scanner/Scanner.tsx';
@@ -99,6 +100,7 @@ export function Frame(props: FrameProps) {
       <PhoneSheets />
       {link && <link.Over />}
       <Scanner />
+      <PhotoRequest />
       <Tips />
       {testing && <TestEnvironment />}
     </FrameContext.Provider>

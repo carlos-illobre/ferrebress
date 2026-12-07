@@ -65,6 +65,12 @@ describe('archivos entre los vinculados', () => {
     expect(
       server.world.calls.filter((call) => call === 'phone:relay').length,
     ).toBeGreaterThanOrEqual(4);
+    // Con «muchos pedidos», espera y manda el mismo lote: llega igual.
+    server.world.busy = 1;
+    const again: FilePart[] = [];
+    pc.runtime.files.expect(nonce, (part) => again.push(part));
+    phone.runtime.files.send(nonce, 4, photo(10));
+    await vi.waitFor(() => expect(again).toHaveLength(1), { timeout: 3000 });
     // Más de 45 partes no sale.
     expect(phone.runtime.files.send(nonce, 3, photo(partBytes * maxParts + 1))).toBe(false);
   });
@@ -86,6 +92,34 @@ describe('archivos entre los vinculados', () => {
     );
     await pause(50);
     expect(got).not.toHaveBeenCalled();
+  });
+
+  it('sin confirmar, lo retenido tiene tope: pasado, se tira y se corta la conexión (diseño de 07b2b, § 4)', async () => {
+    const { pc, phone } = setup();
+    await together(pc, phone);
+    // La última confirmación ya es vieja: lo que sale espera una nueva.
+    const later = performance.now() + 5 * 60_000;
+    vi.spyOn(performance, 'now').mockReturnValue(later);
+    const { partBytes, maxParts } = platformSettings.photoRequest;
+    for (let attempt = 1; attempt <= 3; attempt++)
+      phone.runtime.files.send(nonce, attempt, photo(partBytes * maxParts));
+    expect(phone.notes()).toContain('held-overflow');
+    expect(phone.notes()).toContain('transport-closed');
+    vi.restoreAllMocks();
+  });
+
+  it('un mensaje de más de 64 KB no se lee, ni por el directo ni por el servidor: se anota', async () => {
+    platformSettings.direct.openWithinMs = 30;
+    const { pc, phone, wifi, server } = setup();
+    await together(pc, phone);
+    const big = 'x'.repeat(70_000);
+    wifi.raw(JSON.stringify(big));
+    expect(pc.notes()).toContain('too-big');
+    wifi.isolate(true);
+    wifi.cut();
+    await vi.waitFor(() => expect(pc.kind()).toBe('relayed'));
+    server.push('computer', { relay: [big] });
+    await vi.waitFor(() => expect(pc.notes().filter((note) => note === 'too-big')).toHaveLength(2));
   });
 
   it('sin conexión con el otro no sale nada', () => {

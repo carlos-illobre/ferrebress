@@ -21,7 +21,7 @@ type Options = {
   onVerdict(verdict: 'gone' | 'none' | 'stale', pairing: PairingView | undefined): void;
   // Se retuvo más de lo que cabe mientras se confirmaba (el otro manda de más): se tiró todo, y quien
   // lo usa corta la conexión (diseño de 07b2b, § 4).
-  onOverflow?: () => void;
+  onOverflow(): void;
 };
 
 // Lo de la conexión de ahora. `generation` cambia con cada una: lo que contesta una confirmación de la
@@ -94,7 +94,7 @@ const blank = (generation: number, fingerprint: string | undefined): Connection 
 });
 
 export function createConfirm(options: Options) {
-  const settings = { now: () => performance.now(), onOverflow: () => undefined, ...options };
+  const settings = { now: () => performance.now(), ...options };
   const now = blank(0, undefined);
   const reset = (fingerprint: string | undefined) =>
     void Object.assign(now, blank(now.generation + 1, fingerprint));

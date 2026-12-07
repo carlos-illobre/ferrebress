@@ -123,6 +123,18 @@ describe('el teclado de la computadora', () => {
     expect(markedId()).toBeUndefined();
   });
 
+  it('Esc con el foco en una región que no es capa toca lo que la cierra; afuera, no', () => {
+    const clicks = page(`
+      <main data-layer><button id="a" data-mark>A</button></main>
+      <section data-region><button id="in">Adentro</button><button id="close" data-close>×</button></section>
+      <section data-region><button id="bare">Sin cerrar</button></section>`);
+    press('Escape', {}, document.querySelector('#bare') as Element);
+    press('Escape', {}, document.querySelector('#a') as Element);
+    expect(clicks).toEqual([]);
+    press('Escape', {}, document.querySelector('#in') as Element);
+    expect(clicks).toEqual(['close']);
+  });
+
   it('si lo que abrió la capa ya no está, al cerrarla no queda nada marcado', async () => {
     page(`
       <main data-layer><button id="more" data-mark aria-expanded="false">Más</button></main>

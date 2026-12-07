@@ -13,6 +13,7 @@ import {
 } from '../../../modules/catalog/model.ts';
 import { useShortcutHints } from '../../../platform/view/shortcut-hints.ts';
 import { Icon } from '../ui/icon/Icon.tsx';
+import { PhotoPick as PhotoPicker } from '../ui/photo-pick/PhotoPick.tsx';
 
 type Lines = Pick<SheetLines, 'photo' | 'photoAlt' | 'enlargeLabel'>;
 type Shown = NonNullable<SheetLines['photo']>;
@@ -29,41 +30,26 @@ function Image(props: { photo: Shown; url: string | undefined; alt: string; look
   );
 }
 
-// Un botón que abre la elección de una foto.
+// Un botón que abre la elección de una foto; Alt + O lleva al de elegir.
 function Pick({ view, pick }: { view: View; pick: PhotoPick }) {
   const keys = useShortcutHints('catalog-products');
-  // vista: la caja de archivos, escondida, y el botón al que lleva Alt + O
-  const input = useRef<HTMLInputElement>(null);
+  // vista: el botón al que lleva Alt + O
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (pick.keyed && view.place.n > 0 && view.place.to === 'photo') button.current?.focus();
   }, [view.place]);
   return (
-    <>
-      <button
-        ref={button}
-        type="button"
-        class="lists-button"
-        data-mark=""
-        disabled={!view.product.canPhoto}
-        onClick={() => input.current?.click()}
-      >
-        {pick.label}
-        {pick.keyed && keys.photo && <kbd>{keys.photo}</kbd>}
-      </button>
-      <input
-        ref={input}
-        type="file"
-        accept={photoAccept}
-        capture={pick.camera ? 'environment' : undefined}
-        hidden
-        onChange={(event) => {
-          const box = event.currentTarget;
-          view.product.pickPhoto(box.files?.[0]);
-          box.value = '';
-        }}
-      />
-    </>
+    <PhotoPicker
+      label={pick.label}
+      accept={photoAccept}
+      camera={pick.camera}
+      disabled={!view.product.canPhoto}
+      className="lists-button"
+      buttonRef={button}
+      onFile={view.product.pickPhoto}
+    >
+      {pick.keyed && keys.photo && <kbd>{keys.photo}</kbd>}
+    </PhotoPicker>
   );
 }
 

@@ -72,4 +72,4 @@ export const uploadingText = (sent: number, total: number) =>
   texts.uploading(total > 0 ? Math.min(100, Math.floor((sent / total) * 100)) : 0);
 
 // Lo que ofrece elegir: una foto JPEG, PNG o WebP (R8.4).
-export const photoAccept = 'image/jpeg,image/png,image/webp';
+export { photoAccept } from '../../../platform/images/shrink.ts';

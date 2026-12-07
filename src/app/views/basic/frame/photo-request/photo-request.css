@@ -1,0 +1,57 @@
+/* La foto para la computadora: en el celular, la hoja a pantalla completa; en la computadora, una franja
+   abajo, que deja usar la pantalla de atrás. */
+@layer screens {
+  .sheet.photo-request {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s4);
+    min-height: calc(100dvh - var(--s6));
+  }
+  .sheet.photo-request h2 {
+    margin: 0;
+    font-size: 19px;
+  }
+  .photo-request-what {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+  }
+  .photo-request-says {
+    margin: 0;
+    color: var(--ink);
+  }
+  .photo-request-says[role="alert"] {
+    color: var(--error-text);
+  }
+  .photo-request-picks {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s3);
+    margin-top: auto;
+  }
+  .photo-request-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--s2);
+  }
+  .photo-request-strip {
+    position: fixed;
+    left: 50%;
+    bottom: var(--s8);
+    z-index: 700;
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    width: min(720px, calc(100vw - 48px));
+    padding: var(--s3) var(--s4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+    box-shadow: var(--shadow-3);
+    transform: translateX(-50%);
+  }
+  .photo-request-strip .photo-request-says {
+    flex: 1;
+  }
+}

@@ -19,6 +19,8 @@ function createWorld() {
     paused: false,
     id: 'v'.repeat(36),
     attempts: 0,
+    // Cuántos lotes del respaldo contesta «muchos pedidos» antes de tomarlos.
+    busy: 0,
     listening: new Map<Side, TopicHandler>(),
     fingerprints: new Map<Side, string>(),
     open: new Map<Side, boolean>([
@@ -91,6 +93,7 @@ const routes: Record<string, Route> = {
   },
   relay(world, side, body) {
     if (!world.listening.has(other(side))) return { error: 'peer-gone' };
+    if (world.busy-- > 0) return { error: 'too-many-attempts' };
     publish(world, other(side), { relay: body?.messages });
     return { ok: true };
   },

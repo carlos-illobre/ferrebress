@@ -5,8 +5,10 @@ import { h, render } from 'preact';
 import { watchAnomalies } from './modules/anomalies/index.ts';
 import { watchPreferences } from './modules/device-settings/index.ts';
 import { watchUploads } from './modules/price-lists/index.ts';
+import { person } from './modules/sign-in/index.ts';
 import { watchInstall } from './platform/install.ts';
 import { watchMotion } from './platform/motion.ts';
+import { watchPhotoRequest } from './platform/photo-request/photo-request.ts';
 import { watchScanner } from './platform/scanner/scanner.ts';
 import { App } from './views/index.ts';
 
@@ -21,6 +23,8 @@ watchAnomalies();
 watchUploads();
 // El lector de códigos, espejado con el otro dispositivo (03 · R9).
 watchScanner();
+// El pedido de foto de la computadora al celular, espejado; otra persona lo cierra (03 · R10).
+watchPhotoRequest(person, (who) => who?.userId);
 // Las capas enchufables (ADR-020) se encuentran solas: cada carpeta con un index.ts que exporta start.
 const layers = import.meta.glob<{ start: () => unknown }>('./keyboard/*/index.ts', { eager: true });
 for (const layer of Object.values(layers)) layer.start();

@@ -27,7 +27,7 @@ function setup(answers: ApiResult<CheckResponse>[]) {
   const pending: ((value: ApiResult<CheckResponse>) => void)[] = [];
   const check = vi.fn(() => new Promise<ApiResult<CheckResponse>>((r) => pending.push(r)));
   const onVerdict = vi.fn();
-  const confirm = createConfirm({ check, now: () => now, onVerdict });
+  const confirm = createConfirm({ check, now: () => now, onVerdict, onOverflow: vi.fn() });
   const answer = async () => {
     pending.shift()?.(answers.shift() as ApiResult<CheckResponse>);
     await new Promise((settled) => setTimeout(settled, 0));
@@ -158,7 +158,7 @@ describe('la confirmación del vínculo', () => {
   it('dos que piden a la vez esperan la misma; un error del servidor no corta: no se pudo confirmar', async () => {
     const check = vi.fn(async () => ({ ok: false, error: 'too-many-attempts' }) as never);
     const onVerdict = vi.fn();
-    const confirm = createConfirm({ check, onVerdict });
+    const confirm = createConfirm({ check, onVerdict, onOverflow: vi.fn() });
     confirm.begin('fp');
     expect(await Promise.all([confirm.ensure(1), confirm.ensure(1)])).toEqual([false, false]);
     expect(check).toHaveBeenCalledTimes(1);

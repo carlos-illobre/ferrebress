@@ -17,6 +17,8 @@ type Options = {
   send(batch: Json[]): Promise<Sent>;
   subscribe(receive: (batch: Json[]) => void): () => void;
   droppable?: (message: Json) => boolean;
+  // Llegó un mensaje de más de 64 KB, que no se leyó (para el diario).
+  tooBig?: () => void;
 };
 
 // El próximo lote: hasta 100 mensajes y 60 KB, en orden. Uno solo siempre entra (el transporte ya
@@ -56,7 +58,7 @@ async function sendWithRetries(
   return false;
 }
 
-export function createRelayed({ send, subscribe, droppable = () => false }: Options) {
+export function createRelayed({ send, subscribe, droppable, tooBig }: Options) {
   const pending: { message: Json; bytes: number }[] = [];
   let timer: ReturnType<typeof setTimeout> | undefined;
   let sending = false;
@@ -85,10 +87,11 @@ export function createRelayed({ send, subscribe, droppable = () => false }: Opti
     () => {
       closed = true;
       clearTimeout(timer);
-      const left = pending.splice(0).filter((one) => !droppable(one.message));
+      const left = pending.splice(0).filter((one) => !droppable?.(one.message));
       while (left.length > 0) void send(takeBatch(left));
       stopReceiving();
     },
+    tooBig,
   );
   // Lo que llega del otro, cada mensaje del lote. Se cierra siempre después de esto.
   const stopReceiving = subscribe((batch) => {

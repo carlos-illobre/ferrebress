@@ -3,9 +3,9 @@
 // esta forma no entra.
 import * as z from 'zod/mini';
 import { isPrintable } from '../camera/accept.ts';
-import { nonceShape as nonce } from '../nonce.ts';
+import { nonceShape as nonce } from '../mirror/nonce.ts';
 
-export { newNonce } from '../nonce.ts';
+export { newNonce } from '../mirror/nonce.ts';
 // El lugar lo elige la pantalla que pide (por ejemplo, `catalog.search`); el lector no sabe qué es.
 export const placeShape = z.string().check(z.regex(/^[a-z0-9.:-]{1,60}$/));
 const codeOf = (max: number) =>

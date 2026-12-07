@@ -42,7 +42,10 @@ export default defineConfig({
       // platform/images/serve.ts, la entrada de su contenedor, que conecta con service.ts;
       // src/app/platform/peer/rtc.ts es el
       // adaptador de WebRTC, que solo habla con el navegador: su lógica está en direct.ts, que se
-      // prueba con uno de mentira (diseño de 03, § 4.2). Las configuraciones no son código.
+      // prueba con uno de mentira (diseño de 03, § 4.2), y src/app/platform/images/canvas.ts abre y
+      // dibuja una foto con el navegador: lo que decide está en shrink.ts, que se prueba con uno de
+      // mentira, y el dibujo de verdad, en las capturas (diseño de 07b2b, § 4). Las configuraciones
+      // no son código.
       exclude: [
         'tools/cli.ts',
         'src/server/main.ts',
@@ -58,6 +61,7 @@ export default defineConfig({
         'src/server/platform/images/process.ts',
         'src/server/platform/images/serve.ts',
         'src/app/platform/peer/rtc.ts',
+        'src/app/platform/images/canvas.ts',
         '**/*.config.ts',
         '**/*.test.{ts,tsx}',
         '**/*.perf.ts',

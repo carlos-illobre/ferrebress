@@ -5,6 +5,8 @@
 //   data-mark    lo que recorren las flechas y activa Enter; → abre lo que tiene
 //                aria-expanded, como Más, y ← cierra lo que se abrió encima
 //   data-close   lo que hace Esc en esa capa
+//   data-region  lo que no es una capa, como una franja que no tapa la pantalla: con el foco adentro,
+//                Esc toca su data-close
 //   data-arrows  una capa que recorre pasos: ← y → tocan sus botones data-arrow="previous" y
 //                "next", salvo con el cursor en una caja con texto (el manual)
 //   data-slash   la caja a la que lleva / (también desde una caja de solo números); data-clear, la
@@ -123,8 +125,17 @@ function clearBox(event: KeyboardEvent): boolean {
   return true;
 }
 
+// Con el foco en una región que no es capa, Esc toca lo que la cierra.
+function closeRegion(event: KeyboardEvent): boolean {
+  const region = (event.target as Partial<Element>).closest?.('[data-region]');
+  const close = region?.querySelector<HTMLElement>('[data-close]');
+  if (!close) return false;
+  close.click();
+  return true;
+}
+
 function onEscape(event: KeyboardEvent): void {
-  if (clearBox(event) || escapeInForm(event)) return;
+  if (clearBox(event) || escapeInForm(event) || closeRegion(event)) return;
   if (somethingOnTop()) closeTop();
   else unmark();
 }
