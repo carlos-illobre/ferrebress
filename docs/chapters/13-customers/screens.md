@@ -105,6 +105,13 @@ baja» o «Reactivar», y «Borrar sus datos». En el «…» de cada pago, mand
 anularlo; en el de la «Deuda anterior», anularla. Los datos se cambian llegando a cada uno con Tab,
 en la parte Datos.
 
+**Celular:** a la vista, lo de arriba (el nombre, el teléfono y el saldo), las partes y «Cobrar».
+Lo secundario va en el «…» de la ficha: configurar la cuenta corriente (habilitarla o quitarla, el
+límite, el descuento y la «Deuda anterior»), «Unir con…», «Dar de baja» o «Reactivar» y «Borrar sus
+datos», junto con «Resumen», «Recordar» y «Devolver saldo a favor». Se puede lo mismo que en la
+computadora, con los mismos permisos (00 · R1.5). Los datos se cambian en la parte Datos y se
+guardan al cambiarlos, con «Deshacer», igual que en la computadora (R1.8).
+
 ## 3. Dar de alta un cliente
 
 Dos entradas, con la misma lógica y distinto largo.

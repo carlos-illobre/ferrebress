@@ -85,8 +85,13 @@ renglones.
 - **El «…» de la venta,** el de la pantalla: el ítem libre, retomar la siguiente en espera, «Cobrar
   cuenta», sacar el cliente, vaciar, «No llevó» y guardar como presupuesto.
 
-**Celular:** el buscador y la cámara a mano del pulgar; el total y «Cobrar» siempre a la vista
-aunque la venta tenga muchos renglones.
+**Celular:** a la vista quedan solo el cliente, el buscador, «Escanear» y «Cobrar», con el total,
+siempre, aunque la venta tenga muchos renglones; el buscador, «Escanear» y «Cobrar», a mano del
+pulgar. Todo lo demás de la venta (el ítem libre, dejar en espera y retomar, «Cobrar cuenta», sacar
+el cliente, vaciar, «No llevó», guardar como presupuesto, «Pasar a la caja» y «Buscar con una
+foto») va en el «…» de la pantalla; lo de cada renglón (la cantidad, el precio, el descuento,
+quitar y lo de su «…» en la computadora), en el «…» del renglón. Se puede lo mismo que en la
+computadora (00 · R1.5).
 
 ## 2. Cobrar
 
@@ -280,6 +285,9 @@ compras»; lo ya pasado dice «En para comprar» (R19.5).
 
 **Teclado (computadora):** ↑ ↓ recorren y Enter abre un grupo; una letra fija pasa el elegido a
 «para comprar». En el «…» de la pantalla, el período, el filtro por motivo y actualizar.
+
+**Celular:** Hoy, Semana y Mes, a la vista; el rango de fechas, el filtro por motivo y actualizar,
+en el «…» de la pantalla (R19.4).
 
 ## 9. Catálogo → Ítems libres
 

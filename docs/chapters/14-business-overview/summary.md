@@ -23,7 +23,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   recién entonces. El corte es el momento en que se toca «Cerrar la caja»: lo cobrado mientras se
   cuenta va a la caja siguiente.
 - **Se cuenta a ciegas:** primero se tipea lo contado, y después aparecen lo esperado y la diferencia.
-- **Lo contado se tipea como total,** con una ayuda opcional que suma por billete y moneda.
+- **Lo contado se tipea como total,** con una ayuda opcional que suma por billete y moneda; en el
+  celular, a la vista los cinco billetes de mayor valor y el resto en «Más billetes y monedas».
 - **Si hay diferencia, se puede volver a contar** antes de guardar; queda cuántas veces se contó y qué
   dio cada vez.
 - **Una diferencia hasta el tope** que fija Administración (06), de arranque $ 1.000, se guarda sin
@@ -81,7 +82,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   diferencia, con filtros por persona y por «con diferencia». Al abrir un cierre se ven todos sus
   movimientos: ventas en efectivo, cobros, reintegros, retiros, gastos, ingresos, recuentos y la
   comparación con el posnet.
-- **El resumen del cierre** es un PDF que se manda por WhatsApp con un toque, como la factura (10).
+- **El resumen del cierre** es un PDF que se manda por WhatsApp con un toque, como la factura (10); el
+  mensaje lleva solo lo contado, la diferencia y el enlace.
 
 ### Quién hizo qué (05)
 
@@ -99,7 +101,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 - **Períodos:** hoy, esta semana, este mes, este año o un rango. Cada número se compara con el
   período anterior y con el mismo período del año pasado; un período que no terminó, contra los
-  mismos días del otro, y «hoy», contra ayer entero.
+  mismos días del otro, y «hoy», contra ayer entero. En el celular, a la vista la del período
+  anterior; la del año pasado, al tocar el número.
 - **De las ventas se ve** el total, la cantidad, el promedio por venta, y el reparto por medio de
   pago, por persona, por día de la semana y por hora; lo devuelto, aparte.
 - **Lo que más se vende:** un ranking por unidades, por pesos y por ganancia, que se filtra por
@@ -127,7 +130,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   Servicios, Impuestos, Flete, Mantenimiento y Otros. Es la misma de los gastos de la caja.
 - **Los gastos que no salen de la caja** se cargan en Negocio → Gastos, con fecha, categoría, importe
   y medio. Los que se repiten se marcan «todos los meses», y cada mes se proponen para confirmar el
-  importe.
+  importe (en el celular, en una franja «N gastos para confirmar» que se abre al tocarla).
+- **En el celular, con más de 8 categorías,** se eligen de una lista con búsqueda en vez de botones.
 - **Los carga** quien tiene «Cargar gastos»; los de la caja, quien tiene «Mover dinero de la caja».
 - **Una categoría con gastos** se da de baja, no se borra.
 
@@ -141,7 +145,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 - **«Para el contador»:** por mes, las ventas (de las facturas de ARCA) y las compras, cada una con su
   IVA por tasa, y una cuenta aproximada de lo que queda a pagar o a favor. Las compras llevan
   «Otros impuestos y percepciones» en una columna aparte, fuera de esa cuenta. La planilla de
-  compras es la misma de Compras (11), con el CUIT de cada proveedor.
+  compras es la misma de Compras (11), con el CUIT de cada proveedor. En el celular, un bloque por
+  comprobante; el detalle completo, en la planilla.
 - **Cada tabla se baja como planilla,** con el mismo permiso con que se ve.
 
 ### Permisos (02)

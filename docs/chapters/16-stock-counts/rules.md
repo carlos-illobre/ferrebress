@@ -102,6 +102,8 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **R4.4** **«Contar escaneando»** suma 1 al producto con cada lectura, sin escribir nada, y muestra
   cuánto lleva. Sirve para lo que se cuenta de a uno. La cámara queda abierta y lee de corrido, como
   al vender (10), hasta que se la cierra: no se cierra sola después de cada lectura (03 · R9.2).
+  En el celular no es un botón aparte: es una forma de «Escanear», que se elige al abrir la cámara
+  (leer un producto y escribir su cantidad, o contar escaneando, de a 1 por lectura).
 - **R4.5** **Contar un producto que ya se contó en este conteo** muestra lo que ya había («Ya
   contaste 8») y ofrece «Sumar» (8 + 12 = 20) o «Reemplazar» (queda 12). En «Contar escaneando»
   siempre suma.
@@ -149,7 +151,9 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 ## 6. Revisar y cerrar
 
 - **R6.1** **«Revisar y cerrar»** se abre desde el conteo, con «Ajustar stock». Es el único lugar
-  donde se ve lo contado contra lo esperado.
+  donde se ve lo contado contra lo esperado. En el celular, mientras quedan productos del sector
+  sin contar, está en el «…» de la pantalla, para que la lista tenga lugar; con todo contado, queda
+  a la vista. Se puede abrir igual en los dos casos, con las mismas reglas.
 - **R6.2** **Las diferencias:** de cada producto contado, lo contado, lo esperado (R5.3) y la
   diferencia, con las diferencias primero, de la más grande a la más chica; los que coinciden,
   después. Quien tiene «Ver costos» (08 · R1.2) ve además cada diferencia en pesos, al costo, y el
@@ -356,6 +360,9 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   **entonces** ve «Ana ya contó 8», con «Sumar» y «Reemplazar».
 - **E33** **Dado** un renglón contado con 8, **cuando** se lo quita, **entonces** el producto vuelve
   a «falta contar».
+- **E87** **Dado** un conteo en el celular, **cuando** se toca «Escanear», **entonces** se elige
+  entre leer un producto para escribir su cantidad o contar escaneando, y no hay un botón «Contar
+  escaneando» aparte.
 - **E82** **Dado** «Contar escaneando» en el celular, **cuando** se leen cinco códigos seguidos,
   **entonces** la cámara sigue abierta entre uno y otro, y se cierra recién cuando la persona la
   cierra.
@@ -388,6 +395,9 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 
 ### Revisar y cerrar
 
+- **E88** **Dado** un conteo en el celular con productos del sector sin contar, **cuando** se lo
+  mira, **entonces** «Revisar y cerrar» está en el «…» de la pantalla; **cuando** se cuenta el
+  último, **entonces** queda a la vista.
 - **E42** **Dado** un conteo con un producto contado 9 y esperado 12, otro contado 5 y esperado 5,
   **cuando** se abre «Revisar y cerrar», **entonces** el primero va arriba, con − 3, y el segundo
   después, sin diferencia.

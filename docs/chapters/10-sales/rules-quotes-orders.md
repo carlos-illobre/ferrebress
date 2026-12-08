@@ -146,7 +146,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   filtra por motivo. Va primero lo que más veces se pidió. Al abrir un grupo se ve cada vez: cuándo,
   quién atendía, cantidad, precio y motivo. Dos grupos de descripción que son lo mismo («tarugo
   nylon 12» y «tarugo de nylon 12 mm») se juntan a mano, con «Juntar con…»: queda el nombre que se
-  elige y se suman sus veces; se puede separar después.
+  elige y se suman sus veces; se puede separar después. En el celular, hoy, esta semana y este mes
+  quedan a la vista; el rango de fechas y el filtro por motivo van en el «…» de la pantalla, con las
+  mismas reglas.
 - **R19.5** **Desde ahí un producto se pasa a «para comprar»** (11), con un toque, quien además
   tiene «Encargar compras»: nada de «No llevó» aparece ahí solo. Lo pasado queda marcado «En para
   comprar» en su grupo, no se puede pasar dos veces, y sale de «Para comprar» cuando entra en un
@@ -264,6 +266,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   **entonces** están en un solo grupo.
 - **E279** **Dado** la pantalla, **cuando** se cambia el período a «esta semana» o se filtra por «No
   había», **entonces** quedan solo esos.
+- **E333** **Dado** «Lo que no se vendió» en el celular, **cuando** se abre, **entonces** se ven Hoy,
+  Semana y Mes, con Mes elegido; el rango de fechas y el filtro por motivo están en el «…» de la
+  pantalla, y elegir un rango desde ahí muestra lo de ese rango.
 - **E280** **Dado** una persona con «Ver lo que no se vendió» y «Encargar compras», **cuando** pasa
   un producto a «para comprar», **entonces** aparece en «Para comprar» (11) y queda en Quién hizo
   qué.

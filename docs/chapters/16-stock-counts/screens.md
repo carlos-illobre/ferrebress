@@ -97,7 +97,8 @@ Contar un sector (R4). Es la pantalla que más se usa con el celular.
 
 - El sector, cuántos productos lleva contados de cuántos y quiénes están contando.
 - Arriba, y siempre al alcance del pulgar en el celular: «Escanear», «Contar escaneando» y el
-  buscador.
+  buscador. En el celular son dos controles, el buscador y «Escanear»: «Contar escaneando» es una
+  forma de «Escanear», que se elige al abrir la cámara (R4.4).
 - La lista del sector: primero lo que falta contar, después lo contado, con la cantidad contada,
   quién lo contó y, si todavía no se mandó, que está pendiente (R4.3, R8.3).
 - Lo encontrado sin producto, aparte, con su descripción y su cantidad.
@@ -123,7 +124,8 @@ Contar un sector (R4). Es la pantalla que más se usa con el celular.
 - Anotar algo «Encontrado sin producto», con descripción y cantidad (R4.8); se ofrece solo cuando
   se lee un código que no es de ningún producto (R4.6).
 - Descartar el conteo, confirmando con cuántos renglones se pierden (R5.4).
-- Ir a «Revisar y cerrar», con «Ajustar stock» (pantalla 5).
+- Ir a «Revisar y cerrar», con «Ajustar stock» (pantalla 5). En el celular, mientras quedan
+  productos sin contar, está en el «…» de la pantalla; con todo contado, a la vista (R6.1).
 - Salir: el conteo queda abierto y se retoma después, desde cualquier dispositivo (R5.1).
 
 **Sin conexión:** con trabajar sin conexión habilitado, se sigue contando en el conteo que ya

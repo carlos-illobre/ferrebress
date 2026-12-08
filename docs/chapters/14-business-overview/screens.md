@@ -65,7 +65,7 @@ Se abren desde la pantalla 1, sin salir de ella. Las tres piden lo mínimo:
 | | Pide | Regla |
 |---|---|---|
 | Retiro | El importe y el motivo: «Depósito en el banco», «Retiro del dueño» u «Otro»; con «Otro», una nota | R3.1 |
-| Gasto | El importe, la categoría de la lista de gastos y, si se quiere, una nota | R3.2 |
+| Gasto | El importe, la categoría de la lista de gastos (en el celular, con más de 8, de una lista con búsqueda, R14.8) y, si se quiere, una nota | R3.2 |
 | Ingreso | El importe y el motivo, escrito | R3.3 |
 
 Un importe que no vale o una nota que falta se dicen en el lugar. Al guardar, el movimiento aparece
@@ -82,7 +82,8 @@ Un recorrido de pocos pasos, en este orden. Mientras dura no se ve ningún total
 que lo esperado y la diferencia se ven cuando vuelva la conexión.
 
 1. **Contar:** se tipea el total contado. Al lado, la ayuda opcional por billete y moneda: cuántos
-   hay de cada uno, y el total se arma solo (R4.3).
+   hay de cada uno, y el total se arma solo (R4.3). En el celular, a la vista los cinco billetes de
+   mayor valor; el resto, en «Más billetes y monedas».
 2. **Ver la diferencia:** aparecen lo esperado, con su cuenta, y «Da justo», «Sobran $ 500» o
    «Faltan $ 1.200» (R4.4). Si hay diferencia: «Volver a contar», que vuelve al paso 1 y deja a la
    vista lo que dio cada recuento (R4.5); y una nota opcional (R4.7). Si la diferencia pasa el tope,
@@ -131,7 +132,8 @@ reintegros electrónicos pendientes; las ventas, los cobros de cuenta corriente 
 llegaron después, con cómo queda la diferencia (R7.4, R7.7); y los ajustes posteriores que lo
 corrigen (R7.2). Lo que se sacó no lleva motivo ni figura como retiro (R5.4).
 
-**Se puede:** enviar el resumen por WhatsApp (R8.5); tipear la comparación con el posnet y el banco,
+**Se puede:** enviar el resumen por WhatsApp, con lo contado, la diferencia y el enlace al PDF
+(R8.5); tipear la comparación con el posnet y el banco,
 si no se hizo (R6.3); y, con «Ajustar la caja», anotar un «Ajuste de caja» que corrige este cierre
 (pantalla 6). Nada del cierre se cambia (R7.1).
 
@@ -165,7 +167,8 @@ Con «Ver cómo va el negocio».
 - El resumen en palabras (R10.5).
 - El total vendido, la cantidad de ventas y el promedio por venta, cada uno comparado con el período
   anterior y con el mismo período del año pasado. Si el período no terminó, contra los mismos días
-  del otro, y dice contra qué días es; «hoy» se compara con ayer entero (R10.2).
+  del otro, y dice contra qué días es; «hoy» se compara con ayer entero (R10.2). En el celular, a
+  la vista solo la del período anterior; la del año pasado, al tocar el número.
 - El único gráfico: las ventas por día del período contra el anterior y, con «Ver la ganancia», la
   ganancia bruta (R10.4). Sus números se leen también como tabla.
 - Con «Ver la deuda con proveedores»: la deuda con proveedores y lo que vence en 7 días (R9.10).
@@ -229,7 +232,8 @@ Con «Ver la ganancia» o «Cargar gastos».
 **Muestra:**
 
 - Arriba, «Para confirmar este mes»: los gastos de «todos los meses» que todavía no se cargaron, con
-  el importe del mes anterior (R14.6). Con «Cargar gastos».
+  el importe del mes anterior (R14.6). Con «Cargar gastos». En el celular no van arriba de todo:
+  van en una franja, «3 gastos para confirmar», que se abre al tocarla.
 - Con «Ver la ganancia»: el total de gastos del período, con sus comparaciones; el total por
   categoría; el resultado (R12.3); y los retiros del dueño, aparte (R12.4).
 - La lista de gastos, del más nuevo al más viejo: fecha, categoría, importe, medio, nota, quién lo
@@ -238,7 +242,8 @@ Con «Ver la ganancia» o «Cargar gastos».
 
 **Se puede**, con «Cargar gastos»:
 
-- «Nuevo gasto»: fecha, categoría, importe, medio, nota y «todos los meses» (R14.3).
+- «Nuevo gasto»: fecha, categoría, importe, medio, nota y «todos los meses» (R14.3). En el celular,
+  con más de 8 categorías, la categoría se elige de una lista con búsqueda (R14.8).
 - Confirmar un gasto propuesto, cambiando el importe si hace falta, o «Este mes no» (R14.6).
 - Cambiar o anular un gasto cargado acá (R14.5). Un gasto de la caja lleva a la caja.
 - Filtrar la lista por categoría.
@@ -263,6 +268,9 @@ Con «Ver la ganancia» (R16). En vez del período, se elige el mes.
   por tipo de factura (R16.1, R16.3).
 - La cuenta aproximada: IVA de las ventas menos IVA de las compras, «a pagar» o «a favor», con la
   aclaración de que es aproximada y de que no cuenta los otros impuestos y percepciones (R16.4).
+
+**Celular:** un bloque por comprobante, con su neto, su IVA y su total, en vez de las tablas; el
+detalle completo, en la planilla (R16.6).
 
 **Se puede:** bajar la planilla de ventas y la de compras, que es la misma de Compras, con el CUIT
 de cada proveedor y la columna «Otros impuestos y percepciones» (R16.5, 11).

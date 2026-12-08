@@ -25,6 +25,11 @@ ambiente de pruebas.
     anomalías no son una opción de Más: están dentro de Administración (06 · R9.2). Usuarios tiene sus pestañas: Usuarios · Roles · Quién hizo qué (la auditoría registra lo que hacen
     las personas; administrarlas y ver lo que hicieron no es parte del negocio). En el celular, Más es una
     sola lista, sin grupos, en este mismo orden.
+- **R1.11** **En el celular, las pestañas que no entran en el ancho van a un «Más» al final de la
+  tira:** se ven las que entran enteras, en el orden de R1.2, y la última posición es «Más», que
+  abre la lista de las que faltan, en el mismo orden. Si la pestaña abierta es una de las de «Más»,
+  la tira lo dice en «Más». Si entran todas, no hay «Más». No cambia qué pestañas hay ni su orden:
+  solo dónde se ven.
 - **R1.9** **Un número al lado de una parte o de una opción** dice cuánto hay ahí para mirar, y lo
   define el capítulo de esa opción: las sugerencias pendientes en Duplicados (07 · R11.1), los
   productos con stock bajo en Depósito (09 · R8.3), las facturas vencidas en Negocio y en Proveedores
@@ -304,6 +309,11 @@ pantalla.
 - **E03b** **Dado** el menú agrandado en la computadora, **cuando** se toca el botón de minimizar,
   **entonces** el menú queda con solo sus íconos, cada uno dice su nombre al pasar el mouse, y al
   tocar el botón otra vez vuelve a agrandarse; al volver a abrir la aplicación, arranca agrandado.
+- **E57** **Dado** Negocio en un celular de 390 px, donde no entran sus nueve pestañas, **cuando**
+  se abre, **entonces** la tira muestra las primeras que entran enteras y al final «Más»; al tocar
+  «Más» se ven las que faltan, en el orden de R1.2, y al elegir una se abre y «Más» queda marcado.
+- **E58** **Dado** una parte cuyas pestañas entran todas en el ancho, **cuando** se la abre en el
+  celular, **entonces** no hay «Más» en la tira.
 - **E04** **Dado** una pantalla de 1366 px, una de 1920 px, una de 390 px y una de 768 px de ancho,
   **cuando** se abre la aplicación en cada una, **entonces** todo se ve entero, sin desplazarse hacia
   el costado.

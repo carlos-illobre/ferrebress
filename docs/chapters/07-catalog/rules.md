@@ -345,6 +345,10 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   - **«Después»,** que la deja pendiente, al final de la lista.
 - **R11.8** **El orden y el filtro:** primero las más seguras («Mismo código de barras», «Misma
   descripción», «Claude: es el mismo», «Claude: puede ser»). Se filtra por motivo.
+- **R11.11** **Las «Claude: puede ser» van al final de la cola,** también detrás de las que se dejaron
+  para «Después», y en ellas **«Después» es el botón principal**, el destacado: comparar dos productos parecidos, a veces sin foto, es fácil de errar, y ante la
+  duda conviene dejarla. «Es el mismo» y «Son distintos» siguen estando, con las mismas reglas. Vale
+  igual en el celular y en la computadora.
 - **R11.9** **Una sugerencia se cierra sola** cuando sus dos productos ya son uno, o cuando deja de
   ser cierta (a uno le cambiaron el código de barras, o los dos pasaron a tener un proveedor en
   común).
@@ -751,6 +755,13 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   aparece «Deshacer», y ni las reglas ni Claude la vuelven a traer.
 - **E100** **Dado** una sugerencia, **cuando** se toca «Después», **entonces** sigue pendiente, al
   final de la lista, y el número del menú no cambia.
+- **E157** **Dado** una sugerencia «Claude: puede ser», otra «Misma descripción» y una tercera
+  «Misma descripción» que se dejó para «Después», **cuando** se abre Duplicados, en el celular o en
+  la computadora, **entonces** la «Claude: puede ser» va última, detrás de la que se dejó para
+  «Después».
+- **E158** **Dado** una sugerencia «Claude: puede ser» a la vista, **cuando** se mira, **entonces**
+  «Después» es el botón principal, en el celular y en la computadora; «Es el mismo» y «Son
+  distintos» siguen estando.
 - **E101** **Dado** 30 sugerencias, 4 de «Mismo código de barras», **cuando** se filtra por ese
   motivo, **entonces** quedan las 4; sin filtro, van primeras.
 - **E102** **Dado** una persona sin «Unir productos», **cuando** mira Catálogo, **entonces** no ve

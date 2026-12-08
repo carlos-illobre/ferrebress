@@ -53,6 +53,8 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
   más del 50 % y más de 10 unidades, las dos a la vez) se guarda igual y además va a las anomalías.
 - **«Hay N» no cuenta como conteo** para «Para contar» (16).
 - **Se deshace** con «Deshacer», como cualquier cambio de un dato (07); después, con otro ajuste.
+- **«Hay N» y «Sacar N» llevan los textos del dispositivo:** largos en la computadora, cortos en el
+  celular (00), se abran desde donde se abran.
 - **Los ajustes necesitan conexión.** Sin conexión se ve el último stock conocido, con su hora; la
   copia del catálogo para vender sin conexión trae el stock de ese momento (15).
 

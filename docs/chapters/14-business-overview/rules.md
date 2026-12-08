@@ -96,6 +96,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   «Retiro del dueño» y «Otro»; con «Otro», la nota es obligatoria. Resta de lo esperado.
 - **R3.2** **«Gasto»:** un importe mayor que cero, una categoría de la lista de gastos (R14.1) y una
   nota opcional. Resta de lo esperado y aparece entre los gastos de «Cómo va el negocio» (R14.4).
+  La categoría se elige como en R14.8.
 - **R3.3** **«Ingreso»:** un importe mayor que cero y un motivo, escrito. Suma a lo esperado. Sirve,
   por ejemplo, para el cambio que se trae del banco.
 - **R3.4** **Los anota quien tiene «Mover dinero de la caja».** Se anotan también sin conexión, en el
@@ -128,7 +129,10 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   los cierres de caja».
 - **R4.3** **Lo contado se tipea como un total.** Una ayuda opcional suma por billete y moneda: se
   tipea cuántos hay de cada uno y el total se arma solo. Los billetes y las monedas de la ayuda son
-  los de curso legal.
+  los de curso legal. En el celular, a la vista van los cinco billetes de curso legal de mayor
+  valor, que son los más usados; el resto de los billetes y las monedas, en «Más billetes y
+  monedas», que se abre al tocarlo. Lo tipeado ahí suma igual al total, y se ve aunque esté
+  cerrado.
 - **R4.4** **La diferencia** es lo contado menos lo esperado: «Sobran $ 500», «Faltan $ 1.200» o
   «Da justo».
 - **R4.5** **Si hay diferencia, se puede volver a contar** antes de guardar, las veces que haga
@@ -227,7 +231,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R8.5** **El resumen del cierre** es un PDF con lo contado, lo esperado, la diferencia y su nota,
   el fondo que quedó, lo que se sacó, los totales por tipo de movimiento y los medios electrónicos.
   Se manda por WhatsApp con un toque, como la factura (10): se abre el WhatsApp del dispositivo con
-  un mensaje y el enlace al PDF, y la persona elige a quién. El enlace vence como el de la factura.
+  un mensaje corto y el enlace al PDF, y la persona elige a quién. El mensaje lleva solo lo contado,
+  la diferencia y el enlace, igual en el celular y en la computadora; todo lo demás está en el PDF.
+  El enlace vence como el de la factura.
 
 ## Cómo va el negocio
 
@@ -288,7 +294,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   del mes pasado y con los primeros 12 del mismo mes del año pasado. «Hoy» se compara con ayer y
   con el mismo día del año pasado hasta la misma hora, para que a media mañana no parezca una
   caída. Con «este año», el período anterior y el mismo del año pasado son el mismo, y va una sola
-  comparación. La comparación dice contra qué días y hasta qué hora es.
+  comparación. La comparación dice contra qué días y hasta qué hora es. En el celular, a la vista va
+  solo la comparación con el período anterior; la del mismo período del año pasado se ve al tocar el
+  número, en la explicación de cómo se calculó (00 · R8.1).
 - **R10.3** **Una venta cuenta en el día en que se hizo,** también la hecha sin conexión que llega
   después (15). Una devolución o una anulación cuenta en el día en que se hace.
 - **R10.4** **El gráfico de Resumen** muestra las ventas por día del período, contra el período
@@ -369,7 +377,12 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R14.6** **Los gastos que se repiten** se marcan «todos los meses». Cada mes, al abrir Gastos, los
   que todavía no se cargaron ese mes se proponen arriba, con el importe del mes anterior: se
   confirma, cambiando el importe si hace falta, o se toca «Este mes no». Nada se carga solo.
-  Sacarle la marca deja de proponerlo.
+  Sacarle la marca deja de proponerlo. En el celular no van arriba de todo, para no empujar los
+  totales: van en una franja que dice cuántos hay («3 gastos para confirmar») y que, al tocarla, se
+  abre y los muestra; sin ninguno para confirmar, no hay franja.
+- **R14.8** **Cómo se elige la categoría,** en un gasto de acá o de la caja (R3.2): en el celular,
+  con hasta 8 categorías activas, cada una es un botón; con más de 8, se elige de una lista con
+  búsqueda.
 - **R14.7** **Quien tiene «Cargar gastos» sin «Ver la ganancia»** ve la lista de los gastos cargados
   en Negocio → Gastos, para cargarlos y corregirlos, con el total de lo que cargó él en el mes, sin
   los demás totales, los de la caja ni el resultado.
@@ -398,6 +411,10 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R16.4** **La cuenta aproximada:** el IVA de las ventas menos el IVA de las compras; si da
   positivo, «a pagar»; si da negativo, «a favor». «Otros impuestos y percepciones» no entra en esa
   cuenta. Dice que es aproximada y que la liquidación la hace el contador.
+- **R16.6** **En el celular,** las tablas de ventas y compras no entran a lo ancho: cada comprobante
+  (facturas A, facturas B, notas de crédito; en compras, cada tipo de factura) es un bloque, con su
+  neto, su IVA y su total y, en compras, «Otros impuestos y percepciones». El detalle completo (el
+  IVA por tasa y cada comprobante) va en la planilla (R16.5). La cuenta aproximada es la misma.
 - **R16.5** **Se bajan dos planillas,** la de ventas y la de compras, con una fila por comprobante:
   fecha, tipo, número, cliente o proveedor con su CUIT, neto, IVA por tasa y total; la de compras,
   además, «Otros impuestos y percepciones» en su columna. El CUIT del proveedor es el de su ficha
@@ -507,6 +524,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   esperado y «Da justo».
 - **E30** **Dado** la ayuda por billete, **cuando** se tipean 3 billetes de $ 10.000 y 5 de $ 2.000,
   **entonces** lo contado es $ 40.000.
+- **E131** **Dado** la ayuda por billete en el celular, **cuando** se abre, **entonces** se ven los
+  cinco billetes de curso legal de mayor valor y «Más billetes y monedas»; **cuando** se lo toca y se
+  tipean 4 monedas de $ 100, **entonces** suman $ 400 al total.
 - **E31** **Dado** lo esperado en $ 41.000, **cuando** se tipean $ 40.500, **entonces** dice «Faltan
   $ 500», con «Volver a contar» y «Guardar».
 - **E32** **Dado** E31, **cuando** se vuelve a contar y da $ 41.000 y se guarda, **entonces** el
@@ -630,6 +650,10 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E65** **Dado** un cierre, **cuando** se toca enviar el resumen, **entonces** se abre WhatsApp con
   un mensaje y el enlace al PDF, y no se manda nada hasta que la persona elige a quién y toca
   «Enviar».
+- **E132** **Dado** un cierre con $ 41.000 contados y «Faltan $ 500», **cuando** se envía el resumen,
+  desde el celular o desde la computadora, **entonces** el mensaje dice solo lo contado, la
+  diferencia y el enlace; lo esperado, el fondo, los movimientos y los medios electrónicos están en
+  el PDF.
 - **E66** **Dado** un retiro, un cierre con dos recuentos y una comparación con el posnet, **cuando**
   se mira Quién hizo qué, **entonces** figura cada uno con sus importes y quién lo hizo.
 
@@ -672,6 +696,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   lunes a hoy.
 - **E77** **Dado** ventas de $ 1.200.000 en el período y $ 1.000.000 en el anterior, **cuando** se
   mira el total, **entonces** dice que subió 20 % contra el anterior, con los dos importes.
+- **E133** **Dado** el total vendido en el celular, **cuando** se lo mira, **entonces** se ve solo la
+  comparación con el período anterior; **cuando** se lo toca, **entonces** la explicación muestra
+  además la del mismo período del año pasado.
 - **E78** **Dado** un negocio con menos de un año de datos, **cuando** se mira la comparación con el
   año pasado, **entonces** dice «sin datos».
 - **E79** **Dado** un rango elegido a mano, **cuando** la fecha de inicio es posterior a la de fin,
@@ -736,6 +763,11 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E100** **Dado** el alquiler marcado «todos los meses» y cargado el mes pasado por $ 180.000,
   **cuando** se abre Gastos en un mes nuevo, **entonces** se propone arriba con $ 180.000; al
   confirmarlo con $ 200.000 queda cargado ese importe y no se vuelve a proponer ese mes.
+- **E134** **Dado** tres gastos de «todos los meses» sin cargar este mes, **cuando** se abre Gastos en
+  el celular, **entonces** arriba están los totales y una franja «3 gastos para confirmar»;
+  **cuando** se la toca, **entonces** se abre con los tres, para confirmarlos o «Este mes no».
+- **E135** **Dado** 9 categorías de gasto activas, **cuando** se carga un gasto en el celular, acá o
+  en la caja, **entonces** la categoría se elige de una lista con búsqueda; con 8, de botones.
 - **E101** **Dado** E100 sin confirmar, **cuando** pasa el mes, **entonces** no se cargó ningún
   gasto.
 - **E102** **Dado** quien tiene «Cambiar los ajustes», **cuando** agrega la categoría «Publicidad»,
@@ -772,6 +804,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E112** **Dado** «Para el contador» de un mes, **cuando** se baja la planilla de compras,
   **entonces** trae una fila por factura con fecha, tipo, número, proveedor con su CUIT, neto, IVA
   por tasa, «Otros impuestos y percepciones» y total.
+- **E136** **Dado** «Para el contador» en el celular, **cuando** se mira un mes con facturas A y B,
+  **entonces** cada tipo de comprobante es un bloque con su neto, su IVA y su total, sin tablas a lo
+  ancho, y el IVA por tasa está en la planilla.
 - **E127** **Dado** un mes con una factura de compra de neto $ 100.000, IVA $ 21.000 y $ 3.000 de
   «Otros impuestos y percepciones», **cuando** se mira «Para el contador», **entonces** las compras
   muestran los $ 3.000 en su columna, el total es $ 124.000 y la cuenta aproximada resta solo los

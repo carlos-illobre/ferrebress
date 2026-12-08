@@ -134,6 +134,8 @@ los filtros».
 **Teclado (computadora):** ↑ ↓ recorren; Espacio elige uno para bajar; Enter lo abre. Los filtros
 (tipo, estado, persona y «Me frena el trabajo») y bajar los elegidos, en el «…» de la pantalla.
 
+**Celular:** a la vista, los tres números de arriba; los filtros, en el «…» de la pantalla (R6.2).
+
 ## 5. «Errores sin aviso»
 
 Los errores que nadie avisó (R5). Con «Atender mejoras y errores».

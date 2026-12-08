@@ -115,7 +115,8 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
   deuda», «Atrasados», «Con saldo a favor» y «Dados de baja», y arriba el total que deben y el total
   en saldo a favor; y «Para recordar».
 - **La ficha:** los datos; el saldo con su cuenta; las ventas, los pagos, los presupuestos y los
-  pedidos; lo que más compra; y «Cobrar», «Resumen» y «Recordar».
+  pedidos; lo que más compra; y «Cobrar», «Resumen» y «Recordar». En el celular, lo secundario
+  (configurar la cuenta, Unir, Dar de baja y Borrar) va en el «…» de la ficha.
 - **Desde Vender:** elegir el cliente, el alta rápida y «Cobrar cuenta».
 
 ## Lo que falta decidir

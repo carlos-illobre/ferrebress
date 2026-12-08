@@ -181,6 +181,10 @@ aunque el sistema diga que no hay.
   la primera: su ajuste no se guarda y ve «Lo cambió otra persona recién: ahora hay <cantidad>»,
   para que decida de nuevo (como 07 · R1.5). Una venta o una compra en el medio no rechaza el
   ajuste: «Hay N» dice cuántas hay en ese momento.
+- **R5.12** **«Hay N» y «Sacar N» son los mismos en toda la aplicación,** se abran desde donde se
+  abran (la ficha del producto, una anomalía), y llevan los textos del dispositivo: en la
+  computadora, los largos; en el celular, los cortos (00 · R3.2). Los dos dicen lo mismo; cambia
+  solo cuánto explican.
 
 ## 6. Fallados
 
@@ -452,6 +456,9 @@ aunque el sistema diga que no hay.
 - **E101** **Dado** un producto con 12 un., **cuando** se hace «Sacar 5» con el motivo «Devolución
   al proveedor», **entonces** quedan 7, la historia lo muestra con ese motivo y no hay nada nuevo en
   «Fallados».
+- **E112** **Dado** la ficha de un producto en el celular, **cuando** se abre «Hay N» o «Sacar N»,
+  **entonces** sus títulos, botones y explicaciones están con los textos cortos; **y dado** lo mismo
+  en la computadora, con los largos, y dicen lo mismo.
 
 ### Fallados
 

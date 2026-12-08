@@ -69,6 +69,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   tiene su propio PDF, que dice «no válido como factura».
 - **Por WhatsApp:** se abre el WhatsApp del dispositivo con el número y un mensaje con el enlace al
   PDF; la persona toca «Enviar».
+- **Mandar por WhatsApp es uno solo en toda la aplicación,** con los textos del dispositivo: largos
+  en la computadora, cortos en el celular (00).
 - **El enlace al PDF** es imposible de adivinar y vence a los días que fija Administración (06), de
   arranque 30; después se manda de nuevo desde la venta.
 - **Se manda** al teléfono del cliente elegido o a uno tipeado en el momento, que no se guarda.
@@ -107,6 +109,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 ### Armar la venta
 
 - **Buscar con una foto** (07) está también en Vender, solo en el celular.
+- **Vender en el celular:** a la vista, el cliente, el buscador, «Escanear» y «Cobrar»; todo lo demás,
+  en el «…».
 - **Lo que no está en el catálogo** se vende como ítem libre, con descripción y precio tipeados: no
   mueve stock y queda en una lista para revisar. No se da de alta un producto desde la venta (07).
 - **El margen se cambia desde la venta** solo con «Cambiar márgenes» (07) y queda guardado en el
@@ -259,7 +263,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   lleva un motivo de una lista cerrada («No había», «Precio», «No lo trabajamos», «Lo va a pensar»).
   Vaciar la venta no anota nada. Se anota también sin conexión.
 - **Lo ve** quien tiene «Ver lo que no se vendió», en Negocio: agrupado por producto o descripción,
-  con cuántas veces se pidió, por qué motivo y en qué período. Desde ahí un producto se pasa a mano
+  con cuántas veces se pidió, por qué motivo y en qué período (en el celular, Hoy, Semana y Mes a la
+  vista; el rango y el motivo, en el «…»). Desde ahí un producto se pasa a mano
   a «para comprar» (11), y sale de esa lista cuando entra en un pedido enviado.
 
 ### Sin conexión (15b)

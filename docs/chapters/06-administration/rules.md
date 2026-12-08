@@ -47,11 +47,17 @@ capítulo que lo usa.
 - **R1.7** **Con el celular y la computadora vinculados,** ir a Administración se espeja como
   cualquier pantalla (03 · R6). Un cambio hecho en uno se ve en los dos, porque es el mismo valor
   para todos.
-- **R1.8** **Con el teclado se llega por grupo, no por ajuste:** una letra fija (00 · R2.8) lleva la
-  marca a la lista de los grupos, donde cada grupo se elige con su letra sola, sin Alt, como en el
+- **R1.8** **En la computadora, con el teclado se llega por grupo, no por ajuste:** una letra fija
+  (00 · R2.8) lleva la marca a la lista de los grupos, donde cada grupo se elige con su letra sola, sin Alt, como en el
   menú (00 · R2.13); adentro del grupo, ↑ y ↓ recorren sus ajustes, y ← y → las opciones de cada
   uno. Son unos 60 ajustes en más de diez grupos: no entran en las 8 letras fijas de una pantalla
-  ni con una por grupo, y una tecla por opción llenaría la pantalla de letras sin ahorrar nada.
+  ni con una por grupo, y una tecla por opción llenaría la pantalla de letras sin ahorrar nada. En
+  el celular no hay teclado (00 · R2): las letras no existen ahí.
+- **R1.9** **En el celular, una página por grupo,** como los Ajustes del teléfono: Administración
+  muestra la lista de los grupos (R1.3) y cada grupo se abre en su propia página, con sus ajustes;
+  «‹ Atrás» vuelve a la lista. Lo de arriba de la pantalla (que vale para todos y, sin el permiso,
+  qué permiso hace falta, R1.2) se ve en la lista de los grupos. Los ajustes, sus reglas y cómo se
+  guardan son los mismos que en la computadora; cambia solo dónde está cada uno.
 
 ## 2. Cómo se guarda un ajuste
 
@@ -168,7 +174,7 @@ capítulo que lo usa.
   verlas y marcarlas, y aceptar o rechazar lo de «Hecho sin conexión» (R9.9). Se le suma solo al rol
   Administrador (02 · R7.4). Sin él, la opción no está en el menú (02 · R7.7).
 - **R9.4** **Los estados:** abierta; **revisada**, cuando alguien la marca «Revisada», con una nota
-  si quiere; y **cerrada**, cuando deja de valer sola, según lo que diga su capítulo. Una revisada
+  si quiere (R9.11); y **cerrada**, cuando deja de valer sola, según lo que diga su capítulo. Una revisada
   se puede volver a abrir. Las revisadas y las cerradas se ven con el filtro.
 - **R9.5** **Cuántas hay abiertas se ve en el menú,** en Más y en Administración, para quien tiene
   el permiso; sin abiertas, no hay número. El número llega con los pedidos que ya hace la
@@ -176,6 +182,9 @@ capítulo que lo usa.
 - **R9.6** **Necesita conexión,** como toda la pantalla (R1.6), y se espeja como cualquiera (R1.7).
 - **R9.7** **Marcar una anomalía como revisada o volver a abrirla va a Quién hizo qué,** con la nota
   (05 · R1.1).
+- **R9.11** **«Marcar revisada» abre una hoja corta** con la nota, que es opcional, y «Listo», en
+  los dos dispositivos: así el teclado del celular no separa la nota del botón. «Listo» la marca
+  revisada, con la nota si se escribió; cerrar la hoja sin «Listo» no marca nada.
 - **R9.8** **Los tipos de anomalía,** cada uno con lo que muestra y cómo se cierra en su capítulo:
 
   | Capítulo | Tipos |
@@ -454,6 +463,12 @@ capítulo que lo usa.
   **entonces** dice que hace falta conexión, con «Reintentar».
 - **E08** **Dado** el celular y la computadora vinculados, **cuando** en la computadora se cambia un
   ajuste, **entonces** el celular muestra el valor nuevo.
+- **E91** **Dado** Administración en el celular, **cuando** se abre, **entonces** se ve la lista de
+  los grupos; **cuando** se toca «Vender», **entonces** se abre una página con solo los ajustes de
+  Vender, y «‹ Atrás» vuelve a la lista.
+- **E92** **Dado** Administración en la computadora, **cuando** se toca la letra fija de los grupos y
+  después la letra de un grupo, **entonces** la marca va a ese grupo y ↑ ↓ recorren sus ajustes; en
+  el celular no hay letras.
 
 ### Guardar
 
@@ -576,6 +591,11 @@ capítulo que lo usa.
 - **E48** **Dado** una anomalía abierta, **cuando** se la marca «Revisada» con una nota,
   **entonces** deja de verse entre las abiertas, el número del menú baja y en Quién hizo qué queda
   quién la revisó y la nota.
+- **E93** **Dado** una anomalía abierta, en el celular o en la computadora, **cuando** se toca
+  «Marcar revisada», **entonces** se abre una hoja corta con la nota vacía y «Listo»; **cuando** se
+  toca «Listo» sin escribir nada, **entonces** queda revisada sin nota.
+- **E94** **Dado** la hoja de «Marcar revisada» abierta con una nota escrita, **cuando** se la cierra
+  sin tocar «Listo», **entonces** la anomalía sigue abierta.
 - **E49** **Dado** una anomalía revisada, **cuando** se la busca con el filtro y se la vuelve a
   abrir, **entonces** vuelve a las abiertas.
 - **E50** **Dado** una anomalía que su capítulo cierra sola, **cuando** eso pasa, **entonces** deja

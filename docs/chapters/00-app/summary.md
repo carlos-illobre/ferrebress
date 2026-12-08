@@ -10,7 +10,8 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
   Vender · Ventas del día · Presupuestos · Pedidos de clientes; Catálogo: Productos · Listas · Duplicados · Ítems
   libres; Depósito: Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir · Conteos; Negocio: Resumen ·
   Ventas · Compras · Inventario · Gastos · Para el contador · Clientes · Proveedores · Lo que
-  no se vendió); lo que falta dice «Pronto»; siempre abre en la primera opción y no recuerda nada;
+  no se vendió); en el celular, las pestañas que no entran van a un «Más» al final de la tira; lo
+  que falta dice «Pronto»; siempre abre en la primera opción y no recuerda nada;
   un número al lado de una opción dice cuánto hay para mirar; el menú de la persona tiene «Avisar» y
   «Salir» (R1).
 - **Una sola aplicación** que se adapta a cualquier pantalla (R1.5).

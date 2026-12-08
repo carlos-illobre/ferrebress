@@ -140,9 +140,12 @@ renglón por renglón y se confirma.
   del pedido.
 - **R4.3** **«Viene de a N»:** un producto puede decir de a cuántas unidades viene su caja. Es un
   dato de la ficha del producto (07 · R9.5), opcional, que carga a mano quien tiene «Cambiar los
-  datos de un producto» (07 · R4.3). En el pedido, la cantidad se redondea para arriba a la caja
-  entera y se ve así: «24 (2 cajas de 12)». Si lo escrito cambia al redondear, se avisa en el
-  renglón: «Viene de a 12: quedan 24».
+  datos de un producto» (07 · R4.3). **En el pedido se pide en cajas enteras:** el campo de la
+  cantidad habla en cajas («2 cajas»), con − y + de a una caja, y muestra al lado las unidades
+  («24 un.»), en el celular y en la computadora. Lo que llega en unidades, como la cantidad sugerida
+  de «Para comprar» (R3.4), se redondea para arriba a la caja entera, y si cambia se avisa en el
+  renglón: «Viene de a 12: quedan 24». Lo que se le manda al proveedor dice las dos: «2 cajas de 12
+  (24 un.)» (R4.4). Un producto sin «Viene de a N» se pide en su unidad, como siempre.
 - **R4.4** **Se manda por WhatsApp o en PDF.** Por WhatsApp se abre el del dispositivo con el texto
   ya escrito, para el teléfono del proveedor si lo tiene cargado, y la persona toca «Enviar». El
   texto y el PDF llevan el nombre del negocio, la fecha y, por renglón, el código del proveedor, la
@@ -174,8 +177,9 @@ renglón por renglón y se confirma.
 ## 5. Recibir la mercadería
 
 - **R5.1** **Se recibe contra un pedido,** con sus renglones ya cargados y lo que falta de cada uno,
-  **o sin pedido,** eligiendo el proveedor. Al elegir un proveedor con pedidos que esperan
-  mercadería, se ofrecen para recibir contra uno. **Si el proveedor no existe,** quien tiene «Recibir
+  **o sin pedido.** Primero va la foto del comprobante (R5.13): el proveedor sale de ella (R7.4); si
+  no hay foto, o la foto no lo reconoce, se elige de la lista. Al saberse un proveedor con pedidos
+  que esperan mercadería, se ofrecen para recibir contra uno. **Si el proveedor no existe,** quien tiene «Recibir
   mercadería» lo da de alta ahí mismo, con solo el nombre, aunque no tenga «Administrar proveedores»,
   como al subir una lista (08 · R2.2): si no, no podría recibirle. Un nombre que ya existe no se da
   de alta de nuevo (08 · R2.1). Completar o cambiar sus datos sigue pidiendo «Administrar
@@ -184,9 +188,13 @@ renglón por renglón y se confirma.
   si se quiere, el precio (R2.2). El producto se busca, se escanea o viene del pedido o de la foto
   (sección 7).
 - **R5.3** **Las cantidades** son mayores que 0, en la unidad del producto: por unidad, enteras; en
-  kg, hasta dos decimales; en m y L, hasta uno (09).
-- **R5.4** **De un producto que «viene de a N»** se cargan cajas o unidades, a elección en el
-  renglón. El stock suma siempre en la unidad de venta: 2 cajas de 12 suman 24.
+  kg, hasta dos decimales; en m y L, hasta uno (09). Solo un renglón que vino del pedido puede quedar
+  en 0: es lo que no llegó, y sigue esperando (R5.5).
+- **R5.4** **De un producto que «viene de a N»** el renglón arranca en cajas, como el pedido (R4.3):
+  «2 cajas», con − y + de a una caja y las unidades al lado («24 un.»). Si no llegaron cajas
+  enteras (una caja abierta, unidades sueltas), el renglón se pasa a unidades y se carga cuántas
+  llegaron, en la unidad del producto («30 un.»). Lo que llegó roto se carga en la misma forma que
+  el renglón. El stock suma siempre en la unidad de venta: 2 cajas de 12 suman 24.
 - **R5.5** **Si llega menos,** se recibe lo que llegó y el pedido queda «Recibido en parte». Lo que
   falta sigue esperando: se recibe contra el mismo pedido las veces que haga falta, hasta que llega
   todo («Recibido») o se lo cierra a mano (R4.7).
@@ -204,15 +212,24 @@ renglón por renglón y se confirma.
 - **R5.10** **Un producto sin sector** muestra «Sin sector» en su renglón, y se le elige uno con un
   toque: alcanza con «Recibir mercadería», sin «Contar stock» (16 · R3.3). No se pide: se recibe
   igual. Cambiarle el sector a un producto que ya tiene uno es de Conteos (16 · R3.1).
-- **R5.11** **Se confirma con un botón que dice lo que va a pasar** («Recibir 12 productos»). Todo o
+- **R5.11** **Se confirma con un botón que dice lo que va a pasar** («Recibir 12 productos»). Si la
+  compra suma a la deuda con el proveedor (una factura, R8.1), lo dice: en la computadora, «Recibir y
+  sumar $ 257.662 a la deuda»; en el celular, con el texto corto (00 · R3.2), «Recibir y sumar
+  $ 257.662», y que eso va a la deuda se lee en el resumen de arriba. Todo o
   nada: si falla, no se movió nada y lo cargado sigue ahí, con «Reintentar». Mandarlo dos veces no
   lo duplica (constitución, IV).
 - **R5.12** **Una recepción a medio cargar queda guardada** y se retoma desde «Recibir», en
   cualquier dispositivo. Mientras no se confirma no mueve nada. Se puede descartar.
-- **R5.13** **Desde el celular,** «Recibir» está pensada para una mano, en este orden: sacar la foto,
-  revisar renglón por renglón y escanear lo que llegó para confirmar las cantidades. Escanear un
+- **R5.13** **Primero la foto.** «Recibir» va en este orden: sacar la foto del comprobante, de la
+  que sale el proveedor (R5.1; sin foto, se elige); revisar renglón por renglón; y escanear lo que
+  llegó para confirmar las cantidades. En el celular está pensada para una mano, un paso por vez; en
+  la computadora, los mismos pasos en una sola pantalla. Escanear un
   producto lleva a su renglón o lo suma si no estaba; un código que no es de ningún producto ofrece
   cargarlo «sin producto» (R2.4).
+- **R5.16** **Para confirmar hace falta algo que recibir:** al menos un renglón con una cantidad
+  mayor que 0 o un renglón «sin producto» (R2.4). Si no (sin renglones, o todos en 0), no se
+  confirma y se dice por qué, en el lugar: «No hay nada para recibir: cargá cuánto llegó de al menos
+  un producto». Lo cargado no se pierde.
 - **R5.14** **«Recibir» muestra las compras recibidas,** de la más nueva a la más vieja, con su
   proveedor, su comprobante, su fecha, quién la recibió y sus marcas (anulada, corregida, «falta la
   factura»). Se busca por proveedor, número de comprobante o producto.
@@ -523,8 +540,14 @@ renglón por renglón y se confirma.
   renglones, guardado sin tocar ningún botón.
 - **E32** **Dado** un pedido de Bulonera Centro, **cuando** se quiere sumar un producto que ese
   proveedor no vende, **entonces** no se puede y se dice por qué.
-- **E33** **Dado** un producto que «viene de a 12», **cuando** se piden 20, **entonces** el renglón
-  queda en «24 (2 cajas de 12)» y avisa «Viene de a 12: quedan 24».
+- **E33** **Dado** un producto que «viene de a 12» con 20 sugeridas en «Para comprar», **cuando** se
+  arma el pedido, **entonces** el renglón queda en «2 cajas», con «24 un.» al lado, y avisa «Viene
+  de a 12: quedan 24».
+- **E179** **Dado** un renglón de un producto que «viene de a 12» en «2 cajas», **cuando** se toca +,
+  **entonces** queda en «3 cajas» con «36 un.» al lado; **cuando** se toca − dos veces, queda en
+  «1 caja» con «12 un.».
+- **E180** **Dado** un pedido con un renglón de 2 cajas de un producto que «viene de a 12», **cuando**
+  se lo manda, **entonces** el texto y el PDF dicen «2 cajas de 12 (24 un.)».
 - **E34** **Dado** un borrador con renglones, **cuando** se toca «Mandar por WhatsApp» en el celular,
   **entonces** se abre WhatsApp con el teléfono del proveedor y un texto con el nombre del negocio,
   la fecha y cada renglón con código, descripción y cantidad, sin costos; el pedido queda
@@ -580,10 +603,14 @@ renglón por renglón y se confirma.
   contar» y muestra «Entraron 24» con la fecha.
 - **E57** **Dado** un producto que «viene de a 12», **cuando** se cargan 2 cajas, **entonces** el
   stock suma 24; si se cargan 5 unidades, suma 5.
+- **E181** **Dado** un producto que «viene de a 12», **cuando** se carga su renglón al recibir,
+  **entonces** arranca en cajas, con − y + de a una caja y las unidades al lado; **cuando** se lo pasa
+  a unidades y se escribe 30, **entonces** el stock suma 30 al confirmar.
 - **E58** **Dado** un producto en kg, **cuando** se carga 2,555, **entonces** no se acepta y se dice
   que va con hasta dos decimales; con 2,55, sí.
-- **E59** **Dado** un producto por unidad, **cuando** se carga 1,5 o 0, **entonces** no se acepta y
-  se dice por qué.
+- **E59** **Dado** un producto por unidad sumado a la recepción, **cuando** se carga 1,5 o 0,
+  **entonces** no se acepta y se dice por qué; en un renglón que vino del pedido, 0 se acepta y ese
+  renglón sigue esperando.
 - **E60** **Dado** dos pedidos de clientes en «Pendiente» por 2 y 3 de un producto, el primero más
   viejo, **cuando** se reciben 4, **entonces** el primero pasa a «Llegó» con 2 apartadas, el segundo
   queda en «Llegó en parte», con 2 apartadas y 1 por llegar, y se ofrece avisarles a los dos por WhatsApp.
@@ -593,6 +620,17 @@ renglón por renglón y se confirma.
   sector» y deja elegir uno con un toque; sin elegirlo, se recibe igual.
 - **E63** **Dado** una recepción lista, **cuando** se mira el botón de confirmar, **entonces** dice
   cuántos productos se reciben.
+- **E182** **Dado** una recepción con una factura de $ 257.662, **cuando** se mira el botón de
+  confirmar, **entonces** en la computadora dice «Recibir y sumar $ 257.662 a la deuda»; en el
+  celular, «Recibir y sumar $ 257.662», y el resumen de arriba dice que suma a la deuda.
+- **E183** **Dado** una recepción contra un pedido con todos los renglones en 0, **cuando** se toca
+  confirmar, **entonces** no se confirma, dice «No hay nada para recibir: cargá cuánto llegó de al
+  menos un producto» y lo cargado sigue ahí.
+- **E184** **Dado** una recepción con todos los renglones en 0 y uno «sin producto», **cuando** se
+  confirma, **entonces** se confirma.
+- **E185** **Dado** una recepción nueva, **cuando** se empieza, **entonces** lo primero es sacar la
+  foto; **cuando** la foto trae un proveedor que está cargado, **entonces** queda elegido sin
+  buscarlo; **y dado** que se sigue sin foto, el proveedor se elige de la lista.
 - **E64** **Dado** que confirmar falla a mitad, **cuando** se vuelve a mirar, **entonces** ningún
   stock cambió, lo cargado sigue ahí y hay «Reintentar».
 - **E65** **Dado** una recepción confirmada cuya respuesta se perdió, **cuando** se la manda de

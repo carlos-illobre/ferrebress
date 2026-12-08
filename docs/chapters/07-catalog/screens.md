@@ -171,7 +171,8 @@ pueden ser el mismo (R11). La ve quien tiene «Unir productos»; sin él, no est
   «Duplicados» (R11.1).
 - Un filtro por motivo: «Mismo código de barras», «Misma descripción», «Claude: es el mismo» y
   «Claude: puede ser», cada uno con su cantidad (R11.8).
-- Las sugerencias, las más seguras primero. Cada una, con sus dos productos lado a lado (en el
+- Las sugerencias, las más seguras primero; las «Claude: puede ser», al final de la cola, detrás
+  también de las que se dejaron para «Después» (R11.11). Cada una, con sus dos productos lado a lado (en el
   celular, uno arriba del otro): descripción, marca, código de barras, proveedor, costo y fecha de
   su lista, unidad, foto y stock; y el motivo, con la frase de Claude si es suya (R11.7). Lo que es
   distinto entre los dos se distingue de lo que es igual.
@@ -183,7 +184,8 @@ pueden ser el mismo (R11). La ve quien tiene «Unir productos»; sin él, no est
 
 - «Es el mismo»: lleva a unir (pantalla 4).
 - «Son distintos»: la saca, con «Deshacer»; no vuelve a aparecer (R11.7).
-- «Después»: la deja pendiente, al final.
+- «Después»: la deja pendiente, al final. En una «Claude: puede ser», «Después» es el botón
+  principal, en el celular y en la computadora (R11.11).
 - «Buscar duplicados»: busca en todo el catálogo. Si ya hay una búsqueda en marcha, muestra la que
   corre.
 - Abrir la ficha de cualquiera de los dos productos.

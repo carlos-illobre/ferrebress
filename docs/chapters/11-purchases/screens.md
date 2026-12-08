@@ -84,7 +84,8 @@ uno de cero.
 
 - El proveedor, con su teléfono; el estado; quién lo armó y cuándo; quién lo mandó y cuándo; los días
   que lleva y «Atrasado» (R4.9); si se canceló o se cerró, quién, cuándo y el motivo.
-- Los renglones: código del proveedor, descripción, cantidad (con sus cajas, R4.3), para qué cliente
+- Los renglones: código del proveedor, descripción, cantidad (en cajas si «viene de a N», con − y +
+  de a una caja y las unidades al lado, R4.3), para qué cliente
   es (R4.8) y, si ya se mandó, cuánto llegó y cuánto falta. Con «Ver costos», el costo de cada uno y
   el costo estimado del pedido.
 - Las compras que se recibieron contra él, con un acceso a cada una.
@@ -138,30 +139,36 @@ En el «…» de una recepción a medio cargar, descartarla.
 Cargar lo que llegó y confirmarlo (secciones 5 a 7). También es la pantalla con la que se corrige
 una compra (R10.5), con lo que había ya cargado.
 
-**El recorrido,** en este orden en el celular (R5.13); en la computadora, en una sola pantalla que se baja, con el resumen siempre a la vista:
+**El recorrido,** en este orden en los dos (R5.13): en el celular, un paso por vez; en la computadora, en una sola pantalla que se baja, con el resumen siempre a la vista:
 
-1. **De quién es:** el proveedor, que se elige de la lista con un buscador o viene del pedido o de
-   la foto. Si tiene pedidos que esperan mercadería, se ofrecen. Si no existe, se lo da de alta ahí
-   mismo escribiendo su nombre; el que ya existe se rechaza en el lugar (R5.1).
-2. **La foto** (sección 7): «Sacar foto» en el celular, con la cámara o la galería; en la
+1. **La foto** (sección 7): «Sacar foto» en el celular, con la cámara o la galería; en la
    computadora, «Sacar con el celular» o elegir un archivo; en los dos, el PDF. Se pueden sumar
    fotos del mismo comprobante. Mientras lee se ve el avance, con «Cancelar». Si no se puede usar
    (tope del mes, sin clave, sin conexión, no se pudo leer), dice por qué y se sigue a mano (R7.8).
+   Se puede seguir sin foto.
+2. **De quién es:** el proveedor sale de la foto (R7.4) o del pedido; si no hay foto, o la foto no
+   lo reconoce, se elige de la lista con un buscador. Si tiene pedidos que esperan mercadería, se
+   ofrecen. Si no existe, se lo da de alta ahí mismo escribiendo su nombre; el que ya existe se
+   rechaza en el lugar (R5.1).
 3. **El comprobante:** factura (A, B o C), remito o «sin comprobante»; el número; la fecha; el plazo
    de pago, que viene de la ficha del proveedor; y, con «Ver costos» o «Ver la deuda con
    proveedores», el neto, el IVA por tasa, «Otros impuestos y percepciones», el descuento al pie y
    el total (sección 6). El número repetido se rechaza en el lugar, diciendo qué compra lo tiene
    (R6.2).
 4. **Los renglones,** uno por vez en el celular: el producto, lo pedido y lo que falta (si es contra
-   un pedido), cuánto llegó (en cajas o unidades si «viene de a N»), cuánto llegó roto, su sector o
+   un pedido), cuánto llegó (si «viene de a N», arranca en cajas, con − y + de a una caja y las
+   unidades al lado, y se pasa a unidades si no llegaron cajas enteras, R5.4), cuánto llegó roto, su sector o
    «Sin sector» y, con «Ver costos», el precio. Cada renglón muestra sus marcas: «no pedido»,
    «revisalo», «sin producto», «elegí el producto», «para Juan Pérez» y, con «Ver costos», el precio
    distinto al de la lista, con los dos números (R2.3); si hay descuento al pie, también el precio
    con el descuento repartido (R2.7).
 5. **Escanear lo que llegó:** cada lectura lleva al renglón de ese producto o lo suma (R5.13).
 6. **Confirmar:** un resumen con cuántos productos se reciben, cuántos van a «Fallados», cuántos
-   quedan «sin producto», lo que falta del pedido y, si el total no da, la diferencia (R6.4). El
-   botón dice lo que va a pasar (R5.11).
+   quedan «sin producto», lo que falta del pedido, cuánto suma a la deuda si es una factura y, si el
+   total no da, la diferencia (R6.4). El botón dice lo que va a pasar: en la computadora, «Recibir y
+   sumar $ X a la deuda»; en el celular, «Recibir y sumar $ X», con la deuda en el resumen de arriba
+   (R5.11). Sin ninguna cantidad mayor que 0 ni un renglón «sin producto», no se confirma y dice por
+   qué (R5.16).
 
 **Se puede:**
 

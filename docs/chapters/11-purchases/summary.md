@@ -28,8 +28,9 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
 - **Cada producto va al proveedor en uso** (07); un renglón se puede pasar a otro proveedor que lo
   venda, viendo su costo.
 - **«Viene de a N»:** lo carga a mano, en la ficha del producto, quien tiene «Cambiar los datos de un
-  producto» (07). El pedido redondea para arriba a la caja; al recibir se cargan cajas o unidades, y
-  el stock suma en la unidad de venta.
+  producto» (07). El pedido se pide en cajas («2 cajas», con − y + de a una caja y las unidades al
+  lado); lo sugerido se redondea para arriba a la caja. Al recibir, el renglón arranca en cajas y se
+  pasa a unidades si no llegaron cajas enteras; el stock suma en la unidad de venta.
 - **El pedido** se arma desde «para comprar» o de cero y se manda por WhatsApp (se abre el del
   dispositivo con el texto) o en PDF. Lleva el nombre del negocio, la fecha y, por renglón, código,
   descripción y cantidad, sin costos. No pide aprobación. Un pedido enviado no se edita: se vuelve a
@@ -65,8 +66,12 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
   en una planilla para el contador. Si el total no da con la suma de los
   renglones, avisa y se guarda igual; si la diferencia pasa un tope de Administración (06), va a las
   anomalías.
-- **Desde el celular,** «Recibir» está pensada para una mano: sacar la foto, revisar renglón por
-  renglón y escanear lo que llegó para confirmar cantidades.
+- **Primero la foto:** sacar la foto, de la que sale el proveedor (sin foto, se elige), revisar
+  renglón por renglón y escanear lo que llegó para confirmar cantidades. En el celular, un paso por
+  vez y con una mano.
+- **Confirmar** pide al menos una cantidad mayor que 0 o un renglón «sin producto»; el botón dice lo
+  que va a pasar y, si suma a la deuda, cuánto (en el celular, «Recibir y sumar $ X», con la deuda
+  en el resumen de arriba).
 
 ### La foto leída con IA
 

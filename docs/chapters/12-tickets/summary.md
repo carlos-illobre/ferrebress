@@ -54,7 +54,8 @@ Reglas completas en [rules.md](rules.md).
 ### Las pantallas
 
 - **Más → Mejoras y errores:** «Mis avisos» y «Nuevo aviso»; con el permiso, «Todos», con filtros por
-  tipo, estado, persona y «Me frena el trabajo», y «Errores sin aviso». La ficha muestra la captura,
+  tipo, estado, persona y «Me frena el trabajo» (en el celular, en el «…», con los tres números a la
+  vista), y «Errores sin aviso». La ficha muestra la captura,
   las fotos, los pasos, los mensajes y el estado.
 
 ## Lo que falta decidir

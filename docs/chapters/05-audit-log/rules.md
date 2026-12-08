@@ -121,6 +121,8 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   Se ve solo cuando lo que muestran las fechas incluye hoy (con otro día, lo nuevo no entraría).
   Al abrir la pestaña está prendido en la computadora y apagado en el celular, por los datos; no se
   recuerda de una vez a la otra y no viaja por el espejo (03 · R6): cada dispositivo paga sus datos.
+  **En el celular** no compite con el título ni con el vínculo: va en el «…» de la pantalla
+  (00 · R2.14), como una opción que se prende y se apaga y dice si está prendida.
   - **Prendido**, mientras la pestaña está a la vista, el servidor avisa que hay acciones nuevas, por
     el mecanismo común (03 · R7). El aviso no lleva ningún dato de las acciones: la lista se pide
     con sus filtros, como siempre. Como mucho una vez cada 5 segundos, aunque lleguen muchas juntas.
@@ -170,6 +172,11 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
     si tuvieron acciones; un punto por acción, en su hora y con su color, y una línea que une a quien
     la hizo con quien la recibió. En el celular, el tiempo va de arriba hacia abajo y la cinta se
     pasa con el pulgar.
+  - **En el celular, como mucho seis columnas de personas:** las seis con más acciones ese día, de
+    la que más a la que menos, y una columna «Otras N» que junta al resto, con sus puntos y sus
+    líneas. Tocar «Otras N» la abre: muestra una columna por cada una de esas personas, y tocarla de
+    nuevo la vuelve a juntar. Con seis o menos, no hay «Otras». Aislar a alguien (abajo) vale
+    también para una persona de «Otras».
   - **El cabezal** está siempre en una acción: se arrastra (y se pega a la más cercana) o se pasa de a
     una con ← → (en el celular, con los botones o deslizando). La acción del cabezal se lee entera
     abajo, como un subtítulo, con lo mismo que el detalle (R4.7).
@@ -187,7 +194,8 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   minuto que manda ahora el servidor por su cuenta para Quién hizo qué: lo que llega por el canal (sus
   avisos y el latido que lo mantiene abierto). No cuenta ningún pedido: ni lo que se pide al tocar algo
   ni la lista que se pide sola al llegar un aviso. Medidos sobre el último minuto, como el medidor de la aplicación (03 · R4.5). No es un acumulado. Apagado, dice 0. Lo que
-  gasta la aplicación entera no va acá: está en el vínculo (03 · R4.5).
+  gasta la aplicación entera no va acá: está en el vínculo (03 · R4.5). **En el celular** se ve solo
+  con «Actualizar solo» prendido, arriba de la lista, en letra chica; apagado, no se ve.
 
 ## 5. La conexión
 
@@ -337,8 +345,12 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   selector y no hay ningún canal abierto.
 - **E54** **Dado** «Actualizar solo» prendido, **cuando** se oculta la pestaña, **entonces** se cierra
   el canal; **y cuando** vuelve a la vista, la lista se pone al día una vez.
-- **E55** **Dado** el celular en Quién hizo qué, **cuando** se prende «Actualizar solo», **entonces** la
-  lista se pone al día en el momento y, debajo, se ven los KB por minuto que gasta esa pantalla.
+- **E55** **Dado** el celular en Quién hizo qué, **cuando** se prende «Actualizar solo» desde el «…» de
+  la pantalla, **entonces** la lista se pone al día en el momento y, arriba de la lista, se ven los
+  KB por minuto que gasta esa pantalla.
+- **E62** **Dado** el celular en Quién hizo qué recién abierto, **cuando** se mira, **entonces**
+  «Actualizar solo» no está al lado del título sino en el «…» de la pantalla, apagado, y no se ven
+  los KB por minuto.
 - **E56** **Dado** «Actualizar solo» prendido en la computadora y el celular vinculados, **cuando** se
   apaga en uno, **entonces** en el otro sigue como estaba.
 
@@ -362,6 +374,9 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   suelta.
 - **E47** **Dado** los días de la semana arriba, **cuando** se toca «ayer», **entonces** la cinta muestra
   el día de ayer, con el cabezal en su primera acción.
+- **E63** **Dado** un día con diez personas que hicieron algo, **cuando** se abre la cinta en el
+  celular, **entonces** se ven las seis con más acciones y una columna «Otras 4»; **cuando** se toca
+  «Otras 4», **entonces** se ven las cuatro por separado, y tocándola de nuevo se juntan.
 - **E48** **Dado** un día con más de 2.000 acciones, **cuando** se quiere abrir la cinta, **entonces** no
   se abre y dice que conviene usar la lista con filtros.
 

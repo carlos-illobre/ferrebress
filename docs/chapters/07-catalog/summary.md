@@ -96,7 +96,8 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
   duplicados», en todo el catálogo.
 - **Una sugerencia** muestra los dos productos lado a lado (descripción, marca, código de barras,
   proveedor, costo y fecha de la lista, unidad, foto, stock y el motivo), con «Es el mismo», «Son
-  distintos», que no vuelve a aparecer, y «Después».
+  distintos», que no vuelve a aparecer, y «Después». Las «Claude: puede ser» van al final de la
+  cola, con «Después» como botón principal.
 - **Une y separa** quien tiene «Unir productos», que necesita también «Ver costos» (08); al instalar,
   el Administrador (02 · R7.4).
 

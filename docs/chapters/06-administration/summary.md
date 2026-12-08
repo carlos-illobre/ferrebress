@@ -14,8 +14,9 @@ construyen con el capítulo 08.
   quien tiene «Cambiar los ajustes», que tiene el rol Administrador, salvo la clave de la IA y el
   CUIT y el certificado de ARCA, que son solo del Superadministrador; agrupada por tema (precios,
   listas, IA, vender, factura, depósito, compras, clientes, caja y negocio, acceso, sin conexión,
-  mejoras y errores y procesos); cada capítulo suma acá sus ajustes para todos; sin conexión, gris; con el teclado, una letra fija
-  lleva a los grupos, cada grupo con su letra sola, ↑ ↓ para sus ajustes y ← → para sus opciones (R1).
+  mejoras y errores y procesos); cada capítulo suma acá sus ajustes para todos; sin conexión, gris; en la computadora, con el
+  teclado, una letra fija lleva a los grupos, cada grupo con su letra sola, ↑ ↓ para sus ajustes y
+  ← → para sus opciones; en el celular, una página por grupo, como los Ajustes del teléfono (R1).
 - **Guardar:** al cambiarlo, con «Deshacer» 5 segundos y sin confirmación (salvo el redondeo y la cotización del dólar); un
   número fuera de su rango no se guarda y se dice el rango, que está en la regla de cada ajuste; si dos
   cambian lo mismo a la vez, el segundo ve el valor nuevo y decide de nuevo; los dispositivos lo
@@ -42,7 +43,8 @@ construyen con el capítulo 08.
 - **Los archivos de las listas:** en Más → Administración → Archivos de listas, cuánto ocupan y
   cada uno; quien tiene «Cambiar los ajustes» borra uno a mano (R10).
 - **Las anomalías:** lo que el sistema encontró y alguien tiene que mirar, en Más → Administración →
-  Anomalías, con el permiso «Revisar las anomalías»; abiertas, revisadas (con nota) o cerradas solas;
+  Anomalías, con el permiso «Revisar las anomalías»; abiertas, revisadas (con una nota opcional, en
+  una hoja corta con «Listo») o cerradas solas;
   cuántas hay abiertas se ve en el menú, en Más y en Administración (no es una opción de Más); cada capítulo suma las suyas, y la lista de tipos está en
   R9.8; «Hecho sin conexión» no se marca revisada: cada cosa se acepta o se rechaza, nunca por quien
   la hizo, y no se deshace; una «hora no confirmada» posible es solo una marca, y la imposible sí
