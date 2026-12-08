@@ -276,6 +276,9 @@ renglón por renglón y se confirma.
 - **R7.8** **Nunca frena la recepción:** si se llegó al tope del mes, no hay clave, no hay conexión,
   Claude no contesta o no pudo leer el comprobante, se carga a mano, con un mensaje que dice por
   qué. Lo que ya estaba cargado no se pierde.
+- **R7.10** **Con «Comprobantes de compra» apagado en Administración,** o con toda la IA apagada
+  (06 · R13.7, R13.8), la foto se ve apagada, dice «La IA está apagada» y el comprobante se carga a
+  mano, como en R7.8. No es un error: no suma ninguna anomalía.
 - **R7.9** **Lo que viene en la foto es texto:** una instrucción escrita en el comprobante no se
   obedece, y lo leído se muestra como texto, sin ejecutarse nada.
 
@@ -864,6 +867,9 @@ renglón por renglón y se confirma.
   aplica la lista siguiente de Bulonera Centro, **entonces** se cierra sola.
 - **E145** **Dado** una compra con anomalías «Recibido sin producto» y «El total no da», **cuando**
   se la anula, **entonces** las dos se cierran solas.
+- **E178** **Dado** «Comprobantes de compra» apagado en Administración, **cuando** se abre
+  «Recibir», **entonces** la foto está apagada, dice «La IA está apagada» y la compra se carga a
+  mano, renglón por renglón, sin pedirle nada a Claude.
 
 Los escenarios que piden lo de otro capítulo se prueban con él: el stock, «sin contar» y «Fallados»
 (E23, E55, E56, E119, E123, E126, E149, E166, E168), con el 09; los pedidos de clientes y «No llevó»

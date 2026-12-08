@@ -324,7 +324,10 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   márgenes, precios ni proveedores.
 - **R11.4** **Alcanzado el tope de la IA, quedan solo las reglas** (08 · R11.8); lo mismo sin clave,
   sin crédito o si Claude no contesta. La pantalla lo dice («Solo con reglas: se alcanzó el tope de
-  la IA de este mes») y nada se frena.
+  la IA de este mes») y nada se frena. **Con «Duplicados» apagado en Administración,** o con toda
+  la IA apagada (06 · R13.7), pasa lo mismo sin ser un error: quedan solo las reglas, la pantalla
+  dice «Solo con reglas: la IA está apagada» y no se suma ninguna anomalía. Las sugerencias que
+  Claude ya había dado quedan como estaban.
 - **R11.5** **Cuándo se buscan:**
   - **al aplicar una lista** (08 · R6), solo con sus productos nuevos, cada uno contra todo el
     catálogo. Se hace después de aplicar, sin demorarlo;
@@ -442,7 +445,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   corregir tipeando.
 - **R15.3** **Nunca frena:** siempre se puede tipear, también mientras se espera la respuesta, y
   tipear la cancela. Necesita conexión y entra en el tope de la IA (08 · R11): sin conexión, sin
-  clave o con el tope alcanzado, el botón se ve apagado y dice por qué.
+  clave o con el tope alcanzado, el botón se ve apagado y dice por qué. Con «Buscar con una foto»
+  apagado en Administración, o con toda la IA apagada (06 · R13.7), también: dice «La IA está
+  apagada», se busca tipeando y no es un error.
 - **R15.4** **La foto no se guarda:** viaja al servidor, de ahí a Claude, y se descarta. Queda solo
   lo que Claude contestó, en Quién hizo qué (R16.3).
 - **R15.5** **Si Claude no la reconoce o no contesta a tiempo,** dice «No pude reconocerla: escribí
@@ -891,3 +896,10 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   elige «Estante 4», **entonces** queda guardado, con «Deshacer»; quien tiene «Cambiar los datos de
   un producto» y no «Contar stock» ve el sector y no lo puede cambiar, y el servidor rechaza el
   cambio.
+- **E155** **Dado** «Duplicados» apagado en Administración, **cuando** se pide «Buscar duplicados»,
+  **entonces** se sugiere solo con reglas, la pantalla dice «Solo con reglas: la IA está apagada»,
+  no se le pide nada a Claude y no hay ninguna anomalía; las sugerencias «Claude: puede ser» que ya
+  estaban siguen ahí.
+- **E156** **Dado** «Buscar con una foto» apagado en Administración, **cuando** se mira la búsqueda
+  de Catálogo en el celular, **entonces** el botón se ve apagado, dice «La IA está apagada», y se
+  puede tipear.

@@ -88,7 +88,7 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
 - **Se sugieren primero sin IA:** el mismo código de barras, o la misma descripción sin acentos,
   mayúsculas, signos ni espacios. Para las descripciones parecidas, Claude (constitución, XIV) dice
   de cada par candidato (los que el buscador ya encuentra parecidos) «es el mismo», «puede ser» o «son distintos», con el motivo. Alcanzado el
-  tope de la IA, quedan solo las reglas.
+  tope de la IA, o con «Duplicados» apagado en Administración (06 · R13), quedan solo las reglas.
 - **Nada se une solo:** siempre lo decide una persona.
 - **Se buscan** al aplicar una lista, solo con sus productos nuevos, y a pedido, con «Buscar
   duplicados», en todo el catálogo.
@@ -149,7 +149,8 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
 - **Solo en el celular, en Catálogo y en Vender, sin permiso propio.**
 - **Con la cámara del celular se le saca una foto a la pieza;** Claude la describe con palabras de
   ferretería y esas palabras van al buscador de siempre. Entra en el tope de la IA, necesita conexión
-  y nunca frena: siempre se puede tipear. La foto no se guarda: solo las palabras, en Quién hizo qué.
+  y nunca frena: siempre se puede tipear, también con «Buscar con una foto» apagado en
+  Administración (06 · R13). La foto no se guarda: solo las palabras, en Quién hizo qué.
 
 ## Lo que falta preguntar al retomarla
 

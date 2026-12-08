@@ -238,7 +238,8 @@ capítulo que lo usa.
 
 ## 13. La IA
 
-- **R13.1** **Más → Administración → IA** junta todo lo de la IA del sistema: la clave, el modelo de
+- **R13.1** **Más → Administración → IA** junta todo lo de la IA del sistema: la clave, el
+  interruptor general y el de cada funcionalidad (R13.7), el modelo de
   cada uso, el tope mensual y lo gastado en el mes, en total y por uso (08 · R11.1). La ve
   cualquiera con sesión, sin la clave, y necesita conexión (08 · R11.11).
 - **R13.2** **La clave de la IA** la pone, la cambia, la quita y la prueba solo quien tiene «Cambiar
@@ -247,13 +248,44 @@ capítulo que lo usa.
 - **R13.3** **El modelo de cada uso** (los lectores, los comprobantes de compra, los duplicados y
   buscar con una foto) se elige de la lista de modelos de Claude, con «Cambiar los ajustes»
   (08 · R11.5). **Estas reglas no le escriben un valor de arranque:** para cada uso va el modelo
-  más barato que alcance, y cuál es lo fija el diseño técnico, probándolo con listas reales.
+  más barato que alcance, y cuál es lo fija el diseño técnico, probándolo con listas reales. El
+  modelo se elige en el renglón de su funcionalidad (R13.7).
 - **R13.4** **El tope mensual de la IA,** en dólares, para todos los usos juntos (08 · R11.6): un
   entero de US$ 1 a US$ 500; de arranque, US$ 20. Al llegar al 80 % avisa, y alcanzado el tope lo
   que usa IA deja de usarla (08 · R11.7, R11.8).
 - **R13.5** **Los intentos de la IA para corregir un lector** (08 · R10.4): de 1 a 10; de arranque,
   3.
 - **R13.6** **Cada cambio va a Quién hizo qué;** la clave, sin la clave (08 · R16.1).
+- **R13.7** **La aplicación funciona entera sin IA, y la IA se prende y se apaga acá**
+  (constitución, XIV). Arriba hay un **interruptor general,** «Usar la IA», con lo gastado en el mes
+  entre todas las funcionalidades frente al tope (R13.4). Debajo, un renglón por cada funcionalidad
+  que usa IA, cada uno con su interruptor, lo que lleva gastado en el mes, en dólares, y el modelo
+  con que trabaja (R13.3):
+
+  | Funcionalidad | Qué hace la IA | Apagada |
+  |---|---|---|
+  | Lectores de listas | Escribe el lector de una planilla o de un PDF que ningún lector reconoce, y contesta en el chat con la IA (08 · R10, R12.3) | Las listas se leen con los lectores que ya hay y con el lector automático (08 · R10.16) |
+  | Duplicados | Compara las descripciones parecidas (07 · R11.3) | Se sugieren solo con reglas (07 · R11.4) |
+  | Buscar con una foto | Describe la pieza de la foto, en Catálogo y en Vender (07 · R15; 10 · R2.16) | Se busca tipeando (07 · R15.3) |
+  | Comprobantes de compra | Lee la foto o el PDF de un remito o una factura (11 · R7) | El comprobante se carga a mano (11 · R7.8) |
+
+  Son todas las funcionalidades que usan IA. Una funcionalidad nueva que la use suma acá su
+  renglón, con su camino sin IA escrito en su capítulo.
+- **R13.8** **Con el interruptor general apagado, todas las funcionalidades quedan apagadas,** sin
+  perder cómo estaba cada una: sus interruptores se ven como estaban, sin poder tocarse, y al
+  prender el general cada una vuelve a su estado. Una funcionalidad usa la IA solo si están
+  prendidos el general y el suyo.
+- **R13.9** **Apagar vale desde el próximo pedido:** no sale ningún pedido nuevo a Claude por esa
+  funcionalidad, y uno que ya salió, termina. Apagar no cambia la clave, el tope ni el modelo, y lo
+  gastado en el mes se sigue viendo.
+- **R13.10** **Apagada, una funcionalidad sigue por su camino sin IA** (la tabla de R13.7), igual
+  que con el tope alcanzado (08 · R11.8), con una diferencia: **no es un error.** No suma ninguna
+  anomalía de la IA, y cada lugar dice «La IA está apagada» en vez del aviso del tope. Con la
+  funcionalidad prendida y sin clave, o con el tope alcanzado, vale lo de siempre (08 · R11.8 a
+  R11.10).
+- **R13.11** **Los interruptores los cambia quien tiene «Cambiar los ajustes»,** como el modelo y
+  el tope, con las reglas de cualquier ajuste (R2): se guardan al tocarlos, con «Deshacer». Cada
+  cambio va a Quién hizo qué, con el interruptor, cómo estaba y cómo quedó.
 
 ## 14. El dólar y los costos viejos
 
@@ -640,4 +672,21 @@ capítulo que lo usa.
 - **E82** **Dado** una persona con «Revisar las anomalías», **cuando** mira Más, **entonces**
   Anomalías no es una opción de Más: se llega por Más → Administración → Anomalías, y el número de
   las abiertas se ve en Más y en Administración.
-
+- **E83** **Dado** la pantalla de la IA, **cuando** se la mira, **entonces** arriba está el
+  interruptor general con lo gastado en el mes frente al tope («US$ 6,40 de US$ 20»), y debajo los
+  cuatro renglones (Lectores de listas, Duplicados, Buscar con una foto y Comprobantes de compra),
+  cada uno con su interruptor, lo que lleva gastado en el mes y su modelo.
+- **E84** **Dado** Duplicados apagado y las otras tres prendidas, **cuando** quien tiene «Cambiar
+  los ajustes» apaga el interruptor general, **entonces** ninguna funcionalidad le pide nada a
+  Claude y los cuatro interruptores se ven como estaban, sin poder tocarse; **cuando** lo vuelve a
+  prender, Duplicados sigue apagado y las otras tres, prendidas.
+- **E85** **Dado** «Comprobantes de compra» apagado, **cuando** se abre Anomalías, **entonces** no
+  hay ninguna anomalía por eso, y al recibir se carga a mano (11 · R7.8).
+- **E86** **Dado** una persona sin «Cambiar los ajustes», **cuando** abre la pantalla de la IA,
+  **entonces** ve los interruptores, lo gastado y los modelos sin poder tocarlos; si le manda el
+  cambio al servidor, lo rechaza diciendo qué permiso falta.
+- **E87** **Dado** quien tiene «Cambiar los ajustes», **cuando** apaga «Buscar con una foto»,
+  **entonces** se guarda con «Deshacer», queda en Quién hizo qué con cómo estaba y cómo quedó, y lo
+  gastado en el mes por esa funcionalidad se sigue viendo.
+- **E88** **Dado** una lectura de comprobante que ya salió a Claude, **cuando** se apaga
+  «Comprobantes de compra», **entonces** esa lectura termina y la siguiente ya no sale.

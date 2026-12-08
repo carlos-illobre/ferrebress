@@ -49,7 +49,12 @@ construyen con el capítulo 08.
   es anomalía, «Hora imposible»; «Ventas que llegaron después del cierre» junta también cobros y movimientos; una
   anomalía puede ofrecer lo que la resuelve, como «Hay N» o emitir con la fecha del día una factura
   cuya fecha ARCA ya no acepta (R9).
-- **La IA:** en Más → Administración → IA, la clave (solo el Superadministrador; se ven sus últimos
+- **La IA:** la aplicación funciona entera sin IA; en Más → Administración → IA hay un interruptor
+  general, con lo gastado frente al tope, y uno por funcionalidad (Lectores de listas, Duplicados,
+  Buscar con una foto y Comprobantes de compra), cada uno con lo gastado en el mes y su modelo; con
+  el general apagado quedan todas apagadas sin perder cómo estaba cada una; apagada, cada
+  funcionalidad sigue por su camino sin IA y no es un error ni suma anomalías; los cambia quien
+  tiene «Cambiar los ajustes» y van a Quién hizo qué; además, la clave (solo el Superadministrador; se ven sus últimos
   4 caracteres), el modelo de cada uso (sin valor de arranque escrito: el más barato que alcance, que
   fija el diseño técnico probando con listas reales), el tope mensual (de US$ 1 a 500; 20 de
   arranque) y lo gastado; de 1 a 10 intentos de la IA para corregir un lector, 3 de arranque (R13).
@@ -81,4 +86,7 @@ construyen con el capítulo 08.
 
 ## Lo que falta decidir
 
-Nada.
+- **Cómo arrancan los interruptores de la IA** al instalar: el general y el de cada funcionalidad,
+  prendidos o apagados (R13.7).
+- **Una lista que ningún lector lee, con «Lectores de listas» apagado,** no tiene hoy un camino
+  dentro de la aplicación: espera un lector de una versión nueva (08 · R10.16).

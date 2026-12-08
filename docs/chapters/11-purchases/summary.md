@@ -80,7 +80,8 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
 - **El modelo y la clave** se eligen en Administración, como para las listas (08), y el gasto entra en
   el tope mensual de la IA.
 - **Si se llegó al tope o no hay conexión,** se carga a mano, con un mensaje que dice por qué. Nunca
-  frena la recepción.
+  frena la recepción. Con «Comprobantes de compra» apagado en Administración (06 · R13), también se
+  carga a mano, y no es un error.
 
 ### Pagos y deuda con el proveedor
 

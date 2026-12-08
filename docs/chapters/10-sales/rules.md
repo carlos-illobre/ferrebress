@@ -161,7 +161,8 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R2.16** **Buscar con una foto** (07 · R15): en el celular, también desde Vender, se le saca una
   foto a la pieza y las palabras con que se la describe van al buscador de la venta. No pide un
   permiso propio, necesita conexión y nunca frena: siempre se puede tipear. En la computadora no
-  está.
+  está. Con «Buscar con una foto» apagado en Administración, o con toda la IA apagada, el botón se
+  ve apagado, dice «La IA está apagada» y se busca tipeando (06 · R13.7; 07 · R15.3).
 
 ## 3. Precios, descuentos y redondeo
 
@@ -826,3 +827,6 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **E316** **Dado** el paso en $ 1.000 y una venta con clavos por $ 1.400 y el servicio «Copia de
   llave» a $ 3.500, **cuando** se mira el total, **entonces** hay «Redondeo $ 600» y el total es $
   5.500: el servicio no se redondea.
+- **E317** **Dado** «Buscar con una foto» apagado en Administración, **cuando** se mira el buscador
+  de Vender en el celular, **entonces** el botón se ve apagado, dice «La IA está apagada», y se
+  vende buscando con lo tipeado o leyendo el código.
