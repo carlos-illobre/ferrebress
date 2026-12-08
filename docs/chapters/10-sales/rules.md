@@ -198,13 +198,16 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   (R5.5); y al final, el redondeo (R3.8). Cada paso se ve como un renglón aparte, con su nombre y su
   importe.
 - **R3.8** **El redondeo:** el total se redondea una sola vez, para arriba, al múltiplo del paso de
-  Administración (06 · R3), y la diferencia se ve en un renglón «Redondeo». Lo que no sale de un
-  precio calculado no se redondea (06 · R3.3): los renglones con precio a mano, los ítems libres y
-  los servicios (R7.7), con su parte de los descuentos y los recargos, se cobran exactos, y se
-  redondea solo el resto. Un resto que ya es múltiplo no lleva ese renglón. Vale igual con cualquier
-  medio de pago, también débito, crédito, transferencia y cuenta corriente. Con el paso de $ 1.000:
-  clavos por $ 1.400 se cobran $ 2.000, con «Redondeo $ 600»; un renglón con precio a mano de $
-  1.250 se cobra $ 1.250; los dos juntos, $ 3.250.
+  Administración (06 · R3), y la diferencia se ve en un renglón «Redondeo». Un total que ya es
+  múltiplo no lleva ese renglón. Vale igual con cualquier medio de pago, también débito, crédito,
+  transferencia y cuenta corriente. Hay dos casos. **Sin recargo ni descuento por medio de pago,**
+  lo que no sale de un precio calculado no se redondea (06 · R3.3): los renglones con precio a mano,
+  los ítems libres y los servicios (R7.7), con su parte de los descuentos, se cobran exactos, y se
+  redondea solo el resto. **Con recargo o descuento por medio de pago o por cuotas** (R5.5, R5.6),
+  se redondea todo lo que se cobra, también esos renglones: el total cobrado siempre es múltiplo del
+  paso. Con el paso de $ 1.000: clavos por $ 1.400 se cobran $ 2.000, con «Redondeo $ 600»; un
+  renglón con precio a mano de $ 1.250 se cobra $ 1.250; los dos juntos, $ 3.250. Un servicio de $
+  101.000 con Débito al 5 % son $ 106.050, y se cobran $ 107.000, con «Redondeo $ 950».
 - **R3.9** **Lo que se guarda de cada renglón al cobrar:** la descripción, la cantidad, la unidad, el
   precio cobrado, si fue a mano o con descuento, el IVA y el costo de ese momento, del que sale la
   ganancia (14). Un cambio posterior del producto no cambia la venta.
@@ -243,11 +246,14 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   entra lo cobrado en efectivo, no lo que se anotó en «Paga con».
 - **R5.5** **Recargo o descuento por medio de pago:** cada medio tiene su porcentaje en
   Administración (R9.5), positivo (recargo) o negativo (descuento); de arranque, 0. Se aplica sobre
-  el total y se ve como un renglón («Recargo Débito 5 %  $ 1.000»). Con varios medios, el de cada
-  uno se aplica sobre la parte que se paga con él. «Saldo a favor» no tiene.
+  el total y se ve como un renglón («Recargo Débito 5 % $ 1.000»). Con varios medios, el de cada uno
+  se aplica sobre la parte que se paga con él. «Saldo a favor» no tiene. El total con el recargo o
+  el descuento se redondea al paso (R3.8), así lo cobrado siempre es redondo. Con varios medios el
+  redondeo sigue siendo uno solo, sobre el total con todos los recargos: no lleva recargo, y lo
+  cubre el medio que paga lo que falta (R5.3).
 - **R5.6** **Crédito en cuotas:** con Crédito se anota cuántas cuotas, de la lista de Administración
-  (R9.5), donde cada cantidad tiene su recargo; el recargo de Crédito es el de la cantidad elegida.
-  De arranque se propone una cuota.
+  (R9.5), donde cada cantidad tiene su recargo; el recargo de Crédito es el de la cantidad elegida,
+  y el total con ese recargo se redondea igual (R5.5). De arranque se propone una cuota.
 - **R5.7** **Cuenta corriente:** pide «Vender en cuenta corriente» y un cliente con la cuenta
   habilitada (13). Lo cobrado así suma a su deuda y no entra en la caja (14). Si con esta venta la
   deuda pasa su límite, hace falta «Vender sobre el límite»: con él avisa cuánto se pasa sin frenar,
@@ -830,3 +836,18 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **E317** **Dado** «Buscar con una foto» apagado en Administración, **cuando** se mira el buscador
   de Vender en el celular, **entonces** el botón se ve apagado, dice «La IA está apagada», y se
   vende buscando con lo tipeado o leyendo el código.
+- **E325** **Dado** el paso en $ 1.000, el recargo de Débito en 5 % y una venta con un servicio de $
+  101.000, **cuando** se elige Débito por todo, **entonces** se ve «Recargo Débito 5 % $ 5.050»,
+  «Redondeo $ 950» y el total es $ 107.000.
+- **E326** **Dado** el paso en $ 1.000, las cuotas 1 (0 %) y 3 (10 %), y una venta con un renglón
+  con precio a mano de $ 1.250, **cuando** se elige Crédito en 3 cuotas, **entonces** el recargo es
+  $ 125, hay «Redondeo $ 625» y el total es $ 2.000; en 1 cuota, el total es $ 1.250, sin renglón
+  «Redondeo».
+- **E327** **Dado** el paso en $ 1.000, el recargo de Débito en 5 % y una venta con un servicio de $
+  40.500, **cuando** se pagan $ 20.000 en Efectivo y el resto con Débito, **entonces** el recargo es
+  $ 1.025 (5 % de los $ 20.500 de Débito), hay un solo «Redondeo $ 475», el total es $ 42.000 y con
+  Débito se cobran $ 22.000.
+- **E328** **Dado** el paso en $ 1.000, el recargo de Débito en 5 %, Crédito en 3 cuotas con 10 % y
+  una venta de $ 30.000, **cuando** se pagan $ 10.000 con Débito y $ 20.000 con Crédito en 3 cuotas,
+  **entonces** los recargos son $ 500 y $ 2.000, hay un solo «Redondeo $ 500» y el total es $
+  33.000.

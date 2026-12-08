@@ -80,7 +80,9 @@ capítulo que lo usa.
   de centavo. De arranque, $ 1.000. La dirección no se elige: siempre para arriba.
 - **R3.3** **Dónde se aplica lo dice cada capítulo que calcula un precio** (el catálogo, la venta).
   El precio que alguien escribe a mano no se redondea, ni el de un servicio, que es el que está
-  escrito en la lista propia (08 · R14.5; 10 · R7.7).
+  escrito en la lista propia (08 · R14.5; 10 · R7.7). La excepción es el cobro con recargo o
+  descuento por medio de pago o por cuotas: ahí se redondea todo el total que se cobra, también esos
+  precios (10 · R3.8).
 - **R3.4** **Cambiar el paso recalcula en ese momento todos los precios de venta guardados.** Antes
   de guardar, se ve cuántos precios cambian y se confirma con «Cambiar 3.412 precios» o se cancela: es
   una de las dos confirmaciones de la pantalla, con la de la cotización del dólar (R14.2), porque

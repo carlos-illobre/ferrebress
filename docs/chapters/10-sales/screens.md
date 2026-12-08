@@ -91,7 +91,8 @@ un renglón sin precio (R2.7, R2.14).
 - Los medios de pago: Efectivo, Débito, Crédito, Transferencia o QR y Cuenta corriente; «Saldo a
   favor» solo si el cliente tiene (R5.1). Los que no se pueden elegir dicen por qué (R5.7).
 - Efectivo ya elegido por todo el total (R5.2).
-- De cada medio cargado, su importe y su recargo o descuento (R5.5); con Crédito, las cuotas (R5.6).
+- De cada medio cargado, su importe y su recargo o descuento (R5.5); con Crédito, las cuotas (R5.6). El
+  total con recargo, siempre redondeado al paso (R3.8).
 - «Faltan $ …», mientras lo cargado no cubre el total (R5.3).
 - «Paga con» y el vuelto, con Efectivo (R5.4).
 - Con Cuenta corriente: el saldo del cliente, su límite y, si se pasa o está atrasado, el aviso;
