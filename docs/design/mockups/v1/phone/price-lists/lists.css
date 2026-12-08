@@ -202,9 +202,5 @@
 .model-cols span { padding: 4px 8px; border-radius: 8px; background: var(--background); border: 1px solid var(--border); font-size: 13px; font-weight: 700; }
 .model-cols span:last-child { background: var(--pine-soft); border-color: transparent; color: var(--pine-text); }
 
-/* ---------------- La barra de abajo con dos botones ---------------- */
-.bar-row { display: flex; gap: 8px; }
-.bar-row:empty { display: none; }
-.bar-row .grow { flex: 1; }
 .btn-plain.danger, .btn-plain.danger .icon-s { color: var(--error-text); }
 .of-row .end { display: flex; align-items: center; gap: 4px; }

@@ -9,10 +9,6 @@
    Textos cortos (00 · R3.2). Se carga antes de phone-frame.js. */
 (function () {
   "use strict";
-  /* Mientras el inventario del celular (phone/ready.js) no las sume, las pantallas de este bloque se
-     conocen entre sí para que se pueda navegar. Se saca cuando ready.js las tenga. */
-  var BLOCK = ["cash-register", "close-register", "register-closings", "overview", "business-sales", "business-purchases", "inventory", "expenses", "accountant"];
-  window.FB_READY = (window.FB_READY || []).concat(BLOCK.filter(function (id) { return (window.FB_READY || []).indexOf(id) < 0; }));
 
   var q = new URLSearchParams(location.search);
   var KEY = "fb-v1-phone-cash";
@@ -323,8 +319,8 @@
     var body = FB.h('<div class="stack-lg">' +
       '<div class="segmented block" role="radiogroup" aria-label="Qué es"><button data-t="withdrawal">Retiro</button><button data-t="expense">Gasto</button><button data-t="income">Ingreso</button></div>' +
       '<div class="field"><label for="mv-amount">Importe</label><div class="input-group lg"><span class="affix">$</span><input id="mv-amount" class="input num" inputmode="numeric" placeholder="0" autocomplete="off"></div><div class="error-text" hidden></div></div>' +
-      '<div data-for="withdrawal" class="field"><div class="label">Motivo</div><div class="cr-options" role="radiogroup">' +
-      ["Depósito en el banco", "Retiro del dueño", "Otro"].map(function (r, i) { return '<label class="cr-option"><input type="radio" name="mv-reason" value="' + r + '"' + (i === 0 ? " checked" : "") + "><span>" + r + "</span></label>"; }).join("") + "</div></div>" +
+      '<div data-for="withdrawal" class="field"><div class="label">Motivo</div><div class="options" role="radiogroup">' +
+      ["Depósito en el banco", "Retiro del dueño", "Otro"].map(function (r, i) { return '<label class="option"><input type="radio" name="mv-reason" value="' + r + '"' + (i === 0 ? " checked" : "") + "><span>" + r + "</span></label>"; }).join("") + "</div></div>" +
       '<div data-for="withdrawal-note" class="field" hidden><label for="mv-wnote">Nota</label><input id="mv-wnote" class="input" placeholder="Para qué se sacó"><div class="error-text" hidden></div></div>' +
       '<div data-for="expense" class="field"><div class="label">Categoría</div><div class="chips" data-cats>' + C.CATS.map(function (c) { return '<button type="button" class="chip" data-cat="' + c + '">' + c + "</button>"; }).join("") + '</div><div class="error-text" hidden></div></div>' +
       '<div data-for="expense" class="field"><label for="mv-enote">Nota <span class="optional">opcional</span></label><input id="mv-enote" class="input" placeholder="Ej.: cadete"></div>' +
@@ -394,7 +390,7 @@
     var body = FB.h('<div class="stack-lg">' +
       '<div class="notice info">' + FB.icon("info", "icon") + '<div class="grow">El cierre no cambia: el ajuste va a la caja abierta.</div></div>' +
       '<div class="field"><div class="label">Corrige el cierre</div>' + (pre ? '<div class="cr-fixed">' + FB.icon("history", "icon-s") + C.cap(C.dayLabel(pre.date)) + " · " + pre.time + " · " + C.diffText(pre.diff) + "</div>" :
-        '<div class="cr-options" data-closings>' + list.map(function (c) { return '<label class="cr-option"><input type="radio" name="aj-c" value="' + c.id + '"><span class="grow">' + C.cap(C.dayLabel(c.date)) + " · " + c.time + '<small>' + C.first(c.who) + " · " + C.diffText(c.diff) + "</small></span></label>"; }).join("") + "</div>") + '<div class="error-text" hidden></div></div>' +
+        '<div class="options" data-closings>' + list.map(function (c) { return '<label class="option"><input type="radio" name="aj-c" value="' + c.id + '"><span class="grow">' + C.cap(C.dayLabel(c.date)) + " · " + c.time + '<small>' + C.first(c.who) + " · " + C.diffText(c.diff) + "</small></span></label>"; }).join("") + "</div>") + '<div class="error-text" hidden></div></div>' +
       '<div class="field"><div class="label">A lo esperado</div><div class="segmented block" id="aj-sign"><button data-s="1" class="is-selected">' + FB.icon("plus", "icon-s") + 'Suma</button><button data-s="-1">' + FB.icon("minus", "icon-s") + "Resta</button></div></div>" +
       '<div class="field"><label for="aj-amount">Importe</label><div class="input-group lg"><span class="affix">$</span><input id="aj-amount" class="input num" inputmode="numeric" placeholder="0" autocomplete="off"></div><div class="error-text" hidden></div></div>' +
       '<div class="field"><label for="aj-why">Motivo</label><input id="aj-why" class="input" placeholder="Ej.: un fajo quedó sin contar"><div class="error-text" hidden></div></div></div>');

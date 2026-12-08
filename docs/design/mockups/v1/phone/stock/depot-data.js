@@ -1,5 +1,5 @@
-/* Copia, sin cambios, de ../../desktop/stock/depot.js: los mismos datos de ejemplo que la computadora (el celular
-   no carga archivos de desktop/, para no romperse cuando cambian; si allá cambian los datos, se copia de nuevo). */
+/* Los datos de Depósito en el celular (de ../../desktop/stock/depot.js). Los proveedores salen de la única fuente
+   del celular, common/phone-data.js (window.CAT), que se carga antes. */
 /* Depósito (09 Stock, 11 Compras, 16 Conteos): los datos de la maqueta y las piezas que comparten sus
    pantallas. Lo cargan todas las del bloque, después de ../../common/icons.js y antes de su propio JS:
      DEPOT.products, DEPOT.suppliers, DEPOT.sectors…   los datos, inventados y creíbles
@@ -25,14 +25,13 @@
   };
 
   /* ---------------- Los proveedores (08) ---------------- */
-  var SUPPLIERS = [
-    { id: "bul", name: "Bulonera Centro", phone: "11 5555-0211", term: 30, contact: "Mostrador de ventas", email: "ventas@buloneracentro.example" },
-    { id: "hid", name: "Hidráulica Oeste", phone: "221 555-0236", term: 0, contact: "Gustavo, el viajante" },
-    { id: "ele", name: "Eléctrica Moreno", phone: "11 5555-0248", term: 30, contact: "Pedidos" },
-    { id: "pin", name: "Pinturas Mayorista Norte", phone: "11 5555-0257", term: 30, contact: "Atención a comercios" },
-    { id: "her", name: "Herramientas del Plata", phone: "11 5555-0263", term: 60, contact: "Viajante zona sur" },
-    { id: "r3", name: "Distribuidora Ruta 3", phone: "11 5555-0270", term: 60, contact: "" }
-  ];
+  /* Los proveedores: los de la única fuente del celular (common/phone-data.js, window.CAT). Este bloque los nombra
+     con sus ids de siempre (hid, r3), que apuntan a los de CAT. */
+  var CAT_ID = { bul: "bul", hid: "san", ele: "ele", pin: "pin", her: "her", r3: "dis" };
+  var SUPPLIERS = Object.keys(CAT_ID).map(function (id) {
+    var c = window.CAT.SUP[CAT_ID[id]];
+    return { id: id, cat: c.id, name: c.name, phone: c.phone, term: c.terms, contact: c.seller || "", email: c.email || "" };
+  });
 
   /* ---------------- Los sectores (16), en el orden en que se recorre el local ---------------- */
   var SECTORS = [

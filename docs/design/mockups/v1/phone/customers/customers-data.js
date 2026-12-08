@@ -6,11 +6,6 @@
    Se carga después de ../ready.js y antes de phone-frame.js. */
 (function () {
   "use strict";
-  /* Mientras phone/ready.js no las sume, las pantallas de este bloque se anuncian solas para que se pueda
-     navegar entre ellas (ver ../../notes/phone-sales-customers.md). */
-  var MINE = ["today-sales", "quotes", "customer-orders", "not-sold", "free-items", "customers", "customer", "to-remember"];
-  window.FB_READY = window.FB_READY || [];
-  MINE.forEach(function (id) { if (window.FB_READY.indexOf(id) < 0) window.FB_READY.push(id); });
 
   var TODAY = new Date(2026, 11, 8);
   function dateAgo(days) { var d = new Date(TODAY); d.setDate(d.getDate() - days); return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) + (d.getFullYear() !== 2026 ? "/" + String(d.getFullYear()).slice(2) : ""); }
@@ -73,7 +68,7 @@
     collect: function (c, done) {
       var FB = window.FB;
       if (!c.debt) { FB.toast(c.name + " no debe nada", { icon: "info" }); return; }
-      FB.openCharge({ mode: "account", total: c.debt, client: c, onCharged: function (r) {
+      FB.openCharge({ mode: "account", total: c.debt, client: c, unpaid: c.unpaid, onCharged: function (r) {
         var left = r.paid, extra = Math.max(0, r.paid - c.debt);
         c.unpaid.slice().sort(function (a, b) { return b.days - a.days; }).forEach(function (u) { var v = Math.min(u.left, left); u.left -= v; left -= v; });
         c.unpaid = c.unpaid.filter(function (u) { return u.left > 0; });
@@ -120,17 +115,13 @@
       (inp.closest(".input-group") || inp).classList.toggle("is-invalid", !!t);
       if (e) { e.hidden = !t; e.innerHTML = t ? FB.icon("circle-alert", "icon-s") + t : ""; FB.decorate(e); }
     },
-    /* Cobrar desde una lista (presupuesto o pedido): la hoja de Cobrar del piloto, con «Llevar a Vender» arriba (R17.8, R18.8) */
+    /* Cobrar desde una lista (presupuesto o pedido): la hoja de Cobrar del kit (../charge/charge.js), con su título,
+       su nota y «Llevar a Vender» arriba (R17.8, R18.8) y, en la seña, sin cuenta corriente (R18.4). Todo lo hace la hoja. */
     charge: function (o) {
-      var FB = window.FB;
-      var s = FB.openCharge({ mode: "sale", total: o.total, client: o.client || null, totals: { roundable: o.total, fixed: 0, sum: o.sum == null ? o.total : o.sum, td: o.td || 0, rounding: o.rounding || 0, count: o.count }, totalDisc: o.totalDisc, onCharged: o.onCharged });
-      if (o.noAccount) s.el.classList.add("no-account");
-      var head = FB.h('<div class="sc-charge-head">' + (o.note ? '<div class="notice ' + (o.noteTone || "info") + ' inline">' + FB.icon(o.noteIcon || "info", "icon") + '<span class="grow">' + o.note + "</span></div>" : "") +
-        (o.toSale ? '<div class="sc-tosale"><span class="t-detail">' + (o.toSaleText || "¿Le cambiás algo antes de cobrar?") + '</span><button class="btn sm" data-tosale>' + FB.icon("shopping-cart", "icon-s") + "Llevar a Vender</button></div>" : "") + "</div>");
-      s.body.insertBefore(head, s.body.firstChild); FB.decorate(head);
-      var tb = FB.$("[data-tosale]", head); if (tb) tb.addEventListener("click", function () { s.close("charged"); setTimeout(o.toSale, 260); });
-      var h2 = FB.$(".sheet-head h2", s.el); if (h2 && o.title) h2.textContent = o.title;
-      return s;
+      return window.FB.openCharge({ mode: "sale", title: o.title, total: o.total, client: o.client || null,
+        totals: { roundable: o.total, fixed: 0, sum: o.sum == null ? o.total : o.sum, td: o.td || 0, rounding: o.rounding || 0, count: o.count },
+        totalDisc: o.totalDisc, onCharged: o.onCharged, note: o.note, noteTone: o.noteTone, noteIcon: o.noteIcon,
+        toSale: o.toSale, toSaleText: o.toSaleText, hide: o.noAccount ? ["account"] : null });
     }
   };
 })();

@@ -2,20 +2,12 @@
 
 /* Arriba: en qué paso va (toca para saltar) */
 .rg-steps { display: grid; gap: 10px; margin-bottom: 14px; }
-.rg-track { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 6px 0; }
-.rg-track .seg { height: 5px; border-radius: 3px; background: var(--sunken-2); overflow: hidden; }
-.rg-track .seg b { display: block; height: 100%; background: var(--pine); transform-origin: 0 0; transition: transform var(--time-nav) var(--ease); }
 .rg-where { display: grid; gap: 0; }
 .rg-where .t-section { font-size: 22px; line-height: 28px; }
 .rg-who { margin-top: 2px; }
 
 /* El cuerpo del paso: entra de costado según para dónde se va */
 .rg-body { display: grid; gap: 12px; }
-.rg-in-next { animation: rg-in-next var(--time-nav) var(--ease) both; }
-.rg-in-prev { animation: rg-in-prev var(--time-nav) var(--ease) both; }
-@keyframes rg-in-next { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
-@keyframes rg-in-prev { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .rg-in-next, .rg-in-prev { animation: none; } }
 
 .rg-card { display: grid; gap: 14px; padding: 16px; }
 .rg-card > .pill { justify-self: start; }

@@ -13,6 +13,8 @@
 
   /* Íconos que el kit de la computadora no tiene (Lucide 0.460, ISC) */
   var EXTRA_ICONS = {
+    "circle": "<circle cx=\"12\" cy=\"12\" r=\"10\" />",
+    "clipboard-plus": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"M9 14h6\" /> <path d=\"M12 17v-6\" />",
     "hash": "<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\" /> <line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\" /> <line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\" /> <line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\" />",
     "package-search": "<path d=\"M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14\" /> <path d=\"m7.5 4.27 9 5.15\" /> <polyline points=\"3.29 7 12 12 20.71 7\" /> <line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"12\" /> <circle cx=\"18.5\" cy=\"15.5\" r=\"2.5\" /> <path d=\"M20.27 17.27 22 19\" />",
     "replace": "<path d=\"M14 4a1 1 0 0 1 1-1\" /> <path d=\"M15 10a1 1 0 0 1-1-1\" /> <path d=\"M21 4a1 1 0 0 0-1-1\" /> <path d=\"M21 9a1 1 0 0 1-1 1\" /> <path d=\"m3 7 3 3 3-3\" /> <path d=\"M6 10V5a2 2 0 0 1 2-2h2\" /> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\" />",
@@ -196,7 +198,7 @@
   var READY = window.FB_READY || [];
 
   /* ---------------- Navegar ----------------
-     data-go="<id>" lleva a ../<id>/index.html. Entrar en algo (una ficha, un conteo) desliza desde la
+     data-go="<id>" lleva a ../<id>/index.html (con data-query="p=hammer", a ../<id>/index.html?p=hammer). Entrar en algo (una ficha, un conteo) desliza desde la
      derecha; cambiar de parte o de pestaña es un fundido; volver, al revés. */
   function titleOf(id) {
     var found = id;
@@ -225,7 +227,7 @@
   }
   document.addEventListener("click", function (e) {
     var g = e.target.closest && e.target.closest("[data-go]");
-    if (g && !g.closest(".mock-states")) { e.preventDefault(); go(g.dataset.go, g.dataset.how); }
+    if (g && !g.closest(".mock-states")) { e.preventDefault(); go(g.dataset.go, g.dataset.how, g.dataset.query); }
   });
 
   /* ---------------- Las capas: hojas, páginas, tostadas ----------------
@@ -353,14 +355,15 @@
     var timer;
     function close() { clearTimeout(timer); el.classList.remove("is-in"); el.classList.add("is-out"); setTimeout(function () { el.remove(); }, 260); }
     if (o.undo) { var b = h('<button class="btn sm">' + icon("undo-2", "icon-s") + "Deshacer</button>"); b.addEventListener("click", function () { o.undo(); close(); }); el.appendChild(b); }
-    if (o.action) { var a = h('<button class="btn sm">' + o.action.label + "</button>"); a.addEventListener("click", function () { o.action.fn(); close(); }); el.appendChild(a); }
+    // Dos botones (o más): undo + action, o actions: [{label, fn}]. Con dos, el texto va arriba y los botones abajo, a lo ancho
+    (o.action ? [o.action] : []).concat(o.actions || []).forEach(function (ac) { var a = h('<button class="btn sm">' + ac.label + "</button>"); a.addEventListener("click", function () { ac.fn(); close(); }); el.appendChild(a); });
     // Si hay una barra de acción a la vista, la tostada va arriba de ella
     var bar = $(".ph-actionbar"); toastStack.style.setProperty("--bar-h", bar && bar.offsetHeight && !stack.length ? bar.offsetHeight + "px" : "0px");
     toastStack.classList.toggle("over-bar", !!(bar && bar.offsetHeight && !stack.length));
     toastStack.style.bottom = stack.some(function (l) { return l.kind === "sheet" || l.kind === "page" || l.kind === "cam"; }) ? "calc(var(--home-bar) + 84px)" : "";
     toastStack.appendChild(el);
     requestAnimationFrame(function () { el.classList.add("is-in"); });
-    timer = setTimeout(close, o.ms || (o.undo || o.action ? 5000 : 3000));
+    timer = setTimeout(close, o.ms || (o.undo || o.action || o.actions ? 5000 : 3000));
     if (o.ok) vibrate([10, 40, 10]);
     return { el: el, close: close };
   }
@@ -854,6 +857,106 @@
     var hh = +m[1]; return (hh % 12 || 12) + ":" + m[2] + (hh < 12 ? " a. m." : " p. m.");
   }
 
+
+  /* ---------------- Piezas que repitieron los bloques (ahora son del kit) ---------------- */
+  function norm(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim(); }
+  /* «Elegí de la lista», en una hoja: FB.pickFrom({title, subtitle, icon, intro, search: "Buscá…", items: [{value, label, sub, icon, end}],
+     current, currentLabel: "El de ahora", onPick(item)}) */
+  function pickFrom(o) {
+    var body = h('<div class="stack">' + (o.intro ? '<p class="t-body" style="margin:0">' + o.intro + "</p>" : "") +
+      (o.search ? '<label class="search" for="pf-q">' + icon("search", "icon") + '<input id="pf-q" placeholder="' + o.search + '" autocomplete="off"></label>' : "") +
+      '<div class="list"><div class="menu-list" data-l></div></div></div>');
+    var s = sheet({ title: o.title, subtitle: o.subtitle, icon: o.icon || "list", size: o.items.length > 6 ? "tall" : "", body: body });
+    function paintList(t) {
+      var n = $("[data-l]", s.el), w = norm(t);
+      var list = o.items.filter(function (it) { return !w || norm(it.label).indexOf(w) >= 0; });
+      n.innerHTML = list.map(function (it) {
+        return '<button class="menu-item" data-v="' + it.value + '">' + (it.icon ? icon(it.icon, "icon") : "") + '<span class="grow">' + it.label + (it.sub ? "<small>" + it.sub + "</small>" : "") + "</span>" +
+          (it.value === o.current ? '<span class="pill pine sm">' + (o.currentLabel || "El de ahora") + "</span>" : "") + (it.end || "") + "</button>";
+      }).join("") || '<div class="t-detail" style="padding:14px 16px">Nada con «' + esc(t) + "».</div>";
+      paint(n);
+      $$("[data-v]", n).forEach(function (b) { b.addEventListener("click", function () { var it = o.items.filter(function (x) { return String(x.value) === b.dataset.v; })[0]; s.close("pick"); if (o.onPick) setTimeout(function () { o.onPick(it); }, 60); }); });
+    }
+    paintList("");
+    var q = $("#pf-q", s.el); if (q) q.addEventListener("input", function () { paintList(q.value); });
+    return s;
+  }
+  /* El menú de opciones que reemplaza al select: FB.choose({title, subtitle, icon, options: [{value, label, sub}], current,
+     currentLabel: "Ahora", onPick(value, option)}). FB.chooseButton({label, disabled, attrs, size}) arma el botón que la abre. */
+  function choose(o) {
+    return menu({ title: o.title, subtitle: o.subtitle, icon: o.icon, items: o.options.map(function (op) {
+      var now = op.value === o.current;
+      return { label: op.label, sub: op.sub, icon: op.icon, end: now ? '<span class="pill pine">' + (o.currentLabel || "Ahora") + "</span>" : "",
+        onClick: function () { if (!now && o.onPick) o.onPick(op.value, op); } };
+    }) });
+  }
+  function chooseButton(o) {
+    return '<button class="pick-btn' + (o.size ? " " + o.size : "") + (o.cls ? " " + o.cls : "") + '"' + (o.attrs || "") + (o.disabled ? " disabled" : "") + ">" + (o.icon ? icon(o.icon, "icon-s") : "") +
+      '<span class="grow">' + o.label + "</span>" + (o.disabled ? "" : icon("chevron-down", "icon-s")) + "</button>";
+  }
+  /* La hoja de una cantidad: FB.askQty({title, subtitle, icon, tone, top, label, unit, value, placeholder, help, extra, ok,
+     parse(texto) → {value, error}, calc(r) → HTML, label2(r) → texto del botón, onOk(r, hoja)}) */
+  function askQty(o) {
+    var body = h('<div class="stack-lg">' + (o.top || "") + '<div class="field"><label for="aq-n">' + o.label + '</label><div class="qty-big"><input id="aq-n" class="input num" inputmode="' + (o.unit === "un." ? "numeric" : "decimal") + '" enterkeyhint="done" autocomplete="off" placeholder="' + (o.placeholder || "") + '" value="' + (o.value != null ? String(o.value).replace(".", ",") : "") + '"><span class="unit">' + o.unit + '</span></div><div class="error-text" hidden></div>' + (o.help ? '<div class="help">' + o.help + "</div>" : "") + '</div><div data-calc></div>' + (o.extra || "") + "</div>");
+    var s = sheet({ title: o.title, subtitle: o.subtitle, icon: o.icon || "hash", tone: o.tone, body: body,
+      foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-primary lg" data-a="ok">' + icon("check", "icon") + '<span data-lab>' + (o.ok || "Listo") + "</span></button>" });
+    var inp = $("#aq-n", s.el), err = $(".error-text", s.el);
+    setTimeout(function () { inp.focus(); inp.select(); }, 320);
+    function check() {
+      var r = o.parse(inp.value);
+      err.hidden = true; inp.classList.remove("is-invalid");
+      if (r.error) { err.innerHTML = icon("circle-alert", "icon-s") + r.error; err.hidden = false; inp.classList.add("is-invalid"); }
+      if (o.calc) { var c = o.calc(r), box = $("[data-calc]", s.el); box.innerHTML = c || ""; paint(box); }
+      if (o.label2) $("[data-lab]", s.el).textContent = o.label2(r);
+      return r;
+    }
+    inp.addEventListener("input", function () { if (inp.classList.contains("is-invalid") || o.calc) check(); });
+    if (o.calc || o.label2) check();
+    function ok() { var r = check(); if (r.error) { inp.focus(); return; } o.onOk(r, s); }
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } });
+    $('[data-a="ok"]', s.el).addEventListener("click", ok);
+    return s;
+  }
+  /* La barra de pasos. FB.steps(["El otro", "Cuál queda", …], i): numerada; FB.track(n, i, attrs): en segmentos (el de ahora, a medias);
+     FB.stepIn(el, dir): el cuerpo del paso entra de costado (dir < 0, desde la izquierda) */
+  function steps(labels, at) {
+    return '<div class="steps">' + labels.map(function (l, i) { return (i ? '<span class="sep"></span>' : "") + '<span class="st' + (i === at ? " on" : i < at ? " done" : "") + '" data-st="' + (i + 1) + '"><b>' + (i + 1) + "</b>" + l + "</span>"; }).join("") + "</div>";
+  }
+  function track(n, at, attrs) {
+    var segs = ""; for (var i = 0; i < n; i++) segs += '<span class="seg"><b style="transform:scaleX(' + (i < at ? 1 : i === at ? 0.5 : 0) + ')"></b></span>';
+    return '<button class="track"' + (attrs || "") + ">" + segs + "</button>";
+  }
+  function stepIn(el, dir) { el.classList.remove("step-in-next", "step-in-prev"); void el.offsetWidth; el.classList.add(dir < 0 ? "step-in-prev" : "step-in-next"); }
+  /* La tarjeta de un número: FB.kpi({label, icon, value, small, sub, explain, cmp, go, goLabel, tone, wide, apart}). El número se toca y dice
+     de dónde sale (00 · R8.1). FB.delta(ahora, antes, subirEsBueno, fmt) y FB.compare([[ahora, antes, "rótulo"]], subirEsBueno, fmt) */
+  function kpi(o) {
+    return '<div class="kpi' + (o.tone ? " tone-" + o.tone : "") + (o.apart ? " apart" : "") + (o.wide ? " wide" : "") + '">' +
+      '<span class="k-label">' + (o.icon ? icon(o.icon, "icon-s") : "") + o.label + "</span>" +
+      '<button class="k-value num"' + (o.explain ? ' data-explain="' + o.explain + '"' : "") + '><span class="' + (o.explain ? "explain" : "") + '">' + o.value + "</span>" + (o.small ? "<small>" + o.small + "</small>" : "") + "</button>" +
+      (o.sub ? '<span class="k-sub">' + o.sub + "</span>" : "") + (o.cmp || "") +
+      (o.go ? '<button class="k-go" data-goto="' + o.go + '">' + (o.goLabel || "Ver") + icon("chevron-right", "icon-s") + "</button>" : "") + "</div>";
+  }
+  function pct(x) { return (x * 100).toFixed(1).replace(".", ",").replace(/,0$/, "") + " %"; }
+  function delta(cur, other, goodUp, fmt) {
+    if (other == null || !other) return '<span class="kpi-delta none">sin datos</span>';
+    var ch = (cur - other) / Math.abs(other);
+    if (Math.abs(ch) < 0.0005) return '<span class="kpi-delta">igual</span>';
+    var up = ch > 0, good = goodUp === undefined ? null : (up === goodUp);
+    return '<span class="kpi-delta ' + (good === null ? "" : good ? "good" : "bad") + '">' + icon(up ? "trending-up" : "trending-down", "icon-s") + (up ? "+" : "−") + (fmt || pct)(Math.abs(ch)) + "</span>";
+  }
+  function compare(lines, goodUp, fmt) {
+    return '<div class="kpi-cmp">' + lines.filter(Boolean).map(function (l) { return '<div class="kpi-cmp-line">' + delta(l[0], l[1], goodUp, fmt) + '<span class="vs">' + l[2] + "</span></div>"; }).join("") + "</div>";
+  }
+  /* La barra del período: FB.periodBar({options: [[id, "Hoy"], …], current, against: HTML, stamp: texto, fixed: texto, left: HTML}).
+     Los botones llevan data-period; quien la usa escucha el toque */
+  function periodBar(o) {
+    var left = o.left || (o.fixed ? '<div class="period-fixed">' + icon("calendar", "icon-s") + o.fixed + "</div>" :
+      '<div class="segmented block period-seg" role="radiogroup" aria-label="Período">' + o.options.map(function (p) {
+        return '<button class="' + (o.current === p[0] ? "is-selected" : "") + '" data-period="' + p[0] + '" role="radio" aria-checked="' + (o.current === p[0]) + '">' + p[1] + "</button>";
+      }).join("") + "</div>" + (o.against ? '<div class="period-against">' + o.against + "</div>" : ""));
+    return '<div class="period-bar">' + left + (o.stamp ? '<div class="period-stamp">' + icon("clock", "icon-s") + o.stamp + "</div>" : "") + "</div>";
+  }
+
   /* ---------------- Arranque ---------------- */
   var FB = window.FB = {
     $: $, $$: $$, h: h, esc: esc, icon: icon, money: money, moneyHtml: moneyHtml, qty: qty, thousands: thousands,
@@ -862,7 +965,9 @@
     top: topLayer, decorate: paint, addState: addState, newTicket: newTicket, somethingWrong: somethingWrong, noPermission: noPermission,
     scanner: scanner, photoRequest: photoRequest, signOut: signOut, person: function () { return PEOPLE[state.persona] || PEOPLE.admin; }, PEOPLE: PEOPLE, PARTS: PARTS,
     offline: offline, vibrate: vibrate, setCount: setCount, count: countOf, permName: permName, PERMISSIONS: PERM, prefs: prefs, time: fmtTime,
-    closePopovers: function () {}, list: function () {}, mark: function () {}, clearMark: function () {}, onKey: null, phone: true
+    closePopovers: function () {}, list: function () {}, mark: function () {}, clearMark: function () {}, onKey: null, phone: true,
+    norm: norm, pickFrom: pickFrom, choose: choose, chooseButton: chooseButton, askQty: askQty, steps: steps, track: track, stepIn: stepIn,
+    kpi: kpi, delta: delta, compare: compare, periodBar: periodBar
   };
   loadState();
   function start() {

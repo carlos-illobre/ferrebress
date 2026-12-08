@@ -16,7 +16,6 @@
 .f-state.off { color: var(--text-2); font-weight: 600; }
 .f-state.warn { color: var(--urgent-text); }
 .ai-foot { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
-.pick-btn.sm { min-height: 40px; font-size: 14.5px; padding: 0 10px 0 12px; }
 .is-held .ai-feat .nm, .is-held .ai-feat .ln { opacity: .6; }
 .key-box { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--background); border: 1px solid var(--border); }
 .key-box code { font-family: inherit; font-weight: 800; letter-spacing: .06em; font-feature-settings: "tnum" 1; }

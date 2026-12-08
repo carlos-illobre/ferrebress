@@ -61,7 +61,7 @@
   function renderSteps() {
     var el = $("[data-steps]");
     if (S.done) { el.innerHTML = ""; return; }
-    el.innerHTML = '<button class="rg-track" data-act="steps" aria-label="Ir a un paso">' + STEPS.map(function (s, i) { return '<span class="seg"><b style="transform:scaleX(' + (i < S.step ? 1 : i === S.step ? 0.5 : 0) + ')"></b></span>'; }).join("") + "</button>" +
+    el.innerHTML = FB.track(STEPS.length, S.step, ' data-act="steps" aria-label="Ir a un paso"') +
       '<div class="rg-where"><span class="t-label">Paso ' + (S.step + 1) + " de " + STEPS.length + '</span><span class="t-section">' + STEPS[S.step][1] + "</span>" +
       (S.sup && stepId() !== "sup" ? '<span class="t-detail rg-who">' + FB.esc(supOf().name) + (ORDER ? " · pedido N.º " + ORDER.id : FIX ? " · compra N.º " + FIX.id : " · sin pedido") + "</span>" : "") + "</div>";
     $('[data-act="steps"]', el).addEventListener("click", stepsMenu);
@@ -405,8 +405,7 @@
   function renderBody(anim) {
     var el = $("[data-body]"), id = stepId();
     el.innerHTML = id === "sup" ? supStep() : id === "photo" ? photoStep() : id === "doc" ? docStep() : id === "lines" ? linesStep() : id === "scan" ? scanStep() : confirmStep();
-    el.classList.remove("rg-in-next", "rg-in-prev");
-    if (anim) { void el.offsetWidth; el.classList.add(S.dir < 0 ? "rg-in-prev" : "rg-in-next"); }
+    if (anim) FB.stepIn(el, S.dir); else el.classList.remove("step-in-next", "step-in-prev");
     FB.decorate(el); wire(el);
   }
   function render(anim) {

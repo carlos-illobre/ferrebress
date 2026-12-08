@@ -47,7 +47,7 @@
       (k.sector === "san" ? '<div class="po-lh"><span class="t-section">Encontrado sin producto</span></div><div class="list"><div class="item"><span class="tile muted">' + FB.icon("circle-help", "icon") + '</span><span class="main"><span class="t-row">Llave de paso 1" sin marca, sin código</span><span class="t-detail">2 un. · Ana · fue a las anomalías</span></span></div></div>' : "") + "</div>";
     var pg = FB.page({ title: "Conteo de " + D.sector(k.sector).name, back: "Historial", body: body });
     FB.decorate(pg.el);
-    $$("[data-pid]", pg.el).forEach(function (b) { b.addEventListener("click", function () { PD.go("products"); }); });
+    $$("[data-pid]", pg.el).forEach(function (b) { b.addEventListener("click", function () { PD.go("products", window.PDATA && window.PDATA.product(b.dataset.pid) ? "p=" + b.dataset.pid : ""); }); });
   }
 
   document.addEventListener("fb:ready", function () {

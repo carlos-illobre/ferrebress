@@ -217,7 +217,7 @@
   }
   function choiceCtl(s) {
     var v = V[s.id];
-    if (s.pick) return '<button class="pick-btn grow" data-pick="' + s.id + '"' + (canEdit ? "" : " disabled") + '><span class="grow" style="text-align:left">' + optLabel(s, v) + "</span>" + (canEdit ? FB.icon("chevron-down", "icon-s") : "") + "</button>";
+    if (s.pick) return FB.chooseButton({ cls: "grow", label: optLabel(s, v), attrs: ' data-pick="' + s.id + '"', disabled: !canEdit });
     return '<div class="segmented" data-choice="' + s.id + '" role="radiogroup" aria-label="' + esc(s.name) + '">' + s.options.map(function (o) { return '<button role="radio" data-v="' + o[0] + '" class="' + (o[0] === v ? "is-selected" : "") + '"' + (canEdit ? "" : " disabled") + ">" + o[1] + "</button>"; }).join("") + "</div>";
   }
   function itemHtml(s) {
@@ -320,9 +320,8 @@
   }
   function pickOption(id, btn) {
     var s = findSetting(id);
-    FB.menu({ title: s.name, subtitle: id === "rounding" ? "Siempre para arriba" : "Vale en el momento para todas", items: s.options.map(function (o) {
-      return { label: o[1] + (s.suffix || ""), end: o[0] === V[id] ? '<span class="pill pine">Ahora</span>' : "", onClick: function () { chooseOption(id, o[0], btn); } };
-    }) });
+    FB.choose({ title: s.name, subtitle: id === "rounding" ? "Siempre para arriba" : "Vale en el momento para todas", current: V[id],
+      options: s.options.map(function (o) { return { value: o[0], label: o[1] + (s.suffix || "") }; }), onPick: function (v) { chooseOption(id, v, btn); } });
   }
   function confirmRounding(v, el) {
     var stepLabel = optLabel(findSetting("rounding"), v);

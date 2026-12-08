@@ -62,7 +62,7 @@
 
   function monthPicker() {
     return '<div class="bz-month"><button class="chip" data-act="month">' + FB.icon("calendar", "icon-s") + '<span style="flex:1;text-align:left">' + B.cap(monthName(month)) + (month === "2026-12" ? " · hasta hoy" : "") + "</span>" + FB.icon("chevron-down", "icon-s") + "</button></div>" +
-      '<div class="bz-against">Las facturas y notas de crédito con fecha en ese mes</div>';
+      '<div class="period-against">Las facturas y notas de crédito con fecha en ese mes</div>';
   }
   function pickMonth() {
     var items = [];
@@ -75,7 +75,7 @@
   B.mount(function (body) {
     var A = calc(), name = monthName(month);
     if (B.data === "empty") { body.innerHTML = B.empty("file-text", "No hay facturas de " + name, "Ni ventas emitidas en ARCA ni facturas de proveedores. Elegí otro mes."); return; }
-    var html = '<div class="bz-kpis">' +
+    var html = '<div class="kpis">' +
       B.kpi({ wide: true, label: "La cuenta aproximada", icon: "scale", value: "≈ " + B.money2(Math.abs(A.diff)), small: A.diff >= 0 ? "a pagar" : "a favor", explain: "vat-account", tone: A.diff >= 0 ? "urgent" : "success", sub: "IVA de las ventas menos el de las compras. La liquidación la hace el contador; no cuenta otros impuestos y percepciones." }) +
       B.kpi({ label: "IVA de las ventas", icon: "receipt", value: B.money2(A.st.vat), sub: FB.thousands(A.st.docs) + " comprobantes" }) +
       B.kpi({ label: "IVA de las compras", icon: "truck", value: B.money2(A.bt.vat), sub: A.bt.docs + " comprobantes" }) + "</div>" +

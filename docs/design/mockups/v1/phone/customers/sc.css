@@ -2,11 +2,6 @@
    con los tokens del kit (common/phone.css); cada pantalla suma lo suyo acá mismo, con su prefijo. */
 
 /* La barra de abajo: el buscador y la acción de la pantalla, a mano del pulgar (como Productos) */
-.sc-pb { display: flex; gap: 8px; }
-.sc-pb .search { flex: 1; min-height: 52px; border-radius: 16px; background: var(--background); box-shadow: none; }
-.sc-pb .search input { height: 50px; }
-.sc-pb .btn { min-height: 52px; border-radius: 16px; }
-.sc-pb .btn-icon { width: 52px; padding: 0; }
 
 /* Los filtros en una fila que se corre */
 .sc-chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad) 4px; scrollbar-width: none; }
@@ -113,23 +108,8 @@ button.stat:active { transform: scale(.97); }
 .sc-stats.three .stat .value { font-size: 22px; }
 
 /* Opciones en tarjeta (reintegro o saldo a favor, cuál queda al unir) */
-.choice { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; transition: border-color var(--time-micro), background-color var(--time-micro); }
-.choice input { width: 22px; height: 22px; accent-color: var(--pine); margin: 1px 0 0; flex: none; }
-.choice .grow { flex: 1; min-width: 0; }
-.choice.is-on { border-color: var(--pine); background: var(--pine-soft); }
-.choice[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 
 /* Los pasos de un recorrido (cambiar o devolver, unir) */
-.steps { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-3); }
-.steps .st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.steps .st b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--sunken-2); color: var(--text-2); font-size: 12px; }
-.steps .st.on { color: var(--ink); }
-.steps .st.on b { background: var(--pine); color: #fff; }
-.steps .st.done b { background: var(--success-soft); color: var(--success-text); }
-.steps .sep { flex: 1; height: 2px; min-width: 8px; border-radius: 2px; background: var(--border); }
-.step-title { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; font-size: 16px; font-weight: 800; }
-.step-title b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: #fff; font-size: 13px; flex: none; }
-.step-title .t-detail { font-weight: 600; margin-left: auto; }
 
 /* El resultado grande: a cobrar o a devolver */
 .result { font-size: 32px; line-height: 38px; font-weight: 800; letter-spacing: -.02em; }
@@ -140,18 +120,9 @@ button.stat:active { transform: scale(.97); }
 .sc-results { display: grid; margin-top: 8px; }
 .sc-results:empty { display: none; }
 .sc-results .item { min-height: 56px; }
-.sc-tosale { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--border-strong); }
-.sc-tosale .t-detail { flex: 1; }
-.sc-charge-head { display: grid; gap: 8px; margin-bottom: 14px; }
-.sc-charge-head:empty { display: none; }
-/* La seña de un pedido no se cobra en cuenta corriente (10 · R18.4) */
-.no-account .method.m-account { display: none; }
 
 /* El aviso «a la hora de» sin conexión */
 .asof { font-size: 13px; font-weight: 650; color: var(--text-2); }
 .net-note { display: none; }
 body.is-offline .net-note { display: flex; }
 
-/* La vuelta atrás de una página entera: el nombre de la lista en una línea (el lado del kit mide 96 px) */
-.page-head .side:first-child { width: auto; min-width: 96px; flex: none; }
-.page-head .ph-back span { white-space: nowrap; }

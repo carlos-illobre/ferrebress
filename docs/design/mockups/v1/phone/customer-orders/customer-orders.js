@@ -37,8 +37,8 @@
   var tpl = document.createElement("template"); tpl.id = "header-actions";
   tpl.innerHTML = '<button class="btn btn-icon sm btn-soft" data-act="screen-more" aria-label="Filtros de Pedidos de clientes"><i class="icon" data-icon="ellipsis"></i></button>';
   var bar = document.createElement("template"); bar.id = "action-bar";
-  bar.innerHTML = '<div class="sc-pb"><label class="search" for="co-q"><i class="icon" data-icon="search"></i><input id="co-q" placeholder="Nombre, teléfono o producto" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="clear" data-act="clear" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button></label>' +
-    '<button class="btn btn-dark btn-icon" data-act="new" aria-label="Tomar un pedido"><i class="icon-l" data-icon="plus"></i></button></div>';
+  bar.innerHTML = '<div class="bar-row"><label class="search" for="co-q"><i class="icon" data-icon="search"></i><input id="co-q" placeholder="Nombre, teléfono o producto" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="clear" data-act="clear" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button></label>' +
+    '<button class="btn btn-dark btn-icon" data-act="new" aria-label="Tomar un pedido"><i class="icon-l" data-icon="clipboard-plus"></i></button></div>';
   var main = document.createElement("main"); main.id = "screen";
   main.innerHTML = '<div class="sc-stats three" style="--n:3" data-stats></div><div class="sc-chips" data-view></div><div data-list></div>';
   document.body.insertBefore(main, document.body.firstChild);
@@ -73,8 +73,8 @@
     $$("[data-v]").forEach(function (b) { b.addEventListener("click", function () { S.view = b.dataset.v; S.stat = null; render(); }); });
     var list = visible(), box = $("[data-list]");
     if (!list.length) {
-      box.innerHTML = MODE === "empty" ? window.SC.empty("clipboard-list", "No hay pedidos de clientes", "Cuando alguien encarga algo que no hay, tomalo con «Tomar un pedido», acá o desde Vender.", '<button class="btn" data-a="new">' + FB.icon("plus", "icon-s") + "Tomar un pedido</button>")
-        : window.SC.empty("search", "No hay pedidos así", "Probá con otro nombre, teléfono o producto, o sacá el filtro.", '<button class="btn" data-clear>Ver todos</button>');
+      box.innerHTML = MODE === "empty" ? window.SC.empty("clipboard-list", "No hay pedidos de clientes", "Cuando alguien encarga algo que no hay, tomalo con «Tomar un pedido», acá o desde Vender.", '<button class="btn" data-a="new">' + FB.icon("clipboard-plus", "icon-s") + "Tomar un pedido</button>")
+        : window.SC.empty("search-x", "No hay pedidos así", "Probá con otro nombre, teléfono o producto, o sacá el filtro.", '<button class="btn" data-clear>Ver todos</button>');
       FB.decorate(box);
       var cl = $("[data-clear]", box); if (cl) cl.addEventListener("click", function () { S.stat = null; S.view = "all"; S.query = ""; $("#co-q").value = ""; render(); });
       var nw = $('[data-a="new"]', box); if (nw) nw.addEventListener("click", take);

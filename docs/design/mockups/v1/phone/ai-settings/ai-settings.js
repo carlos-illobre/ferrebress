@@ -106,10 +106,9 @@
   }
   function pickModel(id) {
     var f = S.feats.filter(function (x) { return x.id === id; })[0];
-    FB.menu({ title: "Modelo de «" + esc(f.name) + "»", subtitle: "Vale desde el próximo pedido", items: MODELS.map(function (m) {
-      return { label: m, sub: { "Claude Haiku": "El más barato y rápido", "Claude Sonnet": "Equilibrado", "Claude Opus": "El más capaz, el más caro" }[m], end: m === f.model ? '<span class="pill pine">Ahora</span>' : "",
-        onClick: function () { if (m === f.model) return; var was = f.model; f.model = m; render(); FB.toast("«" + esc(f.name) + "» usa " + m, { undo: function () { f.model = was; render(); } }); } };
-    }) });
+    FB.choose({ title: "Modelo de «" + esc(f.name) + "»", subtitle: "Vale desde el próximo pedido", current: f.model,
+      options: MODELS.map(function (m) { return { value: m, label: m, sub: { "Claude Haiku": "El más barato y rápido", "Claude Sonnet": "Equilibrado", "Claude Opus": "El más capaz, el más caro" }[m] }; }),
+      onPick: function (m) { var was = f.model; f.model = m; render(); FB.toast("«" + esc(f.name) + "» usa " + m, { undo: function () { f.model = was; render(); } }); } });
   }
   function saveNum(input) {
     var id = input.dataset.num, max = id === "cap" ? 500 : 10, raw = input.value.trim(), v = Number(raw), set = input.closest(".set"), msg = $(".msg", set);

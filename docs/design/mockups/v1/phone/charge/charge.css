@@ -43,3 +43,7 @@
 .ch-unpaid .check:first-child { border-top: 0; }
 .ch-unpaid .paid { font-size: 13px; font-weight: 750; color: var(--text-3); }
 .ch-unpaid .paid.on { color: var(--success-text); }
+/* Arriba del total: la nota y «Llevar a Vender» (las pasa quien abre la hoja) */
+.ch-head { display: grid; gap: 8px; }
+.ch-tosale { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--border-strong); }
+.ch-tosale .t-detail { flex: 1; }

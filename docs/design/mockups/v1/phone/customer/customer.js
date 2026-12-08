@@ -337,7 +337,7 @@
   }
   function merge() {
     var other = null, keep = "this";
-    var body = FB.h('<div class="sc-stack"><div class="steps"><span class="st on" data-st="1"><b>1</b>El otro</span><span class="sep"></span><span class="st" data-st="2"><b>2</b>Cuál queda</span><span class="sep"></span><span class="st" data-st="3"><b>3</b>Cómo queda</span></div><div data-step></div></div>');
+    var body = FB.h('<div class="sc-stack">' + FB.steps(["El otro", "Cuál queda", "Cómo queda"], 0) + '<div data-step></div></div>');
     var d = FB.sheet({ size: "full", icon: "users", title: "Unir dos clientes", subtitle: "Cuando el mismo cliente quedó guardado dos veces", body: body, footClass: "stack-foot",
       foot: '<button class="btn btn-danger lg wrap" data-ok hidden></button><button class="btn btn-plain" data-back hidden>Elegir otro</button><button class="btn btn-plain" data-close>Cancelar</button>' });
     var stepBox = $("[data-step]", d.el), ok = $("[data-ok]", d.el), back = $("[data-back]", d.el);

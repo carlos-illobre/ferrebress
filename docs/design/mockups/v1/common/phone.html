@@ -101,6 +101,24 @@
       </div>
     </section>
 
+    <section><h2>Piezas de los bloques</h2>
+      <div class="stack-lg">
+        <div data-kpis></div>
+        <div data-periodbar></div>
+        <div data-steps></div>
+        <div class="opts"><button class="opt is-selected"><span class="radio"></span><span class="grow"><b>Sin pedido</b><span class="t-detail">Llegó algo que no se pidió</span></span></button><button class="opt"><span class="radio"></span><span class="grow"><b>Pedido N.º 0141</b><span class="t-detail">Sanitarios del Parque</span></span></button></div>
+        <div class="options" role="radiogroup"><label class="option"><input type="radio" name="kit-o" checked><span>Depósito en el banco</span></label><label class="option"><input type="radio" name="kit-o"><span>Retiro del dueño</span></label></div>
+        <label class="choice"><input type="radio" name="kit-c" checked><span class="grow"><b>Saldo a favor</b><span class="t-detail" style="display:block">En la ficha del cliente</span></span></label>
+        <div data-pick></div>
+        <div class="bar-row"><button class="btn grow">Corregir</button><button class="btn btn-primary grow">Recibir</button></div>
+        <div class="stack">
+          <button class="btn" data-demo="pick"><i class="icon" data-icon="list"></i>Elegí de la lista</button>
+          <button class="btn" data-demo="qty"><i class="icon" data-icon="hash"></i>La hoja de una cantidad</button>
+          <button class="btn" data-demo="toast2"><i class="icon" data-icon="merge"></i>Tostada con dos botones</button>
+        </div>
+      </div>
+    </section>
+
     <section><h2>Vacío y cargando</h2>
       <div class="card"><div class="empty"><div class="badge"><i class="icon-xl" data-icon="search-x"></i></div><div class="t-section">No hay productos con «tornillo 9»</div><p>Probá con menos palabras.</p></div></div>
       <div class="stack" style="margin-top:12px"><div class="skeleton" style="height:60px;border-radius:16px"></div><div class="skeleton" style="height:60px;border-radius:16px"></div></div>
@@ -121,6 +139,19 @@ document.addEventListener("fb:ready", function () {
     scan: function () { FB.scanner({ title: "Escanear", onCode: function (c) { return { name: "Martillo carpintero 27 mm", sub: c }; } }); },
     explain: function () { FB.explain(null, { title: "Así se calcula", lines: [["Suma de los renglones", "$ 100.200"], ["Redondeo", "$ 800"]], total: ["Total", "$ 101.000"] }); }
   };
+  acts.pick = function () { FB.pickFrom({ title: "Elegí el sector", icon: "layout-grid", search: "Buscá el sector", current: "p1", items: [["m", "Mostrador"], ["p1", "Pasillo 1 · Fijaciones"], ["p2", "Pasillo 2 · Herramientas"], ["pi", "Pinturería"], ["sa", "Sanitarios"]].map(function (x) { return { value: x[0], label: x[1], icon: "layout-grid" }; }) }); };
+  acts.qty = function () { FB.askQty({ title: "El mínimo", subtitle: "Martillo carpintero 27 mm", icon: "triangle-alert", label: "Mínimo", unit: "un.", value: 4, ok: "Guardar", parse: function (t) { var v = Number(String(t).replace(",", ".")); return t === "" || isNaN(v) || v < 0 ? { error: "Va un número, 0 o más" } : { value: v }; }, onOk: function (r, sh) { sh.close("ok"); FB.toast("Mínimo: " + r.value + " un.", { ok: true }); } }); };
+  acts.toast2 = function () { FB.toast("Se unieron: queda Martillo carpintero 27 mm", { ok: true, undo: function () {}, action: { label: "Ver la ficha", fn: function () {} } }); };
+  var all = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+  FB.$("[data-kpis]").innerHTML = '<div class="kpis">' + FB.kpi({ wide: true, label: "Total vendido", icon: "receipt", value: "$ 7.412.000", cmp: FB.compare([[7412000, 6520000, "1 al 8 nov."], [7412000, 4600000, "1 al 8 dic. 2025"]], true) }) +
+    FB.kpi({ label: "Ventas", icon: "shopping-cart", value: "398", cmp: FB.compare([[398, 350, "1 al 8 nov."]], true) }) + FB.kpi({ label: "Promedio", icon: "calculator", value: "$ 18.623", cmp: FB.compare([[18623, 18640, "1 al 8 nov."]], true) }) + "</div>";
+  FB.$("[data-periodbar]").innerHTML = FB.periodBar({ options: [["today", "Hoy"], ["week", "Semana"], ["month", "Mes"], ["year", "Año"], ["range", "Rango"]], current: "month", against: "<b>1 al 8 dic.</b> · contra 1 al 8 nov.", stamp: "Números de las 11:32 · no se actualizan solos" });
+  FB.$("[data-steps]").innerHTML = FB.steps(["El otro", "Cuál queda", "Cómo queda"], 1) + '<div style="height:10px"></div>' + FB.track(6, 3);
+  FB.$("[data-pick]").innerHTML = '<div class="field"><span class="label">Redondeo</span>' + FB.chooseButton({ label: "$ 1.000", attrs: " data-choose" }) + "</div>";
+  FB.$("[data-choose]").addEventListener("click", function () { var b = this; FB.choose({ title: "Redondeo", subtitle: "Siempre para arriba", current: "1000", options: [["100", "$ 100"], ["500", "$ 500"], ["1000", "$ 1.000"], ["5000", "$ 5.000"]].map(function (x) { return { value: x[0], label: x[1] }; }), onPick: function (v, o) { FB.$(".grow", b).textContent = o.label; } }); });
+  all("[data-period]").forEach(function (b) { b.addEventListener("click", function () { all("[data-period]").forEach(function (x) { x.classList.toggle("is-selected", x === b); }); }); });
+  all(".opts .opt").forEach(function (b) { b.addEventListener("click", function () { all(".opts .opt").forEach(function (x) { x.classList.toggle("is-selected", x === b); }); }); });
+  FB.decorate(document.body);
   FB.$$("[data-demo]").forEach(function (b) { b.addEventListener("click", function () { acts[b.dataset.demo](); }); });
 });
 </script>

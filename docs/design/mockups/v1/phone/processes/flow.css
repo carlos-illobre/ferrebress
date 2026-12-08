@@ -91,16 +91,11 @@
 .ans-edit { display: grid; gap: 8px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); }
 .ans-edit .row { display: flex; gap: 8px; align-items: center; }
 .ans-edit .row .input { flex: 1; }
-.to-btn { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 8px 12px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--surface); text-align: left; font-weight: 650; font-size: 15px; }
-.to-btn .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.to-btn .lbl { font-size: 12.5px; color: var(--text-2); font-weight: 700; display: block; }
 .cnt { font-weight: 650; color: var(--text-3); margin-left: auto; font-size: 13px; }
 .cnt.is-over { color: var(--error-text); }
 .pe-empty { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
 .pe-empty > div { pointer-events: auto; }
 .flow-zoom { top: 10px; bottom: auto; }
-.bar-row .btn-icon { width: 48px; flex: none; padding: 0; }
-.bar-row .btn { min-width: 0; padding-left: 14px; padding-right: 14px; }
 /* Los controles de tamaño, arriba del dibujo y fuera de él: no tapan ninguna caja */
 .flow-wrap { display: flex; flex-direction: column; }
 .flow-zoom { position: static; order: -1; align-self: flex-end; margin-bottom: 8px; }

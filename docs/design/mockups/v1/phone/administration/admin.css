@@ -33,9 +33,6 @@
 .set .segmented { display: flex; width: 100%; }
 .set .segmented > button { flex: 1; padding: 0 4px; }
 .set .segmented > button:disabled { opacity: 1; }
-.pick-btn { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px 0 14px; border-radius: var(--radius); border: 1px solid var(--border-strong); background: var(--surface); font-weight: 750; font-size: 16px; }
-.pick-btn:disabled { background: var(--sunken); border-color: transparent; color: var(--ink); }
-.pick-btn .icon-s { color: var(--text-3); }
 .card-title { display: flex; align-items: center; gap: 8px; padding: 14px 16px 0; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); }
 .card + .card { margin-top: 12px; }
 

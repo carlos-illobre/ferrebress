@@ -11,7 +11,7 @@
   var S = { top: null, chip: null, withBalance: false, query: "" };
 
   var bar = document.createElement("template"); bar.id = "action-bar";
-  bar.innerHTML = '<div class="sc-pb"><label class="search" for="cu-q"><i class="icon" data-icon="search"></i><input id="cu-q" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="clear" data-act="clear" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button></label>' +
+  bar.innerHTML = '<div class="bar-row"><label class="search" for="cu-q"><i class="icon" data-icon="search"></i><input id="cu-q" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="clear" data-act="clear" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button></label>' +
     '<button class="btn btn-dark btn-icon" data-act="new" aria-label="Dar de alta un cliente"><i class="icon-l" data-icon="user-plus"></i></button></div>';
   var main = document.createElement("main"); main.id = "screen";
   main.innerHTML = '<div class="sc-stats" style="--n:2" data-stats></div><div data-remember></div><div class="asof net-note cu-asof" data-asof>' + '<i class="icon-s" data-icon="wifi-off"></i>Saldos de las 12:40, lo último que se supo</div>' +
@@ -63,7 +63,7 @@
       var filt = [S.top === "debt" ? "que deban" : S.top === "credit" ? "con saldo a favor" : null, S.chip ? { debt: "con deuda", late: "atrasados", credit: "con saldo a favor", inactive: S.withBalance ? "dados de baja con deuda o saldo" : "dados de baja" }[S.chip] : null].filter(Boolean);
       box.innerHTML = wbHtml + '<div style="margin-top:10px">' + (MODE === "empty" ?
         window.SC.empty("users", "Todavía no hay clientes", "Un cliente se guarda al venderle, con «Cliente nuevo» en Vender" + (FB.can("manageCustomers") ? ", o acá con «Dar de alta», con todos sus datos." : "."), FB.can("manageCustomers") ? '<button class="btn" data-a="new">' + FB.icon("user-plus", "icon-s") + "Dar de alta un cliente</button>" : "") :
-        window.SC.empty("search", "No hay clientes " + (filt.length ? filt.join(" y ") : "así") + (S.query ? " con «" + FB.esc(S.query) + "»" : ""), "Probá con otro nombre o teléfono, o sacá el filtro.", '<button class="btn" data-clear>Sacar el filtro</button>')) + "</div>";
+        window.SC.empty("search-x", "No hay clientes " + (filt.length ? filt.join(" y ") : "así") + (S.query ? " con «" + FB.esc(S.query) + "»" : ""), "Probá con otro nombre o teléfono, o sacá el filtro.", '<button class="btn" data-clear>Sacar el filtro</button>')) + "</div>";
     } else {
       box.innerHTML = wbHtml + '<div class="sc-count">' + rows.length + (rows.length === 1 ? " cliente" : " clientes") + " · de la A a la Z" + (S.chip === "inactive" ? "" : " · sin los dados de baja") + '</div><div class="list">' + rows.map(function (c) {
         return '<div class="item sc-row has-avatar cu-row' + (c.inactive ? " is-muted" : "") + '" data-id="' + c.id + '" role="button" tabindex="0"><span class="avatar' + (c.inactive ? "" : c.late ? " error" : " pine") + '">' + C.initials(c.name) + '</span><div class="main"><div class="t-row">' + FB.esc(c.name) + '</div><div class="t-detail">' + (c.phone || "Sin teléfono") + "</div>" +

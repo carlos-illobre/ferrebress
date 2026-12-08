@@ -50,7 +50,7 @@
       body.innerHTML = B.empty("receipt", "No hubo ventas " + (P.id === "today" ? "hoy" : "en el período"), "Elegí otro período. Las de hoy, una por una, están en «Ventas del día».", '<button class="btn" data-goto="today-sales">' + FB.icon("receipt", "icon-s") + "Ventas del día</button>");
       return;
     }
-    var html = '<div class="bz-kpis">' +
+    var html = '<div class="kpis">' +
       B.kpi({ wide: true, label: "Total vendido", icon: "receipt", value: FB.money(s.total), explain: "total", cmp: B.cmp(s.total, D.salesPrev && D.salesPrev.total, D.salesYear && D.salesYear.total, { goodUp: true }) }) +
       B.kpi({ label: "Ventas", icon: "shopping-cart", value: FB.thousands(s.count), explain: "count", cmp: B.cmp(s.count, D.salesPrev && D.salesPrev.count, D.salesYear && D.salesYear.count, { goodUp: true }) }) +
       B.kpi({ label: "Promedio", icon: "calculator", value: FB.money(s.avg), explain: "avg", cmp: B.cmp(s.avg, D.salesPrev && D.salesPrev.avg, D.salesYear && D.salesYear.avg, { goodUp: true }) }) +

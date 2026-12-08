@@ -32,7 +32,7 @@
   var STATE = { vigente: ["Vigente", "success", "circle-check"], vencido: ["Vencido", "urgent", "clock"], convertido: ["Convertido", "pine", "receipt"] };
 
   var bar = document.createElement("template"); bar.id = "action-bar";
-  bar.innerHTML = '<div class="sc-pb"><label class="search" for="qt-q"><i class="icon" data-icon="search"></i><input id="qt-q" placeholder="Cliente, producto o número" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="clear" data-act="clear" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button></label>' +
+  bar.innerHTML = '<div class="bar-row"><label class="search" for="qt-q"><i class="icon" data-icon="search"></i><input id="qt-q" placeholder="Cliente, producto o número" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="clear" data-act="clear" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button></label>' +
     '<button class="btn btn-dark btn-icon" data-act="new" aria-label="Presupuesto nuevo"><i class="icon-l" data-icon="plus"></i></button></div>';
   var main = document.createElement("main"); main.id = "screen";
   main.innerHTML = '<div class="sc-chips" data-chips role="radiogroup" aria-label="Estado"></div><div data-list></div>';
@@ -59,7 +59,7 @@
     var list = visible(), box = $("[data-list]");
     if (!list.length) {
       box.innerHTML = MODE === "empty" ? window.SC.empty("file-text", "Todavía no hay presupuestos", "Un presupuesto se arma en Vender y se guarda con «Guardar como presupuesto».", '<button class="btn" data-go="sale">' + FB.icon("shopping-cart", "icon-s") + "Ir a Vender</button>")
-        : window.SC.empty("search", S.query.trim() ? "No hay presupuestos con «" + FB.esc(S.query.trim()) + "»" : "No hay presupuestos " + FB.$(".chip.is-selected").firstChild.textContent.trim().toLowerCase(), "Probá con el cliente, un producto o el número.", '<button class="btn" data-clear>Ver todos</button>');
+        : window.SC.empty("search-x", S.query.trim() ? "No hay presupuestos con «" + FB.esc(S.query.trim()) + "»" : "No hay presupuestos " + FB.$(".chip.is-selected").firstChild.textContent.trim().toLowerCase(), "Probá con el cliente, un producto o el número.", '<button class="btn" data-clear>Ver todos</button>');
       FB.decorate(box);
       var cl = $("[data-clear]", box); if (cl) cl.addEventListener("click", function () { S.filter = "all"; S.query = ""; $("#qt-q").value = ""; render(); });
       return;

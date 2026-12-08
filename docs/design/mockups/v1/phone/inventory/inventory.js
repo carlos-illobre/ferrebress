@@ -36,7 +36,7 @@
       return;
     }
     if (profit) {
-      html += '<div class="bz-kpis">' + B.kpi({ wide: true, label: "Dinero invertido en stock", icon: "boxes", value: B.money2(I.total), explain: "inv-total", sub: "Lo que cuesta reponerlo: cantidad × costo vigente, sin IVA · " + FB.thousands(I.products) + " productos" }) + "</div>" +
+      html += '<div class="kpis">' + B.kpi({ wide: true, label: "Dinero invertido en stock", icon: "boxes", value: B.money2(I.total), explain: "inv-total", sub: "Lo que cuesta reponerlo: cantidad × costo vigente, sin IVA · " + FB.thousands(I.products) + " productos" }) + "</div>" +
         '<button class="card bz-out" data-goto="stock"><span class="tile muted">' + FB.icon("circle-help", "icon") + '</span><span class="grow"><b>Quedan afuera ' + I.uncounted + ' productos</b><small>«Sin contar»: no se sabe cuántos hay. Verlos en Stock.</small></span>' + FB.icon("chevron-right", "icon-s") + "</button>";
       html += investCard(I);
     }

@@ -9,16 +9,7 @@
   var S = { q: "", brand: null, only: null /* noPrice | gone */, noPhoto: false, picking: null, changed: {},
     catalog: q0.get("catalog") || "full", ai: q0.get("ia") || "on", race: q0.get("race") === "1", applying: q0.get("applying") === "1", fail: q0.get("fail") === "1" };
   var lastUndo = null;
-  // Lo que la ficha muestra y los datos no traen
-  var EXTRA = {
-    hammer: { vat: 21, history: true, pack: null },
-    plugs: { pack: 10 },
-    screws: { pack: 10, vatManual: true, vat: 21 },
-    cable: { vat: 21 },
-    lamp: { vat: 21 },
-    paint: { vat: 21 }
-  };
-  D.PRODUCTS.forEach(function (p) { var e = EXTRA[p.id] || {}; p.vat = p.vat || e.vat || 21; p.pack = p.pack || e.pack || null; p.vatManual = p.vatManual || !!e.vatManual; });
+  // Los productos: los de la única fuente (common/phone-data.js), que son también los de Duplicados y Listas
   var list = D.PRODUCTS.filter(function (p) { return true; });
 
   /* ---------------- El marcado ---------------- */
@@ -39,7 +30,8 @@
   function price(p) { return p.p; }
   function priceHtml(p) {
     if (p.noPrice) return '<b class="t-muted">sin precio</b>';
-    if (p.kind !== "service" && p.kind !== "combo" && p.c == null) return '<b class="t-muted">sin costo</b>';
+    if (p.offer) return "<b>" + FB.money(price(p)) + '</b><span class="pill action sm">Oferta</span>';
+    if (p.noCost) return '<b class="t-muted">sin costo</b>';
     return "<b>" + FB.money(price(p)) + "</b>";
   }
   function stockText(p) {
@@ -258,9 +250,9 @@
     if (costs && p.s && p.s.length) {
       html += '<div><div class="section-title">' + (p.s.length > 1 ? "Proveedores" : "Proveedor") + "</div>" + card(p.s.map(function (x, i) {
         var su = D.SUPPLIERS[x.sid];
-        return '<div class="sup' + (i === 0 && p.s.length > 1 ? " in-use" : "") + '"><div class="r1"><span class="t-row">' + su.name + "</span>" + (i === 0 && p.s.length > 1 ? '<span class="pill pine">En uso</span>' : "") +
+        return '<div class="sup' + (i === 0 && p.s.length > 1 ? " in-use" : "") + '"><div class="r1"><span class="t-row">' + su.name + "</span>" + (i === 0 && p.s.length > 1 ? '<span class="pill pine">' + (x.manual ? "Elegido a mano" : "En uso") + "</span>" : "") +
           (FB.can("mergeProducts") && p.s.length > 1 ? '<button class="btn btn-icon sm btn-plain" data-sup="' + i + '" aria-label="Más acciones de ' + su.name + '">' + FB.icon("ellipsis", "icon") + "</button>" : "") + "</div>" +
-          '<div class="t-detail">' + x.code + " · costo " + D.cents(x.cost) + " · lista del " + su.list + (su.days > 30 ? ' · <span style="color:var(--urgent-text)">lista de hace ' + su.days + " días</span>" : "") + "</div>" +
+          '<div class="t-detail">' + x.code + " · costo " + (x.cost == null ? "falta la cotización" : D.cents(x.cost)) + (x.offer ? " · oferta " + x.offer.pct + " %" : "") + " · lista del " + su.list + (su.days > 30 ? ' · <span style="color:var(--urgent-text)">lista de hace ' + su.days + " días</span>" : "") + "</div>" +
           (i > 0 && x.cost > p.s[0].cost ? "" : "") + "</div>";
       }).join("")) + "</div>";
     }
@@ -276,17 +268,17 @@
     return can ? '<button class="fc-row" data-row="' + id + '"><span class="lbl">' + label + '</span><span class="val">' + val + "</span>" + FB.icon("chevron-right", "icon-s chev") + "</button>"
       : '<div class="fc-row"><span class="lbl">' + label + '</span><span class="val">' + val + "</span></div>";
   }
+  /* «Así se calcula» (07 · R2.6, R10.6): de qué proveedor sale el costo, con su propia cuenta (08 · R3.3),
+     × (1 + margen), × (1 + IVA), el precio sin redondear y el redondeo */
   function calcLines(p, c, sup, s0) {
     var L = [];
-    if (p.id === "hammer") {
-      L.push(["Lista de " + sup.name + ' <span class="sub">del ' + sup.list + ", con IVA</span>", "$ 26.637,00"]);
-      L.push(["Sin el IVA de la lista (÷ 1,21)", "$ 22.014,05"]);
-      L.push(["Descuento general 20 %", "− $ 4.402,81"]);
-      L.push(["Descuento Bahco 10 %", "− $ 1.761,12"]);
-    } else if (sup) L.push(["Costo de " + sup.name + ' <span class="sub">lista del ' + sup.list + "</span>", ""]);
+    if (sup && s0) {
+      L.push(["De " + sup.name + ' <span class="sub">lista del ' + sup.list + (s0.manual ? ", elegido a mano" : "") + "</span>", ""]);
+      (s0.lines || []).forEach(function (l) { L.push([l[0], l[1].replace(/^= /, "")]); });
+    }
     L.push(["Costo", D.cents(c.cost)]);
     L.push(["× (1 + margen " + c.margin + " %)", D.cents(c.withM)]);
-    L.push(["× (1 + IVA " + String(p.vat).replace(".", ",") + " %)", D.cents(c.withVat)]);
+    L.push(["× (1 + IVA " + String(c.vat).replace(".", ",") + " %)", D.cents(c.withVat)]);
     L.push(["Redondeo al $ 1.000", "+ " + D.cents(c.rounding)]);
     return L.map(function (l) { return '<div class="line"><span>' + l[0] + '</span><span class="num">' + l[1] + "</span></div>"; }).join("") +
       '<div class="line total"><span>Precio de venta</span><span class="num">' + FB.money(c.price) + "</span></div>";
@@ -416,7 +408,7 @@
   function split(p, i) {
     var x = p.s[i], su = D.SUPPLIERS[x.sid];
     var body = FB.h('<div class="stack-lg"><div class="notice">' + FB.icon("split", "icon") + '<div class="grow">Se hace un producto nuevo con el código ' + x.code + " de " + su.name + ", con la descripción, la marca y el código de barras de su lista; el margen, el sector y la unidad de este. Sin foto, mínimo ni «Viene de a».</div></div>" +
-      '<dl class="facts"><dt>Stock de ahora</dt><dd>' + FB.qty(p.stock, p.unit) + "</dd><dt>Las ventas pasadas</dt><dd>Quedan en este</dd>" + (i === 0 ? "<dt>Este queda con</dt><dd>" + D.SUPPLIERS[p.s[1].sid].name + " · " + FB.money(D.calc({ c: p.s[1].cost, m: p.m }).price) + "</dd>" : "") + "</dl>" +
+      '<dl class="facts"><dt>Stock de ahora</dt><dd>' + FB.qty(p.stock, p.unit) + "</dd><dt>Las ventas pasadas</dt><dd>Quedan en este</dd>" + (i === 0 ? "<dt>Este queda con</dt><dd>" + D.SUPPLIERS[p.s[1].sid].name + " · " + (p.m != null && p.s[1].cost != null ? FB.money(D.calc({ c: p.s[1].cost, m: p.m, vat: p.vat }).price) : "sin precio") + "</dd>" : "") + "</dl>" +
       '<div class="field"><label for="sp-n">¿Cuánto se lleva? <span class="optional">opcional</span></label><div class="input-group"><input id="sp-n" class="input num" inputmode="numeric"><span class="affix">' + p.unit + '</span></div><div class="help">Sin decirlo, el nuevo queda «sin contar».</div><div class="error-text" hidden></div></div></div>');
     var s = FB.sheet({ title: "Separar " + su.name, icon: "split", size: "tall", body: body, foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-dark" data-a="ok">Separar ' + su.name + "</button>" });
     var inp = $("#sp-n", s.el), ok = $('[data-a="ok"]', s.el);
@@ -457,53 +449,63 @@
     $$("[data-pt]", body).forEach(function (c) { c.addEventListener("click", function () { var first = $(".hs-row", body); if (first) { first.scrollIntoView({ behavior: "smooth", block: "center" }); first.classList.add("flash-ok"); } }); });
   }
 
-  /* Unir (pantalla 4) desde «Unir con…»: buscar el otro, elegir el principal, ver qué pasa, unir. La persona se queda en la ficha. */
+  /* Unir (pantalla 4) desde «Unir con…»: buscar el otro, elegir el principal, ver qué pasa, unir. La persona se queda en la ficha (R12.11). */
+  function firstWord(p) { return D.norm(p.desc).split(/\s+/)[0]; }
   function mergeWith(p) {
-    var body = FB.h('<div class="stack"><label class="search" for="mg-q">' + FB.icon("search", "icon") + '<input id="mg-q" placeholder="Buscá el otro producto" autocomplete="off" value="martillo"></label><div class="list" data-r></div></div>');
+    var q = firstWord(p);
+    var body = FB.h('<div class="stack"><label class="search" for="mg-q">' + FB.icon("search", "icon") + '<input id="mg-q" placeholder="Buscá el otro producto" autocomplete="off" value="' + FB.esc(q) + '"></label><div class="list" data-r></div></div>');
     var pg = FB.page({ title: "Unir con…", back: "Ficha", body: body });
     function paint(t) {
-      var hits = D.search(t || "", list).filter(function (x) { return x.id !== p.id && !x.kind; }).slice(0, 8);
-      if (t && D.norm(t).indexOf("mart") >= 0) hits.unshift(other);
-      $("[data-r]", body).innerHTML = hits.map(function (x) { return '<button class="item has-thumb" data-o="' + x.id + '">' + D.thumb(x) + '<div class="main"><div class="t-row clamp-2">' + FB.esc(x.desc) + '</div><div class="t-detail">' + FB.esc(x.brand) + " · " + x.code + '</div></div><div class="end"><b>' + (x.p ? FB.money(x.p) : "sin precio") + "</b></div></button>"; }).join("") || '<div class="item"><div class="main t-detail">Escribí una palabra de la descripción</div></div>';
+      var hits = t ? D.search(t, list).filter(function (x) { return x.id !== p.id && !x.kind; }).slice(0, 8) : [];
+      $("[data-r]", body).innerHTML = hits.map(function (x) { return '<button class="item has-thumb" data-o="' + x.id + '">' + D.thumb(x) + '<div class="main"><div class="t-row clamp-2">' + FB.esc(x.desc) + '</div><div class="t-detail">' + FB.esc(x.brand) + " · " + x.code + '</div></div><div class="end"><b>' + (x.p ? FB.money(x.p) : "sin precio") + "</b></div></button>"; }).join("") ||
+        '<div class="item"><div class="main t-detail">' + (t ? "Ningún otro producto con «" + FB.esc(t) + "»" : "Escribí una palabra de la descripción") + "</div></div>";
       FB.decorate(body);
-      $$("[data-o]", body).forEach(function (b) { b.addEventListener("click", function () { var o = b.dataset.o === other.id ? other : D.product(b.dataset.o); pg.close("pick"); setTimeout(function () { mergeReview(p, o); }, 120); }); });
+      $$("[data-o]", body).forEach(function (b) { b.addEventListener("click", function () { var o = D.product(b.dataset.o); pg.close("pick"); setTimeout(function () { mergeReview(p, o); }, 120); }); });
     }
-    paint("martillo"); $("#mg-q", body).addEventListener("input", function (e) { paint(e.target.value); });
+    paint(q); $("#mg-q", body).addEventListener("input", function (e) { paint(e.target.value.trim()); });
   }
-  var other = { id: "hammer2", desc: "Martillo carpintero 27mm fibra", brand: "Bahco", code: "BC-M27", barcode: "", unit: "un.", p: 25000, c: 16316.25, m: 25, stock: 3, sector: "dep", s: [{ sid: "bul", code: "BC-M27", cost: 16316.25 }] };
+  function supName(x) { return x.s && x.s[0] ? D.SUPPLIERS[x.s[0].sid].name : "Sin proveedor"; }
+  function secName(x) { var s = x.sector ? D.sector(x.sector) : null; return s ? s.name : "Sin sector"; }
+  function stockOf(x) { return x.stock == null ? 0 : x.stock; }
   function mergeReview(p, o) {
     var mainIsP = true;
+    var shared = p.s.some(function (a) { return o.s.some(function (b) { return a.sid === b.sid; }); });
     var body = FB.h('<div class="stack-lg"><p class="t-detail" style="margin:0">Tocá el que queda: el otro se le suma.</p><div class="mp" data-mp></div><div data-what></div></div>');
     var pg = FB.page({ title: "Unir", back: "Ficha", body: body, foot: '<div class="t-detail" data-left style="text-align:center;margin-bottom:8px"></div><button class="btn btn-primary lg" data-a="ok" style="width:100%" data-net>' + FB.icon("merge", "icon") + "Unir en este</button>" });
     function cardOf(x, isMain, o2) {
       function d(a, b) { return a !== b ? ' class="diff"' : ""; }
       return '<button class="mp-card' + (isMain ? " is-main" : "") + '" data-main="' + x.id + '">' + D.thumb(x) + '<div><div class="t-row clamp-2">' + FB.esc(x.desc) + '</div><div class="t-detail">' + FB.esc(x.brand) + " · " + x.code + '</div></div><span class="radio"></span>' +
-        '<dl class="facts"><dt>Proveedor</dt><dd' + d(x.s[0].sid, o2.s[0].sid) + ">" + D.SUPPLIERS[x.s[0].sid].name + "</dd><dt>Costo</dt><dd" + d(x.c, o2.c) + ">" + D.cents(x.c) + "</dd><dt>Código de barras</dt><dd" + d(x.barcode, o2.barcode) + ">" + (x.barcode || "Sin código") + "</dd><dt>Stock</dt><dd>" + FB.qty(x.stock, x.unit) + "</dd><dt>Sector</dt><dd" + d(x.sector, o2.sector) + ">" + D.sector(x.sector).name + "</dd></dl></button>";
+        '<dl class="facts"><dt>Proveedor</dt><dd' + d(supName(x), supName(o2)) + ">" + supName(x) + "</dd><dt>Costo</dt><dd" + d(x.c, o2.c) + ">" + (x.c == null ? "—" : D.cents(x.c)) + "</dd><dt>Código de barras</dt><dd" + d(x.barcode, o2.barcode) + ">" + (x.barcode || "Sin código") + "</dd><dt>Unidad</dt><dd" + d(x.unit, o2.unit) + ">" + x.unit + "</dd><dt>Stock</dt><dd>" + (x.stock == null ? "Sin contar" : FB.qty(x.stock, x.unit)) + "</dd><dt>Sector</dt><dd" + d(x.sector, o2.sector) + ">" + secName(x) + "</dd></dl></button>";
     }
     function paint() {
-      var m = mainIsP ? p : o, s = mainIsP ? o : p;
+      var m = mainIsP ? p : o, s = mainIsP ? o : p, total = stockOf(m) + stockOf(s);
+      var sups = m.s.concat(s.s), best = sups.filter(function (x) { return x.cost != null; }).sort(function (a, b) { return a.cost - b.cost; })[0];
+      var price = best && m.m != null ? D.calc({ c: best.cost, m: m.m, vat: m.vat }).price : null;
       $("[data-mp]", body).innerHTML = cardOf(p, mainIsP, o) + cardOf(o, !mainIsP, p);
+      var blocked = shared ? "Comparten un proveedor: no se pueden unir." : p.unit !== o.unit ? "Tienen distinta unidad (" + p.unit + " y " + o.unit + "): igualala en una de las fichas." : "";
       $("[data-what]", body).innerHTML = '<div class="section-title">Lo que va a pasar</div><div class="card" style="padding:12px 16px"><dl class="facts stacked">' +
-        "<dt>Queda</dt><dd>" + FB.esc(m.desc) + ". La descripción la sigue poniendo la lista de " + D.SUPPLIERS[m.s[0].sid].name + ".</dd>" +
-        "<dt>Stock</dt><dd>" + (m.stock + s.stock) + " un. (" + m.stock + " + " + s.stock + ")</dd>" +
-        "<dt>Sector</dt><dd>" + D.sector(m.sector).name + ' <span class="pill urgent">eran distintos</span></dd>' +
-        "<dt>Proveedores</dt><dd>Aceros Litoral y Bulonera Centro; en uso, el más barato: Aceros Litoral</dd>" +
-        "<dt>Precio de venta</dt><dd>" + FB.money(24000) + "</dd></dl></div>";
-      $("[data-left]", pg.el).textContent = "Queda " + m.desc + ", con " + (m.stock + s.stock) + " un.";
-      FB.decorate(body);
+        "<dt>Queda</dt><dd>" + FB.esc(m.desc) + ". La descripción la sigue poniendo la lista de " + supName(m) + ".</dd>" +
+        "<dt>Stock</dt><dd>" + FB.qty(total, m.unit) + " (" + stockOf(m) + " + " + stockOf(s) + ")" + (m.stock == null || s.stock == null ? " · queda «sin contar»" : "") + "</dd>" +
+        "<dt>Sector</dt><dd>" + secName(m) + (m.sector !== s.sector ? ' <span class="pill urgent">eran distintos</span>' : "") + "</dd>" +
+        (m.vat !== s.vat ? "<dt>IVA</dt><dd>" + String(m.vat).replace(".", ",") + ' % <span class="pill urgent">eran distintos</span></dd>' : "") +
+        "<dt>Proveedores</dt><dd>" + sups.map(function (x) { return D.SUPPLIERS[x.sid].name; }).join(" y ") + (best ? "; en uso, el más barato: " + D.SUPPLIERS[best.sid].name : "") + "</dd>" +
+        "<dt>Precio de venta</dt><dd>" + (price ? FB.money(price) : "sin precio") + "</dd></dl></div>";
+      var ok = $('[data-a="ok"]', pg.el), left = $("[data-left]", pg.el);
+      ok.hidden = !!blocked;
+      left.innerHTML = blocked ? '<span class="error-text" style="justify-content:center">' + FB.icon("circle-alert", "icon-s") + blocked + "</span>" : "Queda " + FB.esc(m.desc) + ", con " + FB.qty(total, m.unit) + ".";
+      FB.decorate(pg.el);
       $$("[data-main]", body).forEach(function (b) { b.addEventListener("click", function () { mainIsP = b.dataset.main === p.id; paint(); }); });
     }
     paint();
     $('[data-a="ok"]', pg.el).addEventListener("click", function () {
       var btn = this;
       FB.busy(btn, 700, null, function () {
-        var was = p.stock; p.stock = p.stock + o.stock; pg.close("ok"); paintFicha();
+        var was = p.stock; p.stock = stockOf(p) + stockOf(o); pg.close("ok"); paintFicha();
         if (lastUndo) lastUndo.close();
         lastUndo = FB.toast("Se unieron: queda " + FB.esc(p.desc), { ok: true, ms: 5000, undo: function () { p.stock = was; paintFicha(); } });
       });
     });
   }
-
   function screenMenu() {
     FB.menu({ title: "Productos", items: [
       { icon: "tag", label: "Filtrar por marca", sub: S.brand || "Todas", onClick: pickBrand },

@@ -156,8 +156,8 @@ lo que ve el vendedor (Tomás, sin «Ver lo que no se vendió», «Cargar listas
   queda abierto para siempre y nadie lo reclama. En la maqueta viene a una semana, con «Sin día» al lado.
   - **Propuesta:** que sea obligatorio, con una semana de arranque.
 - **La seña no puede ir en cuenta corriente (10 · R18.4)**, pero la hoja de Cobrar no sabe esconder un
-  medio de pago: lo escondo con CSS.
-  - **Propuesta:** que el kit tenga la opción (ver «Para el kit»).
+  medio de pago.
+  - **Resuelto:** la hoja de Cobrar del kit ya tiene la opción de esconder un medio de pago.
 - **Corregir una venta (10 · R14)** es una hoja con cantidades y un cobro de la diferencia. En el celular es
   mucho para hacer con el cliente esperando.
   - **Propuesta:** en el celular, solo anular y volver a vender, y corregir en la computadora.

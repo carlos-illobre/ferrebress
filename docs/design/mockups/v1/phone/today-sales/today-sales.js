@@ -63,7 +63,7 @@
   var tpl = document.createElement("template"); tpl.id = "header-actions";
   tpl.innerHTML = '<button class="btn btn-icon sm btn-soft" data-act="screen-more" aria-label="Más acciones de Ventas del día"><i class="icon" data-icon="ellipsis"></i></button>';
   var bar = document.createElement("template"); bar.id = "action-bar";
-  bar.innerHTML = '<div class="sc-pb" data-searchbar><label class="search" for="ts-q"><i class="icon" data-icon="search"></i><input id="ts-q" placeholder="Producto, cliente, importe o factura" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="clear" data-act="clear" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button></label></div>';
+  bar.innerHTML = '<div class="bar-row" data-searchbar><label class="search" for="ts-q"><i class="icon" data-icon="search"></i><input id="ts-q" placeholder="Producto, cliente, importe o factura" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="clear" data-act="clear" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button></label></div>';
   var main = document.createElement("main"); main.id = "screen";
   main.innerHTML = '<div data-sum></div><div class="ts-day" data-daybar></div><div data-list></div>';
   document.body.insertBefore(main, document.body.firstChild);
@@ -136,7 +136,7 @@
     if (q) { var pool = DATA.today.concat(DATA.yesterday, DATA.older); if (!canSeeAll()) pool = pool.filter(own); list = pool.filter(function (s) { return matches(s, q); }); }
     else list = salesOfDay();
     if (!list.length) {
-      box.innerHTML = q ? window.SC.empty("search", "No hay ventas con «" + FB.esc(q) + "»", "Probá con otro dato: el producto, el cliente, el importe o el número de factura.", FB.can("exchangeNoSale") ? '<button class="btn" data-act="nosale" data-net>' + FB.icon("arrow-up-down", "icon-s") + "Cambio sin la venta</button>" : "")
+      box.innerHTML = q ? window.SC.empty("search-x", "No hay ventas con «" + FB.esc(q) + "»", "Probá con otro dato: el producto, el cliente, el importe o el número de factura.", FB.can("exchangeNoSale") ? '<button class="btn" data-act="nosale" data-net>' + FB.icon("arrow-up-down", "icon-s") + "Cambio sin la venta</button>" : "")
         : window.SC.empty("receipt", "Todavía no hay ventas " + (DAY === "yesterday" ? "ese día" : "hoy"), "Cada venta que se cobra en Vender aparece acá.", '<button class="btn" data-go="sale">' + FB.icon("shopping-cart", "icon-s") + "Ir a Vender</button>");
       FB.decorate(box); wireEmpty(box); return;
     }

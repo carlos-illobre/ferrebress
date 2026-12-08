@@ -1,7 +1,16 @@
 /* Cobrar en el celular (10 · pantalla 2, R5 y R10) y Cobrar una cuenta (13 · pantalla 4): el mismo diálogo,
    una hoja que ocupa la pantalla encima de lo que la abrió.
-   FB.openCharge({mode: "sale"|"account", total, totals, client, totalDisc, onCharged(r)})
-   r = {final, paid, change, invoiceA}. Las cuentas, como en la computadora (desktop/charge/charge.js): el
+   FB.openCharge({mode: "sale"|"account", total, totals, client, totalDisc, onCharged(r), …opciones})
+   r = {final, paid, change, invoiceA}. Opciones, para abrirla desde cualquier pantalla sin tocarla desde afuera:
+     title, subtitle            el título y el subtítulo («Cobrar el pedido N.º 0091»)
+     note, noteTone, noteIcon   una nota arriba del total (la seña ya descontada, los precios que cambiaron)
+     head                       algo más arriba del total (HTML o un elemento)
+     toSale(), toSaleText       el recuadro «Llevar a Vender» (10 · R17.8, R18.8): cierra la hoja y llama a toSale
+     hide: ["account"]          esconde medios de pago (la seña no va en cuenta corriente, 10 · R18.4); noAccount: true es lo mismo
+     unpaid: [{id, date, label, left, days}]   en la forma de cuenta, las ventas impagas de ese cliente
+     backToast                  lo que dice al cerrarla sin cobrar. Desde Vender: «Volviste a la venta…»; desde otra
+                                pantalla, nada (o el texto que se pase)
+     backLabel                  el botón de la izquierda del pie («Volver» en una venta, «Cancelar» en una cuenta) Las cuentas, como en la computadora (desktop/charge/charge.js): el
    recargo va sobre el total antes del redondeo y se redondea una sola vez al final (R5.5, R3.8).
    Estados: ?invoice=dni (el monto de ARCA baja a $ 50.000) · ?race=other (otra persona la cobró antes, R6.6). */
 (function () {
@@ -32,11 +41,13 @@
     var mode = o.mode || "sale", sale = mode === "sale";
     var T0 = o.total, client = o.client || null, t0 = o.totals || { roundable: T0, fixed: 0, sum: T0, td: 0, rounding: 0, count: 0 };
     var pre = t0.roundable + t0.fixed || T0;
-    var acct = sale ? null : { debt: client.debt, picked: [], unpaid: [
-      { id: "s1", date: "22/10", label: "Venta 0003-00011902", left: 40000, days: 47 },
-      { id: "s2", date: "14/11", label: "Venta 0003-00012088", left: 30000, days: 24 },
-      { id: "s3", date: "02/12", label: "Venta 0003-00012390", left: 15000, days: 6 }].filter(function (u, i) { return client.debt >= 85000 || i === 2; }) };
-    if (acct && client.debt < 85000) acct.unpaid[0].left = client.debt;
+    var hidden = (o.hide || []).concat(o.noAccount ? ["account"] : []);
+    var fromSale = ["sale", "charge"].indexOf(document.body.dataset.screen) >= 0;
+    var backToast = o.backToast !== undefined ? o.backToast : (sale && fromSale ? "Volviste a la venta: lo cargado en el cobro sigue ahí" : "");
+    /* Las ventas impagas: las del cliente, si se pasan; si no (Vender, con los clientes cortos de phone-data.js), una sola por lo que debe */
+    var acct = sale ? null : { debt: client.debt, picked: [], unpaid: (o.unpaid || client.unpaid || [{ id: "s1", date: "02/12", label: "Lo que debe", left: client.debt, days: client.late || 6 }])
+      .filter(function (u) { return u.left > 0; }).map(function (u) { return { id: u.id, date: u.date, label: u.label, left: u.left, days: u.days }; })
+      .sort(function (a, b) { return b.days - a.days; }) };
     var rows = [{ m: "cash", amount: T0, untouched: true, cuotas: 1, tendered: "" }];
     var inv = { a: false, cuit: "", padron: null, looking: false, dni: "", err: "" };
     if (sale && client && client.doc && client.doc.indexOf("CUIT") === 0) { inv.a = true; inv.cuit = client.doc.replace("CUIT ", ""); inv.padron = { name: client.name, address: "Calle 12 N.º 1450, La Plata", cond: "Responsable inscripto" }; }
@@ -60,15 +71,27 @@
         if (!client.account) return "No tiene la cuenta habilitada";
       }
       if (m.id === "balance" && (!sale || !client || !client.credit)) return "hide";
+      if (hidden.indexOf(m.id) >= 0) return "hide";
       return "";
     }
     function needDni() { return sale && !inv.a && sums().final >= ARCA && !(client && client.doc); }
 
     var body = FB.h('<div class="ch"><div data-top></div><div><div class="t-label" style="margin-bottom:8px">Cómo paga</div><div class="ch-methods" data-methods></div></div><div class="ch-pays" data-pays></div><div data-cov></div><div data-cc></div><div data-inv></div><div data-race></div></div>');
-    var s = FB.sheet({ title: sale ? "Cobrar" : "Cobrar la cuenta", subtitle: sale ? t0.count + " renglones · " + (client ? FB.esc(client.name) : "sin cliente") : FB.esc(client.name) + " · sin recargos ni factura", icon: sale ? "banknote" : "hand-coins", tone: "action", size: "full", body: body,
-      foot: '<button class="btn btn-plain" data-close>' + FB.icon("arrow-left", "icon-s") + (sale ? "Volver" : "Cancelar") + '</button><button class="btn btn-primary lg" data-a="charge"></button><div class="foot-why" data-why hidden></div>',
-      onClose: function (why) { if (why !== "charged" && sale) FB.toast("Volviste a la venta: lo cargado en el cobro sigue ahí", { icon: "arrow-left" }); } });
+    var s = FB.sheet({ title: o.title || (sale ? "Cobrar" : "Cobrar la cuenta"),
+      subtitle: o.subtitle || (sale ? (t0.count ? t0.count + (t0.count === 1 ? " renglón · " : " renglones · ") : "") + (client ? FB.esc(client.name) : "sin cliente") : FB.esc(client.name) + " · sin recargos ni factura"),
+      icon: sale ? "banknote" : "hand-coins", tone: "action", size: "full", body: body,
+      foot: '<button class="btn btn-plain" data-close>' + FB.icon("arrow-left", "icon-s") + (o.backLabel || (sale ? "Volver" : "Cancelar")) + '</button><button class="btn btn-primary lg" data-a="charge"></button><div class="foot-why" data-why hidden></div>',
+      onClose: function (why) { if (why !== "charged" && backToast) FB.toast(backToast, { icon: "arrow-left" }); } });
     var el = s.el;
+    /* Lo de arriba del total: la nota, lo que pase quien la abre y «Llevar a Vender» */
+    if (o.note || o.head || o.toSale) {
+      var head = FB.h('<div class="ch-head">' + (o.note ? '<div class="notice ' + (o.noteTone || "info") + '">' + FB.icon(o.noteIcon || "info", "icon") + '<span class="grow">' + o.note + "</span></div>" : "") +
+        (typeof o.head === "string" ? o.head : "") +
+        (o.toSale ? '<div class="ch-tosale"><span class="t-detail">' + (o.toSaleText || "¿Le cambiás algo antes de cobrar?") + '</span><button class="btn sm" data-tosale>' + FB.icon("shopping-cart", "icon-s") + "Llevar a Vender</button></div>" : "") + "</div>");
+      if (o.head && typeof o.head !== "string") head.appendChild(o.head);
+      body.insertBefore(head, body.firstChild); FB.decorate(head);
+      var tb = $("[data-tosale]", head); if (tb) tb.addEventListener("click", function () { s.close("charged"); setTimeout(o.toSale, 260); });
+    }
 
     function drawTop() {
       var box = $("[data-top]", el), x = sums();
@@ -248,7 +271,7 @@
     $('[data-a="charge"]', el).addEventListener("click", function () {
       var btn = this; if (reasons()) return;
       if (race && sale) {
-        FB.busy(btn, 700, null, function () { $("[data-race]", el).innerHTML = '<div class="notice error fade-in">' + FB.icon("users", "icon") + '<div class="grow"><b>Ya la cobró Lucía Ferreyra, a las 11:40,</b> en la computadora del mostrador. No se cobra dos veces.<div class="actions"><button class="btn sm" data-close>Volver a Vender</button></div></div></div>'; FB.decorate(el); $("[data-race] [data-close]", el).addEventListener("click", function () { s.close("cancel"); }); btn.disabled = true; });
+        FB.busy(btn, 700, null, function () { $("[data-race]", el).innerHTML = '<div class="notice error fade-in">' + FB.icon("users", "icon") + '<div class="grow"><b>Ya la cobró Lucía Ferreyra, a las 11:40,</b> en la computadora del mostrador. No se cobra dos veces.<div class="actions"><button class="btn sm" data-close>' + (fromSale ? "Volver a Vender" : "Volver") + '</button></div></div></div>'; FB.decorate(el); $("[data-race] [data-close]", el).addEventListener("click", function () { s.close("cancel"); }); btn.disabled = true; });
         return;
       }
       var x = sums();

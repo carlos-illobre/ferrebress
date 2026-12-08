@@ -12,10 +12,6 @@
    Expone window.PD. Los textos son los cortos del celular (00 · R3.2). */
 (function () {
   "use strict";
-  /* Los ids de este bloque, para que FB.go navegue entre ellos. Se borra cuando estén en ../ready.js (para el kit). */
-  window.FB_READY = (window.FB_READY || []).concat(["stock", "faulty", "to-buy", "purchase-orders", "purchase-order", "receive", "receive-goods", "purchase", "suppliers-debt", "supplier-account", "counts", "sectors", "count-review", "count-history"].filter(function (id) { return (window.FB_READY || []).indexOf(id) < 0; }));
-  /* Íconos de Lucide que el kit no trae (para pasar al kit) */
-  if (window.ICONS && !window.ICONS.circle) window.ICONS.circle = "<circle cx=\"12\" cy=\"12\" r=\"10\" />";
   var D = window.DEPOT;
   function FB() { return window.FB; }
   function money(n) { return FB().money(n); }
@@ -119,26 +115,8 @@
   /* ---------------- «Hay N» y «Sacar N» (09 · pantalla 3): la hoja del kit (common/stock-adjust.js) ---------------- */
   function openAdjust(pid, mode, o) { return D.openAdjust(pid, mode, o || {}); }
 
-  /* ---------------- Elegir de una lista, en una hoja ---------------- */
-  function pickFrom(o) {
-    var F = FB();
-    var body = F.h('<div class="stack">' + (o.intro ? '<p class="t-body" style="margin:0">' + o.intro + "</p>" : "") +
-      (o.search ? '<label class="search" for="pf-q">' + F.icon("search", "icon") + '<input id="pf-q" placeholder="' + o.search + '" autocomplete="off"></label>' : "") +
-      '<div class="list"><div class="menu-list" data-l></div></div></div>');
-    var s = F.sheet({ title: o.title, subtitle: o.subtitle, icon: o.icon || "list", size: o.items.length > 6 ? "tall" : "", body: body });
-    function paint(t) {
-      var n = F.$("[data-l]", s.el), w = D.norm(t || "");
-      var list = o.items.filter(function (it) { return !w || D.norm(it.label).indexOf(w) >= 0; });
-      n.innerHTML = list.map(function (it) {
-        return '<button class="menu-item" data-v="' + it.value + '">' + (it.icon ? F.icon(it.icon, "icon") : "") + '<span class="grow">' + it.label + (it.sub ? "<small>" + it.sub + "</small>" : "") + "</span>" +
-          (it.value === o.current ? '<span class="pill pine sm">' + (o.currentLabel || "El de ahora") + "</span>" : "") + (it.end || "") + "</button>";
-      }).join("") || '<div class="t-detail" style="padding:14px 16px">Nada con «' + F.esc(t) + "».</div>";
-      F.$$("[data-v]", n).forEach(function (b) { b.addEventListener("click", function () { var it = o.items.filter(function (x) { return String(x.value) === b.dataset.v; })[0]; s.close("pick"); if (o.onPick) setTimeout(function () { o.onPick(it); }, 60); }); });
-    }
-    paint("");
-    var q = F.$("#pf-q", s.el); if (q) q.addEventListener("input", function () { paint(q.value); });
-    return s;
-  }
+  /* ---------------- Elegir de una lista, en una hoja: la del kit (FB.pickFrom) ---------------- */
+  function pickFrom(o) { return FB().pickFrom(o); }
   function pickSector(o) {
     var items = D.sectors.map(function (s) { return { value: s.id, label: s.name, icon: "layout-grid" }; });
     if (o.allowNone !== false) items.push({ value: "", label: "Sin sector", icon: "ban" });
@@ -146,29 +124,8 @@
       onPick: function (it) { if (o.onPick) o.onPick(it.value ? D.sector(it.value) : null); } });
   }
 
-  /* ---------------- Una cantidad en una hoja (el mínimo, cerrar un fallado) ---------------- */
-  function askQty(o) {
-    var F = FB();
-    var body = F.h('<div class="stack-lg">' + (o.top || "") + '<div class="field"><label for="aq-n">' + o.label + '</label><div class="qty-big"><input id="aq-n" class="input num" inputmode="' + (o.unit === "un." ? "numeric" : "decimal") + '" enterkeyhint="done" autocomplete="off" placeholder="' + (o.placeholder || "") + '" value="' + (o.value != null ? String(o.value).replace(".", ",") : "") + '"><span class="unit">' + o.unit + '</span></div><div class="error-text" hidden></div>' + (o.help ? '<div class="help">' + o.help + "</div>" : "") + '</div><div data-calc></div>' + (o.extra || "") + "</div>");
-    var s = F.sheet({ title: o.title, subtitle: o.subtitle, icon: o.icon || "hash", tone: o.tone, body: body,
-      foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-primary lg" data-a="ok">' + F.icon("check", "icon") + '<span data-lab>' + (o.ok || "Listo") + "</span></button>" });
-    var inp = F.$("#aq-n", s.el), err = F.$(".error-text", s.el);
-    setTimeout(function () { inp.focus(); inp.select(); }, 320);
-    function check() {
-      var r = o.parse(inp.value);
-      err.hidden = true; inp.classList.remove("is-invalid");
-      if (r.error) { err.innerHTML = F.icon("circle-alert", "icon-s") + r.error; err.hidden = false; inp.classList.add("is-invalid"); }
-      if (o.calc) { var c = o.calc(r); F.$("[data-calc]", s.el).innerHTML = c || ""; F.decorate(F.$("[data-calc]", s.el)); }
-      if (o.label2) F.$("[data-lab]", s.el).textContent = o.label2(r);
-      return r;
-    }
-    inp.addEventListener("input", function () { if (inp.classList.contains("is-invalid") || o.calc) check(); });
-    if (o.calc || o.label2) check();
-    function ok() { var r = check(); if (r.error) { inp.focus(); return; } o.onOk(r, s); }
-    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } });
-    F.$('[data-a="ok"]', s.el).addEventListener("click", ok);
-    return s;
-  }
+  /* ---------------- Una cantidad en una hoja (el mínimo, cerrar un fallado): la del kit (FB.askQty) ---------------- */
+  function askQty(o) { return FB().askQty(o); }
 
   /* ---------------- La ficha, en la parte de stock (09 · pantalla 2) ---------------- */
   function openStock(pid, o) {
@@ -191,7 +148,7 @@
         (canMin ? '<button class="st-row" data-act="min" data-net>' : '<div class="st-row">') + '<span class="lbl">Mínimo</span><span class="val">' + (p.min != null ? F.qty(p.min, p.unit) : '<span class="t-muted">Sin mínimo</span>') + "</span>" + (canMin ? F.icon("chevron-right", "icon-s chev") + "</button>" : "</div>") +
         (p.box ? '<div class="st-row"><span class="lbl">Viene de a</span><span class="val">' + F.qty(p.box, p.unit) + (p.boxName ? " (" + p.boxName + ")" : "") + "</span></div>" : "") +
         '<button class="st-row" data-act="history"><span class="lbl" style="color:var(--ink);font-weight:700">' + F.icon("history", "icon-s") + " Historia del stock</span>" + F.icon("chevron-right", "icon-s chev") + "</button></div>" +
-        '<button class="btn btn-plain block" data-go="products">' + F.icon("external-link", "icon-s") + "Ver la ficha completa</button></div>";
+        '<button class="btn btn-plain block" data-go="products"' + (window.PDATA && window.PDATA.product(p.id) ? ' data-query="p=' + p.id + '"' : "") + ">" + F.icon("external-link", "icon-s") + "Ver la ficha completa</button></div>";
       pg.body.innerHTML = html;
       F.decorate(pg.body);
       var b;

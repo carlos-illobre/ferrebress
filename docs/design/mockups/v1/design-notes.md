@@ -305,14 +305,22 @@ la maqueta los muestra. Lo que sigue es lo que quedó de la primera vuelta.
 La misma aplicación en un teléfono de 390 × 844, con una mano y sin teclado. Las reglas, los ids
 y las personas son los de la computadora; cambian la forma y el largo de los textos (00 · R3.2:
 resumidos). Las pantallas están en `phone/<id>/index.html`, con su `screenshot.png` (390 × 844), y
-las hechas se anotan en `phone/ready.js`. Las piezas, a la vista, en `common/phone.html`
-(`common/phone-screenshot.png`).
+las hechas se anotan en `phone/ready.js` (las 58). Las piezas, a la vista, en `common/phone.html`
+(`common/phone-screenshot.png`). Las notas de cada bloque de pantallas, en `notes/phone-*.md`; las
+reglas que no ayudan en el celular, juntas, en `review.md` («El celular»).
 
 ### El sistema
 
 - **El kit es propio y no carga `v1.css`:** `common/phone.css` (estilos), `common/phone-frame.js`
-  (el marco, las capas, el lector, los estados) y `common/phone-data.js` (`window.PDATA`: productos,
-  proveedores, clientes, sectores y la cuenta del precio). Los colores y las variables tienen los
+  (el marco, las capas, el lector, los estados, las piezas) y `common/phone-data.js`.
+- **Una sola fuente de datos:** `common/phone-data.js` tiene el catálogo entero (`window.CAT`: los
+  proveedores con sus condiciones, las listas, los productos con sus renglones de costo, ofertas,
+  dólar, combos y servicios, y la cuenta del precio) y, sobre él, `window.PDATA` (la forma corta que
+  usan las pantallas: productos, proveedores, clientes, sectores, códigos, `calc`). Productos,
+  Duplicados, las listas y el proveedor leen lo mismo; los proveedores del depósito
+  (`phone/stock/depot-data.js`) salen de `CAT` (mismo nombre, teléfono, plazo y vendedor). «Ver la
+  ficha» abre el producto que corresponde: `data-go="products" data-query="p=<id>"` (o
+  `FB.go(id, how, query)`) lleva a `../products/index.html?p=<id>`. Los colores y las variables tienen los
   mismos nombres y valores que `v1.css`: un cambio de paleta se hace en los dos archivos. Se separó
   para que el celular no se rompa cuando cambia la computadora; al programar, la paleta es una sola.
   Reusa sin cambios `icons.js`, `photos/`, las fuentes, `stock-adjust.js` y `whatsapp.js`; los
@@ -328,14 +336,42 @@ las hechas se anotan en `phone/ready.js`. Las piezas, a la vista, en `common/pho
   arriba del menú.
 - **Piezas:** botones (primario, oscuro, suave, plano, peligro, ícono), píldoras, filtros en fila
   que se corre, segmentado, campos con su error en el lugar, cantidad con − y +, buscador con botón
-  adentro (la foto), listas con miniatura, tarjetas, avisos, vacío y esqueleto de carga.
+  adentro (la foto), listas con miniatura, tarjetas, avisos, vacío y esqueleto de carga. En los
+  campos con «$» o «%» y en el buscador, el contorno del foco es el del recuadro, no el del campo de
+  adentro (no se pisan).
+- **Piezas que repitieron los bloques, ahora del kit** (todas a la vista en `common/phone.html`):
+  - la **barra de abajo con dos botones** o con buscador y botón: `.bar-row` dentro de
+    `#action-bar` (los botones `grow` se reparten el ancho; `.btn-icon` queda cuadrado);
+  - la **barra de pasos**: numerada, `FB.steps(["El otro", "Cuál queda", "Cómo queda"], i)`, con
+    `.step-title` para el título de cada paso; o en segmentos que se llenan,
+    `FB.track(n, i, atributos)` (un botón: tocarla abre «Ir a un paso»). `FB.stepIn(el, dir)` hace
+    entrar el paso de costado (hacia adelante desde la derecha; hacia atrás, desde la izquierda);
+  - **«Elegí de la lista»**: `FB.pickFrom({title, icon, intro, search, items, current, onPick})`, una
+    hoja con buscador y «El de ahora» en lo elegido (sectores, proveedores, motivos);
+  - la **hoja de una cantidad**: `FB.askQty({title, label, unit, value, parse, calc, label2, onOk})`,
+    el número grande con su unidad, el error en el lugar y la cuenta debajo (el mínimo, cerrar un
+    fallado);
+  - las **opciones con radio**, en tres formas: tarjetas que se tocan (`.opts > .opt`, con
+    `.radio`), tarjetas con su radio de verdad (`.choice`) y una lista agrupada
+    (`.options > .option`, como los motivos de un retiro);
+  - el **menú que reemplaza al select**: `FB.chooseButton({label})` arma el botón con la flecha y
+    `FB.choose({title, options, current, onPick})` abre la hoja con «Ahora» en lo elegido (el
+    redondeo, el modelo de la IA);
+  - la **tarjeta de un número** con sus comparaciones: `FB.kpi({label, icon, value, explain, sub,
+    cmp, go, tone, wide})` dentro de `.kpis`, y `FB.compare([[ahora, antes, "1 al 8 nov."], …],
+    subirEsBueno)`, que pone la flecha, el porcentaje y el color (verde si mejora, rojo si empeora);
+  - la **barra del período**: `FB.periodBar({options, current, against, stamp, fixed})`: Hoy ·
+    Semana · Mes · Año · Rango, contra qué se compara y de qué hora son los números;
+  - la **tostada con dos botones**: `FB.toast(texto, {undo, action})` (o `actions: [...]`): el texto
+    arriba y los dos botones abajo, a lo ancho.
 - **Lo que se abre:** la **hoja** sube desde abajo, se cierra arrastrándola, con la X o con el atrás
   del teléfono; es lo que en la computadora es un diálogo (`FB.dialog` y `FB.popover` del kit de la
   computadora caen acá, así `stock-adjust.js` y `whatsapp.js` andan sin tocarlos). La **página** entra
   desde la derecha y empuja la pantalla de abajo (la ficha del producto, la historia, unir); «‹
   atrás» vuelve donde se estaba. El **menú «…»** (00 · R2.14) es una hoja con las acciones
   secundarias: existe en el celular aunque no haya teclado, en cada renglón, en cada ficha y en la
-  pantalla. La **tostada** va arriba de la barra de acción, con «Deshacer» 5 s. Cada capa suma un
+  pantalla. La **tostada** va arriba de la barra de acción, con «Deshacer» 5 s. Lo que se guardó
+  se ilumina un momento (`flash-ok`, solo opacidad). Cada capa suma un
   paso al historial: el atrás del teléfono cierra la de arriba (03 · R10.7).
 - **El lector** (`FB.scanner`): cámara a pantalla completa, el recuadro, la línea que barre, lo leído
   en una tarjeta arriba (con sus botones cuando hay que decidir algo, como «Encontrado sin producto»
@@ -381,10 +417,14 @@ las hechas se anotan en `phone/ready.js`. Las piezas, a la vista, en `common/pho
   Se guarda en `sessionStorage` (`fb-v1-phone-state`), así sigue al navegar.
 - **Cómo se arma una pantalla:** `<body data-screen="<id>" data-part data-tab data-title>` (más
   `data-back="Conteos|counts"`, `data-perm`, `data-offline="works"`); un `<template id="header-actions">`,
-  un `<template id="action-bar">` y un `<main id="screen">`; los scripts: `icons.js`,
+  un `<template id="action-bar">` y un `<main id="screen">`. Al armar el marco, lo de adentro de
+  `main#screen` pasa a una `section.screen` (con las clases que tenía `main`) y `#screen` deja de
+  existir: los estilos y el código de una pantalla apuntan a `.screen`, no a `#screen`. Una página
+  (`FB.page`) sin título deja todo el ancho a la vuelta («‹ Proveedores»), que se corta con
+  «…» y no parte la palabra. Los scripts: `icons.js`,
   `phone-data.js`, `../ready.js`, los de la pantalla y `phone-frame.js` al final. La pantalla espera
   `fb:ready` y usa `FB` (`sheet`, `page`, `menu`, `toast`, `scanner`, `explain`, `busy`, `can`,
-  `addState`, `on`). `data-go="<id>"` navega a `../<id>/index.html`; si el id no está en
+  `addState`, `on` y las piezas de arriba). `data-go="<id>"` navega a `../<id>/index.html`; si el id no está en
   `phone/ready.js`, una tostada lo dice y no se va.
 
 ### Por pantalla
@@ -404,7 +444,14 @@ las hechas se anotan en `phone/ready.js`. Las piezas, a la vista, en `common/pho
   por medio con su importe, cuotas y recargo; «Paga con» y el vuelto en efectivo; una franja que dice
   si está cubierto; la factura B o A con el CUIT y el padrón; abajo «Volver» y «Cobrar $ N». En su
   forma de cuenta (13 · pantalla 4, el mismo diálogo): el importe, «Debe / Este pago / Sigue
-  debiendo», las ventas que salda y el recibo.
+  debiendo», las ventas impagas **de ese cliente** (las que se le pasan, de la más vieja) y el
+  recibo. `FB.openCharge` acepta, para abrirla desde cualquier pantalla sin tocarla desde afuera:
+  `title` y `subtitle` («Cobrar el pedido N.º 0091»), una nota arriba del total (`note`,
+  `noteTone`, `noteIcon`), «Llevar a Vender» (`toSale`, 10 · R17.8 y R18.8), esconder medios
+  (`hide: ["account"]`: la seña no va en cuenta corriente, 10 · R18.4), las ventas impagas
+  (`unpaid`) y lo que dice al cerrarla sin cobrar: desde Vender, «Volviste a la venta…»; desde una
+  lista (presupuestos, pedidos, clientes), nada. Presupuestos y Pedidos de clientes la abren así
+  (`SC.charge` solo le pasa las opciones).
 - **`send-invoice` (Mandar la factura):** hoja con la venta, su estado, cuál comprobante (si hay
   varios), el WhatsApp (el del cliente, cambiable solo esta vez), la vista del mensaje, «PDF» y
   «Abrir WhatsApp». Pendiente se habilita sola; rechazada dice dónde se corrige.
@@ -436,6 +483,9 @@ las hechas se anotan en `phone/ready.js`. Las piezas, a la vista, en `common/pho
   revisar y descartar se apagan. Estados: sector vacío, renglones perdidos al volver la conexión.
 
 ### Reglas que no ayudan en el celular
+
+Las de todos los bloques, juntas y con su propuesta, en `review.md` («El celular»). Las de las
+primeras cinco pantallas:
 
 - **Vender tiene demasiadas acciones para una pantalla de teléfono:** cliente, espera,
   presupuesto, ítem libre, descuentos, no llevó, pasar a la caja, cobrar la cuenta. Todo lo

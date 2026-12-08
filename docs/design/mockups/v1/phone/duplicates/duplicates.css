@@ -59,8 +59,4 @@
 .foot-stack { display: grid; width: 100%; }
 .foot-row { display: flex; gap: 8px; }
 .foot-row > .btn { flex: 1; }
-/* La tostada con dos botones («Deshacer» y «Ver la ficha»): el texto arriba, los botones abajo */
-.toast:has(.btn + .btn) { flex-wrap: wrap; }
-.toast:has(.btn + .btn) > span:not(.ok) { flex: 1 1 calc(100% - 40px); }
-.toast:has(.btn + .btn) > .btn { flex: 1; }
 .cmp-why .motive { justify-self: start; }

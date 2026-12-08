@@ -19,8 +19,8 @@
     client: q0.get("client") ? D.CLIENTS.filter(function (c) { return c.id === q0.get("client"); })[0] || null : null,
     totalDisc: 0,
     holds: [
-      { time: "10:42", who: "Lucía Ferreyra", client: null, lines: [{ pid: "lamp", qty: 4 }, { pid: "bits", qty: 1 }, { pid: "wrench", qty: 1 }], total: 24000 },
-      { time: "11:05", who: "Tomás Rivas", client: D.CLIENTS[0], lines: [{ pid: "paint", qty: 1 }, { pid: "tape", qty: 1 }], total: 49000 }
+      { time: "10:42", who: "Lucía Ferreyra", client: null, lines: [{ pid: "lamp", qty: 4 }, { pid: "bits", qty: 1 }, { pid: "wrench", qty: 1 }], total: 32000 },
+      { time: "11:05", who: "Tomás Rivas", client: D.CLIENTS[0], lines: [{ pid: "paint", qty: 1 }, { pid: "tape", qty: 1 }], total: 65000 }
     ],
     passed: [],
     last: scenario === "charged" ? { time: "11:32", total: 27000, change: 3000, invoice: { type: "B", number: "0003-00012457", status: "emitida" }, client: null } : null,

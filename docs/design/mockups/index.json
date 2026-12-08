@@ -774,6 +774,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/users/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/users/index.html"
     }
    ]
   },
@@ -786,6 +791,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/roles/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/roles/index.html"
     }
    ]
   },
@@ -798,6 +808,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/device-settings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/device-settings/index.html"
     }
    ]
   },
@@ -810,6 +825,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/audit-log/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/audit-log/index.html"
     }
    ]
   },
@@ -822,6 +842,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/audit-tape/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/audit-tape/index.html"
     }
    ]
   },
@@ -834,6 +859,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/administration/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/administration/index.html"
     }
    ]
   },
@@ -846,6 +876,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/anomalies/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/anomalies/index.html"
     }
    ]
   },
@@ -858,6 +893,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/list-files/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/list-files/index.html"
     }
    ]
   },
@@ -870,6 +910,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/ai-settings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/ai-settings/index.html"
     }
    ]
   },
@@ -882,6 +927,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/readers/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/readers/index.html"
     }
    ]
   },
@@ -894,6 +944,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/products/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/products/index.html"
     }
    ]
   },
@@ -906,6 +961,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/duplicates/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/duplicates/index.html"
     }
    ]
   },
@@ -918,6 +978,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/price-lists/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/price-lists/index.html"
     }
    ]
   },
@@ -930,6 +995,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/price-list-review/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/price-list-review/index.html"
     }
    ]
   },
@@ -942,6 +1012,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/supplier/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/supplier/index.html"
     }
    ]
   },
@@ -954,6 +1029,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/own-list/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/own-list/index.html"
     }
    ]
   },
@@ -966,6 +1046,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/stock/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/stock/index.html"
     }
    ]
   },
@@ -978,6 +1063,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/faulty/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/faulty/index.html"
     }
    ]
   },
@@ -990,6 +1080,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/sale/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/sale/index.html"
     }
    ]
   },
@@ -1002,6 +1097,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/charge/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/charge/index.html"
     }
    ]
   },
@@ -1014,6 +1114,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/send-invoice/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/send-invoice/index.html"
     }
    ]
   },
@@ -1026,6 +1131,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/today-sales/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/today-sales/index.html"
     }
    ]
   },
@@ -1038,6 +1148,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/quotes/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/quotes/index.html"
     }
    ]
   },
@@ -1050,6 +1165,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/customer-orders/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/customer-orders/index.html"
     }
    ]
   },
@@ -1062,6 +1182,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/not-sold/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/not-sold/index.html"
     }
    ]
   },
@@ -1074,6 +1199,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/free-items/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/free-items/index.html"
     }
    ]
   },
@@ -1086,6 +1216,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/to-buy/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/to-buy/index.html"
     }
    ]
   },
@@ -1098,6 +1233,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/purchase-orders/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/purchase-orders/index.html"
     }
    ]
   },
@@ -1110,6 +1250,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/purchase-order/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/purchase-order/index.html"
     }
    ]
   },
@@ -1122,6 +1267,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/receive/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/receive/index.html"
     }
    ]
   },
@@ -1134,6 +1284,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/receive-goods/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/receive-goods/index.html"
     }
    ]
   },
@@ -1146,6 +1301,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/purchase/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/purchase/index.html"
     }
    ]
   },
@@ -1158,6 +1318,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/suppliers-debt/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/suppliers-debt/index.html"
     }
    ]
   },
@@ -1170,6 +1335,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/supplier-account/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/supplier-account/index.html"
     }
    ]
   },
@@ -1182,6 +1352,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/tickets/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/tickets/index.html"
     }
    ]
   },
@@ -1194,6 +1369,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/ticket/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/ticket/index.html"
     }
    ]
   },
@@ -1206,6 +1386,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/all-tickets/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/all-tickets/index.html"
     }
    ]
   },
@@ -1218,6 +1403,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/unreported-errors/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/unreported-errors/index.html"
     }
    ]
   },
@@ -1230,6 +1420,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/customers/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/customers/index.html"
     }
    ]
   },
@@ -1242,6 +1437,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/customer/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/customer/index.html"
     }
    ]
   },
@@ -1254,6 +1454,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/to-remember/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/to-remember/index.html"
     }
    ]
   },
@@ -1266,6 +1471,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/cash-register/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/cash-register/index.html"
     }
    ]
   },
@@ -1278,6 +1488,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/close-register/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/close-register/index.html"
     }
    ]
   },
@@ -1290,6 +1505,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/register-closings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/register-closings/index.html"
     }
    ]
   },
@@ -1302,6 +1522,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/overview/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/overview/index.html"
     }
    ]
   },
@@ -1314,6 +1539,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/business-sales/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/business-sales/index.html"
     }
    ]
   },
@@ -1326,6 +1556,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/business-purchases/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/business-purchases/index.html"
     }
    ]
   },
@@ -1338,6 +1573,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/inventory/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/inventory/index.html"
     }
    ]
   },
@@ -1350,6 +1590,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/expenses/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/expenses/index.html"
     }
    ]
   },
@@ -1362,6 +1607,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/accountant/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/accountant/index.html"
     }
    ]
   },
@@ -1374,6 +1624,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/counts/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/counts/index.html"
     }
    ]
   },
@@ -1386,6 +1641,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/sectors/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/sectors/index.html"
     }
    ]
   },
@@ -1398,6 +1658,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/count/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/count/index.html"
     }
    ]
   },
@@ -1410,6 +1675,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/count-review/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/count-review/index.html"
     }
    ]
   },
@@ -1422,6 +1692,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/count-history/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/count-history/index.html"
     }
    ]
   },
@@ -1434,6 +1709,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/processes/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/processes/index.html"
     }
    ]
   },
@@ -1446,6 +1726,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/process/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/process/index.html"
     }
    ]
   },
@@ -1458,6 +1743,11 @@
      "device": "desktop",
      "name": "Versión 1",
      "path": "mockups/v1/desktop/process-editor/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1",
+     "path": "mockups/v1/phone/process-editor/index.html"
     }
    ]
   }

@@ -11,9 +11,6 @@
    Se carga antes de phone-frame.js. */
 (function () {
   "use strict";
-  /* Mientras phone/ready.js no las sume, las pantallas de este bloque se conocen entre sí. */
-  var BLOCK = ["cash-register", "close-register", "register-closings", "overview", "business-sales", "business-purchases", "inventory", "expenses", "accountant"];
-  window.FB_READY = (window.FB_READY || []).concat(BLOCK.filter(function (id) { return (window.FB_READY || []).indexOf(id) < 0; }));
   var q = new URLSearchParams(location.search);
   var KEY = "fb-v1-phone-business";
   function load() { try { return JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
@@ -318,27 +315,15 @@
 
   /* ---------------- Las piezas del celular ---------------- */
   // La comparación de un número (R10.2): cuánto subió o bajó, y contra qué
-  function deltaHtml(cur, other, goodUp) {
-    if (other == null || !other) return '<span class="bz-delta none">sin datos</span>';
-    var ch = (cur - other) / Math.abs(other);
-    if (Math.abs(ch) < 0.0005) return '<span class="bz-delta">igual</span>';
-    var up = ch > 0, good = goodUp === undefined ? null : (up === goodUp);
-    return '<span class="bz-delta ' + (good === null ? "" : good ? "good" : "bad") + '">' + FB.icon(up ? "trending-up" : "trending-down", "icon-s") + (up ? "+" : "−") + B.pct(Math.abs(ch)) + "</span>";
-  }
+  /* La tarjeta de número, sus comparaciones y la barra del período son del kit (FB.kpi, FB.delta, FB.compare, FB.periodBar) */
+  function deltaHtml(cur, other, goodUp) { return FB.delta(cur, other, goodUp, B.pct); }
   B.delta = deltaHtml;
   B.cmp = function (cur, prev, year, o) {
     o = o || {}; var P = B.compute.last ? B.compute.last.P : periodInfo();
-    var line = function (val, label) { return '<div class="bz-cmp-line">' + deltaHtml(cur, val, o.goodUp) + '<span class="vs">' + label + "</span></div>"; };
-    return '<div class="bz-cmp">' + line(prev, P.prevShort) + (P.sameAsYear ? "" : line(year, P.yearShort)) + "</div>";
+    return FB.compare([[cur, prev, P.prevShort], P.sameAsYear ? null : [cur, year, P.yearShort]], o.goodUp, B.pct);
   };
   // El número: se toca y dice de dónde sale (00 · R8.1); si tiene adónde ir, lo dice abajo
-  B.kpi = function (o) {
-    return '<div class="bz-kpi' + (o.tone ? " tone-" + o.tone : "") + (o.apart ? " apart" : "") + (o.wide ? " wide" : "") + '">' +
-      '<span class="k-label">' + (o.icon ? FB.icon(o.icon, "icon-s") : "") + o.label + "</span>" +
-      '<button class="k-value num"' + (o.explain ? ' data-explain="' + o.explain + '"' : "") + '><span class="' + (o.explain ? "explain" : "") + '">' + o.value + "</span>" + (o.small ? "<small>" + o.small + "</small>" : "") + "</button>" +
-      (o.sub ? '<span class="k-sub">' + o.sub + "</span>" : "") + (o.cmp || "") +
-      (o.go ? '<button class="k-go" data-goto="' + o.go + '">' + (o.goLabel || "Ver") + FB.icon("chevron-right", "icon-s") + "</button>" : "") + "</div>";
-  };
+  B.kpi = function (o) { return FB.kpi(o); };
   // La tarjeta con una tabla: cada tabla se baja como planilla (R9.8)
   B.tcard = function (o) {
     return '<section class="card bz-card" data-table="' + o.id + '" data-table-name="' + FB.esc(o.title) + '">' +
@@ -372,14 +357,9 @@
   function barHtml(opts) {
     var P = periodInfo();
     var seg = [["today", "Hoy"], ["week", "Semana"], ["month", "Mes"], ["year", "Año"], ["range", "Rango"]]; // 00 · R3.2: la forma corta
-    var left;
-    if (opts.fixed) left = '<div class="bz-fixed">' + FB.icon("calendar", "icon-s") + opts.fixed + "</div>";
-    else if (opts.month) left = typeof opts.month === "function" ? opts.month() : opts.month;
-    else left = '<div class="segmented block bz-periods" role="radiogroup" aria-label="Período">' + seg.map(function (s) {
-      return '<button class="' + (P.id === s[0] ? "is-selected" : "") + '" data-period="' + s[0] + '" role="radio" aria-checked="' + (P.id === s[0]) + '">' + s[1] + "</button>";
-    }).join("") + "</div>" +
-      '<div class="bz-against"><b>' + cap(P.id === "today" ? "hoy" : P.id === "year" ? "del 1/1 a hoy" : fmtShort(P.cur[0], P.cur[1])) + "</b> · contra " + P.prevShort + (P.sameAsYear ? "" : " y " + P.yearShort) + "</div>";
-    return '<div class="bz-bar">' + left + '<div class="bz-stamp">' + FB.icon("clock", "icon-s") + "Números de las " + B.stamp + " · no se actualizan solos</div></div>";
+    var left = opts.fixed ? null : opts.month ? (typeof opts.month === "function" ? opts.month() : opts.month) : null;
+    return FB.periodBar({ options: seg, current: P.id, fixed: opts.fixed, left: left, stamp: "Números de las " + B.stamp + " · no se actualizan solos",
+      against: "<b>" + cap(P.id === "today" ? "hoy" : P.id === "year" ? "del 1/1 a hoy" : fmtShort(P.cur[0], P.cur[1])) + "</b> · contra " + P.prevShort + (P.sameAsYear ? "" : " y " + P.yearShort) });
   }
   function openRange() {
     var s = FB.sheet({ icon: "calendar", title: "Rango", subtitle: "Día, mes y año",
@@ -418,11 +398,11 @@
   }
   function paint(anim) {
     var D = B.compute.last = B.compute();
-    var barEl = FB.$(".bz-bar", root); var nb = FB.h(barHtml(opts)); barEl.replaceWith(nb);
+    var barEl = FB.$(".period-bar", root); var nb = FB.h(barHtml(opts)); barEl.replaceWith(nb);
     wireBar();
     if (B.data === "loading") {
       body.innerHTML = '<div class="bz-loading"><span class="spinner"></span><span class="grow">Calculando ' + (opts.what || "los números") + "… la primera vez del día tarda unos segundos</span></div>" +
-        '<div class="bz-kpis"><div class="skeleton" style="height:118px;border-radius:16px"></div><div class="skeleton" style="height:118px;border-radius:16px"></div></div><div class="skeleton" style="height:220px;border-radius:16px;margin-top:12px"></div>';
+        '<div class="kpis"><div class="skeleton" style="height:118px;border-radius:16px"></div><div class="skeleton" style="height:118px;border-radius:16px"></div></div><div class="skeleton" style="height:220px;border-radius:16px;margin-top:12px"></div>';
     } else render(body, D);
     if (anim) { body.classList.remove("fade-in"); void body.offsetWidth; body.classList.add("fade-in"); }
     FB.decorate(root);
@@ -475,7 +455,7 @@
       var ab = FB.$(".ph-actionbar"); if (ab) ab.innerHTML = "";
       return;
     }
-    root = FB.h('<div class="bz"><div class="bz-bar"></div><div class="bz-body"></div></div>');
+    root = FB.h('<div class="bz"><div class="period-bar"></div><div class="bz-body"></div></div>');
     section.appendChild(root);
     body = FB.$(".bz-body", root);
     paint(false);

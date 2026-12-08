@@ -1,15 +1,7 @@
 /* Cómo va el negocio en el celular (14 · pantallas 7 a 12): lo que comparten las seis pestañas. Lo demás es del kit. */
 :root { --series-sales: #1E8A6A; --series-profit: #C27C12; --series-prev: #CEC8BA; }
 
-/* El período: una fila que se corre, contra qué se compara y de qué hora son los números */
-.bz-bar { display: grid; gap: 8px; margin-bottom: 14px; }
-.bz-periods { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); scroll-behavior: smooth; }
-.bz-periods::-webkit-scrollbar { display: none; }
-.bz-periods .chip { flex: none; }
-.bz-against { font-size: 13.5px; font-weight: 600; color: var(--text-2); line-height: 18px; margin: 0 2px; }
-.bz-against b { color: var(--ink); font-weight: 750; }
-.bz-stamp { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--text-3); margin: 0 2px; }
-.bz-fixed { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--sunken); font-weight: 700; font-size: 14.5px; }
+/* El período: la barra es del kit (FB.periodBar); acá, el mes del contador y la carga */
 .bz-month { display: flex; gap: 8px; align-items: center; }
 .bz-month .chip { flex: 1; justify-content: space-between; height: 44px; font-size: 15px; }
 .bz.is-loading .bz-body { opacity: .45; transition: opacity var(--time) var(--ease); }
@@ -17,30 +9,7 @@
 .bz-loading .spinner { position: static; }
 
 /* Los números */
-.bz-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-.bz-kpi { display: grid; align-content: start; gap: 4px; padding: 12px 14px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-1); min-width: 0; }
-.bz-kpi.wide { grid-column: 1 / -1; }
-.bz-kpi .k-label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-2); }
-.bz-kpi .k-label .icon-s { color: var(--text-3); }
-.bz-kpi .k-value { justify-self: start; text-align: left; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -.02em; border-radius: 8px; overflow-wrap: anywhere; }
-.bz-kpi.wide .k-value { font-size: 28px; line-height: 34px; }
-.bz-kpi .k-value small { font-size: 14px; font-weight: 700; color: var(--text-2); margin-left: 6px; letter-spacing: 0; }
-.bz-kpi .k-sub { font-size: 12.5px; line-height: 16px; font-weight: 600; color: var(--text-3); }
-.bz-kpi.apart { background: transparent; border-style: dashed; box-shadow: none; }
-.bz-kpi.tone-urgent .k-value { color: var(--urgent-text); }
-.bz-kpi.tone-error .k-value { color: var(--error-text); }
-.bz-kpi.tone-success .k-value { color: var(--success-text); }
-.bz-kpi .k-go { justify-self: start; display: inline-flex; align-items: center; gap: 2px; min-height: 32px; margin: 2px -6px -6px; padding: 0 6px; border-radius: 8px; font-size: 13.5px; font-weight: 750; color: var(--pine-text); }
-.bz-kpi .k-go:active { background: var(--sunken); }
 .explain { text-decoration: underline dotted var(--border-strong); text-underline-offset: 5px; text-decoration-thickness: 2px; }
-.bz-cmp { display: grid; gap: 2px; margin-top: 2px; }
-.bz-cmp-line { display: flex; align-items: center; gap: 6px; font-size: 12.5px; line-height: 16px; min-width: 0; }
-.bz-cmp-line .vs { color: var(--text-3); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bz-delta { display: inline-flex; align-items: center; gap: 3px; font-weight: 800; color: var(--text-2); white-space: nowrap; }
-.bz-delta .icon-s { width: 14px; height: 14px; }
-.bz-delta.good { color: var(--success-text); }
-.bz-delta.bad { color: var(--error-text); }
-.bz-delta.none { color: var(--text-3); font-weight: 650; }
 
 /* Las tarjetas con tabla */
 .bz-card { margin-bottom: 12px; overflow: hidden; }
@@ -135,8 +104,6 @@ button.bz-r:active { background: var(--pressed); }
 .bz-doc.total { background: var(--background); }
 
 @media (prefers-reduced-motion: reduce) { .bz-chart .bars, .bz-r.is-new { animation: none !important; } }
-.segmented.bz-periods { margin: 0; padding: 3px; overflow: visible; }
-.segmented.bz-periods > button { padding: 0 4px; font-size: 14.5px; min-height: 40px; }
 .bz-out { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; margin-bottom: 12px; text-align: left; color: var(--text-3); }
 .bz-out .grow { flex: 1; min-width: 0; color: var(--ink); }
 .bz-out b { display: block; font-size: 15.5px; font-weight: 750; }

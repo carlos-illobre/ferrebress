@@ -83,7 +83,7 @@
       html += B.empty("chart-column", "No hubo ventas " + (P.id === "today" ? "hoy" : "en el período"), "Elegí otro período. Lo que se debe y lo invertido se ven igual.", '<div class="row-flex"><button class="btn" data-pick="month">Este mes</button><button class="btn" data-pick="year">Este año</button></div>');
     } else {
       html += '<div class="bz-words"><span class="ico">' + FB.icon("sparkles", "icon-s") + "</span><ul>" + sentences(D).map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div>";
-      html += '<div class="bz-kpis">' +
+      html += '<div class="kpis">' +
         B.kpi({ wide: true, label: "Total vendido", icon: "receipt", value: FB.money(s.total), explain: "total", go: "business-sales", goLabel: "Ventas", cmp: B.cmp(s.total, D.salesPrev && D.salesPrev.total, D.salesYear && D.salesYear.total, { goodUp: true }) }) +
         B.kpi({ label: "Ventas", icon: "shopping-cart", value: FB.thousands(s.count), explain: "count", cmp: B.cmp(s.count, D.salesPrev && D.salesPrev.count, D.salesYear && D.salesYear.count, { goodUp: true }) }) +
         B.kpi({ label: "Promedio", icon: "calculator", value: FB.money(s.avg), explain: "avg", cmp: B.cmp(s.avg, D.salesPrev && D.salesPrev.avg, D.salesYear && D.salesYear.avg, { goodUp: true }) }) + "</div>";

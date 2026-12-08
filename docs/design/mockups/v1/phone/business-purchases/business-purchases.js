@@ -19,11 +19,11 @@
 
   B.mount(function (body, D) {
     var R = rows(D), P = D.P, bought = B.sum(R, "bought");
-    var html = '<div class="bz-section"><h2>En el período</h2></div><div class="bz-kpis">' +
+    var html = '<div class="bz-section"><h2>En el período</h2></div><div class="kpis">' +
       B.kpi({ label: "Comprado", icon: "truck", value: FB.money(bought), explain: "bought", sub: bought ? "De " + R.filter(function (r) { return r.bought; }).length + " proveedores" : "Sin compras", go: "suppliers-debt", goLabel: "Proveedores" }) +
       B.kpi({ label: "Pagos hechos", icon: "wallet", value: FB.money(B.sum(R, "paid")), explain: "paid", sub: "Efectivo, transferencia y cheque", go: "suppliers-debt", goLabel: "Proveedores" }) + "</div>";
     if (!bought) html += '<div class="notice info">' + FB.icon("info", "icon") + '<div class="grow">No hubo compras en el período. La deuda se ve igual.</div></div>';
-    html += '<div class="bz-section"><h2>A hoy</h2><p>No depende del período</p></div><div class="bz-kpis">' +
+    html += '<div class="bz-section"><h2>A hoy</h2><p>No depende del período</p></div><div class="kpis">' +
       B.kpi({ wide: true, label: "Deuda con proveedores", icon: "landmark", value: FB.money(B.sum(D.debt, "debt")), explain: "debt", go: "suppliers-debt", goLabel: "Proveedores" }) +
       B.kpi({ label: "Vence en 7 días", icon: "clock", value: FB.money(B.sum(D.debt, "d7")), explain: "d7", tone: "urgent" }) +
       B.kpi({ label: "Vence en 30 días", icon: "calendar", value: FB.money(B.sum(D.debt, "d30")), explain: "d30", sub: "Incluye los 7" }) +

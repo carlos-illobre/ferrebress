@@ -48,7 +48,7 @@
 .mock-shot .body b.tap { background: #2b2b2b; }
 .mock-shot .tag { position: absolute; right: 6px; bottom: 6px; }
 .gone { display: flex; gap: 10px; align-items: center; padding: 12px; border-radius: 12px; background: var(--sunken); color: var(--text-2); font-weight: 650; font-size: 14px; }
-.steps { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 14.5px; }
+.last-steps { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 14.5px; }
 .thread { display: grid; gap: 10px; }
 .event { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; color: var(--text-2); font-weight: 650; line-height: 18px; padding: 0 4px; }
 .event .icon-s { flex: none; margin-top: 1px; }

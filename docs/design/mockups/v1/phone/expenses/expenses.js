@@ -68,14 +68,14 @@
     if (B.data === "empty") { emptyMode(); D = B.compute.last = B.compute(); }
     if (canLoad && PROPOSED.length) html += proposedHtml();
     if (profit) {
-      html += '<div class="bz-kpis">' +
+      html += '<div class="kpis">' +
         B.kpi({ wide: true, label: "Gastos del período", icon: "wallet", value: FB.money(D.expenses), explain: "exp-total", cmp: B.cmp(D.expenses, D.expensesPrev, D.expensesYear, { goodUp: false }) }) +
         B.kpi({ label: "Resultado", icon: "scale", value: B.money2(D.result), explain: "result", tone: D.result >= 0 ? "success" : "error", sub: "Ganancia bruta menos gastos" }) +
         B.kpi({ label: "Retiros del dueño", icon: "hand-coins", value: FB.money(D.ownerWithdrawals), explain: "owner", apart: true, sub: "Aparte: no restan" }) + "</div>";
       html += listHtml(D) + byCategoryHtml(D);
     } else {
       var me = FB.person().name, mine = B.expensesIn("2026-12-01", "2026-12-08").filter(function (e) { return !e.voided && !e.cash && e.who === me; });
-      html += '<div class="bz-kpis">' + B.kpi({ wide: true, label: "Lo que cargaste en diciembre", icon: "wallet", value: FB.money(mine.reduce(function (a, e) { return a + e.amount; }, 0)), sub: mine.length + (mine.length === 1 ? " gasto" : " gastos") + ", sin los anulados" }) + "</div>" +
+      html += '<div class="kpis">' + B.kpi({ wide: true, label: "Lo que cargaste en diciembre", icon: "wallet", value: FB.money(mine.reduce(function (a, e) { return a + e.amount; }, 0)), sub: mine.length + (mine.length === 1 ? " gasto" : " gastos") + ", sin los anulados" }) + "</div>" +
         '<div class="notice info">' + FB.icon("info", "icon") + '<div class="grow">Ves los gastos cargados acá. Los totales y los de la caja, con «Ver la ganancia».</div></div>' + listHtml(D);
     }
     body.innerHTML = html;

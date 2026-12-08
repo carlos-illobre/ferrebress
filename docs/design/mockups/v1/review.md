@@ -4,7 +4,7 @@
 
 1. Abrí el visor (`docs/design/index.html`, el mismo que se publica en GitHub Pages).
 2. A la izquierda, los grupos que empiezan con **«Versión 1 · …»** son esta versión, uno por
-   capítulo. Son 58 pantallas y solo hay versión para la computadora.
+   capítulo. Son 58 pantallas, en la computadora y en el celular (ver «El celular», más abajo).
 3. Elegí cualquiera, por ejemplo **Versión 1 · 10 · Vender → Vender**. Desde ahí se navega como en
    la aplicación: el menú de la izquierda, las pestañas y **Más**. No hace falta volver al visor.
    «Abrir sola» la abre en una pestaña entera, que se ve mejor.
@@ -175,3 +175,137 @@ hace falta decidir nada:
   dicen 07, 08, 09 · R1.2 y R6.3, 13 · R1.3, 12, 04 y 06 · R1.2.
 - **Quién hizo qué** pide «Ver quién hizo qué» (05 · R3.1).
 - **Los números del menú** coinciden con los de cada pantalla.
+
+## El celular
+
+### Cómo recorrerlo
+
+1. En el visor (`docs/design/index.html`), elegí cualquier pantalla de un grupo **«Versión 1 · …»**
+   y, arriba, **Celular**. Las 58 están en los dos tamaños; el celular se ve en 390 × 844, dentro
+   del marco de un teléfono. La dirección guarda lo elegido (por ejemplo `#v1-sale/phone/1`).
+2. Empezá por **Vender**. Abajo está el menú de cinco partes: Vender · Catálogo · Depósito · Negocio
+   · Más. Arriba, las pestañas de cada parte (en Vender, también Caja y Cierres), que se corren de
+   costado si no entran. **Más** es una hoja con el resto, «Avisar» y «Salir».
+3. Se usa con el dedo, como en un teléfono: lo principal está abajo, a mano del pulgar (el buscador,
+   «Escanear», «Cobrar»). Lo secundario está en el **«…»** del renglón, de la ficha o de la pantalla.
+   Las hojas se cierran con la X o arrastrándolas hacia abajo. «‹ Atrás», arriba a la izquierda,
+   vuelve a donde estabas.
+4. La lengüeta **«Estados»**, a la derecha, cambia lo mismo que en la computadora: quién entró (el
+   Administrador o el Vendedor), la conexión (sin conexión, en rojo, servidor caído), el vínculo con
+   la computadora, la cámara y los casos de cada pantalla. Lo elegido sigue al navegar.
+5. En el lector de códigos, la lectura se simula tocando el recuadro. «Abrir sola» la abre en una
+   pestaña, centrada y con el ancho de un teléfono; también se puede abrir en un celular de verdad.
+
+Las pantallas sin carpeta propia se abren desde la que las tiene, igual que en la computadora: la
+ficha del producto, desde Productos; Cobrar, desde Vender; el cierre de caja, desde Vender → Caja.
+Dónde está cada una, en la columna «Celular» de `screens.md`.
+
+### Choques entre reglas
+
+- **11 · R5.13 contra 11 · `screens.md`, pantalla 5 (el orden de «Recibir» en el celular).** La regla
+  dice primero la foto; la pantalla pone antes «De quién es». Quedó el proveedor como paso 1, con
+  «Sacá la foto primero» arriba. *Propuesta:* que el primer paso sea la foto, y el proveedor salga
+  de ella o se elija solo si no hay foto.
+- **11 · R5.11 («el botón dice lo que va a pasar») contra 00 · R3.2 (los textos del celular,
+  resumidos).** «Recibir y sumar $ 257.662 a la deuda» no entra en el ancho. Quedó «Recibir y sumar
+  $ 257.662», con «Suma a la deuda» en el resumen de arriba. *Propuesta:* que R5.11 admita el texto
+  corto del celular.
+
+### Opiniones de diseño
+
+#### 00 · La aplicación
+
+- **Vender tiene demasiadas acciones para un teléfono.** *Propuesta:* que el análisis diga cuáles
+  van a la vista en el celular (cliente, buscar, escanear, cobrar) y el resto vaya al «…».
+- **Las tiras de pestañas de Negocio (seis más Clientes, Proveedores y «Lo que no se vendió») y de
+  Depósito (seis) no entran:** las del final no se ven. *Propuesta:* Negocio con sus seis y el resto
+  en un «Más» de la tira; en Depósito, juntar Para comprar, Pedidos y Recibir en una «Compras».
+- **«Hay N / Sacar N» y el WhatsApp comparten el código con la computadora y traen sus textos
+  largos.** *Propuesta:* que esos módulos tengan los dos juegos de textos (00 · R3.2).
+
+#### 02 · Personas
+
+- **El cursor en el correo al abrir «Autorizar a alguien»:** en el celular sube el teclado y tapa la
+  hoja. *Propuesta:* que la regla diga «en la computadora».
+
+#### 05 · Quién hizo qué
+
+- **R4.6 y R4.12, «Actualizar solo» con los KB por minuto en el título:** compite con el título y
+  con el vínculo. *Propuesta:* en el «…» de la pantalla, y los KB solo con la opción prendida.
+- **R4.11, una columna por persona en la cinta:** con diez personas quedan columnas de 30 px.
+  *Propuesta:* las seis con más acciones y una columna «Otras N» que se abre.
+
+#### 06 · Administración
+
+- **Pantalla 1, todos los ajustes en una pantalla:** en el celular son más de 50 campos seguidos.
+  *Propuesta:* una página por grupo, como en los Ajustes del teléfono (así quedó).
+- **R1.8, una letra por grupo:** en el celular no hay teclado. *Propuesta:* que diga «en la
+  computadora».
+- **Pantalla 2, la nota antes de «Marcar revisada»:** el teclado separa la nota del botón.
+  *Propuesta:* que «Marcar revisada» abra una hoja corta con la nota y «Listo».
+
+#### 07 · Catálogo
+
+- **Duplicados, «Claude: puede ser»:** comparar en el celular dos productos sin foto es fácil de
+  errar. *Propuesta:* al final de la cola, con «Después» como botón principal, o solo en la
+  computadora.
+
+#### 08 · Listas de precios
+
+- **R6, aplicar una lista desde el celular:** cambia cientos de precios y el detalle se ve de a poco.
+  *Propuesta:* aplicar desde el celular solo las listas sin «Para revisar» ni bajas masivas.
+- **R2.4, dar de baja un proveedor no se deshace:** en el celular un toque de más pesa más.
+  *Propuesta:* pedir que se escriba su nombre, o dejarlo para la computadora.
+
+#### 10 · Vender
+
+- **R14, corregir una venta:** cantidades y cobro de la diferencia, con el cliente esperando.
+  *Propuesta:* en el celular, anular y volver a vender; corregir, en la computadora.
+- **R19.4, «Lo que no se vendió» con cuatro períodos y cinco motivos:** los motivos se corren de
+  costado y el rango pide fechas a mano. *Propuesta:* Hoy, Semana y Mes; el rango, en la computadora.
+
+#### 11 · Compras
+
+- **R4.3, redondear a la caja:** con − y + el paso es una caja y una cantidad suelta se redondea
+  igual. *Propuesta:* que el campo diga «cajas» cuando el producto viene de a N.
+- **Se puede confirmar una recepción con todo en 0** («Recibiste 0 productos»). *Propuesta:* que
+  «Confirmar» pida al menos una cantidad o un renglón sin producto.
+
+#### 12 · Avisos
+
+- **R6.2, los filtros de «Todos» además de los tres números:** cuatro filtros para una lista corta.
+  *Propuesta:* en el celular, los tres números y el estado.
+
+#### 13 · Clientes
+
+- **Pantalla 2, la ficha tiene demasiado para un teléfono.** *Propuesta:* la configuración de la
+  cuenta corriente, Unir, Dar de baja y Borrar, solo en la computadora.
+- **R1.8, Datos se guarda al salir del campo:** en el celular se sale sin querer (al cerrar el
+  teclado, al correr la pantalla). *Propuesta:* editar los datos en una hoja con «Guardar».
+
+#### 14 · Negocio y caja
+
+- **Dos comparaciones por número:** en las tarjetas chicas quedan apretadas. *Propuesta:* a la vista,
+  la del período anterior; la del año, en la explicación al tocar.
+- **Las tablas de «Para el contador» no entran a lo ancho.** Quedó un bloque por comprobante.
+  *Propuesta:* que el detalle completo vaya solo en la planilla.
+- **Contar los billetes son 14 renglones.** *Propuesta:* los billetes más usados y el resto en «Más
+  billetes y monedas».
+- **Los gastos para confirmar, arriba de todo, empujan los totales.** *Propuesta:* una franja «3
+  gastos para confirmar» que se abre al tocarla.
+- **El mensaje de WhatsApp del cierre es largo y se corta en la hoja.** *Propuesta:* el contado, la
+  diferencia y el enlace; el resto, en el PDF.
+- **Las categorías de gasto en botones entran hasta unas ocho.** *Propuesta:* con más, una lista con
+  búsqueda.
+
+#### 16 · Conteos
+
+- **Pantalla 4, cuatro controles grandes abajo** (el buscador, «Escanear», «Contar escaneando» y
+  «Revisar y cerrar»): la lista se achica. *Propuesta:* «Contar escaneando» como forma de
+  «Escanear», y «Revisar y cerrar» en el «…» mientras falta mucho.
+
+#### 17 · Procesos
+
+- **R4.5, el editor entero en el celular:** dibujar varias ramas en 390 px es lento. *Propuesta:*
+  en el celular, corregir (texto, quién, borrar, mover); agregar decisiones y cambiar flechas, en la
+  computadora.
