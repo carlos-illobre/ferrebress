@@ -27,8 +27,9 @@ es la del capítulo.
   medio de pago (Crédito, además, por cantidad de cuotas) y el promedio por venta. Aparte: lo
   devuelto, lo anulado y los «Cobros de cuenta corriente» (R5.13), que no suman al total vendido. Lo
   anulado no cuenta en el total ni en la cantidad.
-- **R12.3** **La ganancia del día** se ve solo con «Ver costos» (08 · R1.2); lo vendido sin costo va
-  aparte (R7.8). Sin ese permiso, el servidor no la manda.
+- **R12.3** **La ganancia del día** se ve solo con «Ver la ganancia» (14 · R9.2), como toda ganancia;
+  ese permiso incluye «Ver costos». Lo vendido sin costo va aparte (R7.8). Sin el permiso, el
+  servidor no la manda.
 - **R12.4** **Cada venta muestra** la hora, quién la cobró, el cliente si tiene, los medios de pago
   con sus importes, el total, los renglones (con su cantidad, su precio y si fue a mano o con
   descuento), el estado de su factura (emitida, pendiente o rechazada, R10.6) y lo que le pasó
@@ -135,7 +136,9 @@ es la del capítulo.
   crédito o transferencia, se registra y muestra qué hacer afuera («Anular en el posnet», «Hacer la
   transferencia»), con un tilde de «hecho» que marca quien lo hace; los que no tienen el tilde se
   listan en el cierre de caja (14). De una venta pagada con varios medios, quien devuelve elige con
-  cuál, sin pasarse de lo pagado con cada uno menos lo ya reintegrado; se propone el efectivo.
+  cuál, sin pasarse de lo pagado con cada uno menos lo ya reintegrado; se propone el efectivo. El
+  mismo tilde lleva el pago de una cuenta corriente con un medio electrónico que se anula después
+  del cierre (13 · R7).
 - **R15.8** **En una venta en cuenta corriente,** lo que baja, baja la deuda del cliente. Si ya no
   hay deuda que bajar, queda saldo a favor, o reintegro en efectivo si el cliente lo pide.
 - **R15.9** **El saldo a favor** queda siempre en la ficha de un cliente (13). Si la venta no tiene
@@ -184,10 +187,11 @@ es la del capítulo.
 - **E177** **Dado** un día con un cobro de cuenta corriente de $ 15.000 en efectivo, **cuando** se
   miran los totales, **entonces** figura aparte en «Cobros de cuenta corriente» y no suma al total
   vendido.
-- **E178** **Dado** una persona con «Ver las ventas del día» y sin «Ver costos», **cuando** la abre,
-  **entonces** no ve la ganancia; por fuera de la pantalla, el servidor no se la da.
-- **E179** **Dado** una persona con los dos, **cuando** la abre, **entonces** ve la ganancia del día,
-  con lo vendido sin costo aparte.
+- **E178** **Dado** una persona con «Ver las ventas del día» y «Ver costos», y sin «Ver la
+  ganancia», **cuando** la abre, **entonces** no ve la ganancia; por fuera de la pantalla, el
+  servidor no se la da.
+- **E179** **Dado** una persona con «Ver las ventas del día» y «Ver la ganancia», **cuando** la
+  abre, **entonces** ve la ganancia del día, con lo vendido sin costo aparte.
 - **E180** **Dado** una persona sin «Ver ventas de otros días», **cuando** mira la pantalla,
   **entonces** no puede elegir otro día; por fuera de la pantalla, el servidor lo rechaza.
 - **E181** **Dado** una venta de hace 10 días y el plazo en 15, **cuando** quien puede devolver busca

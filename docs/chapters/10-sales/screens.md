@@ -138,8 +138,8 @@ Las ventas ya cobradas (R12).
 **Muestra:**
 
 - Arriba, con «Ver las ventas del día»: el total, cuántas ventas, lo cobrado con cada medio y el
-  promedio; aparte, lo devuelto, lo anulado y los «Cobros de cuenta corriente» (R12.2). Con «Ver
-  costos», la ganancia (R12.3). Sin «Ver las ventas del día», nada de esto.
+  promedio; aparte, lo devuelto, lo anulado y los «Cobros de cuenta corriente» (R12.2). Con «Ver la
+  ganancia», la ganancia (R12.3). Sin «Ver las ventas del día», nada de esto.
 - El día que se mira, que se cambia con «Ver ventas de otros días» (R12.1).
 - Un buscador de ventas, por producto, cliente, importe o número de factura, que llega hasta la
   garantía de lo fallado y dice cuáles pasaron el plazo de cambios (R12.6).
@@ -159,7 +159,8 @@ Las ventas ya cobradas (R12).
   total anterior, el nuevo y la diferencia a cobrar o a devolver (R14).
 - Cambiar o devolver (pantalla 5).
 - Marcar «hecho» un reintegro (R15.7).
-- Cambiar los datos de una factura rechazada y reintentarla (R10.7).
+- Cambiar los datos de una factura rechazada y reintentarla (R10.7); emitir con la fecha de hoy la
+  de una venta cuya fecha ARCA ya no acepta (R10.8).
 - «Cambio sin la venta», con «Aceptar cambios sin la venta» (pantalla 5, R16).
 
 **Vacía:** «Todavía no hay ventas hoy»; al buscar sin resultados, que se pruebe con otro dato o,
@@ -220,7 +221,7 @@ nuevo, que lleva a Vender.
 **Teclado (computadora):** un atajo para el buscador; ↑ ↓ recorren y Enter abre; en el presupuesto
 abierto, un atajo para convertir y otro para mandar.
 
-## 7. Vender → Pedidos
+## 7. Vender → Pedidos de clientes
 
 Los pedidos de clientes (R18). Necesita conexión.
 
@@ -255,7 +256,7 @@ que más se pidió. Al abrir un grupo, cada vez: cuándo, quién atendía, canti
 «Actualizar», con la hora de lo que se ve.
 
 **Se puede:** cambiar el período y el filtro; pasar un producto a «para comprar», con «Encargar
-compras» (R19.5).
+compras»; lo ya pasado dice «En para comprar» (R19.5).
 
 **Vacía:** «En este período no se anotó nada», con cómo se anota desde la venta.
 
@@ -286,8 +287,7 @@ revisado.
 - **Listas de precios (08):** la «lista propia», con la marca de servicio y su precio de venta
   (R7.6, R7.7); y en «Cómo cobra», si la lista viene en dólares (R7.11).
 - **Administración (06):** los grupos «Vender» y «Factura» con los ajustes de R9.5 (las horas para
-  vender sin conexión son las de 06 · R11.1); la cotización,
-  con su confirmación (R7.10); el CUIT y el certificado, solo para el Superadministrador (R10.13); y
+  vender sin conexión son las de 06 · R11.1; la cotización y sus días son de 08 · R15); el CUIT y el certificado, solo para el Superadministrador (R10.13); y
   las anomalías de R9.4 en su pantalla.
 - **Clientes (13):** desde la ficha, las ventas, los presupuestos y los pedidos del cliente, y su
   saldo a favor.

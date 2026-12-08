@@ -68,7 +68,8 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 
 - **R18.1** **Un pedido de cliente** es lo que alguien encarga porque no hay. Lo toma quien tiene
   «Vender», con conexión (R8.6), desde Vender (con el producto buscado a la vista) o desde la
-  pantalla Pedidos.
+  pantalla «Pedidos de clientes». Se llama así para no confundirla con los pedidos a proveedores,
+  de Depósito (11).
 - **R18.2** **Qué lleva:** uno o más renglones, cada uno con el producto (o una descripción libre,
   si no está en el catálogo) y la cantidad, con las reglas de R2.4; y el nombre y el teléfono de
   quien lo pide. Todo eso es obligatorio; el día prometido es opcional. El nombre y el teléfono
@@ -79,7 +80,8 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   cuánto falta, cuánto llegó y cuánto ya se retiró.
 - **R18.4** **La seña es opcional.** Si se deja, se cobra en el momento con los medios de pago de
   una venta, menos «Cuenta corriente», entra en la caja como lo cobrado de una venta (14) y se
-  factura como adelanto (R10.14). Al retirar, se descuenta de lo que hay que cobrar.
+  factura como adelanto (R10.14). Al retirar, se descuenta de lo que hay que cobrar: toda en el
+  primer retiro y, si sobra, en el siguiente.
 - **R18.5** **El precio al retirar,** de cada renglón, es el del día del pedido mientras siga
   vigente: los mismos días de la vigencia de los presupuestos (R17.3), contados desde el pedido.
   Después, vale el precio del día, mostrando el del pedido, el de hoy y la diferencia. Lo pedido por
@@ -90,7 +92,8 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   WhatsApp con un toque, que abre el WhatsApp del dispositivo con su número y un mensaje ya escrito
   que dice qué llegó. Si hay varios pedidos del mismo producto, se atienden del más viejo al más
   nuevo, hasta donde alcance lo recibido. Lo pedido por descripción libre llega cuando se recibe su
-  renglón «sin producto» (11): pasa a «Llegó» igual, y se vende como ítem libre.
+  renglón «sin producto» (11): pasa a «Llegó» igual, se vende como ítem libre, y ese renglón no
+  genera la anomalía de lo recibido sin producto (11).
 - **R18.7** **Lo apartado se puede vender igual,** con un aviso (R2.5). Si no queda para el pedido,
   ese renglón vuelve a faltar, el pedido vuelve a «Pendiente» o a «Llegó en parte», y lo que falta
   vuelve a «Para comprar» (11). Si hay apartados del mismo producto para varios pedidos, lo pierde
@@ -99,9 +102,11 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **R18.8** **Retirar es convertirlo en venta:** pasa a Vender con lo que llegó (sus renglones, sus
   cantidades, su cliente y sus precios, R18.5), y ahí se le puede agregar lo que el cliente lleve
   además. Se puede retirar lo que llegó aunque falte el resto: el pedido sigue abierto con lo que
-  falta. La seña aparece como ya pagada y baja lo que falta cobrar, y se factura solo lo que se
-  cobra (R10.14). Al cobrar, lo retirado deja de estar apartado; cuando se retiró todo, el pedido
-  queda «Retirado», con el acceso a sus ventas. Es la única forma de cerrarlo.
+  falta. La seña aparece como ya pagada y baja lo que falta cobrar (R18.4): si es mayor que lo que
+  se retira, ese retiro no cobra nada y lo que sobra queda para el siguiente; lo que se agrega a la
+  venta sin ser del pedido se cobra aparte. Se factura solo lo que se cobra (R10.14). Al cobrar, lo
+  retirado deja de estar apartado; cuando se retiró todo, el pedido queda «Retirado», con el acceso
+  a sus ventas. Es la única forma de cerrarlo.
 - **R18.9** **Se cancela a mano,** con «Vender», desde cualquier estado menos «Retirado»: lo
   apartado se libera, lo que faltaba sale de «Para comprar» (11), se emite la nota de crédito de la
   seña (R10.14) y la seña queda como saldo a favor del cliente (13), al que se da de alta con el
@@ -111,7 +116,7 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   desde el último aviso (o desde que llegó, si no se avisó) sin que retire lo que llegó, el pedido
   queda «Sin retirar» y lo apartado se libera. Todavía se puede retirar, si hay, o cancelar; la seña
   queda en el pedido hasta entonces.
-- **R18.11** **La pantalla Pedidos** muestra, del más viejo al más nuevo, cada pedido con sus
+- **R18.11** **La pantalla «Pedidos de clientes»** muestra, del más viejo al más nuevo, cada pedido con sus
   renglones (producto, cantidad y cuánto llegó), el nombre y el teléfono, el día prometido, la seña,
   su estado y quién lo tomó. Se busca por nombre, teléfono o producto y se filtra por estado; de
   arranque, los que no están retirados ni cancelados. Los que pasaron su día prometido sin llegar se
@@ -139,8 +144,10 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   filtra por motivo. Va primero lo que más veces se pidió. Al abrir un grupo se ve cada vez: cuándo,
   quién atendía, cantidad, precio y motivo.
 - **R19.5** **Desde ahí un producto se pasa a «para comprar»** (11), con un toque, quien además
-  tiene «Encargar compras». Lo que no está en el catálogo no se puede pasar: primero tiene que venir
-  en una lista (08).
+  tiene «Encargar compras»: nada de «No llevó» aparece ahí solo. Lo pasado queda marcado «En para
+  comprar» en su grupo, no se puede pasar dos veces, y sale de «Para comprar» cuando entra en un
+  pedido enviado al proveedor (11 · R3); después se puede volver a pasar. Lo que no está en el
+  catálogo no se puede pasar: primero tiene que venir en una lista (08).
 - **R19.6** **Anotar «No llevó» anda sin conexión,** en un dispositivo con «Trabajar sin conexión»:
   queda guardado y sale solo al volver (R8.1). Mirar «Lo que no se vendió» necesita conexión; sus
   números se calculan al abrir y al tocar «Actualizar».
@@ -222,11 +229,11 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   libera, se emite la nota de crédito de la seña, y el cliente (dado de alta con el nombre y el
   teléfono del pedido, si no estaba) tiene $ 10.000 de saldo a favor; no se devuelve dinero.
 - **E268** **Dado** los días para retirar en 30 y un pedido avisado hace 31 días, **cuando** se mira
-  Pedidos, **entonces** está «Sin retirar» y lo apartado quedó libre; todavía se puede retirar o
+  «Pedidos de clientes», **entonces** está «Sin retirar» y lo apartado quedó libre; todavía se puede retirar o
   cancelar.
 - **E269** **Dado** un pedido retirado o cancelado, **cuando** se lo quiere cancelar o retirar,
   **entonces** no se puede.
-- **E270** **Dado** la pantalla Pedidos, **cuando** se escribe un nombre, un teléfono o un producto,
+- **E270** **Dado** la pantalla «Pedidos de clientes», **cuando** se escribe un nombre, un teléfono o un producto,
   **entonces** quedan los que coinciden; de arranque no se ven los retirados ni los cancelados.
 - **E271** **Dado** una persona sin «Vender», **cuando** manda un pedido por fuera de la pantalla,
   **entonces** el servidor lo rechaza.
@@ -293,3 +300,18 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   más viejo sigue en «Llegó».
 - **E315** **Dado** un pedido en «Llegó», **cuando** se anula la compra que había traído su
   mercadería, **entonces** vuelve a «Pendiente» y a «Para comprar».
+- **E319** **Dado** un pedido de dos productos de $ 30.000 cada uno, con una seña de $ 40.000,
+  **cuando** se retira el primero, **entonces** la seña cubre los $ 30.000, no se cobra nada, y
+  quedan $ 10.000 de seña para el siguiente retiro.
+- **E320** **Dado** lo mismo, **cuando** se retira el segundo, **entonces** se descuentan los $
+  10.000 que quedaban, se cobran $ 20.000 y se factura solo eso.
+- **E321** **Dado** un pedido de dos productos de $ 30.000 cada uno, con una seña de $ 10.000,
+  **cuando** se retira el primero, **entonces** se descuenta toda la seña y se cobran $ 20.000; al
+  retirar el segundo se cobran $ 30.000.
+- **E322** **Dado** un producto anotado tres veces en «No llevó», **cuando** nadie lo pasa,
+  **entonces** no aparece en «Para comprar».
+- **E323** **Dado** un producto pasado a «para comprar» desde «Lo que no se vendió», **cuando** se
+  mira su grupo, **entonces** dice «En para comprar» y no se puede pasar de nuevo; cuando entra en
+  un pedido enviado al proveedor, sale de «Para comprar» y se puede volver a pasar.
+- **E324** **Dado** un pedido de cliente por descripción libre, **cuando** se recibe su renglón «sin
+  producto» en una compra, **entonces** no hay anomalía de recibido sin producto.

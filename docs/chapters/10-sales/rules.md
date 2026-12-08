@@ -49,7 +49,7 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 
 - **R1.1** **Vender es la primera parte del menú** y lo primero que se abre (00 · R1.4), en el
   celular y en la computadora, con las mismas reglas. Sus pantallas: **Vender** (armar y cobrar),
-  **Ventas del día** (R12), **Presupuestos** (R17) y **Pedidos** (R18). Fuera de Vender: **Negocio →
+  **Ventas del día** (R12), **Presupuestos** (R17) y **Pedidos de clientes** (R18). Fuera de Vender: **Negocio →
   Lo que no se vendió** (R19) y **Catálogo → Ítems libres** (R2.9).
 - **R1.2** **Los permisos de este capítulo,** en el grupo «Vender»:
 
@@ -77,7 +77,7 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   ventas del día». Al tildar uno en un rol, los que incluye se tildan solos.
 - **R1.4** **Permisos de otros capítulos que se usan acá:** «Cambiar márgenes» (07) para cambiar el
   margen desde la venta (R3.3); «Cambiar los datos de un producto» (07) para cargarle un código a un
-  producto (R2.10) y armar combos (R7.2); «Ver costos» (08) para ver costos, márgenes y la ganancia;
+  producto (R2.10) y armar combos (R7.2); «Ver costos» (08) para ver costos y márgenes; «Ver la ganancia» (14), que incluye «Ver costos», para la ganancia del día (R12.3);
   «Cargar listas» (08) para la lista de ítems libres (R2.9); «Cobrar cuentas corrientes» (13) para
   «Cobrar cuenta» (R4.5); «Encargar compras» (11) para pasar a «para comprar» (R19.5); «Cambiar los
   ajustes» (06) para los números de R9.5.
@@ -198,13 +198,13 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   (R5.5); y al final, el redondeo (R3.8). Cada paso se ve como un renglón aparte, con su nombre y su
   importe.
 - **R3.8** **El redondeo:** el total se redondea una sola vez, para arriba, al múltiplo del paso de
-  Administración (06 · R3), y la diferencia se ve en un renglón «Redondeo». Lo que se tipea a mano
-  no se redondea (06 · R3.3): los renglones con precio a mano y los ítems libres, con su parte de
-  los descuentos y los recargos, se cobran exactos, y se redondea solo el resto. Un resto que ya es
-  múltiplo no lleva ese renglón. Vale igual con cualquier medio de pago, también débito, crédito,
-  transferencia y cuenta corriente. Con el paso de $ 1.000: clavos por $ 1.400 se cobran $ 2.000,
-  con «Redondeo $ 600»; un renglón con precio a mano de $ 1.250 se cobra $ 1.250; los dos juntos, $
-  3.250.
+  Administración (06 · R3), y la diferencia se ve en un renglón «Redondeo». Lo que no sale de un
+  precio calculado no se redondea (06 · R3.3): los renglones con precio a mano, los ítems libres y
+  los servicios (R7.7), con su parte de los descuentos y los recargos, se cobran exactos, y se
+  redondea solo el resto. Un resto que ya es múltiplo no lleva ese renglón. Vale igual con cualquier
+  medio de pago, también débito, crédito, transferencia y cuenta corriente. Con el paso de $ 1.000:
+  clavos por $ 1.400 se cobran $ 2.000, con «Redondeo $ 600»; un renglón con precio a mano de $
+  1.250 se cobra $ 1.250; los dos juntos, $ 3.250.
 - **R3.9** **Lo que se guarda de cada renglón al cobrar:** la descripción, la cantidad, la unidad, el
   precio cobrado, si fue a mano o con descuento, el IVA y el costo de ese momento, del que sale la
   ganancia (14). Un cambio posterior del producto no cambia la venta.
@@ -318,26 +318,26 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R7.6** **Los productos propios y los servicios** (copiar una llave, cortar un caño) salen de la
   «lista propia» de la ferretería: una planilla que se sube como la de cualquier proveedor (08). Un
   producto propio se vende como cualquier otro.
-- **R7.7** **Un servicio** se marca como tal en la lista propia. No tiene stock: no muestra cantidad,
-  nunca avisa que no alcanza y nunca va a «no inventariado». Su precio de venta se carga directo en
-  la lista, sin costo ni margen, y no se redondea. Su IVA es 21 % de arranque. Se devuelve como un
+- **R7.7** **Un servicio** se marca como tal en la lista propia (08 · R14). No tiene stock: no
+  muestra cantidad, nunca avisa que no alcanza y nunca va a «no inventariado». Su precio de venta se
+  carga directo en la lista, sin costo ni margen, y no se redondea, ni por unidad ni en el total de
+  la venta: se trata como el precio a mano (R3.8). Su IVA es 21 % de arranque. Se devuelve como un
   ítem libre, sin mover stock (R15.10).
 - **R7.8** **En la ganancia,** lo vendido sin costo (ítems libres y servicios) va aparte, como «sin
   costo» (14).
 - **R7.9** **Dólares:** un costo puede llegar en dólares desde la lista de su proveedor. Se pasa a
   pesos con la cotización y desde ahí sigue la cuenta de siempre (07 · R2.2). Se vende y se cobra
   siempre en pesos: en la venta no se ve nada en dólares.
-- **R7.10** **La cotización** es una sola para todo el negocio. La carga quien tiene «Cambiar los
-  ajustes» (06), cuando cambia: antes de aplicarla se ve cuántos precios cambian y se confirma con
-  «Cambiar 214 precios», como con el redondeo (06 · R3.4). No tiene valor de arranque: hasta que se
-  carga la primera, lo que viene en dólares dice «sin precio» y una lista en dólares no se aplica
-  (08 · R15.4).
+- **R7.10** **La cotización** es de Listas de precios (08 · R15), que es donde se define: una sola
+  para todo el negocio, la carga quien tiene «Cambiar los ajustes» viendo antes cuántos precios
+  cambian, y sin ninguna cargada lo que viene en dólares dice «sin precio» y su lista no se aplica
+  (08 · R15.4). Acá solo cuenta que la venta usa el precio en pesos que resulta. Los escenarios E102
+  a E108 se prueban con ese capítulo.
 - **R7.11** **Que una lista viene en dólares** se marca en «Cómo cobra» del proveedor (08 · R3.2); si
   la planilla trae la moneda en cada fila, se respeta la de la fila.
-- **R7.12** **Cada cambio de cotización** va a Quién hizo qué, con el valor anterior, el nuevo y
-  cuántos precios cambió. «Así se calcula» de un producto con costo en dólares muestra el costo en
-  dólares y la cotización usada. Si la cotización no se cambia en los días que fija Administración
-  (R9.5), queda la anomalía «Cotización sin actualizar» (08 · R15.9, R16.2).
+- **R7.12** **Cada cambio de cotización** va a Quién hizo qué, y «Así se calcula» de un producto con
+  costo en dólares muestra el costo en dólares y la cotización usada (08 · R15). Si no se cambia en
+  los días de su ajuste, queda la anomalía «Cotización sin actualizar» (08 · R15.9, R16.2).
 - **R7.13** **Si un componente de un combo se une con otro producto** (07 · R12.8), el combo pasa a
   llevar el producto unido, sin que nadie haga nada.
 
@@ -413,8 +413,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   | Combo sin precio | Un componente quedó sin precio o dado de baja (R7.4) | Sola, cuando el combo vuelve a tener precio |
   | Precio distinto sin conexión | Una venta hecha sin conexión con un precio que difiere del servidor más del porcentaje, o por debajo del costo (R8.4) | Se marca revisada |
 
-  Además, la venta genera anomalías que son de otros capítulos: «Cotización sin actualizar», cuando
-  pasan los días de R9.5 sin cambiarla (R7.12; 08 · R16.2), «no inventariado» (09), pasarse del
+  Además, la venta genera anomalías que son de otros capítulos: «Cotización sin actualizar» (08 · R16.2), «no inventariado» (09), pasarse del
   límite de cuenta corriente y el posible cliente duplicado (13), el cierre «con ventas que llegaron
   después» (14) y «Hecho sin conexión» (15).
 - **R9.5** **Los números que este capítulo suma a Administración** (constitución, XIII), en un grupo
@@ -427,10 +426,8 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   | Ventas en espera | Cuántas a la vez por dispositivo (R2.11) | 5 |
   | Recargo o descuento por medio | Un porcentaje para Efectivo, Débito, Transferencia o QR y Cuenta corriente (R5.5) | 0 % cada uno |
   | Cuotas de Crédito | La lista de cantidades de cuotas, cada una con su recargo (R5.6) | 1, 3 y 6 cuotas, con 0 % cada una |
-  | Cotización del dólar | Cuántos pesos vale un dólar (R7.10) | No tiene: se carga |
-  | Días sin cambiar la cotización | A los cuántos días avisa (R7.12) | 7 días |
   | Vigencia de los presupuestos | Los días que vale un presupuesto, y el precio de un pedido (R17.3, R18.5) | 7 días |
-  | Días para retirar un pedido | Desde el aviso hasta «Sin retirar» (R18.10) | 30 días |
+  | Días para retirar un pedido de cliente | Desde el aviso hasta «Sin retirar» (R18.10) | 30 días |
   | Plazo de cambios y devoluciones | Los días desde la venta (R15.2) | 15 días |
   | Garantía de lo fallado | Los meses en que se acepta algo fallado (R15.3) | 6 meses |
   | Diferencia de precio sin conexión | El porcentaje desde el que va a las anomalías (R8.4) | 10 % |
@@ -440,7 +437,8 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   | Datos del negocio | Razón social, domicilio, condición frente al IVA, punto de venta, logo y teléfono (R10.1, R11.6) | Se cargan |
   | CUIT y certificado de ARCA | Solo con «Cargar el certificado de ARCA», del Superadministrador (R10.13) | Se cargan |
 
-  Las horas para vender sin conexión no son un ajuste de este capítulo: es el de 06 · R11.1 (R8.5).
+  No son ajustes de este capítulo, que solo los usa: las horas para vender sin conexión (06 · R11.1,
+  R8.5), y la cotización del dólar y los días sin cambiarla (08 · R15, R7.10).
   Cambiar un ajuste vale desde la venta siguiente: una venta ya cobrada no cambia.
 
 ## Escenarios
@@ -702,9 +700,10 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   fuera de la pantalla, **entonces** el servidor lo rechaza.
 - **E100** **Dado** un combo, **cuando** se le quiere agregar otro combo como componente,
   **entonces** no se puede y se dice por qué.
-- **E101** **Dado** el servicio «Copia de llave» a $ 3.500 en la lista propia, **cuando** se venden
-  2, **entonces** el renglón dice $ 7.000, no muestra stock ni avisa que no alcanza, y al cobrar no
-  hay movimiento de stock ni anomalía «no inventariado».
+- **E101** **Dado** el servicio «Copia de llave» a $ 3.500 en la lista propia y el paso en $ 1.000,
+  **cuando** se venden 2, **entonces** el renglón dice $ 7.000, el total es $ 7.000 sin renglón
+  «Redondeo», no muestra stock ni avisa que no alcanza, y al cobrar no hay movimiento de stock ni
+  anomalía «no inventariado».
 - **E102** **Dado** un producto con costo US$ 10 y la cotización en $ 1.000, **cuando** se abre
   «Así se calcula», **entonces** muestra US$ 10, la cotización $ 1.000 y el costo $ 10.000, y sigue
   la cuenta de siempre.
@@ -825,3 +824,6 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **E298** **Dado** algo hecho sin conexión que quedó para revisar, **cuando** quien lo hizo tiene
   «Revisar las anomalías» y abre la anomalía, **entonces** no puede aceptarlo ni rechazarlo: lo
   decide otra persona.
+- **E316** **Dado** el paso en $ 1.000 y una venta con clavos por $ 1.400 y el servicio «Copia de
+  llave» a $ 3.500, **cuando** se mira el total, **entonces** hay «Redondeo $ 600» y el total es $
+  5.500: el servicio no se redondea.

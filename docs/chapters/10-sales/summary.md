@@ -38,8 +38,8 @@ de Carlos.
   anomalías con el motivo. Quien puede anular la venta corrige los datos de una factura rechazada y
   la reintenta.
 - **Una venta hecha sin conexión** se factura sola al volver la conexión, con la fecha de la venta.
-  No hay talonario en papel. Si ARCA ya no acepta esa fecha, va a las anomalías y la resuelve una
-  persona.
+  No hay talonario en papel. Si ARCA ya no acepta esa fecha, va a las anomalías, y quien puede
+  anular la venta la emite con la fecha del día.
 - **Corregir, cambiar o devolver una venta facturada** emite nota de crédito solo por lo que vuelve o
   baja, y factura nueva solo por lo que se agrega o sube.
 - **En la factura,** el descuento de un renglón va como bonificación de ese renglón; lo que se aplica
@@ -80,7 +80,7 @@ de Carlos.
 
 - **Arriba:** el total, cuántas ventas, lo cobrado con cada medio de pago y el promedio por venta, y
   aparte lo devuelto y lo anulado.
-- **La ganancia del día** se ve solo con «Ver costos» (08 · R1.2).
+- **La ganancia del día** se ve solo con «Ver la ganancia» (14), que incluye «Ver costos».
 - **Quien vende sin «Ver las ventas del día»** ve solo sus propias ventas de hoy, sin totales.
 - **Cada venta muestra** la hora, quién cobró, el cliente, los medios de pago con sus importes, los
   renglones, el estado de la factura (emitida, pendiente, rechazada) y sus cambios, devoluciones y
@@ -181,15 +181,19 @@ de Carlos.
 - **Los productos propios y los servicios** (copiar una llave, cortar un caño) salen de una «lista
   propia» de la ferretería: una planilla que se sube como la de cualquier proveedor (08).
 - **Un servicio** se marca como tal en la lista propia: no tiene stock, nunca va a «no inventariado»
-  y su precio de venta se carga directo, sin costo ni margen. Su IVA es 21 % de arranque.
+  y su precio de venta se carga directo, sin costo ni margen. No se redondea, tampoco en el total de
+  la venta: se trata como el precio a mano. Su IVA es 21 % de arranque.
 
 ### Pedidos de clientes de lo que no hay
 
+- **La pantalla se llama «Pedidos de clientes»,** en Vender; la de Depósito es «Pedidos a proveedores»
+  (11).
 - **Lo toma quien tiene «Vender»,** con conexión: uno o más productos (o una descripción libre, si
   no está en el catálogo) con su cantidad, el nombre y el teléfono, todos obligatorios; el día
   prometido es opcional.
 - **La seña es opcional:** si se deja, se cobra y se factura en el momento como adelanto; al retirar
-  se descuenta de la venta y se factura solo el resto.
+  se descuenta de la venta y se factura solo el resto. Con retiro en partes, se descuenta toda en el
+  primer retiro y, si sobra, en el siguiente.
 - **El precio al retirar** es el del día del pedido mientras siga vigente (los días de vigencia de
   los presupuestos); después, el del día, mostrando la diferencia.
 - **Cuando llega la mercadería,** al cargar la compra que la trae (11), lo que llegó queda apartado
@@ -205,15 +209,14 @@ de Carlos.
 
 - **Un costo en dólares** llega desde la lista y se pasa a pesos con una cotización; se vende y se
   cobra siempre en pesos.
-- **La cotización** la carga un Administrador cuando cambia; antes de aplicarla se ve cuántos
-  precios cambian y se confirma, como con el redondeo (06 · R3.4). Hay una sola para todo el
-  negocio. Sin cotización cargada, lo que viene en dólares dice «sin precio» y su lista no se
-  aplica.
+- **La cotización** y los días sin cambiarla son ajustes de Listas de precios (08), donde está la
+  regla; Vender solo usa el precio en pesos que resulta. Sin cotización cargada, lo que viene en
+  dólares dice «sin precio» y su lista no se aplica.
 - **Que una lista viene en dólares** se marca en «Cómo cobra» del proveedor (08); si la planilla trae
   la moneda en cada fila, se respeta.
 - **Cada cambio de cotización** va a Quién hizo qué (05) con el valor anterior y el nuevo, y «Así se
-  calcula» muestra el costo en dólares y la cotización usada. Si no se cambia en los días que fija
-  Administración (06), de arranque 7, queda la anomalía «Cotización sin actualizar» (08).
+  calcula» muestra el costo en dólares y la cotización usada. Si no se cambia en los días de su ajuste
+  (08), queda la anomalía «Cotización sin actualizar» (08).
 
 ### Clientes y cuenta corriente (13)
 
@@ -253,8 +256,8 @@ de Carlos.
   lleva un motivo de una lista cerrada («No había», «Precio», «No lo trabajamos», «Lo va a pensar»).
   Vaciar la venta no anota nada. Se anota también sin conexión.
 - **Lo ve** quien tiene «Ver lo que no se vendió», en Negocio: agrupado por producto o descripción,
-  con cuántas veces se pidió, por qué motivo y en qué período. Desde ahí un producto se pasa a «para
-  comprar» (11).
+  con cuántas veces se pidió, por qué motivo y en qué período. Desde ahí un producto se pasa a mano
+  a «para comprar» (11), y sale de esa lista cuando entra en un pedido enviado.
 
 ### Sin conexión (15b)
 

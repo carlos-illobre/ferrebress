@@ -48,7 +48,10 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   servidor la acepta (R8.7), con la fecha de la venta (R8.11). Lo que queda sin aplicar hasta que
   alguien lo acepta (15) se factura en ese momento, también con la fecha de la venta. Si la venta es
   tan vieja que ARCA ya no acepta esa fecha, la factura no se emite sola con otra: queda pendiente y
-  va a las anomalías como «Factura sin emitir», con ese motivo, para que la resuelva una persona.
+  va a las anomalías como «Factura sin emitir», con ese motivo. Desde la anomalía o desde la venta,
+  quien puede anular esa venta (R13.1) la emite con la fecha del día, con «Emitir con la fecha de
+  hoy»; la factura dice su fecha y la venta conserva la suya. La anomalía se cierra sola cuando la
+  factura se emite.
 - **R10.9** **Anular una venta facturada** emite sola la nota de crédito por toda la factura (R13.4).
   Anular una venta cuya factura todavía está pendiente no emite ninguna de las dos.
 - **R10.10** **Corregir, cambiar o devolver una venta facturada** emite nota de crédito solo por lo
@@ -226,3 +229,10 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
 - **E302** **Dado** un pedido con una seña de $ 10.000 ya facturada, **cuando** se lo cancela,
   **entonces** se emite la nota de crédito de esa factura y los $ 10.000 quedan como saldo a favor
   del cliente.
+- **E317** **Dado** una anomalía «Factura sin emitir» porque ARCA ya no acepta la fecha de la venta,
+  y quien puede anular esa venta, **cuando** toca «Emitir con la fecha de hoy», **entonces** la
+  factura se emite con la fecha del día, la venta conserva su fecha, la anomalía se cierra sola y
+  queda en Quién hizo qué.
+- **E318** **Dado** esa anomalía y una persona con «Revisar las anomalías» que no puede anular esa
+  venta, **cuando** la abre, **entonces** la ve y no ve «Emitir con la fecha de hoy»; por fuera de
+  la pantalla, el servidor lo rechaza.
