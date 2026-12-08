@@ -48,16 +48,24 @@ te parece mala para el diseño, la respetás igual y la anotás en tus notas con
 
 ## Entregables
 
-Esta vuelta es **solo la computadora** (1366 × 768, con teclado: todo se hace con el teclado y las
-teclas se ven, como dicen las reglas de 00).
+Cada vuelta es de un dispositivo, y el encargo dice cuál:
 
-- **El kit de la versión 1**, en `docs/design/mockups/v1/common/` (lo arma el primer encargo; los
-  siguientes lo usan y no lo cambian): estilos, piezas, íconos, el marco con el menú de 00 · R1.2 y
-  la navegación entre pantallas por `data-go="<id>"` hacia `../<id>/index.html`.
+- **La computadora** (`desktop/`): 1366 × 768, con teclado: todo se hace con el teclado y las teclas
+  se ven, como dicen las reglas de 00.
+- **El celular** (`phone/`): 390 × 844, táctil, sin atajos ni marca (00 · R2), con los textos cortos
+  (00 · R3.2), el menú abajo y lo que 00 dice del celular. Es la misma aplicación que la computadora
+  de la versión 1: la misma paleta, la misma letra, las mismas piezas adaptadas al dedo, los mismos
+  datos de ejemplo.
+
+- **El kit de la versión 1**, en `docs/design/mockups/v1/common/` (lo arma el primer encargo de
+  cada dispositivo; los siguientes lo usan y no lo cambian): estilos, piezas, íconos, el marco con
+  el menú de 00 · R1.2 y la navegación entre pantallas por `data-go="<id>"` hacia
+  `../<id>/index.html`.
 - **El inventario**, `docs/design/mockups/v1/screens.md`: una fila por pantalla de toda la
   aplicación (menos la entrada), con su id en inglés, su título, el capítulo y la sección de
   `screens.md` que la define. Los ids se fijan una vez y todos los usan.
-- **Cada pantalla**, en `docs/design/mockups/v1/desktop/<id>/index.html`, con su `screenshot.png`.
+- **Cada pantalla**, en `docs/design/mockups/v1/<desktop|phone>/<id>/index.html`, con su
+  `screenshot.png`.
   Funciona: se navega, los botones y campos responden, lo que se abre se abre, con sus animaciones
   (solo `transform` y `opacity`, respetando `prefers-reduced-motion`). Datos ficticios verosímiles
   de una ferretería argentina (pesos con punto de miles, «un.», totales que cierran), sin lógica de
@@ -82,7 +90,8 @@ teclas se ven, como dicen las reglas de 00).
   pongas datos personales en pedidos a internet ni en las maquetas (nombres de personas reales,
   correos, teléfonos, CUIT reales).
 - **Capturas:** Playwright con el Chromium instalado (`executable_path="/opt/pw-browsers/chromium"`),
-  abriendo con `file://`, 1366 × 768, `device_scale_factor` 1. Los scripts, fuera del repositorio.
+  abriendo con `file://`, 1366 × 768 en la computadora y 390 × 844 en el celular,
+  `device_scale_factor` 1. Los scripts, fuera del repositorio.
 - **Peso:** fotos recortadas y comprimidas (menos de 150 KB cada una), sin videos.
 - **Respuesta final, corta y en castellano:** qué pantallas hiciste (ids), lo que quedó afuera y
   por qué, y las reglas que te parecieron malas para el diseño.
