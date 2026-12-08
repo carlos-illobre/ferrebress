@@ -1,0 +1,10 @@
+/* Ítems libres en el celular (10 · pantalla 9). Lo demás, en ../customers/sc.css y el kit. */
+.fi-view { display: flex; }
+.fi-view button { flex: 1; }
+.fi-note { margin: 10px 4px 0; font-size: 13.5px; line-height: 18px; color: var(--text-2); font-weight: 550; }
+.fi-done { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; font-weight: 650; color: var(--success-text); }
+.fi-cat .item { min-height: 60px; }
+.sc-row .acts .btn { padding: 0 12px; min-width: 0; }
+.sc-row .acts .btn-plain { padding: 0 6px; }
+.fi-row { flex-wrap: wrap; }
+.fi-row > .acts { flex: 1 0 100%; margin-top: 2px; }

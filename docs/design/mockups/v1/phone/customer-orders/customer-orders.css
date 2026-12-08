@@ -1,0 +1,7 @@
+/* Pedidos de clientes en el celular (10 · pantalla 7). Lo demás, en ../customers/sc.css y el kit. */
+.co-take .list { padding: 0; }
+.co-row { padding: 12px 14px; }
+.co-row + .co-row { border-top: 1px solid var(--border); }
+.co-row .qty input { width: 40px; }
+.co-sugg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.co-sugg .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }

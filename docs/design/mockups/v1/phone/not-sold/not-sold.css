@@ -1,0 +1,10 @@
+/* Lo que no se vendió en el celular (10 · pantalla 8). Lo demás, en ../customers/sc.css y el kit. */
+.ns-periods { display: flex; }
+.ns-periods button { flex: 1; }
+.ns-range { margin: 6px 4px 0; }
+.ns-times { font-size: 22px !important; line-height: 26px; }
+.ns-times-list { display: grid; }
+.ns-time { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.ns-time:first-child { border-top: 0; padding-top: 0; }
+.ns-time .grow { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.ns-time .end { display: grid; justify-items: end; gap: 1px; }

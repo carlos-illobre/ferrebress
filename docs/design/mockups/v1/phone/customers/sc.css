@@ -1,0 +1,157 @@
+/* Lo común del bloque «después de vender y clientes» en el celular (capítulos 10 y 13). Solo piezas armadas
+   con los tokens del kit (common/phone.css); cada pantalla suma lo suyo acá mismo, con su prefijo. */
+
+/* La barra de abajo: el buscador y la acción de la pantalla, a mano del pulgar (como Productos) */
+.sc-pb { display: flex; gap: 8px; }
+.sc-pb .search { flex: 1; min-height: 52px; border-radius: 16px; background: var(--background); box-shadow: none; }
+.sc-pb .search input { height: 50px; }
+.sc-pb .btn { min-height: 52px; border-radius: 16px; }
+.sc-pb .btn-icon { width: 52px; padding: 0; }
+
+/* Los filtros en una fila que se corre */
+.sc-chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad) 4px; scrollbar-width: none; }
+.sc-chips::-webkit-scrollbar { display: none; }
+.sc-chips .chip { flex: none; }
+.sc-count { display: flex; align-items: center; gap: 8px; margin: 10px 4px 10px; font-size: 14px; font-weight: 650; color: var(--text-2); }
+.sc-count .spacer { flex: 1; }
+.sc-count .btn { font-size: 13.5px; }
+
+/* El renglón de una lista: lo principal a la izquierda, el importe a la derecha, las marcas debajo */
+.sc-row { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.sc-row .lead { flex: none; width: 52px; display: grid; gap: 1px; padding-top: 1px; }
+.sc-row .lead b { font-size: 16px; font-weight: 800; }
+.sc-row .lead span { font-size: 12.5px; font-weight: 650; color: var(--text-3); }
+.sc-row .end b { font-size: 16px; font-weight: 800; white-space: nowrap; }
+.sc-row .end .t-detail { white-space: nowrap; }
+.sc-row .pills { margin-top: 5px; }
+.sc-row.is-muted .t-row, .sc-row.is-muted .end b { color: var(--text-3); }
+.sc-row .acts { display: flex; gap: 8px; margin-top: 10px; }
+.sc-row .acts .btn { flex: 1; }
+.item.sc-row + .item.sc-row::before { left: var(--s4); }
+.item.sc-row.has-lead + .item.sc-row::before, .item.sc-row + .item.sc-row.has-lead::before { left: 80px; }
+.item.sc-row.has-avatar + .item.sc-row::before, .item.sc-row + .item.sc-row.has-avatar::before { left: 68px; }
+.is-new { animation: enter-row var(--time-nav) var(--spring) both; }
+
+/* El punto de color de cada medio de pago: el mismo en todas partes */
+.mp { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; }
+.mp::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--c, var(--text-3)); flex: none; }
+.m-cash { --c: var(--cash); } .m-debit, .m-credit { --c: var(--card); } .m-transfer { --c: var(--transfer); } .m-account { --c: var(--account); } .m-balance { --c: var(--credit-balance); }
+.mps { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 13.5px; color: var(--text-2); }
+
+/* Las cuentas (como «Así se calcula») */
+.kv { display: grid; }
+.kv .ln { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 6px 0; font-size: 15px; }
+.kv .ln > span:first-child { color: var(--text-2); font-weight: 600; min-width: 0; }
+.kv .ln .v { font-weight: 750; text-align: right; }
+.kv .ln.tot { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 10px; font-size: 17px; }
+.kv .ln.tot > span:first-child { color: var(--ink); font-weight: 800; }
+.kv .ln.tot .v { font-weight: 800; }
+.kv .ln.neg .v { color: var(--error-text); }
+.kv .ln.pos .v { color: var(--success-text); }
+.explain { border-bottom: 2px dashed var(--border-strong); cursor: pointer; }
+
+/* Una tarjeta con título adentro */
+.sc-box { padding: 14px 16px; display: grid; gap: 12px; }
+.sc-box > .t-section, .sc-box > .sec { margin: 0; }
+.sec { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: var(--ink); }
+.sec .spacer { flex: 1; }
+.sec .t-detail { font-weight: 600; }
+.sc-stack { display: grid; gap: 12px; }
+
+/* Los renglones de un comprobante */
+.mini-lines { display: grid; }
+.mini-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.mini-line:first-child { border-top: 0; padding-top: 2px; }
+.mini-line .nm { font-weight: 700; font-size: 15.5px; line-height: 20px; overflow-wrap: anywhere; }
+.mini-line .am { font-weight: 800; text-align: right; white-space: nowrap; }
+.mini-line .sub { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 14px; color: var(--text-2); font-weight: 550; }
+.mini-line.is-gone .nm, .mini-line.is-gone .am { color: var(--text-3); text-decoration: line-through; }
+
+/* La historia de algo */
+.history { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.history li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 20px; }
+.history .ic { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; flex: none; background: var(--sunken); color: var(--text-2); }
+.history .ic.success { background: var(--success-soft); color: var(--success-text); }
+.history .ic.error { background: var(--error-soft); color: var(--error-text); }
+.history .ic.urgent { background: var(--urgent-soft); color: var(--urgent-text); }
+.history .t-detail { display: block; font-size: 13px; }
+
+/* La cabecera de una página de detalle: título, estado, importe */
+.dh { display: grid; gap: 8px; padding: 2px 0 4px; }
+.dh .top { display: flex; align-items: flex-start; gap: 12px; }
+.dh .top .grow { flex: 1; min-width: 0; }
+.dh h2 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 800; letter-spacing: -.015em; overflow-wrap: anywhere; }
+.dh .amount { font-size: 26px; line-height: 30px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.dh-who { display: grid; gap: 2px; min-width: 0; }
+.dh-who .t-row { font-size: 18px; line-height: 24px; overflow-wrap: anywhere; }
+.dh .kicker { font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); }
+.dh .who { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+.dh .who .icon-s { color: var(--text-2); }
+.strike { text-decoration: line-through; color: var(--text-3); }
+
+/* El pie de una página o una hoja con dos botones parejos */
+.pf { display: flex; gap: 8px; }
+.pf > .btn { flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0 12px; font-size: 15.5px; }
+.pf > .btn > span { overflow: hidden; text-overflow: ellipsis; }
+.btn.wrap { white-space: normal; text-align: center; line-height: 1.2; padding-top: 8px; padding-bottom: 8px; }
+.pf > .btn.lg { flex: 1.4; }
+.pf + .pf { margin-top: 8px; }
+.pf-why { text-align: center; font-size: 13.5px; font-weight: 650; color: var(--text-2); margin-bottom: 8px; }
+
+/* Los resúmenes de arriba que filtran al tocarlos */
+.sc-stats { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+button.stat { position: relative; font: inherit; color: inherit; text-align: left; transition: transform var(--time-micro) var(--ease); }
+button.stat:active { transform: scale(.97); }
+.stat .ico { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: rgba(255,255,255,.6); margin-bottom: 4px; }
+.stat .info { position: absolute; top: 4px; right: 4px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; color: inherit; opacity: .7; }
+.stat .info:active { background: rgba(0,0,0,.06); }
+.stat .value { font-variant-numeric: tabular-nums; }
+.stat .check-mark { display: none; }
+.stat.is-selected .check-mark { display: inline-flex; }
+.sc-stats.three .stat { padding: 10px 10px; }
+.sc-stats.three .stat .label { font-size: 12.5px; line-height: 15px; }
+.sc-stats.three .stat .value { font-size: 22px; }
+
+/* Opciones en tarjeta (reintegro o saldo a favor, cuál queda al unir) */
+.choice { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; transition: border-color var(--time-micro), background-color var(--time-micro); }
+.choice input { width: 22px; height: 22px; accent-color: var(--pine); margin: 1px 0 0; flex: none; }
+.choice .grow { flex: 1; min-width: 0; }
+.choice.is-on { border-color: var(--pine); background: var(--pine-soft); }
+.choice[aria-disabled="true"] { opacity: .5; pointer-events: none; }
+
+/* Los pasos de un recorrido (cambiar o devolver, unir) */
+.steps { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-3); }
+.steps .st { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.steps .st b { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--sunken-2); color: var(--text-2); font-size: 12px; }
+.steps .st.on { color: var(--ink); }
+.steps .st.on b { background: var(--pine); color: #fff; }
+.steps .st.done b { background: var(--success-soft); color: var(--success-text); }
+.steps .sep { flex: 1; height: 2px; min-width: 8px; border-radius: 2px; background: var(--border); }
+.step-title { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; font-size: 16px; font-weight: 800; }
+.step-title b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: #fff; font-size: 13px; flex: none; }
+.step-title .t-detail { font-weight: 600; margin-left: auto; }
+
+/* El resultado grande: a cobrar o a devolver */
+.result { font-size: 32px; line-height: 38px; font-weight: 800; letter-spacing: -.02em; }
+.result.in { color: var(--action-text); }
+.result.out { color: var(--success-text); }
+
+/* Resultados de una búsqueda dentro de una hoja */
+.sc-results { display: grid; margin-top: 8px; }
+.sc-results:empty { display: none; }
+.sc-results .item { min-height: 56px; }
+.sc-tosale { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--border-strong); }
+.sc-tosale .t-detail { flex: 1; }
+.sc-charge-head { display: grid; gap: 8px; margin-bottom: 14px; }
+.sc-charge-head:empty { display: none; }
+/* La seña de un pedido no se cobra en cuenta corriente (10 · R18.4) */
+.no-account .method.m-account { display: none; }
+
+/* El aviso «a la hora de» sin conexión */
+.asof { font-size: 13px; font-weight: 650; color: var(--text-2); }
+.net-note { display: none; }
+body.is-offline .net-note { display: flex; }
+
+/* La vuelta atrás de una página entera: el nombre de la lista en una línea (el lado del kit mide 96 px) */
+.page-head .side:first-child { width: auto; min-width: 96px; flex: none; }
+.page-head .ph-back span { white-space: nowrap; }
