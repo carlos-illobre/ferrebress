@@ -1,0 +1,826 @@
+/* =========================================================================
+   Ferrebress · maqueta versión 1 · el marco y las piezas que se mueven
+   Una pantalla carga v1.css, icons.js, ../ready.js y este archivo, y declara
+   en <body> qué es (data-screen, data-part, data-title…). El marco arma el menú
+   de 00 · R1.2, la cabecera, las pestañas, el teclado de 00 · R2, las capas
+   (diálogo, hoja, menú flotante, tostada) y los estados de la maqueta.
+   Cómo se usa: ../design-notes.md.
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  /* ---------------- El menú (00 · R1.2) ---------------- */
+  var PARTS = [
+    { id: "sell", name: "Vender", icon: "shopping-cart", key: "V", perm: "sell", tabs: [
+      { id: "sale", name: "Vender", perm: "sell" },
+      { id: "today-sales", name: "Ventas del día", perm: "sell" },
+      { id: "quotes", name: "Presupuestos", perm: "sell" },
+      { id: "customer-orders", name: "Pedidos de clientes", perm: "sell" }] },
+    { id: "catalog", name: "Catálogo", icon: "tags", key: "C", tabs: [
+      { id: "products", name: "Productos" },
+      { id: "price-lists", name: "Listas" },
+      { id: "duplicates", name: "Duplicados", perm: "mergeProducts", count: 3 },
+      { id: "free-items", name: "Ítems libres", perm: "loadLists" }] },
+    { id: "warehouse", name: "Depósito", icon: "package", key: "D", count: 12, countFor: "stock", tabs: [
+      { id: "stock", name: "Stock", count: 12 },
+      { id: "faulty", name: "Fallados", perm: "adjustStock" },
+      { id: "to-buy", name: "Para comprar", perm: "orderPurchases" },
+      { id: "purchase-orders", name: "Pedidos a proveedores", perm: "orderPurchases" },
+      { id: "receive", name: "Recibir", perm: "receiveGoods" },
+      { id: "counts", name: "Conteos", perm: "countStock" }] },
+    { id: "business", name: "Negocio", icon: "chart-column", key: "N", count: 2, perm: "business", tabs: [
+      { id: "overview", name: "Resumen", perm: "business" },
+      { id: "business-sales", name: "Ventas", perm: "business" },
+      { id: "business-purchases", name: "Compras", perm: "business" },
+      { id: "inventory", name: "Inventario", perm: "business" },
+      { id: "expenses", name: "Gastos", perm: "business" },
+      { id: "accountant", name: "Para el contador", perm: "business" },
+      { id: "cash-register", name: "Caja", perm: "business" },
+      { id: "customers", name: "Clientes", perm: "business" },
+      { id: "suppliers-debt", name: "Proveedores", perm: "business", count: 2 },
+      { id: "not-sold", name: "Lo que no se vendió", perm: "business" }] },
+    { id: "more", name: "Más", icon: "ellipsis", key: "M", count: 4, options: [
+      { id: "processes", name: "Procesos", icon: "workflow", key: "O", perm: "processes" },
+      { id: "tickets", name: "Mejoras y errores", icon: "bug", key: "E", count: 1, tabs: [
+        { id: "tickets", name: "Mis avisos" },
+        { id: "all-tickets", name: "Todos", perm: "tickets" },
+        { id: "unreported-errors", name: "Errores sin aviso", perm: "tickets" }] },
+      { id: "users", name: "Usuarios", icon: "users", key: "U", perm: "users", tabs: [
+        { id: "users", name: "Usuarios", perm: "users" },
+        { id: "roles", name: "Roles", perm: "users" },
+        { id: "audit-log", name: "Quién hizo qué", perm: "users" }] },
+      { id: "device-settings", name: "Configuración", icon: "settings", key: "C" },
+      { id: "administration", name: "Administración", icon: "sliders-horizontal", key: "A", count: 4, perm: "admin" },
+      { id: "manual", name: "Manual", icon: "book-open", key: "N", soon: true }] }
+  ];
+
+  /* ---------------- Las personas de la maqueta ---------------- */
+  var PEOPLE = {
+    admin: { name: "Lucía Ferreyra", initials: "LF", roles: ["Administrador"], perms: "*" },
+    seller: { name: "Tomás Rivas", initials: "TR", roles: ["Vendedor"], perms: ["sell", "takeOrders"] }
+  };
+
+  /* ---------------- Estado de la maqueta ---------------- */
+  var DEFAULTS = { persona: "admin", conn: "online", link: "direct", notice: "none", env: "prod" };
+  var state = {};
+  function loadState() {
+    var saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem("fb-v1-state") || "{}"); } catch (e) { saved = {}; }
+    var q = new URLSearchParams(location.search);
+    Object.keys(DEFAULTS).forEach(function (k) { state[k] = q.get(k) || saved[k] || DEFAULTS[k]; });
+    state.notice = q.get("notice") || "none"; // los avisos no se arrastran de una pantalla a otra
+  }
+  function saveState() {
+    try { var s = Object.assign({}, state); delete s.notice; sessionStorage.setItem("fb-v1-state", JSON.stringify(s)); } catch (e) { /* sin almacenamiento */ }
+  }
+  var listeners = [];
+  function emit() { listeners.forEach(function (fn) { try { fn(state); } catch (e) { console.error(e); } }); }
+
+  /* ---------------- Utilidades ---------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function h(html) { var t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+  function icon(name, cls) { return window.iconSvg(name, cls); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function thousands(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
+  /* $ 45.500 (precios con los decimales del paso: acá, el paso es $ 1.000 y no hay decimales). */
+  function money(n, opts) {
+    opts = opts || {};
+    var neg = n < 0; n = Math.abs(n);
+    var dec = opts.decimals || 0;
+    var fixed = n.toFixed(dec).split(".");
+    var s = thousands(fixed[0]) + (dec ? "," + fixed[1] : "");
+    return (neg ? "− " : "") + "$ " + s;
+  }
+  function moneyHtml(n, opts) {
+    opts = opts || {};
+    var neg = n < 0; n = Math.abs(n);
+    var dec = opts.decimals || 0;
+    var fixed = n.toFixed(dec).split(".");
+    return '<span class="num">' + (neg ? "− " : "") + '<span class="peso">$</span>' + thousands(fixed[0]) + (dec ? "," + fixed[1] : "") + "</span>";
+  }
+  function qty(n, unit) {
+    var dec = unit === "kg" ? 2 : (unit === "m" || unit === "L") ? 1 : 0;
+    var s = (Math.round(n * Math.pow(10, dec)) / Math.pow(10, dec)).toString().replace(".", ",");
+    return s + " " + (unit || "un.");
+  }
+  function can(perm) {
+    if (!perm) return true;
+    var p = PEOPLE[state.persona];
+    return p.perms === "*" || p.perms.indexOf(perm) >= 0;
+  }
+  function isVisible(el) { return !!(el && el.getClientRects().length) && getComputedStyle(el).visibility !== "hidden"; }
+  function isTextInput(el) { return el && ((el.tagName === "INPUT" && /^(text|search|tel|number|email|)$/.test(el.type || "")) || el.tagName === "TEXTAREA"); }
+  var READY = window.FB_READY || [];
+
+  /* ---------------- Navegación ---------------- */
+  function go(id) {
+    if (!id) return;
+    if (id === "sign-in") { location.href = "../../../sign-in/adapted/index.html"; return; }
+    if (READY.indexOf(id) < 0) { toast("«" + titleOf(id) + "» todavía no está en esta maqueta", { icon: "info" }); return; }
+    var here = document.body.dataset.screen;
+    if (id === here) return;
+    location.href = "../" + id + "/index.html";
+  }
+  function titleOf(id) {
+    var found = id;
+    PARTS.forEach(function (p) {
+      (p.tabs || []).forEach(function (t) { if (t.id === id) found = t.name; });
+      (p.options || []).forEach(function (o) { if (o.id === id) found = o.name; (o.tabs || []).forEach(function (t) { if (t.id === id) found = t.name; }); });
+    });
+    return found;
+  }
+
+  /* ---------------- Capas ---------------- */
+  var stack = []; // lo que está encima, de abajo hacia arriba: {el, close, kind}
+  var layerRoot, toastStack;
+  function topLayer() { return stack.length ? stack[stack.length - 1] : null; }
+  function scopeEl() { var t = topLayer(); return t ? t.el : document; }
+
+  function withBackdrop(onClick) {
+    var bd = h('<div class="backdrop"></div>');
+    layerRoot.appendChild(bd);
+    requestAnimationFrame(function () { bd.classList.add("is-in"); });
+    bd.addEventListener("mousedown", function (e) { if (e.target === bd && onClick) onClick(); });
+    return bd;
+  }
+  /* Diálogo: FB.dialog({title, subtitle, icon, tone, body, foot, size, onClose, focus, dismissable}) */
+  function dialog(o) {
+    var bd = withBackdrop(o.dismissable === false ? null : function () { api.close(); });
+    var el = h('<div class="dialog ' + (o.size || "") + '" role="dialog" aria-modal="true">' +
+      '<div class="dialog-head">' + (o.icon ? '<div class="head-icon ' + (o.tone || "") + '">' + icon(o.icon) + "</div>" : "") +
+      '<div class="titles"><h2>' + o.title + "</h2>" + (o.subtitle ? "<p>" + o.subtitle + "</p>" : "") + "</div>" +
+      (o.dismissable === false ? "" : '<button class="close-x" aria-label="Cerrar" data-close>' + icon("x") + "</button>") + "</div>" +
+      '<div class="dialog-body"></div>' + (o.foot ? '<div class="dialog-foot"></div>' : "") + "</div>");
+    var body = $(".dialog-body", el);
+    if (typeof o.body === "string") body.innerHTML = o.body; else if (o.body) body.appendChild(o.body);
+    if (o.foot) { var f = $(".dialog-foot", el); if (typeof o.foot === "string") f.innerHTML = o.foot; else f.appendChild(o.foot); }
+    layerRoot.appendChild(el);
+    var api = { el: el, kind: "dialog", body: body, closed: false,
+      close: function (reason) {
+        if (api.closed) return; api.closed = true;
+        stack.splice(stack.indexOf(api), 1);
+        el.classList.remove("is-in"); el.classList.add("is-out"); bd.classList.remove("is-in");
+        setTimeout(function () { el.remove(); bd.remove(); }, 260);
+        if (o.onClose) o.onClose(reason);
+        restoreFocus(api.prevFocus);
+      } };
+    api.prevFocus = document.activeElement;
+    $$("[data-close]", el).forEach(function (b) { b.addEventListener("click", function () { api.close("cancel"); }); });
+    stack.push(api);
+    decorate(el);
+    requestAnimationFrame(function () { el.classList.add("is-in"); });
+    setTimeout(function () {
+      var f = o.focus ? $(o.focus, el) : $("[autofocus], input:not([type=checkbox]):not([type=radio]):not([readonly]), textarea", el);
+      if (f) f.focus(); else el.setAttribute("tabindex", "-1"), el.focus();
+    }, 30);
+    return api;
+  }
+  /* Hoja lateral: FB.drawer({title, subtitle, body, foot, onClose}) */
+  function drawer(o) {
+    var el = h('<aside class="drawer" role="dialog"><div class="dialog-head"><div class="titles"><h2>' + o.title + "</h2>" + (o.subtitle ? "<p>" + o.subtitle + "</p>" : "") +
+      '</div><button class="close-x" aria-label="Cerrar" data-close>' + icon("x") + '</button></div><div class="dialog-body"></div>' + (o.foot ? '<div class="dialog-foot"></div>' : "") + "</aside>");
+    var body = $(".dialog-body", el);
+    if (typeof o.body === "string") body.innerHTML = o.body; else if (o.body) body.appendChild(o.body);
+    if (o.foot) { var f = $(".dialog-foot", el); if (typeof o.foot === "string") f.innerHTML = o.foot; else f.appendChild(o.foot); }
+    layerRoot.appendChild(el);
+    var api = { el: el, kind: "drawer", body: body, close: function () {
+      if (api.closed) return; api.closed = true; stack.splice(stack.indexOf(api), 1);
+      el.classList.remove("is-in"); el.classList.add("is-out"); setTimeout(function () { el.remove(); }, 260);
+      if (o.onClose) o.onClose(); restoreFocus(api.prevFocus);
+    } };
+    api.prevFocus = document.activeElement;
+    $$("[data-close]", el).forEach(function (b) { b.addEventListener("click", function () { api.close(); }); });
+    stack.push(api); decorate(el);
+    requestAnimationFrame(function () { el.classList.add("is-in"); });
+    return api;
+  }
+  /* Menú flotante anclado: FB.popover(anchor, html|element, {side:"right"|"bottom"|"top", width, onClose, menuKeys}) */
+  function popover(anchor, content, o) {
+    o = o || {};
+    closePopovers();
+    var el = h('<div class="popover" role="menu"></div>');
+    if (o.width) el.style.width = o.width + "px";
+    if (typeof content === "string") el.innerHTML = content; else el.appendChild(content);
+    layerRoot.appendChild(el);
+    var r = anchor.getBoundingClientRect(), pw = el.offsetWidth, ph = el.offsetHeight;
+    var x, y, side = o.side || "bottom";
+    if (side === "right") { x = r.right + 8; y = Math.min(r.top, innerHeight - ph - 12); if (y + ph > innerHeight - 12) y = innerHeight - ph - 12; }
+    else if (side === "top") { x = r.left; y = r.top - ph - 8; el.classList.add("up"); }
+    else { x = Math.min(r.left, innerWidth - pw - 12); y = r.bottom + 6; if (y + ph > innerHeight - 12) { y = r.top - ph - 6; el.classList.add("up"); } }
+    if (o.alignRight) x = r.right - pw;
+    el.style.left = Math.max(12, x) + "px"; el.style.top = Math.max(12, y) + "px";
+    var api = { el: el, kind: "popover", anchor: anchor, menuKeys: !!o.menuKeys, close: function () {
+      if (api.closed) return; api.closed = true; stack.splice(stack.indexOf(api), 1);
+      el.classList.remove("is-in"); el.classList.add("is-out"); setTimeout(function () { el.remove(); }, 160);
+      document.body.classList.remove("show-menu-keys");
+      if (o.onClose) o.onClose();
+    } };
+    stack.push(api); decorate(el);
+    requestAnimationFrame(function () { el.classList.add("is-in"); });
+    if (o.menuKeys) { document.body.classList.add("show-menu-keys"); var first = $("[data-menu-key], .menu-item", el); if (first) setMark(first, "popover"); }
+    return api;
+  }
+  function closePopovers() { stack.slice().forEach(function (l) { if (l.kind === "popover") l.close(); }); }
+  document.addEventListener("mousedown", function (e) {
+    var t = topLayer();
+    if (t && t.kind === "popover" && !t.el.contains(e.target) && !(t.anchor && t.anchor.contains(e.target))) t.close();
+  });
+  function restoreFocus(el) { if (el && el.focus && document.contains(el)) setTimeout(function () { el.focus({ preventScroll: true }); }, 20); }
+
+  /* Tostada: FB.toast(texto, {undo: fn, action: {label, key, fn}, ok: true, tone: "error", ms}) */
+  function toast(text, o) {
+    o = o || {};
+    var el = h('<div class="toast ' + (o.tone || "") + '" role="status">' +
+      (o.ok ? '<span class="ok"><svg class="icon-s" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>' : (o.icon ? icon(o.icon, "icon") : "")) +
+      "<span>" + text + "</span></div>");
+    var timer;
+    function close() { clearTimeout(timer); el.classList.remove("is-in"); el.classList.add("is-out"); setTimeout(function () { el.remove(); }, 260); }
+    if (o.undo) {
+      var b = h('<button class="btn sm" data-key="H" data-key-global>' + icon("undo-2", "icon-s") + "Deshacer</button>");
+      b.addEventListener("click", function () { o.undo(); close(); });
+      el.appendChild(b);
+    }
+    if (o.action) {
+      var a = h('<button class="btn sm"' + (o.action.key ? ' data-key="' + o.action.key + '" data-key-global' : "") + ">" + o.action.label + "</button>");
+      a.addEventListener("click", function () { o.action.fn(); close(); });
+      el.appendChild(a);
+    }
+    toastStack.appendChild(el); decorate(el);
+    requestAnimationFrame(function () { el.classList.add("is-in"); });
+    timer = setTimeout(close, o.ms || (o.undo || o.action ? 5000 : 3200));
+    return { el: el, close: close };
+  }
+  /* La cuenta de un número (00 · R8.1): FB.explain(anchor, {title, lines:[[rótulo, valor]], total:[rótulo, valor], note}) */
+  function explain(anchor, o) {
+    var html = '<div class="pad calc"><div class="t-label" style="color:var(--ink);margin-bottom:4px">' + (o.title || "Así se calcula") + "</div>" +
+      o.lines.map(function (l) { return '<div class="line"><span>' + l[0] + '</span><span class="num">' + l[1] + "</span></div>"; }).join("") +
+      (o.total ? '<div class="line total"><span>' + o.total[0] + '</span><span class="num">' + o.total[1] + "</span></div>" : "") +
+      (o.note ? '<div class="t-detail" style="margin-top:4px">' + o.note + "</div>" : "") + "</div>";
+    return popover(anchor, html, { side: o.side || "bottom", alignRight: o.alignRight });
+  }
+  /* Espera (00 · R7): nada antes de 300 ms; la marca; pasado 1 s, qué se hace */
+  function busy(btn, ms, note, done) {
+    var t1 = setTimeout(function () { btn.classList.add("is-busy"); btn.insertAdjacentHTML("beforeend", '<span class="spinner"></span>'); }, 300);
+    var noteEl = null;
+    var t2 = setTimeout(function () { if (note) { noteEl = h('<span class="progress-note fade-in"><span class="spinner" style="width:14px;height:14px;border-width:2px"></span>' + note + "</span>"); btn.insertAdjacentElement("afterend", noteEl); } }, 1000);
+    setTimeout(function () {
+      clearTimeout(t1); clearTimeout(t2);
+      btn.classList.remove("is-busy"); var sp = $(".spinner", btn); if (sp) sp.remove();
+      if (noteEl) { noteEl.innerHTML = icon("circle-check", "icon-s") + "Listo"; setTimeout(function () { noteEl.remove(); }, 700); }
+      if (done) done();
+    }, ms);
+  }
+
+  /* ---------------- Las teclas a la vista (00 · R2.8, R2.9) ---------------- */
+  function decorate(root) {
+    root = root || document;
+    if (window.paintIcons) window.paintIcons(root);
+    $$("[data-key]", root).forEach(function (el) {
+      if (el.dataset.keyPlaced) return; el.dataset.keyPlaced = "1";
+      var chip = '<span class="key" data-scope="screen">' + el.dataset.key + "</span>";
+      if (el.tagName === "INPUT" || el.tagName === "SELECT" || el.tagName === "TEXTAREA") {
+        var lab = el.id && document.querySelector('label[for="' + el.id + '"]');
+        if (lab) lab.insertAdjacentHTML("beforeend", chip);
+        else el.insertAdjacentHTML("afterend", chip.replace('class="key"', 'class="key" style="margin-left:-30px;position:relative;z-index:2"'));
+      } else el.insertAdjacentHTML("beforeend", chip);
+    });
+    $$("[data-menu-key]", root).forEach(function (el) {
+      if (el.dataset.menuKeyPlaced) return; el.dataset.menuKeyPlaced = "1";
+      el.insertAdjacentHTML("beforeend", '<span class="key" data-scope="menu">' + el.dataset.menuKey + "</span>");
+    });
+  }
+
+  /* ---------------- La marca del teclado (00 · R2.1 a R2.7) ---------------- */
+  var mark = { el: null, ctx: null };
+  function setMark(el, ctx) {
+    if (mark.el) mark.el.classList.remove("is-marked");
+    mark.el = el; mark.ctx = ctx || null;
+    if (el) { el.classList.add("is-marked"); document.body.classList.remove("mouse-mode"); el.scrollIntoView({ block: "nearest" }); if (FB.onMark) FB.onMark(el, ctx); }
+  }
+  function clearMark() { setMark(null); document.body.classList.remove("show-menu-keys"); }
+  var lists = []; // FB.list(container, {rows, onEnter, input})
+  function registerList(container, o) { var l = Object.assign({ container: container, rows: "[data-row]" }, o || {}); lists.push(l); return l; }
+  function rowsOf(l) { return $$(l.rows, l.container).filter(isVisible); }
+  function activeList() {
+    var t = topLayer(); var scope = t ? t.el : null;
+    if (mark.ctx && mark.ctx.container && (!scope || scope.contains(mark.ctx.container))) return mark.ctx;
+    for (var i = lists.length - 1; i >= 0; i--) {
+      var l = lists[i];
+      if (!document.contains(l.container) || !isVisible(l.container)) continue;
+      if (scope ? scope.contains(l.container) : !l.container.closest(".dialog,.drawer,.popover")) {
+        if (l.when && !l.when()) continue;
+        return l;
+      }
+    }
+    return null;
+  }
+  function moveInList(l, dir) {
+    var rows = rowsOf(l); if (!rows.length) return false;
+    var i = rows.indexOf(mark.el);
+    i = i < 0 ? (dir > 0 ? 0 : rows.length - 1) : Math.max(0, Math.min(rows.length - 1, i + dir));
+    setMark(rows[i], l);
+    return true;
+  }
+  function menuItems() { return $$("[data-menu-item]", $(".sidebar")).filter(isVisible); }
+  function tabItems() { return $$(".tabs .tab").filter(isVisible); }
+  function markMenu() {
+    var items = menuItems(); var active = $(".nav-part.is-active") || items[0];
+    document.body.classList.add("show-menu-keys");
+    setMark(active, "menu");
+  }
+
+  document.addEventListener("mousemove", function () {
+    if (!document.body.classList.contains("mouse-mode")) document.body.classList.add("mouse-mode");
+  });
+
+  var altDown = false, altUsed = false;
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Alt") { altDown = true; altUsed = false; document.body.classList.add("show-keys"); e.preventDefault(); return; }
+    var t = topLayer();
+
+    // Alt + tecla: el botón de la pantalla que se ve, o de lo que está encima (R2.10)
+    if (e.altKey && !e.ctrlKey && !e.metaKey) {
+      altUsed = true;
+      if (e.code === "Digit0") { e.preventDefault(); closePopovers(); markMenu(); return; }
+      var k = (e.code || "").replace(/^Key|^Digit/, "");
+      if (k.length === 1) {
+        var scope = t ? t.el : document;
+        var target = $$('[data-key="' + k + '"]', scope).filter(function (el) {
+          if (!t && el.closest(".dialog,.drawer,.popover") && !el.closest(".toast")) return false;
+          return isVisible(el) && !el.disabled && !el.classList.contains("is-disabled") && !el.closest(".is-offline-dim");
+        })[0];
+        if (!target && t) target = $$('.toast [data-key="' + k + '"]').filter(isVisible)[0];
+        if (target) {
+          e.preventDefault();
+          if (target.matches("input,select,textarea")) { target.focus(); if (target.select) target.select(); }
+          else target.click();
+        }
+      }
+      return;
+    }
+
+    if (FB.onKey && FB.onKey(e) === true) { e.preventDefault(); return; }
+
+    // Con la marca en el menú o en lo que se abre desde él: la letra sola (R2.13)
+    if ((mark.ctx === "menu" || (t && t.menuKeys)) && /^[a-zA-Z]$/.test(e.key) && !e.ctrlKey && !e.metaKey) {
+      var root = t && t.menuKeys ? t.el : $(".sidebar");
+      var it = $$('[data-menu-key="' + e.key.toUpperCase() + '"]', root).filter(isVisible)[0];
+      if (it) { e.preventDefault(); it.click(); }
+      return;
+    }
+
+    if (e.key === "Escape") {
+      if (t) { e.preventDefault(); t.close("esc"); return; }
+      if (mark.el) { clearMark(); return; }
+      return;
+    }
+
+    var ae = document.activeElement;
+    var inText = isTextInput(ae);
+
+    if (e.key === "Enter" && mark.el && !document.body.classList.contains("mouse-mode")) {
+      if (inText && !(mark.ctx && mark.ctx.input === ae)) return; // Enter del campo
+      e.preventDefault();
+      if (mark.ctx && mark.ctx.onEnter) mark.ctx.onEnter(mark.el); else mark.el.click();
+      return;
+    }
+
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].indexOf(e.key) < 0) return;
+
+    // En el menú
+    if (mark.ctx === "menu" || mark.ctx === "popover") {
+      e.preventDefault();
+      var items = mark.ctx === "menu" ? menuItems() : $$("[data-menu-key], .menu-item:not(.is-disabled)", t ? t.el : document).filter(isVisible);
+      var i = items.indexOf(mark.el);
+      if (e.key === "ArrowDown") setMark(items[Math.min(items.length - 1, i + 1)], mark.ctx);
+      else if (e.key === "ArrowUp") setMark(items[Math.max(0, i - 1)], mark.ctx);
+      else if (e.key === "ArrowRight" && mark.ctx === "menu") { document.body.classList.remove("show-menu-keys"); var tb = tabItems(); setMark($(".tab.is-active") || tb[0], "tabs"); }
+      else if (e.key === "ArrowLeft" && mark.ctx === "popover") { t.close(); markMenu(); }
+      return;
+    }
+    // En las pestañas (R2.3)
+    if (mark.ctx === "tabs") {
+      var tabs = tabItems(); var j = tabs.indexOf(mark.el);
+      if (e.key === "ArrowLeft") { e.preventDefault(); if (j <= 0) markMenu(); else setMark(tabs[j - 1], "tabs"); return; }
+      if (e.key === "ArrowRight") { e.preventDefault(); if (j < tabs.length - 1) setMark(tabs[j + 1], "tabs"); return; }
+      if (e.key === "ArrowDown") { var l0 = activeList(); if (l0) { e.preventDefault(); moveInList(l0, 1); } return; }
+      return;
+    }
+    // ↑ ↓ en las listas, también con el cursor en la caja principal (R2.4, E06)
+    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      var l = activeList();
+      if (l && (!inText || l.input === ae || ae.dataset.list === "true")) { e.preventDefault(); moveInList(l, e.key === "ArrowDown" ? 1 : -1); }
+      return;
+    }
+    // ← → desde una caja de texto: salen a las pestañas solo al principio o al final (R2.3)
+    if (t) return;
+    if (inText) {
+      var atStart = ae.selectionStart === 0 && ae.selectionEnd === 0, atEnd = ae.selectionStart === ae.value.length;
+      if ((e.key === "ArrowLeft" && (atStart || !ae.value)) || (e.key === "ArrowRight" && (atEnd || !ae.value))) {
+        var tb2 = tabItems(); if (tb2.length) { e.preventDefault(); setMark($(".tab.is-active") || tb2[0], "tabs"); } else if (e.key === "ArrowLeft") { e.preventDefault(); markMenu(); }
+      }
+      return;
+    }
+    // Con la marca en una fila de una lista, ← → salen al menú (R2.4)
+    if (mark.el && mark.ctx && mark.ctx.container) { e.preventDefault(); if (e.key === "ArrowLeft") markMenu(); else { var tb3 = tabItems(); if (tb3.length) setMark($(".tab.is-active"), "tabs"); else markMenu(); } return; }
+    if (!mark.el) { e.preventDefault(); if (e.key === "ArrowLeft") markMenu(); else { var tb4 = tabItems(); if (tb4.length) setMark($(".tab.is-active"), "tabs"); } }
+  }, true);
+  document.addEventListener("keyup", function (e) { if (e.key === "Alt") { altDown = false; document.body.classList.remove("show-keys"); e.preventDefault(); } });
+  window.addEventListener("blur", function () { document.body.classList.remove("show-keys"); });
+
+  /* ---------------- El marco ---------------- */
+  var person;
+  function partOfScreen(body) { return PARTS.filter(function (p) { return p.id === body.dataset.part; })[0]; }
+  function tabsFor(part, body) {
+    if (part.id !== "more") return part.tabs;
+    var opt = part.options.filter(function (o) { return o.id === (body.dataset.option || body.dataset.screen); })[0];
+    return opt && opt.tabs ? opt.tabs : null;
+  }
+  function buildFrame() {
+    var body = document.body;
+    var part = partOfScreen(body) || PARTS[0];
+    var screenId = body.dataset.screen;
+    var activeTab = body.dataset.tab || screenId;
+    person = PEOPLE[state.persona];
+
+    var app = h('<div class="app"></div>');
+    var side = h('<nav class="sidebar" aria-label="Menú"></nav>');
+    side.innerHTML =
+      '<div class="brand"><img class="logo" src="../../common/brand/logo-on-light.png" alt="Ferrebress"><img class="iso" src="../../common/brand/isotype.svg" alt="Ferrebress">' +
+      '<button class="btn btn-plain btn-icon sm collapse" data-menu-item data-menu-key="I" data-tip="Minimizar el menú" aria-label="Minimizar el menú">' + icon("panel-left-close", "icon") + "</button></div>" +
+      PARTS.filter(function (p) { return can(p.perm) && (p.tabs ? p.tabs.some(function (t) { return can(t.perm); }) : true); }).map(function (p) {
+        var cnt = p.count && (p.id !== "more" || can("admin")) ? '<span class="count">' + p.count + "</span>" : "";
+        return '<button class="nav-part' + (p.id === part.id ? " is-active" : "") + '" data-part-id="' + p.id + '" data-menu-item data-menu-key="' + p.key + '" data-tip="' + p.name + '">' +
+          icon(p.icon, "icon") + '<span class="label">' + p.name + "</span>" + cnt + "</button>";
+      }).join("") +
+      '<div class="sidebar-foot"><div class="status-card">' +
+      '<button class="status-line" data-status="link" data-menu-item data-menu-key="E"></button>' +
+      '<button class="status-line" data-status="conn" data-menu-item data-menu-key="L"></button></div>' +
+      '<button class="person" data-menu-item data-menu-key="P" data-tip="' + person.name + '"><span class="avatar">' + person.initials + '</span><span class="txt"><span class="name" style="display:block">' + person.name + '</span><span class="roles" style="display:block">' + person.roles.join(" · ") + "</span></span>" + icon("chevron-up", "icon-s") + "</button></div>";
+
+    var main = h('<div class="main"></div>');
+    var header = h('<header class="header"><div class="titles"></div><div class="actions"></div></header>');
+    var crumb = body.dataset.crumb ? body.dataset.crumb.split("|") : null;
+    $(".titles", header).innerHTML = (crumb ? '<div class="crumb"><a href="#" data-go="' + crumb[1] + '">' + crumb[0] + "</a>" + icon("chevron-right", "icon-s") + "</div>" : "") +
+      '<h1 class="t-title" style="margin:0">' + (body.dataset.title || titleOf(screenId)) + "</h1>";
+    var tpl = $("#header-actions");
+    if (tpl) $(".actions", header).appendChild(tpl.content.cloneNode(true));
+    main.appendChild(header);
+
+    var tabs = tabsFor(part, body);
+    if (tabs && tabs.filter(function (t) { return can(t.perm); }).length > 1) {
+      var tabsEl = h('<nav class="tabs" role="tablist"></nav>');
+      tabsEl.innerHTML = tabs.filter(function (t) { return can(t.perm); }).map(function (t) {
+        return '<a class="tab' + (t.id === activeTab ? " is-active" : "") + '" role="tab" href="#" data-go="' + t.id + '">' + t.name + (t.count ? ' <span class="count">' + t.count + "</span>" : "") + "</a>";
+      }).join("") + '<span class="tab-ink"></span>';
+      main.appendChild(tabsEl);
+    }
+    var screenEl = $("#screen");
+    var section = h('<section class="screen screen-enter"></section>');
+    if (screenEl) { if (screenEl.className) section.className += " " + screenEl.className; while (screenEl.firstChild) section.appendChild(screenEl.firstChild); screenEl.remove(); }
+    main.appendChild(section);
+    app.appendChild(side); app.appendChild(main);
+    body.insertBefore(app, body.firstChild);
+
+    layerRoot = h('<div class="layer-root"></div>'); body.appendChild(layerRoot);
+    toastStack = h('<div class="toast-stack"></div>'); body.appendChild(toastStack);
+
+    try { if (sessionStorage.getItem("fb-v1-collapsed") === "1") app.classList.add("is-collapsed"); } catch (e) { /* nada */ }
+    wireFrame(app, part, tabs);
+    paintStatus();
+    placeInk();
+    decorate(document);
+    // Sin permiso: la pantalla no se puede usar (02 · R7.7)
+    var needed = body.dataset.perm;
+    if (needed && !can(needed)) noPermission(section, { screen: body.dataset.title || titleOf(screenId), permission: body.dataset.permName || needed });
+  }
+
+  function placeInk() {
+    var a = $(".tab.is-active"), ink = $(".tab-ink");
+    if (!a || !ink) return;
+    var x = a.offsetLeft, w = a.offsetWidth, prev = null;
+    try { prev = JSON.parse(sessionStorage.getItem("fb-v1-ink") || "null"); sessionStorage.setItem("fb-v1-ink", JSON.stringify({ part: document.body.dataset.part, x: x, w: w })); } catch (e) { prev = null; }
+    ink.style.width = "1px";
+    if (prev && prev.part === document.body.dataset.part && prev.x !== x) {
+      ink.style.transition = "none"; ink.style.transform = "translateX(" + prev.x + "px) scaleX(" + prev.w + ")";
+      requestAnimationFrame(function () { requestAnimationFrame(function () { ink.style.transition = ""; ink.style.transform = "translateX(" + x + "px) scaleX(" + w + ")"; }); });
+    } else ink.style.transform = "translateX(" + x + "px) scaleX(" + w + ")";
+  }
+
+  function wireFrame(app, part) {
+    $$(".nav-part", app).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var p = PARTS.filter(function (x) { return x.id === b.dataset.partId; })[0];
+        if (p.id === "more") { openMore(b); return; }
+        var first = p.tabs.filter(function (t) { return can(t.perm); })[0];
+        go(first.id);
+      });
+    });
+    $(".collapse", app).addEventListener("click", function () {
+      app.classList.toggle("is-collapsed");
+      var c = app.classList.contains("is-collapsed");
+      this.innerHTML = icon(c ? "panel-left-open" : "panel-left-close", "icon"); delete this.dataset.menuKeyPlaced; decorate(this.parentNode);
+      this.dataset.tip = c ? "Agrandar el menú" : "Minimizar el menú";
+      try { sessionStorage.setItem("fb-v1-collapsed", c ? "1" : "0"); } catch (e) { /* nada */ }
+      setTimeout(placeInk, 340);
+    });
+    $('[data-status="conn"]', app).addEventListener("click", function () { openPending(this); });
+    $('[data-status="link"]', app).addEventListener("click", function () { openLink(this); });
+    $(".person", app).addEventListener("click", function () { openPerson(this); });
+    // Globo con el nombre, con el menú minimizado (R1.6)
+    var tip = h('<div class="tip"></div>'); document.body.appendChild(tip);
+    function showTip(el) {
+      if (!app.classList.contains("is-collapsed") || !el.dataset.tip) return;
+      var r = el.getBoundingClientRect(); tip.textContent = el.dataset.tip; tip.style.left = (r.right + 10) + "px"; tip.style.top = (r.top + r.height / 2 - 14) + "px"; tip.classList.add("is-in");
+    }
+    $$("[data-tip]", app).forEach(function (el) {
+      el.addEventListener("mouseenter", function () { showTip(el); });
+      el.addEventListener("mouseleave", function () { tip.classList.remove("is-in"); });
+    });
+    FB.onMark = function (el) { tip.classList.remove("is-in"); if (el && el.closest && el.closest(".sidebar")) showTip(el); };
+  }
+
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest && e.target.closest("[data-go]");
+    if (g) { e.preventDefault(); go(g.dataset.go); }
+  });
+
+  /* ---------------- Más (00 · R1.2) ---------------- */
+  function openMore(anchor) {
+    var more = PARTS[4];
+    var html = '<div class="menu-list" style="width:260px">' + more.options.filter(function (o) { return can(o.perm); }).map(function (o) {
+      return '<button class="menu-item' + (o.soon ? " is-disabled" : "") + '" ' + (o.soon ? 'aria-disabled="true"' : 'data-go="' + o.id + '" data-menu-key="' + o.key + '"') + ">" +
+        icon(o.icon, "icon") + '<span class="grow">' + o.name + "</span>" + (o.soon ? '<span class="soon">Pronto</span>' : "") + (o.count ? '<span class="count">' + o.count + "</span>" : "") + "</button>";
+    }).join("") + "</div>";
+    popover(anchor, html, { side: "right", menuKeys: true });
+  }
+  /* ---------------- La luz de conexión y lo pendiente (00 · R4; 15 · R10) ---------------- */
+  var CONN = {
+    online: { dot: "success", text: "En línea · todo enviado", pending: 0 },
+    sending: { dot: "urgent", text: "Enviando…", pending: 2, spin: true },
+    offline: { dot: "urgent", text: "Sin conexión · 2 por enviar", pending: 2 },
+    red: { dot: "error", text: "Sin conexión · 3 por enviar", pending: 3, red: true },
+    nowork: { dot: "off", text: "Sin conexión · 0 por enviar", pending: 0 }
+  };
+  var LINK = {
+    direct: { dot: "success", text: "Directo", sub: "Moto G54 del mostrador" },
+    server: { dot: "urgent", text: "Por el servidor", sub: "Moto G54 del mostrador" },
+    disconnected: { dot: "off", text: "Desconectado", sub: "Moto G54 del mostrador" },
+    waiting: { dot: "off", text: "Esperando al celular", sub: "Moto G54 del mostrador" },
+    none: { dot: "off", text: "Sin vincular", sub: "Vinculá el celular" }
+  };
+  function paintStatus() {
+    var c = CONN[state.conn] || CONN.online, l = LINK[state.link] || LINK.direct;
+    var cl = $('[data-status="conn"]'), ll = $('[data-status="link"]');
+    if (!cl) return;
+    cl.classList.toggle("is-red", !!c.red);
+    cl.innerHTML = (c.spin ? '<span class="spinner" style="width:10px;height:10px;border-width:2px;color:var(--urgent)"></span>' : '<span class="dot ' + c.dot + (state.conn === "online" ? "" : "") + '"></span>') +
+      '<span class="txt">' + c.text + (c.red ? "<small style='color:inherit'>Buscá internet</small>" : "") + "</span>";
+    ll.innerHTML = icon("smartphone", "icon-s") + '<span class="txt">' + '<span style="display:flex;align-items:center;gap:6px"><span class="dot ' + l.dot + '"></span>' + l.text + "</span><small>" + l.sub + '</small></span><span class="meter-kb">' + (state.link === "server" ? "1,8 KB/min" : "0,4 KB/min") + "</span>";
+    cl.dataset.tip = c.text; ll.dataset.tip = "Celular: " + l.text;
+    delete cl.dataset.menuKeyPlaced; delete ll.dataset.menuKeyPlaced; decorate($(".status-card"));
+  }
+  function openPending(anchor) {
+    var c = CONN[state.conn];
+    var items = [["Venta $ 18.000 · Efectivo", "Hoy 10:42"], ["«No llevó» · 2 renglones", "Hoy 10:51"], ["Pago de cuenta · Ramón Quiroga", "Hoy 11:05"]].slice(0, c.pending);
+    var html = '<div class="pad" style="width:340px;display:grid;gap:10px">' +
+      '<div style="display:flex;align-items:center;gap:8px"><span class="dot ' + c.dot + '"></span><b>' + c.text + "</b></div>" +
+      (c.red ? '<div class="notice error">' + icon("triangle-alert", "icon") + '<div class="grow">Hace 4 horas que hay cosas sin mandar: buscá internet. Podés seguir trabajando.</div></div>' : "") +
+      (state.conn === "online" ? '<div class="t-detail">Todo lo que hiciste en este dispositivo ya llegó al servidor.</div>' :
+        state.conn === "nowork" ? '<div class="t-detail">Este dispositivo no tiene «Trabajar sin conexión»: lo que no anda queda en gris hasta que vuelva internet. Podés avisar un error o salir.</div>' :
+        '<div class="t-detail">Lo tuyo que está por enviar. Sale solo cuando vuelve internet, en este orden.</div>' +
+        '<div class="menu-list">' + items.map(function (it) { return '<div class="menu-item" style="cursor:default">' + icon("cloud-upload", "icon") + '<span class="grow">' + it[0] + '<span class="t-detail" style="display:block">' + it[1] + " · " + person.name + '</span></span><span class="pill">Sin mandar</span></div>'; }).join("") + "</div>") +
+      "</div>";
+    popover(anchor, html, { side: "right" });
+  }
+  function openLink(anchor) {
+    var l = LINK[state.link];
+    var sentence = { direct: "El celular y esta computadora trabajan juntos y se hablan directo, por el Wi-Fi del local.",
+      server: "Trabajan juntos, pero se hablan por el servidor: anda igual y gasta algo de datos.",
+      disconnected: "Están vinculados, pero cada uno trabaja por su lado.",
+      waiting: "El celular no tiene Ferrebress abierto. Abrilo y se vuelven a hablar solos.",
+      none: "Vinculá el celular para leer códigos con su cámara y ver lo mismo en los dos." }[state.link];
+    var linked = state.link !== "none";
+    var html = '<div class="pad" style="width:380px;display:grid;gap:12px">' +
+      '<div style="display:flex;align-items:center;gap:10px"><span class="dot ' + l.dot + '"></span><b style="font-size:16px">' + l.text + "</b></div>" +
+      '<div class="t-body">' + sentence + "</div>" +
+      (linked ? '<dl class="facts"><dt>Con</dt><dd>Moto G54 del mostrador</dd><dt>Desde</dt><dd>Hoy 8:12</dd><dt>Dura</dt><dd>30 días sin usarse</dd></dl>' +
+        '<div><div class="t-label" style="margin-bottom:6px">Hoy juntos 2 h 17 min · 92 % directo</div><div style="display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px"><b style="flex:62;background:var(--success)"></b><b style="flex:6;background:var(--urgent)"></b><b style="flex:10;background:var(--sunken-2)"></b><b style="flex:22;background:var(--success)"></b></div>' +
+        '<div class="t-detail" style="margin-top:6px">Directo 2 h 6 min · Por el servidor 11 min · Separados 25 min</div></div>' : "") +
+      '<div style="display:flex;flex-wrap:wrap;gap:8px">' +
+      '<button class="btn sm" data-key="V">' + icon("qr-code", "icon-s") + "Vincular el celular</button>" +
+      (linked ? (state.link === "disconnected" ? '<button class="btn sm" data-key="R">Reconectar</button>' : '<button class="btn sm" data-key="D">Desconectar</button>') : "") +
+      (state.link === "server" ? '<button class="btn sm" data-key="P">Probar conexión directa</button>' : "") +
+      (linked ? '<button class="btn sm btn-danger" data-key="X">Desvincular</button>' : "") + "</div></div>";
+    var p = popover(anchor, html, { side: "right" });
+    $$(".btn", p.el).forEach(function (b) { b.addEventListener("click", function () { p.close(); toast("En la maqueta, «" + b.textContent.replace(/\s*[A-Z]$/, "") + "» no hace nada más", { icon: "info" }); }); });
+  }
+  /* ---------------- El menú de la persona (00 · R1.10) ---------------- */
+  function openPerson(anchor) {
+    var html = '<div style="width:280px"><div class="pad" style="display:flex;gap:12px;align-items:center"><span class="avatar">' + person.initials + '</span><div><b>' + person.name + '</b><div class="t-detail">Entró con Google · hoy 8:10</div></div></div>' +
+      '<div class="pad" style="padding-top:0;display:flex;gap:6px;flex-wrap:wrap">' + person.roles.map(function (r) { return '<span class="pill pine">' + r + "</span>"; }).join("") + "</div>" +
+      '<div class="menu-sep"></div><div class="menu-list">' +
+      '<button class="menu-item" data-act="report" data-menu-key="A">' + icon("message-circle", "icon") + '<span class="grow">Avisar<span class="t-detail" style="display:block">Un error o una mejora</span></span></button>' +
+      '<button class="menu-item danger" data-act="exit" data-menu-key="S">' + icon("log-out", "icon") + '<span class="grow">Salir</span></button></div></div>';
+    var p = popover(anchor, html, { side: "right", menuKeys: true });
+    $('[data-act="report"]', p.el).addEventListener("click", function () { p.close(); newTicket(); });
+    $('[data-act="exit"]', p.el).addEventListener("click", function () { p.close(); signOut(); });
+  }
+  /* Salir con cosas sin mandar (15 · pantalla 8) */
+  function signOut() {
+    var c = CONN[state.conn];
+    if (!c.pending) { go("sign-in"); return; }
+    var d = dialog({ size: "sm", icon: "cloud-upload", tone: "urgent", title: "Hay " + c.pending + " cosas sin mandar",
+      body: '<p class="t-body" style="margin:0">Quedan guardadas en este dispositivo, cifradas, y salen solas la próxima vez que entres acá con internet. Si entra otra persona, no las ve ni las manda.</p>',
+      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Quedarme</button><button class="btn btn-primary" data-act="exit" data-key="S">' + icon("log-out", "icon-s") + "Salir igual</button>" });
+    $('[data-act="exit"]', d.el).addEventListener("click", function () { d.close(); go("sign-in"); });
+  }
+
+  /* ---------------- Avisar (12 · pantalla 2), desde cualquier pantalla ---------------- */
+  function newTicket(opts) {
+    opts = opts || {};
+    var body = h('<div style="display:grid;gap:16px">' +
+      '<div class="segmented block" role="radiogroup"><button class="is-selected" data-type="bug">' + icon("bug", "icon-s") + 'Algo anda mal</button><button data-type="idea">' + icon("sparkles", "icon-s") + "Quiero una mejora</button></div>" +
+      '<div class="field"><label for="tk-text">Contá qué pasó</label><textarea id="tk-text" class="textarea" placeholder="Por ejemplo: al cobrar con Débito no me dejó poner las cuotas"></textarea><div class="error-text" hidden>' + icon("circle-alert", "icon-s") + "Escribí qué pasó: es lo único que hace falta.</div></div>" +
+      '<div class="field"><div class="label">La captura de la pantalla <span class="optional">ya tapada: sin datos de clientes ni costos</span></div>' +
+      '<div style="display:flex;gap:12px;align-items:center"><div class="shot" style="width:168px;height:96px;border-radius:10px;border:1px solid var(--border);background:var(--background);display:grid;grid-template-columns:28px 1fr;overflow:hidden"><div style="background:#fff;border-right:1px solid var(--border)"></div><div style="padding:8px;display:grid;gap:5px;align-content:start"><b style="height:7px;width:50%;background:var(--sunken-2);border-radius:4px"></b><b style="height:16px;background:#fff;border-radius:4px"></b><b style="height:10px;background:var(--ink);opacity:.8;border-radius:3px;width:70%"></b><b style="height:10px;background:var(--ink);opacity:.8;border-radius:3px;width:40%"></b></div></div>' +
+      '<div style="display:grid;gap:8px"><button class="btn sm btn-plain" data-act="drop-shot" data-key="Q">' + icon("trash-2", "icon-s") + 'Quitar</button><button class="btn sm btn-plain" data-act="steps" data-key="P">' + icon("list", "icon-s") + "Qué pasos van</button></div></div>" +
+      '<ol class="steps-list t-detail" hidden style="margin:4px 0 0;padding-left:20px"><li>Vender · tocó «Cobrar»</li><li>Cobrar · eligió Débito</li><li>Cobrar · tocó «Crédito»</li></ol></div>' +
+      '<div class="field"><div class="label">Fotos <span class="optional">si querés, hasta 3</span></div><div style="display:flex;gap:8px"><button class="btn sm" data-key="F">' + icon("image", "icon-s") + 'Elegir una foto</button><button class="btn sm" data-key="L">' + icon("smartphone", "icon-s") + "Pedírsela al celular</button></div></div>" +
+      '<label class="check"><input type="checkbox" id="tk-blocks"> Me frena el trabajo</label></div>');
+    var d = dialog({ size: "", title: "Avisar", subtitle: "Llega a quien atiende las mejoras y los errores. Te avisamos cuando cambie algo.", icon: "message-circle", body: body,
+      foot: '<button class="btn btn-plain" data-act="discard" data-key="D">Descartar</button><span class="spacer"></span><button class="btn btn-plain" data-close>Cerrar</button><button class="btn btn-primary" data-act="send" data-key="M">' + icon("send", "icon-s") + "Mandar</button>",
+      focus: "#tk-text" });
+    $$("[data-type]", d.el).forEach(function (b) { b.addEventListener("click", function () { $$("[data-type]", d.el).forEach(function (x) { x.classList.toggle("is-selected", x === b); }); $('[data-act="steps"]', d.el).hidden = b.dataset.type !== "bug"; }); });
+    $('[data-act="drop-shot"]', d.el).addEventListener("click", function () { var s = $(".shot", d.el).parentNode.parentNode; s.classList.add("leave-row"); setTimeout(function () { s.remove(); }, 200); });
+    $('[data-act="steps"]', d.el).addEventListener("click", function () { var l = $(".steps-list", d.el); l.hidden = !l.hidden; });
+    $('[data-act="discard"]', d.el).addEventListener("click", function () { d.close(); toast("Descartaste el aviso"); });
+    $('[data-act="send"]', d.el).addEventListener("click", function () {
+      var ta = $("#tk-text", d.el);
+      if (!ta.value.trim()) { ta.classList.add("is-invalid"); $(".error-text", d.el).hidden = false; ta.focus(); return; }
+      d.close();
+      if (state.conn === "online") toast("Mandaste el aviso N.º 128", { ok: true });
+      else toast("Quedó guardado: sale solo cuando vuelva internet", { icon: "cloud-upload" });
+    });
+    return d;
+  }
+  /* ---------------- Algo salió mal (00 · R9) ---------------- */
+  function somethingWrong() {
+    var d = dialog({ size: "sm", icon: "triangle-alert", tone: "error", title: "Algo salió mal", dismissable: false,
+      body: '<p class="t-body" style="margin:0">No se pudo mostrar lo que pediste. Lo que estabas haciendo sigue como estaba: podés seguir.</p><div class="notice"><span class="grow">Código <b class="num">E-4F2A</b> · hoy 11:32</span></div>' +
+        '<p class="t-detail" style="margin:0">Si avisás, va la captura de la pantalla ya tapada y los últimos pasos, sin lo que escribiste.</p>',
+      foot: '<span class="spacer"></span><button class="btn btn-plain" data-act="skip" data-key="S">Seguir sin avisar</button><button class="btn btn-primary" data-act="report" data-key="A">Avisar y seguir</button>' });
+    $('[data-act="skip"]', d.el).addEventListener("click", function () { d.close(); });
+    $('[data-act="report"]', d.el).addEventListener("click", function () { d.close(); toast("Avisaste el error E-4F2A", { ok: true }); });
+  }
+  /* Algo hecho sin conexión que no pasó (15 · pantalla 9) */
+  function rejectedNotice() {
+    var d = dialog({ size: "sm", icon: "circle-x", tone: "error", title: "Una venta que hiciste sin conexión no pasó", dismissable: false,
+      body: '<dl class="facts"><dt>Qué fue</dt><dd>Venta de ayer 18:40 · $ 32.000</dd><dt>Por qué</dt><dd>La misma venta ya la había corregido otra computadora.</dd><dt>Qué hizo el sistema</dt><dd>La dejó para que la revise un Administrador, en Anomalías.</dd></dl>',
+      foot: '<span class="spacer"></span><button class="btn btn-primary" data-close data-key="E">Entendido</button>' });
+    return d;
+  }
+  /* La versión nueva (00 · R5) */
+  function newVersion() {
+    var el = h('<div class="toast" style="position:fixed;top:16px;right:16px;left:auto;bottom:auto;background:var(--surface);color:var(--ink);border:1px solid var(--border)">' + icon("sparkles", "icon") +
+      '<span>Hay una versión nueva</span><button class="btn sm btn-primary" data-key="U" data-key-global>Actualizar</button><button class="close-x" aria-label="Cerrar">' + icon("x", "icon-s") + "</button></div>");
+    document.body.appendChild(el); decorate(el);
+    requestAnimationFrame(function () { el.classList.add("is-in"); });
+    $(".close-x", el).addEventListener("click", function () { el.classList.remove("is-in"); setTimeout(function () { el.remove(); }, 260); });
+    $(".btn", el).addEventListener("click", function () { location.reload(); });
+  }
+  function mustUpdate() {
+    var el = h('<div class="blocker"><div class="card raised"><div class="head-icon" style="width:56px;height:56px;border-radius:16px;background:var(--action-soft);color:var(--action-text);display:grid;place-items:center">' + icon("refresh-cw", "icon-l") +
+      '</div><div class="t-section">Hay que actualizar para seguir</div><p class="t-detail" style="margin:0">Esta versión ya no la entiende el servidor. Actualizar tarda unos segundos y no se pierde nada.</p><button class="btn btn-primary lg" data-key="A">Actualizar</button></div></div>');
+    document.body.appendChild(el); decorate(el);
+    $(".btn", el).addEventListener("click", function () { location.reload(); });
+  }
+
+  /* ---------------- Sin permiso (02 · R7.7) ---------------- */
+  function noPermission(container, o) {
+    container.innerHTML = '<div class="card no-permission fade-in"><div class="door">' + icon("lock", "icon-xl") + '</div><div>' +
+      '<h2 class="t-section">No tenés permiso para ' + o.screen + "</h2>" +
+      '<p class="t-body" style="margin:0">Hace falta «' + o.permission + "»" + (o.purpose ? ": " + o.purpose : "") + ".</p>" +
+      '<dl class="who"><div><dt>Lo tienen</dt><dd style="margin:0">Administrador (Lucía Ferreyra) · Encargado (Marcos Paz)</dd></div><div><dt>Te lo puede dar</dt><dd style="margin:0">Quien tiene «Administrar roles»: Lucía Ferreyra</dd></div><div><dt>Tus roles</dt><dd style="margin:0">' + person.roles.join(", ") + "</dd></div></dl>" +
+      '<div style="display:flex;gap:8px"><button class="btn btn-primary" data-go="sale" data-key="I">Ir a Vender</button><button class="btn" data-act="copy" data-key="C">' + icon("clipboard-copy", "icon-s") + "Copiar el pedido</button></div></div></div>";
+    decorate(container);
+    $('[data-act="copy"]', container).addEventListener("click", function () { toast("Copiaste el pedido: pegalo en un mensaje a quien te lo puede dar", { ok: true }); });
+  }
+
+  /* ---------------- El lector de códigos (03 · pantalla 2) ---------------- */
+  function scanner(o) {
+    o = o || {};
+    var st = state.link;
+    var visual = st === "none" ? '<div class="notice info">' + icon("smartphone", "icon") + '<div class="grow">El lector es la cámara del celular. Vinculalo una vez y escaneás desde acá.<div class="actions"><button class="btn sm" data-key="V">' + icon("qr-code", "icon-s") + "Vincular el celular</button></div></div></div>"
+      : st === "waiting" || st === "disconnected" ? '<div class="notice urgent">' + icon("smartphone", "icon") + '<div class="grow">Abrí Ferrebress en el celular y apuntá al código.</div></div>'
+      : '<div style="display:flex;gap:16px;align-items:center;padding:14px;border-radius:14px;background:var(--pine);color:#fff"><div style="position:relative;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center">' + icon("scan-barcode", "icon-l") +
+        '<span class="scan-line" style="position:absolute;left:10px;right:10px;height:2px;background:var(--action);top:28px;border-radius:2px;animation:scan 1.4s var(--ease) infinite alternate"></span></div><div><b style="font-size:16px">Leyendo con el celular…</b><div style="opacity:.8;font-size:14px">' +
+        (o.continuous ? "Cada código que lea va a la venta. Sigue leyendo hasta que cierres." : "Apuntá la cámara del Moto G54 al código.") + "</div></div></div>";
+    var body = h('<div style="display:grid;gap:14px">' + visual +
+      '<div class="field"><label for="sc-code">O tipeá el código</label><div class="search"><span>' + icon("scan-barcode", "icon") + '</span><input id="sc-code" inputmode="numeric" placeholder="7791234567890" autocomplete="off"><span class="hint">Enter</span></div><div class="error-text" hidden></div></div>' +
+      (o.continuous ? '<div class="scan-log t-detail" aria-live="polite"></div>' : "") + "</div>");
+    if (!document.getElementById("kf-scan")) document.head.appendChild(h('<style id="kf-scan">@keyframes scan{from{transform:translateY(-14px)}to{transform:translateY(14px)}}</style>'));
+    var d = dialog({ size: "sm", icon: "scan-barcode", title: "Escanear", subtitle: o.continuous ? "Lee uno tras otro, de corrido" : "Lee un código y se cierra", body: body,
+      foot: '<span class="spacer"></span><button class="btn" data-close>Cerrar <span class="hint">Esc</span></button>', onClose: o.onClose });
+    var input = $("#sc-code", d.el);
+    input.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter") return; e.preventDefault();
+      var v = input.value.trim(); if (!v) return;
+      input.value = "";
+      if (o.onCode) {
+        var res = o.onCode(v);
+        if (o.continuous) { var log = $(".scan-log", d.el); if (log && res) { log.innerHTML = icon("circle-check", "icon-s") + " " + res; log.classList.remove("fade-in"); void log.offsetWidth; log.classList.add("fade-in"); } }
+      }
+      if (!o.continuous) d.close();
+    });
+    var v = $('[data-key="V"]', d.el); if (v) v.addEventListener("click", function () { toast("En la maqueta, vincular abre el código del capítulo 03", { icon: "info" }); });
+    return d;
+  }
+
+  /* ---------------- Los estados de la maqueta ---------------- */
+  var extraStates = [];
+  function addState(o) { extraStates.push(o); }
+  function statesPanel() {
+    var tab = h('<button class="mock-states-tab" title="Estados de la maqueta">Estados</button>');
+    document.body.appendChild(tab);
+    tab.addEventListener("click", function () {
+      var old = $(".mock-states"); if (old) { old.remove(); return; }
+      var groups = [
+        { id: "persona", label: "Quién entró", options: [["admin", "Administrador · puede todo"], ["seller", "Vendedor · solo «Vender»"]] },
+        { id: "conn", label: "Conexión", options: [["online", "En línea · todo enviado"], ["sending", "Enviando…"], ["offline", "Sin conexión · trabaja sin conexión"], ["red", "Sin conexión hace 4 horas (rojo)"], ["nowork", "Sin conexión · sin «Trabajar sin conexión»"]] },
+        { id: "link", label: "El celular", options: [["direct", "Directo"], ["server", "Por el servidor"], ["disconnected", "Desconectado"], ["waiting", "Esperando al celular"], ["none", "Sin vincular"]] },
+        { id: "notice", label: "Avisos del marco", options: [["none", "Ninguno"], ["new-version", "Hay una versión nueva"], ["must-update", "Hay que actualizar"], ["something-wrong", "Algo salió mal"], ["rejected", "Algo sin conexión no pasó"]] },
+        { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] }
+      ].concat(extraStates);
+      var p = h('<div class="mock-states"><h4>Estados de la maqueta <button aria-label="Cerrar">×</button></h4></div>');
+      groups.forEach(function (g) {
+        var cur = g.value !== undefined ? (typeof g.value === "function" ? g.value() : g.value) : state[g.id];
+        p.insertAdjacentHTML("beforeend", "<label>" + g.label + '</label><select data-g="' + g.id + '">' + g.options.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === cur ? " selected" : "") + ">" + o[1] + "</option>"; }).join("") + "</select>");
+      });
+      p.insertAdjacentHTML("beforeend", "<p>No es parte del diseño: sirve para ver cada estado sin servidor.</p>");
+      document.body.appendChild(p);
+      $("h4 button", p).addEventListener("click", function () { p.remove(); });
+      $$("select", p).forEach(function (s) {
+        s.addEventListener("change", function () {
+          var g = groups.filter(function (x) { return x.id === s.dataset.g; })[0];
+          if (g.onChange) { g.onChange(s.value); return; }
+          state[g.id] = s.value; saveState();
+          if (g.id === "notice") { applyNotice(); return; }
+          if (g.id === "persona") { location.reload(); return; }
+          applyEnv(); paintStatus(); applyConn(); emit();
+        });
+      });
+    });
+  }
+  function applyNotice() {
+    if (state.notice === "new-version") newVersion();
+    else if (state.notice === "must-update") mustUpdate();
+    else if (state.notice === "something-wrong") somethingWrong();
+    else if (state.notice === "rejected") rejectedNotice();
+  }
+  function applyEnv() {
+    var f = $(".test-frame");
+    if (state.env === "test" && !f) document.body.appendChild(h('<div class="test-frame"><span>Ambiente de prueba · nada de esto es real</span></div>'));
+    if (state.env !== "test" && f) f.remove();
+  }
+  /* Sin conexión: la pantalla que no anda se pone gris (00 · R4.4, R4.5) */
+  function applyConn() {
+    var section = $(".screen"), banner = $(".offline-banner.frame-owned");
+    if (banner) banner.remove();
+    var off = state.conn === "offline" || state.conn === "red" || state.conn === "nowork";
+    var works = document.body.dataset.offline === "works" && state.conn !== "nowork";
+    var dim = off && !works;
+    section.classList.toggle("is-offline-dim", dim);
+    $$(".header .actions, .tabs").forEach(function (el) { el.classList.toggle("is-offline-dim", dim); });
+    if (dim) {
+      var b = h('<div class="offline-banner frame-owned fade-in">' + icon("wifi-off", "icon") + '<span class="grow">Sin conexión · lo que ves es de las 11:32 y no se puede cambiar. Podés avisar un error o salir.</span><button class="btn sm" data-key="R" data-key-global>' + icon("refresh-cw", "icon-s") + "Reintentar</button></div>");
+      section.parentNode.insertBefore(b, section);
+      decorate(b);
+      $(".btn", b).addEventListener("click", function () { var btn = this; busy(btn, 1400, "Buscando internet…", function () { toast("Todavía no hay conexión", { icon: "wifi-off" }); }); });
+    }
+  }
+
+  /* ---------------- Arranque ---------------- */
+  var FB = window.FB = {
+    $: $, $$: $$, h: h, esc: esc, icon: icon, money: money, moneyHtml: moneyHtml, qty: qty, thousands: thousands,
+    state: state, can: can, on: function (fn) { listeners.push(fn); }, go: go, titleOf: titleOf,
+    dialog: dialog, drawer: drawer, popover: popover, closePopovers: closePopovers, toast: toast, explain: explain, busy: busy,
+    list: registerList, mark: setMark, clearMark: clearMark, marked: function () { return mark.el; }, top: topLayer,
+    decorate: decorate, addState: addState, newTicket: newTicket, somethingWrong: somethingWrong, noPermission: noPermission,
+    scanner: scanner, signOut: signOut, person: function () { return PEOPLE[state.persona]; }, PARTS: PARTS,
+    offline: function () { return state.conn === "offline" || state.conn === "red" || state.conn === "nowork"; },
+    onKey: null, onMark: null
+  };
+  loadState();
+  function start() {
+    if (document.body.dataset.frame === "none") { layerRoot = h('<div class="layer-root"></div>'); document.body.appendChild(layerRoot); toastStack = h('<div class="toast-stack"></div>'); document.body.appendChild(toastStack); person = PEOPLE[state.persona]; decorate(document); return; }
+    buildFrame();
+    applyEnv(); applyConn(); statesPanel();
+    new MutationObserver(function (muts) { muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) decorate(n.parentNode || n); }); }); }).observe(document.body, { childList: true, subtree: true });
+    if (FB.ready) FB.ready();
+    document.dispatchEvent(new CustomEvent("fb:ready"));
+    setTimeout(applyNotice, 400);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

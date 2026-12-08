@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit · Ferrebress · versión 1</title>
+<!-- El muestrario del kit de la versión 1: cada pieza, como se usa. Cómo se usa cada una: ../design-notes.md -->
+<link rel="stylesheet" href="v1.css">
+<style>
+  body { overflow: auto; }
+  .gal { max-width: 1240px; margin: 0 auto; padding: 32px 32px 80px; display: grid; gap: 28px; }
+  .gal h1 { margin: 0; }
+  .gal h2 { margin: 0 0 12px; }
+  .gal .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .gal .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .gal .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .gal .sw { display: grid; gap: 6px; font-size: 13px; font-weight: 650; color: var(--text-2); }
+  .gal .sw b { display: block; height: 48px; border-radius: 12px; border: 1px solid var(--border); }
+  .gal .swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+  .gal code { font-size: 13px; background: var(--sunken); padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body data-frame="none">
+<div class="gal">
+  <div>
+    <h1 class="t-title">El kit de la versión 1</h1>
+    <p class="t-detail" style="margin:4px 0 0">Las piezas que usan todas las pantallas. Cómo se usa cada una, en <code>design-notes.md</code>. Apretá Alt para ver las teclas.</p>
+  </div>
+
+  <section class="card"><div class="card-body">
+    <h2 class="t-section">Colores</h2>
+    <div class="swatches">
+      <div class="sw"><b style="background:var(--background)"></b>Fondo</div>
+      <div class="sw"><b style="background:var(--surface)"></b>Superficie</div>
+      <div class="sw"><b style="background:var(--sunken)"></b>Hundido</div>
+      <div class="sw"><b style="background:var(--pine)"></b>Pino</div>
+      <div class="sw"><b style="background:var(--action)"></b>Acción</div>
+      <div class="sw"><b style="background:var(--success)"></b>Bien</div>
+      <div class="sw"><b style="background:var(--urgent)"></b>Atención</div>
+      <div class="sw"><b style="background:var(--error)"></b>Error</div>
+      <div class="sw"><b style="background:var(--cash)"></b>Efectivo</div>
+      <div class="sw"><b style="background:var(--card)"></b>Tarjeta</div>
+      <div class="sw"><b style="background:var(--transfer)"></b>Transferencia o QR</div>
+      <div class="sw"><b style="background:var(--account)"></b>Cuenta corriente</div>
+      <div class="sw"><b style="background:var(--credit-balance)"></b>Saldo a favor</div>
+    </div>
+  </div></section>
+
+  <section class="card"><div class="card-body" style="display:grid;gap:6px">
+    <h2 class="t-section">Letra</h2>
+    <div class="t-total"><span class="num">$ 101.000</span></div>
+    <div class="t-number">$ 45.500</div>
+    <div class="t-title">Título de pantalla</div>
+    <div class="t-section">Título de sección</div>
+    <div class="t-row">Renglón: Martillo carpintero 27 mm</div>
+    <div class="t-body">Texto corriente: lo que explica una pantalla.</div>
+    <div class="t-detail">Detalle: Bahco · BAH-428 · Pasillo 2</div>
+    <div class="t-label">Rótulo de un dato</div>
+  </div></section>
+
+  <section class="card"><div class="card-body" style="display:grid;gap:14px">
+    <h2 class="t-section">Botones y teclas</h2>
+    <div class="row">
+      <button class="btn btn-primary" data-key="C"><i class="icon-s" data-icon="banknote"></i>Cobrar</button>
+      <button class="btn btn-dark" data-key="E"><i class="icon-s" data-icon="scan-barcode"></i>Escanear</button>
+      <button class="btn" data-key="G">Guardar</button>
+      <button class="btn btn-soft">Suave</button>
+      <button class="btn btn-plain">Llano <span class="hint">Esc</span></button>
+      <button class="btn btn-danger"><i class="icon-s" data-icon="trash-2"></i>Borrar</button>
+      <button class="btn btn-icon" aria-label="Más"><i class="icon" data-icon="ellipsis"></i></button>
+      <button class="btn" disabled>Deshabilitado</button>
+      <button class="btn" id="g-busy" data-key="B">Esperar 2 s</button>
+    </div>
+    <div class="row">
+      <button class="btn sm">Chico</button>
+      <button class="btn lg btn-primary">Grande</button>
+      <a class="link" href="#">Un enlace</a>
+      <span class="hint">Enter</span>
+      <span class="key" style="display:inline-grid">A</span>
+    </div>
+  </div></section>
+
+  <div class="grid2">
+    <section class="card"><div class="card-body" style="display:grid;gap:14px">
+      <h2 class="t-section">Pastillas, cuentas y elecciones</h2>
+      <div class="row">
+        <span class="pill">Neutra</span>
+        <span class="pill success"><i class="icon-s" data-icon="circle-check"></i>Emitida</span>
+        <span class="pill urgent">Hay 3 un.</span>
+        <span class="pill error">Rechazada</span>
+        <span class="pill pine">Servicio</span>
+        <span class="pill action">− 10 %</span>
+        <span class="pill outline">Contorno</span>
+        <span class="count">12</span>
+        <span class="count strong">4</span>
+        <span class="soon">Pronto</span>
+        <span class="dot success live"></span>
+      </div>
+      <div class="chips">
+        <button class="chip is-selected">Todo <span class="n">48</span></button>
+        <button class="chip">Sin stock <span class="n">12</span></button>
+        <button class="chip">Bajo <span class="n">5</span></button>
+      </div>
+      <div><div class="segmented"><button class="is-selected">Hoy</button><button>Semana</button><button>Mes</button></div></div>
+    </div></section>
+
+    <section class="card"><div class="card-body" style="display:grid;gap:14px">
+      <h2 class="t-section">Campos</h2>
+      <div class="field"><label for="g-name">Descripción</label><input id="g-name" class="input" data-key="D" placeholder="Por ejemplo: Tornillo autoperforante 8 × 1"><div class="help">Como la busca el que vende.</div></div>
+      <div class="field"><label for="g-price">Precio <span class="optional">(opcional)</span></label><div class="input-group is-invalid"><span class="affix">$</span><input id="g-price" class="input num" value="abc"></div><div class="error-text"><i class="icon-s" data-icon="circle-alert"></i>Va un número, por ejemplo 4.500</div></div>
+      <div class="row">
+        <select class="select" style="width:180px"><option>IVA 21 %</option><option>IVA 10,5 %</option></select>
+        <label class="check"><input type="checkbox" checked>Marcado</label>
+        <label class="check"><input type="radio" name="g-r" checked>Uno</label>
+        <span class="switch is-on" role="switch"></span>
+        <span class="qty"><button aria-label="Menos"><i class="icon-s" data-icon="minus"></i></button><input value="0,35"><span class="unit">kg</span><button aria-label="Más"><i class="icon-s" data-icon="plus"></i></button></span>
+      </div>
+      <label class="search"><i class="icon" data-icon="search"></i><input placeholder="Buscá…"><span class="hint">Enter</span></label>
+    </div></section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><h2 class="t-section">Tabla con la marca del teclado</h2><span class="t-detail">↑ ↓ para moverse, Enter para abrir</span></div>
+    <div class="card-body">
+      <div class="table-wrap"><table class="table" id="g-table">
+        <thead><tr><th>Producto</th><th>Proveedor</th><th class="r">Stock</th><th class="r">Precio</th><th></th></tr></thead>
+        <tbody>
+          <tr data-row><td><b>Martillo carpintero 27 mm</b><span class="t-detail">Bahco · BAH-428</span></td><td>Distribuidora Sur</td><td class="r">8 un.</td><td class="r">$ 24.000</td><td><span class="pill success">Hay</span></td></tr>
+          <tr data-row class="is-marked"><td><b>Tarugos nylon S8 con tope × 100</b><span class="t-detail">Fischer · FI-S8T</span></td><td>Bulonera Centro</td><td class="r">3 un.</td><td class="r">$ 6.000</td><td><span class="pill urgent">Bajo</span></td></tr>
+          <tr data-row><td><b>Cinta métrica 5 m</b><span class="t-detail">Stanley · ST-305</span></td><td>Distribuidora Sur</td><td class="r">0 un.</td><td class="r">$ 9.500</td><td><span class="pill error">Sin stock</span></td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <div class="grid3">
+    <section class="card"><div class="card-body" style="display:grid;gap:12px">
+      <h2 class="t-section">Ficha</h2>
+      <div class="row"><span class="thumb lg"><img src="photos/hammer.webp" alt=""></span><div><div class="t-row">Martillo carpintero</div><div class="t-detail">Bahco · BAH-428</div></div></div>
+      <dl class="facts"><dt>Costo</dt><dd>$ 15.000</dd><dt>Margen</dt><dd>60 %</dd><dt>Ubicación</dt><dd>Pasillo 2 · A-03</dd></dl>
+      <div class="meter"><b style="width:62%"></b></div>
+    </div></section>
+    <section style="display:grid;gap:10px;align-content:start">
+      <div class="stat"><span class="ico"><i class="icon" data-icon="banknote"></i></span><div><div class="label">Vendido hoy</div><div class="value">$ 845.300</div></div></div>
+      <div class="stat urgent"><span class="ico"><i class="icon" data-icon="package"></i></span><div><div class="label">Para reponer</div><div class="value">12</div></div></div>
+      <div class="stat error"><span class="ico"><i class="icon" data-icon="circle-alert"></i></span><div><div class="label">Facturas rechazadas</div><div class="value">1</div></div></div>
+    </section>
+    <section style="display:grid;gap:10px;align-content:start">
+      <div class="notice info"><i class="icon" data-icon="info"></i><span class="grow">Aviso informativo.</span></div>
+      <div class="notice urgent"><i class="icon" data-icon="clock"></i><span class="grow">Atención: la factura está <b>pendiente</b>.</span></div>
+      <div class="notice error"><i class="icon" data-icon="circle-alert"></i><div class="grow">Error con acción.<div class="actions"><button class="btn sm">Reintentar</button></div></div></div>
+      <div class="notice success"><i class="icon" data-icon="circle-check"></i><span class="grow">Salió bien.</span></div>
+      <div class="notice inline urgent" style="justify-self:start"><i class="icon-s" data-icon="triangle-alert"></i>En el renglón</div>
+      <div>Total <span class="explain" id="g-explain">$ 101.000</span> (tocalo)</div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card"><div class="empty">
+      <span class="badge"><i class="icon-l" data-icon="search"></i></span>
+      <div class="t-section">No hay productos con «xyz»</div>
+      <p>Probá con otra palabra, la marca o el código.</p>
+      <button class="btn">Ver todo</button>
+    </div></section>
+    <section class="card"><div class="card-body" style="display:grid;gap:10px">
+      <h2 class="t-section">Cargando</h2>
+      <div class="skeleton" style="height:18px;width:60%"></div>
+      <div class="skeleton" style="height:18px;width:85%"></div>
+      <div class="skeleton" style="height:18px;width:40%"></div>
+      <span class="progress-note"><span class="spinner" style="width:14px;height:14px;border-width:2px"></span>Buscando en el padrón…</span>
+    </div></section>
+  </div>
+
+  <section id="g-noperm"></section>
+
+  <section class="card"><div class="card-body" style="display:grid;gap:12px">
+    <h2 class="t-section">Capas</h2>
+    <div class="row">
+      <button class="btn" id="g-dialog" data-key="1">Diálogo</button>
+      <button class="btn" id="g-drawer" data-key="2">Hoja lateral</button>
+      <button class="btn" id="g-pop" data-key="3">Menú flotante</button>
+      <button class="btn" id="g-toast" data-key="4">Tostada con «Deshacer»</button>
+      <button class="btn" id="g-ticket" data-key="5">Avisar (12)</button>
+      <button class="btn" id="g-wrong" data-key="6">Algo salió mal</button>
+      <button class="btn" id="g-scan" data-key="7">Lector de códigos</button>
+    </div>
+  </div></section>
+</div>
+<script src="icons.js"></script>
+<script src="frame.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var FB = window.FB, $ = FB.$;
+  FB.noPermission($("#g-noperm"), { screen: "ver Negocio", permission: "Ver el negocio", purpose: "los números de la ferretería" });
+  FB.list($("#g-table"), { rows: "[data-row]", onEnter: function (r) { FB.toast("Abriste «" + r.querySelector("b").textContent + "»"); } });
+  $("#g-busy").addEventListener("click", function () { FB.busy(this, 2000, "Guardando…", function () { FB.toast("Guardado", { ok: true }); }); });
+  $("#g-explain").addEventListener("click", function () { FB.explain(this, { lines: [["Suma de los renglones", "$ 100.200"], ["Redondeo", "$ 800"]], total: ["Total", "$ 101.000"] }); });
+  $("#g-dialog").addEventListener("click", function () {
+    var d = FB.dialog({ icon: "pencil", title: "Ítem libre", subtitle: "Algo que no está en el catálogo", body: '<div class="field"><label for="g-d1">Descripción</label><input id="g-d1" class="input" data-key="D"></div>', foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary">Agregar <span class="hint">Enter</span></button>' });
+  });
+  $("#g-drawer").addEventListener("click", function () { FB.drawer({ title: "Martillo carpintero", subtitle: "Bahco · BAH-428", body: '<dl class="facts"><dt>Costo</dt><dd>$ 15.000</dd><dt>Precio</dt><dd>$ 24.000</dd></dl>' }); });
+  $("#g-pop").addEventListener("click", function () { FB.popover(this, '<div class="menu-list"><button class="menu-item" data-menu-key="E"><i class="icon" data-icon="pencil"></i><span class="grow">Editar</span></button><button class="menu-item" data-menu-key="C"><i class="icon" data-icon="copy"></i><span class="grow">Copiar</span></button><div class="menu-sep"></div><button class="menu-item danger" data-menu-key="B"><i class="icon" data-icon="trash-2"></i><span class="grow">Borrar</span></button></div>', { menuKeys: true }); });
+  $("#g-toast").addEventListener("click", function () { FB.toast("Quitaste «Cinta métrica 5 m»", { undo: function () { FB.toast("Volvió", { ok: true }); } }); });
+  $("#g-ticket").addEventListener("click", function () { FB.newTicket(); });
+  $("#g-wrong").addEventListener("click", function () { FB.somethingWrong(); });
+  $("#g-scan").addEventListener("click", function () { FB.scanner({ onCode: function () { return "Leíste un código"; } }); });
+});
+</script>
+</body>
+</html>

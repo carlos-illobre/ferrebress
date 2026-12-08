@@ -1,0 +1,239 @@
+# Versión 1 · Notas de diseño
+
+La versión 1 es la clásica: una aplicación de escritorio de mostrador, ordenada, que sigue el
+análisis al pie de la letra y que se usa entera con el teclado. Toma el lenguaje visual
+«Mostrador» (paleta, letra Manrope, íconos Lucide) y lo arma en un kit propio, en `common/`.
+
+**Para quien hace otra pantalla de esta versión:** usá el kit tal cual y no lo cambies. Si te falta
+una pieza, armala en el CSS de tu pantalla con los tokens del kit y anotala abajo, en «Notas por
+pantalla», para que la próxima la tome de ahí. El muestrario de todas las piezas está en
+`common/index.html` (Alt muestra las teclas; los botones de «Capas» abren cada una).
+
+## 1. Cómo se arma una pantalla
+
+Cada pantalla es `desktop/<id>/index.html` (el id de `screens.md`), abre sola desde el disco y no
+pide nada a internet. El esqueleto:
+
+```html
+<link rel="stylesheet" href="../../common/v1.css">
+<link rel="stylesheet" href="<id>.css">               <!-- solo lo propio -->
+<body data-screen="<id>" data-part="<parte>" data-tab="<pestaña>" data-title="<Título>"
+      data-perm="<permiso>" data-perm-name="<cómo se llama el permiso>" data-offline="works">
+<template id="header-actions"> …botones de la cabecera… </template>
+<main id="screen"> …la pantalla… </main>
+<script src="../../common/icons.js"></script>
+<script src="../ready.js"></script>
+<script src="<id>.js"></script>                        <!-- si hace falta -->
+<script src="../../common/frame.js"></script>          <!-- siempre el último -->
+```
+
+| Atributo del `body` | Qué hace |
+|---|---|
+| `data-screen` | El id de la pantalla. |
+| `data-part` | La parte del menú que queda marcada: `sell`, `catalog`, `warehouse`, `business`, `more`. |
+| `data-tab` | La pestaña marcada (su id); si falta, el id de la pantalla. |
+| `data-option` | En Más: la opción (`tickets`, `users`…) cuyas pestañas se muestran. |
+| `data-title` | El título grande de la cabecera. Si falta, el nombre de la pestaña. |
+| `data-crumb="Clientes\|customers"` | La miga de arriba del título, en pantallas que se abren desde otra (una ficha). |
+| `data-perm`, `data-perm-name` | Sin ese permiso, la pantalla se reemplaza por «Sin permiso» (02 · R7.7). |
+| `data-offline="works"` | La pantalla anda sin conexión (15). Sin él, sin conexión se pone gris con «Reintentar» (00 · R4.4). |
+| `data-frame="none"` | Sin marco (el muestrario). |
+
+El marco (`frame.js`) arma el menú, la cabecera (título + lo de `#header-actions`), las pestañas, y
+mete el contenido de `<main id="screen">` en una `section.screen`, que ocupa el resto y no hace
+scroll: si tu pantalla necesita scroll, poné `class="scroll"` en `<main id="screen">` o hacé
+scroll dentro de una tabla. Al terminar dispara el evento `fb:ready`; el JS de la pantalla que
+necesite `FB` arranca ahí.
+
+**La navegación:** cualquier elemento con `data-go="<id>"` lleva a `../<id>/index.html`. Si ese id
+no está en `desktop/ready.js`, muestra «todavía no está en esta maqueta». **Al terminar una pantalla,
+agregá su id a `ready.js`.** `data-go="sign-in"` va a la entrada (01).
+
+**Los estados de la maqueta:** la lengüeta «Estados», abajo a la derecha, cambia quién entró
+(Administrador o Vendedor), la conexión, el vínculo con el celular, los avisos del marco y el
+ambiente. Se guarda en `sessionStorage` y se puede pedir por la dirección:
+`?persona=seller&conn=offline&link=none&notice=new-version&env=test`. Cada pantalla suma los suyos
+con `FB.addState({id, label, options: [[valor, texto]…], value, onChange})`, normalmente
+reescribiendo un parámetro de la dirección (Vender usa `?sale=`, `?client=`, `?hours=`).
+
+**Los datos:** inventados y creíbles, de una ferretería de barrio argentina. Las personas de la
+maqueta son Lucía Ferreyra (Administrador) y Tomás Rivas (Vendedor); los clientes, los de
+`desktop/sale/sale.js`. Teléfonos con el formato `11 5555-01xx`, CUIT que no existen
+(`30-11111111-8`), nada real. Los importes suman.
+
+## 2. El sistema
+
+**Paleta** (tokens de `v1.css`, no se escriben colores sueltos):
+
+| Token | Para qué |
+|---|---|
+| `--background`, `--sunken`, `--sunken-2`, `--surface`, `--surface-hover` | Fondo de la aplicación, zonas hundidas (botones suaves, campos de solo lectura), tarjetas. |
+| `--border`, `--border-strong` | Bordes de tarjetas; bordes de campos y botones. |
+| `--ink`, `--text-2`, `--text-3` | Texto principal, secundario, de relleno. |
+| `--pine` (+ `-2`, `-soft`, `-text`) | La marca: menú activo, marca del teclado, botón oscuro, selección. |
+| `--action` (+ `-strong`, `-soft`, `-text`) | **Una sola acción principal por pantalla** (Cobrar, Guardar). También los descuentos. |
+| `--success`, `--urgent`, `--error` (+ `-soft`, `-text`) | Bien, atención, error. Siempre con texto, nunca solo color. |
+| `--cash`, `--card`, `--transfer`, `--account`, `--credit-balance` | Los medios de pago, iguales en toda la aplicación. |
+
+**Letra:** Manrope, en el kit. Clases: `t-total` (44, el total de la venta), `t-number` (28, un
+número destacado), `t-title` (26, título de pantalla), `t-section` (18), `t-row` (15 negrita, el
+nombre en una fila), `t-body` (15), `t-detail` (14 gris), `t-label` (14, rótulo). Números con
+`.num` (cifras tabulares). Importes con `FB.money(n)` → «$ 45.500» y cantidades con
+`FB.qty(n, "kg")` → «0,35 kg» (00 · R8.2 y R8.3).
+
+**Íconos:** Lucide, en `common/icons.js`, sin internet. `<i class="icon" data-icon="search"></i>`
+(20 px; `icon-s` 16, `icon-l` 24, `icon-xl` 32) o `FB.icon("search", "icon-s")` en JS. La lista
+está en `window.ICONS`; uno que falte se agrega al kit, no a la pantalla.
+
+**Fotos:** `common/photos/*.webp` (martillo, mecha, tarugos, clavos, pintura, cinta, pinza, llave
+combinada, puntas, tornillos, lámpara), dentro de `.thumb`.
+
+**Espacios y formas:** `--s1` a `--s12` (4 a 48 px); radios `--radius-sm` 8, `--radius` 12
+(campos, botones), `--radius-card` 16, `--radius-sheet` 20 (diálogos); sombras `--shadow-1` (lo
+apoyado), `--shadow-2` (lo levantado), `--shadow-3` (lo que flota).
+
+**Movimiento:** solo `transform` y `opacity`, con `--ease` y `--time-micro` 120 ms (botones),
+`--time` 200 ms (menús), `--time-nav` 320 ms (diálogos, pantallas). Lo que entra sube 16 px y
+aparece; lo que sale se va más rápido que lo que entra. Clases: `.enter-row` (fila nueva),
+`.flash-ok`, `.leave-row` (fila que se va), `.roll-up` / `.roll-down` (un número que cambia),
+`.fade-in`. Con «reducir movimiento» todo queda en un fundido corto.
+
+## 3. El marco (00 · R1)
+
+- **Menú a la izquierda, 232 px:** logo, las cinco partes (Vender, Catálogo, Depósito, Negocio,
+  Más) con el número de lo que hay para mirar (R1.9), y abajo el vínculo con el celular, la luz de
+  conexión y la persona. Una parte sin ningún permiso no aparece (R1.8).
+- **Minimizado, 64 px:** solo íconos, con el nombre al pasar el mouse (R1.6). Se recuerda.
+- **Cabecera:** título y, a la derecha, los botones de la pantalla (máximo tres; el principal, si
+  va arriba, `btn-dark`). Debajo, **las pestañas** de la parte, con una tinta que se desliza.
+- **Más** abre un menú flotante con sus opciones y «Pronto» en lo que falta (Manual).
+- **La persona** abre «Avisar» y «Salir». Salir con cosas sin mandar avisa antes (15 · 8).
+- **Luz de conexión** (verde, enviando, sin conexión, roja) y su detalle de lo pendiente;
+  **vínculo** (Directo, Por el servidor, Desconectado, Esperando, Sin vincular) y su detalle.
+- **Avisos del marco:** versión nueva (tostada), «Hay que actualizar» (bloqueo), «Algo salió mal»
+  (diálogo con código), algo rechazado sin conexión (15 · 9), ambiente de prueba (marco magenta).
+
+## 4. El teclado (00 · R2)
+
+- **Alt + letra** aprieta el botón que la tiene. Se declara con `data-key="X"` en el botón o el
+  campo; el kit pone la tecla al lado y **solo se ve mientras Alt está apretado**. Dentro de un
+  diálogo, valen las letras del diálogo. **No hay teclas de función** (R2.8).
+- **Letras:** la primera del verbo si se puede (Cobrar C, Descuento D). Los números quedan para
+  listas y opciones (1–5). No uses `I` ni `P` en la cabecera de una pantalla si no hace falta:
+  confunden con el menú. En el menú: V C D N M las partes, I minimizar, E el vínculo, L la luz,
+  P la persona; **Alt 0** pasa al menú y ahí las letras van sin Alt (R2.13).
+- **La marca** (`.is-marked`, contorno pino): ↑ ↓ recorren la lista activa, Enter abre, ← → pasan
+  entre menú, pestañas y pantalla, Esc cierra lo de arriba o saca la marca. Con el mouse, la marca
+  se esconde.
+- **Una lista navegable:** filas con `data-row` y `FB.list(contenedor, {rows: "[data-row]",
+  onEnter: fn, input: cajaDeBusqueda})`. Con `input`, ↑ ↓ funcionan con el cursor en esa caja.
+- **Teclas que no son de botones** (Enter, Esc, ↑↓) se muestran fijas con `<span class="hint">`.
+- Si la pantalla necesita interceptar teclas: `FB.onKey = function (e) { …; return true; }`
+  (devolver `true` las consume). Va antes que la marca y después de Alt.
+
+## 5. Las piezas
+
+| Pieza | Marcado / llamada | Cuándo |
+|---|---|---|
+| Botón | `.btn` + `.btn-primary` (la acción principal, una), `.btn-dark` (principal de la cabecera), `.btn-soft`, `.btn-plain` (cancelar, volver), `.btn-danger`, `.btn-icon`; tamaños `.sm`, `.lg`, `.block` | Siempre con verbo («Guardar presupuesto», no «Aceptar»). |
+| Espera | `FB.busy(boton, ms, "Qué se hace…", listo)` | Nada antes de 300 ms; marca en el botón; pasado 1 s, el texto (00 · R7). |
+| Enlace | `a.link` | Ir a otra pantalla dentro de un texto. |
+| Pastilla | `.pill` + `.success` `.urgent` `.error` `.pine` `.action` `.outline`, `.lg` | Estados (Emitida, Pendiente, Rechazada), marcas («Hay 3 un.»). Con ícono si es estado. |
+| Número de pendientes | `.count`, `.count.strong` | Al lado de una parte, pestaña o botón. |
+| «Pronto» | `.soon` | Lo que todavía no está. |
+| Punto | `.dot` + `.success` `.urgent` `.error` `.off`, `.live` (late) | Luces de estado. |
+| Filtros | `.chips` > `.chip` (`.is-selected`, `.n` para el número) | Filtrar una lista. |
+| Selector corto | `.segmented` > `button.is-selected` | Dos a cuatro opciones excluyentes (Hoy/Semana/Mes). |
+| Campo | `.field` > `label` (`.optional`), `.input` / `.select` / `.textarea`, `.help`, `.error-text` | El error dice qué va, con ejemplo. `.is-invalid` en el campo. |
+| Campo con prefijo | `.input-group` > `.affix` + `.input` (`.num` alinea a la derecha) | Importes («$»), porcentajes, teléfono. |
+| Tilde, opción, llave | `label.check` > `input[type=checkbox\|radio]`; `.switch.is-on` | — |
+| Cantidad | `.qty` > `button` − / `input` / `.unit` / `button` + | Cantidades con unidad. |
+| Buscador | `label.search` (`.lg`) > ícono + `input` + `.hint` | La caja principal de una lista. |
+| Tarjeta | `.card` (`.raised`) > `.card-head` + `.card-body` | Agrupar. No anidar tarjetas. |
+| Datos de una ficha | `dl.facts` > `dt` / `dd` | Rótulo y valor. |
+| Resumen (KPI) | `.stats` > `.stat` (+ `.success` `.urgent` `.error`, `.is-selected`) > `.ico` + `.label` + `.value` | Arriba de una lista; tocarlo filtra. |
+| Foto chica, avatar | `.thumb` (`.sm`, `.lg`) > `img`; `.avatar` (`.pine`) | En filas y fichas. |
+| Medidor | `.meter > b` (ancho en %) | Avance, uso. |
+| Tabla | `.table-wrap > table.table`; `th.r` / `td.r` alinea números; `tr[data-row]` para la marca; `tr.is-open` la fila abierta | Toda lista con columnas. |
+| Aviso en el lugar | `.notice` + `.info` `.urgent` `.error` `.success`; `.inline` chico; `.actions` adentro | Lo que hay que saber ahí, con la acción que lo resuelve. |
+| La cuenta de un número | `span.explain` + `FB.explain(ancla, {title, lines: [[rótulo, valor]…], total: [rótulo, valor], note})` | Todo número calculado se puede tocar y explica su cuenta (00 · R8.1). |
+| Vacío | `.empty` > `.badge` (ícono) + `.t-section` + `p` + botón | Qué hacer para que haya algo. |
+| Cargando | `.skeleton` (con alto y ancho), `.progress-note` con `.spinner` | — |
+| Sin permiso | Automático con `data-perm`; o `FB.noPermission(contenedor, {screen, permission, purpose})` | 02 · R7.7. |
+| Diálogo | `FB.dialog({title, subtitle, icon, tone, body, foot, size: "sm"\|"lg"\|"xl", focus, onClose, dismissable})` → `{el, body, close}` | Decidir o cargar algo chico. Pie: `.spacer`, cancelar a la izquierda de la acción, la acción a la derecha. `data-close` cierra. |
+| Hoja lateral | `FB.drawer({title, subtitle, body, foot, onClose})` | El detalle sin perder la lista (una ficha, una historia). |
+| Menú flotante | `FB.popover(ancla, html, {side, alignRight, width, menuKeys, onClose})`; adentro `.menu-list` > `.menu-item` (`.danger`, `.is-disabled`), `.menu-sep` | Más acciones de una fila; con `menuKeys` las letras van sin Alt (`data-menu-key`). |
+| Tostada | `FB.toast(texto, {ok, undo: fn, action: {label, key, fn}, icon, ms})` | Lo que pasó. Lo que se puede deshacer, con «Deshacer» (Alt H) en vez de preguntar antes. |
+| Lector de códigos | `FB.scanner({continuous, onCode(code) → texto \| null, onClose})` | Toda pantalla que lee códigos (03 · 2). |
+| Avisar | `FB.newTicket()` | 12 · 2. Ya está en el menú de la persona. |
+| Algo salió mal | `FB.somethingWrong()` | 00 · R9.5. |
+| Sin conexión | `FB.offline()`; `.offline-banner` (`.amber`, `.red`); `.is-offline-dim` en lo que no anda | Pantallas que andan sin conexión dicen con qué copia trabajan. |
+| Otros | `FB.money`, `FB.moneyHtml`, `FB.qty`, `FB.esc`, `FB.h(html)`, `FB.$`, `FB.$$`, `FB.can(permiso)`, `FB.person()`, `FB.go(id)`, `FB.on(fn)` (cambio de estado) | — |
+
+**Cobrar y Mandar la factura** son módulos que cualquier pantalla puede cargar:
+`../charge/charge.js` (+ `charge.css`) da `FB.openCharge({mode: "sale"|"deposit"|"account",
+total, totals, client, title, onCharged})`; `../send-invoice/send-invoice.js` da
+`FB.openSendInvoice({sale})`. Ventas del día, Pedidos de clientes y Cobrar una cuenta (13) los usan
+en vez de rehacerlos.
+
+## 6. Notas por pantalla
+
+### `sale` · Vender
+
+- Dos columnas: a la izquierda el buscador (siempre con el cursor), la barra de acciones y los
+  renglones; a la derecha, fijo, el cliente, la cuenta (suma, descuentos, redondeo) y **Cobrar**,
+  la única acción naranja. Debajo de Cobrar, por qué está apagado o qué hace («Se cobra en
+  efectivo de una»). Las cuatro acciones secundarias, suaves, debajo.
+- El renglón muestra descripción (dos líneas), marca · código · ubicación, la cantidad con su
+  unidad, precio con costo y margen (solo para quien ve costos), el importe exacto y «…» con el
+  resto (precio a mano, margen rápido 1–5, IVA, quitar). Las marcas del renglón son pastillas
+  debajo (stock bajo, reservado, servicio, a mano, sin precio, discontinuado).
+- Después de cobrar, la pantalla queda vacía con el resumen de la última venta y su factura
+  (pendiente → emitida) y «Mandar la factura» (R5.10).
+- Sin conexión, banda ámbar con de cuándo es la copia, y en rojo pasado el tope de horas.
+- Teclas: B buscar, C cobrar, L cliente, I ítem libre, D descuento, T tomar pedido, S espera,
+  1 lista de espera, R retomar, N No llevó, G presupuesto, V vaciar, E escanear, F mandar la
+  factura, U cobrar la cuenta del cliente; en el renglón marcado A cantidad, P precio a mano,
+  M margen, Q quitar.
+- Estados: `?sale=built|empty|charged|noprice|resumed`, `?client=rq|oo|gb|lh|js`, `?hours=over`.
+
+### `charge` · Cobrar
+
+- Diálogo grande encima de Vender: a la izquierda el total y su cuenta (con el recargo de cada
+  medio y un solo redondeo al final) y la factura (B; A con CUIT y padrón; DNI cuando pasa el
+  monto de ARCA); a la derecha los medios (con su color y su letra), los pagos y una banda que
+  dice si está todo cubierto o cuánto falta. Enter cobra.
+- Efectivo de entrada por todo; elegir otro medio lo reemplaza mientras nadie tocó el importe,
+  y si ya se tocó, propone lo que falta (R5.2, R5.3). «Paga con» da el vuelto.
+- Un medio que no se puede usar está gris y dice por qué (sin cliente, sin cuenta corriente,
+  pasado el límite).
+- Estados: `?invoice=dni`, `?race=other` (otra persona la cobró antes).
+
+### `send-invoice` · Mandar la factura
+
+- Diálogo chico: la venta con el estado de su factura, cuál comprobante (si hay más de uno, la
+  última marcada), el WhatsApp (el del cliente, cambiable solo para esta vez), «Abrir WhatsApp»
+  con la vista del mensaje y «Bajar el PDF». Pendiente o rechazada: apagado y dice por qué; una
+  pendiente se habilita sola cuando se emite.
+- Estados: `?inv=emitida|pendiente|rechazada`, `?docs=one|many`.
+
+## 7. Reglas que no ayudan al diseño
+
+- **«F2 cobra»** (lenguaje visual) **choca con «sin teclas de función»** (00 · R2.8). Se siguió el
+  análisis: Cobrar es Alt C y Enter con la caja vacía. Habría que sacar F2 del lenguaje visual.
+- **Alt E minimiza el menú** (lenguaje visual) **y Alt E escanea en Vender** (10). Minimizar quedó
+  en la letra I del menú (Alt 0, I).
+- **Vender tiene más de veinte atajos.** Las letras se acaban y algunas quedan forzadas (U para
+  cobrar la cuenta, F para mandar la factura, 1 para la lista de espera). Convendría que el
+  análisis fije pocas teclas y deje el resto en el menú «…» del renglón.
+- **Negocio tiene diez pestañas.** En 1366 px entran justas y no queda lugar para números largos;
+  conviene agruparlas (Caja y Gastos; Ventas, Compras y Lo que no se vendió).
+- **Cobrar una cuenta** (13 · 4) y Cobrar (10 · 2) son casi la misma pantalla con reglas
+  distintas (sin recargos, con recibo). Acá es un solo diálogo con modo; si el análisis las
+  mantiene separadas, van a divergir.
+- **El recargo por medio se aplica antes del redondeo** (R5.5 y R3.8), así que el total que se ve en
+  Vender cambia al elegir Débito y deja de ser redondo cuando hay servicios (exactos). Es correcto
+  pero confunde al cliente: vale la pena preguntarle a Carlos si el recargo debería redondearse
+  aparte.
+- **La insignia de Vender con la cantidad de renglones** (lenguaje visual) no está en el análisis
+  (R1.9 cuenta solo lo que hay para mirar): no se puso.
