@@ -206,7 +206,7 @@ de Carlos.
 
   Queda quién lo cerró, cuándo y cómo, con una nota opcional.
 - **R6.5** **Cerrarlo se deshace con «Deshacer»,** durante 5 segundos; después, un fallado cerrado no
-  se vuelve a abrir.
+  se vuelve a abrir, salvo lo que dice R6.9.
 - **R6.6** **No se factura ni se cobra nada desde acá:** lo que el proveedor debe o paga está en
   Compras (11).
 - **R6.7** **Se puede cerrar una parte:** al cerrar se dice cuántas unidades, de arranque todas;
@@ -217,6 +217,9 @@ de Carlos.
   de la misma forma o de otra.
 - **R6.8** **Anular la compra que lo trajo roto** (11 · R10.2) quita lo que de ese fallado sigue
   abierto; lo ya cerrado queda como está.
+- **R6.9** **Anular la nota de crédito que lo había cerrado** (11 · R9.5) lo reabre: las unidades
+  que esa nota cerró como «Lo pagó el proveedor» vuelven a estar abiertas, con su proveedor y su
+  origen. No mueve stock. Es la única forma de reabrir un fallado.
 
 ## 7. La anomalía «no inventariado»
 
@@ -484,6 +487,9 @@ de Carlos.
   fallado deja de estar entre los abiertos y el stock sigue en 8.
 - **E104** **Dado** un fallado de 3, **cuando** se quieren cerrar 4, o 0, **entonces** no se guarda
   y se dice cuántos quedan abiertos.
+- **E111** **Dado** un fallado de 3 del que una nota de crédito cerró 2 como «Lo pagó el proveedor»,
+  **cuando** esa nota se anula en Compras (11), **entonces** el fallado vuelve a estar abierto por
+  3 y el stock no cambia.
 - **E105** **Dado** un fallado de 2 que llegó roto en una compra, todavía abierto, **cuando** esa
   compra se anula (11), **entonces** deja de estar en «Fallados».
 

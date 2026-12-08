@@ -67,6 +67,7 @@ de Carlos.
   stock; como «Lo pagó el proveedor», con su nota de crédito (11); o como «Se descartó». Los dos
   últimos no mueven stock. Queda quién lo cerró.
 - **Se puede cerrar una parte:** de 3 fallados, el proveedor cambia 2 y queda 1 abierto.
+- **Un fallado cerrado no se reabre,** salvo que se anule la nota de crédito que lo cerró (11).
 
 ### La anomalía «no inventariado» (06)
 

@@ -39,7 +39,8 @@ Lo que hay que pedir, por proveedor (sección 3). La ve quien tiene «Encargar c
 
 - Cambiar la cantidad de un renglón (R3.3); una que no vale se rechaza en el lugar.
 - Pasar un renglón a otro proveedor que lo venda, viendo el costo de cada uno (R3.5).
-- Quitar un renglón que vino de «No llevó», con «Deshacer» (R3.6).
+- Quitar un renglón que vino de «No llevó», con «Deshacer»; sale solo cuando entra en un pedido que
+  se manda (R3.6).
 - Tildar renglones de un proveedor y «Armar pedido»: lleva al pedido en borrador (pantalla 3)
   (R3.7). Vienen tildados los que tienen cantidad sugerida; uno con sugerida 0, porque ya está
   pedido, entra solo si se le escribe una cantidad.
@@ -51,7 +52,7 @@ mínimo, cuando lo pide un cliente o cuando se lo pasa desde «No llevó».
 **Teclado (computadora):** un atajo para el buscador, otro para «Actualizar» y otro para «Armar
 pedido»; ↑ ↓ recorren los renglones, la barra tilda, Enter lleva a la cantidad.
 
-## 2. Depósito → Pedidos
+## 2. Depósito → Pedidos a proveedores
 
 Los pedidos a proveedores (R4.10). La ve quien tiene «Encargar compras»; quien tiene solo «Recibir
 mercadería» llega a los que esperan mercadería desde «Recibir» (pantalla 4).
@@ -74,7 +75,7 @@ pedidos; Enter abre el elegido.
 
 ## 3. El pedido
 
-Un pedido, en cualquiera de sus estados. Se llega desde «Para comprar», desde «Pedidos» o al armar
+Un pedido, en cualquiera de sus estados. Se llega desde «Para comprar», desde «Pedidos a proveedores» o al armar
 uno de cero.
 
 **Muestra:**
@@ -236,7 +237,8 @@ Lo que se le debe y se le pagó a un proveedor. Sus datos, cómo cobra y sus lis
 **Muestra:**
 
 - Sus datos de contacto y su plazo de pago (R8.2).
-- Lo que se le debe, lo vencido y su saldo a favor, con de dónde sale (R8.10).
+- Lo que se le debe y lo vencido o, si no se le debe nada, su saldo a favor, con de dónde sale
+  (R8.10).
 - **Facturas:** cada una con su tipo, su número, su fecha, su total, lo pagado, lo que falta y su
   vencimiento, con «Vencida» si corresponde; primero las que deben, por vencimiento. Las compras
   con remito y sin factura, aparte, con «Falta la factura». Cada una lleva a su compra (pantalla 6).
@@ -255,8 +257,9 @@ Lo que se le debe y se le pagó a un proveedor. Sus datos, cómo cobra y sus lis
   eligen de la lista de fallados abiertos de ese proveedor, con cuántas unidades de cada uno
   (sección 9).
 - **Anular un pago o una nota de crédito,** con el mismo permiso y un motivo obligatorio: antes de
-  confirmar se ve qué facturas vuelven a deber y, si el pago fue en efectivo, qué pasa en la caja
-  (R8.11, R8.12, R9.5).
+  confirmar se ve qué facturas vuelven a deber, qué fallados se reabren y, si el pago fue en efectivo,
+  qué pasa en la caja (R8.11, R8.12, R9.5). Si su saldo a favor ya se usó, no se puede y dice en qué
+  factura (R8.13).
 - **Cambiar el plazo de pago,** con «Administrar proveedores», con «Deshacer» (R8.2).
 
 **Teclado (computadora):** un atajo para anotar un pago, otro para la nota de crédito y uno para
@@ -268,7 +271,10 @@ cada parte; ↑ ↓ recorren; Enter abre la compra de la factura elegida.
   (R4.9), el tope de la diferencia del total (R6.4) y los topes de la foto (R7.3); en la pantalla de
   anomalías, las de este capítulo (R12.2).
 - **La ficha del producto** (07): «viene de a N» (R4.3).
-- **La ficha del proveedor** (08): el plazo de pago (R8.2).
+- **La ficha del proveedor** (08): el plazo de pago (R8.2) y el CUIT, que también llega leído de la
+  foto (R7.4).
+- **«Cómo va el negocio»** (14): la deuda con proveedores y, aparte, el saldo a favor, con «Ver la
+  deuda con proveedores» (R1.2).
 - **Depósito → Fallados** (09): lo que llega roto (R5.7) y lo que cierra una nota de crédito (R9.3).
 - **«Sacar N»** (09): el motivo «Devolución al proveedor» (R9.4).
 - **Pedidos de clientes** (10): lo que llega para un pedido, también el tomado por descripción

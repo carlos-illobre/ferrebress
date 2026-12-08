@@ -127,7 +127,8 @@ Lo fallado que espera al proveedor (R6).
 - De cada uno: el producto, la cantidad que sigue abierta (y cuánto ya se cerró, si se cerró una
   parte, R6.7), de dónde salió (una venta, un ajuste o una compra, con su enlace), quién lo anotó,
   cuándo y la nota (R6.2).
-- Con un filtro, los cerrados, con cómo se cerró cada uno, cuántas unidades, quién y cuándo.
+- Con un filtro, los cerrados, con cómo se cerró cada uno, cuántas unidades, quién y cuándo. El que
+  se reabrió porque se anuló su nota de crédito vuelve a los abiertos, y lo dice (R6.9).
 - Un buscador por producto o proveedor.
 
 **Se puede,** con «Ajustar stock»:

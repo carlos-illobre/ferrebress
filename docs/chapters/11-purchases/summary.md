@@ -21,7 +21,8 @@ de Carlos.
 ### «Para comprar» y el pedido al proveedor
 
 - **«Para comprar»** junta lo que tiene stock bajo (su stock libre está debajo de su mínimo, 09), lo
-  que esperan los pedidos de clientes (10) y lo pasado desde «No llevó» (10). Va agrupada por
+  que esperan los pedidos de clientes (10) y lo pasado a mano desde «No llevó» (10), que sale al
+  entrar en un pedido enviado. Los productos de la lista propia no entran. Va agrupada por
   proveedor, con la cantidad sugerida y, para quien tiene «Ver costos» (08), el costo estimado.
 - **La cantidad sugerida** es lo que le falta al stock libre para llegar al mínimo, más lo que
   esperan los clientes, menos lo ya pedido a proveedores y sin recibir; siempre se puede cambiar.
@@ -38,7 +39,7 @@ de Carlos.
   falta ya no va a llegar).
 - **Un renglón pedido para un cliente** lleva su nombre y, al recibirlo, se aparta solo para él (10).
   Si de su pedido llega una parte, se le avisa igual. Lo que pidió por descripción llega como
-  renglón «sin producto», se dice de qué pedido es, y el pedido pasa a «Llegó».
+  renglón «sin producto», se dice de qué pedido es, y el pedido pasa a «Llegó», sin anomalía.
 - **Un pedido enviado** muestra cuántos días lleva; pasados los días que fija Administración (06),
   aparece «Atrasado». No hay avisos que lleguen solos.
 
@@ -89,7 +90,10 @@ de Carlos.
 - **Un pago** lleva fecha, importe y medio: efectivo, que resta de la caja como «Pago a proveedor»
   (14), transferencia, cheque u otro. Se aplica a las facturas que se eligen o, si no se elige
   ninguna, a las más viejas. Hay pagos parciales.
-- **Un pago o una nota de crédito mayor que la deuda** deja saldo a favor con el proveedor.
+- **Un pago o una nota de crédito mayor que la deuda** deja saldo a favor con el proveedor, que se
+  aplica solo a sus facturas, de la más vieja a la más nueva, como en Clientes (13).
+- **No se anula** un pago o una nota de crédito cuyo saldo a favor ya se usó. Anular una nota de
+  crédito reabre los fallados que había cerrado (09).
 - **Un pago o una nota de crédito mal cargados** se deshacen con «Deshacer» y después se anulan, con
   un motivo, como en Clientes (13); el efectivo de una caja ya cerrada vuelve con un «Ajuste de
   caja» (14).
@@ -109,7 +113,13 @@ de Carlos.
 - **Corregir una compra** se hace con «Recibir mercadería», guardando lo que había; el stock y la
   deuda se mueven por la diferencia.
 
+- **Anular una compra cuya factura cubre varios remitos** deja la factura con las otras compras; su
+  total se corrige a mano.
+
 ### Permisos (02)
+
+- **«Ver la deuda con proveedores»** es el permiso para ver la deuda en todos lados, también en «Cómo
+  va el negocio» (14); lo incluyen «Registrar pagos a proveedores» y «Ver la ganancia».
 
 - **Compras trae:** «Encargar compras» (armar, mandar, cancelar y cerrar pedidos), «Recibir
   mercadería» (recibir y corregir), «Anular compras», «Registrar pagos a proveedores» (pagos y notas
@@ -134,16 +144,10 @@ de Carlos.
 
 ### Las pantallas
 
-- **En Depósito:** «Para comprar», «Pedidos», «Recibir» (con la foto y la carga a mano) y «Fallados»
+- **En Depósito:** «Para comprar», «Pedidos a proveedores», «Recibir» (con la foto y la carga a mano) y «Fallados»
   (09).
 - **En Negocio:** «Proveedores», con la deuda, las facturas y los pagos.
 
 ## Lo que falta decidir
 
-- **Cómo llega a «Para comprar» lo de «No llevó»:** pasándolo a mano desde «Lo que no se vendió» (10),
-  como está escrito, o solo, y en ese caso con qué motivos y cómo deja de estar.
-- **Cómo se usa el saldo a favor con un proveedor:** si se aplica solo a sus facturas siguientes, y a
-  las que ya deben.
-- **Anular una compra cuya factura cubre varios remitos,** y anular un pago o una nota de crédito
-  cuyo saldo a favor ya se usó o que había cerrado fallados.
-- **Los productos de la lista propia con stock bajo:** si entran en «Para comprar».
+Nada.
