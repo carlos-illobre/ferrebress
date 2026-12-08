@@ -1,0 +1,24 @@
+/* IA en el celular (06 · pantalla 4). Usa ../administration/admin.css y el kit. */
+.ai-row { display: flex; gap: 14px; align-items: flex-start; }
+.ai-row .main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.ai-row .nm { font-weight: 800; font-size: 16px; line-height: 21px; }
+.ai-row .ln { font-size: 13.5px; line-height: 18px; color: var(--text-2); font-weight: 600; }
+.ai-row .switch { flex: none; margin-top: 2px; }
+.ai-general { padding: 16px; display: grid; gap: 14px; }
+.ai-general .ai-row .nm { font-size: 18px; }
+.ai-spent { display: grid; gap: 8px; }
+.ai-spent b.num { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+.ai-feat { display: grid; gap: 8px; padding: 14px 16px; position: relative; }
+.ai-feat + .ai-feat::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--border); }
+.f-state { display: flex; gap: 6px; align-items: flex-start; font-size: 13.5px; line-height: 18px; font-weight: 700; }
+.f-state .icon-s { flex: none; margin-top: 1px; }
+.f-state.on { color: var(--success-text); }
+.f-state.off { color: var(--text-2); font-weight: 600; }
+.f-state.warn { color: var(--urgent-text); }
+.ai-foot { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.pick-btn.sm { min-height: 40px; font-size: 14.5px; padding: 0 10px 0 12px; }
+.is-held .ai-feat .nm, .is-held .ai-feat .ln { opacity: .6; }
+.key-box { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--background); border: 1px solid var(--border); }
+.key-box code { font-family: inherit; font-weight: 800; letter-spacing: .06em; font-feature-settings: "tnum" 1; }
+.ai .set .ctl .input-group { width: 150px; }
+.is-held .switch { opacity: .5; }
