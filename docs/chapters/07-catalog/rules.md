@@ -21,9 +21,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 
 - **No se da de alta ni de baja un producto a mano:** los crea y los da de baja una lista (08 · R7).
 - **No hay cambio de margen de varios productos a la vez:** cada producto tiene el suyo.
-- **No hay proveedor en uso:** en esta etapa cada producto tiene un solo proveedor; el mismo código en
-  dos proveedores son dos productos (08 · R7.1). Unir productos y elegir el proveedor más barato es de
-  la etapa c.
+- **El mismo código en dos proveedores son dos productos** (08 · R7.1) hasta que una persona los une
+  (sección 12): desde ahí el producto tiene más de un proveedor y su costo sale del proveedor en uso
+  (sección 10).
 - **No hay preferencia de ver los importes con decimales:** el precio se muestra con los decimales
   del paso del redondeo (R2.3), que ya decide.
 - **Vender** un producto sin precio o sin costo es del capítulo de Ventas.
@@ -34,7 +34,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   barras que pone su lista (08 · R7.2, R7.3); su costo, de esa lista; y lo que pone el catálogo: la
   unidad, el IVA, el margen y, si se lo cargó a mano, el código de barras (R7).
 - **R1.2** **La unidad:** un., kg, m o L; todo producto arranca como «un.». Lo que va por unidad se
-  vende en cantidades enteras; lo fraccionado (kg, m, L), hasta con un decimal.
+  vende en cantidades enteras; en kg, hasta con dos decimales; en m y L, hasta con uno (10). Cambiarle
+  la unidad a un producto con stock lo deja «sin contar» (09).
 - **R1.3** **El IVA:** 21 %, 10,5 % o 27 %, el que dice la lista o el de arranque del proveedor
   (08 · R3.6). No hay productos exentos. Cambiado a mano, ninguna lista lo vuelve a tocar (08 · R7.3).
 - **R1.4** **Cambiar la unidad o el IVA** pide «Cambiar los datos de un producto». Se guarda al
@@ -46,7 +47,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   cambio no se guarda y se le dice «Lo cambió otra persona recién: ahora dice <valor>», con el valor
   nuevo ya en la pantalla, para que decida de nuevo (como los datos de un proveedor, 08, y los
   ajustes, 06 · R2.3). Si cambian datos distintos, se guardan los dos.
-- **R1.6** **Un producto dado de baja** (08 · R7.4) no aparece en la búsqueda; se ve con el filtro
+- **R1.6** **Un producto dado de baja** (08 · R7.4) no aparece en la búsqueda, salvo mientras le
+  queda stock (R9.2); se ve con el filtro
   «Dados de baja», con su margen guardado, que busca por palabras empezadas y por marca, sin el error
   de tipeo de R3.1. Se le pueden cambiar el margen, la unidad y el IVA, para dejarlo listo. Si una
   lista lo vuelve a traer, vuelve solo, con su margen (08 · R7.5).
@@ -103,8 +105,10 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R4.2** **El servidor controla cada cambio:** sin el permiso, lo rechaza sin cambiar nada,
   diciendo qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué
   (05 · R1.2).
-- **R4.3** **Dos permisos nuevos,** en el grupo «Catálogo»: «Cambiar márgenes» (incluye «Ver costos»)
-  y «Cambiar los datos de un producto» (la unidad, el IVA, el código de barras y la foto). Como todo permiso nuevo, se le suman solos al rol
+- **R4.3** **Dos permisos nuevos,** en el grupo «Catálogo»: «Cambiar márgenes» (incluye «Ver costos»;
+  deja también elegir el proveedor en uso, R10.4)
+  y «Cambiar los datos de un producto» (la unidad, el IVA, el código de barras, la foto, el mínimo y
+  «Viene de a N», R9.5; y armar combos, 10). Como todo permiso nuevo, se le suman solos al rol
   Administrador (02 · R7.4).
 
 ## 5. Quién hizo qué
@@ -133,8 +137,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R7.3** **Cargado o sacado a mano, ninguna lista lo vuelve a tocar** (08 · R7.3), como la unidad y
   el IVA. «Deshacer» devuelve también eso: si era el de la lista, la lista lo vuelve a poner.
 - **R7.4** **Si otro producto ya tiene ese código,** se guarda igual y la ficha dice cuál lo tiene,
-  con un acceso a su ficha: puede ser el mismo artículo de otro proveedor, que con la etapa c se
-  podrá unir. Mientras tanto, buscar ese código muestra los dos.
+  con un acceso a su ficha: puede ser el mismo artículo de otro proveedor, que se puede unir
+  (sección 12) y queda sugerido en Duplicados (R11.2). Mientras tanto, buscar ese código muestra los
+  dos.
 - **R7.5** **Leer un código en la búsqueda** lo deja escrito ahí, y se busca como cualquier código
   escrito entero (R3.2), aunque haya filtros puestos:
   - si un solo producto lo tiene, se abre su ficha;
@@ -236,29 +241,34 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 ## 9. Lo que otros capítulos suman a la búsqueda y a la ficha
 
 - **R9.1** **El stock se ve en cada resultado de la búsqueda y en la ficha,** con solo la sesión: la
-  cantidad con su unidad y las marcas «sin contar», «N apartados» y «stock bajo» (09).
+  cantidad con su unidad y las marcas «sin contar», «N apartados» y «stock bajo» (09). Un combo y un
+  servicio no muestran stock propio (10).
 - **R9.2** **Un producto dado de baja que todavía tiene stock sigue apareciendo en la búsqueda,**
   marcado «Dado de baja», hasta que su stock llega a 0 (09); desde ahí se ve solo con el filtro
-  «Dados de baja» (R1.6).
+  «Dados de baja» (R1.6). Uno dado de baja y «sin contar» no aparece, salvo que haya recibido compras
+  (09).
 - **R9.3** **En la ficha se corrige el stock** con «Hay N» y «Sacar N», y se ve su historia (09).
   Quién puede y qué pasa lo dice Stock.
 - **R9.4** **El sector** del producto se ve en la ficha, o «Sin sector», y se le pone desde ahí,
   eligiéndolo de la lista de sectores (16).
-- **R9.5** **El mínimo** (09) y **«Viene de a N»** (11) se ven y se cargan a mano en la ficha. Los dos
-  son opcionales.
+- **R9.5** **El mínimo** (09) y **«Viene de a N»** (11) se ven en la ficha y se cargan a mano ahí, con
+  «Cambiar los datos de un producto» (R4.3). Los dos son opcionales, y se guardan al cambiarlos, con
+  «Deshacer» (R1.4).
 - **R9.6** **Un combo** (10) es un producto más del catálogo: se busca como cualquiera, marcado
   «Combo», y su ficha muestra sus componentes con sus cantidades, su descuento y su precio. Se arma
   en Catálogo → Productos, con «Cambiar los datos de un producto». No tiene proveedor, costo ni
-  margen propios, y no se une ni se separa (R12.3).
+  margen propios, su precio se redondea al paso, no hay combos dentro de combos (10) y no se une ni se
+  separa (R12.3).
 - **R9.7** **Los productos propios y los servicios** (10) salen de la lista propia de la ferretería
   (08 · R14). Un producto propio es un producto como cualquiera. Un servicio se ve marcado
   «Servicio»: su ficha no tiene stock, costo, margen ni «Así se calcula», y su precio es el que dice
-  la lista propia.
+  la lista propia, sin redondear (08 · R14.5).
 - **R9.8** **Una oferta** (08 · R13): mientras dura, el resultado de la búsqueda y la ficha dicen «En
   oferta hasta el <fecha>» junto al precio, con solo la sesión. Con «Ver costos», «Así se calcula»
   muestra además el paso de la oferta, con su porcentaje.
 - **R9.9** **Un costo en dólares** (08 · R15): con «Ver costos», «Así se calcula» muestra el costo en
-  dólares y la cotización con la que se pasó a pesos. El precio de venta se ve siempre en pesos.
+  dólares y la cotización con la que se pasó a pesos. El precio de venta se ve siempre en pesos. Sin
+  cotización cargada, lo que viene en dólares dice «sin precio» (08 · R15.4).
 
 ## 10. El proveedor en uso
 
@@ -276,8 +286,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R10.4** **Si alguien elige otro proveedor a mano, se respeta,** aunque no sea el más barato. La
   ficha dice «Elegido a mano» y, si hay uno más barato que cuenta, lo avisa: «Bulonera Centro lo
   tiene a $ 1.420,00, un 8 % menos», con «Pasar a Bulonera Centro». «Volver al más barato» saca la
-  elección a mano. Cada cambio se guarda al hacerlo, con «Deshacer» (R1.4), y pide ver los costos
-  (R4.1).
+  elección a mano. Elegir el proveedor, pasarse o volver al más barato pide «Cambiar márgenes»
+  (R4.3), porque cambia el precio; se guarda al hacerlo, con «Deshacer» (R1.4).
 - **R10.5** **El proveedor en uso se vuelve a elegir solo** cada vez que cambia algo que lo decide:
   una lista aplicada, una oferta que empieza o termina, la cotización, o un costo que pasa a ser
   viejo. El precio de venta cambia con él, sin que nadie haga nada (R2.5). Si el elegido a mano deja
@@ -304,7 +314,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   stock, y unirlo es la forma de pasarlo (09). No entran los combos, los servicios, dos productos
   que comparten un proveedor ni un par ya marcado «Son distintos» (R11.7).
 - **R11.3** **Para las descripciones parecidas, Claude** (constitución, XIV). Los pares candidatos
-  son productos de proveedores distintos con descripciones parecidas y no iguales, elegidos sin IA.
+  son los que el buscador ya encuentra parecidos: productos de proveedores distintos que aparecen al
+  buscar la descripción del otro, con las reglas de R3.1, y no son iguales.
   De cada par, Claude dice «es el mismo», «puede ser» o «son distintos», con el motivo en una frase.
   Los dos primeros quedan como sugerencia, con el motivo «Claude: es el mismo» o «Claude: puede ser»
   y su frase a la vista; «son distintos» no se muestra y ese par no se vuelve a consultar. A Claude se
@@ -342,7 +353,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R12.2** **Se elige cuál es el principal, y quedan sus datos:** la descripción con su marca, el
   código de barras, la foto, el margen, la unidad, el IVA, el mínimo y «Viene de a N». Los códigos de
   los dos proveedores quedan en el producto unido, cada uno con su costo. Los datos del otro se
-  descartan.
+  descartan. De ahí en más, la descripción, la marca y el código de barras del unido los actualiza
+  solo la lista del proveedor del principal (08 · R7.3); las de los otros proveedores cambian su
+  costo y nada más.
 - **R12.3** **No se unen,** y se dice por qué en el lugar:
   - **dos productos con un proveedor en común:** «Los dos son de Bulonera Centro: los duplicados son
     entre proveedores»;
@@ -384,7 +397,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   ficha. Pide «Unir productos». Un producto con un solo proveedor no se separa.
 - **R13.2** **Lo separado vuelve a ser un producto propio,** con el código y el costo de ese
   proveedor, la descripción, la marca y el código de barras que trae su lista, y el mismo margen,
-  sector y unidad que el producto del que sale.
+  sector y unidad que el producto del que sale. No hereda la foto, el mínimo ni «Viene de a N».
 - **R13.3** **El stock:** al separar se dice cuánto se lleva el producto separado, que se resta del
   que queda; no puede ser más de lo que hay. Lo que no se dice queda «sin contar» (09): sin decir
   nada, el separado arranca «sin contar» y el otro conserva su stock.
@@ -420,8 +433,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 
 ## 15. Buscar con una foto
 
-- **R15.1** **En el celular, «Buscar con una foto»,** al lado de la caja de búsqueda, abre la cámara
-  del teléfono para sacarle una foto a la pieza que trae el cliente.
+- **R15.1** **En el celular, «Buscar con una foto»,** al lado de la caja de búsqueda de Catálogo y de
+  la de Vender (10), abre la cámara del teléfono para sacarle una foto a la pieza que trae el
+  cliente. En la computadora no está.
 - **R15.2** **Claude la describe con palabras de ferretería** (qué es, el material, la medida si se
   ve): esas palabras quedan escritas en la caja y se buscan como cualquier búsqueda (R3.1). Se pueden
   corregir tipeando.
@@ -432,7 +446,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   lo que Claude contestó, en Quién hizo qué (R16.3).
 - **R15.5** **Si Claude no la reconoce o no contesta a tiempo,** dice «No pude reconocerla: escribí
   qué es» y la caja queda como estaba.
-- **R15.6** **Pide solo la sesión,** como buscar (R4.1).
+- **R15.6** **No tiene permiso propio:** la usa quien puede buscar en esa pantalla (en Catálogo,
+  cualquiera con sesión, R4.1).
 
 ## 16. Permisos, Quién hizo qué, el espejo y sin conexión de la etapa c
 
@@ -689,7 +704,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   solo y el costo de Bulonera Centro dice «Lista de hace 91 días».
 - **E85** **Dado** un producto cuyos dos costos salen de listas de más de 90 días, **cuando** se mira
   su ficha, **entonces** el proveedor en uso es el más barato de los dos.
-- **E86** **Dado** E83, **cuando** quien ve los costos elige a mano Aceros Litoral, **entonces** el
+- **E86** **Dado** E83, **cuando** quien tiene «Cambiar márgenes» elige a mano Aceros Litoral, **entonces** el
   costo pasa a $ 1.540, la ficha dice «Elegido a mano» y avisa que Bulonera Centro lo tiene más
   barato, con «Pasar a Bulonera Centro»; y aparece «Deshacer».
 - **E87** **Dado** E86, **cuando** una lista nueva de Bulonera Centro lo baja todavía más,
@@ -699,8 +714,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **E89** **Dado** E83 y una oferta de 15 % de Aceros Litoral, **cuando** empieza, **entonces** su
   costo pasa a $ 1.309 y es el proveedor en uso; **y cuando** termina, vuelve Bulonera Centro.
 - **E90** **Dado** una persona sin «Ver costos», **cuando** mira la ficha de un producto unido,
-  **entonces** no ve sus proveedores ni sus costos; y si le manda al servidor una elección de
-  proveedor, el servidor la rechaza sin cambiar nada.
+  **entonces** no ve sus proveedores ni sus costos; **y dado** una con «Ver costos» y sin «Cambiar
+  márgenes», ve los proveedores y no puede elegir otro: si le manda la elección al servidor, la
+  rechaza sin cambiar nada.
 
 ### Encontrar duplicados (c)
 
@@ -849,4 +865,25 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   foto, **entonces** la computadora muestra las palabras y los mismos resultados.
 - **E146** **Dado** alguien sin sesión, **cuando** le manda una foto al servidor para buscar,
   **entonces** no recibe nada y no se le pide nada a Claude.
+
+### Lo que se sumó al cerrar la etapa c
+
+- **E147** **Dado** un producto unido cuyo principal era de Bulonera Centro, **cuando** una lista de
+  Aceros Litoral trae su código con otra descripción y otro costo, **entonces** cambia el costo de
+  Aceros Litoral y la descripción queda igual; **y cuando** la trae cambiada una lista de Bulonera
+  Centro, la descripción cambia.
+- **E148** **Dado** un producto unido con foto, mínimo 10 y «Viene de a 12», **cuando** se separa a
+  un proveedor, **entonces** el separado queda sin foto, sin mínimo y sin «Viene de a N».
+- **E149** **Dado** quien tiene «Cambiar los datos de un producto», **cuando** le carga a un producto
+  el mínimo 10 y «Viene de a 12», **entonces** se guardan, con «Deshacer»; sin el permiso, se ven y
+  no se pueden tocar, y el servidor rechaza el cambio.
+- **E150** **Dado** «Tarugo nylon 8 mm» de un proveedor y «Tarugo de nylon 8mm S8» de otro, que
+  aparece al buscar la descripción del primero, **cuando** se buscan duplicados, **entonces** ese par
+  se le consulta a Claude; un par que el buscador no encuentra parecido, no.
+- **E151** **Dado** la computadora, **cuando** se mira la búsqueda de Catálogo o la de Vender,
+  **entonces** no está «Buscar con una foto»; en el celular, está en las dos.
+- **E152** **Dado** un producto en kg, **cuando** se escribe la cantidad 0,25, **entonces** vale; en
+  m o L, 0,25 no vale y 0,3 sí.
+- **E153** **Dado** un producto dado de baja y «sin contar» que no recibió compras, **cuando** se
+  busca su descripción, **entonces** no aparece.
 

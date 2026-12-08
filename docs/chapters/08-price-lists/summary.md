@@ -21,7 +21,7 @@ reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la 
   una), su IVA de arranque y qué pasa al cambiar esto: recalcular con la última lista, después de ver
   cuántos costos cambian, o desde la próxima. El costo es lo que se paga por una unidad, sin IVA, con
   los descuentos uno sobre otro; no se redondea y deja ver su cuenta (R3).
-- **Subir una lista:** un archivo Excel o CSV, sin decir nada más; el sistema reconoce de quién es y,
+- **Subir una lista:** un archivo Excel, CSV o PDF con texto, sin decir nada más; el sistema reconoce de quién es y,
   deduce el proveedor: si lo reconoce su lector, no pregunta; si lo deduce por el nombre, pregunta si es ese; si no, se elige de la lista (quien carga listas puede dar de alta uno nuevo); varias a la vez, de proveedores distintos; se puede cancelar en cualquier momento, también mientras se aplica, sin que quede nada a medias; el archivo se guarda como respaldo y se borra solo (al reemplazarlo una lista aplicada más nueva, a los días fijados si nunca se aplicó, o los más viejos al pasar el tamaño fijado); la fecha es la de la planilla o, si
   no la dice o es imposible, la del servidor; completa o de solo cambios; una en espera por proveedor, y la que llega mientras otra se aplica espera su turno; sin tope de filas, con un aviso antes de leer una muy grande; el avance
   siempre a la vista (R4).
@@ -45,9 +45,10 @@ reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la 
   de los datos de contacto del vendedor solo qué cambió; las listas que no se pudieron leer y las
   filas salteadas, a las anomalías, con el detalle de las filas solo para quien ve costos (R9).
 - **Afuera:** alta y baja de productos a mano, listas escritas en la aplicación, listas que llegan
-  solas, el aviso para remarcar, los bultos, el precio sugerido y marcar las columnas a mano.
+  solas, el aviso para remarcar, los bultos, el precio sugerido, marcar las columnas a mano, los PDF
+  escaneados, las ofertas por cantidad y las monedas que no son pesos ni dólares.
 
-## Lo confirmado de la etapa b (los lectores generados por IA)
+## La etapa b: los lectores generados por IA (R10 y R11)
 
 - **Cuándo:** cuando ningún lector entiende una planilla y el lector automático duda, una IA escribe
   el lector: el código que lee ese formato. Queda guardado, y las planillas siguientes con ese
@@ -64,33 +65,33 @@ reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la 
 - **Si se acaban los créditos de la IA,** el chat se deshabilita y un mensaje lo dice.
 - **La IA no lee los precios ni calcula nada:** solo escribe el lector. Lo que el lector devuelve
   pasa la misma comprobación que cualquier otro; si no la pasa, se le devuelven los errores para que
-  lo corrija, hasta la cantidad de intentos que fija un Administrador, y si tampoco, la lista no se
-  lee y queda la anomalía.
+  lo corrija, hasta la cantidad de intentos que fija un Administrador (de arranque, 3), y si tampoco,
+  la lista no se lee y queda la anomalía.
 - **La primera lista de un lector generado espera a que alguien la revise;** las siguientes entran
   como cualquiera.
 - **El servicio:** Claude, con clave de API (constitución, XIV). Toda la IA del sistema se configura
   en un solo lugar de Administración (06): la clave, el modelo para cada uso (lectores, comprobantes
-  de compra, duplicados, buscar con una foto) y el tope mensual. Los lectores entran en el tope:
-  alcanzado, no se generan, la lista espera con su anomalía y las que ya tienen lector siguen
-  andando.
+  de compra, duplicados, buscar con una foto) y el tope mensual (de arranque, US$ 20). Los lectores
+  entran en el tope: alcanzado, no se generan, la lista espera con su anomalía y las que ya tienen
+  lector siguen andando. La que quedó sin leer se reintenta a mano, con «Probar de nuevo con la IA».
 - **La clave:** nunca se vuelve a mostrar (solo sus últimos 4 caracteres, con «Cambiar», «Quitar» y
   «Probar»), se guarda cifrada y no llega a la aplicación. La cambia solo quien tiene un permiso
-  propio, que no se suma al rol Administrador: lo tiene un rol nuevo, «Superadministrador», con todo
-  lo del Administrador más ese permiso, que al instalar recibe el primer Administrador.
+  propio, «Cambiar la clave de la IA», que no se suma al rol Administrador: lo tiene el rol
+  «Superadministrador», con todo lo del Administrador más esa clave y el certificado de ARCA (10),
+  que al instalar recibe el primer Administrador.
 - **Sin clave** no se generan lectores: lo que no se puede leer da el error y la anomalía.
 
-## Lo decidido de la etapa c: otros formatos y ofertas
-
-En análisis (etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios y las
-pantallas.
+## La etapa c: otros formatos y ofertas (R12 a R15)
 
 - **Un PDF con texto** se lee como una planilla: cada formato tiene su lector y, si no lo hay, la IA
-  lo escribe. **Un PDF escaneado no se acepta:** avisa y pide la lista en Excel o en PDF con texto.
+  lo escribe. **Un PDF escaneado no se acepta,** tampoco si lo es solo en algunas páginas: avisa y
+  pide la lista en Excel o en PDF con texto (R12).
 - **Una oferta** es un descuento por porcentaje con fecha de fin. La trae la lista del proveedor o se
-  carga a mano, por producto o por marca de un proveedor, con «Cargar listas». Las ofertas por
-  cantidad quedan afuera.
+  carga a mano, por producto o por marca de un proveedor, con «Cargar listas». Si la planilla trae
+  un precio de oferta, el sistema calcula el porcentaje. Si a un producto le tocan la suya y la de
+  su marca, manda la del producto. Las ofertas por cantidad quedan afuera (R13).
 - **La fecha de fin** es obligatoria al cargarla a mano; si la lista no la dice, vale hasta la próxima
-  lista de ese proveedor.
+  lista de ese proveedor, y si la dice y la lista siguiente ya no trae la oferta, termina ahí.
 - **Mientras dura, baja el costo y el precio de venta baja con él;** al terminar, vuelve solo. La
   ficha y el resultado de la búsqueda dicen hasta cuándo.
 - **Cuenta para el proveedor en uso** (07): mientras dura, ese proveedor puede pasar a ser el más
@@ -99,6 +100,14 @@ pantallas.
   fecha, muestra el precio normal.
 - **Se anotan** en Quién hizo qué las ofertas cargadas, cambiadas y anuladas. Una oferta que baja el
   costo más del porcentaje para revisar va a las anomalías.
+
+- **La lista propia** (R14): está desde la instalación como un proveedor más; se carga con una
+  planilla modelo que tiene la columna «Servicio». Un producto propio es un producto como cualquiera;
+  el precio de un servicio es su precio de venta, tal como se escribió, sin redondear.
+- **Las listas en dólares** (R15): la moneda se marca en «Cómo cobra» o viene en cada fila; el costo
+  se pasa a pesos con la cotización, una sola, que se carga en Administración confirmando cuántos
+  precios cambian. Sin cotización, la lista no se aplica y lo que viene en dólares dice «sin precio».
+  A los 7 días sin cambiarla (06), va a las anomalías. Las otras monedas se saltean.
 
 ## Lo que falta decidir
 

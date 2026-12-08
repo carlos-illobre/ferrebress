@@ -64,7 +64,7 @@ subiendo se sigue viendo mientras se trabaja en otra cosa.
 
 **El recorrido:**
 
-1. Se elige el archivo (o se suelta). Si no es Excel o CSV, o pasa el tamaño máximo, se rechaza
+1. Se elige el archivo (o se suelta). Si no es Excel, CSV o PDF con texto, o pasa el tamaño máximo, se rechaza
    ahí mismo diciendo por qué, sin subirlo (R4.2). Si otra lista de ese proveedor se está aplicando,
    la nueva espera su turno, y se dice (R4.8).
 2. Se ve el avance de la subida y, después, el de la lectura: cuántas filas leyó de cuántas
@@ -127,7 +127,8 @@ Todo lo de un proveedor. Se llega desde la pantalla 1.
 
 **Muestra, en partes:**
 
-- **Datos:** nombre, vendedor, teléfono o WhatsApp, correo y nota (R2.1). Los ve cualquiera.
+- **Datos:** nombre, vendedor, teléfono o WhatsApp, correo y nota (R2.1). Los ve cualquiera. Su
+  plazo de pago lo suma Compras (11).
 - **Cómo cobra** (con «Ver costos»): si sus precios incluyen IVA, sus descuentos en orden (nombre,
   porcentaje y si valen para todas las marcas o para una), su IVA de arranque y qué pasa con los
   costos al cambiar esto (R3.2).
@@ -167,8 +168,7 @@ tres ajustes de las listas (06 · R8) y la pantalla de anomalías (06 · R9).
 
 ## 6. El chat con la IA
 
-Las pantallas de las etapas b y c (6 a 10) están escritas (etapa 1): falta la revisión entre
-capítulos y la aprobación de Carlos. **Maqueta:** se diseñan en la etapa 2.
+**Maqueta:** las pantallas 6 a 10 se diseñan en la etapa 2.
 
 Se abre dentro de «Subir una lista» (pantalla 2) cuando la IA pregunta, y desde «Ver qué cambia»
 (pantalla 3) de una lista leída por un lector generado, sin salir de ellas (R10.7, R10.9).
@@ -204,7 +204,8 @@ aparte, las terminadas y las anuladas.
 **Se puede, con «Cargar listas»:**
 
 - «Cargar una oferta»: se elige un producto del proveedor (con el buscador de sus productos) o una
-  de sus marcas, el porcentaje y la fecha de fin, obligatoria (R13.3). Antes de guardar se ve
+  de sus marcas, el porcentaje y la fecha de fin, obligatoria (R13.3). Si el producto ya tiene la
+  oferta de su marca, dice que va a mandar la suya (R13.15). Antes de guardar se ve
   cuántos productos quedan en oferta y se confirma con «Poner en oferta 37 productos» (R13.6).
 - Cambiar el porcentaje o la fecha de una vigente, y anularla, con la misma confirmación (R13.7).
 
@@ -228,8 +229,8 @@ empieza bajando la planilla modelo.
 - **1. Listas:** un proveedor puede mostrar además «Con una pregunta», con un acceso al chat (R10.8);
   arriba se suma cuántos hay así, que filtra como los otros. Con «Ver costos», cada proveedor en
   dólares lo dice.
-- **2. Subir una lista:** acepta también PDF con texto; un PDF escaneado se rechaza ahí mismo con su
-  mensaje (R12.4). Mientras la IA escribe el lector, se ve «La IA está escribiendo el lector» en
+- **2. Subir una lista:** acepta también PDF con texto; un PDF escaneado, entero o en algunas
+  páginas, se rechaza ahí mismo con su mensaje (R12.4). Mientras la IA escribe el lector, se ve «La IA está escribiendo el lector» en
   lugar del avance de filas, y si pregunta, se abre el chat (pantalla 6). Si no se pudo leer por
   falta de IA, dice cuál fue el motivo (R10.12).
 - **3. Ver qué cambia:** en una lista de un lector generado, «Decile a la IA qué leyó mal» (R10.9).

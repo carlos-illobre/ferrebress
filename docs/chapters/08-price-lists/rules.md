@@ -29,8 +29,7 @@ la revisión entre capítulos y la aprobación de Carlos.
   automático.
 - **El margen, el precio de venta, la búsqueda y la ficha del producto** son del catálogo (capítulo
   07), que sigue a esta etapa.
-- **Los productos en otra moneda** esperan a que se decida cómo se cobran (roadmap, T108): sus
-  filas se saltean (R5.4).
+- **Las monedas que no son pesos ni dólares** no se leen: sus filas se saltean (R5.4, R15.6).
 
 ## 1. La pantalla y los permisos
 
@@ -43,7 +42,7 @@ la revisión entre capítulos y la aprobación de Carlos.
   |---|---|
   | Ver costos | Ver cómo cobra cada proveedor, sus listas, los costos con su explicación y los productos de cada proveedor, y bajar el archivo original de una lista |
   | Administrar proveedores | Dar de alta, cambiar, dar de baja y reactivar un proveedor, y cambiar cómo cobra |
-  | Cargar listas | Subir una lista, aplicarla y descartarla |
+  | Cargar listas | Subir una lista, aplicarla y descartarla; cargar, cambiar y anular ofertas (R13) |
 
   «Administrar proveedores» y «Cargar listas» incluyen «Ver costos»: al tildar cualquiera de los dos
   en un rol, se tilda solo (02 · R7.1). Como todo permiso nuevo, se le suman solos al rol
@@ -67,13 +66,15 @@ la revisión entre capítulos y la aprobación de Carlos.
 
 - **R2.1** **De un proveedor se guarda:** el nombre (obligatorio y único, sin distinguir acentos ni
   mayúsculas, también entre los dados de baja), el vendedor, el teléfono o WhatsApp, el correo y una
-  nota. Los ve cualquiera con sesión (R1.3). Dar de alta uno con el nombre de un dado de baja dice que
+  nota. Compras le suma su plazo de pago (11). Los ve cualquiera con sesión (R1.3). Dar de alta uno con el nombre de un dado de baja dice que
   ya existe y ofrece «Reactivar».
 - **R2.2** **Se da de alta** con solo el nombre, desde la pantalla o al subir una lista que no es de
   ningún proveedor conocido (R4.3). Lo demás se completa ahí mismo, si se quiere, o después. Al
   subir una lista, lo puede dar de alta quien tiene «Cargar listas», aunque no tenga «Administrar
-  proveedores»: si no, no podría subir la lista de un proveedor nuevo. Cambiarlo después, darlo de
-  baja o cambiar cómo cobra sigue pidiendo «Administrar proveedores».
+  proveedores»: si no, no podría subir la lista de un proveedor nuevo. Por lo mismo, al recibir
+  mercadería de un proveedor que no existe lo da de alta, con solo el nombre, quien tiene «Recibir
+  mercadería» (11). Cambiarlo después, darlo de baja o cambiar cómo cobra sigue pidiendo «Administrar
+  proveedores».
 - **R2.3** **La pantalla de un proveedor** muestra sus datos, cómo cobra (R3), sus listas (R6.7) y
   sus productos (R8).
 - **R2.4** **Dar de baja un proveedor** lo saca de la lista de proveedores, descarta su lista en
@@ -92,6 +93,7 @@ la revisión entre capítulos y la aprobación de Carlos.
 - **R3.1** **El costo de un producto es lo que realmente se paga por una unidad, sin IVA,**
   calculado igual para todos los proveedores, para poder compararlos.
 - **R3.2** **De cada proveedor se configura:**
+  - la **moneda** de su lista: pesos (de arranque) o dólares (R15.1);
   - si los precios de su lista **incluyen IVA** o no (de arranque, no);
   - sus **descuentos**, en orden: cada uno con un nombre («General», «Contado»), un porcentaje mayor
     que 0 y menor que 100, con hasta dos decimales (2,5 %), y si vale para todas las marcas o para una
@@ -126,7 +128,7 @@ la revisión entre capítulos y la aprobación de Carlos.
   celular o en la computadora, sin decir nada más: el sistema reconoce de quién es, la lee y muestra
   qué cambia (R6). Con una lista de un formato conocido, subirla, revisarla y aplicarla lleva menos
   de un minuto.
-- **R4.2** **Formatos:** Excel (`.xlsx` y `.xls`) y CSV. El tamaño máximo lo fija un Administrador
+- **R4.2** **Formatos:** Excel (`.xlsx` y `.xls`), CSV y PDF con texto (R12). El tamaño máximo lo fija un Administrador
   (06 · R8); de arranque, 30 MB. Un archivo de otro formato o más grande se rechaza diciendo por qué,
   sin guardarlo.
 - **R4.3** **De quién es:** si se subió desde la pantalla de un proveedor, es de ese proveedor. Si
@@ -177,7 +179,8 @@ la revisión entre capítulos y la aprobación de Carlos.
 
 - **R5.1** **Un lector** es lo que entiende un formato de planilla de un proveedor: recibe las
   hojas, las filas y las celdas, y devuelve cada producto con su código, su descripción, su marca, su
-  precio de lista por unidad, su IVA y su código de barras, los que la planilla traiga. Cada
+  precio de lista por unidad, su IVA y su código de barras, los que la planilla traiga; y también,
+  si los trae, su moneda (R15.1), su oferta (R13.2) y si es un servicio (R14.5). Cada
   proveedor tiene varios: uno por cada formato que tuvo su planilla. Los formatos cambian sin aviso,
   así que sumar un lector tiene que ser fácil y no puede frenar al resto. Uno escrito por un
   programador llega con la aplicación sin decir de qué proveedor es (los datos de los proveedores no
@@ -201,14 +204,14 @@ la revisión entre capítulos y la aprobación de Carlos.
   producto tiene código, descripción y un precio mayor que cero; todo precio que devuelve está
   escrito en la planilla; y cada fila de la planilla termina como producto o como fila salteada con
   su motivo: sin código, sin descripción, sin precio, precio cero o negativo, precio que no es un número, código
-  repetido en la misma lista, o en otra moneda. Los títulos, los renglones de marca y las filas
+  repetido en la misma lista, o en una moneda que no es pesos ni dólares (R15.6). Los títulos, los renglones de marca y las filas
   vacías no son filas salteadas.
 - **R5.5** **Si el lector automático duda o no pasa la comprobación** (por ejemplo, hay dos columnas
   de precio y no se sabe cuál es la de lista, o dos columnas sin nombre parecen la que falta), la lista
   no se lee (R4.6). También duda si al terminar no leyó ningún producto o salteó más filas que los
   productos que leyó: es una columna mal tomada. Queda guardada, y se lee
   sola cuando exista un lector que la entienda: uno escrito por un programador, que llega con una
-  versión nueva de la aplicación, o uno generado por IA (etapa b).
+  versión nueva de la aplicación, o uno generado por IA (R10).
 - **R5.6** **Un lector no se edita:** un formato nuevo es un lector nuevo, y los anteriores quedan,
   por si el proveedor vuelve a un formato viejo.
 - **R5.7** **La primera lista que lee un lector nuevo** (automático o generado) se marca «Lector
@@ -244,8 +247,8 @@ la revisión entre capítulos y la aprobación de Carlos.
 - **R6.6** **Todo o nada:** si aplicar falla, se corta o se cancela (R4.11), no queda nada aplicado a
   medias y la lista sigue en espera, con el motivo. Una lista de 10.000 filas se aplica en menos de 30 segundos, con
   el avance a la vista.
-- **R6.7** **Los estados de una lista:** en espera, aplicándose, aplicada, descartada y «no se pudo
-  leer». La pantalla del proveedor las muestra todas, de la más nueva a la más vieja, con su fecha,
+- **R6.7** **Los estados de una lista:** leyendo, «con una pregunta» (R10.7), en espera,
+  aplicándose, aplicada, descartada y «no se pudo leer». La pantalla del proveedor las muestra todas, de la más nueva a la más vieja, con su fecha,
   quién la subió y quién la aplicó o la descartó, y su archivo para bajar.
 - **R6.8** **Una lista aplicada no se vuelve a aplicar,** y no se deshace: para volver atrás se sube
   la lista anterior. Subir de nuevo el mismo archivo ya aplicado no cambia nada: dice que todos los
@@ -268,7 +271,9 @@ la revisión entre capítulos y la aprobación de Carlos.
   con lo que dice la lista, y su costo si cambió. La unidad, el IVA y el código de barras cambiados a
   mano no se tocan (07 · R7.3). Una lista sin la columna del código de barras no toca los códigos; una
   celda vacía en esa columna sí lo saca.
-  Si el costo es el mismo, no cambia nada.
+  Si el costo es el mismo, no cambia nada. En un producto unido (07 · R12.2), la descripción, la
+  marca y el código de barras los actualiza solo la lista del proveedor del principal; las de sus
+  otros proveedores cambian su costo y nada más.
 - **R7.4** **Producto que ya no viene** en una lista completa: pierde el costo de ese proveedor. Si
   ningún otro proveedor lo trae, queda **dado de baja**: conserva todo lo suyo y deja de aparecer en
   la búsqueda. Una lista de solo cambios no da de baja nada.
@@ -390,10 +395,10 @@ la revisión entre capítulos y la aprobación de Carlos.
   «La clave anda», «La clave no vale», «La cuenta no tiene crédito» o «No se pudo llegar a Claude».
 - **R11.4** **La clave la cambia, la quita y la prueba solo quien tiene «Cambiar la clave de la
   IA»,** un permiso propio del grupo «Administración» que no se le suma al rol Administrador. Lo
-  tiene un rol nuevo, **«Superadministrador»**: todo lo del Administrador más ese permiso. Al
-  instalar, lo recibe el primer Administrador.
+  tiene el rol **«Superadministrador»**: todo lo del Administrador más lo que solo él puede, que es
+  esta clave y el certificado de ARCA (10). Al instalar, lo recibe el primer Administrador (02).
 - **R11.5** **El modelo de cada uso** se elige de la lista de modelos de Claude, con «Cambiar los
-  ajustes» (06 · R1.4), y vale desde el próximo pedido.
+  ajustes» (06), y vale desde el próximo pedido.
 - **R11.6** **El tope mensual** es un importe en dólares, para todos los usos juntos; lo fija quien
   tiene «Cambiar los ajustes». De arranque, US$ 20. El mes es el del calendario, en la zona del
   negocio. Lo gastado se calcula con lo que consumió cada pedido a Claude, y la pantalla lo muestra
@@ -422,7 +427,8 @@ la revisión entre capítulos y la aprobación de Carlos.
   (R5.3) es para planillas y no lo intenta. Sin IA, queda «No se pudo leer» (R10.12).
 - **R12.4** **Un PDF escaneado no se acepta:** si no tiene texto, se rechaza al subirlo, sin
   guardarlo, con «Este PDF es una imagen escaneada: pedile al proveedor la lista en Excel o en PDF
-  con texto».
+  con texto». Si tiene páginas con texto y otras escaneadas, se rechaza entero, diciendo cuáles son
+  las escaneadas: leer solo una parte daría de baja lo que está en las otras.
 - **R12.5** **Un PDF dañado o con contraseña** no se puede leer (R4.6).
 
 ## 13. Las ofertas
@@ -431,10 +437,13 @@ la revisión entre capítulos y la aprobación de Carlos.
   que 0 y menor que 100, con hasta dos decimales, como sus descuentos (R3.2).
 - **R13.2** **De dónde sale:** la trae la lista del proveedor (el lector devuelve, de cada producto
   en oferta, el porcentaje y la fecha de fin si la planilla la dice), o se carga a mano, con «Cargar
-  listas», para un producto de un proveedor o para una marca de un proveedor.
+  listas», para un producto de un proveedor o para una marca de un proveedor. Si la planilla trae
+  un precio de oferta en vez del porcentaje, el sistema lo calcula contra el precio de lista (de
+  $ 2.000 a $ 1.700, 15 %); el precio de oferta tiene que estar escrito en la planilla (R5.4).
 - **R13.3** **La fecha de fin** es obligatoria al cargarla a mano, de hoy en adelante; la oferta vale
   hasta el final de ese día, en la zona del negocio. Si la trae la lista y no dice la fecha, vale
-  hasta que se aplica la próxima lista de ese proveedor.
+  hasta que se aplica la próxima lista de ese proveedor. Si dice la fecha y la lista siguiente de ese
+  proveedor ya no trae la oferta, termina al aplicar esa lista, aunque la fecha no haya llegado.
 - **R13.4** **Mientras dura, baja el costo:** al costo de ese proveedor (R3.3) se le resta la oferta,
   como un descuento más, el último. El precio de venta baja con él (R7.6) y, al terminar, vuelve
   solo, sin que nadie haga nada. La cuenta del costo muestra el paso: «− 15 % Oferta hasta el 31/8 =
@@ -460,6 +469,8 @@ la revisión entre capítulos y la aprobación de Carlos.
 - **R13.13** **Una oferta que baja el costo más que el porcentaje «para revisar»** (R6.4) se guarda
   igual y va a las anomalías (R16.2).
 - **R13.14** **Un servicio no lleva oferta:** no tiene costo (R14.5).
+- **R13.15** **Si a un producto le tocan dos ofertas del mismo proveedor,** la suya y la de su
+  marca, manda la del producto: no se suman ni se elige la mayor.
 
 ## 14. La lista propia
 
@@ -475,8 +486,8 @@ la revisión entre capítulos y la aprobación de Carlos.
 - **R14.4** **Un producto propio es un producto como cualquiera:** su precio en la lista propia es
   lo que le cuesta a la ferretería, y tiene margen, precio de venta y stock.
 - **R14.5** **Un servicio se marca como tal en la lista propia.** No tiene stock y nunca va a «no
-  inventariado» (10). Su precio en la lista es su precio de venta, tal como está escrito: no tiene
-  costo ni margen. Su IVA es el que dice la lista o, si no lo dice, 21 %.
+  inventariado» (10). Su precio en la lista es su precio de venta, tal como está escrito, sin
+  redondear al paso: no tiene costo ni margen. Su IVA es el que dice la lista o, si no lo dice, 21 %.
 - **R14.6** **Lo ve cualquiera con sesión,** como todo precio de venta; el costo de un producto
   propio, con «Ver costos».
 
@@ -494,7 +505,8 @@ la revisión entre capítulos y la aprobación de Carlos.
   N precios», como el redondeo (06 · R3.4); si no cambia ninguno, se guarda sin preguntar. Todo o
   nada, y sin «Deshacer»: para volver se carga la anterior.
 - **R15.4** **Sin cotización cargada,** una lista con productos en dólares se lee y se ve, y no se
-  aplica: queda en espera y dice «Falta cargar la cotización del dólar».
+  aplica: queda en espera y dice «Falta cargar la cotización del dólar». Un producto cuyo costo
+  quedó en dólares sin cotización dice «sin precio» (10).
 - **R15.5** **Al ver qué cambia** (R6.3), un costo en dólares se muestra en dólares y en pesos, y se
   compara con el anterior en su moneda: si el precio en dólares es el mismo, el producto queda
   igual, aunque haya cambiado la cotización.
@@ -634,7 +646,7 @@ la revisión entre capítulos y la aprobación de Carlos.
   no cambia nada y su archivo se puede bajar.
 - **E32** **Dado** una planilla subida desde la pantalla de un proveedor, **cuando** termina de
   subir, **entonces** no se pregunta de quién es.
-- **E33** **Dado** un archivo `.pdf` o `.docx`, **cuando** se lo sube, **entonces** se rechaza
+- **E33** **Dado** un archivo `.docx` o `.jpg`, **cuando** se lo sube, **entonces** se rechaza
   diciendo qué formatos se aceptan, y no se guarda.
 - **E34** **Dado** el tamaño máximo en 30 MB, **cuando** se sube un archivo de 31 MB, **entonces** se
   rechaza diciendo el máximo, y no se guarda.
@@ -677,7 +689,7 @@ la revisión entre capítulos y la aprobación de Carlos.
   se comprueba su resultado, **entonces** no pasa la comprobación y la lista no se lee con ese
   lector.
 - **E49** **Dado** una planilla con una fila sin precio, otra con precio 0, otra con el precio «a
-  consultar», otra con un código que ya salió más arriba y otra en dólares, **cuando** se la lee,
+  consultar», otra con un código que ya salió más arriba y otra en euros, **cuando** se la lee,
   **entonces** las cinco figuran como filas salteadas, cada una con su motivo, y las demás se leen.
 - **E50** **Dado** quien tiene «Cambiar los ajustes», **cuando** desactiva un lector en
   Administración → Lectores, **entonces** la planilla siguiente de ese formato no lo usa, sin
@@ -976,3 +988,25 @@ catálogo.
   servidor, **entonces** la rechaza sin cambiar ningún precio.
 - **E158** **Dado** una cotización, **cuando** se escribe 0, un negativo o un texto, **entonces** no
   se guarda y se dice en el lugar por qué.
+
+### Lo que se sumó al cerrar las etapas b y c
+
+- **E159** **Dado** una oferta de 10 % para la marca «Bremen» y otra de 25 % para un producto
+  «Bremen» de ese proveedor, **cuando** se mira el costo de ese producto, **entonces** lleva solo el
+  25 %; **y con** la del producto en 5 %, lleva solo el 5 %.
+- **E160** **Dado** una lista que trajo una oferta hasta el 31/8, **cuando** el 20/8 se aplica la
+  lista siguiente de ese proveedor, que ya no la trae, **entonces** la oferta termina en ese momento
+  y el costo vuelve.
+- **E161** **Dado** una planilla con precio de lista $ 2.000 y una columna «Oferta» con $ 1.700,
+  **cuando** se la lee, **entonces** ese producto viene con una oferta de 15 %.
+- **E162** **Dado** un PDF de diez páginas, ocho con texto y dos escaneadas, **cuando** se lo sube,
+  **entonces** se rechaza entero, diciendo qué páginas son las escaneadas, y no se guarda.
+- **E163** **Dado** el paso del redondeo en $ 1.000 y un servicio con precio 3.500 en la lista
+  propia, **cuando** se aplica, **entonces** su precio de venta es $ 3.500.
+- **E164** **Dado** una persona con «Recibir mercadería» y sin «Administrar proveedores», **cuando**
+  recibe mercadería de un proveedor que no existe, **entonces** lo da de alta con solo el nombre, y
+  después no puede cambiarle los datos.
+- **E165** **Dado** una lista que quedó «No se pudo leer» porque se alcanzó el tope de la IA,
+  **cuando** empieza el mes siguiente, **entonces** sigue sin leer hasta que alguien toca «Probar de
+  nuevo con la IA».
+

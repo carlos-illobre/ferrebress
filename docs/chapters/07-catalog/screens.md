@@ -192,10 +192,11 @@ deja buscar el otro producto como en Productos. **Maqueta:** se diseña en la et
 
 **El recorrido:**
 
-1. Los dos productos lado a lado, con todos sus datos. Se elige cuál es el principal; arranca
-   elegido el que tiene más datos cargados a mano (foto, margen, sector), y se cambia con un toque.
+1. Los dos productos lado a lado, con todos sus datos. Se elige cuál es el principal, y se cambia
+   con un toque hasta unir.
 2. Con el principal elegido se ve lo que va a pasar (R12.4): los datos que quedan y los que se
-   descartan (R12.2); el stock que resulta y si queda «sin contar» (R12.5); el sector, con su aviso
+   descartan, y que la descripción la va a seguir poniendo la lista del proveedor del principal
+   (R12.2); el stock que resulta y si queda «sin contar» (R12.5); el sector, con su aviso
    si eran distintos (R12.6); el IVA, con su aviso (R12.7); los proveedores del unido, cuál queda en
    uso y el precio de venta que resulta (R12.9).
 3. El botón dice lo que hace: «Unir: queda Tarugo S8, con 34 un.». Al tocarlo se unen, se abre la
@@ -213,7 +214,8 @@ En la ficha de un producto con más de un proveedor, desde el renglón de un pro
 **Maqueta:** se diseña en la etapa 2.
 
 **Muestra:** qué proveedor se separa; cómo queda el producto nuevo (el código, la descripción, la
-marca y el código de barras de su lista; el margen, el sector y la unidad de este, R13.2); el stock
+marca y el código de barras de su lista; el margen, el sector y la unidad de este; sin foto, mínimo
+ni «Viene de a N», R13.2); el stock
 de ahora, con una caja opcional «¿Cuánto se lleva?» y la aclaración de que, sin decirlo, el nuevo
 queda «sin contar» (R13.3); que las ventas pasadas quedan en este producto (R13.4); y, si el que se
 va era el proveedor en uso, el costo y el precio que quedan (R13.6).
@@ -247,7 +249,8 @@ Esc vuelve a la ficha.
 
 ## 7. Buscar con una foto
 
-En el celular, al lado de la caja de búsqueda de Productos (R15). **Maqueta:** se diseña en la
+En el celular, al lado de la caja de búsqueda de Productos y de la de Vender (10), sin permiso propio
+(R15.1, R15.6); en la computadora no está. **Maqueta:** se diseña en la
 etapa 2.
 
 **El recorrido:**
@@ -291,9 +294,10 @@ recorrido, en Vender, 10).
 **En la ficha, se puede:**
 
 - «Hay N» y «Sacar N», con el permiso y las reglas de Stock (R9.3).
-- Ponerle o cambiarle el sector (16), el mínimo (09) y «Viene de a N» (11), con el permiso que fija
-  cada capítulo; se guardan al cambiarlos, con «Deshacer».
-- Con «Ver costos»: elegir otro proveedor en uso, o «Volver al más barato», con «Deshacer» (R10.4).
+- Con «Cambiar los datos de un producto»: cargar el mínimo y «Viene de a N» (R9.5); se guardan al
+  cambiarlos, con «Deshacer». Ponerle o cambiarle el sector, con el permiso que dice Conteos (16).
+- Con «Cambiar márgenes»: elegir otro proveedor en uso, o «Volver al más barato», con «Deshacer»
+  (R10.4). Con solo «Ver costos», la lista de proveedores se ve y no se toca.
 - Con «Unir productos»: «Unir con…» (pantalla 4) y, con más de un proveedor, «Separar» en cada uno
   (pantalla 5).
 - Abrir «Historia» (pantalla 6).

@@ -19,8 +19,8 @@ Carlos.
 - **La baja la hace la lista:** si una lista nueva deja de traer un producto, ese producto pierde
   el costo de ese proveedor; si ya no lo trae ningún proveedor, queda dado de baja. No hay baja a
   mano.
-- **Unidades:** un., kg, m y L. Lo que va por unidad, en cantidades enteras; lo fraccionado, hasta
-  un decimal.
+- **Unidades:** un., kg, m y L. Lo que va por unidad, en cantidades enteras; en kg, hasta dos
+  decimales; en m y L, hasta uno (10).
 - **IVA del producto:** 21 % (de arranque), 10,5 % o 27 %. No hay productos exentos.
 - **Cambiar un dato** del producto o del proveedor se guarda al cambiarlo, con «Deshacer» 5
   segundos y sin botón «Guardar».
@@ -28,11 +28,11 @@ Carlos.
   necesita para sus listas.
 - **El código del proveedor** es único dentro de cada proveedor; dos proveedores pueden usar el
   mismo.
-- **El proveedor en uso** (etapa c, cuando un producto tiene más de un proveedor): el costo sale del
-  más barato, salvo que alguien haya elegido otro a mano; entonces se respeta y la ficha avisa que
-  hay uno más barato, con un toque para pasarse. Un costo de más de 90 días no cuenta para elegir el
-  más barato. En la etapa a cada producto tiene un solo proveedor: el mismo código en dos
-  proveedores son dos productos (08 · R7.1).
+- **El proveedor en uso** (cuando un producto tiene más de un proveedor, R10): el costo sale del
+  más barato, salvo que alguien haya elegido otro a mano, con «Cambiar márgenes»; entonces se respeta
+  y la ficha avisa que hay uno más barato, con un toque para pasarse. Un costo de más de 90 días (06)
+  no cuenta para elegir el más barato. El mismo código en dos proveedores son dos productos (08 ·
+  R7.1) hasta que se unen.
 - **El precio de venta:** costo × (1 + margen) × (1 + IVA), con el margen sobre el costo sin IVA,
   redondeado para arriba al múltiplo del paso de Administración. Con costo $ 1.500, margen 100 % e
   IVA 21 %: $ 3.630, que con el paso de $ 1.000 se cobra $ 4.000.
@@ -76,21 +76,19 @@ Carlos.
 
 - **Todo proveedor manda su lista:** sin lista no se sabe qué se va a facturar, así que no hay
   lista escrita a mano.
-- **Un producto dado de baja** deja de aparecer en la búsqueda, salvo que tenga stock (se suma con
-  09); si una lista posterior lo vuelve a traer, vuelve solo, con su margen de antes.
+- **Un producto dado de baja** deja de aparecer en la búsqueda, salvo que tenga stock (R9.2, 09); si una lista posterior lo vuelve a traer, vuelve solo, con su margen de antes.
 - **La descripción, la marca y el código de barras** los pone siempre la lista; la unidad, el IVA y
   el código de barras cambiados a mano, no. Hasta que exista la ficha, todo producto arranca como «un.».
 
-## Lo decidido de la etapa c: duplicados e historia
+## La etapa c: duplicados e historia
 
-En análisis (etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios y las
-pantallas.
+Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
 
 ### Encontrar duplicados
 
 - **Se sugieren primero sin IA:** el mismo código de barras, o la misma descripción sin acentos,
   mayúsculas, signos ni espacios. Para las descripciones parecidas, Claude (constitución, XIV) dice
-  de cada par candidato «es el mismo», «puede ser» o «son distintos», con el motivo. Alcanzado el
+  de cada par candidato (los que el buscador ya encuentra parecidos) «es el mismo», «puede ser» o «son distintos», con el motivo. Alcanzado el
   tope de la IA, quedan solo las reglas.
 - **Nada se une solo:** siempre lo decide una persona.
 - **Se buscan** al aplicar una lista, solo con sus productos nuevos, y a pedido, con «Buscar
@@ -104,7 +102,9 @@ pantallas.
 ### Unir
 
 - **Se elige el principal y quedan sus datos:** descripción, código de barras, foto, margen, unidad,
-  IVA, mínimo y «viene de a N». Los códigos de los dos proveedores quedan en el producto unido. Las
+  IVA, mínimo y «viene de a N». Los códigos de los dos proveedores quedan en el producto unido, y
+  su descripción, marca y código de barras los sigue actualizando solo la lista del proveedor del
+  principal. Las
   ventas, los pedidos, los apartados, los renglones de compra y la anomalía «no inventariado» del
   otro pasan al unido.
 - **El stock se suma** (09). Si alguno estaba «sin contar», el unido queda «sin contar», muestra el
@@ -120,7 +120,7 @@ pantallas.
 ### Separar y deshacer
 
 - **Separar** saca un proveedor del producto, que vuelve a ser un producto propio con el mismo margen,
-  sector y unidad. Se dice cuánto stock se lleva; lo que no se dice queda «sin contar» (09). Las
+  sector y unidad, sin la foto, el mínimo ni «viene de a N». Se dice cuánto stock se lleva; lo que no se dice queda «sin contar» (09). Las
   ventas pasadas quedan en el producto original.
 - **Unir se deshace** con «Deshacer»; después, separando.
 
@@ -139,8 +139,15 @@ pantallas.
 - **Catálogo → Duplicados,** con las sugerencias, su número y un filtro por motivo. En la ficha: la
   lista de proveedores con su costo y el proveedor en uso, «Unir con…» y «Separar». Necesita conexión.
 
+### Lo que otros capítulos suman a la ficha y a la búsqueda (R9)
+
+- **El stock y sus marcas** (09), **el sector** (16), **el mínimo** (09) y **«Viene de a N»** (11),
+  que se cargan con «Cambiar los datos de un producto»; **los combos y los servicios** (10); **la
+  oferta** (08 · R13) y **el costo en dólares** (08 · R15).
+
 ### Buscar con una foto
 
+- **Solo en el celular, en Catálogo y en Vender, sin permiso propio.**
 - **Con la cámara del celular se le saca una foto a la pieza;** Claude la describe con palabras de
   ferretería y esas palabras van al buscador de siempre. Entra en el tope de la IA, necesita conexión
   y nunca frena: siempre se puede tipear. La foto no se guarda: solo las palabras, en Quién hizo qué.
