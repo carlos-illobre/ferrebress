@@ -24,7 +24,7 @@ se dejó y qué propone mejorar (constitución, paso 1).
 | 06 · Administración ([`06-administration`](06-administration/summary.md)) | Lo que un Administrador fija para todos, en dos etapas: a. ajustes para todos; b. anomalías | Etapa a: Carlos la probó y la aprobó, con su manual; etapa b (anomalías): reglas aprobadas; se construye con el capítulo 08 |
 | 07 · Catálogo ([`07-catalog`](07-catalog/summary.md)) | Productos, proveedores, costo, margen, precio, búsqueda, duplicados, en tres etapas: a. catálogo base; b. código y foto; c. duplicados e historia | Etapa a: en pausa en el paso 1 hasta cerrar 08a; lo confirmado y las preguntas, en su resumen |
 | 08 · Listas de precios ([`08-price-lists`](08-price-lists/summary.md)) | Proveedores y sus listas, de donde salen los productos, en tres etapas: a. la lista a mano; b. los lectores generados por IA; c. otros formatos y ofertas | Etapa a: reglas y pantallas aprobadas; paso 3, el diseño técnico |
-| 09 · Stock (`09-stock`) | Cuánto hay, correcciones y anomalías de stock | Por escribir |
+| 09 · Stock ([`09-stock`](09-stock/summary.md)) | Cuánto hay, correcciones y anomalías de stock | En análisis (etapa 1): lo decidido, en su resumen |
 | 10 · Vender ([`10-sales`](10-sales/summary.md)) | Vender, cobrar, ventas del día, corregir, anular, cambio, consultas no satisfechas | En análisis (etapa 1): lo decidido y lo que falta, en su resumen |
 | 11 · Compras (`11-purchases`) | Ingreso de mercadería y pedidos a proveedores | Por escribir |
 | 12 · Mejoras y errores (`12-tickets`) | Avisar de un error o pedir una mejora | Por escribir |
@@ -64,8 +64,7 @@ Carlos ya las confirmó. El analista de negocio de cada capítulo parte de acá 
   se recalcula cuando cambia su costo o su margen. Con el catálogo se suma a Configuración (04) si cada persona ve los
   importes con decimales (por omisión, no). Unir duplicados es experimental y chico: una
   sola tabla de equivalencias, que no toca otras tablas.
-- **09 · Stock:** la venta nunca se bloquea. Si se vende más de lo que hay, el stock queda en cero y
-  la anomalía dice que se vendió algo no inventariado.
+- **09 · Stock:** ya pasaron a su [resumen](09-stock/summary.md), que las reemplaza.
 - **10 · Vender:** ya pasaron a su [resumen](10-sales/summary.md), que las reemplaza.
 - **13 · Clientes:** un cliente nuevo no tiene cuenta corriente; se le habilita a mano.
 - **15 · Sin conexión:** vale solo para atender clientes y proveedores (ADR-007). Si dos
