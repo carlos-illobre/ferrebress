@@ -47,10 +47,12 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   | Ver los cierres de caja | Ver durante el día todos los movimientos de la caja abierta y cuánto efectivo debería haber; el historial de cierres, con sus diferencias; y mandar el resumen de cualquier cierre |
   | Ajustar la caja | Anotar un «Ajuste de caja» que corrige un cierre ya guardado, y anularlo hasta el cierre (R7.2) |
 
-  Como todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4).
+  «Ajustar la caja» incluye «Ver los cierres de caja»: al tildarlo en un rol, el otro se tilda solo
+  (02 · R7.1), porque para corregir un cierre hay que ver su diferencia. Como todo permiso nuevo,
+  se le suman solos al rol Administrador (02 · R7.4).
 - **R1.3** **Negocio → Caja la ve quien tiene alguno de los cuatro.** Sin «Ver los cierres de caja»
-  se ven solo los retiros, los gastos, los ingresos y los ajustes de la caja abierta, que es lo que
-  hace falta para anotarlos y corregirlos: no se ven las ventas, los cobros ni ningún total, para
+  se ven solo los retiros, los gastos y los ingresos de la caja abierta, que es lo que hace falta
+  para anotarlos y corregirlos: no se ven las ventas, los cobros ni ningún total, para
   que quien después cuenta no pueda sacar la cuenta de lo esperado.
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
   qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
@@ -164,15 +166,18 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   cierres de caja».
 - **R6.4** **Los reintegros electrónicos sin el tilde de «hecho»** (10) se listan en el cierre, cada
   uno con su venta, su medio y su importe. Los que quedan pendientes pasan a la caja siguiente y se
-  vuelven a listar hasta que alguien los tilda.
+  vuelven a listar hasta que alguien los tilda. Lo mismo vale para la parte cobrada con débito,
+  crédito, transferencia o QR de un pago de cuenta corriente anulado después del cierre de su caja
+  (13 · R7.9): se lista con su pago, su medio y su importe hasta que tiene el tilde.
 
 ## 7. Después del cierre
 
 - **R7.1** **Un cierre guardado no se cambia:** ni lo contado, ni lo esperado, ni sus movimientos.
 - **R7.2** **Lo mal contado se corrige con un «Ajuste de caja»** en la caja abierta: un importe que
   suma o resta a lo esperado, un motivo obligatorio y la referencia al cierre que corrige. Lo anota
-  quien tiene «Ajustar la caja»: «Mover dinero de la caja» y «Ver los cierres de caja» no alcanzan,
-  ni juntos. Se deshace y se anula como cualquier movimiento (R3.7), con «Ajustar la caja».
+  quien tiene «Ajustar la caja», que incluye «Ver los cierres de caja» (R1.2): «Mover dinero de la
+  caja» y «Ver los cierres de caja» no alcanzan, ni juntos. Se deshace y se anula como cualquier
+  movimiento (R3.7), con «Ajustar la caja».
 - **R7.3** **Un pago de cuenta corriente en efectivo anulado después del cierre de su caja** deja
   solo un «Ajuste de caja» en la caja abierta, que resta ese efectivo, con la referencia al pago
   (13 · R7.9). Lo hace la anulación: no pide el permiso de R7.2.
@@ -226,18 +231,20 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   | Permiso | Qué deja hacer |
   |---|---|
   | Ver cómo va el negocio | Ver las ventas (R11), los rankings por unidades y por pesos (R11.4) y lo que no rota, sin importes de costo (R13.4) |
-  | Ver la ganancia | Ver además la ganancia, los gastos y el resultado (R12, R14), el dinero invertido (R13), las compras y la deuda con proveedores (R15.1), lo que deben los clientes (R15.2) y «Para el contador» (R16) |
+  | Ver la ganancia | Ver además la ganancia, también la del día en «Ventas del día» (10), los gastos y el resultado (R12, R14), el dinero invertido (R13), lo que deben los clientes (R15.2) y «Para el contador» (R16) |
   | Cargar gastos | Cargar, cambiar y anular los gastos que no salen de la caja (R14.3), y ver la lista de esos gastos |
 
-  «Ver la ganancia» incluye «Ver cómo va el negocio»: al tildarlo en un rol, el otro se tilda solo
-  (02 · R7.1). Como todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4).
+  «Ver la ganancia» incluye «Ver cómo va el negocio», «Ver costos» (08 · R1.2) y «Ver la deuda con
+  proveedores» (11 · R1.2): al tildarlo en un rol, los otros tres se tildan solos (02 · R7.1). Como
+  todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4).
 - **R9.3** **Cada pestaña aparece solo para quien puede ver algo de ella** (02 · R7.7): Resumen y
   Ventas, con «Ver cómo va el negocio»; Inventario, con ese permiso, mostrando solo lo que no rota,
-  o con «Ver la ganancia», entero; Compras y «Para el contador», con «Ver la ganancia»; Gastos, con
-  «Ver la ganancia» o «Cargar gastos».
+  o con «Ver la ganancia», entero; Compras, con «Ver la deuda con proveedores» (R9.10); «Para el
+  contador», con «Ver la ganancia»; Gastos, con «Ver la ganancia» o «Cargar gastos».
 - **R9.4** **El servidor controla cada pedido** (02 · R7.6): sin el permiso no entrega el número, y
   queda el intento rechazado en Quién hizo qué (05 · R1.2). A quien no tiene «Ver la ganancia» no le
-  llega ningún costo ni ninguna ganancia, tampoco dentro de un ranking.
+  llega ninguna ganancia, tampoco dentro de un ranking ni la del día (R9.11); y a quien no tiene
+  «Ver costos», ningún costo.
 - **R9.5** **Los números se calculan al abrir una pestaña y al tocar «Actualizar»;** no se actualizan
   solos (constitución, III). Cada pestaña dice de qué hora son sus números. Lo que tarda muestra su
   avance (00 · R7.3).
@@ -250,6 +257,14 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   pidió.
 - **R9.9** **Con el celular y la computadora vinculados,** se espejan como cualquier pantalla (03 ·
   R6).
+- **R9.10** **La deuda con proveedores se ve con un solo permiso en todos lados:** «Ver la deuda con
+  proveedores» (11 · R1.2). Con él se ven la pestaña Compras (R15.1), la deuda y lo que vence en
+  Resumen (R10.5, R10.6), y se baja la planilla de compras (R16.5). «Ver la ganancia» lo incluye
+  (R9.2); quien tiene «Ver la deuda con proveedores» sin «Ver la ganancia» ve Compras y nada más de
+  «Cómo va el negocio».
+- **R9.11** **Toda ganancia pide «Ver la ganancia»,** también la ganancia del día de «Ventas del
+  día» (10): con «Ver costos» solo, no se ve. Como «Ver la ganancia» incluye «Ver costos» (R9.2),
+  quien ve una ganancia ve también los costos de los que sale.
 
 ## 10. Los períodos y el resumen
 
@@ -261,8 +276,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   dice «sin datos» en vez de un porcentaje. Un período que todavía no terminó se compara contra
   los mismos días del otro, no contra el período entero: un miércoles, «esta semana» se compara
   con el lunes a miércoles de la semana pasada; el día 12, «este mes», con los primeros 12 días
-  del mes pasado y con los primeros 12 del mismo mes del año pasado. La comparación dice contra
-  qué días es.
+  del mes pasado y con los primeros 12 del mismo mes del año pasado. La comparación va por días
+  enteros: «hoy», a cualquier hora, se compara con ayer entero y con el mismo día del año pasado,
+  entero. La comparación dice contra qué días es.
 - **R10.3** **Una venta cuenta en el día en que se hizo,** también la hecha sin conexión que llega
   después (15). Una devolución o una anulación cuenta en el día en que se hace.
 - **R10.4** **El gráfico de Resumen** muestra las ventas por día del período, contra el período
@@ -352,27 +368,31 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 - **R15.1** **De las compras se ve** (11): lo comprado en el período por proveedor, los pagos hechos
   en el período, la deuda con proveedores a la fecha, y lo que vence en los próximos 7 y 30 días,
-  con lo ya vencido aparte. Los 7 y los 30 días son fijos: no se ajustan en Administración. Cada
-  número lleva a Proveedores (11).
+  con lo ya vencido aparte. Los 7 y los 30 días son fijos: no se ajustan en Administración. El
+  saldo a favor con proveedores (11) se muestra aparte, en total y por proveedor: no se resta de la
+  deuda total. Cada número lleva a Proveedores (11). Se ve con «Ver la deuda con proveedores»
+  (R9.10).
 - **R15.2** **De los clientes se ve** (13), en Resumen: el total que deben, cuánto de eso está
   atrasado y el total en saldo a favor, con un toque para ir a «Para recordar».
 
 ## 16. Para el contador
 
 - **R16.1** **Por mes,** se ven las ventas y las compras, cada una con su neto y su IVA por tasa (21
-  %, 10,5 % y 27 %) y su total.
+  %, 10,5 % y 27 %) y su total. Las compras llevan además «Otros impuestos y percepciones» (11 ·
+  R6.3), en una columna aparte.
 - **R16.2** **Las ventas salen de las facturas y las notas de crédito emitidas en ARCA** con fecha en
   ese mes (10), separadas en A y B. Una factura pendiente o rechazada no cuenta, y se dice cuántas
   hay y por cuánto.
 - **R16.3** **Las compras salen de las facturas de proveedores** con fecha en ese mes y de sus notas
   de crédito (11), con su tipo (A, B o C). Los remitos y lo recibido sin comprobante no cuentan.
 - **R16.4** **La cuenta aproximada:** el IVA de las ventas menos el IVA de las compras; si da
-  positivo, «a pagar»; si da negativo, «a favor». Dice que es aproximada y que la liquidación la
-  hace el contador.
+  positivo, «a pagar»; si da negativo, «a favor». «Otros impuestos y percepciones» no entra en esa
+  cuenta. Dice que es aproximada y que la liquidación la hace el contador.
 - **R16.5** **Se bajan dos planillas,** la de ventas y la de compras, con una fila por comprobante:
-  fecha, tipo, número, cliente o proveedor con su CUIT, neto, IVA por tasa y total. La de compras
-  es la misma planilla que se baja en Compras (11 · R6.7): hay una sola, con los mismos
-  comprobantes y los mismos números.
+  fecha, tipo, número, cliente o proveedor con su CUIT, neto, IVA por tasa y total; la de compras,
+  además, «Otros impuestos y percepciones» en su columna. El CUIT del proveedor es el de su ficha
+  (08). La de compras es la misma planilla que se baja en Compras (11 · R6.7): hay una sola, con los
+  mismos comprobantes y los mismos números, y se baja con «Ver la deuda con proveedores» (R9.10).
 
 ## 17. Quién hizo qué y las anomalías
 
@@ -529,6 +549,10 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   el cierre dice «sin comparar».
 - **E52** **Dado** un reintegro con débito sin el tilde de «hecho», **cuando** se cierra la caja,
   **entonces** figura en el cierre; si sigue sin tilde, figura también en el cierre siguiente.
+- **E120** **Dado** un pago de cuenta corriente de $ 20.000 por transferencia, de una caja ya
+  cerrada, que se anuló en Clientes, **cuando** se cierra la caja, **entonces** figura en el cierre
+  con su pago, su medio y su importe, sin el tilde de «hecho»; cuando alguien lo tilda, deja de
+  listarse.
 
 ### Después del cierre
 
@@ -567,6 +591,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E117** **Dado** una persona con «Ajustar la caja» y sin «Mover dinero de la caja», **cuando**
   anota un «Ajuste de caja» con su motivo y su cierre, **entonces** se guarda; y lo puede anular
   hasta el cierre de esa caja, con su motivo.
+- **E121** **Dado** un rol al que se le tilda «Ajustar la caja», **cuando** se lo mira,
+  **entonces** «Ver los cierres de caja» quedó tildado solo, y quien tiene ese rol ve el historial
+  con sus diferencias para elegir el cierre que corrige.
 - **E118** **Dado** un pago en efectivo de $ 8.000 a un proveedor, de una caja ya cerrada,
   **cuando** se lo anula en Compras, **entonces** la caja abierta tiene un «Ajuste de caja» de
   +$ 8.000 con la referencia al pago, y aquel cierre no cambia.
@@ -589,15 +616,25 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 ### Cómo va el negocio: permisos y uso
 
-- **E67** **Dado** una persona sin ningún permiso de «Cómo va el negocio», **cuando** mira Negocio,
-  **entonces** no aparecen Resumen, Ventas, Compras, Inventario, Gastos ni «Para el contador».
+- **E67** **Dado** una persona sin ningún permiso de «Cómo va el negocio» ni «Ver la deuda con
+  proveedores», **cuando** mira Negocio, **entonces** no aparecen Resumen, Ventas, Compras,
+  Inventario, Gastos ni «Para el contador».
 - **E68** **Dado** una persona con «Ver cómo va el negocio» y sin «Ver la ganancia», **cuando** abre
   Resumen y Ventas, **entonces** ve las ventas y los rankings por unidades y por pesos, y no ve
   ganancia, gastos, resultado, dinero invertido, deudas ni «Para el contador».
 - **E69** **Dado** E68, **cuando** pide por fuera de la pantalla el ranking por ganancia o el dinero
   invertido, **entonces** el servidor no se los da y queda el intento rechazado.
 - **E70** **Dado** un rol al que se le tilda «Ver la ganancia», **cuando** se lo mira, **entonces**
-  «Ver cómo va el negocio» quedó tildado solo.
+  «Ver cómo va el negocio», «Ver costos» y «Ver la deuda con proveedores» quedaron tildados solos.
+- **E122** **Dado** una persona con «Ver costos» y «Ver las ventas del día», y sin «Ver la
+  ganancia», **cuando** abre «Ventas del día», **entonces** no ve la ganancia del día; por fuera de
+  la pantalla, el servidor no se la da.
+- **E123** **Dado** una persona con «Ver la deuda con proveedores» y sin «Ver la ganancia» ni «Ver
+  cómo va el negocio», **cuando** mira Negocio, **entonces** de «Cómo va el negocio» ve solo
+  Compras, con la deuda y los vencimientos, y puede bajar la planilla de compras.
+- **E124** **Dado** una persona con «Ver cómo va el negocio» y sin «Ver la deuda con proveedores»,
+  **cuando** abre Resumen, **entonces** no ve la deuda con proveedores ni lo que vence, y Compras
+  no aparece.
 - **E71** **Dado** Ventas abierta, **cuando** se cobra una venta en otro dispositivo, **entonces**
   los números no cambian hasta tocar «Actualizar», y la pestaña dice de qué hora son.
 - **E72** **Dado** un dispositivo sin conexión que ya había abierto Resumen, **cuando** se lo abre de
@@ -624,6 +661,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   $ 400.000 en sus primeros 12 días y $ 1.500.000 entero, **cuando** se mira «este mes»,
   **entonces** dice que subió 20 % contra los primeros 12 días del mes pasado, y no que bajó
   contra el mes entero.
+- **E125** **Dado** las 11 de la mañana con $ 60.000 vendidos hoy y $ 200.000 vendidos ayer en todo
+  el día, **cuando** se mira «hoy», **entonces** se compara con los $ 200.000 de ayer entero, y
+  dice que es contra ayer.
 - **E80** **Dado** el período «este mes», **cuando** se abre Resumen con «Ver la ganancia»,
   **entonces** el gráfico muestra las ventas y la ganancia por día, contra el mes anterior, y es el
   único gráfico.
@@ -694,6 +734,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E106** **Dado** facturas de proveedores que vencen en 3, 20 y 45 días y una vencida ayer,
   **cuando** se mira Compras, **entonces** «vence en 7 días» suma la primera, «vence en 30 días» la
   primera y la segunda, y lo vencido figura aparte.
+- **E126** **Dado** una deuda con proveedores de $ 500.000 y $ 50.000 de saldo a favor con un
+  proveedor, **cuando** se mira Compras, **entonces** la deuda dice $ 500.000 y el saldo a favor,
+  aparte, $ 50.000 con ese proveedor.
 - **E107** **Dado** clientes que deben $ 300.000, de los cuales $ 120.000 están atrasados, y $ 15.000
   en saldo a favor, **cuando** se mira Resumen con «Ver la ganancia», **entonces** se ven los tres
   números y un toque lleva a «Para recordar».
@@ -708,5 +751,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E111** **Dado** una compra recibida con remito y sin factura, **cuando** se mira el mes,
   **entonces** no figura en las compras.
 - **E112** **Dado** «Para el contador» de un mes, **cuando** se baja la planilla de compras,
-  **entonces** trae una fila por factura con fecha, tipo, número, proveedor, neto, IVA por tasa y
-  total.
+  **entonces** trae una fila por factura con fecha, tipo, número, proveedor con su CUIT, neto, IVA
+  por tasa, «Otros impuestos y percepciones» y total.
+- **E127** **Dado** un mes con una factura de compra de neto $ 100.000, IVA $ 21.000 y $ 3.000 de
+  «Otros impuestos y percepciones», **cuando** se mira «Para el contador», **entonces** las compras
+  muestran los $ 3.000 en su columna, el total es $ 124.000 y la cuenta aproximada resta solo los
+  $ 21.000 de IVA.

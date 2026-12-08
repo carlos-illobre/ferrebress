@@ -31,8 +31,8 @@ Valen para todas, salvo que se diga otra cosa:
   (R2.4), y todos los movimientos de la caja abierta, del más nuevo al más viejo: ventas en
   efectivo, cobros de cuenta corriente, reintegros, retiros, gastos, ingresos, pagos a proveedores,
   saldo a favor devuelto y ajustes; y los totales de los medios electrónicos hasta ahora (R8.4).
-- **Para quien no lo tiene:** solo los retiros, los gastos, los ingresos y los ajustes de la caja
-  abierta, sin ningún total (R1.3).
+- **Para quien no lo tiene:** solo los retiros, los gastos y los ingresos de la caja abierta, sin
+  ningún total (R1.3).
 - De cada movimiento: la hora, qué es, su importe con su signo, su motivo o categoría, quién lo hizo
   y, si corresponde, las marcas «Sin mandar» (R3.4) y «Anulado», con el motivo (R3.7).
 - Los movimientos que llegan de otros capítulos llevan a donde se hicieron: la venta (10), el pago a
@@ -42,7 +42,7 @@ Valen para todas, salvo que se diga otra cosa:
 
 - «Retiro», «Gasto» e «Ingreso», con «Mover dinero de la caja» (pantalla 2).
 - Anular un retiro, un gasto o un ingreso de la caja abierta, con su motivo (R3.7).
-- «Ajuste de caja», con «Ajustar la caja» (pantalla 6).
+- «Ajuste de caja», con «Ajustar la caja», que incluye ver los cierres (pantalla 6, R1.2).
 - «Cerrar la caja», con ese permiso (pantalla 3).
 - Filtrar los movimientos por tipo y por persona.
 
@@ -88,7 +88,8 @@ de la caja (R4.2).
 4. **Los medios electrónicos:** el total y la cantidad de cada medio, lo vendido en cuenta
    corriente, lo pagado con saldo a favor y lo cobrado por cada persona (R6.1). Opcional: tipear el
    total del posnet y lo que entró por transferencia o QR, que muestra si coincide (R6.3). Los
-   reintegros electrónicos sin el tilde de «hecho», con acceso a tildarlos para quien puede (R6.4,
+   reintegros electrónicos sin el tilde de «hecho», y los pagos de cuenta corriente con medio
+   electrónico anulados después del cierre, con acceso a tildarlos para quien puede (R6.4,
    10).
 5. **Guardar.** Queda el resumen del cierre (pantalla 5), con «Enviar por WhatsApp» (R8.5).
 
@@ -160,11 +161,12 @@ Con «Ver cómo va el negocio».
 - El resumen en palabras (R10.5).
 - El total vendido, la cantidad de ventas y el promedio por venta, cada uno comparado con el período
   anterior y con el mismo período del año pasado. Si el período no terminó, contra los mismos días
-  del otro, y dice contra qué días es (R10.2).
+  del otro, y dice contra qué días es; «hoy» se compara con ayer entero (R10.2).
 - El único gráfico: las ventas por día del período contra el anterior y, con «Ver la ganancia», la
   ganancia bruta (R10.4). Sus números se leen también como tabla.
-- Con «Ver la ganancia»: la ganancia bruta, los gastos y el resultado; el dinero invertido; la deuda
-  con proveedores y lo que vence en 7 días; y de los clientes, el total que deben, lo atrasado y el
+- Con «Ver la deuda con proveedores»: la deuda con proveedores y lo que vence en 7 días (R9.10).
+- Con «Ver la ganancia»: la ganancia bruta, los gastos y el resultado; el dinero invertido; y de
+  los clientes, el total que deben, lo atrasado y el
   saldo a favor, con un toque para ir a «Para recordar» (R10.6, R15.2).
 
 **Se puede:** tocar cada número para ir a su pestaña o a su detalle.
@@ -191,11 +193,11 @@ por marca; abrir un producto del ranking en su ficha (07).
 
 ## 9. Negocio → Compras
 
-Con «Ver la ganancia» (R15.1).
+Con «Ver la deuda con proveedores», que «Ver la ganancia» incluye (R9.10, R15.1).
 
 **Muestra:** lo comprado en el período por proveedor, de mayor a menor; los pagos hechos en el
-período; la deuda con proveedores a la fecha; lo que vence en 7 y en 30 días; y lo ya vencido,
-aparte.
+período; la deuda con proveedores a la fecha; lo que vence en 7 y en 30 días; lo ya vencido,
+aparte; y el saldo a favor con proveedores, aparte de la deuda, en total y por proveedor.
 
 **Se puede:** tocar un proveedor o un número para ir a Proveedores (11).
 
@@ -251,11 +253,13 @@ Con «Ver la ganancia» (R16). En vez del período, se elige el mes.
 - Las ventas del mes: neto, IVA por tasa y total, separadas en facturas A y B, con las notas de
   crédito; y cuántas facturas pendientes o rechazadas quedan afuera, con acceso a verlas (R16.2,
   10).
-- Las compras del mes: neto, IVA por tasa y total, por tipo de factura (R16.3).
+- Las compras del mes: neto, IVA por tasa, «Otros impuestos y percepciones» en su columna y total,
+  por tipo de factura (R16.1, R16.3).
 - La cuenta aproximada: IVA de las ventas menos IVA de las compras, «a pagar» o «a favor», con la
-  aclaración de que es aproximada (R16.4).
+  aclaración de que es aproximada y de que no cuenta los otros impuestos y percepciones (R16.4).
 
-**Se puede:** bajar la planilla de ventas y la de compras, que es la misma de Compras (R16.5, 11).
+**Se puede:** bajar la planilla de ventas y la de compras, que es la misma de Compras, con el CUIT
+de cada proveedor y la columna «Otros impuestos y percepciones» (R16.5, 11).
 
 **Vacía:** un mes sin facturas lo dice.
 

@@ -77,13 +77,15 @@ anomalía.
 - «Cobrar», con «Cobrar cuentas corrientes» (pantalla 4).
 - «Resumen» y «Recordar», con «Cobrar cuentas corrientes» o «Administrar clientes» (pantalla 5,
   R9.4).
-- Mandar de nuevo el recibo de un pago y anular un pago, con su motivo (R7.7, R7.8). Si el saldo a
+- Mandar de nuevo el recibo de un pago y anular un pago, con su motivo (R7.7, R7.8). El pago con
+  medio electrónico anulado después del cierre de su caja dice qué hacer afuera y lleva el tilde
+  de «hecho» (R7.9). Si el saldo a
   favor que dejó el pago ya se usó, dice que no se puede anular y por qué (R7.11).
 - «Devolver saldo a favor», con ese permiso: propone todo el saldo y deja cambiar el importe (R8.4).
 - Con «Administrar clientes»: cambiar cada dato, que se guarda al cambiarlo con «Deshacer» (R1.8);
   habilitar o quitar la cuenta corriente, con el aviso de lo que debe si se la quita con deuda, y
   poner el límite (R5.1, R5.2, R5.9); poner el descuento (R4.1); cargar la «Deuda anterior» y
-  anularla, con su motivo (R6); «Unir con…» (pantalla 7); «Dar de baja», con el aviso de lo que
+  anularla, con su motivo y, si ya tenía pagos, viendo antes a dónde va lo pagado (R6.4); «Unir con…» (pantalla 7); «Dar de baja», con el aviso de lo que
   debe o tiene (R10.4); «Reactivar», en un cliente dado de baja (R10.8); y «Borrar sus datos», con
   su confirmación o con el motivo por el que no se puede (R10.6, R10.7).
 

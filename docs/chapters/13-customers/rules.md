@@ -163,7 +163,10 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   hoy.
 - **R6.4** **Una «Deuda anterior» mal cargada se anula,** con un motivo obligatorio y «Administrar
   clientes»: deja de contar en la deuda y queda a la vista como anulada, con quién la anuló y por
-  qué. No se le cambia la fecha ni el importe: se anula y se carga otra.
+  qué. No se le cambia la fecha ni el importe: se anula y se carga otra. Si ya tenía pagos
+  aplicados, los pagos no se tocan: lo que se le había pagado pasa a las demás ventas impagas del
+  cliente, lo más viejo primero (R7.4), y lo que sobra queda como saldo a favor (R8.6). Antes de
+  anular se dice cuánto pasa a otras ventas y cuánto queda a favor.
 
 ## 7. Los pagos
 
@@ -197,7 +200,10 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   cierre de su caja deja de contar en lo esperado. Si esa caja ya se cerró, el cierre no cambia: la
   anulación deja un «Ajuste de caja» en la caja abierta, que resta ese efectivo, con la referencia
   al pago. La parte cobrada con otros medios deja de contar en los totales de su medio de la caja
-  abierta o, si ya se cerró, se informa aparte en el cierre siguiente.
+  abierta o, si ya se cerró, se informa aparte en el cierre siguiente, como un reintegro
+  electrónico (10 · R15.7): dice qué hacer afuera («Anular en el posnet», «Hacer la
+  transferencia») y lleva un tilde de «hecho» que marca quien lo hace; mientras no lo tiene, se
+  lista en cada cierre (14 · R6.4).
 - **R7.10** **Cobrar dos veces lo mismo no duplica:** si el mismo pago llega dos veces al servidor,
   se guarda una sola vez (constitución, IV).
 - **R7.11** **Un pago cuyo excedente ya se usó no se anula:** si el pago dejó saldo a favor (R7.6) y
@@ -272,6 +278,10 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R10.8** **Un cliente dado de baja se reactiva,** con «Administrar clientes», desde su ficha en
   el filtro «Dados de baja»: vuelve a la lista y a la venta con todo lo suyo, como estaba. Un
   «Cliente borrado» (R10.6) no se reactiva.
+- **R10.9** **Los datos personales de un cliente** son el nombre, el teléfono, el DNI o CUIT, la
+  razón social, el domicilio, el correo y la nota. Son los que se borran a pedido (R10.6) y los que
+  no se copian en Quién hizo qué (R12.3). En la captura de un aviso de mejora o error (12) se tapan
+  el nombre, el teléfono, el DNI o CUIT, el domicilio, el correo y la nota, además del saldo.
 
 ## 11. Sin conexión
 
@@ -466,6 +476,13 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   quién la anuló.
 - **E98** **Dado** una «Deuda anterior», **cuando** se la quiere anular con el motivo vacío,
   **entonces** no se anula y se pide el motivo.
+- **E110** **Dado** un cliente con una «Deuda anterior» de $ 40.000, de la que pagó $ 25.000, y una
+  venta impaga de $ 10.000, **cuando** se anula la «Deuda anterior», **entonces** antes se dice que
+  $ 10.000 pasan a esa venta y $ 15.000 quedan a favor; después, el pago sigue como estaba, el
+  cliente no debe nada y tiene $ 15.000 de saldo a favor.
+- **E111** **Dado** E110 con una venta impaga de $ 30.000 en vez de $ 10.000, **cuando** se anula
+  la «Deuda anterior», **entonces** los $ 25.000 pasan a esa venta, de la que faltan $ 5.000, y no
+  queda saldo a favor.
 
 ### Los pagos
 
@@ -497,6 +514,10 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **E55** **Dado** un pago en efectivo de $ 10.000 cuya caja ya se cerró, **cuando** se lo anula,
   **entonces** la deuda vuelve, aquel cierre no cambia y la caja abierta tiene un «Ajuste de caja»
   de −$ 10.000 con la referencia al pago.
+- **E112** **Dado** un pago de $ 20.000 por transferencia cuya caja ya se cerró, **cuando** se lo
+  anula, **entonces** la deuda vuelve, se dice «Hacer la transferencia» y el pago anulado figura en
+  el cierre siguiente sin el tilde de «hecho»; cuando quien devuelve la transferencia lo tilda,
+  deja de listarse.
 - **E56** **Dado** una anulación, **cuando** se deja el motivo vacío, **entonces** no se anula y se
   pide el motivo.
 - **E57** **Dado** un pago que llega dos veces al servidor por un corte de red, **cuando** llega la

@@ -35,7 +35,8 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
   tramos fijos.
 - **La deuda que ya estaba en el cuaderno** se carga como una «Deuda anterior» por cliente, con su
   fecha y su importe: no lleva factura y no mueve stock ni caja. La carga quien tiene «Administrar
-  clientes», y la mal cargada se anula con un motivo.
+  clientes», y la mal cargada se anula con un motivo; si ya tenía pagos, lo pagado pasa a las demás
+  ventas impagas y lo que sobra queda a favor.
 
 ### Los pagos
 
@@ -50,7 +51,8 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
   WhatsApp con un toque.
 - **Un pago mal cargado** se deshace con «Deshacer»; después se anula con motivo, con el permiso de
   cobrar, y la deuda vuelve. Si fue en efectivo y esa caja ya se cerró, se compensa con un ajuste en
-  la caja abierta (14). Un pago cuyo excedente quedó como saldo a favor y ya se usó no se anula.
+  la caja abierta (14); si fue con un medio electrónico, lleva un tilde de «hecho», como los
+  reintegros. Un pago cuyo excedente quedó como saldo a favor y ya se usó no se anula.
 
 ### El saldo a favor
 
@@ -102,7 +104,8 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
   descuento, la «Deuda anterior» y su anulación, los pagos y sus anulaciones, el saldo devuelto, las
   uniones, las bajas, las reactivaciones y los borrados.
 - **Los datos personales no se copian ahí:** de un cambio se guarda qué dato cambió, sin los
-  valores, para que el borrado a pedido sirva.
+  valores, para que el borrado a pedido sirva. Son el nombre, el teléfono, el DNI o CUIT, la razón
+  social, el domicilio, el correo y la nota; la captura de un aviso (12) los tapa, con el saldo.
 - **Van a las anomalías:** pasarse del límite, la venta sin conexión sobre el límite y el posible
   duplicado.
 
@@ -117,4 +120,4 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 
 ## Lo que falta decidir
 
-- **Anular una «Deuda anterior» que ya tiene pagos aplicados:** qué pasa con lo que se le pagó.
+De Clientes, nada.

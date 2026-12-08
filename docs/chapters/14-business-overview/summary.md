@@ -37,7 +37,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   anomalías.
 - **Un cierre guardado no se cambia:** lo mal contado se corrige con un «Ajuste de caja», con motivo,
   en la caja siguiente, con la referencia al cierre que corrige. Lo anota quien tiene «Ajustar la
-  caja».
+  caja», que incluye «Ver los cierres de caja».
 - **Devolver dinero hoy por una venta de un día cerrado** sale de la caja de hoy; aquel cierre no
   cambia.
 - **Una venta hecha sin conexión que llega después del cierre de su día** cuenta en su día: el cierre
@@ -67,14 +67,15 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 - **La comparación con el posnet y el banco es opcional:** se tipea el total del cierre del posnet y
   lo que entró por transferencia o QR; si la diferencia pasa el tope de la caja, va a las anomalías.
 - **Los reintegros electrónicos sin el tilde de «hecho»** (10) se listan en el cierre; los que quedan
-  pendientes pasan a la caja siguiente.
+  pendientes pasan a la caja siguiente. Igual la parte electrónica de un pago de cuenta corriente
+  anulado después del cierre (13).
 
 ### Qué ve cada uno
 
 - **Quien cierra ve solo el cierre que está haciendo.** El historial, las diferencias de otros días y
   cuánto efectivo debería haber durante el día los ve quien tiene «Ver los cierres de caja»; al
   instalar, el Administrador. Sin ese permiso, en la caja se ven solo los retiros, los gastos, los
-  ingresos y los ajustes, sin ventas ni totales.
+  ingresos, sin ventas ni totales.
 - **El historial de cierres** es una lista con fecha, hora, quién cerró, contado, esperado y
   diferencia, con filtros por persona y por «con diferencia». Al abrir un cierre se ven todos sus
   movimientos: ventas en efectivo, cobros, reintegros, retiros, gastos, ingresos, recuentos y la
@@ -97,7 +98,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 - **Períodos:** hoy, esta semana, este mes, este año o un rango. Cada número se compara con el
   período anterior y con el mismo período del año pasado; un período que no terminó, contra los
-  mismos días del otro.
+  mismos días del otro, y «hoy», contra ayer entero.
 - **De las ventas se ve** el total, la cantidad, el promedio por venta, y el reparto por medio de
   pago, por persona, por día de la semana y por hora; lo devuelto, aparte.
 - **Lo que más se vende:** un ranking por unidades, por pesos y por ganancia, que se filtra por
@@ -132,19 +133,22 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 ### Compras, cuentas e impuestos
 
 - **De las compras se ve** lo comprado por proveedor, los pagos hechos, la deuda a la fecha y lo que
-  vence en 7 y en 30 días, plazos fijos (11).
+  vence en 7 y en 30 días, plazos fijos (11); el saldo a favor con proveedores, aparte de la deuda.
+  Todo eso se ve con «Ver la deuda con proveedores», en todos lados.
 - **De los clientes se ve** el total que deben, lo atrasado y el saldo a favor, con un toque para ir a
   «Para recordar» (13).
 - **«Para el contador»:** por mes, las ventas (de las facturas de ARCA) y las compras, cada una con su
-  IVA por tasa, y una cuenta aproximada de lo que queda a pagar o a favor. La planilla de compras es
-  la misma de Compras (11).
+  IVA por tasa, y una cuenta aproximada de lo que queda a pagar o a favor. Las compras llevan
+  «Otros impuestos y percepciones» en una columna aparte, fuera de esa cuenta. La planilla de
+  compras es la misma de Compras (11), con el CUIT de cada proveedor.
 - **Cada tabla se baja como planilla,** con el mismo permiso con que se ve.
 
 ### Permisos (02)
 
 - **«Ver cómo va el negocio»:** ventas, rankings y lo que no rota, sin costos. **«Ver la ganancia»:**
-  ganancia, gastos, resultado, dinero invertido, compras, deudas e IVA. **«Cargar gastos».** Al
-  instalar, todos van al Administrador (02 · R7.4).
+  toda ganancia, también la del día en «Ventas del día» (10), gastos, resultado, dinero invertido,
+  lo que deben los clientes e IVA; incluye «Ver costos» (08) y «Ver la deuda con proveedores» (11).
+  **«Cargar gastos».** Al instalar, todos van al Administrador (02 · R7.4).
 
 ### Cómo se usa
 
@@ -162,10 +166,4 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ## Lo que falta decidir
 
-- **«Ajustar la caja» y el historial:** si el permiso incluye «Ver los cierres de caja» o elige el
-  cierre sin ver sus importes.
-- **La ganancia y los costos:** si la ganancia del día de «Ventas del día» (10) se ve con «Ver
-  costos» o con «Ver la ganancia».
-- **La deuda con proveedores:** si en «Cómo va el negocio» se ve con «Ver la ganancia» o con «Ver la
-  deuda con proveedores» (11), y con cuál se baja la planilla de compras.
-- **La comparación de «hoy»** a medio día: contra ayer entero o contra ayer hasta la misma hora.
+De este capítulo, nada.
