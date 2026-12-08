@@ -62,7 +62,7 @@ lo que se tenía, tal como estaba (R2.6).
 5. Con «Algo anda mal», se puede abrir «Qué pasos van» para verlos (R3.4).
 6. Si se quiere, se marca «Me frena el trabajo» (R2.4).
 7. «Mandar». Se confirma con el número del aviso, sin frenar (R2.6); sin conexión, dice que quedó
-   guardado y que sale solo al volver (R4.1).
+   guardado y que sale solo al volver, también en un dispositivo sin «Trabajar sin conexión» (R4.1).
 
 **Se puede:** cerrar sin mandar (lo escrito queda para la próxima vez en esa sesión) o «Descartar»
 (R2.7).

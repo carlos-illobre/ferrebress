@@ -1,28 +1,31 @@
 # 15 · Sin conexión: reglas
 
-Atender sin internet. Se construye en dos etapas (roadmap, T109 y T110): **a. Entrar sin
-conexión**, con la huella del celular, que es lo que está escrito acá, y **b. Trabajar sin
-conexión** (guardar lo que se hace, mandarlo al volver la conexión y las anomalías), que se escribe
-después de Vender y Compras. Entrar con conexión está en el [capítulo 01](../01-sign-in/rules.md).
+Atender sin internet. Tiene dos partes, que se construyen en dos etapas (roadmap, T109 y T110):
+**a. Entrar sin conexión**, con la huella del celular (secciones 1 a 3), y **b. Trabajar sin
+conexión**: guardar lo que se hace, mandarlo al volver la conexión y las anomalías (secciones 4 a
+13). Entrar con conexión está en el [capítulo 01](../01-sign-in/rules.md).
 
-**Estado:** etapa a, aprobada.
+**Estado:** etapa a, aprobada. Etapa b: reglas y pantallas escritas (etapa 1); falta la revisión
+entre capítulos y la aprobación de Carlos.
 
 **La idea:** el sistema no frena, revisa. Sin conexión, el celular deja entrar a quien ya conoce;
 cuando vuelve la conexión, el servidor confirma la entrada, y si no la puede confirmar, la sesión
-se cierra (y, desde la etapa b, lo hecho va a la revisión de un Administrador).
+se cierra y lo hecho queda sin aplicar hasta que lo decide quien revisa las anomalías (R8.2, R11).
 
 ## 1. La opción «Trabajar sin conexión»
 
-- **R1.1** Cada persona la prende o la apaga en su celular, en Más → Configuración (04 · R5). Solo
-  está en el celular: la computadora no tiene huella propia (01 · R2.4)
-  y sin conexión no se entra.
+- **R1.1** Cada persona la prende o la apaga en cada dispositivo, en Más → Configuración (04 · R5).
+  Está en el celular y en la computadora. En el celular deja entrar sin conexión con la huella (R2)
+  y trabajar sin conexión (R4). En la computadora, que no tiene huella propia (01 · R2.4), no deja
+  entrar sin conexión: deja seguir trabajando con la sesión que ya estaba abierta (R5.2).
 - **R1.2** Solo la ve quien tiene el permiso «Trabajar sin conexión», que se da con un rol
   (02 · R7). Al instalar lo tiene el rol Administrador, como todo permiso (02 · R7.4).
-- **R1.3** Para prenderla hace falta conexión y la huella de esa persona vinculada en ese celular
-  (01 · R2.2). Sin la huella vinculada, la opción aparece apagada y dice por qué (04 · R5.3), y sin
-  conexión la huella de la entrada sigue apagada.
-- **R1.4** Por ahora, prenderla solo deja entrar con la huella sin conexión (R2). Guardar lo que se
-  hace sin conexión llega con la etapa b.
+- **R1.3** Para prenderla hace falta conexión. En el celular hace falta además la huella de esa
+  persona vinculada en ese celular (01 · R2.2): sin la huella vinculada, la opción aparece apagada
+  y dice por qué (04 · R5.3), y sin conexión la huella de la entrada sigue apagada. La computadora
+  no pide huella (R5.2).
+- **R1.4** Prenderla deja, en el celular, entrar con la huella sin conexión (R2); y, en el celular
+  y en la computadora, guardar lo que se hace sin conexión y mandarlo al volver (R4 a R7).
 - **R1.5** El celular deja de poder entrar sin conexión cuando:
   - la persona apaga la opción;
   - se quita el vínculo de su huella;
@@ -85,7 +88,9 @@ se cierra (y, desde la etapa b, lo hecho va a la revisión de un Administrador).
 - **E03** **Dado** un celular sin la huella de la persona vinculada, **cuando** abre Configuración,
   **entonces** la opción está apagada y no se puede prender (04 · E30); sin conexión, la huella de la
   entrada está apagada.
-- **E04** **Dado** la computadora, **cuando** se abre Configuración, **entonces** no está la opción.
+- **E04** **Dado** una persona con el permiso en la computadora, **cuando** abre Configuración,
+  **entonces** está la opción y prenderla no pide huella (R5.2); sin conexión, la entrada de la
+  computadora sigue con todo apagado.
 - **E05** **Dado** la opción prendida, **cuando** el servidor dice que la persona ya no tiene el
   permiso, **entonces** la opción se apaga y el celular ya no entra sin conexión.
 
@@ -163,7 +168,7 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 
   | Qué | Capítulo |
   |---|---|
-  | Vender, anular, corregir, cambiar y vender en cuenta corriente | 10 |
+  | Vender, anular, corregir, cambiar, vender en cuenta corriente y anotar «No llevó» | 10 |
   | Cobrar pagos de clientes y dar de alta un cliente con el alta rápida | 13 |
   | Anotar retiros, gastos e ingresos de la caja | 14 |
   | Recibir mercadería a mano | 11 |
@@ -215,11 +220,13 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 
 - **R6.1** **Solo con la opción prendida,** el dispositivo guarda: la copia del catálogo, la copia
   de los clientes, lo que hace falta para seguir lo que se puede hacer sin conexión (los medios de
-  pago, los ajustes de Administración que usan esas pantallas, los conteos abiertos y lo que cada
-  capítulo diga) y lo hecho sin mandar.
+  pago, los ajustes de Administración que usan esas pantallas, los conteos abiertos, los
+  proveedores activos, solo con su nombre, para recibir (11 · R11.1), y lo que cada capítulo diga)
+  y lo hecho sin mandar.
 - **R6.2** **La copia del catálogo** trae de cada producto que se puede vender: la descripción, la
-  marca, los códigos, la unidad, el precio de venta, el IVA, el sector y el stock de ese momento.
-  **No trae costos, márgenes ni proveedores,** tenga o no «Ver costos» la persona. Dice siempre de
+  marca, los códigos, la unidad, el precio de venta, el de oferta con su fecha de fin si tiene una
+  (08 · R13.12), el IVA, el sector y el stock de ese momento. **No trae costos, márgenes ni de qué
+  proveedor es cada producto,** tenga o no «Ver costos» la persona. Dice siempre de
   cuándo es, en cada pantalla que la usa sin conexión (10, 09).
 - **R6.3** **La copia de los clientes** trae, de los clientes activos: el nombre, el teléfono, el
   CUIT y la condición frente al IVA, el saldo, el límite, el descuento y la marca «atrasado». **No
@@ -231,10 +238,12 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 - **R6.6** **Una copia vieja avisa:** pasados los días que fija Administración (R13.1; de arranque,
   3) sin ponerse al día, la pantalla dice de cuándo es y ofrece «Ponerla al día con datos», que
   dice cuánto va a bajar antes de empezar. Se puede seguir trabajando con la que hay.
-- **R6.7** **Todo va cifrado** con una clave que solo da la huella de esa persona en ese celular:
-  con el celular en otra mano, lo guardado no se puede leer. Un celular que no puede cifrar así no
-  puede prender la opción, y dice por qué: «Este celular no puede guardar tus datos de forma
-  segura».
+- **R6.7** **Todo va cifrado.** En el celular, con una clave que solo da la huella de esa persona
+  en ese celular: con el celular en otra mano, lo guardado no se puede leer. Un celular que no
+  puede cifrar así no puede prender la opción, y dice por qué: «Este celular no puede guardar tus
+  datos de forma segura». En la computadora, que no tiene huella, la clave se la da el servidor a
+  esa persona cuando entra: sin entrar como esa persona, lo guardado en la computadora no se puede
+  leer.
 - **R6.8** **Si la copia no entra en el dispositivo,** no se baja y avisa cuánto lugar falta; se
   sigue con la que había. Si no había ninguna, la opción no se prende.
 - **R6.9** **Las copias se borran del dispositivo** apenas este se entera de que: la persona apagó
@@ -254,15 +263,22 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 - **R7.4** **Lo enviado se borra del dispositivo recién cuando el servidor contesta que lo
   recibió,** haya pasado la revisión o no. Si el servidor no contesta, se reintenta cuando vuelva a
   haber conexión; nunca con un temporizador que consulte la red (00 · R4.3).
-- **R7.5** **Cada cosa lleva** quién la hizo, en qué dispositivo, la hora del dispositivo en que se
-  hizo y la prueba de que salió de esa sesión (R2.5, R3.1). El servidor no aplica nada que no
+- **R7.5** **Cada cosa lleva** quién la hizo, en qué dispositivo, la hora en que se hizo (R7.6) y
+  la prueba de que salió de esa sesión (R2.5, R3.1). El servidor no aplica nada que no
   pueda atar a una persona y a una sesión suya.
-- **R7.6** **Vale la hora del dispositivo,** con la regla de la etapa a (R2.3): es la hora que
-  queda en la venta, en su factura y en la caja. Si es imposible (anterior al último contacto de
-  ese dispositivo con el servidor, o posterior a la hora en que llegó), se toma la hora de llegada,
-  se marca «hora no confirmada» (05 · R2.2) y va a las anomalías (R11).
+- **R7.6** **La hora es la del servidor, no la del reloj del dispositivo** (constitución, VI): cada
+  cosa lleva la hora del servidor en el último contacto de ese dispositivo más el tiempo que pasó
+  desde ahí, medido en el dispositivo con un cronómetro que no depende del reloj que la persona
+  puede cambiar. Es la hora que queda en la venta, en su factura y en la caja.
+  - **Si el cronómetro no alcanza para saberla** (por ejemplo, el dispositivo se apagó después del
+    último contacto), la cosa lleva la hora del reloj del dispositivo, con la marca «hora no
+    confirmada» (05 · R2.2).
+  - **Si además esa hora es imposible** (anterior al último contacto de ese dispositivo con el
+    servidor, o posterior a la hora en que llegó), se toma la hora de llegada, con la misma marca,
+    y suma una anomalía (R8.1).
 - **R7.7** **La factura de una venta hecha sin conexión se emite al volver,** sola, con la fecha de
-  la venta (10).
+  la venta (10 · R10.8). Si ARCA ya no acepta esa fecha, va a las anomalías y la resuelve una
+  persona (10).
 - **R7.8** **«Salir» con cosas sin mandar** avisa cuántas hay («Tenés 3 cosas sin mandar. Quedan
   guardadas en este dispositivo y se mandan cuando vuelvas a entrar acá con internet.») y deja
   salir. Quedan guardadas y cifradas, y se mandan cuando esa persona vuelve a entrar en ese
@@ -278,16 +294,19 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
   sesión, a qué hora, y lo que diga el capítulo de esa cosa. Hay tres resultados:
   - **Pasa:** se aplica tal cual, con los precios que puso quien vendió, y no avisa nada.
   - **Pasa con una anomalía:** se aplica tal cual y además suma la anomalía que dice su capítulo:
-    un precio que difiere del del servidor más del porcentaje de Administración o que quedó debajo
-    del costo, y una venta sobre el límite de la cuenta (10, 13); un cliente del alta rápida cuyo
-    teléfono ya existía (13); una venta que llega después del cierre de caja de su día (14); una
-    hora imposible (R7.6).
+    un precio que difiere del del servidor más del porcentaje de Administración (de arranque, 10)
+    o que quedó debajo del costo, y una venta sobre el límite de la cuenta (10 · R8, 13); un
+    cliente del alta rápida cuyo teléfono ya existía (13); una venta, un cobro de cuenta corriente
+    o un retiro, gasto o ingreso de la caja que llega después del cierre de su caja: cuenta en esa
+    caja y el cierre queda marcado (14); una hora imposible (R7.6).
   - **No pasa:** no se aplica, y queda en la anomalía «Hecho sin conexión» (R11) hasta que alguien
     la acepta o la rechaza.
 - **R8.2** **No pasa:**
   - lo hecho por una persona dada de baja o desde un celular denunciado (R9);
   - lo hecho en una entrada sin conexión que el servidor no pudo confirmar (R3.2);
   - lo que al llegar ya no tiene sentido, porque otro dispositivo tocó lo mismo antes (R8.3);
+  - lo hecho con un permiso que la persona perdió mientras el dispositivo estaba sin conexión
+    (R8.4);
   - lo que el capítulo de esa cosa diga que el servidor rechaza (por ejemplo, 11).
 - **R8.3** **Si dos dispositivos tocan lo mismo,** el servidor aplica cada cosa en el orden de la
   hora en que se hizo. Lo que ya no tiene sentido cuando le toca (corregir una venta que otro
@@ -297,10 +316,18 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
   el stock no alcanza, vale la regla de siempre (09: queda en 0 y va a «no inventariado»).
 - **R8.4** **Los permisos se revisan al llegar:** el servidor controla cada cosa como cualquier
   pedido (02 · R7.6). Lo hecho sin un permiso que la persona nunca tuvo se rechaza sin aplicarse y
-  queda como intento rechazado en Quién hizo qué (05 · R1.2).
+  queda como intento rechazado en Quién hizo qué (05 · R1.2). Lo hecho con un permiso que la
+  persona tenía y perdió mientras el dispositivo estaba sin conexión queda sin aplicar, en «Hecho
+  sin conexión» (R11), hasta que alguien lo acepta o lo rechaza: como con una baja (R9.1), no
+  importa si lo perdió antes o después de hacerlo.
 - **R8.5** **Nada de lo que llega se da por bueno por venir del dispositivo:** los importes, las
   cantidades y los productos se validan como los de cualquier pedido; un precio que el dispositivo
   dice que era el de la copia se compara con el del servidor.
+- **R8.6** **Lo que nombra un producto que mientras tanto se unió a otro** se aplica al producto
+  unido (07 · R12.14), y pasa.
+- **R8.7** **Lo contado en un conteo que al llegar ya estaba cerrado o descartado se pierde** (16):
+  no se aplica ni queda para revisar, y quien contó recibe el aviso de R10.4, con qué productos
+  eran.
 
 ## 9. Lo hecho por alguien dado de baja o desde un celular denunciado
 
@@ -325,7 +352,8 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
   internet». Se sigue pudiendo trabajar.
 - **R10.4** **Cuando se rechaza algo,** quien lo hizo ve, la próxima vez que abre la aplicación con
   conexión, un aviso que no se va solo: qué fue (la venta, con su hora y su total), por qué no
-  pasó y qué hizo el sistema. Se va con «Entendido». Lo aceptado y lo que pasó no avisan.
+  pasó y qué hizo el sistema. Se va con «Entendido». Lo aceptado y lo que pasó no avisan. El mismo
+  aviso recibe quien contó en un conteo que ya estaba cerrado (R8.7).
 - **R10.5** **Mientras algo espera que lo acepten o lo rechacen,** quien lo hizo lo ve en su lista
   con «En revisión», sin poder cambiarlo.
 - **R10.6** **En Configuración,** la opción muestra de cuándo es la copia, cuánto ocupa lo guardado
@@ -334,7 +362,7 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 ## 11. La anomalía «Hecho sin conexión»
 
 - **R11.1** **Es un tipo propio de anomalía** (06 · R9), para lo que no pasó (R8.2). Se agrupa por
-  envío: el dispositivo, la persona, la hora del dispositivo y la hora de llegada.
+  envío: el dispositivo, la persona, la hora en que se hizo (R7.6) y la hora de llegada.
 - **R11.2** **Cada cosa del envío dice** qué es (una venta con sus renglones y su total, un pago,
   un ingreso de mercadería), a qué hora se hizo y **por qué no pasó.** Si chocó con lo que hizo
   otro dispositivo, se ven los dos lados.
@@ -356,7 +384,7 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 ## 12. Quién hizo qué
 
 - **R12.1** **Cada acción hecha sin conexión** va a Quién hizo qué (05 · R1.1) cuando el servidor
-  la aplica, con la marca «Hecho sin conexión», la hora del dispositivo y la hora de llegada.
+  la aplica, con la marca «Hecho sin conexión», la hora en que se hizo (R7.6) y la hora de llegada.
 - **R12.2** **Lo que no pasó también se anota,** con por qué; y aceptar o rechazar, con quién lo
   hizo, cuándo y qué cosa. Cuando dos dispositivos chocaron, quedan las dos versiones.
 - **R12.3** **Se anota** prender y apagar la opción en un dispositivo, y que se apagó sola y por
@@ -415,7 +443,8 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 ### Lo que se guarda
 
 - **E35** **Dado** una persona con «Ver costos» y la opción prendida, **cuando** se mira lo que
-  guardó el dispositivo, **entonces** no hay costos, márgenes ni proveedores.
+  guardó el dispositivo, **entonces** no hay costos ni márgenes, ni de qué proveedor es cada
+  producto; de los proveedores está solo el nombre.
 - **E36** **Dado** la copia de los clientes, **cuando** se mira lo guardado, **entonces** están el
   nombre, el teléfono, el CUIT, la condición frente al IVA, el saldo, el límite, el descuento y
   «atrasado», y no el domicilio, el correo, las notas ni las compras; no hay clientes dados de
@@ -447,12 +476,14 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
   se manda otra vez, **entonces** en el servidor hay una sola venta.
 - **E47** **Dado** una venta enviada cuya respuesta no llegó, **cuando** se mira el dispositivo,
   **entonces** sigue guardada y «Sin mandar» hasta que el servidor contesta.
-- **E48** **Dado** una venta hecha sin conexión a las 10:15 del dispositivo, que llega a las 13:40,
-  **cuando** se aplica, **entonces** la venta y su factura llevan las 10:15 de ese día, y en Quién
-  hizo qué figuran las dos horas.
-- **E49** **Dado** una venta cuya hora del dispositivo es anterior al último contacto, o posterior a
-  la llegada, **cuando** llega, **entonces** se aplica con la hora de llegada, marcada «hora no
-  confirmada», y hay una anomalía.
+- **E48** **Dado** un dispositivo cuyo último contacto fue a las 9:00 del servidor y una venta
+  hecha sin conexión 1 hora y 15 minutos después según su cronómetro, con el reloj del dispositivo
+  marcando las 16:30, **cuando** llega a las 13:40 y se aplica, **entonces** la venta y su factura
+  llevan las 10:15 de ese día, y en Quién hizo qué figuran las 10:15 y las 13:40.
+- **E49** **Dado** una venta de la que el cronómetro no puede decir la hora, con el reloj del
+  dispositivo en una hora anterior al último contacto o posterior a la llegada, **cuando** llega,
+  **entonces** se aplica con la hora de llegada, marcada «hora no confirmada», y hay una
+  anomalía.
 - **E50** **Dado** una venta hecha sin conexión, **cuando** llega y pasa, **entonces** su factura
   se emite sola con la fecha de la venta.
 - **E51** **Dado** 3 cosas sin mandar, **cuando** se toca «Salir», **entonces** avisa que hay 3 y
@@ -539,3 +570,26 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 - **E78** **Dado** quien tiene «Cambiar los ajustes», **cuando** pone en 6 las horas para la luz en
   rojo, **entonces** cada dispositivo las usa desde su próximo pedido; con 0 o 25, no se guarda y
   se dice que va de 1 a 24.
+
+### La hora, el cifrado en la computadora y lo que cruza capítulos
+
+- **E79** **Dado** una venta de la que el cronómetro no puede decir la hora, con el reloj del
+  dispositivo en una hora posterior al último contacto y anterior a la llegada, **cuando** llega,
+  **entonces** se aplica con la hora del reloj del dispositivo, marcada «hora no confirmada», y no
+  hay anomalía por la hora.
+- **E80** **Dado** una computadora con cosas sin mandar de una persona, **cuando** alguien lee lo
+  guardado sin entrar como esa persona, **entonces** no puede leer nada; **cuando** esa persona
+  entra ahí con conexión, lo guardado se lee y sale solo.
+- **E81** **Dado** una persona con «Mover dinero de la caja» que anotó un retiro sin conexión y a
+  la que le quitaron el permiso mientras tanto, **cuando** el retiro llega, **entonces** no se
+  aplica y queda en «Hecho sin conexión», para aceptar o rechazar.
+- **E82** **Dado** una venta hecha sin conexión de un producto que mientras tanto se unió a otro,
+  **cuando** llega, **entonces** pasa, y la venta y el stock quedan en el producto unido.
+- **E83** **Dado** tres productos contados sin conexión en un conteo que otra persona cerró
+  mientras tanto, **cuando** llegan, **entonces** no se aplican ni van a «Hecho sin conexión», y
+  quien contó ve un aviso con los tres productos, que se va con «Entendido».
+- **E84** **Dado** un cobro de cuenta corriente en efectivo hecho sin conexión el lunes y la caja
+  del lunes ya cerrada, **cuando** llega el martes, **entonces** cuenta en la caja del lunes, ese
+  cierre queda marcado y hay una anomalía (14).
+- **E85** **Dado** E22 y una venta armada que el cliente no lleva, **cuando** se toca «No llevó»,
+  **entonces** queda anotado con «Sin mandar» y sale solo al volver la conexión.

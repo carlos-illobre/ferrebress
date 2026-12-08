@@ -97,11 +97,12 @@ de Carlos.
 
 ## 4. Sin conexión y sin sesión
 
-- **R4.1** **Sin conexión se puede avisar igual:** el aviso se guarda en el dispositivo, con su
-  captura y sus fotos, y sale solo apenas vuelve la conexión, con la hora en que se escribió (15 ·
-  R7). Mientras tanto se ve en «Mis avisos» con la marca «Sin mandar» y cuenta en la luz de
+- **R4.1** **Sin conexión se puede avisar igual,** en cualquier dispositivo, tenga o no prendido
+  «Trabajar sin conexión» (15 · R4.5): el aviso se guarda en el dispositivo, con su captura y sus
+  fotos, y sale solo apenas vuelve la conexión, con la hora en que se escribió (15 · R7.6). Mientras tanto se ve en «Mis avisos» con la marca «Sin mandar» y cuenta en la luz de
   conexión (00 · R4.1).
-- **R4.2** **Un aviso sin mandar se puede cambiar o descartar** hasta que sale. Una vez mandado, no.
+- **R4.2** **Un aviso sin mandar se puede cambiar o descartar** hasta que sale. Una vez mandado, su
+  autor no lo cambia ni lo borra: lo que quiera agregar va en un mensaje (R6.5).
 - **R4.3** **Si se toca «Salir» con avisos sin mandar,** o la sesión vence, quedan guardados en el
   dispositivo y salen cuando esa persona vuelve a entrar ahí (15 · R7.8). No los ve ni los manda
   otra persona que entre en ese dispositivo.
@@ -379,6 +380,15 @@ de Carlos.
   Quién hizo qué, **entonces** figura cada acción con quién la hizo, sin el texto del aviso ni el
   de los mensajes.
 - **E63** **Dado** un aviso escrito sin conexión, **cuando** sale y se mira Quién hizo qué,
-  **entonces** figura con la marca de hecho sin conexión, la hora del dispositivo y la de llegada.
+  **entonces** figura con la marca de hecho sin conexión, la hora en que se escribió y la de llegada
+  (15 · R12.1).
 - **E64** **Dado** un error que nadie avisó, **cuando** se mira Quién hizo qué, **entonces** no
   figura.
+
+### Sin la opción, y después de mandar
+
+- **E65** **Dado** un dispositivo sin «Trabajar sin conexión» prendido y sin conexión, **cuando** se
+  manda un aviso, **entonces** queda guardado en ese dispositivo con «Sin mandar» y sale solo al
+  volver la conexión.
+- **E66** **Dado** un aviso ya mandado, **cuando** su autor intenta por fuera de la pantalla
+  cambiarle el texto o borrarlo, **entonces** el servidor lo rechaza y el aviso no cambia.

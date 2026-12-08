@@ -20,7 +20,8 @@ de Carlos.
   antes de mandarla. Vale también para la del aviso de «Algo salió mal» (00 · R9).
 - **«Me frena el trabajo»:** quien manda lo puede marcar, y esos van primero.
 - **Manda cualquiera con sesión,** sin permiso.
-- **Sin conexión,** el aviso se guarda en el dispositivo y sale solo al volver. Si se toca «Salir»
+- **Sin conexión,** el aviso se guarda en el dispositivo, tenga o no prendido «Trabajar sin conexión»,
+  y sale solo al volver. Si se toca «Salir»
   antes, queda guardado y sale cuando esa persona vuelve a entrar (15).
 - **Un error en la entrada, sin sesión,** queda guardado y sale la primera vez que alguien entra en
   ese dispositivo. Sin sesión no se manda nada.
@@ -32,8 +33,10 @@ de Carlos.
 - **Cada persona ve los suyos.** Ver todos, contestar, cambiar estados y unir pide «Atender mejoras y
   errores»; al instalar, el Administrador (02 · R7.4).
 - **Estados:** «Nuevo», «Visto», «En el plan», «Resuelto» (dice en qué versión) y «No se hace» (con el
-  motivo, obligatorio). Uno resuelto o «No se hace» se puede reabrir.
-- **Cada aviso tiene mensajes** entre quien lo mandó y quien atiende.
+  motivo, obligatorio). Uno resuelto o «No se hace» lo reabre quien atiende, o quien lo mandó, con un
+  mensaje.
+- **Cada aviso tiene mensajes,** solo de texto, entre quien lo mandó y quien atiende. Un aviso mandado
+  no lo cambia ni lo borra su autor.
 - **Un repetido** se marca «Igual al N» y queda unido al otro: los dos autores ven cómo sigue.
 - **«Errores sin aviso»** lista los que nadie avisó, con cuántas veces pasó cada uno.
 - **Nadie recibe nada solo:** quien atiende ve un número junto a Mejoras y errores, y quien mandó, uno

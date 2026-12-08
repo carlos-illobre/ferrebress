@@ -58,6 +58,24 @@ KB cuando hay que abrirla de nuevo, que es lo normal después de unos minutos si
 | Con el permiso de Anomalías, en cada respuesta | Un campo de la cabecera `X-Ferrebress` con cuántas anomalías hay abiertas | Unos 6 bytes por respuesta; ningún pedido de más | Celular y computadora | El número del menú (06 · R9.5) |
 | En segundo plano, con una versión nueva y nada a medio hacer | La página y los archivos de la versión nueva | Lo que pese la versión nueva | Celular y computadora | Actualizarse sola (00 · R5.6) |
 
+## Lo que suman las reglas que todavía no tienen diseño técnico
+
+Trabajar sin conexión (15, etapa b) y Mejoras y errores (12) piden estos pedidos automáticos. Lo que
+pesa cada uno se mide en el diseño técnico (etapa 3), y ninguno se programa sin ese número anotado
+acá y aprobado por Carlos.
+
+| Cuándo | Qué pide | Dónde | Por qué |
+|---|---|---|---|
+| Al prender «Trabajar sin conexión» | La copia del catálogo, la de los clientes y lo demás que se guarda. Con datos móviles, antes dice cuánto va a bajar y pregunta | Celular y computadora | Poder trabajar sin conexión (15 · R5.5, R6.1) |
+| Con la opción prendida y por Wi-Fi, cuando algo cambió | Solo lo que cambió de la copia, con los pedidos que la aplicación ya hace. **Con datos móviles no se baja sola:** la baja la persona con «Ponerla al día con datos», que dice antes cuánto pesa | Celular y computadora | Que la copia no quede vieja sin gastar datos (15 · R6.5, R6.6) |
+| Al volver la conexión, con cosas sin mandar | Lo hecho sin conexión, de a una cosa y en orden, también con datos móviles; lo que no tuvo respuesta se reintenta cuando vuelve a haber conexión, nunca con un temporizador que consulte la red | Celular y computadora | Que lo hecho llegue al servidor apenas se puede (15 · R7.1, R7.4) |
+| Al volver la conexión, con avisos sin mandar | Cada aviso de error o de mejora, con su captura tapada y sus fotos achicadas | Celular y computadora, con o sin la opción | Que el aviso no se pierda (12 · R4.1) |
+| Al entrar, si quedó guardado un error de la entrada | El código del error, la hora, la pantalla y la versión | Celular y computadora | Los errores que pasan sin sesión (12 · R4.4) |
+| Con sesión, en cada respuesta | Los ajustes de Administración que usa el dispositivo sin conexión (las horas para trabajar, los días de la copia vieja, las horas para la luz en rojo) y el número de Mejoras y errores, en la cabecera o con los pedidos que ya se hacen; ningún pedido de más | Celular y computadora | Que valgan desde el próximo pedido (15 · R13.1) y ver lo nuevo sin consultar sola (12 · R7.4) |
+
+Las horas para entrar sin conexión, que hoy viajan solo al celular, las usa también la computadora
+para el tope de trabajar sin conexión (15 · R4.3, R5.2).
+
 ## Un día típico con el celular vinculado
 
 Supuestos: 8 horas abiertos, 6 de uso en espejo; el celular apaga la pantalla 40 veces, 30 de ellas por
