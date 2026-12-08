@@ -102,8 +102,9 @@ aparece; lo que sale se va más rápido que lo que entra. Clases: `.enter-row` (
 
 ## 3. El marco (00 · R1)
 
-- **Menú a la izquierda, 232 px:** logo, las cinco partes (Vender, Catálogo, Depósito, Negocio,
-  Más) con el número de lo que hay para mirar (R1.9), y abajo el vínculo con el celular, la luz de
+- **Menú a la izquierda, 232 px:** logo, las seis partes (Vender, Caja, Catálogo, Depósito,
+  Negocio, Más) con el número de lo que hay para mirar (R1.9; Vender no lleva número). Caja tiene
+  las pestañas Caja y Cierres, y ya no está en Negocio (R1.1), y abajo el vínculo con el celular, la luz de
   conexión y la persona. **El permiso va por pestaña**, no por parte: una parte aparece si la
   persona puede abrir alguna de sus pestañas u opciones (R1.8), y al tocarla va a la primera que
   puede abrir. Lo que la regla deja ver a cualquiera con sesión no lleva permiso: Stock y Fallados
@@ -132,9 +133,24 @@ aparece; lo que sale se va más rápido que lo que entra. Clases: `.enter-row` (
 - **Alt + letra** aprieta el botón que la tiene. Se declara con `data-key="X"` en el botón o el
   campo; el kit pone la tecla al lado y **solo se ve mientras Alt está apretado**. Dentro de un
   diálogo, valen las letras del diálogo. **No hay teclas de función** (R2.8).
+- **Como mucho ocho letras fijas por pantalla** (R2.8, E12b), las que dice el «Teclado» de cada
+  pantalla en `screens.md` de su capítulo. Se declaran en el `<body>`: `data-keys="C,E,A,P,Q,D,L,S"`
+  (o `"R:Reproducir"` para dar la letra solo al botón que empieza con ese texto). El kit le saca la
+  letra a todo `data-key` de la pantalla que no está en la lista (no a los diálogos, hojas, menús ni
+  al menú de la izquierda) y lo deja como opción del «…». Así una pantalla puede seguir poniendo
+  `data-key` y el tope lo controla el kit.
+- **El «…» (R2.14, R2.15)** es una pieza del kit: `FB.dots(ancla, [{label, icon, key, fn,
+  disabled, danger}], {title})` abre un menú con la primera opción marcada, ↑ ↓, Enter y Esc, y una
+  letra sola por opción. **Alt + .** abre el que corresponde: el del renglón marcado (su botón
+  «Más…» o, si no tiene, sus botones), si no el de la ficha que se ve (`data-dots-card`; con
+  `data-dots-rows`, la ficha gana también sobre el renglón marcado: la lista con la ficha al lado),
+  y si no el de la pantalla, que el kit pone solo en la cabecera cuando hay algo que va ahí. Con Alt
+  apretado, el «…» que abriría muestra un «.». Una pantalla suma opciones con
+  `FB.screenDots(fn)` o `FB.cardDots(ficha, fn)` (van al final, debajo de lo de la pantalla) y avisa
+  que cambió con `FB.refreshDots()`.
 - **Letras:** la primera del verbo si se puede (Cobrar C, Descuento D). Los números quedan para
   listas y opciones (1–5). No uses `I` ni `P` en la cabecera de una pantalla si no hace falta:
-  confunden con el menú. En el menú: V C D N M las partes, I minimizar, E el vínculo, L la luz,
+  confunden con el menú. En el menú: V J C D N M las partes (J es Caja), I minimizar, E el vínculo, L la luz,
   P la persona; **Alt 0** pasa al menú y ahí las letras van sin Alt (R2.13).
 - **La marca** (`.is-marked`, contorno pino): ↑ ↓ recorren la lista activa, Enter abre, ← → pasan
   entre menú, pestañas y pantalla, Esc cierra lo de arriba o saca la marca. Con el mouse, la marca
@@ -283,3 +299,160 @@ la maqueta los muestra. Lo que sigue es lo que quedó de la primera vuelta.
   aparte.
 - **La insignia de Vender con la cantidad de renglones** (lenguaje visual) no está en el análisis
   (R1.9 cuenta solo lo que hay para mirar): no se puso.
+
+## El celular
+
+La misma aplicación en un teléfono de 390 × 844, con una mano y sin teclado. Las reglas, los ids
+y las personas son los de la computadora; cambian la forma y el largo de los textos (00 · R3.2:
+resumidos). Las pantallas están en `phone/<id>/index.html`, con su `screenshot.png` (390 × 844), y
+las hechas se anotan en `phone/ready.js`. Las piezas, a la vista, en `common/phone.html`
+(`common/phone-screenshot.png`).
+
+### El sistema
+
+- **El kit es propio y no carga `v1.css`:** `common/phone.css` (estilos), `common/phone-frame.js`
+  (el marco, las capas, el lector, los estados) y `common/phone-data.js` (`window.PDATA`: productos,
+  proveedores, clientes, sectores y la cuenta del precio). Los colores y las variables tienen los
+  mismos nombres y valores que `v1.css`: un cambio de paleta se hace en los dos archivos. Se separó
+  para que el celular no se rompa cuando cambia la computadora; al programar, la paleta es una sola.
+  Reusa sin cambios `icons.js`, `photos/`, las fuentes, `stock-adjust.js` y `whatsapp.js`; los
+  íconos que faltaban van en `phone-frame.js` (`EXTRA_ICONS`).
+- **Paleta:** la de «Mostrador». El naranja de acción, una sola vez por pantalla (Cobrar, Listo,
+  Revisar y cerrar, Abrir WhatsApp). Lo elegido del menú de abajo va en pino, en una píldora suave,
+  no en naranja como dice el lenguaje visual: con el naranja en Cobrar, dos naranjas juntos a un
+  centímetro se pelean (ver «Reglas que no ayudan»). Los medios de pago, con su color fijo.
+- **Letra:** Manrope. Cuerpo y renglones a 16 px (los campos también: así el teléfono no agranda la
+  página al tocarlos); detalle a 14; título grande de 28 que se achica en la barra al bajar; totales
+  de 28 a 40. Números con tabulares, pesos con punto de miles y el «$» pegado con espacio duro.
+- **Medidas:** todo lo que se toca tiene 44 px o más; lo principal, 52 a 56. Lo que más se usa vive
+  abajo, a mano del pulgar: el buscador, «Escanear» y la acción principal van en la barra de acción,
+  arriba del menú.
+- **Piezas:** botones (primario, oscuro, suave, plano, peligro, ícono), píldoras, filtros en fila
+  que se corre, segmentado, campos con su error en el lugar, cantidad con − y +, buscador con botón
+  adentro (la foto), listas con miniatura, tarjetas, avisos, vacío y esqueleto de carga.
+- **Lo que se abre:** la **hoja** sube desde abajo, se cierra arrastrándola, con la X o con el atrás
+  del teléfono; es lo que en la computadora es un diálogo (`FB.dialog` y `FB.popover` del kit de la
+  computadora caen acá, así `stock-adjust.js` y `whatsapp.js` andan sin tocarlos). La **página** entra
+  desde la derecha y empuja la pantalla de abajo (la ficha del producto, la historia, unir); «‹
+  atrás» vuelve donde se estaba. El **menú «…»** (00 · R2.14) es una hoja con las acciones
+  secundarias: existe en el celular aunque no haya teclado, en cada renglón, en cada ficha y en la
+  pantalla. La **tostada** va arriba de la barra de acción, con «Deshacer» 5 s. Cada capa suma un
+  paso al historial: el atrás del teléfono cierra la de arriba (03 · R10.7).
+- **El lector** (`FB.scanner`): cámara a pantalla completa, el recuadro, la línea que barre, lo leído
+  en una tarjeta arriba (con sus botones cuando hay que decidir algo, como «Encontrado sin producto»
+  o «Cargarlo a un producto»), y abajo, para tipear el código. De corrido, sigue abierto y cuenta
+  las lecturas; vibra con cada una. Se apaga a los 2 minutos sin leer. Sin permiso de la cámara,
+  dice cómo dárselo. En la maqueta se lee tocando el recuadro.
+- **Movimiento:** solo `transform` y `opacity`. Pestañas: la tinta se desliza de la anterior a la
+  nueva; cambiar de pestaña funde (160 ms); entrar a una pantalla con «atrás» empuja desde la derecha
+  y volver la saca (280 ms, la curva de «Mostrador»); hojas con un resorte corto; renglones nuevos
+  que entran y se iluminan. Con `prefers-reduced-motion`, o con el movimiento apagado en los ajustes del dispositivo (04), todo es
+  instantáneo.
+
+### El marco
+
+- **Arriba:** el título grande, sus acciones a la derecha («…», «En espera») y debajo, en una fila
+  chica, el indicador del vínculo (03 · R4.5: el ícono de la computadora, su luz, «Directo», «Por
+  el servidor», «Desconectado», con los KB por minuto debajo) y, solo si algo no está bien, la luz
+  de conexión («Sin conexión · 2»): en el celular la luz verde no se ve, en su lugar está el vínculo
+  (00 · E20). Tocar cada una abre su hoja (vincular, leer el código, probar la conexión directa,
+  desvincular; lo pendiente, una por una). Debajo, las pestañas de la parte, que se corren de costado
+  si no entran, con sus números. Una pantalla de segundo nivel (el conteo) muestra «‹ Conteos» en
+  lugar de las pestañas.
+- **Abajo:** el menú de 00 · R1.2 con sus **seis partes**: Vender · Caja · Catálogo · Depósito ·
+  Negocio · Más, cada una con su número (Vender sin número, R1.9). Una parte sin nada que la persona
+  pueda ver no aparece (el vendedor ve cinco: no tiene Caja). Tocar la parte en la que se está sube
+  al principio.
+- **Más** es una hoja: la persona arriba (sus iniciales, su nombre, cómo entró, sus roles), las
+  opciones de Más con sus números («Manual», «Pronto») y, al pie, «Avisar» y «Salir». Salir con
+  cosas por enviar avisa cuántas quedan guardadas en el celular, cifradas, y que salen solas al volver.
+- **Sin conexión** (`data-offline="works"` en la pantalla): se pone gris solo lo que necesita al
+  servidor (`data-net`), y arriba una franja ámbar dice qué se puede hacer igual. En rojo (pasado el
+  tope de horas), gris también lo demás. Una pantalla sin `works` se pone gris entera, con lo último
+  que se vio y «Reintentar».
+- **Sin permiso:** la pantalla dice qué permiso falta, quién lo tiene y quién lo da, con «Ir a
+  Vender» y «Copiar el pedido»; la barra de acción y los botones del título no se ven.
+- **Estados** (la lengüeta de la derecha): quién entró (Lucía, Administrador; Tomás, Vendedor), la
+  conexión (en línea, sin conexión, roja, servidor caído), el vínculo, lo que pide la computadora
+  (escanear, una foto), la cámara (con o sin permiso), los avisos del marco (versión nueva, hay que
+  actualizar, algo salió mal, rechazada, revinculado), el ambiente (pruebas) y lo de cada pantalla.
+  Se guarda en `sessionStorage` (`fb-v1-phone-state`), así sigue al navegar.
+- **Cómo se arma una pantalla:** `<body data-screen="<id>" data-part data-tab data-title>` (más
+  `data-back="Conteos|counts"`, `data-perm`, `data-offline="works"`); un `<template id="header-actions">`,
+  un `<template id="action-bar">` y un `<main id="screen">`; los scripts: `icons.js`,
+  `phone-data.js`, `../ready.js`, los de la pantalla y `phone-frame.js` al final. La pantalla espera
+  `fb:ready` y usa `FB` (`sheet`, `page`, `menu`, `toast`, `scanner`, `explain`, `busy`, `can`,
+  `addState`, `on`). `data-go="<id>"` navega a `../<id>/index.html`; si el id no está en
+  `phone/ready.js`, una tostada lo dice y no se va.
+
+### Por pantalla
+
+- **`sale` (Vender):** arriba el cliente (opcional, con su «…»: cobrar la cuenta, cambiarlo,
+  sacarlo), los renglones (miniatura, descripción en dos líneas, marcas, cantidad con − y +, precio
+  por unidad y «…» con descuento, precio a mano, márgenes, componentes, tomar un pedido y quitar) y
+  la cuenta del total. Abajo, siempre a la vista: el buscador (con «Buscar con una foto» adentro),
+  «Escanear» (de corrido: cada lectura suma un renglón) y el total con «Cobrar». El total se toca y muestra su cuenta.
+  Lo último cobrado queda arriba con su factura (pendiente → emitida) y «Mandar la factura». En
+  espera, presupuesto, ítem libre, «No llevó» y «Vaciar», en el «…» de la venta. Estados: venta
+  armada, vacía, recién cobrada, con un renglón sin precio, retomada; cliente; dos computadoras con
+  Vender abierto; la IA. Carlos: mirar si «Pasar a la caja» y «Dejar en espera» al pie de la lista
+  se entienden, y el lugar de «En espera» arriba.
+- **`charge` (Cobrar):** una hoja entera encima de Vender. El total grande con su cuenta, los medios
+  en una grilla de dos (con su color; los que no se pueden, grises y diciendo por qué), un renglón
+  por medio con su importe, cuotas y recargo; «Paga con» y el vuelto en efectivo; una franja que dice
+  si está cubierto; la factura B o A con el CUIT y el padrón; abajo «Volver» y «Cobrar $ N». En su
+  forma de cuenta (13 · pantalla 4, el mismo diálogo): el importe, «Debe / Este pago / Sigue
+  debiendo», las ventas que salda y el recibo.
+- **`send-invoice` (Mandar la factura):** hoja con la venta, su estado, cuál comprobante (si hay
+  varios), el WhatsApp (el del cliente, cambiable solo esta vez), la vista del mensaje, «PDF» y
+  «Abrir WhatsApp». Pendiente se habilita sola; rechazada dice dónde se corrige.
+- **`products` (Productos):** los filtros en una fila que se corre (Marca abre una hoja con buscador;
+  «Sin precio» y «Dados de baja» se excluyen), la cuenta («23 productos · 3 sin precio · 12 sin
+  foto») y la lista; abajo, el buscador con la foto y «Escanear» (una lectura: con un producto abre
+  su ficha; sin ninguno, «Ningún producto tiene el código…» y «Cargarlo a un producto», que pone la
+  lista en «Elegí a qué producto cargarle el código…»). **La ficha** ocupa la pantalla: la foto
+  (tocarla la agranda; «Sacar otra foto» y «Elegir de la galería», con su avance), el nombre, el
+  precio con el margen y «Así se calcula» **plegado** (R2.6), los cinco márgenes rápidos con el
+  precio que darían y «Otro», el stock con «Hay N» y «Sacar N» (la hoja de `stock-adjust.js`), el
+  sector, el mínimo y «Viene de a», los datos (código de barras, unidad, IVA), los proveedores (el
+  «…» de cada uno: ponerlo en uso, ver el proveedor, «Separar»), «Historia» y «Unir con…». Unir se
+  queda en la ficha al terminar, con «Deshacer». El «…» de la ficha: sacar el margen, escanear o
+  sacar el código, quitar la foto, cambiar el sector, historia, unir. Estados: catálogo vacío, qué
+  ficha abrir, la IA, la foto que falla, otra persona que cambia, una lista aplicándose, guardar que
+  falla. Carlos: mirar si los márgenes rápidos en botones de a tres se leen bien con el precio
+  debajo.
+- **`count` (El conteo):** «‹ Conteos» y el sector como título; arriba, cuántos van («18 de 26») con
+  su barra y quiénes cuentan ahora; la lista: «Falta contar» (cada uno con «Contar»), «Contados» (la
+  cantidad, quién y a qué hora, o «Pendiente») y «Encontrado sin producto». Abajo: el buscador y
+  «Escanear», y debajo «Contar escaneando» y «Revisar y cerrar». Contar abre una hoja con el
+  teclado de números, y si ya estaba contado, «Ya contaste 8» / «Ana ya contó 3» con «Sumar» y
+  «Reemplazar» y lo que queda. De otro sector: «Está en Pinturería, y ya se contó ahí», sin la
+  cantidad (R4.12), con «Pasarlo acá». Contar escaneando suma 1 por lectura y muestra cuánto lleva;
+  un código desconocido ofrece «Encontrado sin producto». Corregir y quitar, en el «…» del renglón;
+  descartar, en el «…» del conteo. Sin conexión, se sigue contando y lo nuevo queda «Pendiente»;
+  revisar y descartar se apagan. Estados: sector vacío, renglones perdidos al volver la conexión.
+
+### Reglas que no ayudan en el celular
+
+- **Seis partes en el menú de abajo** (00 · R1.1, con Caja aparte). Las guías de iOS y Android
+  piden de tres a cinco. Entran a 11,5 px, más chicos que lo cómodo, y Depósito con su número queda
+  justo. Se respetó. Propuesta: Caja como pestaña de Vender en el celular (el que cobra está ahí), o
+  Negocio dentro de Más para quien no es dueño.
+- **El lenguaje visual pinta de naranja la parte elegida del menú.** Con Cobrar naranja a un dedo,
+  compiten. Se usó pino; habría que corregirlo en el lenguaje visual.
+- **Vender tiene demasiadas acciones para una pantalla de teléfono:** cliente, espera,
+  presupuesto, ítem libre, descuentos, no llevó, pasar a la caja, cobrar la cuenta. Todo lo
+  secundario quedó en «…»; conviene que el análisis diga cuáles van a la vista en el celular.
+- **Los módulos compartidos con la computadora** («Hay N / Sacar N», WhatsApp) traen los textos
+  largos de la computadora; en el celular deberían ir los resumidos (00 · R3.2). Hacen falta los
+  dos juegos de textos en esos módulos.
+- **«Así se calcula» plegado en el celular** (07 · R2.6) obliga a un toque de más para lo que el
+  dueño más mira; se respetó. Propuesta: mostrar abierto solo el último paso (precio sin redondear y
+  redondeo).
+- **El conteo pide «Escanear», «Contar escaneando» y el buscador al alcance del pulgar** (16 ·
+  pantalla 4), más «Revisar y cerrar»: son cuatro controles grandes abajo, y la lista se achica.
+  Propuesta: «Contar escaneando» como forma de «Escanear» (mantener apretado), y «Revisar y cerrar»
+  en el «…» cuando falta mucho por contar.
+- **«Encontrado sin producto» solo al leer un código desconocido** (16 · R4.6): lo que no tiene
+  código (una llave de paso suelta) no se puede anotar en el celular sin inventar un código.
+  Propuesta: ofrecerlo también al buscar sin resultados.

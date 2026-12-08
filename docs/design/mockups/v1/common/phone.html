@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Las piezas del celular · Ferrebress · versión 1</title>
+<!-- El kit del celular: phone.css, phone-frame.js, phone-data.js. Ver ../design-notes.md, «El celular». -->
+<link rel="stylesheet" href="phone.css">
+<style>
+  .kit { padding: 20px 16px 120px; display: grid; gap: 22px; }
+  .kit h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+  .kit h2 { margin: 0 0 10px; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); }
+  .kit .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .sw { display: grid; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--text-2); }
+  .sw i { display: block; height: 40px; border-radius: 12px; border: 1px solid var(--border); }
+</style>
+</head>
+<body data-frame="none" data-screen="phone-kit">
+<main id="screen">
+  <div class="kit">
+    <div><h1>Las piezas del celular</h1><p class="t-detail" style="margin:4px 0 0">«Mostrador» en el teléfono: los mismos colores, la misma letra, a la medida del pulgar.</p></div>
+
+    <section><h2>Paleta</h2>
+      <div class="swatches">
+        <span class="sw"><i style="background:var(--pine)"></i>Pino</span>
+        <span class="sw"><i style="background:var(--action)"></i>Acción</span>
+        <span class="sw"><i style="background:var(--background)"></i>Fondo</span>
+        <span class="sw"><i style="background:var(--surface)"></i>Superficie</span>
+        <span class="sw"><i style="background:var(--cash)"></i>Efectivo</span>
+        <span class="sw"><i style="background:var(--card)"></i>Tarjeta</span>
+        <span class="sw"><i style="background:var(--transfer)"></i>Transferencia</span>
+        <span class="sw"><i style="background:var(--account)"></i>Cuenta</span>
+        <span class="sw"><i style="background:var(--success)"></i>Bien</span>
+        <span class="sw"><i style="background:var(--urgent)"></i>Atención</span>
+        <span class="sw"><i style="background:var(--error)"></i>Error</span>
+        <span class="sw"><i style="background:var(--ink)"></i>Tinta</span>
+      </div>
+    </section>
+
+    <section><h2>Letra</h2>
+      <div class="stack">
+        <div class="t-total">$ 101.000</div>
+        <div class="t-title">Productos</div>
+        <div class="t-section">Falta contar</div>
+        <div class="t-row">Martillo carpintero 27 mm mango de fibra</div>
+        <div class="t-body">Cuerpo: 16 px, para leer con el brazo estirado.</div>
+        <div class="t-detail">Bahco · BAH-428 · Hay 8 un.</div>
+      </div>
+    </section>
+
+    <section><h2>Botones</h2>
+      <div class="stack">
+        <button class="btn btn-primary lg">Cobrar</button>
+        <div class="row"><button class="btn btn-dark"><i class="icon" data-icon="scan-barcode"></i>Escanear</button><button class="btn">Cancelar</button><button class="btn btn-soft">En espera</button><button class="btn btn-plain">Volver</button></div>
+        <div class="row"><button class="btn btn-danger">Descartar</button><button class="btn" disabled>Apagado</button><button class="btn btn-icon btn-soft" aria-label="Más"><i class="icon" data-icon="ellipsis"></i></button><button class="btn sm">Chico</button></div>
+      </div>
+    </section>
+
+    <section><h2>Marcas y filtros</h2>
+      <div class="stack">
+        <div class="pills"><span class="pill success">Emitida</span><span class="pill urgent">Pendiente</span><span class="pill error">Stock bajo</span><span class="pill pine">Combo</span><span class="pill action">10 %</span><span class="pill outline">2 apartados</span></div>
+        <div class="chips"><button class="chip is-selected">Sin precio</button><button class="chip">Dados de baja</button><button class="chip">Sin foto</button></div>
+        <div class="segmented block"><button class="is-selected">Sumar</button><button>Reemplazar</button></div>
+      </div>
+    </section>
+
+    <section><h2>Campos</h2>
+      <div class="stack">
+        <label class="search" for="k-q"><i class="icon" data-icon="search"></i><input id="k-q" placeholder="Buscá o escaneá"><button class="in-btn" aria-label="Buscar con una foto"><i class="icon" data-icon="camera"></i></button></label>
+        <div class="field"><label for="k-a">Margen</label><div class="input-group"><input id="k-a" class="input num" inputmode="numeric" value="25"><span class="affix">%</span></div><div class="help">Un número entero de 1 a 10.000.</div></div>
+        <div class="field"><label for="k-b">WhatsApp de</label><div class="input-group is-invalid"><input id="k-b" class="input" value="hola"></div><div class="error-text"><i class="icon-s" data-icon="circle-alert"></i>«hola» no es un teléfono.</div></div>
+        <div class="row"><div class="qty"><button aria-label="Uno menos"><i class="icon-s" data-icon="minus"></i></button><input class="num" value="3"><span class="unit">un.</span><button aria-label="Uno más"><i class="icon-s" data-icon="plus"></i></button></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+      </div>
+    </section>
+
+    <section><h2>Lista y tarjeta</h2>
+      <div class="list">
+        <button class="item has-thumb"><span class="thumb"><img src="photos/hammer.webp" alt=""></span><div class="main"><div class="t-row">Martillo carpintero 27 mm</div><div class="t-detail">Bahco · BAH-428 · Hay 8 un.</div></div><div class="end"><b>$ 24.000</b><span class="t-detail">margen 25 %</span></div></button>
+        <button class="item has-thumb"><span class="thumb"><img src="photos/wall-plugs.webp" alt=""></span><div class="main"><div class="t-row">Tarugos nylon S8 con tope × 100</div><div class="t-detail">Fischer · FI-S8T</div><div class="pills"><span class="pill error">Stock bajo</span></div></div><div class="end"><b>$ 6.000</b></div></button>
+      </div>
+    </section>
+
+    <section><h2>Avisos</h2>
+      <div class="stack">
+        <div class="notice info"><i class="icon" data-icon="info"></i><div class="grow"><b>Ana ya contó 3</b><div>Si hay más, sumalo.</div></div></div>
+        <div class="notice urgent"><i class="icon" data-icon="clock"></i><div class="grow">Todavía no está emitida: ARCA no contestó.</div></div>
+        <div class="notice error"><i class="icon" data-icon="circle-alert"></i><div class="grow">No se pudo guardar. Probá de nuevo.</div></div>
+        <div class="offline-banner"><i class="icon" data-icon="wifi-off"></i><span class="grow">Sin conexión · Vendés igual.</span></div>
+      </div>
+    </section>
+
+    <section><h2>Lo que se abre</h2>
+      <div class="stack">
+        <button class="btn" data-demo="sheet"><i class="icon" data-icon="layers"></i>Una hoja</button>
+        <button class="btn" data-demo="menu"><i class="icon" data-icon="ellipsis"></i>El menú «…»</button>
+        <button class="btn" data-demo="page"><i class="icon" data-icon="chevron-right"></i>Una página (la ficha)</button>
+        <button class="btn" data-demo="toast"><i class="icon" data-icon="undo-2"></i>Tostada con «Deshacer»</button>
+        <button class="btn" data-demo="scan"><i class="icon" data-icon="scan-barcode"></i>El lector</button>
+        <button class="btn" data-demo="explain"><i class="icon" data-icon="calculator"></i>Así se calcula</button>
+      </div>
+    </section>
+
+    <section><h2>Vacío y cargando</h2>
+      <div class="card"><div class="empty"><div class="badge"><i class="icon-xl" data-icon="search-x"></i></div><div class="t-section">No hay productos con «tornillo 9»</div><p>Probá con menos palabras.</p></div></div>
+      <div class="stack" style="margin-top:12px"><div class="skeleton" style="height:60px;border-radius:16px"></div><div class="skeleton" style="height:60px;border-radius:16px"></div></div>
+    </section>
+  </div>
+</main>
+<script src="icons.js"></script>
+<script src="phone-data.js"></script>
+<script src="phone-frame.js"></script>
+<script>
+document.addEventListener("fb:ready", function () {
+  var FB = window.FB;
+  var acts = {
+    sheet: function () { FB.sheet({ title: "Una hoja", subtitle: "Sube desde abajo; se cierra arrastrándola", icon: "layers", body: '<p class="t-body" style="margin:0">Lo que en la computadora es un diálogo, en el celular es una hoja: el pulgar llega a sus botones.</p>', foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-primary" data-close>Listo</button>' }); },
+    menu: function () { FB.menu({ title: "Martillo carpintero 27 mm", subtitle: "Las acciones secundarias", items: [{ icon: "percent", label: "Descuento en este renglón", sub: "Hasta 15 %" }, { icon: "pencil", label: "Poner precio a mano" }, "sep", { icon: "trash-2", label: "Quitar", danger: true }] }); },
+    page: function () { FB.page({ title: "La ficha", back: "Productos", body: '<p class="t-body">Entra desde la derecha; «atrás» vuelve a donde se estaba.</p>' }); },
+    toast: function () { FB.toast("Quitaste Martillo carpintero 27 mm", { undo: function () {} }); },
+    scan: function () { FB.scanner({ title: "Escanear", onCode: function (c) { return { name: "Martillo carpintero 27 mm", sub: c }; } }); },
+    explain: function () { FB.explain(null, { title: "Así se calcula", lines: [["Suma de los renglones", "$ 100.200"], ["Redondeo", "$ 800"]], total: ["Total", "$ 101.000"] }); }
+  };
+  FB.$$("[data-demo]").forEach(function (b) { b.addEventListener("click", function () { acts[b.dataset.demo](); }); });
+});
+</script>
+</body>
+</html>

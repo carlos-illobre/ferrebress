@@ -1,0 +1,42 @@
+/* El conteo en el celular (16 · pantalla 4). Lo demás es del kit. */
+
+/* Arriba: cuánto va y quiénes cuentan */
+.cn-head { display: grid; gap: 10px; padding: 14px 16px; }
+.cn-head .r1 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.cn-head .big { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+.cn-head .r1 .t-detail { flex: 1; }
+.cn-who { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; color: var(--text-2); }
+.cn-who .faces { display: flex; }
+.cn-who .faces .avatar { border: 2px solid var(--surface); }
+.cn-who .faces .avatar + .avatar { margin-left: -8px; }
+.cn-who .live { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 0 3px var(--success-soft); }
+
+/* Los grupos de la lista */
+.cn-group { margin-top: 18px; }
+.cn-group .section-title { margin-top: 0; }
+.cn-group .section-title .n { color: var(--text-3); font-weight: 700; }
+.cn-row { align-items: center; }
+.cn-row .end .q { font-size: 18px; font-weight: 800; white-space: nowrap; }
+.cn-row .end .t-detail { white-space: nowrap; }
+.cn-row .go { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--text-2); margin-right: -8px; flex: none; }
+.cn-row .go:active { background: var(--sunken); }
+.cn-row.is-new { animation: enter-row var(--time) var(--ease) both, flash-ok 1.2s var(--ease) both; }
+.cn-tap { display: flex; align-items: center; gap: var(--s3); flex: 1; min-width: 0; text-align: left; }
+.cn-todo .t-row { font-size: 16px; }
+
+/* La barra de abajo: escanear, contar escaneando y buscar, a mano del pulgar */
+.cb { display: grid; gap: 10px; }
+.cb-find { display: flex; gap: 8px; }
+.cb-find .search { flex: 1; min-height: 52px; border-radius: 16px; background: var(--background); box-shadow: none; }
+.cb-find .search input { height: 50px; }
+.cb-find .scan { width: 52px; min-height: 52px; border-radius: 16px; padding: 0; }
+.cb-acts { display: flex; gap: 8px; }
+.cb-acts .btn { flex: 1 1 0; min-width: 0; padding: 0 10px; font-size: 15.5px; gap: 6px; }
+
+/* La hoja de la cantidad */
+.qs { display: grid; gap: 16px; }
+.qs-prod { display: flex; gap: 12px; align-items: center; }
+.qs-input { display: flex; align-items: center; gap: 10px; }
+.qs-input .input { height: 64px; font-size: 30px; font-weight: 800; text-align: center; border-radius: 16px; }
+.qs-input .unit { font-size: 18px; font-weight: 700; color: var(--text-2); }
+.qs .segmented > button { min-height: 44px; }

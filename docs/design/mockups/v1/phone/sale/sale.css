@@ -1,0 +1,68 @@
+/* Vender en el celular (10 · pantalla 1). Solo lo propio: el resto es del kit (common/phone.css). */
+
+/* El cliente */
+.sl-client { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; border-radius: 16px; border: 1.5px dashed var(--border-strong); background: transparent; text-align: left; color: var(--text-2); }
+.sl-client:active { background: var(--sunken); }
+.sl-client .t-row { color: var(--ink); }
+.sl-client.is-set { border: 1px solid var(--border); border-style: solid; background: var(--surface); box-shadow: var(--shadow-1); }
+.sl-client-acts { display: flex; gap: 8px; margin-top: 8px; }
+
+/* Los renglones */
+.sl-lines { margin-top: 12px; }
+.sl-line { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 4px 12px; padding: 12px 12px 12px 14px; background: var(--surface); }
+.sl-line + .sl-line { border-top: 1px solid var(--border); }
+.sl-line .top { display: flex; gap: 8px; align-items: flex-start; min-width: 0; }
+.sl-line .top .name { flex: 1; min-width: 0; }
+.sl-line .amount { font-size: 17px; font-weight: 800; text-align: right; }
+.sl-line .bottom { grid-column: 2; display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.sl-line .unit-price { flex: 1; min-width: 0; white-space: nowrap; text-align: right; font-size: 13.5px; color: var(--text-2); line-height: 17px; }
+.sl-line .unit-price b { color: var(--ink); font-weight: 700; }
+.sl-line .more { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--text-2); margin-right: -6px; }
+.sl-line .more:active { background: var(--sunken); }
+.sl-line .pills { grid-column: 2; margin-top: 4px; }
+.sl-line .disc { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 6px 6px 6px 12px; border-radius: 10px; background: var(--action-soft); color: var(--action-text); font-size: 14px; font-weight: 700; }
+.sl-line .disc .num { margin-left: auto; }
+.sl-line .disc button { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; }
+.sl-line .qty { height: 40px; }
+.sl-line .qty button { width: 36px; height: 38px; }
+.sl-line .qty input { width: 40px; font-size: 16px; }
+
+/* La cuenta del total */
+.sl-account { margin-top: 12px; padding: 6px 14px; }
+.sl-account .line { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 15px; width: 100%; text-align: left; }
+.sl-account .line + .line { border-top: 1px solid var(--border); }
+.sl-account .line .num { font-weight: 700; border-bottom: 1px dashed var(--border-strong); }
+.sl-account .line.disc .num { color: var(--action-text); }
+
+/* Las acciones de la venta, al pie de la lista */
+.sl-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+
+/* Lo último cobrado (R5.10) */
+.sl-last { display: grid; gap: 12px; padding: 16px; }
+.sl-last .done { display: flex; align-items: center; gap: 12px; }
+.sl-last .ok { width: 44px; height: 44px; border-radius: 50%; background: var(--success); color: #fff; display: grid; place-items: center; flex: none; }
+
+/* La barra de abajo: el buscador y la cámara a mano del pulgar; el total y Cobrar siempre a la vista */
+.sb { display: grid; gap: 10px; }
+.sb-find { display: flex; gap: 8px; }
+.sb-find .search { flex: 1; min-height: 52px; border-radius: 16px; background: var(--background); box-shadow: none; }
+.sb-find .search input { height: 50px; }
+.sb-find .scan { width: 52px; min-height: 52px; border-radius: 16px; padding: 0; }
+.sb-pay { display: flex; align-items: center; gap: 12px; }
+.sb-total { flex: 1; min-width: 0; text-align: left; display: grid; gap: 0; }
+.sb-total .t-label { font-size: 13px; }
+.sb-total .big { font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -.02em; }
+.sb-pay .btn-primary { min-width: 148px; }
+.sb-why { font-size: 13px; font-weight: 650; color: var(--text-2); text-align: right; margin-top: -4px; }
+.sb-ai { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 650; color: var(--pine-text); }
+
+/* Los resultados de la búsqueda: suben desde el buscador, arriba de la barra */
+.sb-results { position: absolute; left: 8px; right: 8px; bottom: calc(100% + 8px); max-height: 430px; overflow-y: auto; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-3); transform-origin: 50% 100%; animation: res-in var(--time) var(--ease) both; }
+@keyframes res-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.sb-results .head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; padding: 10px 14px 6px; background: var(--surface); font-size: 13px; font-weight: 700; color: var(--text-3); }
+.res { display: flex; gap: 12px; align-items: center; width: 100%; padding: 10px 14px; text-align: left; position: relative; }
+.res + .res::before { content: ""; position: absolute; top: 0; left: 74px; right: 0; height: 1px; background: var(--border); }
+.res:active { background: var(--pressed); }
+.res .main { flex: 1; min-width: 0; }
+.res .end { text-align: right; display: grid; gap: 2px; justify-items: end; }
+.res .end b { font-size: 16px; }
