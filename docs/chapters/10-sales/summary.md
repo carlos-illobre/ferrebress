@@ -118,11 +118,12 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   aparte en la venta y en la factura.
 - **El redondeo:** cada renglón se cobra exacto (cantidad × precio) y el total se redondea una sola
   vez para arriba al paso de Administración (06 · R3), en un renglón «Redondeo» visible. Vale igual
-  con cualquier medio de pago, también débito, crédito y transferencia. Sin recargo ni descuento por
-  medio de pago, lo que se tipea a mano (el precio a mano, el ítem libre y el servicio) no se
-  redondea (06 · R3.3): se redondea solo el resto. Con recargo o descuento por medio de pago o por
-  cuotas se redondea todo, así el total cobrado siempre es redondo; con varios medios, el redondeo
-  es uno solo.
+  con cualquier medio de pago, también débito, crédito y transferencia. Sin recargo por medio de
+  pago, también si hay un descuento por medio de pago, lo que se tipea a mano (el precio a mano, el
+  ítem libre y el servicio) no se redondea (06 · R3.3): se redondea solo el resto. Con un recargo
+  por medio de pago o por cuotas se redondea todo, así el total cobrado con recargo siempre es
+  redondo; con varios medios, el redondeo es uno solo, y alcanza con que uno tenga recargo para
+  redondear todo.
 - **Cantidades:** en kg, hasta dos decimales; en m y L, hasta uno; por unidad, enteras. Cambia lo
   que dice 07 de los kg.
 - **Ventas en espera:** una venta a medio armar se deja en espera para atender a otro cliente y se
