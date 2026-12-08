@@ -87,8 +87,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   signos («A-1.2» encuentra «A12»). Un código de barras de 12 números y el mismo con un 0 adelante
   son el mismo (UPC-A y EAN-13): «036000291452» encuentra «0036000291452».
 - **R3.3** **Necesita conexión:** el catálogo vive en el servidor y se baja de a partes. Con hasta
-  100.000 productos, contesta en menos de 100 ms. Buscar sin conexión llega con la etapa b de Sin
-  conexión (capítulo 15), junto con vender sin conexión (constitución, IV).
+  100.000 productos, contesta en menos de 100 ms. Sin conexión, la pantalla Catálogo no busca
+  (R6.2); para vender, recibir y contar se busca en la copia del catálogo que guarda el dispositivo
+  con «Trabajar sin conexión» (15 · R6.2; constitución, IV).
 - **R3.5** **Como mucho 200.000 productos que no están dados de baja,** el doble de los que se
   esperan: una lista que haría pasar ese número no se aplica, y lo dice (08 · R7.7). Los dados de baja
   no cuentan.
@@ -411,8 +412,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 ## 14. La historia
 
 - **R14.1** **«Historia», en la ficha del producto,** muestra todo lo que le pasó, de lo más nuevo a
-  lo más viejo. Se lee de Quién hizo qué (constitución, V), hasta donde este guarde (05). Se baja de
-  a partes.
+  lo más viejo. Se lee de Quién hizo qué (constitución, V), hasta donde este guarda: 5 años (05).
+  Se baja de a partes.
 - **R14.2** **Tres filtros,** que se combinan; sin ninguno, se ve todo:
   - **«Precio»:** cada cambio del costo, del margen y del precio de venta, con lo que lo cambió: una
     lista (cuál, de qué proveedor), un margen puesto a mano, el IVA, el redondeo, una oferta que

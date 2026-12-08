@@ -10,8 +10,8 @@ Solo recibe acciones nuevas: nada de lo anotado se cambia ni se borra desde la a
 
 **Fuera de este capítulo:** la historia de un producto (todo lo que le pasó a su precio, a su stock
 y a sus datos) se ve en su ficha, en «Historia» (07 · R14), que la lee de este registro, hasta donde
-este guarde; por eso este capítulo guarda, de cada acción, la cosa que tocó. Cuánto tiempo se guarda
-el registro se decide con el plan de copias de la base.
+este guarda; por eso este capítulo guarda, de cada acción, la cosa que tocó. El registro se guarda
+entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
 
 ## 1. Qué se anota
 

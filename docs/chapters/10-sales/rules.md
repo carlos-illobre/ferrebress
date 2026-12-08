@@ -122,7 +122,8 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   igual. Al cobrar, el stock queda en 0 y la diferencia va a la anomalía «no inventariado» (09). Un
   producto «sin contar» no avisa ni genera la anomalía (09). El aviso cuenta solo lo que no está
   apartado; lo apartado para un pedido (R18.6) se puede vender, con su aviso («2 están apartadas
-  para un pedido»), y si no queda para el pedido, el pedido vuelve a «Pendiente» (R18.7).
+  para un pedido»), y si no queda para el pedido, el pedido vuelve a «Pendiente» o a «Llegó en
+  parte» (R18.7).
 - **R2.6** **Un producto dado de baja que todavía tiene stock** aparece al buscar y se vende con su
   último precio, con el aviso «Dado de baja: último precio». Cuando su stock llega a 0 deja de
   aparecer (07 · R1.6, 09).
@@ -336,7 +337,7 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R7.12** **Cada cambio de cotización** va a Quién hizo qué, con el valor anterior, el nuevo y
   cuántos precios cambió. «Así se calcula» de un producto con costo en dólares muestra el costo en
   dólares y la cotización usada. Si la cotización no se cambia en los días que fija Administración
-  (R9.5), va a las anomalías (R9.4).
+  (R9.5), queda la anomalía «Cotización sin actualizar» (08 · R15.9, R16.2).
 - **R7.13** **Si un componente de un combo se une con otro producto** (07 · R12.8), el combo pasa a
   llevar el producto unido, sin que nadie haga nada.
 
@@ -378,7 +379,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   luz de conexión dice cuánto hay por enviar (00 · R4.1).
 - **R8.9** **Una venta hecha sin conexión que llega después del cierre de caja de su día** cuenta en
   su día: ese cierre queda marcado «con ventas que llegaron después» y la diferencia va a las
-  anomalías (14).
+  anomalías (14 · R7.4). Lo mismo un cobro de cuenta corriente hecho sin conexión (14 · R7.7).
 - **R8.10** **En un dispositivo sin «Trabajar sin conexión»,** sin conexión Vender se ve gris y no
   deja cobrar (00 · R4.4). La venta que se estaba armando no se pierde: sigue ahí cuando vuelve.
 - **R8.11** **La hora de lo hecho sin conexión** es la del servidor (constitución, VI): la de la
@@ -410,10 +411,10 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   | Datos de factura sin verificar | Los datos de una factura A tipeados sin conexión no coinciden con el padrón (R10.5) | Sola, cuando la factura se emite |
   | Cambio sin la venta | Cada cambio o devolución aceptado sin encontrar la venta (R16.4) | Se marca revisada |
   | Combo sin precio | Un componente quedó sin precio o dado de baja (R7.4) | Sola, cuando el combo vuelve a tener precio |
-  | Cotización sin cambiar | Pasaron los días de R9.5 desde el último cambio (R7.12) | Sola, al cargar una cotización |
   | Precio distinto sin conexión | Una venta hecha sin conexión con un precio que difiere del servidor más del porcentaje, o por debajo del costo (R8.4) | Se marca revisada |
 
-  Además, la venta genera anomalías que son de otros capítulos: «no inventariado» (09), pasarse del
+  Además, la venta genera anomalías que son de otros capítulos: «Cotización sin actualizar», cuando
+  pasan los días de R9.5 sin cambiarla (R7.12; 08 · R16.2), «no inventariado» (09), pasarse del
   límite de cuenta corriente y el posible cliente duplicado (13), el cierre «con ventas que llegaron
   después» (14) y «Hecho sin conexión» (15).
 - **R9.5** **Los números que este capítulo suma a Administración** (constitución, XIII), en un grupo
@@ -437,7 +438,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   | Plazo de una factura pendiente | Cuánto se reintenta antes de avisar (R10.7) | 5 días |
   | Días del enlace a la factura | A los cuántos días vence el enlace al PDF (R11.4) | 30 días |
   | Datos del negocio | Razón social, domicilio, condición frente al IVA, punto de venta, logo y teléfono (R10.1, R11.6) | Se cargan |
-  | CUIT y certificado de ARCA | Solo el Superadministrador (R10.13) | Se cargan |
+  | CUIT y certificado de ARCA | Solo con «Cargar el certificado de ARCA», del Superadministrador (R10.13) | Se cargan |
 
   Las horas para vender sin conexión no son un ajuste de este capítulo: es el de 06 · R11.1 (R8.5).
   Cambiar un ajuste vale desde la venta siguiente: una venta ya cobrada no cambia.
@@ -719,7 +720,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **E107** **Dado** que no hay ninguna cotización cargada, **cuando** se quiere aplicar una lista en
   dólares, **entonces** no se aplica y dice que falta cargar la cotización (08 · R15.4).
 - **E108** **Dado** los días sin cambiar la cotización en 7, **cuando** pasan 7 días del último
-  cambio, **entonces** hay una anomalía «Cotización sin cambiar», que se cierra sola al cargar una.
+  cambio, **entonces** hay una anomalía «Cotización sin actualizar» (08 · R16.2), que se cierra sola al cargar una.
 - **E109** **Dado** un producto con costo en dólares, **cuando** se lo vende, **entonces** el renglón,
   el total y la factura están en pesos.
 

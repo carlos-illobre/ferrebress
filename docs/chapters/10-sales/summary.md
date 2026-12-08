@@ -46,8 +46,8 @@ de Carlos.
   sobre el total (descuento, recargo por medio de pago, redondeo) se reparte en proporción entre las
   tasas de IVA.
 - **Una venta en cuenta corriente** se factura al vender, como cualquier venta.
-- **El certificado de ARCA y el CUIT del negocio** los carga solo el Superadministrador, en
-  Administración (06); el certificado se guarda cifrado y no se vuelve a mostrar.
+- **El certificado de ARCA y el CUIT del negocio** los carga solo quien tiene «Cargar el certificado
+  de ARCA», del rol Superadministrador (02), en Administración (06); el certificado se guarda cifrado y no se vuelve a mostrar.
 
 ### Presupuestos
 
@@ -164,7 +164,7 @@ de Carlos.
 - **Lo devuelto fallado** no vuelve al stock: queda en una lista «Fallados», con su proveedor, para
   reclamarle (11); se cierra cuando el proveedor lo cambia o se descarta.
 - **Lo apartado para un pedido se puede vender,** con un aviso; si no queda para el pedido, el pedido
-  vuelve a «Pendiente».
+  vuelve a «Pendiente» o a «Llegó en parte».
 
 ### Combos, productos propios y servicios (07 y 08)
 
@@ -213,7 +213,7 @@ de Carlos.
   la moneda en cada fila, se respeta.
 - **Cada cambio de cotización** va a Quién hizo qué (05) con el valor anterior y el nuevo, y «Así se
   calcula» muestra el costo en dólares y la cotización usada. Si no se cambia en los días que fija
-  Administración (06), de arranque 7, va a las anomalías.
+  Administración (06), de arranque 7, queda la anomalía «Cotización sin actualizar» (08).
 
 ### Clientes y cuenta corriente (13)
 

@@ -306,7 +306,7 @@ renglón por renglón y se confirma.
   por pronto pago (R8.7), lo que había quedado como saldo a favor deja de estarlo, y el pago queda a
   la vista como anulado, con quién lo anuló y por qué. Un pago anulado no se anula de nuevo ni se
   corrige: se carga otro.
-- **R8.12** **Anular un pago en efectivo y la caja** (14): si su caja sigue abierta, el pago deja de
+- **R8.12** **Anular un pago en efectivo y la caja** (14 · R7.8): si su caja sigue abierta, el pago deja de
   restar de lo esperado. Si esa caja ya se cerró, el cierre no cambia: la anulación deja un «Ajuste
   de caja» en la caja abierta, que suma ese efectivo, con la referencia al pago, como pasa con el
   pago de un cliente (13 · R7.9). Lo hace la anulación: no pide el permiso «Ajustar la caja» (14).
@@ -336,7 +336,8 @@ renglón por renglón y se confirma.
 - **R10.2** **Resta del stock lo que la compra había sumado.** Si de un producto no alcanza, su stock
   queda en 0 y va a las anomalías (R12.2). En un producto «sin contar», resta de lo que había
   entrado (09). Lo que había ido a «Fallados» por esa compra y sigue abierto se quita. Lo apartado
-  para un cliente que ya no queda vuelve a «Pendiente» (09, 10).
+  para un cliente que ya no queda vuelve a faltar, y su pedido vuelve a «Pendiente» o a «Llegó en
+  parte» (09 · R4.8; 10 · R18.7).
 - **R10.3** **Su factura deja de deber.** Si estaba pagada, en todo o en parte, lo pagado queda como
   saldo a favor con el proveedor (R8.10).
 - **R10.4** **Si era de un pedido,** lo que esa compra había recibido vuelve a contar como no
@@ -555,7 +556,7 @@ renglón por renglón y se confirma.
   se dice por qué.
 - **E60** **Dado** dos pedidos de clientes en «Pendiente» por 2 y 3 de un producto, el primero más
   viejo, **cuando** se reciben 4, **entonces** el primero pasa a «Llegó» con 2 apartadas, el segundo
-  queda con 2 apartadas y 1 por llegar, y se ofrece avisarles a los dos por WhatsApp.
+  queda en «Llegó en parte», con 2 apartadas y 1 por llegar, y se ofrece avisarles a los dos por WhatsApp.
 - **E61** **Dado** un pedido de un cliente en «Pendiente», **cuando** llega su producto en una
   recepción sin pedido, **entonces** se aparta igual y pasa a «Llegó».
 - **E62** **Dado** un producto sin sector, **cuando** se lo recibe, **entonces** su renglón dice «Sin

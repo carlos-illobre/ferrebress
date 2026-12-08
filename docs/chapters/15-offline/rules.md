@@ -180,8 +180,9 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 - **R4.2** **Todo lo demás necesita conexión:** ajustar el stock (09); cerrar la caja (14); los
   pedidos a proveedores, los pagos a proveedores y la foto de un comprobante (11); cambiar los
   datos de un cliente y habilitarle la cuenta (13); los presupuestos y los pedidos de clientes
-  (10); crear sectores y empezar o cerrar un conteo (16); y todo lo de los capítulos que no están
-  en R4.1. Sin conexión se ve gris, con lo último que se vio (00 · R4.4).
+  (10); crear sectores y empezar o cerrar un conteo (16); lo demás que cada capítulo dice que
+  necesita conexión (10 · R8.6; 11 · R11.4; 13 · R11.5; 14 · R3.7; 16 · R8.2); y todo lo de los
+  capítulos que no están en R4.1. Sin conexión se ve gris, con lo último que se vio (00 · R4.4).
 - **R4.3** **Hasta el tope de horas:** se puede trabajar sin conexión mientras pasen menos de las
   horas que fija Administración desde el último contacto con el servidor (R2.2; 06 · R11.1; de
   arranque, 24). Son las mismas horas, con la misma cuenta y la misma regla del reloj (R2.3), para
@@ -307,7 +308,7 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
   - lo que al llegar ya no tiene sentido, porque otro dispositivo tocó lo mismo antes (R8.3);
   - lo hecho con un permiso que la persona perdió mientras el dispositivo estaba sin conexión
     (R8.4);
-  - lo que el capítulo de esa cosa diga que el servidor rechaza (por ejemplo, 11).
+  - lo que el capítulo de esa cosa diga que el servidor rechaza (por ejemplo, 11 · R11.3).
 - **R8.3** **Si dos dispositivos tocan lo mismo,** el servidor aplica cada cosa en el orden de la
   hora en que se hizo. Lo que ya no tiene sentido cuando le toca (corregir una venta que otro
   anuló, anular una ya anulada, corregir una venta que otro corrigió sin que este dispositivo lo

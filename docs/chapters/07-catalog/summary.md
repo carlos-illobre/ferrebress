@@ -130,7 +130,7 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
   margen y precio de venta, con lo que lo cambió), «Stock» (09) y «Datos» (unidad, IVA, código, foto,
   uniones). Arriba, un gráfico chico del precio de venta en el tiempo. El costo y el margen se ven
   con «Ver costos»; el precio de venta, cualquiera.
-- **La historia es solo de productos.**
+- **La historia es solo de productos,** y llega hasta los 5 años que guarda Quién hizo qué (05).
 
 ### Quién hizo qué (05) y pantallas
 

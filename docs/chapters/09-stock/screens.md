@@ -91,7 +91,7 @@ inventariado» se abre «Hay N» de ese producto con un toque (R7.4).
    elige, y están además «Fallado» y «Devolución al proveedor» (R5.4). La nota, opcional, salvo con
    «Otro» (R5.5).
 4. Los avisos, antes de confirmar y sin frenar: si es un cambio grande (R5.8); si deja menos que lo
-   apartado, cuántos hay y que el pedido vuelve a «Pendiente» (R5.9); si con «Fallado» lo sacado va
+   apartado, cuántos hay y que el pedido vuelve a «Pendiente» o a «Llegó en parte» (R5.9); si con «Fallado» lo sacado va
    a «Fallados» (R6.1).
 5. Se confirma. Aparece el aviso con «Deshacer» durante 5 segundos (R5.10).
 

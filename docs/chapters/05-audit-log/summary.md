@@ -3,8 +3,8 @@
 El registro de lo que hace cada persona y cómo se consulta. Reglas completas en [rules.md](rules.md).
 
 **Estado:** reglas aprobadas; «Actualizar solo» y los medidores (R4.6, R4.12, E34, E49 a E56, y
-03 · R4.5; roadmap T118) están hechos y Carlos los probó; quedan detalles gráficos (T128). La historia de un producto se ve en su ficha (07 · R14); cuánto
-se guarda se decide con el plan de copias (T116).
+03 · R4.5; roadmap T118) están hechos y Carlos los probó; quedan detalles gráficos (T128). La historia de un producto se ve en su ficha (07 · R14), hasta
+los 5 años que se guarda el registro entero; lo más viejo se archiva fuera de la base (T116).
 
 ## Cada regla en una línea
 

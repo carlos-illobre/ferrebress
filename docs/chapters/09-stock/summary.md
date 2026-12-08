@@ -37,7 +37,8 @@ de Carlos.
 - **Lo devuelto o cambiado vuelve al stock,** salvo que esté fallado; anular devuelve lo que la venta
   había descontado (10).
 - **Lo apartado para un pedido** se puede vender o ajustar igual, con un aviso; si no queda para el
-  pedido, el pedido vuelve a «Pendiente» (10).
+  pedido, el pedido vuelve a «Pendiente» o a «Llegó en parte», y lo pierde primero el pedido más
+  nuevo (10).
 
 ### Corregir el stock a mano
 

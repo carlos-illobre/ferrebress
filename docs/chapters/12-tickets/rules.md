@@ -51,7 +51,7 @@ de Carlos.
 - **R2.2** **Se avisa desde dos lugares:**
   - **«Nuevo aviso»,** en Más → Mejoras y errores: no lleva captura, porque la pantalla que se ve
     es la de los avisos.
-  - **«Avisar»,** en el menú de la persona, desde cualquier pantalla: lleva la captura de la
+  - **«Avisar»,** en el menú de la persona (00 · R1.10), desde cualquier pantalla: lleva la captura de la
     pantalla que se estaba viendo, con lo que tenía abierto encima.
 - **R2.3** **Un aviso lleva:**
   - **el texto,** obligatorio: qué pasó o qué se quiere;

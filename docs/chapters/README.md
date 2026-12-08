@@ -54,20 +54,25 @@ Carlos ya las confirmó. El analista de negocio de cada capítulo parte de acá 
   menos de 50 ms. Es un módulo enchufable: ningún otro depende de él (ADR-003).
 - **04 · Configuración del dispositivo:** «Instalar en este dispositivo», solo donde el navegador lo
   permite; se desinstala desde el sistema. Cada persona elige el formato de la hora (por omisión,
-  el del sistema). Trabajar sin conexión se habilita acá. El vínculo entre celular y
+  el del sistema). Trabajar sin conexión se habilita acá, en el celular y en la computadora, con su
+  permiso (15). El vínculo entre celular y
   computadora no está acá: va solo en su indicador (03).
 - **06 · Administración:** la pantalla de anomalías, a la que cada módulo le suma las suyas (etapa b;
   los ajustes de la etapa a ya están en su capítulo).
 - **07 · Catálogo:** todo producto viene de la lista de precios de un proveedor; no se dan de alta
   productos a mano. El proveedor en uso es el más barato según la última lista de cada proveedor,
-  sin límite de días, y se puede cambiar a mano. El precio de venta se guarda junto al producto y
+  sin contar los costos viejos (los de una lista de más días que los que fija Administración), y se
+  puede cambiar a mano. El precio de venta se guarda junto al producto y
   se recalcula cuando cambia su costo o su margen. Con el catálogo se suma a Configuración (04) si cada persona ve los
   importes con decimales (por omisión, no). Unir duplicados es experimental y chico: una
   sola tabla de equivalencias, que no toca otras tablas.
 - **09 · Stock:** ya pasaron a su [resumen](09-stock/summary.md), que las reemplaza.
 - **10 · Vender:** ya pasaron a su [resumen](10-sales/summary.md), que las reemplaza.
 - **13 · Clientes:** ya pasaron a su [resumen](13-customers/summary.md), que las reemplaza.
-- **15 · Sin conexión:** vale solo para atender clientes y proveedores (ADR-007). Si dos
-  dispositivos corrigen la misma venta sin conexión, queda como anomalía para que un Administrador
-  elija la válida, y las dos versiones quedan en la auditoría. Lo que llega de una persona dada de
-  baja pasa a una pantalla donde un Administrador lo aprueba o lo rechaza.
+- **15 · Sin conexión:** vale solo para atender clientes y proveedores (ADR-007), en el celular y
+  en la computadora que tienen prendido «Trabajar sin conexión»; entrar sin conexión, solo en el
+  celular, con la huella. Si dos dispositivos corrigen la misma venta sin conexión, se aplica la
+  primera, por su hora, y la segunda va a la anomalía «Hecho sin conexión» con los dos lados a la
+  vista; las dos quedan en Quién hizo qué. Lo que llega de una persona dada de baja queda sin
+  aplicar, en esa misma anomalía, hasta que lo acepta o lo rechaza quien tiene «Revisar las
+  anomalías», nunca quien lo hizo. Lo demás, en su [resumen](15-offline/summary.md).

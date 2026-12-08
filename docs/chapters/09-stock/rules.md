@@ -119,8 +119,10 @@ de Carlos.
   en 0 y va a las anomalías de Compras (11).
 - **R4.8** **Lo apartado para un pedido de un cliente** (10) sigue siendo parte del stock: se puede
   vender o ajustar igual, con un aviso que dice cuántos hay apartados. Si después de la venta o del
-  ajuste no queda lo apartado, el pedido vuelve a «Pendiente» (10 · R18.7). Cuándo se aparta y para
-  qué pedido lo dicen Compras (11 · R5.9) y Vender (10 · R18.6).
+  ajuste no queda lo apartado, el pedido vuelve a «Pendiente», o a «Llegó en parte» si le queda
+  apartado otro producto; si lo apartado es de varios pedidos, lo pierde primero el más nuevo
+  (10 · R18.7). Cuándo se aparta y para qué pedido lo dicen Compras (11 · R5.9) y Vender
+  (10 · R18.6).
 - **R4.9** **Lo hecho sin conexión** (una venta, una recepción; 15) mueve el stock cuando llega al
   servidor, sobre el stock de ese momento y con estas mismas reglas.
 - **R4.10** **Dos movimientos a la vez sobre el mismo producto** se aplican los dos, uno después del
@@ -170,7 +172,7 @@ de Carlos.
   nunca es un ajuste grande: no hay con qué comparar. Antes de confirmar, la cuenta lo avisa
   («Es un cambio grande: queda anotado para revisar»), sin frenar.
 - **R5.9** **Con apartados** (R4.8): si el ajuste deja menos que lo apartado, antes de confirmar se
-  dice cuántos hay apartados y que el pedido vuelve a «Pendiente» (10).
+  dice cuántos hay apartados y que el pedido vuelve a «Pendiente» o a «Llegó en parte» (10 · R18.7).
 - **R5.10** **Se deshace con «Deshacer»,** durante 5 segundos (R1.7): el stock vuelve a lo que el
   ajuste había cambiado, sin perder lo que se vendió o entró en el medio, y vuelve también todo lo
   que el ajuste había causado (el fallado, la anomalía de ajuste grande, la anomalía «no

@@ -64,8 +64,10 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
 - **R10.12** **Una venta en cuenta corriente** se factura al vender, como cualquier venta. El pago
   posterior de la cuenta no se factura: lleva su recibo (13). Lo pagado con saldo a favor tampoco
   cambia la factura: la venta se factura entera.
-- **R10.13** **El CUIT del negocio y el certificado de ARCA** los carga solo el Superadministrador
-  (08), en Administración. El certificado se guarda cifrado, no llega a la aplicación y no se vuelve
+- **R10.13** **El CUIT del negocio y el certificado de ARCA** los carga solo quien tiene «Cargar el
+  certificado de ARCA», un permiso del grupo «Administración» que no se le suma al rol
+  Administrador: lo tiene el rol Superadministrador, y lo da solo quien lo tiene (02 · R7.4, R7.14).
+  Se cargan en Administración (06 · R16.3). El certificado se guarda cifrado, no llega a la aplicación y no se vuelve
   a mostrar: se ve solo si está cargado y hasta cuándo vale, con «Cambiar» y «Probar». Sin
   certificado, o con uno vencido, se vende igual y las facturas quedan pendientes, con su anomalía
   (R10.7).

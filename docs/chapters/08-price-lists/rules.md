@@ -395,8 +395,9 @@ la revisión entre capítulos y la aprobación de Carlos.
   «La clave anda», «La clave no vale», «La cuenta no tiene crédito» o «No se pudo llegar a Claude».
 - **R11.4** **La clave la cambia, la quita y la prueba solo quien tiene «Cambiar la clave de la
   IA»,** un permiso propio del grupo «Administración» que no se le suma al rol Administrador. Lo
-  tiene el rol **«Superadministrador»**: todo lo del Administrador más lo que solo él puede, que es
-  esta clave y el certificado de ARCA (10). Al instalar, lo recibe el primer Administrador (02).
+  tiene el rol **«Superadministrador»**: todo lo del Administrador más los dos permisos que solo él
+  tiene, este y «Cargar el certificado de ARCA» (10 · R10.13). Al instalar, el rol lo recibe el
+  primer Administrador, y esos dos permisos los da solo quien los tiene (02 · R7.4, R7.14).
 - **R11.5** **El modelo de cada uso** se elige de la lista de modelos de Claude, con «Cambiar los
   ajustes» (06), y vale desde el próximo pedido.
 - **R11.6** **El tope mensual** es un importe en dólares, para todos los usos juntos; lo fija quien

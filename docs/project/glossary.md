@@ -55,7 +55,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Unidad | Cómo se vende: por unidad, kilo, metro, litro | `unit` |
 | Fraccionado | Lo que se vende con decimales (por kilo, metro, litro) | `fractional` |
 | Ficha del producto | Todo lo de un producto en una pantalla | `productDetail` |
-| Historia del producto | Todo lo que le pasó a un producto: su precio, su stock y sus datos | `productHistory` |
+| Historia del producto | Todo lo que le pasó a un producto: su precio, su stock y sus datos, hasta los 5 años que guarda Quién hizo qué | `productHistory` |
 | Buscar con una foto | Sacarle una foto a una pieza para que Claude la describa y buscar con esas palabras | `photoSearch` |
 | Foto del producto | La foto que se le saca al producto | `productPhoto` |
 | Miniatura | La foto del producto achicada, cuadrada, para el renglón de la lista | `thumb` |
@@ -89,6 +89,8 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Fallado | Lo que no anda o llegó roto: no vuelve al stock ni se vende, y se le reclama al proveedor | `faulty` |
 | Presupuesto | Los productos y sus precios para un cliente, sin vender; vigente, vencido o convertido en venta | `quote` (`valid`, `expired`, `converted`) |
 | Pedido de cliente | Lo que un cliente encarga porque no hay, con uno o más productos | `customerOrder` |
+| Pendiente / llegó en parte / llegó / sin retirar / retirado / cancelado | Los estados de un pedido de cliente; «Llegó en parte» es cuando algo está apartado y algo falta | `status` (`pending`, `partlyArrived`, `arrived`, `notCollected`, `collected`, `cancelled`) |
+| Vender sobre el límite | El permiso que deja cobrar en cuenta corriente pasándose del límite de deuda del cliente | `sellOverLimit` |
 | Seña | Lo que el cliente adelanta al encargar un pedido | `deposit` |
 | Apartado | El stock guardado para el pedido de un cliente, que no se le vende a otro | `reserved` |
 | Factura | La de ARCA que se emite por cada venta, A o B; también la que manda un proveedor por una compra | `invoice` |
@@ -137,18 +139,22 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Plazo de pago | Los días que da un proveedor para pagar una factura | `paymentTerm` |
 | Vencimiento / vencida | La fecha hasta la que se paga una factura de un proveedor, y la factura que la pasó | `dueDate` / `overdue` |
 | Pago a proveedor | Lo que se le paga a un proveedor por sus facturas | `supplierPayment` |
+| Otros impuestos y percepciones | El importe de una factura de proveedor que no es neto ni IVA (percepciones, impuestos internos), cargado en un solo campo | `otherTaxes` |
+| Descuento al pie | El descuento que una factura de proveedor trae sobre el total; se guarda como importe y se reparte entre los renglones para comparar con la lista | `footerDiscount` |
 | Descuento por pronto pago | Lo que descuenta un proveedor por pagar antes | `earlyPaymentDiscount` |
 | Saldo a favor con el proveedor | Lo que un proveedor le debe al negocio, por un pago o una nota de crédito mayor que la deuda | `supplierCredit` |
 | Deuda con proveedores | Lo que el negocio les debe a sus proveedores | `payables` |
 | Stock | Cuánto hay de cada producto | `stock` |
 | Sin contar | El producto del que todavía nadie dijo cuánto hay | `uncounted` |
 | Mínimo | La cantidad por debajo de la cual un producto está con stock bajo | `minStock` |
+| Stock libre | Lo que hay de un producto menos lo apartado para pedidos de clientes; es lo que cuenta para el aviso de que no alcanza y para «stock bajo» | `freeStock` |
 | Stock bajo | El producto cuyo stock libre, sin lo apartado, está por debajo de su mínimo | `lowStock` |
 | Movimiento de stock | Cada suma o resta del stock, con su motivo | `stockMovement` |
 | Historia del stock | Los movimientos de stock de un producto, del más nuevo al más viejo | `stockHistory` |
 | Ajuste de stock | Una corrección a mano, con su motivo | `stockAdjustment` |
 | Hay N / Sacar N | Las dos formas de ajustar: decir cuántas hay, o restar una cantidad | `setStock` / `removeStock` |
 | Motivo | Por qué se hace un ajuste, un retiro o una anulación, elegido de una lista o escrito | `reason` |
+| Devolución al proveedor | El motivo de «Sacar N» para la mercadería sana que se le devuelve a un proveedor; no va a «Fallados» | `supplierReturn` |
 | Ajuste grande | El ajuste que pasa el porcentaje y la cantidad de Administración, y va a las anomalías | `largeAdjustment` |
 | Conteo | Contar lo que hay en un sector | `stockCount` |
 | Conteo abierto / cerrado / descartado | Los estados de un conteo | `open` / `closed` / `discarded` |
@@ -182,6 +188,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Gasto de caja | Un gasto que se paga con efectivo de la caja | `cashExpense` |
 | Ingreso (de caja) | Efectivo que entra a la caja sin ser una venta | `cashDeposit` |
 | Ajuste de caja | El movimiento que corrige en la caja abierta lo mal contado de un cierre | `cashAdjustment` |
+| Ajustar la caja | El permiso que deja anotar un «Ajuste de caja» | `adjustCash` |
 | Fondo | El efectivo que se deja en el cajón al cerrar, para el cambio | `float` |
 | Cierre de caja | Contar el efectivo y compararlo con lo esperado: lo que quedó del cierre anterior más lo que entró y menos lo que salió en efectivo | `cashClosing` |
 | Comparación con el posnet | Lo cobrado con medios electrónicos contra el cierre del posnet y lo que entró al banco | `terminalCheck` |
