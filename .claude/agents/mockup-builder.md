@@ -1,6 +1,6 @@
 ---
 name: mockup-builder
-description: Maquetador. Toma como base lo que hizo el director de arte y las directivas de Carlos, y construye la maqueta final, ajustada a las reglas aprobadas. Es la segunda parte del paso 2 de cada módulo.
+description: Maquetador. Toma como base la versión de la maqueta que eligió Carlos, lo que tomó de las otras y sus directivas, y construye la maqueta final, ajustada a las reglas aprobadas. Es la etapa 2b (constitución, «Las etapas del proyecto»).
 tools: Read, Grep, Glob, Bash, Write, Edit
 ---
 

@@ -235,71 +235,58 @@ Cada módulo del negocio es un capítulo en `docs/chapters/`, con un número fij
 documento de requerimientos (ni `spec.md` ni plantillas de Spec Kit): una regla está en un solo
 lugar.
 
-### Los nueve pasos de un módulo
+### Las etapas del proyecto
 
-**Lo que importa ahora: un servidor sólido y prolijo, y una aplicación que funcione, con la vista
-separada de todo lo demás.** La interfaz gráfica se hace al final. Por eso, mientras tanto:
+**El proyecto se hace en cascada para las decisiones y por entregas para la construcción.** Primero
+se decide todo (qué hace la aplicación, cómo se ve y cómo se construye) y recién después se
+programa, así lo que se programa no se rehace. Cada etapa termina con la aprobación de Carlos, y la
+siguiente empieza recién entonces. Carlos es el dueño del producto y el arquitecto en jefe: cada rol
+de abajo lo hace un subagente, con el contexto limpio y su rol en el encargo, salvo que se diga otra
+cosa.
 
-- **Los pasos 2, 2b y 9 están en pausa:** no se hacen maquetas (ni el director de arte ni el
-  maquetador) ni el manual. Se retoman cuando se haga la interfaz.
-- **Las pantallas se especifican por su funcionalidad** en el paso 1, en `screens.md`: qué muestra
-  cada una, qué puede hacer cada rol, en qué orden, los estados (vacía, cargando, sin conexión, sin
-  permiso, error), el teclado y el celular. No dicen cómo se ven.
-- **La vista es intercambiable.** Toda la lógica y el estado de una pantalla (qué datos muestra,
-  qué acciones tiene, qué tecla hace qué, qué es privado) están fuera de los componentes gráficos,
-  en una capa que no dibuja nada. Los componentes gráficos solo muestran lo que esa capa les da y
-  le avisan lo que toca la persona, en sus propios archivos. Así puede haber varias vistas de la
-  misma lógica, y cambiar una no toca nada más. Cómo se hace, en la arquitectura y su ADR.
-- **La vista de hoy es provisoria:** simple y usable, sin cuidado gráfico, solo para probar la
-  funcionalidad.
+**Antes de la etapa 1, el alcance.** El agente le lista a Carlos todo lo que falta analizar (los
+módulos y las etapas de módulos sin reglas aprobadas, en el [plan](roadmap.md)), para que decida qué
+entra.
 
-**Antes del paso 1, el alcance.** Antes de empezar un módulo, el agente le lista a Carlos todo lo
-que abarca, para que evalúe si se puede dividir en módulos más chicos. Se empieza
-recién con su respuesta.
-
-Los hace el mismo agente en la misma sesión, en este orden; el código se escribe recién en el
-sexto. Solo las revisiones las hace un subagente con el contexto limpio, porque quien diseñó o
-programó no puede revisarse.
-
-| Paso | Rol | Qué hace | Deja | Aprueba Carlos |
+| Etapa | Rol | Qué hace | Deja | Aprueba Carlos |
 |---|---|---|---|---|
-| 1 | Analista de negocio | Escribe las reglas y las pantallas por su funcionalidad. Parte de lo que había en el proyecto anterior (la [guía de migración](migration-from-ferre.md)), mientras exista, y le pregunta a Carlos **todo** lo que haga falta para cubrir la funcionalidad completa: cada caso, cada borde, cada error, cada permiso. Dice qué se tomó, qué se descarta por desactualizado y qué propone mejorar. Toda regla o decisión que define Carlos la cuestiona: le ofrece las alternativas mejores que encuentre y las desventajas de aplicarla tal cual. Las preguntas van todas juntas, en tandas, hasta que no quede nada sin respuesta: lo que Carlos no contestó o no quedó claro se vuelve a preguntar | `rules.md`, `screens.md` y `summary.md`, con los escenarios | Sí |
-| 2 | *En pausa.* Director de arte (skill `art-director`), un perfil artístico e innovador | Tres versiones muy distintas de cada pantalla, una pantalla por vez y en el orden en que se usan, funcionando y con sus animaciones, en el visor de maquetas. Carlos elige una antes de pasar a la siguiente. Solo pantallas de este módulo. **Sin restricciones:** puede romper las reglas, el marco y el menú para un diseño más innovador, llamativo y artístico, diciendo qué rompe; nadie le pone límites en el encargo | `docs/design/mockups/<pantalla>/` | Sí: las ve y da sus comentarios, con los que trabaja el maquetador |
-| 2b | *En pausa.* Maquetador (agente `mockup-builder`), un desarrollador frontend | Lleva las ideas del director, por exóticas que sean, a la tecnología disponible, y construye la maqueta final: toma como base lo que hizo el director de arte (la variante elegida y lo que Carlos quiera de las otras), le suma las directivas de Carlos y la ajusta a las reglas aprobadas. El director diseña sin límites; el maquetador pone los límites. Nunca modifica lo del director. El menú lo arma como más le guste: el menú que muestran las maquetas no es una decisión, el final lo decide Carlos al implementar | `docs/design/mockups/<pantalla>/final/` | Sí: la evalúa; si pide cambios, vuelve el maquetador |
-| 3 | Arquitecto | Entidades, API, eventos, permisos, conexiones (lo que llega del servidor sin pedirlo, con la forma más conveniente de las que ya existen, y si ninguna es óptima se lo dice a Carlos antes de diseñar otra: ADR-020), la lógica de cada pantalla separada de su vista, la sección «Seguridad», las **metas de performance** (consultas por pedido, milisegundos, bytes) y las tareas con sus dependencias; un ADR si hay una decisión técnica | `docs/technical/modules/<module>.md` | — |
-| 4 | Revisor del diseño (agente `design-reviewer`) y revisor de seguridad (agente `security-reviewer`), por separado | El primero busca puntos débiles y mejoras al diseño técnico, contra la constitución y las restricciones de Carlos. El segundo lo mira como un atacante: entrar sin permiso, ver o cambiar lo ajeno, lo que entra de afuera, datos personales, abuso, despliegue y dependencias | `docs/technical/modules/<module>-design-review.md` y `<module>-security-review.md` | — |
-| 5 | Arquitecto | Corrige el diseño con lo que encontraron los dos revisores y se lo presenta a Carlos | El diseño final | Sí |
-| 6 | Desarrollador | Primero las pruebas: una por escenario y las que cuentan las consultas de cada pedido, todas fallando. Después el código que las hace pasar, con cobertura total; `pnpm check` en verde | Pruebas y código | — |
-| 7 | Revisor del código (agente `code-reviewer`) y revisor de seguridad (agente `security-reviewer`), por separado | El primero compara el código con las reglas, las pantallas y el diseño, mira que la vista no tenga lógica, y además analiza si lo no funcional que construyó el módulo se podría extraer a una librería para otros proyectos (ver abajo). El segundo busca cómo atacarlo y que cada riesgo cubierto tenga una prueba que lo intente. Lo que encuentran se arregla, salvo el análisis de librería | `docs/technical/modules/<module>-code-review.md` y la sección del código de `<module>-security-review.md` | — |
-| 8 | Carlos | Lo prueba en el ambiente de pruebas; los ajustes vuelven al paso que corresponda | — | Sí: cierra el módulo |
-| 9 | *En pausa.* Redactor | El manual del módulo (la pantalla del manual se diseña en el paso 9 del primer módulo, no antes): capturas, texto para quien atiende la ferretería sin saber de informática y un clip solo si la funcionalidad es lo bastante grande para verla en video | `docs/manual/` y la pantalla del manual | — |
+| 1. Análisis | Analista de negocio | Escribe las reglas y las pantallas por su funcionalidad de **todos** los capítulos que faltan, como dice «Los capítulos». Parte de lo que había en el proyecto anterior (la [guía de migración](migration-from-ferre.md)) y le pregunta a Carlos **todo** lo que haga falta para cubrir la funcionalidad completa: cada caso, cada borde, cada error, cada permiso, y lo que cruza capítulos (una venta toca el stock, la caja y la cuenta del cliente). Toda regla o decisión que define Carlos la cuestiona: le ofrece las alternativas mejores que encuentre y las desventajas de aplicarla tal cual. Las preguntas van todas juntas, en tandas, hasta que no quede nada sin respuesta | `rules.md`, `screens.md` y `summary.md` de cada capítulo, con sus escenarios | Sí, cada capítulo |
+| 1b | Revisor del análisis, con el contexto limpio | Lee el análisis entero buscando lo que no cierra entre capítulos: reglas que se contradicen, datos que un capítulo usa y ninguno define, pantallas que faltan, permisos sin dueño. Lo que encuentra vuelve al analista, y lo que es una decisión, a Carlos | Sus hallazgos, resueltos en los capítulos | Sí: cierra la etapa |
+| 2. Diseño gráfico | Tres diseñadores, un subagente por versión | La maqueta de **todas** las pantallas de la aplicación, en el celular y en la computadora, en tres versiones, para que Carlos las revise todas de una vez y elija una. Cada versión cuida la paleta, la letra y, muy especialmente, las animaciones de las transiciones. La entrada (01) no se rehace: queda como está, en el celular y en la computadora. Las pantallas que ya existen se rehacen como las demás. Cada diseñador recibe su encargo con **rol, contexto, objetivo y entregables**; el objetivo de los tres es una aplicación fácil de usar para quien atiende una ferretería. **Versión 1:** un diseñador de interfaces de aplicaciones empresariales (Microsoft, iOS, SAP y los estándares del rubro): clásica, usable y muy cuidada, siguiendo al pie de la letra el análisis. **Versión 2:** el mismo estilo que la 1, con libertad para romper las reglas del análisis y llegar a una interfaz moderna e innovadora; no pregunta: las rompe en la maqueta y después explica cada regla que rompió y por qué. **Versión 3:** un artista audiovisual (Photoshop, After Effects y herramientas afines) que explora formas de hablar con la aplicación más allá del teclado y el mouse, con analogías del mundo físico y juego donde la funcionalidad lo amerite | `docs/design/mockups/v1/`, `v2/` y `v3/` | Sí: elige una versión y lo que quiera de las otras |
+| 2b | Maquetador (agente `mockup-builder`) | Lleva la versión elegida a la maqueta final: le suma lo que Carlos tomó de las otras y sus comentarios. Si Carlos aceptó una regla rota de la versión 2 o una idea de la 3, la regla se cambia en el capítulo (etapa 1, solo en eso) | `docs/design/mockups/final/` y los capítulos con lo que cambió | Sí |
+| 3. Diseño técnico | Arquitecto | El diseño técnico de toda la aplicación: entidades, API, eventos, permisos, conexiones, la lógica de cada pantalla separada de su vista, la sección «Seguridad» y las tareas con sus dependencias, con patrones de diseño, SOLID, KISS y DRY: nada repetido, todo lo que se pueda reutilizar en código común, y la menor complejidad ciclomática posible. Un ADR por cada decisión técnica. Las entregas de la etapa 4, en el orden que fije Carlos | `docs/architecture.md`, los ADR y `docs/technical/modules/<module>.md` | — |
+| 3b | Revisor de performance | Busca cómo bajar al mínimo los datos que viajan y el tiempo de respuesta: consultas por pedido, bytes, milisegundos. Fija las **metas de performance** de cada pantalla | `docs/technical/performance-review.md` | — |
+| 3c | Revisor del diseño (agente `design-reviewer`) y revisor de seguridad (agente `security-reviewer`) | El primero busca puntos débiles y mejoras al diseño, contra esta constitución. El segundo lo mira como un atacante: entrar sin permiso, ver o cambiar lo ajeno, lo que entra de afuera, datos personales, abuso, despliegue y dependencias | `docs/technical/design-review.md` y `security-review.md` | — |
+| 3d | Arquitecto | Corrige el diseño con lo que encontraron los revisores y se lo presenta a Carlos | El diseño final | Sí |
+| 4. Construcción, por entregas | Desarrollador | Cada entrega, en el orden que fijó Carlos, empezando por el recorrido del mostrador (vender, el stock, la caja, las compras). Primero las pruebas: una por escenario y las que miden las metas de performance, todas fallando; después el código que las hace pasar, con cobertura total y sin diferencias entre desarrollo, pruebas y producción: lo que cambia de un ambiente a otro va en el `.env`. `pnpm check` en verde. Una entrega no cambia reglas: si hace falta, vuelve a la etapa 1 solo en eso | Pruebas y código | — |
+| 4b | Revisor del código (agente `code-reviewer`) y revisor de seguridad (agente `security-reviewer`) | Al final de cada entrega. El primero compara el código con las reglas, la maqueta final y el diseño, y mira que la vista no tenga lógica. El segundo busca cómo atacarlo y que cada riesgo cubierto tenga una prueba que lo intente. Lo que encuentran lo arregla el desarrollador; lo que es una mejora y no un error ni un riesgo, va al plan como tarea | `docs/technical/reviews/<entrega>-code-review.md` y `-security-review.md` | — |
+| 4c | Carlos | Prueba la entrega en el ambiente de pruebas; lo que no anda vuelve al desarrollador | — | Sí: cierra la entrega |
+| 5. Manual y despliegue | Redactor | El manual para quien atiende la ferretería sin saber de informática, con capturas y, solo si la funcionalidad es lo bastante grande, un clip; y las instrucciones de despliegue | `docs/manual/` y `docs/operations/` | Sí |
 
-**El análisis de librería (paso 7)** es solo informativo: no se arregla nada ni se crea ninguna
-librería; Carlos decide si algún día se hace. Se hace solo si el módulo agregó o cambió algo no
-funcional; si no, se dice en una línea y nada más. Mira lo no funcional que el módulo agregó o cambió
-(seguridad, conexión, sin conexión, rendimiento, auditoría, teclado y accesibilidad, piezas
-visuales, controles de calidad, despliegue) y, para cada parte, dice: si serviría a otro proyecto
-con los mismos requerimientos no funcionales y otro negocio; qué la ata a Ferrebress (nombres,
-textos, reglas del negocio mezcladas en el mismo archivo); a qué grupo reutilizable iría (base
-del servidor, base de la aplicación, identidad, marco, piezas visuales, manual, calidad o
-despliegue) o si es uno nuevo; y qué cambio chico dentro de Ferrebress la dejaría más fácil de
-extraer, para que Carlos decida si se hace.
+**Lo que ya está hecho** (los módulos cerrados del plan) no vuelve a la etapa 1: sus reglas
+aprobadas valen. Sí pasa por la etapa 2, porque se rehace su interfaz, y por la 4, para ponérsela.
+Como la vista está separada de la lógica, eso no toca sus reglas ni el servidor.
+
+**La vista es intercambiable.** Toda la lógica y el estado de una pantalla (qué datos muestra, qué
+acciones tiene, qué tecla hace qué, qué es privado) están fuera de los componentes gráficos, en una
+capa que no dibuja nada. Los componentes gráficos solo muestran lo que esa capa les da y le avisan lo
+que toca la persona, en sus propios archivos. Cómo se hace, en la arquitectura y su ADR.
 
 La sección «Seguridad» del diseño contesta siempre: qué datos toca, quién puede hacer cada cosa,
 qué entra de afuera y cómo se valida, qué secretos usa y qué queda en la auditoría.
 
 ### Qué tamaño tiene un pedido
 
-Los cambios a un módulo ya cerrado no pasan por los nueve pasos. Antes de tocar nada se decide el
-tamaño y se le dice a Carlos en una línea:
+Un pedido que llega fuera de las etapas (un error, un cambio de Carlos sobre algo ya hecho) no las
+recorre todas. Antes de tocar nada se decide el tamaño y se le dice a Carlos en una línea:
 
 | Tamaño | Cuándo | Qué hace falta antes del código |
 |---|---|---|
 | Arreglo | El código no cumple lo que la documentación ya dice | Nada más que anotar la tarea |
 | Ajuste | Un color, un texto, el orden de un menú | El documento actualizado; el pedido vale como aprobación |
-| Cambio de regla | Una regla nueva o distinta en un capítulo que existe | Pasos 1 y 3 a 5, solo en lo que cambia |
-| Cambio de interfaz | Una pantalla que cambia de un modo que Carlos tiene que ver | Paso 2 |
-| Funcionalidad nueva | Algo que no existe, que toca más de un capítulo o lleva más de un día | Los nueve pasos |
+| Cambio de regla | Una regla nueva o distinta en un capítulo que existe | Etapa 1 y 3, solo en lo que cambia |
+| Cambio de interfaz | Una pantalla que cambia de un modo que Carlos tiene que ver | Etapa 2b, solo esa pantalla |
+| Funcionalidad nueva | Algo que no existe, que toca más de un capítulo o lleva más de un día | Las etapas 1 a 4, solo para eso |
 
 Ante la duda, vale el más grande.
 
@@ -340,8 +327,8 @@ la documentación funcionen (ADR-016). No se sube nada que no pase los controles
 | Solo archivos `.md` | `pnpm links && pnpm secrets` |
 | Cualquier otro archivo (código, configuración, `package.json`, `.github/`, imágenes) | `pnpm check` entero |
 
-El manual está en pausa: `pnpm check` no lo arma ni compara sus capturas (`pnpm manual`, `pnpm
-manual:check`), y ningún agente saca capturas del manual hasta que Carlos lo pida. El resto de
+El manual es de la etapa 5: hasta entonces `pnpm check` no lo arma ni compara sus capturas (`pnpm
+manual`, `pnpm manual:check`), y ningún agente saca capturas del manual hasta que Carlos lo pida. El resto de
 `pnpm check` no lee la documentación. GitHub corre `pnpm check` entero en cada subida
 igual. Las pruebas de punta a punta corren antes de cerrar un módulo.
 

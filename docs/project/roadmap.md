@@ -1,11 +1,21 @@
 # Plan del proyecto
 
-Lo previsto, por etapa y por módulo. Cada módulo se construye entero (reglas, pantallas, diseño,
-código, pruebas y manual) y se cierra cuando Carlos lo prueba; recién entonces empieza el
-siguiente. Este archivo es la fuente de verdad de las tareas: los issues de
-GitHub no se usan.
+Lo previsto, por etapa y por módulo. Lo que falta se hace en las etapas de trabajo de la
+constitución («Las etapas del proyecto»): el análisis de todo, la maqueta de todo, el diseño técnico
+de todo y la construcción por entregas. Este archivo es la fuente de verdad de las tareas: los issues
+de GitHub no se usan.
 
-## Etapas
+## Etapas de trabajo
+
+| Etapa | Qué abarca | Estado |
+|---|---|---|
+| 1. Análisis | Las reglas y las pantallas de los módulos y las etapas de módulos que no tienen reglas aprobadas (abajo, «Módulos, en orden») | En curso: el alcance, que decide Carlos |
+| 2. Diseño gráfico | Las tres versiones de todas las pantallas, salvo la entrada; la maqueta final | Pendiente |
+| 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas | Pendiente |
+| 4. Construcción | Las entregas, en el orden que fije Carlos, empezando por el recorrido del mostrador; la interfaz nueva de lo que ya está hecho | Pendiente |
+| 5. Manual y despliegue | El manual de toda la aplicación y las instrucciones de despliegue | Pendiente |
+
+## Etapas del producto
 
 | Etapa | Qué pasa | Termina cuando |
 |---|---|---|
@@ -147,9 +157,8 @@ paralelo»).
   `pnpm check`). Lo que queda de la revisión (`docs/technical/ui-separation-review.md`) sigue en
   T137 (la navegación sobre los roles de accesibilidad) y en T138 («Algo salió mal», que lee la
   página, y la actividad que mira el vínculo en cada pestaña).
-- [ ] T135 [carlos] La interfaz gráfica, al final, cuando esté toda la funcionalidad: los pasos 2,
-  2b y 9 de todos los módulos (maquetas y manual), con vistas nuevas sobre la misma lógica. Depende
-  de T134.
+- [ ] T135 [carlos] La interfaz gráfica de toda la aplicación: las etapas de trabajo 2 (la maqueta)
+  y 4 (ponerla, con vistas nuevas sobre la misma lógica). Depende de T134.
 - [x] T136 [agente] El redondeo nuevo (06 · R3.2 y R3.6, 00 · R8.2): los pasos de $ 0,05 a
   $ 10.000 con un 1 o un 5, «sin redondeo» como un centavo y los precios con los decimales del
   paso. Hoy la lista es la vieja. Con 07a, que es donde se ven los precios.

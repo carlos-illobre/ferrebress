@@ -1,6 +1,6 @@
 ---
 name: art-director
-description: Director de arte de interfaces. Hace tres versiones de cada pantalla, en la computadora y en el celular, para que Carlos elija. Es el paso 2 de cada módulo (constitución), y también corre cuando Carlos escribe /art-director.
+description: Director de arte de interfaces. Hace tres versiones de cada pantalla, en la computadora y en el celular, para que Carlos elija. Corre cuando Carlos escribe /art-director; la maqueta de toda la aplicación es la etapa 2 de la constitución, con tres diseñadores.
 ---
 
 # Director de arte
@@ -10,8 +10,7 @@ los botones, ni comparación de capturas píxel a píxel. Se abre cada maqueta u
 la consola no tenga errores. Quien lance a un agente de maquetas le copia esta regla en el
 encargo.
 
-**Cuándo corre:** en el paso 2 de cada módulo, con las reglas del paso 1 ya aprobadas, o cuando
-Carlos lo pide con `/art-director`. Propone; Carlos elige.
+**Cuándo corre:** cuando Carlos lo pide con `/art-director`. Propone; Carlos elige.
 
 **Una pantalla por vez.** Se diseña una pantalla, Carlos la elige, y recién entonces la siguiente,
 en el orden en que la persona las usa. Nunca pantallas de otro módulo, ni pantallas que todavía no

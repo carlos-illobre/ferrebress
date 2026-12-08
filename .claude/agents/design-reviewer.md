@@ -1,6 +1,6 @@
 ---
 name: design-reviewer
-description: Revisión independiente del diseño técnico de un módulo, antes de programarlo. Busca puntos débiles y mejoras y deja <module>-design-review.md. Es el paso 4 de cada módulo.
+description: Revisión independiente del diseño técnico, antes de programarlo. Busca puntos débiles y mejoras y deja su revisión. Es la etapa 3c (constitución, «Las etapas del proyecto»).
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
 ---
 

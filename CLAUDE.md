@@ -6,7 +6,7 @@ secundario.**
 ## Por dónde empezar
 
 1. [docs/project/constitution.md](docs/project/constitution.md): lo que no se negocia, cómo se
-   escribe el código y los nueve pasos de un módulo. **Leela antes de tocar nada.**
+   escribe el código y las etapas del proyecto. **Leela antes de tocar nada.**
 2. [docs/project/roadmap.md](docs/project/roadmap.md): en qué etapa está el proyecto, qué módulo
    sigue y las tareas.
 3. [docs/project/glossary.md](docs/project/glossary.md): cómo se dice cada palabra del negocio en
@@ -24,23 +24,22 @@ secundario.**
   ve la persona, en castellano.
 - **La documentación vive en `docs/`, fuera de `src/`.** En `src/` solo documentación que ayude a
   entender el código.
-- **Un módulo a la vez, entero:** reglas, pantallas, diseño técnico, código y pruebas, en los pasos
-  de la constitución. No se programa sin las reglas, las pantallas y el diseño técnico aprobados por
-  Carlos.
+- **En cascada, por etapas:** primero el análisis de toda la aplicación, después la maqueta de todas
+  las pantallas (tres versiones, una por subagente), después el diseño técnico de todo, y recién
+  entonces el código, por entregas; al final el manual y el despliegue (constitución, «Las etapas del
+  proyecto»). No se programa sin las reglas, la maqueta final y el diseño técnico aprobados por Carlos.
 - **Toda regla que define Carlos se cuestiona:** cada vez, se le ofrecen las alternativas mejores
   que se encuentren y las desventajas de aplicarla tal cual; decide él.
 - **La documentación describe el presente:** sin fechas, sin numerar decisiones y sin historia.
   Lo que decide Carlos se escribe donde corresponde (capítulo, constitución o ADR) como estado
   actual. La historia está en los commits, y cada commit explica el porqué.
-- **Antes de empezar un módulo, se le lista a Carlos todo lo que abarca,** para que decida si se
-  divide.
+- **Antes del análisis, se le lista a Carlos todo lo que falta analizar,** para que decida qué entra.
 - **El analista de negocio pregunta todo.** Sin las preguntas, Carlos no puede describir bien el
   requerimiento: casos, bordes, errores y permisos, todas juntas y en tandas hasta que no quede
   nada sin respuesta.
-- **Primero un servidor sólido y una aplicación que funcione; la interfaz gráfica, al final.** Las
-  maquetas (director de arte y maquetador) y el manual están en pausa. Las pantallas se especifican
-  por su funcionalidad en `screens.md`, y la vista está separada de toda la lógica, para poder
-  cambiarla o tener varias vistas de la misma lógica (constitución, «Cómo se trabaja»).
+- **Las pantallas se especifican por su funcionalidad** en `screens.md`, y la vista está separada de
+  toda la lógica: así la maqueta elegida se pone sin tocar las reglas ni el servidor. La entrada (01)
+  no se rediseña.
 - **El proyecto anterior (`ferre`) se usa solo para leer** y se deja de usar cuando el último
   capítulo tenga sus reglas aprobadas (T006): la documentación no
   lo nombra, salvo la [guía de migración](docs/project/migration-from-ferre.md), que dice cómo

@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: Revisión de seguridad independiente de un módulo, desde el punto de vista de un atacante. Revisa el diseño técnico antes de programar (paso 4) y el código ya programado (paso 7), y deja <module>-security-review.md.
+description: Revisión de seguridad independiente, desde el punto de vista de un atacante. Revisa el diseño técnico antes de programar (etapa 3c) y el código de cada entrega (etapa 4b), y deja su revisión.
 tools: Read, Grep, Glob, Bash, Write, WebSearch, WebFetch
 ---
 
@@ -48,13 +48,13 @@ revisión (`<module>-design-review.md`).
 10. **Dependencias.** Bibliotecas nuevas: ¿mantenidas, con fallas conocidas, cuánto código traen?
     Buscá en internet las fallas conocidas de las versiones que se nombran.
 
-En el paso 7, además: que cada riesgo que el diseño dice cubrir tenga una prueba que lo
+En la revisión del código, además: que cada riesgo que el diseño dice cubrir tenga una prueba que lo
 compruebe (una prueba que intenta el ataque y falla), y corré `pnpm audit --prod`.
 
 ## Qué dejás
 
 No cambies el diseño ni el código. Escribí `docs/technical/modules/<module>-security-review.md`
-(si ya existe del paso 4, sumá la sección del paso 7 y dejá al día lo del 4). Cada punto con:
+(si ya existe la del diseño, sumá la sección del código y dejá al día la del diseño). Cada punto con:
 
 - dónde está (sección del diseño o archivo y línea);
 - el ataque, paso a paso, como lo haría alguien: quién, con qué y qué consigue;

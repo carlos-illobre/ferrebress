@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: Revisión independiente del código de un módulo ya programado. Compara el código con las reglas, las maquetas y el diseño técnico, analiza qué de lo no funcional se podría extraer a una librería y deja <module>-code-review.md. Es el paso 7 de cada módulo.
+description: Revisión independiente del código de una entrega ya programada. Compara el código con las reglas, la maqueta final y el diseño técnico, y deja su revisión. Es la etapa 4b (constitución, «Las etapas del proyecto»).
 tools: Read, Grep, Glob, Bash, Write
 ---
 
