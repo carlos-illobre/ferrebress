@@ -16,12 +16,12 @@ de Carlos.
 - **Un aviso lleva** el texto, obligatorio; la captura de la pantalla, que se ve antes de mandar y se
   puede quitar; hasta 3 fotos, de la galería, de la cámara o pedidas al celular (03); y, con «Algo
   anda mal», los últimos pasos. La versión, el dispositivo y la pantalla van solos.
-- **La captura tapa** lo que pide «Ver costos» y los datos de clientes; la persona la ve ya tapada
+- **La captura tapa** lo que pide «Ver costos» y los datos de clientes (también DNI, domicilio, correo y nota); la persona la ve ya tapada
   antes de mandarla. Vale también para la del aviso de «Algo salió mal» (00 · R9).
 - **«Me frena el trabajo»:** quien manda lo puede marcar, y esos van primero.
 - **Manda cualquiera con sesión,** sin permiso.
 - **Sin conexión,** el aviso se guarda en el dispositivo, tenga o no prendido «Trabajar sin conexión»,
-  y sale solo al volver. Si se toca «Salir»
+  cifrado, y sale solo al volver. Si se toca «Salir»
   antes, queda guardado y sale cuando esa persona vuelve a entrar (15).
 - **Un error en la entrada, sin sesión,** queda guardado y sale la primera vez que alguien entra en
   ese dispositivo. Sin sesión no se manda nada.

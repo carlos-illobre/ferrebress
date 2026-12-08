@@ -36,7 +36,7 @@ la pantalla se pone gris y solo deja salir o mandar un aviso de error o de mejor
 | 09 · Stock | Ajustar («Hay N», «Sacar N»), cerrar un fallado, cambiar un mínimo y ver la historia del stock | No | Ajustar cambia un número que vale para todos y lo tiene que ver el servidor en el momento |
 | 10 · Vender | Vender, cobrar con cualquier medio (también en cuenta corriente) y dejar en espera | Sí, hasta el tope de horas (15 · R4.3) | El mostrador no para; el servidor revisa al volver (10 · R8) |
 | 10 · Vender | Anular, corregir y cambiar una venta que el dispositivo tiene | Sí | Es atender al cliente; si otro dispositivo tocó la misma venta, se aplica lo primero y lo segundo va a «Hecho sin conexión», donde lo decide una persona (15 · R8.3) |
-| 10 · Vender | Anotar «No llevó» | Sí | Se anota en el momento, con el cliente adelante |
+| 10 · Vender | Anotar «No llevó» | Sí; pasarlo a «Para comprar» y mirar «Lo que no se vendió», no | Se anota en el momento, con el cliente adelante; lo demás está en el servidor |
 | 10 · Vender | La factura de una venta hecha sin conexión | La venta sí; la factura se emite sola al volver, con la fecha de la venta (10 · R10.8) | La emite ARCA; no hay talonario en papel |
 | 10 · Vender | Cambiar un margen, buscar con una foto, «Pasar a la caja», una devolución sin llevarse otra cosa, el cambio sin la venta, los presupuestos, los pedidos de clientes, mandar la factura, traer los datos del padrón, «Ventas del día» de los demás y «Lo que no se vendió» | No | Cambian o leen cosas que están en el servidor o en un servicio de afuera (10 · R8.6) |
 | 11 · Compras | Recibir mercadería a mano, sin pedido | Sí | Es atender al proveedor; el stock y la comparación con la lista los resuelve el servidor al llegar (11 · R11) |

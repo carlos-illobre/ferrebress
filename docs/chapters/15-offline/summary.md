@@ -13,7 +13,8 @@ pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobaci�
   solo con el permiso (al instalar, el rol Administrador). En el celular, solo si la huella está
   vinculada (sin ella, apagada y dice por qué); la computadora no pide huella y no deja entrar sin
   conexión. Se apaga sola si la cuenta se da de baja o pierde el permiso (R1).
-- **Entrar sin conexión:** con la huella, solo la cuenta vinculada a ese celular, si estaba activa
+- **Entrar sin conexión:** con la huella (las horas se cuentan con el tiempo medido en el celular,
+  no con su reloj), solo la cuenta vinculada a ese celular, si estaba activa
   en el último contacto, hasta 24 horas después de ese contacto y no si la sesión se cerró desde
   otro dispositivo (R2).
 - **Al volver la conexión:** el servidor revisa la prueba de la huella; si pasa, se sigue sin volver
@@ -76,6 +77,8 @@ pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobaci�
 - **Lo hecho por alguien dado de baja,** o desde un celular denunciado, queda sin aplicar hasta que
   quien tiene «Revisar las anomalías» lo acepta o lo rechaza (nadie decide lo propio), de a uno o todo el envío junto. Lo aceptado se aplica y se
   factura en ese momento, con la fecha de la venta.
+- **En espejo y sin internet,** si solo uno de los dos dispositivos tiene la opción, lo hecho se
+  guarda en ese y sale por ese.
 - **«Salir» con cosas sin mandar** avisa cuántas hay y deja salir: quedan guardadas y cifradas, y se
   mandan cuando esa persona vuelve a entrar en ese dispositivo con conexión. Lo mismo si la sesión
   vence.

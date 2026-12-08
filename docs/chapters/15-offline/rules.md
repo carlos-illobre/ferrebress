@@ -47,9 +47,12 @@ se cierra y lo hecho queda sin aplicar hasta que lo decide quien revisa las anom
     sesión;
   - la última sesión de ese celular no la cerró otro dispositivo (01 · R3.5): alguien la cerró a
     propósito, así que pide conexión. Después de «Salir» o de una sesión vencida, sí entra.
-- **R2.3** La hora la pone el reloj del celular. Si marca una hora anterior a la más alta que vio
-  la aplicación (con 5 minutos de margen por los ajustes de hora del celular), se toma como
-  vencido: atrasar el reloj no da más tiempo, tampoco a una sesión ya abierta sin conexión.
+- **R2.3** Las horas se cuentan con el tiempo medido en el celular desde el último contacto, con
+  el mismo cronómetro de R7.6, y no con su reloj: cambiarle la hora al celular no da más tiempo ni
+  lo quita, tampoco a una sesión ya abierta sin conexión. Si la medición se perdió (por ejemplo, el
+  celular se apagó después del último contacto), se cuenta con el reloj; y si el reloj marca una
+  hora anterior a la más alta que vio la aplicación (con 5 minutos de margen por los ajustes de
+  hora del celular), se toma como vencido.
 - **R2.4** Si no cumple R2.2 o R2.3, la entrada queda como sin la opción: todo apagado y «Para
   entrar hace falta internet» (01 · R2.8).
 - **R2.5** Sin conexión, la huella la verifica el lector del celular, y la aplicación comprueba que
@@ -74,8 +77,8 @@ se cierra y lo hecho queda sin aplicar hasta que lo decide quien revisa las anom
 - **R3.2** Si algo no pasa, aparece la entrada encima de lo que había, sin borrarlo, con «No se
   pudo confirmar tu entrada sin conexión» y debajo «Entrá de nuevo para seguir donde estabas.».
   Si la cuenta fue dada de baja, dice lo mismo que una no autorizada (01 · R1.3).
-- **R3.3** Queda en la auditoría (capítulo 05) que la persona entró sin conexión, a qué hora según
-  el celular, cuándo se confirmó según el servidor, o por qué no se confirmó.
+- **R3.3** Queda en la auditoría (capítulo 05) que la persona entró sin conexión, a qué hora (la
+  hora se saca como la de todo lo hecho sin conexión, R7.6), cuándo se confirmó según el servidor, o por qué no se confirmó.
 
 ## Escenarios
 
@@ -103,8 +106,9 @@ se cierra y lo hecho queda sin aplicar hasta que lo decide quien revisa las anom
   conexión».
 - **E08** **Dado** la opción prendida y el último contacto hace 25 horas, **cuando** se abre la
   entrada sin conexión, **entonces** todo está apagado y dice «Para entrar hace falta internet».
-- **E09** **Dado** la opción prendida y el reloj del celular atrasado a antes del último contacto,
-  **cuando** se abre la entrada sin conexión, **entonces** todo está apagado.
+- **E09** **Dado** la opción prendida, un celular que se apagó después del último contacto y su
+  reloj atrasado a antes de ese contacto, **cuando** se abre la entrada sin conexión, **entonces**
+  todo está apagado.
 - **E10** **Dado** la última sesión cerrada desde otro dispositivo, **cuando** se abre la entrada sin
   conexión, **entonces** todo está apagado.
 - **E11** **Dado** la persona salió con «Salir», **cuando** vuelve a entrar sin conexión antes de las
@@ -185,14 +189,14 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
   capítulos que no están en R4.1. Sin conexión se ve gris, con lo último que se vio (00 · R4.4).
 - **R4.3** **Hasta el tope de horas:** se puede trabajar sin conexión mientras pasen menos de las
   horas que fija Administración desde el último contacto con el servidor (R2.2; 06 · R11.1; de
-  arranque, 24). Son las mismas horas, con la misma cuenta y la misma regla del reloj (R2.3), para
-  entrar y para trabajar.
+  arranque, 24). Son las mismas horas, contadas igual, con el tiempo medido en el dispositivo y
+  no con su reloj (R2.3), para entrar y para trabajar, en el celular y en la computadora.
 - **R4.4** **Pasado el tope, solo se ve:** lo de R4.1 se pone gris, con «Pasaron 24 horas sin
   conexión: para seguir hace falta internet», y lo que estaba a medio hacer (una venta sin cobrar)
   queda en la pantalla, sin perderse. Lo que ya estaba hecho y sin mandar sigue guardado.
 - **R4.5** **Un dispositivo sin la opción prendida no guarda nada:** sin conexión, todo se pone
   gris y solo deja salir (00 · R4.4). La única excepción es el aviso de error o de mejora, que se
-  guarda en cualquier dispositivo (12 · R4.1).
+  guarda en cualquier dispositivo, cifrado (12 · R4.1, R4.5).
 - **R4.6** **Sin conexión se ve lo último que el dispositivo conoció,** con su hora: el stock (09),
   el saldo de un cliente (13), las ventas del día y la caja de los demás (R10.2).
 
@@ -278,8 +282,8 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
     servidor, o posterior a la hora en que llegó), se toma la hora de llegada, con la misma marca,
     y suma una anomalía (R8.1).
 - **R7.7** **La factura de una venta hecha sin conexión se emite al volver,** sola, con la fecha de
-  la venta (10 · R10.8). Si ARCA ya no acepta esa fecha, va a las anomalías y la resuelve una
-  persona (10).
+  la venta (10 · R10.8). Si ARCA ya no acepta esa fecha, va a las anomalías, y desde ahí quien
+  puede anular la venta emite la factura con la fecha del día (10).
 - **R7.8** **«Salir» con cosas sin mandar** avisa cuántas hay («Tenés 3 cosas sin mandar. Quedan
   guardadas en este dispositivo y se mandan cuando vuelvas a entrar acá con internet.») y deja
   salir. Quedan guardadas y cifradas, y se mandan cuando esa persona vuelve a entrar en ese
@@ -287,7 +291,9 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
   las manda.
 - **R7.9** **Con el celular y la computadora vinculados y sin internet,** el espejo sigue mientras
   dure la conexión directa (03 · R3). Lo que se hace queda guardado, una sola vez, en el
-  dispositivo donde se confirmó, y sale por ese.
+  dispositivo donde se confirmó, y sale por ese. Si solo uno de los dos tiene la opción prendida,
+  se trabaja igual desde cualquiera de los dos, y lo hecho queda guardado en el que la tiene y
+  sale por ese. Si no la tiene ninguno, no se guarda nada (R4.5).
 
 ## 8. Lo que revisa el servidor
 
@@ -299,7 +305,8 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
     o que quedó debajo del costo, y una venta sobre el límite de la cuenta (10 · R8, 13); un
     cliente del alta rápida cuyo teléfono ya existía (13); una venta, un cobro de cuenta corriente
     o un retiro, gasto o ingreso de la caja que llega después del cierre de su caja: cuenta en esa
-    caja y el cierre queda marcado (14); una hora imposible (R7.6).
+    caja y el cierre queda marcado «con ventas que llegaron después», que es el nombre de la
+    marca también para cobros y movimientos (14); una hora imposible (R7.6).
   - **No pasa:** no se aplica, y queda en la anomalía «Hecho sin conexión» (R11) hasta que alguien
     la acepta o la rechaza.
 - **R8.2** **No pasa:**
@@ -420,8 +427,9 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 - **E26** **Dado** la opción prendida y el último contacto hace 25 horas, con una venta a medio
   hacer, **cuando** se mira Vender, **entonces** está gris, dice que hace falta internet, y la
   venta a medio hacer y lo que estaba sin mandar siguen ahí.
-- **E27** **Dado** E22 y el reloj del dispositivo atrasado a antes del último contacto, **cuando**
-  se quiere cobrar, **entonces** no se puede: cuenta como pasado el tope.
+- **E27** **Dado** E22, un dispositivo que perdió la medición del tiempo y su reloj atrasado a
+  antes del último contacto, **cuando** se quiere cobrar, **entonces** no se puede: cuenta como
+  pasado el tope.
 - **E28** **Dado** un dispositivo sin la opción, **cuando** se queda sin conexión, **entonces**
   todo se pone gris, no se guarda nada, y solo se puede salir o mandar un aviso de error o mejora.
 
@@ -591,6 +599,19 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
   quien contó ve un aviso con los tres productos, que se va con «Entendido».
 - **E84** **Dado** un cobro de cuenta corriente en efectivo hecho sin conexión el lunes y la caja
   del lunes ya cerrada, **cuando** llega el martes, **entonces** cuenta en la caja del lunes, ese
-  cierre queda marcado y hay una anomalía (14).
+  cierre queda marcado «con ventas que llegaron después» y hay una anomalía (14).
 - **E85** **Dado** E22 y una venta armada que el cliente no lleva, **cuando** se toca «No llevó»,
   **entonces** queda anotado con «Sin mandar» y sale solo al volver la conexión.
+- **E86** **Dado** la opción prendida, el último contacto hace 3 horas según el tiempo medido y el
+  reloj del celular cambiado a dos días antes o dos días después, **cuando** se abre la entrada
+  sin conexión, **entonces** la huella está prendida y dice hasta cuándo se puede entrar, igual
+  que en E06; **cuando** el tiempo medido llega a las 24 horas, **entonces** todo se apaga, marque
+  lo que marque el reloj.
+- **E87** **Dado** una entrada sin conexión hecha 2 horas después del último contacto según el
+  tiempo medido, **cuando** vuelve la conexión y se confirma, **entonces** en la auditoría figura
+  la hora del servidor de ese contacto más 2 horas, no la del reloj del celular.
+- **E88** **Dado** el celular con la opción prendida y la computadora sin ella, vinculados y sin
+  internet, con la conexión directa, **cuando** se cobra una venta en la computadora, **entonces**
+  queda guardada una sola vez, en el celular, y sale por el celular al volver la conexión.
+- **E89** **Dado** el celular y la computadora vinculados y sin internet, ninguno con la opción,
+  **cuando** se quiere cobrar, **entonces** no se puede: todo está gris y no se guarda nada.

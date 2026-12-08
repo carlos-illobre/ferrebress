@@ -80,7 +80,7 @@ de Carlos.
 
 - **R3.1** **La captura tapa** todo lo que pide «Ver costos» (los costos, los márgenes, los
   proveedores y los precios que dejan sacarlos, 00 · R9.4) y los datos de clientes (nombre,
-  teléfono, CUIT, saldo). Se tapa siempre, también si quien avisa tiene «Ver costos»: la captura la
+  teléfono, CUIT, DNI, domicilio, correo, nota y saldo). Se tapa siempre, también si quien avisa tiene «Ver costos»: la captura la
   va a ver quien atiende y quien programa.
 - **R3.2** **La persona ve la captura ya tapada antes de mandar,** y la puede quitar. Lo que se
   manda es lo que vio: la captura sin tapar no sale del dispositivo. Vale también para la captura
@@ -110,7 +110,10 @@ de Carlos.
   primera vez que alguien entra en él. Llega como un error sin aviso (R5), con la marca «En la
   entrada»: no es de quien entró. Sin sesión no se manda nada al servidor.
 - **R4.5** **Lo guardado sin mandar ya está tapado** (R3.1): en el dispositivo no queda la captura
-  original.
+  original. **Y va cifrado:** en un dispositivo con «Trabajar sin conexión», como todo lo que ese
+  dispositivo guarda (15 · R6.7); en uno sin la opción, celular o computadora, con una clave que
+  el servidor le da a esa persona cuando entra, así que sin entrar como ella no se puede leer. El
+  error de la entrada (R4.4) no lleva datos de nadie y se guarda sin esa clave.
 
 ## 5. Los errores que nadie avisa
 
@@ -271,8 +274,9 @@ de Carlos.
 - **E21** **Dado** una persona con «Ver costos» mirando la ficha de un producto con su costo y su
   margen, **cuando** toca «Avisar», **entonces** la captura que ve tiene tapados el costo, el
   margen, el proveedor y los precios que dejan sacarlos.
-- **E22** **Dado** una pantalla con el nombre, el teléfono y el saldo de un cliente, **cuando** se
-  toca «Avisar», **entonces** la captura que se ve tiene tapados los tres.
+- **E22** **Dado** una pantalla con el nombre, el teléfono, el CUIT, el DNI, el domicilio, el
+  correo, la nota y el saldo de un cliente, **cuando** se toca «Avisar», **entonces** la captura
+  que se ve los tiene tapados a todos.
 - **E23** **Dado** un aviso con captura, **cuando** se la quita y se manda, **entonces** el aviso
   llega sin captura.
 - **E24** **Dado** un aviso mandado con captura, **cuando** se mira lo que recibió el servidor,
@@ -392,3 +396,6 @@ de Carlos.
   volver la conexión.
 - **E66** **Dado** un aviso ya mandado, **cuando** su autor intenta por fuera de la pantalla
   cambiarle el texto o borrarlo, **entonces** el servidor lo rechaza y el aviso no cambia.
+- **E67** **Dado** un aviso sin mandar guardado en un dispositivo sin «Trabajar sin conexión»,
+  **cuando** alguien lee lo guardado sin entrar como quien lo escribió, **entonces** no puede leer
+  el texto, la captura ni las fotos.

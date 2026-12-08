@@ -9,7 +9,7 @@
 
 Qué se tiene que poder hacer en cada pantalla, por su funcionalidad; las reglas, en
 [rules.md](rules.md). Valen en el celular y en la computadora, con las mismas reglas; se espejan
-con los dos vinculados (R7.9). **Maqueta:** se diseña en la etapa 2, salvo donde se dice otra
+con los dos vinculados; si solo uno tiene la opción, lo hecho se guarda en ese (R7.9). **Maqueta:** se diseña en la etapa 2, salvo donde se dice otra
 cosa.
 
 | # | Pantalla | Qué se tiene que poder hacer | Maqueta |
