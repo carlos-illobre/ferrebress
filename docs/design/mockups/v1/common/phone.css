@@ -150,10 +150,10 @@ img { display: block; max-width: 100%; }
 /* La acción principal, fija abajo y arriba del menú (lenguaje visual: .barra-accion) */
 .ph-actionbar { position: relative; z-index: 7; padding: 10px var(--pad) 10px; background: rgba(255, 255, 255, .94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow-up); border-radius: 20px 20px 0 0; }
 .ph-actionbar:empty { display: none; }
-/* El menú de abajo: las seis partes (00 · R1.1); con menos permisos, las que se ven ocupan el ancho */
+/* El menú de abajo: las cinco partes (00 · R1.1); la elegida, en pino; con menos permisos, las que se ven ocupan el ancho */
 .ph-nav { position: relative; z-index: 8; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: calc(var(--nav-h) + var(--home-bar)); padding-bottom: var(--home-bar); background: var(--surface); border-top: 1px solid var(--border); }
 .ph-actionbar + .ph-nav { border-top-color: transparent; }
-.nav-part { position: relative; min-width: 0; display: grid; justify-items: center; align-content: center; gap: 3px; color: var(--text-2); font-size: 11.5px; font-weight: 650; letter-spacing: .005em; }
+.nav-part { position: relative; min-width: 0; display: grid; justify-items: center; align-content: center; gap: 3px; color: var(--text-2); font-size: 12.5px; font-weight: 650; letter-spacing: .005em; }
 .nav-part .pip { position: relative; display: grid; place-items: center; width: 50px; height: 30px; border-radius: 15px; transition: background-color var(--time) var(--ease), transform var(--time-micro) var(--ease); }
 .nav-part:active .pip { transform: scale(.92); }
 .nav-part.is-active { color: var(--pine); font-weight: 800; }

@@ -318,9 +318,8 @@ las hechas se anotan en `phone/ready.js`. Las piezas, a la vista, en `common/pho
   Reusa sin cambios `icons.js`, `photos/`, las fuentes, `stock-adjust.js` y `whatsapp.js`; los
   íconos que faltaban van en `phone-frame.js` (`EXTRA_ICONS`).
 - **Paleta:** la de «Mostrador». El naranja de acción, una sola vez por pantalla (Cobrar, Listo,
-  Revisar y cerrar, Abrir WhatsApp). Lo elegido del menú de abajo va en pino, en una píldora suave,
-  no en naranja como dice el lenguaje visual: con el naranja en Cobrar, dos naranjas juntos a un
-  centímetro se pelean (ver «Reglas que no ayudan»). Los medios de pago, con su color fijo.
+  Revisar y cerrar, Abrir WhatsApp). Lo elegido del menú de abajo va en pino, en una píldora suave
+  (lenguaje visual, «Menú de abajo»), para no competir con el naranja de Cobrar. Los medios de pago, con su color fijo.
 - **Letra:** Manrope. Cuerpo y renglones a 16 px (los campos también: así el teléfono no agranda la
   página al tocarlos); detalle a 14; título grande de 28 que se achica en la barra al bajar; totales
   de 28 a 40. Números con tabulares, pesos con punto de miles y el «$» pegado con espacio duro.
@@ -359,9 +358,12 @@ las hechas se anotan en `phone/ready.js`. Las piezas, a la vista, en `common/pho
   desvincular; lo pendiente, una por una). Debajo, las pestañas de la parte, que se corren de costado
   si no entran, con sus números. Una pantalla de segundo nivel (el conteo) muestra «‹ Conteos» en
   lugar de las pestañas.
-- **Abajo:** el menú de 00 · R1.2 con sus **seis partes**: Vender · Caja · Catálogo · Depósito ·
-  Negocio · Más, cada una con su número (Vender sin número, R1.9). Una parte sin nada que la persona
-  pueda ver no aparece (el vendedor ve cinco: no tiene Caja). Tocar la parte en la que se está sube
+- **Abajo:** el menú de 00 · R1.1 con sus **cinco partes**: Vender · Catálogo · Depósito · Negocio ·
+  Más, a 12,5 px, cada una con su número (Vender sin número, R1.9). Caja y Cierres son las dos
+  últimas pestañas de Vender (Vender · Ventas del día · Presupuestos · Pedidos de clientes · Caja ·
+  Cierres), con los mismos ids (`cash-register`, `register-closings`); una pantalla que todavía
+  diga `data-part="cash"` se muestra en Vender. Una parte o pestaña sin nada que la persona pueda
+  ver no aparece (el vendedor no ve Caja ni Cierres). Tocar la parte en la que se está sube
   al principio.
 - **Más** es una hoja: la persona arriba (sus iniciales, su nombre, cómo entró, sus roles), las
   opciones de Más con sus números («Manual», «Pronto») y, al pie, «Avisar» y «Salir». Salir con
@@ -412,7 +414,7 @@ las hechas se anotan en `phone/ready.js`. Las piezas, a la vista, en `common/pho
   su ficha; sin ninguno, «Ningún producto tiene el código…» y «Cargarlo a un producto», que pone la
   lista en «Elegí a qué producto cargarle el código…»). **La ficha** ocupa la pantalla: la foto
   (tocarla la agranda; «Sacar otra foto» y «Elegir de la galería», con su avance), el nombre, el
-  precio con el margen y «Así se calcula» **plegado** (R2.6), los cinco márgenes rápidos con el
+  precio con el margen y «Así se calcula» **desplegado**, como en la computadora (R2.6), que se pliega tocándolo, los cinco márgenes rápidos con el
   precio que darían y «Otro», el stock con «Hay N» y «Sacar N» (la hoja de `stock-adjust.js`), el
   sector, el mínimo y «Viene de a», los datos (código de barras, unidad, IVA), los proveedores (el
   «…» de cada uno: ponerlo en uso, ver el proveedor, «Separar»), «Historia» y «Unir con…». Unir se
@@ -428,31 +430,20 @@ las hechas se anotan en `phone/ready.js`. Las piezas, a la vista, en `common/pho
   teclado de números, y si ya estaba contado, «Ya contaste 8» / «Ana ya contó 3» con «Sumar» y
   «Reemplazar» y lo que queda. De otro sector: «Está en Pinturería, y ya se contó ahí», sin la
   cantidad (R4.12), con «Pasarlo acá». Contar escaneando suma 1 por lectura y muestra cuánto lleva;
-  un código desconocido ofrece «Encontrado sin producto». Corregir y quitar, en el «…» del renglón;
+  un código desconocido ofrece «Encontrado sin producto», y el «…» del conteo también, para anotar
+  con una descripción lo que no tiene código (R4.8). Corregir y quitar, en el «…» del renglón;
   descartar, en el «…» del conteo. Sin conexión, se sigue contando y lo nuevo queda «Pendiente»;
   revisar y descartar se apagan. Estados: sector vacío, renglones perdidos al volver la conexión.
 
 ### Reglas que no ayudan en el celular
 
-- **Seis partes en el menú de abajo** (00 · R1.1, con Caja aparte). Las guías de iOS y Android
-  piden de tres a cinco. Entran a 11,5 px, más chicos que lo cómodo, y Depósito con su número queda
-  justo. Se respetó. Propuesta: Caja como pestaña de Vender en el celular (el que cobra está ahí), o
-  Negocio dentro de Más para quien no es dueño.
-- **El lenguaje visual pinta de naranja la parte elegida del menú.** Con Cobrar naranja a un dedo,
-  compiten. Se usó pino; habría que corregirlo en el lenguaje visual.
 - **Vender tiene demasiadas acciones para una pantalla de teléfono:** cliente, espera,
   presupuesto, ítem libre, descuentos, no llevó, pasar a la caja, cobrar la cuenta. Todo lo
   secundario quedó en «…»; conviene que el análisis diga cuáles van a la vista en el celular.
 - **Los módulos compartidos con la computadora** («Hay N / Sacar N», WhatsApp) traen los textos
   largos de la computadora; en el celular deberían ir los resumidos (00 · R3.2). Hacen falta los
   dos juegos de textos en esos módulos.
-- **«Así se calcula» plegado en el celular** (07 · R2.6) obliga a un toque de más para lo que el
-  dueño más mira; se respetó. Propuesta: mostrar abierto solo el último paso (precio sin redondear y
-  redondeo).
 - **El conteo pide «Escanear», «Contar escaneando» y el buscador al alcance del pulgar** (16 ·
   pantalla 4), más «Revisar y cerrar»: son cuatro controles grandes abajo, y la lista se achica.
   Propuesta: «Contar escaneando» como forma de «Escanear» (mantener apretado), y «Revisar y cerrar»
   en el «…» cuando falta mucho por contar.
-- **«Encontrado sin producto» solo al leer un código desconocido** (16 · R4.6): lo que no tiene
-  código (una llave de paso suelta) no se puede anotar en el celular sin inventar un código.
-  Propuesta: ofrecerlo también al buscar sin resultados.

@@ -200,7 +200,7 @@
   function openFicha(p) {
     var pg = FB.page({ title: "", back: "Productos", right: '<button class="btn btn-icon sm btn-soft" data-act="ficha-more" aria-label="Más acciones del producto">' + FB.icon("ellipsis", "icon") + "</button>",
       body: '<div class="fc" data-fc></div>', onClose: function () { ficha = null; render(); } });
-    ficha = { p: p, page: pg, calcOpen: false };
+    ficha = { p: p, page: pg, calcOpen: true }; // 07 · R2.6: en el celular también arranca desplegado
     $('[data-act="ficha-more"]', pg.el).addEventListener("click", function () { fichaMenu(p); });
     paintFicha();
     if (S.race && p.id === "hammer") setTimeout(function () {

@@ -36,15 +36,15 @@
   Object.keys(EXTRA_ICONS).forEach(function (k) { if (window.ICONS && !window.ICONS[k]) window.ICONS[k] = EXTRA_ICONS[k]; });
 
   /* ---------------- El menú (00 · R1.1, R1.2) ----------------
-     En el celular las seis partes van abajo (Vender · Caja · Catálogo · Depósito · Negocio · Más); Más es una hoja con una sola lista, sin grupos, en el
+     En el celular las cinco partes van abajo (Vender · Catálogo · Depósito · Negocio · Más; Caja y Cierres, pestañas de Vender); Más es una hoja con una sola lista, sin grupos, en el
      mismo orden, y adentro el menú de la persona (R1.10). */
   var PARTS = [
     { id: "sell", name: "Vender", icon: "shopping-cart", tabs: [
       { id: "sale", name: "Vender", perm: "sell" },
       { id: "today-sales", name: "Ventas del día", perm: "sell" },
       { id: "quotes", name: "Presupuestos", perm: "sell" },
-      { id: "customer-orders", name: "Pedidos de clientes", perm: "sell" }] },
-    { id: "cash", name: "Caja", icon: "wallet", tabs: [                     // 00 · R1.1: parte propia, salió de Negocio
+      { id: "customer-orders", name: "Pedidos de clientes", perm: "sell" },
+      // 00 · R1.1: en el menú de cinco partes, Caja y Cierres son pestañas de Vender
       { id: "cash-register", name: "Caja", perm: ["closeRegister", "moveCash", "viewClosings", "adjustRegister"] },
       { id: "register-closings", name: "Cierres", perm: ["viewClosings", "adjustRegister"] }] },
     { id: "catalog", name: "Catálogo", icon: "tags", tabs: [
@@ -388,6 +388,7 @@
   }
   function buildFrame() {
     var body = document.body;
+    if (body.dataset.part === "cash") body.dataset.part = "sell"; // Caja ya no es una parte: va en Vender
     var part = partOfScreen(body) || PARTS[0];
     var screenId = body.dataset.screen;
     var activeTab = body.dataset.tab || screenId;

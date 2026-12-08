@@ -211,9 +211,9 @@
     });
   }
 
-  /* ---------------- Encontrado sin producto (R4.6, R4.8): solo cuando se lee un código que no es de nadie ---------------- */
+  /* ---------------- Encontrado sin producto (R4.6, R4.8): al leer un código que no es de nadie, o desde el «…» del conteo ---------------- */
   function found(code) {
-    var body = FB.h('<div class="stack-lg"><div class="notice">' + FB.icon("scan-barcode", "icon") + '<div class="grow">El código <b class="num">' + code + '</b> no es de ningún producto.</div></div>' +
+    var body = FB.h('<div class="stack-lg">' + (code ? '<div class="notice">' + FB.icon("scan-barcode", "icon") + '<div class="grow">El código <b class="num">' + code + '</b> no es de ningún producto.</div></div>' : '<p class="t-detail" style="margin:0">Lo que está en el estante y no está en el catálogo, aunque no tenga código.</p>') +
       '<div class="field"><label for="fd-d">Qué es</label><input id="fd-d" class="input" placeholder="Por ejemplo: llave de paso 1&quot; sin marca"><div class="error-text" data-e1 hidden></div></div>' +
       '<div class="field"><label for="fd-q">Cuántos hay</label><input id="fd-q" class="input num" inputmode="numeric" style="max-width:140px"><div class="error-text" data-e2 hidden></div><div class="help">No suma stock: al cerrar el conteo va a las anomalías.</div></div></div>');
     var s = FB.sheet({ title: "Encontrado sin producto", subtitle: SEC.name, icon: "circle-help", size: "tall", body: body, foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-primary" data-a="ok">Anotarlo</button>' });
@@ -267,6 +267,7 @@
     var off = FB.offline();
     FB.menu({ title: "Conteo de " + SEC.name, subtitle: counted().length + " de " + ROWS.length + " contados", items: [
       FB.can("adjustStock") ? { icon: "list-checks", label: "Revisar y cerrar", disabled: off, why: off ? "Necesita conexión" : null, onClick: review } : null,
+      { icon: "circle-help", label: "Encontrado sin producto", sub: "Anotar lo que no está en el catálogo", onClick: function () { found(null); } },
       { icon: "history", label: "Historial de conteos", onClick: function () { FB.go("count-history"); } },
       "sep",
       { icon: "trash-2", label: "Descartar el conteo", danger: true, disabled: off, why: off ? "Necesita conexión" : "Se pierde lo contado; el stock no cambia", onClick: discard }
