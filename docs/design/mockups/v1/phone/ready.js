@@ -1,1 +1,1 @@
-window.FB_READY = ["sale", "charge", "send-invoice", "products", "count"];
+window.FB_READY = ["sale", "charge", "send-invoice", "products", "count", "cash-register", "close-register", "register-closings", "overview", "business-sales", "business-purchases", "inventory", "expenses", "accountant"];

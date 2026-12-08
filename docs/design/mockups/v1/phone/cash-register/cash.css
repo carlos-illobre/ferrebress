@@ -1,0 +1,118 @@
+/* La caja en el celular (14 · pantallas 1 a 6): la caja abierta, cerrarla y los cierres. Lo demás es del kit. */
+
+/* Desde cuándo está abierta */
+.cr-since { display: flex; align-items: center; gap: 8px; margin: 0 2px 12px; font-size: 14px; font-weight: 600; color: var(--text-2); }
+.cr-since b { color: var(--ink); font-weight: 750; }
+
+/* Lo que debería haber: el número grande de la caja */
+.cr-hero { padding: 16px; display: grid; gap: 12px; }
+.cr-hero .lbl { font-size: 14px; font-weight: 700; color: var(--text-2); }
+.cr-hero .big { justify-self: start; text-align: left; border-radius: 10px; }
+.cr-hero .big .t-total { display: inline-block; }
+.cr-hero .flow { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border); padding-top: 10px; }
+.cr-hero .flow div { display: grid; gap: 1px; }
+.cr-hero .flow div + div { padding-left: 12px; border-left: 1px solid var(--border); }
+.cr-hero .flow span { font-size: 13px; font-weight: 650; color: var(--text-2); }
+.cr-hero .flow b { font-size: 15.5px; font-weight: 800; }
+.cr-hero .flow b.in { color: var(--success-text); }
+.explain { text-decoration: underline dotted var(--border-strong); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+/* Los medios electrónicos, hasta ahora: en dos columnas */
+.cr-media { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.cr-media .stat .label { display: flex; align-items: center; gap: 6px; }
+.cr-media .stat .value { font-size: 18px; }
+.cr-media .stat small { font-size: 12.5px; font-weight: 600; color: var(--text-3); }
+.cr-media .stat.apart { background: transparent; border-style: dashed; }
+.cr-media .stat.apart .value { color: var(--text-2); }
+.cr-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; margin-right: 7px; vertical-align: 1px; }
+
+/* Los movimientos */
+.cr-filters { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad) * -1) 10px; padding: 0 var(--pad); }
+.cr-filters::-webkit-scrollbar { display: none; }
+.cr-filters .chip { flex: none; }
+.cr-day { padding: 8px var(--s4) 6px; font-size: 13px; font-weight: 800; color: var(--text-3); background: var(--background); border-top: 1px solid var(--border); }
+.cr-day:first-child { border-top: 0; }
+.mv { align-items: flex-start; padding-right: 6px; }
+.mv .tile { width: 38px; height: 38px; border-radius: 11px; margin-top: 1px; }
+.mv .tile.in { background: var(--success-soft); color: var(--success-text); }
+.mv .tile.out { background: var(--sunken); color: var(--text-2); }
+.mv .tile.adj { background: var(--pine-soft); color: var(--pine-text); }
+.mv .main .t-row { font-size: 15.5px; }
+.mv .main .t-detail { overflow-wrap: anywhere; }
+.mv .end { align-self: center; }
+.mv .amt { font-size: 16px; font-weight: 800; white-space: nowrap; }
+.mv .amt.in { color: var(--success-text); }
+.mv .time { font-size: 13px; font-weight: 650; color: var(--text-3); }
+.mv .go { width: 36px; height: 40px; display: grid; place-items: center; border-radius: 10px; color: var(--text-3); flex: none; align-self: center; }
+.mv .go:active { background: var(--sunken); }
+.mv .pills { margin-top: 3px; }
+.mv.is-voided .t-row, .mv.is-voided .amt { text-decoration: line-through; color: var(--text-3); }
+.mv.is-new { animation: enter-row var(--time) var(--ease) both, flash-ok 1.2s var(--ease) both; }
+.cr-tap { display: flex; align-items: flex-start; gap: var(--s3); flex: 1; min-width: 0; text-align: left; }
+
+/* La barra de abajo: Retiro, Gasto, Ingreso y Cerrar la caja */
+.cr-bar { display: grid; gap: 8px; }
+.cr-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cr-trio .btn { padding: 0 6px; gap: 6px; font-size: 15px; }
+
+/* Opciones de a una por renglón (motivo, cierre que corrige) */
+.cr-options { display: grid; gap: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.cr-option { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 14px; font-weight: 650; cursor: pointer; }
+.cr-option + .cr-option { border-top: 1px solid var(--border); }
+.cr-option input { width: 22px; height: 22px; accent-color: var(--pine); margin: 0; flex: none; }
+.cr-option small { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.cr-option:has(input:checked) { background: var(--pine-soft); }
+.cr-options.is-invalid, .chips.is-invalid { border-color: var(--error); box-shadow: var(--ring-error); border-radius: 14px; }
+.cr-fixed { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border-radius: 12px; background: var(--sunken); font-weight: 700; }
+
+/* Bloques del cierre (pantalla 5) */
+.cr-block { padding: 4px 0 6px; overflow: hidden; }
+.cr-block-head { display: flex; align-items: center; gap: 8px; padding: 12px 16px 4px; }
+.cr-block-head h3 { margin: 0; flex: 1; font-size: 16px; font-weight: 800; letter-spacing: -.005em; }
+.cr-block.is-late { border-color: #F5DFA6; background: linear-gradient(var(--urgent-soft), var(--surface) 64px); }
+.cr-rows { display: grid; padding: 0 16px; }
+.cr-r { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 9px 0; font-size: 15px; }
+.cr-r + .cr-r { border-top: 1px solid var(--border); }
+.cr-r .l { min-width: 0; font-weight: 600; }
+.cr-r .l small { display: block; font-size: 13px; font-weight: 600; color: var(--text-3); margin-top: 1px; }
+.cr-r .l small b.ok { color: var(--success-text); } .cr-r .l small b.warn { color: var(--urgent-text); } .cr-r .l small b.bad { color: var(--error-text); }
+.cr-r .v { font-weight: 800; white-space: nowrap; text-align: right; }
+.cr-r.muted .l, .cr-r.muted .v { color: var(--text-2); }
+.cr-r.total { border-top: 1.5px solid var(--ink) !important; font-size: 16.5px; }
+.cr-r.total .l { font-weight: 800; }
+.cr-foot-note { margin: 2px 16px 8px; font-size: 13px; color: var(--text-2); }
+.cr-nocmp { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px 10px; }
+.cr-people { display: grid; gap: 4px; }
+.cr-person > b { display: block; padding: 8px 16px 0; font-size: 14px; font-weight: 800; color: var(--text-2); }
+.cr-person .cr-r { padding: 6px 0; }
+.cr-ticks { display: grid; padding: 0 16px; }
+.cr-tick { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 0; }
+.cr-tick + .cr-tick { border-top: 1px solid var(--border); }
+.cr-tick .l b { display: block; font-size: 15px; font-weight: 700; }
+.cr-tick .l small { font-size: 13px; color: var(--text-2); font-weight: 600; }
+.cr-tick input { width: 24px; height: 24px; accent-color: var(--pine); margin: 0; }
+
+/* Contado, esperado y diferencia */
+.cr-head3 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 14px 16px; }
+.cr-head3 > div, .cr-head3 > button { display: grid; gap: 2px; text-align: left; }
+.cr-head3 span { font-size: 13px; font-weight: 650; color: var(--text-2); }
+.cr-head3 b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; justify-self: start; }
+.cr-head3 .wide { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* La página del cierre: su pie */
+.cr-page-foot { display: flex; gap: 8px; width: 100%; }
+.cr-page-foot .btn { flex: 1 1 0; min-width: 0; padding: 0 10px; }
+
+/* Los cierres (pantalla 4) */
+.cl-item .main .t-row { font-size: 15.5px; }
+.cl-item .end .pill { margin-top: 2px; }
+.cl-item.is-new { animation: flash-ok 1.2s var(--ease) both; }
+.cl-sub { display: flex; align-items: center; gap: 6px; margin: 0 2px 12px; font-size: 14px; font-weight: 600; color: var(--text-2); }
+.cr-trio .btn.lg { min-height: 48px; }
+.cl-item { padding-top: 12px; padding-bottom: 12px; }
+.cl-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cl-top .pill { flex: none; }
+.cr-block-head { flex-wrap: wrap; }
+.cr-page-foot .btn-soft { flex: 0 0 auto; padding: 0 16px; }
+.cr-page-foot .btn.grow { flex: 1 1 auto; }
+.cr-block-head h3 { flex: 1 0 auto; max-width: 100%; }
