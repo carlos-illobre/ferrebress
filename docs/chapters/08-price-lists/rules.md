@@ -383,22 +383,34 @@ una línea, en el [resumen](summary.md).
 - **R10.15** **Descartar la lista, o subir otra del mismo proveedor** (R4.8), cierra la pregunta
   abierta y corta lo que la IA estuviera haciendo.
 - **R10.16** **Con «Lectores de listas» apagado en Administración,** o con toda la IA apagada
-  (06 · R13.7, R13.8), no se generan lectores ni se chatea, como en R10.12, y las listas se leen
+  (06 · R13.7, R13.8), no se generan lectores, como en R10.12, y las listas se leen
   por el camino sin IA: los lectores que ya tiene el proveedor, también los generados antes, y el
   lector automático (R5.3). Lo que ninguno de ellos lee queda «No se pudo leer», con su anomalía
   «No se pudo leer la lista», que dice «La IA está apagada»: es de la lista, no de la IA, y no se
-  suma ninguna otra. Espera un lector que la entienda (R5.5) o que se prenda la IA, y entonces se
-  reintenta con «Probar de nuevo con la IA» (R10.13). El chat se ve deshabilitado, con «La IA está
-  apagada», y una lista «Con una pregunta» sigue así hasta que se prenda. Vale igual para un PDF
-  sin lector (R12.3).
+  suma ninguna otra. **Es la única excepción a que todo se pueda hacer sin IA** (constitución,
+  XIV): esa lista no se carga a mano (nadie marca qué columna es qué), y espera un lector que la
+  entienda, que llega con una versión nueva de la aplicación (R5.5). Vale igual con el tope
+  alcanzado, sin clave o sin crédito (R10.12), y para un PDF sin lector (R12.3). Si la IA se
+  prende o vuelve a estar, se reintenta con «Probar de nuevo con la IA» (R10.13). Sin generar
+  lectores, el chat no tiene sobre qué trabajar y se ve deshabilitado, con «La IA está apagada».
+- **R10.17** **El chat con la IA tiene su propio interruptor en Administración,** con su gasto y
+  su modelo aparte de los de los lectores (06 · R13.7): cuenta como del chat lo que consume cada
+  pregunta de la IA, cada respuesta y cada corrección pedida (R10.7 a R10.9), y como de los
+  lectores, escribir el lector sin conversación (R10.1 a R10.4). Con «Chat con la IA» apagado y
+  los lectores prendidos, la IA sigue escribiendo lectores; el chat se ve deshabilitado, con «La
+  IA está apagada», no se ofrece «Decile a la IA qué leyó mal», y una lista «Con una pregunta»
+  queda así hasta que se prenda. No es un error ni suma anomalías. Sin el chat, un lector
+  generado que lee mal no se corrige desde la aplicación: su lista se descarta, y ese formato
+  espera un lector de una versión nueva, como en R10.16.
 
 ## 11. La IA: la clave, los modelos y el tope
 
 - **R11.1** **Toda la IA del sistema se configura en un solo lugar: Más → Administración → IA.**
   Tiene la clave, el interruptor general y el de cada uso (06 · R13.7), el modelo para cada uso y
   el tope mensual, y muestra lo gastado en el mes. Los
-  usos son cuatro: los lectores (sección 10), los comprobantes de compra (11), los duplicados (07 ·
-  R11.3) y buscar con una foto (07 · R15).
+  usos son cinco: los lectores (sección 10), el chat con la IA (R10.7 a R10.11, R10.17), los
+  comprobantes de compra (11), los duplicados (07 · R11.3) y buscar con una foto (07 · R15). De
+  arranque están todos prendidos (06 · R13.7).
 - **R11.2** **El servicio es Claude, con una clave de API** (constitución, XIV). El servidor es el
   único que habla con Claude: la clave se guarda cifrada y nunca llega a la aplicación.
 - **R11.3** **La clave nunca se vuelve a mostrar:** se ven solo sus últimos 4 caracteres, con
@@ -1051,8 +1063,21 @@ catálogo.
 - **E171** **Dado** «Lectores de listas» apagado, **cuando** se sube una planilla o un PDF que
   ningún lector entiende, **entonces** queda «No se pudo leer», con la anomalía «No se pudo leer la
   lista» que dice «La IA está apagada», el chat se ve deshabilitado con ese mismo mensaje, y no hay
-  ninguna anomalía de la IA.
+  ninguna anomalía de la IA; no hay forma de cargarla a mano: espera un lector de una versión
+  nueva o que se prenda la IA.
 - **E172** **Dado** E171, **cuando** se prende «Lectores de listas» y quien tiene «Cargar listas»
   toca «Probar de nuevo con la IA», **entonces** la IA escribe el lector y la lista se lee.
 - **E173** **Dado** el interruptor general de la IA apagado, **cuando** se usa cualquiera de los
-  cuatro usos, **entonces** ninguno le pide nada a Claude y cada lugar dice «La IA está apagada».
+  cinco usos, **entonces** ninguno le pide nada a Claude y cada lugar dice «La IA está apagada».
+- **E174** **Dado** «Chat con la IA» apagado y «Lectores de listas» prendido, **cuando** se sube
+  una planilla sin lector que la IA entiende sin dudas, **entonces** la IA escribe el lector y la
+  lista se lee; **cuando** la IA tiene una duda, la lista queda «Con una pregunta» y el chat se ve
+  deshabilitado, con «La IA está apagada», hasta que se prenda.
+- **E175** **Dado** E174, **cuando** se ve qué cambia una lista de un lector generado, **entonces**
+  no se ofrece «Decile a la IA qué leyó mal».
+- **E176** **Dado** una pregunta de la IA contestada en el chat, **cuando** se mira lo gastado en
+  la pantalla de la IA, **entonces** lo de esa conversación figura en «Chat con la IA» y lo de
+  escribir el lector, en «Lectores de listas».
+- **E177** **Dado** el tope de la IA alcanzado, **cuando** se sube una planilla que ningún lector
+  entiende, **entonces** tampoco hay forma de cargarla a mano: queda «No se pudo leer» hasta que
+  haya un lector de una versión nueva, se suba el tope o empiece el mes siguiente.

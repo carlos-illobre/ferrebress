@@ -246,7 +246,7 @@ empieza bajando la planilla modelo.
 ## 10. Lo que las etapas b y c suman a Administración
 
 - **Más → Administración → IA** (R11). **Muestra:** la clave, con solo sus últimos 4 caracteres, o
-  «Sin clave»; el modelo de cada uno de los cuatro usos (R11.5); el tope mensual en dólares; y lo gastado en
+  «Sin clave»; el interruptor, lo gastado y el modelo de cada uno de los cinco usos, con el interruptor general (R11.5, R11.12; 06 · R13.7); el tope mensual en dólares; y lo gastado en
   el mes, en total y por uso, con el aviso al llegar al 80 % y al alcanzarlo. **Se puede:** con
   «Cambiar la clave de la IA», «Cambiar», «Quitar» y «Probar», que dice el resultado en el lugar
   (R11.3, R11.4); con «Cambiar los ajustes», elegir el modelo de cada uso y cambiar el tope, que se

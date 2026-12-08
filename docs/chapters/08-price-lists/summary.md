@@ -71,14 +71,17 @@ reglas y pantallas aprobadas (etapa 1).
   como cualquiera.
 - **El servicio:** Claude, con clave de API (constitución, XIV). Toda la IA del sistema se configura
   en un solo lugar de Administración (06): la clave, el modelo para cada uso, el más barato que
-  alcance (lectores, comprobantes
+  alcance (lectores, chat con la IA, comprobantes
   de compra, duplicados, buscar con una foto) y el tope mensual (de arranque, US$ 20). Los lectores
   entran en el tope: alcanzado, no se generan, la lista espera con su anomalía y las que ya tienen
   lector siguen andando. La que quedó sin leer se reintenta a mano, con «Probar de nuevo con la IA».
 - **La IA se apaga:** entera o por uso, en Administración (06 · R13). Con «Lectores de listas»
   apagado, las listas se leen con los lectores que ya hay y con el automático; la que ninguno lee
-  espera como «No se pudo leer», con «La IA está apagada», sin anomalías de la IA, y el chat queda
-  deshabilitado (R10.16, R11.12).
+  espera como «No se pudo leer», con «La IA está apagada», sin anomalías de la IA, hasta que haya
+  un lector de una versión nueva: es la única excepción a que todo se pueda hacer sin IA, y vale
+  igual con el tope alcanzado. El chat con la IA tiene su propio interruptor, con su gasto y su
+  modelo: apagado, la IA sigue escribiendo lectores y la lista «Con una pregunta» espera. Los
+  cinco usos arrancan prendidos (R10.16, R10.17, R11.12).
 - **La clave:** nunca se vuelve a mostrar (solo sus últimos 4 caracteres, con «Cambiar», «Quitar» y
   «Probar»), se guarda cifrada y no llega a la aplicación. La cambia solo quien tiene un permiso
   propio, «Cambiar la clave de la IA», que no se suma al rol Administrador: lo tiene el rol
@@ -119,5 +122,4 @@ reglas y pantallas aprobadas (etapa 1).
 
 ## Lo que falta decidir
 
-- **Una lista (planilla o PDF) que ningún lector lee, con la IA apagada,** no tiene un camino
-  dentro de la aplicación: espera un lector de una versión nueva (R10.16).
+Nada.

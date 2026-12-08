@@ -311,8 +311,8 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Tope de la sesión | Lo que dura una sesión desde que se entró, aunque se use | `sessionMax` |
 | Días del vínculo | Lo que dura un vínculo desde el último espejo | `pairingDays` |
 | Clave de la IA | La clave de API de Claude, que carga solo el Superadministrador | `aiKey` |
-| Uso de la IA | Cada cosa para la que el sistema usa la IA: los lectores, los comprobantes de compra, los duplicados y buscar con una foto | `aiUse` |
-| Interruptor de la IA | Lo que prende o apaga la IA en Administración: el general, para toda la IA, y uno por cada uso; un uso anda solo con los dos prendidos | `aiEnabled` (el general), `aiUseEnabled` (el de un uso) |
+| Uso de la IA | Cada cosa para la que el sistema usa la IA: los lectores, el chat con la IA, los comprobantes de compra, los duplicados y buscar con una foto; cada uno con su interruptor, su gasto y su modelo | `aiUse` |
+| Interruptor de la IA | Lo que prende o apaga la IA en Administración: el general, para toda la IA, y uno por cada uso; un uso anda solo con los dos prendidos, y de arranque están todos prendidos | `aiEnabled` (el general), `aiUseEnabled` (el de un uso) |
 | Tope de la IA | Lo más que se puede gastar en IA por mes, en dólares, entre todos los usos | `aiMonthlyCap` |
 | Anomalía | Algo que el sistema encontró y alguien tiene que mirar | `anomaly` |
 

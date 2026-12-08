@@ -245,8 +245,8 @@ capítulo que lo usa.
 - **R13.2** **La clave de la IA** la pone, la cambia, la quita y la prueba solo quien tiene «Cambiar
   la clave de la IA», del rol Superadministrador (08 · R11.4; 02 · R7.4). Nunca se vuelve a mostrar:
   se ven sus últimos 4 caracteres, con «Cambiar», «Quitar» y «Probar» (08 · R11.3).
-- **R13.3** **El modelo de cada uso** (los lectores, los comprobantes de compra, los duplicados y
-  buscar con una foto) se elige de la lista de modelos de Claude, con «Cambiar los ajustes»
+- **R13.3** **El modelo de cada uso** (los lectores, el chat con la IA, los comprobantes de compra, los
+  duplicados y buscar con una foto) se elige de la lista de modelos de Claude, con «Cambiar los ajustes»
   (08 · R11.5). **Estas reglas no le escriben un valor de arranque:** para cada uso va el modelo
   más barato que alcance, y cuál es lo fija el diseño técnico, probándolo con listas reales. El
   modelo se elige en el renglón de su funcionalidad (R13.7).
@@ -264,12 +264,14 @@ capítulo que lo usa.
 
   | Funcionalidad | Qué hace la IA | Apagada |
   |---|---|---|
-  | Lectores de listas | Escribe el lector de una planilla o de un PDF que ningún lector reconoce, y contesta en el chat con la IA (08 · R10, R12.3) | Las listas se leen con los lectores que ya hay y con el lector automático (08 · R10.16) |
+  | Lectores de listas | Escribe el lector de una planilla o de un PDF que ningún lector reconoce (08 · R10, R12.3) | Las listas se leen con los lectores que ya hay y con el lector automático; la que ninguno lee espera un lector de una versión nueva, que es la única excepción a que todo se pueda hacer sin IA (08 · R10.16) |
+  | Chat con la IA | Pregunta sus dudas al escribir un lector y recibe lo que se le pide corregir (08 · R10.7 a R10.11) | No se chatea: la lista «Con una pregunta» espera, y un lector que lee mal no se corrige desde la aplicación (08 · R10.17) |
   | Duplicados | Compara las descripciones parecidas (07 · R11.3) | Se sugieren solo con reglas (07 · R11.4) |
   | Buscar con una foto | Describe la pieza de la foto, en Catálogo y en Vender (07 · R15; 10 · R2.16) | Se busca tipeando (07 · R15.3) |
   | Comprobantes de compra | Lee la foto o el PDF de un remito o una factura (11 · R7) | El comprobante se carga a mano (11 · R7.8) |
 
-  Son todas las funcionalidades que usan IA. Una funcionalidad nueva que la use suma acá su
+  Son las cinco funcionalidades que usan IA. **De arranque están todos prendidos,** el general y
+  los cinco: sin clave cargada no gastan nada, y al cargarla ya andan. Una funcionalidad nueva que la use suma acá su
   renglón, con su camino sin IA escrito en su capítulo.
 - **R13.8** **Con el interruptor general apagado, todas las funcionalidades quedan apagadas,** sin
   perder cómo estaba cada una: sus interruptores se ven como estaban, sin poder tocarse, y al
@@ -674,12 +676,13 @@ capítulo que lo usa.
   las abiertas se ve en Más y en Administración.
 - **E83** **Dado** la pantalla de la IA, **cuando** se la mira, **entonces** arriba está el
   interruptor general con lo gastado en el mes frente al tope («US$ 6,40 de US$ 20»), y debajo los
-  cuatro renglones (Lectores de listas, Duplicados, Buscar con una foto y Comprobantes de compra),
+  cinco renglones (Lectores de listas, Chat con la IA, Duplicados, Buscar con una foto y
+  Comprobantes de compra),
   cada uno con su interruptor, lo que lleva gastado en el mes y su modelo.
-- **E84** **Dado** Duplicados apagado y las otras tres prendidas, **cuando** quien tiene «Cambiar
+- **E84** **Dado** Duplicados apagado y las otras cuatro prendidas, **cuando** quien tiene «Cambiar
   los ajustes» apaga el interruptor general, **entonces** ninguna funcionalidad le pide nada a
-  Claude y los cuatro interruptores se ven como estaban, sin poder tocarse; **cuando** lo vuelve a
-  prender, Duplicados sigue apagado y las otras tres, prendidas.
+  Claude y los cinco interruptores se ven como estaban, sin poder tocarse; **cuando** lo vuelve a
+  prender, Duplicados sigue apagado y las otras cuatro, prendidas.
 - **E85** **Dado** «Comprobantes de compra» apagado, **cuando** se abre Anomalías, **entonces** no
   hay ninguna anomalía por eso, y al recibir se carga a mano (11 · R7.8).
 - **E86** **Dado** una persona sin «Cambiar los ajustes», **cuando** abre la pantalla de la IA,
@@ -690,3 +693,9 @@ capítulo que lo usa.
   gastado en el mes por esa funcionalidad se sigue viendo.
 - **E88** **Dado** una lectura de comprobante que ya salió a Claude, **cuando** se apaga
   «Comprobantes de compra», **entonces** esa lectura termina y la siguiente ya no sale.
+- **E89** **Dado** una instalación nueva, sin clave de la IA, **cuando** se abre la pantalla de la
+  IA, **entonces** el interruptor general y los cinco de las funcionalidades están prendidos, lo
+  gastado es US$ 0 y cada lugar dice «Falta cargar la clave de la IA»; **cuando** se carga la
+  clave, las cinco andan sin tocar ningún interruptor.
+- **E90** **Dado** «Lectores de listas» prendido y «Chat con la IA» apagado, **cuando** se mira la
+  pantalla, **entonces** cada uno muestra su gasto del mes y su modelo por separado.
