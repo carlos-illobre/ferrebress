@@ -3,5 +3,6 @@
 window.FB_READY = [
   "sale", "charge", "send-invoice",
   "users", "roles", "device-settings",
-  "cash-register", "close-register", "register-closings", "overview", "business-sales", "business-purchases", "inventory", "expenses", "accountant"
+  "cash-register", "close-register", "register-closings", "overview", "business-sales", "business-purchases", "inventory", "expenses", "accountant",
+  "today-sales", "quotes", "customer-orders", "not-sold", "free-items", "customers", "customer", "to-remember"
 ];

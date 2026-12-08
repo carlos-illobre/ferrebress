@@ -28,6 +28,12 @@
     var FB = window.FB, $ = FB.$, $$ = FB.$$;
     var mode = o.mode || "sale";
     var T0 = o.total, client = o.client || null;
+    /* Cobrar una cuenta (13 · pantalla 4): el importe se cambia (R7.2), se eligen ventas (R7.4) y lo que pasa
+       la deuda queda a favor (R7.6). o.unpaid = [{id, date, label, left, days}], de la más vieja a la más nueva. */
+    var acct = mode === "account" ? { debt: client.debt || 0, picked: [], unpaid: o.unpaid || [
+      { id: "s1", date: "22/10", label: "Venta 0003-00011902", left: 40000, days: 47 },
+      { id: "s2", date: "14/11", label: "Venta 0003-00012088", left: 30000, days: 24 },
+      { id: "s3", date: "02/12", label: "Venta 0003-00012390", left: 15000, days: 6 }] } : null;
     var rows = [{ m: "cash", amount: T0, untouched: true, cuotas: 1, tendered: "" }];
     var invoice = { a: false, cuit: "", padron: null, looking: false, manual: { name: "", address: "", cond: "Responsable inscripto" }, dni: "" };
     if (client && client.doc && client.doc.indexOf("CUIT") === 0) { invoice.a = true; invoice.cuit = client.doc.replace("CUIT ", ""); invoice.padron = { name: client.name, address: "Calle 12 N.º 1450, La Plata", cond: "Responsable inscripto" }; }
@@ -49,7 +55,8 @@
     }
     function availability(m) {
       if (m.id === "account") {
-        if (mode !== "sale") return mode === "deposit" ? "No va para una seña" : "No va para cobrar una cuenta";
+        if (mode === "account") return "hide"; // 13 · R7.3: Efectivo, Débito, Crédito y Transferencia o QR
+        if (mode !== "sale") return "No va para una seña";
         if (!FB.can("salesOnAccount")) return "Hace falta «Vender en cuenta corriente»";
         if (!client) return "Elegí un cliente con cuenta corriente";
         if (!client.account) return client.name.split(" ")[0] + " no tiene la cuenta habilitada";
@@ -61,13 +68,61 @@
 
     /* ---------- marcado ---------- */
     var body = FB.h('<div class="charge"><div class="charge-sum"></div><div class="charge-pay"><div class="t-label" style="margin-bottom:8px">Cómo paga</div><div class="methods"></div><div class="pays"></div><div class="cc-note"></div><div class="coverage"></div><div class="race"></div></div></div>');
-    var foot = FB.h('<div style="display:contents"><button class="btn btn-plain" data-close>' + FB.icon("arrow-left", "icon-s") + 'Volver a la venta <span class="hint">Esc</span></button><span class="spacer"></span><span class="charge-foot-why"></span><button class="btn btn-primary lg" data-a="charge" style="min-width:250px"><span class="grow">Cobrar</span><span class="hint">Enter</span></button></div>');
+    var foot = FB.h('<div style="display:contents"><button class="btn btn-plain" data-close>' + FB.icon("arrow-left", "icon-s") + (o.backLabel || "Volver a la venta") + ' <span class="hint">Esc</span></button><span class="spacer"></span><span class="charge-foot-why"></span><button class="btn btn-primary lg" data-a="charge" style="min-width:250px"><span class="grow">Cobrar</span><span class="hint">Enter</span></button></div>');
     var d = FB.dialog({ size: "xl", icon: mode === "account" ? "hand-coins" : "banknote", title: o.title || "Cobrar",
       subtitle: mode === "sale" ? (o.totals ? o.totals.count + " renglones" : "") + (client ? " · " + client.name : " · sin cliente") + " · cobra " + FB.person().name : mode === "deposit" ? "Se cobra ahora y se factura como adelanto" : "Sin recargos ni descuentos · lleva su recibo",
-      body: body, foot: foot, focus: '[data-a="charge"]', onClose: function (why) { if (why !== "charged" && mode === "sale") FB.toast("Volviste a la venta: lo que cargaste en el cobro sigue ahí", { icon: "arrow-left" }); } });
+      body: body, foot: foot, focus: mode === "account" ? "#ch-amount" : '[data-a="charge"]', onClose: function (why) { if (why !== "charged" && mode === "sale") FB.toast("Volviste a la venta: lo que cargaste en el cobro sigue ahí", { icon: "arrow-left" }); } });
     d.el.style.maxHeight = "740px";
 
+    /* Cobrar una cuenta: el importe arriba (se escribe sin redibujar la caja), la cuenta y las ventas impagas */
+    function applyTo() { // a qué ventas va el pago: las elegidas primero y después lo más viejo (R7.4)
+      var left = T0, out = {};
+      var order = acct.picked.length ? acct.unpaid.filter(function (u) { return acct.picked.indexOf(u.id) >= 0; }).concat(acct.unpaid.filter(function (u) { return acct.picked.indexOf(u.id) < 0; })) : acct.unpaid;
+      order.forEach(function (u) { var x = Math.min(u.left, Math.max(0, left)); out[u.id] = x; left -= x; });
+      return out;
+    }
+    function drawAccountSum() {
+      var box = $(".charge-sum", d.el);
+      if (!box.dataset.built) {
+        box.dataset.built = "1";
+        box.innerHTML = '<label class="t-label" for="ch-amount">Importe del pago</label>' +
+          '<div class="input-group lg acct-amount"><span class="affix">$</span><input id="ch-amount" class="input num" data-key="I" inputmode="numeric" autocomplete="off" value="' + FB.thousands(T0) + '"></div>' +
+          '<div class="acct-lines"></div><div class="invoice-box"><div class="t-label">Ventas impagas, de la más vieja</div><div class="acct-unpaid"></div><div class="t-detail">Tildá las que paga; si no, se cancela lo más viejo primero. No se factura: lleva su recibo.</div></div>';
+        var inp = $("#ch-amount", box);
+        inp.addEventListener("input", function () {
+          T0 = parseInt(inp.value.replace(/\D/g, ""), 10) || 0;
+          if (rows.length === 1) rows[0].amount = T0;
+          drawAccountParts(); drawRows(); drawCoverage(); drawFoot();
+        });
+        inp.addEventListener("blur", function () { inp.value = FB.thousands(T0); });
+      }
+      drawAccountParts();
+    }
+    function drawAccountParts() {
+      var box = $(".charge-sum", d.el), rest = acct.debt - T0;
+      $(".acct-lines", box).innerHTML = '<div class="acc-line"><span>Debe</span><span class="v num">' + FB.money(acct.debt) + '</span></div><div class="acc-line"><span>Este pago</span><span class="v num">− ' + FB.money(T0).slice(2) + "</span></div>" +
+        (rest >= 0 ? '<div class="acc-line tot"><span>' + (rest ? "Sigue debiendo" : "Queda al día") + '</span><span class="v num">' + FB.money(rest) + "</span></div>"
+          : '<div class="acc-line tot"><span>Queda a favor</span><span class="v num" style="color:var(--credit-balance)">' + FB.money(-rest) + "</span></div>" +
+            '<div class="notice success fade-in" style="margin-top:6px">' + FB.icon("wallet", "icon") + '<span class="grow">Paga ' + FB.money(-rest) + " más de lo que debe: queda como saldo a favor de " + FB.esc(client.name) + ".</span></div>");
+      var ap = applyTo(), focused = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.u;
+      $(".acct-unpaid", box).innerHTML = acct.unpaid.map(function (u) {
+        var x = ap[u.id] || 0, on = acct.picked.indexOf(u.id) >= 0;
+        return '<label class="check acct-u"><input type="checkbox" data-u="' + u.id + '"' + (on ? " checked" : "") + '><span class="grow"><span class="nm">' + u.date + " · " + u.label + '</span><span class="t-detail" style="display:block">Falta ' + FB.money(u.left) + " · " + u.days + " días</span></span>" +
+          '<span class="paid' + (x ? " on" : "") + '">' + (x ? (x === u.left ? "Se paga" : "Paga " + FB.money(x)) : "Sigue") + "</span></label>";
+      }).join("");
+      FB.$$("[data-u]", box).forEach(function (c) {
+        c.addEventListener("change", function () {
+          var i = acct.picked.indexOf(c.dataset.u); if (c.checked && i < 0) acct.picked.push(c.dataset.u); if (!c.checked && i >= 0) acct.picked.splice(i, 1);
+          T0 = acct.picked.length ? acct.unpaid.filter(function (u) { return acct.picked.indexOf(u.id) >= 0; }).reduce(function (a, u) { return a + u.left; }, 0) : acct.debt;
+          $("#ch-amount", box).value = FB.thousands(T0); if (rows.length === 1) rows[0].amount = T0;
+          drawAccountParts(); drawRows(); drawCoverage(); drawFoot();
+          var again = $('[data-u="' + c.dataset.u + '"]', box); if (again) again.focus();
+        });
+      });
+      if (focused) { var f = $('[data-u="' + focused + '"]', box); if (f) f.focus(); }
+    }
     function drawSum() {
+      if (mode === "account") { drawAccountSum(); return; }
       var s = sums(), box = $(".charge-sum", d.el), t = o.totals, lines = [];
       if (mode === "sale" && t) {
         lines.push(["Suma de los renglones", FB.money(t.sum)]);
@@ -203,6 +258,7 @@
     }
     function reasons() {
       var s = sums();
+      if (mode === "account" && T0 <= 0) return "El importe tiene que ser mayor que cero";
       if (s.missing > 0) return "Faltan " + FB.money(s.missing);
       if (s.missing < 0) return "Lo cargado pasa el total";
       if (s.tendered && s.change < 0) return "«Paga con» es menos que el efectivo";
@@ -228,7 +284,7 @@
       }
       var s = sums();
       d.close("charged");
-      if (o.onCharged) o.onCharged({ total: s.final, change: s.change > 0 ? s.change : 0, invoiceType: invoice.a ? "A" : "B", rows: rows });
+      if (o.onCharged) o.onCharged({ total: s.final, change: s.change > 0 ? s.change : 0, invoiceType: invoice.a ? "A" : "B", rows: rows, applied: acct ? applyTo() : null, credit: acct ? Math.max(0, T0 - acct.debt) : 0 });
     }
     $('[data-a="charge"]', d.el).addEventListener("click", doCharge);
     d.el.addEventListener("click", function (e) {

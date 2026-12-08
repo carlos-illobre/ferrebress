@@ -49,3 +49,13 @@
 .charge-foot-why { font-size: 13px; color: var(--text-2); font-weight: 650; text-align: right; max-width: 380px; }
 .unpaid { display: grid; gap: 2px; }
 .unpaid div { display: flex; justify-content: space-between; font-size: 14px; }
+
+/* Cobrar una cuenta (13 · pantalla 4): el importe se escribe y se eligen las ventas que paga */
+.acct-amount { margin: 4px 0 10px; }
+.acct-amount .input { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.acct-unpaid { display: grid; gap: 4px; }
+.acct-u { align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; }
+.acct-u:hover { background: var(--surface-hover); }
+.acct-u .nm { font-size: 14px; font-weight: 700; }
+.acct-u .paid { font-size: 13px; font-weight: 750; color: var(--text-3); white-space: nowrap; transition: color var(--time-micro); }
+.acct-u .paid.on { color: var(--success-text); }
