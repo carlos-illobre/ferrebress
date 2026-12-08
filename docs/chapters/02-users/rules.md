@@ -55,13 +55,13 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **R3.4** **El nombre que se muestra** es el que escribió quien la autorizó. Si quedó vacío, el que
   trae Google la primera vez que entra; hasta entonces, su correo. Google nunca pisa un nombre
   escrito.
-- **R3.5** **Cambiar el nombre** se puede siempre. Borrarlo vuelve al de Google (o al correo, si
+- **R3.5** **Cambiar el nombre** se puede siempre, salvo el de quien tiene más permisos (R7.11). Borrarlo vuelve al de Google (o al correo, si
   nunca entró).
 - **R3.6** **Cambiar el correo** se puede solo mientras la persona nunca entró. Después, su cuenta de
   Google queda atada a ella: para que entre con otra cuenta, se autoriza el correo nuevo y se da de
   baja el viejo. Así ninguna cuenta puede quedar entrando con un correo que ya no figura.
 - **R3.7** **Borrar** se puede solo a quien nunca entró (un alta equivocada): desaparece del todo,
-  sin confirmación, porque no hay nada que perder. A quien entró alguna vez solo se lo da de baja.
+  sin confirmación, con «Deshacer» durante 5 segundos por si se tocó sin querer. A quien entró alguna vez solo se lo da de baja.
 - **R3.8** **Lo que da acceso** pide haber entrado con Google o con la huella hace menos de 5
   minutos en ese dispositivo: autorizar a alguien, cambiar el correo, dar de alta, darle un rol a
   una persona, y crear, duplicar o agregarle permisos a un rol (R7). Quitar no lo pide. Si no, la
@@ -182,12 +182,12 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   Configuración (04 · R6 a R8);
   avisar un error o pedir una mejora (capítulo 12); vincular y desvincular el propio celular y la
   propia computadora (capítulo 03).
-- **R7.3** **Un rol** es un grupo de permisos con un nombre y, si se quiere, una descripción de
+- **R7.3** **Un rol** es un grupo de permisos con un nombre y una descripción de
   hasta 200 letras que explica para quién es («Atiende el mostrador y cobra; no ve costos»). La
   descripción se ve en la lista de roles y al elegir los roles de una persona. Se crea con un nombre
   y sus permisos, se renombra, se le cambian la descripción y los permisos, y se duplica (uno nuevo
   a partir de otro, para cambiarle lo que haga falta). Tiene un nombre que no se repite (sin
-  distinguir mayúsculas) y al menos un permiso: si no, no se guarda y se dice por qué. Se borra solo
+  distinguir mayúsculas), una descripción y al menos un permiso: si no, no se guarda y se dice por qué. Se borra solo
   si nadie lo tiene: primero hay que sacárselo a las personas. Un cambio de permisos vale enseguida
   para todos los que lo tienen.
 - **R7.12** **Buscar un rol:** la lista de roles muestra de cada uno su nombre, su descripción,
@@ -249,9 +249,12 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **R7.11** **Nadie actúa sobre quien tiene más:** sobre una persona que tiene algún permiso que
   uno no tiene no se puede cambiarle el correo, darla de baja o de alta, borrar su alta, ni cerrarle
   sesiones o quitarle celulares con huella (tampoco con «Se perdió un celular»): esos botones no
-  aparecen y el servidor lo rechaza. El nombre sí se le puede cambiar: no da acceso y sirve para
-  corregirlo. Así nadie se da acceso cambiando el correo de alguien con más permisos ni saca a quien
-  tiene más.
+  aparecen y el servidor lo rechaza. Tampoco se le cambia el nombre: pide lo mismo que cambiarle los
+  roles. Así nadie se da acceso cambiando el correo de alguien con más permisos ni saca a quien
+  tiene más. **Al único Superadministrador activo** (R7.15) nadie le cierra las sesiones, le quita
+  el celular con huella ni lo da de baja, tampoco él mismo: los botones no aparecen, dicen por qué
+  («Es el único que puede cargar la clave de la IA y el certificado de ARCA»), y el servidor lo
+  rechaza. Para hacerlo, primero se le da el rol a otra persona.
 
 ## Escenarios
 
@@ -292,7 +295,7 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **E14** **Dado** una persona que ya entró, **cuando** se mira su tarjeta, **entonces** el correo no se
   puede cambiar.
 - **E15** **Dado** una persona que nunca entró, **cuando** se la borra, **entonces** desaparece de la
-  lista sin confirmación y su correo ya no entra.
+  lista sin confirmación, con «Deshacer» durante 5 segundos, y su correo ya no entra.
 - **E16** **Dado** una persona que ya entró, **cuando** se mira su tarjeta, **entonces** no se la puede
   borrar, solo dar de baja.
 
@@ -411,7 +414,7 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   hacer otra persona.
 - **E57** **Dado** un rol con la descripción «Atiende el mostrador y cobra», **cuando** se elige el
   rol de una persona o se mira la lista de roles, **entonces** la descripción se ve debajo del
-  nombre; **dado** un rol sin descripción, se guarda igual y no muestra nada.
+  nombre; **dado** un rol nuevo sin descripción, no se guarda y se dice que falta.
 - **E58** **Dado** alguien con «Administrar personas» y «Cortar sesiones y huellas» pero sin
   «Administrar roles», **cuando** abre la tarjeta de un Administrador que todavía no entró,
   **entonces** no puede cambiarle el correo, ni darlo de baja, ni cortarle sesiones o huellas; el

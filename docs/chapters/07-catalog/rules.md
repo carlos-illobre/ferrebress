@@ -368,8 +368,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   - un combo o un servicio (R9.6, R9.7).
 - **R12.4** **Antes de unir se ve lo que va a pasar:** qué datos quedan y cuáles se descartan, el
   stock que resulta, el sector, el proveedor en uso y el precio de venta que queda, con sus avisos
-  (R12.5 a R12.7). Se une con un botón que lo dice («Unir: queda Tarugo S8, con 34 un.»), sin otra
-  confirmación: se puede deshacer (R12.11).
+  (R12.5 a R12.7). Se une con «Unir en este», con lo que queda escrito arriba («Queda Tarugo S8, con 34
+  un.»), sin otra confirmación: se puede deshacer (R12.11).
 - **R12.5** **El stock se suma** (09), y también lo apartado. Si alguno estaba «sin contar», el unido
   queda «sin contar», muestra el número que tenía el otro y va primero en «Para contar» (16).
 - **R12.6** **El sector** es el del principal; si no tiene, el del otro. Si eran distintos, avisa:

@@ -164,8 +164,8 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   posada en la acción más cercana a donde se tocó, y en el celular con «Ver el día», al lado del resumen. Ocupa toda la
   pantalla, sin el menú; la × o Escape (en el celular, también atrás) vuelven a la lista como estaba.
   - Muestra un día entero, sin los filtros de la lista: el de la tira tocada o, con «Ver el día», el
-    del resumen (si el período es de varios días, hoy). Arriba, los días de la semana, cada uno con
-    su cantidad y sus colores; tocar uno cambia de día.
+    del resumen (si el período es de varios días, hoy). Arriba, los 7 días de la semana del día que
+    se muestra, cada uno con su cantidad y sus colores; tocar uno cambia de día.
   - Una fila por persona que hizo o recibió algo ese día, más «Alguien sin entrar» y «El sistema»
     si tuvieron acciones; un punto por acción, en su hora y con su color, y una línea que une a quien
     la hizo con quien la recibió. En el celular, el tiempo va de arriba hacia abajo y la cinta se

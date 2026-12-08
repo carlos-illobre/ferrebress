@@ -81,7 +81,7 @@ una línea, en el [resumen](summary.md).
 - **R2.4** **Dar de baja un proveedor** lo saca de la lista de proveedores, descarta su lista en
   espera y quita su costo de todos sus productos: los que solo traía él quedan dados de baja (R7.4).
   Antes se ve cuántos productos pierden su costo y cuántos quedan dados de baja, y se confirma con
-  «Dar de baja con sus 12 productos»; es de lo poco que pide confirmación, porque no se recupera con
+  un botón que dice los dos números: «Dar de baja: 30 pierden el costo, 12 quedan dados de baja»; es de lo poco que pide confirmación, porque no se recupera con
   «Deshacer».
 - **R2.5** **Un proveedor dado de baja se puede reactivar:** vuelve con sus datos, cómo cobra y sus
   lectores. Sus productos vuelven al aplicar su próxima lista (R7.5). Los dados de baja se ven
@@ -613,7 +613,7 @@ una línea, en el [resumen](summary.md).
   el número anterior ni el nuevo.
 - **E12** **Dado** un proveedor con 30 productos, 12 de los cuales solo trae él, **cuando** se lo
   quiere dar de baja, **entonces** se ve que 30 pierden su costo y 12 quedan dados de baja, con «Dar
-  de baja con sus 12 productos» y «Cancelar».
+  de baja: 30 pierden el costo, 12 quedan dados de baja» y «Cancelar».
 - **E13** **Dado** E12, **cuando** se confirma, **entonces** el proveedor deja de verse entre los
   proveedores, su lista en espera queda descartada, los 12 quedan dados de baja y los otros 18
   siguen con el costo de su otro proveedor.

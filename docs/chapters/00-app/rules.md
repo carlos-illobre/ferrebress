@@ -199,7 +199,9 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
 - **R8.1** Todo número calculado deja ver cómo se calculó, con los números de origen, desde la misma
   pantalla donde se muestra. La forma la decide el director de arte.
 - **R8.2** Los importes van con «$» y punto de miles: «$ 45.500». Los precios, con los decimales del
-  paso de redondeo de Administración (06 · R3.6); los costos y las cuentas, siempre con centavos.
+  paso de redondeo de Administración (06 · R3.6); los costos y las cuentas, siempre con centavos. La excepción son las tablas de totales (los números del
+  negocio, 14, y «Para el contador»): en pantalla van en pesos enteros, para que entren, y la
+  planilla que se baja lleva los centavos. Un costo de un producto nunca se redondea en pantalla.
 - **R8.3** Las cantidades van siempre con su unidad, abreviada igual en todas partes: «3 un.»,
   «1,5 kg», «2 m», «0,5 L».
 - **R8.4** Las fechas y horas las pone el servidor y se muestran en la zona horaria

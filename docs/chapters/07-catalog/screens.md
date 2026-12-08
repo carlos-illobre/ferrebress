@@ -200,7 +200,7 @@ deja buscar el otro producto como en Productos. **Maqueta:** se diseña en la et
    (R12.2); el stock que resulta y si queda «sin contar» (R12.5); el sector, con su aviso
    si eran distintos (R12.6); el IVA, con su aviso (R12.7); los proveedores del unido, cuál queda en
    uso y el precio de venta que resulta (R12.9).
-3. El botón dice lo que hace: «Unir: queda Tarugo S8, con 34 un.». Al tocarlo se unen y la persona
+3. El botón dice «Unir en este», y arriba de él, lo que queda: «Queda Tarugo S8, con 34 un.». Al tocarlo se unen y la persona
    se queda donde estaba (en la cola de Duplicados, sigue con el próximo): un aviso dice que se
    unieron, con «Ver la ficha» y «Deshacer» durante 5 segundos (R12.11).
 
