@@ -19,7 +19,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 ### Contar y cerrar
 
 - **Cierra quien tiene «Cerrar la caja»;** al instalar, el Administrador (02 · R7.4). Necesita
-  conexión.
+  conexión. El corte es el momento en que se toca «Cerrar la caja»: lo cobrado mientras se cuenta
+  va a la caja siguiente.
 - **Se cuenta a ciegas:** primero se tipea lo contado, y después aparecen lo esperado y la diferencia.
 - **Lo contado se tipea como total,** con una ayuda opcional que suma por billete y moneda.
 - **Si hay diferencia, se puede volver a contar** antes de guardar; queda cuántas veces se contó y qué
@@ -28,16 +29,20 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   más; si lo pasa, sobrante o faltante, se guarda igual y va a las anomalías.
 - **La nota de la diferencia** se puede escribir siempre y nunca es obligatoria.
 - **El fondo para el cambio:** al cerrar se dice cuánto efectivo queda en el cajón (de arranque, el
-  monto que fija Administración, 06) y cuánto se saca. Lo que queda es el punto de partida de la caja
-  siguiente.
+  monto que fija Administración, 06, que arranca en $ 0) y cuánto se saca. Lo que queda es el punto
+  de partida de la caja siguiente. Lo que se saca es parte del cierre: no pide motivo ni es un
+  retiro.
 - **Un día que no se cerró** se ve en la pantalla de la caja («La caja no se cerró desde el…») y se
-  cierra todo junto; si pasan los días que fija Administración (06), va a las anomalías.
+  cierra todo junto; si pasan los días que fija Administración (06), de arranque 2, va a las
+  anomalías.
 - **Un cierre guardado no se cambia:** lo mal contado se corrige con un «Ajuste de caja», con motivo,
-  en la caja siguiente, con la referencia al cierre que corrige.
+  en la caja siguiente, con la referencia al cierre que corrige. Lo anota quien tiene «Ajustar la
+  caja».
 - **Devolver dinero hoy por una venta de un día cerrado** sale de la caja de hoy; aquel cierre no
   cambia.
 - **Una venta hecha sin conexión que llega después del cierre de su día** cuenta en su día: el cierre
-  queda marcado «con ventas que llegaron después» y la diferencia va a las anomalías (10).
+  queda marcado «con ventas que llegaron después» y la diferencia va a las anomalías (10). Lo mismo
+  vale para un cobro de cuenta corriente, un retiro, un gasto o un ingreso hechos sin conexión.
 
 ### Dinero que entra y sale sin ser una venta
 
@@ -46,8 +51,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 - **«Gasto»:** importe, una categoría de una lista corta y una nota opcional. Resta de lo esperado y
   aparece en los gastos de «Cómo va el negocio».
 - **«Ingreso»:** importe y motivo. Suma a lo esperado.
-- **El pago en efectivo a un proveedor** se registra en Compras (11) y desde ahí resta de la caja,
-  donde se ve como «Pago a proveedor».
+- **El pago en efectivo a un proveedor** se registra en Compras (11), con el permiso de Compras, y
+  desde ahí resta de la caja, donde se ve como «Pago a proveedor».
 - **El reintegro en efectivo** de una devolución resta de la caja (10).
 - **Los anota quien tiene «Mover dinero de la caja»;** al instalar, el Administrador. Se anotan
   también sin conexión y se mandan al volver.
@@ -68,7 +73,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 - **Quien cierra ve solo el cierre que está haciendo.** El historial, las diferencias de otros días y
   cuánto efectivo debería haber durante el día los ve quien tiene «Ver los cierres de caja»; al
-  instalar, el Administrador.
+  instalar, el Administrador. Sin ese permiso, en la caja se ven solo los retiros, los gastos, los
+  ingresos y los ajustes, sin ventas ni totales.
 - **El historial de cierres** es una lista con fecha, hora, quién cerró, contado, esperado y
   diferencia, con filtros por persona y por «con diferencia». Al abrir un cierre se ven todos sus
   movimientos: ventas en efectivo, cobros, reintegros, retiros, gastos, ingresos, recuentos y la
@@ -90,7 +96,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 ### Períodos y ventas
 
 - **Períodos:** hoy, esta semana, este mes, este año o un rango. Cada número se compara con el
-  período anterior y con el mismo período del año pasado.
+  período anterior y con el mismo período del año pasado; un período que no terminó, contra los
+  mismos días del otro.
 - **De las ventas se ve** el total, la cantidad, el promedio por venta, y el reparto por medio de
   pago, por persona, por día de la semana y por hora; lo devuelto, aparte.
 - **Lo que más se vende:** un ranking por unidades, por pesos y por ganancia, que se filtra por
@@ -120,15 +127,17 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   y medio. Los que se repiten se marcan «todos los meses», y cada mes se proponen para confirmar el
   importe.
 - **Los carga** quien tiene «Cargar gastos»; los de la caja, quien tiene «Mover dinero de la caja».
+- **Una categoría con gastos** se da de baja, no se borra.
 
 ### Compras, cuentas e impuestos
 
 - **De las compras se ve** lo comprado por proveedor, los pagos hechos, la deuda a la fecha y lo que
-  vence en 7 y en 30 días (11).
+  vence en 7 y en 30 días, plazos fijos (11).
 - **De los clientes se ve** el total que deben, lo atrasado y el saldo a favor, con un toque para ir a
   «Para recordar» (13).
 - **«Para el contador»:** por mes, las ventas (de las facturas de ARCA) y las compras, cada una con su
-  IVA por tasa, y una cuenta aproximada de lo que queda a pagar o a favor.
+  IVA por tasa, y una cuenta aproximada de lo que queda a pagar o a favor. La planilla de compras es
+  la misma de Compras (11).
 - **Cada tabla se baja como planilla,** con el mismo permiso con que se ve.
 
 ### Permisos (02)
@@ -153,4 +162,10 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ## Lo que falta decidir
 
-De este capítulo, nada.
+- **«Ajustar la caja» y el historial:** si el permiso incluye «Ver los cierres de caja» o elige el
+  cierre sin ver sus importes.
+- **La ganancia y los costos:** si la ganancia del día de «Ventas del día» (10) se ve con «Ver
+  costos» o con «Ver la ganancia».
+- **La deuda con proveedores:** si en «Cómo va el negocio» se ve con «Ver la ganancia» o con «Ver la
+  deuda con proveedores» (11), y con cuál se baja la planilla de compras.
+- **La comparación de «hoy»** a medio día: contra ayer entero o contra ayer hasta la misma hora.

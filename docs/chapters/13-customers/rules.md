@@ -12,10 +12,14 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **No hace falta un cliente para vender:** la venta de mostrador no lleva cliente (constitución,
   II). El cliente se elige solo cuando sirve: cuenta corriente, factura A, descuento, saldo a favor.
 - **Un cliente no se borra:** se da de baja (R10.3), porque sus ventas y sus pagos tienen que seguir
-  cerrando. Lo único que se borra son sus datos personales, si lo pide y no debe nada (R10.6).
+  cerrando, y se lo puede reactivar (R10.8). Lo único que se borra son sus datos personales, si lo
+  pide y no debe nada (R10.6).
 - **No hay intereses ni recargos por atraso,** ni recargos o descuentos por medio de pago al cobrar
   una cuenta: el pago baja la deuda exactamente por lo que se paga (R7.3).
 - **El saldo a favor no vence** (R8.2) y no se pasa de un cliente a otro, salvo al unirlos (R10.1).
+- **Un cliente no debe y tiene saldo a favor a la vez:** el saldo se aplica solo a la deuda y queda
+  un único número (R8.6).
+- **Unir dos clientes no se deshace** (R10.1).
 - **Nada sale solo:** ni recordatorios, ni resúmenes, ni avisos de deuda. Reclamar es siempre un
   toque de una persona, que abre WhatsApp con el mensaje armado (R9.4).
 - **No hay listas de precios por cliente:** el precio para un cliente es un solo porcentaje de
@@ -23,8 +27,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **La deuda del cuaderno no se carga venta por venta:** entra como una sola «Deuda anterior» por
   cliente (R6).
 - **Vender en cuenta corriente, pasarse del límite, usar el saldo a favor como medio de pago, las
-  devoluciones, los presupuestos, los pedidos de clientes y la factura** son de Vender (10). Acá
-  están el cliente, su cuenta y sus pagos.
+  devoluciones, los presupuestos, los pedidos de clientes y la factura** son de Vender (10), con sus
+  permisos «Vender en cuenta corriente» y «Vender sobre el límite» (10 · R1.2). Acá están el
+  cliente, su cuenta y sus pagos.
 - **La caja** donde entra lo cobrado y de donde sale lo devuelto es de Números del negocio (14).
 
 ## 1. Las pantallas y los permisos
@@ -37,13 +42,13 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   | Permiso | Qué deja hacer |
   |---|---|
   | Ver clientes | Ver de cada cliente el domicilio, el correo, el DNI o CUIT, la nota y sus compras: ventas, presupuestos, pedidos y lo que más compra |
-  | Administrar clientes | Dar de alta un cliente con todos sus datos, cambiarlos, habilitar o quitar la cuenta corriente, poner el límite y el descuento, cargar la «Deuda anterior», unir dos clientes, dar de baja y borrar los datos personales |
+  | Administrar clientes | Dar de alta un cliente con todos sus datos, cambiarlos, habilitar o quitar la cuenta corriente, poner el límite y el descuento, cargar y anular la «Deuda anterior», unir dos clientes, dar de baja, reactivar y borrar los datos personales |
   | Cobrar cuentas corrientes | Cobrar un pago de la cuenta de un cliente y anularlo |
   | Devolver saldo a favor | Devolverle a un cliente su saldo a favor en efectivo |
 
   «Administrar clientes» incluye «Ver clientes»: al tildarlo en un rol, «Ver clientes» se tilda solo
   (02 · R7.1). Como todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4). «Vender
-  en cuenta corriente» es de Vender (10).
+  en cuenta corriente» y «Vender sobre el límite» son de Vender (10 · R1.2).
 - **R1.3** **Sin ninguno de estos permisos, cualquiera con sesión ve** la lista de clientes con el
   nombre, el teléfono y el saldo de cada uno (lo que debe o lo que tiene a favor, y si está
   atrasado): es lo que necesita quien vende para atender. No ve el domicilio, el correo, el DNI o
@@ -59,7 +64,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   (03 · R6). WhatsApp se abre en el dispositivo donde se tocó el botón.
 - **R1.8** **Cada dato de la ficha se guarda al cambiarlo,** sin botón «Guardar», con «Deshacer»
   durante 5 segundos, como los ajustes de Administración (06 · R2.1). Un valor que no vale no se
-  guarda y se dice en el lugar por qué. Lo que no se recupera se confirma antes (R10.1, R10.6).
+  guarda y se dice en el lugar por qué. Lo que no se deshace se confirma antes (R10.1, R10.6).
 - **R1.9** **La lista se busca mientras se escribe,** por nombre, teléfono o CUIT, sin distinguir
   acentos ni mayúsculas (00 · R7.4), y se baja de a partes. Los clientes dados de baja no aparecen,
   salvo con su filtro (R10.4).
@@ -107,25 +112,27 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   100, con hasta dos decimales; vacío, no tiene. Lo pone y lo cambia quien tiene «Administrar
   clientes».
 - **R4.2** **Se aplica solo al elegir al cliente en la venta,** y solo a los precios calculados: no
-  toca un precio puesto a mano ni un ítem libre (10).
-- **R4.3** **Un descuento de la venta se suma encima** del descuento del cliente. Para el tope de
-  descuentos (10) cuenta solo ese extra: el descuento del cliente no pide el permiso de pasar el
-  tope.
+  toca un precio puesto a mano, un ítem libre ni un servicio (10 · R3.6).
+- **R4.3** **Un descuento de la venta va sobre lo que queda después del descuento del cliente:** uno
+  sobre otro, no sumados. Con 8 % del cliente y 10 % de la venta, primero se baja el 8 % y después
+  el 10 % de lo que queda. Para el tope de descuentos (10 · R3.4) cuenta solo ese extra: el
+  descuento del cliente no pide el permiso de pasar el tope.
 
 ## 5. La cuenta corriente
 
 - **R5.1** **Un cliente nuevo no tiene cuenta corriente:** se habilita a mano en su ficha, con
   «Administrar clientes». Solo a un cliente con la cuenta habilitada se le vende en cuenta corriente
-  (10).
+  (10 · R5.7). Se quita igual, también con deuda (R5.9).
 - **R5.2** **El límite de deuda es opcional:** un importe mayor que cero, o vacío, que es «sin
   límite». Se pone al habilitar la cuenta o después.
 - **R5.3** **Pasarse del límite avisa sin frenar:** la venta en cuenta corriente que deja la deuda
   por encima del límite muestra cuánto debe, cuál es el límite y por cuánto se pasa, y solo la hace
-  quien tiene el permiso (10). Queda como anomalía (R12.2).
+  quien tiene «Vender sobre el límite», un permiso de Vender (10 · R1.2, R5.7): «Vender en cuenta
+  corriente» solo no alcanza. Queda como anomalía (R12.2).
 - **R5.4** **La deuda de un cliente** es la suma de lo que falta pagar de sus ventas en cuenta
   corriente y de su «Deuda anterior» (R6). La suben las ventas en cuenta corriente; la bajan los
-  pagos (R7) y lo que una corrección, un cambio, una devolución o una anulación le quitan a una
-  venta en cuenta corriente (10).
+  pagos (R7), el saldo a favor, que se le aplica solo (R8.6), y lo que una corrección, un cambio,
+  una devolución o una anulación le quitan a una venta en cuenta corriente (10 · R15.8).
 - **R5.5** **Una cuenta está «atrasada»** cuando su venta impaga más vieja tiene más días que los que
   fija Administración (06); de arranque, 30. Los días se cuentan desde la fecha de la venta (o la de
   la «Deuda anterior») en la zona del negocio. Deja de estarlo cuando esa venta se termina de pagar
@@ -135,9 +142,14 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R5.7** **La cuenta del cliente** muestra el saldo; el límite y cuánto le queda; las ventas
   impagas, de la más vieja a la más nueva, cada una con su fecha, su factura, su importe, lo que
   falta pagar y cuántos días tiene; y la antigüedad de la deuda, repartida en «hasta 30», «31 a 60»
-  y «más de 60» días.
+  y «más de 60» días. Esos tramos son fijos: no cambian con el ajuste del atraso (R5.5) ni se
+  ajustan en Administración.
 - **R5.8** **Todo número de la cuenta dice de dónde sale** (00 · R8.1): el saldo se abre en las
   ventas, los pagos y los demás movimientos que lo forman.
+- **R5.9** **Quitarle la cuenta corriente a un cliente que debe** se puede: avisa cuánto debe y deja
+  hacerlo. Desde ese momento no se le vende en cuenta corriente, y sigue debiendo: la deuda se ve,
+  cuenta para el atraso (R5.5) y «Para recordar» (R9.3), y se cobra como siempre (R7). Si se le
+  vuelve a habilitar la cuenta, sigue con la deuda que tenía.
 
 ## 6. La deuda anterior
 
@@ -149,6 +161,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R6.3** **Se comporta como la venta impaga más vieja:** cuenta para el límite, para el atraso y la
   antigüedad con su fecha, y se paga como cualquier venta (R7.4). La fecha no puede ser posterior a
   hoy.
+- **R6.4** **Una «Deuda anterior» mal cargada se anula,** con un motivo obligatorio y «Administrar
+  clientes»: deja de contar en la deuda y queda a la vista como anulada, con quién la anuló y por
+  qué. No se le cambia la fecha ni el importe: se anula y se carga otra.
 
 ## 7. Los pagos
 
@@ -176,7 +191,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   igual que el de la factura. Se puede volver a mandar desde el pago.
 - **R7.8** **Un pago mal cargado se deshace con «Deshacer»,** en los 5 segundos siguientes. Después se
   anula, con un motivo obligatorio y con «Cobrar cuentas corrientes»: la deuda vuelve como estaba
-  antes de ese pago y el pago queda a la vista como anulado, con quién lo anuló y por qué.
+  antes de ese pago y el pago queda a la vista como anulado, con quién lo anuló y por qué. Si el
+  pago había dejado saldo a favor, ese saldo se va con él (R7.11).
 - **R7.9** **Anular un pago y la caja** (14): la parte en efectivo de un pago anulado antes del
   cierre de su caja deja de contar en lo esperado. Si esa caja ya se cerró, el cierre no cambia: la
   anulación deja un «Ajuste de caja» en la caja abierta, que resta ese efectivo, con la referencia
@@ -184,21 +200,32 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   abierta o, si ya se cerró, se informa aparte en el cierre siguiente.
 - **R7.10** **Cobrar dos veces lo mismo no duplica:** si el mismo pago llega dos veces al servidor,
   se guarda una sola vez (constitución, IV).
+- **R7.11** **Un pago cuyo excedente ya se usó no se anula:** si el pago dejó saldo a favor (R7.6) y
+  el cliente ya no tiene a favor todo lo que ese pago le dejó, porque lo usó en una venta, se le
+  devolvió o se aplicó a una deuda, la anulación se rechaza y se dice por qué, con cuánto dejó el
+  pago y cuánto queda.
 
 ## 8. El saldo a favor
 
 - **R8.1** **El saldo a favor queda siempre en la ficha de un cliente.** Nace de un pago que supera
-  la deuda (R7.6), de una devolución o de la seña de un pedido cancelado (10). A quien no está
-  guardado se le da de alta rápido (R3.1).
+  la deuda (R7.6), de una devolución o un cambio (10 · R15.8, R15.9) o de la seña de un pedido
+  cancelado (10 · R18.9). A quien no está guardado se le da de alta rápido (R3.1).
 - **R8.2** **No vence.**
-- **R8.3** **Se usa como el medio de pago «Saldo a favor»** en una venta de ese cliente (10): no
-  entra en la caja (14).
+- **R8.3** **Se usa como el medio de pago «Saldo a favor»** en una venta de ese cliente (10 · R5.8):
+  no entra en la caja (14).
 - **R8.4** **Se devuelve en efectivo** con «Devolver saldo a favor», en la ficha, con el permiso del
   mismo nombre: todo o una parte, nunca más de lo que tiene. Sale de la caja abierta, donde se ve
   como «Saldo a favor devuelto», y resta de lo esperado (14). Necesita conexión. Se deshace con
   «Deshacer».
 - **R8.5** **El saldo a favor dice de dónde sale** (00 · R8.1): cada suma y cada resta, con su fecha
   y lo que la causó.
+- **R8.6** **Un cliente no debe y tiene saldo a favor a la vez:** el saldo se aplica solo a la deuda
+  y queda un único número, lo que debe o lo que tiene a favor. Si a un cliente que debe le aparece
+  un saldo a favor, ese saldo baja primero la deuda, cancelando lo más viejo (R7.4), y solo lo que
+  sobra queda a favor. Si un cliente con saldo a favor compra en cuenta corriente o recibe una
+  «Deuda anterior», el saldo se aplica en el momento a esa deuda. Cada aplicación se ve entre los
+  movimientos de la cuenta y del saldo (R5.8, R8.5), no mueve la caja y no es un pago: no lleva
+  recibo.
 
 ## 9. Reclamar
 
@@ -222,13 +249,14 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 
 - **R10.1** **Unir dos clientes** pide «Administrar clientes». Se elige cuál queda: sus datos son los
   que valen, y las ventas, los pagos, la deuda, el saldo a favor, los pedidos y los presupuestos del
-  otro pasan a ese. Antes de unir se ve qué pasa de uno al otro y cómo quedan la deuda y el saldo, y
-  se confirma. El otro deja de existir como cliente.
+  otro pasan a ese. Antes de unir se ve qué pasa de uno al otro y cómo quedan la deuda y el saldo
+  (R8.6), se avisa que no se deshace, y se confirma. El otro deja de existir como cliente. Una
+  unión no se deshace: no tiene «Deshacer» ni forma de separar después.
 - **R10.2** **Al unir, los datos vacíos del que queda se completan con los del otro** (el teléfono,
   el CUIT, el domicilio, el correo); donde los dos tienen un dato, vale el del que queda.
 - **R10.3** **Un cliente no se borra: se da de baja,** con «Administrar clientes». Deja de aparecer
-  en la lista y al elegir un cliente en la venta, conserva todo lo suyo y no se le vende en cuenta
-  corriente.
+  en la lista y al elegir un cliente en la venta (10 · R4.6), conserva todo lo suyo y no se le
+  vende en cuenta corriente. Se lo puede reactivar (R10.8).
 - **R10.4** **Dar de baja un cliente con deuda o con saldo a favor** avisa cuánto debe o cuánto tiene
   y deja hacerlo. Queda en el filtro «Dados de baja con deuda o saldo», desde donde se le sigue
   cobrando la deuda (R7) y devolviendo el saldo (R8.4).
@@ -241,6 +269,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   de Juan Pérez», porque no se recupera.
 - **R10.7** **Con deuda o con saldo a favor no se borra:** se dice cuánto debe o cuánto tiene, y que
   primero hay que cobrarlo o devolverlo.
+- **R10.8** **Un cliente dado de baja se reactiva,** con «Administrar clientes», desde su ficha en
+  el filtro «Dados de baja»: vuelve a la lista y a la venta con todo lo suyo, como estaba. Un
+  «Cliente borrado» (R10.6) no se reactiva.
 
 ## 11. Sin conexión
 
@@ -250,27 +281,35 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   domicilio, el correo, las notas y las compras no se guardan en el dispositivo.
 - **R11.2** **Los pagos se cobran sin conexión** y se mandan solos al volver, en el orden en que se
   hicieron (15). Llevan la marca «Sin mandar» hasta que el servidor los confirma. El recibo se manda
-  cuando el pago ya llegó al servidor.
+  cuando el pago ya llegó al servidor. La hora del pago es la que le toca según el capítulo 15, y
+  el que llega después del cierre de su caja cuenta en esa caja (14 · R7.7).
 - **R11.3** **Un pago cobrado sin conexión que al llegar supera la deuda** (porque mientras tanto
   entró otro pago) deja la diferencia como saldo a favor (R7.6).
 - **R11.4** **El alta rápida funciona sin conexión.** Si al volver ya existía un cliente con ese
   teléfono, el cliente nuevo se guarda igual y va a las anomalías como posible duplicado (R12.2).
-- **R11.5** **Necesitan conexión:** cambiar datos, habilitar la cuenta, el límite, el descuento, la
-  «Deuda anterior», anular un pago, devolver saldo a favor, mandar un resumen o un recordatorio,
-  unir, dar de baja y borrar datos. Sin conexión esas acciones se ven grises (00 · R4.4).
+- **R11.5** **Necesitan conexión:** cambiar datos, habilitar o quitar la cuenta, el límite, el
+  descuento, cargar o anular la «Deuda anterior», anular un pago, devolver saldo a favor, mandar un
+  resumen o un recordatorio, unir, dar de baja, reactivar y borrar datos. Sin conexión esas
+  acciones se ven grises (00 · R4.4).
 
 ## 12. Quién hizo qué y las anomalías
 
 - **R12.1** **A Quién hizo qué** (05 · R1.1) va, con quién y cuándo: cada alta (y si fue rápida o por
-  el padrón); cada cambio de datos, con el antes y el después; habilitar o quitar la cuenta
+  el padrón); cada cambio de datos, diciendo qué dato cambió; habilitar o quitar la cuenta
   corriente; el límite y el descuento, con el valor anterior y el nuevo; la «Deuda anterior», con su
-  fecha y su importe; cada pago, con su importe, sus medios y a qué ventas se aplicó; cada anulación
-  de un pago, con su motivo; el saldo a favor devuelto, con su importe; cada unión, con cuál quedó y
-  qué pasó del otro; cada baja; y cada borrado de datos, sin los datos borrados. Mirar una ficha o
-  mandar un resumen no se anota (05 · R1.3).
+  fecha y su importe, y su anulación, con su motivo; cada pago, con su importe, sus medios y a qué
+  ventas se aplicó; cada anulación de un pago, con su motivo; el saldo a favor devuelto, con su
+  importe; cada unión, con cuál quedó y qué pasó del otro; cada baja y cada reactivación; y cada
+  borrado de datos, sin los datos borrados. Mirar una ficha o mandar un resumen no se anota (05 ·
+  R1.3).
+- **R12.3** **Los datos personales no se copian en Quién hizo qué:** de un cambio en el nombre, el
+  teléfono, el DNI o CUIT, la razón social, el domicilio, el correo o la nota se guarda qué dato
+  cambió, quién y cuándo, sin el valor anterior ni el nuevo; un alta tampoco guarda esos valores.
+  Así el borrado a pedido (R10.6) no deja copias de los datos en otro lado.
 - **R12.2** **Las anomalías de este capítulo** (06 · R9):
   - **«Se pasó del límite de cuenta corriente»:** una venta con conexión que dejó la deuda sobre el
-    límite, con el cliente, el límite, la deuda y quién la hizo.
+    límite, hecha con «Vender sobre el límite» (R5.3), con el cliente, el límite, la deuda y quién
+    la hizo.
   - **«Venta sin conexión sobre el límite»:** una venta en cuenta corriente hecha sin conexión que,
     al llegar, deja la deuda sobre el límite (10, 15).
   - **«Posible cliente duplicado»:** un alta rápida hecha sin conexión cuyo teléfono ya tenía otro
@@ -323,7 +362,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **E15** **Dado** una ficha, **cuando** se tipea un CUIT con el dígito verificador mal,
   **entonces** no se guarda y se dice que el CUIT no es válido.
 - **E16** **Dado** una ficha, **cuando** se cambia el domicilio, **entonces** se guarda sin tocar
-  ningún botón, aparece el aviso con «Deshacer» y queda en Quién hizo qué con el anterior y el nuevo.
+  ningún botón, aparece el aviso con «Deshacer» y en Quién hizo qué queda que cambió el domicilio,
+  sin el anterior ni el nuevo.
 - **E17** **Dado** E16, **cuando** se toca «Deshacer» antes de los 5 segundos, **entonces** el
   domicilio vuelve a ser el anterior.
 - **E18** **Dado** una persona con «Vender» y sin «Administrar clientes», **cuando** abre la ficha de
@@ -332,6 +372,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **E19** **Dado** un cliente que llevó tornillos en 8 ventas y cemento en 3, **cuando** se mira «Lo
   que más compra» con «Ver clientes», **entonces** los tornillos van primero, con sus unidades y la
   última vez.
+- **E90** **Dado** una ficha, **cuando** se cambia el teléfono, **entonces** en Quién hizo qué queda
+  que cambió el teléfono, quién y cuándo, y no figura el número anterior ni el nuevo.
 
 ### El alta rápida y el padrón
 
@@ -359,6 +401,12 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   solo el 12 %.
 - **E28** **Dado** el descuento de una ficha, **cuando** se escribe 0, 100, un negativo o un texto,
   **entonces** no se guarda y se dice que va un porcentaje mayor que 0 y menor que 100.
+- **E91** **Dado** un cliente con 8 % de descuento y un producto de precio calculado $ 10.000,
+  **cuando** se lo elige en la venta y se suma un descuento de la venta de 10 %, **entonces** el
+  producto baja a $ 9.200 por el descuento del cliente y el de la venta le quita $ 920: quedan
+  $ 8.280 antes del redondeo, y no $ 8.200.
+- **E92** **Dado** un cliente con 10 % de descuento y una venta con un servicio de $ 3.000 y un ítem
+  libre de $ 2.000, **cuando** se lo elige, **entonces** los dos renglones siguen igual.
 
 ### La cuenta corriente
 
@@ -369,8 +417,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   el límite.
 - **E31** **Dado** un límite, **cuando** se lo deja vacío, **entonces** la cuenta queda «sin
   límite»; con 0 o un negativo no se guarda y se dice por qué.
-- **E32** **Dado** un cliente con límite $ 100.000 que debe $ 90.000, **cuando** quien tiene el
-  permiso le vende $ 20.000 en cuenta corriente, **entonces** la venta avisa que se pasa por
+- **E32** **Dado** un cliente con límite $ 100.000 que debe $ 90.000, **cuando** quien tiene
+  «Vender sobre el límite» le vende $ 20.000 en cuenta corriente, **entonces** la venta avisa que se pasa por
   $ 10.000, se cobra igual y hay una anomalía «Se pasó del límite de cuenta corriente».
 - **E33** **Dado** E32, **cuando** el cliente paga $ 30.000, **entonces** la anomalía se cierra sola.
 - **E34** **Dado** el ajuste de atraso en 30 días y un cliente cuya venta impaga más vieja es de hace
@@ -388,6 +436,17 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   atrasado.
 - **E39** **Dado** el saldo de una cuenta, **cuando** se lo toca, **entonces** se ven las ventas, los
   pagos y los demás movimientos que lo forman.
+- **E93** **Dado** el cliente de E32 y una persona con «Vender en cuenta corriente» y sin «Vender
+  sobre el límite», **cuando** quiere cobrarle esos $ 20.000 en cuenta corriente, **entonces** no puede y se le
+  dice qué permiso falta; por fuera de la pantalla, el servidor la rechaza y la deuda no cambia.
+- **E94** **Dado** un cliente con la cuenta habilitada que debe $ 25.000, **cuando** quien tiene
+  «Administrar clientes» le quita la cuenta corriente, **entonces** se avisa que debe $ 25.000 y se
+  deja hacerlo; el cliente sigue debiendo $ 25.000, se le puede cobrar, y al elegirlo en una venta
+  «Cuenta corriente» no se ofrece.
+- **E95** **Dado** E94 y lo más viejo de hace 40 días, **cuando** se abre «Para recordar»,
+  **entonces** el cliente figura.
+- **E96** **Dado** un cliente con ventas impagas de hace 40 días y el ajuste de atraso en 45,
+  **cuando** se mira su cuenta, **entonces** no está atrasado y esa venta figura en «31 a 60».
 
 ### La deuda anterior
 
@@ -401,6 +460,12 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   faltan $ 5.000.
 - **E43** **Dado** una persona sin «Administrar clientes», **cuando** manda una «Deuda anterior» por
   fuera de la pantalla, **entonces** el servidor la rechaza.
+- **E97** **Dado** una «Deuda anterior» de $ 40.000 cargada al cliente equivocado, **cuando** quien
+  tiene «Administrar clientes» la anula con el motivo «Era de otro cliente», **entonces** el
+  cliente deja de deber esos $ 40.000 y la «Deuda anterior» se ve como anulada, con el motivo y
+  quién la anuló.
+- **E98** **Dado** una «Deuda anterior», **cuando** se la quiere anular con el motivo vacío,
+  **entonces** no se anula y se pide el motivo.
 
 ### Los pagos
 
@@ -415,8 +480,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **E48** **Dado** un pago de $ 30.000, **cuando** se cargan $ 10.000 en efectivo y $ 20.000 por
   transferencia, **entonces** la deuda baja $ 30.000, a la caja entran $ 10.000 y el cierre informa
   $ 20.000 en transferencias.
-- **E49** **Dado** un recargo de 10 % para Crédito en Administración, **cuando** se cobra un pago de
-  $ 10.000 con Crédito, **entonces** se cobran $ 10.000 y la deuda baja $ 10.000.
+- **E49** **Dado** un recargo de 10 % para Crédito en una cuota en Administración, **cuando** se
+  cobra un pago de $ 10.000 con Crédito, **entonces** se cobran $ 10.000 y la deuda baja $ 10.000.
 - **E50** **Dado** un cliente que debe $ 30.000, **cuando** se cobra un pago de $ 35.000,
   **entonces** antes de cobrar se dice que $ 5.000 quedan a favor; después, la deuda es $ 0 y el
   saldo a favor, $ 5.000.
@@ -439,6 +504,12 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **E58** **Dado** dos personas cobrando al mismo cliente a la vez, $ 20.000 cada una, sobre una
   deuda de $ 30.000, **cuando** se guardan los dos, **entonces** la deuda es $ 0 y el saldo a favor,
   $ 10.000.
+- **E99** **Dado** el pago de E50, que dejó $ 5.000 a favor, y el cliente con esos $ 5.000 sin
+  usar, **cuando** se lo anula con su motivo, **entonces** la deuda vuelve a $ 30.000 y el saldo a
+  favor queda en $ 0.
+- **E100** **Dado** el pago de E50 y el cliente que ya usó $ 2.000 de ese saldo en una venta,
+  **cuando** se lo quiere anular, **entonces** no se anula y se dice que el pago dejó $ 5.000 a
+  favor y que quedan $ 3.000.
 
 ### El saldo a favor
 
@@ -455,6 +526,15 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   ahí, entero.
 - **E64** **Dado** un saldo a favor, **cuando** se lo toca, **entonces** se ve cada suma y cada resta
   con su fecha y lo que la causó.
+- **E101** **Dado** un cliente con $ 5.000 a favor, **cuando** compra $ 8.000 en cuenta corriente,
+  **entonces** queda debiendo $ 3.000 y sin saldo a favor, y en su cuenta se ve que $ 5.000 de
+  saldo se aplicaron a esa venta; la caja no cambia.
+- **E102** **Dado** un cliente que debe $ 10.000, **cuando** una devolución le deja $ 4.000 a favor,
+  **entonces** queda debiendo $ 6.000 y sin saldo a favor.
+- **E103** **Dado** un cliente que debe $ 3.000, **cuando** la seña de $ 5.000 de un pedido
+  cancelado pasa a su saldo, **entonces** la deuda queda en $ 0 y tiene $ 2.000 a favor.
+- **E104** **Dado** la lista, **cuando** se filtra «Con deuda» y después «Con saldo a favor»,
+  **entonces** ningún cliente aparece en las dos.
 
 ### Reclamar
 
@@ -478,7 +558,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 
 - **E71** **Dado** dos fichas del mismo cliente, una que debe $ 10.000 y otra con $ 3.000 a favor y
   un pedido, **cuando** se las quiere unir eligiendo cuál queda, **entonces** antes se ve que pasan
-  las ventas, los pagos, el saldo y el pedido, y cómo quedan la deuda y el saldo.
+  las ventas, los pagos, el saldo y el pedido, que el cliente va a quedar debiendo $ 7.000 y sin
+  saldo a favor, y que la unión no se deshace.
 - **E72** **Dado** E71, **cuando** se confirma, **entonces** queda un solo cliente con todo lo de los
   dos, y en Quién hizo qué queda cuál quedó y qué pasó del otro.
 - **E73** **Dado** dos clientes a unir, el que queda sin teléfono y el otro con teléfono, **cuando**
@@ -497,6 +578,16 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   sus datos, **entonces** no se puede y se dice que primero hay que cobrarlo o devolverlo.
 - **E79** **Dado** una persona sin «Administrar clientes», **cuando** intenta unir, dar de baja o
   borrar datos por fuera de la pantalla, **entonces** el servidor lo rechaza sin cambiar nada.
+- **E105** **Dado** dos clientes recién unidos, **cuando** se mira la pantalla, **entonces** no hay
+  «Deshacer» ni ninguna acción para separarlos.
+- **E106** **Dado** un cliente dado de baja, **cuando** quien tiene «Administrar clientes» lo
+  reactiva desde el filtro «Dados de baja», **entonces** vuelve a la lista y al elegir cliente en
+  la venta, con su cuenta, su límite, su descuento y sus compras como estaban, y la reactivación
+  queda en Quién hizo qué.
+- **E107** **Dado** un «Cliente borrado», **cuando** se abre su ficha, **entonces** «Reactivar» no
+  se ofrece.
+- **E108** **Dado** una persona sin «Administrar clientes», **cuando** intenta reactivar un cliente
+  por fuera de la pantalla, **entonces** el servidor lo rechaza.
 
 ### Sin conexión
 
@@ -518,6 +609,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **E86** **Dado** una venta en cuenta corriente hecha sin conexión que al llegar deja la deuda sobre
   el límite, **cuando** el servidor la recibe, **entonces** la venta se guarda y hay una anomalía
   «Venta sin conexión sobre el límite».
+- **E109** **Dado** un pago de $ 10.000 en efectivo cobrado sin conexión el lunes a las 18,
+  **cuando** llega al servidor el martes, con la caja del lunes ya cerrada, **entonces** la deuda
+  baja y el pago cuenta en la caja del lunes, cuyo cierre queda marcado (14 · R7.7).
 
 ### Quién hizo qué
 

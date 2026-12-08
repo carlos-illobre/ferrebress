@@ -19,19 +19,23 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 - **Cambiar datos, habilitar la cuenta corriente y poner el límite y el descuento** pide «Administrar
   clientes».
 - **El descuento del cliente** es un porcentaje fijo en su ficha, que se aplica solo a los precios
-  calculados al elegirlo en la venta (10). Un descuento de la venta se suma encima, y para el tope
-  cuenta solo ese extra.
+  calculados al elegirlo en la venta (10): no toca el precio a mano, los ítems libres ni los
+  servicios. Un descuento de la venta va sobre lo que queda, uno sobre otro, y para el tope cuenta
+  solo ese extra.
 
 ### La cuenta corriente
 
 - **Un cliente nuevo no la tiene:** se habilita a mano, con un límite de deuda opcional. Pasarse del
-  límite avisa sin frenar y solo lo hace quien tiene el permiso (10).
+  límite avisa sin frenar y solo lo hace quien tiene «Vender sobre el límite» (10).
+- **Quitarle la cuenta a un cliente que debe** se puede: no compra más en cuenta corriente y sigue
+  debiendo.
 - **Una cuenta está «atrasada»** desde los días que fija Administración (06), de arranque 30, contados
   desde la venta impaga más vieja. Venderle a un cliente atrasado avisa sin frenar.
-- **La antigüedad de la deuda** se ve en días y repartida en «hasta 30», «31 a 60» y «más de 60».
+- **La antigüedad de la deuda** se ve en días y repartida en «hasta 30», «31 a 60» y «más de 60»,
+  tramos fijos.
 - **La deuda que ya estaba en el cuaderno** se carga como una «Deuda anterior» por cliente, con su
   fecha y su importe: no lleva factura y no mueve stock ni caja. La carga quien tiene «Administrar
-  clientes».
+  clientes», y la mal cargada se anula con un motivo.
 
 ### Los pagos
 
@@ -46,12 +50,14 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
   WhatsApp con un toque.
 - **Un pago mal cargado** se deshace con «Deshacer»; después se anula con motivo, con el permiso de
   cobrar, y la deuda vuelve. Si fue en efectivo y esa caja ya se cerró, se compensa con un ajuste en
-  la caja abierta (14).
+  la caja abierta (14). Un pago cuyo excedente quedó como saldo a favor y ya se usó no se anula.
 
 ### El saldo a favor
 
 - **Queda siempre en la ficha de un cliente** y se usa como el medio de pago «Saldo a favor» (10).
 - **No vence.**
+- **Un cliente no debe y tiene saldo a favor a la vez:** el saldo se aplica solo a la deuda y queda
+  un único número.
 - **Se devuelve en efectivo** con «Devolver saldo a favor», y sale de la caja (14).
 
 ### Reclamar
@@ -65,9 +71,10 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 ### Duplicados, baja y datos personales
 
 - **Unir dos clientes** pide «Administrar clientes»: se elige cuál queda, y ventas, pagos, deuda,
-  saldo, pedidos y presupuestos pasan a ese.
+  saldo, pedidos y presupuestos pasan a ese. Se confirma antes y no se deshace.
 - **Un cliente no se borra: se da de baja.** Si tiene deuda o saldo, avisa y deja hacerlo, y queda en
-  el filtro «Dados de baja con deuda o saldo». No se le vende en cuenta corriente.
+  el filtro «Dados de baja con deuda o saldo». No aparece al elegir cliente en la venta ni se le
+  vende en cuenta corriente. Se lo puede reactivar.
 - **Quien vende ve** el nombre, el teléfono y el saldo. El domicilio, el correo, las notas y las
   compras del cliente se ven con «Ver clientes».
 - **Si un cliente pide que se borren sus datos** y no tiene deuda ni saldo, con «Administrar clientes»
@@ -78,19 +85,24 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 
 - **Clientes trae:** «Administrar clientes», «Ver clientes», «Cobrar cuentas corrientes» y «Devolver
   saldo a favor». Al instalar, todos van al Administrador (02 · R7.4). «Vender en cuenta corriente»
-  es de Vender (10).
+  y «Vender sobre el límite» son de Vender (10).
+- **Resumen y recordatorio** los manda quien tiene «Cobrar cuentas corrientes» o «Administrar
+  clientes».
 
 ### Sin conexión (15)
 
 - **Se ve el último saldo conocido,** con su hora. Los pagos se cobran sin conexión y se mandan al
-  volver. El alta rápida funciona; si al volver ya existía un cliente con ese teléfono, va a las
-  anomalías como posible duplicado. Cambiar datos y habilitar la cuenta necesitan conexión.
+  volver; el que llega después del cierre de su caja cuenta en esa caja (14). El alta rápida
+  funciona; si al volver ya existía un cliente con ese teléfono, va a las anomalías como posible
+  duplicado. Cambiar datos y habilitar la cuenta necesitan conexión.
 
 ### Quién hizo qué (05) y anomalías (06)
 
-- **Se anotan** las altas, los cambios de datos con el antes y el después, habilitar la cuenta, el
-  límite, el descuento, los pagos y sus anulaciones, el saldo devuelto, las uniones, las bajas y los
-  borrados.
+- **Se anotan** las altas, los cambios de datos, habilitar o quitar la cuenta, el límite, el
+  descuento, la «Deuda anterior» y su anulación, los pagos y sus anulaciones, el saldo devuelto, las
+  uniones, las bajas, las reactivaciones y los borrados.
+- **Los datos personales no se copian ahí:** de un cambio se guarda qué dato cambió, sin los
+  valores, para que el borrado a pedido sirva.
 - **Van a las anomalías:** pasarse del límite, la venta sin conexión sobre el límite y el posible
   duplicado.
 
@@ -105,4 +117,4 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 
 ## Lo que falta decidir
 
-De Clientes, nada.
+- **Anular una «Deuda anterior» que ya tiene pagos aplicados:** qué pasa con lo que se le pagó.

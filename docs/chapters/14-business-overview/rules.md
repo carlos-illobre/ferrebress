@@ -17,7 +17,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **Cerrar la caja no frena nada:** no hay «caja cerrada, no se puede vender». Lo que se cobra
   después va a la caja siguiente (R2.3).
 - **Un cierre guardado no se cambia ni se reabre:** lo mal contado se corrige con un «Ajuste de caja»
-  en la caja siguiente (R7.2), así el historial dice siempre lo que pasó.
+  en la caja siguiente (R7.2), con su permiso propio, así el historial dice siempre lo que pasó.
 - **No se ve lo esperado antes de contar:** se cuenta a ciegas (R4.2), para que la cuenta no se
   acomode al número.
 - **No hay conexión con el posnet ni con el banco:** la comparación es opcional y se tipea (R6.3).
@@ -45,12 +45,13 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   | Cerrar la caja | Contar el efectivo y guardar el cierre, y ver y mandar el resumen del cierre que está haciendo |
   | Mover dinero de la caja | Anotar un retiro, un gasto o un ingreso, y anularlo hasta el cierre |
   | Ver los cierres de caja | Ver durante el día todos los movimientos de la caja abierta y cuánto efectivo debería haber; el historial de cierres, con sus diferencias; y mandar el resumen de cualquier cierre |
+  | Ajustar la caja | Anotar un «Ajuste de caja» que corrige un cierre ya guardado, y anularlo hasta el cierre (R7.2) |
 
   Como todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4).
-- **R1.3** **Negocio → Caja la ve quien tiene alguno de los tres.** Sin «Ver los cierres de caja» se
-  ven solo los retiros, los gastos y los ingresos de la caja abierta, que es lo que hace falta para
-  anotarlos y corregirlos: no se ven las ventas, los cobros ni ningún total, para que quien después
-  cuenta no pueda sacar la cuenta de lo esperado.
+- **R1.3** **Negocio → Caja la ve quien tiene alguno de los cuatro.** Sin «Ver los cierres de caja»
+  se ven solo los retiros, los gastos, los ingresos y los ajustes de la caja abierta, que es lo que
+  hace falta para anotarlos y corregirlos: no se ven las ventas, los cobros ni ningún total, para
+  que quien después cuenta no pueda sacar la cuenta de lo esperado.
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
   qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
   Tampoco entrega lo esperado ni el historial a quien no tiene «Ver los cierres de caja».
@@ -97,12 +98,15 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   por ejemplo, para el cambio que se trae del banco.
 - **R3.4** **Los anota quien tiene «Mover dinero de la caja».** Se anotan también sin conexión, en el
   dispositivo que tiene «Trabajar sin conexión», y se mandan solos al volver (15); hasta entonces
-  llevan la marca «Sin mandar».
+  llevan la marca «Sin mandar». El que llega después del cierre de su caja cuenta en esa caja
+  (R7.7).
 - **R3.5** **Un retiro o un gasto mayor que lo que hay** se anota igual: quien anota puede no ver lo
   esperado (R1.3), y la diferencia aparece al cerrar.
 - **R3.6** **Llegan solos desde otros capítulos,** y acá solo se ven: el «Pago a proveedor» en
-  efectivo, que se registra en Compras (11); el reintegro en efectivo de una devolución (10); el
-  cobro de cuenta corriente y el «Saldo a favor devuelto» (13). Se corrigen donde se hicieron.
+  efectivo, que se registra en Compras (11 · R8.6); el reintegro en efectivo de una devolución (10 ·
+  R15.7); el cobro de cuenta corriente y el «Saldo a favor devuelto» (13 · R7.5, R8.4). Cada uno se
+  hace con el permiso de su capítulo y no pide «Mover dinero de la caja»: el pago a un proveedor lo
+  anota quien tiene «Registrar pagos a proveedores» (11). Se corrigen donde se hicieron.
 - **R3.7** **Un movimiento mal anotado se deshace con «Deshacer»,** en los 5 segundos siguientes.
   Después, y hasta el cierre de su caja, se anula con un motivo obligatorio y «Mover dinero de la
   caja»: deja de contar y queda a la vista como anulado, con quién lo anuló y por qué. Anular
@@ -142,6 +146,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   cuyo valor de arranque es $ 0; si lo contado no llega al fondo, se propone dejar todo.
 - **R5.2** **Lo que queda es el punto de partida de la caja siguiente** (R2.4).
 - **R5.3** **No se puede dejar más de lo contado** ni un importe negativo.
+- **R5.4** **Lo que se saca al cerrar es parte del cierre:** no pide motivo, no es un «Retiro»
+  (R3.1) y no figura entre los retiros del dueño (R12.4).
 
 ## 6. Los medios electrónicos
 
@@ -165,11 +171,11 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R7.1** **Un cierre guardado no se cambia:** ni lo contado, ni lo esperado, ni sus movimientos.
 - **R7.2** **Lo mal contado se corrige con un «Ajuste de caja»** en la caja abierta: un importe que
   suma o resta a lo esperado, un motivo obligatorio y la referencia al cierre que corrige. Lo anota
-  quien tiene «Mover dinero de la caja» y «Ver los cierres de caja», los dos. Se deshace y se anula
-  como cualquier movimiento (R3.7).
+  quien tiene «Ajustar la caja»: «Mover dinero de la caja» y «Ver los cierres de caja» no alcanzan,
+  ni juntos. Se deshace y se anula como cualquier movimiento (R3.7), con «Ajustar la caja».
 - **R7.3** **Un pago de cuenta corriente en efectivo anulado después del cierre de su caja** deja
   solo un «Ajuste de caja» en la caja abierta, que resta ese efectivo, con la referencia al pago
-  (13). Lo hace la anulación: no pide los permisos de R7.2.
+  (13 · R7.9). Lo hace la anulación: no pide el permiso de R7.2.
 - **R7.4** **Una venta hecha sin conexión que llega después del cierre de su caja** cuenta en esa
   caja, la que estaba abierta a la hora de la venta: el cierre conserva lo contado y lo esperado con
   que se guardó, queda marcado «con ventas que llegaron después», muestra aparte esas ventas con su
@@ -179,6 +185,15 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   se cerró desde el martes 3». Se cierra todo junto, en un solo cierre. Si pasan sin cerrar los días
   que fija Administración (06), de arranque 2, va a las anomalías (R17.2).
 - **R7.6** **Mientras la caja de un día no se cerró,** sus ventas se siguen pudiendo corregir (10).
+- **R7.7** **Un cobro de cuenta corriente, un retiro, un gasto o un ingreso hechos sin conexión que
+  llegan después del cierre de su caja** siguen la regla de las ventas (R7.4): cuentan en la caja
+  que estaba abierta a su hora, el cierre conserva sus números, queda con la misma marca, los
+  muestra aparte con cómo queda la diferencia con ellos, y esa diferencia va a las anomalías
+  (R17.2). No entran en la caja abierta.
+- **R7.8** **Un pago en efectivo a un proveedor que se anula** (11) deja de contar en lo esperado
+  si su caja sigue abierta. Si esa caja ya se cerró, el cierre no cambia: la anulación deja un
+  «Ajuste de caja» en la caja abierta, que suma ese efectivo, con la referencia al pago. Lo hace
+  la anulación: no pide el permiso de R7.2.
 
 ## 8. El historial y el resumen del cierre
 
@@ -191,8 +206,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R8.3** **Al abrir un cierre se ven todos sus movimientos:** las ventas en efectivo, los cobros de
   cuenta corriente, los reintegros, los retiros, los gastos, los ingresos, los pagos a proveedores,
   el saldo a favor devuelto, los ajustes y los anulados; los recuentos; el fondo que quedó y lo que
-  se sacó; los medios electrónicos (R6.1); la comparación con el posnet y el banco; la nota; y los
-  ajustes posteriores que lo corrigen. Lo esperado se abre en su cuenta (00 · R8.1).
+  se sacó; los medios electrónicos (R6.1); la comparación con el posnet y el banco; la nota; lo que
+  llegó después del cierre (R7.4, R7.7); y los ajustes posteriores que lo corrigen. Lo esperado se abre en su cuenta (00 · R8.1).
 - **R8.4** **Durante el día,** quien tiene «Ver los cierres de caja» ve en la caja abierta todos los
   movimientos y cuánto efectivo debería haber, con su cuenta.
 - **R8.5** **El resumen del cierre** es un PDF con lo contado, lo esperado, la diferencia y su nota,
@@ -243,7 +258,11 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   todas las pestañas hasta que se cambia; al abrir, es «este mes».
 - **R10.2** **Cada número se compara** con el período anterior y con el mismo período del año pasado:
   muestra el importe de cada uno y cuánto subió o bajó, en porcentaje. Si no hay con qué comparar,
-  dice «sin datos» en vez de un porcentaje.
+  dice «sin datos» en vez de un porcentaje. Un período que todavía no terminó se compara contra
+  los mismos días del otro, no contra el período entero: un miércoles, «esta semana» se compara
+  con el lunes a miércoles de la semana pasada; el día 12, «este mes», con los primeros 12 días
+  del mes pasado y con los primeros 12 del mismo mes del año pasado. La comparación dice contra
+  qué días es.
 - **R10.3** **Una venta cuenta en el día en que se hizo,** también la hecha sin conexión que llega
   después (15). Una devolución o una anulación cuenta en el día en que se hace.
 - **R10.4** **El gráfico de Resumen** muestra las ventas por día del período, contra el período
@@ -333,7 +352,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 - **R15.1** **De las compras se ve** (11): lo comprado en el período por proveedor, los pagos hechos
   en el período, la deuda con proveedores a la fecha, y lo que vence en los próximos 7 y 30 días,
-  con lo ya vencido aparte. Cada número lleva a Proveedores (11).
+  con lo ya vencido aparte. Los 7 y los 30 días son fijos: no se ajustan en Administración. Cada
+  número lleva a Proveedores (11).
 - **R15.2** **De los clientes se ve** (13), en Resumen: el total que deben, cuánto de eso está
   atrasado y el total en saldo a favor, con un toque para ir a «Para recordar».
 
@@ -350,22 +370,25 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   positivo, «a pagar»; si da negativo, «a favor». Dice que es aproximada y que la liquidación la
   hace el contador.
 - **R16.5** **Se bajan dos planillas,** la de ventas y la de compras, con una fila por comprobante:
-  fecha, tipo, número, cliente o proveedor con su CUIT, neto, IVA por tasa y total.
+  fecha, tipo, número, cliente o proveedor con su CUIT, neto, IVA por tasa y total. La de compras
+  es la misma planilla que se baja en Compras (11 · R6.7): hay una sola, con los mismos
+  comprobantes y los mismos números.
 
 ## 17. Quién hizo qué y las anomalías
 
 - **R17.1** **A Quién hizo qué** (05 · R1.1) va, con quién, cuándo y sus importes: cada retiro, gasto
   e ingreso de la caja; cada anulación de un movimiento, con su motivo; cada recuento y cada cierre,
   con lo contado, lo esperado, la diferencia, el fondo y lo que se sacó; cada comparación con el
-  posnet y el banco; cada ajuste de caja, con el cierre o el pago que corrige; cada gasto cargado,
+  posnet y el banco; cada ajuste de caja, con su motivo y el cierre o el pago que corrige; cada
+  gasto cargado,
   cambiado (con el antes y el después) o anulado; cada cambio en las categorías; y cada planilla
   bajada, con qué tabla y de qué período. Mirar no se anota (05 · R1.3).
 - **R17.2** **Las anomalías de este capítulo** (06 · R9):
   - **«Diferencia de caja»:** un cierre cuya diferencia pasa el tope (R4.6), con lo contado, lo
     esperado, los recuentos, la nota y quién cerró.
   - **«Diferencia con el posnet o el banco»:** una comparación que pasa el tope (R6.3).
-  - **«Ventas que llegaron después del cierre»:** con el cierre, las ventas y cómo queda la
-    diferencia (R7.4).
+  - **«Ventas que llegaron después del cierre»:** con el cierre, las ventas, los cobros de cuenta
+    corriente y los movimientos que llegaron, y cómo queda la diferencia (R7.4, R7.7).
   - **«La caja no se cerró»:** desde cuándo (R7.5). Se cierra sola al cerrar la caja.
 
   Las tres primeras quedan abiertas hasta que alguien las marca revisadas.
@@ -442,6 +465,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   la caja.
 - **E27** **Dado** una persona sin «Mover dinero de la caja», **cuando** manda un retiro por fuera de
   la pantalla, **entonces** el servidor lo rechaza y lo esperado no cambia.
+- **E113** **Dado** una persona con «Registrar pagos a proveedores» y sin «Mover dinero de la caja»,
+  **cuando** anota en Compras un pago en efectivo de $ 8.000, **entonces** se guarda y la caja
+  abierta tiene un «Pago a proveedor» de $ 8.000.
 
 ### Contar y cerrar
 
@@ -482,6 +508,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   **entonces** cubre solo lo que pasó desde las 13 y parte del fondo que dejó el primero.
 - **E45** **Dado** quien cerró sin «Ver los cierres de caja», **cuando** guarda, **entonces** ve el
   resumen de ese cierre y lo puede mandar, y no ve ningún otro.
+- **E114** **Dado** el cierre de E36, en el que se sacaron $ 21.000, **cuando** se miran los
+  movimientos de la caja y los retiros del dueño del período, **entonces** esos $ 21.000 no figuran
+  como un retiro: están en el cierre, como lo que se sacó, sin motivo.
 
 ### Los medios electrónicos
 
@@ -506,13 +535,13 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E53** **Dado** un cierre guardado, **cuando** se intenta cambiar lo contado por fuera de la
   pantalla, **entonces** el servidor lo rechaza.
 - **E54** **Dado** un cierre de ayer que quedó con «Faltan $ 5.000» porque un fajo no se contó,
-  **cuando** quien tiene los dos permisos anota un «Ajuste de caja» de +$ 5.000 con el motivo y ese
+  **cuando** quien tiene «Ajustar la caja» anota un «Ajuste de caja» de +$ 5.000 con el motivo y ese
   cierre, **entonces** lo esperado de la caja abierta sube $ 5.000, el cierre de ayer no cambia y
   muestra la marca «con ajuste» con acceso al ajuste.
 - **E55** **Dado** un ajuste de caja, **cuando** se deja el motivo vacío o no se elige el cierre,
   **entonces** no se guarda.
-- **E56** **Dado** una persona con «Mover dinero de la caja» y sin «Ver los cierres de caja»,
-  **cuando** quiere anotar un ajuste de caja, **entonces** no ve la acción; por fuera de la
+- **E56** **Dado** una persona con «Mover dinero de la caja» y «Ver los cierres de caja», y sin
+  «Ajustar la caja», **cuando** quiere anotar un ajuste de caja, **entonces** no ve la acción; por fuera de la
   pantalla, el servidor lo rechaza.
 - **E57** **Dado** un pago de cuenta corriente en efectivo de $ 10.000 de una caja cerrada,
   **cuando** se lo anula en Clientes, **entonces** la caja abierta tiene un «Ajuste de caja» de
@@ -528,6 +557,19 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   todo lo de esos días.
 - **E61** **Dado** los días sin cerrar en 2, **cuando** pasan 2 días sin cierre, **entonces** hay una
   anomalía «La caja no se cerró»; al cerrar la caja, se cierra sola.
+- **E115** **Dado** un cierre del lunes a las 20 con diferencia $ 0, **cuando** el martes llega un
+  cobro de cuenta corriente en efectivo de $ 10.000 hecho sin conexión el lunes a las 18,
+  **entonces** el cierre del lunes conserva sus números, queda marcado, muestra ese cobro y que con
+  él faltan $ 10.000, hay una anomalía, y lo esperado de la caja del martes no cambia.
+- **E116** **Dado** E115 con un gasto de $ 2.000 anotado sin conexión el lunes a las 18 en vez del
+  cobro, **cuando** llega el martes, **entonces** cuenta en la caja del lunes, cuyo cierre queda
+  marcado y muestra que con él sobran $ 2.000, y el gasto figura en los gastos del lunes.
+- **E117** **Dado** una persona con «Ajustar la caja» y sin «Mover dinero de la caja», **cuando**
+  anota un «Ajuste de caja» con su motivo y su cierre, **entonces** se guarda; y lo puede anular
+  hasta el cierre de esa caja, con su motivo.
+- **E118** **Dado** un pago en efectivo de $ 8.000 a un proveedor, de una caja ya cerrada,
+  **cuando** se lo anula en Compras, **entonces** la caja abierta tiene un «Ajuste de caja» de
+  +$ 8.000 con la referencia al pago, y aquel cierre no cambia.
 
 ### El historial y el resumen
 
@@ -578,6 +620,10 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   año pasado, **entonces** dice «sin datos».
 - **E79** **Dado** un rango elegido a mano, **cuando** la fecha de inicio es posterior a la de fin,
   **entonces** no se aplica y se dice por qué.
+- **E119** **Dado** el día 12 de un mes con ventas por $ 480.000, y un mes pasado que vendió
+  $ 400.000 en sus primeros 12 días y $ 1.500.000 entero, **cuando** se mira «este mes»,
+  **entonces** dice que subió 20 % contra los primeros 12 días del mes pasado, y no que bajó
+  contra el mes entero.
 - **E80** **Dado** el período «este mes», **cuando** se abre Resumen con «Ver la ganancia»,
   **entonces** el gráfico muestra las ventas y la ganancia por día, contra el mes anterior, y es el
   único gráfico.

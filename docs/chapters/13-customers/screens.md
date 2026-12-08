@@ -29,8 +29,9 @@ La lista de clientes.
 - Un buscador por nombre, teléfono o CUIT, que filtra mientras se escribe (R1.9).
 - Los filtros «Con deuda», «Atrasados», «Con saldo a favor» y «Dados de baja»; este último, con la
   opción «con deuda o saldo» (R10.4).
-- Los clientes, en orden alfabético, cada uno con su nombre, su teléfono y su saldo: lo que debe, lo
-  que tiene a favor o nada; y la marca «Atrasado» con los días de lo más viejo (R5.5).
+- Los clientes, en orden alfabético, cada uno con su nombre, su teléfono y su saldo, que es un
+  único número: lo que debe, lo que tiene a favor o nada (R8.6); y la marca «Atrasado» con los días
+  de lo más viejo (R5.5).
 - El acceso a «Para recordar», con cuántos atrasados hay (pantalla 6).
 
 **Se puede:**
@@ -61,9 +62,11 @@ anomalía.
   correo y nota (R2.1).
 - **Cuenta:** si tiene la cuenta corriente habilitada; el límite y cuánto le queda; el descuento; las
   ventas impagas, de la más vieja a la más nueva, con fecha, factura, importe, lo que falta y sus
-  días; la «Deuda anterior», si tiene; y la antigüedad repartida en «hasta 30», «31 a 60» y «más de
-  60» (R5.7).
-- **Saldo a favor,** si tiene, con sus sumas y restas (R8.5).
+  días; la «Deuda anterior», si tiene, y la anulada, a la vista como anulada, con su motivo (R6.4);
+  y la antigüedad repartida en «hasta 30», «31 a 60» y «más de 60» (R5.7). Un cliente sin la cuenta
+  habilitada que debe muestra igual su deuda (R5.9).
+- **Saldo a favor,** si tiene, con sus sumas y restas, también lo que se aplicó solo a una deuda
+  (R8.5, R8.6).
 - **Pagos:** cada uno con su fecha, su importe, sus medios, quién lo cobró y a qué ventas se aplicó;
   los anulados, a la vista como anulados, con su motivo (R7.8).
 - **Compras** (con «Ver clientes»): sus ventas, sus presupuestos y sus pedidos, cada uno con acceso a
@@ -74,13 +77,15 @@ anomalía.
 - «Cobrar», con «Cobrar cuentas corrientes» (pantalla 4).
 - «Resumen» y «Recordar», con «Cobrar cuentas corrientes» o «Administrar clientes» (pantalla 5,
   R9.4).
-- Mandar de nuevo el recibo de un pago y anular un pago, con su motivo (R7.7, R7.8).
+- Mandar de nuevo el recibo de un pago y anular un pago, con su motivo (R7.7, R7.8). Si el saldo a
+  favor que dejó el pago ya se usó, dice que no se puede anular y por qué (R7.11).
 - «Devolver saldo a favor», con ese permiso: propone todo el saldo y deja cambiar el importe (R8.4).
 - Con «Administrar clientes»: cambiar cada dato, que se guarda al cambiarlo con «Deshacer» (R1.8);
-  habilitar o quitar la cuenta corriente y poner el límite (R5.1, R5.2); poner el descuento (R4.1);
-  cargar la «Deuda anterior» (R6); «Unir con…» (pantalla 7); «Dar de baja», con el aviso de lo que
-  debe o tiene (R10.4); y «Borrar sus datos», con su confirmación o con el motivo por el que no se
-  puede (R10.6, R10.7).
+  habilitar o quitar la cuenta corriente, con el aviso de lo que debe si se la quita con deuda, y
+  poner el límite (R5.1, R5.2, R5.9); poner el descuento (R4.1); cargar la «Deuda anterior» y
+  anularla, con su motivo (R6); «Unir con…» (pantalla 7); «Dar de baja», con el aviso de lo que
+  debe o tiene (R10.4); «Reactivar», en un cliente dado de baja (R10.8); y «Borrar sus datos», con
+  su confirmación o con el motivo por el que no se puede (R10.6, R10.7).
 
 **Los avisos en el lugar:** nombre o teléfono que ya tiene otro cliente, con cuál es (R2.2); CUIT
 repetido o que no vale (R2.3, R2.4); límite o descuento que no vale (E28, E31).
@@ -162,17 +167,20 @@ Se abre con «Unir con…» en la ficha o desde la anomalía «Posible cliente d
 2. Se ven los dos, lado a lado en la computadora y uno debajo del otro en el celular, con sus datos,
    su deuda y su saldo, y se elige cuál queda (R10.1).
 3. Se ve qué pasa del otro (cuántas ventas, pagos, pedidos y presupuestos), qué datos vacíos se
-   completan (R10.2) y cómo quedan la deuda y el saldo.
-4. Se confirma con un botón que dice lo que va a pasar («Unir: queda Juan Pérez»).
+   completan (R10.2) y cómo quedan la deuda y el saldo, en un único número (R8.6).
+4. Se avisa que la unión no se deshace, y se confirma con un botón que dice lo que va a pasar
+   («Unir: queda Juan Pérez»). Después de unir no hay «Deshacer» (R10.1).
 
 ## 8. Elegir un cliente en la venta
 
 La pantalla es de Vender (10); acá va lo que tiene que mostrar de un cliente.
 
 - Al buscar: nombre, teléfono y saldo de cada uno; los dados de baja no aparecen (R10.3).
-- Al elegirlo: su saldo; su descuento, aplicado a los precios calculados (R4.2); el aviso
-  «Atrasado», con cuánto debe y de hace cuánto (R5.6); y, si la venta va en cuenta corriente y se
-  pasa del límite, por cuánto (R5.3).
+- Al elegirlo: su saldo; su descuento, aplicado a los precios calculados (R4.2), y el descuento de
+  la venta, si hay, sobre lo que queda (R4.3); el aviso «Atrasado», con cuánto debe y de hace
+  cuánto (R5.6); y, si la venta va en cuenta corriente y se pasa del límite, por cuánto, y que
+  hace falta «Vender sobre el límite» para quien no lo tiene (R5.3).
+- «Cuenta corriente» entre los medios de pago, solo si tiene la cuenta habilitada (R5.1, R5.9).
 - «Saldo a favor» entre los medios de pago, solo si tiene (R8.3).
 - «Cliente nuevo», que abre el alta rápida (pantalla 3), y «Cobrar cuenta» (pantalla 4).
 

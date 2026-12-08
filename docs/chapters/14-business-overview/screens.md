@@ -31,8 +31,8 @@ Valen para todas, salvo que se diga otra cosa:
   (R2.4), y todos los movimientos de la caja abierta, del más nuevo al más viejo: ventas en
   efectivo, cobros de cuenta corriente, reintegros, retiros, gastos, ingresos, pagos a proveedores,
   saldo a favor devuelto y ajustes; y los totales de los medios electrónicos hasta ahora (R8.4).
-- **Para quien no lo tiene:** solo los retiros, los gastos y los ingresos de la caja abierta, sin
-  ningún total (R1.3).
+- **Para quien no lo tiene:** solo los retiros, los gastos, los ingresos y los ajustes de la caja
+  abierta, sin ningún total (R1.3).
 - De cada movimiento: la hora, qué es, su importe con su signo, su motivo o categoría, quién lo hizo
   y, si corresponde, las marcas «Sin mandar» (R3.4) y «Anulado», con el motivo (R3.7).
 - Los movimientos que llegan de otros capítulos llevan a donde se hicieron: la venta (10), el pago a
@@ -42,7 +42,7 @@ Valen para todas, salvo que se diga otra cosa:
 
 - «Retiro», «Gasto» e «Ingreso», con «Mover dinero de la caja» (pantalla 2).
 - Anular un retiro, un gasto o un ingreso de la caja abierta, con su motivo (R3.7).
-- «Ajuste de caja», con «Mover dinero de la caja» y «Ver los cierres de caja» (pantalla 6).
+- «Ajuste de caja», con «Ajustar la caja» (pantalla 6).
 - «Cerrar la caja», con ese permiso (pantalla 3).
 - Filtrar los movimientos por tipo y por persona.
 
@@ -122,23 +122,24 @@ cierres de caja» (R8.1).
 con su cuenta y la diferencia, con su nota; los recuentos, con lo que dio cada uno; el fondo que
 quedó y lo que se sacó; los movimientos, agrupados por tipo y con su total; los medios electrónicos
 y lo cobrado por cada persona; la comparación con el posnet y el banco, o «sin comparar»; los
-reintegros electrónicos pendientes; las ventas que llegaron después, con cómo queda la diferencia
-(R7.4); y los ajustes posteriores que lo corrigen (R7.2).
+reintegros electrónicos pendientes; las ventas, los cobros de cuenta corriente y los movimientos que
+llegaron después, con cómo queda la diferencia (R7.4, R7.7); y los ajustes posteriores que lo
+corrigen (R7.2). Lo que se sacó no lleva motivo ni figura como retiro (R5.4).
 
 **Se puede:** enviar el resumen por WhatsApp (R8.5); tipear la comparación con el posnet y el banco,
-si no se hizo (R6.3); y anotar un «Ajuste de caja» que corrige este cierre (pantalla 6). Nada del
-cierre se cambia (R7.1).
+si no se hizo (R6.3); y, con «Ajustar la caja», anotar un «Ajuste de caja» que corrige este cierre
+(pantalla 6). Nada del cierre se cambia (R7.1).
 
 ## 6. Ajuste de caja
 
-Se abre desde un cierre o desde la caja abierta, con los dos permisos (R7.2).
+Se abre desde un cierre o desde la caja abierta, con «Ajustar la caja» (R7.2).
 
 **Pide:** si suma o resta, el importe, el motivo (obligatorio) y el cierre que corrige, ya elegido
 si se abrió desde uno. Al guardar, aparece entre los movimientos de la caja abierta, con «Deshacer»,
 y el cierre corregido muestra «con ajuste».
 
-El ajuste que deja la anulación de un pago de cuenta corriente (R7.3) aparece solo, sin pasar por
-esta pantalla.
+El ajuste que deja la anulación de un pago de cuenta corriente (R7.3) o de un pago a un proveedor
+(R7.8) aparece solo, sin pasar por esta pantalla.
 
 ## Cómo va el negocio
 
@@ -158,7 +159,8 @@ Con «Ver cómo va el negocio».
 
 - El resumen en palabras (R10.5).
 - El total vendido, la cantidad de ventas y el promedio por venta, cada uno comparado con el período
-  anterior y con el mismo período del año pasado (R10.2).
+  anterior y con el mismo período del año pasado. Si el período no terminó, contra los mismos días
+  del otro, y dice contra qué días es (R10.2).
 - El único gráfico: las ventas por día del período contra el anterior y, con «Ver la ganancia», la
   ganancia bruta (R10.4). Sus números se leen también como tabla.
 - Con «Ver la ganancia»: la ganancia bruta, los gastos y el resultado; el dinero invertido; la deuda
@@ -253,7 +255,7 @@ Con «Ver la ganancia» (R16). En vez del período, se elige el mes.
 - La cuenta aproximada: IVA de las ventas menos IVA de las compras, «a pagar» o «a favor», con la
   aclaración de que es aproximada (R16.4).
 
-**Se puede:** bajar la planilla de ventas y la de compras (R16.5).
+**Se puede:** bajar la planilla de ventas y la de compras, que es la misma de Compras (R16.5, 11).
 
 **Vacía:** un mes sin facturas lo dice.
 
@@ -264,6 +266,6 @@ Con «Ver la ganancia» (R16). En vez del período, se elige el mes.
   ventas de «lo que no rota» (R13.4) y las categorías de gastos (R14.1, R14.2); y las cuatro
   anomalías de este capítulo en la pantalla de anomalías (R17.2).
 - **Compras** (11): el pago en efectivo a un proveedor aparece en la caja como «Pago a proveedor»
-  (R3.6).
+  (R3.6), y su anulación después del cierre, como un «Ajuste de caja» (R7.8).
 - **Clientes** (13): los cobros de cuenta corriente, el «Saldo a favor devuelto» y el ajuste de un
   pago anulado aparecen en la caja (R3.6, R7.3).
