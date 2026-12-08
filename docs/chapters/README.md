@@ -32,7 +32,7 @@ se dejó y qué propone mejorar (constitución, paso 1).
 | 14 · Números del negocio ([`14-business-overview`](14-business-overview/summary.md)) | Ventas, compras, inventario y cierre de caja | En análisis (etapa 1): lo decidido, en su resumen |
 | 15 · Sin conexión ([`15-offline`](15-offline/summary.md)) | Atender sin internet y lo que llega de alguien dado de baja | Etapa a (entrar sin conexión): Carlos la probó y anda, falta el manual; etapa b: en análisis (etapa 1), lo decidido en su resumen |
 | 16 · Conteos ([`16-stock-counts`](16-stock-counts/summary.md)) | Contar por sector | En análisis (etapa 1): lo decidido, en su resumen |
-| 17 · Procesos (`17-processes`) | Los procesos del negocio, dibujados | Por escribir |
+| 17 · Procesos ([`17-processes`](17-processes/summary.md)) | Los procesos del negocio, dibujados | En análisis (etapa 1): lo decidido, en su resumen |
 
 Qué funciona sin internet y qué no, en toda la aplicación: [what-needs-internet.md](what-needs-internet.md).
 

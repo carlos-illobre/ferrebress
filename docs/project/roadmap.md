@@ -9,7 +9,7 @@ de GitHub no se usan.
 
 | Etapa | Qué abarca | Estado |
 |---|---|---|
-| 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás | En curso: Vender, las preguntas |
+| 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás | En curso: las preguntas están contestadas y lo decidido está en el resumen de cada capítulo; faltan dos de Procesos (17), las reglas con sus escenarios, las pantallas y la revisión entre capítulos |
 | 2. Diseño gráfico | Las tres versiones de todas las pantallas, salvo la entrada; la maqueta final | Pendiente |
 | 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas | Pendiente |
 | 4. Construcción | Las entregas, en el orden que fije Carlos, empezando por el recorrido del mostrador; la interfaz nueva de lo que ya está hecho | Pendiente |
@@ -212,14 +212,15 @@ No se construyen ahora; el diseño no les cierra la puerta.
   certificado de la conexión directa. Hoy no se puede: lo deciden los celulares y los navegadores; el
   acuerdo de claves de HTTPS ya resiste con T144.
 - [ ] T100 [carlos] Factura electrónica de ARCA.
-- [ ] T101 [carlos] Venta online, con devoluciones.
-- [ ] T102 [carlos] Licencias para otras ferreterías, cada una con su instalación.
-- [ ] T103 [carlos] Buscar un producto sacándole una foto.
+- [ ] T101 [carlos] Venta online, con devoluciones. Fuera de esta versión.
+- [ ] T102 [carlos] Licencias para otras ferreterías, cada una con su instalación. Fuera de esta
+  versión; se cuida que nada lo impida. El modelo de licencias se decide en la sesión del portafolio.
+- [ ] T103 [carlos] Buscar un producto sacándole una foto. Entra en esta versión (capítulo 07).
 - [ ] T104 [carlos] Devoluciones con reintegro o saldo a favor.
 - [ ] T105 [carlos] Productos propios y combos armados por la ferretería, con su código y su
   precio, cuando haya datos de producción.
 - [ ] T106 [carlos] Análisis de los datos guardados (rotación, combos), con una herramienta de
-  análisis que lea la auditoría (ADR-004).
+  análisis que lea la auditoría (ADR-004). Fuera de esta versión.
 - [ ] T108 [carlos] Productos que se venden en dólares: cómo se muestran y se cobran los importes
   en otra moneda.
 - [x] T109 [agente] Módulo 15, etapa a (Entrar sin conexión): entrar sin conexión con la huella del
@@ -247,20 +248,26 @@ No se construyen ahora; el diseño no les cierra la puerta.
   cola y con Preact necesita la capa de compatibilidad de React.
 - [ ] T113 [agente] Quién está en línea, en vivo: un punto de color junto a las iniciales de cada
   persona, en la lista y en la tarjeta de Usuarios, en el celular y en la computadora, que cambia
-  solo cuando la persona abre o deja la aplicación (el servidor sabe quién la tiene abierta).
+  solo cuando la persona abre o deja la aplicación (el servidor sabe quién la tiene abierta). Fuera
+  de esta versión.
 
 - [x] T118 [agente] La auditoría que se actualiza sola (05 · R4.6, R4.12; 03 · R4.5): «Actualizar
   solo», «3 nuevas», la marca de lo que entra y los medidores de lo que manda el servidor por los
   canales. Carlos la probó y anda; los detalles gráficos de la pantalla quedan para T128.
-- [ ] T119 [carlos] Avisarle al celular vinculado con la aplicación cerrada (03).
+- [ ] T119 [carlos] Avisarle al celular vinculado con la aplicación cerrada (03). Fuera de esta versión.
 - [ ] T120 [carlos] Usar la huella del celular vinculado para confirmar algo en la computadora (03).
+  Fuera de esta versión.
 - [ ] T107 [carlos] Plan de copias de la base y de la carpeta de las fotos de los productos (07b2a: sin
-  ella, la base nombra fotos que no están), en la etapa de pruebas reales.
+  ella, la base nombra fotos que no están), antes de la etapa de pruebas reales: una copia cada noche
+  de la base, la auditoría y las fotos, cifrada, en un servicio de almacenamiento de otra empresa
+  (lo elige el diseño técnico, con su ADR); se guardan las 7 últimas diarias, 4 semanales y 12
+  mensuales; si una falla, llega un correo al Administrador; una vez por mes se prueba que una copia
+  se recupera.
 - [ ] T115 [agente] La historia de un dato (05, con el módulo 07): todo lo que le pasó a una cosa,
   como el precio o el stock de un producto, leído de la auditoría. La auditoría ya guarda el dato
   afectado con su índice; falta la pantalla y su consulta, que se diseñan con un producto real.
-- [ ] T116 [carlos] Cuánto se guarda la auditoría (05, con T107): si los años viejos se archivan o
-  se borran, y cuándo.
+- [ ] T116 [carlos] Cuánto se guarda la auditoría (05, con T107): entera, 5 años; lo más viejo se
+  archiva fuera de la base.
 - [ ] T111 [carlos] Probar en el ambiente de pruebas que la sesión vence (01 · R3.1, R3.5). Ya
   probado: vence a los 60 minutos sin usarla. Falta: que vence a las 8 horas desde que se entró, y
   que al volver a entrar se sigue donde se estaba.

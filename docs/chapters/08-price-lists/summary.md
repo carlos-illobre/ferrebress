@@ -68,14 +68,37 @@ por escribir.
   lee y queda la anomalía.
 - **La primera lista de un lector generado espera a que alguien la revise;** las siguientes entran
   como cualquiera.
-- **El servicio:** Vercel AI Gateway, con el modelo y la clave puestos en Administración, para poder
-  usar un modelo gratuito y cambiarlo sin programar. A Carlos no le importa si lo que se manda se usa
-  para entrenar modelos.
+- **El servicio:** Claude, con clave de API (constitución, XIV). Toda la IA del sistema se configura
+  en un solo lugar de Administración (06): la clave, el modelo para cada uso (lectores, comprobantes
+  de compra, duplicados, buscar con una foto) y el tope mensual. Los lectores entran en el tope:
+  alcanzado, no se generan, la lista espera con su anomalía y las que ya tienen lector siguen
+  andando.
 - **La clave:** nunca se vuelve a mostrar (solo sus últimos 4 caracteres, con «Cambiar», «Quitar» y
   «Probar»), se guarda cifrada y no llega a la aplicación. La cambia solo quien tiene un permiso
   propio, que no se suma al rol Administrador: lo tiene un rol nuevo, «Superadministrador», con todo
   lo del Administrador más ese permiso, que al instalar recibe el primer Administrador.
 - **Sin clave** no se generan lectores: lo que no se puede leer da el error y la anomalía.
+
+## Lo decidido de la etapa c: otros formatos y ofertas
+
+En análisis (etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios y las
+pantallas.
+
+- **Un PDF con texto** se lee como una planilla: cada formato tiene su lector y, si no lo hay, la IA
+  lo escribe. **Un PDF escaneado no se acepta:** avisa y pide la lista en Excel o en PDF con texto.
+- **Una oferta** es un descuento por porcentaje con fecha de fin. La trae la lista del proveedor o se
+  carga a mano, por producto o por marca de un proveedor, con «Cargar listas». Las ofertas por
+  cantidad quedan afuera.
+- **La fecha de fin** es obligatoria al cargarla a mano; si la lista no la dice, vale hasta la próxima
+  lista de ese proveedor.
+- **Mientras dura, baja el costo y el precio de venta baja con él;** al terminar, vuelve solo. La
+  ficha y el resultado de la búsqueda dicen hasta cuándo.
+- **Cuenta para el proveedor en uso** (07): mientras dura, ese proveedor puede pasar a ser el más
+  barato, y «Para comprar» (11) lo sugiere.
+- **La copia para trabajar sin conexión** (15) trae el precio de oferta y su fecha de fin; pasada la
+  fecha, muestra el precio normal.
+- **Se anotan** en Quién hizo qué las ofertas cargadas, cambiadas y anuladas. Una oferta que baja el
+  costo más del porcentaje para revisar va a las anomalías.
 
 ## Lo que falta decidir
 

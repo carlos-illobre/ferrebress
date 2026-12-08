@@ -90,4 +90,4 @@ y las pantallas.
 
 ## Lo que falta decidir
 
-Al unir dos productos de sectores distintos, cuál sector queda: se pregunta con los duplicados (07).
+Nada.

@@ -79,6 +79,70 @@ de la etapa c).
 - **La descripción, la marca y el código de barras** los pone siempre la lista; la unidad, el IVA y
   el código de barras cambiados a mano, no. Hasta que exista la ficha, todo producto arranca como «un.».
 
+## Lo decidido de la etapa c: duplicados e historia
+
+En análisis (etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios y las
+pantallas.
+
+### Encontrar duplicados
+
+- **Se sugieren primero sin IA:** el mismo código de barras, o la misma descripción sin acentos,
+  mayúsculas, signos ni espacios. Para las descripciones parecidas, Claude (constitución, XIV) dice
+  de cada par candidato «es el mismo», «puede ser» o «son distintos», con el motivo. Alcanzado el
+  tope de la IA, quedan solo las reglas.
+- **Nada se une solo:** siempre lo decide una persona.
+- **Se buscan** al aplicar una lista, solo con sus productos nuevos, y a pedido, con «Buscar
+  duplicados», en todo el catálogo.
+- **Una sugerencia** muestra los dos productos lado a lado (descripción, marca, código de barras,
+  proveedor, costo y fecha de la lista, unidad, foto, stock y el motivo), con «Es el mismo», «Son
+  distintos», que no vuelve a aparecer, y «Después».
+- **Une y separa** quien tiene «Unir productos», que necesita también «Ver costos» (08); al instalar,
+  el Administrador (02 · R7.4).
+
+### Unir
+
+- **Se elige el principal y quedan sus datos:** descripción, código de barras, foto, margen, unidad,
+  IVA, mínimo y «viene de a N». Los códigos de los dos proveedores quedan en el producto unido. Las
+  ventas, los pedidos, los apartados, los renglones de compra y la anomalía «no inventariado» del
+  otro pasan al unido.
+- **El stock se suma** (09). Si alguno estaba «sin contar», el unido queda «sin contar», muestra el
+  número que tenía el otro y va primero en «Para contar» (16).
+- **El sector** es el del principal; si no tiene, el del otro. Si eran distintos, avisa.
+- **Con distinta unidad no se unen** hasta igualarla. Con distinto IVA se unen, quedan con el del
+  principal y avisa.
+- **Una lista nueva que trae un producto ya unido** actualiza el costo de ese proveedor dentro del
+  unido; no crea otro producto.
+- **A un producto unido se le suman más proveedores,** de a uno.
+- **Dos códigos de un mismo proveedor no se unen:** los duplicados son entre proveedores.
+
+### Separar y deshacer
+
+- **Separar** saca un proveedor del producto, que vuelve a ser un producto propio con el mismo margen,
+  sector y unidad. Se dice cuánto stock se lleva; lo que no se dice queda «sin contar» (09). Las
+  ventas pasadas quedan en el producto original.
+- **Unir se deshace** con «Deshacer»; después, separando.
+
+### La historia
+
+- **«Historia», en la ficha del producto,** muestra todo lo que le pasó, con filtros: «Precio» (costo,
+  margen y precio de venta, con lo que lo cambió), «Stock» (09) y «Datos» (unidad, IVA, código, foto,
+  uniones). Arriba, un gráfico chico del precio de venta en el tiempo. El costo y el margen se ven
+  con «Ver costos»; el precio de venta, cualquiera.
+- **La historia es solo de productos.**
+
+### Quién hizo qué (05) y pantallas
+
+- **Se anotan** unir (cuál quedó, los datos descartados, el stock de cada uno), separar, «Son
+  distintos» y la sugerencia de Claude con su motivo.
+- **Catálogo → Duplicados,** con las sugerencias, su número y un filtro por motivo. En la ficha: la
+  lista de proveedores con su costo y el proveedor en uso, «Unir con…» y «Separar». Necesita conexión.
+
+### Buscar con una foto
+
+- **Con la cámara del celular se le saca una foto a la pieza;** Claude la describe con palabras de
+  ferretería y esas palabras van al buscador de siempre. Entra en el tope de la IA, necesita conexión
+  y nunca frena: siempre se puede tipear. La foto no se guarda: solo las palabras, en Quién hizo qué.
+
 ## Lo que falta preguntar al retomarla
 
 Nada.

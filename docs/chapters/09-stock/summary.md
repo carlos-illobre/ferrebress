@@ -80,7 +80,8 @@ y las pantallas.
 - **Cambiarle la unidad a un producto con stock** lo deja «sin contar»; si tenía apartados, avisa.
 - **Un producto dado de baja con stock** sigue vendiéndose (10) y aparece en el filtro «Dados de baja
   con stock»; al llegar a 0, deja de aparecer al buscar (07).
-- **Al unir dos duplicados** (07) el stock se suma en el que queda; al separarlos, se dice cuánto va a
+- **Al unir dos duplicados** (07) el stock se suma en el que queda (si alguno estaba «sin contar», el
+  unido queda «sin contar»); al separarlos, se dice cuánto va a
   cada uno, y lo que no se dice queda «sin contar».
 - **Cuando un artículo pasa a otro proveedor,** el stock no pasa solo: pasa al unirlos como
   duplicados. Mientras tanto, el viejo queda en «Dados de baja con stock».
