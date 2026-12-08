@@ -1,0 +1,4 @@
+/* 11 · Compras, pantalla 2 «Depósito → Pedidos a proveedores». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.po-stats { grid-template-columns: repeat(3, minmax(0, 260px)); }
+.po-stats button.stat { text-align: left; cursor: pointer; font: inherit; }
+.po-stats .stat.is-selected { outline: 2px solid var(--pine); outline-offset: -2px; }

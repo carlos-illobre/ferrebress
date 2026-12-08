@@ -1,0 +1,7 @@
+/* 16 · Conteos, pantalla 6 «El historial y un conteo cerrado». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.drawer.kh-wide { width: 780px; }
+.kh { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.kh-facts { margin: 0; }
+.kh-sub { padding-left: 0; padding-right: 0; }
+.kh-prod { font-weight: 700; }
+.kh td:last-child { white-space: nowrap; }

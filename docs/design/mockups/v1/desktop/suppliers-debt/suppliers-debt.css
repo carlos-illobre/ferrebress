@@ -1,0 +1,5 @@
+/* 11 · Compras, pantalla 7 «Negocio → Proveedores». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.sd-stats { grid-template-columns: repeat(3, minmax(0, 280px)); }
+.sd-stats button.stat { text-align: left; cursor: pointer; font: inherit; }
+.sd-stats .stat.is-selected { outline: 2px solid var(--error); outline-offset: -2px; }
+.rg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

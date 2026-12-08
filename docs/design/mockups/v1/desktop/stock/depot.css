@@ -1,0 +1,151 @@
+/* Depósito (09 Stock, 11 Compras, 16 Conteos): lo que comparten sus pantallas. Usa los tokens del kit;
+   no redefine nada de v1.css. Lo cargan todas las pantallas del bloque (../stock/depot.css). */
+
+/* Una pantalla de lista: arriba la barra (buscador, filtros), abajo la tabla que hace scroll */
+.dp-list { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
+.dp-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dp-bar .search { flex: 0 1 480px; min-width: 300px; }
+.dp-bar .spacer { flex: 1; }
+.dp-bar .select { width: auto; min-width: 190px; height: 34px; border-radius: 10px; font-size: 14px; }
+.dp-bar .t-detail b { color: var(--ink); }
+.dp-list > .table-wrap { flex: 1; min-height: 0; }
+.dp-list .chips .chip .key { margin-left: 2px; }
+
+/* Selector con su rótulo arriba (filtro por sector, por proveedor) */
+.dp-select { display: inline-flex; align-items: center; gap: 8px; }
+.dp-select .t-label { font-size: 13px; }
+
+/* El producto en una fila: foto, descripción y marca · código */
+.dp-prod { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.dp-prod .txt { min-width: 0; }
+.dp-prod .name { font-weight: 700; line-height: 19px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dp-prod .meta { font-size: 13px; color: var(--text-2); line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dp-prod .thumb { width: 40px; height: 40px; }
+.dp-marks { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.dp-qty { font-weight: 800; font-size: 16px; white-space: nowrap; }
+.dp-qty small { display: block; font-size: 12px; color: var(--text-3); font-weight: 650; line-height: 16px; }
+.dp-uncounted { display: grid; justify-items: end; gap: 2px; }
+.dp-uncounted small { font-size: 12px; color: var(--text-2); font-weight: 650; white-space: nowrap; }
+
+/* Tabla densa con casilla al principio y flecha al final */
+.table.dense td { padding-top: 7px; padding-bottom: 7px; }
+.table td.chk, .table th.chk { width: 44px; padding-right: 0; }
+.table td.go { width: 40px; padding-left: 0; color: var(--text-3); }
+.table tbody tr[data-row] { cursor: pointer; }
+.table tbody tr.is-selected td { background: var(--pine-soft); }
+.table tbody tr.is-dim td { color: var(--text-3); }
+.table th.sortable { cursor: default; }
+.table .group-row td { background: var(--background); font-size: 13px; font-weight: 750; color: var(--text-2); padding-top: 8px; padding-bottom: 8px; position: sticky; top: 37px; z-index: 1; }
+.load-more { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; font-size: 13px; font-weight: 650; color: var(--text-2); }
+
+/* La barra de lo elegido: aparece abajo de la lista cuando se tilda algo */
+.dp-selbar { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 14px; background: var(--pine); color: #fff; box-shadow: var(--shadow-3); font-weight: 700; animation: dp-up var(--time-nav) var(--ease) both; }
+.dp-selbar .grow { flex: 1; }
+.dp-selbar .btn { background: rgba(255,255,255,.12); border-color: transparent; color: #fff; box-shadow: none; }
+.dp-selbar .btn:hover { background: rgba(255,255,255,.2); }
+.dp-selbar .btn.btn-primary { background: var(--action); }
+@keyframes dp-up { from { opacity: 0; transform: translateY(12px); } }
+
+/* La hoja del stock de un producto (la parte de stock de la ficha) */
+.st-head { display: flex; gap: 14px; align-items: center; }
+.st-head .thumb { width: 64px; height: 64px; border-radius: 16px; }
+.st-big { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 16px 18px; border-radius: var(--radius-card); background: var(--background); border: 1px solid var(--border); }
+.st-big .t-number { line-height: 34px; }
+.st-big .t-number > span { display: inline-block; }
+.st-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.st-actions .btn { justify-content: flex-start; }
+.st-actions .btn .key { margin-left: auto; }
+.st-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
+.st-row:first-child { border-top: 0; }
+.st-row .lab { width: 92px; flex: none; color: var(--text-2); font-size: 14px; font-weight: 650; }
+.st-row .val { flex: 1; min-width: 0; font-weight: 650; }
+.st-row .input-group { height: 36px; max-width: 170px; }
+.st-row .input-group .input { font-weight: 800; }
+
+/* El ajuste «Hay N» / «Sacar N» */
+.adj-qty { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
+.adj-qty .input-group { height: 56px; }
+.adj-qty .input-group .input { font-size: 24px; font-weight: 800; }
+.adj-calc { min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius); background: var(--background); border: 1px solid var(--border); font-weight: 700; }
+.adj-calc .num { font-weight: 800; }
+.motives { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.motive { position: relative; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); font-weight: 650; font-size: 14px; text-align: left; transition: transform var(--time-micro) var(--ease); }
+.motive:hover { background: var(--surface-hover); }
+.motive:active { transform: scale(.98); }
+.motive .n { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--sunken); color: var(--text-2); font-size: 12px; font-weight: 800; flex: none; }
+.motive.is-selected { background: var(--pine-soft); border-color: var(--pine); color: var(--pine); }
+.motive.is-selected .n { background: var(--pine); color: #fff; }
+.motive .key { position: absolute; right: 8px; }
+
+/* La historia del stock */
+.hist { display: grid; gap: 0; }
+.hist-item { display: grid; grid-template-columns: 36px 1fr auto; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--border); align-items: start; }
+.hist-item:first-child { border-top: 0; }
+.hist-item .ico { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--sunken); color: var(--text-2); }
+.hist-item .ico.in { background: var(--success-soft); color: var(--success-text); }
+.hist-item .ico.out { background: var(--sunken); color: var(--text-2); }
+.hist-item .ico.adj { background: var(--pine-soft); color: var(--pine-text); }
+.hist-item .ico.bad { background: var(--error-soft); color: var(--error-text); }
+.hist-item .what { font-weight: 750; }
+.hist-item .from { text-align: right; font-weight: 800; white-space: nowrap; }
+.hist-item .from small { display: block; font-size: 12px; font-weight: 650; color: var(--text-2); }
+.hist-item .who { grid-column: 2 / 4; font-size: 13px; color: var(--text-2); font-weight: 600; }
+.hist-item .note { grid-column: 2 / 4; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; background: var(--background); }
+
+/* Un grupo con cabecera (por proveedor): tarjeta con su tabla adentro, sin anidar tarjetas */
+.dp-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-1); overflow: hidden; }
+.dp-group + .dp-group { margin-top: 12px; }
+.dp-group-head { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.dp-group-head .grow { flex: 1; min-width: 0; }
+.dp-group-head .t-section { font-size: 17px; }
+.dp-group .table-wrap { border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.dp-group .table th { position: static; }
+
+/* Pantalla con detalle: columna principal y columna de datos */
+.dp-detail { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; height: 100%; min-height: 0; }
+.dp-detail > .main-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.dp-detail > .side-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; }
+.dp-detail .side-col .card-body { display: grid; gap: 12px; }
+
+/* El mensaje de WhatsApp o el texto del PDF, tal como sale */
+.msg-out { padding: 12px 14px; border-radius: 14px; background: #E7F6EC; border: 1px solid #CDEBD6; font-size: 14px; line-height: 21px; white-space: pre-line; font-weight: 550; }
+.pdf-out { padding: 18px 20px; border-radius: 6px; background: #fff; border: 1px solid var(--border-strong); box-shadow: var(--shadow-2); font-size: 13px; line-height: 19px; }
+.pdf-out table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.pdf-out th, .pdf-out td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--border); }
+.pdf-out th { font-size: 12px; color: var(--text-2); }
+
+/* La letra del producto en Conteos (A, B, C) */
+.abc { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font-size: 12px; font-weight: 800; background: var(--sunken); color: var(--text-2); }
+.abc.a { background: var(--pine); color: #fff; }
+.abc.b { background: var(--pine-soft); color: var(--pine-text); }
+.abc-split { display: inline-flex; gap: 4px; align-items: center; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.abc-split .abc { width: auto; min-width: 24px; padding: 0 6px; }
+
+/* Importes de compras: el número y su rótulo, alineados */
+.acc { display: grid; gap: 2px; }
+.acc-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; padding: 3px 0; }
+.acc-line > span:first-child { color: var(--text-2); font-weight: 600; }
+.acc-line .v { font-weight: 700; }
+.acc-line.tot { border-top: 1px solid var(--border-strong); margin-top: 4px; padding-top: 8px; font-size: 15px; }
+.acc-line.tot > span:first-child { color: var(--ink); font-weight: 800; }
+.acc-line.tot .v { font-weight: 800; }
+.acc-line .input-group { height: 32px; width: 140px; }
+.acc-line .input-group .input { font-size: 14px; font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-selbar { animation: none; }
+}
+
+/* Buscador con resultados que se abren debajo (el de «Vender» vive en sale.css; este es el mismo, para el depósito). */
+.dp-find { position: relative; }
+.results { position: absolute; left: 0; right: 0; top: 50px; z-index: 20; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-3); padding: 6px; opacity: 0; transform: translateY(-4px); transition: opacity var(--time) var(--ease), transform var(--time) var(--ease); pointer-events: none; }
+.results.is-open { opacity: 1; transform: none; pointer-events: auto; }
+.result { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 6px 10px; border-radius: 12px; cursor: pointer; }
+.result:hover { background: var(--surface-hover); }
+.result.is-marked { background: var(--pine-soft); }
+.result .name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.result .meta { font-size: 13px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.results-foot { display: flex; gap: 8px; align-items: center; padding: 8px 10px 4px; margin-top: 4px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-2); font-weight: 600; }
+.results-empty { padding: 16px 12px; color: var(--text-2); display: flex; gap: 10px; align-items: center; }
+.qty-error { font-size: 12px; color: var(--error-text); font-weight: 700; line-height: 16px; margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .results { transition: none; } }

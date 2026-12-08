@@ -1,0 +1,20 @@
+/* 11 · Compras, pantalla 8 «El proveedor: deuda, facturas y pagos». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.sa { display: grid; gap: 14px; }
+.sa-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.sa-contact { display: grid; gap: 8px; padding: 14px 18px; }
+.sa-contact .facts { margin: 0; }
+.sa-pays { display: grid; gap: 8px; }
+.sa-pay { display: flex; align-items: center; gap: 14px; padding: 12px 16px; }
+.sa-pay > .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine-text); flex: none; }
+.sa-pay .grow { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.sa-pay-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sa-pay-amt { font-size: 18px; font-weight: 800; min-width: 120px; text-align: right; }
+.sa-pay.is-voided { opacity: .72; }
+.sa-pay.is-voided .sa-pay-amt { text-decoration: line-through; }
+.sa-pay.is-marked { outline: 2px solid var(--pine); outline-offset: -2px; }
+.sa-pay-form { display: grid; gap: 14px; }
+.sa-fields { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; align-items: start; }
+.sa-invs { display: grid; gap: 6px; }
+.sa-after { min-width: 140px; text-align: right; }
+.check-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; }
+.pu-join-photo { display: flex; align-items: center; gap: 12px; }

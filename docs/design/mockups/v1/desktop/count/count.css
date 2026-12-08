@@ -1,0 +1,40 @@
+/* 16 · Conteos, pantalla 4 «El conteo». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.cn { display: grid; gap: 14px; }
+.cn-top { display: grid; gap: 12px; }
+.cn-prog-row { display: grid; grid-template-columns: auto minmax(160px, 1fr) auto; align-items: center; gap: 16px; }
+.cn-prog-txt { font-size: 15px; }
+.cn-who { display: inline-flex; gap: 6px; align-items: center; }
+.ct-prog { height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; }
+.ct-prog span { display: block; height: 100%; background: var(--pine); transform-origin: left; transition: transform var(--time) var(--ease); }
+.cn-bar { display: flex; gap: 8px; align-items: center; }
+.cn-bar .search { flex: 1; }
+.cn-bar .btn { height: 52px; }
+.cn-entry:not(.is-open) { display: none; }
+.cn-card .card-body { display: flex; align-items: center; gap: 16px; padding: 14px 18px; }
+.cn-card { border-color: var(--pine); box-shadow: var(--ring); animation: cn-in var(--time) var(--ease); }
+@keyframes cn-in { from { opacity: 0; transform: translateY(-4px); } }
+.cn-name { flex: 1; min-width: 0; }
+.cn-had { margin-top: 6px; font-size: 14px; color: var(--pine-text); font-weight: 600; }
+.cn-qty { display: grid; gap: 4px; width: 200px; }
+.cn-qty .input { text-align: right; font-size: 22px; font-weight: 800; }
+.cn-acts { display: flex; gap: 8px; }
+.cn-list { display: grid; gap: 14px; }
+.cn-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+.cn-group-head { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.cn-group .count.pine { background: var(--pine-soft); color: var(--pine-text); }
+.cn-row { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.cn-row:last-child { border-bottom: 0; }
+.cn-row:hover { background: var(--surface-hover); }
+.cn-row.is-marked { background: var(--pine-soft); }
+.cn-row.is-done .t-row { color: var(--text-2); }
+.cn-count { display: flex; align-items: center; gap: 10px; min-width: 260px; justify-content: flex-end; }
+.cn-count .num { font-weight: 800; font-size: 16px; color: var(--ink); }
+.cn-burst { display: grid; gap: 12px; }
+.cn-cam { position: relative; height: 150px; border-radius: 14px; background: #1d2421; display: grid; place-items: end center; padding: 10px; overflow: hidden; }
+.cn-cam-line { position: absolute; left: 12%; right: 12%; top: 50%; height: 2px; background: #ff5a3c; box-shadow: 0 0 12px #ff5a3c; animation: cn-scan 1.6s ease-in-out infinite alternate; }
+@keyframes cn-scan { from { transform: translateY(-34px); } to { transform: translateY(34px); } }
+.cn-burst-last { display: flex; align-items: center; gap: 12px; min-height: 48px; }
+.cn-beep { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--success-soft); color: var(--success-text); animation: cn-in var(--time) var(--ease); }
+.cn-burst-list { display: grid; gap: 4px; }
+.cn-read { display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+@media (prefers-reduced-motion: reduce) { .cn-card, .cn-beep { animation: none; } .cn-cam-line { animation: none; } .ct-prog span { transition: none; } }

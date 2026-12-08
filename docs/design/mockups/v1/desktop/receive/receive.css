@@ -1,0 +1,17 @@
+/* 11 · Compras, pantalla 4 «Depósito → Recibir». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.rc-block { display: grid; gap: 10px; }
+.rc-drafts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rc-draft .card-body { display: grid; gap: 10px; padding: 14px 16px; }
+.rc-draft-head { display: flex; gap: 12px; align-items: center; }
+.rc-draft-head .ico { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--urgent-soft, #fff3d6); color: var(--urgent-text); flex: none; }
+.rc-draft-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.rc-orders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.rc-order { display: grid; gap: 4px; text-align: left; padding: 12px 16px; font: inherit; color: inherit; cursor: pointer; border: 1px solid var(--border); transition: transform var(--time-micro) var(--ease); }
+.rc-order:hover:not([disabled]) { transform: translateY(-1px); }
+.rc-order[disabled] { cursor: default; }
+.rc-order-foot { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-2); font-weight: 600; margin-top: 4px; }
+.rc-order-foot .num { display: inline-flex; gap: 4px; align-items: center; }
+.rc-order-foot .is-late { color: var(--error-text); font-weight: 800; }
+.rc-search { flex: 0 1 420px; height: 40px; }
+tr.is-voided td:not(:last-child) { color: var(--text-3); }
+@media (prefers-reduced-motion: reduce) { .rc-order { transition: none; } .rc-order:hover:not([disabled]) { transform: none; } }
