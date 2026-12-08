@@ -43,8 +43,8 @@ Lo primero que se ve: qué conviene contar hoy (R7).
 **Vacía:** si no hay sectores, dice que el primer paso es crear uno y ponerle productos. Si no hay
 nada vencido, «Está todo al día», con cuándo vence lo próximo.
 
-**Teclado (computadora):** ↑ ↓ recorren los sectores, Enter abre el conteo del elegido; un atajo
-para los sectores y otro para el historial.
+**Teclado (computadora):** ↑ ↓ recorren los sectores, Enter abre el conteo del elegido. Ir a los
+sectores y al historial, en el «…» de la pantalla.
 
 ## 2. Los sectores
 
@@ -64,8 +64,8 @@ cuántos productos no tienen.
 
 **Vacía:** dice para qué sirve un sector y ofrece crear el primero.
 
-**Teclado (computadora):** un atajo para crear; ↑ ↓ recorren; ↑ ↓ con Alt cambian el orden; Enter
-abre el elegido.
+**Teclado (computadora):** una letra fija para crear; ↑ ↓ recorren; ↑ ↓ con Alt cambian el orden;
+Enter abre el elegido. En el «…» de cada sector, renombrarlo y borrarlo.
 
 ## 3. El sector
 
@@ -136,9 +136,10 @@ y por qué (R8.5).
 estante: lo que se cuenta queda en este sector.
 
 **Teclado (computadora):** el cursor arranca en el buscador; ↑ ↓ recorren la lista sin sacarlo de
-ahí; Enter elige el producto y, en la cantidad, confirma; Esc vuelve al buscador; Alt + E escanea
-con el celular; un atajo para «Contar escaneando», otro para «Encontrado sin producto» y otro para
-«Revisar y cerrar».
+ahí; Enter elige el producto y, en la cantidad, confirma; Esc vuelve al buscador. Letras fijas para
+escanear con el celular (Alt + E), «Contar escaneando», «Encontrado sin producto» y «Revisar y
+cerrar». En el «…» de cada renglón, corregirlo y quitarlo; «Descartar» el conteo, en el «…» de la
+pantalla.
 
 ## 5. Revisar y cerrar
 
@@ -165,7 +166,8 @@ Lo contado contra lo esperado, antes de cerrar (R6). Solo con «Ajustar stock».
   Si falla, dice por qué y el conteo sigue abierto, con «Reintentar» (R6.5, R6.6).
 
 **Teclado (computadora):** ↑ ↓ recorren los renglones; Enter en una diferencia vuelve a contar ese
-producto; ← → eligen «No se contó» o «No hay ninguno»; un atajo para cerrar.
+producto; ← → eligen «No se contó» o «No hay ninguno»; una letra fija para cerrar. Elegir lo mismo
+para todos los no contados, en el «…» de la pantalla.
 
 ## 6. El historial y un conteo cerrado
 

@@ -9,14 +9,17 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 - **Marco:** menú Vender · Catálogo · Depósito · Negocio · Más, con pestañas por parte (Vender:
   Vender · Ventas del día · Presupuestos · Pedidos de clientes; Catálogo: Productos · Listas · Duplicados · Ítems
   libres; Depósito: Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir · Conteos; Negocio: Resumen ·
-  Ventas · Compras · Inventario · Gastos · Para el contador · Caja · Clientes · Proveedores · Lo que
+  Ventas · Compras · Inventario · Gastos · Para el contador · Clientes · Proveedores · Lo que
   no se vendió); lo que falta dice «Pronto»; siempre abre en la primera opción y no recuerda nada;
   un número al lado de una opción dice cuánto hay para mirar; el menú de la persona tiene «Avisar» y
   «Salir» (R1).
 - **Una sola aplicación** que se adapta a cualquier pantalla (R1.5).
 - **Teclado (solo computadora):** cursor con Tab, marca con las flechas; ← → pestañas y menú, ↑ ↓
-  menú y listas; Enter activa, Esc cierra; atajos con Alt + letra, visibles solo mientras Alt está
-  apretado y válidos solo en la pantalla que se ve (R2).
+  menú y listas; Enter activa, Esc cierra; como mucho 8 letras fijas por pantalla (Alt + letra),
+  solo para las acciones principales, visibles solo mientras Alt está apretado y válidas solo en la
+  pantalla que se ve; lo demás, en el «…» del renglón, de la ficha o de la pantalla, que se abre con
+  Alt + ., se recorre con ↑ ↓, se elige con Enter o con la letra de cada opción y se cierra con Esc
+  (R2).
 - **Celular:** el cursor nunca arranca en una caja de texto (R2.12).
 - **Textos:** largo en la computadora, corto en el celular y en pantallas angostas (R3).
 - **Conexión:** una luz con tres estados y el detalle de lo pendiente (en el celular, solo cuando no está todo en línea), en rojo si algo lleva

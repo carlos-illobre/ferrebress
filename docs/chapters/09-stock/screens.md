@@ -42,8 +42,10 @@ La lista de los productos con cuánto hay de cada uno (R3.6).
 **Vacía:** sin productos, dice que los productos salen de las listas de precios (08). Con un filtro
 o una búsqueda sin resultados, dice cuál y ofrece sacarlo.
 
-**Teclado (computadora):** un atajo para el buscador, uno para cada filtro y Alt + E para escanear;
-↑ ↓ recorren los productos sin sacar el cursor del buscador; Enter abre el elegido.
+**Teclado (computadora):** letras fijas para el buscador y para escanear (Alt + E); ↑ ↓ recorren los
+productos sin sacar el cursor del buscador; Enter abre el elegido. En el «…» de la pantalla, los
+filtros («Stock bajo», «Sin contar», «Con apartados», «Dados de baja con stock» y el del sector) y,
+con «Contar stock», elegir varios para ponerles un sector.
 
 ## 2. El stock en la ficha del producto
 
@@ -72,8 +74,8 @@ una anomalía.
 **Sin conexión:** «Hay N», «Sacar N», el mínimo y el sector están apagados, y se dice que necesitan
 conexión (R1.5).
 
-**Teclado (computadora):** un atajo para «Hay N», otro para «Sacar N», otro para el mínimo y otro
-para la historia.
+**Teclado (computadora):** las letras fijas de la ficha son las de 07; «Hay N», «Sacar N», el
+mínimo, el sector y la historia están en el «…» de la ficha (07 · pantalla 8).
 
 ## 3. «Hay N» y «Sacar N»
 
@@ -142,8 +144,9 @@ Lo fallado que espera al proveedor (R6).
 **Vacía:** «No hay nada fallado», y cómo llega algo acá: al devolverlo un cliente, al recibirlo roto
 o con «Sacar N» y el motivo «Fallado».
 
-**Teclado (computadora):** ↑ ↓ recorren los fallados; un atajo para cada forma de cerrar y otro para
-el buscador.
+**Teclado (computadora):** una letra fija para el buscador; ↑ ↓ recorren los fallados. En el «…» de
+cada fallado, las tres formas de cerrarlo («Lo cambió el proveedor», «Lo pagó el proveedor», «Se
+descartó») y cambiarle el proveedor; en el «…» de la pantalla, el filtro de los cerrados.
 
 ## 6. El stock al vender y en el Catálogo
 

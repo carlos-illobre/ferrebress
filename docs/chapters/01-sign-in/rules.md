@@ -28,8 +28,8 @@ la conexión, los formatos) están en el [capítulo 00](../00-app/rules.md).
   mientras se ve, renueva sola lo que necesita Google antes de que venza, y al volver a la vista un
   dispositivo que estuvo dormido. Si igual llegara vencido, dice «Pasó mucho tiempo desde que se
   abrió la entrada: tocá «Continuar con Google» otra vez.».
-  - El botón de Google es el de Google, dibujado en su propio marco: es la única excepción a
-    00 · R2.8. No tiene atajo con Alt ni lo recorren las flechas; se llega a él con Tab.
+  - El botón de Google es el de Google, dibujado en su propio marco: no tiene letra con Alt
+    (00 · R2.8) ni lo recorren las flechas; se llega a él con Tab.
   - Mientras Google lo dibuja, su lugar, del mismo tamaño, muestra que está cargando, con las
     esperas de 00 · R7: nada antes de 300 ms; después, una línea fina con un tramo que la recorre;
     pasado 1 s, «Conectando con Google…». Cuando llega, la línea se completa y el botón aparece

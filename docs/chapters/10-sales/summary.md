@@ -302,5 +302,5 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 ## Lo que falta decidir
 
 Nada. Lo que Vender usa de otros capítulos está en sus reglas: la cuenta corriente (13), el
-cierre de caja (14), el stock y sus ajustes (09) y «Para comprar» con los fallados (11). Las
-teclas y los atajos de cada pantalla van con la maqueta.
+cierre de caja (14), el stock y sus ajustes (09) y «Para comprar» con los fallados (11). Qué letra
+lleva cada acción de cada pantalla va con la maqueta.

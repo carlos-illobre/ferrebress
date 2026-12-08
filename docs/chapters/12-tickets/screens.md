@@ -41,8 +41,9 @@ lo que se quiere mejorar, con «Nuevo aviso» a la vista.
 **Sin conexión:** la lista se ve gris, con «Reintentar»; los avisos «Sin mandar» y «Nuevo aviso»
 siguen andando.
 
-**Teclado (computadora):** un atajo para «Nuevo aviso»; ↑ ↓ recorren los avisos; Enter abre el
-elegido.
+**Teclado (computadora):** una letra fija para «Nuevo aviso»; ↑ ↓ recorren los avisos; Enter abre
+el elegido. En el «…» de un aviso «Sin mandar», cambiarlo y descartarlo; en el «…» de la pantalla,
+el paso a «Todos» y a «Errores sin aviso».
 
 ## 2. El aviso nuevo
 
@@ -69,8 +70,10 @@ lo que se tenía, tal como estaba (R2.6).
 
 **Errores, en el lugar:** falta el texto; una foto de un formato que no se acepta; el tope de fotos.
 
-**Teclado (computadora):** un atajo abre «Avisar» desde cualquier pantalla; otro manda; Esc cierra
-sin perder lo escrito.
+**Teclado (computadora):** una tecla abre «Avisar» desde cualquier pantalla, igual en toda la
+aplicación, y no cuenta en el tope de cada pantalla (00 · R2.8); una letra fija manda; Esc cierra
+sin perder lo escrito. En el «…» del aviso, agregar fotos, «Qué pasos van», «Me frena el trabajo»
+y «Descartar».
 
 ## 3. El aviso
 
@@ -103,8 +106,9 @@ Todo lo de un aviso. Se llega desde «Mis avisos» o desde «Todos».
 **Si otro lo cambió mientras tanto:** el cambio de estado no se guarda y se ve el estado nuevo
 (R6.8).
 
-**Teclado (computadora):** un atajo para escribir un mensaje, otro para cambiar el estado; Esc
-vuelve a la lista.
+**Teclado (computadora):** letras fijas para escribir un mensaje y para cambiar el estado; Esc
+vuelve a la lista. En el «…» del aviso, reabrirlo, «Igual al…», «Separar» y bajarlo en un
+archivo.
 
 ## 4. «Todos»
 
@@ -127,8 +131,8 @@ Los avisos de todas las personas. Con «Atender mejoras y errores».
 **Vacía:** «No hay avisos sin atender»; con filtros, «Ningún aviso con estos filtros», con «Sacar
 los filtros».
 
-**Teclado (computadora):** un atajo para cada filtro; ↑ ↓ recorren; Espacio elige uno para bajar;
-Enter lo abre.
+**Teclado (computadora):** ↑ ↓ recorren; Espacio elige uno para bajar; Enter lo abre. Los filtros
+(tipo, estado, persona y «Me frena el trabajo») y bajar los elegidos, en el «…» de la pantalla.
 
 ## 5. «Errores sin aviso»
 

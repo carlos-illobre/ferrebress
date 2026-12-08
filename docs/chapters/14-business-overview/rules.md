@@ -35,7 +35,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 ## 1. La pantalla y los permisos de la caja
 
-- **R1.1** **Negocio → Caja,** en el celular y en la computadora, con las mismas reglas. Tiene dos
+- **R1.1** **Caja,** en el celular y en la computadora, con las mismas reglas. Tiene dos
   pestañas: la caja abierta, con sus movimientos y «Retiro», «Gasto», «Ingreso» y «Cerrar la caja»;
   y «Cierres», con el historial (R8).
 - **R1.2** **Los permisos de la caja,** en el grupo «Caja»:
@@ -50,7 +50,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   «Ajustar la caja» incluye «Ver los cierres de caja»: al tildarlo en un rol, el otro se tilda solo
   (02 · R7.1), porque para corregir un cierre hay que ver su diferencia. Como todo permiso nuevo,
   se le suman solos al rol Administrador (02 · R7.4).
-- **R1.3** **Negocio → Caja la ve quien tiene alguno de los cuatro.** Sin «Ver los cierres de caja»
+- **R1.3** **Caja la ve quien tiene alguno de los cuatro.** Sin «Ver los cierres de caja»
   se ven solo los retiros, los gastos y los ingresos de la caja abierta, que es lo que hace falta
   para anotarlos y corregirlos: no se ven las ventas, los cobros ni ningún total, para
   que quien después cuenta no pueda sacar la cuenta de lo esperado.
@@ -154,7 +154,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 - **R5.1** **Al cerrar se dice cuánto efectivo queda en el cajón;** lo que se saca es lo contado
   menos eso, y se calcula solo. De arranque se propone dejar el fondo que fija Administración (06 · R20.1),
-  cuyo valor de arranque es $ 0; si lo contado no llega al fondo, se propone dejar todo.
+  que se pide al empezar a usar la aplicación (06); si lo contado no llega al fondo, se propone dejar todo.
 - **R5.2** **Lo que queda es el punto de partida de la caja siguiente** (R2.4).
 - **R5.3** **No se puede dejar más de lo contado** ni un importe negativo.
 - **R5.4** **Lo que se saca al cerrar es parte del cierre:** no pide motivo, no es un «Retiro»
@@ -285,9 +285,10 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   dice «sin datos» en vez de un porcentaje. Un período que todavía no terminó se compara contra
   los mismos días del otro, no contra el período entero: un miércoles, «esta semana» se compara
   con el lunes a miércoles de la semana pasada; el día 12, «este mes», con los primeros 12 días
-  del mes pasado y con los primeros 12 del mismo mes del año pasado. La comparación va por días
-  enteros: «hoy», a cualquier hora, se compara con ayer entero y con el mismo día del año pasado,
-  entero. La comparación dice contra qué días es.
+  del mes pasado y con los primeros 12 del mismo mes del año pasado. «Hoy» se compara con ayer y
+  con el mismo día del año pasado hasta la misma hora, para que a media mañana no parezca una
+  caída. Con «este año», el período anterior y el mismo del año pasado son el mismo, y va una sola
+  comparación. La comparación dice contra qué días y hasta qué hora es.
 - **R10.3** **Una venta cuenta en el día en que se hizo,** también la hecha sin conexión que llega
   después (15). Una devolución o una anulación cuenta en el día en que se hace.
 - **R10.4** **El gráfico de Resumen** muestra las ventas por día del período, contra el período
@@ -370,8 +371,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   confirma, cambiando el importe si hace falta, o se toca «Este mes no». Nada se carga solo.
   Sacarle la marca deja de proponerlo.
 - **R14.7** **Quien tiene «Cargar gastos» sin «Ver la ganancia»** ve la lista de los gastos cargados
-  en Negocio → Gastos, para cargarlos y corregirlos, sin los totales, los de la caja ni el
-  resultado.
+  en Negocio → Gastos, para cargarlos y corregirlos, con el total de lo que cargó él en el mes, sin
+  los demás totales, los de la caja ni el resultado.
 
 ## 15. Las compras y las cuentas
 
@@ -386,7 +387,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 ## 16. Para el contador
 
-- **R16.1** **Por mes,** se ven las ventas y las compras, cada una con su neto y su IVA por tasa (21
+- **R16.1** **Por mes,** y se abre en el mes anterior, que es el que se le manda al contador; se ven las ventas y las compras, cada una con su neto y su IVA por tasa (21
   %, 10,5 % y 27 %) y su total. Las compras llevan además «Otros impuestos y percepciones» (11 ·
   R6.3), en una columna aparte.
 - **R16.2** **Las ventas salen de las facturas y las notas de crédito emitidas en ARCA** con fecha en
@@ -680,8 +681,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   **entonces** dice que subió 20 % contra los primeros 12 días del mes pasado, y no que bajó
   contra el mes entero.
 - **E125** **Dado** las 11 de la mañana con $ 60.000 vendidos hoy y $ 200.000 vendidos ayer en todo
-  el día, **cuando** se mira «hoy», **entonces** se compara con los $ 200.000 de ayer entero, y
-  dice que es contra ayer.
+  el día, **cuando** se mira «hoy», **entonces** se compara con lo vendido ayer hasta las 11, y
+  dice que es contra ayer hasta esa hora.
 - **E80** **Dado** el período «este mes», **cuando** se abre Resumen con «Ver la ganancia»,
   **entonces** el gráfico muestra las ventas y la ganancia por día, contra el mes anterior, y es el
   único gráfico.

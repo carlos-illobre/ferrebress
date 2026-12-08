@@ -96,7 +96,8 @@ una línea, en el [resumen](summary.md).
 - **R3.2** **De cada proveedor se configura:**
   - la **moneda** de su lista: pesos (de arranque) o dólares (R15.1);
   - si los precios de su lista **incluyen IVA** o no (de arranque, no);
-  - sus **descuentos**, en orden: cada uno con un nombre («General», «Contado»), un porcentaje mayor
+  - sus **descuentos,** sin orden: son porcentajes encadenados, que dan lo mismo en cualquier
+    orden. Cada uno con un nombre («General», «Contado»), un porcentaje mayor
     que 0 y menor que 100, con hasta dos decimales (2,5 %), y si vale para todas las marcas o para una
     sola;
   - su **IVA de arranque**: 21 % (de arranque), 10,5 % o 27 %, para los productos cuya lista no dice
@@ -234,7 +235,8 @@ una línea, en el [resumen](summary.md).
 - **R6.1** **Nada se guarda hasta aplicar:** una lista leída queda «En espera», y mientras tanto los
   productos y los costos son los de antes.
 - **R6.2** **El resumen** dice de quién es la lista, su fecha, si es completa o de solo cambios, y
-  cuántos productos son nuevos, cuántos cambian de costo (con la variación promedio), cuántos quedan
+  cuántos productos son nuevos, cuántos cambian de costo (con la variación promedio, sin contar los «Para revisar», para que un
+  error de lectura no la infle), cuántos quedan
   igual, cuántos ya no vienen y cuántas filas se saltearon, con su motivo.
 - **R6.3** **El detalle** muestra cada producto con el costo que tenía y el nuevo, los que cambian
   primero, y cada costo deja ver su cuenta (R3.4). Se baja de a partes y se puede buscar en él.
@@ -522,7 +524,8 @@ una línea, en el [resumen](summary.md).
   inventariado» (10). Su precio en la lista es su precio de venta, tal como está escrito, sin
   redondear al paso: no tiene costo ni margen. Su IVA es el que dice la lista o, si no lo dice, 21 %.
 - **R14.7** **La lista propia no es un proveedor al que se le compra:** sus productos con stock bajo
-  no entran en «Para comprar» (11).
+  no entran en «Para comprar» (11). Tampoco tiene «Cómo cobra» (R3.2) ni «Ofertas» (R13): sus
+  precios son en pesos, sin descuentos, y su IVA es el de cada fila (R14.3, R14.5).
 - **R14.6** **Lo ve cualquiera con sesión,** como todo precio de venta; el costo de un producto
   propio, con «Ver costos».
 

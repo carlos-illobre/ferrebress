@@ -17,7 +17,7 @@ reglas y pantallas aprobadas (etapa 1).
 - **Los proveedores:** nombre único, CUIT, vendedor, teléfono, correo y nota; darlo de baja quita su costo
   de sus productos y da de baja los que solo traía él, después de ver cuántos y confirmar; se puede
   reactivar (R2).
-- **Cómo cobra:** si sus precios incluyen IVA, sus descuentos en orden (para todas las marcas o para
+- **Cómo cobra:** si sus precios incluyen IVA, sus descuentos (para todas las marcas o para
   una), su IVA de arranque y qué pasa al cambiar esto: recalcular con la última lista, después de ver
   cuántos costos cambian, o desde la próxima. El costo es lo que se paga por una unidad, sin IVA, con
   los descuentos uno sobre otro; no se redondea y deja ver su cuenta (R3).

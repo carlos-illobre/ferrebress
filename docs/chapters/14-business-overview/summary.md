@@ -90,7 +90,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ### Las pantallas
 
-- **Negocio → Caja:** los movimientos de la caja abierta y «Retiro», «Gasto», «Ingreso» y «Cerrar la
+- **Caja:** los movimientos de la caja abierta y «Retiro», «Gasto», «Ingreso» y «Cerrar la
   caja»; y la pestaña «Cierres», con el historial.
 
 ## Lo decidido hasta ahora: «Cómo va el negocio»

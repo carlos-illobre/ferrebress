@@ -160,7 +160,9 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   se elige:
   - **«No se contó»** (de arranque): queda como estaba, también si estaba «sin contar».
   - **«No hay ninguno»:** queda en 0, como si se hubiera contado 0 en el momento de cerrar.
-- **R6.5** **Cerrar** se confirma con un botón que dice lo que va a pasar («Cerrar: 12 diferencias,
+- **R6.5** **Cerrar** avisa primero si quedan productos de R6.4 sin mirar («Quedan 8 sin contar
+  que no miraste: van como "No se contó"»), con «Verlos» y «Cerrar igual». Después se confirma con
+  un botón que dice lo que va a pasar («Cerrar: 12 diferencias,
   3 pasan a 0»). Al cerrar se aplican todas las diferencias, cada una como un ajuste con el motivo
   «Conteo de <sector>» (09 · R4.1). Las que pasan el tope del ajuste grande además van a las
   anomalías (R9.3). No se espera la aprobación de nadie.

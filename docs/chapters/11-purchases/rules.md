@@ -91,8 +91,9 @@ renglón por renglón y se confirma.
 - **R2.6** **No se da de alta un producto desde la compra** (07).
 - **R2.7** **El descuento al pie de la factura se reparte entre los renglones** para comparar con la
   lista (R2.3): a cada renglón se le baja el descuento (R6.3) en proporción a su importe. Con un
-  10 % al pie, un renglón cargado a $ 1.000 se compara como $ 900. El renglón guarda el precio que
-  dice el comprobante, y muestra los dos.
+  10 % al pie, un renglón cargado a $ 1.000 se compara como $ 900. El renglón guarda y muestra el precio que
+  dice el comprobante; el comparado, con el descuento repartido, se ve en el detalle del total, para
+  que el renglón no tenga tres precios.
 
 ## 3. «Para comprar»
 
@@ -140,7 +141,8 @@ renglón por renglón y se confirma.
 - **R4.3** **«Viene de a N»:** un producto puede decir de a cuántas unidades viene su caja. Es un
   dato de la ficha del producto (07 · R9.5), opcional, que carga a mano quien tiene «Cambiar los
   datos de un producto» (07 · R4.3). En el pedido, la cantidad se redondea para arriba a la caja
-  entera y se ve así: «24 (2 cajas de 12)».
+  entera y se ve así: «24 (2 cajas de 12)». Si lo escrito cambia al redondear, se avisa en el
+  renglón: «Viene de a 12: quedan 24».
 - **R4.4** **Se manda por WhatsApp o en PDF.** Por WhatsApp se abre el del dispositivo con el texto
   ya escrito, para el teléfono del proveedor si lo tiene cargado, y la persona toca «Enviar». El
   texto y el PDF llevan el nombre del negocio, la fecha y, por renglón, el código del proveedor, la
@@ -522,7 +524,7 @@ renglón por renglón y se confirma.
 - **E32** **Dado** un pedido de Bulonera Centro, **cuando** se quiere sumar un producto que ese
   proveedor no vende, **entonces** no se puede y se dice por qué.
 - **E33** **Dado** un producto que «viene de a 12», **cuando** se piden 20, **entonces** el renglón
-  queda en «24 (2 cajas de 12)».
+  queda en «24 (2 cajas de 12)» y avisa «Viene de a 12: quedan 24».
 - **E34** **Dado** un borrador con renglones, **cuando** se toca «Mandar por WhatsApp» en el celular,
   **entonces** se abre WhatsApp con el teléfono del proveedor y un texto con el nombre del negocio,
   la fecha y cada renglón con código, descripción y cantidad, sin costos; el pedido queda

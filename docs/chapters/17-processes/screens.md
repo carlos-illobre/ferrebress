@@ -39,7 +39,7 @@ La lista de los procesos. Con «Ver procesos».
 **Vacía:** dice que todavía no hay procesos dibujados; con «Dibujar procesos», ofrece crear el
 primero (R6.4).
 
-**Teclado (computadora):** un atajo para crear un proceso y otro para ir al buscador; ↑ ↓ recorren
+**Teclado (computadora):** letras fijas para crear un proceso y para ir al buscador; ↑ ↓ recorren
 los procesos sin sacar el cursor del buscador; Enter abre el elegido.
 
 ## 2. El proceso
@@ -59,8 +59,9 @@ La versión vigente de un proceso, para leerla. Se llega desde la pantalla 1.
 - Con «Dibujar procesos»: «Dibujar» (pantalla 3), cambiar el nombre y para qué es, que se guardan
   al cambiarlos con «Deshacer» (R2.3), y borrar el proceso, con confirmación (R2.4).
 
-**Teclado (computadora):** las flechas recorren el dibujo siguiendo sus flechas; un atajo para
-bajar, otro para dibujar; + y − agrandan y achican.
+**Teclado (computadora):** las flechas recorren el dibujo siguiendo sus flechas; letras fijas para
+bajar y para dibujar; + y − agrandan y achican. En el «…» de la pantalla, cambiar el nombre y para
+qué es, y borrar el proceso.
 
 ## 3. El editor
 
@@ -102,8 +103,11 @@ con «Reintentar» (R4.3); otra persona cambió el borrador, con quién y el bor
 **En el celular:** se toca una caja y se elige qué hacer con ella; nada pide arrastrar (R4.5).
 
 **Teclado (computadora):** las flechas recorren el dibujo siguiendo sus flechas; Enter cambia lo
-elegido; un atajo para agregar un paso, otro para una decisión, otro para borrar, otro para
-publicar; ↑ ↓ con Alt mueven lo elegido; los de siempre para deshacer y rehacer.
+elegido; letras fijas para agregar un paso, para agregar una decisión, para borrar y para publicar;
+↑ ↓ con Alt mueven lo elegido; los de siempre para deshacer y rehacer. En el «…» de lo elegido,
+cambiar quién lo hace, las respuestas de una decisión (agregar, cambiar y quitar) y a dónde va una
+flecha; en el «…» de la pantalla, ver la vigente, «Descartar el borrador» (o borrar el proceso),
+bajar el borrador y, en un proceso del sistema adaptado, «Ver el que trae la aplicación».
 
 ## 4. Lo que se agrega a otras pantallas
 

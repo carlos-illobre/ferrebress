@@ -8,7 +8,7 @@ ambiente de pruebas.
 
 ## 1. El marco y el menú
 
-- **R1.1** El menú tiene cinco partes, en este orden: Vender · Catálogo · Depósito · Negocio · Más.
+- **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra.
   En la computadora va a la izquierda; en el celular, abajo. Dónde va el menú no es una regla que
   limite al director de arte: es la elección de hoy.
 - **R1.2** Cada parte tiene sus pestañas (el submenú):
@@ -17,7 +17,8 @@ ambiente de pruebas.
   - Depósito: Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir · Conteos
     (09 · R1.1, 11 · R1.1, 16 · R1.1). Las dos opciones de pedidos llevan el nombre entero, «Pedidos
     de clientes» y «Pedidos a proveedores», para que no haya dos opciones que se llamen igual.
-  - Negocio: Resumen · Ventas · Compras · Inventario · Gastos · Para el contador · Caja · Clientes ·
+  - Caja: Caja · Cierres (14 · R1.1).
+  - Negocio: Resumen · Ventas · Compras · Inventario · Gastos · Para el contador · Clientes ·
     Proveedores · Lo que no se vendió (14 · R1.1, R9.1; 13 · R1.1; 11 · R1.1; 10 · R19.4). Negocio es
     para los números del negocio y para las cuentas con clientes y proveedores.
   - Más: Procesos · Mejoras y errores · Usuarios · Configuración · Administración · Manual. Las
@@ -54,8 +55,9 @@ ambiente de pruebas.
 ## 2. El teclado
 
 Vale solo en la computadora: en el celular no hay atajos ni marca. La navegación (las flechas,
-Enter y Esc: R2.1 a R2.7, y el menú: R2.13) tiene las mismas reglas en toda la aplicación, y Carlos
-las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
+Enter y Esc: R2.1 a R2.7; el menú: R2.13; y el «…»: R2.14 y R2.15) tiene las mismas reglas en toda
+la aplicación, y Carlos las va ajustando al usarla; las letras fijas (R2.8 a R2.11) son de cada
+pantalla.
 
 - **R2.1** Hay dos focos: el **cursor**, que se mueve con Tab o con el mouse, y la **marca**, que se
   mueve con las flechas. Las flechas nunca mueven el cursor a otro lugar.
@@ -73,22 +75,57 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
   la acción principal de la pantalla.
 - **R2.7** Esc cierra lo que está encima (una hoja, un menú, un aviso). Si no hay nada encima, saca
   la marca.
-- **R2.8** Todo botón tiene un atajo: Alt más una tecla. La tecla es, de preferencia, una letra de
-  su nombre; si no hay una libre, un número. Sin teclas de función. Las excepciones son el botón
-  de Google de la entrada, que dibuja Google en su propio marco (01 · R2.1), y el menú, que tiene
-  sus propias teclas (R2.13).
-- **R2.9** Las teclas de los atajos se ven sobre los botones solo mientras Alt está apretado; al
-  soltarlo, desaparecen.
-- **R2.10** Un atajo vale solo en la pantalla que se ve (y en lo que está encima, si hay algo
-  abierto). Dos pantallas pueden usar la misma tecla para cosas distintas.
-- **R2.11** Los atajos no pisan los del navegador que una página no puede cambiar, ni los de
-  editar texto.
+- **R2.8** **Pocas letras fijas por pantalla.** Cada pantalla tiene **como mucho 8 letras fijas**:
+  Alt más una tecla, solo para sus acciones principales, las que se hacen muchas veces por día
+  atendiendo (buscar, escanear, agregar, la cantidad, el precio, cobrar, guardar). Todo lo demás
+  está en un «…» (R2.14): el del renglón, el de la ficha o el de la pantalla.
+  - **Por qué 8:** las letras fijas sirven si se aprenden usándolas, sin tabla ni manual, y de una
+    pantalla se retienen de memoria unas siete u ocho teclas, no veinte ni treinta. Con Alt
+    apretado, ocho letras se leen de un vistazo; treinta tapan la pantalla. Y lo que se repite
+    atendiendo, en cualquier pantalla del mostrador, entra en ocho: lo que queda afuera se usa poco
+    por día, y para eso alcanza con buscarlo en el «…».
+  - **Qué cuenta:** toda tecla propia de la pantalla, con Alt o sola (como «/» para buscar), salvo
+    la navegación (R2.1 a R2.7), las que valen igual en toda la aplicación (Alt 0, R2.13; Alt + .,
+    R2.14; la que abre «Avisar», 12 · pantalla 2), las letras de adentro de un «…» (R2.15) y las de
+    editar texto. Una fila de teclas, como Alt + 1 a 5, cuenta cada tecla. Lo que
+    se ve junto, como la lista con la ficha al lado, es una sola pantalla y suma junto. Una hoja o
+    un aviso que se abre encima es otra pantalla, con su propio tope.
+  - **Qué tecla:** de preferencia, una letra de su nombre; si no hay una libre, un número. Sin
+    teclas de función. La misma acción lleva, de preferencia, la misma letra en todas las pantallas
+    que la tienen, como Alt + E para escanear (03 · R9.7).
+  - Un botón sin letra fija se alcanza igual con Tab y se activa con Enter. La entrada (01) tiene
+    sus propias teclas, y su botón de Google no tiene letra porque lo dibuja Google en su propio
+    marco (01 · R2.1); el menú tiene las suyas (R2.13).
+- **R2.9** Las letras fijas se ven sobre sus botones solo mientras Alt está apretado; al soltarlo,
+  desaparecen. Mientras Alt está apretado, el «…» que abriría Alt + . muestra el punto.
+- **R2.10** Una letra fija vale solo en la pantalla que se ve (y en lo que está encima, si hay algo
+  abierto); las de un «…», solo mientras está abierto. Dos pantallas pueden usar la misma letra
+  para cosas distintas.
+- **R2.11** Las letras fijas y Alt + . no pisan los atajos del navegador que una página no puede
+  cambiar, ni los de editar texto.
 - **R2.12** En el celular el cursor nunca arranca en una caja de texto, para que no se abra el
   teclado solo.
 - **R2.13** Alt 0 lleva la marca al menú, a la parte abierta. Con la marca en el menú o en lo que
   se abre desde él (Más, tu sesión, lo pendiente), cada opción se elige con su letra sola, sin Alt,
   y las letras se ven sobre cada opción mientras la marca está ahí. Con Alt, las letras son todas de la pantalla que se ve: las del menú no las
   pisan.
+- **R2.14** **El «…».** Las acciones de un renglón que no tienen letra fija están en el «…» de ese
+  renglón, al final de él. Las de una ficha o un panel que no es un renglón (la ficha del producto,
+  la del cliente), en el «…» de la ficha. Las que no son de un renglón ni de una ficha (un filtro,
+  «Actualizar», dar de alta), en el «…» de la pantalla. **Alt + .** (el punto, por los tres puntos)
+  lo abre, con la misma tecla en toda la aplicación: el del renglón marcado; sin renglón marcado, o
+  si el renglón no tiene «…», el de la ficha que se ve; sin ficha, el de la pantalla. Si la ficha
+  muestra el renglón marcado (la lista con la ficha al lado), los dos son uno solo: el de la ficha.
+  Abre aunque el cursor esté en una caja de texto, sin escribir nada en ella, así se usa sin soltar
+  el buscador. Con el mouse, se abre tocándolo.
+- **R2.15** **Adentro del «…».** Se abre al lado de lo que lo abrió, con la primera opción marcada:
+  ↑ y ↓ recorren las opciones, Enter elige la marcada y Esc lo cierra sin hacer nada, con la marca
+  de vuelta donde estaba. Cada opción tiene además su letra sola, sin Alt, como el menú (R2.13): de
+  preferencia, una letra de su nombre, distinta de las demás del mismo «…»; las letras se ven sobre
+  cada opción mientras está abierto. Mientras está abierto valen solo sus letras, las flechas, Enter
+  y Esc, y tocar afuera lo cierra. Elegir una opción cierra el «…» y hace lo mismo que su botón, con
+  sus mismas reglas: su permiso, si se apaga sin conexión y si pide confirmar. Las opciones van
+  siempre en el mismo orden, las más usadas arriba.
 
 ## 3. Los textos
 
@@ -287,10 +324,23 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
   **entonces** la marca sale de la grilla y pasa al menú del costado.
 - **E10** **Dado** un renglón marcado, **cuando** se toca Enter, **entonces** se abre o se activa ese
   renglón. Sin nada marcado, Enter en la caja principal hace la acción principal de la pantalla.
-- **E11** **Dado** cualquier pantalla, **cuando** se mantiene apretado Alt, **entonces** cada botón
-  muestra su tecla; al soltar Alt, desaparecen.
-- **E12** **Dado** Alt apretado, **cuando** se toca la tecla de un botón, **entonces** se hace lo mismo
-  que al tocar el botón.
+- **E11** **Dado** cualquier pantalla, **cuando** se mantiene apretado Alt, **entonces** se ven las
+  letras fijas sobre sus botones y el punto sobre el «…» que abriría Alt + .; al soltar Alt,
+  desaparecen.
+- **E12** **Dado** Alt apretado, **cuando** se toca una letra fija, **entonces** se hace lo mismo que
+  al tocar su botón.
+- **E12b** **Dado** cualquier pantalla de la aplicación, **cuando** se cuentan sus teclas propias
+  (R2.8), sumando la ficha que se ve al lado, **entonces** no pasan de ocho.
+- **E12c** **Dado** un renglón marcado que tiene «…», **cuando** se toca Alt + ., **entonces** se abre
+  su «…» con la primera opción marcada y la letra de cada opción a la vista; ↑ y ↓ recorren las
+  opciones, y Enter hace la marcada y cierra el «…».
+- **E12d** **Dado** un «…» abierto, **cuando** se toca la letra de una opción, sin Alt, **entonces** se
+  hace esa opción; **y cuando** se toca Esc, se cierra sin hacer nada y la marca vuelve a donde
+  estaba.
+- **E12e** **Dado** el cursor en el buscador con «mecha» escrito y un renglón marcado, **cuando** se
+  toca Alt + ., **entonces** se abre el «…» de ese renglón y el buscador sigue diciendo «mecha».
+- **E12f** **Dado** una pantalla con una ficha y ningún renglón marcado, **cuando** se toca Alt + .,
+  **entonces** se abre el «…» de la ficha; **dado** una sin ficha, se abre el de la pantalla.
 - **E13** **Dado** dos pantallas que usan la misma tecla, **cuando** se la usa en una, **entonces**
   hace solo lo de esa pantalla.
 - **E14** **Dado** una hoja abierta encima de la pantalla, **cuando** se toca Esc, **entonces** se

@@ -21,8 +21,9 @@ Valen para todas, salvo que se diga otra cosa:
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso (R1.2).
 - **Los errores van en el lugar** y dicen qué hacer; nada pide confirmación, salvo anular y los
   reintegros (R1.9).
-- **Teclado (computadora):** cada pantalla dice qué acciones necesitan atajo; qué tecla lleva cada
-  una se define con la maqueta, con las reglas de 00 · R2.
+- **Teclado (computadora):** cada pantalla dice qué acciones llevan letra fija (como mucho ocho,
+  00 · R2.8) y qué opciones tiene cada «…» (00 · R2.14); qué letra lleva cada una se define con la
+  maqueta, con las reglas de 00 · R2.
 
 ## 1. Vender
 
@@ -73,16 +74,23 @@ La venta en curso. Es lo primero que se abre (R1.1).
 
 **Teclado (computadora):** todo sin sacar las manos del teclado. ↑ ↓ recorren los resultados sin
 sacar el cursor del buscador y Enter agrega el elegido; con el buscador vacío, ↑ ↓ recorren los
-renglones. Necesitan atajo: cobrar, la cantidad y el precio del renglón marcado, quitarlo, el
-descuento, el cliente, el ítem libre, dejar en espera, retomar la siguiente en espera, vaciar,
-«No llevó», guardar como presupuesto y escanear (Alt + E, 03 · R9.7).
+renglones.
+
+- **Letras fijas, ocho:** cobrar; escanear (Alt + E, 03 · R9.7); la cantidad, el precio y quitar,
+  del renglón marcado; el descuento, del renglón marcado o, sin renglón marcado, del total; el
+  cliente; y dejar en espera.
+- **El «…» de cada renglón de la venta:** volver al precio calculado, cambiar el margen, abrir el
+  combo y tomar un pedido de cliente de ese producto.
+- **El «…» de cada resultado del buscador:** tomar un pedido de cliente de ese producto.
+- **El «…» de la venta,** el de la pantalla: el ítem libre, retomar la siguiente en espera, «Cobrar
+  cuenta», sacar el cliente, vaciar, «No llevó» y guardar como presupuesto.
 
 **Celular:** el buscador y la cámara a mano del pulgar; el total y «Cobrar» siempre a la vista
 aunque la venta tenga muchos renglones.
 
 ## 2. Cobrar
 
-Se abre encima de la venta, desde «Cobrar». No se puede abrir con la venta vacía o en $ 0, ni con
+Se abre encima de la venta, desde «Cobrar». El mismo diálogo cobra una cuenta (13 · pantalla 4). No se puede abrir con la venta vacía o en $ 0, ni con
 un renglón sin precio (R2.7, R2.14).
 
 **Muestra:**
@@ -114,8 +122,10 @@ un renglón sin precio (R2.7, R2.14).
 (R5.10). Vinculados, el otro dispositivo muestra «Cobrada» (R6.2). Si otra persona ya la había
 cobrado, dice quién y cuándo (R6.6).
 
-**Teclado (computadora):** Enter cobra; un atajo por cada medio de pago, otro para «Paga con» y
-otro para «Factura A»; Esc vuelve a la venta.
+**Teclado (computadora):** Enter cobra; Esc vuelve a la venta. Es una hoja encima de la venta, con
+su propio tope (00 · R2.8): una letra fija por cada medio de pago (Efectivo, Débito, Crédito,
+Transferencia o QR, Cuenta corriente y, si lo hay, Saldo a favor), otra para «Paga con» y otra para
+«Factura A», ocho en total. Quitar un medio cargado, en su «…».
 
 ## 3. Mandar la factura
 
@@ -168,9 +178,11 @@ Las ventas ya cobradas (R12).
 **Vacía:** «Todavía no hay ventas hoy»; al buscar sin resultados, que se pruebe con otro dato o,
 con el permiso, «Cambio sin la venta».
 
-**Teclado (computadora):** un atajo para el buscador, otro para actualizar y otro para cambiar de
-día; ↑ ↓ recorren las ventas y Enter abre la elegida; en la venta abierta, un atajo para cada
-acción.
+**Teclado (computadora):** una letra fija para el buscador; ↑ ↓ recorren las ventas y Enter abre la
+elegida. En la venta abierta, letras fijas para mandar la factura y para cambiar o devolver, lo que
+más se hace con una venta ya cobrada; el resto (anular, corregir, marcar «hecho» un reintegro,
+reintentar la factura rechazada o emitirla con la fecha de hoy) va en el «…» de la venta. En el «…»
+de la pantalla, actualizar, cambiar de día y «Cambio sin la venta».
 
 ## 5. Cambiar o devolver
 
@@ -201,8 +213,8 @@ devoluciones»; sin la venta, «Aceptar cambios sin la venta» (R15.1, R16.1).
 **Sin conexión:** el cambio anda; la devolución sin llevarse nada y el cambio sin la venta, en gris
 (R15.14, R16.5).
 
-**Teclado (computadora):** ↑ ↓ recorren los renglones, un atajo marca «Fallado», otro pasa a lo que
-se lleva y Enter en el último paso confirma.
+**Teclado (computadora):** ↑ ↓ recorren los renglones, una letra fija marca «Fallado», otra pasa a
+lo que se lleva y Enter en el último paso confirma.
 
 ## 6. Vender → Presupuestos
 
@@ -213,15 +225,17 @@ con su número, fecha, cliente, total, hasta cuándo vale, estado y quién lo hi
 uno: sus renglones con cantidad y precio, sus descuentos, su total y, si está convertido, el acceso
 a su venta.
 
-**Se puede:** convertirlo en venta, que lleva a Vender con los precios de R17.9; editarlo, si está
+**Se puede:** convertirlo en venta, que abre Cobrar ahí mismo, con los precios de R17.9, o «Llevar
+a Vender» para cambiarle algo antes (R17.8); editarlo, si está
 vigente, que lo abre en Vender y lo guarda con el mismo número (R17.13); borrarlo, si no está
 convertido, con «Deshacer» (R17.14); mandarlo por WhatsApp o bajar su PDF (R17.11); empezar uno
 nuevo, que lleva a Vender.
 
 **Vacía:** dice que un presupuesto se arma en Vender y se guarda con «Guardar como presupuesto».
 
-**Teclado (computadora):** un atajo para el buscador; ↑ ↓ recorren y Enter abre; en el presupuesto
-abierto, un atajo para convertir y otro para mandar.
+**Teclado (computadora):** una letra fija para el buscador; ↑ ↓ recorren y Enter abre; en el
+presupuesto abierto, letras fijas para convertir y para mandar. En el «…» del presupuesto, editarlo,
+bajar el PDF y borrarlo; en el «…» de la pantalla, el filtro por estado y empezar uno nuevo.
 
 ## 7. Vender → Pedidos de clientes
 
@@ -239,14 +253,15 @@ cancelados.
 - Tomar un pedido: uno o más renglones, cada uno con el producto (del buscador) o una descripción
   libre y su cantidad; nombre y teléfono (o un cliente guardado), día prometido opcional y seña opcional, que se cobra ahí mismo (R18.2, R18.4).
 - Avisar por WhatsApp qué llegó, entero o en parte (R18.6).
-- Convertir en venta lo que llegó, aunque falte el resto: lleva a Vender con la seña ya descontada
-  (R18.8).
+- Convertir en venta lo que llegó, aunque falte el resto: abre Cobrar ahí mismo con la seña ya
+  descontada, o «Llevar a Vender» para agregarle algo (R18.8).
 - Cancelarlo, viendo antes que la seña queda como saldo a favor (R18.9).
 
 **Vacía:** «No hay pedidos de clientes», con cómo tomar uno.
 
-**Teclado (computadora):** un atajo para tomar un pedido y otro para el buscador; ↑ ↓ recorren y
-Enter abre; en el pedido abierto, un atajo para avisar, otro para convertir y otro para cancelar.
+**Teclado (computadora):** letras fijas para tomar un pedido y para el buscador; ↑ ↓ recorren y
+Enter abre; en el pedido abierto, letras fijas para avisar y para convertir. Cancelarlo, en el «…»
+del pedido; los filtros, en el «…» de la pantalla.
 
 ## 8. Negocio → Lo que no se vendió
 
@@ -257,13 +272,14 @@ con cuántas veces se pidió, cuántas unidades, los motivos y el último precio
 que más se pidió. Al abrir un grupo, cada vez: cuándo, quién atendía, cantidad, precio y motivo.
 «Actualizar», con la hora de lo que se ve.
 
-**Se puede:** cambiar el período y el filtro; pasar un producto a «para comprar», con «Encargar
+**Se puede:** cambiar el período y el filtro; juntar dos grupos de descripción que son lo mismo, y
+separarlos (R19.4); pasar un producto a «para comprar», con «Encargar
 compras»; lo ya pasado dice «En para comprar» (R19.5).
 
 **Vacía:** «En este período no se anotó nada», con cómo se anota desde la venta.
 
-**Teclado (computadora):** un atajo para el período y otro para actualizar; ↑ ↓ recorren, Enter
-abre un grupo y un atajo pasa el elegido a «para comprar».
+**Teclado (computadora):** ↑ ↓ recorren y Enter abre un grupo; una letra fija pasa el elegido a
+«para comprar». En el «…» de la pantalla, el período, el filtro por motivo y actualizar.
 
 ## 9. Catálogo → Ítems libres
 
@@ -278,8 +294,8 @@ con «Deshacer».
 
 **Vacía:** «No hay ítems libres para revisar».
 
-**Teclado (computadora):** ↑ ↓ recorren, un atajo busca el producto del elegido y otro lo marca
-revisado.
+**Teclado (computadora):** ↑ ↓ recorren, una letra fija busca el producto del elegido y otra lo
+marca revisado. El filtro de los ya revisados, en el «…» de la pantalla.
 
 ## Lo que se agrega a otras pantallas
 

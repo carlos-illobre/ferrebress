@@ -77,7 +77,8 @@ aplicación.
   caja. El dibujo sale siempre ordenado, de arriba hacia abajo, y se lee igual en el celular y en
   la computadora.
 - **R3.4** **Quién hace cada paso se ve a simple vista:** todos los pasos de un mismo rol se
-  distinguen igual en todo el dibujo, y el dibujo dice qué roles participan.
+  distinguen igual en todo el dibujo, y el dibujo dice qué roles participan. Hay cinco colores, así que un dibujo tiene
+  como mucho cinco roles: el sexto no se puede elegir, y se dice por qué.
 - **R3.5** **Los topes** los fija un Administrador (R7.3): cuántos pasos y decisiones puede tener un
   dibujo, de arranque 60. Lo que se escribe en un paso, hasta 80 letras; quién lo hace y cada
   respuesta, hasta 30.
@@ -92,15 +93,17 @@ aplicación.
   después de otro; y borrar un paso o una decisión.
 - **R4.2** **Al borrar un paso del medio,** lo que le seguía queda unido a lo que venía antes. Al
   borrar una decisión con cosas en sus salidas, se avisa cuántos pasos se van con ella y se
-  confirma con «Borrar la decisión y sus 4 pasos».
+  confirma con «Borrar la decisión y sus 4 pasos»; después aparece «Deshacer», como en cualquier
+  cambio del dibujo.
 - **R4.3** **Cada cambio se guarda solo,** en el borrador, sin botón «Guardar»; se ve cuándo se
   guardó por última vez. Si no se pudo guardar, se dice, con «Reintentar», y lo dibujado no se
   pierde de la pantalla.
 - **R4.4** **«Deshacer» y «Rehacer»** valen para todos los cambios hechos desde que se abrió el
   editor, de a uno.
 - **R4.5** **En la computadora todo se hace con el teclado** (constitución, II): las flechas
-  recorren el dibujo siguiendo sus flechas, Enter cambia lo elegido, y hay un atajo para cada
-  acción. En el celular, todo se hace tocando una caja y eligiendo qué hacer, con una mano; no hace
+  recorren el dibujo siguiendo sus flechas, Enter cambia lo elegido, las acciones principales
+  tienen su letra fija y las demás están en el «…» de lo elegido o de la pantalla (00 · R2.8,
+  R2.14). En el celular, todo se hace tocando una caja y eligiendo qué hacer, con una mano; no hace
   falta arrastrar nada.
 - **R4.6** **Un dibujo que no entra en la pantalla** se puede achicar, agrandar y recorrer, en el
   editor y al mirarlo.
@@ -132,8 +135,9 @@ aplicación.
 - **R5.6** **«Descartar el borrador»** lo borra y el proceso sigue con su vigente. Se confirma,
   porque no se recupera. En un proceso que nunca se publicó no hay nada a lo que volver: ahí se
   borra el proceso (R2.4).
-- **R5.7** **Se puede comparar el borrador con la vigente:** el editor deja ver la vigente al lado
-  o en su lugar, sin salir.
+- **R5.7** **Se puede comparar el borrador con la vigente:** el editor muestra la vigente en
+  su lugar, sin salir, y se vuelve al borrador con un toque. Al lado no: dos dibujos no se leen en
+  una pantalla.
 - **R5.8** **Se baja como imagen (PNG) o como PDF,** con el nombre del proceso, quién hace cada paso
   y la fecha en que se publicó. Quien tiene «Ver procesos» baja la vigente; quien tiene «Dibujar
   procesos» baja también el borrador, que sale marcado «Borrador». Bajar no necesita nada de

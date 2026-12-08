@@ -53,9 +53,10 @@ provisoria.
 **Vacía:** sin proveedores, dice que el primer paso es subir la primera lista (o dar de alta un
 proveedor, según los permisos de quien mira).
 
-**Teclado (computadora):** un atajo para subir una lista, otro para dar de alta un proveedor y otro
-para ir al buscador; ↑ ↓ recorren los proveedores sin sacar el cursor del buscador; Enter abre el
-elegido.
+**Teclado (computadora):** letras fijas para subir una lista y para ir al buscador; ↑ ↓ recorren los
+proveedores sin sacar el cursor del buscador; Enter abre el elegido. En el «…» de cada proveedor,
+«Subir lista» de ese proveedor y, en los dados de baja, «Reactivar»; en el «…» de la pantalla, dar
+de alta un proveedor y los filtros («En espera», «No se pudo leer», «Dados de baja»).
 
 ## 2. Subir una lista
 
@@ -99,7 +100,7 @@ espera» de un proveedor.
 
 - De quién es, su fecha, el nombre del archivo, si es completa o de solo cambios, quién la subió y
   cuándo (R6.2). Si la leyó un lector nuevo, «Lector nuevo: revisala» bien a la vista (R5.7).
-- El resumen: nuevos, cambian de costo (con la variación promedio), quedan igual, ya no vienen y
+- El resumen: nuevos, cambian de costo (con la variación promedio, sin los «Para revisar»), quedan igual, ya no vienen y
   filas salteadas. Cada número filtra el detalle al tocarlo.
 - «Para revisar», arriba de todo: los costos que cambian más que el porcentaje del ajuste (R6.4).
 - El detalle, producto por producto: código, descripción, marca, costo anterior y nuevo, y cuánto
@@ -119,8 +120,9 @@ espera» de un proveedor.
 - Bajar el archivo original, mientras se guarde; si no, «Ya no se guarda el archivo» (R4.4).
 - Mientras se aplica, cancelar: se deshace todo y la lista sigue en espera (R4.11).
 
-**Teclado (computadora):** un atajo para aplicar, otro para descartar y, mientras se aplica, otro para cancelar; ↑ ↓ recorren el detalle;
-Enter abre la cuenta del costo elegido.
+**Teclado (computadora):** letras fijas para aplicar y, mientras se aplica, para cancelar; ↑ ↓
+recorren el detalle; Enter abre la cuenta del costo elegido. En el «…» de la pantalla, «Descartar» y
+bajar el archivo original.
 
 ## 4. El proveedor
 
@@ -130,7 +132,7 @@ Todo lo de un proveedor. Se llega desde la pantalla 1.
 
 - **Datos:** nombre, CUIT, vendedor, teléfono o WhatsApp, correo y nota (R2.1). Los ve cualquiera.
   Su plazo de pago lo suma Compras (11) y se cambia con «Administrar proveedores».
-- **Cómo cobra** (con «Ver costos»): si sus precios incluyen IVA, sus descuentos en orden (nombre,
+- **Cómo cobra** (con «Ver costos»): si sus precios incluyen IVA, sus descuentos (nombre,
   porcentaje y si valen para todas las marcas o para una), su IVA de arranque y qué pasa con los
   costos al cambiar esto (R3.2).
 - **Listas** (con «Ver costos»): todas, de la más nueva a la más vieja, con su fecha, su estado,
@@ -148,8 +150,9 @@ Todo lo de un proveedor. Se llega desde la pantalla 1.
 - Dar de baja el proveedor, con «Administrar proveedores», viendo antes cuántos productos pierden
   su costo y cuántos quedan dados de baja (R2.4); o reactivarlo si está dado de baja (R2.5).
 
-**Teclado (computadora):** un atajo para cada parte y para subir una lista; en los descuentos, uno
-para agregar y ↑ ↓ con Alt para cambiar el orden.
+**Teclado (computadora):** una letra fija para cada parte y otra para subir una lista. En el «…»
+de la ficha, agregar un descuento y dar de baja o reactivar el proveedor; en el «…» de cada
+descuento, quitarlo; ↑ ↓ con Alt cambian el orden de los descuentos.
 
 ## 5. Más → Administración → Lectores
 
@@ -219,6 +222,7 @@ Está en Catálogo → Listas (pantalla 1), primera, como un proveedor más llam
 
 - No tiene CUIT, vendedor, teléfono ni correo, ni «Dar de baja», y no se le cambia el nombre. No
   figura en «Para comprar» (R14.7).
+- No tiene «Cómo cobra» ni «Ofertas» (R14.7).
 - Tiene «Bajar la planilla modelo» (R14.3), para cualquiera con «Cargar listas».
 - En sus productos, los servicios van marcados «Servicio», con su precio de venta en lugar del costo
   (R14.5).

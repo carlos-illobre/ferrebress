@@ -46,8 +46,10 @@ según los permisos de quien mira. Un filtro sin resultados dice cuál es y ofre
 **Sin conexión:** la lista del dispositivo que tiene «Trabajar sin conexión», con el saldo y su hora
 (R11.1); en los demás, gris con lo último que se vio y «Reintentar».
 
-**Teclado (computadora):** un atajo para ir al buscador, otro para dar de alta y otro para «Para
-recordar»; ↑ ↓ recorren los clientes sin sacar el cursor del buscador; Enter abre el elegido.
+**Teclado (computadora):** letras fijas para ir al buscador y para cobrarle al cliente elegido;
+↑ ↓ recorren los clientes sin sacar el cursor del buscador; Enter abre el elegido. En el «…» de la
+pantalla, dar de alta, «Para recordar» y los filtros («Con deuda», «Atrasados», «Con saldo a favor»
+y «Dados de baja»).
 
 ## 2. La ficha del cliente
 
@@ -95,7 +97,13 @@ repetido o que no vale (R2.3, R2.4); límite o descuento que no vale (E28, E31).
 **Sin conexión:** se ven el nombre, el teléfono, el CUIT, el saldo con su hora, el límite y el
 descuento; se puede cobrar; todo lo demás, gris (R11).
 
-**Teclado (computadora):** un atajo para cada parte, y otros para «Cobrar», «Resumen» y «Recordar».
+**Teclado (computadora):** seis letras fijas: una para cada parte (Datos, Cuenta, Saldo a favor,
+Pagos y Compras) y otra para «Cobrar». Lo demás está en el «…» de la ficha (00 · R2.14): «Resumen»,
+«Recordar», «Devolver saldo a favor» y, con «Administrar clientes», habilitar o quitar la cuenta
+corriente, poner el límite, poner el descuento, cargar la «Deuda anterior», «Unir con…», «Dar de
+baja» o «Reactivar», y «Borrar sus datos». En el «…» de cada pago, mandar de nuevo el recibo y
+anularlo; en el de la «Deuda anterior», anularla. Los datos se cambian llegando a cada uno con Tab,
+en la parte Datos.
 
 ## 3. Dar de alta un cliente
 
@@ -115,7 +123,9 @@ pasar por ninguna de las dos (R3.3); esa parte de la pantalla es de Vender (10).
 ## 4. Cobrar una cuenta
 
 Se abre con «Cobrar» en la ficha o en la lista, y con «Cobrar cuenta» en Vender, que primero pide
-elegir al cliente. No sale de la pantalla donde se abrió.
+elegir al cliente. No sale de la pantalla donde se abrió. Es el mismo diálogo que Cobrar una venta
+(10 · pantalla 2), en su forma de cuenta: los mismos medios y las mismas piezas, con lo de abajo en
+lugar de los renglones.
 
 **Muestra:** el cliente, lo que debe y sus ventas impagas, de la más vieja a la más nueva.
 
@@ -155,8 +165,8 @@ sin teléfono, dice que falta. Abrir la ficha. Cobrarle, con «Cobrar cuentas co
 
 **Vacía:** dice que no hay nadie atrasado.
 
-**Teclado (computadora):** ↑ ↓ recorren la lista; Enter abre la ficha; un atajo para «Recordar» y
-otro para «Cobrar» en el renglón elegido.
+**Teclado (computadora):** ↑ ↓ recorren la lista; Enter abre la ficha; letras fijas para «Recordar»
+y para «Cobrar» en el renglón elegido.
 
 ## 7. Unir dos clientes
 

@@ -37,9 +37,10 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **R17.7** **La lista de presupuestos** muestra, del más nuevo al más viejo, su número, su fecha, su
   cliente, su total, hasta cuándo vale, su estado y quién lo hizo. Se busca por cliente, producto o
   número, mientras se escribe, y se filtra por estado. La ve quien tiene «Vender».
-- **R17.8** **Convertirlo en venta** lo pasa a Vender, con sus renglones, su cliente y sus
-  descuentos: ahí se quitan renglones o se cambian cantidades, y se cobra como cualquier venta (R5).
-  Así se convierte entero o en parte. Queda «Convertido» recién cuando esa venta se cobra; si se la
+- **R17.8** **Convertirlo en venta** se cobra ahí mismo, sin salir de la lista: se abre Cobrar
+  (R5) encima, con sus renglones, su cliente y sus descuentos. Para quitar renglones, cambiar
+  cantidades o agregar algo, «Llevar a Vender» lo pasa a la venta en curso y se cobra ahí. Así se
+  convierte entero o en parte. Queda «Convertido» recién cuando esa venta se cobra; si se la
   vacía, sigue como estaba. Un presupuesto convertido no se vuelve a convertir, no se edita y no se
   borra.
 - **R17.9** **El precio al convertirlo:** mientras está vigente, vale el precio del presupuesto,
@@ -72,7 +73,8 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   de Depósito (11).
 - **R18.2** **Qué lleva:** uno o más renglones, cada uno con el producto (o una descripción libre,
   si no está en el catálogo) y la cantidad, con las reglas de R2.4; y el nombre y el teléfono de
-  quien lo pide. Todo eso es obligatorio; el día prometido es opcional. El nombre y el teléfono
+  quien lo pide. Todo eso es obligatorio. El día prometido se propone a una semana de hoy, y se cambia o se borra;
+  sin día, el pedido no vence nunca. El nombre y el teléfono
   pueden ser los de un cliente guardado (R4.1); si no, quedan en el pedido.
 - **R18.3** **Los estados:** **Pendiente** (todavía no llegó nada), **Llegó en parte** (algo está
   apartado y algo falta), **Llegó** (está todo apartado, esperando), **Sin retirar** (se avisó y no
@@ -99,9 +101,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   vuelve a «Para comprar» (11). Si hay apartados del mismo producto para varios pedidos, lo pierde
   primero el pedido más nuevo. Pasa lo mismo si se anula la compra que lo había traído o un ajuste
   deja menos que lo apartado (09 · R5.9, 11 · R10).
-- **R18.8** **Retirar es convertirlo en venta:** pasa a Vender con lo que llegó (sus renglones, sus
-  cantidades, su cliente y sus precios, R18.5), y ahí se le puede agregar lo que el cliente lleve
-  además. Se puede retirar lo que llegó aunque falte el resto: el pedido sigue abierto con lo que
+- **R18.8** **Retirar es convertirlo en venta:** se cobra ahí mismo, con Cobrar encima de la lista,
+  lo que llegó (sus renglones, sus cantidades, su cliente y sus precios, R18.5). Para agregar lo que
+  el cliente lleve además, «Llevar a Vender» lo pasa a la venta en curso. Se puede retirar lo que llegó aunque falte el resto: el pedido sigue abierto con lo que
   falta. La seña aparece como ya pagada y baja lo que falta cobrar (R18.4): si es mayor que lo que
   se retira, ese retiro no cobra nada y lo que sobra queda para el siguiente; lo que se agrega a la
   venta sin ser del pedido se cobra aparte. Se factura solo lo que se cobra (R10.14). Al cobrar, lo
@@ -142,7 +144,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   catálogo), con cuántas veces se pidió, cuántas unidades, por qué motivos y el último precio
   mostrado. Se elige el período (hoy, esta semana, este mes o un rango; de arranque, este mes) y se
   filtra por motivo. Va primero lo que más veces se pidió. Al abrir un grupo se ve cada vez: cuándo,
-  quién atendía, cantidad, precio y motivo.
+  quién atendía, cantidad, precio y motivo. Dos grupos de descripción que son lo mismo («tarugo
+  nylon 12» y «tarugo de nylon 12 mm») se juntan a mano, con «Juntar con…»: queda el nombre que se
+  elige y se suman sus veces; se puede separar después.
 - **R19.5** **Desde ahí un producto se pasa a «para comprar»** (11), con un toque, quien además
   tiene «Encargar compras»: nada de «No llevó» aparece ahí solo. Lo pasado queda marcado «En para
   comprar» en su grupo, no se puede pasar dos veces, y sale de «Para comprar» cuando entra en un
@@ -170,11 +174,11 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   producto o un número, **entonces** quedan los que coinciden; el filtro por estado deja solo los
   vigentes, los vencidos o los convertidos.
 - **E243** **Dado** un presupuesto vigente con un martillo a $ 12.000, que hoy vale $ 13.000,
-  **cuando** se lo convierte, **entonces** pasa a Vender con el martillo a $ 12.000.
-- **E244** **Dado** E243, **cuando** se quita un renglón, se cobra y se mira la lista,
+  **cuando** se lo convierte, **entonces** se abre Cobrar en la lista, con el martillo a $ 12.000.
+- **E244** **Dado** E243, **cuando** se lo lleva a Vender, se quita un renglón, se cobra y se mira la lista,
   **entonces** el presupuesto está «Convertido», con el acceso a la venta, y la venta tiene solo lo
   que quedó.
-- **E245** **Dado** E243, **cuando** se vacía la venta sin cobrar, **entonces** el presupuesto
+- **E245** **Dado** E244, **cuando** se vacía la venta sin cobrar, **entonces** el presupuesto
   sigue «Vigente».
 - **E246** **Dado** el mismo presupuesto ya vencido, **cuando** se lo convierte, **entonces** el
   renglón muestra $ 12.000, $ 13.000 y la diferencia, y se cobra $ 13.000.
@@ -217,8 +221,8 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **E262** **Dado** un pedido en «Llegó» con 2 apartadas y nada más en stock, **cuando** se vende 1 a
   otro cliente, **entonces** la venta avisa que estaba apartada, se cobra, y el pedido vuelve a
   «Pendiente» y a «Para comprar».
-- **E263** **Dado** E257 en «Llegó», **cuando** se lo convierte en venta, **entonces** pasa
-  a Vender con el producto a $ 30.000, la seña de $ 10.000 como ya pagada y $ 20.000 por cobrar.
+- **E263** **Dado** E257 en «Llegó», **cuando** se lo convierte en venta, **entonces** se
+  abre Cobrar en la lista con el producto a $ 30.000, la seña de $ 10.000 como ya pagada y $ 20.000 por cobrar.
 - **E264** **Dado** E263, **cuando** se cobra, **entonces** el pedido queda «Retirado» con el
   acceso a la venta, baja el stock y ya no hay nada apartado.
 - **E265** **Dado** un pedido tomado hace 3 días con el producto a $ 30.000, que hoy vale $ 33.000, y

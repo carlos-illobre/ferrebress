@@ -21,7 +21,7 @@ Valen para todas, salvo que se diga otra cosa:
 
 ## La caja
 
-## 1. Negocio → Caja: la caja abierta
+## 1. Caja: la caja abierta
 
 **Muestra:**
 
@@ -53,9 +53,10 @@ ingresos, que quedan «Sin mandar»; lo de los demás se ve como estaba en el ú
 hora (15). «Cerrar la caja» anda, sin lo esperado ni la diferencia (R4.10); anular y «Ajuste de
 caja» se ven grises (R3.7).
 
-**Teclado (computadora):** un atajo para cada una de «Retiro», «Gasto», «Ingreso» y «Cerrar la
-caja»; ← → cambian entre la caja abierta y «Cierres»; ↑ ↓ recorren los movimientos; Enter abre el
-elegido.
+**Teclado (computadora):** una letra fija para cada una de «Retiro», «Gasto», «Ingreso» y «Cerrar
+la caja»; ← → cambian entre la caja abierta y «Cierres»; ↑ ↓ recorren los movimientos; Enter abre el
+elegido. En el «…» de cada movimiento, anularlo; en el «…» de la pantalla, «Ajuste de caja» y los
+filtros por tipo y por persona.
 
 ## 2. Retiro, gasto e ingreso
 
@@ -102,7 +103,7 @@ mientras tanto, dice quién y a qué hora (R4.8).
 **Teclado (computadora):** Enter pasa al paso siguiente y, en el último, guarda; Esc vuelve al paso
 anterior y, en el primero, sale; Tab recorre los billetes de la ayuda.
 
-## 4. Negocio → Caja → Cierres
+## 4. Caja → Cierres
 
 El historial, para quien tiene «Ver los cierres de caja» (R8.2).
 
@@ -114,8 +115,8 @@ ajuste».
 
 **Vacía:** dice que todavía no se cerró ninguna caja.
 
-**Teclado (computadora):** ↑ ↓ recorren los cierres; Enter abre el elegido; un atajo para cada
-filtro.
+**Teclado (computadora):** ↑ ↓ recorren los cierres; Enter abre el elegido. Los filtros (por
+persona, por fechas y «con diferencia»), en el «…» de la pantalla.
 
 ## 5. El cierre
 
@@ -151,9 +152,9 @@ Las seis pestañas comparten, arriba: el período (hoy, esta semana, este mes, e
 R10.1), que vale para todas; «Actualizar» y de qué hora son los números (R9.5); y, en cada tabla,
 «Bajar planilla» (R9.8).
 
-**Teclado (computadora), en las seis:** ← → cambian de pestaña; un atajo para el período, otro para
-«Actualizar» y otro para bajar la planilla de la tabla elegida; ↑ ↓ recorren las tablas; Enter abre
-el detalle.
+**Teclado (computadora), en las seis:** ← → cambian de pestaña; una letra fija para el período;
+↑ ↓ recorren las tablas; Enter abre el detalle. «Bajar planilla», en el «…» de cada tabla;
+«Actualizar», en el «…» de la pantalla.
 
 ## 7. Negocio → Resumen
 
@@ -245,7 +246,9 @@ Con «Ver la ganancia» o «Cargar gastos».
 **Vacía:** dice que acá van los gastos que no salen de la caja, y que los de la caja aparecen
 solos.
 
-**Teclado (computadora):** un atajo para «Nuevo gasto»; Enter guarda; Esc cierra sin guardar.
+**Teclado (computadora):** una letra fija para «Nuevo gasto»; Enter guarda; Esc cierra sin guardar.
+En el «…» de cada gasto, cambiarlo y anularlo, y en el de un gasto propuesto, confirmarlo y «Este
+mes no»; el filtro por categoría, en el «…» de la pantalla.
 
 ## 12. Negocio → Para el contador
 

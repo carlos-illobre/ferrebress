@@ -14,8 +14,8 @@ construyen con el capítulo 08.
   quien tiene «Cambiar los ajustes», que tiene el rol Administrador, salvo la clave de la IA y el
   CUIT y el certificado de ARCA, que son solo del Superadministrador; agrupada por tema (precios,
   listas, IA, vender, factura, depósito, compras, clientes, caja y negocio, acceso, sin conexión,
-  mejoras y errores y procesos); cada capítulo suma acá sus ajustes para todos; sin conexión, gris; con el teclado, la tecla del
-  ajuste y ← → para sus opciones (R1).
+  mejoras y errores y procesos); cada capítulo suma acá sus ajustes para todos; sin conexión, gris; con el teclado, una letra fija
+  lleva a los grupos, cada grupo con su letra sola, ↑ ↓ para sus ajustes y ← → para sus opciones (R1).
 - **Guardar:** al cambiarlo, con «Deshacer» 5 segundos y sin confirmación (salvo el redondeo y la cotización del dólar); un
   número fuera de su rango no se guarda y se dice el rango, que está en la regla de cada ajuste; si dos
   cambian lo mismo a la vez, el segundo ve el valor nuevo y decide de nuevo; los dispositivos lo

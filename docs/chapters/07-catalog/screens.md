@@ -74,12 +74,15 @@ que es de Vender (10); cada una se ve con su permiso, y el orden lo fija el men�
   a Listas.
 - Sin resultados para lo buscado o los filtros: lo dice y ofrece sacar los filtros.
 
-**Teclado (computadora):**
+**Teclado (computadora):** la lista y la ficha (pantalla 2) son una sola pantalla, así que sus
+letras fijas se cuentan juntas: estas dos y las seis de la ficha, ocho en total (00 · R2.8).
 
 - «/» lleva a la búsqueda desde cualquier lugar de la pantalla; Esc la vacía.
 - Alt + E escanea con el celular para buscar (03 · R9.5).
 - ↑ ↓ cambian de producto sin sacar el cursor de la búsqueda, y la ficha muestra el elegido; sin
   ninguno elegido, ↓ elige el primero.
+- El «…» de la pantalla (Alt + ., sin producto elegido): los filtros y, con «Cambiar los datos de
+  un producto», «Armar un combo» (pantalla 8).
 
 ## 2. La ficha del producto
 
@@ -138,17 +141,23 @@ que es de Vender (10); cada una se ve con su permiso, y el orden lo fija el men�
   no se guarda y dice qué permiso falta (R4.2).
 - Una descripción larga se parte en renglones: nunca se corta.
 
-**Teclado (computadora):**
+**Teclado (computadora):** las letras fijas son las de lo que más se hace en la ficha, cambiar el
+margen; todo lo demás está en el «…» de la ficha.
 
 - Alt + 1 a 5 eligen el margen rápido de esa tecla (con Alt, porque se pueden apretar mientras se
   escribe: Mayús + 2 es la comilla).
 - Alt + M lleva a la caja del margen: Enter guarda y Esc vuelve a la búsqueda.
-- Alt + U y Alt + I llevan a las opciones de la unidad y del IVA: ← → las recorren y Enter elige.
-- Alt + A pliega y despliega «Así se calcula».
-- Alt + K lleva a la caja del código de barras: Enter guarda, Esc vuelve a la búsqueda y, con el
-  cursor ahí, Alt + E lo escanea con el celular.
-- Alt + O lleva a la foto: Enter elige un archivo, y Tab lleva a «Sacar con el celular». Ctrl + V, con una imagen copiada, la pone como foto
-  del producto elegido (R8.11).
+- Alt + . abre el «…» de la ficha del producto elegido (00 · R2.14), con estas opciones, cada una
+  con su letra sola:
+  - «Unidad» e «IVA»: llevan a sus opciones; ← → las recorren y Enter elige.
+  - «Así se calcula»: lo pliega y lo despliega.
+  - «Código de barras»: lleva a su caja; Enter guarda, Esc vuelve a la búsqueda y, con el cursor
+    ahí, Alt + E lo escanea con el celular. «Sacar el código», si tiene uno.
+  - «Foto»: lleva a la foto; Enter elige un archivo, y Tab lleva a «Sacar con el celular»
+    (R8.11). «Quitar la foto», si tiene una.
+  - «Sacar el margen», si tiene margen.
+  - Lo que suma la pantalla 8.
+- Ctrl + V, con una imagen copiada, la pone como foto del producto elegido (R8.11).
 
 ## 3. Catálogo → Duplicados
 
@@ -183,8 +192,9 @@ pueden ser el mismo (R11). La ve quien tiene «Unir productos»; sin él, no est
 **Vacía:** sin sugerencias, dice que no hay duplicados para mirar y ofrece «Buscar duplicados». Con
 un filtro que no deja ninguna, ofrece sacarlo.
 
-**Teclado (computadora):** ↑ ↓ recorren las sugerencias; una tecla para cada respuesta («Es el
-mismo», «Son distintos», «Después»); un atajo para «Buscar duplicados» y otro para el filtro.
+**Teclado (computadora):** ↑ ↓ recorren las sugerencias; una letra fija para cada respuesta («Es
+el mismo», «Son distintos», «Después»). En el «…» de cada sugerencia, abrir la ficha de uno o del
+otro producto; en el «…» de la pantalla, «Buscar duplicados» y el filtro por motivo.
 
 ## 4. Unir
 
@@ -246,8 +256,8 @@ causó un cambio de costo.
 **Vacía:** dice desde qué lista existe el producto y que todavía no cambió nada. **Sin conexión:**
 dice que la historia necesita conexión, con «Reintentar» (R14.7).
 
-**Teclado (computadora):** un atajo abre la historia desde la ficha; ↑ ↓ recorren los renglones y
-Esc vuelve a la ficha.
+**Teclado (computadora):** «Historia», en el «…» de la ficha, la abre; ↑ ↓ recorren los renglones
+y Esc vuelve a la ficha.
 
 ## 7. Buscar con una foto
 
@@ -305,6 +315,9 @@ recorrido, en Vender, 10).
   (pantalla 5).
 - Abrir «Historia» (pantalla 6).
 
-**Teclado (computadora):** un atajo para la lista de proveedores, donde ↑ ↓ los recorren y Enter
-pone en uso el elegido; otro para «Unir con…» y otro para «Historia». Los de stock, sector y mínimo
-los fijan sus capítulos.
+**Teclado (computadora):** sin letras fijas nuevas: las ocho de la pantalla ya están usadas
+(pantallas 1 y 2). Lo de esta etapa va al «…» de la ficha, debajo de lo de la pantalla 2:
+«Proveedores», que lleva a la lista de proveedores, donde ↑ ↓ los recorren y Enter pone en uso el
+elegido; «Hay N» y «Sacar N» (09); «Mínimo» y «Viene de a N»; «Sector» (16); «Volver al más
+barato»; «Unir con…» e «Historia». En el «…» del renglón de cada proveedor, «Separar» (pantalla
+5).

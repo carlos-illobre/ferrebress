@@ -47,10 +47,11 @@ capítulo que lo usa.
 - **R1.7** **Con el celular y la computadora vinculados,** ir a Administración se espeja como
   cualquier pantalla (03 · R6). Un cambio hecho en uno se ve en los dos, porque es el mismo valor
   para todos.
-- **R1.8** **Los atajos son por grupo de ajustes, no por ajuste:** con el teclado se llega al grupo
-  con su atajo (00 · R2.8), ↑ y ↓ recorren sus ajustes, y ← y → las opciones de cada uno. Son unos
-  60 ajustes: no alcanzan las letras para uno por ajuste, y una tecla por opción llenaría la
-  pantalla de letras sin ahorrar nada.
+- **R1.8** **Con el teclado se llega por grupo, no por ajuste:** una letra fija (00 · R2.8) lleva la
+  marca a la lista de los grupos, donde cada grupo se elige con su letra sola, sin Alt, como en el
+  menú (00 · R2.13); adentro del grupo, ↑ y ↓ recorren sus ajustes, y ← y → las opciones de cada
+  uno. Son unos 60 ajustes en más de diez grupos: no entran en las 8 letras fijas de una pantalla
+  ni con una por grupo, y una tecla por opción llenaría la pantalla de letras sin ahorrar nada.
 
 ## 2. Cómo se guarda un ajuste
 
@@ -398,7 +399,7 @@ capítulo que lo usa.
   | Ajuste | Rango | De arranque |
   |---|---|---|
   | Hasta qué diferencia un cierre de caja se guarda sin ir a las anomalías; vale también para la comparación con el posnet y el banco (14 · R4.6, R6.3) | En pesos enteros, de $ 0 a $ 1.000.000; con 0, cualquier diferencia va | $ 1.000 |
-  | El fondo para el cambio que se propone dejar al cerrar (14 · R5.1) | En pesos enteros, de $ 0 a $ 10.000.000 | $ 0 |
+  | El fondo para el cambio que se propone dejar al cerrar (14 · R5.1) | En pesos enteros, de $ 0 a $ 10.000.000 | No tiene: se carga al instalar |
   | A los cuántos días sin cerrar la caja queda la anomalía «La caja no se cerró» (14 · R7.5) | De 1 a 30 días | 2 días |
   | Los días sin ninguna venta desde los que un producto con stock «no rota» (14 · R13.4) | De 30 a 730 días | 90 días |
 

@@ -122,7 +122,7 @@ Altos: **44** (normal, mínimo táctil), **56** (`.grande`, la acción principal
 
 - `.pastilla` (28 px, redonda, 14/650): estado de algo. Variantes `logro`, `urgente`, `error`,
   `pino`, `accion`, `contorno`; con `.punto` delante para un estado vivo («En línea»).
-- `.insignia`: número naranja chico (renglones de la venta en el menú).
+- `.insignia`: número naranja chico, para lo que 00 · R1.9 dice que lleva número.
 - `.chip` (40 px): filtros de una lista; el elegido, pino lleno con su número «Todos (18)».
 - `.segmentos`: elegir uno de pocos (margen, unidad, pestañas del celular); el elegido, blanco
   con sombra 1.
@@ -171,9 +171,9 @@ Entrar va fuera del marco, a pantalla completa. Cada parte abre en su primera pe
 
 **Computadora (1366 × 768)** — `desktop-frame.html`
 - Lateral blanco de 216 px (`.lateral`): el logotipo con el botón de minimizar a su derecha, las
-  cinco partes (44 px, ícono + nombre), a 21 px del logotipo. La elegida va con fondo
-  `--pino-suave`, bordes redondeados y el nombre y el ícono en `--pino`, sin raya; Vender lleva la insignia con
-  los renglones de la venta en curso; Más, una pastilla ámbar si hay anomalías.
+  seis partes (44 px, ícono + nombre), a 21 px del logotipo. La elegida va con fondo
+  `--pino-suave`, bordes redondeados y el nombre y el ícono en `--pino`, sin raya; los números del menú son los de
+  00 · R1.9, y Vender no lleva ninguno.
 - Al pie del lateral: el espejo con el celular (`.vinculo`, verde si están juntos), la conexión
   («En línea · todo enviado» / ámbar «Sin conexión · 2 por enviar») y la persona.
 - Se minimiza a 64 px de íconos con su botón (I, con la marca en el menú: 00 · R2.13): queda la F, los íconos, la luz como un punto y
@@ -188,7 +188,7 @@ Entrar va fuera del marco, a pantalla completa. Cada parte abre en su primera pe
   espejo», gris «Desconectado», contorno «Vincular»); debajo, una línea con la conexión.
 - Pestañas como segmentos de 44 px (`.celu-pestanas`).
 - La acción principal, fija abajo en `.barra-accion` (blanca translúcida), justo arriba del menú.
-- Menú de abajo (`.nav-inferior`, 76 px): las cinco partes, con el ícono y el nombre en
+- Menú de abajo (`.nav-inferior`, 76 px): las seis partes, con el ícono y el nombre en
   `--texto-2`; la elegida, con el ícono y el nombre en `--accion` (naranja) y en negrita, sin
   fondo ni raya. Con Más abierto, la elegida es Más. Insignia en Vender.
 - La cámara y los modos de una sola tarea (escanear, contar) pueden tapar el marco a pantalla

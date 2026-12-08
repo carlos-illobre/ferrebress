@@ -203,10 +203,10 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   Mientras la aplicación está abierta, una imagen ya vista no se vuelve a bajar; no se guardan en el
   dispositivo.
 - **R8.10** **Un producto dado de baja** se puede fotografiar igual (R1.6).
-- **R8.11** **Con el teclado (computadora):** Alt + O lleva a la foto de la ficha, Enter elige un
-  archivo, y con un producto elegido Ctrl + V pega como su foto una imagen copiada (un texto copiado se
-  pega como siempre, donde está el cursor). «Sacar con el celular» está al lado de «Elegir un
-  archivo»: se llega con Alt + O y Tab, sin atajo propio.
+- **R8.11** **Con el teclado (computadora):** «Foto», en el «…» de la ficha (00 · R2.14), lleva a la
+  foto, Enter elige un archivo, y con un producto elegido Ctrl + V pega como su foto una imagen
+  copiada (un texto copiado se pega como siempre, donde está el cursor). «Sacar con el celular» está
+  al lado de «Elegir un archivo»: se llega con «Foto» y Tab, sin opción propia.
 - **R8.12** **«Sacar con el celular»** (b2b), en la ficha de la computadora, le pide la foto al celular
   vinculado, con el servicio de 03 · R10. Lo ve quien tiene «Cambiar los datos de un producto», y está
   apagado sin conexión con el servidor (R8.9: aunque el celular y la computadora se hablen por el
@@ -635,8 +635,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   producto que muestran, **entonces** la computadora la ve sin hacer nada.
 - **E69** **Dado** un cambio de foto, **cuando** se abre Quién hizo qué, **entonces** dice quién, qué
   producto y si la puso, la cambió o la sacó.
-- **E70** **Dado** la ficha en la computadora, **cuando** se aprieta Alt + O y Enter, **entonces** se
-  abre para elegir un archivo; **y cuando** se toca la foto, se ve a pantalla completa y Esc la
+- **E70** **Dado** la ficha en la computadora, **cuando** se elige «Foto» en su «…» y se aprieta
+  Enter, **entonces** se abre para elegir un archivo; **y cuando** se toca la foto, se ve a pantalla completa y Esc la
   cierra.
 
 ### Pedírsela al celular (b2b)
