@@ -16,11 +16,12 @@
 
   /* ---------------- El marcado ---------------- */
   var tpl = document.createElement("template"); tpl.id = "header-actions";
-  tpl.innerHTML = '<div class="auto" data-auto><button class="auto-toggle" role="switch" aria-checked="false" aria-label="Actualizar solo" data-act="auto"><i class="icon" data-icon="refresh-cw"></i><span class="switch"></span></button><span class="kb num">0 KB/min</span></div>';
+  // 05 · R4.6: en el celular, «Actualizar solo» va en el «…» de la pantalla; R4.12: los KB, arriba de la lista y solo prendido
+  tpl.innerHTML = '<button class="btn btn-icon sm btn-soft" data-act="screen-menu" aria-label="Más acciones"><i class="icon" data-icon="ellipsis"></i></button>';
   var bar = document.createElement("template"); bar.id = "action-bar";
   bar.innerHTML = '<div class="pager"><button class="btn btn-soft" data-act="prev" aria-label="Página anterior"><i class="icon-l" data-icon="chevron-left"></i></button><div class="mid"><b data-pg></b><span data-total></span></div><button class="btn btn-soft" data-act="next" aria-label="Página siguiente"><i class="icon-l" data-icon="chevron-right"></i></button></div>';
   var main = document.createElement("main"); main.id = "screen";
-  main.innerHTML = '<div data-summary></div><div class="au-filters" data-filters></div><div class="new-banner"><button data-act="fresh"><i class="icon-s" data-icon="arrow-up"></i><span data-nb></span></button></div><div data-list></div>';
+  main.innerHTML = '<div data-summary></div><div class="au-filters" data-filters></div><div class="au-kb" data-auto hidden><i class="icon-s" data-icon="refresh-cw"></i>Actualizar solo · <span class="kb num">0 KB/min</span></div><div class="new-banner"><button data-act="fresh"><i class="icon-s" data-icon="arrow-up"></i><span data-nb></span></button></div><div data-list></div>';
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(bar, document.body.firstChild);
   document.body.insertBefore(tpl, document.body.firstChild);
@@ -184,15 +185,23 @@
   var timer = null, kbTimer = null, lastPull = 0;
   function paintAuto() {
     var box = $("[data-auto]"); if (!box) return;
-    box.hidden = !(includesToday() && S.all.length);
-    var t = $(".auto-toggle");
-    t.classList.toggle("is-on", S.auto); $(".switch", t).classList.toggle("is-on", S.auto); t.setAttribute("aria-checked", S.auto);
+    box.hidden = !(S.auto && autoAllowed());
     schedule();
   }
+  function autoAllowed() { return includesToday() && S.all.length; }
+  function screenMenu() {
+    var ok = autoAllowed();
+    FB.menu({ title: "Quién hizo qué", items: [
+      { icon: "refresh-cw", label: "Actualizar solo", sub: !ok ? "Solo cuando las fechas incluyen hoy" : S.auto ? "Prendido: lo nuevo entra solo" : "Apagado: gasta menos datos", disabled: !ok,
+        end: '<span class="switch' + (S.auto ? " is-on" : "") + '" role="switch" aria-checked="' + S.auto + '"></span>', onClick: function () { toggleAuto(); } },
+      { icon: "calendar", label: "Ver el día", sub: "La cinta, persona por persona", onClick: function () { var t = $('[data-act="tape"]'); if (t) t.click(); } }
+    ] });
+  }
+  function toggleAuto() { S.auto = !S.auto; FB.vibrate(8); if (S.auto) { renderList({ keep: true }); FB.toast("Actualizar solo: lo nuevo entra solo", { icon: "refresh-cw" }); } else { paintAuto(); FB.toast("Apagaste «Actualizar solo»", { icon: "refresh-cw" }); } }
   function channelOpen() { return S.auto && includesToday() && !FB.offline() && !document.hidden; }
   function schedule() {
     clearInterval(timer); clearInterval(kbTimer);
-    var kb = $(".auto .kb");
+    var kb = $(".au-kb .kb");
     if (!channelOpen()) { if (kb) kb.textContent = "0 KB/min"; return; }
     function paintKb() { if (kb) kb.textContent = (0.2 + Math.random() * 0.25).toFixed(1).replace(".", ",") + " KB/min"; }
     paintKb(); kbTimer = setInterval(paintKb, 4000);
@@ -219,7 +228,8 @@
       var r = e.target.closest(".act[data-id]"); if (r) { detail(r.dataset.id); return; }
       var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
       switch (b.dataset.act) {
-        case "auto": S.auto = !S.auto; FB.vibrate(8); if (S.auto) { renderList({ keep: true }); FB.toast("Actualizar solo: lo nuevo entra solo", { icon: "refresh-cw" }); } else paintAuto(); break;
+        case "auto": toggleAuto(); break;
+        case "screen-menu": screenMenu(); break;
         case "prev": if (S.page > 1) { S.page--; renderList(); } break;
         case "next": S.page++; renderList(); break;
         case "total": S.only = ""; S.type = ""; changed(); break;

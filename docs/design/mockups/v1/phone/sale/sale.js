@@ -59,13 +59,12 @@
 
   /* ---------------- El marcado ---------------- */
   var tpl = document.createElement("template"); tpl.id = "header-actions";
-  tpl.innerHTML = '<button class="btn sm btn-soft" data-act="holds" aria-label="Ventas en espera"><i class="icon-s" data-icon="circle-pause"></i>En espera <span class="count" data-holds-n>2</span></button>' +
-    '<button class="btn btn-icon sm btn-soft" data-act="more" aria-label="Más acciones de la venta"><i class="icon" data-icon="ellipsis"></i></button>';
+  tpl.innerHTML = '<button class="btn btn-icon sm btn-soft sl-more" data-act="more" aria-label="Más acciones de la venta"><i class="icon" data-icon="ellipsis"></i><span class="count" data-holds-n hidden></span></button>';
   var bar = document.createElement("template"); bar.id = "action-bar";
   bar.innerHTML = '<div class="sb">' +
     '<div class="sb-find"><label class="search" for="sl-q"><i class="icon" data-icon="search"></i><input id="sl-q" placeholder="Buscá o escaneá" autocomplete="off" spellcheck="false" enterkeyhint="search">' +
     '<button class="clear" data-act="clear-q" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button>' +
-    '<button class="in-btn" data-act="photo" data-net aria-label="Buscar con una foto"><i class="icon" data-icon="camera"></i></button></label>' +
+    '</label>' +
     '<button class="btn btn-dark scan" data-act="scan" aria-label="Escanear"><i class="icon-l" data-icon="scan-barcode"></i></button></div>' +
     '<div class="sb-pay"><button class="sb-total" data-act="explain"><span class="t-label" data-count></span><span class="big" data-total></span></button>' +
     '<button class="btn btn-primary lg" data-act="charge"><i class="icon" data-icon="banknote"></i>Cobrar</button></div>' +
@@ -103,10 +102,9 @@
       '<div class="top"><div class="name"><div class="t-row clamp-2">' + FB.esc(label(l)) + '</div><div class="t-detail">' + FB.esc(meta) + "</div>" + (cost ? '<div class="t-detail t-muted">' + cost + "</div>" : "") + "</div>" +
       '<div class="amount num">' + (u == null ? '<span class="t-muted">—</span>' : FB.money(net(l))) + "</div></div>" +
       (pillsOf(l) ? '<div class="pills">' + pillsOf(l) + "</div>" : "") +
-      '<div class="bottom"><div class="qty"><button data-q="-" aria-label="Uno menos">' + FB.icon("minus", "icon-s") + '</button><input class="num" inputmode="' + (dec ? "decimal" : "numeric") + '" value="' + String(l.qty).replace(".", ",") + '" aria-label="Cantidad"><span class="unit">' + (p ? p.unit : "un.") + '</span><button data-q="+" aria-label="Uno más">' + FB.icon("plus", "icon-s") + "</button></div>" +
-      '<div class="unit-price">' + (u == null ? "Sin precio" : "<b>" + FB.money(u) + "</b><br>cada uno") + "</div>" +
+      '<div class="bottom"><div class="sl-qty num"><b>' + String(l.qty).replace(".", ",") + " " + (p ? p.unit : "un.") + "</b>" + (u == null ? " · sin precio" : " × " + FB.money(u)) + "</div>" +
       '<button class="more" data-more aria-label="Más acciones del renglón">' + FB.icon("ellipsis", "icon") + "</button></div>" +
-      (l.disc ? '<div class="disc">' + FB.icon("percent", "icon-s") + "Descuento " + String(l.disc).replace(".", ",") + ' %<span class="num">− ' + FB.money(lineDisc(l)).slice(2) + '</span><button data-undisc aria-label="Sacar el descuento">' + FB.icon("x", "icon-s") + "</button></div>" : "") +
+      (l.disc ? '<div class="disc">' + FB.icon("percent", "icon-s") + "Descuento " + String(l.disc).replace(".", ",") + ' %<span class="num">− ' + FB.money(lineDisc(l)).slice(2) + "</span></div>" : "") +
       "</div>";
   }
   var freshIndex = -1;
@@ -123,11 +121,8 @@
     FB.decorate(box);
     $$(".sl-line", box).forEach(function (row) {
       var i = +row.dataset.i, l = S.lines[i];
-      $$("[data-q]", row).forEach(function (b) { b.addEventListener("click", function () { var step = l.free || prod(l.pid).unit === "un." ? 1 : (prod(l.pid).unit === "kg" ? 0.05 : 0.5); var n = Math.round((l.qty + (b.dataset.q === "+" ? step : -step)) * 100) / 100; if (n <= 0) { removeLine(i); return; } l.qty = n; FB.vibrate(8); renderAll(); }); });
-      var inp = $("input", row);
-      inp.addEventListener("change", function () { var n = parseFloat(inp.value.replace(",", ".")); if (!(n > 0)) { inp.value = String(l.qty).replace(".", ","); FB.toast("La cantidad va mayor que 0. Para sacarlo, «Quitar» en el «…»", { icon: "circle-alert" }); return; } l.qty = n; renderAll(); });
-      $("[data-more]", row).addEventListener("click", function () { lineMenu(i); });
-      var ud = $("[data-undisc]", row); if (ud) ud.addEventListener("click", function () { var was = l.disc; l.disc = 0; renderAll(); FB.toast("Sacaste el descuento del renglón", { undo: function () { l.disc = was; renderAll(); } }); });
+      $("[data-more]", row).addEventListener("click", function (e) { e.stopPropagation(); lineMenu(i); });
+      row.addEventListener("click", function (e) { if (!e.target.closest("button, a, input")) lineMenu(i); });
     });
   }
   function renderAccount() {
@@ -150,9 +145,7 @@
   function renderActs() {
     var box = $("[data-acts]");
     if (!S.lines.length) { box.innerHTML = ""; return; }
-    box.innerHTML = '<button class="btn" data-net data-act="to-register">' + FB.icon("monitor-up", "icon-s") + 'Pasar a la caja</button><button class="btn" data-act="hold">' + FB.icon("circle-pause", "icon-s") + "Dejar en espera</button>";
-    $('[data-act="to-register"]', box).addEventListener("click", toRegister);
-    $('[data-act="hold"]', box).addEventListener("click", hold);
+    box.innerHTML = ""; // 10 · screens.md, Celular: «Pasar a la caja» y «Dejar en espera» van en el «…» de la pantalla
   }
   function renderClient() {
     var box = $("[data-client]"), c = S.client;
@@ -204,9 +197,7 @@
     var reason = !S.lines.length ? "" : t.missing ? "Hay un renglón sin precio: ponele precio a mano o quitalo" : t.total <= 0 ? "Con total $ 0 no se cobra" : "";
     btn.disabled = !S.lines.length || !!reason;
     why.hidden = !reason; why.textContent = reason;
-    $("[data-holds-n]").textContent = S.holds.length + S.passed.length;
-    var ph = $('[data-act="photo"]');
-    ph.classList.toggle("is-off", S.ai === "off");
+    var hn = $("[data-holds-n]"), nh = S.holds.length + S.passed.length; hn.textContent = nh; hn.hidden = !nh;
   }
   function renderAll() { renderCopy(); renderClient(); renderLast(); renderLines(); renderAccount(); renderActs(); renderBar(); }
 
@@ -277,6 +268,8 @@
   function lineMenu(i) {
     var l = S.lines[i], p = l.free ? null : prod(l.pid);
     FB.menu({ title: label(l), subtitle: String(l.qty).replace(".", ",") + " " + (p ? p.unit : "un.") + " · " + (unitPrice(l) == null ? "sin precio" : FB.money(net(l))), items: [
+      { icon: "hash", label: "Cantidad", sub: "Hoy " + FB.qty(l.qty, p ? p.unit : "un."), onClick: function () { askQty(i); } },
+      l.disc ? { icon: "x", label: "Sacar el descuento", sub: String(l.disc).replace(".", ",") + " %", onClick: function () { var was = l.disc; l.disc = 0; renderAll(); FB.toast("Sacaste el descuento del renglón", { undo: function () { l.disc = was; renderAll(); } }); } } : null,
       { icon: "percent", label: l.disc ? "Cambiar el descuento" : "Descuento en este renglón", sub: "Hasta " + CAP + " %" + (FB.can("bigDiscount") ? ", o más con tu permiso" : ""), onClick: function () { discount(i); } },
       FB.can("manualPrice") && !l.free ? { icon: "pencil", label: l.manual != null ? "Cambiar el precio a mano" : "Poner precio a mano", onClick: function () { manualPrice(i); } } : null,
       FB.can("manualPrice") && l.manual != null ? { icon: "rotate-ccw", label: "Volver al precio calculado", sub: p.p ? FB.money(p.p) : "", onClick: function () { var was = l.manual; l.manual = null; renderAll(); FB.toast("Volvió al precio calculado", { undo: function () { l.manual = was; renderAll(); } }); } } : null,
@@ -286,6 +279,14 @@
       "sep",
       { icon: "trash-2", label: "Quitar", danger: true, onClick: function () { removeLine(i); } }
     ] });
+  }
+  function askQty(i) {
+    var l = S.lines[i], p = l.free ? null : prod(l.pid), unit = p ? p.unit : "un.";
+    FB.askQty({ title: "Cantidad", subtitle: label(l), icon: "hash", label: "Cuántos lleva", unit: unit, value: l.qty, ok: "Listo",
+      help: unitPrice(l) == null ? "" : FB.money(unitPrice(l)) + " cada " + (unit === "un." ? "uno" : unit),
+      parse: function (t) { var v = Number(String(t).replace(",", ".")); if (!t || isNaN(v) || v <= 0) return { error: "La cantidad va mayor que 0. Para sacarlo, «Quitar»" }; if (unit === "un." && v % 1) return { error: "Va un número entero" }; return { value: v }; },
+      calc: function (r) { return r.error || unitPrice(l) == null ? "" : '<div class="calc-line">' + FB.icon("calculator", "icon-s") + "<span>" + String(r.value).replace(".", ",") + " × " + FB.money(unitPrice(l)) + " = <b>" + FB.money(Math.round(unitPrice(l) * r.value)) + "</b></span></div>"; },
+      onOk: function (r, sh) { l.qty = r.value; sh.close("ok"); FB.vibrate(8); renderAll(); } });
   }
   function removeLine(i) {
     var l = S.lines[i], row = $$(".sl-line")[i];
@@ -438,11 +439,18 @@
   }
   function moreMenu() {
     var has = S.lines.length > 0;
+    var nh = S.holds.length + S.passed.length;
     FB.menu({ title: "La venta", items: [
+      { icon: "circle-pause", label: "Dejar en espera", sub: "Para atender a otro; se retoma después", disabled: !has, onClick: hold },
+      { icon: "circle-play", label: "Retomar", sub: nh ? nh + (nh === 1 ? " en espera o pasada" : " en espera o pasadas") : "No hay ninguna en espera", disabled: !nh, end: nh ? '<span class="count">' + nh + "</span>" : "", onClick: holdsSheet },
+      { icon: "monitor-up", label: "Pasar a la caja", sub: "La cobra una computadora", disabled: !has, net: true, onClick: toRegister },
+      { icon: "camera", label: "Buscar con una foto", sub: S.ai === "off" ? "La IA está apagada en Administración" : "Claude reconoce la pieza", disabled: S.ai === "off", net: true, onClick: photoSearch },
+      "sep",
       { icon: "pencil", label: "Ítem libre", onClick: function () { freeItem(""); } },
       { icon: "percent", label: S.totalDisc ? "Cambiar el descuento del total" : "Descuento sobre el total", disabled: !has, onClick: function () { discount(null); } },
       { icon: "file-text", label: "Guardar como presupuesto", disabled: !has || totals().missing > 0, net: true, onClick: quote },
       { icon: "ban", label: "No llevó", sub: "Anota lo pedido y vacía la venta", disabled: !has, onClick: notSold },
+      S.client ? { icon: "user-x", label: "Sacar el cliente", sub: FB.esc(S.client.name), onClick: function () { var was = S.client; S.client = null; renderAll(); FB.toast("Sacaste a " + FB.esc(was.name) + " de la venta", { undo: function () { S.client = was; renderAll(); } }); } } : null,
       FB.can("collectAccounts") ? { icon: "hand-coins", label: "Cobrar cuenta", sub: S.client && S.client.debt ? FB.esc(S.client.name) + " debe " + FB.money(S.client.debt) : "Elegís a quién", onClick: function () { if (S.client && S.client.debt) collectAccount(); else pickClient(); } } : null,
       "sep",
       { icon: "trash-2", label: "Vaciar", danger: true, disabled: !has, onClick: clear }
@@ -469,11 +477,9 @@
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { var c = D.BARCODES[inp.value.trim()]; if (c) { inp.value = ""; clr.hidden = true; closeResults(); add(c); } } });
     clr.addEventListener("click", function (e) { e.preventDefault(); inp.value = ""; clr.hidden = true; closeResults(); });
     document.addEventListener("click", function (e) { if (!e.target.closest(".sb-results") && !e.target.closest(".sb-find")) closeResults(); });
-    $('[data-act="photo"]').addEventListener("click", function (e) { e.preventDefault(); photoSearch(); });
     $('[data-act="scan"]').addEventListener("click", scan);
     $('[data-act="charge"]').addEventListener("click", charge);
     $('[data-act="explain"]').addEventListener("click", function () { if (S.lines.length) explainTotal("total"); });
-    $('[data-act="holds"]').addEventListener("click", holdsSheet);
     $('[data-act="more"]').addEventListener("click", moreMenu);
     FB.on(renderAll);
     FB.addState({ id: "sale", label: "La venta", value: scenario, options: [["built", "Armada · 6 renglones"], ["empty", "Vacía"], ["charged", "Recién cobrada"], ["noprice", "Con un renglón sin precio"], ["resumed", "Retomada (precio que cambió, a mano)"]], onChange: function (v) { FB.reloadWith("sale", v); } });

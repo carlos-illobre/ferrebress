@@ -685,3 +685,18 @@ body.motion-off *, body.motion-off *::before, body.motion-off *::after { animati
 .period-fixed { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--sunken); font-weight: 700; font-size: 14.5px; }
 
 @media (prefers-reduced-motion: reduce) { .step-in-next, .step-in-prev { animation: none; } }
+/* 00 · R1.11: «Más», la última de la tira, con las pestañas que no entran */
+.ph-tab-more { background: none; border: 0; cursor: pointer; }
+.ph-tab-more .icon-s { width: 16px; height: 16px; margin-left: -2px; }
+.ph-tab[hidden] { display: none; }
+/* Un filtro elegido en el «…», dicho arriba de la lista con su × para sacarlo */
+.pill > button { display: inline-grid; place-items: center; width: 22px; height: 22px; margin: -4px -6px -4px 2px; border-radius: 50%; color: inherit; }
+.pill > button:active { background: rgba(0, 0, 0, .08); }
+
+/* Las formas de escanear, al abrir la cámara (16 · R4.4): una tira de dos */
+.cam-modes { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.1); }
+.cam-modes button { flex: 1 1 0; min-width: 0; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; border-radius: 999px; background: transparent; color: rgba(255,255,255,.8); font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; transition: background-color .18s ease, color .18s ease; }
+.cam-modes button.is-on { background: #fff; color: var(--ink); }
+.cam-modes button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.cam-log[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .cam-modes button { transition: none; } }

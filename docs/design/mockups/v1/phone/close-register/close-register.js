@@ -7,7 +7,7 @@
   "use strict";
   var C = window.CASH, FB, $, $$;
   var q = new URLSearchParams(location.search);
-  var S = { step: 1, dir: 1, counted: null, typed: "", fromHelp: false, helpOpen: false, bills: {}, recounts: [], note: "", left: null, posnet: "", bank: "", ticks: {}, saved: null };
+  var S = { step: 1, dir: 1, counted: null, typed: "", fromHelp: false, helpOpen: false, moreOpen: false, bills: {}, recounts: [], note: "", left: null, posnet: "", bank: "", ticks: {}, saved: null };
   var CUT = C.NOW;
   var BILLS = [20000, 10000, 2000, 1000, 500, 200, 100, 50, 20, 10];
   var COINS = [10, 5, 2, 1];
@@ -36,6 +36,11 @@
 
   /* ---------- 1 · Contar ---------- */
   function helpTotal() { return Object.keys(S.bills).reduce(function (a, k) { return a + (+S.bills[k] || 0) * +k.slice(1); }, 0); }
+  // Lo tipeado en «Más billetes y monedas» suma igual y se ve aunque esté cerrado
+  function moreSum() {
+    var t = BILLS.slice(5).reduce(function (a, v) { return a + (S.bills["b" + v] || 0) * v; }, 0) + COINS.reduce(function (a, v) { return a + (S.bills["c" + v] || 0) * v; }, 0);
+    return t ? "Suman " + M(t) : BILLS.slice(5).map(function (v) { return "$ " + v; }).join(", ") + " y las monedas";
+  }
   function billRow(v, coin) {
     var k = (coin ? "c" : "b") + v, n = S.bills[k] || 0;
     return '<div class="cc-bill" data-row="' + k + '"><span class="den num">' + M(v) + "</span>" +
@@ -49,8 +54,10 @@
       '<div class="field"><label for="cnt-total">Total contado</label><div class="input-group lg cc-total"><span class="affix">$</span><input id="cnt-total" class="input num" inputmode="numeric" placeholder="0" autocomplete="off" value="' + val + '"></div>' +
       '<div class="help" data-from-help>' + (S.fromHelp ? FB.icon("calculator", "icon-s") + " Armado con la ayuda" : "A ciegas: lo esperado se ve en el paso siguiente.") + '</div><div class="error-text" hidden></div></div>' +
       '<section class="card cc-help' + (S.helpOpen ? " is-open" : "") + '"><button class="cc-help-head" data-act="help" aria-expanded="' + S.helpOpen + '">' + FB.icon("calculator", "icon") + '<span class="grow"><b>Contar por billete y moneda</b><small>Opcional · el total se arma solo</small></span>' + FB.icon("chevron-down", "icon-s chev") + "</button>" +
-      '<div class="cc-help-body"' + (S.helpOpen ? "" : " hidden") + '><div class="cc-group">Billetes</div>' + BILLS.map(function (v) { return billRow(v); }).join("") +
-      '<div class="cc-group">Monedas</div>' + COINS.map(function (v) { return billRow(v, true); }).join("") +
+      '<div class="cc-help-body"' + (S.helpOpen ? "" : " hidden") + '><div class="cc-group">Billetes</div>' + BILLS.slice(0, 5).map(function (v) { return billRow(v); }).join("") +
+      '<button class="cc-more" data-act="more-bills" aria-expanded="' + S.moreOpen + '"><span class="grow"><b>Más billetes y monedas</b><small data-more-sum>' + moreSum() + "</small></span>" + FB.icon("chevron-down", "icon-s chev") + "</button>" +
+      '<div class="cc-more-body"' + (S.moreOpen ? "" : " hidden") + ">" + BILLS.slice(5).map(function (v) { return billRow(v); }).join("") +
+      '<div class="cc-group">Monedas</div>' + COINS.map(function (v) { return billRow(v, true); }).join("") + "</div>" +
       '<div class="cc-help-foot"><span>Suma</span><b class="num" data-help-total>' + M(helpTotal()) + "</b></div></div></section></div>";
   }
   function wire1(root) {
@@ -62,10 +69,14 @@
       sec.classList.toggle("is-open", S.helpOpen); this.setAttribute("aria-expanded", S.helpOpen); b.hidden = !S.helpOpen;
       if (S.helpOpen) { b.classList.remove("fade-in"); void b.offsetWidth; b.classList.add("fade-in"); }
     });
+    $('[data-act="more-bills"]', root).addEventListener("click", function () {
+      S.moreOpen = !S.moreOpen; var b = $(".cc-more-body", root); b.hidden = !S.moreOpen; this.setAttribute("aria-expanded", S.moreOpen); this.classList.toggle("is-open", S.moreOpen);
+      if (S.moreOpen) { b.classList.remove("fade-in"); void b.offsetWidth; b.classList.add("fade-in"); }
+    });
     function upd(row) {
       var inp = $("input", row), k = inp.dataset.bill, v = +k.slice(1), n = S.bills[k] || 0, sub = $(".sub", row);
       inp.value = n || ""; sub.textContent = n ? M(n * v) : "—"; sub.classList.toggle("has", !!n);
-      var t = helpTotal(); $("[data-help-total]", root).textContent = M(t);
+      var t = helpTotal(); $("[data-help-total]", root).textContent = M(t); $("[data-more-sum]", root).textContent = moreSum();
       tot.value = t ? FB.thousands(t) : ""; S.fromHelp = !!t; S.typed = tot.value;
       hint.innerHTML = t ? FB.icon("calculator", "icon-s") + " Armado con la ayuda" : "A ciegas: lo esperado se ve en el paso siguiente.";
       FB.decorate(hint); C.clearErrs(root);

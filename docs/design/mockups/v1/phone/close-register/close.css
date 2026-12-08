@@ -74,3 +74,10 @@
   .cc-step, .cc-diff, .is-reveal, .cc-done .badge { animation: none !important; }
   .cc-segs span::after, .cc-help-head .chev { transition: none; }
 }
+/* 14 · R4.3: «Más billetes y monedas», cerrado de arranque; dice lo que suman aunque esté cerrado */
+.cc-more { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 54px; margin: 4px 0; padding: 8px 0; text-align: left; border-top: 1px solid var(--border); }
+.cc-more .grow { flex: 1; }
+.cc-more b { display: block; font-size: 15px; font-weight: 750; color: var(--pine-text); }
+.cc-more small { display: block; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.cc-more .chev { color: var(--text-3); transition: transform var(--time) var(--ease); }
+.cc-more.is-open .chev { transform: rotate(180deg); }

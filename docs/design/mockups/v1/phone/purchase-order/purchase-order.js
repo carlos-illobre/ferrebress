@@ -34,7 +34,8 @@
   function editable() { return draft() && canOrder() && O.sup; }
   function waiting() { return O.status === "sent" || O.status === "partial"; }
   function boxes(p, n) { if (!(p.box && n % p.box === 0 && n >= p.box)) return ""; var c = n / p.box; return c + " " + (p.boxName ? p.boxName + (c === 1 ? "" : "s") : c === 1 ? "caja" : "cajas") + " de " + p.box; }
-  function qtyLabel(p, n) { var b = boxes(p, n); return FB.qty(n, p.unit) + (b ? " (" + b + ")" : ""); }
+  function qtyLabel(p, n) { var b = boxes(p, n); return b ? b + " (" + FB.qty(n, p.unit) + ")" : FB.qty(n, p.unit); }
+  function boxWord(p, c) { return p.boxName ? p.boxName + (c === 1 ? "" : "s") : c === 1 ? "caja" : "cajas"; }
   function estCost() { return O.lines.reduce(function (a, l) { return a + (P(l.pid).cost || 0) * l.qty; }, 0); }
 
   /* ---- La barra de abajo, según el estado ---- */
@@ -94,12 +95,12 @@
       var end = "";
       if (editable()) end = "";
       else if (showGot) end = '<span class="end"><span class="num po-q">' + FB.qty(l.qty, p.unit) + "</span>" + (miss ? '<small class="num po-miss' + (O.status === "closed" ? " is-closed" : "") + '">' + (O.status === "closed" ? "no llega " : "faltan ") + FB.qty(miss, p.unit) + "</small>" : '<span class="pill sm success">' + FB.icon("check", "icon-s") + "Completo</span>") + "</span>";
-      else end = '<span class="end"><span class="num po-q">' + FB.qty(l.qty, p.unit) + "</span>" + (b ? "<small>" + b + "</small>" : "") + "</span>";
+      else end = '<span class="end"><span class="num po-q">' + (p.box ? l.qty / p.box + " " + boxWord(p, l.qty / p.box) : FB.qty(l.qty, p.unit)) + "</span>" + (p.box ? "<small>" + FB.qty(l.qty, p.unit) + "</small>" : "") + "</span>";
       return '<div class="item has-thumb po-line' + (l.fresh ? " dp-row is-fresh" : "") + '" data-i="' + i + '">' + D.thumb(p, "thumb") + '<span class="main"><span class="t-row clamp-2">' + FB.esc(p.desc) + '</span><span class="t-detail">' + l.code + " · " + FB.esc(p.brand) + (p.box ? " · de a " + p.box : "") + "</span>" +
         (l.client ? '<span class="pills"><span class="pill sm pine">' + FB.icon("user-check", "icon-s") + "Para " + D.customers[l.client] + "</span></span>" : "") +
         (showGot && l.got ? '<span class="t-detail">Llegó ' + FB.qty(l.got, p.unit) + "</span>" : "") +
-        (editable() ? '<span class="po-edit"><span class="qty' + (l.err ? " is-invalid" : "") + '"><button data-minus="' + i + '" aria-label="Menos">' + FB.icon("minus", "icon-s") + '</button><input class="num" data-qty="' + i + '" inputmode="decimal" value="' + String(l.qty).replace(".", ",") + '" aria-label="Cantidad"><span class="unit">' + p.unit + '</span><button data-plus="' + i + '" aria-label="Más">' + FB.icon("plus", "icon-s") + '</button></span><button class="btn btn-plain btn-icon" data-rm="' + i + '" aria-label="Quitar el renglón">' + FB.icon("trash-2", "icon") + "</button></span>" +
-          (l.err ? '<span class="error-text">' + FB.icon("circle-alert", "icon-s") + l.err + "</span>" : l.rounded === l.qty && p.box ? '<span class="tb-warn">' + FB.icon("package", "icon-s") + "Viene de a " + p.box + ": quedan " + FB.thousands(l.qty) + "</span>" : b ? '<span class="t-detail">' + b + "</span>" : "") : "") +
+        (editable() ? '<span class="po-edit"><span class="qty' + (l.err ? " is-invalid" : "") + '"><button data-minus="' + i + '" aria-label="Menos">' + FB.icon("minus", "icon-s") + '</button><input class="num" data-qty="' + i + '" inputmode="' + (p.box ? "numeric" : "decimal") + '" value="' + (p.box ? l.qty / p.box : String(l.qty).replace(".", ",")) + '" aria-label="' + (p.box ? "Cajas" : "Cantidad") + '"><span class="unit">' + (p.box ? boxWord(p, l.qty / p.box) : p.unit) + "</span>" + '<button data-plus="' + i + '" aria-label="Más">' + FB.icon("plus", "icon-s") + '</button></span><button class="btn btn-plain btn-icon" data-rm="' + i + '" aria-label="Quitar el renglón">' + FB.icon("trash-2", "icon") + "</button></span>" +
+          (l.err ? '<span class="error-text">' + FB.icon("circle-alert", "icon-s") + l.err + "</span>" : l.rounded === l.qty && p.box ? '<span class="tb-warn">' + FB.icon("package", "icon-s") + "Viene de a " + p.box + ": quedan " + FB.thousands(l.qty) + "</span>" : p.box ? '<span class="t-detail"><b>' + FB.qty(l.qty, p.unit) + "</b> · de a " + p.box + "</span>" : "") : "") +
         "</span>" + end + "</div>";
     }).join("") + "</div>";
   }
@@ -130,8 +131,8 @@
       inp.addEventListener("change", function () { setQty(+inp.dataset.qty, inp.value); });
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } });
     });
-    $$("[data-minus]", m).forEach(function (b) { b.addEventListener("click", function () { var i = +b.dataset.minus, l = O.lines[i], p = P(l.pid), st = p.box || Math.pow(10, -D.dec(p.unit)); if (l.qty - st > 0) setQty(i, String(Math.round((l.qty - st) * 100) / 100).replace(".", ",")); }); });
-    $$("[data-plus]", m).forEach(function (b) { b.addEventListener("click", function () { var i = +b.dataset.plus, l = O.lines[i], p = P(l.pid), st = p.box || Math.pow(10, -D.dec(p.unit)); setQty(i, String(Math.round((l.qty + st) * 100) / 100).replace(".", ",")); }); });
+    $$("[data-minus]", m).forEach(function (b) { b.addEventListener("click", function () { var i = +b.dataset.minus, l = O.lines[i], p = P(l.pid), st = p.box || Math.pow(10, -D.dec(p.unit)); if (l.qty - st > 0) setQty(i, p.box ? String((l.qty - st) / p.box) : String(Math.round((l.qty - st) * 100) / 100).replace(".", ",")); }); });
+    $$("[data-plus]", m).forEach(function (b) { b.addEventListener("click", function () { var i = +b.dataset.plus, l = O.lines[i], p = P(l.pid), st = p.box || Math.pow(10, -D.dec(p.unit)); setQty(i, p.box ? String((l.qty + st) / p.box) : String(Math.round((l.qty + st) * 100) / 100).replace(".", ",")); }); });
     $$("[data-rm]", m).forEach(function (b) {
       b.addEventListener("click", function () {
         var i = +b.dataset.rm, l = O.lines[i], row = b.closest(".po-line"); row.classList.add("leave-row");
@@ -163,11 +164,12 @@
     } });
   }
   function setQty(i, val) {
-    var l = O.lines[i], p = P(l.pid), r = D.parseQty(val, p.unit, { positive: true });
-    if (r.error) { l.err = r.error; renderMain(); return; }
-    var n = p.box ? Math.ceil(r.value / p.box) * p.box : r.value, prev = l.qty;
-    l.err = null; l.qty = n; l.rounded = n !== r.value ? n : null; renderMain();   // 11 · R4.3
-    if (n === r.value && prev !== n) FB.toast("Cantidad: " + FB.qty(n, p.unit), { ok: true, undo: function () { l.qty = prev; renderMain(); } });
+    var l = O.lines[i], p = P(l.pid), r = D.parseQty(val, p.box ? "cajas" : p.unit, { positive: true });
+    if (r.error) { l.err = p.box ? (/[,.]/.test(val) ? "Va un número entero de " + boxWord(p, 2) + " (de a " + p.box + ")." : "Va un número de " + boxWord(p, 2) + ", mayor que 0.") : r.error; renderMain(); return; }
+    // 11 · R4.3: en cajas enteras; lo que se escribe con coma se lleva a la caja de arriba y se avisa
+    var n = p.box ? Math.ceil(r.value) * p.box : r.value, prev = l.qty;
+    l.err = null; l.qty = n; l.rounded = p.box && Math.ceil(r.value) !== r.value ? n : null; renderMain();
+    if (!l.rounded && prev !== n) FB.toast("Cantidad: " + qtyLabel(p, n), { ok: true, undo: function () { l.qty = prev; renderMain(); } });
   }
   function orderText() {
     return "Ferretería El Tornillo · Pedido N.º " + O.id + " · 08/12/2026\n\n" + O.lines.map(function (l) { var p = P(l.pid); return l.code + " · " + p.desc + " · " + qtyLabel(p, l.qty); }).join("\n") + "\n\nGracias. Cualquier faltante, avisanos.";

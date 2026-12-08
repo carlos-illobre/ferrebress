@@ -1,8 +1,8 @@
 /* Negocio → Para el contador en el celular (14 · pantalla 12), con «Ver la ganancia» (R16). En vez del
    período se elige el mes. Las ventas, de las facturas y notas de crédito emitidas en ARCA, en A y B,
    con lo que queda afuera (pendientes y rechazadas); las compras, con «Otros impuestos y
-   percepciones» aparte; y la cuenta aproximada del IVA. Las tablas no entran a lo ancho: cada
-   comprobante es un renglón con sus columnas debajo, sin desplazarse al costado. */
+   percepciones» aparte; y la cuenta aproximada del IVA. Las tablas no entran a lo ancho (R16.6): cada
+   tipo de comprobante es un bloque con su neto, su IVA y su total; el IVA por tasa y cada comprobante, en la planilla. */
 (function () {
   "use strict";
   var B = window.BIZ;
@@ -48,7 +48,7 @@
     var one = function (r, isTotal) {
       return '<div class="bz-doc' + (isTotal ? " total" : "") + '"><div class="hd"><b>' + r.label + "</b><small>" + FB.thousands(r.docs) + " comprobantes" + (r.noVat ? " · sin IVA" : "") + "</small></div><dl>" +
         "<dt>Neto</dt><dd>" + M(r.net) + "</dd>" +
-        (r.v21 || isTotal ? "<dt>IVA 21 %</dt><dd>" + M(r.v21) + "</dd>" : "") + (r.v105 || isTotal ? "<dt>IVA 10,5 %</dt><dd>" + M(r.v105) + "</dd>" : "") + (r.v27 || isTotal && withOther ? "<dt>IVA 27 %</dt><dd>" + M(r.v27) + "</dd>" : "") +
+        "<dt>IVA</dt><dd>" + (r.noVat ? "—" : M(r.vat)) + "</dd>" + // 14 · R16.6: el IVA por tasa, en la planilla
         (withOther ? '<dt>Otros impuestos y percepciones</dt><dd class="other">' + M(r.other) + "</dd>" : "") +
         '<dt class="tot">Total</dt><dd class="tot">' + B.money2(r.total) + "</dd></dl></div>";
     };
@@ -79,7 +79,7 @@
       B.kpi({ wide: true, label: "La cuenta aproximada", icon: "scale", value: "≈ " + B.money2(Math.abs(A.diff)), small: A.diff >= 0 ? "a pagar" : "a favor", explain: "vat-account", tone: A.diff >= 0 ? "urgent" : "success", sub: "IVA de las ventas menos el de las compras. La liquidación la hace el contador; no cuenta otros impuestos y percepciones." }) +
       B.kpi({ label: "IVA de las ventas", icon: "receipt", value: B.money2(A.st.vat), sub: FB.thousands(A.st.docs) + " comprobantes" }) +
       B.kpi({ label: "IVA de las compras", icon: "truck", value: B.money2(A.bt.vat), sub: A.bt.docs + " comprobantes" }) + "</div>" +
-      B.tcard({ id: "acc-sales", title: "Ventas de " + name, sub: "Emitidas en ARCA, en A y B", dlLabel: "Planilla", body: docs(A.sr, A.st, false) }) +
+      B.tcard({ id: "acc-sales", title: "Ventas de " + name, sub: "Emitidas en ARCA, en A y B · el IVA por tasa y cada comprobante, en la planilla", dlLabel: "Planilla", body: docs(A.sr, A.st, false) }) +
       '<div class="notice urgent">' + FB.icon("clock", "icon") + '<div class="grow">Quedan afuera <b>2 pendientes y 1 rechazada</b>, por ' + FB.money(Math.round(62500 * (month === "2026-11" ? 1 : A.f) / 100) * 100) + '.<div class="actions"><button class="btn sm" data-goto="today-sales">Verlas</button></div></div></div>' +
       B.tcard({ id: "acc-buys", title: "Compras de " + name, sub: "La misma planilla de Compras, con el CUIT de cada proveedor", dlLabel: "Planilla", body: docs(A.br, A.bt, true) }) +
       '<p class="bz-note">Lo recibido con remito y sin factura no cuenta. Las planillas llevan una fila por comprobante, con centavos.</p>';

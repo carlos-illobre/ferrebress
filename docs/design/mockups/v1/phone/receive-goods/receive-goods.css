@@ -92,3 +92,8 @@
 .rg-actions .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rg-back { width: 56px; flex: none; padding: 0; }
 #rg-num, #rg-date { text-align: left; }
+
+/* 11 · R5.4: en cajas, con las unidades al lado y «Llegó suelto» para pasarlo a unidades */
+.rg-units { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rg-units b { color: var(--ink); }
+.rg-units .btn { margin-left: auto; min-height: 32px; }

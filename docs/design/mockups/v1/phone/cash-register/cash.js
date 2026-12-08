@@ -300,7 +300,7 @@
   C.sendSummary = function (c) {
     FB.openWhatsApp({ title: "Mandar el resumen", subtitle: "Cierre " + C.ofDay(c.date) + " · " + c.time, icon: "file-text", noPhone: true,
       what: "Resumen del cierre (PDF)", whatSub: "Contado " + FB.money(c.counted) + " · " + C.diffText(c.diff).toLowerCase(),
-      message: "Cierre de caja " + C.ofDay(c.date) + ", " + c.time + ": contado " + FB.money(c.counted) + ", " + C.diffText(c.diff).toLowerCase() + ". https://f.ferrebress.ar/c/8Hq2Lm4R · vale 30 días." });
+      message: "Contado " + FB.money(c.counted) + ". " + C.diffText(c.diff) + ". https://f.ferrebress.ar/c/8Hq2Lm4R" }); // 14 · R8.5: solo lo contado, la diferencia y el enlace
   };
 
   /* ---------------- Importes ---------------- */
@@ -313,6 +313,8 @@
 
   /* ---------------- Retiro, gasto e ingreso (pantalla 2) ---------------- */
   C.CATS = ["Sueldos", "Alquiler", "Servicios", "Impuestos", "Flete", "Mantenimiento", "Publicidad", "Otros"];
+  // Estado «?cats=9»: una categoría más que agregó el administrador; con más de 8, se elige de una lista con búsqueda (14 · R14.8)
+  if (new URLSearchParams(location.search).get("cats") === "9") C.CATS.splice(7, 0, "Seguridad");
   var SUB = { withdrawal: "Resta de lo esperado", expense: "Resta de lo esperado y va a los gastos", income: "Suma a lo esperado" };
   var NAME = { withdrawal: "Retiro", expense: "Gasto", income: "Ingreso" };
   C.openMovement = function (type, onSaved) {
@@ -322,7 +324,8 @@
       '<div data-for="withdrawal" class="field"><div class="label">Motivo</div><div class="options" role="radiogroup">' +
       ["Depósito en el banco", "Retiro del dueño", "Otro"].map(function (r, i) { return '<label class="option"><input type="radio" name="mv-reason" value="' + r + '"' + (i === 0 ? " checked" : "") + "><span>" + r + "</span></label>"; }).join("") + "</div></div>" +
       '<div data-for="withdrawal-note" class="field" hidden><label for="mv-wnote">Nota</label><input id="mv-wnote" class="input" placeholder="Para qué se sacó"><div class="error-text" hidden></div></div>' +
-      '<div data-for="expense" class="field"><div class="label">Categoría</div><div class="chips" data-cats>' + C.CATS.map(function (c) { return '<button type="button" class="chip" data-cat="' + c + '">' + c + "</button>"; }).join("") + '</div><div class="error-text" hidden></div></div>' +
+      '<div data-for="expense" class="field"><div class="label">Categoría</div>' + (C.CATS.length > 8 ? FB.chooseButton({ label: '<span class="t-muted">Elegila</span>', attrs: " data-cats data-catpick" }) :
+        '<div class="chips" data-cats>' + C.CATS.map(function (c) { return '<button type="button" class="chip" data-cat="' + c + '">' + c + "</button>"; }).join("") + "</div>") + '<div class="error-text" hidden></div></div>' +
       '<div data-for="expense" class="field"><label for="mv-enote">Nota <span class="optional">opcional</span></label><input id="mv-enote" class="input" placeholder="Ej.: cadete"></div>' +
       '<div data-for="income" class="field"><label for="mv-inote">Motivo</label><input id="mv-inote" class="input" placeholder="Ej.: cambio del banco"><div class="error-text" hidden></div></div>' +
       "</div>");
@@ -341,6 +344,11 @@
     }
     FB.$$("[data-t]", s.el).forEach(function (b) { b.addEventListener("click", function () { setType(b.dataset.t); }); });
     FB.$$('[name="mv-reason"]', s.el).forEach(function (r) { r.addEventListener("change", function () { setType("withdrawal"); }); });
+    var cp = FB.$("[data-catpick]", s.el);
+    if (cp) cp.addEventListener("click", function () {
+      FB.pickFrom({ title: "Categoría", icon: "tags", search: "Buscá la categoría", current: cat, currentLabel: "La elegida", items: C.CATS.map(function (c) { return { value: c, label: c, icon: "tag" }; }),
+        onPick: function (it) { cat = it.value; FB.$(".grow", cp).textContent = cat; clearErrs(s.el); } });
+    });
     FB.$$("[data-cat]", s.el).forEach(function (b) { b.addEventListener("click", function () { cat = b.dataset.cat; FB.$$("[data-cat]", s.el).forEach(function (x) { x.classList.toggle("is-selected", x === b); }); clearErrs(s.el); }); });
     FB.$$("input", s.el).forEach(function (i) { i.addEventListener("input", function () { clearErrs(s.el); }); });
     setType(type);

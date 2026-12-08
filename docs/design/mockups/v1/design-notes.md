@@ -199,8 +199,8 @@ aparece; lo que sale se va más rápido que lo que entra. Clases: `.enter-row` (
 | Avisar | `FB.newTicket()` | 12 · 2. Ya está en el menú de la persona. |
 | Algo salió mal | `FB.somethingWrong()` | 00 · R9.5. |
 | Sin conexión | `FB.offline()`; `.offline-banner` (`.amber`, `.red`); `.is-offline-dim` en lo que no anda | Pantallas que andan sin conexión dicen con qué copia trabajan. |
-| Hay N / Sacar N | `FB.openStockAdjust(item, "set"\|"take", {onSave, onUndo, onRace, race, fail, only, value})` (`common/stock-adjust.js`) | 09 · 3. El mismo diálogo en Stock, en la ficha del producto y en Anomalías: los motivos, la cuenta en vivo, «Deshacer» y el gris sin conexión. Las clases son `.adj-*`. |
-| Mandar por WhatsApp | `FB.openWhatsApp({title, subtitle, icon, what, whatSub, phone, who, message, pdf, pdfLabel, lockPhone, noPhone, note, quiet, onSent})` (`common/whatsapp.js`) | Todo lo que se manda por WhatsApp y no es la factura: presupuesto, aviso de pedido, recibo, resumen de cuenta, recordatorio, pedido al proveedor (`lockPhone`), resumen del cierre (`noPhone`). |
+| Hay N / Sacar N | `FB.openStockAdjust(item, "set"\|"take", {onSave, onUndo, onRace, race, fail, only, value})` (`common/stock-adjust.js`) | 09 · 3. El mismo diálogo en Stock, en la ficha del producto y en Anomalías, en la computadora y en el celular: los motivos, la cuenta en vivo, «Deshacer» y el gris sin conexión. Los textos son los del dispositivo (09 · R5.12): largos en la computadora, cortos en el celular; la llamada no cambia. Las clases son `.adj-*`. |
+| Mandar por WhatsApp | `FB.openWhatsApp({title, subtitle, icon, what, whatSub, phone, who, message, pdf, pdfLabel, lockPhone, noPhone, note, quiet, onSent, status, notice, blocked, choices, closeLabel, offlineText})` → el diálogo, con `d.unblock(texto, estado)` (`common/whatsapp.js`) | Una sola forma para toda la aplicación, también la factura (10 · R11.10): presupuesto, aviso de pedido, recibo, resumen de cuenta, recordatorio, pedido al proveedor (`lockPhone`), resumen del cierre (`noPhone`) y la factura (`status`, `notice`, `blocked`, `choices`; `unblock` la habilita cuando ARCA la emite). Textos largos en la computadora y cortos en el celular; el mensaje que se manda es el mismo. |
 | Sectores | `FB.SECTORS` (y `window.FB_SECTORS` para los datos que se arman antes que el marco) | La única lista de sectores del local: Mostrador, Pasillo 1 · Fijaciones, Pasillo 1 · Granel, Pasillo 2 · Herramientas, Pasillo 2 · Medición, Pinturería, Sanitarios, Electricidad, Depósito del fondo. |
 | Baldosa | `.tile` (`.sm`, `.lg`, `.muted`, `.danger`) | Un ícono en un cuadrado de color, al lado de un título. |
 | Más piezas chicas | `.pill.sm`; `.avatar.off`, `.avatar.lg`, `.avatar.xs`, `.avatars` (varios encimados); `.btn-danger.strong` (borrar de verdad) | — |
@@ -268,11 +268,31 @@ todos, están juntas en `review.md`.
 
 ### `send-invoice` · Mandar la factura
 
-- Diálogo chico: la venta con el estado de su factura, cuál comprobante (si hay más de uno, la
-  última marcada), el WhatsApp (el del cliente, cambiable solo para esta vez), «Abrir WhatsApp»
-  con la vista del mensaje y «Bajar el PDF». Pendiente o rechazada: apagado y dice por qué; una
-  pendiente se habilita sola cuando se emite.
+- Es el «Mandar por WhatsApp» del kit (10 · R11.10), no un diálogo propio: la venta con el estado
+  de su factura, cuál comprobante (si hay más de uno, la última marcada), el WhatsApp (el del
+  cliente, cambiable solo para esta vez), «Abrir WhatsApp» con la vista del mensaje y «Bajar el
+  PDF». Pendiente o rechazada: apagado y dice por qué; una pendiente se habilita sola cuando se
+  emite.
 - Estados: `?inv=emitida|pendiente|rechazada`, `?docs=one|many`.
+
+### Lo que cambió con las reglas que vinieron del celular
+
+- **Recibir mercadería (11 · R5.1, R5.13):** primero la foto («se puede seguir sin foto») y de ahí
+  sale el proveedor, con la marca «Salió de la foto»; sin foto, se elige de la lista. Los renglones
+  de un producto que viene de a N arrancan en cajas, con − y + por caja y las unidades al lado
+  (R5.4); «No llegaron cajas enteras» pasa a unidades y «Cargar en cajas» vuelve. Un renglón del
+  pedido puede quedar en 0 (R5.3); uno agregado a mano, no: se quita. «Confirmar» pide al menos una
+  cantidad mayor que 0 o un renglón «sin producto» (R5.16), y si no, el panel dice «No hay nada
+  para recibir».
+- **Pedido al proveedor (R4.3):** lo que viene de a N se carga en cajas, con − y + por caja y debajo
+  «X un. · de a N». Lo que llega de «Para comprar» se redondea a cajas enteras y lo avisa
+  («Viene de a 10: quedan 10»). Lo que se manda dice «2 cajas de 12 (24 un.)».
+- **Anomalías (06 · R9.11):** «Marcar revisada» abre una hoja chica con la nota y «Listo»
+  (Ctrl Enter); cerrarla sin «Listo» no la marca. La nota ya no está en el detalle.
+- **Duplicados (07 · R11.11):** las «Claude: puede ser» van al final de la cola, detrás de las
+  dejadas para después, y ahí «Después» es el botón principal.
+- **Cierre de caja (14 · R8.5):** el WhatsApp lleva solo lo contado, la diferencia y el enlace; lo
+  demás va en el PDF.
 
 ## 7. Reglas que no ayudan al diseño
 
@@ -484,8 +504,12 @@ reglas que no ayudan en el celular, juntas, en `review.md` («El celular»).
 
 ### Reglas que no ayudan en el celular
 
-Las de todos los bloques, juntas y con su propuesta, en `review.md` («El celular»). Las de las
-primeras cinco pantallas:
+Las de todos los bloques, juntas y con su propuesta, en `review.md` («El celular»). Carlos las
+aceptó todas y ya están en las reglas y en la maqueta. Lo que sumaron al kit: el «Más» de las
+pestañas que no entran (`fitTabs`, en `phone-frame.js`), las formas de escanear al abrir la cámara
+(`FB.scanner({modes})`, una tira «De a uno · Contar escaneando») y la lista con búsqueda de las
+categorías de gastos cuando son más de 8. Los módulos compartidos («Hay N / Sacar N», WhatsApp) ya
+traen sus textos cortos en el celular. Las de las primeras cinco pantallas, como se anotaron:
 
 - **Vender tiene demasiadas acciones para una pantalla de teléfono:** cliente, espera,
   presupuesto, ítem libre, descuentos, no llevó, pasar a la caja, cobrar la cuenta. Todo lo

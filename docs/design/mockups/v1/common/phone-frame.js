@@ -343,7 +343,7 @@
   function explain(anchor, o) {
     var html = '<div class="calc">' + o.lines.map(function (l) { return '<div class="line ' + (l[2] || "") + '"><span>' + l[0] + '</span><span class="num">' + l[1] + "</span></div>"; }).join("") +
       (o.total ? '<div class="line total"><span>' + o.total[0] + '</span><span class="num">' + o.total[1] + "</span></div>" : "") + "</div>" +
-      (o.note ? '<p class="t-detail" style="margin:12px 0 0">' + o.note + "</p>" : "");
+      (o.note ? '<div class="t-detail" style="margin:12px 0 0">' + o.note + "</div>" : "");
     return sheet({ title: o.title || "Así se calcula", icon: "calculator", body: html });
   }
   /* Tostada: FB.toast(texto, {ok, undo: fn, action: {label, fn}, icon, tone, ms, top}) */
@@ -458,6 +458,11 @@
     $('[data-status="conn"]', head).addEventListener("click", openPending);
     paintStatus();
     placeInk();
+    // Con la letra ya cargada, los anchos cambian: se vuelve a ver qué entra
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      fitTabs(); var a = $(".ph-tab.is-active:not([hidden])"), ink = $(".ph-tabs .ink");
+      if (a && ink) ink.style.transform = "translateX(" + (a.offsetLeft + 8) + "px) scaleX(" + (a.offsetWidth - 16) + ")";
+    });
     paint(device);
     var needed = body.dataset.perm;
     if (needed && !can(needed)) {
@@ -467,8 +472,47 @@
     }
     return false;
   }
+  /* 00 · R1.11: las pestañas que no entran enteras van a «Más», la última de la tira, que abre la lista de las que
+     faltan en el mismo orden. Si la abierta es una de ellas, «Más» la nombra («Más · Cierres») y queda marcada. */
+  function fitTabs() {
+    var strip = $(".ph-tabs .strip"); if (!strip) return;
+    var old = $(".ph-tab-more", strip); if (old) old.remove();
+    var all = $$(".ph-tab[data-go]", strip);
+    all.forEach(function (t) { t.hidden = false; });
+    var avail = strip.clientWidth - 20, used = 0, gap = 4;
+    var widths = all.map(function (t) { return t.offsetWidth; });
+    var total = widths.reduce(function (x, w) { return x + w + gap; }, -gap);
+    if (!avail || total <= avail) return;
+    var active = all.filter(function (t) { return t.classList.contains("is-active"); })[0];
+    function moreBtn(hiddenTabs) {
+      var on = hiddenTabs.indexOf(active) >= 0, n = hiddenTabs.reduce(function (x, t) { return x + countOf(t.dataset.go); }, 0);
+      return h('<button class="ph-tab ph-tab-more' + (on ? " is-active" : "") + '" role="tab" aria-haspopup="true">Más' + (on ? " · " + esc(active.firstChild.textContent) : "") + countHtml(n) + icon("chevron-down", "icon-s") + "</button>");
+    }
+    // cuántas entran dejando lugar para «Más»
+    var keep = 0;
+    for (var k = all.length - 1; k >= 1; k--) {
+      var hid = all.slice(k), probe = moreBtn(hid); strip.appendChild(probe);
+      var mw = probe.offsetWidth; probe.remove();
+      var w = widths.slice(0, k).reduce(function (x, y) { return x + y + gap; }, 0) + mw;
+      if (w <= avail) { keep = k; break; }
+    }
+    if (!keep) keep = 1;
+    var hidden = all.slice(keep);
+    hidden.forEach(function (t) { t.hidden = true; });
+    var mb = moreBtn(hidden);
+    strip.insertBefore(mb, $(".ink", strip));
+    mb.addEventListener("click", function (e) {
+      e.preventDefault();
+      var pp = PARTS.filter(function (p) { return p.id === (document.body.dataset.part === "cash" ? "sell" : document.body.dataset.part); })[0];
+      menu({ title: "Más", subtitle: pp ? "Las pestañas de " + pp.name + " que no entran" : "", items: hidden.map(function (t) {
+        var now = t === active, n = countOf(t.dataset.go);
+        return { label: t.firstChild.textContent, end: now ? '<span class="pill pine">Abierta</span>' : countHtml(n), onClick: function () { if (!now) go(t.dataset.go, "fade"); } };
+      }) });
+    });
+  }
   function placeInk() {
-    var a = $(".ph-tab.is-active"), ink = $(".ph-tabs .ink"), strip = $(".ph-tabs .strip");
+    fitTabs();
+    var a = $(".ph-tab.is-active:not([hidden])"), ink = $(".ph-tabs .ink"), strip = $(".ph-tabs .strip");
     if (!a || !ink) return;
     strip.scrollLeft = Math.max(0, a.offsetLeft - 40);
     var x = a.offsetLeft + 8, w = a.offsetWidth - 16, prev = null;
@@ -679,7 +723,8 @@
       '<div class="cam-top"><button class="cam-btn" data-close aria-label="Cerrar">' + icon("x", "icon-l") + '</button><div class="ttl">' + esc(o.title || (o.continuous ? "Escaneá de corrido" : "Escanear")) + '</div><button class="cam-btn" data-a="torch" aria-label="Linterna">' + icon("flashlight", "icon") + "</button></div>" +
       '<div class="cam-view"><div class="feed"><img src="../../common/photos/' + (o.qr ? "lamp" : "screws") + '.webp" alt=""></div><button class="frame" data-a="shot" aria-label="Leer"><span class="beam"></span></button>' +
       '<div class="cam-read"></div><div class="cam-hint">' + esc(o.hint || (o.continuous ? "Cada código que leas va a la lista. Sigue abierta hasta que la cierres." : "Apuntá al código de barras")) + '<br><span class="mock">Maqueta: tocá el recuadro para leer</span></div></div>' +
-      '<div class="cam-bottom">' + (o.continuous ? '<div class="cam-log" data-log>' + icon("vibrate", "icon-s") + "Suena o vibra con cada lectura</div>" : "") +
+      '<div class="cam-bottom">' + (o.modes ? '<div class="cam-modes" role="radiogroup" aria-label="Cómo escanear">' + o.modes.map(function (m, i) { return '<button role="radio" aria-checked="' + (i === (o.mode || 0)) + '" data-mode="' + i + '"' + (i === (o.mode || 0) ? ' class="is-on"' : "") + ">" + (m.icon ? icon(m.icon, "icon-s") : "") + m.label + "</button>"; }).join("") + "</div>" : "") +
+      '<div class="cam-log" data-log' + (o.continuous ? "" : " hidden") + ">" + icon("vibrate", "icon-s") + "Suena o vibra con cada lectura</div>" +
       '<label class="search" for="cam-code">' + icon("keyboard", "icon") + '<input id="cam-code" inputmode="numeric" enterkeyhint="go" placeholder="O tipeá el código" autocomplete="off"><button class="in-btn" data-a="type" aria-label="Mandar">' + icon("arrow-right", "icon") + "</button></label>" +
       '<div class="error-text" data-err hidden></div></div></section>');
     layerRoot.appendChild(el);
@@ -728,6 +773,19 @@
       else { showRead(res); if (!(res && res.actions)) setTimeout(function () { api.close("read"); }, 650); }
     }
     $("[data-close]", el).addEventListener("click", function () { api.close("cancel"); });
+    /* Cambiar de forma sin cerrar la cámara: lo leído en la forma anterior se da por cerrado */
+    if (o.modes) {
+      var setMode = function (i) {
+        if (o.onClose && reads) o.onClose("mode", reads);
+        reads = 0; sampleI = 0;
+        var keep = o.modes; ["title", "hint", "continuous", "sample", "onCode", "onClose"].forEach(function (k) { o[k] = keep[i].opts[k]; }); o.modes = keep;
+        $(".cam-top .ttl", el).textContent = o.title || "Escanear";
+        $(".cam-hint", el).firstChild.textContent = o.hint || "";
+        var log = $("[data-log]", el); log.hidden = !o.continuous; log.innerHTML = icon("vibrate", "icon-s") + "Suena o vibra con cada lectura"; paint(log);
+        $$("[data-mode]", el).forEach(function (b) { var on = +b.dataset.mode === i; b.classList.toggle("is-on", on); b.setAttribute("aria-checked", on); });
+      };
+      $$("[data-mode]", el).forEach(function (b) { b.addEventListener("click", function () { if (!b.classList.contains("is-on")) setMode(+b.dataset.mode); }); });
+    }
     $('[data-a="torch"]', el).addEventListener("click", function () { this.classList.toggle("is-on"); });
     $('[data-a="shot"]', el).addEventListener("click", function () { if (!camOn || state.camera === "denied") return; handle(o.sample ? o.sample(sampleI++) : SAMPLE_CODES[sampleI++ % SAMPLE_CODES.length]); });
     function typed() { var v = input.value.trim(); if (!v) return; input.value = ""; input.blur(); handle(v); }

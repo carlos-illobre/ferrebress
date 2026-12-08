@@ -286,6 +286,8 @@
   B.nextExpenseId = function () { return EXP.length + 1000; };
   B.expensesIn = function (from, to) { return EXP.filter(function (e) { return e.date >= from && e.date <= to; }); };
   B.CATEGORIES = ["Sueldos", "Alquiler", "Servicios", "Impuestos", "Flete", "Mantenimiento", "Publicidad", "Otros"];
+  // Estado «?cats=9»: con más de 8 categorías, se eligen de una lista con búsqueda (R14.8)
+  if (new URLSearchParams(location.search).get("cats") === "9") B.CATEGORIES.splice(7, 0, "Seguridad");
 
   /* Lo que se debe a proveedores, a hoy (R15.1, E106, E126). «Vence en 30 días» incluye los 7. */
   B.debtRows = function () {
@@ -320,7 +322,9 @@
   B.delta = deltaHtml;
   B.cmp = function (cur, prev, year, o) {
     o = o || {}; var P = B.compute.last ? B.compute.last.P : periodInfo();
-    return FB.compare([[cur, prev, P.prevShort], P.sameAsYear ? null : [cur, year, P.yearShort]], o.goodUp, B.pct);
+    // 14 · R10.2, en el celular: a la vista, solo la comparación con el período anterior; la del año pasado, al tocar el número
+    return FB.compare([[cur, prev, P.prevShort]], o.goodUp, B.pct) +
+      (P.sameAsYear ? "" : '<div class="kpi-cmp-year" hidden>' + FB.compare([[cur, year, P.yearShort + " (año pasado)"]], o.goodUp, B.pct) + "</div>");
   };
   // El número: se toca y dice de dónde sale (00 · R8.1); si tiene adónde ir, lo dice abajo
   B.kpi = function (o) { return FB.kpi(o); };
@@ -464,7 +468,12 @@
     root.addEventListener("click", function (e) {
       var dl = e.target.closest("[data-download]"); if (dl) { download(dl.closest("[data-table]")); return; }
       var ex = e.target.closest("[data-explain]");
-      if (ex && ex.dataset.explain && explainers[ex.dataset.explain]) { e.stopPropagation(); FB.explain(null, explainers[ex.dataset.explain](B.compute.last)); return; }
+      if (ex && ex.dataset.explain && explainers[ex.dataset.explain]) {
+        e.stopPropagation();
+        var o = explainers[ex.dataset.explain](B.compute.last), card = ex.closest(".kpi"), yr = card && card.querySelector(".kpi-cmp-year");
+        if (yr) o = Object.assign({}, o, { note: (o.note ? o.note + '<div style="height:8px"></div>' : "") + '<div class="t-label" style="margin-bottom:4px">Contra el mismo período del año pasado</div>' + yr.innerHTML });
+        FB.explain(null, o); return;
+      }
       var g = e.target.closest("[data-goto]");
       if (g) { FB.go(g.dataset.goto, "push"); }
     });

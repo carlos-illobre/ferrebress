@@ -125,3 +125,12 @@ button.bz-r:active { background: var(--pressed); }
 .bz-prop .r1 { align-items: flex-start; }
 .bz-prop .r1 .btn { margin: -4px -8px 0 0; flex: none; }
 .bz-prop .r2 .btn { flex: none; }
+
+/* Gastos: la franja de los de todos los meses para confirmar (14 · R14.6) */
+.bz-propstrip { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; text-align: left; font: inherit; color: inherit; cursor: pointer; border-left: 3px solid var(--urgent-text); }
+.bz-propstrip .grow { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.bz-propstrip small { color: var(--text-2); font-size: 13px; }
+.bz-propstrip .chev { transition: transform .2s ease; }
+.bz-propstrip.is-open .chev { transform: rotate(180deg); }
+.bz-propstrip.is-open { margin-bottom: -4px; }
+@media (prefers-reduced-motion: reduce) { .bz-propstrip .chev { transition: none; } }

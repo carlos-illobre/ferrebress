@@ -8,3 +8,8 @@
 .ns-time:first-child { border-top: 0; padding-top: 0; }
 .ns-time .grow { flex: 1; min-width: 0; display: grid; gap: 1px; }
 .ns-time .end { display: grid; justify-items: end; gap: 1px; }
+
+/* Lo elegido en el «…» (rango, motivo) y de qué hora son los números */
+.ns-now { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 2px 0; }
+.ns-now .pill button { display: inline-grid; place-items: center; width: 22px; height: 22px; margin: -4px -6px -4px 2px; border-radius: 50%; }
+.ns-now .t-detail { margin-left: auto; }

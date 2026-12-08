@@ -178,6 +178,19 @@ hace falta decidir nada:
 
 ## El celular
 
+**Carlos aceptó todas las propuestas de esta sección (la opción «a» de cada una), ya están en las
+reglas y la maqueta del celular ya las muestra.** Lo que sigue queda como registro de lo que se
+propuso. Dónde verlas: Recibir arranca en la foto (`receive-goods`); Pedido a proveedor, en cajas
+(`purchase-order?po=0139`); Vender, con cliente, buscador, escanear y cobrar a la vista; las
+pestañas que no entran, en «Más» al final de la tira; Quién hizo qué, con «Actualizar solo» en el
+«…» y la cinta de seis personas más «Otras N»; Anomalías, con la hoja de «Marcar revisada»;
+Duplicados, con las «Claude: puede ser» al final; Lo que no se vendió y Avisos → Todos, con los
+filtros en el «…»; la ficha del cliente, con lo secundario en el «…»; Negocio, con una comparación
+a la vista; «Para el contador», un bloque por comprobante; el cierre, con cinco billetes y «Más
+billetes y monedas»; Gastos, con la franja de los de todos los meses y la lista con búsqueda de las
+categorías (estado `?cats=9`); el conteo, con «Contar escaneando» dentro de «Escanear» y «Revisar y
+cerrar» en el «…» mientras falta contar (estado `?sector=done`, con todo contado).
+
 ### Cómo recorrerlo
 
 1. En el visor (`docs/design/index.html`), elegí cualquier pantalla de un grupo **«Versión 1 · …»**

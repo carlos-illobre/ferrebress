@@ -21,16 +21,15 @@
     { id: "g9", name: "tarugo de nylon 12 mm", code: "", unit: "un.", inCat: false, times: [[1, "17:10", "Lucía Ferreyra", 25, 0, "nowork"], [11, "09:48", "Tomás Rivas", 50, 90, "nowork"]] },
     { id: "g8", name: "cable taller 3x1,5 por metro", code: "", unit: "m", inCat: false, times: [[23, "16:01", "Lucía Ferreyra", 15, 1800, "nowork"]] }
   ];
-  var PERIODS = [["today", "Hoy"], ["week", "Semana"], ["month", "Mes"], ["range", "Rango…"]];
+  var PERIODS = [["today", "Hoy"], ["week", "Semana"], ["month", "Mes"]];
   var S = { period: "month", reason: "all", updated: "12:45", range: "10/11 al 08/12", page: null, pageId: null };
   function daysOf(p) { return p === "today" ? 0 : p === "week" ? 1 : p === "month" ? 7 : 28; } // hoy es martes 08/12
   function dayText(d) { if (d === 0) return "Hoy"; if (d === 1) return "Ayer"; var dt = new Date(2026, 11, 8 - d); return ("0" + dt.getDate()).slice(-2) + "/" + ("0" + (dt.getMonth() + 1)).slice(-2); }
 
   var tpl = document.createElement("template"); tpl.id = "header-actions";
-  tpl.innerHTML = '<button class="btn sm btn-soft" data-a="refresh"><i class="icon-s" data-icon="refresh-cw"></i><span data-upd>Al 12:45</span></button>';
+  tpl.innerHTML = '<button class="btn btn-icon sm btn-soft" data-a="screen-menu" aria-label="Más acciones"><i class="icon" data-icon="ellipsis"></i></button>';
   var main = document.createElement("main"); main.id = "screen";
-  main.innerHTML = '<div class="segmented ns-periods" data-periods role="tablist" aria-label="Período">' + PERIODS.map(function (p) { return '<button data-p="' + p[0] + '">' + p[1] + "</button>"; }).join("") + '</div><div class="asof ns-range" data-range hidden></div>' +
-    '<div class="sc-chips" data-reasons style="margin-top:10px"></div><div data-list></div>';
+  main.innerHTML = '<div class="segmented ns-periods" data-periods role="tablist" aria-label="Período">' + PERIODS.map(function (p) { return '<button data-p="' + p[0] + '">' + p[1] + "</button>"; }).join("") + '</div><div class="ns-now" data-now></div><div data-list></div>';
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(tpl, document.body.firstChild);
 
@@ -51,10 +50,13 @@
   }
   function render() {
     $$("[data-p]").forEach(function (b) { var on = b.dataset.p === S.period; b.classList.toggle("is-selected", on); b.setAttribute("aria-selected", on); });
-    var rg = $("[data-range]"); rg.hidden = S.period !== "range"; rg.textContent = "Del " + S.range;
-    var rs = [["all", "Todos los motivos"]].concat(Object.keys(REASONS).filter(function (k) { return k !== "none"; }).map(function (k) { return [k, REASONS[k]]; })).concat([["none", "Sin motivo"]]);
-    $("[data-reasons]").innerHTML = rs.map(function (r) { return '<button class="chip' + (S.reason === r[0] ? " is-selected" : "") + '" data-r="' + r[0] + '">' + r[1] + "</button>"; }).join("");
-    $$("[data-r]").forEach(function (b) { b.addEventListener("click", function () { S.reason = b.dataset.r; render(); }); });
+    // Lo elegido en el «…» se dice arriba de la lista, con su × para sacarlo
+    var now = [];
+    if (S.period === "range") now.push('<span class="pill pine">' + FB.icon("calendar", "icon-s") + "Del " + S.range + '<button data-x="period" aria-label="Sacar el rango">' + FB.icon("x", "icon-s") + "</button></span>");
+    if (S.reason !== "all") now.push('<span class="pill pine">' + FB.icon("list-filter", "icon-s") + REASONS[S.reason] + '<button data-x="reason" aria-label="Sacar el motivo">' + FB.icon("x", "icon-s") + "</button></span>");
+    now.push('<span class="t-detail">Al ' + S.updated + "</span>");
+    $("[data-now]").innerHTML = now.join(""); FB.decorate($("[data-now]"));
+    $$("[data-x]").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.x === "period") S.period = "month"; else S.reason = "all"; render(); }); });
     var list = groups(), box = $("[data-list]");
     if (!list.length) {
       var other = S.reason !== "all" || S.period !== "month";
@@ -156,8 +158,16 @@
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$;
     $$("[data-p]").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.p === "range") { pickRange(); return; } S.period = b.dataset.p; render(); }); });
-    var r = $('[data-a="refresh"]');
-    r.addEventListener("click", function () { FB.busy(r, 600, "Calculando", function () { S.updated = "12:50"; $("[data-upd]").textContent = "Al 12:50"; render(); FB.toast("Actualizado a las 12:50", { ok: true, ms: 1500 }); }); });
+    $('[data-a="screen-menu"]').addEventListener("click", function () {
+      FB.menu({ title: "Lo que no se vendió", items: [
+        { icon: "calendar", label: "Rango de fechas", sub: S.period === "range" ? "Del " + S.range : "Del día al día", onClick: pickRange },
+        { icon: "list-filter", label: "Motivo", sub: S.reason === "all" ? "Todos" : REASONS[S.reason], onClick: function () {
+          FB.choose({ title: "Motivo", current: S.reason, options: [{ value: "all", label: "Todos los motivos" }].concat(Object.keys(REASONS).filter(function (k) { return k !== "none"; }).map(function (k) { return { value: k, label: REASONS[k] }; })).concat([{ value: "none", label: "Sin motivo" }]),
+            onPick: function (v) { S.reason = v; render(); } });
+        } },
+        { icon: "refresh-cw", label: "Actualizar", sub: "Los números son de las " + S.updated, onClick: function () { FB.toast("Calculando…", { icon: "refresh-cw", ms: 700 }); setTimeout(function () { S.updated = "12:50"; render(); FB.toast("Actualizado a las 12:50", { ok: true, ms: 1500 }); }, 700); } }
+      ] });
+    });
     FB.addState({ id: "notsold", label: "Lo que no se vendió", value: MODE, options: [["list", "Con lo anotado"], ["empty", "No se anotó nada"]], onChange: function (v) { FB.reloadWith("notsold", v); } });
     FB.addState({ id: "open", label: "Abrir", value: Q.get("open") || "", options: [["", "La lista"], ["g1", "Disco de corte · del catálogo"], ["g3", "tarugo nylon · descripción libre"], ["g4", "Cinta métrica · en para comprar"]], onChange: function (v) { FB.reloadWith("open", v); } });
     render();

@@ -41,7 +41,10 @@
   }
 
   /* ---------------- La pista ---------------- */
-  function laneX(id, w) { var i = lanes.indexOf(id), lw = (w - 46) / lanes.length; return 46 + (i + 0.5) * lw; }
+  /* 05 · R4.11: en el celular, como mucho seis columnas; el resto, juntas en «Otras N», que se abre al tocarla */
+  var others = [], othersOpen = false, OTHERS = "__others";
+  function laneOf(id) { return others.indexOf(id) >= 0 && !othersOpen ? OTHERS : id; }
+  function laneX(id, w) { var i = lanes.indexOf(laneOf(id)), lw = (w - 46) / lanes.length; return 46 + (i + 0.5) * lw; }
   function render() {
     acts = A.all.filter(function (a) { return a.off === day; }).sort(function (x, y) { return x.t - y.t; });
     var info = A.dayInfo(day);
@@ -55,14 +58,21 @@
     acts.forEach(function (a) { [a.by, a.to].forEach(function (p) { if (p) count[p] = (count[p] || 0) + 1; }); });
     lanes = Object.keys(count).filter(function (p) { return !A.PEOPLE[p].anon && !A.PEOPLE[p].system; }).sort(function (x, y) { return count[y] - count[x]; });
     ["anon", "system"].forEach(function (p) { if (count[p]) lanes.push(p); });
-    if (focus && lanes.indexOf(focus) < 0) focus = null;
+    var all = lanes.slice().sort(function (x, y) { return count[y] - count[x]; });
+    others = all.length > 6 ? all.slice(6) : [];
+    if (others.length && !othersOpen) lanes = lanes.filter(function (p) { return others.indexOf(p) < 0; }).concat([OTHERS]);
+    if (focus && lanes.indexOf(focus) < 0 && others.indexOf(focus) < 0) focus = null;
     $(".tp-lanes").style.visibility = acts.length ? "" : "hidden";
     $(".tp-lanes .who").style.gridTemplateColumns = "repeat(" + Math.max(1, lanes.length) + ", 1fr)";
     $(".tp-lanes").style.gridTemplateColumns = "46px 1fr";
     $("[data-lanes]").innerHTML = lanes.map(function (p) {
+      if (p === OTHERS) return '<button class="tp-lane-h tp-others" data-others aria-label="Abrir las otras ' + others.length + '"><span class="avatar">+' + others.length + '</span><span class="nm">Otras ' + others.length + "</span></button>";
       var P = A.PEOPLE[p];
       return '<button class="tp-lane-h' + (focus === p ? " is-focus" : "") + '" data-lane="' + p + '" aria-pressed="' + (focus === p) + '" aria-label="Solo ' + esc(P.name) + '"><span class="avatar ' + (P.system ? "sys" : P.anon ? "anon" : P.off ? "off" : "pine") + '">' + initials(p) + '</span><span class="nm">' + esc(shortName(p)) + "</span></button>";
     }).join("");
+    if (othersOpen && others.length) $("[data-lanes]").insertAdjacentHTML("beforeend", "");
+    var jb = $(".tp-join"); if (jb) jb.remove();
+    if (othersOpen && others.length) $(".tp-lanes").insertAdjacentHTML("afterend", '<button class="btn sm tp-join" data-join>' + FB.icon("layers", "icon-s") + "Juntar las otras " + others.length + "</button>");
     $(".tp").classList.toggle("has-focus", !!focus);
     $("[data-focus-slot]").innerHTML = "";
     // Las alturas: el tiempo de arriba hacia abajo, sin que dos acciones se pisen; los huecos largos se dicen
@@ -175,6 +185,10 @@
     document.addEventListener("click", function (e) {
       if (e.target.closest(".layer-root")) return;
       var d = e.target.closest("[data-day]"); if (d) { setDay(+d.dataset.day); return; }
+      var ot = e.target.closest("[data-others]");
+      if (ot) { stop(); var k0 = cur; othersOpen = true; cur = null; render(); if (k0) goTo(k0, false); FB.toast("Las otras " + others.length + ", una por columna. Tocá «Juntar» para volver a seis", { icon: "users", ms: 2600 }); return; }
+      var jn = e.target.closest("[data-join]");
+      if (jn) { stop(); var k1 = cur; othersOpen = false; cur = null; render(); if (k1) goTo(k1, false); return; }
       var ln = e.target.closest("[data-lane]");
       if (ln) {
         stop(); var k = cur, who = ln.dataset.lane;

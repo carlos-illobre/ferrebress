@@ -34,10 +34,10 @@
     S.sup = FIX.sup; S.doc = FIX.type; S.number = FIX.number; S.date = FIX.date + "/2026"; S.other = FIX.other; S.typedTotal = FIX.total;
     S.lines = FIX.lines.map(function (l) { return line(l.pid, { got: String(l.got), price: l.price, notOrdered: l.notOrdered, was: l.got }); });
   }
-  /* Los pasos: corregir una compra no lleva foto (ya está cargada) */
-  var STEPS = [["sup", "De quién es"], ["photo", "La foto"], ["doc", "El comprobante"], ["lines", "Lo que llegó"], ["scan", "Escanear"], ["confirm", "Confirmar"]].filter(function (s) { return !(FIX && s[0] === "photo"); });
+  /* Los pasos (11 · R5.13): primero la foto, de la que sale el proveedor; sin foto, se elige. Corregir una compra no lleva foto */
+  var STEPS = [["photo", "La foto"], ["sup", "De quién es"], ["doc", "El comprobante"], ["lines", "Lo que llegó"], ["scan", "Escanear"], ["confirm", "Confirmar"]].filter(function (s) { return !(FIX && s[0] === "photo"); });
   function stepIndex(id) { for (var i = 0; i < STEPS.length; i++) if (STEPS[i][0] === id) return i; return 0; }
-  S.step = stepIndex(D.q.get("resume") || mode === "photo" ? "lines" : FIX ? "doc" : ORDER ? "photo" : "sup");
+  S.step = stepIndex(D.q.get("resume") || mode === "photo" ? "lines" : FIX ? "doc" : "photo");
   if (D.q.get("resume")) S.cur = 2;
   if (FIX) { document.body.dataset.title = "Corregir la compra"; document.body.dataset.back = "Compra|purchase"; }
 
@@ -49,6 +49,7 @@
   function P(l) { return l.pid ? D.anyProd(l.pid) : null; }
   function supOf() { return D.sup(S.sup) || S.newSup; }
   function num(v) { if (v === "" || v == null) return 0; var n = parseFloat(String(v).replace(/\./g, "").replace(",", ".")); return isNaN(n) ? 0 : n; }
+  function boxW(p, c) { return p.boxName ? p.boxName + (c === 1 ? "" : "s") : c === 1 ? "caja" : "cajas"; }
   function fmtQ(n) { return String(Math.round(n * 100) / 100).replace(".", ","); }
   function net() { return S.lines.reduce(function (a, l) { return a + (l.price || 0) * num(l.got); }, 0); }
   function vat() { return Math.round(net() * 0.21); }
@@ -68,7 +69,7 @@
   }
   function stepsMenu() {
     FB.menu({ title: "Ir a un paso", subtitle: S.sup ? supOf().name : "Recibir mercadería", items: STEPS.map(function (s, i) {
-      return { icon: i < S.step ? "circle-check" : i === S.step ? "circle-dot" : "circle", label: (i + 1) + ". " + s[1], disabled: !S.sup && i > 1, why: !S.sup && i > 1 ? "Primero, de quién es" : null, onClick: function () { go(i); } };
+      return { icon: i < S.step ? "circle-check" : i === S.step ? "circle-dot" : "circle", label: (i + 1) + ". " + s[1], disabled: !S.sup && i > stepIndex("sup"), why: !S.sup && i > stepIndex("sup") ? "Primero, de quién es" : null, onClick: function () { go(i); } };
     }) });
   }
   function go(i, cur) {
@@ -88,9 +89,8 @@
         (FIX ? '<div class="notice info">' + FB.icon("pencil", "icon") + '<div class="grow">La recibió ' + D.person(FIX.by).name.split(" ")[0] + " el " + FIX.date + ". Antes de confirmar ves lo que cambia en el stock y en la deuda.</div></div>" : "") + "</section>";
     }
     var t = D.norm(S.supText), hits = D.suppliers.filter(function (s) { return !t || D.norm(s.name).indexOf(t) >= 0; }), exact = t && D.suppliers.filter(function (s) { return D.norm(s.name) === t; })[0];
-    var photoOk = !off() && photoMode !== "limit" && photoMode !== "nokey";
-    return (photoOk ? '<button class="card rg-shortcut" data-act="photofirst"><span class="tile action">' + FB.icon("camera", "icon") + '</span><span class="grow"><span class="t-row">Sacá la foto primero</span><span class="t-detail">El proveedor, el comprobante y los renglones salen de ahí</span></span>' + FB.icon("chevron-right", "icon chev") + "</button>" : "") +
-      '<div class="field rg-supfind"><label for="rg-sup">O elegí el proveedor</label><label class="search" for="rg-sup"><i class="icon" data-icon="search"></i><input id="rg-sup" value="' + FB.esc(S.supText) + '" placeholder="Buscalo o escribí uno nuevo" autocomplete="off" enterkeyhint="search"></label>' +
+    return '<p class="t-detail" style="margin:0 2px 10px">Sin foto, elegí de quién es.</p>' +
+      '<div class="field rg-supfind"><label for="rg-sup">El proveedor</label><label class="search" for="rg-sup"><i class="icon" data-icon="search"></i><input id="rg-sup" value="' + FB.esc(S.supText) + '" placeholder="Buscalo o escribí uno nuevo" autocomplete="off" enterkeyhint="search"></label>' +
       (exact ? '<div class="error-text">' + FB.icon("circle-alert", "icon-s") + "«" + FB.esc(exact.name) + "» ya existe: elegilo de la lista.</div>" : "") + "</div>" +
       '<div class="opts">' + hits.map(function (s) { return '<button class="opt" data-sup="' + s.id + '"><span class="tile">' + FB.icon("truck", "icon") + '</span><span class="grow"><span class="t-row">' + s.name + '</span><span class="t-detail">' + s.phone + " · " + D.termLabel(s.term) + "</span></span></button>"; }).join("") +
       (S.supText && !exact ? '<button class="opt" data-newsup><span class="tile action">' + FB.icon("user-plus", "icon") + '</span><span class="grow"><span class="t-row">Dar de alta «' + FB.esc(S.supText) + '»</span><span class="t-detail">Proveedor nuevo, de contado. Su ficha se completa después.</span></span></button>' : "") + "</div>";
@@ -103,7 +103,7 @@
     if (S.photos) return '<section class="card rg-card"><div class="rg-photos">' + Array.apply(null, { length: S.photos }).map(function (_, i) { return '<span class="rg-shot sm">' + FB.icon("file-text", "icon-l") + "<small>Foto " + (i + 1) + "</small></span>"; }).join("") + "</div>" +
       '<div class="t-row">' + (S.photos === 1 ? "Una foto leída" : S.photos + " fotos del mismo comprobante") + '</div><div class="t-detail">Lo que no se reconoció queda marcado en los renglones: revisalo antes de confirmar.</div>' +
       '<button class="btn block" data-act="morephoto">' + FB.icon("camera", "icon-s") + "Sumar otra foto del mismo</button></section>";
-    return '<section class="card rg-card rg-photo"><div class="rg-shot">' + FB.icon("receipt", "icon-xl") + '</div><p class="t-detail" style="margin:0;text-align:center">Lee el proveedor, el comprobante, los renglones y los totales. Es opcional.</p>' +
+    return '<section class="card rg-card rg-photo"><div class="rg-shot">' + FB.icon("receipt", "icon-xl") + '</div><p class="t-detail" style="margin:0;text-align:center">De ahí salen el proveedor, el comprobante, los renglones y los totales. Es opcional: sin foto, elegís el proveedor.</p>' +
       (S.photoErr ? '<div class="notice error">' + FB.icon("circle-alert", "icon") + '<div class="grow">' + S.photoErr + "</div></div>" : why ? '<div class="notice">' + FB.icon(off() ? "wifi-off" : "info", "icon") + '<div class="grow">' + why + "</div></div>" : "") +
       '<button class="btn btn-dark lg block" data-act="camera"' + (why ? " disabled" : "") + ">" + FB.icon("camera", "icon") + 'Sacar foto</button><button class="btn block" data-act="gallery"' + (why ? " disabled" : "") + ">" + FB.icon("image", "icon-s") + "Galería o PDF</button></section>";
   }
@@ -120,7 +120,7 @@
           if (photoMode === "fail") { S.photoErr = "No se pudo leer: salió movida o no se ve entero. Probá con otra o cargalo a mano."; renderBody(); renderBar(); FB.vibrate([10, 40, 10]); return; }
           var had = S.photos; loadPhoto(); S.photos = had + 1; FB.vibrate(12);
           FB.toast("Se leyó: " + supOf().name + ", " + S.lines.length + " renglones", { ok: true });
-          go(stepIndex("doc"));
+          go(stepIndex("sup"));
         }, 350);
       }
     }, 450);
@@ -176,7 +176,9 @@
     if (!S.lines.length) return '<section class="card">' + PD.empty("package-plus", "Todavía no hay renglones", "Escaneá o buscá lo que llegó, o sacale la foto al comprobante.") + "</section>" + addButtons();
     if (S.cur >= S.lines.length) S.cur = S.lines.length - 1;
     var i = S.cur, l = S.lines[i], p = P(l), sec = p ? D.sector(l.sector) : null, unit = p ? p.unit : "un.";
-    var boxes = p && p.box && num(l.got) && num(l.got) % p.box === 0 ? num(l.got) / p.box + (num(l.got) / p.box === 1 ? " caja" : " cajas") + " de " + p.box : "";
+    if (p && p.box && l.inUnits === undefined) l.inUnits = !!(num(l.got) % p.box || num(l.broken) % p.box);
+    var bx = !!(p && p.box && !l.inUnits), inBx = function (v) { return v === "" ? "" : fmtQ(num(v) / p.box); };
+    var nb = bx ? num(l.got) / p.box : 0;
     var html = '<div class="rg-nav"><button class="btn btn-icon btn-soft" data-act="prev"' + (i ? "" : " disabled") + ' aria-label="Renglón anterior">' + FB.icon("chevron-left", "icon") + '</button><button class="rg-pos" data-act="all"><span class="t-row">Renglón ' + (i + 1) + " de " + S.lines.length + '</span><span class="t-detail">' + S.lines.filter(function (x) { return num(x.got) > 0; }).length + " con cantidad · ver todos</span></button>" +
       '<button class="btn btn-icon btn-soft" data-act="next"' + (i < S.lines.length - 1 ? "" : " disabled") + ' aria-label="Renglón siguiente">' + FB.icon("chevron-right", "icon") + "</button></div>";
     html += '<section class="card rg-card rg-line' + (l.fresh ? " dp-row is-fresh" : "") + '" data-line="' + i + '">' +
@@ -186,10 +188,12 @@
       (lineMarks(l, p) ? '<div class="pills">' + lineMarks(l, p) + "</div>" : "") +
       (l.pick ? '<div class="notice error">' + FB.icon("circle-help", "icon") + '<div class="grow">La foto dice «' + FB.esc(l.desc) + '». ¿Qué producto es?<div class="actions"><button class="btn sm btn-dark" data-act="pick">Elegir el producto</button><button class="btn sm" data-act="nop">Dejarlo sin producto</button></div></div></div>' : "") +
       (ORDER && l.ordered ? '<dl class="facts rg-facts"><dt>Pedido</dt><dd class="num">' + FB.qty(l.ordered, unit) + "</dd><dt>Falta</dt><dd class=\"num\">" + FB.qty(l.missing, unit) + "</dd></dl>" : "") +
-      '<div class="field"><label for="rg-got">Llegó</label><div class="qty-big rg-qty"><button class="btn btn-soft btn-icon lg" data-step="got:-1" aria-label="Menos">' + FB.icon("minus", "icon") + '</button><input id="rg-got" class="input num' + (l.errGot ? " is-invalid" : "") + '" data-q="got" inputmode="decimal" value="' + l.got + '" placeholder="0" aria-label="Cuánto llegó"><span class="unit">' + unit + '</span><button class="btn btn-soft btn-icon lg" data-step="got:1" aria-label="Más">' + FB.icon("plus", "icon") + "</button></div>" +
-      (l.errGot ? '<div class="error-text">' + FB.icon("circle-alert", "icon-s") + l.errGot + "</div>" : boxes ? '<div class="help">' + boxes + (p.box ? " · + y − suman de a caja" : "") + "</div>" : p && p.box ? '<div class="help">Viene de a ' + p.box + ": + y − suman de a caja</div>" : "") + "</div>" +
-      '<div class="rg-row2"><div class="field"><label for="rg-broken">Roto</label><div class="qty rg-broken"><button data-step="broken:-1" aria-label="Menos">' + FB.icon("minus", "icon-s") + '</button><input id="rg-broken" class="num" data-q="broken" inputmode="decimal" value="' + l.broken + '" placeholder="0" aria-label="Cuánto llegó roto"><button data-step="broken:1" aria-label="Más">' + FB.icon("plus", "icon-s") + "</button></div>" +
-      (l.errBroken ? '<div class="error-text">' + FB.icon("circle-alert", "icon-s") + l.errBroken + "</div>" : num(l.broken) ? '<div class="help">Va a «Fallados»</div>' : "") + "</div>" +
+      '<div class="field"><label for="rg-got">Llegó</label><div class="qty-big rg-qty"><button class="btn btn-soft btn-icon lg" data-step="got:-1" aria-label="Menos">' + FB.icon("minus", "icon") + '</button><input id="rg-got" class="input num' + (l.errGot ? " is-invalid" : "") + '" data-q="got" inputmode="' + (bx ? "numeric" : "decimal") + '" value="' + (bx ? inBx(l.got) : l.got) + '" placeholder="0" aria-label="' + (bx ? "Cuántas cajas llegaron" : "Cuánto llegó") + '"><span class="unit">' + (bx ? boxW(p, nb) : unit) + "</span>" + '<button class="btn btn-soft btn-icon lg" data-step="got:1" aria-label="Más">' + FB.icon("plus", "icon") + "</button></div>" +
+      (l.errGot ? '<div class="error-text">' + FB.icon("circle-alert", "icon-s") + l.errGot + "</div>" : "") +
+      (bx ? '<div class="help rg-units">' + (num(l.got) ? "<b>" + FB.qty(num(l.got), unit) + "</b> · " + boxW(p, 2) + " de " + p.box : boxW(p, 2).replace(/^./, function (c) { return c.toUpperCase(); }) + " de " + p.box + ": + y − suman de a una") + '<button class="btn sm btn-plain" data-act="tounits">Llegó suelto</button></div>' :
+        p && p.box ? '<div class="help rg-units">En ' + unit + " (viene de a " + p.box + ")" + (num(l.got) % p.box || num(l.broken) % p.box ? "" : '<button class="btn sm btn-plain" data-act="toboxes">En cajas</button>') + "</div>" : "") + "</div>" +
+      '<div class="rg-row2"><div class="field"><label for="rg-broken">Roto</label><div class="qty rg-broken"><button data-step="broken:-1" aria-label="Menos">' + FB.icon("minus", "icon-s") + '</button><input id="rg-broken" class="num" data-q="broken" inputmode="decimal" value="' + (bx ? inBx(l.broken) : l.broken) + '" placeholder="0" aria-label="' + (bx ? "Cuántas cajas llegaron rotas" : "Cuánto llegó roto") + '"><button data-step="broken:1" aria-label="Más">' + FB.icon("plus", "icon-s") + "</button></div>" +
+      (l.errBroken ? '<div class="error-text">' + FB.icon("circle-alert", "icon-s") + l.errBroken + "</div>" : num(l.broken) ? '<div class="help">' + (bx ? FB.qty(num(l.broken), unit) + " a «Fallados»" : "Va a «Fallados»") + "</div>" : bx ? '<div class="help">En cajas</div>' : "") + "</div>" +
       (costs() ? '<div class="field"><label for="rg-price">Precio c/u</label><div class="input-group"><span class="affix">$</span><input id="rg-price" class="input num" inputmode="decimal" data-price value="' + (l.price ? FB.thousands(l.price) : "") + '" placeholder="0"></div>' + (p && p.cost ? '<div class="help">Lista ' + PD.cents(p.cost) + (S.disc ? " · con desc. " + PD.cents(cmp(l)) : "") + "</div>" : "") + "</div>" : "") + "</div>" +
       (p ? '<button class="st-row rg-sector" data-act="sector"><span class="lbl">Sector</span><span class="val">' + (sec ? sec.name : '<span class="pill outline">Sin sector · elegir</span>') + "</span>" + FB.icon("chevron-right", "icon-s chev") + "</button>" : "") +
       "</section>" + addButtons();
@@ -228,16 +232,17 @@
   function setQ(key, v) {
     var l = S.lines[S.cur], p = P(l), unit = p ? p.unit : "un.", ek = key === "got" ? "errGot" : "errBroken";
     if (String(v).trim() === "") { l[key] = ""; l[ek] = null; renderBody(); renderBar(); return; }
-    var r = D.parseQty(v, unit);
+    var bx = p && p.box && !l.inUnits;
+    var r = bx ? (function () { var n = Number(String(v).replace(",", ".")); return isNaN(n) || n < 0 ? { error: "Va un número de cajas." } : n % 1 ? { error: "En cajas enteras. Si llegó una abierta, tocá «Llegó suelto»." } : { value: n * p.box }; })() : D.parseQty(v, unit);
     if (r.error) { l[ek] = r.error; renderBody(); return; }
     if (key === "broken" && r.value > num(l.got)) { l[ek] = "Lo roto no puede ser más de lo que llegó."; renderBody(); return; }
     l[ek] = null; l[key] = fmtQ(r.value); renderBody(); renderBar();
   }
   function stepQ(key, dir) {
-    var l = S.lines[S.cur], p = P(l), st = key === "got" && p && p.box ? p.box : p ? Math.pow(10, -D.dec(p.unit)) : 1;
+    var l = S.lines[S.cur], p = P(l), bx = p && p.box && !l.inUnits, st = bx ? p.box : p ? Math.pow(10, -D.dec(p.unit)) : 1;
     var n = Math.max(0, Math.round((num(l[key]) + dir * st) * 100) / 100);
     if (key === "broken" && n > num(l.got)) { FB.vibrate([10, 40, 10]); return; }
-    FB.vibrate(8); setQ(key, n ? fmtQ(n) : "");
+    FB.vibrate(8); setQ(key, n ? (bx ? fmtQ(n / p.box) : fmtQ(n)) : "");
   }
   function pickSector(l) {
     PD.pickSector({ title: "El sector de este producto", subtitle: P(l).desc, intro: "Se guarda en la ficha del producto. No hace falta otro permiso.", current: l.sector || "", onPick: function (s2) { l.sector = s2 ? s2.id : null; renderBody(); FB.toast(s2 ? "Va a " + s2.name : "Quedó «Sin sector»", { ok: true }); } });
@@ -331,7 +336,8 @@
   }
   function blockOf() {
     var m = summary();
-    return m.pick.length ? "Falta elegir el producto de " + (m.pick.length === 1 ? "un renglón" : m.pick.length + " renglones") + " (o dejarlo sin producto)." : !S.lines.length ? "Sumá al menos un renglón." : S.lines.some(function (l) { return l.errGot || l.errBroken; }) ? "Hay una cantidad mal escrita." : null;
+    return m.pick.length ? "Falta elegir el producto de " + (m.pick.length === 1 ? "un renglón" : m.pick.length + " renglones") + " (o dejarlo sin producto)." : S.lines.some(function (l) { return l.errGot || l.errBroken; }) ? "Hay una cantidad mal escrita." :
+      !S.lines.some(function (l) { return (l.pid && num(l.got) > 0) || (!l.pid && !l.pick); }) ? "No hay nada para recibir: cargá cuánto llegó de al menos un producto." : null;
   }
   function total() { return S.typedTotal != null ? S.typedTotal : computed(); }
   function confirmLabel() {
@@ -383,8 +389,8 @@
     else {
       var back = S.step ? '<button class="btn btn-icon lg rg-back" data-act="prevstep" aria-label="Paso anterior">' + FB.icon("arrow-left", "icon") + "</button>" : "";
       var label, dis = false, act = "nextstep", primary = true;
-      if (id === "sup") { label = "Siguiente: la foto"; dis = !S.sup; }
-      else if (id === "photo") { label = S.photos ? "Siguiente: el comprobante" : "Seguir a mano"; dis = !!S.reading; primary = !!S.photos || !!(S.photoErr || off() || photoMode === "limit" || photoMode === "nokey"); }
+      if (id === "sup") { label = "Siguiente: el comprobante"; dis = !S.sup; }
+      else if (id === "photo") { label = S.photos || S.sup ? "Siguiente: de quién es" : "Seguir a mano"; dis = !!S.reading; primary = !!S.photos || !!(S.photoErr || off() || photoMode === "limit" || photoMode === "nokey"); }
       else if (id === "doc") label = "Siguiente: lo que llegó";
       else if (id === "lines") { var last = S.cur >= S.lines.length - 1; label = last || !S.lines.length ? "Siguiente: escanear" : "Siguiente renglón"; act = last || !S.lines.length ? "nextstep" : "nextline"; }
       else if (id === "scan") label = "Siguiente: confirmar";
@@ -420,7 +426,8 @@
     $$("[data-sup]", m).forEach(function (x) { x.addEventListener("click", function () { S.sup = x.dataset.sup; S.supText = ""; renderSteps(); renderBody(); renderBar(); FB.vibrate(8); }); });
     if ((b = $("[data-newsup]", m))) b.addEventListener("click", function () { S.newSup = { id: "new", name: S.supText, phone: "sin teléfono", term: 0 }; S.sup = "new"; S.supText = ""; render(); FB.toast("Diste de alta a " + FB.esc(S.newSup.name), { ok: true }); });
     if ((b = $('[data-act="chsup"]', m))) b.addEventListener("click", function () { S.sup = null; S.newSup = null; render(); });
-    if ((b = $('[data-act="photofirst"]', m))) b.addEventListener("click", function () { go(stepIndex("photo")); setTimeout(camera, 320); });
+    if ((b = $('[data-act="tounits"]', m))) b.addEventListener("click", function () { S.lines[S.cur].inUnits = true; renderBody(); FB.toast("El renglón pasó a " + P(S.lines[S.cur]).unit + ": cargá cuántas llegaron", { icon: "info" }); });
+    if ((b = $('[data-act="toboxes"]', m))) b.addEventListener("click", function () { S.lines[S.cur].inUnits = false; renderBody(); });
     $$("[data-useorder]", m).forEach(function (x) { x.addEventListener("click", function () { location.href = "index.html?rg=order&po=" + x.dataset.useorder; }); });
     if ((b = $('[data-act="camera"]', m))) b.addEventListener("click", camera);
     if ((b = $('[data-act="gallery"]', m))) b.addEventListener("click", function () { if (!FB.offline()) readPhoto(); });

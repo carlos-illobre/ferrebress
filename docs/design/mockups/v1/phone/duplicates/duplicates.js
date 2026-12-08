@@ -41,6 +41,8 @@
   function P(id) { return CAT.PROD[id]; }
   function pending() {
     return SUGG.filter(function (s) { return P(s.a) && P(s.b); }).sort(function (x, y) {
+      // 07, en el celular: las «Claude: puede ser» van al final de la cola, aun después de las dejadas para después
+      if ((x.motive === "maybe") !== (y.motive === "maybe")) return x.motive === "maybe" ? 1 : -1;
       var lx = S.later.indexOf(x.id), ly = S.later.indexOf(y.id);
       if ((lx >= 0) !== (ly >= 0)) return lx >= 0 ? 1 : -1;
       if (lx >= 0) return lx - ly;
@@ -107,6 +109,8 @@
       (a.unit !== b.unit ? '<div class="notice urgent" style="margin-top:12px">' + FB.icon("circle-alert", "icon-s") + '<span class="grow">Tienen distinta unidad (' + a.unit + " y " + b.unit + "): para unirlos hay que igualarla en una de las fichas.</span></div>" : "");
   }
   var CMP_FOOT = '<div class="foot-stack" style="gap:8px"><button class="btn btn-primary lg" data-ans="same">' + '<i class="icon-s" data-icon="merge"></i>Es el mismo</button><div class="foot-row"><button class="btn lg" data-ans="different"><i class="icon-s" data-icon="equal-not"></i>Son distintos</button><button class="btn lg" data-ans="later"><i class="icon-s" data-icon="clock"></i>Después</button></div></div>';
+  // «Claude: puede ser»: «Después» es el botón principal (es fácil equivocarse comparando en el teléfono)
+  var CMP_FOOT_MAYBE = '<div class="foot-stack" style="gap:8px"><button class="btn btn-primary lg" data-ans="later"><i class="icon-s" data-icon="clock"></i>Después</button><div class="foot-row"><button class="btn lg" data-ans="different"><i class="icon-s" data-icon="equal-not"></i>Son distintos</button><button class="btn lg" data-ans="same"><i class="icon-s" data-icon="merge"></i>Es el mismo</button></div></div>';
   function openCmp(id) {
     var s = SUGG.filter(function (x) { return x.id === id; })[0]; if (!s) return;
     cmp = FB.page({ title: "La sugerencia", back: "Duplicados", body: "", foot: CMP_FOOT, onClose: function () { cmp = null; } });
@@ -116,7 +120,9 @@
     cmp.foot.addEventListener("click", function (e) { var b = e.target.closest("[data-ans]"); if (b) answer(b.dataset.ans); });
     cmp.body.addEventListener("click", function (e) { var b = e.target.closest("[data-see]"); if (b) FB.go("products", "push", "p=" + b.dataset.see); });
   }
-  function drawCmp() { if (!cmp) return; var s = current(); if (!s) { cmp.close("done"); return; } cmp.body.innerHTML = cmpBody(s); cmp.body.scrollTop = 0; FB.decorate(cmp.body); }
+  function drawCmp() { if (!cmp) return; var s = current(); if (!s) { cmp.close("done"); return; }
+    var ft = s.motive === "maybe" ? CMP_FOOT_MAYBE : CMP_FOOT; if (cmp.foot.dataset.kind !== s.motive) { cmp.foot.innerHTML = ft; cmp.foot.dataset.kind = s.motive; FB.decorate(cmp.foot); }
+    cmp.body.innerHTML = cmpBody(s); cmp.body.scrollTop = 0; FB.decorate(cmp.body); }
   function current() { return cmp ? SUGG.filter(function (x) { return x.id === cmp.sid; })[0] : null; }
   function nextAfter(id) { var r = shown(), i = r.map(function (x) { return x.id; }).indexOf(id); var n = r[i + 1] || r[i - 1]; return n && n.id !== id ? n.id : null; }
   // Pasar a la próxima sin salir de la comparación; si no queda ninguna, vuelve a la lista

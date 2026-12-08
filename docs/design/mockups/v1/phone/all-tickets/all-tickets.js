@@ -14,12 +14,16 @@
   var TYPES = [["", "Los dos tipos"], ["bug", "Algo anda mal"], ["idea", "Quiero una mejora"]];
   var STATES = [["", "Sin terminar"], ["new", "Nuevo"], ["seen", "Visto"], ["plan", "En el plan"], ["done", "Resuelto"], ["wont", "No se hace"], ["merged", "Unidos a otro"]];
 
+  // 12 · R6.2, en el celular: los filtros van en el «…» de la pantalla; a la vista, los tres números
+  var tpl = document.createElement("template"); tpl.id = "header-actions";
+  tpl.innerHTML = '<button class="btn btn-icon sm btn-soft" data-act="screen-menu" aria-label="Filtros y más"><i class="icon" data-icon="ellipsis"></i></button>';
   var bar = document.createElement("template"); bar.id = "action-bar";
   bar.innerHTML = '<div class="bar-row" data-bar></div>';
   var main = document.createElement("main"); main.id = "screen";
   main.innerHTML = '<div class="stats pl-stats at-stats"></div><div class="pl-chips at-filters"></div><div class="tk-sum at-count"></div><div class="at-list"></div>';
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(bar, document.body.firstChild);
+  document.body.insertBefore(tpl, document.body.firstChild);
 
   function base(t) {
     if (F.state) return F.state === "merged" ? !!t.mergedInto : t.state === F.state && !t.mergedInto;
@@ -47,12 +51,14 @@
     var open = DATA.filter(function (t) { return !t.mergedInto && t.state !== "done" && t.state !== "wont"; });
     $(".at-stats").innerHTML = [["new", "Nuevos", "urgent", open.filter(function (t) { return t.state === "new"; }).length], ["blocks", "Frenan el trabajo", "error", open.filter(function (t) { return t.blocks; }).length], ["unread", "Mensaje sin abrir", "", open.filter(function (t) { return t.unread; }).length]]
       .map(function (x) { return '<button class="stat ' + (x[3] ? x[2] : "") + (F.stat === x[0] ? " is-selected" : "") + '" data-stat="' + x[0] + '" aria-pressed="' + (F.stat === x[0]) + '"><span class="label">' + x[1] + '</span><span class="value num">' + x[3] + "</span></button>"; }).join("");
-    $(".at-filters").innerHTML =
-      '<button class="chip' + (F.type ? " is-selected" : "") + '" data-filter="type">' + label(TYPES, F.type) + FB.icon("chevron-down", "icon-s") + "</button>" +
-      '<button class="chip' + (F.state ? " is-selected" : "") + '" data-filter="state">' + label(STATES, F.state) + FB.icon("chevron-down", "icon-s") + "</button>" +
-      '<button class="chip' + (F.who ? " is-selected" : "") + '" data-filter="who">' + (F.who ? esc(TK.P[F.who]) : "Todas las personas") + FB.icon("chevron-down", "icon-s") + "</button>" +
-      '<button class="chip' + (F.blocks ? " is-selected" : "") + '" data-filter="blocks" aria-pressed="' + F.blocks + '">' + FB.icon("hand", "icon-s") + "Me frena el trabajo</button>" +
-      (anyFilter() ? '<button class="chip" data-act="reset">' + FB.icon("x", "icon-s") + "Sacar los filtros</button>" : "");
+    // Los filtros elegidos en el «…» se dicen arriba de la lista; cada uno con su × para sacarlo
+    var on = [];
+    if (F.type) on.push(["type", label(TYPES, F.type)]);
+    if (F.state) on.push(["state", label(STATES, F.state)]);
+    if (F.who) on.push(["who", esc(TK.P[F.who])]);
+    if (F.blocks) on.push(["blocks", "Me frena el trabajo"]);
+    $(".at-filters").innerHTML = on.map(function (x) { return '<span class="pill pine">' + x[1] + '<button data-unf="' + x[0] + '" aria-label="Sacar el filtro">' + FB.icon("x", "icon-s") + "</button></span>"; }).join("");
+    $(".at-filters").hidden = !on.length;
     var l = list(), box = $(".at-list");
     $(".at-count").textContent = l.length ? l.length + (l.length === 1 ? " aviso" : " avisos") + (F.state ? "" : " sin terminar") + (picking ? " · tocá para elegir" : "") : "";
     if (!l.length) {
@@ -66,7 +72,7 @@
           '<div class="text">' + esc(t.text) + '</div><div class="sub"><span class="tk-type ' + t.type + '">' + FB.icon(TK.typeIcon(t.type), "icon-s") + TK.typeName(t.type) + "</span>" + (t.blocks ? '<span class="blocks">' + FB.icon("hand", "icon-s") + "Me frena</span>" : "") + "<span>· " + esc(TK.P[t.by]) + " · " + t.when + "</span></div></div>" + (picking ? "" : FB.icon("chevron-right", "icon-s")) + "</button>";
       }).join("") + "</div>" + (l.length > shown ? '<div class="at-more"><button class="btn" data-act="more">Ver ' + Math.min(PAGE, l.length - shown) + " más · quedan " + (l.length - shown) + "</button></div>" : "");
     }
-    FB.decorate($("#screen"));
+    FB.decorate($(".screen"));
     renderBar();
   }
   function renderBar() {
@@ -78,6 +84,16 @@
   function filterSheet(k) {
     var opts = k === "type" ? TYPES : k === "state" ? STATES : [["", "Todas las personas"]].concat(people());
     FB.menu({ title: k === "type" ? "Tipo" : k === "state" ? "Estado" : "Persona", items: opts.map(function (o) { return { icon: F[k] === o[0] ? "check" : "", label: esc(o[1]), onClick: function () { F[k] = o[0]; shown = PAGE; render(); } }; }) });
+  }
+  function screenMenu() {
+    FB.menu({ title: "Todos", subtitle: "Los filtros se combinan", items: [
+      { icon: "tag", label: "Tipo", sub: label(TYPES, F.type), onClick: function () { filterSheet("type"); } },
+      { icon: "circle-dot", label: "Estado", sub: label(STATES, F.state), onClick: function () { filterSheet("state"); } },
+      { icon: "user-round", label: "Persona", sub: F.who ? esc(TK.P[F.who]) : "Todas las personas", onClick: function () { filterSheet("who"); } },
+      { icon: "hand", label: "Me frena el trabajo", sub: F.blocks ? "Solo esos" : "Todos", end: '<span class="switch' + (F.blocks ? " is-on" : "") + '"></span>', onClick: function () { F.blocks = !F.blocks; shown = PAGE; render(); } },
+      anyFilter() ? "sep" : null,
+      anyFilter() ? { icon: "x", label: "Sacar los filtros", onClick: function () { F = { type: "", state: "", who: "", blocks: false, stat: "" }; shown = PAGE; render(); } } : null
+    ] });
   }
   function open(n) { var t = TK.get(n); if (t.state === "new") t.state = "seen"; FB.go("ticket", "push", "from=all&n=" + n); }
   function download() {
@@ -97,10 +113,12 @@
     document.addEventListener("click", function (e) {
       if (e.target.closest(".mock-states")) return;
       var s = e.target.closest("[data-stat]"); if (s) { F.stat = F.stat === s.dataset.stat ? "" : s.dataset.stat; shown = PAGE; render(); return; }
+      var u = e.target.closest("[data-unf]"); if (u) { var k = u.dataset.unf; F[k] = k === "blocks" ? false : ""; shown = PAGE; render(); return; }
       var f = e.target.closest("[data-filter]"); if (f) { if (f.dataset.filter === "blocks") { F.blocks = !F.blocks; shown = PAGE; render(); } else filterSheet(f.dataset.filter); return; }
       var b = e.target.closest("[data-act]");
       if (b && !b.disabled) {
         switch (b.dataset.act) {
+          case "screen-menu": screenMenu(); return;
           case "reset": F = { type: "", state: "", who: "", blocks: false, stat: "" }; shown = PAGE; render(); return;
           case "more": shown += PAGE; render(); return;
           case "pick-on": picking = true; render(); return;

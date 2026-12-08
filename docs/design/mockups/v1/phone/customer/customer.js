@@ -65,8 +65,7 @@
       '<div class="t-detail">' + (ERASED ? "" : (c.account ? C.mp("account", "Cuenta corriente") + " · " : "") + "cliente desde " + c.since) + "</div>" +
       '<div class="pills">' + (c.late ? '<span class="pill error">' + FB.icon("clock", "icon-s") + "Atrasado " + c.late + " días</span>" : "") + (c.inactive ? '<span class="pill outline">' + FB.icon("user-x", "icon-s") + "Dado de baja</span>" : "") + (c.discount ? '<span class="pill pine">' + FB.icon("percent", "icon-s") + c.discount + " % de descuento</span>" : "") + "</div></div></div>" +
       '<button class="cf-balance ' + b.cls + '" data-explain><span class="t-label">' + b.t + (off() ? " · a las 12:40" : "") + '</span><span class="v num"><span class="explain">' + (b.v ? FB.money(b.v) : "$ 0") + '</span></span><span class="t-detail">' + (c.debt ? (c.late ? FB.money(c.lateAmount) + " atrasado · lo más viejo, de hace " + c.oldest + " días" : "Lo más viejo, de hace " + c.oldest + " días") : c.credit ? "Se usa como medio de pago en una venta" : "No debe ni tiene a favor") + "</span></button>" +
-      (canRemind() && !ERASED ? '<div class="pf">' + '<button class="btn" data-a="statement" data-net>' + FB.icon("file-text", "icon-s") + "Resumen</button>" +
-        (c.debt ? (c.phone ? '<button class="btn" data-a="remind" data-net>' + FB.icon("message-circle", "icon-s") + "Recordar</button>" : '<button class="btn cf-nophone" data-a="nophone">' + FB.icon("message-circle", "icon-s") + "Falta el teléfono</button>") : "") + "</div>" : "");
+      "";
     FB.decorate($("[data-top]"));
     $("[data-explain]").addEventListener("click", function () { explainBalance(this); });
     wire($("[data-top]"));
@@ -105,16 +104,34 @@
     wire(box);
   }
 
-  function partAccount() {
+  /* La cuenta corriente, como se configura: va en la hoja «Cuenta corriente», que abre el «…» de la ficha (13 · pantalla 2,
+     Celular). Cada dato se guarda al cambiarlo, con «Deshacer» (R1.8) */
+  function setupHtml() {
     var manage = can("manageCustomers") && !c.inactive;
     var left = c.limit ? c.limit - c.debt : null;
-    var agingMax = Math.max.apply(null, c.aging.concat([1]));
-    var setup = '<div class="card sc-box" data-net><div class="sec">La cuenta corriente</div>' +
+    return '<div class="sc-box" data-net>' +
       '<div class="cf-switch"><span class="grow"><b>Habilitada</b><span class="t-detail">' + (c.account ? "Se le puede vender en cuenta corriente" : c.debt ? "Sin la cuenta no se le vende en cuenta corriente; lo que debe se sigue cobrando" : "Un cliente nuevo nace sin cuenta corriente") + "</span></span>" +
       (manage ? '<button class="switch' + (c.account ? " is-on" : "") + '" role="switch" aria-checked="' + !!c.account + '" data-a="toggle-account" aria-label="Cuenta corriente habilitada"></button>' : '<span class="pill ' + (c.account ? "success" : "outline") + '">' + (c.account ? "Sí" : "No") + "</span>") + "</div>" +
       (c.account ? '<div class="field"><label for="cu-limit">Límite de deuda <span class="optional">vacío: sin límite</span></label>' + (manage ? '<div class="input-group"><span class="affix">$</span><input id="cu-limit" class="input num" data-save="limit" inputmode="numeric" value="' + (c.limit ? FB.thousands(c.limit) : "") + '" placeholder="Sin límite"></div>' : '<div class="t-row">' + (c.limit ? FB.money(c.limit) : "Sin límite") + "</div>") + '<div class="help">' + (c.limit ? (left >= 0 ? "Le quedan <b>" + FB.money(left) + "</b> para comprar en cuenta corriente." : "Se pasó por <b>" + FB.money(-left) + "</b>: la próxima venta en cuenta corriente la hace quien tiene «Vender sobre el límite».") : "Puede deber cualquier importe.") + '</div><div class="error-text" hidden></div></div>' : "") +
       '<div class="field"><label for="cu-disc">Descuento <span class="optional">sobre los precios calculados</span></label>' + (manage ? '<div class="input-group" style="max-width:150px"><input id="cu-disc" class="input num" data-save="discount" inputmode="decimal" value="' + (c.discount || "") + '" placeholder="0"><span class="affix end">%</span></div>' : '<div class="t-row">' + (c.discount ? c.discount + " %" : "Sin descuento") + "</div>") + '<div class="error-text" hidden></div></div>' +
-      "</div>";
+      "</div>" +
+      (manage && c.account ? '<button class="btn block" data-a="add-prior" data-net>' + FB.icon("notebook-pen", "icon-s") + "Cargar deuda anterior</button>" : "");
+  }
+  var setupSheet = null;
+  function openSetup() {
+    setupSheet = FB.sheet({ icon: "settings", title: "Cuenta corriente", subtitle: "Se guarda al cambiar cada dato", size: "tall", body: '<div data-setup>' + setupHtml() + "</div>", onClose: function () { setupSheet = null; } });
+    FB.decorate(setupSheet.el); wire($("[data-setup]", setupSheet.el));
+  }
+  function refreshSetup() { if (!setupSheet) return; var bx = $("[data-setup]", setupSheet.el); bx.innerHTML = setupHtml(); FB.decorate(bx); wire(bx); }
+  function partAccount() {
+    var manage = can("manageCustomers") && !c.inactive;
+    var left = c.limit ? c.limit - c.debt : null;
+    var agingMax = Math.max.apply(null, c.aging.concat([1]));
+    // Cómo está la cuenta, para leer; se cambia en el «…» → «Cuenta corriente»
+    var view = '<div class="card sc-box"><div class="sec">La cuenta corriente</div>' +
+      window.SC.kv([["Habilitada", c.account ? "Sí" : "No"]].concat(c.account ? [["Límite", c.limit ? FB.money(c.limit) : "Sin límite"]] : []).concat([["Descuento", c.discount ? String(c.discount).replace(".", ",") + " %" : "Sin descuento"]])) +
+      (c.account && c.limit ? '<div class="help">' + (left >= 0 ? "Le quedan <b>" + FB.money(left) + "</b> para comprar en cuenta corriente." : "Se pasó por <b>" + FB.money(-left) + "</b>: la próxima venta en cuenta corriente la hace quien tiene «Vender sobre el límite».") + "</div>" : "") +
+      (manage ? '<p class="t-detail" style="margin:0">Se cambia en el «…» de la ficha.</p>' : "") + "</div>";
     var aging = c.debt ? '<div class="card sc-box"><div class="sec">Cuánto tiene la deuda</div><div class="cf-aging">' + [["Hasta 30 días", 0, "success"], ["31 a 60", 1, "urgent"], ["Más de 60", 2, "error"]].map(function (a) { return '<div><span class="t-detail">' + a[0] + '</span><b class="num">' + FB.money(c.aging[a[1]]) + '</b><span class="meter ' + a[2] + '"><b style="transform:scaleX(' + (c.aging[a[1]] / agingMax).toFixed(3) + ')"></b></span></div>'; }).join("") + "</div></div>" : "";
     var vp = VOIDED_PRIOR[c.id] || [];
     var rows = c.unpaid.map(function (u) {
@@ -125,8 +142,8 @@
     var unpaid = '<div class="card sc-box"><div class="sec">Ventas impagas<span class="spacer"></span><span class="t-detail">de la más vieja</span></div>' +
       (c.unpaid.length || vp.length ? '<div class="mini-lines">' + rows + "</div>" + (c.debt ? window.SC.kv([], ["Debe", FB.money(c.debt)]) : "") :
         '<div class="empty" style="padding:20px 8px"><div class="badge">' + FB.icon("circle-check", "icon-xl") + '</div><div class="t-section">No debe nada</div><p>' + (c.account ? "Cuando compre en cuenta corriente, la venta aparece acá hasta que la pague." : "No tiene la cuenta corriente habilitada.") + "</p></div>") +
-      (manage && c.account ? '<button class="btn" data-a="add-prior" data-net>' + FB.icon("notebook-pen", "icon-s") + "Cargar deuda anterior</button>" : "") + "</div>";
-    return unpaid + aging + setup;
+      "</div>";
+    return unpaid + aging + view;
   }
 
   function partData() {
@@ -156,7 +173,7 @@
     var mv = CREDIT[c.id] || [];
     return '<div class="card sc-box"><div class="cf-big ' + (c.credit ? "success" : "") + '"><span class="t-label">Tiene a favor</span><b class="num">' + FB.money(c.credit) + "</b></div>" +
       '<p class="t-detail" style="margin:0">No vence. Se usa como medio de pago en una venta' + (c.debt ? "" : "; si llegara a deber, baja primero la deuda") + ".</p>" +
-      (c.credit && can("refundCredit") ? '<button class="btn" data-a="refund" data-net>' + FB.icon("banknote", "icon-s") + "Devolver saldo a favor</button>" : "") + "</div>" +
+      "</div>" +
       '<div class="card sc-box"><div class="sec">Cada suma y cada resta</div>' + (mv.length ? window.SC.history(mv.map(function (m) { return [m[2] > 0 ? "plus" : "minus", '<b class="num">' + (m[2] > 0 ? "+ " : "− ") + FB.money(Math.abs(m[2])) + "</b> · " + m[1], m[0], m[2] > 0 ? "success" : ""]; })) : '<p class="t-detail" style="margin:0">Todavía no tuvo saldo a favor.</p>') + "</div>";
   }
 
@@ -192,7 +209,7 @@
     FB.toast("Se guardó " + label, { ok: true, undo: function () { inp.value = was; inp.dataset.was = was; if (k === "limit") c.limit = was ? parseInt(was.replace(/\D/g, ""), 10) : null; else if (k === "discount") c.discount = was ? parseFloat(was) : 0; else c[k] = was; renderAll(); } });
     if (k === "limit" || k === "discount" || k === "name" || k === "phone") { renderTop(); if (k !== "phone" && k !== "name") renderBody(); }
   }
-  function renderAll() { renderTop(); renderParts(); renderBody(); }
+  function renderAll() { renderTop(); renderParts(); renderBody(); refreshSetup(); }
 
   function act(a, b) {
     if (a === "collect") return C.collect(c, renderAll);
@@ -307,9 +324,13 @@
     var items = [];
     if (canRemind() && !ERASED) {
       items.push({ icon: "file-text", label: "Resumen de cuenta", sub: "El PDF para mandar o bajar", net: true, onClick: statement });
+      if (c.debt) items.push(c.phone ? { icon: "message-circle", label: "Recordar", sub: "Un WhatsApp con lo que debe", net: true, onClick: remind }
+        : { icon: "message-circle", label: "Recordar", sub: "Falta su teléfono" + (seesDocs() ? ": cargalo en Datos" : ""), onClick: function () { act("nophone"); } });
     }
+    if (c.credit && can("refundCredit") && !ERASED) items.push({ icon: "banknote", label: "Devolver saldo a favor", sub: "Tiene " + FB.money(c.credit), net: true, onClick: refund });
     if (can("manageCustomers") && !ERASED) {
       if (items.length) items.push("sep");
+      if (!c.inactive) items.push({ icon: "settings", label: "Cuenta corriente", sub: (c.account ? "Habilitada" + (c.limit ? " · límite " + FB.money(c.limit) : " · sin límite") : "No habilitada") + (c.discount ? " · " + String(c.discount).replace(".", ",") + " % de descuento" : "") + " · deuda anterior", net: true, onClick: openSetup });
       if (c.inactive) items.push({ icon: "user-check", label: "Reactivar", sub: "Vuelve a la lista y a la venta", net: true, onClick: reactivate });
       else { items.push({ icon: "users", label: "Unir con…", sub: "Si quedó guardado dos veces", net: true, onClick: merge }); items.push({ icon: "user-x", label: "Dar de baja", sub: "Conserva todo y se puede reactivar", net: true, onClick: deactivate }); }
       items.push("sep"); items.push({ icon: "trash-2", label: "Borrar sus datos", danger: true, sub: "A pedido del cliente; no se recupera", net: true, onClick: erase });

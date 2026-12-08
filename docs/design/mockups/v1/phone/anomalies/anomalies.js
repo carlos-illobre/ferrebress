@@ -165,7 +165,6 @@
     if (a.state === "reviewed") body += '<div class="section-title" style="margin-top:0">La revisó</div><div class="card card-body stack"><div class="t-body">' + esc(a.by) + "</div>" + (a.note ? '<div class="notice">' + FB.icon("message-square-text", "icon") + '<span class="grow">' + esc(a.note) + "</span></div>" : '<div class="t-detail">Sin nota.</div>') + "</div>";
     if (a.state === "closed") body += '<div class="notice success">' + FB.icon("circle-check", "icon") + '<span class="grow">' + esc(a.closed) + "</span></div>";
     if (a.state === "open" && a.type !== "offline") {
-      body += '<div class="field"><label for="an-note">Nota <span class="optional">si querés</span></label><textarea class="textarea" id="an-note" rows="2" placeholder="Por ejemplo: lo hablé con quien vendió" style="min-height:84px"></textarea></div>';
       foot = '<button class="btn btn-dark btn-block lg" style="width:100%" data-a="review">' + FB.icon("circle-check", "icon-s") + "Marcar revisada</button>";
     }
     if (a.state === "reviewed") foot = '<button class="btn btn-soft btn-block lg" style="width:100%" data-a="reopen">' + FB.icon("rotate-ccw", "icon-s") + "Volver a abrir</button>";
@@ -181,11 +180,18 @@
   }
   function wireDetail(a) {
     var el = S.page.el;
+    // 06 · pantalla 2, en el celular: «Marcar revisada» abre una hoja corta con la nota y «Listo»; así la nota se ve al escribirla
     var rv = $('[data-a="review"]', el); if (rv) rv.addEventListener("click", function () {
-      var note = ($("#an-note", el) || {}).value || "";
-      a.state = "reviewed"; a.note = note.trim(); a.by = ME + ", hoy a las 11:47";
-      S.page.close(); render();
-      FB.toast("Revisada: «" + esc(TYPES[a.type].name) + "»" + (a.note ? ", con la nota" : ""), { ok: true, undo: function () { a.state = "open"; render(); } });
+      var sh = FB.sheet({ icon: "circle-check", title: "Marcar revisada", subtitle: esc(TYPES[a.type].name),
+        body: '<div class="field"><label for="an-note">Nota <span class="optional">si querés</span></label><textarea class="textarea" id="an-note" rows="3" placeholder="Por ejemplo: lo hablé con quien vendió" style="min-height:96px"></textarea></div>',
+        foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-dark" data-ok>' + FB.icon("check", "icon-s") + "Listo</button>" });
+      setTimeout(function () { var t = $("#an-note", sh.el); if (t) t.focus(); }, 320);
+      $("[data-ok]", sh.el).addEventListener("click", function () {
+        var note = $("#an-note", sh.el).value || "";
+        a.state = "reviewed"; a.note = note.trim(); a.by = ME + ", hoy a las 11:47";
+        sh.close("ok"); if (S.page) S.page.close(); render();
+        FB.toast("Revisada: «" + esc(TYPES[a.type].name) + "»" + (a.note ? ", con la nota" : ""), { ok: true, undo: function () { a.state = "open"; render(); } });
+      });
     });
     var ro = $('[data-a="reopen"]', el); if (ro) ro.addEventListener("click", function () { a.state = "open"; S.state = "open"; render(); openDetail(a.id); FB.toast("Volviste a abrir «" + esc(TYPES[a.type].name) + "»", { icon: "rotate-ccw" }); });
     var ob = $('[data-a="open-batch"]', el); if (ob) ob.addEventListener("click", function () { openBatch(a); });

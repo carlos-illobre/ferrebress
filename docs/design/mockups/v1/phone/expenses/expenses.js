@@ -32,9 +32,15 @@
     return B.expensesIn(D.P.from, D.P.to).filter(function (e) { return (!onlyHere || !e.cash) && (!catFilter || e.cat === catFilter); })
       .sort(function (a, b) { return b.date < a.date ? -1 : b.date > a.date ? 1 : b.id - a.id; });
   }
+  // 14 · R14.6, en el celular: no van arriba de todo; una franja dice cuántos hay y al tocarla se abren
+  var propOpen = false;
   function proposedHtml() {
     var open = PROPOSED.filter(function (p) { return !p.done; });
-    return B.tcard({ id: "proposed", noDownload: true, title: "Para confirmar este mes", sub: open.length ? open.length + " de todos los meses · nada se carga solo" : "Ya está todo lo de diciembre", body:
+    if (!open.length && !PROPOSED.some(function (p) { return p.done; })) return "";
+    var strip = '<button class="card bz-propstrip' + (propOpen ? " is-open" : "") + '" data-act="prop-toggle" aria-expanded="' + propOpen + '"><span class="tile">' + FB.icon("calendar", "icon-s") + '</span><span class="grow"><b>' +
+      (open.length ? open.length + (open.length === 1 ? " gasto para confirmar" : " gastos para confirmar") : "Lo de todos los meses, listo") + "</b><small>" + (open.length ? "De todos los meses · nada se carga solo" : "Ya está todo lo de diciembre") + "</small></span>" + FB.icon("chevron-down", "icon-s chev") + "</button>";
+    if (!propOpen) return strip;
+    return strip + B.tcard({ id: "proposed", noDownload: true, title: "Para confirmar este mes", sub: open.length ? open.length + " de todos los meses · nada se carga solo" : "Ya está todo lo de diciembre", body:
       PROPOSED.map(function (p) {
         if (p.done) return '<div class="bz-prop is-done fade-in"><div class="r1"><span class="tile" style="background:var(--success-soft);color:var(--success-text)">' + FB.icon(p.done === "skip" ? "ban" : "circle-check", "icon-s") + '</span><div class="grow"><b>' + p.cat + " · " + p.note + '</b><div class="t-detail">' + (p.done === "skip" ? "Este mes no." : "Cargado por " + FB.money(p.amount) + ".") + "</div></div></div></div>";
         return '<div class="bz-prop" data-prop="' + p.id + '"><div class="r1"><span class="tile">' + FB.icon("calendar", "icon-s") + '</span><div class="grow"><b>' + p.cat + " · " + p.note + '</b><div class="t-detail">Mes pasado: ' + FB.money(p.last) + " · " + p.medium.toLowerCase() + '</div></div><button class="btn btn-plain sm" data-skip>Este mes no</button></div>' +
@@ -66,17 +72,17 @@
   B.mount(function (body, D) {
     var profit = B.can("profit"), canLoad = B.can("expenses"), html = "";
     if (B.data === "empty") { emptyMode(); D = B.compute.last = B.compute(); }
-    if (canLoad && PROPOSED.length) html += proposedHtml();
+    var prop = canLoad && PROPOSED.length ? proposedHtml() : "";
     if (profit) {
       html += '<div class="kpis">' +
         B.kpi({ wide: true, label: "Gastos del período", icon: "wallet", value: FB.money(D.expenses), explain: "exp-total", cmp: B.cmp(D.expenses, D.expensesPrev, D.expensesYear, { goodUp: false }) }) +
         B.kpi({ label: "Resultado", icon: "scale", value: B.money2(D.result), explain: "result", tone: D.result >= 0 ? "success" : "error", sub: "Ganancia bruta menos gastos" }) +
         B.kpi({ label: "Retiros del dueño", icon: "hand-coins", value: FB.money(D.ownerWithdrawals), explain: "owner", apart: true, sub: "Aparte: no restan" }) + "</div>";
-      html += listHtml(D) + byCategoryHtml(D);
+      html += prop + listHtml(D) + byCategoryHtml(D);
     } else {
       var me = FB.person().name, mine = B.expensesIn("2026-12-01", "2026-12-08").filter(function (e) { return !e.voided && !e.cash && e.who === me; });
       html += '<div class="kpis">' + B.kpi({ wide: true, label: "Lo que cargaste en diciembre", icon: "wallet", value: FB.money(mine.reduce(function (a, e) { return a + e.amount; }, 0)), sub: mine.length + (mine.length === 1 ? " gasto" : " gastos") + ", sin los anulados" }) + "</div>" +
-        '<div class="notice info">' + FB.icon("info", "icon") + '<div class="grow">Ves los gastos cargados acá. Los totales y los de la caja, con «Ver la ganancia».</div></div>' + listHtml(D);
+        '<div class="notice info">' + FB.icon("info", "icon") + '<div class="grow">Ves los gastos cargados acá. Los totales y los de la caja, con «Ver la ganancia».</div></div>' + prop + listHtml(D);
     }
     body.innerHTML = html;
     wire(body);
@@ -91,6 +97,7 @@
   function emptyMode() { if (emptied) return; emptied = true; for (var i = B.EXP.length - 1; i >= 0; i--) if (B.EXP[i].date >= "2026-12-01") B.EXP.splice(i, 1); PROPOSED.length = 0; }
 
   function wire(body) {
+    var pt = FB.$('[data-act="prop-toggle"]', body); if (pt) pt.addEventListener("click", function () { propOpen = !propOpen; B.repaint(); });
     FB.$$("[data-cat]", body).forEach(function (c) { c.addEventListener("click", function () { catFilter = c.dataset.cat; shown = 15; B.repaint(); }); });
     FB.$$("[data-cat-row]", body).forEach(function (r) { r.addEventListener("click", function () { catFilter = r.dataset.catRow; shown = 15; B.repaint(); var l = FB.$('[data-table="list"]'); if (l) l.scrollIntoView({ behavior: "smooth", block: "start" }); }); });
     var m = FB.$("[data-more]", body); if (m) m.addEventListener("click", function () { shown += 15; B.repaint(); });
@@ -139,7 +146,8 @@
     var cat = e.cat, medium = e.medium;
     var body = FB.h('<div class="stack-lg">' +
       '<div class="field"><label for="ex-amount">Importe</label><div class="input-group lg"><span class="affix">$</span><input id="ex-amount" class="input num" inputmode="numeric" placeholder="0" autocomplete="off" value="' + (e.amount ? FB.thousands(e.amount) : "") + '"></div><div class="error-text" hidden></div></div>' +
-      '<div class="field"><div class="label">Categoría</div><div class="chips" data-cats>' + B.CATEGORIES.map(function (c) { return '<button type="button" class="chip' + (c === cat ? " is-selected" : "") + '" data-c="' + c + '">' + c + "</button>"; }).join("") + '</div><div class="error-text" hidden></div></div>' +
+      '<div class="field"><div class="label">Categoría</div>' + (B.CATEGORIES.length > 8 ? FB.chooseButton({ label: cat || '<span class="t-muted">Elegila</span>', attrs: " data-cats data-catpick" }) :
+        '<div class="chips" data-cats>' + B.CATEGORIES.map(function (c) { return '<button type="button" class="chip' + (c === cat ? " is-selected" : "") + '" data-c="' + c + '">' + c + "</button>"; }).join("") + "</div>") + '<div class="error-text" hidden></div></div>' +
       '<div class="field"><div class="label">Con qué se pagó</div><div class="chips" data-media>' + MEDIA.map(function (m) { return '<button type="button" class="chip' + (m === medium ? " is-selected" : "") + '" data-m="' + m + '">' + m + "</button>"; }).join("") + '</div><div class="help">No mueve la caja. Si salió del cajón, va como gasto en la caja.</div></div>' +
       '<div class="field"><label for="ex-date">Fecha</label><input id="ex-date" class="input" inputmode="numeric" placeholder="dd/mm/aaaa" value="' + B.toDMY(e.date) + '"><div class="error-text" hidden></div></div>' +
       '<div class="field"><label for="ex-note">Nota <span class="optional">opcional</span></label><input id="ex-note" class="input" placeholder="Ej.: alquiler del local" value="' + FB.esc(e.note || "") + '"></div>' +
@@ -149,6 +157,11 @@
     var amount = FB.$("#ex-amount", s.el), date = FB.$("#ex-date", s.el), rec = FB.$("#ex-rec", s.el);
     amount.addEventListener("input", function () { var v = amount.value.replace(/\D/g, ""); amount.value = v ? FB.thousands(+v) : ""; clear(); });
     date.addEventListener("input", clear);
+    var cp = FB.$("[data-catpick]", s.el);
+    if (cp) cp.addEventListener("click", function () {
+      FB.pickFrom({ title: "Categoría", icon: "tags", search: "Buscá la categoría", current: cat, currentLabel: "La elegida", items: B.CATEGORIES.map(function (c) { return { value: c, label: c, icon: "tag" }; }),
+        onPick: function (it) { cat = it.value; FB.$(".grow", cp).textContent = cat; clear(); } });
+    });
     FB.$$("[data-c]", s.el).forEach(function (b) { b.addEventListener("click", function () { cat = b.dataset.c; FB.$$("[data-c]", s.el).forEach(function (x) { x.classList.toggle("is-selected", x === b); }); clear(); }); });
     FB.$$("[data-m]", s.el).forEach(function (b) { b.addEventListener("click", function () { medium = b.dataset.m; FB.$$("[data-m]", s.el).forEach(function (x) { x.classList.toggle("is-selected", x === b); }); }); });
     rec.addEventListener("change", function () { FB.$(".ex-rec .switch", s.el).classList.toggle("is-on", rec.checked); });

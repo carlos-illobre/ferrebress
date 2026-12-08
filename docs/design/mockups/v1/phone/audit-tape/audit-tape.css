@@ -104,3 +104,7 @@
 .tp-msg p { margin: 0; color: var(--text-2); }
 
 @media (prefers-reduced-motion: reduce) { .tp-dot, .tp-hm { transition: none; } }
+
+/* 05 · R4.11: «Otras N» junta a las que no entran en seis columnas */
+.tp-others .avatar { background: var(--sunken-2); color: var(--text-2); font-size: 12px; }
+.tp-join { position: relative; z-index: 3; margin: 4px auto 0; display: flex; }

@@ -66,3 +66,11 @@
 .res .main { flex: 1; min-width: 0; }
 .res .end { text-align: right; display: grid; gap: 2px; justify-items: end; }
 .res .end b { font-size: 16px; }
+
+/* 10 · screens.md, Celular: el renglón dice cuánto y a cuánto; se cambia en su «…» (o tocándolo) */
+.sl-line { cursor: pointer; }
+.sl-line:active { background: var(--pressed); }
+.sl-line .sl-qty { flex: 1; min-width: 0; font-size: 15px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-line .sl-qty b { color: var(--ink); font-weight: 750; }
+.sl-more { position: relative; }
+.sl-more .count { position: absolute; top: -6px; right: -6px; }

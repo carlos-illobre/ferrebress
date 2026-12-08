@@ -1,7 +1,8 @@
 /* El conteo en el celular (16 · pantalla 4): contar Sanitarios, a ciegas (R4.2).
    Arriba, cuánto va y quiénes cuentan; la lista, primero lo que falta y después lo contado;
-   abajo, a mano del pulgar: buscar, «Escanear», «Contar escaneando» y «Revisar y cerrar».
-   Estados: ?sector=open|empty · ?lost=1 (renglones perdidos al volver la conexión, R8.5) */
+   abajo, a mano del pulgar: el buscador y «Escanear»; «Contar escaneando» es una forma de «Escanear», que se elige
+   al abrir la cámara (R4.4). «Revisar y cerrar» va en el «…» mientras falta contar; con todo contado, a la vista (R6.1, E88).
+   Estados: ?sector=open|empty|done · ?lost=1 (renglones perdidos al volver la conexión, R8.5) */
 (function () {
   "use strict";
   var FB, $, $$, D = window.PDATA;
@@ -46,6 +47,8 @@
   var FOUND = [{ desc: "Llave de paso 1\" sin marca, sin código", qty: 2, who: "ag" }];
   var S = { q: "", fresh: null, discarded: false, empty: q0.get("sector") === "empty", lost: q0.get("lost") === "1" };
   if (S.empty) { ROWS = []; FOUND = []; }
+  // ?sector=done: todo contado, «Revisar y cerrar» queda a la vista (E88)
+  if (q0.get("sector") === "done") ROWS.forEach(function (r) { if (r.counted == null) { r.counted = 4; r.who = "ag"; r.when = "11:40"; } });
 
   /* ---------------- El marcado ---------------- */
   var tpl = document.createElement("template"); tpl.id = "header-actions";
@@ -54,8 +57,7 @@
   bar.innerHTML = '<div class="cb"><div class="cb-find"><label class="search" for="cn-q"><i class="icon" data-icon="search"></i><input id="cn-q" placeholder="Buscá lo que vas a contar" autocomplete="off" spellcheck="false" enterkeyhint="search">' +
     '<button class="clear" data-act="clear-q" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button></label>' +
     '<button class="btn btn-dark scan" data-act="scan" aria-label="Escanear"><i class="icon-l" data-icon="scan-barcode"></i></button></div>' +
-    '<div class="cb-acts"><button class="btn lg btn-soft" data-act="scan-run"><i class="icon" data-icon="scan-line"></i>Contar escaneando</button>' +
-    '<button class="btn lg btn-primary" data-act="review" data-net data-perm-btn="adjustStock"><i class="icon" data-icon="list-checks"></i>Revisar y cerrar</button></div></div>';
+    '<div class="cb-acts" data-review-row hidden><button class="btn lg btn-primary" data-act="review" data-net data-perm-btn="adjustStock"><i class="icon" data-icon="list-checks"></i>Revisar y cerrar</button></div></div>';
   var main = document.createElement("main"); main.id = "screen";
   main.innerHTML = '<div data-lost></div><div data-head></div><div data-list></div>';
   document.body.insertBefore(main, document.body.firstChild);
@@ -130,10 +132,11 @@
   function bindGo(el) { $$("[data-go]", el).forEach(function (b) { b.addEventListener("click", function () { FB.go(b.dataset.go, "pop"); }); }); }
   function paintBar() {
     var rv = $('[data-act="review"]'); if (!rv) return;
-    rv.hidden = !FB.can("adjustStock");
+    // A la vista solo con todo contado; mientras falta, en el «…» (R6.1, E88)
+    $("[data-review-row]").hidden = !FB.can("adjustStock") || !ROWS.length || todo().length > 0;
     var off = FB.offline() || S.discarded;
-    rv.disabled = off || !ROWS.length;
-    $('[data-act="scan"]').disabled = $('[data-act="scan-run"]').disabled = $("#cn-q").disabled = S.discarded;
+    rv.disabled = off;
+    $('[data-act="scan"]').disabled = $("#cn-q").disabled = S.discarded;
   }
   function render() { renderLost(); renderHead(); renderList(); paintBar(); }
   function row(id) { return ROWS.filter(function (r) { return r.id === id; })[0]; }
@@ -238,18 +241,29 @@
     if (o) return { kind: "other", o: o };
     return { kind: "none" };
   }
+  // «Escanear» abre la cámara con las dos formas arriba de la caja del código: «De a uno» y «Contar escaneando» (R4.4).
+  // Recuerda la última que se eligió.
+  var scanMode = 0;
   function scan() {
-    FB.scanner({ title: "Escanear para contar", hint: "Apuntá al código: después escribís cuántos hay", sample: function (i) { return SAMPLE_ONE[i % SAMPLE_ONE.length]; },
+    var one = oneOpts(), run = runOpts();
+    var modes = [{ label: "De a uno", icon: "scan-barcode", opts: one }, { label: "Contar escaneando", icon: "scan-line", opts: run }];
+    var first = scanMode ? run : one, o = { modes: modes, mode: scanMode };
+    Object.keys(first).forEach(function (k) { o[k] = first[k]; });
+    var api = FB.scanner(o);
+    FB.$$("[data-mode]", api.el).forEach(function (b) { b.addEventListener("click", function () { scanMode = +b.dataset.mode; }); });
+  }
+  function oneOpts() {
+    return { title: "Escanear para contar", hint: "Apuntá al código: después escribís cuántos hay", sample: function (i) { return SAMPLE_ONE[i % SAMPLE_ONE.length]; },
       onCode: function (code) {
         var f = byCode(code);
         if (f.kind === "here") { setTimeout(function () { askQty(f.r.id, { fromScan: true }); }, 700); return { name: f.r.desc, sub: f.r.counted != null ? (f.r.who === "me" ? "Ya contaste " : whoOf(f.r.who).short + " ya contó ") + f.r.counted : "Falta contar" }; }
         if (f.kind === "other") { setTimeout(function () { other(f.o.id); }, 700); return { name: f.o.desc, sub: "Está en " + f.o.from, icon: "map-pin" }; }
         return { name: "Ningún producto tiene el código " + code, tone: "error", actions: [{ label: "Encontrado sin producto", fn: function () { found(code); } }] };
-      } });
+      } };
   }
-  function scanRun() {
+  function runOpts() {
     var added = {};
-    FB.scanner({ title: "Contar escaneando", continuous: true, hint: "Cada lectura suma 1. Sigue abierta hasta que la cierres.", sample: function (i) { return SAMPLE_RUN[i % SAMPLE_RUN.length]; },
+    return { title: "Contar escaneando", continuous: true, hint: "Cada lectura suma 1. Sigue abierta hasta que la cierres.", sample: function (i) { return SAMPLE_RUN[i % SAMPLE_RUN.length]; },
       onCode: function (code) {
         var f = byCode(code);
         if (f.kind === "here") {
@@ -259,14 +273,14 @@
         if (f.kind === "other") return { name: f.o.desc, sub: "Está en " + f.o.from + (f.o.counted ? ", y ya se contó ahí" : ""), icon: "map-pin", tone: "error", actions: [{ label: "Pasarlo acá", fn: function () { other(f.o.id); } }] };
         return { name: "Ningún producto tiene el código " + code, tone: "error", actions: [{ label: "Encontrado sin producto", fn: function () { found(code); } }] };
       },
-      onClose: function (why, reads) { render(); var n = Object.keys(added).length; if (n) FB.toast("Contaste escaneando: " + n + (n === 1 ? " producto" : " productos"), { ok: true }); } });
+      onClose: function (why, reads) { render(); var n = Object.keys(added).length; added = {}; if (n) FB.toast("Contaste escaneando: " + n + (n === 1 ? " producto" : " productos"), { ok: true }); } };
   }
 
   /* ---------------- El conteo: «…», descartar, revisar ---------------- */
   function moreMenu() {
     var off = FB.offline();
     FB.menu({ title: "Conteo de " + SEC.name, subtitle: counted().length + " de " + ROWS.length + " contados", items: [
-      FB.can("adjustStock") ? { icon: "list-checks", label: "Revisar y cerrar", disabled: off, why: off ? "Necesita conexión" : null, onClick: review } : null,
+      FB.can("adjustStock") && todo().length ? { icon: "list-checks", label: "Revisar y cerrar", sub: off ? null : "Faltan contar " + todo().length + ": quedan en «No se contó»", disabled: off, why: off ? "Necesita conexión" : null, onClick: review } : null,
       { icon: "circle-help", label: "Encontrado sin producto", sub: "Anotar lo que no está en el catálogo", onClick: function () { found(null); } },
       { icon: "history", label: "Historial de conteos", onClick: function () { FB.go("count-history"); } },
       "sep",
@@ -299,7 +313,6 @@
       inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { var f = byCode(inp.value.trim()); if (f.kind === "here") { inp.blur(); askQty(f.r.id); } else if (f.kind === "other") other(f.o.id); } });
       clr.addEventListener("click", function (e) { e.preventDefault(); clearQuery(); renderList(); });
       $('[data-act="scan"]').addEventListener("click", scan);
-      $('[data-act="scan-run"]').addEventListener("click", scanRun);
       $('[data-act="review"]').addEventListener("click", review);
       $('[data-act="more"]').addEventListener("click", moreMenu);
     }
