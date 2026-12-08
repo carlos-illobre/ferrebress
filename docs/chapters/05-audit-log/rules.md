@@ -43,9 +43,11 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   al servidor (15 · R12.1). La hora en que se hizo es la del servidor en el último contacto de ese
   dispositivo más el tiempo que pasó desde entonces, medido en el dispositivo sin usar el reloj que
   la persona puede cambiar (15 · R7.6). Si esa hora no se puede saber, la acción lleva la del reloj
-  del dispositivo, con la marca «hora no confirmada». La entrada sin conexión que el servidor no
-  pudo confirmar lleva la hora del celular, con la marca «hora del celular, sin confirmar»
-  (15 · R3.3).
+  del dispositivo, con la marca «hora no confirmada»: es solo una marca, no una anomalía. Si además
+  esa hora es imposible (anterior al último contacto del dispositivo o posterior a la llegada), la
+  acción lleva la hora de llegada, con la misma marca, y suma una anomalía (15 · R7.6). La entrada
+  sin conexión lleva su hora igual que todo lo hecho sin conexión: con el tiempo medido, y no con
+  el reloj del celular (15 · R2.3, R3.3).
 - **R2.3** **Quién:** la persona que la hizo, con el nombre que tenía en ese momento. Si después le
   cambiaron el nombre, se muestra el de entonces y, al lado, «(hoy: <nombre de hoy>)».
   - Lo que hace el sistema solo figura como «El sistema».
@@ -227,8 +229,8 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
 - **E08** **Dado** una acción del sistema, **cuando** se mira la lista, **entonces** dice «El
   sistema» como quién.
 - **E09** **Dado** una entrada sin conexión que el servidor no pudo confirmar, **cuando** se mira la
-  lista, **entonces** va en ámbar con la hora del celular y la marca «hora del celular, sin
-  confirmar».
+  lista, **entonces** va en ámbar, con la hora sacada del tiempo medido en el celular (R2.2) y por
+  qué no se confirmó.
 - **E10** **Dado** cualquier acción con conexión, **cuando** se anota, **entonces** lleva la hora del
   servidor, aunque el reloj del dispositivo esté atrasado.
 - **E57** **Dado** una venta hecha sin conexión a las 10:15 que llegó al servidor a las 12:40,

@@ -5,7 +5,7 @@ para sí misma está en Configuración (capítulo 04). Se construye en dos etapa
 para todos** (R1 a R7) y **b. Anomalías** (R9), que se construye con las listas de precios
 (capítulo 08), el primer capítulo que suma anomalías. Los ajustes de las listas (R8) también llegan
 con ese capítulo. Los ajustes que suma cada uno de los capítulos siguientes (R13 a R22) llegan con
-su capítulo: acá están todos juntos, con su valor de arranque, y la regla de cada uno está en el
+su capítulo: acá están todos juntos, con su rango y su valor de arranque, y la regla de cada uno está en el
 capítulo que lo usa.
 
 **Estado:** etapa a, aprobada y programada; R8 y la etapa b, aprobadas y programadas con el capítulo
@@ -28,7 +28,8 @@ capítulo que lo usa.
   para cambiarlo y quién lo tiene.
 - **R1.3** **Cada ajuste dice en una línea qué cambia**, y la pantalla dice arriba que lo que se fija
   acá vale para todos. Los ajustes se agrupan por tema: los precios (el redondeo, los márgenes
-  rápidos, la cotización del dólar y los días de un costo viejo, R14), las listas de precios (R8),
+  rápidos y los días de un costo viejo, R14.4), las listas de precios (R8, con la cotización del
+  dólar y los días sin cambiarla, R14.1 a R14.3),
   la IA (R13), vender (R15), la factura (R16), el depósito (R17), las compras (R18), los clientes
   (R19), la caja y los números del negocio, con las categorías de gastos (R20), el negocio (la zona
   horaria y los datos del negocio), el acceso (los tiempos de la sesión, los días del vínculo y la
@@ -56,7 +57,9 @@ capítulo que lo usa.
   y «Deshacer» durante 5 segundos; deshacer vuelve al valor anterior y queda como otro cambio. No
   hay ventana de confirmación, salvo para el redondeo (R3.4) y la cotización del dólar (R14.2).
 - **R2.2** **Un valor que no vale no se guarda:** se dice en el lugar por qué y cuál es el rango
-  (por ejemplo, «Entre 1 y 365 días»), y el ajuste sigue con el valor que tenía.
+  (por ejemplo, «Entre 1 y 365 días»), y el ajuste sigue con el valor que tenía. Todo ajuste que
+  es un número tiene su rango, escrito en su regla; salvo donde dice otra cosa, es un número
+  entero.
 - **R2.3** **Si dos personas cambian el mismo ajuste a la vez,** la segunda no pisa a la primera: el
   cambio no se guarda y se ve «Lo cambió <persona> recién: ahora vale <valor>», con el valor nuevo
   ya en la pantalla, para que decida de nuevo. Si cambian ajustes distintos, se guardan los dos.
@@ -177,11 +180,15 @@ capítulo que lo usa.
   | Vender (10 · R9.4) | «Precio a mano por debajo del costo» · «Factura sin emitir» · «Datos de factura sin verificar» · «Cambio sin la venta» · «Combo sin precio» · «Precio distinto sin conexión» |
   | Compras (11 · R12.2) | «Precio distinto al de la lista» · «Recibido sin producto» · «El total no da» · «La anulación dejó el stock en 0» |
   | Clientes (13 · R12.2) | «Se pasó del límite de cuenta corriente» · «Venta sin conexión sobre el límite» · «Posible cliente duplicado» |
-  | Números del negocio (14 · R17.2) | «Diferencia de caja» · «Diferencia con el posnet o el banco» · «Ventas que llegaron después del cierre» · «La caja no se cerró» |
-  | Sin conexión (15 · R11) | «Hecho sin conexión» |
+  | Números del negocio (14 · R17.2) | «Diferencia de caja» · «Diferencia con el posnet o el banco» · «Ventas que llegaron después del cierre», que conserva ese nombre aunque junta también los cobros de cuenta corriente y los movimientos de caja que llegaron después · «La caja no se cerró» |
+  | Sin conexión (15 · R11, R7.6) | «Hecho sin conexión» · la de una hora imposible en algo hecho sin conexión |
   | Conteos (16 · R9.3) | «Diferencia grande en un conteo» · «Conteo abierto hace mucho» · «Encontrado sin producto» |
 
-  Mejoras y errores (12) y Procesos (17) no suman anomalías.
+  Mejoras y errores (12) y Procesos (17) no suman anomalías. **Una «hora no confirmada» que es
+  posible no es una anomalía:** queda solo como marca en Quién hizo qué (05 · R2.2); va a las
+  anomalías solo la hora imposible (15 · R7.6). **Un renglón recibido «sin producto» que
+  corresponde a un pedido de cliente hecho por descripción** no suma «Recibido sin producto»
+  (11 · R5.15).
 - **R9.9** **«Hecho sin conexión» no se marca «Revisada»: se decide.** Junta, por envío, lo que
   llegó hecho sin conexión y el servidor no aplicó, con el dispositivo, la persona, la hora en que
   se hizo y la de llegada; cada cosa dice qué es y por qué no pasó y, si chocó con lo que hizo otro
@@ -192,7 +199,9 @@ capítulo que lo usa.
   el envío quedó decidido (15 · R11.7).
 - **R9.10** **Una anomalía puede ofrecer lo que la resuelve,** para quien tiene el permiso de eso:
   desde «No inventariado» se abre el «Hay N» de ese producto, con «Ajustar stock» (09 · R7.4); desde
-  «Posible cliente duplicado», unir los dos clientes (13 · R12.2).
+  «Posible cliente duplicado», unir los dos clientes (13 · R12.2); desde «Factura sin emitir», cuando
+  ARCA ya no acepta la fecha de la factura, quien puede anular esa venta la emite con la fecha del
+  día (10 · R10.7).
 
 ## 10. Los archivos de las listas
 
@@ -236,17 +245,20 @@ capítulo que lo usa.
   se ven sus últimos 4 caracteres, con «Cambiar», «Quitar» y «Probar» (08 · R11.3).
 - **R13.3** **El modelo de cada uso** (los lectores, los comprobantes de compra, los duplicados y
   buscar con una foto) se elige de la lista de modelos de Claude, con «Cambiar los ajustes»
-  (08 · R11.5).
-- **R13.4** **El tope mensual de la IA,** en dólares, para todos los usos juntos (08 · R11.6): de
-  arranque, US$ 20. Al llegar al 80 % avisa, y alcanzado el tope lo que usa IA deja de usarla
-  (08 · R11.7, R11.8).
-- **R13.5** **Los intentos de la IA para corregir un lector** (08 · R10.4): de arranque, 3.
+  (08 · R11.5). **Estas reglas no le escriben un valor de arranque:** para cada uso va el modelo
+  más barato que alcance, y cuál es lo fija el diseño técnico, probándolo con listas reales.
+- **R13.4** **El tope mensual de la IA,** en dólares, para todos los usos juntos (08 · R11.6): un
+  entero de US$ 1 a US$ 500; de arranque, US$ 20. Al llegar al 80 % avisa, y alcanzado el tope lo
+  que usa IA deja de usarla (08 · R11.7, R11.8).
+- **R13.5** **Los intentos de la IA para corregir un lector** (08 · R10.4): de 1 a 10; de arranque,
+  3.
 - **R13.6** **Cada cambio va a Quién hizo qué;** la clave, sin la clave (08 · R16.1).
 
 ## 14. El dólar y los costos viejos
 
-- **R14.1** **La cotización del dólar** es una sola para todo el negocio: cuántos pesos vale un
-  dólar, mayor que 0 y con hasta dos decimales (08 · R15.3; 10 · R7.10). No tiene valor de arranque:
+- **R14.1** **La cotización del dólar** es un ajuste de Listas de precios (08 · R15.3), que es el
+  capítulo que la define; Vender solo la usa. Es una sola para todo el negocio: cuántos pesos vale
+  un dólar, mayor que 0 y hasta $ 1.000.000, con hasta dos decimales. No tiene valor de arranque:
   se carga. Sin cotización, lo que viene en dólares dice «sin precio» y su lista no se aplica
   (08 · R15.4).
 - **R14.2** **Cambiarla recalcula los precios de lo que tiene el costo en dólares, y se confirma
@@ -255,43 +267,46 @@ capítulo que lo usa.
   «Deshacer»: para volver se carga la anterior (08 · R15.3). La cambia quien tiene «Cambiar los
   ajustes».
 - **R14.3** **Los días sin cambiar la cotización** desde los que queda la anomalía «Cotización sin
-  actualizar», si hay productos con el costo en dólares (08 · R15.9): de arranque, 7.
+  actualizar», si hay productos con el costo en dólares (08 · R15.9), también de Listas de precios:
+  de 1 a 90; de arranque, 7.
 - **R14.4** **Los días desde los que un costo es viejo** y no cuenta para elegir el proveedor más
-  barato (07 · R10.3): de arranque, 90.
+  barato (07 · R10.3): de 7 a 730; de arranque, 90.
 
 ## 15. Vender
 
 - **R15.1** **Los ajustes de Vender** (10 · R9.5), con las reglas de cualquier ajuste (R2). Valen
   desde la venta siguiente: una venta ya cobrada no cambia.
 
-  | Ajuste | Qué fija | De arranque |
-  |---|---|---|
-  | Tope de descuento | Hasta qué porcentaje descuenta cualquiera con «Vender», sin «Hacer descuentos sobre el tope» (10 · R3.4) | 10 % |
-  | Ventas en espera | Cuántas a la vez por dispositivo (10 · R2.11) | 5 |
-  | Recargo o descuento por medio de pago | Un porcentaje para Efectivo, Débito, Transferencia o QR y Cuenta corriente (10 · R5.5) | 0 % cada uno |
-  | Cuotas de Crédito | La lista de cantidades de cuotas, cada una con su recargo (10 · R5.6) | 1, 3 y 6 cuotas, con 0 % cada una |
-  | Vigencia de los presupuestos | Los días que vale un presupuesto, y el precio de un pedido (10 · R17.3) | 7 días |
-  | Días para retirar un pedido | Desde el aviso hasta «Sin retirar» (10 · R18.10) | 30 días |
-  | Plazo de cambios y devoluciones | Los días desde la venta (10 · R15.2) | 15 días |
-  | Garantía de lo fallado | Los meses en que se acepta algo fallado (10 · R15.3) | 6 meses |
-  | Diferencia de precio sin conexión | El porcentaje desde el que una venta hecha sin conexión va a las anomalías (10 · R8.4) | 10 % |
+  | Ajuste | Qué fija | Rango | De arranque |
+  |---|---|---|---|
+  | Tope de descuento | Hasta qué porcentaje descuenta cualquiera con «Vender», sin «Hacer descuentos sobre el tope» (10 · R3.4) | Un entero de 0 a 100 %; con 0, todo descuento pide el permiso | 10 % |
+  | Ventas en espera | Cuántas a la vez por dispositivo (10 · R2.11) | De 1 a 20 | 5 |
+  | Recargo o descuento por medio de pago | Un porcentaje para Efectivo, Débito, Transferencia o QR y Cuenta corriente (10 · R5.5) | Cada uno, de 50 % de descuento a 100 % de recargo, con hasta dos decimales | 0 % cada uno |
+  | Cuotas de Crédito | La lista de cantidades de cuotas, cada una con su recargo (10 · R5.6) | De 1 a 12 renglones; cada cantidad, de 1 a 24 cuotas, sin repetirse; cada recargo, de 0 a 200 %, con hasta dos decimales | 1, 3 y 6 cuotas, con 0 % cada una |
+  | Vigencia de los presupuestos | Los días que vale un presupuesto, y el precio de un pedido de cliente (10 · R17.3) | De 1 a 90 días | 7 días |
+  | Días para retirar un pedido de cliente | Desde el aviso hasta «Sin retirar» (10 · R18.10) | De 1 a 365 días | 30 días |
+  | Plazo de cambios y devoluciones | Los días desde la venta (10 · R15.2) | De 1 a 365 días | 15 días |
+  | Garantía de lo fallado | Los meses en que se acepta algo fallado (10 · R15.3) | De 1 a 60 meses | 6 meses |
+  | Diferencia de precio sin conexión | El porcentaje desde el que una venta hecha sin conexión va a las anomalías (10 · R8.4) | Un entero de 1 a 100 % | 10 % |
 
 - **R15.2** **Las horas para vender sin conexión** no son un ajuste aparte: son las de la entrada
-  (R11.1; 15 · R4.3).
+  (R11.1; 15 · R4.3). **La cotización del dólar y sus días** tampoco son de Vender: son de Listas
+  de precios (R14.1, R14.3).
 
 ## 16. La factura
 
 - **R16.1** **Los ajustes de la factura** (10 · R9.5):
 
-  | Ajuste | Qué fija | De arranque |
-  |---|---|---|
-  | Monto para identificar al comprador | El total desde el que una venta a consumidor final pide el DNI (10 · R10.3) | No tiene: se carga al instalar |
-  | Plazo de una factura pendiente | Los días que se reintenta sola antes de la anomalía «Factura sin emitir» (10 · R10.7) | 5 días |
-  | Días del enlace a la factura | A los cuántos días vence el enlace al PDF (10 · R11.4) | 30 días |
+  | Ajuste | Qué fija | Rango | De arranque |
+  |---|---|---|---|
+  | Monto para identificar al comprador | El total desde el que una venta a consumidor final pide el DNI (10 · R10.3) | Un importe en pesos enteros, de $ 1 a $ 1.000.000.000 | No tiene: se carga al instalar |
+  | Plazo de una factura pendiente | Los días que se reintenta sola antes de la anomalía «Factura sin emitir» (10 · R10.7) | De 1 a 10 días | 5 días |
+  | Días del enlace a la factura | A los cuántos días vence el enlace al PDF (10 · R11.4) | De 1 a 365 días | 30 días |
 
 - **R16.2** **Los datos del negocio** que llevan la factura y su PDF se cargan acá, con «Cambiar los
-  ajustes»: la razón social, el domicilio, la condición frente al IVA, el número del punto de venta,
-  el logo y el teléfono (10 · R10.1, R11.6). No tienen valor de arranque.
+  ajustes»: la razón social, el domicilio, la condición frente al IVA, el número del punto de venta
+  (un entero de 1 a 99.999), el logo y el teléfono (10 · R10.1, R11.6). No tienen valor de
+  arranque.
 - **R16.3** **El CUIT del negocio y el certificado de ARCA** los carga y los cambia solo quien tiene
   «Cargar el certificado de ARCA», del rol Superadministrador (10 · R10.13; 02 · R7.4). El
   certificado no se vuelve a mostrar: se ve si está cargado y hasta cuándo vale, con «Cambiar» y
@@ -300,20 +315,21 @@ capítulo que lo usa.
 ## 17. El depósito
 
 - **R17.1** **El ajuste grande de stock** (09 · R5.8): el porcentaje y la cantidad que tienen que
-  pasarse, las dos a la vez, para que un ajuste vaya a las anomalías; de arranque, 50 % y 10, en la
-  unidad del producto. Es también el tope de las diferencias de un conteo (16 · R9.3). Vale desde el
-  ajuste siguiente.
+  pasarse, las dos a la vez, para que un ajuste vaya a las anomalías; el porcentaje, un entero de
+  1 a 1.000 %, y la cantidad, un entero de 1 a 10.000; de arranque, 50 % y 10, en la unidad del
+  producto. Es también el tope de las diferencias de un conteo (16 · R9.3). Vale desde el ajuste
+  siguiente.
 - **R17.2** **Los ajustes de los conteos** (16 · R7.8):
 
-  | Ajuste | De arranque |
-  |---|---|
-  | Días de ventas que se miran para ordenar los productos | 90 |
-  | Cuánto de lo que se mueve son los A | 80 % |
-  | Cuánto de lo que se mueve son los B | 15 % |
-  | Cada cuántos meses se cuentan los A | 1 |
-  | Cada cuántos meses se cuentan los B | 3 |
-  | Cada cuántos meses se cuentan los C | 6 |
-  | A los cuántos días un conteo abierto va a las anomalías (16 · R5.5) | 7 |
+  | Ajuste | Rango | De arranque |
+  |---|---|---|
+  | Días de ventas que se miran para ordenar los productos | De 30 a 365 | 90 |
+  | Cuánto de lo que se mueve son los A | Un entero de 50 a 95 % | 80 % |
+  | Cuánto de lo que se mueve son los B | Un entero de 1 a 49 % | 15 % |
+  | Cada cuántos meses se cuentan los A | De 1 a 12 | 1 |
+  | Cada cuántos meses se cuentan los B | De 1 a 24 | 3 |
+  | Cada cuántos meses se cuentan los C | De 1 a 36 | 6 |
+  | A los cuántos días un conteo abierto va a las anomalías (16 · R5.5) | De 1 a 90 | 7 |
 
   Los porcentajes de A y B juntos no pasan de 100 %. Valen desde la próxima vez que se abre «Para
   contar».
@@ -322,31 +338,31 @@ capítulo que lo usa.
 
 - **R18.1** **Los ajustes de Compras:**
 
-  | Ajuste | De arranque |
-  |---|---|
-  | A los cuántos días de enviado un pedido a un proveedor dice «Atrasado» (11 · R4.9) | 7 días |
-  | Desde qué diferencia entre el total de un comprobante y la suma de sus renglones va a las anomalías (11 · R6.4) | $ 1.000 |
-  | Cuántas fotos puede tener un comprobante (11 · R7.3) | 10 |
-  | El tamaño máximo del PDF de un comprobante (11 · R7.3) | 10 MB |
+  | Ajuste | Rango | De arranque |
+  |---|---|---|
+  | A los cuántos días de enviado un pedido a un proveedor dice «Atrasado» (11 · R4.9) | De 1 a 90 días | 7 días |
+  | Desde qué diferencia entre el total de un comprobante y la suma de sus renglones va a las anomalías (11 · R6.4) | En pesos enteros, de $ 0 a $ 1.000.000; con 0, cualquier diferencia va | $ 1.000 |
+  | Cuántas fotos puede tener un comprobante (11 · R7.3) | De 1 a 30 | 10 |
+  | El tamaño máximo del PDF de un comprobante (11 · R7.3) | De 1 a 50 MB | 10 MB |
 
 - **R18.2** **El porcentaje «para revisar»** de las listas (R8.1) es también el que usa Compras para
   comparar lo pagado con la lista (11 · R2.3).
 
 ## 19. Los clientes
 
-- **R19.1** **Los días desde los que una deuda está «Atrasada»** (13 · R5.5): de arranque, 30; con
-  30, una deuda está atrasada desde el día 31.
+- **R19.1** **Los días desde los que una deuda está «Atrasada»** (13 · R5.5): de 1 a 365; de
+  arranque, 30; con 30, una deuda está atrasada desde el día 31.
 
 ## 20. La caja y los números del negocio
 
 - **R20.1** **Los ajustes de la caja y de «Cómo va el negocio»:**
 
-  | Ajuste | De arranque |
-  |---|---|
-  | Hasta qué diferencia un cierre de caja se guarda sin ir a las anomalías; vale también para la comparación con el posnet y el banco (14 · R4.6, R6.3) | $ 1.000 |
-  | El fondo para el cambio que se propone dejar al cerrar (14 · R5.1) | $ 0 |
-  | A los cuántos días sin cerrar la caja queda la anomalía «La caja no se cerró» (14 · R7.5) | 2 días |
-  | Los días sin ninguna venta desde los que un producto con stock «no rota» (14 · R13.4) | 90 días |
+  | Ajuste | Rango | De arranque |
+  |---|---|---|
+  | Hasta qué diferencia un cierre de caja se guarda sin ir a las anomalías; vale también para la comparación con el posnet y el banco (14 · R4.6, R6.3) | En pesos enteros, de $ 0 a $ 1.000.000; con 0, cualquier diferencia va | $ 1.000 |
+  | El fondo para el cambio que se propone dejar al cerrar (14 · R5.1) | En pesos enteros, de $ 0 a $ 10.000.000 | $ 0 |
+  | A los cuántos días sin cerrar la caja queda la anomalía «La caja no se cerró» (14 · R7.5) | De 1 a 30 días | 2 días |
+  | Los días sin ninguna venta desde los que un producto con stock «no rota» (14 · R13.4) | De 30 a 730 días | 90 días |
 
 - **R20.2** **Las categorías de gastos** son una lista corta que arma quien tiene «Cambiar los
   ajustes» (14 · R14.1): se agrega una y se la da de baja. De arranque:
@@ -609,3 +625,18 @@ capítulo que lo usa.
 - **E77** **Dado** una anomalía «No inventariado» y una persona con «Revisar las anomalías» y
   «Ajustar stock», **cuando** la abre, **entonces** puede abrir el «Hay N» de ese producto desde
   ahí; sin «Ajustar stock», solo la marca «Revisada».
+- **E78** **Dado** quien tiene «Cambiar los ajustes», **cuando** escribe 150 en el tope de
+  descuento, 0 en las ventas en espera o 0 en los días de un pedido «Atrasado», **entonces** no se
+  guarda, se dice el rango en el lugar («Entre 0 y 100 %», «Entre 1 y 20», «Entre 1 y 90 días») y
+  el ajuste sigue con el valor que tenía.
+- **E79** **Dado** los A en 80 % y los B en 15 %, **cuando** se quiere pasar los B a 30 %,
+  **entonces** no se guarda: juntos pasarían de 100 %.
+- **E80** **Dado** la lista de cuotas de Crédito con 1, 3 y 6, **cuando** se agrega otra vez 3
+  cuotas o una de 30 cuotas, **entonces** no se guarda y se dice por qué.
+- **E81** **Dado** algo hecho sin conexión con «hora no confirmada» que cae entre el último
+  contacto del dispositivo y su llegada, **cuando** se abre Anomalías, **entonces** no hay ninguna
+  anomalía por esa hora; **dado** una hora anterior al último contacto, sí la hay.
+- **E82** **Dado** una persona con «Revisar las anomalías», **cuando** mira Más, **entonces**
+  Anomalías no es una opción de Más: se llega por Más → Administración → Anomalías, y el número de
+  las abiertas se ve en Más y en Administración.
+

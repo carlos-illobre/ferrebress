@@ -16,7 +16,8 @@ construyen con el capítulo 08.
   listas, IA, vender, factura, depósito, compras, clientes, caja y negocio, acceso, sin conexión,
   mejoras y errores y procesos); cada capítulo suma acá sus ajustes para todos; sin conexión, gris; con el teclado, la tecla del
   ajuste y ← → para sus opciones (R1).
-- **Guardar:** al cambiarlo, con «Deshacer» 5 segundos y sin confirmación (salvo el redondeo y la cotización del dólar); si dos
+- **Guardar:** al cambiarlo, con «Deshacer» 5 segundos y sin confirmación (salvo el redondeo y la cotización del dólar); un
+  número fuera de su rango no se guarda y se dice el rango, que está en la regla de cada ajuste; si dos
   cambian lo mismo a la vez, el segundo ve el valor nuevo y decide de nuevo; los dispositivos lo
   reciben con su próximo pedido, sin aviso en vivo; cada cambio, con el valor anterior y el nuevo, a
   Quién hizo qué (R2).
@@ -42,28 +43,34 @@ construyen con el capítulo 08.
   cada uno; quien tiene «Cambiar los ajustes» borra uno a mano (R10).
 - **Las anomalías:** lo que el sistema encontró y alguien tiene que mirar, en Más → Administración →
   Anomalías, con el permiso «Revisar las anomalías»; abiertas, revisadas (con nota) o cerradas solas;
-  cuántas hay abiertas se ve en el menú; cada capítulo suma las suyas, y la lista de tipos está en
+  cuántas hay abiertas se ve en el menú, en Más y en Administración (no es una opción de Más); cada capítulo suma las suyas, y la lista de tipos está en
   R9.8; «Hecho sin conexión» no se marca revisada: cada cosa se acepta o se rechaza, nunca por quien
-  la hizo, y no se deshace; una anomalía puede ofrecer lo que la resuelve, como «Hay N» (R9).
+  la hizo, y no se deshace; una «hora no confirmada» posible es solo una marca, y la imposible sí
+  es anomalía; «Ventas que llegaron después del cierre» junta también cobros y movimientos; una
+  anomalía puede ofrecer lo que la resuelve, como «Hay N» o emitir con la fecha del día una factura
+  cuya fecha ARCA ya no acepta (R9).
 - **La IA:** en Más → Administración → IA, la clave (solo el Superadministrador; se ven sus últimos
-  4 caracteres), el modelo de cada uso, el tope mensual (US$ 20 de arranque) y lo gastado; 3
-  intentos de la IA para corregir un lector (R13).
-- **El dólar y los costos viejos:** la cotización, una sola y sin valor de arranque, que al cambiar
-  muestra cuántos precios cambian y se confirma, sin «Deshacer»; 7 días sin cambiarla para la
-  anomalía; un costo es viejo a los 90 días (R14).
+  4 caracteres), el modelo de cada uso (sin valor de arranque escrito: el más barato que alcance, que
+  fija el diseño técnico probando con listas reales), el tope mensual (de US$ 1 a 500; 20 de
+  arranque) y lo gastado; de 1 a 10 intentos de la IA para corregir un lector, 3 de arranque (R13).
+- **El dólar y los costos viejos:** la cotización y los días sin cambiarla son ajustes de Listas
+  de precios, y Vender solo los usa; la cotización, una sola, hasta $ 1.000.000 y sin valor de
+  arranque, al cambiar muestra cuántos precios cambian y se confirma, sin «Deshacer»; de 1 a 90 días
+  sin cambiarla para la anomalía (7 de arranque); un costo es viejo a los 90 días (de 7 a 730)
+  (R14).
 - **Vender:** tope de descuento 10 %, 5 ventas en espera, recargo por medio 0 %, cuotas 1, 3 y 6 con
   0 %, presupuestos 7 días, 30 días para retirar un pedido, cambios 15 días, garantía 6 meses y 10 %
-  de diferencia de precio sin conexión (R15).
+  de diferencia de precio sin conexión, cada uno con su rango (R15).
 - **La factura:** el monto para pedir el DNI (se carga al instalar), 5 días de una factura pendiente
   antes de la anomalía, 30 días del enlace al PDF, los datos del negocio, y el CUIT y el certificado
-  de ARCA, solo del Superadministrador (R16).
+  de ARCA, solo del Superadministrador; cada número, con su rango (R16).
 - **El depósito:** ajuste grande, 50 % y 10 a la vez; los conteos: 90 días de ventas, A 80 %, B
-  15 %, cada 1, 3 y 6 meses, y 7 días para un conteo abierto (R17).
+  15 %, cada 1, 3 y 6 meses, y 7 días para un conteo abierto; cada uno con su rango (R17).
 - **Las compras:** pedido «Atrasado» a los 7 días, $ 1.000 de diferencia en el total de un
-  comprobante, 10 fotos y 10 MB por comprobante (R18).
-- **Los clientes:** deuda «Atrasada» a los 30 días (R19).
+  comprobante, 10 fotos y 10 MB por comprobante; cada uno con su rango (R18).
+- **Los clientes:** deuda «Atrasada» a los 30 días (de 1 a 365) (R19).
 - **La caja y el negocio:** $ 1.000 de diferencia de caja, fondo de $ 0, 2 días sin cerrar la caja,
-  90 días para «no rota», y las categorías de gastos, que con gastos se dan de baja y no se borran
+  90 días para «no rota», cada uno con su rango, y las categorías de gastos, que con gastos se dan de baja y no se borran
   (R20).
 - **Sin conexión:** las horas para trabajar son las de entrar; copia vieja a los 3 días; luz roja a
   las 4 horas sin mandar (R21).

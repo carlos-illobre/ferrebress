@@ -167,6 +167,16 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   «Vender sobre el límite» deja cobrar en cuenta corriente pasándose del límite del cliente
   (10 · R5.7), y «Ajustar la caja», anotar un «Ajuste de caja» (14 · R7.2): cada uno es un permiso
   aparte, que ningún otro incluye.
+
+  **Los permisos que incluyen a otros de otro grupo:** al tildarlos en un rol, los incluidos se
+  tildan solos y no se pueden destildar mientras estén, como los de este capítulo.
+
+  | Permiso | Incluye | Para qué |
+  |---|---|---|
+  | Ver la ganancia | «Ver cómo va el negocio», «Ver costos» y «Ver la deuda con proveedores» | Toda ganancia, también la del día en Vender, pide «Ver la ganancia»: con «Ver costos» solo no se ve. Y la deuda con proveedores se ve en todos lados con un solo permiso, «Ver la deuda con proveedores» (14 · R9.2; 10 · R12.3; 11 · R1.2) |
+  | Ajustar la caja | «Ver los cierres de caja» | Para corregir un cierre hay que verlo (14 · R1.2) |
+  | Vender sobre el límite | «Vender en cuenta corriente» | 10 · R1.3 |
+  | Registrar pagos a proveedores | «Ver la deuda con proveedores» | 11 · R1.2 |
 - **R7.2** **Lo que no pide ningún permiso:** entrar, salir y el manual; la configuración del propio
   dispositivo (salvo «Trabajar sin conexión», que pide su permiso, 15 · R1.2), y ver y cerrar las sesiones propias y cortar el propio celular perdido, en
   Configuración (04 · R6 a R8);
@@ -201,11 +211,19 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   y «Cargar el certificado de ARCA» (10 · R10.13): no se le suman al rol Administrador, solo al
   Superadministrador, que es el único que cambia la clave de la IA y el CUIT y el certificado de
   ARCA. Los roles que propone cada capítulo (Vendedor, Comprador…) se escriben en ese capítulo. El
-  rol Administrador se puede renombrar y cambiar, pero no borrar.
+  rol Administrador se puede renombrar y cambiar, pero no borrar. El Superadministrador tampoco se
+  borra (R7.15).
 - **R7.14** **Los dos permisos del Superadministrador los da solo quien los tiene:** sumarle
   cualquiera de los dos a un rol, o darle a una persona un rol que los tiene, pide tener ese
   permiso, además de «Administrar roles». Así un Administrador no se los da a sí mismo. Sin
   tenerlos, esas casillas y ese rol se ven sin poder tocarse, y el servidor lo rechaza (R7.6).
+- **R7.15** **El rol Superadministrador no se borra y siempre lo tiene alguien:** siempre queda al
+  menos una persona activa que ya entró alguna vez con ese rol; quien nunca entró no cuenta, como
+  en R1.3. Por eso no se guarda dar de baja a la última, sacarle el rol ni borrarla, y nadie se lo
+  saca a sí mismo: lo tiene que hacer otra persona que lo tenga (R7.14). El rol se puede renombrar,
+  y conserva siempre sus dos permisos propios: «Cambiar la clave de la IA» y «Cargar el certificado
+  de ARCA» no se le destildan. El servidor lo controla siempre, también si dos personas hacen esos
+  cambios al mismo tiempo.
 - **R7.5** **Cada persona activa tiene al menos un rol**, y puede todo lo que permite cualquiera de
   ellos. Darle o quitarle un rol pide «Administrar roles». Para que alguien no pueda hacer nada se lo
   da de baja (R4).
@@ -423,7 +441,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **E66** **Dado** la pantalla de un rol, **cuando** se miran los permisos, **entonces** están en
   sus grupos (Usuarios, Vender, Catálogo, Depósito, Compras, Clientes, Caja, Negocio, Mejoras y
   errores, Procesos, Sin conexión y Administración), y «Vender sobre el límite» y «Ajustar la caja»
-  no se tildan solos al tildar ningún otro.
+  no se tildan solos al tildar ningún otro; al tildar «Ajustar la caja», «Ver los cierres de caja»
+  se tilda solo.
 - **E67** **Dado** una persona con el rol Administrador y sin el Superadministrador, **cuando** le
   manda al servidor una clave de la IA o un certificado de ARCA, **entonces** el servidor lo rechaza
   diciendo qué permiso falta, y nada cambia.
@@ -434,3 +453,19 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **E69** **Dado** el Superadministrador, **cuando** le da el rol Superadministrador a otra persona
   y confirma que es él (R3.8), **entonces** esa persona puede cambiar la clave de la IA y el
   certificado de ARCA desde su próximo pedido.
+- **E70** **Dado** un rol sin permisos de Negocio ni de Compras, **cuando** se le tilda «Ver la
+  ganancia», **entonces** «Ver cómo va el negocio», «Ver costos» y «Ver la deuda con proveedores»
+  se tildan solos y no se pueden destildar mientras siga «Ver la ganancia».
+- **E71** **Dado** una persona con «Ver costos» y sin «Ver la ganancia», **cuando** mira Vender,
+  **entonces** ve costos y márgenes, y no la ganancia del día (10 · R12.3).
+- **E72** **Dado** el rol Superadministrador, **cuando** se lo quiere borrar o destildarle «Cambiar
+  la clave de la IA» o «Cargar el certificado de ARCA», **entonces** no se puede; renombrarlo sí.
+- **E73** **Dado** una sola persona activa con el rol Superadministrador, **cuando** otra persona
+  la quiere dar de baja o sacarle ese rol, **entonces** no se guarda y se dice que siempre tiene
+  que quedar alguien con él.
+- **E74** **Dado** dos personas activas con el rol Superadministrador que ya entraron, **cuando**
+  una se lo quiere sacar a sí misma, **entonces** no se guarda: se lo tiene que sacar la otra;
+  **cuando** una se lo saca a la otra, se guarda.
+- **E75** **Dado** dos personas con el rol Superadministrador, una que ya entró y otra que nunca
+  entró, **cuando** se quiere dar de baja a la que ya entró, **entonces** no se guarda: la que
+  nunca entró no cuenta.

@@ -7,8 +7,8 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 ## Cada regla en una línea
 
 - **Marco:** menú Vender · Catálogo · Depósito · Negocio · Más, con pestañas por parte (Vender:
-  Vender · Ventas del día · Presupuestos · Pedidos; Catálogo: Productos · Listas · Duplicados · Ítems
-  libres; Depósito: Stock · Fallados · Para comprar · Pedidos · Recibir · Conteos; Negocio: Resumen ·
+  Vender · Ventas del día · Presupuestos · Pedidos de clientes; Catálogo: Productos · Listas · Duplicados · Ítems
+  libres; Depósito: Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir · Conteos; Negocio: Resumen ·
   Ventas · Compras · Inventario · Gastos · Para el contador · Caja · Clientes · Proveedores · Lo que
   no se vendió); lo que falta dice «Pronto»; siempre abre en la primera opción y no recuerda nada;
   un número al lado de una opción dice cuánto hay para mirar; el menú de la persona tiene «Avisar» y

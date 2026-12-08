@@ -12,22 +12,23 @@ ambiente de pruebas.
   En la computadora va a la izquierda; en el celular, abajo. Dónde va el menú no es una regla que
   limite al director de arte: es la elección de hoy.
 - **R1.2** Cada parte tiene sus pestañas (el submenú):
-  - Vender: Vender · Ventas del día · Presupuestos · Pedidos (10 · R1.1). «Pedidos» son los que
-    encargan los clientes.
+  - Vender: Vender · Ventas del día · Presupuestos · Pedidos de clientes (10 · R1.1).
   - Catálogo: Productos · Listas · Duplicados · Ítems libres (07 · R11.1, 08 · R1.1, 10 · R2.9).
-  - Depósito: Stock · Fallados · Para comprar · Pedidos · Recibir · Conteos (09 · R1.1, 11 · R1.1,
-    16 · R1.1). Acá «Pedidos» son los que se le hacen a un proveedor.
+  - Depósito: Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir · Conteos
+    (09 · R1.1, 11 · R1.1, 16 · R1.1). Las dos opciones de pedidos llevan el nombre entero, «Pedidos
+    de clientes» y «Pedidos a proveedores», para que no haya dos opciones que se llamen igual.
   - Negocio: Resumen · Ventas · Compras · Inventario · Gastos · Para el contador · Caja · Clientes ·
     Proveedores · Lo que no se vendió (14 · R1.1, R9.1; 13 · R1.1; 11 · R1.1; 10 · R19.4). Negocio es
     para los números del negocio y para las cuentas con clientes y proveedores.
-  - Más: Anomalías · Procesos · Mejoras y errores · Usuarios · Configuración · Administración ·
-    Manual. Usuarios tiene sus pestañas: Usuarios · Roles · Quién hizo qué (la auditoría registra lo que hacen
+  - Más: Procesos · Mejoras y errores · Usuarios · Configuración · Administración · Manual. Las
+    anomalías no son una opción de Más: están dentro de Administración (06 · R9.2). Usuarios tiene sus pestañas: Usuarios · Roles · Quién hizo qué (la auditoría registra lo que hacen
     las personas; administrarlas y ver lo que hicieron no es parte del negocio). En el celular, Más es una
     sola lista, sin grupos, en este mismo orden.
 - **R1.9** **Un número al lado de una parte o de una opción** dice cuánto hay ahí para mirar, y lo
   define el capítulo de esa opción: las sugerencias pendientes en Duplicados (07 · R11.1), los
   productos con stock bajo en Depósito (09 · R8.3), las facturas vencidas en Negocio y en Proveedores
-  (11 · R8.9), las anomalías abiertas en Más y en Administración (06 · R9.5) y lo nuevo en Mejoras y
+  (11 · R8.9), las anomalías abiertas en Más, en Administración y en su opción Anomalías
+  (06 · R9.5) y lo nuevo en Mejoras y
   errores (12 · R7). Lo ve solo quien puede abrir esa opción; sin nada, no hay número. Llega con los
   pedidos que la aplicación ya hace, sin consultas propias (R4.3).
 - **R1.10** **El menú de la persona** (en la computadora, su tarjeta, al pie del menú; en el celular,
@@ -214,10 +215,11 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
   nombrarlo si alguien pregunta.
 - **R9.4** El aviso lleva una captura de la pantalla y los últimos pasos que se hicieron (qué se
   tocó y en qué pantalla), sin lo que se escribió y sin la sesión de la persona. La captura tapa los
-  datos de clientes (nombre, teléfono, CUIT, saldo) y todo lo que pide «Ver costos»: los importes
+  datos de clientes (nombre, teléfono, CUIT, DNI, domicilio, correo, nota y saldo) y todo lo que pide «Ver costos»: los importes
   (costos, y los precios que dejan sacarlos, como los de los márgenes rápidos), los márgenes y los
   proveedores; se tapa siempre, y lo que se guarda y se manda es la captura ya tapada (12 · R3). Se
-  guarda en el dispositivo hasta que se manda. Si antes se toca «Salir» o vence la sesión, no se
+  guarda cifrado en el dispositivo hasta que se manda, también en uno sin «Trabajar sin conexión»
+  (12 · R4). Si antes se toca «Salir» o vence la sesión, no se
   borra: queda guardado y sale cuando esa persona vuelve a entrar en ese dispositivo; otra persona
   que entre ahí no lo ve ni lo manda (12 · R4.3).
 - **R9.2** El aviso va a Mejoras y errores (capítulo 12): «Avisar y seguir» entra como un aviso
@@ -243,8 +245,9 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
   Vender · Catálogo · Depósito · Negocio · Más, a la izquierda en la computadora y abajo en el
   celular, y abre la primera opción que exista.
 - **E01b** **Dado** una persona que puede usar todo, **cuando** abre cada parte, **entonces** ve
-  sus pestañas en el orden de R1.2: en Vender, Vender · Ventas del día · Presupuestos · Pedidos; en
-  Depósito, Stock · Fallados · Para comprar · Pedidos · Recibir · Conteos.
+  sus pestañas en el orden de R1.2: en Vender, Vender · Ventas del día · Presupuestos · Pedidos de
+  clientes; en Depósito, Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir ·
+  Conteos.
 - **E01c** **Dado** tres sugerencias de duplicados pendientes y ningún producto con stock bajo,
   **cuando** mira el menú quien puede abrir Duplicados, **entonces** «Duplicados» lleva un 3 y
   Depósito no lleva número; quien no puede abrir Duplicados no ve la opción ni el número.

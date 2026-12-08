@@ -32,7 +32,10 @@ Reglas completas en [rules.md](rules.md).
   Compras, Clientes, Caja, Negocio, Mejoras y errores, Procesos, Sin conexión y Administración); al
   instalar, Administrador y Superadministrador, que reciben todo permiso nuevo, salvo «Cambiar la
   clave de la IA» y «Cargar el certificado de ARCA», que son solo del Superadministrador, el rol del
-  primer Administrador, y los da solo quien los tiene; cada persona activa tiene
+  primer Administrador, y los da solo quien los tiene; el rol Superadministrador no se borra,
+  conserva sus dos permisos y siempre lo tiene alguna persona activa que ya entró; «Ver la ganancia»
+  incluye «Ver cómo va el negocio», «Ver costos» y «Ver la deuda con proveedores», y «Ajustar la
+  caja», «Ver los cierres de caja»; cada persona activa tiene
   al menos un rol; el servidor controla cada pedido; lo que no se puede usar no aparece, y por la
   dirección dice qué permiso falta; sin conexión, los últimos permisos conocidos; nadie actúa sobre
   quien tiene más permisos; solo cuenta como quien administra quien ya entró; la baja conserva los

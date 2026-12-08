@@ -15,7 +15,7 @@ se dejó y qué propone mejorar (constitución, paso 1).
 
 | Capítulo | Qué cubre | Estado |
 |---|---|---|
-| 00 · La aplicación ([`00-app`](00-app/summary.md)) | El marco, el menú, el teclado, la luz de conexión, la versión nueva, el manual | Reglas aprobadas; sus pantallas se diseñan con el módulo que las necesita |
+| 00 · La aplicación ([`00-app`](00-app/summary.md)) | El marco, el menú (con «Pedidos de clientes» en Vender y «Pedidos a proveedores» en Depósito), el teclado, la luz de conexión, la versión nueva, el manual | Reglas aprobadas; sus pantallas se diseñan con el módulo que las necesita |
 | 01 · Entrar ([`01-sign-in`](01-sign-in/summary.md)) | Entrar y salir, y el marco vacío al que se llega | Programado; Carlos lo probó y lo aprobó; paso 9: el manual |
 | 02 · Personas ([`02-users`](02-users/summary.md)) | Personas, roles, permisos y sesiones, en dos etapas: a. personas y sesiones; b. roles y permisos | Etapa a: reglas, pantallas y diseño aprobados; se programa |
 | 03 · Celular y computadora ([`03-device-link`](03-device-link/summary.md)) | Vincular, espejo, lector de códigos, fotos, en dos etapas: a. vínculo y espejo; b. lector de códigos y fotos | Etapa a: reglas y pantallas aprobadas; diseño técnico; etapa b: por escribir |
@@ -44,7 +44,9 @@ están en la [constitución](../project/constitution.md) y en [docs/technical](.
 Carlos ya las confirmó. El analista de negocio de cada capítulo parte de acá y las pasa a su
 `rules.md`.
 
-- **02 · Personas:** se arranca con un solo rol, Administrador. La pantalla para crear roles, darles
+- **02 · Personas:** se arranca con dos roles: Administrador y Superadministrador, que además
+  cambia la clave de la IA y carga el certificado de ARCA, no se borra y siempre lo tiene alguna
+  persona activa. La pantalla para crear roles, darles
   permisos y asignarlos a las personas existe desde el principio; cada módulo define solo los
   permisos que justifica.
 - **03 · Celular y computadora:** se vinculan con un botón en la computadora, y solo dos
@@ -58,7 +60,9 @@ Carlos ya las confirmó. El analista de negocio de cada capítulo parte de acá 
   permiso (15). El vínculo entre celular y
   computadora no está acá: va solo en su indicador (03).
 - **06 · Administración:** la pantalla de anomalías, a la que cada módulo le suma las suyas (etapa b;
-  los ajustes de la etapa a ya están en su capítulo).
+  los ajustes de la etapa a ya están en su capítulo). Se abre solo desde Más → Administración →
+  Anomalías: no es una opción de Más. Cada ajuste que es un número tiene su rango y su valor de
+  arranque.
 - **07 · Catálogo:** todo producto viene de la lista de precios de un proveedor; no se dan de alta
   productos a mano. El proveedor en uso es el más barato según la última lista de cada proveedor,
   sin contar los costos viejos (los de una lista de más días que los que fija Administración), y se

@@ -15,7 +15,8 @@ los 5 años que se guarda el registro entero; lo más viejo se archiva fuera de 
   dice qué anota en el suyo); cuándo, con la hora del servidor; lo hecho sin conexión, con su marca
   y dos horas, cuándo se hizo (la del servidor en el último contacto más lo que midió el
   dispositivo) y cuándo llegó, o la del dispositivo marcada «hora no confirmada» si no se puede
-  saber; quién y a quién, con el nombre de ese momento y «(hoy: …)»; solo lo que cambió, con el
+  saber (solo una marca; la hora imposible suma además una anomalía), y la entrada sin conexión
+  con la misma hora medida; quién y a quién, con el nombre de ese momento y «(hoy: …)»; solo lo que cambió, con el
   antes y el después, salvo los datos personales de clientes y vendedores, de los que queda qué
   dato cambió sin sus valores; dispositivo, navegador y dirección de internet (R2).
 - **Quién lo ve:** quien tiene «Ver quién hizo qué», que ve todo de todos, sin huecos; al instalar,

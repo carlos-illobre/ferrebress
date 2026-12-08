@@ -88,7 +88,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Cambio sin la venta | Un cambio o una devolución que se acepta sin encontrar la venta | `exchangeWithoutSale` |
 | Fallado | Lo que no anda o llegó roto: no vuelve al stock ni se vende, y se le reclama al proveedor | `faulty` |
 | Presupuesto | Los productos y sus precios para un cliente, sin vender; vigente, vencido o convertido en venta | `quote` (`valid`, `expired`, `converted`) |
-| Pedido de cliente | Lo que un cliente encarga porque no hay, con uno o más productos | `customerOrder` |
+| Pedido de cliente | Lo que un cliente encarga porque no hay, con uno o más productos; en el menú, «Pedidos de clientes» | `customerOrder` |
 | Pendiente / llegó en parte / llegó / sin retirar / retirado / cancelado | Los estados de un pedido de cliente; «Llegó en parte» es cuando algo está apartado y algo falta | `status` (`pending`, `partlyArrived`, `arrived`, `notCollected`, `collected`, `cancelled`) |
 | Vender sobre el límite | El permiso que deja cobrar en cuenta corriente pasándose del límite de deuda del cliente | `sellOverLimit` |
 | Seña | Lo que el cliente adelanta al encargar un pedido | `deposit` |
@@ -130,7 +130,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Recepción | Recibir la mercadería de una compra, con o sin pedido | `goodsReceipt` |
 | Renglón sin producto | Un renglón recibido que todavía no se unió a un producto del catálogo | `unmatchedLine` |
 | No pedido | Lo que llega sin haber estado en el pedido | `unordered` |
-| Pedido (a proveedor) | Lo que se le encarga a un proveedor | `purchaseOrder` |
+| Pedido a proveedor | Lo que se le encarga a un proveedor; en el menú, «Pedidos a proveedores» | `purchaseOrder` |
 | Enviar / cancelar / cerrar un pedido | | `send` / `cancel` / `close` |
 | Cerrado incompleto | El pedido que se cerró sin que llegara todo | `closedIncomplete` |
 | Para comprar | Lo que conviene pedir: lo que está con stock bajo y lo que se anotó para comprar | `toBuy` |
@@ -147,7 +147,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Stock | Cuánto hay de cada producto | `stock` |
 | Sin contar | El producto del que todavía nadie dijo cuánto hay | `uncounted` |
 | Mínimo | La cantidad por debajo de la cual un producto está con stock bajo | `minStock` |
-| Stock libre | Lo que hay de un producto menos lo apartado para pedidos de clientes; es lo que cuenta para el aviso de que no alcanza y para «stock bajo» | `freeStock` |
+| Stock libre | Lo que hay de un producto menos lo apartado para pedidos de clientes; es lo que cuenta para el aviso de que no alcanza y para «stock bajo» | `availableStock` |
 | Stock bajo | El producto cuyo stock libre, sin lo apartado, está por debajo de su mínimo | `lowStock` |
 | Movimiento de stock | Cada suma o resta del stock, con su motivo | `stockMovement` |
 | Historia del stock | Los movimientos de stock de un producto, del más nuevo al más viejo | `stockHistory` |
@@ -230,7 +230,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Autorizar | Dar de alta a alguien con su correo | `authorize` |
 | Activar / dar de baja | Dejar entrar o no a alguien | `activate` / `deactivate` |
 | Rol | Un grupo de permisos con un nombre | `role` |
-| Superadministrador | El rol que tiene todos los permisos, también los dos que el Administrador no tiene: cambiar la clave de la IA y cargar el certificado de ARCA | `superAdministrator` |
+| Superadministrador | El rol que tiene todos los permisos, también los dos que el Administrador no tiene: cambiar la clave de la IA y cargar el certificado de ARCA; no se borra y siempre lo tiene alguna persona activa | `superAdministrator` |
 | Permiso | Algo que se puede hacer; son fijos | `permission` |
 | Sesión | Un dispositivo en el que alguien está adentro | `session` |
 | Entrar / salir | Abrir o cerrar la propia sesión | `signIn` / `signOut` |
