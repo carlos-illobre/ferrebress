@@ -1,0 +1,20 @@
+/* El proveedor en el celular (11 · pantalla 8). */
+.sa { display: grid; gap: 10px; margin-bottom: 12px; }
+.sa-card { padding: 12px 14px; }
+.po-sup { display: flex; align-items: center; gap: 12px; }
+.po-sup .grow { flex: 1; min-width: 0; display: grid; }
+.sa-stats .value { font-size: 20px; }
+.sa-ov { color: var(--urgent-text) !important; font-weight: 700; }
+.sa-tabs { margin-bottom: 12px; }
+.sa-row, .sa-pay { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.sa-row .chev { align-self: center; }
+.sa-amt { font-size: 17px; font-weight: 800; white-space: nowrap; }
+.sa-late { color: var(--error-text); }
+.sa-pay .pills { display: flex; gap: 4px; margin-top: 3px; }
+.sa-pay .end .btn { margin-right: -8px; }
+.sa-pay.is-voided .sa-amt { color: var(--text-3); text-decoration: line-through; }
+.po-lh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 18px 4px 8px; }
+.sa-after { min-height: 0; }
+.sa-fq input { width: 52px; }
+.sd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+label.ck.card { padding: 12px 14px; }

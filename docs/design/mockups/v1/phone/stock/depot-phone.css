@@ -1,0 +1,119 @@
+/* Depósito en el celular (09 Stock, 11 Compras, 16 Conteos): lo que comparten las pantallas del bloque.
+   Lo cargan todas, después de ../../common/phone.css. Lo demás es del kit. */
+
+/* Los filtros en una fila que se corre de costado, y la cuenta de abajo (como Productos) */
+.dp-chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad) 4px; scrollbar-width: none; }
+.dp-chips::-webkit-scrollbar { display: none; }
+.dp-chips .chip { flex: none; }
+.dp-chips .chip .x { margin-right: -4px; }
+.dp-count { margin: 10px 4px; font-size: 14px; font-weight: 650; color: var(--text-2); }
+.dp-count b { color: var(--ink); font-weight: 800; }
+
+/* Un renglón de producto: la cantidad a la derecha, grande, porque es lo que se busca */
+.dp-row { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.dp-row .t-row { font-size: 16px; }
+.dp-row .pills { margin-top: 5px; }
+.dp-row .end { padding-top: 1px; }
+.dp-q { font-size: 18px; font-weight: 800; white-space: nowrap; letter-spacing: -.01em; }
+.dp-row .end small { font-size: 12.5px; color: var(--text-3); font-weight: 650; max-width: 96px; text-align: right; line-height: 16px; }
+.dp-row.is-fresh { animation: enter-row var(--time-nav) var(--spring) both; }
+.dp-row.is-fresh::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 2px var(--success); opacity: 0; animation: flash 1s var(--ease) both; pointer-events: none; }
+.dp-row.is-picked { background: var(--pine-soft); }
+.dp-row .pick { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--border-strong); display: grid; place-items: center; flex: none; margin-top: 12px; color: #fff; transition: background-color var(--time-micro), border-color var(--time-micro); }
+.dp-row.is-picked .pick { background: var(--pine); border-color: var(--pine); }
+.dp-more { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 18px 0 8px; color: var(--text-3); font-size: 14px; font-weight: 650; text-align: center; }
+
+/* La barra de abajo: buscar a la izquierda, el botón a la derecha (como Productos y el conteo) */
+.dp-ab { display: grid; gap: 10px; }
+.dp-ab-find { display: flex; gap: 8px; }
+.dp-ab .search { flex: 1; min-height: 52px; border-radius: 16px; background: var(--background); box-shadow: none; }
+.dp-ab .search input { height: 50px; }
+.dp-ab .scan { width: 52px; min-height: 52px; border-radius: 16px; padding: 0; }
+.dp-ab-acts { display: flex; gap: 8px; }
+.dp-ab-acts .btn { flex: 1 1 0; min-width: 0; padding: 0 12px; }
+.dp-ab-sel { display: flex; align-items: center; gap: 10px; }
+.dp-ab-sel .grow { flex: 1; min-width: 0; font-weight: 750; }
+
+/* Los grupos (por proveedor) */
+.dp-group { margin-top: 18px; }
+.dp-group:first-child { margin-top: 4px; }
+.dp-ghead { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.dp-ghead .grow { flex: 1; min-width: 0; }
+.dp-ghead .t-section { font-size: 17px; }
+.dp-gfoot { display: flex; align-items: center; gap: 8px; padding: 10px 16px 12px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.dp-gfoot .grow { flex: 1; min-width: 0; }
+
+/* La ficha en la parte de stock y la historia (09 · pantallas 2 y 4) */
+.st { display: grid; gap: 14px; padding-bottom: 8px; }
+.st-head { display: flex; gap: 14px; align-items: center; }
+.st-head .name { font-size: 20px; line-height: 26px; font-weight: 800; letter-spacing: -.01em; margin: 0; overflow-wrap: anywhere; }
+.st-big { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 14px 16px; }
+.st-big .n { font-size: 34px; line-height: 38px; font-weight: 800; letter-spacing: -.02em; }
+.st-big .pills { justify-content: flex-end; max-width: 150px; }
+.st-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.st-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; width: 100%; text-align: left; }
+.st-row + .st-row { border-top: 1px solid var(--border); }
+.st-row .lbl { flex: 1; min-width: 0; color: var(--text-2); font-weight: 600; }
+.st-row .val { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+.st-row:is(button):active { background: var(--pressed); }
+.st-row .chev { color: var(--text-3); margin-right: -4px; }
+.hs { display: grid; grid-template-columns: 36px 1fr auto; gap: 2px 12px; padding: 12px 16px; align-items: start; }
+.hs + .hs { border-top: 1px solid var(--border); }
+.hs .ico { grid-row: span 3; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--sunken); color: var(--text-2); }
+.hs .ico.in { background: var(--success-soft); color: var(--success-text); }
+.hs .ico.out { background: var(--pine-soft); color: var(--pine-text); }
+.hs .ico.bad { background: var(--error-soft); color: var(--error-text); }
+.hs .ico.adj { background: var(--urgent-soft); color: var(--urgent-text); }
+.hs .what { font-weight: 750; font-size: 15.5px; }
+.hs .to { text-align: right; font-weight: 800; white-space: nowrap; }
+.hs .to small { display: block; font-size: 12.5px; color: var(--text-3); font-weight: 650; }
+.hs .who, .hs .note { grid-column: 2 / 4; font-size: 14px; color: var(--text-2); }
+.hs .note { font-style: italic; }
+
+/* Las letras A, B y C (16 · R7) */
+.abc { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: 12px; font-weight: 800; background: var(--sunken); color: var(--text-2); flex: none; }
+.abc.a { background: var(--pine); color: #fff; }
+.abc.b { background: var(--pine-soft); color: var(--pine-text); }
+.abc-split { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; }
+.abc-split b { margin-right: 6px; }
+
+/* Cuentas de importes (como «Así se calcula») */
+.acc { display: grid; gap: 0; }
+.acc-line { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 15px; }
+.acc-line + .acc-line { border-top: 1px dashed var(--border); }
+.acc-line .v { font-weight: 700; text-align: right; white-space: nowrap; }
+.acc-line.tot { font-weight: 800; font-size: 16px; border-top: 1px solid var(--border-strong); }
+.acc-line.tot .v { font-weight: 800; }
+
+/* Elegir entre opciones grandes (proveedor, motivo, plazo) */
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); text-align: left; transition: transform var(--time-micro) var(--ease), border-color var(--time-micro); }
+.opt:active { transform: scale(.985); }
+.opt .grow { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.opt.is-selected { border-color: var(--pine); box-shadow: inset 0 0 0 1px var(--pine); }
+.opt .radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border-strong); flex: none; }
+.opt.is-selected .radio { border-color: var(--pine); background: var(--pine); box-shadow: inset 0 0 0 4px #fff; }
+.opts { display: grid; gap: 8px; }
+
+/* Un renglón que se tilda (facturas, remitos, fallados) */
+.ck { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 14px; width: 100%; text-align: left; }
+.ck + .ck { border-top: 1px solid var(--border); }
+.ck input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--pine); flex: none; margin: 0; }
+.ck .grow { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.ck .end { text-align: right; display: grid; gap: 2px; justify-items: end; }
+
+/* Lo que pasó al confirmar algo grande (recibir, cerrar un conteo) */
+.done { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 28px 16px 20px; }
+.done .badge { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; background: var(--success-soft); color: var(--success-text); }
+.done .t-title { font-size: 24px; line-height: 30px; }
+.done p { margin: 0; color: var(--text-2); }
+.done-acts { display: grid; gap: 8px; width: 100%; margin-top: 6px; }
+
+/* La hoja de una cantidad (cerrar un fallado, el mínimo) */
+.qty-big { display: flex; align-items: center; gap: 10px; }
+.qty-big .input { height: 60px; font-size: 28px; font-weight: 800; text-align: center; border-radius: 16px; }
+.qty-big .unit { font-size: 18px; font-weight: 700; color: var(--text-2); }
+.calc-line { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: var(--sunken); font-size: 15px; font-weight: 650; }
+.calc-line .icon-s { margin-top: 3px; flex: none; }
+
+/* El contorno de foco va en el grupo (:focus-within), no en el campo de adentro ni en el buscador (para pasar al kit) */
+.input-group > .input:focus-visible, .search input:focus-visible { outline: none; }

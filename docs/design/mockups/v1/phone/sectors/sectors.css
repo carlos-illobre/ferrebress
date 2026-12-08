@@ -1,0 +1,17 @@
+/* Los sectores y el sector en el celular (16 · pantallas 2 y 3). */
+.sc-help { margin: 0 4px 10px; }
+.sc-row { align-items: center; }
+.sc-row .pills { display: flex; margin-top: 4px; }
+.sc-n { width: 28px; height: 28px; border-radius: 9px; background: var(--sunken); color: var(--text-2); display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: none; }
+.sc-ord { display: flex; gap: 6px; flex: none; }
+.sc-ord .btn-icon { width: 44px; height: 44px; }
+.sc-none-list { margin-top: 12px; }
+.sc-page { display: grid; gap: 12px; }
+.sc-card { display: grid; gap: 12px; padding: 14px 16px; }
+.po-lh { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 4px 0; min-height: 32px; }
+.sc-prod { align-items: center; }
+.sc-pick { width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--border-strong); display: grid; place-items: center; flex: none; color: #fff; transition: background-color var(--time-micro), border-color var(--time-micro); }
+.sc-pick.is-on { background: var(--pine); border-color: var(--pine); }
+.sc-foot { display: flex; align-items: center; gap: 8px; width: 100%; }
+.sc-foot .btn { flex: 1; }
+.sc-foot .grow { flex: 1.2; font-weight: 650; }

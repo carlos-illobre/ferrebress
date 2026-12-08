@@ -1,0 +1,17 @@
+/* Recibir en el celular (11 · pantalla 4). */
+.rc { display: grid; gap: 10px; }
+.po-lh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 4px 0; }
+.rc-lh { margin: 22px 4px 10px; }
+.rc-draft { display: grid; gap: 10px; padding: 14px 16px; }
+.rc-dh { display: flex; gap: 12px; align-items: center; }
+.rc-dh .grow { flex: 1; min-width: 0; display: grid; }
+.rc-da { display: flex; gap: 8px; justify-content: flex-end; }
+.rc-da .btn { flex: 1; }
+.rc-days { font-weight: 800; font-size: 15px; white-space: nowrap; }
+.rc-days.is-late { color: var(--error-text); }
+.rc-pu { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.rc-pu .pills { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.rc-pu .chev { align-self: center; }
+.rc-pu.is-voided .t-row { text-decoration: line-through; color: var(--text-3); }
+.rc-off { display: flex; gap: 6px; margin: 12px 4px; }
+.is-offline-dim { opacity: .5; }

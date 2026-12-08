@@ -1,0 +1,18 @@
+/* Conteos en el celular (16 · pantalla 1). */
+.ct { display: grid; gap: 10px; }
+.po-lh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 4px 0; }
+.ct-open { display: grid; gap: 10px; padding: 14px 16px; width: 100%; text-align: left; }
+.ct-open:active { transform: scale(.99); }
+.ct-open.is-late { border-color: var(--error-soft); box-shadow: inset 3px 0 0 var(--error), var(--shadow-1); }
+.ct-oh, .ct-of { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ct-of b { color: var(--ink); }
+.ct-go { display: inline-flex; align-items: center; gap: 2px; color: var(--pine-text); font-weight: 750; white-space: nowrap; }
+.ct-late { color: var(--error-text) !important; font-weight: 650; }
+.ct-help { margin: 0 4px 2px; line-height: 24px; }
+.ct-help .abc { vertical-align: middle; }
+.ct-row { align-items: center; padding-top: 12px; padding-bottom: 12px; }
+.ct-row .main { gap: 4px; }
+.ct-n { display: grid; justify-items: center; width: 52px; flex: none; }
+.ct-n b { font-size: 22px; font-weight: 800; line-height: 26px; color: var(--urgent-text); }
+.ct-n small { font-size: 11.5px; font-weight: 700; color: var(--text-3); }
+.ct-nosector { margin-top: 8px; }

@@ -1,0 +1,14 @@
+/* La compra en el celular (11 · pantalla 6). */
+.pu { display: grid; gap: 12px; }
+.pu-card { display: grid; gap: 12px; padding: 14px 16px; }
+.pu-card.is-voided .t-section { text-decoration: line-through; color: var(--text-3); }
+.po-sup { display: flex; align-items: center; gap: 12px; }
+.po-sup .grow { flex: 1; min-width: 0; display: grid; }
+.po-lh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 4px -4px; }
+.pu-line { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.pu-line .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.pu-line .main > span:last-child .btn { margin-top: 6px; }
+.po-q { font-size: 17px; font-weight: 800; white-space: nowrap; }
+.pu-line .end small { font-size: 12.5px; color: var(--text-3); font-weight: 650; white-space: nowrap; }
+.rg-nothumb { display: grid; place-items: center; background: var(--sunken); color: var(--text-3); }
+.rg-two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 10px; }

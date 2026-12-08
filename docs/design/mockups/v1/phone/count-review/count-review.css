@@ -1,0 +1,30 @@
+/* Revisar y cerrar en el celular (16 · pantalla 5). */
+.rv { display: grid; gap: 10px; }
+.rv-top { display: grid; gap: 8px; padding: 14px 16px; }
+.rv-sec { font-size: 19px; font-weight: 800; }
+.rv-total { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-weight: 650; color: var(--text-2); }
+.rv-total b { font-size: 20px; color: var(--success-text); }
+.rv-total b.neg { color: var(--error-text); }
+.rv-h { display: flex; align-items: center; gap: 8px; margin: 14px 4px 0; }
+.rv-h .count, .rv-fold .count { min-width: 24px; height: 22px; padding: 0 7px; border-radius: 11px; background: var(--sunken); font-size: 13px; font-weight: 800; display: inline-grid; place-items: center; color: var(--text-2); }
+.rv-fold .count.pine { background: var(--pine-soft); color: var(--pine-text); }
+.rv-hint { margin: -4px 4px 0; }
+.rv-row { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.rv-row .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.rv-d { font-size: 18px; font-weight: 800; white-space: nowrap; }
+.rv-d.neg { color: var(--error-text); }
+.rv-d.pos { color: var(--success-text); }
+.rv-row .end small { font-size: 12.5px; color: var(--text-3); font-weight: 650; white-space: nowrap; }
+.rv-q { font-weight: 800; white-space: nowrap; }
+.rv-fold { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 52px; margin-top: 8px; padding: 0 14px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--border); text-align: left; }
+.rv-fold .grow { flex: 1; }
+.rv-same { animation: fade-up var(--time) var(--ease) both; }
+.rv-all { display: flex; align-items: center; gap: 8px; margin: 0 4px; }
+.rv-nc .main { gap: 6px; }
+.rv-ch > button { min-height: 40px; font-size: 14px; }
+.rv-nc.is-unseen { box-shadow: inset 3px 0 0 var(--urgent); background: var(--urgent-soft); }
+.rv-err { margin-top: 8px; }
+.rv-bar { display: grid; gap: 8px; }
+.rv-sum { text-align: center; }
+.rv-bar .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rv-bar .spinner { width: 18px; height: 18px; border-width: 2px; }
