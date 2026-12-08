@@ -24,6 +24,76 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla.
   pendiente y se reintenta.
 - **Para una factura A, el CUIT del cliente se pide en la venta,** en el momento de cobrar.
 - **Anular una venta facturada** emite sola la nota de crédito.
+- **Punto de venta:** uno solo, electrónico, para todo el local.
+- **Consumidor final:** el DNI se pide solo cuando el total pasa el monto desde el que ARCA exige
+  identificar al comprador; el monto se carga en Administración (06).
+- **Los datos del cliente de una factura A** (razón social, domicilio, condición frente al IVA) se
+  traen solos del padrón de ARCA al tipear el CUIT, y el cliente queda guardado (13). Sin conexión se
+  tipean a mano y se verifican al volver.
+- **Si ARCA rechaza una factura o no contesta,** la venta sigue cobrada: la factura queda pendiente y
+  se reintenta sola; pasado un plazo que fija Administración (06), va a las anomalías con el motivo.
+- **Una venta hecha sin conexión** se factura sola al volver la conexión, con la fecha de la venta.
+  No hay talonario en papel.
+- **Corregir, cambiar o devolver una venta facturada** emite nota de crédito solo por lo que vuelve o
+  baja, y factura nueva solo por lo que se agrega o sube.
+- **En la factura,** el descuento de un renglón va como bonificación de ese renglón; lo que se aplica
+  sobre el total (descuento, recargo por medio de pago, redondeo) se reparte en proporción entre las
+  tasas de IVA.
+- **Una venta en cuenta corriente** se factura al vender, como cualquier venta.
+- **El certificado de ARCA y el CUIT del negocio** los carga solo el Superadministrador, en
+  Administración (06); el certificado se guarda cifrado y no se vuelve a mostrar.
+
+### Presupuestos
+
+- **Los hace quien tiene «Vender»;** no hay un permiso aparte. Necesitan conexión.
+- **Vigencia:** los días que fija Administración (06), de arranque 7; se cambia en cada presupuesto.
+- **Al convertirlo en venta,** vale el precio del presupuesto mientras está vigente; vencido, el del
+  día, mostrando la diferencia en cada renglón antes de cobrar.
+- **Se convierte entero o en parte:** pasa a ser una venta, y ahí se quitan renglones o se cambian
+  cantidades antes de cobrar.
+- **El cliente es opcional:** uno guardado, o solo un nombre y un teléfono, que no se guardan como
+  cliente.
+- **No reserva stock:** avisa si al convertirlo no alcanza.
+- **La lista de presupuestos** muestra su estado (vigente, vencido, convertido) y se busca por
+  cliente, producto o número.
+
+### El comprobante por WhatsApp o PDF
+
+- **Lo que se manda es la factura de ARCA en PDF;** no hay un comprobante aparte. El presupuesto
+  tiene su propio PDF, que dice «no válido como factura».
+- **Por WhatsApp:** se abre el WhatsApp del dispositivo con el número y un mensaje con el enlace al
+  PDF; la persona toca «Enviar».
+- **El enlace al PDF** es imposible de adivinar y vence a los días que fija Administración (06), de
+  arranque 30; después se manda de nuevo desde la venta.
+- **Se manda** al teléfono del cliente elegido o a uno tipeado en el momento, que no se guarda.
+- **El PDF lleva** los datos del negocio que exige la factura, más el logo y el teléfono, cargados en
+  Administración (06).
+
+### «Ventas del día»
+
+- **Arriba:** el total, cuántas ventas, lo cobrado con cada medio de pago y el promedio por venta, y
+  aparte lo devuelto y lo anulado.
+- **La ganancia del día** se ve solo con «Ver costos» (08 · R1.2).
+- **Quien vende sin «Ver las ventas del día»** ve solo sus propias ventas de hoy, sin totales.
+- **Cada venta muestra** la hora, quién cobró, el cliente, los medios de pago con sus importes, los
+  renglones, el estado de la factura (emitida, pendiente, rechazada) y sus cambios, devoluciones y
+  correcciones.
+- **Una venta se busca** por producto, cliente, importe o número de factura, entre las que siguen
+  dentro del plazo de cambios.
+- **Un cambio o devolución sin encontrar la venta** se acepta con un permiso aparte, al precio de
+  hoy, solo como cambio o saldo a favor, nunca devolviendo dinero, y va a las anomalías.
+
+### Celular y computadora (03)
+
+- **Vinculados,** la venta se cobra desde cualquiera de los dos, una sola vez; el otro muestra
+  «Cobrada» y queda vacío.
+- **El celular como lector en la venta:** la cámara sigue leyendo hasta que se la cierra, y cada
+  código va a la venta y suena o vibra. En el resto de la aplicación lee uno y se cierra (03 · R9).
+- **«Pasar a la caja»:** una venta armada en un celular se manda a la computadora del mostrador,
+  donde queda en espera aunque la use otra persona.
+- **Un código leído que no es de ningún producto** ofrece venderlo como ítem libre o, con «Cambiar
+  los datos de un producto», cargarle el código a un producto (07); la venta no se frena.
+- **Un producto dado de baja que todavía tiene stock** se vende con su último precio y un aviso.
 
 ### Armar la venta
 
@@ -124,13 +194,6 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla.
 
 ## Lo que falta decidir
 
-- La factura de ARCA en detalle: punto de venta, el monto desde el que se identifica al consumidor
-  final, la nota de crédito parcial en cambios, devoluciones y correcciones, y la factura de una
-  venta hecha sin conexión.
-- Presupuestos: vigencia, qué precio vale al convertirlo, si lleva cliente y cómo se manda.
-- El comprobante por WhatsApp o PDF: qué datos del negocio lleva y a qué teléfono va.
-- «Ventas del día»: qué números y filtros tiene y cómo se busca una venta para un cambio.
-- La venta entre el celular y la computadora: el espejo, quién cobra y el lector de códigos (03).
 - Pedidos de clientes de lo que no hay, combos, productos propios y dólares en detalle (09, 07, 08).
 - La cuenta corriente completa (13), el cierre de caja (14) y los movimientos de stock (09).
 - Sin conexión en detalle (15b), las consultas no satisfechas (quién las ve y cómo) y qué detalle de

@@ -233,8 +233,8 @@ No se construyen ahora; el diseño no les cierra la puerta.
   con los precios que puso quien vendió (la última palabra la tiene el vendedor, no la aplicación),
   y lo que no pasa va a anomalías para un Administrador. Rechazar una anomalía ajusta el stock o
   deja la diferencia de caja, según corresponda. Lo de alguien dado de baja (también un celular
-  robado y denunciado) va a anomalías, diga la hora que diga el celular. Sin conexión, la factura
-  se hace a mano con el talonario. Lo guardado en el celular va cifrado con una clave que solo da
+  robado y denunciado) va a anomalías, diga la hora que diga el celular. La factura de una venta hecha
+  sin conexión se emite sola al volver, con la fecha de la venta; no hay talonario (capítulo 10). Lo guardado en el celular va cifrado con una clave que solo da
   la huella (PRF de la passkey), si no es costoso. Perder lo no enviado (el celular roto o borrado)
   es un riesgo aceptado.
   Cómo se guarda, para el diseño técnico (paso 3): IndexedDB con `idb`, ya elegido en ADR-013, para
