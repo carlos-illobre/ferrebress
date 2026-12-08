@@ -1,0 +1,666 @@
+# 14 · Números del negocio: reglas
+
+Dos cosas que se miran en Negocio: **la caja** del local, con su cierre (secciones 1 a 8), y **«Cómo
+va el negocio»**: ventas, ganancia, inventario, gastos, compras y lo que hay que pasarle al contador
+(secciones 9 a 16). La caja tiene que ser más rápida que contar la plata y anotarla en el cuaderno;
+los números tienen que entenderse sin saber de contabilidad, y cada uno dice de dónde sale. El
+resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [screens.md](screens.md).
+
+**Estado:** reglas escritas (etapa 1); falta la revisión entre capítulos y la aprobación.
+
+**Lo que no está acá, y por qué:**
+
+- **La caja no se abre:** una caja es todo lo que pasa entre un cierre y el siguiente (R2.1). Un paso
+  más al empezar el día es un paso que el cuaderno no tiene.
+- **No hay una caja por persona ni por dispositivo:** el local tiene un solo cajón. Cada cobro lleva
+  quién lo hizo, y el cierre lo informa por persona (R6.1).
+- **Cerrar la caja no frena nada:** no hay «caja cerrada, no se puede vender». Lo que se cobra
+  después va a la caja siguiente (R2.3).
+- **Un cierre guardado no se cambia ni se reabre:** lo mal contado se corrige con un «Ajuste de caja»
+  en la caja siguiente (R7.2), así el historial dice siempre lo que pasó.
+- **No se ve lo esperado antes de contar:** se cuenta a ciegas (R4.2), para que la cuenta no se
+  acomode al número.
+- **No hay conexión con el posnet ni con el banco:** la comparación es opcional y se tipea (R6.3).
+- **Los números no se actualizan solos:** se calculan al abrir y al tocar «Actualizar» (R9.5), para
+  no gastar datos del celular (constitución, III).
+- **No hay un balance ni contabilidad:** «Resultado» es la ganancia bruta menos los gastos (R12.3), y
+  «Para el contador» es una cuenta aproximada (R16.4). La liquidación la hace el contador.
+- **El resumen en palabras no usa IA:** son frases de reglas fijas (R10.5).
+- **No hay presupuestos de gastos, objetivos de venta ni proyecciones.**
+- **Las ventas del día, venta por venta,** están en «Ventas del día» (10); la deuda de cada cliente,
+  en Clientes (13); la de cada proveedor y sus facturas, en Proveedores (11); las cantidades de
+  stock, en Stock (09). Acá están los totales.
+
+## La caja
+
+## 1. La pantalla y los permisos de la caja
+
+- **R1.1** **Negocio → Caja,** en el celular y en la computadora, con las mismas reglas. Tiene dos
+  pestañas: la caja abierta, con sus movimientos y «Retiro», «Gasto», «Ingreso» y «Cerrar la caja»;
+  y «Cierres», con el historial (R8).
+- **R1.2** **Los permisos de la caja,** en el grupo «Caja»:
+
+  | Permiso | Qué deja hacer |
+  |---|---|
+  | Cerrar la caja | Contar el efectivo y guardar el cierre, y ver y mandar el resumen del cierre que está haciendo |
+  | Mover dinero de la caja | Anotar un retiro, un gasto o un ingreso, y anularlo hasta el cierre |
+  | Ver los cierres de caja | Ver durante el día todos los movimientos de la caja abierta y cuánto efectivo debería haber; el historial de cierres, con sus diferencias; y mandar el resumen de cualquier cierre |
+
+  Como todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4).
+- **R1.3** **Negocio → Caja la ve quien tiene alguno de los tres.** Sin «Ver los cierres de caja» se
+  ven solo los retiros, los gastos y los ingresos de la caja abierta, que es lo que hace falta para
+  anotarlos y corregirlos: no se ven las ventas, los cobros ni ningún total, para que quien después
+  cuenta no pueda sacar la cuenta de lo esperado.
+- **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
+  qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
+  Tampoco entrega lo esperado ni el historial a quien no tiene «Ver los cierres de caja».
+- **R1.5** **Con el celular y la computadora vinculados,** la caja se espeja como cualquier pantalla
+  (03 · R6), también lo que se va tipeando al contar.
+
+## 2. Qué es una caja
+
+- **R2.1** **Hay una sola caja para todo el local, y no se abre:** una caja es todo lo que pasa entre
+  un cierre y el siguiente. La primera empieza al instalar, con el cajón en $ 0.
+- **R2.2** **Se puede cerrar más de una vez por día:** cada cierre cubre lo que pasó desde el
+  anterior.
+- **R2.3** **Cerrar la caja no frena nada:** lo que se cobra después del corte (R4.1) va a la caja
+  siguiente (10).
+- **R2.4** **Lo esperado** es el efectivo que tendría que haber en el cajón: el fondo que quedó del
+  cierre anterior (R5.2), más lo que entró en efectivo, menos lo que salió en efectivo:
+
+  | Suma | Resta |
+  |---|---|
+  | Lo cobrado en efectivo de las ventas, sin el vuelto (10) | Los reintegros en efectivo de devoluciones y anulaciones (10) |
+  | Las señas en efectivo de pedidos de clientes (10) | Los retiros (R3.1) |
+  | Los cobros de cuenta corriente en efectivo (13) | Los gastos de la caja (R3.2) |
+  | Los ingresos (R3.3) | Los pagos en efectivo a proveedores (11) |
+  | Los ajustes de caja que suman (R7.2) | El saldo a favor devuelto a un cliente (13) |
+  | | Los ajustes de caja que restan (R7.2) |
+
+- **R2.5** **No entra en la caja** lo vendido en cuenta corriente ni lo pagado con saldo a favor (10):
+  el cierre los informa aparte (R6.1). Lo cobrado con débito, crédito, transferencia o QR tampoco es
+  efectivo: se informa por medio.
+- **R2.6** **Las ventas en espera no son ventas:** el cierre no las cuenta (10).
+- **R2.7** **Una venta anulada o corregida antes del cierre de su caja** cuenta por lo que quedó. Lo
+  que se devuelve en efectivo por una venta de una caja ya cerrada sale de la caja abierta; aquel
+  cierre no cambia (R7.1).
+- **R2.8** **Cada movimiento lleva quién lo hizo y la hora del servidor** (constitución, VI); lo hecho
+  sin conexión, la hora que le toca según el capítulo 15.
+
+## 3. Dinero que entra y sale sin ser una venta
+
+- **R3.1** **«Retiro»:** un importe mayor que cero y un motivo de la lista «Depósito en el banco»,
+  «Retiro del dueño» y «Otro»; con «Otro», la nota es obligatoria. Resta de lo esperado.
+- **R3.2** **«Gasto»:** un importe mayor que cero, una categoría de la lista de gastos (R14.1) y una
+  nota opcional. Resta de lo esperado y aparece entre los gastos de «Cómo va el negocio» (R14.4).
+- **R3.3** **«Ingreso»:** un importe mayor que cero y un motivo, escrito. Suma a lo esperado. Sirve,
+  por ejemplo, para el cambio que se trae del banco.
+- **R3.4** **Los anota quien tiene «Mover dinero de la caja».** Se anotan también sin conexión, en el
+  dispositivo que tiene «Trabajar sin conexión», y se mandan solos al volver (15); hasta entonces
+  llevan la marca «Sin mandar».
+- **R3.5** **Un retiro o un gasto mayor que lo que hay** se anota igual: quien anota puede no ver lo
+  esperado (R1.3), y la diferencia aparece al cerrar.
+- **R3.6** **Llegan solos desde otros capítulos,** y acá solo se ven: el «Pago a proveedor» en
+  efectivo, que se registra en Compras (11); el reintegro en efectivo de una devolución (10); el
+  cobro de cuenta corriente y el «Saldo a favor devuelto» (13). Se corrigen donde se hicieron.
+- **R3.7** **Un movimiento mal anotado se deshace con «Deshacer»,** en los 5 segundos siguientes.
+  Después, y hasta el cierre de su caja, se anula con un motivo obligatorio y «Mover dinero de la
+  caja»: deja de contar y queda a la vista como anulado, con quién lo anuló y por qué. Anular
+  necesita conexión.
+- **R3.8** **Después del cierre, un movimiento no se toca:** se corrige con un «Ajuste de caja»
+  (R7.2).
+- **R3.9** **Repetir no duplica:** el mismo movimiento que llega dos veces al servidor se guarda una
+  sola vez (constitución, IV).
+
+## 4. Contar y cerrar
+
+- **R4.1** **Cierra quien tiene «Cerrar la caja»,** con conexión. El corte es el momento en que se
+  toca «Cerrar la caja»: lo que se cobra o se anota mientras se cuenta ya es de la caja siguiente.
+  Si se sale sin guardar, no hubo cierre y la caja sigue como estaba.
+- **R4.2** **Se cuenta a ciegas:** primero se tipea lo contado; recién después aparecen lo esperado y
+  la diferencia. Mientras se cuenta no se ve ningún total de la caja, tampoco para quien tiene «Ver
+  los cierres de caja».
+- **R4.3** **Lo contado se tipea como un total.** Una ayuda opcional suma por billete y moneda: se
+  tipea cuántos hay de cada uno y el total se arma solo. Los billetes y las monedas de la ayuda son
+  los de curso legal.
+- **R4.4** **La diferencia** es lo contado menos lo esperado: «Sobran $ 500», «Faltan $ 1.200» o
+  «Da justo».
+- **R4.5** **Si hay diferencia, se puede volver a contar** antes de guardar, las veces que haga
+  falta. Vale el último recuento, y en el cierre queda cuántas veces se contó y qué dio cada vez.
+- **R4.6** **Una diferencia hasta el tope** que fija Administración (06), de arranque $ 1.000, se
+  guarda sin más. Si lo pasa, sobrante o faltante, se guarda igual y va a las anomalías (R17.2). El
+  cierre nunca se frena por una diferencia.
+- **R4.7** **La nota de la diferencia** se puede escribir siempre y nunca es obligatoria.
+- **R4.8** **Si dos personas cierran a la vez,** se guarda un solo cierre: la segunda ve que la caja
+  ya se cerró, quién la cerró y a qué hora.
+- **R4.9** **Cerrar una caja sin ningún movimiento** se puede: sirve para contar el cajón.
+
+## 5. El fondo para el cambio
+
+- **R5.1** **Al cerrar se dice cuánto efectivo queda en el cajón;** lo que se saca es lo contado
+  menos eso, y se calcula solo. De arranque se propone dejar el fondo que fija Administración (06),
+  cuyo valor de arranque es $ 0; si lo contado no llega al fondo, se propone dejar todo.
+- **R5.2** **Lo que queda es el punto de partida de la caja siguiente** (R2.4).
+- **R5.3** **No se puede dejar más de lo contado** ni un importe negativo.
+
+## 6. Los medios electrónicos
+
+- **R6.1** **El cierre informa,** además del efectivo:
+  - el total y la cantidad de operaciones de cada medio: Débito, Crédito por cantidad de cuotas, y
+    Transferencia o QR, con las ventas y los cobros de cuenta corriente aparte;
+  - lo vendido en cuenta corriente y lo pagado con saldo a favor;
+  - lo cobrado por cada persona, con cada medio.
+- **R6.2** **Esos totales no entran en la diferencia del efectivo.**
+- **R6.3** **La comparación con el posnet y el banco es opcional:** al cerrar, o después desde el
+  cierre, se tipea el total del cierre del posnet, que se compara con Débito más Crédito, y lo que
+  entró por transferencia o QR, que se compara con ese medio. Si alguna diferencia pasa el tope de
+  la caja (R4.6), va a las anomalías (R17.2). Después del cierre la tipea quien tiene «Ver los
+  cierres de caja».
+- **R6.4** **Los reintegros electrónicos sin el tilde de «hecho»** (10) se listan en el cierre, cada
+  uno con su venta, su medio y su importe. Los que quedan pendientes pasan a la caja siguiente y se
+  vuelven a listar hasta que alguien los tilda.
+
+## 7. Después del cierre
+
+- **R7.1** **Un cierre guardado no se cambia:** ni lo contado, ni lo esperado, ni sus movimientos.
+- **R7.2** **Lo mal contado se corrige con un «Ajuste de caja»** en la caja abierta: un importe que
+  suma o resta a lo esperado, un motivo obligatorio y la referencia al cierre que corrige. Lo anota
+  quien tiene «Mover dinero de la caja» y «Ver los cierres de caja», los dos. Se deshace y se anula
+  como cualquier movimiento (R3.7).
+- **R7.3** **Un pago de cuenta corriente en efectivo anulado después del cierre de su caja** deja
+  solo un «Ajuste de caja» en la caja abierta, que resta ese efectivo, con la referencia al pago
+  (13). Lo hace la anulación: no pide los permisos de R7.2.
+- **R7.4** **Una venta hecha sin conexión que llega después del cierre de su caja** cuenta en esa
+  caja, la que estaba abierta a la hora de la venta: el cierre conserva lo contado y lo esperado con
+  que se guardó, queda marcado «con ventas que llegaron después», muestra aparte esas ventas con su
+  efectivo y cómo queda la diferencia con ellas, y esa diferencia va a las anomalías (R17.2). No
+  entra en la caja abierta.
+- **R7.5** **Una caja que no se cerró el día anterior** se ve en la pantalla de la caja: «La caja no
+  se cerró desde el martes 3». Se cierra todo junto, en un solo cierre. Si pasan sin cerrar los días
+  que fija Administración (06), de arranque 2, va a las anomalías (R17.2).
+- **R7.6** **Mientras la caja de un día no se cerró,** sus ventas se siguen pudiendo corregir (10).
+
+## 8. El historial y el resumen del cierre
+
+- **R8.1** **Quien cierra ve solo el cierre que está haciendo:** al guardarlo ve su resumen y lo
+  puede mandar; no ve los anteriores.
+- **R8.2** **El historial de cierres,** para quien tiene «Ver los cierres de caja», es una lista del
+  más nuevo al más viejo con la fecha, la hora, quién cerró, lo contado, lo esperado y la
+  diferencia, y las marcas «con ventas que llegaron después» y «con ajuste». Se filtra por persona,
+  por fechas y por «con diferencia». Se baja de a partes.
+- **R8.3** **Al abrir un cierre se ven todos sus movimientos:** las ventas en efectivo, los cobros de
+  cuenta corriente, los reintegros, los retiros, los gastos, los ingresos, los pagos a proveedores,
+  el saldo a favor devuelto, los ajustes y los anulados; los recuentos; el fondo que quedó y lo que
+  se sacó; los medios electrónicos (R6.1); la comparación con el posnet y el banco; la nota; y los
+  ajustes posteriores que lo corrigen. Lo esperado se abre en su cuenta (00 · R8.1).
+- **R8.4** **Durante el día,** quien tiene «Ver los cierres de caja» ve en la caja abierta todos los
+  movimientos y cuánto efectivo debería haber, con su cuenta.
+- **R8.5** **El resumen del cierre** es un PDF con lo contado, lo esperado, la diferencia y su nota,
+  el fondo que quedó, lo que se sacó, los totales por tipo de movimiento y los medios electrónicos.
+  Se manda por WhatsApp con un toque, como la factura (10): se abre el WhatsApp del dispositivo con
+  un mensaje y el enlace al PDF, y la persona elige a quién. El enlace vence como el de la factura.
+
+## Cómo va el negocio
+
+## 9. Las pantallas, los permisos y cómo se usa
+
+- **R9.1** **Negocio → Resumen, Ventas, Compras, Inventario, Gastos y «Para el contador»,** en el
+  celular y en la computadora, con las mismas reglas.
+- **R9.2** **Los permisos,** en el grupo «Negocio»:
+
+  | Permiso | Qué deja hacer |
+  |---|---|
+  | Ver cómo va el negocio | Ver las ventas (R11), los rankings por unidades y por pesos (R11.4) y lo que no rota, sin importes de costo (R13.4) |
+  | Ver la ganancia | Ver además la ganancia, los gastos y el resultado (R12, R14), el dinero invertido (R13), las compras y la deuda con proveedores (R15.1), lo que deben los clientes (R15.2) y «Para el contador» (R16) |
+  | Cargar gastos | Cargar, cambiar y anular los gastos que no salen de la caja (R14.3), y ver la lista de esos gastos |
+
+  «Ver la ganancia» incluye «Ver cómo va el negocio»: al tildarlo en un rol, el otro se tilda solo
+  (02 · R7.1). Como todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4).
+- **R9.3** **Cada pestaña aparece solo para quien puede ver algo de ella** (02 · R7.7): Resumen y
+  Ventas, con «Ver cómo va el negocio»; Inventario, con ese permiso, mostrando solo lo que no rota,
+  o con «Ver la ganancia», entero; Compras y «Para el contador», con «Ver la ganancia»; Gastos, con
+  «Ver la ganancia» o «Cargar gastos».
+- **R9.4** **El servidor controla cada pedido** (02 · R7.6): sin el permiso no entrega el número, y
+  queda el intento rechazado en Quién hizo qué (05 · R1.2). A quien no tiene «Ver la ganancia» no le
+  llega ningún costo ni ninguna ganancia, tampoco dentro de un ranking.
+- **R9.5** **Los números se calculan al abrir una pestaña y al tocar «Actualizar»;** no se actualizan
+  solos (constitución, III). Cada pestaña dice de qué hora son sus números. Lo que tarda muestra su
+  avance (00 · R7.3).
+- **R9.6** **Necesita conexión.** Sin ella se ve en gris lo último que se vio en ese dispositivo, con
+  su hora y «Reintentar» (00 · R4.4).
+- **R9.7** **Todo va en números y tablas, con un solo gráfico,** en Resumen (R10.4). Cada número se
+  abre en su detalle y dice de dónde sale (00 · R8.1).
+- **R9.8** **Cada tabla se baja como planilla,** con el mismo permiso con que se ve y con los mismos
+  números que se están viendo: el período y los filtros elegidos. Se baja en el dispositivo que la
+  pidió.
+- **R9.9** **Con el celular y la computadora vinculados,** se espejan como cualquier pantalla (03 ·
+  R6).
+
+## 10. Los períodos y el resumen
+
+- **R10.1** **Los períodos:** hoy, esta semana (de lunes a domingo), este mes, este año o un rango de
+  fechas. Los días son los del negocio, en su zona horaria (00 · R8.4). El período elegido vale para
+  todas las pestañas hasta que se cambia; al abrir, es «este mes».
+- **R10.2** **Cada número se compara** con el período anterior y con el mismo período del año pasado:
+  muestra el importe de cada uno y cuánto subió o bajó, en porcentaje. Si no hay con qué comparar,
+  dice «sin datos» en vez de un porcentaje.
+- **R10.3** **Una venta cuenta en el día en que se hizo,** también la hecha sin conexión que llega
+  después (15). Una devolución o una anulación cuenta en el día en que se hace.
+- **R10.4** **El gráfico de Resumen** muestra las ventas por día del período, contra el período
+  anterior; con «Ver la ganancia», también la ganancia bruta por día. Con el período «este año»,
+  va por mes.
+- **R10.5** **El resumen en palabras** se arma con frases de reglas fijas, sin IA, a partir de los
+  mismos números: cuánto se vendió y cuánto subió o bajó contra el período anterior; el medio de
+  pago más usado; el producto más vendido; y, con «Ver la ganancia», la ganancia bruta, el
+  resultado, lo que deben los clientes atrasados y lo que vence con proveedores en 7 días. Una
+  frase que no tiene con qué armarse no se muestra.
+- **R10.6** **Resumen muestra,** además: el total vendido, la cantidad de ventas y el promedio por
+  venta; y, con «Ver la ganancia», la ganancia bruta, los gastos, el resultado, el dinero
+  invertido, la deuda con proveedores y lo que deben los clientes (R15.2). Cada número lleva a su
+  pestaña.
+
+## 11. Las ventas
+
+- **R11.1** **De las ventas se ve:** el total, la cantidad de ventas y el promedio por venta; y el
+  reparto por medio de pago, por persona (quien cobró), por día de la semana y por hora.
+- **R11.2** **El total vendido** es lo cobrado por las ventas del período, con sus recargos,
+  descuentos y redondeo, y con IVA. No cuentan las ventas anuladas ni las ventas en espera. Los
+  cobros de cuenta corriente no son ventas (13): la venta en cuenta corriente contó el día en que
+  se hizo.
+- **R11.3** **Lo devuelto se muestra aparte:** el importe y la cantidad de devoluciones del período.
+  No se resta del total vendido.
+- **R11.4** **Lo que más se vende:** un ranking de productos por unidades, por pesos o por ganancia,
+  que se filtra por proveedor y por marca y se baja de a partes. El orden por ganancia y la columna
+  de ganancia son solo para quien tiene «Ver la ganancia». Los ítems libres y los servicios figuran
+  con su descripción.
+- **R11.5** **El reparto por medio de pago** separa el Crédito por cantidad de cuotas, e incluye
+  «Cuenta corriente» y «Saldo a favor» como medios.
+
+## 12. La ganancia y el resultado
+
+- **R12.1** **La ganancia se calcula con el costo guardado en cada renglón en el momento de
+  vender:** un cambio de costo posterior no cambia la ganancia de lo ya vendido.
+- **R12.2** **«Ganancia bruta»** es lo vendido sin IVA menos el costo de lo vendido. Lo devuelto y lo
+  anulado descuentan su venta y su costo.
+- **R12.3** **«Resultado»** es la ganancia bruta menos los gastos del período (R14.4).
+- **R12.4** **Los retiros del dueño** (R3.1) se muestran aparte y no restan del resultado. Los
+  depósitos en el banco, los pagos a proveedores y las compras tampoco restan: lo que pesa en la
+  ganancia es el costo de lo vendido.
+- **R12.5** **Lo vendido sin costo** (los ítems libres y los servicios) cuenta en las ventas y, en la
+  ganancia, va aparte como «sin costo»: se dice cuánto se vendió así y no se le inventa una
+  ganancia.
+- **R12.6** **La ganancia se ve** en total, en porcentaje de lo vendido sin IVA, por día en el
+  gráfico (R10.4) y por producto en el ranking (R11.4).
+
+## 13. El stock en dinero
+
+- **R13.1** **El stock vale** su cantidad por el costo de la lista vigente, sin IVA: lo que cuesta
+  reponerlo hoy (08). Es un número de hoy: no depende del período.
+- **R13.2** **Lo «sin contar»** (09) no se suma, y se dice cuántos productos quedan afuera, con
+  acceso a verlos. Los fallados no son stock (09).
+- **R13.3** **El dinero invertido** se ve en total, por proveedor y por marca, de mayor a menor.
+- **R13.4** **Lo que no rota:** los productos con stock y sin ninguna venta en los días que fija
+  Administración (06), de arranque 90, ordenados por lo que vale lo parado, con la cantidad y la
+  fecha de su última venta. Quien tiene «Ver cómo va el negocio» sin «Ver la ganancia» ve la lista
+  en ese orden, sin los importes.
+
+## 14. Los gastos
+
+- **R14.1** **Las categorías de gastos** son una lista corta que arma quien tiene «Cambiar los
+  ajustes», en Administración (06). De arranque: Sueldos, Alquiler, Servicios, Impuestos, Flete,
+  Mantenimiento y Otros. Es la misma lista de los gastos de la caja (R3.2).
+- **R14.2** **Una categoría con gastos no se borra:** se da de baja, deja de ofrecerse y sus gastos
+  la conservan. El nombre no se repite. Siempre queda al menos una.
+- **R14.3** **Los gastos que no salen de la caja** se cargan en Negocio → Gastos, con «Cargar
+  gastos»: la fecha (de arranque hoy; no puede ser posterior), la categoría, el importe, mayor que
+  cero, el medio con que se pagó (transferencia, débito, crédito, cheque u otro) y una nota
+  opcional. No mueven la caja.
+- **R14.4** **Los gastos del período** son los de la caja (R3.2) más los cargados acá, sin los
+  anulados. Se ven en total y por categoría, y cada uno en la lista, con su fecha, su categoría, su
+  importe, su medio («Efectivo de la caja» para los de la caja) y quién lo cargó.
+- **R14.5** **Un gasto cargado acá** se deshace con «Deshacer»; después se cambia o se anula, con
+  «Cargar gastos»; el anulado queda a la vista como anulado. Un gasto de la caja se corrige en la
+  caja (R3.7, R3.8).
+- **R14.6** **Los gastos que se repiten** se marcan «todos los meses». Cada mes, al abrir Gastos, los
+  que todavía no se cargaron ese mes se proponen arriba, con el importe del mes anterior: se
+  confirma, cambiando el importe si hace falta, o se toca «Este mes no». Nada se carga solo.
+  Sacarle la marca deja de proponerlo.
+- **R14.7** **Quien tiene «Cargar gastos» sin «Ver la ganancia»** ve la lista de los gastos cargados
+  en Negocio → Gastos, para cargarlos y corregirlos, sin los totales, los de la caja ni el
+  resultado.
+
+## 15. Las compras y las cuentas
+
+- **R15.1** **De las compras se ve** (11): lo comprado en el período por proveedor, los pagos hechos
+  en el período, la deuda con proveedores a la fecha, y lo que vence en los próximos 7 y 30 días,
+  con lo ya vencido aparte. Cada número lleva a Proveedores (11).
+- **R15.2** **De los clientes se ve** (13), en Resumen: el total que deben, cuánto de eso está
+  atrasado y el total en saldo a favor, con un toque para ir a «Para recordar».
+
+## 16. Para el contador
+
+- **R16.1** **Por mes,** se ven las ventas y las compras, cada una con su neto y su IVA por tasa (21
+  %, 10,5 % y 27 %) y su total.
+- **R16.2** **Las ventas salen de las facturas y las notas de crédito emitidas en ARCA** con fecha en
+  ese mes (10), separadas en A y B. Una factura pendiente o rechazada no cuenta, y se dice cuántas
+  hay y por cuánto.
+- **R16.3** **Las compras salen de las facturas de proveedores** con fecha en ese mes y de sus notas
+  de crédito (11), con su tipo (A, B o C). Los remitos y lo recibido sin comprobante no cuentan.
+- **R16.4** **La cuenta aproximada:** el IVA de las ventas menos el IVA de las compras; si da
+  positivo, «a pagar»; si da negativo, «a favor». Dice que es aproximada y que la liquidación la
+  hace el contador.
+- **R16.5** **Se bajan dos planillas,** la de ventas y la de compras, con una fila por comprobante:
+  fecha, tipo, número, cliente o proveedor con su CUIT, neto, IVA por tasa y total.
+
+## 17. Quién hizo qué y las anomalías
+
+- **R17.1** **A Quién hizo qué** (05 · R1.1) va, con quién, cuándo y sus importes: cada retiro, gasto
+  e ingreso de la caja; cada anulación de un movimiento, con su motivo; cada recuento y cada cierre,
+  con lo contado, lo esperado, la diferencia, el fondo y lo que se sacó; cada comparación con el
+  posnet y el banco; cada ajuste de caja, con el cierre o el pago que corrige; cada gasto cargado,
+  cambiado (con el antes y el después) o anulado; cada cambio en las categorías; y cada planilla
+  bajada, con qué tabla y de qué período. Mirar no se anota (05 · R1.3).
+- **R17.2** **Las anomalías de este capítulo** (06 · R9):
+  - **«Diferencia de caja»:** un cierre cuya diferencia pasa el tope (R4.6), con lo contado, lo
+    esperado, los recuentos, la nota y quién cerró.
+  - **«Diferencia con el posnet o el banco»:** una comparación que pasa el tope (R6.3).
+  - **«Ventas que llegaron después del cierre»:** con el cierre, las ventas y cómo queda la
+    diferencia (R7.4).
+  - **«La caja no se cerró»:** desde cuándo (R7.5). Se cierra sola al cerrar la caja.
+
+  Las tres primeras quedan abiertas hasta que alguien las marca revisadas.
+
+## Escenarios
+
+### La caja: pantalla y permisos
+
+- **E01** **Dado** una persona sin ningún permiso de la caja, **cuando** mira Negocio, **entonces**
+  Caja no aparece; si entra por la dirección, se le dice qué permiso falta.
+- **E02** **Dado** una persona con «Mover dinero de la caja» y sin «Ver los cierres de caja»,
+  **cuando** abre la caja, **entonces** ve los retiros, los gastos y los ingresos de la caja
+  abierta, y no ve ventas, cobros, lo esperado ni la pestaña «Cierres».
+- **E03** **Dado** E02, **cuando** pide por fuera de la pantalla lo esperado o el historial,
+  **entonces** el servidor no se los da y queda el intento rechazado en Quién hizo qué.
+- **E04** **Dado** una persona con «Ver los cierres de caja», **cuando** abre la caja, **entonces**
+  ve todos los movimientos de la caja abierta y cuánto efectivo debería haber, con su cuenta.
+- **E05** **Dado** una persona sin «Cerrar la caja», **cuando** manda un cierre por fuera de la
+  pantalla, **entonces** el servidor lo rechaza y la caja sigue abierta.
+- **E06** **Dado** el celular y la computadora vinculados, **cuando** en el celular se tipea lo
+  contado, **entonces** la computadora muestra lo mismo.
+
+### Qué entra en la caja
+
+- **E07** **Dado** un fondo de $ 20.000 del cierre anterior, ventas en efectivo por $ 50.000, un
+  cobro de cuenta corriente en efectivo de $ 10.000, un ingreso de $ 5.000, un retiro de $ 30.000,
+  un gasto de $ 2.000, un pago a proveedor en efectivo de $ 8.000, un reintegro en efectivo de
+  $ 3.000 y un saldo a favor devuelto de $ 1.000, **cuando** se mira lo esperado, **entonces** es
+  $ 41.000 y su cuenta muestra cada renglón.
+- **E08** **Dado** una venta de $ 9.000 pagada con $ 10.000 en efectivo, **cuando** se mira la caja,
+  **entonces** entran $ 9.000.
+- **E09** **Dado** una venta de $ 10.000 pagada $ 4.000 en efectivo y $ 6.000 con débito, **cuando**
+  se mira la caja, **entonces** a lo esperado entran $ 4.000 y Débito suma $ 6.000 y una operación.
+- **E10** **Dado** una venta en cuenta corriente y otra pagada con saldo a favor, **cuando** se mira
+  lo esperado, **entonces** ninguna lo cambia, y el cierre las informa aparte.
+- **E11** **Dado** una venta en espera con productos por $ 15.000, **cuando** se cierra la caja,
+  **entonces** el cierre no la cuenta.
+- **E12** **Dado** una venta en efectivo de $ 5.000 anulada antes del cierre, **cuando** se mira lo
+  esperado, **entonces** no la cuenta.
+- **E13** **Dado** una venta en efectivo de una caja ya cerrada, **cuando** hoy se devuelve en
+  efectivo, **entonces** el reintegro resta de la caja abierta y aquel cierre no cambia.
+- **E14** **Dado** una caja recién instalada, **cuando** se mira lo esperado antes de cualquier
+  movimiento, **entonces** es $ 0.
+
+### Retiros, gastos e ingresos
+
+- **E15** **Dado** quien tiene «Mover dinero de la caja», **cuando** anota un retiro de $ 30.000 con
+  el motivo «Depósito en el banco», **entonces** lo esperado baja $ 30.000 y queda en Quién hizo
+  qué.
+- **E16** **Dado** un retiro con el motivo «Otro», **cuando** se deja la nota vacía, **entonces** no
+  se guarda y se pide la nota.
+- **E17** **Dado** un gasto de $ 2.000 en «Flete», **cuando** se lo anota en la caja, **entonces** lo
+  esperado baja $ 2.000 y el gasto aparece en Negocio → Gastos, en «Flete», con el medio «Efectivo
+  de la caja».
+- **E18** **Dado** un ingreso de $ 5.000 con el motivo «Cambio del banco», **cuando** se lo anota,
+  **entonces** lo esperado sube $ 5.000.
+- **E19** **Dado** un retiro, un gasto o un ingreso, **cuando** se tipea un importe de 0, un negativo
+  o un texto, **entonces** no se guarda y se dice que va un importe mayor que cero.
+- **E20** **Dado** un retiro recién anotado, **cuando** se toca «Deshacer» antes de los 5 segundos,
+  **entonces** no queda ningún retiro.
+- **E21** **Dado** un gasto anotado hace una hora en la caja abierta, **cuando** se lo anula con el
+  motivo «Estaba repetido», **entonces** deja de contar en lo esperado y en los gastos, y se ve como
+  anulado, con el motivo y quién lo anuló.
+- **E22** **Dado** una anulación, **cuando** se deja el motivo vacío, **entonces** no se anula.
+- **E23** **Dado** un retiro de una caja ya cerrada, **cuando** se lo mira, **entonces** no se puede
+  anular; por fuera de la pantalla, el servidor lo rechaza.
+- **E24** **Dado** un dispositivo con «Trabajar sin conexión» y sin conexión, **cuando** se anota un
+  gasto, **entonces** queda guardado con la marca «Sin mandar» y, al volver la conexión, se manda
+  solo y resta de la caja abierta.
+- **E25** **Dado** un retiro que llega dos veces al servidor por un corte de red, **cuando** llega el
+  segundo, **entonces** hay un solo retiro.
+- **E26** **Dado** un pago en efectivo a un proveedor registrado en Compras, **cuando** se mira la
+  caja, **entonces** figura como «Pago a proveedor», resta de lo esperado y no se puede anular desde
+  la caja.
+- **E27** **Dado** una persona sin «Mover dinero de la caja», **cuando** manda un retiro por fuera de
+  la pantalla, **entonces** el servidor lo rechaza y lo esperado no cambia.
+
+### Contar y cerrar
+
+- **E28** **Dado** quien tiene «Cerrar la caja», **cuando** toca «Cerrar la caja», **entonces** se le
+  pide lo contado y no ve lo esperado ni ningún total.
+- **E29** **Dado** E28, **cuando** tipea $ 41.000 y lo esperado es $ 41.000, **entonces** aparecen lo
+  esperado y «Da justo».
+- **E30** **Dado** la ayuda por billete, **cuando** se tipean 3 billetes de $ 10.000 y 5 de $ 2.000,
+  **entonces** lo contado es $ 40.000.
+- **E31** **Dado** lo esperado en $ 41.000, **cuando** se tipean $ 40.500, **entonces** dice «Faltan
+  $ 500», con «Volver a contar» y «Guardar».
+- **E32** **Dado** E31, **cuando** se vuelve a contar y da $ 41.000 y se guarda, **entonces** el
+  cierre queda con contado $ 41.000 y diferencia $ 0, y dice que se contó dos veces: $ 40.500 y
+  $ 41.000.
+- **E33** **Dado** el tope en $ 1.000, **cuando** se guarda un cierre con «Faltan $ 800»,
+  **entonces** se guarda y no hay anomalía.
+- **E34** **Dado** el tope en $ 1.000, **cuando** se guarda un cierre con «Sobran $ 1.500»,
+  **entonces** se guarda igual y hay una anomalía «Diferencia de caja».
+- **E35** **Dado** un cierre con diferencia, **cuando** se guarda sin nota, **entonces** se guarda;
+  con nota, la nota queda en el cierre.
+- **E36** **Dado** el fondo de Administración en $ 20.000 y $ 41.000 contados, **cuando** se llega al
+  fondo, **entonces** propone dejar $ 20.000 y dice que se sacan $ 21.000.
+- **E37** **Dado** E36, **cuando** se cambia lo que queda a $ 15.000 y se guarda, **entonces** se
+  sacan $ 26.000 y la caja siguiente empieza con $ 15.000.
+- **E38** **Dado** $ 41.000 contados, **cuando** se quiere dejar $ 50.000, **entonces** no se puede y
+  se dice que no hay tanto.
+- **E39** **Dado** el fondo en $ 20.000 y $ 12.000 contados, **cuando** se llega al fondo,
+  **entonces** propone dejar los $ 12.000.
+- **E40** **Dado** una persona contando, **cuando** en otro dispositivo se cobra una venta en
+  efectivo, **entonces** esa venta es de la caja siguiente y no cambia lo esperado del cierre.
+- **E41** **Dado** una persona contando, **cuando** sale sin guardar, **entonces** no hay cierre y la
+  venta de E40 sigue en la misma caja.
+- **E42** **Dado** dos personas que cierran a la vez, **cuando** las dos guardan, **entonces** hay un
+  solo cierre y la segunda ve quién ya cerró y a qué hora.
+- **E43** **Dado** un dispositivo sin conexión, **cuando** se abre la caja, **entonces** «Cerrar la
+  caja» se ve gris y dice que necesita conexión.
+- **E44** **Dado** un cierre a las 13 y otro a las 20 del mismo día, **cuando** se mira el segundo,
+  **entonces** cubre solo lo que pasó desde las 13 y parte del fondo que dejó el primero.
+- **E45** **Dado** quien cerró sin «Ver los cierres de caja», **cuando** guarda, **entonces** ve el
+  resumen de ese cierre y lo puede mandar, y no ve ningún otro.
+
+### Los medios electrónicos
+
+- **E46** **Dado** ventas con débito por $ 30.000 en 4 operaciones, con crédito en 1 cuota por
+  $ 20.000 en 2, en 3 cuotas por $ 45.000 en 1, y transferencias por $ 12.000 en 3, **cuando** se
+  mira el cierre, **entonces** informa cada total con su cantidad, el crédito separado por cuotas.
+- **E47** **Dado** un cobro de cuenta corriente por transferencia de $ 20.000, **cuando** se mira el
+  cierre, **entonces** Transferencia o QR lo suma, aparte de las ventas.
+- **E48** **Dado** dos personas que cobraron, **cuando** se mira el cierre, **entonces** dice cuánto
+  cobró cada una con cada medio.
+- **E49** **Dado** un cierre con Débito $ 30.000 y Crédito $ 65.000, **cuando** se tipea $ 95.000
+  como total del posnet, **entonces** dice que coincide.
+- **E50** **Dado** el tope en $ 1.000 y E49, **cuando** se tipea $ 90.000, **entonces** dice que hay
+  $ 5.000 de diferencia y hay una anomalía «Diferencia con el posnet o el banco».
+- **E51** **Dado** un cierre, **cuando** no se tipea la comparación, **entonces** se guarda igual y
+  el cierre dice «sin comparar».
+- **E52** **Dado** un reintegro con débito sin el tilde de «hecho», **cuando** se cierra la caja,
+  **entonces** figura en el cierre; si sigue sin tilde, figura también en el cierre siguiente.
+
+### Después del cierre
+
+- **E53** **Dado** un cierre guardado, **cuando** se intenta cambiar lo contado por fuera de la
+  pantalla, **entonces** el servidor lo rechaza.
+- **E54** **Dado** un cierre de ayer que quedó con «Faltan $ 5.000» porque un fajo no se contó,
+  **cuando** quien tiene los dos permisos anota un «Ajuste de caja» de +$ 5.000 con el motivo y ese
+  cierre, **entonces** lo esperado de la caja abierta sube $ 5.000, el cierre de ayer no cambia y
+  muestra la marca «con ajuste» con acceso al ajuste.
+- **E55** **Dado** un ajuste de caja, **cuando** se deja el motivo vacío o no se elige el cierre,
+  **entonces** no se guarda.
+- **E56** **Dado** una persona con «Mover dinero de la caja» y sin «Ver los cierres de caja»,
+  **cuando** quiere anotar un ajuste de caja, **entonces** no ve la acción; por fuera de la
+  pantalla, el servidor lo rechaza.
+- **E57** **Dado** un pago de cuenta corriente en efectivo de $ 10.000 de una caja cerrada,
+  **cuando** se lo anula en Clientes, **entonces** la caja abierta tiene un «Ajuste de caja» de
+  −$ 10.000 con la referencia al pago, y aquel cierre no cambia.
+- **E58** **Dado** un cierre del lunes a las 20 con diferencia $ 0, **cuando** el martes llega una
+  venta en efectivo de $ 4.000 hecha sin conexión el lunes a las 18, **entonces** el cierre del
+  lunes conserva sus números, queda marcado «con ventas que llegaron después», muestra esa venta y
+  que con ella faltan $ 4.000, hay una anomalía, y lo esperado de la caja del martes no cambia.
+- **E59** **Dado** una venta hecha sin conexión el lunes a las 18 que llega el lunes a las 19, antes
+  del cierre, **cuando** se cierra, **entonces** cuenta como cualquier venta.
+- **E60** **Dado** una caja cuyo último cierre fue el martes 3, **cuando** se abre la caja el jueves
+  5, **entonces** dice «La caja no se cerró desde el martes 3», y al cerrar queda un solo cierre con
+  todo lo de esos días.
+- **E61** **Dado** los días sin cerrar en 2, **cuando** pasan 2 días sin cierre, **entonces** hay una
+  anomalía «La caja no se cerró»; al cerrar la caja, se cierra sola.
+
+### El historial y el resumen
+
+- **E62** **Dado** quien tiene «Ver los cierres de caja», **cuando** abre «Cierres», **entonces** ve
+  cada cierre con fecha, hora, quién cerró, contado, esperado y diferencia, del más nuevo al más
+  viejo.
+- **E63** **Dado** E62, **cuando** filtra «con diferencia» y una persona, **entonces** quedan los
+  cierres de esa persona con diferencia distinta de $ 0.
+- **E64** **Dado** un cierre, **cuando** se lo abre, **entonces** se ven sus ventas en efectivo,
+  cobros, reintegros, retiros, gastos, ingresos, pagos a proveedores, recuentos, el fondo, lo que se
+  sacó, los medios electrónicos y la comparación con el posnet.
+- **E65** **Dado** un cierre, **cuando** se toca enviar el resumen, **entonces** se abre WhatsApp con
+  un mensaje y el enlace al PDF, y no se manda nada hasta que la persona elige a quién y toca
+  «Enviar».
+- **E66** **Dado** un retiro, un cierre con dos recuentos y una comparación con el posnet, **cuando**
+  se mira Quién hizo qué, **entonces** figura cada uno con sus importes y quién lo hizo.
+
+### Cómo va el negocio: permisos y uso
+
+- **E67** **Dado** una persona sin ningún permiso de «Cómo va el negocio», **cuando** mira Negocio,
+  **entonces** no aparecen Resumen, Ventas, Compras, Inventario, Gastos ni «Para el contador».
+- **E68** **Dado** una persona con «Ver cómo va el negocio» y sin «Ver la ganancia», **cuando** abre
+  Resumen y Ventas, **entonces** ve las ventas y los rankings por unidades y por pesos, y no ve
+  ganancia, gastos, resultado, dinero invertido, deudas ni «Para el contador».
+- **E69** **Dado** E68, **cuando** pide por fuera de la pantalla el ranking por ganancia o el dinero
+  invertido, **entonces** el servidor no se los da y queda el intento rechazado.
+- **E70** **Dado** un rol al que se le tilda «Ver la ganancia», **cuando** se lo mira, **entonces**
+  «Ver cómo va el negocio» quedó tildado solo.
+- **E71** **Dado** Ventas abierta, **cuando** se cobra una venta en otro dispositivo, **entonces**
+  los números no cambian hasta tocar «Actualizar», y la pestaña dice de qué hora son.
+- **E72** **Dado** un dispositivo sin conexión que ya había abierto Resumen, **cuando** se lo abre de
+  nuevo, **entonces** se ve en gris lo último que se vio, con su hora y «Reintentar».
+- **E73** **Dado** un número cualquiera, **cuando** se lo toca, **entonces** se abre su detalle y
+  dice de dónde sale.
+- **E74** **Dado** la tabla de ventas por medio de pago de «este mes», **cuando** se la baja como
+  planilla, **entonces** trae los mismos números que se ven, y en Quién hizo qué queda la planilla
+  bajada, con qué tabla y de qué período.
+- **E75** **Dado** una persona que abre Resumen y cambia de período, **cuando** se mira Quién hizo
+  qué, **entonces** no hay nada de eso.
+
+### Períodos, resumen y ventas
+
+- **E76** **Dado** un miércoles, **cuando** se elige «esta semana», **entonces** el período va del
+  lunes a hoy.
+- **E77** **Dado** ventas de $ 1.200.000 en el período y $ 1.000.000 en el anterior, **cuando** se
+  mira el total, **entonces** dice que subió 20 % contra el anterior, con los dos importes.
+- **E78** **Dado** un negocio con menos de un año de datos, **cuando** se mira la comparación con el
+  año pasado, **entonces** dice «sin datos».
+- **E79** **Dado** un rango elegido a mano, **cuando** la fecha de inicio es posterior a la de fin,
+  **entonces** no se aplica y se dice por qué.
+- **E80** **Dado** el período «este mes», **cuando** se abre Resumen con «Ver la ganancia»,
+  **entonces** el gráfico muestra las ventas y la ganancia por día, contra el mes anterior, y es el
+  único gráfico.
+- **E81** **Dado** ventas que subieron 20 % y el efectivo como medio más usado, **cuando** se mira el
+  resumen en palabras, **entonces** dice frases como «Este mes se vendieron $ 1.200.000, un 20 % más
+  que el mes pasado» y «El medio más usado fue el efectivo».
+- **E82** **Dado** 10 ventas por $ 100.000, una de ellas anulada por $ 10.000, **cuando** se mira
+  Ventas, **entonces** el total es $ 90.000, la cantidad 9 y el promedio $ 10.000.
+- **E83** **Dado** una devolución de $ 5.000 en el período, **cuando** se mira Ventas, **entonces**
+  lo devuelto figura aparte, $ 5.000 y 1 devolución, y el total vendido no baja.
+- **E84** **Dado** un cobro de cuenta corriente de $ 30.000, **cuando** se mira Ventas, **entonces**
+  no suma al total vendido.
+- **E85** **Dado** una venta hecha sin conexión el lunes que llega el martes, **cuando** se miran las
+  ventas del lunes, **entonces** está.
+- **E86** **Dado** el ranking, **cuando** se lo ordena por unidades y se filtra por una marca,
+  **entonces** quedan los productos de esa marca, del que más unidades vendió al que menos.
+- **E87** **Dado** las ventas del período, **cuando** se mira el reparto por hora, **entonces** cada
+  hora del día muestra su total y su cantidad.
+
+### Ganancia, inventario y gastos
+
+- **E88** **Dado** un renglón vendido a $ 1.210 con IVA 21 % y costo $ 600 en ese momento, **cuando**
+  se mira la ganancia, **entonces** ese renglón aporta $ 400; si después el costo sube a $ 800,
+  sigue aportando $ 400.
+- **E89** **Dado** una ganancia bruta de $ 400.000 y gastos por $ 250.000, **cuando** se mira el
+  resultado, **entonces** es $ 150.000.
+- **E90** **Dado** un «Retiro del dueño» de $ 100.000, **cuando** se mira el resultado, **entonces**
+  no lo resta y figura aparte.
+- **E91** **Dado** un servicio vendido a $ 3.000 y un ítem libre a $ 2.000, **cuando** se mira la
+  ganancia, **entonces** los $ 5.000 cuentan en las ventas y figuran aparte como «sin costo».
+- **E92** **Dado** un renglón devuelto, **cuando** se mira la ganancia del día de la devolución,
+  **entonces** descuenta su venta y su costo.
+- **E93** **Dado** 10 un. de un producto con costo vigente $ 500 y otro producto «sin contar»,
+  **cuando** se mira Inventario, **entonces** el dinero invertido suma $ 5.000 y dice que 1
+  producto queda afuera por estar sin contar.
+- **E94** **Dado** el dinero invertido, **cuando** se lo mira por proveedor, **entonces** cada
+  proveedor muestra lo suyo, de mayor a menor, y la suma da el total.
+- **E95** **Dado** el ajuste en 90 días, un producto con stock cuya última venta fue hace 120 días y
+  otro vendido ayer, **cuando** se mira «Lo que no rota», **entonces** está solo el primero, con su
+  cantidad, la fecha de su última venta y lo que vale.
+- **E96** **Dado** E95 y una persona sin «Ver la ganancia», **cuando** mira «Lo que no rota»,
+  **entonces** ve el producto y su cantidad, sin el importe.
+- **E97** **Dado** quien tiene «Cargar gastos», **cuando** carga un gasto de $ 180.000 en «Alquiler»
+  por transferencia, **entonces** aparece en los gastos del período, la caja no cambia y queda en
+  Quién hizo qué.
+- **E98** **Dado** un gasto, **cuando** se le pone una fecha posterior a hoy o un importe de 0,
+  **entonces** no se guarda y se dice por qué.
+- **E99** **Dado** un gasto cargado la semana pasada, **cuando** se le cambia el importe,
+  **entonces** queda el nuevo y en Quién hizo qué, el anterior y el nuevo; si se lo anula, deja de
+  contar y se ve como anulado.
+- **E100** **Dado** el alquiler marcado «todos los meses» y cargado el mes pasado por $ 180.000,
+  **cuando** se abre Gastos en un mes nuevo, **entonces** se propone arriba con $ 180.000; al
+  confirmarlo con $ 200.000 queda cargado ese importe y no se vuelve a proponer ese mes.
+- **E101** **Dado** E100 sin confirmar, **cuando** pasa el mes, **entonces** no se cargó ningún
+  gasto.
+- **E102** **Dado** quien tiene «Cambiar los ajustes», **cuando** agrega la categoría «Publicidad»,
+  **entonces** se ofrece al cargar un gasto acá y en la caja, y queda en Quién hizo qué.
+- **E103** **Dado** una categoría con gastos, **cuando** se la da de baja, **entonces** deja de
+  ofrecerse y sus gastos la siguen mostrando.
+- **E104** **Dado** una persona con «Cargar gastos» y sin «Ver la ganancia», **cuando** abre Gastos,
+  **entonces** ve la lista de los gastos cargados acá y puede cargar, y no ve los totales, los
+  gastos de la caja ni el resultado.
+- **E105** **Dado** una persona sin «Cargar gastos», **cuando** manda un gasto por fuera de la
+  pantalla, **entonces** el servidor lo rechaza.
+
+### Compras, cuentas y «Para el contador»
+
+- **E106** **Dado** facturas de proveedores que vencen en 3, 20 y 45 días y una vencida ayer,
+  **cuando** se mira Compras, **entonces** «vence en 7 días» suma la primera, «vence en 30 días» la
+  primera y la segunda, y lo vencido figura aparte.
+- **E107** **Dado** clientes que deben $ 300.000, de los cuales $ 120.000 están atrasados, y $ 15.000
+  en saldo a favor, **cuando** se mira Resumen con «Ver la ganancia», **entonces** se ven los tres
+  números y un toque lleva a «Para recordar».
+- **E108** **Dado** un mes con facturas por $ 1.000.000 de neto al 21 % y una nota de crédito de
+  $ 100.000 de neto, y compras con $ 120.000 de IVA, **cuando** se mira «Para el contador»,
+  **entonces** el IVA de las ventas es $ 189.000, el de las compras $ 120.000 y la cuenta dice
+  «aproximadamente $ 69.000 a pagar».
+- **E109** **Dado** un mes donde el IVA de las compras supera al de las ventas, **cuando** se mira
+  la cuenta, **entonces** dice «a favor».
+- **E110** **Dado** dos facturas pendientes de ARCA por $ 50.000, **cuando** se mira el mes,
+  **entonces** no cuentan y se dice que hay 2 pendientes por $ 50.000.
+- **E111** **Dado** una compra recibida con remito y sin factura, **cuando** se mira el mes,
+  **entonces** no figura en las compras.
+- **E112** **Dado** «Para el contador» de un mes, **cuando** se baja la planilla de compras,
+  **entonces** trae una fila por factura con fecha, tipo, número, proveedor, neto, IVA por tasa y
+  total.
