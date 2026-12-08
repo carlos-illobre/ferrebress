@@ -217,21 +217,6 @@ cobrar (principio IV). Administración tiene un interruptor general, que prende 
 uno por cada funcionalidad que la usa; cada uno muestra cuánto lleva gastado y deja elegir con qué
 modelo trabaja. Apagada, la funcionalidad sigue andando por su camino sin IA.
 
-### XV. Se vende por módulos, y lo que no se paga no se instala
-
-La aplicación se va a vender a otras ferreterías por módulos: uno básico, con la gestión de stock, y
-complementos que cada cliente suma según lo que necesita.
-
-- **Cada complemento es un plugin.** El básico funciona completo sin ninguno y no sabe cuáles
-  existen: define los puntos donde un complemento se engancha (una opción del menú, una pantalla, un
-  permiso, un ajuste, un aviso de que algo pasó), y cada complemento se suma por ahí. Ningún módulo
-  importa el código de un complemento.
-- **Un complemento se instala; no se configura.** El que un cliente no pagó no está apagado en su
-  servidor: su código no está ahí. Lo que se le entrega a cada cliente se arma solo con los módulos
-  que pagó.
-
-Qué trae el básico y qué es cada complemento lo decide Carlos.
-
 ## Restricciones técnicas
 
 - **Cada tecnología elegida tiene su ADR**, con las opciones, sus pros y contras, y el porqué.
