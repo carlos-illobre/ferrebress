@@ -2,8 +2,8 @@
 
 Atender sin internet, en dos etapas. Reglas completas en [rules.md](rules.md).
 
-**Estado:** etapa a (entrar sin conexión), aprobada. Etapa b (trabajar sin conexión), en análisis
-(etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios y las pantallas.
+**Estado:** etapa a (entrar sin conexión), aprobada. Etapa b (trabajar sin conexión): reglas y
+pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación de Carlos.
 
 ## Cada regla en una línea
 

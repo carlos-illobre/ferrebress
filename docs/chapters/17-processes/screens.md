@@ -1,0 +1,111 @@
+# 17 · Procesos: pantallas
+
+Qué muestra cada pantalla y qué se puede hacer en ella, por su funcionalidad. No dice cómo se ve:
+la vista se puede cambiar sin tocar la lógica (constitución, «Cómo se trabaja»). Las reglas están
+en [rules.md](rules.md); acá se nombran por su número.
+
+**Maqueta:** se diseña en la etapa 2, para todas las pantallas de este capítulo.
+
+Valen para todas, salvo que se diga otra cosa:
+
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
+  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+  celular, con una mano y sin desplazarse al costado, salvo el dibujo, que se recorre para los
+  cuatro lados (R4.6).
+- **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
+  «Reintentar», R1.5), sin permiso (00 · R1.8, 02 · R7.7) y vacía (dice qué hacer).
+- **Se espejan** con el celular y la computadora vinculados (R1.6).
+- **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso
+  (R1.2).
+
+## 1. Más → Procesos
+
+La lista de los procesos. Con «Ver procesos».
+
+**Muestra:**
+
+- Un buscador, que filtra mientras se escribe, sin distinguir acentos ni mayúsculas (R1.1).
+- Los procesos, en orden alfabético, cada uno con su nombre, para qué es, cuándo se publicó y
+  «Viene con la aplicación», si es del sistema y nadie lo cambió (R6.2).
+- Con «Dibujar procesos», además: los que todavía no se publicaron nunca («Sin publicar») y los que
+  tienen un borrador con cambios («Borrador con cambios») (R5.2).
+
+**Se puede:**
+
+- Abrir un proceso (pantalla 2).
+- Crear uno con su nombre, con «Dibujar procesos» (R2.2): abre el editor (pantalla 3). El nombre
+  repetido se rechaza en el lugar; al llegar al tope, se dice por qué no se puede (R2.5).
+
+**Vacía:** dice que todavía no hay procesos dibujados; con «Dibujar procesos», ofrece crear el
+primero (R6.4).
+
+**Teclado (computadora):** un atajo para crear un proceso y otro para ir al buscador; ↑ ↓ recorren
+los procesos sin sacar el cursor del buscador; Enter abre el elegido.
+
+## 2. El proceso
+
+La versión vigente de un proceso, para leerla. Se llega desde la pantalla 1.
+
+**Muestra:**
+
+- El nombre, para qué es y cuándo se publicó.
+- El dibujo: los pasos, las decisiones con sus respuestas y las flechas, con quién hace cada paso
+  a simple vista y qué roles participan (R3.4). Se achica, se agranda y se recorre (R4.6).
+- Con «Dibujar procesos», si hay un borrador con cambios.
+
+**Se puede:**
+
+- Bajarlo como imagen o como PDF (R5.8).
+- Con «Dibujar procesos»: «Dibujar» (pantalla 3), cambiar el nombre y para qué es, que se guardan
+  al cambiarlos con «Deshacer» (R2.3), y borrar el proceso, con confirmación (R2.4).
+
+**Teclado (computadora):** las flechas recorren el dibujo siguiendo sus flechas; un atajo para
+bajar, otro para dibujar; + y − agrandan y achican.
+
+## 3. El editor
+
+El borrador de un proceso. Con «Dibujar procesos». Se llega desde la pantalla 2 o al crear un
+proceso.
+
+**Muestra:**
+
+- Que es el borrador, y cuándo se guardó por última vez (R4.3).
+- El dibujo, con lo elegido marcado.
+- Lo que le falta para poder publicarse, si le falta algo; cada cosa lleva a su lugar (R5.5).
+- Cuántos pasos y decisiones tiene contra el tope (R3.5).
+
+**Se puede, sobre lo elegido** (R4.1):
+
+- Agregar un paso o una decisión después, o al final.
+- Cambiar lo que dice y quién lo hace; al escribir quién lo hace, se ofrecen los que ya se usaron
+  en ese dibujo.
+- En una decisión: agregar, cambiar y quitar respuestas.
+- Cambiar a dónde va una flecha, eligiendo el paso de destino.
+- Mover antes o después.
+- Borrar; una decisión con pasos en sus salidas avisa cuántos se van y pide confirmar (R4.2).
+
+**Y además:**
+
+- «Deshacer» y «Rehacer» (R4.4).
+- Ver la vigente, sin salir (R5.7).
+- «Publicar», con confirmación (R5.4); apagado mientras falte algo, diciendo qué.
+- «Descartar el borrador», con confirmación; en un proceso que nunca se publicó, en su lugar está
+  borrar el proceso (R5.6).
+- Bajar el borrador como imagen o PDF, marcado «Borrador» (R5.8).
+- Con un proceso del sistema que la ferretería adaptó: «Ver el que trae la aplicación» y tomarlo
+  como borrador (R6.3).
+
+**Errores, en el lugar:** un texto más largo que el tope; el tope de pasos; no se pudo guardar,
+con «Reintentar» (R4.3); otra persona cambió el borrador, con quién y el borrador como quedó
+(R4.7).
+
+**En el celular:** se toca una caja y se elige qué hacer con ella; nada pide arrastrar (R4.5).
+
+**Teclado (computadora):** las flechas recorren el dibujo siguiendo sus flechas; Enter cambia lo
+elegido; un atajo para agregar un paso, otro para una decisión, otro para borrar, otro para
+publicar; ↑ ↓ con Alt mueven lo elegido; los de siempre para deshacer y rehacer.
+
+## 4. Lo que se agrega a otras pantallas
+
+- **Administración** ([capítulo 06](../06-administration/screens.md)): los dos topes de este
+  capítulo (R7.3).
