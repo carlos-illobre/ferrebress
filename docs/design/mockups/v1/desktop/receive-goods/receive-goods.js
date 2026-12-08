@@ -1,5 +1,6 @@
-/* Recibir mercadería (11 · pantalla 5, secciones 5 a 7). En la computadora, todo a la vista: de quién es,
-   la foto, el comprobante y los renglones a la izquierda; el resumen y «Confirmar» a la derecha.
+/* Recibir mercadería (11 · pantalla 5, secciones 5 a 7; R5.13). En la computadora, los pasos en una sola
+   pantalla que se baja: primero la foto, de la que sale el proveedor (sin foto, se elige), el comprobante y
+   los renglones; el resumen y «Confirmar», abajo y siempre a la vista.
    Estados: ?rg=order&po=0141 (contra un pedido; &resume=1 retoma lo cargado) | blank (sin pedido, de cero) |
    photo (leída de la foto, con renglones para revisar) | correct&pu=0467 (corregir una compra).
    ?photo=ok|limit|nokey|fail (cómo responde la lectura) · ?confirm=ok|fail. */
@@ -56,12 +57,13 @@
   /* ---------------- De quién es ---------------- */
   function supCard() {
     if (!S.sup) {
-      return '<div class="card"><div class="card-body rg-sec"><div class="rg-step"><span class="n">1</span><span class="t-section">¿De qué proveedor es?</span></div>' +
+      return '<div class="card"><div class="card-body rg-sec"><div class="rg-step"><span class="n">2</span><span class="t-section">¿De qué proveedor es?</span></div>' +
         '<div class="dp-find"><label class="search" for="rg-sup"><i class="icon" data-icon="search"></i><input id="rg-sup" data-key="P" placeholder="Buscá el proveedor o escribí uno nuevo" autocomplete="off"></label><div class="results" data-supres></div></div>' +
-        '<div class="t-detail">Si sacás la foto primero, el proveedor sale de ahí.</div></div></div>';
+        '<div class="t-detail">Con la foto, el proveedor sale de ahí. Sin foto, o si la foto no lo reconoce, elegilo de la lista.</div></div></div>';
     }
     var s = D.sup(S.sup) || S.newSup, waiting = ORDER || FIX ? [] : D.orders.filter(function (o) { return o.sup === S.sup && (o.status === "sent" || o.status === "partial"); });
-    return '<div class="card"><div class="card-body rg-sec"><div class="rg-step"><span class="n">1</span><span class="t-section">' + FB.esc(s.name) + "</span>" +
+    return '<div class="card"><div class="card-body rg-sec"><div class="rg-step"><span class="n">2</span><span class="t-section">' + FB.esc(s.name) + "</span>" +
+      (S.photos && !ORDER && !FIX ? '<span class="pill pine">' + FB.icon("sparkles", "icon-s") + "Salió de la foto</span>" : "") +
       (S.newSup ? '<span class="pill success">' + FB.icon("user-plus", "icon-s") + "Proveedor nuevo</span>" : "") +
       (ORDER ? '<span class="pill pine">' + FB.icon("clipboard-list", "icon-s") + "Contra el pedido N.º " + ORDER.id + "</span>" : FIX ? "" : '<span class="pill outline">Sin pedido</span>') +
       '<span class="spacer"></span>' + (!ORDER && !FIX ? '<button class="btn sm btn-plain" data-act="chsup">Cambiar</button>' : "") + "</div>" +
@@ -91,9 +93,9 @@
     else if (S.photos) body = '<div class="rg-photos">' + Array.apply(null, { length: S.photos }).map(function (_, i) { return '<span class="rg-photo">' + FB.icon("file-text", "icon") + "<small>Foto " + (i + 1) + "</small></span>"; }).join("") +
       '<div style="flex:1"><div class="t-row">' + (S.photos === 1 ? "Una foto leída" : S.photos + " fotos del mismo comprobante") + '</div><div class="t-detail">Lo que no se reconoció está marcado en los renglones. Revisalo antes de confirmar.</div></div><button class="btn sm" data-act="morephoto">' + FB.icon("plus", "icon-s") + "Sumar otra foto</button></div>";
     else body = '<div class="rg-photo-actions"><button class="btn" data-act="phone" data-key="F"' + (why ? " disabled" : "") + ">" + FB.icon("smartphone", "icon-s") + 'Sacar con el celular</button><button class="btn"' + (why ? " disabled" : "") + ' data-act="file">' + FB.icon("download", "icon-s") + "Elegir un archivo (foto o PDF)</button>" +
-      '<span class="t-detail">Lee el proveedor, el comprobante, los renglones y los totales.</span></div>' +
+      '<span class="t-detail">Primero la foto: de ahí salen el proveedor, el comprobante, los renglones y los totales.</span></div>' +
       (S.photoErr ? '<div class="notice error">' + FB.icon("circle-alert", "icon") + '<div class="grow">' + S.photoErr + "</div></div>" : why ? '<div class="notice">' + FB.icon(off() ? "wifi-off" : "info", "icon") + '<div class="grow">' + why + "</div></div>" : "");
-    return '<div class="card"><div class="card-body rg-sec"><div class="rg-step"><span class="n">2</span><span class="t-section">La foto del comprobante</span><span class="pill outline">opcional</span></div>' + body + "</div></div>";
+    return '<div class="card"><div class="card-body rg-sec"><div class="rg-step"><span class="n">1</span><span class="t-section">La foto del comprobante</span><span class="pill outline">se puede seguir sin foto</span></div>' + body + "</div></div>";
   }
   function readPhoto() {
     S.photoErr = null; S.reading = 0.1; render();
@@ -146,6 +148,15 @@
     if (costs() && p && l.price && p.cost && cmp(l) !== p.cost) m.push('<span class="pill urgent">' + FB.icon("trending-up", "icon-s") + (cmp(l) > p.cost ? "más caro" : "más barato") + " que la lista</span>");
     return m.join("");
   }
+  /* 11 · R5.4: de un producto que «viene de a N», el renglón arranca en cajas, con − y + de a una caja y las
+     unidades al lado; si no llegaron cajas enteras, se pasa a unidades. l.got guarda siempre unidades. */
+  function inBoxes(l) { var p = P(l); return !!(p && p.box && !l.units && (l.got === "" || num(l.got) % p.box === 0)); }
+  function boxWord(p, n) { var w = p.boxName || "caja"; return n === 1 ? w : w + "s"; }
+  function boxCell(l, i) {
+    var p = P(l), b = num(l.got) / p.box;
+    return '<td><div class="qty rg-boxq"><button data-bstep="' + i + '" data-d="-1" tabindex="-1" aria-label="Una ' + boxWord(p, 1) + ' menos">' + FB.icon("minus", "icon-s") + '</button><input data-gotbox="' + i + '" inputmode="numeric" value="' + (l.got === "" ? "" : fmtQ(b)) + '" placeholder="0" aria-label="Cuántas ' + boxWord(p, 2) + ' llegaron"><span class="unit">' + boxWord(p, b === 1 ? 1 : 2) + '</span><button data-bstep="' + i + '" data-d="1" tabindex="-1" aria-label="Una ' + boxWord(p, 1) + ' más">' + FB.icon("plus", "icon-s") + "</button></div>" +
+      '<small class="t-detail rg-units">' + (l.got === "" ? "de a " + p.box : FB.qty(num(l.got), p.unit)) + ' · <button class="link" data-tounits="' + i + '">No llegaron ' + boxWord(p, 2) + " enteras</button></small>" + (l.err ? '<div class="qty-error">' + l.err + "</div>" : "") + "</td>";
+  }
   function linesCard() {
     if (!S.sup) return "";
     var head = "<tr><th>Producto</th>" + (ORDER ? '<th class="r">Falta</th>' : "") + '<th>Llegó</th><th>Roto</th><th>Sector</th>' + (costs() ? '<th class="r">Precio</th>' : "") + "<th></th></tr>";
@@ -157,8 +168,9 @@
         '<div class="dp-marks rg-marks">' + lineMarks(l, p) + "</div>" +
         (l.pick ? '<div class="rg-pick"><button class="btn sm" data-pick="' + i + '">' + FB.icon("search", "icon-s") + 'Elegir el producto</button><button class="btn sm btn-plain" data-nop="' + i + '">Dejarlo sin producto</button></div>' : "") + "</td>" +
         (ORDER ? '<td class="r"><span class="num">' + (l.missing ? FB.qty(l.missing, p.unit) : "—") + "</span>" + (l.ordered ? '<small class="t-detail" style="display:block">de ' + FB.qty(l.ordered, p.unit) + "</small>" : "") + "</td>" : "") +
-        '<td><div class="rg-q"><input class="input num" data-got="' + i + '" value="' + l.got + '" placeholder="0" inputmode="decimal" aria-label="Cuánto llegó"><span class="unit">' + (p ? p.unit : "un.") + "</span></div>" + (boxes ? '<small class="t-detail">' + boxes + "</small>" : "") + (l.err ? '<div class="qty-error">' + l.err + "</div>" : "") + "</td>" +
-        '<td><div class="rg-q sm"><input class="input num" data-broken="' + i + '" value="' + l.broken + '" placeholder="0" inputmode="decimal" aria-label="Cuánto llegó roto"></div>' + (num(l.broken) ? '<small class="t-detail">a Fallados</small>' : "") + "</td>" +
+        (inBoxes(l) ? boxCell(l, i)
+          : '<td><div class="rg-q"><input class="input num" data-got="' + i + '" value="' + l.got + '" placeholder="0" inputmode="decimal" aria-label="Cuánto llegó"><span class="unit">' + (p ? p.unit : "un.") + "</span></div>" + (boxes ? '<small class="t-detail">' + boxes + "</small>" : "") + (p && p.box ? '<button class="link rg-tobox" data-toboxes="' + i + '">Cargar en ' + boxWord(p, 2) + "</button>" : "") + (l.err ? '<div class="qty-error">' + l.err + "</div>" : "") + "</td>") +
+        '<td><div class="rg-q sm"><input class="input num" data-broken="' + i + '" value="' + (inBoxes(l) && l.broken !== "" ? fmtQ(num(l.broken) / p.box) : l.broken) + '" placeholder="0" inputmode="decimal" aria-label="Cuánto llegó roto">' + (inBoxes(l) ? '<span class="unit">' + boxWord(p, 2) + "</span>" : "") + "</div>" + (num(l.broken) ? '<small class="t-detail">' + (inBoxes(l) ? FB.qty(num(l.broken), p.unit) + " " : "") + "a Fallados</small>" : "") + "</td>" +
         "<td>" + (p ? (sec ? '<span class="t-detail" style="color:var(--ink)">' + sec.name + "</span>" : '<button class="btn sm btn-soft" data-sector="' + i + '">' + FB.icon("pin", "icon-s") + "Sin sector · elegir</button>") : '<span class="t-muted">—</span>') + "</td>" +
         (costs() ? '<td class="r"><input class="input num sm rg-price" data-price="' + i + '" value="' + (l.price ? FB.thousands(l.price) : "") + '" aria-label="Precio unitario"></td>' : "") +
         '<td class="r"><button class="btn btn-plain btn-icon sm" data-rm="' + i + '" aria-label="Quitar el renglón">' + FB.icon("x", "icon") + "</button></td></tr>";
@@ -202,6 +214,7 @@
       (off() ? '<div class="notice">' + FB.icon("wifi-off", "icon") + '<div class="grow">Sin conexión: queda guardada en este dispositivo y sale sola al volver la conexión.</div></div>' : "") +
       (S.err ? '<div class="notice error">' + FB.icon("circle-x", "icon") + '<div class="grow">No se pudo confirmar: se cortó la conexión con el servidor. <b>No se movió nada</b> y lo cargado sigue acá.</div><button class="btn sm" data-act="retry">Reintentar</button></div>' : "") +
       (block ? '<div class="t-detail" style="color:var(--error-text)">' + FB.icon("circle-alert", "icon-s") + " " + block + "</div>" : "") +
+      (S.nothing && !block ? '<div class="t-detail fade-in" style="color:var(--error-text)">' + FB.icon("circle-alert", "icon-s") + " No hay nada para recibir: cargá cuánto llegó de al menos un producto.</div>" : "") +
       '<span class="spacer"></span>' + (!FIX ? '<span class="t-detail rg-saved">' + FB.icon("cloud-upload", "icon-s") + " Se guarda solo</span>" + '<button class="btn btn-plain" data-act="discard">' + FB.icon("trash-2", "icon-s") + "Descartar</button>" : "") + '<button class="btn btn-primary" data-act="confirm" data-key="C"' + (block ? " disabled" : "") + ">" + FB.icon("check", "icon-s") + label + "</button>" +
       '</div></div>';
     FB.decorate(s);
@@ -212,6 +225,9 @@
   }
   function confirm() {
     var b = $('[data-act="confirm"]');
+    // 11 · R5.16: hace falta algo que recibir; si no, se dice en el lugar y lo cargado no se pierde
+    if (!FIX && !S.lines.some(function (l) { return (l.pid && num(l.got) > 0) || l.noProduct || (!l.pid && !l.pick); })) { S.nothing = true; renderSide(); return; }
+    S.nothing = false;
     FB.busy(b, 900, off() ? "Guardando…" : "Confirmando…", function () {
       if (confirmMode === "fail" && !off()) { S.err = true; renderSide(); return; }
       S.done = true; render();
@@ -240,7 +256,7 @@
   function render() {
     if (S.done) { renderDone(); return; }
     var m = $("[data-main]");
-    m.innerHTML = '<div class="rg-top' + (S.sup ? "" : " one") + '"><div class="rg-col">' + supCard() + photoCard() +
+    m.innerHTML = '<div class="rg-top' + (S.sup ? "" : " one") + '"><div class="rg-col">' + photoCard() + supCard() +
       (FIX ? '<div class="notice info">' + FB.icon("pencil", "icon") + '<div class="grow">Corregís la compra N.º ' + FIX.id + ", recibida el " + FIX.date + " por " + D.person(FIX.by).name + ". Antes de confirmar ves, abajo, lo que cambia en el stock y en la deuda. Para dejarla sin efecto, se anula desde la compra.</div></div>" : "") + '</div><div class="rg-col">' + docCard() + "</div></div>" + linesCard();
     FB.decorate(m); wire(m); renderSide();
   }
@@ -261,6 +277,10 @@
     var ni = $("#rg-num", m); if (ni) ni.addEventListener("change", function () { S.number = ni.value.trim(); render(); });
     $$("[data-money]", m).forEach(function (x) { x.addEventListener("change", function () { var v = x.value.trim(); S[x.dataset.money] = v === "" ? (x.dataset.money === "typedTotal" ? null : 0) : num(v); render(); }); });
     $$("[data-got]", m).forEach(function (x) { x.addEventListener("change", function () { setQ(+x.dataset.got, "got", x.value); }); x.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); var n = +x.dataset.got; setQ(n, "got", x.value); var nx = $('[data-got="' + (n + 1) + '"]'); if (nx) { nx.focus(); nx.select(); } else { var a = $("#rg-add"); if (a) a.focus(); } } }); });
+    $$("[data-gotbox]", m).forEach(function (x) { x.addEventListener("change", function () { setQ(+x.dataset.gotbox, "gotBox", x.value); }); x.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); setQ(+x.dataset.gotbox, "gotBox", x.value); } }); });
+    $$("[data-bstep]", m).forEach(function (x) { x.addEventListener("click", function () { var i = +x.dataset.bstep, l = S.lines[i], p = P(l), n = Math.max(0, Math.round(num(l.got) / p.box) + +x.dataset.d); if (n === 0 && !l.ordered) return; l.err = null; l.got = String(n * p.box); render(); }); });
+    $$("[data-tounits]", m).forEach(function (x) { x.addEventListener("click", function () { var l = S.lines[+x.dataset.tounits]; l.units = true; render(); var f = $('[data-got="' + x.dataset.tounits + '"]'); if (f) { f.focus(); f.select(); } }); });
+    $$("[data-toboxes]", m).forEach(function (x) { x.addEventListener("click", function () { var l = S.lines[+x.dataset.toboxes], p = P(l); l.units = false; if (l.got !== "") l.got = String(Math.ceil(num(l.got) / p.box) * p.box); render(); }); });
     $$("[data-broken]", m).forEach(function (x) { x.addEventListener("change", function () { setQ(+x.dataset.broken, "broken", x.value); }); });
     $$("[data-price]", m).forEach(function (x) { x.addEventListener("change", function () { S.lines[+x.dataset.price].price = num(x.value); render(); }); });
     $$("[data-rm]", m).forEach(function (x) { x.addEventListener("click", function () { var n = +x.dataset.rm, l = S.lines.splice(n, 1)[0]; render(); FB.toast("Quitaste el renglón", { ok: true, undo: function () { l.fresh = true; S.lines.splice(n, 0, l); render(); } }); }); });
@@ -284,8 +304,12 @@
   function setQ(i, key, v) {
     var l = S.lines[i], p = P(l), unit = p ? p.unit : "un.";
     if (String(v).trim() === "") { l[key] = ""; l.err = null; render(); return; }
-    var r = D.parseQty(v, unit);
-    if (r.error) { l.err = r.error; render(); return; }
+    var asBox = (key === "gotBox" || (key === "broken" && inBoxes(l)));
+    var r = D.parseQty(v, asBox ? "un." : unit);
+    if (r.error) { l.err = asBox && /entera/.test(r.error) ? "Van " + boxWord(p, 2) + " enteras: si no llegaron enteras, pasalo a unidades." : r.error; render(); return; }
+    if (asBox) { r.value = r.value * p.box; if (key === "gotBox") key = "got"; }
+    // 11 · R5.3: solo un renglón que vino del pedido puede quedar en 0 (es lo que no llegó y sigue esperando)
+    if (key === "got" && r.value === 0 && !l.ordered) { l.err = "Si no llegó, quitá el renglón: el 0 vale solo en lo que vino del pedido."; render(); return; }
     if (key === "broken" && r.value > num(l.got)) { l.err = "Lo roto no puede ser más de lo que llegó."; render(); return; }
     l.err = null; l[key] = fmtQ(r.value); render();
   }

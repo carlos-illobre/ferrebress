@@ -101,7 +101,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 - **Períodos:** hoy, esta semana, este mes, este año o un rango. Cada número se compara con el
   período anterior y con el mismo período del año pasado; un período que no terminó, contra los
-  mismos días del otro, y «hoy», contra ayer entero. En el celular, a la vista la del período
+  mismos días del otro, y «hoy», contra ayer hasta la misma hora. En el celular, a la vista la del período
   anterior; la del año pasado, al tocar el número.
 - **De las ventas se ve** el total, la cantidad, el promedio por venta, y el reparto por medio de
   pago, por persona, por día de la semana y por hora; lo devuelto, aparte.

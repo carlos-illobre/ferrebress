@@ -9,7 +9,7 @@
   var isNew = poId === "new";
   var FROM_TOBUY = {
     bul: [["plugs", "BC-S8T", 10], ["washers", "BC-AR14", 1.2], ["ties", "BC-P200", 3], ["glue", "BC-C250", 4], ["t2", "BC-T2", 1]],
-    hid: [["valve", "HO-LP12", 6, "rq"]], ele: [["cable", "EM-25C", 100], ["insul", "EM-CA20", 10], ["switch", "EM-IE10", 6, "oo"]],
+    hid: [["valve", "HO-LP12", 6, "rq"]], ele: [["cable", "EM-25C", 100], ["insul", "EM-CA20", 8], ["switch", "EM-IE10", 6, "oo"]],
     pin: [["paint", "PM-LI4", 4], ["pva", "PM-CV1", 2]], her: [["disc", "HP-D115", 4], ["gloves", "HP-GM9", 3]]
   };
   var O;
@@ -22,6 +22,8 @@
     var added = +(D.q.get("added") || 0);
     if (added && O.status === "draft") O.lines = O.lines.concat(FROM_TOBUY[O.sup].slice(0, added).map(function (r) { return { pid: r[0], code: r[1], qty: r[2], got: 0, client: r[3] || null, fresh: true }; }));
   }
+  // 11 · R4.3: lo que llega en unidades (lo sugerido de «Para comprar») se redondea a la caja entera y avisa en el renglón
+  if (O.status === "draft") O.lines.forEach(function (l) { var p = D.anyProd ? D.anyProd(l.pid) : null; if (p && p.box && l.qty % p.box) { l.qty = Math.ceil(l.qty / p.box) * p.box; l.rounded = l.qty; } });
   document.body.dataset.title = "Pedido N.º " + O.id;
 
   var tpl = document.createElement("template"); tpl.id = "header-actions";
@@ -37,8 +39,10 @@
   function canOrder() { return D.can("orderPurchases"); }
   function draft() { return O.status === "draft"; }
   function waiting() { return O.status === "sent" || O.status === "partial"; }
+  function boxesOf(p, c) { return c + " " + (p.boxName ? p.boxName + (c === 1 ? "" : "s") : c === 1 ? "caja" : "cajas"); }
   function qtyLabel(p, n) {
-    if (p.box && n % p.box === 0 && n >= p.box) { var c = n / p.box; return FB.qty(n, p.unit) + " (" + c + " " + (p.boxName ? p.boxName + (c === 1 ? "" : "s") : c === 1 ? "caja" : "cajas") + " de " + p.box + ")"; }
+    // 11 · R4.3: lo que se manda dice las dos, «2 cajas de 12 (24 un.)»
+    if (p.box && n % p.box === 0 && n >= p.box) { var c = n / p.box; return boxesOf(p, c) + " de " + p.box + " (" + FB.qty(n, p.unit) + ")"; }
     return FB.qty(n, p.unit);
   }
   function estCost() { return O.lines.reduce(function (a, l) { var p = P(l.pid); return a + (p.cost || 0) * l.qty; }, 0); }
@@ -76,8 +80,8 @@
       var p = P(l.pid), miss = Math.max(0, l.qty - l.got);
       return '<tr data-row data-i="' + i + '"' + (l.fresh ? ' class="enter-row flash-ok"' : "") + '><td><span class="num t-detail" style="color:var(--ink);font-weight:700">' + l.code + "</span></td>" +
         '<td><div class="dp-prod">' + D.thumb(p) + '<div class="txt"><div class="name">' + FB.esc(p.desc) + '</div><div class="meta">' + FB.esc(p.brand + " · " + p.code) + (p.box ? " · viene de a " + p.box : "") + "</div>" + (l.client ? '<span class="pill pine sm-pill">' + FB.icon("user-check", "icon-s") + "Para " + D.customers[l.client] + "</span>" : "") + "</div></div></td>" +
-        (draft() && canOrder() ? '<td><div class="qty"><button data-minus="' + i + '" tabindex="-1" aria-label="Menos">' + FB.icon("minus", "icon-s") + '</button><input data-qty="' + i + '" inputmode="decimal" value="' + String(l.qty).replace(".", ",") + '" aria-label="Cantidad"><span class="unit">' + p.unit + '</span><button data-plus="' + i + '" tabindex="-1" aria-label="Más">' + FB.icon("plus", "icon-s") + "</button></div>" + (l.err ? '<div class="qty-error">' + l.err + "</div>" : l.rounded === l.qty && p.box ? '<div class="qty-warn">' + FB.icon("package", "icon-s") + "Viene de a " + p.box + ": quedan " + FB.thousands(l.qty) + "</div>" : p.box ? '<div class="t-detail" style="font-size:12px;margin-top:2px">' + qtyLabel(p, l.qty).replace(/^[^(]*\(|\)$/g, "") + "</div>" : "") + "</td>"
-          : '<td class="r"><span class="num" style="font-weight:700">' + FB.qty(l.qty, p.unit) + "</span>" + (p.box && l.qty % p.box === 0 ? '<small class="t-detail" style="display:block">' + qtyLabel(p, l.qty).replace(/^[^(]*\(|\)$/g, "") + "</small>" : "") + "</td>") +
+        (draft() && canOrder() ? '<td><div class="qty"><button data-minus="' + i + '" tabindex="-1" aria-label="Menos">' + FB.icon("minus", "icon-s") + '</button><input data-qty="' + i + '"' + (p.box ? ' data-boxes="1"' : "") + ' inputmode="decimal" value="' + (p.box ? String(Math.round(l.qty / p.box)) : String(l.qty).replace(".", ",")) + '" aria-label="' + (p.box ? "Cuántas " + (p.boxName ? p.boxName + "s" : "cajas") : "Cantidad") + '"><span class="unit">' + (p.box ? (p.boxName ? p.boxName + (l.qty === p.box ? "" : "s") : l.qty === p.box ? "caja" : "cajas") : p.unit) + '</span><button data-plus="' + i + '" tabindex="-1" aria-label="Más">' + FB.icon("plus", "icon-s") + "</button></div>" + (l.err ? '<div class="qty-error">' + l.err + "</div>" : l.rounded === l.qty && p.box ? '<div class="qty-warn">' + FB.icon("package", "icon-s") + "Viene de a " + p.box + ": quedan " + FB.thousands(l.qty) + "</div>" : p.box ? '<div class="t-detail" style="font-size:12px;margin-top:2px">' + FB.qty(l.qty, p.unit) + " · de a " + p.box + "</div>" : "") + "</td>"
+          : '<td class="r"><span class="num" style="font-weight:700">' + FB.qty(l.qty, p.unit) + "</span>" + (p.box && l.qty % p.box === 0 ? '<small class="t-detail" style="display:block">' + boxesOf(p, l.qty / p.box) + " de " + p.box + "</small>" : "") + "</td>") +
         (sent && O.status !== "cancelled" ? '<td class="r"><span class="num">' + FB.qty(l.got, p.unit) + '</span></td><td class="r">' + (miss ? '<span class="num" style="font-weight:800;color:' + (O.status === "closed" ? "var(--text-3)" : "var(--urgent-text)") + '">' + FB.qty(miss, p.unit) + "</span>" + (O.status === "closed" ? '<small class="t-detail" style="display:block">no va a llegar</small>' : "") : '<span class="pill success">' + FB.icon("check", "icon-s") + "Completo</span>") + "</td>" : "") +
         (draft() && canOrder() ? '<td class="r"><button class="btn btn-plain btn-icon sm" data-rm="' + i + '" aria-label="Quitar el renglón">' + FB.icon("x", "icon") + "</button></td>" : "") + "</tr>";
     }).join("") : '<tr><td colspan="8" style="border:0"><div class="empty" style="padding:32px"><div class="badge">' + FB.icon("package-plus", "icon-xl") + '</div><div class="t-section">El pedido está vacío</div><p>Buscá o escaneá un producto de ' + D.sup(O.sup).name + " para sumarlo. Un pedido sin renglones no se manda.</p></div></td></tr>";
@@ -91,8 +95,8 @@
   function wireMain(m) {
     $$("[data-qty]", m).forEach(function (inp) {
       var i = +inp.dataset.qty;
-      inp.addEventListener("change", function () { setQty(i, inp.value); });
-      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); setQty(i, inp.value); var a = $("#po-add"); if (a) a.focus(); } });
+      inp.addEventListener("change", function () { setQty(i, inp.value, !!inp.dataset.boxes); });
+      inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); setQty(i, inp.value, !!inp.dataset.boxes); var a = $("#po-add"); if (a) a.focus(); } });
     });
     $$("[data-minus]", m).forEach(function (b) { b.addEventListener("click", function () { var l = O.lines[+b.dataset.minus], p = P(l.pid), st = p.box || Math.pow(10, -D.dec(p.unit)); if (l.qty - st > 0) setQty(+b.dataset.minus, String(Math.round((l.qty - st) * 100) / 100)); }); });
     $$("[data-plus]", m).forEach(function (b) { b.addEventListener("click", function () { var l = O.lines[+b.dataset.plus], p = P(l.pid), st = p.box || Math.pow(10, -D.dec(p.unit)); setQty(+b.dataset.plus, String(Math.round((l.qty + st) * 100) / 100)); }); });
@@ -139,9 +143,10 @@
     add = $("#po-add"); if (add) { add.value = ""; add.focus(); }
     FB.toast(ex ? "Sumaste " + FB.qty(p.box || 1, p.unit) + " al renglón" : "Sumaste " + p.desc, { ok: true });
   }
-  function setQty(i, val) {
-    var l = O.lines[i], p = P(l.pid), r = D.parseQty(val, p.unit, { positive: true });
-    if (r.error) { l.err = r.error; renderMain(); return; }
+  function setQty(i, val, boxes) {
+    var l = O.lines[i], p = P(l.pid), r = D.parseQty(val, boxes ? "un." : p.unit, { positive: true });
+    if (r.error) { l.err = boxes && /entera/.test(r.error) ? "Se pide en cajas enteras." : r.error; renderMain(); return; }
+    if (boxes) r.value = r.value * p.box;
     var n = p.box ? Math.ceil(r.value / p.box) * p.box : r.value;
     var prev = l.qty; l.err = null; l.qty = n; l.rounded = n !== r.value ? n : null; renderAll();   // 11 · R4.3: avisa en el renglón si redondea a la caja
     if (n !== r.value) FB.toast("Viene de a " + p.box + ": quedan " + qtyLabel(p, n), { icon: "package" });

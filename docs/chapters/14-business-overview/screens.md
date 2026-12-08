@@ -167,7 +167,7 @@ Con «Ver cómo va el negocio».
 - El resumen en palabras (R10.5).
 - El total vendido, la cantidad de ventas y el promedio por venta, cada uno comparado con el período
   anterior y con el mismo período del año pasado. Si el período no terminó, contra los mismos días
-  del otro, y dice contra qué días es; «hoy» se compara con ayer entero (R10.2). En el celular, a
+  del otro, y dice contra qué días es; «hoy» se compara con ayer hasta la misma hora (R10.2). En el celular, a
   la vista solo la del período anterior; la del año pasado, al tocar el número.
 - El único gráfico: las ventas por día del período contra el anterior y, con «Ver la ganancia», la
   ganancia bruta (R10.4). Sus números se leen también como tabla.

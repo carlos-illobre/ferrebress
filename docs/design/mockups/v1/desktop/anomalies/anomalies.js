@@ -143,25 +143,37 @@
     }
     if (a.state === "reviewed") body += '<div class="dp-section"><div class="t-label">La revisó</div><div class="t-body">' + esc(a.by) + "</div>" + (a.note ? '<div class="msg"><div class="bubble">' + esc(a.note) + "</div></div>" : '<div class="t-detail">Sin nota.</div>') + "</div>";
     if (a.state === "closed") body += '<div class="notice success">' + FB.icon("circle-check", "icon") + '<span class="grow">' + esc(a.closed) + "</span></div>";
-    if (a.state === "open" && a.type !== "offline") body += '<div class="field review-note"><label for="an-note">Nota <span class="optional">si querés</span></label><textarea class="textarea" id="an-note" rows="2" placeholder="Por ejemplo: lo hablé con quien vendió"></textarea></div>', foot += '<span class="spacer" style="flex:1"></span><button class="btn btn-dark" data-act="review" data-key="R">' + FB.icon("circle-check", "icon-s") + "Marcar revisada</button>";
+    if (a.state === "open" && a.type !== "offline") foot += '<span class="spacer" style="flex:1"></span><button class="btn btn-dark" data-act="review" data-key="R">' + FB.icon("circle-check", "icon-s") + "Marcar revisada</button>";
     if (a.state === "reviewed") foot = '<span class="spacer" style="flex:1"></span><button class="btn" data-act="reopen" data-key="V">' + FB.icon("rotate-ccw", "icon-s") + "Volver a abrir</button>";
     pane.innerHTML = '<div class="dp-head' + (anim ? " dp-swap" : "") + '"><span class="type-ico lg ' + (t.tone || "") + '">' + FB.icon(t.icon, "icon") + '</span><div style="flex:1;min-width:0"><div class="t-row">' + esc(t.name) + '</div><div class="t-detail">' + esc(t.chapter) + "</div></div>" + stateLine + "</div>" +
       '<div class="dp-body' + (anim ? " dp-swap" : "") + '">' + body + "</div>" + (foot ? '<div class="dp-foot">' + foot + "</div>" : "");
     wireDetail(a);
   }
 
-  function wireDetail(a) {
-    var pane = $(".detail-pane");
-    var rv = $('[data-act="review"]', pane);
-    if (rv) rv.addEventListener("click", function () {
-      var note = ($("#an-note") || {}).value || "";
+  /* 06 · R9.11: «Marcar revisada» abre una hoja corta con la nota (opcional) y «Listo». Cerrarla sin «Listo» no marca nada. */
+  function reviewSheet(a) {
+    var d = FB.dialog({ size: "sm", icon: "circle-check", title: "Marcar revisada", subtitle: esc(TYPES[a.type].name) + " · " + esc(a.when),
+      body: '<div class="field"><label for="an-note">Nota <span class="optional">si querés</span></label><textarea class="textarea" id="an-note" rows="3" placeholder="Por ejemplo: lo hablé con quien vendió"></textarea></div>',
+      focus: "#an-note",
+      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary" data-a="ok">Listo <span class="hint">Ctrl Enter</span></button>' });
+    function done() {
+      var note = FB.$("#an-note", d.el).value || "";
       var row = $('tr[data-id="' + a.id + '"]');
+      d.close("ok");
       a.state = "reviewed"; a.note = note.trim(); a.by = ME + ", hoy a las 11:47";
       if (row) row.classList.add("leave-row");
       setTimeout(function () { render(); }, 200);
       FB.toast("Marcaste revisada «" + esc(TYPES[a.type].name) + "»" + (a.note ? ", con la nota" : ""), { ok: true, undo: function () { a.state = "open"; render(); } });
-    });
+    }
+    FB.$('[data-a="ok"]', d.el).addEventListener("click", done);
+    FB.$("#an-note", d.el).addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); done(); } });
+  }
+  function wireDetail(a) {
+    var pane = $(".detail-pane");
+    var rv = $('[data-act="review"]', pane);
+    if (rv) rv.addEventListener("click", function () { reviewSheet(a); });
     var ro = $('[data-act="reopen"]', pane);
+
     if (ro) ro.addEventListener("click", function () { a.state = "open"; S.state = "open"; S.selected = a.id; render(); FB.toast("Volviste a abrir «" + esc(TYPES[a.type].name) + "»", { icon: "rotate-ccw" }); });
     var ob = $('[data-act="open-batch"]', pane); if (ob) ob.addEventListener("click", function () { openBatch(a); });
     var hn = $('[data-act="hay-n"]', pane); if (hn) hn.addEventListener("click", function () { hayN(a); });
@@ -272,7 +284,7 @@
     });
     $("#an-type").addEventListener("change", function () { S.type = this.value; S.selected = null; render(); });
     $(".an-wrap").addEventListener("click", function (e) { if (e.target.closest("a")) return; var tr = e.target.closest("tr[data-id]"); if (!tr) return; S.selected = tr.dataset.id; $$(".an-wrap tr").forEach(function (r) { r.classList.toggle("is-open", r === tr); }); renderDetail(true); FB.mark(tr, ctx); document.body.classList.add("mouse-mode"); });
-    var ctx = FB.list($(".an-wrap"), { rows: "tr[data-row]", onEnter: function (el) { var a = LIST.filter(function (x) { return x.id === el.dataset.id; })[0]; if (a && a.type === "offline" && a.state === "open") openBatch(a); else { var n = $("#an-note"); if (n) n.focus(); } } });
+    var ctx = FB.list($(".an-wrap"), { rows: "tr[data-row]", onEnter: function (el) { var a = LIST.filter(function (x) { return x.id === el.dataset.id; })[0]; if (a && a.type === "offline" && a.state === "open") openBatch(a); else if (a && a.state === "open") reviewSheet(a); } });
     var prevMark = FB.onMark;
     FB.onMark = function (el, c) { if (prevMark) prevMark(el, c); if (el && el.matches && el.matches(".an-wrap tr[data-id]") && S.selected !== el.dataset.id) { S.selected = el.dataset.id; $$(".an-wrap tr").forEach(function (r) { r.classList.toggle("is-open", r === el); }); renderDetail(true); } };
     render();

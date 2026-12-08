@@ -11,7 +11,9 @@
      value: 3            // cantidad ya escrita
    })
    item = {desc, brand, code, sectorName, unit ("un."|"kg"|"m"|"L"), stock (null: sin contar), entered, since,
-           reserved, reservedFor, supplierName, anomaly (vendidos sin stock)} */
+           reserved, reservedFor, supplierName, anomaly (vendidos sin stock)}
+   09 · R5.12: «Hay N» y «Sacar N» son los mismos en toda la aplicación y llevan los textos del dispositivo:
+   largos en la computadora, cortos en el celular (00 · R3.2). Dicen lo mismo; cambia cuánto explican. */
 (function () {
   "use strict";
   /* Los sectores del local (09 · R5), una sola lista para toda la versión 1: Stock, Conteos,
@@ -38,6 +40,8 @@
     { id: "return", name: "Devolución al proveedor", set: false, take: true },
     { id: "other", name: "Otro", set: true, take: true }
   ];
+  function isPhone() { return /\/phone\//.test(location.pathname) || !!document.querySelector('link[href*="phone.css"]'); }
+  function t(long, short) { return isPhone() ? short : long; }
   function dec(unit) { return unit === "kg" ? 2 : (unit === "m" || unit === "L") ? 1 : 0; }
   function parseQty(str, unit, positive) {
     var s = String(str).trim().replace(/\./g, "").replace(",", ".");
@@ -60,13 +64,13 @@
     o = o || {};
     var FB = window.FB, $ = FB.$, $$ = FB.$$;
     var S = { mode: mode || "set", motive: mode === "take" ? null : "count", raceSeen: false, fail: !!o.fail };
-    var tabs = o.only ? "" : '<div class="segmented block" role="tablist"><button data-m="set" data-key="Y">' + FB.icon("list-checks", "icon-s") + 'Hay N <span class="t-detail" style="font-weight:600">· digo cuántas hay</span></button><button data-m="take" data-key="S">' + FB.icon("minus", "icon-s") + 'Sacar N <span class="t-detail" style="font-weight:600">· saco algunas</span></button></div>';
+    var tabs = o.only ? "" : '<div class="segmented block" role="tablist"><button data-m="set" data-key="Y">' + FB.icon("list-checks", "icon-s") + 'Hay N' + t(' <span class="t-detail" style="font-weight:600">· digo cuántas hay</span>', "") + '</button><button data-m="take" data-key="S">' + FB.icon("minus", "icon-s") + 'Sacar N' + t(' <span class="t-detail" style="font-weight:600">· saco algunas</span>', "") + '</button></div>';
     var body = FB.h('<div style="display:grid;gap:16px">' + tabs +
       '<div class="adj-qty"><div class="field"><label for="adj-n" data-lab></label><div class="input-group lg"><input id="adj-n" class="input num" inputmode="decimal" autocomplete="off"><span class="affix end">' + p.unit + '</span></div><div class="error-text" data-err hidden></div></div>' +
       '<div style="padding-top:2px;text-align:right" data-now><div class="t-label" style="margin-bottom:10px">Figura</div>' + qtyHtml(FB, p) + "</div></div>" +
       '<div class="adj-calc" data-calc></div>' +
-      '<div class="field"><div class="label">Motivo <span class="optional">↑ ↓ o su número</span></div><div class="adj-motives" data-motives></div><div class="error-text" data-merr hidden></div></div>' +
-      '<div class="field"><label for="adj-note">Nota <span class="optional" data-optional>opcional</span></label><input id="adj-note" class="input" placeholder="Por ejemplo: se cayó del estante al reponer" autocomplete="off"><div class="error-text" data-nerr hidden></div></div>' +
+      '<div class="field"><div class="label">Motivo' + t(' <span class="optional">↑ ↓ o su número</span>', "") + '</div><div class="adj-motives" data-motives></div><div class="error-text" data-merr hidden></div></div>' +
+      '<div class="field"><label for="adj-note">Nota <span class="optional" data-optional>opcional</span></label><input id="adj-note" class="input" placeholder="' + t("Por ejemplo: se cayó del estante al reponer", "Qué pasó") + '" autocomplete="off"><div class="error-text" data-nerr hidden></div></div>' +
       '<div data-warns style="display:grid;gap:8px"></div>' +
       "</div>");
     var foot = FB.h('<div style="display:contents"><span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary" data-act="ok"><span data-oklab>Guardar</span><span class="hint">Enter</span></button></div>');
@@ -94,18 +98,18 @@
       var c = $("[data-calc]", d.el), w = $("[data-warns]", d.el), err = $("[data-err]", d.el), lab = $("[data-oklab]", d.el);
       inp.parentNode.classList.remove("is-invalid"); err.hidden = true; w.innerHTML = "";
       var warns = [];
-      if (!r) { c.innerHTML = '<span class="t-detail">' + (S.mode === "set" ? "Escribí cuántas hay y se ve la cuenta." : "Escribí cuántas sacás y se ve cuántas quedan.") + "</span>"; lab.textContent = S.mode === "set" ? "Guardar" : "Sacar"; return null; }
+      if (!r) { c.innerHTML = '<span class="t-detail">' + (S.mode === "set" ? t("Escribí cuántas hay y se ve la cuenta.", "Escribí cuántas hay.") : t("Escribí cuántas sacás y se ve cuántas quedan.", "Escribí cuántas sacás.")) + "</span>"; lab.textContent = S.mode === "set" ? "Guardar" : "Sacar"; return null; }
       if (r.error) { showErr(r.error); c.innerHTML = '<span class="t-detail">—</span>'; return null; }
       var n = r.value, before = p.stock, after;
       if (S.mode === "set") {
         after = n;
         if (before == null) c.innerHTML = FB.icon("circle-check", "icon-s") + "<span>Estaba sin contar: pasa a tener <span class=num>" + FB.qty(n, p.unit) + "</span></span>";
-        else if (n === before) c.innerHTML = FB.icon("circle-check", "icon-s") + "<span>Hay <span class=num>" + FB.qty(n, p.unit) + "</span>, como figura: queda anotado que se revisó</span>";
+        else if (n === before) c.innerHTML = FB.icon("circle-check", "icon-s") + "<span>Hay <span class=num>" + FB.qty(n, p.unit) + "</span>" + t(", como figura: queda anotado que se revisó", ", como figura") + "</span>";
         else c.innerHTML = FB.icon("calculator", "icon-s") + "<span>Había <span class=num>" + FB.qty(before, p.unit) + "</span>, hay <span class=num>" + FB.qty(n, p.unit) + "</span>: se " + (n < before ? "restan" : "suman") + " <span class=num>" + FB.qty(Math.abs(n - before), p.unit) + "</span></span>";
         lab.textContent = "Guardar: hay " + FB.qty(n, p.unit);
       } else {
         if (before != null && n > before) {
-          showErr("No podés sacar " + FB.qty(n, p.unit) + ": figuran " + FB.qty(before, p.unit) + ". Si en el estante hay otra cantidad, decilo con «Hay N».", !o.only);
+          showErr("No podés sacar " + FB.qty(n, p.unit) + ": figuran " + FB.qty(before, p.unit) + "." + t(" Si en el estante hay otra cantidad, decilo con «Hay N».", ""), !o.only);
           c.innerHTML = '<span class="t-detail">—</span>'; return null;
         }
         after = before == null ? null : Math.round((before - n) * 100) / 100;
@@ -113,7 +117,7 @@
           : FB.icon("calculator", "icon-s") + "<span>Hay <span class=num>" + FB.qty(before, p.unit) + "</span>, quedan <span class=num>" + FB.qty(after, p.unit) + "</span></span>";
         lab.textContent = "Sacar " + FB.qty(n, p.unit);
       }
-      if (before != null && after != null && bigChange(before, after)) warns.push(warn("urgent", "triangle-alert", "<b>Es un cambio grande:</b> queda anotado para revisar, en Anomalías. Se guarda igual."));
+      if (before != null && after != null && bigChange(before, after)) warns.push(warn("urgent", "triangle-alert", t("<b>Es un cambio grande:</b> queda anotado para revisar, en Anomalías. Se guarda igual.", "<b>Cambio grande:</b> va a Anomalías. Se guarda igual.")));
       if (p.reserved && after != null && after < p.reserved) warns.push(warn("urgent", "user-check", "Hay <b>" + p.reserved + " apartados</b>" + (p.reservedFor ? " para el pedido de " + FB.esc(p.reservedFor) : "") + ". Con " + FB.qty(after, p.unit) + " no alcanzan: el pedido vuelve a «Pendiente»."));
       if (S.mode === "take" && S.motive === "faulty") warns.push(warn("info", "shield-alert", "Lo que sacás va a <b>Fallados</b>" + (p.supplierName ? ", con " + FB.esc(p.supplierName) : "") + ", para reclamárselo."));
       if (S.mode === "take" && S.motive === "return") warns.push(warn("info", "truck", "Sale del stock y no va a Fallados. Si " + (p.supplierName ? FB.esc(p.supplierName) : "el proveedor") + " te lo acredita, cargá su nota de crédito en Negocio → Proveedores."));
@@ -132,8 +136,8 @@
       var res = calc();
       if (!inp.value.trim()) { showErr(S.mode === "set" ? "Escribí cuántas hay. Vale 0." : "Escribí cuántas sacás: va una cantidad mayor que 0."); inp.focus(); return; }
       if (!res) { inp.focus(); return; }
-      if (!S.motive) { var me = $("[data-merr]", d.el); me.innerHTML = FB.icon("circle-alert", "icon-s") + "Elegí el motivo: por ejemplo «Rotura» o «Uso del local»."; me.hidden = false; return; }
-      if (S.motive === "other" && !note.value.trim()) { var ne = $("[data-nerr]", d.el); ne.innerHTML = FB.icon("circle-alert", "icon-s") + "Con «Otro», contá en la nota qué pasó: sin nota no se guarda."; ne.hidden = false; note.classList.add("is-invalid"); note.focus(); return; }
+      if (!S.motive) { var me = $("[data-merr]", d.el); me.innerHTML = FB.icon("circle-alert", "icon-s") + t("Elegí el motivo: por ejemplo «Rotura» o «Uso del local».", "Elegí el motivo."); me.hidden = false; return; }
+      if (S.motive === "other" && !note.value.trim()) { var ne = $("[data-nerr]", d.el); ne.innerHTML = FB.icon("circle-alert", "icon-s") + t("Con «Otro», contá en la nota qué pasó: sin nota no se guarda.", "Con «Otro», va la nota."); ne.hidden = false; note.classList.add("is-invalid"); note.focus(); return; }
       var ok = $('[data-act="ok"]', d.el);
       if (FB.offline()) return;
       if (o.race != null && S.mode === "set" && !S.raceSeen) {
@@ -178,7 +182,7 @@
     }, true);
     if (FB.offline()) {
       body.classList.add("is-offline-dim"); $('[data-act="ok"]', d.el).disabled = true;
-      body.insertAdjacentElement("beforebegin", FB.h('<div class="offline-banner" style="margin:0 0 12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Ajustar el stock necesita conexión.</span></div>'));
+      body.insertAdjacentElement("beforebegin", FB.h('<div class="offline-banner" style="margin:0 0 12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">' + t("Ajustar el stock necesita conexión.", "Necesita conexión.") + '</span></div>'));
     }
     paintMode();
     if (o.value != null) { inp.value = String(o.value).replace(".", ","); calc(); }

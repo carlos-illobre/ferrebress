@@ -51,6 +51,9 @@
   function P(id) { return CAT.PROD[id]; }
   function pending() {
     return SUGG.filter(function (s) { return P(s.a) && P(s.b); }).sort(function (x, y) {
+      // 07 · R11.11: las «Claude: puede ser» van al final de la cola, también detrás de las dejadas para «Después»
+      var mx = x.motive === "maybe", my = y.motive === "maybe";
+      if (mx !== my) return mx ? 1 : -1;
       var lx = S.later.indexOf(x.id), ly = S.later.indexOf(y.id);
       if ((lx >= 0) !== (ly >= 0)) return lx >= 0 ? 1 : -1;
       if (lx >= 0) return lx - ly;
@@ -143,10 +146,13 @@
       '<div class="cmp-legend"><span><span class="sw" style="background:var(--urgent-soft)"></span>Distinto</span><span><span class="sw" style="background:var(--sunken)"></span>Igual, en gris</span></div>' +
       '<div class="cmp-cols">' + card(a, b) + card(b, a) + "</div>" +
       (a.unit !== b.unit ? '<div class="notice urgent">' + FB.icon("circle-alert", "icon-s") + '<span class="grow">Tienen distinta unidad (' + a.unit + " y " + b.unit + "): para unirlos hay que igualarla en una de las fichas.</span></div>" : "");
+    // 07 · R11.11: en una «Claude: puede ser», «Después» es el botón principal; ante la duda, conviene dejarla
+    var maybe = s.motive === "maybe";
     foot.innerHTML =
-      '<button class="btn btn-primary" data-act="same" data-key="M">' + FB.icon("merge", "icon-s") + "Es el mismo</button>" +
+      '<button class="btn ' + (maybe ? "" : "btn-primary") + '" data-act="same" data-key="M">' + FB.icon("merge", "icon-s") + "Es el mismo</button>" +
       '<button class="btn" data-act="different" data-key="D">' + FB.icon("equal-not", "icon-s") + "Son distintos</button>" +
-      '<button class="btn btn-plain" data-act="later" data-key="P">' + FB.icon("clock", "icon-s") + "Después</button>" +
+      '<button class="btn ' + (maybe ? "btn-primary" : "btn-plain") + '" data-act="later" data-key="P">' + FB.icon("clock", "icon-s") + "Después</button>" +
+      (maybe ? '<span class="t-detail" style="font-size:13px">Claude no está seguro: ante la duda, dejala para después.</span>' : "") +
       '<span class="spacer"></span><span class="t-detail" style="font-size:13px"><span class="hint">↑ ↓</span> otra sugerencia</span>';
     FB.decorate(body); FB.decorate(foot);
   }

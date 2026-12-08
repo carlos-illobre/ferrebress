@@ -270,8 +270,10 @@
   /* ---------------- Mandar el resumen por WhatsApp (R8.5) ---------------- */
   C.sendSummary = function (c) {
     FB.openWhatsApp({ title: "Mandar el resumen del cierre", subtitle: "Cierre " + C.ofDay(c.date) + " · " + c.time + ", con el enlace al PDF", icon: "file-text", noPhone: true,
-      message: "Cierre de caja del " + C.dayLabel(c.date, true) + ", " + c.time + ": contado " + FB.money(c.counted) + ", " + C.diffText(c.diff).toLowerCase() + ". https://f.ferrebress.ar/c/8Hq2Lm4R · el enlace vale 30 días.",
-      note: "El PDF trae lo contado, lo esperado, la diferencia y su nota, el fondo, lo que se sacó, los totales por tipo y los medios electrónicos." });
+      // 14 · R8.5: el mensaje lleva solo lo contado, la diferencia y el enlace, igual que desde el celular
+      what: "Resumen del cierre (PDF)", whatSub: "Contado " + FB.money(c.counted) + " · " + C.diffText(c.diff).toLowerCase(),
+      message: "Cierre de caja " + C.ofDay(c.date) + ", " + c.time + ": contado " + FB.money(c.counted) + ", " + C.diffText(c.diff).toLowerCase() + ". https://f.ferrebress.ar/c/8Hq2Lm4R · vale 30 días.",
+      note: "Lo demás va en el PDF: lo esperado, la nota de la diferencia, el fondo, lo que se sacó, los totales por tipo y los medios electrónicos." });
   };
 
   /* ---------------- Retiro, gasto e ingreso (pantalla 2) ---------------- */

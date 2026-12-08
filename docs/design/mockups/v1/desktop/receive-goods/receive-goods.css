@@ -63,3 +63,10 @@
 .rg-cmp { margin: 2px 0 6px; }
 .rg-cmp summary { cursor: pointer; font-size: 13px; }
 .rg-cmp .acc-line { font-size: 13px; }
+
+/* 11 · R5.4: el renglón en cajas, con − y + y las unidades al lado */
+.rg-boxq { height: 34px; }
+.rg-boxq input { width: 46px; text-align: right; border: 0; font: inherit; font-weight: 700; background: transparent; }
+.rg-boxq .unit { padding: 0 6px 0 4px; color: var(--text-2); font-size: 13px; }
+.rg-units, .rg-tobox { display: block; margin-top: 2px; font-size: 12px; }
+.rg-units .link, .rg-tobox { font-size: 12px; }
