@@ -78,8 +78,7 @@
     var all = pending();
     $(".dup-count .n").textContent = all.length;
     $(".dup-count .l").textContent = all.length === 1 ? "sugerencia pendiente" : "sugerencias pendientes";
-    var tab = $('.tab[data-go="duplicates"] .count');
-    if (tab) { tab.textContent = all.length; tab.hidden = !all.length; }
+    if (FB.setCount) FB.setCount("duplicates", all.length);
     $(".dup-filters").innerHTML = '<button class="chip' + (!S.filter ? " is-selected" : "") + '" data-f="" data-key="F">Todas <span class="c">' + all.length + "</span></button>" +
       MOTIVES.map(function (m) { var n = all.filter(function (s) { return s.motive === m[0]; }).length; return '<button class="chip' + (S.filter === m[0] ? " is-selected" : "") + '" data-f="' + m[0] + '"' + (n ? "" : " disabled") + ">" + m[1] + ' <span class="c">' + n + "</span></button>"; }).join("");
     FB.decorate($(".dup-filters"));

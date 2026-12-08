@@ -84,6 +84,7 @@
   function render() {
     var list = visible();
     $$(".st-chip").forEach(function (c) { c.classList.toggle("is-selected", c.dataset.st === S.state); $(".n", c).textContent = count(c.dataset.st); });
+    if (FB.setCount) FB.setCount("administration", count("open"));
     var wrap = $(".an-wrap");
     if (!list.length) {
       var empty = S.state === "open" && !S.type ? ['circle-check', "No hay nada para revisar", "Cuando el sistema encuentre algo que alguien tiene que mirar, va a aparecer acá."] : ["list-filter", "No hay anomalías " + { open: "abiertas", reviewed: "revisadas", closed: "cerradas" }[S.state] + (S.type ? " de ese tipo" : ""), "Probá con otro estado o con otro tipo."];
@@ -172,14 +173,11 @@
     });
   }
 
+  /* «Hay N»: el diálogo del kit (common/stock-adjust.js), el mismo de Depósito y de la ficha */
   function hayN(a) {
-    var d = FB.dialog({ size: "sm", icon: "package-check", title: "Hay N", subtitle: a.product,
-      body: '<div style="display:flex;gap:16px;align-items:center"><span class="thumb"><img src="../../common/photos/wall-plugs.webp" alt=""></span><dl class="facts"><dt>El sistema dice</dt><dd>0 un.</dd><dt>Dónde está</dt><dd>Pasillo 1 · B-02</dd></dl></div><div class="field"><label for="hay">Hay</label><div class="qty" style="width:180px"><button type="button" data-d="-1">' + FB.icon("minus", "icon-s") + '</button><input id="hay" class="num" value="0" inputmode="numeric"><span class="unit">un.</span><button type="button" data-d="1">' + FB.icon("plus", "icon-s") + "</button></div><div class=\"help\">Contalas y cargá cuántas hay ahora.</div></div>",
-      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary" data-act="ok">Ajustar stock <span class="hint">Enter</span></button>', focus: "#hay" });
-    $$("[data-d]", d.el).forEach(function (b) { b.addEventListener("click", function () { var i = $("#hay", d.el); i.value = Math.max(0, (+i.value || 0) + +b.dataset.d); }); });
-    function ok() { var n = +$("#hay", d.el).value || 0; d.close("ok"); a.state = "closed"; a.closed = "Se cerró sola: se ajustó el stock a " + n + " un."; render(); FB.toast("Ajustaste el stock: hay " + n + " un. de tarugos", { ok: true }); }
-    $('[data-act="ok"]', d.el).addEventListener("click", ok);
-    $("#hay", d.el).addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(); } });
+    FB.openStockAdjust({ desc: a.product, sectorName: "Pasillo 1 · Fijaciones", unit: "un.", stock: 0, anomaly: 2 }, "set", { only: "set",
+      onSave: function (r) { a.state = "closed"; a.closed = "Se cerró sola: se ajustó el stock a " + r.n + " un."; render(); },
+      onUndo: function () { a.state = "open"; a.closed = null; render(); } });
   }
 
   /* ---------- «Hecho sin conexión»: el envío (15 · pantalla 10) ---------- */

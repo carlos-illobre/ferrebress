@@ -269,14 +269,9 @@
 
   /* ---------------- Mandar el resumen por WhatsApp (R8.5) ---------------- */
   C.sendSummary = function (c) {
-    var d = FB.dialog({ size: "sm", icon: "send", title: "Mandar el resumen del cierre", subtitle: "Cierre " + C.ofDay(c.date) + " · " + c.time,
-      body: '<p class="t-body" style="margin:0">Se abre WhatsApp con un mensaje y el enlace al PDF. Elegís a quién ahí, y no se manda nada hasta que tocás «Enviar».</p>' +
-        '<div style="padding:12px 14px;border-radius:14px;background:#E7F6EC;border:1px solid #CDEBD6;font-size:14px;line-height:20px"><b>El mensaje</b><br>Cierre de caja del ' + C.dayLabel(c.date, true) + ", " + c.time + ": contado " + FB.money(c.counted) + ", " + C.diffText(c.diff).toLowerCase() + ". https://f.ferrebress.ar/c/8Hq2Lm4R · el enlace vale 30 días.</div>" +
-        '<div class="t-detail">El PDF trae lo contado, lo esperado, la diferencia y su nota, el fondo, lo que se sacó, los totales por tipo y los medios electrónicos.</div>',
-      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cerrar <span class="hint">Esc</span></button><button class="btn btn-primary" data-a="wa" data-key="W">' + FB.icon("message-circle", "icon-s") + "Abrir WhatsApp</button>" });
-    var wa = FB.$('[data-a="wa"]', d.el);
-    if (FB.offline()) { wa.disabled = true; d.body.insertAdjacentHTML("afterbegin", '<div class="notice">' + FB.icon("wifi-off", "icon") + '<span class="grow">Mandar el resumen necesita conexión.</span></div>'); }
-    wa.addEventListener("click", function () { FB.busy(wa, 600, null, function () { d.close(); FB.toast("Se abrió WhatsApp: elegí a quién y tocá «Enviar»", { ok: true }); }); });
+    FB.openWhatsApp({ title: "Mandar el resumen del cierre", subtitle: "Cierre " + C.ofDay(c.date) + " · " + c.time + ", con el enlace al PDF", icon: "file-text", noPhone: true,
+      message: "Cierre de caja del " + C.dayLabel(c.date, true) + ", " + c.time + ": contado " + FB.money(c.counted) + ", " + C.diffText(c.diff).toLowerCase() + ". https://f.ferrebress.ar/c/8Hq2Lm4R · el enlace vale 30 días.",
+      note: "El PDF trae lo contado, lo esperado, la diferencia y su nota, el fondo, lo que se sacó, los totales por tipo y los medios electrónicos." });
   };
 
   /* ---------------- Retiro, gasto e ingreso (pantalla 2) ---------------- */

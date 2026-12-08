@@ -188,6 +188,17 @@
     if (FB.offline()) return;
     if (!O.lines.length) { FB.toast("Un pedido sin renglones no se manda: sumá al menos un producto", { icon: "circle-alert" }); return; }
     var pdf = kind !== "wa";
+    if (!pdf) {
+      FB.openWhatsApp({ title: draft() ? "Mandar por WhatsApp" : "Volver a mandar por WhatsApp", subtitle: "A " + sup.name + ", tal como va a salir", icon: "message-circle",
+        phone: sup.phone, who: sup.name, lockPhone: true, message: orderText(), quiet: draft(),
+        note: "Sin costos ni nombres de clientes." + (draft() ? " Al abrir WhatsApp, el pedido queda «Enviado» y ya no se le cambian los renglones." : " Es el mismo pedido: no cambia su estado."),
+        onSent: function () {
+          if (!draft()) return;
+          O.status = "sent"; O.sent = ["lf", "hoy 11:36"]; O.days = 0; O.date = "08/12"; renderAll();
+          FB.toast("Se abrió WhatsApp: tocá «Enviar» ahí · el pedido quedó «Enviado»", { ok: true, undo: function () { O.status = "draft"; delete O.sent; renderAll(); } });
+        } });
+      return;
+    }
     var body = FB.h('<div style="display:grid;gap:14px">' +
       (pdf ? '<div class="pdf-out"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:16px">Ferretería El Tornillo</b><span>Pedido N.º ' + O.id + " · 08/12/2026</span></div><div>Para: " + sup.name + "</div><table><thead><tr><th>Código</th><th>Descripción</th><th>Cantidad</th></tr></thead><tbody>" +
         O.lines.map(function (l) { var p = P(l.pid); return "<tr><td>" + l.code + "</td><td>" + FB.esc(p.desc) + "</td><td>" + qtyLabel(p, l.qty) + "</td></tr>"; }).join("") + "</tbody></table></div>"

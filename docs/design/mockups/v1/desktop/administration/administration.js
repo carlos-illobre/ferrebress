@@ -229,7 +229,7 @@
   function render() {
     var nav = GROUPS.map(function (g, i) { return '<button data-group="' + g.id + '" data-key="' + g.key + '"' + (i === 0 ? ' class="is-current"' : "") + ">" + FB.icon(g.icon, "icon-s") + '<span class="grow">' + g.name + "</span></button>"; }).join("");
     var doors = [
-      FB.can("anomalies") ? ["anomalies", "triangle-alert", "Anomalías", "Abiertas para mirar", '<span class="count strong">4</span>', "amber", "Y"] : null,
+      FB.can("anomalies") ? ["anomalies", "triangle-alert", "Anomalías", "Abiertas para mirar", '<span class="count strong">' + (FB.count("administration") || 9) + '</span>', "amber", "Y"] : null,
       ["ai-settings", "bot", "IA", "US$ 6,40 de US$ 20 este mes", FB.icon("chevron-right", "icon"), "pine", "I"],
       FB.can("seeCosts") ? ["list-files", "hard-drive", "Archivos de listas", "80 MB de 100 MB", FB.icon("chevron-right", "icon"), "pine", "H"] : null,
       ["readers", "scan-text", "Lectores", "De cada proveedor", FB.icon("chevron-right", "icon"), "pine", "E"]

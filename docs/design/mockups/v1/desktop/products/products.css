@@ -183,17 +183,7 @@
 .hist-row .why { font-size: 13px; color: var(--text-2); font-weight: 600; margin-top: 2px; }
 .hist-row .tag { margin-top: 4px; }
 
-/* Hay N / Sacar N (09 · pantalla 3) */
-.motives { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.motive { position: relative; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); font-weight: 650; font-size: 14px; text-align: left; transition: transform var(--time-micro) var(--ease); }
-.motive:hover { background: var(--surface-hover); }
-.motive:active { transform: scale(.98); }
-.motive .r { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--border-strong); flex: none; display: grid; place-items: center; }
-.motive.is-selected { border-color: var(--pine); box-shadow: 0 0 0 1px var(--pine) inset; background: var(--pine-soft); }
-.motive.is-selected .r { border-color: var(--pine); }
-.motive.is-selected .r::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pine); }
-.motive .key { position: absolute; right: 8px; }
-.adj-calc { font-size: 17px; font-weight: 800; }
+/* Hay N / Sacar N: es del kit (FB.openStockAdjust) */
 
 /* Armar un combo */
 .combo-comp { display: grid; grid-template-columns: minmax(0, 1fr) 130px 96px 34px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); }

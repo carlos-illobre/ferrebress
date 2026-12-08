@@ -22,10 +22,12 @@
   .procs .top { display: flex; gap: var(--s3); align-items: center; }
 </style>
 </head>
-<body data-screen="processes" data-part="more" data-option="processes" data-perm="processes" data-perm-name="Ver procesos">
+<body data-screen="processes" data-part="more" data-option="processes" data-perm="viewProcesses,drawProcesses" data-perm-name="Ver procesos">
 <template id="header-actions"><button class="btn btn-primary" data-act="new" data-key="N" data-draw><i class="icon" data-icon="plus"></i>Crear un proceso</button></template>
 <main id="screen"><div class="procs"></div></main>
 <script src="../../common/icons.js"></script>
+<script src="../../common/stock-adjust.js"></script>
+<script src="../../common/whatsapp.js"></script>
 <script src="../administration/icons-more.js"></script>
 <script src="../ready.js"></script>
 <script src="flow.js"></script>

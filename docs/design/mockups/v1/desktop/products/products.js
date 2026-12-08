@@ -283,7 +283,7 @@
       h += '<div class="stock-line">' + (p.uncounted ? '<span class="pill lg">Sin contar</span><span class="t-detail">' + (p.uncounted.entered ? "Entraron " + FB.qty(p.uncounted.entered, p.unit) + " desde el " + CAT.short(p.uncounted.since) : "Todavía nadie dijo cuánto hay") + "</span>" :
         '<span class="t-number num" style="' + (p.low ? "color:var(--urgent-text)" : "") + '">' + FB.qty(p.stock || 0, p.unit) + "</span>" + (p.reserved ? '<a class="pill" href="#" data-go="customer-orders">' + p.reserved + " apartado" + (p.reserved === 1 ? "" : "s") + " · ver el pedido</a>" : "") + (p.low ? '<span class="pill urgent">' + FB.icon("triangle-alert", "icon-s") + "Stock bajo</span>" : "")) + "</div>";
       if (FB.can("adjustStock")) h += '<div class="stock-acts"><button class="btn sm" data-act="adj-have" data-key="Y"' + (canAdj ? "" : " disabled") + ">Hay N</button><button class=\"btn sm\" data-act=\"adj-take\" data-key=\"S\"" + (canAdj ? "" : " disabled") + ">Sacar N</button></div>";
-      var sectors = ["Mostrador", "Mostrador · cajón 2", "Mostrador · cajón 4", "Pasillo 1 · B-02", "Pasillo 1 · B-04", "Pasillo 1 · granel", "Pasillo 2 · A-01", "Pasillo 2 · A-03", "Pasillo 2 · A-05", "Pasillo 2 · A-06", "Pasillo 2 · A-08", "Pasillo 3 · C-01", "Pasillo 3 · C-02", "Electricidad", "Herramientas eléctricas", "Pinturería", "Sanitarios", "Corralón"];
+      var sectors = FB.SECTORS.map(function (x) { return x.name; });
       h += '<div class="f-row"><label class="lab" for="f-sector">Sector</label><div class="val">' + (canEdit("countStock") ? '<select id="f-sector" class="select" data-key="C" style="width:auto;min-width:200px"><option value="">Sin sector</option>' + sectors.map(function (s) { return "<option" + (s === p.sector ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select>" : "<b>" + (p.sector || "Sin sector") + "</b>" + lock("countStock")) + "</div></div>";
       h += '<div class="f-row"><label class="lab" for="f-min">Mínimo</label><div class="val">' + (canEdit("editProducts") ? '<div class="input-group small-input" style="width:132px"><input id="f-min" class="input num" data-key="6" inputmode="decimal" value="' + (p.min != null ? String(p.min).replace(".", ",") : "") + '" placeholder="Sin mínimo"><span class="affix end">' + p.unit + "</span></div>" : "<b>" + (p.min != null ? FB.qty(p.min, p.unit) : "Sin mínimo") + "</b>") + '<span class="note">Debajo, «stock bajo»</span></div></div>';
       h += '<div class="f-row"><label class="lab" for="f-box">Viene de a</label><div class="val">' + (canEdit("editProducts") ? '<div class="input-group small-input" style="width:132px"><input id="f-box" class="input num" data-key="V" inputmode="numeric" value="' + (p.boxOf || "") + '" placeholder="Suelto"><span class="affix end">un.</span></div>' : "<b>" + (p.boxOf ? "De a " + p.boxOf : "Suelto") + "</b>") + '<span class="note">Las unidades de su caja, para pedir</span></div></div>';
@@ -488,54 +488,22 @@
   }
 
   /* ---------------- «Hay N» y «Sacar N» (09 · pantalla 3) ---------------- */
+  /* «Hay N» y «Sacar N»: el diálogo del kit (common/stock-adjust.js), el mismo de Depósito */
   function stockAdjust(p, mode, onDone) {
-    var have = mode === "have";
-    var MOT = have ? ["Conté y hay otra cantidad", "Rotura", "Robo o pérdida", "Uso del local", "Regalo", "Otro"] : ["Rotura", "Robo o pérdida", "Uso del local", "Regalo", "Fallado", "Devolución al proveedor", "Otro"];
-    var motive = have ? MOT[0] : null;
-    var now = p.stock || 0, unit = p.unit;
-    var body = FB.h('<div style="display:grid;gap:16px">' +
-      '<div class="field"><label for="adj-n">' + (have ? "¿Cuántas hay?" : "¿Cuántas sacás?") + '</label><div style="display:flex;gap:12px;align-items:center"><div class="input-group lg" style="width:180px"><input id="adj-n" class="input num" inputmode="decimal" autocomplete="off"><span class="affix end">' + unit + '</span></div><span class="adj-calc" aria-live="polite"></span></div><div class="error-text" hidden></div></div>' +
-      '<div class="field"><div class="label">Motivo</div><div class="motives">' + MOT.map(function (m, i) { return '<button class="motive' + (m === motive ? " is-selected" : "") + '" data-row data-m="' + m + '" data-key="' + (i + 1) + '"><span class="r"></span>' + m + "</button>"; }).join("") + '</div><div class="error-text" data-mot-err hidden></div></div>' +
-      '<div class="field"><label for="adj-note">Nota <span class="optional" data-note-opt>opcional</span></label><input id="adj-note" class="input" placeholder="Por ejemplo: se cayó del estante"><div class="error-text" data-note-err hidden></div></div>' +
-      '<div class="adj-notices" style="display:grid;gap:8px"></div></div>');
-    var d = FB.dialog({ size: "", icon: have ? "list-checks" : "minus", title: (have ? "Hay N · " : "Sacar N · ") + p.desc, subtitle: p.uncounted ? "Está sin contar" : "Ahora figuran " + FB.qty(now, unit) + (p.reserved ? ", " + p.reserved + " apartados" : ""), body: body,
-      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary" data-a="ok">' + (have ? "Guardar" : "Sacar") + ' <span class="hint">Enter</span></button>', focus: "#adj-n" });
-    var inp = FB.$("#adj-n", d.el), calc = FB.$(".adj-calc", d.el), notes = FB.$(".adj-notices", d.el);
-    FB.list(FB.$(".motives", d.el), { rows: ".motive", onEnter: function (el) { el.click(); } });
-    function parse() { var v = inp.value.trim().replace(",", "."); if (v === "") return { empty: true }; var n = Number(v); var dec = unit === "kg" ? 2 : unit === "un." ? 0 : 1; if (isNaN(n) || n < 0 || !new RegExp("^\\d+(\\.\\d{1," + (dec || 1) + "})?$").test(v) || (dec === 0 && v.indexOf(".") >= 0)) return { err: unit === "un." ? "Va un número entero, sin signos" : unit === "kg" ? "Va una cantidad con hasta dos decimales" : "Va una cantidad con hasta un decimal" }; if (!have && n === 0) return { err: "Va una cantidad mayor que cero" }; return { n: n }; }
-    function update() {
-      var r = parse(), err = FB.$(".error-text", d.el); err.hidden = true; inp.parentNode.classList.remove("is-invalid"); notes.innerHTML = ""; calc.textContent = "";
-      if (r.empty) return null;
-      if (r.err) { err.innerHTML = FB.icon("circle-alert", "icon-s") + r.err; err.hidden = false; inp.parentNode.classList.add("is-invalid"); return null; }
-      var n = r.n, after = have ? n : now - n;
-      if (!have && !p.uncounted && n > now) { err.innerHTML = FB.icon("circle-alert", "icon-s") + "Hay " + FB.qty(now, unit) + ": no se pueden sacar más. <button class='link' data-a='to-have'>Decir cuántas hay</button>"; err.hidden = false; inp.parentNode.classList.add("is-invalid"); FB.$("[data-a=to-have]", d.el).addEventListener("click", function () { d.close(); stockAdjust(p, "have", onDone); }); return null; }
-      if (p.uncounted) calc.textContent = have ? "Estaba sin contar: pasa a tener " + FB.qty(n, unit) : "Se anota que sacaste " + FB.qty(n, unit) + "; sigue sin contar";
-      else if (have) calc.textContent = n === now ? "Hay " + FB.qty(now, unit) + ": queda igual, anotado como revisado" : "Había " + FB.qty(now, unit) + ", hay " + FB.qty(n, unit) + ": se " + (n < now ? "restan " : "suman ") + FB.qty(Math.abs(now - n), unit);
-      else calc.textContent = "Hay " + FB.qty(now, unit) + ", quedan " + FB.qty(after, unit);
-      var diff = Math.abs(after - now);
-      if (!p.uncounted && diff > 10 && (now === 0 || diff / now > 0.5)) notes.innerHTML += '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<span class="grow">Es un cambio grande: queda anotado para revisar.</span></div>';
-      if (p.reserved && !p.uncounted && after < p.reserved) notes.innerHTML += '<div class="notice urgent">' + FB.icon("clipboard-list", "icon") + '<span class="grow">Hay ' + p.reserved + " apartados: el pedido vuelve a «Pendiente».</span></div>";
-      if (motive === "Fallado") notes.innerHTML += '<div class="notice info">' + FB.icon("info", "icon") + '<span class="grow">Lo que sacás va a Depósito → Fallados.</span></div>';
-      return n;
-    }
-    inp.addEventListener("input", update);
-    FB.$$(".motive", d.el).forEach(function (b) { b.addEventListener("click", function () { motive = b.dataset.m; FB.$$(".motive", d.el).forEach(function (x) { x.classList.toggle("is-selected", x === b); }); FB.$("[data-mot-err]", d.el).hidden = true; FB.$("[data-note-opt]", d.el).textContent = motive === "Otro" ? "obligatoria con «Otro»" : "opcional"; update(); }); });
-    function ok() {
-      var n = update(); if (n == null) { if (!inp.value.trim()) { var e = FB.$(".error-text", d.el); e.innerHTML = FB.icon("circle-alert", "icon-s") + (have ? "Escribí cuántas hay" : "Escribí cuántas sacás"); e.hidden = false; inp.focus(); } return; }
-      if (!motive) { var me = FB.$("[data-mot-err]", d.el); me.innerHTML = FB.icon("circle-alert", "icon-s") + "Elegí el motivo"; me.hidden = false; return; }
-      var note = FB.$("#adj-note", d.el);
-      if (motive === "Otro" && !note.value.trim()) { var ne = FB.$("[data-note-err]", d.el); ne.innerHTML = FB.icon("circle-alert", "icon-s") + "Con «Otro», contá qué pasó en la nota"; ne.hidden = false; note.focus(); return; }
-      if (saveMode === "other" && have) { d.close(); p.stock = now + 1; p.uncounted = null; keep(p); renderFicha(); refreshRow(p); S.alert = { pid: p.id, tone: "urgent", icon: "users", text: "Lo cambió otra persona recién: ahora hay <b>" + FB.qty(p.stock, unit) + "</b>. Decidí de nuevo." }; renderFicha(); saveMode = "ok"; return; }
-      var before = { stock: p.stock, uncounted: p.uncounted, low: p.low };
-      d.close();
-      if (have) { p.stock = n; p.uncounted = null; } else if (!p.uncounted) p.stock = Math.round((now - n) * 100) / 100;
-      p.low = p.min != null && !p.uncounted && p.stock < p.min;
-      keep(p); renderFicha(); refreshRow(p); if (onDone) onDone();
-      if (lastToast) lastToast.close();
-      lastToast = FB.toast(have ? "Hay " + FB.qty(n, unit) + " de «" + p.desc + "»" : "Sacaste " + FB.qty(n, unit) + " · " + motive, { ok: true, undo: function () { p.stock = before.stock; p.uncounted = before.uncounted; p.low = before.low; renderFicha(); refreshRow(p); } });
-    }
-    FB.$('[data-a="ok"]', d.el).addEventListener("click", ok);
-    d.el.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.target.closest(".motive")) { e.preventDefault(); ok(); } });
+    var u = CAT.inUse ? CAT.inUse(p) : null, before = null;
+    FB.openStockAdjust({ desc: p.desc, brand: p.brand, code: u && u.e ? u.e.code : "", sectorName: p.sector || "", unit: p.unit,
+      stock: p.uncounted ? null : (p.stock || 0), reserved: p.reserved, supplierName: u && u.e && CAT.SUP[u.e.sid] ? CAT.SUP[u.e.sid].name : "" },
+      mode === "have" ? "set" : "take", {
+      race: saveMode === "other" ? (p.uncounted ? 0 : (p.stock || 0)) + 1 : null,
+      onRace: function (n) { p.stock = n; p.uncounted = null; keep(p); renderFicha(); refreshRow(p); saveMode = "ok"; },
+      onSave: function (r) {
+        before = { stock: p.stock, uncounted: p.uncounted, low: p.low };
+        if (r.mode === "set") { p.stock = r.n; p.uncounted = null; } else if (!p.uncounted) p.stock = r.after;
+        p.low = p.min != null && !p.uncounted && p.stock < p.min;
+        keep(p); renderFicha(); refreshRow(p); if (onDone) onDone();
+      },
+      onUndo: function () { if (!before) return; p.stock = before.stock; p.uncounted = before.uncounted; p.low = before.low; keep(p); renderFicha(); refreshRow(p); }
+    });
   }
 
   /* ---------------- Separar (07 · pantalla 5) ---------------- */
@@ -901,6 +869,5 @@
         undoText: "Quedaron separados: la sugerencia vuelve a Duplicados", undoAction: { label: "Ir a Duplicados", fn: function () { location.href = "../duplicates/index.html"; } } });
       history.replaceState(null, "", location.pathname + "?p=" + S.sel);
     }, 0);
-    window.FB.openStockAdjust = function (pid, mode, onDone) { stockAdjust(P(pid), mode, onDone); };
   });
 })();

@@ -764,6 +764,702 @@
      "path": "mockups/price-lists-suppliers/phone/variant-3-shelf/index.html"
     }
    ]
+  },
+  {
+   "id": "v1-users",
+   "title": "Más → Usuarios → Usuarios",
+   "module": "Versión 1 · 02 · Personas",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/users/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-roles",
+   "title": "Más → Usuarios → Roles",
+   "module": "Versión 1 · 02 · Personas",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/roles/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-device-settings",
+   "title": "Más → Configuración",
+   "module": "Versión 1 · 04 · Configuración del dispositivo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/device-settings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-audit-log",
+   "title": "Más → Usuarios → Quién hizo qué",
+   "module": "Versión 1 · 05 · Quién hizo qué",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/audit-log/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-audit-tape",
+   "title": "La cinta",
+   "module": "Versión 1 · 05 · Quién hizo qué",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/audit-tape/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-administration",
+   "title": "Más → Administración",
+   "module": "Versión 1 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/administration/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-anomalies",
+   "title": "Administración → Anomalías (con «Hecho sin conexión», 15 · 10)",
+   "module": "Versión 1 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/anomalies/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-list-files",
+   "title": "Administración → Archivos de listas",
+   "module": "Versión 1 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/list-files/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-ai-settings",
+   "title": "Administración → IA",
+   "module": "Versión 1 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/ai-settings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-readers",
+   "title": "Administración → Lectores (08 · 5)",
+   "module": "Versión 1 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/readers/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-products",
+   "title": "Catálogo → Productos",
+   "module": "Versión 1 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/products/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-duplicates",
+   "title": "Catálogo → Duplicados",
+   "module": "Versión 1 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/duplicates/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-price-lists",
+   "title": "Catálogo → Listas",
+   "module": "Versión 1 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/price-lists/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-price-list-review",
+   "title": "Ver qué cambia y aplicar",
+   "module": "Versión 1 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/price-list-review/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-supplier",
+   "title": "El proveedor",
+   "module": "Versión 1 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/supplier/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-own-list",
+   "title": "La lista propia",
+   "module": "Versión 1 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/own-list/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-stock",
+   "title": "Depósito → Stock",
+   "module": "Versión 1 · 09 · Stock",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/stock/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-faulty",
+   "title": "Depósito → Fallados",
+   "module": "Versión 1 · 09 · Stock",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/faulty/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-sale",
+   "title": "Vender",
+   "module": "Versión 1 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/sale/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-charge",
+   "title": "Cobrar",
+   "module": "Versión 1 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/charge/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-send-invoice",
+   "title": "Mandar la factura",
+   "module": "Versión 1 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/send-invoice/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-today-sales",
+   "title": "Vender → Ventas del día",
+   "module": "Versión 1 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/today-sales/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-quotes",
+   "title": "Vender → Presupuestos",
+   "module": "Versión 1 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/quotes/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-customer-orders",
+   "title": "Vender → Pedidos de clientes",
+   "module": "Versión 1 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/customer-orders/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-not-sold",
+   "title": "Negocio → Lo que no se vendió",
+   "module": "Versión 1 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/not-sold/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-free-items",
+   "title": "Catálogo → Ítems libres",
+   "module": "Versión 1 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/free-items/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-to-buy",
+   "title": "Depósito → Para comprar",
+   "module": "Versión 1 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/to-buy/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-purchase-orders",
+   "title": "Depósito → Pedidos a proveedores",
+   "module": "Versión 1 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/purchase-orders/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-purchase-order",
+   "title": "El pedido",
+   "module": "Versión 1 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/purchase-order/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-receive",
+   "title": "Depósito → Recibir",
+   "module": "Versión 1 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/receive/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-receive-goods",
+   "title": "Recibir mercadería",
+   "module": "Versión 1 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/receive-goods/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-purchase",
+   "title": "La compra",
+   "module": "Versión 1 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/purchase/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-suppliers-debt",
+   "title": "Negocio → Proveedores",
+   "module": "Versión 1 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/suppliers-debt/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-supplier-account",
+   "title": "El proveedor: deuda, facturas y pagos",
+   "module": "Versión 1 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/supplier-account/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-tickets",
+   "title": "Más → Mejoras y errores → Mis avisos",
+   "module": "Versión 1 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/tickets/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-ticket",
+   "title": "El aviso",
+   "module": "Versión 1 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/ticket/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-all-tickets",
+   "title": "Todos",
+   "module": "Versión 1 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/all-tickets/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-unreported-errors",
+   "title": "Errores sin aviso",
+   "module": "Versión 1 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/unreported-errors/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-customers",
+   "title": "Negocio → Clientes",
+   "module": "Versión 1 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/customers/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-customer",
+   "title": "La ficha del cliente",
+   "module": "Versión 1 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/customer/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-to-remember",
+   "title": "Para recordar",
+   "module": "Versión 1 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/to-remember/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-cash-register",
+   "title": "Negocio → Caja: la caja abierta",
+   "module": "Versión 1 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/cash-register/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-close-register",
+   "title": "Cerrar la caja",
+   "module": "Versión 1 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/close-register/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-register-closings",
+   "title": "Caja → Cierres",
+   "module": "Versión 1 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/register-closings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-overview",
+   "title": "Negocio → Resumen",
+   "module": "Versión 1 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/overview/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-business-sales",
+   "title": "Negocio → Ventas",
+   "module": "Versión 1 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/business-sales/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-business-purchases",
+   "title": "Negocio → Compras",
+   "module": "Versión 1 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/business-purchases/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-inventory",
+   "title": "Negocio → Inventario",
+   "module": "Versión 1 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/inventory/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-expenses",
+   "title": "Negocio → Gastos",
+   "module": "Versión 1 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/expenses/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-accountant",
+   "title": "Negocio → Para el contador",
+   "module": "Versión 1 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/accountant/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-counts",
+   "title": "Depósito → Conteos: «Para contar»",
+   "module": "Versión 1 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/counts/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-sectors",
+   "title": "Los sectores",
+   "module": "Versión 1 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/sectors/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-count",
+   "title": "El conteo",
+   "module": "Versión 1 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/count/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-count-review",
+   "title": "Revisar y cerrar",
+   "module": "Versión 1 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/count-review/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-count-history",
+   "title": "El historial y un conteo cerrado",
+   "module": "Versión 1 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/count-history/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-processes",
+   "title": "Más → Procesos",
+   "module": "Versión 1 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/processes/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-process",
+   "title": "El proceso",
+   "module": "Versión 1 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/process/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v1-process-editor",
+   "title": "El editor",
+   "module": "Versión 1 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1",
+     "path": "mockups/v1/desktop/process-editor/index.html"
+    }
+   ]
   }
  ]
 }

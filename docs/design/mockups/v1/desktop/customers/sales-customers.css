@@ -80,10 +80,7 @@ button.stat .key { position: absolute; top: 6px; right: 6px; }
 .history b { font-weight: 750; }
 .history .t-detail { display: block; }
 
-/* WhatsApp (../customers/send-whatsapp.js) */
-.wa-what { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--background); border: 1px solid var(--border); }
-.wa-preview { padding: 12px 14px; border-radius: 14px; background: #E7F6EC; border: 1px solid #CDEBD6; color: #1E4D30; font-size: 14px; line-height: 20px; }
-.wa-msg { white-space: pre-wrap; font-weight: 600; }
+/* WhatsApp: en el kit (common/whatsapp.js y v1.css) */
 
 /* Un paso a paso dentro de un diálogo (cambiar o devolver, unir) */
 .steps { display: flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 750; color: var(--text-3); }

@@ -22,6 +22,8 @@ pide nada a internet. El esqueleto:
 <template id="header-actions"> …botones de la cabecera… </template>
 <main id="screen"> …la pantalla… </main>
 <script src="../../common/icons.js"></script>
+<script src="../../common/stock-adjust.js"></script>   <!-- «Hay N» / «Sacar N» y los sectores -->
+<script src="../../common/whatsapp.js"></script>       <!-- Mandar por WhatsApp -->
 <script src="../ready.js"></script>
 <script src="<id>.js"></script>                        <!-- si hace falta -->
 <script src="../../common/frame.js"></script>          <!-- siempre el último -->
@@ -35,7 +37,7 @@ pide nada a internet. El esqueleto:
 | `data-option` | En Más: la opción (`tickets`, `users`…) cuyas pestañas se muestran. |
 | `data-title` | El título grande de la cabecera. Si falta, el nombre de la pestaña. |
 | `data-crumb="Clientes\|customers"` | La miga de arriba del título, en pantallas que se abren desde otra (una ficha). |
-| `data-perm`, `data-perm-name` | Sin ese permiso, la pantalla se reemplaza por «Sin permiso» (02 · R7.7). |
+| `data-perm`, `data-perm-name` | Sin ese permiso, la pantalla se reemplaza por «Sin permiso» (02 · R7.7) y no sale `fb:ready`: el código de la pantalla no corre. Varios separados por coma quieren decir «cualquiera de estos» (`data-perm="countStock,adjustStock"`). El nombre del permiso sale solo del catálogo si falta `data-perm-name`. |
 | `data-offline="works"` | La pantalla anda sin conexión (15). Sin él, sin conexión se pone gris con «Reintentar» (00 · R4.4). |
 | `data-frame="none"` | Sin marco (el muestrario). |
 
@@ -102,7 +104,19 @@ aparece; lo que sale se va más rápido que lo que entra. Clases: `.enter-row` (
 
 - **Menú a la izquierda, 232 px:** logo, las cinco partes (Vender, Catálogo, Depósito, Negocio,
   Más) con el número de lo que hay para mirar (R1.9), y abajo el vínculo con el celular, la luz de
-  conexión y la persona. Una parte sin ningún permiso no aparece (R1.8).
+  conexión y la persona. **El permiso va por pestaña**, no por parte: una parte aparece si la
+  persona puede abrir alguna de sus pestañas u opciones (R1.8), y al tocarla va a la primera que
+  puede abrir. Lo que la regla deja ver a cualquiera con sesión no lleva permiso: Stock y Fallados
+  (09 · R1.2, R6.3), Productos y Listas (07 · R14.5, 08 · R1.3), Clientes (13 · R1.3), Proveedores
+  sin la deuda (11 · pantalla 7), Mis avisos (12 · R1.2), Configuración (04 · R1.1) y Administración
+  (06 · R1.2). Conteos pide `countStock` o `adjustStock` (16 · R1.3); Caja, cualquiera de sus cuatro
+  permisos (14 · R1.3); las pestañas de Negocio, lo de 14 · R9.3; Quién hizo qué, `viewAudit` (05 · R3.1).
+- **Los números del menú** (R1.9) salen de una sola tabla del kit, con el permiso que hace falta
+  para verlos, y coinciden con lo que muestra cada pantalla: Stock 12 (bajo el mínimo), Duplicados 6,
+  Proveedores 2 (vencidas), Administración 9 (anomalías abiertas), Mis avisos 2, Todos 4, Errores
+  sin aviso 5. La parte suma los de sus pestañas que la persona ve. Una pantalla que cambia el
+  número lo avisa con `FB.setCount(id, n)` (lo hacen Anomalías y Duplicados) y lo lee con
+  `FB.count(id)`.
 - **Minimizado, 64 px:** solo íconos, con el nombre al pasar el mouse (R1.6). Se recuerda.
 - **Cabecera:** título y, a la derecha, los botones de la pantalla (máximo tres; el principal, si
   va arriba, `btn-dark`). Debajo, **las pestañas** de la parte, con una tinta que se desliza.
@@ -129,7 +143,8 @@ aparece; lo que sale se va más rápido que lo que entra. Clases: `.enter-row` (
   onEnter: fn, input: cajaDeBusqueda})`. Con `input`, ↑ ↓ funcionan con el cursor en esa caja.
 - **Teclas que no son de botones** (Enter, Esc, ↑↓) se muestran fijas con `<span class="hint">`.
 - Si la pantalla necesita interceptar teclas: `FB.onKey = function (e) { …; return true; }`
-  (devolver `true` las consume). Va antes que la marca y después de Alt.
+  (devolver `true` las consume). Va antes que la marca y después de Alt. **Alt + ↑ ↓ ← → también
+  llegan a `FB.onKey`** (para subir o bajar un renglón, por ejemplo); si no las consume, no pasa nada.
 
 ## 5. Las piezas
 
@@ -168,6 +183,15 @@ aparece; lo que sale se va más rápido que lo que entra. Clases: `.enter-row` (
 | Avisar | `FB.newTicket()` | 12 · 2. Ya está en el menú de la persona. |
 | Algo salió mal | `FB.somethingWrong()` | 00 · R9.5. |
 | Sin conexión | `FB.offline()`; `.offline-banner` (`.amber`, `.red`); `.is-offline-dim` en lo que no anda | Pantallas que andan sin conexión dicen con qué copia trabajan. |
+| Hay N / Sacar N | `FB.openStockAdjust(item, "set"\|"take", {onSave, onUndo, onRace, race, fail, only, value})` (`common/stock-adjust.js`) | 09 · 3. El mismo diálogo en Stock, en la ficha del producto y en Anomalías: los motivos, la cuenta en vivo, «Deshacer» y el gris sin conexión. Las clases son `.adj-*`. |
+| Mandar por WhatsApp | `FB.openWhatsApp({title, subtitle, icon, what, whatSub, phone, who, message, pdf, pdfLabel, lockPhone, noPhone, note, quiet, onSent})` (`common/whatsapp.js`) | Todo lo que se manda por WhatsApp y no es la factura: presupuesto, aviso de pedido, recibo, resumen de cuenta, recordatorio, pedido al proveedor (`lockPhone`), resumen del cierre (`noPhone`). |
+| Sectores | `FB.SECTORS` (y `window.FB_SECTORS` para los datos que se arman antes que el marco) | La única lista de sectores del local: Mostrador, Pasillo 1 · Fijaciones, Pasillo 1 · Granel, Pasillo 2 · Herramientas, Pasillo 2 · Medición, Pinturería, Sanitarios, Electricidad, Depósito del fondo. |
+| Baldosa | `.tile` (`.sm`, `.lg`, `.muted`, `.danger`) | Un ícono en un cuadrado de color, al lado de un título. |
+| Más piezas chicas | `.pill.sm`; `.avatar.off`, `.avatar.lg`, `.avatar.xs`, `.avatars` (varios encimados); `.btn-danger.strong` (borrar de verdad) | — |
+| Hoja ancha | `FB.drawer({…, size: "lg"\|"xl"})` (620 y 780 px) | Un cierre de caja, una historia larga. |
+| Íconos | `FB.icon(nombre)`; son 205 en `common/icons.js` | Si falta uno, la consola dice «Falta el ícono»: se suma al kit, no a la pantalla. |
+| Permisos | `FB.can("permiso")`, `FB.can("a,b")` o `FB.can(["a","b"])` (cualquiera); `FB.permName(id)`; `FB.PERMISSIONS` | Los ids son los de 02 · R7.1 (`viewCosts`, `adjustStock`, `viewAudit`…). Los nombres viejos que usaron algunas pantallas (`costs`, `users`, `chatAi`…) se traducen solos. `aiKey` y `arcaCert` son solo del Superadministrador: ni el Administrador los tiene. |
+| Preferencias | `FB.prefs()` → `{motion, hour}`; `FB.time("14:30")` | Las de Configuración (04) valen en toda la aplicación: sin animaciones pone `body.motion-off`; con la hora de 12, el kit pasa a «2:30 p. m.» toda hora que se escriba en la pantalla (menos en campos y en lo que tenga `data-no-time`). |
 | Otros | `FB.money`, `FB.moneyHtml`, `FB.qty`, `FB.esc`, `FB.h(html)`, `FB.$`, `FB.$$`, `FB.can(permiso)`, `FB.person()`, `FB.go(id)`, `FB.on(fn)` (cambio de estado) | — |
 
 **Cobrar y Mandar la factura** son módulos que cualquier pantalla puede cargar:
@@ -176,7 +200,24 @@ total, totals, client, title, onCharged})`; `../send-invoice/send-invoice.js` da
 `FB.openSendInvoice({sale})`. Ventas del día, Pedidos de clientes y Cobrar una cuenta (13) los usan
 en vez de rehacerlos.
 
+**Las personas de la maqueta** (panel «Estados», o `?persona=` en la dirección, que se mantiene al
+navegar): `admin` (Lucía Ferreyra, Administrador, todo menos lo del Superadministrador) y `seller`
+(Tomás Rivas, Vendedor: vender, a cuenta, ver clientes, cobrar cuentas y trabajar sin conexión).
+Con el vendedor se ve qué esconde cada permiso.
+
+**Lo que quedó hecho una sola vez.** Al cerrar la versión se juntaron en el kit las piezas que dos
+pantallas habían hecho por su lado: «Hay N / Sacar N» (Stock y la ficha del producto tenían cada una
+la suya), Mandar por WhatsApp (Clientes tenía uno; Caja y el pedido al proveedor, otros dos), la
+lista de sectores (Vender y Productos usaban códigos de estante que Stock no conocía) y los íconos
+que cada bloque sumaba en su carpeta. Quedan parecidas, pero con reglas distintas, y por eso no se
+juntaron: el panel de detalle de Administración y el de Clientes (`.split`/`.detail`, cada uno en
+su CSS) y la lista de resultados de Vender y la de Stock (`.results`).
+
 ## 6. Notas por pantalla
+
+Las de las pantallas de los otros bloques están en `notes/` (`frame-users.md`, `admin-audit.md`,
+`business.md`, `catalog-lists.md`, `depot.md`, `sales-customers.md`). Las reglas que no ayudan, de
+todos, están juntas en `review.md`.
 
 ### `sale` · Vender
 

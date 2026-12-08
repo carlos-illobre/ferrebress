@@ -44,6 +44,7 @@
     { id: "ele", name: "Electricidad", count: 96, last: { date: "19/11", by: "lf" } },
     { id: "dep", name: "Depósito del fondo", count: 63, last: null }
   ];
+  (window.FB_SECTORS || []).forEach(function (c) { SECTORS.forEach(function (s) { if (s.id === c.id) s.name = c.name; }); });
   var NO_SECTOR = 41;
 
   /* ---------------- Los productos ----------------
@@ -231,136 +232,21 @@
   var adjustMode = q.get("adjust") || "ok"; // ok | race | fail
   function bigChange(before, after) { var d = Math.abs(after - before); return d > 10 && (before === 0 || d / before > 0.5); }
 
+  /* El diálogo es el del kit (common/stock-adjust.js): acá, solo los datos y qué cambia al guardar */
   function openAdjust(pid, mode, o) {
     o = o || {};
-    var FB = window.FB, $ = FB.$, $$ = FB.$$, p = prod(pid);
-    var S = { mode: mode || "set", motive: mode === "take" ? null : "count", raceSeen: false };
-    var unitLabel = p.unit;
-    var body = FB.h('<div style="display:grid;gap:16px">' +
-      '<div class="segmented block" role="tablist"><button data-m="set" data-key="Y">' + FB.icon("list-checks", "icon-s") + 'Hay N <span class="t-muted" style="font-weight:600">· digo cuántas hay</span></button><button data-m="take" data-key="S">' + FB.icon("minus", "icon-s") + 'Sacar N <span class="t-muted" style="font-weight:600">· saco algunas</span></button></div>' +
-      '<div class="adj-qty"><div class="field"><label for="adj-n" data-lab></label><div class="input-group lg"><input id="adj-n" class="input num" inputmode="decimal" autocomplete="off"><span class="affix end">' + unitLabel + '</span></div><div class="error-text" data-err hidden></div></div>' +
-      '<div style="padding-top:2px;text-align:right" data-now><div class="t-label" style="margin-bottom:10px">Figura</div>' + qtyHtml(p) + "</div></div>" +
-      '<div class="adj-calc" data-calc></div>' +
-      '<div class="field"><div class="label">Motivo <span class="optional">↑ ↓ o su número</span></div><div class="motives" data-motives></div><div class="error-text" data-merr hidden></div></div>' +
-      '<div class="field"><label for="adj-note">Nota <span class="optional" data-optional>opcional</span></label><input id="adj-note" class="input" placeholder="Por ejemplo: se cayó del estante al reponer" autocomplete="off"><div class="error-text" data-nerr hidden></div></div>' +
-      '<div data-warns style="display:grid;gap:8px"></div>' +
-      "</div>");
-    var foot = FB.h('<div style="display:contents"><span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary" data-act="ok"><span data-oklab>Guardar</span><span class="hint">Enter</span></button></div>');
-    var d = FB.dialog({ size: "", icon: "list-checks", title: FB.esc(p.desc), subtitle: p.brand + " · " + p.code + (sector(p.sector) ? " · " + sector(p.sector).name : ""), body: body, foot: foot, focus: "#adj-n" });
-    var inp = $("#adj-n", d.el), note = $("#adj-note", d.el);
-
-    function motivesFor() { return MOTIVES.filter(function (m) { return S.mode === "set" ? m.set : m.take; }); }
-    function paintMode() {
-      $$("[data-m]", d.el).forEach(function (b) { b.classList.toggle("is-selected", b.dataset.m === S.mode); });
-      $("[data-lab]", d.el).textContent = S.mode === "set" ? "¿Cuántas hay?" : "¿Cuántas sacás?";
-      var list = motivesFor();
-      if (S.motive && !list.some(function (m) { return m.id === S.motive; })) S.motive = null;
-      if (S.mode === "set" && !S.motive) S.motive = "count";
-      $("[data-motives]", d.el).innerHTML = list.map(function (m, i) {
-        return '<button class="motive' + (m.id === S.motive ? " is-selected" : "") + '" data-row data-mo="' + m.id + '" data-key="' + (i + 1) + '"><span class="n">' + (i + 1) + "</span>" + m.name + "</button>";
-      }).join("");
-      FB.decorate($("[data-motives]", d.el));
-      $$("[data-mo]", d.el).forEach(function (b) { b.addEventListener("click", function () { S.motive = b.dataset.mo; $("[data-merr]", d.el).hidden = true; paintMode(); inp.focus(); }); });
-      calc();
-    }
-    function warn(cls, icon, html) { return '<div class="notice ' + cls + ' fade-in">' + FB.icon(icon, "icon") + '<div class="grow">' + html + "</div></div>"; }
-    function calc() {
-      var r = inp.value.trim() ? parseQty(inp.value, p.unit, { positive: S.mode === "take" }) : null;
-      var c = $("[data-calc]", d.el), w = $("[data-warns]", d.el), err = $("[data-err]", d.el);
-      var ok = $('[data-act="ok"]', d.el), lab = $("[data-oklab]", d.el);
-      inp.parentNode.classList.remove("is-invalid"); err.hidden = true; w.innerHTML = "";
-      var warns = [];
-      if (!r) { c.innerHTML = '<span class="t-detail">' + (S.mode === "set" ? "Escribí cuántas hay y se ve la cuenta." : "Escribí cuántas sacás y se ve cuántas quedan.") + "</span>"; lab.textContent = S.mode === "set" ? "Guardar" : "Sacar"; return null; }
-      if (r.error) { showErr(r.error); c.innerHTML = '<span class="t-detail">—</span>'; return null; }
-      var n = r.value, before = p.stock, after;
-      if (S.mode === "set") {
-        after = n;
-        if (before == null) c.innerHTML = FB.icon("circle-check", "icon-s") + "<span>Estaba sin contar: pasa a tener <span class=num>" + FB.qty(n, p.unit) + "</span></span>";
-        else if (n === before) c.innerHTML = FB.icon("circle-check", "icon-s") + "<span>Hay <span class=num>" + FB.qty(n, p.unit) + "</span>, como figura: queda anotado que se revisó</span>";
-        else c.innerHTML = FB.icon("calculator", "icon-s") + "<span>Había <span class=num>" + FB.qty(before, p.unit) + "</span>, hay <span class=num>" + FB.qty(n, p.unit) + "</span>: se " + (n < before ? "restan" : "suman") + " <span class=num>" + FB.qty(Math.abs(n - before), p.unit) + "</span></span>";
-        lab.textContent = "Guardar: hay " + FB.qty(n, p.unit);
-      } else {
-        if (before != null && n > before) {
-          showErr("No podés sacar " + FB.qty(n, p.unit) + ": figuran " + FB.qty(before, p.unit) + " Si en el estante hay otra cantidad, decilo con «Hay N».", true);
-          c.innerHTML = '<span class="t-detail">—</span>'; return null;
-        }
-        after = before == null ? null : before - n;
-        c.innerHTML = before == null ? FB.icon("info", "icon-s") + "<span>Está sin contar: se anota que sacaste <span class=num>" + FB.qty(n, p.unit) + "</span> y sigue sin contar</span>"
-          : FB.icon("calculator", "icon-s") + "<span>Hay <span class=num>" + FB.qty(before, p.unit) + "</span>, quedan <span class=num>" + FB.qty(after, p.unit) + "</span></span>";
-        lab.textContent = "Sacar " + FB.qty(n, p.unit);
-      }
-      if (before != null && after != null && bigChange(before, after)) warns.push(warn("urgent", "triangle-alert", "<b>Es un cambio grande:</b> queda anotado para revisar, en Anomalías. Se guarda igual."));
-      if (p.reserved && after != null && after < p.reserved) warns.push(warn("urgent", "user-check", "Hay <b>" + p.reserved + " apartados</b> para el pedido de " + CUSTOMERS[p.order || "rq"] + ". Con " + FB.qty(after, p.unit) + " no alcanzan: el pedido vuelve a «Pendiente»."));
-      if (S.mode === "take" && S.motive === "faulty") warns.push(warn("info", "shield-alert", "Lo que sacás va a <b>Fallados</b>, con " + sup(p.sup).name + ", para reclamárselo."));
-      if (S.mode === "take" && S.motive === "return") warns.push(warn("info", "truck", "Sale del stock y no va a Fallados. Si " + sup(p.sup).name + " te lo acredita, cargá su nota de crédito en Negocio → Proveedores."));
-      if (p.anomaly && S.mode === "set") warns.push(warn("info", "circle-check", "Se vendieron " + FB.qty(p.anomaly, p.unit) + " sin stock: con este «Hay N» se cierra la anomalía «no inventariado»."));
-      w.innerHTML = warns.join("");
-      return { n: n, before: before, after: after };
-    }
-    function showErr(text, offerSet) {
-      var err = $("[data-err]", d.el);
-      inp.parentNode.classList.add("is-invalid");
-      err.innerHTML = FB.icon("circle-alert", "icon-s") + "<span>" + text + (offerSet ? ' <button class="link" data-act="to-set" style="font:inherit">Hacer «Hay N»</button>' : "") + "</span>";
-      err.hidden = false;
-      var b = $('[data-act="to-set"]', err); if (b) b.addEventListener("click", function () { S.mode = "set"; inp.value = ""; paintMode(); inp.focus(); });
-    }
-    function confirm() {
-      var res = calc();
-      if (!inp.value.trim()) { showErr(S.mode === "set" ? "Escribí cuántas hay. Vale 0." : "Escribí cuántas sacás: va una cantidad mayor que 0."); inp.focus(); return; }
-      if (!res) { inp.focus(); return; }
-      if (!S.motive) { var me = $("[data-merr]", d.el); me.innerHTML = FB.icon("circle-alert", "icon-s") + "Elegí el motivo: por ejemplo «Rotura» o «Uso del local»."; me.hidden = false; return; }
-      if (S.motive === "other" && !note.value.trim()) { var ne = $("[data-nerr]", d.el); ne.innerHTML = FB.icon("circle-alert", "icon-s") + "Con «Otro», contá en la nota qué pasó: sin nota no se guarda."; ne.hidden = false; note.classList.add("is-invalid"); note.focus(); return; }
-      var ok = $('[data-act="ok"]', d.el);
-      if (FB.offline()) return;
-      if (adjustMode === "race" && S.mode === "set" && !S.raceSeen) {
-        S.raceSeen = true;
-        FB.busy(ok, 500, null, function () {
-          p.stock = 11;
-          calc(); $("[data-warns]", d.el).insertAdjacentHTML("afterbegin", warn("error", "users", "<b>Lo cambió otra persona recién: ahora hay " + FB.qty(11, p.unit) + "</b> Tu ajuste no se guardó. Mirá la cuenta y decidí de nuevo."));
-          var now = FB.$("[data-now]", d.el); if (now) now.innerHTML = '<div class="t-label" style="margin-bottom:10px">Figura</div>' + qtyHtml(p);
-          if (o.onChange) o.onChange(p);
-        });
-        return;
-      }
-      if (adjustMode === "fail") {
-        FB.busy(ok, 1200, "Guardando…", function () {
-          $("[data-warns]", d.el).insertAdjacentHTML("afterbegin", '<div class="notice error fade-in">' + FB.icon("circle-x", "icon") + '<div class="grow"><b>No se pudo guardar:</b> el servidor no contestó a tiempo. Lo que escribiste sigue acá.<div class="actions"><button class="btn sm" data-act="retry">' + FB.icon("refresh-cw", "icon-s") + "Reintentar</button></div></div></div>");
-          var rb = $('[data-act="retry"]', d.el); rb.addEventListener("click", function () { adjustMode = "ok"; rb.closest(".notice").remove(); confirm(); });
-        });
-        return;
-      }
-      FB.busy(ok, 350, null, function () {
-        var prev = { stock: p.stock, entered: p.entered, anomaly: p.anomaly };
-        if (S.mode === "set") { p.stock = res.n; p.entered = null; p.anomaly = 0; }
-        else if (p.stock != null) p.stock = res.after;
-        d.close("ok");
-        var mo = MOTIVES.filter(function (m) { return m.id === S.motive; })[0].name;
-        var text = S.mode === "set" ? (prev.stock == null ? "Ahora hay " + FB.qty(res.n, p.unit) + ": dejó de estar sin contar" : res.n === prev.stock ? "Quedó revisado: hay " + FB.qty(res.n, p.unit) : "Ajustaste a " + FB.qty(res.n, p.unit) + " (había " + FB.qty(prev.stock, p.unit) + ")")
-          : "Sacaste " + FB.qty(res.n, p.unit) + " · " + mo + (S.motive === "faulty" ? " · va a Fallados" : "");
-        FB.toast(text, { ok: true, undo: function () { p.stock = prev.stock; p.entered = prev.entered; p.anomaly = prev.anomaly; FB.toast("Deshiciste el ajuste: volvió a " + (p.stock == null ? "sin contar" : FB.qty(p.stock, p.unit))); if (o.onChange) o.onChange(p); } });
+    var FB = window.FB, p = prod(pid), prev = null;
+    return FB.openStockAdjust({ desc: p.desc, brand: p.brand, code: p.code, sectorName: sector(p.sector) ? sector(p.sector).name : "", unit: p.unit,
+      stock: p.stock, entered: p.entered, since: p.since, reserved: p.reserved, reservedFor: CUSTOMERS[p.order || "rq"], supplierName: sup(p.sup) ? sup(p.sup).name : "", anomaly: p.anomaly }, mode, {
+      value: o.value, race: adjustMode === "race" ? 11 : null, fail: adjustMode === "fail",
+      onRace: function (n) { p.stock = n; if (o.onChange) o.onChange(p); },
+      onSave: function (r) {
+        prev = { stock: p.stock, entered: p.entered, anomaly: p.anomaly };
+        if (r.mode === "set") { p.stock = r.n; p.entered = null; p.anomaly = 0; } else if (p.stock != null) p.stock = r.after;
         if (o.onChange) o.onChange(p);
-      });
-    }
-    $$("[data-m]", d.el).forEach(function (b) { b.addEventListener("click", function () { S.mode = b.dataset.m; paintMode(); inp.focus(); inp.select(); }); });
-    inp.addEventListener("input", calc);
-    note.addEventListener("input", function () { note.classList.remove("is-invalid"); $("[data-nerr]", d.el).hidden = true; });
-    $('[data-act="ok"]', d.el).addEventListener("click", confirm);
-    d.el.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" && !e.altKey) { e.preventDefault(); e.stopPropagation(); confirm(); }
-      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !e.altKey) {
-        e.preventDefault(); e.stopPropagation();
-        var list = motivesFor(), i = list.map(function (m) { return m.id; }).indexOf(S.motive);
-        i = i < 0 ? 0 : Math.max(0, Math.min(list.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)));
-        S.motive = list[i].id; paintMode();
-      }
-    }, true);
-    if (FB.offline()) {
-      body.classList.add("is-offline-dim"); $('[data-act="ok"]', d.el).disabled = true;
-      body.insertAdjacentElement("beforebegin", FB.h('<div class="offline-banner" style="margin:0 0 12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Ajustar el stock necesita conexión.</span></div>'));
-    }
-    paintMode();
-    if (o.value != null) { inp.value = String(o.value).replace(".", ","); calc(); }
-    return d;
+      },
+      onUndo: function () { if (!prev) return; p.stock = prev.stock; p.entered = prev.entered; p.anomaly = prev.anomaly; if (o.onChange) o.onChange(p); }
+    });
   }
 
   /* ---------------- Elegir un sector (16 · R3) ---------------- */

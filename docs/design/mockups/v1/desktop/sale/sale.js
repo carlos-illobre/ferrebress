@@ -8,21 +8,21 @@
 
   /* ---------------- El catálogo de la maqueta ---------------- */
   var PRODUCTS = [
-    { id: "hammer", code: "BAH-428", barcode: "7790001000017", desc: "Martillo carpintero 27 mm mango de fibra", brand: "Bahco", price: 24000, cost: 15000, unit: "un.", stock: 8, sector: "Pasillo 2 · A-03", photo: "hammer" },
-    { id: "bit8", code: "EZ-HSS8", barcode: "7790001000024", desc: "Mecha acero rápido HSS 8 mm", brand: "Ezeta", price: 6000, cost: 3400, unit: "un.", stock: 34, sector: "Mostrador · cajón 4", photo: "drill-bit" },
-    { id: "plugs", code: "FI-S8T", barcode: "7790001000031", desc: "Tarugos nylon S8 con tope × 100", brand: "Fischer", price: 6000, cost: 3500, unit: "un.", stock: 3, low: true, sector: "Pasillo 1 · B-02", photo: "wall-plugs" },
-    { id: "nails", code: "CL-PP2", barcode: "7790001000048", desc: "Clavos punta París 2\"", brand: "Acindar", price: 4000, cost: 2300, unit: "kg", stock: 12.5, sector: "Pasillo 1 · granel", photo: "nails" },
+    { id: "hammer", code: "BAH-428", barcode: "7790001000017", desc: "Martillo carpintero 27 mm mango de fibra", brand: "Bahco", price: 24000, cost: 15000, unit: "un.", stock: 8, sector: "Pasillo 2 · Herramientas", photo: "hammer" },
+    { id: "bit8", code: "EZ-HSS8", barcode: "7790001000024", desc: "Mecha acero rápido HSS 8 mm", brand: "Ezeta", price: 6000, cost: 3400, unit: "un.", stock: 34, sector: "Mostrador", photo: "drill-bit" },
+    { id: "plugs", code: "FI-S8T", barcode: "7790001000031", desc: "Tarugos nylon S8 con tope × 100", brand: "Fischer", price: 6000, cost: 3500, unit: "un.", stock: 3, low: true, sector: "Pasillo 1 · Fijaciones", photo: "wall-plugs" },
+    { id: "nails", code: "CL-PP2", barcode: "7790001000048", desc: "Clavos punta París 2\"", brand: "Acindar", price: 4000, cost: 2300, unit: "kg", stock: 12.5, sector: "Pasillo 1 · Granel", photo: "nails" },
     { id: "paint", code: "AL-LI4", barcode: "7790001000055", desc: "Látex interior blanco mate 4 L", brand: "Alba", price: 38000, cost: 24500, unit: "un.", stock: 5, reserved: 2, sector: "Pinturería", photo: "paint" },
     { id: "tape", code: "ST-5M", barcode: "7790001000062", desc: "Cinta métrica 5 m", brand: "Stanley", price: 11000, cost: 6800, unit: "un.", uncounted: true, sector: "Mostrador", photo: "measuring-tape" },
-    { id: "pliers", code: "BAH-2678", barcode: "7790001000079", desc: "Pinza universal 8\"", brand: "Bahco", price: 19000, cost: 11800, unit: "un.", stock: 6, sector: "Pasillo 2 · A-05", photo: "pliers" },
-    { id: "wrench", code: "BR-LC13", barcode: "7790001000086", desc: "Llave combinada 13 mm", brand: "Bremen", price: 7000, cost: 4100, unit: "un.", stock: 14, sector: "Pasillo 2 · A-06", photo: "combination-wrench" },
-    { id: "bits", code: "TR-PH2", barcode: "7790001000093", desc: "Puntas Phillips PH2 × 10", brand: "Tramontina", price: 5000, cost: 2900, unit: "un.", stock: 22, sector: "Mostrador · cajón 2", photo: "screwdriver-bits" },
-    { id: "screws", code: "FX-AP81", barcode: "7790001000109", desc: "Tornillos autoperforantes 8 × 1\" × 100", brand: "Fixser", price: 8000, cost: 4600, unit: "un.", stock: 40, sector: "Pasillo 1 · B-04", photo: "screws" },
+    { id: "pliers", code: "BAH-2678", barcode: "7790001000079", desc: "Pinza universal 8\"", brand: "Bahco", price: 19000, cost: 11800, unit: "un.", stock: 6, sector: "Pasillo 2 · Herramientas", photo: "pliers" },
+    { id: "wrench", code: "BR-LC13", barcode: "7790001000086", desc: "Llave combinada 13 mm", brand: "Bremen", price: 7000, cost: 4100, unit: "un.", stock: 14, sector: "Pasillo 2 · Herramientas", photo: "combination-wrench" },
+    { id: "bits", code: "TR-PH2", barcode: "7790001000093", desc: "Puntas Phillips PH2 × 10", brand: "Tramontina", price: 5000, cost: 2900, unit: "un.", stock: 22, sector: "Mostrador", photo: "screwdriver-bits" },
+    { id: "screws", code: "FX-AP81", barcode: "7790001000109", desc: "Tornillos autoperforantes 8 × 1\" × 100", brand: "Fixser", price: 8000, cost: 4600, unit: "un.", stock: 40, sector: "Pasillo 1 · Fijaciones", photo: "screws" },
     { id: "lamp", code: "ML-12F", barcode: "7790001000116", desc: "Lámpara LED 12 W luz fría", brand: "Macroled", price: 3000, cost: 1700, unit: "un.", stock: 60, sector: "Electricidad", photo: "lamp" },
     { id: "kit", kind: "combo", code: "CB-0012", barcode: "", desc: "Kit canilla monocomando + 2 flexibles", brand: "Combo · 10 % menos", price: 27000, cost: 17600, unit: "un.", sector: "Sanitarios",
       components: [{ desc: "Canilla monocomando cocina", brand: "FV", qty: 1, price: 20000, stock: 4 }, { desc: "Flexible mallado 1/2\" × 40 cm", brand: "Hidro 3", qty: 2, price: 5000, stock: 10 }] },
     { id: "key", kind: "service", code: "SV-001", barcode: "", desc: "Copia de llave común", brand: "Servicio · lista propia", price: 3500, unit: "un." },
-    { id: "holesaw", code: "EZ-SC32", barcode: "7790001000123", desc: "Sierra copa bimetálica 32 mm", brand: "Ezeta", price: 9000, cost: 5200, unit: "un.", stock: 2, discontinued: true, sector: "Pasillo 2 · A-01" },
+    { id: "holesaw", code: "EZ-SC32", barcode: "7790001000123", desc: "Sierra copa bimetálica 32 mm", brand: "Ezeta", price: 9000, cost: 5200, unit: "un.", stock: 2, discontinued: true, sector: "Pasillo 2 · Herramientas" },
     { id: "teflon", code: "SE-T34", barcode: "7790001000130", desc: "Cinta de teflón 3/4\" × 10 m", brand: "Sellador", price: null, cost: 800, unit: "un.", stock: 50, noPrice: true, sector: "Sanitarios" }
   ];
   var CLIENTS = [

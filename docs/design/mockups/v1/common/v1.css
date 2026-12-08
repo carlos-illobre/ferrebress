@@ -512,3 +512,55 @@ body.show-menu-keys .nav-part .count { visibility: hidden; }
   .spinner { animation: none !important; border-right-color: currentColor; opacity: .6; }
   .dot.live::after, .skeleton::after { display: none; }
 }
+
+/* ---------------- Piezas que sumaron las pantallas y pasaron al kit ---------------- */
+/* Ícono en un cuadro (de Usuarios) */
+.tile { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine-text); flex: none; }
+.tile.sm { width: 28px; height: 28px; border-radius: 8px; }
+.tile.lg { width: 44px; height: 44px; border-radius: 12px; }
+.tile.muted { background: var(--sunken); color: var(--text-2); }
+.tile.danger { background: var(--error-soft); color: var(--error-text); }
+/* Pastilla chica, avatares chicos y grandes, varios juntos */
+.pill.sm { height: 20px; padding: 0 7px; font-size: 12px; }
+.avatar.off { background: var(--sunken-2); color: var(--text-3); }
+.avatar.lg { width: 52px; height: 52px; font-size: 17px; }
+.avatar.xs { width: 30px; height: 30px; font-size: 11px; border: 2px solid var(--surface); }
+.avatars { display: inline-flex; }
+.avatars .avatar + .avatar { margin-left: -5px; }
+/* Rojo lleno: confirmar algo que no se deshace */
+.btn-danger.strong { background: var(--error); border-color: var(--error); color: #fff; box-shadow: 0 8px 20px -8px rgba(215, 55, 42, .55); }
+.btn-danger.strong:hover { background: var(--error-text); border-color: var(--error-text); }
+.btn-danger.strong .key { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.4); color: #fff; }
+/* El error en el lugar, también fuera de un .field */
+.error-text { display: flex; gap: 6px; align-items: flex-start; color: var(--error-text); font-size: 14px; line-height: 20px; font-weight: 650; }
+.error-text[hidden] { display: none; }
+/* Hojas laterales más anchas: FB.drawer({size: "lg"}) 620 px, {size: "xl"} 780 px */
+.drawer.lg { width: 620px; }
+.drawer.xl { width: 780px; }
+
+/* La preferencia «Animaciones» de Configuración (04 · R2), en toda la aplicación */
+body.motion-off *, body.motion-off *::before, body.motion-off *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+body.motion-off .spinner { animation-duration: .8s !important; animation-iteration-count: infinite !important; }
+
+/* «Hay N» y «Sacar N» (09 · pantalla 3): FB.openStockAdjust, de stock-adjust.js */
+.adj-qty { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
+.adj-qty .input-group { height: 56px; }
+.adj-qty .input-group .input { font-size: 24px; font-weight: 800; }
+.adj-now { font-weight: 800; font-size: 16px; white-space: nowrap; }
+.adj-uncounted { display: grid; justify-items: end; gap: 2px; }
+.adj-uncounted small { font-size: 12px; color: var(--text-2); font-weight: 650; white-space: nowrap; }
+.adj-calc { min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--radius); background: var(--background); border: 1px solid var(--border); font-weight: 700; }
+.adj-calc .num { font-weight: 800; }
+.adj-motives { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.adj-motive { position: relative; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); font-weight: 650; font-size: 14px; text-align: left; transition: transform var(--time-micro) var(--ease); }
+.adj-motive:hover { background: var(--surface-hover); }
+.adj-motive:active { transform: scale(.98); }
+.adj-motive .n { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--sunken); color: var(--text-2); font-size: 12px; font-weight: 800; flex: none; }
+.adj-motive.is-selected { background: var(--pine-soft); border-color: var(--pine); color: var(--pine); }
+.adj-motive.is-selected .n { background: var(--pine); color: #fff; }
+.adj-motive .key { position: absolute; right: 8px; }
+
+/* Mandar por WhatsApp (common/whatsapp.js) */
+.wa-what { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--background); border: 1px solid var(--border); }
+.wa-preview { padding: 12px 14px; border-radius: 14px; background: #E7F6EC; border: 1px solid #CDEBD6; color: #1E4D30; font-size: 14px; line-height: 20px; }
+.wa-msg { white-space: pre-wrap; font-weight: 600; }
