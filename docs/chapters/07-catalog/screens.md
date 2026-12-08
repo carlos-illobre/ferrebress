@@ -27,8 +27,9 @@ Valen para todas, salvo que se diga otra cosa:
 
 ## 1. Catálogo → Productos
 
-Lo que abre Catálogo: los productos y su búsqueda. «Listas» (08 · pantalla 1) queda como la
-segunda opción de Catálogo.
+Lo que abre Catálogo: los productos y su búsqueda. Las otras opciones de Catálogo son «Listas»
+(08 · pantalla 1), «Duplicados» (pantalla 3) e «Ítems libres», la lista de lo vendido sin producto,
+que es de Vender (10); cada una se ve con su permiso, y el orden lo fija el menú (00).
 
 **Muestra:**
 
@@ -295,7 +296,8 @@ recorrido, en Vender, 10).
 
 - «Hay N» y «Sacar N», con el permiso y las reglas de Stock (R9.3).
 - Con «Cambiar los datos de un producto»: cargar el mínimo y «Viene de a N» (R9.5); se guardan al
-  cambiarlos, con «Deshacer». Ponerle o cambiarle el sector, con el permiso que dice Conteos (16).
+  cambiarlos, con «Deshacer».
+- Con «Contar stock»: ponerle o cambiarle el sector, eligiéndolo de la lista (R9.4).
 - Con «Cambiar márgenes»: elegir otro proveedor en uso, o «Volver al más barato», con «Deshacer»
   (R10.4). Con solo «Ver costos», la lista de proveedores se ve y no se toca.
 - Con «Unir productos»: «Unir con…» (pantalla 4) y, con más de un proveedor, «Separar» en cada uno

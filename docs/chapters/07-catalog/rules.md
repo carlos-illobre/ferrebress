@@ -251,7 +251,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R9.3** **En la ficha se corrige el stock** con «Hay N» y «Sacar N», y se ve su historia (09).
   Quién puede y qué pasa lo dice Stock.
 - **R9.4** **El sector** del producto se ve en la ficha, o «Sin sector», y se le pone desde ahí,
-  eligiéndolo de la lista de sectores (16).
+  eligiéndolo de la lista de sectores, con «Contar stock» (16). Se guarda al elegirlo, con
+  «Deshacer» (R1.4).
 - **R9.5** **El mínimo** (09) y **«Viene de a N»** (11) se ven en la ficha y se cargan a mano ahí, con
   «Cambiar los datos de un producto» (R4.3). Los dos son opcionales, y se guardan al cambiarlos, con
   «Deshacer» (R1.4).
@@ -887,4 +888,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   m o L, 0,25 no vale y 0,3 sí.
 - **E153** **Dado** un producto dado de baja y «sin contar» que no recibió compras, **cuando** se
   busca su descripción, **entonces** no aparece.
-
+- **E154** **Dado** quien tiene «Contar stock», **cuando** en la ficha de un producto «Sin sector»
+  elige «Estante 4», **entonces** queda guardado, con «Deshacer»; quien tiene «Cambiar los datos de
+  un producto» y no «Contar stock» ve el sector y no lo puede cambiar, y el servidor rechaza el
+  cambio.

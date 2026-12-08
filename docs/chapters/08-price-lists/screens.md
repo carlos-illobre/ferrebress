@@ -127,8 +127,8 @@ Todo lo de un proveedor. Se llega desde la pantalla 1.
 
 **Muestra, en partes:**
 
-- **Datos:** nombre, vendedor, teléfono o WhatsApp, correo y nota (R2.1). Los ve cualquiera. Su
-  plazo de pago lo suma Compras (11).
+- **Datos:** nombre, CUIT, vendedor, teléfono o WhatsApp, correo y nota (R2.1). Los ve cualquiera.
+  Su plazo de pago lo suma Compras (11) y se cambia con «Administrar proveedores».
 - **Cómo cobra** (con «Ver costos»): si sus precios incluyen IVA, sus descuentos en orden (nombre,
   porcentaje y si valen para todas las marcas o para una), su IVA de arranque y qué pasa con los
   costos al cambiar esto (R3.2).
@@ -216,7 +216,8 @@ aparte, las terminadas y las anuladas.
 Está en Catálogo → Listas (pantalla 1), primera, como un proveedor más llamado «Lista propia»
 (R14.1). Su pantalla es la del proveedor (pantalla 4), con estas diferencias:
 
-- No tiene vendedor, teléfono ni correo, ni «Dar de baja», y no se le cambia el nombre.
+- No tiene CUIT, vendedor, teléfono ni correo, ni «Dar de baja», y no se le cambia el nombre. No
+  figura en «Para comprar» (R14.7).
 - Tiene «Bajar la planilla modelo» (R14.3), para cualquiera con «Cargar listas».
 - En sus productos, los servicios van marcados «Servicio», con su precio de venta en lugar del costo
   (R14.5).
@@ -245,7 +246,7 @@ empieza bajando la planilla modelo.
 ## 10. Lo que las etapas b y c suman a Administración
 
 - **Más → Administración → IA** (R11). **Muestra:** la clave, con solo sus últimos 4 caracteres, o
-  «Sin clave»; el modelo de cada uno de los cuatro usos; el tope mensual en dólares; y lo gastado en
+  «Sin clave»; el modelo de cada uno de los cuatro usos (R11.5); el tope mensual en dólares; y lo gastado en
   el mes, en total y por uso, con el aviso al llegar al 80 % y al alcanzarlo. **Se puede:** con
   «Cambiar la clave de la IA», «Cambiar», «Quitar» y «Probar», que dice el resultado en el lugar
   (R11.3, R11.4); con «Cambiar los ajustes», elegir el modelo de cada uso y cambiar el tope, que se

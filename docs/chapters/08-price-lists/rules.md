@@ -66,14 +66,16 @@ la revisión entre capítulos y la aprobación de Carlos.
 
 - **R2.1** **De un proveedor se guarda:** el nombre (obligatorio y único, sin distinguir acentos ni
   mayúsculas, también entre los dados de baja), el vendedor, el teléfono o WhatsApp, el correo y una
-  nota. Compras le suma su plazo de pago (11). Los ve cualquiera con sesión (R1.3). Dar de alta uno con el nombre de un dado de baja dice que
+  nota. También su CUIT, opcional: 11 números, sin mirar los guiones; lo pide la planilla para el
+  contador (14) y lo lee la foto del comprobante (11). Compras le suma su plazo de pago (11), que
+  cambia quien tiene «Administrar proveedores». Los ve cualquiera con sesión (R1.3). Dar de alta uno con el nombre de un dado de baja dice que
   ya existe y ofrece «Reactivar».
 - **R2.2** **Se da de alta** con solo el nombre, desde la pantalla o al subir una lista que no es de
   ningún proveedor conocido (R4.3). Lo demás se completa ahí mismo, si se quiere, o después. Al
   subir una lista, lo puede dar de alta quien tiene «Cargar listas», aunque no tenga «Administrar
   proveedores»: si no, no podría subir la lista de un proveedor nuevo. Por lo mismo, al recibir
   mercadería de un proveedor que no existe lo da de alta, con solo el nombre, quien tiene «Recibir
-  mercadería» (11). Cambiarlo después, darlo de baja o cambiar cómo cobra sigue pidiendo «Administrar
+  mercadería» (11); necesita conexión, como toda alta (R1.5). Cambiarlo después, darlo de baja o cambiar cómo cobra sigue pidiendo «Administrar
   proveedores».
 - **R2.3** **La pantalla de un proveedor** muestra sus datos, cómo cobra (R3), sus listas (R6.7) y
   sus productos (R8).
@@ -399,7 +401,8 @@ la revisión entre capítulos y la aprobación de Carlos.
   tiene, este y «Cargar el certificado de ARCA» (10 · R10.13). Al instalar, el rol lo recibe el
   primer Administrador, y esos dos permisos los da solo quien los tiene (02 · R7.4, R7.14).
 - **R11.5** **El modelo de cada uso** se elige de la lista de modelos de Claude, con «Cambiar los
-  ajustes» (06), y vale desde el próximo pedido.
+  ajustes» (06), y vale desde el próximo pedido. Para cada uso va el más barato que alcance: el de arranque de cada
+  uso lo fija el diseño técnico, probándolo con listas reales.
 - **R11.6** **El tope mensual** es un importe en dólares, para todos los usos juntos; lo fija quien
   tiene «Cambiar los ajustes». De arranque, US$ 20. El mes es el del calendario, en la zona del
   negocio. Lo gastado se calcula con lo que consumió cada pedido a Claude, y la pantalla lo muestra
@@ -444,7 +447,8 @@ la revisión entre capítulos y la aprobación de Carlos.
 - **R13.3** **La fecha de fin** es obligatoria al cargarla a mano, de hoy en adelante; la oferta vale
   hasta el final de ese día, en la zona del negocio. Si la trae la lista y no dice la fecha, vale
   hasta que se aplica la próxima lista de ese proveedor. Si dice la fecha y la lista siguiente de ese
-  proveedor ya no trae la oferta, termina al aplicar esa lista, aunque la fecha no haya llegado.
+  proveedor ya no trae la oferta, termina al aplicar esa lista, aunque la fecha no haya llegado. Una
+  lista de «Solo cambios» que no trae el producto no la termina: la oferta sigue (R4.7).
 - **R13.4** **Mientras dura, baja el costo:** al costo de ese proveedor (R3.3) se le resta la oferta,
   como un descuento más, el último. El precio de venta baja con él (R7.6) y, al terminar, vuelve
   solo, sin que nadie haga nada. La cuenta del costo muestra el paso: «− 15 % Oferta hasta el 31/8 =
@@ -472,6 +476,9 @@ la revisión entre capítulos y la aprobación de Carlos.
 - **R13.14** **Un servicio no lleva oferta:** no tiene costo (R14.5).
 - **R13.15** **Si a un producto le tocan dos ofertas del mismo proveedor,** la suya y la de su
   marca, manda la del producto: no se suman ni se elige la mayor.
+- **R13.16** **Si para el mismo producto hay una oferta cargada a mano y otra que trajo la lista,**
+  manda la última que se cargó: la que se carga a mano después de aplicar la lista, o la de la lista
+  que se aplica después. La otra queda terminada.
 
 ## 14. La lista propia
 
@@ -489,6 +496,8 @@ la revisión entre capítulos y la aprobación de Carlos.
 - **R14.5** **Un servicio se marca como tal en la lista propia.** No tiene stock y nunca va a «no
   inventariado» (10). Su precio en la lista es su precio de venta, tal como está escrito, sin
   redondear al paso: no tiene costo ni margen. Su IVA es el que dice la lista o, si no lo dice, 21 %.
+- **R14.7** **La lista propia no es un proveedor al que se le compra:** sus productos con stock bajo
+  no entran en «Para comprar» (11).
 - **R14.6** **Lo ve cualquiera con sesión,** como todo precio de venta; el costo de un producto
   propio, con «Ver costos».
 
@@ -504,7 +513,8 @@ la revisión entre capítulos y la aprobación de Carlos.
   que 0 y con hasta dos decimales. La carga quien tiene «Cambiar los ajustes», en Administración
   (06), cuando cambia. Antes de aplicarla se ve cuántos precios cambian y se confirma con «Cambiar
   N precios», como el redondeo (06 · R3.4); si no cambia ninguno, se guarda sin preguntar. Todo o
-  nada, y sin «Deshacer»: para volver se carga la anterior.
+  nada, y sin «Deshacer»: para volver se carga la anterior. La cotización y sus días (R15.9) son
+  de este capítulo: figuran una sola vez en Administración (06 · R14) y Vender los cita (10).
 - **R15.4** **Sin cotización cargada,** una lista con productos en dólares se lee y se ve, y no se
   aplica: queda en espera y dice «Falta cargar la cotización del dólar». Un producto cuyo costo
   quedó en dólares sin cotización dice «sin precio» (10).
@@ -516,8 +526,8 @@ la revisión entre capítulos y la aprobación de Carlos.
 - **R15.7** **La cuenta del costo y «Así se calcula»** (07 · R9.9) muestran el costo en dólares y la
   cotización usada.
 - **R15.8** **Cambiar la moneda de un proveedor** es cambiar cómo cobra: vale R3.5.
-- **R15.9** **Si la cotización no se cambia en los días que fija un Administrador** (06; de arranque,
-  7) y hay productos con costo en dólares, queda una anomalía (R16.2).
+- **R15.9** **Si la cotización no se cambia en los días que fija un Administrador** (06 · R14.3; de
+  arranque, 7) y hay productos con costo en dólares, queda una anomalía (R16.2).
 
 ## 16. Quién hizo qué y las anomalías de las etapas b y c
 
@@ -1010,4 +1020,14 @@ catálogo.
 - **E165** **Dado** una lista que quedó «No se pudo leer» porque se alcanzó el tope de la IA,
   **cuando** empieza el mes siguiente, **entonces** sigue sin leer hasta que alguien toca «Probar de
   nuevo con la IA».
-
+- **E166** **Dado** un producto con una oferta de su lista hasta el 31/8, **cuando** el 20/8 se
+  aplica una lista de «Solo cambios» de ese proveedor que no lo trae, **entonces** la oferta sigue
+  hasta el 31/8.
+- **E167** **Dado** un producto con una oferta de 10 % que trajo su lista, **cuando** se le carga a
+  mano una de 20 %, **entonces** lleva solo el 20 % y la de la lista queda terminada; **y cuando**
+  después se aplica una lista que lo trae con 5 %, lleva solo el 5 %.
+- **E168** **Dado** un producto propio por debajo de su mínimo, **cuando** se abre «Para comprar»,
+  **entonces** no figura.
+- **E169** **Dado** quien tiene «Administrar proveedores», **cuando** le carga a un proveedor el CUIT
+  «30-12345678-9», **entonces** se guarda como 30123456789; con 10 números o con letras, no se
+  guarda y se dice en el lugar por qué.

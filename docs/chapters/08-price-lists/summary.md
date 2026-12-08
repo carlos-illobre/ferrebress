@@ -14,7 +14,7 @@ reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la 
   proveedores» y «Cargar listas» (los dos últimos incluyen el primero); sin permiso se ven solo los
   datos de contacto de los proveedores; todo necesita conexión; cada dato se guarda al cambiarlo, con
   «Deshacer» (R1).
-- **Los proveedores:** nombre único, vendedor, teléfono, correo y nota; darlo de baja quita su costo
+- **Los proveedores:** nombre único, CUIT, vendedor, teléfono, correo y nota; darlo de baja quita su costo
   de sus productos y da de baja los que solo traía él, después de ver cuántos y confirmar; se puede
   reactivar (R2).
 - **Cómo cobra:** si sus precios incluyen IVA, sus descuentos en orden (para todas las marcas o para
@@ -70,7 +70,8 @@ reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la 
 - **La primera lista de un lector generado espera a que alguien la revise;** las siguientes entran
   como cualquiera.
 - **El servicio:** Claude, con clave de API (constitución, XIV). Toda la IA del sistema se configura
-  en un solo lugar de Administración (06): la clave, el modelo para cada uso (lectores, comprobantes
+  en un solo lugar de Administración (06): la clave, el modelo para cada uso, el más barato que
+  alcance (lectores, comprobantes
   de compra, duplicados, buscar con una foto) y el tope mensual (de arranque, US$ 20). Los lectores
   entran en el tope: alcanzado, no se generan, la lista espera con su anomalía y las que ya tienen
   lector siguen andando. La que quedó sin leer se reintenta a mano, con «Probar de nuevo con la IA».
@@ -91,7 +92,9 @@ reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la 
   un precio de oferta, el sistema calcula el porcentaje. Si a un producto le tocan la suya y la de
   su marca, manda la del producto. Las ofertas por cantidad quedan afuera (R13).
 - **La fecha de fin** es obligatoria al cargarla a mano; si la lista no la dice, vale hasta la próxima
-  lista de ese proveedor, y si la dice y la lista siguiente ya no trae la oferta, termina ahí.
+  lista de ese proveedor, y si la dice y la lista siguiente ya no trae la oferta, termina ahí (una de
+  «Solo cambios» que no trae el producto no la termina). Entre una cargada a mano y una de la lista
+  para el mismo producto, manda la última cargada.
 - **Mientras dura, baja el costo y el precio de venta baja con él;** al terminar, vuelve solo. La
   ficha y el resultado de la búsqueda dicen hasta cuándo.
 - **Cuenta para el proveedor en uso** (07): mientras dura, ese proveedor puede pasar a ser el más
@@ -103,7 +106,8 @@ reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la 
 
 - **La lista propia** (R14): está desde la instalación como un proveedor más; se carga con una
   planilla modelo que tiene la columna «Servicio». Un producto propio es un producto como cualquiera;
-  el precio de un servicio es su precio de venta, tal como se escribió, sin redondear.
+  el precio de un servicio es su precio de venta, tal como se escribió, sin redondear. Sus productos
+  no entran en «Para comprar» (11).
 - **Las listas en dólares** (R15): la moneda se marca en «Cómo cobra» o viene en cada fila; el costo
   se pasa a pesos con la cotización, una sola, que se carga en Administración confirmando cuántos
   precios cambian. Sin cotización, la lista no se aplica y lo que viene en dólares dice «sin precio».
