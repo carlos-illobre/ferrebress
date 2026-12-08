@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todos los avisos · Ferrebress · versión 1</title>
+<!-- 12 · Mejoras y errores, pantalla 4. Ver ../../screens.md y ../../notes/admin-audit.md. -->
+<link rel="stylesheet" href="../../common/v1.css">
+<link rel="stylesheet" href="../administration/block.css">
+<link rel="stylesheet" href="../tickets/tickets.css">
+<style>
+  .at-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .at-stats .stat.is-on { outline: 2px solid var(--pine); outline-offset: -2px; }
+  .at-stats .stat .label { font-size: 13px; color: var(--text-2); font-weight: 650; }
+  .at-stats .stat .value { font-size: 22px; font-weight: 800; }
+  .tk .check-filter { display: inline-flex; align-items: center; gap: 8px; height: 36px; font-weight: 650; font-size: 14px; }
+  .tk .more { display: flex; justify-content: center; padding: 10px; }
+</style>
+</head>
+<body data-screen="all-tickets" data-part="more" data-option="tickets" data-tab="all-tickets" data-perm="tickets" data-perm-name="Atender mejoras y errores">
+<template id="header-actions"><button class="btn btn-soft" data-act="download" data-key="B" disabled><i class="icon" data-icon="download"></i><span class="dl-label">Bajar los elegidos</span></button></template>
+<main id="screen"><div class="tk"></div></main>
+<script src="../../common/icons.js"></script>
+<script src="../administration/icons-more.js"></script>
+<script src="../ready.js"></script>
+<script src="../tickets/tickets-data.js"></script>
+<script src="all-tickets.js"></script>
+<script src="../../common/frame.js"></script>
+</body>
+</html>

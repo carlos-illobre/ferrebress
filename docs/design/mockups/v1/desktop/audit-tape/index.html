@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La cinta · Ferrebress · versión 1</title>
+<!-- 05 · Quién hizo qué, pantalla 2: la cinta, abierta encima de la lista. Ver ../../screens.md y ../../notes/admin-audit.md. -->
+<link rel="stylesheet" href="../../common/v1.css">
+<link rel="stylesheet" href="../administration/block.css">
+<link rel="stylesheet" href="../audit-log/audit-log.css">
+<link rel="stylesheet" href="audit-tape.css">
+</head>
+<body data-screen="audit-tape" data-part="more" data-option="users" data-tab="audit-log" data-title="Quién hizo qué" data-perm="audit" data-perm-name="Ver quién hizo qué">
+<template id="header-actions">
+  <div class="auto-box" hidden>
+    <button class="auto-toggle is-on" role="switch" aria-checked="true" aria-label="Actualizar solo" title="Actualizar solo" data-key="U"><i class="icon spin-slow" data-icon="refresh-cw"></i><span class="switch is-on"></span></button>
+    <div class="kb-meter" title="Lo que manda el servidor por su cuenta para esta pantalla, en el último minuto">0 KB/min</div>
+  </div>
+</template>
+<main id="screen"><div class="audit"></div></main>
+<script src="../../common/icons.js"></script>
+<script src="../administration/icons-more.js"></script>
+<script src="../ready.js"></script>
+<script src="../audit-log/audit-data.js"></script>
+<script src="audit-tape.js"></script>
+<script src="../audit-log/audit-log.js"></script>
+<script src="../../common/frame.js"></script>
+</body>
+</html>

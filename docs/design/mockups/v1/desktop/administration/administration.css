@@ -1,0 +1,12 @@
+/* Más → Administración (06 · pantalla 1). Lo común del bloque, en block.css. */
+.admin-intro { display: grid; gap: var(--s3); }
+.pay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.pay { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 10px; background: var(--sunken); }
+.pay .grow { flex: 1; font-weight: 650; }
+.pay-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.pay .input-group { width: 110px; height: 32px; }
+.biz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px var(--s5); padding: 14px var(--s5) 16px; }
+.logo-box { width: 44px; height: 44px; border-radius: 10px; border: 1px dashed var(--border-strong); display: grid; place-items: center; color: var(--text-3); background: var(--background); }
+.logo-box img { width: 30px; height: 30px; }
+.setting .error-text.race { color: var(--urgent-text); }
+.settings-group > h2 { padding-top: 4px; }

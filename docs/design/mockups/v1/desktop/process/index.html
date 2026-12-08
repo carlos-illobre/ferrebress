@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El proceso · Ferrebress · versión 1</title>
+<!-- 17 · Procesos, pantalla 2. Ver ../../screens.md y ../../notes/admin-audit.md. -->
+<link rel="stylesheet" href="../../common/v1.css">
+<link rel="stylesheet" href="../administration/block.css">
+<link rel="stylesheet" href="../processes/flow.css">
+<style>
+  .proc { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: var(--s3); height: 100%; min-height: 0; }
+  .proc-info { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; gap: var(--s4); align-items: end; padding: 14px 18px; }
+  .proc-info .field { gap: 4px; }
+  .proc-info .field > label { font-size: 13px; }
+  .proc-info .input { height: 38px; }
+  .proc-info .input[readonly] { border-color: transparent; background: transparent; box-shadow: none; padding-left: 0; font-weight: 700; }
+  .proc-info .meta { font-size: 13px; color: var(--text-2); font-weight: 650; text-align: right; white-space: nowrap; padding-bottom: 8px; }
+  .proc .bar { display: flex; gap: var(--s3); align-items: center; }
+  .proc .bar .grow { flex: 1; }
+</style>
+</head>
+<body data-screen="process" data-part="more" data-option="processes" data-title="El proceso" data-crumb="Procesos|processes" data-perm="processes" data-perm-name="Ver procesos">
+<template id="header-actions"><div style="display:flex;gap:8px"><button class="btn btn-plain" data-act="delete" data-draw><i class="icon" data-icon="trash-2"></i>Borrar</button><button class="btn btn-soft" data-act="download" data-key="B"><i class="icon" data-icon="download"></i>Bajar</button><button class="btn btn-primary" data-act="draw" data-key="D" data-draw><i class="icon" data-icon="pen-line"></i>Dibujar</button></div></template>
+<main id="screen"><div class="proc"></div></main>
+<script src="../../common/icons.js"></script>
+<script src="../administration/icons-more.js"></script>
+<script src="../ready.js"></script>
+<script src="../processes/flow.js"></script>
+<script src="process.js"></script>
+<script src="../../common/frame.js"></script>
+</body>
+</html>

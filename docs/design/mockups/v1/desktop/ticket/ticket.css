@@ -1,0 +1,45 @@
+/* El aviso (12 · pantalla 3) */
+.tkt { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: var(--s4); height: 100%; min-height: 0; }
+.tkt-actions { display: flex; gap: var(--s2); }
+.tkt .left { overflow: auto; min-height: 0; display: flex; flex-direction: column; gap: var(--s4); padding-bottom: var(--s4); }
+.tkt .card { padding: 18px 20px; }
+.tkt-head { display: flex; gap: var(--s3); align-items: flex-start; }
+.tkt-head .grow { flex: 1; min-width: 0; }
+.tkt-head .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.tkt-text { font-size: 17px; line-height: 26px; font-weight: 600; margin: 14px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tkt .facts-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+.tkt .facts-grid dt { font-size: 12px; color: var(--text-3); font-weight: 700; }
+.tkt .facts-grid dd { margin: 2px 0 0; font-size: 14px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.media { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s3); }
+.media button { padding: 0; border-radius: 12px; text-align: left; transition: transform var(--time-micro) var(--ease); }
+.media button:active { transform: scale(.98); }
+.media .cap { font-size: 12px; color: var(--text-2); font-weight: 650; margin-top: 4px; display: block; }
+.photo { aspect-ratio: 4 / 3; border-radius: 12px; border: 1px solid var(--border); display: grid; place-items: center; color: rgba(255, 255, 255, .85); overflow: hidden; }
+.photo.p1 { background: linear-gradient(135deg, #6f7b72, #3d4a43); }
+.photo.p2 { background: linear-gradient(135deg, #a08560, #5d4a32); }
+.photo.p3 { background: linear-gradient(135deg, #7b8794, #45505c); }
+.photo .icon { width: 28px; height: 28px; }
+.gone { display: flex; gap: 10px; align-items: center; padding: 14px; border-radius: 12px; background: var(--sunken); color: var(--text-2); font-weight: 650; font-size: 14px; }
+.steps { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 14px; }
+.steps li::marker { color: var(--text-3); font-weight: 700; }
+.linked { display: grid; gap: 8px; }
+.tkt .right { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-1); overflow: hidden; }
+.tkt .right .r-head { padding: 14px 18px 10px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
+.tkt .right .thread { flex: 1; min-height: 0; overflow: auto; padding: 16px 18px; align-content: start; }
+.tkt .composer { border-top: 1px solid var(--border); padding: 12px 14px; display: grid; gap: 8px; }
+.tkt .composer textarea { min-height: 64px; max-height: 140px; resize: none; }
+.tkt .composer .row { display: flex; align-items: center; gap: 8px; }
+.tkt .composer .row .grow { flex: 1; }
+.msg.enter { animation: msg-in var(--time) var(--ease) both; }
+@keyframes msg-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .msg.enter { animation: none; } }
+.state-pick { display: grid; gap: 6px; }
+.state-pick label { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; }
+.state-pick label:has(input:checked) { border-color: var(--pine); background: var(--pine-soft); }
+.state-pick label small { grid-column: 2; color: var(--text-2); font-size: 13px; }
+.state-pick input[disabled] + span { color: var(--text-3); }
+.merge-res { display: grid; gap: 4px; max-height: 220px; overflow: auto; }
+.merge-res button { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; text-align: left; }
+.merge-res button:hover, .merge-res button.is-marked { background: var(--pine-soft); }
+.big-photo { aspect-ratio: 4 / 3; border-radius: 14px; }
+.tkt .tags.tk { flex-direction: row; height: auto; gap: 10px; min-height: 0; }

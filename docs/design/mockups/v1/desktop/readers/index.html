@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lectores · Ferrebress · versión 1</title>
+<!-- 08 · Listas de precios, pantalla 5 (R5.8, R10.10). Ver ../../screens.md y ../../notes/admin-audit.md. -->
+<link rel="stylesheet" href="../../common/v1.css">
+<link rel="stylesheet" href="../administration/block.css">
+<style>
+  .readers { height: 100%; min-height: 0; }
+  .readers .split { height: 100%; }
+  .rd-wrap table { table-layout: fixed; }
+  .rd-wrap tr[data-row] td .t-row, .rd-wrap tr[data-row] td .t-detail { display: block; }
+  .rd-wrap td { overflow: hidden; }
+  .rd-search { display: flex; gap: var(--s3); align-items: center; }
+  .rd-search .search { flex: 1; max-width: 420px; }
+  .rd-wrap tr.group td { background: var(--background); font-size: 13px; font-weight: 750; color: var(--text-2); padding-top: 8px; padding-bottom: 8px; }
+  .rd-wrap tr.group td .t-detail { font-weight: 600; margin-left: 6px; }
+  .rd-wrap tr.is-off .t-row, .rd-wrap tr.is-off .t-detail { opacity: .6; }
+  .origin { display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; }
+  .readers .switch-cell { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; color: var(--text-2); white-space: nowrap; }
+  .readers .thread .msg .bubble { font-size: 14px; line-height: 20px; }
+  .readers .cost { font-size: 12px; color: var(--text-3); font-weight: 650; }
+</style>
+</head>
+<body data-screen="readers" data-part="more" data-option="administration" data-title="Lectores" data-crumb="Administración|administration">
+<main id="screen"><div class="readers"></div></main>
+<script src="../../common/icons.js"></script>
+<script src="../administration/icons-more.js"></script>
+<script src="../ready.js"></script>
+<script src="readers.js"></script>
+<script src="../../common/frame.js"></script>
+</body>
+</html>
