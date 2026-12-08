@@ -2,5 +2,6 @@
    (el de ../screens.md); el marco lleva a las que están y, a las demás, avisa que todavía no. */
 window.FB_READY = [
   "sale", "charge", "send-invoice",
-  "users", "roles", "device-settings"
+  "users", "roles", "device-settings",
+  "cash-register", "close-register", "register-closings", "overview", "business-sales", "business-purchases", "inventory", "expenses", "accountant"
 ];
