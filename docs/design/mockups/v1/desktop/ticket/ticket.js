@@ -5,6 +5,14 @@
   "use strict";
   var FB, $, $$, esc, TK = window.TICKETS;
   var q0 = new URLSearchParams(location.search);
+  // El aviso que arma «Pasar a aviso» desde «Errores sin aviso» (12 · R5.3): «Algo anda mal» de quien lo
+  // armó, con el código y cuántas veces pasó
+  var e0 = q0.get("n") === "128" && TK.unreported[+q0.get("err")];
+  if (e0 && !TK.get(128)) {
+    TK.all.unshift({ n: 128, type: "bug", by: "lucia", when: "Hoy 12:50", text: "El error " + e0.code + " pasó " + e0.times + (e0.times === 1 ? " vez" : " veces") + " en «" + e0.screen + "» sin que nadie lo avisara: la primera, " + e0.first + "; la última, " + e0.last + ". Si vuelve a pasar, se cuenta acá.",
+      state: "new", screen: e0.screen, device: e0.entry ? "En la entrada, sin sesión" : "Varios dispositivos", version: e0.version, shot: false, photos: 0, mine: true, fromError: e0.code });
+    TK.thread[128] = [["sent", "lucia", "Hoy 12:50"]];
+  }
   var t = TK.get(q0.get("n") || 124) || TK.get(124);
   var race = q0.get("race") === "1";
   var fromAll = q0.get("from") === "all";

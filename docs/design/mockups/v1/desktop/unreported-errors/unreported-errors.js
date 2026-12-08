@@ -22,10 +22,10 @@
   function pass(i, btn) {
     var e = L[i]; if (!e) return;
     FB.busy(btn, 700, "Armando…", function () {
-      L.splice(i, 1);
+      // 12 · pantalla 5 y R5.3: «Pasar a aviso» abre el aviso que se arma, el 128
+      var k = TK.unreported.indexOf(e);
       var tr = btn.closest("tr"); if (tr) tr.classList.add("leave-row");
-      setTimeout(render, 180);
-      FB.toast("Armaste el aviso 128 con el " + e.code + " (" + e.times + " veces). Si vuelve a pasar, se cuenta ahí", { action: { label: "Abrir el 128", key: "A", fn: function () { location.href = "../ticket/index.html?from=all&n=127"; } }, ms: 6000 });
+      setTimeout(function () { location.href = "../ticket/index.html?from=all&n=128&err=" + k; }, 180);
     });
   }
   document.addEventListener("fb:ready", function () {
