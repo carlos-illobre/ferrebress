@@ -50,7 +50,8 @@ Valen para todas, salvo que se diga otra cosa:
 
 **Sin conexión:** en el dispositivo que tiene «Trabajar sin conexión» se anotan retiros, gastos e
 ingresos, que quedan «Sin mandar»; lo de los demás se ve como estaba en el último contacto, con su
-hora (15). «Cerrar la caja», anular y «Ajuste de caja» se ven grises (R4.1, R3.7).
+hora (15). «Cerrar la caja» anda, sin lo esperado ni la diferencia (R4.10); anular y «Ajuste de
+caja» se ven grises (R3.7).
 
 **Teclado (computadora):** un atajo para cada una de «Retiro», «Gasto», «Ingreso» y «Cerrar la
 caja»; ← → cambian entre la caja abierta y «Cierres»; ↑ ↓ recorren los movimientos; Enter abre el
@@ -74,8 +75,10 @@ el celular, el cursor no arranca en la caja de texto (00 · R2.12).
 
 ## 3. Cerrar la caja
 
-Un recorrido de pocos pasos, en este orden. Necesita conexión. Mientras dura no se ve ningún total
-de la caja (R4.2).
+Un recorrido de pocos pasos, en este orden. Mientras dura no se ve ningún total de la caja (R4.2).
+
+**Sin conexión** (R4.10): solo los pasos 1, 3 y 5. Al guardar, el cierre queda «Sin mandar» y dice
+que lo esperado y la diferencia se ven cuando vuelva la conexión.
 
 1. **Contar:** se tipea el total contado. Al lado, la ayuda opcional por billete y moneda: cuántos
    hay de cada uno, y el total se arma solo (R4.3).

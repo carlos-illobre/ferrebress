@@ -173,14 +173,14 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
   |---|---|
   | Vender, anular, corregir, cambiar, vender en cuenta corriente y anotar «No llevó» | 10 |
   | Cobrar pagos de clientes y dar de alta un cliente con el alta rápida | 13 |
-  | Anotar retiros, gastos e ingresos de la caja | 14 |
+  | Anotar retiros, gastos e ingresos de la caja, y cerrar la caja | 14 |
   | Recibir mercadería a mano | 11 |
   | Contar | 16 |
   | Mandar un aviso de error o de mejora | 12 |
 
   Cada cosa pide el mismo permiso que con conexión, con los últimos permisos que el dispositivo
   conoció (02 · R7).
-- **R4.2** **Todo lo demás necesita conexión:** ajustar el stock (09); cerrar la caja (14); los
+- **R4.2** **Todo lo demás necesita conexión:** ajustar el stock (09); los
   pedidos a proveedores, los pagos a proveedores y la foto de un comprobante (11); cambiar los
   datos de un cliente y habilitarle la cuenta (13); los presupuestos y los pedidos de clientes
   (10); crear sectores y empezar o cerrar un conteo (16); lo demás que cada capítulo dice que
@@ -423,7 +423,7 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
   de cuándo es, y la luz dice «Sin conexión».
 - **E23** **Dado** E22, **cuando** se cobra una venta, **entonces** queda en «Ventas del día» con
   «Sin mandar» y la luz dice «Sin conexión · 1 por enviar».
-- **E24** **Dado** E22, **cuando** se abre ajustar el stock, cerrar la caja, un pedido a un
+- **E24** **Dado** E22, **cuando** se abre ajustar el stock, un pedido a un
   proveedor, los datos de un cliente o un presupuesto, **entonces** se ve gris, con «Sin conexión».
 - **E25** **Dado** E22 y una persona sin «Mover dinero de la caja», **cuando** quiere anotar un
   retiro sin conexión, **entonces** no puede, igual que con conexión.

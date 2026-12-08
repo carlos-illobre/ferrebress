@@ -122,8 +122,8 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   «Contar stock». Quitarlo lo deja como no contado.
 - **R4.11** **De cada renglón queda** quién lo contó y cuándo (R5.3).
 - **R4.12** **Un producto está en un solo conteo abierto.** Si al contarlo acá ya estaba contado en
-  el conteo abierto de otro sector, el aviso de R3.2 lo dice también («Está en Estante 1, y ya se
-  contó ahí: 8»). Con «Pasarlo acá» queda en este conteo, que es el último, con lo que se cuenta
+  el conteo abierto de otro sector, el aviso de R3.2 lo dice también, sin decir cuánto se contó,
+  porque se cuenta a ciegas (R4.2): «Está en Estante 1, y ya se contó ahí». Con «Pasarlo acá» queda en este conteo, que es el último, con lo que se cuenta
   acá, y su renglón sale del otro; con «Cancelar», no cambia nada.
 
 ## 5. El conteo abierto
@@ -358,7 +358,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   cierra.
 - **E83** **Dado** conteos abiertos de «Estante 1» y «Estante 4», y un producto de «Estante 1»
   contado ahí con 8, **cuando** se lo cuenta en «Estante 4», **entonces** avisa que está en «Estante
-  1» y que ya se contó ahí con 8; con «Pasarlo acá» queda en «Estante 4», contado solo en ese
+  1» y que ya se contó ahí, sin decir cuánto; con «Pasarlo acá» queda en «Estante 4», contado solo en ese
   conteo, y en el de «Estante 1» ya no figura; con «Cancelar», sigue como estaba.
 
 ### El conteo abierto

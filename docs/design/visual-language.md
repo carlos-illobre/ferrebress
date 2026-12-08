@@ -116,7 +116,7 @@ Vender `shopping-cart`, Catálogo `tags`, Depósito `package`, Negocio `chart-co
 
 Altos: **44** (normal, mínimo táctil), **56** (`.grande`, la acción principal), **36**
 (`.chico`, secundarios). Radio 12. En la computadora cada botón muestra su tecla con
-`.kbd` (Alt + letra, F2 cobrar, F5–F8 medios).
+`.kbd` (Alt + letra, sin teclas de función: 00 · R2.8).
 
 ## Pastillas, chips y segmentos
 
@@ -176,7 +176,7 @@ Entrar va fuera del marco, a pantalla completa. Cada parte abre en su primera pe
   los renglones de la venta en curso; Más, una pastilla ámbar si hay anomalías.
 - Al pie del lateral: el espejo con el celular (`.vinculo`, verde si están juntos), la conexión
   («En línea · todo enviado» / ámbar «Sin conexión · 2 por enviar») y la persona.
-- Se minimiza a 64 px de íconos con su botón (Alt E): queda la F, los íconos, la luz como un punto y
+- Se minimiza a 64 px de íconos con su botón (I, con la marca en el menú: 00 · R2.13): queda la F, los íconos, la luz como un punto y
   la persona como sus iniciales, centrados en la columna. La maqueta de referencia es
   `mockups/app-frame/final/`.
 - Contenido: cabecera (título 28 + acciones a la derecha, la principal en naranja) y debajo las

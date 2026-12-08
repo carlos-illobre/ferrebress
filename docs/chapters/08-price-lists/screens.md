@@ -78,7 +78,8 @@ subiendo se sigue viendo mientras se trabaja en otra cosa.
 4. «Lista completa» (de arranque) o «Solo cambios», que se puede cambiar mientras sube y lee, con
    la aclaración de que una lista de solo cambios no da de baja nada (R4.7).
 5. Si el proveedor ya tenía una lista en espera, se avisa que esta la reemplaza (R4.8).
-6. Al terminar de leer, se pasa a ver qué cambia (pantalla 3).
+6. Al terminar de leer, no se cambia de pantalla: un aviso dice que la lista está lista, con «Ver
+   qué cambia» (pantalla 3). Así no se corta lo que la persona estaba haciendo (R4.10).
 
 **Se puede:** cancelar mientras sube (no queda nada) o lee (la lista queda descartada y su archivo,
 guardado) (R4.11). Subir otras listas mientras tanto, de otros proveedores: cada una con su avance (R4.10).

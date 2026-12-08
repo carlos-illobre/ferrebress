@@ -18,9 +18,10 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ### Contar y cerrar
 
-- **Cierra quien tiene «Cerrar la caja»;** al instalar, el Administrador (02 · R7.4). Necesita
-  conexión. El corte es el momento en que se toca «Cerrar la caja»: lo cobrado mientras se cuenta
-  va a la caja siguiente.
+- **Cierra quien tiene «Cerrar la caja»;** al instalar, el Administrador (02 · R7.4). Se puede
+  sin conexión: se cuenta y el cierre se manda al volver, y lo esperado y la diferencia se ven
+  recién entonces. El corte es el momento en que se toca «Cerrar la caja»: lo cobrado mientras se
+  cuenta va a la caja siguiente.
 - **Se cuenta a ciegas:** primero se tipea lo contado, y después aparecen lo esperado y la diferencia.
 - **Lo contado se tipea como total,** con una ayuda opcional que suma por billete y moneda.
 - **Si hay diferencia, se puede volver a contar** antes de guardar; queda cuántas veces se contó y qué

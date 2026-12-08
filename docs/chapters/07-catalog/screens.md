@@ -144,7 +144,7 @@ que es de Vender (10); cada una se ve con su permiso, y el orden lo fija el men�
   escribe: Mayús + 2 es la comilla).
 - Alt + M lleva a la caja del margen: Enter guarda y Esc vuelve a la búsqueda.
 - Alt + U y Alt + I llevan a las opciones de la unidad y del IVA: ← → las recorren y Enter elige.
-- F1 pliega y despliega «Así se calcula».
+- Alt + A pliega y despliega «Así se calcula».
 - Alt + K lleva a la caja del código de barras: Enter guarda, Esc vuelve a la búsqueda y, con el
   cursor ahí, Alt + E lo escanea con el celular.
 - Alt + O lleva a la foto: Enter elige un archivo, y Tab lleva a «Sacar con el celular». Ctrl + V, con una imagen copiada, la pone como foto
@@ -200,8 +200,9 @@ deja buscar el otro producto como en Productos. **Maqueta:** se diseña en la et
    (R12.2); el stock que resulta y si queda «sin contar» (R12.5); el sector, con su aviso
    si eran distintos (R12.6); el IVA, con su aviso (R12.7); los proveedores del unido, cuál queda en
    uso y el precio de venta que resulta (R12.9).
-3. El botón dice lo que hace: «Unir: queda Tarugo S8, con 34 un.». Al tocarlo se unen, se abre la
-   ficha del unido y aparece «Deshacer» durante 5 segundos (R12.11).
+3. El botón dice lo que hace: «Unir: queda Tarugo S8, con 34 un.». Al tocarlo se unen y la persona
+   se queda donde estaba (en la cola de Duplicados, sigue con el próximo): un aviso dice que se
+   unieron, con «Ver la ficha» y «Deshacer» durante 5 segundos (R12.11).
 
 **Si no se pueden unir** (R12.3): en el lugar del botón, por qué: comparten un proveedor, o tienen
 distinta unidad, con un acceso a cada ficha para igualarla. Con una lista de alguno de sus

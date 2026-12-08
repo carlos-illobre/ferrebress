@@ -120,7 +120,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 ## 4. Contar y cerrar
 
-- **R4.1** **Cierra quien tiene «Cerrar la caja»,** con conexión. El corte es el momento en que se
+- **R4.1** **Cierra quien tiene «Cerrar la caja»,** con conexión o sin ella (R4.10). El corte es el momento en que se
   toca «Cerrar la caja»: lo que se cobra o se anota mientras se cuenta ya es de la caja siguiente.
   Si se sale sin guardar, no hubo cierre y la caja sigue como estaba.
 - **R4.2** **Se cuenta a ciegas:** primero se tipea lo contado; recién después aparecen lo esperado y
@@ -140,6 +140,15 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R4.8** **Si dos personas cierran a la vez,** se guarda un solo cierre: la segunda ve que la caja
   ya se cerró, quién la cerró y a qué hora.
 - **R4.9** **Cerrar una caja sin ningún movimiento** se puede: sirve para contar el cajón.
+- **R4.10** **Sin conexión se cuenta y se cierra igual,** en el dispositivo con «Trabajar sin
+  conexión» (15 · R4.1). Se tipea lo contado y lo que queda en el cajón (R5.1); el corte es la hora
+  en que se tocó «Cerrar la caja», la de sin conexión (15). Lo esperado, la diferencia y los medios
+  electrónicos no se ven, porque dependen de lo que cobraron los demás: el cierre queda «Sin
+  mandar» y se manda solo al volver la conexión. Al llegar, el servidor calcula lo esperado y la
+  diferencia, aplica el tope (R4.6) y queda el resumen (pantalla 5), que quien cerró ve con un
+  aviso. Mientras está «Sin mandar», la caja no figura como «no se cerró» (R7.5). Si al llegar otra
+  persona ya había cerrado esa caja, vale el primero que llegó al servidor; el otro va a «Hecho sin
+  conexión» (06 · R9.9) con lo que se contó, y quien lo hizo ve quién cerró y a qué hora (R4.8).
 
 ## 5. El fondo para el cambio
 
@@ -522,8 +531,17 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   venta de E40 sigue en la misma caja.
 - **E42** **Dado** dos personas que cierran a la vez, **cuando** las dos guardan, **entonces** hay un
   solo cierre y la segunda ve quién ya cerró y a qué hora.
-- **E43** **Dado** un dispositivo sin conexión, **cuando** se abre la caja, **entonces** «Cerrar la
-  caja» se ve gris y dice que necesita conexión.
+- **E43** **Dado** un dispositivo con «Trabajar sin conexión» y sin conexión, **cuando** se cierra la
+  caja, **entonces** se tipea lo contado y lo que queda, no se ven lo esperado ni la diferencia, y el
+  cierre queda «Sin mandar»; al volver la conexión llega, el servidor calcula la diferencia y quien
+  cerró ve el resumen.
+- **E128** **Dado** un cierre hecho sin conexión que todavía no llegó, **cuando** al día siguiente se
+  abre la caja en otro dispositivo, **entonces** no dice «La caja no se cerró».
+- **E129** **Dado** un cierre hecho sin conexión, **cuando** llega después de que otra persona cerró
+  esa caja con conexión, **entonces** vale el de la otra persona, el que llegó tarde va a «Hecho sin
+  conexión» con lo contado, y quien lo hizo ve quién cerró y a qué hora.
+- **E130** **Dado** un dispositivo sin «Trabajar sin conexión» y sin conexión, **cuando** se abre la
+  caja, **entonces** «Cerrar la caja» se ve gris y dice que necesita conexión.
 - **E44** **Dado** un cierre a las 13 y otro a las 20 del mismo día, **cuando** se mira el segundo,
   **entonces** cubre solo lo que pasó desde las 13 y parte del fondo que dejó el primero.
 - **E45** **Dado** quien cerró sin «Ver los cierres de caja», **cuando** guarda, **entonces** ve el

@@ -114,7 +114,9 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
 - **R4.3** La luz no consulta nada por su cuenta: dice lo que muestran las respuestas del servidor y
   los avisos del navegador. Ningún temporizador consulta la red.
 - **R4.4** Sin conexión, lo que no puede andar se pone gris y dice «Sin conexión»: se puede leer lo
-  que ya estaba en pantalla, pero no tocar nada. Solo quedan disponibles salir de la aplicación y
+  que ya estaba en pantalla, pero no tocar nada. Se pone gris solo lo que no anda: lo que una
+  pantalla puede hacer sin conexión (por ejemplo, mandar un aviso en Mis avisos, 12 · R1.6) sigue
+  igual, sin gris. Solo quedan disponibles salir de la aplicación y
   avisar un error o pedir una mejora, que se guarda, ya tapado y cifrado, también en un dispositivo
   sin «Trabajar sin conexión», y sale al volver la conexión (12 · R4.1, R4.5).
 - **R4.5** Si el dispositivo tiene habilitado trabajar sin conexión, lo de atender clientes y

@@ -26,9 +26,9 @@ pantallas aprobadas (etapa 1).
 
 - **Sin conexión se puede** vender, anular, corregir, cambiar, vender en cuenta corriente y anotar
   «No llevó» (10);
-  cobrar pagos de clientes y el alta rápida (13); anotar retiros, gastos e ingresos de la caja (14);
+  cobrar pagos de clientes y el alta rápida (13); anotar retiros, gastos e ingresos de la caja y cerrarla (14);
   recibir mercadería a mano (11); contar (16); y mandar un aviso de error o mejora (12).
-- **Necesita conexión** todo lo demás: ajustar stock (09), cerrar la caja (14), pedidos, pagos a
+- **Necesita conexión** todo lo demás: ajustar stock (09), pedidos, pagos a
   proveedores y la foto de un comprobante (11), cambiar datos de clientes (13), presupuestos y
   pedidos de clientes (10), y empezar o cerrar un conteo (16).
 - **Hasta el tope de horas** que fija Administración (06) desde el último contacto con el servidor, de

@@ -54,7 +54,7 @@ c: reglas y pantallas aprobadas (etapa 1).
   él, solo el precio de venta (R4.1). Ver el catálogo y los precios de venta pide solo la sesión.
 - **Teclado en la computadora:** ↑ ↓ cambian de producto sin salir de la búsqueda, «/» vuelve a
   ella, Alt + 1 a 5 eligen el margen, Alt + M lleva a otro margen, Alt + U y Alt + I a la unidad y
-  al IVA, Alt + K al código de barras, Alt + E escanea con el celular y F1 pliega «Así se calcula».
+  al IVA, Alt + K al código de barras, Alt + E escanea con el celular y Alt + A pliega «Así se calcula».
 - **El código de barras (b1):** uno por producto; lo pone la lista, como viene, o se carga a mano
   (de 4 a 32 letras y números, sin los signos) desde la ficha, escaneado o tipeado, con «Cambiar los datos de un producto». Cargado
   o sacado a mano, ninguna lista lo vuelve a tocar. Si otro producto lo tiene, se guarda igual y se

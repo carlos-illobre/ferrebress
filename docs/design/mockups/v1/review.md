@@ -23,7 +23,7 @@ está cada una figura en `screens.md`.
 
 ## Choques entre reglas
 
-Dos reglas piden cosas que no pueden ir juntas, así que hay que elegir una.
+Dos reglas pedían cosas que no podían ir juntas. Carlos aceptó las ocho propuestas y las reglas ya las dicen; la maqueta de la versión 1 todavía muestra lo de antes.
 
 - **00 · R2.8 (sin teclas de función) contra F1 en 07 y F2 en el lenguaje visual.** Se usó Alt A
   para «Así se calcula» y Alt C para cobrar, y en la ficha quedó también la marca «F1».

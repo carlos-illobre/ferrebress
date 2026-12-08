@@ -47,8 +47,9 @@ capítulo que lo usa.
 - **R1.7** **Con el celular y la computadora vinculados,** ir a Administración se espeja como
   cualquier pantalla (03 · R6). Un cambio hecho en uno se ve en los dos, porque es el mismo valor
   para todos.
-- **R1.8** **Las opciones de un ajuste no llevan atajo propio:** con el teclado se llega al ajuste
-  con su atajo (00 · R2.8) y se recorren sus opciones con ← y →. Una tecla por opción llenaría la
+- **R1.8** **Los atajos son por grupo de ajustes, no por ajuste:** con el teclado se llega al grupo
+  con su atajo (00 · R2.8), ↑ y ↓ recorren sus ajustes, y ← y → las opciones de cada uno. Son unos
+  60 ajustes: no alcanzan las letras para uno por ajuste, y una tecla por opción llenaría la
   pantalla de letras sin ahorrar nada.
 
 ## 2. Cómo se guarda un ajuste
