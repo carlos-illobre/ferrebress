@@ -115,7 +115,8 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
   los avisos del navegador. Ningún temporizador consulta la red.
 - **R4.4** Sin conexión, lo que no puede andar se pone gris y dice «Sin conexión»: se puede leer lo
   que ya estaba en pantalla, pero no tocar nada. Solo quedan disponibles salir de la aplicación y
-  avisar un error o pedir una mejora, que se guarda y sale al volver la conexión (12 · R4.1).
+  avisar un error o pedir una mejora, que se guarda, ya tapado y cifrado, también en un dispositivo
+  sin «Trabajar sin conexión», y sale al volver la conexión (12 · R4.1, R4.5).
 - **R4.5** Si el dispositivo tiene habilitado trabajar sin conexión, lo de atender clientes y
   proveedores sigue andando; lo demás se pone gris. Qué anda sin conexión está en
   [qué necesita internet](../what-needs-internet.md).

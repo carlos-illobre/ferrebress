@@ -57,9 +57,10 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   nombre que tenía en ese momento. Una acción puede tocar más de una.
 - **R2.5** **Qué cambió:** de cada cambio, solo lo que cambió, con lo que había antes y lo que
   quedó («Nombre: Marcos → Marcos Pérez»). No se guarda la cosa entera. **De los datos personales
-  de alguien de afuera se guarda qué dato cambió, sin sus valores:** el teléfono, el DNI o CUIT, el
-  domicilio, el correo y la nota de un cliente (13 · R12.1), y el contacto del vendedor de un
-  proveedor (08 · R9.1). Como el registro no se cambia ni se borra, es la forma de que borrar los
+  de alguien de afuera se guarda qué dato cambió, sin sus valores:** el teléfono, el DNI o CUIT, la
+  razón social, el domicilio, el correo y la nota de un cliente (13 · R12.1), y el contacto del
+  vendedor de un proveedor (08 · R9.1). El CUIT de un proveedor es el de un negocio, no un dato
+  personal: se guarda con su valor (08 · R2.1). Como el registro no se cambia ni se borra, es la forma de que borrar los
   datos de un cliente a pedido (13 · R10.6) sirva.
 - **R2.6** **Desde dónde:** el tipo de dispositivo (celular o computadora), su nombre si tiene
   (04 · R9), con el de ese momento, el navegador y la dirección de internet desde la que llegó el

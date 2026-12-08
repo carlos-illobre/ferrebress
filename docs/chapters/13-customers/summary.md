@@ -2,7 +2,7 @@
 
 Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Reglas completas en [rules.md](rules.md).
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación de Carlos.
+**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación de Carlos.
 
 ## Lo decidido hasta ahora
 

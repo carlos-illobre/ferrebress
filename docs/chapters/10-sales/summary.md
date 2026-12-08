@@ -4,7 +4,7 @@ Vender y cobrar en el mostrador, en el celular y en la computadora, y lo que pas
 cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reglas completas en
 [rules.md](rules.md).
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación
+**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
 de Carlos.
 
 ## Lo decidido hasta ahora
@@ -298,6 +298,6 @@ de Carlos.
 
 ## Lo que falta decidir
 
-De Vender, nada. Lo que sigue abierto es de otros capítulos y se pregunta en su análisis: la cuenta
-corriente completa (13), el cierre de caja (14), el stock y sus ajustes (09) y la lista «para
-comprar» con los fallados (11). Las teclas y los atajos de cada pantalla van con la maqueta.
+Nada. Lo que Vender usa de otros capítulos está en sus reglas: la cuenta corriente (13), el
+cierre de caja (14), el stock y sus ajustes (09) y «Para comprar» con los fallados (11). Las
+teclas y los atajos de cada pantalla van con la maqueta.

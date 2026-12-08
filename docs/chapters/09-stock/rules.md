@@ -4,7 +4,7 @@ Cuánto hay de cada producto, qué lo mueve, cómo se corrige a mano, lo fallado
 se vendió sin estar inventariado. El stock acompaña al mostrador y nunca lo frena: una venta se cobra
 aunque el sistema diga que no hay.
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación
+**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
 de Carlos.
 
 **Lo que no está acá, y por qué:**
@@ -165,7 +165,7 @@ de Carlos.
 - **R5.7** **Ajusta quien tiene «Ajustar stock»** (R1.3). Sin el permiso, «Hay N» y «Sacar N» no
   aparecen.
 - **R5.8** **Un ajuste grande** se guarda igual y además va a las anomalías (R10.4). Es grande el que
-  cambia el stock en más del porcentaje **y** en más de la cantidad que fija un Administrador (06);
+  cambia el stock en más del porcentaje **y** en más de la cantidad que fija un Administrador (06 · R17.1);
   de arranque, más del 50 % de lo que había y más de 10, en la unidad del producto. Tienen que
   pasarse las dos: de 2 a 0 es el 100 % pero son 2, y no es grande; de 500 a 480 son 20 pero es el
   4 %, y tampoco. Si había 0, alcanza con la cantidad. El primer número de un producto «sin contar»
@@ -299,7 +299,7 @@ de Carlos.
 
   Un «Hay N» o un conteo del producto cierran además la anomalía «La anulación dejó el stock en 0»,
   que es de Compras (11 · R12.2).
-- **R10.5** **Los números de este capítulo que fija un Administrador** (06; constitución, XIII): el
+- **R10.5** **Los números de este capítulo que fija un Administrador** (06 · R17.1; constitución, XIII): el
   porcentaje y la cantidad del ajuste grande (R5.8), de arranque 50 % y 10. Valen desde el ajuste
   siguiente.
 

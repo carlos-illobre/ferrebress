@@ -84,7 +84,8 @@ quita, el resto sigue andando igual.
   toca «Probar conexión directa» en el detalle del indicador, o al volver a encontrarse (R3.5).
 - **R3.4** **Sin internet:** si se corta internet y el Wi-Fi del local sigue, la conexión directa
   sigue andando, con la última comprobación del servidor (R2.6) hasta que vuelva internet o hasta 30
-  minutos sin poder comprobar: después deja de espejar y el indicador dice «Sin internet». Así nadie
+  minutos sin poder comprobar: después deja de espejar y el indicador dice «Sin internet». Dónde
+  queda guardado lo que se hace mientras tanto lo dice Sin conexión (15 · R7.9). Así nadie
   estira el espejo cortándole internet a propósito a uno de los dos. Si la
   conexión directa también se corta mientras no hay internet, no se pueden volver a encontrar hasta
   que vuelva: con la pantalla a la vista, la aplicación vuelve a probar a los 2, 4, 8, 16 y 32 segundos

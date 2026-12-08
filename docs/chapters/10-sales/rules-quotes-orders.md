@@ -92,8 +92,8 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   WhatsApp con un toque, que abre el WhatsApp del dispositivo con su número y un mensaje ya escrito
   que dice qué llegó. Si hay varios pedidos del mismo producto, se atienden del más viejo al más
   nuevo, hasta donde alcance lo recibido. Lo pedido por descripción libre llega cuando se recibe su
-  renglón «sin producto» (11): pasa a «Llegó» igual, se vende como ítem libre, y ese renglón no
-  genera la anomalía de lo recibido sin producto (11).
+  renglón «sin producto» (11 · R5.15): pasa a «Llegó» igual, se vende como ítem libre, y ese
+  renglón no genera la anomalía «Recibido sin producto» (11 · R5.15).
 - **R18.7** **Lo apartado se puede vender igual,** con un aviso (R2.5). Si no queda para el pedido,
   ese renglón vuelve a faltar, el pedido vuelve a «Pendiente» o a «Llegó en parte», y lo que falta
   vuelve a «Para comprar» (11). Si hay apartados del mismo producto para varios pedidos, lo pierde
@@ -146,7 +146,7 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **R19.5** **Desde ahí un producto se pasa a «para comprar»** (11), con un toque, quien además
   tiene «Encargar compras»: nada de «No llevó» aparece ahí solo. Lo pasado queda marcado «En para
   comprar» en su grupo, no se puede pasar dos veces, y sale de «Para comprar» cuando entra en un
-  pedido enviado al proveedor (11 · R3); después se puede volver a pasar. Lo que no está en el
+  pedido enviado al proveedor (11 · R3.6); después se puede volver a pasar. Lo que no está en el
   catálogo no se puede pasar: primero tiene que venir en una lista (08).
 - **R19.6** **Anotar «No llevó» anda sin conexión,** en un dispositivo con «Trabajar sin conexión»:
   queda guardado y sale solo al volver (R8.1). Mirar «Lo que no se vendió» necesita conexión; sus

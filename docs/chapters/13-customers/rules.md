@@ -5,7 +5,7 @@ cuaderno de las cuentas: anotar un pago tiene que ser tan rápido como tacharlo 
 saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo decidido está en
 [summary.md](summary.md); las pantallas, en [screens.md](screens.md).
 
-**Estado:** reglas escritas (etapa 1); falta la revisión entre capítulos y la aprobación.
+**Estado:** reglas escritas (etapa 1); falta la aprobación.
 
 **Lo que no está acá, y por qué:**
 
@@ -134,7 +134,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   pagos (R7), el saldo a favor, que se le aplica solo (R8.6), y lo que una corrección, un cambio,
   una devolución o una anulación le quitan a una venta en cuenta corriente (10 · R15.8).
 - **R5.5** **Una cuenta está «atrasada»** cuando su venta impaga más vieja tiene más días que los que
-  fija Administración (06); de arranque, 30. Los días se cuentan desde la fecha de la venta (o la de
+  fija Administración (06 · R19.1); de arranque, 30. Los días se cuentan desde la fecha de la venta (o la de
   la «Deuda anterior») en la zona del negocio. Deja de estarlo cuando esa venta se termina de pagar
   y ninguna otra impaga pasa los días.
 - **R5.6** **Venderle a un cliente atrasado avisa sin frenar:** al elegirlo en la venta se ve

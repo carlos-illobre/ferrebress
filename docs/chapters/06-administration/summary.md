@@ -46,7 +46,7 @@ construyen con el capítulo 08.
   cuántas hay abiertas se ve en el menú, en Más y en Administración (no es una opción de Más); cada capítulo suma las suyas, y la lista de tipos está en
   R9.8; «Hecho sin conexión» no se marca revisada: cada cosa se acepta o se rechaza, nunca por quien
   la hizo, y no se deshace; una «hora no confirmada» posible es solo una marca, y la imposible sí
-  es anomalía; «Ventas que llegaron después del cierre» junta también cobros y movimientos; una
+  es anomalía, «Hora imposible»; «Ventas que llegaron después del cierre» junta también cobros y movimientos; una
   anomalía puede ofrecer lo que la resuelve, como «Hay N» o emitir con la fecha del día una factura
   cuya fecha ARCA ya no acepta (R9).
 - **La IA:** en Más → Administración → IA, la clave (solo el Superadministrador; se ven sus últimos

@@ -164,7 +164,7 @@ renglón por renglón y se confirma.
 - **R4.8** **Un renglón pedido para un cliente** lleva su nombre, que se ve en la aplicación y no en
   lo que se le manda al proveedor. Al recibirlo se aparta solo para él (R5.9).
 - **R4.9** **Un pedido enviado muestra cuántos días lleva.** Pasados los días que fija un
-  Administrador (06; de arranque, 7), un pedido «Enviado» o «Recibido en parte» muestra «Atrasado».
+  Administrador (06 · R18.1; de arranque, 7), un pedido «Enviado» o «Recibido en parte» muestra «Atrasado».
 - **R4.10** **«Pedidos a proveedores» muestra** todos, del más nuevo al más viejo, con su proveedor, su estado, su
   fecha, cuántos renglones tiene y cuántos llegaron. Se filtra por estado, por proveedor y por
   «Atrasados», y se busca por proveedor o por producto.
@@ -233,8 +233,8 @@ renglón por renglón y se confirma.
   descuento al pie, se guarda también, como un importe (R2.7). La fecha no puede ser posterior a hoy.
 - **R6.4** **Si el total no da** con la suma de los renglones con su IVA, menos el descuento al pie y
   más «Otros impuestos y percepciones», se avisa en el lugar, con la diferencia, y se guarda igual.
-  Una diferencia de centavos no cuenta. Si pasa el tope que fija un Administrador (06; de arranque,
-  $ 1.000), va además a las anomalías (R12.2). Sin precios en los renglones no hay con qué comparar.
+  Una diferencia de centavos no cuenta. Si pasa el tope que fija un Administrador (06 · R18.1; de
+  arranque, $ 1.000), va además a las anomalías (R12.2). Sin precios en los renglones no hay con qué comparar.
 - **R6.5** **Si primero llega el remito y después la factura,** la factura se une a esa compra: le
   pone sus datos y su deuda (R8.1) y no vuelve a sumar stock. Si la factura trae otras cantidades, se
   ve la diferencia renglón por renglón; el stock cambia solo si se corrige la compra (R10.5). Una
@@ -245,7 +245,7 @@ renglón por renglón y se confirma.
 - **R6.6** **El plazo de pago** de la factura se propone con el de la ficha del proveedor y se cambia
   en cada compra (R8.2).
 - **R6.7** **Las facturas se exportan en una planilla para el contador:** una fila por factura o nota
-  de crédito de un período, con el proveedor y su CUIT (08), el tipo, el número, la fecha, el neto,
+  de crédito de un período, con el proveedor y su CUIT (08 · R2.1), el tipo, el número, la fecha, el neto,
   el IVA por tasa, «Otros impuestos y percepciones», en su columna y fuera de la cuenta del IVA, y el
   total. La baja quien tiene «Ver la deuda con proveedores». Es la misma planilla de compras de
   «Para el contador» (14 · R16.5).
@@ -261,9 +261,9 @@ renglón por renglón y se confirma.
 - **R7.3** **Qué se acepta:** una o varias fotos del mismo comprobante, sacadas con la cámara o
   elegidas de la galería, o el PDF que manda el proveedor. En la computadora, la foto se le pide al
   celular vinculado (03 · R10), una por pedido, o se elige un archivo. Cuántas fotos por comprobante
-  y el tamaño máximo del PDF los fija un Administrador (06; de arranque, 10 fotos y 10 MB).
+  y el tamaño máximo del PDF los fija un Administrador (06 · R18.1; de arranque, 10 fotos y 10 MB).
 - **R7.4** **Lo leído se une al catálogo:** el proveedor, por su CUIT si lo tiene cargado en su
-  ficha (08) y, si no, por su nombre; si no lo tenía, el CUIT leído queda en su ficha al confirmar
+  ficha (08 · R2.1) y, si no, por su nombre; si no lo tenía, el CUIT leído queda en su ficha al confirmar
   la compra. Cada renglón, primero por el
   código del proveedor y después por la descripción. Lo que no se reconoce queda marcado para
   elegirlo a mano o dejarlo «sin producto» (R2.4). Lo que se unió por la descripción queda marcado
@@ -322,8 +322,8 @@ renglón por renglón y se confirma.
   de caja» en la caja abierta, que suma ese efectivo, con la referencia al pago, como pasa con el
   pago de un cliente (13 · R7.9). Lo hace la anulación: no pide el permiso «Ajustar la caja» (14).
 - **R8.13** **No se anula un pago cuyo saldo a favor ya se usó:** si lo que sobró de ese pago ya se
-  aplicó a otra factura (R8.10), se rechaza y se dice a cuál, como con el pago de un cliente (13).
-  Vale igual para una nota de crédito (R9.5).
+  aplicó a otra factura (R8.10), se rechaza y se dice a cuál, como con el pago de un cliente
+  (13 · R7.11). Vale igual para una nota de crédito (R9.5).
 
 ## 9. Las notas de crédito del proveedor
 
@@ -393,7 +393,8 @@ renglón por renglón y se confirma.
   - cada corrección, con el antes y el después;
   - cada anulación, con su motivo y lo que restó;
   - cada pago y cada nota de crédito, con su importe, su medio, las facturas a las que se aplicó y
-    lo que quedó como saldo a favor; y cada uno que se deshace o se anula, con su motivo;
+    lo que quedó como saldo a favor; y cada uno que se deshace o se anula, con su motivo y, si la
+    anulación de una nota de crédito reabre fallados, cuáles (09 · R6.9);
   - cada factura que se une a una o a varias compras recibidas con remito;
   - cada proveedor dado de alta al recibir;
   - cada cambio del plazo de pago de un proveedor;

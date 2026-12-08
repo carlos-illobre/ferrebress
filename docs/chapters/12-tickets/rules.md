@@ -3,7 +3,7 @@
 Avisar desde la aplicación que algo anda mal o pedir una mejora, y seguir qué pasa con el aviso.
 Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación
+**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
 de Carlos.
 
 **Lo que no está acá, y por qué:**
@@ -80,7 +80,8 @@ de Carlos.
 
 - **R3.1** **La captura tapa** todo lo que pide «Ver costos» (los costos, los márgenes, los
   proveedores y los precios que dejan sacarlos, 00 · R9.4) y los datos de clientes (nombre,
-  teléfono, CUIT, DNI, domicilio, correo, nota y saldo). Se tapa siempre, también si quien avisa tiene «Ver costos»: la captura la
+  razón social, teléfono, DNI o CUIT, domicilio, correo, nota y saldo: los datos personales de
+  13 · R12.1, más el saldo). Se tapa siempre, también si quien avisa tiene «Ver costos»: la captura la
   va a ver quien atiende y quien programa.
 - **R3.2** **La persona ve la captura ya tapada antes de mandar,** y la puede quitar. Lo que se
   manda es lo que vio: la captura sin tapar no sale del dispositivo. Vale también para la captura
@@ -198,9 +199,10 @@ de Carlos.
   mensajes quedan. El aviso dice «Ya no se guardan la captura ni las fotos».
 - **R9.2** **Los números de este capítulo** se suman a Administración (06), en el grupo «Mejoras y
   errores», con las reglas de cualquier ajuste para todos (06 · R2):
-  - cuántas fotos puede llevar un aviso: de 0 a 10; de arranque, 3;
-  - a los cuántos días de terminado un aviso se borran su captura y sus fotos: de 1 a 365; de
-    arranque, 90.
+  - cuántas fotos puede llevar un aviso: de arranque, 3;
+  - a los cuántos días de terminado un aviso se borran su captura y sus fotos: de arranque, 90.
+
+  El rango de cada uno está en Administración (06 · R22.1, R22.2).
 
   Valen desde el próximo aviso y desde la próxima vez que se borra.
 - **R9.3** **Los errores sin aviso** (R5) se guardan esos mismos días desde la última vez que

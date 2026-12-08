@@ -79,7 +79,8 @@ capítulo que lo usa.
   un centavo y diez mil pesos). «Sin redondeo» es el paso de un centavo: el peso no tiene fracciones
   de centavo. De arranque, $ 1.000. La dirección no se elige: siempre para arriba.
 - **R3.3** **Dónde se aplica lo dice cada capítulo que calcula un precio** (el catálogo, la venta).
-  El precio que alguien escribe a mano no se redondea.
+  El precio que alguien escribe a mano no se redondea, ni el de un servicio, que es el que está
+  escrito en la lista propia (08 · R14.5; 10 · R7.7).
 - **R3.4** **Cambiar el paso recalcula en ese momento todos los precios de venta guardados.** Antes
   de guardar, se ve cuántos precios cambian y se confirma con «Cambiar 3.412 precios» o se cancela: es
   una de las dos confirmaciones de la pantalla, con la de la cotización del dólar (R14.2), porque
@@ -181,12 +182,12 @@ capítulo que lo usa.
   | Compras (11 · R12.2) | «Precio distinto al de la lista» · «Recibido sin producto» · «El total no da» · «La anulación dejó el stock en 0» |
   | Clientes (13 · R12.2) | «Se pasó del límite de cuenta corriente» · «Venta sin conexión sobre el límite» · «Posible cliente duplicado» |
   | Números del negocio (14 · R17.2) | «Diferencia de caja» · «Diferencia con el posnet o el banco» · «Ventas que llegaron después del cierre», que conserva ese nombre aunque junta también los cobros de cuenta corriente y los movimientos de caja que llegaron después · «La caja no se cerró» |
-  | Sin conexión (15 · R11, R7.6) | «Hecho sin conexión» · la de una hora imposible en algo hecho sin conexión |
+  | Sin conexión (15 · R11, R7.6) | «Hecho sin conexión» · «Hora imposible» |
   | Conteos (16 · R9.3) | «Diferencia grande en un conteo» · «Conteo abierto hace mucho» · «Encontrado sin producto» |
 
   Mejoras y errores (12) y Procesos (17) no suman anomalías. **Una «hora no confirmada» que es
   posible no es una anomalía:** queda solo como marca en Quién hizo qué (05 · R2.2); va a las
-  anomalías solo la hora imposible (15 · R7.6). **Un renglón recibido «sin producto» que
+  anomalías solo la imposible, como «Hora imposible» (15 · R7.6). **Un renglón recibido «sin producto» que
   corresponde a un pedido de cliente hecho por descripción** no suma «Recibido sin producto»
   (11 · R5.15).
 - **R9.9** **«Hecho sin conexión» no se marca «Revisada»: se decide.** Junta, por envío, lo que
@@ -201,7 +202,7 @@ capítulo que lo usa.
   desde «No inventariado» se abre el «Hay N» de ese producto, con «Ajustar stock» (09 · R7.4); desde
   «Posible cliente duplicado», unir los dos clientes (13 · R12.2); desde «Factura sin emitir», cuando
   ARCA ya no acepta la fecha de la factura, quien puede anular esa venta la emite con la fecha del
-  día (10 · R10.7).
+  día (10 · R10.8).
 
 ## 10. Los archivos de las listas
 

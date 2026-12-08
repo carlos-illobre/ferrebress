@@ -345,7 +345,7 @@ la revisión entre capítulos y la aprobación de Carlos.
   el lector, encerrado como cualquiera (R5.10), y lo que devuelve pasa la misma comprobación que
   todos (R5.4).
 - **R10.4** **Si no pasa la comprobación,** se le devuelven los errores a la IA para que corrija el
-  lector, hasta la cantidad de intentos que fija un Administrador (06); de arranque, 3. Si tampoco,
+  lector, hasta la cantidad de intentos que fija un Administrador (06 · R13.5); de arranque, 3. Si tampoco,
   la lista queda «No se pudo leer», con su anomalía (R4.6).
 - **R10.5** **El lector queda guardado,** como un lector más de ese proveedor, «generado por IA»
   (R5.8): las planillas siguientes con ese formato no pasan por la IA ni gastan nada.

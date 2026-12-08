@@ -3,7 +3,7 @@
 Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga. Reglas completas en
 [rules.md](rules.md).
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación
+**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
 de Carlos.
 
 ## Lo decidido hasta ahora

@@ -5,7 +5,7 @@ mercadería, se cuenta. Sirven para explicarle cómo se trabaja a quien empieza 
 vea dónde se puede mejorar. Los dibuja y los cambia la ferretería, en un editor dentro de la
 aplicación.
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación
+**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
 de Carlos.
 
 **Lo que no está acá, y por qué:**
@@ -164,8 +164,10 @@ de Carlos.
 - **R7.2** **Este capítulo no suma anomalías** (06 · R9).
 - **R7.3** **Los números de este capítulo** se suman a Administración (06), en el grupo «Procesos»,
   con las reglas de cualquier ajuste para todos (06 · R2):
-  - cuántos procesos puede haber: de 1 a 500; de arranque, 50;
-  - cuántos pasos y decisiones puede tener un dibujo: de 10 a 300; de arranque, 60.
+  - cuántos procesos puede haber: de arranque, 50;
+  - cuántos pasos y decisiones puede tener un dibujo: de arranque, 60.
+
+  El rango de cada uno está en Administración (06 · R22.3, R22.4).
 
   Bajar un tope no borra nada: lo que ya lo pasa queda, y no deja agregar más.
 

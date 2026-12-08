@@ -4,7 +4,7 @@ Los sectores del local y contar lo que hay en cada uno. Contar es lo que le pone
 primer número de stock y lo que después lo mantiene parecido al estante (09). Tiene que poder
 hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación
+**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
 de Carlos.
 
 **Lo que no está acá, y por qué:**
@@ -143,7 +143,7 @@ de Carlos.
   se pierde. Se confirma antes, diciendo cuántos renglones tiene («Descartar el conteo con sus 34
   renglones»). Los sectores que se pusieron al contar (R3.2) quedan.
 - **R5.5** **Un conteo abierto hace mucho va a las anomalías** (R9.3): pasados los días que fija un
-  Administrador (06) desde que se empezó; de arranque, 7. Se sigue pudiendo contar, cerrar y
+  Administrador (06 · R17.2) desde que se empezó; de arranque, 7. Se sigue pudiendo contar, cerrar y
   descartar.
 
 ## 6. Revisar y cerrar
@@ -204,8 +204,8 @@ de Carlos.
   sector no entran en ningún conteo propuesto.
 - **R7.7** **La letra de cada producto no se ve fuera de Conteos** y no cambia nada más: ni el
   precio, ni el mínimo, ni lo que se compra.
-- **R7.8** **Los números de este capítulo que fija un Administrador** (06; constitución, XIII), con
-  su valor de arranque:
+- **R7.8** **Los números de este capítulo que fija un Administrador** (06 · R17.2, donde está el rango
+  de cada uno; constitución, XIII), con su valor de arranque:
 
   | Ajuste | De arranque |
   |---|---|

@@ -280,10 +280,11 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
     confirmada» (05 · R2.2).
   - **Si además esa hora es imposible** (anterior al último contacto de ese dispositivo con el
     servidor, o posterior a la hora en que llegó), se toma la hora de llegada, con la misma marca,
-    y suma una anomalía (R8.1).
+    y suma la anomalía «Hora imposible» (R8.1; 06 · R9.8), con el dispositivo, la persona, la
+    hora del reloj y la de llegada. Se marca «Revisada».
 - **R7.7** **La factura de una venta hecha sin conexión se emite al volver,** sola, con la fecha de
   la venta (10 · R10.8). Si ARCA ya no acepta esa fecha, va a las anomalías, y desde ahí quien
-  puede anular la venta emite la factura con la fecha del día (10).
+  puede anular la venta emite la factura con la fecha del día (10 · R10.8).
 - **R7.8** **«Salir» con cosas sin mandar** avisa cuántas hay («Tenés 3 cosas sin mandar. Quedan
   guardadas en este dispositivo y se mandan cuando vuelvas a entrar acá con internet.») y deja
   salir. Quedan guardadas y cifradas, y se mandan cuando esa persona vuelve a entrar en ese
@@ -306,7 +307,8 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
     cliente del alta rápida cuyo teléfono ya existía (13); una venta, un cobro de cuenta corriente
     o un retiro, gasto o ingreso de la caja que llega después del cierre de su caja: cuenta en esa
     caja y el cierre queda marcado «con ventas que llegaron después», que es el nombre de la
-    marca también para cobros y movimientos (14); una hora imposible (R7.6).
+    marca también para cobros y movimientos (14); una hora imposible, que suma «Hora imposible»
+    (R7.6).
   - **No pasa:** no se aplica, y queda en la anomalía «Hecho sin conexión» (R11) hasta que alguien
     la acepta o la rechaza.
 - **R8.2** **No pasa:**
@@ -403,8 +405,10 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 - **R13.1** **Los números de la etapa b** se suman a Administración (06), con las reglas de
   cualquier ajuste para todos (06 · R2):
   - las horas para trabajar sin conexión: las de entrar (06 · R11.1; de arranque, 24);
-  - a los cuántos días una copia avisa que está vieja: de 1 a 30; de arranque, 3;
-  - a las cuántas horas de algo sin mandar la luz se pone en rojo: de 1 a 24; de arranque, 4.
+  - a los cuántos días una copia avisa que está vieja: de arranque, 3;
+  - a las cuántas horas de algo sin mandar la luz se pone en rojo: de arranque, 4.
+
+  El rango de cada uno está en Administración (06 · R21).
 
   Cada dispositivo los recibe con su próximo pedido al servidor; uno sin conexión sigue con los
   que tenía (06 · R11.4).

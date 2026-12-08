@@ -15,7 +15,7 @@ duplicados, la historia y buscar con una foto. Cada regla de la etapa c en una l
 
 **Estado:** a1, reglas aprobadas y programadas; a2, las [pantallas](screens.md), aprobadas, en el
 diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantallas escritas (etapa
-1): falta la revisión entre capítulos y la aprobación de Carlos.
+1): falta la aprobación de Carlos.
 
 **Lo que no está acá, y por qué:**
 
@@ -282,7 +282,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   vigente (08 · R13.5) y, si está en dólares, pasado a pesos con la cotización (08 · R15.2). Con el
   mismo costo, queda el de la lista más nueva.
 - **R10.3** **Un costo viejo no cuenta para elegir el más barato:** el que sale de una lista de más
-  días que los que fija un Administrador (06); de arranque, 90. Puede ser un precio que el proveedor
+  días que los que fija un Administrador (06 · R14.4); de arranque, 90. Puede ser un precio que el proveedor
   ya no respeta. Si todos son viejos, se elige el más barato entre todos. La ficha marca cada costo
   viejo con «Lista de hace N días».
 - **R10.4** **Si alguien elige otro proveedor a mano, se respeta,** aunque no sea el más barato. La

@@ -5,7 +5,7 @@ venta. **Es el corazón del mostrador:** todo lo de acá se mide contra el cuade
 (constitución, II). Una venta al contado se arma y se cobra sin tocar nada que el cuaderno no tenga:
 producto, cantidad y precio.
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación
+**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
 de Carlos.
 
 El capítulo está partido por tema. Las reglas llevan una sola numeración (R1 a R19) y los escenarios
@@ -418,7 +418,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   después» (14) y «Hecho sin conexión» (15).
 - **R9.5** **Los números que este capítulo suma a Administración** (constitución, XIII), en un grupo
   «Vender» y otro «Factura». Los cambia quien tiene «Cambiar los ajustes» (06 · R1.4), con las reglas
-  de cualquier ajuste (06 · R2):
+  de cualquier ajuste (06 · R2). El rango de cada uno está en Administración (06 · R15.1, R16.1):
 
   | Ajuste | Qué fija | De arranque |
   |---|---|---|

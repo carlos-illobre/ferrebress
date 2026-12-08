@@ -3,7 +3,7 @@
 Atender sin internet, en dos etapas. Reglas completas en [rules.md](rules.md).
 
 **Estado:** etapa a (entrar sin conexión), aprobada. Etapa b (trabajar sin conexión): reglas y
-pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación de Carlos.
+pantallas escritas (etapa 1); falta la aprobación de Carlos.
 
 ## Cada regla en una línea
 
@@ -64,7 +64,7 @@ pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobaci�
 - **La hora es la del servidor:** la del último contacto más el tiempo que midió el cronómetro del
   dispositivo, que no depende de su reloj. Si el cronómetro no alcanza, va la hora del reloj con
   «hora no confirmada»; si esa hora es imposible (anterior al último contacto o posterior a la
-  llegada), se toma la hora de llegada y suma una anomalía.
+  llegada), se toma la hora de llegada y suma la anomalía «Hora imposible».
 - **Si dos dispositivos tocan lo mismo,** se aplica en el orden de la hora en que se hizo; lo que ya
   no tiene sentido al llegar no se aplica y va a las anomalías, con los dos lados a la vista. Si dos
   corrigen la misma venta, se aplica la primera.

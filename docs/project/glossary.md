@@ -14,6 +14,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 |---|---|---|
 | Producto | Lo que se vende, con su descripción, marca, código de barras y unidad | `product` |
 | Proveedor | Quien le vende a la ferretería | `supplier` |
+| CUIT del proveedor | El CUIT de un proveedor, opcional, en su ficha: lo lee la foto de un comprobante y lo lleva la planilla para el contador | `supplierTaxId` |
 | Lista (de precios) | El archivo que manda un proveedor con sus productos y precios | `priceList` |
 | Lector | Lo que entiende un formato de planilla de un proveedor: recibe las celdas y devuelve los productos. Un proveedor tiene varios | `reader` |
 | Lector automático | El que arma el sistema solo, cuando ningún lector reconoce una planilla | `autoReader` |
@@ -266,6 +267,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Envío | Todo lo que un dispositivo manda junto al volver la conexión | `batch` |
 | En revisión | Lo hecho sin conexión que el servidor no aplicó y espera que alguien lo acepte o lo rechace | `inReview` |
 | Aceptar / rechazar | Aplicar lo que está en revisión, o dejarlo sin efecto | `accept` / `reject` |
+| Hora imposible | La anomalía de algo hecho sin conexión cuya hora del reloj es anterior al último contacto o posterior a la llegada; se toma la hora de llegada | `impossibleTime` |
 | Hora no confirmada | La hora de algo hecho sin conexión que no se pudo calcular con la del servidor y salió del reloj del dispositivo | `unconfirmedTime` |
 
 ## Celular y computadora

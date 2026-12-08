@@ -6,7 +6,7 @@ va el negocio»**: ventas, ganancia, inventario, gastos, compras y lo que hay qu
 los números tienen que entenderse sin saber de contabilidad, y cada uno dice de dónde sale. El
 resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [screens.md](screens.md).
 
-**Estado:** reglas escritas (etapa 1); falta la revisión entre capítulos y la aprobación.
+**Estado:** reglas escritas (etapa 1); falta la aprobación.
 
 **Lo que no está acá, y por qué:**
 
@@ -133,7 +133,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   «Da justo».
 - **R4.5** **Si hay diferencia, se puede volver a contar** antes de guardar, las veces que haga
   falta. Vale el último recuento, y en el cierre queda cuántas veces se contó y qué dio cada vez.
-- **R4.6** **Una diferencia hasta el tope** que fija Administración (06), de arranque $ 1.000, se
+- **R4.6** **Una diferencia hasta el tope** que fija Administración (06 · R20.1), de arranque $ 1.000, se
   guarda sin más. Si lo pasa, sobrante o faltante, se guarda igual y va a las anomalías (R17.2). El
   cierre nunca se frena por una diferencia.
 - **R4.7** **La nota de la diferencia** se puede escribir siempre y nunca es obligatoria.
@@ -144,7 +144,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 ## 5. El fondo para el cambio
 
 - **R5.1** **Al cerrar se dice cuánto efectivo queda en el cajón;** lo que se saca es lo contado
-  menos eso, y se calcula solo. De arranque se propone dejar el fondo que fija Administración (06),
+  menos eso, y se calcula solo. De arranque se propone dejar el fondo que fija Administración (06 · R20.1),
   cuyo valor de arranque es $ 0; si lo contado no llega al fondo, se propone dejar todo.
 - **R5.2** **Lo que queda es el punto de partida de la caja siguiente** (R2.4).
 - **R5.3** **No se puede dejar más de lo contado** ni un importe negativo.
@@ -188,7 +188,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   entra en la caja abierta.
 - **R7.5** **Una caja que no se cerró el día anterior** se ve en la pantalla de la caja: «La caja no
   se cerró desde el martes 3». Se cierra todo junto, en un solo cierre. Si pasan sin cerrar los días
-  que fija Administración (06), de arranque 2, va a las anomalías (R17.2).
+  que fija Administración (06 · R20.1), de arranque 2, va a las anomalías (R17.2).
 - **R7.6** **Mientras la caja de un día no se cerró,** sus ventas se siguen pudiendo corregir (10).
 - **R7.7** **Un cobro de cuenta corriente, un retiro, un gasto o un ingreso hechos sin conexión que
   llegan después del cierre de su caja** siguen la regla de las ventas (R7.4): cuentan en la caja
@@ -335,7 +335,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   acceso a verlos. Los fallados no son stock (09).
 - **R13.3** **El dinero invertido** se ve en total, por proveedor y por marca, de mayor a menor.
 - **R13.4** **Lo que no rota:** los productos con stock y sin ninguna venta en los días que fija
-  Administración (06), de arranque 90, ordenados por lo que vale lo parado, con la cantidad y la
+  Administración (06 · R20.1), de arranque 90, ordenados por lo que vale lo parado, con la cantidad y la
   fecha de su última venta. Quien tiene «Ver cómo va el negocio» sin «Ver la ganancia» ve la lista
   en ese orden, sin los importes.
 
@@ -391,7 +391,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R16.5** **Se bajan dos planillas,** la de ventas y la de compras, con una fila por comprobante:
   fecha, tipo, número, cliente o proveedor con su CUIT, neto, IVA por tasa y total; la de compras,
   además, «Otros impuestos y percepciones» en su columna. El CUIT del proveedor es el de su ficha
-  (08). La de compras es la misma planilla que se baja en Compras (11 · R6.7): hay una sola, con los
+  (08 · R2.1). La de compras es la misma planilla que se baja en Compras (11 · R6.7): hay una sola, con los
   mismos comprobantes y los mismos números, y se baja con «Ver la deuda con proveedores» (R9.10).
 
 ## 17. Quién hizo qué y las anomalías

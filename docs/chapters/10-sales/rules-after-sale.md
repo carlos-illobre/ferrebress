@@ -138,7 +138,7 @@ es la del capítulo.
   listan en el cierre de caja (14). De una venta pagada con varios medios, quien devuelve elige con
   cuál, sin pasarse de lo pagado con cada uno menos lo ya reintegrado; se propone el efectivo. El
   mismo tilde lleva el pago de una cuenta corriente con un medio electrónico que se anula después
-  del cierre (13 · R7).
+  del cierre (13 · R7.9).
 - **R15.8** **En una venta en cuenta corriente,** lo que baja, baja la deuda del cliente. Si ya no
   hay deuda que bajar, queda saldo a favor, o reintegro en efectivo si el cliente lo pide.
 - **R15.9** **El saldo a favor** queda siempre en la ficha de un cliente (13). Si la venta no tiene
