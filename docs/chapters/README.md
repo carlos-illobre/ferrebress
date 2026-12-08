@@ -27,11 +27,11 @@ se dejó y qué propone mejorar (constitución, paso 1).
 | 09 · Stock ([`09-stock`](09-stock/summary.md)) | Cuánto hay, correcciones y anomalías de stock | En análisis (etapa 1): lo decidido, en su resumen |
 | 10 · Vender ([`10-sales`](10-sales/summary.md)) | Vender, cobrar, ventas del día, corregir, anular, cambio, consultas no satisfechas | En análisis (etapa 1): lo decidido y lo que falta, en su resumen |
 | 11 · Compras ([`11-purchases`](11-purchases/summary.md)) | Ingreso de mercadería y pedidos a proveedores | En análisis (etapa 1): lo decidido, en su resumen |
-| 12 · Mejoras y errores (`12-tickets`) | Avisar de un error o pedir una mejora | Por escribir |
+| 12 · Mejoras y errores ([`12-tickets`](12-tickets/summary.md)) | Avisar de un error o pedir una mejora | En análisis (etapa 1): lo decidido, en su resumen |
 | 13 · Clientes ([`13-customers`](13-customers/summary.md)) | Clientes importantes y cuenta corriente | En análisis (etapa 1): lo decidido, en su resumen |
 | 14 · Números del negocio ([`14-business-overview`](14-business-overview/summary.md)) | Ventas, compras, inventario y cierre de caja | En análisis (etapa 1): lo decidido, en su resumen |
-| 15 · Sin conexión ([`15-offline`](15-offline/summary.md)) | Atender sin internet y lo que llega de alguien dado de baja | Etapa a (entrar sin conexión): Carlos la probó y anda, falta el manual; etapa b: por escribir |
-| 16 · Conteos (`16-stock-counts`) | Contar por sector | Por escribir |
+| 15 · Sin conexión ([`15-offline`](15-offline/summary.md)) | Atender sin internet y lo que llega de alguien dado de baja | Etapa a (entrar sin conexión): Carlos la probó y anda, falta el manual; etapa b: en análisis (etapa 1), lo decidido en su resumen |
+| 16 · Conteos ([`16-stock-counts`](16-stock-counts/summary.md)) | Contar por sector | En análisis (etapa 1): lo decidido, en su resumen |
 | 17 · Procesos (`17-processes`) | Los procesos del negocio, dibujados | Por escribir |
 
 Qué funciona sin internet y qué no, en toda la aplicación: [what-needs-internet.md](what-needs-internet.md).

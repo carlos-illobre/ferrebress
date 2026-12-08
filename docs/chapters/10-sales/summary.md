@@ -243,7 +243,7 @@ y las pantallas.
 
 - **Buscar sin conexión:** el dispositivo que habilitó trabajar sin conexión guarda una copia del
   catálogo sin costos (descripción, código y precio) y la pone al día solo cuando algo cambia. La
-  copia se baja solo por Wi-Fi, nunca con datos móviles.
+  copia se baja sola solo por Wi-Fi; con datos móviles, solo si la persona lo pide (15).
 - **Una venta hecha sin conexión** se acepta con el precio cobrado; va a las anomalías solo si la
   diferencia con el precio del servidor pasa un porcentaje que fija Administración (06), o si quedó
   debajo del costo.

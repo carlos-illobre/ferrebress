@@ -2,8 +2,8 @@
 
 Atender sin internet, en dos etapas. Reglas completas en [rules.md](rules.md).
 
-**Estado:** etapa a (entrar sin conexión), aprobada. La etapa b (trabajar sin conexión) se
-escribe después de Vender y Compras; lo que ya decidió Carlos está en el roadmap (T110).
+**Estado:** etapa a (entrar sin conexión), aprobada. Etapa b (trabajar sin conexión), en análisis
+(etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios y las pantallas.
 
 ## Cada regla en una línea
 
@@ -17,6 +17,73 @@ escribe después de Vender y Compras; lo que ya decidió Carlos está en el road
   otro dispositivo (R2).
 - **Al volver la conexión:** el servidor revisa la prueba de la huella; si pasa, se sigue sin volver
   a entrar; si no, aparece la entrada encima, sin perder nada (R3).
+
+## Lo decidido de la etapa b: trabajar sin conexión
+
+### Qué se puede hacer
+
+- **Sin conexión se puede** vender, anular, corregir, cambiar y vender en cuenta corriente (10);
+  cobrar pagos de clientes y el alta rápida (13); anotar retiros, gastos e ingresos de la caja (14);
+  recibir mercadería a mano (11); contar (16); y mandar un aviso de error o mejora (12).
+- **Necesita conexión** todo lo demás: ajustar stock (09), cerrar la caja (14), pedidos, pagos a
+  proveedores y la foto de un comprobante (11), cambiar datos de clientes (13), presupuestos y
+  pedidos de clientes (10), y empezar o cerrar un conteo (16).
+- **Hasta el tope de horas** que fija Administración (06) desde el último contacto con el servidor, de
+  arranque 24; pasado eso, solo se ve (10).
+- **La computadora también puede tener «Trabajar sin conexión»,** con el mismo permiso: no para entrar
+  sin conexión, que sigue siendo solo con la huella del celular, sino para seguir con la sesión ya
+  abierta, con las mismas reglas y el mismo tope.
+
+### Lo que se guarda en el dispositivo
+
+- **La copia del catálogo,** sin costos, con el stock de ese momento; muestra de cuándo es (10, 09).
+  Se baja sola solo por Wi-Fi. Pasados los días que fija Administración (06), de arranque 3, avisa de
+  cuándo es y ofrece «Ponerla al día con datos», que dice cuánto va a bajar.
+- **De los clientes activos:** nombre, teléfono, CUIT y condición frente al IVA, saldo, límite,
+  descuento y la marca «atrasado». Sin domicilio, correo, notas ni compras.
+- **Las fotos de los productos no se guardan:** se ven solo las que el dispositivo ya había mostrado.
+- **Va cifrado** con una clave que solo da la huella. Un celular que no puede cifrar así no puede
+  prender «Trabajar sin conexión», y dice por qué.
+- **Si la copia no entra en el dispositivo,** no se baja y avisa; se sigue con la que había.
+- **Al apagar la opción, dar de baja la cuenta o denunciar el celular perdido,** las copias del
+  catálogo y de los clientes se borran del dispositivo apenas este se entera. Lo que estaba sin
+  mandar no se borra: se manda, y va a las anomalías si corresponde.
+- **Perder lo no enviado** (el celular roto o borrado) es un riesgo aceptado.
+
+### Mandar lo hecho
+
+- **Sale solo, apenas vuelve la conexión,** también con datos móviles, en el orden en que se hizo.
+- **El servidor no frena, revisa:** lo que pasa se aplica tal cual, con los precios que puso quien
+  vendió; lo que no pasa va a las anomalías. La factura de una venta se emite al volver, con la fecha
+  de la venta (10).
+- **Vale la hora del celular,** con la regla de la etapa a. Si es imposible (anterior al último
+  contacto o posterior a la llegada), se toma la hora de llegada y va a las anomalías.
+- **Si dos dispositivos tocan lo mismo,** se aplica en el orden de la hora en que se hizo; lo que ya
+  no tiene sentido al llegar no se aplica y va a las anomalías, con los dos lados a la vista.
+- **Lo hecho por alguien dado de baja,** o desde un celular denunciado, queda sin aplicar hasta que un
+  Administrador lo acepta o lo rechaza, de a uno o todo el envío junto. Lo aceptado se aplica y se
+  factura en ese momento, con la fecha de la venta.
+- **«Salir» con cosas sin mandar** avisa cuántas hay y deja salir: quedan guardadas y cifradas, y se
+  mandan cuando esa persona vuelve a entrar en ese dispositivo con conexión. Lo mismo si la sesión
+  vence.
+
+### Lo que ve la persona
+
+- **La luz de conexión** dice cuánto hay por enviar (00). En «Ventas del día» y en la caja, las ventas
+  propias sin mandar llevan la marca «Sin mandar»; lo de los demás se ve como estaba en el último
+  contacto, con su hora.
+- **Si algo lleva sin mandarse** más de las horas que fija Administración (06), de arranque 4, la luz
+  se pone en rojo y pide buscar internet.
+- **Cuando un Administrador rechaza algo,** quien lo hizo ve, la próxima vez que abre, un aviso que no
+  se va solo: qué fue, por qué no pasó y qué hizo el sistema. Lo aceptado no avisa.
+
+### Anomalías (06) y Quién hizo qué (05)
+
+- **«Hecho sin conexión»** es un tipo propio de anomalía, agrupado por envío (dispositivo, persona,
+  hora del celular y hora de llegada). Cada cosa dice por qué no pasó y tiene «Aceptar» y «Rechazar»,
+  sueltos o para todo el envío. Rechazar ajusta el stock o deja la diferencia de caja.
+- **Cada acción hecha sin conexión** lleva esa marca, con la hora del dispositivo y la de llegada;
+  aceptar o rechazar se anota con quién lo hizo.
 
 ## Lo que falta decidir
 
