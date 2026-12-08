@@ -1,5 +1,5 @@
-/* Catálogo → Duplicados (07 · pantalla 3, R11). «Es el mismo» abre Unir (merge.js); al unir se va a la
-   ficha del unido en Productos (R12.11). Estados por la dirección: ?ai=ok|cap|nokey|credit|down|off,
+/* Catálogo → Duplicados (07 · pantalla 3, R11). «Es el mismo» abre Unir (merge.js); al unir se queda en
+   la cola y sigue con la próxima, con «Ver la ficha» y «Deshacer» en la tostada (R12.11). Estados por la dirección: ?ai=ok|cap|nokey|credit|down|off,
    ?dups=none (sin sugerencias), ?search=other (otra persona ya está buscando), ?race=1 (la primera
    respuesta llega tarde: «Ya la resolvió otra persona»), ?merge=applying (no se puede unir ahora). */
 (function () {
@@ -171,7 +171,12 @@
     var s = current(); if (!s || FB.offline()) return;
     if (raced(s)) return;
     if (kind === "same") {
-      FB.openMerge({ a: s.a, b: s.b, go: "dups" });
+      // Se queda en la cola y sigue con la próxima sugerencia (07 · R12.11)
+      var nxm = nextAfter(s.id), ix = SUGG.indexOf(s);
+      FB.openMerge({ a: s.a, b: s.b,
+        onDone: function () { SUGG.splice(SUGG.indexOf(s), 1); S.sel = nxm; renderList(); markSel(); },
+        onUndo: function () { if (SUGG.indexOf(s) < 0) SUGG.splice(ix, 0, s); S.sel = s.id; renderList(); markSel(); },
+        undoText: "Quedaron separados: la sugerencia volvió a la lista" });
       return;
     }
     var nx = nextAfter(s.id);

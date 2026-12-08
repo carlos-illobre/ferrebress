@@ -11,16 +11,22 @@
   var BILLS = [20000, 10000, 2000, 1000, 500, 200, 100, 50, 20, 10];
   var COINS = [10, 5, 2, 1];
   var STEPS = [["Contar", "Lo que hay en el cajón"], ["Ver la diferencia", "Contra lo esperado"], ["El fondo", "Lo que queda para el cambio"], ["Medios electrónicos", "Tarjetas, transferencias y más"], ["Guardar", "Y queda el resumen"]];
+  // Sin conexión (14 · R4.10, pantalla 3): solo contar, el fondo y guardar. Lo esperado, la diferencia y los
+  // medios dependen de lo que cobraron los demás: se ven cuando el cierre llega al servidor.
+  var OFF = false;
+  function seq() { return OFF ? [1, 3, 5] : [1, 2, 3, 4, 5]; }
+  function nextOf(n, d) { var s = seq(), i = s.indexOf(n); return s[Math.max(0, Math.min(s.length - 1, i + d))]; }
 
   function expected() { return C.expected(); }
   function diff() { return S.counted - expected(); }
   function M(n) { return FB.money(n); }
 
   function stepper() {
-    return '<ol class="steps">' + STEPS.map(function (s, i) {
-      var n = i + 1, cls = n < S.step ? "is-done" : n === S.step ? "is-current" : "";
-      return '<li class="' + cls + '" data-step="' + n + '"><span class="n">' + (n < S.step ? FB.icon("check", "icon-s") : n) + '</span><span class="tx">' + s[0] + "<small>" + s[1] + "</small></span></li>";
-    }).join("") + '<li class="cut" style="display:block">' + FB.icon("clock", "icon-s") + " Corte: hoy, " + CUT + ". Lo que se cobre mientras contás ya es de la caja siguiente.</li></ol>";
+    return '<ol class="steps">' + seq().map(function (n, i) {
+      var s = STEPS[n - 1], cls = n < S.step ? "is-done" : n === S.step ? "is-current" : "";
+      return '<li class="' + cls + '" data-step="' + n + '"><span class="n">' + (n < S.step ? FB.icon("check", "icon-s") : i + 1) + '</span><span class="tx">' + s[0] + "<small>" + (OFF && n === 5 ? "Queda «Sin mandar»" : s[1]) + "</small></span></li>";
+    }).join("") + '<li class="cut" style="display:block">' + FB.icon("clock", "icon-s") + " Corte: hoy, " + CUT + ". Lo que se cobre mientras contás ya es de la caja siguiente." +
+      (OFF ? "<br>" + FB.icon("wifi-off", "icon-s") + " Sin conexión: lo esperado y la diferencia se ven cuando vuelva." : "") + "</li></ol>";
   }
 
   /* ---------- 1 · Contar ---------- */
@@ -147,6 +153,16 @@
     var d = diff(), pc = C.parseAmount(S.posnet), bk = C.parseAmount(S.bank);
     var pendLeft = C.PENDING_REFUNDS.filter(function (p, i) { return !S.ticks[i]; }).length;
     var f = function (l, v) { return '<div class="fig"><span>' + l + '</span><span class="v">' + v + "</span></div>"; };
+    if (OFF) return "<h2>Guardar el cierre</h2>" +
+      '<p class="lead">Revisá y guardá. Sin conexión, el cierre queda «Sin mandar» y sale solo cuando vuelva internet.</p>' +
+      '<div class="figs save-list" style="padding:0">' +
+      f("Contado", '<span class="num">' + M(S.counted) + "</span>") +
+      f("Lo esperado y la diferencia", '<span class="t-muted">Se ven al volver la conexión</span>') +
+      f("Queda en el cajón", '<span class="num">' + M(S.left) + "</span>") +
+      f("Se saca al cerrar", '<span class="num">' + M(S.counted - S.left) + "</span>") +
+      f("Nota", S.note ? "«" + FB.esc(S.note.length > 40 ? S.note.slice(0, 40) + "…" : S.note) + "»" : '<span class="t-muted">Sin nota</span>') +
+      f("Cierra", FB.person().name + " · hoy " + CUT) + "</div>" +
+      '<div class="notice" style="margin-top:16px;max-width:760px">' + FB.icon("cloud-off", "icon") + '<span class="grow">Al llegar, se calculan lo esperado y la diferencia, y te avisa con el resumen. Mientras está «Sin mandar», la caja no figura como «no se cerró».</span></div>';
     return "<h2>Guardar el cierre</h2>" +
       '<p class="lead">Revisá y guardá. Un cierre guardado no se cambia: si algo quedó mal contado, se corrige después con un «Ajuste de caja».</p>' +
       '<div class="figs save-list" style="padding:0">' +
@@ -162,14 +178,36 @@
   }
 
   /* ---------- Guardado: el resumen (pantalla 5) ---------- */
+  function savedOffline() {
+    var c = S.saved;
+    var f = function (l, v) { return '<div class="fig"><span>' + l + '</span><span class="v">' + v + "</span></div>"; };
+    return '<div class="saved-head"><span class="badge">' + FB.icon("cloud-off", "icon-l") + '</span><div><h2>Cerraste la caja · <span class="pill urgent">' + FB.icon("cloud-off", "icon-s") + 'Sin mandar</span></h2><p>Hoy, martes 8, ' + CUT + " · cerró " + c.who + " · cubre desde " + c.from + '</p></div><span class="spacer"></span>' +
+      '<button class="btn btn-dark" data-act="back" data-key="C">' + FB.icon("banknote", "icon-s") + "Volver a la caja</button></div>" +
+      '<div class="notice" style="margin:16px 0;max-width:760px">' + FB.icon("wifi-off", "icon") + '<span class="grow"><b>Lo esperado y la diferencia se ven cuando vuelva la conexión.</b> El cierre sale solo; al llegar queda su resumen y te avisa. Si otra persona cerró esta caja antes, vale la primera que llegó.</span></div>' +
+      '<div class="card" style="max-width:560px"><div class="card-body figs save-list">' +
+      f("Contado", '<span class="num">' + M(c.counted) + "</span>") +
+      f("Queda en el cajón", '<span class="num">' + M(c.left) + "</span>") +
+      f("Se saca al cerrar", '<span class="num">' + M(c.out) + "</span>") +
+      f("Lo esperado", '<span class="t-muted">Al volver la conexión</span>') +
+      f("La diferencia", '<span class="t-muted">Al volver la conexión</span>') + "</div></div>";
+  }
   function saved() {
     var c = S.saved;
+    if (c.unsent) return savedOffline();
     var people = C.BY_PERSON;
     return '<div class="saved-head"><span class="badge">' + FB.icon("circle-check", "icon-l") + '</span><div><h2>Cerraste la caja</h2><p>Hoy, martes 8, ' + CUT + " · cerró " + c.who + " · cubre desde " + c.from + '</p></div><span class="spacer"></span>' +
       '<button class="btn" data-act="send" data-key="W">' + FB.icon("message-circle", "icon-s") + 'Enviar por WhatsApp</button><button class="btn btn-dark" data-act="back" data-key="C">' + FB.icon("banknote", "icon-s") + "Volver a la caja</button></div>" +
       C.closingHtml(c, { groups: C.groups(C.MOVS), elec: C.ELEC, other: C.OTHER, people: people, pending: C.PENDING_REFUNDS.filter(function (p, i) { return !S.ticks[i]; }), voided: C.MOVS.filter(function (x) { return x.voided; }).length, layout: "page" });
   }
   function save(btn) {
+    if (OFF) {
+      FB.busy(btn, 500, "Guardando en este dispositivo…", function () {
+        S.saved = { id: "new", unsent: true, date: "2026-12-08", time: CUT, who: FB.person().name, from: C.dayLabel(C.START.day) + ", " + C.START.time, counted: S.counted, note: S.note.trim(), left: S.left, out: S.counted - S.left };
+        S.step = 6; render();
+        FB.toast("Guardaste el cierre · queda «Sin mandar» hasta que vuelva la conexión", { ok: true });
+      });
+      return;
+    }
     if (q.get("race") === "other") {
       FB.busy(btn, 900, "Guardando…", function () {
         var d = FB.dialog({ size: "sm", icon: "lock", tone: "urgent", title: "La caja ya se cerró", subtitle: "Marcos Paz la cerró hoy a las 11:41",
@@ -199,14 +237,15 @@
     if (S.step === 6) return "";
     var back = S.step === 1 ? '<button class="btn btn-plain" data-act="exit">Salir sin cerrar <span class="hint">Esc</span></button>' : '<button class="btn btn-plain" data-act="prev">' + FB.icon("arrow-left", "icon-s") + 'Volver <span class="hint">Esc</span></button>';
     var next = S.step === 5 ? '<button class="btn btn-primary lg" data-act="save">' + FB.icon("lock", "icon") + 'Guardar el cierre <span class="hint">Enter</span></button>'
-      : '<button class="btn btn-primary" data-act="next">' + (S.step === 1 ? "Ver la diferencia" : S.step === 2 ? "Seguir con el fondo" : S.step === 3 ? "Seguir con los medios" : "Seguir") + ' <span class="hint">Enter</span></button>';
-    return '<div class="close-foot">' + back + '<span class="t-detail" style="flex:1;text-align:center">Paso ' + S.step + " de 5</span>" + next + "</div>";
+      : '<button class="btn btn-primary" data-act="next">' + (S.step === 1 ? (OFF ? "Seguir con el fondo" : "Ver la diferencia") : S.step === 2 ? "Seguir con el fondo" : S.step === 3 && !OFF ? "Seguir con los medios" : "Seguir") + ' <span class="hint">Enter</span></button>';
+    return '<div class="close-foot">' + back + '<span class="t-detail" style="flex:1;text-align:center">Paso ' + (seq().indexOf(S.step) + 1) + " de " + seq().length + "</span>" + next + "</div>";
   }
   function render() {
     var section = FB.$(".screen");
     if (S.step === 6) {
       section.innerHTML = '<div class="step-in">' + saved() + "</div>";
       FB.decorate(section);
+      if (S.saved.unsent) { FB.$('[data-act="back"]', section).addEventListener("click", function () { location.href = "../cash-register/index.html?since=unsent"; }); return; }
       FB.$('[data-act="send"]', section).addEventListener("click", function () { C.sendSummary(S.saved); });
       FB.$('[data-act="back"]', section).addEventListener("click", function () { FB.go("cash-register"); });
       var ex = FB.$('[data-act="explain-closing"]', section); if (ex) ex.addEventListener("click", function () { C.explainClosing(ex, S.saved, C.groups(C.MOVS)); });
@@ -221,7 +260,7 @@
     FB.$$(".steps li.is-done", section).forEach(function (li) { li.addEventListener("click", function () { go(+li.dataset.step); }); });
     var b;
     if ((b = FB.$('[data-act="exit"]', section))) b.addEventListener("click", exit);
-    if ((b = FB.$('[data-act="prev"]', section))) b.addEventListener("click", function () { go(S.step - 1); });
+    if ((b = FB.$('[data-act="prev"]', section))) b.addEventListener("click", function () { go(nextOf(S.step, -1)); });
     if ((b = FB.$('[data-act="next"]', section))) b.addEventListener("click", next);
     if ((b = FB.$('[data-act="save"]', section))) { b.addEventListener("click", function () { save(b); }); setTimeout(function () { b.focus(); }, 30); }
   }
@@ -230,7 +269,7 @@
     var root = FB.$(".close-body");
     if (S.step === 1 && !check1(root)) return;
     if (S.step === 3 && !check3(root)) return;
-    go(S.step + 1);
+    go(nextOf(S.step, 1));
   }
   function exit() {
     if (S.counted == null) { FB.go("cash-register"); return; }
@@ -243,10 +282,12 @@
 
   document.addEventListener("fb:ready", function () {
     C.addPermState();
+    FB.addState({ id: "close-offline", label: "Cerrar sin conexión", value: FB.offline() ? "1" : "0", options: [["0", "Con conexión: los cinco pasos"], ["1", "Sin conexión: contar, el fondo y guardar (R4.10)"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("conn", v === "1" ? "offline" : "online"); location.href = u.toString(); } });
     FB.addState({ id: "close-race", label: "Mientras contás", value: q.get("race") || "none", options: [["none", "Nadie más cierra"], ["other", "Otra persona cierra antes (R4.8)"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("race", v); location.href = u.toString(); } });
     if (FB.person().perms !== "*") { FB.noPermission(FB.$(".screen"), { screen: "Cerrar la caja", permission: "Cerrar la caja" }); return; }
     if (!C.can("close")) { FB.noPermission(FB.$(".screen"), { screen: "Cerrar la caja", permission: "Cerrar la caja" }); return; }
-    if (FB.offline()) { FB.$(".screen").innerHTML = '<div class="empty"><div class="badge">' + FB.icon("wifi-off", "icon-xl") + '</div><div class="t-section">Cerrar la caja necesita conexión</div><p>Cuando vuelva internet, cerrala desde la caja. Mientras tanto se sigue vendiendo.</p><button class="btn" data-go="cash-register">Volver a la caja</button></div>'; return; }
+    OFF = FB.offline() && FB.state.conn !== "nowork";
+    if (FB.offline() && !OFF) { FB.$(".screen").innerHTML = '<div class="empty"><div class="badge">' + FB.icon("wifi-off", "icon-xl") + '</div><div class="t-section">Este dispositivo no cierra sin conexión</div><p>No tiene «Trabajar sin conexión». Cuando vuelva internet, cerrala desde la caja. Mientras tanto se sigue vendiendo.</p><button class="btn" data-go="cash-register">Volver a la caja</button></div>'; return; }
     // Para la captura: ?step=2&counted=116300 abre directo un paso
     if (q.get("counted")) { S.counted = +q.get("counted"); S.recounts = [S.counted]; S.left = Math.min(C.FUND, S.counted); }
     if (q.get("step") && S.counted != null) S.step = +q.get("step");
@@ -260,7 +301,7 @@
         if (S.step === 5) { save(FB.$('[data-act="save"]')); return true; }
         next(); return true;
       }
-      if (e.key === "Escape") { if (S.step === 1) exit(); else go(S.step - 1); return true; }
+      if (e.key === "Escape") { if (S.step === 1) exit(); else go(nextOf(S.step, -1)); return true; }
       // Tab recorre los billetes de la ayuda: es el orden natural de los campos
       return false;
     };

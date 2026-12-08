@@ -38,7 +38,7 @@ pide nada a internet. El esqueleto:
 | `data-title` | El título grande de la cabecera. Si falta, el nombre de la pestaña. |
 | `data-crumb="Clientes\|customers"` | La miga de arriba del título, en pantallas que se abren desde otra (una ficha). |
 | `data-perm`, `data-perm-name` | Sin ese permiso, la pantalla se reemplaza por «Sin permiso» (02 · R7.7) y no sale `fb:ready`: el código de la pantalla no corre. Varios separados por coma quieren decir «cualquiera de estos» (`data-perm="countStock,adjustStock"`). El nombre del permiso sale solo del catálogo si falta `data-perm-name`. |
-| `data-offline="works"` | La pantalla anda sin conexión (15). Sin él, sin conexión se pone gris con «Reintentar» (00 · R4.4). |
+| `data-offline="works"` | La pantalla anda sin conexión (15) y ella misma pone gris lo que no anda. Sin él, sin conexión se ponen grises la pantalla y sus botones, con «Reintentar»; el menú y las pestañas siguen, porque llevan a pantallas que pueden andar (00 · R4.4). |
 | `data-frame="none"` | Sin marco (el muestrario). |
 
 El marco (`frame.js`) arma el menú, la cabecera (título + lo de `#header-actions`), las pestañas, y
@@ -259,6 +259,11 @@ todos, están juntas en `review.md`.
 - Estados: `?inv=emitida|pendiente|rechazada`, `?docs=one|many`.
 
 ## 7. Reglas que no ayudan al diseño
+
+Los ocho choques entre reglas de `review.md` (F1 y F2, Alt E, una tecla por grupo en
+Administración, el salto al subir una lista, el gris sin conexión, el conteo a ciegas, cerrar la
+caja sin conexión y quedarse en Duplicados al unir) ya los resolvió Carlos: las reglas los dicen y
+la maqueta los muestra. Lo que sigue es lo que quedó de la primera vuelta.
 
 - **«F2 cobra»** (lenguaje visual) **choca con «sin teclas de función»** (00 · R2.8). Se siguió el
   análisis: Cobrar es Alt C y Enter con la caja vacía. Habría que sacar F2 del lenguaje visual.

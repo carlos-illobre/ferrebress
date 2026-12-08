@@ -53,8 +53,8 @@
     }
     var acts = "";
     if (C.can("move")) acts += '<div class="trio"><button class="btn" data-mv="withdrawal" data-key="R">' + FB.icon("log-out", "icon-s") + 'Retiro</button><button class="btn" data-mv="expense" data-key="G">' + FB.icon("wallet", "icon-s") + 'Gasto</button><button class="btn" data-mv="income" data-key="I">' + FB.icon("log-in", "icon-s") + "Ingreso</button></div>";
-    if (C.can("close")) acts += '<button class="btn btn-primary lg block" data-act="close" data-key="C"' + (off ? " disabled" : "") + ">" + FB.icon("lock", "icon") + "Cerrar la caja</button>" +
-      '<div class="why">' + (off ? "Cerrar la caja necesita conexión" : "Se cuenta a ciegas, sin ver lo esperado") + "</div>";
+    if (C.can("close")) acts += '<button class="btn btn-primary lg block" data-act="close" data-key="C">' + FB.icon("lock", "icon") + "Cerrar la caja</button>" +
+      '<div class="why">' + (off ? "Sin conexión se cierra igual: lo esperado y la diferencia se ven al volver (R4.10)" : "Se cuenta a ciegas, sin ver lo esperado") + "</div>";
     if (C.can("adjust")) acts += '<button class="btn btn-soft block" data-act="adjust" data-key="J"' + (off ? " disabled" : "") + ">" + FB.icon("scale", "icon-s") + "Ajuste de caja</button>" + (off ? '<div class="why">El ajuste necesita conexión</div>' : "");
     acts = acts ? '<div class="card cash-actions">' + acts + "</div>" : "";
     return html.indexOf("@@ACTS@@") >= 0 ? html.replace("@@ACTS@@", acts) : html + acts;
@@ -63,13 +63,17 @@
     var section = FB.$(".screen");
     var since = C.since === "old"
       ? ""
+      : C.since === "unsent"
+      ? '<span class="since">' + FB.icon("clock", "icon-s") + "Abierta desde el cierre de <b>" + C.dayLabel(C.START.day) + ", " + C.START.time + '</b> · <span class="pill urgent sm">' + FB.icon("cloud-off", "icon-s") + "Sin mandar</span></span>"
       : '<span class="since">' + FB.icon("clock", "icon-s") + "Abierta desde el último cierre: <b>" + C.dayLabel(C.START.day) + ", " + C.START.time + "</b> · lo cerró " + C.START.who + "</span>";
     var people = C.MOVS.map(function (x) { return x.who; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
     var types = Object.keys(C.TYPES).filter(function (t) { return (C.can("view") || C.TYPES[t].own && t !== "adjust") && C.MOVS.some(function (x) { return x.type === t; }); });
-    var offNote = FB.offline() && FB.state.conn !== "nowork" ? '<div class="offline-banner amber" style="margin:0 0 12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · lo que anotes queda «Sin mandar» y sale solo al volver. Lo de los demás, como estaba a las 11:32. Cerrar, anular y ajustar necesitan conexión.</span></div>' : "";
+    var offNote = FB.offline() && FB.state.conn !== "nowork" ? '<div class="offline-banner amber" style="margin:0 0 12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · lo que anotes queda «Sin mandar» y sale solo al volver. Lo de los demás, como estaba a las 11:32. Cerrar se puede; anular y ajustar necesitan conexión.</span></div>' : "";
     section.innerHTML = C.topHtml("open", since + '<span class="spacer"></span>') + offNote +
       (C.since === "old" ? '<div class="notice urgent" style="margin-bottom:12px">' + FB.icon("triangle-alert", "icon") + '<span class="grow"><b>La caja no se cerró desde el jueves 3</b> (20:10, Marcos Paz). Se cierra todo junto, en un solo cierre. Ya quedó en Anomalías.</span></div>' : "") +
-      '<div class="cash' + (C.since === "old" || offNote ? " with-notice" : "") + '"><div class="cash-list"><div class="cash-list-head"><h3>' + (C.can("view") ? "Los movimientos" : "Retiros, gastos e ingresos") + "</h3>" +
+      // Un cierre hecho sin conexión: mientras no llega, la caja no figura como «no se cerró» (14 · R4.10, R7.5)
+      (C.since === "unsent" ? '<div class="notice" style="margin-bottom:12px">' + FB.icon("cloud-off", "icon") + '<span class="grow"><b>El cierre de ' + C.dayLabel(C.START.day) + ", " + C.START.time + " (" + C.START.who + ") está «Sin mandar»:</b> se hizo sin conexión y sale solo cuando vuelva. Lo esperado y la diferencia se ven al llegar.</span></div>" : "") +
+      '<div class="cash' + (C.since === "old" || C.since === "unsent" || offNote ? " with-notice" : "") + '"><div class="cash-list"><div class="cash-list-head"><h3>' + (C.can("view") ? "Los movimientos" : "Retiros, gastos e ingresos") + "</h3>" +
       '<select class="select" id="f-type" data-key="T" aria-label="Tipo"><option value="">Todos los tipos</option>' + types.map(function (t) { return '<option value="' + t + '"' + (t === fType ? " selected" : "") + ">" + C.TYPES[t].plural + "</option>"; }).join("") + "</select>" +
       '<select class="select" id="f-who" data-key="O" aria-label="Persona"><option value="">Todas las personas</option>' + people.map(function (p) { return "<option" + (p === fWho ? " selected" : "") + ">" + p + "</option>"; }).join("") + "</select></div>" +
       '<div class="cash-list-body">' + listBody() + "</div></div>" +
@@ -137,7 +141,7 @@
 
   document.addEventListener("fb:ready", function () {
     C.addPermState();
-    FB.addState({ id: "cash-since", label: "Desde cuándo está abierta", value: C.since, options: [["yesterday", "Desde ayer a la noche"], ["old", "No se cerró desde el jueves 3"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("since", v); location.href = u.toString(); } });
+    FB.addState({ id: "cash-since", label: "Desde cuándo está abierta", value: C.since, options: [["yesterday", "Desde ayer a la noche"], ["unsent", "Se cerró sin conexión: «Sin mandar»"], ["old", "No se cerró desde el jueves 3"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("since", v); location.href = u.toString(); } });
     FB.addState({ id: "cash-mov", label: "Los movimientos", value: C.mov, options: [["full", "Con movimientos"], ["empty", "Vacía: recién cerrada"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("mov", v); location.href = u.toString(); } });
     if (FB.person().perms !== "*") { FB.noPermission(FB.$(".screen"), { screen: "la caja", permission: "Mover dinero de la caja», «Cerrar la caja», «Ver los cierres de caja» o «Ajustar la caja" }); return; }
     if (C.blocked()) { FB.noPermission(FB.$(".screen"), { screen: "la caja", permission: "Mover dinero de la caja», «Cerrar la caja», «Ver los cierres de caja» o «Ajustar la caja" }); return; }

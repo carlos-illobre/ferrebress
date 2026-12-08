@@ -137,7 +137,7 @@
   function other(pid) {
     var p = D.prod(pid), e = ELSEWHERE[pid], from = D.sector(e.from);
     var d = FB.dialog({ size: "", icon: "pin", tone: e.counted ? "urgent" : "", title: "No es de " + sec.name, subtitle: p.desc,
-      body: '<p class="t-body" style="margin:0">Está en <b>' + from.name + "</b>" + (e.counted ? ", y ya se contó ahí: <b>" + fmt(e.counted, p.unit) + "</b> (" + D.person(e.who).name + "). Si lo pasás acá, queda solo en este conteo, con lo que cuentes acá, y su renglón sale del de " + from.name + "." : ". Si lo pasás acá, queda en " + sec.name + " y lo contás en este conteo.") + "</p>",
+      body: '<p class="t-body" style="margin:0">Está en <b>' + from.name + "</b>" + (e.counted ? ", y ya se contó ahí. Si lo pasás acá, queda solo en este conteo, con lo que cuentes acá, y su renglón sale del de " + from.name + "." : ". Si lo pasás acá, queda en " + sec.name + " y lo contás en este conteo.") + "</p>",
       foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary" data-act="ok" data-key="P">Pasarlo acá</button>' });
     $('[data-act="ok"]', d.el).addEventListener("click", function () {
       d.close("ok"); delete ELSEWHERE[pid];

@@ -431,13 +431,19 @@
       var y = bodyEl.scrollTop + 40, cur = GROUPS[0].id;
       GROUPS.forEach(function (g) { var s = $("#g-" + g.id); if (s.offsetTop - bodyEl.offsetTop <= y) cur = g.id; });
       $$(".group-nav button").forEach(function (b) { b.classList.toggle("is-current", b.dataset.group === cur); });
+      currentGroup = cur;
     }, { passive: true });
-    // ↑ ↓ recorren los ajustes; ← → cambian la opción del marcado (R1.8)
-    FB.list(bodyEl, { rows: ".setting", onEnter: function (el) { var f = $("input:not([readonly]), select:not([disabled]), .segmented button.is-selected", el); if (f) { f.focus(); if (f.select) f.select(); } } });
+    currentGroup = GROUPS[0].id;
+    // Un atajo por grupo; ↑ ↓ recorren los ajustes de ese grupo y ← → las opciones del marcado (06 · R1.8)
+    function enter(el) { var f = $("input:not([readonly]), select:not([disabled]), .segmented button.is-selected", el); if (f) { f.focus(); if (f.select) f.select(); } }
+    groupLists = {};
+    GROUPS.forEach(function (g) { groupLists[g.id] = FB.list($("#g-" + g.id), { rows: ".setting", onEnter: enter, when: (function (id) { return function () { return currentGroup === id; }; })(g.id) }); });
   }
+  var groupLists = {}, currentGroup = null;
   function goGroup(id) {
     var s = $("#g-" + id), bodyEl = $(".settings-body");
-    var first = $(".setting", s); if (first) FB.mark(first, null);
+    currentGroup = id;
+    var first = $(".setting", s); if (first) FB.mark(first, groupLists[id] || null);
     bodyEl.scrollTop = s.offsetTop - bodyEl.offsetTop - 4;
     $$(".group-nav button").forEach(function (b) { b.classList.toggle("is-current", b.dataset.group === id); });
   }

@@ -878,7 +878,9 @@
     var works = document.body.dataset.offline === "works" && state.conn !== "nowork";
     var dim = off && !works;
     section.classList.toggle("is-offline-dim", dim);
-    $$(".header .actions, .tabs").forEach(function (el) { el.classList.toggle("is-offline-dim", dim); });
+    // Solo lo que no anda (00 · R4.4): la pantalla y sus botones. Las pestañas y el menú siguen: llevan a
+    // otras pantallas, que pueden andar sin conexión (Mis avisos manda avisos, Vender vende).
+    $$(".header .actions").forEach(function (el) { el.classList.toggle("is-offline-dim", dim); });
     if (dim) {
       var b = h('<div class="offline-banner frame-owned fade-in">' + icon("wifi-off", "icon") + '<span class="grow">Sin conexión · lo que ves es de las 11:32 y no se puede cambiar. Podés avisar un error o salir.</span><button class="btn sm" data-key="R" data-key-global>' + icon("refresh-cw", "icon-s") + "Reintentar</button></div>");
       section.parentNode.insertBefore(b, section);

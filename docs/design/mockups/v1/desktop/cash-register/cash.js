@@ -13,7 +13,7 @@
   var saved = {}; try { saved = JSON.parse(sessionStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
   var C = window.CASH = {
     perms: q.get("caja") || saved.perms || "all",
-    since: q.get("since") || "yesterday", // yesterday | old (la caja no se cerró desde el jueves 3)
+    since: q.get("since") || "yesterday", // yesterday | unsent (se cerró sin conexión, 14 · R4.10) | old (la caja no se cerró desde el jueves 3)
     mov: q.get("mov") || "full",           // full | empty
     TOPE: 1000, FUND: 20000
   };

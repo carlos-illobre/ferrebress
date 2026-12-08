@@ -105,8 +105,7 @@
     function doMerge() {
       var m = main, x = other();
       d.close("merged");
-      // Al unir se abre la ficha del unido (R12.11): desde Duplicados se va a Productos con la ficha abierta
-      if (o.go) { location.href = "../products/index.html?p=" + encodeURIComponent(m.id) + "&merged=" + encodeURIComponent(x.id) + (o.go === true ? "" : "&from=" + o.go); return; }
+      // Al unir, la persona se queda donde estaba (07 · R12.11, pantalla 4): la tostada ofrece «Ver la ficha»
       applyMerge(m.id, x.id, o);
     }
   }
@@ -124,7 +123,8 @@
     m.sector = m.sector || x.sector;
     CAT.PRODUCTS.splice(idx, 1); delete CAT.PROD[x.id];
     if (o.onDone) o.onDone(m.id);
-    FB.toast("Unidos: queda «" + m.desc + "», " + (unc ? "sin contar" : "con " + FB.qty(sum, m.unit)), { ok: true, undo: function () {
+    var see = { label: "Ver la ficha", key: "F", fn: function () { if (o.onSee) o.onSee(m.id); else location.href = "../products/index.html?p=" + encodeURIComponent(m.id); } };
+    FB.toast("Se unieron: queda «" + FB.esc(m.desc) + "», " + (unc ? "sin contar" : "con " + FB.qty(sum, m.unit)), { ok: true, action: see, undo: function () {
       Object.keys(m).forEach(function (k) { delete m[k]; }); Object.assign(m, snap.m);
       CAT.PRODUCTS.splice(idx, 0, x); CAT.PROD[x.id] = x; Object.assign(x, snap.x);
       if (o.onUndo) o.onUndo(); else if (o.onDone) o.onDone(m.id);

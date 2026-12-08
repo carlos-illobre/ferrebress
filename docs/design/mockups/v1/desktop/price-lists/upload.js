@@ -5,7 +5,7 @@
    Lo usan Listas, el proveedor y la lista propia. Necesita window.CAT. Estado: ?ai=ok|cap|nokey|credit|down
    (cómo le va a la IA cuando hay que escribir un lector). Teclas de la bandeja (de la subida más nueva):
    Y «Sí», O «No, es de otro», K «Cambiar», G completa o solo cambios, R «Contestar», I «Leer igual»,
-   W «Ver qué cambia», Q «Quedarme acá», X «Cancelar». */
+   W «Ver qué cambia», X «Cancelar». */
 (function () {
   "use strict";
   var Q = new URLSearchParams(location.search);
@@ -144,14 +144,11 @@
     var base = location.pathname.indexOf("/price-list-review/") >= 0 ? "" : "../price-list-review/";
     return base + "index.html?list=new&s=" + u.sid + "&kind=" + u.kind + "&file=" + encodeURIComponent(u.file) + (u.replaces ? "&replaces=" + u.replaces.id : "");
   }
-  // «Al terminar de leer, se pasa a ver qué cambia» (pantalla 2, paso 6): con un momento para quedarse
+  // Al terminar de leer no se salta de pantalla (08 · pantalla 2 y R4.10): aparece un aviso con «Ver qué cambia»
   function maybeGo(u) {
     if (!u.sid || !u.confirmed) return;
-    u.going = 3; drawOne(u);
-    u.t = setInterval(function () {
-      u.going--; if (u.going <= 0) { clearInterval(u.t); location.href = reviewUrl(u); return; }
-      drawOne(u);
-    }, 1000);
+    drawOne(u);
+    FB.toast("Terminó de leer «" + FB.esc(u.file) + "»: " + FB.thousands(u.rows) + " filas", { ok: true, ms: 10000, action: { label: "Ver qué cambia", key: "W", fn: function () { location.href = reviewUrl(u); } } });
   }
   function remove(u, silent) {
     clearInterval(u.t); clearTimeout(u.t);
@@ -208,7 +205,7 @@
     if (u.phase === "failed") h += '<div class="notice error">' + FB.icon("circle-x", "icon-s") + '<span class="grow">' + FB.esc(u.why) + " La lista quedó guardada con su archivo y hay una anomalía para que alguien la mire.</span></div>";
     if (u.phase === "done") {
       if (!u.sid || !u.confirmed) h += '<div class="notice">' + FB.icon("file-check", "icon-s") + '<span class="grow">Leyó ' + FB.thousands(u.rows) + " filas. Falta decir de quién es para ver qué cambia.</span></div>";
-      else h += '<div class="acts"><button class="btn sm btn-primary" data-a="go"' + K("W") + ">" + FB.icon("arrow-right", "icon-s") + "Ver qué cambia</button>" + (u.going ? '<span class="t-detail" style="font-size:13px">Pasa sola en ' + u.going + '…</span><span class="spacer"></span><button class="btn sm btn-plain" data-a="stay"' + K("Q") + ">Quedarme acá</button>" : "") + "</div>";
+      else h += '<div class="acts"><button class="btn sm btn-primary" data-a="go"' + K("W") + ">" + FB.icon("arrow-right", "icon-s") + "Ver qué cambia</button>" + '<span class="t-detail" style="font-size:13px">Cuando quieras: la lista queda en espera.</span></div>';
     }
     // Completa o solo cambios (R4.7): se puede cambiar mientras sube y lee
     if (["turn", "uploading", "big", "ai", "question", "reading"].indexOf(u.phase) >= 0) h += '<div class="kind"><div class="segmented block" role="group" aria-label="Qué trae"><button data-a="full" class="' + (u.kind === "full" ? "is-selected" : "") + '">Lista completa</button><button data-a="changes" class="' + (u.kind === "changes" ? "is-selected" : "") + '">Solo cambios' + (top ? '<span class="key" data-scope="screen">G</span>' : "") + '</button></div><span class="t-detail">' + (u.kind === "full" ? "Trae todo lo que vende: lo que no viene se da de baja." : "Trae solo una parte: no da de baja nada.") + "</span></div>";
@@ -229,7 +226,6 @@
         case "read": u.phase = "reading"; draw(); tick(u); break;
         case "answer": answer(u); break;
         case "go": location.href = reviewUrl(u); break;
-        case "stay": clearInterval(u.t); u.going = 0; drawOne(u); break;
         case "full": case "changes": u.kind = b.dataset.a; drawOne(u); break;
       }
     });

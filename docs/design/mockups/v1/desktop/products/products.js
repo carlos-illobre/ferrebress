@@ -249,11 +249,11 @@
           '<div class="input-group other' + (!isQuick && p.margin != null ? " is-selected" : "") + (S.mErr ? " is-invalid" : "") + '"><input id="m-other" class="input num" data-key="M" inputmode="numeric" placeholder="Otro" value="' + (!isQuick && p.margin != null ? p.margin : "") + '" aria-label="Otro margen"><span class="affix end">%</span></div></div>';
         if (S.mErr) h += '<div class="m-error">' + FB.icon("circle-alert", "icon-s") + S.mErr + "</div>";
       }
-      if (u || pr.why === "usd") h += '<button class="toggle-calc" data-act="calc" data-key="A" aria-expanded="' + S.calcOpen + '"><svg class="icon-s chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>Así se calcula <span class="hint" style="height:20px;font-size:12px">F1</span></button>' + (S.calcOpen ? calcBox(p) : "");
+      if (u || pr.why === "usd") h += '<button class="toggle-calc" data-act="calc" data-key="A" aria-expanded="' + S.calcOpen + '"><svg class="icon-s chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>Así se calcula</button>' + (S.calcOpen ? calcBox(p) : "");
     }
     if (combo) {
       h += '<div class="t-label">Sus componentes, con ' + CAT.pct(p.disc) + ' % de descuento</div><div class="comp-list">' + p.comps.map(function (c) { var cp = P(c.pid); return "<div><span>" + c.qty + " × " + FB.esc(cp.desc) + '</span><span class="num">' + FB.qty(cp.stock || 0, cp.unit) + " en stock</span></div>"; }).join("") + "</div>" +
-        '<button class="toggle-calc" data-act="calc" data-key="A" aria-expanded="' + S.calcOpen + '"><svg class="icon-s chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>Así se calcula <span class="hint" style="height:20px;font-size:12px">F1</span></button>' + (S.calcOpen ? calcBox(p) : "");
+        '<button class="toggle-calc" data-act="calc" data-key="A" aria-expanded="' + S.calcOpen + '"><svg class="icon-s chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>Así se calcula</button>' + (S.calcOpen ? calcBox(p) : "");
     }
     h += "</div>";
 
@@ -746,7 +746,6 @@
 
     FB.onKey = function (e) {
       if (S.lb && e.key === "Escape") { S.lb(); return true; }
-      if (e.key === "F1") { if (S.sel) { S.calcOpen = !S.calcOpen; renderFicha(); } return true; }
       if (FB.top()) return false;
       var ae = document.activeElement;
       if (e.key === "Escape" && S.req) { closeRequest(); return true; }
@@ -824,7 +823,7 @@
           var sid = b.dataset.sid;
           if (e.detail === 0) { var mk = FB.marked(); if (mk && mk.dataset && mk.dataset.supRow !== undefined) sid = mk.dataset.sid; }
           unmerge(p, sid); break;
-        case "merge": if (window.FB.openMerge) window.FB.openMerge({ a: p.id, onDone: function (id) { S.keep.push(id); renderList(); select(id, { force: true }); } }); break;
+        case "merge": if (window.FB.openMerge) window.FB.openMerge({ a: p.id, onDone: function (id) { S.keep.push(id); renderList(); select(id, { force: true }); }, onSee: function (id) { select(id, { force: true }); } }); break;
         case "history": openHistory(p); break;
         case "history-stock": openHistory(p, "stock"); break;
         case "adj-have": stockAdjust(p, "have"); break;
