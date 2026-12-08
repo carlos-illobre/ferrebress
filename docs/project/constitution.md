@@ -207,9 +207,9 @@ código, con nombre y en un solo lugar (XII).
 
 Una funcionalidad puede usar Claude, con una clave de API, cuando lo necesita o cuando mejora de
 verdad gracias a él. El analista lo propone al analizar cada capítulo, con qué gana el mostrador y
-cuánto costaría; decide Carlos. El gasto total tiene un tope que fija
-Administración: alcanzado el tope, lo que usa IA deja de usarla y avisa, y nada del mostrador
-depende de ella para vender o cobrar (principio IV).
+cuánto costaría; decide Carlos. El gasto total tiene un tope por mes, en dólares, que fija
+Administración: al llegar al 80 % avisa; alcanzado el tope, lo que usa IA deja de usarla y avisa,
+hasta el mes siguiente. Nada del mostrador depende de ella para vender o cobrar (principio IV).
 
 ## Restricciones técnicas
 
