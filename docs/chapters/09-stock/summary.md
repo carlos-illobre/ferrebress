@@ -57,8 +57,9 @@ y las pantallas.
 - **Lo fallado no vuelve al stock:** queda en la lista «Fallados», con su proveedor, para reclamarle
   (11). Llega ahí lo que devuelve un cliente (10) y lo que se encuentra en el estante, con el motivo
   «Fallado» de un ajuste.
-- **Un fallado se cierra** como «Lo cambió el proveedor», y lo nuevo entra al stock, o como «Se
-  descartó», sin mover stock. Queda quién lo cerró.
+- **Un fallado se cierra** como «Lo cambió el proveedor», y lo nuevo entra al stock; como «Lo pagó el
+  proveedor», con su nota de crédito (11); o como «Se descartó». Los dos últimos no mueven stock.
+  Queda quién lo cerró.
 
 ### La anomalía «no inventariado» (06)
 

@@ -26,7 +26,7 @@ se dejó y qué propone mejorar (constitución, paso 1).
 | 08 · Listas de precios ([`08-price-lists`](08-price-lists/summary.md)) | Proveedores y sus listas, de donde salen los productos, en tres etapas: a. la lista a mano; b. los lectores generados por IA; c. otros formatos y ofertas | Etapa a: reglas y pantallas aprobadas; paso 3, el diseño técnico |
 | 09 · Stock ([`09-stock`](09-stock/summary.md)) | Cuánto hay, correcciones y anomalías de stock | En análisis (etapa 1): lo decidido, en su resumen |
 | 10 · Vender ([`10-sales`](10-sales/summary.md)) | Vender, cobrar, ventas del día, corregir, anular, cambio, consultas no satisfechas | En análisis (etapa 1): lo decidido y lo que falta, en su resumen |
-| 11 · Compras (`11-purchases`) | Ingreso de mercadería y pedidos a proveedores | Por escribir |
+| 11 · Compras ([`11-purchases`](11-purchases/summary.md)) | Ingreso de mercadería y pedidos a proveedores | En análisis (etapa 1): lo decidido, en su resumen |
 | 12 · Mejoras y errores (`12-tickets`) | Avisar de un error o pedir una mejora | Por escribir |
 | 13 · Clientes (`13-customers`) | Clientes importantes y cuenta corriente | Por escribir |
 | 14 · Números del negocio ([`14-business-overview`](14-business-overview/summary.md)) | Ventas, compras, inventario y cierre de caja | En análisis (etapa 1): la caja, decidida; «Cómo va el negocio», después de Compras |
