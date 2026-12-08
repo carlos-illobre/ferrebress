@@ -1,10 +1,11 @@
 # 10 · Vender: resumen
 
 Vender y cobrar en el mostrador, en el celular y en la computadora, y lo que pasa después con
-cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla.
+cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reglas completas en
+[rules.md](rules.md).
 
-**Estado:** en análisis (etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios
-y las pantallas.
+**Estado:** reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación
+de Carlos.
 
 ## Lo decidido hasta ahora
 

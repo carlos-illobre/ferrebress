@@ -1,0 +1,289 @@
+# 10 · Vender: pantallas
+
+Qué muestra cada pantalla y qué se puede hacer en ella, por su funcionalidad. No dice cómo se ve: la
+vista es intercambiable y se cambia sin tocar la lógica (constitución, «Las etapas del proyecto»).
+Las reglas están en [rules.md](rules.md) y sus partes
+([factura y comprobante](rules-invoicing.md), [después de cobrar](rules-after-sale.md),
+[presupuestos, pedidos y «No llevó»](rules-quotes-orders.md)); acá se nombran por su número.
+
+**Maqueta:** se diseña en la etapa 2, para todas las pantallas de este capítulo.
+
+Valen para todas, salvo que se diga otra cosa:
+
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
+  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+  celular, con una mano y sin desplazarse al costado. En el celular el cursor no arranca en una caja
+  de texto (00 · R2.12).
+- **Los estados de siempre:** cargando (00 · R7); sin conexión (lo que anda sin conexión sigue
+  andando en un dispositivo con «Trabajar sin conexión», R8; lo demás, gris con lo último que se vio
+  y «Reintentar», R1.7); sin permiso (00 · R1.8, 02 · R7.7); y vacía (dice qué hacer).
+- **Se espejan** con el celular y la computadora vinculados (R1.8).
+- **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso (R1.2).
+- **Los errores van en el lugar** y dicen qué hacer; nada pide confirmación, salvo anular y los
+  reintegros (R1.9).
+- **Teclado (computadora):** cada pantalla dice qué acciones necesitan atajo; qué tecla lleva cada
+  una se define con la maqueta, con las reglas de 00 · R2.
+
+## 1. Vender
+
+La venta en curso. Es lo primero que se abre (R1.1).
+
+**Muestra:**
+
+- **El buscador,** con el cursor ahí en la computadora (00 · R2.2). Cada resultado: descripción,
+  marca, precio, stock con su unidad y sus marcas, y sector (R2.1).
+- **Los renglones de la venta,** en el orden en que se agregaron: descripción, cantidad con su
+  unidad, precio de una unidad e importe (R2.3), con lo que cada uno avise: no alcanza el stock, hay
+  apartados, dado de baja, sin precio, precio a mano, por debajo del costo, precio que cambió
+  (R2.5 a R2.7, R2.12, R3.2). Debajo de un renglón, su descuento (R3.5). Con «Ver costos», el costo y
+  el margen.
+- **El cliente,** si se eligió, con su teléfono, su saldo y sus avisos (R4.3).
+- **La cuenta del total:** la suma, el descuento sobre el total, el recargo o descuento por medio de
+  pago, el redondeo y el total, cada uno en su renglón (R3.7). Cada número deja ver su cuenta.
+- **Las ventas en espera,** con cuántas hay; cada una con su hora, quién la dejó, su cliente, sus
+  renglones y su total; las pasadas a la caja, con quién las pasó (R2.11, R6.5).
+- **El resumen de la última venta cobrada:** total, vuelto, estado de la factura y «Mandar la
+  factura» (R5.10).
+- **Sin conexión:** de cuándo es la copia del catálogo (R8.2) y, pasado el tope de horas, que hay
+  que buscar conexión (R8.5).
+
+**Se puede:**
+
+- Buscar y agregar un producto, un servicio o un combo; leer códigos con la cámara, de corrido
+  (R6.3), o pedírselo al celular vinculado (R6.4).
+- Agregar un ítem libre, con su descripción, su precio y su IVA (R2.8).
+- Cambiar la cantidad de un renglón (R2.4) y quitarlo, con «Deshacer».
+- Poner un precio a mano, con «Poner precio a mano», y volver al calculado (R3.2).
+- Cambiar el margen del producto, con «Cambiar márgenes» (R3.3).
+- Hacer un descuento sobre un renglón o sobre el total (R3.4).
+- Abrir un combo para ver sus componentes (R7.5).
+- Elegir un cliente, darlo de alta rápido o sacarlo (R4.1, R4.2); «Cobrar cuenta», con «Cobrar
+  cuentas corrientes» (R4.5).
+- Ante un código que no es de ningún producto: venderlo como ítem libre o cargárselo a un producto
+  (R2.10).
+- Dejar la venta en espera y retomar otra (R2.11); vaciarla, con «Deshacer» (R2.13).
+- «Pasar a la caja», en el celular (R6.5).
+- «No llevó», con su motivo opcional (R19.1, R19.2).
+- «Guardar como presupuesto», eligiendo la vigencia (R17.2, R17.3).
+- Tomar un pedido de cliente del producto que se está mirando (R18.1).
+- Cobrar (pantalla 2).
+
+**Vacía:** dice que se busque o se lea un producto para empezar; el buscador ya está listo.
+
+**Teclado (computadora):** todo sin sacar las manos del teclado. ↑ ↓ recorren los resultados sin
+sacar el cursor del buscador y Enter agrega el elegido; con el buscador vacío, ↑ ↓ recorren los
+renglones. Necesitan atajo: cobrar, la cantidad y el precio del renglón marcado, quitarlo, el
+descuento, el cliente, el ítem libre, dejar en espera, retomar la siguiente en espera, vaciar,
+«No llevó», guardar como presupuesto y escanear (Alt + E, 03 · R9.7).
+
+**Celular:** el buscador y la cámara a mano del pulgar; el total y «Cobrar» siempre a la vista
+aunque la venta tenga muchos renglones.
+
+## 2. Cobrar
+
+Se abre encima de la venta, desde «Cobrar». No se puede abrir con la venta vacía o en $ 0, ni con
+un renglón sin precio (R2.7, R2.14).
+
+**Muestra:**
+
+- El total, y la cuenta que lo arma.
+- Los medios de pago: Efectivo, Débito, Crédito, Transferencia o QR y Cuenta corriente; «Saldo a
+  favor» solo si el cliente tiene (R5.1). Los que no se pueden elegir dicen por qué (R5.7).
+- Efectivo ya elegido por todo el total (R5.2).
+- De cada medio cargado, su importe y su recargo o descuento (R5.5); con Crédito, las cuotas (R5.6).
+- «Faltan $ …», mientras lo cargado no cubre el total (R5.3).
+- «Paga con» y el vuelto, con Efectivo (R5.4).
+- Con Cuenta corriente: el saldo del cliente, su límite y, si se pasa o está atrasado, el aviso
+  (R5.7).
+- Si hace falta, el pedido del DNI (R10.3); y «Factura A», que pide el CUIT y muestra los datos que
+  trae el padrón (R10.4), o las cajas para tipearlos si no hay conexión (R10.5).
+
+**Se puede:**
+
+- Cobrar de una, en efectivo, sin tocar nada más.
+- Elegir otro medio, repartir el total entre varios y quitar uno.
+- Anotar con cuánto paga.
+- Elegir las cuotas.
+- Pedir factura A y cargar el CUIT; cargar el DNI.
+- Volver a la venta sin cobrar: lo cargado en el cobro no se pierde.
+
+**Después de cobrar:** se cierra sola y queda Vender vacía, con el resumen de la venta cobrada
+(R5.10). Vinculados, el otro dispositivo muestra «Cobrada» (R6.2). Si otra persona ya la había
+cobrado, dice quién y cuándo (R6.6).
+
+**Teclado (computadora):** Enter cobra; un atajo por cada medio de pago, otro para «Paga con» y
+otro para «Factura A»; Esc vuelve a la venta.
+
+## 3. Mandar la factura
+
+Se abre encima, desde el resumen de después de cobrar y desde una venta (pantalla 4).
+
+**Muestra:** el estado de la factura; si hay más de un comprobante, cuál se manda (R11.7); el
+teléfono del cliente, que se puede cambiar, o la caja para tipear uno (R11.3). Con la factura
+pendiente o rechazada, que todavía no está emitida (R11.5).
+
+**Se puede:** abrir WhatsApp con el mensaje y el enlace (R11.3); bajar el PDF.
+
+**Sin conexión:** en gris (R11.8).
+
+**El enlace que recibe el cliente** abre el PDF de la factura sin sesión; vencido, dice que ya no
+está disponible y que se lo pida de nuevo al negocio (R11.4). No es una pantalla de la aplicación:
+no tiene menú ni muestra nada más.
+
+## 4. Vender → Ventas del día
+
+Las ventas ya cobradas (R12).
+
+**Muestra:**
+
+- Arriba, con «Ver las ventas del día»: el total, cuántas ventas, lo cobrado con cada medio y el
+  promedio; aparte, lo devuelto, lo anulado y los «Cobros de cuenta corriente» (R12.2). Con «Ver
+  costos», la ganancia (R12.3). Sin «Ver las ventas del día», nada de esto.
+- El día que se mira, que se cambia con «Ver ventas de otros días» (R12.1).
+- Un buscador de ventas, por producto, cliente, importe o número de factura (R12.6).
+- Las ventas, de la más nueva a la más vieja: hora, quién cobró, cliente, medios, total, estado de
+  la factura y sus marcas («Anulada», «Corregida», «Con devolución», «Con cambio», «Sin mandar»,
+  reintegro sin hacer).
+- Al abrir una (en la computadora, al lado; en el celular, ocupa la pantalla): los renglones, los
+  medios con sus importes, la factura y sus notas de crédito, y todo lo que le pasó después, con
+  quién y cuándo (R12.4).
+- «Actualizar», con la hora de lo que se ve (R12.7).
+
+**Se puede,** desde una venta y cada cosa con su permiso (R12.5):
+
+- Mandar la factura (pantalla 3).
+- Anular: muestra lo que va a pasar y pide confirmar; el motivo es opcional (R13.2).
+- Corregir, hasta el cierre de caja: se abre la venta como en Vender, y antes de guardar se ven el
+  total anterior, el nuevo y la diferencia a cobrar o a devolver (R14).
+- Cambiar o devolver (pantalla 5).
+- Marcar «hecho» un reintegro (R15.7).
+- Cambiar los datos de una factura rechazada y reintentarla (R10.7).
+- «Cambio sin la venta», con «Aceptar cambios sin la venta» (pantalla 5, R16).
+
+**Vacía:** «Todavía no hay ventas hoy»; al buscar sin resultados, que se pruebe con otro dato o,
+con el permiso, «Cambio sin la venta».
+
+**Teclado (computadora):** un atajo para el buscador, otro para actualizar y otro para cambiar de
+día; ↑ ↓ recorren las ventas y Enter abre la elegida; en la venta abierta, un atajo para cada
+acción.
+
+## 5. Cambiar o devolver
+
+Se abre desde una venta (pantalla 4), o sin venta con «Cambio sin la venta».
+
+**El recorrido:**
+
+1. Si la venta está fuera de plazo, lo dice y solo deja seguir marcando lo que vuelve como
+   «Fallado», dentro de la garantía (R15.2, R15.3).
+2. Qué vuelve: los renglones de la venta, cada uno con lo que todavía se puede devolver; se elige
+   la cantidad y, si corresponde, «Fallado» (R15.1, R15.4). De un combo, entero o un componente
+   (R15.11). Sin la venta, se busca cada producto en el catálogo (R16.3).
+3. Qué se lleva, si es un cambio: se busca y se agrega como en Vender (R15.5).
+4. La diferencia: lo que vale lo devuelto, lo que vale lo que se lleva y cuánto hay que cobrar o
+   devolver, con su cuenta (R15.5, R15.6).
+5. Cómo se arregla: si hay que cobrar, los medios de pago (pantalla 2); si hay que devolver,
+   reintegro (con el medio, sin pasarse de lo pagado con cada uno, y el efectivo propuesto) o saldo
+   a favor, que pide el cliente si la venta no tiene (R15.6 a R15.9). Sin la venta, nunca reintegro
+   (R16.2).
+6. El botón dice lo que va a pasar («Devolver $ 7.200 en efectivo», «Cambiar y cobrar $ 4.000»).
+
+**Después:** si el reintegro es por débito, crédito o transferencia, dice qué hacer afuera y deja
+el tilde de «hecho» (R15.7).
+
+**Permisos:** el cambio, quien puede anular esa venta; la devolución sin llevarse nada, «Registrar
+devoluciones»; sin la venta, «Aceptar cambios sin la venta» (R15.1, R16.1).
+
+**Sin conexión:** el cambio anda; la devolución sin llevarse nada y el cambio sin la venta, en gris
+(R15.14, R16.5).
+
+**Teclado (computadora):** ↑ ↓ recorren los renglones, un atajo marca «Fallado», otro pasa a lo que
+se lleva y Enter en el último paso confirma.
+
+## 6. Vender → Presupuestos
+
+La lista de presupuestos (R17). Necesita conexión.
+
+**Muestra:** un buscador por cliente, producto o número; un filtro por estado; y cada presupuesto
+con su número, fecha, cliente, total, hasta cuándo vale, estado y quién lo hizo (R17.7). Al abrir
+uno: sus renglones con cantidad y precio, sus descuentos, su total y, si está convertido, el acceso
+a su venta.
+
+**Se puede:** convertirlo en venta, que lleva a Vender con los precios de R17.9; mandarlo por
+WhatsApp o bajar su PDF (R17.11); empezar uno nuevo, que lleva a Vender.
+
+**Vacía:** dice que un presupuesto se arma en Vender y se guarda con «Guardar como presupuesto».
+
+**Teclado (computadora):** un atajo para el buscador; ↑ ↓ recorren y Enter abre; en el presupuesto
+abierto, un atajo para convertir y otro para mandar.
+
+## 7. Vender → Pedidos
+
+Los pedidos de clientes (R18). Necesita conexión.
+
+**Muestra:** arriba, cuántos hay pendientes, cuántos llegaron y cuántos están sin retirar, que
+filtran al tocarlos; un buscador por nombre, teléfono o producto; y cada pedido con su producto o
+descripción, cantidad, nombre y teléfono, día prometido, seña, estado y quién lo tomó (R18.11). Los
+que pasaron su día prometido sin llegar, marcados. De arranque no se ven los retirados ni los
+cancelados.
+
+**Se puede:**
+
+- Tomar un pedido: producto (del buscador) o descripción libre, cantidad, nombre y teléfono (o un
+  cliente guardado), día prometido opcional y seña opcional, que se cobra ahí mismo (R18.2, R18.4).
+- Avisar por WhatsApp que llegó (R18.6).
+- Marcar «Llegó» a mano un pedido por descripción libre (R18.6).
+- Convertirlo en venta, que lleva a Vender con la seña ya descontada (R18.8).
+- Cancelarlo, viendo antes que la seña queda como saldo a favor (R18.9).
+
+**Vacía:** «No hay pedidos de clientes», con cómo tomar uno.
+
+**Teclado (computadora):** un atajo para tomar un pedido y otro para el buscador; ↑ ↓ recorren y
+Enter abre; en el pedido abierto, un atajo para avisar, otro para convertir y otro para cancelar.
+
+## 8. Negocio → Lo que no se vendió
+
+Para quien tiene «Ver lo que no se vendió» (R19.4). Necesita conexión.
+
+**Muestra:** el período elegido; un filtro por motivo; y los grupos, por producto o descripción,
+con cuántas veces se pidió, cuántas unidades, los motivos y el último precio mostrado, primero lo
+que más se pidió. Al abrir un grupo, cada vez: cuándo, quién atendía, cantidad, precio y motivo.
+«Actualizar», con la hora de lo que se ve.
+
+**Se puede:** cambiar el período y el filtro; pasar un producto a «para comprar», con «Encargar
+compras» (R19.5).
+
+**Vacía:** «En este período no se anotó nada», con cómo se anota desde la venta.
+
+**Teclado (computadora):** un atajo para el período y otro para actualizar; ↑ ↓ recorren, Enter
+abre un grupo y un atajo pasa el elegido a «para comprar».
+
+## 9. Catálogo → Ítems libres
+
+Para quien tiene «Cargar listas» (R2.9). Necesita conexión.
+
+**Muestra:** los ítems libres vendidos que faltan revisar, del más nuevo al más viejo: descripción,
+cantidad, precio, quién lo vendió y cuándo; con un filtro, los ya revisados, con a qué producto
+corresponden.
+
+**Se puede:** anotar a qué producto del catálogo corresponde, buscándolo, o marcarlo «Revisado»,
+con «Deshacer».
+
+**Vacía:** «No hay ítems libres para revisar».
+
+**Teclado (computadora):** ↑ ↓ recorren, un atajo busca el producto del elegido y otro lo marca
+revisado.
+
+## Lo que se agrega a otras pantallas
+
+- **Catálogo (07):** armar y cambiar un combo, con sus componentes, sus cantidades y su descuento
+  (R7.2); el combo en la búsqueda y en la ficha, con sus componentes y «Así se calcula» (R7.3); el
+  aviso «sin precio» (R7.4); y en «Así se calcula», el costo en dólares y la cotización (R7.12).
+- **Listas de precios (08):** la «lista propia», con la marca de servicio y su precio de venta
+  (R7.6, R7.7); y en «Cómo cobra», si la lista viene en dólares (R7.11).
+- **Administración (06):** los grupos «Vender» y «Factura» con los ajustes de R9.5; la cotización,
+  con su confirmación (R7.10); el CUIT y el certificado, solo para el Superadministrador (R10.13); y
+  las anomalías de R9.4 en su pantalla.
+- **Clientes (13):** desde la ficha, las ventas, los presupuestos y los pedidos del cliente, y su
+  saldo a favor.
+- **Números del negocio (14):** en el cierre de caja, los reintegros sin el tilde de «hecho»
+  (R15.7).
