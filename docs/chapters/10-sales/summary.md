@@ -3,7 +3,8 @@
 Vender y cobrar en el mostrador, en el celular y en la computadora, y lo que pasa después con
 cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla.
 
-**Estado:** en análisis (etapa 1).
+**Estado:** en análisis (etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios
+y las pantallas.
 
 ## Lo decidido hasta ahora
 
@@ -12,8 +13,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla.
 - **En este capítulo:** vender, cobrar, «Ventas del día», anular, corregir, cambiar, «No llevó»,
   presupuestos, el comprobante por WhatsApp o PDF, las devoluciones con reintegro o saldo a favor y
   la factura electrónica de ARCA.
-- **En una tanda propia de preguntas:** los pedidos de clientes de lo que no hay, los combos y los
-  productos propios, y los productos en dólares. Lo ya decidido de ellos está abajo.
+- **También:** los pedidos de clientes de lo que no hay, los combos, los productos propios y los
+  servicios, y los productos en dólares.
 - **Afuera:** la carga de ventas viejas del cuaderno.
 
 ### La factura de ARCA
@@ -94,6 +95,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla.
 - **Un código leído que no es de ningún producto** ofrece venderlo como ítem libre o, con «Cambiar
   los datos de un producto», cargarle el código a un producto (07); la venta no se frena.
 - **Un producto dado de baja que todavía tiene stock** se vende con su último precio y un aviso.
+- **Si dos personas cobran a la vez la misma venta «pasada a la caja»,** cobra la primera; la segunda
+  ve quién ya la cobró y no se cobra dos veces.
 
 ### Armar la venta
 
@@ -113,7 +116,15 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla.
 - **Cantidades:** en kg, hasta dos decimales; en m y L, hasta uno; por unidad, enteras. Cambia lo
   que dice 07 de los kg.
 - **Ventas en espera:** una venta a medio armar se deja en espera para atender a otro cliente y se
-  retoma con un toque o una tecla; cuántas a la vez lo fija Administración (06).
+  retoma con un toque o una tecla; cuántas a la vez lo fija Administración (06), de arranque 5 por
+  dispositivo. No son ventas: el cierre de caja no las cuenta y siguen en espera hasta que se cobran
+  o se vacían. Al retomarlas, si cambió algún precio se ve la diferencia antes de cobrar.
+- **El ítem libre** lo vende cualquiera con «Vender», sin «Poner precio a mano»; su IVA es 21 % de
+  arranque y se cambia en el renglón. Se devuelve como cualquier producto, sin mover stock.
+- **La lista de ítems libres vendidos** la ve quien tiene «Cargar listas» (08): de cada uno anota a
+  qué producto corresponde o lo marca revisado.
+- **Una venta de total $ 0 no se puede:** regalar o sacar mercadería es un ajuste de stock con su
+  motivo (09).
 
 ### Cobrar
 
@@ -128,22 +139,65 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla.
   (06).
 - **La caja (14):** una sola caja del local, sin abrirla; se cierra al final del día contando el
   efectivo. Cada venta lleva quién la cobró.
+- **«Saldo a favor»** es un medio de pago más, que aparece solo si el cliente elegido tiene saldo; se
+  combina con otros medios y no entra en la caja.
+- **El pago de una cuenta corriente** entra en la caja del día con su medio, y en «Ventas del día»
+  aparece aparte, como «Cobros de cuenta corriente».
+- **Cerrar la caja no frena nada:** una venta cobrada después va a la caja siguiente. Si un día no se
+  cerró, «corregir hasta el cierre» vale hasta el próximo cierre. Una venta hecha sin conexión que
+  llega después del cierre de su día cuenta en su día: el cierre queda marcado «con ventas que
+  llegaron después» y la diferencia va a las anomalías.
 
 ### El stock (09)
 
 - **Vender más de lo que hay no se frena:** la venta lo avisa, el stock queda en 0 y la diferencia va
   a las anomalías («no inventariado»).
-- **Un combo** es un producto con su código y su precio que, al venderse, descuenta el stock de sus
-  componentes.
+- **Lo devuelto fallado** no vuelve al stock: queda en una lista «Fallados», con su proveedor, para
+  reclamarle (11); se cierra cuando el proveedor lo cambia o se descarta.
+- **Lo apartado para un pedido se puede vender,** con un aviso; si no queda para el pedido, el pedido
+  vuelve a «Pendiente».
+
+### Combos, productos propios y servicios (07 y 08)
+
+- **Un combo** es un producto con su código que, al venderse, descuenta el stock de sus componentes.
+  Lo arma en el Catálogo quien tiene «Cambiar los datos de un producto»: elige los componentes y sus
+  cantidades. El sistema le da un código propio y se le puede cargar un código de barras.
+- **El precio de un combo** es la suma de los precios de sus componentes menos un porcentaje de
+  descuento propio del combo; se actualiza solo cuando cambia el precio de un componente.
+- **Si un componente queda sin precio o se da de baja,** el combo queda «sin precio» hasta que alguien
+  lo corrija, y va a las anomalías.
+- **Un combo se devuelve** entero, o un componente suelto por lo que se pagó por él dentro del combo.
 - **Los productos propios y los servicios** (copiar una llave, cortar un caño) salen de una «lista
-  propia» de la ferretería, que se carga como la de cualquier proveedor (08).
+  propia» de la ferretería: una planilla que se sube como la de cualquier proveedor (08).
+- **Un servicio** se marca como tal en la lista propia: no tiene stock, nunca va a «no inventariado»
+  y su precio de venta se carga directo, sin costo ni margen. Su IVA es 21 % de arranque.
+
+### Pedidos de clientes de lo que no hay
+
+- **Lo toma quien tiene «Vender»,** con conexión: el producto (o una descripción libre, si no está en
+  el catálogo), la cantidad, el nombre y el teléfono, todos obligatorios; el día prometido es
+  opcional.
+- **La seña es opcional:** si se deja, se cobra y se factura en el momento como adelanto, y al
+  retirar se descuenta de la venta.
+- **El precio al retirar** es el del día del pedido mientras siga vigente (los días de vigencia de
+  los presupuestos); después, el del día, mostrando la diferencia.
+- **Cuando llega la mercadería,** al cargar la compra que la trae (11), el pedido pasa a «Llegó», la
+  cantidad queda apartada y se ofrece avisarle al cliente por WhatsApp con un toque.
+- **Se cierra solo al convertirlo en venta.** Se cancela a mano, y la seña queda como saldo a favor
+  del cliente. Si pasan los días que fija Administración (06) desde el aviso sin que lo retire, queda
+  «Sin retirar» y lo apartado se libera.
 
 ### Dólares (07, 08 y 06)
 
 - **Un costo en dólares** llega desde la lista y se pasa a pesos con una cotización; se vende y se
   cobra siempre en pesos.
 - **La cotización** la carga un Administrador cuando cambia; antes de aplicarla se ve cuántos precios
-  cambian y se confirma, como con el redondeo (06 · R3.4).
+  cambian y se confirma, como con el redondeo (06 · R3.4). Hay una sola para todo el negocio.
+- **Que una lista viene en dólares** se marca en «Cómo cobra» del proveedor (08); si la planilla trae
+  la moneda en cada fila, se respeta.
+- **Cada cambio de cotización** va a Quién hizo qué (05) con el valor anterior y el nuevo, y «Así se
+  calcula» muestra el costo en dólares y la cotización usada. Si no se cambia en los días que fija
+  Administración (06), va a las anomalías.
 
 ### Clientes y cuenta corriente (13)
 
@@ -164,6 +218,15 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla.
   saldo a favor; lo devuelto vuelve al stock, salvo que esté fallado.
 - **El plazo para cambios y devoluciones** es uno solo, en Administración (06), de arranque 15 días.
   Lo fallado se acepta mientras dure la garantía legal (6 meses en cosas nuevas).
+- **Un reintegro con débito, crédito o transferencia** se registra y muestra qué hacer afuera (anular
+  en el posnet o transferir), con un tilde de «hecho»; en efectivo, resta de la caja.
+- **De una venta pagada con varios medios,** quien devuelve elige con qué medio, sin pasarse de lo
+  pagado con cada uno; se propone el efectivo.
+- **Se devuelve lo que se pagó de verdad** por el producto: recargos, descuentos y redondeo, en
+  proporción.
+- **En una venta en cuenta corriente,** lo que baja, baja la deuda; si ya no hay deuda, queda saldo a
+  favor, o reintegro si el cliente lo pide.
+- **Fuera de plazo y sin falla,** un cambio o devolución no se acepta: no hay excepción.
 - **El saldo a favor** queda siempre en la ficha de un cliente; a quien no está guardado se le da de
   alta rápido con nombre y teléfono (13).
 
@@ -172,6 +235,9 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla.
 - **«No llevó»:** un toque anota cada renglón con su precio y, si se quiere, un motivo de una lista
   cerrada («No había», «Precio», «No lo trabajamos», «Lo va a pensar»). Vaciar la venta no anota
   nada.
+- **Lo ve** quien tiene «Ver lo que no se vendió», en Negocio: agrupado por producto o descripción,
+  con cuántas veces se pidió, por qué motivo y en qué período. Desde ahí un producto se pasa a «para
+  comprar» (11).
 
 ### Sin conexión (15b)
 
@@ -184,17 +250,31 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla.
 - **Sin conexión se puede vender, anular, corregir, cambiar y vender en cuenta corriente**
   (constitución, IV); el servidor lo revisa al volver, y un límite de cuenta superado va a las
   anomalías.
+- **Se puede vender sin conexión** hasta el tope que fija Administración (06) desde el último contacto
+  con el servidor, de arranque 24 horas, como entrar sin conexión (15); pasado eso, solo se ve. La
+  copia del catálogo muestra de cuándo es.
+- **Una venta sin conexión que el servidor no acepta al volver** va a las anomalías, y quien la hizo
+  ve un aviso con lo que pasó la próxima vez que abre la aplicación.
+
+### Quién hizo qué (05)
+
+- **Una acción por venta,** con el total, los medios, el cliente y la factura; al abrirla, cada
+  renglón con su cantidad y su precio, y si fue a mano o con descuento. Lo mismo para cobros,
+  anulaciones, correcciones, cambios, devoluciones, presupuestos, pedidos, «No llevó» y cada factura
+  reenviada, con el teléfono.
+- **Llevan su tipo propio,** para filtrarlos: el precio a mano debajo del costo, el descuento sobre el
+  tope, pasarse del límite de cuenta corriente y el cambio sin la venta.
 
 ### Permisos (02)
 
 - **Vender trae:** «Vender», «Poner precio a mano», «Hacer descuentos sobre el tope», «Vender en
   cuenta corriente», «Ver las ventas del día», «Ver ventas de otros días», «Anular ventas del día»,
-  «Anular ventas de cualquier día» (anular incluye corregir y cambiar) y «Registrar devoluciones». Al
-  instalar, todos van al Administrador (02 · R7.4).
+  «Anular ventas de cualquier día» (anular incluye corregir y cambiar), «Registrar devoluciones»,
+  «Aceptar cambios sin la venta» y «Ver lo que no se vendió». Al instalar, todos van al
+  Administrador (02 · R7.4); «Aceptar cambios sin la venta» no se suma solo a ningún otro rol.
 
 ## Lo que falta decidir
 
-- Pedidos de clientes de lo que no hay, combos, productos propios y dólares en detalle (09, 07, 08).
-- La cuenta corriente completa (13), el cierre de caja (14) y los movimientos de stock (09).
-- Sin conexión en detalle (15b), las consultas no satisfechas (quién las ve y cómo) y qué detalle de
-  cada venta va a Quién hizo qué (05).
+De Vender, nada. Lo que sigue abierto es de otros capítulos y se pregunta en su análisis: la cuenta
+corriente completa (13), el cierre de caja (14), el stock y sus ajustes (09) y la lista «para
+comprar» con los fallados (11). Las teclas y los atajos de cada pantalla van con la maqueta.
