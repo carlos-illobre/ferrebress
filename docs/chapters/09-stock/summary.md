@@ -1,10 +1,10 @@
 # 09 · Stock: resumen
 
 Cuánto hay de cada producto, cómo se corrige a mano, lo fallado y la anomalía de lo que se vendió
-sin estar inventariado.
+sin estar inventariado. Reglas completas en [rules.md](rules.md).
 
-**Estado:** en análisis (etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios
-y las pantallas.
+**Estado:** reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación
+de Carlos.
 
 ## Lo decidido hasta ahora
 

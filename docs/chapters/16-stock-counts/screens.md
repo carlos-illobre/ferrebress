@@ -1,0 +1,196 @@
+# 16 · Conteos: pantallas
+
+Qué muestra cada pantalla y qué se puede hacer en ella, por su funcionalidad. No dice cómo se ve:
+la vista se puede cambiar sin tocar la lógica (constitución, «Cómo se trabaja»). Las reglas están
+en [rules.md](rules.md); acá se nombran por su número.
+
+Valen para todas, salvo que se diga otra cosa:
+
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
+  computadora, resumidos en el celular). En la computadora todo se hace con el teclado. En el
+  celular, con una mano, el pulgar y sin desplazarse al costado: se cuenta parado frente al estante,
+  con la otra mano en la mercadería.
+- **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
+  «Reintentar», R8.2; contar es la excepción, R8.1), sin permiso (02 · R7.7) y vacía (dice qué
+  hacer).
+- **Se espejan** con el celular y la computadora vinculados (R1.5).
+- **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso
+  (R1.2).
+- **Mientras se cuenta no se ve el stock de ningún producto** (R4.2): solo en «Revisar y cerrar» y
+  en el historial.
+
+**Maqueta:** se diseña en la etapa 2, para todas las pantallas de este capítulo.
+
+## 1. Depósito → Conteos: «Para contar»
+
+Lo primero que se ve: qué conviene contar hoy (R7).
+
+**Muestra:**
+
+- Los conteos abiertos, arriba, cada uno con su sector, quién lo empezó, cuándo y cuántos productos
+  lleva contados de cuántos; el que lleva más días que el tope, marcado (R5.5).
+- Los sectores con productos de conteo vencido, de más a menos, cada uno con cuántos vencidos
+  tiene, cuántos son A, B y C, y cuándo se contó por última vez (R7.5).
+- Aparte, cuántos productos con el conteo vencido no tienen sector, con el acceso a la lista de
+  stock filtrada por «Sin sector» (R7.6).
+
+**Se puede:**
+
+- Retomar un conteo abierto (pantalla 4).
+- Empezar el conteo de un sector, con «Contar stock» (pantalla 4).
+- Ir a los sectores (pantalla 2) y al historial (pantalla 6).
+
+**Vacía:** si no hay sectores, dice que el primer paso es crear uno y ponerle productos. Si no hay
+nada vencido, «Está todo al día», con cuándo vence lo próximo.
+
+**Teclado (computadora):** ↑ ↓ recorren los sectores, Enter abre el conteo del elegido; un atajo
+para los sectores y otro para el historial.
+
+## 2. Los sectores
+
+La lista de los sectores, en el orden en que se recorre el local (R2).
+
+**Muestra:** cada sector con su nombre, cuántos productos tiene, cuándo se cerró su último conteo y
+quién lo cerró, o «Nunca se contó», y si tiene un conteo abierto (R2.3). Al final, «Sin sector», con
+cuántos productos no tienen.
+
+**Se puede,** con «Contar stock»:
+
+- Crear un sector, con solo su nombre; el repetido o el vacío se rechazan en el lugar (R2.1).
+- Renombrarlo y cambiarlo de lugar en la lista: se guarda al hacerlo, con «Deshacer» (R1.6, R2.2).
+- Borrarlo: si tiene productos, antes dice cuántos quedan «Sin sector»; con un conteo abierto, no se
+  puede y dice por qué (R2.6).
+- Abrir un sector (pantalla 3).
+
+**Vacía:** dice para qué sirve un sector y ofrece crear el primero.
+
+**Teclado (computadora):** un atajo para crear; ↑ ↓ recorren; ↑ ↓ con Alt cambian el orden; Enter
+abre el elegido.
+
+## 3. El sector
+
+Un sector y sus productos. Se llega desde la pantalla 1 o la 2.
+
+**Muestra:**
+
+- Su nombre, cuántos productos tiene, su último conteo y, si hay uno abierto, quién lo empezó,
+  cuándo y cuánto lleva.
+- Sus productos, en orden alfabético, con su código, su descripción, su letra (A, B o C) y cuándo
+  se contó cada uno por última vez, con los vencidos marcados. Sin cantidades.
+- Sus conteos cerrados (pantalla 6).
+
+**Se puede:**
+
+- «Contar»: empieza el conteo o retoma el abierto, con «Contar stock» (pantalla 4).
+- Bajar el PDF para contar en papel (R4.7).
+- Sacar productos del sector o pasarlos a otro, eligiendo varios, con «Contar stock» (R3.1).
+- Renombrarlo o borrarlo, como en la pantalla 2.
+
+**Vacía:** sin productos, dice que se le ponen desde la ficha, desde la lista de stock o contándolos
+acá.
+
+## 4. El conteo
+
+Contar un sector (R4). Es la pantalla que más se usa con el celular.
+
+**Muestra:**
+
+- El sector, cuántos productos lleva contados de cuántos y quiénes están contando.
+- Arriba, y siempre al alcance del pulgar en el celular: «Escanear», «Contar escaneando» y el
+  buscador.
+- La lista del sector: primero lo que falta contar, después lo contado, con la cantidad contada,
+  quién lo contó y, si todavía no se mandó, que está pendiente (R4.3, R8.3).
+- Lo encontrado sin producto, aparte, con su descripción y su cantidad.
+
+**El recorrido de un renglón:**
+
+1. Se elige el producto: escaneando, buscando o tocándolo en la lista (R4.3).
+2. Si no es de este sector: si estaba en otro, avisa en cuál, con «Pasarlo acá» y «Cancelar»
+   (R3.2).
+3. Se escribe la cantidad, con el teclado de números en el celular y el cursor ya en la caja en la
+   computadora. Una que no vale se dice en el lugar.
+4. Si ya estaba contado, por esta persona o por otra: «Ya contaste 8» o «Ana ya contó 8», con
+   «Sumar» y «Reemplazar» (R4.5, R4.9).
+5. Se confirma y queda listo para el siguiente, sin pasos de más: el cursor vuelve al buscador y,
+   si se venía escaneando, el lector queda a un toque.
+
+**Se puede,** con «Contar stock»:
+
+- «Contar escaneando»: cada lectura suma 1 al producto leído y se ve cuánto lleva; suena o vibra
+  con cada una (R4.4).
+- Corregir o quitar un renglón (R4.10).
+- Anotar algo «Encontrado sin producto», con descripción y cantidad (R4.8); se ofrece solo cuando
+  se lee un código que no es de ningún producto (R4.6).
+- Descartar el conteo, confirmando con cuántos renglones se pierden (R5.4).
+- Ir a «Revisar y cerrar», con «Ajustar stock» (pantalla 5).
+- Salir: el conteo queda abierto y se retoma después, desde cualquier dispositivo (R5.1).
+
+**Sin conexión:** con trabajar sin conexión habilitado, se sigue contando en el conteo que ya
+estaba abierto; cada renglón dice que está pendiente hasta que se manda. «Revisar y cerrar» y
+«Descartar» están apagados, y dicen que necesitan conexión (R8).
+
+**Vacía:** un sector sin productos dice que se empieza escaneando o buscando lo que hay en el
+estante: lo que se cuenta queda en este sector.
+
+**Teclado (computadora):** el cursor arranca en el buscador; ↑ ↓ recorren la lista sin sacarlo de
+ahí; Enter elige el producto y, en la cantidad, confirma; Esc vuelve al buscador; Alt + E escanea
+con el celular; un atajo para «Contar escaneando», otro para «Encontrado sin producto» y otro para
+«Revisar y cerrar».
+
+## 5. Revisar y cerrar
+
+Lo contado contra lo esperado, antes de cerrar (R6). Solo con «Ajustar stock».
+
+**Muestra:**
+
+- El sector, quiénes contaron y cuántos productos se contaron.
+- Las diferencias, de la más grande a la más chica: el producto, lo contado, lo esperado y la
+  diferencia; las que pasan el tope del ajuste grande, marcadas «Recontar» (R6.2, R6.3). Con «Ver
+  costos», cada diferencia en pesos y el total.
+- Los contados que coinciden, después, plegados, con cuántos son.
+- Los que estaban «sin contar» y ahora tienen su primer número, aparte (R6.7).
+- Lo del sector que no se contó, cada uno con «No se contó» (de arranque) o «No hay ninguno», y
+  las dos opciones para todos juntos (R6.4).
+- Lo encontrado sin producto, que va a las anomalías (R4.8).
+
+**Se puede:**
+
+- Volver al conteo a recontar un producto, desde su renglón (R6.3).
+- Elegir qué pasa con cada no contado, o con todos.
+- Cerrar, con un botón que dice lo que va a pasar («Cerrar: 12 diferencias, 3 pasan a 0»). Mientras
+  se aplica se ve el avance; al terminar, cuántos stocks cambiaron y cuántas anomalías se sumaron.
+  Si falla, dice por qué y el conteo sigue abierto, con «Reintentar» (R6.5, R6.6).
+
+**Teclado (computadora):** ↑ ↓ recorren los renglones; Enter en una diferencia vuelve a contar ese
+producto; ← → eligen «No se contó» o «No hay ninguno»; un atajo para cerrar.
+
+## 6. El historial y un conteo cerrado
+
+Los conteos cerrados (R6.10).
+
+**Muestra:** la lista, del más nuevo al más viejo, con el sector, cuándo se cerró, quiénes contaron,
+quién cerró, cuántos productos se contaron y cuántos tuvieron diferencia. Se filtra por sector. Al
+abrir uno: cada renglón con lo contado, lo esperado, la diferencia, quién lo contó y cuándo; lo que
+se eligió para lo no contado; lo encontrado sin producto; y, con «Ver costos», las diferencias en
+pesos.
+
+**Se puede:** solo mirar; un conteo cerrado no se anula ni se vuelve a abrir (R6.9). Desde un
+renglón se va a la ficha del producto.
+
+**Vacía:** «Todavía no se cerró ningún conteo».
+
+## 7. Lo que se suma a otras pantallas
+
+- **En la ficha del producto** ([Catálogo](../07-catalog/screens.md)): su sector o «Sin sector», que
+  cambia quien tiene «Contar stock» (R3.1).
+- **En Depósito → Stock** ([Stock](../09-stock/screens.md)): el filtro por sector y «Sin sector», y
+  elegir varios productos para ponerles un sector (R3.1, R3.4).
+- **Al vender** (10): el sector del producto, en el renglón (09 · R3.5).
+- **Al recibir mercadería** (11): «Sin sector» en el renglón del producto que no tiene, con la
+  elección de uno a un toque (R3.3).
+
+## Lo que se agrega a Administración
+
+Las pantallas de Administración están en el [capítulo 06](../06-administration/screens.md): los
+siete ajustes de los conteos (R7.8) y las anomalías «Diferencia grande en un conteo», «Conteo
+abierto hace mucho» y «Encontrado sin producto» (R9.3), cada una con el enlace a su conteo.
