@@ -29,11 +29,12 @@
   .marco.phone { border: 8px solid var(--tinta); border-radius: 36px; overflow: hidden }
   iframe, .marco img { display: block; border: 0; width: 100%; height: 100% }
   .vacio { color: var(--suave); padding: 48px }
+  .secciones { display: flex; margin: 0 4px 8px } .secciones button { flex: 1; width: auto; text-align: center; padding: 6px 8px }
   @media (max-width: 700px) { body { grid-template-columns: 1fr; grid-template-rows: auto 1fr } aside { max-height: 35vh } }
 </style>
 </head>
 <body>
-<aside><h1>Maquetas de Ferrebress</h1><nav id="lista"></nav></aside>
+<aside><h1>Maquetas de Ferrebress</h1><div class="grupo secciones" id="secciones" aria-label="Sección"></div><nav id="lista"></nav></aside>
 <main>
   <header>
     <div class="grupo" id="dispositivos" aria-label="Dispositivo"></div>
@@ -46,7 +47,10 @@
 (function () {
   var SIZE = { desktop: [1366, 768], phone: [390, 844] };
   var DEVICE = { desktop: "Computadora", phone: "Celular" };
-  var data, state = { screen: null, device: "desktop", n: 0 };
+  var data, state = { screen: null, device: "desktop", n: 0, section: null };
+  // Cada versión de la maqueta va en su sección, para no mezclarla con las originales: la sale del prefijo del id.
+  var SECTIONS = [["v2-", "Versión 2"], ["v1-", "Versión 1"], ["", "Originales"]];
+  function sectionOf(id) { for (var i = 0; i < SECTIONS.length; i++) if (id.indexOf(SECTIONS[i][0]) === 0) return SECTIONS[i][1]; }
 
   function el(tag, text, attrs) { var e = document.createElement(tag); if (text) e.textContent = text; for (var k in attrs || {}) e.setAttribute(k, attrs[k]); return e; }
   function screen() { return data.screens.find(function (s) { return s.id === state.screen; }); }
@@ -54,8 +58,16 @@
 
   function render() {
     var lista = document.getElementById("lista"); lista.textContent = "";
+    var present = SECTIONS.map(function (x) { return x[1]; }).filter(function (n) { return data.screens.some(function (s) { return sectionOf(s.id) === n; }); });
+    if (!state.section) state.section = state.screen ? sectionOf(state.screen) : present[0];
+    var secs = document.getElementById("secciones"); secs.textContent = "";
+    present.forEach(function (n) {
+      var b = el("button", n, { "aria-pressed": String(n === state.section) });
+      b.onclick = function () { state.section = n; render(); };
+      secs.appendChild(b);
+    });
     var modules = [];
-    data.screens.forEach(function (s) { if (modules.indexOf(s.module) < 0) modules.push(s.module); });
+    data.screens.filter(function (s) { return sectionOf(s.id) === state.section; }).forEach(function (s) { if (modules.indexOf(s.module) < 0) modules.push(s.module); });
     modules.forEach(function (m) {
       lista.appendChild(el("h2", m));
       data.screens.filter(function (s) { return s.module === m; }).forEach(function (s) {
@@ -94,7 +106,7 @@
   function go() { location.hash = [state.screen, state.device, state.n + 1].join("/"); }
   function read() {
     var p = location.hash.slice(1).split("/");
-    if (p[0]) state.screen = p[0];
+    if (p[0]) { state.screen = p[0]; state.section = sectionOf(p[0]); }
     if (SIZE[p[1]]) state.device = p[1];
     state.n = Math.max(0, (parseInt(p[2], 10) || 1) - 1);
     render();
