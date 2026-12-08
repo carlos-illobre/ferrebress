@@ -16,7 +16,7 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **R1.2** El primer Administrador de cada ambiente se carga una sola vez, al instalar, con un
   comando en el servidor que recibe su correo y su nombre. El comando se niega si ya hay alguna
   persona cargada: después de instalar no crea a nadie. No usa la configuración del ambiente. Ese
-  primer Administrador tiene el rol Administrador (R7.4) y es una persona más: se la puede dar de
+  primer Administrador recibe el rol Superadministrador (R7.4) y es una persona más: se la puede dar de
   baja como a cualquiera (R4).
 - **R1.3** Nunca queda nadie que administre: siempre hay al menos una persona activa que ya entró
   alguna vez con «Administrar personas» y al menos una con «Administrar roles» (pueden ser la misma o
@@ -144,9 +144,29 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 
   «Administrar personas», «Cortar sesiones y huellas» y «Administrar roles» incluyen «Ver las
   personas»: al tildar cualquiera de los tres en un rol, se tilda solo y no se puede destildar
-  mientras estén. Los demás
-  capítulos suman los suyos; hoy, «Ver quién hizo qué» (05 · R3.1), en el grupo «Usuarios», que incluye
-  «Ver las personas» y «Ver costos», y «Trabajar sin conexión» (15 · R1.2), en su grupo «Sin conexión».
+  mientras estén.
+
+  Los demás capítulos suman los suyos, cada uno en su grupo. Qué deja hacer cada permiso y cuáles
+  incluyen a otros lo dice el capítulo que lo define:
+
+  | Grupo | Permisos | Dónde se definen |
+  |---|---|---|
+  | Usuarios | Los cuatro de arriba y «Ver quién hizo qué», que incluye «Ver las personas» y «Ver costos» | 05 · R3.1 |
+  | Vender | Vender · Poner precio a mano · Hacer descuentos sobre el tope · Vender en cuenta corriente · Vender sobre el límite · Ver las ventas del día · Ver ventas de otros días · Anular ventas del día · Anular ventas de cualquier día · Registrar devoluciones · Aceptar cambios sin la venta · Ver lo que no se vendió | 10 · R1.2, R1.3 |
+  | Catálogo | Ver costos · Administrar proveedores · Cargar listas · Cambiar márgenes · Cambiar los datos de un producto · Unir productos · Chatear con la IA | 08 · R1.2, R10.14; 07 · R4.3, R16.1 |
+  | Depósito | Ajustar stock · Contar stock | 09 · R1.3; 16 · R1.2 |
+  | Compras | Encargar compras · Recibir mercadería · Anular compras · Registrar pagos a proveedores · Ver la deuda con proveedores | 11 · R1.2 |
+  | Clientes | Ver clientes · Administrar clientes · Cobrar cuentas corrientes · Devolver saldo a favor | 13 · R1.2 |
+  | Caja | Cerrar la caja · Mover dinero de la caja · Ver los cierres de caja · Ajustar la caja | 14 · R1.2, R7.2 |
+  | Negocio | Ver cómo va el negocio · Ver la ganancia · Cargar gastos | 14 · R9.2 |
+  | Mejoras y errores | Atender mejoras y errores | 12 · R1.3 |
+  | Procesos | Ver procesos · Dibujar procesos | 17 · R1.2 |
+  | Sin conexión | Trabajar sin conexión | 15 · R1.2 |
+  | Administración | Cambiar los ajustes · Revisar las anomalías · Cambiar la clave de la IA · Cargar el certificado de ARCA | 06 · R1.4, R9.3; 08 · R11.4; 10 · R10.13 |
+
+  «Vender sobre el límite» deja cobrar en cuenta corriente pasándose del límite del cliente
+  (10 · R5.7), y «Ajustar la caja», anotar un «Ajuste de caja» (14 · R7.2): cada uno es un permiso
+  aparte, que ningún otro incluye.
 - **R7.2** **Lo que no pide ningún permiso:** entrar, salir y el manual; la configuración del propio
   dispositivo (salvo «Trabajar sin conexión», que pide su permiso, 15 · R1.2), y ver y cerrar las sesiones propias y cortar el propio celular perdido, en
   Configuración (04 · R6 a R8);
@@ -173,11 +193,19 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   lista, otra opción del menú o atrás), se pregunta «¿Descartar los cambios del rol?», con «Seguir editando» y
   «Descartar». Si lo que se guarda da acceso (darle el rol a alguien o sumar un permiso), pide
   Google o la huella (R3.8) una sola vez.
-- **R7.4** **Al instalar** el sistema hay un solo rol, Administrador, con todos los permisos que
-  existen. Cada permiso nuevo que trae un capítulo se le suma solo al rol Administrador, así siempre
-  hay alguien que lo puede usar y repartir; a los demás roles, recién cuando alguien se lo agrega.
-  Los roles que propone cada capítulo (Vendedor, Comprador…) se escriben en ese capítulo. El rol
-  Administrador se puede renombrar y cambiar, pero no borrar.
+- **R7.4** **Al instalar** el sistema hay dos roles: **Administrador**, con todos los permisos que
+  existen menos los dos del Superadministrador, y **Superadministrador**, con todos. El primer
+  Administrador (R1.2) recibe el rol Superadministrador. Cada permiso nuevo que trae un capítulo se
+  les suma solo a los dos, así siempre hay alguien que lo puede usar y repartir; a los demás roles,
+  recién cuando alguien se lo agrega. **La excepción** son «Cambiar la clave de la IA» (08 · R11.4)
+  y «Cargar el certificado de ARCA» (10 · R10.13): no se le suman al rol Administrador, solo al
+  Superadministrador, que es el único que cambia la clave de la IA y el CUIT y el certificado de
+  ARCA. Los roles que propone cada capítulo (Vendedor, Comprador…) se escriben en ese capítulo. El
+  rol Administrador se puede renombrar y cambiar, pero no borrar.
+- **R7.14** **Los dos permisos del Superadministrador los da solo quien los tiene:** sumarle
+  cualquiera de los dos a un rol, o darle a una persona un rol que los tiene, pide tener ese
+  permiso, además de «Administrar roles». Así un Administrador no se los da a sí mismo. Sin
+  tenerlos, esas casillas y ese rol se ven sin poder tocarse, y el servidor lo rechaza (R7.6).
 - **R7.5** **Cada persona activa tiene al menos un rol**, y puede todo lo que permite cualquiera de
   ellos. Darle o quitarle un rol pide «Administrar roles». Para que alguien no pueda hacer nada se lo
   da de baja (R4).
@@ -196,8 +224,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   estaba haciendo en otra parte sigue como lo dejó; a los 5 segundos va solo a su primera opción, o
   antes si toca «Ir a <opción>».
 - **R7.9** **Sin conexión** se usan los permisos que la persona tenía la última vez que habló con el
-  servidor; al volver la conexión se actualizan, y lo hecho sin permiso el servidor lo rechaza
-  (15 · etapa b).
+  servidor; al volver la conexión se actualizan, y el servidor revisa lo hecho con los permisos que
+  conoce al llegar (15 · R8.4).
 - **R7.10** **Las personas que ya estaban** cuando llega esta etapa quedan con el rol Administrador,
   que es lo que podían hacer hasta ahora.
 - **R7.11** **Nadie actúa sobre quien tiene más:** sobre una persona que tiene algún permiso que
@@ -213,7 +241,7 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 
 - **E01** **Dado** un ambiente recién instalado, sin personas, **cuando** se corre el comando del
   primer Administrador con un correo y un nombre, **entonces** esa persona queda cargada con el rol
-  Administrador y entra con Google.
+  Superadministrador y entra con Google.
 - **E02** **Dado** un ambiente con alguna persona cargada, **cuando** se corre el comando del primer
   Administrador, **entonces** se niega y no carga a nadie.
 - **E03** **Dado** dos personas activas, **cuando** una se quiere dar de baja a sí misma, **entonces**
@@ -308,7 +336,9 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 ### Roles y permisos
 
 - **E34** **Dado** el sistema recién instalado, **cuando** se mira la pestaña Roles, **entonces** hay
-  un solo rol, Administrador, con todos los permisos, y lo tiene el primer Administrador.
+  dos roles: Superadministrador, con todos los permisos, que tiene el primer Administrador, y
+  Administrador, con todos menos «Cambiar la clave de la IA» y «Cargar el certificado de ARCA», que
+  no tiene nadie.
 - **E35** **Dado** alguien con «Administrar roles», **cuando** crea el rol «Encargado» con «Cortar
   sesiones y huellas» y confirma que es él (R3.8), **entonces** el rol queda para asignar, con «Ver
   las personas» tildado solo.
@@ -347,7 +377,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   le agrega un permiso a un rol, **entonces** la aplicación pide Google o la huella; **cuando** se
   quita un rol o un permiso, no lo pide.
 - **E51** **Dado** un capítulo nuevo que trae el permiso «Vender», **cuando** se instala, **entonces**
-  el rol Administrador lo tiene y los demás roles no, hasta que alguien se lo agregue.
+  los roles Administrador y Superadministrador lo tienen y los demás roles no, hasta que alguien se
+  lo agregue.
 - **E52** **Dado** un celular que entró sin conexión, **cuando** trabaja sin conexión, **entonces** usa
   los permisos que tenía la última vez que habló con el servidor, y se actualizan al volver la
   conexión.
@@ -389,3 +420,17 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **E65** **Dado** un rol con cambios, uno de los cuales no se puede guardar (el nombre repetido, o
   sacarle el rol a una persona que se quedaría sin ninguno), **cuando** se toca «Guardar rol»,
   **entonces** no se guarda nada y se dice cuál y por qué.
+- **E66** **Dado** la pantalla de un rol, **cuando** se miran los permisos, **entonces** están en
+  sus grupos (Usuarios, Vender, Catálogo, Depósito, Compras, Clientes, Caja, Negocio, Mejoras y
+  errores, Procesos, Sin conexión y Administración), y «Vender sobre el límite» y «Ajustar la caja»
+  no se tildan solos al tildar ningún otro.
+- **E67** **Dado** una persona con el rol Administrador y sin el Superadministrador, **cuando** le
+  manda al servidor una clave de la IA o un certificado de ARCA, **entonces** el servidor lo rechaza
+  diciendo qué permiso falta, y nada cambia.
+- **E68** **Dado** una persona con «Administrar roles» y sin «Cambiar la clave de la IA», **cuando**
+  quiere sumarle ese permiso a un rol o darle a alguien, también a sí misma, el rol
+  Superadministrador, **entonces** no puede: se ven sin poder tocarse, y el servidor lo rechaza si
+  se lo pide directo.
+- **E69** **Dado** el Superadministrador, **cuando** le da el rol Superadministrador a otra persona
+  y confirma que es él (R3.8), **entonces** esa persona puede cambiar la clave de la IA y el
+  certificado de ARCA desde su próximo pedido.

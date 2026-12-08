@@ -3,17 +3,21 @@
 El registro de lo que hace cada persona y cómo se consulta. Reglas completas en [rules.md](rules.md).
 
 **Estado:** reglas aprobadas; «Actualizar solo» y los medidores (R4.6, R4.12, E34, E49 a E56, y
-03 · R4.5; roadmap T118) están hechos y Carlos los probó; quedan detalles gráficos (T128). La historia de un dato se muestra con el catálogo (roadmap,
-T115); cuánto se guarda se decide con el plan de copias (T116).
+03 · R4.5; roadmap T118) están hechos y Carlos los probó; quedan detalles gráficos (T128). La historia de un producto se ve en su ficha (07 · R14); cuánto
+se guarda se decide con el plan de copias (T116).
 
 ## Cada regla en una línea
 
 - **Qué se anota:** cada acción que cambia algo, de cualquier capítulo, y los intentos rechazados;
   mirar no se anota, salvo abrir Quién hizo qué, una vez por sesión y por día; solo lo que quedó
   guardado (R1).
-- **Qué se guarda:** qué pasó en palabras y su grupo; cuándo, con la hora del servidor (o la del
-  celular, marcada como sin confirmar); quién y a quién, con el nombre de ese momento y «(hoy: …)»;
-  solo lo que cambió, con el antes y el después; dispositivo, navegador y dirección de internet (R2).
+- **Qué se guarda:** qué pasó en palabras y su grupo (uno por parte de la aplicación; cada capítulo
+  dice qué anota en el suyo); cuándo, con la hora del servidor; lo hecho sin conexión, con su marca
+  y dos horas, cuándo se hizo (la del servidor en el último contacto más lo que midió el
+  dispositivo) y cuándo llegó, o la del dispositivo marcada «hora no confirmada» si no se puede
+  saber; quién y a quién, con el nombre de ese momento y «(hoy: …)»; solo lo que cambió, con el
+  antes y el después, salvo los datos personales de clientes y vendedores, de los que queda qué
+  dato cambió sin sus valores; dispositivo, navegador y dirección de internet (R2).
 - **Quién lo ve:** quien tiene «Ver quién hizo qué», que ve todo de todos, sin huecos; al instalar,
   el Administrador; sin el permiso no hay vista propia (R3).
 - **La pestaña:** Más → Usuarios → Quién hizo qué; todo, lo más nuevo primero; de a 20 en la

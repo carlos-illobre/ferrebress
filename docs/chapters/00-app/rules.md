@@ -12,14 +12,27 @@ ambiente de pruebas.
   En la computadora va a la izquierda; en el celular, abajo. Dónde va el menú no es una regla que
   limite al director de arte: es la elección de hoy.
 - **R1.2** Cada parte tiene sus pestañas (el submenú):
-  - Vender: Vender · Ventas de hoy.
-  - Catálogo: Productos · Listas · Duplicados.
-  - Depósito: Stock · Compras · Contar.
-  - Negocio: Resumen. Negocio es para los números del negocio.
+  - Vender: Vender · Ventas del día · Presupuestos · Pedidos (10 · R1.1). «Pedidos» son los que
+    encargan los clientes.
+  - Catálogo: Productos · Listas · Duplicados · Ítems libres (07 · R11.1, 08 · R1.1, 10 · R2.9).
+  - Depósito: Stock · Fallados · Para comprar · Pedidos · Recibir · Conteos (09 · R1.1, 11 · R1.1,
+    16 · R1.1). Acá «Pedidos» son los que se le hacen a un proveedor.
+  - Negocio: Resumen · Ventas · Compras · Inventario · Gastos · Para el contador · Caja · Clientes ·
+    Proveedores · Lo que no se vendió (14 · R1.1, R9.1; 13 · R1.1; 11 · R1.1; 10 · R19.4). Negocio es
+    para los números del negocio y para las cuentas con clientes y proveedores.
   - Más: Anomalías · Procesos · Mejoras y errores · Usuarios · Configuración · Administración ·
     Manual. Usuarios tiene sus pestañas: Usuarios · Roles · Quién hizo qué (la auditoría registra lo que hacen
     las personas; administrarlas y ver lo que hicieron no es parte del negocio). En el celular, Más es una
     sola lista, sin grupos, en este mismo orden.
+- **R1.9** **Un número al lado de una parte o de una opción** dice cuánto hay ahí para mirar, y lo
+  define el capítulo de esa opción: las sugerencias pendientes en Duplicados (07 · R11.1), los
+  productos con stock bajo en Depósito (09 · R8.3), las facturas vencidas en Negocio y en Proveedores
+  (11 · R8.9), las anomalías abiertas en Más y en Administración (06 · R9.5) y lo nuevo en Mejoras y
+  errores (12 · R7). Lo ve solo quien puede abrir esa opción; sin nada, no hay número. Llega con los
+  pedidos que la aplicación ya hace, sin consultas propias (R4.3).
+- **R1.10** **El menú de la persona** (en la computadora, su tarjeta, al pie del menú; en el celular,
+  en Más) dice quién entró y con qué roles, y tiene «Avisar» (12 · R2.2) y «Salir». «Avisar» está
+  en cualquier pantalla y no pide ningún permiso.
 - **R1.7** El nombre de cada parte, opción y pestaña tiene que tener sentido para lo que abre. Dos
   pantallas van dentro de una misma parte u opción solo si tienen algo en común, y el nombre de esa
   parte u opción dice qué es eso en común.
@@ -87,19 +100,21 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
 ## 4. La conexión
 
 - **R4.1** Una luz de conexión dice uno de tres estados: «En línea · todo enviado», «Sin conexión · N
-  por enviar» o «Enviando…». En la computadora está siempre a la vista, al pie del menú, en la misma
+  por enviar» o «Enviando…». Se pone en rojo cuando algo lleva sin mandarse más horas que las que
+  fija Administración, y dice que hay que buscar internet (15 · R10.3). En la computadora está siempre a la vista, al pie del menú, en la misma
   tarjeta que el indicador del vínculo con el celular (03 · R4.1), debajo de él. En el celular va
   debajo del título de cada pantalla, que empieza arriba de todo (el celular no tiene cabecera con el
   logotipo ni la persona: la persona y «Salir» están en Más), al lado del indicador del vínculo, y
   **solo cuando no está todo en línea**: con todo enviado, ahí se ve solo el indicador del vínculo. Sin
   nada del vínculo que mostrar, la luz está sola, en su lugar.
 - **R4.2** Al tocarla, muestra el detalle de lo que está por enviar: qué es, de cuándo y quién lo
-  hizo.
+  hizo (15 · R10.1). Cada persona ve solo lo suyo: lo que otra dejó sin mandar en ese dispositivo no
+  se ve ni se manda con otra sesión (15 · R7.8).
 - **R4.3** La luz no consulta nada por su cuenta: dice lo que muestran las respuestas del servidor y
   los avisos del navegador. Ningún temporizador consulta la red.
 - **R4.4** Sin conexión, lo que no puede andar se pone gris y dice «Sin conexión»: se puede leer lo
-  que ya estaba en pantalla, pero no tocar nada. Solo queda disponible salir de la aplicación
- .
+  que ya estaba en pantalla, pero no tocar nada. Solo quedan disponibles salir de la aplicación y
+  avisar un error o pedir una mejora, que se guarda y sale al volver la conexión (12 · R4.1).
 - **R4.5** Si el dispositivo tiene habilitado trabajar sin conexión, lo de atender clientes y
   proveedores sigue andando; lo demás se pone gris. Qué anda sin conexión está en
   [qué necesita internet](../what-needs-internet.md).
@@ -198,12 +213,18 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
   que se estaba haciendo, y «Seguir sin avisar». Muestra un código del error y la hora, para
   nombrarlo si alguien pregunta.
 - **R9.4** El aviso lleva una captura de la pantalla y los últimos pasos que se hicieron (qué se
-  tocó y en qué pantalla), sin datos de clientes ni la sesión de la persona, y con tapado todo lo que
-  pide «Ver costos»: los importes (costos, y los precios que dejan sacarlos, como los de los
-  márgenes rápidos), los márgenes y los proveedores. Se guarda en el dispositivo hasta que se manda,
-  o hasta «Salir» o hasta que vence la sesión, también si venció con la aplicación cerrada.
-- **R9.2** Mientras no exista el módulo de mejoras y errores, el aviso guarda qué pasó para mandarlo
-  cuando exista.
+  tocó y en qué pantalla), sin lo que se escribió y sin la sesión de la persona. La captura tapa los
+  datos de clientes (nombre, teléfono, CUIT, saldo) y todo lo que pide «Ver costos»: los importes
+  (costos, y los precios que dejan sacarlos, como los de los márgenes rápidos), los márgenes y los
+  proveedores; se tapa siempre, y lo que se guarda y se manda es la captura ya tapada (12 · R3). Se
+  guarda en el dispositivo hasta que se manda. Si antes se toca «Salir» o vence la sesión, no se
+  borra: queda guardado y sale cuando esa persona vuelve a entrar en ese dispositivo; otra persona
+  que entre ahí no lo ve ni lo manda (12 · R4.3).
+- **R9.2** El aviso va a Mejoras y errores (capítulo 12): «Avisar y seguir» entra como un aviso
+  «Algo anda mal» de quien lo tocó, con el código del error, y es el único que no pide texto
+  (12 · R2.9); «Seguir sin avisar» manda solo el código, la hora, la pantalla y la versión, sin decir
+  quién fue (12 · R5.1). Un error en la entrada, sin sesión, queda guardado y sale cuando alguien
+  entra en ese dispositivo (12 · R4.4).
 - **R9.3** Lo que se estaba haciendo no se pierde por el error: la venta en curso, por ejemplo,
   sigue ahí al volver.
 
@@ -221,6 +242,14 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
 - **E01** **Dado** que la aplicación se abre, **cuando** carga, **entonces** muestra el menú con
   Vender · Catálogo · Depósito · Negocio · Más, a la izquierda en la computadora y abajo en el
   celular, y abre la primera opción que exista.
+- **E01b** **Dado** una persona que puede usar todo, **cuando** abre cada parte, **entonces** ve
+  sus pestañas en el orden de R1.2: en Vender, Vender · Ventas del día · Presupuestos · Pedidos; en
+  Depósito, Stock · Fallados · Para comprar · Pedidos · Recibir · Conteos.
+- **E01c** **Dado** tres sugerencias de duplicados pendientes y ningún producto con stock bajo,
+  **cuando** mira el menú quien puede abrir Duplicados, **entonces** «Duplicados» lleva un 3 y
+  Depósito no lleva número; quien no puede abrir Duplicados no ve la opción ni el número.
+- **E01d** **Dado** cualquier pantalla, **cuando** se abre el menú de la persona, **entonces** están
+  «Avisar» y «Salir», tenga los permisos que tenga.
 - **E02** **Dado** el menú, **cuando** se mira una opción que todavía no existe, **entonces** dice
   «Pronto» y al tocarla no pasa nada.
 - **E02b** **Dado** el menú en producción, **cuando** se lo mira, **entonces** está igual que en el
@@ -286,6 +315,9 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
   dice «Sin conexión» y cuántas cosas hay por enviar.
 - **E22** **Dado** cosas por enviar, **cuando** se toca la luz, **entonces** muestra cada una: qué es,
   de cuándo y quién la hizo.
+- **E22b** **Dado** algo sin mandar desde hace más horas que las que fija Administración, **cuando**
+  se mira la luz, **entonces** está en rojo y dice que hay que buscar internet; se puede seguir
+  trabajando (15 · R10.3).
 - **E23** **Dado** la aplicación abierta sin usarse, **cuando** pasa cualquier tiempo, **entonces** no
   hace ningún pedido al servidor. Las excepciones, con lo que gasta cada una de los datos del
   celular, están anotadas aparte (las mantiene el diseño técnico); hoy, la entrada a la vista, que
@@ -293,7 +325,7 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
   código.
 - **E24** **Dado** un dispositivo sin trabajo sin conexión, **cuando** se corta la conexión,
   **entonces** la pantalla se pone gris, dice «Sin conexión», lo que ya estaba se sigue leyendo y
-  solo deja salir.
+  solo deja salir y mandar un aviso, que queda guardado hasta que vuelve la conexión.
 - **E25** **Dado** un dispositivo con trabajo sin conexión, **cuando** se corta la conexión,
   **entonces** lo de atender clientes y proveedores sigue andando y lo demás se pone gris.
 - **E26** **Dado** la pantalla gris por falta de conexión, **cuando** vuelve la conexión, **entonces**
@@ -371,8 +403,13 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
 
 - **E49** **Dado** un error que la persona no puede resolver, **cuando** pasa, **entonces** se muestra
   «Algo salió mal», con qué hacer para seguir y un botón para avisarlo.
-- **E50** **Dado** que se tocó avisar antes de que exista Mejoras y errores, **cuando** ese módulo
-  exista, **entonces** el aviso guardado llega ahí.
+- **E50** **Dado** «Algo salió mal», **cuando** se toca «Avisar y seguir», **entonces** el aviso
+  queda en Mejoras y errores como «Algo anda mal», de quien lo tocó, con el código, la captura
+  tapada y los últimos pasos, sin haber escrito nada (12 · R2.9), y la persona vuelve a lo que estaba
+  haciendo.
+- **E50b** **Dado** un aviso de «Algo salió mal» guardado sin mandar, **cuando** se toca «Salir» y
+  después entra otra persona en ese dispositivo, **entonces** el aviso sigue guardado, la otra
+  persona no lo ve ni lo manda, y sale cuando vuelve a entrar quien lo hizo.
 
 ### El ambiente de pruebas
 
@@ -387,6 +424,6 @@ las va ajustando al usarla; los atajos (R2.8 a R2.11) son de cada pantalla.
   no muestra ningún dato del negocio.
 - **E54** **Dado** el aviso de «Algo salió mal», **cuando** se lo manda, **entonces** lleva la captura
   y los últimos pasos, y no lleva datos de clientes ni la sesión de la persona, ni costos ni
-  márgenes.
+  márgenes: en la captura están tapados.
 - **E55** **Dado** cualquier pantalla, **cuando** la aplicación pide algo al servidor, **entonces** lo
   hace por HTTPS, a la misma dirección de la que se bajó la aplicación.

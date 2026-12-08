@@ -9,7 +9,7 @@
 ## 2. El lector de códigos
 
 Se abre encima de la pantalla que lo pide, con «Escanear» (en la computadora, también Alt + E), y se
-cierra solo al leer uno (R9.2). Por su funcionalidad; cómo se ve, cuando se haga la interfaz.
+cierra solo al leer uno; en Vender y al contar escaneando queda abierto y lee uno tras otro (R9.2). Por su funcionalidad; cómo se ve, cuando se haga la interfaz.
 
 **Muestra, en el celular:**
 

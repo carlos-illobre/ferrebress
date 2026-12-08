@@ -8,10 +8,10 @@ capítulos; este dice qué se guarda de cada acción, quién lo ve y cómo.
 **La idea:** la base guarda el presente y este registro, la historia (constitución, principio V).
 Solo recibe acciones nuevas: nada de lo anotado se cambia ni se borra desde la aplicación.
 
-**Fuera de este capítulo, por ahora:** la historia de un dato (todo lo que le pasó a un precio o a
-un stock) se muestra con el catálogo, cuando hay productos reales que mostrar; este capítulo ya
-guarda, de cada acción, la cosa que tocó, para poder leerla después. Cuánto tiempo se guarda el
-registro se decide con el plan de copias de la base.
+**Fuera de este capítulo:** la historia de un producto (todo lo que le pasó a su precio, a su stock
+y a sus datos) se ve en su ficha, en «Historia» (07 · R14), que la lee de este registro, hasta donde
+este guarde; por eso este capítulo guarda, de cada acción, la cosa que tocó. Cuánto tiempo se guarda
+el registro se decide con el plan de copias de la base.
 
 ## 1. Qué se anota
 
@@ -32,11 +32,20 @@ registro se decide con el plan de copias de la base.
 
 - **R2.1** **Qué pasó:** el tipo de acción, con un texto que se entiende sin saber de sistemas
   («Le dio el rol Vendedor a Marcos»), escrito por el capítulo que la conoce, y su grupo (la parte
-  de la aplicación: Entrar, Usuarios, Roles, Sin conexión, Rechazos, y las que sumen los demás
-  capítulos).
-- **R2.2** **Cuándo:** la fecha y la hora del servidor (constitución, principio VI). Lo hecho sin
-  conexión cuya hora el servidor no pudo confirmar lleva la hora del celular, con la marca «hora
-  del celular, sin confirmar» (15 · R3.3).
+  de la aplicación): Entrar, Usuarios, Roles, Sin conexión, Rechazos, Administración, Catálogo,
+  Vender, Depósito, Compras, Clientes, Caja, Negocio, Mejoras y errores y Procesos. Qué acciones
+  anota cada capítulo, y en qué grupo, lo dice ese capítulo: en «Catálogo», por ejemplo, van los
+  cambios de un producto, las listas, unir y separar productos, «Son distintos», cada sugerencia de
+  Claude, «Buscar duplicados», elegir el proveedor en uso y buscar con una foto (07 · R5.1, R16.3;
+  08 · R9.1, R16.1).
+- **R2.2** **Cuándo:** la fecha y la hora del servidor (constitución, principio VI). **Lo hecho sin
+  conexión** lleva la marca «Hecho sin conexión» y dos horas: **cuándo se hizo** y **cuándo llegó**
+  al servidor (15 · R12.1). La hora en que se hizo es la del servidor en el último contacto de ese
+  dispositivo más el tiempo que pasó desde entonces, medido en el dispositivo sin usar el reloj que
+  la persona puede cambiar (15 · R7.6). Si esa hora no se puede saber, la acción lleva la del reloj
+  del dispositivo, con la marca «hora no confirmada». La entrada sin conexión que el servidor no
+  pudo confirmar lleva la hora del celular, con la marca «hora del celular, sin confirmar»
+  (15 · R3.3).
 - **R2.3** **Quién:** la persona que la hizo, con el nombre que tenía en ese momento. Si después le
   cambiaron el nombre, se muestra el de entonces y, al lado, «(hoy: <nombre de hoy>)».
   - Lo que hace el sistema solo figura como «El sistema».
@@ -45,7 +54,11 @@ registro se decide con el plan de copias de la base.
 - **R2.4** **A quién o a qué:** la persona, el rol o la cosa que la acción tocó, también con el
   nombre que tenía en ese momento. Una acción puede tocar más de una.
 - **R2.5** **Qué cambió:** de cada cambio, solo lo que cambió, con lo que había antes y lo que
-  quedó («Nombre: Marcos → Marcos Pérez»). No se guarda la cosa entera.
+  quedó («Nombre: Marcos → Marcos Pérez»). No se guarda la cosa entera. **De los datos personales
+  de alguien de afuera se guarda qué dato cambió, sin sus valores:** el teléfono, el DNI o CUIT, el
+  domicilio, el correo y la nota de un cliente (13 · R12.1), y el contacto del vendedor de un
+  proveedor (08 · R9.1). Como el registro no se cambia ni se borra, es la forma de que borrar los
+  datos de un cliente a pedido (13 · R10.6) sirva.
 - **R2.6** **Desde dónde:** el tipo de dispositivo (celular o computadora), su nombre si tiene
   (04 · R9), con el de ese momento, el navegador y la dirección de internet desde la que llegó el
   pedido.
@@ -218,6 +231,19 @@ registro se decide con el plan de copias de la base.
   confirmar».
 - **E10** **Dado** cualquier acción con conexión, **cuando** se anota, **entonces** lleva la hora del
   servidor, aunque el reloj del dispositivo esté atrasado.
+- **E57** **Dado** una venta hecha sin conexión a las 10:15 que llegó al servidor a las 12:40,
+  **cuando** se mira su acción, **entonces** lleva la marca «Hecho sin conexión» y las dos horas:
+  hecha a las 10:15 y llegada a las 12:40.
+- **E58** **Dado** un dispositivo con el reloj atrasado dos horas, sin conexión, cuyo último
+  contacto con el servidor fue a las 9:00, **cuando** hace una venta 75 minutos después y llega al
+  servidor, **entonces** la acción dice que se hizo a las 10:15, y no la hora de su reloj.
+- **E59** **Dado** algo hecho sin conexión cuya hora no se puede saber, **cuando** se mira su
+  acción, **entonces** lleva la hora del reloj del dispositivo con la marca «hora no confirmada».
+- **E60** **Dado** un cliente al que le cambian el teléfono y el domicilio, **cuando** se mira el
+  detalle de la acción, **entonces** dice que cambiaron el teléfono y el domicilio, sin el valor de
+  antes ni el de después.
+- **E61** **Dado** dos productos unidos y una venta cobrada, **cuando** se filtra por tipo,
+  **entonces** la unión está en el grupo «Catálogo» y la venta, en «Vender».
 
 ### Quién lo ve
 

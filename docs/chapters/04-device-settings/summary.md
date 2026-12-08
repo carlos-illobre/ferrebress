@@ -19,8 +19,11 @@ en [rules.md](rules.md).
 - **Instalar:** solo donde el navegador sabe; «Ya está instalada» si se abrió en el navegador; los
   pasos en el iPhone; en el celular, un aviso una sola vez después de entrar, después de la huella
   y nunca en pruebas, donde la instalada se llama «Ferrebress pruebas» (R4).
-- **Trabajar sin conexión:** se muda de Más a Configuración, solo en el celular y con su permiso; sin
-  la huella vinculada, apagada y dice por qué; se prende solo si el servidor confirma la huella (R5).
+- **Trabajar sin conexión:** en Configuración, en el celular y en la computadora, con su permiso; en
+  el celular pide la huella vinculada (sin ella, apagada y dice por qué) y se prende solo si el
+  servidor la confirma; en la computadora no pide huella y solo deja seguir con la sesión abierta;
+  prendida, muestra de cuándo es la copia, cuánto ocupa, cuánto hay sin mandar y hasta cuándo se
+  puede trabajar (R5).
 - **Mis celulares con huella:** los propios, con «Este» en el que se usa; «Quitar» como en Usuarios,
   salvo el de la mano, que sigue adentro; «Vincular este celular con mi huella» (R6).
 - **Mis sesiones:** las de otros dispositivos, con «Cerrar» y «Cerrar todas» (R7). Lo mismo que en la
@@ -28,8 +31,7 @@ en [rules.md](rules.md).
 - **Se me perdió:** en cada celular propio, corta todo de un toque (R8).
 - **El nombre del dispositivo:** del dispositivo, lo pone cualquiera que lo use, hasta 30 letras; se ve en
   todos lados y queda en Quién hizo qué (R9). Sin conexión, «Lo tuyo» gris (R10).
-- **Afuera:** el vínculo (va solo en su indicador, 03), los decimales (salen del redondeo de Administración, 06) y cuánto
-  guarda el dispositivo (con 15, etapa b).
+- **Afuera:** el vínculo (va solo en su indicador, 03) y los decimales (salen del redondeo de Administración, 06).
 
 ## Lo que falta decidir
 

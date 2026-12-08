@@ -212,6 +212,9 @@ quita, el resto sigue andando igual.
 - **R9.2** **Lee uno y se cierra solo:** vuelve a la pantalla con lo leído, en el lugar que lo pidió
   (una búsqueda o una caja). Para leer otro, se lo abre de nuevo. No hay botón «Enviar». La cámara se
   prende siempre con un toque de la persona, y se apaga sola a los 2 minutos sin leer nada.
+  **En Vender y al contar escaneando, la cámara queda abierta:** lee un código tras otro hasta que
+  se la cierra, y qué hace con cada lectura lo dice su capítulo (10 · R6.3, 16 · R4.4). Vale también
+  cuando lee para la computadora (R9.5).
 - **R9.3** **Siempre se puede tipear:** el lector tiene una caja para escribir el código, que se manda
   con Enter, por si la cámara no lo lee.
 - **R9.4** **Sin cámara, o sin permiso del navegador para usarla,** el lector dice «No se puede usar la
@@ -437,6 +440,9 @@ quita, el resto sigue andando igual.
   **entonces** la cámara se apaga y el lector se cierra.
 - **E58** **Dado** un pedido de la computadora esperando al celular, **cuando** pasan 10 minutos,
   **entonces** el pedido se cierra y el celular, al abrirse, no lo muestra.
+- **E68** **Dado** el lector abierto en Vender o en «Contar escaneando», **cuando** lee un código,
+  **entonces** la cámara sigue abierta y lee el siguiente sin volver a tocar «Escanear»; se cierra
+  cuando la persona la cierra, o sola a los 2 minutos sin leer nada.
 
 ### Las fotos para la computadora
 

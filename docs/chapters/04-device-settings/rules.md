@@ -15,8 +15,8 @@ otros dispositivos, cortar mi propio celular perdido y el nombre del dispositivo
 - **El formato de la fecha no se elige:** en el país todos los dispositivos la muestran igual (día,
   mes y año) y la opción cambiaría poco. Cada pantalla la muestra en el orden día, mes y año, larga
   o corta según el lugar, y dice «hoy» y «ayer» donde le sirve.
-- **Cuánto guarda el dispositivo** no se muestra hasta que el celular guarde lo que se hace sin
-  conexión (15, etapa b).
+- **Cuánto guarda el dispositivo** se muestra solo con «Trabajar sin conexión» prendida (R5.6): sin
+  la opción, el dispositivo no guarda nada del negocio (15 · R4.5).
 
 ## 1. La pantalla
 
@@ -102,17 +102,28 @@ otros dispositivos, cortar mi propio celular perdido y el nombre del dispositivo
 
 ## 5. Trabajar sin conexión
 
-- **R5.1** **«Trabajar sin conexión»** está en Configuración, solo en el celular, con las reglas del
-  capítulo 15 (15 · R1): solo con su permiso, y para prenderla hacen falta conexión y la huella de
-  esa persona vinculada en ese celular.
+- **R5.1** **«Trabajar sin conexión»** está en Configuración, en el celular y en la computadora, con
+  las reglas del capítulo 15 (15 · R1, R5): solo con su permiso, y para prenderla hace falta
+  conexión. En el celular hace falta además la huella de esa persona vinculada en ese celular, y
+  prenderla deja entrar y trabajar sin conexión (15 · R5.1).
 - **R5.2** **Sin el permiso, no aparece** (00 · R1.8).
-- **R5.3** **Con el permiso y sin la huella vinculada en ese celular,** aparece apagada, sin poder
+- **R5.3** **En el celular, con el permiso y sin la huella vinculada en él,** aparece apagada, sin poder
   prenderla, con «Para usarla, primero vinculá tu huella en este celular». Si el celular tiene la
   huella de otra persona (01 · R2.3), dice «Este celular tiene la huella de otra persona: solo ella
   puede trabajar sin conexión acá.».
-- **R5.5** **Solo se prende si el servidor confirma** que la huella de ese celular es de esa persona:
-  nadie puede reemplazar la opción de la dueña de la huella.
-- **R5.4** **En la computadora no aparece** (15 · R1.1).
+- **R5.5** **En el celular, solo se prende si el servidor confirma** que la huella de ese celular es
+  de esa persona: nadie puede reemplazar la opción de la dueña de la huella.
+- **R5.4** **En la computadora no pide huella** y no deja entrar sin conexión: deja seguir
+  trabajando con la sesión que ya estaba abierta cuando se cortó (15 · R5.2). Es de cada persona en
+  esa computadora: en una que usan varios, la tiene prendida quien la prendió (15 · R5.3).
+- **R5.6** **Al prenderla se baja la copia,** con su avance y cuánto pesa; con datos móviles, antes
+  dice cuánto va a bajar y pregunta (15 · R5.5). **Prendida, la opción muestra** de cuándo es la
+  copia, cuánto ocupa lo guardado en el dispositivo, cuántas cosas hay sin mandar y hasta cuándo se
+  puede trabajar sin conexión (15 · R10.6); con la copia vieja, ofrece «Ponerla al día con datos»
+  (15 · R6.6).
+- **R5.7** **Se apaga sola** cuando el servidor dice que la cuenta fue dada de baja, que ya no tiene
+  el permiso o que el dispositivo fue denunciado como perdido (15 · R5.6). Apagarla borra las copias
+  del dispositivo; lo que estaba sin mandar no se borra: se manda (15 · R6.9).
 
 ## 6. Mis celulares con huella
 
@@ -286,8 +297,16 @@ permiso. Hace lo mismo en los dos lugares, aunque cada uno lo muestre a su maner
 - **E37** **Dado** un celular con la huella de Ana y la opción prendida por ella, **cuando** entra Beto,
   que tiene el permiso, y abre Configuración, **entonces** la opción está apagada, no se puede prender
   y dice que el celular tiene la huella de otra persona; la opción de Ana sigue igual.
-- **E31** **Dado** la computadora, **cuando** se abre Configuración, **entonces** no está «Trabajar sin
-  conexión».
+- **E31** **Dado** una persona con el permiso, en la computadora y con conexión, **cuando** abre
+  Configuración, **entonces** está «Trabajar sin conexión» y la prende sin que le pida la huella.
+- **E60** **Dado** la opción recién prendida, **cuando** se mira Configuración, **entonces** dice
+  «Bajando la copia» con su avance; al terminar, muestra de cuándo es la copia, cuánto ocupa lo
+  guardado, cuántas cosas hay sin mandar y hasta cuándo se puede trabajar sin conexión.
+- **E61** **Dado** una computadora que usan Ana y Beto, con la opción prendida por Ana, **cuando**
+  entra Beto y abre Configuración, **entonces** su opción está apagada y no ve nada de lo que Ana
+  tiene sin mandar.
+- **E62** **Dado** la opción prendida con dos ventas sin mandar, **cuando** se la apaga, **entonces**
+  las copias se borran del dispositivo y las dos ventas siguen guardadas hasta que se mandan.
 
 ### Mis celulares con huella
 

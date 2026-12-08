@@ -33,7 +33,7 @@ aprobado; las fotos (R10), con 07b2b (que la computadora se la pida al celular),
   pestaña a la vista, abierto solo mientras hace falta (R7).
 - **Auditoría:** vincular, reemplazar, desvincular y por qué terminó; no el espejo (R8).
 - **El lector de códigos:** la cámara del celular, sin internet, los códigos de artículos (no un QR);
-  lee uno y se cierra; siempre se puede tipear. La computadora lo pide al celular por el espejo, sin
+  lee uno y se cierra, salvo en Vender y al contar escaneando, donde queda abierta; siempre se puede tipear. La computadora lo pide al celular por el espejo, sin
   modo aparte; sin celular ofrece vincularlo, con el celular cerrado dice que se lo abra y con el
   espejo en pausa ofrece reanudarlo. La cámara se prende con un toque y se apaga a los 2 minutos sin
   leer; un pedido que espera se cierra a los 10 (R9).

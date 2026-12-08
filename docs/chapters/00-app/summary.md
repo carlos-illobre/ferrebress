@@ -6,16 +6,22 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 
 ## Cada regla en una línea
 
-- **Marco:** menú Vender · Catálogo · Depósito · Negocio · Más, con pestañas por parte; lo que falta
-  dice «Pronto» solo en pruebas; siempre abre en la primera opción y no recuerda nada (R1).
+- **Marco:** menú Vender · Catálogo · Depósito · Negocio · Más, con pestañas por parte (Vender:
+  Vender · Ventas del día · Presupuestos · Pedidos; Catálogo: Productos · Listas · Duplicados · Ítems
+  libres; Depósito: Stock · Fallados · Para comprar · Pedidos · Recibir · Conteos; Negocio: Resumen ·
+  Ventas · Compras · Inventario · Gastos · Para el contador · Caja · Clientes · Proveedores · Lo que
+  no se vendió); lo que falta dice «Pronto»; siempre abre en la primera opción y no recuerda nada;
+  un número al lado de una opción dice cuánto hay para mirar; el menú de la persona tiene «Avisar» y
+  «Salir» (R1).
 - **Una sola aplicación** que se adapta a cualquier pantalla (R1.5).
 - **Teclado (solo computadora):** cursor con Tab, marca con las flechas; ← → pestañas y menú, ↑ ↓
   menú y listas; Enter activa, Esc cierra; atajos con Alt + letra, visibles solo mientras Alt está
   apretado y válidos solo en la pantalla que se ve (R2).
 - **Celular:** el cursor nunca arranca en una caja de texto (R2.12).
 - **Textos:** largo en la computadora, corto en el celular y en pantallas angostas (R3).
-- **Conexión:** una luz con tres estados y el detalle de lo pendiente (en el celular, solo cuando no está todo en línea); sin conexión, lo que no
-  anda se pone gris (se lee, no se toca) y solo deja salir; sin consultas propias (R4).
+- **Conexión:** una luz con tres estados y el detalle de lo pendiente (en el celular, solo cuando no está todo en línea), en rojo si algo lleva
+  demasiado sin mandarse; sin conexión, lo que no anda se pone gris (se lee, no se toca) y solo deja
+  salir y avisar; sin consultas propias (R4).
 - **Versión nueva:** recién abierta se actualiza sola; en uso avisa y se puede cerrar; en segundo plano y
   sin nada a medio hacer, se actualiza sola; si el servidor ya no la entiende, se bloquea con
   «Actualizar» (R5).
@@ -26,7 +32,8 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
   ms de espera y cancelando la anterior (R7).
 - **Formatos:** «$ 45.500», con los decimales del paso de redondeo (los costos, con centavos); cantidades con su unidad; la hora del
   servidor en la zona del negocio, igual para todos; cada persona elige solo el formato de la hora (R8).
-- **Si algo falla:** «Algo salió mal» con un botón para avisarlo, con captura y últimos pasos (R9).
+- **Si algo falla:** «Algo salió mal» con un botón para avisarlo, con la captura tapada y los últimos
+  pasos; el aviso va a Mejoras y errores (12) y, sin mandar, no se borra al salir (R9).
 - **Ambiente de pruebas:** marco magenta fijo y cartel (R10).
 
 ## Lo que falta decidir
