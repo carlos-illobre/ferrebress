@@ -2,8 +2,8 @@
 
 La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, inventario y gastos.
 
-**Estado:** en análisis (etapa 1): la caja tiene sus decisiones tomadas; «Cómo va el negocio» se
-analiza después de Compras (11).
+**Estado:** en análisis (etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios
+y las pantallas.
 
 ## Lo decidido hasta ahora: la caja
 
@@ -86,9 +86,72 @@ analiza después de Compras (11).
 - **Negocio → Caja:** los movimientos de la caja abierta y «Retiro», «Gasto», «Ingreso» y «Cerrar la
   caja»; y la pestaña «Cierres», con el historial.
 
+## Lo decidido hasta ahora: «Cómo va el negocio»
+
+### Períodos y ventas
+
+- **Períodos:** hoy, esta semana, este mes, este año o un rango. Cada número se compara con el
+  período anterior y con el mismo período del año pasado.
+- **De las ventas se ve** el total, la cantidad, el promedio por venta, y el reparto por medio de
+  pago, por persona, por día de la semana y por hora; lo devuelto, aparte.
+- **Lo que más se vende:** un ranking por unidades, por pesos y por ganancia, que se filtra por
+  proveedor y marca.
+
+### Ganancia y resultado
+
+- **La ganancia se calcula con el costo guardado en cada renglón** en el momento de vender.
+- **«Ganancia bruta»** es lo vendido sin IVA menos el costo. **«Resultado»** es la ganancia bruta
+  menos los gastos. Los retiros del dueño se muestran aparte y no restan.
+- **Lo vendido sin costo** (ítems libres y servicios) cuenta en las ventas y, en la ganancia, va
+  aparte como «sin costo».
+
+### El stock en dinero
+
+- **El stock vale** su cantidad por el costo de la lista vigente: lo que cuesta reponerlo. Lo «sin
+  contar» (09) no se suma, y se dice cuántos productos quedan afuera.
+- **El dinero invertido** se ve en total, por proveedor y por marca.
+- **Lo que no rota:** los productos con stock y sin ventas en los días que fija Administración (06),
+  de arranque 90, ordenados por lo que vale lo parado.
+
+### Gastos
+
+- **Las categorías** son una lista corta que arma un Administrador, de arranque: Sueldos, Alquiler,
+  Servicios, Impuestos, Flete, Mantenimiento y Otros. Es la misma de los gastos de la caja.
+- **Los gastos que no salen de la caja** se cargan en Negocio → Gastos, con fecha, categoría, importe
+  y medio. Los que se repiten se marcan «todos los meses», y cada mes se proponen para confirmar el
+  importe.
+- **Los carga** quien tiene «Cargar gastos»; los de la caja, quien tiene «Mover dinero de la caja».
+
+### Compras, cuentas e impuestos
+
+- **De las compras se ve** lo comprado por proveedor, los pagos hechos, la deuda a la fecha y lo que
+  vence en 7 y en 30 días (11).
+- **De los clientes se ve** el total que deben, lo atrasado y el saldo a favor, con un toque para ir a
+  «Para recordar» (13).
+- **«Para el contador»:** por mes, las ventas (de las facturas de ARCA) y las compras, cada una con su
+  IVA por tasa, y una cuenta aproximada de lo que queda a pagar o a favor.
+- **Cada tabla se baja como planilla,** con el mismo permiso con que se ve.
+
+### Permisos (02)
+
+- **«Ver cómo va el negocio»:** ventas, rankings y lo que no rota, sin costos. **«Ver la ganancia»:**
+  ganancia, gastos, resultado, dinero invertido, compras, deudas e IVA. **«Cargar gastos».** Al
+  instalar, todos van al Administrador (02 · R7.4).
+
+### Cómo se usa
+
+- **Los números se calculan al abrir y al tocar «Actualizar»;** no se actualizan solos (constitución,
+  III). Necesita conexión: sin ella se ve en gris lo último que se vio, con «Reintentar».
+- **Un solo gráfico,** en Resumen: ventas y ganancia por día del período, contra el anterior. Lo
+  demás, en números y tablas. Cada número abre su detalle y dice de dónde sale.
+- **El resumen en palabras** se arma con frases de reglas fijas, sin IA.
+- **En Quién hizo qué** (05) se anotan los gastos cargados, cambiados o anulados, los cambios de
+  categorías y cada exportación, con qué y de qué período. Mirar no se anota.
+
+### Las pantallas
+
+- **Negocio → Resumen, Ventas, Compras, Inventario, Gastos y «Para el contador».**
+
 ## Lo que falta decidir
 
-- De la caja, nada. Se pregunta en su capítulo: cómo se registra el pago a un proveedor (11), y dónde
-  y con qué permiso se cobra una cuenta corriente (13).
-- «Cómo va el negocio» completo: ventas, compras, inventario en dinero, las categorías de gastos, los
-  gastos fijos que no salen de la caja y cómo entran los retiros del dueño en el resultado.
+De este capítulo, nada.

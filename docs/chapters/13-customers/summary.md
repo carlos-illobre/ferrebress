@@ -1,0 +1,109 @@
+# 13 · Clientes: resumen
+
+Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben.
+
+**Estado:** en análisis (etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios
+y las pantallas.
+
+## Lo decidido hasta ahora
+
+### La ficha
+
+- **El nombre es lo único obligatorio.** Opcionales: teléfono, DNI o CUIT, condición frente al IVA,
+  razón social, domicilio, correo y una nota.
+- **El alta rápida,** desde la venta, pide nombre y teléfono y la hace cualquiera con «Vender» (10).
+  Lo demás se completa en la ficha.
+- **Para una factura A,** al tipear el CUIT los datos se traen del padrón de ARCA y el cliente queda
+  guardado (10).
+- **Dos clientes pueden llamarse igual:** avisa si ya hay uno con el mismo nombre o teléfono. El CUIT
+  no se repite.
+- **Cambiar datos, habilitar la cuenta corriente y poner el límite y el descuento** pide «Administrar
+  clientes».
+- **El descuento del cliente** es un porcentaje fijo en su ficha, que se aplica solo a los precios
+  calculados al elegirlo en la venta (10). Un descuento de la venta se suma encima, y para el tope
+  cuenta solo ese extra.
+
+### La cuenta corriente
+
+- **Un cliente nuevo no la tiene:** se habilita a mano, con un límite de deuda opcional. Pasarse del
+  límite avisa sin frenar y solo lo hace quien tiene el permiso (10).
+- **Una cuenta está «atrasada»** desde los días que fija Administración (06), de arranque 30, contados
+  desde la venta impaga más vieja. Venderle a un cliente atrasado avisa sin frenar.
+- **La antigüedad de la deuda** se ve en días y repartida en «hasta 30», «31 a 60» y «más de 60».
+- **La deuda que ya estaba en el cuaderno** se carga como una «Deuda anterior» por cliente, con su
+  fecha y su importe: no lleva factura y no mueve stock ni caja. La carga quien tiene «Administrar
+  clientes».
+
+### Los pagos
+
+- **Se cobran** en la ficha del cliente y desde Vender, con «Cobrar cuenta». Cobra quien tiene «Cobrar
+  cuentas corrientes».
+- **Con varios medios,** como una venta, y sin recargos ni descuentos por medio de pago: el pago baja
+  la deuda por lo que se paga. Entra en la caja del día con su medio (14).
+- **Se aplica a la deuda total,** cancelando primero las ventas más viejas; se pueden elegir ventas
+  puntuales.
+- **Lo que supera la deuda** queda como saldo a favor.
+- **El recibo** es un PDF (no es factura), con lo pagado y el saldo que queda, que se manda por
+  WhatsApp con un toque.
+- **Un pago mal cargado** se deshace con «Deshacer»; después se anula con motivo, con el permiso de
+  cobrar, y la deuda vuelve. Si fue en efectivo y esa caja ya se cerró, se compensa con un ajuste en
+  la caja abierta (14).
+
+### El saldo a favor
+
+- **Queda siempre en la ficha de un cliente** y se usa como el medio de pago «Saldo a favor» (10).
+- **No vence.**
+- **Se devuelve en efectivo** con «Devolver saldo a favor», y sale de la caja (14).
+
+### Reclamar
+
+- **El resumen de cuenta** es un PDF con el saldo, las ventas impagas (fecha, factura e importe) y los
+  pagos del período, que se manda por WhatsApp con un toque. El período se elige; de arranque, desde
+  la última vez que la cuenta quedó en cero.
+- **«Para recordar»** lista los atrasados; cada uno tiene un botón que abre WhatsApp con un mensaje
+  armado y el resumen. Nada sale solo.
+
+### Duplicados, baja y datos personales
+
+- **Unir dos clientes** pide «Administrar clientes»: se elige cuál queda, y ventas, pagos, deuda,
+  saldo, pedidos y presupuestos pasan a ese.
+- **Un cliente no se borra: se da de baja.** Si tiene deuda o saldo, avisa y deja hacerlo, y queda en
+  el filtro «Dados de baja con deuda o saldo». No se le vende en cuenta corriente.
+- **Quien vende ve** el nombre, el teléfono y el saldo. El domicilio, el correo, las notas y las
+  compras del cliente se ven con «Ver clientes».
+- **Si un cliente pide que se borren sus datos** y no tiene deuda ni saldo, con «Administrar clientes»
+  se borran sus datos personales y sus ventas quedan a nombre de «Cliente borrado». Las facturas ya
+  emitidas no cambian.
+
+### Permisos (02)
+
+- **Clientes trae:** «Administrar clientes», «Ver clientes», «Cobrar cuentas corrientes» y «Devolver
+  saldo a favor». Al instalar, todos van al Administrador (02 · R7.4). «Vender en cuenta corriente»
+  es de Vender (10).
+
+### Sin conexión (15)
+
+- **Se ve el último saldo conocido,** con su hora. Los pagos se cobran sin conexión y se mandan al
+  volver. El alta rápida funciona; si al volver ya existía un cliente con ese teléfono, va a las
+  anomalías como posible duplicado. Cambiar datos y habilitar la cuenta necesitan conexión.
+
+### Quién hizo qué (05) y anomalías (06)
+
+- **Se anotan** las altas, los cambios de datos con el antes y el después, habilitar la cuenta, el
+  límite, el descuento, los pagos y sus anulaciones, el saldo devuelto, las uniones, las bajas y los
+  borrados.
+- **Van a las anomalías:** pasarse del límite, la venta sin conexión sobre el límite y el posible
+  duplicado.
+
+### Las pantallas
+
+- **Negocio → Clientes:** la lista, que se busca por nombre, teléfono o CUIT, con los filtros «Con
+  deuda», «Atrasados», «Con saldo a favor» y «Dados de baja», y arriba el total que deben y el total
+  en saldo a favor; y «Para recordar».
+- **La ficha:** los datos; el saldo con su cuenta; las ventas, los pagos, los presupuestos y los
+  pedidos; lo que más compra; y «Cobrar», «Resumen» y «Recordar».
+- **Desde Vender:** elegir el cliente, el alta rápida y «Cobrar cuenta».
+
+## Lo que falta decidir
+
+De Clientes, nada.
