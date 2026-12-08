@@ -32,6 +32,12 @@ mirarla para saber qué pantallas hay y qué hace cada una (`v1/screens.md` tien
 los ids, y sus pantallas siguen las reglas vigentes), pero no copies su aspecto. Las otras maquetas
 de `docs/design/mockups/` son anteriores: no las mires.
 
+**La versión 2 se ve claramente distinta de la 1.** De v1 no tomás nada de su aspecto: ni el
+estilo, ni los colores, ni el marco, ni dónde están las cosas. De ella solo sirven los ids y los
+datos de ejemplo. **Las pestañas, sobre todo:** en v1 quedaron muy feas, y Carlos las marcó como
+lo peor de su aspecto. Diseñá de cero cómo se pasa entre las vistas de una pantalla y entre las
+partes del menú, en los dos dispositivos.
+
 ## Objetivo
 
 Lo que pidió Carlos, con sus palabras: «más estilo Microsoft, más profesional, con mejor paleta de
