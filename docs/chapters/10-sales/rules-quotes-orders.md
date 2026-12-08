@@ -40,7 +40,8 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **R17.8** **Convertirlo en venta** lo pasa a Vender, con sus renglones, su cliente y sus
   descuentos: ahí se quitan renglones o se cambian cantidades, y se cobra como cualquier venta (R5).
   Así se convierte entero o en parte. Queda «Convertido» recién cuando esa venta se cobra; si se la
-  vacía, sigue como estaba. Un presupuesto convertido no se vuelve a convertir.
+  vacía, sigue como estaba. Un presupuesto convertido no se vuelve a convertir, no se edita y no se
+  borra.
 - **R17.9** **El precio al convertirlo:** mientras está vigente, vale el precio del presupuesto,
   aunque el producto haya cambiado de precio. Vencido, vale el precio del día, y cada renglón que
   cambió muestra el precio del presupuesto, el de hoy y la diferencia antes de cobrar. Lo que se
@@ -54,51 +55,70 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   WhatsApp o se baja, como la factura (R11.3 y R11.4), al teléfono del presupuesto o a otro tipeado.
 - **R17.12** **A Quién hizo qué** va cada presupuesto guardado, con su total y su cliente; cada
   envío, con el teléfono; y su conversión, dentro de la acción de la venta (R9.1).
+- **R17.13** **Un presupuesto vigente se puede editar,** con «Vender»: se abre en Vender, se le
+  agregan o quitan renglones, se cambian cantidades, precios (con sus permisos), descuentos, el
+  cliente o la vigencia, y se guarda de nuevo con el mismo número. Lo que no se toca conserva su
+  precio; lo que se agrega va al precio del día. Uno vencido no se edita: se convierte (R17.9) o se
+  hace otro.
+- **R17.14** **Un presupuesto se puede borrar,** con «Vender», esté vigente o vencido: sale de la
+  lista, con «Deshacer», y su enlace al PDF deja de andar. Editar y borrar van a Quién hizo qué, con
+  lo que había (R9.1).
 
 ## 18. Pedidos de clientes
 
 - **R18.1** **Un pedido de cliente** es lo que alguien encarga porque no hay. Lo toma quien tiene
   «Vender», con conexión (R8.6), desde Vender (con el producto buscado a la vista) o desde la
   pantalla Pedidos.
-- **R18.2** **Qué lleva,** todo obligatorio: el producto, o una descripción libre si no está en el
-  catálogo; la cantidad, con las reglas de R2.4; el nombre y el teléfono de quien lo pide. El día
-  prometido es opcional. El nombre y el teléfono pueden ser los de un cliente guardado (R4.1); si
-  no, quedan en el pedido.
-- **R18.3** **Los estados:** **Pendiente** (todavía no llegó), **Llegó** (está apartado,
-  esperando), **Sin retirar** (se avisó y no vino, R18.10), **Retirado** (se convirtió en venta) y
-  **Cancelado**.
+- **R18.2** **Qué lleva:** uno o más renglones, cada uno con el producto (o una descripción libre,
+  si no está en el catálogo) y la cantidad, con las reglas de R2.4; y el nombre y el teléfono de
+  quien lo pide. Todo eso es obligatorio; el día prometido es opcional. El nombre y el teléfono
+  pueden ser los de un cliente guardado (R4.1); si no, quedan en el pedido.
+- **R18.3** **Los estados:** **Pendiente** (todavía no llegó nada), **Llegó en parte** (algo está
+  apartado y algo falta), **Llegó** (está todo apartado, esperando), **Sin retirar** (se avisó y no
+  vino, R18.10), **Retirado** (se retiró todo) y **Cancelado**. Cada renglón muestra además lo suyo:
+  cuánto falta, cuánto llegó y cuánto ya se retiró.
 - **R18.4** **La seña es opcional.** Si se deja, se cobra en el momento con los medios de pago de
   una venta, menos «Cuenta corriente», entra en la caja como lo cobrado de una venta (14) y se
   factura como adelanto (R10.14). Al retirar, se descuenta de lo que hay que cobrar.
-- **R18.5** **El precio al retirar** es el del día del pedido mientras siga vigente: los mismos días
-  de la vigencia de los presupuestos (R17.3), contados desde el pedido. Después, vale el precio del
-  día, mostrando el del pedido, el de hoy y la diferencia. Lo pedido por descripción libre no tiene
-  precio hasta que se vende, como producto o como ítem libre.
-- **R18.6** **Cuando llega la mercadería:** al cargar la compra que la trae (11), el pedido pasa
-  solo a «Llegó», su cantidad queda **apartada** (09) y se ofrece avisarle al cliente por WhatsApp
-  con un toque, que abre el WhatsApp del dispositivo con su número y un mensaje ya escrito. Si hay
-  varios pedidos del mismo producto, se atienden del más viejo al más nuevo, hasta donde alcance lo
-  recibido. Si llega menos que lo pedido, se aparta lo que llegó y el pedido sigue «Pendiente», con
-  cuánto falta. Un pedido por descripción libre se pasa a «Llegó» a mano.
+- **R18.5** **El precio al retirar,** de cada renglón, es el del día del pedido mientras siga
+  vigente: los mismos días de la vigencia de los presupuestos (R17.3), contados desde el pedido.
+  Después, vale el precio del día, mostrando el del pedido, el de hoy y la diferencia. Lo pedido por
+  descripción libre no tiene precio hasta que se vende, como ítem libre.
+- **R18.6** **Cuando llega la mercadería:** al cargar una compra que trae algo de lo pedido (11 ·
+  R5), lo que llegó queda **apartado** para el pedido (09 · R4.8) y el pedido pasa solo a «Llegó», o
+  a «Llegó en parte» si todavía falta algo. En los dos casos se ofrece avisarle al cliente por
+  WhatsApp con un toque, que abre el WhatsApp del dispositivo con su número y un mensaje ya escrito
+  que dice qué llegó. Si hay varios pedidos del mismo producto, se atienden del más viejo al más
+  nuevo, hasta donde alcance lo recibido. Lo pedido por descripción libre llega cuando se recibe su
+  renglón «sin producto» (11): pasa a «Llegó» igual, y se vende como ítem libre.
 - **R18.7** **Lo apartado se puede vender igual,** con un aviso (R2.5). Si no queda para el pedido,
-  el pedido vuelve a «Pendiente» y vuelve a «Para comprar» (11).
-- **R18.8** **Retirar es convertirlo en venta:** pasa a Vender con su producto, su cantidad, su
-  cliente y su precio (R18.5), y ahí se le puede agregar lo que el cliente lleve además. La seña
-  aparece como ya pagada y baja lo que falta cobrar. Al cobrar, el pedido queda «Retirado», con el
-  acceso a la venta, y lo apartado deja de estarlo. Es la única forma de cerrarlo.
-- **R18.9** **Se cancela a mano,** con «Vender», desde «Pendiente», «Llegó» o «Sin retirar»: lo
-  apartado se libera y la seña queda como saldo a favor del cliente (13), al que se da de alta con
-  el nombre y el teléfono del pedido si no estaba guardado (R15.9). El motivo es opcional.
-- **R18.10** **«Sin retirar»:** si pasan los días que fija Administración (R9.5) desde el aviso (o
-  desde que llegó, si no se avisó) sin que lo retire, el pedido queda «Sin retirar» y lo apartado se
-  libera. Todavía se puede retirar, si hay, o cancelar; la seña queda en el pedido hasta entonces.
-- **R18.11** **La pantalla Pedidos** muestra, del más viejo al más nuevo, cada pedido con su
-  producto, su cantidad, el nombre y el teléfono, el día prometido, la seña, su estado y quién lo
-  tomó. Se busca por nombre, teléfono o producto y se filtra por estado; de arranque, los que no
-  están retirados ni cancelados. Los que pasaron su día prometido sin llegar se marcan. La ve quien
-  tiene «Vender».
-- **R18.12** **Los pedidos pendientes aparecen en «Para comprar»** (11), con su cantidad y el nombre
-  del cliente.
+  ese renglón vuelve a faltar, el pedido vuelve a «Pendiente» o a «Llegó en parte», y lo que falta
+  vuelve a «Para comprar» (11). Si hay apartados del mismo producto para varios pedidos, lo pierde
+  primero el pedido más nuevo. Pasa lo mismo si se anula la compra que lo había traído o un ajuste
+  deja menos que lo apartado (09 · R5.9, 11 · R10).
+- **R18.8** **Retirar es convertirlo en venta:** pasa a Vender con lo que llegó (sus renglones, sus
+  cantidades, su cliente y sus precios, R18.5), y ahí se le puede agregar lo que el cliente lleve
+  además. Se puede retirar lo que llegó aunque falte el resto: el pedido sigue abierto con lo que
+  falta. La seña aparece como ya pagada y baja lo que falta cobrar, y se factura solo lo que se
+  cobra (R10.14). Al cobrar, lo retirado deja de estar apartado; cuando se retiró todo, el pedido
+  queda «Retirado», con el acceso a sus ventas. Es la única forma de cerrarlo.
+- **R18.9** **Se cancela a mano,** con «Vender», desde cualquier estado menos «Retirado»: lo
+  apartado se libera, lo que faltaba sale de «Para comprar» (11), se emite la nota de crédito de la
+  seña (R10.14) y la seña queda como saldo a favor del cliente (13), al que se da de alta con el
+  nombre y el teléfono del pedido si no estaba guardado (R15.9). No se devuelve dinero. El motivo es
+  opcional.
+- **R18.10** **«Sin retirar»:** si pasan los días que fija Administración (R9.5; de arranque, 30)
+  desde el último aviso (o desde que llegó, si no se avisó) sin que retire lo que llegó, el pedido
+  queda «Sin retirar» y lo apartado se libera. Todavía se puede retirar, si hay, o cancelar; la seña
+  queda en el pedido hasta entonces.
+- **R18.11** **La pantalla Pedidos** muestra, del más viejo al más nuevo, cada pedido con sus
+  renglones (producto, cantidad y cuánto llegó), el nombre y el teléfono, el día prometido, la seña,
+  su estado y quién lo tomó. Se busca por nombre, teléfono o producto y se filtra por estado; de
+  arranque, los que no están retirados ni cancelados. Los que pasaron su día prometido sin llegar se
+  marcan. La ve quien tiene «Vender».
+- **R18.12** **Lo que falta de los pedidos aparece en «Para comprar»** (11 · R3), con su cantidad y
+  el nombre del cliente. Si se cancela el pedido al proveedor que lo traía, vuelve a aparecer ahí
+  (11).
 - **R18.13** **A Quién hizo qué** va cada pedido tomado (con su seña), llegado, avisado (con el
   teléfono), cancelado, sin retirar y retirado (R9.1).
 
@@ -121,8 +141,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **R19.5** **Desde ahí un producto se pasa a «para comprar»** (11), con un toque, quien además
   tiene «Encargar compras». Lo que no está en el catálogo no se puede pasar: primero tiene que venir
   en una lista (08).
-- **R19.6** **Necesita conexión,** anotar y mirar (R8.6). Los números se calculan al abrir y al tocar
-  «Actualizar».
+- **R19.6** **Anotar «No llevó» anda sin conexión,** en un dispositivo con «Trabajar sin conexión»:
+  queda guardado y sale solo al volver (R8.1). Mirar «Lo que no se vendió» necesita conexión; sus
+  números se calculan al abrir y al tocar «Actualizar».
 - **R19.7** **Cada «No llevó»** va a Quién hizo qué, con sus renglones y su motivo (R9.1). Mirar la
   pantalla no se anota.
 
@@ -184,8 +205,8 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   Quién hizo qué.
 - **E260** **Dado** dos pedidos pendientes de 2 un. del mismo producto, **cuando** llegan 2,
   **entonces** pasa a «Llegó» el más viejo y el otro sigue «Pendiente».
-- **E261** **Dado** E254, **cuando** llega 1 un., **entonces** queda apartada y el pedido sigue
-  «Pendiente», con «Falta 1».
+- **E261** **Dado** E254, **cuando** llega 1 un., **entonces** queda apartada, el pedido pasa a
+  «Llegó en parte» con «Falta 1», y se ofrece avisarle a Rosa.
 - **E262** **Dado** un pedido en «Llegó» con 2 apartadas y nada más en stock, **cuando** se vende 1 a
   otro cliente, **entonces** la venta avisa que estaba apartada, se cobra, y el pedido vuelve a
   «Pendiente» y a «Para comprar».
@@ -197,10 +218,10 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   la vigencia en 7 días, **cuando** se lo retira, **entonces** vale $ 30.000.
 - **E266** **Dado** lo mismo con el pedido tomado hace 10 días, **cuando** se lo retira,
   **entonces** el renglón muestra $ 30.000, $ 33.000 y la diferencia, y vale $ 33.000.
-- **E267** **Dado** E257, **cuando** se lo cancela, **entonces** queda «Cancelado», lo apartado
-  se libera, y el cliente (dado de alta con el nombre y el teléfono del pedido, si no estaba) tiene
-  $ 10.000 de saldo a favor; no se devuelve dinero.
-- **E268** **Dado** los días para retirar en 10 y un pedido avisado hace 11 días, **cuando** se mira
+- **E267** **Dado** E257, **cuando** se lo cancela, **entonces** queda «Cancelado», lo apartado se
+  libera, se emite la nota de crédito de la seña, y el cliente (dado de alta con el nombre y el
+  teléfono del pedido, si no estaba) tiene $ 10.000 de saldo a favor; no se devuelve dinero.
+- **E268** **Dado** los días para retirar en 30 y un pedido avisado hace 31 días, **cuando** se mira
   Pedidos, **entonces** está «Sin retirar» y lo apartado quedó libre; todavía se puede retirar o
   cancelar.
 - **E269** **Dado** un pedido retirado o cancelado, **cuando** se lo quiere cancelar o retirar,
@@ -239,5 +260,36 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   mira un grupo, **entonces** no ve «Pasar a para comprar».
 - **E282** **Dado** una persona sin «Ver lo que no se vendió», **cuando** abre Negocio, **entonces**
   la pantalla no está; por fuera de la pantalla, el servidor no le da nada.
-- **E283** **Dado** un dispositivo sin conexión, **cuando** se mira «No llevó» en la venta,
-  **entonces** está en gris y dice que necesita conexión.
+- **E283** **Dado** un dispositivo sin conexión y sin «Trabajar sin conexión», **cuando** se mira
+  «No llevó» en la venta, **entonces** está en gris, como toda la venta.
+
+### Lo que completa las secciones anteriores
+
+- **E305** **Dado** un presupuesto vigente con un martillo a $ 12.000, que hoy vale $ 13.000,
+  **cuando** se lo edita agregando una pinza y se guarda, **entonces** conserva su número, el
+  martillo sigue a $ 12.000, la pinza va al precio de hoy, y queda en Quién hizo qué con lo que
+  había.
+- **E306** **Dado** un presupuesto vencido o convertido, **cuando** se lo abre, **entonces** no se
+  puede editar.
+- **E307** **Dado** un presupuesto vigente o vencido, **cuando** se lo borra, **entonces** sale de
+  la lista, con «Deshacer», y su enlace al PDF dice que ya no está disponible.
+- **E308** **Dado** un presupuesto convertido, **cuando** se lo abre, **entonces** no se puede
+  borrar.
+- **E309** **Dado** una persona con «Vender», **cuando** toma un pedido con 2 un. de un producto y 1
+  un. de otro a nombre de «Rosa», **entonces** queda un solo pedido «Pendiente» con dos renglones, y
+  los dos aparecen en «Para comprar» con su nombre.
+- **E310** **Dado** ese pedido, **cuando** llega solo el primer producto, **entonces** el pedido
+  pasa a «Llegó en parte», las 2 un. quedan apartadas y se ofrece avisarle a Rosa qué llegó.
+- **E311** **Dado** ese pedido en «Llegó en parte», **cuando** Rosa retira lo que llegó,
+  **entonces** pasa a Vender solo el primer producto, se cobra, y el pedido sigue abierto con el
+  segundo producto pendiente.
+- **E312** **Dado** lo mismo, **cuando** más tarde llega y se retira el segundo producto,
+  **entonces** el pedido queda «Retirado», con el acceso a sus dos ventas.
+- **E313** **Dado** un pedido por la descripción «Bisagra vaivén 4"», **cuando** en una compra se
+  recibe su renglón «sin producto» (11), **entonces** el pedido pasa a «Llegó» y, al retirarlo, se
+  vende como ítem libre, con el precio que se tipea.
+- **E314** **Dado** dos pedidos con 2 un. apartadas cada uno del mismo producto y nada más en stock,
+  **cuando** se venden 2 a otro cliente, **entonces** vuelve a faltar lo del pedido más nuevo y el
+  más viejo sigue en «Llegó».
+- **E315** **Dado** un pedido en «Llegó», **cuando** se anula la compra que había traído su
+  mercadería, **entonces** vuelve a «Pendiente» y a «Para comprar».

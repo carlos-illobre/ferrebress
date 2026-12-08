@@ -58,7 +58,8 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   | Vender | Armar una venta, cobrarla con cualquier medio que no sea cuenta corriente, dejarla en espera, pasarla a la caja, vender ítems libres, dar de alta rápido un cliente (13), anotar «No llevó», hacer presupuestos y tomar pedidos de clientes, y mandar la factura de una venta propia de hoy. Ver sus propias ventas de hoy, sin totales |
   | Poner precio a mano | Cambiar el precio de un renglón para esa venta, sin tope (R3.2) |
   | Hacer descuentos sobre el tope | Hacer un descuento mayor que el tope de Administración (R3.4) |
-  | Vender en cuenta corriente | Cobrar una venta, o parte de ella, con «Cuenta corriente», también pasándose del límite del cliente (R5.7) |
+  | Vender en cuenta corriente | Cobrar una venta, o parte de ella, con «Cuenta corriente», mientras la deuda del cliente no pase su límite (R5.7) |
+  | Vender sobre el límite | Cobrar en cuenta corriente una venta que deja la deuda del cliente por encima de su límite (R5.7) |
   | Ver las ventas del día | Ver todas las ventas de hoy, de todos, con sus totales (R12) |
   | Ver ventas de otros días | Lo mismo, de cualquier día |
   | Anular ventas del día | Anular, corregir y cambiar una venta de hoy (R13 a R15) |
@@ -70,10 +71,10 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   Como todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4). «Aceptar cambios sin
   la venta» no se suma solo a ningún otro rol.
 - **R1.3** **Unos incluyen a otros** (02 · R7.1): todos incluyen «Vender», menos «Ver lo que no se
-  vendió»; «Ver ventas de otros días» incluye «Ver las ventas del día»; «Anular ventas de cualquier
-  día» incluye «Anular ventas del día» y «Ver ventas de otros días»; «Anular ventas del día» y
-  «Registrar devoluciones» incluyen «Ver las ventas del día». Al tildar uno en un rol, los que
-  incluye se tildan solos.
+  vendió»; «Vender sobre el límite» incluye «Vender en cuenta corriente»; «Ver ventas de otros días»
+  incluye «Ver las ventas del día»; «Anular ventas de cualquier día» incluye «Anular ventas del día»
+  y «Ver ventas de otros días»; «Anular ventas del día» y «Registrar devoluciones» incluyen «Ver las
+  ventas del día». Al tildar uno en un rol, los que incluye se tildan solos.
 - **R1.4** **Permisos de otros capítulos que se usan acá:** «Cambiar márgenes» (07) para cambiar el
   margen desde la venta (R3.3); «Cambiar los datos de un producto» (07) para cargarle un código a un
   producto (R2.10) y armar combos (R7.2); «Ver costos» (08) para ver costos, márgenes y la ganancia;
@@ -82,12 +83,15 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   ajustes» (06) para los números de R9.5.
 - **R1.5** **Sin «Vender»,** la parte Vender no está en el menú (02 · R7.7). Los precios y el stock
   se siguen viendo en el Catálogo, con solo la sesión (07 · R4.1).
-- **R1.6** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
-  qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
-  Vale también para lo que llega hecho sin conexión (R8.7).
+- **R1.6** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada,
+  diciendo qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05
+  · R1.2). Lo que llega hecho sin conexión se controla al llegar: lo de quien nunca tuvo el permiso
+  se rechaza, y lo de quien lo perdió después de hacerlo queda sin aplicar, para revisar (15 ·
+  R8.4).
 - **R1.7** **Lo que anda sin conexión,** en un dispositivo con «Trabajar sin conexión» (15): vender,
-  cobrar, dejar en espera, anular, corregir, cambiar y vender en cuenta corriente (R8). Todo lo demás
-  necesita conexión: sin ella se ve gris lo último que se vio, con «Reintentar» (00 · R4.4).
+  cobrar, dejar en espera, anotar «No llevó», anular, corregir, cambiar y vender en cuenta corriente
+  (R8). Todo lo demás necesita conexión: sin ella se ve gris lo último que se vio, con «Reintentar»
+  (00 · R4.4).
 - **R1.8** **Con el celular y la computadora vinculados,** todo se espeja (03 · R6): la venta en
   curso, lo buscado, el cobro a medio cargar y lo abierto encima (R6).
 - **R1.9** **La vara es el cuaderno** (constitución, II): el orden de la pantalla es buscar, precio,
@@ -154,6 +158,10 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R2.14** **Una venta sin renglones o con total $ 0 no se puede cobrar,** y se dice por qué. Ningún
   renglón queda con importe negativo: un descuento no puede superar lo que descuenta.
 - **R2.15** **Un servicio y un combo** se buscan y se agregan como cualquier producto (R7).
+- **R2.16** **Buscar con una foto** (07 · R15): en el celular, también desde Vender, se le saca una
+  foto a la pieza y las palabras con que se la describe van al buscador de la venta. No pide un
+  permiso propio, necesita conexión y nunca frena: siempre se puede tipear. En la computadora no
+  está.
 
 ## 3. Precios, descuentos y redondeo
 
@@ -180,17 +188,22 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   como dice R10.11.
 - **R3.6** **El descuento del cliente** (13): al elegir un cliente que tiene un porcentaje en su
   ficha, baja solo los precios calculados; no toca el precio a mano, el ítem libre ni el servicio.
-  Cada renglón muestra el precio de siempre y el del cliente. Un descuento de la venta (R3.4) se suma
-  encima, y para el tope cuenta solo ese extra. Al sacar el cliente, los precios vuelven.
+  Cada renglón muestra el precio de siempre y el del cliente. Un descuento de la venta (R3.4) se
+  aplica después, uno sobre otro: con 8 % del cliente y 10 % de la venta, un precio de $ 10.000
+  queda en $ 9.200 y después en $ 8.280. Para el tope cuenta solo el de la venta. Al sacar el
+  cliente, los precios vuelven.
 - **R3.7** **La cuenta del total,** en este orden: la suma de los importes de los renglones, con sus
   descuentos; menos el descuento sobre el total; más o menos el recargo o descuento por medio de pago
   (R5.5); y al final, el redondeo (R3.8). Cada paso se ve como un renglón aparte, con su nombre y su
   importe.
 - **R3.8** **El redondeo:** el total se redondea una sola vez, para arriba, al múltiplo del paso de
-  Administración (06 · R3), y la diferencia se ve en un renglón «Redondeo». Un total que ya es
+  Administración (06 · R3), y la diferencia se ve en un renglón «Redondeo». Lo que se tipea a mano
+  no se redondea (06 · R3.3): los renglones con precio a mano y los ítems libres, con su parte de
+  los descuentos y los recargos, se cobran exactos, y se redondea solo el resto. Un resto que ya es
   múltiplo no lleva ese renglón. Vale igual con cualquier medio de pago, también débito, crédito,
-  transferencia y cuenta corriente. Con el paso de $ 1.000, un total de $ 1.400 se cobra $ 2.000, con
-  «Redondeo $ 600».
+  transferencia y cuenta corriente. Con el paso de $ 1.000: clavos por $ 1.400 se cobran $ 2.000,
+  con «Redondeo $ 600»; un renglón con precio a mano de $ 1.250 se cobra $ 1.250; los dos juntos, $
+  3.250.
 - **R3.9** **Lo que se guarda de cada renglón al cobrar:** la descripción, la cantidad, la unidad, el
   precio cobrado, si fue a mano o con descuento, el IVA y el costo de ese momento, del que sale la
   ganancia (14). Un cambio posterior del producto no cambia la venta.
@@ -235,13 +248,16 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   (R9.5), donde cada cantidad tiene su recargo; el recargo de Crédito es el de la cantidad elegida.
   De arranque se propone una cuota.
 - **R5.7** **Cuenta corriente:** pide «Vender en cuenta corriente» y un cliente con la cuenta
-  habilitada (13). Lo cobrado así suma a su deuda y no entra en la caja (14). Si con esta venta pasa
-  su límite, avisa cuánto se pasa sin frenar, va a las anomalías (13) y lleva su tipo propio en Quién
-  hizo qué (R9.2). Venderle a un cliente atrasado avisa sin frenar (13). Sin el permiso, sin cliente
-  o con un cliente sin la cuenta habilitada, el medio no se puede elegir y dice por qué.
+  habilitada (13). Lo cobrado así suma a su deuda y no entra en la caja (14). Si con esta venta la
+  deuda pasa su límite, hace falta «Vender sobre el límite»: con él avisa cuánto se pasa sin frenar,
+  va a las anomalías (13 · R12.2) y lleva su tipo propio en Quién hizo qué (R9.2); sin él, no se
+  puede cobrar en cuenta corriente más que lo que le queda hasta el límite, y se dice cuánto es.
+  Venderle a un cliente atrasado avisa sin frenar (13). Sin el permiso, sin cliente o con un cliente
+  sin la cuenta habilitada, el medio no se puede elegir y dice por qué.
 - **R5.8** **Saldo a favor:** aparece como un medio más solo si el cliente elegido tiene saldo (13).
   Se usa hasta lo que tiene y hasta el total, se combina con los otros medios y no entra en la caja
-  (14).
+  (14). Un cliente tiene deuda o saldo a favor, nunca los dos: el saldo se aplica solo a la deuda
+  (13).
 - **R5.9** **Los datos para la factura** se piden en el cobro, solo cuando hacen falta: el CUIT para
   una factura A y el DNI cuando el total pasa el monto de ARCA (R10.3 y R10.4).
 - **R5.10** **Al cobrar,** la venta queda registrada con su hora y quién la cobró (la persona de la
@@ -269,10 +285,11 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R6.4** **La computadora lee con el celular vinculado** (03 · R9.5), también de corrido: cada
   código que lee el celular cae en la venta de los dos.
 - **R6.5** **«Pasar a la caja»:** una venta armada en un celular se manda a la computadora del
-  mostrador, donde queda en espera aunque la esté usando otra persona. En el celular la venta queda
-  vacía. En la computadora aparece entre las ventas en espera, con quién la pasó y cuándo, y no
-  cuenta para el tope de R2.11. La cobra quien esté en la computadora, con sus propios permisos.
-  Necesita conexión.
+  mostrador, donde queda en espera aunque la esté usando otra persona. Si hay más de una computadora
+  con Vender abierto, se elige a cuál, por su nombre (04); si hay una sola, va a esa sin preguntar.
+  En el celular la venta queda vacía. En la computadora aparece entre las ventas en espera, con
+  quién la pasó y cuándo, y no cuenta para el tope de R2.11. La cobra quien esté en la computadora,
+  con sus propios permisos. Necesita conexión.
 - **R6.6** **Si dos personas cobran a la vez la misma venta pasada a la caja,** cobra la primera; la
   segunda ve quién ya la cobró y a qué hora, y no se cobra dos veces. Lo mismo si una la vacía
   mientras la otra la cobra: vale lo primero que llega.
@@ -312,13 +329,16 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R7.10** **La cotización** es una sola para todo el negocio. La carga quien tiene «Cambiar los
   ajustes» (06), cuando cambia: antes de aplicarla se ve cuántos precios cambian y se confirma con
   «Cambiar 214 precios», como con el redondeo (06 · R3.4). No tiene valor de arranque: hasta que se
-  carga la primera, un producto con el costo en dólares dice «sin precio».
+  carga la primera, lo que viene en dólares dice «sin precio» y una lista en dólares no se aplica
+  (08 · R15.4).
 - **R7.11** **Que una lista viene en dólares** se marca en «Cómo cobra» del proveedor (08 · R3.2); si
   la planilla trae la moneda en cada fila, se respeta la de la fila.
 - **R7.12** **Cada cambio de cotización** va a Quién hizo qué, con el valor anterior, el nuevo y
   cuántos precios cambió. «Así se calcula» de un producto con costo en dólares muestra el costo en
   dólares y la cotización usada. Si la cotización no se cambia en los días que fija Administración
   (R9.5), va a las anomalías (R9.4).
+- **R7.13** **Si un componente de un combo se une con otro producto** (07 · R12.8), el combo pasa a
+  llevar el producto unido, sin que nadie haga nada.
 
 ## 8. Sin conexión
 
@@ -326,29 +346,34 @@ Vale en un dispositivo con «Trabajar sin conexión» prendido (15). Lo que se g
 dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que cambia al vender.
 
 - **R8.1** **Sin conexión se puede** vender, cobrar con cualquier medio (también en cuenta
-  corriente), dejar en espera, y anular, corregir y cambiar una venta que el dispositivo tiene:
-  las propias sin mandar y las que ya había visto. También el alta rápida de un cliente y «Cobrar
-  cuenta» (13).
+  corriente), dejar en espera, anotar «No llevó» (R19.6), y anular, corregir y cambiar una venta que
+  el dispositivo tiene: las propias sin mandar y las que ya había visto. También el alta rápida de
+  un cliente y «Cobrar cuenta» (13).
 - **R8.2** **Se busca en la copia del catálogo** que guarda el dispositivo: descripción, código,
   precio y el stock de ese momento, sin costos (15). La pantalla dice de cuándo es la copia. Sin
   costos no hay aviso de «por debajo del costo» ni se ven márgenes: eso lo revisa el servidor al
   volver (R8.4).
-- **R8.3** **Los clientes** se eligen de la copia (15), con su último saldo conocido y la hora de ese
-  saldo. Un límite de cuenta corriente superado sin conexión va a las anomalías al volver (13).
+- **R8.3** **Los clientes** se eligen de la copia (15), con su último saldo conocido y la hora de
+  ese saldo. El límite de cuenta corriente se controla con ese saldo (R5.7); si al llegar la deuda
+  quedó sobre el límite, va a las anomalías (13 · R12.2).
 - **R8.4** **Una venta hecha sin conexión se acepta con el precio cobrado.** Va a las anomalías solo
   si la diferencia con el precio del servidor pasa el porcentaje que fija Administración (R9.5), o
   si quedó por debajo del costo.
-- **R8.5** **El tope de horas:** se puede vender sin conexión hasta las horas que fija Administración
-  (R9.5) desde el último contacto con el servidor; de arranque, 24. Pasado eso, solo se ve: no se
-  puede cobrar ni cambiar nada, y se dice que hay que buscar conexión.
-- **R8.6** **Necesitan conexión:** cambiar un margen (R3.3), «Pasar a la caja» (R6.5), una devolución
-  sin llevarse otra cosa (R15), el cambio sin la venta (R16), los presupuestos (R17), los pedidos de
-  clientes (R18), «No llevó» (R19), mandar la factura (R11), traer los datos del padrón (R10.4) y
-  «Ventas del día» de los demás (R12.9).
+- **R8.5** **El tope de horas:** se puede vender sin conexión hasta las horas desde el último
+  contacto con el servidor que fija Administración; es el mismo ajuste que para entrar sin conexión
+  (06 · R11.1), de arranque 24. Pasado eso, solo se ve: no se puede cobrar ni cambiar nada, y se
+  dice que hay que buscar conexión.
+- **R8.6** **Necesitan conexión:** cambiar un margen (R3.3), buscar con una foto (R2.16), «Pasar a
+  la caja» (R6.5), una devolución sin llevarse otra cosa (R15), el cambio sin la venta (R16), los
+  presupuestos (R17), los pedidos de clientes (R18), mirar «Lo que no se vendió» (R19.4), mandar la
+  factura (R11), traer los datos del padrón (R10.4) y «Ventas del día» de los demás (R12.9).
 - **R8.7** **Al volver la conexión,** lo hecho sale solo, en el orden en que se hizo, y el servidor
-  lo revisa (15): lo que pasa se aplica tal cual y se factura con la fecha de la venta (R10.8); lo
-  que no pasa va a las anomalías, como «Hecho sin conexión». Quien lo hizo ve, la próxima vez que
-  abre la aplicación, un aviso que no se va solo, con qué fue, por qué no pasó y qué hizo el sistema.
+  lo revisa (15 · R8): lo que pasa se aplica tal cual y se factura con la fecha de la venta (R10.8);
+  lo que no pasa va a las anomalías, como «Hecho sin conexión», donde lo acepta o lo rechaza quien
+  tiene «Revisar las anomalías», nunca quien lo hizo (15 · R11.4). Un precio distinto, por debajo
+  del costo o una deuda sobre el límite no frenan: la venta se aplica y suma su anomalía (R8.4).
+  Quien hizo algo que se rechazó ve, la próxima vez que abre la aplicación, un aviso que no se va
+  solo, con qué fue, por qué no pasó y qué hizo el sistema.
 - **R8.8** **Lo propio sin mandar** se ve en «Ventas del día» con la marca «Sin mandar» (R12.9), y la
   luz de conexión dice cuánto hay por enviar (00 · R4.1).
 - **R8.9** **Una venta hecha sin conexión que llega después del cierre de caja de su día** cuenta en
@@ -356,6 +381,10 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   anomalías (14).
 - **R8.10** **En un dispositivo sin «Trabajar sin conexión»,** sin conexión Vender se ve gris y no
   deja cobrar (00 · R4.4). La venta que se estaba armando no se pierde: sigue ahí cuando vuelve.
+- **R8.11** **La hora de lo hecho sin conexión** es la del servidor (constitución, VI): la de la
+  última conexión más el tiempo que midió el dispositivo desde entonces, que no depende del reloj
+  que la persona puede cambiar (15). Con esa hora se decide en qué día y en qué caja cuenta la
+  venta, y qué fecha lleva su factura.
 
 ## 9. Quién hizo qué, las anomalías y los ajustes
 
@@ -370,8 +399,8 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **R9.2** **Llevan su tipo propio,** para filtrarlos: el precio a mano por debajo del costo, el
   descuento sobre el tope, pasarse del límite de cuenta corriente y el cambio sin la venta.
 - **R9.3** **No se anota** lo que no quedó guardado (05 · R1.4): buscar, armar, dejar en espera,
-  retomar o vaciar una venta. Lo hecho sin conexión lleva esa marca, con la hora del dispositivo y la
-  de llegada (15).
+  retomar o vaciar una venta. Lo hecho sin conexión lleva esa marca, con su hora (R8.11) y la de
+  llegada (15).
 - **R9.4** **Las anomalías de este capítulo** (06 · R9):
 
   | Anomalía | Cuándo | Cómo se cierra |
@@ -393,26 +422,25 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 
   | Ajuste | Qué fija | De arranque |
   |---|---|---|
-  | Tope de descuento | Hasta qué porcentaje descuenta cualquiera con «Vender» (R3.4) | Sin fijar |
+  | Tope de descuento | Hasta qué porcentaje descuenta cualquiera con «Vender» (R3.4) | 10 % |
   | Ventas en espera | Cuántas a la vez por dispositivo (R2.11) | 5 |
   | Recargo o descuento por medio | Un porcentaje para Efectivo, Débito, Transferencia o QR y Cuenta corriente (R5.5) | 0 % cada uno |
-  | Cuotas de Crédito | La lista de cantidades de cuotas, cada una con su recargo (R5.6) | Sin fijar |
+  | Cuotas de Crédito | La lista de cantidades de cuotas, cada una con su recargo (R5.6) | 1, 3 y 6 cuotas, con 0 % cada una |
   | Cotización del dólar | Cuántos pesos vale un dólar (R7.10) | No tiene: se carga |
-  | Días sin cambiar la cotización | A los cuántos días avisa (R7.12) | Sin fijar |
+  | Días sin cambiar la cotización | A los cuántos días avisa (R7.12) | 7 días |
   | Vigencia de los presupuestos | Los días que vale un presupuesto, y el precio de un pedido (R17.3, R18.5) | 7 días |
-  | Días para retirar un pedido | Desde el aviso hasta «Sin retirar» (R18.10) | Sin fijar |
+  | Días para retirar un pedido | Desde el aviso hasta «Sin retirar» (R18.10) | 30 días |
   | Plazo de cambios y devoluciones | Los días desde la venta (R15.2) | 15 días |
   | Garantía de lo fallado | Los meses en que se acepta algo fallado (R15.3) | 6 meses |
-  | Horas para vender sin conexión | Desde el último contacto con el servidor (R8.5) | 24 horas |
-  | Diferencia de precio sin conexión | El porcentaje desde el que va a las anomalías (R8.4) | Sin fijar |
-  | Monto para identificar al comprador | El total desde el que se pide el DNI (R10.3) | Sin fijar |
-  | Plazo de una factura pendiente | Cuánto se reintenta antes de avisar (R10.7) | Sin fijar |
+  | Diferencia de precio sin conexión | El porcentaje desde el que va a las anomalías (R8.4) | 10 % |
+  | Monto para identificar al comprador | El total desde el que se pide el DNI (R10.3) | Se carga al instalar |
+  | Plazo de una factura pendiente | Cuánto se reintenta antes de avisar (R10.7) | 5 días |
   | Días del enlace a la factura | A los cuántos días vence el enlace al PDF (R11.4) | 30 días |
   | Datos del negocio | Razón social, domicilio, condición frente al IVA, punto de venta, logo y teléfono (R10.1, R11.6) | Se cargan |
   | CUIT y certificado de ARCA | Solo el Superadministrador (R10.13) | Se cargan |
 
-  Los que dicen «Sin fijar» esperan su valor de arranque. Cambiar un ajuste vale desde la venta
-  siguiente: una venta ya cobrada no cambia.
+  Las horas para vender sin conexión no son un ajuste de este capítulo: es el de 06 · R11.1 (R8.5).
+  Cambiar un ajuste vale desde la venta siguiente: una venta ya cobrada no cambia.
 
 ## Escenarios
 
@@ -549,9 +577,10 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **E053** **Dado** un cliente con 5 % en su ficha y una venta con un producto calculado, un ítem
   libre y un renglón con precio a mano, **cuando** se lo elige, **entonces** baja 5 % solo el precio
   del producto calculado, que muestra el precio de siempre y el del cliente.
-- **E054** **Dado** el tope en 10 %, un cliente con 8 % en su ficha y una persona con «Vender» y nada
-  más, **cuando** hace un descuento de 10 % sobre el total, **entonces** se guarda: para el tope
-  cuenta solo ese 10 %.
+- **E054** **Dado** el tope en 10 %, un cliente con 8 % en su ficha y una persona con «Vender» y
+  nada más, **cuando** hace un descuento de 10 % sobre el total de una venta de un producto de $
+  10.000, **entonces** se guarda (para el tope cuenta solo ese 10 %), el producto queda en $ 9.200 y
+  la suma, con el descuento, en $ 8.280.
 - **E055** **Dado** una venta con un cliente con descuento, **cuando** se saca el cliente,
   **entonces** los precios vuelven a los de siempre.
 - **E056** **Dado** una venta con un descuento sobre el total, un recargo por Débito y redondeo,
@@ -607,9 +636,10 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   pantalla, el servidor lo rechaza.
 - **E075** **Dado** una venta sin cliente, o con un cliente sin la cuenta habilitada, **cuando** se
   abre el cobro, **entonces** Cuenta corriente no se puede elegir y dice por qué.
-- **E076** **Dado** un cliente con límite $ 100.000 y deuda $ 90.000, **cuando** se le cobra una venta
-  de $ 20.000 en cuenta corriente, **entonces** avisa que se pasa $ 10.000, se cobra igual, hay una
-  anomalía y la acción lleva el tipo «pasarse del límite».
+- **E076** **Dado** un cliente con límite $ 100.000 y deuda $ 90.000, y una persona con «Vender
+  sobre el límite», **cuando** le cobra una venta de $ 20.000 en cuenta corriente, **entonces**
+  avisa que se pasa $ 10.000, se cobra igual, hay una anomalía y la acción lleva el tipo «pasarse
+  del límite».
 - **E077** **Dado** un cliente con $ 7.000 de saldo a favor y una venta de $ 20.000, **cuando** se
   abre el cobro, **entonces** aparece «Saldo a favor» con hasta $ 7.000; usándolo, faltan $ 13.000
   para otro medio, y al cobrar su saldo queda en $ 0 y a la caja entra solo lo cobrado en efectivo.
@@ -686,8 +716,8 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   precio.
 - **E106** **Dado** una persona sin «Cambiar los ajustes», **cuando** manda una cotización por fuera
   de la pantalla, **entonces** el servidor la rechaza.
-- **E107** **Dado** una lista en dólares aplicada sin ninguna cotización cargada, **cuando** se mira
-  uno de sus productos, **entonces** dice «sin precio».
+- **E107** **Dado** que no hay ninguna cotización cargada, **cuando** se quiere aplicar una lista en
+  dólares, **entonces** no se aplica y dice que falta cargar la cotización (08 · R15.4).
 - **E108** **Dado** los días sin cambiar la cotización en 7, **cuando** pasan 7 días del último
   cambio, **entonces** hay una anomalía «Cotización sin cambiar», que se cierra sola al cargar una.
 - **E109** **Dado** un producto con costo en dólares, **cuando** se lo vende, **entonces** el renglón,
@@ -712,12 +742,13 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   **entonces** se aplica a $ 10.000 y no hay anomalía.
 - **E116** **Dado** una venta hecha sin conexión con un precio a mano por debajo del costo,
   **cuando** llega, **entonces** se aplica y hay una anomalía.
-- **E117** **Dado** las horas para vender sin conexión en 24 y un celular cuyo último contacto fue
-  hace 25 horas, **cuando** se quiere cobrar, **entonces** no se puede, se ve lo que había y se dice
-  que hay que buscar conexión.
-- **E118** **Dado** un cliente con límite $ 100.000 y deuda conocida $ 90.000, **cuando** sin
-  conexión se le venden $ 20.000 en cuenta corriente, **entonces** avisa con el último saldo
-  conocido, se cobra, y al llegar hay una anomalía de límite superado.
+- **E117** **Dado** las horas para entrar sin conexión (06 · R11.1) en 24 y un celular cuyo último
+  contacto fue hace 25 horas, **cuando** se quiere cobrar, **entonces** no se puede, se ve lo que
+  había y se dice que hay que buscar conexión.
+- **E118** **Dado** un cliente con límite $ 100.000 y deuda conocida $ 90.000, y una persona con
+  «Vender sobre el límite», **cuando** sin conexión le vende $ 20.000 en cuenta corriente,
+  **entonces** avisa con el último saldo conocido, se cobra, y al llegar hay una anomalía de venta
+  sin conexión sobre el límite.
 - **E119** **Dado** una venta hecha sin conexión que el servidor no acepta al volver, **cuando** quien
   la hizo abre la aplicación, **entonces** ve un aviso que no se va solo, con qué fue, por qué no
   pasó y qué hizo el sistema, y hay una anomalía «Hecho sin conexión».
@@ -725,7 +756,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   llega el martes, **entonces** cuenta en el lunes, ese cierre queda marcado «con ventas que
   llegaron después» y la diferencia va a las anomalías.
 - **E121** **Dado** un dispositivo sin conexión, **cuando** se quiere hacer un presupuesto, tomar un
-  pedido, anotar «No llevó», cambiar un margen o mandar una factura, **entonces** están en gris y
+  pedido, cambiar un margen, buscar con una foto o mandar una factura, **entonces** están en gris y
   dicen que necesitan conexión.
 - **E122** **Dado** un dispositivo sin «Trabajar sin conexión» y una venta a medio armar, **cuando**
   se corta la conexión, **entonces** Vender se ve gris y no deja cobrar; al volver, la venta sigue
@@ -751,3 +782,45 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **E129** **Dado** un ajuste de este capítulo, **cuando** se escribe un valor que no vale (un tope de
   descuento de 150 %, un plazo de − 3 días), **entonces** no se guarda y se dice en el lugar qué
   valores van.
+
+### Lo que completa las secciones anteriores
+
+- **E284** **Dado** el paso en $ 1.000 y una venta con un solo renglón con precio a mano de $ 1.250,
+  **cuando** se mira el total, **entonces** es $ 1.250, sin renglón «Redondeo».
+- **E285** **Dado** el paso en $ 1.000 y una venta con clavos por $ 1.400 y un renglón con precio a
+  mano de $ 1.250, **cuando** se mira el total, **entonces** hay «Redondeo $ 600» y el total es $
+  3.250.
+- **E286** **Dado** el paso en $ 1.000 y una venta con clavos por $ 1.400 y un ítem libre de $ 500,
+  **cuando** se mira el total, **entonces** es $ 2.500: el ítem libre no se redondea.
+- **E287** **Dado** un cliente con límite $ 100.000 y deuda $ 90.000, y una persona con «Vender en
+  cuenta corriente» y sin «Vender sobre el límite», **cuando** quiere cobrarle $ 20.000 en cuenta
+  corriente, **entonces** no se puede, se dice que le quedan $ 10.000 hasta el límite, y puede
+  cobrar $ 10.000 en cuenta corriente y el resto con otro medio.
+- **E288** **Dado** lo mismo, **cuando** manda la venta por fuera de la pantalla, **entonces** el
+  servidor la rechaza diciendo qué permiso falta.
+- **E289** **Dado** un rol al que se le tilda «Vender sobre el límite», **cuando** se lo mira,
+  **entonces** «Vender en cuenta corriente» y «Vender» quedaron tildados solos.
+- **E290** **Dado** dos computadoras con Vender abierto, «Mostrador» y «Depósito», **cuando** en un
+  celular se toca «Pasar a la caja», **entonces** pide elegir a cuál, por su nombre, y la venta
+  queda en espera solo en la elegida.
+- **E291** **Dado** una sola computadora con Vender abierto, **cuando** se toca «Pasar a la caja»,
+  **entonces** va a esa sin preguntar.
+- **E292** **Dado** el celular en Vender, con conexión, **cuando** se toca «Buscar con una foto» y
+  se le saca una foto a una pieza, **entonces** las palabras que la describen quedan en el buscador
+  de la venta y se ven los resultados; mientras tanto se puede tipear.
+- **E293** **Dado** la computadora en Vender, **cuando** se mira el buscador, **entonces** no está
+  «Buscar con una foto».
+- **E294** **Dado** un combo con un componente «Flexible» que se une con otro producto, **cuando**
+  se mira el combo, **entonces** lleva el producto unido y su precio sale del precio del unido.
+- **E295** **Dado** un celular sin conexión con «Trabajar sin conexión», **cuando** se toca «No
+  llevó» en una venta armada, **entonces** queda anotado, la venta queda vacía y la luz de conexión
+  dice que hay una cosa por enviar; al volver sale sola.
+- **E296** **Dado** una persona que vendió sin conexión y a la que después le quitaron «Vender»,
+  **cuando** llega su venta, **entonces** queda sin aplicar, para que la revise quien tiene «Revisar
+  las anomalías».
+- **E297** **Dado** una venta hecha sin conexión en un celular con el reloj adelantado dos horas,
+  **cuando** llega, **entonces** su hora es la del servidor en el último contacto más el tiempo que
+  midió el celular, no la del reloj.
+- **E298** **Dado** algo hecho sin conexión que quedó para revisar, **cuando** quien lo hizo tiene
+  «Revisar las anomalías» y abre la anomalía, **entonces** no puede aceptarlo ni rechazarlo: lo
+  decide otra persona.

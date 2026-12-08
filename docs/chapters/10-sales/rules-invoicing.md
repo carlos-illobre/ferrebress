@@ -21,21 +21,21 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   domicilio, condición frente al IVA y número del punto de venta) se cargan en Administración
   (R9.5).
 - **R10.2** **Cada venta se factura sola al cobrar,** sin que nadie lo pida: B a consumidor final, o
-  A si el cliente tiene CUIT de responsable inscripto. Se emite de fondo y nunca frena el mostrador:
-  la venta queda cobrada y la pantalla, libre, aunque ARCA tarde o no conteste.
+  A si el cliente tiene CUIT de responsable inscripto o de monotributista. Se emite de fondo y nunca
+  frena el mostrador: la venta queda cobrada y la pantalla, libre, aunque ARCA tarde o no conteste.
 - **R10.3** **A consumidor final, el DNI se pide solo cuando el total pasa el monto** desde el que
-  ARCA exige identificar al comprador, que se carga en Administración (R9.5). Por debajo, no se pide
-  nada. Cuando hace falta, el cobro lo pide (DNI o CUIT) antes de cobrar, y sin él esa venta no se
-  cobra. Si la venta tiene un cliente con DNI o CUIT en su ficha, se toma de ahí.
+  ARCA exige identificar al comprador, que se carga en Administración al instalar (R9.5). Por
+  debajo, no se pide nada. Cuando hace falta, el cobro lo pide (DNI o CUIT) antes de cobrar, y sin
+  él esa venta no se cobra. Si la venta tiene un cliente con DNI o CUIT en su ficha, se toma de ahí.
 - **R10.4** **Para una factura A, el CUIT se pide en la venta,** al cobrar. Al tipearlo, la razón
   social, el domicilio y la condición frente al IVA se traen solos del padrón de ARCA, y el cliente
   queda guardado con esos datos (13) y elegido en la venta. Si ya había un cliente con ese CUIT, es
   ese. Un CUIT mal escrito (no cierra su dígito verificador) no se acepta, y se dice. Si el padrón
-  dice que no es responsable inscripto, la factura es B, con su CUIT.
+  dice que no es responsable inscripto ni monotributista, la factura es B, con su CUIT.
 - **R10.5** **Sin conexión, o si el padrón no contesta,** los datos de la factura A se tipean a mano
-  y se verifican contra el padrón al volver. Si no coinciden (el CUIT no existe o no es responsable
-  inscripto), la factura no se emite sola: queda pendiente y va a las anomalías, como «Datos de
-  factura sin verificar» (R9.4).
+  y se verifican contra el padrón al volver. Si no coinciden (el CUIT no existe, o no es de un
+  responsable inscripto ni de un monotributista), la factura no se emite sola: queda pendiente y va
+  a las anomalías, como «Datos de factura sin verificar» (R9.4).
 - **R10.6** **Los estados de una factura:** **pendiente** (todavía no se emitió), **emitida** (con su
   tipo, su número y su fecha) y **rechazada** (ARCA dijo que no, con el motivo). Se ven en la venta
   (R12.4) y en el resumen de después de cobrar (R5.10).
@@ -45,8 +45,10 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   quien puede corregirla (R14.1) cambia los datos de la factura (el CUIT o el DNI) y la reintenta. La
   anomalía se cierra sola cuando la factura se emite.
 - **R10.8** **Una venta hecha sin conexión** se factura sola al volver la conexión, cuando el
-  servidor la acepta (R8.7), con la fecha de la venta. Lo que queda apartado hasta que un
-  Administrador lo acepta (15) se factura en ese momento, también con la fecha de la venta.
+  servidor la acepta (R8.7), con la fecha de la venta (R8.11). Lo que queda sin aplicar hasta que
+  alguien lo acepta (15) se factura en ese momento, también con la fecha de la venta. Si la venta es
+  tan vieja que ARCA ya no acepta esa fecha, la factura no se emite sola con otra: queda pendiente y
+  va a las anomalías como «Factura sin emitir», con ese motivo, para que la resuelva una persona.
 - **R10.9** **Anular una venta facturada** emite sola la nota de crédito por toda la factura (R13.4).
   Anular una venta cuya factura todavía está pendiente no emite ninguna de las dos.
 - **R10.10** **Corregir, cambiar o devolver una venta facturada** emite nota de crédito solo por lo
@@ -67,7 +69,9 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   a mostrar: se ve solo si está cargado y hasta cuándo vale, con «Cambiar» y «Probar». Sin
   certificado, o con uno vencido, se vende igual y las facturas quedan pendientes, con su anomalía
   (R10.7).
-- **R10.14** **La seña de un pedido** (R18.4) se factura al cobrarla, como adelanto.
+- **R10.14** **La seña de un pedido** (R18.4) se factura al cobrarla, como adelanto. Al retirar, se
+  emite otra factura solo por el resto: lo que se cobra en ese momento (R18.8). Si el pedido se
+  cancela, se emite la nota de crédito de la factura de la seña (R18.9).
 - **R10.15** **Las facturas se emiten en el orden en que se cobraron las ventas.** Las de ventas que
   llegan después (R10.8) llevan la fecha de su venta y el número que les toque al llegar.
 - **R10.16** **Cada factura, nota de crédito, rechazo y reintento a mano** queda en la acción de su
@@ -123,8 +127,8 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   **entonces** se elige ese cliente y no se crea otro.
 - **E136** **Dado** una venta, **cuando** se tipea un CUIT que no cierra su dígito verificador,
   **entonces** no se acepta y se dice que está mal escrito.
-- **E137** **Dado** una venta, **cuando** se tipea el CUIT de alguien que no es responsable inscripto,
-  **entonces** la factura es B, con su CUIT.
+- **E137** **Dado** una venta, **cuando** se tipea el CUIT de alguien que no es responsable
+  inscripto ni monotributista, **entonces** la factura es B, con su CUIT.
 - **E138** **Dado** un dispositivo sin conexión, **cuando** se quiere una factura A, **entonces**
   el CUIT, la razón social, el domicilio y la condición se tipean a mano, y la venta se cobra.
 - **E139** **Dado** E138, **cuando** vuelve la conexión y el padrón coincide, **entonces** se emite
@@ -135,8 +139,8 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   queda cobrada, la pantalla libre y la factura «Pendiente»; se reintenta sola.
 - **E142** **Dado** E141, **cuando** ARCA vuelve antes del plazo, **entonces** la factura se
   emite sola, con la fecha de la venta, y no hay anomalía.
-- **E143** **Dado** E141 y el plazo de una factura pendiente en 24 horas, **cuando**
-  pasan 24 horas, **entonces** hay una anomalía «Factura sin emitir» con la venta y el motivo.
+- **E143** **Dado** E141 y el plazo de una factura pendiente en 5 días, **cuando** pasan 5 días,
+  **entonces** hay una anomalía «Factura sin emitir» con la venta y el motivo.
 - **E144** **Dado** E143, **cuando** la factura por fin se emite, **entonces** la anomalía se
   cierra sola.
 - **E145** **Dado** una factura que ARCA rechaza por el documento del comprador, **cuando** se
@@ -206,3 +210,17 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   rechaza.
 - **E172** **Dado** un dispositivo sin conexión, **cuando** se mira «Mandar la factura», **entonces**
   está en gris y dice que necesita conexión.
+
+### Lo que completa las secciones anteriores
+
+- **E299** **Dado** una venta, **cuando** en el cobro se tipea el CUIT de un monotributista,
+  **entonces** se traen sus datos del padrón y se emite una factura A.
+- **E300** **Dado** una venta hecha sin conexión que llega cuando ARCA ya no acepta su fecha,
+  **cuando** el servidor la aplica, **entonces** la venta queda cobrada, la factura queda pendiente
+  sin emitirse con otra fecha, y hay una anomalía «Factura sin emitir» con ese motivo.
+- **E301** **Dado** un pedido de $ 30.000 con una seña de $ 10.000 ya facturada, **cuando** se lo
+  retira y se cobran los $ 20.000 que faltan, **entonces** se emite una factura por $ 20.000 y la de
+  la seña no cambia.
+- **E302** **Dado** un pedido con una seña de $ 10.000 ya facturada, **cuando** se lo cancela,
+  **entonces** se emite la nota de crédito de esa factura y los $ 10.000 quedan como saldo a favor
+  del cliente.

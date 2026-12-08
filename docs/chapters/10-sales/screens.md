@@ -62,8 +62,9 @@ La venta en curso. Es lo primero que se abre (R1.1).
 - Ante un código que no es de ningún producto: venderlo como ítem libre o cargárselo a un producto
   (R2.10).
 - Dejar la venta en espera y retomar otra (R2.11); vaciarla, con «Deshacer» (R2.13).
-- «Pasar a la caja», en el celular (R6.5).
-- «No llevó», con su motivo opcional (R19.1, R19.2).
+- «Pasar a la caja», en el celular; con más de una computadora, eligiendo a cuál (R6.5).
+- «Buscar con una foto», en el celular (R2.16).
+- «No llevó», con su motivo opcional, también sin conexión (R19.1, R19.2, R19.6).
 - «Guardar como presupuesto», eligiendo la vigencia (R17.2, R17.3).
 - Tomar un pedido de cliente del producto que se está mirando (R18.1).
 - Cobrar (pantalla 2).
@@ -93,8 +94,8 @@ un renglón sin precio (R2.7, R2.14).
 - De cada medio cargado, su importe y su recargo o descuento (R5.5); con Crédito, las cuotas (R5.6).
 - «Faltan $ …», mientras lo cargado no cubre el total (R5.3).
 - «Paga con» y el vuelto, con Efectivo (R5.4).
-- Con Cuenta corriente: el saldo del cliente, su límite y, si se pasa o está atrasado, el aviso
-  (R5.7).
+- Con Cuenta corriente: el saldo del cliente, su límite y, si se pasa o está atrasado, el aviso;
+  sin «Vender sobre el límite», cuánto se puede cobrar así (R5.7).
 - Si hace falta, el pedido del DNI (R10.3); y «Factura A», que pide el CUIT y muestra los datos que
   trae el padrón (R10.4), o las cajas para tipearlos si no hay conexión (R10.5).
 
@@ -140,7 +141,8 @@ Las ventas ya cobradas (R12).
   promedio; aparte, lo devuelto, lo anulado y los «Cobros de cuenta corriente» (R12.2). Con «Ver
   costos», la ganancia (R12.3). Sin «Ver las ventas del día», nada de esto.
 - El día que se mira, que se cambia con «Ver ventas de otros días» (R12.1).
-- Un buscador de ventas, por producto, cliente, importe o número de factura (R12.6).
+- Un buscador de ventas, por producto, cliente, importe o número de factura, que llega hasta la
+  garantía de lo fallado y dice cuáles pasaron el plazo de cambios (R12.6).
 - Las ventas, de la más nueva a la más vieja: hora, quién cobró, cliente, medios, total, estado de
   la factura y sus marcas («Anulada», «Corregida», «Con devolución», «Con cambio», «Sin mandar»,
   reintegro sin hacer).
@@ -208,8 +210,10 @@ con su número, fecha, cliente, total, hasta cuándo vale, estado y quién lo hi
 uno: sus renglones con cantidad y precio, sus descuentos, su total y, si está convertido, el acceso
 a su venta.
 
-**Se puede:** convertirlo en venta, que lleva a Vender con los precios de R17.9; mandarlo por
-WhatsApp o bajar su PDF (R17.11); empezar uno nuevo, que lleva a Vender.
+**Se puede:** convertirlo en venta, que lleva a Vender con los precios de R17.9; editarlo, si está
+vigente, que lo abre en Vender y lo guarda con el mismo número (R17.13); borrarlo, si no está
+convertido, con «Deshacer» (R17.14); mandarlo por WhatsApp o bajar su PDF (R17.11); empezar uno
+nuevo, que lleva a Vender.
 
 **Vacía:** dice que un presupuesto se arma en Vender y se guarda con «Guardar como presupuesto».
 
@@ -220,19 +224,20 @@ abierto, un atajo para convertir y otro para mandar.
 
 Los pedidos de clientes (R18). Necesita conexión.
 
-**Muestra:** arriba, cuántos hay pendientes, cuántos llegaron y cuántos están sin retirar, que
-filtran al tocarlos; un buscador por nombre, teléfono o producto; y cada pedido con su producto o
-descripción, cantidad, nombre y teléfono, día prometido, seña, estado y quién lo tomó (R18.11). Los
+**Muestra:** arriba, cuántos hay pendientes, cuántos llegaron (enteros o en parte) y cuántos están
+sin retirar, que filtran al tocarlos; un buscador por nombre, teléfono o producto; y cada pedido
+con sus renglones (producto o descripción, cantidad, y cuánto llegó y cuánto se retiró), nombre y
+teléfono, día prometido, seña, estado y quién lo tomó (R18.3, R18.11). Los
 que pasaron su día prometido sin llegar, marcados. De arranque no se ven los retirados ni los
 cancelados.
 
 **Se puede:**
 
-- Tomar un pedido: producto (del buscador) o descripción libre, cantidad, nombre y teléfono (o un
-  cliente guardado), día prometido opcional y seña opcional, que se cobra ahí mismo (R18.2, R18.4).
-- Avisar por WhatsApp que llegó (R18.6).
-- Marcar «Llegó» a mano un pedido por descripción libre (R18.6).
-- Convertirlo en venta, que lleva a Vender con la seña ya descontada (R18.8).
+- Tomar un pedido: uno o más renglones, cada uno con el producto (del buscador) o una descripción
+  libre y su cantidad; nombre y teléfono (o un cliente guardado), día prometido opcional y seña opcional, que se cobra ahí mismo (R18.2, R18.4).
+- Avisar por WhatsApp qué llegó, entero o en parte (R18.6).
+- Convertir en venta lo que llegó, aunque falte el resto: lleva a Vender con la seña ya descontada
+  (R18.8).
 - Cancelarlo, viendo antes que la seña queda como saldo a favor (R18.9).
 
 **Vacía:** «No hay pedidos de clientes», con cómo tomar uno.
@@ -280,7 +285,8 @@ revisado.
   aviso «sin precio» (R7.4); y en «Así se calcula», el costo en dólares y la cotización (R7.12).
 - **Listas de precios (08):** la «lista propia», con la marca de servicio y su precio de venta
   (R7.6, R7.7); y en «Cómo cobra», si la lista viene en dólares (R7.11).
-- **Administración (06):** los grupos «Vender» y «Factura» con los ajustes de R9.5; la cotización,
+- **Administración (06):** los grupos «Vender» y «Factura» con los ajustes de R9.5 (las horas para
+  vender sin conexión son las de 06 · R11.1); la cotización,
   con su confirmación (R7.10); el CUIT y el certificado, solo para el Superadministrador (R10.13); y
   las anomalías de R9.4 en su pantalla.
 - **Clientes (13):** desde la ficha, las ventas, los presupuestos y los pedidos del cliente, y su

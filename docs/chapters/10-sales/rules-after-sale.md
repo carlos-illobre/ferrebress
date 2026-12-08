@@ -37,9 +37,11 @@ es la del capítulo.
 - **R12.5** **Desde una venta se puede,** cada cosa con su permiso: mandar la factura (R11), anular
   (R13), corregir (R14), cambiar o devolver (R15), y marcar «hecho» un reintegro (R15.7).
 - **R12.6** **Una venta se busca** por producto, cliente, importe o número de factura, entre las que
-  siguen dentro del plazo de cambios y devoluciones (R15.2), sean del día que sean. La búsqueda la
-  usa quien puede anular, corregir, cambiar o devolver, y quien tiene «Ver ventas de otros días». Una
-  venta más vieja se encuentra eligiendo su día, con «Ver ventas de otros días».
+  siguen dentro de la garantía de lo fallado (R15.3), que es el plazo más largo en que se puede
+  devolver algo, sean del día que sean. Las que ya pasaron el plazo de cambios y devoluciones
+  (R15.2) lo dicen, y de ellas solo se acepta lo fallado. La búsqueda la usa quien puede anular,
+  corregir, cambiar o devolver, y quien tiene «Ver ventas de otros días». Una venta más vieja se
+  encuentra eligiendo su día, con «Ver ventas de otros días».
 - **R12.7** **Los números no se actualizan solos:** se calculan al abrir y al tocar «Actualizar»
   (constitución, III). Una venta cobrada en ese dispositivo aparece enseguida.
 - **R12.8** **Las ventas en espera** no figuran (R2.12).
@@ -97,8 +99,9 @@ es la del capítulo.
   anula.
 - **R14.8** **Si dos personas corrigen la misma venta a la vez,** la segunda no pisa a la primera:
   ve cómo quedó y decide de nuevo. **Sin conexión** se corrige una venta que el dispositivo tiene
-  (R8.1); si dos dispositivos corrigen la misma sin conexión, queda como anomalía para que un
-  Administrador elija la válida, y las dos versiones quedan en Quién hizo qué (15).
+  (R8.1); si dos dispositivos corrigen la misma sin conexión, se aplica la primera, por su hora
+  (R8.11), y la segunda va a «Hecho sin conexión» mostrando los dos lados (15 · R8.3). Las dos
+  quedan en Quién hizo qué.
 
 ## 15. Cambios y devoluciones
 
@@ -137,7 +140,8 @@ es la del capítulo.
   hay deuda que bajar, queda saldo a favor, o reintegro en efectivo si el cliente lo pide.
 - **R15.9** **El saldo a favor** queda siempre en la ficha de un cliente (13). Si la venta no tiene
   un cliente guardado, se lo da de alta rápido con nombre y teléfono (R4.2) antes de guardar. Se usa
-  después como medio de pago (R5.8).
+  después como medio de pago (R5.8). Si el cliente tiene deuda, lo que iba a quedar como saldo le
+  baja la deuda, y queda como saldo solo lo que sobra (13).
 - **R15.10** **Un ítem libre y un servicio** se devuelven como cualquier producto, sin mover stock.
 - **R15.11** **Un combo se devuelve** entero, y vuelve al stock cada componente; o un componente
   suelto, por lo que se pagó por él dentro del combo: su parte del precio del combo, en proporción a
@@ -189,8 +193,9 @@ es la del capítulo.
 - **E181** **Dado** una venta de hace 10 días y el plazo en 15, **cuando** quien puede devolver busca
   por el nombre del producto, por el cliente, por el importe o por el número de factura,
   **entonces** la encuentra.
-- **E182** **Dado** una venta de hace 20 días y el plazo en 15, **cuando** se la busca, **entonces**
-  no aparece; con «Ver ventas de otros días» se la encuentra eligiendo su día.
+- **E182** **Dado** una venta de hace 20 días, el plazo en 15 días y la garantía en 6 meses,
+  **cuando** se la busca, **entonces** aparece, dice que pasó el plazo de cambios y solo deja
+  devolver lo fallado.
 - **E183** **Dado** una venta, **cuando** se la abre, **entonces** se ven la hora, quién cobró, el
   cliente, los medios con sus importes, los renglones y el estado de la factura.
 - **E184** **Dado** «Ventas del día» abierta, **cuando** otra persona cobra una venta en otro
@@ -261,8 +266,8 @@ es la del capítulo.
 - **E208** **Dado** dos personas corrigiendo la misma venta, **cuando** la segunda guarda,
   **entonces** no pisa a la primera: ve cómo quedó y decide de nuevo.
 - **E209** **Dado** dos dispositivos sin conexión que corrigen la misma venta, **cuando** llegan los
-  dos, **entonces** hay una anomalía con las dos versiones, para que un Administrador elija la
-  válida.
+  dos, **entonces** se aplica la que se hizo primero y la otra queda en una anomalía «Hecho sin
+  conexión» que muestra los dos lados.
 
 ### Cambios y devoluciones
 
@@ -342,3 +347,11 @@ es la del capítulo.
   pantalla, el servidor lo rechaza y queda el intento en Quién hizo qué.
 - **E237** **Dado** un cambio sin la venta, **cuando** se manda por fuera de la pantalla con un
   reintegro en dinero, **entonces** el servidor lo rechaza.
+
+### Lo que completa las secciones anteriores
+
+- **E303** **Dado** una venta de hace 7 meses y la garantía en 6 meses, **cuando** se la busca,
+  **entonces** no aparece; con «Ver ventas de otros días» se la encuentra eligiendo su día, y no
+  deja cambiar ni devolver nada.
+- **E304** **Dado** un cliente con $ 5.000 de deuda, **cuando** una devolución le deja $ 7.200 a
+  favor, **entonces** su deuda queda en $ 0 y su saldo a favor en $ 2.200.
