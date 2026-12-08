@@ -8,7 +8,7 @@ módulo que la necesita (el marco, con la entrada del módulo 01; el manual, en 
 
 | Pantalla | Qué se tiene que poder hacer | Maqueta |
 |---|---|---|
-| El marco (computadora) | Ver el menú a la izquierda con sus cinco partes y las pestañas de la parte abierta; ver la luz de conexión; ver el número de lo que hay para mirar al lado de una parte o de una pestaña (R1.9); abrir el menú de la persona, con «Avisar» y «Salir» (R1.10); recorrer todo con el teclado | [app-frame/final](../../design/mockups/app-frame/final/) |
+| El marco (computadora) | Ver el menú a la izquierda con sus seis partes y las pestañas de la parte abierta; ver la luz de conexión; ver el número de lo que hay para mirar al lado de una parte o de una pestaña (R1.9); abrir el menú de la persona, con «Avisar» y «Salir» (R1.10); recorrer todo con el teclado | [app-frame/final](../../design/mockups/app-frame/final/) |
 | El marco (celular) | Ver el menú abajo con sus cinco partes; las pestañas arriba; la luz de conexión | [app-frame/final](../../design/mockups/app-frame/final/) |
 | Más | Ver las opciones de Más, con «Pronto» en lo que falta y el número de lo que hay para mirar (R1.9); en el celular, el menú de la persona, con «Avisar» y «Salir» (R1.10) | [app-frame/final](../../design/mockups/app-frame/final/) |
 | El detalle de lo pendiente | Al tocar la luz, ver cada cosa propia por enviar; ver la luz en rojo cuando algo lleva demasiado sin mandarse (R4.1) | [app-frame/final](../../design/mockups/app-frame/final/) |

@@ -70,7 +70,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R2.5** **El precio cambia solo** cuando cambia el costo (una lista, 08 · R7.6), el margen, el IVA o
   el paso del redondeo (06 · R3), sin que nadie haga nada más.
 - **R2.6** **«Así se calcula»** muestra la cuenta del precio, paso a paso: el costo con su propia
-  cuenta (08 · R3.4), el margen, el IVA y el redondeo.
+  cuenta (08 · R3.4), el margen, el IVA y el redondeo. En la computadora arranca plegado; en el
+  celular, desplegado, porque es lo que más se mira y desplegarlo es un toque de más.
 - **R2.7** **Cambiar el margen** pide «Cambiar márgenes», que incluye «Ver costos» (08 · R1.2): quien
   elige un margen ve el costo sobre el que lo pone. Se guarda al cambiarlo, con «Deshacer» durante 5
   segundos, y el precio nuevo se ve en menos de 100 ms. Mientras uno se guarda, no se elige otro: así

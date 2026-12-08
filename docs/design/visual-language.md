@@ -188,9 +188,10 @@ Entrar va fuera del marco, a pantalla completa. Cada parte abre en su primera pe
   espejo», gris «Desconectado», contorno «Vincular»); debajo, una línea con la conexión.
 - Pestañas como segmentos de 44 px (`.celu-pestanas`).
 - La acción principal, fija abajo en `.barra-accion` (blanca translúcida), justo arriba del menú.
-- Menú de abajo (`.nav-inferior`, 76 px): las seis partes, con el ícono y el nombre en
-  `--texto-2`; la elegida, con el ícono y el nombre en `--accion` (naranja) y en negrita, sin
-  fondo ni raya. Con Más abierto, la elegida es Más. Insignia en Vender.
+- Menú de abajo (`.nav-inferior`, 76 px): las cinco partes del celular (00 · R1.1), con el ícono y
+  el nombre en `--texto-2`; la elegida, con el ícono y el nombre en `--pino` y en negrita, sin
+  fondo ni raya, como en la computadora: el naranja queda solo para la acción principal. Con Más
+  abierto, la elegida es Más.
 - La cámara y los modos de una sola tarea (escanear, contar) pueden tapar el marco a pantalla
   completa, con una × arriba a la izquierda para volver.
 

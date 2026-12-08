@@ -8,7 +8,7 @@ ambiente de pruebas.
 
 ## 1. El marco y el menú
 
-- **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra.
+- **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra. En el celular el menú de abajo tiene cinco partes, como piden las guías de los teléfonos: Caja va como pestaña de Vender (Vender · Ventas del día · Presupuestos · Pedidos de clientes · Caja · Cierres).
   En la computadora va a la izquierda; en el celular, abajo. Dónde va el menú no es una regla que
   limite al director de arte: es la elección de hoy.
 - **R1.2** Cada parte tiene sus pestañas (el submenú):

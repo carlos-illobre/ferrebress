@@ -112,7 +112,8 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   producto, el código, la descripción, la unidad y un lugar para anotar la cantidad. No trae
   cantidades esperadas. Lo contado en papel se tipea después en el conteo, como cualquier renglón.
 - **R4.8** **«Encontrado sin producto»:** lo que está en el estante y no está en el catálogo se
-  anota con una descripción y una cantidad, las dos obligatorias. No suma stock a nada, y al cerrar
+  anota con una descripción y una cantidad, las dos obligatorias. Se ofrece al escanear un código
+  que no es de ningún producto, y también desde el «…» del conteo, para lo que no tiene código. No suma stock a nada, y al cerrar
   el conteo va a las anomalías (R9.3).
 - **R4.9** **Dos personas pueden contar el mismo sector a la vez,** cada una en su dispositivo: cada
   una ve lo que contó la otra, con su nombre, al abrir el conteo y cada vez que guarda un renglón.
