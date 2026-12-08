@@ -1,0 +1,263 @@
+/* Configuración (04): las preferencias de esta computadora (pantalla 1), «Trabajar sin conexión»
+   (15 · pantalla 3) y lo tuyo en otros dispositivos (pantalla 3). Lo de este dispositivo se guarda en
+   el navegador, por persona; lo tuyo vive en el servidor. */
+(function () {
+  "use strict";
+  var FB, $, $$;
+  var q0 = new URLSearchParams(location.search);
+  var NOW = "11:32";
+  var DEFAULTS = { motion: true, hour: "24", offline: "on" };
+  var P = {};          // preferencias de esta persona en esta computadora
+  var systemReduce = q0.get("system") === "reduce" || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var install = q0.get("install") || "can";          // can | installed | none
+  var offopt = q0.get("offopt") || null;              // off | downloading | on | old | nospace (manda sobre lo guardado)
+  var deviceName = "Compu del mostrador", otherNamed = ["Compu de la caja", "Compu del depósito", "Notebook de casa"];
+  var mineLoaded = true;
+
+  /* ---------------- Lo guardado (R1.3, R1.5): si no se puede guardar, vale mientras esté abierta ---------------- */
+  function key() { return "fb-v1-prefs-" + (FB ? FB.state.persona : "admin"); }
+  function load() { var s = null; try { s = JSON.parse(localStorage.getItem(key()) || "null"); } catch (e) { s = null; } P = Object.assign({}, DEFAULTS, s || {}); if (offopt) P.offline = offopt; }
+  function store() { try { localStorage.setItem(key(), JSON.stringify({ motion: P.motion, hour: P.hour, offline: P.offline })); } catch (e) { /* sin almacenamiento: vale igual */ } }
+
+  /* La hora, como la eligió (R3): «14:30» o «2:30 p. m.» */
+  function hhmm(t) {
+    if (P.hour === "24") return t.replace(/^0/, "");
+    var h = +t.slice(0, 2), m = t.slice(3); var suf = h < 12 ? "a. m." : "p. m."; h = h % 12 || 12;
+    return h + ":" + m + " " + suf;
+  }
+  function when(w) { return Array.isArray(w) ? w[0] + " " + hhmm(w[1]) : w; }
+
+  /* ---------------- Lo tuyo (R6 a R8) ---------------- */
+  var DEVICES;
+  function buildDevices() {
+    var first = FB.person().name.split(" ")[0];
+    DEVICES = [
+      { id: "p1", kind: "phone", name: "Celu de " + first, browser: "Chrome en Android",
+        session: { how: "la huella", since: ["hoy", "08:05"], used: "hace 3 min" }, print: { linked: "3 mar 2026", used: ["hoy", "08:05"] },
+        qr: [{ id: "q1", name: "Compu del depósito", browser: "Chrome en Windows", since: ["hoy", "09:12"], used: "hace 20 min" }] },
+      { id: "c1", kind: "computer", name: "Notebook de casa", browser: "Edge en Windows", session: { how: "Google", since: ["ayer", "21:10"], used: ["ayer", "23:40"] }, qr: [] },
+      { id: "p2", kind: "phone", name: "Samsung A14", browser: "Chrome en Android", print: { linked: "12 ene 2026", used: "20 nov" }, qr: [] }
+    ];
+  }
+  function sessionsCount() { var n = 0; DEVICES.forEach(function (d) { if (d.session) n++; n += d.qr.length; }); return n; }
+
+  /* ---------------- El marcado ---------------- */
+  var main = document.createElement("main"); main.id = "screen";
+  main.innerHTML =
+    '<div class="ds">' +
+    '  <div class="card as-you-have"><span class="tile">' + '<i class="icon" data-icon="settings"></i>' + '</span><div class="grow"><div class="t-label" style="margin-bottom:2px">Así la tenés</div><div class="what"></div></div>' +
+    '    <span class="t-detail" data-who style="text-align:right;max-width:280px"></span><button class="btn sm" data-act="reset" data-key="V"><i class="icon-s" data-icon="rotate-ccw"></i>Volver a como viene</button></div>' +
+    '  <div class="ds-cols">' +
+    '    <section class="card ds-card"><div class="card-head"><span class="tile">' + '<i class="icon" data-icon="laptop"></i>' + '</span><div style="flex:1;min-width:0"><div class="t-section">Esta computadora</div><div class="t-detail">Chrome en Windows · cada cambio vale en el momento</div></div></div>' +
+    '      <div class="ds-body prefs"></div></section>' +
+    '    <section class="card ds-card mine"><div class="card-head"><span class="tile">' + '<i class="icon" data-icon="user-round"></i>' + '</span><div style="flex:1;min-width:0"><div class="t-section">Lo tuyo en otros dispositivos</div><div class="t-detail" data-mine-sub></div></div>' +
+    '      <button class="btn sm btn-soft" data-act="close-all" data-key="C"><i class="icon-s" data-icon="log-out"></i>Cerrar todas</button></div>' +
+    '      <div class="ds-body mine-body"></div></section>' +
+    "  </div>" +
+    "</div>";
+  document.body.insertBefore(main, document.body.firstChild);
+
+  /* ---------------- Las preferencias (R1 a R5, R9) ---------------- */
+  function asViene() { return P.motion && P.hour === "24"; }
+  function summary(changed) {
+    var parts = [
+      ["motion", systemReduce || !P.motion ? "En el acto" : "Con movimiento"],
+      ["hour", hhmm("14:30")],
+      ["install", install === "can" ? "En el navegador" : install === "installed" ? "Instalada, abierta en el navegador" : ""],
+      ["offline", FB.can("workOffline") ? (P.offline === "off" || P.offline === "nospace" ? "Sin «Trabajar sin conexión»" : P.offline === "downloading" ? "Bajando la copia" : "Trabaja sin conexión") : ""]
+    ].filter(function (p) { return p[1]; });
+    $(".as-you-have .what").innerHTML = parts.map(function (p) { return '<span class="' + (p[0] === changed ? "changed" : "") + '">' + p[1] + "</span>"; }).join("");
+    $('[data-act="reset"]').hidden = asViene();
+    $("[data-who]").textContent = "Vale solo para " + FB.person().name.split(" ")[0] + " en esta computadora";
+  }
+  function prefRow(id, icon, name, line, ctrl, more, key) {
+    return '<div class="pref" data-pref="' + id + '"><span class="tile">' + FB.icon(icon, "icon") + '</span><div style="min-width:0"><div class="nm">' + name + '</div><div class="ds-line">' + line + "</div></div>" +
+      '<div class="ctrl">' + ctrl + "</div>" + (more ? '<div class="more">' + more + "</div>" : "") + "</div>";
+  }
+  function renderPrefs(changed) {
+    var off = FB.offline();
+    var rows = [];
+    // El nombre del dispositivo (R9): es de la computadora y vive en el servidor
+    rows.push('<div class="pref" data-pref="name"><span class="tile">' + FB.icon("pencil", "icon") + '</span><div style="min-width:0;grid-column:2/4"><label class="nm" for="ds-name">El nombre de esta computadora</label>' +
+      '<div class="ds-line" style="margin-bottom:8px">Es de la computadora: lo ven todos los que la usan, en las sesiones, el vínculo y Quién hizo qué. Vacío, se llama «Chrome en Windows».</div>' +
+      '<div class="name-field' + (off ? " is-offline-dim" : "") + '"><input id="ds-name" class="input" data-key="N" maxlength="30" value="' + FB.esc(deviceName) + '" placeholder="Chrome en Windows" autocomplete="off"><span class="counter" data-ncount></span><button class="btn sm btn-dark" data-act="save-name" hidden>Guardar <span class="hint">Enter</span></button></div>' +
+      '<div class="name-note" style="margin-top:8px"></div></div></div>');
+    // Animaciones (R2)
+    rows.push(prefRow("motion", "sparkles", "Animaciones",
+      systemReduce ? "Este dispositivo ya pide no animar: todo aparece en el acto, elijas lo que elijas. Lo que elijas vale el día que deje de pedirlo." : P.motion ? "Las pantallas, las hojas y los avisos entran y salen con un movimiento corto." : "Todo aparece y desaparece en el acto. La marca de espera y la barra de avance se siguen moviendo.",
+      '<button class="switch' + (P.motion ? " is-on" : "") + '" role="switch" aria-checked="' + P.motion + '" aria-label="Animaciones" data-act="motion" data-key="A"></button>'));
+    // Formato de la hora (R3)
+    rows.push(prefRow("hour", "clock", "Formato de la hora", "Cambia cómo se escribe la hora en toda la aplicación. La hora es la del negocio; lo que se imprime no cambia.", "",
+      '<div class="segmented" role="radiogroup" aria-label="Formato de la hora" data-act="hour-toggle" data-key="H"><button role="radio" class="' + (P.hour === "24" ? "is-selected" : "") + '" aria-checked="' + (P.hour === "24") + '" data-act="hour" data-v="24">24 horas <span class="ex">14:30</span></button><button role="radio" class="' + (P.hour === "12" ? "is-selected" : "") + '" aria-checked="' + (P.hour === "12") + '" data-act="hour" data-v="12">a. m./p. m. <span class="ex">2:30 p. m.</span></button></div>'));
+    // Instalar (R4)
+    if (install === "can") rows.push(prefRow("install", "app-window", "Instalar en este dispositivo", "La abrís desde su ícono, como cualquier otra aplicación. Se desinstala desde el sistema.",
+      '<button class="btn sm" data-act="install" data-key="I"><i class="icon-s" data-icon="download"></i>Instalar</button>'));
+    if (install === "installed") rows.push(prefRow("install", "app-window", "Instalar en este dispositivo", "Ya está instalada: abrila desde su ícono.", '<span class="pill success">' + FB.icon("circle-check", "icon-s") + "Instalada</span>"));
+    // Trabajar sin conexión (R5; 15 · R5, R6, R10.6): sin el permiso, no aparece
+    if (FB.can("workOffline")) rows.push(offlineRow(off));
+    $(".prefs").innerHTML = rows.join("");
+    FB.decorate($(".prefs"));
+    paintNameCount();
+    summary(changed);
+    var inp = $("#ds-name");
+    inp.addEventListener("input", function () { paintNameCount(); $('[data-act="save-name"]').hidden = inp.value.trim() === deviceName; $(".name-note").innerHTML = ""; });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); saveName(); } if (e.key === "Escape" && inp.value !== deviceName) { e.stopPropagation(); inp.value = deviceName; paintNameCount(); $('[data-act="save-name"]').hidden = true; } });
+  }
+  function paintNameCount() { var n = $("#ds-name").value.length; var c = $("[data-ncount]"); c.textContent = n + "/30"; c.style.color = n >= 28 ? "var(--urgent-text)" : ""; }
+  function saveName() {
+    var v = $("#ds-name").value.trim(), note = $(".name-note");
+    if (v.length > 30) return; // el campo no deja pasar de 30 (E53)
+    var dup = otherNamed.filter(function (x) { return x.toLowerCase() === v.toLowerCase(); })[0];
+    var btn = $('[data-act="save-name"]');
+    FB.busy(btn, 500, "", function () {
+      deviceName = v; btn.hidden = true;
+      note.innerHTML = dup ? '<div class="notice urgent inline fade-in">' + FB.icon("triangle-alert", "icon-s") + "Otro dispositivo de la ferretería ya se llama «" + FB.esc(dup) + "». Lo guardamos igual.</div>" : "";
+      FB.toast(v ? "Esta computadora ahora se llama «" + FB.esc(v) + "»" : "Volvió a llamarse «Chrome en Windows»", { ok: true });
+      if (!v) $("#ds-name").value = "";
+    });
+  }
+
+  function offlineRow(off) {
+    var st = P.offline, on = st === "on" || st === "old" || st === "downloading";
+    var pending = off ? (FB.state.conn === "red" ? 3 : 2) : 0;
+    var line = "Si se corta internet, seguís trabajando con la sesión que ya estaba abierta. En la computadora no pide huella; para entrar sin conexión hace falta el celular.";
+    var more = "";
+    if (st === "downloading") more = '<div class="dl"><div style="display:flex;justify-content:space-between" class="t-detail"><b style="color:var(--ink)">Bajando la copia…</b><span class="num" data-dl-text>0 de 38 MB</span></div><div class="meter"><b data-dl-bar></b></div><div class="t-detail">Todavía no se puede trabajar sin conexión: falta terminar de bajarla.' + (off ? " Se cortó internet: sigue sola cuando vuelva." : "") + "</div></div>";
+    if (st === "on" || st === "old") {
+      more = '<div class="offline-facts">' +
+        '<div class="f' + (st === "old" ? " warn" : "") + '"><div class="l">' + FB.icon("database", "icon-s") + "La copia</div><div class=\"v\">" + (st === "old" ? "De hace 4 días · 4 dic " + hhmm("09:15") : "De hoy " + hhmm("09:15")) + "</div></div>" +
+        '<div class="f"><div class="l">' + FB.icon("hard-drive", "icon-s") + 'Ocupa</div><div class="v">41 MB en esta computadora</div></div>' +
+        '<div class="f' + (pending ? " warn" : "") + '"><div class="l">' + FB.icon("cloud-upload", "icon-s") + 'Sin mandar</div><div class="v">' + (pending ? pending + " cosas: salen solas al volver internet" : "Nada: todo llegó") + "</div></div>" +
+        '<div class="f"><div class="l">' + FB.icon("timer", "icon-s") + "Sin conexión, hasta</div><div class=\"v\">" + (off ? "Hoy " + hhmm("21:40") + " · quedan 10 h" : "Mañana " + hhmm(NOW) + ", si se corta ahora") + "</div></div></div>" +
+        (st === "old" ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow">La copia tiene más de 3 días: los precios pueden haber cambiado. Se pone al día sola por Wi-Fi; si no hay, podés bajarla ahora.<div class="actions"><button class="btn sm" data-act="refresh-copy" data-key="P"' + (off ? " disabled" : "") + ">" + FB.icon("refresh-cw", "icon-s") + "Ponerla al día con datos · baja 6,2 MB</button></div></div></div>" : "");
+    }
+    if (st === "nospace") more = '<div class="notice error">' + FB.icon("hard-drive", "icon") + '<div class="grow">No se pudo prender: la copia no entra en esta computadora. Faltan 120 MB libres. Liberá lugar y probá de nuevo.</div></div>';
+    if (off && !on) more += '<div class="notice">' + FB.icon("wifi-off", "icon") + '<span class="grow">Para prenderla hace falta conexión.</span></div>';
+    return prefRow("offline", "wifi-off", "Trabajar sin conexión", line,
+      '<button class="switch' + (on ? " is-on" : "") + '" role="switch" aria-checked="' + on + '" aria-label="Trabajar sin conexión" data-act="offline" data-key="T"' + (off && !on ? " disabled" : "") + "></button>", more);
+  }
+  function download(after) {
+    P.offline = "downloading"; renderPrefs("offline");
+    var mb = 0, total = 38;
+    var t = setInterval(function () {
+      mb = Math.min(total, mb + 3.4 + Math.random() * 2.5);
+      var bar = $("[data-dl-bar]"), tx = $("[data-dl-text]");
+      if (!bar) { clearInterval(t); return; }
+      bar.style.transform = "scaleX(" + (mb / total) + ")"; tx.textContent = (Math.round(mb * 10) / 10).toString().replace(".", ",") + " de " + total + " MB";
+      if (FB.offline()) return; // se cortó: queda «Bajando la copia» (E34)
+      if (mb >= total) { clearInterval(t); setTimeout(function () { P.offline = "on"; store(); renderPrefs("offline"); FB.toast(after || "Listo: ya podés trabajar sin conexión en esta computadora", { ok: true }); }, 350); }
+    }, 300);
+  }
+
+  /* ---------------- Lo tuyo (R6 a R8, R10) ---------------- */
+  function renderMine() {
+    var off = FB.offline(), box = $(".mine-body");
+    $("[data-mine-sub]").textContent = sessionsCount() ? sessionsCount() + " sesiones abiertas · " + DEVICES.filter(function (d) { return d.print; }).length + " celulares con huella" : "Sin sesiones abiertas en otros dispositivos";
+    var closeAll = $('[data-act="close-all"]'); closeAll.hidden = sessionsCount() < 2;
+    closeAll.classList.toggle("is-offline-dim", off || !mineLoaded);
+    var html = "";
+    if (off || !mineLoaded) html += '<div class="mine-offline fade-in">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión: esto vive en el servidor. Lo que ves es de las ' + hhmm(NOW) + " y no se puede cambiar.</span>" +
+      '<button class="btn sm" data-act="retry" data-key="R">' + FB.icon("refresh-cw", "icon-s") + "Reintentar</button></div>";
+    html += '<div class="' + (off || !mineLoaded ? "is-offline-dim" : "") + '">';
+    html += DEVICES.length ? DEVICES.map(block).join("") : '<div class="empty" style="padding:32px 12px"><div class="badge">' + FB.icon("smartphone", "icon-xl") + '</div><div class="t-section">Solo esta computadora</div><p>No tenés sesiones abiertas en otros dispositivos ni celulares con huella.</p></div>';
+    html += '<div class="t-detail" style="margin-top:12px">La sesión de esta computadora no figura: se cierra con «Salir». Lo que cortes queda en Quién hizo qué.</div></div>';
+    box.innerHTML = html;
+    FB.decorate(box);
+    $$("[data-act=lost]", box).forEach(function (b) {
+      var blk = b.closest(".dev-block");
+      ["mouseenter", "focus"].forEach(function (ev) { b.addEventListener(ev, function () { blk.classList.add("will-cut"); }); });
+      ["mouseleave", "blur"].forEach(function (ev) { b.addEventListener(ev, function () { blk.classList.remove("will-cut"); }); });
+    });
+  }
+  function cutTag() { return '<span class="pill error sm cut-tag">' + FB.icon("scissors", "icon-s") + "Se corta</span>"; }
+  function block(d) {
+    if (d.receipt) return '<div class="dev-block" data-dev="' + d.id + '">' + d.receipt + "</div>";
+    var items = "";
+    if (d.session) items += '<div class="db-item" data-row data-cut data-kind="session"><span class="tile sm muted">' + FB.icon("log-in", "icon-s") + '</span><div style="min-width:0"><div class="nm">Sesión abierta</div><div class="dt">Entró con ' + d.session.how + " " + when(d.session.since) + " · último uso " + when(d.session.used) + "</div></div>" +
+      '<button class="btn sm btn-soft" data-act="close" tabindex="-1">Cerrar</button>' + cutTag() + "</div>";
+    if (d.print) items += '<div class="db-item" data-row data-cut data-kind="print"><span class="tile sm muted">' + FB.icon("fingerprint", "icon-s") + '</span><div style="min-width:0"><div class="nm">Huella</div><div class="dt">Vinculada el ' + d.print.linked + " · último uso " + when(d.print.used) + "</div></div>" +
+      '<button class="btn sm btn-soft" data-act="remove" tabindex="-1">Quitar</button>' + cutTag() + "</div>";
+    if (d.qr.length) items += '<div class="db-sub">Entraron con su código</div>' + d.qr.map(function (c) {
+      return '<div class="db-item sub" data-row data-cut data-kind="qr" data-qr="' + c.id + '"><span class="tile sm muted">' + FB.icon("monitor", "icon-s") + '</span><div style="min-width:0"><div class="nm">' + FB.esc(c.name) + ' <small class="t-detail">· ' + c.browser + '</small></div><div class="dt">Entró ' + when(c.since) + " · último uso " + when(c.used) + "</div></div>" +
+        '<button class="btn sm btn-soft" data-act="close-qr" tabindex="-1">Cerrar</button>' + cutTag() + "</div>";
+    }).join("");
+    var lostBtn = d.kind === "phone" && (d.session || d.print) ? '<button class="btn sm btn-danger" data-act="lost" data-row>' + FB.icon("scissors", "icon-s") + "Se me perdió</button>" : "";
+    return '<div class="dev-block" data-dev="' + d.id + '"><div class="db-head"><span class="tile">' + FB.icon(d.kind === "phone" ? "smartphone" : "laptop", "icon") + '</span><div style="min-width:0"><div class="nm">' + FB.esc(d.name) + " <small>· " + d.browser + '</small></div><div class="dt">' + (d.kind === "phone" ? (d.print ? "Celular con huella" : "Celular") : "Computadora") + "</div></div>" + lostBtn + "</div>" + items + "</div>";
+  }
+  function dev(el) { var id = el.closest(".dev-block").dataset.dev; return DEVICES.filter(function (d) { return d.id === id; })[0]; }
+  function gone(d) { DEVICES = DEVICES.filter(function (x) { return x !== d; }); }
+  function act(a, el) {
+    var d = dev(el);
+    if (a === "close") { d.session = null; if (!d.print && !d.qr.length) gone(d); renderMine(); FB.toast("Cerraste la sesión de " + FB.esc(d.name) + ": vuelve a la entrada con su próximo pedido", { ok: true }); }
+    if (a === "close-qr") { var c = d.qr.filter(function (x) { return x.id === el.closest(".db-item").dataset.qr; })[0]; d.qr = d.qr.filter(function (x) { return x !== c; }); renderMine(); FB.toast("Cerraste la sesión de " + FB.esc(c.name), { ok: true }); }
+    if (a === "remove") {
+      var n = (d.session ? 1 : 0) + d.qr.length;
+      d.print = null; d.session = null; d.qr = []; gone(d); renderMine();
+      FB.toast("Quitaste la huella de " + FB.esc(d.name) + (n ? ": también se cerr" + (n > 1 ? "aron " + n + " sesiones" : "ó su sesión") : ""), { ok: true });
+    }
+    if (a === "lost") {
+      var lines = [];
+      if (d.session) lines.push("Se cerró su sesión: vuelve a la entrada.");
+      d.qr.forEach(function (c) { lines.push("Se cerró la sesión de " + FB.esc(c.name) + ", que entró con su código."); });
+      if (d.print) lines.push("Se le quitó la huella y, con ella, «Trabajar sin conexión».");
+      d.receipt = '<div class="receipt fade-in"><div class="t-section" style="font-size:16px">' + FB.icon("circle-check", "icon") + "Cortaste " + FB.esc(d.name) + '</div><ul class="cut-list">' + lines.map(function (l) { return "<li>" + FB.icon("check", "icon-s") + "<span>" + l + "</span></li>"; }).join("") + '</ul><div class="t-detail">Queda en Quién hizo qué. Si aparece, lo vinculás de nuevo desde ese celular.</div></div>';
+      d.session = null; d.print = null; d.qr = [];
+      renderMine();
+    }
+  }
+
+  /* ---------------- Conectar ---------------- */
+  function applyMotion() { document.body.classList.toggle("motion-off", !P.motion && !systemReduce); }
+  document.addEventListener("fb:ready", function () {
+    FB = window.FB; $ = FB.$; $$ = FB.$$;
+    if (window.PEOPLE_DATA) window.PEOPLE_DATA.quietDialogs();
+    load(); buildDevices(); applyMotion();
+    renderPrefs(); renderMine();
+    if (P.offline === "downloading") download();
+    var mineList = FB.list($(".mine-body"), { rows: ".db-item, [data-act=lost]", onEnter: function (el) { if (el.matches("[data-act=lost]")) el.click(); else { var b = FB.$(".btn", el); if (b) b.click(); } } });
+    FB.onMark = (function (prev) { return function (el, ctx) { if (prev) prev(el, ctx); $$(".dev-block.will-cut").forEach(function (b) { b.classList.remove("will-cut"); }); if (el && el.matches && el.matches("[data-act=lost]")) el.closest(".dev-block").classList.add("will-cut"); }; })(FB.onMark);
+
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-act]"); if (!b || b.closest(".dialog,.popover")) return;
+      var a = b.dataset.act;
+      if (a === "motion") { P.motion = !P.motion; store(); applyMotion(); renderPrefs("motion"); $('[data-act="motion"]').focus(); }
+      else if (a === "hour-toggle") { P.hour = P.hour === "24" ? "12" : "24"; store(); renderPrefs("hour"); renderMine(); }
+      else if (a === "hour") { P.hour = b.dataset.v; store(); renderPrefs("hour"); renderMine(); $('[data-act="hour"][data-v="' + P.hour + '"]').focus(); }
+      else if (a === "reset") { P.motion = true; P.hour = "24"; store(); applyMotion(); renderPrefs(); renderMine(); FB.toast("Volvió a como viene: con movimiento y 24 horas", { ok: true }); }
+      else if (a === "install") {
+        var dd = FB.dialog({ size: "sm", icon: "app-window", title: "¿Instalar Ferrebress?", subtitle: "Esta ventana la muestra el navegador",
+          body: '<div style="display:flex;gap:12px;align-items:center"><img src="../../common/brand/isotype.svg" alt="" style="width:40px;height:40px"><div><b>Ferrebress</b><div class="t-detail">' + (FB.state.env === "test" ? "Ferrebress pruebas · " : "") + "ferrebress.com.ar</div></div></div>",
+          foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-dark" data-a="ok">Instalar</button>' });
+        FB.$('[data-a="ok"]', dd.el).addEventListener("click", function () { dd.close(); install = "none"; renderPrefs("install"); FB.toast("Instalada: abrila desde su ícono" + (FB.state.env === "test" ? ", «Ferrebress pruebas»" : ""), { ok: true }); });
+      }
+      else if (a === "offline") {
+        var on = P.offline === "on" || P.offline === "old" || P.offline === "downloading";
+        if (on) { P.offline = "off"; store(); renderPrefs("offline"); var pend = FB.offline() ? 2 : 0; FB.toast("Apagaste «Trabajar sin conexión»: se borró la copia de esta computadora" + (pend ? ". Las " + pend + " cosas sin mandar quedan guardadas y salen solas" : ""), { ok: true, ms: 5000 }); }
+        else if (!FB.offline()) download();
+        $('[data-act="offline"]').focus();
+      }
+      else if (a === "refresh-copy") download("La copia quedó al día");
+      else if (a === "save-name") saveName();
+      else if (a === "close-all") {
+        var n = sessionsCount();
+        var d = FB.dialog({ size: "sm", icon: "log-out", tone: "urgent", title: "¿Cerrar tus " + n + " sesiones?", subtitle: "En tus otros dispositivos",
+          body: '<p class="t-body" style="margin:0">Cada uno vuelve a la entrada con su próximo pedido. Esta computadora sigue abierta, y tus huellas no se tocan.</p>',
+          foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-danger strong" data-a="ok" data-key="C">Cerrar las ' + n + "</button>" });
+        FB.$('[data-a="ok"]', d.el).addEventListener("click", function () { d.close(); DEVICES.forEach(function (x) { x.session = null; x.qr = []; }); DEVICES = DEVICES.filter(function (x) { return x.print || x.receipt; }); renderMine(); FB.toast("Cerraste tus " + n + " sesiones en otros dispositivos", { ok: true }); });
+      }
+      else if (a === "retry") { var btn = b; FB.busy(btn, 1200, "Buscando internet…", function () { if (FB.offline()) FB.toast("Todavía no hay conexión", { icon: "wifi-off" }); else { mineLoaded = true; renderMine(); } }); }
+      else if (["close", "close-qr", "remove", "lost"].indexOf(a) >= 0) { if (FB.offline()) return; act(a, b); }
+    });
+
+    // Al cambiar la conexión: lo tuyo queda gris y no vuelve solo, hasta «Reintentar» (R10.1)
+    FB.on(function () { if (FB.offline()) mineLoaded = false; renderPrefs(); renderMine(); });
+    if (FB.offline()) { mineLoaded = false; renderMine(); }
+
+    FB.addState({ id: "offopt", label: "Trabajar sin conexión", value: P.offline, options: [["off", "Apagada"], ["downloading", "Recién prendida: bajando la copia"], ["on", "Prendida, con la copia de hoy"], ["old", "Prendida, con la copia vieja"], ["nospace", "No entra la copia"]],
+      onChange: function (v) { P.offline = v; store(); renderPrefs("offline"); if (v === "downloading") { P.offline = "off"; download(); } } });
+    FB.addState({ id: "install", label: "Instalar", value: install, options: [["can", "Se puede instalar"], ["installed", "Instalada, abierta en el navegador"], ["none", "Abierta desde su ícono (o el navegador no sabe)"]],
+      onChange: function (v) { install = v; renderPrefs("install"); } });
+    FB.addState({ id: "system", label: "El sistema", value: systemReduce ? "reduce" : "normal", options: [["normal", "No pide nada"], ["reduce", "Pide reducir movimiento"]],
+      onChange: function (v) { systemReduce = v === "reduce"; applyMotion(); renderPrefs("motion"); } });
+  });
+})();

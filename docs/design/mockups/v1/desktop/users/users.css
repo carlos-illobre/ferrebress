@@ -1,0 +1,106 @@
+/* Usuarios (02 · pantalla 1) y lo que comparten Usuarios y Roles. Usa el kit; acá, solo lo propio. */
+
+/* ---------------- Piezas propias, también para Roles y Configuración ---------------- */
+.tile { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine-text); flex: none; }
+.tile.sm { width: 28px; height: 28px; border-radius: 8px; }
+.tile.lg { width: 44px; height: 44px; border-radius: 12px; }
+.tile.muted { background: var(--sunken); color: var(--text-2); }
+.tile.danger { background: var(--error-soft); color: var(--error-text); }
+.pill.sm { height: 20px; padding: 0 7px; font-size: 12px; }
+.avatar.off { background: var(--sunken-2); color: var(--text-3); }
+.avatar.lg { width: 52px; height: 52px; font-size: 17px; }
+.avatar.xs { width: 30px; height: 30px; font-size: 11px; border: 2px solid var(--surface); }
+.avatars { display: inline-flex; }
+.avatars .avatar + .avatar { margin-left: -5px; }
+.g-mark { width: 20px; height: 20px; border-radius: 50%; background: #fff; color: var(--pine); display: inline-grid; place-items: center; font-size: 13px; font-weight: 800; }
+.sec-title { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--text-2); margin: 0; }
+.sec-title .grow { flex: 1; }
+
+/* La opción de un rol, al autorizar y en «Los roles de una persona» (02 · pantalla 3) */
+.role-opts { display: grid; gap: 6px; }
+.role-opt { display: grid; grid-template-columns: 20px 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); cursor: pointer; transition: background-color var(--time-micro), border-color var(--time-micro); }
+.role-opt:hover { background: var(--surface-hover); }
+.role-opt.is-on { border-color: var(--pine); background: var(--pine-soft); }
+.role-opt.is-on .tile { background: var(--surface); }
+.role-opt input { appearance: none; width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--border-strong); background: var(--surface); display: grid; place-items: center; margin: 0; }
+.role-opt input:checked { background: var(--pine); border-color: var(--pine); }
+.role-opt input:checked::after { content: ""; width: 10px; height: 6px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.role-opt .nm { font-weight: 750; line-height: 20px; }
+.role-opt .ds { font-size: 13px; color: var(--text-2); line-height: 18px; }
+.role-opt .ct { font-size: 13px; color: var(--text-2); font-weight: 700; text-align: right; white-space: nowrap; }
+.role-opt.is-locked { cursor: not-allowed; background: var(--sunken); border-color: transparent; }
+.role-opt.is-locked .nm, .role-opt.is-locked .ds { color: var(--text-3); }
+.role-opt.is-locked input { opacity: .5; }
+.role-opt.is-marked { outline-offset: -2px; }
+
+/* ---------------- Usuarios ---------------- */
+.users { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 20px; height: 100%; }
+.people-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.people-filters { display: flex; gap: 8px; align-items: center; }
+.people-filters .chips { flex-wrap: nowrap; }
+.people-filters .select { width: auto; flex: 1; min-width: 0; height: 34px; font-size: 14px; border-radius: 10px; padding-left: 10px; }
+.people-list { flex: 1; min-height: 0; overflow: auto; padding: 6px; }
+.people-group { padding: 10px 10px 4px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
+.p-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 10px; border-radius: 12px; cursor: pointer; transition: background-color var(--time-micro); }
+.p-row:hover { background: var(--surface-hover); }
+.p-row.is-open { background: var(--pine-soft); }
+.p-row.is-open .avatar.pine { background: var(--surface); }
+.p-row .p-name { font-weight: 750; display: flex; gap: 6px; align-items: center; white-space: nowrap; overflow: hidden; }
+.p-row .p-name .tx { overflow: hidden; text-overflow: ellipsis; }
+.p-row .p-mail { font-size: 13px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 18px; }
+.p-row .p-roles { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.p-row .p-side { text-align: right; font-size: 13px; color: var(--text-2); line-height: 18px; font-weight: 600; white-space: nowrap; }
+.p-row .p-side .p-counts { color: var(--text-3); margin-top: 2px; display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+.p-row .p-side .p-counts .icon-s { width: 14px; height: 14px; }
+.p-row.is-off .p-name .tx, .p-row.is-off .p-mail { color: var(--text-3); }
+.p-row.is-off .p-name .tx { text-decoration: line-through; text-decoration-color: var(--border-strong); }
+.p-row.is-off .p-roles .pill { background: var(--sunken); color: var(--text-3); }
+.p-row .never { color: var(--urgent-text); }
+.people-empty { padding: 28px 16px; text-align: center; color: var(--text-2); display: grid; gap: 8px; justify-items: center; }
+
+/* La tarjeta de la persona */
+.person-card { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.pc-head { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 16px; align-items: start; padding: 20px 22px 16px; border-bottom: 1px solid var(--border); }
+.pc-head h2 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 800; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pc-head .meta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 4px; color: var(--text-2); font-size: 14px; font-weight: 600; }
+.pc-head .meta span { display: inline-flex; gap: 6px; align-items: center; }
+.pc-head .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 330px; }
+.pc-head .name-edit { display: flex; gap: 6px; align-items: center; }
+.pc-head .name-edit .input { height: 36px; width: 280px; font-size: 16px; }
+.pc-body { flex: 1; overflow: auto; padding: 16px 22px 20px; display: grid; gap: 18px; align-content: start; }
+.pc-roles { display: flex; gap: 8px; flex-wrap: wrap; }
+.role-chip { display: flex; gap: 10px; align-items: center; padding: 8px 12px 8px 8px; border-radius: 12px; background: var(--sunken); min-width: 0; }
+.role-chip .nm { font-weight: 750; font-size: 14px; line-height: 18px; }
+.role-chip .ds { font-size: 13px; color: var(--text-2); line-height: 17px; }
+.dev-list { display: grid; gap: 2px; border: 1px solid var(--border); border-radius: 14px; padding: 4px; }
+.dev-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 8px 8px 10px; border-radius: 10px; transition: background-color var(--time-micro); }
+.dev-row:hover { background: var(--surface-hover); }
+.dev-row .nm { font-weight: 700; line-height: 20px; }
+.dev-row .nm small { font-weight: 600; color: var(--text-2); font-size: 13px; }
+.dev-row .dt { font-size: 13px; color: var(--text-2); line-height: 18px; }
+.dev-row .how { display: inline-flex; align-items: center; gap: 4px; }
+.dev-row.is-marked { outline-offset: -2px; background: var(--pine-soft); }
+.dev-empty { padding: 10px 12px; font-size: 14px; color: var(--text-3); font-weight: 600; }
+
+/* «Se perdió un celular» (02 · R5.7) */
+.lost { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 20px; min-height: 300px; }
+.lost .col { display: grid; gap: 8px; align-content: start; }
+.pick { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; text-align: left; width: 100%; }
+.pick:hover { background: var(--surface-hover); }
+.pick.is-selected { background: var(--pine-soft); border-color: var(--pine); }
+.pick .nm { font-weight: 750; line-height: 20px; }
+.pick .dt { font-size: 13px; color: var(--text-2); line-height: 18px; }
+.cut-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cut-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; font-weight: 600; }
+.cut-list li .icon-s { margin-top: 2px; color: var(--error-text); }
+.receipt { border-radius: 14px; background: var(--error-soft); color: var(--error-text); padding: 16px 18px; display: grid; gap: 10px; }
+.receipt .t-section { color: var(--error-text); display: flex; gap: 10px; align-items: center; }
+.receipt .cut-list li { color: var(--ink); }
+
+/* «Ya no tenés permiso» (02 · R7.8) */
+.lost-perm .count-down { font-variant-numeric: tabular-nums; }
+
+/* La acción que corta o saca, en el pie de su diálogo: roja llena, para que no se confunda con la principal naranja */
+.btn-danger.strong { background: var(--error); border-color: var(--error); color: #fff; box-shadow: 0 8px 20px -8px rgba(215, 55, 42, .55); }
+.btn-danger.strong:hover { background: var(--error-text); border-color: var(--error-text); }
+.btn-danger.strong .key { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.4); color: #fff; }
