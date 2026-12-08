@@ -1,9 +1,10 @@
 # 11 · Compras: resumen
 
-Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga.
+Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga. Reglas completas en
+[rules.md](rules.md).
 
-**Estado:** en análisis (etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios
-y las pantallas.
+**Estado:** reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación
+de Carlos.
 
 ## Lo decidido hasta ahora
 
