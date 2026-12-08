@@ -31,7 +31,8 @@ La lista de los productos con cuánto hay de cada uno (R3.6).
   «Escanear» (03 · R9).
 - Los productos, en orden alfabético, cada uno con su descripción, su marca, su código, su foto en
   miniatura si tiene, su cantidad con la unidad o «sin contar» (con cuánto entró y desde cuándo,
-  R2.4), las marcas «N apartados» y «stock bajo», y su sector. Se baja de a partes.
+  R2.4), las marcas «N apartados» y «stock bajo» (que mira el stock libre, R8.2), y su sector. Se
+  baja de a partes.
 
 **Se puede:**
 
@@ -56,8 +57,8 @@ una anomalía.
   (R3.2).
 - El sector, o «Sin sector» (16).
 - El mínimo, o «Sin mínimo» (R8.1).
-- Si el producto está dado de baja, que lo está y que se sigue vendiendo mientras tenga stock
-  (R9.2).
+- Si el producto está dado de baja, que lo está y que se sigue vendiendo mientras tenga stock, o
+  mientras esté «sin contar» con compras recibidas (R9.2).
 - Si tiene una anomalía «no inventariado» abierta, cuántas unidades se vendieron sin stock (R7).
 - La historia del stock (pantalla 4).
 
@@ -83,11 +84,12 @@ inventariado» se abre «Hay N» de ese producto con un toque (R7.4).
 
 1. Se escribe la cantidad, con el cursor ya en la caja (en la computadora) y el teclado de números
    (en el celular). Una que no vale se dice en el lugar (R5.3); en «Sacar N», más de lo que hay,
-   también (R5.2).
+   también, con cuántas hay y el acceso a «Hay N» (R5.2).
 2. Se ve la cuenta mientras se escribe: «Había 12, hay 9: se restan 3», o «Hay 12, quedan 10». En
    un producto «sin contar», «Estaba sin contar: pasa a tener 9» (R5.1).
 3. El motivo: en «Hay N» ya viene «Conté y hay otra cantidad», y se puede cambiar; en «Sacar N» se
-   elige (R5.4). La nota, opcional, salvo con «Otro» (R5.5).
+   elige, y están además «Fallado» y «Devolución al proveedor» (R5.4). La nota, opcional, salvo con
+   «Otro» (R5.5).
 4. Los avisos, antes de confirmar y sin frenar: si es un cambio grande (R5.8); si deja menos que lo
    apartado, cuántos hay y que el pedido vuelve a «Pendiente» (R5.9); si con «Fallado» lo sacado va
    a «Fallados» (R6.1).
@@ -122,16 +124,18 @@ Lo fallado que espera al proveedor (R6).
 
 - Los fallados abiertos, agrupados por proveedor, del más viejo al más nuevo, con cuántos hay de
   cada proveedor y el teléfono del proveedor (08 · R1.3), para reclamarle.
-- De cada uno: el producto, la cantidad, de dónde salió (una venta, un ajuste o una compra, con su
-  enlace), quién lo anotó, cuándo y la nota (R6.2).
-- Con un filtro, los cerrados, con cómo se cerró cada uno, quién y cuándo.
+- De cada uno: el producto, la cantidad que sigue abierta (y cuánto ya se cerró, si se cerró una
+  parte, R6.7), de dónde salió (una venta, un ajuste o una compra, con su enlace), quién lo anotó,
+  cuándo y la nota (R6.2).
+- Con un filtro, los cerrados, con cómo se cerró cada uno, cuántas unidades, quién y cuándo.
 - Un buscador por producto o proveedor.
 
 **Se puede,** con «Ajustar stock»:
 
 - Cerrar un fallado como «Lo cambió el proveedor» (dice cuánto entra al stock), «Lo pagó el
   proveedor» (lleva a cargar la nota de crédito en Compras, 11) o «Se descartó», con una nota
-  opcional y «Deshacer» (R6.4, R6.5).
+  opcional y «Deshacer» (R6.4, R6.5). La cantidad viene con todas las que quedan abiertas y se
+  puede bajar, para cerrar una parte (R6.7).
 - Cambiarle el proveedor, entre los del producto (R6.2).
 
 **Vacía:** «No hay nada fallado», y cómo llega algo acá: al devolverlo un cliente, al recibirlo roto
@@ -150,7 +154,8 @@ Lo que este capítulo suma a pantallas de otros (R3.3). Las pantallas son de Ven
 - **En el renglón de la venta:** la cantidad que hay y el sector del producto (R3.5). Si lo pedido
   pasa lo libre, el aviso de que no alcanza, con cuántos hay libres y cuántos apartados; no frena
   (R3.4). En un producto «sin contar» no hay aviso (R2.3).
-- **Un producto dado de baja con stock** aparece al buscar, con su aviso (R9.2).
+- **Un producto dado de baja con stock** aparece al buscar, con su aviso; uno dado de baja y «sin
+  contar», solo si recibió compras (R9.2).
 - **Al cambiar la unidad de un producto con stock,** en la ficha: el aviso de que queda «sin
   contar» (R9.1).
 - **Al unir o separar duplicados** (07): el stock de cada uno, y al separar, cuánto se lleva el que

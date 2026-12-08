@@ -18,8 +18,10 @@ renglón por renglón y se confirma.
 - **El pedido no se le manda solo al proveedor:** se abre el WhatsApp del dispositivo con el texto, o
   se baja el PDF, y lo manda la persona.
 - **Lo fallado** (la lista, cómo se cierra) es del capítulo 09; **los sectores,** del 16; **la caja,**
-  **cuánto vale el stock y cómo entran las compras en el resultado,** del 14; **el alta y los datos de
-  un proveedor,** del 08.
+  **cuánto vale el stock y cómo entran las compras en el resultado,** del 14; **los datos de un
+  proveedor,** del 08 (al recibir solo se lo da de alta con su nombre, R5.1).
+- **No hay una pantalla para devolverle mercadería sana al proveedor:** se la saca del stock con
+  «Sacar N» y su motivo (09), y lo que el proveedor acredita entra como nota de crédito (R9.4).
 
 ## 1. Las pantallas y los permisos
 
@@ -31,9 +33,9 @@ renglón por renglón y se confirma.
   | Permiso | Qué deja hacer |
   |---|---|
   | Encargar compras | Ver «Para comprar»; armar, mandar, cancelar y cerrar pedidos |
-  | Recibir mercadería | Recibir, con o sin pedido, y corregir una compra |
+  | Recibir mercadería | Recibir, con o sin pedido, y corregir una compra; unirle la factura a una compra y un renglón «sin producto» a su producto; al recibir, dar de alta un proveedor con solo el nombre y ponerle el sector a un producto que no tiene |
   | Anular compras | Anular una compra |
-  | Registrar pagos a proveedores | Anotar un pago y cargar una nota de crédito |
+  | Registrar pagos a proveedores | Anotar un pago, cargar una nota de crédito y anularlos |
   | Ver la deuda con proveedores | Ver lo que se debe, las facturas y los pagos |
 
   «Registrar pagos a proveedores» incluye «Ver la deuda con proveedores»: al tildarlo en un rol, se
@@ -43,7 +45,8 @@ renglón por renglón y se confirma.
   - «Para comprar» y «Pedidos», quien tiene «Encargar compras». Quien tiene solo «Recibir
     mercadería» ve los pedidos que esperan mercadería, para recibir contra ellos, y no los cambia.
   - «Recibir» y las compras ya recibidas, quien tiene «Recibir mercadería» o «Anular compras».
-  - La deuda, las facturas y los pagos, quien tiene «Ver la deuda con proveedores». Los datos de
+  - La deuda, las facturas y los pagos, quien tiene «Ver la deuda con proveedores». Los totales de
+    la deuda se ven además en «Cómo va el negocio», con su permiso (14 · R15.1). Los datos de
     contacto de un proveedor los ve cualquiera con sesión (08 · R1.3).
   - El precio de cada renglón y el costo estimado, solo quien tiene «Ver costos» (08 · R1.2). Los
     importes de un comprobante (neto, IVA y total), quien tiene «Ver costos» o «Ver la deuda con
@@ -58,7 +61,8 @@ renglón por renglón y se confirma.
   tocó el botón.
 - **R1.7** **Un pedido en borrador y los datos de un proveedor se guardan al cambiarlos,** sin botón
   «Guardar», con «Deshacer» durante 5 segundos (06 · R2.1). Lo que mueve el stock o la deuda (recibir,
-  corregir, anular, pagar) se confirma con un botón que dice lo que va a pasar.
+  corregir, anular, pagar) se confirma con un botón que dice lo que va a pasar. Un pago y una nota de
+  crédito llevan además «Deshacer» (R8.11).
 
 ## 2. El costo y lo que se pagó
 
@@ -73,7 +77,8 @@ renglón por renglón y se confirma.
   costo que ese producto tiene en la lista de ese proveedor, el renglón lo marca al cargarlo, para
   quien tiene «Ver costos». La compra se guarda igual y va a las anomalías (R12.2), para pedir la
   lista nueva o reclamar. Sin precio en el renglón, o si el producto no tiene costo de ese proveedor,
-  no hay comparación.
+  no hay comparación. Si la factura trae un descuento al pie, se compara con el descuento ya
+  repartido (R2.7).
 - **R2.4** **Lo que llega y no está en ninguna lista** se recibe como renglón **«sin producto»,** con
   su descripción y, si lo trae, el código del proveedor, la cantidad y el precio. No suma stock y va
   a las anomalías (R12.2).
@@ -82,31 +87,40 @@ renglón por renglón y se confirma.
   stock en ese momento, como si se recibiera (R5.8). Si una lista aplicada de ese proveedor trae el
   código del renglón, el renglón lo dice y ofrece ese producto.
 - **R2.6** **No se da de alta un producto desde la compra** (07).
+- **R2.7** **El descuento al pie de la factura se reparte entre los renglones** para comparar con la
+  lista (R2.3): a cada renglón se le baja el descuento (R6.3) en proporción a su importe. Con un
+  10 % al pie, un renglón cargado a $ 1.000 se compara como $ 900. El renglón guarda el precio que
+  dice el comprobante, y muestra los dos.
 
 ## 3. «Para comprar»
 
 - **R3.1** **«Para comprar» junta** lo que hay que pedir:
-  - los productos que están debajo de su mínimo (09);
-  - los pedidos de clientes en «Pendiente» (10);
-  - lo que se pasó desde «No llevó» (10).
+  - los productos con stock bajo: su stock libre está debajo de su mínimo (09 · R8.2);
+  - lo que los pedidos de clientes todavía esperan (10 · R18.12);
+  - lo que se pasó desde «No llevó» (10 · R19.5).
 
   Un producto que está por más de un motivo figura una sola vez, con todos sus motivos.
 - **R3.2** **Va agrupada por proveedor:** cada producto, en el grupo de su proveedor en uso (07).
   Cada grupo muestra cuántos renglones tiene y, para quien tiene «Ver costos», el costo estimado: la
   suma de cada cantidad sugerida por el costo de ese proveedor.
-- **R3.3** **La cantidad sugerida** es lo que falta para llegar al mínimo más lo que piden los
-  clientes. Lo que entra solo por «No llevó», sin mínimo ni pedido de cliente, sugiere 1. Siempre se
+- **R3.3** **La cantidad sugerida** es lo que le falta al stock libre para llegar al mínimo, más lo
+  que esperan los clientes, menos lo ya pedido. Lo que entra solo por «No llevó», sin mínimo ni
+  pedido de cliente, parte de 1. **Lo ya pedido** es lo que hay de ese producto en los pedidos a
+  proveedores sin recibir: en borrador, «Enviado» y lo que falta llegar de uno «Recibido en parte».
+  La sugerida nunca es menor que 0: con 0, el renglón sigue a la vista mientras valga su motivo
+  (R3.6), con lo ya pedido, y no pasa a un pedido salvo que se le escriba una cantidad. Siempre se
   puede cambiar, por una cantidad mayor que 0.
 - **R3.4** **De cada renglón se ve** el producto, cuánto hay (con «N apartados» y «sin contar», 09),
   su mínimo, por qué está («Stock bajo», «Pedido de Juan Pérez: 2», «No llevó: 3 veces»), la
-  cantidad sugerida, cuánto de ese producto ya está en pedidos que esperan mercadería y, con «Ver
-  costos», el costo. Si el producto «viene de a N» (R4.3), dice a cuántas cajas redondea.
+  cantidad sugerida, cuánto de ese producto ya está pedido (R3.3) y, con «Ver costos», el costo. Si
+  el producto «viene de a N» (R4.3), dice a cuántas cajas redondea.
 - **R3.5** **Un renglón se puede pasar a otro proveedor** que venda ese producto, viendo el costo de
   cada uno (con «Ver costos»). Vale para ese pedido: no cambia el proveedor en uso del producto.
 - **R3.6** **Lo que se pasó desde «No llevó» se quita a mano,** con «Deshacer». Lo que está por su
   mínimo o por un pedido de cliente deja de estar solo, cuando deja de valer el motivo.
-- **R3.7** **«Armar pedido»:** se tildan renglones de un proveedor (de arranque, todos) y pasan a un
-  pedido en borrador de ese proveedor. Si ya había un borrador suyo, se suman a ese.
+- **R3.7** **«Armar pedido»:** se tildan renglones de un proveedor (de arranque, todos los que
+  tienen cantidad sugerida) y pasan a un pedido en borrador de ese proveedor. Si ya había un borrador
+  suyo, se suman a ese.
 - **R3.8** **Se calcula al abrirla y con «Actualizar»;** no se actualiza sola (constitución, III).
 
 ## 4. El pedido al proveedor
@@ -118,8 +132,9 @@ renglón por renglón y se confirma.
   cantidades (R1.7). Un borrador se borra, sin dejar pedido. Con «Ver costos» se ve el costo estimado
   del pedido.
 - **R4.3** **«Viene de a N»:** un producto puede decir de a cuántas unidades viene su caja. Es un
-  dato de la ficha del producto, cargado a mano (07). En el pedido, la cantidad se redondea para
-  arriba a la caja entera y se ve así: «24 (2 cajas de 12)».
+  dato de la ficha del producto (07 · R9.5), opcional, que carga a mano quien tiene «Cambiar los
+  datos de un producto» (07 · R4.3). En el pedido, la cantidad se redondea para arriba a la caja
+  entera y se ve así: «24 (2 cajas de 12)».
 - **R4.4** **Se manda por WhatsApp o en PDF.** Por WhatsApp se abre el del dispositivo con el texto
   ya escrito, para el teléfono del proveedor si lo tiene cargado, y la persona toca «Enviar». El
   texto y el PDF llevan el nombre del negocio, la fecha y, por renglón, el código del proveedor, la
@@ -152,8 +167,11 @@ renglón por renglón y se confirma.
 
 - **R5.1** **Se recibe contra un pedido,** con sus renglones ya cargados y lo que falta de cada uno,
   **o sin pedido,** eligiendo el proveedor. Al elegir un proveedor con pedidos que esperan
-  mercadería, se ofrecen para recibir contra uno. El proveedor es uno que ya existe; darlo de alta
-  es del capítulo 08 (08 · R2.2).
+  mercadería, se ofrecen para recibir contra uno. **Si el proveedor no existe,** quien tiene «Recibir
+  mercadería» lo da de alta ahí mismo, con solo el nombre, aunque no tenga «Administrar proveedores»,
+  como al subir una lista (08 · R2.2): si no, no podría recibirle. Un nombre que ya existe no se da
+  de alta de nuevo (08 · R2.1). Completar o cambiar sus datos sigue pidiendo «Administrar
+  proveedores».
 - **R5.2** **De cada renglón se carga** el producto, cuánto llegó, cuánto de eso llegó roto (R5.7) y,
   si se quiere, el precio (R2.2). El producto se busca, se escanea o viene del pedido o de la foto
   (sección 7).
@@ -171,11 +189,13 @@ renglón por renglón y se confirma.
 - **R5.8** **Al confirmar, la compra suma stock** de lo que llegó sano. Un producto «sin contar»
   sigue «sin contar» y muestra cuánto entró y desde cuándo (09).
 - **R5.9** **Lo que llega de un producto que esperan clientes** (10) se aparta para ellos, del
-  pedido más viejo al más nuevo, hasta donde alcance, venga o no de un pedido al proveedor. Cada
-  pedido de cliente cubierto pasa a «Llegó» y, al confirmar, se ofrece avisarle por WhatsApp con un
-  toque (10). Lo roto no cuenta.
+  pedido más viejo al más nuevo, hasta donde alcance, venga o no de un pedido al proveedor. Lo roto
+  no cuenta. Un pedido de cliente puede tener varios productos y recibir una parte: qué estado toma
+  con todo o con parte de lo suyo, y qué puede retirar el cliente, lo dice Vender (10 · R18.6). Al
+  confirmar, se ofrece avisarle por WhatsApp, con un toque, a cada cliente al que le llegó algo (10).
 - **R5.10** **Un producto sin sector** muestra «Sin sector» en su renglón, y se le elige uno con un
-  toque. No se pide: se recibe igual (16).
+  toque: alcanza con «Recibir mercadería», sin «Contar stock» (16 · R3.3). No se pide: se recibe
+  igual. Cambiarle el sector a un producto que ya tiene uno es de Conteos (16 · R3.1).
 - **R5.11** **Se confirma con un botón que dice lo que va a pasar** («Recibir 12 productos»). Todo o
   nada: si falla, no se movió nada y lo cargado sigue ahí, con «Reintentar». Mandarlo dos veces no
   lo duplica (constitución, IV).
@@ -188,6 +208,11 @@ renglón por renglón y se confirma.
 - **R5.14** **«Recibir» muestra las compras recibidas,** de la más nueva a la más vieja, con su
   proveedor, su comprobante, su fecha, quién la recibió y sus marcas (anulada, corregida, «falta la
   factura»). Se busca por proveedor, número de comprobante o producto.
+- **R5.15** **Lo que un cliente pidió por descripción** (10 · R18.2), porque no está en el catálogo,
+  llega como renglón «sin producto» (R2.4). Al cargar ese renglón se ofrecen los pedidos de clientes
+  por descripción que siguen esperando, para decir de cuál es; al confirmar, ese pedido pasa a
+  «Llegó» (10 · R18.6) y se le vende al cliente como ítem libre (10). El renglón no suma stock ni
+  aparta nada.
 
 ## 6. El comprobante, la factura y el IVA
 
@@ -196,27 +221,34 @@ renglón por renglón y se confirma.
   mismo tipo de comprobante, no se guarda dos veces: se dice cuál es la compra que ya lo tiene. Una
   compra anulada no cuenta.
 - **R6.3** **De la factura se guardan** el tipo (A, B o C), el número, la fecha, el neto, el IVA por
-  tasa (21 %, 10,5 % y 27 %) y el total. La fecha no puede ser posterior a hoy.
-- **R6.4** **Si el total no da** con la suma de los renglones con su IVA, se avisa en el lugar, con
-  la diferencia, y se guarda igual. Una diferencia de centavos no cuenta. Si pasa el tope que fija un
-  Administrador (06; de arranque, $ 1.000), va además a las anomalías (R12.2). Sin precios en los
-  renglones no hay con qué comparar.
+  tasa (21 %, 10,5 % y 27 %), «Otros impuestos y percepciones» y el total. «Otros impuestos y
+  percepciones» es un solo importe, opcional, para las percepciones y los impuestos internos: es
+  parte del total y de lo que se debe, y no cambia el costo de ningún producto. Si la factura trae un
+  descuento al pie, se guarda también, como un importe (R2.7). La fecha no puede ser posterior a hoy.
+- **R6.4** **Si el total no da** con la suma de los renglones con su IVA, menos el descuento al pie y
+  más «Otros impuestos y percepciones», se avisa en el lugar, con la diferencia, y se guarda igual.
+  Una diferencia de centavos no cuenta. Si pasa el tope que fija un Administrador (06; de arranque,
+  $ 1.000), va además a las anomalías (R12.2). Sin precios en los renglones no hay con qué comparar.
 - **R6.5** **Si primero llega el remito y después la factura,** la factura se une a esa compra: le
   pone sus datos y su deuda (R8.1) y no vuelve a sumar stock. Si la factura trae otras cantidades, se
   ve la diferencia renglón por renglón; el stock cambia solo si se corrige la compra (R10.5). Una
-  compra con remito y sin factura muestra «Falta la factura».
+  compra con remito y sin factura muestra «Falta la factura» y no debe nada hasta que se le une
+  (R8.1). **Una factura puede cubrir varios remitos:** se une a todas las compras con remito de ese
+  proveedor que se elijan. Sigue siendo una sola factura, con su número y una sola deuda, y las
+  diferencias se ven renglón por renglón contra lo recibido en todas juntas.
 - **R6.6** **El plazo de pago** de la factura se propone con el de la ficha del proveedor y se cambia
   en cada compra (R8.2).
 - **R6.7** **Las facturas se exportan en una planilla para el contador:** una fila por factura o nota
-  de crédito de un período, con el proveedor, el tipo, el número, la fecha, el neto, el IVA por tasa
-  y el total. La baja quien tiene «Ver la deuda con proveedores». Son las compras de «Para el
-  contador» (14).
+  de crédito de un período, con el proveedor, el tipo, el número, la fecha, el neto, el IVA por tasa,
+  «Otros impuestos y percepciones» y el total. La baja quien tiene «Ver la deuda con proveedores».
+  Es la misma planilla de compras de «Para el contador» (14 · R16.5).
 
 ## 7. La foto leída con IA
 
 - **R7.1** **La foto del remito o la factura se manda a Claude** (constitución, XIV), que devuelve el
   proveedor, el tipo, el número, la fecha, los renglones (código, descripción, cantidad y precio) y
-  los totales. La persona revisa y confirma: nada se guarda sin confirmar.
+  los totales, con el descuento al pie y los otros impuestos y percepciones si los trae (R6.3). La
+  persona revisa y confirma: nada se guarda sin confirmar.
 - **R7.2** **La foto nunca se guarda:** ni en el dispositivo ni en el servidor. Quedan solo los datos
   leídos.
 - **R7.3** **Qué se acepta:** una o varias fotos del mismo comprobante, sacadas con la cámara o
@@ -231,7 +263,7 @@ renglón por renglón y se confirma.
   recibir y lo que no estaba queda «no pedido» (R5.6).
 - **R7.6** **Mientras lee se ve el avance** (00 · R7), y se puede cancelar y seguir a mano.
 - **R7.7** **El modelo y la clave** son los de la IA de toda la aplicación, en Administración (06),
-  como para las listas (08), y el gasto de cada lectura entra en el tope mensual.
+  como para las listas (08 · R11), y el gasto de cada lectura entra en el tope mensual.
 - **R7.8** **Nunca frena la recepción:** si se llegó al tope del mes, no hay clave, no hay conexión,
   Claude no contesta o no pudo leer el comprobante, se carga a mano, con un mensaje que dice por
   qué. Lo que ya estaba cargado no se pierde.
@@ -241,7 +273,8 @@ renglón por renglón y se confirma.
 ## 8. Los pagos y la deuda con el proveedor
 
 - **R8.1** **La deuda se lleva por factura:** cada factura debe su total menos lo que se le pagó y lo
-  que le bajaron las notas de crédito (sección 9).
+  que le bajaron las notas de crédito (sección 9). Lo recibido con remito o sin comprobante no debe
+  nada hasta que se carga su factura (R6.5).
 - **R8.2** **Cada proveedor tiene su plazo de pago** en la ficha: contado (de arranque), 30 o 60
   días. Lo cambia quien tiene «Administrar proveedores» (08 · R1.2). Se cambia también en cada
   compra, solo para esa factura (R6.6).
@@ -249,7 +282,9 @@ renglón por renglón y se confirma.
   mismo día. Está «Vencida» desde el día siguiente, mientras deba algo.
 - **R8.4** **Un pago** lleva el proveedor, la fecha, el importe (mayor que 0), el medio (efectivo,
   transferencia, cheque u otro) y una nota opcional. Lo anota quien tiene «Registrar pagos a
-  proveedores», y se confirma con un botón que dice el importe y el medio.
+  proveedores», y se confirma con un botón que dice el importe y el medio. Puede ser mayor que lo que
+  se debe, o hacerse sin deber nada: lo que sobra queda como saldo a favor (R8.10), y antes de
+  confirmar se dice cuánto.
 - **R8.5** **Se aplica a las facturas que se eligen** o, si no se elige ninguna, a las más viejas
   primero, por su vencimiento. Hay pagos parciales: una factura puede quedar pagada en parte.
 - **R8.6** **Un pago en efectivo resta de la caja** abierta en ese momento, donde se ve como «Pago a
@@ -261,8 +296,20 @@ renglón por renglón y se confirma.
 - **R8.9** **Cuántas facturas vencidas hay se ve en el menú,** en Negocio y en Proveedores, para
   quien tiene «Ver la deuda con proveedores»; sin vencidas, no hay número. Llega con los pedidos que
   ya hace la aplicación, sin aviso en vivo (constitución, III).
-- **R8.10** **El saldo a favor con un proveedor** es lo que se le pagó de una compra que después se
-  anuló (R10.3). Se ve en su ficha, aparte de la deuda.
+- **R8.10** **El saldo a favor con un proveedor** es lo que se le dio de más: lo que sobra de un
+  pago (R8.4) o de una nota de crédito (R9.2) mayores que la deuda, y lo que se le pagó de una compra
+  que después se anuló (R10.3). Se ve en su ficha, aparte de la deuda, y dice de dónde sale (00 ·
+  R8.1).
+- **R8.11** **Un pago mal cargado se deshace con «Deshacer»,** en los 5 segundos siguientes. Después
+  se anula, con un motivo obligatorio y con «Registrar pagos a proveedores», como el pago de un
+  cliente (13 · R7.8): cada factura vuelve a deber lo que ese pago le había bajado, con su descuento
+  por pronto pago (R8.7), lo que había quedado como saldo a favor deja de estarlo, y el pago queda a
+  la vista como anulado, con quién lo anuló y por qué. Un pago anulado no se anula de nuevo ni se
+  corrige: se carga otro.
+- **R8.12** **Anular un pago en efectivo y la caja** (14): si su caja sigue abierta, el pago deja de
+  restar de lo esperado. Si esa caja ya se cerró, el cierre no cambia: la anulación deja un «Ajuste
+  de caja» en la caja abierta, que suma ese efectivo, con la referencia al pago, como pasa con el
+  pago de un cliente (13 · R7.9). Lo hace la anulación: no pide el permiso «Ajustar la caja» (14).
 
 ## 9. Las notas de crédito del proveedor
 
@@ -270,9 +317,16 @@ renglón por renglón y se confirma.
   fecha, su neto, su IVA por tasa y su total, a mano o con la foto (sección 7). La carga quien tiene
   «Registrar pagos a proveedores».
 - **R9.2** **Baja la deuda:** se aplica a las facturas que se eligen o, si no se elige ninguna, a las
-  más viejas, como un pago (R8.5). No toca la caja ni el stock.
-- **R9.3** **Si es por un fallado,** se eligen los fallados de ese proveedor que cubre, y quedan
-  cerrados como «Lo pagó el proveedor» (09).
+  más viejas, como un pago (R8.5). No toca la caja ni el stock. Si es mayor que lo que se debe, lo
+  que sobra queda como saldo a favor (R8.10), y antes de confirmar se dice cuánto.
+- **R9.3** **Si es por un fallado,** se eligen los fallados de ese proveedor que cubre y, de cada
+  uno, cuántas unidades (de arranque, todas las abiertas): quedan cerradas como «Lo pagó el
+  proveedor», y lo que no cubre sigue abierto (09 · R6.4, R6.7).
+- **R9.4** **Si es por mercadería sana que se le devolvió,** la mercadería se saca del stock aparte,
+  con «Sacar N» y el motivo «Devolución al proveedor» (09 · R5.4): la nota de crédito no mueve stock.
+- **R9.5** **Una nota de crédito mal cargada se deshace y se anula como un pago** (R8.11), con el
+  mismo permiso y un motivo obligatorio: cada factura vuelve a deber lo que le había bajado y la
+  nota queda a la vista como anulada. Una anulada no cuenta para el número repetido (R6.2).
 
 ## 10. Anular y corregir
 
@@ -307,7 +361,8 @@ renglón por renglón y se confirma.
   para clientes** los resuelve el servidor cuando llega. Lo que el servidor rechaza (un comprobante
   que ya estaba, un proveedor dado de baja) va a las anomalías como «Hecho sin conexión» (15).
 - **R11.4** **Necesitan conexión** la foto, «Para comprar», los pedidos, recibir contra un pedido,
-  corregir, anular, los pagos, las notas de crédito y la deuda (R1.5).
+  dar de alta un proveedor, unir una factura a sus remitos, corregir, anular, los pagos, las notas de
+  crédito, sus anulaciones y la deuda (R1.5).
 
 ## 12. Quién hizo qué y las anomalías
 
@@ -318,11 +373,15 @@ renglón por renglón y se confirma.
   - cada renglón «sin producto» que se une a su producto;
   - cada corrección, con el antes y el después;
   - cada anulación, con su motivo y lo que restó;
-  - cada pago y cada nota de crédito, con su importe, su medio y las facturas a las que se aplicó;
+  - cada pago y cada nota de crédito, con su importe, su medio, las facturas a las que se aplicó y
+    lo que quedó como saldo a favor; y cada uno que se deshace o se anula, con su motivo;
+  - cada factura que se une a una o a varias compras recibidas con remito;
+  - cada proveedor dado de alta al recibir;
   - cada cambio del plazo de pago de un proveedor;
   - cada lectura de una foto: cuántos renglones leyó y cuántos se corrigieron a mano, sin la foto.
 
-  Lo recibido sin conexión lleva esa marca, con la hora del dispositivo y la de llegada (15).
+  Lo recibido sin conexión lleva esa marca, con la hora en que se hizo, calculada como dice Sin
+  conexión, y la de llegada (15; constitución, VI).
 - **R12.2** **Las anomalías de este capítulo** (06 · R9):
   - **«Precio distinto al de la lista»:** una por compra, con los renglones que pasan el porcentaje,
     lo pagado y el costo de la lista. Se cierra sola al aplicarse la lista siguiente de ese
@@ -372,6 +431,9 @@ renglón por renglón y se confirma.
   anomalía «Precio distinto al de la lista» con lo pagado y el costo.
 - **E12** **Dado** E11, **cuando** el renglón se carga a $ 1.400 o a $ 450, **entonces** el primero
   no se marca y el segundo sí.
+- **E146** **Dado** E11 y una factura con un descuento al pie del 10 %, **cuando** se carga el
+  renglón a $ 1.600, **entonces** se compara como $ 1.440, no se marca, y el renglón muestra los dos
+  precios.
 - **E13** **Dado** un renglón sin precio, **cuando** se recibe, **entonces** se guarda sin comparar
   nada.
 - **E14** **Dado** un producto que «viene de a 12», con costo $ 100, **cuando** se cargan 2 cajas a
@@ -390,8 +452,9 @@ renglón por renglón y se confirma.
 
 ### «Para comprar»
 
-- **E19** **Dado** un producto con mínimo 10 y stock 4, **cuando** se abre «Para comprar»,
-  **entonces** figura en el grupo de su proveedor en uso, con «Stock bajo» y cantidad sugerida 6.
+- **E19** **Dado** un producto con mínimo 10, stock 4 y nada pedido, **cuando** se abre «Para
+  comprar», **entonces** figura en el grupo de su proveedor en uso, con «Stock bajo» y cantidad
+  sugerida 6.
 - **E20** **Dado** E19 y un pedido de un cliente en «Pendiente» por 2 de ese producto, **cuando** se
   abre «Para comprar», **entonces** figura una sola vez, con los dos motivos y cantidad sugerida 8.
 - **E21** **Dado** un producto con stock sobre su mínimo y un pedido de un cliente por 3, **cuando**
@@ -414,6 +477,13 @@ renglón por renglón y se confirma.
   **entonces** hay un pedido en borrador de ese proveedor con esos 3 y sus cantidades.
 - **E30** **Dado** E29 y un borrador de ese proveedor, **cuando** se arma otro pedido con los otros
   2, **entonces** se suman al mismo borrador.
+- **E147** **Dado** E19 y un pedido «Enviado» con 4 de ese producto, **cuando** se abre «Para
+  comprar», **entonces** dice que hay 4 ya pedidos y la cantidad sugerida es 2.
+- **E148** **Dado** E19 y un pedido «Enviado» con 6 de ese producto, **cuando** se abre «Para
+  comprar», **entonces** el producto sigue figurando, con 6 ya pedidos y cantidad sugerida 0, y
+  «Armar pedido» no lo lleva.
+- **E149** **Dado** un producto con mínimo 10, stock 12 y 3 apartados para un pedido de un cliente,
+  **cuando** se abre «Para comprar», **entonces** figura con «Stock bajo» y cantidad sugerida 1.
 
 ### El pedido al proveedor
 
@@ -485,7 +555,7 @@ renglón por renglón y se confirma.
   se dice por qué.
 - **E60** **Dado** dos pedidos de clientes en «Pendiente» por 2 y 3 de un producto, el primero más
   viejo, **cuando** se reciben 4, **entonces** el primero pasa a «Llegó» con 2 apartadas, el segundo
-  sigue «Pendiente» y se ofrece avisarle al primero por WhatsApp.
+  queda con 2 apartadas y 1 por llegar, y se ofrece avisarles a los dos por WhatsApp.
 - **E61** **Dado** un pedido de un cliente en «Pendiente», **cuando** llega su producto en una
   recepción sin pedido, **entonces** se aparta igual y pasa a «Llegó».
 - **E62** **Dado** un producto sin sector, **cuando** se lo recibe, **entonces** su renglón dice «Sin
@@ -508,6 +578,18 @@ renglón por renglón y se confirma.
   confirman, **entonces** se guardan las dos compras y lo que pasa lo pedido queda «no pedido».
 - **E71** **Dado** un renglón con una descripción que parece código (`<script>`), **cuando** se
   muestra, **entonces** se ve como texto y no se ejecuta nada.
+- **E150** **Dado** una persona con «Recibir mercadería» y sin «Administrar proveedores»,
+  **cuando** recibe de un proveedor que no existe y escribe su nombre, **entonces** el proveedor
+  queda dado de alta con solo el nombre, la recepción sigue y queda en Quién hizo qué; no puede
+  cambiarle los demás datos.
+- **E151** **Dado** un proveedor «Bulonera Centro», **cuando** al recibir se quiere dar de alta
+  «bulonera centro», **entonces** no se da de alta y se dice que ya existe.
+- **E152** **Dado** una persona con «Recibir mercadería» y sin «Contar stock», **cuando** recibe un
+  producto «Sin sector» y le elige uno, **entonces** queda en ese sector; a un producto que ya
+  tiene sector no se lo puede cambiar desde ahí.
+- **E153** **Dado** un pedido de un cliente por «Llave de paso 1/2 marca X», tomado por
+  descripción, **cuando** al recibir se carga un renglón «sin producto» y se elige ese pedido,
+  **entonces** al confirmar el pedido pasa a «Llegó», ningún stock cambia y nada queda apartado.
 
 ### El comprobante, la factura y el IVA
 
@@ -539,8 +621,16 @@ renglón por renglón y se confirma.
 - **E83** **Dado** E82 y una factura que trae 8 donde el remito decía 10, **cuando** se la une,
   **entonces** se ve la diferencia en ese renglón y el stock sigue con 10 hasta que se corrija la
   compra.
-- **E84** **Dado** una compra «sin comprobante», **cuando** se confirma, **entonces** suma stock y
-  no pide número.
+- **E84** **Dado** una compra «sin comprobante», **cuando** se confirma, **entonces** suma stock,
+  no pide número y no debe nada.
+- **E154** **Dado** dos compras de un proveedor recibidas con remito, **cuando** llega una factura
+  que cubre las dos y se la une a las dos, **entonces** ninguna dice ya «Falta la factura», hay una
+  sola factura con una sola deuda, y el stock no cambia.
+- **E155** **Dado** una factura con neto $ 100.000, IVA 21 % $ 21.000 y «Otros impuestos y
+  percepciones» $ 3.000, **cuando** se guarda con un total de $ 124.000, **entonces** no avisa, la
+  factura debe $ 124.000 y el costo de sus productos no cambia.
+- **E156** **Dado** renglones que con su IVA suman $ 121.000 y un descuento al pie de $ 12.100,
+  **cuando** el total cargado es $ 108.900, **entonces** no avisa.
 - **E85** **Dado** facturas y notas de crédito de un mes, **cuando** quien tiene «Ver la deuda con
   proveedores» baja la planilla de ese mes, **entonces** trae una fila por cada una, con proveedor,
   tipo, número, fecha, neto, IVA por tasa y total, sin las compras anuladas, y queda en Quién hizo
@@ -621,6 +711,26 @@ renglón por renglón y se confirma.
   queda en Quién hizo qué.
 - **E117** **Dado** un dispositivo sin conexión, **cuando** se quiere anotar un pago, **entonces**
   no se puede y se dice que necesita conexión.
+- **E157** **Dado** un proveedor al que se le deben $ 50.000, **cuando** se anota un pago de
+  $ 70.000, **entonces** antes de confirmar se dice que $ 20.000 quedan como saldo a favor; al
+  confirmar, la factura queda pagada y el proveedor tiene $ 20.000 de saldo a favor.
+- **E158** **Dado** un proveedor al que no se le debe nada, **cuando** se le anota un pago de
+  $ 30.000, **entonces** queda con $ 30.000 de saldo a favor.
+- **E159** **Dado** un pago recién confirmado, **cuando** se toca «Deshacer» dentro de los 5
+  segundos, **entonces** la deuda y la caja quedan como antes y el pago no figura.
+- **E160** **Dado** un pago de ayer de $ 70.000 aplicado a dos facturas, **cuando** quien tiene
+  «Registrar pagos a proveedores» lo anula con el motivo «Era de otro proveedor», **entonces** las
+  dos facturas vuelven a deber lo que debían, y el pago se ve como anulado, con el motivo y quién lo
+  anuló.
+- **E161** **Dado** una anulación de un pago, **cuando** se deja el motivo vacío, **entonces** no se
+  anula y se dice por qué.
+- **E162** **Dado** un pago en efectivo de $ 30.000 cuya caja sigue abierta, **cuando** se lo anula,
+  **entonces** el «Pago a proveedor» deja de restar de lo esperado de esa caja.
+- **E163** **Dado** un pago en efectivo de $ 30.000 cuya caja ya se cerró, **cuando** se lo anula,
+  **entonces** ese cierre no cambia y la caja abierta tiene un «Ajuste de caja» que suma $ 30.000,
+  con la referencia al pago.
+- **E164** **Dado** una persona sin «Registrar pagos a proveedores», **cuando** le pide al servidor
+  anular un pago, **entonces** el servidor lo rechaza y la deuda no cambia.
 
 ### Las notas de crédito
 
@@ -631,6 +741,18 @@ renglón por renglón y se confirma.
   (09).
 - **E120** **Dado** una nota de crédito con un número que ese proveedor ya tiene en otra nota de
   crédito, **cuando** se la quiere guardar, **entonces** no se guarda y se dice cuál la tiene.
+- **E165** **Dado** un proveedor al que se le deben $ 10.000, **cuando** se carga una nota de
+  crédito de $ 12.100, **entonces** antes de confirmar se dice que $ 2.100 quedan como saldo a
+  favor; al confirmar, no se le debe nada y tiene $ 2.100 de saldo a favor.
+- **E166** **Dado** un fallado abierto de 3 de un proveedor, **cuando** se carga una nota de crédito
+  eligiendo 2 de ese fallado, **entonces** 2 quedan cerradas como «Lo pagó el proveedor» y 1 sigue
+  abierta (09).
+- **E167** **Dado** una nota de crédito de $ 12.100 aplicada a una factura, **cuando** se la anula
+  con un motivo, **entonces** la factura vuelve a deber $ 12.100 más, la nota se ve como anulada, y
+  su número se puede volver a cargar.
+- **E168** **Dado** 5 unidades sanas que se le devuelven al proveedor, **cuando** se hace «Sacar 5»
+  con el motivo «Devolución al proveedor» y después se carga su nota de crédito, **entonces** el
+  stock baja 5 una sola vez, por el ajuste, y la nota solo baja la deuda.
 
 ### Anular y corregir
 
@@ -698,6 +820,7 @@ renglón por renglón y se confirma.
   se la anula, **entonces** las dos se cierran solas.
 
 Los escenarios que piden lo de otro capítulo se prueban con él: el stock, «sin contar» y «Fallados»
-(E23, E55, E56, E119, E123, E126), con el 09; los pedidos de clientes y «No llevó» (E20 a E22, E60,
-E61, E127), con el 10; la caja (E109), con el 14; el sector (E62), con el 16; lo hecho sin conexión
-(E135 a E139), con el 15; el proveedor en uso con más de un proveedor (E25), con la etapa c del 07.
+(E23, E55, E56, E119, E123, E126, E149, E166, E168), con el 09; los pedidos de clientes y «No llevó»
+(E20 a E22, E60, E61, E127, E153), con el 10; la caja (E109, E162, E163), con el 14; el sector (E62,
+E152), con el 16; lo hecho sin conexión (E135 a E139), con el 15; el alta del proveedor (E150,
+E151), con el 08; el proveedor en uso con más de un proveedor (E25), con la etapa c del 07.

@@ -106,7 +106,8 @@ Contar un sector (R4). Es la pantalla que más se usa con el celular.
 
 1. Se elige el producto: escaneando, buscando o tocándolo en la lista (R4.3).
 2. Si no es de este sector: si estaba en otro, avisa en cuál, con «Pasarlo acá» y «Cancelar»
-   (R3.2).
+   (R3.2); si además ya estaba contado en el conteo abierto de ese otro sector, dice con cuánto, y
+   que va a quedar solo en este (R4.12).
 3. Se escribe la cantidad, con el teclado de números en el celular y el cursor ya en la caja en la
    computadora. Una que no vale se dice en el lugar.
 4. Si ya estaba contado, por esta persona o por otra: «Ya contaste 8» o «Ana ya contó 8», con
@@ -116,8 +117,8 @@ Contar un sector (R4). Es la pantalla que más se usa con el celular.
 
 **Se puede,** con «Contar stock»:
 
-- «Contar escaneando»: cada lectura suma 1 al producto leído y se ve cuánto lleva; suena o vibra
-  con cada una (R4.4).
+- «Contar escaneando»: la cámara queda abierta y lee de corrido; cada lectura suma 1 al producto
+  leído y se ve cuánto lleva; suena o vibra con cada una (R4.4).
 - Corregir o quitar un renglón (R4.10).
 - Anotar algo «Encontrado sin producto», con descripción y cantidad (R4.8); se ofrece solo cuando
   se lee un código que no es de ningún producto (R4.6).
@@ -127,7 +128,9 @@ Contar un sector (R4). Es la pantalla que más se usa con el celular.
 
 **Sin conexión:** con trabajar sin conexión habilitado, se sigue contando en el conteo que ya
 estaba abierto; cada renglón dice que está pendiente hasta que se manda. «Revisar y cerrar» y
-«Descartar» están apagados, y dicen que necesitan conexión (R8).
+«Descartar» están apagados, y dicen que necesitan conexión (R8). Si al volver la conexión el conteo
+ya se había cerrado o descartado, un aviso dice cuántos renglones contados sin conexión se perdieron
+y por qué (R8.5).
 
 **Vacía:** un sector sin productos dice que se empieza escaneando o buscando lo que hay en el
 estante: lo que se cuenta queda en este sector.
@@ -187,7 +190,7 @@ renglón se va a la ficha del producto.
   elegir varios productos para ponerles un sector (R3.1, R3.4).
 - **Al vender** (10): el sector del producto, en el renglón (09 · R3.5).
 - **Al recibir mercadería** (11): «Sin sector» en el renglón del producto que no tiene, con la
-  elección de uno a un toque (R3.3).
+  elección de uno a un toque, para quien tiene «Recibir mercadería» (R3.3).
 
 ## Lo que se agrega a Administración
 

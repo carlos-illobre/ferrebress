@@ -36,8 +36,9 @@ de Carlos.
   |---|---|
   | Contar stock | Crear, renombrar, ordenar y borrar sectores; ponerle el sector a un producto; empezar un conteo, contar y descartar un conteo abierto |
 
-  **Cerrar un conteo** pide «Ajustar stock» (09 · R1.3), porque cambia el stock. Como todo permiso
-  nuevo, «Contar stock» se le suma solo al rol Administrador (02 · R7.4).
+  **Cerrar un conteo** pide «Ajustar stock» (09 · R1.3), porque cambia el stock. **Ponerle el
+  sector a un producto que no tiene, al recibirlo,** alcanza con «Recibir mercadería» (R3.3). Como
+  todo permiso nuevo, «Contar stock» se le suma solo al rol Administrador (02 · R7.4).
 - **R1.3** **Conteos la ve quien tiene «Contar stock» o «Ajustar stock».** El sector de cada
   producto lo ve cualquiera con sesión, en la ficha y al vender (09 · R3.5).
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
@@ -70,15 +71,17 @@ de Carlos.
 ## 3. Ponerle el sector a un producto
 
 - **R3.1** **Se pone de tres formas,** con «Contar stock»:
-  - desde la ficha del producto;
+  - desde la ficha del producto (07 · R9.4);
   - desde la lista de stock (09 · R3.6), eligiendo varios productos a la vez y un sector para
     todos, o «Sin sector»;
   - al contar el producto en un sector (R3.2).
 - **R3.2** **Contar en un sector un producto que no es de ese sector** lo pasa a ese sector: si
   estaba «Sin sector», sin preguntar; si estaba en otro, avisa en cuál estaba, con «Pasarlo acá» y
   «Cancelar». El cambio vale desde ese momento, aunque el conteo después se descarte.
-- **R3.3** **Al recibir mercadería** (11), un producto sin sector muestra «Sin sector» y se le elige
-  uno con un toque. No se pide: se puede recibir sin elegirlo.
+- **R3.3** **Al recibir mercadería** (11 · R5.10), un producto sin sector muestra «Sin sector» y se
+  le elige uno con un toque. Alcanza con «Recibir mercadería», sin «Contar stock»: quien recibe es
+  quien guarda la mercadería. Vale solo para el producto que no tiene sector; cambiárselo al que ya
+  tiene pide «Contar stock» (R3.1). No se pide: se puede recibir sin elegirlo.
 - **R3.4** **En la lista de stock se filtra por sector y por «Sin sector»** (09 · R3.7), para
   encontrar lo que falta ubicar.
 - **R3.5** **Los servicios y los combos no tienen sector ni se cuentan:** no tienen stock propio
@@ -98,7 +101,8 @@ de Carlos.
 
   Elegido el producto, se escribe la cantidad, con los decimales de su unidad (09 · R3.1). Vale 0.
 - **R4.4** **«Contar escaneando»** suma 1 al producto con cada lectura, sin escribir nada, y muestra
-  cuánto lleva. Sirve para lo que se cuenta de a uno.
+  cuánto lleva. Sirve para lo que se cuenta de a uno. La cámara queda abierta y lee de corrido, como
+  al vender (10), hasta que se la cierra: no se cierra sola después de cada lectura (03 · R9.2).
 - **R4.5** **Contar un producto que ya se contó en este conteo** muestra lo que ya había («Ya
   contaste 8») y ofrece «Sumar» (8 + 12 = 20) o «Reemplazar» (queda 12). En «Contar escaneando»
   siempre suma.
@@ -118,6 +122,10 @@ de Carlos.
 - **R4.10** **Un renglón contado se puede corregir o quitar** mientras el conteo está abierto, con
   «Contar stock». Quitarlo lo deja como no contado.
 - **R4.11** **De cada renglón queda** quién lo contó y cuándo (R5.3).
+- **R4.12** **Un producto está en un solo conteo abierto.** Si al contarlo acá ya estaba contado en
+  el conteo abierto de otro sector, el aviso de R3.2 lo dice también («Está en Estante 1, y ya se
+  contó ahí: 8»). Con «Pasarlo acá» queda en este conteo, que es el último, con lo que se cuenta
+  acá, y su renglón sale del otro; con «Cancelar», no cambia nada.
 
 ## 5. El conteo abierto
 
@@ -164,7 +172,8 @@ de Carlos.
   tiene esperado ni diferencia, no se marca «Recontar» y no va a las anomalías. Lo que había entrado
   antes se olvida.
 - **R6.8** **Contar un producto cierra su anomalía «no inventariado»** (09 · R7.3), también si lo
-  contado coincide con lo esperado, y si queda en 0 con «No hay ninguno».
+  contado coincide con lo esperado, y si queda en 0 con «No hay ninguno». Cierra igual «La anulación
+  dejó el stock en 0», de Compras (11 · R12.2).
 - **R6.9** **Un conteo cerrado no se anula ni se vuelve a abrir.** Se corrige con otro conteo del
   sector o con «Hay N» en el producto (09 · R5.1).
 - **R6.10** **El historial** muestra los conteos cerrados, del más nuevo al más viejo: el sector,
@@ -183,9 +192,10 @@ de Carlos.
 - **R7.2** **Cada cuánto se cuenta:** los A, cada mes; los B, cada 3 meses; los C, cada 6.
 - **R7.3** **Un producto tiene el conteo vencido** cuando pasó ese tiempo desde su último conteo
   cerrado, o cuando nunca se contó. Dentro de cada letra van primero los que nunca se contaron y
-  después los que hace más que se contaron.
+  después los que hace más que se contaron. **Un «Hay N» no cuenta como conteo** (09 · R5.1): le
+  pone un número al producto, pero no mueve su fecha de conteo ni lo saca de los vencidos.
 - **R7.4** **Un producto «sin contar»** (09 · R2) tiene siempre el conteo vencido. El que quedó «sin
-  contar» al unir duplicados o al cambiarle la unidad (09 · R9) va primero en su letra.
+  contar» al unir duplicados (07 · R12) o al cambiarle la unidad (09 · R9) va primero en su letra.
 - **R7.5** **«Para contar» muestra sectores,** no productos: ordenados por cuántos productos con el
   conteo vencido tienen, de más a menos, con cuántos son de cada letra. Se cuenta el sector entero.
   Un sector sin ninguno vencido no está.
@@ -220,11 +230,15 @@ de Carlos.
   un producto desde la ficha o desde la lista; empezar un conteo; «Revisar y cerrar»; descartar;
   bajar el PDF; «Para contar» y el historial. Sin conexión se ven en gris, con lo último que se vio
   y «Reintentar».
-- **R8.3** **Lo contado sin conexión lleva la hora en que se contó** (constitución, VI), que es la
-  que vale para comparar (R5.3). Mientras no se mandó, el renglón se ve como pendiente (00, la luz
-  de conexión).
+- **R8.3** **Lo contado sin conexión lleva la hora en que se contó,** calculada como dice Sin
+  conexión (15; constitución, VI), que es la que vale para comparar (R5.3). Mientras no se mandó, el
+  renglón se ve como pendiente (00, la luz de conexión).
 - **R8.4** **Si al volver otra persona ya había contado el mismo producto,** lo contado sin conexión
   no pisa nada: quien lo contó ve lo que había y elige «Sumar» o «Reemplazar» (R4.9).
+- **R8.5** **Lo contado sin conexión que llega cuando el conteo ya se cerró o se descartó se
+  pierde:** no cambia ningún stock, no abre otro conteo y no va a las anomalías. Quien lo contó ve un
+  aviso en ese dispositivo, que dice cuántos renglones se perdieron, de qué sector y por qué («El
+  conteo de Estante 4 ya se cerró: 5 renglones que contaste sin conexión no entraron»).
 
 ## 9. Quién hizo qué y las anomalías
 
@@ -302,6 +316,9 @@ de Carlos.
   igual.
 - **E20** **Dado** un servicio y un combo, **cuando** se los busca en un conteo, **entonces** no
   aparecen.
+- **E81** **Dado** una persona con «Recibir mercadería» y sin «Contar stock», **cuando** al recibir
+  le elige un sector a un producto «Sin sector», **entonces** se guarda; si le manda al servidor el
+  cambio de sector de un producto que ya tiene uno, el servidor lo rechaza.
 
 ### Contar
 
@@ -337,6 +354,13 @@ de Carlos.
   **entonces** ve «Ana ya contó 8», con «Sumar» y «Reemplazar».
 - **E33** **Dado** un renglón contado con 8, **cuando** se lo quita, **entonces** el producto vuelve
   a «falta contar».
+- **E82** **Dado** «Contar escaneando» en el celular, **cuando** se leen cinco códigos seguidos,
+  **entonces** la cámara sigue abierta entre uno y otro, y se cierra recién cuando la persona la
+  cierra.
+- **E83** **Dado** conteos abiertos de «Estante 1» y «Estante 4», y un producto de «Estante 1»
+  contado ahí con 8, **cuando** se lo cuenta en «Estante 4», **entonces** avisa que está en «Estante
+  1» y que ya se contó ahí con 8; con «Pasarlo acá» queda en «Estante 4», contado solo en ese
+  conteo, y en el de «Estante 1» ya no figura; con «Cancelar», sigue como estaba.
 
 ### El conteo abierto
 
@@ -430,6 +454,8 @@ de Carlos.
   guarda y se dice que entre los dos no pueden pasar de 100 %.
 - **E70** **Dado** un sector cuyo conteo se cierra hoy con todos sus productos contados,
   **cuando** se abre «Para contar», **entonces** ese sector no está.
+- **E84** **Dado** un producto con el conteo vencido, **cuando** se le hace un «Hay N», **entonces**
+  sigue con el conteo vencido y su sector sigue en «Para contar».
 
 ### Sin conexión
 
@@ -448,6 +474,12 @@ de Carlos.
 - **E76** **Dado** un dispositivo sin trabajar sin conexión habilitado y sin conexión, **cuando**
   se abre Conteos, **entonces** se ve en gris lo último que se vio, con «Reintentar», y no se puede
   contar.
+- **E85** **Dado** E71 y que mientras tanto otra persona cerró ese conteo, **cuando** vuelve la
+  conexión, **entonces** los 5 renglones no entran, ningún stock cambia por ellos, no hay ninguna
+  anomalía, y quien los contó ve un aviso con el sector, los 5 renglones perdidos y que el conteo ya
+  se había cerrado.
+- **E86** **Dado** E71 y que mientras tanto el conteo se descartó, **cuando** vuelve la conexión,
+  **entonces** pasa lo mismo, y el aviso dice que el conteo se descartó.
 
 ### Quién hizo qué y las anomalías
 

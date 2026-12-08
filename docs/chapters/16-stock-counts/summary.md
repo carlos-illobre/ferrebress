@@ -16,7 +16,7 @@ de Carlos.
 - **El sector se pone** desde la ficha, desde la lista de stock eligiendo varios a la vez, o al contar
   el producto en un sector: si estaba en otro, avisa y pasa a este.
 - **Al recibir mercadería** (11), un producto sin sector muestra «Sin sector» y se le elige uno con un
-  toque; no se pide.
+  toque; no se pide. Alcanza con «Recibir mercadería».
 - **Borrar un sector con productos** los deja «Sin sector», y avisa cuántos son. Un sector con un
   conteo abierto no se borra.
 
@@ -25,7 +25,8 @@ de Carlos.
 - **Se cuenta a ciegas:** quien cuenta no ve cuánto debería haber. Las diferencias aparecen en
   «Revisar», antes de cerrar.
 - **El producto se elige** escaneando, buscando por texto o recorriendo la lista del sector, que
-  muestra lo que falta contar. «Contar escaneando» suma 1 con cada lectura.
+  muestra lo que falta contar. «Contar escaneando» suma 1 con cada lectura, con la cámara abierta,
+  como en la venta.
 - **Contar dos veces el mismo producto** muestra lo que ya había y ofrece «Sumar» o «Reemplazar».
 - **Del sector se baja un PDF para imprimir,** con código y descripción y sin cantidades esperadas; lo
   contado en papel se tipea después.
@@ -33,6 +34,7 @@ de Carlos.
   descripción y cantidad: no suma stock y va a las anomalías.
 - **Dos personas pueden contar el mismo sector a la vez:** cada una ve lo que contó la otra; si las dos
   cuentan lo mismo, avisa y ofrece sumar o reemplazar.
+- **El mismo producto en dos conteos abiertos:** avisa y queda en el último.
 
 ### Conteo abierto
 
@@ -60,20 +62,22 @@ de Carlos.
 - **Los productos se ordenan por lo que mueven:** el costo por las unidades vendidas en los últimos 90
   días. Los que suman el 80 % son A, el 15 % siguiente B y el resto C. Los A se cuentan cada mes, los
   B cada 3 y los C cada 6; lo nunca contado va primero en su letra. Los números los fija
-  Administración (06).
+  Administración (06). Un «Hay N» (09) no cuenta como conteo.
 - **«Para contar» muestra sectores,** ordenados por cuántos productos con el conteo vencido tienen;
-  se cuenta el sector entero.
+  se cuenta el sector entero. Los productos sin sector se muestran aparte.
 
 ### Permisos (02)
 
 - **«Contar stock»** deja crear, renombrar y ordenar sectores, asignar productos, contar y descartar
   un conteo abierto. **Cerrar un conteo** pide «Ajustar stock» (09). Al instalar, los dos van al
-  Administrador (02 · R7.4).
+  Administrador (02 · R7.4). Conteos lo ve quien tiene cualquiera de los dos.
 
 ### Sin conexión (15)
 
 - **Se cuenta sin conexión,** buscando en la copia del catálogo o escaneando, y lo contado se manda al
   volver. Crear sectores, empezar un conteo y cerrarlo necesitan conexión.
+- **Lo contado sin conexión que llega con el conteo ya cerrado o descartado** se pierde, con un aviso
+  a quien contó.
 
 ### Quién hizo qué (05) y anomalías (06)
 

@@ -38,7 +38,7 @@ de Carlos.
 
   | Permiso | Qué deja hacer |
   |---|---|
-  | Ajustar stock | Corregir el stock a mano con «Hay N» y «Sacar N», deshacerlo, cerrar un fallado o cambiarle el proveedor, y cerrar un conteo (16) |
+  | Ajustar stock | Corregir el stock a mano con «Hay N» y «Sacar N», deshacerlo, cerrar un fallado, entero o en parte, o cambiarle el proveedor, y cerrar un conteo (16) |
 
   Como todo permiso nuevo, se le suma solo al rol Administrador (02 · R7.4).
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
@@ -63,7 +63,8 @@ de Carlos.
   inventariado»** (R7): no se sabe cuánto había. Sigue «sin contar».
 - **R2.4** **Una compra que trae un producto «sin contar»** (11) no le pone un número: sigue «sin
   contar» y muestra cuánto entró y desde cuándo («sin contar · entraron 24 desde el 3/5»). Varias
-  compras suman en ese número, y la fecha es la de la primera.
+  compras suman en ese número, y la fecha es la de la primera. Anular una de esas compras resta de
+  lo que había entrado (11 · R10.2).
 - **R2.5** **Al contarlo, lo contado es su stock** y lo que había entrado se olvida (16).
 - **R2.6** **Un producto «sin contar» no entra en «stock bajo»** (R8) ni en lo que vale el stock
   (14), que dice cuántos productos quedan afuera.
@@ -76,13 +77,14 @@ de Carlos.
 - **R3.2** **Las marcas,** al lado de la cantidad, cuando valen:
   - «sin contar» (R2), en lugar de la cantidad;
   - «N apartados»: lo que está guardado para pedidos de clientes (10);
-  - «stock bajo»: está por debajo de su mínimo (R8).
+  - «stock bajo»: lo que no está apartado está por debajo de su mínimo (R8.2).
 - **R3.3** **Dónde se ve:** en cada resultado de la búsqueda al vender y en el Catálogo, en el
-  renglón de la venta, en la ficha del producto y en Depósito → Stock.
-- **R3.4** **El aviso de que no alcanza,** al vender (10), cuenta solo lo que no está apartado: con
-  5 en stock y 2 apartados, pedir 4 avisa que hay 3 libres. Avisa y no frena (R4.2).
-- **R3.5** **El sector** del producto («Pasillo 2 · Estante 4»), si tiene, se ve en la ficha y al
-  venderlo. Los sectores, y cómo se le pone uno a un producto, son de Conteos (16).
+  renglón de la venta, en la ficha del producto (07 · R9.1) y en Depósito → Stock.
+- **R3.4** **El aviso de que no alcanza,** al vender (10 · R2.5), cuenta solo el stock libre, lo que
+  no está apartado: con 5 en stock y 2 apartados, pedir 4 avisa que hay 3 libres. Avisa y no frena
+  (R4.2).
+- **R3.5** **El sector** del producto («Pasillo 2 · Estante 4»), si tiene, se ve en la ficha
+  (07 · R9.4) y al venderlo. Los sectores, y cómo se le pone uno a un producto, son de Conteos (16).
 - **R3.6** **Depósito → Stock** muestra los productos con su descripción, su marca, su código, su
   cantidad con las marcas y su sector, en orden alfabético. Se busca mientras se escribe, con las
   reglas de la búsqueda del catálogo (07 · R3), o escaneando el código (03 · R9). Se baja de a
@@ -92,7 +94,7 @@ de Carlos.
   tiene. Se filtra además por sector y por «Sin sector» (16 · R3.4).
 - **R3.8** **Lo que no tiene stock:** los servicios y los ítems libres (10) no tienen cantidad ni
   marcas, y no están en la lista. Un combo no tiene stock propio: el que cuenta es el de sus
-  componentes (R4.4).
+  componentes (R4.4). Qué es cada uno lo dice el Catálogo (07 · R9.6 y R9.7).
 
 ## 4. Lo que mueve el stock
 
@@ -108,7 +110,7 @@ de Carlos.
   (10). Cada componente sigue las reglas de cualquier producto: si de uno no alcanza, queda en 0 y
   lo que faltó va a su anomalía.
 - **R4.5** **Lo devuelto o cambiado vuelve al stock,** salvo que esté fallado: lo fallado va a
-  «Fallados» (R6) y no suma.
+  «Fallados» (R6) y no suma (10 · R15.4).
 - **R4.6** **Anular una venta** devuelve al stock lo que esa venta había descontado, y no más: si
   había vendido 5 con 3 en stock, vuelven 3 (R7.5). Corregir una venta mueve el stock por la
   diferencia, con la misma regla.
@@ -117,7 +119,8 @@ de Carlos.
   en 0 y va a las anomalías de Compras (11).
 - **R4.8** **Lo apartado para un pedido de un cliente** (10) sigue siendo parte del stock: se puede
   vender o ajustar igual, con un aviso que dice cuántos hay apartados. Si después de la venta o del
-  ajuste no queda lo apartado, el pedido vuelve a «Pendiente» (10).
+  ajuste no queda lo apartado, el pedido vuelve a «Pendiente» (10 · R18.7). Cuándo se aparta y para
+  qué pedido lo dicen Compras (11 · R5.9) y Vender (10 · R18.6).
 - **R4.9** **Lo hecho sin conexión** (una venta, una recepción; 15) mueve el stock cuando llega al
   servidor, sobre el stock de ese momento y con estas mismas reglas.
 - **R4.10** **Dos movimientos a la vez sobre el mismo producto** se aplican los dos, uno después del
@@ -127,11 +130,13 @@ de Carlos.
 
 - **R5.1** **«Hay N»,** en la ficha del producto: se dice cuántas hay y el sistema calcula la
   diferencia. Antes de confirmar se ve la cuenta («Había 12, hay 9: se restan 3»). Vale para un
-  producto «sin contar», que pasa a tener ese número (R2.2), y vale 0.
-- **R5.2** **«Sacar N»,** en la ficha: resta N, para una rotura, un regalo o el uso del local.
-  Antes de confirmar se ve cuánto queda. N es mayor que 0 y no puede ser más de lo que hay: se dice
-  en el lugar cuántas hay, y para decir que hay otra cantidad se usa «Hay N». En un producto «sin
-  contar» se anota lo sacado y el producto sigue «sin contar».
+  producto «sin contar», que pasa a tener ese número (R2.2), y vale 0. No cuenta como un conteo
+  para «Para contar» (16 · R7.3).
+- **R5.2** **«Sacar N»,** en la ficha: resta N, para una rotura, un regalo, el uso del local o una
+  devolución al proveedor. Antes de confirmar se ve cuánto queda. N es mayor que 0 y no puede ser
+  más de lo que hay: se rechaza, se dice en el lugar cuántas hay y se ofrece «Hay N», que es la
+  forma de decir que hay otra cantidad. En un producto «sin contar» se anota lo sacado y el producto
+  sigue «sin contar».
 - **R5.3** **Las cantidades** se escriben con los decimales de la unidad del producto (R3.1). Una
   que no vale (un texto, un negativo, decimales de más) no se guarda y se dice en el lugar por qué.
 - **R5.4** **El motivo** se elige de una lista, y es obligatorio:
@@ -144,10 +149,13 @@ de Carlos.
   | Uso del local | Sí | Sí |
   | Regalo | Sí | Sí |
   | Fallado | No | Sí |
+  | Devolución al proveedor | No | Sí |
   | Otro | Sí | Sí |
 
   «Fallado» va solo con «Sacar N», porque hay que decir cuántos son: lo sacado va a «Fallados»
-  (R6.1).
+  (R6.1). «Devolución al proveedor» es para la mercadería sana que se le devuelve: sale del stock y
+  no va a «Fallados»; si el proveedor la acredita, su nota de crédito se carga en Compras
+  (11 · R9.4).
 - **R5.5** **La nota** es opcional, salvo con «Otro», que la pide: sin nota no se guarda y se dice
   por qué.
 - **R5.6** **Un «Hay N» con la misma cantidad que ya figura** no cambia el stock, pero queda anotado
@@ -177,21 +185,21 @@ de Carlos.
 
 - **R6.1** **Lo fallado no vuelve al stock ni se vende:** queda en la lista «Fallados», para
   reclamarle al proveedor. Llega ahí:
-  - lo que devuelve un cliente como fallado (10);
+  - lo que devuelve un cliente como fallado (10 · R15.4);
   - lo que se encuentra fallado en el estante, con «Sacar N» y el motivo «Fallado» (R5.4), que
     además lo resta del stock;
-  - lo que llega roto en una compra (11), que nunca sumó.
+  - lo que llega roto en una compra (11 · R5.7), que nunca sumó.
 - **R6.2** **De cada fallado se guarda:** el producto, la cantidad, de dónde salió (la venta, el
   ajuste o la compra, con un enlace), quién lo anotó y cuándo, la nota si la tiene, y su proveedor.
-  El proveedor es el de la compra, si llegó roto; si no, el proveedor en uso del producto (07), que
-  se puede cambiar por otro de los proveedores de ese producto.
+  El proveedor es el de la compra, si llegó roto; si no, el proveedor en uso del producto
+  (07 · R10), que se puede cambiar por otro de los proveedores de ese producto.
 - **R6.3** **Depósito → Fallados** muestra los abiertos, agrupados por proveedor, del más viejo al
   más nuevo, con cuántos hay de cada proveedor. Los cerrados se ven con un filtro. Se busca por
   producto o por proveedor. La ve cualquiera con sesión (R1.2).
 - **R6.4** **Un fallado se cierra de tres formas,** con «Ajustar stock»:
   - **«Lo cambió el proveedor»:** lo nuevo entra al stock, como una compra (R4.7, R2.4).
   - **«Lo pagó el proveedor»:** con su nota de crédito, que se carga en Compras (11). No mueve stock.
-    Cargar en Compras una nota de crédito por un fallado lo cierra así.
+    Cargar en Compras una nota de crédito por un fallado lo cierra así (11 · R9.3).
   - **«Se descartó»:** no mueve stock.
 
   Queda quién lo cerró, cuándo y cómo, con una nota opcional.
@@ -199,6 +207,14 @@ de Carlos.
   se vuelve a abrir.
 - **R6.6** **No se factura ni se cobra nada desde acá:** lo que el proveedor debe o paga está en
   Compras (11).
+- **R6.7** **Se puede cerrar una parte:** al cerrar se dice cuántas unidades, de arranque todas;
+  tiene que ser más que 0 y no más que las que quedan abiertas, con los decimales de la unidad
+  (R3.1). Con 3 fallados de los que el proveedor cambia 2, se cierran 2 como «Lo cambió el
+  proveedor» y queda 1 abierto. Cada cierre queda con su cantidad, su forma, quién y cuándo (R6.4),
+  y el fallado sigue entre los abiertos mientras le queden unidades. Lo que queda se cierra después,
+  de la misma forma o de otra.
+- **R6.8** **Anular la compra que lo trajo roto** (11 · R10.2) quita lo que de ese fallado sigue
+  abierto; lo ya cerrado queda como está.
 
 ## 7. La anomalía «no inventariado»
 
@@ -220,15 +236,19 @@ de Carlos.
 
 ## 8. Stock bajo
 
-- **R8.1** **Cada producto puede tener un mínimo,** opcional, cargado a mano en la ficha, con los
-  decimales de su unidad y mayor que 0. Lo carga quien tiene «Cambiar los datos de un producto»
-  (07 · R4.3), y se guarda al cambiarlo, con «Deshacer» (07 · R1.4). Vaciarlo lo saca.
-- **R8.2** **Con el stock por debajo del mínimo,** el producto lleva la marca «stock bajo». Con el
-  stock igual al mínimo, no. Sin mínimo, o «sin contar» (R2.6), nunca.
+- **R8.1** **Cada producto puede tener un mínimo,** opcional, cargado a mano en la ficha
+  (07 · R9.5), con los decimales de su unidad y mayor que 0. Lo carga quien tiene «Cambiar los datos
+  de un producto» (07 · R4.3), y se guarda al cambiarlo, con «Deshacer» (07 · R1.4). Vaciarlo lo
+  saca.
+- **R8.2** **Con el stock libre por debajo del mínimo,** el producto lleva la marca «stock bajo».
+  El stock libre es lo que hay menos lo apartado para pedidos de clientes (R3.4): lo apartado ya
+  tiene dueño y no sirve para el mostrador. Con mínimo 5, un producto con 6 y 2 apartados tiene 4
+  libres y lleva la marca. Con el libre igual al mínimo, no. Sin mínimo, o «sin contar» (R2.6),
+  nunca.
 - **R8.3** **Se ve** con el filtro «Stock bajo» de la lista y con un número en Depósito, en el menú,
   que dice cuántos productos están con stock bajo; sin ninguno, no hay número. El número llega con
   los pedidos que la aplicación ya hace, sin aviso en vivo (constitución, III).
-- **R8.4** **Cuánto pedir** lo sugiere Compras, en «Para comprar» (11), que toma de acá los
+- **R8.4** **Cuánto pedir** lo sugiere Compras, en «Para comprar» (11 · R3), que toma de acá los
   productos con stock bajo.
 - **R8.5** **Un producto dado de baja no lleva «stock bajo»:** ya no se repone.
 
@@ -239,10 +259,13 @@ de Carlos.
   «Deshacer» vuelve la unidad y el stock que tenía.
 - **R9.2** **Un producto dado de baja con stock** (08 · R7.4) sigue apareciendo al buscar y se sigue
   vendiendo, con su último precio y un aviso (10). Está en el filtro «Dados de baja con stock». Al
-  llegar a 0 deja de aparecer al buscar (07).
-- **R9.3** **Unir dos duplicados** (07) suma el stock en el producto que queda. Si alguno estaba
-  «sin contar», el unido queda «sin contar» y muestra el número que tenía el otro, como lo que entró
-  (R2.4). **Separarlos** pide cuánto se lleva el que sale: lo que no se dice queda «sin contar».
+  llegar a 0 deja de aparecer al buscar (07 · R9.2). **Uno dado de baja y «sin contar»** no aparece
+  al buscar: nadie dijo que haya. La excepción es el que recibió compras (R2.4): tiene mercadería
+  que entró, así que sigue apareciendo y está en el mismo filtro, con lo que entró.
+- **R9.3** **Unir dos duplicados** (07 · R12) suma el stock en el producto que queda. Si alguno
+  estaba «sin contar», el unido queda «sin contar» y muestra el número que tenía el otro, como lo
+  que entró (R2.4). **Separarlos** (07 · R13) pide cuánto se lleva el que sale: lo que no se dice
+  queda «sin contar». El que sale no hereda el mínimo.
 - **R9.4** **Cuando un artículo pasa a otro proveedor,** el stock no pasa solo: el producto viejo
   queda dado de baja con su stock (R9.2), y el stock pasa al unirlos como duplicados (R9.3).
 - **R9.5** **Un producto dado de baja que vuelve** con una lista posterior (08 · R7.5) vuelve con el
@@ -259,7 +282,8 @@ de Carlos.
   cuándo, por qué, y un enlace a la venta, la compra o el conteo. La ve quien ve el stock (R1.2),
   aunque no tenga «Ver quién hizo qué». Se baja de a partes y necesita conexión.
 - **R10.3** **También van a Quién hizo qué:** deshacer un ajuste; anotar, cambiarle el proveedor y
-  cerrar un fallado; y cambiar el mínimo de un producto, con el valor anterior y el nuevo.
+  cerrar un fallado, con cuántas unidades y de qué forma; y cambiar el mínimo de un producto, con el
+  valor anterior y el nuevo.
 - **R10.4** **Las anomalías de este capítulo** (06 · R9):
   - **«No inventariado»** (R7): una abierta por producto, con las unidades y las ventas. Se cierra
     sola al contar el producto o con un «Hay N», o cuando anular sus ventas la deja en cero.
@@ -267,6 +291,9 @@ de Carlos.
     la nota y quién lo hizo. La cierra una persona, marcándola «Revisada»; se cierra sola solo si
     el ajuste se deshace. Las diferencias grandes de un conteo van a las anomalías con este mismo
     tope (16).
+
+  Un «Hay N» o un conteo del producto cierran además la anomalía «La anulación dejó el stock en 0»,
+  que es de Compras (11 · R12.2).
 - **R10.5** **Los números de este capítulo que fija un Administrador** (06; constitución, XIII): el
   porcentaje y la cantidad del ajuste grande (R5.8), de arranque 50 % y 10. Valen desde el ajuste
   siguiente.
@@ -312,6 +339,8 @@ de Carlos.
   bajo», **entonces** no está; está en «Sin contar».
 - **E15** **Dado** un producto «sin contar», **cuando** se le hace «Hay 0», **entonces** su stock
   es 0 un. y, si se vende después, genera «no inventariado».
+- **E100** **Dado** E12, **cuando** se anula la compra de 12, **entonces** el producto sigue «sin
+  contar» y muestra que entraron 24.
 
 ### Qué se ve
 
@@ -382,16 +411,16 @@ de Carlos.
   «Deshacer», **entonces** el stock es 11: vuelve lo del ajuste y la venta queda.
 - **E44** **Dado** un producto con 12 un., **cuando** se hace «Sacar 2» con el motivo «Uso del
   local», **entonces** quedan 10 y la historia lo muestra con ese motivo.
-- **E45** **Dado** un producto con 3 un., **cuando** se escribe «Sacar 5», **entonces** no se guarda
-  y se dice que hay 3.
+- **E45** **Dado** un producto con 3 un., **cuando** se escribe «Sacar 5», **entonces** no se
+  guarda, se dice que hay 3 y se ofrece «Hay N».
 - **E46** **Dado** «Sacar N», **cuando** se escribe 0, un negativo o un texto, **entonces** no se
   guarda y se dice que va una cantidad mayor que 0.
 - **E47** **Dado** un producto por unidad, **cuando** se escribe «Hay 2,5», **entonces** no se
   guarda y se dice que va una cantidad entera; en uno en kg, «Hay 2,55» se guarda y «Hay 2,555» no.
 - **E48** **Dado** un ajuste con el motivo «Otro» y sin nota, **cuando** se confirma, **entonces**
   no se guarda y se pide la nota; con «Rotura» y sin nota, se guarda.
-- **E49** **Dado** «Hay N», **cuando** se mira la lista de motivos, **entonces** no está «Fallado»;
-  en «Sacar N» no está «Conté y hay otra cantidad».
+- **E49** **Dado** «Hay N», **cuando** se mira la lista de motivos, **entonces** no están «Fallado»
+  ni «Devolución al proveedor»; en «Sacar N» no está «Conté y hay otra cantidad».
 - **E50** **Dado** un producto con 12 un., **cuando** se confirma «Hay 12», **entonces** el stock
   sigue en 12, la historia anota que se revisó, y si tenía una anomalía «no inventariado» abierta,
   se cierra.
@@ -416,6 +445,9 @@ de Carlos.
   **entonces** queda anotado en la historia y el producto sigue «sin contar».
 - **E59** **Dado** un dispositivo sin conexión, **cuando** se abre la ficha de un producto,
   **entonces** «Hay N» y «Sacar N» están apagados, y se dice que ajustar necesita conexión.
+- **E101** **Dado** un producto con 12 un., **cuando** se hace «Sacar 5» con el motivo «Devolución
+  al proveedor», **entonces** quedan 7, la historia lo muestra con ese motivo y no hay nada nuevo en
+  «Fallados».
 
 ### Fallados
 
@@ -443,6 +475,15 @@ de Carlos.
   agrupados por proveedor, con cuántos tiene cada uno, y los cerrados solo con su filtro.
 - **E69** **Dado** un fallado cerrado hace un minuto, **cuando** se lo mira, **entonces** no se
   puede volver a abrir.
+- **E102** **Dado** un fallado de 3 de un producto con 6 un., **cuando** se cierran 2 como «Lo
+  cambió el proveedor», **entonces** el stock es 8, queda un cierre de 2 con quién y cuándo, y el
+  fallado sigue abierto por 1.
+- **E103** **Dado** E102, **cuando** el que queda se cierra como «Se descartó», **entonces** el
+  fallado deja de estar entre los abiertos y el stock sigue en 8.
+- **E104** **Dado** un fallado de 3, **cuando** se quieren cerrar 4, o 0, **entonces** no se guarda
+  y se dice cuántos quedan abiertos.
+- **E105** **Dado** un fallado de 2 que llegó roto en una compra, todavía abierto, **cuando** esa
+  compra se anula (11), **entonces** deja de estar en «Fallados».
 
 ### «No inventariado»
 
@@ -481,6 +522,10 @@ de Carlos.
   está ahí.
 - **E84** **Dado** un producto dado de baja con mínimo 5 y stock 2, **cuando** se mira «Stock
   bajo», **entonces** no está.
+- **E106** **Dado** un producto con mínimo 5, stock 6 y 2 apartados, **cuando** se lo mira,
+  **entonces** lleva «stock bajo» y cuenta en el número de Depósito; sin apartados, no.
+- **E107** **Dado** un producto con mínimo 5, stock 7 y 2 apartados, **cuando** se lo mira,
+  **entonces** no lleva «stock bajo»: tiene 5 libres.
 
 ### Productos que cambian
 
@@ -501,6 +546,12 @@ de Carlos.
   queda «sin contar».
 - **E93** **Dado** un producto dado de baja con 5 un., **cuando** una lista posterior lo vuelve a
   traer, **entonces** vuelve con 5 un.
+- **E108** **Dado** un producto dado de baja y «sin contar» que nunca recibió una compra,
+  **cuando** se lo busca al vender, **entonces** no aparece ni está en «Dados de baja con stock».
+- **E109** **Dado** un producto dado de baja y «sin contar» que muestra «entraron 6», **cuando** se
+  lo busca al vender, **entonces** aparece, con su aviso, y está en «Dados de baja con stock».
+- **E110** **Dado** un producto unido con mínimo 10, **cuando** se separa un proveedor,
+  **entonces** el que sale queda sin mínimo.
 
 ### La historia, Quién hizo qué y las anomalías
 

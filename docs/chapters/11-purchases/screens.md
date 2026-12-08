@@ -29,9 +29,9 @@ Lo que hay que pedir, por proveedor (sección 3). La ve quien tiene «Encargar c
 - Un grupo por proveedor, con su nombre, cuántos renglones tiene y, con «Ver costos», el costo
   estimado (R3.2). Lo que no tiene proveedor va en un grupo aparte, al final.
 - En cada grupo, los renglones: el producto, cuánto hay (con «N apartados» o «sin contar»), su
-  mínimo, por qué está («Stock bajo», «Pedido de Juan Pérez: 2», «No llevó: 3 veces»), la cantidad
-  sugerida, a cuántas cajas redondea si «viene de a N», cuánto ya está pedido y, con «Ver costos», el
-  costo (R3.4).
+  mínimo, por qué está («Stock bajo», «Pedido de Juan Pérez: 2», «No llevó: 3 veces»), cuánto ya
+  está pedido, la cantidad sugerida, que ya lo descuenta (R3.3), a cuántas cajas redondea si «viene
+  de a N» y, con «Ver costos», el costo (R3.4).
 - Un buscador por producto o proveedor, y filtros por motivo: «Stock bajo», «Pedidos de clientes» y
   «No llevó».
 
@@ -41,7 +41,8 @@ Lo que hay que pedir, por proveedor (sección 3). La ve quien tiene «Encargar c
 - Pasar un renglón a otro proveedor que lo venda, viendo el costo de cada uno (R3.5).
 - Quitar un renglón que vino de «No llevó», con «Deshacer» (R3.6).
 - Tildar renglones de un proveedor y «Armar pedido»: lleva al pedido en borrador (pantalla 3)
-  (R3.7).
+  (R3.7). Vienen tildados los que tienen cantidad sugerida; uno con sugerida 0, porque ya está
+  pedido, entra solo si se le escribe una cantidad.
 - Abrir la ficha de un producto (07).
 
 **Vacía:** dice que no hay nada para comprar, y que un producto aparece acá cuando baja de su
@@ -135,20 +136,23 @@ una compra (R10.5), con lo que había ya cargado.
 **El recorrido,** en este orden en el celular (R5.13); en la computadora, todo a la vista:
 
 1. **De quién es:** el proveedor, que se elige de la lista con un buscador o viene del pedido o de
-   la foto. Si tiene pedidos que esperan mercadería, se ofrecen (R5.1).
+   la foto. Si tiene pedidos que esperan mercadería, se ofrecen. Si no existe, se lo da de alta ahí
+   mismo escribiendo su nombre; el que ya existe se rechaza en el lugar (R5.1).
 2. **La foto** (sección 7): «Sacar foto» en el celular, con la cámara o la galería; en la
    computadora, «Sacar con el celular» o elegir un archivo; en los dos, el PDF. Se pueden sumar
    fotos del mismo comprobante. Mientras lee se ve el avance, con «Cancelar». Si no se puede usar
    (tope del mes, sin clave, sin conexión, no se pudo leer), dice por qué y se sigue a mano (R7.8).
 3. **El comprobante:** factura (A, B o C), remito o «sin comprobante»; el número; la fecha; el plazo
    de pago, que viene de la ficha del proveedor; y, con «Ver costos» o «Ver la deuda con
-   proveedores», el neto, el IVA por tasa y el total (sección 6). El número repetido se rechaza en el
-   lugar, diciendo qué compra lo tiene (R6.2).
+   proveedores», el neto, el IVA por tasa, «Otros impuestos y percepciones», el descuento al pie y
+   el total (sección 6). El número repetido se rechaza en el lugar, diciendo qué compra lo tiene
+   (R6.2).
 4. **Los renglones,** uno por vez en el celular: el producto, lo pedido y lo que falta (si es contra
    un pedido), cuánto llegó (en cajas o unidades si «viene de a N»), cuánto llegó roto, su sector o
    «Sin sector» y, con «Ver costos», el precio. Cada renglón muestra sus marcas: «no pedido»,
    «revisalo», «sin producto», «elegí el producto», «para Juan Pérez» y, con «Ver costos», el precio
-   distinto al de la lista, con los dos números (R2.3).
+   distinto al de la lista, con los dos números (R2.3); si hay descuento al pie, también el precio
+   con el descuento repartido (R2.7).
 5. **Escanear lo que llegó:** cada lectura lleva al renglón de ese producto o lo suma (R5.13).
 6. **Confirmar:** un resumen con cuántos productos se reciben, cuántos van a «Fallados», cuántos
    quedan «sin producto», lo que falta del pedido y, si el total no da, la diferencia (R6.4). El
@@ -156,13 +160,13 @@ una compra (R10.5), con lo que había ya cargado.
 
 **Se puede:**
 
-- Sumar un renglón buscando o escaneando; sumar uno «sin producto», con su descripción (R2.4);
-  quitar un renglón.
+- Sumar un renglón buscando o escaneando; sumar uno «sin producto», con su descripción (R2.4), y
+  decir de qué pedido de cliente por descripción es, si es de uno (R5.15); quitar un renglón.
 - En un renglón que la foto no reconoció, elegir el producto o dejarlo «sin producto» (R7.4).
-- Elegirle un sector a un producto que no tiene, con un toque (R5.10).
+- Elegirle un sector a un producto que no tiene, con un toque y sin otro permiso (R5.10).
 - Salir sin confirmar: queda a medio cargar (R5.12). Descartarla.
-- Después de confirmar: avisarles por WhatsApp, con un toque, a los clientes cuyo pedido llegó
-  (R5.9), y volver a «Recibir».
+- Después de confirmar: avisarles por WhatsApp, con un toque, a los clientes a los que les llegó
+  algo de su pedido (R5.9), y volver a «Recibir».
 
 **Si falla al confirmar:** dice por qué, no se movió nada y lo cargado sigue ahí, con «Reintentar».
 
@@ -192,7 +196,8 @@ proveedor.
 **Se puede:**
 
 - **Unirle la factura,** con «Recibir mercadería», si se recibió con remito: se cargan sus datos, a
-  mano o con la foto, y se ven las diferencias con lo recibido (R6.5).
+  mano o con la foto, se tildan las otras compras con remito de ese proveedor que la misma factura
+  cubre, y se ven las diferencias con lo recibido en todas (R6.5).
 - **Unir un renglón «sin producto» a su producto,** con «Recibir mercadería» (R2.5).
 - **Corregirla,** con «Recibir mercadería» (pantalla 5): antes de confirmar se ve lo que cambia en
   el stock y en la deuda (R10.6).
@@ -231,21 +236,27 @@ Lo que se le debe y se le pagó a un proveedor. Sus datos, cómo cobra y sus lis
 **Muestra:**
 
 - Sus datos de contacto y su plazo de pago (R8.2).
-- Lo que se le debe, lo vencido y su saldo a favor (R8.10).
+- Lo que se le debe, lo vencido y su saldo a favor, con de dónde sale (R8.10).
 - **Facturas:** cada una con su tipo, su número, su fecha, su total, lo pagado, lo que falta y su
   vencimiento, con «Vencida» si corresponde; primero las que deben, por vencimiento. Las compras
   con remito y sin factura, aparte, con «Falta la factura». Cada una lleva a su compra (pantalla 6).
 - **Pagos y notas de crédito:** del más nuevo al más viejo, con su fecha, su importe, su medio, el
-  descuento por pronto pago si lo tuvo, a qué facturas se aplicó y quién lo anotó.
+  descuento por pronto pago si lo tuvo, a qué facturas se aplicó, lo que quedó como saldo a favor y
+  quién lo anotó. Los anulados siguen a la vista, marcados, con quién los anuló y por qué.
 
 **Se puede:**
 
 - **Anotar un pago,** con «Registrar pagos a proveedores»: la fecha (de arranque, hoy), el importe,
   el medio, el descuento por pronto pago y una nota; las facturas se tildan o, sin tildar ninguna,
   va a las más viejas, y se ve cómo queda cada una antes de confirmar (R8.4 a R8.7). Si es en
-  efectivo, dice que sale de la caja.
+  efectivo, dice que sale de la caja; si es más de lo que se debe, cuánto queda como saldo a favor.
+  Al confirmar, «Deshacer» (R8.11).
 - **Cargar una nota de crédito,** con el mismo permiso, a mano o con la foto; si es por fallados, se
-  eligen de la lista de fallados abiertos de ese proveedor (sección 9).
+  eligen de la lista de fallados abiertos de ese proveedor, con cuántas unidades de cada uno
+  (sección 9).
+- **Anular un pago o una nota de crédito,** con el mismo permiso y un motivo obligatorio: antes de
+  confirmar se ve qué facturas vuelven a deber y, si el pago fue en efectivo, qué pasa en la caja
+  (R8.11, R8.12, R9.5).
 - **Cambiar el plazo de pago,** con «Administrar proveedores», con «Deshacer» (R8.2).
 
 **Teclado (computadora):** un atajo para anotar un pago, otro para la nota de crédito y uno para
@@ -259,4 +270,8 @@ cada parte; ↑ ↓ recorren; Enter abre la compra de la factura elegida.
 - **La ficha del producto** (07): «viene de a N» (R4.3).
 - **La ficha del proveedor** (08): el plazo de pago (R8.2).
 - **Depósito → Fallados** (09): lo que llega roto (R5.7) y lo que cierra una nota de crédito (R9.3).
-- **La caja** (14): «Pago a proveedor» (R8.6).
+- **«Sacar N»** (09): el motivo «Devolución al proveedor» (R9.4).
+- **Pedidos de clientes** (10): lo que llega para un pedido, también el tomado por descripción
+  (R5.9, R5.15).
+- **La caja** (14): «Pago a proveedor» (R8.6) y el «Ajuste de caja» de un pago anulado después del
+  cierre (R8.12).

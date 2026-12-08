@@ -12,45 +12,57 @@ de Carlos.
 
 - **El costo de un producto sale siempre de la lista de su proveedor** (08). La compra guarda lo que
   se pagó, pero no cambia el costo. Si el precio de un renglón difiere del de la lista más del
-  porcentaje «para revisar» (08), va a las anomalías, para pedir la lista nueva o reclamar.
+  porcentaje «para revisar» (08), va a las anomalías, para pedir la lista nueva o reclamar. El
+  descuento al pie de la factura se reparte entre los renglones antes de comparar.
 - **Lo que llega y no está en ninguna lista** se recibe como renglón «sin producto», con su
   descripción: no suma stock y va a las anomalías. Cuando llega la lista, el renglón se une al
   producto y su cantidad entra al stock. No se da de alta un producto desde la compra (07).
 
 ### «Para comprar» y el pedido al proveedor
 
-- **«Para comprar»** junta lo que está debajo de su mínimo (09), los pedidos de clientes pendientes
-  (10) y lo pasado desde «No llevó» (10). Va agrupada por proveedor, con la cantidad sugerida y, para
-  quien tiene «Ver costos» (08), el costo estimado.
-- **La cantidad sugerida** es lo que falta para llegar al mínimo más lo que piden los clientes;
-  siempre se puede cambiar.
+- **«Para comprar»** junta lo que tiene stock bajo (su stock libre está debajo de su mínimo, 09), lo
+  que esperan los pedidos de clientes (10) y lo pasado desde «No llevó» (10). Va agrupada por
+  proveedor, con la cantidad sugerida y, para quien tiene «Ver costos» (08), el costo estimado.
+- **La cantidad sugerida** es lo que le falta al stock libre para llegar al mínimo, más lo que
+  esperan los clientes, menos lo ya pedido a proveedores y sin recibir; siempre se puede cambiar.
 - **Cada producto va al proveedor en uso** (07); un renglón se puede pasar a otro proveedor que lo
   venda, viendo su costo.
-- **«Viene de a N»:** se carga a mano en la ficha del producto. El pedido redondea para arriba a la
-  caja; al recibir se cargan cajas o unidades, y el stock suma en la unidad de venta.
+- **«Viene de a N»:** lo carga a mano, en la ficha del producto, quien tiene «Cambiar los datos de un
+  producto» (07). El pedido redondea para arriba a la caja; al recibir se cargan cajas o unidades, y
+  el stock suma en la unidad de venta.
 - **El pedido** se arma desde «para comprar» o de cero y se manda por WhatsApp (se abre el del
   dispositivo con el texto) o en PDF. Lleva el nombre del negocio, la fecha y, por renglón, código,
-  descripción y cantidad, sin costos. No pide aprobación.
+  descripción y cantidad, sin costos. No pide aprobación. Un pedido enviado no se edita: se vuelve a
+  mandar.
 - **Estados:** Borrador, Enviado, Recibido en parte, Recibido, Cancelado y Cerrado incompleto (lo que
   falta ya no va a llegar).
 - **Un renglón pedido para un cliente** lleva su nombre y, al recibirlo, se aparta solo para él (10).
+  Si de su pedido llega una parte, se le avisa igual. Lo que pidió por descripción llega como
+  renglón «sin producto», se dice de qué pedido es, y el pedido pasa a «Llegó».
 - **Un pedido enviado** muestra cuántos días lleva; pasados los días que fija Administración (06),
   aparece «Atrasado». No hay avisos que lleguen solos.
 
 ### Recibir la mercadería
 
-- **Se recibe contra un pedido,** con los renglones ya cargados, **o sin pedido.**
+- **Se recibe contra un pedido,** con los renglones ya cargados, **o sin pedido.** Un proveedor que
+  no existe se da de alta ahí mismo, con solo el nombre y con «Recibir mercadería». La recepción a
+  medio cargar queda guardada.
+- **Quien recibe sin «Ver costos»** carga cantidades y no ve precios.
+- **Un producto sin sector** muestra «Sin sector» y se le elige uno con un toque, con «Recibir
+  mercadería» (16).
 - **Si llega menos,** el pedido queda «Recibido en parte» y lo que falta sigue esperando hasta que se
   cierra a mano como «Cerrado incompleto».
 - **Si llega de más o algo que no se pidió,** se recibe todo, marcado «no pedido».
 - **Lo que llega roto** se recibe y va directo a «Fallados», sin sumar stock (09).
 - **Una compra suma stock;** un producto «sin contar» sigue así y muestra cuánto entró (09).
 - **El comprobante** es factura, remito o «sin comprobante». Si primero llega el remito y después la
-  factura, la factura se une a esa compra y no vuelve a sumar stock.
-- **El número del comprobante** se toma de la foto o se tipea; el mismo número del mismo proveedor no
-  se guarda dos veces.
-- **De la factura se guardan** el tipo (A, B o C), el número, la fecha, el neto, el IVA por tasa y el
-  total, y se exportan en una planilla para el contador. Si el total no da con la suma de los
+  factura, la factura se une a esa compra y no vuelve a sumar stock; una factura puede cubrir varios
+  remitos. Lo recibido con remito o sin comprobante no debe nada hasta que se carga su factura.
+- **El número del comprobante** se toma de la foto o se tipea; el mismo número del mismo proveedor,
+  en el mismo tipo de comprobante, no se guarda dos veces.
+- **De la factura se guardan** el tipo (A, B o C), el número, la fecha, el neto, el IVA por tasa,
+  «Otros impuestos y percepciones» (un solo importe), el descuento al pie y el total, y se exportan
+  en una planilla para el contador. Si el total no da con la suma de los
   renglones, avisa y se guarda igual; si la diferencia pasa un tope de Administración (06), va a las
   anomalías.
 - **Desde el celular,** «Recibir» está pensada para una mano: sacar la foto, revisar renglón por
@@ -77,11 +89,17 @@ de Carlos.
 - **Un pago** lleva fecha, importe y medio: efectivo, que resta de la caja como «Pago a proveedor»
   (14), transferencia, cheque u otro. Se aplica a las facturas que se eligen o, si no se elige
   ninguna, a las más viejas. Hay pagos parciales.
+- **Un pago o una nota de crédito mayor que la deuda** deja saldo a favor con el proveedor.
+- **Un pago o una nota de crédito mal cargados** se deshacen con «Deshacer» y después se anulan, con
+  un motivo, como en Clientes (13); el efectivo de una caja ya cerrada vuelve con un «Ajuste de
+  caja» (14).
 - **El descuento por pronto pago** se anota al pagar y baja lo que se debe, no el costo.
 - **La deuda** se ve en total, por proveedor y por factura, ordenada por vencimiento, con lo vencido
   marcado y un número en el menú.
 - **Una nota de crédito del proveedor** se carga como un comprobante que baja la deuda; si es por un
-  fallado, lo cierra como «Lo pagó el proveedor» (09).
+  fallado, lo cierra, entero o en parte, como «Lo pagó el proveedor» (09).
+- **Devolverle mercadería sana al proveedor** se hace con «Sacar N» y el motivo «Devolución al
+  proveedor» (09); lo que acredita se carga como nota de crédito.
 
 ### Anular y corregir
 
@@ -94,9 +112,9 @@ de Carlos.
 ### Permisos (02)
 
 - **Compras trae:** «Encargar compras» (armar, mandar, cancelar y cerrar pedidos), «Recibir
-  mercadería» (recibir y corregir), «Anular compras», «Registrar pagos a proveedores» y «Ver la deuda
-  con proveedores». Al instalar, todos van al Administrador (02 · R7.4). Los costos se ven solo con
-  «Ver costos» (08).
+  mercadería» (recibir y corregir), «Anular compras», «Registrar pagos a proveedores» (pagos y notas
+  de crédito, y anularlos; incluye ver la deuda) y «Ver la deuda con proveedores». Al instalar, todos
+  van al Administrador (02 · R7.4). Los costos se ven solo con «Ver costos» (08).
 
 ### Sin conexión (15)
 
@@ -122,5 +140,10 @@ de Carlos.
 
 ## Lo que falta decidir
 
-De Compras, nada. Se pregunta en su capítulo: si recibir mercadería le pone sector al producto (16);
-cómo se valoriza el stock y cómo entran las compras, los pagos y el IVA en el resultado del mes (14).
+- **Cómo llega a «Para comprar» lo de «No llevó»:** pasándolo a mano desde «Lo que no se vendió» (10),
+  como está escrito, o solo, y en ese caso con qué motivos y cómo deja de estar.
+- **Cómo se usa el saldo a favor con un proveedor:** si se aplica solo a sus facturas siguientes, y a
+  las que ya deben.
+- **Anular una compra cuya factura cubre varios remitos,** y anular un pago o una nota de crédito
+  cuyo saldo a favor ya se usó o que había cerrado fallados.
+- **Los productos de la lista propia con stock bajo:** si entran en «Para comprar».
