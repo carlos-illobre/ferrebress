@@ -76,7 +76,7 @@
       var p = P(l.pid), miss = Math.max(0, l.qty - l.got);
       return '<tr data-row data-i="' + i + '"' + (l.fresh ? ' class="enter-row flash-ok"' : "") + '><td><span class="num t-detail" style="color:var(--ink);font-weight:700">' + l.code + "</span></td>" +
         '<td><div class="dp-prod">' + D.thumb(p) + '<div class="txt"><div class="name">' + FB.esc(p.desc) + '</div><div class="meta">' + FB.esc(p.brand + " · " + p.code) + (p.box ? " · viene de a " + p.box : "") + "</div>" + (l.client ? '<span class="pill pine sm-pill">' + FB.icon("user-check", "icon-s") + "Para " + D.customers[l.client] + "</span>" : "") + "</div></div></td>" +
-        (draft() && canOrder() ? '<td><div class="qty"><button data-minus="' + i + '" tabindex="-1" aria-label="Menos">' + FB.icon("minus", "icon-s") + '</button><input data-qty="' + i + '" inputmode="decimal" value="' + String(l.qty).replace(".", ",") + '" aria-label="Cantidad"><span class="unit">' + p.unit + '</span><button data-plus="' + i + '" tabindex="-1" aria-label="Más">' + FB.icon("plus", "icon-s") + "</button></div>" + (l.err ? '<div class="qty-error">' + l.err + "</div>" : p.box ? '<div class="t-detail" style="font-size:12px;margin-top:2px">' + qtyLabel(p, l.qty).replace(/^[^(]*\(|\)$/g, "") + "</div>" : "") + "</td>"
+        (draft() && canOrder() ? '<td><div class="qty"><button data-minus="' + i + '" tabindex="-1" aria-label="Menos">' + FB.icon("minus", "icon-s") + '</button><input data-qty="' + i + '" inputmode="decimal" value="' + String(l.qty).replace(".", ",") + '" aria-label="Cantidad"><span class="unit">' + p.unit + '</span><button data-plus="' + i + '" tabindex="-1" aria-label="Más">' + FB.icon("plus", "icon-s") + "</button></div>" + (l.err ? '<div class="qty-error">' + l.err + "</div>" : l.rounded === l.qty && p.box ? '<div class="qty-warn">' + FB.icon("package", "icon-s") + "Viene de a " + p.box + ": quedan " + FB.thousands(l.qty) + "</div>" : p.box ? '<div class="t-detail" style="font-size:12px;margin-top:2px">' + qtyLabel(p, l.qty).replace(/^[^(]*\(|\)$/g, "") + "</div>" : "") + "</td>"
           : '<td class="r"><span class="num" style="font-weight:700">' + FB.qty(l.qty, p.unit) + "</span>" + (p.box && l.qty % p.box === 0 ? '<small class="t-detail" style="display:block">' + qtyLabel(p, l.qty).replace(/^[^(]*\(|\)$/g, "") + "</small>" : "") + "</td>") +
         (sent && O.status !== "cancelled" ? '<td class="r"><span class="num">' + FB.qty(l.got, p.unit) + '</span></td><td class="r">' + (miss ? '<span class="num" style="font-weight:800;color:' + (O.status === "closed" ? "var(--text-3)" : "var(--urgent-text)") + '">' + FB.qty(miss, p.unit) + "</span>" + (O.status === "closed" ? '<small class="t-detail" style="display:block">no va a llegar</small>' : "") : '<span class="pill success">' + FB.icon("check", "icon-s") + "Completo</span>") + "</td>" : "") +
         (draft() && canOrder() ? '<td class="r"><button class="btn btn-plain btn-icon sm" data-rm="' + i + '" aria-label="Quitar el renglón">' + FB.icon("x", "icon") + "</button></td>" : "") + "</tr>";
@@ -143,8 +143,8 @@
     var l = O.lines[i], p = P(l.pid), r = D.parseQty(val, p.unit, { positive: true });
     if (r.error) { l.err = r.error; renderMain(); return; }
     var n = p.box ? Math.ceil(r.value / p.box) * p.box : r.value;
-    var prev = l.qty; l.err = null; l.qty = n; renderAll();
-    if (n !== r.value) FB.toast("Redondeado a la caja: " + qtyLabel(p, n), { icon: "package" });
+    var prev = l.qty; l.err = null; l.qty = n; l.rounded = n !== r.value ? n : null; renderAll();   // 11 · R4.3: avisa en el renglón si redondea a la caja
+    if (n !== r.value) FB.toast("Viene de a " + p.box + ": quedan " + qtyLabel(p, n), { icon: "package" });
     else if (prev !== n) FB.toast("Cantidad: " + FB.qty(n, p.unit), { ok: true, undo: function () { l.qty = prev; renderAll(); } });
   }
   function renderSide() {

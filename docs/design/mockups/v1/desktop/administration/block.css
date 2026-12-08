@@ -153,3 +153,6 @@ button.switch:focus-visible { outline: 2px solid var(--pine); outline-offset: 2p
 /* Un error en el lugar, fuera de un .field (el kit lo estiliza solo dentro de .field) */
 .s-msg .error-text, .ob-item .error-text, .detail-pane .error-text, .cat-msg .error-text, .dialog-body > .error-text, .inline-error { display: flex; gap: 6px; align-items: flex-start; color: var(--error-text); font-size: 14px; line-height: 20px; font-weight: 650; }
 .s-msg .error-text .icon-s, .ob-item .error-text .icon-s, .inline-error .icon-s { margin-top: 2px; }
+.group-nav .group-head { color: var(--ink); font-weight: 800; }
+.group-nav .key[data-scope="groups"] { margin-left: auto; }
+body.show-group-keys .group-nav .key[data-scope="groups"] { display: inline-flex; }

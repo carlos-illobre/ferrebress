@@ -77,7 +77,9 @@
     E.from = r;
     E.snap = opts.copy || !r ? snapOf({ name: "", desc: "", perms: [], holders: [] }) : snapOf(E);
     if (opts.copy) E.snap = "copy"; // una copia se guarda recién con «Crear el rol» (E38)
-    E.openGroups.users = true; // al abrir, solo el primer grupo desplegado
+    // Al abrir, se despliegan los grupos con algún permiso tildado; un rol nuevo, el primero
+    E.perms.forEach(function (x) { if (D.PERMS[x]) E.openGroups[D.PERMS[x].group] = true; });
+    if (!E.perms.length) E.openGroups.users = true;
   }
   function renderEdit(focusName) {
     view = "edit";
@@ -95,7 +97,7 @@
       '<section class="card step"><div class="step-head"><span class="num">1</span><h2 class="t-section" style="margin:0">Información del rol</h2></div><div class="step-body">' +
       '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:start">' +
       '<div class="field"><label for="re-name">Nombre</label><input id="re-name" class="input" data-key="N" maxlength="40" value="' + FB.esc(E.name) + '" placeholder="Por ejemplo: Encargado"' + (lock ? " readonly" : "") + '><div class="error-text" data-err="name" hidden></div></div>' +
-      '<div class="field"><label for="re-desc">Descripción <span class="optional">opcional: para quién es</span><span class="counter" data-counter></span></label><textarea id="re-desc" class="textarea" data-key="D" maxlength="200" style="min-height:72px" placeholder="Por ejemplo: Atiende el mostrador y cobra; no ve costos"' + (lock ? " readonly" : "") + ">" + FB.esc(E.desc) + '</textarea><div class="help">Se ve en la lista de roles y al elegir los roles de una persona.</div></div>' +
+      '<div class="field"><label for="re-desc">Descripción <span class="optional">para quién es</span><span class="counter" data-counter></span></label><textarea id="re-desc" class="textarea" data-key="D" maxlength="200" style="min-height:72px" placeholder="Por ejemplo: Atiende el mostrador y cobra; no ve costos"' + (lock ? " readonly" : "") + ">" + FB.esc(E.desc) + '</textarea><div class="help">Se ve en la lista de roles y al elegir los roles de una persona.</div></div>' +
       "</div></div></section>" +
       '<section class="card step"><div class="step-head"><span class="num">2</span><h2 class="t-section" style="margin:0">Asignar permisos</h2><span class="t-detail" data-perm-count></span></div><div class="step-body" style="gap:0"><div class="groups"></div></div></section>' +
       '<section class="card step"><div class="step-head"><span class="num">3</span><h2 class="t-section" style="margin:0">Quiénes lo tienen</h2><span class="t-detail" data-holder-count></span></div><div class="step-body"><div class="holders" style="display:grid;gap:2px"></div><div class="add-holder"></div><div class="off-holders"></div></div></section>' +
@@ -225,6 +227,7 @@
     var errs = [], r = E.isNew ? null : D.role(E.id), name = E.name.trim();
     var nameErr = !name ? "El rol necesita un nombre." : D.ROLES.some(function (x) { return x !== r && D.norm(x.name) === D.norm(name); }) ? "Ya hay un rol que se llama «" + FB.esc(D.ROLES.filter(function (x) { return x !== r && D.norm(x.name) === D.norm(name); })[0].name) + "»: elegí otro nombre." : "";
     if (nameErr) errs.push(nameErr);
+    if (!E.desc.trim()) errs.push("Falta la descripción: decí para quién es, así se elige bien al dar el rol.");   // 02 · R7.3
     if (!E.perms.length) errs.push("Tiene que dar al menos un permiso.");
     var had = r ? activeHolders(r).map(function (p) { return p.id; }) : [];
     had.filter(function (id) { return E.holders.indexOf(id) < 0; }).forEach(function (id) {

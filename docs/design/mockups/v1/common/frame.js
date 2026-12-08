@@ -19,6 +19,9 @@
       { id: "today-sales", name: "Ventas del día", perm: "sell" },           // 10 · R1.2: con «Vender» ve las suyas
       { id: "quotes", name: "Presupuestos", perm: "sell" },
       { id: "customer-orders", name: "Pedidos de clientes", perm: "sell" }] },
+    { id: "cash", name: "Caja", icon: "banknote", key: "J", tabs: [            // 00 · R1.1: parte propia
+      { id: "cash-register", name: "Caja", perm: ["closeRegister", "moveCash", "viewClosings", "adjustRegister"] }, // 14 · R1.3
+      { id: "register-closings", name: "Cierres", perm: ["closeRegister", "moveCash", "viewClosings", "adjustRegister"] }] },
     { id: "catalog", name: "Catálogo", icon: "tags", key: "C", tabs: [
       { id: "products", name: "Productos" },                                  // 07 · R14.5
       { id: "price-lists", name: "Listas" },                                  // 08 · R1.3: los proveedores los ve cualquiera
@@ -38,7 +41,6 @@
       { id: "inventory", name: "Inventario", perm: "business" },
       { id: "expenses", name: "Gastos", perm: ["profit", "expenses"] },
       { id: "accountant", name: "Para el contador", perm: "profit" },
-      { id: "cash-register", name: "Caja", perm: ["closeRegister", "moveCash", "viewClosings", "adjustRegister"] }, // 14 · R1.3
       { id: "customers", name: "Clientes" },                                  // 13 · R1.3
       { id: "suppliers-debt", name: "Proveedores" },                          // 11 · pantalla 7: sin permiso, los contactos
       { id: "not-sold", name: "Lo que no se vendió", perm: "notSold" }] },    // 10 · R1.2
@@ -352,11 +354,131 @@
   }
 
   /* ---------------- Las teclas a la vista (00 · R2.8, R2.9) ---------------- */
+  /* ---------------- Las letras fijas (00 · R2.8) y el «…» (R2.14, R2.15) ----------------
+     Cada pantalla dice en body[data-keys] sus letras fijas, como mucho 8 («E,1,2,M», o «R:Reproducir»
+     para la R de un botón que empieza así). Un data-key de la pantalla que no está ahí no lleva letra:
+     queda como data-dots-key y su acción pasa al «…» que le toca: el del renglón, el de la ficha
+     ([data-dots-card]) o el de la pantalla (el botón «…» de la cabecera, que el kit pone solo).
+     Lo de encima (diálogos, hojas, menús) tiene su propio tope y no se toca. */
+  function fixedKeys() { var k = document.body.dataset.keys; return k == null ? null : k.split(",").map(function (x) { return x.trim(); }).filter(Boolean); }
+  function labelOf(el) {
+    var c = el.cloneNode(true); $$(".key, .count, .hint, svg, .icon, .sr-only", c).forEach(function (x) { x.remove(); });
+    var t = (el.dataset.dotsLabel || el.getAttribute("aria-label") || c.textContent || el.placeholder || el.dataset.tip || "").replace(/\s+/g, " ").trim();
+    if (el.tagName === "SELECT") { var lab = el.id && $('label[for="' + el.id + '"]'); t = lab ? lab.textContent.replace(/\s+/g, " ").trim() : (el.getAttribute("aria-label") || "Filtro"); }
+    if (el.tagName === "INPUT" && !t) t = el.placeholder || "Buscar";
+    return t.length > 46 ? t.slice(0, 44) + "…" : t;
+  }
+  function keyIsFixed(el) {
+    if (el.closest(".dialog,.drawer,.popover,.toast-stack,.sidebar,.layer-root,.states-panel") || el.hasAttribute("data-key-global")) return true;
+    var allowed = fixedKeys(); if (!allowed) return true;
+    var k = el.dataset.key, txt = labelOf(el);
+    return allowed.some(function (a) { var i = a.indexOf(":"); return i < 0 ? a === k : a.slice(0, i) === k && txt.indexOf(a.slice(i + 1)) === 0; });
+  }
+  function dotsScopeOf(el) {
+    var row = el.closest("[data-row]"); if (row) return row;
+    var card = el.closest("[data-dots-card]"); if (card) return card;
+    return null;
+  }
+  function itemsIn(scope, own) {
+    return $$("[data-dots-key], [data-dots-item]", scope).filter(function (el) {
+      if (!isVisible(el) && !el.hasAttribute("data-dots-item")) return false;
+      if (el.closest(".dialog,.drawer,.popover,.layer-root")) return false;
+      if (el.matches(".dots, button[aria-label^='Más']")) return false;            // el «…» no se lista a sí mismo
+      if (el.matches("input") && (el.closest("label.search") || /^Busc/.test(el.placeholder || ""))) return false; // el buscador tiene su lugar
+      return own ? dotsScopeOf(el) === own : !dotsScopeOf(el);
+    }).filter(function (el, i, all) { var l = labelOf(el); return l && all.findIndex(function (x) { return labelOf(x) === l; }) === i; }).map(function (el) {
+      return { label: labelOf(el), disabled: el.disabled || el.classList.contains("is-disabled") || !!el.closest(".is-offline-dim"),
+        fn: function () { if (el.matches("input,select,textarea")) { el.focus(); if (el.select) el.select(); } else el.click(); } };
+    });
+  }
+  var extraDots = { screen: null };
+  function screenItems() {
+    var list = itemsIn($(".screen") || document, null).concat(itemsIn($(".header .actions") || document.createElement("div"), null));
+    var seen = {}; list = list.filter(function (it) { if (seen[it.label]) return false; seen[it.label] = 1; return true; });
+    var ex = typeof extraDots.screen === "function" ? extraDots.screen() : extraDots.screen;
+    return list.concat(ex || []);   // lo de la pantalla primero; lo que agrega la pantalla (lo que se administra), al final
+  }
+  function letterFor(label, used) {
+    var plain = label.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9 ]/g, " ");
+    var words = plain.split(" ").filter(Boolean);
+    var tries = words.map(function (w) { return w[0]; }).concat(plain.replace(/ /g, "").split(""));
+    for (var i = 0; i < tries.length; i++) if (/[A-Z]/.test(tries[i]) && !used[tries[i]]) { used[tries[i]] = 1; return tries[i]; }
+    for (var c = 65; c < 91; c++) { var L = String.fromCharCode(c); if (!used[L]) { used[L] = 1; return L; } }
+    return "";
+  }
+  /* FB.dots(ancla, [{label, icon, fn, disabled, danger, key}], {title}): abre un «…» (R2.15) */
+  function openDots(anchor, items, o) {
+    o = o || {};
+    if (!items || !items.length) items = [{ label: "No hay más acciones acá", disabled: true }];
+    var used = {}; items.forEach(function (it) { if (it.key) used[it.key] = 1; });
+    var prev = { el: mark.el, ctx: mark.ctx };
+    var html = '<div class="menu-list dots-menu">' + (o.title ? '<div class="t-label" style="padding:4px 12px 6px">' + esc(o.title) + "</div>" : "") + items.map(function (it, i) {
+      var k = it.key || letterFor(it.label, used);
+      return '<button class="menu-item' + (it.danger ? " danger" : "") + (it.disabled ? " is-disabled" : "") + '" data-i="' + i + '"' + (it.disabled ? " disabled" : ' data-menu-key="' + k + '"') + ">" + (it.icon ? icon(it.icon, "icon-s") : "") + '<span class="grow">' + esc(it.label) + "</span></button>";
+    }).join("") + "</div>";
+    var api = popover(anchor, html, { menuKeys: true, alignRight: true, width: o.width || 280, onClose: function () { if (!api || !api.picked) { if (prev.el && document.contains(prev.el)) setMark(prev.el, prev.ctx); } } });
+    $$(".menu-item", api.el).forEach(function (b) { b.addEventListener("click", function () { var it = items[+b.dataset.i]; if (!it || it.disabled) return; api.picked = true; api.close(); if (it.fn) setTimeout(it.fn, 0); }); });
+    return api;
+  }
+  function dotsButton(scope) { return scope ? $$(".dots, button[aria-label^='Más']", scope).filter(function (b) { return isVisible(b) && !b.closest(".popover,.layer-root"); })[0] : null; }
+  /* Qué abre Alt + . (R2.14): el del renglón marcado, la ficha que se ve o la pantalla */
+  function dotsTarget() {
+    var t = topLayer();
+    if (t && t.kind === "popover") return null;
+    var scope = t ? t.el : document;
+    var row = mark.el && mark.ctx && mark.ctx.container && scope.contains(mark.el) ? mark.el.closest("[data-row]") || mark.el : null;
+    var card = $$("[data-dots-card]", scope).filter(isVisible)[0];
+    if (row && !(card && card.hasAttribute("data-dots-rows"))) {   // la lista con la ficha al lado: un solo «…», el de la ficha
+      var rb = dotsButton(row); if (rb) return { btn: rb };
+      var its = itemsIn(row, row);
+      if (!its.length) its = $$("button, a.link", row).filter(function (b) { return isVisible(b) && !b.disabled; }).map(function (b) { return { label: labelOf(b), fn: function () { b.click(); } }; }).filter(function (it) { return it.label; });
+      if (its.length) return { anchor: row.lastElementChild || row, items: its };
+    }
+    if (card) { var cb = dotsButton(card); if (cb) return { btn: cb }; return { anchor: card, items: itemsIn(card, card) }; }
+    if (t) return null;
+    var sb = $(".header .dots[data-dots='screen']"); if (sb && !sb.hidden) return { btn: sb };
+    return null;
+  }
+  function altDots() {
+    var tg = dotsTarget(); if (!tg) return false;
+    if (tg.btn) tg.btn.click(); else openDots(tg.anchor, tg.items);
+    return true;
+  }
+  function paintDotHint() {
+    $$(".shows-dot").forEach(function (x) { x.classList.remove("shows-dot"); });
+    var tg = dotsTarget(); if (tg && tg.btn) tg.btn.classList.add("shows-dot");
+  }
+  function placeScreenDots() {
+    if (fixedKeys() == null || document.body.dataset.frame === "none") return;
+    var acts = $(".header .actions"); if (!acts) return;
+    var b = $(".dots[data-dots='screen']", acts);
+    if (!b) {
+      b = h('<button class="btn btn-plain btn-icon dots" data-dots="screen" aria-label="Más de esta pantalla" data-tip="Más de esta pantalla · Alt + .">' + icon("ellipsis", "icon") + "</button>");
+      acts.appendChild(b);
+      b.addEventListener("click", function () { openDots(b, screenItems(), { title: "Más de esta pantalla" }); });
+    }
+    b.hidden = !screenItems().length;
+  }
+  function placeCardDots(root) {
+    $$("[data-dots-card]", root || document).forEach(function (card) {
+      if (dotsButton(card)) return;
+      var slot = $("[data-dots-slot]", card) || card;
+      var b = h('<button class="btn btn-plain btn-icon sm dots" data-dots="card" aria-label="Más de la ficha" data-tip="Más de la ficha · Alt + .">' + icon("ellipsis", "icon") + "</button>");
+      if (slot === card) { b.classList.add("dots-corner"); if (getComputedStyle(card).position === "static") card.style.position = "relative"; card.insertBefore(b, card.firstChild); }
+      else slot.appendChild(b);
+      b.addEventListener("click", function () { var ex = card._dots ? card._dots() : []; openDots(b, ex.concat(itemsIn(card, card)), { title: "Más de la ficha" }); });
+    });
+  }
+  var dotsQueued = false;
+  function queueDots() { if (dotsQueued) return; dotsQueued = true; requestAnimationFrame(function () { dotsQueued = false; placeCardDots(); placeScreenDots(); }); }
+
   function decorate(root) {
     root = root || document;
     if (window.paintIcons) window.paintIcons(root);
     $$("[data-key]", root).forEach(function (el) {
-      if (el.dataset.keyPlaced) return; el.dataset.keyPlaced = "1";
+      if (el.dataset.keyPlaced) return;
+      if (!keyIsFixed(el)) { el.dataset.dotsKey = el.dataset.key; el.removeAttribute("data-key"); return; }
+      el.dataset.keyPlaced = "1";
       var chip = '<span class="key" data-scope="screen">' + el.dataset.key + "</span>";
       if (el.tagName === "INPUT" || el.tagName === "SELECT" || el.tagName === "TEXTAREA") {
         var lab = el.id && document.querySelector('label[for="' + el.id + '"]');
@@ -415,7 +537,9 @@
 
   var altDown = false, altUsed = false;
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Alt") { altDown = true; altUsed = false; document.body.classList.add("show-keys"); e.preventDefault(); return; }
+    if (e.key === "Alt") { altDown = true; altUsed = false; document.body.classList.add("show-keys"); paintDotHint(); e.preventDefault(); return; }
+    // Alt + . abre el «…» (00 · R2.14), también con el cursor en una caja de texto, sin escribir nada
+    if (e.altKey && !e.ctrlKey && !e.metaKey && (e.code === "Period" || e.key === "." || e.key === ":")) { altUsed = true; e.preventDefault(); e.stopPropagation(); altDots(); return; }
     var t = topLayer();
 
     // Alt + ↑ ↓ ← →: los usa la pantalla (mover un renglón, cambiar el orden), si los quiere
@@ -922,6 +1046,7 @@
     $: $, $$: $$, h: h, esc: esc, icon: icon, money: money, moneyHtml: moneyHtml, qty: qty, thousands: thousands,
     state: state, can: can, on: function (fn) { listeners.push(fn); }, go: go, titleOf: titleOf,
     dialog: dialog, drawer: drawer, popover: popover, closePopovers: closePopovers, toast: toast, explain: explain, busy: busy,
+    dots: openDots, screenDots: function (fn) { extraDots.screen = fn; queueDots(); }, cardDots: function (card, fn) { card._dots = fn; queueDots(); }, refreshDots: queueDots,
     list: registerList, mark: setMark, clearMark: clearMark, marked: function () { return mark.el; }, top: topLayer,
     decorate: decorate, addState: addState, newTicket: newTicket, somethingWrong: somethingWrong, noPermission: noPermission,
     scanner: scanner, signOut: signOut, person: function () { return PEOPLE[state.persona]; }, PARTS: PARTS,
@@ -935,10 +1060,11 @@
     var denied = buildFrame();
     applyEnv(); applyConn(); statesPanel();
     var hour12 = prefs().hour === "12";
-    new MutationObserver(function (muts) { muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { decorate(n.parentNode || n); if (hour12) applyHour(n); } }); }); }).observe(document.body, { childList: true, subtree: true });
+    new MutationObserver(function (muts) { var any = false; muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { any = true; decorate(n.parentNode || n); if (hour12) applyHour(n); } }); }); if (any) queueDots(); }).observe(document.body, { childList: true, subtree: true });
     // Sin permiso, la pantalla no se arma: solo queda el aviso del marco (fb:ready no sale).
     FB.denied = denied;
     if (!denied) { if (FB.ready) FB.ready(); document.dispatchEvent(new CustomEvent("fb:ready")); }
+    queueDots();
     applyPrefs();
     setTimeout(applyNotice, 400);
   }

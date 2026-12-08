@@ -109,7 +109,8 @@
         '</span><span class="sub" style="grid-column:1/-1"><span class="meter" style="flex:1;max-width:240px"><b style="width:' + Math.round(l.got / l.qty * 100) + '%"></b></span></span></div>';
     }).join("");
     var acts = [];
-    if (hasArrived && o.state !== "cancelado") acts.push('<button class="btn btn-primary sm" data-a="convert" data-key="V">' + FB.icon("shopping-cart", "icon-s") + (o.state === "parte" ? "Convertir en venta lo que llegó" : "Convertir en venta") + "</button>");
+    if (hasArrived && o.state !== "cancelado") acts.push('<button class="btn btn-primary sm" data-a="convert" data-key="V">' + FB.icon("shopping-cart", "icon-s") + (o.state === "parte" ? "Cobrar lo que llegó" : "Cobrar") + "</button>");
+    if (hasArrived && o.state !== "cancelado") acts.push('<button class="btn sm" data-a="to-sale">' + FB.icon("shopping-cart", "icon-s") + "Llevar a Vender</button>");
     if ((o.state === "llego" || o.state === "parte" || o.state === "sinretirar")) acts.push('<button class="btn sm" data-a="notify" data-key="A">' + FB.icon("message-circle", "icon-s") + (o.notified ? "Avisar de nuevo" : "Avisar por WhatsApp") + "</button>");
     if (!closed) acts.push('<button class="btn sm btn-plain" data-a="cancel" data-key="X">' + FB.icon("x", "icon-s") + "Cancelar el pedido</button>");
     box.innerHTML = '<div class="detail-head enter"><div class="top"><div class="grow"><h2 class="t-section" style="margin:0">Pedido N.º ' + o.n + '</h2><div class="t-detail">Lo tomó ' + o.who + " el " + o.date + "</div></div>" + pill(o.state) + "</div>" +
@@ -123,8 +124,27 @@
     FB.decorate(box);
     FB.$$("[data-a]", box).forEach(function (b) { b.addEventListener("click", function () { act(b.dataset.a, o, b); }); });
   }
+  // Precio de cada renglón, para la maqueta (el del día del pedido o el de hoy, R18.5)
+  var PRICES = { "Látex exterior blanco 20 L": 95000, "Disco de corte 115 × 1 mm": 1800, "Amoladora angular 115 mm 820 W": 89000 };
+  function priceOf(l) { return PRICES[l.desc] || 12000; }
   function act(a, o, b) {
-    if (a === "convert") FB.busy(b, 500, null, function () { FB.toast("El pedido " + o.n + " pasó a Vender con lo que llegó" + (o.deposit ? " y la seña de " + FB.money(o.deposit) + " ya descontada" : ""), { ok: true, ms: 2500 }); setTimeout(function () { FB.go("sale"); }, 1200); });
+    // 10 · R18.8: retirar es convertirlo en venta, ahí mismo; «Llevar a Vender» para sumarle lo que lleve además
+    function toSale() { FB.toast("El pedido " + o.n + " pasó a Vender con lo que llegó" + (o.deposit ? " y la seña de " + FB.money(o.deposit) + " ya descontada" : ""), { ok: true, ms: 2500 }); setTimeout(function () { FB.go("sale"); }, 1200); }
+    if (a === "to-sale") toSale();
+    if (a === "convert") {
+      var got = o.lines.filter(function (l) { return l.got > l.taken; });
+      var sum = got.reduce(function (t, l) { return t + (l.got - l.taken) * priceOf(l); }, 0), rest = Math.max(0, sum - (o.deposit || 0));
+      FB.openCharge({ mode: "sale", total: rest, totals: { count: got.length, sum: rest, td: 0, rounding: 0 }, client: o.saved ? { name: o.name } : null,
+        title: "Cobrar el pedido N.º " + o.n + (o.deposit ? " · la seña de " + FB.money(o.deposit) + " ya está pagada" : ""),
+        backLabel: "Volver a los pedidos", extra: { label: "Llevar a Vender", key: "L", icon: "shopping-cart", fn: toSale },
+        onCharged: function () {
+          got.forEach(function (l) { l.taken = l.got; });
+          var all = o.lines.every(function (l) { return l.taken >= l.qty; });
+          if (all) o.state = "retirado";
+          render(); open(o.n);
+          FB.toast(all ? "Cobraste el pedido N.º " + o.n + ": quedó «Retirado»" : "Cobraste lo que llegó: el pedido sigue abierto con lo que falta", { ok: true });
+        } });
+    }
     if (a === "notify") {
       var got = o.lines.filter(function (l) { return l.got > l.taken; }).map(function (l) { return FB.qty(l.got - l.taken, l.unit) + " " + l.desc; }).join(", ");
       var miss = o.lines.filter(function (l) { return l.qty > l.got; }).map(function (l) { return l.desc; }).join(", ");
@@ -159,7 +179,7 @@
       '<div><div class="sec-title"><span class="grow">Qué pide</span><button class="btn sm btn-plain" data-a="add-row" data-key="R">' + FB.icon("plus", "icon-s") + "Otro renglón</button></div><div class=\"field\" data-rows style=\"display:grid;gap:8px\"></div></div>" +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="field"><label for="tk-name">Nombre</label><input id="tk-name" class="input" data-key="N" list="tk-customers" placeholder="Nombre, o elegí un cliente guardado" autocomplete="off"><datalist id="tk-customers">' + window.CUSTOMERS.all.filter(function (c) { return !c.inactive; }).map(function (c) { return '<option value="' + FB.esc(c.name) + '">' + c.phone + "</option>"; }).join("") + '</datalist><div class="error-text" hidden></div></div>' +
       '<div class="field"><label for="tk-phone">Teléfono</label><input id="tk-phone" class="input" inputmode="tel" placeholder="11 5555-0000"><div class="error-text" hidden></div></div>' +
-      '<div class="field"><label for="tk-day">Día prometido <span class="optional">(opcional)</span></label><input id="tk-day" class="input" placeholder="Por ejemplo 15/12" autocomplete="off"><div class="error-text" hidden></div></div>' +
+      '<div class="field"><label for="tk-day">Día prometido <span class="optional">(opcional)</span></label><input id="tk-day" class="input" value="15/12" placeholder="Por ejemplo 15/12" autocomplete="off"><div class="help">A una semana. Cambialo o borralo: sin día, no vence nunca.</div><div class="error-text" hidden></div></div>' +
       '<div class="field"><label for="tk-dep">Seña <span class="optional">(opcional)</span></label><div class="input-group"><span class="affix">$</span><input id="tk-dep" class="input num" inputmode="numeric" placeholder="0"></div><div class="help">Se cobra ahora y se factura como adelanto.</div></div></div></div>');
     var d = FB.dialog({ size: "lg", icon: "clipboard-list", title: "Tomar un pedido", subtitle: "Lo que alguien encarga porque no hay · queda en «Para comprar»", body: body,
       foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary" data-a="ok"><span class="grow">Tomar el pedido</span><span class="hint">Enter</span></button>', focus: "[data-rows] input" });

@@ -1,5 +1,5 @@
 /* Cobrar (10 · pantalla 2, R5 y R10): FB.openCharge({mode, total, totals, client, title, onCharged}).
-   mode «sale» (una venta), «deposit» (la seña de un pedido, sin cuenta corriente) o «account» (cobrar una
+   mode «sale» (una venta; con o.backLabel y o.extra, un presupuesto o un pedido que se cobra en su lista), «deposit» (la seña de un pedido, sin cuenta corriente) o «account» (cobrar una
    cuenta: sin recargos ni descuentos, 13 · pantalla 4). Lo pueden usar otras pantallas tal cual. */
 (function () {
   "use strict";
@@ -68,10 +68,10 @@
 
     /* ---------- marcado ---------- */
     var body = FB.h('<div class="charge"><div class="charge-sum"></div><div class="charge-pay"><div class="t-label" style="margin-bottom:8px">Cómo paga</div><div class="methods"></div><div class="pays"></div><div class="cc-note"></div><div class="coverage"></div><div class="race"></div></div></div>');
-    var foot = FB.h('<div style="display:contents"><button class="btn btn-plain" data-close>' + FB.icon("arrow-left", "icon-s") + (o.backLabel || "Volver a la venta") + ' <span class="hint">Esc</span></button><span class="spacer"></span><span class="charge-foot-why"></span><button class="btn btn-primary lg" data-a="charge" style="min-width:250px"><span class="grow">Cobrar</span><span class="hint">Enter</span></button></div>');
+    var foot = FB.h('<div style="display:contents"><button class="btn btn-plain" data-close>' + FB.icon("arrow-left", "icon-s") + (o.backLabel || "Volver a la venta") + ' <span class="hint">Esc</span></button>' + (o.extra ? '<button class="btn" data-a="extra" data-key="' + (o.extra.key || "L") + '">' + FB.icon(o.extra.icon || "shopping-cart", "icon-s") + o.extra.label + "</button>" : "") + '<span class="spacer"></span><span class="charge-foot-why"></span><button class="btn btn-primary lg" data-a="charge" style="min-width:250px"><span class="grow">Cobrar</span><span class="hint">Enter</span></button></div>');
     var d = FB.dialog({ size: "xl", icon: mode === "account" ? "hand-coins" : "banknote", title: o.title || "Cobrar",
-      subtitle: mode === "sale" ? (o.totals ? o.totals.count + " renglones" : "") + (client ? " · " + client.name : " · sin cliente") + " · cobra " + FB.person().name : mode === "deposit" ? "Se cobra ahora y se factura como adelanto" : "Sin recargos ni descuentos · lleva su recibo",
-      body: body, foot: foot, focus: mode === "account" ? "#ch-amount" : '[data-a="charge"]', onClose: function (why) { if (why !== "charged" && mode === "sale") FB.toast("Volviste a la venta: lo que cargaste en el cobro sigue ahí", { icon: "arrow-left" }); } });
+      subtitle: mode === "sale" ? (o.totals ? o.totals.count + (o.totals.count === 1 ? " renglón" : " renglones") : "") + (client ? " · " + client.name : " · sin cliente") + " · cobra " + FB.person().name : mode === "deposit" ? "Se cobra ahora y se factura como adelanto" : "Sin recargos ni descuentos · lleva su recibo",
+      body: body, foot: foot, focus: mode === "account" ? "#ch-amount" : '[data-a="charge"]', onClose: function (why) { if (why !== "charged" && why !== "extra" && mode === "sale" && !o.backLabel) FB.toast("Volviste a la venta: lo que cargaste en el cobro sigue ahí", { icon: "arrow-left" }); } });
     d.el.style.maxHeight = "740px";
 
     /* Cobrar una cuenta: el importe arriba (se escribe sin redibujar la caja), la cuenta y las ventas impagas */
@@ -287,6 +287,8 @@
       if (o.onCharged) o.onCharged({ total: s.final, change: s.change > 0 ? s.change : 0, invoiceType: invoice.a ? "A" : "B", rows: rows, applied: acct ? applyTo() : null, credit: acct ? Math.max(0, T0 - acct.debt) : 0 });
     }
     $('[data-a="charge"]', d.el).addEventListener("click", doCharge);
+    // o.extra: un botón más al pie, como «Llevar a Vender» de un presupuesto o un pedido (10 · R17.8, R18.8)
+    var ex0 = $('[data-a="extra"]', d.el); if (ex0) ex0.addEventListener("click", function () { d.close("extra"); o.extra.fn(); });
     d.el.addEventListener("click", function (e) {
       var ex = e.target.closest('[data-a="explain"]');
       if (ex) { var s = sums(); FB.explain(ex, { lines: [["Total de la venta", FB.money(T0)], ["Recargos por medio de pago", FB.money(s.S)], ["Redondeo de los recargos", FB.money(s.extraRound)]], total: ["A cobrar", FB.money(s.final)] }); }

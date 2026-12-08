@@ -63,7 +63,7 @@
     if (can("collectAccounts") && c.debt) h.push('<button class="btn sm btn-dark" data-a="collect" data-key="C">' + FB.icon("banknote", "icon-s") + "Cobrar</button>");
     if (canRemind() && !BORRADO) h.push('<button class="btn sm" data-a="statement" data-key="R">' + FB.icon("file-text", "icon-s") + "Resumen</button>");
     if (canRemind() && c.debt && !BORRADO) h.push(c.phone ? '<button class="btn sm" data-a="remind" data-key="W">' + FB.icon("message-circle", "icon-s") + "Recordar</button>" : '<button class="btn sm" aria-disabled="true" data-a="nophone" title="Cargá el teléfono en Datos">' + FB.icon("message-circle", "icon-s") + "Falta el teléfono</button>");
-    if (can("manageCustomers") && !BORRADO) h.push('<button class="btn sm btn-icon" data-a="more" data-key="O" aria-label="Más acciones">' + FB.icon("ellipsis", "icon-s") + "</button>");
+    // Lo demás va al «…» de la ficha (13 · pantalla 2, 00 · R2.14): el kit lo pone en la cabecera
     var hdr = document.querySelector("[data-hdr]") || document.querySelector(".header .actions");
     if (hdr) { hdr.innerHTML = h.join(""); FB.decorate(hdr); if (off()) FB.$$('[data-a="statement"],[data-a="remind"],[data-a="more"]', hdr).forEach(function (x) { x.setAttribute("aria-disabled", "true"); x.classList.add("is-offline-dim"); x.title = "Necesita conexión"; }); }
   }
@@ -298,6 +298,13 @@
   }
 
   /* ---------- Más: unir, dar de baja, reactivar, borrar ---------- */
+  function moreItems() {
+    if (!can("manageCustomers") || BORRADO) return [];
+    var o = off();
+    return c.inactive ? [{ label: "Reactivar", icon: "user-check", key: "A", disabled: o, fn: reactivate }]
+      : [{ label: "Unir con…", icon: "users", key: "U", disabled: o, fn: merge }, { label: "Dar de baja", icon: "user-x", key: "B", disabled: o, fn: deactivate },
+         { label: "Borrar sus datos", icon: "trash-2", key: "X", danger: true, disabled: o, fn: erase }];
+  }
   function moreMenu(anchor) {
     var html = '<div class="menu-list">' + (c.inactive ? '<button class="menu-item" data-m="reactivate" data-menu-key="R">' + FB.icon("user-check", "icon") + '<span class="grow">Reactivar</span></button>' :
       '<button class="menu-item" data-m="merge" data-menu-key="U">' + FB.icon("users", "icon") + '<span class="grow">Unir con…</span></button><button class="menu-item" data-m="deactivate" data-menu-key="B">' + FB.icon("user-x", "icon") + '<span class="grow">Dar de baja</span></button>') +
@@ -374,6 +381,7 @@
     var t = document.querySelector(".header h1, .header .title"); if (t) t.textContent = c.name;
     FB.addState({ id: "c", label: "Cliente", value: c.id, options: [["rq", "Ramón Quiroga · atrasado, con pagos"], ["ae", "Ana Etchegaray · deuda anterior y una anulada"], ["oo", "Obras del Oeste · a favor, con CUIT"], ["dp", "Diego Paredes · saldo ya usado"], ["fv", "Florencia Vidal · sin teléfono"], ["gb", "Graciela Benítez · sin cuenta"], ["mf", "Marta Funes · dada de baja, debe"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("c", v); location.href = u.toString(); } });
     FB.on(function () { location.reload(); });
+    FB.screenDots(moreItems);
     renderAll();
     var o = Q.get("open");
     if (o === "statement") setTimeout(statement, 300);

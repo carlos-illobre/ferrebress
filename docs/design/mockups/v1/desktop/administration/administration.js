@@ -91,7 +91,7 @@
     { id: "cash", name: "Caja y negocio", icon: "calculator", key: "J", panels: [
       { items: [
         N("cash-diff", "Diferencia de caja", "Hasta qué diferencia un cierre se guarda sin ir a las anomalías. Vale también contra el posnet y el banco.", 0, 1000000, 1000, "$", { money: true }),
-        N("float", "Fondo para el cambio", "Lo que se propone dejar en el cajón al cerrar.", 0, 10000000, 0, "$", { money: true }),
+        N("float", "Fondo para el cambio", "Lo que se propone dejar en el cajón al cerrar. Se cargó al instalar.", 0, 10000000, 30000, "$", { money: true }),
         N("unclosed-days", "Días sin cerrar la caja", "A los cuántos días queda la anomalía «La caja no se cerró».", 1, 30, 2, "días"),
         N("no-rotate", "Días para «no rota»", "Sin ninguna venta desde entonces, un producto con stock no rota.", 30, 730, 90, "días")
       ] },
@@ -227,7 +227,9 @@
   }
 
   function render() {
-    var nav = GROUPS.map(function (g, i) { return '<button data-group="' + g.id + '" data-key="' + g.key + '"' + (i === 0 ? ' class="is-current"' : "") + ">" + FB.icon(g.icon, "icon-s") + '<span class="grow">' + g.name + "</span></button>"; }).join("");
+    // 06 · R1.8: una letra fija (Alt + G) lleva a los grupos; ahí cada grupo va con su letra sola, como el menú
+    var nav = '<button class="group-head" data-act="groups" data-key="G" data-dots-label="Ir a los grupos">' + FB.icon("list", "icon-s") + '<span class="grow">Grupos</span></button>' +
+      GROUPS.map(function (g, i) { return '<button data-group="' + g.id + '" data-group-key="' + g.key + '"' + (i === 0 ? ' class="is-current"' : "") + ">" + FB.icon(g.icon, "icon-s") + '<span class="grow">' + g.name + '</span><span class="key" data-scope="groups">' + g.key + "</span></button>"; }).join("");
     var doors = [
       FB.can("anomalies") ? ["anomalies", "triangle-alert", "Anomalías", "Abiertas para mirar", '<span class="count strong">' + (FB.count("administration") || 9) + '</span>', "amber", "Y"] : null,
       ["ai-settings", "bot", "IA", "US$ 6,40 de US$ 20 este mes", FB.icon("chevron-right", "icon"), "pine", "I"],
@@ -425,7 +427,8 @@
     });
     // los temas: llevan a su grupo y se marcan al pasar
     var bodyEl = $(".settings-body");
-    $$(".group-nav button").forEach(function (b) { b.addEventListener("click", function () { goGroup(b.dataset.group); }); });
+    $$(".group-nav button[data-group]").forEach(function (b) { b.addEventListener("click", function () { leaveGroups(); goGroup(b.dataset.group); }); });
+    var gh = $('.group-nav [data-act="groups"]'); if (gh) gh.addEventListener("click", enterGroups);
     $$("[data-goto-group]").forEach(function (b) { b.addEventListener("click", function () { goGroup(b.dataset.gotoGroup); }); });
     bodyEl.addEventListener("scroll", function () {
       var y = bodyEl.scrollTop + 40, cur = GROUPS[0].id;
@@ -439,7 +442,13 @@
     groupLists = {};
     GROUPS.forEach(function (g) { groupLists[g.id] = FB.list($("#g-" + g.id), { rows: ".setting", onEnter: enter, when: (function (id) { return function () { return currentGroup === id; }; })(g.id) }); });
   }
-  var groupLists = {}, currentGroup = null;
+  var groupLists = {}, currentGroup = null, inGroups = false;
+  function groupButtons() { return $$(".group-nav button[data-group]"); }
+  function enterGroups() {
+    inGroups = true; document.body.classList.add("show-group-keys");
+    var cur = $(".group-nav button.is-current") || groupButtons()[0]; FB.mark(cur, "groups");
+  }
+  function leaveGroups() { if (!inGroups) return; inGroups = false; document.body.classList.remove("show-group-keys"); }
   function goGroup(id) {
     var s = $("#g-" + id), bodyEl = $(".settings-body");
     currentGroup = id;
@@ -466,6 +475,14 @@
     var prevKey = FB.onKey;
     FB.onKey = function (e) {
       if (prevKey && prevKey(e)) return true;
+      if (inGroups && !FB.top() && !e.altKey && !e.ctrlKey && !e.metaKey) {
+        var gb = groupButtons(), mk = FB.marked(), gi = gb.indexOf(mk);
+        if (gi < 0) { leaveGroups(); return false; }
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") { FB.mark(gb[Math.max(0, Math.min(gb.length - 1, gi + (e.key === "ArrowDown" ? 1 : -1)))], "groups"); return true; }
+        if (e.key === "Enter") { leaveGroups(); goGroup(mk.dataset.group); return true; }
+        if (e.key === "Escape") { leaveGroups(); FB.clearMark(); return true; }
+        if (/^[a-zA-Z]$/.test(e.key)) { var hit = gb.filter(function (b) { return b.dataset.groupKey === e.key.toUpperCase(); })[0]; if (hit) { leaveGroups(); goGroup(hit.dataset.group); } return true; }
+      }
       var m = FB.marked(); if (!m || !m.classList.contains("setting") || FB.top()) return false;
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return false;
       if (!canEdit) return true;

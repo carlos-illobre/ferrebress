@@ -17,6 +17,7 @@
     { id: "g5", name: "Pintura para piletas celeste 4 L", code: "PP-4C", unit: "un.", inCat: true, stock: 6, times: [[2, "17:55", "Tomás Rivas", 1, 54000, "think"], [8, "10:18", "Lucía Ferreyra", 2, 54000, "price"]] },
     { id: "g6", name: "Caño PPF 20 mm", code: "PPF-20", unit: "m", inCat: true, stock: 0, times: [[0, "08:50", "Lucía Ferreyra", 12, 2100, "stock"], [27, "13:15", "Tomás Rivas", 6, 2000, "stock"]] },
     { id: "g7", name: "Llave de paso esférica 3/4\"", code: "LP-34", unit: "un.", inCat: true, stock: 4, times: [[10, "11:40", "Tomás Rivas", 1, 8700, "think"]] },
+    { id: "g9", name: "tarugo de nylon 12 mm", code: "", unit: "un.", inCat: false, times: [[1, "17:10", "Lucía Ferreyra", 25, 0, "nowork"], [11, "09:48", "Tomás Rivas", 50, 90, "nowork"]] },
     { id: "g8", name: "cable taller 3x1,5 por metro", code: "", unit: "m", inCat: false, times: [[23, "16:01", "Lucía Ferreyra", 15, 1800, "nowork"]] }
   ];
   var PERIODS = [["today", "Hoy", 0], ["week", "Esta semana", 1], ["month", "Este mes", 7], ["range", "Un rango…", 30]];
@@ -37,8 +38,8 @@
   function groups() {
     if (MODE === "empty") return [];
     var max = daysOf(S.period);
-    return GROUPS.map(function (g) {
-      var t = g.times.filter(function (x) { return x[0] <= max && (S.reason === "all" || x[5] === S.reason); });
+    return GROUPS.filter(function (g) { return !g.into; }).map(function (g) {
+      var t = (g.joined || []).reduce(function (a, j) { return a.concat(j.times); }, g.times.slice()).sort(function (a, b) { return a[0] - b[0]; }).filter(function (x) { return x[0] <= max && (S.reason === "all" || x[5] === S.reason); });
       if (!t.length) return null;
       var reasons = {}; t.forEach(function (x) { reasons[x[5]] = (reasons[x[5]] || 0) + 1; });
       var lastPrice = (t.filter(function (x) { return x[4]; })[0] || [])[4] || 0;
@@ -83,21 +84,52 @@
     if (!x) { box.innerHTML = '<div class="detail-empty"><div>' + FB.icon("clipboard-list", "icon-xl") + '<p class="t-body">Elegí un producto para ver cada vez que se pidió.</p></div></div>'; return; }
     var g = x.g, inList = g.toBuy || g.passed, canBuy = FB.can("orderPurchases");
     var foot;
-    if (!g.inCat) foot = '<div class="notice">' + FB.icon("info", "icon") + '<span class="grow">No está en el catálogo: no se puede pasar a «para comprar» hasta que venga en una lista de un proveedor.</span></div>';
+    if (!g.inCat) foot = '<div class="notice">' + FB.icon("info", "icon") + '<span class="grow">No está en el catálogo: no se puede pasar a «para comprar» hasta que venga en una lista de un proveedor.</span></div>' +
+      '<button class="btn sm" data-a="join">' + FB.icon("merge", "icon-s") + "Juntar con…</button>";
     else if (inList) foot = '<div class="notice success">' + FB.icon("check", "icon") + '<span class="grow"><b>En para comprar</b>' + (g.passed ? ", lo pasaste recién." : " desde el 01/12.") + " Se puede volver a pasar cuando entre en un pedido enviado al proveedor.</span>" + (g.passed ? '<button class="btn sm btn-plain" data-a="undo">Deshacer</button>' : "") + "</div>";
     else if (!canBuy) foot = '<div class="t-detail">Pasarlo a «para comprar» lo hace quien tiene «Encargar compras».</div>';
     else foot = '<button class="btn btn-primary sm" data-a="tobuy" data-key="C">' + FB.icon("shopping-bag", "icon-s") + "Pasar a para comprar</button>";
     box.innerHTML = '<div class="detail-head enter"><div class="top"><div class="grow"><h2 class="t-section" style="margin:0">' + FB.esc(g.name) + '</h2><div class="t-detail">' + (g.inCat ? g.code + " · hay " + FB.qty(g.stock, g.unit) + " en stock" : "Descripción libre: se agrupa sin distinguir acentos ni mayúsculas") + "</div></div></div>" +
       '<div class="stats compact" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><div><div class="label">Veces</div><div class="value num">' + x.count + '</div></div></div><div class="stat"><div><div class="label">Unidades</div><div class="value num">' + x.units + '</div></div></div><div class="stat"><div><div class="label">Último precio</div><div class="value num" style="font-size:18px">' + (x.lastPrice ? FB.money(x.lastPrice) : "—") + "</div></div></div></div>" +
-      '<div>' + reasonPills(x.reasons) + "</div></div>" +
+      '<div>' + reasonPills(x.reasons) + "</div>" +
+      (g.joined && g.joined.length ? '<div class="notice info">' + FB.icon("merge", "icon") + '<span class="grow">Juntaste ' + g.joined.map(function (j) { return "«" + FB.esc(j.oldName || j.name) + "»"; }).join(" y ") + ": sus veces se suman acá.</span><button class=\"btn sm btn-plain\" data-a=\"split\">Separar</button></div>" : "") + "</div>" +
       '<div class="detail-body enter"><div class="sec-title">Cada vez</div><div class="table-wrap"><table class="table tight"><thead><tr><th>Cuándo</th><th>Atendía</th><th class="num">Cant.</th><th class="num">Precio</th><th>Motivo</th></tr></thead><tbody>' +
       x.times.map(function (t) { return '<tr><td class="nowrap">' + dayText(t[0]) + ' <span class="t-detail" style="display:inline">' + t[1] + "</span></td><td class=\"nowrap\">" + t[2].split(" ")[0] + '</td><td class="num">' + t[3] + '</td><td class="num nowrap">' + (t[4] ? FB.money(t[4]) : '<span style="color:var(--text-3)">Sin precio</span>') + '</td><td>' + REASONS[t[5]] + "</td></tr>"; }).join("") +
       "</tbody></table></div></div>" + '<div class="detail-foot">' + foot + "</div>";
     FB.decorate(box);
     var b = FB.$('[data-a="tobuy"]', box);
     if (b) b.addEventListener("click", function () { toBuy(g, b); });
+    var jn = FB.$('[data-a="join"]', box); if (jn) jn.addEventListener("click", function () { join(g); });
+    var sp = FB.$('[data-a="split"]', box); if (sp) sp.addEventListener("click", function () { split(g); });
     var u = FB.$('[data-a="undo"]', box);
     if (u) u.addEventListener("click", function () { g.passed = false; render(); });
+  }
+  /* 10 · R19.4: dos descripciones que son lo mismo se juntan a mano; queda el nombre que se elige y se suman sus veces */
+  function join(g) {
+    var others = GROUPS.filter(function (o) { return o !== g && !o.inCat && !o.into; });
+    if (!others.length) { FB.toast("No hay otra descripción libre para juntar", { icon: "info" }); return; }
+    var body = '<div style="display:grid;gap:14px"><div class="field"><div class="label">Con cuál</div><div class="role-opts" style="display:grid;gap:6px">' + others.map(function (o, i) {
+      return '<label class="check"><input type="radio" name="jn-with" value="' + o.id + '"' + (i ? "" : " checked") + '>«' + FB.esc(o.name) + '» <span class="t-detail" style="display:inline">· ' + o.times.length + (o.times.length === 1 ? " vez" : " veces") + "</span></label>"; }).join("") + "</div></div>" +
+      '<div class="field"><div class="label">Qué nombre queda</div><div class="jn-names" style="display:grid;gap:6px"></div></div></div>';
+    var d = FB.dialog({ size: "sm", icon: "merge", title: "Juntar «" + g.name + "»", subtitle: "Son lo mismo escrito distinto: se suman sus veces. Se puede separar después.", body: body,
+      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary" data-a="ok">Juntar <span class="hint">Enter</span></button>' });
+    function names() {
+      var w = GROUPS.filter(function (o) { return o.id === FB.$('input[name="jn-with"]:checked', d.el).value; })[0];
+      FB.$(".jn-names", d.el).innerHTML = [g, w].map(function (o, i) { return '<label class="check"><input type="radio" name="jn-name" value="' + o.id + '"' + (i ? "" : " checked") + ">«" + FB.esc(o.name) + "»</label>"; }).join("");
+    }
+    names();
+    FB.$$('input[name="jn-with"]', d.el).forEach(function (r) { r.addEventListener("change", names); });
+    FB.$('[data-a="ok"]', d.el).addEventListener("click", function () {
+      var w = GROUPS.filter(function (o) { return o.id === FB.$('input[name="jn-with"]:checked', d.el).value; })[0];
+      var keep = FB.$('input[name="jn-name"]:checked', d.el).value === g.id ? g : w, gone = keep === g ? w : g;
+      keep.joined = (keep.joined || []).concat([gone]); gone.into = keep.id;
+      d.close(); S.open = keep.id; render();
+      FB.toast("Juntaste «" + gone.name + "» con «" + keep.name + "»", { ok: true, undo: function () { split(keep); } });
+    });
+  }
+  function split(g) {
+    (g.joined || []).forEach(function (j) { j.into = null; }); var n = (g.joined || []).length; g.joined = [];
+    render(); FB.toast(n === 1 ? "Se separaron: vuelven a ser dos" : "Se separaron", { ok: true });
   }
   function toBuy(g, b) {
     if (FB.offline()) { FB.toast("Pasar a «para comprar» necesita conexión", { icon: "wifi-off" }); return; }

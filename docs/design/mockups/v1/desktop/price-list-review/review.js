@@ -109,7 +109,7 @@
     return { nw: ROWS.filter(function (r) { return r.k === "new"; }).length, ch: ROWS.filter(function (r) { return r.k === "change"; }).length, same: ROWS.filter(function (r) { return r.k === "same"; }).length,
       gone: ROWS.filter(function (r) { return r.k === "gone"; }).length, skip: SKIPPED.length, offers: ROWS.filter(function (r) { return r.offer; }).length, review: ROWS.filter(function (r) { return r.review; }).length };
   }
-  function avg() { var ch = ROWS.filter(function (r) { return r.k === "change" && r.pct != null; }); if (!ch.length) return 0; return ch.reduce(function (s, r) { return s + r.pct; }, 0) / ch.length; }
+  function avg() { var ch = ROWS.filter(function (r) { return r.k === "change" && r.pct != null && !r.review; }); /* sin los «Para revisar» (08 · R9): un error de lectura no la infla */ if (!ch.length) return 0; return ch.reduce(function (s, r) { return s + r.pct; }, 0) / ch.length; }
   function sgn(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + CAT.pct(Math.abs(Math.round(n * 10) / 10)) + " %"; }
   function supCount() { return C.ch + C.same + C.gone; } // los que el proveedor tenía antes de esta lista
   function blocked() {
@@ -154,7 +154,7 @@
     var c = counts(), last = C.offers ? ROWS.filter(function (r) { return r.offer; })[0].offer : null;
     return '<div class="stats" style="grid-template-columns:repeat(' + (C.offers ? 6 : 5) + ', minmax(0, 1fr))">' +
       stat("new", "Nuevos", c.nw, "package-plus", "success", c.nw ? "sin precio hasta su margen" : "", "1") +
-      stat("change", "Cambian de costo", c.ch, "trending-up", "", c.ch ? "promedio " + sgn(avg()) : "", "2") +
+      stat("change", "Cambian de costo", c.ch, "trending-up", "", c.ch ? "promedio " + sgn(avg()) + (c.review ? ", sin los " + c.review + " para revisar" : "") : "", "2") +
       stat("same", "Quedan igual", c.same, "equal", "", "", "3") +
       stat("gone", "Ya no vienen", c.gone, "ban", "urgent", L.kind === "changes" ? "solo cambios: ninguno" : c.gone ? "se dan de baja" : "", "4") +
       stat("skip", "Filas salteadas", c.skip, "file-x", "", c.skip ? "con su motivo" : "", "5") +

@@ -49,6 +49,7 @@
   function fmtQ(n) { return String(Math.round(n * 100) / 100).replace(".", ","); }
   function net() { return S.lines.reduce(function (a, l) { return a + (l.price || 0) * num(l.got); }, 0); }
   function vat() { return Math.round(net() * 0.21); }
+  function cmp(l) { return S.disc && net() ? Math.round(l.price * (1 - S.disc / net())) : l.price; }
   function computed() { return net() - S.disc + vat() + S.other; }
   function docName() { return S.doc === "R" ? "remito" : S.doc === "N" ? "sin comprobante" : "Factura " + S.doc; }
 
@@ -124,6 +125,7 @@
       html += '<div class="rg-totals"><div class="acc">' +
         '<div class="acc-line"><span>Neto (suma de los renglones)</span><span class="v num">' + FB.money(net()) + "</span></div>" +
         '<div class="acc-line"><span>Descuento al pie</span><span class="v"><input class="input num sm rg-money" data-money="disc" value="' + (S.disc ? FB.thousands(S.disc) : "") + '" placeholder="0"></span></div>' +
+        (S.disc ? '<details class="rg-cmp"><summary class="t-detail">Así se compara con la lista: cada precio con el ' + String(Math.round(S.disc / net() * 1000) / 10).replace(".", ",") + ' % del descuento</summary>' + S.lines.filter(function (l) { return l.price && l.pid; }).map(function (l) { var p = D.anyProd(l.pid); return '<div class="acc-line"><span>' + FB.esc(p ? p.desc : l.desc) + '</span><span class="v num">' + FB.money(cmp(l)) + (p && p.cost ? ' <span class="t-detail" style="display:inline">· lista ' + FB.money(p.cost) + "</span>" : "") + "</span></div>"; }).join("") + "</details>" : "") +
         '<div class="acc-line"><span>IVA 21 %</span><span class="v num">' + FB.money(vat()) + "</span></div>" +
         '<div class="acc-line"><span>Otros impuestos y percepciones</span><span class="v"><input class="input num sm rg-money" data-money="other" value="' + (S.other ? FB.thousands(S.other) : "") + '" placeholder="0"></span></div>' +
         '<div class="acc-line tot"><span>Total del comprobante</span><span class="v"><input class="input num rg-money" data-money="typedTotal" value="' + (S.typedTotal != null ? FB.thousands(S.typedTotal) : "") + '" placeholder="' + FB.thousands(computed()) + '"></span></div></div>' +
@@ -140,8 +142,8 @@
     if (l.review) m.push('<span class="pill urgent">' + FB.icon("eye", "icon-s") + "revisalo</span>");
     if (l.notOrdered || (ORDER && !l.ordered)) m.push('<span class="pill outline">no pedido</span>');
     if (l.client) m.push('<span class="pill pine">' + FB.icon("user-check", "icon-s") + "para " + D.customers[l.client] + "</span>");
-    if (costs() && p && l.price && p.cost && l.price !== p.cost) m.push('<span class="pill urgent">' + FB.icon("trending-up", "icon-s") + "precio " + FB.money(l.price) + " · lista " + FB.money(p.cost) + "</span>");
-    if (costs() && S.disc && l.price) m.push('<span class="pill outline">con el descuento: ' + FB.money(Math.round(l.price * (1 - S.disc / net()))) + "</span>");
+    // 11: el renglón muestra un solo precio, el del comprobante; el comparado, con el descuento repartido, va en el detalle del total
+    if (costs() && p && l.price && p.cost && cmp(l) !== p.cost) m.push('<span class="pill urgent">' + FB.icon("trending-up", "icon-s") + (cmp(l) > p.cost ? "más caro" : "más barato") + " que la lista</span>");
     return m.join("");
   }
   function linesCard() {

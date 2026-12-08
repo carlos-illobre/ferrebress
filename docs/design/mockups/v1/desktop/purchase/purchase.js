@@ -50,7 +50,7 @@
       var p = P(l), marks = [];
       if (l.notOrdered) marks.push('<span class="pill outline">no pedido</span>');
       if (l.noProduct) marks.push('<span class="pill outline">sin producto</span>');
-      if (costs() && p && l.price && p.cost && l.price !== p.cost) marks.push('<span class="pill urgent">' + FB.icon("trending-up", "icon-s") + "precio distinto: lista " + FB.money(p.cost) + "</span>");
+      if (costs() && p && l.price && p.cost && l.price !== p.cost) marks.push('<span class="pill urgent">' + FB.icon("trending-up", "icon-s") + (l.price > p.cost ? "más caro" : "más barato") + " que la lista</span>");
       if (l.joined) marks.push('<span class="pill success">' + FB.icon("link", "icon-s") + "unido hoy</span>");
       return '<tr data-i="' + i + '"' + (l.fresh ? ' class="enter-row"' : "") + "><td>" +
         (p ? '<div class="dp-prod">' + D.thumb(p) + '<div class="txt"><div class="name">' + FB.esc(p.desc) + '</div><div class="meta">' + FB.esc(p.brand + " · " + p.code) + " · código del proveedor " + l.code + "</div></div></div>"

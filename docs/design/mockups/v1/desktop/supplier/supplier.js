@@ -74,7 +74,8 @@
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(tpl, document.body.firstChild);
 
-  function visibleParts() { return PARTS.filter(function (p) { return !p[2] || FB.can(p[2]); }); }
+  // La lista propia no tiene «Cómo cobra» ni «Ofertas» (08 · R14.7): sus precios son en pesos, sin descuentos
+  function visibleParts() { return PARTS.filter(function (p) { return (!p[2] || FB.can(p[2])) && !(OWN && (p[0] === "billing" || p[0] === "offers")); }); }
   function renderHead() {
     var parts = visibleParts();
     if (!parts.some(function (p) { return p[0] === S.part; })) S.part = parts[0][0];
@@ -160,7 +161,7 @@
       "<div><b>" + FB.thousands(only) + "</b> quedan dados de baja, porque solo los trae él: conservan su stock y dejan de aparecer al buscar. " + FB.thousands(lose.length - only) + " siguen con el costo de otro proveedor.</div>" +
       (pend ? "<div>Su lista del " + CAT.short(pend.date) + " que está " + (pend.status === "waiting" ? "en espera" : "pendiente") + " se descarta.</div>" : "") +
       '<div class="t-detail">No se recupera con «Deshacer»: se puede reactivar y sus productos vuelven al aplicar su próxima lista.</div></div>',
-      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Volver <span class="hint">Esc</span></button><button class="btn btn-danger" data-a="ok">Dar de baja con sus ' + FB.thousands(only) + " productos</button>" });
+      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Volver <span class="hint">Esc</span></button><button class="btn btn-danger" data-a="ok">Dar de baja: ' + FB.thousands(lose.length) + " pierden el costo, " + FB.thousands(only) + " quedan dados de baja</button>" });   // 08 · R2.4
     FB.$('[data-a="ok"]', d.el).addEventListener("click", function () { d.close("ok"); SP.inactive = true; SP.inactiveSince = "2026-12-08"; if (pend) pend.status = "discarded"; FB.toast(SP.name + " quedó dado de baja", { icon: "ban" }); var up = $('[data-act="upload"]'); if (up) up.remove(); render(); });
   }
 
@@ -177,7 +178,7 @@
     box.innerHTML = '<div class="sp-cols"><div class="card sp-card">' +
       '<div class="sp-row-set"><div class="t-label">La moneda de su lista</div><div class="segmented" data-set="currency"><button data-v="ARS" class="' + (SP.currency !== "USD" ? "is-selected" : "") + '"' + dis + '>Pesos</button><button data-v="USD" class="' + (SP.currency === "USD" ? "is-selected" : "") + '"' + dis + ">Dólares</button></div>" + (SP.currency === "USD" ? '<span class="t-detail">El costo se calcula en dólares y se pasa a pesos con la cotización' + (CAT.RATE ? " (" + CAT.money2(CAT.RATE.value) + ")" : ", que falta cargar") + ".</span>" : "") + "</div>" +
       '<button class="sp-switch" data-set="vat"' + dis + '><span class="switch' + (SP.vatIncluded ? " is-on" : "") + '"></span>Sus precios incluyen IVA</button>' +
-      '<div class="sp-row-set"><div class="t-label" style="display:flex;align-items:center;gap:8px">Sus descuentos, en orden<span class="spacer" style="flex:1"></span>' + (edit ? '<button class="btn sm" data-act="disc-add" data-key="A">' + FB.icon("plus", "icon-s") + "Agregar un descuento</button>" : "") + '</div><div class="disc-list"></div><span class="t-detail">Cada uno se aplica sobre lo que dejó el anterior. ' + (edit ? "<span class=\"hint\">Alt</span> + <span class=\"hint\">↑</span> <span class=\"hint\">↓</span> cambian el orden del que tiene el cursor." : "") + "</span></div>" +
+      '<div class="sp-row-set"><div class="t-label" style="display:flex;align-items:center;gap:8px">Sus descuentos<span class="spacer" style="flex:1"></span>' + (edit ? '<button class="btn sm" data-act="disc-add" data-key="A">' + FB.icon("plus", "icon-s") + "Agregar un descuento</button>" : "") + '</div><div class="disc-list"></div><span class="t-detail">Se encadenan: dan lo mismo en cualquier orden (08 · R3.2).' + "</span></div>" +
       '<div class="sp-row-set"><div class="t-label">Su IVA de arranque</div><div class="segmented" data-set="defaultVat">' + [21, 10.5, 27].map(function (v) { return '<button data-v="' + v + '" class="' + (SP.defaultVat === v ? "is-selected" : "") + '"' + dis + ">" + CAT.pct(v) + " %</button>"; }).join("") + '</div><span class="t-detail">Para los productos cuya lista no dice el IVA. Cambiarlo no cambia el IVA de los que ya existen.</span></div>' +
       '<div class="sp-row-set"><div class="t-label">Al cambiar cómo cobra, los costos</div><div class="segmented" data-set="onChange"><button data-v="recalc" class="' + (SP.onChange !== "next" ? "is-selected" : "") + '"' + dis + '>Se recalculan con la última lista</button><button data-v="next" class="' + (SP.onChange === "next" ? "is-selected" : "") + '"' + dis + ">Cambian desde la próxima lista</button></div></div>" +
       (edit ? "" : '<span class="t-detail" style="font-size:13px">Cambiar cómo cobra pide «Administrar proveedores».</span>') +
@@ -197,10 +198,10 @@
     var box = $(".disc-list"); if (!box) return;
     if (!SP.discounts.length) { box.innerHTML = '<div class="disc-empty">Sin descuentos: el costo es el precio de lista' + (SP.vatIncluded ? " sin el IVA" : "") + ".</div>"; return; }
     box.innerHTML = SP.discounts.map(function (d, i) {
-      if (!edit) return '<div class="disc"><span class="n">' + (i + 1) + '</span><b>' + FB.esc(d.name) + '</b><span class="num" style="font-weight:800">' + CAT.pct(d.pct) + ' %</span><span class="t-detail">' + (d.brand ? "Solo " + FB.esc(d.brand) : "Todas las marcas") + "</span><span></span></div>";
-      return '<div class="disc" data-i="' + i + '"><span class="n">' + (i + 1) + '</span><input class="input" data-f="name" value="' + FB.esc(d.name) + '" aria-label="Nombre del descuento"><div class="input-group"><input class="input num" data-f="pct" value="' + CAT.pct(d.pct) + '" inputmode="decimal" aria-label="Porcentaje"><span class="affix end">%</span></div>' +
+      if (!edit) return '<div class="disc"><span class="n">' + FB.icon("percent", "icon-s") + '</span><b>' + FB.esc(d.name) + '</b><span class="num" style="font-weight:800">' + CAT.pct(d.pct) + ' %</span><span class="t-detail">' + (d.brand ? "Solo " + FB.esc(d.brand) : "Todas las marcas") + "</span><span></span></div>";
+      return '<div class="disc" data-i="' + i + '"><span class="n">' + FB.icon("percent", "icon-s") + '</span><input class="input" data-f="name" value="' + FB.esc(d.name) + '" aria-label="Nombre del descuento"><div class="input-group"><input class="input num" data-f="pct" value="' + CAT.pct(d.pct) + '" inputmode="decimal" aria-label="Porcentaje"><span class="affix end">%</span></div>' +
         '<select class="select" data-f="brand" aria-label="A qué marcas"><option value="">Todas las marcas</option>' + brands.map(function (b) { return "<option" + (d.brand === b ? " selected" : "") + ">" + FB.esc(b) + "</option>"; }).join("") + "</select>" +
-        '<span class="moves"><button class="btn btn-plain btn-icon sm" data-mv="-1" aria-label="Subir"' + (i ? "" : " disabled") + ">" + FB.icon("arrow-up", "icon-s") + '</button><button class="btn btn-plain btn-icon sm" data-mv="1" aria-label="Bajar"' + (i < SP.discounts.length - 1 ? "" : " disabled") + ">" + FB.icon("arrow-down", "icon-s") + '</button><button class="btn btn-plain btn-icon sm" data-rm aria-label="Quitar">' + FB.icon("trash-2", "icon-s") + "</button></span></div>";
+        '<span class="moves"><button class="btn btn-plain btn-icon sm" data-rm aria-label="Quitar">' + FB.icon("trash-2", "icon-s") + "</button></span></div>";
     }).join("");
   }
   // Un cambio de cómo cobra: con «Recalcular», antes se ve cuántos costos cambian (R3.5)
@@ -217,7 +218,6 @@
       if (brandOnly.length && JSON.stringify(SP.discounts.filter(function (q) { return !q.brand; })) === JSON.stringify(JSON.parse(before).d.filter(function (q) { return !q.brand; })) && what === "discounts") touched = prods.filter(function (x) { return brandOnly.some(function (q) { return q.brand === x.brand; }); }).length;
     }
     function done(msg) { render(); if (focusSel) { var f = $(focusSel); if (f) f.focus(); } FB.toast(msg, { ok: true, undo: function () { restore(before); render(); } }); }
-    if (what === "order") { done("Cambió el orden: los costos dan lo mismo, porque cada descuento se aplica sobre el anterior"); return; }
     if (SP.onChange === "next" || !touched || what === "onChange" || what === "defaultVat") { done(what === "defaultVat" ? "IVA de arranque: " + CAT.pct(SP.defaultVat) + " %" : what === "onChange" ? "Se guardó" : SP.onChange === "next" && touched ? "Se guardó: los costos cambian con la próxima lista" : "Se guardó"); return; }
     var last = CAT.lastApplied(sid);
     var d = FB.dialog({ icon: "calculator", title: "Cambian " + FB.thousands(touched) + " costos", body: '<div style="display:grid;gap:10px;font-size:15px;line-height:22px"><div>Se vuelven a calcular con la lista del ' + (last ? CAT.long(last.date) : "—") + " y cambian sus precios de venta.</div>" + (ex ? '<div class="of-preview"><span>Por ejemplo, ' + FB.esc(ex.desc) + ":</span><span><b>" + CAT.money2(oldC) + "</b> → <b>" + (newC == null ? "sin cotización" : CAT.money2(newC)) + "</b></span></div>" : "") + '<div class="t-detail">Todo o nada: si falla, no cambia ni cómo cobra ni ningún costo.</div></div>',
@@ -389,7 +389,6 @@
       var dsc = e.target.closest(".disc[data-i]");
       if (dsc) {
         var i = +dsc.dataset.i, mv = e.target.closest("[data-mv]"), rm = e.target.closest("[data-rm]");
-        if (mv && !mv.disabled) { moveDisc(i, +mv.dataset.mv); return; }
         if (rm) { var gone = SP.discounts[i]; changeBilling(function () { SP.discounts = SP.discounts.filter(function (_, j) { return j !== i; }); }, "discounts"); return; }
       }
       var a = e.target.closest("[data-act]"); if (!a || a.disabled) return;
@@ -418,16 +417,6 @@
         FB.toast("Descuento: " + v, { ok: true, undo: function () { restore(before); render(); } });
       } else if (f === "brand") changeBilling(function () { SP.discounts = SP.discounts.map(function (d, j) { return j === i ? Object.assign({}, d, { brand: v || null }) : d; }); }, "discounts");
     });
-    function moveDisc(i, dir) {
-      var j = i + dir; if (j < 0 || j >= SP.discounts.length) return;
-      changeBilling(function () { var arr = SP.discounts.slice(); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; SP.discounts = arr; }, "order", '.disc[data-i="' + j + '"] [data-f=name]');
-      var moved = $('.disc[data-i="' + j + '"]'); if (moved) { moved.style.setProperty("--from", (dir > 0 ? -50 : 50) + "px"); moved.classList.add("moved"); }
-    }
-    // Alt + ↑ ↓ ordenan el descuento que tiene el cursor (antes que el marco, que se queda con Alt)
-    document.addEventListener("keydown", function (e) {
-      var dsc = document.activeElement && document.activeElement.closest && document.activeElement.closest(".disc[data-i]");
-      if (e.altKey && dsc && !FB.top() && (e.key === "ArrowUp" || e.key === "ArrowDown")) { e.preventDefault(); e.stopPropagation(); moveDisc(+dsc.dataset.i, e.key === "ArrowUp" ? -1 : 1); }
-    }, true);
     FB.onKey = function (e) {
       var q = $("#sp-q");
       if (e.key === "/" && q && document.activeElement !== q && !FB.top()) { q.focus(); q.select(); return true; }

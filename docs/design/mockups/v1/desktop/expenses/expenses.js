@@ -23,7 +23,7 @@
     var caja = list.filter(function (e) { return e.cash; }).reduce(function (a, e) { return a + e.amount; }, 0);
     return { title: "Gastos del período", lines: [["Cargados en Gastos", FB.money(D.expenses - caja)], ["De la caja", FB.money(caja)], ["Anulados", "no cuentan"]], total: ["Gastos", FB.money(D.expenses)] };
   });
-  B.explainer("result", function (D) { return { title: "Resultado", lines: [["Ganancia bruta", B.money2(D.profit.gross)], ["Gastos del período", "− " + B.money2(D.expenses)]], total: ["Resultado", B.money2(D.result)], note: "Los retiros del dueño no restan: van aparte." }; });
+  B.explainer("result", function (D) { return { title: "Resultado", lines: [["Ganancia bruta", B.cents(D.profit.gross)], ["Gastos del período", "− " + B.cents(D.expenses)]], total: ["Resultado", B.cents(D.result)], note: "Los retiros del dueño no restan: van aparte." }; });
   B.explainer("owner", function (D) { return { title: "Retiros del dueño", lines: [["Retiros de la caja con el motivo «Retiro del dueño»", FB.money(D.ownerWithdrawals)]], total: ["Retiros del dueño", FB.money(D.ownerWithdrawals)], note: "No restan del resultado. Lo que se saca al cerrar la caja no es un retiro." }; });
 
   function visibleList(D) {
@@ -78,7 +78,10 @@
         B.kpi({ label: "Retiros del dueño, aparte", icon: "hand-coins", value: FB.money(D.ownerWithdrawals), explain: "owner", apart: true, sub: "No restan del resultado" }) + "</div>";
       html += '<div class="grid-main exp-grid"><div class="col">' + listHtml(D) + '</div><div class="col">' + byCategoryHtml(D) + "</div></div>";
     } else {
-      html += '<div class="notice info">' + FB.icon("info", "icon") + '<span class="grow">Ves los gastos que se cargan acá, para cargarlos y corregirlos. Los totales, los gastos de la caja y el resultado los ve quien tiene «Ver la ganancia».</span></div>' + listHtml(D);
+      // 14 · R14.7: quien solo carga gastos ve el total de lo que cargó él en el mes, sin los demás totales
+      var me = FB.person().name, mine = B.expensesIn("2026-12-01", "2026-12-08").filter(function (e) { return !e.voided && !e.cash && e.who === me; });
+      html += '<div class="kpis" style="grid-template-columns:minmax(0,320px)">' + B.kpi({ label: "Lo que cargaste en diciembre", icon: "wallet", value: FB.money(mine.reduce(function (a, e) { return a + e.amount; }, 0)), sub: mine.length + (mine.length === 1 ? " gasto" : " gastos") + ", sin los anulados" }) + "</div>" +
+        '<div class="notice info">' + FB.icon("info", "icon") + '<span class="grow">Ves los gastos que se cargan acá, para cargarlos y corregirlos, y el total de lo tuyo. Los demás totales, los gastos de la caja y el resultado los ve quien tiene «Ver la ganancia».</span></div>' + listHtml(D);
     }
     body.innerHTML = html;
     wire(body);

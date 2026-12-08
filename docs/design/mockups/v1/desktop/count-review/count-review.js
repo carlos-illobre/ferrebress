@@ -25,7 +25,9 @@
   document.body.insertBefore(tpl, document.body.firstChild);
   document.body.dataset.title = "Revisar y cerrar · " + sec.name;
 
-  var FB, $, $$, S = { openSame: false, done: false, err: null };
+  var FB, $, $$, S = { openSame: false, done: false, err: null, seen: {}, warned: false };
+  // 16 · R6.5: los no contados que nadie miró (ni eligió qué pasa con ellos)
+  function unseen() { return notCounted.filter(function (p) { return !S.seen[p.id]; }); }
   function costs() { return D.can("costs"); }
   function big(p) { return D.bigChange(p.expected, p.counted); }
   function money(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + FB.money(Math.abs(n)); }
@@ -52,12 +54,12 @@
     html += section("Encontrado sin producto", FOUND.length, "Va a las anomalías al cerrar.", '<table class="table dense"><tbody>' + FOUND.map(function (f) { return '<tr><td><div class="dp-prod"><span class="thumb">' + FB.icon("circle-help", "icon") + '</span><div class="txt"><div class="name">' + FB.esc(f.desc) + '</div></div></div></td><td class="r num">' + FB.qty(f.qty, "un.") + '</td><td class="r t-detail">' + D.person(f.who).name + "</td></tr>"; }).join("") + "</tbody></table>");
     m.innerHTML = html; FB.decorate(m);
     $("[data-fold]", m).addEventListener("click", function () { S.openSame = !S.openSame; render(); });
-    $$("[data-all]", m).forEach(function (b) { b.addEventListener("click", function () { notCounted.forEach(function (p) { p.choice = b.dataset.all; }); render(); }); });
+    $$("[data-all]", m).forEach(function (b) { b.addEventListener("click", function () { notCounted.forEach(function (p) { p.choice = b.dataset.all; S.seen[p.id] = 1; }); render(); }); });
     $$("tr[data-nc]", m).forEach(function (tr) { $$("[data-ch]", tr).forEach(function (b) { b.addEventListener("click", function () { choose(tr.dataset.nc, b.dataset.ch); }); }); });
     $$("tr[data-pid]", m).forEach(function (tr) { tr.addEventListener("click", function () { recount(tr); }); });
     renderFoot();
   }
-  function choose(id, ch) { var p = notCounted.filter(function (x) { return x.id === id; })[0]; p.choice = ch; render(); var tr = $('tr[data-nc="' + id + '"]'); if (tr) FB.mark(tr); }
+  function choose(id, ch) { var p = notCounted.filter(function (x) { return x.id === id; })[0]; p.choice = ch; S.seen[id] = 1; render(); var tr = $('tr[data-nc="' + id + '"]'); if (tr) FB.mark(tr); }
   function section(title, n, hint, inner) { return '<div class="rv-sec"><div class="rv-sec-head"><span class="t-section">' + title + '</span><span class="count">' + n + '</span><span class="t-detail">' + hint + '</span></div><div class="table-wrap">' + inner + "</div></div>"; }
   function prod(p) { return '<div class="dp-prod">' + D.thumb(p) + '<div class="txt"><div class="name">' + FB.esc(p.desc) + '</div><div class="meta">' + FB.esc(p.code) + (p.who ? " · " + D.person(p.who).short + " " + p.when : "") + "</div></div></div>"; }
   function recount(tr) { D.goWith("count", "sector=" + sec.id + "&recount=" + tr.dataset.pid); }
@@ -73,6 +75,14 @@
   }
   function close() {
     var b = $('[data-act="close"]');
+    var u = unseen();
+    if (u.length && !S.warned) {
+      var d = FB.dialog({ size: "sm", icon: "circle-help", title: "Quedan " + u.length + " sin contar que no miraste", body: '<p class="t-body" style="margin:0">Van como «No se contó»: quedan como estaban. Si alguno no está, elegí «No hay ninguno» y pasa a 0.</p>',
+        foot: '<span class="spacer"></span><button class="btn" data-a="see">Verlos</button><button class="btn btn-primary" data-a="go">Cerrar igual <span class="hint">Enter</span></button>' });
+      FB.$('[data-a="see"]', d.el).addEventListener("click", function () { d.close(); seeUnseen(); });
+      FB.$('[data-a="go"]', d.el).addEventListener("click", function () { d.close(); S.warned = true; close(); });
+      return;
+    }
     if (race) { FB.dialog({ size: "sm", icon: "info", title: "Ya se cerró", body: '<p class="t-body" style="margin:0">Marcos Paz cerró este conteo hace un momento. Se aplicó una sola vez: no hace falta hacer nada.</p>', foot: '<span class="spacer"></span><a class="btn btn-primary" href="../count-history/index.html?k=k13">Ver el conteo cerrado</a>' }); return; }
     var steps = ["Aplicando 1 de " + (diffs.length + zeros()) + "…", "Aplicando " + Math.ceil((diffs.length + zeros()) / 2) + " de " + (diffs.length + zeros()) + "…", "Anotando las anomalías…"], i = 0;
     b.disabled = true;
@@ -82,6 +92,12 @@
       if (closeMode === "fail") { S.err = true; renderFoot(); return; }
       S.done = true; render();
     }, 420);
+  }
+  function seeUnseen() {
+    var u = unseen()[0]; if (!u) return;
+    var tr = $('tr[data-nc="' + u.id + '"]'); if (!tr) return;
+    tr.scrollIntoView({ block: "center", behavior: "smooth" }); FB.mark(tr);
+    unseen().forEach(function (p) { var r = $('tr[data-nc="' + p.id + '"]'); if (r) r.classList.add("is-unseen"); });
   }
   function renderDone() {
     var z = zeros(), changed = diffs.length + z + first.length, anomalies = diffs.filter(big).length + FOUND.length;
@@ -98,6 +114,7 @@
     window.addEventListener("keydown", function (e) {
       if (FB.top() || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
       var m = FB.marked(); if (!m || !m.dataset.nc) return;
+      S.seen[m.dataset.nc] = 1;
       e.preventDefault(); choose(m.dataset.nc, e.key === "ArrowRight" ? "zero" : "skip");
     }, true);
     D.urlState("rv-close", "Al cerrar", "close", [["ok", "Sale bien"], ["fail", "Falla: no cambia nada"]]);

@@ -85,7 +85,10 @@
   }
 
   /* ---------------- La tarjeta (R3 a R5) ---------------- */
-  function mayCut(p) { return D.viewerCan("cutSessions") && !D.hasMoreThanViewer(p); }
+  // 02 · R7.11: al único Superadministrador activo nadie le corta sesiones, le quita el celular ni lo da de baja
+  function soleSuper(p) { return p.roles.indexOf("superadmin") >= 0 && p.status !== "off" && D.PEOPLE.filter(function (x) { return x.status !== "off" && x.roles.indexOf("superadmin") >= 0; }).length === 1; }
+  var SOLE_WHY = "Es el único que puede cargar la clave de la IA y el certificado de ARCA";
+  function mayCut(p) { return D.viewerCan("cutSessions") && !D.hasMoreThanViewer(p) && !soleSuper(p); }
   function mayManage(p) { return D.viewerCan("managePeople") && !D.hasMoreThanViewer(p); }
   function phoneOf(p, s) { return s.phone ? p.phones.filter(function (x) { return x.id === s.phone; })[0] : null; }
   function howIcon(h) { return h === "huella" ? "fingerprint" : h === "código QR" ? "qr-code" : h === "sin conexión" ? "wifi-off" : "log-in"; }
@@ -110,14 +113,15 @@
     if (!p) { box.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("user-round", "icon-xl") + '</div><div class="t-section">Elegí a alguien de la lista</div><p>Su tarjeta muestra sus roles, sus sesiones abiertas y sus celulares con huella.</p></div>'; return; }
     var never = !p.last, off = p.status === "off", more = D.hasMoreThanViewer(p);
     var acts = [];
-    if (D.viewerCan("managePeople")) acts.push('<button class="btn sm btn-soft" data-act="rename" data-key="N">' + FB.icon("pencil", "icon-s") + "Cambiar el nombre</button>");
+    if (D.viewerCan("managePeople") && !more) acts.push('<button class="btn sm btn-soft" data-act="rename" data-key="N">' + FB.icon("pencil", "icon-s") + "Cambiar el nombre</button>");
     if (mayManage(p) && never) acts.push('<button class="btn sm btn-soft" data-act="email" data-key="O">' + FB.icon("mail", "icon-s") + "Cambiar el correo</button>");
     if (mayManage(p) && never) acts.push('<button class="btn sm btn-soft" data-act="delete" data-key="X">' + FB.icon("trash-2", "icon-s") + "Borrar</button>");
-    if (mayManage(p) && !off && !p.me) acts.push('<button class="btn sm btn-danger" data-act="deactivate" data-key="D">' + FB.icon("user-x", "icon-s") + "Dar de baja</button>");
+    if (mayManage(p) && !off && !p.me && !soleSuper(p)) acts.push('<button class="btn sm btn-danger" data-act="deactivate" data-key="D">' + FB.icon("user-x", "icon-s") + "Dar de baja</button>");
     if (mayManage(p) && off) acts.push('<button class="btn sm btn-dark" data-act="reactivate" data-key="D">' + FB.icon("user-check", "icon-s") + "Dar de alta</button>");
 
     var notes = [];
-    if (more) notes.push('<div class="notice info">' + FB.icon("shield-check", "icon") + '<span class="grow">' + FB.esc(D.displayName(p)) + " tiene permisos que vos no tenés: no le podés cambiar el correo, darla de baja ni cortarle sesiones. El nombre, sí.</span></div>");
+    if (more) notes.push('<div class="notice info">' + FB.icon("shield-check", "icon") + '<span class="grow">' + FB.esc(D.displayName(p)) + " tiene permisos que vos no tenés: no le podés cambiar el nombre ni el correo, darla de baja ni cortarle sesiones.</span></div>");
+    if (soleSuper(p) && !more) notes.push('<div class="notice info">' + FB.icon("shield-check", "icon") + '<span class="grow">No se le cortan las sesiones, no se le quita el celular ni se da de baja: ' + SOLE_WHY.charAt(0).toLowerCase() + SOLE_WHY.slice(1) + '. Para hacerlo, primero dale el rol a otra persona.</span></div>');
     if (off) notes.push('<div class="notice">' + FB.icon("user-x", "icon") + '<span class="grow">Dada de baja el ' + p.offSince + ": no entra, ve el mismo mensaje que una cuenta no autorizada. Conserva sus roles y vuelve con ellos si la das de alta; sus celulares con huella, no.</span></div>");
     if (never && !off) notes.push('<div class="notice urgent">' + FB.icon("clock", "icon") + '<span class="grow">Todavía no entró. Mientras tanto se le puede cambiar el correo, o borrarla si fue un alta equivocada. Avisale por fuera: no le llega ningún correo.</span></div>');
     if (p.me && D.viewerCan("managePeople")) notes.push('<div class="t-detail">' + FB.icon("info", "icon-s") + " A vos mismo no te podés dar de baja: lo tiene que hacer otra persona.</div>");
@@ -295,7 +299,7 @@
   function del(p) {
     var i = D.PEOPLE.indexOf(p), row = $('.p-row[data-id="' + p.id + '"]');
     if (row) row.classList.add("leave-row");
-    setTimeout(function () { D.PEOPLE.splice(i, 1); S.open = ordered()[0].id; refresh(); select(S.open); FB.toast("Borraste el alta de " + FB.esc(p.email) + ": ese correo ya no entra", { ok: true }); }, 200);
+    setTimeout(function () { D.PEOPLE.splice(i, 1); S.open = ordered()[0].id; refresh(); select(S.open); FB.toast("Borraste el alta de " + FB.esc(p.email) + ": ese correo ya no entra", { ok: true, undo: function () { D.PEOPLE.splice(i, 0, p); S.open = p.id; refresh(); select(p.id); FB.toast("Volvió el alta de " + FB.esc(p.email), { ok: true }); } }); }, 200);   // 02 · R3.7
   }
   function deactivate(p) {
     var d = FB.dialog({ size: "", icon: "user-x", tone: "error", title: "¿Dar de baja a " + FB.esc(D.displayName(p)) + "?", subtitle: "La saca de todo, desde su próximo pedido",

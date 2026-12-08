@@ -294,6 +294,8 @@
   }
   function renderFicha() {
     var p = S.sel && P(S.sel), body = $(".ficha-body"), foot = $(".ficha-foot");
+    // El «…» de la ficha (00 · R2.14): solo con un producto elegido; sin él, Alt + . abre el de la pantalla
+    var fi0 = $(".ficha"); if (fi0) { if (p) { fi0.setAttribute("data-dots-card", ""); fi0.setAttribute("data-dots-rows", ""); } else { fi0.removeAttribute("data-dots-card"); FB.$$('.dots[data-dots="card"]', fi0).forEach(function (x) { x.parentNode.removeChild(x); }); } if (FB.refreshDots) FB.refreshDots(); }
     if (!p) {
       body.innerHTML = '<div class="empty ficha-empty"><div class="badge">' + FB.icon("package", "icon-xl") + '</div><div class="t-section">Elegí un producto</div><p>Con ↑ ↓ desde la búsqueda o tocándolo en la lista. Acá se ve su precio' + (FB.can("costs") ? ", su costo y de dónde sale," : "") + " su stock y sus datos.</p></div>";
       foot.hidden = true; renderStrip(); return;

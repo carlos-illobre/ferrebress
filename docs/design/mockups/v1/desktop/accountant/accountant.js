@@ -50,7 +50,7 @@
 
   B.explainer("vat-account", function () {
     var A = calc();
-    return { title: "La cuenta aproximada", lines: [["IVA de las ventas", B.money2(A.st.vat)], ["IVA de las compras", "− " + B.money2(A.bt.vat)]], total: [A.diff >= 0 ? "A pagar, aproximado" : "A favor, aproximado", B.money2(Math.abs(A.diff))], note: "«Otros impuestos y percepciones» (" + B.money2(A.bt.other) + ") no entra en esta cuenta." };
+    return { title: "La cuenta aproximada", lines: [["IVA de las ventas", B.cents(A.st.vat)], ["IVA de las compras", "− " + B.cents(A.bt.vat)]], total: [A.diff >= 0 ? "A pagar, aproximado" : "A favor, aproximado", B.cents(Math.abs(A.diff))], note: "«Otros impuestos y percepciones» (" + B.cents(A.bt.other) + ") no entra en esta cuenta." };
   });
   function calc() {
     var f = factor(month);

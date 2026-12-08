@@ -9,7 +9,7 @@
     var P = D.P, s = D.sales, out = [];
     var when = { today: "Hoy", week: "Esta semana", month: "Este mes", year: "Este año" }[P.id] || "Del " + P.label;
     var ch = D.salesPrev && D.salesPrev.total ? (s.total - D.salesPrev.total) / D.salesPrev.total : null;
-    out.push(when + " se vendieron " + FB.money(s.total) + (ch == null ? "." : ", un " + B.pct(Math.abs(ch)) + (ch >= 0 ? " más" : " menos") + " que " + (P.id === "today" ? "ayer" : P.id === "year" ? "el año pasado a esta altura" : P.id === "range" ? "en los días anteriores" : "en los mismos días " + (P.id === "week" ? "de la semana pasada" : "del mes pasado")) + "."));
+    out.push(when + " se vendieron " + FB.money(s.total) + (ch == null ? "." : ", un " + B.pct(Math.abs(ch)) + (ch >= 0 ? " más" : " menos") + " que " + (P.id === "today" ? "ayer hasta las " + B.stamp : P.id === "year" ? "el año pasado a esta altura" : P.id === "range" ? "en los días anteriores" : "en los mismos días " + (P.id === "week" ? "de la semana pasada" : "del mes pasado")) + "."));
     var top = D.byMedium.slice().sort(function (a, b) { return b.total - a.total; })[0];
     out.push("El medio más usado fue " + (top.name === "Efectivo" ? "el efectivo" : top.name.toLowerCase()) + ": " + B.pct(top.total / s.total, 0) + " de lo vendido.");
     var best = D.ranking.slice().sort(function (a, b) { return b.units - a.units; })[0];
@@ -27,16 +27,16 @@
   B.explainer("count", function (D) { return { title: "Cantidad de ventas", lines: [["Ventas cobradas", String(D.sales.count + 3)], ["Anuladas", "− 3"]], total: ["Ventas", String(D.sales.count)] }; });
   B.explainer("avg", function (D) { return { title: "Promedio por venta", lines: [["Total vendido", FB.money(D.sales.total)], ["Dividido ventas", String(D.sales.count)]], total: ["Promedio", FB.money(D.sales.avg)] }; });
   B.explainer("gross", function (D) {
-    return { title: "Ganancia bruta", lines: [["Vendido sin IVA, con costo", B.money2(D.profit.base)], ["Costo de lo vendido", "− " + B.money2(D.profit.cost)]], total: ["Ganancia bruta", B.money2(D.profit.gross)], note: "Con el costo guardado en cada renglón al vender. Lo vendido sin costo (" + FB.money(D.noCost) + ") va aparte." };
+    return { title: "Ganancia bruta", lines: [["Vendido sin IVA, con costo", B.cents(D.profit.base)], ["Costo de lo vendido", "− " + B.cents(D.profit.cost)]], total: ["Ganancia bruta", B.cents(D.profit.gross)], note: "Con el costo guardado en cada renglón al vender. Lo vendido sin costo (" + FB.money(D.noCost) + ") va aparte." };
   });
   B.explainer("result", function (D) {
-    return { title: "Resultado", lines: [["Ganancia bruta", B.money2(D.profit.gross)], ["Gastos del período", "− " + B.money2(D.expenses)]], total: ["Resultado", B.money2(D.result)], note: "Los retiros del dueño (" + FB.money(D.ownerWithdrawals) + ") no restan: van aparte." };
+    return { title: "Resultado", lines: [["Ganancia bruta", B.cents(D.profit.gross)], ["Gastos del período", "− " + B.cents(D.expenses)]], total: ["Resultado", B.cents(D.result)], note: "Los retiros del dueño (" + FB.money(D.ownerWithdrawals) + ") no restan: van aparte." };
   });
   B.explainer("expenses", function (D) {
     var caja = B.expensesIn(D.P.from, D.P.to).filter(function (e) { return e.cash && !e.voided; }).reduce(function (a, e) { return a + e.amount; }, 0);
-    return { title: "Gastos del período", lines: [["Cargados en Gastos", B.money2(D.expenses - caja)], ["De la caja", B.money2(caja)]], total: ["Gastos", B.money2(D.expenses)], note: "Sin los anulados." };
+    return { title: "Gastos del período", lines: [["Cargados en Gastos", B.cents(D.expenses - caja)], ["De la caja", B.cents(caja)]], total: ["Gastos", B.cents(D.expenses)], note: "Sin los anulados." };
   });
-  B.explainer("invested", function (D) { return { title: "Dinero invertido", lines: [["Productos contados", String(D.invested.products)], ["Cantidad × costo de la lista vigente, sin IVA", B.money2(D.invested.total)]], total: ["Dinero invertido", B.money2(D.invested.total)], note: D.invested.uncounted + " productos «sin contar» quedan afuera." }; });
+  B.explainer("invested", function (D) { return { title: "Dinero invertido", lines: [["Productos contados", String(D.invested.products)], ["Cantidad × costo de la lista vigente, sin IVA", B.cents(D.invested.total)]], total: ["Dinero invertido", B.cents(D.invested.total)], note: D.invested.uncounted + " productos «sin contar» quedan afuera." }; });
   B.explainer("debt", function (D) { return { title: "Deuda con proveedores", lines: D.debt.filter(function (r) { return r.debt; }).map(function (r) { return [r.name, FB.money(r.debt)]; }), total: ["Deuda a hoy", FB.money(B.sum(D.debt, "debt"))], note: "El saldo a favor (" + FB.money(B.sum(D.debt, "credit")) + ") va aparte: no se resta." }; });
   B.explainer("d7", function (D) { return { title: "Vence en los próximos 7 días", lines: D.debt.filter(function (r) { return r.d7; }).map(function (r) { return [r.name, FB.money(r.d7)]; }), total: ["Vence en 7 días", FB.money(B.sum(D.debt, "d7"))], note: "Lo ya vencido (" + FB.money(B.sum(D.debt, "overdue")) + ") va aparte, en Compras." }; });
   B.explainer("owe", function (D) { return { title: "Lo que deben los clientes", lines: [["Al día", FB.money(D.customers.owe - D.customers.late)], ["Atrasado", FB.money(D.customers.late)]], total: ["Deben", FB.money(D.customers.owe)], note: "De 23 clientes con cuenta corriente." }; });

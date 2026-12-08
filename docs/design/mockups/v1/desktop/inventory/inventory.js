@@ -20,7 +20,7 @@
   ].map(function (r) { r.value = Math.round(r.u * r.cost * 100) / 100; return r; }).sort(function (a, b) { return b.value - a.value; });
   var shown = 8;
 
-  B.explainer("inv-total", function (D) { return { title: "Dinero invertido", lines: [["Productos contados", FB.thousands(D.invested.products)], ["Cada uno: cantidad × costo de la lista vigente, sin IVA", ""]], total: ["Dinero invertido", B.money2(D.invested.total)], note: D.invested.uncounted + " productos «sin contar» no se suman. Los fallados no son stock." }; });
+  B.explainer("inv-total", function (D) { return { title: "Dinero invertido", lines: [["Productos contados", FB.thousands(D.invested.products)], ["Cada uno: cantidad × costo de la lista vigente, sin IVA", ""]], total: ["Dinero invertido", B.cents(D.invested.total)], note: D.invested.uncounted + " productos «sin contar» no se suman. Los fallados no son stock." }; });
 
   function lastSale(s) { return s === "Nunca" ? '<span class="t-muted">Nunca se vendió</span>' : B.fmtDate(s) + "/" + s.slice(2, 4) + ' <span class="t-detail" style="display:inline">· hace ' + Math.round((new Date(2026, 11, 8) - B.parse(s)) / 864e5) + " días</span>"; }
 

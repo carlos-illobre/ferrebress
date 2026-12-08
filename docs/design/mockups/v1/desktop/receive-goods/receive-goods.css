@@ -58,3 +58,8 @@
 .rg-foot .card-body { padding: 10px 16px; }
 .rg .card { overflow: visible; }
 .rg-top.one { grid-template-columns: minmax(0, 640px); }
+
+/* 11: el precio comparado con la lista, en el detalle del total */
+.rg-cmp { margin: 2px 0 6px; }
+.rg-cmp summary { cursor: pointer; font-size: 13px; }
+.rg-cmp .acc-line { font-size: 13px; }

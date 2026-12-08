@@ -257,12 +257,19 @@
 
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$;
-    var opts = CHAPTERS.map(function (c) { return '<optgroup label="' + c + '"><option value="c:' + c + '">Todo «' + c + "»</option>" + ALL_TYPES_BY_CHAPTER[c].map(function (n) { return '<option value="' + n + '">' + n + "</option>"; }).join("") + "</optgroup>"; }).join("");
+    // 06 · pantalla 2: primero el capítulo y después su tipo, porque son más de 30 (R9.8)
+    var chOpts = CHAPTERS.map(function (c) { return '<option value="' + c + '">' + c + "</option>"; }).join("");
     $(".anomalies").innerHTML = '<div class="split"><div class="list-col"><div class="an-filters">' +
       '<div class="chips" role="radiogroup" aria-label="Estado"><button class="chip st-chip" data-st="open" data-key="1">Abiertas <span class="n">0</span></button><button class="chip st-chip" data-st="reviewed" data-key="2">Revisadas <span class="n">0</span></button><button class="chip st-chip" data-st="closed" data-key="3">Cerradas <span class="n">0</span></button></div>' +
-      '<div class="field" style="margin-left:auto;flex-direction:row;display:flex;align-items:center;gap:8px"><label for="an-type" style="font-size:13px">Tipo</label><select class="select" id="an-type" data-key="T" style="width:280px;height:36px;font-size:14px"><option value="">Todos los tipos</option>' + opts + "</select></div></div>" +
+      '<div class="field" style="margin-left:auto;flex-direction:row;display:flex;align-items:center;gap:8px"><label for="an-chapter" style="font-size:13px">Capítulo</label><select class="select" id="an-chapter" data-key="T" style="width:200px;height:36px;font-size:14px"><option value="">Todos</option>' + chOpts + '</select><label for="an-type" style="font-size:13px">Tipo</label><select class="select" id="an-type" style="width:250px;height:36px;font-size:14px" disabled><option value="">Elegí antes el capítulo</option></select></div></div>' +
       '<div class="table-wrap an-wrap"></div></div><aside class="detail-pane" aria-live="polite"></aside></div>';
     $$(".st-chip").forEach(function (c) { c.addEventListener("click", function () { S.state = c.dataset.st; S.selected = null; render(); }); });
+    $("#an-chapter").addEventListener("change", function () {
+      var c = this.value, t = $("#an-type");
+      t.disabled = !c;
+      t.innerHTML = c ? '<option value="c:' + c + '">Todos los de «' + c + "»</option>" + ALL_TYPES_BY_CHAPTER[c].map(function (n) { return '<option value="' + n + '">' + n + "</option>"; }).join("") : '<option value="">Elegí antes el capítulo</option>';
+      S.type = c ? "c:" + c : ""; S.selected = null; render();
+    });
     $("#an-type").addEventListener("change", function () { S.type = this.value; S.selected = null; render(); });
     $(".an-wrap").addEventListener("click", function (e) { if (e.target.closest("a")) return; var tr = e.target.closest("tr[data-id]"); if (!tr) return; S.selected = tr.dataset.id; $$(".an-wrap tr").forEach(function (r) { r.classList.toggle("is-open", r === tr); }); renderDetail(true); FB.mark(tr, ctx); document.body.classList.add("mouse-mode"); });
     var ctx = FB.list($(".an-wrap"), { rows: "tr[data-row]", onEnter: function (el) { var a = LIST.filter(function (x) { return x.id === el.dataset.id; })[0]; if (a && a.type === "offline" && a.state === "open") openBatch(a); else { var n = $("#an-note"); if (n) n.focus(); } } });

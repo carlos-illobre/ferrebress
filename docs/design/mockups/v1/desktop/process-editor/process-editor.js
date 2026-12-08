@@ -188,7 +188,7 @@
     h += '<div class="panel"><div class="panel-title">' + FB.icon(s.kind === "decision" ? "diamond" : "square", "icon-s") + (s.kind === "decision" ? "La decisión elegida" : "El paso elegido") + '</div>' +
       '<div class="field"><label for="ed-text">' + (s.kind === "decision" ? "La pregunta" : "Qué se hace") + ' <span class="n' + (len > lim ? " is-over" : "") + '">' + len + " de " + lim + '</span></label><input class="input' + (len > lim ? " is-invalid" : "") + '" id="ed-text" value="' + esc(s.text) + '" placeholder="' + (s.kind === "decision" ? "¿Hay conexión?" : "Buscar el producto") + '" autocomplete="off"><div class="err-text"></div></div>';
     if (s.kind === "step") {
-      h += '<div class="field"><label for="ed-who">Quién lo hace <span class="n">hasta 30 letras</span></label><input class="input" id="ed-who" list="ed-roles" value="' + esc(s.who) + '" placeholder="Quien atiende" autocomplete="off"><span class="t-detail">Un rol o un puesto, nunca el nombre de una persona.</span><datalist id="ed-roles">' + used.map(function (u) { return '<option value="' + esc(u) + '">'; }).join("") + "</datalist>" +
+      h += '<div class="field"><label for="ed-who">Quién lo hace <span class="n">hasta 30 letras</span></label><input class="input" id="ed-who" list="ed-roles" value="' + esc(s.who) + '" placeholder="Quien atiende" autocomplete="off"><span class="t-detail">Un rol o un puesto, nunca el nombre de una persona. Hasta cinco por dibujo, uno por color' + (used.length >= 5 ? ": ya están los cinco" : "") + '.</span><datalist id="ed-roles">' + used.map(function (u) { return '<option value="' + esc(u) + '">'; }).join("") + "</datalist>" +
         (used.length ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">' + used.map(function (u) { return '<button class="chip" style="height:28px;font-size:13px" data-who="' + esc(u) + '">' + esc(u) + "</button>"; }).join("") + "</div>" : "") + "</div>" +
         '<div class="field"><label for="ed-next">Sigue</label><select class="select" id="ed-next">' + targets(s.next, s) + "</select></div>";
     } else {
@@ -311,7 +311,11 @@
         if (v.length > 80) { t.classList.add("is-invalid"); $(".err-text", t.parentNode).innerHTML = '<span class="error-text">' + FB.icon("circle-alert", "icon-s") + "Hasta 80 letras: van " + v.length + ". No se guardó</span>"; return; }
         change(function () { s.text = v; });
       }
-      if (t.id === "ed-who") { var w = t.value.trim(); if (w.length > 30) { t.classList.add("is-invalid"); FB.toast("Quién lo hace va hasta 30 letras: van " + w.length, { icon: "circle-alert" }); return; } change(function () { s.who = w; }); }
+      if (t.id === "ed-who") { var w = t.value.trim(); if (w.length > 30) { t.classList.add("is-invalid"); FB.toast("Quién lo hace va hasta 30 letras: van " + w.length, { icon: "circle-alert" }); return; }
+        // 17: hay cinco colores, así que un dibujo tiene como mucho cinco roles; el sexto no se puede elegir
+        var roles5 = []; G.forEach(function (n) { if (n !== s && n.who && roles5.indexOf(n.who) < 0) roles5.push(n.who); });
+        if (w && roles5.indexOf(w) < 0 && roles5.length >= 5) { t.classList.add("is-invalid"); t.value = s.who; FB.toast("Ya participan cinco roles, uno por color: elegí uno de ellos", { icon: "circle-alert" }); return; }
+        change(function () { s.who = w; }); }
       if (t.id === "ed-next") change(function () { s.next = t.value || null; });
       if (t.dataset.ans !== undefined) { var l = t.value.trim(); if (l.length > 30) { t.classList.add("is-invalid"); FB.toast("Cada respuesta va hasta 30 letras: van " + l.length, { icon: "circle-alert" }); return; } change(function () { s.answers[+t.dataset.ans].label = l; }); }
       if (t.dataset.ansTo !== undefined) change(function () { s.answers[+t.dataset.ansTo].to = t.value || null; });

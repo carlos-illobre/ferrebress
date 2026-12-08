@@ -85,7 +85,7 @@
     var p = B.period, cur, prev, year, f, fp, fy, name;
     if (p === "today") {
       cur = [TODAY, TODAY]; prev = [d(2026, 11, 7), d(2026, 11, 7)]; year = [d(2025, 11, 8), d(2025, 11, 8)];
-      f = 0.052; fp = 0.142; fy = 0.096; name = "Hoy";
+      f = 0.052; fp = 0.047; fy = 0.041; name = "Hoy";   // 14 · R10.2: contra ayer y el mismo día del año pasado, hasta la misma hora
     } else if (p === "week") {
       cur = [d(2026, 11, 7), TODAY]; prev = [d(2026, 10, 30), d(2026, 11, 1)]; year = [d(2025, 11, 8), d(2025, 11, 9)];
       f = 0.19; fp = 0.252; fy = 0.168; name = "Esta semana";
@@ -105,10 +105,10 @@
     return {
       id: p, name: name, cur: cur, f: f, fp: fp, fy: fy, sameAsYear: sameAsYear,
       label: p === "today" ? "hoy, " + fmtRange(cur[0], cur[1]) : p === "year" ? "este año, del 1 de enero a hoy" : fmtRange(cur[0], cur[1]),
-      prevLabel: p === "today" ? "ayer entero" : fmtRange(prev[0], prev[1], p === "year"),
-      yearLabel: fmtRange(year[0], year[1], true),
-      prevShort: p === "today" ? "ayer entero" : p === "year" ? "2025 a esta altura" : fmtShort(prev[0], prev[1]),
-      yearShort: fmtShort(year[0], year[1], true),
+      prevLabel: p === "today" ? "ayer, " + fmtRange(prev[0], prev[1]) + ", hasta las " + B.stamp : fmtRange(prev[0], prev[1], p === "year"),
+      yearLabel: fmtRange(year[0], year[1], true) + (p === "today" ? ", hasta las " + B.stamp : ""),
+      prevShort: p === "today" ? "ayer hasta las " + B.stamp : p === "year" ? "2025 a esta altura" : fmtShort(prev[0], prev[1]),
+      yearShort: fmtShort(year[0], year[1], true) + (p === "today" ? " hasta las " + B.stamp : ""),
       from: iso(cur[0]), to: iso(cur[1]), prevFrom: iso(prev[0]), prevTo: iso(prev[1]), yearFrom: iso(year[0]), yearTo: iso(year[1]),
       unfinished: p !== "range"
     };
@@ -126,7 +126,10 @@
   }
   B.split = split;
   B.pct = function (x, dec) { return (x * 100).toFixed(dec == null ? 1 : dec).replace(".", ",").replace(/,0$/, "") + " %"; };
-  B.money2 = function (n) { return FB.money(n, { decimals: 2 }); };
+  // 00 · R8.2: las tablas de totales del negocio van en pesos enteros en pantalla (la planilla lleva los centavos);
+  // las cuentas que se abren al tocar un número, con centavos (B.cents)
+  B.money2 = function (n) { return FB.money(Math.round(n)); };
+  B.cents = function (n) { return FB.money(n, { decimals: 2 }); };
   B.moneyHtml2 = function (n) { return FB.moneyHtml(n, { decimals: 2 }); };
 
   /* ---------------- Los datos de mentira ---------------- */
@@ -357,10 +360,12 @@
     var P = periodInfo();
     var seg = [["today", "Hoy", "1"], ["week", "Esta semana", "2"], ["month", "Este mes", "3"], ["year", "Este año", "4"], ["range", "Rango…", "5"]];
     var left;
+    var order = ["today", "week", "month", "year"], nextP = order[(order.indexOf(P.id) + 1) % order.length];
     if (opts.fixed) left = '<span class="fixed-note">' + FB.icon("calendar", "icon-s") + opts.fixed + "</span>";
     else if (opts.month) left = typeof opts.month === "function" ? opts.month() : opts.month;
+    // Una letra fija para el período (14, teclado): Alt + P pasa al siguiente (Hoy → semana → mes → año)
     else left = '<div class="segmented" role="radiogroup" aria-label="Período">' + seg.map(function (s) {
-      return '<button data-period="' + s[0] + '" data-key="' + s[2] + '" class="' + (P.id === s[0] ? "is-selected" : "") + '">' + (s[0] === "range" && P.id === "range" ? FB.icon("calendar", "icon-s") + fmtRange(P.cur[0], P.cur[1]) : s[1]) + "</button>";
+      return '<button data-period="' + s[0] + '"' + (s[0] === nextP ? ' data-key="P" data-dots-label="Período siguiente"' : "") + ' class="' + (P.id === s[0] ? "is-selected" : "") + '">' + (s[0] === "range" && P.id === "range" ? FB.icon("calendar", "icon-s") + fmtRange(P.cur[0], P.cur[1]) : s[1]) + "</button>";
     }).join("") + "</div>" +
       '<span class="against">' + (P.id === "range" ? "" : "<b>" + cap(P.label) + "</b> · ") + "contra " + P.prevLabel + (P.sameAsYear ? "" : " y " + P.yearLabel) + (P.unfinished && P.id !== "today" && P.id !== "range" ? ", los mismos días" : "") + "</span>";
     var st = FB.$("[data-stamp]"); if (st) st.innerHTML = FB.icon("clock", "icon-s") + "Números de las " + B.stamp;

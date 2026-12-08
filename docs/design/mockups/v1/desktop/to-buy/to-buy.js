@@ -91,7 +91,7 @@
   function qtyCell(r) {
     var p = P(r.pid), str = r.qtyStr != null ? r.qtyStr : (r.qty ? String(r.qty).replace(".", ",") : "");
     return '<div class="qty' + (r.err ? " is-invalid" : "") + '" data-stop><input data-qty="' + r.i + '" inputmode="decimal" value="' + str + '" placeholder="0" aria-label="Cantidad a pedir"><span class="unit">' + p.unit + "</span></div>" +
-      (r.err ? '<div class="qty-error">' + r.err + "</div>" : p.box && r.qty ? '<div class="t-detail tb-box">' + (r.qty / p.box) + (r.qty / p.box === 1 ? " " + (p.boxName || "caja") : " " + (p.boxName ? p.boxName + "s" : "cajas")) + " de " + p.box + "</div>" : !r.qty && r.ordered ? '<div class="t-detail tb-box">ya está pedido</div>' : "");
+      (r.err ? '<div class="qty-error">' + r.err + "</div>" : r.rounded && r.rounded === r.qty ? '<div class="qty-warn">' + FB.icon("package", "icon-s") + "Viene de a " + p.box + ": quedan " + FB.thousands(r.qty) + "</div>" : p.box && r.qty ? '<div class="t-detail tb-box">' + (r.qty / p.box) + (r.qty / p.box === 1 ? " " + (p.boxName || "caja") : " " + (p.boxName ? p.boxName + "s" : "cajas")) + " de " + p.box + "</div>" : !r.qty && r.ordered ? '<div class="t-detail tb-box">ya está pedido</div>' : "");
   }
   function render() {
     var wrap = $("[data-wrap]"), rows = visibleRows(), gs = groups(rows);
@@ -171,7 +171,7 @@
     if (!String(val).trim()) { r.qty = 0; r.qtyStr = ""; r.checked = false; r.err = null; render(); return; }
     var res = D.parseQty(val, p.unit, { positive: true });
     if (res.error) { r.err = res.error.replace(/^.*mayor que 0.*$/, "Va una cantidad mayor que 0, o dejalo vacío para no pedirlo"); r.qtyStr = val; render(); var i = $('[data-qty="' + r.i + '"]'); if (i) i.focus(); return; }
-    r.qty = res.value; r.qtyStr = null; r.err = null; r.checked = true; render();
+    r.qty = boxUp(p, res.value); r.rounded = r.qty !== res.value ? r.qty : null; r.qtyStr = null; r.err = null; r.checked = true; render();   // 11 · R4.3
   }
   function rowMenu(r, anchor) {
     var p = P(r.pid), isNoSale = r.why.some(function (w) { return w[0] === "nosale"; });

@@ -564,3 +564,11 @@ body.motion-off .spinner { animation-duration: .8s !important; animation-iterati
 .wa-what { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--background); border: 1px solid var(--border); }
 .wa-preview { padding: 12px 14px; border-radius: 14px; background: #E7F6EC; border: 1px solid #CDEBD6; color: #1E4D30; font-size: 14px; line-height: 20px; }
 .wa-msg { white-space: pre-wrap; font-weight: 600; }
+
+/* El «…» (00 · R2.14, R2.15): el de la pantalla va en la cabecera; el de una ficha, arriba a la derecha.
+   Con Alt apretado, el que abriría Alt + . muestra el punto. */
+.dots { flex: none; }
+.dots-corner { position: absolute; top: 10px; right: 10px; z-index: 2; }
+body.show-keys .shows-dot { position: relative; }
+body.show-keys .shows-dot::after { content: "."; position: absolute; right: -6px; top: -6px; display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong, var(--border)); color: var(--ink); font: 800 14px/1 var(--font); box-shadow: 0 1px 2px rgba(0,0,0,.08); animation: key-in var(--time-micro) var(--ease); }
+.dots-menu .menu-item .key { margin-left: auto; }

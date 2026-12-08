@@ -8,8 +8,9 @@
 3. Elegí cualquiera, por ejemplo **Versión 1 · 10 · Vender → Vender**. Desde ahí se navega como en
    la aplicación: el menú de la izquierda, las pestañas y **Más**. No hace falta volver al visor.
    «Abrir sola» la abre en una pestaña entera, que se ve mejor.
-4. Todo se usa con el teclado. Apretá **Alt** para ver las letras de cada botón; **Alt 0** pasa al
-   menú.
+4. Todo se usa con el teclado. Apretá **Alt** para ver las letras fijas de la pantalla (ocho como
+   mucho); lo demás está en el **«…»** del renglón, de la ficha o de la pantalla, que abre
+   **Alt + .**. **Alt 0** pasa al menú.
 5. Abajo a la derecha, **«Estados»** cambia lo que muestra la pantalla:
    - **Quién entró:** el Administrador o el Vendedor. Con el Vendedor se ve qué esconde cada permiso.
    - La conexión, el vínculo con el celular y el ambiente de prueba.
@@ -48,6 +49,10 @@ Dos reglas pedían cosas que no podían ir juntas. Carlos aceptó las ocho propu
   tostada.
 
 ## Opiniones de diseño
+
+Carlos aceptó todas: las reglas ya las dicen y la maqueta de la versión 1 ya las muestra. La única
+que no va es la del recargo, en Vender: la anulé, porque Carlos ya había decidido que el total con
+recargo se redondea al paso (10 · R5.5), y eso resuelve lo mismo.
 
 ### 00 · La aplicación
 
@@ -104,10 +109,13 @@ Dos reglas pedían cosas que no podían ir juntas. Carlos aceptó las ocho propu
 
 ### 10 · Vender
 
-- **El recargo por medio se aplica antes del redondeo (R5.5 y R3.8),** así que el total deja de ser
-  redondo al elegir Débito. *Propuesta:* redondear el recargo aparte.
+- ~~**El recargo por medio se aplica antes del redondeo (R5.5 y R3.8),** así que el total deja de ser
+  redondo al elegir Débito. *Propuesta:* redondear el recargo aparte.~~ *Anulada:* Carlos ya decidió
+  redondear el total con recargo al paso.
 - **Corregir una venta solo con la caja abierta (R14.2)** deja a la persona sin el botón apenas
-  cierra la caja. *Propuesta:* permitirlo hasta el día siguiente con «Anular ventas».
+  cierra la caja. *Propuesta:* permitirlo hasta el día siguiente con «Anular ventas». *Decisión de
+  Carlos:* queda como está, porque la caja cerrada no se toca y lo que falte se arregla con una
+  devolución.
 - **Pasar un presupuesto o un pedido a venta lleva a Vender** y saca a la persona de la lista.
   *Propuesta:* cobrar en el lugar, con el diálogo de Cobrar.
 - **Lo que no se vendió agrupa solo por el texto:** «tarugo nylon 12» y «tarugo de nylon 12 mm» son

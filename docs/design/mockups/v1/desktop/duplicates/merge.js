@@ -83,7 +83,8 @@
     function foot() {
       var b = blocked(), r = result();
       if (b) return '<div class="mg-blocked">' + FB.icon(b.wait ? "hourglass" : "ban", "icon") + "<span>" + b.text + (b.links ? ' <a class="link" href="../products/index.html?p=' + A.id + '">Ficha de «' + FB.esc(A.desc) + '»</a> · <a class="link" href="../products/index.html?p=' + B.id + '">Ficha de «' + FB.esc(B.desc) + "»</a>" : "") + '</span></div><button class="btn btn-plain" data-close>Volver <span class="hint">Esc</span></button>';
-      return '<button class="btn btn-plain" data-close>Volver sin unir <span class="hint">Esc</span></button><span class="spacer"></span><button class="btn btn-primary" data-a="merge">' + FB.icon("merge", "icon-s") + "Unir: queda " + FB.esc(shortName(main.desc)) + ", " + stockPhrase(r) + ' <span class="hint">Enter</span></button>';
+      // 07 · R12: «Unir en este», con lo que queda escrito arriba del botón (un nombre largo no lo rompe)
+      return '<button class="btn btn-plain" data-close>Volver sin unir <span class="hint">Esc</span></button><span class="spacer"></span><span class="t-detail mg-keeps" style="max-width:420px;text-align:right">Queda ' + FB.esc(main.desc) + ", " + stockPhrase(r) + '</span><button class="btn btn-primary" data-a="merge">' + FB.icon("merge", "icon-s") + 'Unir en este <span class="hint">Enter</span></button>';
     }
     function shortName(s) { return s.length > 34 ? s.slice(0, 32).trim() + "…" : s; }
     var d = FB.dialog({ size: "xl", icon: "merge", title: "Unir", subtitle: "Elegí cuál es el principal: quedan sus datos. Se cambia con un toque hasta unir.", body: "", foot: " ", onClose: function (why) { if (why && o.onCancel) o.onCancel(); } });

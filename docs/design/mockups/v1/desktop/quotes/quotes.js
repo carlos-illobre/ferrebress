@@ -108,7 +108,8 @@
       '<div class="ln tot"><span>Total del presupuesto</span><span class="v num">' + FB.money(x.total) + "</span></div>" +
       (expired && todayTotal !== x.sum ? '<div class="ln"><span>Con los precios de hoy, sin redondear</span><span class="v num explain" data-a="today">' + FB.money(todayTotal) + "</span></div>" : "") + "</div>";
     var acts = [];
-    if (!conv) acts.push('<button class="btn btn-primary sm" data-a="convert" data-key="V">' + FB.icon("shopping-cart", "icon-s") + "Convertir en venta</button>");
+    if (!conv) acts.push('<button class="btn btn-primary sm" data-a="convert" data-key="V">' + FB.icon("banknote", "icon-s") + "Cobrar</button>");
+    if (!conv) acts.push('<button class="btn sm" data-a="to-sale">' + FB.icon("shopping-cart", "icon-s") + "Llevar a Vender</button>");
     acts.push('<button class="btn sm" data-a="send" data-key="W">' + FB.icon("message-circle", "icon-s") + "Mandar</button>");
     acts.push('<button class="btn sm" data-a="pdf" data-key="D">' + FB.icon("download", "icon-s") + "Bajar el PDF</button>");
     if (x.state === "vigente") acts.push('<button class="btn sm" data-a="edit" data-key="E">' + FB.icon("pencil", "icon-s") + "Editar</button>");
@@ -122,7 +123,17 @@
     FB.$$("[data-a]", box).forEach(function (b) { b.addEventListener("click", function () { act(b.dataset.a, x, b); }); });
   }
   function act(a, x, b) {
-    if (a === "convert") FB.busy(b, 500, null, function () { FB.toast("El presupuesto " + x.n + " pasó a Vender" + (x.state === "vencido" ? " con los precios de hoy" : " con sus precios") + ": quitá o cambiá lo que no lleve y cobrá", { ok: true, ms: 2500 }); setTimeout(function () { FB.go("sale"); }, 1200); });
+    // 10 · R17.8: se cobra ahí mismo, con Cobrar encima de la lista; «Llevar a Vender» para cambiarle algo antes
+    function toSale() { FB.toast("El presupuesto " + x.n + " pasó a Vender" + (x.state === "vencido" ? " con los precios de hoy" : " con sus precios") + ": quitá o cambiá lo que no lleve y cobrá", { ok: true, ms: 2500 }); setTimeout(function () { FB.go("sale"); }, 1200); }
+    if (a === "to-sale") toSale();
+    if (a === "convert") {
+      var expired = x.state === "vencido", tot = expired ? Math.round(x.lines.reduce(function (s, l) { return s + net(l, l.today); }, 0) / 100) * 100 : x.total;
+      var disc = x.adj.filter(function (q) { return q[1] < 0; }).reduce(function (s, q) { return s - q[1]; }, 0);
+      FB.openCharge({ mode: "sale", total: tot, totals: { count: x.lines.length, sum: expired ? tot : x.sum, td: expired ? 0 : disc, rounding: expired ? 0 : x.total - x.sum + disc }, totalDisc: (function () { var q = x.adj.filter(function (q) { return q[1] < 0; })[0]; return q ? (q[0].match(/[\d,]+/) || ["0"])[0] : 0; })(),
+        client: x.client && x.client.saved ? { name: x.client.name } : null, title: "Cobrar el presupuesto N.º " + x.n + (expired ? ", con los precios de hoy" : ""),
+        backLabel: "Volver a los presupuestos", extra: { label: "Llevar a Vender", key: "L", icon: "shopping-cart", fn: toSale },
+        onCharged: function () { x.state = "convertido"; x.sale = "08/12 · " + new Date().toTimeString().slice(0, 5); render(); open(x.n); FB.toast("Cobraste el presupuesto N.º " + x.n + ": quedó «Convertido»", { ok: true }); } });
+    }
     if (a === "edit") { FB.toast("Se abre en Vender y se guarda con el mismo número, N.º " + x.n, { icon: "pencil" }); setTimeout(function () { FB.go("sale"); }, 1200); }
     if (a === "pdf") FB.toast("Bajaste presupuesto_" + x.n + ".pdf · dice «No válido como factura»", { ok: true });
     if (a === "send") FB.openWhatsApp({ title: "Mandar el presupuesto", subtitle: "Por WhatsApp, con el enlace al PDF", icon: "file-text", phone: x.client ? x.client.phone : "", who: x.client ? x.client.name : "",

@@ -392,7 +392,7 @@
   /* ---------------- Las dos vistas de Caja ---------------- */
   C.topHtml = function (active, extra) {
     var canView = C.can("view");
-    return '<div class="cash-top">' + (canView ? '<div class="segmented" role="tablist"><button data-go="cash-register" class="' + (active === "open" ? "is-selected" : "") + '">' + FB.icon("banknote", "icon-s") + 'Caja abierta</button><button data-go="register-closings" class="' + (active === "closings" ? "is-selected" : "") + '">' + FB.icon("history", "icon-s") + "Cierres</button></div>" : "") + (extra || "") + "</div>";
+    return '<div class="cash-top">' + /* «Caja» y «Cierres» son las pestañas de la parte Caja (00 · R1.2) */ "" + (extra || "") + "</div>";
   };
   // ← → cambian entre la caja abierta y «Cierres» (pantalla 1, teclado)
   C.arrowSwitch = function (here) {
