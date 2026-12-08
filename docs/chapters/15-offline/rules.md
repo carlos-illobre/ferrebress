@@ -5,8 +5,7 @@ Atender sin internet. Tiene dos partes, que se construyen en dos etapas (roadmap
 conexión**: guardar lo que se hace, mandarlo al volver la conexión y las anomalías (secciones 4 a
 13). Entrar con conexión está en el [capítulo 01](../01-sign-in/rules.md).
 
-**Estado:** etapa a, aprobada. Etapa b: reglas y pantallas escritas (etapa 1); falta la revisión
-entre capítulos y la aprobación de Carlos.
+**Estado:** etapa a, aprobada. Etapa b: reglas y pantallas aprobadas (etapa 1).
 
 **La idea:** el sistema no frena, revisa. Sin conexión, el celular deja entrar a quien ya conoce;
 cuando vuelve la conexión, el servidor confirma la entrada, y si no la puede confirmar, la sesión

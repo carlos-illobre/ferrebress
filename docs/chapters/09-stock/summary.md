@@ -3,8 +3,7 @@
 Cuánto hay de cada producto, cómo se corrige a mano, lo fallado y la anomalía de lo que se vendió
 sin estar inventariado. Reglas completas en [rules.md](rules.md).
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
-de Carlos.
+**Estado:** reglas y pantallas aprobadas (etapa 1).
 
 ## Lo decidido hasta ahora
 

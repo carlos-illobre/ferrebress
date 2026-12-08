@@ -209,7 +209,28 @@ Una funcionalidad puede usar Claude, con una clave de API, cuando lo necesita o 
 verdad gracias a él. El analista lo propone al analizar cada capítulo, con qué gana el mostrador y
 cuánto costaría; decide Carlos. El gasto total tiene un tope por mes, en dólares, que fija
 Administración: al llegar al 80 % avisa; alcanzado el tope, lo que usa IA deja de usarla y avisa,
-hasta el mes siguiente. Nada del mostrador depende de ella para vender o cobrar (principio IV).
+hasta el mes siguiente.
+
+**La aplicación funciona entera sin IA:** la IA es una facilidad de uso, nunca el único camino. Todo
+lo que hace con IA se puede hacer también a mano, y nada del mostrador depende de ella para vender o
+cobrar (principio IV). Administración tiene un interruptor general, que prende o apaga toda la IA, y
+uno por cada funcionalidad que la usa; cada uno muestra cuánto lleva gastado y deja elegir con qué
+modelo trabaja. Apagada, la funcionalidad sigue andando por su camino sin IA.
+
+### XV. Se vende por módulos, y lo que no se paga no se instala
+
+La aplicación se va a vender a otras ferreterías por módulos: uno básico, con la gestión de stock, y
+complementos que cada cliente suma según lo que necesita.
+
+- **Cada complemento es un plugin.** El básico funciona completo sin ninguno y no sabe cuáles
+  existen: define los puntos donde un complemento se engancha (una opción del menú, una pantalla, un
+  permiso, un ajuste, un aviso de que algo pasó), y cada complemento se suma por ahí. Ningún módulo
+  importa el código de un complemento.
+- **Un complemento se instala; no se configura.** El que un cliente no pagó no está apagado en su
+  servidor: su código no está ahí. Lo que se le entrega a cada cliente se arma solo con los módulos
+  que pagó.
+
+Qué trae el básico y qué es cada complemento lo decide Carlos.
 
 ## Restricciones técnicas
 

@@ -5,8 +5,7 @@ mercadería, se cuenta. Sirven para explicarle cómo se trabaja a quien empieza 
 vea dónde se puede mejorar. Los dibuja y los cambia la ferretería, en un editor dentro de la
 aplicación.
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
-de Carlos.
+**Estado:** reglas y pantallas aprobadas (etapa 1).
 
 **Lo que no está acá, y por qué:**
 

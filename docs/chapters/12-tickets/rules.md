@@ -3,8 +3,7 @@
 Avisar desde la aplicación que algo anda mal o pedir una mejora, y seguir qué pasa con el aviso.
 Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
-de Carlos.
+**Estado:** reglas y pantallas aprobadas (etapa 1).
 
 **Lo que no está acá, y por qué:**
 

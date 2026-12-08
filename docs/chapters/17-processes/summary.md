@@ -3,8 +3,7 @@
 Los procesos del negocio, dibujados: cómo se vende, se cobra, se cierra la caja, se recibe, se cuenta.
 Reglas completas en [rules.md](rules.md).
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
-de Carlos.
+**Estado:** reglas y pantallas aprobadas (etapa 1).
 
 ## Lo decidido hasta ahora
 

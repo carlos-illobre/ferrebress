@@ -4,8 +4,7 @@ Los sectores del local y contar lo que hay en cada uno. Contar es lo que le pone
 primer número de stock y lo que después lo mantiene parecido al estante (09). Tiene que poder
 hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
-de Carlos.
+**Estado:** reglas y pantallas aprobadas (etapa 1).
 
 **Lo que no está acá, y por qué:**
 

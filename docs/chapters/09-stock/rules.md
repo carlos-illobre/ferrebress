@@ -4,8 +4,7 @@ Cuánto hay de cada producto, qué lo mueve, cómo se corrige a mano, lo fallado
 se vendió sin estar inventariado. El stock acompaña al mostrador y nunca lo frena: una venta se cobra
 aunque el sistema diga que no hay.
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
-de Carlos.
+**Estado:** reglas y pantallas aprobadas (etapa 1).
 
 **Lo que no está acá, y por qué:**
 

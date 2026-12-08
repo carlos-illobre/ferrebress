@@ -14,8 +14,7 @@ duplicados, la historia y buscar con una foto. Cada regla de la etapa c en una l
 [resumen](summary.md).
 
 **Estado:** a1, reglas aprobadas y programadas; a2, las [pantallas](screens.md), aprobadas, en el
-diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantallas escritas (etapa
-1): falta la aprobación de Carlos.
+diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantallas aprobadas (etapa 1).
 
 **Lo que no está acá, y por qué:**
 

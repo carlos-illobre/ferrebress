@@ -10,8 +10,7 @@ generados por IA** (R10 y R11) y **c. Otros formatos y ofertas** (R12 a R15: los
 la lista propia y las listas en dólares), con lo que las dos anotan y avisan en R16. Cada regla en
 una línea, en el [resumen](summary.md).
 
-**Estado:** etapa a, reglas aprobadas; etapas b y c, reglas y pantallas escritas (etapa 1): falta
-la revisión entre capítulos y la aprobación de Carlos.
+**Estado:** etapa a, reglas aprobadas; etapas b y c, reglas y pantallas aprobadas (etapa 1).
 
 **Lo que no está acá, y por qué:**
 

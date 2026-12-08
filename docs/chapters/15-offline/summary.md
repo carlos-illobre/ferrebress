@@ -3,7 +3,7 @@
 Atender sin internet, en dos etapas. Reglas completas en [rules.md](rules.md).
 
 **Estado:** etapa a (entrar sin conexión), aprobada. Etapa b (trabajar sin conexión): reglas y
-pantallas escritas (etapa 1); falta la aprobación de Carlos.
+pantallas aprobadas (etapa 1).
 
 ## Cada regla en una línea
 

@@ -22,17 +22,17 @@ se dejó y qué propone mejorar (constitución, paso 1).
 | 04 · Configuración del dispositivo ([`04-device-settings`](04-device-settings/summary.md)) | Lo que cada persona elige para sí misma, en dos etapas: a. preferencias del dispositivo; b. lo mío | Etapa a: Carlos la probó y anda, con su manual; etapa b: por escribir |
 | 05 · Quién hizo qué ([`05-audit-log`](05-audit-log/summary.md)) | El registro de cada acción y cómo se consulta, en Más → Usuarios | Programado; paso 7: las revisiones del código |
 | 06 · Administración ([`06-administration`](06-administration/summary.md)) | Lo que un Administrador fija para todos, en dos etapas: a. ajustes para todos; b. anomalías | Etapa a: Carlos la probó y la aprobó, con su manual; etapa b (anomalías): reglas aprobadas; se construye con el capítulo 08 |
-| 07 · Catálogo ([`07-catalog`](07-catalog/summary.md)) | Productos, proveedores, costo, margen, precio, búsqueda, duplicados, en tres etapas: a. catálogo base; b. código y foto; c. duplicados e historia | Etapas a y b: el detalle, en su resumen; etapa c: reglas y pantallas escritas (etapa 1), falta la aprobación de Carlos |
-| 08 · Listas de precios ([`08-price-lists`](08-price-lists/summary.md)) | Proveedores y sus listas, de donde salen los productos, en tres etapas: a. la lista a mano; b. los lectores generados por IA; c. otros formatos y ofertas | Etapa a: el detalle, en su resumen; etapas b y c: reglas y pantallas escritas (etapa 1), falta la aprobación de Carlos |
-| 09 · Stock ([`09-stock`](09-stock/summary.md)) | Cuánto hay, correcciones y anomalías de stock | Reglas y pantallas escritas (etapa 1); falta la aprobación de Carlos |
-| 10 · Vender ([`10-sales`](10-sales/summary.md)) | Vender, cobrar, ventas del día, corregir, anular, cambio, consultas no satisfechas | Reglas y pantallas escritas (etapa 1); falta la aprobación de Carlos |
-| 11 · Compras ([`11-purchases`](11-purchases/summary.md)) | Ingreso de mercadería y pedidos a proveedores | Reglas y pantallas escritas (etapa 1); falta la aprobación de Carlos |
-| 12 · Mejoras y errores ([`12-tickets`](12-tickets/summary.md)) | Avisar de un error o pedir una mejora | Reglas y pantallas escritas (etapa 1); falta la aprobación de Carlos |
-| 13 · Clientes ([`13-customers`](13-customers/summary.md)) | Clientes importantes y cuenta corriente | Reglas y pantallas escritas (etapa 1); falta la aprobación de Carlos |
-| 14 · Números del negocio ([`14-business-overview`](14-business-overview/summary.md)) | Ventas, compras, inventario y cierre de caja | Reglas y pantallas escritas (etapa 1); falta la aprobación de Carlos |
-| 15 · Sin conexión ([`15-offline`](15-offline/summary.md)) | Atender sin internet y lo que llega de alguien dado de baja | Etapa a (entrar sin conexión): Carlos la probó y anda, falta el manual; etapa b: reglas y pantallas escritas (etapa 1), falta la aprobación de Carlos |
-| 16 · Conteos ([`16-stock-counts`](16-stock-counts/summary.md)) | Contar por sector | Reglas y pantallas escritas (etapa 1); falta la aprobación de Carlos |
-| 17 · Procesos ([`17-processes`](17-processes/summary.md)) | Los procesos del negocio, dibujados | Reglas y pantallas escritas (etapa 1); falta la aprobación de Carlos |
+| 07 · Catálogo ([`07-catalog`](07-catalog/summary.md)) | Productos, proveedores, costo, margen, precio, búsqueda, duplicados, en tres etapas: a. catálogo base; b. código y foto; c. duplicados e historia | Etapas a y b: el detalle, en su resumen; etapa c: reglas y pantallas aprobadas (etapa 1) |
+| 08 · Listas de precios ([`08-price-lists`](08-price-lists/summary.md)) | Proveedores y sus listas, de donde salen los productos, en tres etapas: a. la lista a mano; b. los lectores generados por IA; c. otros formatos y ofertas | Etapa a: el detalle, en su resumen; etapas b y c: reglas y pantallas aprobadas (etapa 1) |
+| 09 · Stock ([`09-stock`](09-stock/summary.md)) | Cuánto hay, correcciones y anomalías de stock | Reglas y pantallas aprobadas (etapa 1) |
+| 10 · Vender ([`10-sales`](10-sales/summary.md)) | Vender, cobrar, ventas del día, corregir, anular, cambio, consultas no satisfechas | Reglas y pantallas aprobadas (etapa 1) |
+| 11 · Compras ([`11-purchases`](11-purchases/summary.md)) | Ingreso de mercadería y pedidos a proveedores | Reglas y pantallas aprobadas (etapa 1) |
+| 12 · Mejoras y errores ([`12-tickets`](12-tickets/summary.md)) | Avisar de un error o pedir una mejora | Reglas y pantallas aprobadas (etapa 1) |
+| 13 · Clientes ([`13-customers`](13-customers/summary.md)) | Clientes importantes y cuenta corriente | Reglas y pantallas aprobadas (etapa 1) |
+| 14 · Números del negocio ([`14-business-overview`](14-business-overview/summary.md)) | Ventas, compras, inventario y cierre de caja | Reglas y pantallas aprobadas (etapa 1) |
+| 15 · Sin conexión ([`15-offline`](15-offline/summary.md)) | Atender sin internet y lo que llega de alguien dado de baja | Etapa a (entrar sin conexión): Carlos la probó y anda, falta el manual; etapa b: reglas y pantallas aprobadas (etapa 1) |
+| 16 · Conteos ([`16-stock-counts`](16-stock-counts/summary.md)) | Contar por sector | Reglas y pantallas aprobadas (etapa 1) |
+| 17 · Procesos ([`17-processes`](17-processes/summary.md)) | Los procesos del negocio, dibujados | Reglas y pantallas aprobadas (etapa 1) |
 
 Qué funciona sin internet y qué no, en toda la aplicación: [what-needs-internet.md](what-needs-internet.md).
 

@@ -5,8 +5,7 @@ venta. **Es el corazón del mostrador:** todo lo de acá se mide contra el cuade
 (constitución, II). Una venta al contado se arma y se cobra sin tocar nada que el cuaderno no tenga:
 producto, cantidad y precio.
 
-**Estado:** reglas y pantallas escritas (etapa 1); falta la aprobación
-de Carlos.
+**Estado:** reglas y pantallas aprobadas (etapa 1).
 
 El capítulo está partido por tema. Las reglas llevan una sola numeración (R1 a R19) y los escenarios
 también (E001 en adelante), en este orden:

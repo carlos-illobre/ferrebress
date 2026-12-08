@@ -6,7 +6,7 @@ Reglas completas en [rules.md](rules.md); sus pantallas, por su funcionalidad, e
 [screens.md](screens.md).
 
 **Estado:** etapa a, reglas, pantallas y diseño técnico aprobados; se está programando; etapas b y c,
-reglas y pantallas escritas (etapa 1); falta la aprobación de Carlos.
+reglas y pantallas aprobadas (etapa 1).
 
 ## Cada regla en una línea (etapa a)
 

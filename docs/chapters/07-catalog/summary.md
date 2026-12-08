@@ -9,8 +9,7 @@ aprobadas; **a2**, las pantallas (Productos y la ficha, con las pestañas Produc
 probó las dos. Etapa b, en dos partes: **b1**, el código de barras, con sus reglas (sección 7)
 aprobadas; **b2**, la foto, en dos: **b2a**, desde el mismo dispositivo, con sus reglas (sección 8)
 aprobadas; **b2b**, que la computadora se la pida al celular, con su regla (R8.12) aprobada. Etapa
-c: reglas y pantallas escritas (etapa 1); falta la aprobación de
-Carlos.
+c: reglas y pantallas aprobadas (etapa 1).
 
 ## Lo confirmado
 

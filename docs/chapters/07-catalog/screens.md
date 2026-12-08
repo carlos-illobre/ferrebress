@@ -7,7 +7,7 @@ Las reglas están en [rules.md](rules.md); acá se nombran por su número.
 **Estado:** a2, aprobadas y programadas; lo del código de barras (b1), aprobadas; lo de la foto
 (b2a), aprobadas; pedírsela al celular (b2b), aprobadas. Van enteras, sin
 dividir: la lista y la ficha son una sola pantalla en la computadora. Lo de la etapa c (pantallas 3
-a 8), escritas (etapa 1): falta la aprobación de Carlos.
+a 8), aprobadas (etapa 1).
 
 Valen para todas, salvo que se diga otra cosa:
 

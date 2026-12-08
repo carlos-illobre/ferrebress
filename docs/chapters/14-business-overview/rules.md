@@ -6,7 +6,7 @@ va el negocio»**: ventas, ganancia, inventario, gastos, compras y lo que hay qu
 los números tienen que entenderse sin saber de contabilidad, y cada uno dice de dónde sale. El
 resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [screens.md](screens.md).
 
-**Estado:** reglas escritas (etapa 1); falta la aprobación.
+**Estado:** reglas aprobadas (etapa 1).
 
 **Lo que no está acá, y por qué:**
 

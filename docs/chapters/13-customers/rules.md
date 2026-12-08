@@ -5,7 +5,7 @@ cuaderno de las cuentas: anotar un pago tiene que ser tan rápido como tacharlo 
 saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo decidido está en
 [summary.md](summary.md); las pantallas, en [screens.md](screens.md).
 
-**Estado:** reglas escritas (etapa 1); falta la aprobación.
+**Estado:** reglas aprobadas (etapa 1).
 
 **Lo que no está acá, y por qué:**
 
