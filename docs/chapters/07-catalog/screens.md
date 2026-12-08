@@ -6,7 +6,8 @@ Las reglas están en [rules.md](rules.md); acá se nombran por su número.
 
 **Estado:** a2, aprobadas y programadas; lo del código de barras (b1), aprobadas; lo de la foto
 (b2a), aprobadas; pedírsela al celular (b2b), aprobadas. Van enteras, sin
-dividir: la lista y la ficha son una sola pantalla en la computadora.
+dividir: la lista y la ficha son una sola pantalla en la computadora. Lo de la etapa c (pantallas 3
+a 8), escritas (etapa 1): falta la revisión entre capítulos y la aprobación de Carlos.
 
 Valen para todas, salvo que se diga otra cosa:
 
@@ -20,8 +21,9 @@ Valen para todas, salvo que se diga otra cosa:
   producto».
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso, y sin
   «Ver costos» no hay margen, costo, proveedor ni «Así se calcula» (R4.1).
-- **Fuera de esta etapa:** el stock (capítulo
-  09), «Agregar a la venta» (Vender) y elegir entre varios proveedores (c).
+- **Fuera de este capítulo:** «Agregar a la venta» (Vender, 10). El stock, el sector, el mínimo,
+  los combos, los servicios y las ofertas tienen sus reglas en sus capítulos; dónde se ven acá, en
+  la pantalla 8.
 
 ## 1. Catálogo → Productos
 
@@ -146,3 +148,156 @@ segunda opción de Catálogo.
   cursor ahí, Alt + E lo escanea con el celular.
 - Alt + O lleva a la foto: Enter elige un archivo, y Tab lleva a «Sacar con el celular». Ctrl + V, con una imagen copiada, la pone como foto
   del producto elegido (R8.11).
+
+## 3. Catálogo → Duplicados
+
+La tercera opción de Catálogo, después de Productos y Listas: las sugerencias de productos que
+pueden ser el mismo (R11). La ve quien tiene «Unir productos»; sin él, no está en el menú (R16.1).
+**Maqueta:** se diseña en la etapa 2.
+
+**Muestra:**
+
+- Arriba, cuántas sugerencias hay pendientes; el mismo número se ve en el menú, al lado de
+  «Duplicados» (R11.1).
+- Un filtro por motivo: «Mismo código de barras», «Misma descripción», «Claude: es el mismo» y
+  «Claude: puede ser», cada uno con su cantidad (R11.8).
+- Las sugerencias, las más seguras primero. Cada una, con sus dos productos lado a lado (en el
+  celular, uno arriba del otro): descripción, marca, código de barras, proveedor, costo y fecha de
+  su lista, unidad, foto y stock; y el motivo, con la frase de Claude si es suya (R11.7). Lo que es
+  distinto entre los dos se distingue de lo que es igual.
+- Si la IA no se está usando, por qué: «Solo con reglas: se alcanzó el tope de la IA de este mes»,
+  «falta cargar la clave» o «Claude no contesta» (R11.4).
+- Mientras corre «Buscar duplicados», su avance, con «Cancelar» (R11.5).
+
+**Se puede:**
+
+- «Es el mismo»: lleva a unir (pantalla 4).
+- «Son distintos»: la saca, con «Deshacer»; no vuelve a aparecer (R11.7).
+- «Después»: la deja pendiente, al final.
+- «Buscar duplicados»: busca en todo el catálogo. Si ya hay una búsqueda en marcha, muestra la que
+  corre.
+- Abrir la ficha de cualquiera de los dos productos.
+- Si otra persona ya la contestó: «Ya la resolvió otra persona», y la lista se pone al día (R11.10).
+
+**Vacía:** sin sugerencias, dice que no hay duplicados para mirar y ofrece «Buscar duplicados». Con
+un filtro que no deja ninguna, ofrece sacarlo.
+
+**Teclado (computadora):** ↑ ↓ recorren las sugerencias; una tecla para cada respuesta («Es el
+mismo», «Son distintos», «Después»); un atajo para «Buscar duplicados» y otro para el filtro.
+
+## 4. Unir
+
+Se abre desde «Es el mismo» de una sugerencia o desde «Unir con…» de la ficha (R12.1), que primero
+deja buscar el otro producto como en Productos. **Maqueta:** se diseña en la etapa 2.
+
+**El recorrido:**
+
+1. Los dos productos lado a lado, con todos sus datos. Se elige cuál es el principal; arranca
+   elegido el que tiene más datos cargados a mano (foto, margen, sector), y se cambia con un toque.
+2. Con el principal elegido se ve lo que va a pasar (R12.4): los datos que quedan y los que se
+   descartan (R12.2); el stock que resulta y si queda «sin contar» (R12.5); el sector, con su aviso
+   si eran distintos (R12.6); el IVA, con su aviso (R12.7); los proveedores del unido, cuál queda en
+   uso y el precio de venta que resulta (R12.9).
+3. El botón dice lo que hace: «Unir: queda Tarugo S8, con 34 un.». Al tocarlo se unen, se abre la
+   ficha del unido y aparece «Deshacer» durante 5 segundos (R12.11).
+
+**Si no se pueden unir** (R12.3): en el lugar del botón, por qué: comparten un proveedor, o tienen
+distinta unidad, con un acceso a cada ficha para igualarla. Con una lista de alguno de sus
+proveedores aplicándose: «probá en un momento» (R12.13).
+
+**Teclado (computadora):** ← → eligen el principal, Enter une y Esc vuelve sin unir.
+
+## 5. Separar
+
+En la ficha de un producto con más de un proveedor, desde el renglón de un proveedor (R13).
+**Maqueta:** se diseña en la etapa 2.
+
+**Muestra:** qué proveedor se separa; cómo queda el producto nuevo (el código, la descripción, la
+marca y el código de barras de su lista; el margen, el sector y la unidad de este, R13.2); el stock
+de ahora, con una caja opcional «¿Cuánto se lleva?» y la aclaración de que, sin decirlo, el nuevo
+queda «sin contar» (R13.3); que las ventas pasadas quedan en este producto (R13.4); y, si el que se
+va era el proveedor en uso, el costo y el precio que quedan (R13.6).
+
+**Se puede:** separar, con un botón que dice lo que hace («Separar Aceros Litoral y llevarse 12
+un.»), o cancelar. Una cantidad mayor que el stock no se acepta, y se dice en el lugar. No lleva
+«Deshacer»: se vuelve atrás uniendo (R13.5).
+
+## 6. Historia
+
+En la ficha del producto, para cualquiera con sesión (R14). **Maqueta:** se diseña en la etapa 2.
+
+**Muestra:**
+
+- Arriba, el gráfico chico del precio de venta en el tiempo (R14.4).
+- Los filtros «Precio», «Stock» y «Datos», que se combinan (R14.2).
+- Los renglones, del más nuevo al más viejo, de a partes: cuándo, qué cambió, el valor de antes y
+  el de después, qué lo causó y quién (R14.3). Los de un producto que se unió a este lo dicen
+  (R14.6).
+- Sin «Ver costos»: el precio de venta, el stock y los datos; sin costos, márgenes ni proveedores
+  (R14.5).
+
+**Se puede:** tocar un punto del gráfico para ir a su renglón; con «Ver costos», abrir la lista que
+causó un cambio de costo.
+
+**Vacía:** dice desde qué lista existe el producto y que todavía no cambió nada. **Sin conexión:**
+dice que la historia necesita conexión, con «Reintentar» (R14.7).
+
+**Teclado (computadora):** un atajo abre la historia desde la ficha; ↑ ↓ recorren los renglones y
+Esc vuelve a la ficha.
+
+## 7. Buscar con una foto
+
+En el celular, al lado de la caja de búsqueda de Productos (R15). **Maqueta:** se diseña en la
+etapa 2.
+
+**El recorrido:**
+
+1. «Buscar con una foto» abre la cámara del teléfono.
+2. Al aceptar la foto, la caja dice que Claude la está mirando; se puede tipear igual, y tipear
+   cancela la espera (R15.3).
+3. Las palabras que devuelve quedan escritas en la caja, y la lista muestra lo que coincide. Se
+   corrigen tipeando (R15.2).
+
+**Apagado, diciendo por qué:** sin conexión, sin clave de la IA o con el tope alcanzado (R15.3).
+**Si no la reconoce:** «No pude reconocerla: escribí qué es» (R15.5).
+
+## 8. Lo que la etapa c y otros capítulos suman a Productos y a la ficha
+
+**En cada renglón de Productos:**
+
+- El stock con su unidad y sus marcas: «sin contar», «N apartados», «stock bajo» (R9.1). Un
+  servicio no muestra stock.
+- «Dado de baja», en los dados de baja con stock, que siguen apareciendo al buscar (R9.2).
+- «Combo» o «Servicio», en los que lo son (R9.6, R9.7).
+- «En oferta hasta el <fecha>», junto al precio (R9.8).
+
+**En Productos, se puede:** «Armar un combo», con «Cambiar los datos de un producto» (R9.6; el
+recorrido, en Vender, 10).
+
+**En la ficha, muestra:**
+
+- El stock con sus marcas, el sector o «Sin sector», el mínimo y «Viene de a N» (R9.1, R9.4, R9.5).
+- «En oferta hasta el <fecha>» y, con «Ver costos», el paso de la oferta en «Así se calcula»
+  (R9.8).
+- Con «Ver costos», en lugar del proveedor único, **la lista de proveedores** (R10.1): cada uno con
+  su código, su costo con su cuenta, la fecha de su lista («Lista de hace N días» si es viejo,
+  R10.3) y su oferta si la tiene; cuál está en uso y si fue «Elegido a mano»; y, si hay uno más
+  barato que el elegido, el aviso con «Pasar a <proveedor>» (R10.4).
+- Con «Ver costos», en «Así se calcula»: de qué proveedor sale el costo (R10.6) y, si está en
+  dólares, el costo en dólares y la cotización (R9.9).
+- En un combo: sus componentes con sus cantidades, su descuento y su precio (R9.6). En un servicio:
+  «Servicio» y su precio, sin stock, costo ni margen (R9.7).
+
+**En la ficha, se puede:**
+
+- «Hay N» y «Sacar N», con el permiso y las reglas de Stock (R9.3).
+- Ponerle o cambiarle el sector (16), el mínimo (09) y «Viene de a N» (11), con el permiso que fija
+  cada capítulo; se guardan al cambiarlos, con «Deshacer».
+- Con «Ver costos»: elegir otro proveedor en uso, o «Volver al más barato», con «Deshacer» (R10.4).
+- Con «Unir productos»: «Unir con…» (pantalla 4) y, con más de un proveedor, «Separar» en cada uno
+  (pantalla 5).
+- Abrir «Historia» (pantalla 6).
+
+**Teclado (computadora):** un atajo para la lista de proveedores, donde ↑ ↓ los recorren y Enter
+pone en uso el elegido; otro para «Unir con…» y otro para «Historia». Los de stock, sector y mínimo
+los fijan sus capítulos.

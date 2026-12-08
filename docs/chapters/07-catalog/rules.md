@@ -8,12 +8,14 @@ Se construye en tres etapas (roadmap): **a. Catálogo base**, en dos partes, **a
 buscar** (este documento) y **a2. las pantallas** (la lista, la ficha y el teclado, en
 `screens.md`); **b. Código y foto**, en dos partes, **b1. el código de barras** (sección 7) y **b2. la
 foto**, a su vez en dos: **b2a. la foto desde el mismo dispositivo** (sección 8) y **b2b. que la
-computadora se la pida al celular** (con las fotos de 03); y **c. Duplicados e historia**, que se
-escriben cuando les toque.
-Lo que Carlos ya confirmó de la etapa c está en el [resumen](summary.md).
+computadora se la pida al celular** (con las fotos de 03); y **c. Duplicados e historia** (secciones
+9 a 16): lo que otros capítulos suman a la búsqueda y a la ficha, el proveedor en uso, los
+duplicados, la historia y buscar con una foto. Cada regla de la etapa c en una línea, en el
+[resumen](summary.md).
 
 **Estado:** a1, reglas aprobadas y programadas; a2, las [pantallas](screens.md), aprobadas, en el
-diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, por escribir.
+diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantallas escritas (etapa
+1): falta la revisión entre capítulos y la aprobación de Carlos.
 
 **Lo que no está acá, y por qué:**
 
@@ -210,6 +212,248 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, por escribir.
   sigue y queda en el producto para el que se pidió, con el aviso que lo nombra (E73). Elegir,
   arrastrar o pegar un archivo con el pedido abierto lo cierra: vale el archivo. Mientras una foto del
   celular está llegando, las otras formas de poner una foto están apagadas, en todos los productos.
+
+## Lo que no está en la etapa c, y por qué
+
+- **Nada se une solo:** ni una regla ni Claude unen dos productos; lo decide siempre una persona
+  (R11.6). Una unión equivocada mezcla el stock y las ventas de dos artículos distintos.
+- **Dos códigos de un mismo proveedor no se unen:** los duplicados son entre proveedores (R12.3). Si
+  un proveedor trae dos veces lo mismo, se le pide que corrija su lista.
+- **No se unen de a muchos:** cada par se mira y se decide; a un producto unido se le suman más
+  proveedores de a uno (R12.10).
+- **No hay historia de proveedores, de clientes ni de ventas:** «Historia» es solo de productos
+  (R14.6). Lo demás se consulta en Quién hizo qué (05).
+- **La foto con la que se busca no se guarda,** ni en el dispositivo ni en el servidor (R15.4): sirve
+  para encontrar palabras, no para quedarse.
+- **Nada del mostrador espera a la IA:** sin conexión, sin clave o con el tope alcanzado, los
+  duplicados se sugieren solo con reglas y la búsqueda se tipea (R11.4, R15.3; constitución, XIV).
+- **No hay avisos que lleguen solos** cuando aparecen duplicados: se ve su número en el menú
+  (R11.1).
+- **Las reglas del stock, el sector, el mínimo, «Viene de a N», los combos, los servicios, las
+  ofertas y los dólares** están en sus capítulos (09, 16, 11, 10 y 08). Acá solo se dice dónde se
+  ven en la búsqueda y en la ficha (sección 9).
+
+## 9. Lo que otros capítulos suman a la búsqueda y a la ficha
+
+- **R9.1** **El stock se ve en cada resultado de la búsqueda y en la ficha,** con solo la sesión: la
+  cantidad con su unidad y las marcas «sin contar», «N apartados» y «stock bajo» (09).
+- **R9.2** **Un producto dado de baja que todavía tiene stock sigue apareciendo en la búsqueda,**
+  marcado «Dado de baja», hasta que su stock llega a 0 (09); desde ahí se ve solo con el filtro
+  «Dados de baja» (R1.6).
+- **R9.3** **En la ficha se corrige el stock** con «Hay N» y «Sacar N», y se ve su historia (09).
+  Quién puede y qué pasa lo dice Stock.
+- **R9.4** **El sector** del producto se ve en la ficha, o «Sin sector», y se le pone desde ahí,
+  eligiéndolo de la lista de sectores (16).
+- **R9.5** **El mínimo** (09) y **«Viene de a N»** (11) se ven y se cargan a mano en la ficha. Los dos
+  son opcionales.
+- **R9.6** **Un combo** (10) es un producto más del catálogo: se busca como cualquiera, marcado
+  «Combo», y su ficha muestra sus componentes con sus cantidades, su descuento y su precio. Se arma
+  en Catálogo → Productos, con «Cambiar los datos de un producto». No tiene proveedor, costo ni
+  margen propios, y no se une ni se separa (R12.3).
+- **R9.7** **Los productos propios y los servicios** (10) salen de la lista propia de la ferretería
+  (08 · R14). Un producto propio es un producto como cualquiera. Un servicio se ve marcado
+  «Servicio»: su ficha no tiene stock, costo, margen ni «Así se calcula», y su precio es el que dice
+  la lista propia.
+- **R9.8** **Una oferta** (08 · R13): mientras dura, el resultado de la búsqueda y la ficha dicen «En
+  oferta hasta el <fecha>» junto al precio, con solo la sesión. Con «Ver costos», «Así se calcula»
+  muestra además el paso de la oferta, con su porcentaje.
+- **R9.9** **Un costo en dólares** (08 · R15): con «Ver costos», «Así se calcula» muestra el costo en
+  dólares y la cotización con la que se pasó a pesos. El precio de venta se ve siempre en pesos.
+
+## 10. El proveedor en uso
+
+- **R10.1** **Un producto puede tener más de un proveedor,** después de unirlo con su duplicado
+  (sección 12). Con «Ver costos», la ficha los muestra todos: cada uno con su código, su costo con su
+  cuenta (08 · R3.4) y la fecha de la lista de la que sale.
+- **R10.2** **El costo del producto es el de su proveedor en uso: el más barato.** Se comparan los
+  costos como los calcula Listas (08 · R3.1): sin IVA, con sus descuentos, con la oferta que esté
+  vigente (08 · R13.5) y, si está en dólares, pasado a pesos con la cotización (08 · R15.2). Con el
+  mismo costo, queda el de la lista más nueva.
+- **R10.3** **Un costo viejo no cuenta para elegir el más barato:** el que sale de una lista de más
+  días que los que fija un Administrador (06); de arranque, 90. Puede ser un precio que el proveedor
+  ya no respeta. Si todos son viejos, se elige el más barato entre todos. La ficha marca cada costo
+  viejo con «Lista de hace N días».
+- **R10.4** **Si alguien elige otro proveedor a mano, se respeta,** aunque no sea el más barato. La
+  ficha dice «Elegido a mano» y, si hay uno más barato que cuenta, lo avisa: «Bulonera Centro lo
+  tiene a $ 1.420,00, un 8 % menos», con «Pasar a Bulonera Centro». «Volver al más barato» saca la
+  elección a mano. Cada cambio se guarda al hacerlo, con «Deshacer» (R1.4), y pide ver los costos
+  (R4.1).
+- **R10.5** **El proveedor en uso se vuelve a elegir solo** cada vez que cambia algo que lo decide:
+  una lista aplicada, una oferta que empieza o termina, la cotización, o un costo que pasa a ser
+  viejo. El precio de venta cambia con él, sin que nadie haga nada (R2.5). Si el elegido a mano deja
+  de traer el producto o se da de baja, la elección a mano se pierde y vuelve a valer el más barato.
+- **R10.6** **«Así se calcula»** dice de qué proveedor sale el costo y, si fue elegido a mano, lo
+  dice.
+- **R10.7** **Si ningún proveedor le da costo,** el producto dice «sin costo» (R2.4); si ninguno lo
+  trae ya, queda dado de baja (08 · R7.4).
+
+## 11. Encontrar duplicados
+
+- **R11.1** **Catálogo → Duplicados** muestra las sugerencias pendientes: pares de productos que
+  pueden ser el mismo artículo, de proveedores distintos. La ve quien tiene «Unir productos» (R16.1);
+  cuántas hay pendientes se ve en el menú, al lado de «Duplicados», y llega con los pedidos que la
+  aplicación ya hace (constitución, III).
+- **R11.2** **Primero se sugiere con reglas, sin IA.** Dos productos de proveedores distintos son una
+  sugerencia si tienen:
+  - **el mismo código de barras,** comparado como en la búsqueda (R3.2): motivo «Mismo código de
+    barras»;
+  - **la misma descripción,** sin mirar acentos, mayúsculas, signos ni espacios («Tarugo S-8» y
+    «TARUGO S8»): motivo «Misma descripción».
+
+  Entran también los dados de baja: un artículo que pasó a otro proveedor queda dado de baja con su
+  stock, y unirlo es la forma de pasarlo (09). No entran los combos, los servicios, dos productos
+  que comparten un proveedor ni un par ya marcado «Son distintos» (R11.7).
+- **R11.3** **Para las descripciones parecidas, Claude** (constitución, XIV). Los pares candidatos
+  son productos de proveedores distintos con descripciones parecidas y no iguales, elegidos sin IA.
+  De cada par, Claude dice «es el mismo», «puede ser» o «son distintos», con el motivo en una frase.
+  Los dos primeros quedan como sugerencia, con el motivo «Claude: es el mismo» o «Claude: puede ser»
+  y su frase a la vista; «son distintos» no se muestra y ese par no se vuelve a consultar. A Claude se
+  le mandan la descripción, la marca, la unidad y el código de barras de cada producto: nunca costos,
+  márgenes, precios ni proveedores.
+- **R11.4** **Alcanzado el tope de la IA, quedan solo las reglas** (08 · R11.8); lo mismo sin clave,
+  sin crédito o si Claude no contesta. La pantalla lo dice («Solo con reglas: se alcanzó el tope de
+  la IA de este mes») y nada se frena.
+- **R11.5** **Cuándo se buscan:**
+  - **al aplicar una lista** (08 · R6), solo con sus productos nuevos, cada uno contra todo el
+    catálogo. Se hace después de aplicar, sin demorarlo;
+  - **a pedido,** con «Buscar duplicados», en todo el catálogo, con el avance a la vista (00 ·
+    R7.3) y «Cancelar». Hay una sola búsqueda a la vez: si otra persona ya la pidió, se ve su
+    avance.
+- **R11.6** **Nada se une solo:** una sugerencia, también la de «Mismo código de barras», espera a
+  que una persona decida.
+- **R11.7** **Una sugerencia muestra los dos productos lado a lado:** descripción, marca, código de
+  barras, proveedor, costo y fecha de su lista, unidad, foto, stock y el motivo. Se contesta con:
+  - **«Es el mismo»,** que lleva a unirlos (sección 12);
+  - **«Son distintos»,** que la saca y ese par no vuelve a aparecer, ni por reglas ni por Claude.
+    Lleva «Deshacer» (R1.4);
+  - **«Después»,** que la deja pendiente, al final de la lista.
+- **R11.8** **El orden y el filtro:** primero las más seguras («Mismo código de barras», «Misma
+  descripción», «Claude: es el mismo», «Claude: puede ser»). Se filtra por motivo.
+- **R11.9** **Una sugerencia se cierra sola** cuando sus dos productos ya son uno, o cuando deja de
+  ser cierta (a uno le cambiaron el código de barras, o los dos pasaron a tener un proveedor en
+  común).
+- **R11.10** **Si dos personas contestan la misma sugerencia,** vale la primera; la segunda ve «Ya la
+  resolvió otra persona» y la lista al día.
+
+## 12. Unir
+
+- **R12.1** **Se une** desde una sugerencia, con «Es el mismo», o desde la ficha de un producto, con
+  «Unir con…», que deja buscar el otro como en el catálogo. Pide «Unir productos».
+- **R12.2** **Se elige cuál es el principal, y quedan sus datos:** la descripción con su marca, el
+  código de barras, la foto, el margen, la unidad, el IVA, el mínimo y «Viene de a N». Los códigos de
+  los dos proveedores quedan en el producto unido, cada uno con su costo. Los datos del otro se
+  descartan.
+- **R12.3** **No se unen,** y se dice por qué en el lugar:
+  - **dos productos con un proveedor en común:** «Los dos son de Bulonera Centro: los duplicados son
+    entre proveedores»;
+  - **dos productos con distinta unidad:** «Tienen distinta unidad (un. y kg): igualala y volvé a
+    unir», con un acceso a cada ficha;
+  - un combo o un servicio (R9.6, R9.7).
+- **R12.4** **Antes de unir se ve lo que va a pasar:** qué datos quedan y cuáles se descartan, el
+  stock que resulta, el sector, el proveedor en uso y el precio de venta que queda, con sus avisos
+  (R12.5 a R12.7). Se une con un botón que lo dice («Unir: queda Tarugo S8, con 34 un.»), sin otra
+  confirmación: se puede deshacer (R12.11).
+- **R12.5** **El stock se suma** (09), y también lo apartado. Si alguno estaba «sin contar», el unido
+  queda «sin contar», muestra el número que tenía el otro y va primero en «Para contar» (16).
+- **R12.6** **El sector** es el del principal; si no tiene, el del otro. Si eran distintos, avisa:
+  «Estaban en Estante 4 y en Pasillo 2: queda en Estante 4».
+- **R12.7** **Con distinto IVA se unen:** queda el del principal, y avisa («Uno tenía 21 % y el otro
+  10,5 %: queda 21 %»).
+- **R12.8** **Todo lo del otro pasa al unido:** sus ventas, sus pedidos, sus apartados, sus renglones
+  de compra, su anomalía «no inventariado» (si los dos tenían una, queda una sola con la suma, 09),
+  su lugar en los combos que lo tenían como componente (10), su historia (R14.6) y sus otras
+  sugerencias pendientes.
+- **R12.9** **El costo y el precio del unido** salen del proveedor en uso (sección 10), con el margen
+  del principal: al unir, el precio de venta puede cambiar, y se ve antes (R12.4).
+- **R12.10** **A un producto unido se le suman más proveedores,** de a uno, uniendo de nuevo.
+- **R12.11** **Unir se deshace con «Deshacer»,** durante 5 segundos (R1.4): los dos productos vuelven
+  a estar como estaban, con su stock, su foto y sus datos. Pasado eso, se vuelve atrás separando
+  (sección 13), y la foto y los datos descartados del otro ya no se recuperan.
+- **R12.12** **Una lista nueva que trae un producto ya unido** actualiza el costo de ese proveedor
+  dentro del unido: no crea otro producto (08 · R7.1 reconoce el producto por el código dentro de su
+  proveedor, también en un producto unido).
+- **R12.13** **No se une mientras se aplica una lista** de alguno de sus proveedores: dice «Se está
+  aplicando una lista de este proveedor: probá en un momento». Si dos personas unen lo mismo a la
+  vez, se une una sola vez, y la segunda lo ve ya unido.
+- **R12.14** **Lo hecho sin conexión que llega después de unir** (15) y nombra al producto que dejó
+  de existir se aplica al unido.
+
+## 13. Separar
+
+- **R13.1** **Separar saca un proveedor de un producto unido,** desde la lista de proveedores de su
+  ficha. Pide «Unir productos». Un producto con un solo proveedor no se separa.
+- **R13.2** **Lo separado vuelve a ser un producto propio,** con el código y el costo de ese
+  proveedor, la descripción, la marca y el código de barras que trae su lista, y el mismo margen,
+  sector y unidad que el producto del que sale.
+- **R13.3** **El stock:** al separar se dice cuánto se lleva el producto separado, que se resta del
+  que queda; no puede ser más de lo que hay. Lo que no se dice queda «sin contar» (09): sin decir
+  nada, el separado arranca «sin contar» y el otro conserva su stock.
+- **R13.4** **Las ventas pasadas quedan en el producto original,** con sus pedidos, sus apartados y
+  su historia. La historia del separado empieza ahí, diciendo de qué producto salió.
+- **R13.5** **Se separa con un botón que dice lo que va a pasar** («Separar Aceros Litoral y llevarse
+  12 un.»). No lleva «Deshacer»: se vuelve atrás uniendo de nuevo.
+- **R13.6** **El producto que queda vuelve a elegir su proveedor en uso** (R10.5): si el separado era
+  el más barato, su costo y su precio cambian, y se ve antes de separar.
+
+## 14. La historia
+
+- **R14.1** **«Historia», en la ficha del producto,** muestra todo lo que le pasó, de lo más nuevo a
+  lo más viejo. Se lee de Quién hizo qué (constitución, V), hasta donde este guarde (05). Se baja de
+  a partes.
+- **R14.2** **Tres filtros,** que se combinan; sin ninguno, se ve todo:
+  - **«Precio»:** cada cambio del costo, del margen y del precio de venta, con lo que lo cambió: una
+    lista (cuál, de qué proveedor), un margen puesto a mano, el IVA, el redondeo, una oferta que
+    empezó o terminó, la cotización, o el proveedor en uso;
+  - **«Stock»:** cada cambio de stock, con su motivo (09);
+  - **«Datos»:** la unidad, el IVA, el código de barras, la foto (si se puso, se cambió o se sacó),
+    y las uniones y separaciones.
+- **R14.3** **Cada renglón dice** cuándo, qué cambió, el valor de antes y el de después, qué lo causó
+  y quién lo hizo.
+- **R14.4** **Arriba, un gráfico chico del precio de venta en el tiempo,** con todo lo que la
+  historia guarda. Tocar un punto lleva a su renglón.
+- **R14.5** **Quién ve qué:** el precio de venta, el stock y los datos, cualquiera con sesión; el
+  costo, el margen y los proveedores, solo con «Ver costos» (R4.1). Sin él, de una lista se ve que
+  cambió el precio, y no el costo ni de quién es. El servidor manda solo lo que cada uno puede ver.
+- **R14.6** **La historia es solo de productos.** La de un producto unido junta la de los dos, y dice
+  cuáles renglones vienen del que dejó de existir.
+- **R14.7** **Necesita conexión** (R6.2), y no se guarda en el dispositivo.
+
+## 15. Buscar con una foto
+
+- **R15.1** **En el celular, «Buscar con una foto»,** al lado de la caja de búsqueda, abre la cámara
+  del teléfono para sacarle una foto a la pieza que trae el cliente.
+- **R15.2** **Claude la describe con palabras de ferretería** (qué es, el material, la medida si se
+  ve): esas palabras quedan escritas en la caja y se buscan como cualquier búsqueda (R3.1). Se pueden
+  corregir tipeando.
+- **R15.3** **Nunca frena:** siempre se puede tipear, también mientras se espera la respuesta, y
+  tipear la cancela. Necesita conexión y entra en el tope de la IA (08 · R11): sin conexión, sin
+  clave o con el tope alcanzado, el botón se ve apagado y dice por qué.
+- **R15.4** **La foto no se guarda:** viaja al servidor, de ahí a Claude, y se descarta. Queda solo
+  lo que Claude contestó, en Quién hizo qué (R16.3).
+- **R15.5** **Si Claude no la reconoce o no contesta a tiempo,** dice «No pude reconocerla: escribí
+  qué es» y la caja queda como estaba.
+- **R15.6** **Pide solo la sesión,** como buscar (R4.1).
+
+## 16. Permisos, Quién hizo qué, el espejo y sin conexión de la etapa c
+
+- **R16.1** **Un permiso nuevo, «Unir productos»,** en el grupo «Catálogo»: deja ver Duplicados,
+  pedir «Buscar duplicados», contestar una sugerencia, unir y separar. Incluye «Ver costos» (08 ·
+  R1.2): al tildarlo, se tilda solo (02 · R7.1). Como todo permiso nuevo, se le suma solo al rol
+  Administrador (02 · R7.4). Sin él, «Duplicados» no está en el menú (02 · R7.7).
+- **R16.2** **El servidor controla cada pedido** (R4.2): sin el permiso lo rechaza sin cambiar nada y
+  queda como intento rechazado.
+- **R16.3** **A Quién hizo qué** (05 · R1.1), en el grupo «Catálogo»:
+  - **unir:** cuál quedó, los datos descartados del otro y el stock que tenía cada uno;
+  - **separar:** qué proveedor se separó y cuánto stock se llevó;
+  - **«Son distintos»,** con los dos productos;
+  - **cada sugerencia de Claude,** con su respuesta y su motivo;
+  - **«Buscar duplicados»:** quién lo pidió y cuántas sugerencias dejó;
+  - **elegir el proveedor en uso a mano,** o volver al más barato;
+  - **buscar con una foto:** quién y las palabras que devolvió Claude, sin la foto.
+- **R16.4** **Todo lo de la etapa c necesita conexión** (R6.2): Duplicados, unir, separar, la
+  historia y buscar con una foto. Con el celular y la computadora vinculados, se espeja como
+  cualquier pantalla (R6.1): la sugerencia abierta, lo elegido antes de unir y los filtros de la
+  historia.
 
 ## Escenarios
 
@@ -418,4 +662,191 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, por escribir.
   **entonces** el margen del producto elegido no cambia; con Alt + 2, sí.
 - **E38** **Dado** el filtro «Dados de baja» y 12 productos dados de baja, **cuando** se lo mira,
   **entonces** arriba dice «12 dados de baja».
+
+### Lo que otros capítulos suman (c)
+
+- **E77** **Dado** un producto con 12 un. en stock, 2 apartadas y por debajo de su mínimo, **cuando**
+  se lo busca, **entonces** su renglón y su ficha dicen «12 un.», «2 apartados» y «stock bajo».
+- **E78** **Dado** un producto dado de baja con 3 un. en stock, **cuando** se busca su descripción,
+  **entonces** aparece, marcado «Dado de baja»; **y cuando** su stock llega a 0, deja de aparecer y
+  se ve solo con el filtro «Dados de baja».
+- **E79** **Dado** un servicio «Copia de llave» de la lista propia, **cuando** se abre su ficha,
+  **entonces** dice «Servicio» y su precio, y no tiene stock, costo, margen ni «Así se calcula».
+- **E80** **Dado** un producto con una oferta vigente hasta el 31/8, **cuando** lo busca alguien sin
+  «Ver costos», **entonces** ve su precio de oferta y «En oferta hasta el 31/8», y no el porcentaje.
+- **E81** **Dado** un producto con costo en dólares y quien tiene «Ver costos», **cuando** abre «Así
+  se calcula», **entonces** ve el costo en dólares, la cotización usada y el costo en pesos.
+- **E82** **Dado** un combo de dos componentes, **cuando** se lo busca, **entonces** aparece marcado
+  «Combo» y su ficha muestra sus componentes con sus cantidades.
+
+### El proveedor en uso (c)
+
+- **E83** **Dado** un producto unido que Bulonera Centro trae a $ 1.420 y Aceros Litoral a $ 1.540,
+  las dos listas de este mes, **cuando** se mira su ficha, **entonces** el proveedor en uso es
+  Bulonera Centro y el precio sale de $ 1.420.
+- **E84** **Dado** E83 y los días de un costo viejo en 90, **cuando** la lista de Bulonera Centro
+  pasa a tener 91 días, **entonces** el proveedor en uso pasa a ser Aceros Litoral, el precio cambia
+  solo y el costo de Bulonera Centro dice «Lista de hace 91 días».
+- **E85** **Dado** un producto cuyos dos costos salen de listas de más de 90 días, **cuando** se mira
+  su ficha, **entonces** el proveedor en uso es el más barato de los dos.
+- **E86** **Dado** E83, **cuando** quien ve los costos elige a mano Aceros Litoral, **entonces** el
+  costo pasa a $ 1.540, la ficha dice «Elegido a mano» y avisa que Bulonera Centro lo tiene más
+  barato, con «Pasar a Bulonera Centro»; y aparece «Deshacer».
+- **E87** **Dado** E86, **cuando** una lista nueva de Bulonera Centro lo baja todavía más,
+  **entonces** el proveedor en uso sigue siendo Aceros Litoral.
+- **E88** **Dado** E86, **cuando** una lista completa de Aceros Litoral deja de traer el producto,
+  **entonces** el proveedor en uso vuelve a ser Bulonera Centro y ya no dice «Elegido a mano».
+- **E89** **Dado** E83 y una oferta de 15 % de Aceros Litoral, **cuando** empieza, **entonces** su
+  costo pasa a $ 1.309 y es el proveedor en uso; **y cuando** termina, vuelve Bulonera Centro.
+- **E90** **Dado** una persona sin «Ver costos», **cuando** mira la ficha de un producto unido,
+  **entonces** no ve sus proveedores ni sus costos; y si le manda al servidor una elección de
+  proveedor, el servidor la rechaza sin cambiar nada.
+
+### Encontrar duplicados (c)
+
+- **E91** **Dado** «Tarugo S8» de Bulonera Centro y «Tarugo 8 mm» de Aceros Litoral, los dos con el
+  código de barras 7790001000017, **cuando** se aplica la lista que crea el segundo, **entonces**
+  Duplicados tiene una sugerencia con el motivo «Mismo código de barras», y los dos siguen siendo
+  productos distintos.
+- **E92** **Dado** «Tarugo S-8» y «TARUGO S8» de dos proveedores, **cuando** se buscan duplicados,
+  **entonces** hay una sugerencia «Misma descripción».
+- **E93** **Dado** dos productos de Bulonera Centro con la misma descripción, **cuando** se buscan
+  duplicados, **entonces** no hay sugerencia.
+- **E94** **Dado** «Tarugo nylon 8 mm» y «Taco fischer S8 nylon» de dos proveedores, **cuando**
+  Claude contesta «puede ser: los dos son tarugos de nylon de 8 mm», **entonces** hay una sugerencia
+  «Claude: puede ser» con esa frase, y queda en Quién hizo qué.
+- **E95** **Dado** un par del que Claude dice «son distintos», **cuando** se abre Duplicados,
+  **entonces** no figura, y la próxima búsqueda no vuelve a consultarlo.
+- **E96** **Dado** lo que se le manda a Claude de un par, **cuando** se lo revisa, **entonces** tiene
+  la descripción, la marca, la unidad y el código de barras, y no tiene costos, márgenes, precios ni
+  proveedores.
+- **E97** **Dado** el tope de la IA alcanzado, **cuando** se pide «Buscar duplicados», **entonces**
+  se sugiere solo con reglas, la pantalla dice por qué y no se le pide nada a Claude.
+- **E98** **Dado** una lista que crea 40 productos, **cuando** se aplica, **entonces** se buscan
+  duplicados solo de esos 40, y aplicar no tarda más por eso.
+- **E99** **Dado** una sugerencia, **cuando** se toca «Son distintos», **entonces** sale de la lista,
+  aparece «Deshacer», y ni las reglas ni Claude la vuelven a traer.
+- **E100** **Dado** una sugerencia, **cuando** se toca «Después», **entonces** sigue pendiente, al
+  final de la lista, y el número del menú no cambia.
+- **E101** **Dado** 30 sugerencias, 4 de «Mismo código de barras», **cuando** se filtra por ese
+  motivo, **entonces** quedan las 4; sin filtro, van primeras.
+- **E102** **Dado** una persona sin «Unir productos», **cuando** mira Catálogo, **entonces** no ve
+  «Duplicados»; y si le pide las sugerencias al servidor, no se las da.
+- **E103** **Dado** dos personas con la misma sugerencia abierta, **cuando** la primera toca «Son
+  distintos» y después la segunda «Es el mismo», **entonces** vale la primera y la segunda ve «Ya la
+  resolvió otra persona».
+- **E104** **Dado** un producto dado de baja con 6 un. y uno activo de otro proveedor con el mismo
+  código de barras, **cuando** se buscan duplicados, **entonces** hay una sugerencia con los dos.
+- **E105** **Dado** una búsqueda de duplicados en marcha, **cuando** otra persona toca «Buscar
+  duplicados», **entonces** ve el avance de la que ya corre y no empieza otra.
+- **E106** **Dado** Duplicados abierto, **cuando** se corta la conexión, **entonces** se ve gris con
+  lo último que se vio, con «Reintentar», y no se puede contestar ninguna sugerencia.
+
+### Unir (c)
+
+- **E107** **Dado** «Tarugo S8» (Bulonera Centro, 20 un., margen 100 %, con foto) y «Tarugo 8 mm»
+  (Aceros Litoral, 14 un., margen 80 %), **cuando** se los une con el primero como principal,
+  **entonces** queda un producto «Tarugo S8» con 34 un., margen 100 %, su foto y los códigos de los
+  dos proveedores; el otro deja de existir y aparece «Deshacer».
+- **E108** **Dado** E107, **cuando** se toca «Deshacer» antes de los 5 segundos, **entonces** vuelven
+  los dos productos, con 20 y 14 un., cada uno con su margen y su foto.
+- **E109** **Dado** E107, **cuando** se abre Quién hizo qué, **entonces** dice quién los unió, cuál
+  quedó, los datos descartados del otro y el stock que tenía cada uno.
+- **E110** **Dado** dos duplicados, uno con 20 un. y otro «sin contar» que recibió 6, **cuando** se
+  los une, **entonces** el unido queda «sin contar», muestra lo que tenía el otro y va primero en
+  «Para contar».
+- **E111** **Dado** dos duplicados, uno en «Estante 4» y otro en «Pasillo 2», **cuando** se los va a
+  unir con el primero como principal, **entonces** avisa que estaban en sectores distintos y queda
+  en «Estante 4».
+- **E112** **Dado** un principal sin sector y el otro en «Pasillo 2», **cuando** se los une,
+  **entonces** el unido queda en «Pasillo 2».
+- **E113** **Dado** dos duplicados, uno en «un.» y otro en «kg», **cuando** se los quiere unir,
+  **entonces** no se unen y dice que hay que igualar la unidad, con un acceso a cada ficha.
+- **E114** **Dado** dos duplicados con IVA 21 % y 10,5 %, **cuando** se los une con el primero como
+  principal, **entonces** se unen, queda 21 % y lo avisa.
+- **E115** **Dado** dos productos del mismo proveedor, **cuando** se elige «Unir con…» de uno al
+  otro, **entonces** no se unen y dice que los duplicados son entre proveedores.
+- **E116** **Dado** un producto unido, **cuando** se aplica una lista de Aceros Litoral que trae su
+  código con otro costo, **entonces** cambia el costo de Aceros Litoral dentro del unido y no se crea
+  ningún producto.
+- **E117** **Dado** un producto ya unido de dos proveedores, **cuando** se lo une con un duplicado de
+  un tercero, **entonces** queda con tres proveedores.
+- **E118** **Dado** el otro producto con 3 ventas, un pedido de un cliente con 2 un. apartadas y una
+  anomalía «no inventariado», **cuando** se los une, **entonces** las ventas, el pedido, lo apartado
+  y la anomalía quedan en el unido.
+- **E119** **Dado** un principal con margen 100 % y costo $ 1.540, y el otro con costo $ 1.420,
+  **cuando** se los va a unir, **entonces** antes de unir se ve que el precio pasa a salir de
+  $ 1.420 con margen 100 %.
+- **E120** **Dado** una persona sin «Unir productos», **cuando** le manda al servidor una unión,
+  **entonces** la rechaza sin cambiar nada, dice qué permiso falta y queda como rechazado en Quién
+  hizo qué.
+- **E121** **Dado** una lista de Bulonera Centro aplicándose, **cuando** se quiere unir un producto
+  suyo, **entonces** no se une y dice que pruebe en un momento.
+- **E122** **Dado** dos personas con la misma unión a la vista, **cuando** las dos la confirman,
+  **entonces** se une una sola vez y el stock se suma una sola vez.
+- **E123** **Dado** una venta hecha sin conexión de «Tarugo 8 mm», **cuando** llega al servidor
+  después de que se lo unió con «Tarugo S8», **entonces** queda como una venta de «Tarugo S8» y
+  descuenta su stock.
+- **E124** **Dado** el celular y la computadora vinculados, **cuando** en la computadora se elige el
+  principal de una unión, **entonces** el celular muestra lo mismo.
+- **E125** **Dado** un combo o un servicio, **cuando** se mira su ficha, **entonces** no tiene «Unir
+  con…»; y si se le pide la unión al servidor, la rechaza.
+
+### Separar (c)
+
+- **E126** **Dado** un producto unido con 34 un., margen 100 %, en «Estante 4», **cuando** se separa
+  a Aceros Litoral diciendo que se lleva 14, **entonces** queda un producto nuevo con el código y el
+  costo de Aceros Litoral, la descripción de su lista, margen 100 %, «Estante 4» y 14 un., y el
+  original queda con 20.
+- **E127** **Dado** E126 sin decir cuánto se lleva, **cuando** se separa, **entonces** el separado
+  queda «sin contar» y el original conserva sus 34 un.
+- **E128** **Dado** un producto unido con 34 un., **cuando** se quiere separar llevándose 40,
+  **entonces** no se guarda y dice que no puede llevarse más de 34.
+- **E129** **Dado** E126, **cuando** se miran las ventas pasadas, **entonces** siguen todas en el
+  producto original, y la historia del separado empieza diciendo de cuál salió.
+- **E130** **Dado** un producto unido cuyo proveedor en uso es Bulonera Centro, **cuando** se va a
+  separar a Bulonera Centro, **entonces** antes de separar se ve que el costo y el precio del que
+  queda cambian.
+- **E131** **Dado** un producto con un solo proveedor, **cuando** se mira su ficha, **entonces** no
+  tiene «Separar».
+- **E132** **Dado** una separación, **cuando** se abre Quién hizo qué, **entonces** dice quién, qué
+  proveedor se separó y cuánto stock se llevó.
+
+### La historia (c)
+
+- **E133** **Dado** un producto al que una lista le subió el costo y después alguien le cambió el
+  margen, **cuando** quien tiene «Ver costos» abre «Historia» con el filtro «Precio», **entonces**
+  ve los dos cambios, el más nuevo primero, cada uno con el valor de antes y el de después, qué lo
+  causó y quién.
+- **E134** **Dado** E133, **cuando** la abre alguien sin «Ver costos», **entonces** ve que el precio
+  de venta cambió dos veces, y no ve el costo, el margen ni el proveedor; si se los pide al servidor,
+  no se los da.
+- **E135** **Dado** un producto con una venta, un ajuste y un cambio de foto, **cuando** se elige
+  «Stock», **entonces** quedan la venta y el ajuste; con «Datos», el cambio de foto.
+- **E136** **Dado** un producto cuyo precio cambió cuatro veces, **cuando** se abre «Historia»,
+  **entonces** el gráfico muestra los cuatro cambios en el tiempo, y tocar uno lleva a su renglón.
+- **E137** **Dado** un producto unido, **cuando** se abre su historia, **entonces** están los
+  renglones de los dos, y los del que dejó de existir lo dicen.
+- **E138** **Dado** un producto sin ningún cambio todavía, **cuando** se abre «Historia»,
+  **entonces** dice desde qué lista existe y que todavía no cambió nada.
+- **E139** **Dado** la ficha abierta sin conexión, **cuando** se abre «Historia», **entonces** dice
+  que necesita conexión, con «Reintentar».
+
+### Buscar con una foto (c)
+
+- **E140** **Dado** el celular con conexión, **cuando** se toca «Buscar con una foto», se le saca una
+  foto a un codo de bronce y Claude contesta «codo bronce 1/2 rosca», **entonces** esas palabras
+  quedan en la caja de búsqueda y la lista muestra lo que coincide.
+- **E141** **Dado** E140, **cuando** se revisa lo guardado, **entonces** la foto no está en el
+  celular ni en el servidor, y Quién hizo qué dice quién buscó y las palabras, sin la foto.
+- **E142** **Dado** el celular sin conexión, o el tope de la IA alcanzado, **cuando** se mira la
+  búsqueda, **entonces** «Buscar con una foto» se ve apagado, dice por qué, y se puede tipear.
+- **E143** **Dado** una foto mandada y Claude que todavía no contestó, **cuando** se empieza a
+  tipear, **entonces** se busca lo tipeado y la respuesta de Claude no pisa la caja.
+- **E144** **Dado** una foto que Claude no reconoce, **cuando** contesta, **entonces** dice «No pude
+  reconocerla: escribí qué es» y la caja queda como estaba.
+- **E145** **Dado** el celular y la computadora vinculados, **cuando** en el celular se busca con una
+  foto, **entonces** la computadora muestra las palabras y los mismos resultados.
+- **E146** **Dado** alguien sin sesión, **cuando** le manda una foto al servidor para buscar,
+  **entonces** no recibe nada y no se le pide nada a Claude.
 

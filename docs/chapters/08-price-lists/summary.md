@@ -2,11 +2,11 @@
 
 Los proveedores y sus listas, de donde salen los productos, en Catálogo → Listas. En tres etapas:
 **a. la lista a mano**, **b. los lectores generados por IA** y **c. otros formatos y ofertas**.
-Reglas completas de la etapa a en [rules.md](rules.md); sus pantallas, por su funcionalidad, en
+Reglas completas en [rules.md](rules.md); sus pantallas, por su funcionalidad, en
 [screens.md](screens.md).
 
 **Estado:** etapa a, reglas, pantallas y diseño técnico aprobados; se está programando; etapas b y c,
-por escribir.
+reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación de Carlos.
 
 ## Cada regla en una línea (etapa a)
 

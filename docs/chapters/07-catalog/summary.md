@@ -2,13 +2,15 @@
 
 Productos, proveedores, costo, margen, precio, búsqueda y la ficha del producto, en tres etapas:
 **a. catálogo base**, **b. código y foto** (con 03b) y **c. duplicados e historia** (después de 08a).
+Reglas completas en [rules.md](rules.md); las pantallas, en [screens.md](screens.md).
 
 **Estado:** etapa a hecha, en dos partes: **a1**, el servidor y buscar, con sus [reglas](rules.md)
 aprobadas; **a2**, las pantallas (Productos y la ficha, con las pestañas Productos · Listas). Carlos
 probó las dos. Etapa b, en dos partes: **b1**, el código de barras, con sus reglas (sección 7)
 aprobadas; **b2**, la foto, en dos: **b2a**, desde el mismo dispositivo, con sus reglas (sección 8)
-aprobadas; **b2b**, que la computadora se la pida al celular, con su regla (R8.12) aprobada. Abajo, lo confirmado que no está en las reglas (sobre todo,
-de la etapa c).
+aprobadas; **b2b**, que la computadora se la pida al celular, con su regla (R8.12) aprobada. Etapa
+c: reglas y pantallas escritas (etapa 1); falta la revisión entre capítulos y la aprobación de
+Carlos.
 
 ## Lo confirmado
 
