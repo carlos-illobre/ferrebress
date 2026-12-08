@@ -2,8 +2,8 @@
 
 Los procesos del negocio, dibujados: cómo se vende, se cobra, se cierra la caja, se recibe, se cuenta.
 
-**Estado:** en análisis (etapa 1): faltan dos decisiones, las reglas con sus escenarios y las
-pantallas.
+**Estado:** en análisis (etapa 1): las decisiones están tomadas; faltan las reglas con sus escenarios
+y las pantallas.
 
 ## Lo decidido hasta ahora
 
@@ -13,11 +13,14 @@ pantallas.
 - **El editor se construye aparte,** para poder llevarlo a otros proyectos.
 - **Un diagrama simple por proceso:** pasos en cajas, quién hace cada uno y las decisiones («¿Hay
   conexión?»). Se baja como imagen o PDF. No usa los símbolos del formato estándar (BPMN).
-- **Los ve** quien tiene «Ver procesos».
-- **Los procesos del sistema se dibujan al final,** con el manual, cuando las reglas ya no cambian.
+- **Los ve** quien tiene «Ver procesos». **Los dibuja y los cambia** quien tiene «Dibujar procesos».
+  Al instalar, los dos van al Administrador (02 · R7.4).
+- **Cada proceso tiene un borrador y una versión vigente:** los demás ven la vigente hasta que se
+  publica el borrador.
+- **Los procesos del sistema** (vender, cobrar, cerrar la caja, recibir, contar) se dibujan al final,
+  con el manual, cuando las reglas ya no cambian, y vienen cargados en el editor para adaptarlos.
 - **Necesita conexión.**
 
 ## Lo que falta decidir
 
-- Quién dibuja y cambia los procesos: con qué permiso, y si hay borrador y versión vigente.
-- Si los procesos del sistema que se dibujan al final vienen ya cargados en el editor.
+Nada.
