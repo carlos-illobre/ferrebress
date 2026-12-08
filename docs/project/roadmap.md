@@ -9,7 +9,7 @@ de GitHub no se usan.
 
 | Etapa | Qué abarca | Estado |
 |---|---|---|
-| 1. Análisis | Las reglas y las pantallas de los módulos y las etapas de módulos que no tienen reglas aprobadas (abajo, «Módulos, en orden») | En curso: el alcance, que decide Carlos |
+| 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás | En curso: Vender, las preguntas |
 | 2. Diseño gráfico | Las tres versiones de todas las pantallas, salvo la entrada; la maqueta final | Pendiente |
 | 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas | Pendiente |
 | 4. Construcción | Las entregas, en el orden que fije Carlos, empezando por el recorrido del mostrador; la interfaz nueva de lo que ya está hecho | Pendiente |
