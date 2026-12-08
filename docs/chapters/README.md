@@ -29,7 +29,7 @@ se dejó y qué propone mejorar (constitución, paso 1).
 | 11 · Compras (`11-purchases`) | Ingreso de mercadería y pedidos a proveedores | Por escribir |
 | 12 · Mejoras y errores (`12-tickets`) | Avisar de un error o pedir una mejora | Por escribir |
 | 13 · Clientes (`13-customers`) | Clientes importantes y cuenta corriente | Por escribir |
-| 14 · Números del negocio (`14-business-overview`) | Ventas, compras, inventario y cierre de caja | Por escribir |
+| 14 · Números del negocio ([`14-business-overview`](14-business-overview/summary.md)) | Ventas, compras, inventario y cierre de caja | En análisis (etapa 1): la caja, decidida; «Cómo va el negocio», después de Compras |
 | 15 · Sin conexión ([`15-offline`](15-offline/summary.md)) | Atender sin internet y lo que llega de alguien dado de baja | Etapa a (entrar sin conexión): Carlos la probó y anda, falta el manual; etapa b: por escribir |
 | 16 · Conteos (`16-stock-counts`) | Contar por sector | Por escribir |
 | 17 · Procesos (`17-processes`) | Los procesos del negocio, dibujados | Por escribir |
