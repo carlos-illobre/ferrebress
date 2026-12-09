@@ -13,58 +13,14 @@
      A.reauth(seguir)         «Confirmá que sos vos» (02 · R3.8)
      A.receipt(...)           el recibo rojo de lo que se cortó (02 · R5.7, 04 · R8)
      A.t("14:30")             la hora con el formato que eligió la persona en Configuración (04 · R3)
-
-   También suma las pantallas del bloque a window.V3_READY, para que se abran entre sí. */
+ */
 (function () {
   "use strict";
   var V3 = window.V3, S = V3.S, esc = V3.esc, icon = V3.icon, h = V3.h, $ = V3.$, $$ = V3.$$;
   var DEV = V3.device, D = DEV === "desktop";
 
-  /* ---------------- Las pantallas de este bloque, para la navegación ---------------- */
-  var MINE = ["app-notices", "app-no-permission", "device-link-indicator", "users", "roles", "audit-log", "audit-tape", "device-settings",
-    "tickets", "ticket", "all-tickets", "unreported-errors"];
-  if (!D) MINE.push("install-prompt");
-  var R = window.V3_READY || (window.V3_READY = []);
-  MINE.forEach(function (id) { if (R.indexOf(id) < 0) R.push(id); });
 
-  /* ---------------- Los íconos que faltan (de trazo, como los del kit) ---------------- */
-  var X = {
-    "a-finger": '<path d="M12 4a7 7 0 0 0-7 7v2"/><path d="M19 11a7 7 0 0 0-3.5-6"/><path d="M9 20c1-2 1.5-4.5 1.5-7a1.5 1.5 0 0 1 3 0c0 3-.5 5.5-1.5 8"/><path d="M6 18c.6-1.6 1-3.3 1-5a5 5 0 0 1 10 0c0 2-.2 3.8-.8 5.5"/>',
-    "a-scissors": '<circle cx="6" cy="6.5" r="2.8"/><circle cx="6" cy="17.5" r="2.8"/><path d="M8.3 8 20 18M8.3 16 20 6"/>',
-    "a-staple": '<path d="M5 15V9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M3 15h4M17 15h4"/>',
-    "a-stamp": '<path d="M9 3h6v5l2 3H7l2-3z"/><rect x="4" y="11" width="16" height="4" rx="1"/><path d="M5 19h14"/>',
-    "a-play": '<path d="M7 4.5v15L19.5 12z" fill="currentColor" fill-opacity=".2"/>',
-    "a-pause": '<path d="M8 5v14M16 5v14"/>',
-    "a-prev": '<path d="M18 5 9 12l9 7z"/><path d="M6 5v14"/>',
-    "a-next": '<path d="M6 5l9 7-9 7z"/><path d="M18 5v14"/>',
-    "a-bug": '<rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v8M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2"/>',
-    "a-signin": '<path d="M14 4h5v16h-5"/><path d="M3 12h11M10 8l4 4-4 4"/>',
-    "a-signout": '<path d="M10 4H5v16h5"/><path d="M9 12h12M17 8l4 4-4 4"/>',
-    "a-useradd": '<circle cx="10" cy="8" r="4"/><path d="M3 21c1-5 4-7 7-7 1.4 0 2.8.4 4 1.3"/><path d="M18 14v7M14.5 17.5h7"/>',
-    "a-userx": '<circle cx="10" cy="8" r="4"/><path d="M3 21c1-5 4-7 7-7 1.4 0 2.8.4 4 1.3"/><path d="M15.5 15.5l5 5M20.5 15.5l-5 5"/>',
-    "a-phonex": '<rect x="5" y="2.5" width="10" height="19" rx="2"/><path d="M15.5 9l5 5M20.5 9l-5 5"/>',
-    "a-shieldx": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 10l6 6M15 10l-6 6"/>',
-    "a-shield": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
-    "a-cloudoff": '<path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 2.2-3.4M11.5 5.2A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 19.5 17"/><path d="M3 3l18 18"/>',
-    "a-history": '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 4v4.5H8"/><path d="M12 7.5V12l3 2"/>',
-    "a-rename": '<path d="M3 17l1-4 9-9 3 3-9 9z"/><path d="M14 20h7"/>',
-    "a-cart": '<path d="M3 4h3l2.5 11h10L21 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
-    "a-hash": '<path d="M5 9h15M4 15h15M10 4 8 20M16 4l-2 16"/>',
-    "a-reset": '<path d="M4 4v5h5"/><path d="M4.5 9A8 8 0 1 1 4 13"/>',
-    "a-clip": '<path d="M16 7v9a4 4 0 0 1-8 0V6a2.5 2.5 0 0 1 5 0v9a1 1 0 0 1-2 0V7"/>',
-    "a-sparkle": '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
-    "a-folder": '<path d="M3 6h7l2 2h9v11H3z"/>',
-    "a-copy": '<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V4H4v12h4"/>',
-    "a-send": '<path d="M3 11l18-7-7 18-2.5-8z"/><path d="M11.5 14 21 4"/>',
-    "a-tank": '<path d="M5 6c0-1.7 3-3 7-3s7 1.3 7 3v12c0 1.7-3 3-7 3s-7-1.3-7-3z"/><path d="M5 6c0 1.7 3 3 7 3s7-1.3 7-3M5 13c0 1.7 3 3 7 3s7-1.3 7-3"/>',
-    "a-database": '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
-    "a-upload": '<path d="M12 20V9M7 13.5 12 8.5l5 5"/><path d="M4 4.5h16"/>',
-    "a-timer": '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/>',
-    "a-magnet": '<path d="M5 4h4v8a3 3 0 0 0 6 0V4h4v8a7 7 0 0 1-14 0z"/><path d="M5 8h4M15 8h4"/>',
-    "a-flag": '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
-    "a-eraser": '<path d="M4 15 13 6l6 6-7 7H8z"/><path d="M9 10l6 6M8 19h12"/>'
-  };
-  Object.keys(X).forEach(function (k) { V3.ICONS[k] = X[k]; });
+  /* Los íconos del bloque (a-…) están en el kit: common/art.js */
 
   /* ---------------- La hora (04 · R3): 24 horas o a. m./p. m., la que eligió la persona en este dispositivo ---------------- */
   function hour12() { try { return localStorage.getItem("v3a-hour") === "12"; } catch (e) { return false; } }
@@ -281,18 +237,10 @@
   /* ================================================================ Las piezas del bloque */
 
   /* El gafete de una persona: la cinta de su color, la foto con las iniciales */
-  function gafete(p, size, extra) {
-    var c = p.tone ? TONES[p.tone] : "#6d757c";
-    var ini = esc(p.initials || "?");
-    return '<svg class="a-gaf ' + (size || "") + " " + (extra || "") + '" viewBox="0 0 44 58" aria-hidden="true"><path d="M10 0l12 16L34 0" fill="none" stroke="' + c + '" stroke-width="4"/><rect x="18" y="13" width="8" height="6" rx="1" fill="#a9b0b6" stroke="#2a2119"/>' +
-      '<rect x="4" y="18" width="36" height="38" rx="4" fill="#fffbf2" stroke="#2a2119" stroke-width="1.5"/><rect x="4" y="18" width="36" height="9" rx="3" fill="' + c + '"/>' +
-      '<circle cx="22" cy="37" r="7" fill="#e2b47c" stroke="#2a2119"/><text x="22" y="53" font-family="Ticket, monospace" font-weight="700" font-size="8.5" text-anchor="middle" fill="#2a2119">' + ini + "</text></svg>";
-  }
+  function gafete(p, size, extra) { return V3.gafete(p, size, extra); }   // del kit
   /* El llaverito de un rol: una chapita de su color colgada de una argolla */
-  function roleTag(id, off) {
-    var r = ROLE[id]; if (!r) return "";
-    return '<span class="a-rtag' + (off ? " off" : "") + '" style="--rc:' + r.color + '"><i class="ring"></i><b>' + esc(r.name) + "</b></span>";
-  }
+  function roleTag(id, off) { return V3.roleTag(ROLE[id], off); }   // del kit
+
 
   /* Los objetos de la repisa: un dibujo chico por lugar */
   var OBJ = {
@@ -328,16 +276,8 @@
   }
 
   /* Una hoja que pregunta: devuelve una promesa con true o false */
-  function confirm(o) {
-    return new Promise(function (res) {
-      var s = V3.sheet({ title: o.title, width: o.width || 460, body: '<div class="a-confirm">' + (o.art || "") + "<p>" + o.text + "</p></div>",
-        foot: '<button class="btn" data-n>' + esc(o.no || "No, dejar") + '</button><button class="btn ' + (o.danger ? "danger" : "main") + '" data-y>' + (o.okIcon ? icon(o.okIcon) : "") + esc(o.ok || "Sí") + "</button>",
-        onClose: function () { res(false); } });
-      $("[data-n]", s.el).onclick = function () { s.close(); };
-      $("[data-y]", s.el).onclick = function () { var c = s.close; o.onClose = null; res(true); c("ok"); };
-      if (D) setTimeout(function () { $("[data-y]", s.el).focus(); }, 60);
-    });
-  }
+  function confirm(o) { return V3.confirm(o); }   // del kit
+
 
   /* «Confirmá que sos vos» (02 · R3.8): lo que da acceso pide Google o la huella de los últimos 5 minutos */
   var fresh = S["case"] !== "reauth";
@@ -375,6 +315,7 @@
     ROLES: ROLES, ROLE: ROLE, holders: holders, permsOfRoles: permsOfRoles, permsOf: permsOf, hasMore: hasMore, onlySuper: onlySuper,
     TYPES: TYPES, GROUP_ORDER: GROUP_ORDER, ACTIONS: ACTIONS, WEEK: WEEK, LASTWEEK: LASTWEEK,
     STATES: STATES, TICKETS: TICKETS, UNSENT: UNSENT, ERRORS: ERRORS, kindLabel: kindLabel,
-    gafete: gafete, roleTag: roleTag, shelf: shelf, OBJ: OBJ, confirm: confirm, reauth: reauth, cutList: cutList, doCut: doCut, receipt: receipt
+    gafete: gafete, roleTag: roleTag, shelf: shelf, OBJ: OBJ, confirm: confirm,
+    photoRequest: V3.photoRequest, linkQR: V3.linkQR, readCode: V3.readCode, newTicket: V3.openNewTicket, reauth: reauth, cutList: cutList, doCut: doCut, receipt: receipt
   };
 })();

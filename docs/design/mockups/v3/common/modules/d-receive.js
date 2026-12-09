@@ -53,9 +53,9 @@
             hb.appendChild(el);
           });
         }
-        var b = $("[data-recv]", m); if (b) b.onclick = function () { b.classList.add("open"); setTimeout(function () { V3.goWith("receive-goods", {}); }, 380); };
-        $$("[data-order]", m).forEach(function (x) { x.onclick = function () { V3.goWith("receive-goods", { order: x.getAttribute("data-order") }); }; });
-        $$("[data-resume]", m).forEach(function (x) { x.onclick = function (e) { e.stopPropagation(); V3.goWith("receive-goods", { order: "0157", resume: "1" }); }; });
+        var b = $("[data-recv]", m); if (b) b.onclick = function () { b.classList.add("open"); setTimeout(function () { V3.go("receive-goods", {}); }, 380); };
+        $$("[data-order]", m).forEach(function (x) { x.onclick = function () { V3.go("receive-goods", { order: x.getAttribute("data-order") }); }; });
+        $$("[data-resume]", m).forEach(function (x) { x.onclick = function (e) { e.stopPropagation(); V3.go("receive-goods", { order: "0157", resume: "1" }); }; });
         $("#rq", m).addEventListener("input", function () { st.q = this.value; docs(); });
         V3.markList($("#docs", m), ".rv-doc", { onEnter: function (el) { el.click(); } });
         if (RECV) m.appendChild(V3.cajon([{ title: "A medio cargar", items: half.map(function (x) { return { label: "Descartar la de " + (x.sid ? DD.sup(x.sid).name : "sin proveedor"), icon: "trash", onClick: function () { discard(x, $('.rv-board[data-id="' + x.id + '"]', m)); } }; }) }]));
@@ -80,7 +80,7 @@
           '<span class="rv-doc-kind print">' + DD.DOC[P.doc[0]] + "</span><b>" + esc(DD.sup(P.sid).name) + '</b><span class="print rv-doc-no">' + esc(P.doc[0] === "none" ? "—" : P.doc[1]) + "</span>" +
           '<span class="rv-doc-when">' + P.date + " · " + esc(P.by) + '</span><span class="rv-doc-marks">' + P.marks.map(markHTML).join("") + "</span></button>";
       }).join("");
-      $$(".rv-doc", box).forEach(function (b) { b.onclick = function () { V3.goWith("purchase", { id: b.getAttribute("data-id") }); }; });
+      $$(".rv-doc", box).forEach(function (b) { b.onclick = function () { V3.go("purchase", { id: b.getAttribute("data-id") }); }; });
     }
   }
 
@@ -179,7 +179,7 @@
       $$("[data-doc]", box).forEach(function (b) { b.onclick = function () { st.doc = b.getAttribute("data-doc"); $("#doc", main).innerHTML = docHTML(); wirePapers(box); ticket(); }; });
       $$("[data-pick-sup]", box).forEach(function (b) { b.onclick = supSheet; });
       var c;
-      if ((c = $("[data-cel]", box))) c.onclick = function () { V3.note(V3.linkReady() ? "Se le pidió la foto al celular: sacala allá." : "Vinculá el celular para sacar la foto con él, o subí un archivo."); if (V3.linkReady()) setTimeout(function () { st.photo = "reading"; papers(); readFake(); }, 900); };
+      if ((c = $("[data-cel]", box))) c.onclick = function () { V3.photoRequest({ "for": "para leer el comprobante", photo: "screws", onPhoto: function () { st.photo = "reading"; papers(); readFake(); } }); };
       if ((c = $("[data-file]", box))) c.onclick = function () { st.photo = "reading"; papers(); readFake(); };
       if ((c = $("[data-shoot]", box))) c.onclick = function () { st.photo = "reading"; phoneDraw(); readFake(); };
       if ((c = $("[data-cancel-read]", box))) c.onclick = function () { st.photo = "none"; if (PH) phoneDraw(); else papers(); V3.note("Se canceló la lectura: seguí a mano."); };
@@ -385,10 +385,10 @@
       var aside = $("#side", main);
       if (VOID && !isVoid) aside.appendChild(V3.cajon([{ title: "La compra", items: [{ label: "Anularla", sub: "Resta del stock lo que sumó", icon: "x", needsNet: true, onClick: voidSheet }] }]));
       var b;
-      if ((b = $("[data-order]", main))) b.onclick = function () { V3.goWith("purchase-order", { id: P.order }); };
-      if ((b = $("[data-go-acc]", main))) b.onclick = function () { V3.goWith("supplier-account", { sid: P.sid }); };
+      if ((b = $("[data-order]", main))) b.onclick = function () { V3.go("purchase-order", { id: P.order }); };
+      if ((b = $("[data-go-acc]", main))) b.onclick = function () { V3.go("supplier-account", { sid: P.sid }); };
       if ((b = $("[data-join]", main))) b.onclick = joinInvoice;
-      if ((b = $("[data-fix]", main))) b.onclick = function () { V3.goWith("receive-goods", { order: P.order || "", fix: P.id }); };
+      if ((b = $("[data-fix]", main))) b.onclick = function () { V3.go("receive-goods", { order: P.order || "", fix: P.id }); };
       if ((b = $("[data-was]", main))) b.onclick = function () { V3.sheet({ title: "Lo que había", width: 480, foot: false, body: '<div class="ledger"><div class="lg-row"><span class="print">Antes</span><span>Lámpara LED 12 W · 57 un.<small>Tomás Rivas, 28/11</small></span><b class="print">57</b></div><div class="lg-row"><span class="print">Ahora</span><span>Lámpara LED 12 W · 60 un. (3 rotas)<small>Lucía Ferreyra, 29/11</small></span><b class="print">60</b></div></div>' }); };
       // los dorsos de los renglones sin producto, recreados (el HTML se copió)
       $$(".pu-row.flip", main).forEach(function (el) { var i = Number(el.getAttribute("data-id").slice(1)); $$("[data-act]", el).forEach(function (a) { a.onclick = function (e) { e.stopPropagation(); el.classList.remove("is-flipped"); joinRow(i); }; }); });
@@ -409,7 +409,7 @@
           '<div class="alert amber">' + icon("info") + "<span>Lo recibido da " + money(312880 - 3600) + ": la factura dice " + money(3600) + " más. Se guarda igual; si pasa el tope, va a las anomalías.</span></div>",
         foot: '<button class="btn main" data-ok>' + icon("link") + "Abrocharla</button>" });
       $$("[data-t]", s.el).forEach(function (b) { b.onclick = function () { $$("[data-t]", s.el).forEach(function (x) { x.classList.toggle("is-on", x === b); }); }; });
-      $("[data-photo]", s.el).onclick = function () { V3.note(PH ? "Se abre la cámara." : "Se le pide la foto al celular, o se sube un archivo."); };
+      $("[data-photo]", s.el).onclick = function () { V3.photoRequest({ "for": "para la factura", photo: "screws", onPhoto: function () { V3.note("La foto de la factura quedó abrochada."); } }); };
       $("[data-ok]", s.el).onclick = function () {
         s.close(); var old = JSON.parse(JSON.stringify(P));
         var st = h('<div class="pu-staple-fly">' + V3.dart.stapler() + "</div>"); document.body.appendChild(st); setTimeout(function () { st.remove(); }, 700);

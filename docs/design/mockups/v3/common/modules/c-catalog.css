@@ -132,7 +132,7 @@
 
 /* Duplicados en el celular */
 [data-device="phone"] .c-dup { display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
-[data-device="phone"] .c-dup > *, [data-device="phone"] .c-dup-side > *, [data-device="phone"] .c-dup-main > * { flex: none; }
+[data-device="phone"] .c-dup-side > *, [data-device="phone"] .c-dup-main > * { flex: none; }
 [data-device="phone"] .c-felt { overflow: visible; }
 [data-device="phone"] .c-dup-side { gap: 8px; }
 [data-device="phone"] .c-trays { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -502,7 +502,7 @@
 .c-drop-in svg { width: 220px; height: 100px; } .c-drop-in .hand { font-size: 28px; }
 /* Listas en el celular */
 [data-device="phone"] .c-lists { display: flex; flex-direction: column; gap: 10px; }
-[data-device="phone"] .c-lists > *, [data-device="phone"] .c-lists-left > *, [data-device="phone"] .c-lists-right > * { flex: none; }
+[data-device="phone"] .c-lists-left > *, [data-device="phone"] .c-lists-right > * { flex: none; }
 [data-device="phone"] .c-lists-right { order: -1; }
 [data-device="phone"] .c-door-panel { flex-direction: row; padding: 10px 12px; gap: 10px; }
 [data-device="phone"] .c-slot-wrap svg { width: 120px; height: 56px; }
@@ -637,7 +637,7 @@
 .c-discarded { flex: 1; } .c-discarded svg { width: 160px; height: 110px; }
 /* Ver qué cambia en el celular */
 [data-device="phone"] .c-review { display: flex; flex-direction: column; gap: 10px; }
-[data-device="phone"] .c-review > *, [data-device="phone"] .c-rv-left > * { flex: none; }
+[data-device="phone"] .c-rv-left > * { flex: none; }
 [data-device="phone"] .c-piles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
 [data-device="phone"] .c-pile-btn .hand { font-size: 24px; } [data-device="phone"] .c-pile-btn small { display: none; }
 [data-device="phone"] .c-pile-btn > span:not(.c-cards):not(.c-redclip) { font-size: 12px; }
@@ -797,7 +797,6 @@ button.c-cf-v:hover .c-pencil { opacity: 1; }
 .c-pad-big svg { width: 120px; height: 120px; }
 /* El proveedor en el celular: los separadores asoman arriba, como en una agenda */
 [data-device="phone"] .c-sup { display: flex; flex-direction: column; gap: 12px; }
-[data-device="phone"] .c-sup > * { flex: none; }
 [data-device="phone"] .c-binder { grid-template-columns: 1fr; padding: 8px; }
 [data-device="phone"] .c-spine { flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding: 0 0 8px; }
 [data-device="phone"] .c-spine > .btn { align-self: auto; }

@@ -115,7 +115,7 @@
     if (!opts.unsent) sec.push('<div class="z-sec"><div class="z-ttl">Movimientos</div>' + gs.map(function (g, i) {
       return '<details class="z-grp' + (g[1] ? "" : " zero") + '"><summary><span>' + g[0] + (g[1] ? " (" + g[1] + ")" : "") + "</span><b>" + (g[2] ? (g[3] > 0 ? "+ " : "− ") + money(g[2]) : "—") + "</b></summary>" +
         (g[4].length ? g[4].map(function (x) { return '<div class="z-sub"><span>' + x[0] + " · " + esc(x[1]) + "</span><span>" + money(x[2]) + "</span></div>"; }).join("") + (g[0] === "Ventas en efectivo" ? '<button class="link small" data-go="today-sales">Ver las ventas</button>' : "") : '<div class="z-sub"><span>Sin movimientos de este tipo</span></div>') + "</details>";
-    }).join("") + (c.rich ? '<div class="z-void">ANULADO · Gasto de $ 6.000 · Fletes · «Lo pagó el proveedor». No cuenta.</div>' : "") + "</div>");
+    }).join("") + (c.rich ? '<div class="z-void">ANULADO · Gasto de $ 6.000 · Flete · «Lo pagó el proveedor». No cuenta.</div>' : "") + "</div>");
     if (!opts.unsent) sec.push('<div class="z-sec"><div class="z-ttl">Tarjetas, QR y cuentas</div>' +
       [["debit", "Débito", 12, 158000], ["credit", "Crédito 1 cuota", 4, 96000], ["credit", "Crédito 3 cuotas", 2, 64000], ["transfer", "Transferencia o QR · ventas", 9, 352000], ["transfer", "Transferencia o QR · cobros", 1, 28000], ["account", "Vendido en cuenta corriente", 3, 87000], ["credit-bal", "Pagado con saldo a favor", 1, 3500]].map(function (e) {
         return '<div class="z-row"><span><i class="z-dot" style="background:var(--pay-' + e[0] + ')"></i>' + e[1] + " (" + e[2] + ")</span><b>" + money(e[3]) + "</b></div>"; }).join("") +
@@ -171,7 +171,8 @@
         if (!dgt) { r.className = "pn-r"; r.textContent = k === "a" ? "Se compara con Débito + Crédito" : "Se compara con Transferencia o QR"; return; }
         var d = v - want;
         r.className = "pn-r " + (d === 0 ? "ok" : Math.abs(d) > TOPE ? "bad" : "warn");
-        r.innerHTML = d === 0 ? icon("check") + "Coincide" : (d > 0 ? "Hay " + money(d) + " más" : "Faltan " + money(-d)) + (Math.abs(d) > TOPE ? ": pasa el tope, queda para revisar" : "");
+        var gap = d > 0 ? "hay " + money(d) + " más" : "faltan " + money(-d);
+        r.innerHTML = d === 0 ? icon("check") + "<b>Coincide</b>" : Math.abs(d) > TOPE ? icon("warning") + "<b>No coincide</b>: " + gap + ". Pasa el tope de " + money(TOPE) + " y va a Anomalías." : icon("eye") + "<b>Revisá</b>: " + gap + " (hasta el tope de " + money(TOPE) + ").";
       });
     });
   }
@@ -207,7 +208,8 @@
     root.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") save(); });
     return save;
   }
-  function adjustSheet(c) {
+  function adjustSheet(c, o) {
+    o = o || {};
     var s = V3.sheet({ title: "Ajuste de caja", width: 600, cls: "adj-sheet", icon: icon("scale"), body: adjustForm(c, true),
       foot: '<button class="btn" data-x>Cancelar</button><button class="btn main" data-save data-needs-net>' + icon("check") + "<span>Anotar el ajuste</span></button>" });
     var save = wireAdjust(s.body, c, function (z, sign, v, why) {
@@ -216,7 +218,11 @@
       V3.done("Ajuste de " + (sign > 0 ? "+ " : "− ") + money(v) + " anotado en la caja abierta. El cierre del " + z.d.toLowerCase() + " queda «con ajuste».", function () { z.adj = null; if (SCREEN === "register-closings") drawBook(); });
     });
     $("[data-save]", s.el).onclick = save; $("[data-x]", s.el).onclick = function () { s.close(); };
+    if (o.filled) { $('[data-sign="1"]', s.el).click(); var a = $("[data-amt]", s.el); a.value = "1.200"; $("[data-why]", s.el).value = "El billete de $ 1.000 y dos de $ 100 estaban en el sobre de los cambios"; var zb = $('[data-z="z408"]', s.el); if (zb) zb.click(); a.dispatchEvent(new Event("input")); }
+    return s;
   }
+  /* El ajuste es una hoja que se abre encima: desde un cierre y desde la caja abierta (en la caja, sin cierre elegido). */
+  V3.adjustSheet = function (o) { return adjustSheet(null, o); };
 
   /* ================================================================ close-register: girar la llave */
   function closeRegister(m) {
@@ -285,7 +291,7 @@
       } else if (k === "diff") {
         var dd = d();
         html = '<h2 class="cr-h hand">Se abrió el sobre</h2><div class="cmp-two"><div class="ct"><span>Contaste</span><b>' + money(st.total) + '</b></div><div class="ct vs">contra</div><div class="ct"><span>Debería haber</span><b>' + money(EXPECTED) + "</b></div></div>" +
-          '<div class="big-stamp ' + diffCls(dd) + (anim ? " hit" : "") + '">' + diffTxt(dd).toUpperCase() + "</div>" +
+          '<div class="big-stamp lg ' + ({ ok: "green", plus: "amber", big: "red" }[diffCls(dd)] || "red") + (anim ? " stamp-down" : "") + '">' + diffTxt(dd).toUpperCase() + "</div>" +
           (Math.abs(dd) > TOPE ? '<div class="alert amber">' + icon("warning") + "<span>Pasa el tope de " + money(TOPE) + ": se guarda igual y queda para revisar en Administración.</span></div>" : "") +
           '<label class="postit"><span>Nota (si querés)</span><textarea data-note rows="2" placeholder="Por ejemplo: se dio mal un vuelto">' + esc(st.note) + "</textarea></label>" +
           foot("Seguir" + icon("next"), dd !== 0 ? '<button class="btn" data-recount data-key="V">' + icon("refresh") + "Volver a contar</button>" : "");
@@ -461,21 +467,6 @@
     if (C === "adjust") setTimeout(function () { adjustSheet(CL[0]); }, 250);
   }
 
-  /* ================================================================ register-adjustment: el ajuste, desde la caja abierta */
-  function adjustment(m) {
-    m.classList.add("adj-screen");
-    m.innerHTML = '<div class="adj-card card"><div class="adj-head"><h2 class="hand">Ajuste de caja</h2><p class="muted">Corrige un cierre que se contó mal. Queda en la caja abierta; el cierre no cambia.</p></div>' + adjustForm(null, false) +
-      '<div class="adj-foot"><button class="btn" data-go="cash-register">' + icon("back") + 'Volver a la caja</button><button class="btn main lg" data-save data-needs-net data-key="G">' + icon("check") + "<span>Anotar el ajuste</span></button></div></div>";
-    var card = $(".adj-card", m);
-    var save = wireAdjust(card, null, function (z, sign, v, why) {
-      var stamp = h('<div class="adj-done anim-pop"><span class="big-stamp ok hit">ANOTADO</span><p>' + (sign > 0 ? "+ " : "− ") + money(v) + " en la caja abierta, corrige el cierre del " + esc(z.d.toLowerCase()) + '.</p><button class="btn" data-go="cash-register">' + icon("back") + "Volver a la caja</button></div>");
-      card.appendChild(stamp);
-      V3.done("Ajuste de " + (sign > 0 ? "+ " : "− ") + money(v) + " anotado. El cierre del " + z.d.toLowerCase() + " queda «con ajuste».", function () { stamp.remove(); });
-    });
-    $("[data-save]", m).onclick = save;
-    if (C === "filled") { $('[data-sign="1"]', m).click(); var a = $("[data-amt]", m); a.value = "1.200"; $("[data-why]", m).value = "El billete de $ 1.000 y dos de $ 100 estaban en el sobre de los cambios"; $('[data-z="z408"]', m).click(); }
-  }
-
   /* ================================================================ Arranque */
   if (SCREEN === "close-register") V3.screen({ id: "close-register", drawer: "cash-register", title: "Cerrar la caja", perm: "Cerrar la caja",
     cases: [["diff", "Comparar: faltan $ 500 (contó 2 veces)"], ["big", "Comparar: sobran $ 2.300, pasa el tope"], ["fund", "El fondo"], ["elec", "Tarjetas y QR"], ["save", "Girar la llave"], ["saved", "Guardado: la cinta Z"], ["other", "Otra persona cerró mientras tanto"]],
@@ -483,6 +474,5 @@
   if (SCREEN === "register-closings") V3.screen({ id: "register-closings", drawer: PH ? "cash-register" : "register-closings", title: "Cierres", perm: "Ver los cierres de caja", needsNet: true,
     cases: [["closing", "Un cierre abierto: la cinta Z"], ["late", "Un cierre con ventas que llegaron después"], ["adjust", "Anotando un ajuste desde un cierre"], ["empty", "Ningún cierre todavía"]],
     render: closings });
-  if (SCREEN === "register-adjustment") V3.screen({ id: "register-adjustment", drawer: "cash-register", title: "Ajuste de caja", perm: "Ajustar la caja", needsNet: true,
-    cases: [["filled", "Cargado, listo para anotar"]], render: adjustment });
+  /* register-adjustment no tiene pantalla propia: es la caja (cash.js) con la hoja del ajuste encima. */
 })();

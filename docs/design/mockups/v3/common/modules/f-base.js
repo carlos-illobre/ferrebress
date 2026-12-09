@@ -1,23 +1,18 @@
 /* Bloque F · Lo común a la registradora y a la oficina (Caja y Negocio).
    No cambia el kit: suma lo que estas pantallas comparten.
 
-     window.F3.dial(stops)          la perilla del período, la misma de Resumen (overview), con las paradas que pida la pantalla
+     window.F3.dial(stops)          la perilla del período del kit (V3.dial), con las paradas que pida la pantalla
      window.F3.head(main, o)        arriba de una pestaña de Negocio: la perilla (o lo que la reemplaza), «Actualizar» con la hora
                                     y el cajón «Otras cosas»
-     window.F3.cur()                el período elegido: vale para todas las pestañas hasta que se cambia (14 · R10.1)
+     window.F3.cur()                el período elegido (V3.period, del kit): vale para Resumen y todas las pestañas (14 · R10.1)
      window.F3.flap(texto)          el contador de paletas
      window.F3.cmp(a, b, contra)    la comparación con su flecha
      window.F3.explain(…)           «¿De dónde sale?»: la tira de la sumadora de un número (00 · R8.1)
      window.F3.hidden()             el importe tapado con cinta de papel (11 · R1.3)
-     window.F3.bar(parte)           la barra fina de una fila de tabla (no es gráfico, 14 · R9.7)
-
-   También suma los ids del bloque a window.V3_READY, para que las pantallas se abran entre sí. */
+     window.F3.bar(parte)           la barra fina de una fila de tabla (no es gráfico, 14 · R9.7) */
 (function () {
   "use strict";
   var V3 = window.V3, icon = V3.icon, h = V3.h, $ = V3.$, $$ = V3.$$, money = V3.money, esc = V3.esc, PH = V3.device === "phone";
-  var MINE = ["close-register", "register-closings", "register-adjustment", "business-sales", "business-purchases", "inventory", "expenses", "accountant", "suppliers-debt", "not-sold"];
-  var R = window.V3_READY = window.V3_READY || [];
-  MINE.forEach(function (id) { if (R.indexOf(id) < 0) R.push(id); });
 
   var F = window.F3 = {};
   F.svg = function (vb, inner, cls) { return '<svg viewBox="' + vb + '"' + (cls ? ' class="' + cls + '"' : "") + ' aria-hidden="true">' + inner + "</svg>"; };
@@ -32,10 +27,10 @@
     year: { name: "Año", key: "A", label: "este año (de enero al 8 de diciembre)", prevLabel: "de enero al 8/12/2025", lyLabel: null, total: 186420000, prev: 151300000, ly: null, n: 14215, pn: 12260, lyn: null },
     range: { name: "Rango", key: "R", label: "del 15 al 30 de noviembre", prevLabel: "del 30/10 al 14/11", lyLabel: "del 15 al 30/11/2025", total: 12460000, prev: 11980000, ly: 10120000, n: 931, pn: 902, lyn: 790 }
   };
-  var KEY = "f3-period";
-  F.curId = function () { var v = null; try { v = sessionStorage.getItem(KEY); } catch (e) { } return F.PER[v] ? v : "month"; };
+  /* El período elegido es el del kit (V3.period): el mismo en Resumen y en todas las pestañas de Negocio */
+  F.curId = function () { return V3.period.id(); };
   F.cur = function () { var id = F.curId(), p = F.PER[id]; p.id = id; p.k = p.total / F.PER.month.total; return p; };
-  F.setPer = function (id) { try { sessionStorage.setItem(KEY, id); } catch (e) { } };
+  F.setPer = function (id) { V3.period.set(id); };
 
   /* Reparte un total entre filas, en proporción, y deja que la suma cierre (redondeo a $ 100) */
   F.split = function (rows, total, idx) {
@@ -49,46 +44,10 @@
     return out;
   };
 
-  /* ---------------- La perilla del período: la misma pieza de Resumen ---------------- */
-  var ANG = {};
-  F.dial = function (stops) {
-    var spread = { 5: [-78, -40, 0, 40, 78], 4: [-66, -22, 22, 66], 3: [-50, 0, 50] }[stops.length];
-    var rx = PH ? 118 : 128, ry = 50;
-    return '<div class="dial-plate f-dial"><span class="dial-ttl">Período</span><div class="dial">' + stops.map(function (id, i) {
-      var a = spread[i] * Math.PI / 180, x = Math.sin(a) * rx, y = -Math.cos(a) * ry;
-      ANG[id] = Math.atan2(x, -y) * 180 / Math.PI;
-      return '<button class="dial-stop" data-per="' + id + '" style="--x:' + x.toFixed(1) + "px;--y:" + y.toFixed(1) + 'px"><span class="dk">' + F.PER[id].key + "</span>" + F.PER[id].name + "</button>";
-    }).join("") + '<button class="knob-big" data-pk data-key="P" title="El período (Alt + P y la letra)"><span class="pointer" data-ptr></span></button></div></div>';
-  };
-  F.wireDial = function (root, stops, onPick) {
-    var awaitP = false;
-    function show(id) {
-      var p = $("[data-ptr]", root); if (p) p.style.transform = "rotate(" + (ANG[id] || 0) + "deg)";
-      $$("[data-per]", root).forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-per") === id); });
-    }
-    function pick(id) {
-      if (id === "range") { rangeSheet(function () { F.setPer("range"); show("range"); onPick("range"); }); return; }
-      F.setPer(id); show(id); onPick(id);
-    }
-    $$("[data-per]", root).forEach(function (b) { b.onclick = function () { pick(b.getAttribute("data-per")); }; });
-    var kb = $("[data-pk]", root); if (kb) kb.onclick = function () { awaitP = true; document.body.classList.add("await-p"); V3.note("Tocá la letra del período: " + stops.map(function (s) { return F.PER[s].key; }).join(", ") + "."); };
-    document.addEventListener("keydown", function (e) {
-      if (!awaitP || e.altKey || e.key === "Alt") return;
-      var k = e.key.toUpperCase(), id = stops.filter(function (x) { return F.PER[x].key === k; })[0];
-      awaitP = false; document.body.classList.remove("await-p");
-      if (id) { e.preventDefault(); pick(id); }
-    });
-    var c = stops.indexOf(F.curId()) >= 0 ? F.curId() : "month";
-    show(c);
-    return { pick: pick, show: show };
-  };
-  function rangeSheet(ok) {
-    var s = V3.sheet({ title: "Un rango de fechas", width: 460, icon: icon("calendar"),
-      body: '<div class="f-range"><label class="field"><span class="muted">Desde</span><input type="date" id="fd1" value="2026-11-15" max="2026-12-08"></label><label class="field"><span class="muted">Hasta</span><input type="date" id="fd2" value="2026-11-30" max="2026-12-08"></label></div>',
-      foot: '<button class="btn main" data-ok>' + icon("check") + "Ver ese rango</button>" });
-    $("[data-ok]", s.el).onclick = function () { s.close(); ok(); };
-  }
-  F.rangeSheet = rangeSheet;
+  /* La perilla del período es la del kit (V3.dial, V3.wireDial), la misma de Resumen */
+  F.dial = function (stops) { return V3.dial(stops, { cls: "f-dial" }); };
+  F.wireDial = function (root, stops, onPick) { return V3.wireDial(root, stops, onPick); };
+  F.rangeSheet = V3.rangeSheet;
 
   /* ---------------- Arriba de cada pestaña de Negocio ---------------- */
   F.head = function (m, o) {
@@ -116,22 +75,11 @@
     return '<div class="cmp ' + (cls || "") + '"><span class="arr ' + (v >= 0 ? "up" : "down") + '">' + (v >= 0 ? "▲" : "▼") + " " + Math.abs(v) + ' %</span><span class="vs">contra ' + esc(label) + "</span></div>";
   };
   F.bar = function (part, tone) { return '<span class="f-bar"><i style="transform:scaleX(' + Math.max(0, Math.min(1, part)).toFixed(3) + ')' + (tone ? ";background:" + tone : "") + '"></i></span>'; };
-  F.hidden = function () { return '<span class="f-taped" title="Tapado: lo ve quien tiene «Ver la deuda con proveedores»"><span>$ ••••••</span></span>'; };
-  F.explain = function (title, rows, note, foot) {
-    var s = V3.sheet({ title: title, width: 500, icon: icon("info"), body:
-      '<div class="adding-tape">' + rows.map(function (r) { return r.total ? '<div class="at-total"><span>' + esc(r[0]) + "</span><b>" + r[1] + "</b></div>" : '<div class="at-row' + (r.zero ? " zero" : "") + '"><span>' + esc(r[0]) + "</span><b>" + r[1] + "</b></div>"; }).join("") + "</div>" +
-      (note ? '<p class="muted">' + note + "</p>" : ""), foot: foot || false });
-    return s;
-  };
+  F.hidden = function () { return V3.taped(false, "Tapado: lo ve quien tiene «Ver la deuda con proveedores»"); };   // la cinta del kit
+  F.explain = V3.explain;   // la tira de la sumadora, del kit
   /* Una tabla en un papel con la esquina doblada: atrás, «Bajar planilla» (el «…» de cada tabla, 14 · R9.8) */
-  F.flipCard = function (o) {
-    var acts = o.actions || [{ label: "Bajar planilla", icon: "download", onClick: function () { F.down(o.file || "planilla.xlsx"); } }];
-    var el = h('<div class="flip f-card ' + (o.cls || "") + '"><div class="flip-inner"><div class="face front">' + o.front +
-      '<button class="dogear" data-flip title="Dar vuelta: más cosas (Alt + .)"><span class="sr">Dar vuelta</span></button></div>' +
-      '<div class="face back"><div class="back-title"><span>' + esc(o.backTitle || "Del otro lado") + '</span><button class="btn ghost sm" data-unflip>' + icon("flip") + "Dar vuelta</button></div>" +
-      acts.map(function (a, i) { return '<button class="stamp" data-fact="' + i + '">' + icon(a.icon || "chevR") + esc(a.label) + "</button>"; }).join("") + "</div></div></div>");
-    $$("[data-fact]", el).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); el.classList.toggle("is-flipped", false); acts[+b.getAttribute("data-fact")].onClick(); }; });
-    return el;
+  F.flipCard = function (o) {   // la tarjeta del kit
+    return V3.flipCard({ front: o.front, backTitle: o.backTitle, cls: "f-card " + (o.cls || ""), actions: o.actions || [{ label: "Bajar planilla", icon: "download", onClick: function () { F.down(o.file || "planilla.xlsx"); } }] });
   };
   /* Un selector de pocas opciones que se ve como una corredera de bronce con muescas */
   F.slider = function (name, opts, on, key) {
@@ -149,6 +97,6 @@
     var s = V3.sheet({ title: title, width: 520, body: '<div class="f-pick">' + list.map(function (x) { return '<button class="stamp' + (x[0] === cur ? " is-on" : "") + '" data-p="' + esc(x[0]) + '">' + esc(x[1]) + "</button>"; }).join("") + "</div>", foot: false });
     $$("[data-p]", s.el).forEach(function (b) { b.onclick = function () { s.close(); onPick(b.getAttribute("data-p")); }; });
   };
-  F.photo = function (ph) { return ph ? '<span class="thumb"><img src="../../common/photos/' + ph + '.webp" alt=""></span>' : '<span class="thumb empty">' + icon("box") + "</span>"; };
+  F.photo = function (ph) { return window.D2.thumb({ photo: ph }); };   // la del kit (data.js)
   F.whatsapp = function () { return F.svg("0 0 24 24", '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z" fill="#25d366"/><path d="M8.6 7.4c.3-.6.6-.6.9-.6h.7c.2 0 .5 0 .7.6l1 2.3c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .7.7 1.2 1.7 2.1 2.9 2.7.3.1.5.1.7-.1l.8-.9c.2-.3.5-.3.8-.2l2.2 1c.3.2.5.3.5.6 0 .4-.1 1.4-.9 2-.8.6-1.8.8-2.9.4-3.2-1-5.6-3.5-6.7-6.6-.4-1.2-.2-2.4.4-3.3z" fill="#fff"/>', "f-wa"); };
 })();

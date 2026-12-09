@@ -14,7 +14,6 @@
 .sp-tally .rv-h { margin: 0; }
 .sp-big { font-size: 38px; line-height: 1; }
 .sp-big.green { color: var(--green-2); font-size: 30px; }
-.taped.big { min-width: 170px; height: 34px; }
 .sp-late { display: flex; align-items: center; gap: 10px; }
 .sp-late .big-stamp { font-size: 14px; padding: 1px 8px; border-width: 3px; }
 .sp-late .print { font-weight: 700; color: var(--red-2); font-size: 18px; }

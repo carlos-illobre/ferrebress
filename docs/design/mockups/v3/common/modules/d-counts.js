@@ -112,7 +112,7 @@
         var NS = DD.NO_SECTOR;
         zones.appendChild(h('<button class="cn-loose" data-nosector>' + '<span class="cn-loose-boxes"><i></i><i></i><i></i></span><span><b>Sin sector</b><small>' + (UPTODATE ? NS.n + " productos" : NS.due + " vencidos de " + NS.n) + "</small></span>" + icon("chevR") + "</button>"));
         $$(".cn-zone", m).forEach(function (z) { z.onclick = function () { pick(z.getAttribute("data-sid"), true); }; });
-        $("[data-nosector]", m).onclick = function () { V3.goWith("stock", { sector: "none" }); };
+        $("[data-nosector]", m).onclick = function () { V3.go("stock", { sector: "none" }); };
         wireGo(m);
         V3.markList(zones, ".cn-zone", { onMark: function (el) { pick(el.getAttribute("data-sid")); }, onEnter: function (el) { startOrResume(el.getAttribute("data-sid")); } });
         if (PH) left.appendChild(V3.cajon(cajon()));
@@ -123,8 +123,8 @@
     });
     function cajon() { return [{ title: "Conteos", items: [{ label: "Los sectores", sub: "El recorrido del local, en orden", icon: "store", letter: "S", onClick: function () { V3.go("sectors"); } }, { label: "El historial", sub: "Los conteos cerrados", icon: "book", letter: "H", onClick: function () { V3.go("count-history"); } }] }]; }
     function wireGo(root) {
-      $$("[data-open-count]", root).forEach(function (b) { b.onclick = function () { V3.goWith("count", { sid: b.getAttribute("data-open-count") }); }; });
-      var c = $("[data-new-sector]", root); if (c) c.onclick = function () { V3.goWith("sectors", { add: 1 }); };
+      $$("[data-open-count]", root).forEach(function (b) { b.onclick = function () { V3.go("count", { sid: b.getAttribute("data-open-count") }); }; });
+      var c = $("[data-new-sector]", root); if (c) c.onclick = function () { V3.go("sectors", { add: 1 }); };
     }
     function pick(sid, fromClick) {
       sel = sid;
@@ -146,7 +146,7 @@
     }
     function wireCard(card, sid) {
       var g = $(".cn-go", card); if (g) g.onclick = function () { startOrResume(sid); };
-      $("[data-see]", card).onclick = function () { V3.goWith("sectors", { open: sid }); };
+      $("[data-see]", card).onclick = function () { V3.go("sectors", { open: sid }); };
     }
     function phoneCard(sid) {
       var s = V3.sheet({ title: sname(sid), body: cardHTML(sid).replace("cn-card card anim-pop", "cn-card in-sheet"), foot: false });
@@ -154,10 +154,10 @@
     }
     function startOrResume(sid) {
       var I = DD.SECTOR_INFO[sid];
-      if (!COUNT) { V3.goWith("sectors", { open: sid }); return; }
-      if (I.open) { V3.goWith("count", { sid: sid }); return; }
+      if (!COUNT) { V3.go("sectors", { open: sid }); return; }
+      if (I.open) { V3.go("count", { sid: sid }); return; }
       if (!V3.online()) { V3.note("Para empezar un conteo hace falta conexión."); return; }
-      V3.busy($(".cn-go"), 700, "Abriendo el conteo…").then(function () { V3.goWith("count", { sid: sid, "case": "new" }); });
+      V3.busy($(".cn-go"), 700, "Abriendo el conteo…").then(function () { V3.go("count", { sid: sid, "case": "new" }); });
     }
     function emptyNoSectors() {
       return '<div class="cn-empty"><div class="cn-plan empty"><span class="cn-door">' + icon("door") + 'Entrada</span><span class="cn-chalk hand">Acá va el local</span></div>' +
@@ -223,7 +223,7 @@
         $("#hang", n).onclick = hang; $("#nohang", n).onclick = function () { adding = false; draw(); };
       }
       route.appendChild(h('<button class="sc-row nosector" data-nos><span class="sc-step">' + icon("box") + '</span><span class="sc-sign none"><span class="sign">Sin sector</span></span><span class="sc-n"><b>' + DD.NO_SECTOR.n + "</b> productos</span>" + (PH ? "" : '<span class="sc-last muted">Verlos en el stock</span>') + icon("chevR") + "</button>"));
-      $("[data-nos]", route).onclick = function () { V3.goWith("stock", { sector: "none" }); };
+      $("[data-nos]", route).onclick = function () { V3.go("stock", { sector: "none" }); };
       if (COUNT) $$(".sc-grip", route).forEach(grip);
     }
     function add() { if (!V3.online()) { V3.note("Para crear un sector hace falta conexión."); return; } adding = true; draw(); }
@@ -296,7 +296,7 @@
       if (o) {
         var s1 = V3.sheet({ title: "No se puede borrar", width: 480, body: '<div class="sc-cant">' + V3.dart.clipboard(o.done, o.of) + "<p><b>«" + esc(names[sid]) + "» tiene un conteo abierto.</b> Lo " + (o.by.length > 1 ? "están" : "está") + " contando " + esc(people(o.by)) + " desde " + esc(o.at) + ". Para borrarlo, primero hay que cerrar o descartar ese conteo.</p></div>",
           foot: '<button class="btn" data-x>Entendido</button><button class="btn main" data-goc>' + icon("pencil") + "Ir al conteo</button>" });
-        $("[data-x]", s1.el).onclick = function () { s1.close(); }; $("[data-goc]", s1.el).onclick = function () { V3.goWith("count", { sid: sid }); };
+        $("[data-x]", s1.el).onclick = function () { s1.close(); }; $("[data-goc]", s1.el).onclick = function () { V3.go("count", { sid: sid }); };
         return;
       }
       function go() {
@@ -362,8 +362,8 @@
       }
       drawShelf();
       $("[data-pdf]", s.el).onclick = function (e) { V3.busy(e.currentTarget, 900, "Armando el PDF…").then(function () { V3.done("Se bajó «Conteo " + names[sid] + ".pdf»: código y descripción, sin cantidades"); }); };
-      var cb = $("[data-count]", s.el); if (cb) cb.onclick = function () { if (!o && !V3.online()) return; V3.goWith("count", o ? { sid: sid } : { sid: sid, "case": "new" }); };
-      $$("[data-hist]", s.el).forEach(function (b) { b.onclick = function () { V3.goWith("count-history", { id: b.getAttribute("data-hist") }); }; });
+      var cb = $("[data-count]", s.el); if (cb) cb.onclick = function () { if (!o && !V3.online()) return; V3.go("count", o ? { sid: sid } : { sid: sid, "case": "new" }); };
+      $$("[data-hist]", s.el).forEach(function (b) { b.onclick = function () { V3.go("count-history", { id: b.getAttribute("data-hist") }); }; });
     }
   }
 
@@ -460,7 +460,7 @@
       var cj = V3.cajon([{ title: "El conteo", items: [
         { label: "Revisar y cerrar", sub: pendingCount() + " sin contar todavía", icon: "check", perm: "Ajustar stock", needsNet: true, letter: "R", onClick: review },
         { label: "Dejarlo para después", sub: "Queda abierto y se retoma desde cualquier dispositivo", icon: "clock", letter: "D", onClick: function () { V3.done("El conteo queda abierto"); setTimeout(function () { V3.go("counts"); }, 600); } },
-        { label: "Ver el sector", icon: "store", letter: "S", onClick: function () { V3.goWith("sectors", { open: sid }); } },
+        { label: "Ver el sector", icon: "store", letter: "S", onClick: function () { V3.go("sectors", { open: sid }); } },
         { label: "Descartar el conteo", sub: "Sin mover nada de stock", icon: "trash", perm: "Contar stock", needsNet: true, letter: "X", onClick: discard }
       ].filter(function (it) { return !(it.letter === "R" && (!PH || all)); }) }]);
       var box = PH ? $(".ct-thumbbar", main) : $("#sideFoot", main);
@@ -470,7 +470,7 @@
       var r = $(".ct-review", box); if (r) r.onclick = review;
       if (!PH) desk();
     }
-    function review() { if (!V3.online()) { V3.note("Para revisar y cerrar hace falta conexión."); return; } V3.goWith("count-review", { sid: sid }); }
+    function review() { if (!V3.online()) { V3.note("Para revisar y cerrar hace falta conexión."); return; } V3.go("count-review", { sid: sid }); }
     /* La mesa: lo que se está contando ahora */
     function desk() {
       var box = PH ? null : $("#desk", main);
@@ -594,7 +594,7 @@
         if (!its.some(function (x) { return x.id === pid; })) { t.innerHTML = '<b>' + esc(p.desc) + '</b><small class="red">Está en «' + esc(sname(p.sector)) + "». Cerrá el lector para decidir si lo pasás acá.</small>"; setTimeout(function () { sh.close(); choose(pid); }, 900); return; }
         var l = lines[pid];
         lines[pid] = { qty: (l ? l.qty : 0) + 1, by: ME, at: "ahora", pending: !V3.online() };
-        $("#clkArt", clk).innerHTML = V3.dart.clicker(lines[pid].qty); $("#clkArt", clk).classList.remove("tick"); void clk.offsetWidth; $("#clkArt", clk).classList.add("tick");
+        $("#clkArt", clk).innerHTML = V3.dart.clicker(lines[pid].qty); $("#clkArt", clk).classList.remove("is-tick"); void clk.offsetWidth; $("#clkArt", clk).classList.add("is-tick");
         if (PH && navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) try { navigator.vibrate(30); } catch (e) { /* sin vibrador */ }
         t.innerHTML = "<b>" + esc(p.desc) + '</b><span class="hand">lleva ' + DD.qtyStr(lines[pid].qty) + "</span>";
         last.pid = pid; draw(); foot();
@@ -689,14 +689,14 @@
         '<p class="small muted">' + (PH ? "Se aplica todo junto. No se puede anular." : "Al cerrar, cada diferencia se aplica como un ajuste «Conteo de " + esc(sname(sid)) + "». Las grandes también van a las anomalías. Un conteo cerrado no se anula.") + "</p>" +
         '<div id="closeBox"><button class="btn main lg rvw-close" data-key="C" data-needs-net>' + icon("check") + label() + "</button></div>";
       var cj = V3.cajon([{ title: "Lo que no se contó", items: [{ label: "Todos: «No se contó»", sub: "Quedan como están", icon: "undo", letter: "N", onClick: function () { NOTCOUNTED.forEach(function (x) { setNc(x[0], "skip"); }); } }, { label: "Todos: «No hay ninguno»", sub: "Quedan en 0", icon: "x", letter: "H", onClick: function () { NOTCOUNTED.forEach(function (x) { setNc(x[0], "zero"); }); } }] },
-        { title: "El conteo", items: [{ label: "Volver al conteo", icon: "pencil", letter: "V", onClick: function () { V3.goWith("count", { sid: sid }); } }] }]);
+        { title: "El conteo", items: [{ label: "Volver al conteo", icon: "pencil", letter: "V", onClick: function () { V3.go("count", { sid: sid }); } }] }]);
       var box = PH ? $("#thumbBar", main) : $("#stub", main);
       if ($(".rvw-done", box)) return;
       box.innerHTML = PH ? '<div id="closeBox"><button class="btn main lg rvw-close" data-needs-net>' + icon("check") + label() + "</button></div>" : html;
       box.appendChild(cj);
       $(".rvw-close", box).onclick = close;
     }
-    function recount(pid) { V3.goWith("count", { sid: sid, pick: pid }); }
+    function recount(pid) { V3.go("count", { sid: sid, pick: pid }); }
     function close() {
       if (!V3.online()) { V3.note("Para cerrar el conteo hace falta conexión."); return; }
       var box = $("#closeBox", main), total = diffs.length + zeros() + firsts.length;
@@ -780,7 +780,7 @@
       }
       var f = $("#folder", main); f.innerHTML = folderHTML(x); wireFolder(f); void quiet;
     }
-    function wireFolder(root) { $$("[data-prod]", root).forEach(function (b) { b.onclick = function () { var id = b.getAttribute("data-prod"); if (id) V3.goWith("products", { id: id }); else V3.note("Acá se abre la ficha del producto."); }; }); }
+    function wireFolder(root) { $$("[data-prod]", root).forEach(function (b) { b.onclick = function () { var id = b.getAttribute("data-prod"); if (id) V3.go("products", { p: id }); else V3.note("Acá se abre la ficha del producto."); }; }); }
   }
 
   if (ID === "counts") screenCounts();

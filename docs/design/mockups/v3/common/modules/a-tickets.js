@@ -3,9 +3,7 @@
      matasellos con su número, el sello del estado, la cinta roja de «Me frena» y la banderita levantada si hay algo
      nuevo. El sobre sin matasellos es el que todavía no salió («Sin mandar»): se da vuelta para cambiarlo o tirarlo.
      El buzón rojo de la esquina es «Nuevo aviso».
-   - El aviso nuevo (V3A.newTicket): la carta que se escribe: la estampilla que se elige, el texto, la foto de la
-     pantalla ya tapada, las fotos (polaroids, hasta 3), la tira de los pasos y la cinta «Me frena el trabajo».
-     También lo abre «Avisar» del gafete en las pantallas del bloque A (el del kit no tiene todo el recorrido).
+   - El aviso nuevo es del kit (V3.openNewTicket): lo abren «Nuevo aviso» y «Avisar» desde cualquier pantalla.
    - ticket: la carta abierta sobre la mesa; al lado, la correspondencia (los mensajes y los sellos de estado, en
      orden). Quien atiende tiene el portasellos con los cuatro estados.
    - all-tickets (Todos): la mesa de clasificación del correo: los tres contadores de arriba filtran; cada sobre se
@@ -55,85 +53,7 @@
       (o.clip ? '<button class="tk-pick" data-pick aria-pressed="false" title="Elegir para bajar (Espacio)">' + icon("a-clip") + "</button>" : "") + "</span>";
   }
 
-  /* ================================================================ El aviso nuevo (12 · pantalla 2) */
-  var draft = null;
-  function load() { try { return JSON.parse(sessionStorage.getItem("v3a-draft") || "null"); } catch (e) { return null; } }
-  function save(d) { try { sessionStorage.setItem("v3a-draft", JSON.stringify(d)); } catch (e) { /* nada */ } }
-  A.newTicket = function (o) {
-    o = o || {};
-    var d = o.edit ? { kind: o.edit.kind, text: o.edit.text, photos: [], shot: true, blocks: !!o.edit.blocks } : (load() || { kind: "bad", text: "", photos: [], shot: !!o.fromAvisar, blocks: false });
-    if (o.fromAvisar) d.shot = true;
-    var MAX = 3;
-    var s = V3.sheet({ title: o.edit ? "Cambiar el aviso sin mandar" : "Nuevo aviso", width: 640, cls: "tk-new", onClose: function (why) { if (why !== "sent" && why !== "trash") { save(d); } },
-      body: '<div class="tk-letter">' +
-        '<div class="tk-kinds" role="radiogroup" aria-label="Qué es">' +
-        '<button class="tk-kindc" role="radio" data-k="bad">' + art.screwBroken() + "<b>Algo anda mal</b></button>" +
-        '<button class="tk-kindc" role="radio" data-k="idea">' + art.bulb("on") + "<b>Quiero una mejora</b></button></div>" +
-        '<label class="field tk-ta"><textarea rows="4" placeholder="Contalo como se lo contarías a un compañero" ' + (D ? "data-autofocus" : "") + ">" + esc(d.text) + "</textarea></label><div data-err></div>" +
-        '<div class="tk-media"><div class="tk-shotw" data-shotw></div><div class="tk-pols" data-pols></div></div>' +
-        '<div class="tk-addrow" data-add></div>' +
-        '<div data-stepsw></div>' +
-        '<button class="tk-blockbtn" data-block role="switch"><span class="tk-tape">Me frena el trabajo</span><small>Marcalo si no podés seguir trabajando por esto.</small></button>' +
-        "</div>",
-      foot: '<button class="btn ghost" data-trash>' + icon("trash") + 'Descartar</button><span class="grow"></span><button class="btn main" data-send data-key="M">' + icon("a-send") + "Mandar</button>" });
-    var el = s.el, ta = $("textarea", el);
-    function draw() {
-      $$("[data-k]", el).forEach(function (b) { var on = b.getAttribute("data-k") === d.kind; b.classList.toggle("is-on", on); b.setAttribute("aria-checked", on); });
-      $("[data-shotw]", el).innerHTML = d.shot ? '<figure class="tk-shot"><span class="tk-fake"><i></i><i class="cov"></i><i></i><i class="cov"></i><i></i></span><figcaption>La pantalla, con los datos tapados</figcaption><button class="btn sm" data-noshot>' + icon("x") + "Quitar</button></figure>" : "";
-      $("[data-pols]", el).innerHTML = d.photos.map(function (p, i) { return '<figure class="tk-pol" style="--r:' + ((i % 2) ? 3 : -3) + 'deg"><img src="../../common/photos/' + p + '.webp" alt=""><button class="tk-x" data-rm="' + i + '" aria-label="Quitar la foto">' + icon("x") + "</button></figure>"; }).join("");
-      var full = d.photos.length >= MAX;
-      $("[data-add]", el).innerHTML = '<span class="tk-addlbl">' + icon("camera") + (full ? "Van " + MAX + " de " + MAX + " fotos" : "Fotos, si querés (" + d.photos.length + " de " + MAX + ")") + "</span>" +
-        '<button class="btn sm" data-gal' + (full ? " disabled" : "") + ">" + icon("a-folder") + (D ? "Elegir un archivo" : "De la galería") + "</button>" +
-        (D ? '<button class="btn sm" data-ask' + (full ? " disabled" : "") + ">" + icon("phone") + "Pedírsela al celular</button>" : '<button class="btn sm" data-cam' + (full ? " disabled" : "") + ">" + icon("camera") + "Con la cámara</button>");
-      $("[data-stepsw]", el).innerHTML = d.kind === "bad" ? '<details class="tk-steps"><summary>' + icon("list") + "Qué pasos van</summary><ol class=\"ticket\"><li>11:56 · Vender · tocó «Cobrar»</li><li>11:57 · Cobrar · eligió «Débito»</li><li>11:57 · Cobrar · tocó «Cuotas»</li><li>11:58 · Cobrar · tocó «Cobrar»</li></ol><small>Sin lo que escribiste y sin tu sesión.</small></details>" : "";
-      var bb = $("[data-block]", el); bb.classList.toggle("is-on", d.blocks); bb.setAttribute("aria-checked", d.blocks);
-      wire();
-    }
-    function addPhoto(p) { if (d.photos.length >= MAX) return; d.photos.push(p); draw(); }
-    function wire() {
-      var ns = $("[data-noshot]", el); if (ns) ns.onclick = function () { d.shot = false; draw(); };
-      $$("[data-rm]", el).forEach(function (b) { b.onclick = function () { d.photos.splice(+b.getAttribute("data-rm"), 1); draw(); }; });
-      var g = $("[data-gal]", el); if (g) g.onclick = function () { picker(); };
-      var c = $("[data-cam]", el); if (c) c.onclick = function () { addPhoto(["pliers", "measuring-tape", "screws"][d.photos.length % 3]); };
-      var a = $("[data-ask]", el); if (a) a.onclick = function () { A.photoRequest({ "for": "para el aviso", photo: "pliers", onPhoto: function () { addPhoto("pliers"); } }); };
-    }
-    function picker() {
-      var g = V3.sheet({ title: D ? "Elegir un archivo" : "La galería", width: 460, foot: false, body: '<div class="ap-gal">' + [["hammer", "JPG", ""], ["lamp", "PNG", ""], ["screws", "WebP", ""], ["paint", "HEIC", "Una foto JPEG, PNG o WebP: esa no se puede usar."], ["nails", "PDF", "Una foto JPEG, PNG o WebP: esa no se puede usar."]]
-        .map(function (p) { return '<button class="ap-ph" data-ph="' + p[0] + '" data-err="' + esc(p[2]) + '"><img src="../../common/photos/' + p[0] + '.webp" alt=""><span>' + p[1] + "</span></button>"; }).join("") + "</div>" });
-      $$("[data-ph]", g.el).forEach(function (b) { b.onclick = function () { g.close(); var e = b.getAttribute("data-err"); var er = $("[data-err]", el); if (e) er.innerHTML = '<p class="err-note">' + icon("warning") + esc(e) + "</p>"; else { er.innerHTML = ""; addPhoto(b.getAttribute("data-ph")); } }; });
-    }
-    $$("[data-k]", el).forEach(function (b) { b.onclick = function () { d.kind = b.getAttribute("data-k"); draw(); }; });
-    ta.oninput = function () { d.text = ta.value; if (ta.value.trim()) $("[data-err]", el).innerHTML = ""; };
-    $("[data-block]", el).onclick = function () { d.blocks = !d.blocks; draw(); };
-    $("[data-trash]", el).onclick = function () {
-      el.classList.add("anim-crumple"); try { sessionStorage.removeItem("v3a-draft"); } catch (e) { /* nada */ }
-      setTimeout(function () { s.close("trash"); if (o.edit && o.onTrash) o.onTrash(); V3.note(o.edit ? "Lo tiraste: no se manda." : "Descartado: no queda nada escrito."); }, 450);
-    };
-    $("[data-send]", el).onclick = function () {
-      if (!d.text.trim()) { $("[data-err]", el).innerHTML = '<p class="err-note">' + icon("warning") + "Contá qué pasó, aunque sea en dos palabras.</p>"; ta.focus(); return; }
-      var btn = this;
-      V3.busy(btn, V3.online() ? 700 : 200, "Mandando…").then(function () {
-        try { sessionStorage.removeItem("v3a-draft"); } catch (e) { /* nada */ }
-        var fly = h('<div class="tk-fly">' + icon("mail") + "</div>"); document.body.appendChild(fly); setTimeout(function () { fly.remove(); }, 900);
-        s.close("sent");
-        if (o.onSent) o.onSent(d);
-        if (V3.online()) V3.done("Mandado: es el aviso <b>59</b>. Lo seguís en Mis avisos.");
-        else V3.note("Quedó guardado, ya tapado: sale solo cuando vuelva la conexión.");
-      });
-    };
-    draw();
-    return s;
-  };
-  if (!V3.openNewTicket) V3.openNewTicket = A.newTicket;
-  /* «Avisar» del gafete (computadora) y de Más (celular) abren el aviso completo en las pantallas del bloque A */
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-avisar]");
-    if (!b || b.closest(".a-show")) return;
-    e.stopPropagation(); e.preventDefault();
-    var p = b.closest(".popover"); if (p && p._close) p._close();
-    var sh = b.closest(".sheet"); if (sh) { var x = $("[data-close]", sh); if (x) x.click(); }
-    setTimeout(function () { A.newTicket({ fromAvisar: true }); }, 60);
-  }, true);
+  /* El aviso nuevo (12 · pantalla 2) es del kit: V3.openNewTicket, el mismo que abre «Avisar» en cualquier pantalla */
 
   /* ================================================================ Mis avisos */
   function myList() {
@@ -160,7 +80,7 @@
           var row;
           if (t.state === "unsent") {
             row = V3.flipRow('<button class="tk-row" data-open-unsent>' + envelope(t) + "</button>", [
-              { label: "Cambiarlo", icon: "pencil", onClick: function () { A.newTicket({ edit: t, onSent: function () { V3.go("tickets"); }, onTrash: function () { row.remove(); } }); } },
+              { label: "Cambiarlo", icon: "pencil", onClick: function () { V3.openNewTicket({ edit: t, onSent: function () { V3.go("tickets"); }, onTrash: function () { row.remove(); } }); } },
               { label: "Descartarlo", icon: "trash", tone: "red", onClick: function () { row.classList.add("anim-crumple"); setTimeout(function () { row.remove(); }, 480); V3.done("Lo tiraste: no se manda.", function () { V3.go("tickets"); }); } }
             ], { cls: "tk-flip", backTitle: "Sin mandar: cambialo o tiralo" });
             $("[data-open-unsent]", row).onclick = function () { row.classList.add("is-flipped"); };
@@ -173,9 +93,9 @@
         m.appendChild(tray);
         if (D) m.appendChild(V3.cajon([{ title: "Ir a", items: [{ label: "Todos", icon: "a-folder", go: "all-tickets", perm: "Atender mejoras y errores", letter: "T" }, { label: "Errores sin aviso", icon: "a-bug", go: "unreported-errors", perm: "Atender mejoras y errores", letter: "E" }] }]));
         V3.markList(inn, ".tk-row");
-        $("[data-new]", m).onclick = function () { A.newTicket({}); };
+        $("[data-new]", m).onclick = function () { V3.openNewTicket({}); };
         var r = $("[data-retry]", m); if (r) r.onclick = function () { V3.busy(r, 800, "Probando…").then(function () { V3.note("Sigue sin conexión."); }); };
-        if (C === "new" || C === "error") setTimeout(function () { var s = A.newTicket({ fromAvisar: C === "new" }); if (C === "error") $("[data-send]", s.el).click(); }, 250);
+        if (C === "new" || C === "error") setTimeout(function () { var s = V3.openNewTicket({ fromAvisar: C === "new" }); if (C === "error") $("[data-send]", s.el).click(); }, 250);
       } });
   }
 

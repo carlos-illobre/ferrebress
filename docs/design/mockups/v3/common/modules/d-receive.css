@@ -237,4 +237,3 @@
 .rg-go small { font-size: 13px; font-weight: 400; opacity: .9; }
 .rg-tk { display: flex; flex-direction: column; gap: 16px; }
 .rg-ticket-col > .cajon-handle { align-self: flex-start; }
-[data-device="phone"] .rv-screen > * { flex: none; }

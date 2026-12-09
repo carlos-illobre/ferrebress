@@ -6,17 +6,8 @@ svg.dart { display: block; }
 .aisle-sign .sign { padding: 4px 10px; border-radius: 3px; background: #2f6f4f; color: #fff; font: 700 12px var(--f-body); white-space: nowrap; box-shadow: 0 0 0 2px #f2f2ec inset, 0 2px 4px rgba(0,0,0,.35); }
 
 /* La cinta de papel que tapa un importe (sin permiso para verlo) */
-.taped { display: inline-block; min-width: 76px; height: 1.2em; vertical-align: middle; background: repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 3px, transparent 3px 7px), #e9d9a8; border-radius: 1px; transform: rotate(-2deg); box-shadow: 0 1px 2px rgba(0,0,0,.25); position: relative; }
-.taped::after { content: "tapado"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 10px var(--f-print); color: #8a7440; letter-spacing: .08em; }
 
 /* El aumentador: la cantidad con − y + (en cajas, si viene de a N) */
-.stepper { display: inline-flex; align-items: center; gap: 0; border-radius: 9px; background: var(--paper); box-shadow: inset 0 2px 3px rgba(60,35,10,.18), 0 0 0 1.5px #cdb48c; }
-.stepper button { width: 36px; height: 36px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
-.stepper button:hover { background: rgba(0,0,0,.06); }
-.stepper button:active { transform: scale(.9); }
-.stepper input { width: 52px; border: 0; background: transparent; text-align: center; font: 700 18px var(--f-print); outline: 0; }
-.stepper .unit { font: 700 12px var(--f-print); color: var(--ink-2); padding-right: 8px; }
-.stepper.bad { box-shadow: inset 0 2px 3px rgba(60,35,10,.18), 0 0 0 2.5px var(--red); }
 
 /* La planilla en la tablilla */
 .planilla { position: relative; background: var(--paper); border-radius: 4px; background-image: linear-gradient(90deg, transparent 46px, rgba(194,59,34,.35) 46px 48px, transparent 48px), repeating-linear-gradient(180deg, transparent 0 33px, rgba(60,90,160,.16) 33px 34px); box-shadow: 0 2px 0 rgba(120,80,40,.25), 0 10px 22px rgba(40,20,5,.28); }
@@ -25,10 +16,6 @@ svg.dart { display: block; }
 .clipboard { position: relative; padding: 18px 12px 12px; border-radius: 12px; background: var(--wood-3); background-image: repeating-linear-gradient(178deg, rgba(90,45,15,.15) 0 1px, transparent 1px 6px); box-shadow: var(--shadow-2); }
 
 /* El sello que cae */
-.big-stamp { display: inline-block; padding: 4px 14px; border: 4px double currentColor; border-radius: 8px; font: 700 22px var(--f-print); letter-spacing: .12em; transform: rotate(-8deg); opacity: .85; background: rgba(255,255,255,.2); }
-.big-stamp.green { color: var(--green-2); } .big-stamp.red { color: var(--red); } .big-stamp.blue { color: var(--enamel); } .big-stamp.gray { color: var(--ink-2); } .big-stamp.amber { color: #9a5f08; }
-@keyframes stamp-down { 0% { transform: scale(2.4) rotate(-8deg); opacity: 0; } 60% { transform: scale(.92) rotate(-8deg); opacity: 1; } 100% { transform: scale(1) rotate(-8deg); opacity: .85; } }
-.stamp-down { animation: stamp-down .38s var(--ease) both; }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .shake { animation: shake .35s; }
 .stamp.thump { animation: pop .25s var(--ease); }
@@ -129,3 +116,20 @@ svg.dart { display: block; }
 .od-hit { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; border: 0; border-radius: 8px; background: #f3e8d2; text-align: left; font-weight: 700; font-size: 13px; }
 .od-hit span { flex: 1; } .od-hit .thumb { width: 36px; height: 36px; }
 .tb-move-pad .spiral { position: absolute; left: 10px; right: 10px; top: -6px; height: 14px; background: radial-gradient(circle at 6px 7px, #d9dde0 0 3.5px, transparent 4px) 0 0 / 14px 14px repeat-x; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }
+
+/* «Armar un combo»: la caja de cartón (products.js) */
+.combo { display: flex; flex-direction: column; gap: 10px; }
+.combo-box { align-self: center; width: 120px; }
+.combo-in { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 10px; background: #e9d2a8; box-shadow: inset 0 3px 8px rgba(80,50,20,.35); min-height: 56px; }
+.combo-row, .combo-hit { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 8px; background: var(--paper, #fbf7ee); box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+.combo-row small, .combo-hit small { display: block; color: var(--ink-3); font-size: 12px; }
+.combo-row .thumb, .combo-hit .thumb { width: 36px; height: 36px; flex: none; }
+.combo-found { display: flex; flex-direction: column; gap: 4px; }
+.combo-hit { border: 0; text-align: left; font: inherit; cursor: pointer; }
+.combo-hit span { flex: 1; }
+.combo-hit:hover { transform: translateY(-1px); }
+.combo-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.combo-disc { display: flex; align-items: center; gap: 8px; }
+.combo-price { text-align: right; }
+.combo-price small { display: block; color: var(--ink-3); }
+.combo-price b { font: 700 28px var(--f-hand, inherit); }

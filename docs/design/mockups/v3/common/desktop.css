@@ -2,7 +2,7 @@
    A la izquierda, el plano del local (las partes); arriba, la pared con la cajonera (las opciones de la
    parte) y los objetos del marco (el foco, las latas, el gafete); el resto, el mostrador donde se trabaja. */
 
-.app { display: grid; grid-template-columns: var(--plan-w, 176px) 1fr; grid-template-rows: 100px 1fr; height: 100vh; transition: grid-template-columns .25s var(--ease); }
+.app { display: grid; grid-template-columns: var(--plan-w, 176px) minmax(0, 1fr); grid-template-rows: 100px 1fr; height: 100vh; transition: grid-template-columns .25s var(--ease); }
 .app.folded { --plan-w: 96px; }
 
 /* El plano */
@@ -33,13 +33,14 @@
   background-image: linear-gradient(180deg, rgba(255,255,255,.35), transparent 40%), repeating-linear-gradient(90deg, transparent 0 239px, rgba(120,90,50,.07) 239px 240px); box-shadow: inset 0 -8px 10px -6px rgba(60,35,10,.4); position: relative; z-index: 4; }
 .wall .cabinet { flex: 1; min-width: 0; height: 74px; align-self: flex-end; padding: 10px 12px 0; border-radius: 0 0 0 0; box-shadow: inset 0 3px 6px rgba(0,0,0,.4); }
 .wall .cabinet.single { flex: 0 1 auto; }
-.fixtures { display: flex; align-items: center; gap: 6px; flex: none; }
+.fixtures { display: flex; align-items: center; gap: 6px; flex: none; min-width: 0; }
 .fixtures .fixture { height: 70px; }
 .fixture.bulb { align-self: flex-start; height: 84px; padding-top: 0; }
 .fixture.bulb svg { width: 32px; height: 50px; }
 .fixture .cap { max-width: 120px; }
 
-/* El mostrador */
+/* El mostrador. La pared y el mostrador nunca ensanchan la columna: lo que no entra va al cajón «Más» */
+.app > .wall, .app > .counter { min-width: 0; }
 .counter { position: relative; overflow: hidden; padding: 20px 22px 16px; }
 
 /* Lo que se abre encima, en la computadora */

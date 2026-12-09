@@ -30,7 +30,7 @@
       drawCarnet(); drawThumbs(); drawPage();
       document.addEventListener("keydown", function (e) {
         if (!e.altKey || document.querySelector(".sheet")) return;
-        var k = e.key.toUpperCase(), p = PARTS.filter(function (x) { return x[2] === k; })[0];
+        var k = e.code && /^Key/.test(e.code) ? e.code.slice(-1) : e.key.toUpperCase(), p = PARTS.filter(function (x) { return x[2] === k; })[0];
         if (p && !(OFF && p[0] !== "account")) { e.preventDefault(); go(p[0]); }
       });
       setTimeout(function () {

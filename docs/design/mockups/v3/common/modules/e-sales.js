@@ -104,7 +104,7 @@
     $(".e-date input", s.el).onchange = function () { s.close(); V3.note("Del " + this.value.split("-").reverse().slice(0, 2).join("/") + " se ven las ventas igual que estas (en la maqueta, las del jueves 3)."); tear(5); };
   }
   function tear(n) {
-    var cal = $(".e-cal", els.day);
+    var cal = $(".cal-pad", els.day);
     if (cal) { cal.classList.add("tear"); }
     setTimeout(function () { st.day = n; st.open = null; draw(); }, cal ? 320 : 0);
   }
@@ -222,7 +222,7 @@
     }).join("") + "</div>";
     var hist = (s.history || []).map(function (x) { return '<div class="e-hist"><span class="e-hist-t">' + x[0] + " · " + esc(x[1]) + "</span><span>" + esc(x[2]) + "</span></div>"; }).join("");
     var refund = s.refundPending ? '<div class="e-todo"><span>' + icon("warning") + "<b>Falta hacer afuera:</b> " + esc(s.refundPending.todo) + '.</span><button class="stamp green" data-hecho>' + icon("check") + "Hecho</button></div>" : "";
-    return '<div class="e-oticket">' + (s.annulled ? '<span class="e-void-stamp">ANULADA</span>' : "") +
+    return '<div class="e-oticket">' + (s.annulled ? '<span class="big-stamp red lg e-void-stamp">ANULADA</span>' : "") +
       '<div class="tk-head"><b>FERREBRESS</b><span>Venta de las ' + s.time + " · " + (s.day === 0 ? "hoy" : s.day === 1 ? "ayer" : "hace " + s.day + " días") + "</span><span>Cobró " + esc(s.by) + "</span></div>" +
       '<div class="e-oc">' + icon("person") + "<span><b>" + esc(E.custName(s.cust)) + "</b>" + (c && c.phone ? "<small>" + esc(c.phone) + "</small>" : "") + "</span></div>" +
       lines + sums + pays + invs + refund +
@@ -257,7 +257,7 @@
       yes: "Anular y devolver " + money(main.paid) + (main.id === "cash" ? " en efectivo" : main.id === "account" ? " a la cuenta" : ""), icon: "x",
       onYes: function () {
         s.annulled = { by: V3.me().name, at: "11:59", why: "" }; s.marks = (s.marks || []).concat(["Anulada"]);
-        var o = $(".e-oticket"); if (o) { o.insertAdjacentHTML("afterbegin", '<span class="e-void-stamp anim-stamp">ANULADA</span>'); }
+        var o = $(".e-oticket"); if (o) { o.insertAdjacentHTML("afterbegin", '<span class="big-stamp red lg e-void-stamp anim-stamp">ANULADA</span>'); }
         setTimeout(function () { draw(); }, 700);
         V3.note("Anulada. " + (main.id === "cash" ? "Sacá " + money(main.paid) + " del cajón." : "El reintegro quedó para hacer afuera."));
       } });
@@ -269,7 +269,7 @@
     var s2 = V3.sheet({ title: "Corregir la venta de las " + s.time, width: 620, body: body, foot: '<button class="btn" data-x>No corregir</button><span class="flex"></span><button class="btn main" data-ok></button>' });
     function tot() { return lines.reduce(function (a, l) { return a + l.qty * l.price; }, 0); }
     function drawC() {
-      $(".e-corr-l", body).innerHTML = lines.map(function (l, i) { return '<div class="e-corr-r' + (l.added ? " add" : "") + '"><span>' + esc(l.desc) + (l.added ? ' <small class="muted">(agregar)</small>' : "") + '</span><span class="e-step"><button class="qk" data-d="-1" data-i="' + i + '">' + icon("minus") + '</button><b class="num">' + V3.qty(l.qty, l.unit) + '</b><button class="qk" data-d="1" data-i="' + i + '">' + icon("plus") + '</button></span><b class="num">' + money(l.qty * l.price) + "</b></div>"; }).join("");
+      $(".e-corr-l", body).innerHTML = lines.map(function (l, i) { return '<div class="e-corr-r' + (l.added ? " add" : "") + '"><span>' + esc(l.desc) + (l.added ? ' <small class="muted">(agregar)</small>' : "") + '</span><span class="stepper sm e-step"><button class="qk" data-d="-1" data-i="' + i + '">' + icon("minus") + '</button><b class="num">' + V3.qty(l.qty, l.unit) + '</b><button class="qk" data-d="1" data-i="' + i + '">' + icon("plus") + '</button></span><b class="num">' + money(l.qty * l.price) + "</b></div>"; }).join("");
       var now = tot(), dif = now - s.total;
       $(".e-compare", body).innerHTML = '<div><span>Antes</span><b class="num">' + money(s.total) + '</b></div><div><span>Ahora</span><b class="num">' + money(now) + '</b></div><div class="' + (dif > 0 ? "up" : dif < 0 ? "down" : "") + '"><span>' + (dif > 0 ? "Hay que cobrar" : dif < 0 ? "Hay que devolver" : "Diferencia") + '</span><b class="num">' + money(Math.abs(dif)) + "</b></div>";
       var ok = $("[data-ok]", s2.el); ok.innerHTML = icon("check") + (now <= 0 ? "No puede quedar en $ 0: anulala" : dif > 0 ? "Guardar y cobrar " + money(dif) : dif < 0 ? "Guardar y devolver " + money(-dif) + " en efectivo" : "Guardar la corrección");
@@ -338,10 +338,10 @@
       $("#e-backs", s.el).innerHTML = back.length ? back.map(function (x, i) {
         return '<div class="e-rl' + (x.qty ? " on" : "") + '" data-i="' + i + '"><span class="e-rl-d"><b>' + esc(x.desc) + "</b><small>" + (noSale ? "Hoy vale " : "Pagó ") + money(x.value) + " c/u" + (noSale ? "" : " · se pueden devolver " + V3.qty(x.max, x.unit)) + "</small></span>" +
           '<button class="e-faulty' + (x.faulty ? " on" : "") + (out ? " locked" : "") + '" data-f="' + i + '" title="Fallado (Alt + F)">' + icon("warning") + "Fallado</button>" +
-          '<span class="e-step"><button class="qk" data-b="-1" data-i="' + i + '">' + icon("minus") + '</button><b class="num">' + V3.qty(x.qty, x.unit) + '</b><button class="qk" data-b="1" data-i="' + i + '">' + icon("plus") + "</button></span></div>";
+          '<span class="stepper sm e-step"><button class="qk" data-b="-1" data-i="' + i + '">' + icon("minus") + '</button><b class="num">' + V3.qty(x.qty, x.unit) + '</b><button class="qk" data-b="1" data-i="' + i + '">' + icon("plus") + "</button></span></div>";
       }).join("") : '<p class="muted small">' + (PH ? "Buscá lo que vuelve." : "Buscá en el catálogo lo que trae el cliente. Vale lo que cuesta hoy.") + "</p>";
       var tk = $("#e-takes", s.el); if (tk) tk.innerHTML = take.map(function (x, i) {
-        return '<div class="e-rl on"><span class="e-rl-d"><b>' + esc(x.desc) + "</b><small>Hoy " + money(x.value) + ' c/u</small></span><span class="e-step"><button class="qk" data-t="-1" data-i="' + i + '">' + icon("minus") + '</button><b class="num">' + V3.qty(x.qty, x.unit) + '</b><button class="qk" data-t="1" data-i="' + i + '">' + icon("plus") + "</button></span></div>";
+        return '<div class="e-rl on"><span class="e-rl-d"><b>' + esc(x.desc) + "</b><small>Hoy " + money(x.value) + ' c/u</small></span><span class="stepper sm e-step"><button class="qk" data-t="-1" data-i="' + i + '">' + icon("minus") + '</button><b class="num">' + V3.qty(x.qty, x.unit) + '</b><button class="qk" data-t="1" data-i="' + i + '">' + icon("plus") + "</button></span></div>";
       }).join("");
       $("#e-chips-l", s.el).innerHTML = back.filter(function (x) { return x.qty; }).map(chip).join("");
       $("#e-chips-r", s.el).innerHTML = take.filter(function (x) { return x.qty; }).map(chip).join("");

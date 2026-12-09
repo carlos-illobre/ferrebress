@@ -9,7 +9,7 @@
   "use strict";
   var V3 = window.V3, C3 = V3.C3, icon = V3.icon, h = V3.h, $ = V3.$, esc = V3.esc, PH = V3.device === "phone";
   var WORDS = "tarugo nylon s8";
-  function cx() { return C3.param("cx") || V3.S["case"] || ""; }
+  function cx() { return V3.param("cx") || V3.S["case"] || ""; }
 
   /* Por qué está apagada, o null si anda (R15.3) */
   function why() {

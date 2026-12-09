@@ -3,7 +3,6 @@
 
      V3.screen({ id, title, perm, cases, render })   arma el marco (el plano, la cajonera, el foco, las latas, el gafete)
                                                      y llama a render(main) con el mostrador vacío
-     V3.go(id)                                       ir a otra pantalla (también cualquier [data-go="id"])
      V3.sheet({ title, body, foot, width })          la hoja en la tablilla, encima de todo; devuelve { el, close }
      V3.done(texto, deshacer)                        el talón con «Deshacer», 5 segundos
      V3.note(texto)                                  el talón sin «Deshacer»
@@ -11,16 +10,18 @@
      V3.cajon(grupos)                                el cajón de abajo: lo que antes era el «…» de la pantalla
      V3.flipRow(html del frente, acciones)           una tarjeta con dorso: lo que antes era el «…» de un renglón
      V3.scanner({ continuous, onRead })              el lector de códigos (03 · R9)
-     V3.noPermission(main, permiso, título)          el candado (00 · R1.8, 02 · R7.7)
+     V3.noPermission(main, permiso, título)          la puerta con llave y el anotador (00 · R1.8, 02 · R7.7)
      V3.somethingWrong()                             «Algo salió mal» (00 · R9.5)
-     V3.avisar()                                     el buzón: «Avisar» (12 · R2.2)
+     V3.avisar()                                     el aviso nuevo completo: «Avisar» (12 · R2.2)
+     V3.go(id, params), V3.param(k)                  navegar llevando algo elegido (también «case»)
+     … y las piezas que comparten todas las pantallas: ver «Las piezas» más abajo
      V3.markList(contenedor, selector)               las flechas recorren una lista (00 · R2.4)
 
    El estado de la maqueta (quién entró, la conexión, el vínculo, los avisos y los casos) lo cambia el panel
    «Estados», que no es parte de la aplicación. */
 (function () {
   "use strict";
-  var V3 = window.V3, S = V3.S, esc = V3.esc, icon = V3.icon, art = V3.art;
+  var V3 = window.V3, S = V3.S, esc = V3.esc, icon = V3.icon, art = V3.art, money = V3.money;
   var DEV = document.body.getAttribute("data-device") === "phone" ? "phone" : "desktop";
   V3.device = DEV;
   var READY = window.V3_READY || [];
@@ -64,7 +65,7 @@
       '<span class="plaque">' + esc(r.name) + "</span>" + (n ? '<span class="badge room-badge">' + n + "</span>" : "") + '<span class="menu-letter">' + r.key + "</span></button>";
   }
   function drawerButton(d, active) {
-    return '<button class="drawer' + (active ? " is-open" : "") + (d.soon ? " is-soon" : "") + '" data-go="' + d.id + '" data-drawer="' + d.id + '"' + (active ? ' aria-current="page"' : "") + ">" +
+    return '<button class="drawer' + (active ? " is-open" : "") + (d.soon ? " is-soon" : "") + '" data-go="' + d.id + '" data-drawer="' + d.id + '"' + (d.fixed ? " data-fixed" : "") + (active ? ' aria-current="page"' : "") + ">" +
       '<span class="lip"></span><span class="label">' + esc(d.name) + "</span>" + '<span class="knob"></span>' +
       (d.count ? '<span class="badge drawer-badge ' + (d.tone === "own" ? "own" : "") + '">' + d.count + "</span>" : "") + "</button>";
   }
@@ -108,21 +109,32 @@
     return app;
   }
 
-  /* Los cajones que no entran van a un cajón «Más» al final (00 · R1.11) */
+  /* Los cajones que no entran van a un cajón «Más» al final (00 · R1.11). Si el abierto está ahí, su nombre se
+     escribe en «Más» (cortado con «…» si es largo). En el celular, Caja es un cajón fijo al lado de Vender y nunca
+     va a «Más» (00 · R1.1, R1.11). El número de «Más» suma los de los cajones que guarda; se ve entero. */
   function fitDrawers(o) {
-    var cab = $(".cabinet"); if (!cab) return;
-    var old = $(".drawer.more-drawer", cab); if (old) old.remove();
+    var cab = $(".cabinet"); if (!cab || cab.hidden) return;
+    var old = $(".drawer.more-drawer", cab); if (old) old.parentNode.removeChild(old);
     var ds = $$(".drawer", cab); ds.forEach(function (d) { d.hidden = false; });
-    if (cab.scrollWidth <= cab.clientWidth + 1) return;
-    var more = h('<button class="drawer more-drawer" data-open="more-drawers"><span class="lip"></span><span class="label">Más ▾</span><span class="knob"></span></button>');
+    function over() {
+      if (cab.scrollWidth > cab.clientWidth + 1) return true;
+      var m = $(".more-drawer", cab); return !!m && m.getBoundingClientRect().right > cab.getBoundingClientRect().right - 8;   // que se vea el número entero
+    }
+    if (!over()) return;
+    var more = h('<button class="drawer more-drawer" data-open="more-drawers"><span class="lip"></span><span class="label"><span class="more-open"></span><span class="more-word">Más ▾</span></span><span class="knob"></span></button>');
     cab.appendChild(more);
     var hidden = [];
-    for (var i = ds.length - 1; i > 0 && cab.scrollWidth > cab.clientWidth + 1; i--) { ds[i].hidden = true; hidden.unshift(ds[i]); }
-    var open = hidden.filter(function (d) { return d.classList.contains("is-open"); })[0];
-    var n = hidden.reduce(function (a, d) { var b = $(".badge", d); return a + (b && !b.classList.contains("own") ? +b.textContent : 0); }, 0);
-    $(".label", more).innerHTML = open ? esc($(".label", open).textContent) + ' <span class="sep"></span> Más ▾' : "Más ▾";
-    if (open) more.classList.add("is-open");
-    if (n) more.appendChild(h('<span class="badge drawer-badge">' + n + "</span>"));
+    function paint() {
+      var open = hidden.filter(function (d) { return d.classList.contains("is-open"); })[0];
+      var on = $(".more-open", more); on.textContent = open ? $(".label", open).textContent : ""; on.hidden = !open; on.title = on.textContent;
+      more.classList.toggle("is-open", !!open);
+      var n = hidden.reduce(function (a, d) { var b = $(".badge", d); return a + (b && !b.classList.contains("own") ? +b.textContent : 0); }, 0);
+      var ob = $(".badge", more); if (ob) ob.parentNode.removeChild(ob);
+      if (n) more.appendChild(h('<span class="badge drawer-badge">' + n + "</span>"));
+    }
+    var movable = ds.filter(function (d, i) { return i > 0 && !d.hasAttribute("data-fixed"); });
+    for (var i = movable.length - 1; i >= 0 && over(); i--) { movable[i].hidden = true; hidden.unshift(movable[i]); paint(); }
+    paint();
     more._hidden = hidden;
   }
 
@@ -130,7 +142,10 @@
   V3.screen = function (o) {
     o.drawer = o.drawer || o.id;
     o.room = o.room || V3.roomOf(o.drawer) || "more";
-    if (DEV === "phone" && o.room === "cash") o.room = "sell";
+    if (DEV === "phone" && o.room === "cash") {   // en el celular, Caja es un cajón de Vender: lo de Caja abre ese cajón
+      o.room = "sell";
+      if (!V3.drawersOf("sell", DEV).some(function (d) { return d.id === o.drawer; })) o.drawer = "cash-register";
+    }
     var R = V3.ROOMS.filter(function (r) { return r.id === o.room; })[0];
     o.roomName = R ? R.name : "";
     o.title = o.title || o.roomName;
@@ -145,9 +160,27 @@
     else o.render(main);
     statesPanel(o);
     notices();
+    if (S.env === "test") testTape();
+    catalogCopy(o.id);
     if (DEV === "desktop") { var f = $(".counter [data-autofocus]"); if (f && !document.querySelector(".sheet")) setTimeout(function () { f.focus(); }, 30); }
     return main;
   };
+
+  /* La copia del catálogo (15 · pantalla 5, R6.2, R6.6): en las pantallas que la usan, con «Trabajar sin conexión»
+     y sin internet, una etiqueta de cartón colgada del borde dice de cuándo es la copia. Vieja, se pone ámbar y
+     ofrece «Ponerla al día con datos», con cuánto baja. Se sigue trabajando igual. */
+  var COPY_SCREENS = ["sale", "charge", "products", "stock", "receive-goods", "count", "customers", "customer"];
+  function catalogCopy(id) {
+    if (!S.ow || V3.online() || COPY_SCREENS.indexOf(id) < 0) return;
+    var old = S.copy === "old";
+    var tag = h('<div class="copy-tag' + (old ? " old" : "") + '" role="status"><span class="copy-hole"></span>' + icon(old ? "warning" : "clock") +
+      '<span class="copy-txt"><b>' + (old ? "La copia es del viernes 4/12" : "Copia de hoy, 8:02") + "</b>" +
+      (old ? "<small>Los precios y el stock pueden estar viejos.</small>" : "<small>Trabajás con la copia de este dispositivo.</small>") + "</span>" +
+      (old ? '<button class="btn sm" data-copy-up>' + icon("refresh") + "Ponerla al día con datos · baja 14 MB</button>" : "") + "</div>");
+    document.body.appendChild(tag);
+    var b = $("[data-copy-up]", tag);
+    if (b) b.onclick = function () { V3.busy(b, 1400, "Bajando la copia…"); setTimeout(function () { tag.classList.remove("old"); $(".copy-txt", tag).innerHTML = "<b>Copia de hoy, 12:14</b><small>Al día: la bajaste con datos.</small>"; b.remove(); V3.done("La copia quedó al día."); }, 1500); };
+  }
 
   /* La pantalla que necesita conexión, sin conexión: lo último que se vio, apagado, con el cartel colgado */
   function offlineScreen(main, o) {
@@ -157,13 +190,25 @@
       '<button class="btn sm" data-retry>' + icon("refresh") + "Reintentar</button></div></div>"));
   }
 
-  /* ================================================================ Navegar */
-  V3.go = function (id) {
+  /* ================================================================ Navegar
+     V3.go(id)                    ir a otra pantalla, con lo de siempre (quién entró, la conexión, el vínculo)
+     V3.go(id, { p: "hammer" })   y además lo que se elige: el producto, el pedido, el sector… y también «case»
+     V3.param(k)                  lo que trajo la dirección
+     [data-go="id"]               un toque; con data-gowith="id" y data-sup, data-p, data-list, data-id, data-case,
+                                  lleva también lo elegido */
+  var Q0 = new URLSearchParams(location.search);
+  V3.param = function (k) { return Q0.get(k); };
+  V3.go = function (id, params) {
     if (!id) return;
     if (id === "manual") { V3.note("El manual todavía no está: dice «Pronto»."); return; }
-    if (READY.indexOf(id) >= 0) { location.href = "../" + id + "/index.html" + V3.carry(); return; }
-    V3.note("«" + id + "» todavía no está dibujada en la versión 3: la hace otro bloque.");
+    if (READY.indexOf(id) < 0) { console.warn("V3.go: «" + id + "» no está en ready.js"); V3.note("Esa pantalla todavía no está."); return; }
+    var q = new URLSearchParams(V3.carry().replace(/^\?/, ""));
+    Object.keys(params || {}).forEach(function (k) { if (params[k] != null && params[k] !== "") q.set(k, params[k]); });
+    var s = q.toString();
+    location.href = "../" + id + "/index.html" + (s ? "?" + s : "");
   };
+  var GO_KEYS = ["sup", "p", "list", "id", "case", "sid", "order", "tab", "sector"];
+  function goParams(t) { var x = {}; GO_KEYS.forEach(function (k) { var v = t.getAttribute("data-" + k); if (v) x[k] = v; }); return x; }
   function firstDrawer(roomId) { var d = V3.drawersOf(roomId, DEV)[0]; return d ? d.id : null; }
 
   /* ================================================================ Lo que se abre encima */
@@ -216,7 +261,7 @@
     function outside(e) { if (!el.contains(e.target) && !anchor.contains(e.target)) close(); }
     setTimeout(function () { document.addEventListener("pointerdown", outside, true); }, 0);
     pushLayer(el, close);
-    el._close = close;
+    el._close = close; el._anchor = anchor;
     return el;
   }
   function closePopovers() { $$(".popover").forEach(function (p) { if (p._close) p._close(); }); }
@@ -305,15 +350,6 @@
     return el;
   };
 
-  /* ================================================================ Sin permiso: el candado (00 · R1.8, 02 · R7.7) */
-  V3.noPermission = function (main, perm, title) {
-    main.innerHTML = "";
-    main.appendChild(h('<div class="locked anim-rise"><div class="door"><div class="door-panel"></div><div class="lock-hang">' + art.padlock() + '</div></div><div class="locked-text">' +
-      '<h2 class="hand">' + esc(title) + ' está con llave</h2><p>Para abrirla hace falta el permiso <b>«' + esc(Array.isArray(perm) ? perm.join("» o «") : perm) + "»</b>.</p>" +
-      '<p class="muted">Lo tienen ' + esc(V3.holders(perm)) + ". Si lo necesitás, pedíselo a quien administra.</p>" +
-      '<button class="btn" data-go="' + (firstDrawer(V3.roomsFor(DEV)[0].id) || "sale") + '">' + icon("back") + "Volver al mostrador</button></div></div>"));
-  };
-
   /* ================================================================ Algo salió mal (00 · R9.5) */
   V3.somethingWrong = function () {
     var s = V3.sheet({ title: "Algo salió mal", icon: "", width: 520, cls: "wrong-sheet",
@@ -328,19 +364,436 @@
     var l = h('<div class="flying-letter">' + icon("mail") + "</div>"); document.body.appendChild(l); setTimeout(function () { l.remove(); }, 900);
   }
 
-  /* ================================================================ Avisar: el buzón (12 · R2.2) */
-  V3.avisar = function () {
-    var s = V3.sheet({ title: "Avisar", width: 560, cls: "avisar-sheet",
-      body: '<div class="avisar">' + '<div class="avisar-pick"><button class="pick-card is-on" data-kind="bug" aria-pressed="true">' + art.screwBroken() + "<b>Algo anda mal</b></button>" +
-        '<button class="pick-card" data-kind="idea" aria-pressed="false">' + V3.art.bulb("on") + "<b>Una idea para mejorar</b></button></div>" +
-        '<label class="field"><textarea rows="3" placeholder="Contalo como se lo contarías a un compañero" data-autofocus></textarea></label>' +
-        '<p class="muted small">' + icon("camera") + " Va con una foto de esta pantalla, con los datos tapados.</p></div>",
-      foot: '<button class="btn main" data-send>' + icon("mailbox") + "Echar al buzón</button>" });
-    $$(".pick-card", s.el).forEach(function (b) { b.addEventListener("click", function () { $$(".pick-card", s.el).forEach(function (x) { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", x === b); }); }); });
-    $("[data-send]", s.el).addEventListener("click", function () {
-      var t = $("textarea", s.el); if (!t.value.trim()) { if (!$(".err-note", s.el)) t.parentNode.insertAdjacentHTML("afterend", '<p class="err-note">' + icon("warning") + "Contá qué pasó, aunque sea en dos palabras.</p>"); return; }
-      s.close(); dropLetter(); V3.done(V3.online() ? "Tu aviso está en el buzón: lo seguís en Mejoras y errores." : "Tu aviso quedó guardado: sale cuando vuelva la conexión.");
+  /* ================================================================ Las piezas que comparten todas las pantallas
+     Eran de un bloque y ahora son del kit: una sola versión de cada una.
+
+     V3.gafete(persona, tam), V3.roleTag(rol, apagado)   el gafete con la cinta de su color; el llaverito de un rol
+     V3.confirm({ title, text, ok, no, danger, art })     una hoja que pregunta; devuelve una promesa
+     V3.noPermission(main, permiso, título, { what })     la puerta con llave y el anotador de 02 · R7.7
+     V3.lostPermission(main, { perm, what, by, role })    «Ya no tenés permiso»: la mecha de 5 s, que se frena mientras se lee
+     V3.openNewTicket(o), V3.avisar()                     el aviso nuevo completo (12 · pantalla 2)
+     V3.photoRequest(o), V3.linkQR(), V3.readCode()       la foto pedida al celular; el código para vincular y leerlo
+     V3.stepper({ value, unit, min, sm })                 el aumentador − y +: anda solo y avisa con el evento «input»
+     V3.bigStamp(texto, tono, tam)                        el sello grande de goma (green, red, blue, gray, amber)
+     V3.taped(grande)                                     la cinta de papel que tapa un importe
+     V3.flipCard({ front, actions, backTitle, cls })      la tarjeta (o la tabla) con la esquina doblada que se da vuelta
+     V3.period.id(), V3.period.set(id), V3.PERIODS        el período de Negocio, el mismo en todas sus pestañas (14 · R10.1)
+     V3.dial(paradas), V3.wireDial(raíz, paradas, alElegir, { onRange })   la perilla del período
+     V3.calendar(día, nombre del día, mes, chico)          el almanaque de taco
+     V3.addingTape(renglones), V3.explain(título, renglones, nota, pie)    la tira de la sumadora: de dónde sale un número
+     V3.vfd(rótulo, importe, debajo)                       el visor verde de la registradora */
+
+  /* ---------------- Las personas y los roles (los mismos de Usuarios, 02) ---------------- */
+  V3.TONES = { 1: "#1d4f91", 2: "#8d6a1f", 3: "#3f9a4f", 4: "#b4602d", 5: "#7b4bb0", 6: "#1b8a8a", 7: "#8e7c69" };
+  V3.ROLE_INFO = {
+    super: { name: "Superadministrador", color: "#c9a14a" }, admin: { name: "Administrador", color: "#1d4f91" },
+    seller: { name: "Vendedor", color: "#3f9a4f" }, deposit: { name: "Depósito", color: "#b4602d" }, manager: { name: "Encargado de turno", color: "#7b4bb0" }
+  };
+  V3.STAFF = [
+    { id: "lf", name: "Lucía Ferreyra", initials: "LF", roles: ["admin"], tone: 1 }, { id: "hb", name: "Héctor Bustos", initials: "HB", roles: ["super"], tone: 2 },
+    { id: "an", name: "Ana Núñez", initials: "AN", roles: ["seller", "deposit"], tone: 3 }, { id: "cs", name: "Carla Sosa", initials: "CS", roles: ["seller"], tone: 4 },
+    { id: "mp", name: "Marcos Paz", initials: "MP", roles: ["seller"], tone: 5 }, { id: "tr", name: "Tomás Rivas", initials: "TR", roles: ["deposit"], tone: 6 }
+  ];
+  var ROLE_PERMS = {
+    seller: ["Vender", "Vender en cuenta corriente", "Registrar devoluciones", "Cobrar cuentas corrientes", "Cerrar la caja", "Mover dinero de la caja", "Contar stock", "Recibir mercadería", "Ver procesos"],
+    deposit: ["Ajustar stock", "Contar stock", "Recibir mercadería", "Encargar compras", "Ver procesos", "Trabajar sin conexión"],
+    manager: ["Vender", "Poner precio a mano", "Hacer descuentos sobre el tope", "Ver las ventas del día", "Anular ventas del día", "Registrar devoluciones", "Cerrar la caja", "Mover dinero de la caja", "Ver los cierres de caja", "Ver clientes"]
+  };
+  function roleHas(r, perm) {
+    if (r === "super") return true;
+    if (r === "admin") return ["Cambiar la clave de la IA", "Cargar el certificado de ARCA"].indexOf(perm) < 0;
+    return (ROLE_PERMS[r] || []).indexOf(perm) >= 0;
+  }
+  V3.gafete = function (p, size, extra) {
+    var c = p.tone ? V3.TONES[p.tone] : "#6d757c", ini = esc(p.initials || "?");
+    return '<svg class="a-gaf ' + (size || "") + " " + (extra || "") + '" viewBox="0 0 44 58" aria-hidden="true"><path d="M10 0l12 16L34 0" fill="none" stroke="' + c + '" stroke-width="4"/><rect x="18" y="13" width="8" height="6" rx="1" fill="#a9b0b6" stroke="#2a2119" stroke-width="1"/>' +
+      '<rect x="4" y="18" width="36" height="38" rx="4" fill="#fffbf2" stroke="#2a2119" stroke-width="1.5"/><rect x="4" y="18" width="36" height="9" rx="3" fill="' + c + '"/>' +
+      '<circle cx="22" cy="37" r="7" fill="#e2b47c" stroke="#2a2119"/><text x="22" y="53" font-family="Ticket, monospace" font-weight="700" font-size="8.5" text-anchor="middle" fill="#2a2119">' + ini + "</text></svg>";
+  };
+  V3.roleTag = function (r, off) {
+    if (typeof r === "string") r = V3.ROLE_INFO[r];
+    if (!r) return "";
+    return '<span class="a-rtag' + (off ? " off" : "") + '" style="--rc:' + r.color + '"><i class="ring"></i><b>' + esc(r.name) + "</b></span>";
+  };
+  V3.confirm = function (o) {
+    return new Promise(function (res) {
+      var s = V3.sheet({ title: o.title, width: o.width || 460, body: '<div class="a-confirm">' + (o.art || "") + "<p>" + o.text + "</p></div>",
+        foot: '<button class="btn" data-n>' + esc(o.no || "No, dejar") + '</button><button class="btn ' + (o.danger ? "danger" : "main") + '" data-y>' + (o.okIcon ? icon(o.okIcon) : "") + esc(o.ok || "Sí") + "</button>",
+        onClose: function () { res(false); } });
+      $("[data-n]", s.el).onclick = function () { s.close(); };
+      $("[data-y]", s.el).onclick = function () { var c = s.close; o.onClose = null; res(true); c("ok"); };
+      if (DEV === "desktop") setTimeout(function () { $("[data-y]", s.el).focus(); }, 60);
     });
+  };
+
+  /* ---------------- Sin permiso (00 · R1.8, 02 · R7.7): la puerta con llave y, al lado, el anotador ----------------
+     Qué falta, qué deja hacer, quién lo tiene (por rol, con sus gafetes), quién lo puede dar, tus llaveros,
+     «Volver a Vender» y «Copiar el pedido», que arranca la hoja del anotador. */
+  V3.noPermission = function (main, perm, title, o) {
+    o = o || {};
+    var perms = Array.isArray(perm) ? perm : [perm], p0 = perms[0];
+    var me = V3.STAFF.filter(function (x) { return x.name === V3.me().name; })[0] || { roles: S.who === "admin" ? ["admin"] : ["seller"] };
+    var what = o.what || ("entrar a " + (title || "esta pantalla"));
+    var rings = ["super", "admin", "manager", "deposit", "seller"].filter(function (r) { return perms.some(function (p) { return roleHas(r, p); }); }).map(function (r) {
+      var ps = V3.STAFF.filter(function (x) { return x.roles.indexOf(r) >= 0; });
+      return '<div class="np-ring">' + V3.roleTag(r) + '<span class="np-faces">' + ps.map(function (x) { return V3.gafete(x, "sm") + "<small>" + esc(x.name.split(" ")[0]) + "</small>"; }).join("") + "</span></div>";
+    }).join("");
+    var givers = V3.STAFF.filter(function (x) { return x.roles.indexOf("admin") >= 0 || x.roles.indexOf("super") >= 0; });
+    main.innerHTML = "";
+    main.classList.add("np-screen");
+    main.appendChild(h('<div class="np-wrap anim-rise">' +
+      '<div class="np-door"><span class="np-frame"></span><span class="np-leaf"><i></i><i></i><i></i><i></i></span><span class="np-knob"></span><span class="np-lock">' + art.padlock() + "</span>" +
+      '<div class="np-sign"><span class="np-cords"></span><b class="hand">No tenés permiso</b><span>para ' + esc(what) + "</span></div></div>" +
+      '<div class="np-pad"><span class="np-spiral"></span><div class="np-page" data-page>' +
+      '<p class="np-miss">Hace falta <b>«' + esc(perms.join("» o «")) + '»</b></p>' + (o.desc ? '<p class="np-what">' + icon(o.icon || "key") + esc(o.desc) + "</p>" : "") +
+      "<h4>Lo tienen</h4><div class=\"np-rings\">" + rings + "</div>" +
+      '<h4>Te lo puede dar</h4><div class="np-givers">' + givers.map(function (x) { return '<span class="np-giver">' + V3.gafete(x, "sm") + "<b>" + esc(x.name) + "</b></span>"; }).join("") +
+      "<small>" + (DEV === "desktop" ? "Quien tiene «Administrar roles», en Más → Usuarios → Roles." : "En Usuarios → Roles.") + "</small></div>" +
+      '<h4>Tus llaveros</h4><div class="np-mine">' + me.roles.map(function (r) { return V3.roleTag(r); }).join("") + "</div></div>" +
+      '<div class="np-btns"><button class="btn main" data-go="sale" data-key="V">' + icon("back") + 'Ir a Vender</button><button class="btn" data-copy data-key="C">' + icon("a-copy") + "Copiar el pedido</button></div></div></div>"));
+    $("[data-copy]", main).onclick = function () {
+      var txt = "Hola, soy " + V3.me().name + ". Para " + what + " en Ferrebress me hace falta el permiso «" + p0 + "». ¿Me lo podés dar? Se da en Más → Usuarios → Roles.";
+      try { if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {}); } catch (e) { /* sin portapapeles en la maqueta */ }
+      var page = $("[data-page]", main), tear = page.cloneNode(true); tear.classList.add("np-tear"); page.parentNode.appendChild(tear);
+      setTimeout(function () { if (tear.parentNode) tear.parentNode.removeChild(tear); }, 900);
+      V3.done("Copiado el pedido: pegalo en un mensaje a " + esc(givers[0].name) + ". La aplicación no lo manda.");
+    };
+  };
+  /* «Ya no tenés permiso» (02 · R7.8): la puerta se cierra sola y la mecha lleva a Vender en 5 s. Mientras se lee
+     (el puntero o el dedo sobre el anotador, o la marca del teclado ahí), la mecha se frena. */
+  V3.lostPermission = function (main, o) {
+    o = o || {};
+    var left = 5, paused = false;
+    main.innerHTML = "";
+    main.classList.add("np-screen");
+    main.appendChild(h('<div class="np-wrap lost"><div class="np-door closing"><span class="np-frame"></span><span class="np-leaf"><i></i><i></i><i></i><i></i></span><span class="np-knob"></span><span class="np-lock">' + art.padlock() + "</span>" +
+      '<div class="np-sign"><span class="np-cords"></span><b class="hand">Ya no tenés permiso</b><span>para ' + esc(o.what || "contar stock") + "</span></div></div>" +
+      '<div class="np-pad" data-pad><span class="np-spiral"></span><div class="np-page"><p class="np-miss"><b>' + esc(o.by || "Lucía Ferreyra") + "</b> te sacó el rol <b>" + esc(V3.ROLE_INFO[o.role || "deposit"].name) + "</b>.</p>" +
+      '<h4>Tenías</h4><div class="np-mine">' + V3.roleTag("seller") + V3.roleTag(o.role || "deposit") + '</div><h4>Tenés</h4><div class="np-mine">' + V3.roleTag("seller") + V3.roleTag(o.role || "deposit", true) + "</div>" +
+      '<p class="np-what">' + icon("check") + (DEV === "desktop" ? "Lo que estabas haciendo en otra parte sigue como lo dejaste: la venta del mostrador está ahí." : "Lo demás sigue como lo dejaste.") + "</p></div>" +
+      '<div class="np-fuse"><span class="np-fuse-cord" data-fuse></span><span class="np-spark"></span><small data-left>Vamos a Vender en 5 s</small></div>' +
+      '<div class="np-btns"><button class="btn main" data-go="sale" data-key="V">' + icon("back") + "Ir a Vender</button></div></div></div>"));
+    var pad = $("[data-pad]", main), cord = $("[data-fuse]", main), lbl = $("[data-left]", main);
+    function pause(on) { paused = on; pad.classList.toggle("is-paused", on); cord.style.animationPlayState = on ? "paused" : "running"; if (on) lbl.textContent = "En pausa mientras leés · " + left + " s"; }
+    pad.addEventListener("pointerenter", function () { pause(true); });
+    pad.addEventListener("pointerleave", function () { pause(false); });
+    pad.addEventListener("focusin", function () { pause(true); });
+    pad.addEventListener("focusout", function () { pause(false); });
+    var t = setInterval(function () {
+      if (!document.body.contains(lbl)) { clearInterval(t); return; }
+      if (paused) return;
+      left--; lbl.textContent = left > 0 ? "Vamos a Vender en " + left + " s" : "Vamos…";
+      if (left <= 0) { clearInterval(t); V3.go("sale"); }
+    }, 1000);
+  };
+
+  /* ---------------- El aviso nuevo (12 · pantalla 2): la carta que se echa al buzón ----------------
+     La estampilla (Algo anda mal o Quiero una mejora, 12 · R2.2), el texto, la foto de la pantalla ya tapada, hasta 3
+     fotos, los pasos, «Me frena el trabajo». Lo escrito queda guardado si se cierra sin mandar. */
+  function loadDraft() { try { return JSON.parse(sessionStorage.getItem("v3a-draft") || "null"); } catch (e) { return null; } }
+  function saveDraft(d) { try { sessionStorage.setItem("v3a-draft", JSON.stringify(d)); } catch (e) { /* nada */ } }
+  function dropDraft() { try { sessionStorage.removeItem("v3a-draft"); } catch (e) { /* nada */ } }
+  V3.openNewTicket = function (o) {
+    o = o || {};
+    var D = DEV === "desktop";
+    var d = o.edit ? { kind: o.edit.kind, text: o.edit.text, photos: [], shot: true, blocks: !!o.edit.blocks } : (loadDraft() || { kind: "bad", text: "", photos: [], shot: !!o.fromAvisar, blocks: false });
+    if (o.fromAvisar) d.shot = true;
+    var MAX = 3;
+    var s = V3.sheet({ title: o.edit ? "Cambiar el aviso sin mandar" : "Nuevo aviso", width: 640, cls: "tk-new", onClose: function (why) { if (why !== "sent" && why !== "trash") saveDraft(d); },
+      body: '<div class="tk-letter">' +
+        '<div class="tk-kinds" role="radiogroup" aria-label="Qué es">' +
+        '<button class="tk-kindc" role="radio" data-k="bad">' + art.screwBroken() + "<b>Algo anda mal</b></button>" +
+        '<button class="tk-kindc" role="radio" data-k="idea">' + art.bulb("on") + "<b>Quiero una mejora</b></button></div>" +
+        '<label class="field tk-ta"><textarea rows="4" placeholder="Contalo como se lo contarías a un compañero" ' + (D ? "data-autofocus" : "") + ">" + esc(d.text) + "</textarea></label><div data-err></div>" +
+        '<div class="tk-media"><div class="tk-shotw" data-shotw></div><div class="tk-pols" data-pols></div></div>' +
+        '<div class="tk-addrow" data-add></div><div data-stepsw></div>' +
+        '<button class="tk-blockbtn" data-block role="switch"><span class="tk-tape">Me frena el trabajo</span><small>Marcalo si no podés seguir trabajando por esto.</small></button></div>',
+      foot: '<button class="btn ghost" data-trash>' + icon("trash") + 'Descartar</button><span class="grow"></span><button class="btn main" data-send data-key="M">' + icon("a-send") + "Mandar</button>" });
+    var el = s.el, ta = $("textarea", el);
+    function draw() {
+      $$("[data-k]", el).forEach(function (b) { var on = b.getAttribute("data-k") === d.kind; b.classList.toggle("is-on", on); b.setAttribute("aria-checked", on); });
+      $("[data-shotw]", el).innerHTML = d.shot ? '<figure class="tk-shot"><span class="tk-fake"><i></i><i class="cov"></i><i></i><i class="cov"></i><i></i></span><figcaption>La pantalla, con los datos tapados</figcaption><button class="btn sm" data-noshot>' + icon("x") + "Quitar</button></figure>" : "";
+      $("[data-pols]", el).innerHTML = d.photos.map(function (p, i) { return '<figure class="tk-pol" style="--r:' + ((i % 2) ? 3 : -3) + 'deg"><img src="../../common/photos/' + p + '.webp" alt=""><button class="tk-x" data-rm="' + i + '" aria-label="Quitar la foto">' + icon("x") + "</button></figure>"; }).join("");
+      var full = d.photos.length >= MAX;
+      $("[data-add]", el).innerHTML = '<span class="tk-addlbl">' + icon("camera") + (full ? "Van " + MAX + " de " + MAX + " fotos" : "Fotos, si querés (" + d.photos.length + " de " + MAX + ")") + "</span>" +
+        '<button class="btn sm" data-gal' + (full ? " disabled" : "") + ">" + icon("a-folder") + (D ? "Elegir un archivo" : "De la galería") + "</button>" +
+        (D ? '<button class="btn sm" data-ask' + (full ? " disabled" : "") + ">" + icon("phone") + "Pedírsela al celular</button>" : '<button class="btn sm" data-cam' + (full ? " disabled" : "") + ">" + icon("camera") + "Con la cámara</button>");
+      $("[data-stepsw]", el).innerHTML = d.kind === "bad" ? '<details class="tk-steps"><summary>' + icon("list") + "Qué pasos van</summary><ol class=\"ticket\"><li>11:56 · Vender · tocó «Cobrar»</li><li>11:57 · Cobrar · eligió «Débito»</li><li>11:57 · Cobrar · tocó «Cuotas»</li><li>11:58 · Cobrar · tocó «Cobrar»</li></ol><small>Sin lo que escribiste y sin tu sesión.</small></details>" : "";
+      var bb = $("[data-block]", el); bb.classList.toggle("is-on", d.blocks); bb.setAttribute("aria-checked", d.blocks);
+      var ns = $("[data-noshot]", el); if (ns) ns.onclick = function () { d.shot = false; draw(); };
+      $$("[data-rm]", el).forEach(function (b) { b.onclick = function () { d.photos.splice(+b.getAttribute("data-rm"), 1); draw(); }; });
+      var g = $("[data-gal]", el); if (g) g.onclick = picker;
+      var c = $("[data-cam]", el); if (c) c.onclick = function () { addPhoto(["pliers", "measuring-tape", "screws"][d.photos.length % 3]); };
+      var a = $("[data-ask]", el); if (a) a.onclick = function () { V3.photoRequest({ "for": "para el aviso", photo: "pliers", onPhoto: function () { addPhoto("pliers"); } }); };
+    }
+    function addPhoto(p) { if (d.photos.length >= MAX) return; d.photos.push(p); draw(); }
+    function picker() {
+      var g = V3.sheet({ title: D ? "Elegir un archivo" : "La galería", width: 460, foot: false, body: '<div class="ap-gal">' + [["hammer", "JPG", ""], ["lamp", "PNG", ""], ["screws", "WebP", ""], ["paint", "HEIC", "Una foto JPEG, PNG o WebP: esa no se puede usar."], ["nails", "PDF", "Una foto JPEG, PNG o WebP: esa no se puede usar."]]
+        .map(function (p) { return '<button class="ap-ph" data-ph="' + p[0] + '" data-err="' + esc(p[2]) + '"><img src="../../common/photos/' + p[0] + '.webp" alt=""><span>' + p[1] + "</span></button>"; }).join("") + "</div>" });
+      $$("[data-ph]", g.el).forEach(function (b) { b.onclick = function () { g.close(); var e = b.getAttribute("data-err"), er = $("[data-err]", el); if (e) er.innerHTML = '<p class="err-note">' + icon("warning") + esc(e) + "</p>"; else { er.innerHTML = ""; addPhoto(b.getAttribute("data-ph")); } }; });
+    }
+    $$("[data-k]", el).forEach(function (b) { b.onclick = function () { d.kind = b.getAttribute("data-k"); draw(); }; });
+    ta.oninput = function () { d.text = ta.value; if (ta.value.trim()) $("[data-err]", el).innerHTML = ""; };
+    $("[data-block]", el).onclick = function () { d.blocks = !d.blocks; draw(); };
+    $("[data-trash]", el).onclick = function () {
+      el.classList.add("anim-crumple"); dropDraft();
+      setTimeout(function () { s.close("trash"); if (o.edit && o.onTrash) o.onTrash(); V3.note(o.edit ? "Lo tiraste: no se manda." : "Descartado: no queda nada escrito."); }, 450);
+    };
+    $("[data-send]", el).onclick = function () {
+      if (!d.text.trim()) { $("[data-err]", el).innerHTML = '<p class="err-note">' + icon("warning") + "Contá qué pasó, aunque sea en dos palabras.</p>"; ta.focus(); return; }
+      V3.busy(this, V3.online() ? 700 : 200, "Mandando…").then(function () {
+        dropDraft();
+        var fly = h('<div class="tk-fly">' + icon("mail") + "</div>"); document.body.appendChild(fly); setTimeout(function () { if (fly.parentNode) fly.parentNode.removeChild(fly); }, 900);
+        s.close("sent");
+        if (o.onSent) o.onSent(d);
+        if (V3.online()) V3.done("Mandado: es el aviso <b>59</b>. Lo seguís en Mis avisos.");
+        else V3.note("Quedó guardado, ya tapado: sale solo cuando vuelva la conexión.");
+      });
+    };
+    draw();
+    return s;
+  };
+  V3.avisar = function () { return V3.openNewTicket({ fromAvisar: true }); };
+
+  /* ---------------- La foto para la computadora (03 · pantalla 3, R10) ----------------
+     Computadora: el tendedero que cruza abajo, con un broche y una polaroid que se revela cuando llega la foto; la
+     pantalla de arriba se sigue usando y Esc la descuelga. Celular: la cámara de rollo con «Sacar la foto»,
+     «Elegir de la galería» y «Cancelar»; mientras viaja, el rollo avanza. */
+  var photoBusy = null;
+  function photoUrl(n) { return "../../common/photos/" + n + ".webp"; }
+  function photoDesk(o) {
+    var st = S.link === "none" ? "none" : S.link === "waiting" || S.link === "nonet" ? "closed" : S.link === "off" ? "paused" : "wait";
+    var el = h('<div class="ap-line" role="status" aria-live="polite"><span class="ap-rope"></span><div class="ap-in">' +
+      '<div class="ap-polaroid"><span class="ap-pin"></span><span class="ap-pic"></span><span class="ap-cap"></span></div><div class="ap-txt"></div><div class="ap-acts"></div></div></div>');
+    document.body.appendChild(el); document.body.classList.add("ap-open");
+    var pic = $(".ap-pic", el), txt = $(".ap-txt", el), acts = $(".ap-acts", el), pol = $(".ap-polaroid", el), timer = null;
+    function close(why) {
+      clearTimeout(timer); document.removeEventListener("keydown", key, true);
+      el.classList.add("out"); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); document.body.classList.remove("ap-open"); }, 260); photoBusy = null;
+      if (why === "cancel") V3.note("Pedido cancelado: se cerró también en el celular.");
+    }
+    function key(e) { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close("cancel"); } }
+    document.addEventListener("keydown", key, true);
+    function draw() {
+      pol.className = "ap-polaroid" + (st === "sending" ? " sending" : st === "arrived" ? " dev" : st === "failed" ? " fail" : "");
+      var forTxt = o["for"] ? " " + esc(o["for"]) : "";
+      var T = {
+        wait: ["Esperando la foto del celular…", "Sacala o elegila en el celular" + forTxt + "."],
+        sending: ["Mandando la foto… 40 %", "Viaja " + (S.link === "server" ? "por el servidor" : "directo por el Wi-Fi") + "."],
+        arrived: ["Llegó la foto", ""],
+        failed: ["No llegó la foto. Probá de nuevo.", "El pedido sigue abierto en el celular."],
+        none: ["Vinculá el celular", "La foto se saca con el celular. Mientras, elegí un archivo."],
+        closed: ["Abrí Ferrebress en el celular", "El pedido espera hasta 10 minutos."],
+        paused: ["El espejo está en pausa", "Reanudalo para pedirle la foto al celular."]
+      }[st];
+      txt.innerHTML = "<b>" + T[0] + "</b>" + (T[1] ? "<span>" + T[1] + "</span>" : "") + (st === "sending" ? '<span class="ap-bar"><i style="transform:scaleX(.4)"></i></span>' : "");
+      $(".ap-cap", el).textContent = st === "arrived" ? "¡Listo!" : st === "none" ? "" : "Foto" + (o["for"] ? " " + o["for"] : "");
+      var b = [];
+      if (st === "none") b.push('<button class="btn sm" data-a="link">' + icon("phone") + "Vincular el celular</button>", '<button class="btn sm" data-a="file">' + icon("a-folder") + "Elegir un archivo</button>");
+      if (st === "paused") b.push('<button class="btn sm" data-a="resume">' + icon("link") + "Reanudar</button>");
+      if (st === "wait" || st === "failed") b.push('<span class="ap-sim">Maqueta: <button data-a="ok">llega</button> · <button data-a="fail">no llega</button></span>');
+      if (st !== "arrived") b.push('<button class="btn sm" data-a="cancel">' + (st === "none" ? "Cerrar" : "Cancelar") + " <kbd>Esc</kbd></button>");
+      acts.innerHTML = b.join("");
+      $$("[data-a]", acts).forEach(function (x) { x.onclick = function () { act(x.getAttribute("data-a")); }; });
+    }
+    function act(a) {
+      if (a === "cancel") close(st === "none" ? "" : "cancel");
+      else if (a === "link") { close(""); V3.linkQR(); }
+      else if (a === "file") { close(""); if (o.onFile) o.onFile(); else V3.note("Se abre el explorador para elegir la foto."); }
+      else if (a === "resume") { st = "wait"; draw(); V3.note("Reanudado: el espejo volvió."); }
+      else if (a === "ok") { st = "sending"; draw(); timer = setTimeout(function () { st = "arrived"; pic.style.backgroundImage = "url(" + photoUrl(o.photo || "hammer") + ")"; draw(); timer = setTimeout(function () { close(""); if (o.onPhoto) o.onPhoto(photoUrl(o.photo || "hammer")); }, 1500); }, 1200); }
+      else if (a === "fail") { st = "sending"; draw(); timer = setTimeout(function () { st = "failed"; draw(); }, 900); }
+    }
+    draw();
+    return { close: close };
+  }
+  function photoPhone(o) {
+    var s = V3.sheet({ title: "La computadora quiere una foto", cls: "ap-sheet", foot: false, onClose: function () { photoBusy = null; },
+      body: '<div class="ap-cam"><div class="ap-camera"><span class="ap-lens"><i></i></span><span class="ap-flash"></span><span class="ap-shutter"></span></div>' +
+        '<p class="ap-for">Una foto <b>' + esc(o["for"] || "") + '</b></p><div class="ap-msg" data-msg></div>' +
+        '<div class="ap-film" data-film hidden><span class="ap-roll"><i style="transform:scaleX(.4)"></i></span><b>Mandando la foto… 40 %</b></div>' +
+        '<div class="ap-btns" data-btns><button class="btn main lg" data-shot>' + icon("camera") + 'Sacar la foto</button><button class="btn" data-gal>' + icon("a-folder") + 'Elegir de la galería</button><button class="btn ghost" data-cancel>Cancelar</button></div></div>' });
+    var msg = $("[data-msg]", s.el), film = $("[data-film]", s.el), btns = $("[data-btns]", s.el);
+    function bad(t) { msg.innerHTML = '<p class="err-note">' + icon("warning") + esc(t) + "</p>"; }
+    function send(fail) {
+      msg.innerHTML = ""; btns.hidden = true; film.hidden = false; $(".ap-camera", s.el).classList.add("click");
+      setTimeout(function () {
+        if (fail) { film.hidden = true; btns.hidden = false; bad("No llegó la foto. Probá de nuevo."); return; }
+        s.close("sent"); photoBusy = null; V3.done("La foto llegó a la computadora."); if (o.onPhoto) o.onPhoto(photoUrl(o.photo || "hammer"));
+      }, 1400);
+    }
+    $("[data-shot]", s.el).onclick = function () { send(S["case"] === "photo-fail"); };
+    $("[data-cancel]", s.el).onclick = function () { s.close(); photoBusy = null; V3.note("Pedido cancelado: se cerró también en la computadora."); };
+    $("[data-gal]", s.el).onclick = function () {
+      var g = V3.sheet({ title: "La galería", cls: "ap-gal-sheet", foot: false, body: '<div class="ap-gal">' +
+        [["hammer", "JPEG", ""], ["pliers", "HEIC", "Ese formato no se puede usar: sacala con la cámara"], ["measuring-tape", "64 MP", "La foto es demasiado grande"], ["screws", "GIF", "Una foto JPEG, PNG o WebP"], ["paint", "Dañada", "No se pudo leer la foto"], ["lamp", "PNG", ""]]
+          .map(function (p) { return '<button class="ap-ph" data-ph="' + p[0] + '" data-err="' + esc(p[2]) + '"><img src="' + photoUrl(p[0]) + '" alt=""><span>' + p[1] + "</span></button>"; }).join("") + "</div>" });
+      $$("[data-ph]", g.el).forEach(function (b) { b.onclick = function () { g.close(); var e = b.getAttribute("data-err"); if (e) bad(e); else { o.photo = b.getAttribute("data-ph"); send(false); } }; });
+    };
+    return { close: s.close };
+  }
+  V3.photoRequest = function (o) {
+    o = o || {};
+    if (photoBusy) { V3.note("Ya hay un pedido de foto esperando: terminalo o cancelalo."); return null; }
+    photoBusy = DEV === "desktop" ? photoDesk(o) : photoPhone(o);
+    return photoBusy;
+  };
+
+  /* ---------------- El código para vincular (03 · R1.3 a R1.7) ---------------- */
+  function qrSvg(seed) {
+    var n = 25, cell = 8, k = seed * 7919 + 13, out = "";
+    function r() { k = (k * 9301 + 49297) % 233280; return k / 233280; }
+    function finder(x, y) { return '<rect x="' + x * cell + '" y="' + y * cell + '" width="' + 7 * cell + '" height="' + 7 * cell + '" fill="#111"/><rect x="' + (x + 1) * cell + '" y="' + (y + 1) * cell + '" width="' + 5 * cell + '" height="' + 5 * cell + '" fill="#fff"/><rect x="' + (x + 2) * cell + '" y="' + (y + 2) * cell + '" width="' + 3 * cell + '" height="' + 3 * cell + '" fill="#111"/>'; }
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+      var inF = (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+      if (!inF && r() > .52) out += '<rect x="' + x * cell + '" y="' + y * cell + '" width="' + cell + '" height="' + cell + '"/>';
+    }
+    return '<svg viewBox="-16 -16 ' + (n * cell + 32) + " " + (n * cell + 32) + '" class="ap-qr" aria-label="Código para vincular"><rect x="-16" y="-16" width="' + (n * cell + 32) + '" height="' + (n * cell + 32) + '" fill="#fff"/><g fill="#111">' + out + "</g>" + finder(0, 0) + finder(n - 7, 0) + finder(0, n - 7) + "</svg>";
+  }
+  V3.linkQR = function () {
+    if (DEV === "phone") { V3.readCode(); return; }
+    if (!V3.online()) { V3.note("Para vincular hace falta internet. Probá cuando vuelva la conexión."); return; }
+    var seed = 7, left = 60, t;
+    var s = V3.sheet({ title: "Vincular el celular", width: 560, cls: "ap-qr-sheet", onClose: function () { clearInterval(t); },
+      body: '<div class="ap-qrwrap"><div class="ap-qrcard"><span class="ap-hang"></span><div data-qr>' + qrSvg(seed) + '</div><div class="ap-sand"><span class="ap-sand-run" data-run></span></div><small data-left>Se renueva en 60 s</small></div>' +
+        '<ol class="ap-steps"><li>' + icon("phone") + "<span>En el celular, entrá a Ferrebress con <b>tu misma cuenta</b>.</span></li><li>" + icon("link") + "<span>Tocá las <b>latas</b> de arriba y después <b>Leer el código</b>. También sirve la cámara del teléfono.</span></li><li>" + icon("check") +
+        "<span>Apuntá a este cuadrado. No hace falta estar en el mismo Wi-Fi.</span></li></ol></div>",
+      foot: '<span class="ap-sim">Maqueta: <button data-sim>el celular lo leyó</button></span><button class="btn" data-n>Cerrar</button>' });
+    var run = $("[data-run]", s.el);
+    t = setInterval(function () {
+      left--; if (left <= 0) { left = 60; seed++; $("[data-qr]", s.el).innerHTML = qrSvg(seed); }
+      $("[data-left]", s.el).textContent = "Se renueva en " + left + " s"; run.style.transform = "scaleX(" + left / 60 + ")";
+    }, 1000);
+    $("[data-n]", s.el).onclick = function () { s.close(); };
+    $("[data-sim]", s.el).onclick = function () { s.close(); V3.done("Vinculados con Moto G54 del mostrador: lo que tocás en uno pasa en el otro."); };
+  };
+  V3.readCode = function () {
+    if (DEV === "desktop") { V3.linkQR(); return; }
+    var c = S["case"];
+    var s = V3.sheet({ title: "Leer el código", cls: "scan-sheet phone-cam ap-read", foot: false,
+      body: '<div class="cam"><div class="cam-view"><div class="cam-box ap-qrbox">' + qrSvg(3) + '</div><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span></div>' +
+        '<p class="cam-hint">Apuntá al código de la computadora</p><div class="cam-actions"><button class="btn sm" data-sim>' + icon("check") + 'Simular lectura</button><button class="btn" data-x>Cerrar</button></div></div>' });
+    $("[data-x]", s.el).onclick = function () { s.close(); };
+    $("[data-sim]", s.el).onclick = function () {
+      s.close();
+      if (!V3.online() || c === "offline-entry") { V3.note("Para vincular hace falta internet. Probá cuando vuelva la conexión."); return; }
+      if (c === "other-account") { V3.note("Este código es de otra cuenta. Entrá con la misma cuenta en los dos."); return; }
+      if (S.link !== "none") {
+        V3.confirm({ title: "¿Reemplazar?", art: '<span class="a-big-ico">' + icon("link") + "</span>", text: "Este celular está vinculado a <b>Chrome en Windows · Mostrador</b>. Si lo reemplazás, ese vínculo se termina.", ok: "Reemplazar", no: "Cancelar" })
+          .then(function (ok) { if (ok) V3.done("Vinculado con Notebook del depósito."); });
+      } else V3.done("Vinculado con Compu del mostrador: lo que tocás en uno pasa en el otro.");
+    };
+  };
+  /* Cambiar el vínculo desde las latas: en la maqueta, es cambiar ?link= */
+  function setLink(v, msg) {
+    V3.note(msg);
+    setTimeout(function () { var q = new URLSearchParams(location.search); if (v === "direct") q.delete("link"); else q.set("link", v); location.search = q.toString() ? "?" + q.toString() : ""; }, 700);
+  }
+
+  /* ---------------- El aumentador − y + ---------------- */
+  V3.stepper = function (o) {
+    o = o || {};
+    return '<span class="stepper' + (o.sm ? " sm" : "") + '" data-stepper data-min="' + (o.min == null ? 0 : o.min) + '"' + (o.max != null ? ' data-max="' + o.max + '"' : "") + (o.step ? ' data-inc="' + o.step + '"' : "") + ">" +
+      '<button type="button" data-inc-by="-1" aria-label="Uno menos">' + icon("minus") + '</button><input value="' + esc(o.value == null ? 1 : o.value) + '" inputmode="decimal"' + (o.id ? ' id="' + o.id + '"' : "") + ">" +
+      (o.unit ? '<span class="unit">' + esc(o.unit) + "</span>" : "") + '<button type="button" data-inc-by="1" aria-label="Uno más">' + icon("plus") + "</button></span>";
+  };
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-stepper] [data-inc-by]"); if (!b) return;
+    e.preventDefault();
+    var st = b.closest("[data-stepper]"), inp = $("input", st), inc = +(st.getAttribute("data-inc") || 1) * +b.getAttribute("data-inc-by");
+    var min = +st.getAttribute("data-min"), max = st.hasAttribute("data-max") ? +st.getAttribute("data-max") : Infinity;
+    var v = Math.max(min, Math.min(max, (parseFloat(String(inp.value).replace(",", ".")) || 0) + inc));
+    inp.value = String(Math.round(v * 100) / 100).replace(".", ",");
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    st.classList.remove("bump"); void st.offsetWidth; st.classList.add("bump");
+  });
+
+  /* ---------------- El sello grande, la cinta que tapa ---------------- */
+  V3.bigStamp = function (text, tone, size, extra) { return '<span class="big-stamp ' + (tone || "red") + (size ? " " + size : "") + (extra ? " " + extra : "") + '">' + esc(text) + "</span>"; };
+  V3.taped = function (big, title) { return '<span class="taped' + (big ? " big" : "") + '" title="' + esc(title || "Tapado: no tenés el permiso para verlo") + '"></span>'; };
+
+  /* ---------------- La tarjeta que se da vuelta (una tabla, una ficha): atrás, lo que se hace con ella ---------------- */
+  V3.flipCard = function (o) {
+    var acts = (o.actions || []).filter(function (a) { return !a.perm || V3.can(a.perm); });
+    var el = h('<div class="flip ' + (o.cls || "") + '"><div class="flip-inner"><div class="face front">' + o.front +
+      (acts.length || o.back ? '<button class="dogear" data-flip title="Dar vuelta: más cosas (Alt + .)"><span class="sr">Dar vuelta</span></button>' : "") + "</div>" +
+      '<div class="face back"><div class="back-title"><span>' + esc(o.backTitle || "Del otro lado") + '</span><button class="btn ghost sm" data-unflip>' + icon("flip") + "Dar vuelta</button></div>" + (o.back || "") +
+      acts.map(function (a, i) { return '<button class="stamp ' + (a.tone || "") + '" data-fact="' + i + '">' + icon(a.icon || "chevR") + esc(a.label) + "</button>"; }).join("") + "</div></div></div>");
+    $$("[data-fact]", el).forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); el.classList.remove("is-flipped"); acts[+b.getAttribute("data-fact")].onClick(el); }; });
+    return el;
+  };
+
+  /* ---------------- El período de Negocio (14 · R10.1): se elige en una pestaña y vale para todas ---------------- */
+  V3.PERIODS = { today: { name: "Hoy", key: "H" }, week: { name: "Semana", key: "S" }, month: { name: "Mes", key: "M" }, year: { name: "Año", key: "A" }, range: { name: "Rango", key: "R" } };
+  var PER_KEY = "v3-period";
+  V3.period = {
+    id: function () {
+      var v = Q0.get("per"); if (V3.PERIODS[v]) return v;
+      try { v = sessionStorage.getItem(PER_KEY); } catch (e) { v = null; }
+      return V3.PERIODS[v] ? v : "month";
+    },
+    set: function (id) { if (!V3.PERIODS[id]) return; try { sessionStorage.setItem(PER_KEY, id); } catch (e) { /* nada */ } S.per = id; }
+  };
+  S.per = V3.period.id();
+  var DIAL_ANG = {};
+  V3.dial = function (stops, o) {
+    o = o || {};
+    var spread = { 5: [-78, -40, 0, 40, 78], 4: [-66, -22, 22, 66], 3: [-50, 0, 50] }[stops.length], rx = DEV === "phone" ? 118 : 128, ry = 50;
+    return '<div class="dial-plate ' + (o.cls || "") + '"><span class="dial-ttl">Período</span><div class="dial">' + stops.map(function (id, i) {
+      var a = spread[i] * Math.PI / 180, x = Math.sin(a) * rx, y = -Math.cos(a) * ry;
+      DIAL_ANG[id] = Math.atan2(x, -y) * 180 / Math.PI;
+      return '<button class="dial-stop" data-per="' + id + '" style="--x:' + x.toFixed(1) + "px;--y:" + y.toFixed(1) + 'px"><span class="dk">' + V3.PERIODS[id].key + "</span>" + V3.PERIODS[id].name + "</button>";
+    }).join("") + '<button class="knob-big" data-pk data-key="P" title="El período (Alt + P y la letra)"><span class="pointer" data-ptr></span></button></div></div>';
+  };
+  /* Hace andar la perilla: tocar una parada, o Alt + P y la letra. «Rango» abre las fechas (o.onRange, si la
+     pantalla tiene las suyas). Elegir guarda el período para las otras pestañas. Devuelve { pick, show }. */
+  V3.wireDial = function (root, stops, onPick, o) {
+    o = o || {};
+    var awaitP = false;
+    function show(id) {
+      var p = $("[data-ptr]", root); if (p) p.style.transform = "rotate(" + (DIAL_ANG[id] || 0) + "deg)";
+      $$("[data-per]", root).forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-per") === id); });
+    }
+    function pick(id) {
+      if (id === "range") { (o.onRange || rangeSheet)(function () { V3.period.set("range"); show("range"); onPick("range"); }); return; }
+      V3.period.set(id); show(id); onPick(id);
+    }
+    $$("[data-per]", root).forEach(function (b) { b.onclick = function () { pick(b.getAttribute("data-per")); }; });
+    var kb = $("[data-pk]", root); if (kb) kb.onclick = function () { awaitP = true; document.body.classList.add("await-p"); V3.note("Tocá la letra del período: " + stops.map(function (s) { return V3.PERIODS[s].key; }).join(", ") + "."); };
+    document.addEventListener("keydown", function (e) {
+      if (!awaitP || e.altKey || e.key === "Alt") return;
+      var k = e.key.toUpperCase(), id = stops.filter(function (x) { return V3.PERIODS[x].key === k; })[0];
+      awaitP = false; document.body.classList.remove("await-p");
+      if (id) { e.preventDefault(); pick(id); }
+    });
+    var c = o.start || (stops.indexOf(V3.period.id()) >= 0 ? V3.period.id() : "month");
+    show(c);
+    return { pick: pick, show: show, current: c };
+  };
+  function rangeSheet(ok) {
+    var s = V3.sheet({ title: "Un rango de fechas", width: 460, icon: icon("calendar"),
+      body: '<div class="f-range"><label class="field"><span class="muted">Desde</span><input type="date" id="fd1" value="2026-11-15" max="2026-12-08"></label><label class="field"><span class="muted">Hasta</span><input type="date" id="fd2" value="2026-11-30" max="2026-12-08"></label></div>',
+      foot: '<button class="btn main" data-ok>' + icon("check") + "Ver ese rango</button>" });
+    $("[data-ok]", s.el).onclick = function () { s.close(); ok(); };
+  }
+  V3.rangeSheet = rangeSheet;
+
+  /* ---------------- El almanaque de taco ---------------- */
+  V3.calendar = function (num, wd, month, small) {
+    return '<span class="cal-pad' + (small ? " sm" : "") + '"><span class="cal-pad-rings"><i></i><i></i></span><span class="cal-pad-m">' + esc(month) + '</span><b class="cal-pad-n">' + num + '</b><span class="cal-pad-w">' + esc(wd) + "</span></span>";
+  };
+
+  /* ---------------- La tira de la sumadora y el visor ---------------- */
+  V3.addingTape = function (rows) {
+    return '<div class="adding-tape">' + rows.map(function (r) {
+      return r.total ? '<div class="at-total"><span>' + esc(r[0]) + "</span><b>" + r[1] + "</b></div>" : '<div class="at-row' + (r.zero ? " zero" : "") + '"><span>' + esc(r[0]) + "</span><b>" + r[1] + "</b></div>";
+    }).join("") + "</div>";
+  };
+  V3.explain = function (title, rows, note, foot) {
+    return V3.sheet({ title: title, width: 500, icon: icon("info"), body: V3.addingTape(rows) + (note ? '<p class="muted">' + note + "</p>" : ""), foot: foot || false });
+  };
+  V3.vfd = function (label, amount, under) {
+    return '<div class="vfd"><div class="vfd-l"><span>' + esc(label) + '</span><b class="num">' + amount + "</b>" + (under ? "<small>" + under + "</small>" : "") + "</div></div>";
   };
 
   /* ================================================================ Los objetos del marco */
@@ -368,13 +821,16 @@
         '<div class="day-strip"><div class="strip-head">Hoy juntos 2 h 17 min · 92 % directo</div><div class="strip"><span style="flex:62" class="d"></span><span style="flex:6" class="s"></span><span style="flex:12" class="g"></span><span style="flex:64" class="d"></span><span style="flex:5" class="s"></span></div>' +
         '<div class="strip-foot"><span class="d"></span>Directo 2 h 6 min <span class="s"></span>Por el servidor 11 min <span class="g"></span>Separados 25 min</div></div>' +
         '<div class="pop-actions">' + (DEV === "desktop" ? '<button class="btn sm" data-code>' + icon("phone") + "Vincular el celular</button>" : '<button class="btn sm" data-code>' + icon("camera") + "Leer el código</button>") +
-        (S.link === "off" ? '<button class="btn sm main">' + icon("link") + "Reconectar</button>" : '<button class="btn sm">' + icon("plug") + "Desconectar</button>") +
-        (S.link === "server" ? '<button class="btn sm">' + icon("wifi") + "Probar conexión directa</button>" : "") +
+        (S.link === "off" ? '<button class="btn sm main" data-relink>' + icon("link") + "Reconectar</button>" : '<button class="btn sm" data-unplug>' + icon("plug") + "Desconectar</button>") +
+        (S.link === "server" ? '<button class="btn sm" data-trydirect>' + icon("wifi") + "Probar conexión directa</button>" : "") +
         '<button class="btn sm danger" data-unlink>' + icon("x") + "Desvincular</button></div>";
     }
     var p = popover(anchor, html, "pop-link");
-    var u = $("[data-unlink]", p); if (u) u.addEventListener("click", function () { p._close(); var s = V3.sheet({ title: "¿Desvincular?", width: 440, body: "<p>Cortás el hilo entre los dos. Para volver a juntarlos hay que leer el código de nuevo.</p>", foot: '<button class="btn" data-n>No, dejarlos</button><button class="btn danger" data-y>Desvincular</button>' }); $("[data-n]", s.el).onclick = function () { s.close(); }; $("[data-y]", s.el).onclick = function () { s.close(); V3.note("Desvinculados. Cada uno trabaja por su lado."); }; });
-    var c = $("[data-code]", p); if (c) c.addEventListener("click", function () { p._close(); V3.note(DEV === "desktop" ? "Acá se muestra el código para leer con el celular (lo dibuja el bloque A)." : "Acá se abre la cámara para leer el código de la computadora."); });
+    var u = $("[data-unlink]", p); if (u) u.addEventListener("click", function () { p._close(); V3.confirm({ title: "¿Desvincular?", art: '<span class="a-big-ico">' + icon("a-scissors") + "</span>", text: "Cortás el hilo entre los dos. Para volver a juntarlos hay que leer el código de nuevo.", ok: "Desvincular", no: "No, dejarlos", danger: true }).then(function (ok) { if (ok) setLink("none", "Desvinculados. Cada uno trabaja por su lado."); }); });
+    var c = $("[data-code]", p); if (c) c.addEventListener("click", function () { p._close(); if (DEV === "desktop") V3.linkQR(); else V3.readCode(); });
+    var un = $("[data-unplug]", p); if (un) un.addEventListener("click", function () { p._close(); setLink("off", "Desconectados: cada uno trabaja por su lado hasta que toques «Reconectar»."); });
+    var re = $("[data-relink]", p); if (re) re.addEventListener("click", function () { p._close(); setLink("direct", "Reconectados: vuelven a hablar."); });
+    var td = $("[data-trydirect]", p); if (td) td.addEventListener("click", function () { V3.busy(td, 1200, "Buscando el otro por el Wi-Fi…").then(function () { V3.note("No se encontraron por el Wi-Fi: siguen por el servidor."); }); });
   }
   function openPerson(anchor) {
     var me = V3.me();
@@ -427,7 +883,7 @@
       var msg;
       if (S.link === "none") msg = '<div class="sc-state">' + art.phoneArt() + '<div><b>El lector es la cámara del celular</b><p>Vinculá tu celular y escaneá con él. Mientras, tipeá el código.</p><button class="btn sm" data-vinc>' + icon("phone") + "Vincular el celular</button></div></div>";
       else if (S.link === "waiting") msg = '<div class="sc-state">' + art.phoneArt() + "<div><b>Abrí Ferrebress en el celular</b><p>Está vinculado, pero cerrado. Mientras, tipeá el código.</p></div></div>";
-      else if (S.link === "off") msg = '<div class="sc-state">' + art.phoneArt() + '<div><b>El espejo está en pausa</b><p>Reanudalo para escanear con el celular.</p><button class="btn sm">' + icon("link") + "Reanudar</button></div></div>";
+      else if (S.link === "off") msg = '<div class="sc-state">' + art.phoneArt() + '<div><b>El espejo está en pausa</b><p>Reanudalo para escanear con el celular.</p><button class="btn sm" data-resume>' + icon("link") + "Reanudar</button></div></div>";
       else msg = '<div class="sc-state reading">' + art.phoneArt() + '<div><b>Leyendo con el celular…</b><p>Apuntá la cámara del celular al código de barras.' + (o.continuous ? " Lee uno tras otro hasta que lo cierres." : "") + '</p><button class="btn sm" data-sim>' + icon("barcode") + "Simular una lectura</button></div></div>";
       var s = V3.sheet({ title: "Escanear", width: 520, cls: "scan-sheet", body: msg + '<label class="field">' + icon("barcode") + '<input inputmode="numeric" placeholder="O tipeá el código y Enter" data-autofocus></label>', foot: false });
       wire(s);
@@ -446,7 +902,8 @@
       var codes = ["7790001000116", "7798123400017", "7790001000055", "7790001000284", "0000000000000"], k = 0;
       var sim = $("[data-sim]", sh.el); if (sim) sim.onclick = function () { read(codes[k++ % codes.length]); };
       var inp = $("input", sh.el); inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && inp.value.trim()) { read(inp.value.trim()); inp.value = ""; } });
-      var vb = $("[data-vinc]", sh.el); if (vb) vb.onclick = function () { sh.close(); V3.note("Acá se abre el código para vincular el celular."); };
+      var rs = $("[data-resume]", sh.el); if (rs) rs.onclick = function () { sh.close(); setLink("direct", "Reanudado: el espejo volvió."); };
+      var vb = $("[data-vinc]", sh.el); if (vb) vb.onclick = function () { sh.close(); V3.linkQR(); };
       function read(code) {
         sh.el.classList.remove("beep"); void sh.el.offsetWidth; sh.el.classList.add("beep");
         if (o.onRead) o.onRead(code);
@@ -461,13 +918,18 @@
     if (S.net === "late") lateNote();
     if (!n) return;
     if (n === "new-version") {
-      var p = h('<div class="frame-notice parcel-notice anim-drop">' + art.parcel() + '<div><b class="hand">Llegó una versión nueva</b><p>' + (DEV === "phone" ? "Actualizá cuando termines." : "Tiene arreglos y mejoras. Actualizá cuando termines lo que estás haciendo: no se pierde nada.") + '</p><div class="row"><button class="btn sm main">' + icon("refresh") + 'Actualizar</button><button class="btn sm ghost" data-x>Ahora no</button></div></div></div>');
-      document.body.appendChild(p); $("[data-x]", p).onclick = function () { p.style.transition = "transform .3s, opacity .3s"; p.style.transform = "translateY(-20px)"; p.style.opacity = 0; setTimeout(function () { p.remove(); }, 300); };
+      var p = h('<div class="frame-notice parcel-notice anim-drop">' + art.parcel() + '<div><b class="hand">Hay una versión nueva</b><p>' + (DEV === "phone" ? "Actualizá cuando termines." : "Tiene arreglos y mejoras. Actualizá cuando termines lo que estás haciendo: no se pierde nada.") + '</p><div class="row"><button class="btn sm main" data-up>' + icon("refresh") + 'Actualizar</button><button class="btn sm ghost" data-x>Ahora no</button></div></div></div>');
+      document.body.appendChild(p);
+      $("[data-x]", p).onclick = function () { p.style.transition = "transform .3s, opacity .3s"; p.style.transform = "translateY(-20px)"; p.style.opacity = 0; setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 300); V3.note("No vuelve a aparecer: la próxima vez que abras la aplicación, se actualiza sola."); };
+      $("[data-up]", p).onclick = function () { V3.busy(this, 1400, "Actualizando…").then(function () { var q = new URLSearchParams(location.search); q.delete("notice"); location.search = q.toString() ? "?" + q.toString() : ""; }); };
     } else if (n === "must-update") {
-      document.body.appendChild(h('<div class="shutter-down"><div class="slats"></div><div class="shutter-sign card">' + art.parcel() + '<b class="hand">Hay que actualizar</b><p>' + (DEV === "phone" ? "Esta versión ya no anda. Actualizá para seguir." : "Esta versión ya no se entiende con el servidor. Actualizá para seguir: lo que no se mandó, se manda después.") + '</p><button class="btn main lg">' + icon("refresh") + "Actualizar</button></div></div>"));
+      var sh = h('<div class="shutter-down"><div class="slats"></div><div class="shutter-sign card">' + art.parcel() + '<b class="hand">Hay que actualizar para seguir</b><p>' + (DEV === "phone" ? "Esta versión ya no anda con el servidor." : "Esta versión ya no se entiende con el servidor. Lo que no se mandó, se manda después.") + '</p><button class="btn main lg" data-up>' + icon("refresh") + "Actualizar</button></div></div>");
+      document.body.appendChild(sh);
+      $("[data-up]", sh).onclick = function () { V3.busy(this, 1400, "Actualizando…").then(function () { var q = new URLSearchParams(location.search); q.delete("notice"); location.search = q.toString() ? "?" + q.toString() : ""; }); };
     } else if (n === "rejected") {
-      var r = h('<div class="frame-notice env-notice anim-drop">' + art.envelope() + '<div><b class="hand">Volvió algo sin entrar</b><p>' + (DEV === "phone" ? "El retiro de $ 50.000 de las 11:10 no se guardó." : "El retiro de $ 50.000 que hiciste sin conexión a las 11:10 no se guardó: la caja ya estaba cerrada. Anotalo de nuevo si corresponde.") + '</p><div class="row"><button class="btn sm">' + icon("eye") + 'Ver qué era</button><button class="btn sm ghost" data-x>Entendido</button></div></div></div>');
-      document.body.appendChild(r); $("[data-x]", r).onclick = function () { r.remove(); };
+      var r = h('<div class="frame-notice env-notice anim-drop">' + art.envelope({ stamp: "DEVUELTO" }) + '<div><b class="hand">Volvió algo sin entrar</b><p>' + (DEV === "phone" ? "El retiro de $ 50.000 de las 11:10 no se guardó." : "El retiro de $ 50.000 que hiciste sin conexión a las 11:10 no se guardó: la caja ya estaba cerrada. Anotalo de nuevo si corresponde.") + '</p><div class="row"><button class="btn sm" data-what>' + icon("eye") + 'Ver qué era</button><button class="btn sm ghost" data-x>Entendido</button></div></div></div>');
+      document.body.appendChild(r); $("[data-x]", r).onclick = function () { r.classList.add("anim-crumple"); setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 450); };
+      var wq = $("[data-what]", r); if (wq) wq.onclick = function () { V3.explain("Lo que volvió", [["Retiro · Depósito en el banco", money(50000)], ["Anotado sin conexión", "hoy 11:10"], ["Por qué no entró", "La caja ya estaba cerrada"]], "La caja quedó como estaba. Si corresponde, anotalo de nuevo en la caja abierta."); };
     } else if (n === "something-wrong") setTimeout(V3.somethingWrong, 200);
   }
   function lateNote() {
@@ -475,7 +937,17 @@
     document.body.appendChild(r); $("[data-x]", r).onclick = function () { r.remove(); };
   }
 
+  /* La cinta de obra amarilla y negra alrededor de la pantalla y el cartel (00 · R10.1, R10.2): no tapa nada que se toque */
+  function testTape() {
+    document.body.classList.add("env-test");
+    document.body.appendChild(h('<div class="test-tape" aria-hidden="true"><i class="t"></i><i class="r"></i><i class="b"></i><i class="l"></i></div>'));
+    document.body.appendChild(h('<div class="test-sign" role="note">Ambiente de prueba · nada de esto es real</div>'));
+  }
+
   /* ================================================================ El panel «Estados» de la maqueta */
+  /* Los casos que un módulo le suma a una pantalla que no es suya (?cx=): otra tanda en el panel */
+  var EXTRA = [];
+  V3.extraCases = function (title, list) { EXTRA.push([title, list]); return Q0.get("cx") || ""; };
   function statesPanel(o) {
     var tab = h('<button class="mock-tab" data-states>' + icon("grid") + "Maqueta · Estados</button>");
     document.body.appendChild(tab);
@@ -485,11 +957,14 @@
         ["Quién entró", "who", [["admin", "Administrador"], ["seller", "Vendedor"]], "El Vendedor vende, cobra, mueve la caja, la cierra, cuenta y recibe. No ve costos, ni los números del negocio, ni los cierres."],
         ["La conexión (el foco)", "net", [["on", "En línea"], ["sending", "Enviando"], ["off", "Sin conexión"], ["late", "Más de 24 h"]]],
         ["Trabajar sin conexión", "ow", [["", "No"], ["1", "Sí, este dispositivo"]], "Con «Sí», vender, cobrar y la caja siguen andando sin internet (15)."],
+        ["La copia del catálogo (con «Sí» y sin conexión)", "copy", [["", "Al día"], ["old", "Vieja: más de 3 días"]]],
         ["El vínculo (las latas)", "link", [["none", "Sin vincular"], ["direct", "Directo"], ["server", "Por el servidor"], ["off", "Desconectado"], ["waiting", "Esperando"], ["nonet", "Sin internet"]]],
+        ["El ambiente", "env", [["", "Producción"], ["test", "Pruebas: la cinta de obra"]]],
         ["Los avisos del marco", "notice", [["", "Ninguno"], ["new-version", "Versión nueva"], ["must-update", "Hay que actualizar"], ["rejected", "Rechazado"], ["something-wrong", "Algo salió mal"]]]
       ];
       if (o.cases && o.cases.length) groups.push(["Los casos de esta pantalla", "case", [["", "El de siempre"]].concat(o.cases)]);
-      var val = { who: S.who, net: S.net, link: S.link, notice: S.notice, ow: S.ow ? "1" : "", "case": S["case"] };
+      EXTRA.forEach(function (x) { groups.push([x[0], "cx", [["", "Nada"]].concat(x[1])]); });
+      var val = { cx: Q0.get("cx") || "", env: S.env, who: S.who, net: S.net, link: S.link, notice: S.notice, ow: S.ow ? "1" : "", copy: S.copy, "case": S["case"] };
       var p = h('<div class="mock-panel" role="dialog"><h3>Estados de la maqueta</h3><div class="sub">No es parte de la aplicación: sirve para ver cada caso.</div>' + groups.map(function (g) {
         return "<fieldset><legend>" + g[0] + '</legend><div class="opts">' + g[2].map(function (op) { return '<button class="opt' + (String(val[g[1]] || "") === op[0] ? " on" : "") + '" data-k="' + g[1] + '" data-v="' + op[0] + '">' + esc(op[1]) + "</button>"; }).join("") + "</div>" + (g[3] ? '<div class="why">' + esc(g[3]) + "</div>" : "") + "</fieldset>";
       }).join("") + "</div>");
@@ -508,11 +983,14 @@
 
   /* ================================================================ Los toques */
   document.addEventListener("click", function (e) {
+    var gw = e.target.closest("[data-gowith]");
+    if (gw) { e.preventDefault(); e.stopPropagation(); V3.go(gw.getAttribute("data-gowith"), goParams(gw)); return; }
     var t = e.target.closest("[data-go]");
     if (t && !t.classList.contains("more-drawer")) { e.preventDefault(); if (t.classList.contains("is-soon")) { V3.note("«" + $(".label, b", t).textContent + "» todavía no está: dice «Pronto»."); return; } V3.go(t.getAttribute("data-go")); return; }
     var r = e.target.closest("[data-room]");
     if (r) { var id = r.getAttribute("data-room"); if (id === "more") openMore(r); else V3.go(firstDrawer(id)); return; }
     var op = e.target.closest("[data-open]");
+    if (op) { var already = $$(".popover").filter(function (p) { return p._anchor === op; })[0]; if (already) { already._close(); return; } }   // tocarlo otra vez lo cierra
     if (op) { var w = op.getAttribute("data-open"); if (w === "pending") openPending(op); else if (w === "link") openLink(op); else if (w === "person") openPerson(op); else if (w === "more-drawers") openMoreDrawers(op); return; }
     if (e.target.closest("[data-fold]")) { var app = $(".app"); app.classList.toggle("folded"); var f = $("[data-fold]"); f.title = app.classList.contains("folded") ? "Abrir el plano" : "Plegar el plano"; $("span", f).textContent = f.title; setTimeout(function () { fitDrawers(cur.opts); }, 260); return; }
     var fl = e.target.closest("[data-flip]");
@@ -562,7 +1040,7 @@
       }
       if (e.altKey && e.key.length === 1) {
         var scope = layers.length ? layers[layers.length - 1].el : $("#main");
-        var k = e.key.toUpperCase();
+        var k = e.code && /^(Key|Digit)/.test(e.code) ? e.code.slice(-1) : e.key.toUpperCase();
         var btn = $$('[data-key="' + k + '"]', scope).filter(function (b) { return b.offsetParent !== null && !b.disabled; })[0];
         if (btn) { e.preventDefault(); var inp = btn.matches("input, textarea") ? btn : btn.tagName === "LABEL" ? $("input, textarea", btn) : null; if (inp) { inp.focus(); return; } btn.click(); btn.classList.add("is-pressed"); setTimeout(function () { btn.classList.remove("is-pressed"); }, 120); }
         return;

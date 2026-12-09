@@ -9,13 +9,6 @@
 .since.late .tag { font-size: 15px; display: inline-flex; flex-direction: row; align-items: center; gap: 8px; }
 .since.late .tag b { font-size: 16px; }
 
-/* El visor verde de la registradora: cuánto debería haber */
-.cvfd { display: flex; align-items: baseline; gap: 18px; padding: 10px 20px; border: 0; border-radius: 10px; text-align: left; cursor: pointer;
-  background: #1b2420; box-shadow: inset 0 3px 10px rgba(0,0,0,.6), 0 0 0 4px #5f6b73, 0 0 0 6px #2f363c; color: #7dff8a; font-family: var(--f-print); text-shadow: 0 0 8px rgba(125,255,138,.6); transition: transform .15s var(--ease); }
-.cvfd:hover { transform: translateY(-2px); }
-.cvfd .l { font-size: 13px; letter-spacing: .3em; opacity: .85; white-space: nowrap; }
-.cvfd b { font-size: 40px; line-height: 1.05; white-space: nowrap; }
-.cvfd small { margin-left: auto; font-size: 12px; opacity: .7; }
 
 /* El cajón: compartimentos de billetes arriba, cubetas de monedas abajo */
 .cash-drawer { position: relative; padding: 12px 14px 10px; border-radius: 6px 6px 14px 14px; background: linear-gradient(180deg, #3a3f44, #23272b); box-shadow: inset 0 2px 0 rgba(255,255,255,.12), inset 0 -6px 0 rgba(0,0,0,.35), 0 10px 18px rgba(30,15,5,.35); }
@@ -27,9 +20,9 @@
 .comp .cval { position: absolute; left: 0; right: 0; bottom: 0; padding: 1px 0; text-align: center; font: 700 12px var(--f-print); color: #e9eef1; background: rgba(0,0,0,.55); z-index: 10; }
 .tray-bottom { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 8px; }
 .cup { position: relative; height: 34px; border-radius: 0 0 14px 14px; background: #15181b; box-shadow: inset 0 4px 8px rgba(0,0,0,.7); }
-.coin { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 50%; transform: translate(var(--x), var(--y));
+.cup-coin { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 50%; transform: translate(var(--x), var(--y));
   background: radial-gradient(circle at 35% 30%, #fbe7a1, #c9a14a 60%, #8d6a1f); box-shadow: 0 1px 2px rgba(0,0,0,.6); }
-.cup:nth-child(2n) .coin { background: radial-gradient(circle at 35% 30%, #f2f4f5, #a9b0b6 60%, #6d757c); }
+.cup:nth-child(2n) .cup-coin { background: radial-gradient(circle at 35% 30%, #f2f4f5, #a9b0b6 60%, #6d757c); }
 /* La tapa, para quien no ve los totales */
 .cash-drawer.lidded { padding: 10px; }
 .lid { display: flex; gap: 16px; align-items: center; padding: 22px 20px; border-radius: 4px; color: #e9eef1;
@@ -89,7 +82,7 @@
 .mamt.plus { color: var(--green-2); } .mamt.minus { color: var(--red-2); }
 .mv.voided .mwhat b, .mv.voided .mamt { text-decoration: line-through; opacity: .55; }
 .void-note { display: block; font-size: 12px; color: var(--red-2); font-weight: 700; }
-.void-stamp { position: absolute; right: 70px; top: 50%; padding: 1px 8px; border: 2.5px solid var(--red); border-radius: 4px; color: var(--red); font: 700 14px var(--f-print); letter-spacing: .12em; transform: translateY(-50%) rotate(-10deg); opacity: .8; pointer-events: none; }
+.void-stamp { position: absolute; right: 70px; top: 50%; transform: translateY(-50%) rotate(-10deg); opacity: .8; pointer-events: none; }   /* el sello es el del kit (.big-stamp); acá, dónde va */
 
 /* La hoja del retiro, el gasto y el ingreso */
 .sheet-art svg { width: 50px; height: 38px; display: block; }
@@ -103,25 +96,17 @@
 .move-sheet .err-note { margin-top: 6px; } .move-sheet .err-note svg { width: 16px; height: 16px; }
 .move-sheet .alert { margin-top: 10px; }
 .anim-wobble { animation: wobble .3s var(--ease); }
-/* La tira de la sumadora: de dónde sale lo que debería haber */
-.adding-tape { padding: 12px 16px 14px; background: var(--paper); font-family: var(--f-print); box-shadow: inset 0 0 0 1px #e2d6bd; }
-.at-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 15px; border-bottom: 1px dotted #d8cbb0; }
-.at-row.zero { opacity: .45; }
-.at-total { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 3px double var(--ink); font-size: 20px; font-weight: 700; }
 
 /* En el celular: todo en una columna, el rollo abajo */
 [data-device="phone"] .cash-screen { display: flex; flex-direction: column; gap: 12px; }
 [data-device="phone"] .cash-left { grid-template-columns: minmax(0, 1fr); gap: 10px; }
 [data-device="phone"] .since { font-size: 13.5px; flex-wrap: wrap; }
-[data-device="phone"] .cvfd { flex-wrap: wrap; gap: 0 12px; padding: 8px 14px; }
-[data-device="phone"] .cvfd b { font-size: 30px; }
-[data-device="phone"] .cvfd small { margin-left: 0; flex-basis: 100%; }
 [data-device="phone"] .cash-drawer { padding: 8px; }
 [data-device="phone"] .tray-top { gap: 5px; } [data-device="phone"] .comp { height: 64px; }
 [data-device="phone"] .bill { height: 46px; } [data-device="phone"] .bill i { display: none; }
 [data-device="phone"] .comp .cval { font-size: 10px; } [data-device="phone"] .comp .clip { top: 12px; }
 [data-device="phone"] .tray-bottom { gap: 5px; margin-top: 5px; } [data-device="phone"] .cup { height: 24px; }
-[data-device="phone"] .coin { --s: 13px !important; }
+[data-device="phone"] .cup-coin { --s: 13px !important; }
 [data-device="phone"] .money-acts { gap: 8px; }
 [data-device="phone"] .mobj .mart svg { width: 58px; height: 44px; }
 [data-device="phone"] .mobj b { font-size: 15px; } [data-device="phone"] .mobj small { display: none; }

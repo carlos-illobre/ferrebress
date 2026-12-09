@@ -1,9 +1,7 @@
 /* Bloque B · Lo común de Administración: la repisa, el vidrio, el numerador, la botonera y el cuaderno de la casa.
    Solo se anima transform y opacity; con prefers-reduced-motion, nada se mueve (v3.css). */
 
-/* ------------------------------------------------------------------ La pantalla
-   En Más hay seis cajones: sin min-width 0, la pared ensancha la columna del marco (lo arregla el kit; mientras, acá). */
-.app > .wall, .app > .counter { min-width: 0; }
+/* ------------------------------------------------------------------ La pantalla */
 .counter.b-admin { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 [data-device="phone"] .counter.b-admin { display: block; }
 

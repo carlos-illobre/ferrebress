@@ -14,9 +14,6 @@
   "use strict";
   var V3 = window.V3, D = window.D2, icon = V3.icon, h = V3.h, $ = V3.$, $$ = V3.$$, money = V3.money, esc = V3.esc, PH = V3.device === "phone";
 
-  /* Las pantallas del bloque, para que se abran entre sí (el encargado las anota después en ready.js) */
-  var R = window.V3_READY = window.V3_READY || [];
-  ["today-sales", "send-invoice", "quotes", "customer-orders", "customers", "customer", "to-remember"].forEach(function (id) { if (R.indexOf(id) < 0) R.push(id); });
 
   var E = V3.E = {};
   var INK = "#2a2119";
@@ -210,13 +207,11 @@
   function svg(vb, body, cls) { return '<svg class="' + (cls || "") + '" viewBox="' + vb + '" aria-hidden="true">' + body + "</svg>"; }
   V3.eArt = {
     /* El sobre, con su ventanita */
-    envelope: function () { return svg("0 0 120 80", '<rect x="4" y="8" width="112" height="68" rx="4" fill="#fbf3e2" stroke="' + INK + '" stroke-width="2"/><path d="M4 12l56 38 56-38" fill="none" stroke="' + INK + '" stroke-width="2"/><path d="M4 74l40-30M116 74 76 44" stroke="#cbbfa8" stroke-width="2"/><rect x="86" y="14" width="22" height="16" rx="1" fill="#e7a235" stroke="' + INK + '" stroke-width="1.2"/><circle cx="97" cy="22" r="4" fill="none" stroke="#fff" stroke-width="1.5"/>', "e-env-art"); },
+    envelope: function () { return V3.art.envelope({ cls: "e-env-art" }); },   // el sobre del kit
     /* El globito de la charla del teléfono (mandar por WhatsApp, sin la marca) */
     chat: function () { return svg("0 0 48 48", '<path d="M24 4C13 4 5 12 5 22c0 4 1 7 3 10L5 43l11-3c3 1.6 5.4 2 8 2 11 0 19-8 19-18S35 4 24 4z" fill="#3f9a4f" stroke="' + INK + '" stroke-width="2"/><path d="M17 15c-1 0-2 1-2 3 0 5 6 12 13 13 2 0 3-1 3-2v-2l-4-2-2 2c-2-1-4-3-5-5l2-2-2-4z" fill="#fff"/>', "e-chat-art"); },
     /* El almanaque de taco: se arranca una hoja por día */
-    calendar: function (num, wd, month, small) {
-      return '<span class="e-cal' + (small ? " sm" : "") + '"><span class="e-cal-rings"><i></i><i></i></span><span class="e-cal-m">' + esc(month) + '</span><b class="e-cal-n">' + num + '</b><span class="e-cal-w">' + esc(wd) + "</span></span>";
-    },
+    calendar: function (num, wd, month, small) { return V3.calendar(num, wd, month, small); },   // el del kit
     /* La bolsa de papel madera del encargo: vacía y doblada (falta), a medio llenar (llegó en parte), llena y cerrada (llegó) */
     bag: function (state) {
       var fill = state === "Llegó" ? 1 : state === "Llegó en parte" ? 0.5 : state === "Sin retirar" ? 1 : 0;

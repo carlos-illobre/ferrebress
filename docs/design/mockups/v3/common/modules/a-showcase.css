@@ -53,54 +53,6 @@
 [data-device="phone"] .an-clear { position: static; width: 100%; }
 [data-device="phone"] .an-screen > * + * { margin-top: 12px; }
 
-/* ---------------------------------------------------------------- La puerta con llave */
-.np-wrap { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; gap: 56px; }
-.np-door { position: relative; width: 300px; height: 520px; flex: none; }
-.np-frame { position: absolute; inset: 0; border-radius: 6px 6px 0 0; background: var(--wood-4); box-shadow: inset 0 0 0 4px var(--wood-5), 0 10px 24px rgba(40,20,5,.35); }
-.np-leaf { position: absolute; left: 16px; right: 16px; top: 16px; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1.6fr; gap: 16px; padding: 22px 20px; background: linear-gradient(90deg, var(--wood-2), #b77e48); box-shadow: inset 0 0 0 2px rgba(0,0,0,.15); transform-origin: left; }
-.np-leaf i { border-radius: 3px; box-shadow: inset 2px 2px 0 rgba(0,0,0,.18), inset -2px -2px 0 rgba(255,255,255,.18); }
-.np-knob { position: absolute; right: 34px; top: 56%; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f1d88f, var(--brass-2)); box-shadow: 0 2px 3px rgba(0,0,0,.4); }
-.np-lock { position: absolute; right: 18px; top: calc(56% + 14px); width: 56px; transform-origin: 50% 0; animation: np-swing 2.8s ease-in-out infinite; }
-.np-lock svg { width: 56px; height: 66px; }
-@keyframes np-swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
-.np-sign { position: absolute; left: 40px; right: 40px; top: 110px; padding: 14px 12px; text-align: center; background: var(--paper); border-radius: 4px; box-shadow: 0 6px 12px rgba(0,0,0,.35); transform: rotate(-3deg); transform-origin: 50% -40px; }
-.np-sign b { display: block; font-size: 26px; line-height: 1.05; color: var(--red-2); }
-.np-sign span { font-size: 15px; }
-.np-cords { position: absolute; left: 50%; top: -46px; width: 2px; height: 46px; background: #3b2412; }
-.np-cords::before { content: ""; position: absolute; left: -5px; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--steel-2); }
-.np-pad { position: relative; width: 470px; flex: none; display: flex; flex-direction: column; gap: 14px; }
-.np-spiral { height: 16px; margin: 0 20px -14px; position: relative; z-index: 2; background: radial-gradient(circle at 50% 50%, transparent 3px, var(--steel-2) 3.5px, var(--steel) 5px, transparent 5.5px) 0 0 / 20px 16px repeat-x; }
-.np-page { position: relative; padding: 22px 24px 18px; background: repeating-linear-gradient(180deg, var(--paper) 0 27px, #d8e4ef 27px 28px); border-radius: 4px; box-shadow: var(--shadow-2); }
-.np-page h4 { margin: 12px 0 6px; font-family: var(--f-hand); font-weight: 400; font-size: 17px; color: var(--ink-2); }
-.np-miss { margin: 0; font-size: 18px; }
-.np-what { margin: 6px 0 0; display: flex; gap: 8px; align-items: flex-start; color: var(--ink-2); font-size: 14px; }
-.np-what svg { width: 18px; height: 18px; flex: none; }
-.np-rings { display: flex; flex-direction: column; gap: 6px; }
-.np-ring { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.np-faces { display: inline-flex; align-items: center; gap: 4px; }
-.np-faces small { font-size: 12px; margin-right: 6px; }
-.np-givers { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.np-givers small { flex-basis: 100%; color: var(--ink-2); font-size: 12.5px; }
-.np-giver { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
-.np-mine { display: flex; gap: 6px; flex-wrap: wrap; }
-.np-btns { display: flex; gap: 10px; }
-.np-btns .btn.main { flex: 1; }
-.np-tear { position: absolute; left: 0; right: 0; top: 30px; pointer-events: none; animation: np-tear .85s ease-in forwards; }
-@keyframes np-tear { 0% { transform: none; opacity: 1; } 30% { transform: rotate(-4deg) translate(-10px, 6px); } 100% { transform: rotate(-18deg) translate(-160px, 220px); opacity: 0; } }
-.np-asif { position: absolute; left: 0; top: 0; font-size: 12px; padding: 3px 8px; border-radius: 10px; background: rgba(0,0,0,.08); color: var(--ink-2); }
-.np-door.closing .np-leaf { animation: np-close .7s cubic-bezier(.5,1.4,.5,1); }
-@keyframes np-close { from { transform: perspective(800px) rotateY(-50deg); } to { transform: none; } }
-.np-fuse { position: relative; height: 26px; display: flex; align-items: center; gap: 10px; }
-.np-fuse-cord { flex: 1; height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, #8d6a1f 0 6px, #5e3a1c 6px 9px); transform-origin: left; animation: np-burn 5s linear forwards; }
-.np-spark { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle, #fff6a8, #ff8a3c 60%, transparent 70%); }
-.np-fuse small { font-size: 13px; color: var(--ink-2); flex: none; }
-@keyframes np-burn { from { transform: scaleX(1); } to { transform: scaleX(0); } }
-[data-device="phone"] .np-wrap { display: block; height: auto; padding-bottom: 8px; }
-[data-device="phone"] .np-door { width: 200px; height: 250px; margin: 6px auto 18px; }
-[data-device="phone"] .np-leaf { padding: 12px; gap: 8px; }
-[data-device="phone"] .np-sign { left: 14px; right: 14px; top: 56px; padding: 10px 8px; }
-[data-device="phone"] .np-sign b { font-size: 21px; }
-[data-device="phone"] .np-sign span { font-size: 13.5px; }
 [data-device="phone"] .np-cords { top: -24px; height: 24px; }
 [data-device="phone"] .np-lock { top: auto; bottom: 30px; right: 10px; width: 44px; }
 [data-device="phone"] .np-lock svg { width: 44px; height: 52px; }

@@ -72,7 +72,51 @@
     grid: '<rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/>',
     note: '<path d="M5 3.5h10l4 4v13H5z"/><path d="M15 3.5v4h4M8 11h8M8 14.5h8M8 18h5"/>'
   };
+  /* Los que sumaron los bloques, ya en el kit */
+  var MORE = {
+    "a-finger": '<path d="M12 4a7 7 0 0 0-7 7v2"/><path d="M19 11a7 7 0 0 0-3.5-6"/><path d="M9 20c1-2 1.5-4.5 1.5-7a1.5 1.5 0 0 1 3 0c0 3-.5 5.5-1.5 8"/><path d="M6 18c.6-1.6 1-3.3 1-5a5 5 0 0 1 10 0c0 2-.2 3.8-.8 5.5"/>',
+    "a-scissors": '<circle cx="6" cy="6.5" r="2.8"/><circle cx="6" cy="17.5" r="2.8"/><path d="M8.3 8 20 18M8.3 16 20 6"/>',
+    "a-staple": '<path d="M5 15V9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6"/><path d="M3 15h4M17 15h4"/>',
+    "a-stamp": '<path d="M9 3h6v5l2 3H7l2-3z"/><rect x="4" y="11" width="16" height="4" rx="1"/><path d="M5 19h14"/>',
+    "a-play": '<path d="M7 4.5v15L19.5 12z" fill="currentColor" fill-opacity=".2"/>',
+    "a-pause": '<path d="M8 5v14M16 5v14"/>',
+    "a-prev": '<path d="M18 5 9 12l9 7z"/><path d="M6 5v14"/>',
+    "a-next": '<path d="M6 5l9 7-9 7z"/><path d="M18 5v14"/>',
+    "a-bug": '<rect x="7" y="8" width="10" height="12" rx="5"/><path d="M9 8a3 3 0 0 1 6 0M12 12v8M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2"/>',
+    "a-signin": '<path d="M14 4h5v16h-5"/><path d="M3 12h11M10 8l4 4-4 4"/>',
+    "a-signout": '<path d="M10 4H5v16h5"/><path d="M9 12h12M17 8l4 4-4 4"/>',
+    "a-useradd": '<circle cx="10" cy="8" r="4"/><path d="M3 21c1-5 4-7 7-7 1.4 0 2.8.4 4 1.3"/><path d="M18 14v7M14.5 17.5h7"/>',
+    "a-userx": '<circle cx="10" cy="8" r="4"/><path d="M3 21c1-5 4-7 7-7 1.4 0 2.8.4 4 1.3"/><path d="M15.5 15.5l5 5M20.5 15.5l-5 5"/>',
+    "a-phonex": '<rect x="5" y="2.5" width="10" height="19" rx="2"/><path d="M15.5 9l5 5M20.5 9l-5 5"/>',
+    "a-shieldx": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 10l6 6M15 10l-6 6"/>',
+    "a-shield": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+    "a-cloudoff": '<path d="M7 18a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 2.2-3.4M11.5 5.2A6 6 0 0 1 18 9.5 4.3 4.3 0 0 1 19.5 17"/><path d="M3 3l18 18"/>',
+    "a-history": '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 4v4.5H8"/><path d="M12 7.5V12l3 2"/>',
+    "a-rename": '<path d="M3 17l1-4 9-9 3 3-9 9z"/><path d="M14 20h7"/>',
+    "a-cart": '<path d="M3 4h3l2.5 11h10L21 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+    "a-hash": '<path d="M5 9h15M4 15h15M10 4 8 20M16 4l-2 16"/>',
+    "a-reset": '<path d="M4 4v5h5"/><path d="M4.5 9A8 8 0 1 1 4 13"/>',
+    "a-clip": '<path d="M16 7v9a4 4 0 0 1-8 0V6a2.5 2.5 0 0 1 5 0v9a1 1 0 0 1-2 0V7"/>',
+    "a-sparkle": '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+    "a-folder": '<path d="M3 6h7l2 2h9v11H3z"/>',
+    "a-copy": '<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V4H4v12h4"/>',
+    "a-send": '<path d="M3 11l18-7-7 18-2.5-8z"/><path d="M11.5 14 21 4"/>',
+    "a-tank": '<path d="M5 6c0-1.7 3-3 7-3s7 1.3 7 3v12c0 1.7-3 3-7 3s-7-1.3-7-3z"/><path d="M5 6c0 1.7 3 3 7 3s7-1.3 7-3M5 13c0 1.7 3 3 7 3s7-1.3 7-3"/>',
+    "a-database": '<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>',
+    "a-upload": '<path d="M12 20V9M7 13.5 12 8.5l5 5"/><path d="M4 4.5h16"/>',
+    "a-timer": '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M9.5 2.5h5"/>',
+    "a-magnet": '<path d="M5 4h4v8a3 3 0 0 0 6 0V4h4v8a7 7 0 0 1-14 0z"/><path d="M5 8h4M15 8h4"/>',
+    "a-flag": '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+    "a-eraser": '<path d="M4 15 13 6l6 6-7 7H8z"/><path d="M9 10l6 6M8 19h12"/>',
+    sell: '<path d="M3 4h3l2.5 11h10L21 7H7"/><circle cx="9.5" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+    cash: '<rect x="2.5" y="6" width="19" height="12" rx="1.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>',
+    catalog: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.5h18M3 15h18M10 6.8h4M10 12.2h4M10 17.6h4"/>',
+    scissors: '<circle cx="6" cy="6.5" r="2.8"/><circle cx="6" cy="17.5" r="2.8"/><path d="M8.3 8 20 18M8.3 16 20 6"/>'
+  };
+  Object.keys(MORE).forEach(function (k) { I[k] = MORE[k]; });
+  var missing = {};
   V3.icon = function (name, cls) {
+    if (!I[name] && !missing[name]) { missing[name] = true; console.warn("V3.icon: falta el ícono «" + name + "»"); }
     var b = I[name] || I.info;
     return '<svg class="i ' + (cls || "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + b + "</svg>";
   };
@@ -201,7 +245,20 @@
     screwBroken: function () { return svg("0 0 120 90", '<path d="M20 30h34l4 6-4 6H20z" fill="#a9b0b6" stroke="' + INK + '" stroke-width="2"/><path d="M20 30v12M28 30v12M36 30v12M44 30v12" stroke="#6d757c" stroke-width="2"/><rect x="8" y="26" width="12" height="20" rx="2" fill="#c9ced2" stroke="' + INK + '" stroke-width="2"/>' +
       '<path d="M70 52l6-6 30 30-6 6z" fill="#a9b0b6" stroke="' + INK + '" stroke-width="2" transform="rotate(-15 88 64)"/><path d="M60 40l4-8M66 46l8-2M58 50l-6 4" stroke="#c23b22" stroke-width="3" stroke-linecap="round"/>', "art-broken"); },
     parcel: function () { return svg("0 0 120 90", '<path d="M14 34l46-18 46 18v40L60 90 14 74z" fill="#d4ad7b" stroke="' + INK + '" stroke-width="2"/><path d="M14 34l46 18 46-18M60 52v38" fill="none" stroke="' + INK + '" stroke-width="2"/><path d="M36 25l46 18v12" fill="none" stroke="#c23b22" stroke-width="5"/><rect x="66" y="58" width="28" height="16" fill="#fffbf2" stroke="' + INK + '" stroke-width="1.5" transform="rotate(-20 80 66)"/>', "art-parcel"); },
-    envelope: function () { return svg("0 0 120 90", '<rect x="10" y="16" width="100" height="62" rx="4" fill="#fffbf2" stroke="' + INK + '" stroke-width="2"/><path d="M10 20l50 34 50-34" fill="none" stroke="' + INK + '" stroke-width="2"/><g transform="rotate(-14 60 46)"><rect x="26" y="34" width="68" height="22" rx="3" fill="none" stroke="#c23b22" stroke-width="3"/><text x="60" y="50" text-anchor="middle" font-family="monospace" font-weight="700" font-size="12" fill="#c23b22">DEVUELTO</text></g>', "art-envelope"); },
+    /* El sobre: uno solo para toda la aplicación (las listas que llegan, la factura que se manda, la nota de crédito,
+       lo que vuelve DEVUELTO). o.tone: "" | "bad" (roto, rosado) | "ask" (amarillo) | "blue";
+       o.stamp: un sello rojo cruzado («DEVUELTO»); o.label: lo escrito a mano en el frente; o.cls: clases del dibujo */
+    envelope: function (o) {
+      o = typeof o === "string" ? { tone: o } : (o || {});
+      var fill = o.tone === "bad" ? "#ffd9cc" : o.tone === "ask" ? "#fff3c4" : o.tone === "blue" ? "#e3ecf9" : "#fbf3e2";
+      var body = '<rect x="6" y="10" width="108" height="64" rx="4" fill="' + fill + '" stroke="' + INK + '" stroke-width="2.2"/>' +
+        '<path d="M6 14l54 36 54-36" fill="none" stroke="' + INK + '" stroke-width="2.2"/><path d="M6 72l38-28M114 72 76 44" stroke="rgba(42,33,25,.25)" stroke-width="2"/>' +
+        '<rect x="88" y="16" width="18" height="20" fill="#fff" stroke="' + INK + '" stroke-width="1.4"/><path d="M91 21h12M91 25h12M91 29h8" stroke="#c23b22" stroke-width="1.6"/>';
+      if (o.tone === "bad") body += '<path d="M70 10l-6 10 8 5-6 10" fill="none" stroke="#c23b22" stroke-width="3"/>';
+      if (o.label) body += '<text x="40" y="66" text-anchor="middle" font-family="Fibron, cursive" font-size="15" fill="' + INK + '">' + V3.esc(o.label) + "</text>";
+      if (o.stamp) body += '<g transform="rotate(-14 60 46)"><rect x="22" y="34" width="76" height="22" rx="3" fill="none" stroke="#c23b22" stroke-width="3"/><text x="60" y="50" text-anchor="middle" font-family="monospace" font-weight="700" font-size="12" fill="#c23b22">' + V3.esc(o.stamp) + "</text></g>";
+      return svg("0 0 120 84", body, "art-envelope " + (o.cls || "") + (o.tone ? " " + o.tone : ""));
+    },
     shutter: function () { var s = ""; for (var y = 0; y < 90; y += 9) s += '<rect x="0" y="' + y + '" width="120" height="8" fill="#a9b0b6"/><rect x="0" y="' + (y + 7) + '" width="120" height="2" fill="#6d757c"/>'; return svg("0 0 120 90", s + '<rect x="50" y="78" width="20" height="8" rx="2" fill="#2a2119"/>', "art-shutter"); },
     mailbox: function () { return svg("0 0 90 110", '<rect x="40" y="60" width="10" height="48" fill="#5e3a1c"/><path d="M10 34a24 24 0 0 1 48 0v34H10z" fill="#c23b22" stroke="' + INK + '" stroke-width="2"/><path d="M58 34h22v34H58" fill="#a32e18" stroke="' + INK + '" stroke-width="2"/><rect x="20" y="40" width="28" height="5" rx="2" fill="' + INK + '"/><path d="M70 12v22M70 12h14v8H70" fill="#ffd84a" stroke="' + INK + '" stroke-width="2"/>', "art-mailbox"); },
     timeclock: function () { return svg("0 0 90 110", '<rect x="14" y="6" width="62" height="70" rx="8" fill="#5f6b73" stroke="' + INK + '" stroke-width="2"/><circle cx="45" cy="34" r="20" fill="#fffbf2" stroke="' + INK + '" stroke-width="2"/><path d="M45 22v12l8 6" stroke="' + INK + '" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="30" y="62" width="30" height="6" rx="2" fill="' + INK + '"/><rect x="34" y="58" width="22" height="46" fill="#fffbf2" stroke="' + INK + '" stroke-width="1.5" transform="rotate(4 45 80)"/>', "art-timeclock"); },

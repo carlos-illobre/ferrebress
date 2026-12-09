@@ -1,7 +1,6 @@
 /* Bloque B · Los procesos: el estante de los juegos, la caja, el tablero con sus fichas y el editor en lápiz.
    Solo se anima transform y opacity; con prefers-reduced-motion, nada se mueve (v3.css). */
 
-.app > .wall, .app > .counter { min-width: 0; }
 .counter.b-proc { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 [data-device="phone"] .counter.b-proc { display: flex; padding: 10px 10px 0; }
 

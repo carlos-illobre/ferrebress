@@ -7,13 +7,10 @@
    VB.GROUPS, VB.setting(id)    los ajustes por grupo (R1.3, R3 a R22), con su rango y su valor de arranque
    VB.numCtl(it) / VB.keysCtl   el numerador de rueditas y la botonera de radio vieja
    VB.wireNum(el, it, o)        hace andar un numerador: se guarda al cambiarlo, con «Deshacer» (R2.1), y el rango (R2.2)
-   VB.ANOMALIES, VB.CHAPTERS, VB.FILES, VB.AI, VB.READERS   lo de cada pantalla
-   Los ids de estas pantallas se suman a V3_READY para que se abran entre sí. */
+   VB.ANOMALIES, VB.CHAPTERS, VB.FILES, VB.AI, VB.READERS   lo de cada pantalla */
 (function () {
   "use strict";
   var V3 = window.V3, icon = V3.icon, esc = V3.esc, S = V3.S, h = V3.h, $ = V3.$, $$ = V3.$$;
-  var READY = window.V3_READY || (window.V3_READY = []);
-  ["administration", "anomalies", "list-files", "ai-settings", "readers", "processes", "process", "process-editor"].forEach(function (id) { if (READY.indexOf(id) < 0) READY.push(id); });
   var VB = window.VB = window.VB || {};
   var PH = V3.device === "phone";
   var C = S["case"];
@@ -148,7 +145,7 @@
       { id: "fund", name: "Fondo para el cambio", desc: "Lo que se propone dejar en la caja al cerrar.", type: "number", value: 0, def: 0, min: 0, max: 10000000, unit: "$", money: true },
       { id: "notClosed", name: "Avisar si la caja no se cerró en", desc: "Queda la anomalía «La caja no se cerró».", type: "number", value: 2, def: 2, min: 1, max: 30, unit: "días" },
       { id: "noRot", name: "Un producto con stock «no rota» sin ventas en", desc: "", type: "number", value: 90, def: 90, min: 30, max: 730, unit: "días" },
-      { id: "cats", name: "Categorías de gastos", desc: "Siempre queda al menos una. Una con gastos se da de baja: sus gastos la conservan.", type: "cats", value: [["Sueldos", true, 14], ["Alquiler", true, 11], ["Servicios", true, 32], ["Impuestos", true, 9], ["Fletes", true, 6], ["Limpieza", true, 0], ["Publicidad", false, 2]] }] },
+      { id: "cats", name: "Categorías de gastos", desc: "Siempre queda al menos una. Una con gastos se da de baja: sus gastos la conservan.", type: "cats", value: [["Sueldos", true, 14], ["Alquiler", true, 11], ["Servicios", true, 32], ["Impuestos", true, 9], ["Flete", true, 6], ["Mantenimiento", true, 4], ["Limpieza", true, 0], ["Librería", true, 3], ["Comida", true, 5], ["Otros", true, 2]] }] },
     { id: "business", key: "N", name: "El negocio", icon: "store", sum: "La hora del local", items: [
       { id: "tz", name: "Zona horaria", desc: "Se fijó al instalar y no se cambia desde acá: correría el día de las ventas y el cierre de caja.", type: "tz", value: "Buenos Aires" },
       { id: "bizLink", name: "Los datos del negocio", desc: "Los que lleva la factura.", type: "jump", go: ["invoice", "Ver en «La factura»"] }] },

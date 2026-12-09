@@ -21,7 +21,7 @@
     var shared = (ra.s || []).map(function (e) { return e.sid; }).filter(function (sid) { return (rb.s || []).some(function (e) { return e.sid === sid; }); });
     if (shared.length) return { text: "Los dos son de " + supName(shared[0]) + ": los duplicados son entre proveedores." };
     if (A.unit !== B.unit) return { text: "Tienen distinta unidad (" + A.unit + " y " + B.unit + "): igualala y volvé a unir.", fichas: true };
-    if (V3.S["case"] === "applying" || C3.param("cx") === "applying") return { text: "Se está aplicando una lista de este proveedor: probá en un momento." };
+    if (V3.S["case"] === "applying" || V3.param("cx") === "applying") return { text: "Se está aplicando una lista de este proveedor: probá en un momento." };
     return null;
   }
   function outcome(P, O) {
@@ -196,7 +196,7 @@
     return R.filter(function (r) { return COSTS || !r.cost; });
   }
   C3.history = function (pid) {
-    var P = C3.prod(pid), cx = C3.param("cx") || V3.S["case"];
+    var P = C3.prod(pid), cx = V3.param("cx") || V3.S["case"];
     var empty = cx === "history-empty", off = !V3.online();
     var rows = empty ? [] : historyRows(P);
     var on = { price: false, stock: false, data: false };

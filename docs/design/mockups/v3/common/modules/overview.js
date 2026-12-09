@@ -26,9 +26,11 @@
   P.month.bars = D.BIZ.now.slice(); P.month.pbars = D.BIZ.prev.slice(); P.month.total = P.month.bars.reduce(function (a, b) { return a + b; }, 0);
   P.month.ticks = P.month.pbars.map(function (_, i) { return String(i + 1); });
   var ORDER = ["today", "week", "month", "year", "range"];
-  var st = { p: C === "today" ? "today" : C === "empty" ? "range" : "month", profit: C === "profit", table: C === "table", awaitP: false };
+  /* El período es el del kit (V3.period): el que se elige acá vale para las pestañas de Negocio, y al revés (14 · R10.1) */
+  var st = { p: C === "today" ? "today" : C === "empty" ? "range" : (V3.period.id() === "range" ? "month" : V3.period.id()), profit: C === "profit", table: C === "table" };
+  var dial = null;
   var CUS = D.CUSTOMERS || [], owed = CUS.reduce(function (a, c) { return a + (c.debt || 0); }, 0), late = CUS.reduce(function (a, c) { return a + (c.lateAmount || 0); }, 0), favor = CUS.reduce(function (a, c) { return a + (c.credit || 0); }, 0);
-  var main, ANG = {};
+  var main;
 
   V3.screen({
     id: "overview", drawer: "overview", title: "Cómo va el negocio", perm: "Ver cómo va el negocio", needsNet: true,
@@ -44,15 +46,8 @@
           (PROFIT ? '<div class="scale-card" id="scale"></div>' : "") +
           (DEBT ? '<div class="notes" id="notes"></div>' : "") + "</aside>";
       if (PH) { var side = $(".ov-side", m), mainS = $(".ov-main", m); m.insertBefore($("#words", m), mainS); }
-      $$("[data-per]", m).forEach(function (b) { b.onclick = function () { pick(b.getAttribute("data-per")); }; });
+      dial = V3.wireDial($(".dial-plate", m), ORDER, function (id) { st.p = id; if (id !== "range") st.range = null; draw(); }, { start: st.p, onRange: function (ok) { rangeSheet(false, ok); } });
       $("[data-refresh]", m).onclick = function () { var b = this; V3.busy(b, 1300, "Trayendo los números…").then(function () { $("#hour", main).textContent = "12:04"; draw(); V3.note("Listo: números de las 12:04."); }); };
-      $("[data-pk]", m).onclick = function () { st.awaitP = true; document.body.classList.add("await-p"); V3.note("Tocá la letra del período: H, S, M, A o R."); };
-      document.addEventListener("keydown", function (e) {
-        if (!st.awaitP || e.altKey) return;
-        var k = e.key.toUpperCase(), id = ORDER.filter(function (x) { return P[x].key === k; })[0];
-        st.awaitP = false; document.body.classList.remove("await-p");
-        if (id) { e.preventDefault(); pick(id); }
-      });
       var cj = V3.cajon([{ title: "Los números", items: [{ label: "Actualizar", icon: "refresh", onClick: function () { $("[data-refresh]", main).click(); } }] },
         { title: "El gráfico", items: [{ label: st.table ? "Verlo como gráfico" : "Verlo como tabla", icon: "flip", onClick: function () { st.table = !st.table; drawGraph(); } }, { label: "Bajar la planilla", icon: "download", onClick: function () { V3.note("Se bajó «resumen-diciembre.xlsx», con los números que estás viendo."); } }] }]);
       $(".ov-top", m).appendChild(cj);
@@ -61,23 +56,13 @@
     }
   });
 
-  function dialHtml() {
-    var deg = { today: -78, week: -40, month: 0, year: 40, range: 78 }, rx = PH ? 118 : 128, ry = 50;
-    return '<div class="dial-plate"><span class="dial-ttl">Período</span><div class="dial">' + ORDER.map(function (id) {
-      var a = deg[id] * Math.PI / 180, x = Math.sin(a) * rx, y = -Math.cos(a) * ry;
-      ANG[id] = Math.atan2(x, -y) * 180 / Math.PI;
-      return '<button class="dial-stop" data-per="' + id + '" style="--x:' + x.toFixed(1) + "px;--y:" + y.toFixed(1) + 'px"><span class="dk">' + P[id].key + "</span>" + P[id].name + "</button>";
-    }).join("") + '<button class="knob-big" data-pk data-key="P" title="El período (Alt + P y la letra)"><span class="pointer" id="ptr"></span></button></div></div>';
-  }
-  function pick(id) {
-    if (id === "range") { rangeSheet(false); return; }
-    st.p = id; st.range = null; draw();
-  }
-  function rangeSheet(empty) {
+  function dialHtml() { return V3.dial(ORDER); }   // la perilla del kit
+
+  function rangeSheet(empty, ok) {
     var s = V3.sheet({ title: "Un rango de fechas", width: 460, icon: icon("calendar"),
       body: '<div class="range-row"><label class="field"><span class="muted">Desde</span><input type="date" id="d1" value="' + (empty ? "2026-12-06" : "2026-11-15") + '"></label><label class="field"><span class="muted">Hasta</span><input type="date" id="d2" value="' + (empty ? "2026-12-06" : "2026-11-30") + '"></label></div>',
       foot: '<button class="btn main" data-ok>' + icon("check") + "Ver ese rango</button>" });
-    $("[data-ok]", s.el).onclick = function () { st.p = "range"; st.range = { from: $("#d1", s.el).value, to: $("#d2", s.el).value, empty: $("#d1", s.el).value === "2026-12-06" && $("#d2", s.el).value === "2026-12-06" }; s.close(); draw(); };
+    $("[data-ok]", s.el).onclick = function () { st.p = "range"; st.range = { from: $("#d1", s.el).value, to: $("#d2", s.el).value, empty: $("#d1", s.el).value === "2026-12-06" && $("#d2", s.el).value === "2026-12-06" }; s.close(); if (ok) ok(); else draw(); };
     if (empty) setTimeout(function () { $("[data-ok]", s.el).click(); }, 200);
   }
   function cur() {
@@ -98,13 +83,11 @@
 
   function draw() {
     var c = cur();
-    var ang = ANG[st.p];
-    $("#ptr", main).style.transform = "rotate(" + ang + "deg)";
-    $$("[data-per]", main).forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-per") === st.p); });
+    if (dial) dial.show(st.p);
     var f = $("#flaps", main);
     if (c.empty) {
       f.innerHTML = '<div class="empty-hint wide"><span class="hand">Ese día no hubo ventas</span><span>El domingo 6 el local estuvo cerrado. Elegí otro período con la perilla.</span><button class="btn sm" data-month>' + icon("calendar") + "Ver este mes</button></div>";
-      $("[data-month]", f).onclick = function () { pick("month"); };
+      $("[data-month]", f).onclick = function () { dial.pick("month"); };
       $("#graph", main).innerHTML = ""; $("#graph", main).hidden = true;
       words(c); side(c); return;
     }
@@ -143,7 +126,7 @@
         var a = c.bars[i], b = c.pbars[i];
         body += '<div class="bcol" title="' + (c.ticks ? c.ticks[i] : i + 1) + '">' + (b != null ? '<span class="pbar" style="height:' + (b / mx * 100) + '%"></span>' : "") +
           (a != null && a > 0 ? '<span class="nbar" style="height:' + (a / mx * 100) + "%;--d:" + i * 25 + 'ms">' + (st.profit ? '<span class="gain" style="height:' + D.BIZ.profitRate * 100 + '%"></span>' : "") + "</span>" : (a === 0 && i < c.bars.length ? '<span class="closed">cerrado</span>' : "")) +
-          '<span class="tick">' + (c.ticks && (n <= 16 || i % 3 === 0 || i === c.bars.length - 1) ? c.ticks[i] : "") + "</span></div>";
+          '<span class="g-tick">' + (c.ticks && (n <= 16 || i % 3 === 0 || i === c.bars.length - 1) ? c.ticks[i] : "") + "</span></div>";
       }
       body += "</div></div>";
     } else {

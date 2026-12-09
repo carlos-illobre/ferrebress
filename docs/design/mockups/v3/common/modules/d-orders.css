@@ -199,4 +199,3 @@
 [data-device="phone"] .tb-sheet-head small { display: none; }
 [data-device="phone"] .tb-pad b { font-size: 16px; }
 [data-device="phone"] .po-tools > .btn.main { margin-top: 8px; }
-[data-device="phone"] .tb-screen > *, [data-device="phone"] .po-screen > * { flex: none; }

@@ -31,7 +31,9 @@
   .fake-card { width: 100%; }
   .notice-demo .frame-notice { position: relative; inset: auto; right: auto; top: auto; margin: 0; }
   .piece .key-chip { position: static; display: inline-grid; }
-  .locked-demo { transform: scale(.55); transform-origin: top left; height: 190px; width: 180%; }
+  .locked-demo-wrap { position: relative; height: 330px; overflow: hidden; border-radius: 8px; }
+  .locked-demo { position: relative; transform: scale(.62); transform-origin: top left; height: 530px; width: 161%; display: flex; align-items: flex-start; justify-content: center; }
+  .piece.wide { grid-column: span 2; }
 </style>
 </head>
 <body data-device="desktop">
@@ -106,7 +108,44 @@
   piece("El buzón y el reloj de fichar", "En el gafete de la persona: «Avisar» un error o una idea es echar una carta al buzón; «Salir» es fichar la salida.",
     '<div class="row">' + obj(art.mailbox(), "Avisar") + obj(art.timeclock(), "Salir") + obj(art.phoneArt(), "El celular") + obj(art.register(), "La registradora") + "</div>");
 
+  piece("Más y menos", "Para una cantidad: dos teclas de goma, − y +. Se puede escribir el número igual. La misma en toda la ferretería.",
+    '<div class="row">' + V3.stepper({ value: 3, min: 0, unit: "un." }) + V3.stepper({ value: 10, min: 0, max: 99, unit: "%", sm: true }) + "</div>");
+
+  piece("El sello grande y la cinta", "Lo que quedó hecho se sella (verde), lo que hay que mirar (ámbar), lo anulado (rojo). Un importe que no podés ver está tapado con cinta de papel.",
+    '<div class="row" style="gap:18px">' + V3.bigStamp("COINCIDE", "green") + V3.bigStamp("REVISÁ", "amber") + V3.bigStamp("ANULADO", "red", "sm") + "</div>" +
+    '<div class="row"><span>Ganancia del mes:</span>' + V3.taped(true) + "</div>");
+
+  var pp = piece("La perilla del período y el almanaque", "Hoy, la semana, el mes, el año o unas fechas: se gira la perilla (Alt + P y la letra). El período elegido vale en todo Negocio. Las fechas, en hojas de almanaque.",
+    '<div class="row" style="gap:24px;align-items:flex-end"><div id="dialdemo"></div>' + V3.calendar(8, "martes", "Diciembre") + V3.calendar(3, "jueves", "Dic.", true) + "</div>");
+  var DS = ["today", "week", "month", "year", "range"];
+  $("#dialdemo", pp).innerHTML = V3.dial(DS);
+  V3.wireDial($("#dialdemo", pp), DS, function (id) { V3.note("Período: " + id + "."); });
+
+  piece("La tira de la sumadora y el visor", "«¿De dónde sale?»: el número se explica con la tira de papel de la sumadora. El visor verde muestra lo que importa en grande.",
+    '<div class="row" style="align-items:flex-start;gap:18px"><div style="width:300px">' + V3.addingTape([["Ventas en efectivo", "$ 118.400"], ["Fondo", "$ 20.000"], ["Retiros", "− $ 7.200"], ["Debería haber", "$ 131.200"]].map(function (r, i) { return i === 3 ? { 0: r[0], 1: r[1], total: true } : r; })) + "</div>" + V3.vfd("TOTAL", "$ 47.500", "3 cosas") + "</div>");
+
+  piece("Los sobres", "Lo que llega o se manda va en un sobre: una lista del proveedor, una nota de crédito, un pedido devuelto.",
+    '<div class="row">' + obj(art.envelope({ tone: "blue" }), "Llega") + obj(art.envelope({ tone: "ask" }), "Para revisar") + obj(art.envelope({ stamp: "DEVUELTO" }), "Devuelto") + "</div>");
+
+  var fc = piece("La tarjeta que se da vuelta", "Una ficha tiene su frente y su dorso: en el dorso, lo que se hace con ella. Se dobla la esquina (Alt + .).", '<div id="fcdemo" style="height:150px"></div>');
+  $("#fcdemo", fc).appendChild(V3.flipCard({ front: '<div style="padding:14px"><b class="hand" style="font-size:22px">Ramón Quiroga</b><br><small>Debe $ 85.000 · hace 47 días</small></div>', actions: [{ label: "Cobrar cuenta", icon: "money" }, { label: "Ver la libreta", icon: "book" }] }));
+
+  piece("Las puertas que se abren", "Las hojas que usa toda la ferretería, una sola vez en el kit: «Avisar» (el buzón), pedir una foto al celular, vincular con el código, preguntar antes de borrar.",
+    '<div class="row"><button class="btn" data-op="avisar">' + icon("mailbox") + 'Avisar</button><button class="btn" data-op="photo">' + icon("camera") + 'Pedir una foto</button><button class="btn" data-op="qr">' + icon("qr") + 'Vincular el celular</button><button class="btn danger" data-op="confirm">' + icon("trash") + "Borrar algo</button></div>" +
+    '<div class="row">' + V3.gafete({ initials: "MP", tone: 5 }) + V3.roleTag("seller") + V3.roleTag("admin") + "</div>");
+
+  var np = piece("Sin permiso", "La puerta con candado: dice qué falta, quién tiene la llave y deja copiar el pedido. Lo mismo en todas las pantallas.", '<div class="locked-demo-wrap"><div class="locked-demo" id="npdemo"></div></div>', "wide");
+  V3.noPermission($("#npdemo", np), "Ver los cierres de caja", "Cierres");
+
+  piece("La cinta de obra", "En el ambiente de pruebas, la pantalla lleva una cinta amarilla y negra arriba y abajo: nada de lo que se hace ahí es real.",
+    '<div style="height:16px;border-radius:3px;background:repeating-linear-gradient(-45deg,#f2c300 0 14px,#1d1a16 14px 28px)"></div><p class="cap" style="text-align:left">Ambiente de prueba · nada de esto es real</p>');
+
   document.addEventListener("click", function (e) {
+    var o = e.target.closest("[data-op]");
+    if (o) { var k = o.getAttribute("data-op");
+      if (k === "avisar") V3.avisar(); if (k === "photo") V3.photoRequest({ what: "Martillo carpintero 27 mm" }); if (k === "qr") V3.linkQR();
+      if (k === "confirm") V3.confirm({ title: "¿Borrar el rol «Cajero»?", text: "Nadie lo tiene. No se puede volver atrás.", ok: "Borrar", danger: true, okIcon: "trash" }).then(function (y) { if (y) V3.done("Rol borrado.", function () {}); });
+      return; }
     var t = e.target.closest("[data-sheet],[data-done],[data-scan],[data-busy],[data-sw]"); if (!t) return;
     if (t.hasAttribute("data-sheet")) V3.sheet({ title: "Una hoja", width: 440, body: "<p>Lo que pide datos va en una hoja como esta. Esc la cierra.</p>", foot: '<button class="btn main" data-close>' + icon("check") + "Listo</button>" });
     if (t.hasAttribute("data-done")) V3.done("Listo: quedó guardado.", function () {});

@@ -1,26 +1,12 @@
 /* Bloque D · Lo común del depósito (fallados, compras, recepción, conteos y sectores).
-   - Suma los ids del bloque a window.V3_READY, para que las pantallas se abran entre sí.
    - V3.D: los datos de ejemplo del depósito (fallados, para comprar, pedidos, recepciones, compras, cuenta del
      proveedor, sectores y conteos). Hoy es el martes 8/12/2026, como en common/data.js.
    - V3.dart: los dibujos propios del bloque (el cajón de reclamos, el tacho, el estante, el sobre de la nota de
      crédito, el broche, el portón, el contador manual, la abrochadora, el avión de papel, la tablilla).
-   - V3.goWith(id, params): ir a otra pantalla llevando algo más que el estado (por ejemplo, qué pedido abrir). */
+   Ir a otra pantalla llevando algo elegido es del kit: V3.go(id, params) y V3.param(k). */
 (function () {
   "use strict";
   var V3 = window.V3, D = window.D2;
-  var MINE = ["faulty", "to-buy", "purchase-orders", "purchase-order", "receive", "receive-goods", "purchase", "supplier-account",
-    "counts", "sectors", "count", "count-review", "count-history"];
-  var R = window.V3_READY = window.V3_READY || [];
-  MINE.forEach(function (id) { if (R.indexOf(id) < 0) R.push(id); });
-
-  V3.goWith = function (id, params) {
-    var q = new URLSearchParams(V3.carry().replace(/^\?/, ""));
-    Object.keys(params || {}).forEach(function (k) { if (params[k] != null) q.set(k, params[k]); });
-    var s = q.toString();
-    if (R.indexOf(id) < 0) { V3.go(id); return; }
-    location.href = "../" + id + "/index.html" + (s ? "?" + s : "");
-  };
-  V3.param = function (k) { return new URLSearchParams(location.search).get(k); };
 
   function sup(sid) { return D.SUPPLIERS[sid] || { name: "Sin proveedor", phone: "" }; }
   function p(id) { return D.product(id); }
@@ -187,10 +173,7 @@
   DD.initials = function (name) { return name.split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2); };
   DD.p = p;
   /* La miniatura: la foto, o una cajita de cartón con el ícono si no tiene */
-  DD.thumb = function (prod, cls) {
-    var src = prod && D.photoSrc(prod);
-    return '<span class="thumb ' + (src ? "" : "empty ") + (cls || "") + '">' + (src ? '<img src="' + src + '" alt="">' : V3.icon("box")) + "</span>";
-  };
+  DD.thumb = function (prod, cls) { return D.thumb(prod, cls); };   // la del kit (data.js)
 
   /* ================================================================ Los dibujos del bloque */
   var INK = "#2a2119";
@@ -203,9 +186,7 @@
       '<rect x="62" y="12" width="24" height="22" fill="#d4ad7b" stroke="' + INK + '" stroke-width="1.5"/><rect x="16" y="50" width="26" height="20" fill="#c79b64" stroke="' + INK + '" stroke-width="1.5"/>' +
       '<path d="M60 62l10-12 10 12" fill="none" stroke="#2a6d36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 52v18" stroke="#2a6d36" stroke-width="4" stroke-linecap="round"/>'); },
     /* El sobre de la nota de crédito: lo pagó el proveedor */
-    ncEnvelope: function () { return svg("0 0 100 80", '<rect x="8" y="14" width="84" height="56" rx="4" fill="#fffbf2" stroke="' + INK + '" stroke-width="2"/>' +
-      '<path d="M8 18l42 28 42-28" fill="none" stroke="' + INK + '" stroke-width="2"/><rect x="58" y="50" width="28" height="14" rx="2" fill="#1d4f91"/>' +
-      '<text x="72" y="60" fill="#fff" font-family="monospace" font-size="9" font-weight="700" text-anchor="middle">N/C</text><text x="24" y="64" fill="#2a6d36" font-family="monospace" font-size="16" font-weight="700">$</text>'); },
+    ncEnvelope: function () { return V3.art.envelope({ tone: "blue", label: "N/C $", cls: "dart" }); },   // el sobre del kit
     /* El tacho: se descartó */
     bin: function () { return svg("0 0 100 80", '<path d="M26 22h48l-6 54H32z" fill="#8b949b" stroke="' + INK + '" stroke-width="2"/><path d="M38 30l2 40M50 30v40M62 30l-2 40" stroke="#5d656b" stroke-width="2"/>' +
       '<rect x="20" y="14" width="60" height="9" rx="3" fill="#a9b0b6" stroke="' + INK + '" stroke-width="2"/><rect x="42" y="8" width="16" height="7" rx="2" fill="#a9b0b6" stroke="' + INK + '" stroke-width="2"/>' +

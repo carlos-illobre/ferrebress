@@ -71,7 +71,7 @@
     L.forEach(function (s, i) { box.appendChild(folder(s, i)); });
     $$(".c-folder", box).forEach(function (f) { f.addEventListener("click", function (e) { if (e.target.closest("button:not(.c-folder), a, [data-flip]")) return; openSup(f.getAttribute("data-sid")); }); });
   }
-  function openSup(sid) { if (sid === "own") C3.goWith("own-list", {}); else C3.goWith("supplier", { sup: sid }); }
+  function openSup(sid) { if (sid === "own") V3.go("own-list", {}); else V3.go("supplier", { sup: sid }); }
   function folder(s, i) {
     var p = status(s), last = CAT.lastApplied(s.id);
     var peek = "";

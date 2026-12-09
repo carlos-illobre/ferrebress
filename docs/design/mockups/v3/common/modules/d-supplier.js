@@ -65,7 +65,7 @@
     if ((b = $("[data-pay]", main))) b.onclick = paySheet;
     if ((b = $("[data-nc]", main))) b.onclick = ncSheet;
     if ((b = $("[data-terms]", main))) b.onclick = termsSheet;
-    $$("[data-p]", main).forEach(function (x) { x.onclick = function () { V3.goWith("purchase", { id: x.getAttribute("data-p") }); }; });
+    $$("[data-p]", main).forEach(function (x) { x.onclick = function () { V3.go("purchase", { id: x.getAttribute("data-p") }); }; });
     $$("[data-part]", main).forEach(function (x) { x.onclick = function () { var first = x.parentNode.querySelector(x.getAttribute("data-part") === "inv" ? ".sp-inv, .sp-remito" : ".sp-mv"); if (first) { V3.mark(first); first.scrollIntoView({ block: "nearest", behavior: "smooth" }); } }; });
     V3.markList($(".sp-invs", main), ".sp-inv", { onEnter: function (el) { el.click(); } });
     if (ADM) $(".sp-left", main).appendChild(V3.cajon([{ title: "La ficha", items: [{ label: "Cambiar el plazo de pago", icon: "calendar", needsNet: true, onClick: termsSheet }] }]));

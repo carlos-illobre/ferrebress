@@ -15,9 +15,9 @@ usó una computadora, pero atendió un mostrador, sabe qué hacer con un sobre, 
 | El menú (00 · R1.1) | **El plano del local**: seis lugares dibujados, a la izquierda en la computadora y abajo en el celular. Vender es el mostrador; Caja, la registradora; Catálogo, la cajonera de cajoncitos; Depósito, los estantes; Negocio, la oficina del fondo; Más, la trastienda con el tablero de herramientas | Un lugar se reconoce por cómo se ve, no por cómo se llama. Ir a otra parte es ir a otro lugar del local |
 | Dónde estás | **La luz prendida** en tu lugar y un alfiler rojo «Estás acá»; los otros lugares, a oscuras (azul de noche) | Como el plano de un shopping. La luz dice dónde estás sin leer nada |
 | Las pestañas (00 · R1.2) | **Los cajones de un mueble**: frente de madera, portaetiqueta de bronce con el nombre y tirador. El abierto está tirado para afuera | Una pestaña es un cajón: adentro hay una cosa distinta, y el que está abierto se nota |
-| Las pestañas que no entran (00 · R1.11) | **El cajón «Más ▾»** al final del mueble; si el abierto está ahí, su nombre aparece en ese cajón | Cumple la regla sin inventar otra forma |
+| Las pestañas que no entran (00 · R1.11) | **El cajón «Más ▾»** al final del mueble; si el abierto está ahí, su nombre aparece en ese cajón, recortado si es largo | Cumple la regla sin inventar otra forma |
 | El «…» de un renglón (00 · R2.14) | **La esquina doblada** de la tarjeta: se tira y la tarjeta se da vuelta; atrás están las otras acciones | Lo que hay «del otro lado» de una cosa se ve dándola vuelta |
-| El «…» de la pantalla | **El cajón de abajo, «Otras cosas»**, con su manija | Lo que se usa poco se guarda en el cajón de abajo del mostrador |
+| El «…» de la pantalla | **El cajón de abajo, «Otras cosas»**, con su manija, igual en todas las pantallas. Los filtros que se usan mucho, además, están a la vista como objetos (llaves de luz, sellos, contadores) | Lo que se usa poco se guarda en el cajón de abajo del mostrador |
 | Lo que se abre encima | **Una hoja en una tablilla con clip** (computadora); en el celular, la misma hoja que sube desde abajo con su manija | Lo que pide datos es un formulario de papel |
 | Hecho, con «Deshacer» | **Un talón** que sale de abajo, con una mecha que se consume en 5 segundos | Se ve cuánto tiempo queda para arrepentirse, sin números |
 
@@ -81,118 +81,112 @@ el cajón se tira hacia afuera, la tarjeta se da vuelta, la hoja cae sobre la ta
 impresora, la venta vacía se arruga y cae, el cartel colgado se hamaca, el alfiler cae y rebota, las paletas
 de los contadores dan vuelta, las barras crecen desde el piso, la aguja de la perilla gira.
 
+### El celular
+
+- **Caja es un cajón fijo al lado de Vender** (00 · R1.1, R1.11): en el celular, Caja no es un lugar del plano
+  sino el segundo cajón de Vender, siempre a la vista, nunca en «Más». Lleva una sombra hundida que lo
+  distingue de los que se corren. Cierres y el ajuste se abren desde ahí.
+- Lo que en la computadora está en la pared, en el celular está en la mano: las hojas suben desde abajo, las
+  cosas se arrastran y se deslizan, la cámara lee códigos, saca fotos y busca con una foto.
+
+### El ambiente de pruebas
+
+Una **cinta de obra amarilla y negra** arriba y abajo de la pantalla, con el cartel «Ambiente de prueba · nada
+de esto es real» (00 · R10.2). Se ve con `?env=test` o en el panel «Estados».
+
 ## Las piezas (el kit)
 
-Todas juntas, para tocar, en [`common/index.html`](common/index.html). Cómo se arma una pantalla nueva:
+Todas juntas, para tocar, en [`common/index.html`](common/index.html). **Una pieza, un lugar:** las pantallas
+usan las del kit y no tienen copias propias.
+
+Cómo se arma una pantalla:
 
 1. Una carpeta `desktop/<id>/` y otra `phone/<id>/`, cada una con su `index.html` que carga `common/v3.css`,
    `common/<dispositivo>.css`, `../ready.js`, `common/model.js`, `common/data.js`, `common/art.js`,
-   `common/kit.js` y el módulo de la pantalla (`common/modules/<módulo>.js` y su `.css`). Las dos usan el mismo
-   módulo: la regla está una vez.
-2. El módulo llama a `V3.screen({ id, title, perm, needsNet, cases, render })`: el marco, el permiso, la falta
-   de conexión, el panel «Estados» y los avisos ya vienen.
-3. Al terminar, el id va a `desktop/ready.js` y `phone/ready.js`, y el `screenshot.png` a la carpeta.
+   `common/kit.js` y los módulos de la pantalla (`common/modules/`). Las dos usan el mismo módulo.
+2. El módulo llama a `V3.screen({ id, drawer, title, perm, needsNet, cases, render })`: el marco, el permiso,
+   la falta de conexión, la copia del catálogo, la cinta de obra, el panel «Estados» y los avisos ya vienen.
+3. El id está en `desktop/ready.js` y `phone/ready.js`, y el `screenshot.png` en la carpeta.
 
 Solo scripts clásicos (sin módulos de ES), para que se abran con `file://`. El estado sale de la dirección:
-`?who=seller`, `?net=sending|off|late`, `?link=none|server|off|waiting|nonet`,
-`?notice=new-version|must-update|rejected|something-wrong`, `?folded=1` y `?case=` (los casos de cada
-pantalla). El panel «Estados» de la maqueta (la pestaña azul de plano, arriba a la izquierda en la
-computadora y en el borde derecho del celular) los cambia sin escribirlos.
+`?who=seller`, `?net=sending|off|late`, `?ow=1` (trabaja sin conexión), `?copy=old`,
+`?link=none|server|off|waiting|nonet`, `?env=test`, `?notice=new-version|must-update|rejected|something-wrong`,
+`?per=today|week|month|year|range` (el período de Negocio), `?case=` (los casos de cada pantalla) y `?cx=` (los
+casos que un módulo le suma a una pantalla que no es suya). El panel «Estados» de la maqueta los cambia sin
+escribirlos.
 
-| Pieza | Función del kit |
-|---|---|
-| El marco | `V3.screen` |
-| Ir a otra pantalla | `data-go="<id>"` o `V3.go(id)`; si el id no está en `ready.js`, avisa que otro bloque la dibuja |
-| La hoja | `V3.sheet({ title, body, foot, width, icon, onClose })` |
-| El talón con «Deshacer» | `V3.done(texto, deshacer)`; un aviso sin deshacer, `V3.note(texto)` |
-| La espera | `V3.busy(botón, ms, texto)` |
-| El cajón de abajo | `V3.cajon(grupos)`: cada ítem con `label`, `icon`, `perm`, `needsNet`, `letter`, `onClick` o `go` |
-| La tarjeta que se da vuelta | `V3.flipRow(frente, acciones, { id, cls, backTitle })` |
-| Sin permiso | `perm` en `V3.screen` o `V3.noPermission(main, permiso, título)` |
-| El lector | `V3.scanner({ continuous, onRead })` |
-| ↑ ↓ y Enter en una lista | `V3.markList(contenedor, selector, { onMark, onEnter })` |
-| La letra de una acción | `data-key="X"` en el botón: Alt + X lo toca y la chapita aparece sola |
+| Pieza | En el local | Función del kit |
+|---|---|---|
+| El marco | El plano, los cajones, el foco, las latas, el gafete | `V3.screen` |
+| Ir a otra pantalla | Ir a otro lugar del local | `data-go="<id>"`; con algo elegido, `data-gowith="<id>"` y `data-p`, `data-sup`, `data-list`, `data-id`, `data-case`…, o `V3.go(id, { p, sup, id, case, … })`; del otro lado, `V3.param(k)`. Una pantalla que no está avisa en la consola |
+| Lo que viaja al navegar | — | `V3.carry()`: quién entró, la conexión, el vínculo, «Trabajar sin conexión», la copia, el ambiente y el período |
+| La hoja | El formulario en la tablilla | `V3.sheet({ title, body, foot, width, icon, onClose })` |
+| Preguntar antes | La hoja con «Sí» y «No» | `V3.confirm({ title, text, ok, danger })` |
+| El talón con «Deshacer» | El talón con la mecha | `V3.done(texto, deshacer)`; sin deshacer, `V3.note(texto)` |
+| La espera | La tuerca y el bulón | `V3.busy(botón, ms, texto)` |
+| «Otras cosas» de la pantalla | El cajón de abajo | `V3.cajon(grupos)` |
+| «Otras cosas» de un renglón | La esquina doblada | `V3.flipRow(frente, acciones, o)`; una ficha entera, `V3.flipCard({ front, actions })` |
+| Más y menos | Dos teclas de goma | `V3.stepper({ value, min, max, unit, sm })` |
+| Lo hecho, lo que hay que mirar, lo anulado | El sello grande | `V3.bigStamp(texto, "green"|"amber"|"red", "sm"|"lg")` |
+| Un importe que no se puede ver | La cinta de papel encima | `V3.taped(grande)` |
+| Lo que llega o se manda | El sobre | `V3.art.envelope({ tone, stamp, label })` |
+| El período de Negocio | La perilla de la radio | `V3.dial(paradas)`, `V3.wireDial(raíz, paradas, alElegir)`, `V3.period.id()` y `.set()` (vale para Resumen y todas las pestañas), `V3.rangeSheet` |
+| Una fecha | La hoja del almanaque | `V3.calendar(número, día, mes, chica)` |
+| «¿De dónde sale?» | La tira de la sumadora | `V3.addingTape(renglones)`, `V3.explain(título, renglones, nota)` |
+| Un total grande | El visor verde de la registradora | `V3.vfd(rótulo, importe, abajo)` |
+| Sin permiso | La puerta con candado | `perm` en `V3.screen` o `V3.noPermission(main, permiso, título, { what, desc })`; perderlo mientras se usa, `V3.lostPermission(main, o)` (la mecha se detiene mientras se lee) |
+| Avisar | La carta al buzón | `V3.avisar()`; un aviso nuevo, `V3.openNewTicket(o)` (con «Algo anda mal» y «Quiero una mejora») |
+| La foto desde el celular | La soga con broches / la cámara | `V3.photoRequest({ for, photo, onPhoto })` |
+| Vincular | El código para leer | `V3.linkQR()`, `V3.readCode()`; «Desvincular» y «Desconectar» en el detalle de las latas |
+| El lector | La pistola | `V3.scanner({ continuous, onRead })` |
+| ↑ ↓ y Enter | El resaltador | `V3.markList(contenedor, selector, o)` |
+| La letra de una acción | La chapita | `data-key="X"` en el botón: Alt + X lo toca (por la tecla física, también con números) |
+| Una foto de producto | La polaroid, o la caja vacía si no tiene | `D.thumb(producto)` |
+| Las personas, los roles | El gafete, el llavero | `V3.gafete(persona)`, `V3.roleTag(rol)`, `V3.STAFF`, `V3.ROLE_INFO` |
+| Las categorías de gastos | — | `V3.EXPENSE_CATS`: una sola lista de diez (Sueldos, Alquiler, Servicios, Impuestos, Flete, Mantenimiento, Limpieza, Librería, Comida y Otros), la misma en la Caja, en Gastos y en Administración |
+| «Sin mandar» y «En revisión» | La etiqueta colgante gris y la ámbar | `.tag.gray`, `.tag.amber` |
+| Un ícono | El trazo | `V3.icon(nombre)`; si falta, lo dice en la consola |
 
-## Las pantallas piloto: qué mirar
+## Las pantallas: qué mirar
 
-- **El marco (`app-frame`):** un pizarrón que explica, con flechas y números pegados sobre el mismo marco, cómo
-  se anda por la ferretería, y un banco para probar la esquina doblada, el cajón de abajo, un «Guardar» con
-  espera y «Deshacer», y el teclado. Casos: la trastienda abierta, el plano plegado, Alt apretado.
-- **Vender (`sale`):** el mostrador en tres partes: el anotador para buscar (con la pistola del lector), la
-  impresora de la que sale el ticket de la venta, y al costado el cliente, la espina con las ventas en espera,
-  el talón de la última venta y la tecla grande de la registradora, «Cobrar». En el celular, la tira de abajo
-  con buscar, la cámara, el lector y Cobrar, al alcance del pulgar.
-- **Cobrar (`charge`):** el visor verde de la registradora con el total; los medios de pago como objetos (el
-  billete, la tarjeta, el QR, la libreta de la cuenta corriente) que se ponen en una bandeja; el dial de las
-  cuotas; los billetes para «Paga con»; el sello de la Factura A. Al cobrar, todo cae al cajón y sale el sello
-  «COBRADA».
-- **Productos (`products`):** el fichero de madera con una tarjeta por producto y su etiqueta de precio
-  colgada. La ficha es una etiqueta grande con la foto como polaroid, la perilla del margen (cinco topes, se
-  gira o se toca 1 a 5) y la tira de la sumadora que muestra la cuenta del precio. Atrás de la etiqueta, lo
-  que se cambia poco.
-- **Stock (`stock`):** los estantes de metal con una caja de cartón por producto y la cantidad escrita con
-  fibrón. Cinta roja «STOCK BAJO», un signo de pregunta si no se contó, un hilo con etiqueta si tiene
-  apartados, una cruz de cinta si está dado de baja. Los filtros son llaves de luz; los sectores, los
-  carteles colgados de los pasillos. Al costado, la tarjeta de estiba con «Hay N» y «Sacar N».
-- **Caja (`cash-register`):** el cajón de la registradora visto desde arriba, con los billetes en sus
-  compartimentos y el visor que dice cuánto debería haber (al tocarlo, la tira de la sumadora con la cuenta).
-  Abajo, el sobre del retiro, la boleta pinchada del gasto y el billete que entra; y la llave, «Cerrar la
-  caja». Al costado, el rollo de papel con cada movimiento. Quien no tiene «Ver los cierres de caja» ve el
-  cajón tapado y solo los retiros, gastos e ingresos (`?who=seller`).
-- **Cómo va el negocio (`overview`):** la perilla del período, como la de una radio; el pizarrón con el
-  resumen escrito con tiza; los tres contadores de paletas; el único gráfico, en papel milimetrado, que se da
-  vuelta y es una tabla; la balanza de la ganancia contra los gastos con el ticket del resultado; y las dos
-  notas pinchadas con lo que se debe. El Vendedor ve la puerta con candado.
+Una por lugar del local; el inventario completo, con dónde vive cada una, en [`screens.md`](screens.md).
 
-## Para los seis bloques que siguen
-
-- **El mundo manda:** antes de dibujar una pantalla, preguntarse qué cosa del local es. Una lista de
-  compras es un pedido en una libreta; un proveedor, una carpeta con sus facturas; un conteo, una planilla en
-  una tablilla con lápiz; una persona, su gafete; los procesos, un tablero de corcho con hilos.
-- **No inventar piezas que el kit ya tiene.** Si hace falta una nueva, va a `common/` y a `common/index.html`.
-- **Las dos a la vez:** cada pantalla, en la computadora y en el celular, con el mismo módulo.
-- **Un solo azul por pantalla,** el de la acción principal. Lo demás, de madera o de papel.
+- **Vender (`sale`, `charge`):** el mostrador con el anotador, el ticket que sale de la impresora y la tecla
+  grande «Cobrar». «Cobrar cuenta», «Cliente nuevo» (alta rápida) y «Tomar un pedido» abren lo mismo que en
+  Clientes y en Pedidos. Cobrar: los medios de pago son objetos que se ponen en la bandeja; al cobrar, todo cae
+  al cajón.
+- **Después de vender (`today-sales`, `quotes`, `customer-orders`, `send-invoice`):** el cordel de tickets con
+  el almanaque de taco; cambiar o devolver es una balanza de dos platos; el corcho de los presupuestos; el
+  estante de bolsas de encargos, que dicen cómo están sin leer.
+- **Clientes (`customers`, `customer`, `to-remember`):** el fichero rotativo con las letras; la libreta de tapa
+  dura con el índice troquelado (Alt + D, U, F, P, O y C); los papelitos al lado del teléfono, más rojos cuanto
+  más atrasados.
+- **Caja (`cash-register`, `close-register`, `register-closings`):** el cajón de la registradora y el rollo.
+  Cerrar es girar la llave por sus posiciones; lo esperado está en un sobre cerrado hasta que se cuenta. La
+  comparación con el posnet dice «coincide», «revisá» (hasta el tope de la caja) o «no coincide» (pasa el tope y
+  va a Anomalías). **El ajuste es una hoja que se abre encima**, desde la caja y desde un cierre.
+- **Catálogo (`products`, `duplicates`, `free-items`, `price-lists`, `price-list-review`, `supplier`,
+  `own-list`):** el fichero y la etiqueta grande con la perilla del margen; en la etiqueta, «Hay N», «Sacar N»
+  y la historia del stock (las mismas hojas que en Stock); «Armar un combo» es una caja de cartón donde se
+  ponen los componentes. Duplicados es el juego de las diferencias; las listas llegan en sobres por la ranura
+  de la puerta.
+- **Depósito (`stock`, `faulty`, `to-buy`, `purchase-orders`, `receive`, `counts`, `sectors`, `count`):**
+  los estantes por pasillo (con «Todo el depósito», agrupados por sector y alfabético adentro, «Sin sector» al
+  final); el rincón de los reclamos; los talonarios de pedido; el portón de carga; el plano del local como mapa
+  de calor para contar y la planilla en la tablilla con el contador de mano.
+- **Negocio (`overview`, `business-sales`, `business-purchases`, `inventory`, `expenses`, `accountant`,
+  `suppliers-debt`, `not-sold`):** la perilla del período es una sola: lo que se elige en Resumen vale en
+  todas las pestañas, y cada número de Resumen lleva a la suya. Los gastos son boletas en la soga y sobres por
+  categoría; el contador, doce sobres; lo que no se vendió, el cuaderno de faltas con palotes (Alt + C, Alt + 5
+  a 8 para los motivos y Alt + P para el período).
+- **La trastienda (`users`, `roles`, `audit-log`, `audit-tape`, `device-settings`, `tickets`, `administration`,
+  `anomalies`, `processes`):** el tarjetero del reloj de fichar; los llaveros (en el celular, «Guardar rol» es la
+  acción principal y «Duplicar» y «Borrar» están en «Otras cosas»); el libro de actas y el rollo de pianola; el
+  tablero eléctrico; el buzón; el cuaderno de la casa y la repisa de Administración; las bandejas de
+  Anomalías (Alt + M); los procesos como juegos de mesa (en el editor, Alt + P, D, B y U).
+- **Las muestras del marco (`app-frame`, `app-notices`, `app-no-permission`, `device-link-indicator`):** el
+  pizarrón que enseña a moverse, la vidriera de los avisos, la puerta con candado y las latas en grande.
 
 ## Lo que en la documentación frena el diseño
 
-Cada punto: la regla, por qué frena y qué propongo. Decide Carlos.
-
-1. **00 · R1.12, «Un solo botón azul por pantalla».** La regla nombra un color. Lo que quiere decir es que
-   se vea de un vistazo qué se hace ahí; si un diseño usa otro material (una chapa, una tecla grande de la
-   registradora), la regla lo obliga a pintarla de azul. **Propuesta:** «Una sola acción principal por
-   pantalla, la que más se destaca». En la versión 3 se cumple igual: la acción principal es la chapa
-   enlozada azul.
-2. **00 · R2.14 y R2.15, el «…».** La regla le pone nombre y forma (los tres puntos) y la tecla sale de ahí
-   (Alt + «.», «por los tres puntos»). En la versión 3 el «…» de un renglón es la esquina doblada y el de la
-   pantalla, el cajón de abajo «Otras cosas». **Propuesta:** llamarlo «Otras cosas» en la regla, sin decir
-   cómo se dibuja, y dejar Alt + . como tecla.
-3. **03 · R4.1, el vínculo «es un punto de color con un texto corto».** Fija la forma. Las latas con hilo
-   dicen lo mismo, con el texto al lado, y se entienden sin leer. **Propuesta:** «un indicador que dice su
-   estado con un dibujo o un color y un texto corto».
-4. **00 · R4.1, en el celular la luz va «debajo del título».** En la versión 3 el foco cuelga a la derecha
-   del título (sigue apareciendo solo cuando no está todo en línea) y las latas van debajo. **Propuesta:**
-   «en la cabecera de la pantalla», sin fijar el renglón.
-5. **14 · R1.3 y 00 · «Lo que no se puede usar no se ve», con la caja del Vendedor.** La regla dice que quien
-   no tiene «Ver los cierres de caja» ve solo los retiros, los gastos y los ingresos, sin ningún total. Dibujé
-   el cajón con la tapa puesta y un texto que dice quién lo ve, porque un cajón que desaparece confunde a quien
-   sabe que la registradora tiene plata. **Propuesta:** permitir que se vea que algo está tapado, sin mostrar
-   ningún número. Si Carlos prefiere que no se vea nada, se saca la tapa y queda solo el rollo.
-6. **14 · R9.7, «un solo gráfico por pantalla».** En Resumen están el gráfico de las ventas y además la
-   balanza (ganancia contra gastos) y el cajón de los billetes en Caja. No son gráficos: no tienen escala, la
-   balanza solo se inclina hacia el lado que pesa más y los billetes son siempre los mismos; los números están
-   escritos al lado. **Propuesta:** que la regla diga que un dibujo sin escala, que no muestra cantidades por
-   su tamaño, no cuenta como gráfico.
-7. **09 · pantalla 1, los productos «en orden alfabético».** En un depósito las cosas están por pasillo, no
-   por abecedario. Respeté el orden alfabético y los pasillos son un filtro (los carteles colgados).
-   **Propuesta:** con «Todo el depósito», agrupar por sector y, dentro de cada sector, alfabético; es como se
-   camina el depósito.
-8. **00 · R3.1 y R3.2, el texto largo en la computadora.** Cuando el objeto se explica solo (el sobre del
-   retiro, la llave de cerrar la caja), el texto largo sobra y tapa el dibujo. **Propuesta:** que la forma
-   larga pueda ser una línea corta debajo del objeto cuando el objeto ya dice qué es.
-9. **00 · R10.2, el marco magenta del ambiente de pruebas «no sigue el lenguaje visual».** Un marco magenta
-   en una ferretería es lo único que no pertenece al local. **Propuesta:** una cinta de obra (amarilla y negra)
-   alrededor de la pantalla con el mismo texto: igual de imposible de confundir con producción, y parte del
-   mundo.
-10. **00 · R1.11, el «Más» de las pestañas en el celular.** En el celular, Vender tiene cuatro cajones más
-    Caja: casi siempre va uno a «Más». Funciona, pero esconde Caja, que es lo que más se usa después de
-    vender. **Propuesta:** en el celular, Caja como cajón fijo al lado de Vender, antes de «Más».
+Carlos resolvió todos los puntos que esta versión le planteó. No queda ninguno pendiente.

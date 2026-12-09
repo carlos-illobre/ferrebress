@@ -8,7 +8,7 @@
   var V3 = window.V3, C3 = V3.C3, CAT = window.CAT, D = window.D2, icon = V3.icon, h = V3.h, $ = V3.$, $$ = V3.$$, esc = V3.esc, money = V3.money, PH = V3.device === "phone";
   var C = V3.S["case"];
   var LOAD = V3.can("Cargar listas");
-  var L = CAT.list(C3.param("list") || (C === "newreader" ? "pin-1206" : "bul-1205")) || CAT.list("bul-1205");
+  var L = CAT.list(V3.param("list") || (C === "newreader" ? "pin-1206" : "bul-1205")) || CAT.list("bul-1205");
   if (C === "newreader") L = CAT.list("pin-1206");
   var S = CAT.SUP[L.sid];
   var st = { pile: "", q: "", phase: C === "applying" ? "applying" : C === "done" ? "done" : C === "failed" ? "failed" : "idle" };

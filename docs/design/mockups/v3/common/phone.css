@@ -20,7 +20,9 @@
 .cabinet .drawer .knob { width: 18px; height: 7px; }
 .cabinet .drawer.is-open { transform: translateY(6px); }
 
-.counter { flex: 1; min-height: 0; position: relative; overflow: auto; padding: 14px 12px 14px; -webkit-overflow-scrolling: touch; }
+.counter { flex: 1; min-height: 0; min-width: 0; position: relative; overflow: auto; padding: 14px 12px 14px; -webkit-overflow-scrolling: touch; }
+/* Lo que va en el mostrador del celular se desliza: si la pantalla lo pone en columna, nada se achica */
+.counter > * { flex-shrink: 0; }
 
 .plan { flex: none; display: flex; justify-content: space-around; align-items: flex-start; height: 84px; padding: 8px 4px 4px; box-shadow: 0 -4px 10px rgba(0,0,0,.35); position: relative; z-index: 4; }
 .plan .room { width: 72px; }

@@ -265,7 +265,7 @@
 .ct-mode-opt.is-on { background: #fff3c4; box-shadow: 0 0 0 3px var(--yellow), var(--shadow-1); }
 .ct-clicker { display: flex; align-items: center; gap: 14px; padding: 10px 12px; margin-bottom: 10px; border-radius: 10px; background: #eef3fb; }
 .ct-clicker-art svg { width: 96px; height: 96px; }
-.ct-clicker-art.tick { animation: click-tick .18s var(--ease); }
+.ct-clicker-art.is-tick { animation: click-tick .18s var(--ease); }
 @keyframes click-tick { 50% { transform: scale(.94) rotate(-3deg); } }
 .ct-clicker-t { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .ct-clicker-t .hand { font-size: 28px; color: var(--enamel-2); }
@@ -417,7 +417,7 @@
 .hi-sheet-ph .hi-grid.cost .hi-r > span:nth-child(5) { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cn-zone, .sc-row, .sh-tag, .hi-file, .ct-clicker-art.tick, .rvw-sheet.is-closed::after { animation: none !important; }
+  .cn-zone, .sc-row, .sh-tag, .hi-file, .ct-clicker-art.is-tick, .rvw-sheet.is-closed::after { animation: none !important; }
   .lever-knob, .rvw-bar i, .ct-hung, .hi-file, .cn-zone, .sh-tag { transition: none !important; }
 }
 .ct-mode .stamp.is-on { background: var(--enamel-2); border-color: var(--enamel-2); }
@@ -431,4 +431,4 @@
 .sh-facts b { display: inline; }
 .hi-sheet { background-image: repeating-linear-gradient(180deg, transparent 0 33px, rgba(60,90,160,.12) 33px 34px); }
 [data-device="phone"] .rvw-sheet.is-closed::after { font-size: 26px; top: 40px; right: 16px; }
-[data-device="phone"] .cn-screen > *, [data-device="phone"] .sc-screen > *, [data-device="phone"] .ct-screen > *, [data-device="phone"] .rvw-screen > *, [data-device="phone"] .hi-screen > *, [data-device="phone"] .hi-left > *, [data-device="phone"] .cn-left > * { flex: none; }
+[data-device="phone"] .hi-left > *, [data-device="phone"] .cn-left > * { flex: none; }

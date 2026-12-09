@@ -20,9 +20,9 @@
   var NOTICES = [
     ["new-version", art.parcel(), "Llegó una versión nueva", { notice: "new-version" }],
     ["must-update", art.shutter(), "Hay que actualizar", { notice: "must-update" }],
-    ["rejected", art.envelope(), "Volvió algo sin entrar", { notice: "rejected" }],
-    ["many", '<span class="an-pile">' + art.envelope() + art.envelope() + art.envelope() + "</span>", "Volvieron varias", null],
-    ["count", '<span class="an-pile one">' + art.envelope() + '<span class="an-list">' + icon("list") + "</span></span>", "Lo contado en un conteo cerrado", null],
+    ["rejected", art.envelope({ stamp: "DEVUELTO" }), "Volvió algo sin entrar", { notice: "rejected" }],
+    ["many", '<span class="an-pile">' + art.envelope({ stamp: "DEVUELTO" }) + art.envelope({ stamp: "DEVUELTO" }) + art.envelope({ stamp: "DEVUELTO" }) + "</span>", "Volvieron varias", null],
+    ["count", '<span class="an-pile one">' + art.envelope({ stamp: "DEVUELTO" }) + '<span class="an-list">' + icon("list") + "</span></span>", "Lo contado en un conteo cerrado", null],
     ["offline", art.bulb("off"), "Sin conexión", { net: "off" }],
     ["late", art.bulb("late"), "Más de 24 horas sin mandar", { net: "late" }],
     ["wrong", art.screwBroken(), "Algo salió mal", null],
@@ -54,7 +54,7 @@
     else if (k === "many") stack(REJ);
     else if (k === "count") stack([REJ[2]]);
     else if (k === "wait") waitDemo();
-    else if (k === "offline-done") { if ((window.V3_READY || []).indexOf("anomalies") >= 0) location.href = "../anomalies/index.html?case=offline-sent"; else V3.go("anomalies"); }
+    else if (k === "offline-done") V3.go("anomalies", { "case": "offline-sent" });
   }
   var REJ = [
     ["El retiro de $ 50.000 de las 11:10 no se guardó", "La caja ya estaba cerrada. Si corresponde, anotalo de nuevo.", "La caja quedó como estaba."],
@@ -64,7 +64,7 @@
   function stack(list) {
     $$(".an-stack").forEach(function (x) { x.remove(); });
     var el = h('<div class="an-stack">' + list.map(function (r, i) {
-      return '<div class="frame-notice env-notice anim-drop" style="animation-delay:' + i * 120 + 'ms">' + art.envelope() + '<div><b class="hand">' + esc(r[0]) + "</b><p>" + esc(r[1]) + (D ? " " + esc(r[2]) : "") + "</p>" +
+      return '<div class="frame-notice env-notice anim-drop" style="animation-delay:' + i * 120 + 'ms">' + art.envelope({ stamp: "DEVUELTO" }) + '<div><b class="hand">' + esc(r[0]) + "</b><p>" + esc(r[1]) + (D ? " " + esc(r[2]) : "") + "</p>" +
         (r[3] ? '<ul class="an-prods">' + r[3].map(function (p) { return "<li>" + icon("box") + esc(p) + "</li>"; }).join("") + "</ul>" : "") +
         '<div class="row"><button class="btn sm" data-x>' + icon("check") + "Entendido</button></div></div></div>";
     }).join("") + "</div>");
@@ -97,48 +97,14 @@
       cases: [["business", "Ver cómo va el negocio"], ["costs", "Ver costos"], ["closings", "Ver los cierres de caja"], ["roles", "Administrar roles"], ["lost", "Lo pierde mientras lo usa"]],
       render: function (m) { m.classList.add("a-show", "np-screen"); if (C === "lost") lost(m); else door(m, NP[C] || NP.business); } });
   }
-  function holdersOf(roleIds) {
-    return roleIds.filter(function (r) { return A.ROLE[r]; }).map(function (r) {
-      var ps = A.holders(r);
-      return '<div class="np-ring">' + A.roleTag(r) + '<span class="np-faces">' + ps.map(function (p) { return A.gafete(p, "sm") + "<small>" + esc(p.name.split(" ")[0]) + "</small>"; }).join("") + "</span></div>";
-    }).join("");
-  }
+  /* La puerta con llave y el anotador (02 · R7.7) y «Ya no tenés permiso» (R7.8) son del kit: V3.noPermission y
+     V3.lostPermission, los mismos que ve cualquier pantalla sin permiso */
   function door(m, np) {
-    var me = A.BY.mp, info = A.permInfo(np[0]) || { desc: "" };
-    var givers = A.PEOPLE.filter(function (p) { return !p.inactive && A.permsOf(p).indexOf("Administrar roles") >= 0; });
-    m.innerHTML = '<div class="np-wrap">' +
-      '<div class="np-door"><span class="np-frame"></span><span class="np-leaf"><i></i><i></i><i></i><i></i></span><span class="np-knob"></span><span class="np-lock">' + art.padlock() + "</span>" +
-      '<div class="np-sign"><span class="np-cords"></span><b class="hand">No tenés permiso</b><span>para ' + esc(np[1]) + "</span></div></div>" +
-      '<div class="np-pad"><span class="np-spiral"></span><div class="np-page" data-page>' +
-      '<p class="np-miss">Hace falta <b>«' + esc(np[0]) + '»</b></p><p class="np-what">' + icon(info.icon || "key") + esc(info.desc) + "</p>" +
-      '<h4>Lo tienen</h4><div class="np-rings">' + holdersOf(np[3]) + "</div>" +
-      '<h4>Te lo puede dar</h4><div class="np-givers">' + givers.map(function (p) { return '<span class="np-giver">' + A.gafete(p, "sm") + "<b>" + esc(p.name) + "</b></span>"; }).join("") + "<small>" + (D ? "Quien tiene «Administrar roles», en Más → Usuarios → Roles." : "En Usuarios → Roles.") + "</small></div>" +
-      '<h4>Tus llaveros</h4><div class="np-mine">' + me.roles.map(function (r) { return A.roleTag(r); }).join("") + "</div></div>" +
-      '<div class="np-btns"><button class="btn main" data-go="sale" data-key="V">' + icon("back") + 'Ir a Vender</button><button class="btn" data-copy data-key="C">' + icon("a-copy") + "Copiar el pedido</button></div></div>" +
-      (S.who === "admin" ? '<span class="np-asif">Así lo ve Marcos Paz, que es Vendedor</span>' : "") + "</div>";
-    $("[data-copy]", m).onclick = function () {
-      var txt = "Hola, soy " + me.name + ". Para " + np[1] + " en Ferrebress me hace falta el permiso «" + np[0] + "». ¿Me lo podés dar? Se da en Más → Usuarios → Roles.";
-      try { if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {}); } catch (e) { /* sin portapapeles en la maqueta */ }
-      var page = $("[data-page]", m), tear = page.cloneNode(true); tear.classList.add("np-tear"); page.parentNode.appendChild(tear);
-      setTimeout(function () { tear.remove(); }, 900);
-      V3.done("Copiado el pedido: pegalo en un mensaje a " + esc(givers[0] ? givers[0].name : "quien administra") + ". La aplicación no lo manda.");
-    };
+    var info = A.permInfo(np[0]) || {};
+    V3.noPermission(m, np[0], np[2], { what: np[1], desc: info.desc, icon: info.icon });
+    if (S.who === "admin") $(".np-wrap", m).appendChild(h('<span class="np-asif">Así lo ve Marcos Paz, que es Vendedor</span>'));
   }
-  function lost(m) {
-    var left = 5;
-    m.innerHTML = '<div class="np-wrap lost"><div class="np-door closing"><span class="np-frame"></span><span class="np-leaf"><i></i><i></i><i></i><i></i></span><span class="np-knob"></span><span class="np-lock">' + art.padlock() + "</span>" +
-      '<div class="np-sign"><span class="np-cords"></span><b class="hand">Ya no tenés permiso</b><span>para contar stock</span></div></div>' +
-      '<div class="np-pad"><span class="np-spiral"></span><div class="np-page"><p class="np-miss"><b>Lucía Ferreyra</b> te sacó el rol <b>Depósito</b>.</p>' +
-      '<h4>Tenías</h4><div class="np-mine">' + A.roleTag("seller") + A.roleTag("deposit") + '</div><h4>Tenés</h4><div class="np-mine">' + A.roleTag("seller") + A.roleTag("deposit", true) + "</div>" +
-      '<p class="np-what">' + icon("check") + (D ? "Lo que estabas haciendo en otra parte sigue como lo dejaste: la venta del mostrador está ahí." : "Lo demás sigue como lo dejaste.") + "</p></div>" +
-      '<div class="np-fuse"><span class="np-fuse-cord" data-fuse></span><span class="np-spark"></span><small data-left>Vamos a Vender en 5 s</small></div>' +
-      '<div class="np-btns"><button class="btn main" data-go="sale" data-key="V">' + icon("back") + "Ir a Vender</button></div></div></div>";
-    var t = setInterval(function () {
-      left--; var l = $("[data-left]", m); if (!l) { clearInterval(t); return; }
-      l.textContent = left > 0 ? "Vamos a Vender en " + left + " s" : "Vamos…";
-      if (left <= 0) { clearInterval(t); V3.go("sale"); }
-    }, 1000);
-  }
+  function lost(m) { V3.lostPermission(m, { what: "contar stock", by: "Lucía Ferreyra", role: "deposit" }); }
 
   /* ================================================================ device-link-indicator */
   var LS = [["none", "Sin vincular"], ["direct", "Directo"], ["server", "Por el servidor"], ["off", "Desconectado"], ["waiting", D ? "Esperando al celular" : "Esperando a la computadora"], ["nonet", "Sin internet"]];
@@ -167,12 +133,12 @@
           }).join("") + "</div>";
         $$("[data-l]", m).forEach(function (b) { b.onclick = function () { var q = new URLSearchParams(location.search); var v = b.getAttribute("data-l"); if (v === "direct") q.delete("link"); else q.set("link", v); location.search = q.toString(); }; });
         var dt = $("[data-detail]", m); if (dt) dt.onclick = function () { var a = $('[data-open="link"]'); if (a) a.click(); };
-        var qr = $("[data-qr]", m); if (qr) qr.onclick = function () { A.linkQR(); };
-        var rd = $("[data-read]", m); if (rd) rd.onclick = function () { A.readCode(); };
-        if (C === "photo") setTimeout(function () { A.photoRequest({ "for": "de Martillo carpintero" }); }, 300);
+        var qr = $("[data-qr]", m); if (qr) qr.onclick = function () { V3.linkQR(); };
+        var rd = $("[data-read]", m); if (rd) rd.onclick = function () { V3.readCode(); };
+        if (C === "photo") setTimeout(function () { V3.photoRequest({ "for": "de Martillo carpintero" }); }, 300);
         if (C === "replaced" && !D) setTimeout(replacedToast, 300);
         if (C === "replaced" && D) setTimeout(function () { V3.note("Este aviso sale en el celular: abrí esta pantalla en el celular."); }, 300);
-        if ((C === "other-account" || C === "offline-entry") && !D) setTimeout(function () { A.readCode(); }, 300);
+        if ((C === "other-account" || C === "offline-entry") && !D) setTimeout(function () { V3.readCode(); }, 300);
         if (D && st !== "none" && !C) setTimeout(function () { var a = $('[data-open="link"]'); if (a) a.click(); }, 250);
       } });
   }

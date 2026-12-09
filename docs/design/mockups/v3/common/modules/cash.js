@@ -27,26 +27,33 @@
     { id: "m7", t: "11:05", k: "collect", amt: 25000, why: "Electricidad Lanús", by: "Lucía Ferreyra" },
     { id: "m6", t: "10:40", k: "out", amt: 50000, why: "Depósito en el banco", by: "Lucía Ferreyra" },
     { id: "m5", t: "10:12", k: "supplier", amt: 12000, why: "Distribuidora Sur", by: "Lucía Ferreyra" },
-    { id: "m4", t: "09:55", k: "refund", amt: 4500, why: "Pinceles cerda N.º 20 (2)", by: "Marcos Paz" },
+    { id: "m4", t: "09:55", k: "refund", amt: 4500, why: "Pinceles cerda N.º 20 (2)", by: "Marcos Paz", review: true },
     { id: "m3", t: "09:48", k: "sale", amt: 30000, why: "B 0003-00012428 · parte en efectivo", by: "Marcos Paz" },
-    { id: "m2", t: "09:20", k: "expense", amt: 6000, why: "Fletes · el flete del cemento", by: "Ana Núñez", voided: "Lo pagó el proveedor" },
+    { id: "m2", t: "09:20", k: "expense", amt: 6000, why: "Flete · el flete del cemento", by: "Ana Núñez", voided: "Lo pagó el proveedor" },
     { id: "m1", t: "08:50", k: "sale", amt: 12400, why: "B 0003-00012427", by: "Ana Núñez" },
     { id: "m0", t: "08:32", k: "sale", amt: 85000, why: "B 0003-00012426", by: "Lucía Ferreyra" }
   ];
   if (C === "empty") MV = [];
   var ELEC = [["debit", "Débito", 2, 22000], ["credit", "Crédito en 1 cuota", 1, 38000], ["credit", "Crédito en 3 cuotas", 1, 64000], ["transfer", "Transferencia o QR", 1, 214000], ["account", "Vendido en cuenta corriente", 1, 62000], ["credit_bal", "Pagado con saldo a favor", 0, 0]];
   var OUT_WHY = ["Depósito en el banco", "Retiro del dueño", "Otro"];
-  var EXP_CAT = ["Limpieza", "Librería", "Fletes", "Comida", "Mantenimiento", "Servicios", "Impuestos", "Otro"];
+  var EXP_CAT = V3.EXPENSE_CATS;
   var BILLS = [[20000, "#b3c7a2"], [10000, "#c9b0c9"], [2000, "#a9c6d6"], [1000, "#e3c08a"], [500, "#c7d3a0"]];
   var since = C === "notclosed" ? { day: "viernes 4", hour: "19:40" } : { day: "lunes 7", hour: "19:32" };
   var st = { kind: null, who: null };
   var main;
 
-  V3.screen({
+  var ADJ = document.body.getAttribute("data-screen") === "register-adjustment";
+  V3.screen(ADJ ? {
+    id: "register-adjustment", drawer: "cash-register", title: "Ajuste de caja", perm: "Ajustar la caja", needsNet: true,
+    cases: [["filled", "Cargado, listo para anotar"]],
+    render: function (m) { renderCash(m); setTimeout(function () { if (V3.adjustSheet) V3.adjustSheet({ filled: C === "filled" }); }, 250); }
+  } : {
     id: "cash-register", drawer: "cash-register", title: "Caja",
     perm: null,
     cases: [["notclosed", "No se cerró desde el viernes"], ["empty", "Recién cerrada: sin movimientos"], ["move", "Anotando un retiro"], ["count", "«¿De dónde sale?» abierto"]],
-    render: function (m) {
+    render: function (m) { renderCash(m); }
+  });
+  function renderCash(m) {
       main = m; m.classList.add("cash-screen");
       if (!SEE && !MOVE && !CLOSE) { V3.noPermission(m, "Mover dinero de la caja", "Caja"); return; }
       var left = h('<section class="cash-left"></section>'), right = h('<section class="cash-right"></section>');
@@ -65,7 +72,7 @@
       right.innerHTML = '<div class="roll"><span class="roll-core"></span></div><div class="tape-paper"><div class="tape-head"><b>' + (SEE ? "Todo lo que pasó en la caja" : "Retiros, gastos e ingresos") + '</b><span id="flt"></span></div><div class="tape" id="tape"></div></div>';
       m.appendChild(left); m.appendChild(right);
       var cj = V3.cajon([
-        { title: "La caja", items: [{ label: "Ajuste de caja", icon: "scale", sub: "Corrige un cierre mal contado", perm: "Ajustar la caja", needsNet: true, letter: "A", onClick: function () { V3.go("register-adjustment"); } }] },
+        { title: "La caja", items: [{ label: "Ajuste de caja", icon: "scale", sub: "Corrige un cierre mal contado", perm: "Ajustar la caja", needsNet: true, letter: "A", onClick: function () { if (V3.adjustSheet) V3.adjustSheet(); else V3.go("register-adjustment"); } }] },
         { title: "Ver solo", items: [["", "Todo"], ["sale", "Ventas en efectivo"], ["collect", "Cobros de cuenta corriente"], ["out", "Retiros"], ["expense", "Gastos"], ["in", "Ingresos"], ["supplier", "Pagos a proveedores"], ["refund", "Reintegros"]]
           .filter(function (x) { return SEE || !x[0] || KINDS[x[0]].own; }).map(function (x) { return { label: x[1], icon: x[0] ? KINDS[x[0]].ico : "list", onClick: function () { st.kind = x[0] || null; st.kindLabel = x[1]; draw(); } }; }) },
         { title: "De quién", items: [["", "De todos"], ["Lucía Ferreyra", "Lucía Ferreyra"], ["Marcos Paz", "Marcos Paz"], ["Ana Núñez", "Ana Núñez"]].map(function (x) { return { label: x[1], icon: "person", onClick: function () { st.who = x[0] || null; draw(); } }; }) }
@@ -77,8 +84,7 @@
       draw();
       if (C === "move") setTimeout(function () { movement("out"); }, 300);
       if (C === "count") setTimeout(countSheet, 300);
-    }
-  });
+  }
 
   function obj(k, key, name, sub, art) { return '<button class="mobj ' + k + '" data-mv="' + k + '" data-key="' + key + '" data-needs-net-ok><span class="mart">' + art + '</span><b>' + name + "</b><small>" + sub + "</small></button>"; }
   function slip(e) {
@@ -106,8 +112,8 @@
     L.forEach(function (m, i) {
       var K = KINDS[m.k], sign = K.sign > 0 ? "+" : "−";
       var front = '<span class="mt">' + m.t + '</span><span class="mico t-' + K.tone + '">' + icon(K.ico) + '</span><span class="mwhat"><b>' + K.name + "</b><small>" + esc(m.why) + " · " + esc(m.by.split(" ")[0]) + "</small>" +
-        (m.unsent ? '<span class="tag gray sm-tag">Sin mandar</span>' : "") + (m.voided ? '<span class="void-note">Anulado: ' + esc(m.voided) + "</span>" : "") + "</span>" +
-        '<span class="mamt ' + (K.sign > 0 ? "plus" : "minus") + '">' + sign + " " + money(m.amt) + "</span>" + (m.voided ? '<span class="void-stamp">ANULADO</span>' : "");
+        (m.unsent ? '<span class="tag gray sm-tag">Sin mandar</span>' : "") + (m.review ? '<span class="tag amber sm-tag" title="Se hizo sin conexión y espera que alguien lo acepte o lo rechace">En revisión</span>' : "") + (m.voided ? '<span class="void-note">Anulado: ' + esc(m.voided) + "</span>" : "") + "</span>" +
+        '<span class="mamt ' + (K.sign > 0 ? "plus" : "minus") + '">' + sign + " " + money(m.amt) + "</span>" + (m.voided ? '<span class="big-stamp red sm void-stamp">ANULADO</span>' : "");
       var acts = [];
       if (K.go) acts.push({ label: K.goLabel, icon: "eye", onClick: function () { V3.go(K.go); } });
       if (K.own && !m.voided) acts.push({ label: "Anular", icon: "x", tone: "red", perm: "Mover dinero de la caja", needsNet: true, onClick: function () { voidSheet(m); } });
@@ -172,7 +178,7 @@
       var stack = ""; for (var j = 0; j < 4 - (i % 3); j++) stack += '<span class="bill" style="--bc:' + b[1] + ";--j:" + j + ";--rot:" + ((j % 2 ? 1 : -1) * (1 + j)) + 'deg"><i>' + V3.num(b[0]) + "</i></span>";
       return '<div class="comp"><span class="clip"></span>' + stack + '<span class="cval">$ ' + V3.num(b[0]) + "</span></div>";
     }).join("");
-    var coins = ""; [[200, 22], [100, 20], [50, 18], [20, 16], [10, 15]].forEach(function (c, i) { coins += '<div class="cup">' + ["", "", ""].map(function (_, j) { return '<span class="coin" style="--s:' + c[1] + "px;--x:" + (j * 7 - 7) + "px;--y:" + (j * 5 - 5) + 'px"></span>'; }).join("") + "</div>"; });
+    var coins = ""; [[200, 22], [100, 20], [50, 18], [20, 16], [10, 15]].forEach(function (c, i) { coins += '<div class="cup">' + ["", "", ""].map(function (_, j) { return '<span class="cup-coin" style="--s:' + c[1] + "px;--x:" + (j * 7 - 7) + "px;--y:" + (j * 5 - 5) + 'px"></span>'; }).join("") + "</div>"; });
     return '<div class="tray-top">' + comp + '</div><div class="tray-bottom">' + coins + "</div>";
   }
   function lidArt() {

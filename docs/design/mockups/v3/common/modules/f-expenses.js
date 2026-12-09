@@ -8,22 +8,22 @@
   var V3 = window.V3, F = window.F3, icon = V3.icon, h = V3.h, $ = V3.$, $$ = V3.$$, money = V3.money, esc = V3.esc, PH = V3.device === "phone";
   var C = F.C, INK = F.INK;
   var PROFIT = V3.can("Ver la ganancia") && C !== "loader", LOAD = V3.can("Cargar gastos");
-  var CATS = ["Sueldos", "Alquiler", "Servicios", "Impuestos", "Fletes", "Mantenimiento", "Limpieza", "Librería", "Comida", "Otro"];
+  var CATS = V3.EXPENSE_CATS;
   var MEDIA = [["transfer", "Transferencia"], ["debit", "Débito"], ["credit", "Crédito"], ["cheque", "Cheque"], ["other", "Otro"]];
   var G = [
     { id: "g1", d: 8, date: "8/12", cat: "Limpieza", amt: 3200, note: "lavandina y trapos", med: "cash", by: "Marcos Paz" },
-    { id: "g8", d: 8, date: "8/12", cat: "Fletes", amt: 6000, note: "el flete del cemento", med: "cash", by: "Ana Núñez", voided: "Lo pagó el proveedor" },
+    { id: "g8", d: 8, date: "8/12", cat: "Flete", amt: 6000, note: "el flete del cemento", med: "cash", by: "Ana Núñez", voided: "Lo pagó el proveedor" },
     { id: "g2", d: 7, date: "7/12", cat: "Mantenimiento", amt: 12500, note: "lámparas del salón", med: "cash", by: "Lucía Ferreyra" },
     { id: "g3", d: 5, date: "5/12", cat: "Mantenimiento", amt: 45000, note: "arreglo de la persiana", med: "cheque", by: "Lucía Ferreyra" },
     { id: "g4", d: 5, date: "5/12", cat: "Comida", amt: 7300, note: "almuerzo del día del inventario", med: "cash", by: "Ana Núñez" },
     { id: "g5", d: 4, date: "4/12", cat: "Impuestos", amt: 38400, note: "tasa municipal", med: "transfer", by: "Lucía Ferreyra" },
     { id: "g6", d: 3, date: "3/12", cat: "Servicios", amt: 24900, note: "internet", med: "debit", by: "Lucía Ferreyra", monthly: true },
-    { id: "g7", d: 3, date: "3/12", cat: "Fletes", amt: 4500, note: "flete de las chapas", med: "cash", by: "Marcos Paz" },
+    { id: "g7", d: 3, date: "3/12", cat: "Flete", amt: 4500, note: "flete de las chapas", med: "cash", by: "Marcos Paz" },
     { id: "g9", d: 2, date: "2/12", cat: "Librería", amt: 4800, note: "talonarios", med: "cash", by: "Marcos Paz" },
     { id: "g10", d: 2, date: "2/12", cat: "Servicios", amt: 11700, note: "agua", med: "transfer", by: "Lucía Ferreyra" },
     { id: "g11", d: 1, date: "1/12", cat: "Alquiler", amt: 260000, note: "alquiler del local", med: "transfer", by: "Lucía Ferreyra", monthly: true }
   ];
-  var PROP = [{ id: "p1", cat: "Servicios", note: "luz", amt: 86400 }, { id: "p2", cat: "Servicios", note: "honorarios del contador", amt: 55000 }, { id: "p3", cat: "Otro", note: "seguro del local", amt: 32800 }];
+  var PROP = [{ id: "p1", cat: "Servicios", note: "luz", amt: 86400 }, { id: "p2", cat: "Servicios", note: "honorarios del contador", amt: 55000 }, { id: "p3", cat: "Otros", note: "seguro del local", amt: 32800 }];
   if (C === "empty") { G = []; PROP = []; }
   var TOT = { today: [3200, 4100, 2900], week: [15700, 22400, 18100], month: [412300, 381000, 298000], year: [4830000, 3910000, null], range: [395000, 402000, 301000] };
   var OWNER = { today: 0, week: 0, month: 150000, year: 1800000, range: 150000 };
@@ -36,7 +36,7 @@
       main = m; m.classList.add("ex-screen", "f-office");
       var nb = LOAD ? h('<button class="btn main lg" data-new data-key="N">' + F.svg("0 0 40 40", '<path d="M20 38V6" stroke="#fff" stroke-width="2.5"/><g transform="rotate(-8 20 20)"><rect x="8" y="10" width="24" height="22" fill="#fffbf2" stroke="#133769" stroke-width="1.5"/><path d="M12 16h12M12 21h16M12 26h10" stroke="#8e7c69" stroke-width="1.5"/></g><circle cx="20" cy="16" r="2" fill="#6d757c"/>', "nb-art") + "Nuevo gasto</button>") : null;
       F.head(m, { stops: PROFIT ? ["today", "week", "month", "year", "range"] : null,
-        left: PROFIT ? null : '<div class="almanac"><span class="al-sheet"><small>dic</small><b>✓</b><small>2026</small></span><span class="al-txt"><b>Este mes</b><small>Ves los gastos que se cargaron acá en diciembre. Los totales los ve quien tiene «Ver la ganancia».</small></span></div>',
+        left: PROFIT ? null : '<div class="almanac">' + V3.calendar("✓", "2026", "dic", true) + '<span class="al-txt"><b>Este mes</b><small>Ves los gastos que se cargaron acá en diciembre. Los totales los ve quien tiene «Ver la ganancia».</small></span></div>',
         main: nb, onPick: draw, onRefresh: draw,
         cajon: [{ title: "Ver solo", items: [{ label: "Todas las categorías", icon: "list", letter: "T", onClick: function () { st.cat = null; draw(); } }].concat(CATS.map(function (c) { return { label: c, icon: "mail", onClick: function () { st.cat = c; draw(); } }; })) },
           { title: "Los números", items: [F.refreshItem(), { label: "Bajar planilla de gastos", icon: "download", letter: "B", onClick: function () { F.down("gastos.xlsx"); } }] }] });
@@ -127,7 +127,7 @@
       var front = '<span class="gl-date">' + g.date + '</span><span class="gl-cat">' + esc(g.cat) + '</span><span class="gl-what"><b>' + esc(g.note || g.cat) + "</b><small>" +
         '<i class="z-dot" style="background:' + (cash ? "var(--pay-cash)" : g.med === "transfer" ? "var(--pay-transfer)" : g.med === "debit" ? "var(--pay-debit)" : g.med === "credit" ? "var(--pay-credit)" : "#8e7c69") + '"></i>' + mn + " · " + esc(g.by.split(" ")[0]) + "</small>" +
         (g.monthly ? '<span class="mark blue">' + icon("calendar") + "todos los meses</span>" : "") + (g.voided ? '<span class="void-note">Anulado: ' + esc(g.voided) + "</span>" : "") + "</span>" +
-        '<b class="gl-amt">' + money(g.amt) + "</b>" + (g.voided ? '<span class="void-stamp">ANULADO</span>' : "");
+        '<b class="gl-amt">' + money(g.amt) + "</b>" + (g.voided ? '<span class="big-stamp red sm void-stamp">ANULADO</span>' : "");
       var acts = cash ? [{ label: "Ir a la caja", icon: "cash", onClick: function () { V3.go("cash-register"); } }] :
         g.voided ? [] : [{ label: "Cambiarlo", icon: "pencil", perm: "Cargar gastos", onClick: function () { gastoSheet(g); } }, { label: "Anularlo", icon: "x", tone: "red", perm: "Cargar gastos", onClick: function () { voidSheet(g); } }];
       var row = V3.flipRow(front, acts, { id: g.id, cls: "gl-row" + (g.voided ? " voided" : "") + (g.fresh ? " impaled" : ""), backTitle: (cash ? "Gasto de la caja: se corrige en la caja" : "Gasto del " + g.date) });

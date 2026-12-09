@@ -64,8 +64,8 @@
       var A = C3.prod(q.a), B = C3.prod(q.b), W = C3.WHY[q.why];
       var front = '<button class="c-pitem' + (q.id === st.cur ? " is-cur" : "") + '" data-id="' + q.id + '"><span class="c-pthumbs">' + C3.thumb(A) + C3.thumb(B) + '</span><span class="c-ptxt"><b>' + esc(A.desc) + '</b><small class="mark ' + W.tone + '">' + esc(W.short) + "</small>" + (q.later ? '<small class="muted">· Después</small>' : "") + "</span></button>";
       var fr = V3.flipRow(front, [
-        { label: "Ficha de " + A.desc.split(" ").slice(0, 2).join(" "), icon: "tag", onClick: function () { C3.goWith("products", { p: A.id }); } },
-        { label: "Ficha de " + B.desc.split(" ").slice(0, 2).join(" "), icon: "tag", onClick: function () { C3.goWith("products", { p: B.id }); } }
+        { label: "Ficha de " + A.desc.split(" ").slice(0, 2).join(" "), icon: "tag", onClick: function () { V3.go("products", { p: A.id }); } },
+        { label: "Ficha de " + B.desc.split(" ").slice(0, 2).join(" "), icon: "tag", onClick: function () { V3.go("products", { p: B.id }); } }
       ], { id: q.id, cls: "c-pflip", backTitle: "Abrir la ficha" });
       box.appendChild(fr);
     });

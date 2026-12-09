@@ -15,15 +15,22 @@
     notice: Q.get("notice") || "",
     ow: Q.get("ow") === "1",                    // el dispositivo tiene «Trabajar sin conexión» (15)
     "case": Q.get("case") || "",
-    folded: Q.get("folded") === "1"             // el plano plegado (solo para mostrarlo; al abrir arranca abierto, R1.6)
+    folded: Q.get("folded") === "1",            // el plano plegado (solo para mostrarlo; al abrir arranca abierto, R1.6)
+    env: Q.get("env") === "test" ? "test" : "",  // el ambiente de pruebas: la cinta de obra (00 · R10)
+    copy: Q.get("copy") === "old" ? "old" : ""    // la copia del catálogo para trabajar sin conexión, vieja (15 · R6.2)
   };
-  /* Lo que viaja de una pantalla a otra al navegar (quién entró, la conexión y el vínculo; los casos no) */
+  /* Las categorías de gastos: una sola lista, la misma en la caja, en Gastos y en Configuración. */
+  V3.EXPENSE_CATS = ["Sueldos", "Alquiler", "Servicios", "Impuestos", "Flete", "Mantenimiento", "Limpieza", "Librería", "Comida", "Otros"];
+  /* Lo que viaja de una pantalla a otra al navegar (quién entró, la conexión, el vínculo, el ambiente y el período; los casos no) */
   V3.carry = function () {
     var p = new URLSearchParams();
     if (S.who !== "admin") p.set("who", S.who);
     if (S.net !== "on") p.set("net", S.net);
     if (S.link !== "direct") p.set("link", S.link);
     if (S.ow) p.set("ow", "1");
+    if (S.copy) p.set("copy", S.copy);
+    if (S.env) p.set("env", S.env);
+    if (S.per && S.per !== "month") p.set("per", S.per);   // el período de Negocio (14 · R10.1)
     var s = p.toString(); return s ? "?" + s : "";
   };
 
@@ -92,7 +99,8 @@
   V3.drawersOf = function (roomId, device) {
     var r = V3.ROOMS.filter(function (x) { return x.id === roomId; })[0]; if (!r) return [];
     var list = r.drawers.map(drawerObj);
-    if (device === "phone" && roomId === "sell") list = list.concat([drawerObj(V3.ROOMS[1].drawers[0])]);   // Caja, cajón de Vender en el celular
+    // En el celular, Caja es un cajón fijo de Vender, al lado de Vender: nunca va a «Más» (00 · R1.1, R1.11)
+    if (device === "phone" && roomId === "sell") { var cash = drawerObj(V3.ROOMS[1].drawers[0]); cash.fixed = true; list.splice(1, 0, cash); }
     return list.filter(function (d) { return V3.can(d.perm); });
   };
   V3.roomsFor = function (device) {

@@ -9,9 +9,9 @@
   var C = V3.S["case"];
   var OWN = document.body.getAttribute("data-screen") === "own-list";
   var COSTS = V3.can("Ver costos"), ADMIN = V3.can("Administrar proveedores"), LOAD = V3.can("Cargar listas");
-  var sid = OWN ? "own" : (C === "usd" ? "imp" : C === "inactive" ? "fsu" : C === "nolists" ? "san" : C3.param("sup") || "bul");
+  var sid = OWN ? "own" : (C === "usd" ? "imp" : C === "inactive" ? "fsu" : C === "nolists" ? "san" : V3.param("sup") || "bul");
   var S = JSON.parse(JSON.stringify(CAT.SUP[sid] || CAT.SUP.bul)); sid = S.id;
-  var main, st = { part: C3.param("part") || (C === "offers-empty" || C === "offer-new" ? "offers" : C === "recalc" ? "how" : "data"), q: "" };
+  var main, st = { part: V3.param("part") || (C === "offers-empty" || C === "offer-new" ? "offers" : C === "recalc" ? "how" : "data"), q: "" };
 
   /* Las ofertas (08 · R13): las del proveedor, vigentes y terminadas */
   var OFFERS = {

@@ -189,7 +189,8 @@
   /* ---------------- Tomar un pedido: el talonario de encargos (R18.1, R18.2, R18.4) ---------------- */
   function take() {
     if (!V3.online()) { V3.note("Tomar un pedido necesita conexión."); return; }
-    var rows = [{ pid: null, desc: "", qty: 1 }], day = 7, pickedCust = null;
+    var fromSale = V3.param("p") && D.product(V3.param("p"));
+    var rows = [fromSale ? { pid: fromSale.id, desc: fromSale.desc, qty: 1 } : { pid: null, desc: "", qty: 1 }], day = 7, pickedCust = null;
     var body = h('<div class="e-pad"><div class="e-pad-carbon"></div><div class="e-pad-sheet"><div class="e-pad-h"><b class="hand">Encargo</b><span class="print">N.º 039 · hoy 8/12</span></div>' +
       '<div class="e-pad-rows"></div><button class="btn sm ghost" data-add>' + icon("plus") + "Otro renglón</button>" +
       '<div class="e-pad-who"><label class="e-line"><span>Nombre</span><input data-nm placeholder="Quién lo pide"></label><label class="e-line"><span>Teléfono</span><input data-ph inputmode="tel" placeholder="11 5555-0000"></label>' +
@@ -199,7 +200,7 @@
     var s = V3.sheet({ title: "Tomar un pedido", width: 640, cls: "e-take-sheet", body: body, foot: '<button class="btn" data-x>Cancelar</button><span class="flex"></span><button class="btn main" data-ok>' + icon("check") + "Tomar el pedido</button>" });
     function drawRows() {
       $(".e-pad-rows", body).innerHTML = rows.map(function (r, i) {
-        return '<div class="e-pad-row"><span class="e-pad-q"><button class="qk" data-q="-1" data-i="' + i + '">' + icon("minus") + '</button><b class="num">' + r.qty + '</b><button class="qk" data-q="1" data-i="' + i + '">' + icon("plus") + "</button></span>" +
+        return '<div class="e-pad-row"><span class="stepper sm e-pad-q"><button class="qk" data-q="-1" data-i="' + i + '">' + icon("minus") + '</button><b class="num">' + r.qty + '</b><button class="qk" data-q="1" data-i="' + i + '">' + icon("plus") + "</button></span>" +
           '<span class="e-pad-what"><input data-w="' + i + '" value="' + esc(r.desc) + '" placeholder="Producto (buscalo) o lo que pide, con tus palabras"' + (i === 0 ? " data-autofocus" : "") + ">" + (r.pid ? '<span class="mark green">del catálogo</span>' : r.desc ? '<span class="mark gray">descripción libre</span>' : "") + '<span class="e-pad-res" data-r="' + i + '"></span></span></div>';
       }).join("");
       $$("[data-q]", body).forEach(function (b) { b.onclick = function () { var r = rows[+b.getAttribute("data-i")]; r.qty = Math.max(1, r.qty + (+b.getAttribute("data-q"))); drawRows(); }; });
@@ -223,7 +224,7 @@
       $$("[data-c]", p.el).forEach(function (b) { b.onclick = function () { var c = E.cust(b.getAttribute("data-c")); pickedCust = c; $("[data-nm]", body).value = c.name; $("[data-ph]", body).value = c.phone || ""; p.close(); }; });
     };
     $("[data-x]", s.el).onclick = function () { s.close(); };
-    if (C === "take") { rows = [{ pid: "lock", desc: D.product("lock").desc, qty: 2 }, { pid: null, desc: "Manija de bronce para puerta antigua", qty: 2 }]; drawRows(); $("[data-nm]", body).value = "Rosa Medina"; }
+    if (C === "take" && !fromSale) { rows = [{ pid: "lock", desc: D.product("lock").desc, qty: 2 }, { pid: null, desc: "Manija de bronce para puerta antigua", qty: 2 }]; drawRows(); $("[data-nm]", body).value = "Rosa Medina"; }
     $("[data-ok]", s.el).onclick = function () {
       var e = $(".err-note", body); if (e) e.remove();
       var nm = $("[data-nm]", body).value.trim(), ph = $("[data-ph]", body).value.trim(), dep = parseInt(($("[data-dep]", body).value || "").replace(/\D/g, ""), 10) || 0;

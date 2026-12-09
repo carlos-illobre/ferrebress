@@ -31,9 +31,10 @@
       var left = h('<section class="cat-left"></section>'); left.appendChild(head); left.appendChild(list);
       ficha = h('<section class="ficha-col" id="ficha"></section>');
       m.appendChild(left); m.appendChild(ficha);
+      if (PH && DATA) left.appendChild(V3.cajon([{ title: "Armar", items: [{ label: "Armar un combo", icon: "box", sub: "Varios productos juntos, con descuento", needsNet: true, onClick: function () { comboSheet(); } }] }]));
       if (!PH) left.appendChild(V3.cajon([{ title: "Los filtros", items: [
         { label: "Sin precio", icon: "tag", onClick: function () { toggle("noPrice"); } }, { label: "Dados de baja", icon: "x", onClick: function () { toggle("gone"); } }, { label: "Sin foto", icon: "camera", onClick: function () { toggle("noPhoto"); } }] },
-        { title: "Armar", items: [{ label: "Armar un combo", icon: "box", perm: "Cambiar los datos de un producto", needsNet: true, onClick: function () { V3.note("«Armar un combo» lo dibuja el bloque del catálogo."); } }] }]));
+        { title: "Armar", items: [{ label: "Armar un combo", icon: "box", perm: "Cambiar los datos de un producto", needsNet: true, onClick: function () { comboSheet(); } }] }]));
       var q = $("#q", m), t;
       q.addEventListener("input", function () { clearTimeout(t); t = setTimeout(function () { st.q = q.value; drawList(); }, 150); });
       q.addEventListener("keydown", function (e) {
@@ -122,7 +123,7 @@
       backItem("Código de barras", '<div class="seg"><label class="field sm"><input value="' + esc(p.barcode) + '" placeholder="De 4 a 32 letras y números"></label><button class="btn sm" data-scan>' + icon("barcode") + "Escanear el código</button>" + (p.barcode ? '<button class="btn sm ghost">Sacar el código</button>' : "") + "</div>") +
       backItem("Foto", '<div class="seg"><button class="btn sm">' + icon("download") + 'Elegir un archivo</button><button class="btn sm" data-cel>' + icon("phone") + "Sacar con el celular</button>" + (src ? '<button class="btn sm ghost">Quitar la foto</button>' : "") + '</div><small class="muted">También se puede arrastrar una foto acá o pegarla con Ctrl + V.</small>') +
       (MARGINS && p.m != null ? backItem("El margen", '<button class="btn sm ghost" data-nomargin>Sacar el margen</button>') : "") +
-      (p.kind ? "" : backItem("El stock", '<div class="seg"><button class="btn sm" data-perm-stock>Hay N</button><button class="btn sm" data-perm-stock>Sacar N</button><button class="btn sm ghost" data-go="stock">Mínimo, sector e historia</button></div>')) +
+      (p.kind ? "" : backItem("El stock", '<div class="seg">' + (V3.can("Ajustar stock") ? '<button class="btn sm" data-stock-adjust="set" data-pid="' + p.id + '">Hay N</button><button class="btn sm" data-stock-adjust="take" data-pid="' + p.id + '">Sacar N</button>' : "") + '<button class="btn sm" data-stock-history data-pid="' + p.id + '">' + icon("clock") + 'La historia del stock</button><button class="btn sm ghost" data-go="stock">Mínimo y sector</button></div>')) +
       "</div></div>";
     var flip = h('<div class="flip ficha-flip' + (anim ? " anim-rise" : "") + '"><div class="flip-inner"><div class="face front">' + front + (DATA || !PH ? '<button class="dogear big" data-flip title="Dar vuelta la etiqueta (Alt + .)"><span class="sr">Dar vuelta</span></button>' : "") + '</div><div class="face back">' + back +
       '<button class="btn sm turn" data-unflip>' + icon("flip") + "Dar vuelta</button></div></div></div>");
@@ -132,9 +133,8 @@
     wireMargin(p, flip);
     $$("[data-unit],[data-vat]", flip).forEach(function (b) { b.onclick = function () { $$(b.hasAttribute("data-unit") ? "[data-unit]" : "[data-vat]", flip).forEach(function (x) { x.classList.toggle("is-on", x === b); }); V3.done((b.hasAttribute("data-unit") ? "La unidad" : "El IVA") + " quedó en " + b.textContent + ".", function () {}); }; });
     var sc = $("[data-scan]", flip); if (sc) sc.onclick = function () { V3.scanner({ onRead: function (c) { V3.done("Código " + c + " cargado.", function () {}); } }); };
-    var ce = $("[data-cel]", flip); if (ce) ce.onclick = function () { V3.note(V3.linkReady() ? "Esperando la foto del celular… (la franja la dibuja el bloque del vínculo)" : "Para sacarla con el celular, vinculalo primero."); };
+    var ce = $("[data-cel]", flip); if (ce) ce.onclick = function () { V3.photoRequest({ "for": "de " + p.desc, photo: p.photo || "hammer", onPhoto: function () { V3.done("La foto quedó en la ficha."); } }); };
     var nm = $("[data-nomargin]", flip); if (nm) nm.onclick = function () { flip.classList.remove("is-flipped"); V3.done("Sacaste el margen: queda «sin precio».", function () {}); };
-    $$("[data-perm-stock]", flip).forEach(function (b) { b.onclick = function () { V3.go("stock"); }; });
     var pb = $("[data-phback]", ficha); if (pb) pb.onclick = closePhone;
   }
   function backItem(t, body) { return '<div class="back-item"><b>' + t + "</b>" + body + "</div>"; }
@@ -197,4 +197,57 @@
   /* ---------------- Celular: la etiqueta a pantalla completa ---------------- */
   function openPhone() { main.classList.add("show-ficha"); main.scrollTop = 0; }
   function closePhone() { main.classList.remove("show-ficha"); st.sel = null; $$(".fcard.is-sel", main).forEach(function (b) { b.classList.remove("is-sel"); }); }
+
+  /* «Armar un combo» (07 · pantalla 8; 10 · R7.2, R7.3): una caja de cartón abierta. Se le ponen adentro los
+     componentes (productos del catálogo que no son combos), cada uno con su cantidad, y el descuento. El precio
+     es la suma menos el descuento, redondeado para arriba al paso de $ 100. */
+  function comboSheet() {
+    var items = [], body = h('<div class="combo">' +
+      '<div class="combo-box" aria-hidden="true"><svg viewBox="0 0 120 70"><path d="M10 26h100v40H10z" fill="#c99a5b" stroke="#7a5528" stroke-width="2"/><path d="M10 26l-8-14h48l8 14M110 26l8-14H70l-8 14" fill="#dcb37a" stroke="#7a5528" stroke-width="2"/><path d="M50 26v40" stroke="#e9d4a6" stroke-width="7" opacity=".85"/></svg></div>' +
+      '<label class="field big">' + icon("pencil") + '<input data-cdesc placeholder="Cómo se llama el combo (por ejemplo: Kit amurado)" data-autofocus></label>' +
+      '<div class="err-note" data-ce="desc" hidden></div>' +
+      '<div class="combo-in" data-in></div>' +
+      '<div class="err-note" data-ce="in" hidden></div>' +
+      '<label class="field">' + icon("search") + '<input data-cq placeholder="Agregar: buscá un producto" autocomplete="off"></label>' +
+      '<div class="combo-found" data-found></div>' +
+      '<div class="combo-sum"><label class="combo-disc"><span>Descuento</span>' + V3.stepper({ value: 10, min: 0, max: 99, unit: "%", sm: true, id: "cdisc" }) + "</label>" +
+      '<div class="combo-price"><small data-csum></small><b data-cprice>$ 0</b></div></div>' +
+      '<p class="muted small">Le damos un código propio al guardarlo. El código de barras se le carga después, en su etiqueta.</p></div>');
+    var s = V3.sheet({ title: "Armar un combo", width: 600, icon: icon("box"), body: body,
+      foot: '<button class="btn" data-x>Cancelar</button><button class="btn main" data-save data-needs-net data-key="G">' + icon("check") + "Guardar el combo</button>" });
+    var q = $("[data-cq]", s.el), found = $("[data-found]", s.el), inn = $("[data-in]", s.el);
+    function err(k, m) { var e = $('[data-ce="' + k + '"]', s.el); e.hidden = !m; e.innerHTML = m ? icon("warning") + m : ""; }
+    function find() {
+      var t = q.value.trim(); if (!t) { found.innerHTML = ""; return; }
+      var r = D.search(t).filter(function (p) { return !p.kind && p.p != null && !p.discontinued && !items.some(function (x) { return x.p.id === p.id; }); }).slice(0, 4);
+      found.innerHTML = r.length ? r.map(function (p) { return '<button class="combo-hit" data-add="' + p.id + '">' + D.thumb(p) + "<span>" + esc(p.desc) + "<small>" + money(p.p) + "</small></span>" + icon("plus") + "</button>"; }).join("") :
+        '<p class="muted small">No aparece nada. Un combo no lleva otros combos ni servicios.</p>';
+    }
+    function paint() {
+      inn.innerHTML = items.length ? items.map(function (x, i) { return '<div class="combo-row" data-i="' + i + '">' + D.thumb(x.p) + '<span class="grow">' + esc(x.p.desc) + "<small>" + money(x.p.p) + " c/u</small></span>" + V3.stepper({ value: x.q, min: 1, sm: true }) + '<button class="btn icon round sm" data-out title="Sacar de la caja">' + icon("x") + "</button></div>"; }).join("") :
+        '<p class="muted small combo-empty">La caja está vacía: buscá abajo lo que lleva adentro.</p>';
+      $$(".combo-row", inn).forEach(function (r) { var i = +r.getAttribute("data-i"), inp = $("input", r);
+        inp.addEventListener("input", function () { items[i].q = Math.max(1, +inp.value || 1); total(); });
+        $("[data-out]", r).onclick = function () { items.splice(i, 1); paint(); }; });
+      total();
+    }
+    function total() {
+      var sum = items.reduce(function (a, x) { return a + x.p.p * x.q; }, 0), d = Math.min(99, Math.max(0, +$("#cdisc", s.el).value || 0));
+      var price = Math.ceil(sum * (1 - d / 100) / 100) * 100;
+      $("[data-csum]", s.el).textContent = items.length ? money(sum) + " − " + d + " %, redondeado" : "Sin componentes";
+      $("[data-cprice]", s.el).textContent = money(price);
+    }
+    q.addEventListener("input", find);
+    found.addEventListener("click", function (e) { var b = e.target.closest("[data-add]"); if (!b) return; items.push({ p: D.product(b.getAttribute("data-add")), q: 1 }); q.value = ""; found.innerHTML = ""; err("in"); paint(); q.focus(); });
+    $("#cdisc", s.el).addEventListener("input", total);
+    $("[data-x]", s.el).onclick = function () { s.close(); };
+    $("[data-save]", s.el).onclick = function () {
+      var name = $("[data-cdesc]", s.el).value.trim(), bad = false;
+      if (!name) { err("desc", "Ponele un nombre al combo."); bad = true; } else err("desc");
+      if (!items.length) { err("in", "Poné adentro al menos un producto."); bad = true; }
+      if (bad) { s.el.classList.remove("anim-wobble"); void s.el.offsetWidth; s.el.classList.add("anim-wobble"); return; }
+      s.close(); V3.done("Combo «" + esc(name) + "» guardado, con el código propio CB-0013.", function () { V3.note("Se deshizo el combo."); });
+    };
+    paint();
+  }
 })();

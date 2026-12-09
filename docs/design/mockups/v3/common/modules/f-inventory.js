@@ -30,7 +30,7 @@
     cases: [["noprofit", "Sin «Ver la ganancia»: solo lo que no rota"], ["empty", "Sin stock contado"]],
     render: function (m) {
       main = m; m.classList.add("inv-screen", "f-office");
-      F.head(m, { left: '<div class="almanac"><span class="al-sheet"><small>dic</small><b>8</b><small>martes</small></span><span class="al-txt"><b>Números de hoy</b><small>El período no cambia el inventario: es lo que hay ahora, a lo que cuesta reponerlo.</small></span></div>',
+      F.head(m, { left: '<div class="almanac">' + V3.calendar(8, "martes", "dic", true) + '<span class="al-txt"><b>Números de hoy</b><small>El período no cambia el inventario: es lo que hay ahora, a lo que cuesta reponerlo.</small></span></div>',
         onRefresh: draw, cajon: [{ title: "Los números", items: [F.refreshItem()] }, { title: "Bajar planilla", items: (PROFIT ? [
           { label: "Invertido por proveedor", icon: "download", letter: "P", onClick: function () { F.down("invertido-por-proveedor.xlsx"); } },
           { label: "Invertido por marca", icon: "download", letter: "M", onClick: function () { F.down("invertido-por-marca.xlsx"); } }] : []).concat([

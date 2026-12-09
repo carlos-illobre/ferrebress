@@ -168,6 +168,7 @@ svg.i { width: 1.25em; height: 1.25em; flex: none; vertical-align: -.22em; }
 .tag .hand { font-size: 22px; line-height: 1; }
 .tag.red { --tag-bg: #ffd9cc; }
 .tag.gray { --tag-bg: #e6e1d8; }
+.tag.amber { --tag-bg: #ffe39a; }
 .tag-string { position: relative; }
 .tag-string::after { content: ""; position: absolute; left: -16px; top: 50%; width: 18px; height: 2px; background: #8a6a46; transform: rotate(-12deg); }
 
@@ -362,6 +363,12 @@ body.offline .net-gray { filter: grayscale(1); opacity: .55; pointer-events: non
 .drawer.is-open .label { background: #fff; box-shadow: 0 0 0 2px #ffd84a, 0 0 0 3.5px var(--brass-2), 0 0 12px rgba(255,216,74,.6); }
 .drawer.is-soon .label { opacity: .6; }
 .drawer .drawer-badge { position: absolute; top: -7px; right: -5px; z-index: 3; }
+/* «Más» con el nombre del cajón abierto adentro: el nombre se corta con «…» y no empuja el marco */
+.more-drawer .label { display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; }
+.more-drawer .more-open { display: inline-block; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 6px; border-right: 1px solid var(--ink-3); }
+.more-drawer .more-open[hidden] { display: none; }
+[data-device="phone"] .more-drawer .more-open { max-width: 96px; }
+.cabinet .drawer[data-fixed] .label { box-shadow: inset 0 -2px 0 rgba(201,161,74,.55); }
 .drawer .sep { display: inline-block; width: 1px; height: 12px; background: var(--ink-3); vertical-align: -1px; margin: 0 4px; }
 .drawer.mini { width: 100%; flex-direction: row; justify-content: space-between; border-radius: 5px; padding: 8px 10px; filter: none; transform: none; }
 .drawer.mini.is-open .label { box-shadow: 0 0 0 2px #ffd84a, 0 0 0 3.5px var(--brass-2); }
@@ -542,3 +549,298 @@ body:not(.mouse) .cj-letter { display: inline-block; }
 .gun-btn svg { width: 54px; height: 40px; }
 .gun-btn:hover svg { animation: wobble .4s; }
 .gun-btn:active { transform: translateY(2px); }
+
+
+/* ================================================================ Las piezas que eran de los bloques, ahora del kit
+   Una sola versión de cada una; las pantallas solo las ubican. */
+/* ---------------- La perilla del período (V3.dial): una sola, la de Resumen, para todas las pestañas de Negocio */
+/* La perilla del período, en una chapa con tornillos */
+.dial-plate { position: relative; display: flex; align-items: flex-end; gap: 10px; width: 360px; height: 104px; padding: 0 14px 6px; border-radius: 10px;
+  background: linear-gradient(180deg, #e4e6e3, #b9bdb8); box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgba(0,0,0,.2), 0 6px 12px rgba(40,20,5,.25); }
+.dial-plate::before, .dial-plate::after { content: ""; position: absolute; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #7d858b); }
+.dial-plate::before { left: 8px; } .dial-plate::after { right: 8px; }
+.dial-ttl { position: absolute; left: 16px; bottom: 8px; font: 700 11px var(--f-print); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); }
+.dial { position: relative; width: 100%; height: 100%; }
+.knob-big { position: absolute; left: 50%; bottom: 4px; width: 62px; height: 62px; margin-left: -31px; border: 0; border-radius: 50%; cursor: pointer;
+  background: repeating-conic-gradient(from 0deg, #2b2b2b 0 6deg, #3d3d3d 6deg 12deg); box-shadow: 0 0 0 4px #1d1d1d, 0 6px 10px rgba(0,0,0,.45), inset 0 2px 2px rgba(255,255,255,.25); }
+.knob-big::after { content: ""; position: absolute; inset: 12px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #555, #1f1f1f); }
+.knob-big .pointer { position: absolute; left: 50%; top: 2px; bottom: 50%; width: 4px; margin-left: -2px; transform-origin: 50% 100%; transition: transform .45s var(--ease-back); z-index: 2; }
+.knob-big .pointer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 18px; border-radius: 2px; background: var(--yellow); box-shadow: 0 0 6px rgba(255,216,74,.7); }
+.knob-big .pointer { height: auto; }
+.knob-big .pointer { top: 2px; height: 29px; bottom: auto; transform-origin: 50% 29px; }
+.dial-stop { position: absolute; left: 50%; bottom: 25px; transform: translate(calc(-50% + var(--x)), var(--y)); border: 0; background: transparent; padding: 2px 4px; border-radius: 4px; font: 700 13px var(--f-body); color: var(--ink-2); white-space: nowrap; cursor: pointer; }
+.dial-stop .dk { display: none; margin-right: 3px; padding: 0 4px; border-radius: 3px; background: var(--ink); color: var(--yellow); font: 700 11px var(--f-print); }
+.dial-stop.is-on { color: var(--ink); background: var(--yellow); box-shadow: 0 0 0 2px #b8892a; }
+body.alt-on .dial-stop .dk, body.await-p .dial-stop .dk { display: inline-block; }
+[data-device="phone"] .dial-plate { width: 100%; height: 96px; }
+@media (prefers-reduced-motion: reduce) { .knob-big .pointer { transition: none !important; } }
+/* ---------------- El almanaque de taco (V3.calendar) */
+.cal-pad { position: relative; display: inline-flex; flex-direction: column; align-items: center; width: 118px; padding: 16px 0 8px; border-radius: 4px 4px 6px 6px; background: #fffbf2;
+  box-shadow: 0 0 0 1px #d8c9ad, 0 3px 0 #e7dcc5, 0 5px 0 #d8c9ad, 0 7px 0 #e7dcc5, 0 9px 0 #cdbd9f, 0 12px 14px rgba(40,20,5,.3); transform-origin: 50% 0; }
+.cal-pad::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #d0452b, var(--red)); }
+.cal-pad-rings { position: absolute; top: -7px; left: 0; right: 0; display: flex; justify-content: space-around; padding: 0 22px; }
+.cal-pad-rings i { width: 9px; height: 16px; border-radius: 5px; background: linear-gradient(90deg, #6d757c, #d7dbde, #6d757c); }
+.cal-pad-m { position: relative; color: #fff; font: 700 12px var(--f-print); text-transform: uppercase; letter-spacing: .2em; margin-top: -9px; }
+.cal-pad-n { font: 700 62px/1 var(--f-print); color: var(--ink); margin-top: 8px; }
+.cal-pad-w { font: 400 19px/1 var(--f-hand); color: var(--red-2); text-transform: capitalize; }
+.cal-pad.sm { width: 74px; padding: 12px 0 5px; }
+.cal-pad.sm::before { height: 22px; }
+.cal-pad.sm .cal-pad-m { font-size: 9px; margin-top: -7px; letter-spacing: .1em; }
+.cal-pad.sm .cal-pad-n { font-size: 32px; margin-top: 6px; }
+.cal-pad.sm .cal-pad-w { font-size: 13px; }
+/* ---------------- La cinta de papel que tapa un importe (V3.taped), el aumentador − + (V3.stepper) y el sello grande (V3.bigStamp) */
+.taped { display: inline-block; min-width: 76px; height: 1.2em; vertical-align: middle; background: repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 3px, transparent 3px 7px), #e9d9a8; border-radius: 1px; transform: rotate(-2deg); box-shadow: 0 1px 2px rgba(0,0,0,.25); position: relative; }
+.taped::after { content: "tapado"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 10px var(--f-print); color: #8a7440; letter-spacing: .08em; }
+.stepper { display: inline-flex; align-items: center; gap: 0; border-radius: 9px; background: var(--paper); box-shadow: inset 0 2px 3px rgba(60,35,10,.18), 0 0 0 1.5px #cdb48c; }
+.stepper button { width: 36px; height: 36px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.stepper button:hover { background: rgba(0,0,0,.06); }
+.stepper button:active { transform: scale(.9); }
+.stepper input { width: 52px; border: 0; background: transparent; text-align: center; font: 700 18px var(--f-print); outline: 0; }
+.stepper .unit { font: 700 12px var(--f-print); color: var(--ink-2); padding-right: 8px; }
+.stepper.bad { box-shadow: inset 0 2px 3px rgba(60,35,10,.18), 0 0 0 2.5px var(--red); }
+.big-stamp { display: inline-block; padding: 4px 14px; border: 4px double currentColor; border-radius: 8px; font: 700 22px var(--f-print); letter-spacing: .12em; transform: rotate(-8deg); opacity: .85; background: rgba(255,255,255,.2); }
+.big-stamp.green { color: var(--green-2); } .big-stamp.red { color: var(--red); } .big-stamp.blue { color: var(--enamel); } .big-stamp.gray { color: var(--ink-2); } .big-stamp.amber { color: #9a5f08; }
+@keyframes stamp-down { 0% { transform: scale(2.4) rotate(-8deg); opacity: 0; } 60% { transform: scale(.92) rotate(-8deg); opacity: 1; } 100% { transform: scale(1) rotate(-8deg); opacity: .85; } }
+.stamp-down { animation: stamp-down .38s var(--ease) both; }
+.taped.big { min-width: 170px; height: 34px; }
+.big-stamp.sm { font-size: 13px; padding: 1px 8px; border-width: 3px; }
+.big-stamp.lg { font-size: 36px; padding: 6px 22px; border-width: 6px; }
+.big-stamp.amber { color: #9a5f08; }
+.stepper .qk { width: 36px; height: 36px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.stepper .qk:hover { background: rgba(0,0,0,.06); }
+.stepper .qk:active { transform: scale(.9); }
+.stepper > b, .stepper > .q { min-width: 52px; text-align: center; font: 700 18px var(--f-print); }
+.stepper.sm .qk, .stepper.sm button { width: 28px; height: 28px; }
+.stepper.sm > b, .stepper.sm > .q, .stepper.sm input { min-width: 40px; width: 40px; font-size: 15px; }
+/* ---------------- La tira de la sumadora (V3.addingTape, V3.explain): de dónde sale un número */
+/* La tira de la sumadora: de dónde sale lo que debería haber */
+.adding-tape { padding: 12px 16px 14px; background: var(--paper); font-family: var(--f-print); box-shadow: inset 0 0 0 1px #e2d6bd; }
+.at-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 15px; border-bottom: 1px dotted #d8cbb0; }
+.at-row.zero { opacity: .45; }
+.at-total { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 3px double var(--ink); font-size: 20px; font-weight: 700; }
+/* ---------------- El visor verde de la registradora (.vfd; .cvfd es el que se toca) */
+.vfd { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 14px 22px; border-radius: 10px; background: #1b2420; box-shadow: inset 0 3px 10px rgba(0,0,0,.6), 0 0 0 4px #5f6b73, 0 0 0 6px #2f363c; color: #7dff8a; font-family: var(--f-print); text-shadow: 0 0 8px rgba(125,255,138,.6); }
+.vfd span { display: block; font-size: 13px; letter-spacing: .3em; opacity: .8; }
+.vfd b { font-size: 40px; line-height: 1.05; letter-spacing: .02em; }
+.vfd small { display: block; font-size: 12px; opacity: .75; }
+.vfd-r { text-align: right; } .vfd .red { color: #ff7a5c; text-shadow: 0 0 8px rgba(255,90,60,.6); }
+[data-device="phone"] .vfd { padding: 10px 14px; } [data-device="phone"] .vfd b { font-size: 28px; }
+.cvfd { display: flex; align-items: baseline; gap: 18px; padding: 10px 20px; border: 0; border-radius: 10px; text-align: left; cursor: pointer;
+  background: #1b2420; box-shadow: inset 0 3px 10px rgba(0,0,0,.6), 0 0 0 4px #5f6b73, 0 0 0 6px #2f363c; color: #7dff8a; font-family: var(--f-print); text-shadow: 0 0 8px rgba(125,255,138,.6); transition: transform .15s var(--ease); }
+.cvfd:hover { transform: translateY(-2px); }
+.cvfd .l { font-size: 13px; letter-spacing: .3em; opacity: .85; white-space: nowrap; }
+.cvfd b { font-size: 40px; line-height: 1.05; white-space: nowrap; }
+.cvfd small { margin-left: auto; font-size: 12px; opacity: .7; }
+[data-device="phone"] .cvfd { flex-wrap: wrap; gap: 0 12px; padding: 8px 14px; }
+[data-device="phone"] .cvfd b { font-size: 30px; }
+[data-device="phone"] .cvfd small { margin-left: 0; flex-basis: 100%; }
+/* ---------------- La foto pedida al celular, el código para vincular y leerlo (V3.photoRequest, V3.linkQR, V3.readCode) */
+/* La foto para la computadora: el tendedero (computadora) y la cámara de rollo (celular); el código para vincular */
+/* El tendedero: cruza abajo, la pantalla de arriba se sigue usando y deja lugar */
+body.ap-open [data-device="desktop"] main, body.ap-open main.counter { padding-bottom: 150px; }
+.ap-line { position: fixed; left: 190px; right: 14px; bottom: 0; z-index: 60; height: 132px; pointer-events: none; animation: ap-in .35s cubic-bezier(.4,1.4,.5,1); }
+.ap-line.out { transition: transform .25s, opacity .25s; transform: translateY(40px); opacity: 0; }
+.ap-rope { position: absolute; left: 0; right: 0; top: 14px; height: 3px; border-radius: 2px; background: repeating-linear-gradient(90deg, #b8a27e 0 6px, #8d7653 6px 9px); box-shadow: 0 2px 3px rgba(0,0,0,.25); }
+.ap-in { position: absolute; left: 30px; right: 20px; top: 24px; bottom: 10px; display: flex; align-items: center; gap: 18px; padding: 10px 16px 10px 128px; border-radius: 10px;
+  background: rgba(255,251,242,.97); box-shadow: 0 -2px 0 rgba(255,255,255,.6) inset, 0 8px 24px rgba(40,20,5,.35); pointer-events: auto; }
+.ap-polaroid { position: absolute; left: 18px; top: -26px; width: 92px; height: 112px; padding: 7px 7px 0; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.3); transform: rotate(-4deg); transform-origin: 50% 0;
+  animation: ap-sway 3s ease-in-out infinite; }
+.ap-pin { position: absolute; left: 50%; top: -14px; width: 12px; height: 26px; margin-left: -6px; border-radius: 3px; background: linear-gradient(90deg, #d9b37a, #b08550); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.ap-pic { display: block; height: 78px; background: #2c2620 center/cover no-repeat; position: relative; }
+.ap-pic::after { content: ""; position: absolute; inset: 0; background: #2c2620; transition: opacity 1.4s; }
+.ap-polaroid.dev .ap-pic::after { opacity: 0; }
+.ap-polaroid.sending .ap-pic::after { opacity: .85; }
+.ap-polaroid.fail { transform: rotate(8deg); }
+.ap-cap { display: block; font-family: var(--f-hand); font-size: 11px; color: var(--ink-2); text-align: center; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-txt { flex: 1; min-width: 0; }
+.ap-txt b { display: block; font-size: 18px; }
+.ap-txt span { display: block; font-size: 13.5px; color: var(--ink-2); }
+.ap-bar { height: 8px !important; margin-top: 6px; border-radius: 4px; background: #e6dccb; overflow: hidden; max-width: 320px; }
+.ap-bar i, .ap-roll i { display: block; height: 100%; background: var(--amber); transform-origin: left; }
+.ap-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.ap-acts kbd { font-size: 10px; padding: 1px 4px; border-radius: 3px; background: rgba(0,0,0,.08); margin-left: 4px; }
+.ap-sim { font-size: 11.5px; color: var(--ink-3); border: 1px dashed var(--ink-3); border-radius: 6px; padding: 3px 8px; }
+.ap-sim button { border: 0; background: none; font: inherit; color: var(--enamel); text-decoration: underline; cursor: pointer; padding: 0 2px; }
+@keyframes ap-in { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ap-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-1deg); } }
+
+/* El celular: la cámara de rollo */
+.ap-cam { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ap-camera { position: relative; width: 160px; height: 104px; border-radius: 12px; background: linear-gradient(180deg, #3a3f44 0 30%, #b98d55 30% 100%); box-shadow: inset 0 0 0 3px #23272b, 0 6px 14px rgba(0,0,0,.3); }
+.ap-lens { position: absolute; left: 50%; top: 52%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: radial-gradient(circle, #24323d 30%, #0f1418 32%, #565d63 60%, #23272b 62%); box-shadow: 0 3px 6px rgba(0,0,0,.4); }
+.ap-lens i { position: absolute; left: 18px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.55); }
+.ap-flash { position: absolute; right: 14px; top: 8px; width: 30px; height: 14px; border-radius: 3px; background: linear-gradient(180deg, #fff, #d6dbe0); }
+.ap-shutter { position: absolute; left: 16px; top: -8px; width: 26px; height: 10px; border-radius: 4px 4px 0 0; background: var(--red); }
+.ap-camera.click .ap-flash { animation: ap-flash .4s; }
+@keyframes ap-flash { 0% { opacity: 1; } 30% { opacity: .2; } 100% { opacity: 1; } }
+.ap-for { margin: 0; font-size: 16px; text-align: center; }
+.ap-msg { width: 100%; }
+.ap-film { width: 100%; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.ap-film[hidden] { display: none; }
+.ap-roll { width: 100%; height: 26px; border-radius: 3px; overflow: hidden; background: #2b2520; position: relative; }
+.ap-roll::before, .ap-roll::after { content: ""; position: absolute; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, transparent 0 6px, #e8dccb 6px 10px); z-index: 2; }
+.ap-roll::before { top: 2px; } .ap-roll::after { bottom: 2px; }
+.ap-btns { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.ap-btns[hidden] { display: none; }
+.ap-gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ap-ph { position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 4px; overflow: hidden; background: #eee; cursor: pointer; }
+.ap-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ap-ph span { position: absolute; left: 4px; bottom: 4px; padding: 1px 5px; border-radius: 3px; background: rgba(0,0,0,.65); color: #fff; font-size: 11px; font-weight: 700; }
+.ap-ph:active { transform: scale(.96); }
+
+/* El código para vincular: un cartelito colgado con un reloj de arena */
+.ap-qrwrap { display: flex; gap: 22px; align-items: center; }
+.ap-qrcard { position: relative; flex: none; width: 220px; padding: 12px; border-radius: 8px; background: #fff; box-shadow: var(--shadow-2); text-align: center; transform: rotate(-1.5deg); }
+.ap-hang { position: absolute; left: 50%; top: -10px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--brass); box-shadow: 0 1px 0 var(--brass-2); }
+.ap-qr { width: 196px; height: 196px; display: block; }
+.ap-sand { height: 6px; margin: 8px 4px 4px; border-radius: 3px; background: #eee; overflow: hidden; }
+.ap-sand-run { display: block; height: 100%; background: var(--amber); transform-origin: left; transition: transform 1s linear; }
+.ap-qrcard small { font-size: 12px; color: var(--ink-2); }
+.ap-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; counter-reset: s; }
+.ap-steps li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; }
+.ap-steps svg { width: 22px; height: 22px; flex: none; color: var(--enamel); }
+.ap-qr-sheet .sheet-foot { justify-content: space-between; }
+.ap-qrbox { width: 170px !important; height: 170px !important; margin: -85px 0 0 -85px !important; padding: 0; background: #fff !important; }
+.ap-qrbox .ap-qr { width: 160px; height: 160px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-line, .ap-polaroid, .ap-camera.click .ap-flash { animation: none; }
+  .ap-pic::after, .ap-sand-run, .ap-line.out { transition: none; }
+}
+
+/* ---------------- El aviso nuevo, «Avisar» (V3.openNewTicket): la carta que se echa al buzón */
+.tk-tape { position: absolute; right: -24px; top: 10px; width: 110px; padding: 2px 0; text-align: center; font: 700 11px var(--f-print); letter-spacing: .06em; text-transform: uppercase; color: #fff; background: repeating-linear-gradient(135deg, var(--red) 0 10px, var(--red-2) 10px 12px); transform: rotate(35deg); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.tk-tape.big { position: relative; right: auto; top: auto; display: inline-block; width: auto; padding: 3px 14px; transform: rotate(-2deg); margin: 4px 0; }
+/* La carta nueva */
+.tk-new .sheet-foot .grow { flex: 1; }
+.tk-letter { display: flex; flex-direction: column; gap: 12px; }
+.tk-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tk-kindc { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 3px dotted #d9cbb0; border-radius: 4px; background: #fff; cursor: pointer; font: inherit; text-align: left; transition: transform .12s; }
+.tk-kindc svg { width: 60px; height: 46px; flex: none; }
+.tk-kindc b { font-size: 15px; }
+.tk-kindc.is-on { border: 3px solid var(--enamel); background: #eef4fc; transform: rotate(-1.5deg); box-shadow: var(--shadow-1); }
+.tk-ta textarea { width: 100%; font: inherit; font-size: 16px; min-height: 96px; resize: vertical; background: repeating-linear-gradient(180deg, transparent 0 25px, #e2d7c2 25px 26px); line-height: 26px; }
+.tk-media { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.tk-shot { margin: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.tk-shot figcaption { font-size: 12px; color: var(--ink-2); }
+.tk-fake { display: flex; flex-direction: column; gap: 5px; width: 150px; height: 96px; padding: 8px; box-sizing: border-box; background: var(--wall); border: 4px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,.25); }
+.tk-fake i { display: block; height: 10px; border-radius: 2px; background: #cdbb9a; }
+.tk-fake i.cov { background: #1b1b1b; width: 70%; }
+.tk-fake.huge { width: 100%; height: 380px; gap: 22px; padding: 30px; }
+.tk-fake.huge i { height: 30px; }
+.tk-pols { display: flex; gap: 12px; flex-wrap: wrap; }
+.tk-pol { position: relative; margin: 0; width: 96px; padding: 6px 6px 18px; background: #fff; border: 0; box-shadow: 0 3px 6px rgba(0,0,0,.25); transform: rotate(var(--r, 0deg)); cursor: default; }
+.tk-pol img { width: 100%; height: 76px; object-fit: cover; display: block; }
+.tk-pol small { position: absolute; left: 0; right: 0; bottom: 2px; text-align: center; font-family: var(--f-hand); font-size: 11px; color: var(--ink-2); }
+.tk-pol.shot .tk-fake { width: 100%; height: 76px; border: 0; box-shadow: none; padding: 6px; gap: 4px; }
+.tk-pol.shot .tk-fake i { height: 7px; }
+.tk-pols.big .tk-pol { width: 140px; cursor: zoom-in; }
+.tk-pols.big .tk-pol img, .tk-pols.big .tk-pol .tk-fake { height: 104px; }
+.tk-x { position: absolute; right: -8px; top: -8px; width: 26px; height: 26px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--red); color: #fff; cursor: pointer; box-shadow: 0 2px 3px rgba(0,0,0,.3); }
+.tk-x svg { width: 14px; height: 14px; }
+.tk-addrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tk-addlbl { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-2); margin-right: auto; }
+.tk-addlbl svg { width: 16px; height: 16px; }
+.tk-steps summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.tk-steps summary svg { width: 16px; height: 16px; }
+.tk-steps ol { margin: 6px 0 4px; padding: 10px 14px 10px 30px; font-family: var(--f-print); font-size: 12.5px; }
+.tk-steps small { font-size: 12px; color: var(--ink-2); }
+.tk-blockbtn { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 2px dashed #d9cbb0; border-radius: 6px; background: none; cursor: pointer; font: inherit; text-align: left; }
+.tk-blockbtn .tk-tape { position: relative; right: auto; top: auto; width: auto; padding: 3px 12px; transform: rotate(-2deg); opacity: .35; filter: grayscale(1); transition: opacity .15s, transform .15s; }
+.tk-blockbtn small { color: var(--ink-2); font-size: 12.5px; }
+.tk-blockbtn.is-on { border-color: var(--red); }
+.tk-blockbtn.is-on .tk-tape { opacity: 1; filter: none; transform: rotate(-4deg) scale(1.04); }
+.tk-fly { position: fixed; right: 60px; top: 40px; z-index: 95; width: 40px; height: 40px; color: var(--enamel); animation: tk-fly .85s ease-in forwards; }
+.tk-fly svg { width: 40px; height: 40px; }
+@keyframes tk-fly { from { transform: translate(-400px, 400px) rotate(-20deg); opacity: 1; } to { transform: translate(0, 0) rotate(10deg) scale(.4); opacity: 0; } }
+[data-device="phone"] .tk-kindc { flex-direction: column; text-align: center; padding: 6px; }
+[data-device="phone"] .tk-kindc b { font-size: 13.5px; }
+@media (prefers-reduced-motion: reduce) { .tk-fly { animation: none; } .tk-kindc, .tk-blockbtn .tk-tape { transition: none; } }
+/* ---------------- Sin permiso (V3.noPermission, V3.lostPermission): la puerta con llave y el anotador */
+/* ---------------------------------------------------------------- La puerta con llave */
+.np-wrap { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; gap: 56px; }
+.np-door { position: relative; width: 300px; height: 520px; flex: none; }
+.np-frame { position: absolute; inset: 0; border-radius: 6px 6px 0 0; background: var(--wood-4); box-shadow: inset 0 0 0 4px var(--wood-5), 0 10px 24px rgba(40,20,5,.35); }
+.np-leaf { position: absolute; left: 16px; right: 16px; top: 16px; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1.6fr; gap: 16px; padding: 22px 20px; background: linear-gradient(90deg, var(--wood-2), #b77e48); box-shadow: inset 0 0 0 2px rgba(0,0,0,.15); transform-origin: left; }
+.np-leaf i { border-radius: 3px; box-shadow: inset 2px 2px 0 rgba(0,0,0,.18), inset -2px -2px 0 rgba(255,255,255,.18); }
+.np-knob { position: absolute; right: 34px; top: 56%; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f1d88f, var(--brass-2)); box-shadow: 0 2px 3px rgba(0,0,0,.4); }
+.np-lock { position: absolute; right: 18px; top: calc(56% + 14px); width: 56px; transform-origin: 50% 0; animation: np-swing 2.8s ease-in-out infinite; }
+.np-lock svg { width: 56px; height: 66px; }
+@keyframes np-swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.np-sign { position: absolute; left: 40px; right: 40px; top: 110px; padding: 14px 12px; text-align: center; background: var(--paper); border-radius: 4px; box-shadow: 0 6px 12px rgba(0,0,0,.35); transform: rotate(-3deg); transform-origin: 50% -40px; }
+.np-sign b { display: block; font-size: 26px; line-height: 1.05; color: var(--red-2); }
+.np-sign span { font-size: 15px; }
+.np-cords { position: absolute; left: 50%; top: -46px; width: 2px; height: 46px; background: #3b2412; }
+.np-cords::before { content: ""; position: absolute; left: -5px; top: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--steel-2); }
+.np-pad { position: relative; width: 470px; flex: none; display: flex; flex-direction: column; gap: 14px; }
+.np-spiral { height: 16px; margin: 0 20px -14px; position: relative; z-index: 2; background: radial-gradient(circle at 50% 50%, transparent 3px, var(--steel-2) 3.5px, var(--steel) 5px, transparent 5.5px) 0 0 / 20px 16px repeat-x; }
+.np-page { position: relative; padding: 22px 24px 18px; background: repeating-linear-gradient(180deg, var(--paper) 0 27px, #d8e4ef 27px 28px); border-radius: 4px; box-shadow: var(--shadow-2); }
+.np-page h4 { margin: 12px 0 6px; font-family: var(--f-hand); font-weight: 400; font-size: 17px; color: var(--ink-2); }
+.np-miss { margin: 0; font-size: 18px; }
+.np-what { margin: 6px 0 0; display: flex; gap: 8px; align-items: flex-start; color: var(--ink-2); font-size: 14px; }
+.np-what svg { width: 18px; height: 18px; flex: none; }
+.np-rings { display: flex; flex-direction: column; gap: 6px; }
+.np-ring { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.np-faces { display: inline-flex; align-items: center; gap: 4px; }
+.np-faces small { font-size: 12px; margin-right: 6px; }
+.np-givers { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.np-givers small { flex-basis: 100%; color: var(--ink-2); font-size: 12.5px; }
+.np-giver { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.np-mine { display: flex; gap: 6px; flex-wrap: wrap; }
+.np-btns { display: flex; gap: 10px; }
+.np-btns .btn.main { flex: 1; }
+.np-tear { position: absolute; left: 0; right: 0; top: 30px; pointer-events: none; animation: np-tear .85s ease-in forwards; }
+@keyframes np-tear { 0% { transform: none; opacity: 1; } 30% { transform: rotate(-4deg) translate(-10px, 6px); } 100% { transform: rotate(-18deg) translate(-160px, 220px); opacity: 0; } }
+.np-asif { position: absolute; left: 0; top: 0; font-size: 12px; padding: 3px 8px; border-radius: 10px; background: rgba(0,0,0,.08); color: var(--ink-2); }
+.np-door.closing .np-leaf { animation: np-close .7s cubic-bezier(.5,1.4,.5,1); }
+@keyframes np-close { from { transform: perspective(800px) rotateY(-50deg); } to { transform: none; } }
+.np-fuse { position: relative; height: 26px; display: flex; align-items: center; gap: 10px; }
+.np-fuse-cord { flex: 1; height: 4px; border-radius: 2px; background: repeating-linear-gradient(90deg, #8d6a1f 0 6px, #5e3a1c 6px 9px); transform-origin: left; animation: np-burn 5s linear forwards; }
+.np-spark { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle, #fff6a8, #ff8a3c 60%, transparent 70%); }
+.np-fuse small { font-size: 13px; color: var(--ink-2); flex: none; }
+@keyframes np-burn { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+[data-device="phone"] .np-wrap { display: block; height: auto; padding-bottom: 8px; }
+[data-device="phone"] .np-door { width: 200px; height: 250px; margin: 6px auto 18px; }
+[data-device="phone"] .np-leaf { padding: 12px; gap: 8px; }
+[data-device="phone"] .np-sign { left: 14px; right: 14px; top: 56px; padding: 10px 8px; }
+[data-device="phone"] .np-sign b { font-size: 21px; }
+[data-device="phone"] .np-sign span { font-size: 13.5px; }
+@media (prefers-reduced-motion: reduce) { .np-lock, .np-tear, .np-door.closing .np-leaf, .np-fuse-cord { animation: none !important; } }
+/* ---------------- El gafete de una persona (V3.gafete), el llaverito de un rol (V3.roleTag) y preguntar (V3.confirm) */
+/* El gafete */
+.a-gaf { width: 34px; height: 46px; flex: none; transform-origin: 50% 0; }
+.a-gaf.sm { width: 24px; height: 32px; }
+.a-gaf.lg { width: 60px; height: 80px; }
+.a-gaf.xl { width: 78px; height: 104px; }
+
+/* El llaverito de un rol: una chapita colgada de una argolla */
+.a-rtag { display: inline-flex; align-items: center; gap: 0; font-size: 12.5px; white-space: nowrap; }
+.a-rtag .ring { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid #8b949b; margin-right: -3px; position: relative; z-index: 1; background: transparent; }
+.a-rtag b { padding: 2px 8px 2px 9px; border-radius: 2px 9px 9px 2px; background: var(--rc); color: #fff; font: 700 12px var(--f-print); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1px 2px rgba(0,0,0,.3); }
+.a-rtag.off b { background: #b9b0a2; }
+
+/* Preguntar */
+.a-confirm { display: flex; gap: 14px; align-items: flex-start; }
+.a-confirm p { margin: 4px 0; }
+.a-big-ico { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #f3e8d2; color: var(--enamel-2); box-shadow: inset 0 2px 4px rgba(0,0,0,.15); }
+.a-big-ico .i { width: 30px; height: 30px; }
+
+/* ---------------- El ambiente de pruebas (00 · R10): la cinta de obra amarilla y negra y el cartel. No sigue el lenguaje visual a propósito */
+.test-tape i { position: fixed; z-index: 400; pointer-events: none; background: repeating-linear-gradient(-45deg, #f5c400 0 14px, #161616 14px 28px); }
+.test-tape .t, .test-tape .b { left: 0; right: 0; height: 8px; } .test-tape .t { top: 0; } .test-tape .b { bottom: 0; }
+.test-tape .l, .test-tape .r { top: 0; bottom: 0; width: 8px; } .test-tape .l { left: 0; } .test-tape .r { right: 0; }
+.test-sign { position: fixed; z-index: 401; left: 50%; top: 0; transform: translateX(-50%); padding: 2px 12px 3px; border-radius: 0 0 6px 6px; background: #161616; color: #f5c400; font: 700 12px/1.3 Arial, sans-serif; letter-spacing: .02em; pointer-events: none; white-space: nowrap; }
+/* El aumentador: el número salta un poco al cambiar */
+.stepper.bump input { animation: pop .2s var(--ease); }
+/* Sin permiso: el anotador en pausa mientras se lee */
+.np-pad.is-paused .np-spark { opacity: .35; }
+
+/* La copia del catálogo sin conexión (15 · pantalla 5): la etiqueta de cartón colgada */
+.copy-tag { position: fixed; z-index: 40; left: 50%; bottom: 14px; transform: translateX(-50%) rotate(-1deg); display: flex; align-items: center; gap: 10px;
+  max-width: calc(100vw - 24px); padding: 8px 12px 8px 26px; border-radius: 6px 14px 14px 6px; background: #e8d3a6; color: var(--ink); box-shadow: 0 3px 8px rgba(0,0,0,.28); font-size: 13.5px; }
+.copy-tag .copy-hole { position: absolute; left: 9px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--wall, #6b5a45); box-shadow: inset 0 1px 2px rgba(0,0,0,.5); }
+.copy-tag svg { width: 18px; height: 18px; flex: none; }
+.copy-tag small { display: block; color: var(--ink-2); }
+.copy-tag.old { background: #f2c94c; }
+[data-device="phone"] .copy-tag { bottom: 76px; font-size: 12.5px; }
+[data-device="phone"] .copy-tag .btn { white-space: normal; }

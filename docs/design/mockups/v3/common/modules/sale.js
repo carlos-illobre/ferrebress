@@ -82,6 +82,7 @@
       '<div id="last"></div>' +
       '<div class="pay-zone"><button class="btn main register-key" id="charge" data-key="C"><span class="rk-l">Cobrar</span><span class="rk-t num" id="rk-total"></span></button></div></section>');
     m.appendChild(pad); m.appendChild(tk); m.appendChild(side);
+    if (V3.C3 && V3.C3.photoSearch) V3.C3.photoSearch.attach($("#q", pad), $(".gun-btn", pad));   // «Buscar con una foto», la cámara del catálogo
     var cj = V3.cajon(cajonGroups()); cj.classList.add("sale-cajon"); side.appendChild(cj);
     els.q = $("#q", m); els.results = $("#results", m); els.ticket = $("#ticket", m); els.client = $("#client", m); els.held = $("#held", m); els.last = $("#last", m);
     wireSearch(els.q, els.results);
@@ -119,7 +120,7 @@
     document.querySelector(".app").insertBefore(dock, document.querySelector(".plan"));
     els.ticket = $("#ticket", m); els.client = $("#client", m); els.last = $("#last", m); els.held = null;
     $(".gun-btn", dock).onclick = scan;
-    $(".cam-btn", dock).onclick = function () { V3.note("«Buscar con una foto» lo dibuja el bloque del catálogo."); };
+    $(".cam-btn", dock).onclick = photoSearch;
     $("#phq", dock).onclick = phoneSearch;
     $("#charge", dock).onclick = charge;
   }
@@ -132,7 +133,7 @@
       { label: "No llevó", icon: "x", sub: "Anotar lo que buscaba y no había", onClick: notTaken, letter: "N" },
       { label: "Vaciar la venta", icon: "trash", onClick: empty, letter: "V" }] },
     { title: "El cliente", items: [
-      { label: "Cobrar cuenta", icon: "book", perm: "Cobrar cuentas corrientes", needsNet: true, onClick: function () { V3.note("«Cobrar cuenta» lo dibuja el bloque de clientes."); }, letter: "C" },
+      { label: "Cobrar cuenta", icon: "book", perm: "Cobrar cuentas corrientes", needsNet: true, onClick: collectAccount, letter: "C" },
       { label: "Sacar el cliente", icon: "person", onClick: function () { sale.client = null; draw(); }, letter: "S" }] }];
     if (PH) g[0].items.unshift({ label: "Dejar en espera", icon: "spike", onClick: hold, letter: "E" }, { label: "Pasar a la caja", icon: "computer", sub: "La cobra la computadora del mostrador", onClick: passToRegister, letter: "P" });
     return g;
@@ -171,7 +172,7 @@
       var unit = p ? p.unit : "un.", amount = l.price == null ? null : l.price * l.qty;
       var front = '<div class="tl">' + (PH ? "" : '<span class="thumb sm">' + (p && D.photoSrc(p) ? '<img src="' + D.photoSrc(p) + '" alt="">' : icon("box")) + "</span>") +
         '<div class="tl-d"><b>' + esc(desc(l)) + "</b>" +
-        '<div class="tl-q">' + (PH ? "" : '<button class="qk" data-dq="-1" title="Uno menos">' + icon("minus") + "</button>") + '<span class="q num">' + V3.qty(l.qty, unit) + "</span>" + (PH ? "" : '<button class="qk" data-dq="1" title="Uno más">' + icon("plus") + "</button>") +
+        '<div class="tl-q' + (PH ? "" : " stepper sm") + '">' + (PH ? "" : '<button class="qk" data-dq="-1" title="Uno menos">' + icon("minus") + "</button>") + '<span class="q num">' + V3.qty(l.qty, unit) + "</span>" + (PH ? "" : '<button class="qk" data-dq="1" title="Uno más">' + icon("plus") + "</button>") +
         '<span class="x">×</span><span class="num">' + (l.price == null ? "—" : money(l.price)) + "</span></div>" +
         (marks.length ? '<div class="tl-m">' + marks.join("") + "</div>" : "") +
         (l.disc ? '<div class="tl-disc">Descuento ' + l.disc + " %: − " + money(Math.round(amount * l.disc / 100)) + "</div>" : "") + "</div>" +
@@ -179,7 +180,7 @@
       var acts = [
         { label: "Volver al precio calculado", icon: "undo", onClick: function () { l.price = p.p; l.manual = false; draw(l.key); } },
         { label: "Cambiar el margen", icon: "percent", perm: "Cambiar márgenes", onClick: function () { V3.note("Acá se abre el margen del producto (como en su ficha)."); } },
-        { label: "Tomar un pedido de cliente", icon: "note", onClick: function () { V3.note("«Tomar un pedido» lo dibuja el bloque de Vender."); } }];
+        { label: "Tomar un pedido de cliente", icon: "note", onClick: function () { takeOrder(p); } }];
       if (PH) acts = [{ label: "Cantidad", icon: "plus", onClick: function () { qtySheet(l); } }, { label: "Precio a mano", icon: "pencil", perm: "Poner precio a mano", onClick: function () { priceSheet(l); } },
         { label: "Descuento", icon: "percent", onClick: function () { discount(l); } }, { label: "Quitar", icon: "trash", tone: "red", onClick: function () { sale.remove(l.key); } }].concat(acts);
       else acts.push({ label: "Quitar", icon: "trash", tone: "red", onClick: function () { sale.remove(l.key); } });
@@ -228,7 +229,7 @@
       var front = '<div class="res-in"><span class="thumb">' + (D.photoSrc(p) ? '<img src="' + D.photoSrc(p) + '" alt="">' : icon(p.kind === "service" ? "wrench" : "box")) + "</span>" +
         '<div class="res-d"><b>' + esc(p.desc) + "</b><small>" + esc(p.brand) + (D.sector(p.sector) ? " · " + esc(D.sector(p.sector).name) : "") + '</small><span class="res-st' + (p.low ? " low" : "") + '">' + st + (p.reserved ? " · " + p.reserved + " apartados" : "") + "</span></div>" +
         '<span class="tag' + (p.p == null ? " gray" : "") + '"><span class="hand">' + (p.p == null ? "sin precio" : money(p.p)) + "</span></span></div>";
-      var row = V3.flipRow(front, [{ label: "Tomar un pedido de cliente", icon: "note", onClick: function () { V3.note("«Tomar un pedido» lo dibuja el bloque de Vender."); } }], { cls: "res", backTitle: p.desc });
+      var row = V3.flipRow(front, [{ label: "Tomar un pedido de cliente", icon: "note", onClick: function () { takeOrder(p); } }], { cls: "res", backTitle: p.desc });
       row.setAttribute("data-pid", p.id);
       row.addEventListener("click", function (e) { if (!e.target.closest("button")) addFromResult(row); });
       w.replaceWith(row);
@@ -297,14 +298,35 @@
   }
 
   /* ---------------- El cliente (13 · pick-customer, en esta pantalla) ---------------- */
-  function pickClient() {
+  function pickClient(then) {
     var list = D.CUSTOMERS.slice(0, 6);
     var s = V3.sheet({ title: "¿Para quién es?", width: 520, body: '<label class="field">' + icon("search") + '<input placeholder="Nombre, teléfono o CUIT" data-autofocus></label><div class="pick-list">' + list.map(function (c, i) {
       return '<button class="pick-c card" data-c="' + c.id + '"><b>' + esc(c.name) + "</b><small>" + esc(c.phone || "sin teléfono") + (c.debt ? " · debe " + money(c.debt) : "") + "</small>" + (c.late ? '<span class="mark">Atrasado</span>' : "") + "</button>";
     }).join("") + "</div>", foot: '<button class="btn" data-new>' + icon("plus") + "Dar de alta rápido</button>" });
     V3.markList($(".pick-list", s.el), ".pick-c");
     $$("[data-c]", s.el).forEach(function (b) { b.onclick = function () { sale.client = D.customer(b.getAttribute("data-c")); s.close(); draw(); }; });
-    $("[data-new]", s.el).onclick = function () { s.close(); V3.note("El alta rápida la dibuja el bloque de clientes."); };
+    $("[data-new]", s.el).onclick = function () {
+      s.close();
+      V3.newCustomer({ quick: true, onSaved: function (c) { sale.client = { id: c.id, name: c.name, phone: c.phone, debt: 0 }; draw(); if (then) then(); },
+        onPick: function (c) { sale.client = D.customer(c.id) || { id: c.id, name: c.name, phone: c.phone }; draw(); if (then) then(); }, onUndo: function () { sale.client = null; draw(); } });
+    };
+    $$("[data-c]", s.el).forEach(function (b) { b.addEventListener("click", function () { if (then) setTimeout(then, 250); }); });
+  }
+
+  /* «Cobrar cuenta» (13 · pantalla 4): la del cliente de la venta; sin cliente, primero se elige */
+  function collectAccount() {
+    if (!sale.client) { V3.note("¿De quién es la cuenta? Elegí el cliente."); pickClient(collectAccount); return; }
+    var c = V3.E && V3.E.cust(sale.client.id);
+    if (!c || !c.debt) { V3.note(esc(sale.client.name) + " no debe nada."); return; }
+    V3.openCollect({ client: c, backLabel: "Volver a la venta", onPaid: function () { draw(); } });
+  }
+  /* «Tomar un pedido de cliente» del producto que se mira (10 · R18.1): el talonario de encargos, en Pedidos de clientes */
+  function takeOrder(p) { V3.go("customer-orders", { "case": "take", p: p.id }); }
+  /* «Buscar con una foto» (07 · pantalla 7): la cámara del catálogo, que escribe en el buscador */
+  function photoSearch() {
+    var C3 = V3.C3; if (!C3 || !C3.photoSearch) return;
+    if (PH) { phoneSearch(); var inp = $(".ph-search-sheet input"); C3.photoSearch.open(inp, inp); }
+    else C3.photoSearch.open(els.q || $("#q"), $(".gun-btn"));
   }
 
   /* ---------------- El pinche: dejar en espera y retomar (10 · R2.11) ---------------- */

@@ -124,7 +124,7 @@
         (g.sid ? '<button class="btn main tb-tear" data-key="A"' + (on.length ? "" : " disabled") + ">" + icon("list") + (PH ? "Armar pedido" : "Armar el pedido") + "</button>" : '<span class="muted small">Sin proveedor no se arma pedido.</span>');
       var b = $(".tb-tear", f); if (b) b.onclick = function () {
         var sh = $("#sheet", main); sh.classList.add("tb-torn");
-        setTimeout(function () { V3.goWith("purchase-order", { id: "new", sid: g.sid }); }, 520);
+        setTimeout(function () { V3.go("purchase-order", { id: "new", sid: g.sid }); }, 520);
       };
     }
     function removeRow(r) {
@@ -167,7 +167,7 @@
         var cj = V3.cajon([{ title: "Por estado", items: Object.keys(DD.STATES).map(function (k) { return { label: DD.STATES[k].name, icon: "list", onClick: function () { st.state = st.state === k ? null : k; draw(); } }; }) },
           { title: "Más filtros", items: [{ label: "Atrasados", icon: "clock", onClick: function () { st.late = !st.late; draw(); } }, { label: "Por proveedor", icon: "truck", onClick: pickSup }, { label: "Sacar los filtros", icon: "x", onClick: clear }] }]);
         $(".po-head .d-title", m).appendChild(cj);
-        $("[data-new]", m).onclick = function () { V3.goWith("purchase-order", { id: "new" }); };
+        $("[data-new]", m).onclick = function () { V3.go("purchase-order", { id: "new" }); };
         var bw = $("[data-w]", m); if (bw) bw.onclick = function () { st.waiting = !st.waiting; draw(); };
         var bl = $("[data-l]", m); if (bl) bl.onclick = function () { st.late = !st.late; draw(); };
         var q = $("#oq", m); if (q) q.addEventListener("input", function () { st.q = q.value; draw(); });
@@ -198,7 +198,7 @@
         html += '<div class="po-line"><span class="rope"></span>' + L.slice(i, i + per).map(function (o, j) { return sheet(o, i + j); }).join("") + "</div>";
       }
       box.innerHTML = html;
-      $$(".po-sheet", box).forEach(function (b) { b.onclick = function () { V3.goWith("purchase-order", { id: b.getAttribute("data-id") }); }; });
+      $$(".po-sheet", box).forEach(function (b) { b.onclick = function () { V3.go("purchase-order", { id: b.getAttribute("data-id") }); }; });
     }
     function sheet(o, i) {
       var S = DD.sup(o.sid), arrived = o.lines.filter(function (l) { return l[2] >= l[1]; }).length, isLate = late(o);
@@ -307,9 +307,9 @@
       var b;
       if ((b = $("[data-send]", side))) b.onclick = sendSheet;
       if ((b = $("[data-resend]", side))) b.onclick = sendSheet;
-      if ((b = $("[data-recv]", side))) b.onclick = function () { V3.goWith("receive-goods", { order: o.id }); };
+      if ((b = $("[data-recv]", side))) b.onclick = function () { V3.go("receive-goods", { order: o.id }); };
       if ((b = $("[data-scan]", side))) b.onclick = function () { V3.scanner({ continuous: true, onRead: function (code) { var p = D.BARCODES[code]; if (p) addProduct(p); else V3.note("Ningún producto tiene el código " + code + "."); } }); };
-      $$("[data-go-p]", side).forEach(function (x) { x.onclick = function () { V3.goWith("purchase", { id: x.getAttribute("data-go-p") }); }; });
+      $$("[data-go-p]", side).forEach(function (x) { x.onclick = function () { V3.go("purchase", { id: x.getAttribute("data-go-p") }); }; });
       var aq = $("#addq", side); if (aq) aq.addEventListener("input", function () {
         var f = $("#found", side), L = aq.value.trim() ? D.search(aq.value).filter(function (p) { return !p.kind && (p.s || []).some(function (x) { return x.sid === o.sid; }); }).slice(0, 4) : [];
         f.innerHTML = L.map(function (p) { return '<button class="od-hit" data-pid="' + p.id + '">' + DD.thumb(p) + "<span>" + esc(p.desc) + "</span>" + icon("plus") + "</button>"; }).join("") || (aq.value.trim() ? '<small class="muted">' + esc(S.name) + " no vende nada así.</small>" : "");

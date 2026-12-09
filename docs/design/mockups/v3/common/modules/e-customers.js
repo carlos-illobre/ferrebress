@@ -64,7 +64,7 @@
     els.q.addEventListener("input", function () { st.q = els.q.value.trim(); drawCards(); });
     $$("[data-k]", m).forEach(function (b) { b.onclick = function () { turn(+b.getAttribute("data-k")); }; });
     V3.markList(els.cards, ".e-strip", { onMark: function (b) { pick(b.getAttribute("data-c"), true); }, onEnter: function (b) { E.openCust(b.getAttribute("data-c")); }, enterWithText: true });
-    document.addEventListener("keydown", function (e) { if (e.altKey && (e.key === "c" || e.key === "C")) { var c = st.pick && E.cust(st.pick); if (c && c.debt && COLLECT) { e.preventDefault(); collect(c); } } });
+    document.addEventListener("keydown", function (e) { if (e.altKey && (e.code === "KeyC" || e.key === "c" || e.key === "C")) { var c = st.pick && E.cust(st.pick); if (c && c.debt && COLLECT) { e.preventDefault(); collect(c); } } });
   }
   function phone(m) {
     m.innerHTML = '<div id="e-top"></div><div class="e-ph-row"><label class="field e-ph-qf">' + icon("search") + '<input id="e-cq" placeholder="Nombre, teléfono o CUIT" value="' + esc(st.q) + '"></label></div><div id="e-sws"></div><div id="e-pi"></div><div class="e-rolo-cards" id="e-cards"></div>';

@@ -1,6 +1,5 @@
 /* Bloque C · La base del bloque: la cajonera (Catálogo) y las listas de los proveedores.
-   Lo que usan todas las pantallas del bloque: sumar sus ids a lo que está hecho (V3_READY), ir a una pantalla
-   con algo elegido (?sup=, ?p=, ?list=), los casos propios de una pantalla que no es del bloque (?cx=) y los
+   Lo que usan todas las pantallas del bloque: los
    datos de ejemplo que el kit no trae (las sugerencias de duplicados, los ítems libres, el detalle de una
    lista, la historia de un producto, las ofertas y lo conversado con la IA).
    Se carga después de kit.js. */
@@ -10,40 +9,10 @@
   var C3 = V3.C3 = {};
   var Q = new URLSearchParams(location.search);
 
-  /* ---------------- Las pantallas del bloque C que ya están ---------------- */
-  var MINE = ["duplicates", "free-items", "price-lists", "price-list-review", "supplier", "own-list"];
-  window.V3_READY = window.V3_READY || [];
-  MINE.forEach(function (id) { if (window.V3_READY.indexOf(id) < 0) window.V3_READY.push(id); });
-
-  /* Ir a una pantalla con algo elegido: lo de siempre (quién, conexión, vínculo) más lo que se le pasa */
-  C3.goWith = function (id, extra) {
-    if (window.V3_READY.indexOf(id) < 0) { V3.go(id); return; }
-    var p = new URLSearchParams(V3.carry().replace(/^\?/, ""));
-    Object.keys(extra || {}).forEach(function (k) { if (extra[k] != null) p.set(k, extra[k]); });
-    var s = p.toString();
-    location.href = "../" + id + "/index.html" + (s ? "?" + s : "");
-  };
-  C3.param = function (k) { return Q.get(k); };
-  /* Un toque en [data-gowith="supplier" data-sup="bul"] lleva con lo elegido */
-  document.addEventListener("click", function (e) {
-    var t = e.target.closest("[data-gowith]"); if (!t) return;
-    e.preventDefault(); e.stopPropagation();
-    var x = {}; ["sup", "p", "list"].forEach(function (k) { if (t.getAttribute("data-" + k)) x[k] = t.getAttribute("data-" + k); });
-    C3.goWith(t.getAttribute("data-gowith"), x);
-  }, true);
-
-  /* Los casos de una pantalla piloto que el bloque C le suma (Productos): una tanda más en el panel «Estados» */
-  C3.extraCases = function (title, list) {
-    var cur = Q.get("cx") || "";
-    new MutationObserver(function () {
-      var p = document.querySelector(".mock-panel"); if (!p || p.querySelector(".c-cases")) return;
-      var fs = V3.h('<fieldset class="c-cases"><legend>' + esc(title) + '</legend><div class="opts">' + [["", "Nada"]].concat(list).map(function (o) {
-        return '<button class="opt' + (cur === o[0] ? " on" : "") + '" data-cx="' + o[0] + '">' + esc(o[1]) + "</button>"; }).join("") + "</div></fieldset>");
-      p.appendChild(fs);
-      V3.$$("[data-cx]", fs).forEach(function (b) { b.onclick = function () { var q = new URLSearchParams(location.search); var v = b.getAttribute("data-cx"); if (v) q.set("cx", v); else q.delete("cx"); location.search = q.toString() ? "?" + q.toString() : ""; }; });
-    }).observe(document.body, { childList: true });
-    return cur;
-  };
+  /* Ir con algo elegido (?sup=, ?p=, ?list=) y los casos que el bloque suma a Productos (?cx=) son del kit:
+     V3.go(id, params), V3.param(k), [data-gowith] y V3.extraCases. */
+  C3.param = V3.param;
+  C3.extraCases = V3.extraCases;
 
   /* ---------------- Lo que se repite ---------------- */
   C3.sup = function (sid) { return CAT.SUP[sid]; };
@@ -51,10 +20,7 @@
   C3.raw = function (id) { return CAT.PROD[id]; };
   C3.listOf = function (pid) { var r = CAT.PROD[pid]; return r && r.s && r.s[0] ? CAT.list(r.s[0].list) : null; };
   C3.stockTxt = function (p) { if (p.kind) return "—"; return p.stock == null ? "sin contar" : V3.qty(p.stock, p.unit); };
-  C3.thumb = function (p, cls) {
-    var src = D.photoSrc(p);
-    return '<span class="thumb ' + (cls || "") + (src ? "" : " empty") + '">' + (src ? '<img src="' + src + '" alt="">' : icon(p.kind === "service" ? "wrench" : "camera")) + "</span>";
-  };
+  C3.thumb = function (p, cls) { return D.thumb(p, cls); };   // la del kit (data.js)
   C3.price = function (p) { return p.p != null ? V3.money(p.p) : p.noCost ? "sin costo" : "sin precio"; };
   C3.pct = function (n) { return String(Math.round(n * 10) / 10).replace(".", ","); };
   C3.needNetSign = function (main, text) {
@@ -105,12 +71,7 @@
         '<text x="100" y="66" text-anchor="middle" font-family="monospace" font-weight="700" font-size="9" letter-spacing="4" fill="#6b4f14">LISTAS</text>', "c-art slot");
     },
     /* Un sobre de lista (en espera, roto, con pregunta) */
-    envelope: function (tone) {
-      var fill = tone === "bad" ? "#ffd9cc" : tone === "ask" ? "#fff3c4" : "#e3ecf9";
-      var torn = tone === "bad" ? '<path d="M44 8l-5 7 6 4-4 7" fill="none" stroke="#c23b22" stroke-width="2.2"/>' : "";
-      return svg("0 0 64 44", '<rect x="3" y="5" width="58" height="36" rx="3" fill="' + fill + '" stroke="' + INK + '" stroke-width="1.6"/><path d="M3 8l29 19 29-19" fill="none" stroke="' + INK + '" stroke-width="1.6"/>' +
-        '<rect x="46" y="9" width="10" height="11" fill="#fff" stroke="' + INK + '" stroke-width="1"/><path d="M48 12h6M48 15h6" stroke="#c23b22"/>' + torn, "c-art env " + (tone || ""));
-    },
+    envelope: function (tone) { return V3.art.envelope({ tone: tone || "blue", cls: "c-art env" }); },   // el sobre del kit
     /* La etiquetadora: aplicar una lista */
     labelGun: function () {
       return svg("0 0 140 90", '<path d="M18 22h78l14 14v16H58l-10 34H26l8-34H18z" fill="#e8e3d6" stroke="' + INK + '" stroke-width="2"/>' +

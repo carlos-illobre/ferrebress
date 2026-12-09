@@ -93,11 +93,7 @@
 .cmp-two .ct span { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
 .cmp-two .ct b { font-size: 30px; }
 .cmp-two .ct.vs { flex: none; justify-content: center; background: none; box-shadow: none; font-family: var(--f-body); color: var(--ink-3); }
-.big-stamp { align-self: center; display: inline-block; margin: 6px 0; padding: 6px 22px; border: 5px solid currentColor; border-radius: 10px; font: 700 36px var(--f-print); letter-spacing: .04em; transform: rotate(-4deg); color: var(--red-2); background: rgba(255,255,255,.35);
-  -webkit-mask: radial-gradient(circle at 30% 40%, #000 60%, rgba(0,0,0,.82) 61%) ; }
-.big-stamp.ok { color: var(--green-2); } .big-stamp.plus { color: #8a5a08; } .big-stamp.big { color: var(--red-2); }
-.big-stamp.hit { animation: stamp-hit .45s var(--ease-back) both; }
-@keyframes stamp-hit { 0% { transform: rotate(-4deg) scale(1.8); opacity: 0; } 60% { transform: rotate(-4deg) scale(.94); opacity: 1; } 100% { transform: rotate(-4deg) scale(1); } }
+.cmp-two ~ .big-stamp, .adj-done .big-stamp { align-self: center; margin: 6px 0; }   /* el sello grande es del kit (V3.bigStamp) */
 .postit { display: flex; flex-direction: column; gap: 4px; align-self: center; width: min(420px, 100%); padding: 10px 12px; background: #fff1a8; box-shadow: 0 4px 10px rgba(40,20,5,.2); transform: rotate(.8deg); }
 .postit span { font-weight: 700; font-size: 13px; color: var(--ink-2); }
 .postit textarea { border: 0; background: transparent; resize: none; font: 16px var(--f-body); outline: 0; background-image: linear-gradient(transparent 23px, rgba(42,33,25,.15) 24px); background-size: 100% 24px; line-height: 24px; }

@@ -6,21 +6,7 @@
 .e-dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; background: var(--pc); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); flex: none; vertical-align: -1px; }
 .flex { flex: 1; }
 
-/* El almanaque de taco */
-.e-cal { position: relative; display: inline-flex; flex-direction: column; align-items: center; width: 118px; padding: 16px 0 8px; border-radius: 4px 4px 6px 6px; background: #fffbf2;
-  box-shadow: 0 0 0 1px #d8c9ad, 0 3px 0 #e7dcc5, 0 5px 0 #d8c9ad, 0 7px 0 #e7dcc5, 0 9px 0 #cdbd9f, 0 12px 14px rgba(40,20,5,.3); transform-origin: 50% 0; }
-.e-cal::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #d0452b, var(--red)); }
-.e-cal-rings { position: absolute; top: -7px; left: 0; right: 0; display: flex; justify-content: space-around; padding: 0 22px; }
-.e-cal-rings i { width: 9px; height: 16px; border-radius: 5px; background: linear-gradient(90deg, #6d757c, #d7dbde, #6d757c); }
-.e-cal-m { position: relative; color: #fff; font: 700 12px var(--f-print); text-transform: uppercase; letter-spacing: .2em; margin-top: -9px; }
-.e-cal-n { font: 700 62px/1 var(--f-print); color: var(--ink); margin-top: 8px; }
-.e-cal-w { font: 400 19px/1 var(--f-hand); color: var(--red-2); text-transform: capitalize; }
-.e-cal.sm { width: 74px; padding: 12px 0 5px; }
-.e-cal.sm::before { height: 22px; }
-.e-cal.sm .e-cal-m { font-size: 9px; margin-top: -7px; letter-spacing: .1em; }
-.e-cal.sm .e-cal-n { font-size: 32px; margin-top: 6px; }
-.e-cal.sm .e-cal-w { font-size: 13px; }
-.e-cal.tear { animation: e-tear .32s ease-in forwards; }
+.cal-pad.tear { animation: e-tear .32s ease-in forwards; }
 @keyframes e-tear { to { transform: rotate(-24deg) translate(-30px, 60px); opacity: 0; } }
 
 /* El sello de la copia (15 · pantalla 5) */
@@ -108,8 +94,8 @@
 [data-device="desktop"] .e-sales { display: grid; grid-template-columns: 262px 1fr 430px; gap: 20px; height: 100%; }
 .e-left { display: flex; flex-direction: column; gap: 16px; min-height: 0; align-items: stretch; }
 .e-daybtn { display: flex; align-items: center; gap: 12px; border: 0; padding: 8px 4px 12px; background: transparent; text-align: left; }
-.e-daybtn:not(.fixed):hover .e-cal { transform: rotate(-2deg); }
-.e-daybtn .e-cal { transition: transform .2s var(--ease); }
+.e-daybtn:not(.fixed):hover .cal-pad { transform: rotate(-2deg); }
+.e-daybtn .cal-pad { transition: transform .2s var(--ease); }
 .e-day-cap b { display: block; font: 400 26px/1 var(--f-hand); }
 .e-day-cap small { display: block; font-size: 12px; color: var(--ink-2); margin-top: 4px; }
 .e-daybtn.fixed { cursor: default; }
@@ -194,7 +180,7 @@
 .e-hist.void { border-color: var(--red); background: #ffe9e2; margin-top: 10px; }
 .e-hist-t { font: 700 11px var(--f-print); color: var(--ink-2); }
 .e-todo { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin-top: 10px; padding: 8px 10px; border-radius: 4px; background: #fff0cc; font-family: var(--f-body); font-size: 13px; color: #7a4d05; }
-.e-void-stamp { position: absolute; z-index: 4; right: 20px; top: 70px; padding: 4px 14px; border: 5px solid var(--red); border-radius: 6px; color: var(--red); font: 700 40px var(--f-print); letter-spacing: .1em; transform: rotate(-16deg); opacity: .82; pointer-events: none; mix-blend-mode: multiply; }
+.e-void-stamp { position: absolute; z-index: 4; right: 20px; top: 70px; transform: rotate(-16deg); opacity: .82; pointer-events: none; }   /* el sello es el del kit (.big-stamp); acá, dónde va */
 .e-void-stamp.anim-stamp { animation: e-stamp .35s var(--ease-back); }
 @keyframes e-stamp { from { transform: rotate(-16deg) scale(2.2); opacity: 0; } }
 .e-open-acts { display: flex; gap: 10px; justify-content: flex-end; flex: none; }
@@ -206,8 +192,8 @@
 /* El día: las hojas arrancadas */
 .e-days { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; padding: 10px 0 14px; }
 .e-dpage { display: flex; flex-direction: column; align-items: center; gap: 8px; border: 0; padding: 10px 6px 4px; background: transparent; border-radius: 8px; }
-.e-dpage:hover .e-cal { transform: rotate(-4deg) translateY(-3px); }
-.e-dpage .e-cal { transition: transform .15s; }
+.e-dpage:hover .cal-pad { transform: rotate(-4deg) translateY(-3px); }
+.e-dpage .cal-pad { transition: transform .15s; }
 .e-dpage.on { background: #fff3c4; }
 .e-dpage small { font-weight: 700; color: var(--ink-2); min-height: 16px; }
 .e-date { max-width: 380px; margin: 0 auto; }
@@ -395,7 +381,7 @@
 .e-qpaper .e-ol-d small, .e-qpaper .e-ol .num { font-family: var(--f-print); }
 .e-qvalid { display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 8px 10px; border-radius: 6px; background: #eef6e6; font-size: 13px; }
 .e-qvalid.vencido { background: #fff0cc; } .e-qvalid.convertido { background: #eef3fa; }
-.e-qvalid .e-cal.sm { flex: none; transform: scale(.8); transform-origin: 0 50%; margin-right: -12px; }
+.e-qvalid .cal-pad.sm { flex: none; transform: scale(.8); transform-origin: 0 50%; margin-right: -12px; }
 .e-qflip .face.front { background: #fffdf6; }
 .e-diffs { display: flex; flex-direction: column; gap: 6px; }
 .e-diff { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; background: #fff; box-shadow: 0 1px 3px rgba(40,20,5,.12); }
@@ -412,7 +398,6 @@
 [data-device="phone"] .e-qc { font-size: 16px; } [data-device="phone"] .e-qt { font-size: 16px; }
 [data-device="phone"] .e-qstamp { font-size: 12px; bottom: 26px; }
 [data-device="phone"] .e-cork { flex: none; }
-[data-device="phone"] .cabinet .more-drawer .label { font-size: 12px; padding: 3px 5px; }
 [data-device="phone"] .e-qstamp.big { font-size: 26px; top: 70px; }
 [data-device="phone"] .e-qpaper { padding: 14px 12px; }
 .e-ph-open .e-open-acts { display: flex; }

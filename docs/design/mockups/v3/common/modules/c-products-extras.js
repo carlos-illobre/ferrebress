@@ -51,7 +51,7 @@
     decorate();
     var inp = $("#q"), gun = $(".cat-head .gun-btn");
     if (inp && gun && C3.photoSearch) C3.photoSearch.attach(inp, gun);
-    var want = C3.param("p") || ({ history: "plugs", "history-empty": "mix", unmerge: "plugs", merge: "screws" })[cx];
+    var want = V3.param("p") || ({ history: "plugs", "history-empty": "mix", unmerge: "plugs", merge: "screws" })[cx];
     if (want) setTimeout(function () { var c = $('.fcard[data-id="' + want + '"]'); if (c) c.click(); }, 120);
     setTimeout(function () {
       if (cx === "history" || cx === "history-empty") C3.history(want);

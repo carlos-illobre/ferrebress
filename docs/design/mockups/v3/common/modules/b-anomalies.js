@@ -265,7 +265,7 @@
   function keys(e) {
     if (V3.hasLayer()) return;
     if (e.key === "Escape" && $(".b-thing.is-marked", main)) { e.preventDefault(); e.stopPropagation(); V3.mark(null); var sel = st.sel; draw(); V3.mark($('.b-slip[data-a="' + sel + '"]', main)); }
-    if (e.altKey && (e.key === "m" || e.key === "M")) {
+    if (e.altKey && (e.code === "KeyM" || e.key === "m" || e.key === "M")) {
       var mk = $(".b-slip.is-marked", main); if (mk && mk.getAttribute("data-a") !== st.sel) open(mk.getAttribute("data-a"));
     }
   }

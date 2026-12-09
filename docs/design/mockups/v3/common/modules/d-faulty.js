@@ -147,7 +147,7 @@
     $(".fy-go", box).onclick = function () {
       if (!label()) { inp.focus(); return; }
       var v = Number(String(inp.value).replace(",", "."));
-      if (st.how === "paid") { if (close) close(); V3.goWith("supplier-account", { nc: "1", faulty: f.id }); return; }
+      if (st.how === "paid") { if (close) close(); V3.go("supplier-account", { nc: "1", faulty: f.id }); return; }
       if (close) close();
       closeFaulty(f, v, st.how, ($("#fcn", box) || {}).value || "");
     };

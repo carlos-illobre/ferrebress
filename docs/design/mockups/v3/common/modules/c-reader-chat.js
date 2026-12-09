@@ -15,7 +15,7 @@
     var L = CAT.list(listId) || CAT.list("her-1207"), sup = CAT.SUP[L.sid];
     var msgs = (C3.CHAT[L.id] || []).slice();
     var can = V3.can("Chatear con la IA") && V3.can("Cargar listas");
-    var c = o.why || (C3.param("cx") || V3.S["case"] || "").replace("chat-", "");
+    var c = o.why || (V3.param("cx") || V3.S["case"] || "").replace("chat-", "");
     var off = OFF[c] || null;
     var open = msgs.some(function (m) { return m.ask; }) && L.status === "question";
     var answered = false;

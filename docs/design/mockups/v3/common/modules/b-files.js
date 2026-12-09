@@ -1,12 +1,12 @@
 /* list-files · Más → Administración → Archivos de listas (06 · pantalla 3, R10).
-   El archivero de metal: el cajón abierto, con una carpeta colgante por archivo, del más viejo (adelante) al más
-   nuevo (al fondo), cada una con la solapa de plástico del proveedor. Al costado, el frente del archivero con la
+   El archivero de metal: el cajón abierto, con una carpeta colgante por archivo, del más nuevo (adelante) al más
+   viejo (al fondo), cada una con la solapa de plástico del proveedor. Al costado, el frente del archivero con la
    regla de cuánto está lleno el cajón contra su tope («56,4 MB de 100 MB»). Del otro lado de cada carpeta (la
    esquina doblada), «Bajar» y «Borrar»; la que se borra se arruga y se va, con «Deshacer». */
 (function () {
   "use strict";
   var V3 = window.V3, VB = window.VB, icon = V3.icon, h = V3.h, $ = V3.$, $$ = V3.$$, esc = V3.esc, S = V3.S, PH = V3.device === "phone";
-  var ORDER = ["f2", "f3", "f1", "f4", "f5", "f6", "f7", "f8", "f9", "f10"];
+  var ORDER = ["f10", "f9", "f8", "f7", "f6", "f5", "f4", "f1", "f3", "f2"];
   var TABC = ["#f3d36b", "#9ed1c2", "#f2a98f", "#c9b6e4", "#b9d98f", "#a9cbe8", "#f6c3d6", "#f0b96a"];
   var main, files = VB.FILES.slice().sort(function (a, b) { return ORDER.indexOf(a.id) - ORDER.indexOf(b.id); });
   var MAX = VB.setting("store").value;
@@ -49,7 +49,7 @@
       box.innerHTML = '<div class="empty-hint"><span class="hand">No hay archivos guardados</span><span>Cuando alguien sube una lista en Catálogo → Listas, su archivo se guarda acá.</span></div>';
       return;
     }
-    box.appendChild(h('<div class="b-folders-head"><span>' + icon("clock") + "Del más viejo al más nuevo</span><span>" + files.length + " archivos</span></div>"));
+    box.appendChild(h('<div class="b-folders-head"><span>' + icon("clock") + "Del más nuevo al más viejo</span><span>" + files.length + " archivos</span></div>"));
     box.appendChild(list);
     files.forEach(function (f, i) {
       var stt = VB.STATUS[f.status], busy = f.status === "reading" || f.status === "applying";

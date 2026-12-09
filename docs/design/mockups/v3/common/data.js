@@ -304,8 +304,9 @@
   function thumb(p, cls) {
     var src = photoSrc(p);
     if (src) return '<span class="thumb ' + (cls || "") + '"><img src="' + src + '" alt=""></span>';
-    var ic = p.kind === "service" ? "wrench" : p.kind === "combo" ? "box-multiple" : "box";
-    return '<span class="thumb ' + (cls || "") + '"><i data-i="' + ic + '"></i></span>';
+    /* Sin foto: la cajita de cartón con el dibujo de lo que es (la misma en todas las pantallas) */
+    var ic = p.kind === "service" ? "wrench" : "box";
+    return '<span class="thumb empty ' + (cls || "") + '">' + window.V3.icon(ic) + "</span>";
   }
   /* «Así se calcula» (07 · R2.6): el costo × (1 + margen) × (1 + IVA), el precio sin redondear y el redondeo */
   function calc(p, margin) {
