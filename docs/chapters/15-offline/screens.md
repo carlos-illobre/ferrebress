@@ -2,7 +2,7 @@
 
 | # | Pantalla | Qué se tiene que poder hacer | Maqueta |
 |---|---|---|---|
-| 1 | La entrada del celular sin conexión | Entrar con la huella sin conexión y ver hasta cuándo se puede; ver por qué no, si no se puede | **Aprobada**: los estados «Sin conexión, con la huella» y «No se pudo confirmar» de `mockups/sign-in-phone-dark/final/`, sin las tres versiones del director (lo decidió Carlos). Sin conexión no hay «Entrando»: se pasa directo al marco |
+| 1 | La entrada del celular sin conexión | Entrar con la huella sin conexión y ver hasta cuándo se puede; ver por qué no, si no se puede | **Aprobada**: los estados «Sin conexión, con la huella» y «No se pudo confirmar» de [`mockups/v15/phone/sign-in/`](../../design/mockups/v15/phone/sign-in/), con la piel de la versión 1.5. Sin conexión no hay «Entrando»: se pasa directo al marco |
 | 2 | La opción en Configuración del celular | Prender y apagar «Trabajar sin conexión» (sin la huella vinculada, apagada y dice por qué) | La de Configuración, en el [capítulo 04](../04-device-settings/screens.md) |
 
 ## Etapa b: trabajar sin conexión
