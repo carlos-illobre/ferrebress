@@ -3219,6 +3219,125 @@
      "path": "mockups/v3/phone/own-list/index.html"
     }
    ]
+  },
+  {
+   "id": "v3-today-sales",
+   "title": "Ventas del día",
+   "module": "Versión 3 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/today-sales/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/today-sales/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-send-invoice",
+   "title": "Mandar la factura",
+   "module": "Versión 3 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/send-invoice/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/send-invoice/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-quotes",
+   "title": "Presupuestos",
+   "module": "Versión 3 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/quotes/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/quotes/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-customer-orders",
+   "title": "Pedidos de clientes",
+   "module": "Versión 3 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/customer-orders/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/customer-orders/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-customers",
+   "title": "Clientes",
+   "module": "Versión 3 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/customers/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/customers/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-customer",
+   "title": "La ficha del cliente",
+   "module": "Versión 3 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/customer/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/customer/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-to-remember",
+   "title": "Para recordar",
+   "module": "Versión 3 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/to-remember/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/to-remember/index.html"
+    }
+   ]
   }
  ]
 }
