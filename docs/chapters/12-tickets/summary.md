@@ -55,7 +55,8 @@ Reglas completas en [rules.md](rules.md).
 
 ### Las pantallas
 
-- **Más → Mejoras y errores:** «Mis avisos» y «Nuevo aviso»; con el permiso, «Todos», con filtros por
+- **Más → Mejoras y errores:** «Mis avisos» (vacía, una línea que dice desde dónde se avisa; el resto,
+  en «?») y «Nuevo aviso»; con el permiso, «Todos», con filtros por
   tipo, estado, persona y «Me frena el trabajo» (en el celular, en «Otras cosas», con los tres números a la
   vista), y «Errores sin aviso». La ficha muestra la captura,
   las fotos, los pasos, los mensajes y el estado.

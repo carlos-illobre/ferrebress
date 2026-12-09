@@ -16,8 +16,8 @@ otros dispositivos, cortar mi propio celular perdido y el nombre del dispositivo
   mes y año) y la opción cambiaría poco. Cada pantalla la muestra en el orden día, mes y año, larga
   o corta según el lugar, y dice «hoy» y «ayer» donde le sirve.
 - **El modo claro u oscuro** no es una preferencia de Configuración: es del dispositivo, no de la
-  persona, y se cambia con el sol y la luna siempre a la vista (00 · R11). «Volver a como viene» no
-  lo toca.
+  persona, y se cambia con el sol y la luna siempre a la vista (00 · R11). Lo único que hay de él en
+  Configuración es volver a como está el dispositivo, con «Volver a como viene» (R1.11).
 - **Cuánto guarda el dispositivo** se muestra solo con «Trabajar sin conexión» prendida (R5.6): sin
   la opción, el dispositivo no guarda nada del negocio (15 · R4.5).
 
@@ -56,8 +56,10 @@ otros dispositivos, cortar mi propio celular perdido y el nombre del dispositivo
   lo que pasa de verdad: si el sistema pide no animar, dice «En el acto», elija lo que elija la
   persona (R2.3).
 - **R1.11** **«Volver a como viene»** deja las animaciones prendidas y el formato de la hora en «24 horas»,
-  sin confirmación (se recupera eligiendo de nuevo). No toca «Trabajar sin conexión», que
-  tiene sus propias reglas (R5), ni instalar. Ya como viene, no aparece.
+  y el modo claro u oscuro otra vez como está el dispositivo, siguiendo al sistema (00 · R11.7), sin
+  confirmación (se recupera eligiendo de nuevo). El modo es del dispositivo, no de la persona: vuelve
+  para cualquiera que use ese dispositivo. No toca «Trabajar sin conexión», que tiene sus propias
+  reglas (R5), ni instalar. Ya como viene (también el modo, sin elegir), no aparece.
 
 ## 2. Animaciones
 
@@ -237,6 +239,10 @@ repite: lleva acá (02 · R5.1).
   «Trabajar sin conexión» sigue prendida y el botón desaparece.
 - **E34** **Dado** todo como viene, **cuando** se abre Configuración, **entonces** no está «Volver a como
   viene».
+- **E65** **Dado** las preferencias como vienen y el modo oscuro elegido con el sol y la luna en un
+  dispositivo con el sistema en claro, **cuando** se abre Configuración, **entonces** está «Volver a
+  como viene»; **cuando** se lo toca, **entonces** pasa a claro, sigue al sistema y el botón
+  desaparece.
 
 ### Animaciones
 

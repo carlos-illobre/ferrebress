@@ -22,13 +22,14 @@ Reglas completas en [rules.md](rules.md).
 - **Sesiones y huellas:** en la tarjeta de cada persona, con dispositivo, cómo y cuándo entró y
   último uso; «Cerrar», «Cerrar todas» (con confirmación) y «Quitar», que también cierra la sesión
   de ese celular; «Se perdió un celular» corta las
-  sesiones y la huella de un celular de un toque; los propios se manejan en Configuración, y la
+  sesiones y la huella de un celular de un toque (en el celular, una fila de una línea); los propios se manejan en Configuración, y la
   tarjeta propia lleva ahí en vez de repetirlos (R5).
 - **La auditoría:** cada cambio, con quién y a quién; los de roles, con lo que había y lo que quedó
   (R6).
 - **Roles y permisos:** cuatro permisos fijos (ver, administrar personas, cortar sesiones y huellas,
   administrar roles); roles armables con nombre y descripción (con una versión corta, la que se ve
-  en el celular), que se duplican y se borran solo si nadie los
+  en el celular, con la larga plegada debajo; la explicación de cada permiso, con su grupo abierto o
+  en su «?»), que se duplican y se borran solo si nadie los
   tiene; los permisos de los demás capítulos, cada uno en su grupo (Vender, Catálogo, Depósito,
   Compras, Clientes, Caja, Negocio, Mejoras y errores, Procesos, Sin conexión y Administración); al
   instalar, Administrador y Superadministrador, que reciben todo permiso nuevo, salvo «Cambiar la
@@ -38,7 +39,8 @@ Reglas completas en [rules.md](rules.md).
   incluye «Ver cómo va el negocio», «Ver costos» y «Ver la deuda con proveedores», y «Ajustar la
   caja», «Ver los cierres de caja»; cada persona activa tiene
   al menos un rol; el servidor controla cada pedido; lo que no se puede usar no aparece, y por la
-  dirección dice qué permiso falta; sin conexión, los últimos permisos conocidos; nadie actúa sobre
+  dirección dice qué permiso falta, con «Ir a…» y «Copiar el pedido» a la vista y quién lo tiene y
+  quién lo da en un desplegable cerrado; sin conexión, los últimos permisos conocidos; nadie actúa sobre
   quien tiene más permisos; solo cuenta como quien administra quien ya entró; la baja conserva los
   roles; los roles se buscan por nombre, descripción, permiso o persona, y cada uno se arma en su
   pantalla (datos, permisos y quiénes lo tienen) y se guarda todo junto con «Guardar rol», la acción

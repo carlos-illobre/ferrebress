@@ -14,7 +14,9 @@ reglas y pantallas aprobadas (etapa 1).
   proveedores» y «Cargar listas» (los dos últimos incluyen el primero); sin permiso se ven solo los
   datos de contacto de los proveedores; todo necesita conexión; cada dato se guarda al cambiarlo, con
   «Deshacer» (R1).
-- **Los proveedores:** nombre único, CUIT, vendedor, teléfono, correo y nota; darlo de baja quita su costo
+- **Los proveedores:** nombre único, CUIT, vendedor, teléfono, correo y nota (en la lista, el contacto
+  en una línea, con el correo y la nota más apagados; el motivo de «No se pudo leer», en una línea,
+  entero al pasar el mouse o al tocarlo); darlo de baja, desde el «…» de su pantalla, quita su costo
   de sus productos y da de baja los que solo traía él, después de ver cuántos y confirmar, sin
   «Deshacer»; se vuelve atrás con «Reactivar» (R2).
 - **Cómo cobra:** si sus precios incluyen IVA, sus descuentos (para todas las marcas o para
@@ -32,8 +34,8 @@ reglas y pantallas aprobadas (etapa 1).
   lector nuevo vale desde la planilla siguiente, sin reiniciar nada, y corre encerrado, con un tope por
   bloque; los de un programador llegan sin proveedor y quedan asociados al primero cuya lista se
   aplica, o al que se les elija en «Otras cosas» del lector, en Lectores (R5).
-- **Ver qué cambia y aplicar:** nada se guarda hasta aplicar; el resumen y el detalle con el costo
-  anterior y el nuevo; aparte, los costos que cambian más que un porcentaje; aplicar dice lo que va a
+- **Ver qué cambia y aplicar:** nada se guarda hasta aplicar; el resumen (el archivo y quién la subió
+  en una línea apagada; la variación promedio, en «?») y el detalle con el costo anterior y el nuevo; aparte, los costos que cambian más que un porcentaje; aplicar dice lo que va a
   pasar y avisa si da de baja demasiado; todo o nada; no se aplica dos veces ni se deshace; una lista
   más vieja que la última no se aplica (R6).
 - **Lo que hace una lista:** crea los productos nuevos (sin margen, «un.»), actualiza los que ya

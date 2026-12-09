@@ -234,8 +234,12 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   el saldo a favor devuelto, los ajustes y los anulados; los recuentos; el fondo que quedó y lo que
   se sacó; los medios electrónicos (R6.1); la comparación con el posnet y el banco; la nota; lo que
   llegó después del cierre (R7.4, R7.7); y los ajustes posteriores que lo corrigen. Lo esperado se abre en su cuenta (00 · R8.1).
+  Arriba, a la vista, van lo contado, lo esperado y la diferencia. Lo demás va en desplegables, cerrados
+  al abrir, salvo lo que pide algo, que se ve abierto: la comparación con el posnet y el banco
+  todavía sin hacer y los reintegros electrónicos sin el tilde de «hecho».
 - **R8.4** **Durante el día,** quien tiene «Ver los cierres de caja» ve en la caja abierta todos los
-  movimientos y cuánto efectivo debería haber, con su cuenta.
+  movimientos y cuánto efectivo debería haber, con su cuenta. Los totales de los medios electrónicos
+  hasta ahora van en un desplegable.
 - **R8.5** **El resumen del cierre** es un PDF con lo contado, lo esperado, la diferencia y su nota,
   el fondo que quedó, lo que se sacó, los totales por tipo de movimiento y los medios electrónicos.
   Se manda por WhatsApp con un toque, como la factura (10): se abre el WhatsApp del dispositivo con
@@ -298,16 +302,17 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   fechas. Los días son los del negocio, en su zona horaria (00 · R8.4). El período elegido vale para
   todas las pestañas hasta que se cambia; al abrir, es «este mes».
 - **R10.2** **Cada número se compara** con el período anterior y con el mismo período del año pasado:
-  muestra el importe de cada uno y cuánto subió o bajó, en porcentaje. Si no hay con qué comparar,
+  muestra el importe de cada uno y cuánto subió o bajó, en porcentaje. A la vista va la comparación
+  con el período anterior; la del año pasado se ve al tocar el número, en la computadora y en el
+  celular. Si no hay con qué comparar,
   dice «sin datos» en vez de un porcentaje. Un período que todavía no terminó se compara contra
   los mismos días del otro, no contra el período entero: un miércoles, «esta semana» se compara
   con el lunes a miércoles de la semana pasada; el día 12, «este mes», con los primeros 12 días
   del mes pasado y con los primeros 12 del mismo mes del año pasado. «Hoy» se compara con ayer y
   con el mismo día del año pasado hasta la misma hora, para que a media mañana no parezca una
   caída. Con «este año», el período anterior y el mismo del año pasado son el mismo, y va una sola
-  comparación. La comparación dice contra qué días y hasta qué hora es. En el celular, a la vista va
-  solo la comparación con el período anterior; la del mismo período del año pasado se ve al tocar el
-  número, en la explicación de cómo se calculó (00 · R8.1).
+  comparación. La comparación dice contra qué días y hasta qué hora es. La del mismo período del año
+  pasado está en la explicación de cómo se calculó (00 · R8.1), que se abre al tocar el número.
 - **R10.3** **Una venta cuenta en el día en que se hizo,** también la hecha sin conexión que llega
   después (15). Una devolución o una anulación cuenta en el día en que se hace.
 - **R10.4** **El gráfico de Resumen** muestra las ventas por día del período, contra el período
@@ -429,7 +434,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   cuenta aproximada (R16.4).
 - **R16.4** **La cuenta aproximada:** el IVA de las ventas menos el IVA de las compras; si da
   positivo, «a pagar»; si da negativo, «a favor». «Otros impuestos y percepciones» no entra en esa
-  cuenta, ni las compras con factura B o C (R16.3). Dice que es aproximada y que la liquidación la hace el contador.
+  cuenta, ni las compras con factura B o C (R16.3). A la vista dice «aproximada»; lo que no cuenta y
+  que la liquidación la hace el contador, en su «?».
 - **R16.6** **En el celular,** las tablas de ventas y compras no entran a lo ancho: cada comprobante
   (facturas A, facturas B, notas de crédito; en compras, cada tipo de factura) es un bloque, con su
   neto, su IVA y su total y, en compras, «Otros impuestos y percepciones»; el bloque de las facturas
@@ -468,6 +474,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E01** **Dado** una persona sin ningún permiso de la caja, **cuando** mira el menú, **entonces**
   Caja no aparece, tampoco como pestaña de Vender en el celular; si entra por la dirección, se le
   dice qué permiso falta.
+- **E146** **Dado** quien tiene «Ver los cierres de caja», con ventas con tarjeta y Mercado Pago en la
+  caja abierta, **cuando** abre Caja, **entonces** los totales de los medios electrónicos están en un
+  desplegable, cerrado al abrir.
 - **E02** **Dado** una persona con «Mover dinero de la caja» y sin «Ver los cierres de caja»,
   **cuando** abre la caja, **entonces** ve los retiros, los gastos y los ingresos de la caja
   abierta, y no ve ventas, cobros, lo esperado ni la pestaña «Cierres»: el cajón está tapado y
@@ -672,9 +681,13 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   viejo.
 - **E63** **Dado** E62, **cuando** filtra «con diferencia» y una persona, **entonces** quedan los
   cierres de esa persona con diferencia distinta de $ 0.
-- **E64** **Dado** un cierre, **cuando** se lo abre, **entonces** se ven sus ventas en efectivo,
-  cobros, reintegros, retiros, gastos, ingresos, pagos a proveedores, recuentos, el fondo, lo que se
-  sacó, los medios electrónicos y la comparación con el posnet.
+- **E64** **Dado** un cierre, **cuando** se lo abre, **entonces** arriba se ven lo contado, lo
+  esperado y la diferencia, y en desplegables cerrados sus ventas en efectivo, cobros, reintegros,
+  retiros, gastos, ingresos, pagos a proveedores, recuentos, el fondo, lo que se sacó, los medios
+  electrónicos y la comparación con el posnet.
+- **E144** **Dado** un cierre sin la comparación con el posnet y con un reintegro electrónico sin el
+  tilde de «hecho», **cuando** se lo abre, **entonces** esas dos partes se ven abiertas y lo demás
+  sigue en desplegables cerrados.
 - **E65** **Dado** un cierre, **cuando** se toca enviar el resumen, **entonces** se abre WhatsApp con
   un mensaje y el enlace al PDF, y no se manda nada hasta que la persona elige a quién y toca
   «Enviar».
@@ -724,8 +737,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   lunes a hoy.
 - **E77** **Dado** ventas de $ 1.200.000 en el período y $ 1.000.000 en el anterior, **cuando** se
   mira el total, **entonces** dice que subió 20 % contra el anterior, con los dos importes.
-- **E133** **Dado** el total vendido en el celular, **cuando** se lo mira, **entonces** se ve solo la
-  comparación con el período anterior; **cuando** se lo toca, **entonces** la explicación muestra
+- **E133** **Dado** el total vendido en el celular o en la computadora, **cuando** se lo mira,
+  **entonces** se ve solo la comparación con el período anterior; **cuando** se lo toca, **entonces** la explicación muestra
   además la del mismo período del año pasado.
 - **E78** **Dado** un negocio con menos de un año de datos, **cuando** se mira la comparación con el
   año pasado, **entonces** dice «sin datos».
@@ -833,6 +846,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   «aproximadamente $ 69.000 a pagar».
 - **E109** **Dado** un mes donde el IVA de las compras supera al de las ventas, **cuando** se mira
   la cuenta, **entonces** dice «a favor».
+- **E145** **Dado** «Para el contador» de un mes, **cuando** se mira la cuenta, **entonces** dice
+  «aproximada» a la vista, y que no cuenta los otros impuestos y percepciones ni las compras con
+  factura B o C está en su «?».
 - **E110** **Dado** dos facturas pendientes de ARCA por $ 50.000, **cuando** se mira el mes,
   **entonces** no cuentan y se dice que hay 2 pendientes por $ 50.000.
 - **E111** **Dado** una compra recibida con remito y sin factura, **cuando** se mira el mes,

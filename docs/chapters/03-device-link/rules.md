@@ -154,6 +154,10 @@ quita, el resto sigue andando igual.
   (00 · R4.1): así quien atiende se entera sin buscarlo. Se cierra sola cuando el vínculo vuelve a
   «Directo» o «Por el servidor», salvo que la conexión tenga algo pendiente. Un vínculo que no se usó
   en la sesión (sin vincular, o vinculado sin haberse encontrado desde que se entró) no la abre.
+  Tampoco la abre «Desconectar» tocado a propósito en la computadora (R5.1): quien lo tocó ya lo
+  sabe. «Sin internet» no necesita esta regla: la abre la luz, por estar sin conexión (00 · R4.1).
+  Si alguien la cierra a mano con el vínculo todavía caído, queda cerrada hasta que cambie el estado
+  (00 · R4.1).
 
 ## 5. Desconectar, reconectar y desvincular
 
@@ -398,6 +402,10 @@ quita, el resto sigue andando igual.
   celular vuelve y el vínculo pasa a «Directo», se cierra sola y queda solo la luz. **Dado** en
   cambio una computadora vinculada que desde que se entró nunca se encontró con el celular,
   **cuando** dice «Esperando al celular», **entonces** la tarjeta no se abre sola.
+- **E71** **Dado** la computadora y el celular en «Directo», con la tarjeta de la conexión cerrada,
+  **cuando** se toca «Desconectar» en la computadora, **entonces** la tarjeta no se abre sola; **y
+  dado** lo mismo, **cuando** se toca «Desconectar» en el celular, **entonces** en la computadora la
+  tarjeta aparece sola con «Desconectado».
 
 ### Desconectar, reconectar y desvincular
 

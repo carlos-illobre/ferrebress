@@ -61,8 +61,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   cliente.
 - **No reserva stock:** avisa si al convertirlo no alcanza.
 - **La lista de presupuestos** muestra su estado (vigente, vencido, convertido) y se busca por
-  cliente, producto o número; en la computadora, los estados son pastillas que filtran, y el filtro
-  se repite en «Otras cosas».
+  cliente, producto o número; el estado se filtra con un solo selector, que arranca en «Sin
+  convertir», y el filtro se repite en «Otras cosas».
 
 ### El comprobante por WhatsApp o PDF
 
@@ -70,8 +70,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   tiene su propio PDF, que dice «no válido como factura».
 - **Por WhatsApp:** se abre el WhatsApp del dispositivo con el número y un mensaje con el enlace al
   PDF; la persona toca «Enviar».
-- **Mandar por WhatsApp es uno solo en toda la aplicación,** con los textos del dispositivo: largos
-  en la computadora, cortos en el celular (00).
+- **Mandar por WhatsApp es uno solo en toda la aplicación,** con textos cortos en los dos
+  dispositivos y lo que explica en su ayuda «?» (00).
 - **El enlace al PDF** es imposible de adivinar y vence a los días que fija Administración (06), de
   arranque 30; después se manda de nuevo desde la venta.
 - **Se manda** al teléfono del cliente elegido o a uno tipeado en el momento, que no se guarda.
@@ -80,8 +80,9 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 
 ### «Ventas del día»
 
-- **Arriba:** el total, cuántas ventas, lo cobrado con cada medio de pago y el promedio por venta, y
-  aparte lo devuelto y lo anulado.
+- **Arriba:** el total, cuántas ventas y el promedio por venta; lo cobrado con cada medio de pago y,
+  aparte, lo devuelto, lo anulado y los cobros de cuenta corriente, en el desplegable «Medios y
+  aparte».
 - **La ganancia del día,** también en el informe del día de «Ventas del día», se ve solo con «Ver la
   ganancia» (14), que incluye «Ver costos».
 - **Quien vende sin «Ver las ventas del día»** ve solo sus propias ventas de hoy, sin totales.
@@ -278,7 +279,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   Vaciar la venta no anota nada. Se anota también sin conexión.
 - **Lo ve** quien tiene «Ver lo que no se vendió», en Negocio: agrupado por producto o descripción,
   con cuántas veces se pidió, por qué motivo y en qué período; el período y el motivo se ven arriba
-  (en el celular, Hoy, Semana y Mes; el rango, en «Otras cosas»). «Juntar con…» une solo descripciones
+  (en el celular, Hoy, Semana y Mes y la pastilla «Motivo»; el rango, en «Otras cosas»). «Juntar con…» une solo descripciones
   libres. Desde ahí un producto se pasa a mano
   a «para comprar» (11), y sale de esa lista cuando entra en un pedido enviado. En la computadora,
   Alt + C lo pasa, Alt + 5 a 8 eligen el motivo y Alt + P el período.

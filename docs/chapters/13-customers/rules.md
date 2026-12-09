@@ -88,8 +88,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R2.5** **Dar de alta un cliente desde Negocio → Clientes y cambiar cualquier dato de la ficha**
   pide «Administrar clientes».
 - **R2.6** **La ficha muestra:** los datos; el saldo con su cuenta (R5.7); las ventas, los pagos, los
-  presupuestos y los pedidos del cliente (10); lo que más compra; y «Cobrar» (R7), «Resumen» (R9.1)
-  y «Recordar» (R9.4). Cada parte se ve según el permiso de quien mira (R1.2, R1.3): sin «Ver
+  presupuestos y los pedidos del cliente (10); lo que más compra; y «Cobrar» (R7), a la vista, y «Resumen» (R9.1)
+  y «Recordar» (R9.4), en el «…» («Otras cosas») de la ficha (00 · R2.14). Cada parte se ve según el permiso de quien mira (R1.2, R1.3): sin «Ver
   clientes» se ven el nombre, el teléfono, el saldo con su cuenta y los pagos.
 - **R2.7** **«Lo que más compra»** son los productos que más veces llevó el cliente, con las unidades
   y la última vez, de más a menos.
@@ -360,8 +360,11 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **E09** **Dado** el celular y la computadora vinculados, **cuando** en la computadora se abre una
   ficha, **entonces** el celular muestra la misma ficha.
 - **E115** **Dado** la ficha de un cliente en la computadora, **cuando** se toca Alt + D, Alt + U,
-  Alt + F, Alt + P o Alt + O, **entonces** se va a Datos, Cuenta, Saldo a favor, Pagos o Compras; y
+  Alt + F, Alt + P o Alt + M, **entonces** se va a Datos, Cuenta, Saldo a favor, Pagos o Compras; y
   Alt + C abre «Cobrar».
+- **E116** **Dado** la ficha de un cliente, en el celular o en la computadora, **cuando** se la mira,
+  **entonces** «Cobrar» está a la vista y «Resumen» y «Recordar» no: están en su «…» («Otras
+  cosas»).
 
 ### La ficha
 

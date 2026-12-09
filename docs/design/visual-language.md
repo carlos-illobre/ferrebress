@@ -80,8 +80,11 @@ botón de escanear.
 - **El logotipo** va con `logo-on-dark.png` sobre los fondos oscuros; las fotos de producto, sobre su
   azulejo `--hundido` de cada modo. La cinta y el cartel del ambiente de pruebas no cambian.
 - **El botón de sol y luna** está siempre a la vista: al pie del lateral en la computadora (también
-  minimizado), en la cabecera del celular y en un rincón de la entrada. Los valores oscuros se fijan
-  con la maqueta del modo oscuro (00 · pantallas, «El modo oscuro»).
+  minimizado), en la cabecera del celular y en un rincón de la entrada, y en la computadora lleva Alt
+  O. Los valores oscuros se fijan con la maqueta del modo oscuro (00 · pantallas, «El modo oscuro»).
+- **Lo impreso sale siempre en claro** (facturas, listas, resúmenes), esté como esté la pantalla
+  (00 · R11.8). El botón de Google de la entrada usa el tema claro de Google en claro y el oscuro en
+  oscuro (01 · R2.1).
 
 ## Tipografía
 
@@ -99,7 +102,8 @@ tabulares (ya activados en `body`). El «$» va chico con `<span class="peso">$<
 | `.t-detalle` | 14 / 500, `--texto-2` | Marca, código, proveedor, explicaciones cortas |
 | `.t-etiqueta` | 14 / 650, `--texto-2` | Rótulo arriba de un número |
 
-Mayúsculas solo al principio. Celular: mismos tamaños; los textos se resumen, no se achican.
+Mayúsculas solo al principio. Celular: mismos tamaños, no se achican; los textos son cortos en los
+dos dispositivos (00 · R3.2).
 
 ## Íconos
 
@@ -135,15 +139,17 @@ Vender `shopping-cart`, Catálogo `tags`, Depósito `package`, Negocio `chart-co
 | `.btn.btn-peligro` | Rojo suave | Anular, quitar |
 
 Altos: **44** (normal, mínimo táctil), **56** (`.grande`, la acción principal), **36**
-(`.chico`, secundarios). Radio 12. En la computadora cada botón muestra su tecla con
-`.kbd` (Alt + letra, sin teclas de función: 00 · R2.8).
+(`.chico`, secundarios). Radio 12. En la computadora la tecla de cada botón se ve con `.kbd` solo
+mientras Alt está apretado, y en la ayuda (Alt + letra, sin teclas de función: 00 · R2.8, R2.9); no
+hay una fila fija de teclas al pie, y las ayudas «?» no llevan letra.
 
 ## Pastillas, chips y segmentos
 
 - `.pastilla` (28 px, redonda, 14/650): estado de algo. Variantes `logro`, `urgente`, `error`,
   `pino`, `accion`, `contorno`; con `.punto` delante para un estado vivo («En línea»).
 - `.insignia`: número naranja chico, para lo que 00 · R1.9 dice que lleva número.
-- `.chip` (40 px): filtros de una lista; el elegido, pino lleno con su número «Todos (18)».
+- `.chip` (40 px): filtros de una lista; el elegido, pino lleno con su número «Todos (18)». Los que
+  filtran por un número muestran solo los que tienen algo (00 · R3.7).
 - `.segmentos`: elegir uno de pocos (margen, unidad, pestañas del celular); el elegido, blanco
   con sombra 1.
 - `.cantidad`: − n + con la unidad («un.», «kg»).
@@ -234,7 +240,8 @@ Castellano rioplatense: «escaneá», «elegí», «tocá».
 líneas que explican un campo o por qué algo está ahí van detrás de una ayuda «?» o de un
 desplegable, al lado de lo que explican; nunca como un párrafo fijo debajo. Lo que una regla obliga
 a mostrar siempre (un aviso, un error, un estado, un bloqueo y su motivo) se ve sin tocar nada, en
-pocas palabras, y su detalle va en la ayuda.
+pocas palabras, y su detalle va en la ayuda. Una lista vacía muestra su título y la acción; la
+explicación, en su «?» (00 · R3.6).
 
 ## Fotos disponibles (`common/photos/`, 512 × 512, fondo transparente)
 

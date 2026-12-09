@@ -6,11 +6,11 @@ en [rules.md](rules.md); acá se nombran por su número.
 
 Valen para todas, salvo que se diga otra cosa:
 
-- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
-  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio, su
-  hora y «Reintentar», R1.5), sin permiso (02 · R7.7) y vacía (dice qué hacer).
+  hora y «Reintentar», R1.5), sin permiso (02 · R7.7) y vacía (su título y la acción; la explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.6).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso
   (R1.3). Mirar no pide permiso (R1.2).
@@ -59,8 +59,8 @@ una anomalía.
 - La cantidad con su unidad, o «sin contar» con cuánto entró y desde cuándo (R2).
 - Las marcas: «N apartados», con un acceso a los pedidos que los apartan (10), y «stock bajo»
   (R3.2).
-- El sector, o «Sin sector» (16).
-- El mínimo, o «Sin mínimo» (R8.1).
+- «Sector y mínimo», plegado, con los dos valores en su resumen («Estante 4 · mín. 5», o «Sin
+  sector · Sin mínimo»); al abrirlo, el sector (16) y el mínimo (R8.1), para cambiarlos.
 - Si el producto está dado de baja, que lo está y que se sigue vendiendo mientras tenga stock, o
   mientras esté «sin contar» con compras recibidas (R9.2).
 - Si tiene una anomalía «no inventariado» abierta, cuántas unidades se vendieron sin stock (R7).
@@ -68,7 +68,8 @@ una anomalía.
 
 **Se puede:**
 
-- «Hay N» y «Sacar N», con «Ajustar stock» (pantalla 3).
+- «Hay N» y «Sacar N», con «Ajustar stock» (pantalla 3). «Hay N» es la acción principal de la parte
+  de stock; «Sacar N», una más.
 - Cambiar el mínimo, con «Cambiar los datos de un producto»: se guarda al cambiarlo, con «Deshacer»
   (R8.1).
 - Cambiar el sector, con «Contar stock» (16).

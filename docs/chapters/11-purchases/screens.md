@@ -8,12 +8,12 @@ en [rules.md](rules.md); acá se nombran por su número.
 
 Valen para todas, salvo que se diga otra cosa:
 
-- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
-  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R1.5; salvo recibir a mano, R11.1), sin permiso (00 · R2, 02 · R7.7) y vacía (dice
-  qué hacer).
+  «Reintentar», R1.5; salvo recibir a mano, R11.1), sin permiso (00 · R2, 02 · R7.7) y vacía (su título y la acción;
+  la explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.6).
 - **Lo que no se puede usar no se ve:** cada pantalla y cada acción aparecen solo para quien tiene
   su permiso (R1.2, R1.3). Los precios y los costos, solo con «Ver costos».
@@ -61,8 +61,8 @@ mercadería» llega a los que esperan mercadería desde «Recibir» (pantalla 4)
 
 **Muestra:**
 
-- Arriba, cuántos pedidos esperan mercadería y cuántos están atrasados; los dos filtran al
-  tocarlos.
+- Arriba, dos filtros chicos, cada uno con su cantidad: «Esperan mercadería» y «Atrasados». Filtran
+  al tocarlos; tocar de nuevo saca el filtro. Se ven solo los que tienen algo (00 · R3.7).
 - Los pedidos, del más nuevo al más viejo, cada uno con su proveedor, su estado (R4.6), su fecha,
   cuántos días lleva si espera mercadería, «Atrasado» si corresponde (R4.9), cuántos renglones
   tiene y cuántos llegaron.
@@ -253,8 +253,8 @@ Lo que se le debe y se le pagó a un proveedor. Sus datos, cómo cobra y sus lis
 **Muestra:**
 
 - Sus datos de contacto y su plazo de pago (R8.2).
-- Lo que se le debe y lo vencido o, si no se le debe nada, su saldo a favor, con de dónde sale
-  (R8.10).
+- Lo que se le debe y lo vencido o, si no se le debe nada, su saldo a favor, con de dónde sale en una
+  línea corta y el detalle en su «?» (R8.10).
 - **Facturas:** cada una con su tipo, su número, su fecha, su total, lo pagado, lo que falta y su
   vencimiento, con «Vencida» si corresponde; primero las que deben, por vencimiento. Las compras
   con remito y sin factura, aparte, con «Falta la factura». Cada una lleva a su compra (pantalla 6).

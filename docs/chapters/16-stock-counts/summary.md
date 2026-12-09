@@ -27,8 +27,8 @@ Los sectores del local y contar lo que hay en cada uno. Reglas completas en [rul
 - **El producto se elige** escaneando, buscando por texto o recorriendo la lista del sector, que
   muestra lo que falta contar. «Contar escaneando» suma 1 con cada lectura, con la cámara abierta,
   como en la venta, y el contador muestra un «clic» visible (en el celular, además vibra, después del
-  primer toque); en el celular es una forma de «Escanear», y «Revisar y cerrar» va en «Otras cosas»
-  mientras quedan productos sin contar.
+  primer toque); en el celular es una forma de «Escanear», y «Revisar y cerrar» es un botón siempre
+  a la vista, que pasa a ser la acción principal con todo contado.
 - **Contar dos veces el mismo producto** muestra lo que ya había y ofrece «Sumar» o «Reemplazar».
 - **Del sector se baja un PDF para imprimir,** con código y descripción y sin cantidades esperadas; lo
   contado en papel se tipea después.

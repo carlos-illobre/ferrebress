@@ -114,8 +114,8 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
 - **R11.10** **Mandar por WhatsApp es uno solo para toda la aplicación:** la factura, el presupuesto
   (R17), el aviso de un pedido (R18), el pedido a un proveedor (11), el recordatorio y el resumen de
   cuenta de un cliente (13) y el resumen del cierre (14) se mandan de la misma forma, y cada uno
-  pone su número y su mensaje. Lo que se ve para mandarlo lleva los textos del dispositivo: en la
-  computadora, los largos; en el celular, los cortos (00 · R3.2). El mensaje que se manda es el
+  pone su número y su mensaje. Lo que se ve para mandarlo lleva textos cortos en la computadora y
+  en el celular, con lo que explica en su ayuda «?» (00 · R3.2). El mensaje que se manda es el
   mismo desde los dos.
 
 ## Escenarios
@@ -222,8 +222,9 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
 - **E172** **Dado** un dispositivo sin conexión, **cuando** se mira «Mandar la factura», **entonces**
   está en gris y dice que necesita conexión.
 - **E332** **Dado** una venta con la factura emitida, **cuando** se toca «Mandar la factura» en el
-  celular, **entonces** la hoja para elegir el número y mandarla está con los textos cortos; en la
-  computadora, con los largos; y el mensaje que se abre en WhatsApp es el mismo en los dos.
+  celular o en la computadora, **entonces** la hoja para elegir el número y mandarla está con los
+  textos cortos, lo que explica está en su ayuda «?», y el mensaje que se abre en WhatsApp es el
+  mismo en los dos.
 
 ### Lo que completa las secciones anteriores
 

@@ -36,9 +36,10 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   **convertido**, cuando pasó a ser una venta cobrada, con el acceso a esa venta.
 - **R17.7** **La lista de presupuestos** muestra, del más nuevo al más viejo, su número, su fecha,
   su cliente, su total, hasta cuándo vale, su estado y quién lo hizo. Se busca por cliente, producto
-  o número, mientras se escribe, y se filtra por estado: en la computadora, los estados están a la
-  vista como pastillas, que filtran al tocarlas, y el filtro se repite en «Otras cosas» de la pantalla. La
-  ve quien tiene «Vender».
+  o número, mientras se escribe, y se filtra por estado con un solo selector, a la vista en el
+  celular y en la computadora: «Sin convertir» (los vigentes y los vencidos), «Vigente», «Vencido»,
+  «Convertido» y «Todos». Arranca en «Sin convertir», y el filtro se repite en «Otras cosas» de la
+  pantalla. La ve quien tiene «Vender».
 - **R17.8** **Convertirlo en venta** se cobra ahí mismo, sin salir de la lista: se abre Cobrar
   (R5) encima, con sus renglones, su cliente y sus descuentos. Para quitar renglones, cambiar
   cantidades o agregar algo, «Llevar a Vender» lo pasa a la venta en curso y se cobra ahí. Así se
@@ -147,14 +148,14 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   por producto (o por descripción, sin distinguir acentos ni mayúsculas, lo que no está en el
   catálogo), con cuántas veces se pidió, cuántas unidades, por qué motivos y el último precio
   mostrado. Se elige el período (hoy, esta semana, este mes o un rango; de arranque, este mes) y se
-  filtra por motivo. Va primero lo que más veces se pidió. Al abrir un grupo se ve cada vez: cuándo,
+  filtra por motivo (en el celular, con una pastilla «Motivo» a la vista, que abre los motivos). Va primero lo que más veces se pidió. Al abrir un grupo se ve cada vez: cuándo,
   quién atendía, cantidad, precio y motivo. Dos grupos de descripción que son lo mismo («tarugo
   nylon 12» y «tarugo de nylon 12 mm») se juntan a mano, con «Juntar con…»: queda el nombre que se
   elige y se suman sus veces; se puede separar después. «Juntar con…» es solo para las descripciones
   libres: un grupo de un producto del catálogo no lo ofrece, ni se lo puede elegir para juntar. El
   período y el filtro por motivo se ven arriba, en el celular y en la computadora, y se repiten en
-  «Otras cosas» de la pantalla. En el celular, hoy, esta semana y este mes quedan a la vista arriba, con el
-  motivo; el rango de fechas, en «Otras cosas». En la computadora, las letras fijas son tres: Alt + C
+  «Otras cosas» de la pantalla. En el celular, hoy, esta semana y este mes quedan a la vista arriba, con la
+  pastilla «Motivo»; el rango de fechas, en «Otras cosas». En la computadora, las letras fijas son tres: Alt + C
   pasa el grupo elegido a «Para comprar» (R19.5), Alt + 5 a Alt + 8 eligen el motivo del filtro, en
   el orden de R19.2, y Alt + P y después la letra del período lo cambia, como en Negocio (14).
 - **R19.5** **Desde ahí un producto se pasa a «para comprar»** (11), con un toque, quien además
@@ -183,7 +184,8 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **E242** **Dado** varios presupuestos, **cuando** se escribe un nombre de cliente, parte de un
   producto o un número, **entonces** quedan los que coinciden; el filtro por estado deja solo los
   vigentes, los vencidos o los convertidos.
-- **E337** **Dado** Presupuestos en la computadora, **cuando** se toca la pastilla «Vencido»,
+- **E337** **Dado** Presupuestos, **cuando** se abre, **entonces** el selector de estado está en «Sin
+  convertir» y se ven los vigentes y los vencidos; **cuando** se elige «Vencido» en el selector,
   **entonces** quedan solo los vencidos, y el mismo filtro está en «Otras cosas» de la pantalla.
 - **E243** **Dado** un presupuesto vigente con un martillo a $ 12.000, que hoy vale $ 13.000,
   **cuando** se lo convierte, **entonces** se abre Cobrar en la lista, con el martillo a $ 12.000.
@@ -280,7 +282,7 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **E279** **Dado** la pantalla, **cuando** se cambia el período a «esta semana» o se filtra por «No
   había», **entonces** quedan solo esos.
 - **E333** **Dado** «Lo que no se vendió» en el celular, **cuando** se abre, **entonces** se ven
-  arriba Hoy, Semana y Mes, con Mes elegido, y el filtro por motivo; el rango de fechas está en
+  arriba Hoy, Semana y Mes, con Mes elegido, y la pastilla «Motivo»; el rango de fechas está en
   «Otras cosas» de la pantalla, y elegir un rango desde ahí muestra lo de ese rango.
 - **E336** **Dado** un grupo de la descripción libre «tarugo nylon 12» y otro del producto «Tarugo
   Fischer 8», **cuando** se abre «Otras cosas» de cada uno, **entonces** el primero ofrece «Juntar con…» y

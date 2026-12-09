@@ -240,7 +240,9 @@ una línea, en el [resumen](summary.md).
 - **R6.2** **El resumen** dice de quién es la lista, su fecha, si es completa o de solo cambios, y
   cuántos productos son nuevos, cuántos cambian de costo (con la variación promedio, sin contar los «Para revisar», para que un
   error de lectura no la infle), cuántos quedan
-  igual, cuántos ya no vienen y cuántas filas se saltearon, con su motivo.
+  igual, cuántos ya no vienen y cuántas filas se saltearon, con su motivo. A la vista van los
+  números; la variación promedio y por qué no cuenta los «Para revisar», en su «?». El nombre del
+  archivo y quién la subió van en una línea apagada.
 - **R6.3** **El detalle** muestra cada producto con el costo que tenía y el nuevo, los que cambian
   primero, y cada costo deja ver su cuenta (R3.4). Se baja de a partes y se puede buscar en él.
 - **R6.4** **Para revisar:** los costos que cambian más que un porcentaje se muestran aparte, arriba
@@ -590,6 +592,16 @@ una línea, en el [resumen](summary.md).
 - **E01** **Dado** una persona con sesión y sin ningún permiso de este capítulo, **cuando** abre
   Catálogo → Listas, **entonces** ve los proveedores con su nombre, vendedor, teléfono, correo y
   nota, y no ve costos, descuentos, listas, productos ni «Subir lista».
+- **E180** **Dado** un proveedor con vendedor, teléfono, correo y nota, **cuando** se lo mira en
+  Catálogo → Listas, **entonces** el vendedor y el teléfono van en una línea, con el correo y la
+  nota más apagados; **y dado** uno con una lista «No se pudo leer» con un motivo largo, **cuando**
+  se lo mira, **entonces** el motivo ocupa una línea, y al pasar el mouse o al tocarlo se ve
+  entero.
+- **E181** **Dado** un proveedor abierto, **cuando** se mira su pantalla, **entonces** «Dar de baja el
+  proveedor» no está a la vista: está en su «…» («Otras cosas»), con «Administrar proveedores».
+- **E182** **Dado** una lista en espera, **cuando** se ve qué cambia, **entonces** el archivo y quién
+  la subió van en una línea apagada, y la variación promedio, con por qué no cuenta los «Para
+  revisar», está en la «?» del resumen.
 - **E02** **Dado** una persona con «Ver costos» y sin los otros dos, **cuando** abre un proveedor,
   **entonces** ve cómo cobra, sus listas y sus productos con su costo, y no puede cambiar nada ni
   subir una lista.

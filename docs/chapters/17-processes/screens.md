@@ -8,12 +8,12 @@ en [rules.md](rules.md); acá se nombran por su número.
 
 Valen para todas, salvo que se diga otra cosa:
 
-- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
-  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado, salvo el dibujo, que se recorre para los
   cuatro lados (R4.6).
 - **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio, la
-  fecha en que se vio, «Reintentar» y bajarlo, R1.5: una excepción a la pantalla común), sin permiso (00 · R1.8, 02 · R7.7) y vacía (dice qué hacer).
+  fecha en que se vio, «Reintentar» y bajarlo, R1.5: una excepción a la pantalla común), sin permiso (00 · R1.8, 02 · R7.7) y vacía (su título y la acción; la explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.6).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso
   (R1.2).

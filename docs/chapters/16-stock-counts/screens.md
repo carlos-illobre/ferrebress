@@ -6,13 +6,13 @@ en [rules.md](rules.md); acá se nombran por su número.
 
 Valen para todas, salvo que se diga otra cosa:
 
-- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
-  computadora, resumidos en el celular). En la computadora todo se hace con el teclado. En el
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado. En el
   celular, con una mano, el pulgar y sin desplazarse al costado: se cuenta parado frente al estante,
   con la otra mano en la mercadería.
 - **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R8.2; contar es la excepción, R8.1), sin permiso (02 · R7.7) y vacía (dice qué
-  hacer).
+  «Reintentar», R8.2; contar es la excepción, R8.1), sin permiso (02 · R7.7) y vacía (su título y la acción; la
+  explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.5).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso
   (R1.2).
@@ -126,8 +126,8 @@ Contar un sector (R4). Es la pantalla que más se usa con el celular.
 - Anotar algo «Encontrado sin producto», con descripción y cantidad (R4.8); se ofrece solo cuando
   se lee un código que no es de ningún producto (R4.6).
 - Descartar el conteo, confirmando con cuántos renglones se pierden (R5.4).
-- Ir a «Revisar y cerrar», con «Ajustar stock» (pantalla 5). En el celular, mientras quedan
-  productos sin contar, está en «Otras cosas» de la pantalla; con todo contado, a la vista (R6.1).
+- Ir a «Revisar y cerrar», con «Ajustar stock» (pantalla 5). En el celular es un botón siempre
+  a la vista; con todo contado, pasa a ser la acción principal (R6.1).
 - Salir: el conteo queda abierto y se retoma después, desde cualquier dispositivo (R5.1).
 
 **Sin conexión:** con trabajar sin conexión habilitado, se sigue contando en el conteo que ya

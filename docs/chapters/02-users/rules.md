@@ -117,7 +117,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   código QR, y le quita la huella, de un toque y sin confirmación,
   como «Cerrar» y «Quitar». Muestra qué cortó. Solo aparecen las personas que tienen algún celular
   para cortar, y de cada una, los celulares con una sesión abierta o con su huella; también los
-  propios, salvo el que se está usando.
+  propios, salvo el que se está usando. En el celular es una fila de una línea arriba de la lista,
+  que se distingue de las personas y se ve que se toca.
 - **R5.8** En la computadora, «Cerrar» y «Quitar» de la tarjeta no llevan atajo con Alt (son uno por
   sesión o celular): se recorren con las flechas y se tocan con Enter, como cualquier lista
   (00 · R2.4, R2.6).
@@ -132,7 +133,9 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 ## 7. Roles y permisos
 
 - **R7.1** **Los permisos** son fijos: los define cada capítulo para lo suyo, con un nombre y una
-  explicación de qué deja hacer, agrupados por parte de la aplicación. Los de este capítulo:
+  explicación de qué deja hacer, agrupados por parte de la aplicación. Al armar un rol, la
+  explicación de cada permiso se ve solo con su grupo abierto, o en su «?» (00 · R3.2). Los de este
+  capítulo:
 
   | Permiso | Qué deja hacer |
   |---|---|
@@ -184,7 +187,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **R7.3** **Un rol** es un grupo de permisos con un nombre y una descripción de
   hasta 200 letras que explica para quién es («Atiende el mostrador y cobra; no ve costos»). La
   descripción tiene además una versión corta, obligatoria y de hasta 40 letras («Mostrador y
-  cobro»), que es la que se ve en el celular; la larga, en la computadora (00 · R3.1, R3.2). La descripción se ve en la lista de roles
+  cobro»). En la computadora se ve la larga; en el celular, la corta, con la larga plegada debajo,
+  que se abre al tocarla (00 · R3.1, R3.2). La descripción se ve en la lista de roles
   y al elegir los roles de una persona. Se crea con un nombre
   y sus permisos, se renombra, se le cambian la descripción y los permisos, y se duplica (uno nuevo
   a partir de otro, para cambiarle lo que haga falta). Tiene un nombre que no se repite (sin
@@ -234,11 +238,12 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   diciendo qué permiso hace falta, y no cierra la sesión. Un cambio de roles o de permisos vale desde
   el próximo pedido de esa persona, sin volver a entrar.
 - **R7.7** **Lo que no se puede usar no aparece:** ni en el menú, ni en Más, ni como pestaña, ni como
-  botón. Si se abre por la dirección algo que no se puede usar, se ve «No tenés permiso para
-  <pantalla>: hace falta «<permiso>»», con para qué sirve ese permiso, los roles que lo tienen y
-  quiénes son, quién se lo puede dar (quien tiene «Administrar roles»), los roles propios, un botón
-  para ir a la primera opción que sí se puede usar y «Copiar el pedido», que copia un texto listo
-  para mandárselo a quien lo puede dar. La aplicación no manda el pedido.
+  botón. Si se abre por la dirección algo que no se puede usar, se ve «Sin permiso»: a la vista,
+  qué falta («No tenés permiso para <pantalla>: hace falta «<permiso>»»), un botón para ir a la
+  primera opción que sí se puede usar («Ir a Vender», con el nombre de esa opción) y «Copiar el
+  pedido», que copia un texto listo para mandárselo a quien lo puede dar. En un desplegable, cerrado
+  al abrir: para qué sirve ese permiso, los roles que lo tienen y quiénes son, quién se lo puede dar
+  (quien tiene «Administrar roles») y los roles propios. La aplicación no manda el pedido.
 - **R7.8** **Si le cambian los permisos mientras usa la aplicación,** con su próximo pedido el menú y
   la pantalla se actualizan. Si está en una pantalla que ya no puede usar, ve «Ya no tenés permiso
   para <pantalla>», con quién le sacó qué rol, los roles que tenía y los que tiene, y que lo que
@@ -387,7 +392,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   **entonces** puede todo lo que permite uno u otro.
 - **E45** **Dado** alguien sin «Ver las personas», **cuando** mira Más, **entonces** no ve Usuarios;
   **cuando** abre /users por la dirección, ve «No tenés permiso para Usuarios: hace falta «Ver las
-  personas». Lo tienen: Administrador.» y el botón para ir a su primera opción.
+  personas»», «Ir a Vender» (su primera opción) y «Copiar el pedido»; quién lo tiene
+  (Administrador) y quién lo da están en un desplegable cerrado, que muestra al abrirlo.
 - **E46** **Dado** alguien sin «Cortar sesiones y huellas», **cuando** abre una tarjeta, **entonces**
   ve las sesiones y los celulares, sin «Cerrar», «Cerrar todas», «Quitar» ni «Se perdió un celular».
 - **E47** **Dado** alguien sin un permiso, **cuando** le pide esa operación directo al servidor,
@@ -424,7 +430,13 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   nombre; **dado** un rol nuevo sin descripción, no se guarda y se dice que falta.
 - **E76** **Dado** un rol con la descripción «Atiende el mostrador y cobra; no ve costos» y su
   versión corta «Mostrador y cobro», **cuando** se mira la lista de roles en el celular,
-  **entonces** se ve «Mostrador y cobro»; en la computadora, la descripción larga.
+  **entonces** se ve «Mostrador y cobro», con la larga plegada debajo, que se abre al tocarla; en la
+  computadora, la descripción larga.
+- **E79** **Dado** un rol abierto con el grupo Vender cerrado, **cuando** se lo mira, **entonces** no se
+  ven las explicaciones de sus permisos; **cuando** se abre el grupo, **entonces** se ven, y cada una
+  está también en la «?» de su permiso.
+- **E80** **Dado** Usuarios en el celular, **cuando** se lo mira, **entonces** «Se perdió un celular»
+  es una fila de una línea arriba de la lista.
 - **E78** **Dado** un rol abierto en el celular, **cuando** se lo mira, **entonces** «Guardar rol» es la
   única acción destacada, y «Duplicar» y «Borrar» están en «Otras cosas» de la pantalla del rol.
 - **E58** **Dado** alguien con «Administrar personas» y «Cortar sesiones y huellas» pero sin

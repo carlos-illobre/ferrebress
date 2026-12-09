@@ -102,7 +102,7 @@ pantalla.
     por día, y para eso alcanza con buscarlo en «Otras cosas».
   - **Qué cuenta:** toda tecla propia de la pantalla, con Alt o sola (como «/» para buscar), salvo
     la navegación (R2.1 a R2.7), las que valen igual en toda la aplicación (Alt 0, R2.13; Alt + .,
-    R2.14; la que abre «Avisar», 12 · pantalla 2), las letras de adentro de un menú «Otras cosas» (R2.15) y las de
+    R2.14; Alt O, el sol y la luna, R11.2; la que abre «Avisar», 12 · pantalla 2), las letras de adentro de un menú «Otras cosas» (R2.15) y las de
     editar texto. Una fila de teclas que hacen lo mismo con distinto número, como Alt + 1 a 5, cuenta como una sola. Lo que
     se ve junto, como la lista con la ficha al lado, es una sola pantalla y suma junto. Una hoja o
     un aviso que se abre encima es otra pantalla, con su propio tope. Tampoco cuentan las letras
@@ -110,12 +110,15 @@ pantalla.
     (Alt + G y después la letra del grupo, 06 · R1.8): se eligen como en el menú (R2.13).
   - **Qué tecla:** de preferencia, una letra de su nombre; si no hay una libre, un número. Sin
     teclas de función. La misma acción lleva, de preferencia, la misma letra en todas las pantallas
-    que la tienen, como Alt + E para escanear (03 · R9.7).
+    que la tienen, como Alt + E para escanear (03 · R9.7). Una letra que vale en toda la aplicación
+    (Alt O) no la usa ninguna pantalla para otra cosa.
+  - **Las ayudas «?» no llevan letra fija** (R3.2): se alcanzan con Tab, como cualquier botón.
   - Un botón sin letra fija se alcanza igual con Tab y se activa con Enter. La entrada (01) tiene
     sus propias teclas, y su botón de Google no tiene letra porque lo dibuja Google en su propio
     marco (01 · R2.1); el menú tiene las suyas (R2.13).
-- **R2.9** Las letras fijas se ven sobre sus botones solo mientras Alt está apretado; al soltarlo,
-  desaparecen. Mientras Alt está apretado, el «Otras cosas» que abriría Alt + . muestra el punto.
+- **R2.9** Las letras fijas se ven de dos formas: sobre sus botones, solo mientras Alt está apretado
+  (al soltarlo, desaparecen), y en la ayuda. No hay una fila fija de teclas al pie de la pantalla.
+  Mientras Alt está apretado, el «Otras cosas» que abriría Alt + . muestra el punto.
 - **R2.10** Una letra fija vale solo en la pantalla que se ve (y en lo que está encima, si hay algo
   abierto); las de un menú «Otras cosas», solo mientras está abierto. Dos pantallas pueden usar la misma letra
   para cosas distintas.
@@ -155,17 +158,22 @@ pantalla.
 
 ## 3. Los textos
 
-- **R3.1** Cada texto de una pantalla tiene dos formas: la **larga**, que explica cómo funciona, y la
-  **corta**, que solo identifica, para quien ya sabe usarla. La larga puede faltar donde alcanza con
+- **R3.1** Cada texto de una pantalla tiene dos formas: la **corta**, que solo identifica, para quien
+  ya sabe usarla, y la **larga**, que explica cómo funciona. La larga puede faltar donde alcanza con
   la corta (R3.4).
-- **R3.2** **A la vista va la corta,** en la computadora y en el celular: cada pantalla destaca su
-  tarea. Los textos que explican (las líneas que dicen para qué es un campo o por qué algo está
-  ahí) van detrás de una ayuda «?» o de un desplegable, al lado de lo que explican. La ayuda dice
-  la larga en la computadora; en el celular, y en cualquier pantalla angosta (por debajo del ancho
-  en que cambia la disposición), la resume.
+- **R3.2** **Los textos de las pantallas son cortos, en la computadora y en el celular:** a la vista va
+  la corta, y cada pantalla destaca su tarea. Los textos que explican (las líneas que dicen para qué
+  es un campo o por qué algo está ahí) van en una ayuda «?» o en un desplegable, al lado de lo que
+  explican, y dicen lo mismo en los dos dispositivos. La «?» no lleva letra fija (R2.8).
 - **R3.4** Lo que se explica solo no lleva ayuda.
 - **R3.5** **Lo que una regla obliga a mostrar siempre se ve sin tocar nada,** corto: un aviso, un
   error, un estado, un bloqueo y su motivo. Si tiene más detalle, el detalle va en su ayuda.
+- **R3.6** **Una lista vacía muestra su título y la acción** que la llena, si la tiene; por qué está
+  vacía o cómo se llena va en su «?». Un capítulo puede pedir además una línea corta, como Mis
+  avisos (12 · pantalla 1).
+- **R3.7** **Los números que filtran** (las pastillas, cada una con su cantidad) **muestran solo los
+  que tienen algo:** un filtro en 0 no se ve. El que está elegido se sigue viendo aunque quede en 0,
+  hasta que se lo suelte.
 - **R3.3** Todo en castellano, con las palabras del mostrador y el rol, no la persona.
 
 ## 4. La conexión
@@ -178,6 +186,9 @@ pantalla.
   al tocarla, y sola mientras hay algo pendiente: sin conexión, algo por enviar, enviando, la luz
   en rojo o el vínculo con el celular caído después de haberse usado en la sesión (03 · R4.6). Cuando
   ya no queda nada de eso (todo enviado y el vínculo de vuelta), la tarjeta se vuelve a cerrar sola.
+  Si alguien la cierra a mano mientras sigue algo pendiente o el vínculo sigue caído, queda cerrada
+  hasta que cambie el estado (el de la luz o el del vínculo); con el estado nuevo, se abre sola si
+  también es pendiente. «Desconectar» tocado a propósito en la computadora no la abre (03 · R4.6).
   En el celular va
   en la cabecera de cada pantalla (sin el logotipo ni la persona: la persona y «Salir» están en
   Más), al lado del indicador del vínculo, y
@@ -326,16 +337,17 @@ pantalla.
 - **R11.2** **Se cambia con un botón de sol y luna, siempre a la vista:** en la computadora, en el
   menú lateral, también con el menú minimizado (R1.6); en el celular, en la cabecera de cada
   pantalla; en la entrada (01 · R7.3), en un rincón. Un toque pasa al otro modo. Su nombre dice a
-  qué modo lleva, al pasar el mouse o al llegar con la marca, y en la computadora se opera con el
-  teclado como el resto del marco (R2).
+  qué modo lleva, al pasar el mouse o al llegar con la marca. En la computadora lo cambia Alt O
+  desde cualquier pantalla, también la entrada, y se opera con el teclado como el resto del marco
+  (R2).
 - **R11.3** **Arranca como esté el dispositivo:** con el sistema en oscuro, oscuro; en claro, claro.
   Mientras nadie tocó el botón en ese dispositivo, sigue lo que diga el sistema.
 - **R11.4** **Una vez que se lo toca, el dispositivo recuerda la elección,** y lo que diga el sistema
   ya no la cambia. Es del dispositivo, no de la persona: vale para cualquiera que entre en él y
   también en la entrada, antes de saber quién es, y no cambia otro dispositivo de la misma persona.
   Se guarda en el dispositivo: no pasa por el servidor, no va a Quién hizo qué y no se espeja al
-  dispositivo vinculado (03 · R6). Por eso no está en Configuración, que guarda lo de cada persona
-  (04 · R1.3). Si el dispositivo no puede guardarla (una ventana privada, los datos bloqueados),
+  dispositivo vinculado (03 · R6). Por eso no se elige en Configuración, que guarda lo de cada
+  persona (04 · R1.3). Si el dispositivo no puede guardarla (una ventana privada, los datos bloqueados),
   vale mientras la aplicación esté abierta, sin error.
 - **R11.5** **Cambiar de modo es una transición suave:** la pantalla pasa de un modo al otro con un
   fundido, sin recargar y sin perder lo que se estaba haciendo. Con las animaciones apagadas o el
@@ -345,6 +357,11 @@ pantalla.
   vínculo) y la acción principal (R1.12) se reconocen igual en los dos modos y se distinguen entre
   sí, y todo texto se lee igual de bien. La cinta y el cartel del ambiente de pruebas son iguales en
   los dos modos (R10.2).
+- **R11.7** **Para volver a como está el dispositivo** después de haber tocado el sol y la luna, en
+  Configuración (04 · R1.11) «Volver a como viene» también deja el modo siguiendo al sistema (R11.3).
+  Es la única forma: el botón solo pasa de un modo al otro.
+- **R11.8** **Lo impreso sale siempre en claro:** las facturas, las listas, los resúmenes y todo lo
+  que se imprime o se baja para imprimir, esté como esté la pantalla.
 
 ## Escenarios
 
@@ -452,15 +469,21 @@ pantalla.
 ### Los textos
 
 - **E18** **Dado** un mismo campo que no se explica solo, **cuando** se lo ve en la computadora y en
-  el celular, **entonces** en los dos se ve el texto corto y, al lado, su ayuda «?»; al abrirla, en
-  la computadora dice el texto largo y en el celular el resumido, y los dos dicen lo mismo.
+  el celular, **entonces** en los dos se ve el texto corto y, al lado, su ayuda «?», sin letra
+  fija; al abrirla, dice el texto largo, igual en los dos.
 - **E62** **Dado** una pantalla cuyo contenido se explica solo, **cuando** se la mira, **entonces**
   no lleva ayuda ni texto que explique.
 - **E19** **Dado** la computadora con la ventana angosta, **cuando** el ancho baja del corte de la
-  disposición, **entonces** las ayudas dicen el texto resumido.
+  disposición, **entonces** a la vista siguen los textos cortos y las ayudas dicen lo mismo que con
+  la ventana ancha.
 - **E67** **Dado** algo que una regla obliga a mostrar siempre (un aviso, un error, un bloqueo con su
   motivo), **cuando** se mira la pantalla, **entonces** se ve sin tocar nada, en pocas palabras, y
   el detalle, si lo tiene, está en su ayuda.
+- **E78** **Dado** una lista vacía, **cuando** se la mira, **entonces** se ven su título y la acción que
+  la llena, y la explicación está en su «?», no a la vista.
+- **E79** **Dado** una pantalla con filtros con número («Atrasados 2», «Esperan mercadería 0»),
+  **cuando** se la mira, **entonces** se ve solo «Atrasados 2»; **y dado** «Atrasados» elegido,
+  **cuando** queda en 0, **entonces** se sigue viendo hasta que se lo suelte.
 
 ### La conexión
 
@@ -471,6 +494,9 @@ pantalla.
 - **E68** **Dado** la computadora con la tarjeta de la conexión cerrada, **cuando** se corta la red y
   queda algo por enviar, **entonces** la tarjeta aparece sola en el menú con «Sin conexión · N por
   enviar»; **cuando** vuelve la conexión y se envía todo, **entonces** se cierra y queda solo la luz.
+- **E80** **Dado** la tarjeta abierta sola con «Sin conexión · 2 por enviar», **cuando** se la cierra a
+  mano, **entonces** queda cerrada mientras siga sin conexión, aunque se sume algo por enviar;
+  **cuando** vuelve la conexión y pasa a «Enviando…», **entonces** se abre sola de nuevo.
 - **E21** **Dado** que el navegador avisa que se cortó la red, **cuando** se mira la luz, **entonces**
   dice «Sin conexión» y cuántas cosas hay por enviar.
 - **E22** **Dado** cosas por enviar, **cuando** se toca la luz, **entonces** muestra cada una: qué es,
@@ -606,6 +632,15 @@ pantalla.
   **entonces** la cinta de obra y el cartel son iguales que en claro.
 - **E77** **Dado** una ventana privada, **cuando** se toca el sol y la luna, **entonces** el modo
   cambia y vale mientras la aplicación siga abierta, sin ningún error.
+- **E81** **Dado** cualquier pantalla de la computadora, **cuando** se toca Alt O, **entonces** cambia el
+  modo, como al tocar el sol y la luna; **y cuando** se mantiene apretado Alt, **entonces** el sol y
+  la luna muestra la O, las ayudas «?» no muestran ninguna letra y no hay ninguna fila de teclas
+  al pie de la pantalla.
+- **E82** **Dado** un dispositivo con el sistema en oscuro en el que se eligió el modo claro, **cuando**
+  se toca «Volver a como viene» en Configuración, **entonces** pasa a oscuro y desde ahí sigue lo que
+  diga el sistema.
+- **E83** **Dado** la aplicación en modo oscuro, **cuando** se imprime una factura, una lista o un
+  resumen, **entonces** sale en claro.
 
 ### Seguridad
 

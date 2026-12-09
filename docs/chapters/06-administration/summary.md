@@ -15,8 +15,8 @@ construyen con el capítulo 08.
   CUIT y el certificado de ARCA, que son solo del Superadministrador; agrupada por tema en 13 grupos
   (precios, con las fotos de los productos; listas, IA, vender, factura, depósito, compras,
   clientes, caja y negocio, el negocio, acceso, sin conexión, y mejoras y errores y procesos); cada
-  capítulo suma acá sus ajustes para todos; a la vista, cada ajuste con su rango, y qué cambia en
-  su ayuda «?»; sin conexión, gris; en la computadora, con el
+  capítulo suma acá sus ajustes para todos; a la vista, cada ajuste con su rango corto, y la línea que
+  explica qué cambia, en su ayuda «?»; sin conexión, gris; en la computadora, con el
   teclado, Alt + G lleva a los grupos, cada grupo con su letra sola, sin Alt, ↑ ↓ para sus ajustes y
   ← → para sus opciones; en el celular, una página por grupo, como los Ajustes del teléfono; los
   ajustes, Anomalías, Archivos de listas, IA y Lectores tienen un acceso directo de una a otra (R1).

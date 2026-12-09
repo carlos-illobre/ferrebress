@@ -81,9 +81,10 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   instalar, el Administrador. Sin ese permiso, en la caja se ven solo los retiros, los gastos, los
   ingresos, sin ventas ni totales: el cajón se ve tapado, con un texto que dice quién lo puede ver.
 - **El historial de cierres** es una lista con fecha, hora, quién cerró, contado, esperado y
-  diferencia, con filtros por persona y por «con diferencia». Al abrir un cierre se ven todos sus
-  movimientos: ventas en efectivo, cobros, reintegros, retiros, gastos, ingresos, recuentos y la
-  comparación con el posnet.
+  diferencia, con filtros por persona y por «con diferencia». Al abrir un cierre se ven arriba lo
+  contado, lo esperado y la diferencia, y en desplegables cerrados todos sus movimientos: ventas en
+  efectivo, cobros, reintegros, retiros, gastos, ingresos, recuentos y la comparación con el posnet;
+  lo que pide algo se ve abierto.
 - **El resumen del cierre** es un PDF que se manda por WhatsApp con un toque, como la factura (10); el
   mensaje lleva solo lo contado, la diferencia y el enlace.
 
@@ -95,8 +96,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 ### Las pantallas
 
 - **Caja,** solo para quien puede hacer algo en ella («Mover dinero de la caja», «Ver los cierres de
-  caja» o «Cerrar la caja»; en el celular, pestaña de Vender): los movimientos de la caja abierta y «Retiro», «Gasto», «Ingreso» y «Cerrar la
-  caja»; y la pestaña «Cierres», con el historial.
+  caja» o «Cerrar la caja»; en el celular, pestaña de Vender): los movimientos de la caja abierta (los medios electrónicos, en un desplegable) y
+  «Retiro», «Gasto», «Ingreso» y «Cerrar la caja»; y la pestaña «Cierres», con el historial.
 
 ## Lo decidido hasta ahora: «Cómo va el negocio»
 
@@ -104,8 +105,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 - **Períodos:** hoy, esta semana, este mes, este año o un rango. Cada número se compara con el
   período anterior y con el mismo período del año pasado; un período que no terminó, contra los
-  mismos días del otro, y «hoy», contra ayer hasta la misma hora. En el celular, a la vista la del período
-  anterior; la del año pasado, al tocar el número.
+  mismos días del otro, y «hoy», contra ayer hasta la misma hora. En la computadora y en el celular, a la vista
+  la del período anterior; la del año pasado, al tocar el número.
 - **De las ventas se ve** el total, la cantidad, el promedio por venta, y el reparto por medio de
   pago, por persona, por día de la semana y por hora; lo devuelto, aparte.
 - **Lo que más se vende:** un ranking por unidades, por pesos y por ganancia, que se filtra por
@@ -148,7 +149,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   «Para recordar» (13).
 - **«Para el contador»:** por mes, elegido entre los últimos 12 (el actual, «en curso»), las ventas
   (de las facturas de ARCA) y las compras, cada una con su IVA por tasa, y una cuenta aproximada de
-  lo que queda a pagar o a favor. Las compras llevan «Otros impuestos y percepciones» en una columna
+  lo que queda a pagar o a favor, que dice «aproximada» a la vista y lo que no cuenta, en «?». Las compras llevan «Otros impuestos y percepciones» en una columna
   aparte, fuera de esa cuenta. Una compra con factura B o C no separa el IVA: su total va como neto,
   «IVA incluido», y no entra en la cuenta. La planilla de compras es la misma de Compras (11), con
   el CUIT de cada proveedor. En el celular, un bloque por comprobante; el detalle completo, en la

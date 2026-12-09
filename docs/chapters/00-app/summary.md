@@ -19,19 +19,21 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 - **Una sola aplicación** que se adapta a cualquier pantalla (R1.5).
 - **Teclado (solo computadora):** cursor con Tab, marca con las flechas; ← → pestañas y menú, ↑ ↓
   menú y listas; Enter activa, Esc cierra; como mucho 8 letras fijas por pantalla (Alt + letra),
-  solo para las acciones principales, visibles solo mientras Alt está apretado y válidas solo en la
-  pantalla que se ve; lo demás, en «Otras cosas» del renglón, de la ficha o de la pantalla, que se abre con
+  solo para las acciones principales, visibles mientras Alt está apretado y en la ayuda (sin fila
+  fija al pie) y válidas solo en la pantalla que se ve; las «?» no llevan letra; Alt O cambia el
+  modo en toda la aplicación; lo demás, en «Otras cosas» del renglón, de la ficha o de la pantalla, que se abre con
   Alt + . (el de una ficha puede ser su dorso, que se da vuelta), se recorre con ↑ ↓, se elige con Enter o con la letra de cada opción y se cierra con Esc;
   las letras solas de una lista a la que lleva una letra fija (los grupos de Administración) no
   cuentan en las 8; un filtro que se toca de una vez puede estar además a la vista (R2).
 - **Celular:** el cursor nunca arranca en una caja de texto (R2.12).
-- **Textos:** a la vista, el corto; lo que explica va detrás de una ayuda «?» o de un desplegable,
-  al lado de lo que explica (larga en la computadora, resumida en el celular); lo que una regla
-  obliga a mostrar (aviso, error, estado, bloqueo) se ve siempre, corto (R3).
+- **Textos:** cortos en la computadora y en el celular; lo que explica va en una ayuda «?» o en un
+  desplegable, al lado de lo que explica, igual en los dos; lo que una regla obliga a mostrar
+  (aviso, error, estado, bloqueo) se ve siempre, corto; una lista vacía muestra su título y la
+  acción, con la explicación en «?»; los números que filtran muestran solo los que tienen algo (R3).
 - **Conexión:** una luz con tres estados y el detalle de lo pendiente (en la computadora, en el menú
   solo la luz, y su tarjeta al tocarla, mientras hay algo pendiente o con el vínculo caído después de
-  usarlo; en el celular, solo cuando no
-  está todo en línea), en rojo si algo lleva
+  usarlo, salvo «Desconectar» tocado ahí; cerrada a mano, no vuelve hasta que cambie el estado; en
+  el celular, solo cuando no está todo en línea), en rojo si algo lleva
   demasiado sin mandarse; sin conexión, lo que no anda se pone gris (se lee, no se toca) y solo deja
   salir y avisar; sin consultas propias (R4).
 - **Versión nueva:** recién abierta se actualiza sola; en uso avisa y se puede cerrar; en segundo plano y
@@ -50,7 +52,9 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 - **Modo claro y oscuro:** un botón de sol y luna siempre a la vista (menú lateral en la computadora,
   cabecera en el celular, un rincón en la entrada); arranca como el dispositivo y, una vez tocado, el
   dispositivo recuerda la elección (no la persona, no se espeja); el cambio es un fundido, en el acto
-  sin animaciones; cada color tiene su versión oscura con el mismo significado (R11).
+  sin animaciones; cada color tiene su versión oscura con el mismo significado; Alt O lo cambia en la
+  computadora; «Volver a como viene» de Configuración lo devuelve a como está el dispositivo; lo
+  impreso sale siempre en claro (R11).
 
 ## Lo que falta decidir
 

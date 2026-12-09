@@ -98,7 +98,8 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
   (14), transferencia, cheque u otro. Se aplica a las facturas que se eligen o, si no se elige
   ninguna, a las más viejas. Hay pagos parciales.
 - **Un pago o una nota de crédito mayor que la deuda** deja saldo a favor con el proveedor, que se
-  aplica solo a sus facturas, de la más vieja a la más nueva, como en Clientes (13).
+  aplica solo a sus facturas, de la más vieja a la más nueva, como en Clientes (13); de dónde sale,
+  en una línea corta, y el detalle en «?».
 - **No se anula** un pago o una nota de crédito cuyo saldo a favor ya se usó. Anular una nota de
   crédito reabre los fallados que había cerrado (09).
 - **Un pago o una nota de crédito mal cargados** se deshacen con «Deshacer» y después se anulan, con
@@ -152,7 +153,8 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
 
 ### Las pantallas
 
-- **En Depósito:** «Para comprar», «Pedidos a proveedores», «Recibir» (con la foto y la carga a mano) y «Fallados»
+- **En Depósito:** «Para comprar», «Pedidos a proveedores» (arriba, dos filtros chicos con su
+  cantidad: «Esperan mercadería» y «Atrasados»), «Recibir» (con la foto y la carga a mano) y «Fallados»
   (09).
 - **En Negocio:** «Proveedores», con la deuda, las facturas y los pagos. La ve cualquiera: sin «Ver
   la deuda con proveedores», los proveedores y sus contactos, con los importes tapados y a la vista

@@ -54,8 +54,8 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
   más del 50 % y más de 10 unidades, las dos a la vez) se guarda igual y además va a las anomalías.
 - **«Hay N» no cuenta como conteo** para «Para contar» (16).
 - **Se deshace** con «Deshacer», como cualquier cambio de un dato (07); después, con otro ajuste.
-- **«Hay N» y «Sacar N» llevan los textos del dispositivo:** largos en la computadora, cortos en el
-  celular (00), se abran desde donde se abran.
+- **«Hay N» y «Sacar N» llevan textos cortos** en la computadora y en el celular, con lo que
+  explica en su ayuda «?» (00), se abran desde donde se abran.
 - **Los ajustes necesitan conexión.** Sin conexión se ve el último stock conocido, con su hora; la
   copia del catálogo para vender sin conexión trae el stock de ese momento (15).
 
@@ -111,7 +111,8 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
 - **Depósito → Stock:** la lista con la cantidad y los filtros «Stock bajo», «Sin contar», «Con
   apartados» y «Dados de baja con stock», buscando por texto o escaneando; en la computadora, la
   ficha del producto abierto se ve al costado de la lista.
-- **En la ficha:** «Hay N», «Sacar N» y la historia.
+- **En la ficha:** «Hay N», la acción principal, «Sacar N», «Sector y mínimo» plegado, con los dos
+  valores en su resumen, y la historia.
 - **Depósito → Fallados.**
 
 ## Lo que falta decidir

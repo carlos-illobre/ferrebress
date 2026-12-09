@@ -231,6 +231,9 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
   **entonces** ve «Mis avisos» y «Nuevo aviso», y no ve «Todos» ni «Errores sin aviso».
 - **E02** **Dado** una persona con «Atender mejoras y errores», **cuando** abre la pantalla,
   **entonces** ve además «Todos» y «Errores sin aviso».
+- **E72** **Dado** una persona sin ningún aviso, **cuando** abre «Mis avisos», **entonces** ve el título,
+  «Nuevo aviso» y una sola línea que dice que se avisa desde acá o con «Avisar», en cualquier
+  pantalla; lo demás está en su «?».
 - **E03** **Dado** una persona sin el permiso, **cuando** pide por fuera de la pantalla el aviso de
   otra persona o la lista de todos, **entonces** el servidor no se los da, dice qué permiso falta y
   queda el intento rechazado en Quién hizo qué.

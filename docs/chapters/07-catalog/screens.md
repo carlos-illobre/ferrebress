@@ -11,11 +11,11 @@ a 8), aprobadas (etapa 1).
 
 Valen para todas, salvo que se diga otra cosa:
 
-- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
-  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R6.2: todo a la vista y apagado, sin poder cambiar nada) y vacía (dice qué hacer).
+  «Reintentar», R6.2: todo a la vista y apagado, sin poder cambiar nada) y vacía (su título y la acción; la explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados: lo buscado, los filtros y el producto
   elegido (R6.1). También cerrar la ficha: «atrás» en el celular deja a la computadora en «Elegí un
   producto».
@@ -169,8 +169,8 @@ pueden ser el mismo (R11). La ve quien tiene «Unir productos»; sin él, no est
 
 - Arriba, cuántas sugerencias hay pendientes; el mismo número se ve en el menú, al lado de
   «Duplicados» (R11.1).
-- Un filtro por motivo: «Mismo código de barras», «Misma descripción», «Claude: es el mismo» y
-  «Claude: puede ser», cada uno con su cantidad (R11.8).
+- Un filtro por motivo, en un desplegable: «Mismo código de barras», «Misma descripción», «Claude:
+  es el mismo» y «Claude: puede ser», cada uno con su cantidad (R11.8).
 - Las sugerencias, las más seguras primero; las «Claude: puede ser», al final de la cola, detrás
   también de las que se dejaron para «Después» (R11.11). Cada una, con sus dos productos lado a lado (en el
   celular, uno arriba del otro): descripción, marca, código de barras, proveedor, costo y fecha de
@@ -297,7 +297,9 @@ recorrido, en Vender, 10).
 
 **En la ficha, muestra:**
 
-- El stock con sus marcas, el sector o «Sin sector», el mínimo y «Viene de a N» (R9.1, R9.4, R9.5).
+- El stock con sus marcas, «Hay N» como la acción principal de esa parte (09), «Sector y mínimo»
+  plegado, con los dos valores en su resumen (el sector o «Sin sector», y el mínimo; 09 · R8.1), y
+  «Viene de a N» (R9.1, R9.4, R9.5).
 - Su letra de conteo, A, B o C, que se calcula sola por lo que se vende, con qué quiere decir y cada
   cuánto se cuenta (16 · R7.1, R7.7). Un servicio o un combo, que no se cuentan, no la tienen
   (16 · R3.5).

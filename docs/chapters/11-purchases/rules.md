@@ -176,7 +176,8 @@ renglón por renglón y se confirma.
   Administrador (06 · R18.1; de arranque, 7), un pedido «Enviado» o «Recibido en parte» muestra «Atrasado».
 - **R4.10** **«Pedidos a proveedores» muestra** todos, del más nuevo al más viejo, con su proveedor, su estado, su
   fecha, cuántos renglones tiene y cuántos llegaron. Se filtra por estado, por proveedor y por
-  «Atrasados», y se busca por proveedor o por producto.
+  «Atrasados», y se busca por proveedor o por producto. Arriba hay dos filtros chicos, cada uno con
+  su cantidad: «Esperan mercadería» y «Atrasados» (00 · R3.7).
 
 ## 5. Recibir la mercadería
 
@@ -334,7 +335,8 @@ renglón por renglón y se confirma.
   ya hace la aplicación, sin aviso en vivo (constitución, III).
 - **R8.10** **El saldo a favor con un proveedor** es lo que se le dio de más: lo que sobra de un
   pago (R8.4) o de una nota de crédito (R9.2) mayores que la deuda, y lo que se le pagó de una compra
-  que después se anuló (R10.3). Dice de dónde sale (00 · R8.1). **Se aplica solo a las facturas de
+  que después se anuló (R10.3). Dice de dónde sale (00 · R8.1) en una línea corta («De un pago de
+  más y una nota de crédito»); el detalle, con cada importe y su fecha, en su «?». **Se aplica solo a las facturas de
   ese proveedor,** de la más vieja a la más nueva por su vencimiento: a las que deben en ese momento
   y, lo que quede, a cada factura que se carga después. Un proveedor no tiene deuda y saldo a favor a
   la vez, como un cliente (13 · R8). En cada factura se ve cuánto se le pagó con saldo a favor.
@@ -588,6 +590,9 @@ renglón por renglón y se confirma.
   **entonces** dice «8 días» y «Atrasado»; uno de 7 días, no.
 - **E45** **Dado** varios pedidos, **cuando** se filtra por «Atrasados», **entonces** quedan los
   «Enviado» y «Recibido en parte» que pasaron los días.
+- **E192** **Dado** 5 pedidos que esperan mercadería, 2 de ellos atrasados, **cuando** se abre
+  «Pedidos a proveedores», **entonces** arriba se ven «Esperan mercadería 5» y «Atrasados 2»; **y
+  dado** ninguno atrasado, **entonces** se ve solo «Esperan mercadería 5».
 - **E46** **Dado** una persona sin «Encargar compras», **cuando** le pide al servidor cancelar un
   pedido, **entonces** el servidor lo rechaza y el pedido sigue igual.
 - **E47** **Dado** un borrador, **cuando** se lo borra, **entonces** no queda ningún pedido y sus
@@ -810,6 +815,9 @@ renglón por renglón y se confirma.
   confirmar, la factura queda pagada y el proveedor tiene $ 20.000 de saldo a favor.
 - **E158** **Dado** un proveedor al que no se le debe nada, **cuando** se le anota un pago de
   $ 30.000, **entonces** queda con $ 30.000 de saldo a favor.
+- **E193** **Dado** un proveedor con saldo a favor que sale de un pago de más y de una nota de crédito,
+  **cuando** se lo mira en Negocio → Proveedores, **entonces** dice de dónde sale en una línea corta,
+  y su «?» muestra cada importe con su fecha.
 - **E159** **Dado** un pago recién confirmado, **cuando** se toca «Deshacer» dentro de los 5
   segundos, **entonces** la deuda y la caja quedan como antes y el pago no figura.
 - **E160** **Dado** un pago de ayer de $ 70.000 aplicado a dos facturas, **cuando** quien tiene

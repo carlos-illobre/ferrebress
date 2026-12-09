@@ -11,7 +11,8 @@ en [rules.md](rules.md).
 - **La pantalla:** en el celular y en la computadora, sin permiso; cada preferencia es de esa persona
   en ese dispositivo, se guarda en el dispositivo y vale en el momento; con el espejo, cada uno
   muestra y cambia lo suyo; no va a Quién hizo qué; arriba «Así la
-  tenés» y «Volver a como viene» (R1).
+  tenés» y «Volver a como viene», que también devuelve el modo claro u oscuro a como está el
+  dispositivo (R1).
 - **Animaciones:** prendidas de arranque; apagadas, nada se mueve por adorno, salvo la marca de
   espera y la barra de avance; si el sistema pide no animar, manda el sistema (R2).
 - **El formato de la hora:** «24 horas» (de arranque) o «a. m./p. m.», con un ejemplo cada una; no hay

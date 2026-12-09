@@ -8,11 +8,11 @@ en [rules.md](rules.md); acá se nombran por su número.
 
 Valen para todas, salvo que se diga otra cosa:
 
-- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
-  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R1.6), sin permiso (00 · R1.8, 02 · R7.7) y vacía (dice qué hacer).
+  «Reintentar», R1.6), sin permiso (00 · R1.8, 02 · R7.7) y vacía (su título y la acción; la explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.8).
 - **Lo que no se puede usar no se ve:** «Todos», «Errores sin aviso» y las acciones de atender
   aparecen solo con «Atender mejoras y errores» (R1.3).
@@ -37,8 +37,9 @@ A donde se llega. Para cualquiera con sesión.
 - Abrir un aviso (pantalla 3).
 - Cambiar o descartar uno que está «Sin mandar» (R4.2).
 
-**Vacía:** dice que desde acá, o con «Avisar» desde cualquier pantalla, se cuenta lo que anda mal o
-lo que se quiere mejorar, con «Nuevo aviso» a la vista.
+**Vacía:** su título y «Nuevo aviso» a la vista, con una sola línea que dice desde dónde se avisa:
+desde acá o con «Avisar», en cualquier pantalla. El resto (que sirve para contar lo que anda mal o
+lo que se quiere mejorar), en su «?» (00 · R3.6).
 
 **Sin conexión:** la lista se ve gris, con «Reintentar»; los avisos «Sin mandar» y «Nuevo aviso»
 siguen andando.

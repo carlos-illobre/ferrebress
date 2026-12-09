@@ -30,6 +30,8 @@ la conexión, los formatos) están en el [capítulo 00](../00-app/rules.md).
   abrió la entrada: tocá «Continuar con Google» otra vez.».
   - El botón de Google es el de Google, dibujado en su propio marco: no tiene letra con Alt
     (00 · R2.8) ni lo recorren las flechas; se llega a él con Tab.
+  - Sigue el modo de la entrada (00 · R11): en modo claro, con el tema claro de Google; en modo
+    oscuro, con el oscuro. Al cambiar de modo, cambia con él.
   - Mientras Google lo dibuja, su lugar, del mismo tamaño, muestra que está cargando, con las
     esperas de 00 · R7: nada antes de 300 ms; después, una línea fina con un tramo que la recorre;
     pasado 1 s, «Conectando con Google…». Cuando llega, la línea se completa y el botón aparece
@@ -162,22 +164,23 @@ enviar es «Salir» (R5.2).
 
 ## 7. La entrada
 
-- **R7.1** Se ve como su maqueta aprobada. En la computadora,
-  `docs/design/mockups/sign-in/adapted/`, en una sola pantalla que se adapta al ancho. En el
-  celular, `docs/design/mockups/sign-in-phone-dark/final/`: oscura, con su letra, sus colores y sus
-  íconos, que no tiene que parecerse a la computadora. En el celular también está Google. Lo que se ofrece
-  depende del dispositivo y no del ancho: la computadora siempre muestra el QR y nunca la huella ni
-  «Escanear», aunque su ventana sea angosta; ahí el QR va arriba, sus pasos debajo, y después Google.
-  Arriba a la derecha dice el nombre de la computadora (04 · R9), o «Esta computadora» si no tiene, y
-  si llega al servidor.
-  - La entrada del celular lleva debajo del logo «Tu ferretería, siempre en orden», y dice
-    «Iniciá sesión» y «Accedé a tu cuenta para gestionar precios,
-    ventas y stock desde cualquier lugar.»; sus formas de entrar son «Continuar con Google»,
-    «Ingresar con huella» («Rápido y seguro») y «Escanear código QR» («Entrá en la computadora con
-    su código»), separadas por «o», y abajo dice «¿No tenés cuenta? Contactá a tu administrador.».
-    Esas palabras son solo de esta pantalla: el resto de la aplicación dice «Entrar».
-- **R7.2** La entrada de la computadora tiene «Ver el manual», debajo de lo que hace Ferrebress (en
-  el celular, el manual se abre desde Más), y abre el manual sin haber entrado (00 · R6.1). Sin
+- **R7.1** **Qué tiene que haber y qué se destaca.** Una sola pantalla que se adapta al ancho. Lo que
+  se ofrece depende del dispositivo y no del ancho:
+  - **En la computadora** se destacan el código QR, con sus pasos, y «Continuar con Google». Nunca
+    muestra la huella ni «Escanear», aunque su ventana sea angosta; ahí el QR va arriba, sus pasos
+    debajo, y después Google. Arriba a la derecha dice el nombre de la computadora (04 · R9), o «Esta
+    computadora» si no tiene, y si llega al servidor.
+  - **En el celular** se destacan sus tres formas de entrar: «Continuar con Google», «Ingresar con
+    huella» y «Escanear código QR», para hacer entrar a la computadora con su código. El botón de la
+    huella se llama «Ingresar con huella» en toda la entrada (R2.11).
+  - **Los textos son cortos** (00 · R3.2): dice «Iniciá sesión», y lo que explica cada forma de
+    entrar va en su «?». El subtítulo («Accedé a tu cuenta para gestionar precios, ventas y stock
+    desde cualquier lugar.») y lo que hace Ferrebress también van en «?»; «Ver el manual» queda al
+    pie (R7.2). Abajo dice «¿No tenés cuenta? Contactá a tu administrador.».
+  - «Iniciá sesión», «Continuar con Google», «Ingresar con huella» y «Escanear código QR» son
+    palabras solo de esta pantalla: el resto de la aplicación dice «Entrar».
+- **R7.2** La entrada de la computadora tiene «Ver el manual» al pie (en el celular, el manual se
+  abre desde Más), y abre el manual sin haber entrado (00 · R6.1). Sin
   conexión se pone gris (00 · R4.4).
 - **R7.3** En un rincón tiene el botón de sol y luna, y la entrada también tiene su modo claro y su
   modo oscuro, como toda la aplicación (00 · R11). Antes de saber quién es, vale lo del dispositivo:
@@ -303,8 +306,13 @@ enviar es «Salir» (R5.2).
 
 ### La entrada
 
-- **E38** **Dado** la entrada, **cuando** se abre en la computadora y en el celular, **entonces** se ve
-  como su maqueta aprobada, con «Continuar con Google» en los dos.
+- **E38** **Dado** la entrada, **cuando** se abre en la computadora, **entonces** se destacan el código
+  QR y «Continuar con Google», con «Ver el manual» al pie, y el subtítulo y lo que hace Ferrebress
+  están en «?», no a la vista; **y cuando** se abre en el celular, **entonces** se destacan
+  «Continuar con Google», «Ingresar con huella» y «Escanear código QR», y lo que explica cada una
+  está en su «?».
+- **E46** **Dado** la entrada en modo claro, **cuando** se la mira, **entonces** el botón de Google está
+  con el tema claro de Google; **cuando** se pasa a modo oscuro, **entonces** cambia al oscuro.
 ### Seguridad
 
 - **E40** **Dado** el pase de una sesión, **cuando** se lo busca en la base, **entonces** solo está su

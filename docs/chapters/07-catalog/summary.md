@@ -138,7 +138,8 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
 
 - **Se anotan** unir (cuál quedó, los datos descartados, el stock de cada uno), separar, «Son
   distintos» y la sugerencia de Claude con su motivo.
-- **Catálogo → Duplicados,** con las sugerencias, su número y un filtro por motivo. En la ficha: la
+- **Catálogo → Duplicados,** con las sugerencias, su número y un filtro por motivo, en un desplegable con la
+  cantidad de cada uno. En la ficha: la
   lista de proveedores con su costo y el proveedor en uso, «Unir con…» y «Separar». Necesita conexión.
 
 ### Lo que otros capítulos suman a la ficha y a la búsqueda (R9)

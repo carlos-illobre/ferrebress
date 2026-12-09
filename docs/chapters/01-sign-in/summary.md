@@ -18,8 +18,10 @@ Entrar, salir y el marco vacío al que se llega. Reglas completas en [rules.md](
   hizo y con la prueba de su pase (R4).
 - **Salir:** en la tarjeta de la persona (computadora) o en Más (celular), con o sin conexión (R5).
 - **Al entrar:** el marco vacío, con todo en «Pronto» en pruebas (R6).
-- **La entrada:** la de su maqueta aprobada, una sola pantalla para los dos, con Google también en el
-  celular, y el sol y la luna en un rincón, con el modo del dispositivo (R7).
+- **La entrada:** una sola pantalla para los dos; en la computadora se destacan el QR y «Continuar con
+  Google»; en el celular, Google, «Ingresar con huella» y escanear; lo que explica, el subtítulo y
+  lo que hace Ferrebress, en «?»; «Ver el manual» al pie; el sol y la luna en un rincón, con el modo
+  del dispositivo, y el botón de Google con el tema de Google de ese modo (R2.1, R7).
 
 ## Lo que falta decidir
 

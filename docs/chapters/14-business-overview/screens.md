@@ -8,12 +8,12 @@ reglas están en [rules.md](rules.md); acá se nombran por su número.
 
 Valen para todas, salvo que se diga otra cosa:
 
-- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
-  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando, con su avance si tarda (00 · R7); sin conexión (gris con lo
-  último que se vio, su hora y «Reintentar», R9.6); sin permiso (00 · R2, 02 · R7.7); y vacía (dice
-  qué hacer).
+  último que se vio, su hora y «Reintentar», R9.6); sin permiso (00 · R2, 02 · R7.7); y vacía (su título y la acción;
+  la explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.5, R9.9).
 - **Lo que no se puede usar no se ve:** cada pestaña, cada número y cada acción aparecen solo para
   quien tiene su permiso (R1.2, R9.2).
@@ -33,7 +33,8 @@ caja» o «Cerrar la caja» (R1.3); en el celular, como pestaña de Vender.
 - **Para quien tiene «Ver los cierres de caja»:** cuánto efectivo debería haber, con su cuenta
   (R2.4), y todos los movimientos de la caja abierta, del más nuevo al más viejo: ventas en
   efectivo, cobros de cuenta corriente, reintegros, retiros, gastos, ingresos, pagos a proveedores,
-  saldo a favor devuelto y ajustes; y los totales de los medios electrónicos hasta ahora (R8.4).
+  saldo a favor devuelto y ajustes; y los totales de los medios electrónicos hasta ahora, en un
+  desplegable (R8.4).
 - **Para quien no lo tiene:** solo los retiros, los gastos y los ingresos de la caja abierta, sin
   ningún total: el cajón tapado, con un texto que dice quién lo puede ver (R1.3).
 - De cada movimiento: la hora, qué es, su importe con su signo, su motivo o categoría, quién lo hizo
@@ -128,8 +129,10 @@ persona, por fechas y «con diferencia»), en «Otras cosas» de la pantalla.
 Un cierre guardado. Lo ve quien lo acaba de hacer, recién guardado, y después quien tiene «Ver los
 cierres de caja» (R8.1).
 
-**Muestra** (R8.3): la fecha y la hora, quién cerró y desde cuándo cubre; lo contado, lo esperado
-con su cuenta y la diferencia, con su nota; los recuentos, con lo que dio cada uno; el fondo que
+**Muestra** (R8.3): arriba, a la vista, lo contado, lo esperado con su cuenta y la diferencia. Lo
+demás, en desplegables cerrados, salvo lo que pide algo (la comparación con el posnet y el banco sin
+hacer, los reintegros electrónicos pendientes), que se ve abierto: la fecha y la hora, quién cerró y
+desde cuándo cubre; la nota; los recuentos, con lo que dio cada uno; el fondo que
 quedó y lo que se sacó; los movimientos, agrupados por tipo y con su total; los medios electrónicos
 y lo cobrado por cada persona; la comparación con el posnet y el banco, o «sin comparar»; los
 reintegros electrónicos pendientes; las ventas, los cobros de cuenta corriente y los movimientos que
@@ -173,8 +176,9 @@ Con «Ver cómo va el negocio».
 - El resumen en palabras (R10.5).
 - El total vendido, la cantidad de ventas y el promedio por venta, cada uno comparado con el período
   anterior y con el mismo período del año pasado. Si el período no terminó, contra los mismos días
-  del otro, y dice contra qué días es; «hoy» se compara con ayer hasta la misma hora (R10.2). En el celular, a
-  la vista solo la del período anterior; la del año pasado, al tocar el número.
+  del otro, y dice contra qué días es; «hoy» se compara con ayer hasta la misma hora (R10.2). En la
+  computadora y en el celular, a la vista solo la del período anterior; la del año pasado, al tocar
+  el número.
 - El único gráfico (R9.7): las ventas por día del período contra el anterior y, con «Ver la ganancia», la
   ganancia bruta (R10.4). Sus números se leen también como tabla.
 - Con «Ver la deuda con proveedores»: la deuda con proveedores y lo que vence en 7 días (R9.10).
@@ -275,9 +279,9 @@ el anterior y el actual se marca «en curso» (R16.1).
 - Las compras del mes: neto, IVA por tasa, «Otros impuestos y percepciones» en su columna y total,
   por tipo de factura (R16.1, R16.3). Las facturas B y C llevan su total como neto, marcado «IVA
   incluido», y no entran en la cuenta aproximada.
-- La cuenta aproximada: IVA de las ventas menos IVA de las compras, «a pagar» o «a favor», con la
-  aclaración de que es aproximada y de que no cuenta los otros impuestos y percepciones ni las
-  compras con factura B o C (R16.4).
+- La cuenta aproximada: IVA de las ventas menos IVA de las compras, «a pagar» o «a favor», con
+  «aproximada» a la vista; que no cuenta los otros impuestos y percepciones ni las compras con
+  factura B o C, en su «?» (R16.4).
 
 **Celular:** un bloque por comprobante, con su neto, su IVA y su total, en vez de las tablas; el
 detalle completo, en la planilla (R16.6).

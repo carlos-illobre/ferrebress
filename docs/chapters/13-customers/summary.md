@@ -115,8 +115,8 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
   deuda», «Atrasados», «Con saldo a favor» y «Dados de baja», excluyentes (uno por vez), y arriba el total que deben y el total
   en saldo a favor; y «Para recordar».
 - **La ficha:** los datos; el saldo con su cuenta; las ventas, los pagos, los presupuestos y los
-  pedidos; lo que más compra; y «Cobrar», «Resumen» y «Recordar». En la computadora, Alt + D, U, F,
-  P y O van a Datos, Cuenta, Saldo a favor, Pagos y Compras, y Alt + C cobra. En el celular, lo secundario
+  pedidos; lo que más compra; y «Cobrar», a la vista, y «Resumen» y «Recordar», en el «…» de la ficha. En
+  la computadora, Alt + D, U, F, P y M van a Datos, Cuenta, Saldo a favor, Pagos y Compras, y Alt + C cobra. En el celular, lo secundario
   (configurar la cuenta, Unir, Dar de baja y Borrar) va en «Otras cosas» de la ficha.
 - **Desde Vender:** elegir el cliente, el alta rápida y «Cobrar cuenta».
 

@@ -345,7 +345,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
     Lleva «Deshacer» (R1.4);
   - **«Después»,** que la deja pendiente, al final de la lista.
 - **R11.8** **El orden y el filtro:** primero las más seguras («Mismo código de barras», «Misma
-  descripción», «Claude: es el mismo», «Claude: puede ser»). Se filtra por motivo.
+  descripción», «Claude: es el mismo», «Claude: puede ser»). Se filtra por motivo con un
+  desplegable que dice la cantidad de cada motivo.
 - **R11.11** **La acción principal depende de qué tan segura es la sugerencia** (00 · R1.12). En las
   seguras («Mismo código de barras», «Misma descripción» y «Claude: es el mismo»), **«Es el mismo» es
   el botón principal**. Las dudosas, «Claude: puede ser», van al final de la cola, también detrás de
@@ -776,6 +777,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   «Después» siguen estando.
 - **E101** **Dado** 30 sugerencias, 4 de «Mismo código de barras», **cuando** se filtra por ese
   motivo, **entonces** quedan las 4; sin filtro, van primeras.
+- **E161** **Dado** 30 sugerencias, 4 de «Mismo código de barras» y 26 de «Misma descripción», **cuando**
+  se abre el filtro por motivo, **entonces** es un desplegable que dice «Mismo código de barras 4» y
+  «Misma descripción 26».
 - **E102** **Dado** una persona sin «Unir productos», **cuando** mira Catálogo, **entonces** no ve
   «Duplicados»; y si le pide las sugerencias al servidor, no se las da.
 - **E103** **Dado** dos personas con la misma sugerencia abierta, **cuando** la primera toca «Son

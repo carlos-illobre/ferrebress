@@ -10,13 +10,13 @@ Las reglas están en [rules.md](rules.md) y sus partes
 
 Valen para todas, salvo que se diga otra cosa:
 
-- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
-  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado. En el celular el cursor no arranca en una caja
   de texto (00 · R2.12).
 - **Los estados de siempre:** cargando (00 · R7); sin conexión (lo que anda sin conexión sigue
   andando en un dispositivo con «Trabajar sin conexión», R8; lo demás, gris con lo último que se vio
-  y «Reintentar», R1.7); sin permiso (00 · R1.8, 02 · R7.7); y vacía (dice qué hacer).
+  y «Reintentar», R1.7); sin permiso (00 · R1.8, 02 · R7.7); y vacía (su título y la acción; la explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.8).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso (R1.2).
 - **Los errores van en el lugar** y dicen qué hacer; nada pide confirmación, salvo anular y los
@@ -155,8 +155,9 @@ Las ventas ya cobradas (R12).
 
 **Muestra:**
 
-- Arriba, con «Ver las ventas del día»: el total, cuántas ventas, lo cobrado con cada medio y el
-  promedio; aparte, lo devuelto, lo anulado y los «Cobros de cuenta corriente» (R12.2). Con «Ver la
+- Arriba, con «Ver las ventas del día»: el total, cuántas ventas y el promedio; en el desplegable
+  «Medios y aparte», lo cobrado con cada medio y, aparte, lo devuelto, lo anulado y los «Cobros de
+  cuenta corriente» (R12.2). Con «Ver la
   ganancia», la ganancia (R12.3). Sin «Ver las ventas del día», nada de esto.
 - El día que se mira, que se cambia con «Ver ventas de otros días»: de una lista de los últimos 7
   días, o con «Elegir fecha» (R12.1).
@@ -228,8 +229,8 @@ lo que se lleva y Enter en el último paso confirma.
 
 La lista de presupuestos (R17). Necesita conexión.
 
-**Muestra:** un buscador por cliente, producto o número; un filtro por estado, que en la
-computadora son pastillas a la vista y se repite en «Otras cosas» de la pantalla (R17.7); y cada presupuesto
+**Muestra:** un buscador por cliente, producto o número; un solo selector de estado, a la vista, que
+arranca en «Sin convertir» y se repite en «Otras cosas» de la pantalla (R17.7); y cada presupuesto
 con su número, fecha, cliente, total, hasta cuándo vale, estado y quién lo hizo (R17.7). Al abrir
 uno: sus renglones con cantidad y precio, sus descuentos, su total y, si está convertido, el acceso
 a su venta.
@@ -294,7 +295,7 @@ comprar», Alt + 5 a Alt + 8 eligen el motivo y Alt + P, con la letra del perío
 (R19.4). En «Otras cosas» de la pantalla, el período y el filtro por motivo, repetidos, y
 actualizar; en «Otras cosas» de un grupo de descripción libre, «Juntar con…».
 
-**Celular:** arriba, Hoy, Semana y Mes y el filtro por motivo, a la vista; el rango de fechas y
+**Celular:** arriba, Hoy, Semana y Mes y la pastilla «Motivo», a la vista, que abre los motivos; el rango de fechas y
 actualizar, en «Otras cosas» de la pantalla (R19.4).
 
 ## 9. Catálogo → Ítems libres

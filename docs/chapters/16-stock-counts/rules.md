@@ -155,9 +155,10 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 ## 6. Revisar y cerrar
 
 - **R6.1** **«Revisar y cerrar»** se abre desde el conteo, con «Ajustar stock». Es el único lugar
-  donde se ve lo contado contra lo esperado. En el celular, mientras quedan productos del sector
-  sin contar, está en «Otras cosas» de la pantalla, para que la lista tenga lugar; con todo contado, queda
-  a la vista. Se puede abrir igual en los dos casos, con las mismas reglas.
+  donde se ve lo contado contra lo esperado. En el celular es un botón siempre a la vista; mientras
+  quedan productos del sector sin contar, es uno más, y con todo contado pasa a ser la acción
+  principal de la pantalla (00 · R1.12). Se puede abrir igual en los dos casos, con las mismas
+  reglas.
 - **R6.2** **Las diferencias:** de cada producto contado, lo contado, lo esperado (R5.3) y la
   diferencia, con las diferencias primero, de la más grande a la más chica; los que coinciden,
   después. Quien tiene «Ver costos» (08 · R1.2) ve además cada diferencia en pesos, al costo, y el
@@ -409,8 +410,8 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 ### Revisar y cerrar
 
 - **E88** **Dado** un conteo en el celular con productos del sector sin contar, **cuando** se lo
-  mira, **entonces** «Revisar y cerrar» está en «Otras cosas» de la pantalla; **cuando** se cuenta el
-  último, **entonces** queda a la vista.
+  mira, **entonces** «Revisar y cerrar» es un botón a la vista, sin destacar; **cuando** se cuenta el
+  último, **entonces** pasa a ser la acción principal.
 - **E42** **Dado** un conteo con un producto contado 9 y esperado 12, otro contado 5 y esperado 5,
   **cuando** se abre «Revisar y cerrar», **entonces** el primero va arriba, con − 3, y el segundo
   después, sin diferencia.

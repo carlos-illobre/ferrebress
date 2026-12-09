@@ -8,12 +8,12 @@ reglas están en [rules.md](rules.md); acá se nombran por su número.
 
 Valen para todas, salvo que se diga otra cosa:
 
-- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
-  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (00 · R7); sin conexión (lo último que se supo, con su hora;
-  lo que necesita conexión, gris, R11.5); sin permiso (00 · R2, 02 · R7.7); y vacía (dice qué
-  hacer).
+  lo que necesita conexión, gris, R11.5); sin permiso (00 · R2, 02 · R7.7); y vacía (su título y la acción; la
+  explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.7).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso (R1.2).
 - **Cada importe dice de dónde sale** al tocarlo (R5.8, R8.5).
@@ -77,8 +77,8 @@ anomalía.
 **Se puede:**
 
 - «Cobrar», con «Cobrar cuentas corrientes» (pantalla 4).
-- «Resumen» y «Recordar», con «Cobrar cuentas corrientes» o «Administrar clientes» (pantalla 5,
-  R9.4).
+- «Resumen» y «Recordar», con «Cobrar cuentas corrientes» o «Administrar clientes», desde el «…»
+  («Otras cosas») de la ficha, en el celular y en la computadora (pantalla 5, R2.6, R9.4).
 - Mandar de nuevo el recibo de un pago y anular un pago, con su motivo (R7.7, R7.8). El pago con
   medio electrónico anulado después del cierre de su caja dice qué hacer afuera y lleva el tilde
   de «hecho» (R7.9). Si el saldo a
@@ -98,7 +98,7 @@ repetido o que no vale (R2.3, R2.4); límite o descuento que no vale (E28, E31).
 descuento; se puede cobrar; todo lo demás, gris (R11).
 
 **Teclado (computadora):** seis letras fijas: una para cada parte, Alt + D (Datos), Alt + U
-(Cuenta), Alt + F (Saldo a favor), Alt + P (Pagos) y Alt + O (Compras), y Alt + C para «Cobrar». Lo demás está en «Otras cosas» de la ficha (00 · R2.14): «Resumen»,
+(Cuenta), Alt + F (Saldo a favor), Alt + P (Pagos) y Alt + M (Compras), y Alt + C para «Cobrar». Lo demás está en «Otras cosas» de la ficha (00 · R2.14): «Resumen»,
 «Recordar», «Devolver saldo a favor» y, con «Administrar clientes», habilitar o quitar la cuenta
 corriente, poner el límite, poner el descuento, cargar la «Deuda anterior», «Unir con…», «Dar de
 baja» o «Reactivar», y «Borrar sus datos». En «Otras cosas» de cada pago, mandar de nuevo el recibo y

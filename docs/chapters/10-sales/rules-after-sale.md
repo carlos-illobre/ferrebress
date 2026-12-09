@@ -27,7 +27,9 @@ es la del capítulo.
 - **R12.2** **Arriba, los totales del día:** el total vendido, cuántas ventas, lo cobrado con cada
   medio de pago (Crédito, además, por cantidad de cuotas) y el promedio por venta. Aparte: lo
   devuelto, lo anulado y los «Cobros de cuenta corriente» (R5.13), que no suman al total vendido. Lo
-  anulado no cuenta en el total ni en la cantidad. En este informe del día, la ganancia se ve solo
+  anulado no cuenta en el total ni en la cantidad. A la vista van el total, cuántas ventas y el
+  promedio; lo cobrado con cada medio y lo de aparte (lo devuelto, lo anulado y los cobros de cuenta
+  corriente) van en el desplegable «Medios y aparte». En este informe del día, la ganancia se ve solo
   con «Ver la ganancia» (R12.3).
 - **R12.3** **La ganancia del día** se ve solo con «Ver la ganancia» (14 · R9.2), como toda ganancia;
   ese permiso incluye «Ver costos». Lo vendido sin costo va aparte (R7.8). Sin el permiso, el
@@ -176,6 +178,10 @@ es la del capítulo.
 
 ### «Ventas del día»
 
+- **E341** **Dado** un día con ventas, una devolución, una venta anulada y un cobro de cuenta
+  corriente, **cuando** se abre «Ventas del día», **entonces** arriba se ven el total, cuántas ventas
+  y el promedio, y lo cobrado con cada medio, lo devuelto, lo anulado y los cobros de cuenta
+  corriente están en el desplegable «Medios y aparte».
 - **E173** **Dado** una persona con «Vender» y sin «Ver las ventas del día», **cuando** abre «Ventas
   del día», **entonces** ve solo las ventas que cobró hoy, sin totales arriba.
 - **E174** **Dado** lo mismo, **cuando** pide por fuera de la pantalla las ventas de otra persona o

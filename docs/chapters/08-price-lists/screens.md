@@ -6,11 +6,11 @@ Las reglas están en [rules.md](rules.md); acá se nombran por su número.
 
 Valen para todas, salvo que se diga otra cosa:
 
-- **En el celular y en la computadora,** con las mismas reglas y los mismos textos (largos en la
-  computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
+- **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R1.5), sin permiso (00 · R2, 02 · R7.7) y vacía (dice qué hacer).
+  «Reintentar», R1.5), sin permiso (00 · R2, 02 · R7.7) y vacía (su título y la acción; la explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.6).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso
   (R1.2).
@@ -26,11 +26,13 @@ Los proveedores y la entrada para subir una lista.
 - Un buscador de proveedores, que filtra mientras se escribe, sin distinguir acentos ni mayúsculas
   (R1.1).
 - Los proveedores, en orden alfabético, cada uno con:
-  - su nombre, su vendedor, su teléfono o WhatsApp, su correo y su nota (los ve cualquiera, R1.3);
+  - su nombre y, en una línea, su contacto: el vendedor y el teléfono o WhatsApp, con el correo y
+    la nota más apagados (los ve cualquiera, R1.3);
   - la fecha de su última lista aplicada y hace cuántos días, o «Sin listas todavía» (con «Ver
     costos»);
-  - si tiene algo pendiente: «En espera» (con un acceso a ver qué cambia) o «No se pudo leer» (con
-    el motivo), con «Ver costos»;
+  - si tiene algo pendiente: «En espera» (con un acceso a ver qué cambia) o «No se pudo leer», con
+    el motivo en una línea, cortada si no entra; el texto entero se ve al pasar el mouse o al
+    tocarlo; con «Ver costos»;
   - «Subir lista» de ese proveedor (con «Cargar listas»).
 - Los proveedores dados de baja no están en la lista: se ven con un filtro aparte, «Dados de baja»,
   cada uno con «Reactivar» (R2.5).
@@ -93,10 +95,10 @@ espera» de un proveedor.
 
 **Muestra:**
 
-- De quién es, su fecha, el nombre del archivo, si es completa o de solo cambios, quién la subió y
-  cuándo (R6.2). Si la leyó un lector nuevo, «Lector nuevo: revisala» bien a la vista (R5.7).
-- El resumen: nuevos, cambian de costo (con la variación promedio, sin los «Para revisar»), quedan igual, ya no vienen y
-  filas salteadas. Cada número filtra el detalle al tocarlo.
+- De quién es, su fecha y si es completa o de solo cambios; el nombre del archivo y quién la subió
+  y cuándo, en una línea apagada (R6.2). Si la leyó un lector nuevo, «Lector nuevo: revisala» bien a la vista (R5.7).
+- El resumen: nuevos, cambian de costo, quedan igual, ya no vienen y filas salteadas. La variación
+  promedio de los que cambian, y que no cuenta los «Para revisar», van en su «?». Cada número filtra el detalle al tocarlo.
 - «Para revisar», arriba de todo: los costos que cambian más que el porcentaje del ajuste de Administración (R6.4; 06 · R8.1, de arranque 50 %).
 - El detalle, producto por producto: código, descripción, marca, costo anterior y nuevo, y cuánto
   cambia; los que cambian primero. Cada costo deja ver su cuenta (R3.4). Se busca por código o
@@ -142,7 +144,8 @@ Todo lo de un proveedor. Se llega desde la pantalla 1.
   «Deshacer» (R1.7). Agregar, quitar y ordenar descuentos. Si el cambio recalcula costos, antes se
   ve cuántos cambian y se confirma (R3.5).
 - Subir una lista de este proveedor, con «Cargar listas» (pantalla 2).
-- Dar de baja el proveedor, con «Administrar proveedores», viendo antes cuántos productos pierden
+- Dar de baja el proveedor, con «Administrar proveedores», desde el «…» («Otras cosas») de su
+  pantalla, no a la vista, viendo antes cuántos productos pierden
   su costo y cuántos quedan dados de baja, y confirmando; no tiene «Deshacer» (R2.4). Se vuelve
   atrás con «Reactivar», si está dado de baja (R2.5).
 

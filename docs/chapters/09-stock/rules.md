@@ -133,7 +133,8 @@ aunque el sistema diga que no hay.
 
 ## 5. Corregir el stock a mano
 
-- **R5.1** **«Hay N»,** en la ficha del producto: se dice cuántas hay y el sistema calcula la
+- **R5.1** **«Hay N»,** en la ficha del producto, es la acción principal de su parte de stock
+  (00 · R1.12): se dice cuántas hay y el sistema calcula la
   diferencia. Antes de confirmar se ve la cuenta («Había 12, hay 9: se restan 3»). Vale para un
   producto «sin contar», que pasa a tener ese número (R2.2), y vale 0. No cuenta como un conteo
   para «Para contar» (16 · R7.3).
@@ -186,9 +187,8 @@ aunque el sistema diga que no hay.
   para que decida de nuevo (como 07 · R1.5). Una venta o una compra en el medio no rechaza el
   ajuste: «Hay N» dice cuántas hay en ese momento.
 - **R5.12** **«Hay N» y «Sacar N» son los mismos en toda la aplicación,** se abran desde donde se
-  abran (la ficha del producto, una anomalía), y llevan los textos del dispositivo: en la
-  computadora, los largos; en el celular, los cortos (00 · R3.2). Los dos dicen lo mismo; cambia
-  solo cuánto explican.
+  abran (la ficha del producto, una anomalía), y llevan textos cortos en la computadora y
+  en el celular, con lo que explica en su ayuda «?» (00 · R3.2).
 
 ## 6. Fallados
 
@@ -251,7 +251,8 @@ aunque el sistema diga que no hay.
 - **R8.1** **Cada producto puede tener un mínimo,** opcional, cargado a mano en la ficha
   (07 · R9.5), con los decimales de su unidad y mayor que 0. Lo carga quien tiene «Cambiar los datos
   de un producto» (07 · R4.3), y se guarda al cambiarlo, con «Deshacer» (07 · R1.4). Vaciarlo lo
-  saca.
+  saca. En la ficha, el mínimo y el sector (16) van juntos, plegados en «Sector y mínimo», con los
+  dos valores en su resumen; se abre para cambiarlos.
 - **R8.2** **Con el stock libre por debajo del mínimo,** el producto lleva la marca «stock bajo».
   El stock libre es lo que hay menos lo apartado para pedidos de clientes (R3.4): lo apartado ya
   tiene dueño y no sirve para el mostrador. Con mínimo 5, un producto con 6 y 2 apartados tiene 4
@@ -466,9 +467,13 @@ aunque el sistema diga que no hay.
 - **E101** **Dado** un producto con 12 un., **cuando** se hace «Sacar 5» con el motivo «Devolución
   al proveedor», **entonces** quedan 7, la historia lo muestra con ese motivo y no hay nada nuevo en
   «Fallados».
-- **E112** **Dado** la ficha de un producto en el celular, **cuando** se abre «Hay N» o «Sacar N»,
-  **entonces** sus títulos, botones y explicaciones están con los textos cortos; **y dado** lo mismo
-  en la computadora, con los largos, y dicen lo mismo.
+- **E112** **Dado** la ficha de un producto en el celular o en la computadora, **cuando** se abre
+  «Hay N» o «Sacar N», **entonces** sus títulos y botones están con los textos cortos, lo que
+  explica está en su ayuda «?», y los dos dispositivos dicen lo mismo.
+- **E115** **Dado** un producto en el «Estante 4» con mínimo 5, **cuando** se abre su ficha,
+  **entonces** el sector y el mínimo están plegados en «Sector y mínimo», con «Estante 4 · mín. 5» en
+  su resumen, y «Hay N» es la acción principal de su parte de stock; **cuando** se abre «Sector y
+  mínimo», **entonces** se pueden cambiar, con su permiso.
 
 ### Fallados
 
