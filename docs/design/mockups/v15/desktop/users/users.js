@@ -174,7 +174,7 @@
     FB.dialog({ size: "sm", icon: "triangle-alert", tone: "urgent", title: "No se guardó: " + FB.esc(D.displayName(p)) + " ya no está activa",
       body: '<p class="t-body" style="margin:0">La dio de baja Marcos Paz hace un momento, desde otra computadora. No se cambió nada: ahora ves cómo quedó.</p>',
       foot: '<span class="spacer"></span><button class="btn btn-primary" data-close data-key="E">Entendido</button>' });
-    p.status = "off"; p.offSince = "8 dic 2026"; p.sessions = []; p.phones = [];
+    p.status = "off"; p.offSince = "08/12/2026"; p.sessions = []; p.phones = [];
     refresh();
     return true;
   }
@@ -315,7 +315,7 @@
       foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>No, dejarla</button><button class="btn btn-danger strong" data-a="ok" data-key="D">' + FB.icon("user-x", "icon-s") + "Dar de baja</button>" });
     FB.$('[data-a="ok"]', d.el).addEventListener("click", function () {
       d.close(); if (raced(p)) return;
-      p.status = "off"; p.offSince = "8 dic 2026"; p.sessions = []; p.phones = []; refresh();
+      p.status = "off"; p.offSince = "08/12/2026"; p.sessions = []; p.phones = []; refresh();
       FB.toast("Diste de baja a " + FB.esc(D.displayName(p)), { ok: true });
     });
   }

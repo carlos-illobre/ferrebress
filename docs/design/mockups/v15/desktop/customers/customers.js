@@ -23,7 +23,7 @@
      se sigue trabajando con la que hay. Estado de la maqueta: ?copy=old */
   function copyNotice() {
     if (new URLSearchParams(location.search).get("copy") !== "old") return "";
-    return '<div class="notice urgent" data-copy-old style="margin-bottom:12px;align-items:center">' + FB.icon("database", "icon") + '<span class="grow">Copia del jueves 3</span>' +
+    return '<div class="notice urgent" data-copy-old style="margin-bottom:12px;align-items:center">' + FB.icon("database", "icon") + '<span class="grow">Copia del 03/12</span>' +
       '<button class="help-q" data-help="Pasaron más de 3 días sin ponerse al día por Wi-Fi. Podés seguir trabajando con la que hay." data-help-title="La copia" aria-label="Por qué avisa">?</button>' +
       '<button class="btn sm' + (FB.offline() ? " is-offline-dim" : "") + '" data-copy-update' + (FB.offline() ? ' title="Necesita conexión"' : "") + '>Ponerla al día con datos · 1,2 MB</button></div>';
   }

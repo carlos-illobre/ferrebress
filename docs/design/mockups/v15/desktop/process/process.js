@@ -75,14 +75,7 @@
       i.addEventListener("change", function () { saveField(i); });
       i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); i.blur(); } if (e.key === "Escape") { i.value = P[i.dataset.field]; i.blur(); } });
     });
-    // 17 · R1.5: sin conexión la pantalla queda gris con lo último que se vio, pero «Bajar» sigue andando
-    // (la excepción a la pantalla común): solo se apagan «Dibujar» y el «…»
-    function keepDownload() {
-      if (!FB.offline()) return;
-      $$(".header .actions").forEach(function (el) { el.classList.remove("is-offline-dim"); });
-      $$('.header [data-act="draw"], .header [data-act="delete"]').forEach(function (b) { b.classList.add("is-offline-dim"); });
-    }
-    keepDownload(); FB.on(keepDownload);
+    // 17 · R1.5: sin conexión «Bajar» sigue andando: lleva data-offline="works" y el marco no lo pone gris
     FB.addState({ id: "p", label: "Qué proceso", value: P.id, options: F.PROCS.map(function (p) { return [p.id, p.name]; }), onChange: function (v) { var u = new URL(location.href); u.searchParams.set("p", v); location.href = u.toString(); } });
   });
 })();

@@ -8,7 +8,7 @@
   var poId = D.q.get("po") || "0141", isNew = poId === "new";
   var FROM_TOBUY = {
     bul: [["plugs", "BC-S8T", 10], ["washers", "BC-AR14", 1.2], ["ties", "BC-P200", 3], ["glue", "BC-C250", 4], ["t2", "BC-T2", 1]],
-    hid: [["valve", "HO-LP12", 6, "rq"]], ele: [["cable", "EM-25C", 100], ["insul", "EM-CA20", 10], ["switch", "EM-IE10", 6, "oo"]],
+    hid: [["valve", "SP-LP12", 6, "rq"]], ele: [["cable", "EM-25C", 100], ["insul", "EM-CA20", 10], ["switch", "EM-IE10", 6, "oo"]],
     pin: [["paint", "PM-LI4", 4], ["pva", "PM-CV1", 2]], her: [["disc", "HP-D115", 4], ["gloves", "HP-GM9", 3]]
   };
   function line(r) { return { pid: r[0], code: r[1], qty: r[2], got: 0, client: r[3] || null, fresh: true }; }

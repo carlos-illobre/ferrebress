@@ -207,7 +207,7 @@
     L = F.render(host, g, { sel: live ? null : sel, zoom: zoom, problems: prob, changed: live ? {} : changed, fresh: fresh });
     $(".pe-canvas").classList.toggle("is-live", live);
     var e = $(".pe-empty", host); if (e) e.parentNode.removeChild(e);
-    if (!g.length) host.insertAdjacentHTML("beforeend", '<div class="pe-empty"><div class="empty"><div class="badge">' + FB.icon("workflow", "icon-l") + '</div><div class="t-section">Todavía no tiene pasos</div><p>Empezá por el primero: qué es lo primero que se hace. Las cajas se acomodan solas.</p><button class="btn btn-primary" data-act="add-step">' + FB.icon("plus", "icon-s") + "Agregar el primer paso</button></div></div>");
+    if (!g.length) host.insertAdjacentHTML("beforeend", '<div class="pe-empty"><div class="empty"><div class="badge">' + FB.icon("workflow", "icon-l") + '</div><div class="t-section">Todavía no tiene pasos <button class="help-q" data-help="Empezá por el primero: qué es lo primero que se hace. Las cajas se acomodan solas." aria-label="Por qué está vacía">?</button></div><button class="btn btn-primary" data-act="add-step">' + FB.icon("plus", "icon-s") + "Agregar el primer paso</button></div></div>");
     $(".pct").textContent = Math.round(zoom * 100) + " %";
     $$(".pe-tools [data-needs-sel]").forEach(function (b) { b.disabled = live || !sel; });
     $$(".pe-tools [data-act]").forEach(function (b) { if (live) b.disabled = true; else if (!b.hasAttribute("data-needs-sel")) b.disabled = false; });

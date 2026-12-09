@@ -121,13 +121,13 @@
     $$("[data-filter]").forEach(function (c) { c.classList.toggle("is-selected", !!S[c.dataset.filter]); });
     // 07 · pantalla 1: arriba, siempre cuántos hay, sin precio y sin foto (con la marca elegida, los de esa marca), como en el celular
     if (!CAT.PRODUCTS.length) {
-      body.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("file-spreadsheet", "icon-xl") + '</div><div class="t-section">Todavía no hay productos</div><p>Los productos salen de las listas de precios de los proveedores: subí la primera y aparecen acá.</p><button class="btn btn-primary" data-go="price-lists" data-key="L">Ir a Listas</button></div>';
+      body.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("file-spreadsheet", "icon-xl") + '</div><div class="t-section">Todavía no hay productos <button class="help-q" data-help="Los productos salen de las listas de precios de los proveedores: subí la primera y aparecen acá." aria-label="Por qué está vacía">?</button></div><button class="btn btn-primary" data-go="price-lists" data-key="L">Ir a Listas</button></div>';
       return;
     }
     if (!rows.length) {
       var anyFilter = S.brand || S.noPrice || S.discontinued || S.noPhoto;
-      body.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("search", "icon-xl") + '</div><div class="t-section">No hay productos' + (S.q.trim() ? " con «" + FB.esc(S.q.trim()) + "»" : "") + (anyFilter ? " con estos filtros" : "") + "</div><p>" +
-        (anyFilter ? "Probá sacando los filtros: la búsqueda sigue escrita." : "Probá con otra palabra o con parte del código.") + "</p>" + (anyFilter ? '<button class="btn" data-act="clear-filters" data-key="Z">' + FB.icon("x", "icon-s") + "Sacar los filtros</button>" : "") + "</div>";
+      body.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("search", "icon-xl") + '</div><div class="t-section">No hay productos' + (S.q.trim() ? " con «" + FB.esc(S.q.trim()) + "»" : "") + (anyFilter ? " con estos filtros" : "") + ' <button class="help-q" data-help="' +
+        (anyFilter ? "Probá sacando los filtros: la búsqueda sigue escrita." : "Probá con otra palabra o con parte del código.") + '" aria-label="Por qué está vacía">?</button></div>' + (anyFilter ? '<button class="btn" data-act="clear-filters" data-key="Z">' + FB.icon("x", "icon-s") + "Sacar los filtros</button>" : "") + "</div>";
       return;
     }
     body.innerHTML = rows.map(function (p) {
@@ -574,8 +574,8 @@
       if (p.merged) add({ date: "2026-09-30", t: "17:45", k: "data", what: "Unión", before: "Tarugo S8 c/tope x100 (Bulonera Centro)", after: "Unido a este", why: "Es el mismo: mismo código de barras", who: "Lucía Ferreyra", from: "Tarugo S8 c/tope x100" });
       if (p.merged) add({ date: "2026-09-12", t: "12:10", k: "stock", what: "Stock", before: "4 un.", after: "6 un.", why: "Compra 0001-00000877", who: "Marcos Paz", from: "Tarugo S8 c/tope x100" });
       add({ date: "2026-09-02", t: "8:55", k: "data", what: "IVA", before: "10,5 %", after: CAT.pct(p.vat) + " %", why: "Lo dice la lista", who: "El sistema" });
-      add({ date: "2026-08-06", t: "8:52", k: "price", what: "Precio de venta", before: FB.money(Math.max(1000, pr - 5000)), after: FB.money(pr), sale: [Math.max(1000, pr - 5000), pr], why: "Cambió el costo: una lista", whyCosts: "Lista del 5/8/2026 de " + sup, who: "El sistema" });
-      add({ date: "2026-07-02", t: "9:01", k: "data", what: "Producto nuevo", before: "—", after: "Desde una lista", why: "Lista del 2/7/2026", who: "El sistema" });
+      add({ date: "2026-08-06", t: "8:52", k: "price", what: "Precio de venta", before: FB.money(Math.max(1000, pr - 5000)), after: FB.money(pr), sale: [Math.max(1000, pr - 5000), pr], why: "Cambió el costo: una lista", whyCosts: "Lista del 05/08/2026 de " + sup, who: "El sistema" });
+      add({ date: "2026-07-02", t: "9:01", k: "data", what: "Producto nuevo", before: "—", after: "Desde una lista", why: "Lista del 02/07/2026", who: "El sistema" });
     } else {
       add({ date: "2026-10-15", t: "19:03", k: "price", what: "Precio de venta", before: FB.money(pr - 500), after: FB.money(pr), sale: [pr - 500, pr], why: p.kind === "service" ? "La lista propia del 15/10/2026" : "Cambió el precio de un componente", who: "El sistema" });
       add({ date: "2026-06-01", t: "10:00", k: "data", what: "Producto nuevo", before: "—", after: p.kind === "service" ? "Servicio de la lista propia" : "Armado como combo", why: p.kind === "service" ? "La lista propia" : "A mano", who: "Lucía Ferreyra" });
@@ -595,7 +595,7 @@
       var all = historyOf(p).filter(function (x) { return costs || !x.costs; });
       if (!all.length) {
         var u = CAT.inUse(p);
-        wrap.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("history", "icon-xl") + '</div><div class="t-section">Todavía no cambió nada</div><p>Existe desde la lista del ' + (u ? CAT.long(u.c.list.date) + (costs ? " de " + FB.esc(CAT.SUP[u.e.sid].name) : "") : "—") + ". Cuando cambie su precio, su stock o sus datos, se ve acá.</p></div>";
+        wrap.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("history", "icon-xl") + '</div><div class="t-section">Todavía no cambió nada <button class="help-q" data-help="Existe desde la lista del ' + (u ? CAT.long(u.c.list.date) + (costs ? " de " + FB.esc(CAT.SUP[u.e.sid].name) : "") : "—") + '. Cuando cambie su precio, su stock o sus datos, se ve acá." aria-label="Por qué está vacía">?</button></div></div>';
         return;
       }
       var any = F.price || F.stock || F.data;

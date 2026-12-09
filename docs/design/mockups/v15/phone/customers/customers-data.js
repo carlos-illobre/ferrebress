@@ -69,12 +69,13 @@
       var FB = window.FB;
       if (!c.debt) { FB.toast(c.name + " no debe nada", { icon: "info" }); return; }
       FB.openCharge({ mode: "account", total: c.debt, client: c, unpaid: c.unpaid, onCharged: function (r) {
-        var left = r.paid, extra = Math.max(0, r.paid - c.debt);
-        c.unpaid.slice().sort(function (a, b) { return b.days - a.days; }).forEach(function (u) { var v = Math.min(u.left, left); u.left -= v; left -= v; });
+        var left = r.paid, extra = Math.max(0, r.paid - c.debt), to = [];
+        c.unpaid.slice().sort(function (a, b) { return b.days - a.days; }).forEach(function (u) { var v = Math.min(u.left, left); u.left -= v; left -= v; if (v) to.push([u.label || "Venta del " + u.date, v]); });
         c.unpaid = c.unpaid.filter(function (u) { return u.left > 0; });
         c.credit += extra; recalc(c);
         if (FB.offline()) setTimeout(function () { FB.toast("Quedó «Sin mandar»: el recibo sale cuando llegue", { icon: "cloud-upload" }); }, 400);
-        if (done) done();
+        // El pago, para la ficha (13 · R11.2: sin conexión, «Sin mandar» hasta que llega)
+        if (done) done({ amount: r.paid, to: to, credit: extra, unsent: FB.offline() });
       } });
     },
     sendReceipt: function (c, amount, when) {
@@ -87,10 +88,11 @@
 
   /* Ayudas de marcado que comparten las pantallas del bloque */
   window.SC = {
-    /* Un vacío con su ícono, su título, su texto y un botón opcional */
+    /* Un vacío con su ícono, su título y un botón opcional; por qué está vacío o cómo se llena, en un «?» al lado del título (00 · R3.6) */
     empty: function (icon, title, text, btn) {
       var FB = window.FB;
-      return '<div class="card fade-in"><div class="empty"><div class="badge">' + FB.icon(icon, "icon-xl") + '</div><div class="t-section">' + title + "</div>" + (text ? "<p>" + text + "</p>" : "") + (btn || "") + "</div></div>";
+      return '<div class="card fade-in"><div class="empty"><div class="badge">' + FB.icon(icon, "icon-xl") + '</div><div class="t-section">' + title +
+        (text ? ' <button class="help-q" data-help="' + FB.esc(text) + '" aria-label="Por qué está vacía">?</button>' : "") + "</div>" + (btn || "") + "</div></div>";
     },
     /* Las cuentas de algo: [[rótulo, valor, clase]] y el total */
     kv: function (lines, total) {

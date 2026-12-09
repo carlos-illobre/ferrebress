@@ -19,7 +19,7 @@
     { desc: "Tornillos madera 6 × 3\" × 50", brand: "Fixser", sup: "Bulonera Centro", photo: "screws", u: 15, last: "2026-08-19", cost: 2140 }
   ].map(function (r) { r.value = Math.round(r.u * r.cost * 100) / 100; return r; }).sort(function (a, b) { return b.value - a.value; });
 
-  B.explainer("inv-total", function (D) { return { title: "Dinero invertido", lines: [["Productos contados", FB.thousands(D.invested.products)], ["Cantidad × costo de la lista vigente, sin IVA", B.cents(D.invested.total)]], total: ["Invertido", B.cents(D.invested.total)], note: D.invested.uncounted + " «sin contar» no se suman. Los fallados no son stock." }; });
+  B.explainer("inv-total", function (D) { return { title: "Dinero invertido", lines: [["Productos contados", FB.thousands(D.invested.products)], ["Cada uno: cantidad × costo de la lista vigente, sin IVA", ""]], total: ["Dinero invertido", B.cents(D.invested.total)], note: D.invested.uncounted + " productos «sin contar» no se suman. Los fallados no son stock." }; });
   function lastSale(s) { return s === "Nunca" ? "Nunca se vendió" : "Última venta " + B.fmtDate(s) + "/" + s.slice(2, 4) + " · hace " + Math.round((new Date(2026, 11, 8) - B.parse(s)) / 864e5) + " días"; }
 
   function investCard(I) {
@@ -36,14 +36,14 @@
       return;
     }
     if (profit) {
-      html += '<div class="kpis">' + B.kpi({ wide: true, label: "Dinero invertido en stock", icon: "boxes", value: B.money2(I.total), explain: "inv-total", sub: "Lo que cuesta reponerlo: cantidad × costo vigente, sin IVA · " + FB.thousands(I.products) + " productos" }) + "</div>" +
-        '<button class="card bz-out" data-goto="stock"><span class="tile muted">' + FB.icon("circle-help", "icon") + '</span><span class="grow"><b>Quedan afuera ' + I.uncounted + ' productos</b><small>«Sin contar»: no se sabe cuántos hay. Verlos en Stock.</small></span>' + FB.icon("chevron-right", "icon-s") + "</button>";
+      html += '<div class="kpis">' + B.kpi({ wide: true, label: "Dinero invertido en stock", icon: "boxes", value: B.money2(I.total), explain: "inv-total", sub: "Lo que cuesta reponerlo hoy: cantidad × costo de la lista vigente, sin IVA · " + FB.thousands(I.products) + " productos" }) + "</div>" +
+        '<button class="card bz-out" data-goto="stock"><span class="tile muted">' + FB.icon("circle-help", "icon") + '</span><span class="grow"><b>Quedan afuera ' + I.uncounted + ' productos</b><small>No se suman porque no se sabe cuántos hay. Verlos en Stock.</small></span>' + FB.icon("chevron-right", "icon-s") + "</button>";
       html += investCard(I);
     }
     var rows = STILL.slice(0, shown);
-    html += B.tcard({ id: "still", title: "Lo que no rota", sub: "Con stock y sin ventas en " + DAYS + " días (Administración)" + (profit ? " · por lo que vale lo parado" : ""),
+    html += B.tcard({ id: "still", title: "Lo que no rota", sub: "Con stock y sin ninguna venta en los últimos " + DAYS + " días (lo fija Administración)" + (profit ? " · ordenado por lo que vale lo parado" : ""),
       body: B.rows(rows.map(function (r) { return { lead: B.photo(r), label: '<span class="clamp-2">' + FB.esc(r.desc) + "</span>", sub: lastSale(r.last), value: profit ? B.money2(r.value) : FB.qty(r.u), value2: profit ? FB.qty(r.u) : "", go: "products" }; }),
-        profit ? { total: ["Parado en " + STILL.length + " productos", B.money2(STILL.reduce(function (a, r) { return a + r.value; }, 0))] } : null),
+        profit ? { total: ["Total parado en " + STILL.length + " productos", B.money2(STILL.reduce(function (a, r) { return a + r.value; }, 0))] } : null),
       more: STILL.length > shown ? '<button class="btn btn-plain sm" data-more>' + FB.icon("chevron-down", "icon-s") + "Ver " + (STILL.length - shown) + " más</button>" : "" });
     body.innerHTML = html;
     var m = FB.$("[data-more]", body); if (m) m.addEventListener("click", function () { shown = 99; B.repaint(); });

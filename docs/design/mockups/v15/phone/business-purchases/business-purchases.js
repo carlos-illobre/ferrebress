@@ -14,7 +14,7 @@
   B.explainer("debt", function (D) { return { title: "Deuda a hoy", lines: [["Ya vencido", FB.money(B.sum(D.debt, "overdue"))], ["Vence en 30 días", FB.money(B.sum(D.debt, "d30"))], ["Vence después", FB.money(B.sum(D.debt, "debt") - B.sum(D.debt, "overdue") - B.sum(D.debt, "d30"))]], total: ["Deuda", FB.money(B.sum(D.debt, "debt"))], note: "El saldo a favor no se resta." }; });
   B.explainer("d7", function (D) { return { title: "Vence en 7 días", lines: D.debt.filter(function (r) { return r.d7; }).map(function (r) { return [r.name, FB.money(r.d7)]; }), total: ["Vence en 7 días", FB.money(B.sum(D.debt, "d7"))] }; });
   B.explainer("d30", function (D) { return { title: "Vence en 30 días", lines: D.debt.filter(function (r) { return r.d30; }).map(function (r) { return [r.name, FB.money(r.d30)]; }), total: ["Vence en 30 días", FB.money(B.sum(D.debt, "d30"))], note: "Incluye los 7 días." }; });
-  B.explainer("overdue", function (D) { return { title: "Ya vencido", lines: D.debt.filter(function (r) { return r.overdue; }).map(function (r) { return [r.name + " · venció el 2/12", FB.money(r.overdue)]; }), total: ["Vencido", FB.money(B.sum(D.debt, "overdue"))] }; });
+  B.explainer("overdue", function (D) { return { title: "Ya vencido", lines: D.debt.filter(function (r) { return r.overdue; }).map(function (r) { return [r.name + " · venció el 02/12", FB.money(r.overdue)]; }), total: ["Vencido", FB.money(B.sum(D.debt, "overdue"))] }; });
   B.explainer("credit", function (D) { return { title: "Saldo a favor", lines: D.debt.filter(function (r) { return r.credit; }).map(function (r) { return [r.name, FB.money(r.credit)]; }), total: ["A favor", FB.money(B.sum(D.debt, "credit"))], note: "No se resta de la deuda." }; });
 
   B.mount(function (body, D) {

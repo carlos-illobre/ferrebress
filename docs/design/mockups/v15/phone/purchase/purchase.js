@@ -67,9 +67,9 @@
     }
     if (debtOk() && PU.doc === "factura" && !PU.voided) {
       var pays = PAYMENTS[PU.id] || [];
-      html += '<div class="po-lh"><span class="t-section">La deuda de esta factura</span></div><section class="card pu-card"><div class="acc"><div class="acc-line"><span>Total</span><span class="v num">' + FB.money(PU.total) + "</span></div>" +
-        pays.map(function (p) { return '<div class="acc-line"><span>' + p[0] + '<small class="t-detail" style="display:block">' + p[1] + " · " + D.person(p[3]).short + '</small></span><span class="v num">−' + FB.money(p[2]) + "</span></div>"; }).join("") +
-        '<div class="acc-line tot"><span>' + (owed() ? "Debe" : "Pagada") + '</span><span class="v num">' + (owed() ? FB.money(owed()) : '<span class="pill success">' + FB.icon("check", "icon-s") + "Pagada</span>") + "</span></div></div>" +
+      html += '<div class="po-lh"><span class="t-section">La deuda de esta factura</span></div><section class="card pu-card"><div class="acc"><div class="acc-line"><span>Total</span><span class="v num">' + FB.money(PU.total, { decimals: 2 }) + "</span></div>" +
+        pays.map(function (p) { return '<div class="acc-line"><span>' + p[0] + '<small class="t-detail" style="display:block">' + p[1] + " · " + D.person(p[3]).short + '</small></span><span class="v num">−' + FB.money(p[2], { decimals: 2 }) + "</span></div>"; }).join("") +
+        '<div class="acc-line tot"><span>' + (owed() ? "Debe" : "Pagada") + '</span><span class="v num">' + (owed() ? FB.money(owed(), { decimals: 2 }) : '<span class="pill success">' + FB.icon("check", "icon-s") + "Pagada</span>") + "</span></div></div>" +
         '<button class="btn btn-soft block" data-sup="' + PU.sup + '">' + FB.icon("wallet", "icon-s") + "Ver la cuenta de " + sup.name + "</button></section>";
     }
     m.innerHTML = html; FB.decorate(m);
@@ -91,9 +91,9 @@
     var u = units(), debt = PU.doc === "factura" ? owed() : 0;
     var s = FB.sheet({ icon: "ban", tone: "error", title: "Anular la compra N.º " + PU.id, subtitle: D.sup(PU.sup).name + " · " + D.docLabel(PU),
       body: '<div class="stack-lg"><p class="t-body" style="margin:0">La deja sin efecto: resta del stock lo que sumó' + (PU.doc === "factura" ? " y saca su factura de la deuda" : "") + ". Queda en la lista, marcada «Anulada».</p>" +
-        (PU.paid ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow">Tiene ' + FB.money(PU.paid) + " pagados: quedan a favor en la cuenta de " + D.sup(PU.sup).name + ".</div></div>" : "") +
+        (PU.paid ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow">Tiene ' + FB.money(PU.paid, { decimals: 2 }) + " pagados: quedan a favor en la cuenta de " + D.sup(PU.sup).name + ".</div></div>" : "") +
         '<div class="field"><label for="pu-why">Motivo <span class="optional">opcional</span></label><input id="pu-why" class="input" placeholder="Ej.: se cargó dos veces"></div></div>',
-      foot: '<button class="btn btn-plain" data-close>Volver</button><button class="btn btn-danger" data-a="ok">' + FB.icon("ban", "icon-s") + "Anular: resta " + FB.thousands(u) + " un." + (debt && debtOk() ? " y " + FB.money(debt) : "") + "</button>" });
+      foot: '<button class="btn btn-plain" data-close>Volver</button><button class="btn btn-danger" data-a="ok">' + FB.icon("ban", "icon-s") + "Anular: resta " + FB.thousands(u) + " un." + (debt && debtOk() ? " y " + FB.money(debt, { decimals: 2 }) : "") + "</button>" });
     FB.decorate(s.el);
     $('[data-a="ok"]', s.el).addEventListener("click", function () {
       FB.busy(this, 600, null, function () {
@@ -118,7 +118,7 @@
     function diff() {
       var t = $("#pj-tot", s.el), tot = t ? parseFloat(t.value.replace(/\./g, "")) || 0 : 0;
       var picked = $$("[data-rem]:checked", s.el).length;
-      $("[data-diff]", s.el).innerHTML = tot ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>Diferencias con lo recibido:</b><br>La factura trae 6 «Tarugo para durlock 8 mm × 50» y en el remito llegaron 5.<br>' + (picked > 1 ? "Los " + picked + " remitos suman " : "El remito suma ") + FB.money(picked > 1 ? 61740 : 43560) + " a precio de lista; la factura dice " + FB.money(tot) + ".</div></div>" : "";
+      $("[data-diff]", s.el).innerHTML = tot ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>Diferencias con lo recibido:</b><br>La factura trae 6 «Tarugo para durlock 8 mm × 50» y en el remito llegaron 5.<br>' + (picked > 1 ? "Los " + picked + " remitos suman " : "El remito suma ") + FB.money(picked > 1 ? 61740 : 43560, { decimals: 2 }) + " a precio de lista; la factura dice " + FB.money(tot, { decimals: 2 }) + ".</div></div>" : "";
       FB.decorate($("[data-diff]", s.el));
     }
     $$("input", s.el).forEach(function (i) { i.addEventListener("input", diff); i.addEventListener("change", diff); });
@@ -128,7 +128,7 @@
       if (!n) { e.innerHTML = FB.icon("circle-alert", "icon-s") + "Escribí el número de la factura."; e.hidden = false; return; }
       if (n === "0001-00004509") { e.innerHTML = FB.icon("circle-alert", "icon-s") + "Ya está en la compra N.º 0465."; e.hidden = false; return; }
       s.close("ok"); PU.noInvoice = false; PU.doc = "factura"; PU.type = "A"; PU.number = n; PU.term = 30; PU.due = "07/01"; PU.total = 62900; PU.paid = 0; render();
-      FB.toast("Uniste la factura: suma " + FB.money(62900) + " a la deuda", { ok: true });
+      FB.toast("Uniste la factura: suma " + FB.money(62900, { decimals: 2 }) + " a la deuda", { ok: true });
     });
   }
   function joinLine(i) {

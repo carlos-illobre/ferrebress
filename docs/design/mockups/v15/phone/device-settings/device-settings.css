@@ -57,3 +57,7 @@
 /* El aviso para instalar (pantalla 2) */
 .inst { display: flex; gap: 14px; align-items: center; }
 .inst img { width: 56px; height: 56px; border-radius: 14px; box-shadow: var(--shadow-2); background: var(--surface); padding: 8px; }
+/* Las computadoras que entraron con el código de este celular, debajo de «Mi huella» (04 · R1.8) */
+.pref .this-qr .db-sub { padding: 2px 0 0 52px; }
+.pref .this-qr .db-item { padding: 6px 0 6px 52px; }
+.pref .this-qr .db-item .tile { left: 4px; }

@@ -42,9 +42,9 @@
   }
   function renderTop() {
     var t = $("[data-top]"), o = owed(), ov = overdue();
-    t.innerHTML = '<div class="dp-hero"><div class="t-label">' + (o ? "Se le debe" : "No se le debe nada") + '</div><div class="n num">' + FB.money(o) + '</div></div>' +
-      '<div class="sd-sub">' + (ov ? '<span class="pill error">' + FB.icon("clock", "icon-s") + FB.money(ov) + " vencido</span>" : "") +
-      (S.favor ? '<span class="quiet">A favor <b class="num">' + FB.money(S.favor) + '</b> · sobró del pago del 05/12 <button class="help-q" data-help="Se aplica solo a sus facturas, de la más vieja a la más nueva, y a las que se carguen después." data-help-title="Saldo a favor">?</button></span>' : "") + "</div>" +
+    t.innerHTML = '<div class="dp-hero"><div class="t-label">' + (o ? "Se le debe" : "No se le debe nada") + '</div><div class="n num">' + FB.money(o, { decimals: 2 }) + '</div></div>' +
+      '<div class="sd-sub">' + (ov ? '<span class="pill error">' + FB.icon("clock", "icon-s") + FB.money(ov, { decimals: 2 }) + " vencido</span>" : "") +
+      (S.favor ? '<span class="quiet">A favor <b class="num">' + FB.money(S.favor, { decimals: 2 }) + '</b> · sobró del pago del 05/12 <button class="help-q" data-help="Se aplica solo a sus facturas, de la más vieja a la más nueva, y a las que se carguen después." data-help-title="Saldo a favor">?</button></span>' : "") + "</div>" +
       '<section class="card sa-card"><div class="po-sup"><span class="tile">' + FB.icon("truck", "icon") + '</span><span class="grow"><span class="t-row num">' + SUP.phone + '</span><span class="quieter">' + (SUP.contact ? SUP.contact + " · " : "") + "plazo " + D.termLabel(SUP.term).toLowerCase() + '</span></span><a class="btn btn-soft btn-icon" href="#" data-act="call" aria-label="Llamar">' + FB.icon("phone", "icon") + "</a></div></section>";
     FB.decorate(t);
     $('[data-act="call"]', t).addEventListener("click", function (e) { e.preventDefault(); FB.toast("Llamando a " + SUP.name + "…", { icon: "phone" }); });
@@ -55,32 +55,32 @@
     if (S.tab === "invoices") {
       html = INV.length ? '<div class="list">' + INV.map(function (i) {
         var left = i.total - i.paid;
-        return '<button class="item sa-row" data-pu="' + i.id + '"><span class="main"><span class="t-row num">' + i.label.replace("Factura ", "Fact. ") + '</span><span class="t-detail">Del ' + i.date + " · vence " + i.due + (left && i.dueIn < 0 ? ' · <b class="sa-late">vencida</b>' : "") + "</span>" + (i.paid && left ? '<span class="t-detail">Pagado ' + FB.money(i.paid) + " de " + FB.money(i.total) + "</span>" : "") + '</span><span class="end">' + (left ? '<span class="num sa-amt">' + FB.money(left) + "</span>" : '<span class="pill sm success">' + FB.icon("check", "icon-s") + "Pagada</span>") + "</span>" + FB.icon("chevron-right", "icon chev") + "</button>";
+        return '<button class="item sa-row" data-pu="' + i.id + '"><span class="main"><span class="t-row num">' + i.label.replace("Factura ", "Fact. ") + '</span><span class="t-detail">Del ' + i.date + " · vence " + i.due + (left && i.dueIn < 0 ? ' · <b class="sa-late">vencida</b>' : "") + "</span>" + (i.paid && left ? '<span class="t-detail">Pagado ' + FB.money(i.paid, { decimals: 2 }) + " de " + FB.money(i.total, { decimals: 2 }) + "</span>" : "") + '</span><span class="end">' + (left ? '<span class="num sa-amt">' + FB.money(left, { decimals: 2 }) + "</span>" : '<span class="pill sm success">' + FB.icon("check", "icon-s") + "Pagada</span>") + "</span>" + FB.icon("chevron-right", "icon chev") + "</button>";
       }).join("") + "</div>" : PD.empty("receipt", "Sin facturas", "");
       if (NOINV.length) html += '<div class="po-lh"><span class="t-section">Con remito, sin factura</span><button class="help-q" data-help="Llegaron con remito: suman stock pero todavía no suman deuda. Al unirle la factura, empiezan a deber." data-help-title="Sin factura">?</button></div><div class="list">' + NOINV.map(function (p) { return '<button class="item sa-row" data-pu="' + p.id + '"><span class="main"><span class="t-row num">' + D.docLabel(p) + '</span><span class="t-detail">' + p.date + " · " + p.units + ' un.</span></span><span class="end"><span class="pill sm urgent">' + FB.icon("file-text", "icon-s") + "Falta la factura</span></span>" + FB.icon("chevron-right", "icon chev") + "</button>"; }).join("") + "</div>";
     } else {
       html = PAY.length ? '<div class="list">' + PAY.map(function (p) {
         return '<div class="item sa-pay' + (p.voided ? " is-voided" : "") + '"><span class="tile ' + (p.kind === "pay" ? "" : "muted") + '">' + FB.icon(p.kind === "pay" ? "hand-coins" : "receipt", "icon") + '</span><span class="main"><span class="t-row">' + (p.kind === "pay" ? "Pago · " + p.how : "Nota de crédito") + '</span><span class="t-detail">' + p.date + " · " + D.person(p.who).short + (p.number ? " · " + p.number.replace("NC ", "") : "") + "</span>" +
-          '<span class="t-detail">' + (p.to.length ? "A " + p.to.map(function (x) { return x[0].replace("Factura ", "fact. ") + " (" + FB.money(x[1]) + ")"; }).join(", ") : "No se aplicó a ninguna factura") + (p.discount ? " · desc. pronto pago " + FB.money(p.discount) : "") + (p.favor ? " · " + FB.money(p.favor) + " a favor" + (p.favorUsed ? ", ya usado" : "") : "") + (p.faulty ? " · por " + p.faulty : "") + "</span>" +
+          '<span class="t-detail">' + (p.to.length ? "A " + p.to.map(function (x) { return x[0].replace("Factura ", "fact. ") + " (" + FB.money(x[1], { decimals: 2 }) + ")"; }).join(", ") : "No se aplicó a ninguna factura") + (p.discount ? " · desc. pronto pago " + FB.money(p.discount, { decimals: 2 }) : "") + (p.favor ? " · " + FB.money(p.favor, { decimals: 2 }) + " a favor" + (p.favorUsed ? ", ya usado" : "") : "") + (p.faulty ? " · por " + p.faulty : "") + "</span>" +
           (p.voided ? '<span class="pills"><span class="pill sm error">' + FB.icon("ban", "icon-s") + "Anulado</span></span><span class=\"t-detail\">" + D.person(p.voided[0]).name.split(" ")[0] + " el " + p.voided[1] + ": «" + FB.esc(p.voided[2]) + "»</span>" : "") + "</span>" +
-          '<span class="end"><span class="num sa-amt">' + FB.money(p.amount) + "</span>" + (canPay() && !p.voided ? '<button class="btn btn-icon btn-plain sm" data-void="' + p.id + '" aria-label="Más acciones">' + FB.icon("ellipsis", "icon") + "</button>" : "") + "</span></div>";
+          '<span class="end"><span class="num sa-amt">' + FB.money(p.amount, { decimals: 2 }) + "</span>" + (canPay() && !p.voided ? '<button class="btn btn-icon btn-plain sm" data-void="' + p.id + '" aria-label="Más acciones">' + FB.icon("ellipsis", "icon") + "</button>" : "") + "</span></div>";
       }).join("") + "</div>" : PD.empty("hand-coins", "Todavía no hay pagos ni notas de crédito", "");
     }
     body.innerHTML = html; FB.decorate(body);
     $$("[data-pu]", body).forEach(function (b) { b.addEventListener("click", function () { PD.go("purchase", "pu=" + (b.dataset.pu === "0441" ? "0459" : b.dataset.pu)); }); });
-    $$("[data-void]", body).forEach(function (b) { b.addEventListener("click", function () { var p = PAY.filter(function (x) { return x.id === b.dataset.void; })[0]; FB.menu({ title: (p.kind === "pay" ? "Pago del " : "Nota de crédito del ") + p.date, subtitle: FB.money(p.amount), items: [{ icon: "ban", label: "Anular " + (p.kind === "pay" ? "el pago" : "la nota de crédito"), danger: true, net: true, onClick: function () { voidPay(p.id); } }] }); }); });
+    $$("[data-void]", body).forEach(function (b) { b.addEventListener("click", function () { var p = PAY.filter(function (x) { return x.id === b.dataset.void; })[0]; FB.menu({ title: (p.kind === "pay" ? "Pago del " : "Nota de crédito del ") + p.date, subtitle: FB.money(p.amount, { decimals: 2 }), items: [{ icon: "ban", label: "Anular " + (p.kind === "pay" ? "el pago" : "la nota de crédito"), danger: true, net: true, onClick: function () { voidPay(p.id); } }] }); }); });
   }
   function render() { renderBar(); renderTop(); renderBody(); }
 
   /* ---------------- Anotar un pago (R8.4 a R8.7) ---------------- */
   function pay() {
     var open_ = INV.filter(function (i) { return i.total > i.paid; }), how = "Transferencia";
-    var s = FB.sheet({ icon: "hand-coins", title: "Anotar un pago", subtitle: SUP.name + " · se le debe " + FB.money(owed()), size: "full",
+    var s = FB.sheet({ icon: "hand-coins", title: "Anotar un pago", subtitle: SUP.name + " · se le debe " + FB.money(owed(), { decimals: 2 }), size: "full",
       body: '<div class="stack-lg"><div class="field"><label for="pp-a">Importe</label><div class="input-group lg sa-big"><span class="affix">$</span><input id="pp-a" class="input num" inputmode="decimal" placeholder="0"></div><div class="error-text" data-ae hidden></div></div>' +
         '<div class="field"><label>Medio</label><div class="segmented block" data-how><button class="is-selected" data-h="Transferencia">Transferencia</button><button data-h="Efectivo">Efectivo</button><button data-h="Cheque">Cheque</button></div></div>' +
         '<div class="sd-two"><div class="field"><label for="pp-d">Fecha</label><input id="pp-d" class="input num" inputmode="numeric" value="08/12/2026" style="text-align:left"></div><div class="field"><label for="pp-x">Desc. pronto pago <span class="optional">opc.</span></label><div class="input-group"><span class="affix">$</span><input id="pp-x" class="input num" inputmode="decimal" placeholder="0"></div></div></div>' +
         '<div class="field"><label>Facturas</label><div class="help" style="margin:0 0 6px">Sin tildar ninguna, va a las más viejas.</div><div class="card">' +
-        open_.map(function (i) { return '<label class="ck"><input type="checkbox" data-inv="' + i.id + '"><span class="grow"><span class="t-row num">' + i.label.replace("Factura ", "Fact. ") + '</span><span class="t-detail">Vence ' + i.due + (i.dueIn < 0 ? " · vencida" : "") + '</span><span class="t-detail sa-after" data-after="' + i.id + '"></span></span><span class="end"><b class="num">' + FB.money(i.total - i.paid) + "</b></span></label>"; }).join("") + "</div></div>" +
+        open_.map(function (i) { return '<label class="ck"><input type="checkbox" data-inv="' + i.id + '"><span class="grow"><span class="t-row num">' + i.label.replace("Factura ", "Fact. ") + '</span><span class="t-detail">Vence ' + i.due + (i.dueIn < 0 ? " · vencida" : "") + '</span><span class="t-detail sa-after" data-after="' + i.id + '"></span></span><span class="end"><b class="num">' + FB.money(i.total - i.paid, { decimals: 2 }) + "</b></span></label>"; }).join("") + "</div></div>" +
         '<div data-pnotes class="stack"></div><div class="field"><label for="pp-n">Nota <span class="optional">opcional</span></label><input id="pp-n" class="input" placeholder="Ej.: número de la transferencia"></div></div>',
       foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-primary" data-a="ok">' + FB.icon("check", "icon-s") + '<span data-oklabel>Anotar el pago</span></button>' });
     FB.decorate(s.el);
@@ -90,12 +90,12 @@
       var target = picked.length ? open_.filter(function (i) { return picked.indexOf(i.id) >= 0; }) : open_.slice().sort(function (a, b) { return a.dueIn - b.dueIn; });
       var left = amt, res = {};
       target.forEach(function (i) { var o = i.total - i.paid, ap = Math.min(o, left); left -= ap; res[i.id] = { ap: ap, rest: o - ap }; });
-      $$("[data-after]", s.el).forEach(function (x) { var r = res[x.dataset.after]; x.innerHTML = amt && r && r.ap ? "→ " + (r.rest ? "queda " + FB.money(r.rest) : '<b style="color:var(--success-text)">queda pagada</b>') : ""; });
+      $$("[data-after]", s.el).forEach(function (x) { var r = res[x.dataset.after]; x.innerHTML = amt && r && r.ap ? "→ " + (r.rest ? "queda " + FB.money(r.rest, { decimals: 2 }) : '<b style="color:var(--success-text)">queda pagada</b>') : ""; });
       var notes = "";
       if (how === "Efectivo" && amt) notes += '<div class="notice urgent">' + FB.icon("banknote", "icon") + '<div class="grow">En efectivo: sale de la caja como «Pago a proveedor».</div></div>';
-      if (amt && left > 0) notes += '<div class="notice info">' + FB.icon("piggy-bank", "icon") + '<div class="grow">Es más de lo que se debe' + (picked.length ? " en las tildadas" : "") + ": quedan <b>" + FB.money(left) + "</b> a favor de la ferretería.</div></div>";
+      if (amt && left > 0) notes += '<div class="notice info">' + FB.icon("piggy-bank", "icon") + '<div class="grow">Es más de lo que se debe' + (picked.length ? " en las tildadas" : "") + ": quedan <b>" + FB.money(left, { decimals: 2 }) + "</b> a favor de la ferretería.</div></div>";
       $("[data-pnotes]", s.el).innerHTML = notes; FB.decorate($("[data-pnotes]", s.el));
-      $("[data-oklabel]", s.el).textContent = amt ? "Anotar " + FB.money(num($("#pp-a", s.el).value)) : "Anotar el pago";
+      $("[data-oklabel]", s.el).textContent = amt ? "Anotar " + FB.money(num($("#pp-a", s.el).value), { decimals: 2 }) : "Anotar el pago";
       return { amt: num($("#pp-a", s.el).value), res: res, left: left };
     }
     $$("input", s.el).forEach(function (i) { i.addEventListener("input", plan); i.addEventListener("change", plan); });
@@ -108,7 +108,7 @@
       S.favor += Math.max(0, p.left);
       var rec = { id: "pn", kind: "pay", date: "08/12", amount: p.amt, how: how, to: to, favor: Math.max(0, p.left), who: "lf" };
       PAY.unshift(rec); s.close("ok"); render();
-      FB.toast("Anotaste un pago de " + FB.money(p.amt), { ok: true, undo: function () { INV.forEach(function (i, k) { i.paid = snap[k]; }); S.favor = favor0; PAY.splice(PAY.indexOf(rec), 1); render(); } });
+      FB.toast("Anotaste un pago de " + FB.money(p.amt, { decimals: 2 }), { ok: true, undo: function () { INV.forEach(function (i, k) { i.paid = snap[k]; }); S.favor = favor0; PAY.splice(PAY.indexOf(rec), 1); render(); } });
     });
   }
 
@@ -142,13 +142,13 @@
   function voidPay(id) {
     var p = PAY.filter(function (x) { return x.id === id; })[0];
     if (p.favorUsed) {
-      FB.sheet({ icon: "lock", title: "No se puede anular", body: '<p class="t-body" style="margin:0">Su saldo a favor de ' + FB.money(p.favor) + " ya se usó en la " + p.favorUsed + ". Para anularlo, primero anulá lo que lo usó.</p>", foot: '<button class="btn btn-primary block" data-close>Entendido</button>' });
+      FB.sheet({ icon: "lock", title: "No se puede anular", body: '<p class="t-body" style="margin:0">Su saldo a favor de ' + FB.money(p.favor, { decimals: 2 }) + " ya se usó en la " + p.favorUsed + ". Para anularlo, primero anulá lo que lo usó.</p>", foot: '<button class="btn btn-primary block" data-close>Entendido</button>' });
       return;
     }
-    var eff = (p.to.length ? p.to.map(function (x) { return x[0] + " vuelve a deber " + FB.money(x[1]); }).join("<br>") : "No había ninguna factura pagada con esto.") +
-      (p.faulty ? "<br>Se reabren: " + p.faulty + "." : "") + (p.favor ? "<br>Se quita el saldo a favor de " + FB.money(p.favor) + "." : "") +
+    var eff = (p.to.length ? p.to.map(function (x) { return x[0] + " vuelve a deber " + FB.money(x[1], { decimals: 2 }); }).join("<br>") : "No había ninguna factura pagada con esto.") +
+      (p.faulty ? "<br>Se reabren: " + p.faulty + "." : "") + (p.favor ? "<br>Se quita el saldo a favor de " + FB.money(p.favor, { decimals: 2 }) + "." : "") +
       (p.how === "Efectivo" ? "<br>Fue en efectivo: vuelve a la caja como «Ajuste de caja», porque la caja de ese día ya se cerró." : "");
-    var s = FB.sheet({ icon: "ban", tone: "error", title: "Anular " + (p.kind === "pay" ? "el pago del " + p.date : "la nota de crédito"), subtitle: FB.money(p.amount) + " · " + SUP.name,
+    var s = FB.sheet({ icon: "ban", tone: "error", title: "Anular " + (p.kind === "pay" ? "el pago del " + p.date : "la nota de crédito"), subtitle: FB.money(p.amount, { decimals: 2 }) + " · " + SUP.name,
       body: '<div class="stack-lg"><div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow">' + eff + '</div></div><div class="field"><label for="vp-w">Motivo</label><input id="vp-w" class="input" placeholder="Ej.: se cargó dos veces"><div class="error-text" data-we hidden></div></div></div>',
       foot: '<button class="btn btn-plain" data-close>Volver</button><button class="btn btn-danger" data-a="ok">' + FB.icon("ban", "icon-s") + "Anular</button>" });
     FB.decorate(s.el);

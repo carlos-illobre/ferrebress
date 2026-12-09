@@ -188,8 +188,8 @@
   function renderCopy() {
     var box = $("[data-copy]");
     // 10 · R8.5: pasado el tope de horas sin conexión, solo se ve
-    if (OVER) { box.innerHTML = '<div class="offline-banner red" style="margin-bottom:12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Hace 25 horas sin internet: buscá conexión</span><button class="help-q" data-help="Pasado el tope de horas que fija Administración, la venta se ve pero no se cobra ni se cambia." data-help-title="Sin conexión">?</button></div>'; FB.decorate(box); return; }
-    if (!FB.offline() || FB.state.conn === "red" || FB.state.conn === "nowork") { box.innerHTML = ""; return; }
+    // (el aviso lo pone el marco, con el estado «Pasaron 24 horas sin conexión»)
+    if (OVER || FB.limit() || !FB.offline() || FB.state.conn === "nowork") { box.innerHTML = ""; return; }
     box.innerHTML = '<div class="offline-banner amber" style="margin-bottom:12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · catálogo de hoy 9:15. Vendés igual.</span><button class="help-q" data-help="Se vende con la copia del catálogo, sin costos. Lo que cobres sale solo cuando vuelva internet." data-help-title="Sin conexión">?</button></div>'; FB.decorate(box);
   }
   function renderBar() {
@@ -198,7 +198,7 @@
     var tot = $("[data-total]"), prev = tot.dataset.v ? +tot.dataset.v : null;
     tot.innerHTML = FB.moneyHtml(t.total); tot.dataset.v = t.total;
     if (prev != null && prev !== t.total) { tot.firstChild.classList.add(t.total > prev ? "roll-up" : "roll-down"); }
-    var reason = !S.lines.length ? "" : OVER ? "Hace 25 horas sin internet: buscá conexión para cobrar" : t.missing ? "Hay un renglón sin precio: ponele precio a mano o quitalo" : t.total <= 0 ? "Con total $ 0 no se cobra" : "";
+    var reason = !S.lines.length ? "" : (OVER || FB.limit()) ? "Pasaron 24 horas sin conexión: para cobrar hace falta internet" : t.missing ? "Hay un renglón sin precio: ponele precio a mano o quitalo" : t.total <= 0 ? "Con total $ 0 no se cobra" : "";
     btn.disabled = !S.lines.length || !!reason;
     why.hidden = !reason; why.textContent = reason;
     var hn = $("[data-holds-n]"), nh = S.holds.length + S.passed.length; hn.textContent = nh; hn.hidden = !nh;
@@ -489,8 +489,8 @@
     FB.on(renderAll);
     FB.addState({ id: "sale", label: "La venta", value: scenario, options: [["built", "Armada · 6 renglones"], ["empty", "Vacía"], ["charged", "Recién cobrada"], ["noprice", "Con un renglón sin precio"], ["resumed", "Retomada (precio que cambió, a mano)"]], onChange: function (v) { FB.reloadWith("sale", v); } });
     FB.addState({ id: "client", label: "El cliente", value: q0.get("client") || "", options: [["", "Sin cliente"], ["rq", "Ramón Quiroga · cuenta atrasada"], ["oo", "Obras del Oeste SRL · CUIT, a favor"], ["gb", "Graciela Benítez"], ["lh", "Taller Los Hornos · cuenta corriente"]], onChange: function (v) { FB.reloadWith("client", v); } });
-    FB.addState({ id: "hours", label: "Sin conexión", value: OVER ? "over" : "ok", options: [["ok", "Dentro del tope de horas"], ["over", "Pasado el tope de horas (25 h)"]],
-      onChange: function (v) { var u = new URL(location.href); u.searchParams.set("hours", v); u.searchParams.set("conn", v === "over" ? "offline" : "online"); location.href = u.toString(); } });
+    FB.addState({ id: "hours", label: "Sin conexión", value: OVER ? "over" : "ok", options: [["ok", "Dentro del tope de horas"], ["over", "Pasado el tope de horas (24 h)"]],
+      onChange: function (v) { var u = new URL(location.href); u.searchParams.set("hours", v); u.searchParams.set("conn", v === "over" ? "limit" : "online"); location.href = u.toString(); } });
     FB.addState({ id: "pcs", label: "Computadoras con Vender abierto", value: S.pcs, options: [["2", "Dos: Mostrador y Depósito"], ["1", "Una: Mostrador"]], onChange: function (v) { S.pcs = v; } });
     FB.addState({ id: "ia", label: "Buscar con una foto (IA)", value: S.ai, options: [["on", "Prendida"], ["off", "Apagada en Administración"]], onChange: function (v) { S.ai = v; renderBar(); } });
     document.dispatchEvent(new CustomEvent("sale:ready"));

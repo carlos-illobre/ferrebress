@@ -13,7 +13,7 @@
   main.innerHTML = '<div data-sum></div><div class="asof net-note tr-asof"><i class="icon-s" data-icon="wifi-off"></i>Lo último que se supo, de las 12:40</div><div data-list></div>';
   document.body.insertBefore(main, document.body.firstChild);
 
-  function list() { return MODE === "empty" ? [] : C.all.filter(function (c) { return c.late; }).sort(function (a, b) { return b.late - a.late; }); }
+  function list() { return MODE === "empty" ? [] : C.all.filter(function (c) { return c.late && !c.inactive; }).sort(function (a, b) { return b.late - a.late; }); }
   function render() {
     var l = list(), off = FB.offline(), remind = FB.can("collectAccounts") || FB.can("manageCustomers");
     var late = l.reduce(function (a, c) { return a + c.lateAmount; }, 0), debt = l.reduce(function (a, c) { return a + c.debt; }, 0);

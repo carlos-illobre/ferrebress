@@ -33,10 +33,10 @@
     var first = FB.person().name.split(" ")[0];
     DEVICES = [
       { id: "p1", kind: "phone", name: "Celu de " + first, browser: "Chrome en Android",
-        session: { how: "la huella", since: ["hoy", "08:05"], used: "hace 3 min" }, print: { linked: "3 mar 2026", used: ["hoy", "08:05"] },
+        session: { how: "la huella", since: ["hoy", "08:05"], used: "hace 3 min" }, print: { linked: "03/03/2026", used: ["hoy", "08:05"] },
         qr: [{ id: "q1", name: "Compu del depósito", browser: "Chrome en Windows", since: ["hoy", "09:12"], used: "hace 20 min" }] },
       { id: "c1", kind: "computer", name: "Notebook de casa", browser: "Edge en Windows", session: { how: "Google", since: ["ayer", "21:10"], used: ["ayer", "23:40"] }, qr: [] },
-      { id: "p2", kind: "phone", name: "Samsung A14", browser: "Chrome en Android", print: { linked: "12 ene 2026", used: "20 nov" }, qr: [] }
+      { id: "p2", kind: "phone", name: "Samsung A14", browser: "Chrome en Android", print: { linked: "12/01/2026", used: "20/11" }, qr: [] }
     ];
   }
   function sessionsCount() { var n = 0; DEVICES.forEach(function (d) { if (d.session) n++; n += d.qr.length; }); return n; }
@@ -152,7 +152,7 @@
     if (st === "downloading") more = '<div class="dl"><div style="display:flex;justify-content:space-between" class="t-detail"><b style="color:var(--ink)">Bajando la copia…</b><span class="num" data-dl-text>0 de 38 MB</span></div><div class="meter"><b data-dl-bar></b></div><div class="quiet">Todavía no se puede trabajar sin conexión.' + (off ? " Sigue sola cuando vuelva internet." : "") + "</div></div>";
     if (st === "on" || st === "old") {
       more = '<div class="offline-facts">' +
-        '<div class="f' + (st === "old" ? " warn" : "") + '"><div class="l">' + FB.icon("database", "icon-s") + "La copia</div><div class=\"v\">" + (st === "old" ? "De hace 4 días · 4 dic " + hhmm("09:15") : "De hoy " + hhmm("09:15")) + "</div></div>" +
+        '<div class="f' + (st === "old" ? " warn" : "") + '"><div class="l">' + FB.icon("database", "icon-s") + "La copia</div><div class=\"v\">" + (st === "old" ? "De hace 4 días · 04/12 " + hhmm("09:15") : "De hoy " + hhmm("09:15")) + "</div></div>" +
         '<div class="f"><div class="l">' + FB.icon("hard-drive", "icon-s") + 'Ocupa</div><div class="v">41 MB en esta computadora</div></div>' +
         '<div class="f' + (pending ? " warn" : "") + '"><div class="l">' + FB.icon("cloud-upload", "icon-s") + 'Sin mandar</div><div class="v">' + (pending ? pending + " cosas: salen solas al volver internet" : "Nada: todo llegó") + "</div></div>" +
         '<div class="f"><div class="l">' + FB.icon("timer", "icon-s") + "Sin conexión, hasta</div><div class=\"v\">" + (off ? "Hoy " + hhmm("21:40") + " · quedan 10 h" : "Mañana " + hhmm(NOW) + ", si se corta ahora") + "</div></div></div>" +

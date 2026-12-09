@@ -286,7 +286,7 @@
     FB = window.FB; $ = FB.$; $$ = FB.$$;
     var st = FB.state || {};
     S.env = q.get("env") === "test" || st.env === "test" ? "test" : "prod";
-    S.conn = ["online", "cut", "offline"].indexOf(q.get("net")) >= 0 ? q.get("net") : (st.conn === "offline" || st.conn === "red" || st.conn === "nowork") ? "offline" : "online";
+    S.conn = ["online", "cut", "offline"].indexOf(q.get("net")) >= 0 ? q.get("net") : (st.conn === "offline" || st.conn === "red" || st.conn === "limit" || st.conn === "nowork") ? "offline" : "online";
     $("[data-back-label]").textContent = FROM[S.from].label;
     paintTheme(); document.addEventListener("themechange", paintTheme);
     applyConn(); applyCase(); applyEnv(); applyNotice(); statesPanel();

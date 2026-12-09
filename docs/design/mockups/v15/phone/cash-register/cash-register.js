@@ -69,9 +69,9 @@
   }
   function render() {
     var section = $(".screen"), off = FB.offline() && FB.state.conn !== "nowork";
-    var since = C.since === "old" ? '<div class="notice urgent" style="margin-bottom:12px">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>La caja no se cerró desde el jueves 3</b></div><button class="help-q" data-help="El último cierre fue el jueves 3 a las 20:10 (Marcos Paz). Se cierra todo junto, en un solo cierre. Ya está en Anomalías." data-help-title="Sin cerrar">?</button></div>'
+    var since = C.since === "old" ? '<div class="notice urgent" style="margin-bottom:12px">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>La caja no se cerró desde el 03/12</b></div><button class="help-q" data-help="El último cierre fue el 03/12 a las 20:10 (Marcos Paz). Se cierra todo junto, en un solo cierre. Ya está en Anomalías." data-help-title="Sin cerrar">?</button></div>'
       : C.since === "unsent" ? '<div class="notice" style="margin-bottom:12px">' + FB.icon("cloud-off", "icon") + '<div class="grow"><b>El cierre de ayer 20:12 está «Sin mandar»</b></div><button class="help-q" data-help="Se hizo sin conexión y sale solo cuando vuelva. Lo esperado y la diferencia se ven al llegar." data-help-title="Sin mandar">?</button></div>'
-      : '<div class="cr-since">' + FB.icon("clock", "icon-s") + "<span>Abierta desde <b>ayer 20:12</b> · cerró " + C.first(C.START.who) + "</span></div>";
+      : '<div class="cr-since">' + FB.icon("clock", "icon-s") + "<span>Abierta desde <b>ayer 20:12</b> · cerró " + C.first(C.START.who) + "</span>" + closingsLink() + "</div>";
     var offNote = off ? '<div class="offline-banner amber" style="margin-bottom:12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · lo que anotes queda «Sin mandar». Lo demás, como a las 11:32.</span><button class="help-q" data-help="Lo que anotes sale solo al volver la conexión. Cerrar la caja se puede; anular y el ajuste necesitan conexión." aria-label="Qué anda sin conexión">?</button></div>' : "";
     var n = visible().length;
     section.innerHTML = offNote + since + heroHtml() +
@@ -151,9 +151,12 @@
       FB.toast("Anulaste " + (x.type === "adjust" ? "el ajuste" : "el " + C.TYPES[x.type].name.toLowerCase()) + ": ya no cuenta", { ok: true });
     });
   }
+  // 00 · R1.1: en el celular, Cierres está dentro de Caja (no es una pestaña de Vender)
+  function closingsLink() { return C.can("view") ? '<button class="btn btn-plain sm cr-closings" data-go="register-closings" data-how="push">Cierres' + FB.icon("chevron-right", "icon-s") + "</button>" : ""; }
   function more() {
     var off = FB.offline();
     FB.menu({ title: "Caja", items: [
+      C.can("view") ? { icon: "history", label: "Cierres", sub: "Los cierres guardados", onClick: function () { FB.go("register-closings", "push"); } } : null,
       C.can("adjust") ? { icon: "scale", label: "Ajuste de caja", disabled: off, why: off ? "Necesita conexión" : "Corrige un cierre guardado", onClick: function () { C.openAdjust({ onSaved: added }); } } : null
     ] });
   }
@@ -161,7 +164,7 @@
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$;
     C.addPermState();
-    FB.addState({ id: "cash-since", label: "Desde cuándo está abierta", value: C.since, options: [["yesterday", "Desde ayer 20:12"], ["unsent", "El último cierre, «Sin mandar»"], ["old", "No se cerró desde el jueves 3"]], onChange: function (v) { FB.reloadWith("since", v); } });
+    FB.addState({ id: "cash-since", label: "Desde cuándo está abierta", value: C.since, options: [["yesterday", "Desde ayer 20:12"], ["unsent", "El último cierre, «Sin mandar»"], ["old", "No se cerró desde el 03/12"]], onChange: function (v) { FB.reloadWith("since", v); } });
     FB.addState({ id: "cash-mov", label: "Los movimientos", value: C.mov, options: [["full", "Con movimientos"], ["empty", "Vacía: recién cerrada"]], onChange: function (v) { FB.reloadWith("mov", v); } });
     C.fixTabs();
     if (C.blocked()) { $(".ph-actionbar").innerHTML = ""; FB.noPermission($(".screen"), { screen: "la caja", permission: "Mover dinero de la caja» o «Cerrar la caja" }); return; }

@@ -57,7 +57,7 @@
     return canSeeAll() ? l : l.filter(own);
   }
   function find(id) { return DATA.today.concat(DATA.yesterday, DATA.older).filter(function (s) { return s.id === id; })[0]; }
-  function dayLabel() { return DAY === "yesterday" ? "Ayer, lunes 7/12" : "Hoy, martes 8/12"; }
+  function dayLabel() { return DAY === "yesterday" ? "Ayer, 07/12" : "Hoy, 08/12"; }
 
   /* ---------------- El marcado ---------------- */
   var tpl = document.createElement("template"); tpl.id = "header-actions";
@@ -124,7 +124,8 @@
     if (s.returned.some(function (x) { return x; }) && !s.exchanged) m.push('<span class="pill">Con devolución</span>');
     if (s.exchanged) m.push('<span class="pill">Con cambio</span>');
     if (s.refunds.some(function (r) { return !r.done; })) m.push('<span class="pill urgent">' + FB.icon("triangle-alert", "icon-s") + "Reintegro sin hacer</span>");
-    if (s.unsent) m.push('<span class="pill outline">' + FB.icon("cloud-upload", "icon-s") + "Sin mandar</span>");
+    if (s.unsent) m.push(FB.unsentPill());
+    if (s.review) m.push(FB.reviewPill());
     if (s.day === "older" && s.daysAgo > 15) m.push('<span class="pill urgent">Pasó el plazo de cambios</span>');
     return m.join("");
   }
@@ -171,6 +172,7 @@
     if (s.inv.tooOld) notices.push('<div class="notice urgent">' + FB.icon("clock", "icon") + '<div class="grow"><b>ARCA ya no acepta la fecha</b> (' + s.date + "): la venta llegó tarde." + (canVoid(s) ? '<div class="actions"><button class="btn sm" data-a="today-date" data-net>' + FB.icon("file-check", "icon-s") + "Emitir con la fecha de hoy</button></div>" : "") + "</div></div>");
     s.refunds.forEach(function (r, i) { if (!r.done) notices.push('<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>Reintegro de ' + FB.money(r.amount) + " por " + METHOD[r.m] + "</b>: " + (r.m === "transfer" ? "hacé la transferencia" : "anulalo en el posnet") + ' y marcalo.<div class="actions"><button class="btn sm" data-a="refund-done" data-i="' + i + '">' + FB.icon("check", "icon-s") + "Marcar hecho</button></div></div></div>"); });
     if (s.day === "older" && s.daysAgo > 15) notices.push('<div class="notice urgent">' + FB.icon("clock", "icon") + '<span class="grow">Pasaron ' + s.daysAgo + " días: solo se acepta lo fallado, hasta el 20/05/2027.</span></div>");
+    if (s.review) notices.push('<div class="notice urgent">' + FB.icon("hourglass", "icon") + '<span class="grow"><b>En revisión</b>: no se puede cambiar hasta que la acepten o la rechacen.</span><button class="help-q" data-help="La hiciste sin conexión y, al llegar, quedó para que la revise un Administrador en Anomalías. Si la rechaza, te avisa." data-help-title="En revisión">?</button></div>');
     if (s.unsent) notices.push('<div class="notice">' + FB.icon("cloud-upload", "icon") + '<span class="grow"><b>Sin mandar</b>: sale sola al volver internet.</span></div>');
     var lines = s.lines.map(function (l, i) {
       var back = s.returned[i];
@@ -191,7 +193,7 @@
       '<div class="card sc-box"><div class="sec">Cómo pagó</div>' + pays + '<div class="sec">Factura</div>' + docs + "</div>" +
       '<div class="card sc-box"><div class="sec">Lo que le pasó</div>' + hist + "</div>" +
       (!s.voided && canVoid(s) && s.day !== "today" ? '<p class="quiet" style="margin:0 4px;display:flex;gap:6px;align-items:center">Ya no se corrige <button class="help-q" data-help="La caja del ' + s.date + ' se cerró. Se cambia, se devuelve o se anula." data-help-title="¿Y corregir?" aria-label="Por qué">?</button></p>' : "");
-    var exch = !s.voided && canVoid(s), ret = !s.voided && FB.can("returns");
+    var exch = !s.voided && !s.review && canVoid(s), ret = !s.voided && !s.review && FB.can("returns");
     var foot = $("[data-foot]", pg.el);
     foot.innerHTML = '<div class="pf"><button class="btn btn-dark" data-a="invoice" data-net>' + FB.icon("send", "icon-s") + "Mandar la factura</button>" +
       (exch || ret ? '<button class="btn" data-a="return">' + FB.icon("undo-2", "icon-s") + (exch && ret ? "Cambiar o devolver" : exch ? "Cambiar" : "Devolver") + "</button>" : "") + "</div>";
@@ -314,7 +316,7 @@
     FB.menu({ title: "Ventas del día", items: items });
   }
   function pickDay() {
-    var days = [["today", "Hoy", "martes 8/12"], ["yesterday", "Ayer", "lunes 7/12"], ["d6", "Domingo 6/12", "El local estuvo cerrado"], ["d5", "Sábado 5/12", ""], ["d4", "Viernes 4/12", ""]];
+    var days = [["today", "Hoy", "08/12"], ["yesterday", "Ayer", "07/12"], ["d6", "06/12", "El local estuvo cerrado"], ["d5", "05/12", ""], ["d4", "04/12", ""]];
     FB.menu({ title: "Otro día", subtitle: "Las ventas de ese día", items: days.map(function (x) {
       return { icon: "calendar", label: x[1], sub: x[2], disabled: x[0] === "d6", end: DAY === x[0] ? FB.icon("check", "icon-s") : "", onClick: function () { if (x[0] === "today" || x[0] === "yesterday") FB.reloadWith("day", x[0]); else FB.toast("En la maqueta solo están hoy y ayer", { icon: "info" }); } };
     }) });
@@ -324,6 +326,8 @@
     FB = window.FB; $ = FB.$; $$ = FB.$$;
     DATA = build();
     if (FB.offline() && FB.state.conn !== "nowork") { DATA.today.unshift({ id: "u1", day: "today", date: "08/12", daysAgo: 0, time: "12:52", who: FB.person().name, client: null, lines: [L("Cinta de teflón 3/4\" × 10 m", "Sellador · SE-T34", 2, 1500)], adj: [], methods: [{ m: "cash", amount: 3000 }], inv: { type: "B", number: "", status: "pendiente" }, unsent: true, returned: [0], events: [], refunds: [], total: 3000 }); }
+    // 15 · R10.5: una venta hecha sin conexión que espera que la acepten o la rechacen («Hecho sin conexión», 06): se ve «En revisión» y no se cambia
+    if (Q.get("review") === "yes" && !FB.offline()) DATA.today.unshift({ id: "r1", day: "today", date: "08/12", daysAgo: 0, time: "12:44", who: FB.person().name, client: null, lines: [L("Cinta de teflón 3/4\" × 10 m", "Sellador · SE-T34", 4, 1500)], adj: [], methods: [{ m: "cash", amount: 6000 }], inv: { type: "B", number: "", status: "pendiente" }, review: true, offlineMade: true, returned: [0], events: [], refunds: [], total: 6000 });
     if (!canSearch()) { var sb = $("[data-searchbar]"); if (sb) sb.remove(); }
     var q = $("#ts-q");
     if (q) {
@@ -334,6 +338,7 @@
     $('[data-act="screen-more"]').addEventListener("click", screenMenu);
     FB.addState({ id: "day", label: "Ventas del día", value: DAY, options: [["today", "Hoy, con ventas"], ["yesterday", "Ayer (caja cerrada)"], ["empty", "Todavía no hay ventas"]], onChange: function (v) { FB.reloadWith("day", v); } });
     FB.addState({ id: "open", label: "Abrir", value: Q.get("open") || "", options: [["", "La lista"], ["s9", "Una con reintegro sin hacer"], ["s7", "Una con la factura rechazada"], ["s4", "Una con la factura pendiente"], ["return", "Cambiar o devolver"], ["nosale", "Cambio sin la venta"]], onChange: function (v) { FB.reloadWith("open", v); } });
+    FB.addState({ id: "review", label: "Lo hecho sin conexión", value: Q.get("review") || "no", options: [["no", "Todo aceptado"], ["yes", "Una venta «En revisión»"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("review", v); location.href = u.toString(); } });
     FB.on(function () { renderAll(); });
     renderAll();
     var o = Q.get("open");

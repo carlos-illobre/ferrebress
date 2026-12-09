@@ -225,7 +225,7 @@
     if (!t.count) reason = "Agregá algo a la venta para cobrar";
     else if (t.missing) reason = t.missing === 1 ? "Un renglón no tiene precio: ponéselo o quitalo" : t.missing + " renglones no tienen precio";
     else if (t.total <= 0) reason = "Una venta en $ 0 no se cobra: para regalar o sacar mercadería se ajusta el stock";
-    else if (S.overLimitHours) reason = "Hace 25 horas sin internet: buscá conexión para cobrar";
+    else if (S.overLimitHours) reason = "Pasaron 24 horas sin conexión: para cobrar hace falta internet";
     btn.disabled = !!reason;
     $(".grow", btn).textContent = "Cobrar";
     why.innerHTML = reason ? FB.icon("circle-alert", "icon-s") + "<span>" + reason + "</span>" : '<span class="quiet">En efectivo, de una</span> <button class="help-q" data-help="#help-charge" data-help-title="Cobrar" aria-label="Cómo se cobra">?</button>';
@@ -306,7 +306,7 @@
   }
   function closeResults() { $(".results").classList.remove("is-open"); if (FB.marked() && FB.marked().classList.contains("result")) FB.clearMark(); }
   function addProduct(pid, qty) {
-    if (S.overLimitHours) { FB.toast("Hace 25 horas sin internet: se puede mirar, no cambiar la venta", { icon: "wifi-off" }); return; }
+    if (S.overLimitHours) { FB.toast("Pasaron 24 horas sin conexión: se puede mirar, no cambiar la venta", { icon: "wifi-off" }); return; }
     var existing = S.lines.filter(function (l) { return l.pid === pid; })[0];
     if (existing) { existing.qty = Math.round((existing.qty + (qty || 1)) * 100) / 100; existing.fresh = true; S.lines.splice(S.lines.indexOf(existing), 1); S.lines.push(existing); }
     else S.lines.push({ pid: pid, qty: qty || 1, fresh: true });
@@ -661,6 +661,7 @@
     var input = $("#sale-q");
     linesList = FB.list($(".lines-body"), { rows: ".line", input: input, when: function () { return !input.value.trim(); } });
     resultsList = FB.list($(".results"), { rows: ".result", input: input, when: function () { return $(".results").classList.contains("is-open"); }, onEnter: function (el) { addProduct(el.dataset.pid); } });
+    if (FB.limit()) S.overLimitHours = true;
     renderAll();
     if (S.overLimitHours) showBanner();
     input.focus();
@@ -760,9 +761,10 @@
       onChange: function (v) { var u = new URL(location.href); u.searchParams.set("sale", v); location.href = u.toString(); } });
     FB.addState({ id: "client", label: "El cliente", value: S.client ? S.client.id : "none", options: [["none", "Sin cliente"], ["rq", "Ramón Quiroga · debe, atrasado"], ["oo", "Obras del Oeste · a favor, 5 % de descuento"], ["gb", "Graciela Benítez · al día"]],
       onChange: function (v) { S.client = v === "none" ? null : CLIENTS.filter(function (c) { return c.id === v; })[0]; renderAll(); } });
-    FB.addState({ id: "hours", label: "Sin conexión", value: S.overLimitHours ? "over" : "ok", options: [["ok", "Dentro del tope de horas"], ["over", "Pasado el tope de horas (25 h)"]],
-      onChange: function (v) { var u = new URL(location.href); u.searchParams.set("hours", v); u.searchParams.set("conn", v === "over" ? "red" : "online"); location.href = u.toString(); } });
-    FB.on(function () { renderAll(); showBanner(); });
+    // 10 · R8.5 y 15 · R4.4: pasado el tope de horas es el estado «Pasaron 24 horas sin conexión» del marco, que pone gris la venta y dice el aviso
+    FB.addState({ id: "hours", label: "Sin conexión", value: S.overLimitHours ? "over" : "ok", options: [["ok", "Dentro del tope de horas"], ["over", "Pasado el tope de horas (24 h)"]],
+      onChange: function (v) { var u = new URL(location.href); u.searchParams.set("hours", v); u.searchParams.set("conn", v === "over" ? "limit" : "online"); location.href = u.toString(); } });
+    FB.on(function () { S.overLimitHours = FB.limit(); renderAll(); showBanner(); });
     showBanner();
     document.dispatchEvent(new CustomEvent("sale:ready"));
   });
@@ -771,8 +773,8 @@
     var st = FB.state.conn;
     if (!(st === "offline" || st === "red") && !S.overLimitHours) { $(".copy-note").hidden = true; return; }
     var b;
-    if (S.overLimitHours) b = FB.h('<div class="offline-banner red sale-owned fade-in">' + FB.icon("wifi-off", "icon") + '<span class="grow">Hace 25 horas sin internet: buscá conexión</span><button class="help-q" data-help="Pasado el tope de horas que fija Administración, la venta se ve pero no se cobra ni se cambia." data-help-title="Sin conexión">?</button></div>');
-    else b = FB.h('<div class="offline-banner amber sale-owned fade-in">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · catálogo de hoy 9:15. Vendés igual.</span><button class="help-q" data-help="Se vende con la copia del catálogo, sin costos. Lo que cobres sale solo cuando vuelva internet." data-help-title="Sin conexión">?</button></div>');
+    if (S.overLimitHours) { $(".copy-note").hidden = false; $(".copy-note").textContent = "Copia de hoy 9:15"; return; }   // el aviso lo pone el marco
+    b = FB.h('<div class="offline-banner amber sale-owned fade-in">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · catálogo de hoy 9:15. Vendés igual.</span><button class="help-q" data-help="Se vende con la copia del catálogo, sin costos. Lo que cobres sale solo cuando vuelva internet." data-help-title="Sin conexión">?</button></div>');
     var sec = document.querySelector(".screen"); sec.parentNode.insertBefore(b, sec);
     var cn = $(".copy-note"); cn.hidden = false; cn.textContent = "Copia de hoy 9:15";
   }

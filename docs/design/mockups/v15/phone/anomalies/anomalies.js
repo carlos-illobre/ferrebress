@@ -40,7 +40,7 @@
   /* Los envíos de «Hecho sin conexión» (15 · R11.1, R11.2) */
   function sale(time, total, lines) { return { kind: "Venta", time: time, total: total, lines: lines }; }
   var BATCHES = {
-    b1: { device: "Celular · Redmi 12 de Carla", person: "Carla Gómez", personNote: "dada de baja el martes 8 a las 9:59", done: "ayer, de 18:12 a 18:52", arrived: "hoy 10:21",
+    b1: { device: "Celular · Redmi 12 de Carla", person: "Carla Gómez", personNote: "dada de baja hoy a las 9:59", done: "ayer, de 18:12 a 18:52", arrived: "hoy 10:21",
       items: [
         { id: "i1", what: sale("18:12", 27000, [["Martillo carpintero 27 mm", "1 un.", 24000], ["Copia de llave común", "1 un.", 3500]]), why: "La hizo una persona que está dada de baja." },
         { id: "i2", what: sale("18:40", 32000, [["Látex interior blanco mate 4 L", "1 un.", 38000]]), why: "La hizo una persona que está dada de baja.", note: "Con 15 % de descuento a mano" },
@@ -68,11 +68,11 @@
     { id: "n6", type: "unissued", state: "open", when: "Ayer 12:30", about: "Venta 0003-00012381 de $ 54.000: ARCA ya no acepta su fecha", cause: ["La venta", "today-sales"] },
     { id: "n5", type: "dup-customer", state: "open", when: "Sáb 5 16:48", about: "«Julián Sosa» y «Julian Sosa» tienen el mismo teléfono", cause: ["Los clientes", "customers"] },
     { id: "n4", type: "ai-80", state: "open", when: "Vie 4 10:02", about: "Se gastó US$ 16,10 de US$ 20 este mes", cause: ["IA", "ai-settings"] },
-    { id: "n3", type: "cash-diff", state: "reviewed", when: "Jue 3 20:15", about: "El cierre del jueves dio $ 3.500 de menos", cause: ["El cierre", "register-closings"], note: "Era un vuelto mal dado: lo habló Lucía con Tomás.", by: "Lucía Ferreyra, el jueves 3 a las 20:40" },
-    { id: "n2", type: "below-cost", state: "reviewed", when: "Mié 2 11:20", about: "«Pinza universal 8\"» vendida a $ 11.000, debajo del costo de $ 11.800", cause: ["La venta", "today-sales"], note: "", by: "Marcos Paz, el miércoles 2 a las 12:05" },
-    { id: "n1b", type: "stale-dollar", state: "closed", when: "Lun 30/11", about: "La cotización no cambiaba desde el 20 de noviembre", cause: ["Administración", "administration"], closed: "Se cerró sola el 2 de diciembre, al cargar una cotización nueva." },
+    { id: "n3", type: "cash-diff", state: "reviewed", when: "03/12 20:15", about: "El cierre del jueves dio $ 3.500 de menos", cause: ["El cierre", "register-closings"], note: "Era un vuelto mal dado: lo habló Lucía con Tomás.", by: "Lucía Ferreyra, el 03/12 a las 20:40" },
+    { id: "n2", type: "below-cost", state: "reviewed", when: "02/12 11:20", about: "«Pinza universal 8\"» vendida a $ 11.000, debajo del costo de $ 11.800", cause: ["La venta", "today-sales"], note: "", by: "Marcos Paz, el miércoles 2 a las 12:05" },
+    { id: "n1b", type: "stale-dollar", state: "closed", when: "30/11", about: "La cotización no cambiaba desde el 20/11", cause: ["Administración", "administration"], closed: "Se cerró sola el 02/12/2026, al cargar una cotización nueva." },
     { id: "n1c", type: "count-diff", state: "closed", when: "Sáb 28/11", about: "El pasillo 2 dio 12 un. de menos en llaves combinadas", cause: ["El conteo", "count-history"], closed: "Se cerró sola al cerrar el conteo." },
-    { id: "n1d", type: "unreadable", state: "closed", when: "Vie 27/11", about: "No se pudo leer la lista de Pinturería Sur: dos columnas de precio", cause: ["La lista", "price-lists"], closed: "Se cerró sola: un lector generado por IA la leyó el 28 de noviembre." }
+    { id: "n1d", type: "unreadable", state: "closed", when: "27/11", about: "No se pudo leer la lista de Pinturería Sur: dos columnas de precio", cause: ["La lista", "price-lists"], closed: "Se cerró sola: un lector generado por IA la leyó el 28/11." }
   ];
   if (mode === "empty") LIST = LIST.filter(function (a) { return a.state !== "open"; });
 
@@ -152,7 +152,7 @@
           return '<div class="r"><span class="k">Fila ' + r[0] + " · " + r[1] + '</span><span class="v">' + esc(r[2]) + (cost ? '<span class="t-detail" style="margin-left:auto">' + (r[3] || "sin precio") + "</span>" : "") + "</span></div>";
         }).join("") + "</div>" + (cost ? "" : '<div class="t-detail">El precio lo ve quien tiene «Ver costos».</div>');
     } else if (a.type === "unissued") {
-      body += '<div class="notice urgent">' + FB.icon("receipt", "icon") + '<span class="grow">Se reintentó 5 días. ARCA ya no acepta la fecha de la venta (2 de diciembre): se puede emitir con la de hoy.</span></div>';
+      body += '<div class="notice urgent">' + FB.icon("receipt", "icon") + '<span class="grow">Se reintentó 5 días. ARCA ya no acepta la fecha de la venta (02/12/2026): se puede emitir con la de hoy.</span></div>';
       if (a.state === "open" && FB.can("voidSales")) body += '<button class="btn btn-soft" data-a="issue-today" data-net>' + FB.icon("file-check", "icon-s") + "Emitir con la fecha de hoy</button>";
     } else if (a.type === "dup-customer") {
       body += '<div class="rows" style="margin:0"><div class="r"><span class="grow">Julián Sosa <span class="t-detail">· 3 ventas · al día</span></span></div><div class="r"><span class="grow">Julian Sosa <span class="t-detail">· alta rápida en el celular · 1 venta</span></span></div></div>';
@@ -202,7 +202,7 @@
     });
     var it = $('[data-a="issue-today"]', el); if (it) it.addEventListener("click", function () {
       var d = FB.sheet({ icon: "receipt", title: "Emitir con la fecha de hoy", subtitle: "Venta 0003-00012381 · $ 54.000",
-        body: '<p class="t-body" style="margin:0">La factura sale con fecha <b>8 de diciembre</b>, no con la de la venta (2 de diciembre), porque ARCA ya no acepta esa. La venta no cambia.</p>',
+        body: '<p class="t-body" style="margin:0">La factura sale con fecha <b>08/12/2026</b>, no con la de la venta (02/12/2026), porque ARCA ya no acepta esa. La venta no cambia.</p>',
         foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-primary" data-ok data-net>Emitir la factura</button>' });
       $("[data-ok]", d.el).addEventListener("click", function () { FB.busy(this, 1400, "Pidiendo la factura a ARCA…", function () { d.close("ok"); a.state = "closed"; a.closed = "Se cerró sola: la factura B 0003-00012502 se emitió hoy con la fecha del día."; render(); openDetail(a.id); FB.toast("ARCA emitió la factura B 0003-00012502", { ok: true }); }); });
     });

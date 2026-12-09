@@ -96,7 +96,7 @@
     { id: "cash", name: "Caja", icon: "banknote", key: "J", tabs: [            // 00 · R1.1: parte propia
       { id: "cash-register", name: "Caja", perm: ["closeRegister", "moveCash", "viewClosings", "adjustRegister"] }, // 14 · R1.3
       { id: "register-closings", name: "Cierres", perm: ["closeRegister", "moveCash", "viewClosings", "adjustRegister"] }] },
-    { id: "catalog", name: "Catálogo", icon: "tags", key: "C", tabs: [
+    { id: "catalog", name: "Catálogo", icon: "tags", key: "C", countOf: ["duplicates"], tabs: [
       { id: "products", name: "Productos" },                                  // 07 · R14.5
       { id: "price-lists", name: "Listas" },                                  // 08 · R1.3: los proveedores los ve cualquiera
       { id: "duplicates", name: "Duplicados", perm: "mergeProducts" },        // 07 · R11.1
@@ -118,7 +118,7 @@
       { id: "customers", name: "Clientes" },                                  // 13 · R1.3
       { id: "suppliers-debt", name: "Proveedores" },                          // 11 · pantalla 7: sin permiso, los contactos
       { id: "not-sold", name: "Lo que no se vendió", perm: "notSold" }] },    // 10 · R1.2
-    { id: "more", name: "Más", icon: "ellipsis", key: "M", countOf: ["administration", "tickets"], options: [
+    { id: "more", name: "Más", icon: "ellipsis", key: "M", countOf: ["administration"], options: [   // 00 · R1.9: solo las anomalías abiertas; Mejoras y errores lleva el suyo en su opción
       { id: "processes", name: "Procesos", icon: "workflow", key: "O", perm: ["viewProcesses", "drawProcesses"] },
       { id: "tickets", name: "Mejoras y errores", icon: "bug", key: "E", countOf: ["tickets", "all-tickets"], tabs: [
         { id: "tickets", name: "Mis avisos" },                                // 12 · R1.2
@@ -152,7 +152,7 @@
   function optionVisible(o) { return can(o.perm) && tabsVisible(o.tabs); }
   function partVisible(p) { return can(p.perm) && (p.options ? p.options.some(optionVisible) : tabsVisible(p.tabs)); }
   function optionCount(o) { return optionVisible(o) ? (o.countOf ? sumOf(o.countOf) : countOf(o.id)) : 0; }
-  function partCount(p) { return p.options ? p.options.reduce(function (a, o) { return a + optionCount(o); }, 0) : sumOf(p.countOf); }
+  function partCount(p) { return p.countOf ? sumOf(p.countOf) : p.options ? p.options.reduce(function (a, o) { return a + optionCount(o); }, 0) : 0; }
   /* FB.setCount(id, n): una pantalla corrige su número y el menú y las pestañas lo muestran */
   function setCount(id, n) {
     COUNTS[id] = Object.assign(COUNTS[id] || {}, { n: n });
@@ -210,7 +210,7 @@
   Object.keys(PEOPLE).forEach(function (k) { var p = PEOPLE[k]; p.has = p.perms === "*" ? null : closure(p.perms); });
 
   /* ---------------- Estado de la maqueta ---------------- */
-  var DEFAULTS = { persona: "admin", conn: "online", link: "direct", used: "yes", notice: "none", env: "prod" };
+  var DEFAULTS = { persona: "admin", conn: "online", link: "direct", used: "yes", probe: "fail", notice: "none", env: "prod" };
   var state = {};
   function loadState() {
     var saved = {};
@@ -446,12 +446,26 @@
      ([data-dots-card]) o el de la pantalla (el botón «…» de la cabecera, que el kit pone solo).
      Lo de encima (diálogos, hojas, menús) tiene su propio tope y no se toca. */
   function fixedKeys() { var k = document.body.dataset.keys; return k == null ? null : k.split(",").map(function (x) { return x.trim(); }).filter(Boolean); }
+  function textOf(node) {
+    var c = node.cloneNode(true); $$(".key, .count, .hint, svg, .icon, .sr-only, .help-q, input, select, textarea", c).forEach(function (x) { x.remove(); });
+    return c.textContent.replace(/\s+/g, " ").trim();
+  }
+  /* Un campo se nombra por su etiqueta, nunca por lo que tiene escrito (00 · R2.14) */
+  function fieldLabel(el) {
+    var lab = el.id && $('label[for="' + el.id + '"]'), field = el.closest(".field");
+    var t = el.dataset.dotsLabel || el.getAttribute("aria-label") || (lab && textOf(lab)) || (el.closest("label") && textOf(el.closest("label"))) ||
+      (field && $(".label, label", field) && textOf($(".label, label", field))) || el.placeholder || "";
+    return t || (el.tagName === "SELECT" ? "Filtro" : "Buscar");
+  }
   function labelOf(el) {
-    var c = el.cloneNode(true); $$(".key, .count, .hint, svg, .icon, .sr-only", c).forEach(function (x) { x.remove(); });
-    var t = (el.dataset.dotsLabel || el.getAttribute("aria-label") || c.textContent || el.placeholder || el.dataset.tip || "").replace(/\s+/g, " ").trim();
-    if (el.tagName === "SELECT") { var lab = el.id && $('label[for="' + el.id + '"]'); t = lab ? lab.textContent.replace(/\s+/g, " ").trim() : (el.getAttribute("aria-label") || "Filtro"); }
-    if (el.tagName === "INPUT" && !t) t = el.placeholder || "Buscar";
+    var t = el.matches("input, select, textarea") ? fieldLabel(el) : (el.dataset.dotsLabel || el.getAttribute("aria-label") || textOf(el) || el.dataset.tip || "").replace(/\s+/g, " ").trim();
     return t.length > 46 ? t.slice(0, 44) + "…" : t;
+  }
+  /* El grupo de una opción del «…» (00 · R2.14: con muchas acciones, en grupos con su título) */
+  function groupOf(el) {
+    var g = el.closest("[data-dots-group]");
+    if (g) return g.dataset.dotsGroup;
+    return el.matches("input, select, textarea, .chip, .switch") || el.closest(".chips, .segmented, [role=radiogroup], .filters") ? "Filtros" : "Acciones";
   }
   function keyIsFixed(el) {
     if (el.closest(".dialog,.drawer,.popover,.toast-stack,.sidebar,.layer-root,.states-panel") || el.hasAttribute("data-key-global")) return true;
@@ -472,7 +486,7 @@
       if (el.matches("input") && (el.closest("label.search") || /^Busc/.test(el.placeholder || ""))) return false; // el buscador tiene su lugar
       return own ? dotsScopeOf(el) === own : !dotsScopeOf(el);
     }).filter(function (el, i, all) { var l = labelOf(el); return l && all.findIndex(function (x) { return labelOf(x) === l; }) === i; }).map(function (el) {
-      return { label: labelOf(el), disabled: el.disabled || el.classList.contains("is-disabled") || !!el.closest(".is-offline-dim"),
+      return { label: labelOf(el), group: groupOf(el), disabled: el.disabled || el.classList.contains("is-disabled") || !!el.closest(".is-offline-dim"),
         fn: function () { if (el.matches("input,select,textarea")) { el.focus(); if (el.select) el.select(); } else el.click(); } };
     });
   }
@@ -497,9 +511,15 @@
     if (!items || !items.length) items = [{ label: "No hay más acciones acá", disabled: true }];
     var used = {}; items.forEach(function (it) { if (it.key) used[it.key] = 1; });
     var prev = { el: mark.el, ctx: mark.ctx };
+    // Con más de un grupo, cada uno con su título, en el orden en que aparece; lo que no dice su grupo va en «Acciones»
+    var order = []; items.forEach(function (it) { var g = it.group || "Acciones"; if (order.indexOf(g) < 0) order.push(g); });
+    var grouped = order.length > 1 && items.length > 3;
+    if (grouped) items = order.reduce(function (a, g) { return a.concat(items.filter(function (it) { return (it.group || "Acciones") === g; })); }, []);
+    var last = null;
     var html = '<div class="menu-list dots-menu">' + (o.title ? '<div class="t-label" style="padding:4px 12px 6px">' + esc(o.title) + "</div>" : "") + items.map(function (it, i) {
-      var k = it.key || letterFor(it.label, used);
-      return '<button class="menu-item' + (it.danger ? " danger" : "") + (it.disabled ? " is-disabled" : "") + '" data-i="' + i + '"' + (it.disabled ? " disabled" : ' data-menu-key="' + k + '"') + ">" + (it.icon ? icon(it.icon, "icon-s") : "") + '<span class="grow">' + esc(it.label) + "</span></button>";
+      var k = it.key || letterFor(it.label, used), g = it.group || "Acciones", head = "";
+      if (grouped && g !== last) { head = '<div class="dots-group">' + esc(g) + "</div>"; last = g; }
+      return head + '<button class="menu-item' + (it.danger ? " danger" : "") + (it.disabled ? " is-disabled" : "") + '" data-i="' + i + '"' + (it.disabled ? " disabled" : ' data-menu-key="' + k + '"') + ">" + (it.icon ? icon(it.icon, "icon-s") : "") + '<span class="grow">' + esc(it.label) + "</span></button>";
     }).join("") + "</div>";
     var api = popover(anchor, html, { menuKeys: true, alignRight: true, width: o.width || 280, onClose: function () { if (!api || !api.picked) { if (prev.el && document.contains(prev.el)) setMark(prev.el, prev.ctx); } } });
     $$(".menu-item", api.el).forEach(function (b) { b.addEventListener("click", function () { var it = items[+b.dataset.i]; if (!it || it.disabled) return; api.picked = true; api.close(); if (it.fn) setTimeout(it.fn, 0); }); });
@@ -896,20 +916,35 @@
     sending: { dot: "urgent", text: "Enviando…", pending: 2, spin: true },
     offline: { dot: "urgent", text: "Sin conexión · 2 por enviar", pending: 2 },
     red: { dot: "error", text: "Sin conexión · 3 por enviar", pending: 3, red: true },
+    limit: { dot: "error", text: "Sin conexión · 3 por enviar", pending: 3, red: true, limit: true },   // 15 · R4.4: pasado el tope de horas
     nowork: { dot: "off", text: "Sin conexión · 0 por enviar", pending: 0 }
   };
+  /* El texto de la luz en rojo (15 · R10.3) y el del tope (15 · R4.4), iguales en el celular */
+  var RED_TEXT = "Hace 4 horas que hay cosas sin mandar: buscá internet";
+  var LIMIT_TEXT = "Pasaron 24 horas sin conexión: para seguir hace falta internet";
+  /* El vínculo (03 · R4.1): siempre el mismo dibujo, un teléfono de latas, con su color y un texto corto.
+     El hilo dice el estado: tenso, «Directo»; con un nudo, «Por el servidor»; flojo, «Desconectado», «Esperando…» y
+     «Sin internet» (que se distinguen por el color y el texto); cortado, «Sin vincular». */
   var LINK = {
-    direct: { dot: "success", text: "Directo", sub: "Moto G54 del mostrador" },
-    server: { dot: "urgent", text: "Por el servidor", sub: "Moto G54 del mostrador" },
-    disconnected: { dot: "off", text: "Desconectado", sub: "Moto G54 del mostrador" },
-    waiting: { dot: "off", text: "Esperando al celular", sub: "Moto G54 del mostrador" },
-    none: { dot: "off", text: "Sin vincular", sub: "Vinculá el celular" }
+    direct: { dot: "success", line: "taut", text: "Directo", sub: "Moto G54 del mostrador" },
+    server: { dot: "urgent", line: "knot", text: "Por el servidor", sub: "Moto G54 del mostrador" },
+    disconnected: { dot: "off", line: "slack", text: "Desconectado", sub: "Moto G54 del mostrador" },
+    waiting: { dot: "urgent", line: "slack", text: "Esperando al celular", sub: "Moto G54 del mostrador" },
+    nointernet: { dot: "error", line: "slack", text: "Sin internet", sub: "Moto G54 del mostrador" },
+    none: { dot: "off", line: "cut", text: "Sin vincular", sub: "Vinculá el celular" }
   };
+  function canPhone(id, cls) {
+    var l = LINK[id] || LINK.direct;
+    var line = { taut: '<path d="M9 9H27"/>', knot: '<path d="M9 9H27"/><circle cx="18" cy="9" r="2.2" fill="currentColor"/>',
+      slack: '<path d="M9 9Q18 17 27 9"/>', cut: '<path d="M9 9Q11.5 12.5 14 13.5M27 9Q24.5 12.5 22 13.5"/>' }[l.line];
+    return '<svg class="can-phone ' + l.dot + (cls ? " " + cls : "") + '" viewBox="0 0 36 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M2 4L9 6.5V11.5L2 14Z" fill="currentColor" fill-opacity=".22"/><path d="M34 4L27 6.5V11.5L34 14Z" fill="currentColor" fill-opacity=".22"/>' + line + "</svg>";
+  }
   /* 00 · R4.1 y 03 · R4.6: la tarjeta aparece sola mientras hay algo pendiente (sin conexión, por enviar,
      enviando, en rojo, o el vínculo caído después de haberse usado en la sesión) y se cierra sola cuando ya no */
   var cardOpenByHand = false;
   function somethingPending() {
-    return state.conn !== "online" || (state.used === "yes" && (state.link === "disconnected" || state.link === "waiting"));
+    return state.conn !== "online" || (state.used === "yes" && (state.link === "disconnected" || state.link === "waiting" || state.link === "nointernet"));
   }
   function statusCardOpen() { return cardOpenByHand || somethingPending(); }
   function paintStatus() {
@@ -926,8 +961,8 @@
     delete light.dataset.menuKeyPlaced;
     cl.classList.toggle("is-red", !!c.red);
     cl.innerHTML = (c.spin ? '<span class="spinner" style="width:10px;height:10px;border-width:2px;color:var(--urgent)"></span>' : '<span class="dot ' + c.dot + (state.conn === "online" ? "" : "") + '"></span>') +
-      '<span class="txt">' + c.text + (c.red ? "<small style='color:inherit'>Buscá internet</small>" : "") + "</span>";
-    ll.innerHTML = icon("smartphone", "icon-s") + '<span class="txt">' + '<span style="display:flex;align-items:center;gap:6px"><span class="dot ' + l.dot + '"></span>' + l.text + "</span><small>" + l.sub + '</small></span>' + (state.link === "disconnected" || state.link === "waiting" ? "" : '<span class="meter-kb">' + (state.link === "server" ? "1,8 KB/min" : "0,4 KB/min") + "</span>");
+      '<span class="txt">' + c.text + (c.limit ? "<small style='color:inherit'>Pasó el tope de 24 horas</small>" : c.red ? "<small style='color:inherit'>Buscá internet</small>" : "") + "</span>";
+    ll.innerHTML = canPhone(state.link) + '<span class="txt">' + l.text + "<small>" + l.sub + "</small>" + (state.link === "direct" || state.link === "server" ? '<small class="meter-kb">' + (state.link === "server" ? "1,8 KB/min" : "0,4 KB/min") + "</small>" : "") + "</span>";
     cl.dataset.tip = c.text; ll.dataset.tip = "Celular: " + l.text;
     delete cl.dataset.menuKeyPlaced; delete ll.dataset.menuKeyPlaced; decorate($(".sidebar-foot"));
   }
@@ -936,7 +971,8 @@
     var items = [["Venta $ 18.000 · Efectivo", "Hoy 10:42"], ["«No llevó» · 2 renglones", "Hoy 10:51"], ["Pago de cuenta · Ramón Quiroga", "Hoy 11:05"]].slice(0, c.pending);
     var html = '<div class="pad" style="width:340px;display:grid;gap:10px">' +
       '<div style="display:flex;align-items:center;gap:8px"><span class="dot ' + c.dot + '"></span><b>' + c.text + "</b></div>" +
-      (c.red ? '<div class="notice error">' + icon("triangle-alert", "icon") + '<div class="grow">Hace 4 horas sin mandar: buscá internet</div><button class="help-q" data-help="El tope de horas lo fija Administración. Podés seguir trabajando: lo hecho queda guardado y sale al volver internet.">?</button></div>' : "") +
+      (c.limit ? '<div class="notice error">' + icon("wifi-off", "icon") + '<div class="grow">' + LIMIT_TEXT + '</div><button class="help-q" data-help="El tope lo fija Administración. Lo que ya hiciste sigue guardado y sale al volver internet; lo que estaba a medio hacer queda en su pantalla.">?</button></div>' :
+        c.red ? '<div class="notice error">' + icon("triangle-alert", "icon") + '<div class="grow">' + RED_TEXT + '</div><button class="help-q" data-help="Las horas las fija Administración. Podés seguir trabajando: lo hecho queda guardado y sale al volver internet.">?</button></div>' : "") +
       (state.conn === "online" ? "" :
         state.conn === "nowork" ? '<div class="t-detail" style="display:flex;gap:8px;align-items:center">Sin «Trabajar sin conexión» <button class="help-q" data-help="Lo que no anda queda en gris hasta que vuelva internet. Podés avisar un error o salir.">?</button></div>' :
         '<div class="t-detail" style="display:flex;gap:8px;align-items:center">Lo tuyo, por enviar <button class="help-q" data-help="Sale solo cuando vuelve internet, en este orden. Lo que dejó otra persona en este dispositivo no se ve ni se manda con tu sesión.">?</button></div>' +
@@ -944,17 +980,19 @@
       "</div>";
     popover(anchor, html, { side: "right" });
   }
-  function openLink(anchor) {
+  function openLink(anchor, failed) {
     var l = LINK[state.link];
     var sentence = { direct: "El celular y esta computadora trabajan juntos y se hablan directo, por el Wi-Fi del local.",
       server: "Trabajan juntos, pero se hablan por el servidor: anda igual y gasta algo de datos.",
       disconnected: "Están vinculados, pero cada uno trabaja por su lado.",
       waiting: "El celular no tiene Ferrebress abierto. Abrilo y se vuelven a hablar solos.",
+      nointernet: "Sin internet y sin Wi-Fi entre los dos: no se pueden encontrar. Se buscan solos al volver.",
       none: "Vinculá el celular para leer códigos con su cámara y ver lo mismo en los dos." }[state.link];
+    // 03 · pantalla 1: si «Probar conexión directa» no pudo, el aviso reemplaza la frase de «Por el servidor»
+    var said = failed && state.link === "server" ? '<div class="notice urgent" role="status">' + icon("triangle-alert", "icon") + '<div class="grow">No se pudo: la red sigue sin dejar la conexión directa.</div></div>' : '<div class="t-body">' + sentence + "</div>";
     var linked = state.link !== "none";
     var html = '<div class="pad" style="width:380px;display:grid;gap:12px">' +
-      '<div style="display:flex;align-items:center;gap:10px"><span class="dot ' + l.dot + '"></span><b style="font-size:16px">' + l.text + "</b></div>" +
-      '<div class="t-body">' + sentence + "</div>" +
+      '<div style="display:flex;align-items:center;gap:10px">' + canPhone(state.link, "lg") + '<b style="font-size:16px">' + l.text + "</b></div>" + said +
       (linked ? '<dl class="facts"><dt>Con</dt><dd>Moto G54 del mostrador</dd><dt>Desde</dt><dd>Hoy 8:12</dd><dt>Dura</dt><dd>30 días sin usarse</dd></dl>' +
         '<div><div class="t-label" style="margin-bottom:6px">Hoy juntos 2 h 17 min · 92 % directo</div><div style="display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px"><b style="flex:62;background:var(--success)"></b><b style="flex:6;background:var(--urgent)"></b><b style="flex:10;background:var(--sunken-2)"></b><b style="flex:22;background:var(--success)"></b></div>' +
         '<div class="t-detail" style="margin-top:6px">Directo 2 h 6 min · Por el servidor 11 min · Separados 25 min</div></div>' : "") +
@@ -964,7 +1002,16 @@
       (state.link === "server" ? '<button class="btn sm" data-key="P">Probar conexión directa</button>' : "") +
       (linked ? '<button class="btn sm btn-danger" data-key="X">Desvincular</button>' : "") + "</div></div>";
     var p = popover(anchor, html, { side: "right" });
-    $$(".btn", p.el).forEach(function (b) { b.addEventListener("click", function () { p.close(); toast("En la maqueta, «" + b.textContent.replace(/\s*[A-Z]$/, "") + "» no hace nada más", { icon: "info" }); }); });
+    $$(".btn", p.el).forEach(function (b) { b.addEventListener("click", function () {
+      if (b.dataset.key === "P") {   // probar: sale bien o no, según el panel «Estados»
+        busy(b, 1400, "Probando…", function () {
+          if (state.probe === "ok") { p.close(); state.link = "direct"; saveState(); paintStatus(); emit(); toast("Ahora se hablan directo", { ok: true }); }
+          else { p.close(); openLink(anchor, true); }
+        });
+        return;
+      }
+      p.close(); toast("En la maqueta, «" + b.textContent.replace(/\s*[A-Z]$/, "") + "» no hace nada más", { icon: "info" });
+    }); });
   }
   /* ---------------- El menú de la persona (00 · R1.10) ---------------- */
   function openPerson(anchor) {
@@ -1098,8 +1145,9 @@
       var old = $(".mock-states"); if (old) { old.remove(); return; }
       var groups = [
         { id: "persona", label: "Quién entró", options: [["admin", "Administrador · puede todo"], ["seller", "Vendedor · solo «Vender»"]] },
-        { id: "conn", label: "Conexión", options: [["online", "En línea · todo enviado"], ["sending", "Enviando…"], ["offline", "Sin conexión · trabaja sin conexión"], ["red", "Sin conexión hace 4 horas (rojo)"], ["nowork", "Sin conexión · sin «Trabajar sin conexión»"]] },
-        { id: "link", label: "El celular", options: [["direct", "Directo"], ["server", "Por el servidor"], ["disconnected", "Desconectado"], ["waiting", "Esperando al celular"], ["none", "Sin vincular"]] },
+        { id: "conn", label: "Conexión", options: [["online", "En línea · todo enviado"], ["sending", "Enviando…"], ["offline", "Sin conexión · trabaja sin conexión"], ["red", "Sin mandar hace 4 horas (rojo)"], ["limit", "Pasaron 24 horas sin conexión (tope)"], ["nowork", "Sin conexión · sin «Trabajar sin conexión»"]] },
+        { id: "link", label: "El celular", options: [["direct", "Directo"], ["server", "Por el servidor"], ["disconnected", "Desconectado"], ["waiting", "Esperando al celular"], ["nointernet", "Sin internet"], ["none", "Sin vincular"]] },
+        { id: "probe", label: "Al probar la conexión directa", options: [["fail", "No se pudo"], ["ok", "Anda"]] },
         { id: "used", label: "El vínculo, en esta sesión", options: [["yes", "Ya se usó (si se cae, la tarjeta se abre sola)"], ["no", "No se usó todavía"]] },
         { id: "notice", label: "Avisos del marco", options: [["none", "Ninguno"], ["new-version", "Hay una versión nueva"], ["must-update", "Hay que actualizar"], ["something-wrong", "Algo salió mal"], ["rejected", "Algo sin conexión no pasó"]] },
         { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] },
@@ -1137,19 +1185,30 @@
     if (state.env === "test" && !f) document.body.appendChild(h('<div class="test-frame"><span>Ambiente de prueba · nada de esto es real</span></div>'));
     if (state.env !== "test" && f) f.remove();
   }
-  /* Sin conexión: la pantalla que no anda se pone gris (00 · R4.4, R4.5) */
+  /* Sin conexión: la pantalla que no anda se pone gris (00 · R4.4, R4.5).
+     data-offline="works" en <body>: la pantalla anda sin conexión. En un botón (o en lo que lo envuelve): ese
+     botón sigue andando aunque la pantalla se ponga gris (por ejemplo, «Bajar» un proceso, 17 · R1.5).
+     Pasado el tope de horas (15 · R4.4) se pone gris también lo que andaba sin conexión. */
+  function dimTree(root, dim) {
+    if (!root) return;
+    if (!dim || !root.querySelector('[data-offline="works"]')) { if (dim) { root.classList.add("is-offline-dim"); root.dataset.frameDim = "1"; } return; }
+    Array.prototype.forEach.call(root.children, function (ch) { if (ch.getAttribute("data-offline") !== "works") dimTree(ch, dim); });
+  }
   function applyConn() {
     var section = $(".screen"), banner = $(".offline-banner.frame-owned");
     if (banner) banner.remove();
-    var off = state.conn === "offline" || state.conn === "red" || state.conn === "nowork";
-    var works = document.body.dataset.offline === "works" && state.conn !== "nowork";
+    $$("[data-frame-dim]").forEach(function (el) { el.classList.remove("is-offline-dim"); delete el.dataset.frameDim; });
+    var off = FB.offline(), limit = state.conn === "limit";
+    var works = document.body.dataset.offline === "works" && state.conn !== "nowork" && !limit;
     var dim = off && !works;
-    section.classList.toggle("is-offline-dim", dim);
     // Solo lo que no anda (00 · R4.4): la pantalla y sus botones. Las pestañas y el menú siguen: llevan a
     // otras pantallas, que pueden andar sin conexión (Mis avisos manda avisos, Vender vende).
-    $$(".header .actions").forEach(function (el) { el.classList.toggle("is-offline-dim", dim); });
+    dimTree(section, dim);
+    $$(".header .actions").forEach(function (el) { dimTree(el, dim); });
     if (dim) {
-      var b = h('<div class="offline-banner frame-owned fade-in">' + icon("wifi-off", "icon") + '<span class="grow">Sin conexión · lo que ves es de las 11:32 y no se puede cambiar. Podés avisar un error o salir.</span><button class="btn sm" data-key="R" data-key-global>' + icon("refresh-cw", "icon-s") + "Reintentar</button></div>");
+      var b = h('<div class="offline-banner frame-owned fade-in' + (limit ? " red" : "") + '">' + icon(limit ? "triangle-alert" : "wifi-off", "icon") + '<span class="grow">' +
+        (limit ? LIMIT_TEXT + "." : "Sin conexión · lo que ves es de las 11:32 y no se puede cambiar. Podés avisar un error o salir.") +
+        '</span><button class="btn sm" data-key="R" data-key-global>' + icon("refresh-cw", "icon-s") + "Reintentar</button></div>");
       section.parentNode.insertBefore(b, section);
       decorate(b);
       $(".btn", b).addEventListener("click", function () { var btn = this; busy(btn, 1400, "Buscando internet…", function () { toast("Todavía no hay conexión", { icon: "wifi-off" }); }); });
@@ -1216,6 +1275,12 @@
     document.title = b.dataset.title + " · Próximamente · Ferrebress 1.5";
   }
 
+  /* Las marcas de lo hecho sin conexión, iguales en toda la aplicación (15 · R10.2, R10.5; 13 · R11.2):
+     FB.unsentPill() «Sin mandar», lo propio que todavía no salió; FB.reviewPill() «En revisión», lo que espera que lo
+     acepten o lo rechacen (sin poder cambiarlo: quien lo usa apaga sus acciones). */
+  function unsentPill(sm) { return '<span class="pill outline' + (sm ? " sm" : "") + ' unsent">' + icon("cloud-upload", "icon-s") + "Sin mandar</span>"; }
+  function reviewPill(sm) { return '<span class="pill urgent' + (sm ? " sm" : "") + ' in-review">' + icon("hourglass", "icon-s") + "En revisión</span>"; }
+
   /* ---------------- Arranque ---------------- */
   var FB = window.FB = {
     $: $, $$: $$, h: h, esc: esc, icon: icon, money: money, moneyHtml: moneyHtml, qty: qty, thousands: thousands,
@@ -1225,10 +1290,12 @@
     list: registerList, mark: setMark, clearMark: clearMark, marked: function () { return mark.el; }, top: topLayer,
     decorate: decorate, addState: addState, newTicket: newTicket, somethingWrong: somethingWrong, noPermission: noPermission,
     scanner: scanner, signOut: signOut, person: function () { return PEOPLE[state.persona]; }, PARTS: PARTS,
-    offline: function () { return state.conn === "offline" || state.conn === "red" || state.conn === "nowork"; },
+    offline: function () { return state.conn === "offline" || state.conn === "red" || state.conn === "limit" || state.conn === "nowork"; },
+    limit: function () { return state.conn === "limit"; },
     onKey: null, onMark: null,
     setCount: setCount, count: countOf, permName: permName, PERMISSIONS: PERM, prefs: prefs, time: fmtTime,
-    help: help, locate: locate, placeInk: function () { placeInk(true); }
+    help: help, locate: locate, placeInk: function () { placeInk(true); },
+    unsentPill: unsentPill, reviewPill: reviewPill
   };
   loadState();
   function start() {
@@ -1241,6 +1308,8 @@
     // Sin permiso, la pantalla no se arma: solo queda el aviso del marco (fb:ready no sale).
     FB.denied = denied;
     if (!denied) { if (FB.ready) FB.ready(); document.dispatchEvent(new CustomEvent("fb:ready")); }
+    // Lo que la pantalla armó al arrancar también se pone gris (o sigue andando, con data-offline="works")
+    applyConn(); FB.on(function () { applyConn(); });
     queueDots();
     applyPrefs();
     setTimeout(applyNotice, 400);

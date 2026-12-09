@@ -18,7 +18,9 @@
   var tpl = document.createElement("template"); tpl.id = "header-actions";
   tpl.innerHTML = "";
   var main = document.createElement("main"); main.id = "screen";
+  // 09 · pantalla 2: la pantalla dividida, la lista a la izquierda y la ficha del producto al costado
   main.innerHTML =
+    '<div class="st-split">' +
     '<div class="dp-list">' +
     '  <div class="dp-top">' +
     '    <label class="search lg" for="st-q"><i class="icon" data-icon="search"></i><input id="st-q" data-key="B" placeholder="Buscá un producto" autocomplete="off" spellcheck="false"><span class="hint">↑ ↓</span></label>' +
@@ -29,6 +31,8 @@
     '  <template id="help-stock"><p>Busca por descripción, marca o código, y filtra mientras escribís. <b>↑ ↓</b> recorren y <b>Enter</b> abre el stock del producto.</p><p>Los filtros se suman; tocar uno de nuevo lo saca.</p><p>Van agrupados por sector, en el orden en que se recorre el local; los «Sin sector», al final.</p><p data-help-sel>Con «Contar stock»: <b>Espacio</b> tilda varios para ponerles un sector.</p></template>' +
     '  <div class="table-wrap" data-wrap><table class="table dense"><thead><tr data-head></tr></thead><tbody data-body></tbody></table><div data-foot></div></div>' +
     '  <div data-selbar></div>' +
+    "</div>" +
+    '<aside class="card st-pane" data-pane data-dots-card aria-label="El stock del producto"></aside>' +
     "</div>";
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(tpl, document.body.firstChild);
@@ -69,7 +73,7 @@
       return;
     }
     if (scenario === "empty") {
-      body.innerHTML = '<tr><td colspan="' + cols + '" style="border:0"><div class="empty"><div class="badge">' + FB.icon("package", "icon-xl") + '</div><div class="t-section">Todavía no hay productos</div><p>Salen de las listas de precios de los proveedores.</p><button class="btn btn-dark" data-go="price-lists">' + FB.icon("file-text", "icon-s") + "Ir a Listas</button></div></td></tr>";
+      body.innerHTML = '<tr><td colspan="' + cols + '" style="border:0"><div class="empty"><div class="badge">' + FB.icon("package", "icon-xl") + '</div><div class="t-section">Todavía no hay productos <button class="help-q" data-help="Salen de las listas de precios de los proveedores." aria-label="Por qué está vacía">?</button></div><button class="btn btn-dark" data-go="price-lists">' + FB.icon("file-text", "icon-s") + "Ir a Listas</button></div></td></tr>";
       foot.innerHTML = ""; return;
     }
     if (!rows.length) {
@@ -92,9 +96,9 @@
     body.innerHTML = rows.map(function (p) {
       var sec = D.sector(p.sector), head = "";
       if ((p.sector || "") !== lastSec) { lastSec = p.sector || ""; head = '<tr class="group-row"><td colspan="' + cols + '">' + (sec ? sec.name : "Sin sector") + "</td></tr>"; }
-      return head + '<tr data-row data-pid="' + p.id + '" class="' + (S.selected[p.id] ? "is-selected" : "") + (p.id === markedId ? " is-marked" : "") + (p.fresh ? " fade-in" : "") + '">' +
+      return head + '<tr data-row data-pid="' + p.id + '" class="' + (S.selected[p.id] ? "is-selected" : "") + (p.id === markedId ? " is-marked" : "") + (p.id === S.open ? " is-open" : "") + (p.fresh ? " fade-in" : "") + '">' +
         (canSector() ? '<td class="chk"><label class="check" data-stop><input type="checkbox" data-sel' + (S.selected[p.id] ? " checked" : "") + ' aria-label="Elegir"></label></td>' : "") +
-        "<td>" + D.prodCell(p) + '</td><td><div class="dp-marks" style="justify-content:flex-end">' + D.marksHtml(p) + '</div></td><td class="r">' + D.qtyHtml(p) + '</td><td class="go">' + FB.icon("chevron-right", "icon-s") + "</td></tr>";
+        '<td class="prod">' + D.prodCell(p) + '</td><td><div class="dp-marks" style="justify-content:flex-end">' + D.marksHtml(p) + '</div></td><td class="r">' + D.qtyHtml(p) + '</td><td class="go">' + FB.icon("chevron-right", "icon-s") + "</td></tr>";
     }).join("");
     rows.forEach(function (p) { delete p.fresh; });
     var shown = rows.length, of = anyFilter ? null : TOTAL;
@@ -116,7 +120,7 @@
     var n = Object.keys(S.selected).length, bar = $("[data-selbar]");
     if (!n || !canSector()) { bar.innerHTML = ""; return; }
     if ($(".dp-selbar", bar)) { $("[data-n]", bar).textContent = n + (n === 1 ? " producto elegido" : " productos elegidos"); return; }
-    bar.innerHTML = '<div class="dp-selbar">' + FB.icon("list-checks", "icon") + '<span class="grow" data-n>' + n + (n === 1 ? " producto elegido" : " productos elegidos") + '</span><button class="btn sm" data-act="unsel" data-key="Q">Sacar la elección</button><button class="btn sm btn-primary" data-act="put-sector" data-key="S">' + FB.icon("layout-grid", "icon-s") + "Ponerles un sector</button></div>";
+    bar.innerHTML = '<div class="dp-selbar">' + FB.icon("list-checks", "icon") + '<span class="grow" data-n>' + n + (n === 1 ? " producto elegido" : " productos elegidos") + '</span><button class="btn sm" data-act="unsel" data-key="Q">Sacar la elección</button><button class="btn sm btn-primary" data-act="put-sector" data-key="P">' + FB.icon("layout-grid", "icon-s") + "Ponerles un sector</button></div>";
     FB.decorate(bar);
     $('[data-act="unsel"]', bar).addEventListener("click", function () { S.selected = {}; renderRows(); renderSel(); $("#st-q").focus(); });
     $('[data-act="put-sector"]', bar).addEventListener("click", putSector);
@@ -132,7 +136,14 @@
   }
   function open(tr) {
     FB.mark(tr, listCtx);
-    D.openStock(tr.dataset.pid, { onChange: function () { renderRows(); } });
+    S.open = tr.dataset.pid;
+    document.querySelectorAll("tr.is-open").forEach(function (x) { x.classList.remove("is-open"); });
+    tr.classList.add("is-open");
+    D.openStock(tr.dataset.pid, { host: document.querySelector("[data-pane]"), onChange: function () { renderRows(); } });
+  }
+  function emptyPane() {
+    var pane = document.querySelector("[data-pane]"); if (!pane) return;
+    pane.innerHTML = '<div class="empty st-empty"><div class="badge">' + FB.icon("package", "icon-xl") + '</div><div class="t-section">Elegí un producto</div><p>Su stock, el sector y el mínimo aparecen acá.</p></div>';
   }
   function renderAll() {
     renderChips(); renderRows(); renderSel();
@@ -174,6 +185,7 @@
         setTimeout(function () { more.innerHTML = "En la maqueta no hay más"; }, 900);
       }
     });
+    emptyPane();
     var openId = D.q.has("open") ? D.q.get("open") : (D.q.get("stock") || "list") === "list" ? "hammer" : "";
     if (openId && openId !== "none") setTimeout(function () { var tr = $('tr[data-pid="' + openId + '"]'); if (tr) open(tr); }, 200);
     D.urlState("stock", "La lista", "stock", [["list", "Con productos"], ["loading", "Cargando"], ["empty", "Sin ningún producto"]]);

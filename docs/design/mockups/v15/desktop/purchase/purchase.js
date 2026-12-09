@@ -87,9 +87,9 @@
     if (debtOk() && PU.doc === "factura" && !PU.voided) {
       var pays = PAYMENTS[PU.id] || [];
       html += '<div class="card"><div class="card-head"><span class="t-section">La deuda de esta factura</span></div><div class="card-body"><div class="acc">' +
-        '<div class="acc-line"><span>Total</span><span class="v num">' + FB.money(PU.total) + "</span></div>" +
-        pays.map(function (p) { return '<div class="acc-line"><span>' + p[0] + " · " + p[1] + " · " + D.person(p[3]).short + '</span><span class="v num">−' + FB.money(p[2]) + "</span></div>"; }).join("") +
-        '<div class="acc-line tot"><span>' + (owed() ? "Debe" : "Pagada") + '</span><span class="v num">' + (owed() ? FB.money(owed()) : '<span class="pill success">' + FB.icon("check", "icon-s") + "Pagada</span>") + "</span></div></div>" +
+        '<div class="acc-line"><span>Total</span><span class="v num">' + FB.money(PU.total, { decimals: 2 }) + "</span></div>" +
+        pays.map(function (p) { return '<div class="acc-line"><span>' + p[0] + " · " + p[1] + " · " + D.person(p[3]).short + '</span><span class="v num">−' + FB.money(p[2], { decimals: 2 }) + "</span></div>"; }).join("") +
+        '<div class="acc-line tot"><span>' + (owed() ? "Debe" : "Pagada") + '</span><span class="v num">' + (owed() ? FB.money(owed(), { decimals: 2 }) : '<span class="pill success">' + FB.icon("check", "icon-s") + "Pagada</span>") + "</span></div></div>" +
         '<a class="btn btn-plain block" href="../supplier-account/index.html?sup=' + PU.sup + '">' + FB.icon("wallet", "icon-s") + "Su cuenta" + "</a></div></div>";
     }
     s.innerHTML = html; FB.decorate(s);
@@ -104,10 +104,10 @@
   function voidIt() {
     var u = units(), debt = PU.doc === "factura" ? owed() : 0;
     var body = FB.h('<div style="display:grid;gap:12px"><p class="t-body" style="margin:0">Resta del stock lo que sumó' + (PU.doc === "factura" ? " y saca su factura de la deuda" : "") + '. <button class="help-q" data-help="Queda en la lista, marcada «Anulada».">?</button></p>' +
-      (PU.paid ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow">Tiene ' + FB.money(PU.paid) + " pagados: el pago queda a favor en la cuenta de " + D.sup(PU.sup).name + ".</div></div>" : "") +
+      (PU.paid ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow">Tiene ' + FB.money(PU.paid, { decimals: 2 }) + " pagados: el pago queda a favor en la cuenta de " + D.sup(PU.sup).name + ".</div></div>" : "") +
       '<div class="field"><label for="pu-why">Motivo <span class="optional">opcional</span></label><input id="pu-why" class="input" placeholder="Por ejemplo: se cargó dos veces"></div></div>');
     var d = FB.dialog({ size: "", icon: "ban", tone: "error", title: "Anular la compra N.º " + PU.id, subtitle: D.sup(PU.sup).name + " · " + D.docLabel(PU), body: body, focus: "#pu-why",
-      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Volver <span class="hint">Esc</span></button><button class="btn btn-danger" data-act="ok" data-key="A">' + FB.icon("ban", "icon-s") + "Anular: resta " + FB.thousands(u) + " un. del stock" + (debt && debtOk() ? " y " + FB.money(debt) + " de la deuda" : "") + "</button>" });
+      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Volver <span class="hint">Esc</span></button><button class="btn btn-danger" data-act="ok" data-key="A">' + FB.icon("ban", "icon-s") + "Anular: resta " + FB.thousands(u) + " un. del stock" + (debt && debtOk() ? " y " + FB.money(debt, { decimals: 2 }) + " de la deuda" : "") + "</button>" });
     $('[data-act="ok"]', d.el).addEventListener("click", function () {
       var b = this;
       FB.busy(b, 600, null, function () {
@@ -132,7 +132,7 @@
     function diff() {
       var tot = parseFloat(($("#pj-tot", d.el) || { value: "" }).value.replace(/\./g, "")) || 0;
       var picked = $$("[data-rem]:checked", d.el).map(function (c) { return c.dataset.rem; });
-      $("[data-diff]", d.el).innerHTML = tot ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>Diferencias con lo recibido:</b><br>La factura trae 6 «Tarugo para durlock 8 mm × 50» y en el remito llegaron 5.<br>' + (picked.length > 1 ? "Los " + picked.length + " remitos suman " : "El remito suma ") + FB.money(picked.length > 1 ? 61740 : 43560) + " a precio de lista; la factura dice " + FB.money(tot) + ".</div></div>" : "";
+      $("[data-diff]", d.el).innerHTML = tot ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>Diferencias con lo recibido:</b><br>La factura trae 6 «Tarugo para durlock 8 mm × 50» y en el remito llegaron 5.<br>' + (picked.length > 1 ? "Los " + picked.length + " remitos suman " : "El remito suma ") + FB.money(picked.length > 1 ? 61740 : 43560, { decimals: 2 }) + " a precio de lista; la factura dice " + FB.money(tot, { decimals: 2 }) + ".</div></div>" : "";
     }
     $$("input", d.el).forEach(function (i) { i.addEventListener("input", diff); i.addEventListener("change", diff); });
     $('[data-act="photo"]', d.el).addEventListener("click", function () { var b = this; FB.busy(b, 1200, "Leyendo…", function () { $("#pj-n", d.el).value = "0001-00004533"; var t = $("#pj-tot", d.el); if (t) t.value = "62.900"; diff(); FB.toast("Se leyó la factura: revisá los datos", { icon: "sparkles" }); }); });
@@ -141,7 +141,7 @@
       if (!n) { e.innerHTML = FB.icon("circle-alert", "icon-s") + "Escribí el número de la factura."; e.hidden = false; return; }
       if (n === "0001-00004509") { e.innerHTML = FB.icon("circle-alert", "icon-s") + "Ya está en la compra N.º 0465."; e.hidden = false; return; }
       d.close("ok"); PU.noInvoice = false; PU.doc = "factura"; PU.type = "A"; PU.number = n; PU.term = 30; PU.due = "07/01"; PU.total = 62900; PU.paid = 0; render();
-      FB.toast("Uniste la factura " + n + ": suma " + FB.money(62900) + " a la deuda", { ok: true });
+      FB.toast("Uniste la factura " + n + ": suma " + FB.money(62900, { decimals: 2 }) + " a la deuda", { ok: true });
     });
   }
   function joinLine(i) {

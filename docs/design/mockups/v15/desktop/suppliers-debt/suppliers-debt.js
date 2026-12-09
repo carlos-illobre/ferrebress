@@ -37,9 +37,9 @@
     var st = $("[data-stats]");
     if (!debtOk()) { st.innerHTML = ""; st.hidden = true; $("[data-views]").hidden = true; }
     // 1.5: lo que se debe, grande; lo vencido, un filtro con su importe; el saldo a favor, chico
-    else st.innerHTML = '<div><div class="t-label">Se debe</div><div class="dp-hero-n num">' + FB.money(total) + "</div></div>" +
-      '<button class="chip sd-over' + (S.overdue ? " is-selected" : "") + '" data-over data-key="2">' + (S.overdue ? FB.icon("check", "icon-s") : FB.icon("clock", "icon-s")) + "Vencido " + '<span class="num">' + FB.money(over) + "</span></button>" +
-      '<span class="quiet sd-favor">' + FB.icon("piggy-bank", "icon-s") + " A favor <b class=\"num\">" + FB.money(favor) + "</b></span>";
+    else st.innerHTML = '<div><div class="t-label">Se debe</div><div class="dp-hero-n num">' + FB.money(total, { decimals: 2 }) + "</div></div>" +
+      '<button class="chip sd-over' + (S.overdue ? " is-selected" : "") + '" data-over data-key="2">' + (S.overdue ? FB.icon("check", "icon-s") : FB.icon("clock", "icon-s")) + "Vencido " + '<span class="num">' + FB.money(over, { decimals: 2 }) + "</span></button>" +
+      '<span class="quiet sd-favor">' + FB.icon("piggy-bank", "icon-s") + " A favor <b class=\"num\">" + FB.money(favor, { decimals: 2 }) + "</b></span>";
     var ob = $("[data-over]", st); if (ob) ob.addEventListener("click", function () { S.overdue = !S.overdue; render(); });
     $$("[data-view]").forEach(function (b) { b.classList.toggle("is-selected", b.dataset.view === S.view); });
     $("#sd-q").placeholder = S.view === "invoices" ? "Buscá por proveedor o número" : "Buscá un proveedor";
@@ -67,17 +67,17 @@
       var rows = ROWS.filter(function (r) { return (!t || D.norm(r.s.name).indexOf(t) >= 0) && (!S.overdue || r.overdue); });
       body.innerHTML = rows.length ? rows.map(function (r) {
         return '<tr data-row data-sup="' + r.s.id + '"><td><span class="t-row">' + r.s.name + '</span><small class="quieter" style="display:block">' + r.s.phone + " · " + D.termLabel(r.s.term) + (r.noInvoice ? ' · <span style="color:var(--urgent-text);font-weight:700">' + r.noInvoice + " sin factura</span>" : "") + "</small></td>" +
-          '<td class="r"><span class="num" style="font-weight:800">' + (r.owed ? FB.money(r.owed) : '<span class="t-muted">—</span>') + "</span></td>" +
-          '<td class="r">' + (r.overdue ? '<span class="pill error">' + FB.icon("clock", "icon-s") + FB.money(r.overdue) + "</span>" : '<span class="t-muted">—</span>') + "</td>" +
+          '<td class="r"><span class="num" style="font-weight:800">' + (r.owed ? FB.money(r.owed, { decimals: 2 }) : '<span class="t-muted">—</span>') + "</span></td>" +
+          '<td class="r">' + (r.overdue ? '<span class="pill error">' + FB.icon("clock", "icon-s") + FB.money(r.overdue, { decimals: 2 }) + "</span>" : '<span class="t-muted">—</span>') + "</td>" +
           "<td>" + (r.next ? '<span class="num">' + dueDate(r.next) + '</span> <span class="t-detail"' + (r.next.dueIn < 0 ? ' style="color:var(--error-text);font-weight:700"' : "") + ">" + dueText(r.next.dueIn) + "</span>" : '<span class="t-muted">Al día</span>') + "</td>" +
-          '<td class="r">' + (r.favor ? '<span class="num" style="color:var(--success-text);font-weight:700">' + FB.money(r.favor) + "</span>" : '<span class="t-muted">—</span>') + '</td><td class="go">' + FB.icon("chevron-right", "icon-s") + "</td></tr>";
+          '<td class="r">' + (r.favor ? '<span class="num" style="color:var(--success-text);font-weight:700">' + FB.money(r.favor, { decimals: 2 }) + "</span>" : '<span class="t-muted">—</span>') + '</td><td class="go">' + FB.icon("chevron-right", "icon-s") + "</td></tr>";
       }).join("") : emptySearch(6);
       $("[data-count]").innerHTML = "<b>" + rows.length + '</b> proveedores <button class="help-q" data-help="Ordenados por el vencimiento más cercano. Tocá uno para ver sus facturas y pagos." data-help-title="Proveedores">?</button>';
     } else {
       head.innerHTML = '<tr><th>Vence</th><th>Proveedor</th><th>Factura</th><th class="r">Total</th><th class="r">Pagado</th><th class="r">Falta</th><th class="go"></th></tr>';
       var inv = INVOICES.filter(function (x) { return (!t || D.norm(D.sup(x.pu.sup).name).indexOf(t) >= 0 || x.pu.number.indexOf(S.text) >= 0) && (!S.overdue || x.dueIn < 0); });
       body.innerHTML = inv.length ? inv.map(function (x) {
-        return '<tr data-row data-pu="' + x.pu.id + '"><td><span class="num">' + x.pu.due + "</span> " + (x.dueIn < 0 ? '<span class="pill error">Vencida</span>' : '<span class="t-detail">' + dueText(x.dueIn) + "</span>") + "</td><td>" + D.sup(x.pu.sup).name + '</td><td class="num">' + D.docLabel(x.pu).replace("Factura ", "") + '</td><td class="r num">' + FB.money(x.pu.total) + '</td><td class="r num">' + (x.pu.paid ? FB.money(x.pu.paid) : '<span class="t-muted">—</span>') + '</td><td class="r"><span class="num" style="font-weight:800">' + FB.money(x.owed) + '</span></td><td class="go">' + FB.icon("chevron-right", "icon-s") + "</td></tr>";
+        return '<tr data-row data-pu="' + x.pu.id + '"><td><span class="num">' + x.pu.due + "</span> " + (x.dueIn < 0 ? '<span class="pill error">Vencida</span>' : '<span class="t-detail">' + dueText(x.dueIn) + "</span>") + "</td><td>" + D.sup(x.pu.sup).name + '</td><td class="num">' + D.docLabel(x.pu).replace("Factura ", "") + '</td><td class="r num">' + FB.money(x.pu.total, { decimals: 2 }) + '</td><td class="r num">' + (x.pu.paid ? FB.money(x.pu.paid, { decimals: 2 }) : '<span class="t-muted">—</span>') + '</td><td class="r"><span class="num" style="font-weight:800">' + FB.money(x.owed, { decimals: 2 }) + '</span></td><td class="go">' + FB.icon("chevron-right", "icon-s") + "</td></tr>";
       }).join("") : emptySearch(7);
       $("[data-count]").innerHTML = "<b>" + inv.length + '</b> facturas <button class="help-q" data-help="Todas las que deben algo, de todos los proveedores, por vencimiento." data-help-title="Facturas">?</button>';
     }

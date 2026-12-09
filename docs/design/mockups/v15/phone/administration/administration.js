@@ -229,7 +229,7 @@
     if (s.kind === "info") return shell(s, '<button class="btn btn-soft sm" data-goto="' + s.link[0] + '">' + FB.icon("arrow-right", "icon-s") + s.link[1] + "</button>");
     if (s.kind === "margins") return shell(s, "", '<div class="margins">' + margins.map(function (m, i) { return '<div class="input-group"><input class="input" data-margin="' + i + '" value="' + fmt(m) + '" inputmode="numeric" enterkeyhint="done" aria-label="Margen rápido ' + (i + 1) + '"' + ro() + '><span class="affix end">%</span></div>'; }).join("") + '</div><span class="rng">De 1 a 10.000 %, sin repetir</span>');
     if (s.kind === "dollar") {
-      var what = s.what + (dollar === null ? ' <span class="missing">' + FB.icon("circle-alert", "icon-s") + "Falta cargarla: lo que viene en dólares dice «sin precio».</span>" : " Desde el 2 de diciembre.");
+      var what = s.what + (dollar === null ? ' <span class="missing">' + FB.icon("circle-alert", "icon-s") + "Falta cargarla: lo que viene en dólares dice «sin precio».</span>" : " Desde el 02/12/2026.");
       return shell(Object.assign({}, s, { what: what }), '<div class="input-group wide"><span class="affix">$</span><input class="input" data-dollar value="' + (dollar === null ? "" : money2(dollar).replace("$ ", "")) + '" placeholder="Falta" inputmode="decimal" enterkeyhint="done" aria-label="Cotización del dólar"' + ro() + '></div><span class="rng">Hasta $ 1.000.000</span>');
     }
     if (s.kind === "surcharges") return shell(s, "", '<div class="rows">' + surcharges.map(function (p, i) {

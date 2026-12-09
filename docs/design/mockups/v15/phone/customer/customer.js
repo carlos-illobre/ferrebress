@@ -160,12 +160,12 @@
     var list = PAYMENTS[c.id] || [];
     if (!list.length) return window.SC.empty("receipt", '<span style="display:inline-flex;gap:8px;align-items:center">Todavía no hay pagos <button class="help-q" data-help="Los pagos de su cuenta aparecen acá, con a qué ventas se aplicaron." aria-label="Por qué está vacía">?</button></span>');
     return '<div class="card sc-box"><div class="mini-lines">' + list.map(function (p) {
-      var v = p.voided;
-      return '<div class="mini-line' + (v ? " is-gone" : "") + '"><span class="nm">Pago del ' + p.date + '</span><span class="am num">' + FB.money(p.amount) + "</span>" +
+      var v = p.voided, un = p.unsent;   // 13 · R11.2: cobrado sin conexión, «Sin mandar» hasta que llega; el recibo sale después
+      return '<div class="mini-line' + (v ? " is-gone" : "") + '"><span class="nm">Pago ' + (/^hoy/.test(p.date) ? "de " : "del ") + p.date + '</span><span class="am num">' + FB.money(p.amount) + "</span>" +
         '<span class="sub"><span class="mps">' + p.methods.map(function (m) { return C.mp(m[0], C.METHOD[m[0]][0] + (p.methods.length > 1 ? " " + FB.money(m[1]) : "")); }).join("") + "</span><span>cobró " + p.who.split(" ")[0] + "</span></span>" +
         '<span class="sub cf-to">' + p.to.map(function (t) { return "<span>" + t[0].replace("Venta ", "Venta ") + " · " + FB.money(t[1]) + "</span>"; }).join("") + (p.credit ? C.mp("balance", FB.money(p.credit) + " quedó a favor") : "") + "</span>" +
         (v ? '<span class="sub"><span class="pill outline">Anulado</span><span>por ' + v.by.split(" ")[0] + " el " + v.at + ": «" + v.why + "»" + (v.outside ? " · " + v.outside + (v.done ? ", hecho" : ", falta hacerlo") : "") + "</span></span>" :
-          '<span class="sub cf-pacts"><button class="btn sm" data-a="receipt" data-id="' + p.id + '">' + FB.icon("send", "icon-s") + "Recibo</button>" + (can("collectAccounts") ? '<button class="btn sm btn-plain" data-a="void-pay" data-id="' + p.id + '" data-net>Anular</button>' : "") + "</span>") + "</div>";
+          un ? '<span class="sub">' + FB.unsentPill(true) + "</span>" : '<span class="sub cf-pacts"><button class="btn sm" data-a="receipt" data-id="' + p.id + '">' + FB.icon("send", "icon-s") + "Recibo</button>" + (can("collectAccounts") ? '<button class="btn sm btn-plain" data-a="void-pay" data-id="' + p.id + '" data-net>Anular</button>' : "") + "</span>") + "</div>";
     }).join("") + "</div></div>";
   }
 
@@ -212,7 +212,7 @@
   function renderAll() { renderTop(); renderParts(); renderBody(); refreshSetup(); }
 
   function act(a, b) {
-    if (a === "collect") return C.collect(c, renderAll);
+    if (a === "collect") return C.collect(c, function (pay) { if (pay) { PAYMENTS[c.id] = PAYMENTS[c.id] || []; PAYMENTS[c.id].unshift({ id: "pnew" + PAYMENTS[c.id].length, date: "hoy " + FB.time("12:41"), amount: pay.amount, methods: [["cash", pay.amount]], who: FB.person().name, to: pay.to, credit: pay.credit, unsent: pay.unsent }); } renderAll(); });
     if (a === "nophone") { if (!seesDocs()) { FB.toast("Falta su teléfono: lo carga quien tiene «Administrar clientes»", { icon: "phone" }); return; } PART = "data"; renderAll(); setTimeout(function () { var p = document.getElementById("cd-phone"); if (p) { p.scrollIntoView({ block: "center" }); p.focus(); } }, 80); return; }
     if (a === "receipt") { var p = find(b.dataset.id); if (off()) { FB.toast("El recibo se manda cuando el pago llegó al servidor: al volver la conexión", { icon: "wifi-off" }); return; } return C.sendReceipt(c, p.amount, p.date); }
     if (off()) { FB.toast("Eso necesita conexión. Sin conexión se puede cobrar.", { icon: "wifi-off" }); return; }
@@ -412,7 +412,7 @@
     var o = Q.get("open");
     if (o === "statement") setTimeout(statement, 300);
     if (o === "merge") setTimeout(merge, 300);
-    if (o === "collect") setTimeout(function () { C.collect(c, renderAll); }, 300);
+    if (o === "collect") setTimeout(function () { C.collect(c, function (pay) { if (pay) { PAYMENTS[c.id] = PAYMENTS[c.id] || []; PAYMENTS[c.id].unshift({ id: "pnew" + PAYMENTS[c.id].length, date: "hoy " + FB.time("12:41"), amount: pay.amount, methods: [["cash", pay.amount]], who: FB.person().name, to: pay.to, credit: pay.credit, unsent: pay.unsent }); } renderAll(); }); }, 300);
     if (o === "remind") setTimeout(remind, 300);
   });
 })();

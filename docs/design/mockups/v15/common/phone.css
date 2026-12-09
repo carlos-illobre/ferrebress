@@ -931,3 +931,11 @@ html[data-theme="dark"] .pal-sw[data-v="clay"] { --s-bg: #0C0907; --s-card: #2A2
 html[data-theme="dark"] .pal-sw[data-v="steel"] { --s-bg: #07090D; --s-card: #1F242C; --s-border: #2F3642; --s-ink: #EEF3FA; --s-text: #A9B6C9; --s-pine: #7A9CFF; --s-act: #FFC21A; }
 html[data-theme="dark"] .pal-sw[data-v="forest"] { --s-bg: #070A08; --s-card: #222823; --s-border: #313931; --s-ink: #EEF5EC; --s-text: #ADBDAE; --s-pine: #6CC497; --s-act: #9AD14B; }
 html[data-theme="dark"] .pal-card { box-shadow: 0 0 0 1px var(--s-border); }
+
+/* ---------------- El vínculo: el teléfono de latas (03 · R4.1), el mismo dibujo que la computadora ---------------- */
+.can-phone { width: 28px; height: 14px; flex: none; color: var(--text-3); }
+.can-phone.lg { width: 34px; height: 17px; }
+.can-phone.success { color: var(--success); } .can-phone.urgent { color: var(--urgent); } .can-phone.error { color: var(--error); } .can-phone.off { color: var(--text-3); }
+.sheet-head .head-icon.link-head { background: var(--sunken); }
+/* Un título largo baja con «…» y no empuja los botones de la cabecera fuera de la pantalla */
+.ph-title-row { min-width: 0; }

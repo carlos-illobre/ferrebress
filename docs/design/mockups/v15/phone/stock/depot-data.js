@@ -59,7 +59,7 @@
     ["bolts", "Bulones 1/4\" × 2\" zincados", "Fixser", "FX-B142", "kg", 4.35, { min: 3, sector: "gra", sup: "bul", cost: 6100, abc: "B" }],
     ["cable", "Cable unipolar 2,5 mm² celeste", "Cablex", "CX-25C", "m", 85.5, { min: 100, sector: "ele", sup: "ele", cost: 690, abc: "A", box: 100, boxName: "rollo" }],
     ["faucet", "Canilla monocomando cocina", "FV", "FV-411", "un.", 4, { reserved: 1, min: 3, sector: "san", sup: "hid", cost: 13200, abc: "A", alt: [["r3", 13900]] }],
-    ["tape", "Cinta métrica 5 m", "Stanley", "ST-5M", "un.", null, { entered: 24, since: "3/11", sector: "med", sup: "her", cost: 6800, abc: "B", photo: "measuring-tape" }],
+    ["tape", "Cinta métrica 5 m", "Stanley", "ST-5M", "un.", null, { entered: 24, since: "03/11", sector: "med", sup: "her", cost: 6800, abc: "B", photo: "measuring-tape" }],
     ["insul", "Cinta aisladora 20 m negra", "Tecnolux", "TL-CA20", "un.", 4, { min: 10, sector: "ele", sup: "ele", cost: 950, abc: "B", box: 10 }],
     ["teflon", "Cinta de teflón 3/4\" × 10 m", "Sellador", "SE-T34", "un.", 50, { min: 20, sector: "san", sup: "hid", cost: 800, abc: "C" }],
     ["nails", "Clavos punta París 2\"", "Acindar", "CL-PP2", "kg", 12.5, { min: 5, sector: "gra", sup: "bul", cost: 2300, abc: "B", photo: "nails" }],
@@ -77,7 +77,7 @@
     ["brush", "Pincel virola 1 1/2\"", "Roma", "RO-P15", "un.", 18, { sector: null, sup: "pin", cost: 1900, abc: "C" }],
     ["pliers", "Pinza universal 8\"", "Bahco", "BAH-2678", "un.", 6, { min: 3, sector: "her", sup: "her", cost: 11800, abc: "B", photo: "pliers" }],
     ["ties", "Precintos plásticos 200 mm × 100", "Fixser", "FX-P200", "un.", 2, { min: 5, sector: "fij", sup: "bul", cost: 2100, abc: "C" }],
-    ["extension", "Prolongador 3 tomas 5 m", "Tecnolux", "TL-P35", "un.", null, { entered: 6, since: "5/12", sector: null, sup: "ele", cost: 7400, abc: "C", gone: true }],
+    ["extension", "Prolongador 3 tomas 5 m", "Tecnolux", "TL-P35", "un.", null, { entered: 6, since: "05/12", sector: null, sup: "ele", cost: 7400, abc: "C", gone: true }],
     ["bits", "Puntas Phillips PH2 × 10", "Tramontina", "TR-PH2", "un.", 22, { min: 10, sector: "mos", sup: "her", cost: 2900, abc: "B", photo: "screwdriver-bits" }],
     ["roller", "Rodillo lana 22 cm", "Roma", "RO-R22", "un.", 7, { sector: "pin", sup: "pin", cost: 5100, abc: "C" }],
     ["silicone", "Sellador de silicona transparente 280 ml", "Fixa", "FX-S280", "un.", 9, { min: 6, sector: "san", sup: "hid", cost: 3300, abc: "B" }],
@@ -344,13 +344,13 @@
   function L(pid, code, qty, got, client, extra) { return Object.assign({ pid: pid, code: code, qty: qty, got: got || 0, client: client || null }, extra || {}); }
   var ORDERS = [
     { id: "0142", sup: "bul", status: "draft", date: "08/12", made: ["lf", "hoy 10:05"], lines: [L("screws", "BC-1081", 30, 0, "oo"), L("nails", "BC-2210", 10), L("bolts", "BC-2241", 5)] },
-    { id: "0141", sup: "hid", status: "sent", date: "02/12", made: ["lf", "01/12 18:20"], sent: ["lf", "02/12 9:02"], days: 6, lines: [L("flex", "HO-F40", 12), L("teflon", "HO-T34", 20), L("silicone", "HO-S280", 12), L("faucet", "HO-411", 2, 0, "lh")] },
+    { id: "0141", sup: "hid", status: "sent", date: "02/12", made: ["lf", "01/12 18:20"], sent: ["lf", "02/12 9:02"], days: 6, lines: [L("flex", "SP-F40", 12), L("teflon", "SP-T34", 20), L("silicone", "SP-S280", 12), L("faucet", "SP-411", 2, 0, "lh")] },
     { id: "0139", sup: "ele", status: "partial", date: "24/11", made: ["lf", "23/11 17:40"], sent: ["lf", "24/11 8:50"], days: 14, late: true, purchases: ["0467"], lines: [L("lamp", "EM-12F", 40, 40), L("extension", "EM-P35", 6, 6), L("socket", "EM-PL27", 20, 20), L("outlet", "EM-TD10", 12, 0, "oo"), L("plug", "EM-FM10", 24, 0)] },
     { id: "0138", sup: "her", status: "sent", date: "27/11", made: ["mp", "27/11 10:15"], sent: ["mp", "27/11 10:16"], days: 11, late: true, lines: [L("hammer", "HP-428", 6), L("bits", "HP-PH2", 10)] },
     { id: "0137", sup: "pin", status: "received", date: "18/11", made: ["lf", "17/11 19:00"], sent: ["lf", "18/11 8:30"], purchases: ["0463"], lines: [L("paint", "PM-LI4", 8, 8), L("thinner", "PM-AG1", 12, 12), L("roller", "PM-R22", 6, 6), L("brush", "PM-P15", 12, 12), L("pva", "PM-CV1", 6, 6), L("paint20", "PM-LI20", 2, 2)] },
     { id: "0135", sup: "r3", status: "cancelled", date: "12/11", made: ["mp", "12/11 9:40"], sent: ["mp", "12/11 9:41"], end: ["lf", "15/11 11:20", "Ya no reparten en la zona"], lines: [L("disc", "R3-115", 25), L("hammer", "R3-M27", 4)] },
     { id: "0133", sup: "bul", status: "closed", date: "04/11", made: ["lf", "04/11 18:10"], sent: ["lf", "04/11 18:12"], end: ["lf", "20/11 10:02", "Las arandelas de 3/8\" no las van a traer"], purchases: ["0459"], lines: [L("plugs", "BC-S8T", 20, 20), L("screws", "BC-1081", 40, 40), L("ties", "BC-P200", 10, 10), L("washers38", "BC-AR38", 3, 0), L("nails", "BC-2210", 15, 15), L("bolts", "BC-2241", 5, 5), L("glue", "BC-C250", 6, 6), L("t2", "BC-T2", 5, 5)] },
-    { id: "0131", sup: "hid", status: "received", date: "29/10", made: ["ag", "29/10 9:10"], sent: ["ag", "29/10 9:12"], purchases: ["0462"], lines: [L("faucet", "HO-411", 4, 4), L("valve", "HO-LP12", 6, 6), L("teflon", "HO-T34", 30, 30)] }
+    { id: "0131", sup: "hid", status: "received", date: "29/10", made: ["ag", "29/10 9:10"], sent: ["ag", "29/10 9:12"], purchases: ["0462"], lines: [L("faucet", "SP-411", 4, 4), L("valve", "SP-LP12", 6, 6), L("teflon", "SP-T34", 30, 30)] }
   ];
   /* Productos que aparecen en compras y no en la lista de Stock de la maqueta */
   var MORE = {

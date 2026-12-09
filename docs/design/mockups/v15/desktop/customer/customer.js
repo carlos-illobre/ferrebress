@@ -130,13 +130,13 @@
     var list = PAYMENTS[c.id] || [];
     if (!list.length) return '<div class="card cu-box"><div class="empty" style="padding:28px"><span class="badge">' + FB.icon("receipt", "icon-l") + '</span><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">Todavía no hay pagos <button class="help-q" data-help="Los pagos de su cuenta aparecen acá." aria-label="Por qué está vacía">?</button></span></div></div></div>';
     return '<div class="card cu-box"><div class="table-wrap"><table class="table tight"><thead><tr><th>Fecha</th><th class="num">Importe</th><th>Medios</th><th>Cobró</th><th>Se aplicó a</th><th></th></tr></thead><tbody>' + list.map(function (p) {
-      var v = p.voided;
-      return "<tr" + (v ? ' class="muted"' : "") + '><td class="nowrap">' + (v ? "<s>" + p.date + "</s>" : p.date) + '</td><td class="num nowrap"><b>' + (v ? "<s>" + FB.money(p.amount) + "</s>" : FB.money(p.amount)) + "</b></td>" +
+      var v = p.voided, un = p.unsent;   // 13 · R11.2: cobrado sin conexión, «Sin mandar» hasta que llega; el recibo sale después
+      return "<tr" + (v ? ' class="muted"' : "") + '><td class="nowrap">' + (v ? "<s>" + p.date + "</s>" : p.date) + (un ? "<br>" + FB.unsentPill() : "") + '</td><td class="num nowrap"><b>' + (v ? "<s>" + FB.money(p.amount) + "</s>" : FB.money(p.amount)) + "</b></td>" +
         "<td>" + p.methods.map(function (m) { return '<span class="mp ' + M[m[0]][1] + '">' + M[m[0]][0] + (p.methods.length > 1 ? " " + FB.money(m[1]) : "") + "</span>"; }).join("<br>") + "</td>" +
         '<td class="nowrap">' + p.who.split(" ")[0] + "</td>" +
         '<td style="font-size:13px">' + p.to.map(function (t) { return t[0] + " · " + FB.money(t[1]); }).join("<br>") + (p.credit ? '<br><span class="mp pay-balance">' + FB.money(p.credit) + " quedó a favor</span>" : "") +
         (v ? '<span class="t-detail">Anulado por ' + v.by.split(" ")[0] + " el " + v.at + ": «" + v.why + "»" + (v.outside ? " · " + v.outside + (v.done ? " ✓ hecho" : " · falta hacerlo") : "") + "</span>" : "") + "</td>" +
-        '<td class="nowrap" style="text-align:right">' + (v ? '<span class="pill outline">Anulado</span>' : '<button class="btn sm btn-plain" data-a="receipt" data-id="' + p.id + '">' + FB.icon("send", "icon-s") + "Recibo</button>" + (can("collectAccounts") ? '<button class="btn sm btn-plain' + (off() ? " is-offline-dim" : "") + '" data-a="void-pay" data-id="' + p.id + '"' + (off() ? ' title="Necesita conexión"' : "") + '>Anular</button>' : "")) + "</td></tr>";
+        '<td class="nowrap" style="text-align:right">' + (v ? '<span class="pill outline">Anulado</span>' : un ? "" : '<button class="btn sm btn-plain" data-a="receipt" data-id="' + p.id + '">' + FB.icon("send", "icon-s") + "Recibo</button>" + (can("collectAccounts") ? '<button class="btn sm btn-plain' + (off() ? " is-offline-dim" : "") + '" data-a="void-pay" data-id="' + p.id + '"' + (off() ? ' title="Necesita conexión"' : "") + '>Anular</button>' : "")) + "</td></tr>";
     }).join("") + "</tbody></table></div></div>";
   }
 
@@ -184,7 +184,7 @@
   function renderAll() { renderTop(); renderParts(); renderBody(); }
 
   function act(a, b) {
-    if (a === "collect") return C.collect(c, renderAll);
+    if (a === "collect") return C.collect(c, function (pay) { if (pay) { PAYMENTS[c.id] = PAYMENTS[c.id] || []; PAYMENTS[c.id].unshift({ id: "pnew" + PAYMENTS[c.id].length, date: "hoy " + FB.time("12:41"), amount: pay.amount, methods: [["cash", pay.amount]], who: FB.person().name, to: pay.to, credit: pay.credit, unsent: pay.unsent }); } renderAll(); });
     if (a === "nophone") { PART = "data"; renderAll(); setTimeout(function () { var p = document.getElementById("cd-phone"); if (p) p.focus(); }, 50); return; }
     if (off() && a !== "receipt") { FB.toast("Eso necesita conexión. Sin conexión se puede cobrar.", { icon: "wifi-off" }); return; }
     if (a === "statement") return statement();
@@ -397,7 +397,7 @@
     var o = Q.get("open");
     if (o === "statement") setTimeout(statement, 300);
     if (o === "merge") setTimeout(merge, 300);
-    if (o === "collect") setTimeout(function () { C.collect(c, renderAll); }, 300);
+    if (o === "collect") setTimeout(function () { C.collect(c, function (pay) { if (pay) { PAYMENTS[c.id] = PAYMENTS[c.id] || []; PAYMENTS[c.id].unshift({ id: "pnew" + PAYMENTS[c.id].length, date: "hoy " + FB.time("12:41"), amount: pay.amount, methods: [["cash", pay.amount]], who: FB.person().name, to: pay.to, credit: pay.credit, unsent: pay.unsent }); } renderAll(); }); }, 300);
     if (o === "remind") setTimeout(remind, 300);
   });
 })();

@@ -31,7 +31,9 @@
     var s = seq(), i = s.indexOf(S.step);
     return '<div class="cc-progress"><div class="r1"><span class="t-cap">Paso ' + (i + 1) + " de " + s.length + '</span><b>' + STEPS[S.step - 1] + "</b></div>" +
       '<div class="cc-segs">' + s.map(function (n, k) { return '<span class="' + (k < i ? "done" : k === i ? "now" : "") + '"></span>'; }).join("") + "</div>" +
-      '<div class="cc-cut">' + FB.icon("clock", "icon-s") + "<span>Corte: hoy " + FB.time(CUT) + '</span> <button class="help-q" data-help="Lo que se cobre mientras contás va a la caja siguiente.' + (OFF ? " Sin conexión: lo esperado y la diferencia se ven al volver." : "") + '" data-help-title="El corte">?</button></div></div>';
+      '<div class="cc-cut">' + FB.icon("clock", "icon-s") + "<span>Corte: hoy " + FB.time(CUT) + '</span> <button class="help-q" data-help="Lo que se cobre mientras contás va a la caja siguiente." data-help-title="El corte">?</button></div>' +
+      // 14 · pantalla 3: sin conexión, el aviso se ve durante los pasos, como en la computadora
+      (OFF ? '<div class="cc-cut cc-off">' + FB.icon("wifi-off", "icon-s") + "<span>Sin conexión: lo esperado y la diferencia se ven cuando vuelva.</span></div>" : "") + "</div>";
   }
 
   /* ---------- 1 · Contar ---------- */

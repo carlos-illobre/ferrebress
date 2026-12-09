@@ -68,9 +68,11 @@
       '<div class="main"><div class="t-row clamp-2">' + F.esc(p.desc) + '</div><div class="quieter">' + sub + "</div>" + (m ? '<div class="pills">' + m + "</div>" : "") + "</div>" +
       '<div class="end">' + (o.end != null ? o.end : qtyEnd(p)) + "</div></button>";
   }
+  // 00 · R3.6: el título y la acción a la vista; por qué está vacío o cómo se llena, en un «?» al lado del título
   function empty(icon, title, text, btn) {
     var F = FB();
-    return '<div class="empty fade-in"><div class="badge">' + F.icon(icon, "icon-xl") + '</div><div class="t-section">' + title + "</div>" + (text ? "<p>" + text + "</p>" : "") + (btn || "") + "</div>";
+    return '<div class="empty fade-in"><div class="badge">' + F.icon(icon, "icon-xl") + '</div><div class="t-section">' + title +
+      (text ? ' <button class="help-q" data-help="' + F.esc(text) + '" aria-label="Por qué está vacía">?</button>' : "") + "</div>" + (btn || "") + "</div>";
   }
 
   /* ---------------- La historia del stock (09 · pantalla 4) ---------------- */

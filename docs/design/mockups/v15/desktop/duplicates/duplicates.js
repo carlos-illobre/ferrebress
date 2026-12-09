@@ -134,7 +134,7 @@
     var body = $(".cmp-body"), foot = $(".cmp-foot");
     var s = SUGG.filter(function (x) { return x.id === S.sel; })[0];
     if (!pending().length) {
-      body.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("merge", "icon-xl") + '</div><div class="t-section">No hay duplicados para mirar</div><p style="max-width:420px">Cuando una lista trae un producto que puede ser otro que ya tenés, aparece acá para que decidas. También se puede buscar en todo el catálogo.</p>' +
+      body.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("merge", "icon-xl") + '</div><div class="t-section">No hay duplicados para mirar <button class="help-q" data-help="Cuando una lista trae un producto que puede ser otro que ya tenés, aparece acá para que decidas. También se puede buscar en todo el catálogo." aria-label="Por qué está vacía">?</button></div>' +
         (S.search ? "" : '<button class="btn btn-primary" data-act="search">' + FB.icon("search", "icon-s") + "Buscar duplicados</button>") + "</div>";
       foot.hidden = true; FB.decorate(body); return;
     }

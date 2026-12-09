@@ -8,12 +8,12 @@
   var q0 = new URLSearchParams(location.search);
   var CAP = 100;
   var FILES = q0.get("files") === "empty" ? [] : [
-    { id: "f1", supplier: "Pinturería Sur", list: "Lista noviembre", file: "PS_lista_nov.xlsx", state: ["Aplicada", "success"], up: "3/11 9:40", mb: 12.4 },
+    { id: "f1", supplier: "Pinturería Sur", list: "Lista noviembre", file: "PS_lista_nov.xlsx", state: ["Aplicada", "success"], up: "03/11 9:40", mb: 12.4 },
     { id: "f2", supplier: "Eléctrica Norte", list: "Lista 2025-11", file: "ELN precios 11-2025.xlsx", state: ["Aplicada", "success"], up: "10/11 16:05", mb: 6.8 },
     { id: "f3", supplier: "Sanitarios Oeste", list: "Lista de precios", file: "lista precios.xls", state: ["No se pudo leer", "error"], up: "18/11 11:22", mb: 2.1 },
     { id: "f4", supplier: "Herramientas Delta", list: "Lista diciembre", file: "Delta_Dic.pdf", state: ["Descartada", ""], up: "25/11 10:10", mb: 4.9 },
-    { id: "f5", supplier: "Bulonera Centro", list: "Lista del 5 de diciembre", file: "BC-0512.xlsx", state: ["Aplicada", "success"], up: "5/12 8:12", mb: 28.6 },
-    { id: "f6", supplier: "Ferretera Mayorista", list: "Lista del 7 de diciembre", file: "FM_precios_0712.csv", state: ["Por aplicar", "urgent"], up: "7/12 17:48", mb: 18.2, busy: "Se está aplicando" },
+    { id: "f5", supplier: "Bulonera Centro", list: "Lista del 05/12", file: "BC-0512.xlsx", state: ["Aplicada", "success"], up: "05/12 8:12", mb: 28.6 },
+    { id: "f6", supplier: "Ferretera Mayorista", list: "Lista del 07/12", file: "FM_precios_0712.csv", state: ["Por aplicar", "urgent"], up: "07/12 17:48", mb: 18.2, busy: "Se está aplicando" },
     { id: "f7", supplier: "Pinturería Sur", list: "Lista diciembre", file: "PS_lista_dic.xlsx", state: ["Leyéndose", "pine"], up: "Hoy 11:30", mb: 7.0, busy: "Se está leyendo" }
   ];
   FILES.reverse(); // 06 · R10.1: del más nuevo al más viejo

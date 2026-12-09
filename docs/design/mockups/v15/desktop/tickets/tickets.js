@@ -79,6 +79,7 @@
       var tr = e.target.closest(".tk-wrap tr[data-row]"); if (tr && !tr.classList.contains("tk-offline-dim")) open(tr);
     });
     FB.on(function () { render(); });
+    if (empty) FB.setCount("tickets", 0);   // sin avisos no hay nada que mirar: la pestaña va sin número (00 · R1.9)
     FB.addState({ id: "mine", label: "Mis avisos", value: empty ? "empty" : "some", options: [["some", "Siete mandados y uno sin mandar"], ["empty", "Ninguno todavía"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("mine", v); location.href = u.toString(); } });
   });
 })();

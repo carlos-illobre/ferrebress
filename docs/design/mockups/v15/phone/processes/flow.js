@@ -29,13 +29,13 @@
   var PROCS = [
     { id: "warranty", name: "Atender un reclamo de garantía", what: "Qué hacer cuando un cliente trae algo que falló", published: null, draft: true, graph: CUT, mine: true },
     { id: "close", name: "Cerrar la caja", what: "Contar, separar el cambio y dejar todo listo para mañana", published: "12/10/2026", system: true, adapted: true, draft: true, draftBy: "Marcos Paz", draftAt: "ayer 18:20", graph: CLOSE },
-    { id: "charge", name: "Cobrar", what: "Desde el total de la venta hasta el ticket", published: "1/9/2026", system: true, graph: CUT },
-    { id: "count", name: "Contar", what: "Un recuento por sector, con la revisión del encargado", published: "1/9/2026", system: true, graph: CUT },
-    { id: "cut", name: "Cortar cadena y caño a medida", what: "Para lo que se vende por metro", published: "3/11/2026", graph: CUT },
+    { id: "charge", name: "Cobrar", what: "Desde el total de la venta hasta el ticket", published: "01/09/2026", system: true, graph: CUT },
+    { id: "count", name: "Contar", what: "Un recuento por sector, con la revisión del encargado", published: "01/09/2026", system: true, graph: CUT },
+    { id: "cut", name: "Cortar cadena y caño a medida", what: "Para lo que se vende por metro", published: "03/11/2026", graph: CUT },
     { id: "order", name: "Hacer un pedido a un proveedor", what: "", published: "21/10/2026", graph: CUT },
     { id: "pickup", name: "Preparar un pedido para retirar", what: "Armar, separar y avisar que está listo", published: "28/11/2026", draft: true, draftBy: "Lucía Ferreyra", draftAt: "hoy 9:40", graph: CUT },
-    { id: "receive", name: "Recibir mercadería", what: "Contra el remito, con lo que falta y lo que sobra", published: "1/9/2026", system: true, graph: CUT },
-    { id: "sell", name: "Vender", what: "Del mostrador al ticket", published: "1/9/2026", system: true, graph: CUT }
+    { id: "receive", name: "Recibir mercadería", what: "Contra el remito, con lo que falta y lo que sobra", published: "01/09/2026", system: true, graph: CUT },
+    { id: "sell", name: "Vender", what: "Del mostrador al ticket", published: "01/09/2026", system: true, graph: CUT }
   ];
   function clone(g) { return g.map(function (n) { var c = Object.assign({}, n); if (n.answers) c.answers = n.answers.map(function (a) { return Object.assign({}, a); }); return c; }); }
   function byId(g) { var m = {}; g.forEach(function (n) { m[n.id] = n; }); return m; }

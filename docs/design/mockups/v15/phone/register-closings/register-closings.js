@@ -84,7 +84,7 @@
     var canAdjust = C.can("adjust"), off = FB.offline();
     var p = FB.page({ title: C.cap(C.dayLabel(c.date).replace(/^(hoy|ayer), /, "")) + " · " + FB.time(c.time), back: "Cierres",
       right: '<button class="btn btn-icon sm btn-soft" data-a="more" aria-label="Más acciones del cierre">' + FB.icon("ellipsis", "icon") + "</button>",
-      body: '<div class="cl-sub">' + FB.icon("user", "icon-s") + "Cerró " + c.who + " · cubre desde el " + c.from + "</div>" + C.closingHtml(c, { canTick: true }),
+      body: '<div class="cl-sub">' + FB.icon("user", "icon-s") + "Cerró " + c.who + " · cubre desde " + c.from + "</div>" + C.closingHtml(c, { canTick: true }),
       foot: '<div class="cr-page-foot">' + (canAdjust ? '<button class="btn lg btn-soft" data-a="adjust"' + (off ? " disabled" : "") + ">" + FB.icon("scale", "icon") + "Ajuste</button>" : "") +
         '<button class="btn lg btn-dark grow" data-a="send">' + FB.icon("message-circle", "icon") + "Enviar por WhatsApp</button></div>" });
     $('[data-a="send"]', p.el).addEventListener("click", function () { C.sendSummary(c); });

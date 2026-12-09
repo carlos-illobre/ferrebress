@@ -116,26 +116,26 @@
         { id: "s2", device: "Compu del depósito", browser: "Chrome en Windows", how: "código QR", since: "hoy 9:12", used: "hace 20 min", by: "p1" },
         { id: "s3", device: "Notebook de casa", browser: "Edge en Windows", how: "Google", since: "ayer 21:10", used: "ayer 23:40" }],
       phones: [
-        { id: "p1", device: "Celu de Lucía", browser: "Chrome en Android", linked: "3 mar 2026", used: "hoy 8:05" },
-        { id: "p2", device: "Samsung A14", browser: "Chrome en Android", linked: "12 ene 2026", used: "20 nov" }] },
+        { id: "p1", device: "Celu de Lucía", browser: "Chrome en Android", linked: "03/03/2026", used: "hoy 8:05" },
+        { id: "p2", device: "Samsung A14", browser: "Chrome en Android", linked: "12/01/2026", used: "20/11" }] },
     { id: "hm", name: "Héctor Medina", email: "hector.medina@ejemplo.com", roles: ["superadmin"], status: "active", last: "Entró hace 2 días",
-      sessions: [{ id: "s4", device: "iPhone de Héctor", browser: "Safari en iPhone", how: "Google", since: "6 dic 18:20", used: "ayer 22:05" }], phones: [] },
+      sessions: [{ id: "s4", device: "iPhone de Héctor", browser: "Safari en iPhone", how: "Google", since: "06/12 18:20", used: "ayer 22:05" }], phones: [] },
     { id: "mp", name: "Marcos Paz", email: "marcos.paz@ejemplo.com", roles: ["manager"], status: "active", last: "Entró hoy, 7:58",
       sessions: [
         { id: "s5", device: "Celu de Marcos", browser: "Chrome en Android", how: "huella", since: "hoy 7:58", used: "hace 1 min", phone: "p3" },
         { id: "s6", device: "Compu de la caja", browser: "Chrome en Windows", how: "código QR", since: "hoy 8:02", used: "hace 6 min", by: "p3" }],
-      phones: [{ id: "p3", device: "Celu de Marcos", browser: "Chrome en Android", linked: "14 feb 2026", used: "hoy 7:58" }] },
+      phones: [{ id: "p3", device: "Celu de Marcos", browser: "Chrome en Android", linked: "14/02/2026", used: "hoy 7:58" }] },
     { id: "tr", name: "Tomás Rivas", email: "tomas.rivas@ejemplo.com", roles: ["seller"], status: "active", last: "Entró hoy, 8:31",
       sessions: [{ id: "s7", device: "Celu de Tomás", browser: "Chrome en Android", how: "huella", since: "hoy 8:31", used: "hace 12 min", phone: "p4" }],
-      phones: [{ id: "p4", device: "Celu de Tomás", browser: "Chrome en Android", linked: "2 may 2026", used: "hoy 8:31" }] },
+      phones: [{ id: "p4", device: "Celu de Tomás", browser: "Chrome en Android", linked: "02/05/2026", used: "hoy 8:31" }] },
     { id: "sh", name: "Sofía Herrera", email: "sofia.herrera@ejemplo.com", roles: ["seller", "cashier"], status: "active", last: "Entró hace 3 días",
-      sessions: [{ id: "s8", device: "Compu de la caja", browser: "Chrome en Windows", how: "Google", since: "5 dic 8:40", used: "ayer 19:50" }], phones: [] },
+      sessions: [{ id: "s8", device: "Compu de la caja", browser: "Chrome en Windows", how: "Google", since: "05/12 8:40", used: "ayer 19:50" }], phones: [] },
     { id: "dl", name: "Diego Luna", email: "diego.luna@ejemplo.com", roles: ["storage"], status: "active", last: "Entró ayer, 8:00",
       sessions: [{ id: "s9", device: "Celu de Diego", browser: "Chrome en Android", how: "sin conexión", since: "ayer 8:00", used: "hace 2 h", phone: "p5" }],
-      phones: [{ id: "p5", device: "Celu de Diego", browser: "Chrome en Android", linked: "20 ago 2026", used: "ayer 8:00" }] },
+      phones: [{ id: "p5", device: "Celu de Diego", browser: "Chrome en Android", linked: "20/08/2026", used: "ayer 8:00" }] },
     { id: "no", name: "", email: "nahuel.ortiz@ejemplo.com", roles: ["storage"], status: "active", last: null, sessions: [], phones: [] },
-    { id: "rs", name: "Ramiro Sánchez", email: "ramiro.sanchez@ejemplo.com", roles: ["seller"], status: "off", last: "Entró hace 2 meses", offSince: "2 oct 2026", sessions: [], phones: [] },
-    { id: "gi", name: "Gustavo Ibáñez", email: "gustavo.ibanez@ejemplo.com", roles: ["buyer"], status: "off", last: "Entró hace 5 meses", offSince: "18 jul 2026", sessions: [], phones: [] }
+    { id: "rs", name: "Ramiro Sánchez", email: "ramiro.sanchez@ejemplo.com", roles: ["seller"], status: "off", last: "Entró hace 2 meses", offSince: "02/10/2026", sessions: [], phones: [] },
+    { id: "gi", name: "Gustavo Ibáñez", email: "gustavo.ibanez@ejemplo.com", roles: ["buyer"], status: "off", last: "Entró hace 5 meses", offSince: "18/07/2026", sessions: [], phones: [] }
   ];
   function person(id) { return PEOPLE.filter(function (p) { return p.id === id; })[0]; }
   function displayName(p) { return p.name || p.email; }

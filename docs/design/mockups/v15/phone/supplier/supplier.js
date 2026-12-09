@@ -55,12 +55,12 @@
 
   /* ---------------- Las ofertas (R13) ---------------- */
   var OFFERS = [
-    { id: "o1", sid: "bul", brand: "Fischer", pct: 12, until: "2026-12-31", from: "manual", by: "Lucía Ferreyra", at: "1/12 10:05", status: "active" },
+    { id: "o1", sid: "bul", brand: "Fischer", pct: 12, until: "2026-12-31", from: "manual", by: "Lucía Ferreyra", at: "01/12 10:05", status: "active" },
     { id: "o2", sid: "bul", pid: "screws", pct: 8, until: "2026-12-15", from: "list", list: "bul-1104", status: "active" },
     { id: "o3", sid: "bul", brand: "Acindar", pct: 5, until: "2026-11-30", from: "manual", by: "Marcos Paz", at: "15/11 9:40", status: "ended" },
     { id: "o4", sid: "pin", pid: "paint", pct: 10, until: "2026-12-31", from: "list", list: "pin-1101", status: "active" },
-    { id: "o5", sid: "pin", pid: "roller", pct: 15, until: "2026-12-20", from: "manual", by: "Lucía Ferreyra", at: "3/12 18:20", status: "active" },
-    { id: "o6", sid: "pin", brand: "Alba", pct: 7.5, until: "2026-11-15", from: "manual", by: "Lucía Ferreyra", at: "1/11 9:00", status: "voided", voidedBy: "Marcos Paz", voidedAt: "6/11 12:10" }
+    { id: "o5", sid: "pin", pid: "roller", pct: 15, until: "2026-12-20", from: "manual", by: "Lucía Ferreyra", at: "03/12 18:20", status: "active" },
+    { id: "o6", sid: "pin", brand: "Alba", pct: 7.5, until: "2026-11-15", from: "manual", by: "Lucía Ferreyra", at: "01/11 9:00", status: "voided", voidedBy: "Marcos Paz", voidedAt: "06/11 12:10" }
   ];
   function offersOf() { return OFFERS.filter(function (o) { return o.sid === sid; }); }
   function touches(o) { return o.pid ? 1 : prods.filter(function (x) { return CAT.norm(x.brand) === CAT.norm(o.brand); }).length; }

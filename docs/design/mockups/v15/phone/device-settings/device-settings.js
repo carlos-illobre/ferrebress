@@ -34,12 +34,12 @@
   var DEVICES, THIS;
   function buildDevices() {
     deviceName = "Celu de " + first();
-    THIS = { print: print === "mine" ? { linked: "3 mar 2026", used: ["hoy", "08:05"] } : null,
+    THIS = { print: print === "mine" ? { linked: "03/03/2026", used: ["hoy", "08:05"] } : null,
       qr: [{ id: "q1", name: "Compu del depósito", browser: "Chrome en Windows", since: ["hoy", "09:12"], used: "hace 20 min" }] };
     DEVICES = [
       { id: "c0", kind: "computer", name: "Compu del mostrador", browser: "Chrome en Windows", session: { how: "Google", since: ["hoy", "08:10"], used: "hace 1 min" }, qr: [] },
       { id: "c1", kind: "computer", name: "Notebook de casa", browser: "Edge en Windows", session: { how: "Google", since: ["ayer", "21:10"], used: ["ayer", "23:40"] }, qr: [] },
-      { id: "p2", kind: "phone", name: "Samsung A14", browser: "Chrome en Android", print: { linked: "12 ene 2026", used: "20 nov" }, qr: [] }
+      { id: "p2", kind: "phone", name: "Samsung A14", browser: "Chrome en Android", print: { linked: "12/01/2026", used: "20/11" }, qr: [] }
     ];
   }
   function sessionsCount() { var n = THIS.qr.length; DEVICES.forEach(function (d) { if (d.session) n++; n += d.qr.length; }); return n; }
@@ -145,7 +145,12 @@
     if (!THIS.print) return prefRow("print", "fingerprint", "Mi huella", "Para entrar sin escribir y aprobar computadoras.", "",
       '<button class="btn btn-dark block" data-act="link-print" data-net>' + FB.icon("fingerprint", "icon") + "Vincular este celular con mi huella</button>");
     return prefRow("print", "fingerprint", 'Mi huella <span class="pill outline sm">Este</span>', "!Vinculada el " + THIS.print.linked + " · usada " + when(THIS.print.used),
-      '<button class="btn sm btn-soft' + (off ? " is-offline-dim" : "") + '" data-act="remove-this" data-net>Quitar</button>');
+      '<button class="btn sm btn-soft' + (off ? " is-offline-dim" : "") + '" data-act="remove-this" data-net>Quitar</button>', thisQr());
+  }
+  // 04 · R1.8: las computadoras que entraron con el código de este celular, en la tarjeta «Este celular», debajo de la huella
+  function thisQr() {
+    if (!THIS.qr.length) return "";
+    return '<div class="dev-block this-qr" data-dev="this"><div class="db-sub">Entraron con su código</div>' + THIS.qr.map(qrRow).join("") + "</div>";
   }
   function offlineRow(off) {
     var st = P.offline, on = offOn();
@@ -157,7 +162,7 @@
     if (st === "downloading") more = '<div class="dl"><div class="row-flex t-detail"><b style="color:var(--ink)">Bajando la copia…</b><span class="num" data-dl-text>0 de 38 MB</span></div><div class="meter"><b data-dl-bar style="transform:scaleX(0)"></b></div><div class="t-detail">Falta terminar de bajarla.' + (off ? " Sigue sola al volver internet." : "") + "</div></div>";
     if (st === "on" || st === "old") {
       more = '<div class="off-facts">' +
-        '<div class="f' + (st === "old" ? " warn" : "") + '"><div class="l">' + FB.icon("database", "icon-s") + "La copia</div><div class=\"v\">" + (st === "old" ? "4 dic " + hhmm("09:15") : "Hoy " + hhmm("09:15")) + "</div></div>" +
+        '<div class="f' + (st === "old" ? " warn" : "") + '"><div class="l">' + FB.icon("database", "icon-s") + "La copia</div><div class=\"v\">" + (st === "old" ? "04/12 " + hhmm("09:15") : "Hoy " + hhmm("09:15")) + "</div></div>" +
         '<div class="f"><div class="l">' + FB.icon("hard-drive", "icon-s") + 'Ocupa</div><div class="v">41 MB</div></div>' +
         '<div class="f' + (pending ? " warn" : "") + '"><div class="l">' + FB.icon("cloud-upload", "icon-s") + 'Sin mandar</div><div class="v">' + (pending ? pending + " cosas" : "Nada") + "</div></div>" +
         '<div class="f"><div class="l">' + FB.icon("timer", "icon-s") + "Hasta</div><div class=\"v\">" + (off ? "Hoy " + hhmm("21:40") + " · 10 h" : "Mañana " + hhmm(NOW)) + "</div></div></div>" +
@@ -207,10 +212,8 @@
     if (off || !mineLoaded) html += '<div class="mine-off fade-in">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · de las ' + hhmm(NOW) + "</span>" +
       '<button class="btn sm" data-act="retry">' + FB.icon("refresh-cw", "icon-s") + "Reintentar</button></div>";
     html += '<div class="list' + (off || !mineLoaded ? " is-offline-dim" : "") + '">';
-    if (THIS.qr.length) html += '<div class="dev-block" data-dev="this"><div class="db-head"><span class="tile">' + FB.icon("smartphone", "icon") + '</span><div class="main"><div class="nm">' + FB.esc(deviceName || "Chrome en Android") + ' <span class="pill outline sm">Este</span></div><div class="t-detail">Chrome en Android</div></div></div>' +
-      '<div class="db-sub">Entraron con su código</div>' + THIS.qr.map(qrRow).join("") + "</div>";
     html += DEVICES.length ? DEVICES.map(block).join("") : "";
-    if (!DEVICES.length && !THIS.qr.length) html += '<div class="empty" style="padding:28px 12px"><div class="badge">' + FB.icon("smartphone", "icon-xl") + '</div><div class="t-section">Solo este celular</div></div>';
+    if (!DEVICES.length) html += '<div class="empty" style="padding:28px 12px"><div class="badge">' + FB.icon("smartphone", "icon-xl") + '</div><div class="t-section">Solo este celular</div></div>';
     html += "</div>";
 
     box.innerHTML = html;
@@ -239,7 +242,7 @@
   function act(a, el) {
     var d = devOf(el);
     if (a === "close") { d.session = null; if (!d.print && !d.qr.length) gone(d); renderMine(); FB.toast("Cerraste la sesión de " + FB.esc(d.name), { ok: true }); }
-    if (a === "close-qr") { var c = d.qr.filter(function (x) { return x.id === el.closest(".db-item").dataset.qr; })[0]; d.qr = d.qr.filter(function (x) { return x !== c; }); renderMine(); FB.toast("Cerraste la sesión de " + FB.esc(c.name), { ok: true }); }
+    if (a === "close-qr") { var c = d.qr.filter(function (x) { return x.id === el.closest(".db-item").dataset.qr; })[0]; d.qr = d.qr.filter(function (x) { return x !== c; }); renderMine(); if (d === THIS) renderPrefs(); FB.toast("Cerraste la sesión de " + FB.esc(c.name), { ok: true }); }
     if (a === "remove") {
       var n = (d.session ? 1 : 0) + d.qr.length;
       d.print = null; d.session = null; d.qr = []; gone(d); renderMine();
@@ -305,7 +308,7 @@
         var D = window.PEOPLE_DATA;
         D.reauth("vincular tu huella", function () {
           var s = FB.sheet({ icon: "fingerprint", title: "Poné tu huella", subtitle: "La pide el celular", body: '<p class="t-body" style="margin:0">Desde ahora entrás con ella en este celular.</p>', foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-dark" data-a="ok">' + FB.icon("fingerprint", "icon-s") + "Ya la puse</button>" });
-          FB.$('[data-a="ok"]', s.el).addEventListener("click", function () { s.close("ok"); print = "mine"; THIS.print = { linked: "8 dic 2026", used: ["hoy", NOW] }; renderPrefs("offline"); FB.toast("Vinculaste tu huella en este celular", { ok: true }); });
+          FB.$('[data-a="ok"]', s.el).addEventListener("click", function () { s.close("ok"); print = "mine"; THIS.print = { linked: "08/12/2026", used: ["hoy", NOW] }; renderPrefs("offline"); FB.toast("Vinculaste tu huella en este celular", { ok: true }); });
         });
       }
       else if (a === "remove-this") {

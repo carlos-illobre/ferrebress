@@ -87,7 +87,7 @@
     var canWrite = author() || attender();
     if (t.mergedInto) c.innerHTML = '<div class="notice inline">' + FB.icon("info", "icon-s") + '<span class="grow">Está unido al ' + t.mergedInto + ": lo nuevo se escribe ahí.</span></div>";
     else if (!canWrite) c.innerHTML = "";
-    else c.innerHTML = '<div class="composer"><label class="sr-only" for="tk-msg">Mensaje</label><textarea class="textarea" id="tk-msg" rows="1" maxlength="2000" placeholder="Mensaje para ' + (author() ? "quien atiende" : "quien lo mandó") + '"></textarea><button class="btn btn-primary" data-act="send" aria-label="Mandar">' + FB.icon("send-horizontal", "icon") + '</button></div><div class="err"></div><div class="composer-help">Un mensaje mandado no se cambia ni se borra.</div>';
+    else c.innerHTML = '<div class="composer"><label class="sr-only" for="tk-msg">Mensaje</label><textarea class="textarea" id="tk-msg" rows="1" maxlength="2000" placeholder="Mensaje para ' + (author() ? "quien atiende" : "quien lo mandó") + '"></textarea><button class="help-q" data-help="Un mensaje mandado no se cambia ni se borra." data-help-title="Mensajes" aria-label="Cómo se manda">?</button><button class="btn btn-primary" data-act="send" aria-label="Mandar">' + FB.icon("send-horizontal", "icon") + '</button></div><div class="err"></div>';
     FB.decorate(c);
     var ta = $("#tk-msg"); if (ta) ta.addEventListener("input", function () { ta.style.height = "auto"; ta.style.height = Math.min(120, ta.scrollHeight + 2) + "px"; });
   }

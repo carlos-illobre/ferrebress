@@ -56,12 +56,15 @@
         unpaid: c.unpaid.map(function (u) { return { id: u.id, date: u.date, label: u.label, left: u.left, days: u.days }; }),
         onCharged: function (r) {
           var paid = r.total, before = JSON.stringify(c.unpaid), beforeCredit = c.credit;
+          // El pago, para la ficha: a qué fue cada parte (13 · R11.2: sin conexión, «Sin mandar» hasta que llega)
+          var to = c.unpaid.filter(function (u) { return r.applied && r.applied[u.id]; }).map(function (u) { return [u.label || "Venta del " + u.date, r.applied[u.id]]; });
+          var pay = { amount: paid, to: to.length ? to : [["Lo más viejo primero", paid]], credit: r.credit || 0, unsent: FB.offline() };
           c.unpaid.forEach(function (u) { u.left -= (r.applied[u.id] || 0); });
           c.unpaid = c.unpaid.filter(function (u) { return u.left > 0; });
           c.debt = c.unpaid.reduce(function (a, u) { return a + u.left; }, 0);
           c.credit += r.credit;
           var off = FB.offline();
-          if (done) done();
+          if (done) done(pay);
           FB.toast("Cobraste " + FB.money(paid) + " a " + c.name + (r.credit ? " · quedan " + FB.money(r.credit) + " a favor" : "") + (off ? " · Sin mandar: el recibo sale cuando llegue" : ""), { ok: true, ms: 7000,
             undo: function () { c.unpaid = JSON.parse(before); c.debt = c.unpaid.reduce(function (a, u) { return a + u.left; }, 0); c.credit = beforeCredit; if (done) done(); FB.toast("Deshiciste el pago", { icon: "undo-2" }); },
             action: off ? null : { label: "Enviar recibo", key: "R", fn: function () { window.CUSTOMERS.sendReceipt(c, paid); } } });

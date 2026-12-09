@@ -27,7 +27,7 @@
     var body = $("[data-body]");
     $("[data-sch]").hidden = !LIST.length;
     if (!LIST.length) {
-      body.innerHTML = '<tr><td colspan="6" style="border:0"><div class="empty"><div class="badge">' + FB.icon("layers", "icon-xl") + '</div><div class="t-section">Todavía no hay sectores</div><p>Un lugar del local, para contar de a partes.</p>' + (can() ? '<button class="btn btn-primary" data-act="new2">' + FB.icon("plus", "icon-s") + "Crear el primer sector</button>" : "") + "</div></td></tr>";
+      body.innerHTML = '<tr><td colspan="6" style="border:0"><div class="empty"><div class="badge">' + FB.icon("layers", "icon-xl") + '</div><div class="t-section">Todavía no hay sectores <button class="help-q" data-help="Un lugar del local, para contar de a partes." aria-label="Por qué está vacía">?</button></div>' + (can() ? '<button class="btn btn-primary" data-act="new2">' + FB.icon("plus", "icon-s") + "Crear el primer sector</button>" : "") + "</div></td></tr>";
       var b = $('[data-act="new2"]'); if (b) b.addEventListener("click", function () { creating = true; render(); $("#sc-new").focus(); });
       return;
     }
@@ -92,7 +92,7 @@
           return '<tr data-pid="' + p.id + '"' + (sel[p.id] ? ' class="is-selected"' : "") + ">" + (can() ? '<td class="chk"><label class="check"><input type="checkbox" data-sel="' + p.id + '"' + (sel[p.id] ? " checked" : "") + "></label></td>" : "") +
             '<td><div class="t-row" style="white-space:normal">' + FB.esc(p.desc) + '</div><div class="quieter">' + p.code + '</div></td><td><span class="abc ' + p.abc.toLowerCase() + '">' + p.abc + "</span></td><td>" + (p.last ? '<span class="num">' + p.last + "</span>" : '<span class="t-muted">sin contar</span>') + (due ? ' <span class="pill urgent">vencido</span>' : "") + "</td></tr>";
         }).join("") + "</tbody></table></div>"
-          : '<div class="empty" style="padding:24px"><div class="badge">' + FB.icon("package", "icon-xl") + '</div><div class="t-section">Sin productos</div><p>Se le ponen desde la ficha, desde Stock o contándolos acá.</p></div>') +
+          : '<div class="empty" style="padding:24px"><div class="badge">' + FB.icon("package", "icon-xl") + '</div><div class="t-section">Sin productos <button class="help-q" data-help="Se le ponen desde la ficha, desde Stock o contándolos acá." aria-label="Por qué está vacía">?</button></div></div>') +
         (n ? '<div class="dp-selbar sc-selbar"><span><b>' + n + "</b> elegidos</span><span class=\"spacer\"></span><button class=\"btn sm\" data-act=\"move\" data-key=\"P\">" + FB.icon("move-horizontal", "icon-s") + 'Pasarlos a otro</button><button class="btn sm" data-act="out" data-key="S">' + FB.icon("x", "icon-s") + "Sacarlos</button></div>" : "") +
         (closed.length ? '<div class="dp-group-head"><span class="t-section">Sus conteos cerrados</span></div>' + closed.map(function (k) { return '<a class="sc-closed" href="../count-history/index.html?k=' + k.id + '">' + FB.icon("history", "icon-s") + '<span style="flex:1">' + k.closed + " · " + k.counted + " contados · " + k.diffs + " con diferencia</span>" + FB.icon("chevron-right", "icon-s") + "</a>"; }).join("") : "") + "</div>";
       FB.decorate(d.body);

@@ -76,7 +76,7 @@
     var tr = FB.$('tr[data-closing="' + c.id + '"]');
     FB.$$("tr.is-open").forEach(function (x) { x.classList.remove("is-open"); }); if (tr) tr.classList.add("is-open");
     var canAdjust = C.can("adjust"), off = FB.offline();
-    var d = FB.drawer({ title: "Cierre " + C.ofDay(c.date) + ", " + c.time, subtitle: "Cerró " + c.who + " · cubre desde el " + c.from, icon: "history",
+    var d = FB.drawer({ title: "Cierre " + C.ofDay(c.date) + ", " + c.time, subtitle: "Cerró " + c.who + " · cubre desde " + c.from, icon: "history",
       onClose: function () { FB.$$("tr.is-open").forEach(function (x) { x.classList.remove("is-open"); }); },
       body: C.closingHtml(c, { canTick: true }),
       foot: '<button class="btn" data-a="send" data-key="W">' + FB.icon("message-circle", "icon-s") + "Enviar por WhatsApp</button>" + '<span class="spacer"></span>' +

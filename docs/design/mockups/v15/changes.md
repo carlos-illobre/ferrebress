@@ -2,8 +2,35 @@
 
 La versión 1.5 es la maqueta final (constitución, etapa 2b). Se revisó pantalla por pantalla contra
 las reglas aprobadas de cada capítulo y se corrigió en su lugar. Acá está en qué se aparta hoy de lo
-que había hecho el diseñador, y por qué. Las preguntas que quedan para Carlos y lo que falta
-corregir en el kit están al final.
+que había hecho el diseñador, y por qué. Lo que vale para todas las pantallas está en «El kit» y en
+«En todas las pantallas»; lo que queda para Carlos, al final.
+
+## El kit (`common/`)
+
+Lo corregido en el marco y las piezas comunes vale para todas las pantallas, en los dos dispositivos.
+
+- **El número de cada parte del menú (00 · R1.9).** Más cuenta solo las anomalías abiertas (no suma Mejoras y errores) y Catálogo muestra el de Duplicados, como Depósito muestra el stock bajo. La parte toma el número de su opción con `countOf`.
+- **El indicador del vínculo es el teléfono de latas (03 · R4.1).** Dos latas con el hilo tenso (Directo), con nudo (Por el servidor), flojo (Esperando al celular) o cortado (Desconectado y Sin internet), en el color del estado. Antes era un ícono de celular o computadora con un punto. Los KB por minuto van debajo, en chico.
+- **«Sin internet» en la computadora (03 · R4.1)**, en el vínculo y en el panel, como ya lo tenía el celular.
+- **«No se pudo» al probar la conexión directa (pedido de Carlos en 03 · pantalla 1).** Si falla, el aviso reemplaza la frase de «Por el servidor»; si sale bien, pasa a Directo. El panel tiene «Al probar la conexión directa» (sale bien o falla). Antes, en la computadora probar no hacía nada, y en el celular siempre salía bien.
+- **Celular: Caja al lado de Vender (00 · R1.1, R1.11).** Las pestañas de Vender son «Vender · Caja · Ventas del día · Presupuestos · Pedidos de clientes», con Caja siempre a la vista. Cierres dejó de ser pestaña: se abre desde Caja, con «Cierres ›» al lado de «Abierta desde…» y en el «…», y vuelve a Caja.
+- **La luz en rojo (15 · R10.3).** Dice «Hace 4 horas que hay cosas sin mandar: buscá internet», el texto de la regla, y en el celular ya no pone todo gris: se sigue trabajando, como en la computadora.
+- **El tope de 24 horas (15 · R4.4).** Estado nuevo de la conexión, «Pasaron 24 horas sin conexión (tope)»: cartel rojo «Pasaron 24 horas sin conexión: para seguir hace falta internet» y gris en lo que lo necesita. Las pantallas lo leen con `FB.limit()`; Vender lo usa para apagar «Cobrar».
+- **«En revisión» (15 · R10.5).** Marca nueva del kit, `FB.reviewPill()` (urgente, con reloj de arena), junto a `FB.unsentPill()` («Sin mandar»).
+- **El «…» (00 · R2.14).** Nombra los campos por su etiqueta, no por lo que tienen escrito, y con más de un grupo y más de tres opciones los separa con su título («Filtros», «Acciones»).
+- **Un título largo en el celular** se corta con «…» y ya no empuja los botones fuera de la pantalla. Por eso `purchase-orders` puede titular «Pedidos a proveedores».
+- **`SC.empty` y `PD.empty`** (los vacíos que comparten Clientes, Caja, Negocio y el depósito en el celular) llevan la explicación en el «?» del título (00 · R3.6).
+- **«Mis avisos» sin avisos** no muestra número en la pestaña.
+- **Lo que anda sin conexión.** Sin conexión, el marco pone gris la pantalla y los botones de la cabecera, salvo lo marcado con `data-offline="works"`. Se sacaron los arreglos de cada pantalla (`process`).
+- **La letra con Alt** sobre un botón de la pantalla va en su esquina, encima: ya no ensancha el botón ni corta en dos renglones la barra del editor de procesos.
+- **Los pagos de la ficha del cliente** pueden llevar «Sin mandar» (13 · R11.2): el cobro hecho sin conexión aparece primero, con la marca y sin «Recibo» ni «Anular» hasta que salga.
+- **Los mismos datos de muestra en los dos dispositivos.** En el depósito de la computadora, los proveedores son los del catálogo y del celular (Sanitarios del Parque, no «Hidráulica Oeste»; sus códigos son «SP-…»), y el pedido 0141 es el mismo en los dos, con los mismos renglones y cantidades. Herrajes Oeste y la distribuidora tienen 60 días de plazo en los dos.
+
+## En todas las pantallas
+
+- **Las fechas (00 · R8.5).** En las listas, «hoy», «ayer» y el día y el mes con dos cifras («07/12»); en las fichas, en lo que se baja y en lo que se imprime, dd/mm/aaaa («08/12/2026»). Antes había fechas en palabras («3 mar 2026», «jueves 3», «1 al 8 de noviembre») y días de una cifra («5/12»). Se cambiaron los datos de muestra y las funciones que arman las fechas: la de Caja y Cierres, la de los números del negocio (los períodos dicen «del 01/12 al 08/12») y la del catálogo. Los nombres de las listas de precios llevan su fecha corta («Lista del 05/12»).
+- **Los centavos (00 · R8.2).** La deuda con proveedores y los importes de sus comprobantes van siempre con centavos, en los dos dispositivos: `suppliers-debt`, `supplier-account`, `purchase` (el total, los pagos y lo que se debe) y `receive-goods` (lo que suma a la deuda). Antes iban en pesos enteros. Los costos ya los tenían; las deudas de los clientes y los totales siguen en pesos enteros.
+- **Los vacíos de la computadora (00 · R3.6).** En `count`, `counts`, `sectors`, `readers`, `products` (la lista y la historia), `faulty`, `duplicates`, `stock` y `process-editor`, la explicación pasó del párrafo al «?» del título.
 
 ## Lo corregido, por capítulo
 
@@ -18,11 +45,12 @@ corregir en el kit están al final.
 - **`users`:** nada más. Cumple lo que pidió Carlos: «Se perdió un celular» como botón secundario o como fila de una línea, la primera de la lista elegida al abrir, «Buscar usuario» en un diálogo, primero el correo y el nombre opcional, «¿Qué puede hacer…?» e «Igual que alguien».
 
 ### 03 · Celular y computadora
-- Vive en el kit, que es solo de lectura. Lo que no cumple está más abajo, en «Lo del kit».
+- Vive en el kit: el teléfono de latas, «Sin internet» y «No se pudo» están en «El kit», arriba.
 
 ### 04 · Configuración (`device-settings`)
 - **Computadora:** que lo elegido vale solo para esa persona en ese dispositivo estaba escondido en el «?». Ahora se ve arriba, como en el celular: «Así la tenés · Solo para Lucía en esta computadora» (04 · R1.2).
 - **Los dos:** el renglón «Colores» no decía que vale para todos los que usan el dispositivo. Ahora dice debajo de su nombre «Para todos en esta computadora» o «Para todos en este celular» (04 · R11.3).
+- **Celular:** las computadoras que entraron con el código de este celular estaban en «En otros dispositivos». Ahora van en la tarjeta «Este celular», debajo de «Mi huella» (pedido de Carlos).
 - **Celular:** «Se me perdió» no decía cuánto corta. Ahora dice «Se me perdió · corta N», sumando las sesiones, la huella y las computadoras que hizo entrar (04 · R8.1, R1.8, pantalla 3).
 
 ### 05 · Quién hizo qué (`audit-log`, `audit-tape`)
@@ -45,6 +73,7 @@ corregir en el kit están al final.
 
 ### 09 · Stock
 - **`stock`, celular:** en la ficha de stock, el sector y el mínimo se veían como dos renglones abiertos. Ahora están en «Sector y mínimo», plegado, con los dos valores en su resumen («Pasillo 2 · Herramientas · mín. 4 un.»), como en la computadora. Adentro siguen los dos renglones, que se tocan para cambiar cada uno. El cambio está en `phone/stock/depot-phone.js` y `depot-phone.css`, que también usan otras pantallas del depósito para abrir esta ficha (09 · pantalla 2).
+- **`stock`, computadora:** la ficha de stock se abría en una hoja lateral que tapaba la lista. Ahora la pantalla está dividida, como Productos: la lista a la izquierda, que sigue a la vista, y la ficha al costado; sin nada elegido, «Elegí un producto». Para que entre, los nombres largos se cortan con «…» y las marcas se apilan. «Hay N» (Y), «Sacar N» (S) y la historia (T) pasaron a letras fijas, y «Ponerles un sector» pasó a la P para no chocar con «Sacar N» (pedido de Carlos). Las demás pantallas (Para comprar) siguen abriendo la ficha en la hoja lateral.
 - **`faulty`:** sin cambios.
 
 ### Lo que pidió Carlos de las maquetas anteriores (02 a 05), en funcionamiento
@@ -54,7 +83,7 @@ Lo comparé con «De consulta, la maqueta anterior y lo que Carlos pidió de ell
 - **02, Sin permiso:** el aviso del kit tiene «Ir a…», «Copiar el pedido» y el desplegable cerrado.
 - **04:** se cumplen «Así la tenés», «Volver a como viene», «Por dispositivo» y el recibo de fondo rojo suave.
 - **05:** se cumple todo (ver arriba).
-- **03:** el aviso «No se pudo» al probar la conexión directa no está. Es del kit y va en «Lo del kit».
+- **03:** el aviso «No se pudo» al probar la conexión directa ya está (ver «El kit»).
 
 ### 08 · Listas de precios
 
@@ -75,7 +104,7 @@ Lo comparé con «De consulta, la maqueta anterior y lo que Carlos pidió de ell
 
 #### `sale`
 - Celular: faltaba el estado «Pasado el tope de horas» (**10 · R8.5**). Se sumó al panel «Estados»: aviso rojo y «Cobrar» apagado con el motivo.
-- El aviso de sin conexión dice lo mismo en los dos dispositivos: «Sin conexión · catálogo de hoy 9:15. Vendés igual.», con «?» (sin costos; sale al volver internet). El del tope: «Hace 25 horas sin internet: buscá conexión», con «?» (R8.2, R8.5; 00 · R3.2 y R3.5).
+- El aviso de sin conexión dice lo mismo en los dos dispositivos: «Sin conexión · catálogo de hoy 9:15. Vendés igual.», con «?» (sin costos; sale al volver internet). Pasado el tope, el cartel rojo lo pone el marco, «Pasaron 24 horas sin conexión: para seguir hace falta internet», y «Cobrar» dice «Pasaron 24 horas sin conexión: para cobrar hace falta internet» (R8.2, R8.5; 15 · R4.4; 00 · R3.2 y R3.5).
 - Celular: el vacío dice «Buscá o escaneá un producto», como la computadora (10 · pantalla 1, «Vacía»).
 - El costo del renglón, con «Ver costos», va con centavos (00 · R8.2).
 
@@ -86,6 +115,8 @@ Lo comparé con «De consulta, la maqueta anterior y lo que Carlos pidió de ell
 #### `today-sales`
 - «Cambiar o devolver» lleva Alt + C, no Alt + D (**10 · pantalla 4, teclado**).
 - Vacíos: la explicación va en el «?» (00 · R3.6).
+- La venta que llegó de un dispositivo sin conexión y espera que la acepten lleva «En revisión», con su aviso y su «?», y no se puede cambiar ni devolver mientras tanto (15 · R10.5). Se ve con el estado «Lo hecho sin conexión».
+- El selector de días dice «Hoy, 08/12», «Ayer, 07/12» y «06/12» (00 · R8.5).
 
 #### `quotes`
 - Las cinco pastillas de estado pasaron a **un solo selector**, a la vista, que arranca en «Sin convertir» (**10 · R17.7**). Sus opciones son las de la regla: Sin convertir, Vigente, Vencido, Convertido y Todos. En la computadora también está en el «…» (lo pone el kit). El celular no tenía «…»: se le sumó uno, con el filtro y «Presupuesto nuevo».
@@ -130,15 +161,18 @@ Lo comparé con «De consulta, la maqueta anterior y lo que Carlos pidió de ell
 - Celular: los vacíos dicen solo el título (00 · R3.6).
 
 #### `purchase-orders` y `suppliers-debt`
-- Cumplen; sin cambios.
+- Celular: `purchase-orders` titula «Pedidos a proveedores», como la computadora (00 · R1.2); el kit ya no deja que el título empuje el «…».
+- `suppliers-debt`: lo que se debe, con centavos (ver «En todas las pantallas»).
 
 ### 12 · Mejoras y errores
 
 #### `tickets`
+- Sin avisos, la pestaña «Mis avisos» no lleva número.
 - Vacía: a la vista va una sola línea, «Desde acá o con «Avisar», en cualquier pantalla», y lo de para qué sirve, en el «?». Estaba al revés (**12 · pantalla 1, «Vacía»**). En la computadora, el «Nuevo aviso» del vacío pasó a botón liso: el turquesa ya está en la cabecera (00 · R1.12).
 - Los mismos textos en los dos dispositivos: «Sale solo cuando vuelva internet», «Me frena el trabajo», «Cambió de estado» (00 · R3.2).
 
 #### `ticket`
+- Celular: «Un mensaje mandado no se cambia ni se borra» pasó a un «?» al lado del campo, como en la computadora (pedido de Carlos).
 - Celular: la conversación va guardada en un desplegable, «Cómo sigue · 3 mensajes», que se abre solo al mandar un mensaje (**12 · R6.5, E71**). Antes se veía abierta.
 
 #### `all-tickets`
@@ -181,7 +215,9 @@ Celular:
 - El mismo arreglo de «Saldo a favor».
 - Los mismos estados vacíos con «?».
 
-**`to-remember`**, en los dos: la explicación de «No hay nadie atrasado» pasó a un «?» (00 · R3.6).
+En los dos: un cobro hecho sin conexión aparece primero en los pagos, «hoy 12:41», con «Sin mandar» (13 · R11.2).
+
+**`to-remember`**, en los dos: la explicación de «No hay nadie atrasado» pasó a un «?» (00 · R3.6). Marta Funes, dada de baja, ya no aparece: la lista deja afuera a los clientes dados de baja (pedido de Carlos).
 
 ### 14 · Caja y Negocio
 
@@ -193,7 +229,9 @@ Celular:
 - El estado vacío quedó igual en los dos: «Todavía no pasó nada desde el último cierre», con un «?» y la línea de qué se puede anotar (00 · R3.6).
 - El aviso sin conexión es más corto y lleva un «?»: «Sin conexión · lo que anotes queda «Sin mandar». Lo demás, como a las 11:32.» (15 · R4.2; 00 · R3.6).
 
-**`close-register`**, en la computadora: el aviso sin conexión rompía el panel lateral. Ahora se corta en renglones.
+**`close-register`**:
+- En la computadora, el aviso sin conexión rompía el panel lateral. Ahora se corta en renglones.
+- En el celular, sin conexión, los pasos dicen «Sin conexión: lo esperado y la diferencia se ven cuando vuelva.», como la computadora (pedido de Carlos).
 
 **`register-closings`**, en los dos: la explicación del estado vacío pasó a un «?» (00 · R3.6).
 
@@ -202,6 +240,7 @@ Celular:
 - En la computadora saqué la letra «B» y el Alt+B de «Bajar planilla»: no estaba entre las letras fijas (00 · R2.8).
 - Los estados vacíos llevan su explicación en un «?», y los textos del celular quedaron iguales a los de la computadora (00 · R3.6; textos iguales, 00).
 - En `business-purchases`, el subtítulo «Incluye los 7» pasó a «Con las de 7» (14 · R15.1).
+- En `inventory`, el celular dice lo mismo que la computadora: el subtítulo del número, «Quedan afuera», «Lo que no rota», cómo se calcula y «Total parado en…» (pedido de Carlos).
 
 **`accountant`**, en los dos:
 - El aviso visible «Aproximada: sin…» pasó a un «?» junto a «La cuenta aproximada» (14 · R16.4; 00 · R3.6).
@@ -211,7 +250,7 @@ Celular:
 ### 15 · Sin conexión (en las pantallas de 13 a 17)
 
 - Lo que no anda sin conexión se ve gris: «Dar de alta» y «Anular» en clientes, y «Dibujar» y «Borrar» en procesos (00 · R4.4).
-- En `process`, en los dos, «Bajar» sigue andando sin conexión (17 · R1.5). Ahora solo se ve gris lo que lo necesita, y no toda la cabecera.
+- En `process`, en los dos, «Bajar» sigue andando sin conexión (17 · R1.5): lleva `data-offline="works"` y el marco no lo pone gris. Lo demás que necesita conexión, sí.
 - El aviso de copia vieja (15 · R6.6) está en `customers` y en `count`, en los dos, con el estado «La copia del dispositivo».
 - **`sign-in`, solo mirada:** sin conexión y sin la opción, dice «Para entrar hace falta internet» y apaga todo (15 · R2.4). Con la huella, deja solo la huella y dice hasta cuándo (15 · R2.1). No encontré nada que rompa una regla.
 
@@ -230,7 +269,12 @@ En los dos: el aviso de copia vieja (15 · R6.6).
 
 ### 17 · Procesos
 
-**`process-editor`**, en la computadora: las letras quedaron como en 17·3 (P agregar un paso, D agregar una decisión, B borrar, U publicar), y la ayuda dice «Alt U publica».
+**`process-editor`**, en la computadora: las letras quedaron como en 17·3 (P agregar un paso, D agregar una decisión, B borrar, U publicar), y la ayuda dice «Alt U publica». Con Alt, la barra ya no se corta en dos renglones (ver «El kit»).
+
+### El manual (`manual`)
+
+- **El color del manual** es un magenta propio, el mismo en las cuatro paletas: `#C21BB5` con letra blanca en claro (5,1:1 sobre blanco) y `#F06AE6` con letra `#2A0626` en oscuro (7,6:1 sobre el fondo). Está lejos de los medios de pago (verde, azul, violeta, celeste, naranja) y de las acciones (turquesa, lila, rosa del error), así que no se confunde con ninguno (pedido de Carlos).
+- Sin Alt 1 a 9, como ya estaba. El estado del tope cuenta como sin conexión.
 
 **`processes`**, en los dos: la explicación del estado vacío y de «sin resultados» pasó a un «?» (00 · R3.6).
 
@@ -238,27 +282,6 @@ En los dos: el aviso de copia vieja (15 · R6.6).
 - En los dos, «Bajar» anda sin conexión (17 · R1.5), como dice la parte 15.
 - En el celular, «Seguir dibujando» pasó a «Dibujar», como en la computadora (mismos textos).
 
-## Lo que falta en el kit (`common/`)
+## Lo que queda para Carlos
 
-Lo que rompe una regla y vive en el kit compartido; se corrige en una pasada del kit.
-
-- **El número de Más (00 · R1.9).** Suma lo de Mejoras y errores: dice 15 = 9 anomalías + 6 avisos, cuando debería contar solo las anomalías abiertas. Con Vendedor dice 2, todo de Mis avisos. Está en `common/frame.js` y `phone-frame.js`, en `countOf` de la parte «more» y su `optionCount`.
-- **El número de Catálogo (00 · R1.9).** No muestra el de Duplicados (6) al lado de la parte, como sí lo hace Depósito con el stock bajo: falta el `countOf: ["duplicates"]` en la parte Catálogo.
-- **El dibujo del indicador del vínculo (03 · R4.1).** No es el teléfono de latas con el hilo tenso, con nudo, flojo o cortado: es un ícono de celular o computadora con un punto de color.
-- **El estado «Sin internet» del vínculo (03 · R4.1).** Falta en la computadora, en `LINK` y en el panel; el celular sí lo tiene.
-- **El aviso «No se pudo» (pedido de Carlos en 03 · pantalla 1).** Debería reemplazar la frase de «Por el servidor» cuando falla «Probar conexión directa». En la computadora, probar solo muestra «no hace nada más», y en el celular siempre sale bien.
-- **El «…» de la pantalla.** Lista los campos con `data-key` que no son letras fijas usando su valor como nombre (por ejemplo, «Abre y cierra el local»). Lo evité en Roles poniendo las letras por vista, pero el kit tendría que tomar el nombre de la etiqueta del campo.
-
-- **El celular no pone Caja al lado de Vender** (00 · R1.1 y R1.11). En `common/phone-frame.js`, Caja es la quinta pestaña de Vender (después de Pedidos de clientes) y termina en «Más». La regla pide «Vender · Caja · Ventas del día · Presupuestos · Pedidos de clientes», con Caja siempre en la tira.
-- **Un título largo en el celular saca el «…» de la pantalla.** «Pedidos a proveedores» como título empuja el «…» fuera de los 390 px (queda en x = 389). Por eso el título de `phone/purchase-orders` sigue siendo «Pedidos»: la regla pide el nombre entero en la pestaña, y la pestaña ya lo tiene. El kit debería cortar el título o dejarlo bajar de renglón.
-- **El número de «Mis avisos»** (2) se sigue viendo en la pestaña con la lista vacía (estado «Ninguno todavía»). Lo pone el marco, no la pantalla.
-- **Los datos del depósito en el celular** (`phone/stock/depot-data.js`, compartido con 09): el proveedor `hid` se muestra como «Sanitarios del Parque» y en la computadora como «Hidráulica Oeste». El pedido 0141 y sus renglones «HO-…» cambian de proveedor entre un dispositivo y el otro. No lo toqué porque es del bloque de Stock.
-
-- **La luz en rojo, en el celular, pone todo gris.** 15 · R10.3 dice «Se sigue pudiendo trabajar», y la computadora no lo pone gris. Además, el texto del kit no es «Hace 4 horas que hay cosas sin mandar: buscá internet».
-- **Falta el estado del tope de horas** (15 · R4.4). Debería ponerse gris con «Pasaron 24 horas sin conexión: para seguir hace falta internet».
-- **Falta «En revisión»** (15 · R10.5) en toda la v1.5: ni el kit ni las pantallas lo tienen.
-- **Los pagos de la ficha del cliente nunca muestran «Sin mandar»** (13 · R11.2). No lo agregué porque haría falta una marca común del kit.
-- **El «…» no tiene títulos de grupo** (00 · R2.14).
-- **`SC.empty`** (`phone/customers/customers-data.js`) todavía pone la explicación del vacío en un párrafo (00 · R3.6). Lo usan pantallas de otros grupos, así que no lo cambié: en las mías le paso el texto vacío y pongo la ayuda en el título.
-- **El aviso sin conexión del kit pone gris toda la cabecera**, sin excepciones. Para que «Bajar» siga andando (17 · R1.5), lo resolví en la pantalla. Haría falta una marca del kit, del tipo `data-offline="works"` por botón.
-- **La capa de letras con Alt** se monta encima de la barra de herramientas del editor de procesos y la corta en dos renglones.
+- Nada del kit queda pendiente: lo que estaba en esta lista está corregido (ver «El kit»).

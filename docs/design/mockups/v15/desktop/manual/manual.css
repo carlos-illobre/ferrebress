@@ -3,10 +3,11 @@
    a paso, con su captura grande y «Siguiente» como el único turquesa. Sin contenido: los textos son
    líneas grises (.ln) y las capturas, un lugar neutro (.shot). */
 
-/* El azul propio del manual (R6.5): el aro, su línea y su rótulo. No es de la paleta de la aplicación,
-   a propósito, y es el mismo en las cuatro paletas. */
-:root { --marker: #1D4ED8; --on-marker: #FFFFFF; }
-html[data-theme="dark"] { --marker: #7AA7FF; --on-marker: #0B1530; }
+/* El color propio del manual (R6.5): el aro, su línea y su rótulo. Un magenta que ninguna paleta usa (ni
+   en los medios de pago ni en la acción: lejos del azul de la transferencia y del violeta de la tarjeta),
+   el mismo en las cuatro paletas; 5,1:1 sobre blanco en claro y 7,6:1 sobre el fondo en oscuro. */
+:root { --marker: #C21BB5; --on-marker: #FFFFFF; }
+html[data-theme="dark"] { --marker: #F06AE6; --on-marker: #2A0626; }
 
 body { margin: 0; background: var(--background); }
 .mn { height: 100vh; display: grid; grid-template-rows: auto 1fr; background: var(--wash); overflow: hidden; }

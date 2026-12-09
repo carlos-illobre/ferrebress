@@ -66,7 +66,7 @@
       var units = items.reduce(function (a, f) { return a + openUnits(f); }, 0);
       $("[data-sum]").innerHTML = items.length ? "<b>" + units + "</b> un. para reclamar" : "";
       if (!OPEN.length || !totalOpen) {
-        wrap.innerHTML = '<div class="card"><div class="empty"><div class="badge">' + FB.icon("shield-alert", "icon-xl") + '</div><div class="t-section">No hay nada fallado</div><p>Llega al devolverlo un cliente, al recibirlo roto o con «Sacar N» · Fallado.</p></div></div>';
+        wrap.innerHTML = '<div class="card"><div class="empty"><div class="badge">' + FB.icon("shield-alert", "icon-xl") + '</div><div class="t-section">No hay nada fallado <button class="help-q" data-help="Llega al devolverlo un cliente, al recibirlo roto o con «Sacar N» · Fallado." aria-label="Por qué está vacía">?</button></div></div></div>';
         $("[data-rowbar]").innerHTML = ""; return;
       }
       if (!items.length) { wrap.innerHTML = noMatch(); return; }

@@ -80,7 +80,7 @@
   function renderList() {
     var l = $("[data-list]");
     if (!ITEMS.length) {
-      l.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("scan-barcode", "icon-xl") + '</div><div class="t-section">Este sector no tiene productos todavía</div><p>Empezá escaneando o buscando lo que hay en el estante: lo que cuentes queda en ' + sec.name + ".</p></div>" + foundHtml();
+      l.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("scan-barcode", "icon-xl") + '</div><div class="t-section">Este sector no tiene productos todavía <button class="help-q" data-help="Empezá escaneando o buscando lo que hay en el estante: lo que cuentes queda en ' + sec.name + '." aria-label="Por qué está vacía">?</button></div></div>' + foundHtml();
       wireList(l); return;
     }
     var todo = ITEMS.filter(function (p) { return p.counted == null && matches(p); }), doneL = ITEMS.filter(function (p) { return p.counted != null && matches(p); });
@@ -88,7 +88,7 @@
     l.innerHTML = (todo.length ? '<div class="cn-group"><div class="cn-group-head"><span class="t-section">Falta contar</span><span class="count">' + todo.length + "</span></div>" + todo.map(rowHtml).join("") + "</div>" : "") +
       (other.length ? '<div class="cn-group"><div class="cn-group-head"><span class="t-section">De otro sector</span><button class="help-q" data-help="Si está en este estante, se pasa acá al contarlo.">?</button></div>' + other.map(function (p) { var e = ELSEWHERE[p.id]; return '<div class="cn-row" data-row data-other="' + p.id + '" tabindex="-1">' + D.thumb(p) + '<div class="cn-name"><div class="t-row">' + FB.esc(p.desc) + '</div><div class="t-detail">' + FB.esc(p.code) + '</div></div><div class="cn-count"><span class="pill outline">' + FB.icon("pin", "icon-s") + D.sector(e.from).name + "</span></div></div>"; }).join("") + "</div>" : "") +
       (doneL.length ? '<div class="cn-group"><div class="cn-group-head"><span class="t-section">Contados</span><span class="count pine">' + doneL.length + "</span></div>" + doneL.map(rowHtml).join("") + "</div>" : "") +
-      (!todo.length && !doneL.length && !other.length ? '<div class="empty" style="padding:24px"><div class="t-section">Ningún producto con «' + FB.esc(S.text) + '»</div><p>Escanealo: si su código no es de ningún producto, se anota como «Encontrado sin producto».</p></div>' : "") + foundHtml();
+      (!todo.length && !doneL.length && !other.length ? '<div class="empty" style="padding:24px"><div class="t-section">Ningún producto con «' + FB.esc(S.text) + '» <button class="help-q" data-help="Escanealo: si su código no es de ningún producto, se anota como «Encontrado sin producto»." aria-label="Por qué está vacía">?</button></div></div>' : "") + foundHtml();
     ITEMS.forEach(function (p) { delete p.fresh; });
     wireList(l);
   }
@@ -193,7 +193,7 @@
      se sigue trabajando con la que hay. Estado de la maqueta: ?copy=old */
   function copyNotice() {
     if (new URLSearchParams(location.search).get("copy") !== "old") return "";
-    return '<div class="notice urgent" data-copy-old style="margin-bottom:12px;align-items:center">' + FB.icon("database", "icon") + '<span class="grow">Copia del jueves 3</span>' +
+    return '<div class="notice urgent" data-copy-old style="margin-bottom:12px;align-items:center">' + FB.icon("database", "icon") + '<span class="grow">Copia del 03/12</span>' +
       '<button class="help-q" data-help="Pasaron más de 3 días sin ponerse al día por Wi-Fi. Podés seguir trabajando con la que hay." data-help-title="La copia" aria-label="Por qué avisa">?</button>' +
       '<button class="btn sm' + (FB.offline() ? " is-offline-dim" : "") + '" data-copy-update' + (FB.offline() ? ' title="Necesita conexión"' : "") + '>Ponerla al día con datos · 1,2 MB</button></div>';
   }

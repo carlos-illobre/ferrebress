@@ -181,7 +181,7 @@
   function savedOffline() {
     var c = S.saved;
     var f = function (l, v) { return '<div class="fig"><span>' + l + '</span><span class="v">' + v + "</span></div>"; };
-    return '<div class="saved-head"><span class="badge">' + FB.icon("cloud-off", "icon-l") + '</span><div><h2>Cerraste la caja · <span class="pill urgent">' + FB.icon("cloud-off", "icon-s") + 'Sin mandar</span></h2><p>Hoy, martes 8, ' + CUT + " · cerró " + c.who + " · cubre desde " + c.from + '</p></div><span class="spacer"></span>' +
+    return '<div class="saved-head"><span class="badge">' + FB.icon("cloud-off", "icon-l") + '</span><div><h2>Cerraste la caja · <span class="pill urgent">' + FB.icon("cloud-off", "icon-s") + 'Sin mandar</span></h2><p>Hoy, ' + CUT + " · cerró " + c.who + " · cubre desde " + c.from + '</p></div><span class="spacer"></span>' +
       '<button class="btn btn-dark" data-act="back" data-key="C">' + FB.icon("banknote", "icon-s") + "Volver a la caja</button></div>" +
       '<div class="notice" style="margin:16px 0;max-width:760px">' + FB.icon("wifi-off", "icon") + '<span class="grow"><b>Lo esperado y la diferencia se ven cuando vuelva la conexión.</b> El cierre sale solo; al llegar queda su resumen y te avisa. Si otra persona cerró esta caja antes, vale la primera que llegó.</span></div>' +
       '<div class="card" style="max-width:560px"><div class="card-body figs save-list">' +
@@ -195,7 +195,7 @@
     var c = S.saved;
     if (c.unsent) return savedOffline();
     var people = C.BY_PERSON;
-    return '<div class="saved-head"><span class="badge">' + FB.icon("circle-check", "icon-l") + '</span><div><h2>Cerraste la caja</h2><p>Hoy, martes 8, ' + CUT + " · cerró " + c.who + " · cubre desde " + c.from + '</p></div><span class="spacer"></span>' +
+    return '<div class="saved-head"><span class="badge">' + FB.icon("circle-check", "icon-l") + '</span><div><h2>Cerraste la caja</h2><p>Hoy, ' + CUT + " · cerró " + c.who + " · cubre desde " + c.from + '</p></div><span class="spacer"></span>' +
       '<button class="btn" data-act="send" data-key="W">' + FB.icon("message-circle", "icon-s") + 'Enviar por WhatsApp</button><button class="btn btn-dark" data-act="back" data-key="C">' + FB.icon("banknote", "icon-s") + "Volver a la caja</button></div>" +
       C.closingHtml(c, { groups: C.groups(C.MOVS), elec: C.ELEC, other: C.OTHER, people: people, pending: C.PENDING_REFUNDS.filter(function (p, i) { return !S.ticks[i]; }), voided: C.MOVS.filter(function (x) { return x.voided; }).length, layout: "page" });
   }

@@ -64,7 +64,7 @@
 .composer { display: flex; gap: 8px; align-items: flex-end; }
 .composer textarea { flex: 1; min-height: 48px; max-height: 120px; resize: none; }
 .composer .btn { flex: none; width: 52px; height: 48px; padding: 0; }
-.composer-help { font-size: 12.5px; color: var(--text-3); font-weight: 600; margin-top: 4px; }
+.composer > .help-q { align-self: center; flex: none; }
 .state-pick { display: grid; gap: 8px; }
 .state-pick label { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; min-height: 56px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid var(--border); }
 .state-pick label:has(input:checked) { border-color: var(--pine); background: var(--pine-soft); }

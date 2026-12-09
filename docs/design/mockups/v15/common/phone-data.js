@@ -40,8 +40,8 @@
 
   function d(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function daysAgo(s) { return Math.round((TODAY - d(s)) / 86400000); }
-  function short(s) { var x = d(s); return x.getDate() + "/" + (x.getMonth() + 1); }
-  function long(s) { var x = d(s); return x.getDate() + "/" + (x.getMonth() + 1) + "/" + x.getFullYear(); }
+  function short(s) { var x = d(s); return String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0"); }
+  function long(s) { var x = d(s); return String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0") + "/" + x.getFullYear(); }
   function ago(s) { var n = daysAgo(s); return n === 0 ? "hoy" : n === 1 ? "ayer" : "hace " + n + " días"; }
   function pct(n) { return String(Math.round(n * 100) / 100).replace(".", ","); }
 
@@ -73,21 +73,21 @@
   // status: applied | waiting | unreadable | question | reading | discarded | applying
   var LISTS = [
     { id: "bul-1205", sid: "bul", date: "2026-12-05", status: "waiting", file: "Bulonera Centro - Lista 05-12-2026.xlsx", kind: "full", by: "Lucía Ferreyra", at: "Hoy 9:12", reader: "Bulonera · planilla 2025", rows: 1240 },
-    { id: "bul-1104", sid: "bul", date: "2026-11-04", status: "applied", file: "Bulonera Centro - Lista 04-11-2026.xlsx", kind: "full", by: "Lucía Ferreyra", at: "4/11 10:20", appliedBy: "Lucía Ferreyra", appliedAt: "4/11 10:24", kept: true },
-    { id: "bul-1002", sid: "bul", date: "2026-10-02", status: "applied", file: "Bulonera Centro - Lista 02-10-2026.xlsx", kind: "full", by: "Marcos Paz", at: "2/10 16:02", appliedBy: "Marcos Paz", appliedAt: "2/10 16:05", kept: false },
-    { id: "bul-0918", sid: "bul", date: "2026-09-18", status: "discarded", file: "BC precios sept.xlsx", kind: "changes", by: "Marcos Paz", at: "18/9 11:40", discardedBy: "Lucía Ferreyra", discardedAt: "18/9 12:01", kept: false },
+    { id: "bul-1104", sid: "bul", date: "2026-11-04", status: "applied", file: "Bulonera Centro - Lista 04-11-2026.xlsx", kind: "full", by: "Lucía Ferreyra", at: "04/11 10:20", appliedBy: "Lucía Ferreyra", appliedAt: "04/11 10:24", kept: true },
+    { id: "bul-1002", sid: "bul", date: "2026-10-02", status: "applied", file: "Bulonera Centro - Lista 02-10-2026.xlsx", kind: "full", by: "Marcos Paz", at: "02/10 16:02", appliedBy: "Marcos Paz", appliedAt: "02/10 16:05", kept: false },
+    { id: "bul-0918", sid: "bul", date: "2026-09-18", status: "discarded", file: "BC precios sept.xlsx", kind: "changes", by: "Marcos Paz", at: "18/09 11:40", discardedBy: "Lucía Ferreyra", discardedAt: "18/09 12:01", kept: false },
     { id: "ace-1120", sid: "ace", date: "2026-11-20", status: "applied", file: "LISTA ACEROS LITORAL NOV.xlsx", kind: "full", by: "Lucía Ferreyra", at: "21/11 9:30", appliedBy: "Lucía Ferreyra", appliedAt: "21/11 9:33", kept: true },
-    { id: "ace-0805", sid: "ace", date: "2026-08-05", status: "applied", file: "LISTA ACEROS LITORAL AGO.xlsx", kind: "full", by: "Marcos Paz", at: "6/8 8:50", appliedBy: "Marcos Paz", appliedAt: "6/8 8:52", kept: false },
-    { id: "dis-1201", sid: "dis", date: "2026-12-01", status: "unreadable", file: "norte_dic.pdf", kind: "full", by: "Lucía Ferreyra", at: "1/12 15:10", reason: "Es un PDF con dos columnas de precio y la IA alcanzó el tope de este mes", kept: true, noAi: true },
-    { id: "dis-0710", sid: "dis", date: "2026-07-10", status: "applied", file: "Norte julio.xlsx", kind: "full", by: "Marcos Paz", at: "10/7 9:00", appliedBy: "Marcos Paz", appliedAt: "10/7 9:04", kept: true },
+    { id: "ace-0805", sid: "ace", date: "2026-08-05", status: "applied", file: "LISTA ACEROS LITORAL AGO.xlsx", kind: "full", by: "Marcos Paz", at: "06/08 8:50", appliedBy: "Marcos Paz", appliedAt: "06/08 8:52", kept: false },
+    { id: "dis-1201", sid: "dis", date: "2026-12-01", status: "unreadable", file: "norte_dic.pdf", kind: "full", by: "Lucía Ferreyra", at: "01/12 15:10", reason: "Es un PDF con dos columnas de precio y la IA alcanzó el tope de este mes", kept: true, noAi: true },
+    { id: "dis-0710", sid: "dis", date: "2026-07-10", status: "applied", file: "Norte julio.xlsx", kind: "full", by: "Marcos Paz", at: "10/07 9:00", appliedBy: "Marcos Paz", appliedAt: "10/07 9:04", kept: true },
     { id: "ele-1128", sid: "ele", date: "2026-11-28", status: "applied", file: "moreno_precios.csv", kind: "full", by: "Tomás Rivas", at: "28/11 18:05", appliedBy: "Lucía Ferreyra", appliedAt: "29/11 8:40", kept: true },
     { id: "her-1207", sid: "her", date: "2026-12-07", status: "question", file: "Herrajes Oeste dic 26.xlsx", kind: "full", by: "Lucía Ferreyra", at: "Ayer 17:48", kept: true, rows: 486 },
     { id: "her-1030", sid: "her", date: "2026-10-30", status: "applied", file: "Herrajes Oeste oct.xlsx", kind: "full", by: "Lucía Ferreyra", at: "30/10 11:15", appliedBy: "Lucía Ferreyra", appliedAt: "30/10 11:20", kept: true, generated: true },
-    { id: "imp-1202", sid: "imp", date: "2026-12-02", status: "applied", file: "Delta USD 02-12.pdf", kind: "full", by: "Lucía Ferreyra", at: "2/12 10:00", appliedBy: "Lucía Ferreyra", appliedAt: "2/12 10:03", kept: true },
-    { id: "pin-1101", sid: "pin", date: "2026-11-01", status: "applied", file: "Ribera noviembre.xlsx", kind: "full", by: "Marcos Paz", at: "1/11 9:15", appliedBy: "Marcos Paz", appliedAt: "1/11 9:17", kept: true },
-    { id: "pin-1206", sid: "pin", date: "2026-12-06", status: "waiting", file: "Ribera ofertas diciembre.xlsx", kind: "changes", by: "Lucía Ferreyra", at: "6/12 12:30", kept: true, rows: 38, generated: true, newReader: true },
+    { id: "imp-1202", sid: "imp", date: "2026-12-02", status: "applied", file: "Delta USD 02-12.pdf", kind: "full", by: "Lucía Ferreyra", at: "02/12 10:00", appliedBy: "Lucía Ferreyra", appliedAt: "02/12 10:03", kept: true },
+    { id: "pin-1101", sid: "pin", date: "2026-11-01", status: "applied", file: "Ribera noviembre.xlsx", kind: "full", by: "Marcos Paz", at: "01/11 9:15", appliedBy: "Marcos Paz", appliedAt: "01/11 9:17", kept: true },
+    { id: "pin-1206", sid: "pin", date: "2026-12-06", status: "waiting", file: "Ribera ofertas diciembre.xlsx", kind: "changes", by: "Lucía Ferreyra", at: "06/12 12:30", kept: true, rows: 38, generated: true, newReader: true },
     { id: "own-1015", sid: "own", date: "2026-10-15", status: "applied", file: "Lista propia.xlsx", kind: "full", by: "Lucía Ferreyra", at: "15/10 19:02", appliedBy: "Lucía Ferreyra", appliedAt: "15/10 19:03", kept: true },
-    { id: "fsu-0702", sid: "fsu", date: "2026-07-02", status: "applied", file: "sur julio.xlsx", kind: "full", by: "Marcos Paz", at: "2/7 9:00", appliedBy: "Marcos Paz", appliedAt: "2/7 9:01", kept: false }
+    { id: "fsu-0702", sid: "fsu", date: "2026-07-02", status: "applied", file: "sur julio.xlsx", kind: "full", by: "Marcos Paz", at: "02/07 9:00", appliedBy: "Marcos Paz", appliedAt: "02/07 9:01", kept: false }
   ];
   function listsOf(sid) { return LISTS.filter(function (l) { return l.sid === sid; }).sort(function (a, b) { return a.date < b.date ? 1 : -1; }); }
   function lastApplied(sid) { return listsOf(sid).filter(function (l) { return l.status === "applied"; })[0] || null; }

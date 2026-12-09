@@ -132,7 +132,8 @@
     if (s.returned.some(function (x) { return x; }) && !s.exchanged) m.push('<span class="pill">Con devolución</span>');
     if (s.exchanged) m.push('<span class="pill">Con cambio</span>');
     if (s.refunds.some(function (r) { return !r.done; })) m.push('<span class="pill urgent">' + FB.icon("triangle-alert", "icon-s") + "Reintegro sin hacer</span>");
-    if (s.unsent) m.push('<span class="pill outline">' + FB.icon("cloud-upload", "icon-s") + "Sin mandar</span>");
+    if (s.unsent) m.push(FB.unsentPill());
+    if (s.review) m.push(FB.reviewPill());
     if (s.day === "older" && s.daysAgo > 15) m.push('<span class="pill urgent">Pasó el plazo de cambios</span>');
     return m.join("");
   }
@@ -200,6 +201,7 @@
       notices.push('<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>Reintegro de ' + FB.money(r.amount) + " por " + METHOD[r.m][0] + "</b>: falta hacerlo afuera." + ' <button class="help-q" data-help="' + (r.m === "transfer" ? "Hacé la transferencia" : "Anulá en el posnet") + ' y marcalo hecho. Mientras no tenga el tilde, sale en el cierre de caja." data-help-title="El reintegro">?</button><div class="actions"><button class="btn sm" data-act="refund-done" data-i="' + i + '" data-key="M">' + FB.icon("check", "icon-s") + "Marcar hecho</button></div></div></div>");
     });
     if (s.day === "older" && s.daysAgo > 15) notices.push('<div class="notice urgent">' + FB.icon("clock", "icon") + '<span class="grow">Pasaron ' + s.daysAgo + " días: solo lo fallado, hasta el 20/05/2027.</span>" + '<button class="help-q" data-help="El plazo de cambios es de 15 días. Pasado ese plazo, solo se acepta lo fallado, dentro de la garantía." data-help-title="Fuera de plazo">?</button></div>');
+    if (s.review) notices.push('<div class="notice urgent">' + FB.icon("hourglass", "icon") + '<span class="grow"><b>En revisión</b>: no se puede cambiar hasta que la acepten o la rechacen.</span><button class="help-q" data-help="La hiciste sin conexión y, al llegar, quedó para que la revise un Administrador en Anomalías. Si la rechaza, te avisa." data-help-title="En revisión">?</button></div>');
     if (s.unsent) notices.push('<div class="notice">' + FB.icon("cloud-upload", "icon") + '<span class="grow"><b>Sin mandar</b></span><button class="help-q" data-help="La hiciste sin conexión. Sale sola cuando vuelva internet, y ahí se factura." data-help-title="Sin mandar">?</button></div>');
 
     var lines = s.lines.map(function (l, i) {
@@ -220,7 +222,7 @@
     // Las acciones, cada una con su permiso (R12.5); lo anulado no se toca (R13.6)
     var acts = [];
     acts.push('<button class="btn sm btn-soft" data-act="invoice" data-key="F"' + (off ? " disabled" : "") + ">" + FB.icon("send", "icon-s") + "Mandar la factura</button>");
-    if (!s.voided) {
+    if (!s.voided && !s.review) {
       var exch = canVoid(s), ret = FB.can("registerReturns");
       if (exch || ret) acts.push('<button class="btn sm btn-soft" data-act="return" data-key="C">' + FB.icon("undo-2", "icon-s") + (exch && ret ? "Cambiar o devolver" : exch ? "Cambiar" : "Devolver") + "</button>");
       if (exch) {
@@ -360,9 +362,9 @@
   }
 
   /* ---------------- Día, actualizar, buscar ---------------- */
-  function dayLabel() { return DAY === "yesterday" ? "Ayer, lunes 7/12" : "Hoy, martes 8/12"; }
+  function dayLabel() { return DAY === "yesterday" ? "Ayer, 07/12" : "Hoy, 08/12"; }
   function openDay(anchor) {
-    var days = [["today", "Hoy", "martes 8/12"], ["yesterday", "Ayer", "lunes 7/12"], ["d6", "Domingo 6/12", "cerrado"], ["d5", "Sábado 5/12", ""], ["d4", "Viernes 4/12", ""]];
+    var days = [["today", "Hoy", "08/12"], ["yesterday", "Ayer", "07/12"], ["d6", "06/12", "cerrado"], ["d5", "05/12", ""], ["d4", "04/12", ""]];
     var html = '<div style="width:300px"><div class="menu-list">' + days.map(function (x, i) {
       return '<button class="menu-item' + (x[2] === "cerrado" ? " is-disabled" : "") + '" data-d="' + x[0] + '" data-menu-key="' + (i + 1) + '">' + FB.icon("calendar", "icon") + '<span class="grow">' + x[1] + (x[2] ? '<span class="t-detail" style="display:block">' + (x[2] === "cerrado" ? "El local estuvo cerrado: no hay ventas" : x[2]) + "</span>" : "") + "</span>" + ((DAY === x[0]) ? FB.icon("check", "icon-s") : "") + "</button>";
     }).join("") + '</div><div class="menu-sep"></div><div class="pad"><div class="field"><label for="ts-date">Otro día</label><input id="ts-date" class="input" type="date" value="2026-12-08" max="2026-12-08"></div></div></div>';
@@ -382,6 +384,8 @@
     FB = window.FB;
     DATA = build();
     if (FB.offline() && FB.state.conn !== "nowork") { DATA.today.unshift({ id: "u1", day: "today", date: "08/12", daysAgo: 0, time: "12:52", who: FB.person().name, client: null, lines: [L("Cinta de teflón 3/4\" × 10 m", "Sellador · SE-T34", 2, 1500)], adj: [], methods: [{ m: "cash", amount: 3000 }], inv: { type: "B", number: "", status: "pendiente" }, unsent: true, returned: [0], events: [], refunds: [], total: 3000 }); S.asof = "11:32"; }
+    // 15 · R10.5: una venta hecha sin conexión que espera que la acepten o la rechacen («Hecho sin conexión», 06): se ve «En revisión» y no se cambia
+    if (Q.get("review") === "yes" && !FB.offline()) DATA.today.unshift({ id: "r1", day: "today", date: "08/12", daysAgo: 0, time: "12:44", who: FB.person().name, client: null, lines: [L("Cinta de teflón 3/4\" × 10 m", "Sellador · SE-T34", 4, 1500)], adj: [], methods: [{ m: "cash", amount: 6000 }], inv: { type: "B", number: "", status: "pendiente" }, review: true, offlineMade: true, returned: [0], events: [], refunds: [], total: 6000 });
     FB.$("[data-day-label]").textContent = dayLabel();
     FB.$("[data-asof]").textContent = FB.offline() ? "Lo de los demás, de las " + S.asof : "Al " + S.asof;
     if (!canSearch()) FB.$("[data-search]").remove();
@@ -402,6 +406,7 @@
       if (b.dataset.act === "nosale" && !b.disabled) window.RETURNS.open({ noSale: true, onDone: renderAll });
     });
     FB.addState({ id: "day", label: "Ventas del día", value: DAY, options: [["today", "Hoy, con ventas"], ["yesterday", "Ayer (caja cerrada)"], ["empty", "Todavía no hay ventas"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("day", v); location.href = u.toString(); } });
+    FB.addState({ id: "review", label: "Lo hecho sin conexión", value: Q.get("review") || "no", options: [["no", "Todo aceptado"], ["yes", "Una venta «En revisión»"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("review", v); location.href = u.toString(); } });
     FB.on(function () { location.reload(); });
     renderAll();
     if (Q.get("open") === "return") setTimeout(function () { window.RETURNS.open({ sale: find("s4"), onDone: renderAll }); }, 300);

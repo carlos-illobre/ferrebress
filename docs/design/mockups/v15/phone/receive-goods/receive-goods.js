@@ -156,7 +156,7 @@
         '<div class="acc-line"><span>Otros impuestos y percepciones</span><span class="v"><input class="input num rg-money" inputmode="decimal" data-money="other" value="' + (S.other ? FB.thousands(S.other) : "") + '" placeholder="0"></span></div>' +
         '<div class="acc-line tot"><span>Total del comprobante</span><span class="v"><input class="input num rg-money" inputmode="decimal" data-money="typedTotal" value="' + (S.typedTotal != null ? FB.thousands(S.typedTotal) : "") + '" placeholder="' + FB.thousands(computed()) + '"></span></div></div>' +
         (S.disc ? '<p class="quieter" style="margin:0">Descuento repartido: ' + String(Math.round(S.disc / net() * 1000) / 10).replace(".", ",") + ' % <button class="help-q" data-help="Cada precio se compara con la lista con el descuento repartido; lo ves en cada renglón." data-help-title="Descuento">?</button></p>' : "") +
-        (S.typedTotal != null && Math.abs(diff) >= 1 ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>El total no da por ' + FB.money(Math.abs(diff)) + '</b></div><button class="help-q" data-help="' + "El comprobante dice " + FB.money(S.typedTotal) + " y los renglones suman " + FB.money(computed()) + ". Revisá precios y cantidades; si está bien, se confirma igual y se guarda la diferencia." + '" data-help-title="El total no da">?</button></div>' : "") + "</section>";
+        (S.typedTotal != null && Math.abs(diff) >= 1 ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>El total no da por ' + FB.money(Math.abs(diff), { decimals: 2 }) + '</b></div><button class="help-q" data-help="' + "El comprobante dice " + FB.money(S.typedTotal, { decimals: 2 }) + " y los renglones suman " + FB.money(computed(), { decimals: 2 }) + ". Revisá precios y cantidades; si está bien, se confirma igual y se guarda la diferencia." + '" data-help-title="El total no da">?</button></div>' : "") + "</section>";
     }
     return html;
   }
@@ -342,7 +342,7 @@
   function total() { return S.typedTotal != null ? S.typedTotal : computed(); }
   function confirmLabel() {
     var m = summary(), debt = S.doc !== "R" && S.doc !== "N";
-    return FIX ? "Corregir la compra" : off() ? "Guardar en este dispositivo" : debt && costs() ? "Recibir · suma " + FB.money(total()) + " a la deuda" : "Recibir " + m.recv.length + (m.recv.length === 1 ? " producto" : " productos");
+    return FIX ? "Corregir la compra" : off() ? "Guardar en este dispositivo" : debt && costs() ? "Recibir · suma " + FB.money(total(), { decimals: 2 }) + " a la deuda" : "Recibir " + m.recv.length + (m.recv.length === 1 ? " producto" : " productos");
   }
   function confirmStep() {
     var m = summary(), debt = S.doc !== "R" && S.doc !== "N", block = blockOf();
@@ -355,11 +355,11 @@
       return '<button class="st-row" data-to="' + r[3] + '"><span class="tile ' + (r[4] ? "danger" : "muted") + '">' + FB.icon(r[0], "icon") + '</span><span class="lbl"><span class="t-row" style="display:block;color:var(--ink)">' + r[1] + '</span><span class="t-detail">' + r[2] + "</span></span>" + FB.icon("chevron-right", "icon-s chev") + "</button>";
     }).join("") + "</div></section>";
     html += '<section class="card rg-card"><dl class="facts"><dt>Proveedor</dt><dd>' + FB.esc(supOf().name) + "</dd><dt>Comprobante</dt><dd>" + docName() + (S.number && S.doc !== "N" ? '<br><span class="num t-detail">' + S.number + "</span>" : "") + "</dd>" +
-      (debt && costs() && !FIX ? '<dt>Suma a la deuda</dt><dd class="num rg-debt">' + FB.money(total()) + "</dd>" : "") + "</dl>" +
-      (S.typedTotal != null && Math.abs(S.typedTotal - computed()) >= 1 && costs() && debt ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow">El total no da por ' + FB.money(Math.abs(S.typedTotal - computed())) + ": se guarda la diferencia.</div></div>" : "") + "</section>";
+      (debt && costs() && !FIX ? '<dt>Suma a la deuda</dt><dd class="num rg-debt">' + FB.money(total(), { decimals: 2 }) + "</dd>" : "") + "</dl>" +
+      (S.typedTotal != null && Math.abs(S.typedTotal - computed()) >= 1 && costs() && debt ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow">El total no da por ' + FB.money(Math.abs(S.typedTotal - computed()), { decimals: 2 }) + ": se guarda la diferencia.</div></div>" : "") + "</section>";
     if (FIX) {
       var ch = S.lines.filter(function (l) { return l.was != null && num(l.got) !== l.was; });
-      html += '<div class="notice info">' + FB.icon("info", "icon") + '<div class="grow"><b>Lo que cambia</b><br>' + (ch.length ? ch.map(function (l) { var p = P(l), d = num(l.got) - l.was; return FB.esc(p.desc) + ": stock " + (d > 0 ? "+" : "") + fmtQ(d) + " " + p.unit; }).join("<br>") : "Nada en el stock.") + (costs() ? "<br>Deuda: " + FB.money(computed()) + " (era " + FB.money(FIX.total) + ")" : "") + "</div></div>";
+      html += '<div class="notice info">' + FB.icon("info", "icon") + '<div class="grow"><b>Lo que cambia</b><br>' + (ch.length ? ch.map(function (l) { var p = P(l), d = num(l.got) - l.was; return FB.esc(p.desc) + ": stock " + (d > 0 ? "+" : "") + fmtQ(d) + " " + p.unit; }).join("<br>") : "Nada en el stock.") + (costs() ? "<br>Deuda: " + FB.money(computed(), { decimals: 2 }) + " (era " + FB.money(FIX.total, { decimals: 2 }) + ")" : "") + "</div></div>";
     }
     if (off()) html += '<div class="notice">' + FB.icon("wifi-off", "icon") + '<div class="grow">Sin conexión · sale sola al volver</div><button class="help-q" data-help="Queda guardada en este celular y se manda sola cuando vuelve la conexión." data-help-title="Sin conexión">?</button></div>';
     if (S.err) html += '<div class="notice error">' + FB.icon("circle-x", "icon") + '<div class="grow">No se pudo confirmar: se cortó la conexión con el servidor. <b>No se movió nada</b> y lo cargado sigue acá.<div class="actions"><button class="btn sm" data-act="retry">Reintentar</button></div></div></div>';

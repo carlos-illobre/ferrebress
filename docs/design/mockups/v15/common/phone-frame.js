@@ -112,18 +112,18 @@
   })();
 
   /* ---------------- El menú (00 · R1.1, R1.2) ----------------
-     En el celular las cinco partes van abajo (Vender · Catálogo · Depósito · Negocio · Más; Caja y Cierres, pestañas de Vender); Más es una hoja con una sola lista, sin grupos, en el
-     mismo orden, y adentro el menú de la persona (R1.10). */
+     En el celular las cinco partes van abajo (Vender · Catálogo · Depósito · Negocio · Más). Caja es una pestaña de Vender,
+     fija al lado de Vender (nunca va a «Más» de la tira, R1.11), y Cierres está dentro de Caja. Más es una hoja con una sola
+     lista, sin grupos, en el mismo orden, y adentro el menú de la persona (R1.10). */
   var PARTS = [
     { id: "sell", name: "Vender", icon: "shopping-cart", tabs: [
       { id: "sale", name: "Vender", perm: "sell" },
+      // 00 · R1.1: Caja, pestaña de Vender, siempre al lado de Vender; Cierres se abre desde Caja
+      { id: "cash-register", name: "Caja", perm: ["closeRegister", "moveCash", "viewClosings", "adjustRegister"], fixed: true },
       { id: "today-sales", name: "Ventas del día", perm: "sell" },
       { id: "quotes", name: "Presupuestos", perm: "sell" },
-      { id: "customer-orders", name: "Pedidos de clientes", perm: "sell" },
-      // 00 · R1.1: en el menú de cinco partes, Caja y Cierres son pestañas de Vender
-      { id: "cash-register", name: "Caja", perm: ["closeRegister", "moveCash", "viewClosings", "adjustRegister"] },
-      { id: "register-closings", name: "Cierres", perm: ["viewClosings", "adjustRegister"] }] },
-    { id: "catalog", name: "Catálogo", icon: "tags", tabs: [
+      { id: "customer-orders", name: "Pedidos de clientes", perm: "sell" }] },
+    { id: "catalog", name: "Catálogo", icon: "tags", countOf: ["duplicates"], tabs: [
       { id: "products", name: "Productos" },
       { id: "price-lists", name: "Listas" },
       { id: "duplicates", name: "Duplicados", perm: "mergeProducts" },
@@ -145,7 +145,7 @@
       { id: "customers", name: "Clientes" },
       { id: "suppliers-debt", name: "Proveedores" },
       { id: "not-sold", name: "Lo que no se vendió", perm: "notSold" }] },
-    { id: "more", name: "Más", icon: "menu", countOf: ["administration", "tickets"], options: [
+    { id: "more", name: "Más", icon: "menu", countOf: ["administration"], options: [   // 00 · R1.9: solo las anomalías abiertas
       { id: "processes", name: "Procesos", icon: "workflow", perm: ["viewProcesses", "drawProcesses"] },
       { id: "tickets", name: "Mejoras y errores", icon: "bug", countOf: ["tickets", "all-tickets"], tabs: [
         { id: "tickets", name: "Mis avisos" },
@@ -171,7 +171,7 @@
   function optionVisible(o) { return can(o.perm) && tabsVisible(o.tabs); }
   function partVisible(p) { return can(p.perm) && (p.options ? p.options.some(optionVisible) : tabsVisible(p.tabs)); }
   function optionCount(o) { return optionVisible(o) ? (o.countOf ? sumOf(o.countOf) : countOf(o.id)) : 0; }
-  function partCount(p) { return p.options ? p.options.reduce(function (a, o) { return a + optionCount(o); }, 0) : sumOf(p.countOf); }
+  function partCount(p) { return p.countOf ? sumOf(p.countOf) : p.options ? p.options.reduce(function (a, o) { return a + optionCount(o); }, 0) : 0; }
   function setCount(id, n) {
     COUNTS[id] = Object.assign(COUNTS[id] || {}, { n: n });
     $$(".nav-part").forEach(function (b) {
@@ -224,7 +224,7 @@
   Object.keys(PEOPLE).forEach(function (k) { var p = PEOPLE[k]; p.has = p.perms === "*" ? null : closure(p.perms); });
 
   /* ---------------- El estado de la maqueta ---------------- */
-  var DEFAULTS = { persona: "admin", conn: "online", link: "direct", notice: "none", env: "prod", ask: "none", camera: "ok" };
+  var DEFAULTS = { persona: "admin", conn: "online", link: "direct", probe: "fail", notice: "none", env: "prod", ask: "none", camera: "ok" };
   var KEY = "fb-v15-phone-state";
   var state = {};
   function loadState() {
@@ -234,7 +234,7 @@
     Object.keys(DEFAULTS).forEach(function (k) { state[k] = q.get(k) || saved[k] || DEFAULTS[k]; });
     state.notice = q.get("notice") || "none"; // los avisos y los pedidos de la computadora no se arrastran
     state.ask = q.get("ask") || "none";
-    if (["persona", "conn", "link", "env", "camera"].some(function (k) { return q.get(k); })) saveState();
+    if (["persona", "conn", "link", "probe", "env", "camera"].some(function (k) { return q.get(k); })) saveState();
   }
   function saveState() {
     try { var s = Object.assign({}, state); delete s.notice; delete s.ask; sessionStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* sin almacenamiento */ }
@@ -269,14 +269,15 @@
     return list.some(function (x) { x = permId(x.trim()); if (p.perms === "*") return SUPER_ONLY.indexOf(x) < 0; return !!p.has[x]; });
   }
   function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p || 10); } catch (e) { /* nada */ } }
-  function offline() { return state.conn === "offline" || state.conn === "red" || state.conn === "nowork"; }
+  function offline() { return state.conn === "offline" || state.conn === "red" || state.conn === "limit" || state.conn === "nowork"; }
   var READY = window.FB_READY || [];
 
   /* ---------------- Navegar ----------------
      data-go="<id>" lleva a ../<id>/index.html (con data-query="p=hammer", a ../<id>/index.html?p=hammer). Entrar en algo (una ficha, un conteo) desliza desde la
      derecha; cambiar de parte o de pestaña es un fundido; volver, al revés. */
+  var INNER = { "register-closings": { name: "Cierres", part: "sell" } };   // pantallas que no son pestañas: se abren desde otra
   function titleOf(id) {
-    var found = id;
+    var found = INNER[id] ? INNER[id].name : id;
     PARTS.forEach(function (p) {
       (p.tabs || []).forEach(function (t) { if (t.id === id) found = t.name; });
       (p.options || []).forEach(function (o) { if (o.id === id) found = o.name; (o.tabs || []).forEach(function (t) { if (t.id === id) found = t.name; }); });
@@ -284,7 +285,7 @@
     return found;
   }
   function partOf(id) {
-    var found = null;
+    var found = INNER[id] ? INNER[id].part : null;
     PARTS.forEach(function (p) {
       (p.tabs || []).forEach(function (t) { if (t.id === id) found = p.id; });
       (p.options || []).forEach(function (o) { if (o.id === id) found = p.id; (o.tabs || []).forEach(function (t) { if (t.id === id) found = p.id; }); });
@@ -572,6 +573,9 @@
       if (w <= avail) { keep = k; break; }
     }
     if (!keep) keep = 1;
+    // Caja no va nunca a «Más» (R1.1, R1.11): la tira deja visibles por lo menos hasta ella
+    var fixedAt = all.map(function (t) { return t.dataset.go; }).indexOf("cash-register");
+    if (fixedAt >= 0 && keep < fixedAt + 1) keep = fixedAt + 1;
     var hidden = all.slice(keep);
     hidden.forEach(function (t) { t.hidden = true; });
     var mb = moreBtn(hidden);
@@ -668,38 +672,51 @@
     sending: { dot: "urgent", text: "Enviando…", pending: 2, spin: true },
     offline: { dot: "urgent", text: "Sin conexión · 2 por enviar", short: "Sin conexión · 2", pending: 2 },
     red: { dot: "error", text: "Sin conexión · 3 por enviar", short: "Sin conexión · 3", pending: 3, red: true },
+    limit: { dot: "error", text: "Sin conexión · 3 por enviar", short: "Sin conexión · 3", pending: 3, red: true, limit: true },   // 15 · R4.4
     nowork: { dot: "off", text: "Sin conexión · 0 por enviar", short: "Sin conexión", pending: 0 }
   };
+  /* Los mismos textos que la computadora (15 · R10.3, R4.4) */
+  var RED_TEXT = "Hace 4 horas que hay cosas sin mandar: buscá internet";
+  var LIMIT_TEXT = "Pasaron 24 horas sin conexión: para seguir hace falta internet";
+  /* El vínculo (03 · R4.1): el teléfono de latas, el mismo dibujo que la computadora (frame.js, canPhone) */
   var LINK = {
-    direct: { dot: "success", text: "Directo", kb: "0,4 KB/min" },
-    server: { dot: "urgent", text: "Por el servidor", kb: "1,8 KB/min" },
-    disconnected: { dot: "off", text: "Desconectado", kb: "0 KB/min" },
-    waiting: { dot: "off", text: "Esperando a la computadora", kb: "0 KB/min" },
-    nointernet: { dot: "off", text: "Sin internet", kb: "0 KB/min" },
-    none: { dot: "off", text: "Sin vincular", kb: "0 KB/min" }
+    direct: { dot: "success", line: "taut", text: "Directo", kb: "0,4 KB/min" },
+    server: { dot: "urgent", line: "knot", text: "Por el servidor", kb: "1,8 KB/min" },
+    disconnected: { dot: "off", line: "slack", text: "Desconectado", kb: "0 KB/min" },
+    waiting: { dot: "urgent", line: "slack", text: "Esperando a la computadora", kb: "0 KB/min" },
+    nointernet: { dot: "error", line: "slack", text: "Sin internet", kb: "0 KB/min" },
+    none: { dot: "off", line: "cut", text: "Sin vincular", kb: "0 KB/min" }
   };
+  function canPhone(id, cls) {
+    var l = LINK[id] || LINK.direct;
+    var line = { taut: '<path d="M9 9H27"/>', knot: '<path d="M9 9H27"/><circle cx="18" cy="9" r="2.2" fill="currentColor"/>',
+      slack: '<path d="M9 9Q18 17 27 9"/>', cut: '<path d="M9 9Q11.5 12.5 14 13.5M27 9Q24.5 12.5 22 13.5"/>' }[l.line];
+    return '<svg class="can-phone ' + l.dot + (cls ? " " + cls : "") + '" viewBox="0 0 36 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M2 4L9 6.5V11.5L2 14Z" fill="currentColor" fill-opacity=".22"/><path d="M34 4L27 6.5V11.5L34 14Z" fill="currentColor" fill-opacity=".22"/>' + line + "</svg>";
+  }
   var LINKED_TO = "Chrome en Windows · Compu del mostrador";
   function paintStatus() {
     var c = CONN[state.conn] || CONN.online, l = LINK[state.link] || LINK.direct;
     var lp = $('[data-status="link"]'), cp = $('[data-status="conn"]');
     if (!lp) return;
-    lp.innerHTML = icon("monitor", "icon-s") + '<span class="dot ' + l.dot + '"></span><span>' + l.text + "<small>" + l.kb + "</small></span>";
+    lp.innerHTML = canPhone(state.link) + "<span>" + l.text + "<small>" + l.kb + "</small></span>";
     // La luz solo cuando no está todo en línea (00 · R4.1)
     cp.hidden = state.conn === "online";
     cp.className = "st-pill" + (c.red ? " is-red" : state.conn !== "online" ? " is-amber" : "");
     cp.innerHTML = (c.spin ? '<span class="spinner" style="width:10px;height:10px;border-width:2px;color:var(--urgent)"></span>' : '<span class="dot ' + c.dot + '"></span>') +
-      "<span>" + (c.short || c.text) + (c.red ? "<small>Buscá internet</small>" : "") + "</span>";
+      "<span>" + (c.short || c.text) + (c.limit ? "<small>Pasó el tope de 24 h</small>" : c.red ? "<small>Buscá internet</small>" : "") + "</span>";
   }
   function openPending() {
     var c = CONN[state.conn];
     var items = [["Venta $ 18.000 · Efectivo", "Hoy 10:42"], ["«No llevó» · 2 renglones", "Hoy 10:51"], ["Pago de cuenta · Ramón Quiroga", "Hoy 11:05"]].slice(0, c.pending);
-    var html = (c.red ? '<div class="notice error" style="margin-bottom:12px">' + icon("triangle-alert", "icon") + '<div class="grow">Hace 4 horas que hay cosas sin mandar: buscá internet.</div></div>' : "") +
+    var html = (c.limit ? '<div class="notice error" style="margin-bottom:12px">' + icon("wifi-off", "icon") + '<div class="grow">' + LIMIT_TEXT + "</div></div>" :
+        c.red ? '<div class="notice error" style="margin-bottom:12px">' + icon("triangle-alert", "icon") + '<div class="grow">' + RED_TEXT + "</div></div>" : "") +
       (state.conn === "nowork" ? '<p class="t-body" style="margin:0">Este celular no tiene «Trabajar sin conexión»: lo que no anda queda gris hasta que vuelva internet.</p>' :
         state.conn === "sending" ? '<p class="t-detail" style="margin:0 0 10px">Mandando lo tuyo, en este orden.</p>' : '<p class="t-detail" style="margin:0 0 10px">Lo tuyo por enviar. Sale solo al volver internet.</p>') +
       (items.length ? '<div class="list">' + items.map(function (it) { return '<div class="item">' + '<span class="tile muted">' + icon("cloud-upload", "icon") + '</span><div class="main"><div class="t-row">' + it[0] + '</div><div class="t-detail">' + it[1] + " · " + person.name + '</div></div><span class="pill">Sin mandar</span></div>'; }).join("") + "</div>" : "");
     sheet({ title: c.text, icon: c.red ? "triangle-alert" : "cloud-upload", tone: c.red ? "error" : "urgent", body: html });
   }
-  function openLink() {
+  function openLink(failed) {
     var l = LINK[state.link], linked = state.link !== "none";
     var sentence = {
       direct: "Este celular y la computadora trabajan juntos y se hablan directo, por el Wi-Fi.",
@@ -709,8 +726,9 @@
       nointernet: "Sin internet y sin Wi-Fi entre los dos: no se pueden encontrar.",
       none: "En la computadora, tocá el indicador y leé el código."
     }[state.link];
-    var body = h('<div class="stack-lg">' +
-      '<p class="t-body" style="margin:0">' + sentence + "</p>" +
+    // 03 · pantalla 1: si «Probar conexión directa» no pudo, el aviso reemplaza la frase de «Por el servidor»
+    var said = failed === true && state.link === "server" ? '<div class="notice urgent" role="status">' + icon("triangle-alert", "icon") + '<div class="grow">No se pudo: la red no deja la conexión directa.</div></div>' : '<p class="t-body" style="margin:0">' + sentence + "</p>";
+    var body = h('<div class="stack-lg">' + said +
       (linked ? '<dl class="facts"><dt>Con</dt><dd>' + LINKED_TO + '</dd><dt>Desde</dt><dd>Hoy 8:12</dd><dt>Dura</dt><dd>30 días sin usarse</dd><dt>Gasta ahora</dt><dd>' + l.kb + "</dd></dl>" +
         '<div><div class="t-label" style="margin-bottom:8px;color:var(--ink)">Hoy juntos 2 h 17 min · 92 % directo</div><div style="display:flex;height:10px;border-radius:99px;overflow:hidden;gap:2px"><b style="flex:62;background:var(--success)"></b><b style="flex:6;background:var(--urgent)"></b><b style="flex:10;background:var(--sunken-2)"></b><b style="flex:22;background:var(--success)"></b></div>' +
         '<div class="t-detail" style="margin-top:8px">Directo 2 h 6 min · Por el servidor 11 min · Separados 25 min</div></div>' : "") +
@@ -720,11 +738,15 @@
       (state.link === "server" ? '<button class="btn block" data-a="try">' + icon("wifi", "icon-s") + "Probar conexión directa</button>" : "") +
       (linked ? '<div style="display:flex;gap:8px">' + (state.link === "disconnected" ? '<button class="btn" style="flex:1" data-a="reconnect">' + icon("link", "icon-s") + "Reconectar</button>" : '<button class="btn" style="flex:1" data-a="disconnect">' + icon("pause", "icon-s") + "Desconectar</button>") +
         '<button class="btn btn-danger" style="flex:1" data-a="unlink">' + icon("unlink", "icon-s") + "Desvincular</button></div>" : "") + "</div>";
-    var s = sheet({ title: l.text, subtitle: linked ? "El celular y la computadora" : "Este celular no está vinculado", icon: "monitor-smartphone", tone: state.link === "direct" ? "success" : "", body: body, foot: foot });
+    var s = sheet({ title: l.text, subtitle: linked ? "El celular y la computadora" : "Este celular no está vinculado", body: body, foot: foot });
+    $(".sheet-head", s.el).insertAdjacentHTML("afterbegin", '<div class="head-icon link-head">' + canPhone(state.link, "lg") + "</div>");
     function setLink(v, msg) { state.link = v; saveState(); paintStatus(); emit(); s.close("pick"); if (msg) toast(msg, { ok: true }); }
     var b;
     if ((b = $('[data-a="read"]', s.el))) b.addEventListener("click", function () { s.close("pick"); setTimeout(readLinkCode, 200); });
-    if ((b = $('[data-a="try"]', s.el))) b.addEventListener("click", function () { busy(this, 1400, "Probando…", function () { setLink("direct", "Ahora se hablan directo"); }); });
+    if ((b = $('[data-a="try"]', s.el))) b.addEventListener("click", function () { busy(this, 1400, "Probando…", function () {
+      if (state.probe === "ok") setLink("direct", "Ahora se hablan directo");
+      else { s.close("pick"); setTimeout(function () { openLink(true); }, 200); }
+    }); });
     if ((b = $('[data-a="disconnect"]', s.el))) b.addEventListener("click", function () { setLink("disconnected", "Desconectaste: cada uno sigue por su lado"); });
     if ((b = $('[data-a="reconnect"]', s.el))) b.addEventListener("click", function () { setLink("direct", "Reconectaste: el celular va a la pantalla de la computadora"); });
     if ((b = $('[data-a="unlink"]', s.el))) b.addEventListener("click", function () { s.close("pick"); setTimeout(confirmUnlink, 200); });
@@ -943,21 +965,28 @@
   /* ---------------- Sin conexión (00 · R4.4, R4.5; 15) ----------------
      data-offline="works" en <body>: la pantalla anda sin conexión y solo se pone gris lo que tiene data-net.
      Sin eso, se pone gris la pantalla entera, con lo último que se vio y «Reintentar». El menú, Más, Avisar y
-     Salir siguen. Pasado el tope de horas (rojo), también se pone gris lo que andaba sin conexión. */
+     Salir siguen. data-offline="works" en un botón (o en lo que lo envuelve): ese botón sigue andando aunque la
+     pantalla se ponga gris (como en la computadora). La luz en rojo no pone nada gris: se sigue trabajando
+     (15 · R10.3). Pasado el tope de horas (15 · R4.4), también se pone gris lo que andaba sin conexión. */
+  function dimTree(root, dim) {
+    if (!root || !dim) return;
+    if (!root.querySelector('[data-offline="works"]')) { root.classList.add("is-offline-dim"); root.dataset.frameDim = "1"; return; }
+    Array.prototype.forEach.call(root.children, function (ch) { if (ch.getAttribute("data-offline") !== "works") dimTree(ch, dim); });
+  }
   function applyConn() {
     var section = $(".screen"), old = $(".offline-banner.frame-owned");
     if (old) old.remove();
-    var off = offline();
+    var off = offline(), limit = state.conn === "limit";
     var works = document.body.dataset.offline === "works" && state.conn !== "nowork";
-    var dimAll = off && (!works || state.conn === "red");
+    var dimAll = off && (!works || limit);
     document.body.classList.toggle("is-offline", off);
     if (!section) return;
-    $$(".screen > *, .ph-actionbar > *").forEach(function (el) { el.classList.toggle("is-offline-dim", dimAll && !el.classList.contains("offline-banner")); });
-    $$(".ph-actions").forEach(function (el) { el.classList.toggle("is-offline-dim", dimAll); });
+    $$("[data-frame-dim]").forEach(function (el) { el.classList.remove("is-offline-dim"); delete el.dataset.frameDim; });
+    $$(".screen > *, .ph-actionbar > *").forEach(function (el) { if (!el.classList.contains("offline-banner")) dimTree(el, dimAll); });
+    $$(".ph-actions").forEach(function (el) { dimTree(el, dimAll); });
     if (dimAll && !FB.denied) {
-      var red = state.conn === "red";
-      var b = h('<div class="offline-banner frame-owned fade-in ' + (red ? "red" : "") + '" style="margin-bottom:12px">' + icon(red ? "triangle-alert" : "wifi-off", "icon") + '<span class="grow">' +
-        (red ? "Hace 4 horas sin conexión: buscá internet para seguir. Lo que tenías queda guardado." : "Sin conexión · lo que ves es de las 11:32 y no se puede cambiar.") + '</span><button class="btn sm">' + icon("refresh-cw", "icon-s") + "Reintentar</button></div>");
+      var b = h('<div class="offline-banner frame-owned fade-in ' + (limit ? "red" : "") + '" style="margin-bottom:12px">' + icon(limit ? "triangle-alert" : "wifi-off", "icon") + '<span class="grow">' +
+        (limit ? LIMIT_TEXT + ". Lo que tenías queda guardado." : "Sin conexión · lo que ves es de las 11:32 y no se puede cambiar.") + '</span><button class="btn sm">' + icon("refresh-cw", "icon-s") + "Reintentar</button></div>");
       section.insertBefore(b, section.firstChild); paint(b);
       $(".btn", b).addEventListener("click", function () { busy(this, 1400, null, function () { toast("Todavía no hay conexión", { icon: "wifi-off" }); }); });
     }
@@ -991,8 +1020,9 @@
       var old = $(".mock-states"); if (old) { old.remove(); return; }
       var groups = [
         { id: "persona", label: "Quién entró", options: [["admin", "Administrador · puede todo"], ["seller", "Vendedor · vender y cobrar"]] },
-        { id: "conn", label: "Conexión", options: [["online", "En línea · todo enviado"], ["sending", "Enviando…"], ["offline", "Sin conexión · trabaja sin conexión"], ["red", "Sin conexión hace 4 horas (rojo)"], ["nowork", "Sin conexión · sin «Trabajar sin conexión»"]] },
+        { id: "conn", label: "Conexión", options: [["online", "En línea · todo enviado"], ["sending", "Enviando…"], ["offline", "Sin conexión · trabaja sin conexión"], ["red", "Sin mandar hace 4 horas (rojo)"], ["limit", "Pasaron 24 horas sin conexión (tope)"], ["nowork", "Sin conexión · sin «Trabajar sin conexión»"]] },
         { id: "link", label: "La computadora (vínculo)", options: [["direct", "Directo"], ["server", "Por el servidor"], ["disconnected", "Desconectado"], ["waiting", "Esperando a la computadora"], ["nointernet", "Sin internet"], ["none", "Sin vincular"]] },
+        { id: "probe", label: "Al probar la conexión directa", options: [["fail", "No se pudo"], ["ok", "Anda"]] },
         { id: "ask", label: "La computadora pide", options: [["none", "Nada"], ["scan", "Escanear"], ["photo", "Una foto"], ["photo-heic", "Una foto (elige una HEIC)"], ["photo-cut", "Una foto (se corta)"]] },
         { id: "camera", label: "La cámara", options: [["ok", "Con permiso"], ["denied", "Sin permiso del navegador"]] },
         { id: "notice", label: "Avisos del marco", options: [["none", "Ninguno"], ["new-version", "Hay una versión nueva"], ["must-update", "Hay que actualizar"], ["something-wrong", "Algo salió mal"], ["rejected", "Algo sin conexión no pasó"], ["relinked", "Ahora vinculado a otra computadora"]] },
@@ -1135,6 +1165,12 @@
     return '<div class="period-bar">' + left + (o.stamp ? '<div class="period-stamp">' + icon("clock", "icon-s") + o.stamp + "</div>" : "") + "</div>";
   }
 
+  /* Las marcas de lo hecho sin conexión, iguales en toda la aplicación (15 · R10.2, R10.5; 13 · R11.2):
+     FB.unsentPill() «Sin mandar», lo propio que todavía no salió; FB.reviewPill() «En revisión», lo que espera que lo
+     acepten o lo rechacen (sin poder cambiarlo: quien lo usa apaga sus acciones). */
+  function unsentPill(sm) { return '<span class="pill outline' + (sm ? " sm" : "") + ' unsent">' + icon("cloud-upload", "icon-s") + "Sin mandar</span>"; }
+  function reviewPill(sm) { return '<span class="pill urgent' + (sm ? " sm" : "") + ' in-review">' + icon("hourglass", "icon-s") + "En revisión</span>"; }
+
   /* ---------------- Arranque ---------------- */
   var FB = window.FB = {
     $: $, $$: $$, h: h, esc: esc, icon: icon, money: money, moneyHtml: moneyHtml, qty: qty, thousands: thousands,
@@ -1142,10 +1178,11 @@
     sheet: sheet, page: page, menu: menu, dialog: dialog, drawer: drawer, popover: popover, explain: explain, toast: toast, busy: busy,
     top: topLayer, decorate: paint, addState: addState, newTicket: newTicket, somethingWrong: somethingWrong, noPermission: noPermission,
     scanner: scanner, photoRequest: photoRequest, signOut: signOut, person: function () { return PEOPLE[state.persona] || PEOPLE.admin; }, PEOPLE: PEOPLE, PARTS: PARTS,
-    offline: offline, vibrate: vibrate, setCount: setCount, count: countOf, permName: permName, PERMISSIONS: PERM, prefs: prefs, time: fmtTime,
+    offline: offline, limit: function () { return state.conn === "limit"; }, vibrate: vibrate, setCount: setCount, count: countOf, permName: permName, PERMISSIONS: PERM, prefs: prefs, time: fmtTime,
     closePopovers: function () {}, list: function () {}, mark: function () {}, clearMark: function () {}, onKey: null, phone: true,
     norm: norm, pickFrom: pickFrom, choose: choose, chooseButton: chooseButton, askQty: askQty, steps: steps, track: track, stepIn: stepIn,
-    kpi: kpi, delta: delta, compare: compare, periodBar: periodBar, help: help, placeInk: function () { remeasureInk(); }
+    kpi: kpi, delta: delta, compare: compare, periodBar: periodBar, help: help, placeInk: function () { remeasureInk(); },
+    unsentPill: unsentPill, reviewPill: reviewPill
   };
   loadState();
   function start() {

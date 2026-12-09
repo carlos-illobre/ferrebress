@@ -79,7 +79,7 @@
     ["8:05", "open-audit", "lucia", null, "Abrió Quién hizo qué", PC],
     ["8:11", "sign-in-fp", "tomas", null, "Entró con la huella", PHONE],
     ["8:14", "sign-in", "tomas", null, "Entró con Google", PC],
-    ["8:20", "list-apply", "marcos", null, "Aplicó la lista de Bulonera Centro del 5 de diciembre: 1.214 costos cambiaron, 12 productos nuevos", OFFICE, { obj: "Lista de Bulonera Centro", changes: [["Productos que cambiaron", "—", "1.214"], ["Productos nuevos", "—", "12"], ["Dados de baja", "—", "3"]] }],
+    ["8:20", "list-apply", "marcos", null, "Aplicó la lista de Bulonera Centro del 05/12: 1.214 costos cambiaron, 12 productos nuevos", OFFICE, { obj: "Lista de Bulonera Centro", changes: [["Productos que cambiaron", "—", "1.214"], ["Productos nuevos", "—", "12"], ["Dados de baja", "—", "3"]] }],
     ["8:26", "sale", "tomas", null, "Cobró una venta de $ 27.000 en efectivo", PC, { obj: "Venta 0003-00012449" }],
     ["8:31", "reject-email", "anon", null, "Intento de entrar con un correo que no está autorizado", UNKNOWN, { email: "ventas.ferreteria@ejemplo.net", why: "El correo no está autorizado" }],
     ["8:33", "reject-email", "anon", null, "Intento de entrar con un correo que no está autorizado", UNKNOWN, { email: "ventas.ferreteria@ejemplo.net", why: "El correo no está autorizado" }],

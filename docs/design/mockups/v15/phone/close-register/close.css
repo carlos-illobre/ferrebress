@@ -82,3 +82,4 @@
 .cc-more .chev { color: var(--text-3); transition: transform var(--time) var(--ease); }
 .cc-more.is-open .chev { transform: rotate(180deg); }
 .cc-cut { align-items: center; } .cc-total input, [id="cnt-total"] { font-family: var(--font-display); font-weight: 600; }
+.cc-cut.cc-off { margin-top: 6px; color: var(--urgent-text); align-items: flex-start; }

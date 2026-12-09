@@ -40,9 +40,9 @@
       return;
     }
     st.hidden = false;
-    st.innerHTML = '<div class="dp-hero"><div class="t-label">Se debe</div><div class="n num">' + FB.money(total) + '</div></div>' +
-      '<div class="sd-sub"><button class="chip' + (over ? " sd-over" : "") + (S.overdue ? " is-selected" : "") + '" data-over aria-pressed="' + S.overdue + '">' + FB.icon("clock", "icon-s") + "Vencido " + FB.money(over) + "</button>" +
-      (favor ? '<span class="quiet">A favor <b class="num">' + FB.money(favor) + "</b></span>" : "") + "</div>";
+    st.innerHTML = '<div class="dp-hero"><div class="t-label">Se debe</div><div class="n num">' + FB.money(total, { decimals: 2 }) + '</div></div>' +
+      '<div class="sd-sub"><button class="chip' + (over ? " sd-over" : "") + (S.overdue ? " is-selected" : "") + '" data-over aria-pressed="' + S.overdue + '">' + FB.icon("clock", "icon-s") + "Vencido " + FB.money(over, { decimals: 2 }) + "</button>" +
+      (favor ? '<span class="quiet">A favor <b class="num">' + FB.money(favor, { decimals: 2 }) + "</b></span>" : "") + "</div>";
     $("[data-over]", st).addEventListener("click", function () { S.overdue = !S.overdue; render(); });
     if (!total && !favor) {
       vw.innerHTML = ""; cnt.innerHTML = "";
@@ -55,14 +55,14 @@
       cnt.innerHTML = rows.length ? rows.length + " proveedores" : "";
       el.innerHTML = rows.length ? '<div class="list">' + rows.map(function (r) {
         return '<button class="item sd-row" data-sup="' + r.s.id + '"><span class="main"><span class="t-row">' + r.s.name + '</span><span class="t-detail">' + (r.next ? "Próx.: " + r.next.pu.due + ' · <span class="' + (r.next.dueIn < 0 ? "sd-late" : "") + '">' + dueText(r.next.dueIn) + "</span>" : "Al día") + "</span>" +
-          ((r.overdue || r.favor || r.noInvoice) ? '<span class="pills">' + (r.overdue ? '<span class="pill sm error">' + FB.icon("clock", "icon-s") + "Vencido " + FB.money(r.overdue) + "</span>" : "") + (r.favor ? '<span class="pill sm success">A favor ' + FB.money(r.favor) + "</span>" : "") + (r.noInvoice ? '<span class="pill sm urgent">' + r.noInvoice + " sin factura</span>" : "") + "</span>" : "") + "</span>" +
-          '<span class="end"><span class="num sd-amt' + (r.owed ? "" : " is-zero") + '">' + (r.owed ? FB.money(r.owed) : "—") + "</span></span>" + FB.icon("chevron-right", "icon chev") + "</button>";
+          ((r.overdue || r.favor || r.noInvoice) ? '<span class="pills">' + (r.overdue ? '<span class="pill sm error">' + FB.icon("clock", "icon-s") + "Vencido " + FB.money(r.overdue, { decimals: 2 }) + "</span>" : "") + (r.favor ? '<span class="pill sm success">A favor ' + FB.money(r.favor, { decimals: 2 }) + "</span>" : "") + (r.noInvoice ? '<span class="pill sm urgent">' + r.noInvoice + " sin factura</span>" : "") + "</span>" : "") + "</span>" +
+          '<span class="end"><span class="num sd-amt' + (r.owed ? "" : " is-zero") + '">' + (r.owed ? FB.money(r.owed, { decimals: 2 }) : "—") + "</span></span>" + FB.icon("chevron-right", "icon chev") + "</button>";
       }).join("") + "</div>" : empty();
     } else {
       var inv = INVOICES.filter(function (x) { return (!t || D.norm(D.sup(x.pu.sup).name).indexOf(t) >= 0 || x.pu.number.indexOf(S.text) >= 0) && (!S.overdue || x.dueIn < 0); });
       cnt.innerHTML = inv.length ? inv.length + " facturas que deben algo" : "";
       el.innerHTML = inv.length ? '<div class="list">' + inv.map(function (x) {
-        return '<button class="item sd-row" data-pu="' + x.pu.id + '"><span class="main"><span class="t-row">' + D.sup(x.pu.sup).name + '</span><span class="t-detail num">' + D.docLabel(x.pu).replace("Factura ", "Fact. ") + '</span><span class="t-detail">Vence ' + x.pu.due + ' · <span class="' + (x.dueIn < 0 ? "sd-late" : "") + '">' + dueText(x.dueIn) + "</span>" + (x.pu.paid ? " · pagado " + FB.money(x.pu.paid) : "") + '</span></span><span class="end"><span class="num sd-amt">' + FB.money(x.owed) + '</span><small class="t-detail">de ' + FB.money(x.pu.total) + "</small></span>" + FB.icon("chevron-right", "icon chev") + "</button>";
+        return '<button class="item sd-row" data-pu="' + x.pu.id + '"><span class="main"><span class="t-row">' + D.sup(x.pu.sup).name + '</span><span class="t-detail num">' + D.docLabel(x.pu).replace("Factura ", "Fact. ") + '</span><span class="t-detail">Vence ' + x.pu.due + ' · <span class="' + (x.dueIn < 0 ? "sd-late" : "") + '">' + dueText(x.dueIn) + "</span>" + (x.pu.paid ? " · pagado " + FB.money(x.pu.paid, { decimals: 2 }) : "") + '</span></span><span class="end"><span class="num sd-amt">' + FB.money(x.owed, { decimals: 2 }) + '</span><small class="t-detail">de ' + FB.money(x.pu.total, { decimals: 2 }) + "</small></span>" + FB.icon("chevron-right", "icon chev") + "</button>";
       }).join("") + "</div>" : empty();
     }
     FB.decorate(el);

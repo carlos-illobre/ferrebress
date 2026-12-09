@@ -201,3 +201,22 @@
 /* Modo oscuro */
 html[data-theme="dark"] .dp-selbar .btn { background: color-mix(in srgb, var(--on-pine) 12%, transparent); }
 html[data-theme="dark"] .dp-selbar .btn:hover { background: color-mix(in srgb, var(--on-pine) 20%, transparent); }
+
+/* ---------------- Stock: la pantalla dividida (09 · pantalla 2) ----------------
+   La lista a la izquierda, que sigue a la vista, y el stock del producto al costado, como en Productos. */
+.st-split { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 20px; height: 100%; min-height: 0; }
+.st-split .dp-top .search { min-width: 0; flex: 1; }
+.st-pane { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 0; border-radius: 28px; }
+.st-pane > .empty { height: 100%; }
+.st-pane-head { padding: 18px 22px 6px; padding-right: 52px; }
+.st-pane-head h2 { margin: 0; }
+.st-pane-head p { margin: 2px 0 0; }
+.st-pane-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 10px 22px 16px; display: flex; flex-direction: column; gap: 14px; }
+.st-pane-foot { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--rule); }
+.st-pane.pane-in > * { animation: st-pane-in var(--time) var(--ease) both; }
+@keyframes st-pane-in { from { opacity: 0; transform: translateX(8px); } }
+@media (prefers-reduced-motion: reduce) { .st-pane.pane-in > * { animation: none; } }
+.st-split .table td.prod { width: 100%; max-width: 0; }
+.st-split .table td .dp-marks { flex-direction: column; align-items: flex-end; }
+.st-split .dp-uncounted small { white-space: normal; }
+.st-split .table td.go { padding-left: 0; }

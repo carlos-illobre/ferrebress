@@ -56,21 +56,20 @@
   function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addDays(x, n) { var r = new Date(x); r.setDate(r.getDate() + n); return r; }
   function days(a, b) { return Math.round((b - a) / 864e5) + 1; }
+  function dm(x) { return String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0"); }
   function fmtRange(a, b, forceYear) {
-    var y = forceYear || a.getFullYear() !== 2026 ? " de " + b.getFullYear() : "";
-    if (iso(a) === iso(b)) return DOW[a.getDay()] + " " + a.getDate() + " de " + MONTHS[a.getMonth()] + y;
-    if (a.getMonth() === b.getMonth()) return a.getDate() + " al " + b.getDate() + " de " + MONTHS[b.getMonth()] + y;
-    return a.getDate() + " de " + MONTHS[a.getMonth()] + " al " + b.getDate() + " de " + MONTHS[b.getMonth()] + y;
+    // 00 · R8.5: dd/mm, con el año si no es el actual o si se pide
+    var y = forceYear || a.getFullYear() !== 2026, f = function (x) { return dm(x) + (y ? "/" + x.getFullYear() : ""); };
+    if (iso(a) === iso(b)) return f(a);
+    return "del " + f(a) + " al " + f(b);
   }
   function fmtShort(a, b, forceYear) {
-    var ab = function (x) { return MONTHS[x.getMonth()].slice(0, 3) + "."; };
-    var y = forceYear || a.getFullYear() !== 2026 ? " " + b.getFullYear() : "";
-    if (iso(a) === iso(b)) return a.getDate() + " " + ab(a) + y;
-    if (a.getMonth() === b.getMonth()) return a.getDate() + " al " + b.getDate() + " " + ab(b) + y;
-    return a.getDate() + " " + ab(a) + " al " + b.getDate() + " " + ab(b) + y;
+    var y = forceYear || a.getFullYear() !== 2026, f = function (x) { return dm(x) + (y ? "/" + String(x.getFullYear()).slice(2) : ""); };
+    if (iso(a) === iso(b)) return f(a);
+    return f(a) + " al " + f(b);
   }
-  B.fmtDate = function (s) { var x = parse(s); return DOW[x.getDay()].slice(0, 3) + " " + x.getDate() + "/" + (x.getMonth() + 1); };
-  B.fmtDateLong = function (s) { var x = parse(s); return DOW[x.getDay()] + " " + x.getDate() + " de " + MONTHS[x.getMonth()]; };
+  B.fmtDate = function (s) { var x = parse(s); return String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0"); };
+  B.fmtDateLong = function (s) { var x = parse(s); return String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0") + "/" + x.getFullYear(); };
   B.MONTHS = MONTHS; B.parse = parse; B.iso = iso;
   // Las fechas se tipean día, mes y año (00 · R8.5): 08/12/2026
   B.toDMY = function (s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; };
@@ -104,7 +103,7 @@
     var sameAsYear = p === "year";
     return {
       id: p, name: name, cur: cur, f: f, fp: fp, fy: fy, sameAsYear: sameAsYear,
-      label: p === "today" ? "hoy, " + fmtRange(cur[0], cur[1]) : p === "year" ? "este año, del 1 de enero a hoy" : fmtRange(cur[0], cur[1]),
+      label: p === "today" ? "hoy, " + fmtRange(cur[0], cur[1]) : p === "year" ? "este año, del 01/01 a hoy" : fmtRange(cur[0], cur[1]),
       prevLabel: p === "today" ? "ayer, " + fmtRange(prev[0], prev[1]) + ", hasta las " + B.stamp : fmtRange(prev[0], prev[1], p === "year"),
       yearLabel: fmtRange(year[0], year[1], true) + (p === "today" ? ", hasta las " + B.stamp : ""),
       prevShort: p === "today" ? "ayer hasta las " + B.stamp : p === "year" ? "2025 a esta altura" : fmtShort(prev[0], prev[1]),

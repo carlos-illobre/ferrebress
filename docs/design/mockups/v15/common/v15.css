@@ -868,3 +868,18 @@ html[data-theme="dark"] .pal-sw[data-v="clay"] { --s-bg: #0C0907; --s-card: #2A2
 html[data-theme="dark"] .pal-sw[data-v="steel"] { --s-bg: #07090D; --s-card: #1F242C; --s-border: #2F3642; --s-ink: #EEF3FA; --s-text: #A9B6C9; --s-pine: #7A9CFF; --s-act: #FFC21A; }
 html[data-theme="dark"] .pal-sw[data-v="forest"] { --s-bg: #070A08; --s-card: #222823; --s-border: #313931; --s-ink: #EEF5EC; --s-text: #ADBDAE; --s-pine: #6CC497; --s-act: #9AD14B; }
 html[data-theme="dark"] .pal-card { box-shadow: 0 0 0 1px var(--s-border); }
+
+/* ---------------- El vínculo: el teléfono de latas (03 · R4.1) ----------------
+   El dibujo es el mismo en la computadora y en el celular; el hilo dice el estado y el color lo acompaña. */
+.can-phone { width: 30px; height: 15px; flex: none; color: var(--text-3); }
+.can-phone.lg { width: 40px; height: 20px; }
+.can-phone.success { color: var(--success); } .can-phone.urgent { color: var(--urgent); } .can-phone.error { color: var(--error); } .can-phone.off { color: var(--text-3); }
+
+/* ---------------- El «…» con grupos (00 · R2.14) ---------------- */
+.dots-group { padding: 10px 12px 4px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); }
+.dots-group:first-child, .t-label + .dots-group { padding-top: 2px; }
+
+/* ---------------- La letra con Alt no cambia el ancho de lo que marca ----------------
+   Sobre un botón va en la esquina, encima, como la del menú: así una barra de botones no se corta en dos renglones. */
+body.show-keys .screen .btn > .key[data-scope="screen"] { position: absolute; top: -9px; right: -7px; z-index: 2; box-shadow: var(--shadow-1); }
+.status-line .can-phone { width: 22px; height: 11px; }

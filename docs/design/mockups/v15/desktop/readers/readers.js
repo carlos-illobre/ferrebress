@@ -12,15 +12,15 @@
     ai: ["Generado por IA", "sparkles", "urgent"]
   };
   var R = q0.get("readers") === "empty" ? [] : [
-    { id: "r1", sup: "Bulonera Centro", name: "Planilla «BC» con hoja por rubro", origin: "dev", since: "12/3/2026", last: "Lista del 5 de diciembre · 5/12", on: true },
-    { id: "r2", sup: "Eléctrica Norte", name: "Excel con columnas Código, Detalle y Precio", origin: "auto", since: "2/9/2026", last: "Lista 2025-11 · 10/11", on: true },
-    { id: "r3", sup: "Ferretera Mayorista", name: "CSV con precio con y sin IVA", origin: "ai", since: "14/10/2026", last: "Lista del 7 de diciembre · 7/12", on: true, chat: true, cost: 0.42, tries: 2 },
-    { id: "r4", sup: "Ferretera Mayorista", name: "CSV de una sola columna de precio", origin: "ai", since: "3/6/2026", last: "Lista de septiembre · 9/9", on: false, replacedBy: "r3", chat: true, cost: 0.18, tries: 1 },
+    { id: "r1", sup: "Bulonera Centro", name: "Planilla «BC» con hoja por rubro", origin: "dev", since: "12/03/2026", last: "Lista del 05/12", on: true },
+    { id: "r2", sup: "Eléctrica Norte", name: "Excel con columnas Código, Detalle y Precio", origin: "auto", since: "02/09/2026", last: "Lista 2025-11 · 10/11", on: true },
+    { id: "r3", sup: "Ferretera Mayorista", name: "CSV con precio con y sin IVA", origin: "ai", since: "14/10/2026", last: "Lista del 07/12", on: true, chat: true, cost: 0.42, tries: 2 },
+    { id: "r4", sup: "Ferretera Mayorista", name: "CSV de una sola columna de precio", origin: "ai", since: "03/06/2026", last: "Lista de septiembre · 09/09", on: false, replacedBy: "r3", chat: true, cost: 0.18, tries: 1 },
     { id: "r5", sup: "Herramientas Delta", name: "PDF con tabla por marca", origin: "ai", since: "25/11/2026", last: "Lista diciembre · 25/11 (se descartó)", on: true, chat: false, cost: 0.31, tries: 3, firstPending: true },
-    { id: "r6", sup: "Pinturería Sur", name: "Excel con precio por litro y por lata", origin: "dev", since: "12/3/2026", last: "Lista noviembre · 3/11", on: true },
-    { id: "r7", sup: "Pinturería Sur", name: "Excel de colores a pedido", origin: "auto", since: "21/7/2026", last: "Lista de colores · 21/7", on: false },
-    { id: "r8", sup: "Sanitarios Oeste", name: "Planilla con precio en dólares", origin: "auto", since: "18/8/2026", last: "Ninguna: la última no la reconoció", on: true },
-    { id: "r9", sup: null, name: "Planilla con códigos de barra y bultos", origin: "dev", since: "1/12/2026", last: "Todavía ninguna", on: true }
+    { id: "r6", sup: "Pinturería Sur", name: "Excel con precio por litro y por lata", origin: "dev", since: "12/03/2026", last: "Lista noviembre · 03/11", on: true },
+    { id: "r7", sup: "Pinturería Sur", name: "Excel de colores a pedido", origin: "auto", since: "21/07/2026", last: "Lista de colores · 21/07", on: false },
+    { id: "r8", sup: "Sanitarios Oeste", name: "Planilla con precio en dólares", origin: "auto", since: "18/08/2026", last: "Ninguna: la última no la reconoció", on: true },
+    { id: "r9", sup: null, name: "Planilla con códigos de barra y bultos", origin: "dev", since: "01/12/2026", last: "Todavía ninguna", on: true }
   ];
   var CHAT = [
     ["ai", "La IA", "En la planilla hay dos columnas de precio: «P. LISTA» y «P. FINAL». ¿Cuál es el costo de la ferretería?"],
@@ -42,7 +42,7 @@
   }
   function render() {
     var g = rows(), wrap = $(".rd-wrap"), canEdit = FB.can("changeSettings");
-    if (!R.length) { wrap.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("scan-text", "icon-l") + '</div><div class="t-section">Todavía no hay lectores</div><p>Se suman solos al subir listas: el automático, los que escribe la IA y los que trae una versión nueva.</p></div>'; renderPane(); return; }
+    if (!R.length) { wrap.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("scan-text", "icon-l") + '</div><div class="t-section">Todavía no hay lectores <button class="help-q" data-help="Se suman solos al subir listas: el automático, los que escribe la IA y los que trae una versión nueva." aria-label="Por qué está vacía">?</button></div></div>'; renderPane(); return; }
     if (!g.length) { wrap.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("search", "icon-l") + '</div><div class="t-section">Ningún proveedor con «' + esc(S.q) + '»</div><button class="btn btn-soft" data-act="clear">Sacar la búsqueda</button></div>'; renderPane(); return; }
     wrap.innerHTML = '<table class="table"><thead><tr><th>Lector</th><th style="width:166px">De dónde salió</th><th style="width:102px">Desde</th><th style="width:150px">Última lista que leyó</th><th style="width:72px">Activo</th></tr></thead><tbody>' +
       g.map(function (grp) {

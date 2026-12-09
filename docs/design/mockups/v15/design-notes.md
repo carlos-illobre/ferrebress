@@ -367,6 +367,21 @@ Lo que Carlos pidió de un logo, por si se retoma:
 - **La acción mandada al «…»:** un botón `hidden data-dots-item data-act="…"` en
   `#header-actions`: no se ve en la cabecera y aparece en el «…» de la pantalla. Si la pantalla
   redibuja la cabecera, llama `FB.refreshDots()`.
+- **El «…» de la pantalla** nombra cada campo por su etiqueta (`label`, `aria-label` o
+  `data-dots-label`), nunca por lo que tiene escrito. Con más de un grupo y más de tres opciones, las
+  separa con su título: «Filtros» (lo que filtra: selectores, pastillas, segmentos) y «Acciones»;
+  una opción puede pedir otro con `data-dots-group` (00 · R2.14).
+- **Lo que anda sin conexión:** sin conexión, el marco pone gris la pantalla y los botones de la
+  cabecera; lo que lleva `data-offline="works"` (y lo que tiene adentro) queda como está. Así,
+  «Bajar» en un proceso (17 · R1.5). Ninguna pantalla resuelve esto por su cuenta.
+- **Las marcas de lo hecho sin conexión:** `FB.unsentPill()` («Sin mandar», con la nube tachada) y
+  `FB.reviewPill()` («En revisión», urgente, con el reloj de arena: lo que llegó y espera que lo
+  acepten, 15 · R10.5). Las usan Ventas del día, la ficha del cliente y el cierre de caja.
+- **La letra con Alt sobre un botón de la pantalla** va en su esquina de arriba, encima, como en el
+  menú: no cambia el ancho del botón, así una barra no se corta en dos renglones.
+- **La pantalla dividida** (Productos, Stock): la lista a la izquierda y la ficha al costado, en una
+  tarjeta de 420 a 468 px que se cambia al elegir otra fila; sin nada elegido, «Elegí un producto».
+  Las demás pantallas abren la misma ficha en la hoja lateral.
 - **«Próximamente»** (`desktop/soon/`, `phone/soon/`): toda pantalla que no está en `ready.js`
   lleva ahí, con el menú y la pestaña marcados en su lugar. Hoy no queda ninguna, pero la página
   sigue en el kit.
@@ -414,6 +429,19 @@ del kit.
   - y se vuelve a cerrar sola cuando ya no queda nada de eso.
   - Dentro de la tarjeta, la línea de la conexión abre lo pendiente (S) y la del vínculo, su
     detalle (E), como antes.
+- **El indicador del vínculo es el teléfono de latas** (03 · R4.1): dos latas y el hilo, que dice
+  el estado sin leer: tenso en Directo, con un nudo en Por el servidor, flojo en Esperando al
+  celular y cortado en Desconectado y Sin internet. Lo dibuja `canPhone()`, un SVG chico con los
+  colores del estado (urgente al esperar, error sin internet). Los KB por minuto van debajo, en
+  chico, solo en Directo y Por el servidor. Si «Probar conexión directa» falla, la frase de «Por el
+  servidor» se cambia por el aviso «No se pudo: la red sigue sin dejar la conexión directa.»
+- **La luz y sus avisos** (15 · R10.3, R4.4): en rojo dice «Hace 4 horas que hay cosas sin mandar:
+  buscá internet» y no pone nada gris: se sigue trabajando. Pasado el tope, el cartel rojo dice
+  «Pasaron 24 horas sin conexión: para seguir hace falta internet» y ahí sí se pone gris lo que lo
+  necesita. Las pantallas lo leen con `FB.limit()`.
+- **El número de cada parte del menú** (00 · R1.9) es el de su primera opción con número: Depósito,
+  el stock bajo; Catálogo, los duplicados; Más, las anomalías abiertas (no suma Mejoras y errores).
+  «Mis avisos» sin avisos no lleva número.
 - **La píldora de las pestañas** se mide al armar el marco y otra vez cuando termina de cargar
   Kanit, cuando una pestaña suma o cambia su número (`FB.setCount`) y cuando cambia el ancho de la
   tira (un `ResizeObserver`); `FB.placeInk()` la vuelve a medir a pedido (lo usan las pantallas
@@ -425,9 +453,14 @@ del kit.
 #### En el celular
 
 - La cabecera de cada pantalla: el título, el sol y la luna, los botones de la pantalla y el «…»;
-  debajo, el indicador del vínculo y, solo cuando no está todo en línea, la luz (00 · R4.1).
+  debajo, el indicador del vínculo (el mismo teléfono de latas) y, solo cuando no está todo en
+  línea, la luz (00 · R4.1). Un título largo se corta con «…» y no empuja los botones fuera de la
+  pantalla.
 - Las pestañas segmentadas, la barra de la acción principal y el menú de abajo, como en la
-  versión 1.
+  versión 1. En Vender, Caja va siempre al lado de Vender (00 · R1.1): «Vender · Caja · Ventas del
+  día · Presupuestos · Pedidos de clientes»; lo que no entra pasa a «Más». Cierres no es una
+  pestaña: se abre desde Caja («Cierres ›» y el «…»), con la vuelta a Caja.
+- La luz en rojo no pone nada gris; el tope de 24 horas sí, como en la computadora.
 
 #### Lo de muestra del marco (capítulo 00)
 
@@ -443,16 +476,18 @@ Se ve desde el panel «Estados» de cualquier pantalla («Avisos del marco», «
 - **Hay que actualizar:** el título con su «?» (el porqué) y «Actualizar».
 - **Hay una versión nueva:** la tostada de arriba, con «Actualizar» y la cruz, como estaba.
 - **Lo pendiente:** el estado, lo que está por enviar (qué es, de cuándo, quién) y un «?» con el
-  orden en que sale y que lo de otra persona no se ve. En rojo, «Hace 4 horas sin mandar: buscá
-  internet» con su «?».
+  orden en que sale y que lo de otra persona no se ve. En rojo, «Hace 4 horas que hay cosas sin
+  mandar: buscá internet» con su «?»; pasado el tope, «Pasaron 24 horas sin conexión: para seguir
+  hace falta internet».
 - **Algo sin conexión que no pasó:** qué fue, por qué y qué hizo el sistema, con «Entendido».
 - **Más:** el menú flotante (computadora) o la hoja (celular), como estaba.
 
 #### El panel «Estados»
 
 La pestaña al borde derecho. No es parte del diseño: sirve para recorrer los estados sin
-servidor. Lo del marco: quién entró (Administrador o Vendedor), la conexión, el celular (el
-vínculo), **el vínculo en esta sesión** (ya se usó o no, para R4.6), los avisos del marco, el
+servidor. Lo del marco: quién entró (Administrador o Vendedor), la conexión (también «Pasaron 24
+horas sin conexión (tope)»), el celular (el vínculo, también «Sin internet»), **al probar la conexión
+directa** (sale bien o falla), **el vínculo en esta sesión** (ya se usó o no, para R4.6), los avisos del marco, el
 ambiente, **el modo** y **la paleta** (Lavanda, Arcilla, Acero o Bosque; ver «Las paletas»).
 Cada pantalla suma los suyos debajo.
 
@@ -542,7 +577,7 @@ están «escritos» Entrar y Vender, para que se vea el paso de un capítulo al 
   (R6.3), las tareas a la izquierda con cada capítulo plegable y «Próximos capítulos» con «Pronto»
   cerrado (R6.4, R6.9), el buscador con lo encontrado bajo su capítulo y lo buscado resaltado (R6.6),
   el avance en segmentos, el paso del otro dispositivo con su aclaración, el aro con su rótulo al
-  costado unido por una línea, en un azul propio (`--marker`, R6.5), el clip quieto y mudo hasta que se
+  costado unido por una línea, en un magenta propio (`--marker`, R6.5: `#C21BB5` en claro y `#F06AE6` en oscuro, el mismo en las cuatro paletas), el clip quieto y mudo hasta que se
   pide (E38), «Todos los pasos» en el lugar del paso a paso (en el celular, otra hoja), «Siguiente: …» y
   «Terminado» (R6.10), y «Volver» con el nombre de la pantalla (R6.7).
 - **Lo que cambió:** la piel de la 1.5 (tarjetas de radio 24, segmentado de píldora, Kanit, el sol y la
@@ -573,9 +608,10 @@ están «escritos» Entrar y Vender, para que se vea el paso de un capítulo al 
 2. **R6.4 contra E35:** R6.4 dice que los capítulos sin escribir salen con «pronto» también en
    producción; E35 dice que en producción solo están los escritos. La maqueta sigue a R6.4 (como el
    diseño técnico). Propuesta: corregir E35.
-3. **R6.5, el azul del manual:** «un azul que la aplicación no usa» queda cerca de la transferencia
-   (`--transfer`) y del cobalto de Acero. Propuesta: que diga «un color propio, fijo en las cuatro
-   paletas» y no un azul.
+3. **R6.5, el color del manual:** es un magenta, `#C21BB5` en claro (5,1:1 sobre blanco) y `#F06AE6`
+   en oscuro (7,6:1 sobre el fondo), fijo en las cuatro paletas. Ninguna paleta lo usa: los medios de pago
+   son verde, azul, violeta y ocre, y las acciones turquesa, naranja, amarillo y lima. El azul de antes
+   quedaba cerca de la transferencia y del cobalto de Acero.
 
 ### 01 · Entrar (`sign-in`)
 
@@ -1174,7 +1210,7 @@ Lo común del bloque está en `desktop/stock/depot.js` y `depot.css` (computador
 
 | Id | La tarea | Lo que se achicó o se guardó |
 |---|---|---|
-| `stock` | **Buscar un producto y ver cuánto hay.** El buscador grande arriba y, en la ficha, el número grande con «Hay N» en turquesa | El escáner del encabezado pasó al lado del buscador. Las columnas Sector y Mínimo salieron de la grilla: los productos van agrupados por sector y el mínimo está en la ficha, en el desplegable «Sector y mínimo». Los textos de los avisos de la ficha (sin contar, no inventariado, sin conexión) quedaron en una línea con su «?». Marca, código y proveedor, en gris chico. Abre con la ficha del martillo |
+| `stock` | **Buscar un producto y ver cuánto hay.** El buscador grande arriba y, en la ficha, el número grande con «Hay N» en turquesa | El escáner del encabezado pasó al lado del buscador. En la computadora, la ficha va al costado de la lista, que sigue a la vista, como en Productos. Las columnas Sector y Mínimo salieron de la grilla: los productos van agrupados por sector y el mínimo está en la ficha, en el desplegable «Sector y mínimo». Los textos de los avisos de la ficha (sin contar, no inventariado, sin conexión) quedaron en una línea con su «?». Marca, código y proveedor, en gris chico. Abre con la ficha del martillo |
 | `faulty` | **Ver qué hay para reclamar a cada proveedor.** | El resumen es «N un. para reclamar» con «?». El motivo y quién lo anotó, en gris chico. Vacías sin explicación |
 | `to-buy` | **Tildar lo que se pide y armar el borrador.** | El resumen es un número grande; proveedores y cuándo se calculó, en gris; la explicación de qué entra, en «?». «Actualizar» es un ícono. En la computadora, Mínimo y Ya pedido pasaron debajo de «Hay» |
 | `purchase-orders` | **Encontrar un pedido y ver cuáles esperan.** | Las tres tarjetas de números son dos filtros chicos («Esperan mercadería», «Atrasados»), que filtran, como pide la pantalla, con «?» para el plazo de 7 días; «En borrador», que la pantalla no pide, salió (está en el filtro de estado). «Del más nuevo al más viejo» salió |

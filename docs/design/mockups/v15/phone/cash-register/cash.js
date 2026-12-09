@@ -50,15 +50,15 @@
   function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   C.dayLabel = function (s, withMonth) {
     var x = parse(s);
-    if (s === "2026-12-08") return "hoy, martes 8";
-    if (s === "2026-12-07") return "ayer, lunes 7";
-    return DOW[x.getDay()] + " " + x.getDate() + (withMonth || x.getMonth() !== 11 ? " de " + MONTHS[x.getMonth()] : "");
+    if (s === "2026-12-08") return "hoy";
+    if (s === "2026-12-07") return "ayer";
+    return String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0") + (withMonth ? "/" + x.getFullYear() : x.getFullYear() !== 2026 ? "/" + String(x.getFullYear()).slice(2) : "");
   };
   C.dayShort = function (s) {
     var x = parse(s);
     if (s === "2026-12-08") return "Hoy";
     if (s === "2026-12-07") return "Ayer";
-    return C.cap(DOW[x.getDay()].slice(0, 3)) + " " + x.getDate() + "/" + (x.getMonth() + 1);
+    return String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0");
   };
   C.ofDay = function (s) { var l = C.dayLabel(s); return (/^(hoy|ayer)/.test(l) ? "de " : "del ") + l; };
   C.cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
@@ -157,18 +157,18 @@
   /* ---------------- Los cierres guardados ---------------- */
   function cl(o) { return Object.assign({ fund: 20000, recounts: null, note: "", late: null, adjusted: null, compared: null, startFund: 20000 }, o); }
   C.CLOSINGS = [
-    cl({ id: "c1", date: "2026-12-07", time: "20:12", who: "Lucía Ferreyra", from: "lunes 7, 13:04", expected: 152300, counted: 147300, note: "Revisé dos veces y faltan 5.000.", recounts: [147300, 147300], adjusted: [{ when: "hoy 09:20", who: "Lucía Ferreyra", amount: 5000, why: "Un fajo de $ 5.000 quedó en el cajón chico" }], compared: { posnet: 186000, cards: 186000, bank: 52000, transfer: 52000 } }),
-    cl({ id: "c2", date: "2026-12-07", time: "13:04", who: "Marcos Paz", from: "sábado 5, 13:30", expected: 98400, counted: 98400 }),
-    cl({ id: "c3", date: "2026-12-05", time: "13:30", who: "Marcos Paz", from: "viernes 4, 20:05", expected: 133500, counted: 135000, note: "Sobra: capaz un vuelto mal dado.", compared: { posnet: 91000, cards: 91000, bank: 18000, transfer: 18000 } }),
-    cl({ id: "c4", date: "2026-12-04", time: "20:05", who: "Lucía Ferreyra", from: "jueves 3, 20:10", expected: 211700, counted: 211400, compared: { posnet: 148500, cards: 148500, bank: 40000, transfer: 40000 } }),
-    cl({ id: "c5", date: "2026-12-03", time: "20:10", who: "Marcos Paz", from: "miércoles 2, 20:02", expected: 187200, counted: 187200, late: [{ what: "Venta en efectivo sin conexión", when: "jueves 3, 18:02 · llegó el viernes 4, 09:15", who: "Tomás Rivas", amount: 4000 }], compared: { posnet: 120000, cards: 125000, bank: 22000, transfer: 22000 } }),
-    cl({ id: "c6", date: "2026-12-02", time: "20:02", who: "Lucía Ferreyra", from: "martes 1, 20:15", expected: 176900, counted: 176100 }),
-    cl({ id: "c7", date: "2026-12-01", time: "20:15", who: "Marcos Paz", from: "lunes 30, 20:00", expected: 164000, counted: 164000, compared: { posnet: 99000, cards: 99000, bank: 31000, transfer: 31000 } }),
-    cl({ id: "c8", date: "2026-11-30", time: "20:00", who: "Lucía Ferreyra", from: "sábado 28, 13:20", expected: 142600, counted: 142800 }),
-    cl({ id: "c9", date: "2026-11-28", time: "13:20", who: "Marcos Paz", from: "viernes 27, 20:08", expected: 121300, counted: 121300 }),
-    cl({ id: "c10", date: "2026-11-27", time: "20:08", who: "Lucía Ferreyra", from: "jueves 26, 20:01", expected: 198700, counted: 197500, note: "No encuentro el faltante.", recounts: [196500, 197500] }),
-    cl({ id: "c11", date: "2026-11-26", time: "20:01", who: "Marcos Paz", from: "miércoles 25, 20:11", expected: 168900, counted: 168900 }),
-    cl({ id: "c12", date: "2026-11-25", time: "20:11", who: "Lucía Ferreyra", from: "martes 24, 20:06", expected: 155200, counted: 155700 })
+    cl({ id: "c1", date: "2026-12-07", time: "20:12", who: "Lucía Ferreyra", from: "07/12 13:04", expected: 152300, counted: 147300, note: "Revisé dos veces y faltan 5.000.", recounts: [147300, 147300], adjusted: [{ when: "hoy 09:20", who: "Lucía Ferreyra", amount: 5000, why: "Un fajo de $ 5.000 quedó en el cajón chico" }], compared: { posnet: 186000, cards: 186000, bank: 52000, transfer: 52000 } }),
+    cl({ id: "c2", date: "2026-12-07", time: "13:04", who: "Marcos Paz", from: "05/12 13:30", expected: 98400, counted: 98400 }),
+    cl({ id: "c3", date: "2026-12-05", time: "13:30", who: "Marcos Paz", from: "04/12 20:05", expected: 133500, counted: 135000, note: "Sobra: capaz un vuelto mal dado.", compared: { posnet: 91000, cards: 91000, bank: 18000, transfer: 18000 } }),
+    cl({ id: "c4", date: "2026-12-04", time: "20:05", who: "Lucía Ferreyra", from: "03/12 20:10", expected: 211700, counted: 211400, compared: { posnet: 148500, cards: 148500, bank: 40000, transfer: 40000 } }),
+    cl({ id: "c5", date: "2026-12-03", time: "20:10", who: "Marcos Paz", from: "02/12 20:02", expected: 187200, counted: 187200, late: [{ what: "Venta en efectivo sin conexión", when: "03/12 18:02 · llegó el viernes 4, 09:15", who: "Tomás Rivas", amount: 4000 }], compared: { posnet: 120000, cards: 125000, bank: 22000, transfer: 22000 } }),
+    cl({ id: "c6", date: "2026-12-02", time: "20:02", who: "Lucía Ferreyra", from: "01/12 20:15", expected: 176900, counted: 176100 }),
+    cl({ id: "c7", date: "2026-12-01", time: "20:15", who: "Marcos Paz", from: "30/11 20:00", expected: 164000, counted: 164000, compared: { posnet: 99000, cards: 99000, bank: 31000, transfer: 31000 } }),
+    cl({ id: "c8", date: "2026-11-30", time: "20:00", who: "Lucía Ferreyra", from: "28/11 13:20", expected: 142600, counted: 142800 }),
+    cl({ id: "c9", date: "2026-11-28", time: "13:20", who: "Marcos Paz", from: "27/11 20:08", expected: 121300, counted: 121300 }),
+    cl({ id: "c10", date: "2026-11-27", time: "20:08", who: "Lucía Ferreyra", from: "26/11 20:01", expected: 198700, counted: 197500, note: "No encuentro el faltante.", recounts: [196500, 197500] }),
+    cl({ id: "c11", date: "2026-11-26", time: "20:01", who: "Marcos Paz", from: "25/11 20:11", expected: 168900, counted: 168900 }),
+    cl({ id: "c12", date: "2026-11-25", time: "20:11", who: "Lucía Ferreyra", from: "24/11 20:06", expected: 155200, counted: 155700 })
   ];
   C.CLOSINGS.forEach(function (c) { c.diff = c.counted - c.expected; c.left = Math.min(c.fund, c.counted); c.out = c.counted - c.left; });
   C.closing = function (cid) { return C.CLOSINGS.filter(function (c) { return c.id === cid; })[0]; };

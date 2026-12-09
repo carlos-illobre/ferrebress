@@ -12,7 +12,7 @@
     '<div class="list-col" style="flex:1;min-height:0"><div class="table-wrap"><table class="table" id="tr-table"><thead><tr><th>Cliente</th><th>Teléfono</th><th class="num">Debe</th><th class="num">Atrasado</th><th>Lo más viejo</th><th></th></tr></thead><tbody></tbody></table></div><div class="list-foot"></div></div></div>';
   document.body.insertBefore(main, document.body.firstChild);
 
-  function list() { return MODE === "empty" ? [] : C.all.filter(function (c) { return c.late; }).sort(function (a, b) { return b.late - a.late; }); }
+  function list() { return MODE === "empty" ? [] : C.all.filter(function (c) { return c.late && !c.inactive; }).sort(function (a, b) { return b.late - a.late; }); }
   function render() {
     var l = list(), tb = FB.$("#tr-table tbody"), off = FB.offline(), remind = FB.can("collectAccounts") || FB.can("manageCustomers");
     var late = l.reduce(function (a, c) { return a + c.lateAmount; }, 0);

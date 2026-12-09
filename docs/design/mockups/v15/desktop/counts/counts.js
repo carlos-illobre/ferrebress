@@ -18,7 +18,7 @@
   function render() {
     var b = $("[data-body]"), html = "";
     if (scenario === "nosectors") {
-      b.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("layers", "icon-xl") + '</div><div class="t-section">Todavía no hay sectores</div><p>El primer paso: crear uno y ponerle productos.</p><button class="btn btn-primary" data-go="sectors">' + FB.icon("plus", "icon-s") + "Crear el primer sector</button></div>";
+      b.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("layers", "icon-xl") + '</div><div class="t-section">Todavía no hay sectores <button class="help-q" data-help="El primer paso: crear uno y ponerle productos." aria-label="Por qué está vacía">?</button></div><button class="btn btn-primary" data-go="sectors">' + FB.icon("plus", "icon-s") + "Crear el primer sector</button></div>";
       FB.decorate(b); return;
     }
     var open = D.sectors.filter(function (s) { return s.open; });
@@ -38,7 +38,7 @@
             '<td class="r">' + (D.can("countStock") ? '<span class="btn sm' + (s.open ? "" : " btn-soft") + '">' + (s.open ? FB.icon("play", "icon-s") + "Retomar" : FB.icon("list-checks", "icon-s") + "Contar") + "</span>" : "") + "</td></tr>";
         }).join("") + "</tbody></table></div></section>";
     } else {
-      html += '<div class="empty"><div class="badge">' + FB.icon("circle-check", "icon-xl") + '</div><div class="t-section">Está todo al día</div><p>Lo próximo vence el 12/12: 4 productos A de Mostrador.</p></div>';
+      html += '<div class="empty"><div class="badge">' + FB.icon("circle-check", "icon-xl") + '</div><div class="t-section">Está todo al día <button class="help-q" data-help="Lo próximo vence el 12/12: 4 productos A de Mostrador." aria-label="Por qué está vacía">?</button></div></div>';
     }
     if (scenario !== "uptodate") html += '<div class="notice ct-nosector">' + FB.icon("pin", "icon") + '<div class="grow"><b>' + D.noSectorDue + " vencidos sin sector</b></div><button class=\"help-q\" data-help=\"Productos con el conteo vencido que no están en ningún sector. Para contarlos, ponelos en uno.\">?</button>" + '<button class="btn sm" data-act="nosec">Ver los «Sin sector»</button></div>';
     b.innerHTML = html; FB.decorate(b);
