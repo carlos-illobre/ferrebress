@@ -4,5 +4,6 @@ window.V3_READY = [
   "app-frame", "sale", "charge", "products", "stock", "cash-register", "overview", "administration",
   "anomalies", "list-files", "ai-settings", "readers", "processes", "process", "process-editor", "duplicates",
   "free-items", "price-lists", "price-list-review", "supplier", "own-list", "today-sales", "send-invoice", "quotes",
-  "customer-orders", "customers", "customer", "to-remember"
+  "customer-orders", "customers", "customer", "to-remember", "close-register", "register-closings", "register-adjustment", "business-sales",
+  "business-purchases", "inventory", "expenses", "accountant", "suppliers-debt", "not-sold"
 ];

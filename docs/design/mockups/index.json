@@ -3338,6 +3338,176 @@
      "path": "mockups/v3/phone/to-remember/index.html"
     }
    ]
+  },
+  {
+   "id": "v3-close-register",
+   "title": "Cerrar la caja",
+   "module": "Versión 3 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/close-register/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/close-register/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-register-closings",
+   "title": "Caja → Cierres",
+   "module": "Versión 3 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/register-closings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/register-closings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-register-adjustment",
+   "title": "Ajuste de caja",
+   "module": "Versión 3 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/register-adjustment/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/register-adjustment/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-business-sales",
+   "title": "Negocio → Ventas",
+   "module": "Versión 3 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/business-sales/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/business-sales/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-business-purchases",
+   "title": "Negocio → Compras",
+   "module": "Versión 3 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/business-purchases/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/business-purchases/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-inventory",
+   "title": "Negocio → Inventario",
+   "module": "Versión 3 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/inventory/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/inventory/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-expenses",
+   "title": "Negocio → Gastos",
+   "module": "Versión 3 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/expenses/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/expenses/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-accountant",
+   "title": "Para el contador",
+   "module": "Versión 3 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/accountant/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/accountant/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-suppliers-debt",
+   "title": "Negocio → Proveedores",
+   "module": "Versión 3 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/suppliers-debt/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/suppliers-debt/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-not-sold",
+   "title": "Lo que no se vendió",
+   "module": "Versión 3 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/not-sold/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/not-sold/index.html"
+    }
+   ]
   }
  ]
 }
