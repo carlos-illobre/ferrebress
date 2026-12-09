@@ -26,15 +26,16 @@ capítulo que lo usa.
   redondea. Solo quien tiene «Cambiar los ajustes» (R1.4) puede cambiar algo; sin ese permiso cada
   ajuste se ve con su valor, sin poder tocarlo, y la pantalla dice arriba qué permiso hace falta
   para cambiarlo y quién lo tiene.
-- **R1.3** **Cada ajuste dice en una línea qué cambia**, y la pantalla dice arriba que lo que se fija
-  acá vale para todos. Los ajustes se agrupan por tema: los precios (el redondeo, los márgenes
-  rápidos y los días de un costo viejo, R14.4), las listas de precios (R8, con la cotización del
-  dólar y los días sin cambiarla, R14.1 a R14.3),
-  la IA (R13), vender (R15), la factura (R16), el depósito (R17), las compras (R18), los clientes
-  (R19), la caja y los números del negocio, con las categorías de gastos (R20), el negocio (la zona
-  horaria y los datos del negocio), el acceso (los tiempos de la sesión, los días del vínculo y la
-  entrada, R11), sin conexión (R21), y mejoras y errores y procesos (R22). Cada capítulo que trae un
-  ajuste para todos lo suma acá, en su grupo, con las mismas reglas.
+- **R1.3** **Cada ajuste dice en una línea qué cambia**, y la pantalla dice arriba que lo que se
+  fija acá vale para todos. Esa línea se ve en la computadora; en el celular, cada ajuste muestra
+  solo su rango (00 · R3.2). Los ajustes se agrupan por tema, en 13 grupos: los precios (el
+  redondeo, los márgenes rápidos, los días de un costo viejo, R14.4, y las fotos de los productos,
+  R12), las listas de precios (R8, con la cotización del dólar y los días sin cambiarla, R14.1 a
+  R14.3), la IA (R13), vender (R15), la factura (R16), el depósito (R17), las compras (R18), los
+  clientes (R19), la caja y los números del negocio, con las categorías de gastos (R20), el negocio
+  (la zona horaria y los datos del negocio), el acceso (los tiempos de la sesión, los días del
+  vínculo y la entrada, R11), sin conexión (R21), y mejoras y errores y procesos (R22). Cada
+  capítulo que trae un ajuste para todos lo suma acá, en su grupo, con las mismas reglas.
 - **R1.4** **El permiso es «Cambiar los ajustes»,** en el grupo «Administración», que deja cambiar
   cualquier ajuste de esta pantalla. Como todo permiso nuevo, se le suma solo al rol Administrador
   (02 · R7.4). **Dos cosas no las cambia:** la clave de la IA (R13.2) y el CUIT y el certificado de
@@ -47,12 +48,13 @@ capítulo que lo usa.
 - **R1.7** **Con el celular y la computadora vinculados,** ir a Administración se espeja como
   cualquier pantalla (03 · R6). Un cambio hecho en uno se ve en los dos, porque es el mismo valor
   para todos.
-- **R1.8** **En la computadora, con el teclado se llega por grupo, no por ajuste:** una letra fija
-  (00 · R2.8) lleva la marca a la lista de los grupos, donde cada grupo se elige con su letra sola, sin Alt, como en el
-  menú (00 · R2.13); adentro del grupo, ↑ y ↓ recorren sus ajustes, y ← y → las opciones de cada
-  uno. Son unos 60 ajustes en más de diez grupos: no entran en las 8 letras fijas de una pantalla
-  ni con una por grupo, y una tecla por opción llenaría la pantalla de letras sin ahorrar nada. En
-  el celular no hay teclado (00 · R2): las letras no existen ahí.
+- **R1.8** **En la computadora, con el teclado se llega por grupo, no por ajuste:** Alt + G, su
+  letra fija (00 · R2.8), lleva la marca a la lista de los grupos, donde cada grupo se elige con su
+  letra sola, sin Alt, como en el menú (00 · R2.13); esas letras no cuentan en las 8 de la pantalla.
+  Adentro del grupo, ↑ y ↓ recorren sus ajustes, y ← y → las opciones de cada uno. Son unos 60
+  ajustes en 13 grupos: no entran en las 8 letras fijas de una pantalla ni con una por grupo, y una
+  tecla por opción llenaría la pantalla de letras sin ahorrar nada. En el celular no hay teclado
+  (00 · R2): las letras no existen ahí.
 - **R1.9** **En el celular, una página por grupo,** como los Ajustes del teléfono: Administración
   muestra la lista de los grupos (R1.3) y cada grupo se abre en su propia página, con sus ajustes;
   «‹ Atrás» vuelve a la lista. Lo de arriba de la pantalla (que vale para todos y, sin el permiso,
@@ -242,6 +244,8 @@ capítulo que lo usa.
   con las que tenía.
 
 ## 12. Las fotos de los productos
+
+Van en el grupo de los precios (R1.3).
 
 - **R12.1** **El tamaño máximo del archivo de una foto** (07 · R8.4): de 1 a 30 MB; de arranque, 20 MB.
 - **R12.2** **Vale desde la foto siguiente que se pone;** las ya guardadas quedan como están. El
@@ -466,9 +470,15 @@ capítulo que lo usa.
 - **E91** **Dado** Administración en el celular, **cuando** se abre, **entonces** se ve la lista de
   los grupos; **cuando** se toca «Vender», **entonces** se abre una página con solo los ajustes de
   Vender, y «‹ Atrás» vuelve a la lista.
-- **E92** **Dado** Administración en la computadora, **cuando** se toca la letra fija de los grupos y
-  después la letra de un grupo, **entonces** la marca va a ese grupo y ↑ ↓ recorren sus ajustes; en
-  el celular no hay letras.
+- **E92** **Dado** Administración en la computadora, **cuando** se toca Alt + G y después la letra
+  de un grupo, sola, sin Alt, **entonces** la marca va a ese grupo y ↑ ↓ recorren sus ajustes; en el
+  celular no hay letras.
+- **E95** **Dado** el ajuste de los días del vínculo, **cuando** se lo mira en la computadora,
+  **entonces** dice en una línea qué cambia y su rango, de 1 a 365; **cuando** se lo mira en el
+  celular, **entonces** se ve solo el rango.
+- **E96** **Dado** Administración, **cuando** se abre el grupo de los precios, **entonces** están el
+  redondeo, los márgenes rápidos, los días de un costo viejo y el tamaño máximo de la foto de los
+  productos.
 
 ### Guardar
 

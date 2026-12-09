@@ -61,7 +61,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   cliente.
 - **No reserva stock:** avisa si al convertirlo no alcanza.
 - **La lista de presupuestos** muestra su estado (vigente, vencido, convertido) y se busca por
-  cliente, producto o número.
+  cliente, producto o número; en la computadora, los estados son pastillas que filtran, y el filtro
+  se repite en el «…».
 
 ### El comprobante por WhatsApp o PDF
 
@@ -83,6 +84,10 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   aparte lo devuelto y lo anulado.
 - **La ganancia del día** se ve solo con «Ver la ganancia» (14), que incluye «Ver costos».
 - **Quien vende sin «Ver las ventas del día»** ve solo sus propias ventas de hoy, sin totales.
+- **Otro día,** con «Ver ventas de otros días»: de una lista de los últimos 7 días, o con «Elegir
+  fecha».
+- **En la computadora,** tres letras fijas: B (buscar), F (factura) y C (cambiar o devolver); el
+  resto, en el «…» de la venta.
 - **Cada venta muestra** la hora, quién cobró, el cliente, los medios de pago con sus importes, los
   renglones, el estado de la factura (emitida, pendiente, rechazada) y sus cambios, devoluciones y
   correcciones.
@@ -108,11 +113,13 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 
 ### Armar la venta
 
-- **Buscar con una foto** (07) está también en Vender, solo en el celular.
+- **Buscar con una foto** (07) está también en Vender, al lado de la caja de búsqueda, solo en el
+  celular.
 - **Vender en el celular:** a la vista, el cliente, el buscador, «Escanear» y «Cobrar»; todo lo demás,
   en el «…».
 - **Lo que no está en el catálogo** se vende como ítem libre, con descripción y precio tipeados: no
-  mueve stock y queda en una lista para revisar. No se da de alta un producto desde la venta (07).
+  mueve stock y queda en una lista para revisar; uno ya revisado vuelve a la lista con «Volver a
+  revisar». No se da de alta un producto desde la venta (07).
 - **El margen se cambia desde la venta** solo con «Cambiar márgenes» (07) y queda guardado en el
   producto; sin ese permiso, solo el precio a mano.
 - **El precio a mano** lo pone quien tiene «Poner precio a mano», sin tope; si queda por debajo del
@@ -263,8 +270,9 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   lleva un motivo de una lista cerrada («No había», «Precio», «No lo trabajamos», «Lo va a pensar»).
   Vaciar la venta no anota nada. Se anota también sin conexión.
 - **Lo ve** quien tiene «Ver lo que no se vendió», en Negocio: agrupado por producto o descripción,
-  con cuántas veces se pidió, por qué motivo y en qué período (en el celular, Hoy, Semana y Mes a la
-  vista; el rango y el motivo, en el «…»). Desde ahí un producto se pasa a mano
+  con cuántas veces se pidió, por qué motivo y en qué período; el período y el motivo se ven arriba
+  (en el celular, Hoy, Semana y Mes; el rango, en el «…»). «Juntar con…» une solo descripciones
+  libres. Desde ahí un producto se pasa a mano
   a «para comprar» (11), y sale de esa lista cuando entra en un pedido enviado.
 
 ### Sin conexión (15b)
@@ -306,6 +314,9 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 
 ## Lo que falta decidir
 
-Nada. Lo que Vender usa de otros capítulos está en sus reglas: la cuenta corriente (13), el
+- **Cuántos días ofrece la lista de «otro día» en Ventas del día (R12.1):** se escribió 7, como
+  propuesta; falta que Carlos lo confirme.
+
+Lo que Vender usa de otros capítulos está en sus reglas: la cuenta corriente (13), el
 cierre de caja (14), el stock y sus ajustes (09) y «Para comprar» con los fallados (11). Qué letra
 lleva cada acción de cada pantalla va con la maqueta.

@@ -64,7 +64,7 @@ La venta en curso. Es lo primero que se abre (R1.1).
   (R2.10).
 - Dejar la venta en espera y retomar otra (R2.11); vaciarla, con «Deshacer» (R2.13).
 - «Pasar a la caja», en el celular; con más de una computadora, eligiendo a cuál (R6.5).
-- «Buscar con una foto», en el celular (R2.16).
+- «Buscar con una foto», en el celular, al lado de la caja de búsqueda (R2.16; 07 · pantalla 7).
 - «No llevó», con su motivo opcional, también sin conexión (R19.1, R19.2, R19.6).
 - «Guardar como presupuesto», eligiendo la vigencia (R17.2, R17.3).
 - Tomar un pedido de cliente del producto que se está mirando (R18.1).
@@ -157,7 +157,8 @@ Las ventas ya cobradas (R12).
 - Arriba, con «Ver las ventas del día»: el total, cuántas ventas, lo cobrado con cada medio y el
   promedio; aparte, lo devuelto, lo anulado y los «Cobros de cuenta corriente» (R12.2). Con «Ver la
   ganancia», la ganancia (R12.3). Sin «Ver las ventas del día», nada de esto.
-- El día que se mira, que se cambia con «Ver ventas de otros días» (R12.1).
+- El día que se mira, que se cambia con «Ver ventas de otros días»: de una lista de los últimos 7
+  días, o con «Elegir fecha» (R12.1).
 - Un buscador de ventas, por producto, cliente, importe o número de factura, que llega hasta la
   garantía de lo fallado y dice cuáles pasaron el plazo de cambios (R12.6).
 - Las ventas, de la más nueva a la más vieja: hora, quién cobró, cliente, medios, total, estado de
@@ -183,10 +184,11 @@ Las ventas ya cobradas (R12).
 **Vacía:** «Todavía no hay ventas hoy»; al buscar sin resultados, que se pruebe con otro dato o,
 con el permiso, «Cambio sin la venta».
 
-**Teclado (computadora):** una letra fija para el buscador; ↑ ↓ recorren las ventas y Enter abre la
-elegida. En la venta abierta, letras fijas para mandar la factura y para cambiar o devolver, lo que
-más se hace con una venta ya cobrada; el resto (anular, corregir, marcar «hecho» un reintegro,
-reintentar la factura rechazada o emitirla con la fecha de hoy) va en el «…» de la venta. En el «…»
+**Teclado (computadora):** las letras fijas son tres: Alt + B, el buscador; y en la venta abierta,
+Alt + F, mandar la factura, y Alt + C, cambiar o devolver, lo que más se hace con una venta ya
+cobrada. ↑ ↓ recorren las ventas y Enter abre la elegida. El resto (anular, corregir, marcar
+«hecho» un reintegro, reintentar la factura rechazada o emitirla con la fecha de hoy) va en el «…»
+de la venta. En el «…»
 de la pantalla, actualizar, cambiar de día y «Cambio sin la venta».
 
 ## 5. Cambiar o devolver
@@ -225,7 +227,8 @@ lo que se lleva y Enter en el último paso confirma.
 
 La lista de presupuestos (R17). Necesita conexión.
 
-**Muestra:** un buscador por cliente, producto o número; un filtro por estado; y cada presupuesto
+**Muestra:** un buscador por cliente, producto o número; un filtro por estado, que en la
+computadora son pastillas a la vista y se repite en el «…» de la pantalla (R17.7); y cada presupuesto
 con su número, fecha, cliente, total, hasta cuándo vale, estado y quién lo hizo (R17.7). Al abrir
 uno: sus renglones con cantidad y precio, sus descuentos, su total y, si está convertido, el acceso
 a su venta.
@@ -272,22 +275,24 @@ del pedido; los filtros, en el «…» de la pantalla.
 
 Para quien tiene «Ver lo que no se vendió» (R19.4). Necesita conexión.
 
-**Muestra:** el período elegido; un filtro por motivo; y los grupos, por producto o descripción,
+**Muestra:** arriba, el período elegido y el filtro por motivo, a la vista (R19.4); y los grupos,
+por producto o descripción,
 con cuántas veces se pidió, cuántas unidades, los motivos y el último precio mostrado, primero lo
 que más se pidió. Al abrir un grupo, cada vez: cuándo, quién atendía, cantidad, precio y motivo.
 «Actualizar», con la hora de lo que se ve.
 
-**Se puede:** cambiar el período y el filtro; juntar dos grupos de descripción que son lo mismo, y
-separarlos (R19.4); pasar un producto a «para comprar», con «Encargar
+**Se puede:** cambiar el período y el filtro; juntar dos grupos de descripción libre que son lo
+mismo, con «Juntar con…», y separarlos; un grupo de un producto del catálogo no se junta (R19.4); pasar un producto a «para comprar», con «Encargar
 compras»; lo ya pasado dice «En para comprar» (R19.5).
 
 **Vacía:** «En este período no se anotó nada», con cómo se anota desde la venta.
 
 **Teclado (computadora):** ↑ ↓ recorren y Enter abre un grupo; una letra fija pasa el elegido a
-«para comprar». En el «…» de la pantalla, el período, el filtro por motivo y actualizar.
+«para comprar». En el «…» de la pantalla, el período y el filtro por motivo, repetidos, y
+actualizar; en el «…» de un grupo de descripción libre, «Juntar con…».
 
-**Celular:** Hoy, Semana y Mes, a la vista; el rango de fechas, el filtro por motivo y actualizar,
-en el «…» de la pantalla (R19.4).
+**Celular:** arriba, Hoy, Semana y Mes y el filtro por motivo, a la vista; el rango de fechas y
+actualizar, en el «…» de la pantalla (R19.4).
 
 ## 9. Catálogo → Ítems libres
 
@@ -298,12 +303,13 @@ cantidad, precio, quién lo vendió y cuándo; con un filtro, los ya revisados, 
 corresponden.
 
 **Se puede:** anotar a qué producto del catálogo corresponde, buscándolo, o marcarlo «Revisado»,
-con «Deshacer».
+con «Deshacer»; y devolver uno ya revisado a la lista con «Volver a revisar» (R2.9).
 
 **Vacía:** «No hay ítems libres para revisar».
 
 **Teclado (computadora):** ↑ ↓ recorren, una letra fija busca el producto del elegido y otra lo
-marca revisado. El filtro de los ya revisados, en el «…» de la pantalla.
+marca revisado. El filtro de los ya revisados, en el «…» de la pantalla; «Volver a revisar», en el
+«…» de un ítem ya revisado.
 
 ## Lo que se agrega a otras pantallas
 

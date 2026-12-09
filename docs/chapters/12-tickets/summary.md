@@ -36,10 +36,12 @@ Reglas completas en [rules.md](rules.md).
   mensaje.
 - **Cada aviso tiene mensajes,** solo de texto, entre quien lo mandó y quien atiende. Un aviso mandado
   no lo cambia ni lo borra su autor.
-- **Un repetido** se marca «Igual al N» y queda unido al otro: los dos autores ven cómo sigue.
+- **Un repetido** se marca «Igual al N» y queda unido al otro: los dos autores ven cómo sigue; en
+  «Mis avisos», el unido muestra el estado del principal.
 - **«Errores sin aviso»** lista los que nadie avisó, con cuántas veces pasó cada uno.
-- **Nadie recibe nada solo:** quien atiende ve un número junto a Mejoras y errores, y quien mandó, uno
-  cuando un aviso suyo cambia de estado o tiene una respuesta.
+- **Nadie recibe nada solo:** cada pestaña muestra su número: «Mis avisos», los suyos que cambiaron
+  de estado o tienen una respuesta; «Todos», para quien atiende, lo nuevo. La opción Mejoras y
+  errores, en Más, muestra la suma, que no se suma al número de Más.
 - **A quien programa** le llegan en un archivo que baja quien atiende (texto, capturas, pasos,
   versión); el aviso queda «En el plan».
 - **No usa IA:** el tipo, los repetidos y la nota los pone quien atiende.

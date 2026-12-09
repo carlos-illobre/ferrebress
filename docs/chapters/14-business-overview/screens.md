@@ -23,6 +23,9 @@ Valen para todas, salvo que se diga otra cosa:
 
 ## 1. Caja: la caja abierta
 
+Aparece solo para quien puede hacer algo en ella: «Mover dinero de la caja», «Ver los cierres de
+caja» o «Cerrar la caja» (R1.3); en el celular, como pestaña de Vender.
+
 **Muestra:**
 
 - Desde cuándo está abierta: la fecha y la hora del último cierre. Si no se cerró el día anterior,
@@ -151,7 +154,8 @@ El ajuste que deja la anulación de un pago de cuenta corriente (R7.3) o de un p
 ## Cómo va el negocio
 
 Las seis pestañas comparten, arriba: el período (hoy, esta semana, este mes, este año o un rango,
-R10.1), que vale para todas; «Actualizar» y de qué hora son los números (R9.5); y, en cada tabla,
+R10.1), que vale para todas, salvo «Para el contador», que elige el mes, y Gastos para quien solo
+tiene «Cargar gastos», que es siempre «este mes» (R14.7); «Actualizar» y de qué hora son los números (R9.5); y, en cada tabla,
 «Bajar planilla» (R9.8).
 
 **Teclado (computadora), en las seis:** ← → cambian de pestaña; Alt + P y después la letra del período (la primera de su nombre);
@@ -169,7 +173,7 @@ Con «Ver cómo va el negocio».
   anterior y con el mismo período del año pasado. Si el período no terminó, contra los mismos días
   del otro, y dice contra qué días es; «hoy» se compara con ayer hasta la misma hora (R10.2). En el celular, a
   la vista solo la del período anterior; la del año pasado, al tocar el número.
-- El único gráfico: las ventas por día del período contra el anterior y, con «Ver la ganancia», la
+- El único gráfico (R9.7): las ventas por día del período contra el anterior y, con «Ver la ganancia», la
   ganancia bruta (R10.4). Sus números se leen también como tabla.
 - Con «Ver la deuda con proveedores»: la deuda con proveedores y lo que vence en 7 días (R9.10).
 - Con «Ver la ganancia»: la ganancia bruta, los gastos y el resultado; el dinero invertido; y de
@@ -189,7 +193,7 @@ Con «Ver cómo va el negocio».
 - El total, la cantidad y el promedio por venta, con sus comparaciones; y lo devuelto, aparte
   (R11.1 a R11.3).
 - El reparto por medio de pago, por persona, por día de la semana y por hora, cada uno en su tabla
-  (R11.1, R11.5).
+  (R11.1, R11.5). Una barra fina en cada fila puede mostrar su parte: no cuenta como gráfico (R9.7).
 - «Lo que más se vende»: el ranking de productos, con las unidades, los pesos y, con «Ver la
   ganancia», la ganancia (R11.4).
 - Con «Ver la ganancia»: la ganancia bruta en pesos y en porcentaje, y lo vendido «sin costo»
@@ -238,7 +242,7 @@ Con «Ver la ganancia» o «Cargar gastos».
   categoría; el resultado (R12.3); y los retiros del dueño, aparte (R12.4).
 - La lista de gastos, del más nuevo al más viejo: fecha, categoría, importe, medio, nota, quién lo
   cargó, y las marcas «todos los meses» y «Anulado» (R14.4). Quien tiene solo «Cargar gastos» ve los
-  cargados acá, sin totales (R14.7).
+  cargados acá, sin totales y sin selector de período: su vista dice «este mes» (R14.7).
 
 **Se puede**, con «Cargar gastos»:
 
@@ -257,7 +261,8 @@ mes no»; el filtro por categoría, en el «…» de la pantalla.
 
 ## 12. Negocio → Para el contador
 
-Con «Ver la ganancia» (R16). En vez del período, se elige el mes.
+Con «Ver la ganancia» (R16). En vez del período, se elige el mes, entre los últimos 12; se abre en
+el anterior y el actual se marca «en curso» (R16.1).
 
 **Muestra:**
 
@@ -265,9 +270,11 @@ Con «Ver la ganancia» (R16). En vez del período, se elige el mes.
   crédito; y cuántas facturas pendientes o rechazadas quedan afuera, con acceso a verlas (R16.2,
   10).
 - Las compras del mes: neto, IVA por tasa, «Otros impuestos y percepciones» en su columna y total,
-  por tipo de factura (R16.1, R16.3).
+  por tipo de factura (R16.1, R16.3). Las facturas B y C llevan su total como neto, marcado «IVA
+  incluido», y no entran en la cuenta aproximada.
 - La cuenta aproximada: IVA de las ventas menos IVA de las compras, «a pagar» o «a favor», con la
-  aclaración de que es aproximada y de que no cuenta los otros impuestos y percepciones (R16.4).
+  aclaración de que es aproximada y de que no cuenta los otros impuestos y percepciones ni las
+  compras con factura B o C (R16.4).
 
 **Celular:** un bloque por comprobante, con su neto, su IVA y su total, en vez de las tablas; el
 detalle completo, en la planilla (R16.6).

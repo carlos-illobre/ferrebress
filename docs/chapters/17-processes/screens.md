@@ -50,12 +50,12 @@ La versión vigente de un proceso, para leerla. Se llega desde la pantalla 1.
 
 - El nombre, para qué es y cuándo se publicó.
 - El dibujo: los pasos, las decisiones con sus respuestas y las flechas, con quién hace cada paso
-  a simple vista y qué roles participan (R3.4). Se achica, se agranda y se recorre (R4.6).
+  a simple vista, cada rol con su color fijo, y qué roles participan (R3.4). Se achica, se agranda y se recorre (R4.6).
 - Con «Dibujar procesos», si hay un borrador con cambios.
 
 **Se puede:**
 
-- Bajarlo como imagen o como PDF (R5.8).
+- Bajarlo como imagen o como PDF (R5.8), también sin conexión: lo último que se vio (R1.5).
 - Con «Dibujar procesos»: «Dibujar» (pantalla 3), cambiar el nombre y para qué es, que se guardan
   al cambiarlos con «Deshacer» (R2.3), y borrar el proceso, con confirmación (R2.4).
 
@@ -77,12 +77,14 @@ proceso.
 
 **Se puede, sobre lo elegido** (R4.1):
 
-- Agregar un paso o una decisión después, o al final.
+- Agregar un paso o una decisión después, o al final. Después de una decisión, se pregunta
+  «¿Después de qué respuesta?» (R4.1).
 - Cambiar lo que dice y quién lo hace; al escribir quién lo hace, se ofrecen los que ya se usaron
   en ese dibujo.
 - En una decisión: agregar, cambiar y quitar respuestas.
 - Cambiar a dónde va una flecha, eligiendo el paso de destino.
-- Mover antes o después.
+- Mover antes o después: cambia de lugar con el de al lado, y las flechas quedan como estaban. Una
+  decisión no se mueve (R4.1).
 - Borrar; una decisión con pasos en sus salidas avisa cuántos se van y pide confirmar (R4.2).
 
 **Y además:**

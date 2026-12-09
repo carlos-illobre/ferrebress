@@ -294,6 +294,9 @@ recorrido, en Vender, 10).
 **En la ficha, muestra:**
 
 - El stock con sus marcas, el sector o «Sin sector», el mínimo y «Viene de a N» (R9.1, R9.4, R9.5).
+- Su letra de conteo, A, B o C, que se calcula sola por lo que se vende, con qué quiere decir y cada
+  cuánto se cuenta (16 · R7.1, R7.7). Un servicio o un combo, que no se cuentan, no la tienen
+  (16 · R3.5).
 - «En oferta hasta el <fecha>» y, con «Ver costos», el paso de la oferta en «Así se calcula»
   (R9.8).
 - Con «Ver costos», en lugar del proveedor único, **la lista de proveedores** (R10.1): cada uno con

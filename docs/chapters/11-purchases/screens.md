@@ -142,7 +142,8 @@ una compra (R10.5), con lo que había ya cargado.
 **El recorrido,** en este orden en los dos (R5.13): en el celular, un paso por vez; en la computadora, en una sola pantalla que se baja, con el resumen siempre a la vista:
 
 1. **La foto** (sección 7): «Sacar foto» en el celular, con la cámara o la galería; en la
-   computadora, «Sacar con el celular» o elegir un archivo; en los dos, el PDF. Se pueden sumar
+   computadora, «Sacar con el celular» o subirla como archivo, también sin el celular vinculado
+   (R7.3); en los dos, el PDF. Se pueden sumar
    fotos del mismo comprobante. Mientras lee se ve el avance, con «Cancelar». Si no se puede usar
    (tope del mes, sin clave, sin conexión, no se pudo leer), dice por qué y se sigue a mano (R7.8).
    Se puede seguir sin foto.
@@ -165,10 +166,10 @@ una compra (R10.5), con lo que había ya cargado.
 5. **Escanear lo que llegó:** cada lectura lleva al renglón de ese producto o lo suma (R5.13).
 6. **Confirmar:** un resumen con cuántos productos se reciben, cuántos van a «Fallados», cuántos
    quedan «sin producto», lo que falta del pedido, cuánto suma a la deuda si es una factura y, si el
-   total no da, la diferencia (R6.4). El botón dice lo que va a pasar: en la computadora, «Recibir y
-   sumar $ X a la deuda»; en el celular, «Recibir y sumar $ X», con la deuda en el resumen de arriba
-   (R5.11). Sin ninguna cantidad mayor que 0 ni un renglón «sin producto», no se confirma y dice por
-   qué (R5.16).
+   total no da, la diferencia (R6.4). El botón dice lo que va a pasar, en los dos: «Recibir · suma
+   $ X a la deuda» (R5.11). Sin ninguna cantidad mayor que 0 ni un renglón «sin producto», no se
+   confirma y dice por qué (R5.16). Con un renglón sin producto elegido, tampoco: el renglón dice
+   «Elegí el producto o dejalo sin producto» (R7.4).
 
 **Se puede:**
 
@@ -220,8 +221,8 @@ proveedor.
 
 ## 7. Negocio → Proveedores
 
-La deuda con los proveedores (sección 8). Sin «Ver la deuda con proveedores» se ven solo los
-proveedores con sus datos de contacto (R1.3).
+La deuda con los proveedores (sección 8). La ve cualquiera con sesión: sin «Ver la deuda con
+proveedores» se ven los proveedores con sus datos de contacto y los importes tapados (R1.3).
 
 **Muestra:**
 

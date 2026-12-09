@@ -92,7 +92,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ### Las pantallas
 
-- **Caja:** los movimientos de la caja abierta y «Retiro», «Gasto», «Ingreso» y «Cerrar la
+- **Caja,** solo para quien puede hacer algo en ella («Mover dinero de la caja», «Ver los cierres de
+  caja» o «Cerrar la caja»; en el celular, pestaña de Vender): los movimientos de la caja abierta y «Retiro», «Gasto», «Ingreso» y «Cerrar la
   caja»; y la pestaña «Cierres», con el historial.
 
 ## Lo decidido hasta ahora: «Cómo va el negocio»
@@ -133,6 +134,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   importe (en el celular, en una franja «N gastos para confirmar» que se abre al tocarla).
 - **En el celular, con más de 8 categorías,** se eligen de una lista con búsqueda en vez de botones.
 - **Los carga** quien tiene «Cargar gastos»; los de la caja, quien tiene «Mover dinero de la caja».
+  Quien solo tiene «Cargar gastos» ve lo que se cargó, sin totales ni selector de período: «este mes».
 - **Una categoría con gastos** se da de baja, no se borra.
 
 ### Compras, cuentas e impuestos
@@ -142,11 +144,13 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   Todo eso se ve con «Ver la deuda con proveedores», en todos lados.
 - **De los clientes se ve** el total que deben, lo atrasado y el saldo a favor, con un toque para ir a
   «Para recordar» (13).
-- **«Para el contador»:** por mes, las ventas (de las facturas de ARCA) y las compras, cada una con su
-  IVA por tasa, y una cuenta aproximada de lo que queda a pagar o a favor. Las compras llevan
-  «Otros impuestos y percepciones» en una columna aparte, fuera de esa cuenta. La planilla de
-  compras es la misma de Compras (11), con el CUIT de cada proveedor. En el celular, un bloque por
-  comprobante; el detalle completo, en la planilla.
+- **«Para el contador»:** por mes, elegido entre los últimos 12 (el actual, «en curso»), las ventas
+  (de las facturas de ARCA) y las compras, cada una con su IVA por tasa, y una cuenta aproximada de
+  lo que queda a pagar o a favor. Las compras llevan «Otros impuestos y percepciones» en una columna
+  aparte, fuera de esa cuenta. Una compra con factura B o C no separa el IVA: su total va como neto,
+  «IVA incluido», y no entra en la cuenta. La planilla de compras es la misma de Compras (11), con
+  el CUIT de cada proveedor. En el celular, un bloque por comprobante; el detalle completo, en la
+  planilla.
 - **Cada tabla se baja como planilla,** con el mismo permiso con que se ve.
 
 ### Permisos (02)
@@ -161,7 +165,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 - **Los números se calculan al abrir y al tocar «Actualizar»;** no se actualizan solos (constitución,
   III). Necesita conexión: sin ella se ve en gris lo último que se vio, con «Reintentar».
 - **Un solo gráfico,** en Resumen: ventas y ganancia por día del período, contra el anterior. Lo
-  demás, en números y tablas. Cada número abre su detalle y dice de dónde sale.
+  demás, en números y tablas; las barras finas de reparto dentro de una tabla no cuentan como
+  gráfico. Cada número abre su detalle y dice de dónde sale.
 - **El resumen en palabras** se arma con frases de reglas fijas, sin IA.
 - **En Quién hizo qué** (05) se anotan los gastos cargados, cambiados o anulados, los cambios de
   categorías y cada exportación, con qué y de qué período. Mirar no se anota.
@@ -172,4 +177,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ## Lo que falta decidir
 
-De este capítulo, nada.
+- **Quién ve Caja (R1.3):** la regla dice que aparece solo para quien puede hacer algo en ella, con
+  «Mover dinero de la caja» o «Ver los cierres de caja», y suma «Cerrar la caja», porque sin ella
+  quien solo cierra no llegaría al cierre. Falta que Carlos confirme que «Cerrar la caja» también
+  la muestra.

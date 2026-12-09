@@ -12,10 +12,12 @@ construyen con el capítulo 08.
 
 - **La pantalla:** en el celular y en la computadora; la ve cualquiera con sesión, y la cambia solo
   quien tiene «Cambiar los ajustes», que tiene el rol Administrador, salvo la clave de la IA y el
-  CUIT y el certificado de ARCA, que son solo del Superadministrador; agrupada por tema (precios,
-  listas, IA, vender, factura, depósito, compras, clientes, caja y negocio, acceso, sin conexión,
-  mejoras y errores y procesos); cada capítulo suma acá sus ajustes para todos; sin conexión, gris; en la computadora, con el
-  teclado, una letra fija lleva a los grupos, cada grupo con su letra sola, ↑ ↓ para sus ajustes y
+  CUIT y el certificado de ARCA, que son solo del Superadministrador; agrupada por tema en 13 grupos
+  (precios, con las fotos de los productos; listas, IA, vender, factura, depósito, compras,
+  clientes, caja y negocio, el negocio, acceso, sin conexión, y mejoras y errores y procesos); cada
+  capítulo suma acá sus ajustes para todos; la línea que explica qué cambia cada ajuste se ve en la
+  computadora, y en el celular solo el rango; sin conexión, gris; en la computadora, con el
+  teclado, Alt + G lleva a los grupos, cada grupo con su letra sola, sin Alt, ↑ ↓ para sus ajustes y
   ← → para sus opciones; en el celular, una página por grupo, como los Ajustes del teléfono (R1).
 - **Guardar:** al cambiarlo, con «Deshacer» 5 segundos y sin confirmación (salvo el redondeo y la cotización del dólar); un
   número fuera de su rango no se guarda y se dice el rango, que está en la regla de cada ajuste; si dos
@@ -38,7 +40,7 @@ construyen con el capítulo 08.
   cuántas bajas avisa una lista antes de aplicar (20 %), el tamaño máximo del archivo (30 MB), desde
   cuántas filas se avisa antes de leer (200.000), cuánto ocupan entre todos los archivos (100 MB) y a
   los cuántos días se borra el de una lista que nunca se aplicó (30) (R8).
-- **Las fotos de los productos:** el tamaño máximo del archivo (de 1 a 30 MB, 20 de arranque), que vale
+- **Las fotos de los productos,** en el grupo de los precios: el tamaño máximo del archivo (de 1 a 30 MB, 20 de arranque), que vale
   para las fotos nuevas. En qué tamaño se guarda la foto lo fija el sistema (R12).
 - **Los archivos de las listas:** en Más → Administración → Archivos de listas, cuánto ocupan y
   cada uno; quien tiene «Cambiar los ajustes» borra uno a mano (R10).

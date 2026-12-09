@@ -208,8 +208,11 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **R7.6** **Los productos con el conteo vencido que no tienen sector** se muestran aparte, con
   cuántos son y un acceso a la lista de stock filtrada por «Sin sector» (R3.4), para ubicarlos: sin
   sector no entran en ningún conteo propuesto.
-- **R7.7** **La letra de cada producto no se ve fuera de Conteos** y no cambia nada más: ni el
-  precio, ni el mínimo, ni lo que se compra.
+- **R7.7** **La letra de cada producto (A, B o C)** dice cuánto se vende al costo, comparado con el
+  resto (R7.1), y para eso sirve: para saber qué contar primero. Se calcula sola, con las ventas, y
+  nadie la pone a mano. Se ve en Conteos y en la ficha del producto (07), con qué quiere decir y
+  cada cuánto se cuenta esa letra (R7.2). No cambia nada más: ni el precio, ni el mínimo, ni lo que
+  se compra.
 - **R7.8** **Los números de este capítulo que fija un Administrador** (06 · R17.2, donde está el rango
   de cada uno; constitución, XIII), con su valor de arranque:
 
@@ -468,6 +471,9 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   **cuando** se abre «Para contar», **entonces** ese sector no está.
 - **E84** **Dado** un producto con el conteo vencido, **cuando** se le hace un «Hay N», **entonces**
   sigue con el conteo vencido y su sector sigue en «Para contar».
+- **E89** **Dado** el producto de E61 que es A, **cuando** se abre su ficha en Catálogo, **entonces**
+  se ve «A», con que es de lo que más se vende y que se cuenta cada mes; su precio, su mínimo y lo
+  que se compra no cambian por eso.
 
 ### Sin conexión
 

@@ -20,9 +20,10 @@ es la del capítulo.
 ## 12. «Ventas del día»
 
 - **R12.1** **Quién ve qué:** con «Ver las ventas del día», todas las ventas de hoy, de todos, con
-  sus totales. Con «Ver ventas de otros días», además, las de cualquier día, eligiéndolo. Quien tiene
-  «Vender» y ninguno de los dos ve solo sus propias ventas de hoy (las que cobró), sin totales.
-  «Hoy» es el día del negocio, en su zona horaria (00 · R8.4).
+  sus totales. Con «Ver ventas de otros días», además, las de cualquier día: se elige de una lista
+  de los últimos 7 días, o con «Elegir fecha» cualquier otro. Quien tiene «Vender» y ninguno de los
+  dos ve solo sus propias ventas de hoy (las que cobró), sin totales. «Hoy» es el día del negocio,
+  en su zona horaria (00 · R8.4).
 - **R12.2** **Arriba, los totales del día:** el total vendido, cuántas ventas, lo cobrado con cada
   medio de pago (Crédito, además, por cantidad de cuotas) y el promedio por venta. Aparte: lo
   devuelto, lo anulado y los «Cobros de cuenta corriente» (R5.13), que no suman al total vendido. Lo
@@ -194,6 +195,9 @@ es la del capítulo.
   abre, **entonces** ve la ganancia del día, con lo vendido sin costo aparte.
 - **E180** **Dado** una persona sin «Ver ventas de otros días», **cuando** mira la pantalla,
   **entonces** no puede elegir otro día; por fuera de la pantalla, el servidor lo rechaza.
+- **E335** **Dado** una persona con «Ver ventas de otros días», **cuando** va a cambiar de día,
+  **entonces** ve la lista de los últimos 7 días y «Elegir fecha»; con «Elegir fecha» elige un día
+  de hace dos meses y ve sus ventas.
 - **E181** **Dado** una venta de hace 10 días y el plazo en 15, **cuando** quien puede devolver busca
   por el nombre del producto, por el cliente, por el importe o por el número de factura,
   **entonces** la encuentra.

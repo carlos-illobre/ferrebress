@@ -17,12 +17,7 @@ Valen para todas, salvo que se diga otra cosa:
 
 ## 1. Catálogo → Listas
 
-Los proveedores y la entrada para subir una lista. **Maqueta de referencia:** «La mesa de entrada»
-([computadora](../../design/mockups/price-lists-suppliers/desktop/variant-1-desk/) y
-[celular](../../design/mockups/price-lists-suppliers/phone/variant-1-desk/)), ajustada a estas
-reglas; para el avance de la lectura, la escena de «El estante»
-([computadora](../../design/mockups/price-lists-suppliers/desktop/variant-3-shelf/)). La vista es
-provisoria.
+Los proveedores y la entrada para subir una lista.
 
 **Muestra:**
 
@@ -85,8 +80,8 @@ subiendo se sigue viendo mientras se trabaja en otra cosa.
 **Se puede:** cancelar mientras sube (no queda nada) o lee (la lista queda descartada y su archivo,
 guardado) (R4.11). Subir otras listas mientras tanto, de otros proveedores: cada una con su avance (R4.10).
 
-**El avance de la lectura** se muestra como en la escena de lectura de la maqueta «El estante»: la
-planilla que se lee fila por fila, con cuántas filas leyó de cuántas.
+**El avance de la lectura:** la planilla que se lee fila por fila, con cuántas filas leyó de
+cuántas.
 
 **Si no se pudo leer:** dice por qué, que la lista quedó guardada y que hay una anomalía para que
 alguien la mire (R4.6). No pregunta qué columna es qué.
@@ -148,7 +143,8 @@ Todo lo de un proveedor. Se llega desde la pantalla 1.
   ve cuántos cambian y se confirma (R3.5).
 - Subir una lista de este proveedor, con «Cargar listas» (pantalla 2).
 - Dar de baja el proveedor, con «Administrar proveedores», viendo antes cuántos productos pierden
-  su costo y cuántos quedan dados de baja (R2.4); o reactivarlo si está dado de baja (R2.5).
+  su costo y cuántos quedan dados de baja, y confirmando; no tiene «Deshacer» (R2.4). Se vuelve
+  atrás con «Reactivar», si está dado de baja (R2.5).
 
 **Teclado (computadora):** una letra fija para cada parte y otra para subir una lista. En el «…»
 de la ficha, agregar un descuento y dar de baja o reactivar el proveedor; en el «…» de cada
@@ -163,7 +159,12 @@ programador, automático o generado por IA), desde cuándo existe, qué lista le
 está activo. Se busca por proveedor.
 
 **Se puede:** desactivar un lector y volver a activarlo, con «Cambiar los ajustes» (06 · R1.4),
-con «Deshacer». La ve cualquiera con sesión, como Administración.
+con «Deshacer». Con el mismo permiso, elegir el proveedor de un lector que vino con la aplicación y
+todavía no tiene uno, en el «…» del lector (R5.1, R5.8). La ve cualquiera con sesión, como
+Administración.
+
+**Teclado (computadora):** ↑ ↓ recorren los lectores; activar o desactivar y elegir el proveedor,
+en el «…» de cada lector (00 · R2.14).
 
 ## Lo que se agrega a Administración
 

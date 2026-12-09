@@ -266,8 +266,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R10.4** **Dar de baja un cliente con deuda o con saldo a favor** avisa cuánto debe o cuánto tiene
   y deja hacerlo. Queda en el filtro «Dados de baja con deuda o saldo», desde donde se le sigue
   cobrando la deuda (R7) y devolviendo el saldo (R8.4).
-- **R10.5** **Quien vende ve** el nombre, el teléfono y el saldo de un cliente; el domicilio, el
-  correo, el DNI o CUIT, la nota y las compras se ven con «Ver clientes» (R1.2, R1.3).
+- **R10.5** **Quien vende no tiene «Ver clientes»:** ve solo el nombre, el teléfono y el saldo de
+  un cliente (R1.3); el domicilio, el correo, el DNI o CUIT, la nota y las compras se ven con «Ver
+  clientes» (R1.2).
 - **R10.6** **Si un cliente pide que se borren sus datos** y no tiene deuda ni saldo a favor, quien
   tiene «Administrar clientes» borra sus datos personales: el nombre, el teléfono, el DNI o CUIT, la
   razón social, el domicilio, el correo y la nota. Sus ventas y sus pagos quedan a nombre de

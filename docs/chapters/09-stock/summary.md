@@ -108,7 +108,8 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
 ### Las pantallas
 
 - **Depósito → Stock:** la lista con la cantidad y los filtros «Stock bajo», «Sin contar», «Con
-  apartados» y «Dados de baja con stock», buscando por texto o escaneando.
+  apartados» y «Dados de baja con stock», buscando por texto o escaneando; en la computadora, la
+  ficha del producto abierto se ve al costado de la lista.
 - **En la ficha:** «Hay N», «Sacar N» y la historia.
 - **Depósito → Fallados.**
 

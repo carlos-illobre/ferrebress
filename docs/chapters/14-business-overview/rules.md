@@ -50,10 +50,14 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   «Ajustar la caja» incluye «Ver los cierres de caja»: al tildarlo en un rol, el otro se tilda solo
   (02 · R7.1), porque para corregir un cierre hay que ver su diferencia. Como todo permiso nuevo,
   se le suman solos al rol Administrador (02 · R7.4).
-- **R1.3** **Caja la ve quien tiene alguno de los cuatro.** Sin «Ver los cierres de caja»
-  se ven solo los retiros, los gastos y los ingresos de la caja abierta, que es lo que hace falta
-  para anotarlos y corregirlos: no se ven las ventas, los cobros ni ningún total, para
-  que quien después cuenta no pueda sacar la cuenta de lo esperado.
+- **R1.3** **Caja aparece solo para quien puede hacer algo en ella,** como cada pestaña de Negocio
+  (R9.3, 02 · R7.7): quien tiene «Mover dinero de la caja», «Ver los cierres de caja» (que viene con
+  «Ajustar la caja») o «Cerrar la caja». Vale igual para la parte Caja del menú en la computadora y
+  para la pestaña Caja de Vender en el celular (00 · R1.1). «Cierres» aparece solo con «Ver los
+  cierres de caja» (R8.2). Sin «Ver los cierres de caja» se ven solo los retiros, los gastos y los
+  ingresos de la caja abierta, que es lo que hace falta para anotarlos y corregirlos: no se ven las
+  ventas, los cobros ni ningún total, para que quien después cuenta no pueda sacar la cuenta de lo
+  esperado.
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
   qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
   Tampoco entrega lo esperado ni el historial a quien no tiene «Ver los cierres de caja».
@@ -265,8 +269,10 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   avance (00 · R7.3).
 - **R9.6** **Necesita conexión.** Sin ella se ve en gris lo último que se vio en ese dispositivo, con
   su hora y «Reintentar» (00 · R4.4).
-- **R9.7** **Todo va en números y tablas, con un solo gráfico,** en Resumen (R10.4). Cada número se
-  abre en su detalle y dice de dónde sale (00 · R8.1).
+- **R9.7** **Todo va en números y tablas, con un solo gráfico por pantalla:** en «Cómo va el
+  negocio», el de Resumen (R10.4). Las barras finas que muestran el reparto dentro de una tabla (por
+  ejemplo, la parte de cada medio de pago) no cuentan como gráfico: son parte de la tabla, que
+  sigue diciendo sus números. Cada número se abre en su detalle y dice de dónde sale (00 · R8.1).
 - **R9.8** **Cada tabla se baja como planilla,** con el mismo permiso con que se ve y con los mismos
   números que se están viendo: el período y los filtros elegidos. Se baja en el dispositivo que la
   pidió.
@@ -385,7 +391,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   búsqueda.
 - **R14.7** **Quien tiene «Cargar gastos» sin «Ver la ganancia»** ve la lista de los gastos cargados
   en Negocio → Gastos, para cargarlos y corregirlos, con el total de lo que cargó él en el mes, sin
-  los demás totales, los de la caja ni el resultado.
+  los demás totales, los de la caja ni el resultado. No tiene selector de período: su vista es la
+  del mes en curso y lo dice, «este mes».
 
 ## 15. Las compras y las cuentas
 
@@ -400,21 +407,27 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 ## 16. Para el contador
 
-- **R16.1** **Por mes,** y se abre en el mes anterior, que es el que se le manda al contador; se ven las ventas y las compras, cada una con su neto y su IVA por tasa (21
-  %, 10,5 % y 27 %) y su total. Las compras llevan además «Otros impuestos y percepciones» (11 ·
-  R6.3), en una columna aparte.
+- **R16.1** **Por mes,** y se abre en el mes anterior, que es el que se le manda al contador. El mes
+  se elige entre los últimos 12; el mes actual se marca «en curso», porque sus números todavía
+  cambian. Se ven las ventas y las compras, cada una con su neto y su IVA por tasa (21 %, 10,5 % y
+  27 %) y su total. Las compras llevan además «Otros impuestos y percepciones» (11 · R6.3), en una
+  columna aparte.
 - **R16.2** **Las ventas salen de las facturas y las notas de crédito emitidas en ARCA** con fecha en
   ese mes (10), separadas en A y B. Una factura pendiente o rechazada no cuenta, y se dice cuántas
   hay y por cuánto.
 - **R16.3** **Las compras salen de las facturas de proveedores** con fecha en ese mes y de sus notas
-  de crédito (11), con su tipo (A, B o C). Los remitos y lo recibido sin comprobante no cuentan.
+  de crédito (11), con su tipo (A, B o C). Los remitos y lo recibido sin comprobante no cuentan. Una
+  factura B o C no separa el IVA: su total va como neto, marcado «IVA incluido», y no entra en la
+  cuenta aproximada (R16.4).
 - **R16.4** **La cuenta aproximada:** el IVA de las ventas menos el IVA de las compras; si da
   positivo, «a pagar»; si da negativo, «a favor». «Otros impuestos y percepciones» no entra en esa
-  cuenta. Dice que es aproximada y que la liquidación la hace el contador.
+  cuenta, ni las compras con factura B o C (R16.3). Dice que es aproximada y que la liquidación la hace el contador.
 - **R16.6** **En el celular,** las tablas de ventas y compras no entran a lo ancho: cada comprobante
   (facturas A, facturas B, notas de crédito; en compras, cada tipo de factura) es un bloque, con su
-  neto, su IVA y su total y, en compras, «Otros impuestos y percepciones». El detalle completo (el
-  IVA por tasa y cada comprobante) va en la planilla (R16.5). La cuenta aproximada es la misma.
+  neto, su IVA y su total y, en compras, «Otros impuestos y percepciones»; el bloque de las facturas
+  B y C de compras lleva su total como neto, marcado «IVA incluido», sin IVA (R16.3). El detalle
+  completo (el IVA por tasa y cada comprobante) va en la planilla (R16.5). La cuenta aproximada es
+  la misma.
 - **R16.5** **Se bajan dos planillas,** la de ventas y la de compras, con una fila por comprobante:
   fecha, tipo, número, cliente o proveedor con su CUIT, neto, IVA por tasa y total; la de compras,
   además, «Otros impuestos y percepciones» en su columna. El CUIT del proveedor es el de su ficha
@@ -444,8 +457,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 ### La caja: pantalla y permisos
 
-- **E01** **Dado** una persona sin ningún permiso de la caja, **cuando** mira Negocio, **entonces**
-  Caja no aparece; si entra por la dirección, se le dice qué permiso falta.
+- **E01** **Dado** una persona sin ningún permiso de la caja, **cuando** mira el menú, **entonces**
+  Caja no aparece, tampoco como pestaña de Vender en el celular; si entra por la dirección, se le
+  dice qué permiso falta.
 - **E02** **Dado** una persona con «Mover dinero de la caja» y sin «Ver los cierres de caja»,
   **cuando** abre la caja, **entonces** ve los retiros, los gastos y los ingresos de la caja
   abierta, y no ve ventas, cobros, lo esperado ni la pestaña «Cierres».
@@ -526,7 +540,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   **entonces** lo contado es $ 40.000.
 - **E131** **Dado** la ayuda por billete en el celular, **cuando** se abre, **entonces** se ven los
   cinco billetes de curso legal de mayor valor y «Más billetes y monedas»; **cuando** se lo toca y se
-  tipean 4 monedas de $ 100, **entonces** suman $ 400 al total.
+  tipean 4 billetes de $ 100, **entonces** suman $ 400 al total.
 - **E31** **Dado** lo esperado en $ 41.000, **cuando** se tipean $ 40.500, **entonces** dice «Faltan
   $ 500», con «Volver a contar» y «Guardar».
 - **E32** **Dado** E31, **cuando** se vuelve a contar y da $ 41.000 y se guarda, **entonces** el
@@ -777,6 +791,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E104** **Dado** una persona con «Cargar gastos» y sin «Ver la ganancia», **cuando** abre Gastos,
   **entonces** ve la lista de los gastos cargados acá y puede cargar, y no ve los totales, los
   gastos de la caja ni el resultado.
+- **E138** **Dado** E104, **cuando** mira Gastos, **entonces** no hay selector de período y la
+  vista dice «este mes».
 - **E105** **Dado** una persona sin «Cargar gastos», **cuando** manda un gasto por fuera de la
   pantalla, **entonces** el servidor lo rechaza.
 
@@ -811,3 +827,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   «Otros impuestos y percepciones», **cuando** se mira «Para el contador», **entonces** las compras
   muestran los $ 3.000 en su columna, el total es $ 124.000 y la cuenta aproximada resta solo los
   $ 21.000 de IVA.
+- **E137** **Dado** un mes con una factura C de compra por $ 50.000, **cuando** se mira «Para el
+  contador», **entonces** figura con $ 50.000 de neto, marcada «IVA incluido», sin IVA, y la cuenta
+  aproximada no cambia por ella.
+- **E139** **Dado** «Para el contador» abierto en diciembre, **cuando** se elige el mes, **entonces**
+  se ofrecen de enero a diciembre de ese año, se abre en noviembre y diciembre dice «en curso».

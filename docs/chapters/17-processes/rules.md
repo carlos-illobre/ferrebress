@@ -43,7 +43,9 @@ aplicación.
   Un borrador no se le da a quien no tiene «Dibujar procesos», ni pidiéndolo por fuera de la
   pantalla.
 - **R1.5** **Todo necesita conexión:** los procesos están en el servidor. Sin conexión, la pantalla
-  se ve gris con lo último que se vio, con «Reintentar», y no deja dibujar ni publicar.
+  se ve gris con lo último que se vio, con «Reintentar», y no deja dibujar ni publicar. Lo único que
+  anda es bajar lo último que se vio de un proceso, como imagen o PDF, porque el archivo se arma en
+  el dispositivo (R5.8; 00 · R4.4).
 - **R1.6** **Con el celular y la computadora vinculados,** la pantalla se espeja como cualquiera
   (03 · R6), también el editor con lo que se está dibujando.
 
@@ -77,8 +79,10 @@ aplicación.
   caja. El dibujo sale siempre ordenado, de arriba hacia abajo, y se lee igual en el celular y en
   la computadora.
 - **R3.4** **Quién hace cada paso se ve a simple vista:** todos los pasos de un mismo rol se
-  distinguen igual en todo el dibujo, y el dibujo dice qué roles participan. Hay cinco colores, así que un dibujo tiene
-  como mucho cinco roles: el sexto no se puede elegir, y se dice por qué.
+  distinguen igual en todo el dibujo, y el dibujo dice qué roles participan. Cada rol tiene un color
+  fijo en el dibujo, que no cambia aunque cambie el orden de los pasos: mover, agregar o borrar un
+  paso no le cambia el color a ningún rol. Hay cinco colores, así que un dibujo tiene como mucho
+  cinco roles: el sexto no se puede elegir, y se dice por qué.
 - **R3.5** **Los topes** los fija un Administrador (R7.3): cuántos pasos y decisiones puede tener un
   dibujo, de arranque 60. Lo que se escribe en un paso, hasta 80 letras; quién lo hace y cada
   respuesta, hasta 30.
@@ -91,6 +95,10 @@ aplicación.
   después de cualquier otro, o al final; cambiar lo que dice y quién lo hace; agregarle, cambiarle
   o quitarle respuestas a una decisión; cambiar a dónde va una flecha; mover un paso antes o
   después de otro; y borrar un paso o una decisión.
+  - **Mover un paso «antes» o «después»** lo cambia de lugar con el de al lado; las flechas quedan
+    como estaban. Una decisión no se mueve.
+  - **Al agregar un paso después de una decisión,** se pregunta «¿Después de qué respuesta?», y el
+    paso va en esa salida.
 - **R4.2** **Al borrar un paso del medio,** lo que le seguía queda unido a lo que venía antes. Al
   borrar una decisión con cosas en sus salidas, se avisa cuántos pasos se van con ella y se
   confirma con «Borrar la decisión y sus 4 pasos»; después aparece «Deshacer», como en cualquier
@@ -141,7 +149,8 @@ aplicación.
 - **R5.8** **Se baja como imagen (PNG) o como PDF,** con el nombre del proceso, quién hace cada paso
   y la fecha en que se publicó. Quien tiene «Ver procesos» baja la vigente; quien tiene «Dibujar
   procesos» baja también el borrador, que sale marcado «Borrador». Bajar no necesita nada de
-  afuera: el archivo se arma en el dispositivo.
+  afuera: el archivo se arma en el dispositivo, y por eso también se baja sin conexión lo último
+  que se vio (R1.5).
 
 ## 6. Los procesos del sistema
 
@@ -193,6 +202,8 @@ aplicación.
   no recibe nada.
 - **E06** **Dado** un dispositivo sin conexión, **cuando** se abre Más → Procesos, **entonces** se
   ve gris lo último que se vio, con «Reintentar», y no se puede dibujar ni publicar.
+- **E47** **Dado** un proceso que se vio y después un dispositivo sin conexión, **cuando** se lo
+  baja como PDF, **entonces** se arma con lo último que se vio, sin pedirle nada al servidor.
 - **E07** **Dado** el celular y la computadora vinculados, **cuando** en la computadora se agrega un
   paso en el editor, **entonces** el celular lo ve.
 - **E08** **Dado** varios procesos, **cuando** se escribe «caja» en el buscador, **entonces** queda
@@ -246,6 +257,15 @@ aplicación.
   guarda, ve quién cambió el borrador y lo ve como quedó.
 - **E28** **Dado** un paso que dice `<script>alert(1)</script>`, **cuando** se lo mira en la
   pantalla, en la imagen y en el PDF, **entonces** se ve como texto y no se ejecuta nada.
+- **E44** **Dado** un dibujo con pasos de «Quien atiende» y de «El dueño», cada rol con su color,
+  **cuando** se mueve un paso de «El dueño» antes de uno de «Quien atiende», **entonces** cada rol
+  sigue con el mismo color.
+- **E45** **Dado** los pasos A, B y C seguidos, **cuando** se mueve B «después», **entonces** B y C
+  cambian de lugar y las flechas quedan como estaban; **cuando** se elige una decisión, **entonces**
+  no se ofrece moverla.
+- **E46** **Dado** la decisión «¿Hay conexión?», con las salidas «Sí» y «No», **cuando** se agrega
+  un paso después de ella, **entonces** se pregunta «¿Después de qué respuesta?»; al elegir «No», el
+  paso queda en esa salida.
 
 ### El borrador y la versión vigente
 

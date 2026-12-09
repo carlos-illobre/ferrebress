@@ -32,11 +32,12 @@ ambiente de pruebas.
   solo dónde se ven.
 - **R1.9** **Un número al lado de una parte o de una opción** dice cuánto hay ahí para mirar, y lo
   define el capítulo de esa opción: las sugerencias pendientes en Duplicados (07 · R11.1), los
-  productos con stock bajo en Depósito (09 · R8.3), las facturas vencidas en Negocio y en Proveedores
-  (11 · R8.9), las anomalías abiertas en Más, en Administración y en su opción Anomalías
-  (06 · R9.5) y lo nuevo en Mejoras y
-  errores (12 · R7). Lo ve solo quien puede abrir esa opción; sin nada, no hay número. Llega con los
-  pedidos que la aplicación ya hace, sin consultas propias (R4.3).
+  productos con stock bajo en Depósito (09 · R8.3), las facturas vencidas en Negocio y en
+  Proveedores (11 · R8.9), las anomalías abiertas en Más, en Administración y en su opción Anomalías
+  (06 · R9.5) y lo nuevo en Mejoras y errores (12 · R7). Lo ve solo quien puede abrir esa opción;
+  sin nada, no hay número. **El número de Más cuenta solo lo que pide hacer algo** (las anomalías
+  abiertas): Mejoras y errores tiene su propio número, en su opción dentro de Más, y no se suma al
+  de Más. Llega con los pedidos que la aplicación ya hace, sin consultas propias (R4.3).
 - **R1.10** **El menú de la persona** (en la computadora, siempre a la vista en el marco; en el celular,
   en Más) dice quién entró y con qué roles, y tiene «Avisar» (12 · R2.2) y «Salir». «Avisar» está
   en cualquier pantalla y no pide ningún permiso.
@@ -56,6 +57,10 @@ ambiente de pruebas.
 - **R1.5** La aplicación es una sola para la computadora y el celular: la misma funcionalidad, con
   otra disposición. Se adapta a cualquier tamaño de pantalla, o al menos a los más
   comunes.
+- **R1.12** **Un solo botón azul por pantalla:** el de su acción principal (R2.6), para que se vea
+  de un vistazo qué se hace ahí. En una lista con un botón por renglón, como Para comprar en el
+  celular (11), va en azul solo el del primer renglón; los de los demás renglones, como cualquier
+  otro botón. Lo que se abre encima (una hoja, un aviso) es otra pantalla y tiene el suyo.
 
 ## 2. El teclado
 
@@ -94,7 +99,9 @@ pantalla.
     R2.14; la que abre «Avisar», 12 · pantalla 2), las letras de adentro de un «…» (R2.15) y las de
     editar texto. Una fila de teclas que hacen lo mismo con distinto número, como Alt + 1 a 5, cuenta como una sola. Lo que
     se ve junto, como la lista con la ficha al lado, es una sola pantalla y suma junto. Una hoja o
-    un aviso que se abre encima es otra pantalla, con su propio tope.
+    un aviso que se abre encima es otra pantalla, con su propio tope. Tampoco cuentan las letras
+    solas, sin Alt, de una lista a la que lleva una letra fija, como los grupos de Administración
+    (Alt + G y después la letra del grupo, 06 · R1.8): se eligen como en el menú (R2.13).
   - **Qué tecla:** de preferencia, una letra de su nombre; si no hay una libre, un número. Sin
     teclas de función. La misma acción lleva, de preferencia, la misma letra en todas las pantallas
     que la tienen, como Alt + E para escanear (03 · R9.7).
@@ -315,6 +322,11 @@ pantalla.
   «Más» se ven las que faltan, en el orden de R1.2, y al elegir una se abre y «Más» queda marcado.
 - **E58** **Dado** una parte cuyas pestañas entran todas en el ancho, **cuando** se la abre en el
   celular, **entonces** no hay «Más» en la tira.
+- **E59** **Dado** quien puede revisar las anomalías y atender mejoras y errores, con 2 anomalías
+  abiertas y 3 avisos nuevos, **cuando** mira el menú, **entonces** Más lleva un 2; al abrir Más,
+  Administración lleva un 2 y Mejoras y errores, un 3.
+- **E60** **Dado** Para comprar en el celular, con un botón en cada renglón, **cuando** se la mira,
+  **entonces** solo el botón del primer renglón es azul, y no hay otro botón azul en la pantalla.
 - **E04** **Dado** una pantalla de 1366 px, una de 1920 px, una de 390 px y una de 768 px de ancho,
   **cuando** se abre la aplicación en cada una, **entonces** todo se ve entero, sin desplazarse hacia
   el costado.

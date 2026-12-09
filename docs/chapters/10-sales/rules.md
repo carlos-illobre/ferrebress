@@ -138,8 +138,9 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R2.9** **Catálogo → Ítems libres** junta cada ítem libre vendido: la descripción, la cantidad, el
   precio, quién lo vendió y cuándo. La ve quien tiene «Cargar listas» (08), que de cada uno anota a
   qué producto del catálogo corresponde o lo marca «Revisado»; los dos lo sacan de la lista de
-  pendientes. Anotar el producto no cambia la venta ni mueve stock: sirve para saber qué falta en
-  las listas. Necesita conexión.
+  pendientes. Uno ya revisado vuelve a la lista de pendientes con «Volver a revisar». Anotar el
+  producto no cambia la venta ni mueve stock: sirve para saber qué falta en las listas. Necesita
+  conexión.
 - **R2.10** **Un código leído que no es de ningún producto** no frena la venta: avisa «Ese código no
   es de ningún producto» y ofrece «Vender como ítem libre» (R2.8) y, con «Cambiar los datos de un
   producto», «Cargárselo a un producto» (07 · R7.5), que lo busca, le guarda el código y lo agrega a
@@ -159,11 +160,12 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R2.14** **Una venta sin renglones o con total $ 0 no se puede cobrar,** y se dice por qué. Ningún
   renglón queda con importe negativo: un descuento no puede superar lo que descuenta.
 - **R2.15** **Un servicio y un combo** se buscan y se agregan como cualquier producto (R7).
-- **R2.16** **Buscar con una foto** (07 · R15): en el celular, también desde Vender, se le saca una
-  foto a la pieza y las palabras con que se la describe van al buscador de la venta. No pide un
-  permiso propio, necesita conexión y nunca frena: siempre se puede tipear. En la computadora no
-  está. Con «Buscar con una foto» apagado en Administración, o con toda la IA apagada, el botón se
-  ve apagado, dice «La IA está apagada» y se busca tipeando (06 · R13.7; 07 · R15.3).
+- **R2.16** **Buscar con una foto** (07 · R15): en el celular, también desde Vender, con un botón al
+  lado de la caja de búsqueda, como en Productos (07 · pantalla 7), se le saca una foto a la pieza y
+  las palabras con que se la describe van al buscador de la venta. No pide un permiso propio,
+  necesita conexión y nunca frena: siempre se puede tipear. En la computadora no está. Con «Buscar
+  con una foto» apagado en Administración, o con toda la IA apagada, el botón se ve apagado, dice
+  «La IA está apagada» y se busca tipeando (06 · R13.7; 07 · R15.3).
 
 ## 3. Precios, descuentos y redondeo
 
@@ -520,6 +522,8 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   quién lo vendió y cuándo.
 - **E026** **Dado** E025, **cuando** le anota a qué producto corresponde o lo marca «Revisado»,
   **entonces** sale de los pendientes, queda en Quién hizo qué, y ni la venta ni el stock cambian.
+- **E334** **Dado** E026, **cuando** se lo busca con el filtro de los ya revisados y se toca
+  «Volver a revisar», **entonces** vuelve a los pendientes.
 - **E027** **Dado** una persona sin «Cargar listas», **cuando** pide la lista de ítems libres por
   fuera de la pantalla, **entonces** el servidor no se la da.
 - **E028** **Dado** una venta con dos renglones, **cuando** se lee un código que no es de

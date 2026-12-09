@@ -38,10 +38,14 @@ otros dispositivos, cortar mi propio celular perdido y el nombre del dispositivo
   dispositivo sin darse cuenta.
 - **R1.7** **No va a Quién hizo qué:** es comodidad de cada persona y no pasa por el servidor.
   «Trabajar sin conexión» sigue sus propias reglas (capítulo 15).
-- **R1.8** **Lo mío** (R6 a R9) se muestra **por dispositivo**: este dispositivo, con su nombre y sus
-  preferencias, y cada uno de los otros dispositivos propios con su sesión y su huella juntas, y
-  debajo de cada celular las computadoras que hizo entrar con su código. Al apuntar a «Se me perdió»,
-  se marca lo que se va a cortar antes de tocar; después queda un recibo con lo cortado. Mientras alguna no exista, aparece con «Pronto» (00 · R1.3).
+- **R1.8** **Lo mío** (R6 a R9) se muestra **por dispositivo**: este dispositivo, con su nombre y
+  sus preferencias, y cada uno de los otros dispositivos propios con su sesión y su huella juntas, y
+  debajo de cada celular las computadoras que hizo entrar con su código. Las que entraron con el
+  código del celular que se está usando van debajo de «Este celular», cada una con «Cerrar» (R6.2).
+  En la computadora, al apuntar a «Se me perdió», se marca lo que se va a cortar antes de tocar. En
+  el celular, donde no se puede apuntar, el botón dice cuánto corta: «Se me perdió · corta 3». En
+  los dos, después queda un recibo con lo cortado. Mientras alguna no exista, aparece con «Pronto»
+  (00 · R1.3).
 - **R1.9** **En la computadora, cada preferencia tiene su atajo** con Alt + letra y se cambia con
   Espacio, como el resto de la aplicación (00 · R2).
 - **R1.10** **«Así la tenés»:** arriba, un resumen de una línea con lo elegido en cada preferencia de
@@ -127,18 +131,19 @@ otros dispositivos, cortar mi propio celular perdido y el nombre del dispositivo
 
 ## 6. Mis celulares con huella
 
-Lo mismo que muestra la tarjeta de la persona en Usuarios (02 · R5), para los propios y sin ningún
-permiso. Hace lo mismo en los dos lugares, aunque cada uno lo muestre a su manera.
+Los celulares con huella y las sesiones propios se manejan acá, sin ningún permiso, con la misma
+lógica que la tarjeta de una persona en Usuarios (02 · R5). La tarjeta propia de Usuarios no los
+repite: lleva acá (02 · R5.1).
 
 - **R6.1** **Cada celular con huella propio** muestra su nombre (R9), cuándo se vinculó y su último uso.
   El celular desde el que se mira lleva la marca «Este».
 - **R6.2** **«Quitar»** un celular, sin confirmación (se arregla vinculándolo de nuevo), hace lo de
-  02 · R5.6. **El celular que se está usando** es la excepción: quitarle la huella no cierra la sesión
-  ni nada más (tampoco el vínculo con la computadora, 03 · R2.3), porque no es un celular perdido; solo
-  deja de entrar con la huella y de aprobar la entrada de una computadora, y se le apaga «Trabajar sin
-  conexión» (15 · R1.5). Las computadoras que hizo entrar con su código siguen abiertas, y como ya no
-  tiene huella, «Se me perdió» sobre él tampoco las corta: se cierran desde su propia tarjeta. En la
-  tarjeta propia de Usuarios pasa lo mismo.
+  02 · R5.6. **El celular que se está usando** es la excepción: quitarle la huella no cierra la
+  sesión ni nada más (tampoco el vínculo con la computadora, 03 · R2.3), porque no es un celular
+  perdido; solo deja de entrar con la huella y de aprobar la entrada de una computadora, y se le
+  apaga «Trabajar sin conexión» (15 · R1.5). Las computadoras que hizo entrar con su código siguen
+  abiertas, y como ya no tiene huella, «Se me perdió» sobre él tampoco las corta: se cierran una por
+  una con su «Cerrar», debajo de «Este celular» (R1.8).
 - **R6.3** **«Vincular este celular con mi huella»** aparece en el celular que se está usando si no tiene
   ninguna huella vinculada, y hace lo mismo que el ofrecimiento al entrar (01 · R2.2). Como vincular
   pide haber pasado por Google hace poco, primero pide volver a confirmar quién es (02 · R3.8) y al
@@ -156,10 +161,12 @@ permiso. Hace lo mismo en los dos lugares, aunque cada uno lo muestre a su maner
 
 ## 8. Se me perdió un celular
 
-- **R8.1** **Cada celular propio**, con huella o con una sesión abierta, salvo el que se está usando,
-  lleva **«Se me perdió»**: de un toque y sin confirmación hace lo de «Se perdió un celular»
+- **R8.1** **Cada celular propio**, con huella o con una sesión abierta, salvo el que se está
+  usando, lleva **«Se me perdió»**: de un toque y sin confirmación hace lo de «Se perdió un celular»
   (02 · R5.7) con ese celular (cierra sus sesiones y las de las computadoras que hizo entrar con el
-  código QR, y le quita la huella), y dice qué cortó. No hace falta elegir de quién es.
+  código QR, y le quita la huella), y dice qué cortó. No hace falta elegir de quién es. En el
+  celular, el botón dice cuántas cosas va a cortar, sumando sus sesiones, su huella y las
+  computadoras que hizo entrar: «Se me perdió · corta 3» (R1.8).
 - **R8.2** Lo que se corta así queda en Quién hizo qué igual que desde Usuarios (02 · R6).
 
 ## 9. El nombre del dispositivo
@@ -325,8 +332,8 @@ permiso. Hace lo mismo en los dos lugares, aunque cada uno lo muestre a su maner
 - **E45** **Dado** la computadora, **cuando** se abre Configuración, **entonces** se ven los celulares
   con huella propios, sin «Vincular este celular».
 - **E46** **Dado** una persona con permiso de Usuarios, **cuando** abre su propia tarjeta en Usuarios,
-  **entonces** ve sus celulares con huella y sus sesiones de otros dispositivos, igual que en
-  Configuración.
+  **entonces** no ve ahí sus celulares con huella ni sus sesiones: la tarjeta lleva a Configuración,
+  donde están.
 
 ### Mis sesiones
 
@@ -347,6 +354,12 @@ permiso. Hace lo mismo en los dos lugares, aunque cada uno lo muestre a su maner
   «Se me perdió».
 - **E51** **Dado** E49, **cuando** se mira Quién hizo qué, **entonces** está lo cortado, como si se
   hubiera hecho desde Usuarios.
+- **E63** **Dado** otro celular propio con huella, su sesión abierta y una computadora que hizo
+  entrar, **cuando** se lo mira en Configuración desde el celular, **entonces** su botón dice «Se me
+  perdió · corta 3»; al tocarlo, queda el recibo con lo cortado.
+- **E64** **Dado** dos computadoras que entraron con el código del celular que se está usando,
+  **cuando** se mira Configuración, **entonces** las dos están debajo de «Este celular», cada una con
+  «Cerrar»; al cerrar una, sin confirmación, la otra sigue abierta.
 
 ### El nombre del dispositivo
 

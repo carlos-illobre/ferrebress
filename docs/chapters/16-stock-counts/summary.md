@@ -62,7 +62,8 @@ Los sectores del local y contar lo que hay en cada uno. Reglas completas en [rul
 - **Los productos se ordenan por lo que mueven:** el costo por las unidades vendidas en los últimos 90
   días. Los que suman el 80 % son A, el 15 % siguiente B y el resto C. Los A se cuentan cada mes, los
   B cada 3 y los C cada 6; lo nunca contado va primero en su letra. Los números los fija
-  Administración (06). Un «Hay N» (09) no cuenta como conteo.
+  Administración (06). Un «Hay N» (09) no cuenta como conteo. La letra se calcula sola y se ve en
+  Conteos y en la ficha del producto (07); no cambia nada más.
 - **«Para contar» muestra sectores,** ordenados por cuántos productos con el conteo vencido tienen;
   se cuenta el sector entero. Los productos sin sector se muestran aparte.
 

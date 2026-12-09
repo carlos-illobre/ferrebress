@@ -81,8 +81,9 @@ una línea, en el [resumen](summary.md).
 - **R2.4** **Dar de baja un proveedor** lo saca de la lista de proveedores, descarta su lista en
   espera y quita su costo de todos sus productos: los que solo traía él quedan dados de baja (R7.4).
   Antes se ve cuántos productos pierden su costo y cuántos quedan dados de baja, y se confirma con
-  un botón que dice los dos números: «Dar de baja: 30 pierden el costo, 12 quedan dados de baja»; es de lo poco que pide confirmación, porque no se recupera con
-  «Deshacer».
+  un botón que dice los dos números: «Dar de baja: 30 pierden el costo, 12 quedan dados de baja»; es
+  de lo poco que pide confirmación, porque no se recupera con «Deshacer»: no lo tiene. Se vuelve
+  atrás con «Reactivar» (R2.5).
 - **R2.5** **Un proveedor dado de baja se puede reactivar:** vuelve con sus datos, cómo cobra y sus
   lectores. Sus productos vuelven al aplicar su próxima lista (R7.5). Los dados de baja se ven
   aparte, con «Reactivar».
@@ -180,15 +181,15 @@ una línea, en el [resumen](summary.md).
 ## 5. Los lectores
 
 - **R5.1** **Un lector** es lo que entiende un formato de planilla de un proveedor: recibe las
-  hojas, las filas y las celdas, y devuelve cada producto con su código, su descripción, su marca, su
-  precio de lista por unidad, su IVA y su código de barras, los que la planilla traiga; y también,
-  si los trae, su moneda (R15.1), su oferta (R13.2) y si es un servicio (R14.5). Cada
+  hojas, las filas y las celdas, y devuelve cada producto con su código, su descripción, su marca,
+  su precio de lista por unidad, su IVA y su código de barras, los que la planilla traiga; y
+  también, si los trae, su moneda (R15.1), su oferta (R13.2) y si es un servicio (R14.5). Cada
   proveedor tiene varios: uno por cada formato que tuvo su planilla. Los formatos cambian sin aviso,
   así que sumar un lector tiene que ser fácil y no puede frenar al resto. Uno escrito por un
   programador llega con la aplicación sin decir de qué proveedor es (los datos de los proveedores no
   van en el código, constitución VIII): se prueba con todas las planillas y queda asociado al
-  proveedor de la primera lista suya que se aplica, o al que le elija en Lectores quien tiene
-  «Cambiar los ajustes» (R5.8).
+  proveedor de la primera lista suya que se aplica, o al que le elija quien tiene «Cambiar los
+  ajustes» en el «…» del lector, dentro de Lectores (R5.8).
 - **R5.2** **Cada lector sabe decir si una planilla es suya.** Si se sabe de quién es la lista, se
   prueban los lectores de ese proveedor y después los de un programador que todavía no tienen
   proveedor; los de otros proveedores no, así una lista no se lee con el formato de otro. Si no se
@@ -220,10 +221,12 @@ una línea, en el [resumen](summary.md).
   nuevo: revisala» en lo que cambia (R6). Si la lista se aplica, el lector queda activo y el resultado
   de esa lista queda guardado como su prueba (su archivo, mientras se guarde, R4.4); si se descarta,
   el lector se descarta con ella.
-- **R5.8** **Más → Administración → Lectores** muestra los lectores de cada proveedor: de dónde salió
-  cada uno (escrito por un programador, automático o generado por IA), desde cuándo existe y qué
-  lista leyó por última vez. Quien tiene «Cambiar los ajustes» (06 · R1.4) puede desactivar uno que
-  lee mal, y volver a activarlo; uno desactivado no se usa desde la planilla siguiente.
+- **R5.8** **Más → Administración → Lectores** muestra los lectores de cada proveedor: de dónde
+  salió cada uno (escrito por un programador, automático o generado por IA), desde cuándo existe y
+  qué lista leyó por última vez. Quien tiene «Cambiar los ajustes» (06 · R1.4) puede desactivar uno
+  que lee mal, y volver a activarlo; uno desactivado no se usa desde la planilla siguiente. También
+  elige, en el «…» del lector, el proveedor de uno que vino con la aplicación y todavía no tiene
+  (R5.1).
 - **R5.9** **Un lector nuevo o desactivado vale desde la planilla siguiente,** sin reiniciar nada ni
   esperar una versión nueva de la aplicación.
 - **R5.10** **Un lector no puede hacer otra cosa que leer:** corre encerrado, sin acceso a la base, a
@@ -852,8 +855,15 @@ una línea, en el [resumen](summary.md).
   **cuando** reconoce una planilla subida desde «Subir lista», **entonces** se elige de quién es como
   con cualquier planilla que no se sabe (R4.3), y al aplicarla el lector queda asociado a ese
   proveedor.
+- **E178** **Dado** un lector que vino con la aplicación y todavía no tiene proveedor, **cuando**
+  quien tiene «Cambiar los ajustes» abre su «…» en Lectores y elige «Bulonera Centro», **entonces**
+  el lector queda de ese proveedor y se prueba con sus planillas; sin el permiso, el «…» no lo
+  ofrece.
 - **E94** **Dado** un proveedor «Ferretera del Sur» dado de baja, **cuando** se da de alta otro con ese
   nombre, **entonces** no se crea y se ofrece reactivar el que existe.
+- **E179** **Dado** un proveedor dado de baja después de confirmar, **cuando** se busca cómo volver
+  atrás, **entonces** no hay «Deshacer»; con «Reactivar» vuelve con sus datos, cómo cobra y sus
+  lectores.
 - **E95** **Dado** un proveedor cuyos precios incluyen IVA, una lista que dice 21 % y un producto al
   que se le cambió el IVA a mano a 10,5 %, **cuando** se aplica la lista, **entonces** al precio se le
   quita el 21 %.

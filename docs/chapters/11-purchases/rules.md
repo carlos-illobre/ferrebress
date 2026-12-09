@@ -50,6 +50,9 @@ renglón por renglón y se confirma.
   - La deuda, las facturas y los pagos, quien tiene «Ver la deuda con proveedores»; con ese mismo
     permiso se ven sus totales en «Cómo va el negocio» (14 · R15.1). Los datos de
     contacto de un proveedor los ve cualquiera con sesión (08 · R1.3).
+  - Negocio → Proveedores la ve cualquiera con sesión. Sin «Ver la deuda con proveedores» se ven los
+    proveedores y sus datos de contacto, con los importes tapados: se ve que ahí va un importe, pero
+    no cuánto, y el servidor no lo manda (R1.4).
   - El precio de cada renglón y el costo estimado, solo quien tiene «Ver costos» (08 · R1.2). Los
     importes de un comprobante (neto, IVA y total), quien tiene «Ver costos» o «Ver la deuda con
     proveedores».
@@ -59,8 +62,8 @@ renglón por renglón y se confirma.
 - **R1.5** **Todo necesita conexión, salvo recibir a mano** (sección 11). Sin conexión, lo demás se
   ve gris con lo último que se vio, con «Reintentar».
 - **R1.6** **Con el celular y la computadora vinculados,** las pantallas se espejan como cualquiera
-  (03 · R6). La foto se saca con el celular (R7.3) y el WhatsApp se abre en el dispositivo donde se
-  tocó el botón.
+  (03 · R6). La foto se saca con el celular, o en la computadora se sube como archivo (R7.3), y el
+  WhatsApp se abre en el dispositivo donde se tocó el botón.
 - **R1.7** **Un pedido en borrador y los datos de un proveedor se guardan al cambiarlos,** sin botón
   «Guardar», con «Deshacer» durante 5 segundos (06 · R2.1). Lo que mueve el stock o la deuda (recibir,
   corregir, anular, pagar) se confirma con un botón que dice lo que va a pasar. Un pago y una nota de
@@ -213,11 +216,9 @@ renglón por renglón y se confirma.
   toque: alcanza con «Recibir mercadería», sin «Contar stock» (16 · R3.3). No se pide: se recibe
   igual. Cambiarle el sector a un producto que ya tiene uno es de Conteos (16 · R3.1).
 - **R5.11** **Se confirma con un botón que dice lo que va a pasar** («Recibir 12 productos»). Si la
-  compra suma a la deuda con el proveedor (una factura, R8.1), lo dice: en la computadora, «Recibir y
-  sumar $ 257.662 a la deuda»; en el celular, con el texto corto (00 · R3.2), «Recibir y sumar
-  $ 257.662», y que eso va a la deuda se lee en el resumen de arriba. Todo o
-  nada: si falla, no se movió nada y lo cargado sigue ahí, con «Reintentar». Mandarlo dos veces no
-  lo duplica (constitución, IV).
+  compra suma a la deuda con el proveedor (una factura, R8.1), lo dice, en el celular y en la
+  computadora: «Recibir · suma $ 257.662 a la deuda». Todo o nada: si falla, no se movió nada y lo
+  cargado sigue ahí, con «Reintentar». Mandarlo dos veces no lo duplica (constitución, IV).
 - **R5.12** **Una recepción a medio cargar queda guardada** y se retoma desde «Recibir», en
   cualquier dispositivo. Mientras no se confirma no mueve nada. Se puede descartar.
 - **R5.13** **Primero la foto.** «Recibir» va en este orden: sacar la foto del comprobante, de la
@@ -279,14 +280,16 @@ renglón por renglón y se confirma.
   leídos.
 - **R7.3** **Qué se acepta:** una o varias fotos del mismo comprobante, sacadas con la cámara o
   elegidas de la galería, o el PDF que manda el proveedor. En la computadora, la foto se le pide al
-  celular vinculado (03 · R10), una por pedido, o se elige un archivo. Cuántas fotos por comprobante
-  y el tamaño máximo del PDF los fija un Administrador (06 · R18.1; de arranque, 10 fotos y 10 MB).
+  celular vinculado (03 · R10), una por pedido, o se sube como archivo, sin hacer falta tener el
+  celular vinculado. Cuántas fotos por comprobante y el tamaño máximo del PDF los fija un
+  Administrador (06 · R18.1; de arranque, 10 fotos y 10 MB).
 - **R7.4** **Lo leído se une al catálogo:** el proveedor, por su CUIT si lo tiene cargado en su
-  ficha (08 · R2.1) y, si no, por su nombre; si no lo tenía, el CUIT leído queda en su ficha al confirmar
-  la compra. Cada renglón, primero por el
-  código del proveedor y después por la descripción. Lo que no se reconoce queda marcado para
-  elegirlo a mano o dejarlo «sin producto» (R2.4). Lo que se unió por la descripción queda marcado
-  «revisalo».
+  ficha (08 · R2.1) y, si no, por su nombre; si no lo tenía, el CUIT leído queda en su ficha al
+  confirmar la compra. Cada renglón, primero por el código del proveedor y después por la
+  descripción. Lo que no se reconoce queda marcado para elegirlo a mano o dejarlo «sin producto»
+  (R2.4). Lo que se unió por la descripción queda marcado «revisalo». **Una recepción con un renglón
+  sin producto elegido no se confirma:** se avisa en el renglón, «Elegí el producto o dejalo sin
+  producto», y lo cargado no se pierde.
 - **R7.5** **Contra un pedido,** lo leído se acomoda en sus renglones: lo que falta queda sin
   recibir y lo que no estaba queda «no pedido» (R5.6).
 - **R7.6** **Mientras lee se ve el avance** (00 · R7), y se puede cancelar y seguir a mano.
@@ -444,6 +447,9 @@ renglón por renglón y se confirma.
 - **E01** **Dado** una persona con sesión y sin ningún permiso de este capítulo, **cuando** abre
   Depósito, **entonces** no ve «Para comprar», «Pedidos a proveedores» ni «Recibir», y en Negocio → Proveedores ve
   solo los datos de contacto.
+- **E188** **Dado** E01, **cuando** abre Negocio → Proveedores, **entonces** ve cada proveedor con
+  sus datos de contacto y sus importes tapados; por fuera de la pantalla, el servidor no le manda
+  ningún importe.
 - **E02** **Dado** una persona con «Recibir mercadería» y sin «Encargar compras», **cuando** abre
   «Recibir», **entonces** ve los pedidos que esperan mercadería para recibir contra ellos, y no
   puede cambiarlos, cancelarlos ni cerrarlos.
@@ -621,8 +627,8 @@ renglón por renglón y se confirma.
 - **E63** **Dado** una recepción lista, **cuando** se mira el botón de confirmar, **entonces** dice
   cuántos productos se reciben.
 - **E182** **Dado** una recepción con una factura de $ 257.662, **cuando** se mira el botón de
-  confirmar, **entonces** en la computadora dice «Recibir y sumar $ 257.662 a la deuda»; en el
-  celular, «Recibir y sumar $ 257.662», y el resumen de arriba dice que suma a la deuda.
+  confirmar, **entonces** dice «Recibir · suma $ 257.662 a la deuda», en el celular y en la
+  computadora.
 - **E183** **Dado** una recepción contra un pedido con todos los renglones en 0, **cuando** se toca
   confirmar, **entonces** no se confirma, dice «No hay nada para recibir: cargá cuánto llegó de al
   menos un producto» y lo cargado sigue ahí.
@@ -724,6 +730,11 @@ renglón por renglón y se confirma.
   celular», **entonces** el celular abre su cámara, y lo leído aparece en los dos.
 - **E91** **Dado** la computadora sin celular vinculado, **cuando** se quiere la foto, **entonces**
   ofrece vincularlo (03 · R10.6) o elegir un archivo, y siempre se puede cargar a mano.
+- **E186** **Dado** la computadora sin celular vinculado, **cuando** se sube como archivo la foto
+  de una factura, **entonces** se lee igual que una sacada con el celular.
+- **E187** **Dado** una recepción con un renglón leído que no se reconoció y quedó sin elegir,
+  **cuando** se toca confirmar, **entonces** no se confirma y el renglón dice «Elegí el producto o
+  dejalo sin producto»; al elegirlo o dejarlo «sin producto», se confirma.
 - **E92** **Dado** un renglón leído con el código «ME6» y un producto de ese proveedor con ese
   código, **cuando** se muestra, **entonces** está unido a ese producto.
 - **E93** **Dado** un renglón leído sin código, cuya descripción coincide con un solo producto,

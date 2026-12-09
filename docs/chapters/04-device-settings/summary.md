@@ -25,10 +25,13 @@ en [rules.md](rules.md).
   prendida, muestra de cuándo es la copia, cuánto ocupa, cuánto hay sin mandar y hasta cuándo se
   puede trabajar (R5).
 - **Mis celulares con huella:** los propios, con «Este» en el que se usa; «Quitar» como en Usuarios,
-  salvo el de la mano, que sigue adentro; «Vincular este celular con mi huella» (R6).
-- **Mis sesiones:** las de otros dispositivos, con «Cerrar» y «Cerrar todas» (R7). Lo mismo que en la
-  tarjeta propia de Usuarios, que lo hace igual aunque lo muestre a su manera.
-- **Se me perdió:** en cada celular propio, corta todo de un toque (R8).
+  salvo el de la mano, que sigue adentro; las computadoras que entraron con su código, debajo de
+  «Este celular», cada una con «Cerrar»; «Vincular este celular con mi huella» (R6, R1.8).
+- **Mis sesiones:** las de otros dispositivos, con «Cerrar» y «Cerrar todas» (R7). Se manejan solo
+  acá: la tarjeta propia de Usuarios lleva a Configuración en vez de repetirlas.
+- **Se me perdió:** en cada celular propio, corta todo de un toque; en la computadora, al apuntar se
+  marca lo que corta, y en el celular el botón lo dice: «Se me perdió · corta 3»; después, un recibo
+  (R8, R1.8).
 - **El nombre del dispositivo:** del dispositivo, lo pone cualquiera que lo use, hasta 30 letras; se ve en
   todos lados y queda en Quién hizo qué (R9). Sin conexión, «Lo tuyo» gris (R10).
 - **Afuera:** el vínculo (va solo en su indicador, 03) y los decimales (salen del redondeo de Administración, 06).

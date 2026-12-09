@@ -144,8 +144,9 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
 ### Lo que otros capítulos suman a la ficha y a la búsqueda (R9)
 
 - **El stock y sus marcas** (09), **el sector** (16), **el mínimo** (09) y **«Viene de a N»** (11),
-  que se cargan con «Cambiar los datos de un producto»; **los combos y los servicios** (10); **la
-  oferta** (08 · R13) y **el costo en dólares** (08 · R15).
+  que se cargan con «Cambiar los datos de un producto»; **la letra de conteo, A, B o C**, que se
+  calcula sola por lo que se vende (16); **los combos y los servicios** (10); **la oferta**
+  (08 · R13) y **el costo en dólares** (08 · R15).
 
 ### Buscar con una foto
 

@@ -163,8 +163,9 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   todas partes. Lo elige el capítulo que anota la acción, junto con su texto (R2.1). Un intento
   rechazado tiene su propio tipo y, por lo tanto, su propio ícono.
 - **R4.11** **La cinta: el día como una grabación.** Se abre en la computadora tocando la tira,
-  posada en la acción más cercana a donde se tocó, y en el celular con «Ver el día», al lado del resumen. Ocupa toda la
-  pantalla, sin el menú; la × o Escape (en el celular, también atrás) vuelven a la lista como estaba.
+  posada en la acción más cercana a donde se tocó, o con el teclado, posada en la acción más nueva
+  (R4.9); y en el celular con «Ver el día», al lado del resumen. Ocupa toda la pantalla, sin el
+  menú; la × o Escape (en el celular, también atrás) vuelven a la lista como estaba.
   - Muestra un día entero, sin los filtros de la lista: el de la tira tocada o, con «Ver el día», el
     del resumen (si el período es de varios días, hoy). Arriba, los 7 días de la semana del día que
     se muestra, cada uno con su cantidad y sus colores; tocar uno cambia de día.
@@ -379,6 +380,8 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   «Otras 4», **entonces** se ven las cuatro por separado, y tocándola de nuevo se juntan.
 - **E48** **Dado** un día con más de 2.000 acciones, **cuando** se quiere abrir la cinta, **entonces** no
   se abre y dice que conviene usar la lista con filtros.
+- **E64** **Dado** la tira del día en la computadora, **cuando** se abre la cinta con el teclado,
+  **entonces** el cabezal está en la acción más nueva del día.
 
 ### La conexión y la seguridad
 

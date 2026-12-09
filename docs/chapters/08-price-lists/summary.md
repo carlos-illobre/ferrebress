@@ -15,8 +15,8 @@ reglas y pantallas aprobadas (etapa 1).
   datos de contacto de los proveedores; todo necesita conexión; cada dato se guarda al cambiarlo, con
   «Deshacer» (R1).
 - **Los proveedores:** nombre único, CUIT, vendedor, teléfono, correo y nota; darlo de baja quita su costo
-  de sus productos y da de baja los que solo traía él, después de ver cuántos y confirmar; se puede
-  reactivar (R2).
+  de sus productos y da de baja los que solo traía él, después de ver cuántos y confirmar, sin
+  «Deshacer»; se vuelve atrás con «Reactivar» (R2).
 - **Cómo cobra:** si sus precios incluyen IVA, sus descuentos (para todas las marcas o para
   una), su IVA de arranque y qué pasa al cambiar esto: recalcular con la última lista, después de ver
   cuántos costos cambian, o desde la próxima. El costo es lo que se paga por una unidad, sin IVA, con
@@ -31,7 +31,7 @@ reglas y pantallas aprobadas (etapa 1).
   espera a un lector y queda una anomalía; se ven y se desactivan en Administración → Lectores; un
   lector nuevo vale desde la planilla siguiente, sin reiniciar nada, y corre encerrado, con un tope por
   bloque; los de un programador llegan sin proveedor y quedan asociados al primero cuya lista se
-  aplica, o al que se les elija en Lectores (R5).
+  aplica, o al que se les elija en el «…» del lector, en Lectores (R5).
 - **Ver qué cambia y aplicar:** nada se guarda hasta aplicar; el resumen y el detalle con el costo
   anterior y el nuevo; aparte, los costos que cambian más que un porcentaje; aplicar dice lo que va a
   pasar y avisa si da de baja demasiado; todo o nada; no se aplica dos veces ni se deshace; una lista

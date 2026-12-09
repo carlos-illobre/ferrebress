@@ -160,8 +160,8 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
   mensaje mandado no se cambia ni se borra. Cada cambio de estado se ve entre los mensajes, con
   quién lo hizo.
 - **R6.6** **Un repetido se une a otro:** quien atiende lo marca «Igual al 47» y queda unido a ese.
-  Desde ahí el repetido no tiene estado propio: muestra el del 47, y su autor ve cómo sigue el 47
-  (el estado y los mensajes de quien atiende). El 47 muestra cuántos avisos tiene unidos y de
+  Desde ahí el repetido no tiene estado propio: muestra el del 47, también en «Mis avisos» de su
+  autor, que ve cómo sigue el 47 (el estado y los mensajes de quien atiende). El 47 muestra cuántos avisos tiene unidos y de
   quién son. No se puede unir un aviso a sí mismo, ni a uno que ya está unido a otro: se une al
   principal.
 - **R6.7** **Unir se puede deshacer,** con «Separar»: el aviso vuelve al estado que tenía.
@@ -172,12 +172,13 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
 
 ## 7. Lo que se ve sin que llegue nada
 
-- **R7.1** **Nadie recibe nada solo:** ni correos ni mensajes. Lo nuevo se ve como un número junto a
-  Mejoras y errores, en Más.
-- **R7.2** **Quien mandó un aviso** ve cuántos avisos suyos cambiaron de estado o tienen un mensaje
+- **R7.1** **Nadie recibe nada solo:** ni correos ni mensajes. Lo nuevo se ve como un número en
+  cada pestaña y junto a Mejoras y errores, en Más. Ese número no se suma al de Más (00 · R1.9).
+- **R7.2** **«Mis avisos» muestra** cuántos avisos suyos cambiaron de estado o tienen un mensaje
   nuevo de quien atiende que todavía no abrió. Al abrir el aviso, deja de contar.
-- **R7.3** **Quien atiende** ve cuántos avisos hay «Nuevo» más cuántos tienen un mensaje de su autor
-  que nadie con el permiso abrió. Si además mandó avisos, los suyos se suman.
+- **R7.3** **«Todos», para quien atiende, muestra** cuántos avisos hay «Nuevo» más cuántos tienen un
+  mensaje de su autor que nadie con el permiso abrió. La opción Mejoras y errores, en Más, muestra
+  la suma de los números de «Mis avisos» y de «Todos».
 - **R7.4** **El número llega con los pedidos que la aplicación ya hace,** sin aviso en vivo y sin
   consultar sola (constitución, III). Sin nada nuevo, no hay número.
 
@@ -363,6 +364,11 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
 
 - **E54** **Dado** dos avisos «Nuevo» y uno con un mensaje del autor sin abrir, **cuando** quien
   atiende mira Más, **entonces** junto a Mejoras y errores dice 3.
+- **E69** **Dado** quien atiende, con 3 en «Todos» y un aviso suyo con una respuesta sin abrir,
+  **cuando** abre Mejoras y errores, **entonces** «Mis avisos» dice 1, «Todos» dice 3 y la opción,
+  en Más, dice 4; el número del menú junto a Más no cuenta esos 4.
+- **E70** **Dado** un aviso propio unido al 47, que está «En el plan», **cuando** su autor mira «Mis
+  avisos», **entonces** el aviso se ve «En el plan», con «Igual al 47».
 - **E55** **Dado** ningún aviso nuevo ni cambiado, **cuando** se mira Más, **entonces** no hay
   número.
 - **E56** **Dado** la aplicación abierta y sin usarse, **cuando** alguien contesta un aviso de esa

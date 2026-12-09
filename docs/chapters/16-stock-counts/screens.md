@@ -189,7 +189,8 @@ renglón se va a la ficha del producto.
 ## 7. Lo que se suma a otras pantallas
 
 - **En la ficha del producto** ([Catálogo](../07-catalog/screens.md)): su sector o «Sin sector», que
-  cambia quien tiene «Contar stock» (R3.1).
+  cambia quien tiene «Contar stock» (R3.1); y su letra, A, B o C, con qué quiere decir y cada cuánto
+  se cuenta (R7.7).
 - **En Depósito → Stock** ([Stock](../09-stock/screens.md)): el filtro por sector y «Sin sector», y
   elegir varios productos para ponerles un sector (R3.1, R3.4).
 - **Al vender** (10): el sector del producto, en el renglón (09 · R3.5).

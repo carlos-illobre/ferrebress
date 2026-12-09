@@ -59,3 +59,4 @@ la pantalla se pone gris y solo deja salir o mandar un aviso de error o de mejor
 | 16 · Conteos | Contar en un conteo que el dispositivo ya tenía abierto | Sí; lo que llega con el conteo ya cerrado o descartado se pierde, con un aviso a quien contó | Se cuenta en el depósito, donde puede no haber señal (16 · R8.1, R8.5) |
 | 16 · Conteos | Crear, renombrar, ordenar y borrar sectores, ponerle el sector a un producto, empezar un conteo, «Revisar y cerrar», descartar, el PDF, «Para contar» y el historial | No | Cambian el stock de todos o se calculan en el servidor (16 · R8.2) |
 | 17 · Procesos | Ver, dibujar y publicar procesos | No | No es atender clientes ni proveedores (17 · R1.5) |
+| 17 · Procesos | Bajar como imagen o PDF lo último que se vio de un proceso | Sí | El archivo se arma en el dispositivo con lo que ya estaba en pantalla (17 · R1.5, R5.8) |

@@ -22,12 +22,13 @@ Reglas completas en [rules.md](rules.md).
 - **Sesiones y huellas:** en la tarjeta de cada persona, con dispositivo, cómo y cuándo entró y
   último uso; «Cerrar», «Cerrar todas» (con confirmación) y «Quitar», que también cierra la sesión
   de ese celular; «Se perdió un celular» corta las
-  sesiones y la huella de un celular de un toque; los propios también están en Configuración, con la
-  misma lógica (R5).
+  sesiones y la huella de un celular de un toque; los propios se manejan en Configuración, y la
+  tarjeta propia lleva ahí en vez de repetirlos (R5).
 - **La auditoría:** cada cambio, con quién y a quién; los de roles, con lo que había y lo que quedó
   (R6).
 - **Roles y permisos:** cuatro permisos fijos (ver, administrar personas, cortar sesiones y huellas,
-  administrar roles); roles armables con nombre y descripción opcional, que se duplican y se borran solo si nadie los
+  administrar roles); roles armables con nombre y descripción (con una versión corta, la que se ve
+  en el celular), que se duplican y se borran solo si nadie los
   tiene; los permisos de los demás capítulos, cada uno en su grupo (Vender, Catálogo, Depósito,
   Compras, Clientes, Caja, Negocio, Mejoras y errores, Procesos, Sin conexión y Administración); al
   instalar, Administrador y Superadministrador, que reciben todo permiso nuevo, salvo «Cambiar la

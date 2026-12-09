@@ -69,9 +69,9 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
 - **Primero la foto:** sacar la foto, de la que sale el proveedor (sin foto, se elige), revisar
   renglón por renglón y escanear lo que llegó para confirmar cantidades. En el celular, un paso por
   vez y con una mano.
-- **Confirmar** pide al menos una cantidad mayor que 0 o un renglón «sin producto»; el botón dice lo
-  que va a pasar y, si suma a la deuda, cuánto (en el celular, «Recibir y sumar $ X», con la deuda
-  en el resumen de arriba).
+- **Confirmar** pide al menos una cantidad mayor que 0 o un renglón «sin producto», y ningún
+  renglón sin producto elegido («Elegí el producto o dejalo sin producto», en el renglón); el botón
+  dice lo que va a pasar y, si suma a la deuda, cuánto: «Recibir · suma $ X a la deuda».
 
 ### La foto leída con IA
 
@@ -79,7 +79,8 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
   proveedor, el tipo, el número, la fecha, los renglones (código, descripción, cantidad y precio) y
   los totales. La persona revisa y confirma. La foto nunca se guarda: solo los datos leídos. Acepta
   varias fotos por comprobante y el PDF que manda el proveedor.
-- **En la computadora,** la foto se le pide al celular vinculado (03 · R10).
+- **En la computadora,** la foto se le pide al celular vinculado (03 · R10) o se sube como archivo,
+  sin el celular vinculado.
 - **Lo leído se une al catálogo** primero por el código del proveedor y después por la descripción; lo
   que no se reconoce queda marcado para elegirlo a mano. Nada se guarda sin confirmar.
 - **El modelo y la clave** se eligen en Administración, como para las listas (08), y el gasto entra en
@@ -151,7 +152,8 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
 
 - **En Depósito:** «Para comprar», «Pedidos a proveedores», «Recibir» (con la foto y la carga a mano) y «Fallados»
   (09).
-- **En Negocio:** «Proveedores», con la deuda, las facturas y los pagos.
+- **En Negocio:** «Proveedores», con la deuda, las facturas y los pagos. La ve cualquiera: sin «Ver
+  la deuda con proveedores», los proveedores y sus contactos, con los importes tapados.
 
 ## Lo que falta decidir
 

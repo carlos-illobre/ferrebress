@@ -12,15 +12,17 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
   Ventas · Compras · Inventario · Gastos · Para el contador · Clientes · Proveedores · Lo que
   no se vendió); en el celular, las pestañas que no entran van a un «Más» al final de la tira; lo
   que falta dice «Pronto»; siempre abre en la primera opción y no recuerda nada;
-  un número al lado de una opción dice cuánto hay para mirar; el menú de la persona tiene «Avisar» y
-  «Salir» (R1).
+  un número al lado de una opción dice cuánto hay para mirar (el de Más, solo lo que pide hacer algo;
+  Mejoras y errores lleva el suyo sin sumarse); un solo botón azul por pantalla (en una lista con un
+  botón por renglón, solo el del primero); el menú de la persona tiene «Avisar» y «Salir» (R1).
 - **Una sola aplicación** que se adapta a cualquier pantalla (R1.5).
 - **Teclado (solo computadora):** cursor con Tab, marca con las flechas; ← → pestañas y menú, ↑ ↓
   menú y listas; Enter activa, Esc cierra; como mucho 8 letras fijas por pantalla (Alt + letra),
   solo para las acciones principales, visibles solo mientras Alt está apretado y válidas solo en la
   pantalla que se ve; lo demás, en el «…» del renglón, de la ficha o de la pantalla, que se abre con
-  Alt + ., se recorre con ↑ ↓, se elige con Enter o con la letra de cada opción y se cierra con Esc
-  (R2).
+  Alt + ., se recorre con ↑ ↓, se elige con Enter o con la letra de cada opción y se cierra con Esc;
+  las letras solas de una lista a la que lleva una letra fija (los grupos de Administración) no
+  cuentan en las 8 (R2).
 - **Celular:** el cursor nunca arranca en una caja de texto (R2.12).
 - **Textos:** largo en la computadora, corto en el celular y en pantallas angostas (R3).
 - **Conexión:** una luz con tres estados y el detalle de lo pendiente (en el celular, solo cuando no está todo en línea), en rojo si algo lleva

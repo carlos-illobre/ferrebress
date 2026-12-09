@@ -90,12 +90,11 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **R5.1** En la tarjeta de cada persona están sus sesiones abiertas y sus celulares con huella. La
   tarjeta cerrada dice cuántas tiene de cada cosa; sin ninguna, no lo dice. Verlas pide «Ver las
   personas»; cerrarlas, quitar un celular y «Se perdió un celular» piden «Cortar sesiones y
-  huellas». Las propias también están en Configuración, sin ningún permiso (04 · R6 a R8): hacen lo
-  mismo, cada lugar con su forma.
+  huellas». **Las propias se manejan en Configuración,** sin ningún permiso (04 · R6 a R8): la
+  tarjeta propia no las repite, y en su lugar lleva a Configuración.
 - **R5.2** **Cada sesión** muestra el dispositivo («Chrome en Android»), cómo entró (Google, huella,
   código QR o sin conexión), cuándo entró y su último uso, de la usada más recientemente a la más
-  vieja. Las vencidas y las cerradas no figuran. La del dispositivo que se está usando no figura
-  en la tarjeta propia: se cierra con «Salir». Una entrada sin conexión que el servidor todavía no
+  vieja. Las vencidas y las cerradas no figuran. Una entrada sin conexión que el servidor todavía no
   confirmó no figura, porque el servidor todavía no la conoce.
 - **R5.3** **«Cerrar»** una sesión, sin confirmación: deja de servir en el momento, y ese dispositivo
   vuelve a la entrada con su próximo pedido, con «Tu sesión se cerró desde otro dispositivo». Se
@@ -104,7 +103,7 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   (salvo la del dispositivo que se está usando, si es la propia). Es para un celular robado del que
   no se sabe cuál es la sesión.
 - **R5.5** **Cada celular con huella** muestra su nombre («Chrome en Android»), cuándo se vinculó y su
-  último uso. En la tarjeta propia también figuran los propios, como en Configuración (04 · R6).
+  último uso. Los propios, en Configuración (R5.1; 04 · R6).
 - **R5.6** **«Quitar»** un celular con huella, sin confirmación (se arregla vinculándolo de nuevo):
   - ese celular deja de entrar con la huella y de aprobar la entrada de una computadora;
   - se cierra la sesión abierta en ese celular, si hay: es el caso del celular perdido;
@@ -184,7 +183,9 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   propia computadora (capítulo 03).
 - **R7.3** **Un rol** es un grupo de permisos con un nombre y una descripción de
   hasta 200 letras que explica para quién es («Atiende el mostrador y cobra; no ve costos»). La
-  descripción se ve en la lista de roles y al elegir los roles de una persona. Se crea con un nombre
+  descripción tiene además una versión corta («Mostrador y cobro»), que es la que se ve en el
+  celular; la larga, en la computadora (00 · R3.1, R3.2). La descripción se ve en la lista de roles
+  y al elegir los roles de una persona. Se crea con un nombre
   y sus permisos, se renombra, se le cambian la descripción y los permisos, y se duplica (uno nuevo
   a partir de otro, para cambiarle lo que haga falta). Tiene un nombre que no se repite (sin
   distinguir mayúsculas), una descripción y al menos un permiso: si no, no se guarda y se dice por qué. Se borra solo
@@ -317,9 +318,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   tarjeta cerrada, **entonces** dice cuántas tiene de cada cosa; **cuando** se la abre, cada sesión
   muestra el dispositivo, cómo entró, cuándo entró y su último uso, la usada más recientemente
   primero.
-- **E22** **Dado** la tarjeta propia, **cuando** se la abre, **entonces** no figura la sesión del
-  dispositivo que se está usando; sí, las sesiones propias de otros dispositivos y los celulares con
-  huella propios (04 · E46).
+- **E22** **Dado** la tarjeta propia, **cuando** se la abre, **entonces** no muestra sesiones ni
+  celulares con huella: lleva a Configuración, donde están (04 · E46).
 - **E23** **Dado** una sesión de otro dispositivo, **cuando** se la cierra, **entonces** desaparece de
   la lista sin confirmación, quien la cerró sigue donde estaba, y ese dispositivo vuelve a la entrada
   con su próximo pedido, con «Tu sesión se cerró desde otro dispositivo».
@@ -415,6 +415,9 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **E57** **Dado** un rol con la descripción «Atiende el mostrador y cobra», **cuando** se elige el
   rol de una persona o se mira la lista de roles, **entonces** la descripción se ve debajo del
   nombre; **dado** un rol nuevo sin descripción, no se guarda y se dice que falta.
+- **E76** **Dado** un rol con la descripción «Atiende el mostrador y cobra; no ve costos» y su
+  versión corta «Mostrador y cobro», **cuando** se mira la lista de roles en el celular,
+  **entonces** se ve «Mostrador y cobro»; en la computadora, la descripción larga.
 - **E58** **Dado** alguien con «Administrar personas» y «Cortar sesiones y huellas» pero sin
   «Administrar roles», **cuando** abre la tarjeta de un Administrador que todavía no entró,
   **entonces** no puede cambiarle el correo, ni darlo de baja, ni cortarle sesiones o huellas; el

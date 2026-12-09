@@ -26,8 +26,10 @@ A donde se llega. Para cualquiera con sesión.
 - Los avisos propios, del más nuevo al más viejo; primero los que tienen algo sin ver (un cambio
   de estado o un mensaje, R7.2). De cada uno: su número, su tipo, el comienzo del texto, su estado
   (con la versión o el motivo, si los tiene), si frena el trabajo, cuándo se mandó y si está «Sin
-  mandar» (R4.1) o unido a otro («Igual al 47», R6.6).
-- Con el permiso, el paso a «Todos» y a «Errores sin aviso», cada uno con su número de cosas nuevas.
+  mandar» (R4.1) o unido a otro («Igual al 47», R6.6). Uno unido a otro muestra el estado del
+  principal (R6.6).
+- Cada pestaña con su número: «Mis avisos», el de R7.2; con el permiso, el paso a «Todos» (R7.3) y a
+  «Errores sin aviso», cada uno con su número de cosas nuevas.
 
 **Se puede:**
 
@@ -152,7 +154,8 @@ sesión (R4.4). Los que más pasaron, primero. No dice quién.
 
 - **El menú de la persona** (en la computadora, su tarjeta; en el celular, en Más): «Avisar»
   (R2.2).
-- **Más:** el número junto a Mejoras y errores (R7).
+- **Más:** el número junto a Mejoras y errores, la suma de los de «Mis avisos» y «Todos», que no se
+  suma al de Más (R7.3; 00 · R1.9).
 - **«Algo salió mal»** (00 · R9): su captura se muestra ya tapada (R3.2) y lo que manda llega acá
   (R2.9, R5.1).
 - **La luz de conexión** (00 · R4.2): los avisos sin mandar figuran en lo que está por enviar.
