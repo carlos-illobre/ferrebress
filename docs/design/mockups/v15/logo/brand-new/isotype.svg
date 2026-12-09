@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 376 228 228" width="228" height="228" role="img" aria-label="Ferrebress">
+<!-- Ferrebress · logo fiel a la referencia · verde #08322F · naranja #DC6417 · crema #FBF8F2 · nombre: Poppins 900 (Black), letra por letra donde está en la referencia, pasado a curvas · la F sola -->
+<title>Ferrebress</title>
+<g fill="#08322F">
+  <path d="M110 478C104 472 97 462 97 451C97 433 115 418.3 135 411L216 381.4C222 379.3 232 387 232 398C232 409 223 418.5 209 423.9L148 447C129 454 114 463 111.5 474.5C111.2 476.5 110.8 477.6 110 478Z"/>
+  <path d="M110 538C104 532 96 522 96 510.5C96 492 114.3 477.3 135 470.5L185 452C191 449.9 201 457.5 201 468.5C201 479.5 192 488 178.5 493L148 506.5C128 514 114 523 111.5 534.5C111.2 536.5 110.8 537.6 110 538Z"/>
+</g>
+<g fill="#DC6417" stroke="#DC6417" stroke-width="2.4" stroke-linejoin="round">
+  <path d="M120.5 533.5L120.5 560.5L150 541L150 519Q147 518.6 145 519.4L124.5 528.6Q120.5 530.4 120.5 533.5Z"/>
+  <path d="M120.5 570.5L150 551L150 578.5L135 599.5L120.5 579.5Z"/>
+</g>
+</svg>

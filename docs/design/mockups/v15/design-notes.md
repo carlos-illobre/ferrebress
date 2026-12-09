@@ -304,37 +304,67 @@ como texto, en claro) se ajustó. Quedan por debajo, a propósito, la letra de l
 el avatar de una persona dada de baja; y, por un pelo, el stock de un renglón abierto de Catálogo
 (4,4:1) y el avatar de «Otros» en la cinta (4,0:1).
 
-### El logo: queda el actual
+### El logo: la F de cintas
 
-El logo de Ferrebress es el actual: la «F» con caña de tornillo y su barra naranja, con «errebress»
-pegado, en verde y naranja (`../../common/brand/`). Carlos lo eligió frente a todas las propuestas:
-ya dice ferretería, no usa azul (lo que lo separa de Facebook) y es el que conocen.
+El logo nuevo es el del estilo que trajo Carlos (`logo/reference/carlos-reference.webp`): una «F»
+hecha de dos cintas que giran como la espiral de una mecha, con la punta naranja abajo y
+«errebress» pegado. La hoja [`logo/`](logo/index.html) lo muestra fiel a la referencia y con dos
+mejoras, en claro y en oscuro, a 64, 32 y 16 px, en una tinta y en el menú, la entrada, la pestaña,
+el ícono de 512 y el ticket. Carlos elige entre la fiel y las mejoradas; recién entonces se pasa a
+`../../common/brand/`.
 
-Las propuestas no elegidas se guardan, para volver a ellas si cambia de opinión, en la hoja
-[`logo/`](logo/index.html), que las pone junto al actual en el menú, la entrada, la pestaña, el
-ícono de la aplicación y el ticket, con sus SVG (clara, oscura y de una tinta):
+**Qué lo hace distinto** de las propuestas anteriores, que eran ilustraciones (un taladro realista,
+pixel art, línea fina) o geometría quieta:
 
-- **Taladro realista** (`logo/real-*`): la F es un taladro que taladra hacia abajo; el palo es el
-  cuerpo con el mandril y la mecha, la barra de arriba la empuñadura y la del medio la empuñadura
-  auxiliar naranja. Con una versión plana para la pestaña.
-- **Pixel art** (`logo/pixel-*`): la misma F taladro en una grilla de 16 × 16, nítida a 16, 32 y
-  64 px; la grilla solo en el símbolo y el nombre en Kanit.
-- Al pie de la hoja, las anteriores: la etiqueta con la tuerca (`free-*`), la F tornillo fuera del
-  bloque (`base-*`), el tornillo con tilde (`free2-*`), la F taladro de línea y de bloques
-  (`drill-*`, `drill-b-*`) y el taladro a batería al lado del nombre.
+- **Es una letra con gesto, no un dibujo.** La F son dos trazos gruesos que barren en diagonal (20°)
+  y se enroscan a la izquierda como cintas: sugieren la espiral de una mecha sin dibujarla.
+- **La punta naranja** con un corte en diagonal cierra la mecha; se lee primero como F.
+- **Plano y con muy pocas formas:** cuatro piezas, sin degradados, contornos, relieve ni bloque de
+  fondo.
+- **Movimiento y asimetría:** las cintas terminan redondeadas y la de abajo es más corta.
+- **La F se funde con el nombre,** en minúscula, geométrica y gruesa, metido bajo la cinta de abajo.
 
-Lo que Carlos pidió de un logo, por si se retoma:
+**Los colores**, sacados de la imagen: verde `#08322F`, naranja `#DC6417`, crema `#FBF8F2`. En
+oscuro, la F y el nombre van en crema y el naranja no cambia. Las mejoradas usan el naranja
+`#D85F10` (3,6:1 sobre crema, 4,0:1 sobre el fondo oscuro) y el fondo oscuro `#062B28`, para que la
+punta pase 3:1 en los dos modos. El verde sobre crema da 13,1:1.
+
+**Las tres versiones** (cada una con `logo-on-light.svg`, `logo-on-dark.svg`, `isotype.svg`,
+`isotype-dark.svg` y `mono.svg`, de una tinta con `currentColor`; las mejoradas, también
+`isotype-small.svg` y `isotype-small-dark.svg`):
+
+- **Nuevo, fiel** (`logo/brand-new/`): redibujado en vector sobre la imagen, con las mismas formas,
+  medidas y colores. El nombre es Poppins Black pasado a curvas, cada letra donde está en la imagen.
+- **Mejorada A, geometría pareja** (`logo/brand-improved/`): las dos cintas son la misma, paralelas
+  y a paso fijo (la de abajo, más corta), y se leen como una sola espiral; la punta naranja toma el
+  ángulo de las cintas en su borde y en su corte, con la punta centrada; el nombre en Poppins 800
+  con aire parejo entre letras; y una F simplificada para 16 a 24 px (cintas más finas con más
+  aire, la punta de una pieza).
+- **Mejorada B, cintas envueltas** (`logo/brand-improved-b/`): lo mismo, pero las cintas se curvan
+  apenas, como si abrazaran la mecha, y la punta toma el ángulo de las cintas donde nacen; el nombre
+  en Kanit 600, la letra de la aplicación.
+
+**A 16 px** la fiel se lee como dos barras verdes y una mancha naranja, con el aire entre cintas al
+límite; la simplificada de las mejoradas mantiene las dos barras separadas y la punta sólida. A
+512 px las tres conservan las puntas finas de las cintas.
+
+Las letras (Poppins y Kanit) tienen licencia libre (OFL) y van pasadas a curvas: el logo no depende
+de una fuente instalada. Las capturas de la entrada con cada versión están en `logo/shots/`
+(`new-`, `improved-` e `improved-b-sign-in-dark.png`).
+
+**Anteriores.** El logo que estaba (la «F» clara calada en un bloque verde, con caña de tornillo y
+barra naranja) se guarda en `logo/previous/`. Las propuestas descartadas siguen en `logo/` (los
+`.svg` sueltos: taladro realista, pixel art, F taladro de línea y de bloques, tornillo con tilde,
+etiqueta, F tornillo) y aparecen apagadas al pie de la hoja.
+
+Lo que Carlos pidió de un logo:
 
 - **El nombre no cambia:** Ferrebress.
 - **Distinto de Facebook:** nada de una letra clara calada en un bloque de color redondeado, y sin
   azul.
-- **Dice ferretería a primera vista:** una herramienta que se reconoce. Una etiqueta de precio sola,
-  o un símbolo que no llama la atención o no es original, no alcanza.
+- **Dice ferretería a primera vista:** acá, por la mecha que forma la F.
 - **Colores fijos de marca, iguales en todas las paletas,** porque se va a registrar como marca:
   solo una variante clara y una oscura, más una de una tinta para el ticket. No toma la paleta.
-- **Si la F es un taladro, taladra hacia abajo:** el trazo más largo es el cuerpo con la mecha y la
-  barra de arriba, la empuñadura.
-- **En el pixel art, la grilla va solo en el símbolo.**
 
 ### Piezas (en `common/index.html` y `common/phone.html`)
 
