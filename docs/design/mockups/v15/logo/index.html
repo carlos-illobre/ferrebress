@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El logo · Ferrebress · versión 1.5</title>
-<!-- El logo actual y dos rediseños para que Carlos elija: uno libre (la etiqueta con tuerca) y uno
-     sobre el actual (la F tornillo, sin el bloque). Los SVG están en esta carpeta; logos.js tiene las
-     mismas piezas para pintarlas acá con los colores de la paleta elegida. No cambia el logo de la
-     aplicación: eso, cuando Carlos elija. -->
+<!-- El logo actual y la propuesta nueva (3 · Libre: el tornillo con tilde), con colores fijos de marca
+     en dos variantes (clara y oscura) y la de una tinta. Abajo, apagadas, las dos anteriores (descartadas).
+     Los SVG están en esta carpeta (free2-*.svg la nueva); logos.js tiene las mismas piezas para pintarlas
+     acá. El selector de paleta solo cambia el fondo. No cambia el logo de la aplicación. -->
 <meta name="color-scheme" content="light dark">
 <script src="../common/theme.js"></script>
 <link rel="stylesheet" href="../common/v15.css">
@@ -17,7 +17,7 @@
   html, body { height: auto; }
   body { overflow: auto; background: var(--wash), var(--background); background-attachment: fixed; }
 
-  /* Los colores del logo salen de la paleta: la acción, su relieve, el secundario y el texto */
+  /* Solo para las anteriores (descartadas), que tomaban la paleta. La nueva (free2) tiene colores fijos. */
   :root {
     --logo-main: var(--action);
     --logo-deep: color-mix(in srgb, var(--action-strong) 78%, #000);
@@ -40,7 +40,7 @@
   .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
 
   /* Una grilla de tres columnas, la misma para la comparación y para los contextos */
-  .grid3 { display: grid; grid-template-columns: 128px repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+  .grid2 { display: grid; grid-template-columns: 128px repeat(2, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
   .rowlab { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding-right: 4px; }
   .rowlab b { font: 500 15px/20px var(--font-display); color: var(--ink); }
   .rowlab small { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-3); }
@@ -148,6 +148,33 @@
   .combo-set h3 { margin: 0; font: 500 13px/1 var(--font-display); color: var(--text-2); letter-spacing: .04em; text-transform: uppercase; }
 
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+  /* Las dos variantes, una al lado de la otra: sobre claro y sobre oscuro (fondos fijos) */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .duo .st { height: 120px; border-radius: 20px; display: grid; place-items: center; padding: 0 14px; position: relative; }
+  .duo .st.on-light { background: #F7F5FA; box-shadow: inset 0 0 0 1px #E7E3EB; }
+  .duo .st.on-dark { background: #1C1726; }
+  .duo .st .lg { height: 40px; }
+  .duo .st small { position: absolute; left: 12px; top: 9px; font: 500 11px/1 var(--font-display); letter-spacing: .04em; color: #7A6EAA; }
+  .duo .st.on-dark small { color: #9D97B1; }
+  .chip-dark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: #1C1726; }
+  .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
+  .sw { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 4px; border-radius: 999px; background: var(--sunken); font: 600 12px/1 var(--font); color: var(--text-2); }
+  .sw i { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .sw b { color: var(--ink); font-weight: 700; }
+  .opt.new { box-shadow: var(--shadow-2), 0 0 0 2px var(--action); }
+  .note { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: var(--text-3); margin: 6px 0 0; }
+  .ctx-note { grid-column: 2 / -1; margin: -4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--text-3); }
+
+  /* Las anteriores, más abajo y apagadas */
+  .past { padding: 18px 20px; display: grid; gap: 12px; }
+  .past h2 { margin: 0; font: 600 18px/24px var(--font-display); color: var(--text-2); }
+  .past-row { display: grid; grid-template-columns: 190px 230px 90px 1fr; align-items: center; gap: 16px; opacity: .55; filter: saturate(.6); transition: opacity var(--time, .2s), filter var(--time, .2s); }
+  .past-row:hover { opacity: 1; filter: none; }
+  .past-row b { font: 500 15px/20px var(--font-display); color: var(--ink); }
+  .past-row .lg-full { height: 34px; }
+  .past-row .marks { display: flex; gap: 10px; align-items: flex-end; }
+  .past-row p { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-2); }
 </style>
 </head>
 <body>
@@ -155,10 +182,11 @@
   <header class="top">
     <div>
       <h1 class="t-title">El logo</h1>
-      <p class="quiet">El actual y dos propuestas, con los colores de la paleta elegida.</p>
+      <p class="quiet">El actual y la propuesta nueva, con colores fijos de marca.</p>
+      <p class="note"><i class="icon-s" data-icon="info"></i>La marca no cambia con la paleta: elegila solo para ver el logo sobre cada fondo.</p>
     </div>
     <div class="ctl">
-      <div class="segmented" role="group" aria-label="Paleta" id="pal">
+      <div class="segmented" role="group" aria-label="Fondo de la paleta" id="pal">
         <button data-pal="lavender"><span class="dot" style="background:#1FC7D4"></span>Lavanda</button>
         <button data-pal="clay"><span class="dot" style="background:#F47B20"></span>Arcilla</button>
         <button data-pal="steel"><span class="dot" style="background:#FFC21A"></span>Acero</button>
@@ -171,83 +199,94 @@
     </div>
   </header>
 
-  <!-- ===== Los tres, uno al lado del otro ===== -->
-  <section class="grid3" aria-label="Los tres logos">
-    <div class="rowlab"><b>El logo</b><small>Completo y el símbolo a 64, 32 y 16 px</small></div>
+  <!-- ===== Los dos, uno al lado del otro ===== -->
+  <section class="grid2" aria-label="El actual y la nueva">
+    <div class="rowlab"><b>El logo</b><small>Clara y oscura, y el símbolo a 64, 32 y 16 px</small></div>
 
     <article class="cell opt">
       <div class="opt-head"><h2>Actual</h2><span class="pill">Hoy</span></div>
-      <div class="opt-stage"><span class="lg lg-full" data-logo="current" data-part="full"></span></div>
+      <div class="duo">
+        <div class="st on-light"><small>Clara</small><span class="lg"><img src="../common/brand/logo-on-light.png" alt="Ferrebress"></span></div>
+        <div class="st on-dark"><small>Oscura</small><span class="lg"><img src="../common/brand/logo-on-dark.png" alt="Ferrebress"></span></div>
+      </div>
       <div class="sizes">
         <figure><span class="lg" style="height:64px" data-logo="current" data-part="mark"></span><figcaption>64</figcaption></figure>
         <figure><span class="lg" style="height:32px" data-logo="current" data-part="mark"></span><figcaption>32</figcaption></figure>
         <figure><span class="lg" style="height:16px" data-logo="current" data-part="mark"></span><figcaption>16</figcaption></figure>
-        <figure><span class="lg" style="height:32px" data-logo="current" data-part="mono"></span><figcaption>Una tinta</figcaption></figure>
+        <figure><span class="chip-dark"><span class="lg" style="height:24px" data-logo="current" data-part="mark" data-dark="1"></span></span><figcaption>En oscuro</figcaption></figure>
+        <figure><span class="lg" style="height:32px;color:var(--ink)" data-logo="current" data-part="mono"></span><figcaption>Una tinta</figcaption></figure>
       </div>
-      <p class="idea">Una <b>«F» con caña de tornillo</b>, calada en blanco en un bloque oscuro, y el nombre sigue en minúscula.</p>
-      <p class="fb bad"><i class="icon-s" data-icon="triangle-alert"></i><span><b>Se parece a Facebook:</b> es una letra clara dentro de un bloque de color con esquinas redondeadas, como su «f», y no cambia con la paleta.</span></p>
+      <div class="swatches"><span class="sw"><i style="background:#17312B"></i><b>Verde</b> #17312B</span><span class="sw"><i style="background:#D83F0E"></i><b>Naranja</b> #D83F0E</span></div>
+      <p class="idea">Una <b>«F» con caña de tornillo</b>, calada en blanco en un bloque verde oscuro. Dice ferretería y no usa azul.</p>
+      <p class="fb bad"><i class="icon-s" data-icon="triangle-alert"></i><span><b>Lo flojo:</b> letra clara en un bloque redondeado, como la «f» de Facebook, y en oscuro el bloque verde se pierde.</span></p>
     </article>
 
-    <article class="cell opt">
-      <div class="opt-head"><h2>1 · Libre</h2><span class="pill action">La etiqueta</span></div>
-      <div class="opt-stage"><span class="lg lg-full" data-logo="free" data-part="full"></span></div>
-      <div class="sizes">
-        <figure><span class="lg" style="height:64px" data-logo="free" data-part="mark"></span><figcaption>64</figcaption></figure>
-        <figure><span class="lg" style="height:32px" data-logo="free" data-part="mark"></span><figcaption>32</figcaption></figure>
-        <figure><span class="lg" style="height:16px" data-logo="free" data-part="mark"></span><figcaption>16</figcaption></figure>
-        <figure><span class="lg" style="height:32px;color:var(--ink)" data-logo="free" data-part="mono"></span><figcaption>Una tinta</figcaption></figure>
+    <article class="cell opt new">
+      <div class="opt-head"><h2>3 · Libre (nueva)</h2><span class="pill action">El tornillo con tilde</span></div>
+      <div class="duo">
+        <div class="st on-light"><small>Clara</small><span class="lg" data-logo="free2" data-part="full" data-light="1"></span></div>
+        <div class="st on-dark"><small>Oscura</small><span class="lg" data-logo="free2" data-part="full" data-dark="1"></span></div>
       </div>
-      <p class="idea">Una <b>etiqueta de precio con una tuerca de ojal</b>: el mostrador y la ferretería en un objeto. Inclinada y con relieve abajo, como los botones.</p>
-      <p class="fb"><i class="icon-s" data-icon="circle-check"></i><span><b>Lejos de Facebook:</b> no es una letra ni va en un bloque; tiene silueta propia y el nombre va entero, con mayúscula.</span></p>
-    </article>
-
-    <article class="cell opt">
-      <div class="opt-head"><h2>2 · Sobre el actual</h2><span class="pill pine">La F tornillo</span></div>
-      <div class="opt-stage"><span class="lg lg-full" data-logo="base" data-part="full"></span></div>
       <div class="sizes">
-        <figure><span class="lg" style="height:64px" data-logo="base" data-part="mark"></span><figcaption>64</figcaption></figure>
-        <figure><span class="lg" style="height:32px" data-logo="base" data-part="mark"></span><figcaption>32</figcaption></figure>
-        <figure><span class="lg" style="height:16px" data-logo="base" data-part="mark"></span><figcaption>16</figcaption></figure>
-        <figure><span class="lg" style="height:32px;color:var(--ink)" data-logo="base" data-part="mono"></span><figcaption>Una tinta</figcaption></figure>
+        <figure><span class="lg" style="height:64px" data-logo="free2" data-part="mark"></span><figcaption>64</figcaption></figure>
+        <figure><span class="lg" style="height:32px" data-logo="free2" data-part="mark"></span><figcaption>32</figcaption></figure>
+        <figure><span class="lg" style="height:16px" data-logo="free2" data-part="mark"></span><figcaption>16</figcaption></figure>
+        <figure><span class="chip-dark"><span class="lg" style="height:24px" data-logo="free2" data-part="mark" data-dark="1"></span></span><figcaption>En oscuro</figcaption></figure>
+        <figure><span class="lg" style="height:32px;color:var(--ink)" data-logo="free2" data-part="mono"></span><figcaption>Una tinta</figcaption></figure>
       </div>
-      <p class="idea">La misma <b>«F» con rosca y punta</b> y su barra en otro color, pero <b>fuera del bloque</b>: la letra es el tornillo, en el color de la acción y con relieve.</p>
-      <p class="fb"><i class="icon-s" data-icon="circle-check"></i><span><b>Lejos de Facebook:</b> sin cuadrado ni letra blanca calada; la F es un objeto con rosca y toma la paleta.</span></p>
+      <div class="swatches"><span class="sw"><i style="background:#FFAE1A"></i><b>Latón</b> #FFAE1A</span><span class="sw"><i style="background:#C4610A"></i><b>Relieve</b> #C4610A</span><span class="sw"><i style="background:#2E1846"></i><b>Berenjena</b> #2E1846</span><span class="sw"><i style="background:#FFF3DE"></i><b>Crema</b> #FFF3DE</span></div>
+      <p class="idea">Un <b>tornillo de latón</b> entrando en la madera, con su cabeza, su rosca y su punta, y un <b>tilde</b> en la ranura: todo en orden, la gestión.</p>
+      <p class="fb"><i class="icon-s" data-icon="circle-check"></i><span><b>Dice ferretería</b> a primera vista, también a 16 px. <b>Lejos de Facebook:</b> no es una letra ni un bloque, y no usa azul. En oscuro solo cambia el nombre, a crema.</span></p>
     </article>
   </section>
 
   <!-- ===== En contexto ===== -->
-  <section class="grid3" aria-label="En contexto">
+  <section class="grid2" aria-label="En contexto">
+    <p class="ctx-note">Cada contexto muestra la variante del modo elegido arriba: Claro, la clara; Oscuro, la oscura. La entrada es siempre oscura.</p>
+
     <div class="rowlab"><b>Menú lateral</b><small>Abierto y minimizado</small></div>
     <div class="cell ctx-side" data-ctx="side" data-for="current"></div>
-    <div class="cell ctx-side" data-ctx="side" data-for="free"></div>
-    <div class="cell ctx-side" data-ctx="side" data-for="base"></div>
+    <div class="cell ctx-side" data-ctx="side" data-for="free2"></div>
 
     <div class="rowlab"><b>Entrada</b><small>La escena oscura, en los dos modos</small></div>
     <div class="cell ctx-scene" data-ctx="scene" data-for="current"></div>
-    <div class="cell ctx-scene" data-ctx="scene" data-for="free"></div>
-    <div class="cell ctx-scene" data-ctx="scene" data-for="base"></div>
+    <div class="cell ctx-scene" data-ctx="scene" data-for="free2"></div>
 
     <div class="rowlab"><b>Pestaña</b><small>16 y 32 px, y los 16 px ampliados</small></div>
     <div class="cell ctx-tab" data-ctx="tab" data-for="current"></div>
-    <div class="cell ctx-tab" data-ctx="tab" data-for="free"></div>
-    <div class="cell ctx-tab" data-ctx="tab" data-for="base"></div>
+    <div class="cell ctx-tab" data-ctx="tab" data-for="free2"></div>
 
     <div class="rowlab"><b>Ícono de la app</b><small>512 px, esquinas redondeadas</small></div>
     <div class="cell ctx-app" data-ctx="app" data-for="current"></div>
-    <div class="cell ctx-app" data-ctx="app" data-for="free"></div>
-    <div class="cell ctx-app" data-ctx="app" data-for="base"></div>
+    <div class="cell ctx-app" data-ctx="app" data-for="free2"></div>
 
     <div class="rowlab"><b>Ticket</b><small>Impreso, una tinta</small></div>
     <div class="cell ctx-ticket" data-ctx="ticket" data-for="current"></div>
-    <div class="cell ctx-ticket" data-ctx="ticket" data-for="free"></div>
-    <div class="cell ctx-ticket" data-ctx="ticket" data-for="base"></div>
+    <div class="cell ctx-ticket" data-ctx="ticket" data-for="free2"></div>
   </section>
 
   <!-- ===== Las ocho combinaciones ===== -->
   <section class="card combos" aria-label="Las ocho combinaciones">
-    <div class="combos-head"><h2>Con cada paleta y modo</h2><span class="quiet">El actual no cambia: siempre verde oscuro y naranja.</span></div>
-    <div class="combo-set"><h3>1 · Libre</h3><div class="combo-grid" data-combos="free"></div></div>
-    <div class="combo-set"><h3>2 · Sobre el actual</h3><div class="combo-grid" data-combos="base"></div></div>
+    <div class="combos-head"><h2>Sobre cada paleta y modo</h2><span class="quiet">Los dos tienen colores fijos: cambia solo el fondo. En oscuro va la variante oscura.</span></div>
+    <div class="combo-set"><h3>Actual</h3><div class="combo-grid" data-combos="current"></div></div>
+    <div class="combo-set"><h3>3 · Libre (nueva)</h3><div class="combo-grid" data-combos="free2"></div></div>
+  </section>
+
+  <!-- ===== Las anteriores ===== -->
+  <section class="card past" aria-label="Las propuestas anteriores">
+    <h2>Anteriores, descartadas</h2>
+    <div class="past-row">
+      <b>1 · Libre (etiqueta)</b>
+      <span class="lg lg-full" data-logo="free" data-part="full"></span>
+      <span class="marks"><span class="lg" style="height:32px" data-logo="free" data-part="mark"></span><span class="lg" style="height:16px" data-logo="free" data-part="mark"></span></span>
+      <p>Una etiqueta de precio sola no dice ferretería, y tomaba los colores de la paleta: no sirve para registrar.</p>
+    </div>
+    <div class="past-row">
+      <b>2 · F tornillo</b>
+      <span class="lg lg-full" data-logo="base" data-part="full"></span>
+      <span class="marks"><span class="lg" style="height:32px" data-logo="base" data-part="mark"></span><span class="lg" style="height:16px" data-logo="base" data-part="mark"></span></span>
+      <p>Seguía siendo la «F» del actual, y también tomaba la paleta.</p>
+    </div>
   </section>
 </main>
 
@@ -256,20 +295,21 @@
   "use strict";
   var uid = 0;
   var CUR = "../common/brand/";
+  function dark() { return document.documentElement.dataset.theme === "dark"; }
+  // onDark: true = sobre fondo oscuro, false = sobre claro, undefined = según el modo de la hoja
   function piece(kind, part, onDark) {
+    var d = onDark === undefined ? dark() : onDark;
     if (kind === "current") {
-      if (part === "full") return onDark ? '<img src="' + CUR + 'logo-on-dark.png" alt="Ferrebress">'
-        : '<img class="lg-light-only" src="' + CUR + 'logo-on-light.png" alt="Ferrebress"><img class="lg-dark-only" src="' + CUR + 'logo-on-dark.png" alt="Ferrebress">';
+      if (part === "full") return '<img src="' + CUR + (d ? "logo-on-dark.png" : "logo-on-light.png") + '" alt="Ferrebress">';
       if (part === "mark") return '<img src="' + CUR + 'isotype.svg" alt="Ferrebress">';
       if (part === "mono") return window.FBLogos.current.mono;
     }
-    return window.FBLogos[kind][part].replace(/__ID__/g, function () { return "fbl" + uid; }).replace(/<svg /, function (m) { uid++; return m; });
+    if (kind === "free2" && (part === "mark" || part === "full") && d) part += "Dark";
+    return window.FBLogos[kind][part];
   }
   // Cada copia, su máscara con id propio
-  function fresh(kind, part, onDark) { uid++; var s = piece(kind, part, onDark); return s.replace(/fbl\d+/g, "fbl" + uid); }
+  function fresh(kind, part, onDark) { uid++; var n = uid; return piece(kind, part, onDark).replace(/__ID__/g, "fbl" + n); }
   function lg(kind, part, cls, style, onDark) { return '<span class="lg ' + (cls || "") + '"' + (style ? ' style="' + style + '"' : "") + '>' + fresh(kind, part, onDark) + '</span>'; }
-
-  document.querySelectorAll("[data-logo]").forEach(function (el) { el.innerHTML = fresh(el.dataset.logo, el.dataset.part); });
 
   var builders = {
     side: function (k) {
@@ -306,58 +346,55 @@
         '<div class="ln tot"><span>TOTAL</span><span>$ 14.850</span></div><p style="margin-top:8px">¡Gracias por tu compra!</p></div>';
     }
   };
-  document.querySelectorAll("[data-ctx]").forEach(function (el) { el.innerHTML = builders[el.dataset.ctx](el.dataset.for); });
 
-  // Las ocho combinaciones: cada celda con los colores de su paleta y su modo
+  // Las ocho combinaciones: el fondo de cada paleta y modo; el logo, fijo, en su variante clara u oscura
   var P = {
-    lavender: ["Lavanda", { light: ["#1FC7D4", "#0098A1", "#7645D9", "#280D5F", "#FFFFFF", "#E7E3EB", "#6E629F", "#280D5F"], dark: ["#1FC7D4", "#0098A1", "#AB85FC", "#F4EEFF", "#27262C", "#383241", "#B8ADD2", "#191326"] }],
-    clay:     ["Arcilla", { light: ["#F47B20", "#E0691A", "#1D6F8C", "#2E1B10", "#FFFFFF", "#EDE3D9", "#83614C", "#2E1B10"], dark: ["#F7892F", "#DC7420", "#55B6D6", "#FBF1E8", "#2A2420", "#3D342E", "#CDB4A2", "#24150B"] }],
-    steel:    ["Acero",   { light: ["#FFC21A", "#D99A00", "#2D5BD8", "#13233A", "#FFFFFF", "#E2E8F0", "#56667D", "#13233A"], dark: ["#FFC21A", "#D99A00", "#7A9CFF", "#EEF3FA", "#1F242C", "#2F3640", "#A9B6C9", "#13233A"] }],
-    forest:   ["Bosque",  { light: ["#8BC53F", "#74A82B", "#2E6B4A", "#1B2B1F", "#FFFFFF", "#E1E8DA", "#596B5C", "#1B2B1F"], dark: ["#9AD14B", "#74A82B", "#6CC497", "#EEF5EC", "#222823", "#333B33", "#ADBDAE", "#16230F"] }]
+    lavender: ["Lavanda", { light: ["#1FC7D4", "#FFFFFF", "#E7E3EB", "#6E629F"], dark: ["#1FC7D4", "#27262C", "#383241", "#B8ADD2"] }],
+    clay:     ["Arcilla", { light: ["#F47B20", "#FFFFFF", "#EDE3D9", "#83614C"], dark: ["#F7892F", "#2A2420", "#3D342E", "#CDB4A2"] }],
+    steel:    ["Acero",   { light: ["#FFC21A", "#FFFFFF", "#E2E8F0", "#56667D"], dark: ["#FFC21A", "#1F242C", "#2F3640", "#A9B6C9"] }],
+    forest:   ["Bosque",  { light: ["#8BC53F", "#FFFFFF", "#E1E8DA", "#596B5C"], dark: ["#9AD14B", "#222823", "#333B33", "#ADBDAE"] }]
   };
-  document.querySelectorAll("[data-combos]").forEach(function (grid) {
-    var k = grid.dataset.combos, html = "";
-    ["light", "dark"].forEach(function (m) {
-      Object.keys(P).forEach(function (id) {
-        var c = P[id][1][m];
-        var st = "--logo-main:" + c[0] + ";--logo-deep:color-mix(in srgb," + c[1] + " 78%,#000);--logo-accent:" + c[2] + ";--logo-accent-deep:color-mix(in srgb," + c[2] + " 62%,#000);--logo-ink:" + c[3] + ";--logo-print:" + c[7] + ";--c-surface:" + c[4] + ";--c-border:" + c[5] + ";--c-text:" + c[6];
-        html += '<div class="combo" style="' + st + '"><div class="row">' + lg(k, "full", "lg-full") + lg(k, "mark", "lg-mark") + '</div>' +
-          '<span class="tag"><span class="dot" style="background:' + c[0] + '"></span>' + P[id][0] + ' · ' + (m === "light" ? "claro" : "oscuro") + '</span></div>';
-      });
-    });
-    grid.innerHTML = html;
-  });
-  if (window.paintIcons) window.paintIcons();
 
-  // Los 16 px de verdad, ampliados: el símbolo con los colores de ahora, pintado en 16 × 16
-  var VARS = ["--logo-main", "--logo-deep", "--logo-accent", "--logo-accent-deep", "--logo-print", "--logo-ink"];
-  function resolved(svg) {
-    var probe = document.createElement("span"); document.body.appendChild(probe);
-    VARS.forEach(function (v) {
-      probe.style.color = "var(" + v + ")";
-      var c = getComputedStyle(probe).color;
-      svg = svg.split("var(" + v + ",").join("§" + c + "§(");
+  function render() {
+    document.querySelectorAll("[data-logo]").forEach(function (el) {
+      var on = el.dataset.dark ? true : (el.dataset.light ? false : undefined);
+      el.innerHTML = fresh(el.dataset.logo, el.dataset.part, on);
     });
-    probe.remove();
-    return svg.replace(/§([^§]+)§\([^)]*\)/g, "$1");
+    document.querySelectorAll("[data-ctx]").forEach(function (el) { el.innerHTML = builders[el.dataset.ctx](el.dataset.for); });
+    document.querySelectorAll("[data-combos]").forEach(function (grid) {
+      var k = grid.dataset.combos, html = "";
+      ["light", "dark"].forEach(function (m) {
+        Object.keys(P).forEach(function (id) {
+          var c = P[id][1][m], d = m === "dark";
+          var st = "--c-surface:" + c[1] + ";--c-border:" + c[2] + ";--c-text:" + c[3];
+          html += '<div class="combo" style="' + st + '"><div class="row">' + lg(k, "full", "lg-full", "", d) + lg(k, "mark", "lg-mark", "", d) + '</div>' +
+            '<span class="tag"><span class="dot" style="background:' + c[0] + '"></span>' + P[id][0] + ' · ' + (d ? "oscuro" : "claro") + '</span></div>';
+        });
+      });
+      grid.innerHTML = html;
+    });
+    if (window.paintIcons) window.paintIcons();
   }
+
+  // Los 16 px de verdad, ampliados: el símbolo pintado en 16 × 16
   function pixels() {
     document.querySelectorAll("canvas[data-pix]").forEach(function (cv) {
       var k = cv.dataset.pix, img = new Image(), ctx = cv.getContext("2d");
       img.onload = function () { ctx.clearRect(0, 0, 16, 16); ctx.drawImage(img, 0, 0, 16, 16); };
       img.onerror = function () { /* sin imagen: queda vacío */ };
       if (k === "current") img.src = CUR + "isotype.svg";
-      else img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(resolved(piece(k, "mark")).replace("<svg ", '<svg width="64" height="64" '));
+      else img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(piece(k, "mark").replace("<svg ", '<svg width="64" height="64" '));
     });
   }
 
-  // El selector de paleta y de modo (los del kit: quedan puestos en todas las pantallas)
+  // El selector de paleta (solo el fondo) y de modo (los del kit: quedan puestos en todas las pantallas)
   function mark() {
     var p = window.FBPalette ? FBPalette.get() : "lavender", m = window.FBTheme ? FBTheme.get() : "light";
     document.querySelectorAll("#pal button").forEach(function (b) { var on = b.dataset.pal === p; b.classList.toggle("is-selected", on); b.setAttribute("aria-pressed", on); });
     document.querySelectorAll("#mode button").forEach(function (b) { var on = b.dataset.mode === m; b.classList.toggle("is-selected", on); b.setAttribute("aria-pressed", on); });
   }
-  function later() { mark(); pixels(); setTimeout(pixels, 350); setTimeout(pixels, 900); }
+  var shown = null;
+  function later() { var m = dark(); if (m !== shown) { shown = m; render(); } mark(); pixels(); setTimeout(pixels, 350); }
   document.querySelectorAll("#pal button").forEach(function (b) { b.addEventListener("click", function () { FBPalette.set(b.dataset.pal === "lavender" ? null : b.dataset.pal); later(); }); });
   document.querySelectorAll("#mode button").forEach(function (b) { b.addEventListener("click", function () { FBTheme.set(b.dataset.mode); later(); }); });
   document.addEventListener("palettechange", later);
