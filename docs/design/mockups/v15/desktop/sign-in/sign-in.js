@@ -77,7 +77,7 @@
     $("#net-text").textContent = offline ? "Sin conexión" : "En línea";
     $("#google").classList.toggle("off", id === "intentos");
     $("#google").disabled = id === "intentos";
-    $("#manual").disabled = offline;
+    $$("[data-manual]").forEach(function (b) { b.disabled = offline; });
     if (offline) { stopGoogle(); slot("offline"); clearInterval(qrTimer); }
     else { restartQr(); if ($("#g-slot").dataset.g === "offline" || $("#g-slot").dataset.g === "idle") runGoogle(); }
 
@@ -210,7 +210,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove("is-in"); setTimeout(function () { t.hidden = true; }, 220); }, 2400);
   }
-  $("#manual").addEventListener("click", function () { toast("Manual · pronto. Todavía no está."); });
+  $$("[data-manual]").forEach(function (b) { b.addEventListener("click", function () { toast("Manual · pronto. Todavía no está."); }); });
 
   // ---------------- El modo: sol/luna ----------------
   var themeBtn = $("#theme-btn");
@@ -255,6 +255,8 @@
     }
     if (help && !e.target.closest(".help-pop")) closeHelp();
   });
+  // La entrada es una portada que se desplaza: la ayuda abierta se cierra al desplazar
+  window.addEventListener("scroll", function () { if (help) closeHelp(); }, { passive: true });
 
   // ---------------- Lo que se abre encima ----------------
   var stack = [];

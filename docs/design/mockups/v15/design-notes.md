@@ -500,6 +500,12 @@ Cada pantalla suma los suyos debajo.
 
 La entrada de la 1.5, en la computadora (`desktop/sign-in/`) y en el celular (`phone/sign-in/`). Fue la primera pantalla con modo oscuro; su sol y su luna son los mismos del marco.
 
+> **Hoy la entrada es una portada** (ver «La entrada como portada», al final de este capítulo). La
+> tarjeta de entrar, los estados, los avisos, las hojas, Entrando y el panel son los que se describen
+> acá; lo que cambió es la puesta en escena alrededor: la promesa, la muestra viva y las secciones
+> que venden. Lo de «Lo que se achicó o se guardó» vale para la tarjeta; la escena, la foto del
+> celular y los puntos de lo que hace Ferrebress volvieron, rehechos, en la portada.
+
 **La tarea:** entrar.
 
 - **En la computadora:** el código QR, grande y arriba, y debajo «Continuar con Google».
@@ -611,6 +617,146 @@ ayuda y la ventana.
    - leer el QR sin huella vinculada y no vincularla (R2.7, E16b y E16c);
    - las negativas al aprobar con la cuenta regresiva (R2.5);
    - la cámara que no abre (R2.5).
+
+#### La entrada como portada
+
+Carlos pidió que la entrada tenga un carácter distinto al resto: es la puerta y la vidriera, «una
+mini landing page» que haga que otras ferreterías quieran probarla, con la portada de PancakeSwap
+como referencia (título enorme en Kanit con una parte en color, subtítulo corto, dos botones
+grandes, una ilustración grande que flota, números de confianza, tarjetas de funciones con ícono,
+secciones con aire). Se tomó ese lenguaje, sin su marca, su conejo ni sus ilustraciones.
+
+**La tarea, en dos:** quien ya es cliente entra sin buscar; quien no lo es, se entusiasma y abre el
+manual.
+
+**Archivos:** la lógica de la entrada sigue en `sign-in.js` (solo se tocó para que haya más de un
+«Ver el manual» y, en la computadora, para cerrar la ayuda al desplazar). La puesta en escena es
+nueva y aparte: `landing.css` (pisa el armado de `sign-in.css`) y `landing.js` (los saltos dentro de
+la página, las tarjetas que entran al aparecer, la barra que se asienta al desplazar y la muestra
+viva). Las ilustraciones son SVG y CSS propios, dentro de la página, hechos con las variables del
+kit: no hay imágenes nuevas. No se tocó el kit.
+
+##### Cómo quedó, sección por sección
+
+**Computadora (1366 × 768; se desplaza, el primer vistazo no):**
+
+1. **La barra de arriba:** el logo, tres saltos dentro de la página («Qué resuelve», «Por qué es
+   distinta», «El manual»), la pastilla «Esta computadora · En línea» y el sol y la luna. Queda fija
+   y, al desplazar, se asienta con un fondo esmerilado.
+2. **La promesa y la entrada (el primer vistazo):**
+   - a la izquierda, la pastilla «El sistema del mostrador para ferreterías», el título «Vendé en
+     segundos, con los precios *siempre al día.*» (62 px, la última parte en degradé del violeta al
+     tono de la acción), una línea («Ventas, precios, stock y caja en el celular y en la compu. Y
+     sigue andando aunque se corte internet.»), los dos botones grandes («Ver el manual», turquesa,
+     con «Pronto» y Alt M, y «Qué resuelve», con borde violeta, que baja a la sección siguiente) y
+     tres números de confianza: **24 h** vendiendo sin internet, **0** contraseñas, **3** formatos de
+     lista;
+   - a la derecha, la tarjeta de siempre (el QR, «Continuar con Google», «Solo cuentas autorizadas»),
+     con un aro suave y la sombra más honda: es lo más alto de la pila;
+   - entre las dos, **la muestra viva:** una tarjeta de Vender inclinada que flota (tres renglones,
+     los medios de pago, el total y «Cobrar»); cada 3 s entra un renglón escaneado en el lugar
+     punteado «Escaneá el próximo» y el total pasa de $ 36.500 a $ 40.250 (22.000 + 10.000 + 4.500
+     + 3.750). Dos fichas flotan al lado: «Lista leída · 1.240 precios al día» y «Sin internet ·
+     sigue vendiendo».
+   - Abajo, una flecha que invita a bajar.
+3. **Lo que resuelve en el mostrador:** tres tarjetas blancas de radio 32 con la ilustración
+   arriba, en un degradé suave de la acción al violeta, el ícono en una pastilla violeta, el título
+   en Kanit y una línea. Cada una tiene su «?» con el detalle.
+4. **Por qué es distinta:** un panel grande en degradé violeta, con burbujas, y adentro las tres
+   técnicas en tarjetas con su dibujo (la nube tachada con las ventas que esperan y salen; la compu y
+   el celular unidos por una línea que corre, con el haz del lector; las planillas XLS, CSV y PDF que
+   pasan por la chispa de la IA y salen ordenadas). Cada una con su «?».
+5. **El manual:** «Conocela *antes de comprarla*», «El manual muestra cada pantalla, paso a paso.»,
+   «Ver el manual» y «Ya la uso: entrar», que sube a la tarjeta de entrar y deja el foco en Google.
+6. **Al pie:** el logo chico y «El sistema del mostrador».
+
+**Celular (390 × 844; se desliza adentro del aparato):**
+
+1. **Arriba, sin deslizar:** el logo chico, «Sin conexión» (si falta) y el sol y la luna; la
+   pastilla, el título (34 px, en degradé la última parte) y la tarjeta «Iniciá sesión» con
+   «Continuar con Google», «Ingresar con huella» (turquesa) y «Escanear código QR». Debajo, los tres
+   números en una fila y «Deslizá y conocela».
+2. **Deslizando:** la muestra viva de Vender con sus dos fichas, las tres funcionalidades (tarjetas
+   apiladas), el panel violeta de las tres técnicas (cada una en una fila: dibujo a la izquierda,
+   texto a la derecha), el manual («Ver el manual» y «Ya la uso: entrar») y «¿No tenés cuenta?
+   Contactá a tu administrador.».
+3. Los «?» abren la hoja de ayuda de siempre, con «Entendido».
+
+**Lo que no cambió:** los estados y el panel «Estados» (los mismos de la lista de arriba), los
+avisos dentro de la tarjeta, las hojas, la cámara, Entrando (en la computadora, la tarjeta cambia
+de contenido; mientras tanto, la promesa y la muestra se apagan un poco), la ventana de Google, el
+lugar de Google mientras carga (1c), el teclado de la computadora y el sol y la luna. Sin conexión,
+los dos «Ver el manual» se ponen grises.
+
+##### Las tres técnicas y las tres funcionalidades: por qué estas
+
+Las eligió el coordinador, a pedido de Carlos; cada promesa se comprobó contra el `summary.md` de su
+capítulo para no prometer nada que la aplicación no hace.
+
+| | Texto en la portada | De dónde sale |
+|---|---|---|
+| Técnica 1 | **Sigue vendiendo sin internet.** Si se corta, el mostrador sigue atendiendo. Todo se manda solo cuando vuelve. | 15: sin conexión se vende, se cobra y se cierra la caja; lo hecho sale solo, en orden, al volver. Es lo que más le cuesta a un sistema en la nube y lo que más teme el mostrador. |
+| Técnica 2 | **El celular y la compu, juntos.** El celular es el lector de códigos y la cámara de la compu. Para entrar, le apuntás al código: sin contraseñas. | 03 (el vínculo, el lector R9 y las fotos R10) y 01 (entrar con el QR y la huella). Nadie más lo hace así, y se ve en esta misma pantalla. |
+| Técnica 3 | **La IA lee cualquier lista.** Subí la planilla del proveedor como venga: la aplicación la entiende sola. | 08, etapa b: si ningún lector reconoce la planilla, el lector automático la lee, se comprueba y queda guardado. Ataca el trabajo más pesado de una ferretería: pasar las listas a mano. |
+| Funcionalidad 1 | **Vender en segundos.** Buscá o escaneá, cobrá con cualquier medio y la factura sale sola. | 10: buscar o escanear, efectivo, transferencia, tarjeta o cuenta corriente, y la factura de ARCA que se emite sola al cobrar. |
+| Funcionalidad 2 | **Precios siempre al día.** Llega la lista del proveedor y tus precios se recalculan con tu margen. | 07 (precio = costo × margen × IVA, redondeado) y 08 (la lista nueva cambia el costo). |
+| Funcionalidad 3 | **Saber cómo va el negocio.** El stock, qué hay que comprar, la caja y la ganancia del día. | 09 (stock y mínimo), 11 («Para comprar»), 14 (la caja y la ganancia bruta). |
+
+Los números de confianza tampoco se inventan: **24 h** es el tope de horas sin conexión de arranque
+(15, lo cambia Administración), **0** contraseñas es la regla de entrar (01) y **3** formatos son
+Excel, CSV y PDF (08). No hay cifras de clientes ni de ventas: la aplicación todavía no las tiene.
+
+##### Paleta, modo y movimiento
+
+- **Sin colores fijos:** todo sale de las variables del kit, así funciona en las ocho combinaciones
+  (cuatro paletas, claro y oscuro). El degradé del título va de `--pine` a `--action-text` (no a
+  `--action`, que en Acero es amarillo y no se leería sobre fondo claro). El panel de las técnicas
+  usa `--pine` con su letra `--on-pine`. Las únicas excepciones son las de siempre: el botón y la
+  ventana de Google, y los colores de los medios de pago, que son variables propias del kit.
+- **Movimiento:** lo del primer vistazo sube al abrir, escalonado (`.rise`); lo de abajo entra al
+  aparecer (`.reveal`, con `IntersectionObserver`); la muestra, las fichas y el libro del manual
+  flotan despacio (6 a 8 s, 8 a 10 px); las barras del negocio crecen; la cola de ventas sale, la
+  línea entre la compu y el celular corre y el haz del lector sube y baja. Solo `transform` y
+  `opacity`. Con `prefers-reduced-motion`, todo quieto y a la vista, y la muestra queda con sus
+  cuatro renglones y el total de $ 40.250.
+- **Capturas:** `screenshot.png` (claro, Lavanda), `screenshot-dark.png`, `screenshot-full.png` (la
+  página entera de la computadora, achicada al 53 % para que pese menos de 150 KB) y
+  `desktop/sign-in/palettes/clay.png`, `steel.png` y `forest.png`. `?all=1` muestra todas las
+  tarjetas de una (para la captura de la página entera).
+
+##### Lo que se propone y no se hizo (Carlos decide el alcance)
+
+1. **«Pedir una prueba»:** un botón al lado de «Ver el manual» que deje el contacto de la ferretería
+   interesada (nombre, teléfono, localidad) o abra un WhatsApp con un texto armado. Es lo que más
+   convierte en una landing, pero es una función nueva: un dato que se guarda o un canal comercial.
+2. **«Ver una demostración»:** entrar a un negocio de ejemplo, con datos inventados y sin cuenta
+   de Google, para tocar Vender y el Catálogo. Necesita un ambiente aparte y reglas de qué se puede.
+3. **Un video corto o un recorrido animado** de una venta, en lugar de la muestra viva.
+4. **Precios y planes**, y **testimonios o cantidad de ferreterías** que la usan, cuando existan.
+5. **El manual en el celular,** que hoy está solo en Más (ver abajo).
+
+##### Lo que choca con las reglas de 01
+
+1. **R7.1, «los textos son cortos» y lo que hace Ferrebress «va en ?»:** la portada pone a la
+   vista la promesa, un subtítulo, tres números y seis tarjetas con su línea. Lo largo sigue en «?».
+   - **Propuesta:** que R7.1 diga que la entrada es la excepción al minimalismo: arriba, la entrada
+     y la promesa; debajo, deslizando, lo que vende (las tres técnicas y las tres funcionalidades,
+     con una línea cada una), y el detalle en «?».
+2. **R7.1, el subtítulo «Accedé a tu cuenta para gestionar precios, ventas y stock desde cualquier
+   lugar.»:** en la portada lo reemplaza la promesa y su línea. Sigue en el «?» de «Iniciá sesión».
+   - **Propuesta:** que la regla nombre la promesa («Vendé en segundos, con los precios siempre al
+     día.») en lugar de ese subtítulo.
+3. **R7.2, «Ver el manual» al pie, y en el celular solo desde Más:** en la computadora es el botón
+   grande del título y se repite al final; en el celular aparece al final de la portada.
+   - **Propuesta:** que R7.2 diga «Ver el manual» a la vista en la entrada de los dos, como
+     invitación a conocerla, gris sin conexión.
+4. **R7.1, el primer vistazo de la computadora «destaca el QR y Continuar con Google»:** siguen
+   siendo lo único que hace entrar, pero ahora comparten el primer vistazo con la promesa y la
+   muestra. El QR sigue grande (212 px) y la tarjeta es lo más alto de la pila.
+   - **Propuesta:** ninguna, si Carlos lo ve bien; si no, achicar la muestra.
+5. **00 · R3.2 (textos cortos) y screens.md, fila 1 («abrir las ayudas "?"»):** la portada suma seis
+   «?» con el detalle de cada promesa.
+   - **Propuesta:** que la fila 1 diga «ver lo que resuelve y por qué es distinta, con su "?"».
 
 ### 02 a 06 · Personas, configuración, quién hizo qué y administración
 

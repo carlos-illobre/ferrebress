@@ -4,31 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrar · Ferrebress · versión 1.5</title>
-<!-- 01 · Entrar, pantallas 1, 1b y 1c, en la computadora. La tarea: entrar; el QR y «Continuar con Google»
-     a la vista, lo demás detrás de «?». Ver ../../design-notes.md. -->
+<!-- 01 · Entrar, pantallas 1, 1b y 1c, en la computadora, como portada: una mini landing.
+     Arriba, la promesa y la entrada (el QR y «Continuar con Google») sin desplazarse; debajo, lo que
+     resuelve en el día, por qué es distinta y «Ver el manual». Ver ../../design-notes.md,
+     «La entrada como portada». -->
 <meta name="color-scheme" content="light dark">
 <script src="../../common/theme.js"></script>
 <link rel="stylesheet" href="../../common/palette.css">
 <link rel="stylesheet" href="../../common/theme-dark.css">
 <link rel="stylesheet" href="sign-in.css">
+<link rel="stylesheet" href="landing.css">
 <script src="../../common/icons.js"></script>
 <script src="extra-icons.js"></script>
 <script src="sign-in.js" defer></script>
+<script src="landing.js" defer></script>
 </head>
 <body data-state="normal" data-net="online">
 
-<div class="glow" aria-hidden="true"><span class="glow-a"></span><span class="glow-b"></span></div>
+<!-- El fondo: luces suaves y formas redondeadas que flotan -->
+<div class="glow" aria-hidden="true"><span class="glow-a"></span><span class="glow-b"></span><span class="glow-c"></span></div>
 
-<header class="top">
-  <img class="logo logo-light" src="../../common/brand/logo-on-light.png" alt="Ferrebress" width="812" height="208">
-  <img class="logo logo-dark" src="../../common/brand/logo-on-dark.png" alt="" aria-hidden="true" width="812" height="208">
+<header class="top" id="top">
+  <a class="brand-link" href="#hero" data-scroll="#hero" aria-label="Ferrebress, arriba">
+    <img class="logo logo-light" src="../../common/brand/logo-on-light.png" alt="Ferrebress" width="812" height="208">
+    <img class="logo logo-dark" src="../../common/brand/logo-on-dark.png" alt="" aria-hidden="true" width="812" height="208">
+  </a>
+  <!-- Saltos dentro de la misma página: no son funciones nuevas -->
+  <nav class="jump" aria-label="Secciones">
+    <a href="#features" data-scroll="#features">Qué resuelve</a>
+    <a href="#different" data-scroll="#different">Por qué es distinta</a>
+    <a href="#manual-band" data-scroll="#manual-band">El manual</a>
+  </nav>
   <div class="top-right">
     <!-- Esta computadora y si llega al servidor (R7.1). -->
     <p class="status">
       <span class="status-device"><i class="icon-s" data-icon="monitor"></i><span id="device-name">Esta computadora</span></span>
       <span class="status-net" role="status" id="net"><i class="dot" aria-hidden="true"></i><span id="net-text">En línea</span></span>
     </p>
-    <!-- El modo: sol/luna. Arranca como el dispositivo y recuerda lo que se eligió. -->
+    <!-- El modo: sol/luna (R7.3). Arranca como el dispositivo y recuerda lo que se eligió. -->
     <button type="button" class="theme-btn" id="theme-btn" data-key="o" aria-pressed="false" aria-label="Modo oscuro" title="Modo oscuro">
       <span class="theme-ico sun"><i class="icon" data-icon="sun"></i></span>
       <span class="theme-ico moon"><i class="icon" data-icon="moon"></i></span>
@@ -37,86 +50,260 @@
   </div>
 </header>
 
-<main class="stage">
-  <section class="card" id="card" aria-labelledby="card-title">
-
-    <!-- ===== La entrada ===== -->
-    <div class="view view-sign-in" id="view-sign-in">
-      <div class="card-head">
-        <h1 id="card-title">Entrá con tu celular</h1>
-        <button type="button" class="help-q" data-help="#help-steps" aria-label="Cómo se entra con el celular">?</button>
-      </div>
-
-      <!-- La sesión terminó (R3.5): arriba, antes del QR. -->
-      <div class="notice warn" id="notice-ended" role="alert" hidden>
-        <i class="icon" data-icon="log-out"></i>
-        <p><strong id="notice-ended-title">Tu sesión venció</strong><span>Entrá de nuevo para seguir donde estabas.</span></p>
-      </div>
-
-      <div class="qr-wrap">
-        <div class="qr" id="qr" role="img" aria-label="Código para entrar con el celular">
-          <svg id="qr-svg" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"></svg>
-          <img class="qr-logo" src="../../common/brand/isotype.svg" alt="" aria-hidden="true">
-          <span class="qr-read" aria-hidden="true"><i class="icon-xl" data-icon="fingerprint"></i><b>Leído</b><small>Esperando la huella</small></span>
-          <span class="qr-off" aria-hidden="true"><i class="icon-l" data-icon="wifi-off"></i></span>
-        </div>
-        <div class="qr-bar" aria-hidden="true"><i id="qr-bar"></i></div>
-        <p class="qr-count quieter" aria-live="off">Cambia en <b id="qr-time">1:00</b> · sirve una vez</p>
-      </div>
-
-      <div class="or" aria-hidden="true"><span>o</span></div>
-
-      <!-- El lugar del botón de Google (R2.1, pantalla 1c): mide lo mismo que el botón; nada salta. -->
-      <div class="g-slot" id="g-slot" data-g="idle">
-        <div class="g-thread" aria-hidden="true"><i></i><i></i></div>
-        <p class="g-msg g-slow" aria-live="polite">Conectando con Google…</p>
-        <p class="g-msg g-fail">Google no responde · <button type="button" id="g-retry" data-key="r">Reintentar<kbd class="key">R</kbd></button></p>
-        <p class="g-msg g-off">Sin internet, Google no carga</p>
-        <!-- El botón lo dibuja Google en su marco (sin atajo; se llega con Tab). En claro, su tema
-             «outline»; en oscuro, «filled_black». -->
-        <button type="button" class="g-btn" id="google">
-          <span class="g-logo" aria-hidden="true"></span>
-          <span class="g-text">Continuar con Google</span>
+<main>
+  <!-- ================= 1 · La promesa y la entrada (el primer vistazo) ================= -->
+  <section class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="kicker rise" style="--d: 0ms"><i class="icon-s" data-icon="store"></i>El sistema del mostrador para ferreterías</p>
+      <h1 class="hero-title rise" style="--d: 60ms">Vendé en segundos, con los precios <span class="grad">siempre al día.</span></h1>
+      <p class="hero-sub rise" style="--d: 120ms">Ventas, precios, stock y caja en el celular y en la compu. Y sigue andando aunque se corte internet.</p>
+      <div class="hero-actions rise" style="--d: 180ms">
+        <!-- «Ver el manual» (R7.2): la invitación a conocerla antes de comprarla. Mientras el manual no exista, «Pronto». -->
+        <button type="button" class="btn-hero" id="manual" data-manual data-key="m" data-mark>
+          <i class="icon" data-icon="book-open"></i>Ver el manual<span class="soon">Pronto</span><kbd class="key">M</kbd>
+        </button>
+        <button type="button" class="btn-ghost" data-scroll="#features" data-key="q">
+          Qué resuelve<i class="icon" data-icon="arrow-down"></i><kbd class="key">Q</kbd>
         </button>
       </div>
-
-      <!-- Aviso del lugar: no autorizada, sin conexión, demasiados intentos, Google vencido. -->
-      <div class="notice" id="notice" role="alert" hidden></div>
-
-      <p class="card-foot quieter">
-        <i class="icon-s" data-icon="shield-check"></i>Solo cuentas autorizadas
-        <button type="button" class="help-q sm" data-help="#help-who" aria-label="Quién puede entrar">?</button>
-      </p>
+      <ul class="trust rise" style="--d: 240ms">
+        <li><b>24 h</b><span>vendiendo<br>sin internet</span></li>
+        <li><b>0</b><span>contraseñas:<br>huella y Google</span></li>
+        <li><b>3</b><span>formatos de lista:<br>Excel, CSV y PDF</span></li>
+      </ul>
     </div>
 
-    <!-- ===== Entrando (pantalla 1b): reemplaza el contenido de la tarjeta, del mismo tamaño ===== -->
-    <div class="view view-entering" id="view-entering" role="status" aria-live="polite" hidden>
-      <div class="card-head">
-        <h1 id="entering-title">Conectando tu cuenta de Google</h1>
+    <!-- La muestra viva: una venta del mostrador, hecha con las piezas del kit, que flota -->
+    <div class="sample-wrap" aria-hidden="true">
+      <div class="sample float-a">
+        <div class="sample-head"><b>Vender</b><span class="sample-pill"><i class="icon-s" data-icon="scan-barcode"></i>Escaneando</span></div>
+        <div class="sample-search"><i class="icon-s" data-icon="search"></i>Buscar o escanear</div>
+        <ul class="sample-rows" id="sample-rows">
+          <li><span class="thumb"><i class="icon-s" data-icon="lock"></i></span><span><b>Candado bronce 40 mm</b><small>1 un.</small></span><em>$ 22.000</em></li>
+          <li><span class="thumb"><i class="icon-s" data-icon="zap"></i></span><span><b>Disco de corte 115 mm</b><small>2 un.</small></span><em>$ 10.000</em></li>
+          <li><span class="thumb"><i class="icon-s" data-icon="cable"></i></span><span><b>Cinta aisladora 20 m</b><small>3 un.</small></span><em>$ 4.500</em></li>
+          <li class="slot"><span class="ghost"><i class="icon-s" data-icon="scan-barcode"></i>Escaneá el próximo</span><span class="row-new" id="sample-new"><span class="thumb"><i class="icon-s" data-icon="package"></i></span><span><b>Tornillo 6 × 40 mm</b><small>50 un.</small></span><em>$ 3.750</em></span></li>
+        </ul>
+        <div class="sample-pay"><span class="pm pm-cash">Efectivo</span><span class="pm pm-transfer">Transf.</span><span class="pm pm-card">Tarjeta</span></div>
+        <div class="sample-foot"><span><small>Total</small><b id="sample-total">$ 36.500</b></span><span class="sample-cobrar">Cobrar</span></div>
       </div>
-      <p class="entering-sub quiet" id="entering-sub">Ahora Ferrebress abre tu sesión.</p>
-      <div class="path" aria-hidden="true">
-        <span class="ball from" id="entering-from"></span>
-        <span class="link done"><i></i></span>
-        <span class="ball main"><span class="spin"></span><img src="../../common/brand/isotype.svg" alt=""></span>
-        <span class="link todo"><i class="runner"></i></span>
-        <span class="ball shop"><i class="icon-l" data-icon="store"></i></span>
+      <span class="chip chip-a float-b"><span class="chip-ico ai"><i class="icon-s" data-icon="sparkles"></i></span><span><b>Lista leída</b><small>1.240 precios al día</small></span></span>
+      <span class="chip chip-b float-c"><span class="chip-ico off"><i class="icon-s" data-icon="wifi-off"></i></span><span><b>Sin internet</b><small>sigue vendiendo</small></span></span>
+    </div>
+
+    <!-- La entrada: lo que da sentido a la pantalla. El QR y «Continuar con Google» (R7.1) -->
+    <section class="card" id="card" aria-labelledby="card-title">
+
+      <!-- ===== La entrada ===== -->
+      <div class="view view-sign-in" id="view-sign-in">
+        <div class="card-head">
+          <h2 id="card-title">Entrá con tu celular</h2>
+          <button type="button" class="help-q" data-help="#help-steps" aria-label="Cómo se entra con el celular">?</button>
+        </div>
+
+        <!-- La sesión terminó (R3.5): arriba, antes del QR. -->
+        <div class="notice warn" id="notice-ended" role="alert" hidden>
+          <i class="icon" data-icon="log-out"></i>
+          <p><strong id="notice-ended-title">Tu sesión venció</strong><span>Entrá de nuevo para seguir donde estabas.</span></p>
+        </div>
+
+        <div class="qr-wrap">
+          <div class="qr" id="qr" role="img" aria-label="Código para entrar con el celular">
+            <svg id="qr-svg" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"></svg>
+            <img class="qr-logo" src="../../common/brand/isotype.svg" alt="" aria-hidden="true">
+            <span class="qr-read" aria-hidden="true"><i class="icon-xl" data-icon="fingerprint"></i><b>Leído</b><small>Esperando la huella</small></span>
+            <span class="qr-off" aria-hidden="true"><i class="icon-l" data-icon="wifi-off"></i></span>
+          </div>
+          <div class="qr-bar" aria-hidden="true"><i id="qr-bar"></i></div>
+          <p class="qr-count quieter" aria-live="off">Cambia en <b id="qr-time">1:00</b> · sirve una vez</p>
+        </div>
+
+        <div class="or" aria-hidden="true"><span>o</span></div>
+
+        <!-- El lugar del botón de Google (R2.1, pantalla 1c): mide lo mismo que el botón; nada salta. -->
+        <div class="g-slot" id="g-slot" data-g="idle">
+          <div class="g-thread" aria-hidden="true"><i></i><i></i></div>
+          <p class="g-msg g-slow" aria-live="polite">Conectando con Google…</p>
+          <p class="g-msg g-fail">Google no responde · <button type="button" id="g-retry" data-key="r">Reintentar<kbd class="key">R</kbd></button></p>
+          <p class="g-msg g-off">Sin internet, Google no carga</p>
+          <button type="button" class="g-btn" id="google">
+            <span class="g-logo" aria-hidden="true"></span>
+            <span class="g-text">Continuar con Google</span>
+          </button>
+        </div>
+
+        <!-- Aviso del lugar: no autorizada, sin conexión, demasiados intentos, Google vencido. -->
+        <div class="notice" id="notice" role="alert" hidden></div>
+
+        <p class="card-foot quieter">
+          <i class="icon-s" data-icon="shield-check"></i>Solo cuentas autorizadas
+          <button type="button" class="help-q sm" data-help="#help-who" aria-label="Quién puede entrar">?</button>
+        </p>
       </div>
-      <ol class="steps">
-        <li class="done"><span class="mark"><i class="icon-s" data-icon="check"></i></span><span><b id="entering-step">Cuenta de Google verificada</b></span></li>
-        <li class="now"><span class="mark"><i class="ring"></i></span><span><b>Abriendo tu sesión</b><small class="quieter">Revisa que tu cuenta esté autorizada</small></span></li>
-      </ol>
+
+      <!-- ===== Entrando (pantalla 1b): reemplaza el contenido de la tarjeta, del mismo tamaño ===== -->
+      <div class="view view-entering" id="view-entering" role="status" aria-live="polite" hidden>
+        <div class="card-head">
+          <h2 id="entering-title">Conectando tu cuenta de Google</h2>
+        </div>
+        <p class="entering-sub quiet" id="entering-sub">Ahora Ferrebress abre tu sesión.</p>
+        <div class="path" aria-hidden="true">
+          <span class="ball from" id="entering-from"></span>
+          <span class="link done"><i></i></span>
+          <span class="ball main"><span class="spin"></span><img src="../../common/brand/isotype.svg" alt=""></span>
+          <span class="link todo"><i class="runner"></i></span>
+          <span class="ball shop"><i class="icon-l" data-icon="store"></i></span>
+        </div>
+        <ol class="steps">
+          <li class="done"><span class="mark"><i class="icon-s" data-icon="check"></i></span><span><b id="entering-step">Cuenta de Google verificada</b></span></li>
+          <li class="now"><span class="mark"><i class="ring"></i></span><span><b>Abriendo tu sesión</b><small class="quieter">Revisa que tu cuenta esté autorizada</small></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <button type="button" class="scroll-cue" data-scroll="#features" aria-label="Ver qué resuelve">
+      <i class="icon" data-icon="chevron-down"></i>
+    </button>
+  </section>
+
+  <!-- ================= 2 · Lo que resuelve en el día ================= -->
+  <section class="band" id="features" aria-labelledby="features-title">
+    <p class="band-kicker reveal">Para el día a día</p>
+    <h2 class="band-title reveal" id="features-title">Lo que resuelve <span class="grad">en el mostrador</span></h2>
+
+    <div class="cards3">
+      <!-- 1 · Vender en segundos (10) -->
+      <article class="fcard reveal" style="--d: 0ms">
+        <div class="art art-sell" aria-hidden="true">
+          <div class="mini-search"><i class="icon-s" data-icon="search"></i><span>llave fran</span><i class="icon-s scan" data-icon="scan-barcode"></i></div>
+          <div class="mini-row"><span><b>Llave francesa 10″</b><small>Bahco · stock 7</small></span><em>$ 18.900</em></div>
+          <div class="mini-pay">
+            <span class="dot-pm pm-cash"></span><span class="dot-pm pm-transfer"></span><span class="dot-pm pm-card"></span><span class="dot-pm pm-account"></span>
+            <span class="mini-cobrar">Cobrar</span>
+          </div>
+        </div>
+        <span class="fcard-ico"><i class="icon-l" data-icon="shopping-cart"></i></span>
+        <h3>Vender en segundos</h3>
+        <p>Buscá o escaneá, cobrá con cualquier medio y la factura sale sola.</p>
+        <button type="button" class="help-q sm" data-help="#help-sell" aria-label="Más sobre vender">?</button>
+      </article>
+
+      <!-- 2 · Precios siempre al día (07 y 08) -->
+      <article class="fcard reveal" style="--d: 90ms">
+        <div class="art art-price" aria-hidden="true">
+          <div class="tag">
+            <span class="tag-hole"></span>
+            <small>Llave francesa 10″</small>
+            <span class="tag-old">$ 17.500</span>
+            <b>$ 18.900</b>
+            <span class="tag-up"><i class="icon-s" data-icon="trending-up"></i>+8 %</span>
+          </div>
+          <span class="tag-src"><i class="icon-s" data-icon="file-spreadsheet"></i>Lista de Ferretera Sur · hoy</span>
+        </div>
+        <span class="fcard-ico"><i class="icon-l" data-icon="tags"></i></span>
+        <h3>Precios siempre al día</h3>
+        <p>Llega la lista del proveedor y tus precios se recalculan con tu margen.</p>
+        <button type="button" class="help-q sm" data-help="#help-prices" aria-label="Más sobre los precios">?</button>
+      </article>
+
+      <!-- 3 · Saber cómo va el negocio (09, 11 y 14) -->
+      <article class="fcard reveal" style="--d: 180ms">
+        <div class="art art-biz" aria-hidden="true">
+          <div class="bars"><i style="--h: .42"></i><i style="--h: .6"></i><i style="--h: .5"></i><i style="--h: .78"></i><i style="--h: .64"></i><i style="--h: .92" class="today"></i></div>
+          <div class="biz-nums">
+            <span><small>Ganancia de hoy</small><b>$ 84.300</b></span>
+            <span class="biz-low"><small>Para comprar</small><b>12</b></span>
+          </div>
+        </div>
+        <span class="fcard-ico"><i class="icon-l" data-icon="chart-column"></i></span>
+        <h3>Saber cómo va el negocio</h3>
+        <p>El stock, qué hay que comprar, la caja y la ganancia del día.</p>
+        <button type="button" class="help-q sm" data-help="#help-biz" aria-label="Más sobre los números">?</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 3 · Por qué es distinta ================= -->
+  <section class="band band-tech" id="different" aria-labelledby="different-title">
+    <div class="tech-panel reveal">
+      <span class="blob blob-1" aria-hidden="true"></span><span class="blob blob-2" aria-hidden="true"></span>
+      <p class="band-kicker on">Lo que no tiene otro sistema</p>
+      <h2 class="band-title on" id="different-title">Por qué es distinta</h2>
+
+      <div class="cards3 tech">
+        <!-- 1 · Sigue vendiendo sin internet (15) -->
+        <article class="tcard reveal" style="--d: 0ms">
+          <div class="tart" aria-hidden="true">
+            <span class="cloud float-b"><i class="icon-xl" data-icon="wifi-off"></i></span>
+            <span class="queue"><i></i><i></i><i></i></span>
+            <span class="queue-label">3 ventas · se mandan solas</span>
+          </div>
+          <h3>Sigue vendiendo sin internet</h3>
+          <p>Si se corta, el mostrador sigue atendiendo. Todo se manda solo cuando vuelve.</p>
+          <button type="button" class="help-q sm" data-help="#help-offline-sell" aria-label="Más sobre trabajar sin internet">?</button>
+        </article>
+
+        <!-- 2 · El celular y la computadora, juntos (03 y 01) -->
+        <article class="tcard reveal" style="--d: 90ms">
+          <div class="tart" aria-hidden="true">
+            <svg class="duo" viewBox="0 0 220 120">
+              <rect class="duo-screen" x="18" y="14" width="124" height="80" rx="12"/>
+              <rect class="duo-inner" x="28" y="24" width="104" height="60" rx="6"/>
+              <rect class="duo-line" x="38" y="34" width="54" height="7" rx="3.5"/>
+              <rect class="duo-line soft" x="38" y="48" width="78" height="6" rx="3"/>
+              <rect class="duo-line soft" x="38" y="60" width="64" height="6" rx="3"/>
+              <rect class="duo-cta" x="96" y="70" width="28" height="9" rx="4.5"/>
+              <rect class="duo-foot" x="66" y="96" width="28" height="12" rx="3"/>
+              <rect class="duo-base" x="50" y="106" width="60" height="6" rx="3"/>
+              <path class="duo-link" d="M146 58 C 160 58, 160 44, 170 44"/>
+              <g class="duo-phone float-c">
+                <rect class="duo-screen" x="166" y="22" width="40" height="76" rx="10"/>
+                <rect class="duo-inner" x="171" y="30" width="30" height="58" rx="5"/>
+                <path class="duo-bars" d="M178 48v22M182 48v22M185 48v22M189 48v22M193 48v22"/>
+                <rect class="duo-beam" x="174" y="58" width="24" height="2" rx="1"/>
+              </g>
+            </svg>
+          </div>
+          <h3>El celular y la compu, juntos</h3>
+          <p>El celular es el lector de códigos y la cámara de la compu. Para entrar, le apuntás al código: sin contraseñas.</p>
+          <button type="button" class="help-q sm" data-help="#help-duo" aria-label="Más sobre el celular y la compu">?</button>
+        </article>
+
+        <!-- 3 · La IA lee las listas de cualquier proveedor (08) -->
+        <article class="tcard reveal" style="--d: 180ms">
+          <div class="tart" aria-hidden="true">
+            <span class="files"><span class="file f-xls">XLS</span><span class="file f-csv">CSV</span><span class="file f-pdf">PDF</span></span>
+            <span class="spark float-b"><i class="icon-l" data-icon="sparkles"></i></span>
+            <span class="rows-ok"><i></i><i></i><i></i></span>
+          </div>
+          <h3>La IA lee cualquier lista</h3>
+          <p>Subí la planilla del proveedor como venga: la aplicación la entiende sola.</p>
+          <button type="button" class="help-q sm" data-help="#help-ai" aria-label="Más sobre la lectura de listas">?</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4 · El manual: conocerla antes de comprarla ================= -->
+  <section class="band band-cta" id="manual-band" aria-labelledby="cta-title">
+    <div class="cta reveal">
+      <span class="cta-ico float-a" aria-hidden="true"><i class="icon-xl" data-icon="book-open"></i></span>
+      <div>
+        <h2 class="cta-title" id="cta-title">Conocela <span class="grad">antes de comprarla</span></h2>
+        <p class="cta-sub">El manual muestra cada pantalla, paso a paso.</p>
+      </div>
+      <div class="cta-actions">
+        <button type="button" class="btn-hero" data-manual data-mark><i class="icon" data-icon="book-open"></i>Ver el manual<span class="soon">Pronto</span></button>
+        <button type="button" class="btn-ghost" data-scroll="#hero" data-focus-entry>Ya la uso: entrar<i class="icon" data-icon="arrow-up"></i></button>
+      </div>
     </div>
   </section>
 </main>
 
-<!-- Abajo: lo que es Ferrebress (chico, detrás de «?») y «Ver el manual» (R7.2). -->
 <footer class="foot">
-  <span class="quiet">El sistema del mostrador</span>
-  <button type="button" class="help-q sm" data-help="#help-what" aria-label="Qué es Ferrebress">?</button>
-  <button type="button" class="manual" id="manual" data-key="m" data-mark>
-    <i class="icon-s" data-icon="book-open"></i>Ver el manual<span class="soon">Pronto</span><kbd class="key">M</kbd>
-  </button>
+  <img class="logo-s logo-light" src="../../common/brand/logo-on-light.png" alt="Ferrebress" width="812" height="208">
+  <img class="logo-s logo-dark" src="../../common/brand/logo-on-dark.png" alt="" aria-hidden="true" width="812" height="208">
+  <span class="quieter">El sistema del mostrador</span>
 </footer>
 
 <!-- ===== Lo que explican los «?» ===== -->
@@ -132,20 +319,35 @@
   <p class="help-title">Quién puede entrar</p>
   <p class="help-body">Solo las personas que un Administrador del negocio autorizó. Si es tu primera vez, pedile que agregue tu correo de Google.</p>
 </template>
-<template id="help-what">
-  <p class="help-title">Ferrebress</p>
-  <ul class="help-points">
-    <li><i class="icon-s" data-icon="shopping-cart"></i>Buscás el producto, decís el precio y cobrás.</li>
-    <li><i class="icon-s" data-icon="file-text"></i>Los precios se actualizan con las listas de los proveedores.</li>
-    <li><i class="icon-s" data-icon="package"></i>Lo que se vende baja del stock; lo que se compra, sube.</li>
-    <li><i class="icon-s" data-icon="monitor-smartphone"></i>Se usa desde el celular y desde la computadora, con los mismos datos.</li>
-  </ul>
-</template>
 <template id="help-offline">
   <p class="help-body">Cuando vuelva la conexión, los botones se prenden solos.</p>
 </template>
 <template id="help-limit">
   <p class="help-body">Hay un límite de intentos por minuto en cada dispositivo, y por hora en cada cuenta. Pasado el tiempo, se puede volver a probar.</p>
+</template>
+<template id="help-sell">
+  <p class="help-title">Vender en segundos</p>
+  <p class="help-body">Buscás por nombre o escaneás el código, y cobrás en efectivo, transferencia, tarjeta o cuenta corriente. La factura de ARCA, A o B, se emite sola al cobrar y nunca frena el mostrador.</p>
+</template>
+<template id="help-prices">
+  <p class="help-title">Precios siempre al día</p>
+  <p class="help-body">Subís la lista del proveedor y cada costo nuevo pasa al precio con el margen de cada producto, el IVA y el redondeo que elijas.</p>
+</template>
+<template id="help-biz">
+  <p class="help-title">Saber cómo va el negocio</p>
+  <p class="help-body">Lo que se vende baja del stock y lo que se recibe, sube. «Para comprar» junta lo que está por debajo del mínimo, la caja se cierra a ciegas y «Cómo va el negocio» muestra ventas, gastos y ganancia.</p>
+</template>
+<template id="help-offline-sell">
+  <p class="help-title">Sin internet, igual se vende</p>
+  <p class="help-body">Con «Trabajar sin conexión» prendido, se vende, se cobra y se cierra la caja aunque no haya internet. Lo hecho queda guardado en el equipo y sale solo, en orden, apenas vuelve la conexión.</p>
+</template>
+<template id="help-duo">
+  <p class="help-title">El celular y la compu, juntos</p>
+  <p class="help-body">Vinculás tu celular con la compu: lo que escaneás o fotografiás con el celular aparece en la compu. Y para entrar a la compu, apuntás el celular a su código y ponés la huella.</p>
+</template>
+<template id="help-ai">
+  <p class="help-title">La IA lee cualquier lista</p>
+  <p class="help-body">Subís el Excel, el CSV o el PDF tal como lo manda el proveedor. Si es un formato nuevo, la aplicación arma sola cómo leerlo, comprueba lo que leyó y lo recuerda para la próxima.</p>
 </template>
 
 <!-- ===== Google: elegir la cuenta (simulada; después de salir, Google siempre la pide, R2.1) ===== -->

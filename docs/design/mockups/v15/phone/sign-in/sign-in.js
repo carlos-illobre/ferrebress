@@ -93,6 +93,7 @@
     $("#google").classList.toggle("off", id === "intentos"); $("#google").disabled = id === "intentos";
 
     var offline = isOffline(id);
+    $$("[data-manual]").forEach(function (b) { b.disabled = offline; }); // el manual, gris sin conexión (00 · R4.4)
     document.body.dataset.net = offline ? "offline" : "online";
     if (offline) { stopGoogle(); slot("offline"); }
     else if ($("#g-slot").dataset.g === "offline" || $("#g-slot").dataset.g === "idle") runGoogle();
@@ -261,6 +262,16 @@
     if (!en.hidden) en.classList.add("leaving");
     setTimeout(function () { location.href = "../sale/index.html"; }, wait(300));
   }
+
+  // ---------------- «Ver el manual» (en la portada): todavía no existe ----------------
+  var toastTimer = null;
+  function toast(text) {
+    var t = $("#toast"); t.textContent = text; t.hidden = false;
+    requestAnimationFrame(function () { t.classList.add("is-in"); });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("is-in"); setTimeout(function () { t.hidden = true; }, 220); }, 2400);
+  }
+  $$("[data-manual]").forEach(function (b) { b.addEventListener("click", function () { toast("Manual · pronto. Todavía no está."); }); });
 
   // ---------------- El modo: sol/luna ----------------
   var themeBtn = $("#theme-btn");
