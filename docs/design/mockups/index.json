@@ -2864,6 +2864,23 @@
    ]
   },
   {
+   "id": "v3-sign-in",
+   "title": "Entrar",
+   "module": "Versión 3 · 01 · Entrar",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/sign-in/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/sign-in/index.html"
+    }
+   ]
+  },
+  {
    "id": "v3-app-frame",
    "title": "El marco",
    "module": "Versión 3 · 00 · La aplicación",

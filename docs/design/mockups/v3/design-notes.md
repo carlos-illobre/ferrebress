@@ -187,6 +187,41 @@ Una por lugar del local; el inventario completo, con dónde vive cada una, en [`
 - **Las muestras del marco (`app-frame`, `app-notices`, `app-no-permission`, `device-link-indicator`):** el
   pizarrón que enseña a moverse, la vidriera de los avisos, la puerta con candado y las latas en grande.
 
+## La entrada
+
+Una propuesta para que Carlos la mire (`desktop/sign-in/`, `phone/sign-in/`, módulo `sign-in.js`); mientras no
+la elija, la entrada aprobada sigue siendo `sign-in/adapted/`.
+
+**La analogía: la persiana del local.** Antes de entrar, la ferretería está cerrada: la vereda de baldosas, el
+cartel enlozado y la persiana baja con el candado puesto. Entrar es abrir el candado; abierto, la persiana sube y
+adentro está el mostrador. Es la misma persiana que baja cuando hay que actualizar, y la que baja encima del
+trabajo cuando vence la sesión (01 · R3.4): al volver a entrar, sube y todo sigue donde estaba.
+
+- **La computadora, a la mañana.** En la persiana, pegada con cinta, la calcomanía con el código (como el QR de
+  pago de cualquier mostrador) y debajo una **mecha** que se consume en 60 segundos: cuando se termina, la
+  calcomanía se arranca y aparece otra (R2.5). Al lado, un cartón escrito a mano con los dos pasos. El candado
+  tiene cerradura, porque la computadora no tiene huella: tocarlo dice que se abre con el celular. A la derecha,
+  la chapa de bronce «¿Sin el celular?» con el botón de Google, tal cual lo dibuja Google; a la izquierda, la
+  vidriera con lo que hace Ferrebress y el cuadernito «Ver el manual» (Alt + M). Arriba, la chapa con el número
+  de la casa dice «Esta computadora» y el foco, si llega al servidor.
+- **El celular, de noche** (R7.1 lo pide oscuro): la misma fachada bajo un farol, con los textos de R7.1 pintados
+  en la persiana. **El candado es la huella** (tiene la huella grabada en lugar de la cerradura); el visor azul
+  abre la cámara para leer el código de la computadora.
+- **La luz es la conexión:** las galponeras del cartel (el farol en el celular) se apagan sin conexión, y en la
+  computadora un cartel colgado «Sin conexión» tapa el código.
+- **Los avisos son papeles pegados**: rojo, la cuenta no autorizada; ámbar, la sesión vencida o cerrada; verde,
+  la huella sin conexión. Los intentos de más, el reloj de cartón «Vuelvo en…», con la aguja que baja.
+- **Google cargando** (R2.1) es la espera de esta versión: una varilla roscada con una tuerca que la recorre;
+  cuando Google llega, la tuerca termina, la varilla se completa y el botón crece desde ella.
+- **Entrando:** el candado se abre y cae, la persiana sube un poco (por abajo ya se ve el mostrador) y queda
+  colgado un papel con cómo entra, el camino (Google, la huella o el celular → el candado → el local) y los dos
+  pasos. Abierta la sesión, **la persiana sube del todo y se entra caminando**: la fachada se agranda hacia la
+  puerta y se desvanece, y queda Vender (`../sale/`). En el celular, la primera vez con Google, la hoja «¿Entrar
+  con la huella la próxima vez?» aparece ya sobre Vender (R2.2).
+- **Para mirar:** el panel «Estados» (arriba a la izquierda en la computadora) tiene todos los casos, la conexión,
+  «Trabajar sin conexión», los momentos de Google y la cinta de obra; «El celular lee el código» prueba el camino
+  de la computadora, y en los casos de Entrando, «Abrir la sesión» levanta la persiana.
+
 ## Lo que en la documentación frena el diseño
 
 Carlos resolvió todos los puntos que esta versión le planteó. No queda ninguno pendiente.

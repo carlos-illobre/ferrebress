@@ -2,7 +2,8 @@
 
 Las mismas pantallas que las versiones 1 y 2, con **los mismos ids**: el nombre de la carpeta `desktop/<id>/` y
 `phone/<id>/`, el destino de `data-go="<id>"` y lo que se anota en `desktop/ready.js` y `phone/ready.js`. La
-entrada (01) no se rediseña. El manual queda afuera.
+entrada (01) tiene una propuesta en esta versión, `sign-in`, para que Carlos la mire; la aprobada sigue siendo
+`sign-in/adapted/` mientras no la elija. El manual queda afuera.
 
 **Dónde vive:** si tiene carpeta propia; si es del kit (`common/kit.js`, la abre cualquier pantalla); o si es
 una hoja que se abre encima de otra pantalla (vive en la carpeta de esa, y en todas las que la abren).
@@ -32,6 +33,12 @@ Las piezas del kit, todas juntas, en [`common/index.html`](common/index.html).
 | `something-wrong` | Algo salió mal | Kit (`V3.somethingWrong`): el tornillo roto (`?notice=something-wrong`) | Hecha | Hecha | kit |
 | `shortcuts` | Las teclas a la vista | Kit: con Alt aparecen las chapitas con la letra | Hecha | No va | kit |
 | `keyboard-mark` | La marca del teclado | Kit (`V3.markList`): el contorno de resaltador | Hecha | No va | kit |
+
+## 01 · Entrar
+
+| Id | Pantalla | Dónde vive en la versión 3 | Computadora | Celular | Módulo |
+|---|---|---|---|---|---|
+| `sign-in` | La entrada, con Entrando, Google cargando y las hojas del celular (R2.2, R2.5) | `desktop/sign-in/`, `phone/sign-in/`: la persiana del local con el candado; al entrar, la persiana sube y se pasa a Vender (`sale`). Propuesta: la aprobada sigue siendo `sign-in/adapted/` | Hecha | Hecha | `sign-in.js` |
 
 ## 02 · Personas
 
@@ -179,7 +186,7 @@ Las piezas del kit, todas juntas, en [`common/index.html`](common/index.html).
 
 | Id | Pantalla | Dónde vive en la versión 3 | Computadora | Celular | Módulo |
 |---|---|---|---|---|---|
-| `offline-sign-in` | La entrada del celular sin conexión | Es la entrada (01): no se rediseña | No va | No va | — |
+| `offline-sign-in` | La entrada del celular sin conexión | Dentro de `sign-in` (celular): el farol apagado; con «Trabajar sin conexión», el candado sigue andando con el papel verde (`?net=off&ow=1`); «No se pudo confirmar» (`?case=not-confirmed`) | No va | Hecha | `sign-in.js` |
 | `offline-settings` | «Trabajar sin conexión» en Configuración | Dentro de `device-settings`: el tanque de reserva | Hecha | Hecha | `a-settings.js` |
 | `pending` | La luz y lo que está por mandar | Kit: el foco | Hecha | Hecha | kit |
 | `catalog-copy` | La copia en las pantallas que la usan | Kit: la etiqueta de cartón con la fecha de la copia, en Vender, Cobrar, Productos, Stock, Recibir mercadería, el conteo y Clientes; vieja, ámbar con «Ponerla al día con datos» (`?ow=1&net=off&copy=old`) | Hecha | Hecha | kit |
