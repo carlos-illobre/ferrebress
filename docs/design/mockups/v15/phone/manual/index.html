@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El manual · Ferrebress · celular · versión 1.5</title>
+<!-- 00 · El manual (R6), en el celular: el marco de referencia, sin contenido. A pantalla completa,
+     sin el menú de abajo (R6.2). La tarea: elegir una tarea y seguirla; el paso a paso es una hoja que
+     sube. Ver ../../design-notes.md, «00 · El manual». Estados: el panel «Estados» o
+     ?case=index|step|other|clip|last-step|last-task|all|search|search-none, ?from=more|entrance|sale|none,
+     ?net=online|cut|offline, ?d=phone|computer, ?env=test, ?notice=must-update. -->
+<link rel="stylesheet" href="../../common/phone.css">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body data-screen="manual" data-frame="none">
+<main id="screen" class="pm">
+  <div class="ph-head">
+    <div class="pm-top">
+      <button type="button" class="ph-back" data-act="back"><i class="icon-l" data-icon="chevron-left"></i><span data-back-label>Más</span></button>
+      <span class="pill pm-offline" hidden><i class="icon-s" data-icon="wifi-off"></i>Sin conexión</span>
+      <button type="button" class="theme-btn sm" aria-pressed="false" aria-label="Modo oscuro"><span class="theme-ico sun"><i class="icon" data-icon="sun"></i></span><span class="theme-ico moon"><i class="icon" data-icon="moon"></i></span></button>
+    </div>
+    <div class="ph-title-row">
+      <h1 class="t-title">Manual</h1>
+      <button type="button" class="help-q" data-help="#help-index" data-help-title="El manual" aria-label="Cómo se usa el manual">?</button>
+    </div>
+  </div>
+  <div class="pm-tools">
+    <div class="segmented block pm-device" role="group" aria-label="Dispositivo">
+      <button type="button" data-device="computer" aria-pressed="false"><i class="icon-s" data-icon="monitor"></i>Computadora</button>
+      <button type="button" data-device="phone" aria-pressed="true"><i class="icon-s" data-icon="smartphone"></i>Celular</button>
+    </div>
+    <label class="search">
+      <i class="icon" data-icon="search"></i>
+      <input type="search" id="pm-q" maxlength="60" placeholder="Buscar en el manual" autocomplete="off" aria-label="Buscar en el manual">
+      <button type="button" class="clear" data-act="clear" aria-label="Borrar lo buscado" hidden><i class="icon-s" data-icon="x"></i></button>
+    </label>
+  </div>
+  <div class="pm-list" data-list></div>
+</main>
+
+<template id="help-index">
+  <p>Muestra solo lo del dispositivo elegido. Tocá una tarea y seguila de a un paso.</p>
+  <p>Necesita internet y no se guarda en el celular.</p>
+</template>
+
+<script src="../../common/icons.js"></script>
+<script src="../../common/icons-more.js"></script>
+<script src="content.js"></script>
+<script src="manual.js"></script>
+<script src="../../common/phone-frame.js"></script>
+</body>
+</html>

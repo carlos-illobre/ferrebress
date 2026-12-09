@@ -1,0 +1,172 @@
+/* El manual en la computadora (00 · R6), con la piel de la 1.5. Encima de todo y sin el menú: arriba
+   el dispositivo y «Volver»; a la izquierda el índice con el buscador; a la derecha, la tarea: el paso
+   a paso, con su captura grande y «Siguiente» como el único turquesa. Sin contenido: los textos son
+   líneas grises (.ln) y las capturas, un lugar neutro (.shot). */
+
+/* El azul propio del manual (R6.5): el aro, su línea y su rótulo. No es de la paleta de la aplicación,
+   a propósito, y es el mismo en las cuatro paletas. */
+:root { --marker: #1D4ED8; --on-marker: #FFFFFF; }
+html[data-theme="dark"] { --marker: #7AA7FF; --on-marker: #0B1530; }
+
+body { margin: 0; background: var(--background); }
+.mn { height: 100vh; display: grid; grid-template-rows: auto 1fr; background: var(--wash); overflow: hidden; }
+
+/* ---------------- Arriba ---------------- */
+.mn-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s4); padding: var(--s4) var(--s8) var(--s3); }
+.mn-brand { display: flex; align-items: center; gap: var(--s3); }
+.mn-brand h1 { margin: 0; }
+.mn-device > button { min-height: 36px; padding: 0 var(--s4); }
+.mn-right { display: flex; align-items: center; justify-content: flex-end; gap: var(--s3); }
+.mn-offline { background: var(--sunken); color: var(--text-2); }
+
+/* ---------------- El cuerpo ---------------- */
+.mn-body { min-height: 0; display: grid; grid-template-columns: 340px 1fr; gap: var(--s5); padding: var(--s2) var(--s8) var(--s6); }
+.mn-index, .mn-guide { min-height: 0; border-radius: var(--radius-card); }
+
+/* El índice: secundario, más chico y apagado que la tarea */
+.mn-index { display: grid; grid-template-rows: auto 1fr; overflow: hidden; }
+.mn-search-row { display: flex; align-items: center; gap: var(--s2); padding: var(--s4) var(--s4) var(--s3); }
+.mn-search-row .search { flex: 1; }
+.mn-clear { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: var(--text-3); }
+.mn-clear:hover { background: var(--sunken); color: var(--ink); }
+.mn-list { overflow-y: auto; padding: 0 var(--s2) var(--s4); scrollbar-width: thin; }
+
+.ch { margin-top: 2px; }
+.ch-head { width: 100%; display: flex; align-items: center; gap: var(--s3); min-height: 44px; padding: 0 var(--s3); border-radius: 14px; text-align: left; font-family: var(--font-display); font-weight: 500; font-size: 15px; color: var(--ink); }
+.ch-head:hover { background: var(--surface-hover); }
+.ch-head .tile { width: 30px; height: 30px; border-radius: 9px; }
+.ch-head .grow { flex: 1; min-width: 0; }
+.ch-head .n { color: var(--text-3); font-family: var(--font); font-size: 12px; font-weight: 700; }
+.ch-head .chev { color: var(--text-3); transition: transform var(--time) var(--ease); }
+.ch-head[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.ch-body { display: grid; gap: 2px; padding: 2px 0 var(--s2); margin: 0; list-style: none; }
+.ch-body[hidden] { display: none; }
+.ch-body.is-in { animation: mn-drop var(--time) var(--ease); }
+@keyframes mn-drop { from { opacity: 0; transform: translateY(-4px); } }
+
+.task { width: 100%; display: flex; align-items: center; gap: var(--s2); min-height: 38px; padding: 0 var(--s3) 0 52px; border-radius: 12px; text-align: left; color: var(--text-2); font-size: 14px; font-weight: 650; position: relative; }
+.task:hover { background: var(--surface-hover); color: var(--ink); }
+.task .ttl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task .mark-tag { font-size: 11px; font-weight: 750; color: var(--pine-text); background: var(--pine-soft); border-radius: var(--radius-round); padding: 2px 7px; }
+.task.is-active { background: var(--pine-soft); color: var(--pine-text); }
+.task.is-active::before { content: ""; position: absolute; left: 38px; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--pine); }
+.task.is-marked { box-shadow: var(--ring); }
+.task .goes { color: var(--text-3); font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+.soon-list li { display: flex; align-items: center; gap: var(--s2); min-height: 34px; padding: 0 var(--s3) 0 52px; color: var(--text-3); font-size: 14px; font-weight: 600; }
+.soon-list li .grow { flex: 1; }
+.ch-soon .ch-head { color: var(--text-2); }
+
+/* Lo encontrado (R6.6): agrupado bajo su capítulo */
+.res-group { padding: var(--s2) var(--s3) 2px; display: flex; align-items: center; gap: var(--s2); }
+.res-group .group-head { margin: 0; }
+.res { width: 100%; display: grid; gap: 6px; padding: var(--s2) var(--s3); border-radius: 12px; text-align: left; }
+.res:hover { background: var(--surface-hover); }
+.res .ttl { font-weight: 700; font-size: 14px; color: var(--ink); }
+.res .frag { display: flex; align-items: center; gap: 6px; }
+.res .frag .ln { height: 8px; }
+.res mark { background: var(--urgent-soft); color: var(--urgent-text); font-weight: 800; font-size: 13px; border-radius: 5px; padding: 0 4px; white-space: nowrap; }
+.res.is-marked { background: var(--pine-soft); box-shadow: var(--ring); }
+.res-soon { display: flex; align-items: center; gap: var(--s2); padding: var(--s2) var(--s3); color: var(--text-3); font-size: 14px; font-weight: 650; }
+.res-soon .grow { flex: 1; }
+.mn-empty { padding: var(--s8) var(--s4); text-align: center; color: var(--text-2); font-weight: 650; }
+
+/* ---------------- La tarea: el paso a paso ---------------- */
+.mn-guide { display: grid; grid-template-rows: auto auto 1fr auto; padding: var(--s5) var(--s6) var(--s5); gap: var(--s4); overflow: hidden; position: relative; }
+.g-head { display: flex; align-items: flex-start; gap: var(--s3); }
+.g-head .grow { flex: 1; min-width: 0; }
+.g-ch { display: flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.g-title { margin: 0; font-family: var(--font-display); font-size: 26px; line-height: 32px; font-weight: 600; color: var(--ink); }
+.g-title .mark-tag { vertical-align: middle; margin-left: var(--s2); font-family: var(--font); font-size: 12px; font-weight: 750; color: var(--pine-text); background: var(--pine-soft); border-radius: var(--radius-round); padding: 3px 9px; }
+
+.g-progress { display: flex; align-items: center; gap: var(--s3); }
+.g-progress .where { font-size: 13px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
+.track { flex: 1; display: flex; gap: 6px; }
+.seg { flex: 1; height: 8px; border-radius: 4px; background: var(--sunken); overflow: hidden; position: relative; }
+.seg::after { content: ""; position: absolute; inset: 0; background: var(--pine); transform-origin: left; transform: scaleX(0); transition: transform var(--time-nav) var(--ease); }
+.seg.done::after, .seg.on::after { transform: scaleX(1); }
+.seg.on::after { background: var(--pine); }
+.seg.done::after { opacity: .45; }
+.seg:hover::after { opacity: .7; transform: scaleX(1); }
+.other-pill { background: var(--urgent-soft); color: var(--urgent-text); }
+
+.g-main { min-height: 0; display: grid; grid-template-columns: 1fr 280px; gap: var(--s6); }
+.g-stage { position: relative; min-height: 0; display: grid; place-items: center; border-radius: 20px; background: var(--sunken); padding: var(--s4); overflow: visible; }
+.g-side { display: flex; flex-direction: column; gap: var(--s4); min-height: 0; }
+.g-step { display: flex; gap: var(--s3); align-items: flex-start; }
+.g-step .num { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine-text); font-family: var(--font-display); font-weight: 600; }
+.g-lines { flex: 1; display: grid; gap: 10px; padding-top: 6px; }
+.g-tip { display: flex; gap: var(--s2); align-items: flex-start; padding: var(--s3); border-radius: 14px; background: var(--surface); border: 1px dashed var(--border-strong); color: var(--text-2); }
+.g-tip .g-lines { gap: 8px; padding-top: 5px; }
+.g-tip .ln { height: 8px; }
+.g-note { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-2); }
+
+.g-foot { display: flex; align-items: center; gap: var(--s3); }
+.g-foot .spacer { flex: 1; }
+.g-foot .btn-primary { max-width: 440px; }
+.g-foot .btn-primary .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Una línea de texto de relleno (marcador neutro) */
+.ln { display: block; height: 10px; border-radius: 5px; background: var(--border-strong); opacity: .75; }
+.ln.title { height: 14px; background: var(--text-3); opacity: .35; }
+
+/* La captura: un lugar neutro con la forma de la pantalla del dispositivo */
+.shot { position: relative; width: 100%; max-width: 620px; aspect-ratio: 16 / 10; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-2); overflow: hidden; display: grid; grid-template-columns: 22% 1fr; }
+.shot.phone { width: auto; height: 100%; max-height: 420px; aspect-ratio: 9 / 19; grid-template-columns: 1fr; grid-template-rows: 14% 1fr 12%; border-radius: 26px; }
+.shot .s-side { background: var(--sunken); border-right: 1px solid var(--border); }
+.shot .s-main { padding: 9% 7%; display: grid; align-content: start; gap: 8%; }
+.shot.phone .s-side { border-right: 0; border-bottom: 1px solid var(--border); }
+.shot.phone .s-foot { background: var(--sunken); border-top: 1px solid var(--border); }
+.shot .blk { height: 12px; border-radius: 6px; background: var(--sunken); }
+.shot .blk.big { height: 44px; border-radius: 10px; }
+.shot .s-label { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--text-3); }
+.shot.is-missing { display: grid; place-items: center; grid-template-columns: 1fr; background: var(--sunken); box-shadow: none; }
+.shot.is-missing .miss { display: grid; justify-items: center; gap: 6px; color: var(--text-2); font-weight: 700; font-size: 14px; }
+
+/* El aro, su línea y su rótulo (R6.5), en la capa del paso: pueden salir de la captura */
+.spot { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 3px solid var(--marker); box-shadow: 0 0 0 4px color-mix(in srgb, var(--marker) 18%, transparent); pointer-events: none; animation: mn-spot var(--time-nav) var(--spring) both; }
+.spot-line { position: absolute; height: 2px; background: var(--marker); transform-origin: 0 50%; pointer-events: none; }
+.spot-label { position: absolute; padding: 5px 10px; border-radius: 9px; background: var(--marker); color: var(--on-marker); font-size: 13px; font-weight: 800; white-space: nowrap; pointer-events: none; animation: mn-fade var(--time) var(--ease) both; }
+@keyframes mn-spot { from { opacity: 0; transform: scale(1.6); } }
+@keyframes mn-fade { from { opacity: 0; } }
+
+/* El clip: quieto y sin sonido hasta que se pide (R6.5, E38) */
+.clip-cover { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; }
+.clip-cover .play { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--float) 82%, transparent); color: var(--on-float); }
+.clip-bar { position: absolute; left: 12px; right: 12px; bottom: 10px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--float) 30%, transparent); overflow: hidden; }
+.clip-bar i { position: absolute; inset: 0; background: var(--pine); transform-origin: left; transform: scaleX(0); }
+.clip-bar i.run { transition: transform 3s linear; transform: scaleX(1); }
+.clip-mute { position: absolute; right: 12px; top: 10px; color: var(--text-3); }
+
+/* Pasar de paso: un fundido corto que entra del costado */
+.step-in-next { animation: mn-next var(--time) var(--ease); }
+.step-in-prev { animation: mn-prev var(--time) var(--ease); }
+@keyframes mn-next { from { opacity: 0; transform: translateX(16px); } }
+@keyframes mn-prev { from { opacity: 0; transform: translateX(-16px); } }
+
+/* «Todos los pasos»: el capítulo entero, en el lugar del paso a paso (R6.5) */
+.all { display: grid; grid-template-rows: auto 1fr; gap: var(--s4); min-height: 0; height: 100%; }
+.all-scroll { overflow-y: auto; min-height: 0; padding-right: var(--s3); display: grid; align-content: start; gap: var(--s6); }
+.all-intro { display: grid; gap: 10px; max-width: 640px; }
+.all-part { position: relative; display: grid; gap: var(--s3); padding: var(--s4); border-radius: 18px; }
+.all-part h3 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); }
+.all-part ol { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s3); counter-reset: st; }
+.all-part ol li { display: flex; gap: var(--s3); counter-increment: st; }
+.all-part ol li::before { content: counter(st); flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--sunken); color: var(--text-2); font: 600 13px/1 var(--font-display); }
+.all-part ol .g-lines { padding-top: 7px; max-width: 620px; }
+.all-part .flash { position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--pine); opacity: 0; pointer-events: none; animation: flash 1.6s var(--ease) .2s; }
+
+/* Sin conexión / sin el capítulo */
+.mn-need { display: grid; place-items: center; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spot, .spot-label, .ch-body.is-in, .step-in-next, .step-in-prev { animation: none; }
+  .clip-bar i.run { transition: none; }
+}
+body.motion-off .spot, body.motion-off .spot-label, body.motion-off .ch-body.is-in, body.motion-off .step-in-next, body.motion-off .step-in-prev { animation: none; }
+.mn-body.is-offline { grid-template-columns: 1fr; }
+.mn-body.is-offline .mn-index { display: none; }
+.search input::-webkit-search-cancel-button { display: none; }
+.clip-tag { position: absolute; left: 12px; top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-round); background: var(--float); color: var(--on-float); font-size: 12px; font-weight: 700; }
+.mn-guide > .mn-need { grid-row: 1 / -1; }
+body.net-off .mn-device { opacity: .5; pointer-events: none; }

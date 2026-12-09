@@ -528,6 +528,55 @@ Cada pantalla suma los suyos debajo.
 
 ## Por capítulo
 
+### 00 · El manual (`manual`)
+
+`desktop/manual/` y `phone/manual/`. **El marco de referencia, sin contenido** (lo pidió Carlos): la
+estructura, la navegación y los estados de 00 · R6; los títulos de las tareas son marcadores
+(«¿Pregunta de la tarea 1?»), el texto son líneas grises y cada captura es un lugar neutro con la forma
+de la pantalla. Los nombres de los capítulos son los de los módulos, en el orden de R6.4; en la maqueta
+están «escritos» Entrar y Vender, para que se vea el paso de un capítulo al otro.
+
+- **La tarea:** seguir una tarea paso a paso. Lo grande es la captura con su aro y «Siguiente», el
+  único turquesa. En el celular, primero elegir la tarea (la lista a pantalla entera) y después la hoja.
+- **De la maqueta aprobada (`../manual/final/`) se tomó el funcionamiento:** el dispositivo arriba
+  (R6.3), las tareas a la izquierda con cada capítulo plegable y «Próximos capítulos» con «Pronto»
+  cerrado (R6.4, R6.9), el buscador con lo encontrado bajo su capítulo y lo buscado resaltado (R6.6),
+  el avance en segmentos, el paso del otro dispositivo con su aclaración, el aro con su rótulo al
+  costado unido por una línea, en un azul propio (`--marker`, R6.5), el clip quieto y mudo hasta que se
+  pide (E38), «Todos los pasos» en el lugar del paso a paso (en el celular, otra hoja), «Siguiente: …» y
+  «Terminado» (R6.10), y «Volver» con el nombre de la pantalla (R6.7).
+- **Lo que cambió:** la piel de la 1.5 (tarjetas de radio 24, segmentado de píldora, Kanit, el sol y la
+  luna arriba a la derecha, porque no hay menú); el texto del paso va a la derecha de la captura, chico,
+  y la captura manda; la «Marca» es una pastilla chica; las teclas, el porqué de la conexión y que no se
+  guarda van en el «?» del buscador; «Todos los pasos» es solo el botón de arriba del paso (se sacó el
+  renglón al pie de las tareas); en el celular, el consejo solo en el último paso y la flecha de
+  «Anterior» como ícono; el clip ya no tapa la captura con un botón de reproducir: lo pide «Ver el clip».
+- **Estados** (panel o dirección): el caso (un paso, el paso del otro dispositivo, con clip, último
+  paso, última tarea, todos los pasos, buscar «huella», buscar sin resultados), el dispositivo, desde
+  dónde se abrió (la entrada, Vender, Más, la dirección escrita: «Ir a Ferrebress»), la conexión (se
+  cortó con el manual abierto: la captura que no llegó y el capítulo que no se bajó dicen «Sin
+  conexión»; sin conexión al abrir: «El manual necesita internet»), la versión vieja («Hay que
+  actualizar»), el ambiente de prueba (la cinta y, en el buscador, los capítulos que faltan), el modo y
+  la paleta. La conexión usa `?net=` y no `?conn=`, para no pisar el estado del kit.
+- **Teclado (computadora):** Alt C, Alt L, Alt R (Volver), Alt V, Alt T, Alt A, Alt S; «/», ← →, ↑ ↓ y
+  Enter, Esc. El cursor arranca en el buscador; en el celular, en ningún lado (R2.12).
+- **Sin conectar (no se tocó lo de otros):** Más → Manual sigue con «Pronto» porque está fijo en el kit
+  (`frame.js` y `phone-frame.js`, la opción `manual` con `soon: true`), y «Ver el manual» de
+  `sign-in/` también (su `index.html` y `sign-in.js`). Para conectarlos: sacar `soon: true`, sumar
+  `manual` a los dos `ready.js` y, en la entrada, llevar a `../manual/index.html?from=entrance`.
+
+#### Lo que en la documentación frena el minimalismo
+
+1. **00 · R2.8, ocho letras:** las del diseño técnico (C, L, R, V, T, A, S, Alt 1 a 9 y «/») son
+   nueve. Se sacó Alt 1 a 9 (los segmentos se tocan y ← → pasan de paso). Propuesta: que el técnico
+   lo diga así.
+2. **R6.4 contra E35:** R6.4 dice que los capítulos sin escribir salen con «pronto» también en
+   producción; E35 dice que en producción solo están los escritos. La maqueta sigue a R6.4 (como el
+   diseño técnico). Propuesta: corregir E35.
+3. **R6.5, el azul del manual:** «un azul que la aplicación no usa» queda cerca de la transferencia
+   (`--transfer`) y del cobalto de Acero. Propuesta: que diga «un color propio, fijo en las cuatro
+   paletas» y no un azul.
+
 ### 01 · Entrar (`sign-in`)
 
 La entrada de la 1.5, en la computadora (`desktop/sign-in/`) y en el celular (`phone/sign-in/`). Fue la primera pantalla con modo oscuro; su sol y su luna son los mismos del marco.

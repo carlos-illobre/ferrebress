@@ -29,7 +29,7 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `pending` | El detalle de lo pendiente, la luz en rojo | Tabla, «El detalle de lo pendiente» | Kit (menú flotante) | Hecha (kit) | Sí · hecha (kit) |
 | `offline` | Sin conexión: lo gris, «Reintentar» | Tabla, «Sin conexión» | Kit | Hecha (kit) | Sí · hecha (kit) |
 | `new-version` | La versión nueva y el bloqueo «Hay que actualizar» | Tabla, «La versión nueva» | Kit | Hecha (kit) | Sí · hecha (kit) |
-| `manual` | El manual | Tabla, «El manual» | `desktop/manual/` (hoy «Pronto» en Más) | Fuera de la etapa 2 | Sí (fuera de la etapa 2) |
+| `manual` | El manual: el marco de referencia, sin contenido (dispositivo, índice, buscador, paso a paso, todos los pasos, sus estados) | Tabla, «El manual» | `desktop/manual/` y `phone/manual/`, sin marco; Más → Manual y «Ver el manual» de la entrada siguen con «Pronto» hasta conectarlos | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `waiting` | La espera | Tabla, «La espera» | Kit (`FB.busy`) | Hecha (kit) | Sí · hecha (kit) |
 | `something-wrong` | Algo salió mal | Tabla, «Algo salió mal» | Kit | Hecha (kit) | Sí · hecha (kit) |
 | `shortcuts` | Las teclas a la vista | Tabla, «Las teclas a la vista» | Kit | Hecha (kit) | No: en el celular no hay teclas (00 · R2) |

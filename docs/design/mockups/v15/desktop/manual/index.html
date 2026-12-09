@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El manual · Ferrebress · versión 1.5</title>
+<!-- 00 · El manual (R6), en la computadora: el marco de referencia, sin contenido. Se abre encima de
+     todo, sin el menú (R6.2: sin haber entrado no muestra nada del negocio). La tarea: seguir el paso
+     a paso de una tarea. Ver ../../design-notes.md, «00 · El manual». Estados: el panel «Estados» o
+     ?case=step|other|last-step|last-task|all|search|search-none, ?from=entrance|sale|more|none,
+     ?net=online|cut|offline, ?d=computer|phone, ?env=test, ?notice=must-update. -->
+<link rel="stylesheet" href="../../common/v15.css">
+<link rel="stylesheet" href="manual.css">
+</head>
+<body data-screen="manual" data-frame="none">
+<main id="screen" class="mn">
+  <header class="mn-top">
+    <div class="mn-brand">
+      <span class="tile"><i class="icon" data-icon="book-open"></i></span>
+      <h1 class="t-section">Manual</h1>
+    </div>
+    <div class="segmented mn-device" role="group" aria-label="Dispositivo">
+      <button type="button" data-device="computer" data-key="C" aria-pressed="true"><i class="icon-s" data-icon="monitor"></i>Computadora</button>
+      <button type="button" data-device="phone" data-key="L" aria-pressed="false"><i class="icon-s" data-icon="smartphone"></i>Celular</button>
+    </div>
+    <div class="mn-right">
+      <span class="pill mn-offline" hidden><i class="icon-s" data-icon="wifi-off"></i>Sin conexión</span>
+      <button type="button" class="theme-btn" aria-pressed="false" aria-label="Modo oscuro" title="Modo oscuro"><span class="theme-ico sun"><i class="icon" data-icon="sun"></i></span><span class="theme-ico moon"><i class="icon" data-icon="moon"></i></span></button>
+      <button type="button" class="btn" data-act="back" data-key="R"><i class="icon-s" data-icon="arrow-left"></i><span data-back-label>Volver a la entrada</span></button>
+    </div>
+  </header>
+
+  <div class="mn-body">
+    <aside class="card mn-index" aria-label="Índice">
+      <div class="mn-search-row">
+        <label class="search">
+          <i class="icon" data-icon="search"></i>
+          <input type="search" id="mn-q" maxlength="60" placeholder="Buscar en el manual" autocomplete="off" aria-label="Buscar en el manual">
+          <button type="button" class="mn-clear" data-act="clear" aria-label="Borrar lo buscado" hidden><i class="icon-s" data-icon="x"></i></button>
+        </label>
+        <button type="button" class="help-q" data-help="#help-index" data-help-title="El manual" aria-label="Cómo se usa el manual">?</button>
+      </div>
+      <div class="mn-list" data-list></div>
+    </aside>
+
+    <section class="card mn-guide" data-guide aria-live="polite"></section>
+  </div>
+</main>
+
+<template id="help-index">
+  <p>Muestra solo lo del dispositivo elegido. Necesita internet y no se guarda en el dispositivo.</p>
+  <p><b>/</b> buscar · <b>↑ ↓</b> y <b>Enter</b> en lo encontrado · <b>← →</b> pasar de paso · <b>Esc</b> cerrar o borrar · con <b>Alt</b>, la letra de cada botón.</p>
+</template>
+<template id="help-pronto">
+  <p>Todavía no están escritos: no se abren.</p>
+</template>
+
+<script src="../../common/icons.js"></script>
+<script src="../../common/icons-more.js"></script>
+<script src="../../common/frame.js"></script>
+<script src="content.js"></script>
+<script src="manual.js"></script>
+</body>
+</html>

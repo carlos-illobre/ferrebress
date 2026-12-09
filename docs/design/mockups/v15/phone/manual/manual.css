@@ -1,0 +1,133 @@
+/* El manual en el celular (00 · R6), con la piel de la 1.5: arriba «‹ Más», el título y el dispositivo;
+   el buscador y las tareas a pantalla entera; el paso a paso en una hoja que sube, con «Siguiente»
+   como el único turquesa. Sin contenido: el texto son líneas grises (.ln) y las capturas, un lugar
+   neutro (.shot). */
+
+/* El azul propio del manual (R6.5): el aro, su línea y su rótulo; el mismo en las cuatro paletas */
+:root { --marker: #1D4ED8; --on-marker: #FFFFFF; }
+html[data-theme="dark"] { --marker: #7AA7FF; --on-marker: #0B1530; }
+
+.pm { min-height: 100%; padding-bottom: calc(var(--s8) + var(--home-bar)); }
+.pm-top { display: flex; align-items: center; gap: var(--s2); }
+.pm-top .theme-btn { margin-left: auto; }
+.pm-offline { background: var(--sunken); color: var(--text-2); }
+.pm-tools { display: grid; gap: var(--s3); padding: 0 var(--pad) var(--s3); }
+.pm-device > button { min-height: 40px; }
+.search input::-webkit-search-cancel-button { display: none; }
+body.net-off .pm-device { opacity: .5; pointer-events: none; }
+
+/* El índice (R6.4, R6.9) */
+.pm-list { padding: 0 var(--pad); display: grid; gap: var(--s2); }
+.ch { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-1); overflow: hidden; }
+.ch-head { width: 100%; display: flex; align-items: center; gap: var(--s3); min-height: 56px; padding: 0 var(--s4); text-align: left; font-family: var(--font-display); font-weight: 500; font-size: 17px; color: var(--ink); }
+.ch-head .tile { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine-text); flex: none; }
+.ch-head .tile.muted { background: var(--sunken); color: var(--text-2); }
+.ch-head .grow { flex: 1; min-width: 0; }
+.ch-head .n { color: var(--text-3); font-family: var(--font); font-size: 13px; font-weight: 700; }
+.ch-head .chev { color: var(--text-3); transition: transform var(--time) var(--ease); }
+.ch-head[aria-expanded="true"] .chev { transform: rotate(180deg); }
+.ch-body { margin: 0; padding: 0 0 var(--s2); list-style: none; }
+.ch-body[hidden] { display: none; }
+.ch-body.is-in { animation: pm-drop var(--time) var(--ease); }
+@keyframes pm-drop { from { opacity: 0; transform: translateY(-4px); } }
+/* En el celular, un título largo se corta con «…» en un renglón (00 · screens) */
+.task { width: 100%; display: flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 0 var(--s4) 0 60px; text-align: left; color: var(--ink); font-size: 16px; font-weight: 600; border-top: 1px solid var(--rule); }
+.task:active { background: var(--surface-pressed, var(--sunken)); }
+.task .ttl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.task .mark-tag { flex: none; font-size: 12px; font-weight: 750; color: var(--pine-text); background: var(--pine-soft); border-radius: var(--radius-round); padding: 2px 8px; }
+.soon-list li { display: flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4) 0 60px; color: var(--text-3); font-size: 15px; font-weight: 600; border-top: 1px solid var(--rule); }
+.soon-list li .grow { flex: 1; }
+.ch-soon { box-shadow: none; background: transparent; }
+
+/* Lo encontrado (R6.6) */
+.res-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-1); overflow: hidden; }
+.res-group { display: flex; align-items: center; gap: var(--s2); padding: var(--s3) var(--s4) var(--s1); }
+.res-group .group-head { margin: 0; }
+.res { width: 100%; display: grid; gap: 8px; padding: var(--s3) var(--s4); text-align: left; border-top: 1px solid var(--rule); }
+.res .ttl { font-weight: 700; font-size: 16px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.res .frag { display: flex; align-items: center; gap: 6px; }
+.res .frag .ln { height: 8px; }
+.res mark { background: var(--urgent-soft); color: var(--urgent-text); font-weight: 800; font-size: 14px; border-radius: 5px; padding: 0 4px; white-space: nowrap; }
+.res-soon { display: flex; align-items: center; gap: var(--s2); padding: var(--s3) var(--s4); color: var(--text-3); font-weight: 650; border-top: 1px solid var(--rule); }
+.res-soon .grow { flex: 1; }
+.pm-empty { padding: var(--s8) var(--s4); text-align: center; color: var(--text-2); font-weight: 650; }
+
+/* Una línea de texto de relleno (marcador neutro) */
+.ln { display: block; height: 10px; border-radius: 5px; background: var(--border-strong); opacity: .75; }
+
+/* ---------------- La hoja del paso a paso ---------------- */
+.pg-top { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s3); }
+.pg-top .g-ch { flex: 1; display: flex; align-items: center; gap: 6px; color: var(--text-2); font-size: 14px; font-weight: 700; }
+.g-progress { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s3); flex-wrap: wrap; }
+.g-progress .where { font-size: 14px; font-weight: 700; color: var(--text-2); }
+.track { flex: 1 1 100%; display: flex; gap: 6px; order: 3; }
+.seg { flex: 1; height: 8px; border-radius: 4px; background: var(--sunken); overflow: hidden; position: relative; }
+.seg::after { content: ""; position: absolute; inset: 0; background: var(--pine); transform-origin: left; transform: scaleX(0); transition: transform var(--time-nav) var(--ease); }
+.seg.done::after { transform: scaleX(1); opacity: .45; }
+.seg.on::after { transform: scaleX(1); }
+.other-pill { background: var(--urgent-soft); color: var(--urgent-text); }
+
+.g-stage { position: relative; display: grid; place-items: center; height: 340px; border-radius: 20px; background: var(--sunken); padding: var(--s3); }
+.g-step { display: flex; gap: var(--s3); align-items: flex-start; margin-top: var(--s4); }
+.g-step .num { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine-text); font-family: var(--font-display); font-weight: 600; }
+.g-lines { flex: 1; display: grid; gap: 10px; padding-top: 6px; }
+.g-tip { display: flex; gap: var(--s2); align-items: flex-start; margin-top: var(--s4); padding: var(--s3); border-radius: 14px; border: 1px dashed var(--border-strong); color: var(--text-2); }
+.g-tip .g-lines { gap: 8px; padding-top: 5px; }
+.g-tip .ln { height: 8px; }
+.g-clip { margin-top: var(--s3); }
+.g-note { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--text-2); }
+.pg-foot { display: flex; gap: var(--s2); width: 100%; }
+.pg-foot .btn-primary { flex: 1; min-width: 0; }
+.pg-foot .btn-primary .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.step-in-next { animation: pm-next var(--time) var(--ease); }
+.step-in-prev { animation: pm-prev var(--time) var(--ease); }
+@keyframes pm-next { from { opacity: 0; transform: translateX(16px); } }
+@keyframes pm-prev { from { opacity: 0; transform: translateX(-16px); } }
+
+/* La captura: un lugar neutro con la forma de la pantalla */
+.shot { position: relative; height: 100%; aspect-ratio: 9 / 19; border-radius: 22px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-2); overflow: hidden; display: grid; grid-template-rows: 14% 1fr 12%; }
+.shot.computer { height: auto; width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; grid-template-rows: none; grid-template-columns: 22% 1fr; }
+.shot .s-side { background: var(--sunken); border-bottom: 1px solid var(--border); }
+.shot.computer .s-side { border-bottom: 0; border-right: 1px solid var(--border); }
+.shot .s-foot { background: var(--sunken); border-top: 1px solid var(--border); }
+.shot .s-main { padding: 10% 8%; display: grid; align-content: start; gap: 9%; }
+.shot .blk { height: 10px; border-radius: 5px; background: var(--sunken); }
+.shot .blk.big { height: 34px; border-radius: 9px; }
+.shot .s-label { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--text-3); white-space: nowrap; }
+.shot.is-missing { display: grid; place-items: center; grid-template-rows: none; grid-template-columns: none; background: var(--sunken); box-shadow: none; }
+.shot.is-missing .miss { display: grid; justify-items: center; gap: 6px; color: var(--text-2); font-weight: 700; font-size: 14px; }
+
+/* El aro, su línea y su rótulo (R6.5) */
+.spot { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; border-radius: 50%; border: 3px solid var(--marker); box-shadow: 0 0 0 4px color-mix(in srgb, var(--marker) 18%, transparent); pointer-events: none; animation: pm-spot var(--time-nav) var(--spring) both; }
+.spot-line { position: absolute; height: 2px; background: var(--marker); transform-origin: 0 50%; pointer-events: none; }
+.spot-label { position: absolute; padding: 4px 9px; border-radius: 8px; background: var(--marker); color: var(--on-marker); font-size: 13px; font-weight: 800; white-space: nowrap; pointer-events: none; animation: pm-fade var(--time) var(--ease) both; }
+@keyframes pm-spot { from { opacity: 0; transform: scale(1.6); } }
+@keyframes pm-fade { from { opacity: 0; } }
+
+/* El clip, quieto hasta que se pide (E38) */
+.clip-cover { position: absolute; inset: 0; border-radius: inherit; }
+.clip-bar { position: absolute; left: 10px; right: 10px; bottom: 8px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--float) 30%, transparent); overflow: hidden; }
+.clip-bar i { position: absolute; inset: 0; background: var(--pine); transform-origin: left; transform: scaleX(0); }
+.clip-bar i.run { transition: transform 3s linear; transform: scaleX(1); }
+.clip-tag { position: absolute; left: 10px; top: 8px; display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: var(--radius-round); background: var(--float); color: var(--on-float); font-size: 12px; font-weight: 700; }
+
+/* «Todos los pasos» (R6.5) */
+.all-intro { display: grid; gap: 10px; margin-bottom: var(--s4); }
+.all-part { position: relative; display: grid; gap: var(--s3); padding: var(--s4) 0; border-top: 1px solid var(--rule); }
+.all-part h3 { margin: 0; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink); }
+.all-part ol { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s3); counter-reset: st; }
+.all-part ol li { display: flex; gap: var(--s3); counter-increment: st; }
+.all-part ol li::before { content: counter(st); flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--sunken); color: var(--text-2); font: 600 13px/1 var(--font-display); }
+.all-part ol .g-lines { padding-top: 7px; }
+.all-part .g-tip { margin-top: 0; }
+.all-part .flash { position: absolute; inset: 4px -8px; border-radius: 14px; border: 2px solid var(--pine); opacity: 0; pointer-events: none; animation: pm-flash 1.6s var(--ease) .3s; }
+@keyframes pm-flash { 10%, 70% { opacity: 1; } 100% { opacity: 0; } }
+
+.pm-need { padding: var(--s10) var(--pad); }
+
+@media (prefers-reduced-motion: reduce) {
+  .spot, .spot-label, .ch-body.is-in, .step-in-next, .step-in-prev, .all-part .flash { animation: none; }
+  .clip-bar i.run { transition: none; }
+}
+body.motion-off .spot, body.motion-off .spot-label, body.motion-off .ch-body.is-in, body.motion-off .step-in-next, body.motion-off .step-in-prev { animation: none; }
+.g-stage:has(.shot.computer) { height: auto; padding: var(--s4) var(--s3); }

@@ -130,7 +130,7 @@
         { id: "audit-log", name: "Quién hizo qué", perm: "viewAudit" }] },   // 05 · R3.1
       { id: "device-settings", name: "Configuración", icon: "settings", key: "C" }, // 04 · R1.1
       { id: "administration", name: "Administración", icon: "sliders-horizontal", key: "A" }, // 06 · R1.2
-      { id: "manual", name: "Manual", icon: "book-open", key: "N", soon: true }] }
+      { id: "manual", name: "Manual", icon: "book-open", key: "N" }] }
   ];
 
   /* ---------------- Los números del menú (00 · R1.9) ----------------

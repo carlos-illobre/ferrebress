@@ -2767,6 +2767,23 @@
    ]
   },
   {
+   "id": "v15-manual",
+   "title": "Manual (el marco, sin contenido)",
+   "module": "Versión 1.5 · 00 · Manual",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/manual/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/manual/index.html"
+    }
+   ]
+  },
+  {
    "id": "v15-logo",
    "title": "Logo: queda el actual (propuestas no elegidas)",
    "module": "Versión 1.5 · Logo",

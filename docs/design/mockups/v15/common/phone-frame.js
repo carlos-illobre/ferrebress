@@ -157,7 +157,7 @@
         { id: "audit-log", name: "Quién hizo qué", perm: "viewAudit" }] },
       { id: "device-settings", name: "Configuración", icon: "settings" },
       { id: "administration", name: "Administración", icon: "sliders-horizontal" },
-      { id: "manual", name: "Manual", icon: "book-open", soon: true }] }
+      { id: "manual", name: "Manual", icon: "book-open" }] }
   ];
   /* Los números del menú (00 · R1.9): los mismos que la computadora */
   var COUNTS = {

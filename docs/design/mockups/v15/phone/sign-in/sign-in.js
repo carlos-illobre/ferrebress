@@ -263,7 +263,7 @@
     setTimeout(function () { location.href = "../sale/index.html"; }, wait(300));
   }
 
-  // ---------------- «Ver el manual» (en la portada): todavía no existe ----------------
+  // ---------------- «Ver el manual» (en la portada): abre el manual ----------------
   var toastTimer = null;
   function toast(text) {
     var t = $("#toast"); t.textContent = text; t.hidden = false;
@@ -271,7 +271,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove("is-in"); setTimeout(function () { t.hidden = true; }, 220); }, 2400);
   }
-  $$("[data-manual]").forEach(function (b) { b.addEventListener("click", function () { toast("Manual · pronto. Todavía no está."); }); });
+  $$("[data-manual]").forEach(function (b) { b.addEventListener("click", function () { location.href = "../manual/index.html?from=entrance"; }); });
 
   // ---------------- El modo: sol/luna ----------------
   var themeBtn = $("#theme-btn");
