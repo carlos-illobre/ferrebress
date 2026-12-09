@@ -5,7 +5,7 @@ Reglas completas en [rules.md](rules.md).
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Extensión.
+**Entrega:** Extensión «Procesos», entera (R8).
 
 ## Lo decidido hasta ahora
 

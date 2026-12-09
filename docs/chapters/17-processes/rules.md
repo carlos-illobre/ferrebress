@@ -186,6 +186,11 @@ aplicación.
 
   Bajar un tope no borra nada: lo que ya lo pasa queda, y no deja agregar más.
 
+## 8. El núcleo y las extensiones
+
+- **R8.1** **Este capítulo es la extensión «Procesos»:** entera. Sin ella no está Más → Procesos.
+- **R8.2** **Desinstalarla:** no deja mientras haya un borrador sin publicar (18 · R4.3); los dibujos vuelven al instalarla de nuevo (18 · R4.5).
+
 ## Escenarios
 
 ### La pantalla y los permisos
@@ -323,3 +328,8 @@ aplicación.
 
 - **E43** **Dado** quien tiene «Cambiar los ajustes», **cuando** baja el tope de pasos a 40 habiendo
   un dibujo con 55, **entonces** el dibujo queda como está y no deja agregarle más.
+
+### El núcleo y las extensiones
+
+- **E51** **Dado** un proceso con un borrador sin publicar, **cuando** se quiere desinstalar «Procesos», **entonces** no deja y dice qué borrador hay que publicar o descartar.
+- **E52** **Dado** «Procesos» sin instalar, **cuando** se abre Más, **entonces** no está «Procesos».

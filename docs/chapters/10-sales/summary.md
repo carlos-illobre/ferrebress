@@ -6,7 +6,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo, con los presupuestos y los pedidos de clientes. Si la factura de ARCA, las devoluciones y los cambios quedan en el núcleo o son extensiones, por decidir.
+**Entrega:** Núcleo, con presupuestos, pedidos de clientes, la factura de ARCA, cambios y devoluciones. Extensiones: «Productos propios y combos», «Productos en dólares» y «Sin conexión»; sin esta, vender necesita conexión (R20).
 
 ## Lo decidido hasta ahora
 

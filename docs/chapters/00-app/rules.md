@@ -25,7 +25,9 @@ ambiente de pruebas, el modo claro y el oscuro, y lo que no cambia entre las pal
   - Negocio: Resumen · Ventas · Compras · Inventario · Gastos · Para el contador · Clientes ·
     Proveedores · Lo que no se vendió (14 · R1.1, R9.1; 13 · R1.1; 11 · R1.1; 10 · R19.4). Negocio es
     para los números del negocio y para las cuentas con clientes y proveedores.
-  - Más: Procesos · Mejoras y errores · Usuarios · Configuración · Administración · Manual. Las
+  - Más: Procesos · Mejoras y errores · Usuarios · Configuración · Administración · Extensiones ·
+    Manual (18 · R1.2). Cada parte, pestaña u opción que da una extensión se ve solo con ella
+    instalada (R12.2). Las
     anomalías no son una opción de Más: están dentro de Administración (06 · R9.2). Usuarios tiene sus pestañas: Usuarios · Roles · Quién hizo qué (la auditoría registra lo que hacen
     las personas; administrarlas y ver lo que hicieron no es parte del negocio). En el celular, Más es una
     sola lista, sin grupos, en este mismo orden.
@@ -391,6 +393,15 @@ pantalla.
   salvo el de un botón apagado, tiene un contraste de 4,5:1 o más contra lo que tiene detrás (el
   fondo, la tarjeta, la acción, una señal o su fondo suave).
 
+## 12. El núcleo y las extensiones
+
+- **R12.1** **Este capítulo es del núcleo:** entero: el marco, el menú, el teclado, los textos, la conexión, la versión nueva, el manual, las esperas, los formatos y «Algo salió mal» valen en toda instalación (18 · R1.1).
+- **R12.2** **Lo que trae una extensión que no está instalada no aparece:** en el menú, en Más, en las pestañas ni dentro de las pantallas, para nadie: sin hueco, sin «Pronto» y sin «Instalá…». «Pronto» (R1.3) queda solo para lo que todavía no existe. Las pestañas y las opciones de R1.2 que da una extensión se ven solo con ella instalada; las demás conservan su orden (18 · R6).
+- **R12.3** **Más → Extensiones:** es la tienda de extensiones (capítulo 18), para quien tiene «Instalar extensiones»; va después de Administración y antes del Manual.
+- **R12.4** **Sin la extensión «Mejoras y errores» (12):** «Algo salió mal» muestra qué pasó, el código del error y la hora, con un solo botón, «Seguir»: el error se manda como un error sin aviso (12 · R5.1), sin captura ni pasos. El menú de la persona no tiene «Avisar» (R1.10). Los errores sin aviso se guardan igual y se ven en «Errores sin aviso» cuando la extensión se instala.
+- **R12.5** **Sin la extensión «Sin conexión» (15):** ningún dispositivo guarda nada del negocio: al cortarse internet, lo que necesita conexión se pone gris con «Sin conexión» (R4.4) y lo que se estaba armando (una venta, un pedido) sigue en la pantalla, sin guardarse en el dispositivo, hasta que vuelve la conexión o se cierra la aplicación. La luz de conexión no tiene lo pendiente (R4.1).
+- **R12.6** **Instalar o desinstalar una extensión se ve en todos los dispositivos:** con su próximo pedido al servidor, sin recargar la aplicación (18 · R3.4).
+
 ## Escenarios
 
 ### El marco y el menú
@@ -700,3 +711,13 @@ pantalla.
   márgenes: en la captura están tapados.
 - **E55** **Dado** cualquier pantalla, **cuando** la aplicación pide algo al servidor, **entonces** lo
   hace por HTTPS, a la misma dirección de la que se bajó la aplicación.
+
+### El núcleo y las extensiones
+
+- **E91** **Dado** «Conteos» sin instalar, **cuando** se abre Depósito, **entonces** las pestañas son Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir, sin Conteos y sin «Pronto».
+- **E92** **Dado** «Cómo va el negocio completo» sin instalar, **cuando** quien tiene «Ver la ganancia» abre Negocio, **entonces** ve Resumen · Gastos · Clientes · Proveedores, en ese orden.
+- **E93** **Dado** «Mejoras y errores» sin instalar, **cuando** algo sale mal, **entonces** se ve qué pasó, el código y la hora con «Seguir», sin «Avisar y seguir»; el error llega como un error sin aviso, sin decir quién fue, y el menú de la persona no tiene «Avisar».
+- **E94** **Dado** «Mejoras y errores» sin instalar y tres errores sin aviso guardados, **cuando** se instala, **entonces** los tres están en «Errores sin aviso».
+- **E95** **Dado** «Sin conexión» sin instalar y una venta a medio armar en la computadora, **cuando** se corta internet, **entonces** se ve gris con «Sin conexión», la venta sigue en la pantalla y no se guarda nada en el dispositivo; al volver la conexión se sigue con la misma venta.
+- **E96** **Dado** una persona sin «Instalar extensiones», **cuando** abre Más, **entonces** no ve «Extensiones».
+- **E97** **Dado** el celular abierto en Depósito, **cuando** alguien instala «Conteos» desde la computadora, **entonces** con el próximo pedido del celular aparece la pestaña Conteos, sin recargar.

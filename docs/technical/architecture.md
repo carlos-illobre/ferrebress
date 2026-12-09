@@ -39,12 +39,13 @@ le agrega un archivo con sus dominios (ADR-011).
 
 ## Una instalación por ferretería
 
-Cada ferretería tiene su propio servidor: sus contenedores, su base, su auditoría y sus archivos. Nada
-se comparte entre ferreterías y los datos no dicen de qué ferretería son, porque en cada instalación
-hay una sola. Qué extensiones tiene instaladas (capítulo 18) es de cada instalación. Una versión nueva
-llega a cada servidor por separado, con el despliegue de ADR-014. Lo que haga falta para que muchas
-instalaciones se mantengan al día (las versiones, las extensiones, las licencias el día que se cobre)
-se diseña con la tienda de extensiones.
+Cada ferretería tiene su propio servidor, en la nube, a nombre de ella: sus contenedores, su base, su
+auditoría y sus archivos. Nada se comparte entre ferreterías y los datos no dicen de qué ferretería
+son. Todas corren la misma imagen, que se actualiza sola fuera del horario del local, con vuelta
+atrás; un control central sabe que cada una está viva y con qué versión, y las copias son
+automáticas. Las extensiones (capítulo 18) vienen adentro de cada versión: la tienda las prende y las
+apaga en cada instalación, y lo apagado no responde. El porqué, la licencia y cómo se prueba, en
+ADR-024.
 
 ## El código
 

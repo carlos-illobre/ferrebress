@@ -451,6 +451,17 @@ Van en el grupo de los precios (R1.3).
 - **R22.4** **Cuántos pasos y decisiones puede tener un dibujo** (17 · R7.3): de 10 a 300; de
   arranque, 60.
 
+## 23. El núcleo y las extensiones
+
+- **R23.1** **Del núcleo, la versión simplificada:** Más → Administración con el redondeo (R3), los márgenes rápidos (R4), la zona horaria, para verla (R5), los datos del negocio, el CUIT y el certificado de ARCA y el monto para pedir el DNI (R16), y las categorías de gastos (R20.2, R20.3); las anomalías, simplificadas (R23.3); y el acceso a Lectores (08). Cómo se guarda cada ajuste, igual que siempre (R2).
+- **R23.2** **Los demás números del negocio:** valen con su valor de arranque, el de la regla de cada uno, y no se ven ni se cambian sin la extensión «Administración completa» (constitución, XIII).
+- **R23.3** **Las anomalías, en el núcleo:** las abiertas, de la más nueva a la más vieja, con su detalle, «Marcar revisada» (R9.11) y lo que la resuelve (R9.10); sin filtros, sin ver las revisadas ni las cerradas y sin volver a abrir una.
+- **R23.4** **La extensión «Administración completa»:** todos los demás ajustes, en sus grupos y con sus rangos (R6 a R8, R11, R12, R14, R15, R17 a R22 y los de cada extensión instalada); los filtros de las anomalías y las revisadas y cerradas, con volver a abrir una (R9); y Archivos de listas (R10). Sin ella, cada archivo de una lista se borra solo, como dice R8.
+- **R23.5** **La pantalla IA (R13) es de la extensión «IA»:** llega con ella, con la clave, el tope, los interruptores y los modelos, aunque no esté «Administración completa». Sin «IA», nada de la aplicación usa IA.
+- **R23.6** **La cotización del dólar y los días sin cambiarla (R14):** son de la extensión «Productos en dólares».
+- **R23.7** **Lo que trae cada extensión a Administración:** sus pantallas propias (la de IA, la de las IA conectadas, 19) llegan con ella; sus números, con «Administración completa»; sus tipos de anomalía (R9.8), con ella. «Hecho sin conexión» llega con «Sin conexión» (15).
+- **R23.8** **Los ajustes de «Conectar una IA» (19):** los minutos para confirmar lo que pide una IA (19 · R6.4), cuántos pedidos por minuto acepta cada conexión y cuántos renglones trae cada respuesta (19 · R7.1) y cuántos días dura una conexión (19 · R3.4), cada uno con su rango y su valor de arranque, que están por decidir.
+
 ## Escenarios
 
 ### La pantalla y el permiso
@@ -748,3 +759,13 @@ Van en el grupo de los precios (R1.3).
   clave, las cinco andan sin tocar ningún interruptor.
 - **E90** **Dado** «Lectores de listas» prendido y «Chat con la IA» apagado, **cuando** se mira la
   pantalla, **entonces** cada uno muestra su gasto del mes y su modelo por separado.
+
+### El núcleo y las extensiones
+
+- **E100** **Dado** «Administración completa» sin instalar, **cuando** un Administrador abre Más → Administración, **entonces** ve el redondeo, los márgenes rápidos, la zona horaria, los datos del negocio y la factura, las categorías de gastos, Anomalías y Lectores, y nada más.
+- **E101** **Dado** «Administración completa» sin instalar, **cuando** se vende con un descuento del 12 %, **entonces** vale el tope de arranque, 10 %, aunque nadie lo pueda ver ni cambiar.
+- **E102** **Dado** «Administración completa» sin instalar, **cuando** se abre Anomalías, **entonces** se ven solo las abiertas, sin filtros.
+- **E103** **Dado** «Administración completa» instalada y «Conteos» instalada, **cuando** se abre Administración, **entonces** está el grupo del depósito con los ajustes de los conteos.
+- **E104** **Dado** «IA» instalada y «Administración completa» sin instalar, **cuando** se abre Administración, **entonces** está el acceso a IA, con la clave, el tope y los interruptores.
+- **E105** **Dado** «IA» sin instalar, **cuando** se abre Administración, **entonces** no hay acceso a IA.
+- **E106** **Dado** «Administración completa» sin instalar, **cuando** se busca Archivos de listas, **entonces** no está, y un archivo de una lista que nunca se aplicó se borra solo a los 30 días.

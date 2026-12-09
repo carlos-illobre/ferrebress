@@ -4,7 +4,7 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo.
+**Entrega:** Núcleo, entero, salvo sin conexión («Sin conexión») (R13).
 
 ## Lo decidido hasta ahora
 

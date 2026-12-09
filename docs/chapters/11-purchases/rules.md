@@ -446,6 +446,12 @@ renglón por renglón y se confirma.
     pasa al corregir. Se cierra sola cuando el producto se cuenta (16) o se le hace un «Hay N» (09).
   - **«Hecho sin conexión»** (15): lo recibido sin conexión que el servidor rechaza.
 
+## 13. El núcleo y las extensiones
+
+- **R13.1** **Este capítulo es del núcleo:** entero, salvo lo hecho sin conexión (R11), que es de la extensión «Sin conexión» (15), y la foto leída con IA (R7), que es uno de los usos de la extensión «IA».
+- **R13.2** **Sin «IA»:** el comprobante se carga a mano y no se ofrece sacarle una foto.
+- **R13.3** **Sin «Sin conexión»:** recibir mercadería necesita conexión: sin ella se ve gris con «Sin conexión», y lo cargado sigue en la pantalla sin guardarse en el dispositivo.
+
 ## Escenarios
 
 ### Las pantallas y los permisos
@@ -948,3 +954,8 @@ Los escenarios que piden lo de otro capítulo se prueban con él: el stock, «si
 (E20 a E22, E60, E61, E127, E153), con el 10; la caja (E109, E162, E163), con el 14; el sector (E62,
 E152), con el 16; lo hecho sin conexión (E135 a E139), con el 15; el alta del proveedor (E150,
 E151), con el 08; el proveedor en uso con más de un proveedor (E25), con la etapa c del 07.
+
+### El núcleo y las extensiones
+
+- **E194** **Dado** «IA» sin instalar, **cuando** se carga un comprobante, **entonces** no hay botón para la foto y se tipea.
+- **E195** **Dado** «Sin conexión» sin instalar y una recepción a medio cargar, **cuando** se corta internet, **entonces** se ve gris con «Sin conexión», lo cargado sigue en la pantalla y se guarda al volver la conexión.

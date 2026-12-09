@@ -5,7 +5,7 @@ Reglas completas en [rules.md](rules.md).
 
 **Estado:** etapa a (personas y sesiones), aprobada. Etapa b (roles y permisos), aprobada; la pantalla de roles se rehace (R7.12 y R7.13, aprobadas).
 
-**Entrega:** Núcleo, en su versión simplificada: autorizar y dar de baja personas. La versión completa es una extensión; qué va en cada una, por decidir.
+**Entrega:** Núcleo, en su versión simplificada; «Usuarios completo» es una extensión (R8).
 
 ## Cada regla en una línea
 
@@ -50,6 +50,17 @@ Reglas completas en [rules.md](rules.md).
   cosas»; «Ya no tenés permiso» espera 5 s, y la cuenta se detiene mientras se tiene el mouse o el
   dedo encima (R7, R1.3, R4.3).
 
+## El núcleo y la extensión
+
+- **El núcleo y «Usuarios completo»:** en el núcleo, la pestaña Usuarios (y Quién hizo qué): la lista, autorizar con
+  roles fijos, cambiar nombre y correo, borrar a quien nunca entró, baja y alta; la tarjeta, sin sesiones ni
+  huellas; «Sin permiso» corto. Roles fijos: Superadministrador, Administrador y Vendedor («Vender», «Cobrar
+  cuentas corrientes», «Mover dinero de la caja» y «Cerrar la caja»); los permisos de una extensión van al
+  Administrador y al Superadministrador. La extensión suma Roles, el filtro por rol, las sesiones y huellas de
+  cada persona con «Se perdió un celular» y «Sin permiso» completo. Sin ella, un celular perdido se corta con
+  «Se me perdió» o con baja y alta (R8).
+
 ## Lo que falta decidir
 
-- Qué va en la versión simplificada, la del núcleo, y qué en la completa, la extensión.
+- Si Vendedor tiene además «Ver las ventas del día», «Vender en cuenta corriente» y «Registrar devoluciones», y si recibe permisos de alguna extensión.
+- Qué pasa al desinstalar «Usuarios completo» con roles armados que tienen personas, y con Vendedor cambiado.

@@ -165,6 +165,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   | Procesos | Ver procesos · Dibujar procesos | 17 · R1.2 |
   | Sin conexión | Trabajar sin conexión | 15 · R1.2 |
   | Administración | Cambiar los ajustes · Revisar las anomalías · Cambiar la clave de la IA · Cargar el certificado de ARCA | 06 · R1.4, R9.3; 08 · R11.4; 10 · R10.13 |
+  | Extensiones | Instalar extensiones | 18 · R1.2 |
+  | Conectar una IA | Conectar una IA | 19 · R2.1 |
 
   «Vender sobre el límite» deja cobrar en cuenta corriente pasándose del límite del cliente
   (10 · R5.7), y «Ajustar la caja», anotar un «Ajuste de caja» (14 · R7.2): cada uno es un permiso
@@ -264,6 +266,17 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   el celular con huella ni lo da de baja, tampoco él mismo: los botones no aparecen, dicen por qué
   («Es el único que puede cargar la clave de la IA y el certificado de ARCA»), y el servidor lo
   rechaza. Para hacerlo, primero se le da el rol a otra persona.
+
+## 8. El núcleo y las extensiones
+
+- **R8.1** **Del núcleo, la versión simplificada:** Más → Usuarios con las pestañas Usuarios y Quién hizo qué (05); la lista de las personas, activas y dadas de baja (R3.1), sin el filtro por rol; autorizar (R3.3), eligiendo uno o más de los roles fijos (R8.2); cambiar el nombre y el correo y borrar a quien nunca entró (R3); dar de baja y de alta (R4); que nunca quede nadie que administre (R1); y lo que queda anotado (R6).
+- **R8.2** **Los roles fijos del núcleo:** Superadministrador, Administrador y Vendedor. Superadministrador y Administrador son los de R7.4. **Vendedor** tiene «Vender», «Cobrar cuentas corrientes», «Mover dinero de la caja» y «Cerrar la caja»: atiende, cobra y cierra la caja, sin ver costos ni la ganancia y sin cambiar ajustes. Sin la extensión «Usuarios completo», los roles no se arman, no se cambian, no se duplican ni se borran: solo se dan y se quitan a las personas.
+- **R8.3** **Los permisos que trae una extensión:** se les suman al Administrador y al Superadministrador al instalarla, como dice R7.4; a Vendedor, no (18 · R3.3).
+- **R8.4** **La tarjeta de una persona, en el núcleo:** su nombre, su correo, sus roles y cuándo entró por última vez, con cambiarle los roles (R7.5), darla de baja o de alta. Sin sus sesiones ni sus celulares con huella.
+- **R8.5** **«Sin permiso», en el núcleo:** dice qué permiso falta, con «Ir a <primera opción>» y «Copiar el pedido»; sin el desplegable de quién lo tiene y quién lo da (R7.7).
+- **R8.6** **Los permisos de este capítulo en el núcleo:** «Ver las personas», «Administrar personas» y «Administrar roles», que en el núcleo da y quita los roles fijos. «Cortar sesiones y huellas» llega con la extensión.
+- **R8.7** **La extensión «Usuarios completo»:** la pestaña Roles (armar, cambiar, duplicar, buscar y borrar roles, también Vendedor: R7.3, R7.12, R7.13), el filtro por rol, y en la tarjeta de cada persona sus sesiones y sus celulares con huella, con «Cerrar», «Cerrar todas», «Quitar» y «Se perdió un celular» (R5), con el permiso «Cortar sesiones y huellas»; y «Sin permiso» completo, con quién lo tiene y quién lo da (R7.7).
+- **R8.8** **Sin «Usuarios completo», un celular perdido:** se corta con «Se me perdió», desde Configuración de la persona en otro dispositivo (04 · R8), o dándola de baja, que corta todo, y de alta otra vez (R4).
 
 ## Escenarios
 
@@ -497,3 +510,15 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **E75** **Dado** dos personas con el rol Superadministrador, una que ya entró y otra que nunca
   entró, **cuando** se quiere dar de baja a la que ya entró, **entonces** no se guarda: la que
   nunca entró no cuenta.
+
+### El núcleo y las extensiones
+
+- **E81** **Dado** «Usuarios completo» sin instalar, **cuando** un Administrador abre Más → Usuarios, **entonces** ve las pestañas Usuarios y Quién hizo qué, sin Roles.
+- **E82** **Dado** «Usuarios completo» sin instalar, **cuando** un Superadministrador autoriza a alguien, **entonces** elige entre Superadministrador, Administrador y Vendedor, uno o más.
+- **E83** **Dado** «Usuarios completo» sin instalar, **cuando** un Administrador sin los permisos del Superadministrador autoriza a alguien, **entonces** elige entre Administrador y Vendedor (R7.14).
+- **E84** **Dado** una persona con solo el rol Vendedor, **cuando** entra, **entonces** puede vender, cobrar cuentas corrientes, anotar retiros, gastos e ingresos y cerrar la caja, y no ve costos ni la ganancia ni puede cambiar ajustes.
+- **E85** **Dado** «Usuarios completo» sin instalar, **cuando** se abre la tarjeta de una persona, **entonces** se ven su nombre, su correo, sus roles y su última entrada, sin sesiones ni celulares con huella.
+- **E86** **Dado** «Usuarios completo» sin instalar y una persona con solo Vendedor, **cuando** abre por la dirección Negocio → Resumen, **entonces** ve que le falta «Ver cómo va el negocio», con «Ir a Vender» y «Copiar el pedido», sin el desplegable.
+- **E87** **Dado** «Usuarios completo» instalada, **cuando** se abre Más → Usuarios, **entonces** está la pestaña Roles y se le pueden cambiar los permisos a Vendedor.
+- **E88** **Dado** «Usuarios completo» sin instalar, **cuando** se instala «Conteos», **entonces** «Contar stock» lo tienen Administrador y Superadministrador, y Vendedor no.
+- **E89** **Dado** «Usuarios completo» sin instalar y una persona que perdió el celular, **cuando** un Administrador la da de baja y de alta, **entonces** se cerraron sus sesiones y se quitó la huella de ese celular, y vuelve a entrar con Google.

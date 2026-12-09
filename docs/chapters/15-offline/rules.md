@@ -414,6 +414,11 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 - **R13.2** **No hay permisos nuevos:** prender la opción pide «Trabajar sin conexión» (R1.2), y
   aceptar o rechazar, «Revisar las anomalías» (06 · R9.3).
 
+## 14. El núcleo y las extensiones
+
+- **R14.1** **Este capítulo es la extensión «Sin conexión»:** entera, las dos etapas: entrar sin conexión y trabajar sin conexión. Sin ella, ningún dispositivo guarda nada del negocio ni entra sin conexión (00 · R12.5, 01 · R8.2), y no están la opción «Trabajar sin conexión» de Configuración, el permiso «Trabajar sin conexión» ni la anomalía «Hecho sin conexión».
+- **R14.2** **El núcleo está hecho para sumarla sin rehacer nada:** al instalarla, cada dispositivo puede prender la opción, como dice R1 (constitución, IV).
+
 ## Escenarios de la etapa b
 
 ### Qué se puede hacer
@@ -618,3 +623,8 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
   queda guardada una sola vez, en el celular, y sale por el celular al volver la conexión.
 - **E89** **Dado** el celular y la computadora vinculados y sin internet, ninguno con la opción,
   **cuando** se quiere cobrar, **entonces** no se puede: todo está gris y no se guarda nada.
+
+### El núcleo y las extensiones
+
+- **E90** **Dado** «Sin conexión» sin instalar, **cuando** se abre Configuración, **entonces** no está «Trabajar sin conexión».
+- **E91** **Dado** «Sin conexión» recién instalada, **cuando** quien tiene el permiso abre Configuración en su celular con la huella vinculada, **entonces** puede prender «Trabajar sin conexión».

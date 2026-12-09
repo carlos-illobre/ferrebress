@@ -5,7 +5,7 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo.
+**Entrega:** Núcleo, entero, salvo sin conexión («Sin conexión») y la foto leída con IA («IA») (R13).
 
 ## Lo decidido hasta ahora
 

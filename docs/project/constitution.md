@@ -61,11 +61,13 @@ lo aprueba Carlos.
 
 ### IV. El mostrador no para
 
-Atender clientes y proveedores (vender, buscar precios, cobrar, corregir y anular ventas,
-recibir mercadería) sigue andando sin internet en el dispositivo que lo tenga habilitado. Lo
-hecho sin conexión vive en el dispositivo hasta que el servidor lo confirma, y repetirlo no lo
-duplica. La administración y los procesos necesitan conexión. Un dispositivo que no habilitó el
-trabajo sin conexión no guarda nada (ADR-007).
+Con la extensión «Sin conexión» instalada, atender clientes y proveedores (vender, buscar precios,
+cobrar, corregir y anular ventas, recibir mercadería) sigue andando sin internet en el dispositivo
+que lo tenga habilitado. Lo hecho sin conexión vive en el dispositivo hasta que el servidor lo
+confirma, y repetirlo no lo duplica. La administración y los procesos necesitan conexión. Un
+dispositivo que no habilitó el trabajo sin conexión, o una instalación sin la extensión, no guarda
+nada (ADR-007). **El núcleo se hace preparado para sumarla sin rehacer nada:** todo lo que atiende
+clientes y proveedores se programa para poder trabajar sin conexión el día que se instale.
 
 ### V. La base guarda el presente; la auditoría, la historia
 
@@ -198,7 +200,10 @@ Además:
 
 Ningún número del negocio queda fijo en el código: umbrales, topes, tamaños, porcentajes, plazos,
 márgenes. Cada uno tiene un valor de arranque y lo cambia un Administrador en Administración
-(capítulo 06), con las reglas de cualquier ajuste para todos. Vale para toda la aplicación y para
+(capítulo 06), con las reglas de cualquier ajuste para todos. Los que el núcleo necesita cambiar
+seguido (el redondeo, los márgenes rápidos) están en la Administración del núcleo; los demás se
+cambian con la extensión «Administración completa» instalada, y sin ella valen con su valor de
+arranque (06 · R23). Vale para toda la aplicación y para
 todo lo que venga: el capítulo que trae un número del negocio lo suma a Administración. Los tiempos
 técnicos (cuánto dura «Deshacer», cuánto se espera una respuesta, los reintentos) quedan fijos en el
 código, con nombre y en un solo lugar (XII).
@@ -213,7 +218,7 @@ hasta el mes siguiente.
 
 **La aplicación funciona entera sin IA:** la IA es una facilidad de uso, nunca el único camino. Todo
 lo que hace con IA se puede hacer también a mano, y nada del mostrador depende de ella para vender o
-cobrar (principio IV). Administración tiene un interruptor general, que prende o apaga toda la IA, y
+cobrar (principio IV). Toda la IA es la extensión «IA» (capítulo 18): sin ella, nada usa IA. Con ella, Administración tiene un interruptor general, que prende o apaga toda la IA, y
 uno por cada funcionalidad que la usa; cada uno muestra cuánto lleva gastado y deja elegir con qué
 modelo trabaja. Apagada, la funcionalidad sigue andando por su camino sin IA. La única excepción: una lista
 de precios en un formato que ningún lector lee espera, sin IA, un lector de una versión nueva.
@@ -273,7 +278,7 @@ entra.
 | 3b | Revisor de performance | Busca cómo bajar al mínimo los datos que viajan y el tiempo de respuesta: consultas por pedido, bytes, milisegundos. Fija las **metas de performance** de cada pantalla | `docs/technical/performance-review.md` | — |
 | 3c | Revisor del diseño (agente `design-reviewer`) y revisor de seguridad (agente `security-reviewer`) | El primero busca puntos débiles y mejoras al diseño, contra esta constitución. El segundo lo mira como un atacante: entrar sin permiso, ver o cambiar lo ajeno, lo que entra de afuera, datos personales, abuso, despliegue y dependencias | `docs/technical/design-review.md` y `security-review.md` | — |
 | 3d | Arquitecto | Corrige el diseño con lo que encontraron los revisores y se lo presenta a Carlos | El diseño final | Sí |
-| 4. Construcción, por entregas | Desarrollador | Cada entrega, en el orden que fijó Carlos, empezando por el recorrido del mostrador (vender, el stock, la caja, las compras). Primero las pruebas: una por escenario y las que miden las metas de performance, todas fallando; después el código que las hace pasar, con cobertura total y sin diferencias entre desarrollo, pruebas y producción: lo que cambia de un ambiente a otro va en el `.env`. `pnpm check` en verde. Una entrega no cambia reglas: si hace falta, vuelve a la etapa 1 solo en eso | Pruebas y código | — |
+| 4. Construcción, por entregas | Desarrollador | Cada entrega, en el orden que fijó Carlos. La primera es el núcleo, con la tienda de extensiones (el [plan](roadmap.md), «El núcleo y las extensiones»); después, las extensiones. Primero las pruebas: una por escenario y las que miden las metas de performance, todas fallando; después el código que las hace pasar, con cobertura total y sin diferencias entre desarrollo, pruebas y producción: lo que cambia de un ambiente a otro va en el `.env`. `pnpm check` en verde. Una entrega no cambia reglas: si hace falta, vuelve a la etapa 1 solo en eso | Pruebas y código | — |
 | 4b | Revisor del código (agente `code-reviewer`) y revisor de seguridad (agente `security-reviewer`) | Al final de cada entrega. El primero compara el código con las reglas, la maqueta final (la versión 1.5) y el diseño, y mira que la vista no tenga lógica. El segundo busca cómo atacarlo y que cada riesgo cubierto tenga una prueba que lo intente. Lo que encuentran lo arregla el desarrollador; lo que es una mejora y no un error ni un riesgo, va al plan como tarea | `docs/technical/reviews/<entrega>-code-review.md` y `-security-review.md` | — |
 | 4c | Carlos | Prueba la entrega en el ambiente de pruebas; lo que no anda vuelve al desarrollador | — | Sí: cierra la entrega |
 | 5. Manual y despliegue | Redactor | El manual para quien atiende la ferretería sin saber de informática, con capturas y, solo si la funcionalidad es lo bastante grande, un clip; los procesos del negocio dibujados (capítulo 17); y las instrucciones de despliegue | `docs/manual/` y `docs/operations/` | Sí |

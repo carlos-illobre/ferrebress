@@ -273,6 +273,11 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   - **«Encontrado sin producto»** (R4.8): una por cada cosa encontrada, con la descripción, la
     cantidad, el sector y quién la anotó. La cierra una persona, marcándola «Revisada».
 
+## 10. El núcleo y las extensiones
+
+- **R10.1** **Este capítulo es la extensión «Conteos»:** entera, con los sectores. Sin ella no está la pestaña Conteos, ni el sector en la ficha y al vender, y el stock se corrige a mano (09 · R11.2).
+- **R10.2** **Desinstalarla:** no deja mientras haya un conteo abierto (18 · R4.3).
+
 ## Escenarios
 
 ### La pantalla y los permisos
@@ -522,3 +527,8 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   con el enlace al conteo, y la puede marcar «Revisada» con una nota.
 - **E80** **Dado** un conteo cerrado sin ninguna diferencia sobre el tope, **cuando** se abren las
   anomalías, **entonces** no hay ninguna «Diferencia grande en un conteo» de ese conteo.
+
+### El núcleo y las extensiones
+
+- **E92** **Dado** un conteo abierto, **cuando** se quiere desinstalar «Conteos», **entonces** no deja y dice qué conteo hay que cerrar.
+- **E93** **Dado** «Conteos» desinstalada y vuelta a instalar, **cuando** se abre la ficha de un producto, **entonces** tiene el sector que tenía.

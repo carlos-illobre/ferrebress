@@ -4,7 +4,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** La caja es del núcleo, entera. «Cómo va el negocio» es del núcleo en su versión simplificada, lo mínimo y necesario, y la versión completa es una extensión; qué va en cada una, por decidir.
+**Entrega:** La caja es del núcleo, entera; «Cómo va el negocio», en su versión simplificada; «Cómo va el negocio completo» es una extensión (R18).
 
 ## Lo decidido hasta ahora: la caja
 
@@ -184,6 +184,14 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 - **Negocio → Resumen, Ventas, Compras, Inventario, Gastos y «Para el contador».**
 
+## El núcleo y la extensión
+
+- **El núcleo y «Cómo va el negocio completo»:** en el núcleo, la caja entera y Negocio → Resumen (hoy,
+  semana, mes o año; ventas, medios de pago, ganancia, gastos y resultado contra el período anterior; enlaces
+  a lo que deben los clientes y a la deuda con proveedores) y Gastos, sin «todos los meses». La extensión
+  suma Ventas, Compras, Inventario, Para el contador, Lo que no se vendió, el rango, el año pasado, el gráfico,
+  el resumen en palabras, los gastos que se repiten y las planillas (R18).
+
 ## Lo que falta decidir
 
-- Qué va en la versión simplificada de «Cómo va el negocio», la del núcleo, y qué en la completa, la extensión.
+Nada.

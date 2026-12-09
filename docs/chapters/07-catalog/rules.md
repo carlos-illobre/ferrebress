@@ -488,6 +488,13 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   cualquier pantalla (R6.1): la sugerencia abierta, lo elegido antes de unir y los filtros de la
   historia.
 
+## 17. El núcleo y las extensiones
+
+- **R17.1** **Del núcleo:** las etapas a y b: el producto, el margen y el precio, buscar, quién ve qué, el código de barras y la foto con la cámara del celular (R1 a R9).
+- **R17.2** **La etapa c es la extensión «Duplicados e historia»:** el proveedor en uso, encontrar duplicados, unir, separar, la historia y buscar con una foto (R10 a R16). Sin ella: no está la pestaña Duplicados, la ficha no tiene la historia ni los proveedores de un producto unido, y la búsqueda no tiene el botón de la foto. Cada producto toma el costo de su proveedor.
+- **R17.3** **Buscar con una foto y las sugerencias de duplicados con IA:** necesitan además la extensión «IA»: sin ella, la búsqueda no tiene el botón de la foto y las sugerencias salen solo de las reglas.
+- **R17.4** **Desinstalar «Duplicados e historia»:** no deja mientras haya productos unidos: primero se separan (18 · R4.3).
+
 ## Escenarios
 
 ### El producto
@@ -933,3 +940,10 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **E156** **Dado** «Buscar con una foto» apagado en Administración, **cuando** se mira la búsqueda
   de Catálogo en el celular, **entonces** el botón se ve apagado, dice «La IA está apagada», y se
   puede tipear.
+
+### El núcleo y las extensiones
+
+- **E162** **Dado** «Duplicados e historia» sin instalar, **cuando** se abre Catálogo, **entonces** las pestañas son Productos · Listas · Ítems libres.
+- **E163** **Dado** «Duplicados e historia» sin instalar, **cuando** se abre la ficha de un producto, **entonces** no tiene la historia.
+- **E164** **Dado** «Duplicados e historia» instalada y «IA» sin instalar, **cuando** se busca en el celular, **entonces** no hay botón de la foto y se tipea.
+- **E165** **Dado** dos productos unidos, **cuando** se quiere desinstalar «Duplicados e historia», **entonces** no deja y dice que hay productos unidos para separar.

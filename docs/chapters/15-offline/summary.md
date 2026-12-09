@@ -5,7 +5,7 @@ Atender sin internet, en dos etapas. Reglas completas en [rules.md](rules.md).
 **Estado:** etapa a (entrar sin conexión), aprobada. Etapa b (trabajar sin conexión): reglas y
 pantallas aprobadas (etapa 1).
 
-**Entrega:** Extensión (las dos etapas). Por decidir cómo queda el principio IV de la constitución («El mostrador no para») en una instalación sin esta extensión.
+**Entrega:** Extensión «Sin conexión», entera, las dos etapas; el núcleo está hecho para sumarla sin rehacer nada (R14; constitución, IV).
 
 ## Cada regla en una línea
 

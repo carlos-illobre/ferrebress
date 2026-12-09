@@ -4,7 +4,7 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 
 **Estado:** aprobado.
 
-**Entrega:** Núcleo: el marco, el menú, el teclado, la conexión y la versión nueva valen para toda instalación ([roadmap](../../project/roadmap.md), «El núcleo y las extensiones»).
+**Entrega:** Núcleo, entero. Lo que da una extensión no instalada no aparece, sin hueco ni «Pronto»; Más → Extensiones es la tienda (18); sin «Mejoras y errores», «Algo salió mal» solo dice qué pasó y sigue; sin «Sin conexión», nada se guarda en el dispositivo (R12).
 
 ## Cada regla en una línea
 

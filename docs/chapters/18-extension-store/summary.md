@@ -1,43 +1,43 @@
 # 18 · Tienda de extensiones: resumen
 
-Donde se ven las extensiones de Ferrebress y se instalan o se desinstalan en esta ferretería. Todavía
-sin reglas: este resumen dice qué es, lo decidido y lo que falta decidir.
+Donde se ven las extensiones de Ferrebress y se instalan o se desinstalan en esta ferretería. Reglas
+completas en [rules.md](rules.md); las pantallas, en [screens.md](screens.md).
 
-**Estado:** análisis pendiente (etapa 1).
+**Estado:** reglas y pantallas escritas con las respuestas de Carlos; por aprobar (etapa 1).
 
 **Entrega:** núcleo: sin la tienda no se suma ninguna extensión.
 
-## Qué es
+## Cada regla en una línea
 
-- **El núcleo** es lo que no puede faltar: lo tiene toda instalación y no se desinstala. **Las
-  extensiones** son todo lo demás, más las versiones completas de lo que el núcleo trae simplificado
-  (Usuarios, Configuración, Administración y «Cómo va el negocio»). Qué es núcleo y qué extensión en
-  cada capítulo está en el [roadmap](../../project/roadmap.md), «El núcleo y las extensiones», y en la
-  línea «Entrega» del resumen de cada capítulo.
-- **La tienda** es una pantalla como la de una tienda de aplicaciones: se recorre, se ve cada
-  extensión y se instala o se desinstala.
-
-## Lo decidido
-
-- **Las extensiones se instalan y se desinstalan** desde la tienda, de a una.
-- **Solo extensiones propias de Ferrebress.** Las de terceros y las que arme una IA quedan para más
-  adelante.
-- **Todas gratis,** para no depender todavía de una forma de cobro; cada extensión queda preparada
-  para tener un precio de compra o ser gratis.
-- **Cada ferretería tiene su propio servidor:** qué extensiones tiene instaladas es de cada una.
-- **El núcleo funciona solo,** sin ninguna extensión.
+- **Núcleo y extensiones:** el núcleo lo tiene toda instalación y no se desinstala; las extensiones
+  son todo lo demás y las versiones completas de lo simplificado; cada capítulo dice lo suyo en
+  «El núcleo y las extensiones» (R1.1).
+- **Dónde y quién:** Más → Extensiones, con «Instalar extensiones» (Administrador y
+  Superadministrador; Vendedor, no); celular y computadora; necesita conexión; cada ambiente tiene
+  las suyas (R1).
+- **Qué se ve:** de cada extensión, ícono, nombre, descripción corta y larga, qué agrega, qué
+  necesita, precio («Gratis»), si está instalada y capturas (R2).
+- **Instalar:** sin confirmación; si necesita otras, «Instalar las N», todas o ninguna; sus permisos
+  van al Administrador y al Superadministrador; se ve en todos los dispositivos con su próximo pedido
+  (R3).
+- **Desinstalar:** con confirmación; no si otra la necesita ni con algo en curso; los datos se
+  guardan y vuelven al reinstalar; borrarlos es aparte, con confirmación; Quién hizo qué no se borra
+  (R4). Dos a la vez: vale la primera (R5).
+- **Sin cada extensión:** el núcleo anda solo; lo que no está instalado no aparece, sin hueco ni
+  «Pronto» (R6).
+- **Las extensiones:** 16, todas propias de Ferrebress y adentro de cada versión; las nuevas llegan
+  con la versión, sin instalar; terceros y las que arme una IA, más adelante (R7).
+- **Precio:** cada una tiene uno, hoy $ 0, «Gratis»; el día que se cobre, compra el
+  Superadministrador (R8).
+- **Quién hizo qué y seguridad:** se anota instalar, desinstalar y borrar datos; lo no instalado no
+  responde para nadie; no se sube código; una IA conectada no instala (R9, R10).
 
 ## Lo que falta decidir
 
-- Dónde está la tienda en el menú y cómo se llama en la pantalla.
-- Qué se ve de cada extensión: nombre, descripción, qué agrega, qué necesita, precio, versión.
-- Quién instala y desinstala, con qué permiso, y si se confirma.
-- Qué pasa con los datos de una extensión al desinstalarla y al volver a instalarla, y qué pasa con lo
-  que tiene en curso.
-- Las dependencias entre extensiones.
-- Cómo llegan las extensiones nuevas y sus versiones nuevas a cada servidor.
-- Cómo queda preparado el cobro y, el día que se cobre, cómo se verifica la licencia.
-- Qué ve de una extensión no instalada quien no puede instalarla.
-- Cómo funciona cada capítulo del núcleo sin cada extensión que lo completa.
-- Qué pasa con los permisos y los ajustes de una extensión al instalarla.
-- Qué extensiones hay en la tienda y cómo se agrupan.
+- Qué pasa al desinstalar «Usuarios completo» con roles armados que tienen personas, y con Vendedor
+  cambiado.
+- Si al desinstalar «Administración completa» los ajustes cambiados siguen valiendo o vuelven a su
+  valor de arranque.
+- Desinstalar «Sin conexión» con cosas sin mandar en algún dispositivo, que el servidor no conoce.
+- Quién puede borrar los datos de una extensión.
+- Qué ve quien tiene abierta una pantalla de una extensión que se desinstala.

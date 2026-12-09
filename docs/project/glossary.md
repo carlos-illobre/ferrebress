@@ -328,7 +328,10 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Extensión | Una funcionalidad que se suma al núcleo desde la tienda y se puede quitar; también la versión completa de lo que el núcleo trae simplificado | `extension` |
 | Versión simplificada / completa | De un capítulo partido: lo que trae el núcleo, y lo que suma su extensión | `simplified` / `full` |
 | Tienda de extensiones | La pantalla donde se ven las extensiones y se instalan o se desinstalan | `extensionStore` |
-| Instalar / desinstalar (una extensión) | Sumar una extensión a esta instalación, o quitarla. No es «Instalar en este dispositivo» (`install`), que deja la aplicación con su ícono | `installExtension` / `uninstallExtension` |
+| Instalar / desinstalar (una extensión) | Sumar una extensión a esta instalación, o quitarla. Se dice siempre con su objeto («instalar una extensión», «instalar Conteos»), nunca «instalar» solo, para no confundirlo con «Instalar en este dispositivo» (`install`), que deja la aplicación con su ícono | `installExtension` / `uninstallExtension` |
+| Rol fijo | Uno de los roles que trae el núcleo y que, sin «Usuarios completo», no se cambian: Superadministrador, Administrador y Vendedor | `fixedRole` |
+| Vendedor | El rol fijo de quien atiende: vende, cobra cuentas corrientes, mueve el dinero de la caja y la cierra | `seller` |
+| Datos de una extensión | Lo que guardó una extensión, que se conserva al desinstalarla y se borra aparte | `extensionData` |
 | Precio de la extensión | Lo que cuesta instalarla; hoy todas son gratis | `extensionPrice` |
 | Conectar una IA (MCP) | Que una IA de afuera use las funciones de Ferrebress como la persona que la conectó, por el protocolo MCP | `mcp` |
 | Conexión de una IA | La autorización que una persona le da a una IA para usar Ferrebress en su nombre, que se puede cortar | `aiConnection` |

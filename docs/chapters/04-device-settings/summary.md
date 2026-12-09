@@ -6,7 +6,7 @@ en [rules.md](rules.md).
 **Estado:** las dos etapas programadas; Carlos las probó y andan, con su manual en el capítulo
 «Configuración». Los colores (R11), aprobados con la versión 1.5 de la maqueta.
 
-**Entrega:** Núcleo, en su versión simplificada. La versión completa es una extensión; qué va en cada una, por decidir.
+**Entrega:** Núcleo, en su versión simplificada; «Configuración completa» es una extensión (R12).
 
 ## Cada regla en una línea
 
@@ -44,6 +44,14 @@ en [rules.md](rules.md).
   todos lados y queda en Quién hizo qué (R9). Sin conexión, «Lo tuyo» gris (R10).
 - **Afuera:** el modo claro u oscuro (va con el sol y la luna, 00 · R11), el vínculo (va solo en su indicador, 03) y los decimales (salen del redondeo de Administración, 06).
 
+## El núcleo y la extensión
+
+- **El núcleo y «Configuración completa»:** en el núcleo, instalar, mis celulares con huella, mis sesiones y
+  «Se me perdió» (con una línea de lo cortado); sin la extensión, Lavanda, animaciones como el sistema, 24 horas
+  y el nombre que arma el sistema. La extensión suma colores, animaciones, formato de la hora, nombre del
+  dispositivo, «Así la tenés», «Volver a como viene» y el recibo; «Trabajar sin conexión», con «Sin conexión»
+  (R12).
+
 ## Lo que falta decidir
 
-- Qué va en la versión simplificada, la del núcleo, y qué en la completa, la extensión.
+Nada.

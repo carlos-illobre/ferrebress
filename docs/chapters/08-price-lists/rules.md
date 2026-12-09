@@ -585,6 +585,16 @@ una línea, en el [resumen](summary.md).
     anula.
   - **«Cotización sin actualizar»:** con desde cuándo no cambia. Se cierra sola al cargar una.
 
+## 17. El núcleo y las extensiones
+
+- **R17.1** **Del núcleo:** la etapa a: los proveedores, cómo cobran, subir una lista, los lectores, ver qué cambia y aplicar (R1 a R9).
+- **R17.2** **Las extensiones de este capítulo:** «Lectores generados por IA» (R10 y R11), que necesita la extensión «IA»; «Otros formatos y ofertas» (los PDF, R12, y las ofertas, R13); «Productos propios y combos» (la lista propia, R14, con 10 · R7); y «Productos en dólares» (las listas en dólares, R15, con la cotización, 06 · R14).
+- **R17.3** **Sin «Lectores generados por IA»:** una planilla que ningún lector entiende y que el lector automático no puede leer queda «No se pudo leer» y espera un lector de una versión nueva, como con la IA apagada (R11).
+- **R17.4** **Sin «Otros formatos y ofertas»:** se suben solo planillas Excel o CSV: un PDF no se acepta y dice que no es una planilla; los proveedores no tienen ofertas.
+- **R17.5** **Sin «Productos en dólares»:** la moneda del proveedor no se elige: todas las listas son en pesos.
+- **R17.6** **Sin «Productos propios y combos»:** no está la lista propia.
+- **R17.7** **Desinstalar «Productos en dólares»:** no deja mientras algún proveedor tenga su lista en dólares, y «Otros formatos y ofertas», mientras haya una oferta vigente (18 · R4.3).
+
 ## Escenarios
 
 ### La pantalla y los permisos
@@ -1106,3 +1116,11 @@ catálogo.
 - **E177** **Dado** el tope de la IA alcanzado, **cuando** se sube una planilla que ningún lector
   entiende, **entonces** tampoco hay forma de cargarla a mano: queda «No se pudo leer» hasta que
   haya un lector de una versión nueva, se suba el tope o empiece el mes siguiente.
+
+### El núcleo y las extensiones
+
+- **E183** **Dado** «Lectores generados por IA» sin instalar, **cuando** se sube una planilla que ningún lector entiende y el automático no puede leer, **entonces** queda «No se pudo leer» y no se ofrece el chat con la IA.
+- **E184** **Dado** «Otros formatos y ofertas» sin instalar, **cuando** se sube un PDF, **entonces** no se acepta y dice que no es una planilla Excel o CSV.
+- **E185** **Dado** «Productos en dólares» sin instalar, **cuando** se mira cómo cobra un proveedor, **entonces** no hay moneda para elegir.
+- **E186** **Dado** un proveedor con su lista en dólares, **cuando** se quiere desinstalar «Productos en dólares», **entonces** no deja y dice qué proveedor la tiene.
+- **E187** **Dado** «Lectores generados por IA» y «IA» sin instalar, **cuando** se instala «Lectores generados por IA», **entonces** ofrece instalar también «IA» y se instalan las dos juntas.

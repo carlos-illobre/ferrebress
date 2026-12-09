@@ -335,6 +335,11 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   Las dos primeras se cierran solas cuando la deuda del cliente vuelve a quedar dentro del límite;
   la tercera, cuando los dos clientes se unen.
 
+## 13. El núcleo y las extensiones
+
+- **R13.1** **Este capítulo es del núcleo:** entero, salvo lo hecho sin conexión (R11), que es de la extensión «Sin conexión» (15).
+- **R13.2** **Sin «Sin conexión»:** cobrar una cuenta corriente necesita conexión, como vender (10 · R20.3).
+
 ## Escenarios
 
 ### Las pantallas y los permisos
@@ -665,3 +670,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   borrado, **entonces** dice quién lo hizo y cuándo, sin los datos borrados.
 - **E89** **Dado** una persona que abre una ficha y manda un resumen, **cuando** se mira Quién hizo
   qué, **entonces** no hay nada de eso.
+
+### El núcleo y las extensiones
+
+- **E118** **Dado** «Sin conexión» sin instalar, **cuando** se corta internet mientras se cobra una cuenta corriente, **entonces** «Cobrar» se ve gris con «Sin conexión» y no se guarda nada en el dispositivo.

@@ -226,6 +226,11 @@ enviar es «Salir» (R5.2).
   modo oscuro, como toda la aplicación (00 · R11). Antes de saber quién es, vale lo del dispositivo:
   lo último que se eligió en él o, si nunca se eligió, lo que diga el sistema.
 
+## 8. El núcleo y las extensiones
+
+- **R8.1** **Este capítulo es del núcleo:** entero (18 · R1.1).
+- **R8.2** **Entrar sin conexión con la huella es de la extensión «Sin conexión» (15):** sin ella, sin conexión no se entra en ningún dispositivo: el celular dice «Sin conexión no se puede entrar» y la entrada vuelve sola al volver la conexión.
+
 ## Escenarios
 
 ### Quién puede entrar
@@ -373,3 +378,8 @@ enviar es «Salir» (R5.2).
   **entonces** ya no sirve.
 - **E44** **Dado** cualquier entrada, salida o intento rechazado, **cuando** pasa, **entonces** queda
   anotado con quién, cuándo y desde qué dispositivo, para la auditoría (capítulo 05).
+
+### El núcleo y las extensiones
+
+- **E50** **Dado** «Sin conexión» sin instalar y un celular con huella sin internet, **cuando** se quiere entrar, **entonces** dice «Sin conexión no se puede entrar» y no deja entrar.
+- **E51** **Dado** «Sin conexión» instalada y la opción prendida en ese celular, **cuando** se entra sin internet con la huella, **entonces** entra como dice el capítulo 15.

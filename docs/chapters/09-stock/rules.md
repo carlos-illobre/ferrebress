@@ -312,6 +312,12 @@ aunque el sistema diga que no hay.
   porcentaje y la cantidad del ajuste grande (R5.8), de arranque 50 % y 10. Valen desde el ajuste
   siguiente.
 
+## 11. El núcleo y las extensiones
+
+- **R11.1** **Este capítulo es del núcleo:** entero (18 · R1.1).
+- **R11.2** **Sin la extensión «Conteos» (16):** un producto «sin contar» pasa a tener un número solo con una corrección a mano (R5), y no se ven los sectores.
+- **R11.3** **Sin la extensión «Productos propios y combos»:** no hay combos que descuenten sus componentes.
+
 ## Escenarios
 
 ### La pantalla y los permisos
@@ -599,3 +605,8 @@ aunque el sistema diga que no hay.
   se hace un ajuste de 40 a 25, **entonces** genera la anomalía; los ajustes anteriores no cambian.
 - **E99** **Dado** una anomalía «Ajuste grande», **cuando** quien tiene «Revisar las anomalías» la
   marca «Revisada» con una nota, **entonces** deja de estar entre las abiertas.
+
+### El núcleo y las extensiones
+
+- **E116** **Dado** «Conteos» sin instalar y un producto «sin contar», **cuando** se lo corrige a mano a 12, **entonces** pasa a tener 12.
+- **E117** **Dado** «Conteos» sin instalar, **cuando** se abre la ficha de stock de un producto, **entonces** no tiene sector.

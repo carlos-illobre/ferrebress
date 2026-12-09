@@ -8,7 +8,7 @@ dos etapas: a. ajustes para todos; b. anomalías, que se construye con las lista
 «Administración»; los ajustes de las listas (R8) y la etapa b (R9), con las reglas aprobadas, se
 construyen con el capítulo 08.
 
-**Entrega:** Núcleo, en su versión simplificada: lo mínimo e indispensable. La versión completa es una extensión; qué va en cada una, por decidir.
+**Entrega:** Núcleo, en su versión simplificada; «Administración completa» es una extensión; la pantalla IA llega con la extensión «IA» (R23).
 
 ## Cada regla en una línea
 
@@ -94,6 +94,16 @@ construyen con el capítulo 08.
 - **Afuera:** cambiar la zona horaria desde la aplicación, un tiempo por rol y «Volver a los valores
   de arranque».
 
+## El núcleo y la extensión
+
+- **El núcleo y «Administración completa»:** en el núcleo, el redondeo, los márgenes rápidos, la zona horaria,
+  la factura y los datos del negocio, las categorías de gastos, las anomalías abiertas (detalle, «Marcar
+  revisada» y lo que la resuelve) y Lectores; los demás números valen con su valor de arranque. La extensión
+  suma todos los demás ajustes, el historial y los filtros de las anomalías y Archivos de listas. La pantalla
+  IA llega con «IA»; la cotización, con «Productos en dólares»; los ajustes de «Conectar una IA» (19), con su
+  extensión (R23).
+
 ## Lo que falta decidir
 
-- Qué va en la versión simplificada, la del núcleo, y qué en la completa, la extensión; y cómo queda el principio XIII de la constitución (los números del negocio los fija el Administrador) sin la versión completa.
+- El valor de arranque y el rango de los ajustes de «Conectar una IA» (R23.8).
+- Si al desinstalar «Administración completa» los ajustes cambiados siguen valiendo o vuelven a su valor de arranque.

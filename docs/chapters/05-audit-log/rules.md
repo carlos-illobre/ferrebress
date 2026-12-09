@@ -211,6 +211,13 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
 - **Que cada persona vea lo suyo sin permiso:** nadie lo pidió y sería una pantalla más para todos.
 - **Esconder parte de una acción** a quien no puede usar ese capítulo: R3.2.
 
+## 7. El núcleo y las extensiones
+
+- **R7.1** **Este capítulo es del núcleo:** entero: anotar cada acción y la pantalla Quién hizo qué (18 · R1.1).
+- **R7.2** **Lo que se anota no se borra al desinstalar una extensión:** ni al borrar sus datos (18 · R4.6): lo anotado de una extensión desinstalada se sigue viendo, con su grupo.
+- **R7.3** **Lo que hace una IA conectada (capítulo 19):** se anota como de la persona que la conectó, marcado «vía IA», con el nombre de la IA. Es la única excepción a «mirar no se anota» (R1): también se anota lo que la IA solo leyó, con qué consultó y no lo que le contestó Ferrebress (19 · R8).
+- **R7.4** **Se puede filtrar «vía IA»:** para ver solo lo que hicieron las IA conectadas, con la extensión «Conectar una IA» instalada.
+
 ## Escenarios
 
 ### Qué se anota
@@ -394,3 +401,10 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   como texto, sin ejecutarse.
 - **E39** **Dado** un pedido de acciones con un filtro o una página que no existe, **cuando** llega
   al servidor, **entonces** lo rechaza diciendo qué está mal, sin dar datos.
+
+### El núcleo y las extensiones
+
+- **E65** **Dado** «Conteos» desinstalada con sus datos borrados, **cuando** se abre Quién hizo qué, **entonces** siguen los conteos anotados, con su grupo.
+- **E66** **Dado** una IA conectada por una persona, **cuando** consulta las ventas de la semana, **entonces** queda anotado que esa persona, vía IA, consultó las ventas de la semana, sin los importes de la respuesta.
+- **E67** **Dado** una IA conectada que arma un presupuesto que la persona confirma, **cuando** se mira Quién hizo qué, **entonces** está el presupuesto, de esa persona, marcado «vía IA» con el nombre de la IA.
+- **E68** **Dado** una persona que abre una ficha en la aplicación, **cuando** se mira Quién hizo qué, **entonces** no hay nada de eso: mirar sin IA no se anota.

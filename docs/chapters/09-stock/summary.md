@@ -5,7 +5,7 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo.
+**Entrega:** Núcleo, entero; sin «Conteos», el stock se corrige a mano y no hay sectores (R11).
 
 ## Lo decidido hasta ahora
 

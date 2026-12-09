@@ -4,7 +4,7 @@ Entrar, salir y el marco vacío al que se llega. Reglas completas en [rules.md](
 
 **Estado:** aprobado.
 
-**Entrega:** Núcleo.
+**Entrega:** Núcleo, entero. Entrar sin conexión con la huella es de la extensión «Sin conexión» (R8).
 
 ## Cada regla en una línea
 

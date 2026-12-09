@@ -9,7 +9,7 @@ de GitHub no se usan.
 
 | Etapa | Qué abarca | Estado |
 |---|---|---|
-| 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás. Además, la tienda de extensiones (18), conectar una IA (19) y las versiones simplificadas de Usuarios (02), Configuración (04), Administración (06) y «Cómo va el negocio» (14) para el núcleo («El núcleo y las extensiones», abajo) | Aprobado, salvo 18, 19 y las versiones simplificadas de 02, 04, 06 y 14: pendientes |
+| 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás. Además, la tienda de extensiones (18), conectar una IA (19) y las versiones simplificadas de Usuarios (02), Configuración (04), Administración (06) y «Cómo va el negocio» (14) para el núcleo («El núcleo y las extensiones», abajo) | Aprobado, salvo 18, 19 y las versiones simplificadas de 02, 04, 06 y 14: escritas con las respuestas de Carlos, por aprobar |
 | 2. Diseño gráfico | Las versiones de todas las pantallas, también la entrada; la maqueta final. Pendientes: la pantalla de la tienda de extensiones (18) y, cuando tengan sus reglas, las de conectar una IA (19) y lo que cambie en las versiones simplificadas | Versiones aprobadas: Carlos eligió la 1.5, con el logo actual. Las otras (1, 2 y 3) y las propuestas de logo quedan en `docs/design/mockups/` como consulta. La maqueta final es la 1.5, en su carpeta (`docs/design/mockups/v15/`). En curso: 2b, su revisión pantalla por pantalla contra las reglas, corregida ahí mismo y anotada en su `changes.md` |
 | 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas. Los diseños de los módulos ya hechos pasan de las maquetas viejas a la 1.5 | Pendiente |
 | 4. Construcción | Las entregas, en el orden que fije Carlos. La primera es el núcleo, con la tienda de extensiones; después, las extensiones. La interfaz nueva de lo que ya está hecho | Pendiente |
@@ -49,8 +49,8 @@ El mismo nombre se usa en el capítulo (`docs/chapters/NN-<module>/`), en el dis
 | 15 | `offline` | En dos etapas. **a. Entrar sin conexión** con la huella del celular (T109). **b. Trabajar sin conexión** al atender clientes y proveedores: lo hecho se guarda en el dispositivo, cifrado, y al volver la conexión el servidor lo revisa; lo que pasa se aplica y lo que no, va a anomalías (T110) | La etapa a, ahora, por pedido de Carlos; la b, desde el módulo 10 todo se programa para poder sumarla sin rehacer nada | a: 01; b: 10, 11 | a: hecha, con su manual en el capítulo «Entrar»; b: libre |
 | 16 | `stock-counts` | Contar por sector | | 09 | Libre |
 | 17 | `processes` | Los procesos del negocio, dibujados | Muy importante, pero puede ir al final | 02b | Libre |
-| 18 | `extension-store` | La tienda de extensiones: ver las extensiones, instalarlas y desinstalarlas en esta ferretería; cada una preparada para tener un precio, hoy todas gratis | Es del núcleo: sin ella no se suma ninguna extensión | 02b, 06a | Libre: análisis pendiente (etapa 1) |
-| 19 | `mcp` | Conectar una IA: una IA de afuera se conecta a Ferrebress por MCP y usa sus funciones como la persona que la conectó, primero solo para leer | Se analiza y se diseña ahora; se construye después del núcleo, como extensión | 18, 02b, 05 | Libre: análisis pendiente (etapa 1) |
+| 18 | `extension-store` | La tienda de extensiones: ver las extensiones, instalarlas y desinstalarlas en esta ferretería; cada una preparada para tener un precio, hoy todas gratis | Es del núcleo: sin ella no se suma ninguna extensión | 02b, 06a | Libre: reglas por aprobar (etapa 1) |
+| 19 | `mcp` | Conectar una IA: una IA de afuera se conecta a Ferrebress por MCP y usa sus funciones como la persona que la conectó, primero solo para leer | Se analiza y se diseña ahora; se construye después del núcleo, como extensión | 18, 02b, 05 | Libre: reglas por aprobar (etapa 1) |
 
 Se pueden hacer a la vez dos módulos cuando ninguno depende del otro, ni directa ni
 indirectamente, y los dos tienen terminados los módulos de los que dependen. Por ejemplo, con 01 cerrado,
@@ -66,31 +66,39 @@ de Ferrebress y gratis; cada una queda preparada para tener un precio. Las exten
 las que arme una IA quedan para más adelante. La primera entrega de la construcción (etapa 4) es el
 núcleo.
 
-Cada ferretería tiene su propio servidor (la [arquitectura](../technical/architecture.md), «Una
-instalación por ferretería»): qué extensiones tiene instaladas es de cada una.
+Cada ferretería tiene su propio servidor, que Ferrebress aloja en la nube a nombre de ella, y qué
+extensiones tiene instaladas es de cada una (ADR-024; la [arquitectura](../technical/architecture.md),
+«Una instalación por ferretería»).
 
 | # | Módulo | Núcleo | Extensión |
 |---|---|---|---|
-| 00 | `app` | El marco, el menú, el teclado, la conexión, la versión nueva | — |
-| 01 | `sign-in` | Entero | — |
-| 02 | `users` | Simplificado: autorizar y dar de baja personas | La versión completa. Qué va en cada una, por decidir |
-| 03 | `device-link` | La etapa b: la cámara del celular como lector de códigos de barras y para las fotos del producto | La etapa a (vínculo y espejo), por decidir: el celular como lector de la computadora la necesita |
-| 04 | `device-settings` | Simplificado | La versión completa. Qué va en cada una, por decidir |
-| 05 | `audit-log` | Anotar cada acción (constitución, V) | La pantalla Quién hizo qué, por decidir |
-| 06 | `administration` | Simplificado: lo mínimo e indispensable | La versión completa. Qué va en cada una, por decidir |
-| 07 | `catalog` | Entero, con el código de barras y la foto por la cámara del celular (b) | Duplicados e historia (c), por decidir |
-| 08 | `price-lists` | Entero | Los lectores generados por IA (b) y otros formatos y ofertas (c), por decidir |
+| 00 | `app` | Entero | — |
+| 01 | `sign-in` | Entero, salvo entrar sin conexión | — |
+| 02 | `users` | Simplificado: personas, con los roles fijos Superadministrador, Administrador y Vendedor | Usuarios completo |
+| 03 | `device-link` | El vínculo, el lector de códigos y las fotos para la computadora | Espejo |
+| 04 | `device-settings` | Simplificado: instalar y lo mío | Configuración completa |
+| 05 | `audit-log` | Entero | — |
+| 06 | `administration` | Simplificado: lo mínimo e indispensable y las anomalías abiertas | Administración completa; la pantalla IA, con IA |
+| 07 | `catalog` | Las etapas a y b | Duplicados e historia |
+| 08 | `price-lists` | La etapa a | Lectores generados por IA; Otros formatos y ofertas; la lista propia, con Productos propios y combos; las listas en dólares, con Productos en dólares |
 | 09 | `stock` | Entero | — |
-| 10 | `sales` | Vender, con presupuestos y pedidos de clientes | La factura de ARCA, las devoluciones y los cambios, por decidir |
-| 11 | `purchases` | Entero | — |
-| 12 | `tickets` | — | Entero |
-| 13 | `customers` | Entero | — |
-| 14 | `business-overview` | La caja, entera, y «Cómo va el negocio» simplificado: lo mínimo y necesario | «Cómo va el negocio» completo. Qué va en cada una, por decidir |
-| 15 | `offline` | — | Entero; por decidir cómo queda el principio IV de la constitución («El mostrador no para») |
-| 16 | `stock-counts` | — | Entero |
-| 17 | `processes` | — | Entero |
+| 10 | `sales` | Vender, con presupuestos, pedidos de clientes, la factura de ARCA, cambios y devoluciones | Productos propios y combos; Productos en dólares; sin conexión, con Sin conexión |
+| 11 | `purchases` | Entero, salvo sin conexión y la foto leída con IA | Sin conexión; IA |
+| 12 | `tickets` | — | Mejoras y errores |
+| 13 | `customers` | Entero, salvo sin conexión | Sin conexión |
+| 14 | `business-overview` | La caja y «Cómo va el negocio» simplificado | Cómo va el negocio completo |
+| 15 | `offline` | — | Sin conexión |
+| 16 | `stock-counts` | — | Conteos |
+| 17 | `processes` | — | Procesos |
 | 18 | `extension-store` | Entero | — |
-| 19 | `mcp` | — | Entero |
+| 19 | `mcp` | — | Conectar una IA |
+
+Cada capítulo lo dice en sus reglas («El núcleo y las extensiones»), con cómo andan sus pantallas sin
+cada extensión; la lista de las extensiones, en 18 · R7.2.
+
+**Lo ya programado que pasa a una extensión** (Roles y la tarjeta con sesiones y huellas de 02, los
+colores y las demás preferencias de 04, los ajustes y Archivos de listas de 06, entrar sin conexión de
+15) se separa al rehacer la interfaz con la versión 1.5, en la etapa 4.
 
 ## Partes compartidas
 

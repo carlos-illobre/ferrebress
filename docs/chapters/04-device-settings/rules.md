@@ -235,6 +235,14 @@ repite: lleva acá (02 · R5.1).
 - **R11.7** **En la computadora,** «Colores» tiene su atajo con Alt + letra, como cada preferencia
   (R1.9), y las flechas pasan de una paleta a la otra, como las opciones del formato de la hora.
 
+## 12. El núcleo y las extensiones
+
+- **R12.1** **Del núcleo, la versión simplificada:** Más → Configuración con «Instalar en este dispositivo» (R4) y lo mío: mis celulares con huella (R6), mis sesiones, con «Cerrar» y «Cerrar todas» (R7), y «Se me perdió» (R8), que al cortar dice en una línea qué cortó, sin el recibo. Cerrar las sesiones a distancia es del núcleo porque es seguridad (constitución, VIII).
+- **R12.2** **Sin la extensión «Configuración completa»:** todo dispositivo tiene los colores Lavanda, con el modo claro u oscuro (00 · R11); las animaciones prendidas, salvo que el sistema pida no animar (R2.3); la hora en 24 horas (R3); y como nombre, el que arma el sistema con su navegador y su sistema («Chrome en Windows», R9).
+- **R12.3** **La extensión «Configuración completa»:** los colores (R11), las animaciones (R2), el formato de la hora (R3), el nombre del dispositivo (R9), «Así la tenés» y «Volver a como viene» (R1.11) y el recibo de lo cortado (R8).
+- **R12.4** **«Trabajar sin conexión» (R5):** está solo con la extensión «Sin conexión» (15).
+- **R12.5** **Al desinstalar «Configuración completa»:** cada dispositivo pasa a lo de R12.2 en su próximo pedido; lo que había elegido cada uno queda guardado y vuelve al instalarla de nuevo (18 · R4.5).
+
 ## Escenarios
 
 ### La pantalla
@@ -458,3 +466,12 @@ repite: lleva acá (02 · R5.1).
   celular, **entonces** el celular pregunta «¿Entrar en Compu del mostrador (Chrome en Windows)?».
 - **E60** **Dado** el celular en la mano vinculado con la computadora, **cuando** se le quita la huella
   desde Configuración, **entonces** el vínculo sigue.
+
+### El núcleo y las extensiones
+
+- **E76** **Dado** «Configuración completa» sin instalar, **cuando** se abre Más → Configuración, **entonces** se ven «Instalar en este dispositivo», mis celulares con huella, mis sesiones y «Se me perdió», sin colores, animaciones, formato de la hora ni nombre del dispositivo.
+- **E77** **Dado** «Configuración completa» sin instalar, **cuando** se usa «Se me perdió» en un celular propio, **entonces** se corta todo y una línea dice qué se cortó, sin recibo.
+- **E78** **Dado** «Configuración completa» sin instalar, **cuando** se mira una hora, **entonces** está en 24 horas, y la aplicación en Lavanda.
+- **E79** **Dado** «Configuración completa» sin instalar, **cuando** se mira Quién hizo qué, **entonces** cada dispositivo se nombra con su navegador y su sistema («Chrome en Windows»).
+- **E80** **Dado** un dispositivo en Bosque con la hora en a. m./p. m., **cuando** se desinstala «Configuración completa» y después se vuelve a instalar, **entonces** primero queda en Lavanda y 24 horas, y al reinstalarla vuelve a Bosque y a. m./p. m.
+- **E81** **Dado** «Sin conexión» sin instalar, **cuando** se abre Configuración, **entonces** no está «Trabajar sin conexión».

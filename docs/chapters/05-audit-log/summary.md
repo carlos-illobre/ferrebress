@@ -6,7 +6,7 @@ El registro de lo que hace cada persona y cómo se consulta. Reglas completas en
 03 · R4.5; roadmap T118) están hechos y Carlos los probó; quedan detalles gráficos (T128). La historia de un producto se ve en su ficha (07 · R14), hasta
 los 5 años que se guarda el registro entero; lo más viejo se archiva fuera de la base (T116).
 
-**Entrega:** Anotar cada acción es del núcleo (constitución, V). Si la pantalla Quién hizo qué es del núcleo o una extensión, por decidir.
+**Entrega:** Núcleo, entero: anotar y la pantalla. Lo que hace una IA conectada se anota «vía IA», también lo que solo lee; desinstalar una extensión o borrar sus datos no borra nada de acá (R7).
 
 ## Cada regla en una línea
 

@@ -224,6 +224,11 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
 - **R10.3** **Este capítulo no suma anomalías** (06 · R9): lo que alguien tiene que mirar ya está en
   su lista.
 
+## 11. El núcleo y las extensiones
+
+- **R11.1** **Este capítulo es la extensión «Mejoras y errores»:** entera. Sin ella no está Más → Mejoras y errores ni «Avisar», y «Algo salió mal» manda el error como un error sin aviso (00 · R12.4).
+- **R11.2** **Al desinstalarla:** los avisos se conservan y vuelven al instalarla de nuevo (18 · R4.5); los errores sin aviso se siguen guardando.
+
 ## Escenarios
 
 ### La pantalla y los permisos
@@ -423,3 +428,8 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
 - **E67** **Dado** un aviso sin mandar guardado en un dispositivo sin «Trabajar sin conexión»,
   **cuando** alguien lee lo guardado sin entrar como quien lo escribió, **entonces** no puede leer
   el texto, la captura ni las fotos.
+
+### El núcleo y las extensiones
+
+- **E74** **Dado** «Mejoras y errores» con 4 avisos, **cuando** se desinstala y se vuelve a instalar, **entonces** están los 4 avisos, con sus estados y sus mensajes.
+- **E75** **Dado** «Mejoras y errores» sin instalar, **cuando** se abre Más, **entonces** no está «Mejoras y errores».

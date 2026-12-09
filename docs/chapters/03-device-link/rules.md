@@ -294,6 +294,12 @@ quita, el resto sigue andando igual.
   su capítulo lo dice (ponérsela a un producto, 07 · R5.1), como si se hubiera elegido en la
   computadora: es la misma persona.
 
+## 11. El núcleo y las extensiones
+
+- **R11.1** **Del núcleo:** vincular, cuánto dura, la conexión entre los dos, el indicador, desconectar y desvincular, el mecanismo de conexión, lo que queda anotado, el lector de códigos (R9) y las fotos para la computadora (R10) (R1 a R5, R7 a R10).
+- **R11.2** **El espejo (R6) es la extensión «Espejo»:** sin ella, vinculados, cada dispositivo muestra su propia pantalla: el vínculo sirve para que la cámara del celular lea códigos y saque fotos para la computadora, y el indicador no ofrece el espejo. Con la extensión instalada, vale R6.
+- **R11.3** **Al desinstalar «Espejo»:** los vínculos siguen y los dos dispositivos dejan de mostrar la misma pantalla en su próximo pedido: cada uno se queda en la que tenía.
+
 ## Escenarios
 
 ### Vincular
@@ -527,3 +533,10 @@ quita, el resto sigue andando igual.
   solo, por qué.
 - **E42** **Dado** dos dispositivos que se desconectan, se reconectan o pasan de directo a por el
   servidor, **cuando** se mira la auditoría, **entonces** no aparece nada de eso.
+
+### El núcleo y las extensiones
+
+- **E72** **Dado** «Espejo» sin instalar y el celular y la computadora vinculados, **cuando** en la computadora se abre Catálogo, **entonces** el celular sigue en su pantalla.
+- **E73** **Dado** «Espejo» sin instalar y el celular y la computadora vinculados, **cuando** en Vender de la computadora se pide leer un código, **entonces** el celular abre la cámara, lo lee y el código llega a la venta de la computadora.
+- **E74** **Dado** «Espejo» sin instalar y el celular y la computadora vinculados, **cuando** la computadora le pide la foto de un producto al celular, **entonces** el celular la saca y la manda, como dice R10.
+- **E75** **Dado** dos dispositivos en espejo, **cuando** se desinstala «Espejo», **entonces** el vínculo sigue y cada uno se queda en la pantalla que tenía.

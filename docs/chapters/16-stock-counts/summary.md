@@ -4,7 +4,7 @@ Los sectores del local y contar lo que hay en cada uno. Reglas completas en [rul
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Extensión.
+**Entrega:** Extensión «Conteos», entera, con los sectores (R10).
 
 ## Lo decidido hasta ahora
 
