@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El logo · Ferrebress · versión 1.5</title>
-<!-- El logo actual y la propuesta nueva (la F taladro: drill-*.svg, de línea, con su variante de geometría
-     drill-b-*.svg), con colores fijos de marca en dos variantes (clara y oscura) y la de una tinta.
-     drill-favicon.svg es la simplificada para la pestaña (16 px). Abajo, apagadas, las anteriores (descartadas).
+<!-- El logo actual y las dos nuevas: «Taladro realista» (real-*.svg: un taladro a cable que forma la F, con
+     real-favicon.svg, la simplificada para la pestaña) y «Pixel art» (pixel-*.svg: la misma F taladro en una grilla
+     de 16 × 16; el símbolo es el favicon). Colores fijos de marca en dos variantes (clara y oscura) y la de una tinta.
+     Abajo, apagadas, las anteriores (descartadas).
      logos.js tiene las mismas piezas para pintarlas acá. El selector de paleta solo cambia el fondo.
      No cambia el logo de la aplicación. -->
 <meta name="color-scheme" content="light dark">
@@ -173,6 +174,35 @@
   .note { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 600; color: var(--text-3); margin: 6px 0 0; }
   .ctx-note { grid-column: 2 / -1; margin: -4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--text-3); }
 
+  /* Las tres de arriba: clara arriba y oscura abajo, para que entren a buen tamaño */
+  .grid3 .duo { grid-template-columns: 1fr; }
+  .grid3 .duo .st { height: 84px; }
+  .grid3 .duo .st .lg { height: 44px; }
+  .grid3 .duo .st .lg.px { height: 48px; }
+  .grid3 .duo .st .lg img { height: 40px; }
+  /* Pixel art: siempre a múltiplos de 16 px, para que cada píxel quede entero */
+  .lg.px svg { image-rendering: pixelated; }
+  .sb-brand .lg.px { height: 32px; }
+  .sb.mini .sb-brand .lg.px { height: 32px; }
+  .ctx-scene .lg.px { height: 32px; }
+  .ticket .lg { height: 30px; }
+  .ticket .lg.px { height: 32px; }
+  .combo .lg-full.px { height: 32px; }
+  .combo .lg-mark.px { height: 32px; width: 32px; }
+  .app-tile .lg.px { width: 64px; height: 64px; }
+  .ph-ico.mine .lg.px { width: 16px; height: 16px; }
+  .past-row .lg-full.px { height: 32px; }
+  .grid3.ctx { align-items: stretch; }
+  .grid3.ctx .cell { padding: 14px; }
+  .grid3.ctx .ctx-side { padding: 0; }
+  .grid3.ctx .ctx-scene { padding: 20px 18px 18px; }
+  .grid3.ctx .sb.open { width: 196px; }
+  .grid3.ctx .sc-title { font-size: 22px; }
+  .grid3.ctx .ticket { width: 236px; }
+  .grid3.ctx .phone { width: 150px; height: 200px; }
+  .grid3.ctx .app-tile { width: 96px; height: 96px; }
+  .grid3.ctx .ctx-note { grid-column: 2 / -1; }
+
   /* Las anteriores, más abajo y apagadas */
   .past { padding: 18px 20px; display: grid; gap: 12px; }
   .past h2 { margin: 0; font: 600 18px/24px var(--font-display); color: var(--text-2); }
@@ -189,7 +219,7 @@
   <header class="top">
     <div>
       <h1 class="t-title">El logo</h1>
-      <p class="quiet">El actual y la nueva, la F taladro, con su variante. Colores fijos de marca.</p>
+      <p class="quiet">El actual y las dos nuevas: el taladro realista y el pixel art. Colores fijos de marca.</p>
       <p class="note"><i class="icon-s" data-icon="info"></i>La marca no cambia con la paleta: elegila solo para ver el logo sobre cada fondo.</p>
     </div>
     <div class="ctl">
@@ -207,7 +237,7 @@
   </header>
 
   <!-- ===== El actual y la nueva (con su variante) ===== -->
-  <section class="grid3" aria-label="El actual y la nueva">
+  <section class="grid3" aria-label="El actual y las dos nuevas">
     <div class="rowlab"><b>El logo</b><small>Clara y oscura, y el símbolo a 64, 32 y 16 px</small></div>
 
     <article class="cell opt">
@@ -229,78 +259,101 @@
     </article>
 
     <article class="cell opt new">
-      <div class="opt-head"><h2>A · Línea (nueva)</h2><span class="pill action">La F taladro</span></div>
+      <div class="opt-head"><h2>Taladro realista</h2><span class="pill action">Nueva</span></div>
       <div class="duo">
-        <div class="st on-light"><small>Clara</small><span class="lg" data-logo="drill" data-part="full" data-light="1"></span></div>
-        <div class="st on-dark"><small>Oscura</small><span class="lg" data-logo="drill" data-part="full" data-dark="1"></span></div>
+        <div class="st on-light"><small>Clara</small><span class="lg" data-logo="real" data-part="full" data-light="1"></span></div>
+        <div class="st on-dark"><small>Oscura</small><span class="lg" data-logo="real" data-part="full" data-dark="1"></span></div>
       </div>
       <div class="sizes">
-        <figure><span class="lg" style="height:64px" data-logo="drill" data-part="mark"></span><figcaption>64</figcaption></figure>
-        <figure><span class="lg" style="height:32px" data-logo="drill" data-part="mark"></span><figcaption>32</figcaption></figure>
-        <figure><span class="lg" style="height:16px" data-logo="drill" data-part="fav"></span><figcaption>16</figcaption></figure>
-        <figure><span class="chip-dark"><span class="lg" style="height:28px" data-logo="drill" data-part="mark" data-dark="1"></span></span><figcaption>En oscuro</figcaption></figure>
-        <figure><span class="lg" style="height:32px;color:var(--ink)" data-logo="drill" data-part="monoMark"></span><figcaption>Una tinta</figcaption></figure>
+        <figure><span class="lg" style="height:64px" data-logo="real" data-part="mark"></span><figcaption>64</figcaption></figure>
+        <figure><span class="lg" style="height:32px" data-logo="real" data-part="mark"></span><figcaption>32</figcaption></figure>
+        <figure><span class="lg" style="height:16px" data-logo="real" data-part="fav"></span><figcaption>16</figcaption></figure>
+        <figure><span class="chip-dark"><span class="lg" style="height:28px" data-logo="real" data-part="mark" data-dark="1"></span></span><figcaption>En oscuro</figcaption></figure>
+        <figure><span class="lg" style="height:32px;color:var(--ink)" data-logo="real" data-part="monoMark"></span><figcaption>Una tinta</figcaption></figure>
       </div>
-      <div class="swatches"><span class="sw"><i style="background:#17312B"></i><b>Verde</b> #17312B</span><span class="sw"><i style="background:#E8480F"></i><b>Naranja</b> #E8480F</span><span class="sw"><i style="background:#FFF1DC"></i><b>Crema</b> #FFF1DC</span></div>
-      <p class="idea"><b>Una sola línea</b> dibuja la F y baja hasta <b>la mecha del taladro</b>, que perfora la línea del nombre.</p>
-      <p class="fb"><i class="icon-s" data-icon="circle-check"></i><span><b>Distinta:</b> un dibujo de línea, no una letra en un bloque. <b>Dice ferretería:</b> la F es un taladro.</span></p>
+      <div class="swatches"><span class="sw"><i style="background:#21503F"></i><b>Verde</b> #21503F</span><span class="sw"><i style="background:#17312B"></i><b>Verde nombre</b> #17312B</span><span class="sw"><i style="background:#E8480F"></i><b>Naranja</b> #E8480F</span><span class="sw"><i style="background:#C2BEB6"></i><b>Acero</b> #C2BEB6</span><span class="sw"><i style="background:#3F8A70"></i><b>Verde en oscuro</b> #3F8A70</span><span class="sw"><i style="background:#FFF1DC"></i><b>Crema</b> #FFF1DC</span></div>
+      <p class="idea">Un <b>taladro a cable de verdad</b>, de perfil, que <b>es la F</b>: el cuerpo es el palo de arriba, la empuñadura el vertical y el <b>gatillo naranja</b> el del medio.</p>
+      <p class="fb"><i class="icon-s" data-icon="circle-check"></i><span><b>Dice ferretería</b> al instante, con volumen, mandril dentado y mecha en espiral. En 16 px pasa a una F plana con el gatillo naranja.</span></p>
     </article>
 
-    <article class="cell opt alt">
-      <div class="opt-head"><h2>B · Geometría</h2><span class="pill action">Variante</span></div>
+    <article class="cell opt new">
+      <div class="opt-head"><h2>Pixel art</h2><span class="pill action">Nueva</span></div>
       <div class="duo">
-        <div class="st on-light"><small>Clara</small><span class="lg" data-logo="drillB" data-part="full" data-light="1"></span></div>
-        <div class="st on-dark"><small>Oscura</small><span class="lg" data-logo="drillB" data-part="full" data-dark="1"></span></div>
+        <div class="st on-light"><small>Clara</small><span class="lg px" data-logo="pixel" data-part="full" data-light="1"></span></div>
+        <div class="st on-dark"><small>Oscura</small><span class="lg px" data-logo="pixel" data-part="full" data-dark="1"></span></div>
       </div>
       <div class="sizes">
-        <figure><span class="lg" style="height:64px" data-logo="drillB" data-part="mark"></span><figcaption>64</figcaption></figure>
-        <figure><span class="lg" style="height:32px" data-logo="drillB" data-part="mark"></span><figcaption>32</figcaption></figure>
-        <figure><span class="lg" style="height:16px" data-logo="drillB" data-part="mark"></span><figcaption>16</figcaption></figure>
-        <figure><span class="chip-dark"><span class="lg" style="height:28px" data-logo="drillB" data-part="mark" data-dark="1"></span></span><figcaption>En oscuro</figcaption></figure>
-        <figure><span class="lg" style="height:32px;color:var(--ink)" data-logo="drillB" data-part="monoMark"></span><figcaption>Una tinta</figcaption></figure>
+        <figure><span class="lg px" style="height:64px" data-logo="pixel" data-part="mark"></span><figcaption>64</figcaption></figure>
+        <figure><span class="lg px" style="height:32px" data-logo="pixel" data-part="mark"></span><figcaption>32</figcaption></figure>
+        <figure><span class="lg px" style="height:16px" data-logo="pixel" data-part="mark"></span><figcaption>16</figcaption></figure>
+        <figure><span class="chip-dark"><span class="lg px" style="height:32px" data-logo="pixel" data-part="mark" data-dark="1"></span></span><figcaption>En oscuro</figcaption></figure>
+        <figure><span class="lg px" style="height:32px;color:var(--ink)" data-logo="pixel" data-part="monoMark"></span><figcaption>Una tinta</figcaption></figure>
       </div>
-      <div class="swatches"><span class="sw"><i style="background:#17312B"></i><b>Verde</b> #17312B</span><span class="sw"><i style="background:#E8480F"></i><b>Naranja</b> #E8480F</span><span class="sw"><i style="background:#FFF1DC"></i><b>Crema</b> #FFF1DC</span></div>
-      <p class="idea">La misma idea en <b>bloques</b>, como en la Bauhaus: cuerpo, manija, mandril y mecha.</p>
-      <p class="fb"><i class="icon-s" data-icon="circle-check"></i><span><b>Más fuerte en 16 px</b>, sin versión aparte, pero <b>más cerca de un ícono</b>.</span></p>
+      <div class="swatches"><span class="sw"><i style="background:#17312B"></i><b>Contorno</b> #17312B</span><span class="sw"><i style="background:#2E8063"></i><b>Verde</b> #2E8063</span><span class="sw"><i style="background:#62B892"></i><b>Luz</b> #62B892</span><span class="sw"><i style="background:#1F5A47"></i><b>Sombra</b> #1F5A47</span><span class="sw"><i style="background:#E8480F"></i><b>Naranja</b> #E8480F</span><span class="sw"><i style="background:#ABA79F"></i><b>Acero</b> #ABA79F</span><span class="sw"><i style="background:#FFF1DC"></i><b>Crema</b> #FFF1DC</span></div>
+      <p class="idea">La misma <b>F taladro en una grilla de 16 × 16</b>, 9 colores y contorno de un píxel; el nombre, en <b>letra pixelada propia</b> en la misma grilla.</p>
+      <p class="fb"><i class="icon-s" data-icon="circle-check"></i><span><b>Nítido de verdad</b> a 16, 32 y 64 px: el símbolo <b>es</b> el favicon. Va siempre a múltiplos de 16 px; entre medio, los píxeles quedan desparejos.</span></p>
     </article>
   </section>
 
   <!-- ===== En contexto ===== -->
-  <section class="grid2" aria-label="En contexto">
-    <p class="ctx-note">El actual y la nueva (A · Línea). Cada contexto muestra la variante del modo elegido arriba; la entrada es siempre oscura. La pestaña usa la simplificada.</p>
+  <section class="grid3 ctx" aria-label="En contexto">
+    <p class="ctx-note">El actual, el taladro realista y el pixel art. Cada contexto muestra la variante del modo elegido arriba; la entrada es siempre oscura. La pestaña usa la de 16 px.</p>
 
     <div class="rowlab"><b>Menú lateral</b><small>Abierto y minimizado</small></div>
     <div class="cell ctx-side" data-ctx="side" data-for="current"></div>
-    <div class="cell ctx-side" data-ctx="side" data-for="drill"></div>
+    <div class="cell ctx-side" data-ctx="side" data-for="real"></div>
+    <div class="cell ctx-side" data-ctx="side" data-for="pixel"></div>
 
     <div class="rowlab"><b>Entrada</b><small>La escena oscura, en los dos modos</small></div>
     <div class="cell ctx-scene" data-ctx="scene" data-for="current"></div>
-    <div class="cell ctx-scene" data-ctx="scene" data-for="drill"></div>
+    <div class="cell ctx-scene" data-ctx="scene" data-for="real"></div>
+    <div class="cell ctx-scene" data-ctx="scene" data-for="pixel"></div>
 
     <div class="rowlab"><b>Pestaña</b><small>16 y 32 px, y los 16 px ampliados</small></div>
     <div class="cell ctx-tab" data-ctx="tab" data-for="current"></div>
-    <div class="cell ctx-tab" data-ctx="tab" data-for="drill"></div>
+    <div class="cell ctx-tab" data-ctx="tab" data-for="real"></div>
+    <div class="cell ctx-tab" data-ctx="tab" data-for="pixel"></div>
 
     <div class="rowlab"><b>Ícono de la app</b><small>512 px, esquinas redondeadas</small></div>
     <div class="cell ctx-app" data-ctx="app" data-for="current"></div>
-    <div class="cell ctx-app" data-ctx="app" data-for="drill"></div>
+    <div class="cell ctx-app" data-ctx="app" data-for="real"></div>
+    <div class="cell ctx-app" data-ctx="app" data-for="pixel"></div>
 
     <div class="rowlab"><b>Ticket</b><small>Impreso, una tinta</small></div>
     <div class="cell ctx-ticket" data-ctx="ticket" data-for="current"></div>
-    <div class="cell ctx-ticket" data-ctx="ticket" data-for="drill"></div>
+    <div class="cell ctx-ticket" data-ctx="ticket" data-for="real"></div>
+    <div class="cell ctx-ticket" data-ctx="ticket" data-for="pixel"></div>
   </section>
 
   <!-- ===== Las ocho combinaciones ===== -->
   <section class="card combos" aria-label="Las ocho combinaciones">
     <div class="combos-head"><h2>Sobre cada paleta y modo</h2><span class="quiet">Colores fijos: cambia solo el fondo. En oscuro va la variante oscura.</span></div>
     <div class="combo-set"><h3>Actual</h3><div class="combo-grid" data-combos="current"></div></div>
-    <div class="combo-set"><h3>A · Línea (nueva)</h3><div class="combo-grid" data-combos="drill"></div></div>
-    <div class="combo-set"><h3>B · Geometría</h3><div class="combo-grid" data-combos="drillB"></div></div>
+    <div class="combo-set"><h3>Taladro realista</h3><div class="combo-grid" data-combos="real"></div></div>
+    <div class="combo-set"><h3>Pixel art</h3><div class="combo-grid" data-combos="pixel"></div></div>
   </section>
 
   <!-- ===== Las anteriores ===== -->
   <section class="card past" aria-label="Las propuestas anteriores">
     <h2>Anteriores, descartadas</h2>
+    <div class="past-row">
+      <b>Taladro realista al lado del nombre</b>
+      <span class="lg lg-full" data-logo="realSide" data-part="full"></span>
+      <span class="marks"><span class="lg" style="height:32px" data-logo="realSide" data-part="mark"></span><span class="lg" style="height:16px" data-logo="realSide" data-part="mark"></span></span>
+      <p>Probado en esta vuelta: se reconoce, pero es un ícono de catálogo más con el nombre al lado, y a 16 px es una mancha naranja. Como F conserva la letra.</p>
+    </div>
+    <div class="past-row">
+      <b>5 · F taladro, línea</b>
+      <span class="lg lg-full" data-logo="drill" data-part="full"></span>
+      <span class="marks"><span class="lg" style="height:32px" data-logo="drill" data-part="mark"></span><span class="lg" style="height:16px" data-logo="drill" data-part="fav"></span></span>
+      <p>Un contorno que dibuja la F y termina en mecha: demasiado esquemático, no gustó.</p>
+    </div>
+    <div class="past-row">
+      <b>4 · F taladro, geometría</b>
+      <span class="lg lg-full" data-logo="drillB" data-part="full"></span>
+      <span class="marks"><span class="lg" style="height:32px" data-logo="drillB" data-part="mark"></span><span class="lg" style="height:16px" data-logo="drillB" data-part="mark"></span></span>
+      <p>La misma idea en bloques: más un ícono que un taladro, no gustó.</p>
+    </div>
     <div class="past-row">
       <b>3 · El tornillo con tilde</b>
       <span class="lg lg-full" data-logo="free2" data-part="full"></span>
@@ -327,6 +380,7 @@
   "use strict";
   var uid = 0;
   var CUR = "../common/brand/";
+  var DUAL = ["free2", "drill", "drillB", "real", "pixel", "realSide"];   // las de colores fijos, con variante oscura
   function dark() { return document.documentElement.dataset.theme === "dark"; }
   // onDark: true = sobre fondo oscuro, false = sobre claro, undefined = según el modo de la hoja
   function piece(kind, part, onDark) {
@@ -336,12 +390,12 @@
       if (part === "mark") return '<img src="' + CUR + 'isotype.svg" alt="Ferrebress">';
       if (part === "mono") return window.FBLogos.current.mono;
     }
-    if ((kind === "free2" || kind === "drill" || kind === "drillB") && (part === "mark" || part === "full" || part === "fav") && d) part += "Dark";
+    if (DUAL.indexOf(kind) >= 0 && (part === "mark" || part === "full" || part === "fav") && d) part += "Dark";
     return window.FBLogos[kind][part];
   }
   // Cada copia, su máscara con id propio
   function fresh(kind, part, onDark) { uid++; var n = uid; return piece(kind, part, onDark).replace(/__ID__/g, "fbl" + n); }
-  function lg(kind, part, cls, style, onDark) { return '<span class="lg ' + (cls || "") + '"' + (style ? ' style="' + style + '"' : "") + '>' + fresh(kind, part, onDark) + '</span>'; }
+  function lg(kind, part, cls, style, onDark) { return '<span class="lg ' + (cls || "") + (kind === "pixel" ? " px" : "") + '"' + (style ? ' style="' + style + '"' : "") + '>' + fresh(kind, part, onDark) + '</span>'; }
 
   var builders = {
     side: function (k) {
