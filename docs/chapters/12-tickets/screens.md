@@ -44,7 +44,7 @@ lo que se quiere mejorar, con «Nuevo aviso» a la vista.
 siguen andando.
 
 **Teclado (computadora):** una letra fija para «Nuevo aviso»; ↑ ↓ recorren los avisos; Enter abre
-el elegido. En el «…» de un aviso «Sin mandar», cambiarlo y descartarlo; en el «…» de la pantalla,
+el elegido. En «Otras cosas» de un aviso «Sin mandar», cambiarlo y descartarlo; en «Otras cosas» de la pantalla,
 el paso a «Todos» y a «Errores sin aviso».
 
 ## 2. El aviso nuevo
@@ -74,7 +74,7 @@ lo que se tenía, tal como estaba (R2.6).
 
 **Teclado (computadora):** una tecla abre «Avisar» desde cualquier pantalla, igual en toda la
 aplicación, y no cuenta en el tope de cada pantalla (00 · R2.8); una letra fija manda; Esc cierra
-sin perder lo escrito. En el «…» del aviso, agregar fotos, «Qué pasos van», «Me frena el trabajo»
+sin perder lo escrito. En «Otras cosas» del aviso, agregar fotos, «Qué pasos van», «Me frena el trabajo»
 y «Descartar».
 
 ## 3. El aviso
@@ -109,7 +109,7 @@ Todo lo de un aviso. Se llega desde «Mis avisos» o desde «Todos».
 (R6.8).
 
 **Teclado (computadora):** letras fijas para escribir un mensaje y para cambiar el estado; Esc
-vuelve a la lista. En el «…» del aviso, reabrirlo, «Igual al…», «Separar» y bajarlo en un
+vuelve a la lista. En «Otras cosas» del aviso, reabrirlo, «Igual al…», «Separar» y bajarlo en un
 archivo.
 
 ## 4. «Todos»
@@ -134,9 +134,9 @@ Los avisos de todas las personas. Con «Atender mejoras y errores».
 los filtros».
 
 **Teclado (computadora):** ↑ ↓ recorren; Espacio elige uno para bajar; Enter lo abre. Los filtros
-(tipo, estado, persona y «Me frena el trabajo») y bajar los elegidos, en el «…» de la pantalla.
+(tipo, estado, persona y «Me frena el trabajo») y bajar los elegidos, en «Otras cosas» de la pantalla.
 
-**Celular:** a la vista, los tres números de arriba; los filtros, en el «…» de la pantalla (R6.2).
+**Celular:** a la vista, los tres números de arriba; los filtros, en «Otras cosas» de la pantalla (R6.2).
 
 ## 5. «Errores sin aviso»
 

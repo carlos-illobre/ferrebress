@@ -29,7 +29,8 @@ La lista de los productos con cuánto hay de cada uno (R3.6).
   el filtro por sector, con «Sin sector» (16 · R3.4).
 - Un buscador, que filtra mientras se escribe con las reglas de la búsqueda del catálogo, y
   «Escanear» (03 · R9).
-- Los productos, en orden alfabético, cada uno con su descripción, su marca, su código, su foto en
+- Los productos, agrupados por sector, en el orden en que se recorre el depósito, y dentro de cada
+  sector en orden alfabético; los «Sin sector», al final (R3.6). Cada uno con su descripción, su marca, su código, su foto en
   miniatura si tiene, su cantidad con la unidad o «sin contar» (con cuánto entró y desde cuándo,
   R2.4), las marcas «N apartados» y «stock bajo» (que mira el stock libre, R8.2), y su sector. Se
   baja de a partes.
@@ -44,7 +45,7 @@ La lista de los productos con cuánto hay de cada uno (R3.6).
 o una búsqueda sin resultados, dice cuál y ofrece sacarlo.
 
 **Teclado (computadora):** letras fijas para el buscador y para escanear (Alt + E); ↑ ↓ recorren los
-productos sin sacar el cursor del buscador; Enter abre el elegido. En el «…» de la pantalla, los
+productos sin sacar el cursor del buscador; Enter abre el elegido. En «Otras cosas» de la pantalla, los
 filtros («Stock bajo», «Sin contar», «Con apartados», «Dados de baja con stock» y el del sector) y,
 con «Contar stock», elegir varios para ponerles un sector.
 
@@ -76,7 +77,7 @@ una anomalía.
 conexión (R1.5).
 
 **Teclado (computadora):** las letras fijas de la ficha son las de 07; «Hay N», «Sacar N», el
-mínimo, el sector y la historia están en el «…» de la ficha (07 · pantalla 8).
+mínimo, el sector y la historia están en «Otras cosas» de la ficha (07 · pantalla 8).
 
 ## 3. «Hay N» y «Sacar N»
 
@@ -145,9 +146,9 @@ Lo fallado que espera al proveedor (R6).
 **Vacía:** «No hay nada fallado», y cómo llega algo acá: al devolverlo un cliente, al recibirlo roto
 o con «Sacar N» y el motivo «Fallado».
 
-**Teclado (computadora):** una letra fija para el buscador; ↑ ↓ recorren los fallados. En el «…» de
+**Teclado (computadora):** una letra fija para el buscador; ↑ ↓ recorren los fallados. En «Otras cosas» de
 cada fallado, las tres formas de cerrarlo («Lo cambió el proveedor», «Lo pagó el proveedor», «Se
-descartó») y cambiarle el proveedor; en el «…» de la pantalla, el filtro de los cerrados.
+descartó») y cambiarle el proveedor; en «Otras cosas» de la pantalla, el filtro de los cerrados.
 
 ## 6. El stock al vender y en el Catálogo
 

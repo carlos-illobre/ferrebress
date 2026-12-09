@@ -81,7 +81,7 @@ letras fijas se cuentan juntas: estas dos y las seis de la ficha, ocho en total 
 - Alt + E escanea con el celular para buscar (03 · R9.5).
 - ↑ ↓ cambian de producto sin sacar el cursor de la búsqueda, y la ficha muestra el elegido; sin
   ninguno elegido, ↓ elige el primero.
-- El «…» de la pantalla (Alt + ., sin producto elegido): los filtros y, con «Cambiar los datos de
+- «Otras cosas» de la pantalla (Alt + ., sin producto elegido): los filtros y, con «Cambiar los datos de
   un producto», «Armar un combo» (pantalla 8).
 
 ## 2. La ficha del producto
@@ -142,12 +142,12 @@ letras fijas se cuentan juntas: estas dos y las seis de la ficha, ocho en total 
 - Una descripción larga se parte en renglones: nunca se corta.
 
 **Teclado (computadora):** las letras fijas son las de lo que más se hace en la ficha, cambiar el
-margen; todo lo demás está en el «…» de la ficha.
+margen; todo lo demás está en «Otras cosas» de la ficha.
 
 - Alt + 1 a 5 eligen el margen rápido de esa tecla (con Alt, porque se pueden apretar mientras se
   escribe: Mayús + 2 es la comilla).
 - Alt + M lleva a la caja del margen: Enter guarda y Esc vuelve a la búsqueda.
-- Alt + . abre el «…» de la ficha del producto elegido (00 · R2.14), con estas opciones, cada una
+- Alt + . abre «Otras cosas» de la ficha del producto elegido (00 · R2.14), con estas opciones, cada una
   con su letra sola:
   - «Unidad» e «IVA»: llevan a sus opciones; ← → las recorren y Enter elige.
   - «Así se calcula»: lo pliega y lo despliega.
@@ -195,8 +195,8 @@ pueden ser el mismo (R11). La ve quien tiene «Unir productos»; sin él, no est
 un filtro que no deja ninguna, ofrece sacarlo.
 
 **Teclado (computadora):** ↑ ↓ recorren las sugerencias; una letra fija para cada respuesta («Es
-el mismo», «Son distintos», «Después»). En el «…» de cada sugerencia, abrir la ficha de uno o del
-otro producto; en el «…» de la pantalla, «Buscar duplicados» y el filtro por motivo.
+el mismo», «Son distintos», «Después»). En «Otras cosas» de cada sugerencia, abrir la ficha de uno o del
+otro producto; en «Otras cosas» de la pantalla, «Buscar duplicados» y el filtro por motivo.
 
 ## 4. Unir
 
@@ -258,7 +258,7 @@ causó un cambio de costo.
 **Vacía:** dice desde qué lista existe el producto y que todavía no cambió nada. **Sin conexión:**
 dice que la historia necesita conexión, con «Reintentar» (R14.7).
 
-**Teclado (computadora):** «Historia», en el «…» de la ficha, la abre; ↑ ↓ recorren los renglones
+**Teclado (computadora):** «Historia», en «Otras cosas» de la ficha, la abre; ↑ ↓ recorren los renglones
 y Esc vuelve a la ficha.
 
 ## 7. Buscar con una foto
@@ -321,8 +321,8 @@ recorrido, en Vender, 10).
 - Abrir «Historia» (pantalla 6).
 
 **Teclado (computadora):** sin letras fijas nuevas: las ocho de la pantalla ya están usadas
-(pantallas 1 y 2). Lo de esta etapa va al «…» de la ficha, debajo de lo de la pantalla 2:
+(pantallas 1 y 2). Lo de esta etapa va a «Otras cosas» de la ficha, debajo de lo de la pantalla 2:
 «Proveedores», que lleva a la lista de proveedores, donde ↑ ↓ los recorren y Enter pone en uso el
 elegido; «Hay N» y «Sacar N» (09); «Mínimo» y «Viene de a N»; «Sector» (16); «Volver al más
-barato»; «Unir con…» e «Historia». En el «…» del renglón de cada proveedor, «Separar» (pantalla
+barato»; «Unir con…» e «Historia». En «Otras cosas» del renglón de cada proveedor, «Separar» (pantalla
 5).

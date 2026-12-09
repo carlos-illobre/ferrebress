@@ -44,7 +44,7 @@ Lo primero que se ve: qué conviene contar hoy (R7).
 nada vencido, «Está todo al día», con cuándo vence lo próximo.
 
 **Teclado (computadora):** ↑ ↓ recorren los sectores, Enter abre el conteo del elegido. Ir a los
-sectores y al historial, en el «…» de la pantalla.
+sectores y al historial, en «Otras cosas» de la pantalla.
 
 ## 2. Los sectores
 
@@ -65,7 +65,7 @@ cuántos productos no tienen.
 **Vacía:** dice para qué sirve un sector y ofrece crear el primero.
 
 **Teclado (computadora):** una letra fija para crear; ↑ ↓ recorren; ↑ ↓ con Alt cambian el orden;
-Enter abre el elegido. En el «…» de cada sector, renombrarlo y borrarlo.
+Enter abre el elegido. En «Otras cosas» de cada sector, renombrarlo y borrarlo.
 
 ## 3. El sector
 
@@ -125,7 +125,7 @@ Contar un sector (R4). Es la pantalla que más se usa con el celular.
   se lee un código que no es de ningún producto (R4.6).
 - Descartar el conteo, confirmando con cuántos renglones se pierden (R5.4).
 - Ir a «Revisar y cerrar», con «Ajustar stock» (pantalla 5). En el celular, mientras quedan
-  productos sin contar, está en el «…» de la pantalla; con todo contado, a la vista (R6.1).
+  productos sin contar, está en «Otras cosas» de la pantalla; con todo contado, a la vista (R6.1).
 - Salir: el conteo queda abierto y se retoma después, desde cualquier dispositivo (R5.1).
 
 **Sin conexión:** con trabajar sin conexión habilitado, se sigue contando en el conteo que ya
@@ -140,7 +140,7 @@ estante: lo que se cuenta queda en este sector.
 **Teclado (computadora):** el cursor arranca en el buscador; ↑ ↓ recorren la lista sin sacarlo de
 ahí; Enter elige el producto y, en la cantidad, confirma; Esc vuelve al buscador. Letras fijas para
 escanear con el celular (Alt + E), «Contar escaneando» y «Revisar y cerrar». «Encontrado sin
-producto» tiene letra solo mientras se ofrece, después de leer un código que no es de ningún producto. En el «…» de cada renglón, corregirlo y quitarlo; «Descartar» el conteo, en el «…» de la
+producto» tiene letra solo mientras se ofrece, después de leer un código que no es de ningún producto. En «Otras cosas» de cada renglón, corregirlo y quitarlo; «Descartar» el conteo, en «Otras cosas» de la
 pantalla.
 
 ## 5. Revisar y cerrar
@@ -169,7 +169,7 @@ Lo contado contra lo esperado, antes de cerrar (R6). Solo con «Ajustar stock».
 
 **Teclado (computadora):** ↑ ↓ recorren los renglones; Enter en una diferencia vuelve a contar ese
 producto; ← → eligen «No se contó» o «No hay ninguno»; una letra fija para cerrar. Elegir lo mismo
-para todos los no contados, en el «…» de la pantalla.
+para todos los no contados, en «Otras cosas» de la pantalla.
 
 ## 6. El historial y un conteo cerrado
 

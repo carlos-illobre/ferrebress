@@ -27,5 +27,5 @@ cosa.
 la ve quien tiene «Revisar las anomalías». Las demás existen justamente sin conexión.
 
 **Teclado (computadora):** en la pantalla 10, ↑ ↓ recorren las cosas del envío; dos letras fijas
-aceptan y rechazan la elegida; aceptar y rechazar el envío entero están en el «…» del envío
+aceptan y rechazan la elegida; aceptar y rechazar el envío entero están en «Otras cosas» del envío
 (00 · R2.14). Los avisos 8 y 9 se cierran con Enter o Esc (00 · R2.7).

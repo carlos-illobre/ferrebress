@@ -47,7 +47,7 @@ según los permisos de quien mira. Un filtro sin resultados dice cuál es y ofre
 (R11.1); en los demás, gris con lo último que se vio y «Reintentar».
 
 **Teclado (computadora):** letras fijas para ir al buscador y para cobrarle al cliente elegido;
-↑ ↓ recorren los clientes sin sacar el cursor del buscador; Enter abre el elegido. En el «…» de la
+↑ ↓ recorren los clientes sin sacar el cursor del buscador; Enter abre el elegido. En «Otras cosas» de la
 pantalla, dar de alta, «Para recordar» y los filtros («Con deuda», «Atrasados», «Con saldo a favor»
 y «Dados de baja»).
 
@@ -98,15 +98,15 @@ repetido o que no vale (R2.3, R2.4); límite o descuento que no vale (E28, E31).
 descuento; se puede cobrar; todo lo demás, gris (R11).
 
 **Teclado (computadora):** seis letras fijas: una para cada parte (Datos, Cuenta, Saldo a favor,
-Pagos y Compras) y otra para «Cobrar». Lo demás está en el «…» de la ficha (00 · R2.14): «Resumen»,
+Pagos y Compras) y otra para «Cobrar». Lo demás está en «Otras cosas» de la ficha (00 · R2.14): «Resumen»,
 «Recordar», «Devolver saldo a favor» y, con «Administrar clientes», habilitar o quitar la cuenta
 corriente, poner el límite, poner el descuento, cargar la «Deuda anterior», «Unir con…», «Dar de
-baja» o «Reactivar», y «Borrar sus datos». En el «…» de cada pago, mandar de nuevo el recibo y
+baja» o «Reactivar», y «Borrar sus datos». En «Otras cosas» de cada pago, mandar de nuevo el recibo y
 anularlo; en el de la «Deuda anterior», anularla. Los datos se cambian llegando a cada uno con Tab,
 en la parte Datos.
 
 **Celular:** a la vista, lo de arriba (el nombre, el teléfono y el saldo), las partes y «Cobrar».
-Lo secundario va en el «…» de la ficha: configurar la cuenta corriente (habilitarla o quitarla, el
+Lo secundario va en «Otras cosas» de la ficha: configurar la cuenta corriente (habilitarla o quitarla, el
 límite, el descuento y la «Deuda anterior»), «Unir con…», «Dar de baja» o «Reactivar» y «Borrar sus
 datos», junto con «Resumen», «Recordar» y «Devolver saldo a favor». Se puede lo mismo que en la
 computadora, con los mismos permisos (00 · R1.5). Los datos se cambian en la parte Datos y se

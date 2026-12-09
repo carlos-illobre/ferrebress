@@ -189,7 +189,7 @@ una línea, en el [resumen](summary.md).
   programador llega con la aplicación sin decir de qué proveedor es (los datos de los proveedores no
   van en el código, constitución VIII): se prueba con todas las planillas y queda asociado al
   proveedor de la primera lista suya que se aplica, o al que le elija quien tiene «Cambiar los
-  ajustes» en el «…» del lector, dentro de Lectores (R5.8).
+  ajustes» en «Otras cosas» del lector, dentro de Lectores (R5.8).
 - **R5.2** **Cada lector sabe decir si una planilla es suya.** Si se sabe de quién es la lista, se
   prueban los lectores de ese proveedor y después los de un programador que todavía no tienen
   proveedor; los de otros proveedores no, así una lista no se lee con el formato de otro. Si no se
@@ -225,7 +225,7 @@ una línea, en el [resumen](summary.md).
   salió cada uno (escrito por un programador, automático o generado por IA), desde cuándo existe y
   qué lista leyó por última vez. Quien tiene «Cambiar los ajustes» (06 · R1.4) puede desactivar uno
   que lee mal, y volver a activarlo; uno desactivado no se usa desde la planilla siguiente. También
-  elige, en el «…» del lector, el proveedor de uno que vino con la aplicación y todavía no tiene
+  elige, en «Otras cosas» del lector, el proveedor de uno que vino con la aplicación y todavía no tiene
   (R5.1).
 - **R5.9** **Un lector nuevo o desactivado vale desde la planilla siguiente,** sin reiniciar nada ni
   esperar una versión nueva de la aplicación.
@@ -856,8 +856,8 @@ una línea, en el [resumen](summary.md).
   con cualquier planilla que no se sabe (R4.3), y al aplicarla el lector queda asociado a ese
   proveedor.
 - **E178** **Dado** un lector que vino con la aplicación y todavía no tiene proveedor, **cuando**
-  quien tiene «Cambiar los ajustes» abre su «…» en Lectores y elige «Bulonera Centro», **entonces**
-  el lector queda de ese proveedor y se prueba con sus planillas; sin el permiso, el «…» no lo
+  quien tiene «Cambiar los ajustes» abre su menú «Otras cosas» en Lectores y elige «Bulonera Centro», **entonces**
+  el lector queda de ese proveedor y se prueba con sus planillas; sin el permiso, «Otras cosas» no lo
   ofrece.
 - **E94** **Dado** un proveedor «Ferretera del Sur» dado de baja, **cuando** se da de alta otro con ese
   nombre, **entonces** no se crea y se ofrece reactivar el que existe.

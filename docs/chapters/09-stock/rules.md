@@ -85,7 +85,9 @@ aunque el sistema diga que no hay.
 - **R3.5** **El sector** del producto («Pasillo 2 · Estante 4»), si tiene, se ve en la ficha
   (07 · R9.4) y al venderlo. Los sectores, y cómo se le pone uno a un producto, son de Conteos (16).
 - **R3.6** **Depósito → Stock** muestra los productos con su descripción, su marca, su código, su
-  cantidad con las marcas y su sector, en orden alfabético. Se busca mientras se escribe, con las
+  cantidad con las marcas y su sector, agrupados por sector, que es como se recorre el depósito: los
+  sectores, en el orden de su lista (16 · R2.2), y dentro de cada uno, los productos en orden
+  alfabético. Los «Sin sector» van al final, en un grupo aparte. Se busca mientras se escribe, con las
   reglas de la búsqueda del catálogo (07 · R3), o escaneando el código (03 · R9). Se baja de a
   partes. Al abrir un producto, en la computadora su tarjeta de stock (lo de la ficha que es del
   depósito: cantidad, sector, «Hay N», «Sacar N» e historia) se ve al costado de la lista, sin
@@ -368,8 +370,12 @@ aunque el sistema diga que no hay.
   **entonces** quedan solo los que cumplen las dos, y cada filtro dice cuántos tiene.
 - **E22** **Dado** un servicio y un combo, **cuando** se mira Depósito → Stock, **entonces** el
   servicio no está, y el combo no muestra una cantidad propia.
-- **E23** **Dado** 20.000 productos, **cuando** se abre Stock, **entonces** se ven los primeros, en
-  orden alfabético, y los demás se bajan al avanzar.
+- **E23** **Dado** 20.000 productos, **cuando** se abre Stock, **entonces** se ven los primeros, del
+  primer sector y en orden alfabético, y los demás se bajan al avanzar.
+- **E114** **Dado** los sectores «Pasillo 1» y «Pasillo 2», en ese orden, y un producto sin sector,
+  **cuando** se abre Stock, **entonces** se ven primero los productos de «Pasillo 1», después los
+  de «Pasillo 2», cada grupo en orden alfabético, y al final el que no tiene sector, en «Sin
+  sector».
 - **E113** **Dado** la lista de Stock en la computadora, **cuando** se abre un producto, **entonces**
   su ficha se ve al costado y la lista sigue a la vista; ↑ ↓ eligen otro y la ficha cambia a ese.
 

@@ -35,7 +35,7 @@ caja» o «Cerrar la caja» (R1.3); en el celular, como pestaña de Vender.
   efectivo, cobros de cuenta corriente, reintegros, retiros, gastos, ingresos, pagos a proveedores,
   saldo a favor devuelto y ajustes; y los totales de los medios electrónicos hasta ahora (R8.4).
 - **Para quien no lo tiene:** solo los retiros, los gastos y los ingresos de la caja abierta, sin
-  ningún total (R1.3).
+  ningún total: el cajón tapado, con un texto que dice quién lo puede ver (R1.3).
 - De cada movimiento: la hora, qué es, su importe con su signo, su motivo o categoría, quién lo hizo
   y, si corresponde, las marcas «Sin mandar» (R3.4) y «Anulado», con el motivo (R3.7).
 - Los movimientos que llegan de otros capítulos llevan a donde se hicieron: la venta (10), el pago a
@@ -58,7 +58,7 @@ caja» se ven grises (R3.7).
 
 **Teclado (computadora):** una letra fija para cada una de «Retiro», «Gasto», «Ingreso» y «Cerrar
 la caja»; ← → cambian entre la caja abierta y «Cierres»; ↑ ↓ recorren los movimientos; Enter abre el
-elegido. En el «…» de cada movimiento, anularlo; en el «…» de la pantalla, «Ajuste de caja» y los
+elegido. En «Otras cosas» de cada movimiento, anularlo; en «Otras cosas» de la pantalla, «Ajuste de caja» y los
 filtros por tipo y por persona.
 
 ## 2. Retiro, gasto e ingreso
@@ -120,7 +120,7 @@ ajuste».
 **Vacía:** dice que todavía no se cerró ninguna caja.
 
 **Teclado (computadora):** ↑ ↓ recorren los cierres; Enter abre el elegido. Los filtros (por
-persona, por fechas y «con diferencia»), en el «…» de la pantalla.
+persona, por fechas y «con diferencia»), en «Otras cosas» de la pantalla.
 
 ## 5. El cierre
 
@@ -159,8 +159,8 @@ tiene «Cargar gastos», que es siempre «este mes» (R14.7); «Actualizar» y d
 «Bajar planilla» (R9.8).
 
 **Teclado (computadora), en las seis:** ← → cambian de pestaña; Alt + P y después la letra del período (la primera de su nombre);
-↑ ↓ recorren las tablas; Enter abre el detalle. «Bajar planilla», en el «…» de cada tabla;
-«Actualizar», en el «…» de la pantalla.
+↑ ↓ recorren las tablas; Enter abre el detalle. «Bajar planilla», en «Otras cosas» de cada tabla;
+«Actualizar», en «Otras cosas» de la pantalla.
 
 ## 7. Negocio → Resumen
 
@@ -256,8 +256,8 @@ Con «Ver la ganancia» o «Cargar gastos».
 solos.
 
 **Teclado (computadora):** una letra fija para «Nuevo gasto»; Enter guarda; Esc cierra sin guardar.
-En el «…» de cada gasto, cambiarlo y anularlo, y en el de un gasto propuesto, confirmarlo y «Este
-mes no»; el filtro por categoría, en el «…» de la pantalla.
+En «Otras cosas» de cada gasto, cambiarlo y anularlo, y en el de un gasto propuesto, confirmarlo y «Este
+mes no»; el filtro por categoría, en «Otras cosas» de la pantalla.
 
 ## 12. Negocio → Para el contador
 

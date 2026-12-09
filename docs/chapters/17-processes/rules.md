@@ -110,7 +110,7 @@ aplicación.
   editor, de a uno.
 - **R4.5** **En la computadora todo se hace con el teclado** (constitución, II): las flechas
   recorren el dibujo siguiendo sus flechas, Enter cambia lo elegido, las acciones principales
-  tienen su letra fija y las demás están en el «…» de lo elegido o de la pantalla (00 · R2.8,
+  tienen su letra fija y las demás están en «Otras cosas» de lo elegido o de la pantalla (00 · R2.8,
   R2.14). En el celular, todo se hace tocando una caja y eligiendo qué hacer, con una mano; no hace
   falta arrastrar nada.
 - **R4.6** **Un dibujo que no entra en la pantalla** se puede achicar, agrandar y recorrer, en el

@@ -115,7 +115,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   cantidades esperadas. Lo contado en papel se tipea después en el conteo, como cualquier renglón.
 - **R4.8** **«Encontrado sin producto»:** lo que está en el estante y no está en el catálogo se
   anota con una descripción y una cantidad, las dos obligatorias. Se ofrece al escanear un código
-  que no es de ningún producto, y también desde el «…» del conteo, para lo que no tiene código. No suma stock a nada, y al cerrar
+  que no es de ningún producto, y también desde «Otras cosas» del conteo, para lo que no tiene código. No suma stock a nada, y al cerrar
   el conteo va a las anomalías (R9.3).
 - **R4.9** **Dos personas pueden contar el mismo sector a la vez,** cada una en su dispositivo: cada
   una ve lo que contó la otra, con su nombre, al abrir el conteo y cada vez que guarda un renglón.
@@ -152,7 +152,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 
 - **R6.1** **«Revisar y cerrar»** se abre desde el conteo, con «Ajustar stock». Es el único lugar
   donde se ve lo contado contra lo esperado. En el celular, mientras quedan productos del sector
-  sin contar, está en el «…» de la pantalla, para que la lista tenga lugar; con todo contado, queda
+  sin contar, está en «Otras cosas» de la pantalla, para que la lista tenga lugar; con todo contado, queda
   a la vista. Se puede abrir igual en los dos casos, con las mismas reglas.
 - **R6.2** **Las diferencias:** de cada producto contado, lo contado, lo esperado (R5.3) y la
   diferencia, con las diferencias primero, de la más grande a la más chica; los que coinciden,
@@ -399,7 +399,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 ### Revisar y cerrar
 
 - **E88** **Dado** un conteo en el celular con productos del sector sin contar, **cuando** se lo
-  mira, **entonces** «Revisar y cerrar» está en el «…» de la pantalla; **cuando** se cuenta el
+  mira, **entonces** «Revisar y cerrar» está en «Otras cosas» de la pantalla; **cuando** se cuenta el
   último, **entonces** queda a la vista.
 - **E42** **Dado** un conteo con un producto contado 9 y esperado 12, otro contado 5 y esperado 5,
   **cuando** se abre «Revisar y cerrar», **entonces** el primero va arriba, con − 3, y el segundo

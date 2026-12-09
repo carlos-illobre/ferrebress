@@ -22,7 +22,7 @@ Valen para todas, salvo que se diga otra cosa:
 - **Los errores van en el lugar** y dicen qué hacer; nada pide confirmación, salvo anular y los
   reintegros (R1.9).
 - **Teclado (computadora):** cada pantalla dice qué acciones llevan letra fija (como mucho ocho,
-  00 · R2.8) y qué opciones tiene cada «…» (00 · R2.14); qué letra lleva cada una se define con la
+  00 · R2.8) y qué opciones tiene cada menú «Otras cosas» (00 · R2.14); qué letra lleva cada una se define con la
   maqueta, con las reglas de 00 · R2.
 
 ## 1. Vender
@@ -79,18 +79,18 @@ renglones.
 - **Letras fijas, ocho:** cobrar; escanear (Alt + E, 03 · R9.7); la cantidad, el precio y quitar,
   del renglón marcado; el descuento, del renglón marcado o, sin renglón marcado, del total; el
   cliente; y dejar en espera.
-- **El «…» de cada renglón de la venta:** volver al precio calculado, cambiar el margen, abrir el
+- **«Otras cosas» de cada renglón de la venta:** volver al precio calculado, cambiar el margen, abrir el
   combo y tomar un pedido de cliente de ese producto.
-- **El «…» de cada resultado del buscador:** tomar un pedido de cliente de ese producto.
-- **El «…» de la venta,** el de la pantalla: el ítem libre, retomar la siguiente en espera, «Cobrar
+- **«Otras cosas» de cada resultado del buscador:** tomar un pedido de cliente de ese producto.
+- **«Otras cosas» de la venta,** el de la pantalla: el ítem libre, retomar la siguiente en espera, «Cobrar
   cuenta», sacar el cliente, vaciar, «No llevó» y guardar como presupuesto.
 
 **Celular:** a la vista quedan solo el cliente, el buscador, «Escanear» y «Cobrar», con el total,
 siempre, aunque la venta tenga muchos renglones; el buscador, «Escanear» y «Cobrar», a mano del
 pulgar. Todo lo demás de la venta (el ítem libre, dejar en espera y retomar, «Cobrar cuenta», sacar
 el cliente, vaciar, «No llevó», guardar como presupuesto, «Pasar a la caja» y «Buscar con una
-foto») va en el «…» de la pantalla; lo de cada renglón (la cantidad, el precio, el descuento,
-quitar y lo de su «…» en la computadora), en el «…» del renglón. Se puede lo mismo que en la
+foto») va en «Otras cosas» de la pantalla; lo de cada renglón (la cantidad, el precio, el descuento,
+quitar y lo de su menú «Otras cosas» en la computadora), en «Otras cosas» del renglón. Se puede lo mismo que en la
 computadora (00 · R1.5).
 
 ## 2. Cobrar
@@ -130,7 +130,7 @@ cobrado, dice quién y cuándo (R6.6).
 **Teclado (computadora):** Enter cobra; Esc vuelve a la venta. Es una hoja encima de la venta, con
 su propio tope (00 · R2.8): una letra fija por cada medio de pago (Efectivo, Débito, Crédito,
 Transferencia o QR, Cuenta corriente y, si lo hay, Saldo a favor), otra para «Paga con» y otra para
-«Factura A», ocho en total. Quitar un medio cargado, en su «…».
+«Factura A», ocho en total. Quitar un medio cargado, en su menú «Otras cosas».
 
 ## 3. Mandar la factura
 
@@ -187,8 +187,8 @@ con el permiso, «Cambio sin la venta».
 **Teclado (computadora):** las letras fijas son tres: Alt + B, el buscador; y en la venta abierta,
 Alt + F, mandar la factura, y Alt + C, cambiar o devolver, lo que más se hace con una venta ya
 cobrada. ↑ ↓ recorren las ventas y Enter abre la elegida. El resto (anular, corregir, marcar
-«hecho» un reintegro, reintentar la factura rechazada o emitirla con la fecha de hoy) va en el «…»
-de la venta. En el «…»
+«hecho» un reintegro, reintentar la factura rechazada o emitirla con la fecha de hoy) va en «Otras cosas»
+de la venta. En «Otras cosas»
 de la pantalla, actualizar, cambiar de día y «Cambio sin la venta».
 
 ## 5. Cambiar o devolver
@@ -228,7 +228,7 @@ lo que se lleva y Enter en el último paso confirma.
 La lista de presupuestos (R17). Necesita conexión.
 
 **Muestra:** un buscador por cliente, producto o número; un filtro por estado, que en la
-computadora son pastillas a la vista y se repite en el «…» de la pantalla (R17.7); y cada presupuesto
+computadora son pastillas a la vista y se repite en «Otras cosas» de la pantalla (R17.7); y cada presupuesto
 con su número, fecha, cliente, total, hasta cuándo vale, estado y quién lo hizo (R17.7). Al abrir
 uno: sus renglones con cantidad y precio, sus descuentos, su total y, si está convertido, el acceso
 a su venta.
@@ -242,8 +242,8 @@ nuevo, que lleva a Vender.
 **Vacía:** dice que un presupuesto se arma en Vender y se guarda con «Guardar como presupuesto».
 
 **Teclado (computadora):** una letra fija para el buscador; ↑ ↓ recorren y Enter abre; en el
-presupuesto abierto, letras fijas para convertir y para mandar. En el «…» del presupuesto, editarlo,
-bajar el PDF y borrarlo; en el «…» de la pantalla, el filtro por estado y empezar uno nuevo.
+presupuesto abierto, letras fijas para convertir y para mandar. En «Otras cosas» del presupuesto, editarlo,
+bajar el PDF y borrarlo; en «Otras cosas» de la pantalla, el filtro por estado y empezar uno nuevo.
 
 ## 7. Vender → Pedidos de clientes
 
@@ -268,8 +268,8 @@ cancelados.
 **Vacía:** «No hay pedidos de clientes», con cómo tomar uno.
 
 **Teclado (computadora):** letras fijas para tomar un pedido y para el buscador; ↑ ↓ recorren y
-Enter abre; en el pedido abierto, letras fijas para avisar y para convertir. Cancelarlo, en el «…»
-del pedido; los filtros, en el «…» de la pantalla.
+Enter abre; en el pedido abierto, letras fijas para avisar y para convertir. Cancelarlo, en «Otras cosas»
+del pedido; los filtros, en «Otras cosas» de la pantalla.
 
 ## 8. Negocio → Lo que no se vendió
 
@@ -288,11 +288,11 @@ compras»; lo ya pasado dice «En para comprar» (R19.5).
 **Vacía:** «En este período no se anotó nada», con cómo se anota desde la venta.
 
 **Teclado (computadora):** ↑ ↓ recorren y Enter abre un grupo; una letra fija pasa el elegido a
-«para comprar». En el «…» de la pantalla, el período y el filtro por motivo, repetidos, y
-actualizar; en el «…» de un grupo de descripción libre, «Juntar con…».
+«para comprar». En «Otras cosas» de la pantalla, el período y el filtro por motivo, repetidos, y
+actualizar; en «Otras cosas» de un grupo de descripción libre, «Juntar con…».
 
 **Celular:** arriba, Hoy, Semana y Mes y el filtro por motivo, a la vista; el rango de fechas y
-actualizar, en el «…» de la pantalla (R19.4).
+actualizar, en «Otras cosas» de la pantalla (R19.4).
 
 ## 9. Catálogo → Ítems libres
 
@@ -308,8 +308,8 @@ con «Deshacer»; y devolver uno ya revisado a la lista con «Volver a revisar»
 **Vacía:** «No hay ítems libres para revisar».
 
 **Teclado (computadora):** ↑ ↓ recorren, una letra fija busca el producto del elegido y otra lo
-marca revisado. El filtro de los ya revisados, en el «…» de la pantalla; «Volver a revisar», en el
-«…» de un ítem ya revisado.
+marca revisado. El filtro de los ya revisados, en «Otras cosas» de la pantalla; «Volver a revisar», en
+«Otras cosas» de un ítem ya revisado.
 
 ## Lo que se agrega a otras pantallas
 

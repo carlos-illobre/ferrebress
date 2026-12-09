@@ -121,7 +121,7 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   Se ve solo cuando lo que muestran las fechas incluye hoy (con otro día, lo nuevo no entraría).
   Al abrir la pestaña está prendido en la computadora y apagado en el celular, por los datos; no se
   recuerda de una vez a la otra y no viaja por el espejo (03 · R6): cada dispositivo paga sus datos.
-  **En el celular** no compite con el título ni con el vínculo: va en el «…» de la pantalla
+  **En el celular** no compite con el título ni con el vínculo: va en «Otras cosas» de la pantalla
   (00 · R2.14), como una opción que se prende y se apaga y dice si está prendida.
   - **Prendido**, mientras la pestaña está a la vista, el servidor avisa que hay acciones nuevas, por
     el mecanismo común (03 · R7). El aviso no lleva ningún dato de las acciones: la lista se pide
@@ -346,11 +346,11 @@ entero 5 años; lo más viejo se archiva fuera de la base, y «Historia» llega 
   selector y no hay ningún canal abierto.
 - **E54** **Dado** «Actualizar solo» prendido, **cuando** se oculta la pestaña, **entonces** se cierra
   el canal; **y cuando** vuelve a la vista, la lista se pone al día una vez.
-- **E55** **Dado** el celular en Quién hizo qué, **cuando** se prende «Actualizar solo» desde el «…» de
+- **E55** **Dado** el celular en Quién hizo qué, **cuando** se prende «Actualizar solo» desde «Otras cosas» de
   la pantalla, **entonces** la lista se pone al día en el momento y, arriba de la lista, se ven los
   KB por minuto que gasta esa pantalla.
 - **E62** **Dado** el celular en Quién hizo qué recién abierto, **cuando** se mira, **entonces**
-  «Actualizar solo» no está al lado del título sino en el «…» de la pantalla, apagado, y no se ven
+  «Actualizar solo» no está al lado del título sino en «Otras cosas» de la pantalla, apagado, y no se ven
   los KB por minuto.
 - **E56** **Dado** «Actualizar solo» prendido en la computadora y el celular vinculados, **cuando** se
   apaga en uno, **entonces** en el otro sigue como estaba.

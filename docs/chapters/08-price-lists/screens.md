@@ -49,8 +49,8 @@ Los proveedores y la entrada para subir una lista.
 proveedor, según los permisos de quien mira).
 
 **Teclado (computadora):** letras fijas para subir una lista y para ir al buscador; ↑ ↓ recorren los
-proveedores sin sacar el cursor del buscador; Enter abre el elegido. En el «…» de cada proveedor,
-«Subir lista» de ese proveedor y, en los dados de baja, «Reactivar»; en el «…» de la pantalla, dar
+proveedores sin sacar el cursor del buscador; Enter abre el elegido. En «Otras cosas» de cada proveedor,
+«Subir lista» de ese proveedor y, en los dados de baja, «Reactivar»; en «Otras cosas» de la pantalla, dar
 de alta un proveedor y los filtros («En espera», «No se pudo leer», «Dados de baja»).
 
 ## 2. Subir una lista
@@ -116,7 +116,7 @@ espera» de un proveedor.
 - Mientras se aplica, cancelar: se deshace todo y la lista sigue en espera (R4.11).
 
 **Teclado (computadora):** letras fijas para aplicar y, mientras se aplica, para cancelar; ↑ ↓
-recorren el detalle; Enter abre la cuenta del costo elegido. En el «…» de la pantalla, «Descartar» y
+recorren el detalle; Enter abre la cuenta del costo elegido. En «Otras cosas» de la pantalla, «Descartar» y
 bajar el archivo original.
 
 ## 4. El proveedor
@@ -146,8 +146,8 @@ Todo lo de un proveedor. Se llega desde la pantalla 1.
   su costo y cuántos quedan dados de baja, y confirmando; no tiene «Deshacer» (R2.4). Se vuelve
   atrás con «Reactivar», si está dado de baja (R2.5).
 
-**Teclado (computadora):** una letra fija para cada parte y otra para subir una lista. En el «…»
-de la ficha, agregar un descuento y dar de baja o reactivar el proveedor; en el «…» de cada
+**Teclado (computadora):** una letra fija para cada parte y otra para subir una lista. En «Otras cosas»
+de la ficha, agregar un descuento y dar de baja o reactivar el proveedor; en «Otras cosas» de cada
 descuento, quitarlo; ↑ ↓ con Alt cambian el orden de los descuentos.
 
 ## 5. Más → Administración → Lectores
@@ -160,11 +160,11 @@ está activo. Se busca por proveedor.
 
 **Se puede:** desactivar un lector y volver a activarlo, con «Cambiar los ajustes» (06 · R1.4),
 con «Deshacer». Con el mismo permiso, elegir el proveedor de un lector que vino con la aplicación y
-todavía no tiene uno, en el «…» del lector (R5.1, R5.8). La ve cualquiera con sesión, como
+todavía no tiene uno, en «Otras cosas» del lector (R5.1, R5.8). La ve cualquiera con sesión, como
 Administración.
 
 **Teclado (computadora):** ↑ ↓ recorren los lectores; activar o desactivar y elegir el proveedor,
-en el «…» de cada lector (00 · R2.14).
+en «Otras cosas» de cada lector (00 · R2.14).
 
 ## Lo que se agrega a Administración
 

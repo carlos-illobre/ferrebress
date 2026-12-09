@@ -77,7 +77,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 - **Quien cierra ve solo el cierre que está haciendo.** El historial, las diferencias de otros días y
   cuánto efectivo debería haber durante el día los ve quien tiene «Ver los cierres de caja»; al
   instalar, el Administrador. Sin ese permiso, en la caja se ven solo los retiros, los gastos, los
-  ingresos, sin ventas ni totales.
+  ingresos, sin ventas ni totales: el cajón se ve tapado, con un texto que dice quién lo puede ver.
 - **El historial de cierres** es una lista con fecha, hora, quién cerró, contado, esperado y
   diferencia, con filtros por persona y por «con diferencia». Al abrir un cierre se ven todos sus
   movimientos: ventas en efectivo, cobros, reintegros, retiros, gastos, ingresos, recuentos y la
@@ -165,8 +165,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 - **Los números se calculan al abrir y al tocar «Actualizar»;** no se actualizan solos (constitución,
   III). Necesita conexión: sin ella se ve en gris lo último que se vio, con «Reintentar».
 - **Un solo gráfico,** en Resumen: ventas y ganancia por día del período, contra el anterior. Lo
-  demás, en números y tablas; las barras finas de reparto dentro de una tabla no cuentan como
-  gráfico. Cada número abre su detalle y dice de dónde sale.
+  demás, en números y tablas; las barras finas de reparto dentro de una tabla y los dibujos sin
+  escala (la balanza, los billetes del cajón) no cuentan como gráfico. Cada número abre su detalle y dice de dónde sale.
 - **El resumen en palabras** se arma con frases de reglas fijas, sin IA.
 - **En Quién hizo qué** (05) se anotan los gastos cargados, cambiados o anulados, los cambios de
   categorías y cada exportación, con qué y de qué período. Mirar no se anota.

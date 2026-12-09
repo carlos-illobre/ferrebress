@@ -21,7 +21,8 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
   el renglón de la venta y en la ficha, con las marcas «sin contar», «N apartados» y «stock bajo». El
   aviso de que no alcanza cuenta solo el stock libre: lo que no está apartado.
 - **La pantalla de stock muestra solo cantidades;** lo que vale el stock está en «Cómo va el negocio»
-  (14).
+  (14). Los productos van agrupados por sector, como se recorre el depósito, y dentro de cada uno en
+  orden alfabético; los «Sin sector», al final.
 - **Unidades y cantidades:** cada producto tiene su unidad (un., kg, m o L); por unidad, enteras; en
   kg, hasta dos decimales; en m y L, hasta uno (07 y 10).
 - **Sector:** un producto puede tener un sector («Estante 4»), que se ve en la ficha y al venderlo.

@@ -50,8 +50,8 @@ Lo que hay que pedir, por proveedor (sección 3). La ve quien tiene «Encargar c
 mínimo, cuando lo pide un cliente o cuando se lo pasa desde «No llevó».
 
 **Teclado (computadora):** letras fijas para el buscador y para «Armar pedido»; ↑ ↓ recorren los
-renglones, la barra tilda, Enter lleva a la cantidad. En el «…» de cada renglón, pasarlo a otro
-proveedor, quitarlo (el que vino de «No llevó») y abrir la ficha del producto; en el «…» de la
+renglones, la barra tilda, Enter lleva a la cantidad. En «Otras cosas» de cada renglón, pasarlo a otro
+proveedor, quitarlo (el que vino de «No llevó») y abrir la ficha del producto; en «Otras cosas» de la
 pantalla, «Actualizar» y los filtros por motivo.
 
 ## 2. Depósito → Pedidos a proveedores
@@ -73,7 +73,7 @@ mercadería» llega a los que esperan mercadería desde «Recibir» (pantalla 4)
 **Vacía:** dice que no hay pedidos, con «Armar pedido» y un acceso a «Para comprar».
 
 **Teclado (computadora):** letras fijas para armar un pedido y para el buscador; ↑ ↓ recorren los
-pedidos; Enter abre el elegido. Los filtros, en el «…» de la pantalla.
+pedidos; Enter abre el elegido. Los filtros, en «Otras cosas» de la pantalla.
 
 ## 3. El pedido
 
@@ -103,8 +103,8 @@ uno de cero.
 **Se puede, con «Recibir mercadería»:** «Recibir» contra él, si espera mercadería (pantalla 5).
 
 **Teclado (computadora):** letras fijas para sumar un producto, para mandar por WhatsApp y para
-recibir; ↑ ↓ recorren los renglones; Enter lleva a la cantidad. En el «…» de cada renglón,
-quitarlo; en el «…» del pedido, el PDF, borrar el borrador, cancelarlo y cerrarlo como incompleto.
+recibir; ↑ ↓ recorren los renglones; Enter lleva a la cantidad. En «Otras cosas» de cada renglón,
+quitarlo; en «Otras cosas» del pedido, el PDF, borrar el borrador, cancelarlo y cerrarlo como incompleto.
 
 ## 4. Depósito → Recibir
 
@@ -132,7 +132,7 @@ pedido y a mano, y las recepciones propias sin mandar; lo demás, gris (sección
 **Vacía:** dice que todavía no se recibió nada, con «Recibir mercadería».
 
 **Teclado (computadora):** letras fijas para recibir y para el buscador; ↑ ↓ recorren; Enter abre.
-En el «…» de una recepción a medio cargar, descartarla.
+En «Otras cosas» de una recepción a medio cargar, descartarla.
 
 ## 5. Recibir mercadería
 
@@ -188,8 +188,8 @@ y que sale sola al volver la conexión (R11.2).
 
 **Teclado (computadora):** letras fijas para la foto, para sumar un renglón, para sumar uno «sin
 producto», para escanear (Alt + E) y para confirmar; ↑ ↓ recorren los renglones; Enter pasa de la
-cantidad al renglón siguiente. En el «…» de cada renglón, quitarlo, elegir el producto o dejarlo
-«sin producto», el pedido de cliente al que va y el sector; en el «…» de la pantalla,
+cantidad al renglón siguiente. En «Otras cosas» de cada renglón, quitarlo, elegir el producto o dejarlo
+«sin producto», el pedido de cliente al que va y el sector; en «Otras cosas» de la pantalla,
 descartarla.
 
 ## 6. La compra
@@ -241,7 +241,7 @@ proveedores» se ven los proveedores con sus datos de contacto y los importes ta
 **Vacía:** dice que no se le debe nada a nadie.
 
 **Teclado (computadora):** letras fijas para el buscador y para «Facturas»; ↑ ↓ recorren; Enter
-abre. La planilla para el contador, en el «…» de la pantalla.
+abre. La planilla para el contador, en «Otras cosas» de la pantalla.
 
 ## 8. El proveedor: deuda, facturas y pagos
 
@@ -277,8 +277,8 @@ Lo que se le debe y se le pagó a un proveedor. Sus datos, cómo cobra y sus lis
 - **Cambiar el plazo de pago,** con «Administrar proveedores», con «Deshacer» (R8.2).
 
 **Teclado (computadora):** letras fijas para anotar un pago, para la nota de crédito y para cada
-parte; ↑ ↓ recorren; Enter abre la compra de la factura elegida. En el «…» de cada pago o nota de
-crédito, anularlo; en el «…» de la ficha, cambiar el plazo de pago.
+parte; ↑ ↓ recorren; Enter abre la compra de la factura elegida. En «Otras cosas» de cada pago o nota de
+crédito, anularlo; en «Otras cosas» de la ficha, cambiar el plazo de pago.
 
 ## Lo que se agrega a otras pantallas
 

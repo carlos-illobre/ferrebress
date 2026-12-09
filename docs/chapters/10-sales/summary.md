@@ -62,7 +62,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **No reserva stock:** avisa si al convertirlo no alcanza.
 - **La lista de presupuestos** muestra su estado (vigente, vencido, convertido) y se busca por
   cliente, producto o número; en la computadora, los estados son pastillas que filtran, y el filtro
-  se repite en el «…».
+  se repite en «Otras cosas».
 
 ### El comprobante por WhatsApp o PDF
 
@@ -87,7 +87,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Otro día,** con «Ver ventas de otros días»: de una lista de los últimos 7 días, o con «Elegir
   fecha».
 - **En la computadora,** tres letras fijas: B (buscar), F (factura) y C (cambiar o devolver); el
-  resto, en el «…» de la venta.
+  resto, en «Otras cosas» de la venta.
 - **Cada venta muestra** la hora, quién cobró, el cliente, los medios de pago con sus importes, los
   renglones, el estado de la factura (emitida, pendiente, rechazada) y sus cambios, devoluciones y
   correcciones.
@@ -116,7 +116,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Buscar con una foto** (07) está también en Vender, al lado de la caja de búsqueda, solo en el
   celular.
 - **Vender en el celular:** a la vista, el cliente, el buscador, «Escanear» y «Cobrar»; todo lo demás,
-  en el «…».
+  en «Otras cosas».
 - **Lo que no está en el catálogo** se vende como ítem libre, con descripción y precio tipeados: no
   mueve stock y queda en una lista para revisar; uno ya revisado vuelve a la lista con «Volver a
   revisar». No se da de alta un producto desde la venta (07).
@@ -271,7 +271,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   Vaciar la venta no anota nada. Se anota también sin conexión.
 - **Lo ve** quien tiene «Ver lo que no se vendió», en Negocio: agrupado por producto o descripción,
   con cuántas veces se pidió, por qué motivo y en qué período; el período y el motivo se ven arriba
-  (en el celular, Hoy, Semana y Mes; el rango, en el «…»). «Juntar con…» une solo descripciones
+  (en el celular, Hoy, Semana y Mes; el rango, en «Otras cosas»). «Juntar con…» une solo descripciones
   libres. Desde ahí un producto se pasa a mano
   a «para comprar» (11), y sale de esa lista cuando entra en un pedido enviado.
 

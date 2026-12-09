@@ -8,7 +8,7 @@ ambiente de pruebas.
 
 ## 1. El marco y el menú
 
-- **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra. En el celular el menú de abajo tiene cinco partes, como piden las guías de los teléfonos: Caja va como pestaña de Vender (Vender · Ventas del día · Presupuestos · Pedidos de clientes · Caja), y Cierres está dentro de Caja.
+- **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra. En el celular el menú de abajo tiene cinco partes, como piden las guías de los teléfonos: Caja va como pestaña de Vender, fija al lado de la pestaña Vender (Vender · Caja · Ventas del día · Presupuestos · Pedidos de clientes), y Cierres está dentro de Caja. Caja no va nunca a «Más» (R1.11), aunque no entren las demás pestañas: es la que más se usa después de vender.
   En la computadora va a la izquierda; en el celular, abajo. Dónde va el menú no es una regla que
   limite al director de arte: es la elección de hoy.
 - **R1.2** Cada parte tiene sus pestañas (el submenú):
@@ -30,7 +30,8 @@ ambiente de pruebas.
   abre la lista de las que faltan, en el mismo orden. Si la pestaña abierta es una de las de «Más»,
   la tira lo dice en «Más»: su nombre y, si las escondidas tienen algo que mirar, su número, separado
   por una raya fina. Si entran todas, no hay «Más». No cambia qué pestañas hay ni su orden:
-  solo dónde se ven.
+  solo dónde se ven. Caja, en el celular, siempre está en la tira, al lado de Vender (R1.1): a
+  «Más» van las otras.
 - **R1.9** **Un número al lado de una parte o de una opción** dice cuánto hay ahí para mirar, y lo
   define el capítulo de esa opción: las sugerencias pendientes en Duplicados (07 · R11.1), los
   productos con stock bajo en Depósito (09 · R8.3), las facturas vencidas en Negocio y en
@@ -58,15 +59,15 @@ ambiente de pruebas.
 - **R1.5** La aplicación es una sola para la computadora y el celular: la misma funcionalidad, con
   otra disposición. Se adapta a cualquier tamaño de pantalla, o al menos a los más
   comunes.
-- **R1.12** **Un solo botón azul por pantalla:** el de su acción principal (R2.6), para que se vea
-  de un vistazo qué se hace ahí. En una lista con un botón por renglón, como Para comprar en el
-  celular (11), va en azul solo el del primer renglón; los de los demás renglones, como cualquier
-  otro botón. Lo que se abre encima (una hoja, un aviso) es otra pantalla y tiene el suyo.
+- **R1.12** **Una sola acción principal por pantalla, la que más se destaca** (R2.6), para que se
+  vea de un vistazo qué se hace ahí. En una lista con una acción por renglón, como Para comprar en el
+  celular (11), se destaca solo la del primer renglón; las de los demás renglones, como cualquier
+  otra acción. Lo que se abre encima (una hoja, un aviso) es otra pantalla y tiene la suya.
 
 ## 2. El teclado
 
 Vale solo en la computadora: en el celular no hay atajos ni marca. La navegación (las flechas,
-Enter y Esc: R2.1 a R2.7; el menú: R2.13; y el «…»: R2.14 y R2.15) tiene las mismas reglas en toda
+Enter y Esc: R2.1 a R2.7; el menú: R2.13; y «Otras cosas»: R2.14 y R2.15) tiene las mismas reglas en toda
 la aplicación, y Carlos las va ajustando al usarla; las letras fijas (R2.8 a R2.11) son de cada
 pantalla.
 
@@ -89,15 +90,15 @@ pantalla.
 - **R2.8** **Pocas letras fijas por pantalla.** Cada pantalla tiene **como mucho 8 letras fijas**:
   Alt más una tecla, solo para sus acciones principales, las que se hacen muchas veces por día
   atendiendo (buscar, escanear, agregar, la cantidad, el precio, cobrar, guardar). Todo lo demás
-  está en un «…» (R2.14): el del renglón, el de la ficha o el de la pantalla.
+  está en un menú «Otras cosas» (R2.14): el del renglón, el de la ficha o el de la pantalla.
   - **Por qué 8:** las letras fijas sirven si se aprenden usándolas, sin tabla ni manual, y de una
     pantalla se retienen de memoria unas siete u ocho teclas, no veinte ni treinta. Con Alt
     apretado, ocho letras se leen de un vistazo; treinta tapan la pantalla. Y lo que se repite
     atendiendo, en cualquier pantalla del mostrador, entra en ocho: lo que queda afuera se usa poco
-    por día, y para eso alcanza con buscarlo en el «…».
+    por día, y para eso alcanza con buscarlo en «Otras cosas».
   - **Qué cuenta:** toda tecla propia de la pantalla, con Alt o sola (como «/» para buscar), salvo
     la navegación (R2.1 a R2.7), las que valen igual en toda la aplicación (Alt 0, R2.13; Alt + .,
-    R2.14; la que abre «Avisar», 12 · pantalla 2), las letras de adentro de un «…» (R2.15) y las de
+    R2.14; la que abre «Avisar», 12 · pantalla 2), las letras de adentro de un menú «Otras cosas» (R2.15) y las de
     editar texto. Una fila de teclas que hacen lo mismo con distinto número, como Alt + 1 a 5, cuenta como una sola. Lo que
     se ve junto, como la lista con la ficha al lado, es una sola pantalla y suma junto. Una hoja o
     un aviso que se abre encima es otra pantalla, con su propio tope. Tampoco cuentan las letras
@@ -110,9 +111,9 @@ pantalla.
     sus propias teclas, y su botón de Google no tiene letra porque lo dibuja Google en su propio
     marco (01 · R2.1); el menú tiene las suyas (R2.13).
 - **R2.9** Las letras fijas se ven sobre sus botones solo mientras Alt está apretado; al soltarlo,
-  desaparecen. Mientras Alt está apretado, el «…» que abriría Alt + . muestra el punto.
+  desaparecen. Mientras Alt está apretado, el «Otras cosas» que abriría Alt + . muestra el punto.
 - **R2.10** Una letra fija vale solo en la pantalla que se ve (y en lo que está encima, si hay algo
-  abierto); las de un «…», solo mientras está abierto. Dos pantallas pueden usar la misma letra
+  abierto); las de un menú «Otras cosas», solo mientras está abierto. Dos pantallas pueden usar la misma letra
   para cosas distintas.
 - **R2.11** Las letras fijas y Alt + . no pisan los atajos del navegador que una página no puede
   cambiar, ni los de editar texto.
@@ -122,31 +123,34 @@ pantalla.
   se abre desde él (Más, tu sesión, lo pendiente), cada opción se elige con su letra sola, sin Alt,
   y las letras se ven sobre cada opción mientras la marca está ahí. Con Alt, las letras son todas de la pantalla que se ve: las del menú no las
   pisan.
-- **R2.14** **El «…».** Las acciones de un renglón que no tienen letra fija están en el «…» de ese
-  renglón, al final de él. Las de una ficha o un panel que no es un renglón (la ficha del producto,
-  la del cliente), en el «…» de la ficha. Las que no son de un renglón ni de una ficha (un filtro,
-  «Actualizar», dar de alta), en el «…» de la pantalla. **Alt + .** (el punto, por los tres puntos)
+- **R2.14** **«Otras cosas»** es el menú de las acciones que no tienen letra fija. Las de un
+  renglón están en «Otras cosas» de ese renglón, al final de él. Las de una ficha o un panel que no es un renglón (la ficha del producto,
+  la del cliente), en «Otras cosas» de la ficha. Las que no son de un renglón ni de una ficha (un filtro,
+  «Actualizar», dar de alta), en «Otras cosas» de la pantalla. **Alt + .**
   lo abre, con la misma tecla en toda la aplicación: el del renglón marcado; sin renglón marcado, o
-  si el renglón no tiene «…», el de la ficha que se ve; sin ficha, el de la pantalla. Si la ficha
+  si el renglón no tiene «Otras cosas», el de la ficha que se ve; sin ficha, el de la pantalla. Si la ficha
   muestra el renglón marcado (la lista con la ficha al lado), los dos son uno solo: el de la ficha.
-  Un «…» con muchas acciones las ordena en grupos, cada uno con su título.
+  Un menú «Otras cosas» con muchas acciones las ordena en grupos, cada uno con su título.
   Abre aunque el cursor esté en una caja de texto, sin escribir nada en ella, así se usa sin soltar
   el buscador. Con el mouse, se abre tocándolo.
-- **R2.15** **Adentro del «…».** Se abre al lado de lo que lo abrió, con la primera opción marcada:
+- **R2.15** **Adentro de «Otras cosas».** Se abre al lado de lo que lo abrió, con la primera opción marcada:
   ↑ y ↓ recorren las opciones, Enter elige la marcada y Esc lo cierra sin hacer nada, con la marca
   de vuelta donde estaba. Cada opción tiene además su letra sola, sin Alt, como el menú (R2.13): de
-  preferencia, una letra de su nombre, distinta de las demás del mismo «…»; las letras se ven sobre
+  preferencia, una letra de su nombre, distinta de las demás del mismo menú; las letras se ven sobre
   cada opción mientras está abierto. Mientras está abierto valen solo sus letras, las flechas, Enter
-  y Esc, y tocar afuera lo cierra. Elegir una opción cierra el «…» y hace lo mismo que su botón, con
+  y Esc, y tocar afuera lo cierra. Elegir una opción cierra «Otras cosas» y hace lo mismo que su botón, con
   sus mismas reglas: su permiso, si se apaga sin conexión y si pide confirmar. Las opciones van
   siempre en el mismo orden, las más usadas arriba.
 
 ## 3. Los textos
 
 - **R3.1** Cada texto de una pantalla tiene dos formas: la **larga**, que explica cómo funciona, y la
-  **corta**, que solo identifica, para quien ya sabe usarla.
+  **corta**, que solo identifica, para quien ya sabe usarla. La larga puede faltar donde alcanza con
+  la corta (R3.4).
 - **R3.2** La computadora usa la larga. El celular, y cualquier pantalla angosta (por debajo del
   ancho en que cambia la disposición), usa la corta.
+- **R3.4** En la computadora, si lo que se ve se explica solo, alcanza con una línea corta debajo:
+  el texto largo no es obligatorio.
 - **R3.3** Todo en castellano, con las palabras del mostrador y el rol, no la persona.
 
 ## 4. La conexión
@@ -155,8 +159,8 @@ pantalla.
   por enviar» o «Enviando…». Se pone en rojo cuando algo lleva sin mandarse más horas que las que
   fija Administración, y dice que hay que buscar internet (15 · R10.3). En la computadora está siempre a la vista, en el marco, al lado del indicador del vínculo con el
   celular (03 · R4.1). En el celular va
-  debajo del título de cada pantalla, que empieza arriba de todo (el celular no tiene cabecera con el
-  logotipo ni la persona: la persona y «Salir» están en Más), al lado del indicador del vínculo, y
+  en la cabecera de cada pantalla (sin el logotipo ni la persona: la persona y «Salir» están en
+  Más), al lado del indicador del vínculo, y
   **solo cuando no está todo en línea**: con todo enviado, ahí se ve solo el indicador del vínculo. Sin
   nada del vínculo que mostrar, la luz está sola, en su lugar.
 - **R4.2** Al tocarla, muestra el detalle de lo que está por enviar: qué es, de cuándo y quién lo
@@ -212,7 +216,7 @@ pantalla.
   pantalla es lo que le da contexto a quien lee (un ícono solo no le dice nada). Cada tarea se
   titula con la pregunta que contesta, para orientar a quien lee: «¿Cómo se autoriza a un
   usuario?». Las capturas y los clips se sacan sin
-  el marco ni el cartel del ambiente de pruebas, y con datos de una cuenta de demostración. Lo que
+  la cinta ni el cartel del ambiente de pruebas, y con datos de una cuenta de demostración. Lo que
   el manual señala en una captura se marca con un aro (en un botón o una opción de un menú con ícono, sobre el ícono; un interruptor, sobre él), y su nombre va al costado, unido al aro por
   una línea; el aro, la línea y el nombre van en un azul propio del manual, que la aplicación no
   usa, para que no se confundan con la pantalla; se lee entero aunque salga de la captura. Un clip
@@ -288,18 +292,18 @@ pantalla.
 
 ## 10. El ambiente de pruebas
 
-- **R10.1** En el ambiente de pruebas, toda pantalla tiene un marco magenta fijo y el cartel
-  «Ambiente de prueba · nada de esto es real». Producción no tiene nada de eso.
-- **R10.2** El marco y el cartel no siguen el lenguaje visual: son iguales sea cual sea el diseño de
+- **R10.1** En el ambiente de pruebas, toda pantalla tiene fija una cinta de obra amarilla y negra
+  y el cartel «Ambiente de prueba · nada de esto es real». Producción no tiene nada de eso.
+- **R10.2** La cinta y el cartel no siguen el lenguaje visual: son iguales sea cual sea el diseño de
   las pantallas.
 
 ## Escenarios
 
 ### El marco y el menú
 
-- **E01** **Dado** que la aplicación se abre, **cuando** carga, **entonces** muestra el menú con
-  Vender · Catálogo · Depósito · Negocio · Más, a la izquierda en la computadora y abajo en el
-  celular, y abre la primera opción que exista.
+- **E01** **Dado** que la aplicación se abre, **cuando** carga, **entonces** muestra el menú de R1.1:
+  Vender · Caja · Catálogo · Depósito · Negocio · Más en la computadora, y en el celular las cinco
+  partes de abajo, con Caja como pestaña de Vender, y abre la primera opción que exista.
 - **E01b** **Dado** una persona que puede usar todo, **cuando** abre cada parte, **entonces** ve
   sus pestañas en el orden de R1.2: en Vender, Vender · Ventas del día · Presupuestos · Pedidos de
   clientes; en Depósito, Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir ·
@@ -326,8 +330,12 @@ pantalla.
 - **E59** **Dado** quien puede revisar las anomalías y atender mejoras y errores, con 2 anomalías
   abiertas y 3 avisos nuevos, **cuando** mira el menú, **entonces** Más lleva un 2; al abrir Más,
   Administración lleva un 2 y Mejoras y errores, un 3.
-- **E60** **Dado** Para comprar en el celular, con un botón en cada renglón, **cuando** se la mira,
-  **entonces** solo el botón del primer renglón es azul, y no hay otro botón azul en la pantalla.
+- **E60** **Dado** Para comprar en el celular, con una acción en cada renglón, **cuando** se la mira,
+  **entonces** se destaca solo la del primer renglón, y ninguna otra acción de la pantalla se
+  destaca como ella.
+- **E61** **Dado** Vender en un celular de 390 px, donde no entran todas sus pestañas, **cuando**
+  se abre, **entonces** la tira muestra Vender y Caja, una al lado de la otra, y lo que no entra
+  de las demás va a «Más»; Caja no está nunca en «Más».
 - **E04** **Dado** una pantalla de 1366 px, una de 1920 px, una de 390 px y una de 768 px de ancho,
   **cuando** se abre la aplicación en cada una, **entonces** todo se ve entero, sin desplazarse hacia
   el costado.
@@ -349,22 +357,22 @@ pantalla.
 - **E10** **Dado** un renglón marcado, **cuando** se toca Enter, **entonces** se abre o se activa ese
   renglón. Sin nada marcado, Enter en la caja principal hace la acción principal de la pantalla.
 - **E11** **Dado** cualquier pantalla, **cuando** se mantiene apretado Alt, **entonces** se ven las
-  letras fijas sobre sus botones y el punto sobre el «…» que abriría Alt + .; al soltar Alt,
+  letras fijas sobre sus botones y el punto sobre el «Otras cosas» que abriría Alt + .; al soltar Alt,
   desaparecen.
 - **E12** **Dado** Alt apretado, **cuando** se toca una letra fija, **entonces** se hace lo mismo que
   al tocar su botón.
 - **E12b** **Dado** cualquier pantalla de la aplicación, **cuando** se cuentan sus teclas propias
   (R2.8), sumando la ficha que se ve al lado, **entonces** no pasan de ocho.
-- **E12c** **Dado** un renglón marcado que tiene «…», **cuando** se toca Alt + ., **entonces** se abre
-  su «…» con la primera opción marcada y la letra de cada opción a la vista; ↑ y ↓ recorren las
-  opciones, y Enter hace la marcada y cierra el «…».
-- **E12d** **Dado** un «…» abierto, **cuando** se toca la letra de una opción, sin Alt, **entonces** se
+- **E12c** **Dado** un renglón marcado que tiene «Otras cosas», **cuando** se toca Alt + ., **entonces** se abre
+  su menú «Otras cosas» con la primera opción marcada y la letra de cada opción a la vista; ↑ y ↓ recorren las
+  opciones, y Enter hace la marcada y cierra «Otras cosas».
+- **E12d** **Dado** un menú «Otras cosas» abierto, **cuando** se toca la letra de una opción, sin Alt, **entonces** se
   hace esa opción; **y cuando** se toca Esc, se cierra sin hacer nada y la marca vuelve a donde
   estaba.
 - **E12e** **Dado** el cursor en el buscador con «mecha» escrito y un renglón marcado, **cuando** se
-  toca Alt + ., **entonces** se abre el «…» de ese renglón y el buscador sigue diciendo «mecha».
+  toca Alt + ., **entonces** se abre «Otras cosas» de ese renglón y el buscador sigue diciendo «mecha».
 - **E12f** **Dado** una pantalla con una ficha y ningún renglón marcado, **cuando** se toca Alt + .,
-  **entonces** se abre el «…» de la ficha; **dado** una sin ficha, se abre el de la pantalla.
+  **entonces** se abre «Otras cosas» de la ficha; **dado** una sin ficha, se abre el de la pantalla.
 - **E13** **Dado** dos pantallas que usan la misma tecla, **cuando** se la usa en una, **entonces**
   hace solo lo de esa pantalla.
 - **E14** **Dado** una hoja abierta encima de la pantalla, **cuando** se toca Esc, **entonces** se
@@ -383,8 +391,11 @@ pantalla.
 
 ### Los textos
 
-- **E18** **Dado** un mismo botón, **cuando** se lo ve en la computadora y en el celular, **entonces**
-  en la computadora tiene el texto largo y en el celular el corto, y los dos dicen lo mismo.
+- **E18** **Dado** un mismo botón que no se explica solo, **cuando** se lo ve en la computadora y en
+  el celular, **entonces** en la computadora tiene el texto largo y en el celular el corto, y los
+  dos dicen lo mismo.
+- **E62** **Dado** en la computadora una pantalla cuyo contenido se explica solo, **cuando** se la
+  mira, **entonces** puede llevar solo una línea corta debajo, sin el texto largo.
 - **E19** **Dado** la computadora con la ventana angosta, **cuando** el ancho baja del corte de la
   disposición, **entonces** se usan los textos cortos.
 
@@ -496,8 +507,8 @@ pantalla.
 ### El ambiente de pruebas
 
 - **E51** **Dado** el ambiente de pruebas, **cuando** se abre cualquier pantalla, **entonces** se ven
-  el marco magenta fijo y el cartel «Ambiente de prueba · nada de esto es real».
-- **E52** **Dado** producción, **cuando** se abre cualquier pantalla, **entonces** no hay marco ni
+  la cinta de obra amarilla y negra fija y el cartel «Ambiente de prueba · nada de esto es real».
+- **E52** **Dado** producción, **cuando** se abre cualquier pantalla, **entonces** no hay cinta ni
   cartel.
 
 ### Seguridad

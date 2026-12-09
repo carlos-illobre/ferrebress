@@ -204,7 +204,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   Mientras la aplicación está abierta, una imagen ya vista no se vuelve a bajar; no se guardan en el
   dispositivo.
 - **R8.10** **Un producto dado de baja** se puede fotografiar igual (R1.6).
-- **R8.11** **Con el teclado (computadora):** «Foto», en el «…» de la ficha (00 · R2.14), lleva a la
+- **R8.11** **Con el teclado (computadora):** «Foto», en «Otras cosas» de la ficha (00 · R2.14), lleva a la
   foto, Enter elige un archivo, y con un producto elegido Ctrl + V pega como su foto una imagen
   copiada (un texto copiado se pega como siempre, donde está el cursor). «Sacar con el celular» está
   al lado de «Elegir un archivo»: se llega con «Foto» y Tab, sin opción propia.
@@ -641,7 +641,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   producto que muestran, **entonces** la computadora la ve sin hacer nada.
 - **E69** **Dado** un cambio de foto, **cuando** se abre Quién hizo qué, **entonces** dice quién, qué
   producto y si la puso, la cambió o la sacó.
-- **E70** **Dado** la ficha en la computadora, **cuando** se elige «Foto» en su «…» y se aprieta
+- **E70** **Dado** la ficha en la computadora, **cuando** se elige «Foto» en su menú «Otras cosas» y se aprieta
   Enter, **entonces** se abre para elegir un archivo; **y cuando** se toca la foto, se ve a pantalla completa y Esc la
   cierra.
 

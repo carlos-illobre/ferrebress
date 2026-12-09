@@ -60,7 +60,7 @@ La versión vigente de un proceso, para leerla. Se llega desde la pantalla 1.
   al cambiarlos con «Deshacer» (R2.3), y borrar el proceso, con confirmación (R2.4).
 
 **Teclado (computadora):** las flechas recorren el dibujo siguiendo sus flechas; letras fijas para
-bajar y para dibujar; + y − agrandan y achican. En el «…» de la pantalla, cambiar el nombre y para
+bajar y para dibujar; + y − agrandan y achican. En «Otras cosas» de la pantalla, cambiar el nombre y para
 qué es, y borrar el proceso.
 
 ## 3. El editor
@@ -106,9 +106,9 @@ con «Reintentar» (R4.3); otra persona cambió el borrador, con quién y el bor
 
 **Teclado (computadora):** las flechas recorren el dibujo siguiendo sus flechas; Enter cambia lo
 elegido; letras fijas para agregar un paso, para agregar una decisión, para borrar y para publicar;
-↑ ↓ con Alt mueven lo elegido; los de siempre para deshacer y rehacer. En el «…» de lo elegido,
+↑ ↓ con Alt mueven lo elegido; los de siempre para deshacer y rehacer. En «Otras cosas» de lo elegido,
 cambiar quién lo hace, las respuestas de una decisión (agregar, cambiar y quitar) y a dónde va una
-flecha; en el «…» de la pantalla, ver la vigente, «Descartar el borrador» (o borrar el proceso),
+flecha; en «Otras cosas» de la pantalla, ver la vigente, «Descartar el borrador» (o borrar el proceso),
 bajar el borrador y, en un proceso del sistema adaptado, «Ver el que trae la aplicación».
 
 ## 4. Lo que se agrega a otras pantallas

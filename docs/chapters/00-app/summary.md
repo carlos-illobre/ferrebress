@@ -6,25 +6,27 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 
 ## Cada regla en una línea
 
-- **Marco:** menú Vender · Catálogo · Depósito · Negocio · Más, con pestañas por parte (Vender:
-  Vender · Ventas del día · Presupuestos · Pedidos de clientes; Catálogo: Productos · Listas · Duplicados · Ítems
+- **Marco:** menú Vender · Caja · Catálogo · Depósito · Negocio · Más, con pestañas por parte (Vender:
+  Vender · Ventas del día · Presupuestos · Pedidos de clientes; Caja: Caja · Cierres; Catálogo: Productos · Listas · Duplicados · Ítems
   libres; Depósito: Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir · Conteos; Negocio: Resumen ·
   Ventas · Compras · Inventario · Gastos · Para el contador · Clientes · Proveedores · Lo que
-  no se vendió); en el celular, las pestañas que no entran van a un «Más» al final de la tira; lo
+  no se vendió); en el celular, Caja es una pestaña de Vender, fija al lado de Vender, y las
+  pestañas que no entran van a un «Más» al final de la tira, nunca Caja; lo
   que falta dice «Pronto»; siempre abre en la primera opción y no recuerda nada;
   un número al lado de una opción dice cuánto hay para mirar (el de Más, solo lo que pide hacer algo;
-  Mejoras y errores lleva el suyo sin sumarse); un solo botón azul por pantalla (en una lista con un
-  botón por renglón, solo el del primero); el menú de la persona tiene «Avisar» y «Salir» (R1).
+  Mejoras y errores lleva el suyo sin sumarse); una sola acción principal por pantalla, la que más se
+  destaca (en una lista con una acción por renglón, solo la del primero); el menú de la persona tiene «Avisar» y «Salir» (R1).
 - **Una sola aplicación** que se adapta a cualquier pantalla (R1.5).
 - **Teclado (solo computadora):** cursor con Tab, marca con las flechas; ← → pestañas y menú, ↑ ↓
   menú y listas; Enter activa, Esc cierra; como mucho 8 letras fijas por pantalla (Alt + letra),
   solo para las acciones principales, visibles solo mientras Alt está apretado y válidas solo en la
-  pantalla que se ve; lo demás, en el «…» del renglón, de la ficha o de la pantalla, que se abre con
+  pantalla que se ve; lo demás, en «Otras cosas» del renglón, de la ficha o de la pantalla, que se abre con
   Alt + ., se recorre con ↑ ↓, se elige con Enter o con la letra de cada opción y se cierra con Esc;
   las letras solas de una lista a la que lleva una letra fija (los grupos de Administración) no
   cuentan en las 8 (R2).
 - **Celular:** el cursor nunca arranca en una caja de texto (R2.12).
-- **Textos:** largo en la computadora, corto en el celular y en pantallas angostas (R3).
+- **Textos:** largo en la computadora, corto en el celular y en pantallas angostas; en la
+  computadora, lo que se explica solo puede llevar solo una línea corta debajo (R3).
 - **Conexión:** una luz con tres estados y el detalle de lo pendiente (en el celular, solo cuando no está todo en línea), en rojo si algo lleva
   demasiado sin mandarse; sin conexión, lo que no anda se pone gris (se lee, no se toca) y solo deja
   salir y avisar; sin consultas propias (R4).
@@ -40,7 +42,7 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
   servidor en la zona del negocio, igual para todos; cada persona elige solo el formato de la hora (R8).
 - **Si algo falla:** «Algo salió mal» con un botón para avisarlo, con la captura tapada y los últimos
   pasos; el aviso va a Mejoras y errores (12) y, sin mandar, no se borra al salir (R9).
-- **Ambiente de pruebas:** marco magenta fijo y cartel (R10).
+- **Ambiente de pruebas:** cinta de obra amarilla y negra fija y cartel (R10).
 
 ## Lo que falta decidir
 

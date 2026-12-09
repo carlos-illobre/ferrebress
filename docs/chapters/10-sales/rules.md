@@ -41,7 +41,7 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   de Números del negocio (14); **cuánto hay y los fallados,** de Stock (09); **«Para comprar» y
   recibir la mercadería,** de Compras (11); **lo que se guarda en el dispositivo y cómo se manda,** de
   Sin conexión (15). Acá se dice solo lo que hace la venta con cada uno.
-- **Qué acciones llevan letra fija y qué va en cada «…»** lo dicen las pantallas
+- **Qué acciones llevan letra fija y qué va en cada menú «Otras cosas»** lo dicen las pantallas
   ([screens.md](screens.md)); qué letra lleva cada una se define con la maqueta (etapa 2), con las
   reglas del teclado de siempre (00 · R2).
 

@@ -137,7 +137,7 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
   primero los que tienen «Me frena el trabajo» y no están terminados, y después del más nuevo al
   más viejo. Se filtra por tipo, por estado, por persona y por «Me frena el trabajo», y los
   filtros se combinan. De arranque no muestra los «Resuelto», los «No se hace» ni los unidos a
-  otro. En el celular, los filtros van en el «…» de la pantalla (00 · R2.14) y a la vista quedan los
+  otro. En el celular, los filtros van en «Otras cosas» de la pantalla (00 · R2.14) y a la vista quedan los
   tres números de arriba (los «Nuevo», los que frenan el trabajo y los que tienen un mensaje sin
   abrir), que filtran al tocarlos, como en la computadora.
 - **R6.3** **Los estados:**
@@ -355,7 +355,7 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
 - **E52** **Dado** «Todos», **cuando** se filtra por «Algo anda mal», «Visto» y una persona,
   **entonces** quedan solo los avisos que cumplen las tres cosas.
 - **E68** **Dado** «Todos» en el celular, **cuando** se abre, **entonces** se ven los tres números de
-  arriba y no los filtros; **cuando** se abre el «…» de la pantalla y se filtra por «Visto»,
+  arriba y no los filtros; **cuando** se abre «Otras cosas» de la pantalla y se filtra por «Visto»,
   **entonces** quedan solo esos, y los números siguen a la vista.
 - **E53** **Dado** quien atiende, **cuando** intenta por fuera de la pantalla cambiar el texto de un
   aviso ajeno, **entonces** el servidor lo rechaza.

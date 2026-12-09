@@ -31,7 +31,7 @@ reglas y pantallas aprobadas (etapa 1).
   espera a un lector y queda una anomalía; se ven y se desactivan en Administración → Lectores; un
   lector nuevo vale desde la planilla siguiente, sin reiniciar nada, y corre encerrado, con un tope por
   bloque; los de un programador llegan sin proveedor y quedan asociados al primero cuya lista se
-  aplica, o al que se les elija en el «…» del lector, en Lectores (R5).
+  aplica, o al que se les elija en «Otras cosas» del lector, en Lectores (R5).
 - **Ver qué cambia y aplicar:** nada se guarda hasta aplicar; el resumen y el detalle con el costo
   anterior y el nuevo; aparte, los costos que cambian más que un porcentaje; aplicar dice lo que va a
   pasar y avisa si da de baja demasiado; todo o nada; no se aplica dos veces ni se deshace; una lista

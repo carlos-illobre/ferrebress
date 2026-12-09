@@ -57,7 +57,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   cierres de caja» (R8.2). Sin «Ver los cierres de caja» se ven solo los retiros, los gastos y los
   ingresos de la caja abierta, que es lo que hace falta para anotarlos y corregirlos: no se ven las
   ventas, los cobros ni ningún total, para que quien después cuenta no pueda sacar la cuenta de lo
-  esperado.
+  esperado. En el lugar de los totales, el cajón se ve tapado, con un texto que dice quién lo puede
+  ver: quien tiene «Ver los cierres de caja».
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
   qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
   Tampoco entrega lo esperado ni el historial a quien no tiene «Ver los cierres de caja».
@@ -272,7 +273,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R9.7** **Todo va en números y tablas, con un solo gráfico por pantalla:** en «Cómo va el
   negocio», el de Resumen (R10.4). Las barras finas que muestran el reparto dentro de una tabla (por
   ejemplo, la parte de cada medio de pago) no cuentan como gráfico: son parte de la tabla, que
-  sigue diciendo sus números. Cada número se abre en su detalle y dice de dónde sale (00 · R8.1).
+  sigue diciendo sus números. Un dibujo sin escala, como la balanza o los billetes del cajón,
+  tampoco cuenta como gráfico. Cada número se abre en su detalle y dice de dónde sale (00 · R8.1).
 - **R9.8** **Cada tabla se baja como planilla,** con el mismo permiso con que se ve y con los mismos
   números que se están viendo: el período y los filtros elegidos. Se baja en el dispositivo que la
   pidió.
@@ -462,7 +464,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   dice qué permiso falta.
 - **E02** **Dado** una persona con «Mover dinero de la caja» y sin «Ver los cierres de caja»,
   **cuando** abre la caja, **entonces** ve los retiros, los gastos y los ingresos de la caja
-  abierta, y no ve ventas, cobros, lo esperado ni la pestaña «Cierres».
+  abierta, y no ve ventas, cobros, lo esperado ni la pestaña «Cierres»: el cajón está tapado y
+  dice que lo ve quien tiene «Ver los cierres de caja».
 - **E03** **Dado** E02, **cuando** pide por fuera de la pantalla lo esperado o el historial,
   **entonces** el servidor no se los da y queda el intento rechazado en Quién hizo qué.
 - **E04** **Dado** una persona con «Ver los cierres de caja», **cuando** abre la caja, **entonces**
@@ -727,6 +730,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E80** **Dado** el período «este mes», **cuando** se abre Resumen con «Ver la ganancia»,
   **entonces** el gráfico muestra las ventas y la ganancia por día, contra el mes anterior, y es el
   único gráfico.
+- **E140** **Dado** una pantalla de «Cómo va el negocio» con su gráfico y un dibujo sin escala (una
+  balanza, unos billetes), **cuando** se cuentan sus gráficos, **entonces** hay uno solo: el dibujo
+  no cuenta.
 - **E81** **Dado** ventas que subieron 20 % y el efectivo como medio más usado, **cuando** se mira el
   resumen en palabras, **entonces** dice frases como «Este mes se vendieron $ 1.200.000, un 20 % más
   que el mes pasado» y «El medio más usado fue el efectivo».
