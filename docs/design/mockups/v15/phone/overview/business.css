@@ -1,5 +1,5 @@
 /* Cómo va el negocio en el celular (14 · pantallas 7 a 12): lo que comparten las seis pestañas. Lo demás es del kit. */
-:root { --series-sales: #1E8A6A; --series-profit: #C27C12; --series-prev: #CEC8BA; }
+:root { --series-sales: #1E8A6A; --series-profit: #C27C12; }
 
 /* El período: la barra es del kit (FB.periodBar); acá, el mes del contador y la carga */
 .bz-month { display: flex; gap: 8px; align-items: center; }
@@ -148,4 +148,4 @@ button.bz-r:active { background: var(--pressed); }
 .bz-words ul { color: var(--text-2); font-size: 14px; }
 .bz-words li { color: var(--text-2); list-style: disc; }
 /* Modo oscuro */
-html[data-theme="dark"] { --series-sales: #2DBE93; --series-profit: #E3A042; --series-prev: #5A5368; }
+html[data-theme="dark"] { --series-sales: #2DBE93; --series-profit: #E3A042; }

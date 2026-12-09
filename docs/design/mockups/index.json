@@ -1752,6 +1752,18 @@
    ]
   },
   {
+   "id": "v15-palettes",
+   "title": "Las paletas en prueba",
+   "module": "Versión 1.5 · Paletas",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/palettes/index.html"
+    }
+   ]
+  },
+  {
    "id": "v15-sign-in",
    "title": "Entrar",
    "module": "Versión 1.5 · 01 · Entrar",

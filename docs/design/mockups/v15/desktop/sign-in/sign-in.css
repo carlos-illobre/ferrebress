@@ -28,11 +28,11 @@ img { display: block; }
 /* El fondo: dos luces muy suaves, turquesa y violeta, detrás de la tarjeta */
 .glow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
 .glow span { position: absolute; width: 520px; height: 520px; border-radius: 50%; filter: blur(80px); opacity: .5; }
-.glow-a { left: calc(50% - 520px); top: 140px; background: #BDF3F7; }
-.glow-b { left: calc(50% + 20px); top: 40px; background: #E2D6FB; }
+.glow-a { left: calc(50% - 520px); top: 140px; background: color-mix(in srgb, var(--action) 30%, #FFFFFF); }
+.glow-b { left: calc(50% + 20px); top: 40px; background: color-mix(in srgb, var(--pine) 22%, #FFFFFF); }
 html[data-theme="dark"] .glow span { opacity: .13; }
-html[data-theme="dark"] .glow-a { background: #1FC7D4; }
-html[data-theme="dark"] .glow-b { background: #7645D9; }
+html[data-theme="dark"] .glow-a { background: var(--action); }
+html[data-theme="dark"] .glow-b { background: var(--pine); }
 
 /* ---------------- Arriba: el logo, la computadora y el modo ---------------- */
 .top { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 20px 28px 0; }
@@ -96,19 +96,19 @@ html[data-theme="dark"] .theme-ico.moon { opacity: 0; transform: rotate(90deg) s
 .qr-wrap { display: grid; justify-items: center; gap: 8px; margin-top: 20px; }
 .qr {
   position: relative; width: 232px; height: 232px; padding: 14px; border-radius: 24px;
-  background: #FFFFFF; border: 1px solid var(--border); box-shadow: 0 0 0 5px rgba(31, 199, 212, .28);
+  background: #FFFFFF; border: 1px solid var(--border); box-shadow: 0 0 0 5px color-mix(in srgb, var(--action) 28%, transparent);
 }
 html[data-theme="dark"] .qr { border-color: transparent; box-shadow: 0 0 0 6px var(--action-soft); }
 .qr #qr-svg { width: 100%; height: 100%; display: block; transition: opacity 260ms var(--ease); }
 .qr #qr-svg.swap { opacity: 0; }
 .qr-logo { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; padding: 4px; border-radius: 12px; background: #fff; }
 .qr-read, .qr-off { position: absolute; inset: 0; border-radius: 24px; display: grid; place-content: center; justify-items: center; gap: 2px; opacity: 0; transform: scale(.96); transition: opacity 220ms var(--ease), transform 220ms var(--ease); pointer-events: none; }
-.qr-read { background: rgba(255, 255, 255, .94); color: #280D5F; }
-.qr-read .icon-xl { width: 40px; height: 40px; color: #7645D9; margin-bottom: 4px; animation: pulse 1.4s var(--ease) infinite; }
+.qr-read { background: rgba(255, 255, 255, .94); color: var(--qr-ink); }
+.qr-read .icon-xl { width: 40px; height: 40px; color: var(--qr-accent); margin-bottom: 4px; animation: pulse 1.4s var(--ease) infinite; }
 .qr-read b { font: 600 18px/22px var(--font-display); }
-.qr-read small { font-size: 13px; color: #7A6EAA; font-weight: 600; }
+.qr-read small { font-size: 13px; color: var(--qr-muted); font-weight: 600; }
 .qr.read .qr-read { opacity: 1; transform: none; }
-.qr-off { background: rgba(255, 255, 255, .82); color: #7A6EAA; }
+.qr-off { background: rgba(255, 255, 255, .82); color: var(--qr-muted); }
 body[data-net="offline"] .qr-off { opacity: 1; transform: none; }
 body[data-net="offline"] .qr #qr-svg { opacity: .22; }
 @keyframes pulse { 50% { transform: scale(1.08); opacity: .75; } }
@@ -209,10 +209,10 @@ body[data-net="offline"] .manual { color: var(--text-3); pointer-events: none; }
 .key { display: none; position: absolute; right: -6px; top: -8px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--pine); font: 600 12px/18px var(--font-display); text-align: center; box-shadow: var(--shadow-1); }
 body.show-keys .key { display: block; animation: view-in 120ms var(--ease) both; }
 .accounts .key, .picker-cancel .key { position: static; margin-left: auto; }
-.marked { box-shadow: 0 0 0 2px var(--pine), 0 0 0 6px rgba(118, 69, 217, .18) !important; }
+.marked { box-shadow: 0 0 0 2px var(--pine), 0 0 0 6px color-mix(in srgb, var(--pine) 18%, transparent) !important; }
 
 /* ---------------- Google: la ventana para elegir la cuenta (de Google, siempre clara) ---------------- */
-.scrim { position: fixed; inset: 0; z-index: 40; background: rgba(69, 42, 122, .32); opacity: 0; transition: opacity 220ms var(--ease); }
+.scrim { position: fixed; inset: 0; z-index: 40; background: var(--backdrop); opacity: 0; transition: opacity 220ms var(--ease); }
 html[data-theme="dark"] .scrim { background: rgba(0, 0, 0, .6); }
 .scrim.open { opacity: 1; }
 .layer { position: fixed; z-index: 50; opacity: 0; transition: opacity 220ms var(--ease), transform 240ms var(--ease); }

@@ -4,7 +4,7 @@
    business-purchases, inventory, expenses y accountant. */
 
 /* Los dos colores del único gráfico (validados para daltonismo contra el blanco; no son medios de pago) */
-:root { --series-sales: #1E8A6A; --series-profit: #C27C12; --series-prev: #CEC8BA; }
+:root { --series-sales: #1E8A6A; --series-profit: #C27C12; }
 
 .biz { display: grid; gap: 16px; align-content: start; padding-bottom: 24px; }
 .biz.is-loading .biz-body { opacity: .35; transition: opacity var(--time) var(--ease); }
@@ -182,4 +182,4 @@ body.show-keys .tcard.is-chosen { box-shadow: 0 0 0 2px var(--pine-soft), var(--
 .kpi.apart { align-content: start; }
 .kpi .k-label .help-q { margin-left: 2px; }
 /* Modo oscuro: las mismas series, un paso más claras para que se lean sobre lo oscuro */
-html[data-theme="dark"] { --series-sales: #2DBE93; --series-profit: #E3A042; --series-prev: #5A5368; }
+html[data-theme="dark"] { --series-sales: #2DBE93; --series-profit: #E3A042; }

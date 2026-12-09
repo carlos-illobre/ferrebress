@@ -46,7 +46,7 @@
 .up-dock.bad { background: var(--error-soft); color: var(--notice-error); }
 .up-dock .grow { flex: 1; min-width: 0; display: grid; gap: 4px; }
 .up-dock .grow small { font-weight: 600; font-size: 13px; opacity: .85; }
-.up-dock .meter { height: 5px; background: rgba(18, 56, 47, .14); }
+.up-dock .meter { height: 5px; background: color-mix(in srgb, var(--pine) 14%, transparent); }
 .up-card { display: grid; gap: 10px; padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-1); animation: fade-up var(--time) var(--ease) both; }
 .up-card + .up-card { margin-top: 10px; }
 .up-card.is-out { opacity: 0; transform: translateY(6px); transition: opacity var(--time), transform var(--time); }

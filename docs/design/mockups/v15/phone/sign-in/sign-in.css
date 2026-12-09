@@ -7,7 +7,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
-body { margin: 0; background: #2A2E2B; color: var(--ink); font: 500 16px/1.45 var(--font); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow: hidden; }
+body { margin: 0; background: var(--stage); color: var(--ink); font: 500 16px/1.45 var(--font); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow: hidden; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 img { display: block; }
 [hidden] { display: none !important; }
@@ -24,11 +24,11 @@ img { display: block; }
 @media (min-width: 480px) { .ph { box-shadow: 0 0 0 1px rgba(0,0,0,.2), 0 30px 80px rgba(0,0,0,.45); } }
 .glow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .glow span { position: absolute; width: 360px; height: 360px; border-radius: 50%; filter: blur(70px); opacity: .55; }
-.glow-a { left: -160px; top: 120px; background: #BDF3F7; }
-.glow-b { right: -170px; top: 380px; background: #E2D6FB; }
+.glow-a { left: -160px; top: 120px; background: color-mix(in srgb, var(--action) 30%, #FFFFFF); }
+.glow-b { right: -170px; top: 380px; background: color-mix(in srgb, var(--pine) 22%, #FFFFFF); }
 html[data-theme="dark"] .glow span { opacity: .14; }
-html[data-theme="dark"] .glow-a { background: #1FC7D4; }
-html[data-theme="dark"] .glow-b { background: #7645D9; }
+html[data-theme="dark"] .glow-a { background: var(--action); }
+html[data-theme="dark"] .glow-b { background: var(--pine); }
 
 /* Arriba: «Sin conexión» (solo si falta) y el sol/luna */
 .top { position: relative; z-index: 2; flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; height: 60px; padding: 8px 14px 0; }
@@ -104,7 +104,7 @@ html[data-theme="dark"] .g-btn { background: #131314; border-color: #8E918F; col
 .way { display: grid; justify-items: center; gap: 2px; padding: 6px 4px 4px; border-radius: 22px; text-align: center; transition: transform var(--time-micro) var(--ease); }
 .way:active { transform: scale(.96); }
 .way-ico { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 8px; transition: transform var(--time-micro) var(--ease); }
-.finger .way-ico { background: var(--action); color: var(--on-action); box-shadow: var(--shadow-action), 0 8px 20px -10px rgba(31, 199, 212, .9); }
+.finger .way-ico { background: var(--action); color: var(--on-action); box-shadow: var(--shadow-action), 0 8px 20px -10px color-mix(in srgb, var(--action) 90%, transparent); }
 .scan .way-ico { background: var(--surface); color: var(--pine); border: 2px solid var(--pine); }
 .way strong { font: 600 15px/20px var(--font-display); color: var(--ink); white-space: nowrap; }
 .way small { font-size: 13px; line-height: 17px; font-weight: 600; color: var(--text-2); max-width: 160px; }
@@ -130,7 +130,7 @@ html[data-theme="dark"] .notice .help-q { background: rgba(255, 255, 255, .1); }
 .foot { margin: 18px 0 0; text-align: center; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-3); }
 
 /* ---------------- Lo que se abre encima ---------------- */
-.scrim { position: absolute; inset: 0; z-index: 40; background: rgba(69, 42, 122, .32); opacity: 0; transition: opacity 240ms var(--ease); }
+.scrim { position: absolute; inset: 0; z-index: 40; background: var(--backdrop); opacity: 0; transition: opacity 240ms var(--ease); }
 html[data-theme="dark"] .scrim { background: rgba(0, 0, 0, .6); }
 .scrim.open { opacity: 1; }
 .layer { position: absolute; z-index: 50; }
@@ -190,13 +190,13 @@ html[data-theme="dark"] .scrim { background: rgba(0, 0, 0, .6); }
 .camera.open { opacity: 1; }
 .camera-close { position: absolute; top: 14px; left: 14px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .14); }
 .cam-ok { display: grid; justify-items: center; gap: 22px; }
-.camera-frame { position: relative; width: 240px; height: 240px; border-radius: 28px; box-shadow: 0 0 0 3px #1FC7D4, 0 0 0 999px rgba(0, 0, 0, .35); overflow: hidden; background: radial-gradient(circle at 40% 40%, #2B2735, #151319); }
-.scanline { position: absolute; left: 10px; right: 10px; top: 0; height: 2px; background: #1FC7D4; box-shadow: 0 0 12px #1FC7D4; animation: scan 1.6s var(--ease) infinite alternate; }
+.camera-frame { position: relative; width: 240px; height: 240px; border-radius: 28px; box-shadow: 0 0 0 3px var(--action), 0 0 0 999px rgba(0, 0, 0, .35); overflow: hidden; background: radial-gradient(circle at 40% 40%, #2B2735, #151319); }
+.scanline { position: absolute; left: 10px; right: 10px; top: 0; height: 2px; background: var(--action); box-shadow: 0 0 12px var(--action); animation: scan 1.6s var(--ease) infinite alternate; }
 @keyframes scan { to { transform: translateY(236px); } }
 .camera-tip { margin: 0; font: 500 16px/22px var(--font-display); }
 .cam-error { display: none; justify-items: center; text-align: center; padding: 0 28px; gap: 6px; }
-.cam-error p { margin: 0 0 14px; font-size: 16px; line-height: 23px; color: #E2DCF2; }
-.cam-error .btn { width: 220px; background: #2F2B3A; color: #fff; }
+.cam-error p { margin: 0 0 14px; font-size: 16px; line-height: 23px; color: rgba(255, 255, 255, .86); }
+.cam-error .btn { width: 220px; background: rgba(255, 255, 255, .14); color: #fff; }
 .camera.failed .cam-ok { display: none; }
 .camera.failed .cam-error { display: grid; }
 

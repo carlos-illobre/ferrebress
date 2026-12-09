@@ -199,5 +199,5 @@
 .dp-sec-head { display: flex; align-items: center; gap: 8px; }
 .dp-sec-head h2, .dp-sec-head .t-section { margin: 0; }
 /* Modo oscuro */
-html[data-theme="dark"] .dp-selbar .btn { background: rgba(26,16,48,.12); }
-html[data-theme="dark"] .dp-selbar .btn:hover { background: rgba(26,16,48,.2); }
+html[data-theme="dark"] .dp-selbar .btn { background: color-mix(in srgb, var(--on-pine) 12%, transparent); }
+html[data-theme="dark"] .dp-selbar .btn:hover { background: color-mix(in srgb, var(--on-pine) 20%, transparent); }

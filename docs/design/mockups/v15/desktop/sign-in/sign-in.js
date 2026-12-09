@@ -115,7 +115,7 @@
       if (m[r][c] === null) m[r][c] = rnd() < 0.5;
       if (m[r][c]) d += "M" + c + " " + r + "h1v1h-1z";
     }
-    $("#qr-svg").innerHTML = '<path fill="#280D5F" d="' + d + '"/>';
+    $("#qr-svg").innerHTML = '<path style="fill: var(--qr-ink)" d="' + d + '"/>';
   }
   function paintCount() {
     $("#qr-time").textContent = fmt(qrLeft);
@@ -344,6 +344,7 @@
         { id: "estado", label: "La entrada", options: STATES, value: state },
         { id: "google", label: "El botón de Google", options: GOOGLE, value: googleMode },
         { id: "theme", label: "Modo", options: [["device", "Como el dispositivo"], ["light", "Claro"], ["dark", "Oscuro"]], value: window.FBTheme.source() === "device" ? "device" : window.FBTheme.get() },
+        { id: "palette", label: "Paleta", options: window.FBPalette.list, value: window.FBPalette.get() },
         { id: "nombre", label: "La computadora", options: [["0", "Sin nombre · «Esta computadora»"], ["1", "Con nombre · «Compu del mostrador»"]], value: deviceName ? "1" : "0" },
         { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]], value: env }
       ];
@@ -360,6 +361,7 @@
           if (g === "estado") setState(v);
           if (g === "google") { googleMode = v; runGoogle(); }
           if (g === "theme") window.FBTheme.set(v);
+          if (g === "palette") window.FBPalette.set(v);
           if (g === "nombre") { deviceName = v === "1"; applyName(); }
           if (g === "env") { env = v; applyEnv(); }
         });

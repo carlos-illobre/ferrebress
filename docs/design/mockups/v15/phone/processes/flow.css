@@ -15,7 +15,7 @@
 .flow-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform var(--time) var(--ease); }
 @media (prefers-reduced-motion: reduce) { .flow-canvas { transition: none; } }
 .flow-canvas svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-.flow-canvas .edge { fill: none; stroke: #9AA09A; stroke-width: 1.75; }
+.flow-canvas .edge { fill: none; stroke: var(--flow-edge); stroke-width: 1.75; }
 .flow-canvas .edge.back { stroke-dasharray: 5 4; }
 .flow-canvas .edge.is-hot { stroke: var(--pine); stroke-width: 2.5; }
 .flow-canvas .edge.is-broken { stroke: var(--error); stroke-dasharray: 3 4; }
@@ -107,5 +107,4 @@
 html[data-theme="dark"] {
   --role-1-soft: #1A2A38; --role-2-soft: #36231A; --role-3-soft: #272C18; --role-4-soft: #2E2033; --role-5-soft: #182D2A;
 }
-html[data-theme="dark"] .flow-canvas .edge { stroke: #6E6880; }
 html[data-theme="dark"] .flow-canvas .arrow { fill: #6E6880; }

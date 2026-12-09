@@ -294,6 +294,7 @@
         { id: "estado", label: "La entrada", options: STATES, value: state },
         { id: "google", label: "El botón de Google", options: GOOGLE, value: googleMode },
         { id: "theme", label: "Modo", options: [["device", "Como el dispositivo"], ["light", "Claro"], ["dark", "Oscuro"]], value: window.FBTheme.source() === "device" ? "device" : window.FBTheme.get() },
+        { id: "palette", label: "Paleta", options: window.FBPalette.list, value: window.FBPalette.get() },
         { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]], value: env }
       ];
       var p = document.createElement("div");
@@ -309,6 +310,7 @@
           if (g === "estado") { p.remove(); setState(v); }
           if (g === "google") { googleMode = v; runGoogle(); }
           if (g === "theme") window.FBTheme.set(v);
+          if (g === "palette") window.FBPalette.set(v);
           if (g === "env") { env = v; applyEnv(); }
         });
       });

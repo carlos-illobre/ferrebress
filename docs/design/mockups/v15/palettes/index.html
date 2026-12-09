@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las paletas en prueba · Ferrebress · versión 1.5</title>
+<!-- Las tres paletas nuevas y la actual, para que Carlos elija. Ver ../design-notes.md, «Las paletas en prueba». -->
+<link rel="stylesheet" href="../common/v15.css">
+<style>
+  html, body { height: auto; }
+  html { scroll-behavior: smooth; }
+  body { overflow: auto; background: var(--wash), var(--background); background-attachment: fixed; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 32px 64px; display: grid; gap: 24px; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .top h1 { margin: 0; }
+  .top p { margin: 4px 0 0; }
+  .top-ctl { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .jump { display: flex; gap: 8px; flex-wrap: wrap; }
+  .jump a { text-decoration: none; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .pal { padding: 24px; display: grid; gap: 20px; }
+  .pal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .pal-name h2 { margin: 0; display: flex; align-items: center; gap: 10px; }
+  .why { margin: 4px 0 0; color: var(--text-2); font-weight: 600; font-size: 14px; max-width: 720px; }
+  .pal-go { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pal-go .btn { text-decoration: none; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .mode { background: var(--sunken); border-radius: 20px; padding: 14px 16px 16px; display: grid; gap: 10px; }
+  .mode-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .mode-head .group-head { margin: 0; }
+  .cts { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--text-2); font-weight: 600; }
+  .ct b { color: var(--success-text); font-family: var(--font-display); font-weight: 600; }
+  .ct.low b { color: var(--error-text); }
+  .sws { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 10px; }
+  .sws li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .sw { width: 28px; height: 28px; border-radius: 10px; flex: none; box-shadow: inset 0 0 0 1px rgba(0,0,0,.1); }
+  .sw-t { display: grid; min-width: 0; }
+  .sw-t b { font-size: 12.5px; font-weight: 700; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sw-t small { font-size: 11.5px; color: var(--text-2); font-weight: 600; font-family: var(--font-display); letter-spacing: .02em; }
+  .shots { display: flex; gap: 14px; align-items: flex-start; justify-content: space-between; }
+  .shot { margin: 0; display: grid; gap: 6px; }
+  .shot-btn { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-1); transition: transform var(--time) var(--ease); background: var(--surface); }
+  .shot-btn:hover { transform: translateY(-2px); }
+  .shot-btn:active { transform: scale(.98); }
+  .shot img { height: 250px; width: auto; transition: opacity var(--time) var(--ease); }
+  .shot img.swap { opacity: 0; }
+  .shot figcaption { font-size: 12.5px; color: var(--text-2); font-weight: 600; text-align: center; }
+  .viewer { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: var(--backdrop); opacity: 0; pointer-events: none; transition: opacity var(--time) var(--ease); }
+  .viewer.is-open { opacity: 1; pointer-events: auto; }
+  .viewer img { max-width: 100%; max-height: calc(100vh - 48px); width: auto; border-radius: 20px; box-shadow: var(--shadow-3); transform: scale(.96); transition: transform var(--time-nav) var(--ease); }
+  .viewer.is-open img { transform: none; }
+  .note { font-size: 13px; color: var(--text-2); font-weight: 600; }
+  @media (max-width: 1200px) { .modes { grid-template-columns: 1fr; } .shots { flex-wrap: wrap; justify-content: flex-start; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .shot-btn, .shot img, .viewer, .viewer img { transition: none; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1 class="t-title">Las paletas en prueba</h1>
+      <p class="quiet">Solo cambian los colores. Elegí una y abrila: queda puesta en todas las pantallas.</p>
+    </div>
+    <div class="top-ctl">
+      <nav class="jump" aria-label="Ir a una paleta">
+        <a class="btn btn-soft sm" href="#current"><span class="dot" style="background:#1FC7D4"></span>Actual</a><a class="btn btn-soft sm" href="#clay"><span class="dot" style="background:#F47B20"></span>Arcilla</a><a class="btn btn-soft sm" href="#steel"><span class="dot" style="background:#FFC21A"></span>Acero</a><a class="btn btn-soft sm" href="#forest"><span class="dot" style="background:#8BC53F"></span>Bosque</a>
+      </nav>
+      <div class="segmented" role="group" aria-label="Capturas">
+        <button class="is-selected" data-mode="light" aria-pressed="true">Claro</button>
+        <button data-mode="dark" aria-pressed="false">Oscuro</button>
+      </div>
+    </div>
+  </header>
+  
+<section class="card pal" id="current">
+  <header class="pal-head">
+    <div class="pal-name">
+      <h2 class="t-title">Actual <span class="pill sm">La de hoy</span></h2>
+      <p class="why">La de hoy: lavanda casi blanca, turquesa para la única acción y violeta para lo elegido.</p>
+    </div>
+    <div class="pal-go">
+      <a class="btn btn-primary" href="../desktop/sale/index.html?palette=current">Abrir en la computadora</a>
+      <a class="btn btn-soft" href="../phone/sale/index.html?palette=current">En el celular</a>
+    </div>
+  </header>
+  <div class="modes">
+    <div class="mode">
+      <div class="mode-head"><span class="group-head">Claro</span><span class="cts"><span class="ct">Texto <b>16,0</b></span><span class="ct">Secundario <b>4,5</b></span><span class="ct low">Secundario sobre el fondo <b>4,1</b></span><span class="ct">Sobre la acción <b>7,8</b></span></span></div>
+      <ul class="sws"><li><span class="sw" style="background:#F5F2FC"></span><span class="sw-t"><b>Fondo</b><small>#F5F2FC</small></span></li><li><span class="sw" style="background:#FFFFFF"></span><span class="sw-t"><b>Tarjeta</b><small>#FFFFFF</small></span></li><li><span class="sw" style="background:#280D5F"></span><span class="sw-t"><b>Texto</b><small>#280D5F</small></span></li><li><span class="sw" style="background:#7A6EAA"></span><span class="sw-t"><b>Secundario</b><small>#7A6EAA</small></span></li><li><span class="sw" style="background:#7645D9"></span><span class="sw-t"><b>Lo elegido y enlaces</b><small>#7645D9</small></span></li><li><span class="sw" style="background:#1FC7D4"></span><span class="sw-t"><b>Acción</b><small>#1FC7D4</small></span></li><li><span class="sw" style="background:#31D0AA"></span><span class="sw-t"><b>Bien</b><small>#31D0AA</small></span></li><li><span class="sw" style="background:#FFB237"></span><span class="sw-t"><b>Aviso</b><small>#FFB237</small></span></li><li><span class="sw" style="background:#ED4B9E"></span><span class="sw-t"><b>Mal</b><small>#ED4B9E</small></span></li><li><span class="sw" style="background:#1F9E78"></span><span class="sw-t"><b>Efectivo</b><small>#1F9E78</small></span></li><li><span class="sw" style="background:#2F7FE0"></span><span class="sw-t"><b>Transferencia</b><small>#2F7FE0</small></span></li><li><span class="sw" style="background:#9A5CF0"></span><span class="sw-t"><b>Tarjeta (pago)</b><small>#9A5CF0</small></span></li><li><span class="sw" style="background:#C0762A"></span><span class="sw-t"><b>Cuenta corriente</b><small>#C0762A</small></span></li></ul>
+    </div>
+    <div class="mode">
+      <div class="mode-head"><span class="group-head">Oscuro</span><span class="cts"><span class="ct">Texto <b>13,2</b></span><span class="ct">Secundario <b>7,1</b></span><span class="ct">Secundario sobre el fondo <b>9,6</b></span><span class="ct">Sobre la acción <b>8,8</b></span></span></div>
+      <ul class="sws"><li><span class="sw" style="background:#08060B"></span><span class="sw-t"><b>Fondo</b><small>#08060B</small></span></li><li><span class="sw" style="background:#27262C"></span><span class="sw-t"><b>Tarjeta</b><small>#27262C</small></span></li><li><span class="sw" style="background:#F4EEFF"></span><span class="sw-t"><b>Texto</b><small>#F4EEFF</small></span></li><li><span class="sw" style="background:#B8ADD2"></span><span class="sw-t"><b>Secundario</b><small>#B8ADD2</small></span></li><li><span class="sw" style="background:#A881FC"></span><span class="sw-t"><b>Lo elegido y enlaces</b><small>#A881FC</small></span></li><li><span class="sw" style="background:#1FC7D4"></span><span class="sw-t"><b>Acción</b><small>#1FC7D4</small></span></li><li><span class="sw" style="background:#31D0AA"></span><span class="sw-t"><b>Bien</b><small>#31D0AA</small></span></li><li><span class="sw" style="background:#FFB237"></span><span class="sw-t"><b>Aviso</b><small>#FFB237</small></span></li><li><span class="sw" style="background:#ED4B9E"></span><span class="sw-t"><b>Mal</b><small>#ED4B9E</small></span></li><li><span class="sw" style="background:#2DBE93"></span><span class="sw-t"><b>Efectivo</b><small>#2DBE93</small></span></li><li><span class="sw" style="background:#5A9CF0"></span><span class="sw-t"><b>Transferencia</b><small>#5A9CF0</small></span></li><li><span class="sw" style="background:#B48AF7"></span><span class="sw-t"><b>Tarjeta (pago)</b><small>#B48AF7</small></span></li><li><span class="sw" style="background:#E0954A"></span><span class="sw-t"><b>Cuenta corriente</b><small>#E0954A</small></span></li></ul>
+    </div>
+  </div>
+  <div class="shots"><figure class="shot desktop"><button class="shot-btn" data-full="shots/current-desktop-sale-light.png" data-full-dark="shots/current-desktop-sale-dark.png" aria-label="Ver Vender · computadora en grande"><img loading="lazy" src="shots/current-desktop-sale-light.png" data-light="shots/current-desktop-sale-light.png" data-dark="shots/current-desktop-sale-dark.png" alt="Actual: Vender · computadora"></button><figcaption>Vender · computadora</figcaption></figure><figure class="shot desktop"><button class="shot-btn" data-full="shots/current-desktop-products-light.png" data-full-dark="shots/current-desktop-products-dark.png" aria-label="Ver Catálogo · computadora en grande"><img loading="lazy" src="shots/current-desktop-products-light.png" data-light="shots/current-desktop-products-light.png" data-dark="shots/current-desktop-products-dark.png" alt="Actual: Catálogo · computadora"></button><figcaption>Catálogo · computadora</figcaption></figure><figure class="shot phone"><button class="shot-btn" data-full="shots/current-phone-sale-light.png" data-full-dark="shots/current-phone-sale-dark.png" aria-label="Ver Vender · celular en grande"><img loading="lazy" src="shots/current-phone-sale-light.png" data-light="shots/current-phone-sale-light.png" data-dark="shots/current-phone-sale-dark.png" alt="Actual: Vender · celular"></button><figcaption>Vender · celular</figcaption></figure><figure class="shot phone"><button class="shot-btn" data-full="shots/current-phone-stock-light.png" data-full-dark="shots/current-phone-stock-dark.png" aria-label="Ver Stock · celular en grande"><img loading="lazy" src="shots/current-phone-stock-light.png" data-light="shots/current-phone-stock-light.png" data-dark="shots/current-phone-stock-dark.png" alt="Actual: Stock · celular"></button><figcaption>Stock · celular</figcaption></figure></div>
+</section>
+<section class="card pal" id="clay">
+  <header class="pal-head">
+    <div class="pal-name">
+      <h2 class="t-title">Arcilla</h2>
+      <p class="why">Cálida y de mostrador: el naranja de las herramientas llama a «Cobrar», y el petróleo, que es su opuesto, marca lo elegido sin competir.</p>
+    </div>
+    <div class="pal-go">
+      <a class="btn btn-primary" href="../desktop/sale/index.html?palette=clay">Abrir en la computadora</a>
+      <a class="btn btn-soft" href="../phone/sale/index.html?palette=clay">En el celular</a>
+    </div>
+  </header>
+  <div class="modes">
+    <div class="mode">
+      <div class="mode-head"><span class="group-head">Claro</span><span class="cts"><span class="ct">Texto <b>16,4</b></span><span class="ct">Secundario <b>5,6</b></span><span class="ct">Secundario sobre el fondo <b>5,1</b></span><span class="ct">Sobre la acción <b>6,0</b></span></span></div>
+      <ul class="sws"><li><span class="sw" style="background:#FBF5EE"></span><span class="sw-t"><b>Fondo</b><small>#FBF5EE</small></span></li><li><span class="sw" style="background:#FFFFFF"></span><span class="sw-t"><b>Tarjeta</b><small>#FFFFFF</small></span></li><li><span class="sw" style="background:#2E1B10"></span><span class="sw-t"><b>Texto</b><small>#2E1B10</small></span></li><li><span class="sw" style="background:#83614C"></span><span class="sw-t"><b>Secundario</b><small>#83614C</small></span></li><li><span class="sw" style="background:#1D6F8C"></span><span class="sw-t"><b>Lo elegido y enlaces</b><small>#1D6F8C</small></span></li><li><span class="sw" style="background:#F47B20"></span><span class="sw-t"><b>Acción</b><small>#F47B20</small></span></li><li><span class="sw" style="background:#2EBD8A"></span><span class="sw-t"><b>Bien</b><small>#2EBD8A</small></span></li><li><span class="sw" style="background:#F5B21E"></span><span class="sw-t"><b>Aviso</b><small>#F5B21E</small></span></li><li><span class="sw" style="background:#E0405F"></span><span class="sw-t"><b>Mal</b><small>#E0405F</small></span></li><li><span class="sw" style="background:#1F9E6E"></span><span class="sw-t"><b>Efectivo</b><small>#1F9E6E</small></span></li><li><span class="sw" style="background:#2E78D2"></span><span class="sw-t"><b>Transferencia</b><small>#2E78D2</small></span></li><li><span class="sw" style="background:#8E58D6"></span><span class="sw-t"><b>Tarjeta (pago)</b><small>#8E58D6</small></span></li><li><span class="sw" style="background:#8F5428"></span><span class="sw-t"><b>Cuenta corriente</b><small>#8F5428</small></span></li></ul>
+    </div>
+    <div class="mode">
+      <div class="mode-head"><span class="group-head">Oscuro</span><span class="cts"><span class="ct">Texto <b>13,7</b></span><span class="ct">Secundario <b>7,8</b></span><span class="ct">Secundario sobre el fondo <b>10,1</b></span><span class="ct">Sobre la acción <b>7,2</b></span></span></div>
+      <ul class="sws"><li><span class="sw" style="background:#0C0907"></span><span class="sw-t"><b>Fondo</b><small>#0C0907</small></span></li><li><span class="sw" style="background:#2A2420"></span><span class="sw-t"><b>Tarjeta</b><small>#2A2420</small></span></li><li><span class="sw" style="background:#FBF1E8"></span><span class="sw-t"><b>Texto</b><small>#FBF1E8</small></span></li><li><span class="sw" style="background:#CDB4A2"></span><span class="sw-t"><b>Secundario</b><small>#CDB4A2</small></span></li><li><span class="sw" style="background:#55B6D6"></span><span class="sw-t"><b>Lo elegido y enlaces</b><small>#55B6D6</small></span></li><li><span class="sw" style="background:#F7892F"></span><span class="sw-t"><b>Acción</b><small>#F7892F</small></span></li><li><span class="sw" style="background:#34C892"></span><span class="sw-t"><b>Bien</b><small>#34C892</small></span></li><li><span class="sw" style="background:#F5B21E"></span><span class="sw-t"><b>Aviso</b><small>#F5B21E</small></span></li><li><span class="sw" style="background:#EF5A75"></span><span class="sw-t"><b>Mal</b><small>#EF5A75</small></span></li><li><span class="sw" style="background:#2DBE88"></span><span class="sw-t"><b>Efectivo</b><small>#2DBE88</small></span></li><li><span class="sw" style="background:#5A9AF0"></span><span class="sw-t"><b>Transferencia</b><small>#5A9AF0</small></span></li><li><span class="sw" style="background:#B48AF7"></span><span class="sw-t"><b>Tarjeta (pago)</b><small>#B48AF7</small></span></li><li><span class="sw" style="background:#C98A55"></span><span class="sw-t"><b>Cuenta corriente</b><small>#C98A55</small></span></li></ul>
+    </div>
+  </div>
+  <div class="shots"><figure class="shot desktop"><button class="shot-btn" data-full="shots/clay-desktop-sale-light.png" data-full-dark="shots/clay-desktop-sale-dark.png" aria-label="Ver Vender · computadora en grande"><img loading="lazy" src="shots/clay-desktop-sale-light.png" data-light="shots/clay-desktop-sale-light.png" data-dark="shots/clay-desktop-sale-dark.png" alt="Arcilla: Vender · computadora"></button><figcaption>Vender · computadora</figcaption></figure><figure class="shot desktop"><button class="shot-btn" data-full="shots/clay-desktop-products-light.png" data-full-dark="shots/clay-desktop-products-dark.png" aria-label="Ver Catálogo · computadora en grande"><img loading="lazy" src="shots/clay-desktop-products-light.png" data-light="shots/clay-desktop-products-light.png" data-dark="shots/clay-desktop-products-dark.png" alt="Arcilla: Catálogo · computadora"></button><figcaption>Catálogo · computadora</figcaption></figure><figure class="shot phone"><button class="shot-btn" data-full="shots/clay-phone-sale-light.png" data-full-dark="shots/clay-phone-sale-dark.png" aria-label="Ver Vender · celular en grande"><img loading="lazy" src="shots/clay-phone-sale-light.png" data-light="shots/clay-phone-sale-light.png" data-dark="shots/clay-phone-sale-dark.png" alt="Arcilla: Vender · celular"></button><figcaption>Vender · celular</figcaption></figure><figure class="shot phone"><button class="shot-btn" data-full="shots/clay-phone-stock-light.png" data-full-dark="shots/clay-phone-stock-dark.png" aria-label="Ver Stock · celular en grande"><img loading="lazy" src="shots/clay-phone-stock-light.png" data-light="shots/clay-phone-stock-light.png" data-dark="shots/clay-phone-stock-dark.png" alt="Arcilla: Stock · celular"></button><figcaption>Stock · celular</figcaption></figure></div>
+</section>
+<section class="card pal" id="steel">
+  <header class="pal-head">
+    <div class="pal-name">
+      <h2 class="t-title">Acero</h2>
+      <p class="why">Fresca y prolija: el amarillo de las herramientas eléctricas es lo único que brilla sobre el gris de chapa; el cobalto, lo elegido.</p>
+    </div>
+    <div class="pal-go">
+      <a class="btn btn-primary" href="../desktop/sale/index.html?palette=steel">Abrir en la computadora</a>
+      <a class="btn btn-soft" href="../phone/sale/index.html?palette=steel">En el celular</a>
+    </div>
+  </header>
+  <div class="modes">
+    <div class="mode">
+      <div class="mode-head"><span class="group-head">Claro</span><span class="cts"><span class="ct">Texto <b>15,8</b></span><span class="ct">Secundario <b>5,8</b></span><span class="ct">Secundario sobre el fondo <b>5,2</b></span><span class="ct">Sobre la acción <b>9,8</b></span></span></div>
+      <ul class="sws"><li><span class="sw" style="background:#F0F3F7"></span><span class="sw-t"><b>Fondo</b><small>#F0F3F7</small></span></li><li><span class="sw" style="background:#FFFFFF"></span><span class="sw-t"><b>Tarjeta</b><small>#FFFFFF</small></span></li><li><span class="sw" style="background:#13233A"></span><span class="sw-t"><b>Texto</b><small>#13233A</small></span></li><li><span class="sw" style="background:#56667D"></span><span class="sw-t"><b>Secundario</b><small>#56667D</small></span></li><li><span class="sw" style="background:#2D5BD8"></span><span class="sw-t"><b>Lo elegido y enlaces</b><small>#2D5BD8</small></span></li><li><span class="sw" style="background:#FFC21A"></span><span class="sw-t"><b>Acción</b><small>#FFC21A</small></span></li><li><span class="sw" style="background:#22B07D"></span><span class="sw-t"><b>Bien</b><small>#22B07D</small></span></li><li><span class="sw" style="background:#F2851E"></span><span class="sw-t"><b>Aviso</b><small>#F2851E</small></span></li><li><span class="sw" style="background:#E5484D"></span><span class="sw-t"><b>Mal</b><small>#E5484D</small></span></li><li><span class="sw" style="background:#1F9E78"></span><span class="sw-t"><b>Efectivo</b><small>#1F9E78</small></span></li><li><span class="sw" style="background:#0F86C2"></span><span class="sw-t"><b>Transferencia</b><small>#0F86C2</small></span></li><li><span class="sw" style="background:#8B5CF6"></span><span class="sw-t"><b>Tarjeta (pago)</b><small>#8B5CF6</small></span></li><li><span class="sw" style="background:#B8692A"></span><span class="sw-t"><b>Cuenta corriente</b><small>#B8692A</small></span></li></ul>
+    </div>
+    <div class="mode">
+      <div class="mode-head"><span class="group-head">Oscuro</span><span class="cts"><span class="ct">Texto <b>14,0</b></span><span class="ct">Secundario <b>7,6</b></span><span class="ct">Secundario sobre el fondo <b>9,7</b></span><span class="ct">Sobre la acción <b>9,8</b></span></span></div>
+      <ul class="sws"><li><span class="sw" style="background:#07090D"></span><span class="sw-t"><b>Fondo</b><small>#07090D</small></span></li><li><span class="sw" style="background:#1F242C"></span><span class="sw-t"><b>Tarjeta</b><small>#1F242C</small></span></li><li><span class="sw" style="background:#EEF3FA"></span><span class="sw-t"><b>Texto</b><small>#EEF3FA</small></span></li><li><span class="sw" style="background:#A9B6C9"></span><span class="sw-t"><b>Secundario</b><small>#A9B6C9</small></span></li><li><span class="sw" style="background:#7A9CFF"></span><span class="sw-t"><b>Lo elegido y enlaces</b><small>#7A9CFF</small></span></li><li><span class="sw" style="background:#FFC21A"></span><span class="sw-t"><b>Acción</b><small>#FFC21A</small></span></li><li><span class="sw" style="background:#2FC48E"></span><span class="sw-t"><b>Bien</b><small>#2FC48E</small></span></li><li><span class="sw" style="background:#F59A3C"></span><span class="sw-t"><b>Aviso</b><small>#F59A3C</small></span></li><li><span class="sw" style="background:#F0646A"></span><span class="sw-t"><b>Mal</b><small>#F0646A</small></span></li><li><span class="sw" style="background:#2DBE93"></span><span class="sw-t"><b>Efectivo</b><small>#2DBE93</small></span></li><li><span class="sw" style="background:#3FAEE8"></span><span class="sw-t"><b>Transferencia</b><small>#3FAEE8</small></span></li><li><span class="sw" style="background:#A98BFA"></span><span class="sw-t"><b>Tarjeta (pago)</b><small>#A98BFA</small></span></li><li><span class="sw" style="background:#E0954A"></span><span class="sw-t"><b>Cuenta corriente</b><small>#E0954A</small></span></li></ul>
+    </div>
+  </div>
+  <div class="shots"><figure class="shot desktop"><button class="shot-btn" data-full="shots/steel-desktop-sale-light.png" data-full-dark="shots/steel-desktop-sale-dark.png" aria-label="Ver Vender · computadora en grande"><img loading="lazy" src="shots/steel-desktop-sale-light.png" data-light="shots/steel-desktop-sale-light.png" data-dark="shots/steel-desktop-sale-dark.png" alt="Acero: Vender · computadora"></button><figcaption>Vender · computadora</figcaption></figure><figure class="shot desktop"><button class="shot-btn" data-full="shots/steel-desktop-products-light.png" data-full-dark="shots/steel-desktop-products-dark.png" aria-label="Ver Catálogo · computadora en grande"><img loading="lazy" src="shots/steel-desktop-products-light.png" data-light="shots/steel-desktop-products-light.png" data-dark="shots/steel-desktop-products-dark.png" alt="Acero: Catálogo · computadora"></button><figcaption>Catálogo · computadora</figcaption></figure><figure class="shot phone"><button class="shot-btn" data-full="shots/steel-phone-sale-light.png" data-full-dark="shots/steel-phone-sale-dark.png" aria-label="Ver Vender · celular en grande"><img loading="lazy" src="shots/steel-phone-sale-light.png" data-light="shots/steel-phone-sale-light.png" data-dark="shots/steel-phone-sale-dark.png" alt="Acero: Vender · celular"></button><figcaption>Vender · celular</figcaption></figure><figure class="shot phone"><button class="shot-btn" data-full="shots/steel-phone-stock-light.png" data-full-dark="shots/steel-phone-stock-dark.png" aria-label="Ver Stock · celular en grande"><img loading="lazy" src="shots/steel-phone-stock-light.png" data-light="shots/steel-phone-stock-light.png" data-dark="shots/steel-phone-stock-dark.png" alt="Acero: Stock · celular"></button><figcaption>Stock · celular</figcaption></figure></div>
+</section>
+<section class="card pal" id="forest">
+  <header class="pal-head">
+    <div class="pal-name">
+      <h2 class="t-title">Bosque</h2>
+      <p class="why">Tranquila, de tierra: un verde brote para la acción sobre salvia, y un verde bosque hondo para lo elegido y los enlaces.</p>
+    </div>
+    <div class="pal-go">
+      <a class="btn btn-primary" href="../desktop/sale/index.html?palette=forest">Abrir en la computadora</a>
+      <a class="btn btn-soft" href="../phone/sale/index.html?palette=forest">En el celular</a>
+    </div>
+  </header>
+  <div class="modes">
+    <div class="mode">
+      <div class="mode-head"><span class="group-head">Claro</span><span class="cts"><span class="ct">Texto <b>14,9</b></span><span class="ct">Secundario <b>5,7</b></span><span class="ct">Secundario sobre el fondo <b>5,1</b></span><span class="ct">Sobre la acción <b>7,2</b></span></span></div>
+      <ul class="sws"><li><span class="sw" style="background:#F1F4EC"></span><span class="sw-t"><b>Fondo</b><small>#F1F4EC</small></span></li><li><span class="sw" style="background:#FFFFFF"></span><span class="sw-t"><b>Tarjeta</b><small>#FFFFFF</small></span></li><li><span class="sw" style="background:#1B2B1F"></span><span class="sw-t"><b>Texto</b><small>#1B2B1F</small></span></li><li><span class="sw" style="background:#596B5C"></span><span class="sw-t"><b>Secundario</b><small>#596B5C</small></span></li><li><span class="sw" style="background:#2E6B4A"></span><span class="sw-t"><b>Lo elegido y enlaces</b><small>#2E6B4A</small></span></li><li><span class="sw" style="background:#8BC53F"></span><span class="sw-t"><b>Acción</b><small>#8BC53F</small></span></li><li><span class="sw" style="background:#1FAE95"></span><span class="sw-t"><b>Bien</b><small>#1FAE95</small></span></li><li><span class="sw" style="background:#F2B01E"></span><span class="sw-t"><b>Aviso</b><small>#F2B01E</small></span></li><li><span class="sw" style="background:#D9434F"></span><span class="sw-t"><b>Mal</b><small>#D9434F</small></span></li><li><span class="sw" style="background:#18936F"></span><span class="sw-t"><b>Efectivo</b><small>#18936F</small></span></li><li><span class="sw" style="background:#2F7FD0"></span><span class="sw-t"><b>Transferencia</b><small>#2F7FD0</small></span></li><li><span class="sw" style="background:#8D5CD9"></span><span class="sw-t"><b>Tarjeta (pago)</b><small>#8D5CD9</small></span></li><li><span class="sw" style="background:#B8702E"></span><span class="sw-t"><b>Cuenta corriente</b><small>#B8702E</small></span></li></ul>
+    </div>
+    <div class="mode">
+      <div class="mode-head"><span class="group-head">Oscuro</span><span class="cts"><span class="ct">Texto <b>13,6</b></span><span class="ct">Secundario <b>7,6</b></span><span class="ct">Secundario sobre el fondo <b>10,1</b></span><span class="ct">Sobre la acción <b>9,1</b></span></span></div>
+      <ul class="sws"><li><span class="sw" style="background:#070A08"></span><span class="sw-t"><b>Fondo</b><small>#070A08</small></span></li><li><span class="sw" style="background:#222823"></span><span class="sw-t"><b>Tarjeta</b><small>#222823</small></span></li><li><span class="sw" style="background:#EEF5EC"></span><span class="sw-t"><b>Texto</b><small>#EEF5EC</small></span></li><li><span class="sw" style="background:#ADBDAE"></span><span class="sw-t"><b>Secundario</b><small>#ADBDAE</small></span></li><li><span class="sw" style="background:#6CC497"></span><span class="sw-t"><b>Lo elegido y enlaces</b><small>#6CC497</small></span></li><li><span class="sw" style="background:#9AD14B"></span><span class="sw-t"><b>Acción</b><small>#9AD14B</small></span></li><li><span class="sw" style="background:#2FC4A8"></span><span class="sw-t"><b>Bien</b><small>#2FC4A8</small></span></li><li><span class="sw" style="background:#F2B01E"></span><span class="sw-t"><b>Aviso</b><small>#F2B01E</small></span></li><li><span class="sw" style="background:#EF5A66"></span><span class="sw-t"><b>Mal</b><small>#EF5A66</small></span></li><li><span class="sw" style="background:#2DBE93"></span><span class="sw-t"><b>Efectivo</b><small>#2DBE93</small></span></li><li><span class="sw" style="background:#5A9CF0"></span><span class="sw-t"><b>Transferencia</b><small>#5A9CF0</small></span></li><li><span class="sw" style="background:#B48AF7"></span><span class="sw-t"><b>Tarjeta (pago)</b><small>#B48AF7</small></span></li><li><span class="sw" style="background:#E0954A"></span><span class="sw-t"><b>Cuenta corriente</b><small>#E0954A</small></span></li></ul>
+    </div>
+  </div>
+  <div class="shots"><figure class="shot desktop"><button class="shot-btn" data-full="shots/forest-desktop-sale-light.png" data-full-dark="shots/forest-desktop-sale-dark.png" aria-label="Ver Vender · computadora en grande"><img loading="lazy" src="shots/forest-desktop-sale-light.png" data-light="shots/forest-desktop-sale-light.png" data-dark="shots/forest-desktop-sale-dark.png" alt="Bosque: Vender · computadora"></button><figcaption>Vender · computadora</figcaption></figure><figure class="shot desktop"><button class="shot-btn" data-full="shots/forest-desktop-products-light.png" data-full-dark="shots/forest-desktop-products-dark.png" aria-label="Ver Catálogo · computadora en grande"><img loading="lazy" src="shots/forest-desktop-products-light.png" data-light="shots/forest-desktop-products-light.png" data-dark="shots/forest-desktop-products-dark.png" alt="Bosque: Catálogo · computadora"></button><figcaption>Catálogo · computadora</figcaption></figure><figure class="shot phone"><button class="shot-btn" data-full="shots/forest-phone-sale-light.png" data-full-dark="shots/forest-phone-sale-dark.png" aria-label="Ver Vender · celular en grande"><img loading="lazy" src="shots/forest-phone-sale-light.png" data-light="shots/forest-phone-sale-light.png" data-dark="shots/forest-phone-sale-dark.png" alt="Bosque: Vender · celular"></button><figcaption>Vender · celular</figcaption></figure><figure class="shot phone"><button class="shot-btn" data-full="shots/forest-phone-stock-light.png" data-full-dark="shots/forest-phone-stock-dark.png" aria-label="Ver Stock · celular en grande"><img loading="lazy" src="shots/forest-phone-stock-light.png" data-light="shots/forest-phone-stock-light.png" data-dark="shots/forest-phone-stock-dark.png" alt="Bosque: Stock · celular"></button><figcaption>Stock · celular</figcaption></figure></div>
+</section>
+  <p class="note">El contraste es el de la norma WCAG: 4,5 o más se lee bien en letra común. La paleta elegida se recuerda en esta computadora; «Actual» la vuelve a la de hoy, también desde el panel «Estados» de cualquier pantalla.</p>
+</main>
+<div class="viewer" role="dialog" aria-modal="true" aria-label="Captura en grande" tabindex="-1"><img alt=""></div>
+<script>
+(function () {
+  "use strict";
+  var mode = "light", viewer = document.querySelector(".viewer"), big = viewer.querySelector("img");
+  var reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".segmented button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      if (b.dataset.mode === mode) return;
+      mode = b.dataset.mode;
+      document.querySelectorAll(".segmented button").forEach(function (x) { var on = x === b; x.classList.toggle("is-selected", on); x.setAttribute("aria-pressed", String(on)); });
+      document.querySelectorAll(".shot img").forEach(function (img) {
+        var next = img.dataset[mode];
+        if (reduced) { img.src = next; return; }
+        img.classList.add("swap");
+        setTimeout(function () { img.src = next; img.onload = function () { img.classList.remove("swap"); }; }, 160);
+      });
+    });
+  });
+  document.querySelectorAll(".shot-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      big.src = mode === "dark" ? b.dataset.fullDark : b.dataset.full; big.alt = b.querySelector("img").alt;
+      viewer.classList.add("is-open"); viewer.focus();
+    });
+  });
+  function close() { viewer.classList.remove("is-open"); }
+  viewer.addEventListener("click", close);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();
+</script>
+</body>
+</html>

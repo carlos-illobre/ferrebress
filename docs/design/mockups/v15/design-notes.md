@@ -47,6 +47,17 @@ oscuro los cambie de una vez:
 | `--notice-urgent`, `--notice-error`, `--notice-success` | `#5E3D00`, `#7D1D15`, `#0B5434` | `#FFD58F`, `#FFB0D6`, `#9FEBD5` | La letra de un aviso sobre su fondo suave |
 | `--on-soft` | blanco al 60 % | blanco al 10 % | El «?» o el ícono sobre una tarjeta de color suave |
 | `--disabled-text` | `#BDB6D4` | `#7D7596` | La letra de un botón apagado |
+| `--backdrop` | violeta al 32 % | negro al 60 % | Lo que tapa la pantalla detrás de una capa (diálogo, hoja, la entrada) |
+| `--shadow-field` | `inset 0 2px 2px -1px`, gris violáceo al 10 % | — (en oscuro los campos no llevan sombra) | La sombra hundida de un campo |
+| `--stage` | `#1E0A47` | negro | Lo de afuera del teléfono, si la ventana es más ancha que él |
+| `--series-prev` | `#CEC8BA` | `#5A5368` | La serie «el año pasado» de los gráficos de Negocio |
+| `--flow-edge` | `#9AA09A` | `#6E6880` | Las flechas de Procesos |
+| `--qr-ink`, `--qr-accent`, `--qr-muted` | `#280D5F`, `#7645D9`, `#7A6EAA` | los mismos | El QR de la entrada y lo que se le encima: va siempre sobre blanco |
+
+Los halos que salen de un color de la paleta se escriben con `color-mix()` sobre su variable (el
+halo de lo marcado con el teclado, `--pine` al 14 % o 22 %; la pantalla bloqueada, `--background`
+al 86 %; la tecla sobre la acción en oscuro, `--on-action` al 14 %): así siguen a cualquier paleta
+sin sumar variables.
 
 ### Letra
 
@@ -161,6 +172,116 @@ los botones apagados («Anterior» en la primera página, «Se está leyendo»),
 dada de baja y la barra de muestra de una captura dentro de un aviso. La consola, sin errores en
 las 236 aperturas. Las capturas `screenshot-dark.png` muestran cada pantalla tal como abre.
 
+### Las paletas en prueba
+
+A Carlos le gustan las formas, las sombras y la letra de la 1.5; pidió tres paletas nuevas para
+elegir, «solo los colores». Cada una tiene modo claro y oscuro y está en
+`common/palettes/<id>.css`. La hoja para compararlas, con la muestra de colores, el porqué y las
+capturas de Vender y Catálogo (computadora) y de Vender y Stock (celular) en claro y en oscuro, es
+`palettes/index.html` (capturas en `palettes/shots/`).
+
+#### Cómo se elige
+
+- `?palette=clay`, `steel` o `forest` en la dirección de cualquier pantalla (también la entrada y
+  los muestrarios del kit) la elige y la recuerda en `localStorage` «v15-palette», envuelto en
+  `try/catch`; `?palette=current` vuelve a la actual. Sin elección, queda la actual.
+- El panel «Estados» tiene «Paleta: Actual, Arcilla, Acero, Bosque».
+- La lógica (`window.FBPalette`: `list`, `get`, `set`, y el evento `palettechange`) está en
+  `theme.js` y, igual que la del modo, repetida al principio de `frame.js` y `phone-frame.js`. Pone
+  `html[data-palette="<id>"]` y agrega `<link id="fb-palette">` con el archivo de la paleta.
+- Cada archivo redefine **solo variables de color**, con los mismos nombres que `palette.css` y
+  `theme-dark.css` (y los pocos tokens de color de `v15.css` y `phone.css`: `--disabled-text`,
+  `--on-soft`, `--glass-bg`, `--glass-surface`), bajo `html[data-palette="<id>"]` y
+  `html[data-palette="<id>"][data-theme="dark"]`. Esa especificidad le gana a `:root` y al modo
+  oscuro sin depender del orden de carga. Las sombras cambian solo de color (en claro, teñidas con
+  la tinta de la paleta; en oscuro, negras como siempre); la letra, los radios, los espacios y las
+  piezas no se tocan.
+
+#### Las tres
+
+| | Arcilla (`clay`) | Acero (`steel`) | Bosque (`forest`) |
+|---|---|---|---|
+| Idea | Cálida, de mostrador | Fresca, de chapa | De tierra |
+| Fondo / tarjeta | Crema `#FBF5EE` / blanco | Gris azulado `#F0F3F7` / blanco | Salvia `#F1F4EC` / blanco |
+| Texto / secundario | Café `#2E1B10` / `#83614C` | Azul marino `#13233A` / `#56667D` | Verde casi negro `#1B2B1F` / `#596B5C` |
+| La acción (Cobrar, Guardar) | Naranja herramienta `#F47B20`, letra café | Amarillo de herramienta eléctrica `#FFC21A`, letra marino | Verde brote `#8BC53F`, letra verde oscuro |
+| Lo elegido y los enlaces | Azul petróleo `#1D6F8C` | Azul cobalto `#2D5BD8` | Verde bosque `#2E6B4A` |
+| La pestaña elegida | Café con leche `#83614C` | Gris pizarra `#56667D` | Verde gris `#596B5C` |
+| Bien · aviso · mal | Menta `#2EBD8A` · amarillo `#F5B21E` · frambuesa `#E0405F` | Menta `#22B07D` · **naranja** `#F2851E` · rojo `#E5484D` | **Verde agua** `#1FAE95` · amarillo `#F2B01E` · rojo `#D9434F` |
+| Medios de pago | efectivo `#1F9E6E`, transferencia `#2E78D2`, tarjeta `#8E58D6`, cuenta corriente **marrón** `#8F5428` | efectivo `#1F9E78`, transferencia **celeste** `#0F86C2`, tarjeta `#8B5CF6`, cuenta corriente `#B8692A` | efectivo `#18936F`, transferencia `#2F7FD0`, tarjeta `#8D5CD9`, cuenta corriente `#B8702E` |
+| Oscuro | Fondo `#0C0907`, tarjeta `#2A2420`, naranja `#F7892F`, petróleo claro `#55B6D6` | Fondo `#07090D`, tarjeta `#1F242C`, el mismo amarillo, cobalto claro `#7A9CFF` | Fondo `#070A08`, tarjeta `#222823`, brote `#9AD14B`, bosque claro `#6CC497` |
+
+Por qué cada ajuste:
+
+- **Una sola acción fuerte** en cada una, y el secundario del lado opuesto del círculo de color
+  (naranja y petróleo; amarillo y cobalto) o mucho más hondo (brote y bosque), para que lo
+  elegido no compita con «Cobrar».
+- **Las señales se mueven si chocan con la acción.** En Acero el aviso pasa a naranja, porque el
+  amarillo es la acción; en Bosque lo bueno pasa a verde agua, para no confundirse con el verde
+  brote. Siempre van con texto o ícono, como en la actual.
+- **Los medios de pago conservan su color** (verde, azul, violeta, ocre) y solo cambian de tono:
+  en Arcilla la cuenta corriente baja a marrón para no parecer el naranja de la acción; en Acero la
+  transferencia va a celeste para no parecer el cobalto de lo elegido.
+- **El texto apagado** (`--text-3`) quedó un poco más oscuro que en la actual (3,7 a 3,8:1 sobre
+  la tarjeta, contra 3,3:1), porque con fondos más cálidos o más fríos el lila de la actual se perdía.
+
+#### Contraste (WCAG)
+
+Lo pedido (texto, secundario y letra sobre la acción, 4,5:1 o más) se cumple en las tres, en los
+dos modos. «Sobre la acción apretada» es la letra sobre el color de la acción al pasar el mouse o
+apretar.
+
+| Paleta | Modo | Texto / tarjeta | Texto / fondo | Secundario / tarjeta | Secundario / fondo | Sobre la acción | Sobre la acción apretada | Pestaña elegida | Enlace |
+|---|---|---|---|---|---|---|---|---|---|
+| Arcilla | claro | 16,4 | 15,2 | 5,6 | 5,1 | 6,0 | 4,8 | 5,6 | 6,9 |
+| Arcilla | oscuro | 13,7 | 17,8 | 7,8 | 10,1 | 7,2 | 5,5 | 5,5 | 8,7 |
+| Acero | claro | 15,8 | 14,2 | 5,8 | 5,2 | 9,8 | 6,5 | 5,8 | 6,9 |
+| Acero | oscuro | 14,0 | 17,9 | 7,6 | 9,7 | 9,8 | 6,5 | 6,6 | 8,0 |
+| Bosque | claro | 14,9 | 13,4 | 5,7 | 5,1 | 7,2 | 5,2 | 5,7 | 7,1 |
+| Bosque | oscuro | 13,6 | 17,9 | 7,6 | 10,1 | 9,1 | 5,8 | 5,9 | 9,1 |
+| Actual | claro | 16,0 | 14,5 | 4,5 | **4,1** | 7,8 | 4,6 | 4,5 | 6,8 |
+| Actual | oscuro | 13,2 | 17,8 | 7,1 | 9,6 | 8,8 | 5,2 | 5,8 | 7,3 |
+
+Los textos de las señales sobre la tarjeta y sobre su fondo suave también pasan 4,5:1 en las tres.
+La actual, para comparar: su secundario sobre el fondo lavanda queda en 4,1:1 (sobre la tarjeta,
+4,5:1); si se queda con ella, conviene oscurecer `--text-2` un punto (`#6F63A0`: 4,8:1 sobre el fondo).
+
+#### Lo que no seguía la paleta y cómo se arregló
+
+Un script (fuera del repositorio) abre cada pantalla con la actual y con otra paleta, en claro y en
+oscuro, y anota las propiedades de color que dan igual en las dos. Lo que encontró:
+
+- **El halo de lo marcado con el teclado** (violeta fijo), **el fondo detrás de una capa** (violeta
+  fijo) y **la pantalla bloqueada** (lavanda fija en la computadora; un gris verdoso de la versión
+  1 en el celular): ahora `color-mix()` sobre `--pine` y `--background`, y `--backdrop`.
+- **La sombra hundida de los campos** y **la sombra de la pestaña elegida**: `--shadow-field` y
+  `--shadow-press`.
+- **La tecla dentro de «Cobrar» en oscuro** (violeta casi negro): `--on-action` al 14 %.
+- **Restos verdes de la versión 1** (el velo de «soltá el archivo» y la barra de carga de Listas,
+  el halo del punto actual de la cinta, la tachadura de Unir): `--pine` y `--text-2` con
+  `color-mix()`.
+- **Los botones sobre la barra violeta** de Stock y de la tira de fotos, y las barras del día
+  elegido en la cinta del celular, en oscuro: `--on-pine` con `color-mix()`.
+- **La serie «año pasado» de Negocio y las flechas de Procesos**, con su valor en el CSS de la
+  pantalla: pasaron al kit (`--series-prev`, `--flow-edge`) para que cada paleta las ajuste.
+- **La entrada:** las dos luces del fondo (turquesa y violeta fijos), el anillo del QR, el brillo
+  del botón de la huella, el marco y la línea de la cámara: ahora salen de `--action` y `--pine`.
+  La tinta del QR y lo que se le encima, de `--qr-ink`, `--qr-accent` y `--qr-muted`. Lo de afuera
+  del teléfono, de `--stage` (era un gris verdoso de la versión 1).
+
+Quedan fijos a propósito: el botón y la ventana de Google, el WhatsApp, la cinta del ambiente de
+prueba, la cámara y el visor, el logo, los colores de los roles en Procesos, las franjas de la
+cinta, las series «ventas» (verde) y «ganancia» (ámbar) de Negocio, la captura de muestra dentro de
+un aviso y el panel «Estados», que no es parte del diseño.
+
+#### Cómo se revisó
+
+Las 118 páginas (59 por dispositivo) con cada paleta y la actual, en claro y en oscuro (944
+aperturas): la consola, sin errores; la paleta puesta en todas; ningún texto nuevo por debajo de
+3,2:1 en oscuro. En claro, lo que quedaba por debajo era `--text-3`, y se oscureció; los avisos que
+siguen en el celular son del script, que toma como fondo lo de afuera del teléfono. En Acero oscuro el
+amarillo de la acción es lo único claro encendido de la pantalla: es la acción, a propósito.
+
 ### Piezas (en `common/index.html` y `common/phone.html`)
 
 - **La ayuda «?»:** un botón redondo chico, `class="help-q" data-help="texto o #idDePlantilla"`.
@@ -268,7 +389,8 @@ Se ve desde el panel «Estados» de cualquier pantalla («Avisos del marco», «
 La pestaña al borde derecho. No es parte del diseño: sirve para recorrer los estados sin
 servidor. Lo del marco: quién entró (Administrador o Vendedor), la conexión, el celular (el
 vínculo), **el vínculo en esta sesión** (ya se usó o no, para R4.6), los avisos del marco, el
-ambiente y **el modo**. Cada pantalla suma los suyos debajo.
+ambiente, **el modo** y **la paleta** (Actual, Arcilla, Acero o Bosque; ver «Las paletas en prueba»).
+Cada pantalla suma los suyos debajo.
 
 ### Cómo se hace una pantalla nueva de la 1.5
 

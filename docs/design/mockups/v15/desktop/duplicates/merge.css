@@ -15,7 +15,7 @@
 .mg-row dd { margin: 0; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
 .mg-row.is-diff { background: var(--urgent-soft); }
 .mg-row.is-diff dd::after { content: " ≠"; color: var(--urgent-text); font-weight: 800; }
-.mg-card:not(.is-main) .mg-row.is-diff dd { color: var(--text-2); text-decoration: line-through; text-decoration-color: rgba(84, 89, 85, .45); }
+.mg-card:not(.is-main) .mg-row.is-diff dd { color: var(--text-2); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--text-2) 45%, transparent); }
 .mg-card:not(.is-main) .mg-row.is-diff.keep dd { text-decoration: none; color: var(--ink); }
 .mg-legend { display: flex; gap: 16px; align-items: center; font-size: 13px; color: var(--text-2); font-weight: 650; }
 .mg-legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--urgent-soft); vertical-align: -2px; margin-right: 6px; }

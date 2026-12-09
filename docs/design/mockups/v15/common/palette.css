@@ -68,6 +68,16 @@
   /* La letra de un aviso sobre su fondo suave (un paso más oscura que el color de la señal) */
   --notice-urgent: #5E3D00; --notice-error: #7D1D15; --notice-success: #0B5434;
 
+  /* Lo que tapa la pantalla detrás de una capa; la sombra hundida de un campo */
+  --backdrop: rgba(69, 42, 122, .32);
+  --shadow-field: inset 0 2px 2px -1px rgba(74, 74, 104, .1);
+  /* Lo de afuera del teléfono, si la ventana es más ancha que él */
+  --stage: #1E0A47;
+  /* La serie «el año pasado» de los gráficos de Negocio y las flechas de Procesos */
+  --series-prev: #CEC8BA; --flow-edge: #9AA09A;
+  /* El QR de la entrada va siempre sobre blanco: su tinta y lo que se le encima, en los dos modos */
+  --qr-ink: #280D5F; --qr-accent: #7645D9; --qr-muted: #7A6EAA;
+
   /* Señales: menta, amarillo, rosa fuerte. Siempre con texto, nunca solo color */
   --success: #31D0AA; --success-soft: #E4F9F3; --success-text: #0E8566;
   --urgent: #FFB237;  --urgent-soft: #FFF4DF;  --urgent-text: #9A5E00;

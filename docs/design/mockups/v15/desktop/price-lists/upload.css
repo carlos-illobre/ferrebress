@@ -45,7 +45,7 @@
 .up-sheet .sr b.c { background: var(--pine-soft); }
 .up-sheet .sr b.p { background: var(--action-soft, #fde3d6); }
 .up-sheet .sr .rn { font-size: 10px; font-weight: 750; color: var(--text-3); }
-.up-sheet .scan { position: absolute; left: 0; right: 0; top: 0; height: 16px; background: linear-gradient(180deg, rgba(18,56,47,0), rgba(18,56,47,.12), rgba(18,56,47,0)); animation: up-scan 1.6s linear infinite; }
+.up-sheet .scan { position: absolute; left: 0; right: 0; top: 0; height: 16px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--pine) 12%, transparent), transparent); animation: up-scan 1.6s linear infinite; }
 @keyframes up-scan { from { transform: translateY(-16px); } to { transform: translateY(92px); } }
 .up-ai { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 10px; background: var(--pine-soft); color: var(--pine-text); font-size: 13px; font-weight: 700; line-height: 18px; }
 .up-ai .dots span { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-right: 3px; animation: up-dot 1s infinite; }
@@ -53,7 +53,7 @@
 @keyframes up-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
 
 /* Soltar un archivo sobre la pantalla */
-.drop-veil { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(18, 56, 47, .14); opacity: 0; pointer-events: none; transition: opacity var(--time-micro); }
+.drop-veil { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: color-mix(in srgb, var(--pine) 14%, transparent); opacity: 0; pointer-events: none; transition: opacity var(--time-micro); }
 .drop-veil.is-in { opacity: 1; }
 .drop-veil .box { display: grid; justify-items: center; gap: 10px; padding: 36px 48px; border-radius: 24px; background: var(--surface); border: 2px dashed var(--pine); box-shadow: var(--shadow-2); font-size: 18px; font-weight: 800; transform: scale(.97); transition: transform var(--time-micro) var(--ease); }
 .drop-veil.is-in .box { transform: none; }

@@ -53,7 +53,7 @@
 .tp-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--pine-2); box-shadow: 0 0 0 3px var(--background); transition: transform var(--time) var(--spring), opacity var(--time) var(--ease); }
 .tp-dot.red { background: var(--error); }
 .tp-dot.amber { background: var(--urgent); }
-.tp-dot.is-now { transform: scale(1.6); box-shadow: 0 0 0 3px var(--background), 0 0 0 6px rgba(18, 56, 47, .14); }
+.tp-dot.is-now { transform: scale(1.6); box-shadow: 0 0 0 3px var(--background), 0 0 0 6px color-mix(in srgb, var(--pine) 14%, transparent); }
 .tp-dot.red.is-now { box-shadow: 0 0 0 3px var(--background), 0 0 0 6px rgba(215, 55, 42, .18); }
 .tp-dot.amber.is-now { box-shadow: 0 0 0 3px var(--background), 0 0 0 6px rgba(240, 162, 15, .22); }
 .tp-link { position: absolute; height: 2px; margin-top: -1px; background: var(--pine-2); opacity: .35; border-radius: 1px; transform-origin: 0 50%; transition: opacity var(--time); }
@@ -109,6 +109,6 @@
 .tp-others .avatar { background: var(--sunken-2); color: var(--text-2); font-size: 12px; }
 .tp-join { position: relative; z-index: 3; margin: 4px auto 0; display: flex; }
 /* Modo oscuro: sobre el violeta claro, las barras del día elegido van oscuras */
-html[data-theme="dark"] .tp-day.is-selected .bars i { background: rgba(26,16,48,.4); }
+html[data-theme="dark"] .tp-day.is-selected .bars i { background: color-mix(in srgb, var(--on-pine) 40%, transparent); }
 html[data-theme="dark"] .tp-day.is-selected .bars i.red { background: #B0256D; }
 html[data-theme="dark"] .tp-day.is-selected .bars i.amber { background: #8A5A00; }

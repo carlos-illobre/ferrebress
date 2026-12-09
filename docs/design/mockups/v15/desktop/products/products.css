@@ -265,5 +265,5 @@ body.show-keys .quick-m button.qm small { visibility: visible; }
 .f-photo-acts .btn-plain { padding: 0 6px; gap: 4px; }
 .f-photo-acts .quiet { margin-right: 4px; }
 /* Modo oscuro */
-html[data-theme="dark"] .photo-strip .btn { background: rgba(26,16,48,.12); }
-html[data-theme="dark"] .photo-strip .btn:hover { background: rgba(26,16,48,.2); }
+html[data-theme="dark"] .photo-strip .btn { background: color-mix(in srgb, var(--on-pine) 12%, transparent); }
+html[data-theme="dark"] .photo-strip .btn:hover { background: color-mix(in srgb, var(--on-pine) 20%, transparent); }

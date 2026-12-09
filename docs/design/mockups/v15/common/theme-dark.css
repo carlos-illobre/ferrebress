@@ -55,6 +55,9 @@ html[data-theme="dark"] {
   --on-pine: #1A1030;
   --notice-urgent: #FFD58F; --notice-error: #FFB0D6; --notice-success: #9FEBD5;
 
+  --backdrop: rgba(0, 0, 0, .6);
+  --series-prev: #5A5368; --flow-edge: #6E6880;
+
   /* Señales: las mismas, con su fondo hondo y su texto claro */
   --success: #31D0AA; --success-soft: #16352F; --success-text: #5EE0BF;
   --urgent: #FFB237;  --urgent-soft: #3A2E1A;  --urgent-text: #FFC867;

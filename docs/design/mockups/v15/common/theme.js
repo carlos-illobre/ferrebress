@@ -37,3 +37,38 @@
   paint(current());
   if (media && media.addEventListener) media.addEventListener("change", function () { if (!forced && !stored()) swap(device()); });
 })();
+
+(function () {
+  "use strict";
+  /* ---------------- La paleta en prueba ----------------
+     Tres paletas nuevas, para que Carlos elija (../design-notes.md, «Las paletas en prueba»).
+     ?palette=clay|steel|forest|current la elige y la recuerda en localStorage «v15-palette»;
+     sin elección, la actual. Pone html[data-palette] y carga common/palettes/<id>.css, que
+     pisa solo los colores. La misma lógica en theme.js, frame.js y phone-frame.js. */
+  if (!window.FBPalette) (function () {
+    var KEY = "v15-palette", IDS = ["clay", "steel", "forest"];
+    var NAMES = [["current", "Actual"], ["clay", "Arcilla"], ["steel", "Acero"], ["forest", "Bosque"]];
+    var src = document.currentScript && document.currentScript.src, base = src ? src.replace(/[^\/]*$/, "") : "";
+    function valid(v) { return IDS.indexOf(v) >= 0 ? v : null; }
+    function stored() { try { return valid(localStorage.getItem(KEY)); } catch (e) { return null; } }
+    function store(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) { /* sin almacenamiento: vale para esta vista */ } }
+    var asked = null; try { asked = new URLSearchParams(location.search).get("palette"); } catch (e) { asked = null; }
+    var chosen = asked === "current" ? null : valid(asked) || stored();
+    if (asked === "current" || valid(asked)) store(chosen);
+    function paint(v) {
+      var root = document.documentElement, link = document.getElementById("fb-palette");
+      if (!v) { root.removeAttribute("data-palette"); if (link) link.remove(); }
+      else {
+        if (!link) { link = document.createElement("link"); link.id = "fb-palette"; link.rel = "stylesheet"; (document.head || root).appendChild(link); }
+        link.href = base + "palettes/" + v + ".css"; root.dataset.palette = v;
+      }
+      document.dispatchEvent(new CustomEvent("palettechange", { detail: v || "current" }));
+    }
+    window.FBPalette = {
+      list: NAMES,
+      get: function () { return chosen || "current"; },
+      set: function (v) { chosen = valid(v); store(chosen); paint(chosen); }
+    };
+    paint(chosen);
+  })();
+})();
