@@ -96,8 +96,8 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
   duplicados», en todo el catálogo.
 - **Una sugerencia** muestra los dos productos lado a lado (descripción, marca, código de barras,
   proveedor, costo y fecha de la lista, unidad, foto, stock y el motivo), con «Es el mismo», «Son
-  distintos», que no vuelve a aparecer, y «Después». Las «Claude: puede ser» van al final de la
-  cola, con «Después» como botón principal.
+  distintos», que no vuelve a aparecer, y «Después». En las seguras, «Es el mismo» es el botón
+  principal; las «Claude: puede ser» van al final de la cola, con «Después» como botón principal.
 - **Une y separa** quien tiene «Unir productos», que necesita también «Ver costos» (08); al instalar,
   el Administrador (02 · R7.4).
 
@@ -150,11 +150,12 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
 
 ### Buscar con una foto
 
-- **Solo en el celular, en Catálogo y en Vender, sin permiso propio.**
+- **En Catálogo y en Vender, sin permiso propio:** en el celular, con su cámara; en la computadora, se
+  la pide al celular vinculado, y sin él se ve la cámara con «Vinculá el celular».
 - **Con la cámara del celular se le saca una foto a la pieza;** Claude la describe con palabras de
   ferretería y esas palabras van al buscador de siempre. Entra en el tope de la IA, necesita conexión
-  y nunca frena: siempre se puede tipear, también con «Buscar con una foto» apagado en
-  Administración (06 · R13). La foto no se guarda: solo las palabras, en Quién hizo qué.
+  y nunca frena: siempre se puede tipear. Sin clave, con el tope alcanzado o con la IA apagada
+  (06 · R13), se ve apagada y dice el motivo. La foto no se guarda: solo las palabras, en Quién hizo qué.
 
 ## Lo que falta preguntar al retomarla
 

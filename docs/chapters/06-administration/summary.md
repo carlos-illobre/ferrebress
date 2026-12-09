@@ -18,7 +18,8 @@ construyen con el capítulo 08.
   capítulo suma acá sus ajustes para todos; la línea que explica qué cambia cada ajuste se ve en la
   computadora, y en el celular solo el rango; sin conexión, gris; en la computadora, con el
   teclado, Alt + G lleva a los grupos, cada grupo con su letra sola, sin Alt, ↑ ↓ para sus ajustes y
-  ← → para sus opciones; en el celular, una página por grupo, como los Ajustes del teléfono (R1).
+  ← → para sus opciones; en el celular, una página por grupo, como los Ajustes del teléfono; los
+  ajustes, Anomalías, Archivos de listas, IA y Lectores tienen un acceso directo de una a otra (R1).
 - **Guardar:** al cambiarlo, con «Deshacer» 5 segundos y sin confirmación (salvo el redondeo y la cotización del dólar); un
   número fuera de su rango no se guarda y se dice el rango, que está en la regla de cada ajuste; si dos
   cambian lo mismo a la vez, el segundo ve el valor nuevo y decide de nuevo; los dispositivos lo
@@ -43,10 +44,10 @@ construyen con el capítulo 08.
 - **Las fotos de los productos,** en el grupo de los precios: el tamaño máximo del archivo (de 1 a 30 MB, 20 de arranque), que vale
   para las fotos nuevas. En qué tamaño se guarda la foto lo fija el sistema (R12).
 - **Los archivos de las listas:** en Más → Administración → Archivos de listas, cuánto ocupan y
-  cada uno; quien tiene «Cambiar los ajustes» borra uno a mano (R10).
+  cada uno, el más nuevo adelante; quien tiene «Cambiar los ajustes» borra uno a mano (R10).
 - **Las anomalías:** lo que el sistema encontró y alguien tiene que mirar, en Más → Administración →
   Anomalías, con el permiso «Revisar las anomalías»; abiertas, revisadas (con una nota opcional, en
-  una hoja corta con «Listo») o cerradas solas;
+  una hoja corta con «Listo», Alt + M en la computadora) o cerradas solas;
   cuántas hay abiertas se ve en el menú, en Más y en Administración (no es una opción de Más); cada capítulo suma las suyas, y la lista de tipos está en
   R9.8; «Hecho sin conexión» no se marca revisada: cada cosa se acepta o se rechaza, nunca por quien
   la hizo, y no se deshace; una «hora no confirmada» posible es solo una marca, y la imposible sí
@@ -81,7 +82,8 @@ construyen con el capítulo 08.
   comprobante, 10 fotos y 10 MB por comprobante; cada uno con su rango (R18).
 - **Los clientes:** deuda «Atrasada» a los 30 días (de 1 a 365) (R19).
 - **La caja y el negocio:** $ 1.000 de diferencia de caja, fondo de $ 0, 2 días sin cerrar la caja,
-  90 días para «no rota», cada uno con su rango, y las categorías de gastos, que con gastos se dan de baja y no se borran
+  90 días para «no rota», cada uno con su rango, y las categorías de gastos, una sola lista para la caja y
+  Negocio (de arranque, Sueldos, Alquiler, Servicios, Impuestos, Flete, Mantenimiento, Limpieza, Librería, Comida y Otros), que con gastos se dan de baja y no se borran
   (R20).
 - **Sin conexión:** las horas para trabajar son las de entrar; copia vieja a los 3 días; luz roja a
   las 4 horas sin mandar (R21).

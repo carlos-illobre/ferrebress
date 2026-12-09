@@ -6,7 +6,7 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 
 ## Cada regla en una línea
 
-- **Marco:** menú Vender · Caja · Catálogo · Depósito · Negocio · Más, con pestañas por parte (Vender:
+- **Marco:** menú Vender · Caja · Catálogo · Depósito · Negocio · Más, con pestañas por parte (la vista, no la forma: pueden ser pestañas, cajones u objetos, cada una con su número) (Vender:
   Vender · Ventas del día · Presupuestos · Pedidos de clientes; Caja: Caja · Cierres; Catálogo: Productos · Listas · Duplicados · Ítems
   libres; Depósito: Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir · Conteos; Negocio: Resumen ·
   Ventas · Compras · Inventario · Gastos · Para el contador · Clientes · Proveedores · Lo que
@@ -21,9 +21,9 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
   menú y listas; Enter activa, Esc cierra; como mucho 8 letras fijas por pantalla (Alt + letra),
   solo para las acciones principales, visibles solo mientras Alt está apretado y válidas solo en la
   pantalla que se ve; lo demás, en «Otras cosas» del renglón, de la ficha o de la pantalla, que se abre con
-  Alt + ., se recorre con ↑ ↓, se elige con Enter o con la letra de cada opción y se cierra con Esc;
+  Alt + . (el de una ficha puede ser su dorso, que se da vuelta), se recorre con ↑ ↓, se elige con Enter o con la letra de cada opción y se cierra con Esc;
   las letras solas de una lista a la que lleva una letra fija (los grupos de Administración) no
-  cuentan en las 8 (R2).
+  cuentan en las 8; un filtro que se toca de una vez puede estar además a la vista (R2).
 - **Celular:** el cursor nunca arranca en una caja de texto (R2.12).
 - **Textos:** largo en la computadora, corto en el celular y en pantallas angostas; en la
   computadora, lo que se explica solo puede llevar solo una línea corta debajo (R3).
@@ -39,7 +39,7 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 - **Esperas:** nada antes de 300 ms, marca de espera después, qué se está haciendo pasado 1 s; búsquedas con 150
   ms de espera y cancelando la anterior (R7).
 - **Formatos:** «$ 45.500», con los decimales del paso de redondeo (los costos, con centavos); cantidades con su unidad; la hora del
-  servidor en la zona del negocio, igual para todos; cada persona elige solo el formato de la hora (R8).
+  servidor en la zona del negocio, igual para todos; las fechas, dd/mm/aaaa; cada persona elige solo el formato de la hora (R8).
 - **Si algo falla:** «Algo salió mal» con un botón para avisarlo, con la captura tapada y los últimos
   pasos; el aviso va a Mejoras y errores (12) y, sin mandar, no se borra al salir (R9).
 - **Ambiente de pruebas:** cinta de obra amarilla y negra fija y cartel (R10).

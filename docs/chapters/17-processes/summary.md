@@ -12,7 +12,8 @@ Reglas completas en [rules.md](rules.md).
 - **Se dibujan en un editor dentro de la aplicación:** los dibuja y los cambia la ferretería.
 - **El editor se construye aparte,** para poder llevarlo a otros proyectos.
 - **Un diagrama simple por proceso:** pasos en cajas, quién hace cada uno (texto libre: un rol o un
-  puesto, cada rol con un color fijo que no cambia al reordenar) y las decisiones («¿Hay
+  puesto, cada rol con un color fijo que no cambia al reordenar, de cinco: rojo, amarillo, verde,
+  celeste y negro) y las decisiones («¿Hay
   conexión?»). Las cajas se acomodan solas. Se baja como imagen o PDF. No usa los símbolos del formato estándar (BPMN).
 - **Los ve** quien tiene «Ver procesos». **Los dibuja y los cambia** quien tiene «Dibujar procesos».
   Al instalar, los dos van al Administrador (02 · R7.4).
@@ -26,7 +27,10 @@ Reglas completas en [rules.md](rules.md).
 - **El editor:** mover un paso «antes» o «después» lo cambia con el de al lado, sin tocar las
   flechas; una decisión no se mueve. Agregar un paso después de una decisión pregunta «¿Después de
   qué respuesta?».
-- **Necesita conexión.** Sin ella, solo se baja lo último que se vio de un proceso.
+- **Necesita conexión.** Sin ella, se ve gris lo último que se vio, con su fecha, y se puede bajar y
+  reintentar: una excepción a la pantalla común de sin conexión.
+- **El editor en la computadora:** Alt + P agrega un paso, Alt + D una decisión, Alt + B borra y
+  Alt + U publica.
 
 ## Lo que falta decidir
 

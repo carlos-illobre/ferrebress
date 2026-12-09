@@ -158,7 +158,9 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
 - **R6.5** **Cada aviso tiene mensajes** entre quien lo mandó y quien atiende, de texto, en orden,
   cada uno con quién lo escribió y cuándo. Escribe quien lo mandó y cualquiera con el permiso. Un
   mensaje mandado no se cambia ni se borra. Cada cambio de estado se ve entre los mensajes, con
-  quién lo hizo.
+  quién lo hizo. En el celular, la conversación (los mensajes y los cambios de estado) queda
+  guardada debajo de lo del aviso y se abre con «Cómo sigue»; en la computadora se ve
+  abierta.
 - **R6.6** **Un repetido se une a otro:** quien atiende lo marca «Igual al 47» y queda unido a ese.
   Desde ahí el repetido no tiene estado propio: muestra el del 47, también en «Mis avisos» de su
   autor, que ve cómo sigue el 47 (el estado y los mensajes de quien atiende). El 47 muestra cuántos avisos tiene unidos y de
@@ -338,6 +340,9 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
   un número, y el aviso no cambia de estado.
 - **E45** **Dado** un mensaje mandado, **cuando** se lo quiere cambiar o borrar, **entonces** no se
   puede.
+- **E71** **Dado** un aviso con tres mensajes y un cambio de estado, **cuando** se lo abre en el
+  celular, **entonces** la conversación está guardada y «Cómo sigue» la abre, con los tres mensajes
+  y el cambio en orden; en la computadora se ve abierta desde el principio.
 - **E46** **Dado** los avisos 47 y 52 de personas distintas, **cuando** quien atiende marca el 52
   «Igual al 47», **entonces** el 52 muestra el estado del 47, el 47 dice que tiene uno unido y de
   quién, y el 52 deja de verse en «Todos» sin filtro.

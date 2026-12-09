@@ -43,9 +43,10 @@ aplicación.
   Un borrador no se le da a quien no tiene «Dibujar procesos», ni pidiéndolo por fuera de la
   pantalla.
 - **R1.5** **Todo necesita conexión:** los procesos están en el servidor. Sin conexión, la pantalla
-  se ve gris con lo último que se vio, con «Reintentar», y no deja dibujar ni publicar. Lo único que
-  anda es bajar lo último que se vio de un proceso, como imagen o PDF, porque el archivo se arma en
-  el dispositivo (R5.8; 00 · R4.4).
+  se ve gris con lo último que se vio y la fecha en que se vio, con «Reintentar», y no deja dibujar
+  ni publicar. Lo único que anda es bajar lo último que se vio de un proceso, como imagen o PDF,
+  porque el archivo se arma en el dispositivo (R5.8). Es una excepción a la pantalla común de sin
+  conexión (00 · R4.4), donde solo quedan salir y avisar: acá también se puede bajar y reintentar.
 - **R1.6** **Con el celular y la computadora vinculados,** la pantalla se espeja como cualquiera
   (03 · R6), también el editor con lo que se está dibujando.
 
@@ -81,8 +82,9 @@ aplicación.
 - **R3.4** **Quién hace cada paso se ve a simple vista:** todos los pasos de un mismo rol se
   distinguen igual en todo el dibujo, y el dibujo dice qué roles participan. Cada rol tiene un color
   fijo en el dibujo, que no cambia aunque cambie el orden de los pasos: mover, agregar o borrar un
-  paso no le cambia el color a ningún rol. Hay cinco colores, así que un dibujo tiene como mucho
-  cinco roles: el sexto no se puede elegir, y se dice por qué.
+  paso no le cambia el color a ningún rol. Hay cinco colores fijos, siempre los mismos: rojo,
+  amarillo, verde, celeste y negro; cada rol del dibujo tiene uno de ellos y lo conserva. Así, un
+  dibujo tiene como mucho cinco roles: el sexto no se puede elegir, y se dice por qué.
 - **R3.5** **Los topes** los fija un Administrador (R7.3): cuántos pasos y decisiones puede tener un
   dibujo, de arranque 60. Lo que se escribe en un paso, hasta 80 letras; quién lo hace y cada
   respuesta, hasta 30.
@@ -111,7 +113,8 @@ aplicación.
 - **R4.5** **En la computadora todo se hace con el teclado** (constitución, II): las flechas
   recorren el dibujo siguiendo sus flechas, Enter cambia lo elegido, las acciones principales
   tienen su letra fija y las demás están en «Otras cosas» de lo elegido o de la pantalla (00 · R2.8,
-  R2.14). En el celular, todo se hace tocando una caja y eligiendo qué hacer, con una mano; no hace
+  R2.14). Las letras fijas son Alt + P (agregar un paso), Alt + D (agregar una decisión), Alt + B
+  (borrar lo elegido) y Alt + U (publicar). En el celular, todo se hace tocando una caja y eligiendo qué hacer, con una mano; no hace
   falta arrastrar nada.
 - **R4.6** **Un dibujo que no entra en la pantalla** se puede achicar, agrandar y recorrer, en el
   editor y al mirarlo.
@@ -201,7 +204,11 @@ aplicación.
 - **E05** **Dado** alguien sin sesión, **cuando** pide cualquier cosa de este capítulo, **entonces**
   no recibe nada.
 - **E06** **Dado** un dispositivo sin conexión, **cuando** se abre Más → Procesos, **entonces** se
-  ve gris lo último que se vio, con «Reintentar», y no se puede dibujar ni publicar.
+  ve gris lo último que se vio, con la fecha en que se vio y «Reintentar», y no se puede dibujar ni
+  publicar.
+- **E48** **Dado** un proceso visto el 05/12 y un dispositivo sin conexión, **cuando** se lo abre,
+  **entonces** se ve gris, dice que es lo visto el 05/12, y se puede bajar y tocar «Reintentar»,
+  además de salir y avisar.
 - **E47** **Dado** un proceso que se vio y después un dispositivo sin conexión, **cuando** se lo
   baja como PDF, **entonces** se arma con lo último que se vio, sin pedirle nada al servidor.
 - **E07** **Dado** el celular y la computadora vinculados, **cuando** en la computadora se agrega un
@@ -260,6 +267,11 @@ aplicación.
 - **E44** **Dado** un dibujo con pasos de «Quien atiende» y de «El dueño», cada rol con su color,
   **cuando** se mueve un paso de «El dueño» antes de uno de «Quien atiende», **entonces** cada rol
   sigue con el mismo color.
+- **E49** **Dado** un dibujo con pasos de cinco roles distintos, **cuando** se lo mira, **entonces**
+  cada rol tiene uno de los cinco colores (rojo, amarillo, verde, celeste y negro), sin repetirse.
+- **E50** **Dado** el editor en la computadora con un paso elegido, **cuando** se toca Alt + P,
+  **entonces** se agrega un paso después de él; Alt + D agrega una decisión, Alt + B lo borra y
+  Alt + U publica el borrador.
 - **E45** **Dado** los pasos A, B y C seguidos, **cuando** se mueve B «después», **entonces** B y C
   cambian de lugar y las flechas quedan como estaban; **cuando** se elige una decisión, **entonces**
   no se ofrece moverla.

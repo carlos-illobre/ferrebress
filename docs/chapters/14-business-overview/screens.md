@@ -95,7 +95,8 @@ que lo esperado y la diferencia se ven cuando vuelva la conexión.
    saca, calculado (R5.1). No deja pasar de lo contado (R5.3).
 4. **Los medios electrónicos:** el total y la cantidad de cada medio, lo vendido en cuenta
    corriente, lo pagado con saldo a favor y lo cobrado por cada persona (R6.1). Opcional: tipear el
-   total del posnet y lo que entró por transferencia o QR, que muestra si coincide (R6.3). Los
+   total del posnet y lo que entró por transferencia o QR, que dice «coincide», «revisá» o «no
+   coincide» (R6.3). Los
    reintegros electrónicos sin el tilde de «hecho», y los pagos de cuenta corriente con medio
    electrónico anulados después del cierre, con acceso a tildarlos para quien puede (R6.4,
    10).
@@ -142,7 +143,8 @@ si no se hizo (R6.3); y, con «Ajustar la caja», anotar un «Ajuste de caja» q
 
 ## 6. Ajuste de caja
 
-Se abre desde un cierre o desde la caja abierta, con «Ajustar la caja» (R7.2).
+Una hoja que se abre encima, desde un cierre o desde la caja abierta, con «Ajustar la caja» (R7.2).
+Esc la cierra sin guardar y deja la pantalla como estaba.
 
 **Pide:** si suma o resta, el importe, el motivo (obligatorio) y el cierre que corrige, ya elegido
 si se abrió desde uno. Al guardar, aparece entre los movimientos de la caja abierta, con «Deshacer»,
@@ -207,7 +209,8 @@ por marca; abrir un producto del ranking en su ficha (07).
 Con «Ver la deuda con proveedores», que «Ver la ganancia» incluye (R9.10, R15.1).
 
 **Muestra:** lo comprado en el período por proveedor, de mayor a menor; los pagos hechos en el
-período; la deuda con proveedores a la fecha; lo que vence en 7 y en 30 días; lo ya vencido,
+período; la deuda con proveedores a la fecha; lo que vence en 7 y en 30 días, este con las de 7 y
+diciéndolo («En 30 días, con las de 7», R15.1); lo ya vencido,
 aparte; y el saldo a favor con proveedores, aparte de la deuda, en total y por proveedor.
 
 **Se puede:** tocar un proveedor o un número para ir a Proveedores (11).

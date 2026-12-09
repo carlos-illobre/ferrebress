@@ -28,7 +28,7 @@ La lista de clientes.
   lista al tocarlo; tocarlo de nuevo saca el filtro (R1.10).
 - Un buscador por nombre, teléfono o CUIT, que filtra mientras se escribe (R1.9).
 - Los filtros «Con deuda», «Atrasados», «Con saldo a favor» y «Dados de baja»; este último, con la
-  opción «con deuda o saldo» (R10.4).
+  opción «con deuda o saldo» (R10.4). Son excluyentes: uno por vez (R1.10).
 - Los clientes, en orden alfabético, cada uno con su nombre, su teléfono y su saldo, que es un
   único número: lo que debe, lo que tiene a favor o nada (R8.6); y la marca «Atrasado» con los días
   de lo más viejo (R5.5).
@@ -64,7 +64,7 @@ anomalía.
   correo y nota (R2.1).
 - **Cuenta:** si tiene la cuenta corriente habilitada; el límite y cuánto le queda; el descuento; las
   ventas impagas, de la más vieja a la más nueva, con fecha, factura, importe, lo que falta y sus
-  días; la «Deuda anterior», si tiene, y la anulada, a la vista como anulada, con su motivo (R6.4);
+  días; la «Deuda anterior», si tiene, con sus días contados desde que se cargó (R5.7), y la anulada, a la vista como anulada, con su motivo (R6.4);
   y la antigüedad repartida en «hasta 30», «31 a 60» y «más de 60» (R5.7). Un cliente sin la cuenta
   habilitada que debe muestra igual su deuda (R5.9).
 - **Saldo a favor,** si tiene, con sus sumas y restas, también lo que se aplicó solo a una deuda
@@ -97,8 +97,8 @@ repetido o que no vale (R2.3, R2.4); límite o descuento que no vale (E28, E31).
 **Sin conexión:** se ven el nombre, el teléfono, el CUIT, el saldo con su hora, el límite y el
 descuento; se puede cobrar; todo lo demás, gris (R11).
 
-**Teclado (computadora):** seis letras fijas: una para cada parte (Datos, Cuenta, Saldo a favor,
-Pagos y Compras) y otra para «Cobrar». Lo demás está en «Otras cosas» de la ficha (00 · R2.14): «Resumen»,
+**Teclado (computadora):** seis letras fijas: una para cada parte, Alt + D (Datos), Alt + U
+(Cuenta), Alt + F (Saldo a favor), Alt + P (Pagos) y Alt + O (Compras), y Alt + C para «Cobrar». Lo demás está en «Otras cosas» de la ficha (00 · R2.14): «Resumen»,
 «Recordar», «Devolver saldo a favor» y, con «Administrar clientes», habilitar o quitar la cuenta
 corriente, poner el límite, poner el descuento, cargar la «Deuda anterior», «Unir con…», «Dar de
 baja» o «Reactivar», y «Borrar sus datos». En «Otras cosas» de cada pago, mandar de nuevo el recibo y

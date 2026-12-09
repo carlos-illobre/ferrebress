@@ -139,7 +139,7 @@ En «Otras cosas» de una recepción a medio cargar, descartarla.
 Cargar lo que llegó y confirmarlo (secciones 5 a 7). También es la pantalla con la que se corrige
 una compra (R10.5), con lo que había ya cargado.
 
-**El recorrido,** en este orden en los dos (R5.13): en el celular, un paso por vez; en la computadora, en una sola pantalla que se baja, con el resumen siempre a la vista:
+**El recorrido,** en este orden en los dos (R5.13): en el celular, seis pasos, uno por pantalla; en la computadora, en una sola pantalla que se baja, con el resumen siempre a la vista:
 
 1. **La foto** (sección 7): «Sacar foto» en el celular, con la cámara o la galería; en la
    computadora, «Sacar con el celular» o subirla como archivo, también sin el celular vinculado
@@ -200,8 +200,9 @@ proveedor.
 **Muestra:**
 
 - El proveedor, el comprobante con sus datos, el plazo y el vencimiento; quién la recibió y cuándo;
-  de qué pedido es; si está anulada, quién, cuándo y el motivo; si se corrigió, quién y cuándo, con
-  lo que había.
+  de qué pedido es; si está anulada, quién, cuándo y el motivo; si se corrigió, quién y cuándo, y
+  «Ver lo que había», que muestra la versión anterior debajo de la actual: se levanta la actual
+  para verla (R10.5).
 - Los renglones: producto, cantidad, lo roto, las marcas («no pedido», «sin producto») y, con «Ver
   costos», el precio y el aviso de precio distinto al de la lista.
 - Con «Ver la deuda con proveedores»: lo que debe su factura, lo pagado y sus pagos y notas de
@@ -222,7 +223,8 @@ proveedor.
 ## 7. Negocio → Proveedores
 
 La deuda con los proveedores (sección 8). La ve cualquiera con sesión: sin «Ver la deuda con
-proveedores» se ven los proveedores con sus datos de contacto y los importes tapados (R1.3).
+proveedores» se ven los proveedores con sus datos de contacto y los importes tapados, pero con
+«Vencido», «A favor» y las fechas de vencimiento a la vista (R1.3).
 
 **Muestra:**
 

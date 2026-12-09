@@ -60,6 +60,10 @@ capítulo que lo usa.
   «‹ Atrás» vuelve a la lista. Lo de arriba de la pantalla (que vale para todos y, sin el permiso,
   qué permiso hace falta, R1.2) se ve en la lista de los grupos. Los ajustes, sus reglas y cómo se
   guardan son los mismos que en la computadora; cambia solo dónde está cada uno.
+- **R1.10** **Las pantallas de Administración tienen un acceso directo de una a otra,** además del
+  menú: los ajustes, Anomalías, Archivos de listas, IA y Lectores (08 · R5.8). Desde cualquiera de
+  ellas se pasa a las demás de un toque, sin volver a Más. Cada acceso aparece solo para quien puede
+  abrir esa pantalla (00 · R1.8), con el número de las anomalías abiertas en el de Anomalías (R9.5).
 
 ## 2. Cómo se guarda un ajuste
 
@@ -186,7 +190,8 @@ capítulo que lo usa.
   (05 · R1.1).
 - **R9.11** **«Marcar revisada» abre una hoja corta** con la nota, que es opcional, y «Listo», en
   los dos dispositivos: así el teclado del celular no separa la nota del botón. «Listo» la marca
-  revisada, con la nota si se escribió; cerrar la hoja sin «Listo» no marca nada.
+  revisada, con la nota si se escribió; cerrar la hoja sin «Listo» no marca nada. En la computadora,
+  Alt + M abre esa hoja para la anomalía elegida.
 - **R9.8** **Los tipos de anomalía,** cada uno con lo que muestra y cómo se cierra en su capítulo:
 
   | Capítulo | Tipos |
@@ -222,7 +227,7 @@ capítulo que lo usa.
 ## 10. Los archivos de las listas
 
 - **R10.1** **Más → Administración → Archivos de listas** muestra los archivos que se guardan (08 ·
-  R4.4), del más viejo al más nuevo: de qué proveedor, de qué lista y su estado, cuándo se subió y
+  R4.4), del más nuevo al más viejo: de qué proveedor, de qué lista y su estado, cuándo se subió y
   cuánto ocupa; y arriba, cuánto ocupan entre todos contra el tamaño de R8.6.
 - **R10.2** **Quien tiene «Cambiar los ajustes» puede borrar uno a mano,** con «Deshacer» durante 5
   segundos (R2.1). El de una lista que se está leyendo o aplicando no se puede borrar. Borrar uno va a
@@ -418,8 +423,8 @@ Van en el grupo de los precios (R1.3).
 
 - **R20.2** **Las categorías de gastos** son una lista corta que arma quien tiene «Cambiar los
   ajustes» (14 · R14.1): se agrega una y se la da de baja. De arranque:
-  Sueldos, Alquiler, Servicios, Impuestos, Flete, Mantenimiento y Otros. Es la misma lista para los
-  gastos de la caja y los que no salen de ella.
+  Sueldos, Alquiler, Servicios, Impuestos, Flete, Mantenimiento, Limpieza, Librería, Comida y Otros. Es una sola lista para los gastos de la caja y los que no salen de
+  ella.
 - **R20.3** **Una categoría con gastos no se borra: se da de baja,** deja de ofrecerse y sus gastos
   la conservan; una sin gastos se borra. El nombre no se repite, y siempre queda al menos una
   (14 · R14.2). Cada cambio va a Quién hizo qué (14 · R17.1).
@@ -476,6 +481,10 @@ Van en el grupo de los precios (R1.3).
 - **E95** **Dado** el ajuste de los días del vínculo, **cuando** se lo mira en la computadora,
   **entonces** dice en una línea qué cambia y su rango, de 1 a 365; **cuando** se lo mira en el
   celular, **entonces** se ve solo el rango.
+- **E97** **Dado** quien tiene «Revisar las anomalías» y «Ver costos», en Anomalías, **cuando** usa
+  el acceso directo a Archivos de listas, **entonces** se abre Archivos de listas sin pasar por Más,
+  y desde ahí llega igual a los ajustes, a IA y a Lectores; quien no tiene «Revisar las anomalías»
+  no ve el acceso a Anomalías.
 - **E96** **Dado** Administración, **cuando** se abre el grupo de los precios, **entonces** están el
   redondeo, los márgenes rápidos, los días de un costo viejo y el tamaño máximo de la foto de los
   productos.
@@ -604,6 +613,8 @@ Van en el grupo de los precios (R1.3).
 - **E93** **Dado** una anomalía abierta, en el celular o en la computadora, **cuando** se toca
   «Marcar revisada», **entonces** se abre una hoja corta con la nota vacía y «Listo»; **cuando** se
   toca «Listo» sin escribir nada, **entonces** queda revisada sin nota.
+- **E98** **Dado** una anomalía abierta elegida en la computadora, **cuando** se toca Alt + M,
+  **entonces** se abre la hoja de «Marcar revisada» de esa anomalía.
 - **E94** **Dado** la hoja de «Marcar revisada» abierta con una nota escrita, **cuando** se la cierra
   sin tocar «Listo», **entonces** la anomalía sigue abierta.
 - **E49** **Dado** una anomalía revisada, **cuando** se la busca con el filtro y se la vuelve a
@@ -621,6 +632,8 @@ Van en el grupo de los precios (R1.3).
   puede, y se dice por qué.
 - **E55** **Dado** 80 MB de archivos y el tamaño en 100 MB, **cuando** se abre Archivos de listas,
   **entonces** arriba dice «80 MB de 100 MB».
+- **E99** **Dado** tres archivos de listas subidos el 01/12, el 05/12 y el 09/12, **cuando** se abre
+  Archivos de listas, **entonces** el primero es el del 09/12 y el último, el del 01/12.
 
 ### La entrada
 

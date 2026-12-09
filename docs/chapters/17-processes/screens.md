@@ -12,8 +12,8 @@ Valen para todas, salvo que se diga otra cosa:
   computadora, resumidos en el celular). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado, salvo el dibujo, que se recorre para los
   cuatro lados (R4.6).
-- **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R1.5), sin permiso (00 · R1.8, 02 · R7.7) y vacía (dice qué hacer).
+- **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio, la
+  fecha en que se vio, «Reintentar» y bajarlo, R1.5: una excepción a la pantalla común), sin permiso (00 · R1.8, 02 · R7.7) y vacía (dice qué hacer).
 - **Se espejan** con el celular y la computadora vinculados (R1.6).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso
   (R1.2).
@@ -105,7 +105,8 @@ con «Reintentar» (R4.3); otra persona cambió el borrador, con quién y el bor
 **En el celular:** se toca una caja y se elige qué hacer con ella; nada pide arrastrar (R4.5).
 
 **Teclado (computadora):** las flechas recorren el dibujo siguiendo sus flechas; Enter cambia lo
-elegido; letras fijas para agregar un paso, para agregar una decisión, para borrar y para publicar;
+elegido; letras fijas Alt + P para agregar un paso, Alt + D para agregar una decisión, Alt + B para
+borrar y Alt + U para publicar (R4.5);
 ↑ ↓ con Alt mueven lo elegido; los de siempre para deshacer y rehacer. En «Otras cosas» de lo elegido,
 cambiar quién lo hace, las respuestas de una decisión (agregar, cambiar y quitar) y a dónde va una
 flecha; en «Otras cosas» de la pantalla, ver la vigente, «Descartar el borrador» (o borrar el proceso),

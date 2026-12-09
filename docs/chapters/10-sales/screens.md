@@ -250,7 +250,8 @@ bajar el PDF y borrarlo; en «Otras cosas» de la pantalla, el filtro por estado
 Los pedidos de clientes (R18). Necesita conexión.
 
 **Muestra:** arriba, cuántos hay pendientes, cuántos llegaron (enteros o en parte) y cuántos están
-sin retirar, que filtran al tocarlos; un buscador por nombre, teléfono o producto; y cada pedido
+sin retirar, que filtran al tocarlos; un buscador por nombre, teléfono o producto; y los pedidos,
+agrupados por estado y, dentro de cada estado, del más viejo al más nuevo (R18.11), cada uno
 con sus renglones (producto o descripción, cantidad, y cuánto llegó y cuánto se retiró), nombre y
 teléfono, día prometido, seña, estado y quién lo tomó (R18.3, R18.11). Los
 que pasaron su día prometido sin llegar, marcados. De arranque no se ven los retirados ni los
@@ -287,8 +288,9 @@ compras»; lo ya pasado dice «En para comprar» (R19.5).
 
 **Vacía:** «En este período no se anotó nada», con cómo se anota desde la venta.
 
-**Teclado (computadora):** ↑ ↓ recorren y Enter abre un grupo; una letra fija pasa el elegido a
-«para comprar». En «Otras cosas» de la pantalla, el período y el filtro por motivo, repetidos, y
+**Teclado (computadora):** ↑ ↓ recorren y Enter abre un grupo; Alt + C pasa el elegido a «para
+comprar», Alt + 5 a Alt + 8 eligen el motivo y Alt + P, con la letra del período, lo cambia
+(R19.4). En «Otras cosas» de la pantalla, el período y el filtro por motivo, repetidos, y
 actualizar; en «Otras cosas» de un grupo de descripción libre, «Juntar con…».
 
 **Celular:** arriba, Hoy, Semana y Mes y el filtro por motivo, a la vista; el rango de fechas y

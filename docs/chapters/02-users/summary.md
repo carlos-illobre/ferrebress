@@ -41,8 +41,10 @@ Reglas completas en [rules.md](rules.md).
   dirección dice qué permiso falta; sin conexión, los últimos permisos conocidos; nadie actúa sobre
   quien tiene más permisos; solo cuenta como quien administra quien ya entró; la baja conserva los
   roles; los roles se buscan por nombre, descripción, permiso o persona, y cada uno se arma en su
-  pantalla (datos, permisos y quiénes lo tienen) y se guarda todo junto con «Guardar rol», que
-  pregunta antes de descartar lo que no se guardó (R7, R1.3, R4.3).
+  pantalla (datos, permisos y quiénes lo tienen) y se guarda todo junto con «Guardar rol», la acción
+  principal, que pregunta antes de descartar lo que no se guardó; «Duplicar» y «Borrar», en «Otras
+  cosas»; «Ya no tenés permiso» espera 5 s, y la cuenta se detiene mientras se tiene el mouse o el
+  dedo encima (R7, R1.3, R4.3).
 
 ## Lo que falta decidir
 

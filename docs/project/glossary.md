@@ -215,6 +215,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Preferencia | Un valor de Configuración que se guarda en el dispositivo, para esa persona | `preference` |
 | Animaciones | El movimiento por adorno de la aplicación, que se puede apagar | `animations` |
 | Formato de la hora | Cómo se escribe la hora: 24 horas o a. m./p. m. | `timeFormat` (`h24`, `h12`) |
+| Fecha | Un día, escrito siempre dd/mm/aaaa («09/12/2026»), en pantalla, en las planillas y en lo impreso | `date` |
 | Instalar | Dejar la aplicación con su ícono en el dispositivo | `install` |
 | Nombre del dispositivo | Cómo se llama un dispositivo para todos los que lo usan («Compu del mostrador») | `deviceName` |
 | Se me perdió | Cortar de un toque un celular propio: sus sesiones, las computadoras que hizo entrar y su huella | `how: 'lost'` (el corte, `cutPhone`) |
@@ -281,7 +282,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Lector | El celular leyendo códigos de barras para la computadora | `scanner` |
 | Pedido de foto | La computadora pidiéndole al celular una foto, que el celular saca y le manda | `photoRequest` |
 | El otro dispositivo | El vinculado, visto desde este: si está, conectado o en pausa | `otherDevice` |
-| Indicador del vínculo | El punto con un texto que dice el estado del vínculo, en los dos | `pairingIndicator` |
+| Indicador del vínculo | El teléfono de latas, con su color y un texto, que dice el estado del vínculo, en los dos | `pairingIndicator` |
 | Directo | Vinculados y hablando por el Wi-Fi, sin pasar por el servidor | `direct` |
 | Por el servidor | Vinculados y hablando por el servidor, de respaldo | `relayed` |
 | Desconectar / reconectar | Seguir cada uno por su lado sin desvincular, y volver al espejo | `pause` / `resume` |

@@ -54,7 +54,9 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **R2.1** **Un sector es un lugar del local con un nombre libre** («Pasillo 2 · Estante 4»,
   «Depósito del fondo»). El nombre es obligatorio y único, sin distinguir acentos ni mayúsculas.
 - **R2.2** **Están en una sola lista, que se ordena a mano** como se recorre el local. Un sector
-  nuevo va al final.
+  nuevo va al final. En la computadora, un sector se cambia de lugar arrastrándolo o con Alt + ↑ ↓;
+  en el celular no se arrastra: cada sector tiene «Más adelante» y «Más atrás», que lo mueven un
+  lugar.
 - **R2.3** **De cada sector se ve:** cuántos productos tiene, cuándo se cerró su último conteo y
   quién lo cerró (o «Nunca se contó»), y si tiene un conteo abierto, con quién lo empezó y cuándo.
 - **R2.4** **Un producto tiene un solo sector, o ninguno** («Sin sector»). Es el que se ve en la
@@ -100,7 +102,9 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 
   Elegido el producto, se escribe la cantidad, con los decimales de su unidad (09 · R3.1). Vale 0.
 - **R4.4** **«Contar escaneando»** suma 1 al producto con cada lectura, sin escribir nada, y muestra
-  cuánto lleva. Sirve para lo que se cuenta de a uno. La cámara queda abierta y lee de corrido, como
+  cuánto lleva. Con cada lectura, el contador muestra un «clic» visible, para que se note que
+  sumó. En el celular, además, vibra, pero solo después de que la persona tocó la pantalla una vez,
+  porque el navegador no deja vibrar antes. Sirve para lo que se cuenta de a uno. La cámara queda abierta y lee de corrido, como
   al vender (10), hasta que se la cierra: no se cierra sola después de cada lectura (03 · R9.2).
   En el celular no es un botón aparte: es una forma de «Escanear», que se elige al abrir la cámara
   (leer un producto y escribir su cantidad, o contar escaneando, de a 1 por lectura).
@@ -295,6 +299,9 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   nombre, **entonces** no se guarda y se dice que ya existe; sin nombre, tampoco.
 - **E09** **Dado** tres sectores, **cuando** se sube el tercero al primer lugar, **entonces** la
   lista queda en ese orden para todos, y queda en Quién hizo qué.
+- **E90** **Dado** tres sectores en el celular, **cuando** se toca «Más adelante» en el tercero dos
+  veces, **entonces** queda primero; en el celular no se puede arrastrar un sector, y en la
+  computadora sí.
 - **E10** **Dado** un sector con 14 productos y sin conteo abierto, **cuando** se lo borra,
   **entonces** antes se avisa que 14 productos quedan «Sin sector»; al borrarlo, quedan así, con
   «Deshacer».
@@ -343,6 +350,9 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   **entonces** no se guarda y se dice por qué; 0 se guarda.
 - **E25** **Dado** «Contar escaneando», **cuando** se lee tres veces el mismo código, **entonces**
   ese producto lleva 3, sin haber escrito nada.
+- **E91** **Dado** «Contar escaneando» en el celular, **cuando** se lee un código antes de que la
+  persona haya tocado la pantalla, **entonces** el contador muestra el «clic» visible y no vibra;
+  **cuando** se lee otro después de tocarla, **entonces** muestra el «clic» y vibra.
 - **E26** **Dado** un producto ya contado con 8, **cuando** se lo vuelve a elegir y se escribe 12,
   **entonces** se ve «Ya contaste 8», con «Sumar» y «Reemplazar»; con «Sumar» queda 20; con
   «Reemplazar», 12.

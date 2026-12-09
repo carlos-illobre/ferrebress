@@ -181,7 +181,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   cierre, se tipea el total del cierre del posnet, que se compara con Débito más Crédito, y lo que
   entró por transferencia o QR, que se compara con ese medio. Si alguna diferencia pasa el tope de
   la caja (R4.6), va a las anomalías (R17.2). Después del cierre la tipea quien tiene «Ver los
-  cierres de caja».
+  cierres de caja». Cada comparación dice una de tres cosas: **«coincide»**, sin diferencia;
+  **«revisá»**, con una diferencia que no pasa el tope de la caja; y **«no coincide»**, con una
+  diferencia que pasa el tope, que es la que va a las anomalías.
 - **R6.4** **Los reintegros electrónicos sin el tilde de «hecho»** (10) se listan en el cierre, cada
   uno con su venta, su medio y su importe. Los que quedan pendientes pasan a la caja siguiente y se
   vuelven a listar hasta que alguien los tilda. Lo mismo vale para la parte cobrada con débito,
@@ -195,7 +197,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   suma o resta a lo esperado, un motivo obligatorio y la referencia al cierre que corrige. Lo anota
   quien tiene «Ajustar la caja», que incluye «Ver los cierres de caja» (R1.2): «Mover dinero de la
   caja» y «Ver los cierres de caja» no alcanzan, ni juntos. Se deshace y se anula como cualquier
-  movimiento (R3.7), con «Ajustar la caja».
+  movimiento (R3.7), con «Ajustar la caja». Se anota en una hoja que se abre encima de la pantalla,
+  desde la caja abierta o desde un cierre; abierta desde un cierre, ya trae ese cierre elegido.
 - **R7.3** **Un pago de cuenta corriente en efectivo anulado después del cierre de su caja** deja
   solo un «Ajuste de caja» en la caja abierta, que resta ese efectivo, con la referencia al pago
   (13 · R7.9). Lo hace la anulación: no pide el permiso de R7.2.
@@ -367,9 +370,11 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 ## 14. Los gastos
 
-- **R14.1** **Las categorías de gastos** son una lista corta que arma quien tiene «Cambiar los
-  ajustes», en Administración (06). De arranque: Sueldos, Alquiler, Servicios, Impuestos, Flete,
-  Mantenimiento y Otros. Es la misma lista de los gastos de la caja (R3.2).
+- **R14.1** **Las categorías de gastos son una sola lista,** para los gastos de la caja (R3.2) y
+  para los que se cargan en Negocio → Gastos: no hay otra lista para la caja. La arma quien tiene
+  «Cambiar los ajustes», en Administración (06 · R20.2). De arranque: Sueldos, Alquiler, Servicios,
+  Impuestos, Flete, Mantenimiento, Limpieza, Librería, Comida y Otros; las tres antes de «Otros» son
+  las que más usa la caja.
 - **R14.2** **Una categoría con gastos no se borra:** se da de baja, deja de ofrecerse y sus gastos
   la conservan. El nombre no se repite. Siempre queda al menos una.
 - **R14.3** **Los gastos que no salen de la caja** se cargan en Negocio → Gastos, con «Cargar
@@ -400,7 +405,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 - **R15.1** **De las compras se ve** (11): lo comprado en el período por proveedor, los pagos hechos
   en el período, la deuda con proveedores a la fecha, y lo que vence en los próximos 7 y 30 días,
-  con lo ya vencido aparte. Los 7 y los 30 días son fijos: no se ajustan en Administración. El
+  con lo ya vencido aparte. Lo que vence en 30 días incluye lo que vence en 7, y lo dice: «En 30
+  días, con las de 7». Los 7 y los 30 días son fijos: no se ajustan en Administración. El
   saldo a favor con proveedores (11) se muestra aparte, en total y por proveedor: no se resta de la
   deuda total. Cada número lleva a Proveedores (11). Se ve con «Ver la deuda con proveedores»
   (R9.10).
@@ -598,9 +604,11 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E48** **Dado** dos personas que cobraron, **cuando** se mira el cierre, **entonces** dice cuánto
   cobró cada una con cada medio.
 - **E49** **Dado** un cierre con Débito $ 30.000 y Crédito $ 65.000, **cuando** se tipea $ 95.000
-  como total del posnet, **entonces** dice que coincide.
-- **E50** **Dado** el tope en $ 1.000 y E49, **cuando** se tipea $ 90.000, **entonces** dice que hay
-  $ 5.000 de diferencia y hay una anomalía «Diferencia con el posnet o el banco».
+  como total del posnet, **entonces** dice «coincide».
+- **E50** **Dado** el tope en $ 1.000 y E49, **cuando** se tipea $ 90.000, **entonces** dice «no
+  coincide», con $ 5.000 de diferencia, y hay una anomalía «Diferencia con el posnet o el banco».
+- **E141** **Dado** el tope en $ 1.000 y E49, **cuando** se tipea $ 94.500, **entonces** dice
+  «revisá», con $ 500 de diferencia, y no hay anomalía.
 - **E51** **Dado** un cierre, **cuando** no se tipea la comparación, **entonces** se guarda igual y
   el cierre dice «sin comparar».
 - **E52** **Dado** un reintegro con débito sin el tilde de «hecho», **cuando** se cierra la caja,
@@ -620,6 +628,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   muestra la marca «con ajuste» con acceso al ajuste.
 - **E55** **Dado** un ajuste de caja, **cuando** se deja el motivo vacío o no se elige el cierre,
   **entonces** no se guarda.
+- **E142** **Dado** quien tiene «Ajustar la caja», **cuando** toca «Ajuste de caja» en la caja
+  abierta o en un cierre, **entonces** se abre una hoja encima, sin salir de la pantalla; desde el
+  cierre, ese cierre ya está elegido, y al cerrar la hoja con Esc la pantalla queda como estaba.
 - **E56** **Dado** una persona con «Mover dinero de la caja» y «Ver los cierres de caja», y sin
   «Ajustar la caja», **cuando** quiere anotar un ajuste de caja, **entonces** no ve la acción; por fuera de la
   pantalla, el servidor lo rechaza.
@@ -788,6 +799,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   **cuando** se la toca, **entonces** se abre con los tres, para confirmarlos o «Este mes no».
 - **E135** **Dado** 9 categorías de gasto activas, **cuando** se carga un gasto en el celular, acá o
   en la caja, **entonces** la categoría se elige de una lista con búsqueda; con 8, de botones.
+- **E143** **Dado** el sistema recién instalado, **cuando** se carga un gasto en la caja y otro en
+  Negocio → Gastos, **entonces** las dos ofrecen la misma lista: Sueldos, Alquiler, Servicios,
+  Impuestos, Flete, Mantenimiento, Limpieza, Librería, Comida y Otros.
 - **E101** **Dado** E100 sin confirmar, **cuando** pasa el mes, **entonces** no se cargó ningún
   gasto.
 - **E102** **Dado** quien tiene «Cambiar los ajustes», **cuando** agrega la categoría «Publicidad»,
@@ -805,8 +819,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 ### Compras, cuentas y «Para el contador»
 
 - **E106** **Dado** facturas de proveedores que vencen en 3, 20 y 45 días y una vencida ayer,
-  **cuando** se mira Compras, **entonces** «vence en 7 días» suma la primera, «vence en 30 días» la
-  primera y la segunda, y lo vencido figura aparte.
+  **cuando** se mira Compras, **entonces** «vence en 7 días» suma la primera, «En 30 días, con las de
+  7» suma la primera y la segunda, y lo vencido figura aparte.
 - **E126** **Dado** una deuda con proveedores de $ 500.000 y $ 50.000 de saldo a favor con un
   proveedor, **cuando** se mira Compras, **entonces** la deuda dice $ 500.000 y el saldo a favor,
   aparte, $ 50.000 con ese proveedor.

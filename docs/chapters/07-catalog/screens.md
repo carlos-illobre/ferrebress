@@ -184,8 +184,10 @@ pueden ser el mismo (R11). La ve quien tiene «Unir productos»; sin él, no est
 
 - «Es el mismo»: lleva a unir (pantalla 4).
 - «Son distintos»: la saca, con «Deshacer»; no vuelve a aparecer (R11.7).
-- «Después»: la deja pendiente, al final. En una «Claude: puede ser», «Después» es el botón
-  principal, en el celular y en la computadora (R11.11).
+- «Después»: la deja pendiente, al final.
+- El botón principal depende de qué tan segura es: «Es el mismo» en las seguras («Mismo código de
+  barras», «Misma descripción», «Claude: es el mismo») y «Después» en una «Claude: puede ser», en el
+  celular y en la computadora (R11.11).
 - «Buscar duplicados»: busca en todo el catálogo. Si ya hay una búsqueda en marcha, muestra la que
   corre.
 - Abrir la ficha de cualquiera de los dos productos.
@@ -264,7 +266,8 @@ y Esc vuelve a la ficha.
 ## 7. Buscar con una foto
 
 En el celular, al lado de la caja de búsqueda de Productos y de la de Vender (10), sin permiso propio
-(R15.1, R15.6); en la computadora, solo con un celular vinculado, que saca la foto (R15.1). **Maqueta:** se diseña en la
+(R15.1, R15.6); en la computadora, con un celular vinculado, que saca la foto, y sin él, la cámara
+con «Vinculá el celular», que ofrece vincularlo (R15.1). **Maqueta:** se diseña en la
 etapa 2.
 
 **El recorrido:**
@@ -275,7 +278,8 @@ etapa 2.
 3. Las palabras que devuelve quedan escritas en la caja, y la lista muestra lo que coincide. Se
    corrigen tipeando (R15.2).
 
-**Apagado, diciendo por qué:** sin conexión, sin clave de la IA o con el tope alcanzado (R15.3).
+**Apagado, diciendo por qué:** sin conexión, sin clave de la IA, con el tope alcanzado, o con «Buscar
+con una foto» o toda la IA apagada en Administración («La IA está apagada») (R15.3).
 **Si no la reconoce:** «No pude reconocerla: escribí qué es» (R15.5).
 
 ## 8. Lo que la etapa c y otros capítulos suman a Productos y a la ficha

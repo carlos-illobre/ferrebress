@@ -9,7 +9,8 @@ Los sectores del local y contar lo que hay en cada uno. Reglas completas en [rul
 ### El sector
 
 - **Un sector es un lugar del local con un nombre libre** («Pasillo 2 · Estante 4»), en una sola lista
-  que se ordena como se recorre el local.
+  que se ordena como se recorre el local: en la computadora, arrastrando; en el celular, con «Más
+  adelante» y «Más atrás».
 - **Un producto tiene un solo sector,** el que se ve en la ficha y al vender (09). Lo que está en otro
   lugar se suma en el mismo renglón al contarlo.
 - **El sector se pone** desde la ficha, desde la lista de stock eligiendo varios a la vez, o al contar
@@ -25,7 +26,8 @@ Los sectores del local y contar lo que hay en cada uno. Reglas completas en [rul
   «Revisar», antes de cerrar.
 - **El producto se elige** escaneando, buscando por texto o recorriendo la lista del sector, que
   muestra lo que falta contar. «Contar escaneando» suma 1 con cada lectura, con la cámara abierta,
-  como en la venta; en el celular es una forma de «Escanear», y «Revisar y cerrar» va en «Otras cosas»
+  como en la venta, y el contador muestra un «clic» visible (en el celular, además vibra, después del
+  primer toque); en el celular es una forma de «Escanear», y «Revisar y cerrar» va en «Otras cosas»
   mientras quedan productos sin contar.
 - **Contar dos veces el mismo producto** muestra lo que ya había y ofrece «Sumar» o «Reemplazar».
 - **Del sector se baja un PDF para imprimir,** con código y descripción y sin cantidades esperadas; lo

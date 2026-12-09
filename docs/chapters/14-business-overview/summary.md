@@ -39,7 +39,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   anomalías.
 - **Un cierre guardado no se cambia:** lo mal contado se corrige con un «Ajuste de caja», con motivo,
   en la caja siguiente, con la referencia al cierre que corrige. Lo anota quien tiene «Ajustar la
-  caja», que incluye «Ver los cierres de caja».
+  caja», que incluye «Ver los cierres de caja», en una hoja que se abre encima, desde la caja o
+  desde un cierre.
 - **Devolver dinero hoy por una venta de un día cerrado** sale de la caja de hoy; aquel cierre no
   cambia.
 - **Una venta hecha sin conexión que llega después del cierre de su día** cuenta en su día: el cierre
@@ -67,7 +68,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   cantidad de cuotas, transferencia o QR), lo vendido en cuenta corriente, lo pagado con saldo a
   favor y lo cobrado por cada persona.
 - **La comparación con el posnet y el banco es opcional:** se tipea el total del cierre del posnet y
-  lo que entró por transferencia o QR; si la diferencia pasa el tope de la caja, va a las anomalías.
+  lo que entró por transferencia o QR, y dice «coincide» (sin diferencia), «revisá» (hasta el tope de
+  la caja) o «no coincide» (pasa el tope, y va a las anomalías).
 - **Los reintegros electrónicos sin el tilde de «hecho»** (10) se listan en el cierre; los que quedan
   pendientes pasan a la caja siguiente. Igual la parte electrónica de un pago de cuenta corriente
   anulado después del cierre (13).
@@ -127,8 +129,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ### Gastos
 
-- **Las categorías** son una lista corta que arma un Administrador, de arranque: Sueldos, Alquiler,
-  Servicios, Impuestos, Flete, Mantenimiento y Otros. Es la misma de los gastos de la caja.
+- **Las categorías** son una sola lista, para la caja y para Negocio, que arma un Administrador; de
+  arranque: Sueldos, Alquiler, Servicios, Impuestos, Flete, Mantenimiento, Limpieza, Librería, Comida y Otros.
 - **Los gastos que no salen de la caja** se cargan en Negocio → Gastos, con fecha, categoría, importe
   y medio. Los que se repiten se marcan «todos los meses», y cada mes se proponen para confirmar el
   importe (en el celular, en una franja «N gastos para confirmar» que se abre al tocarla).
@@ -140,7 +142,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 ### Compras, cuentas e impuestos
 
 - **De las compras se ve** lo comprado por proveedor, los pagos hechos, la deuda a la fecha y lo que
-  vence en 7 y en 30 días, plazos fijos (11); el saldo a favor con proveedores, aparte de la deuda.
+  vence en 7 y en 30 días, plazos fijos, el de 30 con las de 7 y diciéndolo (11); el saldo a favor con proveedores, aparte de la deuda.
   Todo eso se ve con «Ver la deuda con proveedores», en todos lados.
 - **De los clientes se ve** el total que deben, lo atrasado y el saldo a favor, con un toque para ir a
   «Para recordar» (13).
@@ -175,3 +177,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 - **Negocio → Resumen, Ventas, Compras, Inventario, Gastos y «Para el contador».**
 
+## Lo que falta decidir
+
+- Que Carlos confirme el criterio de la comparación con el posnet (R6.3): «coincide» sin diferencia,
+  «revisá» con una diferencia hasta el tope de la caja y «no coincide» si lo pasa.

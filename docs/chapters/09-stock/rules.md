@@ -87,7 +87,7 @@ aunque el sistema diga que no hay.
 - **R3.6** **Depósito → Stock** muestra los productos con su descripción, su marca, su código, su
   cantidad con las marcas y su sector, agrupados por sector, que es como se recorre el depósito: los
   sectores, en el orden de su lista (16 · R2.2), y dentro de cada uno, los productos en orden
-  alfabético. Los «Sin sector» van al final, en un grupo aparte. Se busca mientras se escribe, con las
+  alfabético. Los productos sin sector van al final, en un grupo «Sin sector». Se busca mientras se escribe, con las
   reglas de la búsqueda del catálogo (07 · R3), o escaneando el código (03 · R9). Se baja de a
   partes. Al abrir un producto, en la computadora su tarjeta de stock (lo de la ficha que es del
   depósito: cantidad, sector, «Hay N», «Sacar N» e historia) se ve al costado de la lista, sin

@@ -21,7 +21,8 @@ aprobado; las fotos (R10), con 07b2b (que la computadora se la pida al celular),
 - **La conexión:** directa por el Wi-Fi; si no se puede, por el servidor, sin reintentar sola; sin
   internet, la directa sigue y, al volver, se encuentran solos. Mientras espera, solo escucha la computadora a la vista; con la pantalla
   del celular apagada unos minutos, la directa se conserva (R3).
-- **El indicador:** siempre a la vista en los dos, un dibujo o un color y un texto corto; al tocarlo, el detalle, los
+- **El indicador:** siempre a la vista en los dos, un teléfono de latas con su color y un texto corto, y
+  el estado en el hilo (tenso, con nudo, flojo, cortado); al tocarlo, el detalle, los
   botones y la tira del día, que queda solo en el dispositivo (R4).
 - **Desconectar y reconectar:** cada uno por su lado sin desvincular, hasta «Reconectar»;
   desvincular pide confirmación (R5).
@@ -56,4 +57,5 @@ aviso de reemplazar y la confirmación de desvincular en el celular.
 
 ## Lo que falta decidir
 
-Nada.
+- Que Carlos confirme el hilo de «Esperando al celular», «Esperando a la computadora» y «Sin
+  internet»: se propone flojo, como «Desconectado», distinguidos por el color y el texto (R4.1).

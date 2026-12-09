@@ -82,7 +82,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 
 - **Arriba:** el total, cuántas ventas, lo cobrado con cada medio de pago y el promedio por venta, y
   aparte lo devuelto y lo anulado.
-- **La ganancia del día** se ve solo con «Ver la ganancia» (14), que incluye «Ver costos».
+- **La ganancia del día,** también en el informe del día de «Ventas del día», se ve solo con «Ver la
+  ganancia» (14), que incluye «Ver costos».
 - **Quien vende sin «Ver las ventas del día»** ve solo sus propias ventas de hoy, sin totales.
 - **Otro día,** con «Ver ventas de otros días»: de una lista de los últimos 7 días, o con «Elegir
   fecha».
@@ -113,8 +114,9 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 
 ### Armar la venta
 
-- **Buscar con una foto** (07) está también en Vender, al lado de la caja de búsqueda, solo en el
-  celular.
+- **Buscar con una foto** (07) está también en Vender, al lado de la caja de búsqueda: en el celular,
+  con su cámara; en la computadora, con el celular vinculado, y sin él, con «Vinculá el celular».
+  Sin clave, con el tope alcanzado o con la IA apagada, se ve apagada y dice el motivo.
 - **Vender en el celular:** a la vista, el cliente, el buscador, «Escanear» y «Cobrar»; todo lo demás,
   en «Otras cosas».
 - **Lo que no está en el catálogo** se vende como ítem libre, con descripción y precio tipeados: no
@@ -218,6 +220,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   crédito de la seña, que queda como saldo a favor del cliente. Si pasan los días que fija
   Administración (06), de arranque 30, desde el aviso sin que lo retire, queda «Sin retirar» y lo
   apartado se libera.
+- **La pantalla** los muestra agrupados por estado y, dentro de cada uno, del más viejo al más nuevo.
 
 ### Dólares (07, 08 y 06)
 
@@ -273,7 +276,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   con cuántas veces se pidió, por qué motivo y en qué período; el período y el motivo se ven arriba
   (en el celular, Hoy, Semana y Mes; el rango, en «Otras cosas»). «Juntar con…» une solo descripciones
   libres. Desde ahí un producto se pasa a mano
-  a «para comprar» (11), y sale de esa lista cuando entra en un pedido enviado.
+  a «para comprar» (11), y sale de esa lista cuando entra en un pedido enviado. En la computadora,
+  Alt + C lo pasa, Alt + 5 a 8 eligen el motivo y Alt + P el período.
 
 ### Sin conexión (15b)
 

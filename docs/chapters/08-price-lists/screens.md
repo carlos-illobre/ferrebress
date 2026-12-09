@@ -97,7 +97,7 @@ espera» de un proveedor.
   cuándo (R6.2). Si la leyó un lector nuevo, «Lector nuevo: revisala» bien a la vista (R5.7).
 - El resumen: nuevos, cambian de costo (con la variación promedio, sin los «Para revisar»), quedan igual, ya no vienen y
   filas salteadas. Cada número filtra el detalle al tocarlo.
-- «Para revisar», arriba de todo: los costos que cambian más que el porcentaje del ajuste (R6.4).
+- «Para revisar», arriba de todo: los costos que cambian más que el porcentaje del ajuste de Administración (R6.4; 06 · R8.1, de arranque 50 %).
 - El detalle, producto por producto: código, descripción, marca, costo anterior y nuevo, y cuánto
   cambia; los que cambian primero. Cada costo deja ver su cuenta (R3.4). Se busca por código o
   palabras, y se baja de a partes (R6.3).

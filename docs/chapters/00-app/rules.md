@@ -11,7 +11,11 @@ ambiente de pruebas.
 - **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra. En el celular el menú de abajo tiene cinco partes, como piden las guías de los teléfonos: Caja va como pestaña de Vender, fija al lado de la pestaña Vender (Vender · Caja · Ventas del día · Presupuestos · Pedidos de clientes), y Cierres está dentro de Caja. Caja no va nunca a «Más» (R1.11), aunque no entren las demás pestañas: es la que más se usa después de vender.
   En la computadora va a la izquierda; en el celular, abajo. Dónde va el menú no es una regla que
   limite al director de arte: es la elección de hoy.
-- **R1.2** Cada parte tiene sus pestañas (el submenú):
+- **R1.2** Cada parte tiene sus pestañas (el submenú): las vistas entre las que se pasa dentro de
+  la parte. «Pestaña» nombra la vista, no su forma: el paso de una a otra puede ser una tira de
+  pestañas, cajones u objetos, como lo elija el diseño. Lo fijo es que cada vista se ve con su nombre
+  y su número de lo que hay para mirar (R1.9), en el orden de esta regla, y se elige de un toque o con
+  ← y → (R2.3).
   - Vender: Vender · Ventas del día · Presupuestos · Pedidos de clientes (10 · R1.1).
   - Catálogo: Productos · Listas · Duplicados · Ítems libres (07 · R11.1, 08 · R1.1, 10 · R2.9).
   - Depósito: Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir · Conteos
@@ -26,7 +30,7 @@ ambiente de pruebas.
     las personas; administrarlas y ver lo que hicieron no es parte del negocio). En el celular, Más es una
     sola lista, sin grupos, en este mismo orden.
 - **R1.11** **En el celular y en la computadora, las pestañas que no entran en el ancho van a un «Más» al
-  final de la tira:** se ven las que entran enteras, en el orden de R1.2, y la última posición es «Más», que
+  final de la tira** (la fila de las vistas, tenga la forma que tenga, R1.2): se ven las que entran enteras, en el orden de R1.2, y la última posición es «Más», que
   abre la lista de las que faltan, en el mismo orden. Si la pestaña abierta es una de las de «Más»,
   la tira lo dice en «Más»: su nombre y, si las escondidas tienen algo que mirar, su número, separado
   por una raya fina. Si entran todas, no hay «Más». No cambia qué pestañas hay ni su orden:
@@ -131,6 +135,13 @@ pantalla.
   si el renglón no tiene «Otras cosas», el de la ficha que se ve; sin ficha, el de la pantalla. Si la ficha
   muestra el renglón marcado (la lista con la ficha al lado), los dos son uno solo: el de la ficha.
   Un menú «Otras cosas» con muchas acciones las ordena en grupos, cada uno con su título.
+  **Un filtro puede estar además a la vista:** si es algo que se toca de una vez (un interruptor que se
+  prende y se apaga, una marca con su nombre que se toca para elegirla), puede verse en la pantalla,
+  además de en «Otras cosas», y los dos hacen lo mismo. Vale para todo filtro que un capítulo pone en
+  «Otras cosas» de la pantalla.
+  **«Otras cosas» de una ficha puede ser su dorso:** la ficha se da vuelta con Alt + . (o tocando
+  «Otras cosas») y muestra atrás sus acciones, con las mismas reglas de R2.15; Esc la vuelve a dar
+  vuelta.
   Abre aunque el cursor esté en una caja de texto, sin escribir nada en ella, así se usa sin soltar
   el buscador. Con el mouse, se abre tocándolo.
 - **R2.15** **Adentro de «Otras cosas».** Se abre al lado de lo que lo abrió, con la primera opción marcada:
@@ -263,8 +274,9 @@ pantalla.
   del negocio, que se fija al instalar el sistema y es la misma para todos (06 · R5). El día del negocio («hoy» para
   las ventas, el cierre de caja) sale de esa zona.
 - **R8.5** Cada persona elige en Configuración solo el formato de la hora (24 horas o a. m./p. m.);
-  por omisión, 24 horas (04 · R3). La fecha no se elige: va en el orden día,
-  mes y año.
+  por omisión, 24 horas (04 · R3). La fecha no se elige: se escribe dd/mm/aaaa, con dos cifras para
+  el día y el mes y cuatro para el año («09/12/2026»), en toda la aplicación, en las planillas que
+  se bajan y en lo que se imprime.
 
 ## 9. Si algo falla
 
@@ -340,6 +352,10 @@ pantalla.
   **cuando** se abre la aplicación en cada una, **entonces** todo se ve entero, sin desplazarse hacia
   el costado.
 
+- **E63** **Dado** un diseño en el que las vistas de una parte son cajones en lugar de pestañas,
+  **cuando** se abre Negocio, **entonces** cada cajón muestra su nombre y su número de lo que hay para
+  mirar, en el orden de R1.2, y ← y → pasan de uno a otro como entre pestañas.
+
 ### El teclado
 
 - **E05** **Dado** una pantalla con una caja principal en la computadora, **cuando** se abre,
@@ -388,6 +404,13 @@ pantalla.
   letra de una opción, sin Alt, **entonces** se abre como si se la tocara.
 - **E17c** **Dado** una pantalla que usa Alt M para un botón suyo, **cuando** se toca Alt M,
   **entonces** se hace lo de ese botón y no se abre Más.
+
+- **E64** **Dado** una pantalla con un filtro en «Otras cosas» que además está a la vista como un
+  interruptor, **cuando** se lo prende con un toque, **entonces** la lista se filtra igual que al
+  elegirlo en «Otras cosas», y «Otras cosas» lo muestra prendido.
+- **E65** **Dado** una ficha cuyo «Otras cosas» es su dorso, **cuando** se toca Alt + ., **entonces**
+  la ficha se da vuelta y muestra sus acciones con la primera marcada; **cuando** se toca Esc, vuelve
+  a mostrar el frente y la marca queda donde estaba.
 
 ### Los textos
 
@@ -491,6 +514,9 @@ pantalla.
   «hoy» es el mismo día para las dos.
 - **E48** **Dado** un número calculado, **cuando** se lo mira, **entonces** se puede ver cómo se
   calculó desde la misma pantalla.
+- **E66** **Dado** una venta del 9 de diciembre de 2026, **cuando** se la mira en la pantalla, en la
+  planilla que se baja o en el comprobante, **entonces** la fecha dice «09/12/2026», sea cual sea
+  el formato de la hora que eligió la persona.
 
 ### Si algo falla
 

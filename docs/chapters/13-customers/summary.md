@@ -32,7 +32,7 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 - **Una cuenta está «atrasada»** desde los días que fija Administración (06), de arranque 30, contados
   desde la venta impaga más vieja. Venderle a un cliente atrasado avisa sin frenar.
 - **La antigüedad de la deuda** se ve en días y repartida en «hasta 30», «31 a 60» y «más de 60»,
-  tramos fijos.
+  tramos fijos; la de la «Deuda anterior» cuenta desde que se cargó.
 - **La deuda que ya estaba en el cuaderno** se carga como una «Deuda anterior» por cliente, con su
   fecha y su importe: no lleva factura y no mueve stock ni caja. La carga quien tiene «Administrar
   clientes», y la mal cargada se anula con un motivo; si ya tenía pagos, lo pagado pasa a las demás
@@ -112,10 +112,11 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 ### Las pantallas
 
 - **Negocio → Clientes:** la lista, que se busca por nombre, teléfono o CUIT, con los filtros «Con
-  deuda», «Atrasados», «Con saldo a favor» y «Dados de baja», y arriba el total que deben y el total
+  deuda», «Atrasados», «Con saldo a favor» y «Dados de baja», excluyentes (uno por vez), y arriba el total que deben y el total
   en saldo a favor; y «Para recordar».
 - **La ficha:** los datos; el saldo con su cuenta; las ventas, los pagos, los presupuestos y los
-  pedidos; lo que más compra; y «Cobrar», «Resumen» y «Recordar». En el celular, lo secundario
+  pedidos; lo que más compra; y «Cobrar», «Resumen» y «Recordar». En la computadora, Alt + D, U, F,
+  P y O van a Datos, Cuenta, Saldo a favor, Pagos y Compras, y Alt + C cobra. En el celular, lo secundario
   (configurar la cuenta, Unir, Dar de baja y Borrar) va en «Otras cosas» de la ficha.
 - **Desde Vender:** elegir el cliente, el alta rápida y «Cobrar cuenta».
 

@@ -120,7 +120,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   desde el último aviso (o desde que llegó, si no se avisó) sin que retire lo que llegó, el pedido
   queda «Sin retirar» y lo apartado se libera. Todavía se puede retirar, si hay, o cancelar; la seña
   queda en el pedido hasta entonces.
-- **R18.11** **La pantalla «Pedidos de clientes»** muestra, del más viejo al más nuevo, cada pedido con sus
+- **R18.11** **La pantalla «Pedidos de clientes»** muestra los pedidos agrupados por estado, en el
+  orden de R18.3 (Pendiente, Llegó en parte, Llegó, Sin retirar, Retirado y Cancelado), y dentro de
+  cada estado del más viejo al más nuevo; cada pedido con sus
   renglones (producto, cantidad y cuánto llegó), el nombre y el teléfono, el día prometido, la seña,
   su estado y quién lo tomó. Se busca por nombre, teléfono o producto y se filtra por estado; de
   arranque, los que no están retirados ni cancelados. Los que pasaron su día prometido sin llegar se
@@ -152,7 +154,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   libres: un grupo de un producto del catálogo no lo ofrece, ni se lo puede elegir para juntar. El
   período y el filtro por motivo se ven arriba, en el celular y en la computadora, y se repiten en
   «Otras cosas» de la pantalla. En el celular, hoy, esta semana y este mes quedan a la vista arriba, con el
-  motivo; el rango de fechas, en «Otras cosas».
+  motivo; el rango de fechas, en «Otras cosas». En la computadora, las letras fijas son tres: Alt + C
+  pasa el grupo elegido a «Para comprar» (R19.5), Alt + 5 a Alt + 8 eligen el motivo del filtro, en
+  el orden de R19.2, y Alt + P y después la letra del período lo cambia, como en Negocio (14).
 - **R19.5** **Desde ahí un producto se pasa a «para comprar»** (11), con un toque, quien además
   tiene «Encargar compras»: nada de «No llevó» aparece ahí solo. Lo pasado queda marcado «En para
   comprar» en su grupo, no se puede pasar dos veces, y sale de «Para comprar» cuando entra en un
@@ -251,6 +255,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   **entonces** el servidor lo rechaza.
 - **E272** **Dado** un dispositivo sin conexión, **cuando** se quiere tomar un pedido, **entonces**
   está en gris y dice que necesita conexión.
+- **E338** **Dado** un pedido «Llegó» del 01/12, uno «Pendiente» del 05/12 y otro «Pendiente» del
+  02/12, **cuando** se abre «Pedidos de clientes», **entonces** se ven primero los «Pendiente», el
+  del 02/12 antes que el del 05/12, y después, en su grupo, el «Llegó».
 
 ### «No llevó»
 
@@ -278,6 +285,10 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **E336** **Dado** un grupo de la descripción libre «tarugo nylon 12» y otro del producto «Tarugo
   Fischer 8», **cuando** se abre «Otras cosas» de cada uno, **entonces** el primero ofrece «Juntar con…» y
   el segundo no; al juntar el primero, el del producto no se ofrece para elegir.
+- **E339** **Dado** «Lo que no se vendió» en la computadora, con quien tiene «Encargar compras» y un
+  grupo de producto elegido, **cuando** toca Alt + C, **entonces** el producto pasa a «Para comprar»;
+  **cuando** toca Alt + 5, **entonces** se filtra por «No había», y con Alt + 8, por «Lo va a
+  pensar»; **cuando** toca Alt + P y la letra de «esta semana», **entonces** se ve lo de esta semana.
 - **E280** **Dado** una persona con «Ver lo que no se vendió» y «Encargar compras», **cuando** pasa
   un producto a «para comprar», **entonces** aparece en «Para comprar» (11) y queda en Quién hizo
   qué.

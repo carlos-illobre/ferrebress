@@ -104,8 +104,8 @@ quita, el resto sigue andando igual.
 
 ## 4. El indicador del vínculo
 
-- **R4.1** Está **siempre a la vista**, en el celular y en la computadora: un dibujo o un color y un
-  texto corto. En la computadora, en el marco; en el celular, en la cabecera de cada
+- **R4.1** Está **siempre a la vista**, en el celular y en la computadora: siempre el mismo dibujo, un
+  teléfono de latas, con su color y un texto corto. En la computadora, en el marco; en el celular, en la cabecera de cada
   pantalla. En la computadora va al lado de la luz de conexión, que dice
   siempre si ya se envió todo; en el celular va en el lugar de la luz, que aparece a su lado solo sin
   conexión o con algo por enviar (00 · R4.1). Dice uno de estos estados:
@@ -115,6 +115,11 @@ quita, el resto sigue andando igual.
   - «Desconectado»: vinculados, pero cada uno por su lado (R5.1);
   - «Esperando al celular» o «Esperando a la computadora»: el otro no tiene la aplicación abierta;
   - «Sin internet»: vinculados, sin conexión directa y sin internet para encontrarse (R3.4).
+
+  El estado se ve en el hilo del teléfono de latas, además de en el color y el texto: tenso es
+  «Directo»; con un nudo, «Por el servidor»; flojo, «Desconectado»; cortado o sin hilo, «Sin
+  vincular». «Esperando al celular», «Esperando a la computadora» y «Sin internet» llevan el hilo
+  flojo, como «Desconectado», y se distinguen por su color y su texto.
 - **R4.2** **Al tocarlo, muestra el detalle:** el estado explicado en una frase, con qué dispositivo
   (por su nombre, 04 · R9, o por el navegador si no tiene)
   está vinculado («Chrome en Android»), desde cuándo y hasta cuándo dura si no se usa (R2.2), y
@@ -370,6 +375,10 @@ quita, el resto sigue andando igual.
   cuando** se apaga el selector y no queda ningún canal abierto, al minuto dice 0.
 - **E46** **Dado** el celular vinculado, **cuando** se mira el indicador en la cabecera, **entonces**
   dice el estado y, en un renglón debajo, los KB por minuto que gasta la aplicación ahora.
+- **E69** **Dado** el indicador del vínculo, **cuando** el estado pasa de «Directo» a «Por el
+  servidor», después a «Desconectado» y al final a «Sin vincular», **entonces** el dibujo es siempre
+  el teléfono de latas, y su hilo pasa de tenso a tener un nudo, después a flojo y al final a
+  cortado, cada vez con el color y el texto de su estado.
 - **E25** **Dado** una persona sin vínculo, **cuando** toca el indicador en el celular, **entonces** ve
   «En la computadora, tocá el indicador y leé el código» y «Leer el código».
 - **E26** **Dado** dos dispositivos vinculados, **cuando** se toca el indicador, **entonces** el detalle

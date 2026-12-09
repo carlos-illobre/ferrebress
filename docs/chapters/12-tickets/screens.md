@@ -28,7 +28,7 @@ A donde se llega. Para cualquiera con sesión.
   (con la versión o el motivo, si los tiene), si frena el trabajo, cuándo se mandó y si está «Sin
   mandar» (R4.1) o unido a otro («Igual al 47», R6.6). Uno unido a otro muestra el estado del
   principal (R6.6).
-- Cada pestaña con su número: «Mis avisos», el de R7.2; con el permiso, el paso a «Todos» (R7.3) y a
+- Cada vista con su número, sea pestaña, cajón u objeto (00 · R1.2): «Mis avisos», el de R7.2; con el permiso, el paso a «Todos» (R7.3) y a
   «Errores sin aviso», cada uno con su número de cosas nuevas.
 
 **Se puede:**
@@ -87,7 +87,8 @@ Todo lo de un aviso. Se llega desde «Mis avisos» o desde «Todos».
   mandó y cuándo, la versión, el dispositivo y la pantalla desde la que se avisó.
 - El texto, la captura, las fotos (cada una se agranda al tocarla) y, con «Algo anda mal», los
   pasos. Si ya se borraron, «Ya no se guardan la captura ni las fotos» (R9.1).
-- Los mensajes y los cambios de estado, en orden, con quién y cuándo (R6.5).
+- Los mensajes y los cambios de estado, en orden, con quién y cuándo (R6.5). En el celular, la
+  conversación queda guardada y se abre con «Cómo sigue».
 - Si está unido a otro, «Igual al 47», con el estado y los mensajes de ese; si tiene avisos unidos,
   cuántos y de quién (R6.6). El autor de un aviso unido no ve el texto ni la captura del otro
   (R1.4).

@@ -345,9 +345,12 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   - **«Después»,** que la deja pendiente, al final de la lista.
 - **R11.8** **El orden y el filtro:** primero las más seguras («Mismo código de barras», «Misma
   descripción», «Claude: es el mismo», «Claude: puede ser»). Se filtra por motivo.
-- **R11.11** **Las «Claude: puede ser» van al final de la cola,** también detrás de las que se dejaron
-  para «Después», y en ellas **«Después» es el botón principal**, el destacado: comparar dos productos parecidos, a veces sin foto, es fácil de errar, y ante la
-  duda conviene dejarla. «Es el mismo» y «Son distintos» siguen estando, con las mismas reglas. Vale
+- **R11.11** **La acción principal depende de qué tan segura es la sugerencia** (00 · R1.12). En las
+  seguras («Mismo código de barras», «Misma descripción» y «Claude: es el mismo»), **«Es el mismo» es
+  el botón principal**. Las dudosas, «Claude: puede ser», van al final de la cola, también detrás de
+  las que se dejaron para «Después», y en ellas **«Después» es el botón principal**, el destacado:
+  comparar dos productos parecidos, a veces sin foto, es fácil de errar, y ante la duda conviene
+  dejarla. «Es el mismo» y «Son distintos» siguen estando, con las mismas reglas. Vale
   igual en el celular y en la computadora.
 - **R11.9** **Una sugerencia se cierra sola** cuando sus dos productos ya son uno, o cuando deja de
   ser cierta (a uno le cambiaron el código de barras, o los dos pasaron a tener un proveedor en
@@ -445,7 +448,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R15.1** **En el celular, «Buscar con una foto»,** al lado de la caja de búsqueda de Catálogo y de
   la de Vender (10), abre la cámara del teléfono para sacarle una foto a la pieza que trae el
   cliente. En la computadora está solo con un celular vinculado: la foto se le pide a él, como la de
-  la mercadería que llega (03 · R10; 11 · R7.3), y sin celular vinculado el botón no se ve.
+  la mercadería que llega (03 · R10; 11 · R7.3). Sin celular vinculado, la cámara se ve igual, con
+  «Vinculá el celular»: al tocarla, ofrece vincularlo (03), en lugar de no verse.
 - **R15.2** **Claude la describe con palabras de ferretería** (qué es, el material, la medida si se
   ve): esas palabras quedan escritas en la caja y se buscan como cualquier búsqueda (R3.1). Se pueden
   corregir tipeando.
@@ -763,6 +767,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **E158** **Dado** una sugerencia «Claude: puede ser» a la vista, **cuando** se mira, **entonces**
   «Después» es el botón principal, en el celular y en la computadora; «Es el mismo» y «Son
   distintos» siguen estando.
+- **E159** **Dado** una sugerencia «Mismo código de barras» a la vista, **cuando** se mira, **entonces**
+  «Es el mismo» es el botón principal, en el celular y en la computadora; «Son distintos» y
+  «Después» siguen estando.
 - **E101** **Dado** 30 sugerencias, 4 de «Mismo código de barras», **cuando** se filtra por ese
   motivo, **entonces** quedan las 4; sin filtro, van primeras.
 - **E102** **Dado** una persona sin «Unir productos», **cuando** mira Catálogo, **entonces** no ve
@@ -899,8 +906,10 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **E150** **Dado** «Tarugo nylon 8 mm» de un proveedor y «Tarugo de nylon 8mm S8» de otro, que
   aparece al buscar la descripción del primero, **cuando** se buscan duplicados, **entonces** ese par
   se le consulta a Claude; un par que el buscador no encuentra parecido, no.
-- **E151** **Dado** la computadora, **cuando** se mira la búsqueda de Catálogo o la de Vender,
-  **entonces** no está «Buscar con una foto»; en el celular, está en las dos.
+- **E151** **Dado** la computadora sin celular vinculado, **cuando** se mira la búsqueda de Catálogo
+  o la de Vender, **entonces** «Buscar con una foto» se ve con «Vinculá el celular», y al tocarlo
+  ofrece vincularlo; con el celular vinculado, le pide la foto a él; en el celular, está en las dos
+  y abre su cámara.
 - **E152** **Dado** un producto en kg, **cuando** se escribe la cantidad 0,25, **entonces** vale; en
   m o L, 0,25 no vale y 0,3 sí.
 - **E153** **Dado** un producto dado de baja y «sin contar» que no recibió compras, **cuando** se

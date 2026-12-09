@@ -69,7 +69,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   acentos ni mayúsculas (00 · R7.4), y se baja de a partes. Los clientes dados de baja no aparecen,
   salvo con su filtro (R10.4).
 - **R1.10** **Los filtros de la lista:** «Con deuda», «Atrasados» (R5.5), «Con saldo a favor» y
-  «Dados de baja», que además deja elegir «con deuda o saldo» (R10.4). Arriba de la lista, el total
+  «Dados de baja», que además deja elegir «con deuda o saldo» (R10.4). Son excluyentes: hay uno por
+  vez, y elegir uno saca el que estaba. Arriba de la lista, el total
   que deben todos los clientes y el total en saldo a favor; cada uno filtra la lista al tocarlo.
 
 ## 2. La ficha del cliente
@@ -142,7 +143,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R5.7** **La cuenta del cliente** muestra el saldo; el límite y cuánto le queda; las ventas
   impagas, de la más vieja a la más nueva, cada una con su fecha, su factura, su importe, lo que
   falta pagar y cuántos días tiene; y la antigüedad de la deuda, repartida en «hasta 30», «31 a 60»
-  y «más de 60» días. Esos tramos son fijos: no cambian con el ajuste del atraso (R5.5) ni se
+  y «más de 60» días. Los días de la «Deuda anterior» (R6) se cuentan desde que se cargó, no desde
+  la fecha que se le puso. Esos tramos son fijos: no cambian con el ajuste del atraso (R5.5) ni se
   ajustan en Administración.
 - **R5.8** **Todo número de la cuenta dice de dónde sale** (00 · R8.1): el saldo se abre en las
   ventas, los pagos y los demás movimientos que lo forman.
@@ -158,9 +160,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   cliente con la cuenta habilitada.
 - **R6.2** **No es una venta:** no lleva factura, no mueve stock y no entra en la caja ni en las
   ventas de «Cómo va el negocio» (14).
-- **R6.3** **Se comporta como la venta impaga más vieja:** cuenta para el límite, para el atraso y la
-  antigüedad con su fecha, y se paga como cualquier venta (R7.4). La fecha no puede ser posterior a
-  hoy.
+- **R6.3** **Se comporta como la venta impaga más vieja:** cuenta para el límite y para el atraso con
+  su fecha (R5.5), y se paga como cualquier venta (R7.4). Para la antigüedad (R5.7), sus días se
+  cuentan desde que se cargó. La fecha no puede ser posterior a hoy.
 - **R6.4** **Una «Deuda anterior» mal cargada se anula,** con un motivo obligatorio y «Administrar
   clientes»: deja de contar en la deuda y queda a la vista como anulada, con quién la anuló y por
   qué. No se le cambia la fecha ni el importe: se anula y se carga otra. Si ya tenía pagos
@@ -357,6 +359,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   a favor; al tocar el primero quedan los dos que deben.
 - **E09** **Dado** el celular y la computadora vinculados, **cuando** en la computadora se abre una
   ficha, **entonces** el celular muestra la misma ficha.
+- **E115** **Dado** la ficha de un cliente en la computadora, **cuando** se toca Alt + D, Alt + U,
+  Alt + F, Alt + P o Alt + O, **entonces** se va a Datos, Cuenta, Saldo a favor, Pagos o Compras; y
+  Alt + C abre «Cobrar».
 
 ### La ficha
 
@@ -484,6 +489,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **E111** **Dado** E110 con una venta impaga de $ 30.000 en vez de $ 10.000, **cuando** se anula
   la «Deuda anterior», **entonces** los $ 25.000 pasan a esa venta, de la que faltan $ 5.000, y no
   queda saldo a favor.
+- **E114** **Dado** una «Deuda anterior» de $ 40.000 con fecha de hace 50 días, cargada hoy,
+  **cuando** se mira la cuenta del cliente, **entonces** en la antigüedad figura en «hasta 30», con 0
+  días, y el cliente igual está atrasado por su fecha (R5.5).
 
 ### Los pagos
 
@@ -557,6 +565,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   cancelado pasa a su saldo, **entonces** la deuda queda en $ 0 y tiene $ 2.000 a favor.
 - **E104** **Dado** la lista, **cuando** se filtra «Con deuda» y después «Con saldo a favor»,
   **entonces** ningún cliente aparece en las dos.
+- **E113** **Dado** la lista filtrada por «Atrasados», **cuando** se elige «Con saldo a favor»,
+  **entonces** «Atrasados» deja de estar elegido y se ven solo los clientes con saldo a favor.
 
 ### Reclamar
 

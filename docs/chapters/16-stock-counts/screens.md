@@ -57,7 +57,8 @@ cuántos productos no tienen.
 **Se puede,** con «Contar stock»:
 
 - Crear un sector, con solo su nombre; el repetido o el vacío se rechazan en el lugar (R2.1).
-- Renombrarlo y cambiarlo de lugar en la lista: se guarda al hacerlo, con «Deshacer» (R1.6, R2.2).
+- Renombrarlo y cambiarlo de lugar en la lista: en la computadora, arrastrándolo; en el celular, con
+  «Más adelante» y «Más atrás», sin arrastrar. Se guarda al hacerlo, con «Deshacer» (R1.6, R2.2).
 - Borrarlo: si tiene productos, antes dice cuántos quedan «Sin sector»; con un conteo abierto, no se
   puede y dice por qué (R2.6).
 - Abrir un sector (pantalla 3).
@@ -119,7 +120,8 @@ Contar un sector (R4). Es la pantalla que más se usa con el celular.
 **Se puede,** con «Contar stock»:
 
 - «Contar escaneando»: la cámara queda abierta y lee de corrido; cada lectura suma 1 al producto
-  leído y se ve cuánto lleva; suena o vibra con cada una (R4.4).
+  leído y se ve cuánto lleva; con cada una, el contador muestra un «clic» visible y, en el celular,
+  vibra, una vez que la persona tocó la pantalla (R4.4).
 - Corregir o quitar un renglón (R4.10).
 - Anotar algo «Encontrado sin producto», con descripción y cantidad (R4.8); se ofrece solo cuando
   se lee un código que no es de ningún producto (R4.6).

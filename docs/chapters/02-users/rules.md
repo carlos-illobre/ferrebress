@@ -203,7 +203,9 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   y por qué. No hay «Cancelar»: salir es descartar. Si se sale con cambios sin guardar (volver a la
   lista, otra opción del menú o atrás), se pregunta «¿Descartar los cambios del rol?», con «Seguir editando» y
   «Descartar». Si lo que se guarda da acceso (darle el rol a alguien o sumar un permiso), pide
-  Google o la huella (R3.8) una sola vez.
+  Google o la huella (R3.8) una sola vez. «Guardar rol» es la acción principal de la pantalla del
+  rol (00 · R1.12); «Duplicar» y «Borrar» van en su «Otras cosas» (00 · R2.14), también en el
+  celular.
 - **R7.4** **Al instalar** el sistema hay dos roles: **Administrador**, con todos los permisos que
   existen menos los dos del Superadministrador, y **Superadministrador**, con todos. El primer
   Administrador (R1.2) recibe el rol Superadministrador. Cada permiso nuevo que trae un capítulo se
@@ -241,7 +243,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   la pantalla se actualizan. Si está en una pantalla que ya no puede usar, ve «Ya no tenés permiso
   para <pantalla>», con quién le sacó qué rol, los roles que tenía y los que tiene, y que lo que
   estaba haciendo en otra parte sigue como lo dejó; a los 5 segundos va solo a su primera opción, o
-  antes si toca «Ir a <opción>».
+  antes si toca «Ir a <opción>». La cuenta de los 5 segundos se detiene mientras la persona tiene el
+  mouse o el dedo sobre el aviso, para que lo pueda leer, y sigue al sacarlo.
 - **R7.9** **Sin conexión** se usan los permisos que la persona tenía la última vez que habló con el
   servidor; al volver la conexión se actualizan, y el servidor revisa lo hecho con los permisos que
   conoce al llegar (15 · R8.4).
@@ -392,6 +395,10 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **E48** **Dado** una persona con Usuarios abierto, **cuando** otra le saca el rol que le daba «Ver
   las personas», **entonces** con su próximo pedido ve «Ya no tenés permiso para Usuarios», va a su
   primera opción y Usuarios desaparece de Más, sin volver a entrar.
+- **E77** **Dado** «Ya no tenés permiso para Usuarios» a la vista, **cuando** la persona deja el mouse
+  (o el dedo, en el celular) sobre el aviso a los 3 segundos, **entonces** no se va a su primera
+  opción mientras lo tiene ahí; al sacarlo, la cuenta sigue y pasados los 2 segundos que faltaban
+  va sola.
 - **E49** **Dado** un rol que tienen tres personas, **cuando** se le agrega un permiso, **entonces**
   las tres lo pueden usar desde su próximo pedido.
 - **E50** **Dado** una sesión abierta hace más de 5 minutos, **cuando** se le da un rol a alguien o se
@@ -418,6 +425,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
 - **E76** **Dado** un rol con la descripción «Atiende el mostrador y cobra; no ve costos» y su
   versión corta «Mostrador y cobro», **cuando** se mira la lista de roles en el celular,
   **entonces** se ve «Mostrador y cobro»; en la computadora, la descripción larga.
+- **E78** **Dado** un rol abierto en el celular, **cuando** se lo mira, **entonces** «Guardar rol» es la
+  única acción destacada, y «Duplicar» y «Borrar» están en «Otras cosas» de la pantalla del rol.
 - **E58** **Dado** alguien con «Administrar personas» y «Cortar sesiones y huellas» pero sin
   «Administrar roles», **cuando** abre la tarjeta de un Administrador que todavía no entró,
   **entonces** no puede cambiarle el correo, ni darlo de baja, ni cortarle sesiones o huellas; el

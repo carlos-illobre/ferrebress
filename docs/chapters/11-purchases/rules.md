@@ -52,7 +52,8 @@ renglón por renglón y se confirma.
     contacto de un proveedor los ve cualquiera con sesión (08 · R1.3).
   - Negocio → Proveedores la ve cualquiera con sesión. Sin «Ver la deuda con proveedores» se ven los
     proveedores y sus datos de contacto, con los importes tapados: se ve que ahí va un importe, pero
-    no cuánto, y el servidor no lo manda (R1.4).
+    no cuánto, y el servidor no lo manda (R1.4). Las marcas «Vencido» y «A favor» y las fechas de
+    vencimiento sí se ven: dicen qué hay que atender sin decir cuánto.
   - El precio de cada renglón y el costo estimado, solo quien tiene «Ver costos» (08 · R1.2). Los
     importes de un comprobante (neto, IVA y total), quien tiene «Ver costos» o «Ver la deuda con
     proveedores».
@@ -223,8 +224,9 @@ renglón por renglón y se confirma.
   cualquier dispositivo. Mientras no se confirma no mueve nada. Se puede descartar.
 - **R5.13** **Primero la foto.** «Recibir» va en este orden: sacar la foto del comprobante, de la
   que sale el proveedor (R5.1; sin foto, se elige); revisar renglón por renglón; y escanear lo que
-  llegó para confirmar las cantidades. En el celular está pensada para una mano, un paso por vez; en
-  la computadora, los mismos pasos en una sola pantalla. Escanear un
+  llegó para confirmar las cantidades. En el celular está pensada para una mano, en seis pasos, uno
+  por pantalla: la foto, de quién es, el comprobante, los renglones, escanear lo que llegó y
+  confirmar; en la computadora, los mismos pasos en una sola pantalla. Escanear un
   producto lleva a su renglón o lo suma si no estaba; un código que no es de ningún producto ofrece
   cargarlo «sin producto» (R2.4).
 - **R5.16** **Para confirmar hace falta algo que recibir:** al menos un renglón con una cantidad
@@ -387,7 +389,9 @@ renglón por renglón y se confirma.
   recibido, y el pedido vuelve al estado que le toca, salvo que esté cerrado.
 - **R10.5** **Corregir una compra** se hace con «Recibir mercadería»: se cambian sus renglones
   (producto, cantidad, roto, precio) o su comprobante, y se confirma como al recibir. Se guarda lo
-  que había (R12.1). Una compra anulada no se corrige.
+  que había (R12.1). Una compra anulada no se corrige. En una compra corregida, «Ver lo que había»
+  muestra la versión anterior debajo de la actual: se levanta la actual para verla, y al soltarla
+  vuelve a su lugar.
 - **R10.6** **El stock y la deuda se mueven por la diferencia:** si una cantidad sube, suma; si baja,
   resta, y si no alcanza queda en 0 y va a las anomalías, como al anular. Si cambia el total de la
   factura, cambia lo que se debe.
@@ -450,6 +454,9 @@ renglón por renglón y se confirma.
 - **E188** **Dado** E01, **cuando** abre Negocio → Proveedores, **entonces** ve cada proveedor con
   sus datos de contacto y sus importes tapados; por fuera de la pantalla, el servidor no le manda
   ningún importe.
+- **E189** **Dado** E01 y un proveedor con una factura vencida el 01/12 y otro con saldo a favor,
+  **cuando** abre Negocio → Proveedores, **entonces** el primero se ve con «Vencido» y la fecha
+  01/12/2026, y el segundo con «A favor», los dos con el importe tapado.
 - **E02** **Dado** una persona con «Recibir mercadería» y sin «Encargar compras», **cuando** abre
   «Recibir», **entonces** ve los pedidos que esperan mercadería para recibir contra ellos, y no
   puede cambiarlos, cancelarlos ni cerrarlos.
@@ -588,6 +595,9 @@ renglón por renglón y se confirma.
 
 ### Recibir la mercadería
 
+- **E190** **Dado** el celular en «Recibir mercadería», **cuando** se recorre de punta a punta,
+  **entonces** son seis pantallas, en este orden: la foto, de quién es, el comprobante, los
+  renglones, escanear lo que llegó y confirmar.
 - **E48** **Dado** un pedido «Enviado» con 3 renglones, **cuando** se recibe contra él, **entonces**
   los 3 renglones ya están cargados con lo que falta de cada uno.
 - **E49** **Dado** E48, **cuando** se confirma con todo lo pedido, **entonces** el stock de cada
@@ -853,6 +863,9 @@ renglón por renglón y se confirma.
 
 ### Anular y corregir
 
+- **E191** **Dado** una compra corregida, de 24 a 20 unidades de un producto, **cuando** se toca «Ver
+  lo que había», **entonces** debajo de la versión actual, con 20, está la anterior, con 24; se
+  levanta la actual para verla y, al soltarla, vuelve a verse la actual.
 - **E121** **Dado** una compra que sumó 24 de un producto con stock 30, **cuando** quien tiene
   «Anular compras» la anula con el motivo «Cargada dos veces», **entonces** el stock queda en 6, la
   compra se ve como anulada con el motivo y queda en Quién hizo qué.

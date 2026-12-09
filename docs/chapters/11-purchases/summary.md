@@ -67,8 +67,9 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
   renglones, avisa y se guarda igual; si la diferencia pasa un tope de Administración (06), va a las
   anomalías.
 - **Primero la foto:** sacar la foto, de la que sale el proveedor (sin foto, se elige), revisar
-  renglón por renglón y escanear lo que llegó para confirmar cantidades. En el celular, un paso por
-  vez y con una mano.
+  renglón por renglón y escanear lo que llegó para confirmar cantidades. En el celular, seis pasos,
+  uno por pantalla (la foto, de quién, el comprobante, los renglones, escanear y confirmar), con una
+  mano.
 - **Confirmar** pide al menos una cantidad mayor que 0 o un renglón «sin producto», y ningún
   renglón sin producto elegido («Elegí el producto o dejalo sin producto», en el renglón); el botón
   dice lo que va a pasar y, si suma a la deuda, cuánto: «Recibir · suma $ X a la deuda».
@@ -117,7 +118,8 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
   sumado; si no alcanza, el stock queda en 0 y va a las anomalías. Si estaba pagada, lo pagado queda
   como saldo a favor con el proveedor.
 - **Corregir una compra** se hace con «Recibir mercadería», guardando lo que había; el stock y la
-  deuda se mueven por la diferencia.
+  deuda se mueven por la diferencia. «Ver lo que había» muestra la versión anterior debajo de la
+  actual, y se levanta la actual para verla.
 
 - **Anular una compra cuya factura cubre varios remitos** deja la factura con las otras compras; su
   total se corrige a mano.
@@ -153,7 +155,8 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
 - **En Depósito:** «Para comprar», «Pedidos a proveedores», «Recibir» (con la foto y la carga a mano) y «Fallados»
   (09).
 - **En Negocio:** «Proveedores», con la deuda, las facturas y los pagos. La ve cualquiera: sin «Ver
-  la deuda con proveedores», los proveedores y sus contactos, con los importes tapados.
+  la deuda con proveedores», los proveedores y sus contactos, con los importes tapados y a la vista
+  «Vencido», «A favor» y las fechas de vencimiento.
 
 ## Lo que falta decidir
 

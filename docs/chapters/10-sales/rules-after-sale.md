@@ -27,7 +27,8 @@ es la del capítulo.
 - **R12.2** **Arriba, los totales del día:** el total vendido, cuántas ventas, lo cobrado con cada
   medio de pago (Crédito, además, por cantidad de cuotas) y el promedio por venta. Aparte: lo
   devuelto, lo anulado y los «Cobros de cuenta corriente» (R5.13), que no suman al total vendido. Lo
-  anulado no cuenta en el total ni en la cantidad.
+  anulado no cuenta en el total ni en la cantidad. En este informe del día, la ganancia se ve solo
+  con «Ver la ganancia» (R12.3).
 - **R12.3** **La ganancia del día** se ve solo con «Ver la ganancia» (14 · R9.2), como toda ganancia;
   ese permiso incluye «Ver costos». Lo vendido sin costo va aparte (R7.8). Sin el permiso, el
   servidor no la manda.
