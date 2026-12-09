@@ -1,0 +1,18 @@
+/* Versión 2 · Ver qué cambia y aplicar, en el celular */
+.pr-who { display: flex; gap: 12px; align-items: center; } .pr-who .grow { display: grid; } .pr-who b { font-size: 17px; }
+.pr-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.pr-tile { display: grid; justify-items: center; gap: 0; padding: 8px 2px; border-radius: var(--r-l); border: 1px solid transparent; background: #fff; box-shadow: var(--sh-2); font: inherit; font-size: 11px; color: var(--fg-2); }
+.pr-tile .k { font-size: 18px; font-weight: 700; color: var(--fg-1); font-variant-numeric: tabular-nums; }
+.pr-tile.gone .k { color: var(--bad-fg); } .pr-tile:disabled { opacity: .5; }
+.pr-tile[aria-pressed="true"] { border-color: var(--brand-80); background: var(--brand-170); }
+.pr-r { width: 100%; text-align: left; border-left: 0; border-right: 0; border-top: 0; font: inherit; color: inherit; }
+.pr-r.rev { background: #FFFBF2; }
+.pr-m { font-size: 14px; font-variant-numeric: tabular-nums; margin-top: 2px; } .pr-m .was { color: var(--fg-3); } .pr-m .hint { font-size: 11px; }
+.pr-d { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; } .pr-d.up { color: var(--bad-fg); } .pr-d.down { color: var(--ok-fg); }
+.pr-rev { color: var(--warn-fg); }
+.pr-why { display: flex; gap: 6px; align-items: center; color: var(--warn-fg); font-size: 13px; margin-top: 2px; }
+.pr-calc { display: grid; gap: 6px; padding: 12px; margin-top: 12px; border-radius: var(--r-l); background: var(--surface-3); }
+.pr-calc h4 { font-size: 13px; color: var(--fg-2); }
+.pr-cl { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-variant-numeric: tabular-nums; } .pr-cl.tot { font-weight: 700; border-top: 1px solid var(--stroke-2); padding-top: 6px; }
+.pr-run { display: flex; gap: 12px; align-items: center; } .pr-run .grow { flex: 1; display: grid; gap: 6px; }
+.p-body > .btn.touch { flex: none; }

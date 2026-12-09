@@ -1,0 +1,22 @@
+/* Versión 2 · La ficha del cliente en la computadora */
+.cf-grid { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; flex: 1; min-height: 0; }
+.cf-side { padding: 18px; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
+.cf-side > * { flex: none; }
+.cf-who { display: flex; gap: 12px; align-items: center; } .cf-who .tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.cf-bal { display: grid; gap: 2px; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--stroke-2); background: var(--surface-2); font: inherit; color: inherit; cursor: pointer; }
+.cf-bal:hover { border-color: var(--brand-80); }
+.cf-bal .v { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; }
+.cf-bal.credit .v { color: var(--ok-fg); } .cf-bal.zero .v { color: var(--fg-3); font-size: 22px; }
+.cf-bal .hint .ic { vertical-align: -3px; }
+.cf-late { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; background: var(--bad-bg); color: var(--bad-fg); font-size: 13px; }
+.cf-memo { display: flex; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--warn-bg); font-size: 13px; color: var(--fg-2); }
+.cf-main { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.cf-parts { display: flex; gap: 4px; padding: 10px 12px 0; border-bottom: 1px solid var(--stroke-2); flex: none; }
+.cf-pt { display: inline-flex; gap: 6px; align-items: center; height: 38px; padding: 0 12px; border: 0; background: none; font: inherit; font-weight: 600; color: var(--fg-2); border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; border-radius: 6px 6px 0 0; }
+.cf-pt:hover { background: var(--surface-hover); }
+.cf-pt[aria-selected="true"] { color: var(--brand-70); border-bottom-color: var(--brand-80); }
+.cf-pt.dim { color: var(--fg-4); }
+.cf-pt .n { font-size: 12px; font-weight: 700; color: var(--fg-3); background: var(--surface-3, #eee); border-radius: 999px; padding: 0 6px; }
+.cf-pt .n.ok { color: var(--ok-fg); background: var(--ok-bg); }
+.cf-body { flex: 1; overflow: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 16px; }
+.cf-body > * { flex: none; }

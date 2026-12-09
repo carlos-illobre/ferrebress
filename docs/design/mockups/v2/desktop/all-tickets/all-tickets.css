@@ -1,0 +1,26 @@
+/* Versión 2 · Todos los avisos en la computadora */
+.at { display: grid; gap: 12px; }
+.at-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.at-num { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 12px; align-items: center; text-align: left; padding: 12px 16px; border-radius: var(--r-l); border: 1px solid transparent; background: #fff; box-shadow: var(--sh-4); }
+.at-num .ic { grid-row: 1 / 3; color: var(--brand-80); }
+.at-num b { font-size: 26px; line-height: 30px; font-variant-numeric: tabular-nums; } .at-num span { font-size: 13px; color: var(--fg-3); }
+.at-num.bad .ic, .at-num.bad b { color: var(--bad-fg); }
+.at-num:hover { background: var(--surface-2); }
+.at-num[aria-pressed="true"] { border-color: var(--brand-80); box-shadow: inset 0 0 0 1px var(--brand-80); background: var(--brand-160); }
+.at-filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.at-filters .input { width: 180px; } .at-filters select { cursor: pointer; }
+.at-chk { display: inline-flex; gap: 6px; align-items: center; height: 32px; padding: 0 10px; border: 1px solid var(--stroke-1); border-radius: var(--r-m); background: #fff; font-size: 14px; cursor: pointer; }
+.at-count { margin-left: auto; }
+.at-list { overflow: hidden; }
+.at-row { grid-template-columns: 24px 40px minmax(0, 1fr) 130px 170px 90px; }
+.grid-h.at-row { min-height: 36px; font-size: 12px; font-weight: 600; color: var(--fg-3); border-bottom: 1px solid var(--stroke-2); background: var(--surface-2); }
+.row.at-row { min-height: 64px; cursor: pointer; padding-top: 6px; padding-bottom: 6px; }
+.row.at-row.picked { background: var(--brand-160); }
+.at-pick { display: grid; place-items: center; height: 100%; cursor: pointer; }
+.at-pick input { width: 16px; height: 16px; accent-color: var(--brand-80); }
+.at-who { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+.tk-n { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--fg-2); }
+.tk-d { display: grid; gap: 4px; min-width: 0; }
+.tk-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.tk-m { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.at-more { width: 100%; height: 44px; border: 0; background: var(--surface-2); color: var(--brand-80); font-weight: 600; }

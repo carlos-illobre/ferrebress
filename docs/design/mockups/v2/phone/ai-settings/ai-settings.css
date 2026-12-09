@@ -1,0 +1,31 @@
+/* Versión 2 · Administración → IA en el celular */
+.pai { display: flex; flex-direction: column; gap: 12px; }
+.pai > * { flex: none; }
+.pai-hero { background: linear-gradient(100deg, var(--brand-30), #16467A); color: #fff; border-radius: var(--r-xl); padding: 14px 16px; display: grid; gap: 10px; }
+.pai-hero.off { background: linear-gradient(100deg, #3D3D3D, #555); }
+.pai-top { display: flex; align-items: center; gap: 12px; }
+.pai-top b { display: block; font-size: 17px; }
+.pai-st { display: block; font-size: 13px; color: #BFDDF8; }
+.pai-hero.off .pai-st { color: #D6D6D6; }
+.pai-orb { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.12); color: #9CCBF5; flex: none; }
+.pai-sp { display: flex; align-items: baseline; gap: 8px; }
+.pai-sp b { font-size: 26px; line-height: 32px; }
+.pai-sp span { font-size: 14px; color: #BFDDF8; }
+.pai-hero .bb-meter { background: rgba(255,255,255,.2); height: 8px; }
+.pai-hero .bb-meter > i { background: #fff; }
+.pai-hero .bb-meter > i.warn { background: #FDCFB4; }
+.pai-hero .bb-meter > i.bad { background: #F1BBBC; }
+.pai-big input { width: 52px; height: 30px; border-radius: 15px; border-color: rgba(255,255,255,.6); background: transparent; }
+.pai-big input::after { width: 22px; height: 22px; top: 3px; left: 3px; background: #fff; }
+.pai-big input:checked { background: #479EF5; }
+.pai-big input:checked::after { transform: translateX(22px); }
+.pai-ic { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-3); color: var(--fg-4); flex: none; }
+.pai-ic.on { background: var(--brand-160); color: var(--brand-80); }
+.pai-fb { background: none; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; min-width: 0; display: grid; }
+.pai-f.dim .t1 { color: var(--fg-4); }
+.pai-off { color: var(--warn-fg); }
+.pai-dots { font-family: ui-monospace, Consolas, monospace; letter-spacing: .05em; }
+.pai .pa-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--stroke-3); background: #fff; }
+.pai .pa-row:last-child { border-bottom: 0; }
+.pai .pa-t { flex: 1; display: grid; }
+.pai .bb-msg:empty { display: none; }

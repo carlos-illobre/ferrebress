@@ -1,0 +1,38 @@
+/* Versión 2 · Ver qué cambia y aplicar, en la computadora */
+.rv { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
+.rv-head { display: flex; align-items: center; gap: 14px; padding: 12px 16px; background: #fff; border-radius: var(--r-l); box-shadow: var(--sh-4); }
+.rv-head .pl-badge.lg { width: 44px; height: 44px; font-size: 16px; }
+.rv-who { display: grid; gap: 2px; min-width: 200px; } .rv-who b { font-size: 16px; font-weight: 600; } .rv-who .tag { justify-self: start; }
+.rv-file { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--fg-2); } .rv-file .ic { color: var(--brand-80); }
+.rv-kv { display: flex; gap: 28px; margin: 0 0 0 auto; }
+.rv-kv > div { display: grid; gap: 2px; } .rv-kv dt { font-size: 12px; color: var(--fg-3); } .rv-kv dd { margin: 0; font-weight: 600; display: grid; } .rv-kv dd .hint { font-weight: 400; font-size: 12px; }
+.rv-msgs { display: grid; gap: 8px; } .rv-msgs:empty { display: none; }
+.rv-tiles .pl-kpi { padding: 10px 12px; } .rv-tiles .pl-kpi .k { font-size: 22px; line-height: 28px; }
+.rv-tiles .pl-kpi:disabled { opacity: .55; cursor: default; }
+.rv-b { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 280px; gap: 12px; }
+.rv-side > * { flex: none; }
+.rv-t { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.rv-bar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; } .rv-bar .input { width: 340px; } .rv-bar .input input { flex: 1; } .rv-fl { margin-left: auto; }
+.rv-list { flex: 1; overflow: auto; }
+.rv-g { grid-template-columns: 76px minmax(0, 1fr) 76px 100px 104px 96px; column-gap: 10px; }
+.rv-sg { grid-template-columns: 56px minmax(0, 1.3fr) minmax(0, 1fr); }
+.rv-r { min-height: 44px; cursor: pointer; } .rv-c { font-size: 12px; color: var(--fg-2); }
+.rv-dsc { display: grid; min-width: 0; } .rv-dsc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rv-dsc .hint { font-size: 12px; white-space: normal; }
+.rv-m { display: grid; justify-items: end; line-height: 18px; } .rv-m .hint { font-size: 11px; }
+.rv-d { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 6px; }
+.rv-d.up { color: var(--bad-fg); } .rv-d.down { color: var(--ok-fg); }
+.rv-r.rev { background: #FFFBF2; } .rv-r.rev.sel { background: var(--brand-160); }
+.rv-grp { position: sticky; top: 0; z-index: 1; display: flex; gap: 6px; align-items: center; padding: 6px 16px; font-size: 12px; color: var(--fg-2); background: var(--surface-3); border-bottom: 1px solid var(--stroke-2); }
+.rv-grp.rev { background: var(--warn-bg); color: var(--warn-fg); } .rv-grp.rev .ic { color: var(--warn); }
+.rv-why { display: flex; gap: 6px; align-items: center; color: var(--warn-fg); } .rv-why .ic { color: var(--warn); flex: none; }
+.rv-more { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 14px; }
+.rv-side { padding: 16px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+.rv-sh { display: grid; gap: 4px; } .rv-sh h3 { font-size: 16px; font-weight: 600; line-height: 22px; } .rv-sh .tag, .rv-sh .rv-d { justify-self: start; }
+.rv-calc { display: grid; gap: 4px; padding: 10px 12px; border-radius: var(--r-m); background: var(--surface-2); border: 1px solid var(--stroke-3); }
+.rv-calc h4 { font-size: 12px; font-weight: 700; color: var(--fg-2); margin-bottom: 2px; }
+.rv-cl { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; } .rv-cl > span:first-child { color: var(--fg-2); }
+.rv-cl.tot { border-top: 1px solid var(--stroke-2); padding-top: 4px; font-weight: 700; } .rv-cl.tot > span:first-child { color: var(--fg-1); }
+.rv-note { display: flex; gap: 6px; font-size: 13px; color: var(--fg-2); margin: 0; } .rv-note .ic { flex: none; margin-top: 2px; color: var(--brand-80); }
+.rv-help { margin-top: auto; font-size: 12px; color: var(--fg-3); }
+.rv-run { display: flex; gap: 14px; align-items: center; padding: 12px 16px; } .rv-run .grow { display: grid; gap: 6px; flex: 1; }
+.rv-new > span:first-child { font-weight: 700; }

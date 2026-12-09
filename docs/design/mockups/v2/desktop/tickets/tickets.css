@@ -1,0 +1,15 @@
+/* Versión 2 · Mis avisos en la computadora */
+.tk-list { overflow: hidden; }
+.tk-row { grid-template-columns: 10px 44px minmax(0, 1fr) 210px 110px 36px; }
+.grid-h.tk-row { min-height: 36px; font-size: 12px; font-weight: 600; color: var(--fg-3); border-bottom: 1px solid var(--stroke-2); background: var(--surface-2); }
+.row.tk-row { min-height: 68px; cursor: pointer; padding-top: 8px; padding-bottom: 8px; }
+.tk-n { font-size: 15px; font-variant-numeric: tabular-nums; color: var(--fg-2); }
+.tk-d { display: grid; gap: 4px; min-width: 0; }
+.tk-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.unread .tk-t { font-weight: 700; }
+.tk-m { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tk-new { font-size: 12px; font-weight: 700; color: var(--brand-80); }
+.tk-why { display: block; margin-top: 2px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+.tk-go { color: var(--fg-4); display: grid; place-items: center; }
+.row.unsent { background: #FFFBF5; }
+.tk-sum { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; }

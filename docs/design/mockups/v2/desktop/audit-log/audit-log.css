@@ -1,0 +1,57 @@
+/* Versión 2 · Más → Usuarios → Quién hizo qué en la computadora */
+.al { display: grid; grid-template-rows: auto auto minmax(0, 1fr); gap: 12px; flex: 1; min-height: 0; }
+.al-sum { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 10px 14px; }
+.al-nums { display: flex; gap: 8px; }
+.al-num { display: grid; justify-items: start; min-width: 112px; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--stroke-2); background: #fff; text-align: left; }
+.al-num b { font-size: 22px; line-height: 28px; } .al-num span { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--fg-3); }
+.al-num:hover { border-color: var(--brand-100); }
+.al-num.on { border-color: var(--brand-80); background: var(--brand-160); box-shadow: inset 0 -3px 0 var(--brand-80); }
+.al-num.warn b { color: var(--warn-fg); } .al-num.warn .ic { color: var(--warn); } .al-num.warn.on { border-color: var(--warn); background: var(--warn-bg); box-shadow: inset 0 -3px 0 var(--warn); }
+.al-num.bad b { color: var(--bad-fg); } .al-num.bad .ic { color: var(--bad); } .al-num.bad.on { border-color: var(--bad); background: var(--bad-bg); box-shadow: inset 0 -3px 0 var(--bad); }
+.al-strip { padding: 4px 8px; border-radius: 10px; cursor: pointer; border: 1px solid transparent; min-width: 0; }
+.al-strip:hover { background: var(--brand-170); border-color: var(--brand-150); }
+.al-sh { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--fg-2); }
+.al-svg { width: 100%; height: 36px; display: block; }
+.al-hours { display: flex; justify-content: space-between; font-size: 11px; color: var(--fg-4); }
+.al-auto { display: grid; justify-items: center; gap: 2px; padding-left: 12px; border-left: 1px solid var(--stroke-3); }
+.al-sw { gap: 6px; }
+.al-ic { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: var(--fg-3); }
+.al-sw.on .al-ic { color: var(--brand-80); background: var(--brand-160); }
+.al-sw.on .al-ic .ic { animation: al-spin 2.4s linear infinite; }
+@keyframes al-spin { to { transform: rotate(360deg); } }
+.al-kb { font-size: 11px; color: var(--fg-4); white-space: nowrap; }
+.al-filters { display: flex; gap: 12px; align-items: end; padding: 10px 14px; flex-wrap: nowrap; }
+.al-f { display: grid; gap: 4px; } .al-f > span { font-size: 12px; font-weight: 600; color: var(--fg-3); }
+.al-f .input { width: 180px; } .al-f select { cursor: pointer; }
+.al-dchips { display: flex; gap: 4px; }
+.al-chip { display: inline-flex; gap: 4px; align-items: center; height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--stroke-1); background: #fff; font-weight: 600; font-size: 13px; color: var(--fg-2); white-space: nowrap; }
+.al-chip[aria-pressed="true"] { background: var(--brand-80); border-color: transparent; color: #fff; }
+.al-clear { margin-left: auto; }
+.al-body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; min-height: 0; }
+.al-list { display: flex; flex-direction: column; min-height: 0; overflow: hidden; position: relative; }
+.al-gh, .al-row { grid-template-columns: 28px 60px 118px minmax(0, 1fr) 120px 44px; }
+.al-rows { flex: 1; overflow: auto; }
+.al-row { min-height: 40px; cursor: pointer; font-size: 13px; }
+.al-row.bad { background: #FFF8F8; } .al-row.warn { background: #FFFBF7; }
+.al-row.bad .al-what { color: var(--bad-fg); } .al-row.warn .al-what { color: var(--warn-fg); }
+.al-row.sel { background: var(--brand-160); }
+.al-row.fresh { animation: al-fresh 2.4s var(--ease-out); }
+@keyframes al-fresh { 0% { transform: translateY(-8px); opacity: 0; } 15% { transform: none; opacity: 1; } }
+.al-row.fresh::after { content: "Nueva"; position: absolute; right: 44px; top: 50%; transform: translateY(-50%); font-size: 10px; font-weight: 700; color: #fff; background: var(--brand-80); border-radius: 4px; padding: 1px 5px; }
+.al-ti { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--surface-3); color: var(--fg-2); }
+.al-ti .ic { width: 16px; height: 16px; }
+.al-ti.bad { background: var(--bad-bg); color: var(--bad); } .al-ti.warn { background: var(--warn-bg); color: var(--warn); }
+.al-ti.big { width: 44px; height: 44px; border-radius: 12px; flex: none; } .al-ti.big .ic { width: 24px; height: 24px; }
+.al-time { color: var(--fg-3); } .al-who { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.al-what, .al-to { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .al-to { color: var(--fg-3); }
+.al-dev { color: var(--fg-4); } .al-dev .ic { width: 16px; height: 16px; }
+.al-pg { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--stroke-2); }
+.al-pg .hint:first-child { flex: 1; } .al-pn { font-size: 13px; font-weight: 600; }
+.al-new { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); z-index: 3; }
+.al-pill { display: inline-flex; gap: 6px; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; border: 0; background: var(--brand-80); color: #fff; font-weight: 700; box-shadow: var(--sh-8); animation: toast-in var(--t-slow) var(--ease-out); }
+.al-det { padding: 16px; display: grid; gap: 14px; align-content: start; overflow: auto; }
+.al-dh { display: flex; gap: 12px; align-items: flex-start; } .al-dh h2 { font-size: 16px; line-height: 22px; font-weight: 700; margin-top: 6px; }
+.al-kv { padding: 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--stroke-3); }
+.al-ch { display: grid; gap: 6px; }
+.al-chr { display: grid; grid-template-columns: 70px auto 16px auto; gap: 8px; align-items: center; font-size: 13px; }
+.al-chr s { color: var(--bad-fg); } .al-chr b { color: var(--ok-fg); }

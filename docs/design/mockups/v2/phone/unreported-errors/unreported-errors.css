@@ -1,0 +1,6 @@
+/* Versión 2 · Errores sin aviso en el celular */
+.pu-err { align-items: flex-start; }
+.pu-err .grow { display: grid; gap: 2px; }
+.pu-times { display: grid; justify-items: center; width: 44px; flex: none; padding-top: 2px; }
+.pu-times b { font-size: 20px; line-height: 22px; color: var(--bad-fg); font-variant-numeric: tabular-nums; } .pu-times span { font-size: 11px; color: var(--fg-3); }
+.pu-pass { justify-self: start; margin-top: 6px; min-height: 40px; }

@@ -1,0 +1,9 @@
+/* Versión 2 · Mis avisos en el celular */
+button.p-row { width: 100%; border: 0; border-bottom: 1px solid var(--stroke-3); text-align: left; font: inherit; color: inherit; }
+.tp-row { align-items: flex-start; min-height: 76px; }
+.tp-row > .ic { margin-top: 4px; color: var(--fg-4); flex: none; }
+.tp-n { width: 30px; flex: none; font-weight: 700; color: var(--fg-3); font-variant-numeric: tabular-nums; padding-top: 1px; }
+.tp-row .t1 { font-weight: 400; } .tp-row .t1.b { font-weight: 700; }
+.tp-m { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.tp-row.unsent { background: #FFFBF5; }
+.tp-row .tk-dot { position: absolute; left: 5px; top: 18px; }

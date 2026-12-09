@@ -1,0 +1,29 @@
+/* Versión 2 · Más → Usuarios → Usuarios en el celular */
+.pu-lost { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--bad-stroke); background: var(--bad-bg); color: var(--bad-fg); text-align: left; }
+.pu-lost .grow { flex: 1; display: grid; }
+.pu-lost b { font-size: 15px; } .pu-lost span span { font-size: 13px; color: var(--fg-3); }
+.pu-lost > .ic:first-child { color: var(--bad); }
+.pu-filt { display: flex; justify-content: space-between; font-size: 13px; color: var(--fg-3); padding: 0 4px; }
+.pu-row { width: 100%; border-left: 0; border-right: 0; border-top: 0; text-align: left; }
+.pu-row.off { background: repeating-linear-gradient(135deg, #FAFAFA 0 10px, #F3F3F3 10px 20px); }
+.pu-row.off .avatar { filter: grayscale(1); opacity: .6; }
+.pu-row.off .t1 { color: var(--fg-3); }
+.pu-last { font-size: 12px; color: var(--fg-3); white-space: nowrap; }
+.pu-last.never { color: var(--warn-fg); font-weight: 600; }
+.pu-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pu-chip { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--stroke-1); background: #fff; font-weight: 600; font-size: 14px; color: var(--fg-2); }
+.pu-chip[aria-pressed="true"] { background: var(--brand-80); border-color: transparent; color: #fff; }
+.pu-card .sheet-h { padding: 8px 8px 0 4px; }
+.pu-card .sheet-b { display: flex; flex-direction: column; gap: 12px; background: var(--canvas); padding-top: 0; }
+.pu-hero { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 16px 12px 18px; margin: 0 -16px; background: #fff; border-bottom: 1px solid var(--stroke-2); }
+.pu-hero h2 { font-size: 22px; line-height: 28px; font-weight: 700; margin-top: 6px; }
+.pu-hero > span { font-size: 13px; color: var(--fg-3); }
+.pu-hero.off .avatar { filter: grayscale(1); opacity: .6; }
+.avatar.xl { width: 72px; height: 72px; font-size: 24px; }
+.pu-pills { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+.pu-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pu-stats > div { display: grid; justify-items: center; padding: 10px 6px; border-radius: 12px; background: #fff; box-shadow: var(--sh-2); }
+.pu-stats b { font-size: 15px; } .pu-stats span { font-size: 12px; color: var(--fg-3); }
+.pu-act { width: 100%; border-left: 0; border-right: 0; border-bottom: 0; text-align: left; color: var(--brand-70); }
+.pu-act .ic { color: var(--brand-80); }
+.pu-card .sheet-b > * { flex: none; }

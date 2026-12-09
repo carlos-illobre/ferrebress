@@ -2,5 +2,9 @@
    ../screens.md); el marco lleva a las que están y, a las demás, avisa que todavía no. */
 window.FB2_READY = [
   "sale", "charge", "send-invoice", "products", "overview", "count", "cash-register", "close-register",
-  "register-closings", "business-sales", "business-purchases", "inventory", "expenses", "accountant"
+  "register-closings", "business-sales", "business-purchases", "inventory", "expenses", "accountant", "users", "roles",
+  "audit-log", "audit-tape", "device-settings", "tickets", "ticket", "all-tickets", "unreported-errors", "administration",
+  "anomalies", "list-files", "ai-settings", "readers", "processes", "process", "process-editor", "today-sales",
+  "quotes", "customer-orders", "not-sold", "free-items", "customers", "customer", "to-remember", "duplicates",
+  "unmerge-product", "product-history", "price-lists", "price-list-review", "supplier", "own-list"
 ];

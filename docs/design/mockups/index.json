@@ -1988,6 +1988,574 @@
      "path": "mockups/v2/phone/accountant/index.html"
     }
    ]
+  },
+  {
+   "id": "v2-users",
+   "title": "Usuarios",
+   "module": "Versión 2 · 02 · Personas",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/users/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/users/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-roles",
+   "title": "Roles",
+   "module": "Versión 2 · 02 · Personas",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/roles/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/roles/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-audit-log",
+   "title": "Quién hizo qué",
+   "module": "Versión 2 · 05 · Quién hizo qué",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/audit-log/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/audit-log/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-audit-tape",
+   "title": "La cinta",
+   "module": "Versión 2 · 05 · Quién hizo qué",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/audit-tape/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/audit-tape/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-device-settings",
+   "title": "Configuración",
+   "module": "Versión 2 · 04 · Configuración del dispositivo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/device-settings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/device-settings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-install-prompt",
+   "title": "El aviso para instalar",
+   "module": "Versión 2 · 04 · Configuración del dispositivo",
+   "variants": [
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/install-prompt/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-tickets",
+   "title": "Mejoras y errores: Mis avisos",
+   "module": "Versión 2 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/tickets/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/tickets/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-ticket",
+   "title": "El aviso",
+   "module": "Versión 2 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/ticket/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/ticket/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-all-tickets",
+   "title": "Todos los avisos",
+   "module": "Versión 2 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/all-tickets/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/all-tickets/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-unreported-errors",
+   "title": "Errores sin aviso",
+   "module": "Versión 2 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/unreported-errors/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/unreported-errors/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-administration",
+   "title": "Administración",
+   "module": "Versión 2 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/administration/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/administration/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-anomalies",
+   "title": "Anomalías",
+   "module": "Versión 2 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/anomalies/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/anomalies/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-list-files",
+   "title": "Archivos de listas",
+   "module": "Versión 2 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/list-files/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/list-files/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-ai-settings",
+   "title": "La IA",
+   "module": "Versión 2 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/ai-settings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/ai-settings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-readers",
+   "title": "Lectores",
+   "module": "Versión 2 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/readers/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/readers/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-processes",
+   "title": "Procesos",
+   "module": "Versión 2 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/processes/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/processes/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-process",
+   "title": "El proceso",
+   "module": "Versión 2 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/process/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/process/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-process-editor",
+   "title": "El editor de procesos",
+   "module": "Versión 2 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/process-editor/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/process-editor/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-today-sales",
+   "title": "Ventas del día",
+   "module": "Versión 2 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/today-sales/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/today-sales/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-quotes",
+   "title": "Presupuestos",
+   "module": "Versión 2 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/quotes/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/quotes/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-customer-orders",
+   "title": "Pedidos de clientes",
+   "module": "Versión 2 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/customer-orders/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/customer-orders/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-not-sold",
+   "title": "Lo que no se vendió",
+   "module": "Versión 2 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/not-sold/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/not-sold/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-free-items",
+   "title": "Ítems libres",
+   "module": "Versión 2 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/free-items/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/free-items/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-customers",
+   "title": "Clientes",
+   "module": "Versión 2 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/customers/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/customers/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-customer",
+   "title": "La ficha del cliente",
+   "module": "Versión 2 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/customer/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/customer/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-to-remember",
+   "title": "Para recordar",
+   "module": "Versión 2 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/to-remember/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/to-remember/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-duplicates",
+   "title": "Duplicados",
+   "module": "Versión 2 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/duplicates/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/duplicates/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-unmerge-product",
+   "title": "Separar",
+   "module": "Versión 2 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/unmerge-product/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/unmerge-product/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-product-history",
+   "title": "Historia del producto",
+   "module": "Versión 2 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/product-history/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/product-history/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-photo-search",
+   "title": "Buscar con una foto",
+   "module": "Versión 2 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/photo-search/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-price-lists",
+   "title": "Catálogo → Listas",
+   "module": "Versión 2 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/price-lists/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/price-lists/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-price-list-review",
+   "title": "Ver qué cambia y aplicar",
+   "module": "Versión 2 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/price-list-review/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/price-list-review/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-supplier",
+   "title": "El proveedor",
+   "module": "Versión 2 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/supplier/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/supplier/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-own-list",
+   "title": "La lista propia",
+   "module": "Versión 2 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/own-list/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/own-list/index.html"
+    }
+   ]
   }
  ]
 }

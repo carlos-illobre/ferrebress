@@ -1,0 +1,7 @@
+/* Versión 2 · Negocio → Lo que no se vendió en el celular */
+.ns-per { margin-bottom: 8px; }
+.ns-at { margin: 4px 2px 8px; }
+.ns-c { display: grid; justify-items: center; width: 44px; flex: none; line-height: 1.1; }
+.ns-c b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.ns-list .p-row .grow { min-width: 0; }
+.ns-list .p-row .t2 { display: block; }

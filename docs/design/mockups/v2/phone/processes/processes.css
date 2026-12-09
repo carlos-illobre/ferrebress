@@ -1,0 +1,8 @@
+/* Versión 2 · Más → Procesos en el celular */
+.pps { display: flex; flex-direction: column; gap: 12px; }
+.pps > * { flex: none; }
+.pps-r { width: 100%; border-left: 0; border-right: 0; border-top: 0; text-align: left; font: inherit; color: inherit; }
+.pps-r .grow { display: grid; gap: 3px; justify-items: start; min-width: 0; }
+.pps-ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-160); color: var(--brand-80); flex: none; }
+.pps-ic.draft { background: #FFF4E5; color: #8A5300; }
+.pps-cap { text-align: center; }

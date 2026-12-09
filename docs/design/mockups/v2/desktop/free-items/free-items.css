@@ -1,0 +1,8 @@
+/* Versión 2 · Catálogo → Ítems libres en la computadora */
+.fi-grid { grid-template-columns: minmax(0, 1fr) 80px 90px 140px; }
+.fi-grid .t .hint .ic { vertical-align: -3px; }
+.fi-kv { display: grid; }
+.fi-pick { max-height: 300px; }
+.fi-pick .btn.sm { height: 28px; padding: 0 10px; font-size: 13px; pointer-events: none; }
+.fi-or { display: flex; align-items: center; gap: 10px; color: var(--fg-3); font-size: 13px; }
+.fi-or::before, .fi-or::after { content: ""; flex: 1; height: 1px; background: var(--stroke-2); }

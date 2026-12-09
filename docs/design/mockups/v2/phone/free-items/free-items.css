@@ -1,0 +1,7 @@
+/* Versión 2 · Catálogo → Ítems libres en el celular */
+.fi-at { margin: 4px 2px 8px; }
+.fi-list .p-row .grow { min-width: 0; }
+.fi-list .p-row .t2 { display: block; }
+.fi-h { font-size: 16px; font-weight: 700; }
+.fi-pick { max-height: none; }
+.fi-pick button { min-height: 52px; }

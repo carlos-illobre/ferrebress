@@ -1,0 +1,27 @@
+/* Versión 2 · Administración → Archivos de listas en la computadora */
+.lf { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; flex: 1; min-height: 0; }
+.lf-main { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.lf-use { padding: 16px 20px 14px; display: grid; gap: 10px; border-bottom: 1px solid var(--stroke-2); }
+.lf-uh { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.lf-uh .msgbar { min-height: 36px; padding: 6px 10px; }
+.lf-big { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; color: var(--brand-30); font-variant-numeric: tabular-nums; }
+.lf-big span { font-size: 15px; font-weight: 600; color: var(--fg-3); letter-spacing: 0; }
+.lf-meter { height: 12px; border-radius: 6px; }
+.lf-meter > i { border-radius: 0; }
+.lf-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--fg-2); }
+.lf-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lf-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+.lf-row { grid-template-columns: 40px minmax(0, 1.4fr) minmax(0, 1fr) 128px 92px 72px 32px; }
+.lf-row.row { min-height: 56px; cursor: pointer; }
+.lf-rows { flex: 1; overflow: auto; }
+.lf-n { display: grid; min-width: 0; }
+.lf-n b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lf-n .hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lf-ext { width: 36px; height: 40px; border-radius: 4px 10px 4px 4px; display: grid; place-items: end center; padding-bottom: 5px; font-size: 9px; font-weight: 800; letter-spacing: .03em; color: #fff; background: #107C41; }
+.lf-ext.pdf { background: #C50F1F; } .lf-ext.csv { background: #616161; }
+.lf-aside { display: grid; gap: 12px; align-content: start; }
+.lf-card { padding: 14px 16px; display: grid; gap: 8px; }
+.lf-card h3 { display: flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; }
+.lf-card h3 .ic { color: var(--brand-80); }
+.lf-card ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 20px; color: var(--fg-2); display: grid; gap: 4px; }
+.lf-card .link { justify-self: start; font-size: 13px; text-align: left; }

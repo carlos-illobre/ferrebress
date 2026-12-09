@@ -1,0 +1,125 @@
+/* Versión 2 · Piezas de Administración (06) y Procesos (17) que comparten la computadora y el celular.
+   El selector en pastillas es el mismo del período de Negocio → Resumen: así se aprende una sola vez. */
+
+/* El selector en pastillas (una opción de pocas) */
+.bb-seg { display: inline-flex; flex-wrap: wrap; padding: 3px; gap: 2px; background: var(--surface-3); border: 1px solid var(--stroke-2); border-radius: var(--r-pill); }
+.bb-seg button { height: 28px; padding: 0 12px; border-radius: var(--r-pill); border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-2);
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background-color var(--t-fast) var(--ease); }
+.bb-seg button:hover:not(:disabled) { background: #fff; color: var(--fg-1); }
+.bb-seg button[aria-checked="true"] { background: var(--brand-80); color: #fff; box-shadow: 0 1px 2px rgba(15,108,189,.35); }
+.bb-seg button:disabled { cursor: not-allowed; }
+.bb-seg button:disabled:not([aria-checked="true"]) { color: var(--fg-disabled); }
+.bb-seg button[aria-checked="true"]:disabled { background: var(--fg-4); box-shadow: none; }
+.bb-seg.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-radius: 12px; }
+.bb-seg.grid button { justify-content: center; padding: 0 6px; border-radius: 9px; }
+
+/* La unidad al lado de un número */
+.bb-num { width: 148px; }
+.bb-num input { text-align: right; font-variant-numeric: tabular-nums; }
+.bb-num .u { color: var(--fg-3); font-size: 13px; white-space: nowrap; }
+.bb-num.wide { width: 188px; }
+
+/* La marca del origen de un lector y los estados en una línea */
+.bb-origin { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.bb-origin .ic { width: 14px; height: 14px; }
+.bb-origin.dev { background: #F0F0F0; color: var(--fg-2); }
+.bb-origin.auto { background: var(--brand-160); color: var(--brand-70); }
+.bb-origin.ai { background: #F3EEFB; color: #6B3FA0; }
+
+/* El uso contra el tope (archivos y la IA) */
+.bb-meter { height: 10px; border-radius: 5px; background: var(--stroke-3); overflow: hidden; display: flex; gap: 2px; }
+.bb-meter > i { display: block; height: 100%; background: var(--brand-80); transform-origin: left; animation: bb-grow var(--t-slower) var(--ease-out); }
+.bb-meter > i.warn { background: var(--warn); } .bb-meter > i.bad { background: var(--bad); }
+@keyframes bb-grow { from { transform: scaleX(0); } to { transform: none; } }
+
+/* Un interruptor con su texto a la derecha */
+.bb-sw { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13px; color: var(--fg-2); white-space: nowrap; }
+.bb-sw input:disabled { opacity: .55; cursor: not-allowed; }
+
+/* El aviso de un valor que no vale, en el lugar (R2.2) */
+.bb-err { display: flex; gap: 6px; align-items: flex-start; color: var(--bad-fg); font-size: 12px; line-height: 16px; margin-top: 4px; animation: fade-in var(--t-norm) var(--ease); }
+.bb-err .ic { width: 16px; height: 16px; flex: none; }
+.bb-conf { display: flex; gap: 6px; align-items: flex-start; color: var(--warn-fg); font-size: 12px; line-height: 16px; margin-top: 4px; }
+.bb-conf .ic { width: 16px; height: 16px; flex: none; color: var(--warn); }
+
+/* Los controles compuestos de los ajustes */
+.bb-quick { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.bb-q { display: grid; justify-items: center; gap: 4px; }
+.bb-q .input { width: 100%; padding: 0 8px; }
+.bb-q input { text-align: right; width: 100%; font-variant-numeric: tabular-nums; }
+.bb-q .u { color: var(--fg-3); font-size: 13px; }
+.bb-pay { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.bb-payrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600; color: var(--fg-2); }
+.bb-payrow .bb-num { width: 104px; }
+.bb-plans { display: grid; gap: 6px; max-width: 360px; }
+.bb-plh, .bb-pl { display: grid; grid-template-columns: 96px 132px 32px; gap: 8px; align-items: center; }
+.bb-plh { font-size: 12px; font-weight: 600; color: var(--fg-3); }
+.bb-pl input { text-align: right; width: 100%; font-variant-numeric: tabular-nums; }
+.bb-pl .u { color: var(--fg-3); font-size: 13px; }
+.bb-add { justify-self: start; }
+.bb-cats { display: grid; border: 1px solid var(--stroke-2); border-radius: var(--r-l); overflow: hidden; }
+.bb-cat { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--stroke-3); }
+.bb-cat .grow { flex: 1; display: grid; min-width: 0; }
+.bb-cat.off b { color: var(--fg-4); text-decoration: line-through; text-decoration-color: var(--fg-disabled); }
+.bb-catnew { padding: 8px; background: var(--surface-2); }
+.bb-catnew .input { width: 100%; }
+.bb-ro { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-2); }
+.bb-ro .ic { color: var(--fg-3); }
+.bb-ro .ic-f, .bb-arca .bb-ro > .ic { color: var(--ok); }
+.bb-arca { display: grid; gap: 8px; justify-items: start; }
+.bb-arca-b { display: flex; gap: 8px; }
+.bb-logo { display: inline-flex; align-items: center; gap: 12px; }
+.bb-logo img { width: 40px; height: 40px; border-radius: 8px; background: var(--brand-30); padding: 6px; }
+.bb-text { width: 100%; }
+.bb-pick { justify-content: space-between; min-width: 120px; }
+.bb-ex { display: grid; border: 1px solid var(--stroke-2); border-radius: var(--r-l); overflow: hidden; margin-top: 12px; font-size: 13px; }
+.bb-ex > div { display: grid; grid-template-columns: 1fr 88px 96px; gap: 8px; padding: 7px 12px; border-bottom: 1px solid var(--stroke-3); }
+.bb-ex > div > :nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+.bb-ex > div:last-child { border: 0; }
+.bb-ex .bb-exh { background: var(--surface-2); font-size: 12px; font-weight: 600; color: var(--fg-3); }
+
+/* ======================= El detalle de una anomalía (06 · R9; 15 · R11) ======================= */
+.an-dh { display: flex; gap: 12px; align-items: center; }
+.an-dh h2 { font-size: 20px; line-height: 26px; font-weight: 700; }
+.an-dh .grow { flex: 1; min-width: 0; display: grid; }
+.an-tile { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-stroke); flex: none; }
+.an-what { font-size: 15px; line-height: 22px; color: var(--fg-1); }
+.an-cause { display: inline-flex; align-items: center; gap: 4px; justify-self: start; }
+.an-kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 13px; padding: 12px 14px; border-radius: var(--r-l); background: var(--surface-2); border: 1px solid var(--stroke-3); }
+.an-kv dt { color: var(--fg-3); } .an-kv dd { margin: 0; font-weight: 600; text-align: left; }
+.an-ship { display: grid; gap: 12px; }
+.an-shipbar { display: flex; align-items: center; gap: 10px; }
+.an-shipbar > span { flex: 1; display: grid; }
+.an-item { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--stroke-2); border-radius: var(--r-l); background: #fff; position: relative; }
+.an-item.sel { border-color: var(--brand-80); box-shadow: 0 0 0 1px var(--brand-80); }
+.an-item.done { background: var(--surface-2); }
+.an-item.done .an-why, .an-item.done .an-sides { opacity: .7; }
+.an-ih { display: flex; gap: 12px; align-items: flex-start; }
+.an-ih > .ic { color: var(--fg-3); margin-top: 2px; }
+.an-ih .grow { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.an-ih .hint { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.an-why { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: var(--r-m); background: var(--warn-bg); border: 1px solid var(--warn-stroke); font-size: 13px; line-height: 18px; }
+.an-why .ic { color: var(--warn); margin-top: 1px; }
+.an-sides { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.an-side { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--r-m); border: 1px dashed var(--stroke-1); }
+.an-side.mine { border-style: solid; border-color: var(--brand-140); background: var(--brand-170); }
+.an-vs { font-size: 12px; font-weight: 700; color: var(--fg-4); text-transform: uppercase; }
+.an-ib { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.an-ib .hint { display: flex; gap: 6px; align-items: center; }
+.an-skip h3 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+.an-tbl { display: grid; border: 1px solid var(--stroke-2); border-radius: var(--r-l); overflow: hidden; font-size: 13px; }
+.an-tbl > div { display: grid; grid-template-columns: 76px minmax(0, 1fr) 80px 150px; gap: 8px; padding: 7px 12px; border-bottom: 1px solid var(--stroke-3); }
+.an-tbl > div > span:nth-child(3) { text-align: right; font-variant-numeric: tabular-nums; }
+.an-tbl .an-th { background: var(--surface-2); font-size: 12px; font-weight: 600; color: var(--fg-3); }
+.an-tbl .an-more { display: block; border: 0; }
+.an-note { display: flex; gap: 10px; padding: 12px 14px; border-radius: var(--r-l); background: var(--ok-bg); border: 1px solid var(--ok-stroke); }
+.an-note > .ic { color: var(--ok); }
+.an-note > div { display: grid; gap: 2px; }
+.an-closes { display: flex; gap: 6px; align-items: flex-start; }
+/* Lo conversado con la IA de un lector (las dos Lectores) */
+.rd-chat { display: grid; gap: 10px; }
+.rd-m { display: grid; gap: 2px; max-width: 86%; padding: 8px 12px; border-radius: 12px; font-size: 14px; line-height: 20px; background: var(--surface-3); }
+.rd-m b { font-size: 12px; color: var(--fg-3); }
+.rd-m.ai { background: #F3EEFB; justify-self: start; border-bottom-left-radius: 4px; }
+.rd-m.me { background: var(--brand-160); justify-self: end; border-bottom-right-radius: 4px; }
+.rd-m.sys { justify-self: center; background: transparent; color: var(--fg-3); font-size: 12px; text-align: center; padding: 0; }

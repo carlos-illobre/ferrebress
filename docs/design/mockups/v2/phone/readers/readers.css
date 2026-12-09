@@ -1,0 +1,14 @@
+/* Versión 2 · Administración → Lectores en el celular */
+.prd { display: flex; flex-direction: column; gap: 10px; }
+.prd > * { flex: none; }
+.prd-list { display: flex; flex-direction: column; gap: 8px; }
+.prd-ns { color: var(--warn-fg); }
+.prd-note { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--warn-fg); padding: 0 4px; }
+.prd-note .ic { color: var(--warn); }
+.prd-b { background: none; border: 0; padding: 0; text-align: left; font: inherit; color: inherit; min-width: 0; display: grid; gap: 4px; }
+.prd-m { display: flex; gap: 8px; align-items: center; }
+.prd-r.off .t1 { color: var(--fg-3); }
+.prd-d { display: grid; gap: 12px; }
+.prd-kv { display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; align-items: center; font-size: 15px; }
+.prd-kv > span:nth-child(odd) { color: var(--fg-3); }
+.prd-kv > .bb-origin, .prd-kv > .tag { justify-self: start; }

@@ -1,0 +1,14 @@
+/* Versión 2 · Vender → Ventas del día en la computadora */
+.ts-kpis .rc-kpi { padding: 10px 14px; }
+.ts-kpis .rc-kpi .v { font-size: 22px; line-height: 28px; }
+.ts-apart { gap: 2px; background: var(--surface-2); box-shadow: none; border: 1px solid var(--stroke-2); }
+.ts-ap { display: flex; justify-content: space-between; font-size: 12px; color: var(--fg-3); line-height: 18px; }
+.ts-ap b { color: var(--fg-1); }
+.ts-grid { grid-template-columns: 52px minmax(0, 1fr) auto 100px; }
+.ts-tags { justify-content: flex-start !important; margin-top: 3px; }
+.ts-time { display: grid; } .ts-time b { font-variant-numeric: tabular-nums; }
+.ts-m { max-width: 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ts-at { display: inline-flex; align-items: center; gap: 4px; }
+.ts-by { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; color: var(--fg-3); }
+.ts-by > span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.ts-by b { color: var(--fg-1); }

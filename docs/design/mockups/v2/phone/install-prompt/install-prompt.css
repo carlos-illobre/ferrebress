@@ -1,0 +1,9 @@
+/* Versión 2 · El aviso para instalar, en el celular */
+.ip-ghost { display: grid; gap: 10px; opacity: .6; }
+.ip-card { padding: 16px; border-radius: var(--r-xl); background: #fff; box-shadow: var(--sh-2); }
+.ip-sheet .sheet-h h2:empty { display: none; }
+.ip { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 4px 8px 8px; }
+.ip h2 { font-size: 20px; line-height: 26px; }
+.ip-icon { width: 64px; height: 64px; border-radius: 16px; background: var(--brand-80); color: #fff; display: grid; place-items: center; box-shadow: var(--sh-8); }
+.ip-art { display: grid; place-items: center; color: var(--brand-80); padding: 8px; }
+.ip-sheet .sheet-h { justify-content: flex-end; }

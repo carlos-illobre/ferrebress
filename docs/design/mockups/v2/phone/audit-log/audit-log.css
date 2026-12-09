@@ -1,0 +1,21 @@
+/* Versión 2 · Más → Usuarios → Quién hizo qué en el celular */
+.pa-sum { display: grid; grid-template-columns: repeat(3, 1fr) 1.1fr; gap: 6px; }
+.pa-n { display: grid; justify-items: start; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--stroke-2); background: #fff; text-align: left; }
+.pa-n b { font-size: 22px; line-height: 26px; } .pa-n span { font-size: 12px; color: var(--fg-3); }
+.pa-n.on { border-color: var(--brand-80); background: var(--brand-160); }
+.pa-n.warn b { color: var(--warn-fg); } .pa-n.warn.on { border-color: var(--warn); background: var(--warn-bg); }
+.pa-n.bad b { color: var(--bad-fg); } .pa-n.bad.on { border-color: var(--bad); background: var(--bad-bg); }
+.pa-day { display: grid; justify-items: center; align-content: center; gap: 2px; border-radius: 12px; border: 0; background: var(--brand-30); color: #fff; font-size: 12px; font-weight: 700; }
+.pa-kb { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--fg-3); padding: 0 4px; }
+.pa-kb .ic { color: var(--brand-80); }
+.pa-row { width: 100%; border-left: 0; border-right: 0; border-top: 0; text-align: left; min-height: 64px; }
+.pa-row.bad { background: #FFF8F8; } .pa-row.warn { background: #FFFBF7; }
+.pa-row.bad .t1 { color: var(--bad-fg); } .pa-row.warn .t1 { color: var(--warn-fg); }
+.pa-ti { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--surface-3); color: var(--fg-2); flex: none; }
+.pa-ti.bad { background: var(--bad-bg); color: var(--bad); } .pa-ti.warn { background: var(--warn-bg); color: var(--warn); }
+.pa-ti.big { width: 48px; height: 48px; border-radius: 12px; }
+.pa-dev { color: var(--fg-4); }
+.pa-pg { display: flex; align-items: center; justify-content: space-between; text-align: center; font-size: 14px; }
+.pa-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pa-chip { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--stroke-1); background: #fff; font-weight: 600; }
+.pa-chip[aria-pressed="true"] { background: var(--brand-80); color: #fff; border-color: transparent; }

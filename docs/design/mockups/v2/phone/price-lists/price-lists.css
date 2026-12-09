@@ -1,0 +1,7 @@
+/* Versión 2 · Catálogo → Listas en el celular */
+.pp-chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(-1 * var(--side)); padding: 0 var(--side); flex: none; }
+.pp-chips .pl-chip { flex: none; }
+.pp-r .pl-badge { width: 40px; height: 40px; }
+.pp-st { margin: 2px 0; } .pp-r .t2.old { color: var(--warn-fg); }
+.pp-chev { color: var(--fg-4); }
+body.phone .up-tray { bottom: calc(var(--bottom-h) + 96px); }

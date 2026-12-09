@@ -1,0 +1,25 @@
+/* Versión 2 · El proveedor (y la lista propia) en el celular */
+.ps-top { display: flex; gap: 14px; align-items: center; } .ps-top .grow { display: grid; gap: 4px; } .ps-tags { display: flex; gap: 4px; flex-wrap: wrap; } .ps-tags:empty { display: none; }
+.ps-top .pl-badge.lg { width: 52px; height: 52px; font-size: 18px; }
+.ps-acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+.ps-act { display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border-radius: var(--r-l); border: 0; background: #fff; box-shadow: var(--sh-2); font: inherit; font-size: 13px; font-weight: 600; color: var(--brand-70); }
+.ps-act .ic { width: 22px; height: 22px; color: var(--brand-80); }
+.ps-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(-1 * var(--side)); padding: 0 var(--side); flex: none; } .ps-tabs .pl-chip { flex: none; }
+.ps-body { display: flex; flex-direction: column; gap: 12px; } .ps-body > .btn { flex: none; }
+.ps-f { width: 100%; text-align: left; border-left: 0; border-right: 0; border-top: 0; font: inherit; color: inherit; } .ps-f > .ic:first-child { color: var(--fg-3); }
+.ps-f .t1 { font-weight: 500; } .ps-empty { color: var(--brand-70); font-weight: 600 !important; } .ps-f:disabled .ps-empty { color: var(--fg-3); }
+.ps-danger { color: var(--bad-fg); }
+.ps-card { display: grid; background: #fff; border-radius: var(--r-xl); box-shadow: var(--sh-2); }
+.ps-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 56px; padding: 8px 14px; border-bottom: 1px solid var(--stroke-3); } .ps-line:last-child { border-bottom: 0; }
+.ps-ord { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--surface-3); font-size: 12px; font-weight: 700; flex: none; }
+.ps-dbtn { border: 0; background: none; text-align: left; font: inherit; color: inherit; padding: 0; }
+.ps-sel { height: 48px; border-radius: var(--r-l); border: 1px solid var(--stroke-3); background: var(--surface-3); padding: 0 12px; font: inherit; font-size: 16px; width: 100%; }
+.ps-sw { margin-top: 12px; } .ps-err { margin-top: 8px; }
+.ps-l, .ps-p { width: 100%; text-align: left; border-left: 0; border-right: 0; border-top: 0; font: inherit; color: inherit; } .ps-l .t1 .tag { margin-left: 4px; vertical-align: 1px; }
+.ps-l .t2 { white-space: normal; }
+.ps-c { display: grid; justify-items: end; font-variant-numeric: tabular-nums; white-space: nowrap; } .ps-c .hint { font-size: 11px; }
+.ps-off { background: var(--surface-2); }
+.ps-two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; margin-top: 12px; } .ps-two .input input { min-width: 0; width: 100%; }
+.ps-lock { display: flex; gap: 6px; align-items: center; }
+.pr-calc { display: grid; gap: 6px; padding: 12px; margin-top: 12px; border-radius: var(--r-l); background: var(--surface-3); }
+.pr-cl { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; } .pr-cl.tot { font-weight: 700; border-top: 1px solid var(--stroke-2); padding-top: 6px; }

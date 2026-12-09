@@ -1,0 +1,27 @@
+/* Versión 2 · Administración → Lectores en la computadora */
+.rd { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; flex: 1; min-height: 0; }
+.rd-main { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.rd-top { display: flex; gap: 12px; align-items: center; padding: 14px 20px; border-bottom: 1px solid var(--stroke-2); flex-wrap: wrap; }
+.rd-q { flex: 1; min-width: 220px; }
+.rd-top .rd-n { font-weight: 500; opacity: .75; margin-left: 2px; }
+.rd-rows { flex: 1; overflow: auto; }
+.rd-row { grid-template-columns: minmax(0, 1.5fr) 124px 100px minmax(0, 1fr) 64px 32px; }
+.rd-row.row { min-height: 54px; }
+.rd-row.off .rd-n b, .rd-row.off .rd-last { color: var(--fg-3); }
+.rd-n { display: grid; min-width: 0; }
+.rd-n b { font-weight: 600; }
+.rd-n .hint { font-size: 12px; }
+.rd-last { font-size: 13px; color: var(--fg-2); }
+.rd-trial { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; font-weight: 600; color: var(--warn-fg); }
+.rd-trial .ic { color: var(--warn); }
+.rd-gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 14px 20px 6px; background: var(--surface-2, #FAFAFA); border-bottom: 1px solid var(--stroke-3); }
+.rd-gh b { font-size: 14px; font-weight: 700; color: var(--fg-1); }
+.rd-gh.nosup b { color: var(--warn-fg); }
+.rd-note { flex-basis: 100%; display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--warn-fg); }
+.rd-note .ic { color: var(--warn); }
+.rd-aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; overflow: auto; }
+.rd-card { padding: 14px 16px; display: grid; gap: 10px; }
+.rd-card h3 { display: flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; }
+.rd-card h3 .ic { color: var(--brand-80); }
+.rd-o { display: grid; gap: 4px; justify-items: start; }
+.rd-o .hint { font-size: 12px; line-height: 16px; }

@@ -1,0 +1,18 @@
+/* Versión 2 · El proceso en el celular */
+.ppv-page { padding: 0 !important; display: flex; }
+.ppv { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.ppv-top { padding: 10px 16px; display: grid; gap: 6px; background: #fff; border-bottom: 1px solid var(--stroke-2); }
+.ppv-pur { font-size: 14px; color: var(--fg-2); }
+.ppv-m { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ppv-m .tag { border: 0; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.ppv-canvas { position: relative; flex: 1; min-height: 0; min-width: 0; display: flex; }
+.ppv-box { flex: 1; display: flex; min-height: 0; min-width: 0; }
+.ppv-box .pf-vp { border-radius: 0; }
+.ppv-dock { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; padding: 10px 16px; }
+.ppv-d { display: grid; gap: 10px; }
+.ppv-t { font-size: 18px; line-height: 24px; }
+.ppv-who { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--rc); }
+.ppv-who i { width: 10px; height: 10px; border-radius: 3px; background: var(--rc); }
+.ppv-go { display: flex; align-items: center; gap: 8px; text-align: left; min-height: 48px; padding: 8px 12px; border: 1px solid var(--stroke-2); border-radius: var(--r-m); background: #fff; font: inherit; color: var(--fg-1); }
+.ppv-go .pf-lab { position: static; }
+.ppv-go .ic { color: var(--fg-3); }

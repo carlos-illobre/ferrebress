@@ -1,0 +1,23 @@
+/* Versión 2 · Negocio → Lo que no se vendió en la computadora */
+.ns-bar { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.ns-seg, .ns-why { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.ns-why { } .ns-why > .hint { margin-right: 2px; }
+.ns-grid { grid-template-columns: minmax(0, 1fr) 44px 68px 104px 80px; gap: 10px; }
+.ns-grid .t b { white-space: normal; }
+.ns-upd { margin-left: auto; display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-3); }
+.ns-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; } .ns-tags:empty { display: none; }
+.ns-n { font-size: 16px; font-variant-numeric: tabular-nums; }
+.ns-rs { display: grid; line-height: 16px; }
+.rc-dh .rc-ic img, .rc-dh .rc-ic .thumb { width: 44px; height: 44px; border-radius: 10px; }
+.ns-stats { display: grid; grid-template-columns: repeat(3, auto) minmax(0, 1fr); gap: 0; border: 1px solid var(--stroke-2); border-radius: 10px; overflow: hidden; }
+.ns-stats > div { display: grid; gap: 2px; padding: 10px 14px; border-right: 1px solid var(--stroke-3); }
+.ns-stats > div:last-child { border-right: 0; }
+.ns-stats b { font-size: 18px; line-height: 24px; font-variant-numeric: tabular-nums; }
+.ns-stats b.ns-m { font-size: 13px; line-height: 18px; font-weight: 600; }
+.ns-times { display: grid; border: 1px solid var(--stroke-2); border-radius: 8px; overflow: hidden; font-size: 13px; }
+.ns-times > div { display: grid; grid-template-columns: minmax(0, 1fr) 72px 80px 124px; white-space: nowrap; gap: 10px; padding: 7px 12px; border-bottom: 1px solid var(--stroke-3); align-items: center; }
+.ns-times > div:last-child { border-bottom: 0; }
+.ns-times .ns-th { background: var(--surface-2); font-size: 12px; color: var(--fg-3); font-weight: 600; }
+.ns-times .r { text-align: right; }
+.ns-w { display: grid; } .ns-w b { font-weight: 600; }
+.rc-sum .ns-upd { margin-left: 0; white-space: nowrap; }

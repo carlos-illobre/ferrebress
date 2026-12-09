@@ -1,0 +1,6 @@
+/* Versión 2 · Negocio → Clientes en el celular */
+.cu-kpis { margin-bottom: 8px; }
+.cu-rem { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 14px; margin-bottom: 10px; border-radius: 12px; border: 1px solid var(--bad-stroke); background: var(--bad-bg); color: var(--bad-fg); text-align: left; flex: none; }
+.cu-rem .grow { flex: 1; display: grid; } .cu-rem b { color: var(--fg-1); } .cu-rem .t2 { color: var(--bad-fg); }
+.rc-chips { margin: 8px 0; }
+.cu-list .p-row .grow { min-width: 0; }

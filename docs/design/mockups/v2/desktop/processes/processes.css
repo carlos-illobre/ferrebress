@@ -1,0 +1,21 @@
+/* Versión 2 · Más → Procesos en la computadora */
+.pp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; flex: 1; min-height: 0; }
+.pp-main, .pp-prev { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.pp-top { padding: 14px 16px; border-bottom: 1px solid var(--stroke-2); }
+.pp-rows { flex: 1; overflow: auto; }
+.pp-row { grid-template-columns: 40px minmax(0, 1fr) auto; min-height: 62px; cursor: pointer; }
+.pp-ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-160); color: var(--brand-80); }
+.pp-ic.draft { background: #FFF4E5; color: #8A5300; }
+.pp-n { display: grid; min-width: 0; }
+.pp-n b { font-weight: 600; }
+.pp-n .hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-r { display: grid; justify-items: end; gap: 2px; }
+.pp-cap { align-self: center; margin-right: 4px; }
+.pp-ph { display: flex; align-items: center; gap: 12px; padding: 14px 16px 10px; }
+.pp-ph h2 { font-size: 18px; line-height: 24px; font-weight: 700; }
+.pp-ph .kbd { margin-left: 8px; background: rgba(255,255,255,.18); color: #fff; border-color: rgba(255,255,255,.35); }
+.pp-roles { padding: 0 16px 10px; }
+.pp-mini { flex: 1; min-height: 0; display: flex; border-top: 1px solid var(--stroke-3); }
+.pp-mini .pf-n { cursor: zoom-in; }
+.pp-foot { padding: 8px 16px; border-top: 1px solid var(--stroke-3); }
+.pp-empty { flex: 1; display: grid; place-items: center; }

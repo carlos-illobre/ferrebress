@@ -1,0 +1,13 @@
+/* Versión 2 · La ficha del cliente en el celular */
+.cf-hero { display: grid; gap: 10px; flex: none; }
+.cf-hr { display: flex; gap: 12px; align-items: center; } .cf-hr .grow { flex: 1; min-width: 0; display: grid; }
+.cf-hr h2 { font-size: 22px; line-height: 28px; font-weight: 700; }
+.cf-hero .tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.cf-bal { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--stroke-2); background: var(--surface); text-align: left; font: inherit; color: inherit; box-shadow: var(--sh-2); }
+.cf-bal .grow { flex: 1; display: grid; }
+.cf-bal .v { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; }
+.cf-bal.credit .v { color: var(--ok-fg); } .cf-bal.zero .v { color: var(--fg-3); font-size: 22px; }
+.cf-pp { margin: 12px 0 10px; }
+.cf-body { display: grid; gap: 14px; align-content: start; }
+.cf-body .cf-tab .th { display: none; }
+.cf-body .cf-tab:not(.ph) > div { grid-template-columns: minmax(0, 1fr) auto; }

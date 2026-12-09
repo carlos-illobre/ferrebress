@@ -1,0 +1,24 @@
+/* Versión 2 · El editor de un proceso en el celular */
+.ppe-page { padding: 0 !important; display: flex; }
+.ppe { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; }
+.ppe-top { display: flex; align-items: center; gap: 10px; padding: 8px 16px; background: #fff; border-bottom: 1px solid var(--stroke-2); }
+.ppe-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-left: 4px; }
+.ppe-msg { margin: 8px 12px 0; }
+.ppe-viewbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #3D3D3D; color: #fff; font-weight: 600; }
+.ppe-viewbar .btn:not(.primary) { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+.ppe-canvas { position: relative; flex: 1; min-height: 0; min-width: 0; display: flex; }
+.ppe-box { flex: 1; display: flex; min-height: 0; min-width: 0; }
+.ppe-box .pf-vp { border-radius: 0; }
+.ppe-dock { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 16px; }
+.ppe-saved { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--fg-3); justify-self: start; }
+.ppe-saved .ic { color: var(--ok, #107C10); }
+.ppe-miss { color: var(--warn-fg); border-color: #F4C99D; background: #FFFBF5; justify-self: start; }
+.ppe-miss .ic { color: var(--warn); }
+.ppe-dock [aria-disabled="true"] { opacity: .55; }
+.ppe-f { display: grid; gap: 14px; }
+.ppe-f .field { display: grid; gap: 4px; }
+.ppe-c { display: flex; justify-content: space-between; font-size: 12px; color: var(--fg-3); }
+.ppe-a { display: grid; grid-template-columns: minmax(0, 1fr) 48px; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--stroke-3); }
+.ppe-to { grid-column: 1 / -1; }
+.ppe-f select { width: 100%; min-width: 0; }
+.ppe-f > .btn { justify-self: start; }

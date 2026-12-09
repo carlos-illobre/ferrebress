@@ -1,0 +1,12 @@
+/* Versión 2 · Errores sin aviso en la computadora */
+.ue-list { overflow: hidden; }
+.ue-row { grid-template-columns: 110px minmax(0, 1fr) 70px 130px 110px 110px 150px; }
+.grid-h.ue-row { min-height: 36px; font-size: 12px; font-weight: 600; color: var(--fg-3); border-bottom: 1px solid var(--stroke-2); background: var(--surface-2); }
+.row.ue-row { min-height: 60px; }
+.ue-row code { font: 600 13px/1 ui-monospace, Consolas, monospace; color: var(--fg-2); }
+.ue-scr { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.ue-times { display: grid; grid-template-columns: 28px 1fr; gap: 8px; align-items: center; }
+.ue-times b { font-size: 16px; font-variant-numeric: tabular-nums; text-align: right; }
+.ue-times i { height: 6px; border-radius: 3px; background: var(--bad-bg); position: relative; overflow: hidden; }
+.ue-times i::after { content: ""; position: absolute; inset: 0; background: var(--bad); transform-origin: left; transform: scaleX(var(--p)); }
+.ue-foot { display: flex; gap: 6px; align-items: center; margin-top: 10px; }

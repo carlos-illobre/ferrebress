@@ -1,0 +1,19 @@
+/* Versión 2 · El aviso en el celular */
+.pk { display: grid; gap: 12px; }
+.pk-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.pk-txt { font-size: 17px; line-height: 24px; margin: 0; }
+.pk-same { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-radius: var(--r-l); background: var(--brand-160); color: var(--brand-70); font-size: 14px; }
+.pk-same .grow { flex: 1; }
+.pk-gone { display: flex; gap: 6px; align-items: center; font-size: 13px; color: var(--fg-3); margin: 0; }
+.pk-media { display: flex; gap: 8px; overflow-x: auto; }
+.pk-media button { border: 0; background: none; padding: 0; flex: none; }
+.pk-media .shot { width: 170px; }
+.pk-det { background: #fff; border-radius: var(--r-l); box-shadow: var(--sh-2); }
+.pk-det summary { padding: 12px 14px; font-weight: 600; font-size: 14px; min-height: 44px; cursor: pointer; }
+.pk-det ol, .pk-dl { margin: 0 14px 12px; }
+.pk-dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px; font-size: 13px; } .pk-dl dt { color: var(--fg-3); } .pk-dl dd { margin: 0; }
+.pk-thread { display: grid; gap: 10px; padding-bottom: 8px; }
+.pk-comp { display: flex; gap: 8px; align-items: center; }
+.pk-states { display: grid; }
+.pk-states .p-row { width: 100%; border: 0; border-bottom: 1px solid var(--stroke-3); background: #fff; text-align: left; font: inherit; }
+.pk-states .p-row:disabled { color: var(--brand-70); background: var(--brand-160); }

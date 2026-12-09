@@ -1,0 +1,4 @@
+/* Versión 2 · Para recordar en la computadora */
+.tr-grid { grid-template-columns: minmax(0, 1fr) 56px 110px 110px; }
+.cu-n { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.cu-n .hint .ic { vertical-align: -3px; }

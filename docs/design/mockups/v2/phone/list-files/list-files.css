@@ -1,0 +1,15 @@
+/* Versión 2 · Administración → Archivos de listas en el celular */
+.p-body > * { flex: none; }
+.pf-use { background: var(--brand-30); color: #fff; border-radius: var(--r-xl); padding: 14px 16px; display: grid; gap: 10px; }
+.pf-big { display: flex; align-items: baseline; gap: 8px; }
+.pf-big b { font-size: 30px; line-height: 36px; }
+.pf-big span { color: #BFDDF8; font-size: 15px; }
+.pf-use .bb-meter { background: rgba(255,255,255,.2); height: 8px; }
+.pf-use .bb-meter > i { background: #fff; }
+.pf-use .bb-meter > i.warn { background: #FDCFB4; }
+.pf-warn { display: flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 600; color: #FDCFB4; }
+.pf-row { width: 100%; border-left: 0; border-right: 0; border-top: 0; text-align: left; font: inherit; color: inherit; }
+.pf-meta { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+.pf-mb { font-size: 14px; align-self: flex-start; padding-top: 2px; }
+.lf-ext { width: 34px; height: 40px; border-radius: 4px 10px 4px 4px; display: grid; place-items: end center; padding-bottom: 5px; font-size: 9px; font-weight: 800; color: #fff; background: #107C41; flex: none; align-self: flex-start; }
+.lf-ext.pdf { background: #C50F1F; } .lf-ext.csv { background: #616161; }

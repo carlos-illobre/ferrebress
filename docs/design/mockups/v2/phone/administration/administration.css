@@ -1,0 +1,29 @@
+/* Versión 2 · Más → Administración en el celular */
+.p-body > * { flex: none; }
+.pa-top { display: grid; gap: 8px; }
+.pa-all { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--fg-3); padding: 0 4px; }
+.pa-g { width: 100%; border-left: 0; border-right: 0; border-top: 0; text-align: left; font: inherit; color: inherit; }
+.pa-g .t2 { white-space: nowrap; }
+.pa-tile { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: var(--brand-160); color: var(--brand-80); flex: none; }
+.pa-sheet .sheet-b { background: var(--canvas); padding: 12px 16px 24px; display: grid; gap: 12px; align-content: start; }
+.pa-sheet .sheet-h { border-bottom: 1px solid var(--stroke-2); }
+.pa-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--stroke-3); background: #fff; }
+.pa-row:last-child { border-bottom: 0; }
+.pa-row.stacked { grid-template-columns: 1fr; }
+.pa-row .pa-t { display: grid; min-width: 0; }
+.pa-row .t1 { font-weight: 600; font-size: 15px; line-height: 20px; }
+.pa-row .t2 { font-size: 13px; color: var(--fg-3); }
+.pa-row .st-ctl { display: grid; justify-items: end; max-width: 200px; }
+.pa-row.stacked .st-ctl { justify-items: stretch; max-width: none; }
+.pa-row .bb-num { width: 132px; }
+.pa-row .bb-num.wide { width: 168px; }
+.pa-row .bb-pick { height: 44px; font-size: 15px; }
+.pa-row .bb-quick { gap: 6px; }
+.pa-row .bb-q .input { padding: 0 6px; }
+.pa-row .bb-pay { grid-template-columns: 1fr; }
+.pa-row .bb-payrow .bb-num { width: 120px; }
+.pa-row .bb-plh, .pa-row .bb-pl { grid-template-columns: 88px 1fr 48px; }
+.pa-row .bb-pl .btn.icon { width: 48px; height: 48px; }
+.pa-row .bb-add { height: 44px; }
+.pa-row .bb-msg:empty { display: none; }
+.pa-sheet .p-section { padding: 4px 4px 0; }
