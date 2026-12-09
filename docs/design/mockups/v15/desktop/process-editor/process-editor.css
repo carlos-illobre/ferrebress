@@ -1,0 +1,40 @@
+/* El editor de procesos (17 · pantalla 3) */
+.pe-head { display: flex; gap: 8px; align-items: center; }
+.pe { display: grid; grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto minmax(0, 1fr); gap: var(--s3) var(--s4); height: 100%; min-height: 0; }
+.pe-status { grid-column: 1 / -1; display: flex; gap: var(--s3); align-items: center; flex-wrap: wrap; }
+.pe-status .draft-tag { display: inline-flex; gap: 6px; align-items: center; height: 28px; padding: 0 10px; border-radius: 99px; background: var(--action-soft); color: var(--action-text); font-weight: 800; font-size: 13px; }
+.pe-status .draft-tag.is-live { background: var(--pine-soft); color: var(--pine-text); }
+.pe-status .saved { font-size: 13px; color: var(--text-2); font-weight: 650; display: inline-flex; gap: 6px; align-items: center; }
+.pe-status .saved.is-err { color: var(--error-text); }
+.pe-status .grow { flex: 1; }
+.pe-status .count { background: var(--sunken); color: var(--text-2); }
+.pe-status .count.is-full { background: var(--error-soft); color: var(--error-text); }
+.pe-canvas { display: flex; flex-direction: column; gap: var(--s2); min-height: 0; }
+.pe-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.pe-tools .sep { width: 1px; height: 24px; background: var(--border-strong); margin: 0 4px; }
+.pe-tools .btn .k { font-size: 11px; font-weight: 800; color: var(--text-3); margin-left: 2px; }
+.pe-canvas .flow-wrap { flex: 1; }
+.pe-canvas.is-live .flow-view { background-color: var(--pine-soft); }
+.pe-side { display: flex; flex-direction: column; gap: var(--s3); min-height: 0; overflow: auto; padding-bottom: var(--s2); }
+.pe-side .panel { padding: 14px 16px; display: grid; gap: 12px; }
+.pe-side .panel-title { padding: 0; display: flex; gap: 8px; align-items: center; }
+.pe-side .field { gap: 4px; }
+.pe-side .field > label { font-size: 13px; display: flex; justify-content: space-between; }
+.pe-side .field > label .n { font-weight: 650; color: var(--text-3); }
+.pe-side .field > label .n.is-over { color: var(--error-text); }
+.pe-side .input, .pe-side .select { height: 38px; font-size: 14px; }
+.ans-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px; gap: 6px; align-items: center; }
+.ans-row .select { min-width: 0; }
+.missing-list { display: grid; gap: 4px; }
+.missing-list button { display: flex; gap: 8px; align-items: flex-start; text-align: left; padding: 8px 10px; border-radius: 10px; font-size: 14px; font-weight: 650; color: var(--error-text); background: var(--error-soft); }
+.missing-list button:hover { filter: brightness(.97); }
+.missing-list button .icon-s { margin-top: 2px; flex: none; }
+.pe-empty { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.pe-empty > div { pointer-events: auto; }
+
+/* 1.5 */
+.pe-help { display: flex; justify-content: flex-end; margin-top: -4px; }
+.pe-side .field > label { display: flex; align-items: center; gap: 6px; }
+
+/* 1.5 */
+.pe-ready { display: inline-flex; align-items: center; gap: 6px; font: 500 14px/1.2 var(--font-display); color: var(--success-text); padding: 4px 2px 8px; }

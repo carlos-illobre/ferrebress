@@ -1,0 +1,46 @@
+/* Mejoras y errores (12): lo común a «Mis avisos», «El aviso», «Todos» y «Errores sin aviso». */
+.tk { display: flex; flex-direction: column; gap: var(--s3); height: 100%; min-height: 0; }
+.tk .table-wrap { flex: 1; min-height: 0; }
+.tk table { table-layout: fixed; }
+.tk td { overflow: hidden; }
+.tk .tk-n { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tk .tk-text { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.tk .tk-sub { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 3px; font-size: 13px; color: var(--text-2); font-weight: 600; }
+.tk .tk-type { display: inline-flex; gap: 5px; align-items: center; white-space: nowrap; }
+.tk .tk-type.bug { color: var(--error-text); }
+.tk .tk-type.idea { color: var(--pine-text); }
+.tk .pill .icon-s { margin-right: 2px; }
+.tk .news-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--action); display: inline-block; flex: none; }
+.tk tr.has-news .tk-text { font-weight: 800; }
+.tk tr.is-unsent td { background: var(--urgent-soft); }
+.tk tr.is-unsent.is-marked td { background: var(--pine-soft); }
+.tk .blocks { display: inline-flex; gap: 4px; align-items: center; color: var(--error-text); font-weight: 750; font-size: 13px; white-space: nowrap; }
+.tk .state-extra { display: block; font-size: 12px; color: var(--text-3); font-weight: 650; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk .row-actions { display: flex; gap: 6px; justify-content: flex-end; }
+.tk-keys { font-size: 13px; }
+.tk-pick { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--border-strong); display: grid; place-items: center; color: #fff; background: var(--surface); }
+tr.is-picked .tk-pick { background: var(--pine); border-color: var(--pine); }
+tr.is-picked td { background: var(--pine-soft); }
+.tk-offline-dim { filter: grayscale(1); opacity: .5; pointer-events: none; user-select: none; }
+
+/* 1.5: el número y el texto mandan; la fecha y el detalle del estado, apagados; sin la fila de teclas */
+.tk .tk-n { font-family: var(--font-display); font-weight: 600; }
+.tk .tk-text { font-weight: 600; }
+.tk tr.has-news .tk-text { font-weight: 700; }
+.tk .tk-sub { font-size: 12.5px; }
+.tk .tk-chev { color: var(--text-3); }
+.tk td.t-detail { font-size: 13px; color: var(--text-3); }
+.tk-sum { font-size: 13px; }
+/* 1.5: un número que filtra, chico (Todos) */
+.tk-stat { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+  font: 500 14px/1 var(--font-display); color: var(--text-2); white-space: nowrap; box-shadow: var(--shadow-press); transition: transform var(--time-micro) var(--ease); }
+.tk-stat:active { transform: translateY(1px); }
+.tk-stat .value { font-weight: 600; color: var(--ink); }
+.tk-stat.urgent { background: var(--urgent-soft); border-color: transparent; color: var(--urgent-text); }
+.tk-stat.urgent .value { color: var(--urgent-text); }
+.tk-stat.red, .tk-stat.error { background: var(--error-soft); border-color: transparent; color: var(--error-text); }
+.tk-stat.red .value, .tk-stat.error .value { color: var(--error-text); }
+.tk-stat.is-on { outline: 2px solid var(--pine); outline-offset: 1px; }
+.tk .filters { align-items: center; }
+.tk .filters .spacer { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .tk-stat { transition: none; } }

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errores sin aviso · Ferrebress · versión 1.5</title>
+<!-- 12 · Mejoras y errores, pantalla 5. Ver ../../screens.md y ../../notes/catalog-lists-tickets-processes.md. -->
+<link rel="stylesheet" href="../../common/v15.css">
+<link rel="stylesheet" href="../tickets/block.css">
+<link rel="stylesheet" href="../tickets/tickets.css">
+<style>
+  .ue-code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-weight: 750; font-size: 14px; }
+  .ue-bar { height: 6px; border-radius: 99px; background: var(--sunken); overflow: hidden; margin-top: 6px; }
+  .ue-bar > b { display: block; height: 100%; background: var(--error); border-radius: inherit; transform-origin: left; }
+  /* 1.5 */
+  .ue-top { display: flex; align-items: center; gap: 8px; }
+  .ue-code { font-size: 13.5px; }
+  .tk .row-actions .btn-plain { color: var(--pine); }
+</style>
+</head>
+<body data-screen="unreported-errors" data-part="more" data-option="tickets" data-tab="unreported-errors" data-perm="tickets" data-perm-name="Atender mejoras y errores" data-keys="">
+<main id="screen"><div class="tk"></div></main>
+<script src="../../common/icons.js"></script>
+<script src="../../common/stock-adjust.js"></script>
+<script src="../../common/whatsapp.js"></script>
+<script src="../tickets/icons-more.js"></script>
+<script src="../ready.js"></script>
+<script src="../tickets/tickets-data.js"></script>
+<script src="unreported-errors.js"></script>
+<script src="../../common/frame.js"></script>
+</body>
+</html>

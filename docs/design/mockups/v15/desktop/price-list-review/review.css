@@ -1,0 +1,60 @@
+/* Ver qué cambia y aplicar (08 · pantalla 3) */
+.rv { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
+.rv-info { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 14px; font-weight: 650; color: var(--text-2); }
+.rv-info b { color: var(--ink); font-weight: 800; }
+.rv-info .sup { font-size: 16px; font-weight: 800; color: var(--ink); }
+.rv-info .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--text-3); }
+.rv-info .grow { flex: 1; }
+.rv .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.rv .stat { padding: 10px 12px; gap: 10px; }
+.rv .stat .ico { width: 32px; height: 32px; }
+.rv .stat .value { font-size: 20px; line-height: 24px; }
+.rv .stat .label { font-size: 13px; line-height: 16px; }
+.rv .stat .sub { font-size: 12px; font-weight: 650; color: var(--text-2); display: block; }
+.rv .stat .key { position: absolute; right: 6px; top: 6px; }
+.rv .stat { position: relative; }
+.rv-notices { display: grid; gap: 8px; }
+.rv-notices:empty { display: none; }
+.rv-bar { display: flex; gap: 10px; align-items: center; }
+.rv-bar .search { width: 380px; }
+.rv-bar .spacer { flex: 1; }
+.rv-bar .t-detail { font-size: 13px; }
+.rv-table { flex: 1; min-height: 0; }
+.rv-table .table td { padding-top: 7px; padding-bottom: 7px; font-size: 14px; }
+.rv-table .code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.rv-table .desc { font-weight: 700; }
+.rv-table .brd { font-weight: 600; font-size: 12px; color: var(--text-2); font-weight: 600; }
+.rv-table td.num, .rv-table th.r { text-align: right; white-space: nowrap; }
+.rv-table .usd { display: block; font-size: 12px; color: var(--text-2); font-weight: 600; }
+.rv-table .chg { font-weight: 800; }
+.rv-table .chg.up { color: var(--error-text); }
+.rv-table .chg.down { color: var(--success-text); }
+.rv-table tr.group td { background: var(--background); font-size: 12px; font-weight: 800; color: var(--text-2); text-transform: none; padding-top: 6px; padding-bottom: 6px; position: sticky; top: 37px; z-index: 1; }
+.rv-table tr.group.review td { background: var(--urgent-soft); color: var(--urgent-text); }
+.rv-table tr.is-review td:first-child { box-shadow: inset 3px 0 0 var(--urgent); }
+.rv-table tr.is-same td { color: var(--text-2); }
+.rv-table tr.is-same .desc { font-weight: 600; }
+.rv-table .cost-btn { font: inherit; font-weight: 800; color: var(--ink); border-bottom: 1px dashed var(--border-strong); }
+.rv-table .cost-btn:hover { color: var(--pine-text); border-bottom-color: var(--pine); }
+.rv-table .more td { text-align: center; padding: 12px; }
+.rv-apply { display: grid; gap: 8px; padding: 12px 16px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-1); }
+.rv-apply .row { display: flex; gap: 12px; align-items: center; font-size: 14px; font-weight: 750; }
+.rv-apply .row .grow { flex: 1; }
+.rv-done { display: grid; justify-items: center; align-content: center; gap: 14px; text-align: center; flex: 1; }
+.rv-done .badge { width: 72px; height: 72px; border-radius: 24px; display: grid; place-items: center; background: var(--success-soft); color: var(--success-text); }
+.rv-done .facts3 { display: flex; gap: 12px; }
+.rv-done .facts3 .stat { min-width: 168px; }
+.rv-blocked { display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 750; color: var(--error-text); max-width: 460px; }
+
+/* 1.5: la tarea es revisar y aplicar. El resumen, más bajo; el archivo y quién la subió, apagados */
+.rv-info .sup { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.rv-info .pill { height: 24px; font-size: 12.5px; }
+.rv-meta { display: flex; align-items: center; gap: 6px; margin-top: -6px; }
+.rv-meta .sep { margin: 0 2px; }
+.rv .stat { padding: 8px 12px; min-height: 0; }
+.rv .stat .ico { width: 28px; height: 28px; border-radius: 10px; }
+.rv .stat .label { font-family: var(--font-display); font-weight: 500; }
+.rv .stat .value { font-family: var(--font-display); font-weight: 600; }
+.rv-table .desc { font-weight: 600; }
+.rv-table .chg { font-family: var(--font-display); font-weight: 500; }
+.rv-table tr.group td { font-family: var(--font-display); font-weight: 500; font-size: 12.5px; }

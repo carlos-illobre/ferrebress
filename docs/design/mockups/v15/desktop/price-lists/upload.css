@@ -1,0 +1,74 @@
+/* Subir una lista (08 · pantalla 2): el diálogo para elegir el archivo y la bandeja de lo que sube.
+   Lo usan Listas, el proveedor y la lista propia. */
+.up-drop { display: grid; justify-items: center; gap: 10px; padding: 26px 20px; border-radius: var(--radius-card); border: 2px dashed var(--border-strong); background: var(--background); text-align: center; transition: background-color var(--time-micro), border-color var(--time-micro); }
+.up-drop.is-over { border-color: var(--pine); background: var(--pine-soft); }
+.up-drop .badge { width: 56px; height: 56px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-1); display: grid; place-items: center; color: var(--pine-text); }
+.up-drop .t-section { font-size: 18px; }
+.up-drop p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 20px; max-width: 460px; }
+.up-samples { display: grid; gap: 4px; }
+.up-samples .t-label { margin-bottom: 2px; }
+.up-sample { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 7px 10px; border-radius: 10px; text-align: left; font-size: 14px; transition: background-color var(--time-micro); }
+.up-sample:hover { background: var(--surface-hover); }
+.up-sample .n { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.up-sample .w { color: var(--text-2); font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+.up-tray { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 392px; display: grid; gap: 10px; pointer-events: none; }
+.up-tray > * { pointer-events: auto; }
+.up-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-3, 0 18px 40px rgba(26,29,27,.18)); padding: 14px 16px; display: grid; gap: 10px; transform-origin: bottom right; animation: up-in var(--time) var(--ease); }
+.up-card.is-out { opacity: 0; transform: translateY(8px) scale(.98); transition: opacity var(--time) var(--ease), transform var(--time) var(--ease); }
+@keyframes up-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.up-card .head { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.up-card .head .ico { width: 36px; height: 36px; border-radius: 10px; background: var(--pine-soft); color: var(--pine-text); display: grid; place-items: center; }
+.up-card .head .file { font-weight: 800; font-size: 14px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.up-card .head .sub { font-size: 12px; color: var(--text-2); font-weight: 650; }
+.up-card .who { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px; font-weight: 650; padding: 8px 10px; border-radius: 10px; background: var(--background); }
+.up-card .who .grow { flex: 1; min-width: 0; }
+.up-card .who.ask .grow { flex-basis: 100%; }
+.up-card .who.ask { background: var(--urgent-soft); color: var(--urgent-text); }
+.up-card .prog { display: grid; gap: 6px; }
+.up-card .prog .row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; }
+.up-card .meter > b { transition: transform .3s var(--ease); }
+.up-card .kind { display: grid; gap: 4px; }
+.up-card .kind .segmented { width: 100%; }
+.up-card .kind .segmented > button { flex: 1; justify-content: center; font-size: 13px; min-height: 28px; }
+.up-card .kind .t-detail { font-size: 12px; line-height: 16px; }
+.up-card .acts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.up-card .acts .spacer { flex: 1; }
+.up-card .notice { font-size: 13px; line-height: 18px; padding: 8px 10px; }
+.up-tray .tray-key { justify-self: end; font-size: 12px; color: var(--text-2); font-weight: 650; background: var(--surface); border-radius: 99px; padding: 2px 10px; box-shadow: var(--shadow-1); }
+
+/* La planilla que se lee fila por fila (la escena de «El estante») */
+.up-sheet { position: relative; height: 92px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; display: grid; grid-template-rows: repeat(6, 1fr); }
+.up-sheet .sr { display: grid; grid-template-columns: 22px 64px 1fr 56px; gap: 8px; align-items: center; padding: 0 8px; border-bottom: 1px solid var(--border); opacity: .35; transition: opacity .25s; }
+.up-sheet .sr.is-read { opacity: 1; }
+.up-sheet .sr b { display: block; height: 6px; border-radius: 3px; background: var(--sunken-2); }
+.up-sheet .sr b.c { background: var(--pine-soft); }
+.up-sheet .sr b.p { background: var(--action-soft, #fde3d6); }
+.up-sheet .sr .rn { font-size: 10px; font-weight: 750; color: var(--text-3); }
+.up-sheet .scan { position: absolute; left: 0; right: 0; top: 0; height: 16px; background: linear-gradient(180deg, rgba(18,56,47,0), rgba(18,56,47,.12), rgba(18,56,47,0)); animation: up-scan 1.6s linear infinite; }
+@keyframes up-scan { from { transform: translateY(-16px); } to { transform: translateY(92px); } }
+.up-ai { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 10px; background: var(--pine-soft); color: var(--pine-text); font-size: 13px; font-weight: 700; line-height: 18px; }
+.up-ai .dots span { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-right: 3px; animation: up-dot 1s infinite; }
+.up-ai .dots span:nth-child(2) { animation-delay: .15s; } .up-ai .dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes up-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
+
+/* Soltar un archivo sobre la pantalla */
+.drop-veil { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(18, 56, 47, .14); opacity: 0; pointer-events: none; transition: opacity var(--time-micro); }
+.drop-veil.is-in { opacity: 1; }
+.drop-veil .box { display: grid; justify-items: center; gap: 10px; padding: 36px 48px; border-radius: 24px; background: var(--surface); border: 2px dashed var(--pine); box-shadow: var(--shadow-2); font-size: 18px; font-weight: 800; transform: scale(.97); transition: transform var(--time-micro) var(--ease); }
+.drop-veil.is-in .box { transform: none; }
+
+/* Elegir el proveedor */
+.sp-list { display: grid; gap: 2px; max-height: 300px; overflow: auto; }
+.sp-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 9px 12px; border-radius: 10px; cursor: pointer; text-align: left; font-size: 15px; font-weight: 700; }
+.sp-row:hover { background: var(--surface-hover); }
+.sp-row .t-detail { font-size: 13px; }
+.sp-more { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .up-card, .up-sheet .scan, .up-ai .dots span { animation: none; }
+  .up-card.is-out { transform: none; }
+}
+
+/* 1.5: los archivos de ejemplo de la maqueta, en un desplegable */
+.up-samples-d > summary { margin-top: -4px; }

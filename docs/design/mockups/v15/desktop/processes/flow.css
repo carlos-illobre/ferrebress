@@ -1,0 +1,55 @@
+/* El dibujo de un proceso (17 · R3): cajas que se acomodan solas de arriba hacia abajo, flechas,
+   quién hace cada paso a simple vista. Lo usan «El proceso» y «El editor». */
+:root {
+  /* Los colores de los roles: propios del dibujo, distintos de los de los medios de pago (decisión
+     del kit: un color con significado es siempre el mismo). Van con su sigla, no solo el color. */
+  --role-1: #2F6690; --role-1-soft: #E4EEF6;
+  --role-2: #A4511F; --role-2-soft: #F7EAE1;
+  --role-3: #5F6E1F; --role-3-soft: #EEF1DE;
+  --role-4: #74457F; --role-4-soft: #F1E8F3;
+  --role-5: #3C7A73; --role-5-soft: #E2F1EF;
+}
+.flow-view { position: relative; overflow: auto; background: var(--background); background-image: radial-gradient(var(--sunken-2) 1px, transparent 1px); background-size: 20px 20px; border-radius: var(--radius-card); border: 1px solid var(--border); min-height: 0; outline: none; }
+.flow-view:focus-visible { box-shadow: inset 0 0 0 2px var(--pine); }
+.flow-sizer { position: relative; }
+.flow-canvas { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition: transform var(--time) var(--ease); }
+@media (prefers-reduced-motion: reduce) { .flow-canvas { transition: none; } }
+.flow-canvas svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.flow-canvas .edge { fill: none; stroke: #9AA09A; stroke-width: 1.75; }
+.flow-canvas .edge.back { stroke-dasharray: 5 4; }
+.flow-canvas .edge.is-hot { stroke: var(--pine); stroke-width: 2.5; }
+.flow-canvas .edge.is-broken { stroke: var(--error); stroke-dasharray: 3 4; }
+.flow-canvas .arrow { fill: #9AA09A; }
+.flow-canvas .arrow.is-hot { fill: var(--pine); }
+.node { position: absolute; display: grid; grid-template-columns: 6px 1fr; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; box-shadow: var(--shadow-1); text-align: left; overflow: hidden; cursor: pointer; transition: transform var(--time-micro) var(--ease), box-shadow var(--time-micro); }
+.node:hover { box-shadow: var(--shadow-2, var(--shadow-1)); }
+.node:active { transform: scale(.98); }
+.node .stripe { background: var(--sunken-2); }
+.node .in { padding: 9px 12px 10px; display: grid; gap: 4px; min-width: 0; }
+.node .txt { font-weight: 700; font-size: 14px; line-height: 19px; overflow-wrap: anywhere; color: var(--ink); }
+.node .txt.is-empty { color: var(--error-text); font-style: italic; font-weight: 650; }
+.node .who { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; color: var(--text-2); min-width: 0; }
+.node .who .sig { display: inline-grid; place-items: center; min-width: 22px; height: 18px; padding: 0 5px; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff; flex: none; }
+.node .who span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.node.decision { grid-template-columns: 1fr; border-style: dashed; border-color: var(--urgent); background: var(--urgent-soft); }
+.node.decision .in { grid-template-columns: auto 1fr; align-items: center; gap: 8px; }
+.node.decision .q { width: 22px; height: 22px; display: grid; place-items: center; color: var(--urgent-text); transform: rotate(45deg); border: 2px solid var(--urgent-text); border-radius: 4px; }
+.node.decision .q > * { transform: rotate(-45deg); font-size: 12px; font-weight: 900; }
+.node.is-start .in { padding-top: 20px; }
+.node.is-start::before { content: "Comienzo"; position: absolute; top: -1px; right: 10px; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--pine-text); background: var(--pine-soft); padding: 2px 6px; border-radius: 0 0 6px 6px; }
+.node.is-end .in::after { content: "Final"; justify-self: start; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); }
+.node.is-sel { outline: 3px solid var(--pine); outline-offset: 2px; }
+.node.is-problem { border-color: var(--error); box-shadow: 0 0 0 3px var(--error-soft); }
+.node.is-changed::after { content: ""; position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--action); }
+.node.is-new { animation: node-in var(--time) var(--ease) both; }
+@keyframes node-in { from { opacity: 0; transform: scale(.94); } }
+@media (prefers-reduced-motion: reduce) { .node.is-new { animation: none; } }
+.ans { position: absolute; transform: translate(-50%, -50%); font-size: 12px; font-weight: 800; color: var(--urgent-text); background: var(--surface); border: 1px solid var(--urgent); border-radius: 99px; padding: 1px 8px; white-space: nowrap; pointer-events: none; }
+.ans.is-empty { color: var(--error-text); border-color: var(--error); font-style: italic; }
+.flow-legend { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; font-size: 13px; font-weight: 650; color: var(--text-2); }
+.flow-legend .role { display: inline-flex; gap: 6px; align-items: center; }
+.flow-legend .sig { display: inline-grid; place-items: center; min-width: 22px; height: 18px; padding: 0 5px; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff; }
+.flow-zoom { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-1); z-index: 2; }
+.flow-zoom .pct { min-width: 48px; text-align: center; font-size: 13px; font-weight: 750; align-self: center; }
+.flow-wrap { position: relative; min-height: 0; display: flex; flex-direction: column; }
+.flow-wrap > .flow-view { flex: 1; }

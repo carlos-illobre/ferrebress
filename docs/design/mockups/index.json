@@ -1820,6 +1820,210 @@
    ]
   },
   {
+   "id": "v15-duplicates",
+   "title": "Catálogo → Duplicados",
+   "module": "Versión 1.5 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/duplicates/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/duplicates/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-price-lists",
+   "title": "Catálogo → Listas",
+   "module": "Versión 1.5 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/price-lists/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/price-lists/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-price-list-review",
+   "title": "Ver qué cambia y aplicar",
+   "module": "Versión 1.5 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/price-list-review/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/price-list-review/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-supplier",
+   "title": "El proveedor",
+   "module": "Versión 1.5 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/supplier/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/supplier/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-own-list",
+   "title": "La lista propia",
+   "module": "Versión 1.5 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/own-list/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/own-list/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-tickets",
+   "title": "Más → Mejoras y errores → Mis avisos",
+   "module": "Versión 1.5 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/tickets/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/tickets/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-ticket",
+   "title": "El aviso",
+   "module": "Versión 1.5 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/ticket/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/ticket/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-all-tickets",
+   "title": "Todos",
+   "module": "Versión 1.5 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/all-tickets/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/all-tickets/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-unreported-errors",
+   "title": "Errores sin aviso",
+   "module": "Versión 1.5 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/unreported-errors/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/unreported-errors/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-processes",
+   "title": "Más → Procesos",
+   "module": "Versión 1.5 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/processes/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/processes/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-process",
+   "title": "El proceso",
+   "module": "Versión 1.5 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/process/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/process/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-process-editor",
+   "title": "El editor",
+   "module": "Versión 1.5 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/process-editor/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/process-editor/index.html"
+    }
+   ]
+  },
+  {
    "id": "v2-app-frame",
    "title": "El marco",
    "module": "Versión 2 · 00 · La aplicación",

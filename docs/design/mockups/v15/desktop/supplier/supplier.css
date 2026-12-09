@@ -1,0 +1,65 @@
+/* El proveedor (08 · pantalla 4), con Ofertas (7); también la lista propia (8) */
+.sp { display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 0; }
+.sp-head { display: flex; gap: 12px; align-items: center; }
+.sp-head .segmented > button .key { margin-left: 2px; }
+.sp-head .spacer { flex: 1; }
+.sp-head .t-detail { font-size: 13px; }
+.sp-part { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 2px; margin: -2px; }
+.sp-cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; align-items: start; }
+.sp-card { padding: 18px 20px; display: grid; gap: 16px; }
+.sp-card h3 { margin: 0; font-size: 16px; font-weight: 800; }
+.sp-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; align-items: start; }
+.sp-form .wide { grid-column: 1 / -1; }
+.sp-form .field .ro { min-height: 40px; display: flex; align-items: center; font-size: 15px; font-weight: 650; }
+.sp-form .field .ro.empty { color: var(--text-3); font-weight: 600; }
+.sp-saved { display: inline-flex; gap: 4px; align-items: center; font-size: 12px; font-weight: 750; color: var(--success-text); opacity: 0; transition: opacity var(--time); }
+.sp-saved.is-in { opacity: 1; }
+.sp-danger { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: var(--radius-card); border: 1px solid var(--border); background: var(--surface); }
+.sp-danger .grow { flex: 1; font-size: 14px; line-height: 20px; color: var(--text-2); font-weight: 600; }
+.sp-danger b { color: var(--ink); }
+.sp-row-set { display: grid; gap: 6px; }
+.sp-row-set .t-detail { font-size: 13px; line-height: 18px; }
+.sp-switch { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 15px; cursor: pointer; text-align: left; }
+.disc-list { display: grid; gap: 6px; }
+.disc { display: grid; grid-template-columns: 22px minmax(0, 1fr) 96px 168px auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 12px; background: var(--background); transition: transform var(--time) var(--ease); }
+.disc.is-marked { background: var(--pine-soft); }
+.disc .n { font-size: 13px; font-weight: 800; color: var(--text-3); text-align: center; }
+.disc .input, .disc .select { height: 36px; }
+.disc .moves { display: flex; gap: 2px; }
+.disc.moved { animation: disc-in var(--time) var(--ease); }
+@keyframes disc-in { from { transform: translateY(var(--from, 0)); } to { transform: none; } }
+.disc-empty { font-size: 14px; color: var(--text-2); font-weight: 600; padding: 8px 2px; }
+.calc-card { padding: 16px 18px; display: grid; gap: 6px; position: sticky; top: 0; }
+.calc-card .line { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.calc-card .line span:first-child { color: var(--text-2); font-weight: 600; }
+.calc-card .line.total { border-top: 1px solid var(--border); padding-top: 6px; margin-top: 2px; font-weight: 800; }
+.calc-card .line.total span:first-child { color: var(--ink); font-weight: 800; }
+.calc-card .num { font-variant-numeric: tabular-nums; }
+.sp-table .table td { padding-top: 8px; padding-bottom: 8px; font-size: 14px; }
+.sp-table .code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; color: var(--text-2); white-space: nowrap; }
+.sp-table .r { text-align: right; white-space: nowrap; }
+.sp-table .cost-btn { font: inherit; font-weight: 800; border-bottom: 1px dashed var(--border-strong); }
+.sp-table .cost-btn:hover { color: var(--pine-text); border-bottom-color: var(--pine); }
+.sp-table tr.group td { background: var(--background); font-size: 12px; font-weight: 800; color: var(--text-2); }
+.sp-table .more td { text-align: center; padding: 12px; }
+.sp-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.sp-bar .search { width: 400px; }
+.sp-bar .spacer { flex: 1; }
+.sp-bar .t-detail { font-size: 13px; }
+.sec-title { font-size: 13px; font-weight: 800; color: var(--text-2); margin: 18px 0 8px; }
+.of-preview { padding: 12px 14px; border-radius: 12px; background: var(--background); display: grid; gap: 4px; font-size: 14px; font-weight: 650; }
+.of-preview b { font-weight: 800; }
+.model-cols { display: flex; flex-wrap: wrap; gap: 6px; }
+.model-cols span { padding: 4px 10px; border-radius: 8px; background: var(--sunken); font-size: 13px; font-weight: 700; font-family: var(--font-mono, ui-monospace, monospace); }
+@media (prefers-reduced-motion: reduce) { .disc.moved { animation: none; } }
+
+/* 1.5: los datos son la tarea; lo que explica, en «?»; «Dar de baja», en el «…» */
+.sp-card h3 { font-family: var(--font-display); font-weight: 600; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.sp-foot { display: flex; align-items: center; gap: 6px; }
+.sp-head .sp-meta { font-size: 13px; color: var(--text-2); }
+.sp-form .field > label { display: flex; align-items: center; gap: 6px; }
+.sp-row-set .t-label { display: flex; align-items: center; gap: 6px; }
+.sp-bar .t-section { margin: 0; }
+.calc-card .line.total { font-family: var(--font-display); font-weight: 600; }
+.sp-old { margin-top: 14px; }
+.sp-old .count { background: var(--sunken); color: var(--text-2); }
