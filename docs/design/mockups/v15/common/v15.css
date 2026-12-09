@@ -74,7 +74,7 @@ body.show-menu-keys .key[data-scope="menu"] { display: inline-flex; animation: k
 .btn.sm { min-height: 34px; padding: 0 var(--s3); font-size: 14px; border-radius: 10px; gap: 6px; }
 .btn.lg { min-height: 52px; padding: 0 var(--s6); font-size: 17px; border-radius: 14px; }
 .btn.block { display: flex; width: 100%; }
-.btn-primary { background: var(--action); border-color: var(--action); color: #fff; box-shadow: var(--shadow-action); }
+.btn-primary { background: var(--action); border-color: var(--action); color: var(--on-action); box-shadow: var(--shadow-action); }
 .btn-primary:hover { background: var(--action-strong); border-color: var(--action-strong); }
 .btn-dark { background: var(--pine); border-color: var(--pine); color: #fff; box-shadow: var(--shadow-2); }
 .btn-dark:hover { background: var(--pine-2); }
@@ -114,7 +114,7 @@ body.show-menu-keys .key[data-scope="menu"] { display: inline-flex; animation: k
 @keyframes ping { 0% { transform: scale(1); opacity: .6; } 80%, 100% { transform: scale(2.6); opacity: 0; } }
 /* El número de lo que hay para mirar (00 · R1.9) */
 .count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 7px; border-radius: var(--radius-round); background: var(--urgent-soft); color: var(--urgent-text); font-size: 13px; font-weight: 800; line-height: 1; }
-.count.strong { background: var(--action); color: #fff; }
+.count.strong { background: var(--action); color: var(--on-action); }
 /* «Pronto» (00 · R1.3) */
 .soon { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--radius-round); background: var(--sunken); color: var(--text-3); font-size: 12px; font-weight: 750; letter-spacing: .01em; }
 
@@ -544,7 +544,7 @@ a, .link { color: var(--pine); }
 .btn:active { transform: translateY(1px); box-shadow: none; opacity: .85; }
 .btn.sm { min-height: 34px; border-radius: 12px; font-size: 14px; }
 .btn.lg { min-height: 56px; border-radius: 18px; font-size: 19px; padding: 0 var(--s6); }
-.btn-primary { background: var(--action); border-color: transparent; color: #fff; box-shadow: var(--shadow-action); }
+.btn-primary { background: var(--action); border-color: transparent; color: var(--on-action); box-shadow: var(--shadow-action); }
 .btn-primary:hover { background: var(--action); opacity: .88; }
 /* El botón «de arriba» de la 1 (oscuro) pasa a secundario: contorno violeta, sin relleno */
 .btn-dark { background: transparent; border: 2px solid var(--pine); color: var(--pine); box-shadow: none; }

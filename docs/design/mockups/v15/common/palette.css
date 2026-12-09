@@ -55,6 +55,7 @@
   --action-strong: #0098A1;
   --action-soft: #E5FBFD;
   --action-text: #00828A;
+  --on-action: #280D5F; /* letra sobre turquesa: violeta oscuro, contraste 8:1 */
 
   /* Señales: menta, amarillo, rosa fuerte. Siempre con texto, nunca solo color */
   --success: #31D0AA; --success-soft: #E4F9F3; --success-text: #0E8566;

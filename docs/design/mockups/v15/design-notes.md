@@ -154,3 +154,15 @@ Lo que sigue no se rompió en silencio: en cada caso está lo que se hizo y lo q
    legible (4.5:1). La mantuve en «Cobrar» por fidelidad a PancakeSwap, con letra de 600 y 20 px.
    - **Propuesta:** el turquesa hundido `#0098A1` (3.4:1), o letra violeta oscura sobre turquesa
      (cerca de 8:1).
+
+## Lo que decidió Carlos sobre el piloto
+
+1. «Cobrar» y toda acción turquesa llevan la letra en violeta oscuro (`--on-action`), no en blanco.
+2. Kanit en títulos y números; Manrope en el texto.
+3. Los costos en Vender quedan ocultos detrás del ojo hasta que se piden.
+4. «Así se calcula», en el celular, va plegado, con el precio final siempre a la vista.
+5. Las pestañas son la píldora rellena de lila.
+6. El medio de pago que no se puede usar dice el motivo en tres o cuatro palabras; el detalle va en «?».
+7. «Retomar la siguiente» va dentro del «…» de Vender.
+8. En el menú se ve solo la luz de conexión; la tarjeta aparece al tocarla o cuando hay algo pendiente.
+9. En la maqueta, las pantallas abren con un caso armado (una búsqueda hecha, una ficha abierta), para que se vea el estilo.
