@@ -1,0 +1,110 @@
+/* La cinta en el celular (05 · pantalla 2; R4.11): a pantalla completa, sin el menú.
+   El tiempo va de arriba hacia abajo; una columna por persona; el cabezal es la franja del medio. */
+
+.ph-device > .ph-scroll { overflow: hidden !important; }
+.tp { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--background); }
+
+/* Arriba: cerrar, el título, la luz */
+.tp-top { flex: none; display: flex; align-items: center; gap: 6px; padding: 10px 12px 6px 6px; }
+.tp-top .x { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; color: var(--ink); }
+.tp-top .x:active { background: var(--pressed); }
+.tp-top .ttl { flex: 1; min-width: 0; }
+.tp-top h1 { margin: 0; font-size: 20px; line-height: 24px; font-weight: 800; letter-spacing: -.01em; }
+.tp-top .sub { font-size: 13px; font-weight: 650; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tp-top .light { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 999px; background: var(--success-soft); color: var(--success-text); font-size: 13px; font-weight: 750; white-space: nowrap; }
+.tp-top .light.off { background: var(--urgent-soft); color: var(--urgent-text); }
+
+/* Los 7 días de la semana */
+.tp-days { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 4px 12px 10px; scrollbar-width: none; }
+.tp-days::-webkit-scrollbar { display: none; }
+.tp-day { flex: none; display: grid; gap: 4px; justify-items: center; min-width: 64px; padding: 7px 10px 8px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); transition: transform var(--time-micro) var(--ease); }
+.tp-day:active { transform: scale(.95); }
+.tp-day .d { font-size: 13px; font-weight: 750; white-space: nowrap; }
+.tp-day .bars { display: flex; gap: 2px; align-items: flex-end; height: 10px; }
+.tp-day .bars i { width: 3px; height: 6px; border-radius: 1px; background: var(--border-strong); }
+.tp-day .bars i.red { background: var(--error); height: 10px; }
+.tp-day .bars i.amber { background: var(--urgent); height: 10px; }
+.tp-day.is-selected { background: var(--pine); border-color: var(--pine); color: #fff; }
+.tp-day.is-selected .bars i { background: rgba(255,255,255,.45); }
+.tp-day.is-selected .bars i.red { background: #FF8A7E; }
+.tp-day.is-selected .bars i.amber { background: #FFC94D; }
+
+/* Las columnas: una por persona, tocar aísla */
+.tp-lanes { flex: none; display: grid; grid-template-columns: 46px 1fr; align-items: end; padding: 0 12px 8px; box-shadow: inset 0 -1px 0 var(--border); position: relative; z-index: 2; background: var(--background); }
+.tp-lanes .who { display: grid; }
+.tp-lane-h { display: grid; justify-items: center; gap: 3px; padding: 2px 0; min-height: 52px; border-radius: 12px; transition: opacity var(--time) var(--ease), background-color var(--time); }
+.tp-lane-h .avatar { width: 32px; height: 32px; font-size: 11.5px; }
+.tp-lane-h .nm { font-size: 11px; font-weight: 750; color: var(--text-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-lane-h.is-focus { background: var(--pine-soft); }
+.tp-lane-h.is-focus .nm { color: var(--pine-text); }
+.tp.has-focus .tp-lane-h:not(.is-focus) { opacity: .4; }
+.avatar.sys { background: var(--sunken-2); color: var(--text-2); }
+.avatar.anon { background: var(--urgent-soft); color: var(--urgent-text); }
+.avatar.off { background: var(--sunken-2); color: var(--text-3); }
+
+/* La pista */
+.tp-wrap { flex: 1; min-height: 0; position: relative; }
+.tp-scroll { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.tp-scroll::-webkit-scrollbar { display: none; }
+.tp-track { position: relative; margin: 0 12px; }
+.tp-rail { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--sunken-2); border-radius: 1px; }
+.tp-hm { position: absolute; left: 0; width: 42px; margin-top: -9px; font-size: 12px; font-weight: 700; color: var(--text-3); line-height: 18px; text-align: right; font-feature-settings: "tnum" 1; transition: color var(--time), transform var(--time) var(--ease); transform-origin: 100% 50%; }
+.tp-hm.is-now { color: var(--ink); font-weight: 800; transform: scale(1.15); }
+.tp-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--pine-2); box-shadow: 0 0 0 3px var(--background); transition: transform var(--time) var(--spring), opacity var(--time) var(--ease); }
+.tp-dot.red { background: var(--error); }
+.tp-dot.amber { background: var(--urgent); }
+.tp-dot.is-now { transform: scale(1.6); box-shadow: 0 0 0 3px var(--background), 0 0 0 6px rgba(18, 56, 47, .14); }
+.tp-dot.red.is-now { box-shadow: 0 0 0 3px var(--background), 0 0 0 6px rgba(215, 55, 42, .18); }
+.tp-dot.amber.is-now { box-shadow: 0 0 0 3px var(--background), 0 0 0 6px rgba(240, 162, 15, .22); }
+.tp-link { position: absolute; height: 2px; margin-top: -1px; background: var(--pine-2); opacity: .35; border-radius: 1px; transform-origin: 0 50%; transition: opacity var(--time); }
+.tp-link.red { background: var(--error); }
+.tp-link.amber { background: var(--urgent); }
+.tp-link.is-now { opacity: 1; height: 3px; }
+.tp-end { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; border: 2px solid var(--pine-2); background: var(--background); opacity: .5; }
+.tp-end.red { border-color: var(--error); } .tp-end.amber { border-color: var(--urgent); }
+.tp-end.is-now { opacity: 1; }
+.tp-gap { position: absolute; left: 46px; right: 0; display: flex; align-items: center; justify-content: center; }
+.tp-gap span { font-size: 12px; font-weight: 700; color: var(--text-3); background: var(--background); padding: 2px 10px; border-radius: 999px; border: 1px dashed var(--border-strong); }
+.tp.has-focus .tp-dot.out, .tp.has-focus .tp-link.out, .tp.has-focus .tp-end.out { opacity: .12; }
+.tp.has-focus .tp-hm.out { opacity: .3; }
+
+/* El cabezal: la franja del medio */
+.tp-head { position: absolute; left: 0; right: 0; top: 50%; height: 0; pointer-events: none; z-index: 1; }
+.tp-head::before { content: ""; position: absolute; left: 58px; right: 12px; top: -1px; height: 2px; background: var(--action); opacity: .5; border-radius: 1px; }
+.tp-head::after { content: ""; position: absolute; left: 52px; top: -6px; border: 6px solid transparent; border-left: 8px solid var(--action); }
+.tp-fade-t, .tp-fade-b { position: absolute; left: 0; right: 0; height: 36px; pointer-events: none; z-index: 1; }
+.tp-fade-t { top: 0; background: linear-gradient(var(--background), rgba(244,242,236,0)); }
+.tp-fade-b { bottom: 0; background: linear-gradient(rgba(244,242,236,0), var(--background)); }
+
+/* El subtítulo */
+.tp-sub { flex: none; position: relative; z-index: 3; background: var(--surface); border-radius: 22px 22px 0 0; box-shadow: var(--shadow-up); padding: 14px 16px calc(12px + var(--home-bar)); display: grid; gap: 10px; touch-action: pan-y; }
+.tp-sub::before { content: ""; position: absolute; left: 0; top: 18px; width: 4px; height: 40px; border-radius: 0 4px 4px 0; background: var(--pine-2); }
+.tp-sub.red::before { background: var(--error); } .tp-sub.amber::before { background: var(--urgent); }
+.tp-sub .l1 { display: flex; align-items: center; gap: 10px; }
+.tp-sub .big { font-size: 32px; line-height: 34px; font-weight: 800; letter-spacing: -.02em; font-feature-settings: "tnum" 1; }
+.tp-sub .when { font-size: 12.5px; line-height: 15px; font-weight: 650; color: var(--text-2); flex: 1; }
+.tp-sub .phrase { margin: 0; font-size: 16px; line-height: 22px; font-weight: 650; min-height: 44px; }
+.tp-sub .phrase b { font-weight: 800; }
+.tp-sub .chg { display: grid; gap: 2px; padding: 8px 12px; border-radius: 12px; background: var(--background); font-size: 14px; }
+.tp-sub .chg .k { font-size: 12.5px; font-weight: 700; color: var(--text-2); }
+.tp-sub .chg .v { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-weight: 750; }
+.tp-sub .chg .was { color: var(--text-3); text-decoration: line-through; font-weight: 600; }
+.tp-sub .from { display: flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 650; color: var(--text-2); }
+.tp-sub .in { display: grid; gap: 8px; }
+.tp-sub .in.swap { animation: fade-up var(--time) var(--ease) both; }
+.tp-ctrl { display: flex; gap: 8px; align-items: center; }
+.tp-ctrl .btn-icon { width: 52px; height: 52px; border-radius: 16px; flex: none; }
+.tp-ctrl .play { flex: 1; min-height: 52px; }
+.tp-focus { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 12px; border-radius: 999px; background: var(--pine); color: #fff; font-size: 13px; font-weight: 750; }
+.tp-focus .icon-s { width: 16px; height: 16px; }
+
+/* Demasiadas para la cinta; un día sin nada */
+.tp-msg { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+.tp-msg .card { padding: 22px 18px; display: grid; gap: 10px; justify-items: center; }
+.tp-msg p { margin: 0; color: var(--text-2); }
+
+@media (prefers-reduced-motion: reduce) { .tp-dot, .tp-hm { transition: none; } }
+
+/* 05 · R4.11: «Otras N» junta a las que no entran en seis columnas */
+.tp-others .avatar { background: var(--sunken-2); color: var(--text-2); font-size: 12px; }
+.tp-join { position: relative; z-index: 3; margin: 4px auto 0; display: flex; }

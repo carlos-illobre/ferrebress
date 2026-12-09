@@ -1,0 +1,126 @@
+/* Usuarios en el celular (02 · pantallas 1 y 3) y lo que comparten Usuarios, Roles y Configuración.
+   Lo demás es del kit (../../common/phone.css). */
+
+/* ---------------- Piezas chicas, también para Roles y Configuración ---------------- */
+.tile.sm { width: 32px; height: 32px; border-radius: 10px; }
+.tile.lg { width: 48px; height: 48px; border-radius: 14px; }
+.pill.sm { height: 22px; padding: 0 8px; font-size: 12.5px; }
+.avatar.off { background: var(--sunken-2); color: var(--text-3); }
+.avatars { display: inline-flex; }
+.avatars .avatar { border: 2px solid var(--surface); }
+.avatars .avatar + .avatar { margin-left: -8px; }
+.g-mark { width: 22px; height: 22px; border-radius: 50%; background: var(--surface); color: var(--pine); border: 1px solid var(--border-strong); display: inline-grid; place-items: center; font-size: 13px; font-weight: 800; flex: none; }
+.btn-dark .g-mark { border-color: transparent; }
+button.switch { border: 0; padding: 0; cursor: pointer; }
+button.switch:disabled { opacity: .45; cursor: not-allowed; }
+.muted-why { display: flex; gap: 6px; align-items: flex-start; font-size: 13.5px; line-height: 19px; font-weight: 650; color: var(--text-2); }
+.muted-why .icon-s { margin-top: 1px; flex: none; }
+
+/* ---------------- La lista de personas ---------------- */
+.us-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.us-counts .stat { min-height: 64px; }
+.us-counts .stat .value { font-size: 24px; }
+.us-lost { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; margin-bottom: 4px; border-radius: 16px; border: 1.5px solid #F2B8B1; background: var(--error-soft); color: var(--error-text); text-align: left; transition: transform var(--time-micro) var(--ease); }
+.us-lost:active { transform: scale(.98); }
+.us-lost .tile { background: var(--surface); color: var(--error-text); }
+.us-lost b { display: block; font-size: 16px; font-weight: 800; }
+.us-lost span.t { display: block; font-size: 13.5px; font-weight: 600; color: #8E2A20; line-height: 18px; }
+.us-lost .chev { margin-left: auto; color: var(--error-text); }
+.us-active-filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 2px; }
+.us-active-filters .chip { height: 34px; }
+.p-row { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.p-row .avatar { margin-top: 2px; }
+.p-row .p-name { display: flex; align-items: center; gap: 6px; font-weight: 750; font-size: 16px; line-height: 22px; min-width: 0; }
+.p-row .p-name .tx { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.p-row .p-mail { font-size: 14px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 19px; }
+.p-row .p-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 13.5px; font-weight: 650; color: var(--text-2); margin-top: 2px; }
+.p-row .p-meta .ic { display: inline-flex; gap: 3px; align-items: center; color: var(--text-3); }
+.p-row .p-meta .icon-s { width: 15px; height: 15px; }
+.p-row .p-meta .never { color: var(--urgent-text); }
+.p-row .pills { margin-top: 6px; }
+.p-row.is-off .avatar { background: var(--sunken-2); color: var(--text-3); }
+.p-row.is-off .p-name .tx { color: var(--text-3); text-decoration: line-through; text-decoration-color: var(--border-strong); }
+.p-row.is-off .p-mail { color: var(--text-3); }
+.p-row.is-off .pills .pill:not(.off) { background: var(--sunken); color: var(--text-3); }
+.p-row .chev { align-self: center; }
+
+/* ---------------- La tarjeta de la persona (una página) ---------------- */
+.pc { display: grid; gap: 18px; padding-bottom: 8px; }
+.pc-head { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 6px 0 2px; }
+.pc-head .avatar { width: 72px; height: 72px; font-size: 24px; }
+.pc-head h2 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.pc-head .pills { justify-content: center; }
+.pc-head .meta { display: grid; gap: 2px; font-size: 14.5px; font-weight: 600; color: var(--text-2); }
+.pc-head .meta span { display: inline-flex; gap: 6px; align-items: center; justify-content: center; }
+.pc-sec { display: grid; gap: 8px; }
+.pc-sec .section-title { margin: 0 4px; }
+.pc-sec .section-title .n { color: var(--text-3); font-weight: 700; }
+.pc-sec .section-title .btn { margin-left: auto; }
+.role-line .t-row { font-size: 16px; }
+.dev-row { align-items: center; }
+.dev-row .t-row { font-size: 16px; }
+.dev-row .how { display: inline-flex; gap: 4px; align-items: center; }
+.dev-row .how .icon-s { width: 15px; height: 15px; }
+.dev-empty { padding: 14px 16px; color: var(--text-2); font-size: 15px; }
+.pc-name { display: grid; gap: 10px; }
+
+/* ---------------- Los roles de una persona: «¿Qué puede hacer…?» (02 · pantalla 3) ---------------- */
+.pr { display: grid; gap: 18px; }
+.pr-like { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad) 4px; scrollbar-width: none; }
+.pr-like::-webkit-scrollbar { display: none; }
+.pr-like .chip { flex: none; gap: 8px; padding-left: 4px; height: 40px; }
+.pr-like .chip .avatar { width: 30px; height: 30px; font-size: 11px; }
+.pr-like .chip.is-selected .avatar { background: rgba(255,255,255,.16); color: #fff; }
+.role-sw { display: flex; align-items: center; gap: 12px; min-height: 68px; padding: 10px 16px; width: 100%; text-align: left; background: var(--surface); position: relative; }
+.role-sw + .role-sw::before { content: ""; position: absolute; top: 0; right: 0; left: 68px; height: 1px; background: var(--border); }
+.role-sw .main { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.role-sw .t-row { font-size: 16px; }
+.role-sw .ds { font-size: 13.5px; line-height: 18px; color: var(--text-2); font-weight: 600; }
+.role-sw .ds.none { color: var(--text-3); font-style: italic; }
+.role-sw .lock { display: flex; gap: 4px; align-items: center; font-size: 13px; color: var(--text-2); font-weight: 700; margin-top: 2px; }
+.role-sw.is-on .tile { background: var(--pine); color: #fff; }
+.role-sw.is-locked .t-row, .role-sw.is-locked .ds { color: var(--text-3); }
+.pr-can { display: grid; gap: 10px; }
+.pr-can .delta { display: flex; gap: 8px; flex-wrap: wrap; }
+.pr-can .pill { height: auto; min-height: 26px; padding: 3px 10px; white-space: normal; text-align: left; line-height: 18px; }
+.pr-group { display: flex; align-items: center; gap: 10px; padding: 10px 16px; min-height: 48px; position: relative; }
+.pr-group + .pr-group::before { content: ""; position: absolute; top: 0; right: 0; left: 16px; height: 1px; background: var(--border); }
+.pr-group .nm { flex: 1; font-weight: 700; }
+.pr-group .v { font-size: 14px; font-weight: 750; color: var(--text-2); white-space: nowrap; }
+.pr-group.zero .nm, .pr-group.zero .v, .pr-group.zero .icon { color: var(--text-3); }
+.pr-group .bar { width: 56px; height: 6px; border-radius: 3px; background: var(--sunken-2); overflow: hidden; flex: none; }
+.pr-group .bar b { display: block; height: 100%; background: var(--pine); transform-origin: 0 0; transition: transform var(--time-nav) var(--ease); }
+
+/* ---------------- Se perdió un celular ---------------- */
+.pick { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 10px 14px; text-align: left; border: 1.5px solid var(--border); border-radius: 14px; background: var(--surface); transition: transform var(--time-micro) var(--ease), border-color var(--time-micro); }
+.pick + .pick { margin-top: 8px; }
+.pick:active { transform: scale(.98); }
+.pick .main { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.pick .radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border-strong); flex: none; display: grid; place-items: center; }
+.pick.is-selected { border-color: var(--error); background: #FFF8F7; }
+.pick.is-selected .radio { border-color: var(--error); }
+.pick.is-selected .radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--error); }
+.cut-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cut-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 21px; }
+.cut-list li .icon-s { margin-top: 2px; flex: none; color: var(--error-text); }
+.receipt { display: grid; gap: 12px; padding: 16px; border-radius: 16px; background: var(--error-soft); color: #7D1D15; }
+.receipt .t-section { display: flex; gap: 8px; align-items: center; color: #7D1D15; }
+.receipt .cut-list li .icon-s { color: var(--error-text); }
+
+/* ---------------- Buscar usuario ---------------- */
+.find { display: grid; gap: 16px; }
+.find .chips { flex-wrap: wrap; }
+
+/* En las hojas, lo que se corre de costado no ensancha la hoja */
+.sheet-body .stack-lg > *, .sheet-body .stack > *, .pr > * { min-width: 0; }
+
+/* 1.5: la tarjeta propia lleva a Configuración (02 · R5.1) */
+.me-link { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 14px 16px; border-radius: 20px; background: var(--surface); border: 1px solid var(--border); text-align: left; color: var(--ink); }
+.me-link:active { transform: scale(.98); }
+.me-link .grow { display: grid; gap: 2px; flex: 1; }
+.me-link > .icon { color: var(--pine); }
+.notice .help-q { margin-left: auto; }
+.section-title .help-q { margin-left: 6px; }
+/* 1.5: «Se perdió un celular» se distingue, pero no compite con la lista */
+.us-lost { min-height: 48px; padding: 6px 12px; font-size: 15px; }
+.us-lost .tile { width: 32px; height: 32px; }

@@ -1,0 +1,32 @@
+/* Más → Administración → IA (06 · R13) */
+.ai { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--s5); height: 100%; min-height: 0; align-content: start; overflow: auto; padding-bottom: var(--s4); }
+.ai .col { display: flex; flex-direction: column; gap: var(--s4); min-width: 0; }
+.ai-general { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s4); align-items: center; padding: 18px 20px; }
+.ai-general .t-section { font-size: 18px; }
+.ai-general .usage { min-width: 0; }
+.ai-general .big { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+.feat-table { width: 100%; border-collapse: collapse; }
+.feat-table th { text-align: left; font-size: 12px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.feat-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.feat-table tr:last-child td { border-bottom: 0; }
+.feat-table .f-name { font-weight: 700; display: block; }
+.feat-table .f-what { font-size: 13px; color: var(--text-2); display: block; margin-top: 2px; }
+.feat-table .f-state { font-size: 12px; font-weight: 700; margin-top: 4px; display: inline-flex; gap: 4px; align-items: center; }
+.feat-table .f-state.on { color: var(--pine-text); }
+.feat-table .f-state.off { color: var(--text-3); }
+.feat-table .f-state.warn { color: var(--urgent-text); }
+.feat-table .select { width: 168px; height: 34px; }
+.feat-table.is-held .switch { opacity: .55; }
+.feat-table .spent { font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.key-box { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--sunken); border-radius: var(--radius); }
+.key-box code { font-size: 16px; font-weight: 750; letter-spacing: .06em; }
+.key-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.key-result { margin-top: 10px; font-size: 14px; font-weight: 650; display: flex; gap: 6px; align-items: center; }
+.key-result.ok { color: var(--pine-text); } .key-result.bad { color: var(--error-text); }
+.side-panel .setting { grid-template-columns: minmax(0, 1fr); }
+.ai .setting .s-ctl { justify-content: flex-start; }
+
+/* 1.5: lo que explica, en «?»; a la vista, el interruptor, lo gastado y el modelo */
+.notice .help-q { margin-left: auto; }
+.f-name .help-q, .s-name .help-q, .panel-title .help-q, .t-section .help-q { margin-left: 4px; vertical-align: middle; }
+.f-state { font-size: 12.5px; }

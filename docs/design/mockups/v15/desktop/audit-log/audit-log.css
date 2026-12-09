@@ -1,0 +1,44 @@
+/* Quién hizo qué (05 · pantalla 1). Lo común del bloque está en ../administration/block.css. */
+.audit { display: flex; flex-direction: column; gap: var(--s3); height: 100%; min-height: 0; position: relative; }
+.audit .split { flex: 1; }
+.summary { display: grid; grid-template-columns: 170px 190px 180px minmax(0, 1fr); gap: var(--s3); }
+.summary .stat { padding: 10px 14px; }
+.summary .stat .value { font-size: 22px; line-height: 26px; }
+
+/* La tira del día (R4.9): una raya por acción, en su hora y con su color */
+.strip { display: grid; gap: 4px; padding: 8px 14px 6px; text-align: left; cursor: pointer; border-radius: var(--radius-card); transition: transform var(--time-micro) var(--ease); }
+.strip:hover { background: var(--surface-hover); }
+.strip:active { transform: scale(.995); }
+.strip-head { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
+.strip-head .t-detail { font-size: 13px; }
+.strip-track { position: relative; height: 26px; border-radius: 6px; background: var(--background); overflow: hidden; }
+.strip-track i { position: absolute; top: 4px; bottom: 4px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text-3); opacity: .55; }
+.strip-track i.red { background: var(--error); opacity: 1; top: 2px; bottom: 2px; width: 3px; }
+.strip-track i.amber { background: var(--urgent); opacity: 1; top: 2px; bottom: 2px; width: 3px; }
+.strip:hover .strip-track i { opacity: .8; }
+.strip:hover .strip-track i.red, .strip:hover .strip-track i.amber { opacity: 1; }
+.strip-ticks { position: relative; height: 14px; font-size: 11px; font-weight: 700; color: var(--text-3); }
+.strip-ticks span { position: absolute; transform: translateX(-50%); }
+.strip-ticks span:first-child { transform: none; }
+.strip-ticks span:last-child { transform: translateX(-100%); }
+
+.audit .filters .select { min-width: 160px; }
+.auto-box { display: grid; gap: 2px; justify-items: end; }
+.audit .new-banner { top: 214px; }
+.summary { grid-template-columns: 162px 205px 190px minmax(0, 1fr); }
+.summary .stat .label { white-space: nowrap; }
+.audit .filters { flex-wrap: nowrap; }
+.audit .filters .select { width: auto; min-width: 0; }
+.audit #f-by, .audit #f-to { width: 170px; }
+.audit #f-type { width: 200px; }
+.audit .filters .segmented > button { padding: 0 10px; }
+.audit .log-wrap .table { table-layout: fixed; }
+.audit .log-wrap th:nth-child(1) { width: 52px; } .audit .log-wrap th:nth-child(2) { width: 66px; }
+.audit .log-wrap th:nth-child(3) { width: 150px; } .audit .log-wrap th:nth-child(5) { width: 70px; }
+.audit .log-wrap td .t-row { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* 1.5: el resumen, en segundo plano: tarjetas blancas; el color queda en el ícono y el número */
+.summary .stat.urgent, .summary .stat.error { background: var(--surface); }
+.summary .stat .label { color: var(--text-2); font-size: 13px; }
+.strip-cta { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--pine); }
+.notice .help-q { vertical-align: middle; }

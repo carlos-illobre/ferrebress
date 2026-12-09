@@ -1,0 +1,81 @@
+/* Configuración (04 · pantallas 1 y 3; 15 · pantalla 3). Usa el kit y ../users/users.css; acá, solo lo propio. */
+.ds { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 16px; height: 100%; }
+
+/* «Así la tenés» (R1.10) y «Volver a como viene» (R1.11) */
+.as-you-have { display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 16px; }
+.as-you-have .grow { flex: 1; min-width: 0; }
+.as-you-have .what { display: flex; flex-wrap: wrap; gap: 6px 0; align-items: center; font-weight: 750; font-size: 15px; }
+.as-you-have .what span + span::before { content: "·"; color: var(--text-3); margin: 0 10px; font-weight: 600; }
+.as-you-have .what span { display: inline-block; }
+.as-you-have .what .changed { animation: roll-up var(--time) var(--ease); }
+
+.ds-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; min-height: 0; }
+.ds-card { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.ds-card .card-head { padding: 16px 20px 12px; border-bottom: 1px solid var(--border); }
+.ds-card .card-head .t-detail { margin-top: 1px; }
+.ds-body { flex: 1; overflow: auto; padding: 6px 20px 16px; }
+
+/* Una preferencia: qué es, qué cambia en una línea, y su control (R1.2) */
+.pref { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.pref:last-child { border-bottom: 0; }
+.pref .tile { margin-top: 2px; }
+.pref .nm { font-weight: 750; line-height: 22px; display: flex; gap: 8px; align-items: center; }
+.pref .ds-line { font-size: 14px; color: var(--text-2); line-height: 20px; }
+.pref .ctrl { display: flex; align-items: center; gap: 8px; padding-top: 2px; }
+.pref .more { grid-column: 2 / 4; display: grid; gap: 10px; }
+.pref button.switch { border: 0; padding: 0; }
+.pref button.switch:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
+.pref button.switch .key { position: absolute; right: calc(100% + 8px); top: 1px; }
+.pref .segmented > button { min-height: 36px; }
+.pref .segmented .ex { font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.pref .segmented .is-selected .ex { color: var(--text-2); }
+.name-field { display: flex; gap: 8px; align-items: center; }
+.name-field .input { max-width: 300px; }
+.name-field .counter { font-size: 13px; font-weight: 700; color: var(--text-3); min-width: 40px; }
+
+/* Trabajar sin conexión (15 · R5, R6, R10.6) */
+.offline-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.offline-facts .f { padding: 10px 12px; border-radius: 12px; background: var(--sunken); }
+.offline-facts .f .l { font-size: 13px; color: var(--text-2); font-weight: 650; display: flex; gap: 6px; align-items: center; }
+.offline-facts .f .v { font-weight: 800; font-size: 15px; line-height: 22px; }
+.offline-facts .f.warn { background: var(--urgent-soft); }
+.offline-facts .f.warn .v, .offline-facts .f.warn .l { color: var(--urgent-text); }
+.dl { display: grid; gap: 6px; }
+.dl .meter { height: 8px; }
+.dl .meter > b { width: 100%; transform: scaleX(0); transition: transform 300ms linear !important; background: var(--pine); }
+
+/* Lo tuyo, por dispositivo (R1.8, R6 a R8) */
+.mine-head { display: flex; align-items: center; gap: 12px; }
+.dev-block { border: 1px solid var(--border); border-radius: 14px; padding: 6px; margin-top: 10px; transition: border-color var(--time-micro); }
+.db-head { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 6px 8px 8px; }
+.db-head .nm { font-weight: 750; line-height: 20px; }
+.db-head .nm small { font-weight: 600; color: var(--text-2); font-size: 13px; }
+.db-head .dt { font-size: 13px; color: var(--text-2); line-height: 18px; }
+.db-item { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 7px 8px 7px 10px; border-radius: 10px; transition: background-color var(--time-micro); }
+.db-item:hover { background: var(--surface-hover); }
+.db-item .nm { font-weight: 700; font-size: 14px; line-height: 19px; }
+.db-item .dt { font-size: 13px; color: var(--text-2); line-height: 18px; }
+.db-item.sub { margin-left: 26px; }
+.db-sub { margin: 4px 0 0 36px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--text-3); }
+.db-item.is-marked { outline-offset: -2px; background: var(--pine-soft); }
+.db-item .cut-tag { display: none; }
+/* Al apuntar a «Se me perdió», se marca lo que se va a cortar (R1.8) */
+.dev-block.will-cut { border-color: var(--error); }
+.dev-block.will-cut [data-cut] { background: var(--error-soft); }
+.dev-block.will-cut [data-cut] .nm, .dev-block.will-cut [data-cut] .dt { color: var(--error-text); }
+.dev-block.will-cut [data-cut] .tile { background: #fff; color: var(--error-text); }
+.dev-block.will-cut [data-cut] > .btn { display: none; }
+.dev-block.will-cut [data-cut] .cut-tag { display: inline-flex; }
+.dev-block .receipt { margin: 2px; }
+.mine-offline { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 12px; border-radius: var(--radius); background: var(--sunken-2); font-size: 14px; font-weight: 650; margin-top: 10px; }
+.mine-offline .grow { flex: 1; }
+
+/* Animaciones apagadas (R2.2): todo en el acto, salvo la marca de espera y la barra de avance */
+body.motion-off *, body.motion-off *::before, body.motion-off *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+body.motion-off .spinner { animation-duration: .8s !important; animation-iteration-count: infinite !important; }
+body.motion-off .dl .meter > b { transition-duration: 300ms !important; }
+
+/* 1.5: el «?» al lado del nombre de cada ajuste */
+.pref[data-pref="name"] label.nm { display: inline; }
+.pref .nm .help-q { margin-left: 4px; }
+.as-you-have .help-q { margin-right: 4px; }

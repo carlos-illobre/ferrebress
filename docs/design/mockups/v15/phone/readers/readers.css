@@ -1,0 +1,15 @@
+/* Lectores en el celular (08 · pantalla 5). Usa ../administration/admin.css y el kit. */
+.rd-item { gap: 12px; }
+.rd-item .main { gap: 4px; }
+.rd-item .switch { flex: none; margin-top: 2px; }
+.rd-item.is-off .t-row, .rd-item.is-off .t-detail { color: var(--text-3); }
+.rd-item .meta .pill { height: 22px; padding: 0 7px; font-size: 12.5px; }
+.rd-item .meta .pill .icon-s { width: 13px; height: 13px; color: inherit; }
+.thread { display: grid; gap: 10px; }
+.thread .msg { display: grid; gap: 3px; justify-items: start; max-width: 86%; }
+.thread .msg.mine { justify-self: end; justify-items: end; }
+.thread .who { display: flex; gap: 5px; align-items: center; font-size: 12.5px; font-weight: 750; color: var(--text-2); }
+.thread .bubble { padding: 10px 13px; border-radius: 16px 16px 16px 4px; background: var(--surface); border: 1px solid var(--border); font-size: 15px; line-height: 21px; font-weight: 550; }
+.thread .msg.mine .bubble { border-radius: 16px 16px 4px 16px; background: var(--pine-soft); border-color: transparent; color: var(--pine); }
+.thread .event { display: flex; gap: 6px; align-items: flex-start; justify-content: center; text-align: center; font-size: 13px; line-height: 18px; color: var(--text-2); font-weight: 650; padding: 2px 12px; }
+.thread .event .icon-s { flex: none; margin-top: 2px; }

@@ -1,0 +1,88 @@
+/* Roles en el celular (02 · pantalla 2). Usa ../users/users.css y el kit. */
+
+/* La fila fija de arriba: el buscador y «Nuevo rol»; en el rol, «Borrar», «Duplicar» y «Guardar» */
+.ro-bar { position: sticky; top: 44px; z-index: 4; display: flex; gap: 8px; align-items: center; margin: -12px calc(var(--pad) * -1) 0; padding: 10px var(--pad); background: var(--background); transition: box-shadow var(--time) var(--ease); }
+.ph-scroll.has-compact .ro-bar { top: 92px; }
+body.ro-edit .ro-bar { top: 0; }
+body.ro-edit .ph-scroll.has-compact .ro-bar { top: 48px; }
+body.ro-edit .ph-tabs { display: none; }
+.ro-bar.is-stuck { box-shadow: 0 1px 0 var(--border), 0 8px 16px -14px rgba(26,29,27,.4); }
+.ro-bar .search { flex: 1; min-width: 0; min-height: 48px; }
+.ro-bar .search input { min-width: 0; }
+.ro-bar .search input { height: 46px; }
+.ro-bar .btn { min-height: 48px; flex: none; padding: 0 14px; }
+.ro-bar .btn.grow { flex: 1 1 0; }
+.ro-total { margin: 10px 4px 10px; font-size: 14px; font-weight: 650; color: var(--text-2); }
+
+/* Cada rol de la lista: sus dos números en grande, en recuadros */
+.ro-card { display: grid; gap: 12px; padding: 14px 16px; width: 100%; text-align: left; transition: transform var(--time-micro) var(--ease); }
+.ro-card:active { transform: scale(.985); }
+.ro-card + .ro-card { margin-top: 10px; }
+.ro-card .top { display: flex; gap: 12px; align-items: flex-start; }
+.ro-card .top .main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.ro-card .nm { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 17px; font-weight: 800; line-height: 22px; }
+.ro-card .ds { font-size: 14px; line-height: 19px; color: var(--text-2); font-weight: 600; }
+.ro-card .ds.none { color: var(--text-3); font-style: italic; }
+.ro-card .why { display: inline-flex; gap: 4px; align-items: center; font-size: 13px; font-weight: 750; color: var(--action-text); background: var(--action-soft); border-radius: 8px; padding: 2px 8px; justify-self: start; margin-top: 4px; }
+.ro-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ro-num { display: grid; gap: 0; padding: 10px 12px; border-radius: 12px; background: var(--background); border: 1px solid var(--border); }
+.ro-num b { font-size: 26px; line-height: 30px; font-weight: 800; letter-spacing: -.02em; }
+.ro-num span { font-size: 13px; font-weight: 650; color: var(--text-2); }
+.ro-num .avatars { margin-top: 6px; }
+.ro-num .avatars .avatar { width: 26px; height: 26px; font-size: 10px; }
+
+/* El rol: los tres pasos */
+.re { display: grid; gap: 14px; padding-top: 12px; }
+.step-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px 4px; }
+.step-head .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: #fff; font-size: 14px; font-weight: 800; flex: none; }
+.step-head h2 { flex: 1; margin: 0; font-size: 17px; font-weight: 800; }
+.step-head .t-detail { white-space: nowrap; }
+.step-body { padding: 10px 16px 16px; display: grid; gap: 14px; }
+.counter { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--text-3); }
+.counter.near { color: var(--urgent-text); }
+.field > label { display: flex; align-items: baseline; gap: 6px; }
+.re-sum { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.re-sum button { display: grid; gap: 0; text-align: left; padding: 10px 12px; border-radius: 12px; background: var(--pine-soft); color: var(--pine); transition: transform var(--time-micro) var(--ease); }
+.re-sum button:active { transform: scale(.97); }
+.re-sum b { font-size: 24px; line-height: 28px; font-weight: 800; }
+.re-sum span { display: flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 700; }
+
+/* Los grupos de permisos, plegables */
+.group + .group { border-top: 1px solid var(--border); }
+.group-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 16px; text-align: left; }
+.group-head:active { background: var(--pressed); }
+.group-head .main { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.group-head .nm { font-weight: 800; font-size: 16px; }
+.group-head .ds { font-size: 13px; line-height: 17px; color: var(--text-2); font-weight: 600; }
+.group-head .chev { color: var(--text-3); transition: transform var(--time) var(--ease); }
+.group.is-open .group-head .chev { transform: rotate(180deg); }
+.group-body { display: none; padding: 0 0 8px; }
+.group.is-open .group-body { display: block; animation: fade-up var(--time) var(--ease) both; }
+.perm-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 16px; min-height: 56px; cursor: pointer; }
+.perm-row:active { background: var(--pressed); }
+.perm-row input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--border-strong); background: var(--surface); display: grid; place-items: center; margin: 2px 0 0; flex: none; transition: background-color var(--time-micro), border-color var(--time-micro); }
+.perm-row input:checked { background: var(--pine); border-color: var(--pine); }
+.perm-row input:checked::after { content: ""; width: 11px; height: 6px; border: 2.5px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.perm-row input:disabled { opacity: .55; }
+.perm-row .main { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.perm-row .nm { font-weight: 750; font-size: 15.5px; line-height: 21px; }
+.perm-row .ds { font-size: 13.5px; line-height: 18px; color: var(--text-2); font-weight: 600; }
+.perm-row .why { display: flex; gap: 4px; align-items: center; font-size: 13px; font-weight: 750; color: var(--pine-text); margin-top: 2px; }
+.perm-row .why.warn { color: var(--urgent-text); }
+.perm-row.is-locked { cursor: default; }
+.perm-row.is-off .tile { background: var(--sunken); color: var(--text-3); }
+.perm-row.just-on .tile { animation: pop var(--time-nav) var(--spring) both; }
+
+/* Quiénes lo tienen */
+.holder { display: flex; gap: 12px; align-items: center; padding: 10px 0; position: relative; }
+.holder + .holder { border-top: 1px solid var(--border); }
+.holder .main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.holder .nm { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-weight: 750; }
+.holder .dt { font-size: 13.5px; color: var(--text-2); font-weight: 600; overflow-wrap: anywhere; }
+.holder.is-removed .nm, .holder.is-removed .dt { color: var(--text-3); }
+.holder.is-removed .avatar { background: var(--sunken-2); color: var(--text-3); }
+.save-errors ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* 1.5: la explicación de cada permiso, en segundo plano */
+.perm-row .ds, .perm .ds, .group-head .ds { color: var(--text-3, #9A90C2); font-size: 12.5px; }
+.notice .help-q { margin-left: auto; }

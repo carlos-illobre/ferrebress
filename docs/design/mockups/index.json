@@ -2313,6 +2313,176 @@
    ]
   },
   {
+   "id": "v15-users",
+   "title": "Más → Usuarios → Usuarios",
+   "module": "Versión 1.5 · 02 · Personas",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/users/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/users/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-roles",
+   "title": "Más → Usuarios → Roles",
+   "module": "Versión 1.5 · 02 · Personas",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/roles/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/roles/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-device-settings",
+   "title": "Más → Configuración",
+   "module": "Versión 1.5 · 04 · Configuración del dispositivo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/device-settings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/device-settings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-audit-log",
+   "title": "Más → Usuarios → Quién hizo qué",
+   "module": "Versión 1.5 · 05 · Quién hizo qué",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/audit-log/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/audit-log/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-audit-tape",
+   "title": "La cinta",
+   "module": "Versión 1.5 · 05 · Quién hizo qué",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/audit-tape/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/audit-tape/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-administration",
+   "title": "Más → Administración",
+   "module": "Versión 1.5 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/administration/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/administration/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-anomalies",
+   "title": "Administración → Anomalías",
+   "module": "Versión 1.5 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/anomalies/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/anomalies/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-list-files",
+   "title": "Administración → Archivos de listas",
+   "module": "Versión 1.5 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/list-files/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/list-files/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-ai-settings",
+   "title": "Administración → IA",
+   "module": "Versión 1.5 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/ai-settings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/ai-settings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-readers",
+   "title": "Administración → Lectores",
+   "module": "Versión 1.5 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/readers/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/readers/index.html"
+    }
+   ]
+  },
+  {
    "id": "v2-app-frame",
    "title": "El marco",
    "module": "Versión 2 · 00 · La aplicación",
