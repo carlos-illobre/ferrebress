@@ -57,5 +57,4 @@ aviso de reemplazar y la confirmación de desvincular en el celular.
 
 ## Lo que falta decidir
 
-- Que Carlos confirme el hilo de «Esperando al celular», «Esperando a la computadora» y «Sin
-  internet»: se propone flojo, como «Desconectado», distinguidos por el color y el texto (R4.1).
+Nada.

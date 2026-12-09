@@ -179,5 +179,4 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ## Lo que falta decidir
 
-- Que Carlos confirme el criterio de la comparación con el posnet (R6.3): «coincide» sin diferencia,
-  «revisá» con una diferencia hasta el tope de la caja y «no coincide» si lo pasa.
+Nada.
