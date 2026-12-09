@@ -39,7 +39,7 @@ secundario.**
   nada sin respuesta.
 - **Las pantallas se especifican por su funcionalidad** en `screens.md`, y la vista está separada de
   toda la lógica: así la maqueta elegida se pone sin tocar las reglas ni el servidor. La entrada (01)
-  no se rediseña.
+  se rehace como las demás, y es la excepción al minimalismo: la puerta que vende la aplicación.
 - **El proyecto anterior (`ferre`) se usa solo para leer** y se deja de usar cuando el último
   capítulo tenga sus reglas aprobadas (T006): la documentación no
   lo nombra, salvo la [guía de migración](docs/project/migration-from-ferre.md), que dice cómo
