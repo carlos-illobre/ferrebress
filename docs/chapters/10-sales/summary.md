@@ -122,6 +122,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Lo que no está en el catálogo** se vende como ítem libre, con descripción y precio tipeados: no
   mueve stock y queda en una lista para revisar; uno ya revisado vuelve a la lista con «Volver a
   revisar». No se da de alta un producto desde la venta (07).
+- **El costo y el margen de cada renglón,** con «Ver costos», arrancan ocultos y se muestran u
+  ocultan con un control, para que no los vea el cliente.
 - **El margen se cambia desde la venta** solo con «Cambiar márgenes» (07) y queda guardado en el
   producto; sin ese permiso, solo el precio a mano.
 - **El precio a mano** lo pone quien tiene «Poner precio a mano», sin tope; si queda por debajo del
@@ -153,6 +155,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 ### Cobrar
 
 - **Medios de pago:** Efectivo, Débito, Crédito, Transferencia o QR, y Cuenta corriente.
+  Uno que no se puede usar dice siempre el motivo en tres o cuatro palabras; el detalle, en su
+  ayuda.
 - **Una venta se puede pagar con varios medios;** se ve lo que falta a medida que se cargan los
   importes.
 - **Vuelto:** una caja opcional «Paga con», solo en efectivo, que muestra el vuelto; nunca es

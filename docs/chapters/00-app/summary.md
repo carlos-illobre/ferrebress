@@ -25,9 +25,12 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
   las letras solas de una lista a la que lleva una letra fija (los grupos de Administración) no
   cuentan en las 8; un filtro que se toca de una vez puede estar además a la vista (R2).
 - **Celular:** el cursor nunca arranca en una caja de texto (R2.12).
-- **Textos:** largo en la computadora, corto en el celular y en pantallas angostas; en la
-  computadora, lo que se explica solo puede llevar solo una línea corta debajo (R3).
-- **Conexión:** una luz con tres estados y el detalle de lo pendiente (en el celular, solo cuando no está todo en línea), en rojo si algo lleva
+- **Textos:** a la vista, el corto; lo que explica va detrás de una ayuda «?» o de un desplegable,
+  al lado de lo que explica (larga en la computadora, resumida en el celular); lo que una regla
+  obliga a mostrar (aviso, error, estado, bloqueo) se ve siempre, corto (R3).
+- **Conexión:** una luz con tres estados y el detalle de lo pendiente (en la computadora, en el menú
+  solo la luz, y su tarjeta al tocarla o mientras hay algo pendiente; en el celular, solo cuando no
+  está todo en línea), en rojo si algo lleva
   demasiado sin mandarse; sin conexión, lo que no anda se pone gris (se lee, no se toca) y solo deja
   salir y avisar; sin consultas propias (R4).
 - **Versión nueva:** recién abierta se actualiza sola; en uso avisa y se puede cerrar; en segundo plano y

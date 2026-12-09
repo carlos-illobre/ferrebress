@@ -26,9 +26,9 @@ capítulo que lo usa.
   redondea. Solo quien tiene «Cambiar los ajustes» (R1.4) puede cambiar algo; sin ese permiso cada
   ajuste se ve con su valor, sin poder tocarlo, y la pantalla dice arriba qué permiso hace falta
   para cambiarlo y quién lo tiene.
-- **R1.3** **Cada ajuste dice en una línea qué cambia**, y la pantalla dice arriba que lo que se
-  fija acá vale para todos. Esa línea se ve en la computadora; en el celular, cada ajuste muestra
-  solo su rango (00 · R3.2). Los ajustes se agrupan por tema, en 13 grupos: los precios (el
+- **R1.3** **Cada ajuste dice qué cambia en su ayuda «?»**, al lado del ajuste, y la pantalla dice
+  arriba que lo que se fija acá vale para todos. A la vista, cada ajuste muestra su nombre y su
+  rango; la ayuda dice qué cambia, larga en la computadora y resumida en el celular (00 · R3.2). Los ajustes se agrupan por tema, en 13 grupos: los precios (el
   redondeo, los márgenes rápidos, los días de un costo viejo, R14.4, y las fotos de los productos,
   R12), las listas de precios (R8, con la cotización del dólar y los días sin cambiarla, R14.1 a
   R14.3), la IA (R13), vender (R15), la factura (R16), el depósito (R17), las compras (R18), los
@@ -478,9 +478,9 @@ Van en el grupo de los precios (R1.3).
 - **E92** **Dado** Administración en la computadora, **cuando** se toca Alt + G y después la letra
   de un grupo, sola, sin Alt, **entonces** la marca va a ese grupo y ↑ ↓ recorren sus ajustes; en el
   celular no hay letras.
-- **E95** **Dado** el ajuste de los días del vínculo, **cuando** se lo mira en la computadora,
-  **entonces** dice en una línea qué cambia y su rango, de 1 a 365; **cuando** se lo mira en el
-  celular, **entonces** se ve solo el rango.
+- **E95** **Dado** el ajuste de los días del vínculo, **cuando** se lo mira, en la computadora o en
+  el celular, **entonces** se ve su rango, de 1 a 365, y su ayuda «?»; **cuando** se abre la ayuda,
+  **entonces** dice qué cambia.
 - **E97** **Dado** quien tiene «Revisar las anomalías» y «Ver costos», en Anomalías, **cuando** usa
   el acceso directo a Archivos de listas, **entonces** se abre Archivos de listas sin pasar por Más,
   y desde ahí llega igual a los ajustes, a IA y a Lectores; quien no tiene «Revisar las anomalías»

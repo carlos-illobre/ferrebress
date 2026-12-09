@@ -158,18 +158,25 @@ pantalla.
 - **R3.1** Cada texto de una pantalla tiene dos formas: la **larga**, que explica cómo funciona, y la
   **corta**, que solo identifica, para quien ya sabe usarla. La larga puede faltar donde alcanza con
   la corta (R3.4).
-- **R3.2** La computadora usa la larga. El celular, y cualquier pantalla angosta (por debajo del
-  ancho en que cambia la disposición), usa la corta.
-- **R3.4** En la computadora, si lo que se ve se explica solo, alcanza con una línea corta debajo:
-  el texto largo no es obligatorio.
+- **R3.2** **A la vista va la corta,** en la computadora y en el celular: cada pantalla destaca su
+  tarea. Los textos que explican (las líneas que dicen para qué es un campo o por qué algo está
+  ahí) van detrás de una ayuda «?» o de un desplegable, al lado de lo que explican. La ayuda dice
+  la larga en la computadora; en el celular, y en cualquier pantalla angosta (por debajo del ancho
+  en que cambia la disposición), la resume.
+- **R3.4** Lo que se explica solo no lleva ayuda.
+- **R3.5** **Lo que una regla obliga a mostrar siempre se ve sin tocar nada,** corto: un aviso, un
+  error, un estado, un bloqueo y su motivo. Si tiene más detalle, el detalle va en su ayuda.
 - **R3.3** Todo en castellano, con las palabras del mostrador y el rol, no la persona.
 
 ## 4. La conexión
 
 - **R4.1** Una luz de conexión dice uno de tres estados: «En línea · todo enviado», «Sin conexión · N
   por enviar» o «Enviando…». Se pone en rojo cuando algo lleva sin mandarse más horas que las que
-  fija Administración, y dice que hay que buscar internet (15 · R10.3). En la computadora está siempre a la vista, en el marco, al lado del indicador del vínculo con el
-  celular (03 · R4.1). En el celular va
+  fija Administración, y dice que hay que buscar internet (15 · R10.3). En la computadora, en el menú
+  se ve solo la luz, con el color de su estado; la tarjeta con el detalle (el estado en palabras, el
+  indicador del vínculo con el celular, 03 · R4.1, y lo que gasta la aplicación, 03 · R4.5) aparece
+  al tocarla, y sola mientras hay algo pendiente: sin conexión, algo por enviar, enviando o la luz
+  en rojo. Con todo enviado, la tarjeta se vuelve a cerrar. En el celular va
   en la cabecera de cada pantalla (sin el logotipo ni la persona: la persona y «Salir» están en
   Más), al lado del indicador del vínculo, y
   **solo cuando no está todo en línea**: con todo enviado, ahí se ve solo el indicador del vínculo. Sin
@@ -414,19 +421,26 @@ pantalla.
 
 ### Los textos
 
-- **E18** **Dado** un mismo botón que no se explica solo, **cuando** se lo ve en la computadora y en
-  el celular, **entonces** en la computadora tiene el texto largo y en el celular el corto, y los
-  dos dicen lo mismo.
-- **E62** **Dado** en la computadora una pantalla cuyo contenido se explica solo, **cuando** se la
-  mira, **entonces** puede llevar solo una línea corta debajo, sin el texto largo.
+- **E18** **Dado** un mismo campo que no se explica solo, **cuando** se lo ve en la computadora y en
+  el celular, **entonces** en los dos se ve el texto corto y, al lado, su ayuda «?»; al abrirla, en
+  la computadora dice el texto largo y en el celular el resumido, y los dos dicen lo mismo.
+- **E62** **Dado** una pantalla cuyo contenido se explica solo, **cuando** se la mira, **entonces**
+  no lleva ayuda ni texto que explique.
 - **E19** **Dado** la computadora con la ventana angosta, **cuando** el ancho baja del corte de la
-  disposición, **entonces** se usan los textos cortos.
+  disposición, **entonces** las ayudas dicen el texto resumido.
+- **E67** **Dado** algo que una regla obliga a mostrar siempre (un aviso, un error, un bloqueo con su
+  motivo), **cuando** se mira la pantalla, **entonces** se ve sin tocar nada, en pocas palabras, y
+  el detalle, si lo tiene, está en su ayuda.
 
 ### La conexión
 
-- **E20** **Dado** que el servidor contesta, **cuando** no hay nada por enviar, **entonces** la luz
-  dice «En línea · todo enviado» en la computadora, debajo del indicador del vínculo y en la misma
-  tarjeta; en el celular no se ve, y en su lugar está el indicador del vínculo.
+- **E20** **Dado** que el servidor contesta, **cuando** no hay nada por enviar, **entonces** en el
+  menú de la computadora se ve solo la luz, sin la tarjeta; al tocarla, la tarjeta dice «En línea ·
+  todo enviado», con el indicador del vínculo; en el celular la luz no se ve, y en su lugar está el
+  indicador del vínculo.
+- **E68** **Dado** la computadora con la tarjeta de la conexión cerrada, **cuando** se corta la red y
+  queda algo por enviar, **entonces** la tarjeta aparece sola en el menú con «Sin conexión · N por
+  enviar»; **cuando** vuelve la conexión y se envía todo, **entonces** se cierra y queda solo la luz.
 - **E21** **Dado** que el navegador avisa que se cortó la red, **cuando** se mira la luz, **entonces**
   dice «Sin conexión» y cuántas cosas hay por enviar.
 - **E22** **Dado** cosas por enviar, **cuando** se toca la luz, **entonces** muestra cada una: qué es,

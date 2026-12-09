@@ -48,7 +48,7 @@ c: reglas y pantallas aprobadas (etapa 1).
 - **La lista:** sin nada escrito, en orden alfabético hasta que exista Vender. Filtros por marca y
   «Sin precio»; arriba, el total y cuántos están sin precio.
 - **La ficha:** en la computadora, al lado de la lista; en el celular, ocupa la pantalla. «Así se
-  calcula» muestra la cuenta.
+  calcula» muestra la cuenta; arranca plegado, en los dos, con el precio final a la vista.
 - **Permisos:** «Cambiar márgenes» y «Cambiar los datos de un producto» (la unidad y el IVA); con
   «Ver costos» (08 · R1.2) se ven el margen, los proveedores, los costos y «Así se calcula», y sin
   él, solo el precio de venta (R4.1). Ver el catálogo y los precios de venta pide solo la sesión.

@@ -103,8 +103,8 @@ letras fijas se cuentan juntas: estas dos y las seis de la ficha, ocho en total 
   - el costo, con sus centavos;
   - la lista de la que sale el costo, con su fecha y un acceso a esa lista en Listas;
   - «Así se calcula» (R2.6): el costo con su propia cuenta (08 · R3.4), × (1 + margen), × (1 + IVA),
-    el precio sin redondear y el redondeo, con sus centavos. En la computadora arranca abierto; en
-    el celular, plegado.
+    el precio sin redondear y el redondeo, con sus centavos. Arranca plegado, en la computadora y
+    en el celular, con el precio final a la vista; se despliega con un toque.
 
 **Se puede:**
 

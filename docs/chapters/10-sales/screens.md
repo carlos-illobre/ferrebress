@@ -37,7 +37,7 @@ La venta en curso. Es lo primero que se abre (R1.1).
   unidad, precio de una unidad e importe (R2.3), con lo que cada uno avise: no alcanza el stock, hay
   apartados, dado de baja, sin precio, precio a mano, por debajo del costo, precio que cambió
   (R2.5 a R2.7, R2.12, R3.2). Debajo de un renglón, su descuento (R3.5). Con «Ver costos», el costo y
-  el margen.
+  el margen, ocultos al entrar hasta que se piden con su control de mostrar u ocultar (R2.3).
 - **El cliente,** si se eligió, con su teléfono, su saldo y sus avisos (R4.3).
 - **La cuenta del total:** la suma, el descuento sobre el total, el recargo o descuento por medio de
   pago, el redondeo y el total, cada uno en su renglón (R3.7). Cada número deja ver su cuenta.
@@ -102,7 +102,8 @@ un renglón sin precio (R2.7, R2.14).
 
 - El total, y la cuenta que lo arma.
 - Los medios de pago: Efectivo, Débito, Crédito, Transferencia o QR y Cuenta corriente; «Saldo a
-  favor» solo si el cliente tiene (R5.1). Los que no se pueden elegir dicen por qué (R5.7).
+  favor» solo si el cliente tiene (R5.1). Los que no se pueden elegir dicen siempre el motivo, en tres o cuatro
+  palabras, y el detalle en su ayuda «?» (R5.7).
 - Efectivo ya elegido por todo el total (R5.2).
 - De cada medio cargado, su importe y su recargo o descuento (R5.5); con Crédito, las cuotas (R5.6). El
   total con un recargo, siempre redondeado al paso; con un descuento, lo escrito a mano queda exacto

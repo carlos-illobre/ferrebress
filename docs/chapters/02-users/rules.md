@@ -472,7 +472,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   ganancia», **entonces** «Ver cómo va el negocio», «Ver costos» y «Ver la deuda con proveedores»
   se tildan solos y no se pueden destildar mientras siga «Ver la ganancia».
 - **E71** **Dado** una persona con «Ver costos» y sin «Ver la ganancia», **cuando** mira Vender,
-  **entonces** ve costos y márgenes, y no la ganancia del día (10 · R12.3).
+  **entonces** puede pedir ver costos y márgenes, que arrancan ocultos (10 · R2.3), y no ve la
+  ganancia del día (10 · R12.3).
 - **E72** **Dado** el rol Superadministrador, **cuando** se lo quiere borrar o destildarle «Cambiar
   la clave de la IA» o «Cargar el certificado de ARCA», **entonces** no se puede; renombrarlo sí.
 - **E73** **Dado** una sola persona activa con el rol Superadministrador, **cuando** otra persona

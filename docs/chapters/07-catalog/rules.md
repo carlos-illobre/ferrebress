@@ -70,8 +70,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R2.5** **El precio cambia solo** cuando cambia el costo (una lista, 08 · R7.6), el margen, el IVA o
   el paso del redondeo (06 · R3), sin que nadie haga nada más.
 - **R2.6** **«Así se calcula»** muestra la cuenta del precio, paso a paso: el costo con su propia
-  cuenta (08 · R3.4), el margen, el IVA y el redondeo. En la computadora arranca plegado; en el
-  celular, desplegado, porque es lo que más se mira y desplegarlo es un toque de más.
+  cuenta (08 · R3.4), el margen, el IVA y el redondeo. Arranca plegado en la computadora y en el
+  celular, con el precio final siempre a la vista: desplegado, en el celular ocupa media ficha y
+  deja el stock fuera de la vista. Se despliega y se vuelve a plegar con un toque o una tecla.
 - **R2.7** **Cambiar el margen** pide «Cambiar márgenes», que incluye «Ver costos» (08 · R1.2): quien
   elige un margen ve el costo sobre el que lo pone. Se guarda al cambiarlo, con «Deshacer» durante 5
   segundos, y el precio nuevo se ve en menos de 100 ms. Mientras uno se guarda, no se elige otro: así
@@ -707,6 +708,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   «Ver costos», **entonces** ve su precio de oferta y «En oferta hasta el 31/8», y no el porcentaje.
 - **E81** **Dado** un producto con costo en dólares y quien tiene «Ver costos», **cuando** abre «Así
   se calcula», **entonces** ve el costo en dólares, la cotización usada y el costo en pesos.
+- **E160** **Dado** quien tiene «Ver costos», en el celular, **cuando** abre la ficha de un producto,
+  **entonces** «Así se calcula» está plegado, el precio final se ve y el stock queda a la vista;
+  **cuando** lo toca, se despliega con la cuenta, y otro toque lo vuelve a plegar.
 - **E82** **Dado** un combo de dos componentes, **cuando** se lo busca, **entonces** aparece marcado
   «Combo» y su ficha muestra sus componentes con sus cantidades.
 

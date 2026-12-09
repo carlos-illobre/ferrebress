@@ -174,8 +174,11 @@ Entrar va fuera del marco, a pantalla completa. Cada parte abre en su primera pe
   seis partes (44 px, ícono + nombre), a 21 px del logotipo. La elegida va con fondo
   `--pino-suave`, bordes redondeados y el nombre y el ícono en `--pino`, sin raya; los números del menú son los de
   00 · R1.9, y Vender no lleva ninguno.
-- Al pie del lateral: el espejo con el celular (`.vinculo`, verde si están juntos), la conexión
-  («En línea · todo enviado» / ámbar «Sin conexión · 2 por enviar») y la persona.
+- Al pie del lateral: la luz de conexión, sola, con el color de su estado, y la persona. Al tocar
+  la luz, o sola mientras hay algo pendiente (sin conexión, por enviar, enviando, en rojo), se abre
+  su tarjeta: la conexión en palabras («En línea · todo enviado» / ámbar «Sin conexión · 2 por
+  enviar»), el espejo con el celular (`.vinculo`, verde si están juntos) y lo que gasta la
+  aplicación (00 · R4.1).
 - Se minimiza a 64 px de íconos con su botón (I, con la marca en el menú: 00 · R2.13): queda la F, los íconos, la luz como un punto y
   la persona como sus iniciales, centrados en la columna. La maqueta de referencia es
   `mockups/app-frame/final/`.
@@ -201,6 +204,12 @@ Nombres reales y largos («Mecha acero rápido HSS 8 mm», «Tarugos nylon S8 co
 marcas y proveedores argentinos, «un.» para unidades, punto de miles, sin centavos (con centavos
 solo en las explicaciones). Los importes de venta son múltiplos de $1.000, salvo el precio a mano.
 Castellano rioplatense: «escaneá», «elegí», «tocá».
+
+**A la vista, lo justo** (00 · R3): cada pantalla destaca su tarea y los textos son mínimos. Las
+líneas que explican un campo o por qué algo está ahí van detrás de una ayuda «?» o de un
+desplegable, al lado de lo que explican; nunca como un párrafo fijo debajo. Lo que una regla obliga
+a mostrar siempre (un aviso, un error, un estado, un bloqueo y su motivo) se ve sin tocar nada, en
+pocas palabras, y su detalle va en la ayuda.
 
 ## Fotos disponibles (`common/photos/`, 512 × 512, fondo transparente)
 

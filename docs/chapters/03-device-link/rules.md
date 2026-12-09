@@ -104,11 +104,11 @@ quita, el resto sigue andando igual.
 
 ## 4. El indicador del vínculo
 
-- **R4.1** Está **siempre a la vista**, en el celular y en la computadora: siempre el mismo dibujo, un
-  teléfono de latas, con su color y un texto corto. En la computadora, en el marco; en el celular, en la cabecera de cada
-  pantalla. En la computadora va al lado de la luz de conexión, que dice
-  siempre si ya se envió todo; en el celular va en el lugar de la luz, que aparece a su lado solo sin
-  conexión o con algo por enviar (00 · R4.1). Dice uno de estos estados:
+- **R4.1** Es siempre el mismo dibujo, un teléfono de latas, con su color y un texto corto. En el
+  celular está **siempre a la vista**, en la cabecera de cada pantalla, en el lugar de la luz de
+  conexión, que aparece a su lado solo sin conexión o con algo por enviar. En la computadora va en
+  la tarjeta de la conexión, junto al estado de la luz: en el menú se ve solo la luz, y la tarjeta
+  aparece al tocarla o sola mientras hay algo pendiente (00 · R4.1). Dice uno de estos estados:
   - «Sin vincular»;
   - «Directo»: vinculados y hablando por el Wi-Fi;
   - «Por el servidor»: vinculados y hablando por el respaldo (R3.2);
@@ -139,8 +139,8 @@ quita, el resto sigue andando igual.
   ver si la red falla seguido. Se guarda solo en ese dispositivo, no viaja al servidor ni va a la
   auditoría (R8.2), y al día siguiente empieza de cero. Cada dispositivo anota lo que vio, así que
   el celular y la computadora pueden mostrar números algo distintos.
-- **R4.5** **Lo que gasta la aplicación ahora**, en la tarjeta del vínculo de la computadora, debajo
-  de la luz de conexión (00 · R4.1), y en el celular en el indicador del vínculo, en un renglón debajo
+- **R4.5** **Lo que gasta la aplicación ahora**, en la tarjeta de la conexión de la computadora, que
+  se abre desde la luz (00 · R4.1), y en el celular en el indicador del vínculo, en un renglón debajo
   del estado: lo que el servidor manda por su cuenta, en este momento, por los canales abiertos de
   la aplicación (el de cualquier pantalla, como Quién hizo qué, y el del vínculo con el otro
   dispositivo cuando va por el servidor, R7), en KB por minuto, medido sobre el último minuto. No
@@ -371,7 +371,7 @@ quita, el resto sigue andando igual.
 ### El indicador
 
 - **E45** **Dado** la computadora con Quién hizo qué abierto y «Actualizar solo» prendido, **cuando** se
-  mira la tarjeta del vínculo, **entonces** dice cuántos KB por minuto gasta la aplicación ahora; **y
+  abre la tarjeta de la conexión tocando la luz, **entonces** dice cuántos KB por minuto gasta la aplicación ahora; **y
   cuando** se apaga el selector y no queda ningún canal abierto, al minuto dice 0.
 - **E46** **Dado** el celular vinculado, **cuando** se mira el indicador en la cabecera, **entonces**
   dice el estado y, en un renglón debajo, los KB por minuto que gasta la aplicación ahora.

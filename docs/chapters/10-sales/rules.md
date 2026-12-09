@@ -112,8 +112,10 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R2.2** **Elegir un resultado lo agrega como renglón,** con cantidad 1, y deja el buscador listo
   para el siguiente. Agregar un producto que ya está en la venta suma 1 a su renglón; no crea otro.
 - **R2.3** **Un renglón muestra** la descripción, la cantidad con su unidad, el precio de una unidad
-  y el importe (R3.1), más lo que avise (R2.5 a R2.7). Con «Ver costos» se ven además el costo y el
-  margen. La cantidad y el precio se cambian en el renglón; un renglón se quita con un toque o una
+  y el importe (R3.1), más lo que avise (R2.5 a R2.7). Con «Ver costos», el costo y el margen de
+  cada renglón quedan ocultos hasta que la persona los pide, con un control que los muestra y los
+  vuelve a ocultar: al entrar a Vender arrancan ocultos, para que no los vea el cliente del otro
+  lado del mostrador. Sin «Ver costos», el control no está. La cantidad y el precio se cambian en el renglón; un renglón se quita con un toque o una
   tecla, con «Deshacer».
 - **R2.4** **Las cantidades:** mayores que cero. Por unidad («un.»), enteras; en kg, hasta dos
   decimales; en m y en L, hasta uno. Una cantidad que no vale no se guarda y se dice en el lugar por
@@ -269,7 +271,9 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   va a las anomalías (13 · R12.2) y lleva su tipo propio en Quién hizo qué (R9.2); sin él, no se
   puede cobrar en cuenta corriente más que lo que le queda hasta el límite, y se dice cuánto es.
   Venderle a un cliente atrasado avisa sin frenar (13). Sin el permiso, sin cliente o con un cliente
-  sin la cuenta habilitada, el medio no se puede elegir y dice por qué.
+  sin la cuenta habilitada, el medio no se puede elegir y dice siempre el motivo, corto, en tres o
+  cuatro palabras («Falta el permiso», «Elegí un cliente», «Cuenta no habilitada»); el detalle (qué
+  permiso falta, cómo se habilita la cuenta) está en la ayuda del medio.
 - **R5.8** **Saldo a favor:** aparece como un medio más solo si el cliente elegido tiene saldo (13).
   Se usa hasta lo que tiene y hasta el total, se combina con los otros medios y no entra en la caja
   (14). Un cliente tiene deuda o saldo a favor, nunca los dos: el saldo se aplica solo a la deuda
@@ -579,6 +583,9 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   ese margen.
 - **E048** **Dado** una persona sin «Cambiar márgenes», **cuando** mira un renglón, **entonces** no ve
   el margen ni cómo cambiarlo.
+- **E340** **Dado** una persona con «Ver costos», **cuando** entra a Vender con renglones en la venta,
+  **entonces** el costo y el margen están ocultos; **cuando** los pide, se ven en cada renglón, y
+  **cuando** los vuelve a ocultar, desaparecen. Sin «Ver costos», no hay cómo pedirlos.
 - **E049** **Dado** el tope de descuento en 10 % y una persona con «Vender» y nada más, **cuando**
   hace un descuento de 10 % sobre un total de $ 20.000, **entonces** se ve un renglón «Descuento
   10 %  − $ 2.000» y el total es $ 18.000.
@@ -648,10 +655,12 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   corriente», **cuando** cobra una venta de $ 20.000 con Cuenta corriente, **entonces** la deuda del
   cliente sube $ 20.000, la caja no cambia y la venta se factura como cualquiera.
 - **E074** **Dado** una persona sin «Vender en cuenta corriente», **cuando** abre el cobro,
-  **entonces** Cuenta corriente no se puede elegir y dice qué permiso falta; por fuera de la
+  **entonces** Cuenta corriente no se puede elegir y dice «Falta el permiso»; su ayuda dice cuál
+  es («Vender en cuenta corriente»); por fuera de la
   pantalla, el servidor lo rechaza.
 - **E075** **Dado** una venta sin cliente, o con un cliente sin la cuenta habilitada, **cuando** se
-  abre el cobro, **entonces** Cuenta corriente no se puede elegir y dice por qué.
+  abre el cobro, **entonces** Cuenta corriente no se puede elegir y dice el motivo en pocas palabras
+  («Elegí un cliente» o «Cuenta no habilitada»), sin tocar nada; el detalle está en su ayuda.
 - **E076** **Dado** un cliente con límite $ 100.000 y deuda $ 90.000, y una persona con «Vender
   sobre el límite», **cuando** le cobra una venta de $ 20.000 en cuenta corriente, **entonces**
   avisa que se pasa $ 10.000, se cobra igual, hay una anomalía y la acción lleva el tipo «pasarse

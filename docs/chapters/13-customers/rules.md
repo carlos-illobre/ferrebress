@@ -427,7 +427,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 ### La cuenta corriente
 
 - **E29** **Dado** un cliente sin la cuenta habilitada, **cuando** se lo elige en una venta,
-  **entonces** «Cuenta corriente» no se ofrece como medio de pago.
+  **entonces** «Cuenta corriente» no se puede elegir como medio de pago y dice el motivo en pocas
+  palabras, con el detalle en su ayuda (10 · R5.7).
 - **E30** **Dado** quien tiene «Administrar clientes», **cuando** habilita la cuenta de un cliente
   con límite $ 100.000, **entonces** queda habilitada, y en Quién hizo qué quedan la habilitación y
   el límite.
