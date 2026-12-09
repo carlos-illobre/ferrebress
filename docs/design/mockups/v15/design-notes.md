@@ -758,6 +758,61 @@ Excel, CSV y PDF (08). No hay cifras de clientes ni de ventas: la aplicación to
    «?» con el detalle de cada promesa.
    - **Propuesta:** que la fila 1 diga «ver lo que resuelve y por qué es distinta, con su "?"».
 
+#### La entrada sobre la actual
+
+`desktop/sign-in-classic/` y `phone/sign-in-classic/`: la entrada aprobada
+(`../sign-in/adapted/` en la computadora y `../sign-in-phone-dark/final/` en el celular) vestida con
+la piel de la 1.5, para compararla con la portada. Mismo contenido que la portada (las tres técnicas,
+las tres funcionalidades y «Ver el manual»), los mismos estados y el mismo `sign-in.js`.
+
+##### Por qué se destaca más la actual
+
+1. **El contraste de la escena:** la mitad izquierda es un bloque oscuro y hondo, con letra blanca,
+   contra una mitad clara; el ojo va directo al corte. La portada es toda clara y pareja.
+2. **Una foto de verdad:** la ferretería desenfocada (estantes y el mostrador de madera) asoma entre
+   las dos formas; dice «esto es para tu local» antes de leer nada.
+3. **El celular vendiendo, inclinado y montado sobre el corte:** une las dos mitades, tiene peso de
+   objeto (marco negro, sombra) y muestra la aplicación en uso.
+4. **Una jerarquía en tres bloques claros:** promesa grande a la izquierda, tarjeta blanca grande a la
+   derecha (el QR, lo único que hay que hacer) y sellos chicos debajo; no hay nada que compita.
+5. **Tamaño y quietud:** el título y el QR son grandes, el fondo no se mueve ni tiene luces difusas;
+   en el celular, la foto oscura a pantalla completa con el logo blanco enorme y tres botones uno bajo
+   el otro.
+
+##### Qué se conservó y qué cambió
+
+- **Se conservó la composición:** en la computadora, la forma honda a la izquierda con la marca, el
+  lema en mayúsculas espaciadas, el título de tres renglones con la última parte resaltada, la
+  bajada, tres renglones con ícono en un cuadrado y «Ver el manual» al pie; la foto entre las formas;
+  el celular vendiendo inclinado en el medio; arriba a la derecha «Esta computadora · En línea»; la
+  tarjeta con título, «La forma más rápida», el QR a la izquierda y los dos pasos a la derecha, «o»,
+  Google y quién puede entrar; debajo, tres sellos con raya entre ellos. En el celular: la foto a
+  pantalla completa con su velo, el logo grande, el lema, «Iniciá sesión» grande, la píldora de
+  Google, «o», el círculo lleno de la huella, «o», el círculo con borde de escanear, y el pie.
+- **La escena oscura toma el tono de la paleta** (violeta hondo en Lavanda, tierra en Arcilla, azul
+  noche en Acero, verde en Bosque) y queda oscura en los dos modos de la computadora, porque es lo
+  que la hace destacar; el resaltado del título y los íconos van en la acción de la paleta. En
+  oscuro, la mitad clara pasa al fondo oscuro y la tarjeta a la superficie oscura.
+- **En el celular, el velo sigue al modo:** en oscuro, el tono hondo de la paleta sobre la foto (como
+  la actual); en claro, el fondo de la paleta con la ferretería que se adivina detrás.
+- **La foto** es la del celular de la actual (`shop.webp`, la misma ferretería, sin las formas
+  pintadas): las formas se dibujan en SVG para que tomen la paleta y el modo.
+- **El celular vendiendo se rehízo con las piezas de la 1.5** (no es la imagen `phone-selling.webp`):
+  la pestaña segmentada, la búsqueda, dos renglones, los medios de pago y «Cobrar» en la acción, en
+  la paleta y el modo elegidos. Total $ 27.000 = $ 22.000 + $ 5.000.
+- **Los contenidos:** las tres funcionalidades van donde la actual pone sus tres renglones; las tres
+  técnicas, donde pone sus sellos; «Ver el manual», donde lo pone ella. Cada una con su «?». En el
+  celular, que en la actual no tiene nada de eso, van deslizando, en dos tarjetas de vidrio, con el
+  manual y el pie al final.
+- **Se achicó:** la bajada de la tarjeta («Entra con tu usuario, sin contraseñas…»), el texto largo de
+  los pasos y el de quién puede entrar pasan a «?»; el pie «Tus datos están protegidos» sale.
+- **La piel:** Kanit en títulos, botones y números; Manrope en el texto; tarjeta de radio 24 con
+  sombra suave; «Ver el manual» con el relieve abajo; ayudas «?» como en el kit; entrada escalonada
+  (subir y aparecer) y el celular que flota apenas; nada se mueve con «reducir movimiento».
+- **Choca con las reglas como la portada** (ver arriba, «La entrada como portada»): los seis «?», el
+  subtítulo del celular (va la promesa en lugar de «Accedé a tu cuenta…», que queda en el «?») y «Ver
+  el manual» en el celular.
+
 ### 02 a 06 · Personas, configuración, quién hizo qué y administración
 
 #### Lo que vale para los cinco capítulos

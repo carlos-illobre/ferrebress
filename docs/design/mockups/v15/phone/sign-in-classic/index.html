@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Entrar (sobre la actual) · Ferrebress · celular · versión 1.5</title>
+<!-- 01 · Entrar, pantallas 1 y 1b, en el celular, sobre la entrada aprobada: la foto de la ferretería a
+     pantalla completa con su velo, el logo grande, «Iniciá sesión» y, uno debajo del otro, Google, la
+     huella y escanear; deslizando, lo que resuelve, por qué es distinta y el manual. Con la piel de la
+     1.5. Ver ../../design-notes.md, «La entrada sobre la actual». -->
+<meta name="color-scheme" content="light dark">
+<script src="../../common/theme.js"></script>
+<link rel="stylesheet" href="../../common/palette.css">
+<link rel="stylesheet" href="../../common/theme-dark.css">
+<link rel="stylesheet" href="sign-in.css">
+<link rel="stylesheet" href="classic.css">
+<script src="../../common/icons.js"></script>
+<script src="extra-icons.js"></script>
+<script src="sign-in.js" defer></script>
+</head>
+<body data-state="normal" data-net="online">
+<div class="ph" id="ph">
+  <!-- La foto de la ferretería, desenfocada, con un velo de la paleta (claro u oscuro según el modo) -->
+  <div class="scene-photo" aria-hidden="true"></div>
+
+  <header class="top">
+    <span class="status-net" role="status" id="net"><i class="dot" aria-hidden="true"></i>Sin conexión</span>
+    <!-- El modo: sol/luna (R7.3). Arranca como el dispositivo y recuerda lo que se eligió. -->
+    <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false" aria-label="Modo oscuro">
+      <span class="theme-ico sun"><i class="icon" data-icon="sun"></i></span>
+      <span class="theme-ico moon"><i class="icon" data-icon="moon"></i></span>
+    </button>
+  </header>
+
+  <main class="scroll" data-scroller>
+    <!-- ===== El primer vistazo: la marca y las tres formas de entrar ===== -->
+    <section class="hero" id="hero">
+      <h1 class="brand-logo rise" style="--d: 0ms">
+        <img class="logo-light" src="../../common/brand/logo-on-light.png" alt="Ferrebress" width="812" height="208">
+        <img class="logo-dark" src="../../common/brand/logo-on-dark.png" alt="" aria-hidden="true" width="812" height="208">
+      </h1>
+      <p class="kicker rise" style="--d: 40ms">El sistema del mostrador</p>
+
+      <div class="card-head rise" style="--d: 80ms">
+        <h2 id="card-title">Iniciá sesión</h2>
+        <button type="button" class="help-q" data-help="#help-what" aria-label="Cómo se entra">?</button>
+      </div>
+      <p class="sub rise" style="--d: 110ms">Vendé en segundos, con precios <em>siempre al día.</em></p>
+
+      <!-- La sesión terminó (R3.5), o la entrada sin conexión no se confirmó (15 · R3.2). -->
+      <div class="notice warn" id="notice-ended" role="alert" hidden>
+        <i class="icon" data-icon="log-out"></i>
+        <p><strong id="notice-ended-title">Tu sesión venció</strong><span>Entrá de nuevo para seguir donde estabas.</span></p>
+      </div>
+
+      <!-- El lugar del botón de Google (R2.1): mide lo mismo que el botón. -->
+      <div class="g-slot rise" style="--d: 150ms" id="g-slot" data-g="idle">
+        <div class="g-thread" aria-hidden="true"><i></i><i></i></div>
+        <p class="g-msg g-slow" aria-live="polite">Conectando con Google…</p>
+        <p class="g-msg g-fail">Google no responde · <button type="button" id="g-retry">Reintentar</button></p>
+        <p class="g-msg g-off">Sin internet, Google no carga</p>
+        <button type="button" class="g-btn" id="google">
+          <span class="g-logo" aria-hidden="true"></span>
+          <span class="g-text">Continuar con Google</span>
+        </button>
+      </div>
+
+      <div class="or rise" style="--d: 180ms" aria-hidden="true"><span>o</span></div>
+
+      <button type="button" class="way finger rise" style="--d: 210ms" id="finger" data-off-when="offline limit">
+        <span class="way-ico"><i class="icon-xl" data-icon="fingerprint"></i></span>
+        <strong>Ingresar con huella</strong>
+        <small>Rápido y seguro</small>
+      </button>
+
+      <div class="or rise" style="--d: 240ms" aria-hidden="true"><span>o</span></div>
+
+      <button type="button" class="way scan rise" style="--d: 270ms" id="scan" data-off-when="offline offline-finger">
+        <span class="way-ico"><i class="icon-xl" data-icon="scan-qr"></i></span>
+        <strong>Escanear código QR</strong>
+        <small>Entrá en la compu con su código</small>
+      </button>
+
+      <!-- Aviso del lugar: no autorizada, sin conexión, intentos, Google vencido. -->
+      <div class="notice" id="notice" role="alert" hidden></div>
+
+      <a class="cue rise" style="--d: 320ms" href="#features"><span>Conocela</span><i class="icon-s" data-icon="chevron-down"></i></a>
+    </section>
+
+    <!-- ===== Lo que resuelve ===== -->
+    <section class="band" id="features" aria-labelledby="features-title">
+      <h2 class="band-title" id="features-title">Para el día a día</h2>
+      <ul class="rows">
+        <li><span class="tile"><i class="icon-l" data-icon="shopping-cart"></i></span><span><b>Vender en segundos</b><small>Buscá o escaneá, cobrá con cualquier medio y la factura sale sola.</small></span><button type="button" class="help-q" data-help="#help-sell" aria-label="Más sobre vender">?</button></li>
+        <li><span class="tile"><i class="icon-l" data-icon="tags"></i></span><span><b>Precios siempre al día</b><small>Llega la lista del proveedor y tus precios se recalculan con tu margen.</small></span><button type="button" class="help-q" data-help="#help-prices" aria-label="Más sobre los precios">?</button></li>
+        <li><span class="tile"><i class="icon-l" data-icon="chart-column"></i></span><span><b>Saber cómo va el negocio</b><small>El stock, qué hay que comprar, la caja y la ganancia del día.</small></span><button type="button" class="help-q" data-help="#help-biz" aria-label="Más sobre los números">?</button></li>
+      </ul>
+    </section>
+
+    <!-- ===== Por qué es distinta ===== -->
+    <section class="band" id="different" aria-labelledby="different-title">
+      <h2 class="band-title" id="different-title">Por qué es distinta</h2>
+      <ul class="rows">
+        <li><span class="tile"><i class="icon-l" data-icon="wifi-off"></i></span><span><b>Sigue vendiendo sin internet</b><small>Si se corta, el mostrador sigue atendiendo. Todo se manda solo cuando vuelve.</small></span><button type="button" class="help-q" data-help="#help-offline-sell" aria-label="Más sobre trabajar sin internet">?</button></li>
+        <li><span class="tile"><i class="icon-l" data-icon="monitor-smartphone"></i></span><span><b>El celular y la compu, juntos</b><small>Tu celular es el lector de códigos y la cámara de la compu. Para entrar, le apuntás al código.</small></span><button type="button" class="help-q" data-help="#help-duo" aria-label="Más sobre el celular y la compu">?</button></li>
+        <li><span class="tile"><i class="icon-l" data-icon="sparkles"></i></span><span><b>La IA lee cualquier lista</b><small>Subí la planilla del proveedor como venga: la aplicación la entiende sola.</small></span><button type="button" class="help-q" data-help="#help-ai" aria-label="Más sobre la lectura de listas">?</button></li>
+      </ul>
+    </section>
+
+    <!-- ===== El manual (como en la portada; R7.2 lo deja en Más: ver las notas) ===== -->
+    <section class="band band-cta" id="manual-band">
+      <button type="button" class="btn-hero" id="manual" data-manual><i class="icon" data-icon="book-open"></i>Ver el manual<span class="soon">Pronto</span></button>
+      <p class="foot">¿No tenés cuenta? Contactá a tu administrador.</p>
+    </section>
+  </main>
+
+  <!-- ===== Lo que se abre encima ===== -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- La ayuda «?»: una hoja con «Entendido» -->
+  <section class="layer sheet" id="help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="help-content" id="help-content"></div>
+    <button type="button" class="btn btn-soft" data-close>Entendido</button>
+  </section>
+
+  <!-- Google: elegir la cuenta (simulada) -->
+  <section class="layer sheet picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="picker-title" hidden>
+    <div class="grabber" aria-hidden="true"></div>
+    <p class="picker-brand"><span class="g-logo sm" aria-hidden="true"></span>Acceder con Google</p>
+    <h2 id="picker-title">Elegí una cuenta</h2>
+    <p class="picker-sub">para ir a <b>Ferrebress</b></p>
+    <ul class="accounts">
+      <li><button type="button" data-account="ok"><span class="av av-1">MF</span><span><b>Mostrador Ferretería</b><small>mostrador.ferreteria@gmail.com</small></span></button></li>
+      <li><button type="button" data-account="no"><span class="av av-2">CP</span><span><b>Cuenta de prueba</b><small>cuenta.prueba@gmail.com</small></span></button></li>
+    </ul>
+    <p class="picker-sim">Simulada: la primera cuenta está autorizada; la segunda, no.</p>
+    <button type="button" class="picker-cancel" data-close>Cancelar</button>
+  </section>
+
+  <!-- La huella la primera vez (R2.2), o para entrar a la computadora (R2.7) -->
+  <section class="layer sheet" id="sheet-offer" role="dialog" aria-modal="true" aria-labelledby="so-title" hidden>
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="step" data-step="ask">
+      <span class="sheet-icon action"><i class="icon-xl" data-icon="fingerprint"></i></span>
+      <h2 id="so-title">¿Entrar con la huella la próxima vez?</h2>
+      <p class="sheet-sub">Queda vinculado a <b>mostrador.ferreteria@gmail.com</b>.</p>
+      <button type="button" class="btn btn-primary" data-touch>Sí, usar la huella</button>
+      <button type="button" class="btn btn-plain" data-close>Ahora no</button>
+    </div>
+    <div class="step" data-step="ask-pc">
+      <span class="sheet-icon action"><i class="icon-xl" data-icon="fingerprint"></i></span>
+      <h2>¿Entrar con la huella la próxima vez?</h2>
+      <p class="sheet-sub">Para entrar a la computadora hace falta la huella de este celular.</p>
+      <button type="button" class="btn btn-primary" data-touch>Sí, usar la huella</button>
+      <button type="button" class="btn btn-plain" data-step-go="no-link">Ahora no</button>
+    </div>
+    <div class="step" data-step="no-link">
+      <span class="sheet-icon urgent"><i class="icon-xl" data-icon="monitor"></i></span>
+      <h2>La computadora no entró</h2>
+      <p class="sheet-sub">Sin la huella vinculada no se puede aprobar. En la computadora podés entrar con Google.</p>
+      <button type="button" class="btn btn-soft" data-close>Entendido</button>
+    </div>
+  </section>
+
+  <!-- Leyó el código de una computadora (R2.5). Sin paso de confirmar: la huella es la confirmación. -->
+  <section class="layer sheet" id="sheet-qr" role="dialog" aria-modal="true" aria-labelledby="sq-title" hidden>
+    <div class="grabber" aria-hidden="true"></div>
+    <div class="step" data-step="ask">
+      <span class="sheet-icon pine"><i class="icon-xl" data-icon="monitor"></i></span>
+      <h2 id="sq-title">¿Entrar en Chrome en Windows?</h2>
+      <p class="sheet-sub">Si no la tenés adelante, no pongas la huella.</p>
+      <button type="button" class="btn btn-primary" data-touch>Sí, entrar con la huella</button>
+      <button type="button" class="btn btn-plain" data-close>No soy yo, cancelar</button>
+    </div>
+    <div class="step" data-step="other-network">
+      <span class="sheet-icon urgent"><i class="icon-xl" data-icon="wifi"></i></span>
+      <h2>Para entrar a la computadora, conectá este celular al mismo Wi-Fi</h2>
+      <button type="button" class="btn btn-soft" data-close>Entendido</button>
+    </div>
+    <div class="step" data-step="expired">
+      <span class="sheet-icon urgent"><i class="icon-xl" data-icon="qr-code"></i></span>
+      <h2>Este código ya no sirve</h2>
+      <p class="sheet-sub">Leé el que muestra ahora la computadora.</p>
+      <button type="button" class="btn btn-primary" data-rescan>Escanear de nuevo</button>
+      <button type="button" class="btn btn-plain" data-close>Cerrar</button>
+    </div>
+    <div class="step" data-step="denied">
+      <span class="sheet-icon error"><i class="icon-xl" data-icon="ban"></i></span>
+      <h2>No se pudo entrar</h2>
+      <p class="sheet-sub">Esta cuenta (cuenta.prueba@gmail.com) no está autorizada. Pedile a un Administrador que agregue tu correo.</p>
+      <button type="button" class="btn btn-soft" data-close>Entendido</button>
+    </div>
+    <div class="step" data-step="limit">
+      <span class="sheet-icon urgent"><i class="icon-xl" data-icon="clock"></i></span>
+      <h2>Demasiados intentos</h2>
+      <p class="sheet-sub">Probá de nuevo en <b class="num" id="sheet-limit">0:45</b></p>
+      <button type="button" class="btn btn-soft" data-close>Entendido</button>
+    </div>
+  </section>
+
+  <!-- La cámara, leyendo el código (simulada). El botón atrás la cierra y vuelve a la entrada. -->
+  <section class="layer camera" id="camera" role="dialog" aria-modal="true" aria-label="Escanear el código" hidden>
+    <button type="button" class="camera-close" data-close aria-label="Cerrar"><i class="icon-l" data-icon="x"></i></button>
+    <div class="cam-ok">
+      <div class="camera-frame" aria-hidden="true"><i class="scanline"></i></div>
+      <p class="camera-tip">Apuntá al código de la computadora</p>
+    </div>
+    <div class="cam-error">
+      <span class="sheet-icon error"><i class="icon-xl" data-icon="camera-off"></i></span>
+      <p>No se pudo abrir la cámara. Podés leer el código con la cámara del celular.</p>
+      <button type="button" class="btn btn-soft" data-close>Volver</button>
+    </div>
+  </section>
+
+  <!-- Entrando (1b): reemplaza la entrada mientras se abre la sesión -->
+  <section class="layer entering" id="entering" role="status" aria-live="polite" hidden>
+    <img class="entering-logo logo-light" src="../../common/brand/logo-on-light.png" alt="Ferrebress" width="812" height="208">
+    <img class="entering-logo logo-dark" src="../../common/brand/logo-on-dark.png" alt="" aria-hidden="true" width="812" height="208">
+    <h2 id="entering-title">Conectando tu cuenta de Google</h2>
+    <p class="entering-sub" id="entering-sub">Ahora Ferrebress abre tu sesión.</p>
+    <div class="path" aria-hidden="true">
+      <span class="ball from" id="entering-from"></span>
+      <span class="link done"><i></i></span>
+      <span class="ball main"><span class="spin"></span><img src="../../common/brand/isotype.svg" alt=""></span>
+      <span class="link todo"><i class="runner"></i></span>
+      <span class="ball shop"><i class="icon-l" data-icon="store"></i></span>
+    </div>
+    <ol class="steps">
+      <li class="done"><span class="mark"><i class="icon-s" data-icon="check"></i></span><span><b id="entering-step">Cuenta de Google verificada</b></span></li>
+      <li class="now"><span class="mark"><i class="ring"></i></span><span><b>Abriendo tu sesión</b><small>Revisa que tu cuenta esté autorizada</small></span></li>
+    </ol>
+  </section>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+</div>
+
+<template id="help-what">
+  <h2 class="help-title" id="help-title">Iniciá sesión</h2>
+  <p class="help-body">Accedé a tu cuenta para gestionar precios, ventas y stock desde cualquier lugar.</p>
+  <ul class="help-points">
+    <li><i class="icon-s" data-icon="lock"></i><span><b>Sin contraseñas.</b> Entrás con tu cuenta de Google o con la huella de este celular.</span></li>
+    <li><i class="icon-s" data-icon="fingerprint"></i><span><b>La huella</b> se ofrece después de la primera vez con Google.</span></li>
+    <li><i class="icon-s" data-icon="scan-qr"></i><span><b>Escanear</b> lee el código de la computadora y la hace entrar con tu huella. Los dos, en el mismo Wi-Fi.</span></li>
+  </ul>
+</template>
+<template id="help-offline">
+  <h2 class="help-title" id="help-title">Sin conexión</h2>
+  <p class="help-body">Cuando vuelva la conexión, los botones se prenden solos.</p>
+</template>
+<template id="help-limit">
+  <h2 class="help-title" id="help-title">Demasiados intentos</h2>
+  <p class="help-body">Hay un límite de intentos por minuto en cada dispositivo, y por hora en cada cuenta. Pasado el tiempo, se puede volver a probar.</p>
+</template>
+<template id="help-offline-finger">
+  <h2 class="help-title" id="help-title">Entrar sin conexión</h2>
+  <p class="help-body">«Trabajar sin conexión» está prendido: la huella entra igual hasta esa hora. Google y escanear necesitan internet.</p>
+</template>
+<template id="help-sell">
+  <h2 class="help-title" id="help-title">Vender en segundos</h2>
+  <p class="help-body">Buscás por nombre o escaneás el código, y cobrás en efectivo, transferencia, tarjeta o cuenta corriente. La factura de ARCA, A o B, se emite sola al cobrar y nunca frena el mostrador.</p>
+</template>
+<template id="help-prices">
+  <h2 class="help-title" id="help-title">Precios siempre al día</h2>
+  <p class="help-body">Subís la lista del proveedor y cada costo nuevo pasa al precio con el margen de cada producto, el IVA y el redondeo que elijas.</p>
+</template>
+<template id="help-biz">
+  <h2 class="help-title" id="help-title">Saber cómo va el negocio</h2>
+  <p class="help-body">Lo que se vende baja del stock y lo que se recibe, sube. «Para comprar» junta lo que está por debajo del mínimo, la caja se cierra a ciegas y «Cómo va el negocio» muestra ventas, gastos y ganancia.</p>
+</template>
+<template id="help-offline-sell">
+  <h2 class="help-title" id="help-title">Sin internet, igual se vende</h2>
+  <p class="help-body">Con «Trabajar sin conexión» prendido, se vende, se cobra y se cierra la caja aunque no haya internet. Lo hecho queda guardado en el equipo y sale solo, en orden, apenas vuelve la conexión.</p>
+</template>
+<template id="help-duo">
+  <h2 class="help-title" id="help-title">El celular y la compu, juntos</h2>
+  <p class="help-body">Vinculás tu celular con la compu: lo que escaneás o fotografiás con el celular aparece en la compu. Y para entrar a la compu, apuntás el celular a su código y ponés la huella.</p>
+</template>
+<template id="help-ai">
+  <h2 class="help-title" id="help-title">La IA lee cualquier lista</h2>
+  <p class="help-body">Subís el Excel, el CSV o el PDF tal como lo manda el proveedor. Si es un formato nuevo, la aplicación arma sola cómo leerlo, comprueba lo que leyó y lo recuerda para la próxima.</p>
+</template>
+</body>
+</html>

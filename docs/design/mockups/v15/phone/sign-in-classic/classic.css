@@ -1,0 +1,135 @@
+/* =========================================================================
+   Entrar sobre la actual · celular · versión 1.5 (390 × 844, táctil)
+   La composición de la entrada aprobada del celular (../../../sign-in-phone-
+   dark/final/): la foto de la ferretería a pantalla completa con su velo, el
+   logo grande arriba, el lema, «Iniciá sesión» grande y, uno debajo del otro
+   con una «o» entre medio, Google (la píldora blanca), la huella (el círculo
+   lleno) y escanear (el círculo con borde). Con la piel de la 1.5: Kanit y
+   Manrope, la acción de la paleta, sombras suaves. En oscuro, el velo es del
+   tono hondo de la paleta, como la actual; en claro, el fondo de la paleta,
+   con la ferretería que se adivina detrás. Deslizando: lo que resuelve, por
+   qué es distinta y el manual. Pisa el armado de sign-in.css; las hojas, la
+   cámara, Google y Entrando son las mismas.
+   ========================================================================= */
+
+/* El tono hondo de la escena, por paleta (el velo en oscuro) */
+html { --scene-a: #2B1170; --scene-b: #120638; --scene-kick: #CDB8FF; --scene-hi: #1FC7D4; }
+html[data-palette="clay"]   { --scene-a: #4A2A16; --scene-b: #1C0F07; --scene-kick: #F5C9A6; --scene-hi: #F7892F; }
+html[data-palette="steel"]  { --scene-a: #1A3560; --scene-b: #08131F; --scene-kick: #A9C0FF; --scene-hi: #FFC21A; }
+html[data-palette="forest"] { --scene-a: #17493A; --scene-b: #071A12; --scene-kick: #A6D4BC; --scene-hi: #9AD14B; }
+
+.ph { background: var(--background); }
+.scene-photo { position: absolute; inset: 0; z-index: 0; background: url("shop.webp") 50% 50% / cover no-repeat; }
+.scene-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--background) 94%, transparent) 0%,
+    color-mix(in srgb, var(--background) 80%, transparent) 42%,
+    color-mix(in srgb, var(--background) 86%, transparent) 70%,
+    color-mix(in srgb, var(--background) 95%, transparent) 100%);
+}
+html[data-theme="dark"] .scene-photo::after {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--scene-b) 92%, transparent) 0%,
+    color-mix(in srgb, var(--scene-a) 48%, transparent) 45%,
+    color-mix(in srgb, var(--scene-b) 62%, transparent) 75%,
+    color-mix(in srgb, var(--scene-b) 92%, transparent) 100%);
+}
+
+.top { position: absolute; left: 0; right: 0; top: 0; z-index: 5; height: 64px; }
+html[data-theme="dark"] .theme-btn { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .16); color: #FFFFFF; }
+
+.scroll { padding: 0 22px 28px; scroll-behavior: smooth; }
+.scroll > :first-child { margin-top: 0; }
+
+/* ---------------- El primer vistazo ---------------- */
+.hero { min-height: 844px; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 72px 0 14px; }
+.hero, .hero > *, .band { flex-shrink: 0; }
+.brand-logo { margin: 0; }
+.brand-logo img { width: 232px; height: auto; }
+.logo-dark { display: none !important; }
+html[data-theme="dark"] .logo-light { display: none !important; }
+html[data-theme="dark"] .logo-dark { display: block !important; }
+.kicker { margin: 14px 0 0; font: 500 12px/1 var(--font-display); letter-spacing: .28em; text-transform: uppercase; color: var(--pine); }
+html[data-theme="dark"] .kicker { color: var(--scene-kick); }
+
+.card-head { margin: 46px 0 0; gap: 10px; }
+.card-head h2 { font: 600 40px/44px var(--font-display); letter-spacing: -.01em; color: var(--ink); }
+html[data-theme="dark"] .card-head h2 { color: #FFFFFF; }
+html[data-theme="dark"] .hero .help-q { background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .85); }
+.sub { margin: 10px 0 0; max-width: 300px; font-size: 17px; line-height: 24px; font-weight: 600; color: var(--text-2); }
+.sub em { font-style: normal; color: var(--pine); }
+html[data-theme="dark"] .sub { color: rgba(255, 255, 255, .78); }
+html[data-theme="dark"] .sub em { color: var(--scene-hi); }
+
+#notice-ended { width: 100%; margin: 18px 0 0; text-align: left; }
+
+.g-slot { width: 100%; height: 54px; margin-top: 34px; }
+.g-thread { top: 26px; }
+.g-msg { top: 31px; }
+.g-off, .g-fail { top: 18px; }
+.g-btn { font-size: 17px; box-shadow: var(--shadow-2); }
+html[data-theme="dark"] .g-btn { background: #FFFFFF; border-color: #FFFFFF; color: #1F1F1F; } /* sobre la foto oscura, la píldora blanca de la actual */
+html[data-theme="dark"] .g-msg { color: rgba(255, 255, 255, .8); }
+html[data-theme="dark"] .g-thread { background: rgba(255, 255, 255, .22); }
+html[data-theme="dark"] .g-thread i { background: #FFFFFF; }
+
+.or { width: 64%; margin: 18px 0 14px; }
+html[data-theme="dark"] .or { color: rgba(255, 255, 255, .7); }
+html[data-theme="dark"] .or::before, html[data-theme="dark"] .or::after { background: rgba(255, 255, 255, .22); }
+
+/* La huella (lleno, la acción) y escanear (con borde): un círculo de 72 y dos líneas */
+.way { padding: 4px 16px; }
+.way-ico { width: 74px; height: 74px; margin-bottom: 8px; }
+.way strong { font-size: 17px; line-height: 22px; }
+.way small { max-width: none; font-size: 14px; line-height: 19px; }
+.scan .way-ico { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+html[data-theme="dark"] .way strong { color: #FFFFFF; }
+html[data-theme="dark"] .way small { color: rgba(255, 255, 255, .72); }
+html[data-theme="dark"] .scan .way-ico { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .55); color: #FFFFFF; }
+
+.hero .notice { width: 100%; text-align: left; }
+
+.cue { margin-top: auto; padding-top: 18px; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--pine); font: 500 15px/1 var(--font-display); text-decoration: none; }
+.cue .icon-s { animation: cue 1.8s var(--ease) infinite; }
+@keyframes cue { 50% { transform: translateY(4px); } }
+html[data-theme="dark"] .cue { color: var(--scene-kick); }
+
+/* ---------------- Deslizando: tarjetas de vidrio sobre la foto ---------------- */
+.band { padding: 22px 0 6px; }
+.band-title { margin: 0 4px 12px; font: 600 22px/28px var(--font-display); color: var(--ink); }
+html[data-theme="dark"] .band-title { color: #FFFFFF; }
+.rows { list-style: none; margin: 0; padding: 6px 14px; border-radius: var(--radius-card); background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--border); box-shadow: var(--shadow-2); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.rows li { display: grid; grid-template-columns: 46px 1fr 26px; align-items: center; gap: 12px; padding: 12px 0; }
+.rows li + li { border-top: 1px solid var(--rule); }
+.rows .tile { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine); }
+.rows b { display: block; font: 500 16px/21px var(--font-display); color: var(--ink); }
+.rows small { display: block; margin-top: 2px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-2); }
+
+.band-cta { display: grid; justify-items: center; gap: 4px; padding-top: 26px; }
+.btn-hero {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 56px;
+  border-radius: var(--radius); background: var(--action); color: var(--on-action);
+  font: 600 18px/1 var(--font-display); box-shadow: var(--shadow-action), 0 12px 26px -14px color-mix(in srgb, var(--action) 90%, transparent);
+  transition: transform var(--time-micro) var(--ease);
+}
+.btn-hero:active { transform: translateY(1px); box-shadow: var(--shadow-press); }
+.btn-hero .soon { padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--on-action) 14%, transparent); font-size: 12px; font-weight: 500; }
+.btn-hero:disabled { background: var(--sunken); color: var(--text-3); box-shadow: none; }
+.foot { margin: 16px 0 0; font-size: 14px; color: var(--text-2); }
+html[data-theme="dark"] .foot { color: rgba(255, 255, 255, .7); }
+
+/* Entrando: la misma foto con su velo detrás */
+.entering { background: transparent; }
+.entering::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("shop.webp") 50% 50% / cover no-repeat; }
+.entering::after { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--background) 90%, transparent); }
+html[data-theme="dark"] .entering::after { background: linear-gradient(180deg, color-mix(in srgb, var(--scene-b) 94%, transparent), color-mix(in srgb, var(--scene-a) 80%, transparent)); }
+.entering { isolation: isolate; }
+html[data-theme="dark"] .entering h2 { color: #FFFFFF; }
+html[data-theme="dark"] .entering-sub { color: rgba(255, 255, 255, .75); }
+
+/* ---------------- La entrada en escena ---------------- */
+.rise { animation: rise 600ms var(--ease) both; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.way.rise.reading .way-ico { animation: pulse .7s var(--ease) infinite; }
+@media (prefers-reduced-motion: reduce) { .scroll { scroll-behavior: auto; } }

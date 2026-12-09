@@ -1,0 +1,166 @@
+/* =========================================================================
+   Entrar sobre la actual · computadora · versión 1.5
+   La composición de la entrada aprobada (../../../sign-in/adapted/): a la
+   izquierda la escena oscura con la marca, la promesa grande y lo que
+   resuelve; en el medio, la ferretería de fondo y el celular vendiendo; a la
+   derecha, sobre una forma clara, la tarjeta del QR y Google y, debajo, tres
+   sellos. Con la piel de la 1.5: Kanit y Manrope, radios grandes, sombras
+   suaves, la acción de la paleta y el modo claro u oscuro.
+   La escena oscura queda oscura en los dos modos (es lo que hace destacar a
+   la actual); su tono sale de la paleta. Pisa el armado de sign-in.css; las
+   piezas de la entrada (QR, Google, avisos, Entrando, ventana) son las mismas.
+   ========================================================================= */
+
+/* ---------------- El tono de la escena, por paleta ---------------- */
+html {
+  --scene-a: #2B1170; --scene-b: #150743;   /* Lavanda: violeta hondo */
+  --scene-kick: #CDB8FF; --scene-hi: #1FC7D4; --scene-tint: rgba(43, 17, 112, .42);
+}
+html[data-palette="clay"]   { --scene-a: #4A2A16; --scene-b: #21120A; --scene-kick: #F5C9A6; --scene-hi: #F7892F; --scene-tint: rgba(74, 42, 22, .42); }
+html[data-palette="steel"]  { --scene-a: #1A3560; --scene-b: #0A1628; --scene-kick: #A9C0FF; --scene-hi: #FFC21A; --scene-tint: rgba(26, 53, 96, .42); }
+html[data-palette="forest"] { --scene-a: #17493A; --scene-b: #0A2219; --scene-kick: #A6D4BC; --scene-hi: #9AD14B; --scene-tint: rgba(23, 73, 58, .42); }
+html[data-theme="dark"] { --scene-a: color-mix(in srgb, var(--scene-b) 70%, #000); }
+
+body { display: block; overflow: hidden; background: var(--background); }
+
+.scene { position: relative; width: 100%; height: 100vh; min-height: 640px; overflow: hidden; }
+
+/* La foto: la ferretería desenfocada, con un velo del tono de la paleta */
+.scene-photo { position: absolute; inset: 0; background: url("shop.webp") 40px 70% / 780px auto no-repeat, var(--scene-b); }
+.scene-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--scene-tint) 35%, transparent 62%); }
+html[data-theme="dark"] .scene-photo::after { background: linear-gradient(90deg, var(--scene-tint), rgba(0, 0, 0, .35)); }
+
+/* Las formas: la oscura a la izquierda; la clara (el fondo de la paleta) a la derecha */
+.scene-shapes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.deep-a { stop-color: var(--scene-a); }
+.deep-b { stop-color: var(--scene-b); }
+.shape-deep { fill: url(#deep); }
+.shape-deep-ring { fill: none; stroke: rgba(255, 255, 255, .05); stroke-width: 60; }
+.shape-light { fill: var(--background); }
+.shape-light-2 { fill: color-mix(in srgb, var(--background) 55%, transparent); }
+.shape-light-3 { fill: color-mix(in srgb, var(--pine) 7%, var(--background)); }
+html[data-theme="dark"] .shape-light-2 { fill: color-mix(in srgb, var(--background) 60%, transparent); }
+
+/* ---------------- A la izquierda: la marca ---------------- */
+.brand { position: absolute; z-index: 2; left: 72px; top: 50px; width: 440px; color: #FFFFFF; }
+.brand-logo { margin: 0; }
+.brand-logo img { height: 46px; width: auto; }
+.brand-kicker { margin: 30px 0 0; font: 500 13px/1 var(--font-display); letter-spacing: .3em; text-transform: uppercase; color: var(--scene-kick); }
+.brand-title { margin: 12px 0 0; font: 600 46px/1.06 var(--font-display); letter-spacing: -.01em; color: #FFFFFF; text-wrap: balance; }
+.brand-title em { font-style: normal; color: var(--scene-hi); }
+.brand-lead { margin: 14px 0 0; max-width: 380px; text-wrap: balance; font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, .72); }
+.brand-points { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
+.brand-points li { display: grid; grid-template-columns: 50px 300px 20px; align-items: center; gap: 14px; }
+.tile { width: 50px; height: 50px; flex: none; border-radius: 16px; display: grid; place-items: center; background: rgba(255, 255, 255, .09); color: var(--scene-hi); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); }
+.brand-points li > span:nth-child(2) { display: grid; gap: 2px; }
+.brand-points b { font: 500 17px/22px var(--font-display); color: #FFFFFF; }
+.brand-points small { font-size: 13.5px; line-height: 18px; font-weight: 600; color: rgba(255, 255, 255, .62); }
+.brand .help-q { background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .8); margin-left: 2px; }
+.brand .help-q:hover, .brand .help-q.is-open { background: rgba(255, 255, 255, .22); color: #FFFFFF; }
+
+/* «Ver el manual»: la acción de la paleta, radio 16 y el leve relieve abajo */
+.btn-manual {
+  position: relative; display: inline-flex; align-items: center; gap: 10px; height: 52px; margin-top: 26px; padding: 0 14px 0 18px;
+  border-radius: var(--radius); background: var(--action); color: var(--on-action);
+  font: 600 17px/1 var(--font-display); box-shadow: var(--shadow-action), 0 14px 30px -14px color-mix(in srgb, var(--action) 90%, transparent);
+  transition: transform var(--time-micro) var(--ease), opacity var(--time-micro) var(--ease);
+}
+.btn-manual:hover { transform: translateY(-1px); }
+.btn-manual:active { transform: translateY(1px); box-shadow: var(--shadow-press); }
+.btn-manual .soon { padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--on-action) 14%, transparent); font-size: 12px; font-weight: 500; }
+.btn-manual:disabled { background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .5); box-shadow: none; cursor: default; transform: none; }
+
+/* ---------------- En el medio: el celular vendiendo ---------------- */
+.phone-shot { position: absolute; z-index: 1; left: 488px; top: 244px; width: 236px; height: 470px; transform: rotate(7deg); transform-origin: 50% 100%; pointer-events: none; }
+.phone-body { width: 100%; height: 100%; padding: 9px; border-radius: 40px; background: linear-gradient(145deg, #3A3A44, #121216 40%, #26262E); box-shadow: 0 40px 60px -24px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .1) inset, -8px 14px 34px -10px rgba(0, 0, 0, .45); animation: phone-float 7s ease-in-out infinite; }
+@keyframes phone-float { 50% { transform: translateY(-8px); } }
+.phone-screen { position: relative; height: 100%; overflow: hidden; border-radius: 32px; padding: 26px 11px 0; background: var(--wash), var(--background); background-color: var(--background); color: var(--ink); font-size: 9px; }
+.notch { position: absolute; top: 7px; left: 50%; width: 70px; height: 16px; margin-left: -35px; border-radius: 10px; background: #0E0E12; }
+.ps-status { margin: 0; display: flex; align-items: center; gap: 4px; font: 500 8.5px/1 var(--font-display); color: var(--success-text); }
+.ps-status i { width: 5px; height: 5px; border-radius: 50%; background: var(--success); }
+.ps-head { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+.ps-head b { font: 600 19px/1 var(--font-display); }
+.ps-link { display: inline-flex; align-items: center; gap: 3px; padding: 4px 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--pine); font: 500 8.5px/1 var(--font-display); }
+.ps-link svg, .ps-search svg, .ps-nav svg, .ps-thumb svg { width: 11px; height: 11px; }
+.ps-tabs { display: flex; gap: 2px; margin-top: 9px; padding: 3px; border-radius: 999px; background: var(--sunken); }
+.ps-tabs span { flex: 1; text-align: center; padding: 5px 0; border-radius: 999px; font: 500 9px/1 var(--font-display); color: var(--text-2); }
+.ps-tabs .on { background: var(--selected); color: var(--on-selected); }
+.ps-search { display: flex; align-items: center; gap: 5px; margin-top: 8px; height: 28px; padding: 0 4px 0 9px; border-radius: 12px; background: var(--sunken); color: var(--text-2); font-weight: 600; box-shadow: var(--shadow-field); }
+.ps-scan { margin-left: auto; width: 21px; height: 21px; border-radius: 8px; display: grid; place-items: center; background: var(--pine); color: var(--on-pine); }
+.ps-label { display: flex; justify-content: space-between; margin: 10px 0 5px; font: 500 8.5px/1 var(--font-display); color: var(--text-2); }
+.ps-item { display: flex; align-items: center; gap: 7px; padding: 7px; margin-bottom: 5px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-1); }
+.ps-thumb { width: 24px; height: 24px; flex: none; border-radius: 8px; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine); }
+.ps-name { flex: 1; min-width: 0; }
+.ps-name b { display: block; font: 500 9.5px/1.2 var(--font-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ps-name small { font-size: 8px; color: var(--text-3); font-weight: 600; }
+.ps-item em { font: 600 11px/1 var(--font-display); font-style: normal; white-space: nowrap; }
+.ps-pay { display: flex; gap: 4px; margin: 9px 0 8px; }
+.pm { flex: 1; text-align: center; padding: 5px 0; border-radius: 8px; font: 500 8.5px/1 var(--font-display); }
+.pm-cash { background: var(--cash-soft); color: var(--cash); box-shadow: inset 0 0 0 1.5px var(--cash); }
+.pm-transfer { background: var(--transfer-soft); color: var(--transfer); }
+.pm-card { background: var(--card-soft); color: var(--card); }
+.ps-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 9px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-2); }
+.ps-foot small { display: block; font-size: 8px; font-weight: 600; color: var(--text-3); }
+.ps-foot b { display: block; font: 600 18px/1 var(--font-display); }
+.ps-cobrar { padding: 9px 16px; border-radius: 12px; background: var(--action); color: var(--on-action); font: 600 12px/1 var(--font-display); box-shadow: var(--shadow-action); }
+.ps-nav { position: absolute; left: 0; right: 0; bottom: 0; display: flex; padding: 7px 6px 12px; background: var(--surface); border-top: 1px solid var(--border); }
+.ps-nav span { flex: 1; display: grid; justify-items: center; gap: 2px; font: 500 7.5px/1 var(--font-display); color: var(--text-3); }
+.ps-nav .on { color: var(--pine); }
+
+/* ---------------- Arriba a la derecha ---------------- */
+.top-right { position: absolute; z-index: 3; top: 22px; right: 40px; display: flex; align-items: center; gap: 10px; }
+.status { box-shadow: var(--shadow-1); }
+
+/* ---------------- A la derecha: la tarjeta y los sellos ---------------- */
+.right { position: absolute; z-index: 2; top: 80px; right: 40px; width: 532px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.card { width: 100%; min-height: 0; padding: 28px 30px 18px; box-shadow: var(--shadow-3); }
+.view-entering { min-height: 492px; }
+.card-head { justify-content: flex-start; }
+.card-head h2 { margin: 0; font: 600 25px/30px var(--font-display); color: var(--ink); }
+.fast { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--action-soft); color: var(--action-text); font: 500 13px/1 var(--font-display); }
+.view-entering .card-head { justify-content: center; }
+.view-entering .entering-sub { text-align: center; }
+
+.qr-block { display: flex; align-items: center; gap: 26px; margin-top: 22px; }
+.qr-wrap { margin: 0; flex: none; gap: 6px; }
+.qr { width: 220px; height: 220px; padding: 13px; border-radius: 24px; }
+.qr-logo { width: 38px; height: 38px; margin: -19px; }
+.qr-read, .qr-off { border-radius: 24px; }
+.qr-bar { width: 140px; margin-top: 6px; }
+.how { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.how li { display: flex; gap: 12px; align-items: flex-start; }
+.how .n { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine); font: 600 14px/1 var(--font-display); }
+.how b { display: block; font: 500 15px/20px var(--font-display); color: var(--ink); }
+.how small { display: block; margin-top: 2px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-2); }
+body[data-net="offline"] .how { opacity: .45; }
+
+.or { margin: 20px 0 16px; }
+.g-slot { max-width: none; height: 46px; }
+.g-thread { top: 22px; }
+.g-off, .g-fail { top: 14px; }
+.g-btn { font-size: 15px; }
+.card-foot { padding-top: 16px; }
+
+/* Los sellos: tres, con una raya entre ellos, chicos y en el color secundario */
+.seals { list-style: none; margin: 4px 0 0; padding: 0; display: flex; }
+.seals li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0 26px; text-align: center; font: 500 14px/18px var(--font-display); color: var(--text-2); }
+.seals li + li { border-left: 1px solid var(--border-strong); }
+.seals .icon-l { color: var(--pine); }
+.seals .help-q { position: absolute; top: -4px; right: 6px; }
+
+/* ---------------- La entrada en escena ---------------- */
+.rise { animation: rise 620ms var(--ease) both; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+.phone-shot { animation: phone-in 800ms 160ms var(--ease) both; }
+@keyframes phone-in { from { opacity: 0; transform: rotate(12deg) translateY(30px); } }
+
+/* La tostada, sobre la tarjeta */
+.toast { left: auto; right: 146px; bottom: 40px; margin: 0; }
+
+/* Ventanas más bajas: todo un poco más compacto */
+@media (max-height: 720px) {
+  .brand { top: 34px; }
+  .brand-title { font-size: 40px; }
+  .brand-points { gap: 10px; margin-top: 18px; }
+  .right { top: 70px; }
+}
