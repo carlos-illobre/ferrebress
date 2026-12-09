@@ -618,7 +618,10 @@ ayuda y la ventana.
    - las negativas al aprobar con la cuenta regresiva (R2.5);
    - la cámara que no abre (R2.5).
 
-#### La entrada como portada
+#### La entrada como portada (no elegida)
+
+Esta versión quedó en `desktop/sign-in-landing/` y `phone/sign-in-landing/`, para comparar. Carlos eligió
+«La entrada sobre la actual», porque la actual se destaca más que una portada toda clara.
 
 Carlos pidió que la entrada tenga un carácter distinto al resto: es la puerta y la vidriera, «una
 mini landing page» que haga que otras ferreterías quieran probarla, con la portada de PancakeSwap
@@ -758,11 +761,11 @@ Excel, CSV y PDF (08). No hay cifras de clientes ni de ventas: la aplicación to
    «?» con el detalle de cada promesa.
    - **Propuesta:** que la fila 1 diga «ver lo que resuelve y por qué es distinta, con su "?"».
 
-#### La entrada sobre la actual
+#### La entrada sobre la actual (la elegida)
 
-`desktop/sign-in-classic/` y `phone/sign-in-classic/`: la entrada aprobada
+`desktop/sign-in/` y `phone/sign-in/`, aprobada por Carlos: la entrada aprobada antes
 (`../sign-in/adapted/` en la computadora y `../sign-in-phone-dark/final/` en el celular) vestida con
-la piel de la 1.5, para compararla con la portada. Mismo contenido que la portada (las tres técnicas,
+la piel de la 1.5. Mismo contenido que la portada (las tres técnicas,
 las tres funcionalidades y «Ver el manual»), los mismos estados y el mismo `sign-in.js`.
 
 ##### Por qué se destaca más la actual

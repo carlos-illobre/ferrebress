@@ -1781,19 +1781,19 @@
    ]
   },
   {
-   "id": "v15-sign-in-classic",
-   "title": "Entrar (sobre la actual)",
+   "id": "v15-sign-in-landing",
+   "title": "Entrar (como portada, no elegida)",
    "module": "Versión 1.5 · 01 · Entrar",
    "variants": [
     {
      "device": "desktop",
      "name": "Versión 1.5",
-     "path": "mockups/v15/desktop/sign-in-classic/index.html"
+     "path": "mockups/v15/desktop/sign-in-landing/index.html"
     },
     {
      "device": "phone",
      "name": "Versión 1.5",
-     "path": "mockups/v15/phone/sign-in-classic/index.html"
+     "path": "mockups/v15/phone/sign-in-landing/index.html"
     }
    ]
   },
