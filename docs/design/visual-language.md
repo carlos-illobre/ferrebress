@@ -10,7 +10,10 @@ de diseño de abajo), `icons.js` y `icons/`, las fuentes, las fotos de producto,
 `desktop-frame.html` / `phone-frame.html` (el marco de la aplicación) y `brand/`, el único juego
 del logotipo para todas las pantallas: `logo-on-light.png` (sobre fondo claro),
 `logo-on-dark.png` (sobre fondo oscuro), con «errebress» pegado a la F para que se lea como una
-sola palabra, e `isotype.svg` (la F sola, para el menú minimizado y el centro del QR).
+sola palabra, e `isotype.svg` (la F sola, para el menú minimizado y el centro del QR). Es el
+logo de la marca y no cambia con la paleta; las propuestas que no se eligieron están en
+[`mockups/v15/logo/`](mockups/v15/logo/index.html), con lo que se pidió de un logo en las
+[notas de la versión 1.5](mockups/v15/design-notes.md).
 
 El ambiente de pruebas se distingue con una cinta de obra amarilla y negra y un cartel (00 · R10.2), que no siguen este lenguaje y
 solo aparecen en pruebas.

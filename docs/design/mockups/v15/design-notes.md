@@ -304,30 +304,37 @@ como texto, en claro) se ajustó. Quedan por debajo, a propósito, la letra de l
 el avatar de una persona dada de baja; y, por un pelo, el stock de un renglón abierto de Catálogo
 (4,4:1) y el avatar de «Otros» en la cinta (4,0:1).
 
-### El logo (en prueba, Carlos todavía no eligió)
+### El logo: queda el actual
 
-La hoja [`logo/`](logo/index.html) pone el logo actual junto a las propuestas, en el menú, la
-entrada, la pestaña, el ícono de la aplicación y el ticket. Hasta que Carlos elija, las pantallas
-siguen con el actual.
+El logo de Ferrebress es el actual: la «F» con caña de tornillo y su barra naranja, con «errebress»
+pegado, en verde y naranja (`../../common/brand/`). Carlos lo eligió frente a todas las propuestas:
+ya dice ferretería, no usa azul (lo que lo separa de Facebook) y es el que conocen.
 
-Lo que Carlos pidió del logo, que vale para cualquier propuesta:
+Las propuestas no elegidas se guardan, para volver a ellas si cambia de opinión, en la hoja
+[`logo/`](logo/index.html), que las pone junto al actual en el menú, la entrada, la pestaña, el
+ícono de la aplicación y el ticket, con sus SVG (clara, oscura y de una tinta):
+
+- **Taladro realista** (`logo/real-*`): la F es un taladro que taladra hacia abajo; el palo es el
+  cuerpo con el mandril y la mecha, la barra de arriba la empuñadura y la del medio la empuñadura
+  auxiliar naranja. Con una versión plana para la pestaña.
+- **Pixel art** (`logo/pixel-*`): la misma F taladro en una grilla de 16 × 16, nítida a 16, 32 y
+  64 px; la grilla solo en el símbolo y el nombre en Kanit.
+- Al pie de la hoja, las anteriores: la etiqueta con la tuerca (`free-*`), la F tornillo fuera del
+  bloque (`base-*`), el tornillo con tilde (`free2-*`), la F taladro de línea y de bloques
+  (`drill-*`, `drill-b-*`) y el taladro a batería al lado del nombre.
+
+Lo que Carlos pidió de un logo, por si se retoma:
 
 - **El nombre no cambia:** Ferrebress.
 - **Distinto de Facebook:** nada de una letra clara calada en un bloque de color redondeado, y sin
-  azul (los colores del actual, verde y naranja, ya lo separan).
+  azul.
 - **Dice ferretería a primera vista:** una herramienta que se reconoce. Una etiqueta de precio sola,
   o un símbolo que no llama la atención o no es original, no alcanza.
 - **Colores fijos de marca, iguales en todas las paletas,** porque se va a registrar como marca:
   solo una variante clara y una oscura, más una de una tinta para el ticket. No toma la paleta.
-- **La F es un taladro que taladra hacia abajo:** el palo de la F, el trazo más largo, es el cuerpo
-  con el mandril y la mecha apuntando al piso; la barra de arriba, la mayor, es la empuñadura; la del
-  medio, la empuñadura auxiliar naranja. El nombre sigue como «F» + «errebress».
-- **En el pixel art, la grilla va solo en el símbolo:** el nombre va en Kanit, como en las demás.
-
-Las dos propuestas en juego son el **taladro realista** (`logo/real-*`, con una versión plana para
-la pestaña) y el **pixel art** (`logo/pixel-*`, en una grilla de 16 × 16, nítido a 16, 32 y 64 px).
-Las descartadas quedan al pie de la hoja: la etiqueta con la tuerca, la F tornillo fuera del bloque,
-el tornillo con tilde y la F taladro de línea y de bloques.
+- **Si la F es un taladro, taladra hacia abajo:** el trazo más largo es el cuerpo con la mecha y la
+  barra de arriba, la empuñadura.
+- **En el pixel art, la grilla va solo en el símbolo.**
 
 ### Piezas (en `common/index.html` y `common/phone.html`)
 
