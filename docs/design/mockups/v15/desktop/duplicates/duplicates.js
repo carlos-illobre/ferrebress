@@ -232,8 +232,6 @@
 
   /* ---------------- Eventos ---------------- */
   document.addEventListener("fb:ready", function () {
-    // 1.5: con la letra ya cargada, la píldora de la pestaña elegida se vuelve a medir (el número la ensancha)
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var t = document.querySelector(".tabs .tab.is-active"), k = document.querySelector(".tabs .tab-ink"); if (t && k) { k.style.width = t.offsetWidth + "px"; k.style.transform = "translateX(" + t.offsetLeft + "px)"; } });
     FB = window.FB; $ = FB.$; $$ = FB.$$;
     if (!FB.can("mergeProducts")) return; // sin «Unir productos» el marco muestra que no tiene permiso (R16.1)
     list = FB.list($(".dup-list"), { rows: ".dup-row", onEnter: function (el) { select(el.dataset.id); } });

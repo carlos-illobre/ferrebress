@@ -64,7 +64,7 @@
 
 /* El negocio */
 .biz { display: grid; gap: 14px; padding: 14px 16px 16px; }
-.logo-box { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--border); display: grid; place-items: center; background: #fff; color: var(--text-3); }
+.logo-box { width: 56px; height: 56px; border-radius: 14px; border: 1px solid var(--border); display: grid; place-items: center; background: var(--surface); color: var(--text-3); }
 .logo-box img { width: 36px; height: 36px; }
 
 /* Filas de las pantallas que salen de Administración */

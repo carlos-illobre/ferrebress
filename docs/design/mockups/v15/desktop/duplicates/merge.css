@@ -7,7 +7,7 @@
 .mg-card .top { display: flex; gap: 12px; align-items: flex-start; }
 .mg-card .top .grow { flex: 1; min-width: 0; }
 .mg-card .role { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 800; background: var(--sunken); color: var(--text-2); }
-.mg-card.is-main .role { background: var(--pine); color: #fff; }
+.mg-card.is-main .role { background: var(--pine); color: var(--on-pine); }
 .mg-card .desc { font-weight: 800; font-size: 16px; line-height: 21px; overflow-wrap: anywhere; }
 .mg-rows { display: grid; gap: 0; }
 .mg-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 19px; padding: 2px 6px; border-radius: 6px; }

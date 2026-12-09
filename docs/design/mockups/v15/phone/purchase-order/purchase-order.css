@@ -20,7 +20,7 @@
 .po-cost b { font-size: 18px; white-space: nowrap; }
 .po-foot { display: flex; gap: 6px; align-items: flex-start; margin: 0 4px; }
 .tile.sm { width: 30px; height: 30px; border-radius: 9px; }
-.po-pdf { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 13px; display: grid; gap: 6px; box-shadow: var(--shadow-1); }
+.po-pdf { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 13px; display: grid; gap: 6px; box-shadow: var(--shadow-1); }
 .po-pdf > div:first-child { display: grid; }
 .po-pdf table { width: 100%; border-collapse: collapse; margin-top: 6px; }
 .po-pdf th, .po-pdf td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--border); vertical-align: top; }

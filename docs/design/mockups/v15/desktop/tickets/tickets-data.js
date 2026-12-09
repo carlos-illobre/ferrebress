@@ -58,13 +58,11 @@
     // arma las pestañas sin número: se lo suma acá, sin tocar el kit.
     tabCounts: function (FB) {
       var nNew = T.filter(function (t) { return t.state === "new" && !t.mergedInto; }).length + T.filter(function (t) { return t.unread; }).length;
+      // los números de las pestañas, con el kit: FB.setCount los pone y vuelve a medir la píldora
       [["all-tickets", nNew], ["unreported-errors", UNREPORTED.length]].forEach(function (p) {
         var a = document.querySelector('.tabs .tab[data-go="' + p[0] + '"]');
-        if (a && p[1] && !a.querySelector(".count")) a.insertAdjacentHTML("beforeend", ' <span class="count">' + p[1] + "</span>");
+        if (a && p[1] && !a.querySelector(".count")) window.FB.setCount(p[0], p[1]);
       });
-      // 1.5: sumar los números ensancha las pestañas; la píldora de la elegida se vuelve a poner en su lugar
-      function ink() { var t = document.querySelector(".tabs .tab.is-active"), k = document.querySelector(".tabs .tab-ink"); if (t && k) { k.style.width = t.offsetWidth + "px"; k.style.transform = "translateX(" + t.offsetLeft + "px)"; } }
-      ink(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(ink);
     }
   };
 })();

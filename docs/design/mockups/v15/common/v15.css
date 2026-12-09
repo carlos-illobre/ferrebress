@@ -7,6 +7,7 @@
    Cómo se usa cada pieza: ../design-notes.md. Todas a la vista: index.html.
    ========================================================================= */
 @import url("palette.css");
+@import url("theme-dark.css");
 
 :root { --sidebar: 232px; --sidebar-collapsed: 72px; }
 
@@ -554,9 +555,9 @@ a, .link { color: var(--pine); }
 .btn-plain { background: transparent; color: var(--text-2); box-shadow: none; border-color: transparent; }
 .btn-plain:hover { background: var(--sunken); color: var(--pine); }
 .btn-danger { background: var(--error-soft); color: var(--error-text); box-shadow: none; }
-.btn-danger:hover { background: #FBD9EA; }
+.btn-danger:hover { background: var(--error-soft); filter: brightness(.97); }
 .btn-danger.strong { background: var(--error); border-color: transparent; color: #fff; box-shadow: var(--shadow-action); }
-.btn[disabled], .btn.is-disabled { opacity: 1; background: var(--sunken); color: #BDB6D4; border-color: transparent; box-shadow: none; }
+.btn[disabled], .btn.is-disabled { opacity: 1; background: var(--sunken); color: var(--disabled-text, #BDB6D4); border-color: transparent; box-shadow: none; }
 
 /* Pastillas y contadores */
 .pill { font-weight: 500; font-size: 13px; letter-spacing: .01em; }
@@ -565,10 +566,10 @@ a, .link { color: var(--pine); }
 .soon { font-family: var(--font-display); font-weight: 500; }
 .chip { border-color: var(--border); color: var(--text-2); font-weight: 500; background: var(--surface); }
 .chip:hover { color: var(--pine); }
-.chip.is-selected { background: var(--text-2); border-color: var(--text-2); color: #fff; }
+.chip.is-selected { background: var(--selected); border-color: var(--selected); color: var(--on-selected); }
 .segmented { background: var(--sunken); border: 1px solid var(--border-strong); border-radius: var(--radius); padding: 3px; }
 .segmented > button { border-radius: 12px; color: var(--pine); font-weight: 500; }
-.segmented > button.is-selected { background: var(--text-2); color: #fff; box-shadow: none; }
+.segmented > button.is-selected { background: var(--selected); color: var(--on-selected); box-shadow: none; }
 
 /* Campos: fondo lavanda, hundidos, con el foco violeta */
 .input, .select, .textarea, .input-group, .search, .qty {
@@ -601,7 +602,7 @@ a, .link { color: var(--pine); }
 /* Tablas: la grilla de la 1, más aire y el encabezado chico en mayúsculas */
 .table-wrap { border-radius: var(--radius-card); border-color: var(--border); }
 .table th { font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); padding: 12px var(--s4); }
-.table td { padding: 12px var(--s4); border-bottom-color: #F1EEF5; }
+.table td { padding: 12px var(--s4); border-bottom-color: var(--rule); }
 .table tbody tr:hover { background: var(--surface-hover); }
 .table tbody tr.is-open { background: var(--pine-soft); }
 .is-marked { outline-color: var(--pine) !important; box-shadow: 0 0 0 4px rgba(118, 69, 217, .14) !important; }
@@ -624,8 +625,8 @@ a, .link { color: var(--pine); }
 .menu-item { border-radius: 12px; }
 .menu-item:hover { background: var(--sunken); }
 .menu-item .icon { color: var(--text-2); }
-.toast { background: var(--ink); border-radius: 18px; font-weight: 500; }
-.tip { background: var(--ink); border-radius: 10px; font-family: var(--font-display); font-weight: 500; }
+.toast { background: var(--float); color: var(--on-float); border-radius: 18px; font-weight: 500; }
+.tip { background: var(--float); color: var(--on-float); border-radius: 10px; font-family: var(--font-display); font-weight: 500; }
 .close-x { border-radius: 12px; color: var(--text-2); }
 .blocker { background: rgba(245, 242, 252, .86); }
 
@@ -654,11 +655,11 @@ a, .link { color: var(--pine); }
 }
 .tab { z-index: 1; height: 36px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--pine); transition: color var(--time) var(--ease); }
 .tab:hover { color: var(--pine-2); background: rgba(255, 255, 255, .55); }
-.tab.is-active { color: #fff; font-weight: 500; }
-.tab.is-active:hover { background: transparent; color: #fff; }
+.tab.is-active { color: var(--on-selected); font-weight: 500; }
+.tab.is-active:hover { background: transparent; color: var(--on-selected); }
 .tab .count { min-width: 20px; height: 20px; font-size: 12px; }
-.tab.is-active .count { background: rgba(255, 255, 255, .25); color: #fff; }
-.tab-ink { z-index: 0; top: 4px; bottom: 4px; left: 0; height: auto; border-radius: 12px; background: var(--text-2); box-shadow: inset 0 -1px 0 rgba(14, 14, 44, .2); }
+.tab.is-active .count { background: rgba(255, 255, 255, .25); color: var(--on-selected); }
+.tab-ink { z-index: 0; top: 4px; bottom: 4px; left: 0; height: auto; border-radius: 12px; background: var(--selected); box-shadow: inset 0 -1px 0 rgba(14, 14, 44, .2); }
 .screen { padding: var(--s5) var(--s8) var(--s5); }
 .offline-banner { border-radius: var(--radius); background: var(--sunken-2); margin: 12px var(--s8) 0; }
 
@@ -700,7 +701,7 @@ a, .link { color: var(--pine); }
 .disclosure-body { padding: 6px 0 0; }
 
 /* Los estados de la maqueta: violeta muy oscuro, no es parte del diseño */
-.mock-states-tab { background: var(--ink); border-radius: 0 10px 10px 0; font-family: var(--font-display); font-weight: 500; }
+.mock-states-tab { background: #1E0A47; border-radius: 0 10px 10px 0; font-family: var(--font-display); font-weight: 500; }
 .mock-states { background: #1E0A47; border-radius: 18px; }
 .mock-states select { background: #34205F; }
 
@@ -711,6 +712,123 @@ a, .link { color: var(--pine); }
 .soon-card h2 { margin: 6px 0 0; font: 600 24px/30px var(--font-display); }
 .soon-card p { margin: 0; color: var(--text-2); font-size: 14px; }
 
+
+
+/* =========================================================================
+   1.5 · EL CIERRE DEL KIT
+   El sol y la luna, la luz de la conexión, «Sin permiso» y las piezas que
+   repetían las pantallas. Cómo se usa cada una: ../design-notes.md.
+   ========================================================================= */
+
+/* El sol y la luna (00 · R11.2): un círculo de 40 px en el menú, también minimizado */
+.theme-btn { position: relative; width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); color: var(--pine); box-shadow: var(--shadow-press); transition: transform var(--time-micro) var(--ease); }
+.theme-btn:hover { background: var(--surface-hover); }
+.theme-btn:active { transform: scale(.92); }
+.theme-ico { position: absolute; inset: 0; display: grid; place-items: center; transition: transform 320ms var(--spring), opacity 200ms var(--ease); }
+.theme-ico.sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+html[data-theme="dark"] .theme-ico.sun { opacity: 1; transform: none; }
+html[data-theme="dark"] .theme-ico.moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+.theme-btn .key { position: absolute; right: -6px; top: -6px; }
+.brand .theme-btn { margin-left: auto; }
+.brand .collapse { margin-left: 0; }
+.brand .logo-dark { display: none; }
+html[data-theme="dark"] .brand .logo-light { display: none; }
+html[data-theme="dark"] .brand .logo-dark { display: block; }
+.app.is-collapsed .brand .logo-dark { display: none; }
+.app.is-collapsed .brand .theme-btn { margin: 0; }
+
+/* La luz de la conexión (00 · R4.1): solo la luz; la tarjeta, arriba, al tocarla o sola si hay algo pendiente */
+.foot-row { display: flex; align-items: center; gap: 4px; }
+.foot-row .person { flex: 1; min-width: 0; }
+.conn-light { position: relative; height: 36px; flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 0 8px 0 12px; border-radius: 999px; color: var(--text-3); font: 500 12px/1 var(--font-display); }
+.conn-light:hover, .conn-light.is-open { background: var(--sunken); color: var(--text-2); }
+.conn-light .dot { width: 10px; height: 10px; box-shadow: 0 0 0 3px var(--surface); }
+.conn-light .light-txt { display: none; }
+.conn-light.is-red { color: var(--error-text); }
+.conn-light .key { position: absolute; right: -4px; top: -6px; }
+.status-card.card-in { animation: card-in var(--time) var(--ease) both; }
+@keyframes card-in { from { opacity: 0; transform: translateY(8px); } }
+.app.is-collapsed .foot-row { flex-direction: column; }
+.app.is-collapsed .conn-light { width: 44px; justify-content: center; padding: 0; }
+.app.is-collapsed .conn-light .icon-s { display: none; }
+
+/* Sin permiso (02 · R7.7): qué falta y las dos salidas; quién lo tiene, en un desplegable */
+.no-permission { max-width: 640px; grid-template-columns: 80px 1fr; padding: var(--s6) var(--s8) var(--s6) var(--s6); }
+.no-permission .door { width: 80px; height: 80px; border-radius: 22px; background: var(--pine-soft); color: var(--pine); }
+.np-body { display: grid; gap: 10px; align-content: start; }
+.np-body h2 { margin: 0; }
+.np-acts { display: flex; gap: 8px; margin-top: 6px; }
+.np-who > summary { padding-left: 0; }
+.np-who .who { margin: 4px 0 0; padding: 12px 14px; border-radius: 16px; background: var(--sunken); }
+.np-who .who dt { width: 130px; }
+
+/* La pastilla con número que filtra: <button class="stat-pill urgent" aria-pressed="true">ícono · nombre · <b class="n">3</b></button>.
+   El número va en el tono de lo que cuenta; la elegida lleva el anillo violeta. La que vale cero no se muestra. */
+.stat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-pill { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
+  font: 500 14px/1 var(--font-display); color: var(--text-2); box-shadow: var(--shadow-press); white-space: nowrap; transition: transform var(--time-micro) var(--ease); }
+.stat-pill:active { transform: translateY(1px); }
+.stat-pill .n { font-weight: 600; color: var(--ink); }
+.stat-pill.urgent .n { color: var(--urgent-text); } .stat-pill.error .n { color: var(--error-text); } .stat-pill.success .n { color: var(--success-text); }
+.stat-pill.is-selected, .stat-pill[aria-pressed="true"] { outline: 2px solid var(--pine); outline-offset: 1px; color: var(--ink); }
+
+/* El buscador grande con «Escanear» al lado: <div class="search-top"><label class="search lg">…</label><button class="btn btn-soft scan-btn">…</button></div> */
+.search-top { display: flex; gap: 10px; align-items: center; }
+.search-top .search { flex: 1 1 480px; min-width: 360px; max-width: 720px; }
+.search-top .scan-btn { height: 60px; border-radius: 20px; padding: 0 20px; }
+
+/* El desplegable dentro de una tarjeta: abierto ocupa todo el ancho; el resumen lleva el valor a la vista (.sum-val) */
+.disclosure.in-card { border-top: 1px solid var(--border); margin: 0 calc(-1 * var(--s5)); padding: 4px var(--s5) 0; }
+.disclosure.in-card > summary { display: flex; width: 100%; min-height: 44px; padding: 0 6px; }
+.disclosure .sum-val { margin-left: auto; padding-left: 12px; font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62%; }
+.disclosure.in-card > summary::after { margin-left: 8px; }
+
+/* La fila que lleva a otra pantalla: <button class="go-row" data-go="id">ícono · título y una línea chica · chevrón</button> */
+.go-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 16px; border-radius: 16px; background: var(--sunken); text-align: left; color: var(--ink); transition: transform var(--time-micro) var(--ease); }
+.go-row:hover { background: var(--pine-soft); }
+.go-row:active { transform: scale(.98); }
+.go-row > .icon { color: var(--pine); }
+.go-row .grow { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.go-row .grow small { font-size: 13px; color: var(--text-2); font-weight: 600; }
+
+/* El número grande de un resumen: <div class="hero"><span class="hero-label">Se debe <button class="help-q">?</button></span><span class="hero-n">$ 1.234.000</span><span class="quiet">…</span></div> */
+.hero { display: grid; gap: 2px; align-content: start; }
+.hero-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 650; color: var(--text-2); }
+.hero-n { font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 44px; color: var(--ink); letter-spacing: -.01em; }
+.hero-n.sm { font-size: 30px; line-height: 34px; }
+
+/* El encabezado de un grupo, chico y en mayúsculas */
+.group-head { font: 500 12px/16px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin: 0 0 6px; }
+
+/* =========================================================================
+   1.5 · EL MODO OSCURO de las piezas del kit (la paleta está en theme-dark.css)
+   ========================================================================= */
+html[data-theme="dark"] { --disabled-text: #7D7596; }
+html[data-theme="dark"] .stat.success .ico, html[data-theme="dark"] .stat.urgent .ico, html[data-theme="dark"] .stat.error .ico { background: var(--surface); }
+html[data-theme="dark"] .skeleton::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent); }
+html[data-theme="dark"] .backdrop { background: rgba(0, 0, 0, .6); }
+html[data-theme="dark"] .blocker { background: rgba(8, 6, 11, .86); }
+html[data-theme="dark"] .toast { border: 1px solid var(--border-strong); }
+html[data-theme="dark"] .toast .ok svg { stroke: var(--on-action); }
+html[data-theme="dark"] .tab:hover { background: rgba(255, 255, 255, .06); }
+html[data-theme="dark"] .tab-ink, html[data-theme="dark"] .ph-tabs .ink { box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .3); }
+html[data-theme="dark"] .is-marked { box-shadow: 0 0 0 4px rgba(168, 129, 252, .22) !important; }
+html[data-theme="dark"] .input, html[data-theme="dark"] .select, html[data-theme="dark"] .textarea, html[data-theme="dark"] .input-group, html[data-theme="dark"] .search, html[data-theme="dark"] .qty { box-shadow: none; }
+html[data-theme="dark"] .wa-preview { background: #12301F; border-color: #1E4A31; color: #CDEFD9; }
+html[data-theme="dark"] .mock-states, html[data-theme="dark"] .mock-states-tab { border: 1px solid #4A3C6E; }
+html[data-theme="dark"] .thumb img { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45)); }
+html[data-theme="dark"] .btn-primary .key, html[data-theme="dark"] .btn-primary .hint { background: rgba(25, 19, 38, .14); border-color: rgba(25, 19, 38, .3); color: var(--on-action); }
+html[data-theme="dark"] select option { background: var(--surface); color: var(--ink); }
+html[data-theme="dark"] ::-webkit-scrollbar-thumb { background: var(--border-strong); }
+
 @media (prefers-reduced-motion: reduce) {
-  .disclosure[open] > .disclosure-body { animation: none; }
+  .disclosure[open] > .disclosure-body, .status-card.card-in { animation: none; }
+  .theme-ico { transition: none; }
 }
+body.motion-off .status-card.card-in { animation: none; }
+
+/* La tecla dentro del botón de contorno violeta: se lee en los dos modos */
+.btn-dark .key { background: var(--surface); border-color: var(--border-strong); color: var(--pine); }
+/* Lo que va encima de un fondo de color suave (el «?» sobre una tarjeta de señal) y el mensaje de WhatsApp */
+:root { --on-soft: rgba(255, 255, 255, .6); --wa-bg: #E7F6EC; --wa-border: #CDEBD6; }
+html[data-theme="dark"] { --on-soft: rgba(255, 255, 255, .1); --wa-bg: #12301F; --wa-border: #1E4A31; }

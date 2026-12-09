@@ -1,4 +1,4 @@
-/* Quién hizo qué (05 · pantalla 1). Lo común del bloque está en ../administration/block.css. */
+/* Quién hizo qué (05 · pantalla 1). Lo común del bloque está en ../../common/block.css. */
 .audit { display: flex; flex-direction: column; gap: var(--s3); height: 100%; min-height: 0; position: relative; }
 .audit .split { flex: 1; }
 .summary { display: grid; grid-template-columns: 170px 190px 180px minmax(0, 1fr); gap: var(--s3); }

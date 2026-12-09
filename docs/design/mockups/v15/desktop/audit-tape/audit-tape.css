@@ -38,7 +38,7 @@
 .dot-a { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--text-3); border: 2px solid var(--background); transition: transform var(--time) var(--ease), opacity var(--time); z-index: 2; }
 .dot-a.amber { background: var(--urgent); }
 .dot-a.red { background: var(--error); }
-.dot-a.is-head { transform: scale(1.7); background: var(--pine); border-color: #fff; z-index: 4; box-shadow: 0 0 0 3px rgba(18,56,47,.18); }
+.dot-a.is-head { transform: scale(1.7); background: var(--pine); border-color: var(--on-pine); z-index: 4; box-shadow: 0 0 0 3px rgba(18,56,47,.18); }
 .dot-a.amber.is-head { background: var(--urgent); } .dot-a.red.is-head { background: var(--error); }
 .link-a { position: absolute; width: 2px; margin-left: -1px; background: var(--border-strong); opacity: .55; z-index: 1; transition: opacity var(--time); }
 .link-a.red { background: var(--error); } .link-a.amber { background: var(--urgent); }
@@ -67,3 +67,5 @@
 .st-text.tone-red { color: var(--error-text); } .st-text.tone-amber { color: var(--urgent-text); }
 .st-changes { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
 .tape-empty { align-self: center; }
+/* Modo oscuro */
+html[data-theme="dark"] .lane:nth-child(odd) { background: rgba(255,255,255,.025); }

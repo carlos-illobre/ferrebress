@@ -40,7 +40,7 @@
 
 /* 2 · La diferencia: aparece recién acá */
 .cc-diff { display: flex; align-items: center; gap: 12px; padding: 16px; border-radius: var(--radius-card); animation: cc-pop 360ms var(--spring) both; }
-.cc-diff .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.6); flex: none; }
+.cc-diff .ico { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--on-soft, rgba(255,255,255,.6)); flex: none; }
 .cc-diff.success { background: var(--success-soft); color: var(--success-text); }
 .cc-diff.urgent { background: var(--urgent-soft); color: var(--urgent-text); }
 .cc-diff.error { background: var(--error-soft); color: var(--error-text); }

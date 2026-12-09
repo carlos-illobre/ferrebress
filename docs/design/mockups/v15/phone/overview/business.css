@@ -50,10 +50,10 @@ button.bz-r:active { background: var(--pressed); }
 .bz-body .notice { margin-bottom: 12px; }
 
 /* El resumen en palabras */
-.bz-words { display: flex; gap: 12px; padding: 14px 16px; margin-bottom: 12px; border-radius: var(--radius-card); background: var(--pine); color: #fff; }
+.bz-words { display: flex; gap: 12px; padding: 14px 16px; margin-bottom: 12px; border-radius: var(--radius-card); background: var(--pine); color: var(--on-pine); }
 .bz-words .ico { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.12); flex: none; }
 .bz-words ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; line-height: 21px; font-weight: 600; }
-.bz-words li { color: rgba(255,255,255,.92); }
+.bz-words li { color: var(--on-pine); opacity: .92; }
 
 /* El único gráfico */
 .bz-chart { padding: 0 8px 4px; position: relative; }
@@ -147,3 +147,5 @@ button.bz-r:active { background: var(--pressed); }
 .bz-words .w-first { font-size: 14px; line-height: 20px; }
 .bz-words ul { color: var(--text-2); font-size: 14px; }
 .bz-words li { color: var(--text-2); list-style: disc; }
+/* Modo oscuro */
+html[data-theme="dark"] { --series-sales: #2DBE93; --series-profit: #E3A042; --series-prev: #5A5368; }

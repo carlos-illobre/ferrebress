@@ -13,7 +13,7 @@
 .steps li.is-done:hover { background: var(--surface-hover); }
 .steps li.is-done .n { background: var(--pine-soft); color: var(--pine-text); }
 .steps li.is-current { background: var(--pine-soft); color: var(--ink); }
-.steps li.is-current .n { background: var(--pine); color: #fff; }
+.steps li.is-current .n { background: var(--pine); color: var(--on-pine); }
 .steps .cut { margin: 8px 4px 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13px; line-height: 18px; color: var(--text-2); font-weight: 650; }
 
 /* El paso que se hace */

@@ -39,9 +39,9 @@
 .load-more { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px; font-size: 13px; font-weight: 650; color: var(--text-2); }
 
 /* La barra de lo elegido: aparece abajo de la lista cuando se tilda algo */
-.dp-selbar { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 14px; background: var(--pine); color: #fff; box-shadow: var(--shadow-3); font-weight: 700; animation: dp-up var(--time-nav) var(--ease) both; }
+.dp-selbar { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border-radius: 14px; background: var(--pine); color: var(--on-pine); box-shadow: var(--shadow-3); font-weight: 700; animation: dp-up var(--time-nav) var(--ease) both; }
 .dp-selbar .grow { flex: 1; }
-.dp-selbar .btn { background: rgba(255,255,255,.12); border-color: transparent; color: #fff; box-shadow: none; }
+.dp-selbar .btn { background: rgba(255,255,255,.12); border-color: transparent; color: var(--on-pine); box-shadow: none; }
 .dp-selbar .btn:hover { background: rgba(255,255,255,.2); }
 .dp-selbar .btn.btn-primary { background: var(--action); }
 @keyframes dp-up { from { opacity: 0; transform: translateY(12px); } }
@@ -74,7 +74,7 @@
 .motive:active { transform: scale(.98); }
 .motive .n { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; background: var(--sunken); color: var(--text-2); font-size: 12px; font-weight: 800; flex: none; }
 .motive.is-selected { background: var(--pine-soft); border-color: var(--pine); color: var(--pine); }
-.motive.is-selected .n { background: var(--pine); color: #fff; }
+.motive.is-selected .n { background: var(--pine); color: var(--on-pine); }
 .motive .key { position: absolute; right: 8px; }
 
 /* La historia del stock */
@@ -108,15 +108,15 @@
 .dp-detail .side-col .card-body { display: grid; gap: 12px; }
 
 /* El mensaje de WhatsApp o el texto del PDF, tal como sale */
-.msg-out { padding: 12px 14px; border-radius: 14px; background: #E7F6EC; border: 1px solid #CDEBD6; font-size: 14px; line-height: 21px; white-space: pre-line; font-weight: 550; }
-.pdf-out { padding: 18px 20px; border-radius: 6px; background: #fff; border: 1px solid var(--border-strong); box-shadow: var(--shadow-2); font-size: 13px; line-height: 19px; }
+.msg-out { padding: 12px 14px; border-radius: 14px; background: var(--wa-bg, #E7F6EC); border: 1px solid var(--wa-border, #CDEBD6); font-size: 14px; line-height: 21px; white-space: pre-line; font-weight: 550; }
+.pdf-out { padding: 18px 20px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-2); font-size: 13px; line-height: 19px; }
 .pdf-out table { width: 100%; border-collapse: collapse; margin-top: 10px; }
 .pdf-out th, .pdf-out td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--border); }
 .pdf-out th { font-size: 12px; color: var(--text-2); }
 
 /* La letra del producto en Conteos (A, B, C) */
 .abc { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font-size: 12px; font-weight: 800; background: var(--sunken); color: var(--text-2); }
-.abc.a { background: var(--pine); color: #fff; }
+.abc.a { background: var(--pine); color: var(--on-pine); }
 .abc.b { background: var(--pine-soft); color: var(--pine-text); }
 .abc-split { display: inline-flex; gap: 4px; align-items: center; font-size: 13px; font-weight: 700; color: var(--text-2); }
 .abc-split .abc { width: auto; min-width: 24px; padding: 0 6px; }
@@ -173,7 +173,7 @@
 .dp-bar .dp-chipsel .select { min-width: 0; height: 30px; }
 
 /* La fila del grupo (el sector, el proveedor): un rótulo chico, no una fila más */
-.table .group-row td { position: static; background: #FAF8FE; font-family: var(--font-display); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); padding-top: 7px; padding-bottom: 7px; }
+.table .group-row td { position: static; background: var(--surface-hover); font-family: var(--font-display); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); padding-top: 7px; padding-bottom: 7px; }
 .dp-list .table .dp-qty { font-family: var(--font-display); font-weight: 600; font-size: 18px; }
 .dp-prod .meta { color: var(--text-3); font-size: 12px; }
 
@@ -198,3 +198,6 @@
 .dp-hero-n.sm { font-size: 30px; line-height: 34px; }
 .dp-sec-head { display: flex; align-items: center; gap: 8px; }
 .dp-sec-head h2, .dp-sec-head .t-section { margin: 0; }
+/* Modo oscuro */
+html[data-theme="dark"] .dp-selbar .btn { background: rgba(26,16,48,.12); }
+html[data-theme="dark"] .dp-selbar .btn:hover { background: rgba(26,16,48,.2); }

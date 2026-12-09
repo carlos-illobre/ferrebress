@@ -57,6 +57,17 @@
   --action-text: #00828A;
   --on-action: #280D5F; /* letra sobre turquesa: violeta oscuro, contraste 8:1 */
 
+  /* Lo elegido en un interruptor (la pestaña, el segmento, el filtro): lila lleno con letra blanca */
+  --selected: #7A6EAA; --on-selected: #FFFFFF;
+  /* Lo que flota encima con letra clara (la tostada, el globo del menú minimizado) */
+  --float: #280D5F; --on-float: #FFFFFF;
+  /* Las rayas entre renglones de una lista o tabla */
+  --rule: #F1EEF5;
+  /* La letra sobre el violeta lleno (una marca, un paso, un mensaje propio) */
+  --on-pine: #FFFFFF;
+  /* La letra de un aviso sobre su fondo suave (un paso más oscura que el color de la señal) */
+  --notice-urgent: #5E3D00; --notice-error: #7D1D15; --notice-success: #0B5434;
+
   /* Señales: menta, amarillo, rosa fuerte. Siempre con texto, nunca solo color */
   --success: #31D0AA; --success-soft: #E4F9F3; --success-text: #0E8566;
   --urgent: #FFB237;  --urgent-soft: #FFF4DF;  --urgent-text: #9A5E00;

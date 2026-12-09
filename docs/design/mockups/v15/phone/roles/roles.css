@@ -34,7 +34,7 @@ body.ro-edit .ph-tabs { display: none; }
 /* El rol: los tres pasos */
 .re { display: grid; gap: 14px; padding-top: 12px; }
 .step-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px 4px; }
-.step-head .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: #fff; font-size: 14px; font-weight: 800; flex: none; }
+.step-head .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: var(--on-pine); font-size: 14px; font-weight: 800; flex: none; }
 .step-head h2 { flex: 1; margin: 0; font-size: 17px; font-weight: 800; }
 .step-head .t-detail { white-space: nowrap; }
 .step-body { padding: 10px 16px 16px; display: grid; gap: 14px; }

@@ -15,7 +15,7 @@
 .tk-type.idea { color: var(--pine-text); }
 .blocks { display: inline-flex; align-items: center; gap: 4px; color: var(--urgent-text); font-weight: 750; }
 .tk-pick { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--border-strong); display: grid; place-items: center; flex: none; margin-top: 2px; transition: background-color var(--time-micro), border-color var(--time-micro); }
-.tk-pick.is-on { background: var(--pine); border-color: var(--pine); color: #fff; }
+.tk-pick.is-on { background: var(--pine); border-color: var(--pine); color: var(--on-pine); }
 .at-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .at-stats .stat { min-height: 0; padding: 10px 12px; }
 .at-stats .stat .label { font-size: 12.5px; line-height: 16px; }

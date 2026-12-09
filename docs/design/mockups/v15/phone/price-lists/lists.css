@@ -42,8 +42,8 @@
 
 /* ---------------- Lo que sube (pantalla 2): el aviso en la barra y sus tarjetas ---------------- */
 .up-dock { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 10px 6px 12px; margin-bottom: 8px; border-radius: 14px; background: var(--pine-soft); color: var(--pine); font-weight: 700; font-size: 14.5px; text-align: left; animation: fade-up var(--time) var(--ease) both; }
-.up-dock.ask { background: var(--urgent-soft); color: #5E3D00; }
-.up-dock.bad { background: var(--error-soft); color: #7D1D15; }
+.up-dock.ask { background: var(--urgent-soft); color: var(--notice-urgent); }
+.up-dock.bad { background: var(--error-soft); color: var(--notice-error); }
 .up-dock .grow { flex: 1; min-width: 0; display: grid; gap: 4px; }
 .up-dock .grow small { font-weight: 600; font-size: 13px; opacity: .85; }
 .up-dock .meter { height: 5px; background: rgba(18, 56, 47, .14); }
@@ -98,7 +98,7 @@
 .rc-m .txt { padding: 10px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); font-size: 15px; line-height: 21px; font-weight: 550; white-space: pre-wrap; overflow-wrap: anywhere; }
 .rc-m.ai .txt { border-bottom-left-radius: 4px; }
 .rc-m.q .txt { background: var(--urgent-soft); border-color: transparent; }
-.rc-m.me .txt { background: var(--pine); color: #fff; border-color: transparent; border-bottom-right-radius: 4px; }
+.rc-m.me .txt { background: var(--pine); color: var(--on-pine); border-color: transparent; border-bottom-right-radius: 4px; }
 .rc-snip { border: 1px solid var(--border); border-radius: 12px; overflow-x: auto; background: var(--surface); font-size: 12.5px; }
 .rc-snip table { border-collapse: collapse; min-width: 100%; }
 .rc-snip th, .rc-snip td { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
@@ -144,7 +144,7 @@
 .rv-done .stats { width: 100%; grid-template-columns: repeat(3, 1fr); }
 .rv-done .stat { text-align: center; }
 .rv-done .stat .value { font-size: 24px; }
-.rv-blocked { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--urgent-soft); color: #5E3D00; font-weight: 700; font-size: 14.5px; line-height: 19px; }
+.rv-blocked { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--urgent-soft); color: var(--notice-urgent); font-weight: 700; font-size: 14.5px; line-height: 19px; }
 .rv-blocked .grow { flex: 1; }
 
 /* ---------------- El proveedor y la lista propia (pantallas 4, 7 y 8) ---------------- */
@@ -166,8 +166,8 @@
 .sp-field .ro.empty { color: var(--text-3); font-weight: 550; }
 .sp-contact { display: grid; gap: 8px; }
 .sp-contact a, .sp-contact .c { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 12px; background: var(--background); font-weight: 700; color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
-.sp-danger { display: grid; gap: 10px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--error-soft); background: #FFF9F8; }
-.sp-danger p { margin: 0; font-size: 14.5px; line-height: 20px; color: #7D1D15; }
+.sp-danger { display: grid; gap: 10px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--error-soft); background: var(--error-soft); }
+.sp-danger p { margin: 0; font-size: 14.5px; line-height: 20px; color: var(--notice-error); }
 .sp-row { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; width: 100%; text-align: left; }
 .sp-row + .sp-row { border-top: 1px solid var(--border); }
 .sp-row .grow { flex: 1; min-width: 0; display: grid; gap: 2px; }

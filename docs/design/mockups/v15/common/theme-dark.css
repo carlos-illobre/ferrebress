@@ -4,11 +4,13 @@
    @pancakeswap/uikit (darkColors). Se activa con html[data-theme="dark"]:
    se carga DESPUÉS de palette.css (o de v15.css / phone.css) y pisa solo los
    colores y las sombras; la letra, los espacios, los radios y el movimiento
-   son los mismos. El porqué de cada valor: ../notes/sign-in.md, «El modo oscuro».
+   son los mismos. El porqué de cada valor: ../design-notes.md, «El modo oscuro».
 
-   Cómo elegir el modo (lo hace la página, no este archivo):
-   - de entrada, como el dispositivo (prefers-color-scheme);
-   - si la persona tocó el botón sol/luna, lo que eligió (localStorage «v15-theme»).
+   Cómo se elige el modo: theme.js (la entrada) y el marco (frame.js,
+   phone-frame.js). De entrada, como el dispositivo (prefers-color-scheme);
+   si se tocó el sol y la luna, lo elegido (localStorage «v15-theme»).
+   v15.css y phone.css lo importan, y al final tienen lo que cada pieza del
+   kit necesita en oscuro (html[data-theme="dark"] …).
    ========================================================================= */
 
 html[data-theme="dark"] {
@@ -43,6 +45,15 @@ html[data-theme="dark"] {
   --action-soft: #15363F;         /* el turquesa al 15 % sobre la tarjeta */
   --action-text: #53DEE9;         /* primaryBright: turquesa como texto */
   --on-action: #191326;           /* invertedContrast: la letra sobre turquesa sigue oscura (decisión del piloto) */
+
+  /* Lo elegido: el lila de claro (#7A6EAA) sobre lo oscuro se confunde con el texto; un violeta medio, letra blanca 5,6:1 */
+  --selected: #6B55B5; --on-selected: #FFFFFF;
+  /* Lo que flota: un paso más claro que la tarjeta, con borde, y la letra clara */
+  --float: #3A3349; --on-float: #F4EEFF;
+  --rule: #322D3A;
+  /* Sobre el violeta claro de oscuro, la letra va oscura (7:1) */
+  --on-pine: #1A1030;
+  --notice-urgent: #FFD58F; --notice-error: #FFB0D6; --notice-success: #9FEBD5;
 
   /* Señales: las mismas, con su fondo hondo y su texto claro */
   --success: #31D0AA; --success-soft: #16352F; --success-text: #5EE0BF;

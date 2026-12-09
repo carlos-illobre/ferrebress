@@ -19,7 +19,18 @@
 <body data-frame="none" data-screen="phone-kit">
 <main id="screen">
   <div class="kit">
-    <div><h1>Las piezas del celular</h1><p class="t-detail" style="margin:4px 0 0">«Mostrador» en el teléfono: los mismos colores, la misma letra, a la medida del pulgar.</p></div>
+    <div><h1 style="display:flex;align-items:center;gap:10px">Las piezas del celular <button class="theme-btn" onclick="FBTheme.toggle()" aria-label="Cambiar de modo"><span class="theme-ico sun"><i class="icon" data-icon="sun"></i></span><span class="theme-ico moon"><i class="icon" data-icon="moon"></i></span></button></h1><p class="t-detail" style="margin:4px 0 0">La versión 1.5 en el teléfono: los mismos colores, la misma letra, a la medida del pulgar.</p></div>
+
+    <section><h2>1.5 · Las piezas que repetían las pantallas</h2>
+      <div class="stat-pills"><button class="stat-pill urgent" aria-pressed="true">Esperan <b class="n">5</b></button><button class="stat-pill error">Atrasados <b class="n">2</b></button></div>
+      <div class="search-top" style="margin-top:12px"><label class="search"><i class="icon" data-icon="search"></i><input placeholder="Buscá un producto"></label><button class="btn btn-soft scan-btn"><i class="icon" data-icon="scan-barcode"></i></button></div>
+      <div class="card" style="padding:14px 16px 2px;margin-top:12px">
+        <div class="hero"><span class="hero-label">Se debe <button class="help-q" data-help="Lo que se debe a todos los proveedores.">?</button></span><span class="hero-n num">$ 1.284.500</span></div>
+        <details class="disclosure in-card" style="margin-top:10px"><summary>Medios electrónicos <span class="sum-val">$ 412.000</span></summary><div class="disclosure-body" style="padding-bottom:12px">Débito $ 212.000 · Transferencia $ 200.000</div></details>
+      </div>
+      <button class="go-row" style="margin-top:12px"><i class="icon" data-icon="smartphone"></i><span class="grow"><b>Tus sesiones y celulares</b><small>En Configuración</small></span><i class="icon-s" data-icon="chevron-right"></i></button>
+      <div class="list" style="margin-top:12px"><div class="setting"><div class="s-name">Días para recordar <button class="help-q" data-help="Desde cuántos días de atraso un cliente aparece en «Para recordar».">?</button></div><div class="s-range">7 a 730 días</div><div class="s-ctl"><input class="input num" style="width:80px" value="30"></div></div></div>
+    </section>
 
     <section><h2>Paleta</h2>
       <div class="swatches">

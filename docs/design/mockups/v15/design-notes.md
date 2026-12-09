@@ -2,7 +2,14 @@
 
 La 1.5 es la versión 1 con otra piel: la misma estructura (menú al costado, grillas, pestañas,
 tarjetas y botones redondeados) y las mismas reglas, con la paleta y la letra del estilo de
-PancakeSwap, menos texto a la vista y una ayuda «?» para lo que antes se explicaba en pantalla.
+PancakeSwap, menos texto a la vista, una ayuda «?» para lo que antes se explicaba en pantalla y un
+modo oscuro. Está hecha entera: las 58 pantallas de la versión 1 y la entrada, en la computadora
+(1366 × 768) y en el celular (390 × 844), en claro y en oscuro. El inventario está en
+`screens.md`.
+
+Este documento tiene primero el sistema (lo que vale para todas las pantallas, con el modo oscuro)
+y después cada capítulo: la tarea de cada pantalla en una línea, lo que se achicó o se guardó y lo
+que en la documentación frena el minimalismo, con su propuesta.
 
 ## El sistema
 
@@ -18,7 +25,7 @@ Los nombres de los tokens son los de la versión 1, así cada pantalla copiada t
 | Hundido (campos) | `--sunken` | `#EEEAF4` | `input` |
 | Texto | `--ink` | `#280D5F` | `text` |
 | Texto suave | `--text-2` | `#7A6EAA` | `textSubtle` |
-| Marca, foco, pestaña activa | `--pine` | `#7645D9` | `secondary` |
+| Marca, foco, enlaces | `--pine` | `#7645D9` | `secondary` |
 | La acción principal (Cobrar, Guardar) | `--action` | `#1FC7D4`, hundido `#0098A1` | `primary`, `primaryDark` |
 | Bien | `--success` | `#31D0AA` | `success` |
 | Atención | `--urgent` | `#FFB237` | `warning` |
@@ -27,6 +34,19 @@ Los nombres de los tokens son los de la versión 1, así cada pantalla copiada t
 
 Los textos de color sobre blanco usan una variante más oscura de cada señal (`--success-text`
 `#0E8566`, `--urgent-text` `#9A5E00`, `--error-text` `#C0246F`, `--action-text` `#00828A`).
+
+Los tokens que sumó el cierre del kit, para que ninguna pantalla escriba un color fijo y el modo
+oscuro los cambie de una vez:
+
+| Token | Claro | Oscuro | Para qué |
+|---|---|---|---|
+| `--selected` / `--on-selected` | `#7A6EAA` / blanco | `#6B55B5` / blanco | Lo elegido en un interruptor: la pestaña, el segmento, el filtro, el margen rápido |
+| `--on-pine` | blanco | `#1A1030` | La letra sobre el violeta lleno (una marca, un paso, un mensaje propio). En oscuro el violeta es claro y la letra va oscura |
+| `--float` / `--on-float` | `#280D5F` / blanco | `#3A3349` / `#F4EEFF` | Lo que flota encima: la tostada y el globo del menú minimizado |
+| `--rule` | `#F1EEF5` | `#322D3A` | La raya entre renglones de una lista o tabla |
+| `--notice-urgent`, `--notice-error`, `--notice-success` | `#5E3D00`, `#7D1D15`, `#0B5434` | `#FFD58F`, `#FFB0D6`, `#9FEBD5` | La letra de un aviso sobre su fondo suave |
+| `--on-soft` | blanco al 60 % | blanco al 10 % | El «?» o el ícono sobre una tarjeta de color suave |
+| `--disabled-text` | `#BDB6D4` | `#7D7596` | La letra de un botón apagado |
 
 ### Letra
 
@@ -44,44 +64,708 @@ Los textos de color sobre blanco usan una variante más oscura de cada señal (`
   (`inset 0 -2px 0`).
 - Los campos van hundidos, sin borde, con un anillo violeta al foco.
 
-### Piezas nuevas (en `common/index.html` y `common/phone.html`)
+### El modo oscuro (00 · R11)
+
+#### Cómo se elige: el sol y la luna
+
+- **De entrada,** como el dispositivo (`prefers-color-scheme`). Si el dispositivo cambia y nadie
+  tocó el botón, la página cambia con él.
+- **El botón:** un círculo blanco (o tarjeta, en oscuro) con borde fino y el ícono en violeta. En
+  claro muestra la luna y en oscuro el sol, o sea, el modo al que se pasa; su nombre dice lo mismo
+  («Modo oscuro», «Modo claro»), en el globo, en `aria-label` y en `aria-pressed`.
+  - **En la computadora,** de 40 px, en el menú lateral, arriba, entre el logo y el botón de
+    minimizar el menú. Con el menú minimizado queda debajo del logo, encima del de minimizar. Con
+    el teclado, como el resto del marco: Alt 0 lleva al menú y la O lo toca. No lleva Alt O
+    directo porque varias pantallas usan la O («Otro día», «Es otro», la persona en Caja).
+  - **En el celular,** de 44 px, en la cabecera de cada pantalla, a la izquierda de los botones de
+    la pantalla y del «…». Cuando la cabecera se achica al desplazarse, el título chico no lo lleva:
+    se vuelve a ver arriba.
+  - **En la entrada,** en un rincón, de 40 o 44 px, con Alt O en la computadora (ahí no choca con
+    nada).
+  - En los muestrarios del kit (`common/index.html`, `common/phone.html`), al lado del título.
+- **Al tocarlo,** pasa al otro modo y lo recuerda en `localStorage` «v15-theme» (`light` o
+  `dark`), envuelto en `try/catch`: sin almacenamiento, vale mientras la página esté abierta. Es
+  la misma clave en la entrada y en todas las pantallas, así la elección pasa de una a otra.
+- **El panel «Estados»** tiene «Modo: como el dispositivo, claro u oscuro»; «como el dispositivo»
+  borra lo guardado. `?theme=dark` o `?theme=light` en la dirección lo fuerzan para esa vista sin
+  guardarlo (lo usan las capturas).
+- **La transición:** un fundido de 260 ms entre la vista vieja y la nueva, con View Transitions,
+  que es solo opacidad; los dos íconos se cruzan, girando y achicándose (`transform` y
+  `opacity`). Con `prefers-reduced-motion`, con las animaciones apagadas en Configuración o en un
+  navegador sin View Transitions, cambia en el acto.
+
+#### Cómo está armado
+
+- **`common/theme.js`** tiene la lógica (`window.FBTheme`: `get`, `source`, `toggle`, `set`, y
+  el evento `themechange`). La entrada lo carga en el `<head>`, antes de las hojas, para no
+  titilar.
+- **Los dos marcos** (`frame.js` y `phone-frame.js`) traen la misma lógica adentro, al principio,
+  si la página no cargó `theme.js`: así toda pantalla tiene el modo sin tocar su `index.html`. El
+  marco corre antes de que se arme la pantalla, y `v15.css` y `phone.css` importan
+  `theme-dark.css`, así que la pantalla se pinta ya en su modo.
+- **`common/theme-dark.css`** tiene la paleta oscura, con las mismas variables que `palette.css`,
+  bajo `html[data-theme="dark"]`.
+- **Al final de `v15.css` y de `phone.css`** está lo que cada pieza del kit necesita en oscuro
+  (el fondo de las capas, la tostada, las teclas sobre el turquesa, la luz del «?» sobre color,
+  el mensaje de WhatsApp, las sombras).
+- **Cada pantalla** usa solo variables. Lo que quedaba fijo (blancos, rayas `#F1EEF5`, lilas de lo
+  elegido, letra blanca sobre violeta, fondos rosados de lo atrasado) se pasó a los tokens de
+  arriba; lo propio de una pantalla que no es un token (las series de los gráficos de Negocio, los
+  colores de los roles en Procesos, las franjas de la cinta) lleva su valor oscuro en su propio
+  CSS, debajo de `html[data-theme="dark"]`.
+- **Lo que no cambia con el modo, a propósito:**
+  - la cinta y el cartel del ambiente de prueba (00 · R10.2);
+  - el código QR de la entrada, siempre sobre blanco (algunas cámaras leen peor uno claro sobre
+    oscuro);
+  - la cámara, el visor de fotos y el lector, que ya eran oscuros;
+  - el panel «Estados», que no es parte del diseño (en oscuro suma un borde);
+  - el botón de Google, que es de Google: «outline» en claro y «filled_black» en oscuro.
+- **El logo:** `logo-on-dark.png` en oscuro, en el menú y en la entrada.
+
+#### La paleta oscura (`common/theme-dark.css`)
+
+Los valores salen del tema oscuro de `@pancakeswap/uikit` (`darkColors`, 0.64.0, leído del
+paquete de npm). El violeta del sitio de hoy, `#A881FC`, no está en ese paquete (trae `#9A6AFF`);
+se usa el del sitio, que se lee mejor sobre la tarjeta.
+
+| Variable | Oscuro | Por qué |
+|---|---|---|
+| `--background` | `#08060B` | `background` de PancakeSwap: casi negro, con un dejo violeta |
+| `--wash` | `#0D1118 → #120D1B → #09070D` | El degradé «bubblegum» oscuro (`#313D5C → #3D2A54`) pero muy apagado: con su brillo original, las tarjetas quedarían más oscuras que el fondo y parecerían hundidas |
+| `--surface` | `#27262C` | `backgroundAlt`: la tarjeta |
+| `--surface-hover` / `--pressed` | `#2F2D36` / `#353240` | La tarjeta, uno y dos pasos más clara |
+| `--sunken` / `--sunken-2` | `#372F47` / `#433A57` | `input`: los campos y los botones suaves, violeta hondo |
+| `--border` / `--border-strong` | `#383241` / `#524B63` | `cardBorder` y `disabled` (el `inputSecondary` de PancakeSwap es más oscuro que la tarjeta y no se ve como borde) |
+| `--ink` / `--text-2` / `--text-3` | `#F4EEFF` / `#B8ADD2` / `#8C84A3` | `text`, `textSubtle` y uno entre `textSubtle` y `textDisabled`: 14:1, 8:1 y 4,4:1 sobre la tarjeta |
+| `--pine` / `--pine-2` / `--pine-soft` / `--pine-text` | `#A881FC` / `#9A6AFF` / `#33294D` / `#C2A6FF` | El violeta claro (5,5:1 sobre la tarjeta), su hover, lo elegido y el violeta como texto |
+| `--action` / `--action-strong` / `--action-soft` / `--action-text` | `#1FC7D4` / `#0098A1` / `#15363F` / `#53DEE9` | El mismo turquesa, la única acción fuerte; como texto, `primaryBright` |
+| `--on-action` | `#191326` | `invertedContrast`: la letra sobre turquesa sigue oscura, como decidió Carlos en el piloto |
+| `--success`, `--urgent`, `--error` | Los mismos, con su fondo hondo (`#16352F`, `#3A2E1A`, `#3E1F34`) y su texto un paso más claro (`#5EE0BF`, `#FFC867`, `#FF7DBF`) | Se reconocen igual que en claro (00 · R11.6) |
+| Medios de pago | efectivo `#2DBE93`, transferencia `#5A9CF0`, tarjeta `#B48AF7`, cuenta `#E0954A`, con sus fondos hondos | El mismo tono de cada medio, un paso más claro |
+| Sombras | Negro al 35–85 % | Sobre lo oscuro la sombra violeta no se ve; la separación la dan el borde y la tarjeta más clara que el fondo |
+| `--ring` | `#A881FC` con halo al 35 % | El foco con el violeta claro |
+
+La letra, los espacios, los radios y el movimiento no cambian.
+
+#### Cómo se revisó
+
+Un script (fuera del repositorio) abre las 118 páginas (59 por dispositivo, con
+`sign-in` y `soon`) en claro y en oscuro, junta los errores de la consola y, en oscuro, busca dos
+cosas en lo que se ve: fondos claros encendidos (luminancia sobre 0,55) y textos con contraste
+menor que 3,2:1 contra su fondo. Lo que encontró se arregló con los tokens; quedan a propósito
+los botones apagados («Anterior» en la primera página, «Se está leyendo»), el avatar de una persona
+dada de baja y la barra de muestra de una captura dentro de un aviso. La consola, sin errores en
+las 236 aperturas. Las capturas `screenshot-dark.png` muestran cada pantalla tal como abre.
+
+### Piezas (en `common/index.html` y `common/phone.html`)
 
 - **La ayuda «?»:** un botón redondo chico, `class="help-q" data-help="texto o #idDePlantilla"`.
-  - En la computadora abre un globo al lado y se cierra con otro clic o con Esc.
+  - En la computadora abre un globo al lado y se cierra con otro clic o con Esc. Un «?» dentro de
+    un menú flotante abre su globo encima, sin cerrar el menú.
   - En el celular abre una hoja con «Entendido» y tiene 44 px de zona de toque.
   - Ahí va lo que la versión 1 escribía debajo de cada cosa: cómo se calcula, por qué, qué pasa si.
 - **El desplegable:** `<details class="disclosure">`, con un resumen de una línea que dice lo que
-  hay adentro (por ejemplo «un. · IVA 21 % · 7790…»). En la ficha recuerda si se dejó abierto.
-- **`.quiet` y `.quieter`:** los dos niveles de texto secundario, para que lo de al lado
-  (código, pasillo, marca) no compita con el nombre.
+  hay adentro. El valor que se ve con el desplegable cerrado va en `<span class="sum-val">`.
+- **El desplegable dentro de una tarjeta:** `details.disclosure.in-card`, que abierto ocupa todo
+  el ancho de la tarjeta, con una raya arriba (Ventas del día, Caja, la ficha de stock).
+- **`.quiet` y `.quieter`:** los dos niveles de texto secundario, para que lo de al lado (código,
+  pasillo, marca) no compita con el nombre.
 - **Pestañas:** un interruptor segmentado. La activa es una píldora lila llena con letra blanca,
   que se desliza a la elegida, así se nota que son botones.
+- **La pastilla con número que filtra:** `.stat-pills > button.stat-pill.urgent|error|success`,
+  con ícono, nombre y `<b class="n">`. El número va en el tono de lo que cuenta; la elegida
+  (`aria-pressed="true"` o `.is-selected`) lleva el anillo violeta; la que vale cero no se muestra,
+  salvo que sea el filtro puesto.
+- **El buscador grande con «Escanear»:** `.search-top`, con `label.search.lg` y
+  `button.btn-soft.scan-btn` al lado.
+- **La fila de un ajuste con «?»:** `.setting` (en `common/block.css` en la computadora y en
+  `phone.css`): `.s-name` con su «?», `.s-range` corto y `.s-ctl` a la derecha.
+- **La fila que lleva a otra pantalla:** `button.go-row`, con ícono, título, una línea chica
+  (`small`) y chevrón.
+- **El número grande de un resumen:** `.hero` con `.hero-label` (y su «?»), `.hero-n` (40 px, o
+  `.sm`) y una línea `.quiet`.
+- **El encabezado de un grupo:** `.group-head`, chico y en mayúsculas.
+- **La acción mandada al «…»:** un botón `hidden data-dots-item data-act="…"` en
+  `#header-actions`: no se ve en la cabecera y aparece en el «…» de la pantalla. Si la pantalla
+  redibuja la cabecera, llama `FB.refreshDots()`.
 - **«Próximamente»** (`desktop/soon/`, `phone/soon/`): toda pantalla que no está en `ready.js`
-  lleva ahí, con el menú y la pestaña marcados en su lugar, para que el recorrido no se corte.
+  lleva ahí, con el menú y la pestaña marcados en su lugar. Hoy no queda ninguna, pero la página
+  sigue en el kit.
+- **`common/block.css` y `common/icons-more.js`:** las piezas y los íconos que suman Quién hizo qué,
+  Administración, Mejoras y errores y Procesos (la lista de ajustes, la tabla con detalle, la
+  captura tapada). Antes estaban copiados en `desktop/administration/` y `desktop/tickets/`; ahora
+  viven una sola vez en el kit y las pantallas los toman de ahí.
+
+Las pantallas hechas antes del cierre tienen sus propias versiones de algunas de estas piezas
+(`.pl-stat` y `.tk-stat` en Listas y Mejoras, `.dp-top` y `.dp-hero-n` en Depósito, `.me-link` en
+Usuarios, `.day-more` y `.media-card` en Ventas del día y Caja, `.stats.compact` en Clientes). Se
+ven igual que las del kit; no se rehicieron para no tocar su marcado. Una pantalla nueva usa las
+del kit.
 
 ### Movimiento
 
 - Solo `transform` y `opacity`: la píldora de las pestañas, el globo de ayuda, la hoja del
-  celular, el chevrón y el cuerpo del desplegable.
-- Entre 160 y 240 ms.
-- Con `prefers-reduced-motion` no se mueve nada.
+  celular, el chevrón y el cuerpo del desplegable, la tarjeta de la conexión al aparecer, los
+  íconos del sol y la luna, y el fundido de un modo al otro.
+- Entre 160 y 320 ms.
+- Con `prefers-reduced-motion` o las animaciones apagadas no se mueve nada.
 
 ### El marco
 
-Es el de la versión 1, con el menú de 232 px, la marca en violeta y la tarjeta del vínculo y la
-conexión abajo. El panel «Estados» sigue a la derecha, para recorrer los estados de cada pantalla.
+#### En la computadora
+
+- El menú de 232 px, la marca en violeta (en oscuro, el logo claro), el sol y la luna arriba.
+- **Abajo, la persona y la luz de la conexión** (00 · R4.1): en el menú se ve solo la luz, un
+  punto con el color de su estado, al lado de la persona. La tarjeta (el estado en palabras, el
+  vínculo con el celular y lo que gasta) aparece encima:
+  - al tocar la luz (o Alt 0 y L), y se cierra al tocarla otra vez o al tocar afuera;
+  - **sola** mientras hay algo pendiente: sin conexión, algo por enviar, enviando, la luz en rojo,
+    o el vínculo caído («Desconectado» o «Esperando al celular») después de haberse usado en la
+    sesión (03 · R4.6);
+  - y se vuelve a cerrar sola cuando ya no queda nada de eso.
+  - Dentro de la tarjeta, la línea de la conexión abre lo pendiente (S) y la del vínculo, su
+    detalle (E), como antes.
+- **La píldora de las pestañas** se mide al armar el marco y otra vez cuando termina de cargar
+  Kanit, cuando una pestaña suma o cambia su número (`FB.setCount`) y cuando cambia el ancho de la
+  tira (un `ResizeObserver`); `FB.placeInk()` la vuelve a medir a pedido (lo usan las pantallas
+  que sacan una pestaña según los permisos de la maqueta). Se desliza desde la pestaña de antes
+  solo con `translateX`; el ancho se pone sin animar.
+- **Sin permiso** (02 · R7.7): con la pantalla negada, el marco no copia los botones de su
+  cabecera ni de la barra del celular, y muestra el aviso del kit.
+
+#### En el celular
+
+- La cabecera de cada pantalla: el título, el sol y la luna, los botones de la pantalla y el «…»;
+  debajo, el indicador del vínculo y, solo cuando no está todo en línea, la luz (00 · R4.1).
+- Las pestañas segmentadas, la barra de la acción principal y el menú de abajo, como en la
+  versión 1.
+
+#### Lo de muestra del marco (capítulo 00)
+
+Se ve desde el panel «Estados» de cualquier pantalla («Avisos del marco», «Conexión»,
+«El celular»). Con el criterio de la 1.5:
+
+- **Sin permiso:** a la vista, «No tenés permiso para …», qué falta («Falta «Ver los cierres de
+  caja».»), «Ir a Vender» y «Copiar el pedido». Quién lo tiene, quién lo da y tus roles, en un
+  desplegable cerrado: «Te lo da Lucía Ferreyra».
+- **Algo salió mal:** «Lo que estabas haciendo sigue como estaba: podés seguir», el código y la
+  hora en chico, y «Seguir sin avisar» y «Avisar y seguir». Qué se manda al avisar va en un «?» al
+  lado de los botones.
+- **Hay que actualizar:** el título con su «?» (el porqué) y «Actualizar».
+- **Hay una versión nueva:** la tostada de arriba, con «Actualizar» y la cruz, como estaba.
+- **Lo pendiente:** el estado, lo que está por enviar (qué es, de cuándo, quién) y un «?» con el
+  orden en que sale y que lo de otra persona no se ve. En rojo, «Hace 4 horas sin mandar: buscá
+  internet» con su «?».
+- **Algo sin conexión que no pasó:** qué fue, por qué y qué hizo el sistema, con «Entendido».
+- **Más:** el menú flotante (computadora) o la hoja (celular), como estaba.
+
+#### El panel «Estados»
+
+La pestaña al borde derecho. No es parte del diseño: sirve para recorrer los estados sin
+servidor. Lo del marco: quién entró (Administrador o Vendedor), la conexión, el celular (el
+vínculo), **el vínculo en esta sesión** (ya se usó o no, para R4.6), los avisos del marco, el
+ambiente y **el modo**. Cada pantalla suma los suyos debajo.
 
 ### Cómo se hace una pantalla nueva de la 1.5
 
-1. Copiar la carpeta de la versión 1.
+1. Copiar la carpeta de la versión 1 y cargar `common/v15.css` (o `phone.css`) y el marco.
 2. Pasar el texto explicativo a un «?».
-3. Agrupar lo que se usa poco en un desplegable con resumen.
-4. Dejar a la vista solo la tarea principal.
-5. Sumar el id a los dos `ready.js`.
+3. Agrupar lo que se usa poco en un desplegable con resumen o en el «…».
+4. Dejar a la vista solo la tarea principal, con el único turquesa.
+5. Usar solo variables de color: nada de `#fff`, de rayas fijas ni de letra blanca sobre violeta
+   (para eso están `--surface`, `--rule`, `--on-pine`, `--selected`).
+6. Mirarla en claro y en oscuro.
+7. Sumar el id a los dos `ready.js`.
 
-## Por pantalla
+### Lo que decidió Carlos sobre el piloto
 
-### Vender (`sale`)
+1. «Cobrar» y toda acción turquesa llevan la letra en violeta oscuro (`--on-action`), no en blanco.
+2. Kanit en títulos y números; Manrope en el texto.
+3. Los costos en Vender quedan ocultos detrás del ojo hasta que se piden.
+4. «Así se calcula», en el celular, va plegado, con el precio final siempre a la vista.
+5. Las pestañas son la píldora rellena de lila.
+6. El medio de pago que no se puede usar dice el motivo en tres o cuatro palabras; el detalle va en «?».
+7. «Retomar la siguiente» va dentro del «…» de Vender.
+8. En el menú se ve solo la luz de conexión; la tarjeta aparece al tocarla o cuando hay algo pendiente.
+9. En la maqueta, las pantallas abren con un caso armado (una búsqueda hecha, una ficha abierta), para que se vea el estilo.
+
+### Lo que se repite en todas las pantallas
+
+- **La fila de teclas al pie de las listas se fue.** Las teclas se ven con Alt (00 · R2) y lo demás
+  va en un «?» al lado del buscador o del título.
+- **El pie de cada lista** dice solo cuántas hay, chico y apagado.
+- **Un solo turquesa por pantalla.** Si había dos acciones turquesas, la segunda pasó a contorno
+  violeta o a lila suave (`btn-soft`); lo demás, a botón liso.
+- **Los números de arriba que filtran son pastillas chicas,** no tarjetas grandes; el color va
+  solo en el número.
+- **Lo que se usa poco va al «…» de la pantalla** («Otras cosas», que el teclado de cada capítulo
+  ya nombra).
+- **Un aviso que tiene que verse dice el hecho en una línea** y deja el porqué en su «?».
+- **Los estados vacíos dicen solo el título,** con el botón si lo hay.
+- **«opcional» en los campos se fue:** el error de lo obligatorio lo dice.
+
+### Lo que frena el minimalismo en toda la documentación
+
+1. **Los textos que explican, en general:** varias reglas piden «una línea que diga…» debajo de un
+   campo, y no separan el estado del porqué.
+   - **Lo que hice:** lo que es un estado (un bloqueo, un error, un aviso) queda a la vista, corto;
+     lo que explica pasó a «?».
+   - **Propuesta:** que la documentación distinga lo que tiene que verse siempre de lo que explica
+     (va en la ayuda).
+2. **«Largos en la computadora, resumidos en el celular»** (el encabezado de cada `screens.md`).
+   - **Propuesta:** «cortos en los dos; lo que explica, en la ayuda».
+3. **Los vacíos** («Vacía: dice que…») piden una explicación en cada lista vacía.
+   - **Propuesta:** que «dice» pueda ser el título más la ayuda.
+4. **La fila de teclas al pie de cada lista:** ningún `screens.md` la pide, pero el teclado de cada
+   capítulo enumera las teclas.
+   - **Propuesta:** que 00 · R2 diga que las teclas se descubren con Alt y en la ayuda, nunca en
+     una fila fija.
+5. **00 · R2.8, cada botón con su letra:** los «?» no la tienen.
+   - **Propuesta:** que la ayuda quede fuera de la regla, o una letra común (por ejemplo, F1 abre
+     la ayuda de lo marcado).
+6. **Los números de arriba (08 · 1 y 3, 12 · 4 y otras):** las reglas piden cuántos hay de cada
+   cosa, también cuando es cero.
+   - **Lo que hice:** pastillas chicas; las que valen cero no se muestran.
+   - **Propuesta:** que la regla diga «los que tienen algo».
+7. **El contraste del turquesa:** letra blanca sobre `#1FC7D4` da cerca de 2:1. Resuelto: Carlos
+   eligió la letra violeta oscura (`--on-action`), 8:1, en claro y en oscuro.
+8. **00 · R11.2, el sol y la luna con el teclado:** la regla pide operarlo «como el resto del
+   marco». En la computadora se llega con Alt 0 y la O del menú; un Alt O directo chocaría con
+   pantallas que ya usan la O.
+   - **Propuesta:** que la regla no pida una letra directa.
+9. **00 · R11.2, «en la cabecera de cada pantalla» del celular:** cuando se desplaza, la cabecera se
+   achica a solo el título y el botón queda arriba.
+   - **Propuesta:** que alcance con que esté en la cabecera grande; sumarlo a la chica la
+     recargaría.
+
+## Por capítulo
+
+### 01 · Entrar (`sign-in`)
+
+La entrada de la 1.5, en la computadora (`desktop/sign-in/`) y en el celular (`phone/sign-in/`). Fue la primera pantalla con modo oscuro; su sol y su luna son los mismos del marco.
+
+**La tarea:** entrar.
+
+- **En la computadora:** el código QR, grande y arriba, y debajo «Continuar con Google».
+- **En el celular:** «Continuar con Google» y, lado a lado, la huella (el único botón turquesa) y «Escanear código QR».
+
+#### Lo que se achicó o se guardó
+
+| Antes (la entrada aprobada) | En la 1.5 |
+|---|---|
+| La escena verde, la foto del celular, el lema grande y los tres puntos de lo que hace Ferrebress | Afuera de la vista. Queda «El sistema del mostrador» chico abajo, con su «?», que abre los puntos |
+| «La forma más rápida», «Entra con tu usuario, sin contraseñas, usando tu huella.» | Se sacaron |
+| Los dos pasos del QR al lado del código | En el «?» del título «Entrá con tu celular» |
+| «Cambia en 1:00 y sirve una vez», con un anillo | Una barra turquesa que se acorta (`scaleX`) y una línea chica: «Cambia en 0:58 · sirve una vez» |
+| «Solo entran las personas que un Administrador autorizó…» | «Solo cuentas autorizadas» chico, y el texto entero en su «?» |
+| «Tus datos están protegidos», el logo al pie y los tres sellos debajo de la tarjeta | Se sacaron |
+| «Ver el manual», una pastilla naranja grande | Un botón liso violeta, abajo, al lado de «El sistema del mostrador», con «Pronto» y Alt M |
+| «Esta computadora» y «En línea» | Quedan, juntos, en una sola pastilla chica arriba a la derecha |
+| Celular: la foto oscura, «Accedé a tu cuenta para gestionar…» y los dos «o» | Fondo lavanda (u oscuro). El subtítulo va en el «?» de «Iniciá sesión»; un solo «o» entre Google y los dos botones, y otro chico entre la huella y escanear |
+| Los avisos con dos líneas (por ejemplo, «Cuando vuelva la conexión, los botones se prenden solos.») | La primera línea a la vista; la explicación, en el «?» del aviso |
+| Las hojas del celular (código, huella) | Lo mismo, con un título y una línea; el botón que abre el lector es turquesa |
+| Entrando: el título, la bajada larga, el camino y los dos pasos con sus explicaciones | El título, «Ahora Ferrebress abre tu sesión.», el camino y los dos pasos; solo el paso en curso lleva una línea chica |
+
+#### Los estados
+
+Se eligen en el panel «Estados» (la pestaña al borde derecho) o con `?estado=`, `?google=` y
+`?theme=` en la dirección.
+
+**Computadora:**
+
+- **Normal.**
+- **Cuenta no autorizada:** el mensaje de R1.3, con el correo.
+- **Sin conexión:** el QR apagado con el ícono de wifi tachado, Google sin internet, el manual
+  gris y «Sin conexión» arriba.
+- **Demasiados intentos:** Google apagado y la cuenta regresiva.
+- **Sesión vencida** y **sesión cerrada desde otro dispositivo:** el aviso arriba del QR.
+- **Pasó mucho tiempo:** el aviso de Google vencido, de R2.1.
+- **El celular leyó el QR:** «Leído · Esperando la huella» sobre el código.
+- **Entrando con Google** y **Entrando con el celular.**
+- **La ventana de Google:** una cuenta autorizada y otra no.
+- **El botón de Google** (1c):
+  - en vivo: llega, tarda o no carga;
+  - fijo: cargando, «Conectando con Google…», «Google no responde · Reintentar» (Alt R) y el
+    botón.
+- **La computadora:** sin nombre («Esta computadora») o con nombre.
+- **El ambiente de prueba.**
+
+**Celular:**
+
+- Los mismos avisos que la computadora.
+- **Sin conexión, con la huella** y **No se pudo confirmar** (capítulo 15).
+- **Las hojas:**
+  - ¿la huella la próxima vez? (R2.2);
+  - ¿Entrar en Chrome en Windows? (R2.5);
+  - otra red (E13b);
+  - el código ya no sirve;
+  - leyó el QR sin huella vinculada (R2.7);
+  - no vinculó la huella (E16c);
+  - al aprobar, la cuenta no autorizada;
+  - al aprobar, demasiados intentos, con la cuenta regresiva.
+- **La cámara** leyendo, y **la cámara que no abre.**
+- **Entrando con Google** y **Entrando con la huella.**
+
+**Los caminos que andan:**
+
+- **Google:**
+  - en la computadora, la cuenta autorizada → Entrando → Vender;
+  - en el celular, la cuenta autorizada → Entrando → la hoja de la huella → Vender;
+  - la segunda cuenta muestra «no autorizada».
+- **La huella:** Entrando → Vender.
+- **Escanear:** la cámara → «¿Entrar en Chrome en Windows?» → la huella → Entrando → Vender.
+- **En la computadora, «El celular lee el QR»** (en el panel): Leído → Entrando → Vender.
+
+Desde el panel, Entrando se queda quieto para mirarlo; «Abrir la sesión» sigue a Vender. En la
+computadora, Alt muestra las teclas, las flechas marcan las cuentas de Google y Esc cierra la
+ayuda y la ventana.
+
+#### Lo que en la documentación frena el minimalismo
+
+1. **R7.1 y E38: la entrada se ve como `sign-in/adapted/` y `sign-in-phone-dark/final/`:**
+   - esas maquetas tienen la escena verde y el naranja propio (`#D83F0E`) en la computadora, y en
+     el celular la foto oscura, Google Sans y siempre oscura;
+   - la 1.5 cambia todo eso: toma la piel de la aplicación y el modo del dispositivo.
+   - **Propuesta:** que R7.1 diga qué tiene que haber (el QR, Google, la huella, escanear, los
+     avisos) y apunte a la maqueta elegida para cómo se ve.
+2. **R7.1, los textos del celular:**
+   - la regla pide a la vista «Accedé a tu cuenta para gestionar precios, ventas y stock desde
+     cualquier lugar.»;
+   - lo pasé al «?» de «Iniciá sesión». El lema, las tres formas con su línea, los «o» y «¿No
+     tenés cuenta?…» quedan.
+   - **Propuesta:** que el subtítulo sea ayuda, no texto fijo.
+3. **R7.2, «Ver el manual» debajo de lo que hace Ferrebress:**
+   - lo que hace Ferrebress pasó al «?» de «El sistema del mostrador», y el manual quedó a su
+     lado, abajo.
+   - **Propuesta:** que la regla diga «a la vista en la entrada de la computadora», sin decir
+     debajo de qué.
+4. **R2.1, el botón de Google:**
+   - la maqueta aprobada usa el tema azul relleno (`filled_blue`);
+   - acá va «outline» (blanco) en claro y «filled_black» en oscuro, para que el único color fuerte
+     siga siendo el turquesa y el botón acompañe el modo. Son temas de Google; el botón sigue
+     siendo el suyo, en su marco y sin atajo.
+   - **Propuesta:** que la regla diga que el tema sigue al modo.
+5. **R2.11 dice «Entrar con la huella» y R7.1 dice «Ingresar con huella»:** viene de antes. Usé
+   el de R7.1, que es el de la pantalla. Habría que unificarlo.
+6. **R3.4, la entrada encima de lo que había:** cuando la sesión vence, la entrada aparece
+   encima de la pantalla. La maqueta muestra la entrada sola, con el aviso, como la aprobada.
+7. **Lo que agregué porque la regla lo pide y la maqueta aprobada no lo mostraba:**
+   - el aviso de Google vencido (R2.1);
+   - el código que ya no sirve (pantallas, fila 1);
+   - leer el QR sin huella vinculada y no vincularla (R2.7, E16b y E16c);
+   - las negativas al aprobar con la cuenta regresiva (R2.5);
+   - la cámara que no abre (R2.5).
+
+### 02 a 06 · Personas, configuración, quién hizo qué y administración
+
+#### Lo que vale para los cinco capítulos
+
+- **La acción principal es la única turquesa** («Autorizar a alguien», «Nuevo rol», «Guardar rol»,
+  «Reproducir el día», «Abrir el envío»). Lo demás va liso o suave.
+- **Lo que explica va al «?»** al lado de lo que explica: la línea de cada ajuste, el porqué de un
+  aviso, cómo se calcula un tope. A la vista quedan el nombre, el valor, el rango (corto: «7 a 730
+  días») y los estados.
+- **Un aviso que tiene que verse dice el estado en una línea** («Todavía no entró · avisale por
+  fuera», «La IA está apagada») y deja el detalle en su «?».
+- **Sin el pie de los atajos** en las listas (Archivos de listas, Lectores, IA), como en Catálogo:
+  las teclas siguen a la vista con Alt.
+- **Los estados vacíos dicen solo el título**, sin el párrafo de abajo.
+- **El resumen de arriba, en segundo plano**: tarjetas blancas, el color queda en el ícono y el
+  número (Quién hizo qué); los accesos de Administración, chicos y sin sombra.
+
+#### Usuarios (`users`)
+
+**La tarea:** ver a una persona y manejar su acceso.
+
+- **A la vista:** la lista con el buscador; la tarjeta con nombre, estado, roles, sesiones y celulares
+  con huella; «Autorizar a alguien» en turquesa.
+- **Se achicó:** «Se perdió un celular» es un botón liso en la computadora y una fila roja suave más
+  baja en el celular (sin su subtítulo); el correo de cada fila, en lila apagado; «Sin nombre: se ve
+  el correo hasta que entre» quedó «Sin nombre».
+- **Se guardó en «?»:** el porqué de cada aviso de la tarjeta (permisos que no tenés, único
+  Superadministrador, dada de baja, todavía no entró) y qué pasa al quitar un celular.
+- **Arreglo de regla (02 · R5.1):** la tarjeta propia ya no repite sus sesiones ni sus celulares
+  (la versión 1 los repetía); en su lugar, «Tus sesiones y celulares · En Configuración», que lleva a
+  `device-settings`.
+- **Sin permiso:** el marco muestra «Sin permiso» y la pantalla quita «Autorizar» y «Se perdió un
+  celular» de la cabecera (el kit ya no los copia: ver «El marco»).
+
+#### Roles (`roles`)
+
+**La tarea:** armar un rol tildando permisos y guardarlo.
+
+- **A la vista:** la lista con su buscador y «Nuevo rol»; en el rol, los tres pasos y «Guardar rol»
+  en turquesa; la vista previa a la derecha.
+- **Se achicó:** la explicación de cada permiso y el detalle de cada grupo, en lila más claro y más
+  chicos (la regla los pide a la vista); el pie de la vista previa quedó «Salir sin guardar lo
+  descarta».
+- **Se guardó en «?»:** para qué es la descripción, el «Solo lectura» del rol que da permisos que no
+  tenés, quiénes pueden recibir el rol.
+- **Se sumó (02 · R7.3):** la versión corta de la descripción, que la versión 1 no tenía.
+
+#### Configuración (`device-settings`, con `my-devices` e `install-prompt`)
+
+**La tarea:** cambiar cómo anda este dispositivo y cortar lo propio en otros.
+
+- **A la vista:** «Así la tenés»; cada ajuste con su nombre y su control; lo tuyo en otros
+  dispositivos, con «Se me perdió», «Cerrar» y «Quitar».
+- **Se guardó en «?»:** la línea que explicaba cada ajuste (nombre, animaciones, hora, instalar,
+  trabajar sin conexión); a quién vale «Así la tenés»; que la sesión de esta computadora se cierra
+  con «Salir».
+- **Queda a la vista, corto:** lo que es un estado («El dispositivo pide no animar», «Tiene la huella
+  de otra persona», «Vinculada el…», «La copia tiene más de 3 días», «No entra: faltan 120 MB»).
+- El aviso para instalar sigue en el celular (`?prompt=install`).
+
+#### Quién hizo qué (`audit-log`)
+
+**La tarea:** encontrar qué pasó, quién lo hizo y cuándo.
+
+- **A la vista:** los filtros, la lista y el detalle de la elegida.
+- **Se achicó:** las tres cuentas de arriba, en tarjetas blancas; la tira del día dice solo «Hoy · de
+  8 a 12 h» y «Ver el día».
+- **Se guardó en «?»:** qué es «hora no confirmada» y por qué no se guardan los datos personales de
+  un cliente.
+
+#### La cinta (`audit-tape`)
+
+**La tarea:** ver el día como una grabación.
+
+- Aprobada «tal cual»: solo cambió la piel. «Reproducir el día» pasó a turquesa.
+
+#### Administración (`administration`)
+
+**La tarea:** ver y cambiar un ajuste de todos.
+
+- **A la vista:** los grupos a la izquierda; cada ajuste con su nombre, su rango corto y su valor.
+- **Se achicó:** la franja «vale para todos» quedó una línea chica con su «?»; los accesos (Anomalías,
+  IA, Archivos, Lectores), chicos y sin sombra, con subtítulos de dos o tres palabras.
+- **Se guardó en «?»:** la línea que explica qué cambia cada ajuste, el certificado de ARCA, la zona
+  horaria, las categorías y los datos del negocio.
+- **Celular:** la lista de grupos con accesos compactos; en cada grupo, el ajuste con solo su rango y
+  su «?» (06 · R1.9). «Falta cargarla» sigue a la vista.
+
+#### Anomalías (`anomalies`, con `offline-review`)
+
+**La tarea:** revisar una anomalía y resolverla.
+
+- **A la vista:** estado, lista, detalle y la acción de la elegida («Abrir el envío», «Marcar
+  revisada»).
+- **Se achicó:** los filtros de capítulo y tipo, sin rótulo (dicen «Capítulo» y «Tipo» adentro) y en
+  la misma línea que los estados, que en la versión 1 se rompían en tres renglones.
+- **Se guardó en «?»:** cómo se cierra «Hecho sin conexión» y qué hacen aceptar y rechazar (queda a
+  la vista «Una decisión no se deshace»).
+
+#### Archivos de listas (`list-files`)
+
+**La tarea:** ver cuánto ocupan y bajar o borrar uno.
+
+- **A la vista:** «80 MB de 100 MB» con su barra; la lista con su estado, su fecha, cuánto ocupa y
+  sus botones.
+- **Se guardó en «?»:** cómo se borran solos y dónde se fija el tope.
+- **Arreglo de regla (06 · R10.1):** la lista va del más nuevo al más viejo (la versión 1 la
+  ordenaba al revés).
+
+#### IA (`ai-settings`)
+
+**La tarea:** prender o apagar la IA y ver cuánto gasta.
+
+- **A la vista:** «Usar la IA» con lo gastado en grande; cada funcionalidad con su interruptor, su
+  estado («Prendida», «Apagada»), lo del mes y su modelo; la clave; el tope y los intentos.
+- **Se guardó en «?»:** qué hace cada funcionalidad y qué pasa sin ella; cómo se cuenta el mes; la
+  clave; el tope; los intentos; el detalle de cada aviso (apagada, falta la clave, rechazada, tope,
+  80 %), que a la vista dice solo su titular.
+
+#### Lectores (`readers`)
+
+**La tarea:** ver los lectores de cada proveedor y activar o desactivar uno.
+
+- **A la vista:** la tabla por proveedor con su interruptor; en el detalle, proveedor, estado
+  (pastilla), última lista y «Desactivar» / «Activar».
+- **Se guardó:** lo conversado con la IA, en un desplegable con su resumen («2 de 3 intentos · US$
+  0,42»); el estado y «un lector no se edita», en «?».
+
+#### Lo que en la documentación frena el minimalismo
+
+1. **«En la computadora, cada ajuste con la línea que explica qué cambia y su rango» (06 ·
+   pantalla 1).**
+   - **Lo que hice:** la línea va al «?» al lado del nombre; el rango queda a la vista, corto.
+   - **Propuesta:** que la regla pida «el nombre, el valor y el rango; lo que explica, a mano».
+2. **«Cada permiso con su explicación» (02 · pantalla 2, R7.1).** Con 50 permisos, la pantalla del
+   rol es un muro de texto.
+   - **Lo que hice:** la dejé a la vista, más chica y más clara.
+   - **Propuesta:** la explicación en un «?» por permiso, o visible solo en el grupo abierto.
+3. **«Se perdió un celular», resaltado en rojo con borde en el celular (02 · pantalla 1).**
+   - **Lo que hice:** sigue rojo suave con borde, pero de una línea y sin subtítulo.
+   - **Propuesta:** que la regla pida «que se distinga de las personas», sin el color.
+4. **Los avisos de la tarjeta de la persona y de la IA (02 · R3, R5; 06 · R13).** Las reglas dicen
+   qué explicar y no separan el estado del porqué.
+   - **Propuesta:** como en las notas del piloto, distinguir lo que tiene que verse (el estado) de lo
+     que explica (va en «?»).
+5. **Las claves y el porqué en Anomalías (06 · R9.9): «Una decisión no se deshace» y qué hacen
+   aceptar y rechazar.**
+   - **Lo que hice:** a la vista, solo «Una decisión no se deshace»; el resto, en «?». Al rechazar se
+     sigue pidiendo confirmación, que lo explica entero.
+6. **La versión corta de la descripción del rol (02 · R7.3)** faltaba en la versión 1.
+   - **Lo que hice:** la sumé, porque la regla la pide: en la computadora, «Versión corta» debajo de
+     la descripción, con su cuenta de 40; en el celular, «Descripción corta» a la vista y la larga en
+     un desplegable. Las listas de roles del celular (Roles y los roles de una persona) muestran la
+     corta. Es obligatoria al guardar.
+
+### 07 · Catálogo
+
+#### `products` · Catálogo → Productos (piloto)
+
+**La tarea:** encontrar un producto y ver o cambiar su ficha.
+
+- **A la vista:**
+  - el buscador;
+  - la lista con el encontrado marcado;
+  - en la ficha, la foto, el nombre, el precio en 44 px, el stock y el proveedor que se usa.
+- **Se achicó:** las acciones de la foto son tres botones lisos.
+- **Se escondió:**
+  - en desplegables, «N proveedores», «Datos» (unidad, IVA, código) y «Sector y mínimo»;
+  - en «?», el texto de arrastrar la foto y las notas de «Mínimo» y «Viene de a»;
+  - el pie de la lista, con sus atajos.
+- **Celular:**
+  - abre en la ficha del martillo; `?p=none` muestra la lista;
+  - «Así se calcula» va plegado, con el precio final a la vista, como decidió Carlos en el piloto (07 · R2.6 lo pide desplegado: ver abajo).
+
+#### `duplicates` · Catálogo → Duplicados (07 · 3 y 4)
+
+- **La tarea:** decidir si los dos productos son el mismo.
+- **A la vista:** la comparación lado a lado, lo distinto en amarillo, y «Es el mismo» (o «Después»
+  en una «Claude: puede ser»).
+- **Se achicó:** el número de pendientes y el filtro van en una línea; el filtro por motivo es un
+  desplegable con su cantidad, en vez de cinco chips en tres renglones.
+- **Se guardó en «?»:** la leyenda «Distinto / Igual, en gris», la explicación de «Misma
+  descripción», el «ante la duda, dejala para después» (queda «Ante la duda, después», chico) y ↑ ↓.
+- **Celular:** el filtro también es desplegable (los chips obligaban a correr la fila al costado).
+- `merge.js` y `merge.css` (Unir) quedan como estaban: los usa la ficha del piloto.
+
+#### Lo que en la documentación frena el minimalismo
+
+1. **«Así se calcula» desplegado en el celular (07 · R2.6):** ocupa media pantalla de la ficha y
+   empuja el stock fuera de la vista.
+   - **Propuesta:** plegado también en el celular, con el precio final siempre visible. Carlos lo eligió en el piloto y así quedó; falta cambiar la regla.
+2. **Los filtros por motivo de Duplicados (07 · 3, R11.8):** «un filtro por motivo, cada uno con su
+   cantidad».
+   - **Lo que hice:** un desplegable con la cantidad en cada opción, no cinco chips.
+
+### 08 · Listas de precios
+
+#### `price-lists` · Catálogo → Listas (08 · 1 y 2)
+
+- **La tarea:** encontrar un proveedor y ver qué tiene pendiente; subir una lista.
+- **A la vista:** el buscador, «Subir una lista» (turquesa) y, por proveedor, su última lista y lo
+  pendiente.
+- **Se achicó:** el contacto, en una línea (vendedor · teléfono); el correo y la nota, en otra más
+  apagada y cortada. El motivo de «No se pudo leer», en una línea cortada con el texto entero al
+  pasar el mouse. «Proveedor nuevo» es un botón llano. «8 proveedores y la lista propia» es una línea
+  chica.
+- **Se guardó en «?»:** «ya no cuenta para el más barato», soltar el archivo, ↑ ↓ y Enter.
+- **Subir una lista:** el texto del arrastre es «Excel, CSV o PDF con texto · hasta 30 MB» con un
+  «?»; los archivos de ejemplo de la maqueta van en un desplegable; «Completa / Solo cambios» lleva
+  una aclaración de cinco palabras.
+- **Celular:** «Dados de baja» vive en el «…» (ya estaba ahí) y su chip aparece solo con el filtro
+  puesto.
+
+#### `price-list-review` · Ver qué cambia y aplicar (08 · 3 y 6)
+
+- **La tarea:** revisar lo que cambia y aplicar.
+- **A la vista:** de quién y de cuándo es, si es completa, «Lector nuevo: revisala», los números que
+  filtran, el detalle con «Para revisar» primero y «Aplicar: 4 nuevos, 31 costos, 2 bajas», el único
+  botón de la cabecera.
+- **Se achicó:** el archivo, quién la subió y el lector, una línea apagada debajo. Los números
+  perdieron sus subtítulos salvo el promedio. Los títulos de grupo, cortos.
+- **Se guardó:** «Descartar» y «Bajar el archivo original» en el «…»; en «?», qué es «Para
+  revisar», que el promedio no los cuenta, que los nuevos entran sin precio y las teclas.
+- **Celular:** los números son pastillas en dos renglones con su «?».
+
+#### `supplier` · El proveedor (08 · 4 y 7)
+
+- **La tarea:** ver y cambiar los datos del proveedor y cómo cobra.
+- **A la vista:** las partes (Datos, Cómo cobra, Listas, Productos, Ofertas) y el formulario.
+- **Se achicó:** «Se guarda solo, con «Deshacer»» y «Solo lectura…» son una línea apagada.
+  «Terminadas y anuladas», en un desplegable.
+- **Se guardó:** «Dar de baja» en el «…» (era un bloque fijo al pie); en «?», el plazo de pago, los
+  descuentos encadenados, el IVA de arranque, qué pasa al reactivar y cómo funciona una oferta. «Los
+  datos los ve cualquiera con sesión» se sacó: no le sirve a quien mira.
+
+#### `own-list` · La lista propia (08 · 8)
+
+- **La tarea:** cargar los productos propios y los servicios.
+- **A la vista:** «Bajar la planilla modelo» y «Subir una lista», arriba; lo que tiene.
+- **Se achicó:** el párrafo de qué es, a una línea; las columnas de la planilla, en pastillas.
+- **Se guardó en «?»:** qué no tiene la lista propia y cómo se llena «precio» y «Servicio». Los dos
+  botones repetidos dentro de la tarjeta se sacaron (están en la cabecera).
+
+#### Lo que en la documentación frena el minimalismo
+
+1. **Listas muestra todo el contacto de cada proveedor (08 · 1, R1.3):** vendedor, teléfono, correo y
+   nota en cada renglón.
+   - **Lo que hice:** una línea (vendedor · teléfono) y otra apagada y cortada (correo · nota).
+   - **Propuesta:** que la lista diga nombre y teléfono, y el resto quede en la ficha del proveedor.
+2. **El motivo de «No se pudo leer», en la lista (08 · 1):** puede ser largo.
+   - **Lo que hice:** una línea cortada, con el texto entero al pasar el mouse.
+   - **Propuesta:** «un motivo corto» en la lista y el entero en el proveedor.
+3. **Ver qué cambia: archivo, quién la subió y cuándo (08 · 3, R6.2), y «sin los Para revisar» en el
+   promedio.**
+   - **Lo que hice:** el archivo y quién, una línea apagada; lo del promedio, en «?».
+4. **«Dar de baja» del proveedor:** la pantalla 4 no dice dónde va; la versión 1 lo tenía como un bloque
+   fijo al pie de Datos.
+   - **Lo que hice:** al «…», como dice el teclado («Otras cosas» de la ficha).
+   - **Propuesta:** que `screens.md` diga «en Otras cosas» también para el celular y el mouse.
+
+### 09 Stock, 11 Compras y 16 Conteos · el depósito
+
+Lo común del bloque está en `desktop/stock/depot.js` y `depot.css` (computadora) y en `phone/stock/depot-data.js`, `depot-phone.js` y `depot-phone.css` (celular): los datos, la ficha de stock, la historia, el ajuste, el selector de sector y los estados de la maqueta. Las pantallas que viven dentro de otra (la ficha de stock, «Hay N», «Sacar N», la historia del stock, cerrar un fallado, anotar un pago, la nota de crédito, anular) están hechas dentro de la suya.
+
+#### Las tareas y lo que se achicó o se guardó
+
+| Id | La tarea | Lo que se achicó o se guardó |
+|---|---|---|
+| `stock` | **Buscar un producto y ver cuánto hay.** El buscador grande arriba y, en la ficha, el número grande con «Hay N» en turquesa | El escáner del encabezado pasó al lado del buscador. Las columnas Sector y Mínimo salieron de la grilla: los productos van agrupados por sector y el mínimo está en la ficha, en el desplegable «Sector y mínimo». Los textos de los avisos de la ficha (sin contar, no inventariado, sin conexión) quedaron en una línea con su «?». Marca, código y proveedor, en gris chico. Abre con la ficha del martillo |
+| `faulty` | **Ver qué hay para reclamar a cada proveedor.** | El resumen es «N un. para reclamar» con «?». El motivo y quién lo anotó, en gris chico. Vacías sin explicación |
+| `to-buy` | **Tildar lo que se pide y armar el borrador.** | El resumen es un número grande; proveedores y cuándo se calculó, en gris; la explicación de qué entra, en «?». «Actualizar» es un ícono. En la computadora, Mínimo y Ya pedido pasaron debajo de «Hay» |
+| `purchase-orders` | **Encontrar un pedido y ver cuáles esperan.** | Las tres tarjetas de números son dos filtros chicos («Esperan mercadería», «Atrasados»), que filtran, como pide la pantalla, con «?» para el plazo de 7 días; «En borrador», que la pantalla no pide, salió (está en el filtro de estado). «Del más nuevo al más viejo» salió |
+| `purchase-order` | **Mandarlo (borrador) o recibirlo (enviado).** Ese botón es el único turquesa | Quién lo armó y lo mandó, en el desplegable «Quién y cuándo». El atrasado es una línea con «?» (salió la pastilla repetida). «Se guarda solo» y el aviso de permisos, cortos con «?» |
+| `receive` | **«Recibir mercadería».** | Las explicaciones de «A medio cargar» y «Pedidos que esperan», en «?» |
+| `receive-goods` | **Cargar lo que llegó, paso por paso.** | La foto dice «Opcional» con «?». Los totales, en un desplegable con el total a la vista; «el total no da» queda afuera, corto, con el detalle en «?». Sin conexión, descuento, escanear y «se guarda solo», en una línea con «?» |
+| `purchase` | **Ver la compra y, si falta, unirle la factura.** | Comprobante, fecha y pedido a la vista; plazo, vencimiento, quién la recibió y cuántos productos, en «Más datos» (el vencimiento y «vencida» se ven en su resumen). Corregir y anular, botones lisos |
+| `suppliers-debt` | **Cuánto se debe y a quién primero.** | «Se debe» grande; «Vencido» es un filtro chico y «A favor» una línea gris. Sin «Ver la deuda con proveedores», la lista con los importes tapados |
+| `supplier-account` | **Cuánto se le debe y «Anotar un pago».** | «Se le debe» grande arriba; el contacto, una tarjeta chica debajo. Las explicaciones (sin factura, saldo a favor), en «?» |
+| `counts` | **Retomar un conteo o empezar el que toca.** | «Desde cualquier celular» y la regla A, B y C, en «?». El conteo atrasado dice «Más de 7 días · en anomalías» |
+| `sectors` | **Ver y ordenar los sectores.** | «En el orden en que se recorre el local» pasó a «?» |
+| `count` | **Contar: buscar o escanear y anotar.** | Sin «falta contar» en cada renglón (ya están bajo «Falta contar»). «Encontrado sin producto» se ofrece solo al leer un código que no es de nadie |
+| `count-review` | **Revisar las diferencias y cerrar.** | La diferencia total, grande; las explicaciones de cada sección, en su «?» |
+| `count-history` | **Encontrar un conteo cerrado.** | «N cerrados», sin el orden escrito |
+
+#### Lo que se corrigió respecto de la 1 (para cumplir la documentación)
+
+- **Stock agrupado por sector** (09 · R3.6), en el orden del local y «Sin sector» al final. La 1
+  lo ordenaba alfabéticamente.
+- **Proveedores sin «Ver la deuda con proveedores»** (11 · R1.3): se ven los proveedores con los
+  importes tapados, «Vencido», «A favor» y los vencimientos. La 1 mostraba solo los contactos.
+- **«Encontrado sin producto»** (16 · R4.6): se ofrece solo después de leer un código que no es de
+  ningún producto. La 1 lo tenía siempre a mano (en la computadora un botón y Alt N; en el
+  celular, en el «…»). El estado de la maqueta `?offer=1` lo muestra en la computadora.
+- En `sectors`, el párrafo de ayuda usaba el atributo `data-help`, el mismo que abre la ayuda del
+  kit: tocarlo abría una ayuda vacía. Se renombró.
+
+#### Lo que en la documentación frena el minimalismo
+
+1. **09 · la ficha de stock muestra sector y mínimo** a la vista. Los guardé en un desplegable
+   «Sector y mínimo» con el valor en su resumen. Propuesta: que `screens.md` diga «a mano», no «a
+   la vista».
+2. **11 · R8.10, el saldo a favor «dice de dónde sale»**: obliga a un texto al lado del importe.
+   Quedó corto («sobró del pago del 05/12») y el resto en «?».
+3. **16 · R6.1**: en el celular «Revisar y cerrar» va en el «…» mientras falte contar. Queda
+   escondido justo cuando el conteo está a medio hacer; se respetó. Alternativa: un botón liso
+   abajo, siempre a la vista, con el turquesa recién al terminar.
+
+### 10 · Vender
+
+#### Vender (`sale`, piloto)
 
 **La tarea:** armar la lista de lo que lleva el cliente y cobrar.
 
@@ -98,7 +782,7 @@ conexión abajo. El panel «Estados» sigue a la derecha, para recorrer los esta
   - la explicación del buscador, del total y del cobro de una, en «?».
 - **Celular:** igual, con «Ver costos» en el menú.
 
-### Cobrar (`charge`)
+#### Cobrar (`charge`, piloto)
 
 **La tarea:** elegir cómo paga y cerrar.
 
@@ -111,58 +795,267 @@ conexión abajo. El panel «Estados» sigue a la derecha, para recorrer los esta
   que no se puede usar dice por qué en pocas palabras y va punteado.
 - **Se escondió:** la explicación de cómo se reparte el pago, en «?».
 
-### Catálogo (`products`)
+#### Ventas del día (`today-sales`, con Cambiar o devolver)
 
-**La tarea:** encontrar un producto y ver o cambiar su ficha.
+**Tarea:** encontrar una venta ya cobrada y hacer algo con ella.
 
 - **A la vista:**
-  - el buscador;
-  - la lista con el encontrado marcado;
-  - en la ficha, la foto, el nombre, el precio en 44 px, el stock y el proveedor que se usa.
-- **Se achicó:** las acciones de la foto son tres botones lisos.
-- **Se escondió:**
-  - en desplegables, «N proveedores», «Datos» (unidad, IVA, código) y «Sector y mínimo»;
-  - en «?», el texto de arrastrar la foto y las notas de «Mínimo» y «Viene de a»;
-  - el pie de la lista, con sus atajos.
-- **Celular:**
-  - abre en la ficha del martillo; `?p=none` muestra la lista;
-  - «Así se calcula» va desplegado, como pide la regla.
+  - el total vendido, las ventas, el promedio y la ganancia, en una tarjeta baja;
+  - el buscador y la lista;
+  - la venta abierta, con su total en 30 px.
+- **Se guardó:**
+  - en el desplegable «Medios y aparte», lo cobrado con cada medio, lo devuelto, lo anulado y los
+    cobros de cuenta corriente;
+  - la historia de la venta, en «Lo que le pasó · N»; queda abierta si le pasó algo;
+  - en «?», por qué no se corrige con la caja cerrada, el plazo de cambios y qué pasa con una
+    factura pendiente, un reintegro o algo «Sin mandar».
+- **Se achicó:**
+  - «Mandar la factura» y «Cambiar o devolver» son lila suave; «Corregir» y «Anular» son lisos
+    (Anular, en rosa);
+  - el buscador dice «Buscá una venta», y con qué datos busca va en el «?».
 
-## Lo que en la documentación frena el minimalismo
+#### Presupuestos (`quotes`)
 
-Lo que sigue no se rompió en silencio: en cada caso está lo que se hizo y lo que se propone.
+**Tarea:** encontrar un presupuesto y cobrarlo.
+
+- **A la vista:** el buscador, las pastillas de estado (las pide la regla) y la lista. En el
+  presupuesto abierto, «Cobrar» en turquesa y grande.
+- **Se guardó:** en «?», que no reserva stock, qué pasa al cobrar uno vencido o con un producto
+  dado de baja, y que el convertido no se edita.
+- **Se achicó:** «Llevar a Vender» y «Mandar» son lila suave; «PDF», «Editar» y «Borrar» son lisos.
+  En el celular, cada renglón de la lista dice solo cuántos renglones tiene y hasta cuándo vale.
+
+#### Pedidos de clientes (`customer-orders`)
+
+**Tarea:** ver qué llegó y cobrarlo o avisar.
+
+- **A la vista:**
+  - Pendientes, Llegaron y Sin retirar, como píldoras que filtran;
+  - el buscador y la lista;
+  - en el pedido abierto, «Cobrar» en turquesa.
+- **Se guardó:** en «?», qué significa «Sin retirar», que lo que llegó está apartado, que el
+  atrasado está en «Para comprar», cómo se descuenta la seña, y el orden de la lista.
+- **Se achicó:** los avisos, a una línea («Sin retirar desde el 05/11», «Llegó todo (…) · avisado»).
+
+#### Lo que no se vendió (`not-sold`)
+
+**Tarea:** ver qué se pidió y no había, y pasarlo a comprar.
+
+- **A la vista:** el período, los motivos, la lista y, en el grupo abierto, «Pasar a para comprar».
+- **Se guardó:** en «?», el orden de la lista. El texto de la vacía quedó en una línea.
+- **En el celular** sumé la pastilla «Motivo», a la vista y al lado de la hora. En la versión 1
+  estaba solo en «…», y 10 · pantalla 8 la pide a la vista. Sigue también en «…».
+
+#### Ítems libres (`free-items`)
+
+**Tarea:** decir a qué producto corresponde cada ítem libre.
+
+- **A la vista:** «Por revisar / Revisados», la lista y, en el renglón elegido, «Es este producto…»
+  en turquesa.
+- **Se guardó:** la línea «Anotar el producto no cambia la venta…», en un «?», y los atajos del pie.
+
+#### Lo que en la documentación frena el minimalismo
 
 1. **El costo y el margen en Vender (10 · R2.3, «Ver costos»):** la regla los muestra con un
    botón «Ver costos».
    - **Lo que hice:** lo dejé como un ojo en la cabecera de la lista, apagado al entrar.
-   - **Propuesta:** que la regla diga «ocultos hasta pedirlos» sin nombrar el botón.
-2. **«Así se calcula» desplegado en el celular (07 · R2.6):** ocupa media pantalla de la ficha y
-   empuja el stock fuera de la vista.
-   - **Propuesta:** plegado también en el celular, con el precio final siempre visible.
-3. **El porqué de un medio de pago que no se puede usar (R5.7):** tiene que verse sin tocar.
+   - **Propuesta:** que la regla diga «ocultos hasta pedirlos» sin nombrar el botón. Carlos eligió el ojo en el piloto; falta cambiar la regla.
+2. **El porqué de un medio de pago que no se puede usar (R5.7):** tiene que verse sin tocar.
    - **Lo que hice:** lo dejé, pero en tres o cuatro palabras.
-   - **Propuesta:** que la regla pida «una razón corta» y deje el detalle para el «?».
-4. **Los textos que explican, en general:** varias reglas piden «una línea que diga…» debajo de
-   un campo.
-   - **Lo que hice:** los pasé a «?».
-   - **Propuesta:** que la documentación distinga lo que tiene que verse siempre (un bloqueo, un
-     error) de lo que explica (va en la ayuda).
-5. **La tarjeta del vínculo y la conexión en el menú (00 · R1):** está siempre visible y ocupa
-   lugar en todas las pantallas.
-   - **Propuesta:** que sea solo la luz, y la tarjeta al tocarla, salvo cuando hay algo pendiente.
-6. **El contraste del turquesa:** letra blanca sobre `#1FC7D4` da cerca de 2:1, por debajo de lo
-   legible (4.5:1). La mantuve en «Cobrar» por fidelidad a PancakeSwap, con letra de 600 y 20 px.
-   - **Propuesta:** el turquesa hundido `#0098A1` (3.4:1), o letra violeta oscura sobre turquesa
-     (cerca de 8:1).
+   - **Propuesta:** que la regla pida «una razón corta» y deje el detalle para el «?». Carlos lo eligió en el piloto; falta cambiar la regla.
+3. **Lo que va aparte en Ventas del día (10 · R12.2)** pide lo devuelto, lo anulado y los cobros de
+   cuenta corriente arriba, con el total.
+   - **Lo que hice:** van en el desplegable «Medios y aparte».
+   - **Propuesta:** que la regla acepte «a un toque».
+4. **Las pastillas de estado de Presupuestos, «a la vista en la computadora» (10 · R17.7).** Son
+   cinco pastillas con número al lado del buscador.
+   - **Propuesta:** un solo selector «Sin convertir ⌄».
+5. **El filtro por motivo en el celular (10 · pantalla 8).** La regla lo pide a la vista y la
+   versión 1 lo tenía en «…».
+   - **Lo que hice:** sumé una pastilla «Motivo».
+   - **Pregunta:** ¿alcanza con «…»?
 
-## Lo que decidió Carlos sobre el piloto
+### 12 · Mejoras y errores
 
-1. «Cobrar» y toda acción turquesa llevan la letra en violeta oscuro (`--on-action`), no en blanco.
-2. Kanit en títulos y números; Manrope en el texto.
-3. Los costos en Vender quedan ocultos detrás del ojo hasta que se piden.
-4. «Así se calcula», en el celular, va plegado, con el precio final siempre a la vista.
-5. Las pestañas son la píldora rellena de lila.
-6. El medio de pago que no se puede usar dice el motivo en tres o cuatro palabras; el detalle va en «?».
-7. «Retomar la siguiente» va dentro del «…» de Vender.
-8. En el menú se ve solo la luz de conexión; la tarjeta aparece al tocarla o cuando hay algo pendiente.
-9. En la maqueta, las pantallas abren con un caso armado (una búsqueda hecha, una ficha abierta), para que se vea el estilo.
+#### `tickets` · Más → Mejoras y errores → Mis avisos (12 · 1)
+
+- **La tarea:** ver cómo van mis avisos y mandar uno nuevo.
+- **A la vista:** «Nuevo aviso» y la lista, con lo que cambió marcado.
+- **Se achicó:** el resumen («2 cambiaron · 6 mandados · 1 sin mandar»); «Abrir ›» es solo la flecha;
+  la fecha, apagada.
+- **Se guardó en «?»:** el texto de la lista vacía y el de sin conexión.
+
+#### `ticket` · El aviso (12 · 3)
+
+- **La tarea:** leer qué pasó con el aviso y contestar.
+- **A la vista:** el texto del aviso (18 px), su estado y la conversación con «Mandar».
+- **Se achicó:** «Cambiar el estado» es el único botón de la cabecera (contorno violeta).
+- **Se guardó:** los seis datos (quién, cuándo, versión, dispositivo, pantalla, número) en un
+  desplegable «Datos» con su resumen; «Los últimos pasos», plegados; «Igual al…», «Separar»,
+  «Bajar» y «Escribir» en el «…»; «Un mensaje mandado no se cambia ni se borra», en «?» en la
+  computadora (en el celular queda visible, chico, debajo de la caja).
+
+#### `all-tickets` · Todos (12 · 4)
+
+- **La tarea:** encontrar los avisos que hay que atender.
+- **A la vista:** los tres números que filtran (pastillas), la lista con los que frenan primero.
+- **Se achicó:** los filtros sin rótulos («Los dos tipos», «Sin terminar», «Todas las personas») y
+  sin «· Alt T» escrito; «Me frena».
+- **Se guardó en «?»:** el orden, cómo filtran los números y las teclas.
+
+#### `unreported-errors` · Errores sin aviso (12 · 5)
+
+- **La tarea:** ver qué errores pasan más y pasarlos a aviso.
+- **A la vista:** la tabla con la barra de cuántas veces.
+- **Se achicó:** «Pasar a aviso», botón llano; el resumen, «5 errores · 40 veces».
+- **Se guardó en «?»:** el aviso grande de qué es esta lista y los 90 días.
+
+#### Lo que en la documentación frena el minimalismo
+
+1. **Mis avisos vacía (12 · 1):** «dice que desde acá, o con «Avisar» desde cualquier pantalla, se
+   cuenta lo que anda mal».
+   - **Lo que hice:** una línea («Contá lo que anda mal o lo que querés mejorar») y lo de «Avisar», en «?».
+   - **Propuesta:** que la vacía diga qué hacer en una línea, con el botón; el «desde dónde», en la ayuda.
+
+### 13 · Clientes
+
+#### Clientes (`customers`, con Dar de alta)
+
+**Tarea:** encontrar un cliente.
+
+- **A la vista:** el buscador grande, los filtros y la lista, con el saldo en color.
+- **Se achicó:**
+  - lo que deben todos y lo que tienen a favor, como píldoras que filtran;
+  - «Cobrar» de cada renglón, en lila suave;
+  - en el celular, «Para recordar» es una fila baja que dice solo cuántos atrasados hay.
+- **Se sacó del renglón** «Cuenta corriente · sin límite», que la regla no pide en la lista y se ve
+  en la ficha. El orden y que los dados de baja no se ven van en «?».
+
+#### La ficha del cliente (`customer`, con Cobrar una cuenta, el resumen y Unir)
+
+**Tarea:** ver cuánto debe y cobrarle.
+
+- **A la vista:**
+  - el saldo grande (34 px) con lo atrasado debajo;
+  - «Cobrar», en turquesa: arriba a la derecha en la computadora y abajo, a todo lo ancho, en el
+    celular;
+  - las partes.
+- **Se guardó:**
+  - «Resumen» y «Recordar», en «…» de la ficha, como pide el teclado de 13 · pantalla 2. Antes
+    eran botones al lado de «Cobrar».
+  - En «?», qué es la cuenta habilitada, cómo se guardan los datos y para qué sirve el saldo a
+    favor.
+- **Se achicó:** el nombre no se repite en la tarjeta (ya es el título) y «cliente desde» va apagado.
+
+#### Para recordar (`to-remember`)
+
+**Tarea:** mandarle el recordatorio a cada atrasado.
+
+- **A la vista:** lo atrasado y la lista, con «Recordar» en lila suave en cada uno.
+- **Se guardó:** desde cuántos días se cuenta el atraso (de Administración), en un «?»; los atajos
+  del pie, afuera.
+- **Se achicó:** «Cobrar» de cada renglón es liso y la tarjeta del celular es más baja.
+
+#### Lo que en la documentación frena el minimalismo
+
+1. **El teclado de la ficha del cliente:** «Resumen» y «Recordar» van en «Otras cosas», según
+   13 · pantalla 2. Lo seguí. Si Carlos los quiere a la vista, vuelven como botones lisos al lado
+   de «Cobrar».
+
+### 14 · Cómo va el negocio y la caja
+
+#### Caja (`cash-register`, con Retiro, gasto e ingreso, y el ajuste)
+
+**Tarea:** anotar lo que entra y sale, y cerrar la caja.
+
+- **A la vista:** «Debería haber en efectivo» en 44 px, Retiro, Gasto e Ingreso, «Cerrar la caja»
+  en turquesa y la lista de movimientos.
+- **Se guardó:**
+  - los medios electrónicos, en el desplegable «Medios electrónicos»;
+  - «Se cuenta a ciegas», en dos palabras y con «?»;
+  - el aviso de quien no ve los totales («El cajón está tapado») y los de «sin cerrar» y «Sin
+    mandar», en una línea con «?».
+- **Se achicó:** «Ajuste de caja» es un botón liso.
+
+#### Cerrar la caja (`close-register`)
+
+**Tarea:** tipear lo contado y seguir.
+
+- **A la vista:** en cada paso, una frase corta y el número. En el paso 1, el total contado grande,
+  en 36 px.
+- **Se guardó:**
+  - en la computadora, la ayuda por billete y moneda, plegada en «Contar por billete y moneda»;
+    se abre sola si ya se usó;
+  - la explicación de cada paso, el corte y lo de «a ciegas», en «?»;
+  - los subtítulos de cada paso, en el costado.
+
+#### Cierres (`register-closings`, con el cierre y el ajuste de caja)
+
+**Tarea:** encontrar un cierre y abrirlo.
+
+- **Cambió poco:** la lista ya era la tarea. Se acortaron la vacía y el encabezado del celular, y
+  «Lo que se saca no es un retiro» pasó a un «?» en el cierre.
+- **El cierre** sigue mostrando todo lo que pide 14 · R8.3 (ver abajo).
+
+#### Resumen, Ventas, Compras, Inventario, Gastos y Para el contador (`overview`, `business-sales`, `business-purchases`, `inventory`, `expenses`, `accountant`)
+
+**Tarea:** ver de un vistazo cómo va el negocio en el período.
+
+- **A la vista:** los números grandes, en Kanit de 34 px, y la comparación con el período anterior.
+- **Resumen:** el resumen en palabras muestra la primera frase; las demás, en «N más». Antes era un
+  bloque violeta de cinco renglones.
+- **Gastos:** «Nuevo gasto» es la acción turquesa.
+- **Para el contador:** la aclaración de la cuenta aproximada queda a la vista, en una línea,
+  porque la pide la regla. Que la liquidación la hace el contador va en «?».
+- **Se guardó:** contra qué se compara, el subtítulo de cada tabla y el porqué de lo que va aparte.
+
+#### Lo que en la documentación frena el minimalismo
+
+1. **Las dos comparaciones de cada número (14 · R10.2).** En la computadora, cada número lleva la
+   comparación con el período anterior y con el año pasado: son dos renglones con su pastilla,
+   en cada tarjeta.
+   - **Lo que hice:** dejé las dos y apagué la del año pasado.
+   - **Propuesta:** que en la computadora sea como en el celular, la del año pasado al tocar el
+     número.
+2. **Los medios electrónicos de la caja abierta (14 · pantalla 1).** La regla los muestra junto a
+   lo esperado.
+   - **Lo que hice:** los guardé en un desplegable.
+   - **Propuesta:** que la regla diga «a un toque» en vez de «a la vista».
+3. **El cierre guardado (14 · R8.3)** pide doce cosas en la misma hoja: lo contado, los recuentos,
+   el fondo, los movimientos, los medios, el posnet, los reintegros, lo que llegó después y los
+   ajustes.
+   - **Lo que hice:** las dejé todas.
+   - **Propuesta:** arriba lo contado, lo esperado y la diferencia; el resto, en desplegables
+     cerrados, salvo los que piden algo (reintegros sin hacer, posnet sin comparar).
+4. **La aclaración de la cuenta aproximada (14 · R16.4)** tiene que verse siempre. La acorté a una
+   línea.
+   - **Propuesta:** que la regla pida «que diga que es aproximada», y lo que no cuenta, en la ayuda.
+
+### 15 · Sin conexión
+
+No tiene pantallas propias con marco. La luz, lo pendiente, el aviso al salir, lo que no pasó y el tope de horas son del kit (ver «El marco»); «Trabajar sin conexión» vive en Configuración; «Hecho sin conexión», en Anomalías; las marcas «Sin mandar» y «En revisión», en cada lista (Ventas del día, Clientes, Caja, Recibir, la compra, Mis avisos); la entrada del celular sin conexión, en `phone/sign-in/`.
+
+### 17 · Procesos
+
+#### `processes` · Más → Procesos (17 · 1)
+
+- **La tarea:** encontrar un proceso y abrirlo.
+- **A la vista:** el buscador y la lista. «Crear un proceso» para quien dibuja.
+- **Se guardó en «?»:** el tope de procesos y las teclas.
+
+#### `process` · El proceso (17 · 2)
+
+- **La tarea:** ver el dibujo.
+- **A la vista:** el dibujo, «Dibujar» (turquesa) y «Bajar».
+- **Se achicó:** el nombre y «para qué es» se ven como texto hasta tocarlos; la fecha de publicado,
+  apagada; el aviso del borrador, una línea («Hay un borrador de Marcos Paz, ayer 18:20»). Se sacó
+  «Seguir dibujando» del aviso: es el mismo «Dibujar» de la cabecera.
+- **Se guardó:** «Borrar» en el «…»; en «?», que el borrador no vale hasta publicarse.
+
+#### `process-editor` · El editor (17 · 3)
+
+- **La tarea:** dibujar y publicar.
+- **A la vista:** el dibujo, las herramientas para agregar, la caja elegida y «Publicar».
+- **Se achicó:** «Está completo: se puede publicar» pasó a «Listo para publicar», chico y verde.
+- **Se guardó:** «Bajar» y «Descartar el borrador» en el «…»; en «?», qué va en «Quién lo hace», el
+  largo de las respuestas y las teclas.

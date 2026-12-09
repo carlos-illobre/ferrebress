@@ -27,7 +27,7 @@ button.switch { border: 0; padding: 0; cursor: pointer; }
 .cu-big.success { background: var(--success-soft); } .cu-big.success b { color: var(--success-text); }
 .table s { text-decoration-thickness: 1px; }
 /* La hoja: lo que va a llevar el PDF del resumen */
-.cu-pdf { border: 1px solid var(--border-strong); border-radius: 12px; padding: 16px; display: grid; gap: 8px; background: #fff; font-size: 13px; box-shadow: var(--shadow-1); }
+.cu-pdf { border: 1px solid var(--border-strong); border-radius: 12px; padding: 16px; display: grid; gap: 8px; background: var(--surface); font-size: 13px; box-shadow: var(--shadow-1); }
 .cu-pdf .pdf-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
 .cu-pdf .pdf-head span { display: block; color: var(--text-2); font-size: 12px; }
 .cu-pdf .pdf-title { font-weight: 800; font-size: 15px; border-top: 1px solid var(--border); padding-top: 8px; }

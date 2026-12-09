@@ -18,7 +18,7 @@
 .dup-row .meta { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--text-2); font-weight: 650; }
 .dup-row.is-later .pair { color: var(--text-2); }
 .motive { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 800; white-space: nowrap; }
-.motive.barcode { background: var(--pine); color: #fff; }
+.motive.barcode { background: var(--pine); color: var(--on-pine); }
 .motive.desc { background: var(--pine-soft); color: var(--pine-text); }
 .motive.same { background: var(--sunken-2); color: var(--ink); }
 .motive.maybe { background: var(--sunken); color: var(--text-2); }

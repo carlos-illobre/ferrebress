@@ -1,4 +1,4 @@
-/* Más → Administración (06 · pantalla 1). Lo común del bloque, en block.css. */
+/* Más → Administración (06 · pantalla 1). Lo común del bloque, en ../../common/block.css. */
 .admin-intro { display: grid; gap: var(--s3); }
 .pay-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
 .pay { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; border-radius: 10px; background: var(--sunken); }

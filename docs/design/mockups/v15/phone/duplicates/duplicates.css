@@ -1,6 +1,6 @@
 /* Duplicados y Unir en el celular (07 · pantallas 3 y 4). Lo de la tarjeta y la lista es del kit. */
 .motive { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 99px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
-.motive.barcode { background: var(--pine); color: #fff; }
+.motive.barcode { background: var(--pine); color: var(--on-pine); }
 .motive.desc { background: var(--pine-soft); color: var(--pine-text); }
 .motive.same { background: var(--sunken-2); color: var(--ink); }
 .motive.maybe { background: var(--sunken); color: var(--text-2); }
@@ -10,7 +10,7 @@
 .dup-slot { display: grid; gap: 8px; margin-bottom: 12px; }
 .dup-search .row { display: flex; align-items: center; gap: 8px; }
 .dup-search { display: grid; gap: 8px; }
-.dup-search .meter { height: 6px; border-radius: 3px; background: rgba(0,0,0,.08); overflow: hidden; }
+.dup-search .meter { height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; }
 .dup-search .meter b { display: block; height: 100%; background: var(--pine); transform-origin: left; transition: transform .4s var(--ease); }
 .dup-row { display: grid; gap: 8px; width: 100%; text-align: left; padding: 14px 16px; }
 .dup-row + .dup-row { border-top: 1px solid var(--border); }

@@ -53,3 +53,9 @@
 .flow-zoom .pct { min-width: 48px; text-align: center; font-size: 13px; font-weight: 750; align-self: center; }
 .flow-wrap { position: relative; min-height: 0; display: flex; flex-direction: column; }
 .flow-wrap > .flow-view { flex: 1; }
+/* Modo oscuro: los mismos roles, con su fondo hondo */
+html[data-theme="dark"] {
+  --role-1-soft: #1A2A38; --role-2-soft: #36231A; --role-3-soft: #272C18; --role-4-soft: #2E2033; --role-5-soft: #182D2A;
+}
+html[data-theme="dark"] .flow-canvas .edge { stroke: #6E6880; }
+html[data-theme="dark"] .flow-canvas .arrow { fill: #6E6880; }

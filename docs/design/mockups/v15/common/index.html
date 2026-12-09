@@ -6,6 +6,7 @@
 <title>Kit · Ferrebress · versión 1.5</title>
 <!-- El muestrario del kit de la versión 1.5: cada pieza, como se usa. Cómo se usa cada una: ../design-notes.md -->
 <link rel="stylesheet" href="v15.css">
+<link rel="stylesheet" href="block.css">
 <style>
   body { overflow: auto; }
   .gal { max-width: 1240px; margin: 0 auto; padding: 32px 32px 80px; display: grid; gap: 28px; }
@@ -23,7 +24,7 @@
 <body data-frame="none">
 <div class="gal">
   <div>
-    <h1 class="t-title">El kit de la versión 1.5</h1>
+    <h1 class="t-title" style="display:flex;align-items:center;gap:12px">El kit de la versión 1.5 <button class="theme-btn" onclick="FBTheme.toggle()" aria-label="Cambiar de modo"><span class="theme-ico sun"><i class="icon" data-icon="sun"></i></span><span class="theme-ico moon"><i class="icon" data-icon="moon"></i></span></button></h1>
     <p class="t-detail" style="margin:4px 0 0">Las piezas que usan todas las pantallas. Cómo se usa cada una, en <code>design-notes.md</code>. Apretá Alt para ver las teclas.</p>
   </div>
 
@@ -42,6 +43,35 @@
       <span class="quiet">.quiet · un dato que no es la tarea</span>
       <span class="quieter">.quieter · el dato de un dato</span>
     </div>
+  </div></section>
+
+  <section class="card"><div class="card-body" style="display:grid;gap:16px">
+    <h2 class="t-section">1.5 · Las piezas que repetían las pantallas</h2>
+    <div>
+      <div class="group-head">La pastilla con número que filtra · <code>.stat-pills</code> <code>.stat-pill</code></div>
+      <div class="stat-pills">
+        <button class="stat-pill urgent" aria-pressed="true"><i class="icon-s" data-icon="clock"></i>Esperan mercadería <b class="n">5</b></button>
+        <button class="stat-pill error"><i class="icon-s" data-icon="triangle-alert"></i>Atrasados <b class="n">2</b></button>
+        <button class="stat-pill success"><i class="icon-s" data-icon="circle-check"></i>Llegaron <b class="n">3</b></button>
+      </div>
+    </div>
+    <div>
+      <div class="group-head">El buscador grande con «Escanear» · <code>.search-top</code></div>
+      <div class="search-top"><label class="search lg"><i class="icon" data-icon="search"></i><input placeholder="Buscá un producto"></label><button class="btn btn-soft scan-btn"><i class="icon" data-icon="scan-barcode"></i>Escanear</button></div>
+    </div>
+    <div class="grid2">
+      <div class="card" style="padding:16px 20px 4px">
+        <div class="hero"><span class="hero-label">Se debe <button class="help-q" data-help="Lo que se debe a todos los proveedores, con las facturas vencidas y las que vencen.">?</button></span><span class="hero-n num">$ 1.284.500</span><span class="quiet">3 proveedores · 2 facturas vencidas</span></div>
+        <details class="disclosure in-card" style="margin-top:12px"><summary>Medios electrónicos <span class="sum-val">$ 412.000</span></summary><div class="disclosure-body" style="padding-bottom:12px"><dl class="facts"><dt>Débito</dt><dd>$ 212.000</dd><dt>Transferencia</dt><dd>$ 200.000</dd></dl></div></details>
+      </div>
+      <div style="display:grid;gap:10px;align-content:start">
+        <div class="group-head">La fila que lleva a otra pantalla · <code>.go-row</code></div>
+        <button class="go-row"><i class="icon" data-icon="smartphone"></i><span class="grow"><b>Tus sesiones y celulares</b><small>En Configuración</small></span><i class="icon-s" data-icon="chevron-right"></i></button>
+        <div class="group-head" style="margin-top:6px">La fila de un ajuste con «?» · <code>.setting</code> (<code>block.css</code>)</div>
+        <div class="card" style="padding:0"><div class="setting"><div class="s-name">Días para recordar <button class="help-q" data-help="Desde cuántos días de atraso un cliente aparece en «Para recordar».">?</button></div><div class="s-what s-range quieter">7 a 730 días</div><div class="s-ctl"><input class="input num" style="width:90px" value="30"></div></div></div>
+      </div>
+    </div>
+    <p class="t-detail" style="margin:0">Una acción que va al «…» de la pantalla: un botón <code>hidden data-dots-item data-act="…"</code> en la cabecera (y <code>FB.refreshDots()</code> si la cabecera se redibuja).</p>
   </div></section>
 
   <section class="card"><div class="card-body">

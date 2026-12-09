@@ -103,3 +103,9 @@
 /* 1.5 · Procesos */
 .pe-ready { display: inline-flex; align-items: center; gap: 6px; font: 500 14px/1.2 var(--font-display); color: var(--success-text); margin: 0 4px 8px; }
 .pr-meta.quieter { font-size: 12.5px; color: var(--text-3); }
+/* Modo oscuro: los mismos roles, con su fondo hondo */
+html[data-theme="dark"] {
+  --role-1-soft: #1A2A38; --role-2-soft: #36231A; --role-3-soft: #272C18; --role-4-soft: #2E2033; --role-5-soft: #182D2A;
+}
+html[data-theme="dark"] .flow-canvas .edge { stroke: #6E6880; }
+html[data-theme="dark"] .flow-canvas .arrow { fill: #6E6880; }

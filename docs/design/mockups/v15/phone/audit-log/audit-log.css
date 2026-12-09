@@ -28,7 +28,7 @@
 
 /* «3 nuevas» */
 .new-banner { position: sticky; top: 52px; z-index: 4; display: flex; justify-content: center; height: 0; overflow: visible; pointer-events: none; }
-.new-banner button { pointer-events: auto; display: inline-flex; gap: 6px; align-items: center; height: 38px; padding: 0 16px; border-radius: 999px; background: var(--pine); color: #fff; font-weight: 750; font-size: 14.5px; box-shadow: var(--shadow-3); transform: translateY(-10px) scale(.9); opacity: 0; transition: transform var(--time-nav) var(--spring), opacity var(--time) var(--ease); }
+.new-banner button { pointer-events: auto; display: inline-flex; gap: 6px; align-items: center; height: 38px; padding: 0 16px; border-radius: 999px; background: var(--pine); color: var(--on-pine); font-weight: 750; font-size: 14.5px; box-shadow: var(--shadow-3); transform: translateY(-10px) scale(.9); opacity: 0; transition: transform var(--time-nav) var(--spring), opacity var(--time) var(--ease); }
 .new-banner.is-in button { transform: none; opacity: 1; }
 
 /* Cada acción: el ícono de su tipo, la franja de color y lo que pasó */

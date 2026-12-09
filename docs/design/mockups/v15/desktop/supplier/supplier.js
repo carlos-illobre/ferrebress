@@ -367,8 +367,6 @@
 
   /* ---------------- Eventos ---------------- */
   document.addEventListener("fb:ready", function () {
-    // 1.5: con la letra ya cargada, la píldora de la pestaña elegida se vuelve a medir
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { var t = document.querySelector(".tabs .tab.is-active"), k = document.querySelector(".tabs .tab-ink"); if (t && k) { k.style.width = t.offsetWidth + "px"; k.style.transform = "translateX(" + t.offsetLeft + "px)"; } });
     FB = window.FB; $ = FB.$; $$ = FB.$$;
     $$("[data-need]").forEach(function (b) { if (!FB.can(b.dataset.need)) b.remove(); });
     if (OWN) { var crumbH = $(".header h1"); if (crumbH) crumbH.textContent = "Lista propia"; }

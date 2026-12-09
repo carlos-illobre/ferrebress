@@ -55,7 +55,7 @@
 .cf-facts > span:nth-child(even) { overflow-wrap: anywhere; }
 
 /* El resumen de cuenta: lo que va a llevar el PDF */
-.cf-pdf { background: #fff; border-radius: 12px; box-shadow: var(--shadow-2); padding: 16px; display: grid; gap: 8px; font-size: 13.5px; }
+.cf-pdf { background: var(--surface); border-radius: 12px; box-shadow: var(--shadow-2); padding: 16px; display: grid; gap: 8px; font-size: 13.5px; }
 .cf-pdf .pdf-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
 .cf-pdf .pdf-head > div { display: grid; }
 .cf-pdf .pdf-head span:not(.pill) { font-size: 11.5px; color: var(--text-3); }

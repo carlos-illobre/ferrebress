@@ -9,6 +9,7 @@
    ========================================================================= */
 
 @import url("palette.css");
+@import url("theme-dark.css");
 
 :root {
   /* El marco del celular */
@@ -86,9 +87,9 @@ img { display: block; max-width: 100%; }
 .st-pill:active { transform: scale(.97); }
 .st-pill small { display: block; font-size: 11.5px; font-weight: 600; color: var(--text-3); }
 .st-pill .icon-s { color: var(--text-2); }
-.st-pill.is-red { background: var(--error-soft); border-color: #F3C9C2; color: var(--error-text); }
+.st-pill.is-red { background: var(--error-soft); border-color: transparent; color: var(--error-text); }
 .st-pill.is-red small { color: var(--error-text); }
-.st-pill.is-amber { background: var(--urgent-soft); border-color: #F5DFA6; color: var(--urgent-text); }
+.st-pill.is-amber { background: var(--urgent-soft); border-color: transparent; color: var(--urgent-text); }
 /* La barra chica que aparece al desplazarse: el título sigue a la vista */
 .ph-compact {
   position: absolute; left: 0; right: 0; top: 0; z-index: 6; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0 56px;
@@ -320,9 +321,9 @@ img { display: block; max-width: 100%; }
 .notice .grow { flex: 1; min-width: 0; }
 .notice .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .notice.info { background: var(--pine-soft); color: var(--pine); }
-.notice.urgent { background: var(--urgent-soft); color: #5E3D00; } .notice.urgent > .icon { color: var(--urgent-text); }
-.notice.error { background: var(--error-soft); color: #7D1D15; } .notice.error > .icon { color: var(--error-text); }
-.notice.success { background: var(--success-soft); color: #0B5434; } .notice.success > .icon { color: var(--success-text); }
+.notice.urgent { background: var(--urgent-soft); color: var(--notice-urgent, #5E3D00); } .notice.urgent > .icon { color: var(--urgent-text); }
+.notice.error { background: var(--error-soft); color: var(--notice-error, #7D1D15); } .notice.error > .icon { color: var(--error-text); }
+.notice.success { background: var(--success-soft); color: var(--notice-success, #0B5434); } .notice.success > .icon { color: var(--success-text); }
 .notice.inline { padding: 8px 12px; font-size: 14px; border-radius: 12px; }
 /* Vacío, cargando */
 .empty { display: grid; justify-items: center; text-align: center; gap: 10px; padding: var(--s8) var(--s4); }
@@ -464,8 +465,8 @@ img { display: block; max-width: 100%; }
 /* ---------------- Sin conexión (00 · R4.4): gris solo lo que no anda ---------------- */
 .offline-banner { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--sunken); color: var(--ink); font-size: 14px; font-weight: 650; line-height: 19px; }
 .offline-banner .grow { flex: 1; }
-.offline-banner.amber { background: var(--urgent-soft); color: #5E3D00; }
-.offline-banner.red { background: var(--error-soft); color: #7D1D15; }
+.offline-banner.amber { background: var(--urgent-soft); color: var(--notice-urgent, #5E3D00); }
+.offline-banner.red { background: var(--error-soft); color: var(--notice-error, #7D1D15); }
 .is-offline-dim { opacity: .45; filter: grayscale(1); pointer-events: none; user-select: none; }
 body.is-offline [data-net] { opacity: .42; filter: grayscale(1); pointer-events: none; }
 .net-why { display: none; font-size: 12.5px; font-weight: 650; color: var(--text-2); }
@@ -693,17 +694,17 @@ a, .link { color: var(--pine); }
 
 /* El marco: cabecera, vínculo, pestañas segmentadas, menú de abajo */
 .ph-back { color: var(--pine); border-radius: 12px; font-family: var(--font-display); font-weight: 500; }
-.st-pill { border-radius: 16px; border-color: var(--border); font-weight: 500; font-size: 12.5px; background: rgba(255, 255, 255, .8); }
+.st-pill { border-radius: 16px; border-color: var(--border); font-weight: 500; font-size: 12.5px; background: var(--glass-surface); }
 .st-pill small { color: var(--text-2); }
-.ph-compact { background: rgba(247, 244, 253, .92); }
+.ph-compact { background: var(--glass-bg); }
 .ph-tabs { background: transparent; box-shadow: none; padding: 4px var(--pad) 6px; }
 .ph-tabs .strip { gap: 2px; padding: 3px; border-radius: var(--radius); background: var(--sunken); border: 1px solid var(--border-strong); }
 .ph-tab { z-index: 1; height: 38px; padding: 0 14px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--pine); transition: color var(--time) var(--ease); }
-.ph-tab.is-active { color: #fff; font-weight: 500; }
-.ph-tab.is-active .count { background: rgba(255, 255, 255, .25); color: #fff; }
+.ph-tab.is-active { color: var(--on-selected); font-weight: 500; }
+.ph-tab.is-active .count { background: rgba(255, 255, 255, .25); color: var(--on-selected); }
 .ph-tab .count { min-width: 20px; height: 20px; font-size: 12px; }
-.ph-tabs .ink { z-index: 0; top: 3px; bottom: 3px; height: auto; border-radius: 12px; background: var(--text-2); box-shadow: inset 0 -1px 0 rgba(14, 14, 44, .2); }
-.ph-actionbar { background: rgba(255, 255, 255, .96); border-radius: 28px 28px 0 0; padding: 12px var(--pad); }
+.ph-tabs .ink { z-index: 0; top: 3px; bottom: 3px; height: auto; border-radius: 12px; background: var(--selected); box-shadow: inset 0 -1px 0 rgba(14, 14, 44, .2); }
+.ph-actionbar { background: var(--glass-surface); border-radius: 28px 28px 0 0; padding: 12px var(--pad); }
 .ph-nav { background: var(--surface); border-top-color: var(--border); }
 .nav-part { color: var(--text-2); font-weight: 500; font-size: 12.5px; }
 .nav-part .pip { border-radius: 16px; }
@@ -724,16 +725,16 @@ a, .link { color: var(--pine); }
 .btn-soft:active { background: var(--sunken-2); }
 .btn-plain { color: var(--pine); box-shadow: none; }
 .btn-danger { box-shadow: none; }
-.btn[disabled], .btn.is-disabled { opacity: 1; background: var(--sunken); color: #BDB6D4; border-color: transparent; box-shadow: none; }
+.btn[disabled], .btn.is-disabled { opacity: 1; background: var(--sunken); color: var(--disabled-text, #BDB6D4); border-color: transparent; box-shadow: none; }
 
 /* Pastillas, chips, segmentos */
 .pill { font-weight: 500; }
 .count { font-weight: 600; }
 .chip { border-color: var(--border); color: var(--text-2); font-weight: 500; }
-.chip.is-selected { background: var(--text-2); border-color: var(--text-2); color: #fff; }
+.chip.is-selected { background: var(--selected); border-color: var(--selected); color: var(--on-selected); }
 .segmented { background: var(--sunken); border: 1px solid var(--border-strong); border-radius: var(--radius); }
 .segmented > button { border-radius: 12px; color: var(--pine); font-weight: 500; }
-.segmented > button.is-selected { background: var(--text-2); color: #fff; box-shadow: none; font-weight: 500; }
+.segmented > button.is-selected { background: var(--selected); color: var(--on-selected); box-shadow: none; font-weight: 500; }
 
 /* Campos hundidos, lavanda */
 .input, .select, .textarea, .input-group, .search, .qty { background: var(--sunken); border: 1px solid var(--border-strong); box-shadow: inset 0 2px 2px -1px rgba(74, 74, 104, .1); }
@@ -745,7 +746,7 @@ a, .link { color: var(--pine); }
 
 /* Tarjetas y listas */
 .card, .list { border-radius: var(--radius-card); border-color: var(--border); box-shadow: var(--shadow-1); }
-.item + .item::before { background: #F1EEF5; }
+.item + .item::before { background: var(--rule); }
 .section-title { font-weight: 600; font-size: 16px; }
 .thumb { border-radius: 14px; }
 .avatar { background: var(--pine-soft); color: var(--pine); font-family: var(--font-display); font-weight: 600; }
@@ -761,10 +762,10 @@ a, .link { color: var(--pine); }
 .sheet-head h2 { font-weight: 600; letter-spacing: 0; }
 .sheet-head .head-icon { border-radius: 14px; color: var(--pine); }
 .sheet-foot { border-top: 0; }
-.page-head { background: rgba(247, 244, 253, .94); }
+.page-head { background: var(--glass-bg); }
 .page-head .ttl { font-weight: 500; }
 .page-foot { border-radius: 28px 28px 0 0; }
-.toast { background: var(--ink); border-radius: 18px; font-weight: 500; }
+.toast { background: var(--float); color: var(--on-float); border-radius: 18px; font-weight: 500; }
 
 /* ---------------- 1.5 · La ayuda («?») y el desplegable (como en la computadora) ---------------- */
 .help-q {
@@ -797,4 +798,94 @@ a, .link { color: var(--pine); }
 .soon-card .badge { width: 64px; height: 64px; border-radius: 22px; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine); }
 .soon-card h2 { margin: 6px 0 0; font: 600 22px/28px var(--font-display); }
 .soon-card p { margin: 0; color: var(--text-2); font-size: 15px; }
-@media (prefers-reduced-motion: reduce) { .disclosure[open] > .disclosure-body { animation: none; } }
+
+
+/* =========================================================================
+   1.5 · EL CIERRE DEL KIT (celular)
+   El sol y la luna, «Sin permiso» y las piezas que repetían las pantallas,
+   como en la computadora (v15.css). Cómo se usa cada una: ../design-notes.md.
+   ========================================================================= */
+:root { --glass-bg: rgba(247, 244, 253, .92); --glass-surface: rgba(255, 255, 255, .94); }
+
+/* El sol y la luna (00 · R11.2): en la cabecera, a la izquierda del «…»; un círculo de 44 px */
+.theme-btn { position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); color: var(--pine); box-shadow: var(--shadow-press); transition: transform var(--time-micro) var(--ease); }
+.theme-btn:active { transform: scale(.92); }
+.theme-ico { position: absolute; inset: 0; display: grid; place-items: center; transition: transform 320ms var(--spring), opacity 200ms var(--ease); }
+.theme-ico.sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+html[data-theme="dark"] .theme-ico.sun { opacity: 1; transform: none; }
+html[data-theme="dark"] .theme-ico.moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+
+/* Sin permiso: qué falta y las dos salidas; quién lo tiene, en un desplegable cerrado */
+.no-permission .np-who > summary { padding-left: 0; }
+.no-permission .np-who .who { margin-top: 6px; }
+
+/* La pastilla con número que filtra (como en la computadora) */
+.stat-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.stat-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+  font: 500 14.5px/1 var(--font-display); color: var(--text-2); box-shadow: var(--shadow-press); white-space: nowrap; }
+.stat-pill:active { transform: translateY(1px); }
+.stat-pill .n { font-weight: 600; color: var(--ink); }
+.stat-pill.urgent .n { color: var(--urgent-text); } .stat-pill.error .n { color: var(--error-text); } .stat-pill.success .n { color: var(--success-text); }
+.stat-pill.is-selected, .stat-pill[aria-pressed="true"] { outline: 2px solid var(--pine); outline-offset: 1px; color: var(--ink); }
+
+/* El buscador grande con «Escanear» al lado */
+.search-top { display: flex; gap: 8px; align-items: center; }
+.search-top .search { flex: 1; min-width: 0; }
+.search-top .scan-btn { min-height: 52px; border-radius: 18px; padding: 0 14px; }
+
+/* El desplegable dentro de una tarjeta, con el valor a la vista en el resumen */
+.disclosure.in-card { border-top: 1px solid var(--border); margin: 0 -16px; padding: 2px 16px 0; }
+.disclosure.in-card > summary { display: flex; width: 100%; padding: 0 4px; }
+.disclosure .sum-val { margin-left: auto; padding-left: 10px; font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
+.disclosure.in-card > summary::after { margin-left: 8px; }
+
+/* La fila que lleva a otra pantalla */
+.go-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px 14px; border-radius: 16px; background: var(--sunken); text-align: left; color: var(--ink); }
+.go-row:active { background: var(--pine-soft); transform: scale(.98); }
+.go-row > .icon { color: var(--pine); }
+.go-row .grow { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.go-row .grow small { font-size: 13px; color: var(--text-2); font-weight: 600; }
+
+/* La fila de un ajuste con su «?»: nombre + ? + rango corto, y el control a la derecha */
+.setting { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 12px 14px; }
+.setting .s-name { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.setting .s-range { grid-column: 1; font-size: 12.5px; color: var(--text-3); font-weight: 600; }
+.setting .s-ctl { grid-row: 1 / span 2; grid-column: 2; }
+
+/* El número grande de un resumen */
+.hero { display: grid; gap: 2px; }
+.hero-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 650; color: var(--text-2); }
+.hero-n { font-family: var(--font-display); font-weight: 600; font-size: 38px; line-height: 42px; color: var(--ink); }
+.hero-n.sm { font-size: 28px; line-height: 32px; }
+.group-head { font: 500 12px/16px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin: 0 0 6px; }
+
+/* =========================================================================
+   1.5 · EL MODO OSCURO de las piezas del kit (la paleta está en theme-dark.css)
+   ========================================================================= */
+html[data-theme="dark"] {
+  --glass-bg: rgba(18, 14, 26, .92); --glass-surface: rgba(39, 38, 44, .95);
+  --disabled-text: #7D7596;
+}
+html[data-theme="dark"] body { background: #000; }
+html[data-theme="dark"] .backdrop { background: rgba(0, 0, 0, .6); }
+html[data-theme="dark"] .blocker { background: rgba(8, 6, 11, .94); }
+html[data-theme="dark"] .page { box-shadow: -12px 0 30px -18px rgba(0, 0, 0, .8); }
+html[data-theme="dark"] .toast { border: 1px solid var(--border-strong); }
+html[data-theme="dark"] .input, html[data-theme="dark"] .select, html[data-theme="dark"] .textarea, html[data-theme="dark"] .input-group, html[data-theme="dark"] .search, html[data-theme="dark"] .qty { box-shadow: none; }
+html[data-theme="dark"] .tab-ink, html[data-theme="dark"] .ph-tabs .ink { box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .3); }
+html[data-theme="dark"] .wa-preview { background: #12301F; border-color: #1E4A31; color: #CDEFD9; }
+html[data-theme="dark"] .opt.is-selected .radio { box-shadow: inset 0 0 0 4px var(--surface); }
+html[data-theme="dark"] .cam-read { background: rgba(39, 38, 44, .97); }
+html[data-theme="dark"] .mock-states { border: 1px solid #4A3C6E; }
+html[data-theme="dark"] .mock-states select { background: var(--surface); color: var(--ink); }
+html[data-theme="dark"] .pill > button:active { background: rgba(255, 255, 255, .08); }
+html[data-theme="dark"] .thumb img { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure[open] > .disclosure-body { animation: none; }
+  .theme-ico { transition: none; }
+}
+
+/* Lo que va encima de un fondo de color suave (el «?» sobre una tarjeta de señal) */
+:root { --on-soft: rgba(255, 255, 255, .6); }
+html[data-theme="dark"] { --on-soft: rgba(255, 255, 255, .1); }

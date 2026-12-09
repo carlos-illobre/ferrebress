@@ -28,7 +28,7 @@
 .pref button.switch .key { position: absolute; right: calc(100% + 8px); top: 1px; }
 .pref .segmented > button { min-height: 36px; }
 .pref .segmented .ex { font-weight: 600; color: var(--text-3); font-variant-numeric: tabular-nums; }
-.pref .segmented .is-selected .ex { color: var(--text-2); }
+.pref .segmented .is-selected .ex { color: inherit; opacity: .85; }
 .name-field { display: flex; gap: 8px; align-items: center; }
 .name-field .input { max-width: 300px; }
 .name-field .counter { font-size: 13px; font-weight: 700; color: var(--text-3); min-width: 40px; }
@@ -63,7 +63,7 @@
 .dev-block.will-cut { border-color: var(--error); }
 .dev-block.will-cut [data-cut] { background: var(--error-soft); }
 .dev-block.will-cut [data-cut] .nm, .dev-block.will-cut [data-cut] .dt { color: var(--error-text); }
-.dev-block.will-cut [data-cut] .tile { background: #fff; color: var(--error-text); }
+.dev-block.will-cut [data-cut] .tile { background: var(--surface); color: var(--error-text); }
 .dev-block.will-cut [data-cut] > .btn { display: none; }
 .dev-block.will-cut [data-cut] .cut-tag { display: inline-flex; }
 .dev-block .receipt { margin: 2px; }

@@ -101,8 +101,8 @@
 .quick-margins { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
 .quick-margins button { display: grid; gap: 2px; justify-items: center; padding: 10px 6px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface); font-weight: 800; font-size: 16px; }
 .quick-margins button small { font-size: 12px; color: var(--text-2); font-weight: 700; }
-.quick-margins button.is-selected { background: var(--pine); border-color: var(--pine); color: #fff; }
-.quick-margins button.is-selected small { color: rgba(255,255,255,.75); }
+.quick-margins button.is-selected { background: var(--pine); border-color: var(--pine); color: var(--on-pine); }
+.quick-margins button.is-selected small { color: var(--on-selected); opacity: .8; }
 .order-line { display: grid; grid-template-columns: 1fr 120px 32px; gap: 8px; align-items: center; }
 
 /* Con Alt apretado: las teclas entran sin desbordar el panel */
@@ -127,9 +127,9 @@ body.show-keys .secondary .btn > svg:first-child, body.show-keys .secondary .btn
 
 /* La lista: el nombre y el importe mandan; lo demás, lila y chico */
 .lines { border-radius: 24px; }
-.lines-head { grid-template-columns: minmax(0, 1fr) 132px 92px 108px 32px; padding: 14px 20px 10px; border-bottom: 1px solid #F1EEF5; font-family: var(--font-display); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
+.lines-head { grid-template-columns: minmax(0, 1fr) 132px 92px 108px 32px; padding: 14px 20px 10px; border-bottom: 1px solid var(--rule); font-family: var(--font-display); font-size: 12px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; }
 .line-main { grid-template-columns: minmax(0, 1fr) 132px 92px 108px 32px; }
-.line { padding: 10px 20px; border-bottom: 1px solid #F1EEF5; }
+.line { padding: 10px 20px; border-bottom: 1px solid var(--rule); }
 .line.is-marked { border-radius: 16px; }
 .line .name { font-size: 16px; font-weight: 700; }
 .line .meta { font-size: 12.5px; color: var(--text-3); font-weight: 600; }
@@ -153,7 +153,7 @@ body.show-keys .secondary .btn > svg:first-child, body.show-keys .secondary .btn
 
 /* El panel: el total grande y «Cobrar», lo único turquesa de la pantalla */
 .sale-right { border-radius: 28px; }
-.client-block { padding: 14px 16px 12px; border-bottom: 1px solid #F1EEF5; }
+.client-block { padding: 14px 16px 12px; border-bottom: 1px solid var(--rule); }
 .client-row { display: flex; align-items: center; gap: 8px; }
 .client-pick { flex: 1; min-height: 44px; padding: 0 14px; gap: 10px; border-radius: 16px; border: 1.5px dashed var(--border-strong); color: var(--pine); font-family: var(--font-display); font-weight: 500; font-size: 15px; }
 .client-pick:hover { background: var(--pine-soft); color: var(--pine); border-color: var(--pine); }
@@ -173,12 +173,12 @@ body.show-keys .secondary .btn > svg:first-child, body.show-keys .secondary .btn
 .charge-btn .grow { text-align: left; }
 .charge-zone .why { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 24px; font-size: 13px; font-weight: 650; }
 .charge-zone .why.is-reason { color: var(--error-text); }
-.secondary { grid-template-columns: 1fr 1fr; gap: 2px; padding-top: 6px; border-top: 1px solid #F1EEF5; }
+.secondary { grid-template-columns: 1fr 1fr; gap: 2px; padding-top: 6px; border-top: 1px solid var(--rule); }
 .secondary .btn { justify-content: flex-start; color: var(--text-2); font-size: 14px; font-weight: 500; padding: 0 10px; }
 .secondary .btn:hover { color: var(--pine); }
-.secondary .btn[disabled] { background: transparent; color: #C9C2DE; }
-.sale-toolbar .btn[disabled] { background: transparent; color: #C9C2DE; }
+.secondary .btn[disabled] { background: transparent; color: var(--disabled-text, #C9C2DE); }
+.sale-toolbar .btn[disabled] { background: transparent; color: var(--disabled-text, #C9C2DE); }
 .quick-margins button { border-radius: 16px; font-family: var(--font-display); font-weight: 600; }
-.quick-margins button.is-selected { background: var(--text-2); border-color: var(--text-2); }
+.quick-margins button.is-selected { background: var(--selected); border-color: var(--selected); color: var(--on-selected); }
 .hold-item, .pick-row { border-radius: 14px; }
 .motive-toast { border-radius: 24px; }

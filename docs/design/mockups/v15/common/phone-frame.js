@@ -37,6 +37,31 @@
   };
   Object.keys(EXTRA_ICONS).forEach(function (k) { if (window.ICONS && !window.ICONS[k]) window.ICONS[k] = EXTRA_ICONS[k]; });
 
+  /* ---------------- El modo claro u oscuro (00 · R11) ----------------
+     La misma lógica que theme.js (la entrada lo carga en el <head>): acá corre apenas se lee el marco,
+     antes de pintar la pantalla. La paleta oscura está en theme-dark.css, que importa phone.css. */
+  if (!window.FBTheme) (function () {
+    var KEY = "v15-theme", media = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+    var reduced = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+    var forced = null; try { forced = new URLSearchParams(location.search).get("theme"); } catch (e) { forced = null; }
+    if (forced !== "dark" && forced !== "light") forced = null;
+    function stored() { try { var v = localStorage.getItem(KEY); return v === "dark" || v === "light" ? v : null; } catch (e) { return null; } }
+    function store(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) { /* sin almacenamiento: vale para esta vista */ } }
+    function device() { return media && media.matches ? "dark" : "light"; }
+    function current() { return forced || stored() || device(); }
+    function paint(v) { document.documentElement.dataset.theme = v; document.dispatchEvent(new CustomEvent("themechange", { detail: v })); }
+    function swap(v) {
+      if (document.documentElement.dataset.theme === v) return;
+      var still = reduced.matches || (document.body && document.body.classList.contains("motion-off"));
+      if (document.startViewTransition && !still) document.startViewTransition(function () { paint(v); }); else paint(v);
+    }
+    window.FBTheme = { get: current, source: function () { return forced ? "forced" : stored() ? "chosen" : "device"; },
+      toggle: function () { forced = null; var v = current() === "dark" ? "light" : "dark"; store(v); swap(v); },
+      set: function (v) { forced = null; store(v === "device" ? null : v); swap(current()); } };
+    paint(current());
+    if (media && media.addEventListener) media.addEventListener("change", function () { if (!forced && !stored()) swap(device()); });
+  })();
+
   /* ---------------- El menú (00 · R1.1, R1.2) ----------------
      En el celular las cinco partes van abajo (Vender · Catálogo · Depósito · Negocio · Más; Caja y Cierres, pestañas de Vender); Más es una hoja con una sola lista, sin grupos, en el
      mismo orden, y adentro el menú de la persona (R1.10). */
@@ -109,6 +134,7 @@
       var c = $(".count", t), n3 = countOf(t.dataset.go);
       if (!n3) { if (c) c.remove(); } else if (c) c.textContent = n3; else t.insertAdjacentHTML("beforeend", countHtml(n3));
     });
+    remeasureInk();   // el número cambia el ancho de la pestaña: la píldora se vuelve a medir
   }
 
   /* ---------------- Los permisos (02 · R7.1): los mismos ids que frame.js ---------------- */
@@ -218,7 +244,7 @@
   }
   function go(id, how, query) {
     if (!id) return;
-    if (id === "sign-in") { location.href = "../../../sign-in/adapted/index.html"; return; }
+    if (id === "sign-in") { location.href = "../sign-in/index.html"; return; }
     var dest = id.split("?")[0];
     // 1.5: lo que todavía no está lleva a «Próximamente», con el menú de su parte
     if (READY.indexOf(dest) < 0) { try { sessionStorage.setItem("fb-ph-nav", how || "fade"); } catch (e) { /* nada */ } location.href = "../soon/index.html?id=" + encodeURIComponent(dest) + "&part=" + encodeURIComponent(document.body.dataset.part || ""); return; }
@@ -405,10 +431,11 @@
     var scroll = h('<div class="ph-scroll"></div>');
     var head = h('<header class="ph-head">' +
       (back ? '<a href="#" class="ph-back" data-go="' + back[1] + '" data-how="pop">' + icon("chevron-left", "icon-l") + "<span>" + esc(back[0]) + "</span></a>" : "") +
-      '<div class="ph-title-row"><h1 class="t-title">' + title + '</h1><div class="ph-actions"></div></div>' +
+      '<div class="ph-title-row"><h1 class="t-title">' + title + '</h1>' + themeButton() + '<div class="ph-actions"></div></div>' +
       '<div class="ph-status"><button class="st-pill" data-status="link"></button><button class="st-pill" data-status="conn" hidden></button></div></header>');
+    var needed = body.dataset.perm, denied = !!(needed && !can(needed));   // sin permiso, no se copian los botones de la pantalla
     var tpl = $("#header-actions");
-    if (tpl) $(".ph-actions", head).appendChild(tpl.content.cloneNode(true));
+    if (tpl && !denied) $(".ph-actions", head).appendChild(tpl.content.cloneNode(true));
     scroll.appendChild(head);
     var tabs = tabsFor(part, body);
     if (!back && tabs && tabs.filter(function (t) { return can(t.perm); }).length > 1) {
@@ -427,7 +454,7 @@
     app.appendChild(scroll);
     var bar = h('<div class="ph-actionbar"></div>');
     var tb = $("#action-bar");
-    if (tb) bar.appendChild(tb.content.cloneNode(true));
+    if (tb && !denied) bar.appendChild(tb.content.cloneNode(true));
     app.appendChild(bar);
     var nav = h('<nav class="ph-nav" aria-label="Menú"></nav>');
     nav.innerHTML = PARTS.filter(partVisible).map(function (p) {
@@ -455,19 +482,17 @@
         go(first.id, "fade");
       });
     });
+    $(".theme-btn", head).addEventListener("click", function () { window.FBTheme.toggle(); });
+    paintThemeButton();
     $('[data-status="link"]', head).addEventListener("click", openLink);
     $('[data-status="conn"]', head).addEventListener("click", openPending);
     paintStatus();
     placeInk();
-    // Con la letra ya cargada, los anchos cambian: se vuelve a ver qué entra
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
-      fitTabs(); var a = $(".ph-tab.is-active:not([hidden])"), ink = $(".ph-tabs .ink");
-      if (a && ink) { ink.style.width = a.offsetWidth + "px"; ink.style.transform = "translateX(" + a.offsetLeft + "px)"; }
-    });
+    // Con la letra ya cargada, los anchos cambian: se vuelve a ver qué entra y se vuelve a medir la píldora
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitTabs(); remeasureInk(); });
+    if (window.ResizeObserver && $(".ph-tabs .strip")) { var ro = new ResizeObserver(function () { remeasureInk(); }); ro.observe($(".ph-tabs .strip")); $$(".ph-tab", app).forEach(function (t) { ro.observe(t); }); }
     paint(device);
-    var needed = body.dataset.perm;
-    if (needed && !can(needed)) {
-      bar.innerHTML = ""; $$(".ph-actions").forEach(function (a) { a.innerHTML = ""; });
+    if (denied) {
       noPermission(section, { screen: body.dataset.permScreen || title.toLowerCase(), permission: body.dataset.permName || permName(needed.split(",")[0]) });
       return true;
     }
@@ -518,13 +543,31 @@
     strip.scrollLeft = Math.max(0, a.offsetLeft - 40);
     var x = a.offsetLeft, w = a.offsetWidth, prev = null;
     try { prev = JSON.parse(sessionStorage.getItem("fb-ph-ink") || "null"); sessionStorage.setItem("fb-ph-ink", JSON.stringify({ part: document.body.dataset.part, x: x, w: w })); } catch (e) { prev = null; }
-    // 1.5: la tinta es una píldora detrás de la pestaña elegida (interruptor segmentado)
+    // 1.5: la tinta es una píldora detrás de la pestaña elegida (interruptor segmentado); se desliza desde la de antes
     ink.style.width = w + "px";
     if (prev && prev.part === document.body.dataset.part && prev.x !== x) {
-      ink.style.transition = "none"; ink.style.transform = "translateX(" + prev.x + "px) scaleX(" + (prev.w / w) + ")";
+      ink.style.transition = "none"; ink.style.transform = "translateX(" + prev.x + "px)";
       requestAnimationFrame(function () { requestAnimationFrame(function () { ink.style.transition = ""; ink.style.transform = "translateX(" + x + "px)"; }); });
     } else ink.style.transform = "translateX(" + x + "px)";
   }
+
+  /* La píldora, medida de nuevo sin deslizar (carga Kanit, cambia un número, cambia el ancho) */
+  function remeasureInk() {
+    var a = $(".ph-tab.is-active:not([hidden])"), ink = $(".ph-tabs .ink");
+    if (!a || !ink) return;
+    ink.style.width = a.offsetWidth + "px"; ink.style.transform = "translateX(" + a.offsetLeft + "px)";
+    try { sessionStorage.setItem("fb-ph-ink", JSON.stringify({ part: document.body.dataset.part, x: a.offsetLeft, w: a.offsetWidth })); } catch (e) { /* nada */ }
+  }
+  /* El sol y la luna (00 · R11.2): en la cabecera de cada pantalla, a la izquierda del «…»; 44 px de toque */
+  function themeButton() {
+    return '<button class="theme-btn" aria-pressed="false" aria-label="Modo oscuro"><span class="theme-ico sun">' + icon("sun", "icon") + '</span><span class="theme-ico moon">' + icon("moon", "icon") + "</span></button>";
+  }
+  function paintThemeButton() {
+    var dark = window.FBTheme.get() === "dark", label = dark ? "Modo claro" : "Modo oscuro";
+    $$(".theme-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(dark)); b.setAttribute("aria-label", label); b.title = label; });
+  }
+  function themeValue() { return window.FBTheme.source() === "device" ? "device" : window.FBTheme.get(); }
+  document.addEventListener("themechange", function () { paintThemeButton(); var sel = $('.mock-states [data-g="theme"]'); if (sel) sel.value = themeValue(); });
 
   /* ---------------- 1.5 · La ayuda («?») ----------------
      En el celular, el «?» abre una hoja corta. Mismo marcado que en la computadora:
@@ -672,7 +715,7 @@
       '<div class="segmented block" role="radiogroup"><button class="is-selected" data-type="bug">' + icon("bug", "icon-s") + 'Algo anda mal</button><button data-type="idea">' + icon("sparkles", "icon-s") + "Una mejora</button></div>" +
       '<div class="field"><label for="tk-text">Contá qué pasó</label><textarea id="tk-text" class="textarea" placeholder="Por ejemplo: no me deja poner las cuotas">' + esc(draftTicket) + '</textarea><div class="error-text" hidden>' + icon("circle-alert", "icon-s") + "Escribí qué pasó: es lo único que hace falta.</div></div>" +
       '<div class="field" data-shot><div class="label">La captura <span class="optional">ya tapada</span></div><div style="display:flex;gap:12px;align-items:center">' +
-      '<div style="width:64px;height:120px;border-radius:10px;border:1px solid var(--border);background:var(--background);display:grid;align-content:start;gap:5px;padding:8px 6px;flex:none"><b style="height:6px;width:70%;background:var(--sunken-2);border-radius:3px"></b><b style="height:14px;background:#fff;border-radius:4px"></b><b style="height:9px;background:var(--ink);opacity:.8;border-radius:3px"></b><b style="height:9px;background:var(--ink);opacity:.8;border-radius:3px;width:60%"></b><b style="height:9px;background:var(--ink);opacity:.8;border-radius:3px;width:80%"></b></div>' +
+      '<div style="width:64px;height:120px;border-radius:10px;border:1px solid var(--border);background:var(--background);display:grid;align-content:start;gap:5px;padding:8px 6px;flex:none"><b style="height:6px;width:70%;background:var(--sunken-2);border-radius:3px"></b><b style="height:14px;background:var(--surface);border-radius:4px"></b><b style="height:9px;background:var(--ink);opacity:.8;border-radius:3px"></b><b style="height:9px;background:var(--ink);opacity:.8;border-radius:3px;width:60%"></b><b style="height:9px;background:var(--ink);opacity:.8;border-radius:3px;width:80%"></b></div>' +
       '<div style="display:grid;gap:6px;justify-items:start"><span class="t-detail">Sin datos de clientes ni costos.</span><button class="btn sm btn-soft" data-a="drop">' + icon("trash-2", "icon-s") + 'Quitar</button><button class="btn sm btn-plain" data-a="steps">' + icon("list", "icon-s") + "Qué pasos van</button></div></div>" +
       '<ol class="t-detail" data-steps hidden style="margin:6px 0 0;padding-left:20px"><li>Vender · tocó «Cobrar»</li><li>Cobrar · eligió Crédito</li><li>Cobrar · tocó «6 cuotas»</li></ol></div>' +
       '<div class="field"><div class="label">Fotos <span class="optional">hasta 3</span></div><div style="display:flex;gap:8px"><button class="btn sm" style="flex:1" data-a="cam">' + icon("camera", "icon-s") + 'Sacar foto</button><button class="btn sm" style="flex:1" data-a="gal">' + icon("images", "icon-s") + "De la galería</button></div><div class=\"pills\" data-photos></div></div>" +
@@ -700,7 +743,7 @@
   }
   function somethingWrong() {
     var d = sheet({ icon: "triangle-alert", tone: "error", title: "Algo salió mal", dismissable: false,
-      body: '<div class="stack"><p class="t-body" style="margin:0">No se pudo mostrar lo que pediste. Lo que hacías sigue como estaba.</p><div class="notice"><span class="grow">Código <b class="num">E-4F2A</b> · hoy 11:32</span></div><p class="t-detail" style="margin:0">Si avisás, va la captura tapada y los últimos pasos.</p></div>',
+      body: '<div class="stack"><p class="t-body" style="margin:0">Lo que hacías sigue como estaba.</p><p class="quiet" style="margin:0;display:flex;align-items:center;gap:8px">Código <b class="num">E-4F2A</b> · hoy 11:32 <button class="help-q" data-help="Si avisás, va la captura tapada (sin datos de clientes ni costos) y los últimos pasos, sin lo que escribiste. «Seguir sin avisar» manda solo el código, la hora y la pantalla." data-help-title="Qué se manda">?</button></p></div>',
       foot: '<button class="btn btn-plain" data-a="skip">Seguir sin avisar</button><button class="btn btn-primary" data-a="report">Avisar y seguir</button>' });
     $('[data-a="skip"]', d.el).addEventListener("click", function () { d.close("ok"); });
     $('[data-a="report"]', d.el).addEventListener("click", function () { d.close("ok"); toast("Avisaste el error E-4F2A", { ok: true }); });
@@ -718,9 +761,9 @@
   }
   function mustUpdate() {
     var el = h('<div class="blocker"><div class="card raised"><div class="tile action" style="width:56px;height:56px;border-radius:16px">' + icon("refresh-cw", "icon-l") +
-      '</div><div class="t-section">Hay que actualizar</div><p class="t-detail" style="margin:0">El servidor ya no entiende esta versión. Tarda unos segundos y no se pierde nada.</p><button class="btn btn-primary lg block">Actualizar</button></div></div>');
+      '</div><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">Hay que actualizar <button class="help-q" data-help="El servidor ya no entiende esta versión. Tarda unos segundos y no se pierde nada.">?</button></div><button class="btn btn-primary lg block">Actualizar</button></div></div>');
     device.appendChild(el); paint(el);
-    $(".btn", el).addEventListener("click", function () { location.reload(); });
+    $(".btn-primary", el).addEventListener("click", function () { location.reload(); });
   }
   /* 03 · R1.5: al hacer entrar a otra computadora, el celular avisa una vez, 6 s, con «Desvincular» */
   function relinked() { toast("Ahora este celular está vinculado a Chrome en Windows", { icon: "monitor-smartphone", ms: 6000, action: { label: "Desvincular", fn: confirmUnlink } }); }
@@ -729,9 +772,10 @@
   function noPermission(container, o) {
     container.innerHTML = '<div class="card no-permission fade-in"><div class="door">' + icon("lock", "icon-xl") + "</div>" +
       '<h2 class="t-section" style="margin:0">No tenés permiso para ' + o.screen + "</h2>" +
-      '<p class="t-body" style="margin:0">Hace falta «' + o.permission + "»" + (o.purpose ? ": " + o.purpose : "") + ".</p>" +
-      '<dl class="who"><div><dt>Lo tienen</dt><dd style="margin:0">Administrador (Lucía Ferreyra) · Encargado (Marcos Paz)</dd></div><div><dt>Te lo da</dt><dd style="margin:0">Lucía Ferreyra</dd></div><div><dt>Tus roles</dt><dd style="margin:0">' + person.roles.join(", ") + "</dd></div></dl>" +
-      '<button class="btn btn-primary block" data-go="sale">Ir a Vender</button><button class="btn block" data-a="copy">' + icon("clipboard-copy", "icon-s") + "Copiar el pedido</button></div>";
+      '<p class="t-body" style="margin:0">Falta «' + o.permission + "»" + (o.purpose ? ": " + o.purpose : "") + ".</p>" +
+      '<button class="btn btn-primary block" data-go="sale">Ir a Vender</button><button class="btn block" data-a="copy">' + icon("clipboard-copy", "icon-s") + "Copiar el pedido</button>" +
+      // 1.5: quién lo tiene y quién lo da, en un desplegable cerrado
+      '<details class="disclosure np-who"><summary>Te lo da Lucía Ferreyra</summary><div class="disclosure-body"><dl class="who"><div><dt>Lo tienen</dt><dd style="margin:0">Administrador (Lucía Ferreyra) · Encargado (Marcos Paz)</dd></div><div><dt>Te lo da</dt><dd style="margin:0">Lucía Ferreyra</dd></div><div><dt>Tus roles</dt><dd style="margin:0">' + person.roles.join(", ") + "</dd></div></dl></div></details></div>";
     paint(container);
     $('[data-a="copy"]', container).addEventListener("click", function () { toast("Copiaste el pedido: pegalo en un mensaje", { ok: true }); });
   }
@@ -903,7 +947,8 @@
         { id: "ask", label: "La computadora pide", options: [["none", "Nada"], ["scan", "Escanear"], ["photo", "Una foto"], ["photo-heic", "Una foto (elige una HEIC)"], ["photo-cut", "Una foto (se corta)"]] },
         { id: "camera", label: "La cámara", options: [["ok", "Con permiso"], ["denied", "Sin permiso del navegador"]] },
         { id: "notice", label: "Avisos del marco", options: [["none", "Ninguno"], ["new-version", "Hay una versión nueva"], ["must-update", "Hay que actualizar"], ["something-wrong", "Algo salió mal"], ["rejected", "Algo sin conexión no pasó"], ["relinked", "Ahora vinculado a otra computadora"]] },
-        { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] }
+        { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] },
+        { id: "theme", label: "Modo", value: themeValue, options: [["device", "Como el dispositivo"], ["light", "Claro"], ["dark", "Oscuro"]], onChange: function (v) { window.FBTheme.set(v); } }
       ].concat(extraStates);
       var p = h('<div class="mock-states"><h4>Estados de la maqueta <button aria-label="Cerrar">×</button></h4></div>');
       groups.forEach(function (g) {
@@ -1050,7 +1095,7 @@
     offline: offline, vibrate: vibrate, setCount: setCount, count: countOf, permName: permName, PERMISSIONS: PERM, prefs: prefs, time: fmtTime,
     closePopovers: function () {}, list: function () {}, mark: function () {}, clearMark: function () {}, onKey: null, phone: true,
     norm: norm, pickFrom: pickFrom, choose: choose, chooseButton: chooseButton, askQty: askQty, steps: steps, track: track, stepIn: stepIn,
-    kpi: kpi, delta: delta, compare: compare, periodBar: periodBar, help: help
+    kpi: kpi, delta: delta, compare: compare, periodBar: periodBar, help: help, placeInk: function () { remeasureInk(); }
   };
   loadState();
   function start() {

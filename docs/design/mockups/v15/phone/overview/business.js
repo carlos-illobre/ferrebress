@@ -433,8 +433,7 @@
   // Las pestañas que no puede ver no aparecen (R9.3): el marco no conoce los permisos de la maqueta
   function fixTabs() {
     FB.$$(".ph-tab[data-go]").forEach(function (t) { var rule = TAB_RULE[t.dataset.go]; if (rule && !rule()) t.remove(); });
-    var a = FB.$(".ph-tab.is-active"), ink = FB.$(".ph-tabs .ink");
-    if (a && ink) { ink.style.transition = "none"; ink.style.width = a.offsetWidth + "px"; ink.style.transform = "translateX(" + a.offsetLeft + "px)"; }
+    FB.placeInk();
   }
 
   // Arriba a la derecha: «Actualizar» (R9.5)
@@ -480,15 +479,3 @@
   });
 })();
 
-/* 1.5 (para pasar al kit): la píldora de las pestañas se vuelve a ubicar cuando termina de cargar la letra
-   (Kanit cambia el ancho de cada pestaña después de que el marco la ubicó). */
-(function () {
-  function reInk() {
-    var a = document.querySelector(".tab.is-active, .ph-tab.is-active:not([hidden])"), ink = document.querySelector(".tab-ink, .ph-tabs .ink");
-    if (!a || !ink) return;
-    ink.style.transition = "none"; ink.style.width = a.offsetWidth + "px"; ink.style.transform = "translateX(" + a.offsetLeft + "px)";
-    requestAnimationFrame(function () { ink.style.transition = ""; });
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(reInk, 0); setTimeout(reInk, 400); });
-  window.addEventListener("load", function () { setTimeout(reInk, 50); });
-})();

@@ -46,8 +46,8 @@
 .mg:active { transform: scale(.96); }
 .mg b { font-size: 17px; font-weight: 800; }
 .mg span { font-size: 12.5px; font-weight: 650; color: var(--text-2); }
-.mg.is-selected { background: var(--pine); border-color: var(--pine); color: #fff; }
-.mg.is-selected span { color: rgba(255,255,255,.78); }
+.mg.is-selected { background: var(--pine); border-color: var(--pine); color: var(--on-pine); }
+.mg.is-selected span { color: var(--on-selected); opacity: .8; }
 .fc-margins.is-saving .mg { opacity: .45; pointer-events: none; }
 .mg-own { grid-column: span 3; display: flex; gap: 8px; }
 .mg-own .input-group { flex: 1; }
@@ -87,7 +87,7 @@
 .mp-card { display: grid; grid-template-columns: 48px 1fr 28px; gap: 4px 12px; align-items: start; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border-strong); background: var(--surface); text-align: left; width: 100%; transition: border-color var(--time-micro), box-shadow var(--time-micro); }
 .mp-card .radio { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border-strong); display: grid; place-items: center; }
 .mp-card.is-main { border-color: var(--pine); box-shadow: inset 0 0 0 1px var(--pine); }
-.mp-card.is-main .radio { border-color: var(--pine); background: var(--pine); box-shadow: inset 0 0 0 4px #fff; }
+.mp-card.is-main .radio { border-color: var(--pine); background: var(--pine); box-shadow: inset 0 0 0 4px var(--surface); }
 .mp-card .facts { grid-column: 1 / -1; font-size: 14px; margin-top: 6px; }
 .mp-card .facts .diff { color: var(--action-text); }
 
@@ -108,18 +108,18 @@
 .fc-price .t-label, .fc-stock .t-label { font-family: var(--font-display); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 .fc-price .big { font-family: var(--font-display); font-size: 44px; line-height: 48px; font-weight: 600; letter-spacing: 0; }
 .fc-price .side b { font-family: var(--font-display); font-weight: 600; color: var(--text-2); }
-.fc-fold { color: var(--pine); font-family: var(--font-display); font-weight: 500; border-top-color: #F1EEF5; }
+.fc-fold { color: var(--pine); font-family: var(--font-display); font-weight: 500; border-top-color: var(--rule); }
 .fc-calc .line { font-size: 14px; color: var(--text-2); }
 .mg { border-radius: 16px; border-color: var(--border); box-shadow: var(--shadow-press); color: var(--pine); }
 .mg b { font-family: var(--font-display); font-weight: 600; }
 .mg span { color: var(--text-3); font-weight: 600; }
-.mg.is-selected { background: var(--text-2); border-color: var(--text-2); }
+.mg.is-selected { background: var(--selected); border-color: var(--selected); color: var(--on-selected); }
 .fc-stock .n { font-family: var(--font-display); font-weight: 600; font-size: 28px; }
 .fc-disc > summary { display: flex; width: 100%; min-height: 52px; padding: 0 16px; border-radius: 0; }
 .fc-disc > summary::after { margin-left: 8px; }
 .fc-disc .sum-val { margin-left: auto; font-family: var(--font); font-size: 13px; font-weight: 600; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60%; }
-.fc-stock-acts + .fc-disc { border-top: 1px solid #F1EEF5; }
-.fc-disc > .disclosure-body > .fc-row:first-child { border-top: 1px solid #F1EEF5; }
-.fc-row + .fc-row { border-top-color: #F1EEF5; }
+.fc-stock-acts + .fc-disc { border-top: 1px solid var(--rule); }
+.fc-disc > .disclosure-body > .fc-row:first-child { border-top: 1px solid var(--rule); }
+.fc-row + .fc-row { border-top-color: var(--rule); }
 .fc-row .lbl { font-size: 14px; }
-.sup + .sup { border-top-color: #F1EEF5; }
+.sup + .sup { border-top-color: var(--rule); }

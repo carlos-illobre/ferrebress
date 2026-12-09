@@ -24,7 +24,7 @@
 .tp-day .bars i { width: 3px; height: 6px; border-radius: 1px; background: var(--border-strong); }
 .tp-day .bars i.red { background: var(--error); height: 10px; }
 .tp-day .bars i.amber { background: var(--urgent); height: 10px; }
-.tp-day.is-selected { background: var(--pine); border-color: var(--pine); color: #fff; }
+.tp-day.is-selected { background: var(--pine); border-color: var(--pine); color: var(--on-pine); }
 .tp-day.is-selected .bars i { background: rgba(255,255,255,.45); }
 .tp-day.is-selected .bars i.red { background: #FF8A7E; }
 .tp-day.is-selected .bars i.amber { background: #FFC94D; }
@@ -73,8 +73,8 @@
 .tp-head::before { content: ""; position: absolute; left: 58px; right: 12px; top: -1px; height: 2px; background: var(--action); opacity: .5; border-radius: 1px; }
 .tp-head::after { content: ""; position: absolute; left: 52px; top: -6px; border: 6px solid transparent; border-left: 8px solid var(--action); }
 .tp-fade-t, .tp-fade-b { position: absolute; left: 0; right: 0; height: 36px; pointer-events: none; z-index: 1; }
-.tp-fade-t { top: 0; background: linear-gradient(var(--background), rgba(244,242,236,0)); }
-.tp-fade-b { bottom: 0; background: linear-gradient(rgba(244,242,236,0), var(--background)); }
+.tp-fade-t { top: 0; background: linear-gradient(var(--background), transparent); }
+.tp-fade-b { bottom: 0; background: linear-gradient(transparent, var(--background)); }
 
 /* El subtítulo */
 .tp-sub { flex: none; position: relative; z-index: 3; background: var(--surface); border-radius: 22px 22px 0 0; box-shadow: var(--shadow-up); padding: 14px 16px calc(12px + var(--home-bar)); display: grid; gap: 10px; touch-action: pan-y; }
@@ -95,7 +95,7 @@
 .tp-ctrl { display: flex; gap: 8px; align-items: center; }
 .tp-ctrl .btn-icon { width: 52px; height: 52px; border-radius: 16px; flex: none; }
 .tp-ctrl .play { flex: 1; min-height: 52px; }
-.tp-focus { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 12px; border-radius: 999px; background: var(--pine); color: #fff; font-size: 13px; font-weight: 750; }
+.tp-focus { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 12px; border-radius: 999px; background: var(--pine); color: var(--on-pine); font-size: 13px; font-weight: 750; }
 .tp-focus .icon-s { width: 16px; height: 16px; }
 
 /* Demasiadas para la cinta; un día sin nada */
@@ -108,3 +108,7 @@
 /* 05 · R4.11: «Otras N» junta a las que no entran en seis columnas */
 .tp-others .avatar { background: var(--sunken-2); color: var(--text-2); font-size: 12px; }
 .tp-join { position: relative; z-index: 3; margin: 4px auto 0; display: flex; }
+/* Modo oscuro: sobre el violeta claro, las barras del día elegido van oscuras */
+html[data-theme="dark"] .tp-day.is-selected .bars i { background: rgba(26,16,48,.4); }
+html[data-theme="dark"] .tp-day.is-selected .bars i.red { background: #B0256D; }
+html[data-theme="dark"] .tp-day.is-selected .bars i.amber { background: #8A5A00; }

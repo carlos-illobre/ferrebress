@@ -471,8 +471,7 @@
     var screenId = document.body.dataset.screen;
     // Las pestañas que no puede ver no aparecen (R9.3)
     FB.$$(".tabs .tab").forEach(function (t) { var rule = TAB_RULE[t.dataset.go]; if (rule && !rule()) t.remove(); });
-    var act = FB.$(".tab.is-active"), ink = FB.$(".tab-ink");
-    if (act && ink) { ink.style.transition = "none"; ink.style.width = act.offsetWidth + "px"; ink.style.transform = "translateX(" + act.offsetLeft + "px)"; }
+    FB.placeInk();
     FB.addState({ id: "biz-perms", label: "Permisos en Negocio", value: B.perms, options: [["profit", "«Ver la ganancia» y «Cargar gastos» (Administrador)"], ["business", "Solo «Ver cómo va el negocio»"], ["debt", "Solo «Ver la deuda con proveedores»"], ["expenses", "Solo «Cargar gastos»"]],
       onChange: function (v) { B.perms = v; save(); var u = new URL(location.href); u.searchParams.delete("perms"); location.href = u.toString(); } });
     FB.addState({ id: "biz-data", label: "Los números", value: B.data, options: [["full", "Con datos"], ["empty", "Vacía: sin nada en el período"], ["loading", "Calculando (tarda)"], ["short", "Menos de un año de datos"]],
@@ -508,15 +507,3 @@
   });
 })();
 
-/* 1.5 (para pasar al kit): la píldora de las pestañas se vuelve a ubicar cuando termina de cargar la letra
-   (Kanit cambia el ancho de cada pestaña después de que el marco la ubicó). */
-(function () {
-  function reInk() {
-    var a = document.querySelector(".tab.is-active, .ph-tab.is-active:not([hidden])"), ink = document.querySelector(".tab-ink, .ph-tabs .ink");
-    if (!a || !ink) return;
-    ink.style.transition = "none"; ink.style.width = a.offsetWidth + "px"; ink.style.transform = "translateX(" + a.offsetLeft + "px)";
-    requestAnimationFrame(function () { ink.style.transition = ""; });
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(reInk, 0); setTimeout(reInk, 400); });
-  window.addEventListener("load", function () { setTimeout(reInk, 50); });
-})();

@@ -426,18 +426,6 @@
     { id: "k7", sector: "gra", closed: "03/09 17:30", by: "lf", who: ["lf"], counted: 36, diffs: 6, money: -12600 },
     { id: "k6", sector: "pin", closed: "14/08 18:00", by: "lf", who: ["mp"], counted: 85, diffs: 4, money: 7200 }
   ];
-  /* 1.5: la píldora de la pestaña se mide antes de que cargue Kanit y queda corrida; se vuelve a medir cuando
-     la pestaña cambia de tamaño con la letra ya cargada (para pasar al kit: frame.js, placeInk) */
-  document.addEventListener("fb:ready", function () {
-    var a = document.querySelector(".tab.is-active"), ink = document.querySelector(".tab-ink");
-    if (!a || !ink || !window.ResizeObserver) return;
-    var w0 = a.offsetWidth;
-    new ResizeObserver(function () {
-      if (a.offsetWidth === w0) return; w0 = a.offsetWidth;
-      ink.style.width = a.offsetWidth + "px"; ink.style.transform = "translateX(" + a.offsetLeft + "px)";
-      try { var st = JSON.parse(sessionStorage.getItem("fb-v15-ink") || "null"); if (st) { st.x = a.offsetLeft; st.w = a.offsetWidth; sessionStorage.setItem("fb-v15-ink", JSON.stringify(st)); } } catch (e) { /* nada */ }
-    }).observe(a.parentNode);
-  });
 
   window.DEPOT = {
     status: STATUS, orders: ORDERS, order: order, purchases: PURCHASES, purchase: purchase, docLabel: docLabel, termLabel: termLabel, anyProd: anyProd,

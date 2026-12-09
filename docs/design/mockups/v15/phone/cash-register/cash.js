@@ -41,10 +41,7 @@
     t.remove(); C.placeInk();
   };
   // Vuelve a poner la tinta debajo de la pestaña elegida después de sacar una
-  C.placeInk = function () {
-    var a = FB.$(".ph-tab.is-active"), ink = FB.$(".ph-tabs .ink"); if (!a || !ink) return;
-    ink.style.transition = "none"; ink.style.transform = "translateX(" + (a.offsetLeft + 8) + "px) scaleX(" + (a.offsetWidth - 16) + ")";
-  };
+  C.placeInk = function () { FB.placeInk(); };
   C.blocked = function () { return !(C.can("close") || C.can("move") || C.can("view") || C.can("adjust")); };
 
   /* ---------------- Fechas ---------------- */
@@ -424,15 +421,3 @@
   };
 })();
 
-/* 1.5 (para pasar al kit): la píldora de las pestañas se vuelve a ubicar cuando termina de cargar la letra
-   (Kanit cambia el ancho de cada pestaña después de que el marco la ubicó). */
-(function () {
-  function reInk() {
-    var a = document.querySelector(".tab.is-active, .ph-tab.is-active:not([hidden])"), ink = document.querySelector(".tab-ink, .ph-tabs .ink");
-    if (!a || !ink) return;
-    ink.style.transition = "none"; ink.style.width = a.offsetWidth + "px"; ink.style.transform = "translateX(" + a.offsetLeft + "px)";
-    requestAnimationFrame(function () { ink.style.transition = ""; });
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(reInk, 0); setTimeout(reInk, 400); });
-  window.addEventListener("load", function () { setTimeout(reInk, 50); });
-})();

@@ -72,7 +72,7 @@
 
 /* Las letras A, B y C (16 · R7) */
 .abc { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; font-size: 12px; font-weight: 800; background: var(--sunken); color: var(--text-2); flex: none; }
-.abc.a { background: var(--pine); color: #fff; }
+.abc.a { background: var(--pine); color: var(--on-pine); }
 .abc.b { background: var(--pine-soft); color: var(--pine-text); }
 .abc-split { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; }
 .abc-split b { margin-right: 6px; }

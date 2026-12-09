@@ -426,7 +426,7 @@
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$;
     D.quietDialogs();
-    if (!FB.can("users")) { $$(".header .actions [data-need]").forEach(function (b) { b.remove(); }); return; } // Sin permiso: lo muestra el marco; sus botones no aparecen (R7.7)
+    if (!FB.can("users")) return; // Sin permiso: lo muestra el marco, sin los botones de la cabecera (R7.7)
     // Lo que no se puede usar no aparece (R7.7)
     $$("[data-need]").forEach(function (b) { if (b.dataset.need.split(" ").some(function (x) { return !D.viewerCan(x); })) b.remove(); });
     if (!D.viewerCan("manageRoles")) $$('.tab[data-go="roles"]').forEach(function (t) { t.remove(); });
@@ -495,6 +495,3 @@
     if (q0.get("lost") === "yes") lostPermission();
   });
 })();
-/* 1.5: sin permiso el marco no lanza fb:ready; los botones de la cabecera tampoco se muestran (02 · R7.7).
-   Arreglo local: pasarlo al kit (frame.js, buildFrame: no copiar #header-actions si la pantalla está negada). */
-window.addEventListener("load", function () { if (window.FB && window.FB.denied) document.querySelectorAll(".header .actions [data-need]").forEach(function (b) { b.remove(); }); });

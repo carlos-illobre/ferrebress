@@ -82,7 +82,7 @@
 .sl-client.is-set { border-radius: 20px; }
 .sl-lines.list { border-radius: 24px; }
 .sl-line { padding: 14px 14px 12px 16px; }
-.sl-line + .sl-line { border-top-color: #F1EEF5; }
+.sl-line + .sl-line { border-top-color: var(--rule); }
 .sl-line .t-row { font-size: 16px; }
 .sl-line .amount { font-family: var(--font-display); font-weight: 600; font-size: 19px; color: var(--ink); }
 .sl-line .sl-qty { font-size: 14px; color: var(--text-3); }
@@ -91,7 +91,7 @@
 .sl-cost { color: var(--pine-text); margin-top: 2px; }
 .sl-account { border-radius: 20px; padding: 4px 16px; }
 .sl-account .line { font-size: 14px; padding: 7px 0; color: var(--text-2); }
-.sl-account .line + .line { border-top-color: #F1EEF5; }
+.sl-account .line + .line { border-top-color: var(--rule); }
 .sl-account .line .num { font-weight: 600; color: var(--text-2); border-bottom-color: transparent; }
 .sb-find .search { background: var(--sunken); border-radius: 18px; }
 .sb-find .scan { border-radius: 18px; }

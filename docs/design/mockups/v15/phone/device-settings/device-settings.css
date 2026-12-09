@@ -19,7 +19,7 @@
 .pref .segmented { width: 100%; }
 .pref .segmented > button { flex: 1; flex-direction: column; gap: 0; min-height: 52px; line-height: 18px; }
 .pref .segmented .ex { font-size: 12.5px; font-weight: 650; color: var(--text-3); }
-.pref .segmented > button.is-selected .ex { color: var(--text-2); }
+.pref .segmented > button.is-selected .ex { color: inherit; opacity: .85; }
 .name-field { display: flex; gap: 8px; align-items: center; }
 .name-field .input-group { flex: 1; min-width: 0; }
 .name-field .affix { font-size: 13px; }
@@ -52,8 +52,8 @@
 .dev-block.will-cut .db-item[data-cut] .btn { display: none; }
 .dev-block.will-cut .db-item[data-cut] .cut-tag { display: inline-flex; }
 .dev-block .receipt { margin: 12px 16px; }
-.mine-off { display: flex; gap: 10px; align-items: center; padding: 12px 14px; margin-bottom: 10px; border-radius: 14px; background: var(--urgent-soft); color: #5E3D00; font-size: 14.5px; font-weight: 600; }
+.mine-off { display: flex; gap: 10px; align-items: center; padding: 12px 14px; margin-bottom: 10px; border-radius: 14px; background: var(--urgent-soft); color: var(--notice-urgent); font-size: 14.5px; font-weight: 600; }
 
 /* El aviso para instalar (pantalla 2) */
 .inst { display: flex; gap: 14px; align-items: center; }
-.inst img { width: 56px; height: 56px; border-radius: 14px; box-shadow: var(--shadow-2); background: #fff; padding: 8px; }
+.inst img { width: 56px; height: 56px; border-radius: 14px; box-shadow: var(--shadow-2); background: var(--surface); padding: 8px; }

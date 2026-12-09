@@ -9,6 +9,31 @@
 (function () {
   "use strict";
 
+  /* ---------------- El modo claro u oscuro (00 · R11) ----------------
+     La misma lógica que theme.js (la entrada lo carga en el <head>): acá corre apenas se lee el marco,
+     antes de pintar la pantalla. La paleta oscura está en theme-dark.css, que importa v15.css. */
+  if (!window.FBTheme) (function () {
+    var KEY = "v15-theme", media = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+    var reduced = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+    var forced = null; try { forced = new URLSearchParams(location.search).get("theme"); } catch (e) { forced = null; }
+    if (forced !== "dark" && forced !== "light") forced = null;
+    function stored() { try { var v = localStorage.getItem(KEY); return v === "dark" || v === "light" ? v : null; } catch (e) { return null; } }
+    function store(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) { /* sin almacenamiento: vale para esta vista */ } }
+    function device() { return media && media.matches ? "dark" : "light"; }
+    function current() { return forced || stored() || device(); }
+    function paint(v) { document.documentElement.dataset.theme = v; document.dispatchEvent(new CustomEvent("themechange", { detail: v })); }
+    function swap(v) {
+      if (document.documentElement.dataset.theme === v) return;
+      var still = reduced.matches || (document.body && document.body.classList.contains("motion-off"));
+      if (document.startViewTransition && !still) document.startViewTransition(function () { paint(v); }); else paint(v);
+    }
+    window.FBTheme = { get: current, source: function () { return forced ? "forced" : stored() ? "chosen" : "device"; },
+      toggle: function () { forced = null; var v = current() === "dark" ? "light" : "dark"; store(v); swap(v); },
+      set: function (v) { forced = null; store(v === "device" ? null : v); swap(current()); } };
+    paint(current());
+    if (media && media.addEventListener) media.addEventListener("change", function () { if (!forced && !stored()) swap(device()); });
+  })();
+
   /* ---------------- El menú (00 · R1.2) ----------------
      Cada pestaña pide el permiso que dice el capítulo dueño; un perm con varios es «cualquiera de»
      (02 · R7.7: lo que no se puede usar no aparece). Sin perm, la ve cualquiera con sesión. Una parte
@@ -91,6 +116,7 @@
       var c = $(".count", t), n3 = countOf(t.dataset.go);
       if (!n3) { if (c) c.remove(); } else if (c) c.textContent = n3; else t.insertAdjacentHTML("beforeend", " " + countHtml(n3));
     });
+    placeInk(true);   // el número cambia el ancho de la pestaña: la píldora se vuelve a medir
   }
 
   /* ---------------- Los permisos (02 · R7.1 y cada capítulo) ----------------
@@ -135,7 +161,7 @@
   Object.keys(PEOPLE).forEach(function (k) { var p = PEOPLE[k]; p.has = p.perms === "*" ? null : closure(p.perms); });
 
   /* ---------------- Estado de la maqueta ---------------- */
-  var DEFAULTS = { persona: "admin", conn: "online", link: "direct", notice: "none", env: "prod" };
+  var DEFAULTS = { persona: "admin", conn: "online", link: "direct", used: "yes", notice: "none", env: "prod" };
   var state = {};
   function loadState() {
     var saved = {};
@@ -197,7 +223,7 @@
   /* ---------------- Navegación ---------------- */
   function go(id) {
     if (!id) return;
-    if (id === "sign-in") { location.href = "../../../sign-in/adapted/index.html"; return; }
+    if (id === "sign-in") { location.href = "../sign-in/index.html"; return; }
     var here = document.body.dataset.screen;
     if (id === here) return;
     // 1.5: lo que todavía no está lleva a «Próximamente», con el menú y las pestañas de su parte
@@ -666,25 +692,30 @@
     var app = h('<div class="app"></div>');
     var side = h('<nav class="sidebar" aria-label="Menú"></nav>');
     side.innerHTML =
-      '<div class="brand"><img class="logo" src="../../common/brand/logo-on-light.png" alt="Ferrebress"><img class="iso" src="../../common/brand/isotype.svg" alt="Ferrebress">' +
+      '<div class="brand"><img class="logo logo-light" src="../../common/brand/logo-on-light.png" alt="Ferrebress"><img class="logo logo-dark" src="../../common/brand/logo-on-dark.png" alt="Ferrebress"><img class="iso" src="../../common/brand/isotype.svg" alt="Ferrebress">' +
+      themeButton() +
       '<button class="btn btn-plain btn-icon sm collapse" data-menu-item data-menu-key="I" data-tip="Minimizar el menú" aria-label="Minimizar el menú">' + icon("panel-left-close", "icon") + "</button></div>" +
       PARTS.filter(partVisible).map(function (p) {
         var cnt = countHtml(partCount(p));
         return '<button class="nav-part' + (p.id === part.id ? " is-active" : "") + '" data-part-id="' + p.id + '" data-menu-item data-menu-key="' + p.key + '" data-tip="' + p.name + '">' +
           icon(p.icon, "icon") + '<span class="label">' + p.name + "</span>" + cnt + "</button>";
       }).join("") +
-      '<div class="sidebar-foot"><div class="status-card">' +
-      '<button class="status-line" data-status="link" data-menu-item data-menu-key="E"></button>' +
-      '<button class="status-line" data-status="conn" data-menu-item data-menu-key="L"></button></div>' +
-      '<button class="person" data-menu-item data-menu-key="P" data-tip="' + person.name + '"><span class="avatar">' + person.initials + '</span><span class="txt"><span class="name" style="display:block">' + person.name + '</span><span class="roles" style="display:block">' + person.roles.join(" · ") + "</span></span>" + icon("chevron-up", "icon-s") + "</button></div>";
+      // 00 · R4.1: en el menú, solo la luz; la tarjeta (el estado, el vínculo y lo que gasta) aparece al tocarla o sola si hay algo pendiente
+      '<div class="sidebar-foot"><div class="status-card" hidden>' +
+      '<button class="status-line" data-status="conn" data-menu-item data-menu-key="S"></button>' +
+      '<button class="status-line" data-status="link" data-menu-item data-menu-key="E"></button></div>' +
+      '<div class="foot-row"><button class="person" data-menu-item data-menu-key="P" data-tip="' + person.name + '"><span class="avatar">' + person.initials + '</span><span class="txt"><span class="name" style="display:block">' + person.name + '</span><span class="roles" style="display:block">' + person.roles.join(" · ") + "</span></span></button>" +
+      '<button class="conn-light" data-menu-item data-menu-key="L" aria-expanded="false"><span class="dot"></span></button></div></div>';
 
     var main = h('<div class="main"></div>');
     var header = h('<header class="header"><div class="titles"></div><div class="actions"></div></header>');
     var crumb = body.dataset.crumb ? body.dataset.crumb.split("|") : null;
     $(".titles", header).innerHTML = (crumb ? '<div class="crumb"><a href="#" data-go="' + crumb[1] + '">' + crumb[0] + "</a>" + icon("chevron-right", "icon-s") + "</div>" : "") +
       '<h1 class="t-title" style="margin:0">' + (body.dataset.title || titleOf(screenId)) + "</h1>";
+    // Sin permiso (02 · R7.7) la pantalla no se arma: tampoco se copian sus botones de cabecera
+    var needed = body.dataset.perm, denied = !!(needed && !can(needed));
     var tpl = $("#header-actions");
-    if (tpl) $(".actions", header).appendChild(tpl.content.cloneNode(true));
+    if (tpl && !denied) $(".actions", header).appendChild(tpl.content.cloneNode(true));
     main.appendChild(header);
 
     var tabs = tabsFor(part, body);
@@ -709,25 +740,49 @@
     wireFrame(app, part, tabs);
     paintStatus();
     placeInk();
+    watchInk();
+    paintThemeButton();
     decorate(document);
     // Sin permiso: la pantalla no se puede usar (02 · R7.7)
-    var needed = body.dataset.perm;
-    if (needed && !can(needed)) { noPermission(section, { screen: body.dataset.title || titleOf(screenId), permission: body.dataset.permName || permName(needed.split(",")[0]) }); return true; }
+    if (denied) { noPermission(section, { screen: body.dataset.title || titleOf(screenId), permission: body.dataset.permName || permName(needed.split(",")[0]) }); return true; }
     return false;
   }
 
-  function placeInk() {
+  /* 1.5: la tinta es una píldora detrás de la pestaña elegida (interruptor segmentado); al entrar se desliza
+     desde la pestaña de antes. placeInk(true) solo la vuelve a medir, sin deslizar: cuando carga Kanit, cuando
+     una pestaña suma un número (setCount) o cuando cambia el ancho de la tira (ResizeObserver, en buildFrame). */
+  function placeInk(remeasure) {
     var a = $(".tab.is-active"), ink = $(".tab-ink");
     if (!a || !ink) return;
     var x = a.offsetLeft, w = a.offsetWidth, prev = null;
-    try { prev = JSON.parse(sessionStorage.getItem("fb-v15-ink") || "null"); sessionStorage.setItem("fb-v15-ink", JSON.stringify({ part: document.body.dataset.part, x: x, w: w })); } catch (e) { prev = null; }
-    // 1.5: la tinta es una píldora detrás de la pestaña elegida (interruptor segmentado); se desliza
-    ink.style.width = w + "px";
+    if (remeasure) { ink.style.width = w + "px"; ink.style.transform = "translateX(" + x + "px)"; saveInk(x, w); return; }
+    try { prev = JSON.parse(sessionStorage.getItem("fb-v15-ink") || "null"); } catch (e) { prev = null; }
+    saveInk(x, w);
     if (prev && prev.part === document.body.dataset.part && prev.x !== x) {
-      ink.style.transition = "none"; ink.style.transform = "translateX(" + prev.x + "px) scaleX(" + (prev.w / w) + ")";
+      // de dónde viene: ancho y lugar de la pestaña de antes (solo transform y opacity para moverse; el ancho, sin animar)
+      ink.style.transition = "none"; ink.style.width = w + "px"; ink.style.transform = "translateX(" + prev.x + "px)";
       requestAnimationFrame(function () { requestAnimationFrame(function () { ink.style.transition = ""; ink.style.transform = "translateX(" + x + "px)"; }); });
-    } else ink.style.transform = "translateX(" + x + "px)";
+    } else { ink.style.width = w + "px"; ink.style.transform = "translateX(" + x + "px)"; }
   }
+  function saveInk(x, w) { try { sessionStorage.setItem("fb-v15-ink", JSON.stringify({ part: document.body.dataset.part, x: x, w: w })); } catch (e) { /* nada */ } }
+  function watchInk() {
+    var tabs = $(".tabs"); if (!tabs) return;
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { placeInk(true); });
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { placeInk(true); }); ro.observe(tabs); $$(".tab", tabs).forEach(function (t) { ro.observe(t); }); }
+  }
+
+  /* El sol y la luna (00 · R11.2): en el menú, también minimizado; el nombre dice a qué modo lleva */
+  function themeButton() {
+    return '<button class="theme-btn" data-menu-item data-menu-key="O" aria-pressed="false" aria-label="Modo oscuro" data-tip="Modo oscuro">' +
+      '<span class="theme-ico sun">' + icon("sun", "icon") + '</span><span class="theme-ico moon">' + icon("moon", "icon") + "</span></button>";
+  }
+  function paintThemeButton() {
+    var b = $(".theme-btn"); if (!b) return;
+    var dark = window.FBTheme.get() === "dark", label = dark ? "Modo claro" : "Modo oscuro";
+    b.setAttribute("aria-pressed", String(dark)); b.setAttribute("aria-label", label); b.dataset.tip = label; b.title = label;
+  }
+  document.addEventListener("themechange", function () { paintThemeButton(); var sel = $('.mock-states [data-g="theme"]'); if (sel) sel.value = themeValue(); });
+  function themeValue() { return window.FBTheme.source() === "device" ? "device" : window.FBTheme.get(); }
 
   function wireFrame(app, part) {
     $$(".nav-part", app).forEach(function (b) {
@@ -744,7 +799,13 @@
       this.innerHTML = icon(c ? "panel-left-open" : "panel-left-close", "icon"); delete this.dataset.menuKeyPlaced; decorate(this.parentNode);
       this.dataset.tip = c ? "Agrandar el menú" : "Minimizar el menú";
       try { sessionStorage.setItem("fb-v15-collapsed", c ? "1" : "0"); } catch (e) { /* nada */ }
-      setTimeout(placeInk, 340);
+      setTimeout(function () { placeInk(true); }, 340);
+    });
+    $(".theme-btn", app).addEventListener("click", function () { window.FBTheme.toggle(); });
+    $(".conn-light", app).addEventListener("click", function () { cardOpenByHand = !statusCardOpen(); paintStatus(); });
+    document.addEventListener("mousedown", function (e) {   // abierta a mano, se cierra al tocar afuera
+      if (!cardOpenByHand || e.target.closest(".sidebar-foot") || e.target.closest(".popover")) return;
+      cardOpenByHand = false; paintStatus();
     });
     $('[data-status="conn"]', app).addEventListener("click", function () { openPending(this); });
     $('[data-status="link"]', app).addEventListener("click", function () { openLink(this); });
@@ -791,26 +852,41 @@
     waiting: { dot: "off", text: "Esperando al celular", sub: "Moto G54 del mostrador" },
     none: { dot: "off", text: "Sin vincular", sub: "Vinculá el celular" }
   };
+  /* 00 · R4.1 y 03 · R4.6: la tarjeta aparece sola mientras hay algo pendiente (sin conexión, por enviar,
+     enviando, en rojo, o el vínculo caído después de haberse usado en la sesión) y se cierra sola cuando ya no */
+  var cardOpenByHand = false;
+  function somethingPending() {
+    return state.conn !== "online" || (state.used === "yes" && (state.link === "disconnected" || state.link === "waiting"));
+  }
+  function statusCardOpen() { return cardOpenByHand || somethingPending(); }
   function paintStatus() {
     var c = CONN[state.conn] || CONN.online, l = LINK[state.link] || LINK.direct;
     var cl = $('[data-status="conn"]'), ll = $('[data-status="link"]');
     if (!cl) return;
+    var card = $(".status-card"), light = $(".conn-light"), open = statusCardOpen();
+    if (card.hidden === open) { card.hidden = !open; if (open) { card.classList.remove("card-in"); void card.offsetWidth; card.classList.add("card-in"); } }
+    light.setAttribute("aria-expanded", String(open)); light.classList.toggle("is-open", open);
+    light.innerHTML = (c.spin ? '<span class="spinner" style="width:12px;height:12px;border-width:2px;color:var(--urgent)"></span>' : '<span class="dot ' + c.dot + '"></span>') +
+      '<span class="light-txt">' + c.text.split(" · ")[0] + "</span>" + icon(open ? "chevron-down" : "chevron-up", "icon-s");
+    light.classList.toggle("is-red", !!c.red);
+    light.dataset.tip = c.text; light.setAttribute("aria-label", "La conexión: " + c.text);
+    delete light.dataset.menuKeyPlaced;
     cl.classList.toggle("is-red", !!c.red);
     cl.innerHTML = (c.spin ? '<span class="spinner" style="width:10px;height:10px;border-width:2px;color:var(--urgent)"></span>' : '<span class="dot ' + c.dot + (state.conn === "online" ? "" : "") + '"></span>') +
       '<span class="txt">' + c.text + (c.red ? "<small style='color:inherit'>Buscá internet</small>" : "") + "</span>";
-    ll.innerHTML = icon("smartphone", "icon-s") + '<span class="txt">' + '<span style="display:flex;align-items:center;gap:6px"><span class="dot ' + l.dot + '"></span>' + l.text + "</span><small>" + l.sub + '</small></span><span class="meter-kb">' + (state.link === "server" ? "1,8 KB/min" : "0,4 KB/min") + "</span>";
+    ll.innerHTML = icon("smartphone", "icon-s") + '<span class="txt">' + '<span style="display:flex;align-items:center;gap:6px"><span class="dot ' + l.dot + '"></span>' + l.text + "</span><small>" + l.sub + '</small></span>' + (state.link === "disconnected" || state.link === "waiting" ? "" : '<span class="meter-kb">' + (state.link === "server" ? "1,8 KB/min" : "0,4 KB/min") + "</span>");
     cl.dataset.tip = c.text; ll.dataset.tip = "Celular: " + l.text;
-    delete cl.dataset.menuKeyPlaced; delete ll.dataset.menuKeyPlaced; decorate($(".status-card"));
+    delete cl.dataset.menuKeyPlaced; delete ll.dataset.menuKeyPlaced; decorate($(".sidebar-foot"));
   }
   function openPending(anchor) {
     var c = CONN[state.conn];
     var items = [["Venta $ 18.000 · Efectivo", "Hoy 10:42"], ["«No llevó» · 2 renglones", "Hoy 10:51"], ["Pago de cuenta · Ramón Quiroga", "Hoy 11:05"]].slice(0, c.pending);
     var html = '<div class="pad" style="width:340px;display:grid;gap:10px">' +
       '<div style="display:flex;align-items:center;gap:8px"><span class="dot ' + c.dot + '"></span><b>' + c.text + "</b></div>" +
-      (c.red ? '<div class="notice error">' + icon("triangle-alert", "icon") + '<div class="grow">Hace 4 horas que hay cosas sin mandar: buscá internet. Podés seguir trabajando.</div></div>' : "") +
-      (state.conn === "online" ? '<div class="t-detail">Todo lo que hiciste en este dispositivo ya llegó al servidor.</div>' :
-        state.conn === "nowork" ? '<div class="t-detail">Este dispositivo no tiene «Trabajar sin conexión»: lo que no anda queda en gris hasta que vuelva internet. Podés avisar un error o salir.</div>' :
-        '<div class="t-detail">Lo tuyo que está por enviar. Sale solo cuando vuelve internet, en este orden.</div>' +
+      (c.red ? '<div class="notice error">' + icon("triangle-alert", "icon") + '<div class="grow">Hace 4 horas sin mandar: buscá internet</div><button class="help-q" data-help="El tope de horas lo fija Administración. Podés seguir trabajando: lo hecho queda guardado y sale al volver internet.">?</button></div>' : "") +
+      (state.conn === "online" ? "" :
+        state.conn === "nowork" ? '<div class="t-detail" style="display:flex;gap:8px;align-items:center">Sin «Trabajar sin conexión» <button class="help-q" data-help="Lo que no anda queda en gris hasta que vuelva internet. Podés avisar un error o salir.">?</button></div>' :
+        '<div class="t-detail" style="display:flex;gap:8px;align-items:center">Lo tuyo, por enviar <button class="help-q" data-help="Sale solo cuando vuelve internet, en este orden. Lo que dejó otra persona en este dispositivo no se ve ni se manda con tu sesión.">?</button></div>' +
         '<div class="menu-list">' + items.map(function (it) { return '<div class="menu-item" style="cursor:default">' + icon("cloud-upload", "icon") + '<span class="grow">' + it[0] + '<span class="t-detail" style="display:block">' + it[1] + " · " + person.name + '</span></span><span class="pill">Sin mandar</span></div>'; }).join("") + "</div>") +
       "</div>";
     popover(anchor, html, { side: "right" });
@@ -865,7 +941,7 @@
       '<div class="segmented block" role="radiogroup"><button class="is-selected" data-type="bug">' + icon("bug", "icon-s") + 'Algo anda mal</button><button data-type="idea">' + icon("sparkles", "icon-s") + "Quiero una mejora</button></div>" +
       '<div class="field"><label for="tk-text">Contá qué pasó</label><textarea id="tk-text" class="textarea" placeholder="Por ejemplo: al cobrar con Débito no me dejó poner las cuotas"></textarea><div class="error-text" hidden>' + icon("circle-alert", "icon-s") + "Escribí qué pasó: es lo único que hace falta.</div></div>" +
       '<div class="field"><div class="label">La captura de la pantalla <span class="optional">ya tapada: sin datos de clientes ni costos</span></div>' +
-      '<div style="display:flex;gap:12px;align-items:center"><div class="shot" style="width:168px;height:96px;border-radius:10px;border:1px solid var(--border);background:var(--background);display:grid;grid-template-columns:28px 1fr;overflow:hidden"><div style="background:#fff;border-right:1px solid var(--border)"></div><div style="padding:8px;display:grid;gap:5px;align-content:start"><b style="height:7px;width:50%;background:var(--sunken-2);border-radius:4px"></b><b style="height:16px;background:#fff;border-radius:4px"></b><b style="height:10px;background:var(--ink);opacity:.8;border-radius:3px;width:70%"></b><b style="height:10px;background:var(--ink);opacity:.8;border-radius:3px;width:40%"></b></div></div>' +
+      '<div style="display:flex;gap:12px;align-items:center"><div class="shot" style="width:168px;height:96px;border-radius:10px;border:1px solid var(--border);background:var(--background);display:grid;grid-template-columns:28px 1fr;overflow:hidden"><div style="background:var(--surface);border-right:1px solid var(--border)"></div><div style="padding:8px;display:grid;gap:5px;align-content:start"><b style="height:7px;width:50%;background:var(--sunken-2);border-radius:4px"></b><b style="height:16px;background:var(--surface);border-radius:4px"></b><b style="height:10px;background:var(--ink);opacity:.8;border-radius:3px;width:70%"></b><b style="height:10px;background:var(--ink);opacity:.8;border-radius:3px;width:40%"></b></div></div>' +
       '<div style="display:grid;gap:8px"><button class="btn sm btn-plain" data-act="drop-shot" data-key="Q">' + icon("trash-2", "icon-s") + 'Quitar</button><button class="btn sm btn-plain" data-act="steps" data-key="P">' + icon("list", "icon-s") + "Qué pasos van</button></div></div>" +
       '<ol class="steps-list t-detail" hidden style="margin:4px 0 0;padding-left:20px"><li>Vender · tocó «Cobrar»</li><li>Cobrar · eligió Débito</li><li>Cobrar · tocó «Crédito»</li></ol></div>' +
       '<div class="field"><div class="label">Fotos <span class="optional">si querés, hasta 3</span></div><div style="display:flex;gap:8px"><button class="btn sm" data-key="F">' + icon("image", "icon-s") + 'Elegir una foto</button><button class="btn sm" data-key="L">' + icon("smartphone", "icon-s") + "Pedírsela al celular</button></div></div>" +
@@ -889,9 +965,8 @@
   /* ---------------- Algo salió mal (00 · R9) ---------------- */
   function somethingWrong() {
     var d = dialog({ size: "sm", icon: "triangle-alert", tone: "error", title: "Algo salió mal", dismissable: false,
-      body: '<p class="t-body" style="margin:0">No se pudo mostrar lo que pediste. Lo que estabas haciendo sigue como estaba: podés seguir.</p><div class="notice"><span class="grow">Código <b class="num">E-4F2A</b> · hoy 11:32</span></div>' +
-        '<p class="t-detail" style="margin:0">Si avisás, va la captura de la pantalla ya tapada y los últimos pasos, sin lo que escribiste.</p>',
-      foot: '<span class="spacer"></span><button class="btn btn-plain" data-act="skip" data-key="S">Seguir sin avisar</button><button class="btn btn-primary" data-act="report" data-key="A">Avisar y seguir</button>' });
+      body: '<p class="t-body" style="margin:0">Lo que estabas haciendo sigue como estaba: podés seguir.</p><p class="quiet" style="margin:0">Código <b class="num">E-4F2A</b> · hoy 11:32</p>',
+      foot: '<button class="help-q" data-help="Si avisás, va la captura de la pantalla ya tapada (sin datos de clientes ni costos) y los últimos pasos, sin lo que escribiste. «Seguir sin avisar» manda solo el código, la hora y la pantalla, sin decir quién fue." data-help-title="Qué se manda">?</button><span class="spacer"></span><button class="btn btn-plain" data-act="skip" data-key="S">Seguir sin avisar</button><button class="btn btn-primary" data-act="report" data-key="A">Avisar y seguir</button>' });
     $('[data-act="skip"]', d.el).addEventListener("click", function () { d.close(); });
     $('[data-act="report"]', d.el).addEventListener("click", function () { d.close(); toast("Avisaste el error E-4F2A", { ok: true }); });
   }
@@ -913,18 +988,19 @@
   }
   function mustUpdate() {
     var el = h('<div class="blocker"><div class="card raised"><div class="head-icon" style="width:56px;height:56px;border-radius:16px;background:var(--action-soft);color:var(--action-text);display:grid;place-items:center">' + icon("refresh-cw", "icon-l") +
-      '</div><div class="t-section">Hay que actualizar para seguir</div><p class="t-detail" style="margin:0">Esta versión ya no la entiende el servidor. Actualizar tarda unos segundos y no se pierde nada.</p><button class="btn btn-primary lg" data-key="A">Actualizar</button></div></div>');
+      '</div><div class="t-section" style="display:flex;gap:8px;align-items:center">Hay que actualizar para seguir <button class="help-q" data-help="El servidor ya no entiende esta versión. Actualizar tarda unos segundos y no se pierde nada.">?</button></div><button class="btn btn-primary lg" data-key="A">Actualizar</button></div></div>');
     document.body.appendChild(el); decorate(el);
-    $(".btn", el).addEventListener("click", function () { location.reload(); });
+    $(".btn-primary", el).addEventListener("click", function () { location.reload(); });
   }
 
   /* ---------------- Sin permiso (02 · R7.7) ---------------- */
   function noPermission(container, o) {
-    container.innerHTML = '<div class="card no-permission fade-in"><div class="door">' + icon("lock", "icon-xl") + '</div><div>' +
+    // 1.5: a la vista, qué falta y las dos salidas; quién lo tiene y quién lo da, en un desplegable cerrado
+    container.innerHTML = '<div class="card no-permission fade-in"><div class="door">' + icon("lock", "icon-xl") + '</div><div class="np-body">' +
       '<h2 class="t-section">No tenés permiso para ' + o.screen + "</h2>" +
-      '<p class="t-body" style="margin:0">Hace falta «' + o.permission + "»" + (o.purpose ? ": " + o.purpose : "") + ".</p>" +
-      '<dl class="who"><div><dt>Lo tienen</dt><dd style="margin:0">Administrador (Lucía Ferreyra) · Encargado (Marcos Paz)</dd></div><div><dt>Te lo puede dar</dt><dd style="margin:0">Quien tiene «Administrar roles»: Lucía Ferreyra</dd></div><div><dt>Tus roles</dt><dd style="margin:0">' + person.roles.join(", ") + "</dd></div></dl>" +
-      '<div style="display:flex;gap:8px"><button class="btn btn-primary" data-go="sale" data-key="I">Ir a Vender</button><button class="btn" data-act="copy" data-key="C">' + icon("clipboard-copy", "icon-s") + "Copiar el pedido</button></div></div></div>";
+      '<p class="t-body" style="margin:0">Falta «' + o.permission + "»" + (o.purpose ? ": " + o.purpose : "") + ".</p>" +
+      '<div class="np-acts"><button class="btn btn-primary" data-go="sale" data-key="I">Ir a Vender</button><button class="btn" data-act="copy" data-key="C">' + icon("clipboard-copy", "icon-s") + "Copiar el pedido</button></div>" +
+      '<details class="disclosure np-who"><summary>Te lo da Lucía Ferreyra</summary><div class="disclosure-body"><dl class="who"><div><dt>Lo tienen</dt><dd style="margin:0">Administrador (Lucía Ferreyra) · Encargado (Marcos Paz)</dd></div><div><dt>Te lo puede dar</dt><dd style="margin:0">Quien tiene «Administrar roles»: Lucía Ferreyra</dd></div><div><dt>Tus roles</dt><dd style="margin:0">' + person.roles.join(", ") + "</dd></div></dl></div></details></div></div>";
     decorate(container);
     $('[data-act="copy"]', container).addEventListener("click", function () { toast("Copiaste el pedido: pegalo en un mensaje a quien te lo puede dar", { ok: true }); });
   }
@@ -935,7 +1011,7 @@
     var st = state.link;
     var visual = st === "none" ? '<div class="notice info">' + icon("smartphone", "icon") + '<div class="grow">El lector es la cámara del celular. Vinculalo una vez y escaneás desde acá.<div class="actions"><button class="btn sm" data-key="V">' + icon("qr-code", "icon-s") + "Vincular el celular</button></div></div></div>"
       : st === "waiting" || st === "disconnected" ? '<div class="notice urgent">' + icon("smartphone", "icon") + '<div class="grow">Abrí Ferrebress en el celular y apuntá al código.</div></div>'
-      : '<div style="display:flex;gap:16px;align-items:center;padding:14px;border-radius:14px;background:var(--pine);color:#fff"><div style="position:relative;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center">' + icon("scan-barcode", "icon-l") +
+      : '<div style="display:flex;gap:16px;align-items:center;padding:14px;border-radius:14px;background:var(--pine);color:var(--on-pine)"><div style="position:relative;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center">' + icon("scan-barcode", "icon-l") +
         '<span class="scan-line" style="position:absolute;left:10px;right:10px;height:2px;background:var(--action);top:28px;border-radius:2px;animation:scan 1.4s var(--ease) infinite alternate"></span></div><div><b style="font-size:16px">Leyendo con el celular…</b><div style="opacity:.8;font-size:14px">' +
         (o.continuous ? "Cada código que lea va a la venta. Sigue leyendo hasta que cierres." : "Apuntá la cámara del Moto G54 al código.") + "</div></div></div>";
     var body = h('<div style="display:grid;gap:14px">' + visual +
@@ -971,8 +1047,10 @@
         { id: "persona", label: "Quién entró", options: [["admin", "Administrador · puede todo"], ["seller", "Vendedor · solo «Vender»"]] },
         { id: "conn", label: "Conexión", options: [["online", "En línea · todo enviado"], ["sending", "Enviando…"], ["offline", "Sin conexión · trabaja sin conexión"], ["red", "Sin conexión hace 4 horas (rojo)"], ["nowork", "Sin conexión · sin «Trabajar sin conexión»"]] },
         { id: "link", label: "El celular", options: [["direct", "Directo"], ["server", "Por el servidor"], ["disconnected", "Desconectado"], ["waiting", "Esperando al celular"], ["none", "Sin vincular"]] },
+        { id: "used", label: "El vínculo, en esta sesión", options: [["yes", "Ya se usó (si se cae, la tarjeta se abre sola)"], ["no", "No se usó todavía"]] },
         { id: "notice", label: "Avisos del marco", options: [["none", "Ninguno"], ["new-version", "Hay una versión nueva"], ["must-update", "Hay que actualizar"], ["something-wrong", "Algo salió mal"], ["rejected", "Algo sin conexión no pasó"]] },
-        { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] }
+        { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] },
+        { id: "theme", label: "Modo", value: themeValue, options: [["device", "Como el dispositivo"], ["light", "Claro"], ["dark", "Oscuro"]], onChange: function (v) { window.FBTheme.set(v); } }
       ].concat(extraStates);
       var p = h('<div class="mock-states"><h4>Estados de la maqueta <button aria-label="Cerrar">×</button></h4></div>');
       groups.forEach(function (g) {
@@ -1071,7 +1149,7 @@
     closePopoversExcept(q);
     help(q, { title: q.dataset.helpTitle, body: helpBody(q.dataset.help), width: +q.dataset.helpWidth || 0 });
   });
-  function closePopoversExcept(anchor) { stack.slice().forEach(function (l) { if (l.kind === "popover" && l.anchor !== anchor) l.close(); }); }
+  function closePopoversExcept(anchor) { stack.slice().forEach(function (l) { if (l.kind === "popover" && l.anchor !== anchor && !l.el.contains(anchor)) l.close(); }); }
 
   /* «Próximamente» (desktop/soon/): la pantalla toma el título, la parte y la pestaña del id pedido */
   function soonSetup() {
@@ -1096,7 +1174,7 @@
     offline: function () { return state.conn === "offline" || state.conn === "red" || state.conn === "nowork"; },
     onKey: null, onMark: null,
     setCount: setCount, count: countOf, permName: permName, PERMISSIONS: PERM, prefs: prefs, time: fmtTime,
-    help: help, locate: locate
+    help: help, locate: locate, placeInk: function () { placeInk(true); }
   };
   loadState();
   function start() {
