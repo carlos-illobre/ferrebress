@@ -49,7 +49,7 @@
   var DEVICE = { desktop: "Computadora", phone: "Celular" };
   var data, state = { screen: null, device: "desktop", n: 0, section: null };
   // Cada versión de la maqueta va en su sección, para no mezclarla con las originales: la sale del prefijo del id.
-  var SECTIONS = [["v3-", "Versión 3"], ["v2-", "Versión 2"], ["v1-", "Versión 1"], ["", "Originales"]];
+  var SECTIONS = [["v3-", "Versión 3"], ["v2-", "Versión 2"], ["v15-", "Versión 1.5"], ["v1-", "Versión 1"], ["", "Originales"]];
   function sectionOf(id) { for (var i = 0; i < SECTIONS.length; i++) if (id.indexOf(SECTIONS[i][0]) === 0) return SECTIONS[i][1]; }
 
   function el(tag, text, attrs) { var e = document.createElement(tag); if (text) e.textContent = text; for (var k in attrs || {}) e.setAttribute(k, attrs[k]); return e; }
