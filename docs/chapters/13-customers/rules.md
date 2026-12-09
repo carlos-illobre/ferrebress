@@ -265,7 +265,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   el CUIT, el domicilio, el correo); donde los dos tienen un dato, vale el del que queda.
 - **R10.3** **Un cliente no se borra: se da de baja,** con «Administrar clientes». Deja de aparecer
   en todas las listas: la de clientes, «Para recordar» (R9.3) y al elegir un cliente en la venta
-  (10 · R4.6); solo se lo ve con el filtro «Dados de baja» (R10.4). Conserva todo lo suyo y no se
+  (10 · R4.6); solo se lo ve con el filtro «Dados de baja» (R10.4). Aunque esté atrasado, no cuenta
+  en «Atrasados» (R1.10) ni en el número del acceso a «Para recordar»; su deuda sí suma en el total
+  que deben los clientes (R1.10; 14 · R15.2). Conserva todo lo suyo y no se
   le vende en cuenta corriente. Se lo puede reactivar (R10.8).
 - **R10.4** **Dar de baja un cliente con deuda o con saldo a favor** avisa cuánto debe o cuánto tiene
   y deja hacerlo. Queda en el filtro «Dados de baja con deuda o saldo», desde donde se le sigue
@@ -593,7 +595,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   nadie atrasado.
 - **E117** **Dado** un cliente atrasado hace 60 días que se da de baja con su deuda, **cuando** se
   abre «Para recordar», **entonces** no está; **y cuando** se elige el filtro «Dados de baja», está,
-  con su deuda, y se le puede cobrar.
+  con su deuda, y se le puede cobrar; «Atrasados» y el acceso a «Para recordar» no lo cuentan, y el
+  total que deben los clientes sí suma su deuda.
 
 ### Duplicados, baja y datos personales
 

@@ -38,7 +38,8 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   su cliente, su total, hasta cuándo vale, su estado y quién lo hizo. Se busca por cliente, producto
   o número, mientras se escribe, y se filtra por estado con un solo selector, a la vista en el
   celular y en la computadora: «Sin convertir» (los vigentes y los vencidos), «Vigente», «Vencido»,
-  «Convertido» y «Todos», cada opción con cuántos tiene («Sin convertir 5»). Arranca en «Sin
+  «Convertido» y «Todos», cada opción con cuántos tiene («Sin convertir 5»), también las que están en 0 («Vencido 0»):
+  es un selector, no una pastilla (00 · R3.7). Arranca en «Sin
   convertir», y el filtro se repite en «Otras cosas» de la pantalla. No hay pastillas por estado: el
   selector es el único filtro de estado a la vista. La ve quien tiene «Vender».
 - **R17.8** **Convertirlo en venta** se cobra ahí mismo, sin salir de la lista: se abre Cobrar
@@ -191,7 +192,7 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   **entonces** quedan solo los vencidos, y el mismo filtro está en «Otras cosas» de la pantalla.
 - **E342** **Dado** 3 presupuestos vigentes, 2 vencidos y 4 convertidos, **cuando** se abre el
   selector de estado, **entonces** dice «Sin convertir 5», «Vigente 3», «Vencido 2», «Convertido 4» y
-  «Todos 9».
+  «Todos 9»; **y dado** ningún vencido, la opción dice «Vencido 0» y se puede elegir.
 - **E243** **Dado** un presupuesto vigente con un martillo a $ 12.000, que hoy vale $ 13.000,
   **cuando** se lo convierte, **entonces** se abre Cobrar en la lista, con el martillo a $ 12.000.
 - **E244** **Dado** E243, **cuando** se lo lleva a Vender, se quita un renglón, se cobra y se mira la lista,

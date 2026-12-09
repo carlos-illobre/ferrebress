@@ -230,7 +230,7 @@ lo que se lleva y Enter en el último paso confirma.
 La lista de presupuestos (R17). Necesita conexión.
 
 **Muestra:** un buscador por cliente, producto o número; un solo selector de estado, a la vista, con
-cuántos hay en cada opción, que arranca en «Sin convertir» y se repite en «Otras cosas» de la pantalla (R17.7); y cada presupuesto
+cuántos hay en cada opción, también las que están en 0, que arranca en «Sin convertir» y se repite en «Otras cosas» de la pantalla (R17.7); y cada presupuesto
 con su número, fecha, cliente, total, hasta cuándo vale, estado y quién lo hizo (R17.7). Al abrir
 uno: sus renglones con cantidad y precio, sus descuentos, su total y, si está convertido, el acceso
 a su venta.

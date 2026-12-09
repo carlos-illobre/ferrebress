@@ -179,7 +179,8 @@ pantalla.
   avisos (12 · pantalla 1).
 - **R3.7** **Los números que filtran** (las pastillas, cada una con su cantidad) **muestran solo los
   que tienen algo:** un filtro en 0 no se ve. El que está elegido se sigue viendo aunque quede en 0,
-  hasta que se lo suelte.
+  hasta que se lo suelte. No vale para un selector, que muestra todas sus opciones, también las que
+  están en 0 («Vencido 0»), como Presupuestos (10 · R17.7).
 - **R3.3** Todo en castellano, con las palabras del mostrador y el rol, no la persona.
 
 ## 4. La conexión
@@ -293,7 +294,10 @@ pantalla.
   pantalla donde se muestra. La forma la decide el director de arte.
 - **R8.2** Los importes van con «$» y punto de miles: «$ 45.500». Los precios, con los decimales del
   paso de redondeo de Administración (06 · R3.6). Los costos, los importes de un comprobante de compra
-  (11 · R6.3) y la cuenta de un número («Así se calcula», R8.1) llevan siempre centavos. La excepción son las tablas de totales (los números del
+  (11 · R6.3) y la cuenta de un número («Así se calcula», R8.1) llevan siempre centavos. Las deudas y los totales van en pesos enteros cuando el paso de redondeo
+  es de $ 1 o más, y con los decimales del paso cuando es menor. Dos se muestran siempre exactos,
+  con los centavos que tengan: el total que se cobra (10) y la deuda con proveedores (11), que sale
+  de comprobantes con centavos. La excepción son las tablas de totales (los números del
   negocio, 14, y «Para el contador»): en pantalla van en pesos enteros, para que entren, y la
   planilla que se baja lleva los centavos. Un costo de un producto nunca se redondea en pantalla.
 - **R8.3** Las cantidades van siempre con su unidad, abreviada igual en todas partes: «3 un.»,
@@ -303,7 +307,8 @@ pantalla.
   las ventas, el cierre de caja) sale de esa zona.
 - **R8.5** Cada persona elige en Configuración solo el formato de la hora (24 horas o a. m./p. m.);
   por omisión, 24 horas (04 · R3). La fecha no se elige. En las listas va corta, para que se lea de
-  un vistazo: «hoy», «ayer» y, antes, el día y el mes con dos cifras («07/12»). En las fichas, en las
+  un vistazo: «hoy», «ayer» y, antes, el día y el mes con dos cifras («07/12»); si no es del año actual,
+  también el año con dos cifras («28/11/25»). En las fichas, en las
   planillas que se bajan y en lo que se imprime va entera, dd/mm/aaaa, con dos cifras para el día y
   el mes y cuatro para el año («09/12/2026»).
 
@@ -614,9 +619,14 @@ pantalla.
   planilla que se baja o impresa, **entonces** la fecha dice «09/12/2026», sea cual sea el formato
   de la hora que eligió la persona.
 - **E87** **Dado** hoy 9 de diciembre de 2026 y una lista con ventas de hoy, de ayer y del 7 de
-  diciembre, **cuando** se la mira, **entonces** las fechas dicen «hoy», «ayer» y «07/12».
+  diciembre, **cuando** se la mira, **entonces** las fechas dicen «hoy», «ayer» y «07/12»; una del 28 de noviembre de 2025
+  dice «28/11/25».
 - **E88** **Dado** un comprobante de compra con un neto de $ 12.345,60, **cuando** se lo mira,
-  **entonces** el neto dice «$ 12.345,60», sea cual sea el paso de redondeo.
+  **entonces** el neto dice «$ 12.345,60», sea cual sea el paso de redondeo; la deuda con ese
+  proveedor dice «$ 12.345,60».
+- **E90** **Dado** el paso de redondeo de $ 1.000 y un cliente que debe 45500, **cuando** se mira su
+  deuda, **entonces** dice «$ 45.500»; **dado** el paso de $ 0,05 y una deuda de 1201,35, dice
+  «$ 1.201,35»; **y dado** un total a cobrar de 1201,37 con cualquier paso, dice «$ 1.201,37».
 
 ### Si algo falla
 

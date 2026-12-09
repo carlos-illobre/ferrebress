@@ -421,7 +421,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   deuda total. Cada número lleva a Proveedores (11). Se ve con «Ver la deuda con proveedores»
   (R9.10).
 - **R15.2** **De los clientes se ve** (13), en Resumen: el total que deben, cuánto de eso está
-  atrasado y el total en saldo a favor, con un toque para ir a «Para recordar».
+  atrasado y el total en saldo a favor, con un toque para ir a «Para recordar». Un cliente dado de
+  baja suma su deuda en el total, pero no en lo atrasado (13 · R10.3), también en el resumen en
+  palabras (R10.5).
 
 ## 16. Para el contador
 
@@ -842,6 +844,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E149** **Dado** quien tiene «Ver la ganancia», **cuando** abre Inventario en la computadora y en el
   celular, **entonces** debajo del dinero invertido dice lo mismo en los dos: «Lo que cuesta
   reponerlo hoy: cantidad × costo de la lista vigente, sin IVA», con cuántos productos suma.
+- **E150** **Dado** dos clientes atrasados que deben $ 20.000 cada uno, y uno de ellos dado de baja,
+  **cuando** se mira Resumen con «Ver la ganancia», **entonces** lo que deben los clientes dice
+  $ 40.000 y lo atrasado, $ 20.000.
 
 ### Compras, cuentas y «Para el contador»
 

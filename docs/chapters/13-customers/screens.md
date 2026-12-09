@@ -32,7 +32,7 @@ La lista de clientes.
 - Los clientes, en orden alfabético, cada uno con su nombre, su teléfono y su saldo, que es un
   único número: lo que debe, lo que tiene a favor o nada (R8.6); y la marca «Atrasado» con los días
   de lo más viejo (R5.5).
-- El acceso a «Para recordar», con cuántos atrasados hay (pantalla 6).
+- El acceso a «Para recordar», con cuántos atrasados hay, sin los dados de baja (pantalla 6; R10.3).
 
 **Se puede:**
 
