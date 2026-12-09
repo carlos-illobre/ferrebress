@@ -505,13 +505,13 @@ claves inventadas.
 
 1. **El formato `::ffff:`.** Sin `hostname`, Node escucha en `::` si el sistema tiene IPv6 (en un
    contenedor de Docker lo tiene, aunque la red sea solo IPv4: Docker apaga IPv6 en las interfaces,
-   no en el núcleo). En una conexión IPv4 que entra por un socket `::`, `remoteAddress` llega como
+   no en el kernel). En una conexión IPv4 que entra por un socket `::`, `remoteAddress` llega como
    `::ffff:172.30.0.10`, no como `172.30.0.10`. Es el comportamiento conocido de Node en Docker
    (por ejemplo, el `::ffff:172.17.0.1` que reportan otras aplicaciones). Con eso,
    `remote === trustedProxy` nunca se cumple y el servidor anota **la dirección de Caddy para todos
    los pedidos**. Lo reproduje con el servidor de pruebas pasándole `::ffff:<TRUSTED_PROXY>` como
    dirección de la conexión: los pedidos con dos `X-Forwarded-For` distintos quedan con la misma
-   dirección. No lo pude comprobar dentro del contenedor (en esta máquina el núcleo no tiene IPv6 y
+   dirección. No lo pude comprobar dentro del contenedor (en esta máquina el kernel no tiene IPv6 y
    Docker no estaba prendido), y la prueba de `http.test.ts` («en un servidor de verdad…») escucha
    en `127.0.0.1`, justo el caso que no tiene el problema. Las e2e tampoco lo ven: todos sus
    navegadores salen de la misma dirección, así que la regla de la misma red pasa igual.

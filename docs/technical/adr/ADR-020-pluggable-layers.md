@@ -29,7 +29,7 @@ herramientas de la programación orientada a aspectos (ver «Opciones descartada
   capa necesita saber de un módulo (qué comandos se pueden hacer sin conexión, qué atajos tiene una
   pantalla) también es parte de la capa: va en una carpeta con el nombre de la capa dentro del
   módulo (`modules/<module>/<layer>/`), no mezclado con su lógica.
-- **El núcleo ofrece puntos de enganche con nombre** y no conoce las capas: «cómo se manda un
+- **El centro del código ofrece puntos de enganche con nombre** y no conoce las capas: «cómo se manda un
   comando al servidor», «qué pantalla está arriba», «las opciones de Configuración», «las formas de
   entrar», «el estado de la conexión». Sin ninguna capa enganchada, cada punto hace lo de siempre.
   Los puntos de enganche viven en la plataforma (`platform/`) y se documentan en la arquitectura.
@@ -75,8 +75,8 @@ publicarlo; mientras tanto, cambiarlo es un solo commit.
 - **La observabilidad del servidor** (registros, tiempos y consultas de cada pedido): todavía no
   hace falta; cuando haga falta para producción, nace como capa.
 
-**Los servicios de plataforma no son capas.** Un aspecto se engancha en el núcleo y el núcleo no
-sabe de él. Un servicio de plataforma es al revés: los módulos dependen de él, como de hablar con el
+**Los servicios de plataforma no son capas.** Un aspecto se engancha en el centro del código y el
+centro del código no sabe de él. Un servicio de plataforma es al revés: los módulos dependen de él, como de hablar con el
 servidor. El tiempo real es un servicio de plataforma (la entrada lo usa para el QR, la auditoría
 para actualizarse sola), y sigue la misma idea de separación:
 
@@ -95,7 +95,7 @@ para actualizarse sola), y sigue la misma idea de separación:
   cerrada, T119, que necesita notificaciones push), se lo dice a Carlos antes de diseñar nada, para
   sumar la forma nueva al juego como un transporte más, sin rediseñar lo demás.
 
-**Los límites se controlan en `pnpm check`:** el núcleo (`platform/`, `shell/`, `modules/` salvo
+**Los límites se controlan en `pnpm check`:** el centro del código (`platform/`, `shell/`, `modules/` salvo
 sus carpetas de capa, `views/`) no importa ninguna capa; una capa no importa otra; y la parte
 general de una capa no importa ningún módulo.
 

@@ -20,9 +20,10 @@ completas en [rules.md](rules.md); las pantallas, en [screens.md](screens.md).
 - **Instalar:** sin confirmación; si necesita otras, «Instalar las N», todas o ninguna; sus permisos
   van al Administrador y al Superadministrador; se ve en todos los dispositivos con su próximo pedido
   (R3).
-- **Desinstalar:** con confirmación; no si otra la necesita ni con algo en curso; los datos se
-  guardan y vuelven al reinstalar; borrarlos es aparte, con confirmación; Quién hizo qué no se borra
-  (R4). Dos a la vez: vale la primera (R5).
+- **Desinstalar:** con confirmación; no si otra la necesita ni con algo en curso; quien la tenía
+  abierta ve «Ya no está instalada» y a los 5 s vuelve al menú; los datos se guardan y vuelven al
+  reinstalar; borrarlos lo hace solo el Superadministrador, aparte y con confirmación; Quién hizo qué
+  no se borra (R4). Dos a la vez: vale la primera (R5).
 - **Sin cada extensión:** el núcleo anda solo; lo que no está instalado no aparece, sin hueco ni
   «Pronto» (R6).
 - **Las extensiones:** 16, todas propias de Ferrebress y adentro de cada versión; las nuevas llegan
@@ -34,10 +35,4 @@ completas en [rules.md](rules.md); las pantallas, en [screens.md](screens.md).
 
 ## Lo que falta decidir
 
-- Qué pasa al desinstalar «Usuarios completo» con roles armados que tienen personas, y con Vendedor
-  cambiado.
-- Si al desinstalar «Administración completa» los ajustes cambiados siguen valiendo o vuelven a su
-  valor de arranque.
-- Desinstalar «Sin conexión» con cosas sin mandar en algún dispositivo, que el servidor no conoce.
-- Quién puede borrar los datos de una extensión.
-- Qué ve quien tiene abierta una pantalla de una extensión que se desinstala.
+Nada.

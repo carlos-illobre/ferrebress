@@ -101,9 +101,9 @@ construyen con el capítulo 08.
   revisada» y lo que la resuelve) y Lectores; los demás números valen con su valor de arranque. La extensión
   suma todos los demás ajustes, el historial y los filtros de las anomalías y Archivos de listas. La pantalla
   IA llega con «IA»; la cotización, con «Productos en dólares»; los ajustes de «Conectar una IA» (19), con su
-  extensión (R23).
+  extensión. Al desinstalar la extensión, lo cambiado sigue valiendo. «Hora de actualizar», a las 3 de
+  arranque (R23).
 
 ## Lo que falta decidir
 
-- El valor de arranque y el rango de los ajustes de «Conectar una IA» (R23.8).
-- Si al desinstalar «Administración completa» los ajustes cambiados siguen valiendo o vuelven a su valor de arranque.
+Nada.

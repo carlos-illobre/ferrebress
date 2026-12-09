@@ -12,7 +12,7 @@ secretos ni datos de proveedores entran en él.
 
 | Para | Opción | A favor | En contra |
 |---|---|---|---|
-| Máquina | **Oracle Cloud, capa gratuita (ARM)** | Gratis para siempre; hasta 4 núcleos y 24 GB, de sobra; una sola máquina con Docker | Si la cuenta queda inactiva, Oracle puede reclamar la máquina; hay que usarla |
+| Máquina | **Oracle Cloud, capa gratuita (ARM)** | Gratis para siempre; hasta 4 CPU y 24 GB, de sobra; una sola máquina con Docker | Si la cuenta queda inactiva, Oracle puede reclamar la máquina; hay que usarla |
 | | Fly.io, Render, Railway | Despliegue cómodo | Las capas gratuitas cambian seguido y tienen límites de memoria o de base |
 | | Una computadora en el local | Gratis y cerca | Depende del internet intermitente del local: justo lo que no tiene que frenar el mostrador |
 | CI | **GitHub Actions** | Gratis para repositorios públicos; al lado del código | — |

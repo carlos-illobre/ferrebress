@@ -155,7 +155,7 @@ Lo que el diseño no dice, y el proceso lector de las listas sí hace (`reading/
   libwebp: el caso de CVE-2023-4863, una WebP que se explotó en la calle) que logre ejecutar código en el
   hijo los tiene a mano.
 - **`oom_score_adj = 1000` y un tope de RSS.** El hijo vive en el mismo grupo de memoria que el
-  servidor (`mem_limit: 1g`). Si una imagen lo infla, el núcleo mata al proceso con más puntaje: sin el
+  servidor (`mem_limit: 1g`). Si una imagen lo infla, el kernel mata al proceso con más puntaje: sin el
   ajuste puede ser el servidor, con las ventas (justo lo que el ADR dice evitar). Con los dos lectores de
   listas ya en `1000`, hoy el elegido sería un lector de listas, que no tiene la culpa.
 - **`serialization: 'advanced'`.** Con la de omisión (JSON), cada `Buffer` de 150 KB viaja como un

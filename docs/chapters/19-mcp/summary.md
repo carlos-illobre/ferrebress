@@ -24,9 +24,11 @@ una IA use las funciones de otro sistema) y hace lo que la persona le pide. Regl
 - **Interruptor:** en Administración → IA conectadas, prendido de arranque; apagado, ninguna IA anda,
   sin cortar las conexiones (R5).
 - **Cambiar algo, después:** presupuestos, pedidos a proveedores y márgenes; nunca cobrar, anular,
-  mover dinero, administrar personas ni instalar extensiones; siempre con la confirmación de la misma
-  persona en Ferrebress (huella en el celular), que vence (R6).
-- **Límites:** pedidos por minuto y renglones por respuesta, de Administración (R7).
+  mover dinero, administrar personas, cambiar ajustes ni instalar extensiones; siempre con la
+  confirmación de la misma persona en Ferrebress (huella en el celular), con un número en el marco que
+  lleva a «Lo que pide la IA», y vence a los 10 minutos de arranque (R6).
+- **Límites:** 30 pedidos por minuto y 100 renglones por respuesta de arranque; la conexión dura
+  30 días; todo en Administración (R7, R3.4).
 - **Quién hizo qué:** todo, también lo que solo lee, «vía IA» y con el nombre de la IA (R8).
 - **Lo de afuera:** los textos de afuera son datos marcados y recortados; nada sale de Ferrebress;
   nada cambia sin confirmar (R9).
@@ -35,7 +37,4 @@ una IA use las funciones de otro sistema) y hace lo que la persona le pide. Regl
 
 ## Lo que falta decidir
 
-- El valor de arranque y el rango de los ajustes de 06 · R23.8: los minutos para confirmar, los
-  pedidos por minuto, los renglones por respuesta y los días de una conexión.
-- Dónde se entera la persona de que la IA le pide algo.
-- Si cortar las conexiones de todos es de «Cambiar los ajustes» o de otro permiso.
+Nada.

@@ -31,15 +31,15 @@ día que se cobre y cómo se prueba un sistema que anda con cualquier combinaci�
   sus archivos. Los datos no dicen de qué ferretería son, porque en cada instalación hay una sola.
   Ferrebress aloja cada servidor en la nube, a nombre de la ferretería.
 - **Una imagen igual para todas, que se actualiza sola:** cada servidor baja la versión nueva fuera del
-  horario del local y vuelve a la anterior si no contesta bien, con el mismo mecanismo de ADR-014.
+  horario del local, a la «Hora de actualizar» de Administración (06 · R23.10; de arranque, las 3) y vuelve a la anterior si no contesta bien, con el mismo mecanismo de ADR-014.
 - **Un control central de salud:** cada servidor avisa a Ferrebress que está vivo y con qué versión,
   sin mandar nada del negocio. Las copias de la base, la auditoría y las fotos de cada servidor son
   automáticas (T107).
 - **Las extensiones vienen adentro de cada versión,** y la tienda solo las prende y las apaga en esa
   instalación. Lo de una extensión apagada queda apagado de verdad en el servidor: sus rutas no
   responden, sus eventos no se escuchan y sus tareas no corren, para nadie (18 · R10.2). Cada módulo
-  dice al registrarse de qué extensión es; el núcleo no conoce a las extensiones, que se enganchan en
-  puntos con nombre (ADR-020).
+  dice al registrarse de qué extensión es; el centro del código no conoce a las extensiones, que se
+  enganchan en puntos con nombre (ADR-020).
 - **La licencia, el día que se cobre:** un archivo firmado por Ferrebress, que el servidor verifica sin
   internet con la clave pública de Ferrebress, atado a la instalación y con vencimiento que se renueva.
   El código de las extensiones pagas va en un repositorio privado, porque el de Ferrebress es público
@@ -59,5 +59,4 @@ día que se cobre y cómo se prueba un sistema que anda con cualquier combinaci�
 
 ## Lo que falta decidir
 
-- En qué horario actualiza cada servidor («fuera del horario del local»).
 - Dónde vive el control central de salud y qué avisa si un servidor no responde.

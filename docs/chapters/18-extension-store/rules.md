@@ -52,15 +52,15 @@ capítulo.
 - **R4.2** **No se desinstala una extensión que otra instalada necesita:** dice cuál, para
   desinstalar primero esa.
 - **R4.3** **No se desinstala con algo en curso:** dice qué hay que terminar antes. Qué es «en curso»
-  lo dice el capítulo de cada extensión: un conteo abierto (16 · R10.2), un borrador de un proceso
+  lo dice el capítulo de cada extensión: una persona activa con un rol que no es fijo (02 · R8.9), un conteo abierto (16 · R10.2), un borrador de un proceso
   (17 · R8.2), productos unidos (07 · R17.4), un proveedor con su lista en dólares o una oferta
   vigente (08 · R17.7).
 - **R4.4** **Lo desinstalado deja de verse en todos los dispositivos** con su próximo pedido. Sus
-  permisos dejan de valer y de verse; los roles los conservan y vuelven a valer al instalarla de nuevo.
+  permisos dejan de valer y de verse; los roles los conservan y vuelven a valer al instalarla de nuevo. Quien tiene abierta una pantalla de la extensión ve «Ya no está instalada» y a los 5 segundos vuelve a la primera opción del menú, como al perder un permiso (02 · R7.7).
 - **R4.5** **Los datos de una extensión desinstalada se conservan,** sin verse, y vuelven al
   instalarla de nuevo.
-- **R4.6** **Borrar los datos de una extensión** se hace aparte, solo con la extensión desinstalada,
-  desde su ficha, con «Borrar sus datos» y una confirmación que dice qué se borra y que no se
+- **R4.6** **Borrar los datos de una extensión** lo hace solo el Superadministrador, aparte, solo con la
+  extensión desinstalada, desde su ficha, con «Borrar sus datos» y una confirmación que dice qué se borra y que no se
   recupera. Quién hizo qué no se borra nunca (05 · R7.2).
 
 ## 5. Dos personas a la vez
@@ -181,7 +181,7 @@ capítulo.
   instalar, **entonces** el rol vuelve a tener «Contar stock».
 - **E19** **Dado** «Procesos» instalada, **cuando** se busca «Borrar sus datos», **entonces** no está:
   primero hay que desinstalarla.
-- **E20** **Dado** «Procesos» desinstalada, **cuando** se toca «Borrar sus datos» y se confirma,
+- **E20** **Dado** «Procesos» desinstalada, **cuando** el Superadministrador toca «Borrar sus datos» y se confirma,
   **entonces** los procesos se borran y al reinstalarla no hay ninguno; en Quién hizo qué siguen los
   cambios de los procesos y queda quién borró los datos.
 
@@ -206,3 +206,5 @@ capítulo.
   no hay forma: solo están las extensiones de R7.2.
 - **E28** **Dado** una IA conectada, **cuando** pide instalar una extensión, **entonces** no hay
   ninguna función para eso.
+- **E29** **Dado** «Procesos» desinstalada y un Administrador sin el rol Superadministrador, **cuando** abre su ficha, **entonces** no tiene «Borrar sus datos».
+- **E30** **Dado** una persona con Más → Procesos abierto, **cuando** otra desinstala «Procesos», **entonces** con su próximo pedido ve «Ya no está instalada» y a los 5 segundos vuelve a la primera opción del menú.

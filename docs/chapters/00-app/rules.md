@@ -42,7 +42,7 @@ ambiente de pruebas, el modo claro y el oscuro, y lo que no cambia entre las pal
   define el capítulo de esa opción: las sugerencias pendientes en Duplicados (07 · R11.1), los
   productos con stock bajo en Depósito (09 · R8.3), las facturas vencidas en Negocio y en
   Proveedores (11 · R8.9), las anomalías abiertas en Más, en Administración y en su opción Anomalías
-  (06 · R9.5) y lo nuevo en Mejoras y errores (12 · R7). Lo ve solo quien puede abrir esa opción;
+  (06 · R9.5), lo nuevo en Mejoras y errores (12 · R7) y lo que pide una IA conectada, que lleva a «Lo que pide la IA» (19 · R6.3). Lo ve solo quien puede abrir esa opción;
   sin nada, no hay número. **El número de Más cuenta solo lo que pide hacer algo** (las anomalías
   abiertas): Mejoras y errores tiene su propio número, en su opción dentro de Más, y no se suma al
   de Más. Llega con los pedidos que la aplicación ya hace, sin consultas propias (R4.3).

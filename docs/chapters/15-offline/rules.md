@@ -418,6 +418,7 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 
 - **R14.1** **Este capítulo es la extensión «Sin conexión»:** entera, las dos etapas: entrar sin conexión y trabajar sin conexión. Sin ella, ningún dispositivo guarda nada del negocio ni entra sin conexión (00 · R12.5, 01 · R8.2), y no están la opción «Trabajar sin conexión» de Configuración, el permiso «Trabajar sin conexión» ni la anomalía «Hecho sin conexión».
 - **R14.2** **El núcleo está hecho para sumarla sin rehacer nada:** al instalarla, cada dispositivo puede prender la opción, como dice R1 (constitución, IV).
+- **R14.3** **Desinstalarla se puede aunque haya cosas sin mandar en algún dispositivo,** que el servidor no conoce: la confirmación lo avisa. Lo que llegue después se recibe y va a la anomalía «Hecho sin conexión» (R11), para aceptarlo o rechazarlo.
 
 ## Escenarios de la etapa b
 
@@ -628,3 +629,5 @@ recibir, contar) están en su capítulo; acá está lo común a todas.
 
 - **E90** **Dado** «Sin conexión» sin instalar, **cuando** se abre Configuración, **entonces** no está «Trabajar sin conexión».
 - **E91** **Dado** «Sin conexión» recién instalada, **cuando** quien tiene el permiso abre Configuración en su celular con la huella vinculada, **entonces** puede prender «Trabajar sin conexión».
+- **E92** **Dado** un celular con 2 ventas sin mandar, **cuando** se desinstala «Sin conexión» y el celular vuelve a tener conexión, **entonces** las 2 ventas llegan y van a «Hecho sin conexión», sin aplicarse hasta que alguien las acepte.
+- **E93** **Dado** «Sin conexión» instalada, **cuando** se toca «Desinstalar», **entonces** la confirmación avisa que lo que quede sin mandar en algún dispositivo va a «Hecho sin conexión» al llegar.

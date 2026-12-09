@@ -288,7 +288,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
   la foto del espejo, va a la pantalla de la computadora (R6.3) y ve `asked`.
 - **La hoja es del marco, no del vínculo:** sus textos (`frame/scanner/texts.ts`; cómo dar permiso a
   la cámara según el navegador es de la cámara, `platform/camera/permission.ts`) y su modelo
-  (`frame/scanner/use-scanner.ts`) están en el módulo del marco, que es el núcleo. El modelo arma `scannerView` con lo tipeado, lo que dice cada
+  (`frame/scanner/use-scanner.ts`) están en el módulo del marco, que es parte del centro del código. El modelo arma `scannerView` con lo tipeado, lo que dice cada
   estado, el título de la pregunta, el tope de la caja y los textos de la cámara (los cortos y, en su «?», los largos), y
   qué pasa cuando la cámara se apaga sola. Sin el vínculo, la aplicación compila y el lector es la
   caja y la cámara de este dispositivo (ADR-020).

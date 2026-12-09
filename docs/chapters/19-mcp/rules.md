@@ -68,11 +68,12 @@ una IA use las funciones de otro sistema, y hace lo que la persona le pide. El r
 
 - **R6.1** **Llega después de las funciones de leer.** Las primeras: armar un presupuesto (10 · R17),
   armar un pedido a un proveedor (11 · R4) y cambiar el margen de un producto (07 · R2).
-- **R6.2** **Una IA nunca** cobra, anula, mueve dinero de la caja, administra personas ni roles, ni
-  instala o desinstala extensiones (18 · R10.4).
+- **R6.2** **Una IA nunca** cobra, anula, mueve dinero de la caja, administra personas ni roles, cambia
+  ajustes, ni instala o desinstala extensiones (18 · R10.4).
 - **R6.3** **Nada que cambie algo se hace sin la confirmación de la persona, en Ferrebress y no en el
   chat:** lo que pide la IA queda en «Lo que pide la IA», con lo que cambia exactamente (cada dato,
-  antes y después), y se hace recién al confirmarlo.
+  antes y después), y se hace recién al confirmarlo. El marco muestra cuántos pedidos esperan, con un número como el de
+  las anomalías (00 · R1.9), que lleva a «Lo que pide la IA».
 - **R6.4** **Lo confirma o lo rechaza la misma persona:** en el celular, con la huella; en la
   computadora, con «Confirmar». Si no se confirma en los minutos que fija Administración
   (06 · R23.8), vence sin hacerse. Al confirmar, se controlan de nuevo los permisos y que el dato no
@@ -193,8 +194,8 @@ una IA use las funciones de otro sistema, y hace lo que la persona le pide. El r
 - **E26** **Dado** una conexión «Solo leer», **cuando** la IA pide armar un presupuesto, **entonces**
   se rechaza sin llegar a «Lo que pide la IA».
 - **E27** **Dado** una IA conectada por un Superadministrador, **cuando** pide cobrar, anular una
-  venta, mover dinero de la caja, autorizar a una persona o instalar una extensión, **entonces** no hay
-  función para eso.
+  venta, mover dinero de la caja, autorizar a una persona, cambiar un ajuste o instalar una extensión,
+  **entonces** no hay función para eso.
 
 ### Quién hizo qué
 
@@ -221,3 +222,4 @@ una IA use las funciones de otro sistema, y hace lo que la persona le pide. El r
   **entonces** no sirve.
 - **E35** **Dado** «Conectar una IA» sin instalar, **cuando** llega un pedido de una IA, **entonces**
   el servidor lo contesta como si no existiera (18 · R10.2).
+- **E36** **Dado** dos pedidos de la IA esperando, **cuando** la persona mira el marco, **entonces** ve un 2 que lleva a «Lo que pide la IA»; **y cuando** confirma uno, **entonces** queda 1.

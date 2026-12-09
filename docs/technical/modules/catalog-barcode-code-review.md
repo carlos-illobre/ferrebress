@@ -108,7 +108,7 @@ E56 en las que ya existen.
 
 - **Dónde:** `src/app/views/basic/ui/scanner/Scanner.tsx:4` importa `useScanner` de
   `modules/device-link/model.ts`; `src/app/views/basic/frame/Frame/Frame.tsx:16,101` la monta.
-- **Qué dicen los documentos:** ADR-020: el núcleo (`views/` incluido) no importa ninguna capa, y
+- **Qué dicen los documentos:** ADR-020: el centro del código (`views/` incluido) no importa ninguna capa, y
   «si borrar su carpeta… deja la aplicación compilando, la capa está desacoplada; se mira en la revisión
   del código cuando la capa cambia». El diseño, § 1: «Sin el vínculo, el lector es la cámara de este
   dispositivo y la caja para tipear»; § 7: «`device-link` suma `scanner/`… Nadie lo importa».

@@ -460,7 +460,9 @@ Van en el grupo de los precios (R1.3).
 - **R23.5** **La pantalla IA (R13) es de la extensión «IA»:** llega con ella, con la clave, el tope, los interruptores y los modelos, aunque no esté «Administración completa». Sin «IA», nada de la aplicación usa IA.
 - **R23.6** **La cotización del dólar y los días sin cambiarla (R14):** son de la extensión «Productos en dólares».
 - **R23.7** **Lo que trae cada extensión a Administración:** sus pantallas propias (la de IA, la de las IA conectadas, 19) llegan con ella; sus números, con «Administración completa»; sus tipos de anomalía (R9.8), con ella. «Hecho sin conexión» llega con «Sin conexión» (15).
-- **R23.8** **Los ajustes de «Conectar una IA» (19):** los minutos para confirmar lo que pide una IA (19 · R6.4), cuántos pedidos por minuto acepta cada conexión y cuántos renglones trae cada respuesta (19 · R7.1) y cuántos días dura una conexión (19 · R3.4), cada uno con su rango y su valor de arranque, que están por decidir.
+- **R23.8** **Los ajustes de «Conectar una IA» (19):** los minutos para confirmar lo que pide una IA (19 · R6.4), cuántos pedidos por minuto acepta cada conexión y cuántos renglones trae cada respuesta (19 · R7.1) y cuántos días dura una conexión (19 · R3.4): 10 minutos (de 1 a 60), 30 pedidos por minuto (de 1 a 300), 100 renglones (de 10 a 1.000) y 30 días (de 1 a 365) de arranque.
+- **R23.9** **Al desinstalar «Administración completa»,** los ajustes que se cambiaron siguen valiendo con su valor, sin verse, y se vuelven a ver al instalarla de nuevo.
+- **R23.10** **La hora de actualizar:** la hora en punto en que el servidor se pone al día con una versión nueva, fuera del horario del local (ADR-024); de arranque, las 3, de 0 a 23. Con «Administración completa».
 
 ## Escenarios
 
@@ -769,3 +771,6 @@ Van en el grupo de los precios (R1.3).
 - **E104** **Dado** «IA» instalada y «Administración completa» sin instalar, **cuando** se abre Administración, **entonces** está el acceso a IA, con la clave, el tope y los interruptores.
 - **E105** **Dado** «IA» sin instalar, **cuando** se abre Administración, **entonces** no hay acceso a IA.
 - **E106** **Dado** «Administración completa» sin instalar, **cuando** se busca Archivos de listas, **entonces** no está, y un archivo de una lista que nunca se aplicó se borra solo a los 30 días.
+- **E107** **Dado** el tope de descuento cambiado a 15 % y «Administración completa» desinstalada, **cuando** se vende con 12 % de descuento, **entonces** vale el 15 %; **y cuando** se instala de nuevo, **entonces** el ajuste se ve en 15 %.
+- **E108** **Dado** la hora de actualizar en las 3, **cuando** sale una versión nueva a las 15, **entonces** el servidor se actualiza a las 3 de la madrugada siguiente.
+- **E109** **Dado** «Conectar una IA» recién instalada, **cuando** se mira Administración completa, **entonces** sus ajustes están en 10 minutos, 30 pedidos por minuto, 100 renglones y 30 días.

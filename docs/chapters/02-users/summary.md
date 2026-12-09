@@ -54,13 +54,14 @@ Reglas completas en [rules.md](rules.md).
 
 - **El núcleo y «Usuarios completo»:** en el núcleo, la pestaña Usuarios (y Quién hizo qué): la lista, autorizar con
   roles fijos, cambiar nombre y correo, borrar a quien nunca entró, baja y alta; la tarjeta, sin sesiones ni
-  huellas; «Sin permiso» corto. Roles fijos: Superadministrador, Administrador y Vendedor («Vender», «Cobrar
-  cuentas corrientes», «Mover dinero de la caja» y «Cerrar la caja»); los permisos de una extensión van al
-  Administrador y al Superadministrador. La extensión suma Roles, el filtro por rol, las sesiones y huellas de
+  huellas; «Sin permiso» corto. Roles fijos: Superadministrador, Administrador y Vendedor («Vender», «Ver las
+  ventas del día», «Vender en cuenta corriente», «Registrar devoluciones», «Cobrar cuentas corrientes», «Mover
+  dinero de la caja» y «Cerrar la caja»; no anula); los permisos de una extensión van al Administrador y al
+  Superadministrador, nunca a Vendedor. No se desinstala con una persona activa con un rol armado; al
+  desinstalarla, Vendedor vuelve a lo de fábrica. La extensión suma Roles, el filtro por rol, las sesiones y huellas de
   cada persona con «Se perdió un celular» y «Sin permiso» completo. Sin ella, un celular perdido se corta con
   «Se me perdió» o con baja y alta (R8).
 
 ## Lo que falta decidir
 
-- Si Vendedor tiene además «Ver las ventas del día», «Vender en cuenta corriente» y «Registrar devoluciones», y si recibe permisos de alguna extensión.
-- Qué pasa al desinstalar «Usuarios completo» con roles armados que tienen personas, y con Vendedor cambiado.
+Nada.

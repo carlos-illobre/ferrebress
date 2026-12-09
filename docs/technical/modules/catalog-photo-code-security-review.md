@@ -334,7 +334,7 @@ Las de § 11, «Seguridad», están casi todas (detalle abajo). Faltan:
 - El volumen `list-files` dice «un respaldo que se borra solo» y ahora guarda también las fotos, que no
   se borran solas; el plan de copias (T107) tiene que incluirlo (§ 7 ya lo dice). No es de seguridad.
 - El tope de memoria del contenedor (1 GB) lo comparten el servidor, los dos lectores de listas y el
-  proceso de las fotos (hasta 400 MB): si se pasa, el núcleo mata a un hijo (`oom_score_adj` 1000), no
+  proceso de las fotos (hasta 400 MB): si se pasa, el kernel mata a un hijo (`oom_score_adj` 1000), no
   al servidor.
 
 ## Lo que no pude comprobar

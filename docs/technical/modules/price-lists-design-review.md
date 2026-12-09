@@ -510,7 +510,7 @@ de subida y los `404` por identificador están bien. La revisión de seguridad v
 
 - **Dónde:** § 5, `useUploads.ts`, «vive en el shell, así sigue mientras se trabaja en otra cosa».
 - **Qué veo:** si el shell importa el modelo de `price-lists`, la lógica de la aplicación entera conoce a
-  un módulo. El ADR-020 pide que el núcleo ofrezca puntos de enganche con nombre y no conozca a quien
+  un módulo. El ADR-020 pide que el centro del código ofrezca puntos de enganche con nombre y no conozca a quien
   se engancha.
 - **Propuesta:** un punto de enganche de la plataforma («paneles que siguen abiertos entre pantallas»)
   donde `price-lists` registra el suyo desde su `index.ts`. El shell no sabe de listas.

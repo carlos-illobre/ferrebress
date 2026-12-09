@@ -262,7 +262,7 @@ dentro de la meta.
 ### 4.3 Las pruebas unitarias tardan más de 30 segundos — Mejora importante
 
 Constitución VII: «todas juntas en menos de 30 segundos». `pnpm test` tardó 31,9 s y 33,9 s dentro de
-`pnpm check`, en una máquina de 4 núcleos. Vitest sugiere crear happy-dom una vez por proceso (23
+`pnpm check`, en una máquina de 4 CPU. Vitest sugiere crear happy-dom una vez por proceso (23
 veces, 9,4 s).
 
 ### 4.4 Otras diferencias con el diseño — Mejora

@@ -25,7 +25,7 @@ grande: más de tres):
 | Usuarios y Roles (`users`) | Guardar un rol, el borrador, salir sin guardar, autorizar, «se perdió un celular» y la navegación de Roles viven en pantallas | **Grande** |
 | El marco (`frame`) | Los permisos («sin permiso», «ya no tenés permiso»), un pedido al servidor, «Algo salió mal» que lee el HTML, los globos y paneles que miden el HTML | **Grande** |
 | Quién hizo qué (`audit-log`) | La cinta entera (pedir el día, reproducir, aislar) vive en la pantalla; «estar arriba de todo» se averigua buscando una clase CSS; el tamaño de página depende del ancho | **Mediano** |
-| El vínculo (`device-link`) | El núcleo está muy bien separado; pero el código para vincular, el flujo de vincular y medir la latencia viven en pantallas | **Mediano** |
+| El vínculo (`device-link`) | Lo central está muy bien separado; pero el código para vincular, el flujo de vincular y medir la latencia viven en pantallas | **Mediano** |
 | La entrada (`sign-in`) | El botón de Google (conectarlo y entrar), la confirmación con huella y el QR con su cuenta regresiva viven en pantallas | **Mediano** |
 | Piezas comunes (`ui/`) y teclado | Las tostadas, la espera de los botones, la cámara y el bloqueo de los diálogos son comportamiento dentro de piezas visuales; el teclado funciona por marcas en el HTML | **Mediano** |
 | La aplicación (`App.tsx`) | El arranque, revisar la sesión al volver la conexión y leer el código del QR están en el mismo archivo que el dibujo | **Mediano** |

@@ -235,8 +235,8 @@ Consultas por pedido, contadas con el código de hoy:
 ## 6. Fronteras
 
 - **3. El catálogo importa `device-link/index.ts`** (§ 5, «El pedido») · Frena. ADR-020 hace del vínculo
-  y el espejo una capa enchufable: «el núcleo no conoce las capas», «nadie la importa a mano», y sin la
-  capa cada punto «hace lo de siempre». Hoy ningún módulo del núcleo importa `device-link` (lo busqué
+  y el espejo una capa enchufable: «el centro del código no conoce las capas», «nadie la importa a mano», y sin la
+  capa cada punto «hace lo de siempre». Hoy ningún módulo del centro del código importa `device-link` (lo busqué
   en `src/app/modules/`). Con `useReader` desde ahí, sacar el vínculo rompe el catálogo, y el lector
   del celular sin vincular (que no necesita el vínculo) queda atado a él. Propuesta: el lector (la
   cámara, la caja para tipear y el pedido como valor espejado) es un servicio de la plataforma

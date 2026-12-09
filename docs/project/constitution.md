@@ -173,8 +173,8 @@ Además:
   capítulo, en el servidor y en la aplicación.
 - **Lo transversal, en capas enchufables** (ADR-020): el teclado, trabajar sin conexión, el
   vínculo entre el celular y la computadora, «Algo salió mal», el medidor de datos y la anotación
-  de la auditoría viven en sus propias carpetas, se enganchan en puntos con nombre del núcleo y el
-  núcleo no las conoce. Todo lo tecnológico se diseña como un aspecto, sin nada del negocio, para
+  de la auditoría viven en sus propias carpetas, se enganchan en puntos con nombre del centro del código y
+  el centro del código no las conoce («núcleo» es solo del negocio: lo que tiene toda instalación). Todo lo tecnológico se diseña como un aspecto, sin nada del negocio, para
   usarlo en otros proyectos agregándole sus capas; se programa como capa, no con programación
   orientada a aspectos.
 - **Carpetas chicas, agrupadas por concepto.** Siempre que varios archivos comparten un concepto,

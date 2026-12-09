@@ -324,13 +324,13 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Castellano | Qué es | En el código |
 |---|---|---|
 | Instalación (de Ferrebress) | El servidor de una ferretería, con su base, su auditoría y sus archivos: una por ferretería | `installation` |
-| Núcleo | Lo que tiene toda instalación y no se desinstala | `core` |
+| Núcleo | Lo que tiene toda instalación y no se desinstala. Es solo del negocio: lo del código que no conoce a las capas enchufables es «el centro del código» (ADR-020) | `core` |
 | Extensión | Una funcionalidad que se suma al núcleo desde la tienda y se puede quitar; también la versión completa de lo que el núcleo trae simplificado | `extension` |
 | Versión simplificada / completa | De un capítulo partido: lo que trae el núcleo, y lo que suma su extensión | `simplified` / `full` |
 | Tienda de extensiones | La pantalla donde se ven las extensiones y se instalan o se desinstalan | `extensionStore` |
 | Instalar / desinstalar (una extensión) | Sumar una extensión a esta instalación, o quitarla. Se dice siempre con su objeto («instalar una extensión», «instalar Conteos»), nunca «instalar» solo, para no confundirlo con «Instalar en este dispositivo» (`install`), que deja la aplicación con su ícono | `installExtension` / `uninstallExtension` |
 | Rol fijo | Uno de los roles que trae el núcleo y que, sin «Usuarios completo», no se cambian: Superadministrador, Administrador y Vendedor | `fixedRole` |
-| Vendedor | El rol fijo de quien atiende: vende, cobra cuentas corrientes, mueve el dinero de la caja y la cierra | `seller` |
+| Vendedor | El rol fijo de quien atiende: vende (también en cuenta corriente), ve las ventas del día, registra devoluciones, cobra cuentas corrientes, mueve el dinero de la caja y la cierra; no anula ventas | `seller` |
 | Datos de una extensión | Lo que guardó una extensión, que se conserva al desinstalarla y se borra aparte | `extensionData` |
 | Precio de la extensión | Lo que cuesta instalarla; hoy todas son gratis | `extensionPrice` |
 | Conectar una IA (MCP) | Que una IA de afuera use las funciones de Ferrebress como la persona que la conectó, por el protocolo MCP | `mcp` |
