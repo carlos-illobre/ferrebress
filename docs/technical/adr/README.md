@@ -32,3 +32,4 @@ Cada tecnología elegida tiene su ADR, con las opciones, los pros, los contras y
 | [ADR-022](ADR-022-catalog-search.md) | Buscar en el catálogo con un índice en la memoria del servidor | Aceptado |
 | [ADR-023](ADR-023-product-photos.md) | Las fotos se achican en el servidor, con sharp en un proceso aparte | Aceptado |
 | [ADR-024](ADR-024-one-installation-per-store-and-extensions.md) | Una instalación por ferretería, y las extensiones bajadas de un catálogo | Aceptado |
+| [ADR-025](ADR-025-zocalo-platform.md) | Lo genérico es Zócalo, una plataforma aparte | Aceptado |

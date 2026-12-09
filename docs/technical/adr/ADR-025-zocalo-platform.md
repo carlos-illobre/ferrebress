@@ -1,0 +1,59 @@
+# ADR-025: Lo genérico es Zócalo, una plataforma aparte
+
+**Estado:** aceptado
+
+## Contexto
+
+Buena parte de Ferrebress no tiene nada de ferretería: entrar, las personas y sus permisos, quién hizo
+qué, el vínculo del celular con la computadora, la configuración del dispositivo, los ajustes para
+todos, trabajar sin conexión, avisar errores, los procesos, la tienda de extensiones, conectar una IA
+y el marco de la aplicación. Carlos quiere usar todo eso en los proyectos que arme después, y que
+las extensiones genéricas se instalen en cualquiera de ellos.
+
+## Opciones
+
+| Opción | A favor | En contra |
+|---|---|---|
+| Prepararlo dentro de Ferrebress, en su capa, y separarlo cuando llegue otro proyecto | No se paga hoy algo que quizá no llegue | Lo genérico vive mezclado con el negocio en el repositorio y en la documentación |
+| **Una plataforma aparte desde ahora, Zócalo, en su repositorio** | Lo genérico nace sin palabras de ferretería; la segunda aplicación no lee reglas de una ferretería | Se diseña para aplicaciones que no existen; dos números de versión; un repositorio más; Ferrebress se demora mientras se separa |
+| Todo de Ferrebress, y copiar cuando haga falta | Lo más rápido hoy | Cada arreglo se hace dos veces |
+
+## Decisión
+
+- **Zócalo** (`carlos-illobre/zocalo`, público, como Ferrebress) es la plataforma: el centro del
+  código, el marco de la aplicación, los capítulos genéricos (sus reglas y sus pantallas), el lenguaje
+  visual y sus piezas, la tienda y el catálogo de extensiones, y las extensiones genéricas. No conoce a
+  ninguna aplicación: cada una se engancha en sus puntos con nombre (ADR-020) y pone su logo, sus
+  colores, su menú, sus permisos y lo suyo en cada extensión genérica (qué funciones le ofrece a una IA,
+  qué se guarda sin conexión).
+- **Ferrebress es una aplicación sobre Zócalo** y documenta solo lo de la ferretería. Usa Zócalo como
+  **paquete con número de versión**: elige cuándo pasa a una versión nueva.
+- **La documentación genérica se muda a Zócalo,** reescrita sin palabras de ferretería. Ferrebress
+  nombra la regla de Zócalo cuando la necesita, en vez de repetirla.
+- **La división:**
+  - **Zócalo, en el núcleo:** el marco, entrar, Usuarios simplificado, la configuración del dispositivo
+    simplificada, Quién hizo qué, la administración simplificada (lo genérico), el vínculo del celular
+    (lector de códigos y fotos) y la tienda.
+  - **Zócalo, extensiones:** Usuarios completo, Configuración completa, Espejo, IA, Mejoras y errores,
+    Procesos, Conectar una IA (el mecanismo) y Sin conexión (el mecanismo).
+  - **Ferrebress, en el núcleo:** Listas, Catálogo, Vender, Caja, Stock, Compras, Clientes y «Cómo va
+    el negocio» simplificado.
+  - **Ferrebress, extensiones:** Duplicados e historia, Lectores generados por IA, Otros formatos y
+    ofertas, Productos propios y combos, Productos en dólares, Conteos y Cómo va el negocio completo.
+- **Las versiones:** las extensiones de Zócalo van en tren con Zócalo, y las de Ferrebress, con
+  Ferrebress. Cada versión de Ferrebress dice con qué versión de Zócalo anda, y el catálogo instala el
+  juego que corresponde (ADR-024).
+- **Se separa antes de seguir programando módulos de Ferrebress,** para no escribir más código
+  genérico que después haya que mudar.
+
+## Consecuencias
+
+- Hay dos repositorios, cada uno con su documentación, su plan y sus pruebas. Una regla genérica se
+  cambia en Zócalo; un cambio de Zócalo llega a Ferrebress cuando Ferrebress pasa a esa versión.
+- Lo ya programado de lo genérico se muda a Zócalo, sin cambiar sus reglas.
+- Las extensiones genéricas se prueban en Zócalo con una aplicación mínima de ejemplo, además de en
+  Ferrebress.
+
+## Lo que falta decidir
+
+- Dónde se publica el paquete de Zócalo y cómo se prueba un cambio en las dos a la vez.
