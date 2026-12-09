@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar · Ferrebress · versión 1.5</title>
+<!-- 01 · Entrar, pantallas 1, 1b y 1c, en la computadora. La tarea: entrar; el QR y «Continuar con Google»
+     a la vista, lo demás detrás de «?». Ver ../../notes/sign-in.md. -->
+<meta name="color-scheme" content="light dark">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../../common/palette.css">
+<link rel="stylesheet" href="../../common/theme-dark.css">
+<link rel="stylesheet" href="sign-in.css">
+<script src="../../common/icons.js"></script>
+<script src="extra-icons.js"></script>
+<script src="sign-in.js" defer></script>
+</head>
+<body data-state="normal" data-net="online">
+
+<div class="glow" aria-hidden="true"><span class="glow-a"></span><span class="glow-b"></span></div>
+
+<header class="top">
+  <img class="logo logo-light" src="../../common/brand/logo-on-light.png" alt="Ferrebress" width="812" height="208">
+  <img class="logo logo-dark" src="../../common/brand/logo-on-dark.png" alt="" aria-hidden="true" width="812" height="208">
+  <div class="top-right">
+    <!-- Esta computadora y si llega al servidor (R7.1). -->
+    <p class="status">
+      <span class="status-device"><i class="icon-s" data-icon="monitor"></i><span id="device-name">Esta computadora</span></span>
+      <span class="status-net" role="status" id="net"><i class="dot" aria-hidden="true"></i><span id="net-text">En línea</span></span>
+    </p>
+    <!-- El modo: sol/luna. Arranca como el dispositivo y recuerda lo que se eligió. -->
+    <button type="button" class="theme-btn" id="theme-btn" data-key="o" aria-pressed="false" aria-label="Modo oscuro" title="Modo oscuro">
+      <span class="theme-ico sun"><i class="icon" data-icon="sun"></i></span>
+      <span class="theme-ico moon"><i class="icon" data-icon="moon"></i></span>
+      <kbd class="key">O</kbd>
+    </button>
+  </div>
+</header>
+
+<main class="stage">
+  <section class="card" id="card" aria-labelledby="card-title">
+
+    <!-- ===== La entrada ===== -->
+    <div class="view view-sign-in" id="view-sign-in">
+      <div class="card-head">
+        <h1 id="card-title">Entrá con tu celular</h1>
+        <button type="button" class="help-q" data-help="#help-steps" aria-label="Cómo se entra con el celular">?</button>
+      </div>
+
+      <!-- La sesión terminó (R3.5): arriba, antes del QR. -->
+      <div class="notice warn" id="notice-ended" role="alert" hidden>
+        <i class="icon" data-icon="log-out"></i>
+        <p><strong id="notice-ended-title">Tu sesión venció</strong><span>Entrá de nuevo para seguir donde estabas.</span></p>
+      </div>
+
+      <div class="qr-wrap">
+        <div class="qr" id="qr" role="img" aria-label="Código para entrar con el celular">
+          <svg id="qr-svg" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"></svg>
+          <img class="qr-logo" src="../../common/brand/isotype.svg" alt="" aria-hidden="true">
+          <span class="qr-read" aria-hidden="true"><i class="icon-xl" data-icon="fingerprint"></i><b>Leído</b><small>Esperando la huella</small></span>
+          <span class="qr-off" aria-hidden="true"><i class="icon-l" data-icon="wifi-off"></i></span>
+        </div>
+        <div class="qr-bar" aria-hidden="true"><i id="qr-bar"></i></div>
+        <p class="qr-count quieter" aria-live="off">Cambia en <b id="qr-time">1:00</b> · sirve una vez</p>
+      </div>
+
+      <div class="or" aria-hidden="true"><span>o</span></div>
+
+      <!-- El lugar del botón de Google (R2.1, pantalla 1c): mide lo mismo que el botón; nada salta. -->
+      <div class="g-slot" id="g-slot" data-g="idle">
+        <div class="g-thread" aria-hidden="true"><i></i><i></i></div>
+        <p class="g-msg g-slow" aria-live="polite">Conectando con Google…</p>
+        <p class="g-msg g-fail">Google no responde · <button type="button" id="g-retry" data-key="r">Reintentar<kbd class="key">R</kbd></button></p>
+        <p class="g-msg g-off">Sin internet, Google no carga</p>
+        <!-- El botón lo dibuja Google en su marco (sin atajo; se llega con Tab). En claro, su tema
+             «outline»; en oscuro, «filled_black». -->
+        <button type="button" class="g-btn" id="google">
+          <span class="g-logo" aria-hidden="true"></span>
+          <span class="g-text">Continuar con Google</span>
+        </button>
+      </div>
+
+      <!-- Aviso del lugar: no autorizada, sin conexión, demasiados intentos, Google vencido. -->
+      <div class="notice" id="notice" role="alert" hidden></div>
+
+      <p class="card-foot quieter">
+        <i class="icon-s" data-icon="shield-check"></i>Solo cuentas autorizadas
+        <button type="button" class="help-q sm" data-help="#help-who" aria-label="Quién puede entrar">?</button>
+      </p>
+    </div>
+
+    <!-- ===== Entrando (pantalla 1b): reemplaza el contenido de la tarjeta, del mismo tamaño ===== -->
+    <div class="view view-entering" id="view-entering" role="status" aria-live="polite" hidden>
+      <div class="card-head">
+        <h1 id="entering-title">Conectando tu cuenta de Google</h1>
+      </div>
+      <p class="entering-sub quiet" id="entering-sub">Ahora Ferrebress abre tu sesión.</p>
+      <div class="path" aria-hidden="true">
+        <span class="ball from" id="entering-from"></span>
+        <span class="link done"><i></i></span>
+        <span class="ball main"><span class="spin"></span><img src="../../common/brand/isotype.svg" alt=""></span>
+        <span class="link todo"><i class="runner"></i></span>
+        <span class="ball shop"><i class="icon-l" data-icon="store"></i></span>
+      </div>
+      <ol class="steps">
+        <li class="done"><span class="mark"><i class="icon-s" data-icon="check"></i></span><span><b id="entering-step">Cuenta de Google verificada</b></span></li>
+        <li class="now"><span class="mark"><i class="ring"></i></span><span><b>Abriendo tu sesión</b><small class="quieter">Revisa que tu cuenta esté autorizada</small></span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<!-- Abajo: lo que es Ferrebress (chico, detrás de «?») y «Ver el manual» (R7.2). -->
+<footer class="foot">
+  <span class="quiet">El sistema del mostrador</span>
+  <button type="button" class="help-q sm" data-help="#help-what" aria-label="Qué es Ferrebress">?</button>
+  <button type="button" class="manual" id="manual" data-key="m" data-mark>
+    <i class="icon-s" data-icon="book-open"></i>Ver el manual<span class="soon">Pronto</span><kbd class="key">M</kbd>
+  </button>
+</footer>
+
+<!-- ===== Lo que explican los «?» ===== -->
+<template id="help-steps">
+  <p class="help-title">Con el celular, sin tocar nada acá</p>
+  <ol class="help-steps">
+    <li><b>Apuntá el celular a este código</b>con la cámara o con «Escanear código QR» en la entrada de Ferrebress.</li>
+    <li><b>Poné la huella en el celular</b>y esta pantalla entra sola. Si el celular no tiene la sesión abierta, entrás ahí con Google o con la huella.</li>
+  </ol>
+  <p class="help-note">El código cambia cada minuto y sirve una sola vez. El celular tiene que estar en el mismo Wi-Fi que esta computadora.</p>
+</template>
+<template id="help-who">
+  <p class="help-title">Quién puede entrar</p>
+  <p class="help-body">Solo las personas que un Administrador del negocio autorizó. Si es tu primera vez, pedile que agregue tu correo de Google.</p>
+</template>
+<template id="help-what">
+  <p class="help-title">Ferrebress</p>
+  <ul class="help-points">
+    <li><i class="icon-s" data-icon="shopping-cart"></i>Buscás el producto, decís el precio y cobrás.</li>
+    <li><i class="icon-s" data-icon="file-text"></i>Los precios se actualizan con las listas de los proveedores.</li>
+    <li><i class="icon-s" data-icon="package"></i>Lo que se vende baja del stock; lo que se compra, sube.</li>
+    <li><i class="icon-s" data-icon="monitor-smartphone"></i>Se usa desde el celular y desde la computadora, con los mismos datos.</li>
+  </ul>
+</template>
+<template id="help-offline">
+  <p class="help-body">Cuando vuelva la conexión, los botones se prenden solos.</p>
+</template>
+<template id="help-limit">
+  <p class="help-body">Hay un límite de intentos por minuto en cada dispositivo, y por hora en cada cuenta. Pasado el tiempo, se puede volver a probar.</p>
+</template>
+
+<!-- ===== Google: elegir la cuenta (simulada; después de salir, Google siempre la pide, R2.1) ===== -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="layer picker" id="picker" role="dialog" aria-modal="true" aria-labelledby="picker-title" hidden>
+  <div class="win-bar" aria-hidden="true"><span></span><span></span><span></span><b>accounts.google.com</b></div>
+  <div class="picker-body">
+    <p class="picker-brand"><span class="g-logo sm" aria-hidden="true"></span>Acceder con Google</p>
+    <h2 id="picker-title">Elegí una cuenta</h2>
+    <p class="picker-sub">para ir a <b>Ferrebress</b></p>
+    <ul class="accounts">
+      <li><button type="button" data-account="ok" data-mark data-key="1"><span class="av av-1">MF</span><span><b>Mostrador Ferretería</b><small>mostrador.ferreteria@gmail.com</small></span><kbd class="key">1</kbd></button></li>
+      <li><button type="button" data-account="no" data-mark data-key="2"><span class="av av-2">CP</span><span><b>Cuenta de prueba</b><small>cuenta.prueba@gmail.com</small></span><kbd class="key">2</kbd></button></li>
+    </ul>
+    <p class="picker-sim">Simulada: la primera cuenta está autorizada; la segunda, no.</p>
+    <button type="button" class="picker-cancel" data-close data-mark data-key="c">Cancelar<kbd class="key">C</kbd></button>
+  </div>
+</section>
+
+<p class="toast" id="toast" role="status" hidden></p>
+</body>
+</html>

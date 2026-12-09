@@ -1,0 +1,267 @@
+/* =========================================================================
+   Entrar · computadora · versión 1.5
+   La tarea: entrar. A la vista, el código QR (grande, arriba) y «Continuar con
+   Google». Lo demás (los pasos, quién puede entrar, qué es Ferrebress) chico
+   o detrás de «?». Toma la paleta de ../../common/palette.css y, en oscuro,
+   ../../common/theme-dark.css. No usa v15.css: la entrada no tiene el marco.
+   ========================================================================= */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; min-height: 100%; display: flex; flex-direction: column;
+  background: var(--wash), var(--background); background-color: var(--background); color: var(--ink);
+  font: 500 15px/1.45 var(--font); -webkit-font-smoothing: antialiased; overflow: hidden;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img { display: block; }
+[hidden] { display: none !important; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; border-radius: 12px; }
+.icon { width: 20px; height: 20px; flex: none; }
+.icon-s { width: 16px; height: 16px; flex: none; }
+.icon-l { width: 24px; height: 24px; flex: none; }
+.icon-xl { width: 32px; height: 32px; flex: none; }
+.quiet { font-size: 13px; line-height: 18px; font-weight: 600; color: var(--text-2); }
+.quieter { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-3); }
+
+/* El fondo: dos luces muy suaves, turquesa y violeta, detrás de la tarjeta */
+.glow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.glow span { position: absolute; width: 520px; height: 520px; border-radius: 50%; filter: blur(80px); opacity: .5; }
+.glow-a { left: calc(50% - 520px); top: 140px; background: #BDF3F7; }
+.glow-b { left: calc(50% + 20px); top: 40px; background: #E2D6FB; }
+html[data-theme="dark"] .glow span { opacity: .13; }
+html[data-theme="dark"] .glow-a { background: #1FC7D4; }
+html[data-theme="dark"] .glow-b { background: #7645D9; }
+
+/* ---------------- Arriba: el logo, la computadora y el modo ---------------- */
+.top { position: relative; z-index: 2; display: flex; align-items: center; gap: 16px; padding: 20px 28px 0; }
+.logo { height: 30px; width: auto; }
+.logo-dark { display: none; }
+html[data-theme="dark"] .logo-light { display: none; }
+html[data-theme="dark"] .logo-dark { display: block; }
+.top-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.status { margin: 0; display: flex; align-items: center; gap: 4px; height: 36px; padding: 0 4px 0 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font: 500 13px/1 var(--font-display); color: var(--text-2); }
+.status-device { display: inline-flex; align-items: center; gap: 6px; }
+.status-net { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; color: var(--success-text); }
+.status-net .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
+body[data-net="offline"] .status-net { background: var(--urgent-soft); color: var(--urgent-text); }
+body[data-net="offline"] .status-net .dot { background: var(--urgent); }
+
+/* El botón sol/luna: un círculo de 40, el ícono del modo al que se pasa; gira y se funde al cambiar */
+.theme-btn { position: relative; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); color: var(--pine); box-shadow: var(--shadow-press); transition: transform var(--time-micro) var(--ease); }
+.theme-btn:hover { background: var(--surface-hover); }
+.theme-btn:active { transform: scale(.92); }
+.theme-ico { position: absolute; inset: 0; display: grid; place-items: center; transition: transform 320ms var(--spring), opacity 200ms var(--ease); }
+.theme-ico.sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+html[data-theme="dark"] .theme-ico.sun { opacity: 1; transform: none; }
+html[data-theme="dark"] .theme-ico.moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+
+/* ---------------- La tarjeta ---------------- */
+.stage { position: relative; z-index: 1; flex: 1; display: grid; place-items: center; padding: 8px 0 0; }
+.card {
+  width: 440px; min-height: 528px; padding: 28px 32px 18px; border-radius: var(--radius-card);
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-2);
+  display: flex; flex-direction: column;
+}
+.view { display: flex; flex-direction: column; flex: 1; }
+.view:not([hidden]) { animation: view-in 260ms var(--ease) both; }
+@keyframes view-in { from { opacity: 0; transform: translateY(6px); } }
+.card-head { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.card-head h1 { margin: 0; font: 600 24px/30px var(--font-display); color: var(--ink); text-align: center; }
+
+/* La ayuda «?» (la misma pieza que el kit) */
+.help-q { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; flex: none; background: var(--sunken); color: var(--text-2); font: 600 14px/1 var(--font-display); transition: transform var(--time-micro) var(--ease); }
+.help-q.sm { width: 20px; height: 20px; font-size: 12px; }
+.help-q:hover, .help-q.is-open { background: var(--pine-soft); color: var(--pine); }
+.help-q:active { transform: scale(.9); }
+.help-pop {
+  position: fixed; z-index: 60; width: 320px; padding: 14px 16px 16px; border-radius: 20px;
+  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-3);
+  opacity: 0; transform: translateY(-4px) scale(.98); transform-origin: top center; transition: opacity 180ms var(--ease), transform 200ms var(--ease);
+}
+.help-pop.is-in { opacity: 1; transform: none; }
+.help-title { margin: 0 0 6px; font: 600 15px/20px var(--font-display); color: var(--ink); }
+.help-body, .help-note { margin: 0; font-size: 14px; line-height: 21px; color: var(--text-2); }
+.help-note { margin-top: 10px; font-size: 13px; line-height: 19px; }
+.help-steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 10px; }
+.help-steps li { counter-increment: s; position: relative; padding-left: 34px; font-size: 14px; line-height: 20px; color: var(--text-2); }
+.help-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine); font: 600 13px/1 var(--font-display); }
+.help-steps b { display: block; color: var(--ink); font-weight: 700; }
+.help-points { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.help-points li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 20px; color: var(--text-2); }
+.help-points .icon-s { margin-top: 2px; color: var(--pine); }
+
+/* ---------------- El QR: lo más grande de la pantalla ---------------- */
+.qr-wrap { display: grid; justify-items: center; gap: 8px; margin-top: 20px; }
+.qr {
+  position: relative; width: 232px; height: 232px; padding: 14px; border-radius: 24px;
+  background: #FFFFFF; border: 1px solid var(--border); box-shadow: 0 0 0 5px rgba(31, 199, 212, .28);
+}
+html[data-theme="dark"] .qr { border-color: transparent; box-shadow: 0 0 0 6px var(--action-soft); }
+.qr #qr-svg { width: 100%; height: 100%; display: block; transition: opacity 260ms var(--ease); }
+.qr #qr-svg.swap { opacity: 0; }
+.qr-logo { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; padding: 4px; border-radius: 12px; background: #fff; }
+.qr-read, .qr-off { position: absolute; inset: 0; border-radius: 24px; display: grid; place-content: center; justify-items: center; gap: 2px; opacity: 0; transform: scale(.96); transition: opacity 220ms var(--ease), transform 220ms var(--ease); pointer-events: none; }
+.qr-read { background: rgba(255, 255, 255, .94); color: #280D5F; }
+.qr-read .icon-xl { width: 40px; height: 40px; color: #7645D9; margin-bottom: 4px; animation: pulse 1.4s var(--ease) infinite; }
+.qr-read b { font: 600 18px/22px var(--font-display); }
+.qr-read small { font-size: 13px; color: #7A6EAA; font-weight: 600; }
+.qr.read .qr-read { opacity: 1; transform: none; }
+.qr-off { background: rgba(255, 255, 255, .82); color: #7A6EAA; }
+body[data-net="offline"] .qr-off { opacity: 1; transform: none; }
+body[data-net="offline"] .qr #qr-svg { opacity: .22; }
+@keyframes pulse { 50% { transform: scale(1.08); opacity: .75; } }
+.qr-bar { width: 160px; height: 4px; border-radius: 4px; background: var(--sunken); overflow: hidden; margin-top: 8px; }
+.qr-bar i { display: block; height: 100%; width: 100%; background: var(--action); border-radius: 4px; transform-origin: left; transition: transform 1s linear; }
+body[data-net="offline"] .qr-bar i { background: var(--text-3); }
+.qr-count { margin: 0; }
+.qr-count b { font: 600 12px/16px var(--font-display); color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+.or { display: flex; align-items: center; gap: 12px; margin: 18px 0 16px; color: var(--text-3); font: 500 13px/1 var(--font-display); }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+/* ---------------- El lugar de Google (R2.1, 1c) ---------------- */
+.g-slot { position: relative; height: 40px; width: 100%; max-width: 400px; align-self: center; }
+.g-thread { position: absolute; left: 0; right: 0; top: 19px; height: 2px; border-radius: 2px; background: var(--border); overflow: hidden; opacity: 0; transition: opacity 200ms var(--ease); }
+.g-thread i { position: absolute; top: 0; left: 0; width: 34%; height: 100%; border-radius: 2px; background: var(--pine); animation: thread 1.6s cubic-bezier(.6, 0, .4, 1) infinite; }
+.g-thread i + i { animation-delay: -.8s; }
+@keyframes thread { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.g-msg { position: absolute; left: 0; right: 0; top: 24px; margin: 0; text-align: center; font: 500 13px/16px var(--font-display); color: var(--text-2); opacity: 0; transition: opacity 200ms var(--ease); pointer-events: none; }
+.g-slow { top: 24px; }
+.g-off, .g-fail { top: 12px; }
+.g-fail { color: var(--urgent-text); }
+.g-fail button { color: var(--pine); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; position: relative; }
+.g-slot[data-g="thread"] .g-thread, .g-slot[data-g="slow"] .g-thread { opacity: 1; }
+.g-slot[data-g="slow"] .g-slow { opacity: 1; }
+.g-slot[data-g="slow"] .g-thread { top: 6px; }
+.g-slot[data-g="failed"] .g-fail { opacity: 1; pointer-events: auto; }
+.g-slot[data-g="failed"] .g-thread { opacity: 1; top: 0; }
+.g-slot[data-g="failed"] .g-thread i { animation: none; transform: translateX(100%); background: var(--urgent); }
+.g-slot[data-g="offline"] .g-off { opacity: 1; }
+/* El botón de Google: el de Google, con su tema. Aparece desde el hilo (escala vertical y opacidad) */
+.g-btn {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px;
+  border-radius: 999px; background: #FFFFFF; border: 1px solid #DADCE0; color: #3C4043;
+  font: 500 14px/1 "Google Sans", Roboto, Arial, sans-serif; letter-spacing: .25px;
+  opacity: 0; transform: scaleY(.08); pointer-events: none; visibility: hidden;
+  transition: opacity 220ms var(--ease), transform 260ms var(--ease), visibility 0s 260ms;
+}
+.g-btn:hover { background: #F8FAFF; }
+html[data-theme="dark"] .g-btn { background: #131314; border-color: #8E918F; color: #E3E3E3; }
+html[data-theme="dark"] .g-btn:hover { background: #1B1B1D; }
+.g-slot[data-g="ready"] .g-btn { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity 220ms var(--ease), transform 260ms var(--ease), visibility 0s; }
+.g-btn .g-logo { position: absolute; left: 12px; top: 50%; margin-top: -10px; }
+.g-logo { width: 20px; height: 20px; display: inline-block; }
+.g-logo svg { width: 100%; height: 100%; display: block; }
+.g-slot[data-g="ready"] .g-btn.off { opacity: .4; pointer-events: none; }
+
+/* ---------------- Avisos ---------------- */
+.notice { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0 0; padding: 12px 14px; border-radius: var(--radius); font-size: 14px; line-height: 20px; animation: view-in 220ms var(--ease) both; }
+.notice > .icon { margin-top: 1px; }
+.notice p { margin: 0; flex: 1; }
+.notice strong { display: block; font-weight: 700; }
+.notice span { display: block; }
+.notice.error { background: var(--error-soft); color: var(--error-text); }
+.notice.warn { background: var(--urgent-soft); color: var(--urgent-text); }
+.notice.info { background: var(--success-soft); color: var(--success-text); }
+.notice .help-q { background: rgba(255, 255, 255, .55); color: inherit; }
+html[data-theme="dark"] .notice .help-q { background: rgba(255, 255, 255, .1); }
+.notice b { font-family: var(--font-display); font-weight: 600; font-variant-numeric: tabular-nums; }
+#notice-ended { margin: 14px 0 0; }
+
+.card-foot { margin: auto 0 0; padding-top: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+/* ---------------- Entrando (1b) ---------------- */
+.entering-sub { margin: 6px 0 0; text-align: center; }
+.path { display: flex; align-items: center; justify-content: center; gap: 0; margin: 40px 0 36px; }
+.ball { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-1); color: var(--pine); flex: none; position: relative; }
+.ball svg { width: 28px; height: 28px; }
+.ball.main { width: 92px; height: 92px; }
+.ball.main img { width: 50px; height: 50px; }
+.ball.shop { background: var(--sunken); color: var(--text-2); }
+.spin { position: absolute; inset: -5px; border-radius: 50%; border: 3px solid transparent; border-top-color: var(--action); border-right-color: var(--action); animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.link { position: relative; width: 52px; height: 4px; margin: 0 6px; border-radius: 4px; background: var(--sunken); overflow: hidden; }
+.link.done i { position: absolute; inset: 0; background: var(--success); transform-origin: left; animation: grow 500ms var(--ease) both; }
+@keyframes grow { from { transform: scaleX(0); } }
+.link .runner { position: absolute; top: 0; left: 0; width: 14px; height: 100%; border-radius: 4px; background: var(--action); animation: run 1.3s var(--ease) infinite; }
+@keyframes run { from { transform: translateX(-14px); } to { transform: translateX(52px); } }
+.steps { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--border); display: grid; gap: 14px; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; }
+.steps b { display: block; font: 600 15px/20px var(--font-display); }
+.steps .mark { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.steps .done .mark { background: var(--success); color: #fff; }
+.steps .done b { color: var(--text-2); }
+.steps .now .mark .ring { width: 20px; height: 20px; border-radius: 50%; border: 2.5px solid var(--sunken-2); border-top-color: var(--pine); animation: spin .9s linear infinite; }
+.view-entering .card-head { margin-top: 6px; }
+.card.leaving { animation: leave 320ms var(--ease) both; }
+@keyframes leave { to { opacity: 0; transform: scale(.98); } }
+
+/* ---------------- Abajo: qué es y el manual ---------------- */
+.foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 0 20px; }
+.manual { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 12px; margin-left: 10px; border-radius: 12px; color: var(--pine); font: 500 14px/1 var(--font-display); position: relative; }
+.manual:hover { background: var(--sunken); }
+.manual .soon { margin-left: 2px; padding: 3px 7px; border-radius: 999px; background: var(--sunken); color: var(--text-2); font-size: 11px; }
+body[data-net="offline"] .manual { color: var(--text-3); pointer-events: none; }
+
+/* ---------------- Teclas (00 · R2.8, R2.9): se ven con Alt apretado ---------------- */
+.key { display: none; position: absolute; right: -6px; top: -8px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 7px; background: var(--surface); border: 1px solid var(--border-strong); color: var(--pine); font: 600 12px/18px var(--font-display); text-align: center; box-shadow: var(--shadow-1); }
+body.show-keys .key { display: block; animation: view-in 120ms var(--ease) both; }
+.accounts .key, .picker-cancel .key { position: static; margin-left: auto; }
+.marked { box-shadow: 0 0 0 2px var(--pine), 0 0 0 6px rgba(118, 69, 217, .18) !important; }
+
+/* ---------------- Google: la ventana para elegir la cuenta (de Google, siempre clara) ---------------- */
+.scrim { position: fixed; inset: 0; z-index: 40; background: rgba(69, 42, 122, .32); opacity: 0; transition: opacity 220ms var(--ease); }
+html[data-theme="dark"] .scrim { background: rgba(0, 0, 0, .6); }
+.scrim.open { opacity: 1; }
+.layer { position: fixed; z-index: 50; opacity: 0; transition: opacity 220ms var(--ease), transform 240ms var(--ease); }
+.layer.open { opacity: 1; transform: none; }
+.picker { left: 50%; top: 50%; width: 420px; margin: -230px 0 0 -210px; border-radius: 12px; background: #fff; color: #202124; box-shadow: 0 24px 60px rgba(0, 0, 0, .35); transform: translateY(10px) scale(.98); overflow: hidden; font-family: Roboto, Arial, sans-serif; }
+.win-bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; background: #F1F3F4; font-size: 12px; color: #5F6368; }
+.win-bar span { width: 10px; height: 10px; border-radius: 50%; background: #DADCE0; }
+.win-bar b { margin-left: 10px; font-weight: 400; }
+.picker-body { padding: 22px 24px 18px; }
+.picker-brand { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 14px; color: #3C4043; }
+.picker h2 { margin: 0; font: 400 24px/32px "Google Sans", Roboto, Arial, sans-serif; }
+.picker-sub { margin: 4px 0 16px; font-size: 15px; color: #3C4043; }
+.accounts { list-style: none; margin: 0; padding: 0; border-top: 1px solid #DADCE0; }
+.accounts li { border-bottom: 1px solid #DADCE0; }
+.accounts button { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 8px; text-align: left; color: #202124; border-radius: 8px; }
+.accounts button:hover { background: #F8F9FA; }
+.accounts b { display: block; font-weight: 500; font-size: 14px; }
+.accounts small { display: block; color: #5F6368; font-size: 12px; }
+.av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 500; flex: none; }
+.av-1 { background: #1A73E8; } .av-2 { background: #9334E6; }
+.picker-sim { margin: 12px 0 4px; font-size: 12px; color: #80868B; }
+.picker-cancel { position: relative; display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; padding: 8px 12px; border-radius: 6px; color: #1A73E8; font-weight: 500; font-size: 14px; }
+.picker-cancel:hover { background: #F1F6FE; }
+.accounts .key, .picker-cancel .key { background: #fff; color: #5F6368; border-color: #DADCE0; }
+
+/* Lo que dice algo que todavía no existe */
+.toast { position: fixed; left: 50%; bottom: 72px; z-index: 70; margin: 0 0 0 -160px; width: 320px; padding: 12px 16px; border-radius: 18px; background: var(--ink); color: var(--background); font: 500 14px/20px var(--font-display); text-align: center; box-shadow: var(--shadow-3); opacity: 0; transform: translateY(8px); transition: opacity 200ms var(--ease), transform 200ms var(--ease); }
+.toast.is-in { opacity: 1; transform: none; }
+
+/* ---------------- La maqueta: el panel «Estados» (no es parte del diseño) ---------------- */
+.mock-states-tab { position: fixed; right: 0; bottom: 64px; z-index: 300; writing-mode: vertical-rl; transform: rotate(180deg); background: #280D5F; color: #fff; font: 500 12px/1 var(--font-display); padding: 10px 6px; border-radius: 0 10px 10px 0; opacity: .75; }
+.mock-states-tab:hover { opacity: 1; }
+.mock-states { position: fixed; right: 12px; bottom: 12px; z-index: 301; width: 300px; max-height: calc(100vh - 24px); overflow: auto; background: #1E0A47; color: #fff; border-radius: 18px; padding: 12px 14px 14px; font-size: 13px; box-shadow: 0 20px 40px -12px rgba(0, 0, 0, .45); }
+.mock-states h4 { margin: 0 0 8px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+.mock-states h4 button { color: #fff; opacity: .7; font-size: 18px; line-height: 1; }
+.mock-states label { display: block; margin: 8px 0 4px; font-weight: 700; opacity: .75; }
+.mock-states select { width: 100%; background: #34205F; color: #fff; border: 0; border-radius: 8px; padding: 6px 8px; font: 600 13px var(--font); }
+.mock-states .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.mock-states .acts button { padding: 6px 10px; border-radius: 8px; background: #34205F; color: #fff; font-weight: 600; font-size: 12px; }
+.mock-states .acts button:hover { background: #46307A; }
+.mock-states p { margin: 10px 0 0; opacity: .6; line-height: 1.4; }
+.test-frame { position: fixed; inset: 0; border: 6px solid #D6249F; pointer-events: none; z-index: 200; }
+.test-frame span { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); background: #D6249F; color: #fff; font: 700 14px/1 var(--font); padding: 6px 16px 8px; border-radius: 0 0 10px 10px; }
+
+/* El cambio de modo: un fundido corto (View Transitions: solo opacidad) */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 260ms; animation-timing-function: var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.view-entering { justify-content: center; }
+.view-entering .card-head { margin-top: 0; }
