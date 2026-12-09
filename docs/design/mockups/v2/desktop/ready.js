@@ -6,5 +6,7 @@ window.FB2_READY = [
   "audit-log", "audit-tape", "device-settings", "tickets", "ticket", "all-tickets", "unreported-errors", "administration",
   "anomalies", "list-files", "ai-settings", "readers", "processes", "process", "process-editor", "today-sales",
   "quotes", "customer-orders", "not-sold", "free-items", "customers", "customer", "to-remember", "duplicates",
-  "unmerge-product", "product-history", "price-lists", "price-list-review", "supplier", "own-list"
+  "unmerge-product", "product-history", "price-lists", "price-list-review", "supplier", "own-list", "stock", "faulty",
+  "to-buy", "purchase-orders", "purchase-order", "receive", "receive-goods", "purchase", "suppliers-debt", "supplier-account",
+  "counts", "sectors", "count-review", "count-history"
 ];
