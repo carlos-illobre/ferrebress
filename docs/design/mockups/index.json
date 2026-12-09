@@ -1752,6 +1752,57 @@
    ]
   },
   {
+   "id": "v15-sale",
+   "title": "Vender",
+   "module": "Versión 1.5 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/sale/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/sale/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-charge",
+   "title": "Cobrar",
+   "module": "Versión 1.5 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/charge/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/charge/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-products",
+   "title": "Catálogo → Productos",
+   "module": "Versión 1.5 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/products/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/products/index.html"
+    }
+   ]
+  },
+  {
    "id": "v2-app-frame",
    "title": "El marco",
    "module": "Versión 2 · 00 · La aplicación",

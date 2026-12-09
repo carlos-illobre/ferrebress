@@ -1,0 +1,93 @@
+/* Cobrar (10 · pantalla 2), versión 1.5. La tarea: el total y «Cobrar»; Efectivo ya elegido. Se abre encima de Vender; también para la seña de un pedido y para cobrar una cuenta. */
+.charge { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 20px; }
+.charge-sum { background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+.charge-sum .t-total { margin: 2px 0 10px; }
+.charge-sum .acc-line { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 2px 0; }
+.charge-sum .acc-line span:first-child { color: var(--text-2); font-weight: 600; }
+.charge-sum .acc-line .v { font-weight: 700; }
+.charge-sum .acc-line.sur .v { color: var(--card); }
+.charge-sum .acc-line.tot { border-top: 1px solid var(--border-strong); margin-top: 4px; padding-top: 8px; font-size: 15px; font-weight: 800; }
+.charge-sum .acc-line.tot span:first-child { color: var(--ink); font-weight: 800; }
+.invoice-box { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+.invoice-box .kind { display: flex; align-items: center; gap: 10px; }
+.invoice-box .kind .grow { flex: 1; }
+.padron { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+
+.methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.method { --c: var(--cash); --cs: var(--cash-soft); position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--border-strong); background: var(--surface); text-align: left; box-shadow: var(--shadow-1); transition: transform var(--time-micro) var(--ease), background-color var(--time-micro); }
+.method:hover { background: var(--surface-hover); }
+.method:active { transform: scale(.97); }
+.method .sw { width: 32px; height: 32px; border-radius: 10px; background: var(--cs); color: var(--c); display: grid; place-items: center; flex: none; }
+.method .nm { font-weight: 750; font-size: 14px; line-height: 18px; }
+.method .why { display: block; font-size: 12px; line-height: 15px; color: var(--text-3); font-weight: 600; }
+.method.is-used { border-color: var(--c); box-shadow: 0 0 0 1px var(--c) inset; }
+.method[aria-disabled="true"] { background: var(--sunken); box-shadow: none; border-color: transparent; cursor: default; }
+.method[aria-disabled="true"] .sw { background: var(--surface); color: var(--text-3); }
+.method[aria-disabled="true"] .nm { color: var(--text-2); }
+.method .key { position: absolute; top: 6px; right: 6px; }
+.m-cash { --c: var(--cash); --cs: var(--cash-soft); }
+.m-debit, .m-credit { --c: var(--card); --cs: var(--card-soft); }
+.m-transfer { --c: var(--transfer); --cs: var(--transfer-soft); }
+.m-account { --c: var(--account); --cs: var(--account-soft); }
+.m-balance { --c: var(--credit-balance); --cs: var(--credit-balance-soft); }
+
+.pays { display: grid; gap: 8px; margin-top: 14px; }
+.pay { --c: var(--cash); display: grid; grid-template-columns: 4px 1fr; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-1); }
+.pay > .bar { background: var(--c); }
+.pay > .in { padding: 10px 12px; display: grid; gap: 8px; }
+.pay .row1 { display: flex; align-items: center; gap: 12px; }
+.pay .row1 .nm { font-weight: 800; flex: 1; display: flex; align-items: center; gap: 8px; }
+.pay .row1 .input-group { width: 168px; }
+.pay .row2 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 14px; color: var(--text-2); font-weight: 600; }
+.pay .change { margin-left: auto; font-weight: 800; color: var(--ink); font-size: 15px; }
+.pay .change b { font-size: 18px; }
+.coverage { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 14px; border-radius: 12px; font-weight: 750; }
+.coverage.urgent { background: var(--urgent-soft); color: var(--urgent-text); }
+.coverage.success { background: var(--success-soft); color: var(--success-text); }
+.coverage.error { background: var(--error-soft); color: var(--error-text); }
+.coverage .grow { flex: 1; }
+.charge-foot-why { font-size: 13px; color: var(--text-2); font-weight: 650; text-align: right; max-width: 380px; }
+.unpaid { display: grid; gap: 2px; }
+.unpaid div { display: flex; justify-content: space-between; font-size: 14px; }
+
+/* Cobrar una cuenta (13 · pantalla 4): el importe se escribe y se eligen las ventas que paga */
+.acct-amount { margin: 4px 0 10px; }
+.acct-amount .input { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.acct-unpaid { display: grid; gap: 4px; }
+.acct-u { align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; }
+.acct-u:hover { background: var(--surface-hover); }
+.acct-u .nm { font-size: 14px; font-weight: 700; }
+.acct-u .paid { font-size: 13px; font-weight: 750; color: var(--text-3); white-space: nowrap; transition: color var(--time-micro); }
+.acct-u .paid.on { color: var(--success-text); }
+
+/* =========================== 1.5 =========================== */
+.charge { grid-template-columns: 320px minmax(0, 1fr); gap: 24px; }
+.charge-sum { background: var(--wash); border: 1px solid var(--border); border-radius: 24px; padding: 20px 22px; }
+.charge-sum > .t-label { font-family: var(--font-display); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.charge-sum .t-total { font-size: 52px; line-height: 58px; margin: 2px 0 12px; border-bottom-color: transparent; }
+.charge-sum .acc-line { font-size: 13px; }
+.charge-sum .acc-line span:first-child { color: var(--text-3); }
+.charge-sum .acc-line .v { font-weight: 600; color: var(--text-2); }
+.charge-sum .acc-line.tot { border-top-color: var(--border); font-size: 14px; }
+.charge-sum .acc-line.tot span:first-child, .charge-sum .acc-line.tot .v { color: var(--ink); font-weight: 700; }
+.invoice-box { border-top-color: var(--border); }
+.invoice-box .t-row { font-weight: 650; font-size: 15px; }
+.invoice-box .t-detail { font-size: 12.5px; }
+.pay-title { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-family: var(--font-display); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.methods { gap: 10px; }
+.method { min-height: 56px; border-radius: 18px; border: 1px solid var(--border); box-shadow: var(--shadow-press); padding: 8px 12px 8px 10px; }
+.method .sw { border-radius: 12px; width: 36px; height: 36px; }
+.method .mt { flex: 1; min-width: 0; }
+.method .nm { font-family: var(--font-display); font-weight: 500; font-size: 15px; color: var(--ink); }
+.method .why { font-size: 11.5px; color: var(--text-3); }
+.method .tag { flex: none; font-family: var(--font-display); font-size: 12px; font-weight: 500; color: var(--text-2); background: var(--sunken); border-radius: 99px; padding: 2px 8px; }
+.method.is-used { background: color-mix(in srgb, var(--c) 7%, #fff); border-color: var(--c); box-shadow: 0 0 0 1px var(--c) inset; }
+.method[aria-disabled="true"] { background: transparent; border: 1.5px dashed var(--border); box-shadow: none; }
+.method[aria-disabled="true"] .nm { color: var(--text-3); }
+.pays { margin-top: 16px; }
+.pay { border-radius: 18px; }
+.pay .row1 .nm { font-family: var(--font-display); font-weight: 500; }
+.pay .change b { font-family: var(--font-display); font-weight: 600; font-size: 20px; }
+.coverage { border-radius: 16px; font-weight: 650; font-size: 14px; padding: 8px 14px; }
+.coverage.success { background: transparent; color: var(--success-text); padding-left: 2px; }
+.acct-amount .input { font-family: var(--font-display); font-weight: 600; }

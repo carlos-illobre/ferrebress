@@ -1,0 +1,31 @@
+/* Unir (07 · pantalla 4): FB.openMerge, lo usan Duplicados y la ficha del producto. */
+.mg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.mg-card { position: relative; display: grid; gap: 8px; padding: 12px 14px; border-radius: var(--radius-card); border: 1px solid var(--border-strong); background: var(--surface); text-align: left; transition: transform var(--time-micro) var(--ease), box-shadow var(--time); cursor: pointer; }
+.mg-card:hover { background: var(--surface-hover); }
+.mg-card:active { transform: scale(.99); }
+.mg-card.is-main { border-color: var(--pine); box-shadow: 0 0 0 1px var(--pine) inset, var(--shadow-2); background: var(--surface); }
+.mg-card .top { display: flex; gap: 12px; align-items: flex-start; }
+.mg-card .top .grow { flex: 1; min-width: 0; }
+.mg-card .role { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 99px; font-size: 12px; font-weight: 800; background: var(--sunken); color: var(--text-2); }
+.mg-card.is-main .role { background: var(--pine); color: #fff; }
+.mg-card .desc { font-weight: 800; font-size: 16px; line-height: 21px; overflow-wrap: anywhere; }
+.mg-rows { display: grid; gap: 0; }
+.mg-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; font-size: 14px; line-height: 19px; padding: 2px 6px; border-radius: 6px; }
+.mg-row dt { color: var(--text-2); font-weight: 600; margin: 0; }
+.mg-row dd { margin: 0; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.mg-row.is-diff { background: var(--urgent-soft); }
+.mg-row.is-diff dd::after { content: " ≠"; color: var(--urgent-text); font-weight: 800; }
+.mg-card:not(.is-main) .mg-row.is-diff dd { color: var(--text-2); text-decoration: line-through; text-decoration-color: rgba(84, 89, 85, .45); }
+.mg-card:not(.is-main) .mg-row.is-diff.keep dd { text-decoration: none; color: var(--ink); }
+.mg-legend { display: flex; gap: 16px; align-items: center; font-size: 13px; color: var(--text-2); font-weight: 650; }
+.mg-legend .sw { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--urgent-soft); vertical-align: -2px; margin-right: 6px; }
+.mg-result { display: grid; gap: 10px; padding: 14px 16px; border-radius: var(--radius-card); background: var(--background); border: 1px solid var(--border); }
+.mg-result .t-label { color: var(--ink); }
+.mg-result ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.mg-result li b { font-weight: 800; }
+.mg-sups { display: grid; gap: 4px; }
+.mg-sups div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.mg-sups div span:first-child { font-weight: 650; }
+.mg-blocked { display: flex; align-items: center; gap: 10px; flex: 1; font-size: 14px; font-weight: 700; color: var(--error-text); }
+.mg-blocked .icon { flex: none; }
+.mg-swap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
