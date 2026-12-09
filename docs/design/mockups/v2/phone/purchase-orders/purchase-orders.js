@@ -14,13 +14,13 @@
   function build() {
     F.dock.innerHTML = '<button class="btn touch primary" data-net data-a="new">' + icon("add", "ic-24") + "Armar pedido</button>";
     FB2.iconize(F.dock); F.dock.querySelector("[data-a=new]").onclick = function () { FB2.go("purchase-order", { "case": "new" }); };
-    F.page.innerHTML = '<div class="dp-pkpis"></div><div class="input touch">' + icon("search") + '<input id="q" placeholder="Proveedor o producto" autocomplete="off"></div><div class="po-plist"></div>';
+    F.page.innerHTML = '<div class="kpis"></div><div class="input touch">' + icon("search") + '<input id="q" placeholder="Proveedor o producto" autocomplete="off"></div><div class="po-plist"></div>';
     FB2.iconize(F.page); FB2.$("#q").oninput = function () { q = this.value; draw(); };
     draw();
   }
   function draw() {
-    var k = F.page.querySelector(".dp-pkpis");
-    k.innerHTML = '<button class="dp-pkpi" data-k="w" aria-pressed="' + onlyWait + '"><span class="t2">Esperan</span><b>' + all.filter(DEP.waiting).length + '</b></button><button class="dp-pkpi bad" data-k="l" aria-pressed="' + onlyLate + '"><span class="t2">Atrasados</span><b>' + all.filter(DEP.late).length + "</b></button>";
+    var k = F.page.querySelector(".kpis");
+    k.innerHTML = '<button class="kpi" data-k="w" aria-pressed="' + onlyWait + '"><span class="kpi-l">Esperan</span><b>' + all.filter(DEP.waiting).length + '</b></button><button class="kpi bad" data-k="l" aria-pressed="' + onlyLate + '"><span class="kpi-l">Atrasados</span><b>' + all.filter(DEP.late).length + "</b></button>";
     FB2.$$("[data-k]", k).forEach(function (b) { b.onclick = function () { if (b.dataset.k === "w") onlyWait = !onlyWait; else onlyLate = !onlyLate; draw(); }; });
     var xs = all.filter(function (o) { if (onlyWait && !DEP.waiting(o)) return false; if (onlyLate && !DEP.late(o)) return false;
       if (q) { var hay = DEP.sup(o.sid).name + " " + DEP.STATES[o.state][0] + " " + o.lines.map(function (l) { return D.product(l.pid).desc; }).join(" "); if (D.norm(hay).indexOf(D.norm(q)) < 0) return false; } return true; });

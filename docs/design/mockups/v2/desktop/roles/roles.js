@@ -72,10 +72,10 @@
     F.actions.querySelector("[data-dots]").onclick = function (e) { roleDots(e.currentTarget); };
     F.actions.querySelector("[data-a=save]").onclick = save;
     F.page.innerHTML = '<div class="re"><div class="re-main scroll-thin"><div class="msgbar bad" data-prob hidden>' + icon("error-circle") + '<span class="grow"></span></div>' +
-      '<section class="card re-step" id="step-1"><header><span class="re-n">1</span><h2>Información del rol</h2></header><div class="re-info"><div class="field"><label for="rn">Nombre</label><div class="input lg">' + icon("lock-closed") + '<input id="rn" maxlength="40" placeholder="Por ejemplo: Cajero"></div></div>' +
+      '<section class="card nstep" id="step-1"><header><span class="nstep-n">1</span><h2>Información del rol</h2></header><div class="re-info"><div class="field"><label for="rn">Nombre</label><div class="input lg">' + icon("lock-closed") + '<input id="rn" maxlength="40" placeholder="Por ejemplo: Cajero"></div></div>' +
       '<div class="field"><label for="rd">Descripción <span class="faint" style="font-weight:400">· para quién es</span></label><div class="input" style="height:auto;padding:8px 10px"><textarea id="rd" rows="2" maxlength="200" style="border:0;outline:0;width:100%;resize:none;background:transparent" placeholder="Por ejemplo: Atiende el mostrador y cobra; no ve costos"></textarea></div><span class="hint re-cnt"></span></div></div></section>' +
-      '<section class="card re-step" id="step-2"><header><span class="re-n">2</span><h2>Asignar permisos</h2><span class="hint re-total"></span></header><div class="re-groups"></div></section>' +
-      '<section class="card re-step" id="step-3"><header><span class="re-n">3</span><h2>Quiénes lo tienen</h2><span class="hint re-ptotal"></span></header><div class="re-people"></div></section></div>' +
+      '<section class="card nstep" id="step-2"><header><span class="nstep-n">2</span><h2>Asignar permisos</h2><span class="hint re-total"></span></header><div class="re-groups"></div></section>' +
+      '<section class="card nstep" id="step-3"><header><span class="nstep-n">3</span><h2>Quiénes lo tienen</h2><span class="hint re-ptotal"></span></header><div class="re-people"></div></section></div>' +
       '<aside class="card re-prev scroll-thin"></aside></div>';
     FB2.iconize(F.page);
     var rn = FB2.$("#rn"), rd = FB2.$("#rd"); rn.value = d.name; rd.value = d.desc;

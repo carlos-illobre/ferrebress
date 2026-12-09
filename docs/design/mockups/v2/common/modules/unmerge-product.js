@@ -12,7 +12,7 @@
 
   function open(o) {
     o = o || {};
-    if (!PL.P.merge) { FB2.toast("Separar es de quien tiene «Unir productos».", { kind: "warn", icon: "lock-closed" }); return; }
+    if (!FB2.can("Unir productos")) { FB2.toast("Separar es de quien tiene «Unir productos».", { kind: "warn", icon: "lock-closed" }); return; }
     if (FB2.offline()) { FB2.toast("Separar necesita conexión.", { kind: "warn", icon: "wifi-off" }); return; }
     var p = D.product(o.pid || "plugs"), cp = C.PROD[p.id];
     if (!p.s || p.s.length < 2) { FB2.toast("Tiene un solo proveedor: no hay nada que separar.", { kind: "info" }); return; }

@@ -36,7 +36,7 @@
   function open(o) {
     o = o || {};
     var mode = o.mode || "question", L = C.list(o.listId) || {}, sup = C.SUP[o.sid || L.sid] || C.SUP.her;
-    var w = why(), ro = !PL.P.chat, list = msgs(mode), answered = false, thinking = false;
+    var w = why(), ro = !FB2.can("Chatear con la IA"), list = msgs(mode), answered = false, thinking = false;
     var head = '<div class="rc-top">' + PL.badge(sup.name) + '<span class="grow"><b>' + esc(sup.name) + '</b><span class="hint">' + esc(o.file || "Lista del " + (L.date ? C.short(L.date) : "7/12")) + " · " + (mode === "fix" ? "Decile qué leyó mal" : "Con una pregunta") + "</span></span></div>";
     var body = head + '<div class="rc-log" aria-live="polite"></div>';
     var l = FB2.sheet({ title: "Chat con la IA", body: body, foot: '<div class="rc-foot"></div>', full: !DESK, onClose: closed });

@@ -117,7 +117,13 @@
   function byId(g) { var m = {}; g.nodes.forEach(function (n) { m[n.id] = n; }); return m; }
   function outs(n) { return n.kind === "step" ? (n.next ? [{ to: n.next, label: "" }] : []) : n.outs; }
   function roles(g) { var r = []; g.nodes.forEach(function (n) { if (n.kind === "step" && n.who && r.indexOf(n.who) < 0) r.push(n.who); }); return r; }
-  function roleColor(g, who) { var i = roles(g).indexOf(who); return i < 0 ? "#8A8A8A" : ROLE_COLORS[i % 5]; }
+  /* Cada rol tiene su color fijo, el mismo en todos los procesos (17); uno nuevo toma uno de la paleta por su nombre */
+  var ROLE_COLOR = { "Quien atiende": "#0F6CBD", "Encargado": "#C4623A", "Cajero": "#8764B8", "Repositor": "#038387", "Quien cierra": "#8F7034", "El dueño": "#4F6BED" };
+  function roleColor(g, who) {
+    if (!who) return "#8A8A8A";
+    if (ROLE_COLOR[who]) return ROLE_COLOR[who];
+    var h = 0; for (var i = 0; i < who.length; i++) h = (h * 31 + who.charCodeAt(i)) % 997; return ROLE_COLORS[h % ROLE_COLORS.length];
+  }
   function reach(g, skip) {
     var N = byId(g), seen = {}, st = g.start && N[g.start] && g.start !== skip ? [g.start] : [];
     while (st.length) { var id = st.pop(); if (seen[id]) continue; seen[id] = 1; outs(N[id]).forEach(function (o) { if (o.to && N[o.to] && o.to !== skip && !seen[o.to]) st.push(o.to); }); }
@@ -329,7 +335,7 @@
 (function () {
   "use strict";
   var FL = FB2.flow, esc = FB2.esc, S = FB2.S, PH = FB2.device === "phone";
-  var can = function (p) { return FB2.adm ? FB2.adm.can(p) : FB2.can(p); };
+  var can = FB2.can;
   function dup(name, except) { var f = FL.fold(name.trim()); return FL.P.filter(function (p) { return p !== except && FL.fold(p.name) === f; })[0]; }
   FL.drawer = function () { return can("Dibujar procesos"); };
   FL.act = {
@@ -384,7 +390,7 @@
         { label: "PDF", icon: "document-pdf", key: "P", act: function () { FB2.toast("Se bajó «" + p.name + (draft ? " (borrador)" : "") + ".pdf», con quién hace cada paso" + (draft ? " y marcado «Borrador»." : " y la fecha en que se publicó.")); } }], { alignLeft: PH });
     },
     pubText: function (p) { return !p.live ? "Todavía no se publicó" : p.pub === "Con la aplicación" ? "Viene con la aplicación" : "Publicado el " + p.pub; },
-    rolesHtml: function (g) { var r = FL.roles(g); return r.length ? '<div class="pf-roles">' + r.map(function (w, i) { return '<span><i style="background:' + FL.ROLE_COLORS[i] + '"></i>' + esc(w) + "</span>"; }).join("") + "</div>" : ""; },
+    rolesHtml: function (g) { var r = FL.roles(g); return r.length ? '<div class="pf-roles">' + r.map(function (w) { return '<span><i style="background:' + FL.roleColor(g, w) + '"></i>' + esc(w) + "</span>"; }).join("") + "</div>" : ""; },
     zoomHtml: function () { return '<div class="pf-zoom"><button class="btn subtle icon" data-z="-" aria-label="Achicar" title="Achicar (−)">' + FB2.icon("zoom-out") + '</button><span class="pf-pct">100 %</span><button class="btn subtle icon" data-z="+" aria-label="Agrandar" title="Agrandar (+)">' + FB2.icon("zoom-in") + '</button><button class="btn subtle icon" data-z="fit" aria-label="Que entre entero" title="Que entre entero (0)">' + FB2.icon("arrow-maximize") + "</button></div>"; },
     wireZoom: function (box, api) {
       var pct = box.querySelector(".pf-pct");

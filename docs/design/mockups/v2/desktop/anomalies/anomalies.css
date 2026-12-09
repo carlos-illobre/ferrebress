@@ -3,7 +3,7 @@
 .an-list { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .an-filters { display: flex; gap: 8px; align-items: center; padding: 12px 12px 8px; flex-wrap: wrap; }
 .an-n { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: rgba(0,0,0,.08); font-size: 11px; }
-.bb-seg button[aria-checked="true"] .an-n { background: rgba(255,255,255,.25); }
+.seg button[aria-checked="true"] .an-n { background: rgba(255,255,255,.25); }
 .pr-chip { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--stroke-1); background: #fff; font-weight: 600; font-size: 13px; color: var(--fg-2); max-width: 220px; }
 .pr-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pr-chip:hover { background: var(--surface-hover); }

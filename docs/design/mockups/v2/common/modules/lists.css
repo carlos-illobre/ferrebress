@@ -7,25 +7,10 @@
 .grow { flex: 1; min-width: 0; }
 
 /* ---------------- Los filtros en pastilla (la misma forma que las pestañas, más chica) ---------------- */
-.pl-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--stroke-1); background: #fff;
-  font-weight: 600; font-size: 13px; color: var(--fg-2); white-space: nowrap; flex: none; cursor: pointer; }
-.pl-chip .ic { color: var(--fg-3); }
-.pl-chip:hover { background: var(--surface-hover); }
-.pl-chip[aria-pressed="true"] { background: var(--brand-160); border-color: var(--brand-140); color: var(--brand-70); }
-.pl-chip[aria-pressed="true"] .ic { color: var(--brand-80); }
-.pl-chip .n { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--surface-3); color: var(--fg-2); font-size: 11px; font-weight: 700; display: inline-grid; place-items: center; }
-.pl-chip[aria-pressed="true"] .n { background: #fff; color: var(--brand-70); }
-.pl-chip:disabled { opacity: .5; cursor: default; }
-body.phone .pl-chip { height: 34px; font-size: 14px; }
 
 /* Un control de opciones (pesos o dólares, completa o solo cambios) */
-.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--r-pill); background: var(--stroke-3); }
-.seg button { height: 28px; padding: 0 12px; border-radius: var(--r-pill); border: 0; background: transparent; font: inherit; font-weight: 600; font-size: 13px; color: var(--fg-2);
-  display: inline-flex; gap: 4px; align-items: center; cursor: pointer; white-space: nowrap; }
-.seg button[aria-checked="true"] { background: #fff; color: var(--brand-70); box-shadow: var(--sh-2); }
-.seg button:disabled { cursor: default; opacity: .6; }
-body.phone .seg button { height: 36px; font-size: 14px; padding: 0 14px; }
-body.phone .seg.full { display: flex; } body.phone .seg.full button { flex: 1; justify-content: center; }
+
+ 
 
 /* El distintivo de un proveedor: sus iniciales; la lista propia, la casa */
 .pl-badge { width: 36px; height: 36px; border-radius: var(--r-l); display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; letter-spacing: .02em; }
@@ -34,17 +19,10 @@ body.phone .seg.full { display: flex; } body.phone .seg.full button { flex: 1; j
 .pl-badge.lg .ic { width: 28px; height: 28px; }
 
 /* Los números de arriba que filtran al tocarlos */
-.pl-kpis { display: flex; gap: 12px; }
-.pl-kpi { flex: 1; display: grid; gap: 2px; padding: 12px 14px; border-radius: var(--r-l); background: #fff; box-shadow: var(--sh-4); border: 1px solid transparent; text-align: left; font: inherit; color: inherit; position: relative; }
-button.pl-kpi { cursor: pointer; } button.pl-kpi:hover { border-color: var(--brand-140); }
-.pl-kpi .k { font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.pl-kpi .l { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-2); font-weight: 600; }
-.pl-kpi .l .ic { width: 16px; height: 16px; }
-.pl-kpi .s { font-size: 12px; color: var(--fg-3); }
-.pl-kpi[aria-pressed="true"] { border-color: var(--brand-80); background: var(--brand-170); }
-.pl-kpi[aria-pressed="true"]::after { content: "Filtrando"; position: absolute; top: 10px; right: 12px; font-size: 11px; font-weight: 700; color: var(--brand-70); }
-.pl-kpi.info .l .ic { color: var(--brand-80); } .pl-kpi.bad .l .ic { color: var(--bad); } .pl-kpi.warn .l .ic { color: var(--warn); } .pl-kpi.ok .l .ic { color: var(--ok); }
-.pl-kpi.bad .k { color: var(--bad-fg); }
+
+ 
+
+   
 
 /* ---------------- La comparación de dos productos (07 · R11.7) ---------------- */
 .cmp { display: grid; grid-template-columns: 136px 1fr 1fr; border: 1px solid var(--stroke-2); border-radius: var(--r-l); overflow: hidden; font-size: 13px; }

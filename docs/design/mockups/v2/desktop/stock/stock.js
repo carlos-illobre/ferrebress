@@ -35,7 +35,7 @@
       '<div class="dp"><section class="card dp-list">' +
       '<div class="dp-top"><div class="input lg dp-q" data-key="B">' + icon("search") + '<input id="q" placeholder="Buscá por descripción, marca o código" autocomplete="off"></div>' +
       '<button class="btn lg" data-key="E" data-a="scan">' + icon("barcode-scanner") + "Escanear</button></div>" +
-      '<div class="dp-chips"></div><div class="dp-sum"></div><div class="dp-rows scroll-thin" data-list></div></section>' +
+      '<div class="fchips inset"></div><div class="dp-sum"></div><div class="dp-rows scroll-thin" data-list></div></section>' +
       '<aside class="dp-side scroll-thin"></aside></div>';
     FB2.iconize(F.page);
     var qi = FB2.$("#q");
@@ -59,9 +59,9 @@
     });
   }
   function drawList() {
-    var ch = FB2.$(".dp-chips", F.page);
-    ch.innerHTML = FILTERS.map(function (x) { var n = all.filter(x[3]).length; return '<button class="dp-chip' + (x[0] === "low" ? " warn" : "") + '" data-f="' + x[0] + '" aria-pressed="' + f[x[0]] + '">' + icon(f[x[0]] ? "checkmark" : x[2]) + x[1] + '<span class="n">' + n + "</span></button>"; }).join("") +
-      '<label class="dp-chip" aria-pressed="' + !!sec + '">' + icon("location") + '<select id="sec" aria-label="Sector"><option value="">Todos los sectores</option>' + D.SECTORS.map(function (s) { return '<option value="' + s.id + '"' + (sec === s.id ? " selected" : "") + ">" + esc(s.name) + "</option>"; }).join("") + '<option value="none"' + (sec === "none" ? " selected" : "") + ">Sin sector</option></select></label>";
+    var ch = FB2.$(".fchips", F.page);
+    ch.innerHTML = FILTERS.map(function (x) { var n = all.filter(x[3]).length; return '<button class="fchip' + (x[0] === "low" ? " warn" : "") + '" data-f="' + x[0] + '" aria-pressed="' + f[x[0]] + '">' + icon(f[x[0]] ? "checkmark" : x[2]) + x[1] + '<span class="n">' + n + "</span></button>"; }).join("") +
+      '<label class="fchip" aria-pressed="' + !!sec + '">' + icon("location") + '<select id="sec" aria-label="Sector"><option value="">Todos los sectores</option>' + D.SECTORS.map(function (s) { return '<option value="' + s.id + '"' + (sec === s.id ? " selected" : "") + ">" + esc(s.name) + "</option>"; }).join("") + '<option value="none"' + (sec === "none" ? " selected" : "") + ">Sin sector</option></select></label>";
     FB2.iconize(ch);
     FB2.$$("[data-f]", ch).forEach(function (b) { b.onclick = function () { toggle(b.dataset.f); }; });
     FB2.$("#sec").onchange = function () { sec = this.value; drawList(); };
@@ -114,7 +114,7 @@
       (p.reserved ? '<a href="#" class="dp-link" data-go="customer-orders">' + icon("lock-closed") + "Ver el pedido" + (p.reservedFor ? " de " + esc(p.reservedFor) : "") + " que los aparta</a>" : "") +
       (p.discontinued ? '<div class="msgbar warn">' + icon("dismiss-circle") + '<span class="grow">Está dado de baja. Se sigue vendiendo mientras tenga stock; al llegar a 0, deja de aparecer al buscar.</span></div>' : "") +
       (p.id === "plugs" ? '<div class="msgbar bad">' + icon("warning") + '<span class="grow"><b>Se vendieron 2 sin stock</b> (anomalía «no inventariado»). Se cierra sola al contarlo o con un «Hay N».</span></div>' : "") +
-      '<dl class="dp-kv"><dt>Sector</dt><dd>' + (sector ? esc(sector) : "Sin sector") + "</dd><dt>Mínimo</dt><dd>" + (p.min ? qty(p.min, p.unit) : "Sin mínimo") + "</dd><dt>Viene de a</dt><dd>" + (p.pack ? p.pack + " " + p.unit : "—") + "</dd><dt>Unidad</dt><dd>" + esc(p.unit) + "</dd></dl>" +
+      '<dl class="kv"><dt>Sector</dt><dd>' + (sector ? esc(sector) : "Sin sector") + "</dd><dt>Mínimo</dt><dd>" + (p.min ? qty(p.min, p.unit) : "Sin mínimo") + "</dd><dt>Viene de a</dt><dd>" + (p.pack ? p.pack + " " + p.unit : "—") + "</dd><dt>Unidad</dt><dd>" + esc(p.unit) + "</dd></dl>" +
       (adjust ? '<div class="st-acts"><button class="btn" data-key="H" data-a="have" data-net>' + icon("number-symbol") + 'Hay N</button><button class="btn" data-key="N" data-a="take" data-net>' + icon("subtract-circle") + "Sacar N</button></div>" : '<p class="hint">' + icon("lock-closed", "ic-16") + " Corregir el stock pide «Ajustar stock».</p>") +
       '<button class="btn subtle st-hist" data-a="hist">' + icon("history") + "Historia del stock" + icon("chevron-right", "ic-16") + "</button></div></section>" +
       '<div class="coach">' + icon("lightbulb") + "<b>¿«Hay N» o «Sacar N»?</b><p><b>Hay N</b>: contaste y hay otra cantidad; el sistema calcula la diferencia.<br><b>Sacar N</b>: se rompió, se regaló, se usó en el local, está fallado o vuelve al proveedor.</p><p>Las dos se deshacen con «Deshacer» durante 5 segundos.</p></div>";
@@ -141,7 +141,7 @@
   }
   function setSector(list) {
     var d = FB2.dialog({ title: list.length === 1 ? "El sector de " + list[0].desc : "Poner sector a " + list.length + " productos", icon: "location",
-      body: '<p class="hint" style="margin-bottom:10px">El lugar del local donde está. Se ve en la ficha y al vender, y ordena los conteos.</p><div class="st-secs">' + D.SECTORS.map(function (s) { return '<button class="dp-chip" data-s="' + s.id + '">' + icon("location") + esc(s.name) + "</button>"; }).join("") + '<button class="dp-chip" data-s="">' + icon("dismiss-circle") + "Sin sector</button></div>",
+      body: '<p class="hint" style="margin-bottom:10px">El lugar del local donde está. Se ve en la ficha y al vender, y ordena los conteos.</p><div class="st-secs">' + D.SECTORS.map(function (s) { return '<button class="fchip" data-s="' + s.id + '">' + icon("location") + esc(s.name) + "</button>"; }).join("") + '<button class="fchip" data-s="">' + icon("dismiss-circle") + "Sin sector</button></div>",
       foot: '<button class="btn" data-close>Cancelar</button>' });
     FB2.$$("[data-s]", d.el).forEach(function (b) { b.onclick = function () {
       var old = list.map(function (p) { return p.sector; }); list.forEach(function (p) { p.sector = b.dataset.s || null; }); d.close(); picking = false; picked = {}; refresh();

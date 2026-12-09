@@ -5,7 +5,7 @@
   "use strict";
   var A = FB2.adm, R = A.readerAct, icon = FB2.icon, esc = FB2.esc;
   var F, q = "";
-  var edit = function () { return A.can("Cambiar los ajustes") && FB2.netOk(false); };
+  var edit = function () { return FB2.can("Cambiar los ajustes") && FB2.netOk(false); };
 
   FB2.screen({
     id: "readers", part: "more", tab: "readers", tabs: A.tabs(), title: "Lectores", icon: "table",
@@ -38,7 +38,7 @@
     var x = R.find(id), r = x.r, o = A.ORIGIN[r.origin], st = R.status(r);
     var l = FB2.sheet({ title: r.name, body: '<div class="prd-d"><div class="prd-kv"><span>Salió de</span><span class="bb-origin ' + r.origin + '">' + icon(o[2]) + o[0] + "</span><span>Existe desde</span><b>" + esc(r.since) + "</b><span>Última lista</span><b>" + esc(r.last) + '</b><span>Estado</span><span class="tag ' + st[1] + '">' + st[0] + "</span></div>" +
       (r.trial ? '<p class="hint">Se activa si se aplica su primera lista.</p>' : !r.on ? '<p class="hint">Lo desactivó ' + esc(r.offBy) + (r.offWhy ? ": «" + esc(r.offWhy) + "»" : "") + "</p>" : "") + "</div>",
-      foot: (r.origin === "ai" && A.can("Ver costos") ? '<button class="btn touch" data-a="chat">' + icon("chat") + "Lo conversado</button>" : "") +
+      foot: (r.origin === "ai" && FB2.can("Ver costos") ? '<button class="btn touch" data-a="chat">' + icon("chat") + "Lo conversado</button>" : "") +
         (!x.g.sup && edit() ? '<button class="btn touch primary" data-a="sup">' + icon("vehicle-truck") + "Elegir el proveedor</button>" : "") +
         (!r.trial && edit() ? '<button class="btn touch' + (x.g.sup ? " primary" : "") + '" data-a="tog">' + (r.on ? "Desactivar" : "Activar") + "</button>" : "") });
     FB2.iconize(l.el);

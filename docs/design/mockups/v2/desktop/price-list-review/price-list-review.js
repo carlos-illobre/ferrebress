@@ -8,7 +8,7 @@
    ofertas), imp-1207 (en dólares). */
 (function () {
   "use strict";
-  var PL = window.PL, C = PL.C, icon = FB2.icon, esc = FB2.esc, S = FB2.S, P = PL.P;
+  var PL = window.PL, C = PL.C, icon = FB2.icon, esc = FB2.esc, S = FB2.S;
   var listId = new URLSearchParams(location.search).get("list") || ({ older: "bul-1020", newreader: "pin-1206", usd: "imp-1207", norate: "imp-1207" }[S["case"]]) || "bul-1205";
   var R = PL.review(listId), L = R.L, sup = R.sup, F, filt = "", q = "", sel = null, shownN = 40, state = { applied: S["case"] === "applied", applying: false, failed: S["case"] === "fail" };
   var NAMES = { "new": "Nuevos", changed: "Cambian de costo", same: "Quedan igual", gone: "Ya no vienen", skipped: "Filas salteadas" };
@@ -19,9 +19,9 @@
     sub: '<button class="link" data-go="price-lists">Listas</button> › Lista de ' + esc(sup.name) + " del " + C.short(L.date) + ". Nada cambia hasta que la aplicás.",
     cases: [["older", "Más vieja que la aplicada"], ["newreader", "Lector nuevo, con ofertas"], ["usd", "En dólares"], ["norate", "En dólares, sin cotización"], ["many-gone", "Da de baja más del 50 %"], ["applying", "Aplicando"], ["applied", "Aplicada"], ["fail", "No se pudo aplicar"]],
     dots: function () {
-      return [{ label: "Descartar la lista", icon: "delete", key: "D", net: true, disabled: !P.load || state.applied, why: !P.load ? "Con «Cargar listas»" : "Ya se aplicó", act: discard },
+      return [{ label: "Descartar la lista", icon: "delete", key: "D", net: true, disabled: !FB2.can("Cargar listas") || state.applied, why: !FB2.can("Cargar listas") ? "Con «Cargar listas»" : "Ya se aplicó", act: discard },
         { label: L.kept ? "Bajar el archivo original" : "Ya no se guarda el archivo", icon: "arrow-download", key: "O", net: true, disabled: !L.kept, why: "Los archivos se guardan un tiempo (lo fija Administración)", act: function () { FB2.toast("Se bajó «" + esc(L.file) + "».", { icon: "arrow-download" }); } }]
-        .concat(L.generated ? [{ sep: true }, { label: "Decile a la IA qué leyó mal", icon: "sparkle", key: "I", net: true, disabled: !P.chat, why: "Con «Chatear con la IA»", act: fix }] : []);
+        .concat(L.generated ? [{ sep: true }, { label: "Decile a la IA qué leyó mal", icon: "sparkle", key: "I", net: true, disabled: !FB2.can("Chatear con la IA"), why: "Con «Chatear con la IA»", act: fix }] : []);
     },
     onKey: onKey,
     render: function (f) { F = f; build(); }
@@ -42,7 +42,7 @@
   function build() {
     FB2.wireGo(document.querySelector(".page-head"));
     var b = blocked();
-    if (P.load && !state.applied) {
+    if (FB2.can("Cargar listas") && !state.applied) {
       var ab = FB2.h(b === "norate" ? '<button class="btn primary" data-key="T" data-go="administration">' + icon("money") + "Cargar la cotización del dólar</button>" : '<button class="btn primary" data-key="A" data-net' + (b ? ' disabled title="No se puede aplicar: mirá el aviso de arriba"' : "") + ">" + icon("checkmark") + esc(applyLabel()) + "</button>");
       F.actions.insertBefore(ab, F.actions.firstChild);
       if (b === "norate") { ab.onclick = function () { FB2.go("administration"); }; if (!FB2.can("Cambiar los ajustes")) { ab.disabled = true; ab.title = "La carga quien tiene «Cambiar los ajustes», en Administración"; } }
@@ -72,8 +72,8 @@
     if (L.older) html += '<div class="msgbar bad">' + icon("calendar") + '<span class="grow"><b>No se puede aplicar:</b> es del ' + C.short(L.date) + " y la última aplicada de " + esc(sup.name) + " es del " + C.short(sup.last.date) + ". Aplicarla volvería a costos viejos. Si es un error, descartala.</span></div>";
     if (R.cur === "USD" && PL.noRate()) html += '<div class="msgbar warn">' + icon("money") + '<span class="grow"><b>Falta cargar la cotización del dólar.</b> Sin ella no se pueden pasar sus costos a pesos, así que no se aplica.</span></div>';
     if (R.manyGone) html += '<div class="msgbar warn">' + icon("warning") + '<span class="grow"><b>Da de baja ' + PL.thousands(R.counts.gone) + " de " + PL.thousands(R.total) + " productos (" + Math.round(R.counts.gone / R.total * 100) + " %).</b> Es más que el 50 % del ajuste: puede ser una lista incompleta o de solo cambios subida como completa.</span></div>";
-    if (L.newReader) html += '<div class="msgbar warn rv-nr">' + icon("sparkle") + '<span class="grow"><b>Lector nuevo: revisala.</b> Esta lista la leyó un lector que escribió la IA y es la primera que lee. Mirá algunas filas antes de aplicar.</span>' + (P.chat ? '<button class="btn" data-a="fix" data-key="I">' + icon("chat") + "Decile a la IA qué leyó mal</button>" : "") + "</div>";
-    else if (L.generated && P.chat) html += '<div class="msgbar">' + icon("sparkle") + '<span class="grow">La leyó un lector que escribió la IA.</span><button class="btn" data-a="fix">Decile a la IA qué leyó mal</button></div>';
+    if (L.newReader) html += '<div class="msgbar warn rv-nr">' + icon("sparkle") + '<span class="grow"><b>Lector nuevo: revisala.</b> Esta lista la leyó un lector que escribió la IA y es la primera que lee. Mirá algunas filas antes de aplicar.</span>' + (FB2.can("Chatear con la IA") ? '<button class="btn" data-a="fix" data-key="I">' + icon("chat") + "Decile a la IA qué leyó mal</button>" : "") + "</div>";
+    else if (L.generated && FB2.can("Chatear con la IA")) html += '<div class="msgbar">' + icon("sparkle") + '<span class="grow">La leyó un lector que escribió la IA.</span><button class="btn" data-a="fix">Decile a la IA qué leyó mal</button></div>';
     if (L.offers) html += '<div class="msgbar">' + icon("tag") + '<span class="grow"><b>' + L.offers.n + " productos vienen en oferta</b>, con " + L.offers.pct + " % hasta el " + L.offers.until + ". Al aplicar, el costo de oferta pasa a ser el que vale hasta esa fecha.</span></div>";
     m.innerHTML = html; FB2.iconize(m); FB2.wireGo(m);
     var r = m.querySelector("[data-a=retry]"); if (r) r.onclick = function () { state.failed = false; drawMsgs(); apply(); };
@@ -81,12 +81,12 @@
   }
   function drawTiles() {
     var t = F.page.querySelector(".rv-tiles"), c = R.counts;
-    t.innerHTML = '<div class="pl-kpis">' + tile("new", "add-circle", c["new"], "Se crean", "ok") + tile("changed", "arrow-trending", c.changed, (R.avg >= 0 ? "En promedio + " : "En promedio ") + PL.pctTxt(R.avg).replace("+ ", "") + (c.review ? " · " + c.review + " para revisar" : ""), c.review ? "warn" : "info") +
+    t.innerHTML = '<div class="kpis">' + tile("new", "add-circle", c["new"], "Se crean", "ok") + tile("changed", "arrow-trending", c.changed, (R.avg >= 0 ? "En promedio + " : "En promedio ") + PL.pctTxt(R.avg).replace("+ ", "") + (c.review ? " · " + c.review + " para revisar" : ""), c.review ? "warn" : "info") +
       tile("same", "checkmark", c.same, "No cambian", "") + tile("gone", "subtract-circle", c.gone, L.kind === "changes" ? "Solo cambios: no da de baja" : "Pierden este costo", c.gone ? "bad" : "") + tile("skipped", "warning", c.skipped, "No se pudieron leer", c.skipped ? "warn" : "") + "</div>";
     FB2.iconize(t);
     FB2.$$("[data-f]", t).forEach(function (b) { b.onclick = function () { filt = filt === b.dataset.f ? "" : b.dataset.f; shownN = 40; drawTiles(); drawList(); }; });
   }
-  function tile(f, ic, n, s, tone) { return '<button class="pl-kpi ' + tone + '" data-f="' + f + '" aria-pressed="' + (filt === f) + '"' + (n ? "" : " disabled") + '><span class="l">' + icon(ic) + NAMES[f] + '</span><span class="k">' + PL.thousands(n) + '</span><span class="s">' + s + "</span></button>"; }
+  function tile(f, ic, n, s, tone) { return '<button class="kpi ' + tone + '" data-f="' + f + '" aria-pressed="' + (filt === f) + '"' + (n ? "" : " disabled") + '><span class="kpi-l">' + icon(ic) + NAMES[f] + '</span><span class="kpi-v">' + PL.thousands(n) + '</span><span class="kpi-s">' + s + "</span></button>"; }
 
   /* ---------- El detalle ---------- */
   function rows() {
@@ -106,7 +106,7 @@
   }
   function drawList() {
     var box = F.page.querySelector(".rv-list"), fl = F.page.querySelector(".rv-fl");
-    fl.innerHTML = filt ? '<button class="pl-chip" aria-pressed="true" data-x>' + icon("filter") + NAMES[filt] + icon("dismiss", "ic-16") + "</button>" : '<span class="hint">Los que cambian primero</span>';
+    fl.innerHTML = filt ? '<button class="fchip" aria-pressed="true" data-x>' + icon("filter") + NAMES[filt] + icon("dismiss", "ic-16") + "</button>" : '<span class="hint">Los que cambian primero</span>';
     FB2.iconize(fl); var x = fl.querySelector("[data-x]"); if (x) x.onclick = function () { filt = ""; drawTiles(); drawList(); };
     if (filt === "skipped") {
       box.innerHTML = '<div class="grid-h rv-sg"><span>Fila</span><span>Lo que traía</span><span>Por qué se salteó</span></div>' + R.skipped.map(function (s) { return '<div class="row rv-sg" data-row><span class="num">' + s.row + "</span><span>" + esc(s.text) + '</span><span class="rv-why">' + icon("warning", "ic-16") + esc(s.why) + "</span></div>"; }).join("");
@@ -142,7 +142,7 @@
 
   /* ---------- Aplicar, cancelar, descartar ---------- */
   function apply() {
-    if (state.applying || blocked() || !P.load) return;
+    if (state.applying || blocked() || !FB2.can("Cargar listas")) return;
     if (FB2.offline()) { FB2.toast("Aplicar una lista necesita conexión.", { kind: "warn", icon: "wifi-off" }); return; }
     state.applying = true;
     var ab = F.actions.querySelector("[data-key=A]"); if (ab) ab.disabled = true;

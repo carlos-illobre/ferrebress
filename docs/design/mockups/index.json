@@ -1752,6 +1752,74 @@
    ]
   },
   {
+   "id": "v2-app-frame",
+   "title": "El marco",
+   "module": "Versión 2 · 00 · La aplicación",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/app-frame/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/app-frame/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-app-notices",
+   "title": "Los avisos del marco",
+   "module": "Versión 2 · 00 · La aplicación",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/app-notices/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/app-notices/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-app-no-permission",
+   "title": "Sin permiso",
+   "module": "Versión 2 · 00 · La aplicación",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/app-no-permission/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/app-no-permission/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-device-link-indicator",
+   "title": "La luz del vínculo",
+   "module": "Versión 2 · 03 · El vínculo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/device-link-indicator/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/device-link-indicator/index.html"
+    }
+   ]
+  },
+  {
    "id": "v2-sale",
    "title": "Vender",
    "module": "Versión 2 · 10 · Vender",

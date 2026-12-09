@@ -37,7 +37,7 @@
       var sh = a.shipment, n = sh.items.length, l = left(a);
       out += '<div class="an-ship"><dl class="kv an-kv"><dt>Dispositivo</dt><dd>' + esc(sh.device) + "</dd><dt>Persona</dt><dd>" + esc(sh.person) + "</dd><dt>Se hizo</dt><dd>" + esc(sh.made) + "</dd><dt>Llegó</dt><dd>" + esc(sh.arrived) + "</dd></dl>" +
         '<div class="an-shipbar"><span>' + (l ? "<b>Falta decidir " + l + " de " + n + "</b>" : "<b>Todo decidido</b>") + (long ? '<span class="hint">Aceptar la aplica; rechazar la deja sin efecto. Una decisión no se deshace.</span>' : "") + "</span>" +
-        (l && !mine(a) && A.can("Revisar las anomalías") ? '<button class="' + (long ? "dots-btn boxed" : "p-ib") + '" data-dots="card" data-ship aria-label="Más acciones del envío" title="El envío entero (Alt + .)">' + icon("more-horizontal") + "</button>" : "") + "</div>" +
+        (l && !mine(a) && FB2.can("Revisar las anomalías") ? '<button class="' + (long ? "dots-btn boxed" : "p-ib") + '" data-dots="card" data-ship aria-label="Más acciones del envío" title="El envío entero (Alt + .)">' + icon("more-horizontal") + "</button>" : "") + "</div>" +
         sh.items.map(function (it) { return itemHtml(a, it, it.id === selItem); }).join("") + "</div>";
     }
     if (a.facts) out += '<dl class="kv an-kv">' + a.facts.filter(function (f) { return !(a.costs && /Costo/.test(f[0]) && !FB2.can("Ver costos")); }).map(function (f) { return "<dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd>"; }).join("") + "</dl>";
@@ -54,10 +54,10 @@
 
   function actions(a) {
     var p = DEV === "phone" ? " touch" : "";
-    if (!A.can("Revisar las anomalías")) return "";
+    if (!FB2.can("Revisar las anomalías")) return "";
     if (a.state === "reviewed") return '<button class="btn' + p + '" data-reopen data-key="V" data-net>' + icon("arrow-counterclockwise") + "Volver a abrir</button>";
     if (a.state !== "open" || a.shipment) return "";
-    var res = a.resolve && A.can(a.resolve[2]) !== false && FB2.can(a.resolve[2]) ? '<button class="btn' + p + '" data-resolve data-key="H" data-net>' + icon(a.resolve[1]) + esc(a.resolve[0]) + "</button>" : "";
+    var res = a.resolve && FB2.can(a.resolve[2]) !== false && FB2.can(a.resolve[2]) ? '<button class="btn' + p + '" data-resolve data-key="H" data-net>' + icon(a.resolve[1]) + esc(a.resolve[0]) + "</button>" : "";
     return res + '<button class="btn primary' + p + '" data-review data-key="M" data-net>' + icon("checkmark") + "Marcar revisada</button>";
   }
 
@@ -86,12 +86,14 @@
       FB2.toast("Revisada: «" + esc(a.type) + "».", { ms: 3600 }); o.redraw && o.redraw();
     };
   }
+  /* «Hay N» desde la anomalía «No inventariado» (09 · R5.12): el mismo de Stock, de stock-adjust.js */
   function hayN(a, o) {
-    var l = FB2.sheet({ title: "Hay N", body: '<div style="display:grid;gap:12px"><p class="muted">Tornillo autoperf. 8x1 punta mecha · ' + (long ? "Cuántos hay en el local, contados ahora: el stock queda en ese número." : "Cuántos hay") + '</p><div class="input xl" style="max-width:220px"><input id="hn" inputmode="numeric" placeholder="0" style="font-size:22px;font-weight:700;text-align:right"><span class="hint">un.</span></div></div>',
-      foot: '<button class="btn" data-close>Cancelar</button><button class="btn primary" data-a="ok">Guardar</button>' });
-    setTimeout(function () { var i = l.el.querySelector("#hn"); if (long) i.focus(); }, 80);
-    l.el.querySelector("[data-a=ok]").onclick = function () { var v = l.el.querySelector("#hn").value.trim(); if (!/^\d+$/.test(v)) { FB2.toast("Escribí cuántos hay: un número entero.", { kind: "warn" }); return; } l.close(true); a.state = "closed"; a.closedWhy = "Se cerró sola: se cargó «Hay " + v + "»."; FB2.toast("Stock del Tornillo autoperf. 8x1: " + v + " un.", { undo: function () { a.state = "open"; delete a.closedWhy; o.redraw && o.redraw(); } }); o.redraw && o.redraw(); };
+    var p = window.D2.product("screws2");
+    FB2.openStockAdjust({ p: p, mode: "have", onDone: function () {
+      a.state = "closed"; a.closedWhy = "Se cerró sola: se cargó «Hay N»."; o.redraw && o.redraw();
+    } });
   }
+
 
   function wire(box, a, o) {
     o = o || {};

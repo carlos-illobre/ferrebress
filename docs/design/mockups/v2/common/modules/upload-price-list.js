@@ -104,7 +104,7 @@
     if (j.phase === "up") return '<div class="up-st"><span>Subiendo…</span><b>' + Math.round(j.p * 100) + ' %</b></div><div class="progress"><i style="--p:' + j.p + '"></i></div>';
     if (j.phase === "read" || j.phase === "waitwho") return '<div class="up-st"><span>' + (j.phase === "waitwho" ? "Leída" : "Leyendo la planilla…") + "</span><b>" + PL.thousands(j.read) + " de " + PL.thousands(x.rows) + ' filas</b></div><div class="progress"><i style="--p:' + (j.read / x.rows) + '"></i></div>' + sheetHtml(j);
     if (j.phase === "ai") return '<div class="up-ai">' + icon("sparkle") + '<span class="grow"><b>La IA está escribiendo el lector</b><span class="hint">Ningún lector conoce este formato · intento ' + j.att + ' de 3 · puede tardar unos minutos</span></span></div><div class="progress indet"><i></i></div>';
-    if (j.phase === "question") return '<div class="msgbar warn">' + icon("chat") + '<span class="grow"><b>La IA tiene una pregunta.</b> ' + (PL.P.chat ? "" : "La contesta quien tenga «Chatear con la IA».") + "</span>" + (PL.P.chat ? '<button class="btn primary" data-a="chat">Contestar</button>' : '<button class="btn" data-a="chat">Ver</button>') + "</div>";
+    if (j.phase === "question") return '<div class="msgbar warn">' + icon("chat") + '<span class="grow"><b>La IA tiene una pregunta.</b> ' + (FB2.can("Chatear con la IA") ? "" : "La contesta quien tenga «Chatear con la IA».") + "</span>" + (FB2.can("Chatear con la IA") ? '<button class="btn primary" data-a="chat">Contestar</button>' : '<button class="btn" data-a="chat">Ver</button>') + "</div>";
     if (j.phase === "fail0") return '<div class="up-st"><span>Buscando un lector…</span></div><div class="progress indet"><i></i></div>';
     if (j.phase === "fail") return '<div class="msgbar bad">' + icon("error-circle") + '<span class="grow"><b>No se pudo leer.</b> ' + esc(x.fail) + ". La lista quedó guardada y hay una anomalía para que alguien la mire.</span></div>";
     if (j.phase === "done") return '<div class="msgbar ok">' + icon("checkmark-circle") + '<span class="grow"><b>Lista leída:</b> ' + esc(x.result) + '. Nada cambió todavía.</span><button class="btn primary" data-a="review">Ver qué cambia</button></div>';
@@ -160,7 +160,7 @@
     function draw() {
       var q = C.norm(qi.value), hits = list.filter(function (s) { return !q || C.norm(s.name).indexOf(q) >= 0; });
       box.innerHTML = hits.map(function (s) { return '<button class="ps-it" data-sid="' + s.id + '">' + PL.badge(s.name, s.own) + "<span>" + esc(s.name) + "</span>" + (j.sid === s.id ? icon("checkmark", "ic-16") : "") + "</button>"; }).join("") +
-        (PL.P.load ? '<button class="ps-it new" data-a="new">' + icon("add") + "<span>Proveedor nuevo" + (qi.value ? ": «" + esc(qi.value) + "»" : "") + "</span></button>" : "");
+        (FB2.can("Cargar listas") ? '<button class="ps-it new" data-a="new">' + icon("add") + "<span>Proveedor nuevo" + (qi.value ? ": «" + esc(qi.value) + "»" : "") + "</span></button>" : "");
       FB2.iconize(box);
       FB2.$$("[data-sid]", box).forEach(function (b) { b.onclick = function () { l.close(); set(b.dataset.sid); }; });
       var nb = box.querySelector("[data-a=new]"); if (nb) nb.onclick = function () { l.close(); newSupplier({ name: qi.value, onDone: function (id) { set(id); } }); };

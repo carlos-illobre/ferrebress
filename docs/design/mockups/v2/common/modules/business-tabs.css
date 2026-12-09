@@ -47,15 +47,17 @@
 .bz-tr[data-go], .bz-tr[data-open] { cursor: pointer; }
 .bz-tr[data-go]:hover, .bz-tr[data-open]:hover { background: var(--brand-170); }
 .bz-tr.is-marked { outline: 2px solid var(--brand-80); outline-offset: -2px; }
-.bz-share { color: var(--fg-3); font-size: 12px; }
+.bz-share { display: inline-flex; align-items: center; gap: 8px; color: var(--fg-3); font-size: 12px; }
+.bz-share .num { min-width: 40px; text-align: right; }
+.bz-bar { display: block; width: 72px; height: 6px; border-radius: 3px; background: var(--stroke-3); overflow: hidden; }
+.bz-bar s { display: block; height: 100%; background: var(--series-1); transform-origin: left; text-decoration: none; }
+.phone .bz-li .r .bz-share { justify-content: flex-end; } .phone .bz-bar { width: 56px; height: 4px; }
 .bz-prod { display: flex; gap: 10px; align-items: center; min-width: 0; }
 .bz-prod .thumb { width: 32px; height: 32px; }
 .bz-prod > span:last-child { display: grid; min-width: 0; }
 .bz-prod b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bz-prod .faint { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bz-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--r-pill); background: var(--stroke-3); }
-.bz-seg button { height: 28px; padding: 0 12px; border-radius: var(--r-pill); border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-2); cursor: pointer; }
-.bz-seg button[aria-checked="true"] { background: #fff; color: var(--brand-80); box-shadow: var(--sh-2); }
+
 .bz-sel { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 4px 0 10px; border-radius: var(--r-pill); border: 1px solid var(--stroke-1); background: #fff; color: var(--fg-3); }
 .bz-sel select { border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-1); height: 30px; cursor: pointer; outline: 0; max-width: 170px; }
 .bz-foot { display: flex; gap: 6px; align-items: center; padding: 10px 16px; font-size: 12px; color: var(--fg-3); border-top: 1px solid var(--stroke-3); }

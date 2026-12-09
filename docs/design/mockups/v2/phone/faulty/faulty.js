@@ -14,7 +14,7 @@
   });
   function build() {
     F.page.innerHTML = '<div class="input touch">' + icon("search") + '<input id="q" placeholder="Producto o proveedor" autocomplete="off"></div>' +
-      '<div class="dp-seg" role="tablist" style="align-self:flex-start"><button role="tab" data-v="open">Abiertos <span class="count">' + list.length + '</span></button><button role="tab" data-v="closed">Cerrados</button></div><div class="fl-plist"></div>';
+      '<div class="seg" role="tablist" style="align-self:flex-start"><button role="tab" data-v="open">Abiertos <span class="count">' + list.length + '</span></button><button role="tab" data-v="closed">Cerrados</button></div><div class="fl-plist"></div>';
     FB2.iconize(F.page);
     FB2.$("#q").oninput = function () { q = this.value; draw(); };
     FB2.$$("[data-v]", F.page).forEach(function (b) { b.onclick = function () { closed = b.dataset.v === "closed"; draw(); }; });
@@ -48,9 +48,9 @@
     L.el.classList.add("sa");
     function render() {
       L.body.innerHTML = '<div class="sa-p">' + D.thumb(p) + '<span class="grow"><b>' + esc(p.desc) + '</b><span class="t2">' + esc(DEP.sup(x.sid).name) + '</span></span><span class="sa-now"><span class="t2">Abiertos</span><b>' + qty(x.qty, p.unit) + "</b></span></div>" +
-        '<dl class="dp-kv"><dt>De dónde</dt><dd>' + (x.from.go ? '<a href="#" data-go="' + x.from.go + '">' + esc(x.from.label.split(" · ")[0]) + "</a>" : esc(x.from.label)) + "</dd><dt>Anotó</dt><dd>" + esc(x.by.split(" ")[0]) + " · " + x.at + "</dd>" + (x.note ? "<dt>Nota</dt><dd>" + esc(x.note) + "</dd>" : "") + (x.closed ? "<dt>Ya cerrados</dt><dd>" + x.closed + "</dd>" : "") + "</dl>" +
+        '<dl class="kv"><dt>De dónde</dt><dd>' + (x.from.go ? '<a href="#" data-go="' + x.from.go + '">' + esc(x.from.label.split(" · ")[0]) + "</a>" : esc(x.from.label)) + "</dd><dt>Anotó</dt><dd>" + esc(x.by.split(" ")[0]) + " · " + x.at + "</dd>" + (x.note ? "<dt>Nota</dt><dd>" + esc(x.note) + "</dd>" : "") + (x.closed ? "<dt>Ya cerrados</dt><dd>" + x.closed + "</dd>" : "") + "</dl>" +
         (adjust ? '<div class="fl-phow" role="radiogroup">' + HOW.map(function (h) { return '<button role="radio" data-h="' + h[0] + '" aria-checked="' + (h[0] === how) + '">' + icon(h[2], "ic-24") + "<b>" + h[1] + '</b><span class="t2">' + h[3] + "</span></button>"; }).join("") + "</div>" +
-          '<div style="display:flex;gap:12px;align-items:center;justify-content:space-between"><span class="label">Cuántos</span><div class="dp-stepper"><button data-s="-1" aria-label="Uno menos">' + icon("subtract") + '</button><input id="fq" value="' + n + '" inputmode="numeric"><button data-s="1" aria-label="Uno más">' + icon("add") + "</button></div></div>" +
+          '<div style="display:flex;gap:12px;align-items:center;justify-content:space-between"><span class="label">Cuántos</span><div class="stepper"><button data-s="-1" aria-label="Uno menos">' + icon("subtract") + '</button><input id="fq" value="' + n + '" inputmode="numeric"><button data-s="1" aria-label="Uno más">' + icon("add") + "</button></div></div>" +
           '<div class="input touch">' + icon("note") + '<input id="fn" placeholder="Nota (opcional)"></div>' +
           ((p.s || []).length > 1 ? '<button class="btn subtle" data-a="sup">' + icon("building-retail") + "Cambiar el proveedor</button>" : "") : "");
       FB2.iconize(L.body); FB2.wireGo(L.body);

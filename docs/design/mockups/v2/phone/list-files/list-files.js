@@ -26,7 +26,7 @@
   }
   function rowMenu(f) {
     var busy = f.status === "reading" || f.status === "applying";
-    A.menu(null, [{ head: f.file },
+    FB2.menu(null, [{ head: f.file },
       { label: "Bajar", icon: "arrow-download", net: true, act: function () { FB2.toast("Bajando " + mb(f.mb)); } },
       { label: "Borrar", icon: "delete", danger: true, perm: "Cambiar los ajustes", net: true, disabled: busy, why: busy ? "Se está leyendo" : null, act: function () {
         var i = A.FILES.indexOf(f); A.FILES.splice(i, 1); draw();

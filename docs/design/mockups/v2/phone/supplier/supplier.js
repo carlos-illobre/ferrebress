@@ -4,22 +4,22 @@
    «Deshacer». Abajo de todo, «Subir una lista». Parámetros: ?sup= y ?part= como en la computadora. */
 (function () {
   "use strict";
-  var PL = window.PL, C = PL.C, icon = FB2.icon, esc = FB2.esc, S = FB2.S, P = PL.P, OWN = !!window.PL_OWN;
+  var PL = window.PL, C = PL.C, icon = FB2.icon, esc = FB2.esc, S = FB2.S, OWN = !!window.PL_OWN;
   var Q = new URLSearchParams(location.search);
   var sid = OWN ? "own" : Q.get("sup") || ({ usd: "imp", inactive: "fsu", "new": "san", "no-offers": "pin" }[S["case"]]) || "bul";
   var X = PL.sup(sid), s = X.s, F, part = Q.get("part") || (OWN ? "products" : "data"), prodQ = "";
   var disc = s.discounts.map(function (d) { return Object.assign({}, d); });
-  var PARTS = OWN ? [["products", "Productos"], ["lists", "Listas"]] : [["data", "Datos"]].concat(P.costs ? [["terms", "Cómo cobra"], ["lists", "Listas"], ["products", "Productos"], ["offers", "Ofertas"]] : []);
+  var PARTS = OWN ? [["products", "Productos"], ["lists", "Listas"]] : [["data", "Datos"]].concat(FB2.can("Ver costos") ? [["terms", "Cómo cobra"], ["lists", "Listas"], ["products", "Productos"], ["offers", "Ofertas"]] : []);
   var FIELDS = [["seller", "Vendedor", "person"], ["phone", "Teléfono o WhatsApp", "phone"], ["email", "Correo", "mail"], ["cuit", "CUIT", "number-symbol"], ["note", "Nota", "note"]];
 
   FB2.screen({
-    id: OWN ? "own-list" : "supplier", part: "catalog", tab: "price-lists", title: X.name, icon: "building-retail", back: function () { FB2.go("price-lists"); }, noTabs: true, dock: P.load && !X.inactive,
+    id: OWN ? "own-list" : "supplier", part: "catalog", tab: "price-lists", title: X.name, icon: "building-retail", back: function () { FB2.go("price-lists"); }, noTabs: true, dock: FB2.can("Cargar listas") && !X.inactive,
     cases: OWN ? [["empty", "Sin productos todavía"]] : [["usd", "En dólares"], ["inactive", "Dado de baja"], ["new", "Recién dado de alta"], ["no-offers", "Sin ofertas"]],
     dots: function () {
       var it = [];
-      if (OWN) it.push({ label: "Bajar la planilla modelo", icon: "arrow-download", disabled: !P.load, act: model });
-      else { it.push({ label: "Agregar un descuento", icon: "add", disabled: !P.admin || X.inactive || !P.costs, why: "Con «Administrar proveedores»", act: function () { part = "terms"; draw(); editDisc(-1); } });
-        it.push(X.inactive ? { label: "Reactivar", icon: "arrow-counterclockwise", net: true, disabled: !P.admin, act: react } : { label: "Dar de baja", icon: "dismiss-circle", net: true, disabled: !P.admin, why: "Con «Administrar proveedores»", act: deactivate }); }
+      if (OWN) it.push({ label: "Bajar la planilla modelo", icon: "arrow-download", disabled: !FB2.can("Cargar listas"), act: model });
+      else { it.push({ label: "Agregar un descuento", icon: "add", disabled: !FB2.can("Administrar proveedores") || X.inactive || !FB2.can("Ver costos"), why: "Con «Administrar proveedores»", act: function () { part = "terms"; draw(); editDisc(-1); } });
+        it.push(X.inactive ? { label: "Reactivar", icon: "arrow-counterclockwise", net: true, disabled: !FB2.can("Administrar proveedores"), act: react } : { label: "Dar de baja", icon: "dismiss-circle", net: true, disabled: !FB2.can("Administrar proveedores"), why: "Con «Administrar proveedores»", act: deactivate }); }
       return it;
     },
     render: function (f) {
@@ -30,26 +30,26 @@
   });
 
   function draw() {
-    var html = '<div class="ps-top">' + PL.badge(X.name, X.own).replace("pl-badge", "pl-badge lg") + '<div class="grow"><div class="ps-tags">' + (X.inactive ? '<span class="tag">Dado de baja el ' + C.short(s.inactiveSince) + "</span>" : "") + (X.usd && P.costs ? '<span class="tag info">En dólares</span>' : "") + (OWN ? '<span class="tag brand">Productos propios y servicios</span>' : "") + "</div>" +
-      (P.costs && X.last ? '<span class="hint">Última lista: ' + C.short(X.last.date) + " · hace " + X.days + " días</span>" : P.costs ? '<span class="hint">Sin listas todavía</span>' : "") + "</div></div>";
+    var html = '<div class="ps-top">' + PL.badge(X.name, X.own).replace("pl-badge", "pl-badge lg") + '<div class="grow"><div class="ps-tags">' + (X.inactive ? '<span class="tag">Dado de baja el ' + C.short(s.inactiveSince) + "</span>" : "") + (X.usd && FB2.can("Ver costos") ? '<span class="tag info">En dólares</span>' : "") + (OWN ? '<span class="tag brand">Productos propios y servicios</span>' : "") + "</div>" +
+      (FB2.can("Ver costos") && X.last ? '<span class="hint">Última lista: ' + C.short(X.last.date) + " · hace " + X.days + " días</span>" : FB2.can("Ver costos") ? '<span class="hint">Sin listas todavía</span>' : "") + "</div></div>";
     if (!OWN && (s.phone || s.email)) html += '<div class="ps-acts">' + (s.phone ? '<button class="ps-act" data-c="call">' + icon("phone") + "Llamar</button>" : "") + (s.phone && s.whatsapp ? '<button class="ps-act" data-c="wa">' + icon("chat") + "WhatsApp</button>" : "") + (s.email ? '<button class="ps-act" data-c="mail">' + icon("mail") + "Correo</button>" : "") + "</div>";
-    if (PARTS.length > 1) html += '<div class="ps-tabs hidden-scroll">' + PARTS.map(function (p) { return '<button class="pl-chip" data-p="' + p[0] + '" aria-pressed="' + (part === p[0]) + '">' + p[1] + "</button>"; }).join("") + "</div>";
+    if (PARTS.length > 1) html += '<div class="ps-tabs hidden-scroll">' + PARTS.map(function (p) { return '<button class="fchip" data-p="' + p[0] + '" aria-pressed="' + (part === p[0]) + '">' + p[1] + "</button>"; }).join("") + "</div>";
     html += '<div class="ps-body"></div>';
     F.page.innerHTML = html; FB2.iconize(F.page);
     FB2.$$("[data-p]", F.page).forEach(function (b) { b.onclick = function () { part = b.dataset.p; draw(); }; });
     FB2.$$("[data-c]", F.page).forEach(function (b) { b.onclick = function () { FB2.toast({ call: "Se llama a ", wa: "Se abre WhatsApp con ", mail: "Se abre el correo para " }[b.dataset.c] + esc(s.seller || s.name) + ".", { icon: b.dataset.c === "mail" ? "mail" : b.dataset.c === "wa" ? "chat" : "phone" }); }; });
     ({ data: drawData, terms: drawTerms, lists: drawLists, products: drawProducts, offers: drawOffers })[part]();
-    if (!P.costs && !OWN) { var b = F.page.querySelector(".ps-body"); b.insertAdjacentHTML("beforeend", '<p class="hint ps-lock">' + icon("lock-closed", "ic-16") + "Cómo cobra, sus listas, productos y ofertas, con «Ver costos».</p>"); FB2.iconize(b); }
+    if (!FB2.can("Ver costos") && !OWN) { var b = F.page.querySelector(".ps-body"); b.insertAdjacentHTML("beforeend", '<p class="hint ps-lock">' + icon("lock-closed", "ic-16") + "Cómo cobra, sus listas, productos y ofertas, con «Ver costos».</p>"); FB2.iconize(b); }
   }
   function body() { return F.page.querySelector(".ps-body"); }
 
   /* ---------- Datos ---------- */
   function drawData() {
-    var ed = P.admin && !X.inactive;
+    var ed = FB2.can("Administrar proveedores") && !X.inactive;
     body().innerHTML = '<div class="p-list">' + (ed ? '<button class="p-row ps-f" data-f="name"><div class="grow"><div class="t2">Nombre</div><div class="t1">' + esc(s.name) + "</div></div>" + icon("chevron-right", "ic-16") + "</button>" : "") + FIELDS.map(function (f) {
       var v = s[f[0]]; return '<button class="p-row ps-f" data-f="' + f[0] + '"' + (ed ? "" : " disabled") + ">" + icon(f[2]) + '<div class="grow"><div class="t2">' + f[1] + '</div><div class="t1' + (v ? "" : " ps-empty") + '">' + esc(v || (ed ? "Agregar" : "Sin cargar")) + "</div></div>" + (ed ? icon("chevron-right", "ic-16") : "") + "</button>";
     }).join("") + '<div class="p-row">' + icon("calendar") + '<div class="grow"><div class="t2">Plazo de pago · lo usa Compras</div><div class="t1">' + (s.terms ? s.terms + " días" : "Sin cargar") + "</div></div></div></div>" +
-      (P.admin ? (X.inactive ? '<button class="btn touch primary" data-a="react">' + icon("arrow-counterclockwise") + "Reactivar el proveedor</button>" : '<button class="btn touch ps-danger" data-a="deact">' + icon("dismiss-circle") + "Dar de baja el proveedor</button>") : "");
+      (FB2.can("Administrar proveedores") ? (X.inactive ? '<button class="btn touch primary" data-a="react">' + icon("arrow-counterclockwise") + "Reactivar el proveedor</button>" : '<button class="btn touch ps-danger" data-a="deact">' + icon("dismiss-circle") + "Dar de baja el proveedor</button>") : "");
     FB2.iconize(body());
     FB2.$$(".ps-f", body()).forEach(function (b) { b.onclick = function () { editField(b.dataset.f); }; });
     var r = body().querySelector("[data-a=react]"); if (r) r.onclick = react; var d = body().querySelector("[data-a=deact]"); if (d) d.onclick = deactivate;
@@ -72,7 +72,7 @@
 
   /* ---------- Cómo cobra ---------- */
   function drawTerms() {
-    var ed = P.admin && !X.inactive, dis = ed ? "" : " disabled";
+    var ed = FB2.can("Administrar proveedores") && !X.inactive, dis = ed ? "" : " disabled";
     body().innerHTML = '<div class="ps-card"><div class="ps-line"><span>Moneda</span><div class="seg" data-k="currency"><button role="radio" data-v="ARS" aria-checked="' + (s.currency !== "USD") + '"' + dis + '>Pesos</button><button role="radio" data-v="USD" aria-checked="' + (s.currency === "USD") + '"' + dis + ">Dólares</button></div></div>" +
       '<label class="ps-line switch"><span>Sus precios incluyen IVA</span><input type="checkbox" data-k="vat"' + (s.vatIncluded ? " checked" : "") + dis + "></label>" +
       '<div class="ps-line"><span>IVA de arranque</span><div class="seg" data-k="defaultVat">' + [21, 10.5].map(function (v) { return '<button role="radio" data-v="' + v + '" aria-checked="' + (s.defaultVat === v) + '"' + dis + ">" + C.pct(v) + " %</button>"; }).join("") + "</div></div></div>" +
@@ -119,7 +119,7 @@
   /* ---------- Productos ---------- */
   function drawProducts() {
     var pr = PL.products(sid);
-    if (!pr.list.length) { body().innerHTML = '<div class="empty"><div class="art">' + icon(OWN ? "home" : "box") + "</div><h3>" + (OWN ? "Acá van tus productos propios y los servicios" : "Todavía no tiene productos") + "</h3><p>" + (OWN ? "Empezá bajando la planilla modelo." : "Llegan con su primera lista.") + "</p>" + (OWN && P.load ? '<button class="btn touch primary" data-a="model">' + icon("arrow-download") + "Bajar la planilla modelo</button>" : "") + "</div>"; FB2.iconize(body()); var m = body().querySelector("[data-a=model]"); if (m) m.onclick = model; return; }
+    if (!pr.list.length) { body().innerHTML = '<div class="empty"><div class="art">' + icon(OWN ? "home" : "box") + "</div><h3>" + (OWN ? "Acá van tus productos propios y los servicios" : "Todavía no tiene productos") + "</h3><p>" + (OWN ? "Empezá bajando la planilla modelo." : "Llegan con su primera lista.") + "</p>" + (OWN && FB2.can("Cargar listas") ? '<button class="btn touch primary" data-a="model">' + icon("arrow-download") + "Bajar la planilla modelo</button>" : "") + "</div>"; FB2.iconize(body()); var m = body().querySelector("[data-a=model]"); if (m) m.onclick = model; return; }
     body().innerHTML = '<div class="input touch">' + icon("search") + '<input id="ps-q" placeholder="Buscá en sus productos" value="' + esc(prodQ) + '"></div><div class="p-list ps-pl"></div>' + (pr.gone.length ? '<div class="p-section">Dados de baja</div><div class="p-list">' + pr.gone.map(function (g) { return '<div class="p-row"><div class="grow"><div class="t1">' + esc(g.desc) + '</div><div class="t2">Desde la lista del ' + esc(g.since) + "</div></div></div>"; }).join("") + "</div>" : "");
     FB2.iconize(body());
     var qi = body().querySelector("#ps-q"); qi.oninput = function () { prodQ = qi.value; rows(pr.list); }; rows(pr.list);
@@ -135,7 +135,7 @@
 
   /* ---------- Ofertas ---------- */
   function drawOffers() {
-    var of = PL.offers(sid), can = P.load && !X.inactive;
+    var of = PL.offers(sid), can = FB2.can("Cargar listas") && !X.inactive;
     function row(o, ended) { return '<div class="p-row' + (ended ? " ps-off" : "") + '"><div class="grow"><div class="t1">' + esc(o.what) + " · − " + C.pct(o.pct) + ' %</div><div class="t2">' + (ended ? esc(o.how) : "Hasta el " + esc(o.until)) + " · " + (o.from === "list" ? "con la lista" : "a mano, " + esc(o.by)) + '</div><div class="t2">' + PL.thousands(o.n) + (o.n === 1 ? " producto" : " productos") + "</div></div>" + (!ended && can ? '<button class="p-ib" data-o="' + o.id + '" aria-label="Más">' + icon("more-vertical") + "</button>" : "") + "</div>"; }
     body().innerHTML = (can ? '<button class="btn touch primary" data-a="new">' + icon("add") + "Cargar una oferta</button>" : "") + (of.live.length ? '<div class="p-section">Vigentes</div><div class="p-list">' + of.live.map(function (o) { return row(o); }).join("") + "</div>" : '<div class="empty"><div class="art">' + icon("tag") + "</div><h3>No tiene ofertas</h3><p>Se cargan acá o llegan con su lista.</p></div>") +
       (of.ended.length ? '<div class="p-section">Terminadas y anuladas</div><div class="p-list">' + of.ended.map(function (o) { return row(o, true); }).join("") + "</div>" : "");

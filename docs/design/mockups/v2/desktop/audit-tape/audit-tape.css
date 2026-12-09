@@ -1,5 +1,5 @@
 /* Versión 2 · La cinta en la computadora: a pantalla completa, sobre el marco */
-.tp { position: fixed; inset: 0; z-index: 200; background: var(--canvas); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: fade-in var(--t-slow) var(--ease-out); }
+.tp { position: absolute; inset: 0; background: var(--canvas); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; animation: fade-in var(--t-slow) var(--ease-out); }
 .tp-top { display: flex; align-items: center; gap: 16px; padding: 12px 24px 12px 12px; background: var(--brand-30); color: #fff; }
 .tp-x { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.1); color: #fff; display: grid; place-items: center; }
 .tp-x:hover { background: rgba(255,255,255,.2); }

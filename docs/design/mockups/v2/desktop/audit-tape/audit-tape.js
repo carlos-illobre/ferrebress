@@ -8,9 +8,9 @@
   var FROM = 7 * 60 + 30, TO = 12 * 60 + 30, acts, lanes, cur = 0, iso = null, timer = null, day = 6, root;
   var reduce = S.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  FB2.screen({ id: "audit-tape", part: "more", tab: "audit-log", title: "La cinta", icon: "filmstrip", noTabs: true, crumb: "Más › Usuarios › Quién hizo qué",
+  FB2.screen({ id: "audit-tape", bare: true, part: "more", tab: "audit-log", title: "La cinta", icon: "filmstrip", noTabs: true, crumb: "Más › Usuarios › Quién hizo qué",
     cases: [["too-many", "Más de 2.000 acciones"], ["isolated", "Aislando a Lucía"]],
-    render: function (f) { if (!A.can("Ver quién hizo qué")) { FB2.noPermission(f.page, { perm: "Ver quién hizo qué", what: "ver la cinta" }); return; } build(); }, onKey: onKey });
+    render: function (f) { if (!FB2.can("Ver quién hizo qué")) { FB2.noPermission(f.page, { perm: "Ver quién hizo qué", what: "ver la cinta" }); return; } build(); }, onKey: onKey });
 
   function build() {
     acts = A.ACTIONS.slice().sort(function (a, b) { return a.min - b.min; });
@@ -19,7 +19,7 @@
     var at = +(new URLSearchParams(location.search).get("at")) || 9999;
     cur = acts.reduce(function (best, a, i) { return Math.abs(a.min - at) < Math.abs(acts[best].min - at) ? i : best; }, 0);
     if (S["case"] === "isolated") iso = "lf";
-    root = FB2.h('<div class="tp" role="dialog" aria-label="La cinta"></div>'); document.body.appendChild(root);
+    root = FB2.h('<div class="tp" role="dialog" aria-label="La cinta"></div>'); (FB2.$(".bare-page") || document.body).appendChild(root);
     draw();
   }
   function x(min) { return ((min - FROM) / (TO - FROM)) * 100; }

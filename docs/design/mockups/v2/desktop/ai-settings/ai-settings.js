@@ -7,8 +7,8 @@
   "use strict";
   var A = FB2.adm, AI = A.AI, icon = FB2.icon, esc = FB2.esc, S = FB2.S;
   var F;
-  var edit = function () { return A.can("Cambiar los ajustes") && FB2.netOk(false); };
-  var keyEdit = function () { return A.can("Cambiar la clave de la IA") && FB2.netOk(false); };
+  var edit = function () { return FB2.can("Cambiar los ajustes") && FB2.netOk(false); };
+  var keyEdit = function () { return FB2.can("Cambiar la clave de la IA") && FB2.netOk(false); };
 
   FB2.screen({
     id: "ai-settings", part: "more", tab: "ai-settings", tabs: A.tabs(), title: "La IA", icon: "sparkle",

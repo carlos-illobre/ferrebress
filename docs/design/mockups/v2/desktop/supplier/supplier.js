@@ -9,26 +9,26 @@
    baja); ?part=terms|lists|products|offers abre esa parte. */
 (function () {
   "use strict";
-  var PL = window.PL, C = PL.C, icon = FB2.icon, esc = FB2.esc, S = FB2.S, P = PL.P, OWN = !!window.PL_OWN;
+  var PL = window.PL, C = PL.C, icon = FB2.icon, esc = FB2.esc, S = FB2.S, OWN = !!window.PL_OWN;
   var Q = new URLSearchParams(location.search);
   var sid = OWN ? "own" : Q.get("sup") || ({ usd: "imp", inactive: "fsu", "new": "san", "no-offers": "pin" }[S["case"]]) || "bul";
-  var X = PL.sup(sid), s = X.s, F, part = Q.get("part") || (P.costs ? (OWN ? "products" : "terms") : "data"), selDisc = 0, prodQ = "";
+  var X = PL.sup(sid), s = X.s, F, part = Q.get("part") || (FB2.can("Ver costos") ? (OWN ? "products" : "terms") : "data"), selDisc = 0, prodQ = "";
   var disc = s.discounts.map(function (d) { return Object.assign({}, d); });
   var PARTS = (OWN ? [["products", "Productos", "box", "P"], ["lists", "Listas", "text-bullet-list-square", "L"]] : [["terms", "Cómo cobra", "receipt-money", "C"], ["lists", "Listas", "text-bullet-list-square", "L"], ["products", "Productos", "box", "P"], ["offers", "Ofertas", "tag", "O"]]);
 
   var FIELDS = [["cuit", "CUIT", "number-symbol", "11 números, sin guiones"], ["seller", "Vendedor", "person", "Nombre de quien te atiende"], ["phone", "Teléfono o WhatsApp", "phone", ""], ["email", "Correo", "mail", ""], ["note", "Nota", "note", "Ej.: pasa los martes"]];
 
-  FB2.screen({
+  FB2.screen({ back: "price-lists",
     id: OWN ? "own-list" : "supplier", part: "catalog", tab: "price-lists", title: X.name, icon: OWN ? "home" : "building-retail",
     crumb: "Catálogo › Listas › " + X.name,
     sub: '<button class="link" data-go="price-lists">Listas</button> › ' + (OWN ? "Tus productos propios y los servicios, como un proveedor más. Se carga con la planilla modelo." : X.inactive ? "Dado de baja el " + C.long(s.inactiveSince) + ". Sus datos quedan para consultarlos." : "Todo lo de este proveedor. Lo que cambies se guarda solo, con «Deshacer»."),
     cases: OWN ? [["empty", "Sin productos todavía"]] : [["usd", "En dólares"], ["inactive", "Dado de baja"], ["new", "Recién dado de alta"], ["no-offers", "Sin ofertas"]],
     dots: function () {
       var it = [];
-      if (!OWN) it.push({ label: "Agregar un descuento", icon: "add", key: "A", disabled: !P.admin || X.inactive, why: "Con «Administrar proveedores»", act: function () { go("terms"); addDisc(); } });
-      if (OWN) it.push({ label: "Bajar la planilla modelo", icon: "arrow-download", key: "M", disabled: !P.load, why: "Con «Cargar listas»", act: model });
-      if (!OWN) it.push({ sep: true }, X.inactive ? { label: "Reactivar el proveedor", icon: "arrow-counterclockwise", key: "R", net: true, disabled: !P.admin, why: "Con «Administrar proveedores»", act: react }
-        : { label: "Dar de baja el proveedor", icon: "dismiss-circle", key: "B", net: true, disabled: !P.admin, why: "Con «Administrar proveedores»", act: deactivate });
+      if (!OWN) it.push({ label: "Agregar un descuento", icon: "add", key: "A", disabled: !FB2.can("Administrar proveedores") || X.inactive, why: "Con «Administrar proveedores»", act: function () { go("terms"); addDisc(); } });
+      if (OWN) it.push({ label: "Bajar la planilla modelo", icon: "arrow-download", key: "M", disabled: !FB2.can("Cargar listas"), why: "Con «Cargar listas»", act: model });
+      if (!OWN) it.push({ sep: true }, X.inactive ? { label: "Reactivar el proveedor", icon: "arrow-counterclockwise", key: "R", net: true, disabled: !FB2.can("Administrar proveedores"), why: "Con «Administrar proveedores»", act: react }
+        : { label: "Dar de baja el proveedor", icon: "dismiss-circle", key: "B", net: true, disabled: !FB2.can("Administrar proveedores"), why: "Con «Administrar proveedores»", act: deactivate });
       return it;
     },
     onKey: onKey,
@@ -37,16 +37,16 @@
 
   function build() {
     FB2.wireGo(document.querySelector(".page-head"));
-    if (P.load && !X.inactive) { var b = FB2.h('<button class="btn primary" data-key="S" data-net>' + icon("arrow-upload") + (OWN ? "Subir la lista propia" : "Subir una lista") + "</button>"); F.actions.insertBefore(b, F.actions.firstChild); b.onclick = function () { FB2.openUpload({ sid: sid }); }; }
-    if (OWN && P.load) { var m = FB2.h('<button class="btn" data-key="M">' + icon("arrow-download") + "Bajar la planilla modelo</button>"); F.actions.insertBefore(m, F.actions.firstChild.nextSibling); m.onclick = model; }
+    if (FB2.can("Cargar listas") && !X.inactive) { var b = FB2.h('<button class="btn primary" data-key="S" data-net>' + icon("arrow-upload") + (OWN ? "Subir la lista propia" : "Subir una lista") + "</button>"); F.actions.insertBefore(b, F.actions.firstChild); b.onclick = function () { FB2.openUpload({ sid: sid }); }; }
+    if (OWN && FB2.can("Cargar listas")) { var m = FB2.h('<button class="btn" data-key="M">' + icon("arrow-download") + "Bajar la planilla modelo</button>"); F.actions.insertBefore(m, F.actions.firstChild.nextSibling); m.onclick = model; }
     F.page.classList.add("noscroll");
-    F.page.innerHTML = '<div class="sp"><aside class="card sp-card" data-key="D" tabindex="-1"></aside><section class="sp-main">' + (P.costs ? '<div class="sp-pills" role="tablist">' + PARTS.map(function (p) { return '<button class="sp-pill" role="tab" data-p="' + p[0] + '" data-key="' + p[3] + '">' + icon(p[2]) + p[1] + '<span class="n"></span></button>'; }).join("") + "</div>" : "") + '<div class="card sp-body scroll-thin"></div></section></div>';
+    F.page.innerHTML = '<div class="sp"><aside class="card sp-card" data-key="D" tabindex="-1"></aside><section class="sp-main">' + (FB2.can("Ver costos") ? '<div class="sp-pills" role="tablist">' + PARTS.map(function (p) { return '<button class="sp-pill" role="tab" data-p="' + p[0] + '" data-key="' + p[3] + '">' + icon(p[2]) + p[1] + '<span class="n"></span></button>'; }).join("") + "</div>" : "") + '<div class="card sp-body scroll-thin"></div></section></div>';
     FB2.iconize(F.page);
     FB2.$$("[data-p]", F.page).forEach(function (b) { b.onclick = function () { go(b.dataset.p); }; });
     drawCard(); go(part === "data" ? null : part);
   }
   function go(p) {
-    if (!P.costs || !p) { F.page.querySelector(".sp-body").innerHTML = '<div class="empty"><div class="art">' + icon("lock-closed") + "</div><h3>Lo demás de este proveedor, con «Ver costos»</h3><p>Cómo cobra, sus listas, sus productos con sus costos y sus ofertas los ve quien tiene «Ver costos». Sus datos de contacto, a la izquierda, los ve cualquiera.</p></div>"; FB2.iconize(F.page.querySelector(".sp-body")); return; }
+    if (!FB2.can("Ver costos") || !p) { F.page.querySelector(".sp-body").innerHTML = '<div class="empty"><div class="art">' + icon("lock-closed") + "</div><h3>Lo demás de este proveedor, con «Ver costos»</h3><p>Cómo cobra, sus listas, sus productos con sus costos y sus ofertas los ve quien tiene «Ver costos». Sus datos de contacto, a la izquierda, los ve cualquiera.</p></div>"; FB2.iconize(F.page.querySelector(".sp-body")); return; }
     part = p; FB2.$$("[data-p]", F.page).forEach(function (b) { b.setAttribute("aria-selected", b.dataset.p === p); });
     var pr = PL.products(sid), of = PL.offers(sid), ls = C.listsOf(sid);
     var n = { lists: ls.length, products: pr.list.length ? X.products : 0, offers: of.live.length, terms: "" };
@@ -56,19 +56,19 @@
 
   /* ======================= Los datos (R2.1): se cambian en el lugar ======================= */
   function drawCard() {
-    var c = F.page.querySelector(".sp-card"), ed = P.admin && !X.inactive;
+    var c = F.page.querySelector(".sp-card"), ed = FB2.can("Administrar proveedores") && !X.inactive;
     c.innerHTML = '<div class="sp-id">' + PL.badge(X.name, X.own).replace("pl-badge", "pl-badge lg") + '<div class="grow">' + (ed && !OWN ? '<button class="sp-name" data-f="name" title="Cambiar el nombre">' + esc(s.name) + icon("edit", "ic-16") + "</button>" : '<h2 class="sp-name">' + esc(s.name) + "</h2>") +
-      '<div class="sp-tags">' + (OWN ? "" : X.inactive ? '<span class="tag">Dado de baja</span>' : '<span class="tag ok">Activo</span>') + (X.usd && P.costs ? '<span class="tag info">En dólares</span>' : "") + (OWN ? '<span class="tag brand">Lista propia</span>' : "") + "</div></div></div>" +
+      '<div class="sp-tags">' + (OWN ? "" : X.inactive ? '<span class="tag">Dado de baja</span>' : '<span class="tag ok">Activo</span>') + (X.usd && FB2.can("Ver costos") ? '<span class="tag info">En dólares</span>' : "") + (OWN ? '<span class="tag brand">Lista propia</span>' : "") + "</div></div></div>" +
       (OWN ? '<p class="sp-own">' + icon("info", "ic-16") + "La lista propia no tiene CUIT, vendedor ni contacto, no se le cambia el nombre ni se da de baja, y no figura en «Para comprar».</p>" +
         '<div class="coach">' + icon("lightbulb") + "<b>Cómo se carga</b><ul><li>Bajá la <b>planilla modelo</b>.</li><li>Completala con lo que fabricás o fraccionás y con los servicios (copias de llaves, cortes, fletes).</li><li>Subila como cualquier lista: antes de aplicarla ves qué cambia.</li></ul></div>" +
-        (P.costs && X.last ? '<div class="sp-last"><span class="hint">Última vez que se subió</span><b>' + C.long(X.last.date) + '</b><span class="hint">hace ' + X.days + " días</span></div>" : "") :
+        (FB2.can("Ver costos") && X.last ? '<div class="sp-last"><span class="hint">Última vez que se subió</span><b>' + C.long(X.last.date) + '</b><span class="hint">hace ' + X.days + " días</span></div>" : "") :
         '<dl class="sp-fields">' + FIELDS.map(function (f) {
           var v = s[f[0]] || "";
           return '<div class="sp-f" data-f="' + f[0] + '"><dt>' + icon(f[2], "ic-16") + f[1] + "</dt><dd>" + (v ? '<span class="v">' + esc(v) + "</span>" + (f[0] === "phone" && s.whatsapp ? '<span class="tag ok">' + icon("chat") + "WhatsApp</span>" : "") : '<span class="hint">' + (ed ? "Agregar" : "Sin cargar") + "</span>") + (ed ? '<button class="btn subtle icon sp-e" aria-label="Cambiar ' + f[1] + '">' + icon("edit") + "</button>" : "") + "</dd></div>";
         }).join("") +
         '<div class="sp-f ro"><dt>' + icon("calendar", "ic-16") + "Plazo de pago</dt><dd>" + (s.terms ? s.terms + " días" : '<span class="hint">Sin cargar</span>') + '<span class="hint sp-from">Lo usa Compras</span></dd></div></dl>' +
-        (P.costs && X.last ? '<div class="sp-last"><span class="hint">Última lista aplicada</span><b>' + C.long(X.last.date) + '</b><span class="hint">hace ' + X.days + " días · " + PL.thousands(X.products) + " productos</span></div>" : "") +
-        (P.admin ? '<div class="sp-foot">' + (X.inactive ? '<button class="btn primary" data-a="react">' + icon("arrow-counterclockwise") + "Reactivar el proveedor</button>" : '<button class="btn subtle sp-danger" data-a="deact">' + icon("dismiss-circle") + "Dar de baja el proveedor</button>") + "</div>" : ""));
+        (FB2.can("Ver costos") && X.last ? '<div class="sp-last"><span class="hint">Última lista aplicada</span><b>' + C.long(X.last.date) + '</b><span class="hint">hace ' + X.days + " días · " + PL.thousands(X.products) + " productos</span></div>" : "") +
+        (FB2.can("Administrar proveedores") ? '<div class="sp-foot">' + (X.inactive ? '<button class="btn primary" data-a="react">' + icon("arrow-counterclockwise") + "Reactivar el proveedor</button>" : '<button class="btn subtle sp-danger" data-a="deact">' + icon("dismiss-circle") + "Dar de baja el proveedor</button>") + "</div>" : ""));
     FB2.iconize(c);
     FB2.$$(".sp-f[data-f]", c).forEach(function (row) { var e = row.querySelector(".sp-e"); if (e) { e.onclick = function () { editField(row); }; row.querySelector("dd").ondblclick = function () { editField(row); }; } });
     var nm = c.querySelector("button.sp-name"); if (nm) nm.onclick = function () { editName(nm); };
@@ -107,7 +107,7 @@
 
   /* ======================= Cómo cobra (R3, R15.1) ======================= */
   function drawTerms() {
-    var b = F.page.querySelector(".sp-body"), ed = P.admin && !X.inactive, dis = ed ? "" : " disabled";
+    var b = F.page.querySelector(".sp-body"), ed = FB2.can("Administrar proveedores") && !X.inactive, dis = ed ? "" : " disabled";
     b.innerHTML = '<div class="sp-sec"><div class="sp-h"><h2>Cómo cobra</h2><span class="hint">Con esto se calcula el costo de cada producto a partir de su precio de lista.</span></div>' +
       '<div class="sp-grid"><div class="field"><span class="label">Moneda de su lista</span><div class="seg" role="radiogroup" data-k="currency"><button role="radio" data-v="ARS" aria-checked="' + (s.currency !== "USD") + '"' + dis + '>Pesos</button><button role="radio" data-v="USD" aria-checked="' + (s.currency === "USD") + '"' + dis + ">Dólares</button></div></div>" +
       '<div class="field"><span class="label">Sus precios</span><label class="switch"><input type="checkbox" data-k="vat"' + (s.vatIncluded ? " checked" : "") + dis + "><span>" + (s.vatIncluded ? "Incluyen IVA" : "No incluyen IVA") + "</span></label></div>" +
@@ -149,7 +149,7 @@
       apply(); drawTerms(); FB2.toast("Se recalcularon " + PL.thousands(n) + " costos.", { undo: undo ? function () { undo(); drawTerms(); } : restore });
     });
   }
-  function addDisc() { if (!P.admin) return; change("disc", function () { disc.push({ name: "Descuento " + (disc.length + 1), pct: 5, brand: null }); selDisc = disc.length - 1; }, null, function () { disc.pop(); }); setTimeout(function () { var r = F.page.querySelectorAll(".sp-dg[data-i] [data-d=name]"); if (r.length) { r[r.length - 1].focus(); r[r.length - 1].select(); } }, 50); }
+  function addDisc() { if (!FB2.can("Administrar proveedores")) return; change("disc", function () { disc.push({ name: "Descuento " + (disc.length + 1), pct: 5, brand: null }); selDisc = disc.length - 1; }, null, function () { disc.pop(); }); setTimeout(function () { var r = F.page.querySelectorAll(".sp-dg[data-i] [data-d=name]"); if (r.length) { r[r.length - 1].focus(); r[r.length - 1].select(); } }, 50); }
   function move(i, d) { var j = i + d; if (j < 0 || j >= disc.length) return; change("disc", function () { var t = disc[i]; disc[i] = disc[j]; disc[j] = t; selDisc = j; }, null, function () { var t = disc[i]; disc[i] = disc[j]; disc[j] = t; }); }
 
   /* ======================= Listas (R6.7) ======================= */
@@ -160,9 +160,9 @@
         var st = { applied: '<span class="tag ok">' + icon("checkmark") + "Aplicada</span>", discarded: '<span class="tag">Descartada</span>' }[l.status] || PL.statusTag(l.status);
         return '<div class="row sp-lg" data-row><b class="num">' + C.short(l.date) + "/" + l.date.slice(2, 4) + '</b><span class="sp-file">' + icon(/\.pdf$/i.test(l.file) ? "document-pdf" : "document-table", "ic-16") + '<span class="grow">' + esc(l.file) + '<span class="hint">' + (l.kind === "full" ? "Completa" : "Solo cambios") + (l.generated ? " · lector de la IA" : "") + "</span></span></span>" + "<span>" + st + (l.reason ? '<span class="hint sp-rs">' + esc(l.reason) + "</span>" : "") + "</span>" +
           '<span class="sp-by">' + esc(l.by) + '<span class="hint">' + esc(l.at) + "</span></span>" + '<span class="sp-by">' + (l.appliedBy ? esc(l.appliedBy) + '<span class="hint">' + esc(l.appliedAt) + "</span>" : l.discardedBy ? esc(l.discardedBy) + '<span class="hint">' + esc(l.discardedAt) + "</span>" : '<span class="hint">—</span>') + "</span>" +
-          '<span class="sp-la">' + (l.status === "waiting" ? '<button class="btn" data-go="price-list-review" data-go-params=\'{"list":"' + l.id + '"}\'>Ver qué cambia</button>' : l.status === "question" ? '<button class="btn" data-a="chat" data-l="' + l.id + '">' + (P.chat ? "Contestar" : "Ver") + "</button>" : "") +
+          '<span class="sp-la">' + (l.status === "waiting" ? '<button class="btn" data-go="price-list-review" data-go-params=\'{"list":"' + l.id + '"}\'>Ver qué cambia</button>' : l.status === "question" ? '<button class="btn" data-a="chat" data-l="' + l.id + '">' + (FB2.can("Chatear con la IA") ? "Contestar" : "Ver") + "</button>" : "") +
           (l.kept ? '<button class="btn subtle icon" data-a="dl" title="Bajar el archivo">' + icon("arrow-download") + "</button>" : '<span class="hint sp-nk" title="Ya no se guarda el archivo">' + icon("cloud-off", "ic-16") + "</span>") + "</span></div>";
-      }).join("") : '<div class="empty"><div class="art">' + icon("text-bullet-list-square") + "</div><h3>Sin listas todavía</h3><p>" + (OWN ? "Bajá la planilla modelo, completala con tus productos y servicios y subila." : "Subí su primera lista: se lee sola y antes de aplicarla ves qué cambia.") + "</p>" + (P.load ? '<button class="btn primary" data-a="up">' + icon("arrow-upload") + "Subir su primera lista</button>" : "") + "</div>") + "</div>";
+      }).join("") : '<div class="empty"><div class="art">' + icon("text-bullet-list-square") + "</div><h3>Sin listas todavía</h3><p>" + (OWN ? "Bajá la planilla modelo, completala con tus productos y servicios y subila." : "Subí su primera lista: se lee sola y antes de aplicarla ves qué cambia.") + "</p>" + (FB2.can("Cargar listas") ? '<button class="btn primary" data-a="up">' + icon("arrow-upload") + "Subir su primera lista</button>" : "") + "</div>") + "</div>";
     FB2.iconize(b); FB2.wireGo(b);
     FB2.$$("[data-a=dl]", b).forEach(function (x) { x.onclick = function () { FB2.toast("Se bajó el archivo.", { icon: "arrow-download" }); }; });
     FB2.$$("[data-a=chat]", b).forEach(function (x) { x.onclick = function () { FB2.openReaderChat({ listId: x.dataset.l, sid: sid }); }; });
@@ -179,7 +179,7 @@
     var b = F.page.querySelector(".sp-body"), pr = PL.products(sid);
     if (!pr.list.length && !pr.gone.length) {
       b.innerHTML = '<div class="empty"><div class="art">' + icon(OWN ? "home" : "box") + "</div><h3>" + (OWN ? "Acá van tus productos propios y los servicios" : "Todavía no tiene productos") + "</h3><p>" + (OWN ? "Se empieza bajando la planilla modelo: la completás con lo que fabricás o hacés (cortes, copias de llaves, fletes) y la subís como cualquier lista." : "Llegan con su primera lista.") + "</p>" +
-        (P.load ? (OWN ? '<button class="btn primary" data-a="model">' + icon("arrow-download") + "Bajar la planilla modelo</button>" : '<button class="btn primary" data-a="up">' + icon("arrow-upload") + "Subir su primera lista</button>") : "") + "</div>";
+        (FB2.can("Cargar listas") ? (OWN ? '<button class="btn primary" data-a="model">' + icon("arrow-download") + "Bajar la planilla modelo</button>" : '<button class="btn primary" data-a="up">' + icon("arrow-upload") + "Subir su primera lista</button>") : "") + "</div>";
       FB2.iconize(b); var mm = b.querySelector("[data-a=model]"); if (mm) mm.onclick = model; var uu = b.querySelector("[data-a=up]"); if (uu) uu.onclick = function () { FB2.openUpload({ sid: sid }); }; return;
     }
     b.innerHTML = '<div class="sp-sec"><div class="sp-h"><h2>Productos</h2><div class="input sp-pq">' + icon("search") + '<input id="sp-q" placeholder="Buscá por código, descripción o marca" value="' + esc(prodQ) + '" autocomplete="off"></div></div>' +
@@ -202,7 +202,7 @@
 
   /* ======================= Ofertas (pantalla 7, R13) ======================= */
   function drawOffers() {
-    var b = F.page.querySelector(".sp-body"), of = PL.offers(sid), can = P.load && !X.inactive;
+    var b = F.page.querySelector(".sp-body"), of = PL.offers(sid), can = FB2.can("Cargar listas") && !X.inactive;
     function row(o, ended) {
       return '<div class="row sp-og' + (ended ? " off" : "") + '" data-row><span class="sp-ow">' + icon(o.to === "brand" ? "tag-multiple" : "box", "ic-16") + '<span class="grow"><b>' + esc(o.what) + '</b><span class="hint">' + (o.to === "brand" ? "Toda la marca" : esc(o.code)) + "</span></span></span>" +
         '<b class="num sp-op">− ' + C.pct(o.pct) + ' %</b><span>' + (ended ? esc(o.how) : "Hasta el " + esc(o.until)) + "</span><span>" + (o.from === "list" ? '<span class="tag info">Vino con la lista</span>' : '<span class="tag">A mano</span>') + '<span class="hint">' + esc(o.by) + "</span></span>" +
@@ -269,7 +269,7 @@
   function model() { FB2.toast("Se bajó «Lista propia - planilla modelo.xlsx»: código, descripción, marca, unidad, costo o precio de venta, y si es un servicio.", { icon: "arrow-download", ms: 6000 }); }
 
   function onKey(e) {
-    if (e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown") && part === "terms" && disc.length > 1 && P.admin) { move(selDisc, e.key === "ArrowUp" ? -1 : 1); return true; }
+    if (e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown") && part === "terms" && disc.length > 1 && FB2.can("Administrar proveedores")) { move(selDisc, e.key === "ArrowUp" ? -1 : 1); return true; }
     if (e.altKey && (e.code === "KeyD")) { var c = F.page.querySelector(".sp-card .sp-e, .sp-card button"); if (c) c.focus(); return true; }
     return false;
   }

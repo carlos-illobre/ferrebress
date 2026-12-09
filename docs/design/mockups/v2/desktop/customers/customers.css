@@ -1,6 +1,6 @@
 /* Versión 2 · Negocio → Clientes en la computadora */
 .cu-kpis { margin-bottom: 16px; flex: none; }
-.cu-kpis .rc-kpi .s .ic { vertical-align: -3px; }
+.cu-kpis .kpi .s .ic { vertical-align: -3px; }
 .cu-card { flex: 1; min-height: 0; }
 .cu-grid { grid-template-columns: minmax(0, 1.6fr) 130px minmax(0, 1fr) 150px 104px; }
 .cu-n { display: flex; gap: 10px; align-items: center; min-width: 0; }

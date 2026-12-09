@@ -21,9 +21,9 @@
     F.aside.innerHTML = '<a href="#" class="dp-link" data-go="to-buy">' + icon("shopping-bag") + "Ver lo que hay para comprar</a>";
     F.page.classList.add("noscroll");
     var sups = []; DEP.ORDERS.forEach(function (o) { if (sups.indexOf(o.sid) < 0) sups.push(o.sid); });
-    F.page.innerHTML = '<div class="dp"><div class="dp-main"><div class="dp-kpis" style="--n:3"></div><section class="card dp-list"><div class="dp-top"><div class="input lg dp-q" data-key="B">' + icon("search") + '<input id="q" placeholder="Buscá por proveedor o producto" autocomplete="off"></div>' +
-      '<label class="dp-chip">' + icon("filter") + '<select id="fst"><option value="">Todos los estados</option>' + Object.keys(DEP.STATES).map(function (k) { return '<option value="' + k + '">' + DEP.STATES[k][0] + "</option>"; }).join("") + "</select></label>" +
-      '<label class="dp-chip">' + icon("building-retail") + '<select id="fsup"><option value="">Todos los proveedores</option>' + sups.map(function (s) { return '<option value="' + s + '">' + esc(DEP.sup(s).name) + "</option>"; }).join("") + "</select></label></div>" +
+    F.page.innerHTML = '<div class="dp"><div class="dp-main"><div class="kpis" style="--n:3"></div><section class="card dp-list"><div class="dp-top"><div class="input lg dp-q" data-key="B">' + icon("search") + '<input id="q" placeholder="Buscá por proveedor o producto" autocomplete="off"></div>' +
+      '<label class="fchip">' + icon("filter") + '<select id="fst"><option value="">Todos los estados</option>' + Object.keys(DEP.STATES).map(function (k) { return '<option value="' + k + '">' + DEP.STATES[k][0] + "</option>"; }).join("") + "</select></label>" +
+      '<label class="fchip">' + icon("building-retail") + '<select id="fsup"><option value="">Todos los proveedores</option>' + sups.map(function (s) { return '<option value="' + s + '">' + esc(DEP.sup(s).name) + "</option>"; }).join("") + "</select></label></div>" +
       '<div class="dp-rows scroll-thin" data-list></div></section></div><aside class="dp-side scroll-thin"></aside></div>';
     FB2.iconize(F.page);
     FB2.$("#q").oninput = function () { q = this.value; draw(); };
@@ -34,10 +34,10 @@
   }
   function draw() {
     var wait = all.filter(DEP.waiting), late = all.filter(DEP.late);
-    var k = FB2.$(".dp-kpis", F.page);
-    k.innerHTML = '<button class="card dp-kpi" data-k="wait" aria-pressed="' + onlyWait + '"><span class="lbl">' + icon("vehicle-truck") + "Esperan mercadería</span><b>" + wait.length + '</b><span class="hint">enviados o recibidos en parte</span></button>' +
-      '<button class="card dp-kpi bad" data-k="late" aria-pressed="' + onlyLate + '"><span class="lbl">' + icon("clock") + "Atrasados</span><b>" + late.length + '</b><span class="hint">más de ' + DEP.LATE_DAYS + " días sin llegar</span></button>" +
-      '<div class="card dp-kpi"><span class="lbl">' + icon("edit") + "Borradores</span><b>" + all.filter(function (o) { return o.state === "draft"; }).length + '</b><span class="hint">armados y sin mandar</span></div>';
+    var k = FB2.$(".kpis", F.page);
+    k.innerHTML = '<button class="card kpi" data-k="wait" aria-pressed="' + onlyWait + '"><span class="kpi-l">' + icon("vehicle-truck") + "Esperan mercadería</span><b>" + wait.length + '</b><span class="hint">enviados o recibidos en parte</span></button>' +
+      '<button class="card kpi bad" data-k="late" aria-pressed="' + onlyLate + '"><span class="kpi-l">' + icon("clock") + "Atrasados</span><b>" + late.length + '</b><span class="hint">más de ' + DEP.LATE_DAYS + " días sin llegar</span></button>" +
+      '<div class="card kpi"><span class="kpi-l">' + icon("edit") + "Borradores</span><b>" + all.filter(function (o) { return o.state === "draft"; }).length + '</b><span class="hint">armados y sin mandar</span></div>';
     FB2.iconize(k);
     FB2.$$("[data-k]", k).forEach(function (b) { b.onclick = function () { if (b.dataset.k === "wait") onlyWait = !onlyWait; else onlyLate = !onlyLate; draw(); }; });
     var xs = all.filter(function (o) {
@@ -58,9 +58,9 @@
   function open(id) { FB2.go("purchase-order", { o: id }); }
   function side() {
     var s = FB2.$(".dp-side", F.page);
-    s.innerHTML = '<div class="coach">' + icon("lightbulb") + "<b>Cómo sigue un pedido</b><div class=\"dp-steps\" style=\"margin-top:8px\">" +
+    s.innerHTML = '<div class="coach">' + icon("lightbulb") + "<b>Cómo sigue un pedido</b><div class=\"steps\" style=\"margin-top:8px\">" +
       [["edit", "Borrador", "Se arma desde Para comprar o de cero. Se guarda solo."], ["send", "Enviado", "Por WhatsApp o en PDF. Ya no se edita: se vuelve a mandar."], ["box-checkmark", "Recibido en parte", "Lo que falta sigue esperando."], ["checkmark-circle", "Recibido", "Llegó todo."]]
-        .map(function (x) { return '<div class="dp-step"><span class="bul">' + icon(x[0]) + "</span><span><b>" + x[1] + '</b><span class="t2">' + x[2] + "</span></span></div>"; }).join("") +
+        .map(function (x) { return '<div class="step"><span class="n">' + icon(x[0]) + "</span><span><b>" + x[1] + '</b><span class="t2">' + x[2] + "</span></span></div>"; }).join("") +
       "</div><p>Un enviado se puede <b>cancelar</b>; uno recibido en parte, <b>cerrar como incompleto</b> si lo que falta ya no va a llegar.</p></div>" +
       '<div class="coach">' + icon("clock") + "<b>«Atrasado»</b><p>Un pedido enviado que lleva más de " + DEP.LATE_DAYS + " días sin llegar (lo fija Administración). No llegan avisos solos: se ve acá y en el número de Depósito.</p></div>";
     FB2.iconize(s);

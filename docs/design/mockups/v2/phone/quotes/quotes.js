@@ -14,15 +14,15 @@
   function who(x) { var c = x.cust ? DE.customer(x.cust) : null; return c ? c.name : x.name || "Sin cliente"; }
   function build() {
     F.page.innerHTML = (FB2.offline() ? '<div class="msgbar warn">' + icon("wifi-off") + '<span class="grow">Necesita conexión · 12:38</span></div>' : "") +
-      '<div class="rc-find"><div class="input touch">' + icon("search") + '<input id="q" placeholder="Cliente, producto o número" autocomplete="off"></div></div><div class="rc-chips hidden-scroll"></div><div class="qt-list' + (FB2.offline() ? " net-gray" : "") + '"></div>';
+      '<div class="rc-find"><div class="input touch">' + icon("search") + '<input id="q" placeholder="Cliente, producto o número" autocomplete="off"></div></div><div class="fchips inset hidden-scroll"></div><div class="qt-list' + (FB2.offline() ? " net-gray" : "") + '"></div>';
     FB2.iconize(F.page);
     var qi = FB2.$("#q"); qi.oninput = function () { clearTimeout(qi._t); qi._t = setTimeout(function () { q = qi.value; draw(); }, 150); };
     draw();
     if (C === "expired") setTimeout(function () { open(list.filter(function (x) { return x.n === "0144"; })[0]); }, 150);
   }
   function draw() {
-    var chips = F.page.querySelector(".rc-chips");
-    chips.innerHTML = [["", "Todos"], ["valid", "Vigentes"], ["expired", "Vencidos"], ["converted", "Convertidos"]].map(function (x) { return '<button class="rc-chip" data-f="' + x[0] + '" aria-pressed="' + (filt === x[0]) + '">' + x[1] + "</button>"; }).join("");
+    var chips = F.page.querySelector(".fchips");
+    chips.innerHTML = [["", "Todos"], ["valid", "Vigentes"], ["expired", "Vencidos"], ["converted", "Convertidos"]].map(function (x) { return '<button class="fchip" data-f="' + x[0] + '" aria-pressed="' + (filt === x[0]) + '">' + x[1] + "</button>"; }).join("");
     FB2.$$("[data-f]", chips).forEach(function (b) { b.onclick = function () { filt = b.dataset.f; draw(); }; });
     var v = D.norm(q.trim()), ls = list.filter(function (x) { return (!filt || x.state === filt) && (!v || D.norm(x.n + " " + who(x) + " " + x.lines.map(function (l) { return l.desc; }).join(" ")).indexOf(v) >= 0); });
     var box = F.page.querySelector(".qt-list");

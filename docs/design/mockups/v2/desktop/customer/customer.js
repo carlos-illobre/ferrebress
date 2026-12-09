@@ -8,12 +8,13 @@
   var id = new URLSearchParams(location.search).get("c") || { credit: "oo", nophone: "fv", gone: "mg", erased: "hm" }[C] || "rq";
   var c = DE.customer(id) || DE.customer("rq");
   if (C === "erased") { c.name = "Cliente borrado"; c.erased = true; ["phone", "doc", "razon", "address", "email", "note"].forEach(function (k) { c[k] = ""; }); }
+  var SEES = FB2.can(["Ver clientes", "Administrar clientes"]);   // sin «Ver clientes»: nombre, teléfono y saldo (13 · R1.2)
   var F, cf, part = C === "payments" ? "payments" : C === "credit" ? "credit" : C === "data" ? "data" : "account";
   var PARTS = [["data", "Datos", "D", "person"], ["account", "Cuenta", "U", "wallet"], ["credit", "Saldo a favor", "S", "savings"], ["payments", "Pagos", "P", "receipt-money"], ["purchases", "Compras", "M", "shopping-bag"]];
 
-  FB2.screen({
+  FB2.screen({ back: "customers",
     id: "customer", part: "business", tab: "customers", title: c.name, icon: "person",
-    sub: c.erased ? "Se borraron sus datos a pedido del cliente." : (c.phone || "Sin teléfono") + (c.doc ? " · " + c.doc : "") + (c.iva ? " · " + c.iva : ""),
+    sub: c.erased ? "Se borraron sus datos a pedido del cliente." : (c.phone || "Sin teléfono") + (SEES && c.doc ? " · " + c.doc : "") + (SEES && c.iva ? " · " + c.iva : ""),
     cases: [["credit", "Con saldo a favor"], ["nophone", "Sin teléfono"], ["data", "En Datos"], ["payments", "En Pagos"], ["gone", "Dado de baja con deuda"], ["erased", "Cliente borrado"]],
     dots: function () { return cf.items(); },
     render: function (f) { F = f; build(); }
@@ -24,7 +25,6 @@
     cf = FB2.customerFile(c, refresh);
     F.page.classList.add("noscroll");
     if (FB2.can("Cobrar cuentas corrientes") && !c.erased) { var pb = FB2.h('<button class="btn primary" data-key="C" data-net="work">' + icon("money") + "Cobrar</button>"); F.actions.insertBefore(pb, F.actions.firstChild); pb.onclick = function () { cf.pay(); }; }
-    F.aside.innerHTML = '<button class="link" data-go="customers">' + icon("arrow-left", "ic-16") + " Volver a Clientes</button>";
     F.page.innerHTML = (FB2.offline() ? '<div class="msgbar ' + (S.ow ? "info" : "warn") + '">' + icon("wifi-off") + '<span class="grow"><b>Sin conexión.</b> ' + (S.ow ? "El saldo es el guardado en este dispositivo, de las 12:38. Se puede cobrar; lo demás necesita conexión." : "Se ve lo último, de las 12:38.") + "</span></div>" : "") +
       '<div class="cf-grid"><aside class="card cf-side scroll-thin"></aside><section class="card cf-main"><div class="cf-parts" role="tablist"></div><div class="cf-body scroll-thin"></div></section></div>';
     FB2.iconize(F.page); FB2.wireGo(F.app);
@@ -35,8 +35,8 @@
     box.innerHTML = '<div class="cf-who"><span class="avatar xl">' + (c.erased ? icon("person") : DE.initials(c.name)) + '</span><div class="tags">' + (c.late ? '<span class="tag bad">' + icon("clock") + "Atrasado · " + c.late + " días</span>" : "") + (c.gone ? '<span class="tag">' + icon("dismiss-circle") + "Dado de baja el " + c.gone + "</span>" : "") + (c.erased ? '<span class="tag">' + icon("eye-off") + "Cliente borrado</span>" : "") + (c.account ? '<span class="tag ok">' + icon("wallet") + "Cuenta corriente</span>" : "") + "</div></div>" +
       '<button class="cf-bal ' + bal.kind + '" data-a="why" title="De dónde sale"><span class="hint">' + (bal.kind === "debt" ? "Debe" : bal.kind === "credit" ? "Tiene a favor" : "Saldo") + '</span><span class="v money">' + (bal.kind === "zero" ? "Sin saldo" : money(bal.n)) + '</span><span class="hint">' + (FB2.offline() ? "De las 12:38 · " : "") + "De dónde sale " + icon("chevron-right", "ic-16") + "</span></button>" +
       (c.late ? '<div class="cf-late">' + icon("alert") + "<span>" + money(c.lateAmount) + " atrasado: lo más viejo tiene " + c.late + " días.</span></div>" : "") +
-      '<div class="cf-sum">' + [["Teléfono", c.phone || '<span class="hint">Sin teléfono</span>'], ["DNI o CUIT", c.doc || "—"], ["Límite", c.account ? (c.limit ? money(c.limit) : "Sin límite") : "—"], ["Le queda", c.account && c.limit ? money(c.limit - c.debt) : "—"], ["Descuento", c.discount ? c.discount + " %" : "—"]].map(function (x) { return '<div class="rc-kv"><span>' + x[0] + "</span><b>" + x[1] + "</b></div>"; }).join("") + "</div>" +
-      (c.note && !FB2.offline() ? '<div class="cf-memo">' + icon("note", "ic-16") + "<span>" + esc(c.note) + "</span></div>" : "") +
+      '<div class="cf-sum">' + [["Teléfono", c.phone || '<span class="hint">Sin teléfono</span>']].concat(SEES ? [["DNI o CUIT", c.doc || "—"]] : []).concat([["Límite", c.account ? (c.limit ? money(c.limit) : "Sin límite") : "—"], ["Le queda", c.account && c.limit ? money(c.limit - c.debt) : "—"], ["Descuento", c.discount ? c.discount + " %" : "—"]]).map(function (x) { return '<div class="rc-kv"><span>' + x[0] + "</span><b>" + x[1] + "</b></div>"; }).join("") + "</div>" +
+      (c.note && SEES && !FB2.offline() ? '<div class="cf-memo">' + icon("note", "ic-16") + "<span>" + esc(c.note) + "</span></div>" : "") +
       (c.gone && FB2.can("Administrar clientes") ? '<button class="btn" data-a="react" data-net>' + icon("arrow-counterclockwise") + "Reactivar</button>" : "");
     FB2.iconize(box);
     box.querySelector("[data-a=why]").onclick = function (e) { cf.whyBalance(e.currentTarget); };

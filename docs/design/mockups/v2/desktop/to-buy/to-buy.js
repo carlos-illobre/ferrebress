@@ -23,8 +23,8 @@
     F.page.classList.add("noscroll");
     F.aside.innerHTML = '<span class="hint">Calculado hoy a las 11:40</span><button class="btn subtle" data-a="refresh" data-net>' + icon("arrow-sync") + "Actualizar</button>";
     F.aside.querySelector("[data-a=refresh]").onclick = refresh;
-    F.page.innerHTML = '<div class="dp-kpis tb-kpis" style="--n:4"></div><section class="card dp-list"><div class="dp-top"><div class="input lg dp-q" data-key="B">' + icon("search") + '<input id="q" placeholder="Buscá por producto o proveedor" autocomplete="off"></div>' +
-      '<div class="dp-chips" style="padding:0"></div></div><div class="dp-rows scroll-thin" data-list></div></section>';
+    F.page.innerHTML = '<div class="kpis tb-kpis" style="--n:4"></div><section class="card dp-list"><div class="dp-top"><div class="input lg dp-q" data-key="B">' + icon("search") + '<input id="q" placeholder="Buscá por producto o proveedor" autocomplete="off"></div>' +
+      '<div class="fchips inset" style="padding:0"></div></div><div class="dp-rows scroll-thin" data-list></div></section>';
     FB2.iconize(F.page);
     FB2.$("#q").oninput = function () { q = this.value; draw(); };
     draw();
@@ -34,18 +34,18 @@
   function kpis() {
     var sups = {}; rows.forEach(function (x) { sups[x.sid || "-"] = 1; });
     var est = rows.filter(function (x) { return x.on; }).reduce(function (a, x) { return a + (cost(x) || 0) * x.n; }, 0);
-    FB2.$(".tb-kpis", F.page).innerHTML = '<div class="card dp-kpi"><span class="lbl">' + icon("shopping-bag") + "Para comprar</span><b>" + rows.length + ' productos</b><span class="hint">de ' + Object.keys(sups).length + " proveedores</span></div>" +
-      '<div class="card dp-kpi warn"><span class="lbl">' + icon("arrow-trending-down") + "Con stock bajo</span><b>" + rows.filter(function (x) { return has(x, "low"); }).length + '</b><span class="hint">lo libre está debajo del mínimo</span></div>' +
-      '<div class="card dp-kpi"><span class="lbl">' + icon("person") + "Para clientes</span><b>" + rows.filter(function (x) { return has(x, "cust"); }).length + '</b><span class="hint">se apartan solos al recibirlos</span></div>' +
-      (costs ? '<div class="card dp-kpi"><span class="lbl">' + icon("calculator") + "Costo estimado</span><b>" + money(est) + '</b><span class="hint">de lo tildado, con la lista de cada uno</span></div>' : '<div class="coach">' + icon("lightbulb") + "<p>La sugerida ya descuenta lo pedido y sin recibir.</p></div>");
+    FB2.$(".tb-kpis", F.page).innerHTML = '<div class="card kpi"><span class="kpi-l">' + icon("shopping-bag") + "Para comprar</span><b>" + rows.length + ' productos</b><span class="hint">de ' + Object.keys(sups).length + " proveedores</span></div>" +
+      '<div class="card kpi warn"><span class="kpi-l">' + icon("arrow-trending-down") + "Con stock bajo</span><b>" + rows.filter(function (x) { return has(x, "low"); }).length + '</b><span class="hint">lo libre está debajo del mínimo</span></div>' +
+      '<div class="card kpi"><span class="kpi-l">' + icon("person") + "Para clientes</span><b>" + rows.filter(function (x) { return has(x, "cust"); }).length + '</b><span class="hint">se apartan solos al recibirlos</span></div>' +
+      (costs ? '<div class="card kpi"><span class="kpi-l">' + icon("calculator") + "Costo estimado</span><b>" + money(est) + '</b><span class="hint">de lo tildado, con la lista de cada uno</span></div>' : '<div class="coach">' + icon("lightbulb") + "<p>La sugerida ya descuenta lo pedido y sin recibir.</p></div>");
     FB2.iconize(FB2.$(".tb-kpis", F.page));
   }
   function has(x, k) { return x.r.why.some(function (w) { return w.k === k; }); }
   function cost(x) { if (!x.sid) return null; var s = (x.p.s || []).filter(function (e) { return e.sid === x.sid; })[0]; return s ? s.cost : x.p.c; }
   function draw() {
     kpis();
-    var ch = FB2.$(".dp-chips", F.page);
-    ch.innerHTML = WHYS.map(function (w) { return '<button class="dp-chip" data-w="' + w[0] + '" aria-pressed="' + (why === w[0]) + '">' + icon(why === w[0] ? "checkmark" : w[2]) + w[1] + '<span class="n">' + rows.filter(function (x) { return has(x, w[0]); }).length + "</span></button>"; }).join("");
+    var ch = FB2.$(".fchips", F.page);
+    ch.innerHTML = WHYS.map(function (w) { return '<button class="fchip" data-w="' + w[0] + '" aria-pressed="' + (why === w[0]) + '">' + icon(why === w[0] ? "checkmark" : w[2]) + w[1] + '<span class="n">' + rows.filter(function (x) { return has(x, w[0]); }).length + "</span></button>"; }).join("");
     FB2.iconize(ch); FB2.$$("[data-w]", ch).forEach(function (b) { b.onclick = function () { why = why === b.dataset.w ? "" : b.dataset.w; draw(); }; });
     var box = FB2.$("[data-list]", F.page);
     var xs = rows.filter(function (x) { return (!why || has(x, why)) && (!q || D.norm(x.p.desc + " " + x.p.brand + " " + DEP.sup(x.sid).name).indexOf(D.norm(q)) >= 0); });
@@ -64,7 +64,7 @@
               '<span class="dp-n"><b class="num">' + (p.stock == null ? '<span class="tag">sin contar</span>' : qty(p.stock, p.unit)) + '</b><span class="hint">' + (p.reserved ? p.reserved + " apartados · " : "") + (p.min ? "mín. " + p.min : "sin mínimo") + "</span></span>" +
               '<span class="dp-tags">' + x.r.why.map(DEP.why).join("") + "</span>" +
               '<span class="r hint num">' + (x.r.ordered ? qty(x.r.ordered, p.unit) : "—") + "</span>" +
-              '<span class="dp-qty" style="justify-items:start"><span class="dp-stepper"><button data-st="-1" aria-label="Menos">' + icon("subtract") + '</button><input data-q value="' + (bx != null ? bx : x.n) + '" inputmode="numeric" aria-label="Cantidad"><button data-st="1" aria-label="Más">' + icon("add") + "</button></span>" +
+              '<span class="dp-qty" style="justify-items:start"><span class="stepper"><button data-st="-1" aria-label="Menos">' + icon("subtract") + '</button><input data-q value="' + (bx != null ? bx : x.n) + '" inputmode="numeric" aria-label="Cantidad"><button data-st="1" aria-label="Más">' + icon("add") + "</button></span>" +
               '<span class="hint">' + (bx != null ? (bx === 1 ? "caja" : "cajas") + " de " + p.pack + " = " + x.n + " un." : (x.r.suggested === 0 ? "sugerida 0: ya está pedido" : "sugerida " + x.r.suggested)) + "</span></span>" +
               (costs ? '<span class="dp-n"><b class="num">' + (cost(x) != null ? money(cost(x) * x.n) : "—") + '</b><span class="hint">' + (cost(x) != null ? money(cost(x)) + " c/u" : "") + "</span></span>" : "") +
               '<button class="dots-btn" data-dots="row" aria-label="Más del renglón">' + icon("more-horizontal") + "</button></div>"; }).join("");
@@ -73,7 +73,7 @@
     FB2.$$(".dp-row", box).forEach(function (r) {
       var x = rows[r.dataset.i], qi = r.querySelector("[data-q]"), p = x.p;
       r.querySelector("[data-on]").onchange = function () { if (this.checked && !x.n) { this.checked = false; FB2.toast("Escribile una cantidad para que entre en el pedido.", { kind: "warn" }); qi.focus(); return; } x.on = this.checked; draw(); };
-      function set(v) { if (!(v >= 0) || v % 1) { r.querySelector(".dp-stepper").classList.add("bad"); FB2.toast("La cantidad va en " + (p.pack ? "cajas enteras" : "unidades enteras") + ", de 0 para arriba.", { kind: "warn" }); return; } x.n = p.pack ? v * p.pack : v; x.on = x.n > 0; draw(); }
+      function set(v) { if (!(v >= 0) || v % 1) { r.querySelector(".stepper").classList.add("bad"); FB2.toast("La cantidad va en " + (p.pack ? "cajas enteras" : "unidades enteras") + ", de 0 para arriba.", { kind: "warn" }); return; } x.n = p.pack ? v * p.pack : v; x.on = x.n > 0; draw(); }
       FB2.$$("[data-st]", r).forEach(function (b) { b.onclick = function () { set(Math.max(0, Number(qi.value) + Number(b.dataset.st))); }; });
       qi.onchange = function () { set(Number(qi.value.replace(",", "."))); };
       qi.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); qi.blur(); qi.onchange(); } };

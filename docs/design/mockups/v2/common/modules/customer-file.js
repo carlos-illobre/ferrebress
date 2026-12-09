@@ -18,7 +18,17 @@
     function locked() { return !admin || erased || FB2.offline(); }
 
     /* ---------------- Las partes ---------------- */
-    function part(p) { return { data: dataPart, account: accountPart, credit: creditPart, payments: paymentsPart, purchases: purchasesPart }[p](); }
+    /* Sin «Ver clientes» (13 · R1.2): solo el nombre, el teléfono y el saldo */
+    var sees = FB2.can("Ver clientes") || admin;
+    function part(p) {
+      if (!sees && (p === "data" || p === "purchases")) return limitedPart(p);
+      return { data: dataPart, account: accountPart, credit: creditPart, payments: paymentsPart, purchases: purchasesPart }[p]();
+    }
+    function limitedPart(p) {
+      var bal = c.debt ? "Debe " + money(c.debt) : c.credit ? "A favor " + money(c.credit) : "Al día";
+      return (p === "data" ? '<div class="cf-kvs"><div class="rc-kv"><span>Nombre</span><b>' + esc(c.name) + '</b></div><div class="rc-kv"><span>Teléfono</span><b>' + (c.phone ? esc(c.phone) : "—") + '</b></div><div class="rc-kv"><span>Saldo</span><b>' + bal + "</b></div></div>" : "") +
+        '<div class="msgbar neutral">' + icon("lock-closed") + '<span class="grow">' + (big ? "Sin «Ver clientes» se ven solo el nombre, el teléfono y el saldo. " + (p === "purchases" ? "Sus compras las ve quien tiene ese permiso." : "El domicilio, el documento y la nota los ve quien tiene ese permiso.") : "Solo nombre, teléfono y saldo") + "</span></div>";
+    }
 
     function dataPart() {
       if (erased) return '<div class="empty"><div class="art">' + icon("eye-off") + "</div><h3>Se borraron sus datos</h3><p>Lo pidió el cliente. Sus ventas y sus pagos quedaron a nombre de «Cliente borrado»; las facturas ya emitidas no cambiaron.</p></div>";

@@ -382,14 +382,29 @@
   var PROFIT_RATE = 0.31;
 
   /* Los sectores y los conteos (16) */
-  var COUNTS = [
-    { id: "c-fij", sector: "fij", started: "Hoy 8:40", by: ["Tomás Rivas", "Ana Núñez"], state: "open" },
-    { id: "c-ele", sector: "ele", started: "Ayer 17:10", by: ["Tomás Rivas"], state: "open" }
+  var COUNTS = [   // los mismos que Depósito → Conteos (deposit.js) y el conteo piloto (count-model.js)
+    { id: "c-her", sector: "her", started: "Hoy 8:40", by: ["Ana Núñez", "Lucía Ferreyra"], state: "open", done: 5, of: 11 },
+    { id: "c-ele", sector: "ele", started: "27/11 17:10", by: ["Tomás Rivas"], state: "open", done: 12, of: 37 }
   ];
 
   D.CUSTOMERS = CUSTOMERS; D.customer = customer; D.LATE_DAYS = LATE_DAYS;
   D.PEOPLE = PEOPLE; D.TODAY_SALES = TODAY_SALES; D.HELD = HELD;
   D.BIZ = { now: DAYS_NOW, prev: DAYS_PREV, profitRate: PROFIT_RATE };
+  /* La letra A, B o C de cada producto (16 · R7.1): el costo por las unidades vendidas en los últimos 90 días; de
+     mayor a menor, los que suman el 80 % son A, el 15 % siguiente B y el resto C. Sin ventas o sin costo, C. */
+  var SOLD90 = { screws: 412, plugs: 380, lamp: 344, disc: 290, tapeel: 210, nails: 96, paint: 64, hammer: 38, drill: 7, grinder: 5, pliers: 22,
+    wrench: 18, tape: 30, bit8: 45, bits: 26, teflon: 160, hinge: 40, lock: 9, screws2: 60, faucet: 6, flex: 28, brush: 35, roller: 20, cable: 120,
+    thinner: 18, lamp9: 70, disc2: 50, tapeel2: 40, nails2: 30, mix: 15, paintx: 3, wrench2: 6, lamp12b: 25 };
+  var ABC = null;
+  function abcAll() {
+    var rows = window.D2.PRODUCTS.filter(function (p) { return !p.kind; }).map(function (p) { return { id: p.id, v: p.c != null && SOLD90[p.id] ? p.c * SOLD90[p.id] : 0 }; })
+      .sort(function (a, b) { return b.v - a.v; });
+    var tot = rows.reduce(function (a, r) { return a + r.v; }, 0), acc = 0, out = {};
+    rows.forEach(function (r) { var before = acc; acc += r.v; out[r.id] = !r.v ? "C" : before < tot * 0.8 ? "A" : before < tot * 0.95 ? "B" : "C"; });
+    return out;
+  }
+  D.abc = function (id) { ABC = ABC || abcAll(); return ABC[id] || null; };
+  D.ABC_EVERY = { A: "cada mes", B: "cada 3 meses", C: "cada 6 meses" };
   D.COUNTS = COUNTS; D.TODAY = TODAY;
   D.BUSINESS = { name: "Ferrebress", address: "Av. 7 N.º 1234, La Plata", phone: "221 555-0100", dniFrom: 400000 };
   /* Los recargos por medio de pago y las cuotas (Administración, 10 · R9.5) */

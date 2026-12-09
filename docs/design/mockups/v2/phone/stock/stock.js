@@ -30,8 +30,8 @@
   }
   function draw() {
     var ch = F.page.querySelector(".dp-pchips");
-    ch.innerHTML = FILTERS.map(function (x) { return '<button class="dp-chip" data-f="' + x[0] + '" aria-pressed="' + f[x[0]] + '">' + (f[x[0]] ? icon("checkmark") : "") + x[1] + '<span class="n">' + all.filter(x[2]).length + "</span></button>"; }).join("") +
-      '<button class="dp-chip" data-a="sec" aria-pressed="' + !!sec + '">' + icon("location") + (sec ? (sec === "none" ? "Sin sector" : esc(D.sector(sec).name)) : "Sector") + icon("chevron-down") + "</button>";
+    ch.innerHTML = FILTERS.map(function (x) { return '<button class="fchip" data-f="' + x[0] + '" aria-pressed="' + f[x[0]] + '">' + (f[x[0]] ? icon("checkmark") : "") + x[1] + '<span class="n">' + all.filter(x[2]).length + "</span></button>"; }).join("") +
+      '<button class="fchip" data-a="sec" aria-pressed="' + !!sec + '">' + icon("location") + (sec ? (sec === "none" ? "Sin sector" : esc(D.sector(sec).name)) : "Sector") + icon("chevron-down") + "</button>";
     FB2.iconize(ch);
     FB2.$$("[data-f]", ch).forEach(function (b) { b.onclick = function () { f[b.dataset.f] = !f[b.dataset.f]; draw(); }; });
     ch.querySelector("[data-a=sec]").onclick = function () {

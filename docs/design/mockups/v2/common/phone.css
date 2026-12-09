@@ -79,6 +79,21 @@ body { font-size: 15px; line-height: 20px; background: var(--canvas); }
 .waitbar { left: 12px; right: 12px; bottom: 96px; min-width: 0; }
 .dialog { width: calc(100vw - 32px); }
 
+/* Las piezas compartidas, a la medida del dedo */
+.seg button { height: 36px; font-size: 14px; padding: 0 14px; }
+.fchips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; flex: none; }
+.fchips.inset { padding: 2px 0; }
+.fchip { height: 34px; font-size: 14px; }
+.kpis { grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: 8px; }
+.kpi { padding: 10px 12px; border-radius: var(--r-xl); box-shadow: var(--sh-2); }
+.kpi .kpi-v, .kpi > b { font-size: 20px; line-height: 26px; }
+.kpi .kpi-l { font-size: 12px; } .kpi .kpi-s, .kpi > .hint { font-size: 11px; line-height: 14px; }
+.kpi[aria-pressed="true"]::after { display: none; }
+.stepper { height: 44px; border-radius: var(--r-l); }
+.stepper button { width: 44px; height: 42px; }
+.stepper input, .stepper > span { width: 56px; height: 42px; font-size: 17px; }
+.kv { font-size: 14px; }
+
 .btn.touch { height: 48px; border-radius: var(--r-l); font-size: 16px; padding: 0 18px; }
 .btn.touch.icon { width: 48px; padding: 0; }
 .input.touch { height: 48px; border-radius: var(--r-l); font-size: 16px; padding: 0 14px; background: var(--surface-3); border-color: var(--stroke-3); }

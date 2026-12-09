@@ -20,7 +20,7 @@
   function build() {
     cf = FB2.customerFile(c, refresh);
     F.page.innerHTML = (FB2.offline() ? '<div class="msgbar ' + (S.ow ? "info" : "warn") + '">' + icon("wifi-off") + '<span class="grow">' + (S.ow ? "Saldo de las 12:38 · se puede cobrar" : "Lo último, de las 12:38") + "</span></div>" : "") +
-      '<div class="cf-hero"></div><div class="rc-chips hidden-scroll cf-pp"></div><div class="cf-body"></div>';
+      '<div class="cf-hero"></div><div class="fchips inset hidden-scroll cf-pp"></div><div class="cf-body"></div>';
     if (F.dock) { F.dock.innerHTML = '<button class="btn primary touch block" data-a="pay" data-net="work">' + icon("money") + "Cobrar</button>"; FB2.iconize(F.dock); F.dock.querySelector("[data-a=pay]").onclick = function () { cf.pay(); }; }
     drawHero(); drawPart();
   }
@@ -34,7 +34,7 @@
   }
   function drawPart() {
     var t = F.page.querySelector(".cf-pp");
-    t.innerHTML = PARTS.map(function (p) { return '<button class="rc-chip" data-p="' + p[0] + '" aria-pressed="' + (part === p[0]) + '">' + p[1] + "</button>"; }).join("");
+    t.innerHTML = PARTS.map(function (p) { return '<button class="fchip" data-p="' + p[0] + '" aria-pressed="' + (part === p[0]) + '">' + p[1] + "</button>"; }).join("");
     FB2.$$("[data-p]", t).forEach(function (b) { b.onclick = function () { part = b.dataset.p; drawPart(); }; });
     var body = F.page.querySelector(".cf-body"); body.innerHTML = cf.part(part); cf.wire(body);
     body.classList.toggle("net-gray", FB2.offline() && part !== "account");

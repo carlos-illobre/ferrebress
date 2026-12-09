@@ -4,7 +4,7 @@
 (function () {
   "use strict";
   var D = window.D2, DEP = window.DEP, icon = FB2.icon, esc = FB2.esc, S = FB2.S, money = FB2.money;
-  var recv = DEP.perm("Recibir mercadería"), debt = FB2.can("Ver la deuda con proveedores");
+  var recv = FB2.can("Recibir mercadería"), debt = FB2.can("Ver la deuda con proveedores");
   var F, q = "", drafts = S["case"] === "empty" ? [] : DEP.DRAFTS.slice(), waiting = S["case"] === "empty" ? [] : DEP.ORDERS.filter(DEP.waiting), done = S["case"] === "empty" ? [] : DEP.PURCHASES;
 
   FB2.screen({
@@ -49,9 +49,9 @@
   }
   function side() {
     var s = FB2.$(".dp-side", F.page);
-    s.innerHTML = '<div class="coach">' + icon("lightbulb") + "<b>Recibir, paso a paso</b><div class=\"dp-steps\" style=\"margin-top:8px\">" +
+    s.innerHTML = '<div class="coach">' + icon("lightbulb") + "<b>Recibir, paso a paso</b><div class=\"steps\" style=\"margin-top:8px\">" +
       [["camera", "La foto", "Del remito o la factura, con el celular. La IA lee el proveedor, el número y los renglones."], ["building-retail", "De quién es", "Sale de la foto o del pedido."], ["receipt", "El comprobante", "Factura, remito o sin comprobante."], ["box", "Los renglones", "Cuánto llegó, cuánto roto. Escaneá para confirmar."], ["checkmark-circle", "Confirmar", "El botón dice qué va a pasar."]]
-        .map(function (x, i) { return '<div class="dp-step"><span class="bul">' + (i + 1) + "</span><span><b>" + x[1] + '</b><span class="t2">' + x[2] + "</span></span></div>"; }).join("") + "</div><p>Si te interrumpen, queda a medio cargar y la retomás desde acá.</p></div>" +
+        .map(function (x, i) { return '<div class="step"><span class="n">' + (i + 1) + "</span><span><b>" + x[1] + '</b><span class="t2">' + x[2] + "</span></span></div>"; }).join("") + "</div><p>Si te interrumpen, queda a medio cargar y la retomás desde acá.</p></div>" +
       '<div class="coach">' + icon("wrench") + "<b>Lo que llega roto</b><p>Se recibe igual y va directo a Fallados, sin sumar stock, para reclamárselo al proveedor.</p></div>";
     FB2.iconize(s);
   }

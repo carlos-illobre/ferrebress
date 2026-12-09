@@ -1,47 +1,17 @@
 /* Versión 2 · Administración (06) para los dos dispositivos: los permisos del capítulo, las pestañas de
    Más → Administración, los ajustes para todos (R1 a R22), las anomalías (R9), los archivos de las listas (R10),
    la IA (R13; 08 · R11) y los lectores (08 · R5.8). Se carga después de kit.js:
-     FB2.adm.can(permiso)      los permisos de este capítulo, que el kit no conoce
      FB2.adm.tabs()            las pestañas de Administración, según los permisos
      FB2.adm.GROUPS            los ajustes, por grupo, con su rango y su valor de arranque
      FB2.adm.ANOMALIES         las anomalías de ejemplo, con su detalle
      FB2.adm.FILES, AI, READERS
-   Sin cambiar el kit: suma sus pantallas a la lista de hechas (para que el marco las abra) y los íconos que le
-   faltan al kit, como pide icons.js. */
+   Los permisos, con FB2.can (el kit los conoce todos, también los del Superadministrador con el caso «super»). */
 (function () {
   "use strict";
   var S = FB2.S, D = window.D2, CAT = window.CAT, esc = FB2.esc;
 
-  /* Las pantallas del bloque B ya hechas: el marco las abre aunque todavía no estén en ready.js */
-  ["administration", "anomalies", "list-files", "ai-settings", "readers", "processes", "process", "process-editor"].forEach(function (id) {
-    window.FB2_READY = window.FB2_READY || []; if (window.FB2_READY.indexOf(id) < 0) window.FB2_READY.push(id);
-  });
-
-  /* Íconos que no están en el kit (Fluent UI System Icons, MIT, 20 px) */
-  var I = window.I2;
-  I["key"] = '<path d="M12.5 2a5.5 5.5 0 0 0-5.24 7.17L2.15 14.3a.5.5 0 0 0-.15.35v2.85c0 .28.22.5.5.5h2.5a.5.5 0 0 0 .5-.5V16h1.5a.5.5 0 0 0 .5-.5V14h1.5a.5.5 0 0 0 .35-.15l1.48-1.48A5.5 5.5 0 1 0 12.5 2M8 7.5a4.5 4.5 0 1 1 3.27 4.33.5.5 0 0 0-.5.13L9.3 13.43H7.5a.5.5 0 0 0-.5.5V15H5.5a.5.5 0 0 0-.5.5V17H3v-2.15l5.08-5.08a.5.5 0 0 0 .12-.51A4.5 4.5 0 0 1 8 7.5M14 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/>';
-  I["key-f"] = I["key"];
-  I["zoom-in"] = '<path d="M8.5 5.5a.5.5 0 0 0-1 0V7H6a.5.5 0 0 0 0 1h1.5v1.5a.5.5 0 0 0 1 0V8H10a.5.5 0 0 0 0-1H8.5zM8 2a6 6 0 0 1 4.62 9.83l4.74 4.75a.5.5 0 0 1-.63.76l-.07-.06-4.75-4.74A6 6 0 1 1 8 2m0 1a5 5 0 1 0 0 10A5 5 0 0 0 8 3"/>';
-  I["zoom-out"] = '<path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM8 2a6 6 0 0 1 4.62 9.83l4.74 4.75a.5.5 0 0 1-.63.76l-.07-.06-4.75-4.74A6 6 0 1 1 8 2m0 1a5 5 0 1 0 0 10A5 5 0 0 0 8 3"/>';
-  I["arrow-redo"] = '<path d="M16 3.5a.5.5 0 0 0-1 0v4.79l-3.22-2.82A6.03 6.03 0 0 0 2.9 6.27 6.12 6.12 0 0 0 2.65 13a.5.5 0 0 0 .9-.43 5.12 5.12 0 0 1 .2-5.63 5.03 5.03 0 0 1 7.38-.71L14.3 9H9.5a.5.5 0 0 0 0 1h6a.5.5 0 0 0 .5-.5z"/>';
-  I["arrow-redo-f"] = I["arrow-redo"];
-  I["flowchart"] = '<path d="M4.5 3A1.5 1.5 0 0 0 3 4.5v3C3 8.33 3.67 9 4.5 9h1v2.5c0 .83.67 1.5 1.5 1.5h4v1.5c0 .83.67 1.5 1.5 1.5h3c.83 0 1.5-.67 1.5-1.5v-3c0-.83-.67-1.5-1.5-1.5h-3c-.83 0-1.5.67-1.5 1.5V12H7a.5.5 0 0 1-.5-.5V9h1C8.33 9 9 8.33 9 7.5v-3C9 3.67 8.33 3 7.5 3zM4 4.5c0-.28.22-.5.5-.5h3c.28 0 .5.22.5.5v3a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5zm8 7c0-.28.22-.5.5-.5h3c.28 0 .5.22.5.5v3a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5z"/>';
-  I["flowchart-f"] = I["flowchart"];
-  I["globe-clock"] = '<path d="M10 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16m0 1a7 7 0 1 1 0 14 7 7 0 0 1 0-14m-.5 2.5a.5.5 0 0 1 1 0V10h3a.5.5 0 0 1 0 1H10a.5.5 0 0 1-.5-.5z"/>';
-  I["storage"] = '<path d="M4 5c0-1.66 2.69-3 6-3s6 1.34 6 3v10c0 1.66-2.69 3-6 3s-6-1.34-6-3zm1 0c0 .3.24.76 1.02 1.2C6.92 6.7 8.3 7 10 7s3.08-.31 3.98-.8C14.76 5.76 15 5.3 15 5s-.24-.76-1.02-1.2C13.08 3.3 11.7 3 10 3s-3.08.31-3.98.8C5.24 4.24 5 4.7 5 5m10 1.72C13.88 7.52 12.07 8 10 8s-3.88-.48-5-1.28V10c0 .3.24.76 1.02 1.2.9.5 2.28.8 3.98.8s3.08-.31 3.98-.8c.78-.44 1.02-.9 1.02-1.2zm0 5C13.88 12.52 12.07 13 10 13s-3.88-.48-5-1.28V15c0 .3.24.76 1.02 1.2.9.5 2.28.8 3.98.8s3.08-.31 3.98-.8c.78-.44 1.02-.9 1.02-1.2z"/>';
-  I["storage-f"] = I["storage"];
-
-  /* ---------------- Los permisos de este capítulo (06 · R1.4, R9.3; 17 · R1.2) ----------------
-     El kit no los conoce: el Vendedor no tiene ninguno; el Administrador tiene todos menos los dos del
-     Superadministrador (la clave de la IA y el certificado de ARCA), que se ven con el caso «Superadministrador». */
-  var SUPER = ["Cambiar la clave de la IA", "Cargar el certificado de ARCA"];
-  var SELLER_LACKS = ["Cambiar los ajustes", "Revisar las anomalías", "Dibujar procesos"];
-  function can(p) {
-    if (SUPER.indexOf(p) >= 0) return S["case"] === "super";
-    if (S.who === "seller" && SELLER_LACKS.indexOf(p) >= 0) return false;
-    return FB2.can(p);
-  }
-  var HOLDERS = { "Cambiar los ajustes": "Lucía Ferreyra (Administrador) y Héctor Bustos (Superadministrador)", "Revisar las anomalías": "Lucía Ferreyra (Administrador) y Héctor Bustos (Superadministrador)",
+  var can = FB2.can;
+  var HOLDERS = { "Cambiar los ajustes": FB2.PERMS.holders("Cambiar los ajustes"), "Revisar las anomalías": FB2.PERMS.holders("Revisar las anomalías"),
     "Cambiar la clave de la IA": "Héctor Bustos (Superadministrador)", "Cargar el certificado de ARCA": "Héctor Bustos (Superadministrador)", "Dibujar procesos": "Lucía Ferreyra (Administrador) y Héctor Bustos (Superadministrador)" };
 
   /* ---------------- Las anomalías: cuántas abiertas (R9.5) ---------------- */
@@ -323,10 +293,8 @@
   ];
   var ORIGIN = { dev: ["Escrito por un programador", "Programador", "wrench"], auto: ["Automático", "Automático", "flash"], ai: ["Generado por IA", "Con IA", "sparkle"] };
 
-  FB2.adm = { can: can, HOLDERS: HOLDERS, tabs: tabs, openCount: openCount, GROUPS: GROUPS, setting: setting, fmtVal: fmtVal, fmtNum: fmtNum, rangeText: rangeText, defText: defText, check: check, priceImpact: priceImpact, LOG: LOG,
+  FB2.adm = { HOLDERS: HOLDERS, tabs: tabs, openCount: openCount, GROUPS: GROUPS, setting: setting, fmtVal: fmtVal, fmtNum: fmtNum, rangeText: rangeText, defText: defText, check: check, priceImpact: priceImpact, LOG: LOG,
     CHAPTERS: CHAPTERS, chapterOf: chapterOf, ANOMALIES: ANOMALIES, FILES: FILES, STATUS: STATUS, STORE_MAX: STORE_MAX, AI: AI, MODELS: MODELS, usd: usd, READERS: READERS, ORIGIN: ORIGIN,
-    /* Un menú que esconde lo que no se puede usar con los permisos de este capítulo (el kit no los conoce) */
-    menu: function (anchor, items, o) { return FB2.menu(anchor, items.filter(function (it) { return !it.perm || can(it.perm); }).map(function (it) { var c = {}; for (var k in it) if (k !== "perm") c[k] = it[k]; return c; }), o); },
     /* Lo de arriba de Administración (R1.2): qué vale y, sin el permiso, quién lo tiene */
     permNote: function (perm, short) {
       return can(perm) ? "" : '<div class="msgbar warn">' + FB2.icon("lock-closed") + '<span class="grow">' + (short ? "Solo lectura: falta «" + esc(perm) + "»." : "<b>Podés ver, no cambiar.</b> Para cambiar hace falta «" + esc(perm) + "». Lo tienen " + esc(HOLDERS[perm]) + ".") + "</span></div>";
@@ -379,7 +347,7 @@
       })), { alignLeft: true });
     },
     chat: function (r) {
-      if (!A.can("Ver costos")) { FB2.toast("Lo conversado con la IA se ve con «Ver costos».", { kind: "warn" }); return; }
+      if (!FB2.can("Ver costos")) { FB2.toast("Lo conversado con la IA se ve con «Ver costos».", { kind: "warn" }); return; }
       FB2.sheet({ title: "Lo conversado · " + r.name, full: FB2.device === "phone", back: FB2.device === "phone",
         body: '<div class="rd-chat"><p class="hint">Por qué lee como lee. Queda guardado con el lector y en Quién hizo qué.</p>' + CHAT.map(function (m) {
           return '<div class="rd-m ' + m[0] + '">' + (m[0] === "sys" ? "" : "<b>" + (m[0] === "ai" ? "IA" : "Lucía Ferreyra") + "</b>") + "<span>" + esc(m[1]) + "</span></div>";

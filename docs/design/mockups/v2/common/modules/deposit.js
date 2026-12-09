@@ -1,19 +1,12 @@
 /* Versión 2 · Depósito, compras y conteos (bloque D: capítulos 09, 11 y 16). Los datos de ejemplo y las piezas que
    comparten las pantallas del bloque en los dos dispositivos. Se carga después de kit.js.
      window.DEP → FAULTY, TO_BUY, ORDERS, PURCHASES, DRAFTS, DEBT, PAYMENTS, SECTOR_STATS, HISTORY, REVIEW,
-                  sup(id), order(id), purchase(id), stateTag(estado), why(motivo), boxes(p, cant), perm(nombre)
-   Mientras las pantallas del bloque no estén en ../ready.js, este módulo las suma: así se navega entre ellas. */
+                  sup(id), order(id), purchase(id), stateTag(estado), why(motivo), boxes(p, cant)
+   Los permisos, con FB2.can (el kit los conoce todos). */
 (function () {
   "use strict";
   var D = window.D2, FB2 = window.FB2, icon = FB2.icon, esc = FB2.esc;
-  var MINE = ["stock", "faulty", "to-buy", "purchase-orders", "purchase-order", "receive", "receive-goods", "purchase",
-    "suppliers-debt", "supplier-account", "counts", "sectors", "count-review", "count-history"];
-  window.FB2_READY = window.FB2_READY || [];
-  MINE.forEach(function (id) { if (window.FB2_READY.indexOf(id) < 0) window.FB2_READY.push(id); });
 
-  /* Los permisos del bloque que el kit todavía no le saca al Vendedor (02 · R7.4: al instalar, todo va al Administrador) */
-  var EXTRA_LACKS = ["Anular compras", "Registrar pagos a proveedores", "Administrar proveedores"];
-  function perm(name) { return FB2.can(name) && !(FB2.S.who === "seller" && EXTRA_LACKS.indexOf(name) >= 0); }
   function sup(id) { return D.SUPPLIERS[id] || { id: id, name: "Sin proveedor", phone: "" }; }
   function P(id) { return D.product(id); }
 
@@ -191,16 +184,6 @@
   function initials(n) { return n.split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2); }
   function avatars(list) { return '<span class="dp-who">' + list.map(function (n) { return '<span class="avatar sm" title="' + esc(n) + '">' + initials(n) + "</span>"; }).join("") + "</span>"; }
 
-  /* Cuando la pestaña abierta está en «Más», «Más» toma su nombre y puede no entrar: se le acorta el nombre (00 · R1.11) */
-  function fitMore() {
-    var box = document.querySelector(".tabbar .tabs, .p-tabs .tabs"); if (!box || box.scrollWidth <= box.clientWidth + 2) return;
-    var more = box.querySelector(".tab.more[aria-selected=true]"), lbl = more && more.querySelector("span:not(.ic):not(.count)"); if (!lbl) return;
-    var over = box.scrollWidth - box.clientWidth + 4;
-    lbl.style.cssText = "max-width:" + Math.max(48, lbl.offsetWidth - over) + "px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
-    more.title = lbl.textContent;
-  }
-  setTimeout(fitMore, 0);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMore);
 
   /* ---------------- Una recepción en curso (11 · pantalla 5) ----------------
      receipt(caso, pedido) arma lo cargado: de la foto contra P-0147 (de arranque), de un pedido, de cero, a mano o
@@ -255,7 +238,7 @@
   }
 
   window.DEP = {
-    perm: perm, sup: sup, P: P, FAULTY: FAULTY, FAULTY_CLOSED: FAULTY_CLOSED, TO_BUY: TO_BUY, ORDERS: ORDERS, LATE_DAYS: LATE_DAYS, STATES: STATES,
+    sup: sup, P: P, FAULTY: FAULTY, FAULTY_CLOSED: FAULTY_CLOSED, TO_BUY: TO_BUY, ORDERS: ORDERS, LATE_DAYS: LATE_DAYS, STATES: STATES,
     PURCHASES: PURCHASES, DRAFTS: DRAFTS, DEBT: DEBT, INVOICES: INVOICES, PAID_INVOICES: PAID_INVOICES, PAYMENTS: PAYMENTS,
     SECTOR_STATS: SECTOR_STATS, NO_SECTOR: NO_SECTOR, OPEN_TOO_LONG: OPEN_TOO_LONG, HISTORY: HISTORY, REVIEW: REVIEW,
     order: function (id) { return ORDERS.filter(function (o) { return o.id === id; })[0]; },

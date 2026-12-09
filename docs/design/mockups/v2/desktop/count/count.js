@@ -12,7 +12,7 @@
   var C = new window.CountModel(S["case"], me);
   var F, q = "", cur = null, lastUnknown = null, scanning = false;
 
-  FB2.screen({
+  FB2.screen({ back: "counts",
     id: "count", part: "deposit", tab: "counts", title: "Contar " + C.sector.name, icon: "number-symbol",
     crumb: "Depósito › Conteos › " + C.sector.name, perm: "Contar stock", permWhat: "contar stock",
     sub: "Escaneá o buscá cada producto del estante y escribí cuántos hay. Mientras se cuenta no se ve el stock: se compara al cerrar.",

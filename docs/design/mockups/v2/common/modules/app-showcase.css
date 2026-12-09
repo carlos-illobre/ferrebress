@@ -1,0 +1,24 @@
+/* Versión 2 · las pantallas del marco (app-frame, app-notices, app-no-permission, device-link-indicator) */
+.as { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; height: 100%; min-height: 0; }
+.as-main { display: grid; align-content: start; gap: 14px; overflow: auto; min-height: 0; padding-bottom: 8px; }
+.as-side { display: grid; align-content: start; gap: 12px; overflow: auto; min-height: 0; }
+.as-intro { display: grid; gap: 4px; }
+.as-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.as-card { display: grid; gap: 8px; align-content: start; padding: 16px; }
+.as-card > .btn { justify-self: start; margin-top: 4px; }
+.as-h { display: flex; align-items: center; gap: 10px; }
+.as-h h3 { font-size: 15px; font-weight: 600; }
+.as-ic { width: 36px; height: 36px; border-radius: 10px; background: var(--brand-160); color: var(--brand-80); display: grid; place-items: center; flex: none; }
+.as-card p { font-size: 13px; line-height: 1.45; }
+.as-d { display: flex; gap: 10px; align-items: flex-start; min-width: 0; padding: 4px 0; }
+.as-d > span { display: grid; gap: 2px; }
+.as-d .hint { font-size: 12px; line-height: 1.4; }
+.as-d .ic { color: var(--brand-80); flex: none; }
+.as-chip { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--stroke-2); background: #fff; font-size: 13px; font-weight: 600; justify-self: start; white-space: nowrap; }
+.as-flash { animation: as-flash 1.5s ease; }
+@keyframes as-flash { 0%, 100% { opacity: 1; } 25%, 75% { opacity: .35; } 50% { opacity: 1; } }
+.reduce-motion .as-flash { animation: none; outline: 3px solid var(--brand-80); outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .as-flash { animation: none; outline: 3px solid var(--brand-80); outline-offset: -3px; } }
+.as-p { display: grid; gap: 12px; }
+.as-row { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; border-left: 0; border-right: 0; border-top: 0; }
+.as-row > .ic:first-child { color: var(--brand-80); }

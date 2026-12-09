@@ -6,7 +6,7 @@
   var Q = new URLSearchParams(location.search), C = S["case"] || "";
   var BY = { remito: "C-0313", cancelled: "C-0308", corrected: "C-0310", unsent: "C-0314", "": "C-0312" };
   var c = JSON.parse(JSON.stringify(DEP.purchase(Q.get("c") || BY[C] || "C-0312") || DEP.purchase("C-0312")));
-  var costs = FB2.can("Ver costos"), seeDebt = FB2.can("Ver la deuda con proveedores"), recv = DEP.perm("Recibir mercadería");
+  var costs = FB2.can("Ver costos"), seeDebt = FB2.can("Ver la deuda con proveedores"), recv = FB2.can("Recibir mercadería");
   var F, sup = DEP.sup(c.sid);
   FB2.screen({
     id: "purchase", part: "deposit", tab: "receive", icon: "receipt", title: c.id, back: "receive", noTabs: true, dock: recv && c.kind === "remito" && !c.cancelled,
@@ -14,7 +14,7 @@
     cases: [["remito", "Falta la factura"], ["cancelled", "Anulada"], ["corrected", "Corregida"], ["unsent", "Sin mandar"]],
     dots: function () {
       return [{ label: "Corregir", icon: "edit", net: true, perm: "Recibir mercadería", disabled: !!c.cancelled, why: c.cancelled ? "Está anulada" : "", act: function () { FB2.go("receive-goods", { "case": "correct", c: c.id }); } },
-        { label: "Anular…", icon: "dismiss-circle", danger: true, net: true, disabled: !!c.cancelled || !DEP.perm("Anular compras"), why: c.cancelled ? "Ya está anulada" : "Pide «Anular compras»", act: cancel }];
+        { label: "Anular…", icon: "dismiss-circle", danger: true, net: true, disabled: !!c.cancelled || !FB2.can("Anular compras"), why: c.cancelled ? "Ya está anulada" : "Pide «Anular compras»", act: cancel }];
     },
     render: function (fr) { F = fr; draw(); }
   });

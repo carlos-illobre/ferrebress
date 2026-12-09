@@ -1,6 +1,6 @@
 /* Versión 2 · Vender → Pedidos de clientes en la computadora */
-.co-kpis .rc-kpi { padding: 10px 16px; }
-.co-kpis .rc-kpi .v { font-size: 22px; line-height: 28px; }
+.co-kpis .kpi { padding: 10px 16px; }
+.co-kpis .kpi .v { font-size: 22px; line-height: 28px; }
 .co-grid { grid-template-columns: 52px minmax(0, 1fr) 76px 128px 80px; }
 .qt-n { display: grid; } .qt-n b { font-variant-numeric: tabular-nums; }
 .co-p { display: grid; gap: 2px; justify-items: start; font-size: 13px; }

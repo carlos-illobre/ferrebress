@@ -6,14 +6,8 @@
   "use strict";
   var S = FB2.S, DEV = FB2.device, icon = FB2.icon, esc = FB2.esc;
 
-  /* Las pantallas del bloque A ya se abren entre sí aunque todavía no estén en ready.js */
-  var MINE = ["users", "roles", "audit-log", "audit-tape", "device-settings", "tickets", "ticket", "all-tickets", "unreported-errors"].concat(DEV === "phone" ? ["install-prompt"] : []);
-  window.FB2_READY = window.FB2_READY || [];
-  MINE.forEach(function (id) { if (window.FB2_READY.indexOf(id) < 0) window.FB2_READY.push(id); });
 
-  /* Los permisos que el kit no le saca al Vendedor y que, por las reglas, no tiene (02 · R7.4, 12 · R1.3, 15 · R1.2) */
-  var SELLER_ALSO_LACKS = ["Ver quién hizo qué", "Atender mejoras y errores", "Trabajar sin conexión", "Administrar personas", "Cortar sesiones y huellas"];
-  function can(p) { if (S.who === "admin") return true; return FB2.can(p) && SELLER_ALSO_LACKS.indexOf(p) < 0; }
+  var can = FB2.can;   // todos los permisos están en el kit (02 · R7.1)
 
   /* ---------------- La hora, como la eligió la persona en Configuración (04 · R3) ---------------- */
   function hour12() { try { return localStorage.getItem("fb2-hour") === "12"; } catch (e) { return false; } }
@@ -60,68 +54,19 @@
     cs: [], jg: []
   };
 
-  /* ---------------- Los permisos (02 · R7.1), por grupo, con lo que deja hacer ---------------- */
-  var GROUPS = [
-    { id: "users", name: "Usuarios", icon: "people-team", desc: "Las personas, sus sesiones y los roles", perms: [
-      ["Ver las personas", "Abrir Usuarios: la lista y la tarjeta de cada persona, con sus sesiones y sus celulares", "people"],
-      ["Administrar personas", "Cambiar el nombre y el correo, borrar, dar de baja y de alta; autorizar, junto con «Administrar roles»", "person-add"],
-      ["Cortar sesiones y huellas", "Cerrar sesiones, quitar celulares con huella y «Se perdió un celular»", "phone-dismiss"],
-      ["Administrar roles", "Abrir Roles, armar los roles y darlos o sacarlos", "lock-closed"],
-      ["Ver quién hizo qué", "Ver todo lo que hizo cada persona, sin huecos", "history"]] },
-    { id: "sell", name: "Vender", icon: "cart", desc: "El mostrador, las ventas y las devoluciones", perms: [
-      ["Vender", "Armar una venta y cobrarla", "cart"], ["Poner precio a mano", "Cambiar el precio de un renglón al vender", "edit"],
-      ["Hacer descuentos sobre el tope", "Pasar el descuento que fija Administración", "tag"], ["Vender en cuenta corriente", "Cobrar a la cuenta de un cliente", "receipt-money"],
-      ["Vender sobre el límite", "Pasarse del límite de la cuenta de un cliente", "warning"], ["Ver las ventas del día", "Ver lo vendido hoy por todos", "receipt"],
-      ["Ver ventas de otros días", "Buscar ventas pasadas", "calendar"], ["Anular ventas del día", "Anular una venta de hoy", "dismiss-circle"],
-      ["Anular ventas de cualquier día", "Anular una venta pasada", "delete"], ["Registrar devoluciones", "Cambiar o devolver lo vendido", "arrow-undo"],
-      ["Aceptar cambios sin la venta", "Hacer un cambio sin encontrar la venta", "arrow-swap"], ["Ver lo que no se vendió", "Ver lo que no se pudo vender por falta", "arrow-trending-down"]] },
-    { id: "catalog", name: "Catálogo", icon: "tag-multiple", desc: "Productos, listas de precios y proveedores", perms: [
-      ["Ver costos", "Ver costos, márgenes y proveedores", "eye"], ["Administrar proveedores", "Cargar y cambiar proveedores", "building-retail"],
-      ["Cargar listas", "Subir y aplicar listas de precios", "text-bullet-list-square"], ["Cambiar márgenes", "Poner el margen de un producto", "calculator"],
-      ["Cambiar los datos de un producto", "Unidad, IVA, código, foto, mínimo", "box"], ["Unir productos", "Unir y separar duplicados", "merge"],
-      ["Chatear con la IA", "Preguntarle a la IA por una lista", "bot"]] },
-    { id: "deposit", name: "Depósito", icon: "box-multiple", desc: "El stock y los conteos", perms: [
-      ["Ajustar stock", "«Hay N» y «Sacar N»", "box-checkmark"], ["Contar stock", "Contar un sector y poner sectores", "number-symbol"]] },
-    { id: "buy", name: "Compras", icon: "shopping-bag", desc: "Pedidos, mercadería y pagos a proveedores", perms: [
-      ["Encargar compras", "Armar pedidos a proveedores", "clipboard-text-ltr"], ["Recibir mercadería", "Recibir lo que llega", "vehicle-truck"],
-      ["Anular compras", "Anular una compra cargada", "dismiss-circle"], ["Registrar pagos a proveedores", "Anotar lo que se le paga a un proveedor", "money-hand"],
-      ["Ver la deuda con proveedores", "Ver cuánto se le debe a cada proveedor", "wallet"]] },
-    { id: "customers", name: "Clientes", icon: "people", desc: "Las cuentas de los clientes", perms: [
-      ["Ver clientes", "Ver la lista y la ficha de los clientes", "people"], ["Administrar clientes", "Dar de alta y cambiar clientes", "person-add"],
-      ["Cobrar cuentas corrientes", "Cobrar lo que debe un cliente", "receipt-money"], ["Devolver saldo a favor", "Devolver plata a un cliente", "arrow-undo"]] },
-    { id: "cash", name: "Caja", icon: "money", desc: "La caja y sus cierres", perms: [
-      ["Cerrar la caja", "Contar y cerrar la caja", "drawer"], ["Mover dinero de la caja", "Retiros, gastos e ingresos", "money-hand"],
-      ["Ver los cierres de caja", "Ver los cierres pasados", "history"], ["Ajustar la caja", "Anotar un ajuste de caja", "edit"]] },
-    { id: "business", name: "Negocio", icon: "data-trending", desc: "Cómo va el negocio", perms: [
-      ["Ver cómo va el negocio", "Ver ventas, compras e inventario", "data-trending"], ["Ver la ganancia", "Ver la ganancia en todas partes", "savings"],
-      ["Cargar gastos", "Anotar los gastos del negocio", "wallet"]] },
-    { id: "tickets", name: "Mejoras y errores", icon: "person-feedback", desc: "Los avisos de todos", perms: [
-      ["Atender mejoras y errores", "Ver todos los avisos, contestarlos y cambiarles el estado", "person-feedback"]] },
-    { id: "processes", name: "Procesos", icon: "flash", desc: "Los pasos guardados", perms: [
-      ["Ver procesos", "Ver y seguir los procesos", "flash"], ["Dibujar procesos", "Armar y cambiar procesos", "edit"]] },
-    { id: "offline", name: "Sin conexión", icon: "cloud-off", desc: "Seguir atendiendo sin internet", perms: [
-      ["Trabajar sin conexión", "Vender, cobrar y contar sin internet", "cloud-off"]] },
-    { id: "admin", name: "Administración", icon: "toolbox", desc: "Los ajustes para todos", perms: [
-      ["Cambiar los ajustes", "Los ajustes de Administración", "settings"], ["Revisar las anomalías", "Aceptar o rechazar lo que no pasó", "warning"],
-      ["Cambiar la clave de la IA", "La clave de la IA. Solo el Superadministrador", "key"], ["Cargar el certificado de ARCA", "El CUIT y el certificado para facturar. Solo el Superadministrador", "shield-keyhole"]] }
-  ];
-  var SUPER_ONLY = ["Cambiar la clave de la IA", "Cargar el certificado de ARCA"];
-  var INCLUDES = {
-    "Administrar personas": ["Ver las personas"], "Cortar sesiones y huellas": ["Ver las personas"], "Administrar roles": ["Ver las personas"],
-    "Ver quién hizo qué": ["Ver las personas", "Ver costos"], "Ver la ganancia": ["Ver cómo va el negocio", "Ver costos", "Ver la deuda con proveedores"],
-    "Ajustar la caja": ["Ver los cierres de caja"], "Vender sobre el límite": ["Vender en cuenta corriente"], "Registrar pagos a proveedores": ["Ver la deuda con proveedores"]
-  };
+  /* ---------------- Los permisos (02 · R7.1): los del kit, por grupo, con lo que deja hacer ---------------- */
+  var GROUPS = FB2.PERMS.groups, SUPER_ONLY = FB2.PERMS.superOnly, INCLUDES = FB2.PERMS.includes;
   var ALL = []; GROUPS.forEach(function (g) { g.perms.forEach(function (p) { ALL.push(p[0]); }); });
   function permIcon(name) { var r = "circle"; GROUPS.forEach(function (g) { g.perms.forEach(function (p) { if (p[0] === name) r = p[2]; }); }); return r; }
   function permDesc(name) { var r = ""; GROUPS.forEach(function (g) { g.perms.forEach(function (p) { if (p[0] === name) r = p[1]; }); }); return r; }
 
   /* ---------------- Los roles (02 · R7.3, R7.4) ---------------- */
   var ROLES = [
-    { id: "super", name: "Superadministrador", icon: "shield-keyhole", desc: "El dueño: todo, también la clave de la IA y el certificado de ARCA.", perms: ALL.slice(), fixed: true },
-    { id: "admin", name: "Administrador", icon: "toolbox", desc: "Maneja el negocio entero, salvo la clave de la IA y el certificado de ARCA.", perms: ALL.filter(function (p) { return SUPER_ONLY.indexOf(p) < 0; }), keep: true },
-    { id: "seller", name: "Vendedor", icon: "cart", desc: "Atiende el mostrador y cobra; no ve costos.", perms: ["Vender", "Vender en cuenta corriente", "Registrar devoluciones", "Ver clientes", "Cobrar cuentas corrientes", "Cerrar la caja", "Mover dinero de la caja", "Contar stock", "Recibir mercadería", "Ver procesos"] },
-    { id: "deposit", name: "Depósito", icon: "box-multiple", desc: "Recibe la mercadería, cuenta y acomoda el stock.", perms: ["Ajustar stock", "Contar stock", "Recibir mercadería", "Encargar compras", "Ver procesos", "Trabajar sin conexión"] },
-    { id: "manager", name: "Encargado de turno", icon: "people", desc: "Abre y cierra el local; ve las ventas y la caja del día.", perms: ["Vender", "Poner precio a mano", "Hacer descuentos sobre el tope", "Ver las ventas del día", "Anular ventas del día", "Registrar devoluciones", "Cerrar la caja", "Mover dinero de la caja", "Ver los cierres de caja", "Ver clientes"] }
+    { id: "super", name: "Superadministrador", icon: "shield-keyhole", desc: "El dueño: todo, también la clave de la IA y el certificado de ARCA.", short: "Todo", perms: ALL.slice(), fixed: true },
+    { id: "admin", name: "Administrador", icon: "toolbox", desc: "Maneja el negocio entero, salvo la clave de la IA y el certificado de ARCA.", short: "Todo, menos IA y ARCA", perms: ALL.filter(function (p) { return SUPER_ONLY.indexOf(p) < 0; }), keep: true },
+    { id: "seller", name: "Vendedor", icon: "cart", desc: "Atiende el mostrador y cobra; no ve costos.", short: "Mostrador y caja", perms: FB2.PERMS.roles.seller.slice() },
+    { id: "deposit", name: "Depósito", icon: "box-multiple", desc: "Recibe la mercadería, cuenta y acomoda el stock.", short: "Mercadería y stock", perms: ["Ajustar stock", "Contar stock", "Recibir mercadería", "Encargar compras", "Ver procesos", "Trabajar sin conexión"] },
+    { id: "manager", name: "Encargado de turno", icon: "people", desc: "Abre y cierra el local; ve las ventas y la caja del día.", short: "Ventas y caja del día", perms: ["Vender", "Poner precio a mano", "Hacer descuentos sobre el tope", "Ver las ventas del día", "Anular ventas del día", "Registrar devoluciones", "Cerrar la caja", "Mover dinero de la caja", "Ver los cierres de caja", "Ver clientes"] }
   ];
   var ROLE = {}; ROLES.forEach(function (r) { ROLE[r.id] = r; });
   function holders(roleId, withInactive) { return PEOPLE.filter(function (p) { return p.roles.indexOf(roleId) >= 0 && (withInactive || !p.inactive); }); }

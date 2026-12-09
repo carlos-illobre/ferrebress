@@ -29,7 +29,7 @@
     var prods = D.PRODUCTS.filter(function (p) { return p.sector === id; }).sort(function (a, b) { return a.desc.localeCompare(b.desc); });
     var L = FB2.sheet({ title: s.name, full: true, back: true, headExtra: can ? '<button class="btn subtle icon" data-a="dots" aria-label="Más">' + icon("more-horizontal") + "</button>" : "",
       body: '<div class="dp-pband"><span class="t2">' + st.n + " productos</span><b>" + (st.open ? "Abierto: " + st.open.done + " de " + st.open.of : st.last ? "Contado el " + st.last : "Nunca se contó") + "</b></div>" +
-        '<div class="p-list">' + prods.map(function (p, k) { var abc = "ABC"[k % 3]; return '<div class="p-row"><span class="grow"><span class="t1">' + esc(p.desc) + '</span><span class="t2">' + esc(p.code || "") + " · " + (st.last || "nunca") + '</span></span><span class="tag ' + (abc === "A" ? "bad" : abc === "B" ? "warn" : "") + '">' + abc + "</span></div>"; }).join("") + "</div>",
+        '<div class="p-list">' + prods.map(function (p, k) { var abc = D.abc(p.id) || "C"; return '<div class="p-row"><span class="grow"><span class="t1">' + esc(p.desc) + '</span><span class="t2">' + esc(p.code || "") + " · " + (st.last || "nunca") + '</span></span><span class="tag ' + (abc === "A" ? "bad" : abc === "B" ? "warn" : "") + '">' + abc + "</span></div>"; }).join("") + "</div>",
       foot: can ? '<button class="btn touch primary" data-a="count" style="width:100%">' + icon("number-symbol", "ic-24") + (st.open ? "Retomar" : "Contar") + "</button>" : "" });
     var c = L.el.querySelector("[data-a=count]"); if (c) c.onclick = function () { FB2.go("count"); };
     var d = L.el.querySelector("[data-a=dots]"); if (d) d.onclick = function () {

@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var D = window.D2, DEP = window.DEP, icon = FB2.icon, esc = FB2.esc, S = FB2.S;
-  var recv = DEP.perm("Recibir mercadería");
+  var recv = FB2.can("Recibir mercadería");
   var F, q = "", empty = S["case"] === "empty", drafts = empty ? [] : DEP.DRAFTS.slice(), waiting = empty ? [] : DEP.ORDERS.filter(DEP.waiting), done = empty ? [] : DEP.PURCHASES;
   FB2.screen({
     id: "receive", part: "deposit", tab: "receive", title: "Recibir", icon: "vehicle-truck", dock: recv,

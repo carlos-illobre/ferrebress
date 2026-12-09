@@ -18,7 +18,7 @@
     render: function (f) { F = f; build(); }
   });
   function build() {
-    F.page.innerHTML = (FB2.offline() ? '<div class="msgbar warn">' + icon("wifi-off") + '<span class="grow">Necesita conexión · ' + at + "</span></div>" : "") + '<div class="rc-chips hidden-scroll ns-per"></div><div class="ns-list' + (FB2.offline() ? " net-gray" : "") + '"></div>';
+    F.page.innerHTML = (FB2.offline() ? '<div class="msgbar warn">' + icon("wifi-off") + '<span class="grow">Necesita conexión · ' + at + "</span></div>" : "") + '<div class="fchips inset hidden-scroll ns-per"></div><div class="ns-list' + (FB2.offline() ? " net-gray" : "") + '"></div>';
     draw();
     if (C === "open") setTimeout(function () { open(groups[0]); }, 150);
   }
@@ -26,7 +26,7 @@
   function units(t) { return t.reduce(function (a, x) { return a + x.q; }, 0); }
   function draw() {
     var ch = F.page.querySelector(".ns-per");
-    ch.innerHTML = ["today", "week", "month"].concat(per === "range" ? ["range"] : []).map(function (k) { return '<button class="rc-chip" data-p="' + k + '" aria-pressed="' + (per === k) + '">' + PER[k][0] + "</button>"; }).join("") + (why ? '<button class="rc-chip" aria-pressed="true" data-w>' + DE.REASONS[why] + icon("dismiss", "ic-16") + "</button>" : "");
+    ch.innerHTML = ["today", "week", "month"].concat(per === "range" ? ["range"] : []).map(function (k) { return '<button class="fchip" data-p="' + k + '" aria-pressed="' + (per === k) + '">' + PER[k][0] + "</button>"; }).join("") + (why ? '<button class="fchip" aria-pressed="true" data-w>' + DE.REASONS[why] + icon("dismiss", "ic-16") + "</button>" : "");
     FB2.iconize(ch);
     FB2.$$("[data-p]", ch).forEach(function (b) { b.onclick = function () { per = b.dataset.p; draw(); }; });
     var wb = ch.querySelector("[data-w]"); if (wb) wb.onclick = function () { why = ""; draw(); };
@@ -47,7 +47,7 @@
     l.el.classList.add("rc-sheet");
     var last = (t.filter(function (x) { return x.price; })[0] || {}).price;
     l.body.innerHTML = '<div class="rc-hero"><h2>' + esc(g.name) + '</h2><div class="tags">' + (g.toBuy ? '<span class="tag info">' + icon("cart") + "En para comprar</span>" : "") + (g.inCat ? "" : '<span class="tag">' + icon("note") + "No está en el catálogo</span>") + "</div></div>" +
-      '<div class="rc-kpis" style="--n:3"><div class="rc-kpi"><span class="k">Veces</span><span class="v">' + t.length + '</span></div><div class="rc-kpi"><span class="k">Unidades</span><span class="v">' + units(t) + '</span></div><div class="rc-kpi"><span class="k">Último</span><span class="v money" style="font-size:16px">' + (last ? money(last) : "—") + "</span></div></div>" +
+      '<div class="kpis" style="--n:3"><div class="kpi"><span class="kpi-l">Veces</span><span class="kpi-v">' + t.length + '</span></div><div class="kpi"><span class="kpi-l">Unidades</span><span class="kpi-v">' + units(t) + '</span></div><div class="kpi"><span class="kpi-l">Último</span><span class="v money" style="font-size:16px">' + (last ? money(last) : "—") + "</span></div></div>" +
       '<div class="rc-lines">' + t.map(function (x) { return '<div><span class="d"><b>' + x.when + '</b><span class="hint">' + esc(x.who) + " · " + (x.why === "none" ? "Sin motivo" : DE.REASONS[x.why]) + '</span></span><b class="money">' + FB2.qty(x.q, g.unit) + (x.price ? '<span class="hint" style="display:block;font-weight:400">' + money(x.price) + "</span>" : "") + "</b></div>"; }).join("") + "</div>";
     FB2.iconize(l.body); FB2.iconize(l.el);
     var b;

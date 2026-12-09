@@ -3,7 +3,7 @@
    y abajo el botón que dice lo que va a pasar. Parámetro ?list= como en la computadora. */
 (function () {
   "use strict";
-  var PL = window.PL, C = PL.C, icon = FB2.icon, esc = FB2.esc, S = FB2.S, P = PL.P;
+  var PL = window.PL, C = PL.C, icon = FB2.icon, esc = FB2.esc, S = FB2.S;
   var listId = new URLSearchParams(location.search).get("list") || ({ older: "bul-1020", newreader: "pin-1206", usd: "imp-1207", norate: "imp-1207" }[S["case"]]) || "bul-1205";
   var R = PL.review(listId), L = R.L, sup = R.sup, F, filt = "", shownN = 15, applied = S["case"] === "applied", failed = S["case"] === "fail", applying = false;
   var NAMES = { "new": "Nuevos", changed: "Cambian", same: "Igual", gone: "Ya no vienen", skipped: "Salteadas" };
@@ -12,9 +12,9 @@
     id: "price-list-review", part: "catalog", tab: "price-lists", title: "Ver qué cambia", icon: "eye", perm: "Ver costos", permWhat: "ver qué cambia una lista", back: function () { FB2.go("price-lists"); }, noTabs: true, dock: true,
     cases: [["older", "Más vieja que la aplicada"], ["newreader", "Lector nuevo, con ofertas"], ["usd", "En dólares"], ["norate", "Sin cotización"], ["many-gone", "Da de baja más del 50 %"], ["applied", "Aplicada"], ["fail", "No se pudo aplicar"]],
     dots: function () {
-      return [{ label: "Descartar la lista", icon: "delete", net: true, disabled: !P.load || applied, why: "Con «Cargar listas»", act: discard },
+      return [{ label: "Descartar la lista", icon: "delete", net: true, disabled: !FB2.can("Cargar listas") || applied, why: "Con «Cargar listas»", act: discard },
         { label: L.kept ? "Bajar el archivo original" : "Ya no se guarda el archivo", icon: "arrow-download", disabled: !L.kept, act: function () { FB2.toast("Se bajó el archivo.", { icon: "arrow-download" }); } }]
-        .concat(L.generated ? [{ label: "Decile a la IA qué leyó mal", icon: "sparkle", net: true, disabled: !P.chat, why: "Con «Chatear con la IA»", act: fix }] : []);
+        .concat(L.generated ? [{ label: "Decile a la IA qué leyó mal", icon: "sparkle", net: true, disabled: !FB2.can("Chatear con la IA"), why: "Con «Chatear con la IA»", act: fix }] : []);
     },
     render: function (f) { F = f; draw(); drawDock(); }
   });
@@ -26,7 +26,7 @@
   function drawDock() {
     var d = F.dock; if (!d) return;
     var norate = R.cur === "USD" && PL.noRate();
-    if (!P.load) d.innerHTML = '<span class="hint" style="text-align:center">La aplica quien tiene «Cargar listas»</span>';
+    if (!FB2.can("Cargar listas")) d.innerHTML = '<span class="hint" style="text-align:center">La aplica quien tiene «Cargar listas»</span>';
     else if (applied) d.innerHTML = '<button class="btn touch" data-go="price-lists">Volver a Listas</button>';
     else if (norate) d.innerHTML = '<button class="btn touch primary" data-go="administration"' + (FB2.can("Cambiar los ajustes") ? "" : " disabled") + ">" + icon("money") + "Cargar la cotización del dólar</button>";
     else d.innerHTML = '<button class="btn touch primary" data-a="apply" data-net' + (L.older ? " disabled" : "") + ">" + icon("checkmark") + esc(label()) + "</button>";
@@ -40,7 +40,7 @@
     if (L.older) html += '<div class="msgbar bad">' + icon("calendar") + '<span class="grow">No se aplica: es más vieja que la del ' + C.short(sup.last.date) + ".</span></div>";
     if (R.cur === "USD" && PL.noRate()) html += '<div class="msgbar warn">' + icon("money") + '<span class="grow"><b>Falta cargar la cotización del dólar.</b></span></div>';
     if (R.manyGone) html += '<div class="msgbar warn">' + icon("warning") + '<span class="grow">Da de baja <b>' + PL.thousands(c.gone) + " de " + PL.thousands(R.total) + "</b>: ¿es completa de verdad?</span></div>";
-    if (L.newReader) html += '<div class="msgbar warn">' + icon("sparkle") + '<span class="grow"><b>Lector nuevo: revisala.</b></span>' + (P.chat ? '<button class="btn" data-a="fix">Decile a la IA</button>' : "") + "</div>";
+    if (L.newReader) html += '<div class="msgbar warn">' + icon("sparkle") + '<span class="grow"><b>Lector nuevo: revisala.</b></span>' + (FB2.can("Chatear con la IA") ? '<button class="btn" data-a="fix">Decile a la IA</button>' : "") + "</div>";
     if (L.offers) html += '<div class="msgbar">' + icon("tag") + '<span class="grow">' + L.offers.n + " en oferta, " + L.offers.pct + " % hasta el " + L.offers.until + ".</span></div>";
     html += '<div class="pr-tiles">' + ["new", "changed", "same", "gone", "skipped"].map(function (k) { return '<button class="pr-tile ' + k + '" data-f="' + k + '" aria-pressed="' + (filt === k) + '"' + (c[k] ? "" : " disabled") + '><span class="k">' + PL.thousands(c[k]) + "</span><span>" + NAMES[k] + "</span></button>"; }).join("") + "</div>";
     if (filt === "skipped") html += '<div class="p-list">' + R.skipped.map(function (s) { return '<div class="p-row"><div class="grow"><div class="t2">Fila ' + s.row + "</div><div>" + esc(s.text) + '</div><div class="pr-why">' + icon("warning", "ic-16") + esc(s.why) + "</div></div></div>"; }).join("") + "</div>";

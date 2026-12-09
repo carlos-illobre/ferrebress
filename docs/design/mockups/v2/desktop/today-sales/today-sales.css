@@ -1,6 +1,6 @@
 /* Versión 2 · Vender → Ventas del día en la computadora */
-.ts-kpis .rc-kpi { padding: 10px 14px; }
-.ts-kpis .rc-kpi .v { font-size: 22px; line-height: 28px; }
+.ts-kpis .kpi { padding: 10px 14px; }
+.ts-kpis .kpi .v { font-size: 22px; line-height: 28px; }
 .ts-apart { gap: 2px; background: var(--surface-2); box-shadow: none; border: 1px solid var(--stroke-2); }
 .ts-ap { display: flex; justify-content: space-between; font-size: 12px; color: var(--fg-3); line-height: 18px; }
 .ts-ap b { color: var(--fg-1); }

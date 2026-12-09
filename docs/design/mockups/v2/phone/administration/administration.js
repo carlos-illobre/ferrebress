@@ -43,7 +43,7 @@
     l.el.classList.add("pa-sheet");
     function draw() {
       var st = l.body.scrollTop;
-      l.body.innerHTML = (A.can("Cambiar los ajustes") ? "" : A.permNote("Cambiar los ajustes", true)) + '<div class="p-list">' + g.items.map(rowHtml).join("") + "</div>";
+      l.body.innerHTML = (FB2.can("Cambiar los ajustes") ? "" : A.permNote("Cambiar los ajustes", true)) + '<div class="p-list">' + g.items.map(rowHtml).join("") + "</div>";
       FB2.iconize(l.body); l.body.scrollTop = st;
       FB2.$$(".pa-row", l.body).forEach(function (r) { A.wire(r, A.setting(r.dataset.id), { redraw: draw, findRow: function (i) { return l.body.querySelector('[data-id="' + i + '"]'); }, group: function (x) { l.close(true); openGroup(x); }, onSaved: function () { build(); } }); });
       FB2.$$(".p-list:empty", l.body).forEach(function (x) { x.remove(); });

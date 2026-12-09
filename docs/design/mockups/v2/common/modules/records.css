@@ -10,11 +10,8 @@
 .rc-list { display: flex; flex-direction: column; min-height: 0; overflow: hidden; flex: 1; }
 .rc-top { display: flex; gap: 8px; padding: 12px 12px 8px; align-items: center; }
 .rc-top .input { flex: 1; }
-.rc-chips { display: flex; gap: 6px; padding: 0 12px 10px; flex-wrap: wrap; align-items: center; }
-.rc-chip { display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--stroke-1); background: #fff; font-weight: 600; font-size: 13px; color: var(--fg-2); white-space: nowrap; flex: none; }
-.rc-chip:hover { background: var(--surface-hover); }
-.rc-chip[aria-pressed="true"] { background: var(--brand-160); border-color: var(--brand-140); color: var(--brand-70); }
-.rc-chip .n { font-weight: 700; color: var(--fg-3); } .rc-chip[aria-pressed="true"] .n { color: var(--brand-70); }
+
+ 
 .rc-sum { padding: 6px 16px 8px; font-size: 13px; color: var(--fg-2); border-bottom: 1px solid var(--stroke-2); display: flex; gap: 8px; align-items: center; }
 .rc-sum .grow { flex: 1; }
 .rc-rows { flex: 1; overflow: auto; }
@@ -62,15 +59,11 @@
 .rc-tl .hint { display: block; }
 
 /* Los números de arriba (que filtran al tocarlos) */
-.rc-kpis { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 16px; }
-.rc-kpi { display: grid; gap: 2px; text-align: left; padding: 12px 16px; border: 1px solid transparent; font: inherit; color: inherit; background: var(--surface); border-radius: var(--r-l); box-shadow: var(--sh-4); position: relative; }
-button.rc-kpi { cursor: pointer; } button.rc-kpi:hover { box-shadow: var(--sh-8); }
-.rc-kpi[aria-pressed="true"] { border-color: var(--brand-80); background: var(--brand-170); }
-.rc-kpi .k { font-size: 13px; font-weight: 600; color: var(--fg-3); display: flex; align-items: center; gap: 6px; }
-.rc-kpi .v { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-.rc-kpi .s { font-size: 12px; color: var(--fg-3); }
-.rc-kpi.bad .v { color: var(--bad-fg); } .rc-kpi.ok .v { color: var(--ok-fg); } .rc-kpi.warn .v { color: var(--warn-fg); }
-.rc-kpi .check { position: absolute; top: 10px; right: 10px; color: var(--brand-80); }
+
+ 
+
+  
+
 .rc-strip { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 13px; }
 .rc-pay { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--surface-3); border: 1px solid var(--stroke-3); font-weight: 600; }
 .rc-pay .ic { width: 16px; height: 16px; color: var(--fg-3); }
@@ -86,18 +79,11 @@ button.rc-kpi { cursor: pointer; } button.rc-kpi:hover { box-shadow: var(--sh-8)
 .aging b { font-size: 15px; }
 
 /* Lo que se abre encima: pasos */
-.re-steps { display: grid; gap: 16px; }
-.re-step { display: grid; gap: 10px; }
-.re-step > h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
-.re-step > h3 .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-80); color: #fff; font-size: 12px; flex: none; }
-.re-step.off > h3 .n { background: var(--stroke-1); }
+
 .re-ln { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--stroke-2); border-radius: 8px; }
 .re-ln.on { border-color: var(--brand-140); background: var(--brand-170); }
 .re-ln .d { min-width: 0; } .re-ln .d b { display: block; font-weight: 600; } .re-ln .d .hint { display: block; }
-.re-qty { display: inline-flex; align-items: center; border: 1px solid var(--stroke-1); border-radius: 6px; overflow: hidden; background: #fff; }
-.re-qty button { width: 30px; height: 30px; border: 0; background: transparent; display: grid; place-items: center; }
-.re-qty button:hover { background: var(--surface-hover); }
-.re-qty > span { min-width: 44px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
 .re-sum { display: grid; border-radius: 10px; overflow: hidden; border: 1px solid var(--stroke-2); }
 .re-sum > div { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--stroke-3); }
 .re-sum > div:last-child { border: 0; background: var(--brand-170); font-weight: 700; font-size: 15px; }
@@ -129,13 +115,9 @@ button.rc-kpi { cursor: pointer; } button.rc-kpi:hover { box-shadow: var(--sh-8)
 /* ---------------- El celular ---------------- */
 html[data-device="phone"] .rc-find { display: flex; gap: 8px; }
 html[data-device="phone"] .rc-find .input { flex: 1; }
-html[data-device="phone"] .rc-chips { padding: 2px 0; flex-wrap: nowrap; overflow-x: auto; flex: none; }
-html[data-device="phone"] .rc-kpis, html[data-device="phone"] .rc-find { flex: none; }
-html[data-device="phone"] .rc-chip { height: 34px; }
-html[data-device="phone"] .rc-kpis { gap: 8px; }
-html[data-device="phone"] .rc-kpi { padding: 10px 12px; border-radius: 12px; box-shadow: var(--sh-2); }
-html[data-device="phone"] .rc-kpi .v { font-size: 20px; line-height: 26px; }
-html[data-device="phone"] .rc-kpi .k { font-size: 12px; }
+
+html[data-device="phone"] .rc-find { flex: none; }
+
 html[data-device="phone"] .p-row .amt { display: grid; justify-items: end; gap: 2px; flex: none; }
 html[data-device="phone"] .p-row .amt .t2 { font-size: 12px; }
 html[data-device="phone"] .p-row.dim { opacity: .6; }
@@ -156,11 +138,11 @@ html[data-device="phone"] .rc-tl > div { font-size: 14px; }
 html[data-device="phone"] .mg-two { grid-template-columns: 1fr; }
 html[data-device="phone"] .re-ln { grid-template-columns: minmax(0, 1fr) auto; }
 html[data-device="phone"] .re-ln .money { grid-column: 1; }
-html[data-device="phone"] .re-qty button { width: 40px; height: 40px; }
+
 html[data-device="phone"] .re-opt { min-height: 56px; }
 html[data-device="phone"] .p-tabs-in { display: flex; gap: 6px; overflow-x: auto; }
 .rc-tl .t2 { display: block; }
-html[data-device="phone"] .rc-kpi .s { font-size: 11px; line-height: 14px; }
+
 html[data-device="phone"] .rc-sheet .input input { min-width: 0; width: 100%; }
 
 /* ---------------- La ficha del cliente (customer-file.js), en los dos dispositivos ---------------- */

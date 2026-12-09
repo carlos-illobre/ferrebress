@@ -24,6 +24,7 @@
     FB2.$("[data-a=scan]").onclick = function () { FB2.scanner({ purpose: "Productos", onRead: function (c) { var p = D.BARCODES[c]; if (p) openCard(p.id); else FB2.toast("Ningún producto tiene " + c, { kind: "warn" }); } }); };
     draw();
     if (S["case"] === "selected") openCard("plugs"); if (S["case"] === "offer") openCard("paint");
+    var askP = new URLSearchParams(location.search).get("p"); if (askP && D.product(askP)) openCard(askP);   // ?p=<id> abre esa ficha
   }
   function toggle(k) { filt[k] = !filt[k]; if (k === "noPrice" && filt.noPrice) filt.gone = false; if (k === "gone" && filt.gone) filt.noPrice = false; draw(); }
   function draw() {
@@ -53,7 +54,7 @@
         '<div class="pp-price"><span class="t2">Precio</span><b class="money">' + (p.p != null ? money(p.p) : "sin precio") + "</b>" + (costs && p.m != null ? '<span class="t2">' + p.m + " % · costo " + money(p.c) + "</span>" : "") + "</div>";
       if (margins && !p.kind) html += '<div class="pp-quick hidden-scroll">' + D.QUICK.map(function (m) { var pr = p.c != null ? D.calc(p, m).price : null; return '<button class="pr-m" data-m="' + m + '" aria-pressed="' + (p.m === m) + '"><b>' + m + ' %</b><span class="money">' + (pr ? money(pr) : "—") + "</span></button>"; }).join("") + '<button class="pr-m" data-a="other"><b>Otro</b><span class="money">%</span></button></div>';
       if (c) html += '<details class="pp-how"><summary>' + icon("calculator") + "<span>Así se calcula</span>" + icon("chevron-down", "ic-16") + '</summary><div class="pr-calc"><div><span>Costo</span><span></span><b>' + D.cents(c.cost) + "</b></div><div><span>× margen " + c.margin + ' %</span><span></span><b>' + D.cents(c.withM) + "</b></div><div><span>× IVA " + c.vat + ' %</span><span></span><b>' + D.cents(c.withVat) + '</b></div><div><span>+ redondeo</span><span></span><b>' + D.cents(c.rounding) + '</b></div><div class="tot"><span>Precio</span><span></span><b>' + money(c.price) + "</b></div></div></details>";
-      if (!p.kind) html += '<div class="pp-grid">' + [["Stock", p.stock == null ? "Sin contar" : FB2.qty(p.stock, p.unit)], ["Sector", p.sector ? D.sector(p.sector).name : "Sin sector"], ["Mínimo", p.min ? FB2.qty(p.min, p.unit) : "—"], ["Viene de a", p.pack ? p.pack + " un." : "—"]].map(function (x) { return '<div><span class="t2">' + x[0] + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("") + "</div>";
+      if (!p.kind) html += '<div class="pp-grid">' + [["Stock", p.stock == null ? "Sin contar" : FB2.qty(p.stock, p.unit)], ["Sector", p.sector ? D.sector(p.sector).name : "Sin sector"], ["Mínimo", p.min ? FB2.qty(p.min, p.unit) : "—"], ["Viene de a", p.pack ? p.pack + " un." : "—"]].concat(D.abc(p.id) ? [["Letra para contar", D.abc(p.id) + " · " + D.ABC_EVERY[D.abc(p.id)]]] : []).map(function (x) { return '<div><span class="t2">' + x[0] + "</span><b>" + esc(x[1]) + "</b></div>"; }).join("") + "</div>";
       if (costs && (p.s || []).length) html += '<div class="p-section">Proveedores</div><div class="p-list">' + p.s.map(function (s) { var Sx = D.SUPPLIERS[s.sid]; return '<div class="p-row">' + icon(s.inUse ? "checkmark-circle-f" : "circle") + '<span class="grow"><span class="t1">' + esc(Sx.name) + '</span><span class="t2">Lista ' + Sx.list + (s.manual ? " · a mano" : "") + '</span></span><b class="money">' + money(s.cost) + "</b></div>"; }).join("") + "</div>";
       l.body.innerHTML = html; FB2.iconize(l.body);
       FB2.$$("[data-m]", l.body).forEach(function (b) { b.onclick = function () { var old = p.m, oldP = p.p; p.m = +b.dataset.m; p.p = D.calc(p, p.m).price; render(); draw(); FB2.toast("Margen " + p.m + " %", { undo: function () { p.m = old; p.p = oldP; render(); draw(); } }); }; });
@@ -64,11 +65,15 @@
       { label: "Elegir de la galería", icon: "image", perm: "Cambiar los datos de un producto", act: function () {} },
       { label: "Código de barras", icon: "barcode-scanner", perm: "Cambiar los datos de un producto", act: function () { FB2.scanner({ onRead: function (c) { FB2.toast("Código " + c + " cargado", { undo: function () {} }); } }); } },
       { label: "Unidad e IVA", icon: "receipt", perm: "Cambiar los datos de un producto", act: function () {} },
-      { label: "Hay N / Sacar N", icon: "add-circle", perm: "Ajustar stock", net: true, act: function () {} },
+      { label: "Hay N", icon: "add-circle", perm: "Ajustar stock", net: true, act: function () { adjust("have"); } },
+      { label: "Sacar N", icon: "subtract-circle", perm: "Ajustar stock", net: true, act: function () { adjust("take"); } },
+      { label: "Historia del stock", icon: "history", act: function () { FB2.openStockHistory(p); } },
       { label: "Mínimo y «Viene de a N»", icon: "box-checkmark", perm: "Cambiar los datos de un producto", net: true, act: function () {} },
       { label: "Sector", icon: "location", perm: "Contar stock", net: true, act: function () {} },
       { label: "Sacar el margen", icon: "subtract-circle", perm: "Cambiar márgenes", act: function () {} },
-      { label: "Unir con…", icon: "copy", perm: "Unir productos", act: function () {} },
-      { label: "Historia", icon: "history", act: function () {} }]); };
+      { label: "Unir con…", icon: "copy", perm: "Unir productos", net: true, act: function () { FB2.openMerge({ a: p.id }); } }].concat((p.s || []).length > 1 ? [
+      { label: "Separar…", icon: "arrow-split", perm: "Unir productos", net: true, act: function () { FB2.openUnmerge({ pid: p.id }); } }] : []).concat([
+      { label: "Historia", icon: "history", net: true, act: function () { FB2.openHistory({ pid: p.id }); } }])); };
+    function adjust(mode) { FB2.openStockAdjust({ p: p, mode: mode, onDone: function () { render(); draw(); } }); }
   }
 })();

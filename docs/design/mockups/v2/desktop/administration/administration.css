@@ -33,7 +33,7 @@
 .ad-row .st-t p { font-size: 13px; line-height: 18px; }
 .ad-row .st-ctl { display: grid; justify-items: end; }
 .ad-row.stacked .st-ctl { justify-items: stretch; }
-.ad-row.stacked .bb-seg { justify-self: start; }
+.ad-row.stacked .seg { justify-self: start; }
 .ad-row .bb-msg:empty { display: none; }
 .ad-row .st-t .link { justify-self: start; font-size: 13px; }
 .ad-row.is-marked { outline-offset: -2px; }

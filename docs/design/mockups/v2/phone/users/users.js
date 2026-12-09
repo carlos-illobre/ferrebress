@@ -15,7 +15,7 @@
 
   function build() {
     F.actions.innerHTML = '<button class="p-ib" data-a="find" aria-label="Buscar usuario">' + icon("search") + "</button>" +
-      (A.can("Administrar personas") && A.can("Administrar roles") ? '<button class="p-ib" data-a="auth" aria-label="Autorizar a alguien" data-net>' + icon("person-add") + "</button>" : "");
+      (FB2.can("Administrar personas") && FB2.can("Administrar roles") ? '<button class="p-ib" data-a="auth" aria-label="Autorizar a alguien" data-net>' + icon("person-add") + "</button>" : "");
     FB2.iconize(F.actions);
     F.actions.querySelector("[data-a=find]").onclick = find;
     var au = F.actions.querySelector("[data-a=auth]"); if (au) au.onclick = function () { U.authorize(function () { draw(); }); };
@@ -31,7 +31,7 @@
       if (state === "on" && p.inactive) return false; if (state === "off" && !p.inactive) return false; if (state === "never" && p.last) return false; return true;
     }).sort(function (a, b) { return (b.me ? 1 : 0) - (a.me ? 1 : 0) || (a.inactive ? 1 : 0) - (b.inactive ? 1 : 0) || a.name.localeCompare(b.name); });
     var filt = q || role || state;
-    var html = (A.can("Cortar sesiones y huellas") ? '<button class="pu-lost" data-a="lost" data-net>' + icon("shield-dismiss", "ic-24") + '<span class="grow"><b>Se perdió un celular</b><span>Cortalo de un toque</span></span>' + icon("chevron-right", "ic-16") + "</button>" : "") +
+    var html = (FB2.can("Cortar sesiones y huellas") ? '<button class="pu-lost" data-a="lost" data-net>' + icon("shield-dismiss", "ic-24") + '<span class="grow"><b>Se perdió un celular</b><span>Cortalo de un toque</span></span>' + icon("chevron-right", "ic-16") + "</button>" : "") +
       (filt ? '<div class="pu-filt"><span>' + ps.length + " de " + A.PEOPLE.length + '</span><button class="link" data-a="clear">Sacar los filtros</button></div>' : "");
     if (!ps.length) html += '<div class="empty"><div class="art">' + icon("search") + "</div><h3>Nadie coincide</h3></div>";
     else {
@@ -65,7 +65,7 @@
     l.el.classList.add("pu-card");
     function render() {
       if (A.PEOPLE.indexOf(p) < 0) { l.close(); return; }
-      var lim = U.limits(p), cut = A.can("Cortar sesiones y huellas") && !lim.no, adm = A.can("Administrar personas") && !lim.no, rol = A.can("Administrar roles") && !(lim.no && !p.me);
+      var lim = U.limits(p), cut = FB2.can("Cortar sesiones y huellas") && !lim.no, adm = FB2.can("Administrar personas") && !lim.no, rol = FB2.can("Administrar roles") && !(lim.no && !p.me);
       var ses = (A.SESSIONS[p.id] || []).filter(function (s) { return !(p.me && s.device === A.THIS_DEVICE); }), ph = A.PHONES[p.id] || [];
       var html = '<div class="pu-hero' + (p.inactive ? " off" : "") + '">' + A.avatar(p, "xl") + "<h2>" + esc(p.name) + "</h2><span>" + esc(p.email) + '</span><div class="pu-pills">' + p.roles.map(function (r) { return A.rolePill(r, p.inactive); }).join("") + "</div></div>" +
         (p.inactive ? '<div class="msgbar warn">' + icon("person-prohibited") + '<span class="grow"><b>De baja.</b> Conserva sus roles.</span>' + (adm ? '<button class="btn" data-a="on" data-net>Dar de alta</button>' : "") + "</div>" : !p.last ? '<div class="msgbar">' + icon("clock") + '<span class="grow"><b>Todavía no entró.</b> Avisale.</span></div>' : "") +
@@ -73,11 +73,13 @@
         '<div class="pu-stats"><div><b>' + (p.last ? esc(A.tx(p.last)) : "—") + '</b><span>Entró</span></div><div><b>' + ses.length + '</b><span>Sesiones</span></div><div><b>' + ph.length + "</b><span>Huellas</span></div></div>" +
         '<div class="p-section">Roles</div><div class="p-list">' + p.roles.map(function (r) { var R = A.ROLE[r]; return '<div class="p-row"><span class="devic">' + icon(R.icon) + '</span><span class="grow"><span class="t1">' + esc(R.name) + '</span><span class="t2">' + R.perms.length + " permisos</span></span></div>"; }).join("") +
         (rol && !p.inactive ? '<button class="p-row pu-act" data-a="roles" data-net>' + icon("lock-closed") + '<span class="grow t1">Cambiar los roles</span>' + icon("chevron-right", "ic-16") + "</button>" : "") + "</div>" +
-        '<div class="p-section">Sesiones' + (cut && ses.length > 1 ? '<button class="link" data-a="all" style="margin-left:auto;color:var(--bad-fg)" data-net>Cerrar todas</button>' : "") + '</div><div class="p-list">' +
+        (p.me ? '<div class="p-list"><button class="p-row pu-act" data-go="device-settings">' + icon("settings") + '<span class="grow"><span class="t1">Tus sesiones y huellas</span><span class="t2">En Configuración</span></span>' + icon("chevron-right", "ic-16") + "</button></div>" : (
+'<div class="p-section">Sesiones' + (cut && ses.length > 1 ? '<button class="link" data-a="all" style="margin-left:auto;color:var(--bad-fg)" data-net>Cerrar todas</button>' : "") + '</div><div class="p-list">' +
         (ses.length ? ses.map(function (s, i) { return '<div class="p-row"><span class="devic ' + s.kind + '">' + icon(s.kind) + '</span><span class="grow"><span class="t1">' + esc(s.device) + '</span><span class="t2">' + A.how(s.how) + " · " + esc(A.tx(s.used)).toLowerCase() + "</span></span>" + (cut ? '<button class="btn" data-cs="' + i + '" data-net>Cerrar</button>' : "") + "</div>"; }).join("") : '<div class="p-row"><span class="t2">' + (p.me ? "Solo la de este celular" : "Ninguna") + "</span></div>") + "</div>" +
         '<div class="p-section">Celulares con huella</div><div class="p-list">' +
-        (ph.length ? ph.map(function (f, i) { return '<div class="p-row"><span class="devic phone">' + icon("fingerprint") + '</span><span class="grow"><span class="t1">' + esc(f.device) + (p.me && f.device === A.THIS_DEVICE ? ' <span class="tag info">Este</span>' : "") + '</span><span class="t2">Desde ' + f.linked + "</span></span>" + (cut ? '<button class="btn" data-rf="' + i + '" data-net>Quitar</button>' : "") + "</div>"; }).join("") : '<div class="p-row"><span class="t2">Ninguno</span></div>') + "</div>";
-      l.body.innerHTML = html; FB2.iconize(l.body);
+        (ph.length ? ph.map(function (f, i) { return '<div class="p-row"><span class="devic phone">' + icon("fingerprint") + '</span><span class="grow"><span class="t1">' + esc(f.device) + (p.me && f.device === A.THIS_DEVICE ? ' <span class="tag info">Este</span>' : "") + '</span><span class="t2">Desde ' + f.linked + "</span></span>" + (cut ? '<button class="btn" data-rf="' + i + '" data-net>Quitar</button>' : "") + "</div>"; }).join("") : '<div class="p-row"><span class="t2">Ninguno</span></div>') + "</div>"
+        ));
+      l.body.innerHTML = html; FB2.iconize(l.body); FB2.wireGo(l.body);
       var on = l.body.querySelector("[data-a=on]"); if (on) on.onclick = function () { U.activate(p, render); };
       var rb = l.body.querySelector("[data-a=roles]"); if (rb) rb.onclick = function () { U.personRoles(p, render); };
       var al = l.body.querySelector("[data-a=all]"); if (al) al.onclick = function () { U.closeAll(p, render); };
@@ -86,7 +88,7 @@
       l.el.querySelector("[data-a=dots]").onclick = function (e) {
         var never = !p.last;
         FB2.menu(e.currentTarget, [
-          { label: "Cambiar el nombre", icon: "rename", disabled: lim.no && !p.me || !A.can("Administrar personas"), net: true, act: function () { U.rename(p, render); } },
+          { label: "Cambiar el nombre", icon: "rename", disabled: lim.no && !p.me || !FB2.can("Administrar personas"), net: true, act: function () { U.rename(p, render); } },
           { label: "Cambiar el correo", icon: "mail", disabled: !never || !adm, why: never ? null : "Ya entró", net: true, act: function () { U.changeEmail(p, render); } },
           { label: "Cerrar todas las sesiones", icon: "sign-out", disabled: !cut || !ses.length, net: true, act: function () { U.closeAll(p, render); } },
           never ? { label: "Borrar el alta", icon: "delete", danger: true, disabled: !adm || p.me, net: true, act: function () { U.remove(p, function () { l.close(); }, draw); } }

@@ -7,7 +7,7 @@
   "use strict";
   var A = FB2.adm, R = A.readerAct, icon = FB2.icon, esc = FB2.esc, S = FB2.S;
   var F, q = "", show = "all";
-  var edit = function () { return A.can("Cambiar los ajustes") && FB2.netOk(false); };
+  var edit = function () { return FB2.can("Cambiar los ajustes") && FB2.netOk(false); };
 
   FB2.screen({
     id: "readers", part: "more", tab: "readers", tabs: A.tabs(), title: "Lectores", icon: "table",
@@ -21,7 +21,7 @@
     F.page.classList.add("noscroll");
     var n = count();
     F.page.innerHTML = '<div class="rd' + (FB2.offline() ? " net-gray" : "") + '"><section class="card rd-main"><div class="rd-top"><div class="input rd-q" data-key="B">' + icon("search") + '<input id="q" placeholder="Buscá por proveedor" autocomplete="off" value="' + esc(q) + '"></div>' +
-      '<div class="bb-seg" role="radiogroup" aria-label="Mostrar">' + [["all", "Todos", n.all], ["on", "Activos", n.on], ["trial", "A prueba", n.trial], ["off", "Desactivados", n.off]].map(function (s) { return '<button role="radio" aria-checked="' + (show === s[0]) + '" data-show="' + s[0] + '">' + s[1] + ' <span class="rd-n">' + s[2] + "</span></button>"; }).join("") + "</div></div>" +
+      '<div class="seg" role="radiogroup" aria-label="Mostrar">' + [["all", "Todos", n.all], ["on", "Activos", n.on], ["trial", "A prueba", n.trial], ["off", "Desactivados", n.off]].map(function (s) { return '<button role="radio" aria-checked="' + (show === s[0]) + '" data-show="' + s[0] + '">' + s[1] + ' <span class="rd-n">' + s[2] + "</span></button>"; }).join("") + "</div></div>" +
       '<div class="grid-h rd-row"><span>Lector</span><span>De dónde salió</span><span>Existe desde</span><span>Última lista que leyó</span><span>Activo</span><span></span></div><div class="rd-rows scroll-thin" data-list></div></section>' +
       '<aside class="rd-aside scroll-thin">' + A.permNote("Cambiar los ajustes") +
       '<div class="coach">' + icon("lightbulb") + "<b>¿Cuándo desactivar uno?</b><p>Si un lector lee mal (toma mal una columna, se saltea ofertas), desactivalo: desde la planilla siguiente se prueban los otros. Un lector no se edita; un formato nuevo es un lector nuevo, y los viejos quedan por si el proveedor vuelve a usarlos.</p></div>" +
@@ -63,7 +63,7 @@
   function rowMenu(row) {
     var x = R.find(row.dataset.r), r = x.r, anchor = row.querySelector("[data-dots]");
     var redraw = function (id) { build(); var m = F.page.querySelector('[data-r="' + id + '"]'); if (m) FB2.setMark(m); };
-    A.menu(anchor, [
+    FB2.menu(anchor, [
       { label: r.on ? "Desactivar" : "Activar", icon: r.on ? "pause-circle" : "checkmark-circle", key: "A", perm: "Cambiar los ajustes", net: true, disabled: !!r.trial, why: r.trial ? "Se activa si se aplica su lista" : null, act: function () { R.toggle(r, function () { draw(r.id); }); } },
       { label: "Lo conversado con la IA", icon: "chat", key: "C", perm: "Ver costos", disabled: r.origin !== "ai", why: r.origin !== "ai" ? "No lo escribió la IA" : null, act: function () { R.chat(r); } },
       { label: "Elegir el proveedor", icon: "vehicle-truck", key: "P", perm: "Cambiar los ajustes", net: true, disabled: !!x.g.sup, why: x.g.sup ? "Ya es de " + x.g.sup : null, act: function () { R.pickSup(r, anchor, redraw); } }]);

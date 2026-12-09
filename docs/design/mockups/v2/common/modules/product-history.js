@@ -10,7 +10,7 @@
 
   function open(o) {
     o = o || {};
-    var H = PL.history(o.pid), p = H.p || C.PROD[o.pid] || C.PROD.plugs, on = { price: true, stock: true, data: true }, costs = PL.P.costs;
+    var H = PL.history(o.pid), p = H.p || C.PROD[o.pid] || C.PROD.plugs, on = { price: true, stock: true, data: true }, costs = FB2.can("Ver costos");
     var l = FB2.sheet({ title: "Historia", wide: DESK, full: !DESK, back: !DESK, body: "" });
     l.el.classList.add("ph");
     if (DESK) l.el.style.width = "720px";
@@ -18,7 +18,7 @@
     function draw() {
       var b = l.body, html = '<div class="ph-head">' + PL.thumb(p, "ph-th") + '<div class="grow"><b>' + esc(p.desc) + '</b><span class="hint">' + esc(p.brand || "") + " · Desde " + esc(H.since) + "</span></div></div>";
       if (FB2.offline()) { b.innerHTML = html + '<div class="empty"><div class="art">' + icon("wifi-off") + "</div><h3>La historia necesita conexión</h3><p>Probá de nuevo cuando vuelva internet.</p><button class=\"btn\" data-a=\"retry\">" + icon("arrow-clockwise") + "Reintentar</button></div>"; FB2.iconize(b); b.querySelector("[data-a=retry]").onclick = function () { if (FB2.offline()) FB2.toast("Sigue sin conexión.", { kind: "warn", icon: "wifi-off" }); else draw(); }; return; }
-      html += '<div class="ph-f">' + Object.keys(KIND).map(function (k) { return '<button class="pl-chip" data-k="' + k + '" aria-pressed="' + on[k] + '">' + (on[k] ? icon("checkmark", "ic-16") : icon(KIND[k][1], "ic-16")) + KIND[k][0] + "</button>"; }).join("") + '<span class="hint">' + (DESK ? "Se combinan: tocá para sacar o poner" : "") + "</span></div>";
+      html += '<div class="ph-f">' + Object.keys(KIND).map(function (k) { return '<button class="fchip" data-k="' + k + '" aria-pressed="' + on[k] + '">' + (on[k] ? icon("checkmark", "ic-16") : icon(KIND[k][1], "ic-16")) + KIND[k][0] + "</button>"; }).join("") + '<span class="hint">' + (DESK ? "Se combinan: tocá para sacar o poner" : "") + "</span></div>";
       if (!H.rows.length) { b.innerHTML = html + '<div class="empty"><div class="art">' + icon("history") + "</div><h3>Sin cambios todavía</h3><p>Desde " + esc(H.since) + " no le cambió nada.</p></div>"; FB2.iconize(b); wire(); return; }
       if (on.price && H.points.length) html += '<div class="card ph-chart"><div class="ph-ct"><b>Cómo fue su precio</b><span class="hint">' + (DESK ? "Pasá por el gráfico; con un clic vas a ese cambio" : "Tocá un punto para ir a ese cambio") + '</span></div><div class="ph-lc"></div></div>';
       var rs = rows(), last = "";

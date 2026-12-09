@@ -40,8 +40,7 @@
 .cx-cv-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .cx-cv-big { display: grid; gap: 4px; align-content: start; justify-items: start; padding: 12px 14px; border-radius: var(--r-l); background: var(--surface-3); }
 .cx-cv-big b { font-size: 22px; line-height: 28px; font-weight: 700; }
-.cx-kv dd { font-weight: 600; }
-.cx-note { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-m); background: #FFFBEA; border: 1px solid #F5E3A3; font-size: 13px; }
+
 .cx-sec { display: grid; gap: 2px; }
 .cx-sec h3 { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
 .cx-sec h3 .ic { color: var(--brand-80); width: 18px; height: 18px; }
@@ -63,15 +62,12 @@
 .cx-ico.void { background: var(--surface-3); color: var(--fg-disabled); }
 
 /* Los datos en dos columnas (también en el celular, que no tiene .kv) */
-.cx-kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 13px; margin: 0; }
-.cx-kv dt { color: var(--fg-3); }
-.cx-kv dd { margin: 0; text-align: right; }
 
 /* En el celular, cada parte del cierre es una tarjeta blanca */
 .phone .cx-cv-head { gap: 6px; }
 .phone .cx-cv-big { background: #fff; box-shadow: var(--sh-2); padding: 10px 12px; border-radius: var(--r-xl); }
 .phone .cx-cv-big b { font-size: 18px; line-height: 24px; }
-.phone .cx-cv > .cx-kv, .phone .cx-sec { background: #fff; border-radius: var(--r-xl); box-shadow: var(--sh-2); padding: 12px 14px; }
+.phone .cx-sec { background: #fff; border-radius: var(--r-xl); box-shadow: var(--sh-2); padding: 12px 14px; }
 .phone .cx-line { font-size: 14px; }
 .phone .cx-line:last-child { border-bottom: 0; }
 .cx-catpick .grow { flex: 1; }

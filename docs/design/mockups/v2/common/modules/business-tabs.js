@@ -21,7 +21,6 @@
     if (c === "noprofit") return p === "Ver cómo va el negocio";
     if (c === "loader") return p === "Cargar gastos";
     if (c === "debtonly") return p === "Ver la deuda con proveedores";
-    if (p === "Cargar gastos") return S.who === "admin";
     return FB2.can(p);
   }
 
@@ -87,11 +86,14 @@
     FB2.$$("[data-dots=card]", root).forEach(function (b) { b.onclick = function () { FB2.menu(b, [{ label: "Bajar planilla", icon: "arrow-download", key: "B", act: function () { download(b.dataset.csv); } }]); }; });
   }
   /* El reparto de una tabla en porcentaje (sin gráfico: R9.7) */
-  function share(x) { return '<span class="bz-share num">' + pct1(x * 100) + " %</span>"; }
+  /* La parte de un renglón en el total: una barra fina y el porcentaje. Las barras dentro de las tablas no cuentan
+     como gráfico (14 · R9.7): el único gráfico de cada pestaña sigue siendo uno. */
+  function share(x) { var w = Math.max(0, Math.min(1, x || 0)); return '<span class="bz-share"><i class="bz-bar" aria-hidden="true"><s style="transform:scaleX(' + w.toFixed(3) + ')"></s></i><span class="num">' + pct1(w * 100) + " %</span></span>"; }
 
   /* ---------------- La pantalla ---------------- */
   function bizTab(cfg) {
-    var F, mode = cfg.period || "period";
+    var F, mode = (typeof cfg.period === "function" ? cfg.period() : cfg.period) || "period";
+    if (mode === "this-month") period = "month";   // sin elegir período: «este mes» (quien solo carga gastos, 14 · R14.7)
     var cases = (cfg.cases || []).concat([["loading", "Cargando"]]);
     FB2.screen({
       id: cfg.id, part: "business", tab: cfg.id, title: cfg.title, phoneTitle: "Negocio", icon: cfg.icon, sub: cfg.sub,
@@ -111,7 +113,8 @@
           seg.onclick = function (e) { if (e.target === seg) FB2.menu(seg, PERIODS.map(function (p) { return { label: p[1].replace("…", ""), key: p[2], icon: p[0] === period ? "checkmark" : "calendar", act: function () { pick(p[0]); } }; })); };
           paintSeg();
         }
-        F.aside.innerHTML = mode === "today" ? '<span class="bz-at">' + icon("clock", "ic-16") + "<span title=\"El período no cambia esta pestaña\">Números de hoy</span>, de las <b>" + at + '</b> · <button class="link" data-a="refresh" data-net>Actualizar</button></span>'
+        F.aside.innerHTML = mode === "this-month" ? '<span class="bz-at">' + icon("calendar", "ic-16") + "<b>Este mes</b> · de las <b>" + at + '</b> · <button class="link" data-a="refresh" data-net>Actualizar</button></span>'
+          : mode === "today" ? '<span class="bz-at">' + icon("clock", "ic-16") + "<span title=\"El período no cambia esta pestaña\">Números de hoy, de las <b>" + at + '</b></span> · <button class="link" data-a="refresh" data-net>Actualizar</button></span>'
           : '<span class="bz-at">' + icon("clock", "ic-16") + "De las <b>" + at + '</b> · <button class="link" data-a="refresh" data-net>Actualizar</button></span>';
         F.aside.querySelector("[data-a=refresh]").onclick = refresh;
       }
@@ -139,6 +142,7 @@
     }
     function draw() {
       var pre = "";
+      if (!big && mode === "this-month") pre += '<div class="bz-note">' + icon("calendar", "ic-16") + "Este mes</div>";
       if (!big && mode === "period") pre += '<div class="bz-pp hidden-scroll" role="radiogroup" aria-label="Período">' + PERIODS.map(function (p) { return '<button role="radio" data-p="' + p[0] + '" aria-checked="' + (p[0] === period) + '">' + (p[0] === "range" ? icon("calendar", "ic-16") : "") + p[1].replace("…", "") + "</button>"; }).join("") + "</div>";
       if (!big && mode === "today") pre += '<div class="bz-note">' + icon("clock", "ic-16") + "Números de hoy · " + at + "</div>";
       if (FB2.offline()) pre += '<div class="msgbar warn">' + icon("cloud-off") + '<span class="grow">' + (big ? "<b>Sin conexión.</b> Estos son los números que se vieron en esta computadora a las " + at + ". Para verlos al día hace falta internet." : "Sin conexión · de las " + at) + '</span><button class="btn" data-a="retry">Reintentar</button></div>';

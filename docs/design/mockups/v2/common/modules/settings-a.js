@@ -32,7 +32,7 @@
 
   /* Trabajar sin conexión (15 · R5, R6, R10.6) */
   var off = {
-    perm: A.can("Trabajar sin conexión"),
+    perm: FB2.can("Trabajar sin conexión"),
     finger: D ? "na" : C === "nofinger" ? "none" : C === "otherfinger" ? "other" : "mine",
     on: /^(offline-on|old-copy|unsent)$/.test(C),
     copying: false, pct: 0,

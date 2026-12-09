@@ -33,39 +33,39 @@
       var b = back[i], max = l2.q - (l2.returned || 0), u = unitPaid(l2), on = b.q > 0;
       return '<div class="re-ln' + (on ? " on" : "") + (i === mark && big ? " is-marked" : "") + '" data-i="' + i + '"><div class="d"><b>' + esc(l2.desc) + '</b><span class="hint">Se llevó ' + FB2.qty(l2.q, l2.unit) + " · vale " + money(u) + (l2.unit === "un." ? " cada uno" : " por " + l2.unit) + (l2.returned ? " · ya volvieron " + l2.returned : "") + "</span>" +
         '<label class="check" style="margin-top:4px"><input type="checkbox" data-f="' + i + '"' + (b.faulty ? " checked" : "") + (out ? " disabled" : "") + '><span>Fallado' + (big ? " (no vuelve al stock: va a Fallados)" : "") + "</span></label></div>" +
-        '<span class="re-qty"><button data-m="' + i + '" aria-label="Uno menos">' + icon("subtract", "ic-16") + "</button><span>" + (l2.unit === "un." ? b.q : String(b.q).replace(".", ",")) + '</span><button data-p="' + i + '" aria-label="Uno más"' + (b.q >= max ? " disabled" : "") + ">" + icon("add", "ic-16") + "</button></span>" +
+        '<span class="stepper"><button data-m="' + i + '" aria-label="Uno menos">' + icon("subtract", "ic-16") + "</button><span>" + (l2.unit === "un." ? b.q : String(b.q).replace(".", ",")) + '</span><button data-p="' + i + '" aria-label="Uno más"' + (b.q >= max ? " disabled" : "") + ">" + icon("add", "ic-16") + "</button></span>" +
         '<b class="money">' + (on ? money(b.q * u) : "") + "</b></div>";
     }
     function render() {
-      var bv = backVal(), tv = takeVal(), diff = tv - bv, html = '<div class="re-steps">';
+      var bv = backVal(), tv = takeVal(), diff = tv - bv, html = '<div class="nsteps">';
       if (s) html += '<div class="msgbar' + (beyond ? " bad" : out ? " warn" : "") + '">' + icon(beyond ? "error-circle" : out ? "warning" : "receipt") + '<span class="grow"><b>' + (s.date ? "Venta del " + s.date : "Venta de hoy") + " " + s.time + " · " + esc(DE.custName(s)) + " · " + money(s.total) + "</b>" +
         (beyond ? "<br>Pasó la garantía de lo fallado (6 meses): no se puede cambiar ni devolver." : out ? "<br>Pasaron " + s.days + " días: el plazo es " + DE.TERM + ". Solo se acepta lo fallado, dentro de la garantía." : big ? "<br>Dentro del plazo: quedan " + (DE.TERM - s.days) + " días para cambiar o devolver." : "") + "</span></div>";
       else html += '<div class="msgbar warn">' + icon("warning") + '<span class="grow"><b>Sin la venta, vale al precio de hoy y nunca se devuelve dinero.</b>' + (big ? " Si lo que se lleva vale menos, la diferencia queda como saldo a favor del cliente. Queda en Anomalías como «Cambio sin la venta»." : "") + "</span></div>";
       if (beyond) { l.body.innerHTML = html + "</div>"; FB2.iconize(l.body); foot.innerHTML = '<button class="btn" data-close>Cerrar</button>'; foot.querySelector("[data-close]").onclick = l.close; return; }
       // 1. Qué vuelve
-      html += '<section class="re-step"><h3><span class="n">1</span>Qué vuelve' + (big && s && !out ? '<span style="flex:1"></span><button class="btn subtle" data-key="F" data-a="faulty">' + icon("wrench") + "Fallado, el marcado</button>" : "") + "</h3>";
+      html += '<section class="nstep"><h3><span class="nstep-n">1</span>Qué vuelve' + (big && s && !out ? '<span style="flex:1"></span><button class="btn subtle" data-key="F" data-a="faulty">' + icon("wrench") + "Fallado, el marcado</button>" : "") + "</h3>";
       if (noSale) {
         html += '<div class="input ' + (big ? "" : "touch") + '">' + icon("search") + '<input id="re-qb" placeholder="Buscá en el catálogo lo que trae" autocomplete="off"></div><div class="re-pick" id="re-pb"></div>' +
           free.map(function (x, i) { return '<div class="re-ln on"><div class="d"><b>' + esc(x.p.desc) + '</b><span class="hint">Hoy ' + money(x.p.p) + '</span><label class="check" style="margin-top:4px"><input type="checkbox" data-ff="' + i + '"' + (x.faulty ? " checked" : "") + "><span>Fallado</span></label></div>" +
-            '<span class="re-qty"><button data-fm="' + i + '">' + icon("subtract", "ic-16") + "</button><span>" + x.q + '</span><button data-fp="' + i + '">' + icon("add", "ic-16") + '</button></span><b class="money">' + money(x.q * x.p.p) + "</b></div>"; }).join("");
+            '<span class="stepper"><button data-fm="' + i + '">' + icon("subtract", "ic-16") + "</button><span>" + x.q + '</span><button data-fp="' + i + '">' + icon("add", "ic-16") + '</button></span><b class="money">' + money(x.q * x.p.p) + "</b></div>"; }).join("");
       } else {
         if (big && !out) html += '<p class="hint">Elegí cuánto vuelve de cada renglón. Vale lo que se pagó de verdad: con los descuentos, los recargos y el redondeo de la venta, en proporción.</p>';
         html += s.lines.map(lineRow).join("");
       }
       html += "</section>";
       // 2. Qué se lleva
-      html += '<section class="re-step' + (anyBack() ? "" : " off") + '"><h3><span class="n">2</span>Qué se lleva <span class="hint" style="font-weight:400">' + (take.length ? "" : big ? "si es un cambio; si no, seguí" : "opcional") + "</span></h3>" +
+      html += '<section class="nstep' + (anyBack() ? "" : " off") + '"><h3><span class="nstep-n">2</span>Qué se lleva <span class="hint" style="font-weight:400">' + (take.length ? "" : big ? "si es un cambio; si no, seguí" : "opcional") + "</span></h3>" +
         '<div class="input ' + (big ? "" : "touch") + '" data-key="L">' + icon("search") + '<input id="re-q" placeholder="' + (big ? "Buscá lo que se lleva, como en Vender" : "Buscar") + '" autocomplete="off"></div><div class="re-pick" id="re-pk"></div>' +
         take.map(function (x, i) { return '<div class="re-ln on"><div class="d"><b>' + esc(x.p.desc) + '</b><span class="hint">Precio de hoy ' + money(x.p.p) + "</span></div>" +
-          '<span class="re-qty"><button data-tm="' + i + '">' + icon("subtract", "ic-16") + "</button><span>" + x.q + '</span><button data-tp="' + i + '">' + icon("add", "ic-16") + '</button></span><b class="money">' + money(x.q * x.p.p) + "</b></div>"; }).join("") + "</section>";
+          '<span class="stepper"><button data-tm="' + i + '">' + icon("subtract", "ic-16") + "</button><span>" + x.q + '</span><button data-tp="' + i + '">' + icon("add", "ic-16") + '</button></span><b class="money">' + money(x.q * x.p.p) + "</b></div>"; }).join("") + "</section>";
       // 3. La diferencia
-      html += '<section class="re-step' + (anyBack() ? "" : " off") + '"><h3><span class="n">3</span>La diferencia</h3><div class="re-sum"><div><span>Vuelve</span><b class="money">' + money(bv) + "</b></div><div><span>Se lleva</span><b class=\"money\">" + money(tv) + "</b></div>" +
+      html += '<section class="nstep' + (anyBack() ? "" : " off") + '"><h3><span class="nstep-n">3</span>La diferencia</h3><div class="re-sum"><div><span>Vuelve</span><b class="money">' + money(bv) + "</b></div><div><span>Se lleva</span><b class=\"money\">" + money(tv) + "</b></div>" +
         "<div><span>" + (diff > 0 ? "Paga" : diff < 0 ? (noSale ? "Queda a favor" : "Hay que devolver") : "Sin diferencia") + '</span><b class="money">' + money(Math.abs(diff)) + "</b></div></div></section>";
       // 4. Cómo se arregla
       if (anyBack() && diff < 0) {
         var meths = cashLike(), refundable = !noSale;
         if (refundable && !method) method = meths.indexOf("Efectivo") >= 0 ? "Efectivo" : meths[0];
-        html += '<section class="re-step"><h3><span class="n">4</span>Cómo se arregla</h3><div class="re-opts">' +
+        html += '<section class="nstep"><h3><span class="nstep-n">4</span>Cómo se arregla</h3><div class="re-opts">' +
           (refundable ? meths.map(function (m) { return '<button class="re-opt" role="radio" data-s="refund" data-meth="' + esc(m) + '" aria-checked="' + (settle === "refund" && method === m) + '">' + icon(m === "Efectivo" ? "money" : m === "Débito" ? "payment" : m === "Crédito" ? "wallet-credit-card" : m === "Cuenta corriente" ? "receipt" : "qr-code") +
             '<span class="grow"><b>' + (m === "Cuenta corriente" ? "Baja la deuda del cliente" : "Reintegro en " + esc(m.toLowerCase())) + "</b>" + (big ? '<span class="hint">' + (m === "Efectivo" ? "Sale de la caja de hoy" : m === "Cuenta corriente" ? "Lo que no alcance a bajar queda a favor" : "Se registra y te digo qué hacer en el posnet o el banco") + "</span>" : "") + "</span></button>"; }).join("") : "") +
           '<button class="re-opt" role="radio" data-s="credit" aria-checked="' + (settle === "credit") + '">' + icon("savings") + '<span class="grow"><b>Saldo a favor' + (cust ? " de " + esc(cust.name) : "") + "</b>" + (big ? '<span class="hint">' + (cust ? (cust.debt ? "Primero le baja la deuda de " + money(cust.debt) + "; queda a favor lo que sobra" : "Lo usa en la próxima compra; no vence") : "La venta no tiene cliente: se lo da de alta con nombre y teléfono") + "</span>" : "") + "</span></button></div>" +
@@ -171,9 +171,9 @@
     var foot = FB2.h('<footer class="sheet-f"></footer>'); l.el.appendChild(foot);
     function render() {
       var now = Math.ceil(s.lines.reduce(function (a, l2, i) { return a + Math.round(qs[i] * l2.price * (1 - (l2.disc || 0) / 100)); }, 0) / D.STEP) * D.STEP, diff = now - s.total;
-      l.body.innerHTML = '<div class="re-steps">' + (big ? '<div class="msgbar">' + icon("info") + '<span class="grow">Se corrige hasta el cierre de la caja. El stock y la factura se mueven solo por la diferencia; la venta queda marcada «Corregida» con lo que había antes.</span></div>' : "") +
+      l.body.innerHTML = '<div class="nsteps">' + (big ? '<div class="msgbar">' + icon("info") + '<span class="grow">Se corrige hasta el cierre de la caja. El stock y la factura se mueven solo por la diferencia; la venta queda marcada «Corregida» con lo que había antes.</span></div>' : "") +
         s.lines.map(function (l2, i) { return '<div class="re-ln' + (qs[i] !== l2.q ? " on" : "") + '"><div class="d"><b>' + esc(l2.desc) + '</b><span class="hint">' + money(l2.price) + (l2.unit === "un." ? " cada uno" : " por " + l2.unit) + (qs[i] !== l2.q ? " · antes " + FB2.qty(l2.q, l2.unit) : "") + "</span></div>" +
-          '<span class="re-qty"><button data-m="' + i + '">' + icon("subtract", "ic-16") + "</button><span>" + String(qs[i]).replace(".", ",") + '</span><button data-p="' + i + '">' + icon("add", "ic-16") + '</button></span><b class="money">' + money(Math.round(qs[i] * l2.price)) + "</b></div>"; }).join("") +
+          '<span class="stepper"><button data-m="' + i + '">' + icon("subtract", "ic-16") + "</button><span>" + String(qs[i]).replace(".", ",") + '</span><button data-p="' + i + '">' + icon("add", "ic-16") + '</button></span><b class="money">' + money(Math.round(qs[i] * l2.price)) + "</b></div>"; }).join("") +
         '<div class="re-sum"><div><span>Total anterior</span><b class="money">' + money(s.total) + '</b></div><div><span>Total nuevo</span><b class="money">' + money(now) + "</b></div><div><span>" + (diff > 0 ? "A cobrar" : diff < 0 ? "A devolver" : "Diferencia") + '</span><b class="money">' + money(Math.abs(diff)) + "</b></div></div></div>";
       FB2.iconize(l.body);
       FB2.$$("[data-m]", l.body).forEach(function (b) { b.onclick = function () { var i = +b.dataset.m; qs[i] = Math.max(0, qs[i] - (s.lines[i].unit === "un." ? 1 : 0.5)); render(); }; });

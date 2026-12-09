@@ -63,7 +63,7 @@
     var z = api ? api.z : 0.6;
     api = FL.draw(F.page.querySelector(".ppe-box"), g, { sel: ro ? null : sel, bad: ro ? {} : bad, draft: !ro, zoom: z, onZoom: function (zz) { var pc = F.page.querySelector(".pf-pct"); if (pc) pc.textContent = Math.round(zz * 100) + " %"; }, onTap: ro ? null : tap, emptyText: "Tocá «+» para el primer paso." });
     F.page.querySelector("[data-count]").textContent = E.g.nodes.length + " de " + FL.MAX.nodes;
-    F.page.querySelector("[data-roles]").innerHTML = FL.roles(g).map(function (r, i) { return '<i class="ppe-dot" style="background:' + FL.ROLE_COLORS[i] + '" title="' + esc(r) + '"></i>'; }).join("");
+    F.page.querySelector("[data-roles]").innerHTML = FL.roles(g).map(function (r) { return '<i class="ppe-dot" style="background:' + FL.roleColor(g, r) + '" title="' + esc(r) + '"></i>'; }).join("");
     dock();
   }
   function addMenu(after, anchor) {

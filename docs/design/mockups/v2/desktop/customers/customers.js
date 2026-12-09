@@ -30,8 +30,8 @@
     var off = FB2.offline();
     F.aside.innerHTML = off ? '<span class="hint">' + icon("clock", "ic-16") + (S.ow ? " Saldos de las 12:38, guardados en este dispositivo" : " Lo último que se vio, de las 12:38") + "</span>" : "";
     F.page.innerHTML = (off && !S.ow ? '<div class="msgbar warn">' + icon("wifi-off") + '<span class="grow"><b>Sin conexión.</b> Se ve lo último, de las 12:38. Este dispositivo no trabaja sin conexión.</span><button class="btn subtle" data-a="retry">Reintentar</button></div>' : off ? '<div class="msgbar info">' + icon("wifi-off") + '<span class="grow"><b>Sin conexión.</b> La lista y los saldos son los guardados en este dispositivo, de las 12:38. Se puede cobrar.</span></div>' : "") +
-      '<div class="rc-kpis cu-kpis" style="--n:3"></div>' +
-      '<section class="card rc-list cu-card' + (off && !S.ow ? " net-gray" : "") + '"><div class="rc-top"><div class="input lg" data-key="B">' + icon("search") + '<input id="q" placeholder="Buscá por nombre, teléfono o CUIT" autocomplete="off" value="' + esc(q) + '"><span class="kbd">↑ ↓</span></div></div><div class="rc-chips"></div><div class="rc-sum"></div><div class="rc-rows scroll-thin"></div></section>';
+      '<div class="kpis cu-kpis" style="--n:3"></div>' +
+      '<section class="card rc-list cu-card' + (off && !S.ow ? " net-gray" : "") + '"><div class="rc-top"><div class="input lg" data-key="B">' + icon("search") + '<input id="q" placeholder="Buscá por nombre, teléfono o CUIT" autocomplete="off" value="' + esc(q) + '"><span class="kbd">↑ ↓</span></div></div><div class="fchips inset"></div><div class="rc-sum"></div><div class="rc-rows scroll-thin"></div></section>';
     FB2.iconize(F.page);
     var rt = F.page.querySelector("[data-a=retry]"); if (rt) rt.onclick = function () { FB2.toast("Sigue sin conexión.", { kind: "warn" }); };
     var qi = FB2.$("#q"); qi.oninput = function () { clearTimeout(qi._t); qi._t = setTimeout(function () { q = qi.value; draw(); }, 100); };
@@ -41,15 +41,15 @@
   function drawKpis() {
     var act = list.filter(function (c) { return !c.gone; }), debt = act.reduce(function (a, c) { return a + c.debt; }, 0), cred = act.reduce(function (a, c) { return a + c.credit; }, 0);
     var late = act.filter(function (c) { return c.late; }), box = FB2.$(".cu-kpis");
-    box.innerHTML = '<button class="rc-kpi" data-k="debt" aria-pressed="' + (filt === "debt") + '"><span class="k">' + icon("receipt-money", "ic-16") + 'Deben todos</span><span class="v money">' + money(debt) + '</span><span class="s">' + act.filter(function (c) { return c.debt; }).length + " clientes con deuda · tocá para verlos</span>" + (filt === "debt" ? '<span class="check">' + icon("checkmark-circle-f") + "</span>" : "") + "</button>" +
-      '<button class="rc-kpi ok" data-k="credit" aria-pressed="' + (filt === "credit") + '"><span class="k">' + icon("savings", "ic-16") + 'Saldo a favor</span><span class="v money">' + money(cred) + '</span><span class="s">' + act.filter(function (c) { return c.credit; }).length + " clientes · se usa al comprar</span>" + (filt === "credit" ? '<span class="check">' + icon("checkmark-circle-f") + "</span>" : "") + "</button>" +
-      '<button class="rc-kpi ' + (late.length ? "bad" : "") + '" data-go="to-remember"><span class="k">' + icon("alert", "ic-16") + 'Para recordar</span><span class="v">' + late.length + (late.length === 1 ? " atrasado" : " atrasados") + '</span><span class="s">Más de ' + D.LATE_DAYS + " días sin pagar · " + money(late.reduce(function (a, c) { return a + c.lateAmount; }, 0)) + " atrasado " + icon("chevron-right", "ic-16") + "</span></button>";
+    box.innerHTML = '<button class="kpi" data-k="debt" aria-pressed="' + (filt === "debt") + '"><span class="kpi-l">' + icon("receipt-money", "ic-16") + 'Deben todos</span><span class="v money">' + money(debt) + '</span><span class="kpi-s">' + act.filter(function (c) { return c.debt; }).length + " clientes con deuda · tocá para verlos</span>" + (filt === "debt" ? '<span class="check">' + icon("checkmark-circle-f") + "</span>" : "") + "</button>" +
+      '<button class="kpi ok" data-k="credit" aria-pressed="' + (filt === "credit") + '"><span class="kpi-l">' + icon("savings", "ic-16") + 'Saldo a favor</span><span class="v money">' + money(cred) + '</span><span class="kpi-s">' + act.filter(function (c) { return c.credit; }).length + " clientes · se usa al comprar</span>" + (filt === "credit" ? '<span class="check">' + icon("checkmark-circle-f") + "</span>" : "") + "</button>" +
+      '<button class="kpi ' + (late.length ? "bad" : "") + '" data-go="to-remember"><span class="kpi-l">' + icon("alert", "ic-16") + 'Para recordar</span><span class="kpi-v">' + late.length + (late.length === 1 ? " atrasado" : " atrasados") + '</span><span class="kpi-s">Más de ' + D.LATE_DAYS + " días sin pagar · " + money(late.reduce(function (a, c) { return a + c.lateAmount; }, 0)) + " atrasado " + icon("chevron-right", "ic-16") + "</span></button>";
     FB2.iconize(box); FB2.wireGo(box);
     FB2.$$("[data-k]", box).forEach(function (b) { b.onclick = function () { filt = filt === b.dataset.k ? "" : b.dataset.k; draw(); }; });
   }
   function drawChips() {
-    var box = FB2.$(".rc-chips");
-    box.innerHTML = '<button class="rc-chip" data-f="" aria-pressed="' + !filt + '">Todos</button>' + FILTERS.map(function (x) { return '<button class="rc-chip" data-f="' + x[0] + '" aria-pressed="' + (filt === x[0]) + '">' + x[1] + ' <span class="n">' + count(x[0]) + "</span></button>"; }).join("") +
+    var box = FB2.$(".fchips");
+    box.innerHTML = '<button class="fchip" data-f="" aria-pressed="' + !filt + '">Todos</button>' + FILTERS.map(function (x) { return '<button class="fchip" data-f="' + x[0] + '" aria-pressed="' + (filt === x[0]) + '">' + x[1] + ' <span class="n">' + count(x[0]) + "</span></button>"; }).join("") +
       (filt === "gone" ? '<label class="cu-sub"><input type="checkbox" id="g-all"' + (goneAll ? " checked" : "") + "> con deuda o saldo</label>" : "");
     FB2.$$("[data-f]", box).forEach(function (b) { b.onclick = function () { filt = b.dataset.f; draw(); }; });
     var g = box.querySelector("#g-all"); if (g) g.onchange = function () { goneAll = g.checked; draw(); };

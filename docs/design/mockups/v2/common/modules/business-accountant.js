@@ -7,7 +7,9 @@
 (function () {
   "use strict";
   var S = FB2.S;
-  var MONTHS = [["2026-12", "Diciembre 2026", "en curso"], ["2026-11", "Noviembre 2026"], ["2026-10", "Octubre 2026"], ["2026-09", "Septiembre 2026"], ["2026-08", "Agosto 2026"]];
+  /* Los últimos 12 meses, el actual marcado «en curso» (14 · R16.1) */
+  var MONTHS = [["2026-12", "Diciembre 2026", "en curso"], ["2026-11", "Noviembre 2026"], ["2026-10", "Octubre 2026"], ["2026-09", "Septiembre 2026"], ["2026-08", "Agosto 2026"],
+    ["2026-07", "Julio 2026"], ["2026-06", "Junio 2026"], ["2026-05", "Mayo 2026"], ["2026-04", "Abril 2026"], ["2026-03", "Marzo 2026"], ["2026-02", "Febrero 2026"], ["2026-01", "Enero 2026"]];
   var F = { "2026-12": 0.27, "2026-11": 1, "2026-10": 0.93, "2026-09": 0.88, "2026-08": 0.91 };
   /* [nombre, cantidad, neto 21, neto 10,5, neto 27, otros] (las notas de crédito, en negativo) */
   var SALES = [["Facturas A", 64, 1125000, 80000, 0], ["Facturas B", 1180, 14050000, 620000, 0], ["Notas de crédito A", 2, -42000, 0, 0], ["Notas de crédito B", 9, -115000, 0, 0]];

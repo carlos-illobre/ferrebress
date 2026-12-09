@@ -11,7 +11,7 @@
     id: "all-tickets", part: "more", tab: "all-tickets", title: "Todos los avisos", icon: "people-team", crumb: "Más › Mejoras y errores › Todos",
     perm: "Atender mejoras y errores", permWhat: "ver los avisos de todos", tabs: A.ticketsTabs(),
     cases: [["filtered", "Con filtros, sin resultados"], ["empty", "Sin avisos sin atender"], ["picked", "Con dos elegidos para bajar"]],
-    render: function (fr) { if (!A.can("Atender mejoras y errores")) { FB2.noPermission(fr.page, { perm: "Atender mejoras y errores", what: "ver los avisos de todos" }); return; } F = fr; build(); }, onKey: onKey
+    render: function (fr) { if (!FB2.can("Atender mejoras y errores")) { FB2.noPermission(fr.page, { perm: "Atender mejoras y errores", what: "ver los avisos de todos" }); return; } F = fr; build(); }, onKey: onKey
   });
   FB2A_wireAvisar();
 

@@ -20,18 +20,19 @@
   function build() { draw(); if (S["case"] === "edit") edit(rows[0]); }
   function draw() {
     var xs = rows.filter(function (x) { return !why || has(x, why); });
-    var html = '<div class="dp-pchips hidden-scroll">' + WHYS.map(function (w) { return '<button class="dp-chip" data-w="' + w[0] + '" aria-pressed="' + (why === w[0]) + '">' + (why === w[0] ? icon("checkmark") : "") + w[1] + '<span class="n">' + rows.filter(function (x) { return has(x, w[0]); }).length + "</span></button>"; }).join("") + "</div>" +
+    var html = '<div class="dp-pchips hidden-scroll">' + WHYS.map(function (w) { return '<button class="fchip" data-w="' + w[0] + '" aria-pressed="' + (why === w[0]) + '">' + (why === w[0] ? icon("checkmark") : "") + w[1] + '<span class="n">' + rows.filter(function (x) { return has(x, w[0]); }).length + "</span></button>"; }).join("") + "</div>" +
       '<div class="t2">' + rows.length + " productos · calculado 11:40</div>";
     if (!rows.length) html += '<div class="empty"><div class="art">' + icon("checkmark-circle") + "</div><h3>Nada para comprar</h3></div>";
     var by = {}, order = []; xs.forEach(function (x) { var k = x.sid || "none"; if (!by[k]) { by[k] = []; order.push(k); } by[k].push(x); });
     order.sort(function (a, b) { return a === "none" ? 1 : b === "none" ? -1 : 0; });
+    var firstBlue = order.filter(function (k) { return k !== "none" && by[k].some(function (x) { return x.on; }); })[0];   // un solo azul por pantalla: el del primero
     html += order.map(function (k) { var g = by[k], on = g.filter(function (x) { return x.on; });
       return '<div class="dp-pgh"><span class="grow"><b>' + (k === "none" ? "Sin proveedor" : esc(DEP.sup(k).name)) + "</b></span>" + (costs && k !== "none" ? '<span class="t2">' + money(on.reduce(function (a, x) { return a + (cost(x) || 0) * x.n; }, 0)) + "</span>" : "") + "</div>" +
         '<div class="p-list">' + g.map(function (x) { var i = rows.indexOf(x);
           return '<div class="p-row tb-prow" data-i="' + i + '"><input type="checkbox" class="dp-check tb-pc" data-on' + (x.on ? " checked" : "") + (k === "none" ? " disabled" : "") + ' aria-label="Tildar">' +
             '<button class="grow tb-pb"><span class="t1">' + esc(x.p.desc) + '</span><span class="t2">' + x.r.why.map(function (w) { return w.k === "low" ? "Stock bajo" : w.k === "cust" ? w.who.split(" ")[0] + ": " + w.n : "No llevó ×" + w.n; }).join(" · ") + " · hay " + DEP.stockText(x.p) + "</span></button>" +
             '<span class="dp-pq"><b class="num">' + amount(x) + "</b>" + (x.p.pack ? '<span class="t2">' + x.n + " un.</span>" : "") + "</span></div>"; }).join("") + "</div>" +
-        (k !== "none" ? '<button class="btn touch ' + (on.length ? "primary" : "") + '" style="width:100%" data-make="' + k + '" data-net' + (on.length ? "" : " disabled") + ">" + icon("clipboard-text-ltr") + "Armar pedido" + (on.length ? " · " + on.length : "") + "</button>" : "");
+        (k !== "none" ? '<button class="btn touch ' + (on.length && k === firstBlue ? "primary" : "") + '" style="width:100%" data-make="' + k + '" data-net' + (on.length ? "" : " disabled") + ">" + icon("clipboard-text-ltr") + "Armar pedido" + (on.length ? " · " + on.length : "") + "</button>" : "");
     }).join("");
     F.page.innerHTML = html; FB2.iconize(F.page);
     FB2.$$("[data-w]", F.page).forEach(function (b) { b.onclick = function () { why = why === b.dataset.w ? "" : b.dataset.w; draw(); }; });
@@ -44,10 +45,9 @@
     var p = x.p, v = p.pack ? x.n / p.pack : x.n;
     var L = FB2.sheet({ title: "", body: "", foot: '<button class="btn primary" data-a="ok">Listo</button>' });
     function render() {
-      L.el.querySelector(".sheet-h h2").innerHTML = '<span class="st-p">' + D.thumb(p) + '<span class="dp-d"><b style="font-size:15px">' + esc(p.desc) + '</b><span class="t2">' + esc(DEP.sup(x.sid).name) + "</span></span></span>";
-      L.body.innerHTML = '<div class="dp-tags">' + x.r.why.map(DEP.why).join("") + "</div>" +
-        '<dl class="dp-kv" style="margin:12px 0"><dt>Hay</dt><dd>' + DEP.stockText(p) + "</dd><dt>Mínimo</dt><dd>" + (p.min ? qty(p.min, p.unit) : "—") + "</dd><dt>Ya pedido</dt><dd>" + (x.r.ordered ? qty(x.r.ordered, p.unit) : "—") + "</dd><dt>Sugerida</dt><dd>" + qty(x.r.suggested, p.unit) + "</dd>" + (costs ? "<dt>Costo</dt><dd>" + money(cost(x)) + " c/u</dd>" : "") + "</dl>" +
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span><b>' + (p.pack ? "Cajas" : "Cantidad") + "</b>" + (p.pack ? '<span class="t2" style="display:block">de ' + p.pack + " · " + v * p.pack + " un.</span>" : "") + '</span><div class="dp-stepper"><button data-st="-1" aria-label="Menos">' + icon("subtract") + '</button><input id="tq" value="' + v + '" inputmode="numeric"><button data-st="1" aria-label="Más">' + icon("add") + "</button></div></div>" +
+      L.setTitle('<span class="st-p">' + D.thumb(p) + '<span class="dp-d"><b style="font-size:15px">' + esc(p.desc) + '</b><span class="t2">' + esc(DEP.sup(x.sid).name) + "</span></span></span>", { html: true }); L.body.innerHTML = '<div class="dp-tags">' + x.r.why.map(DEP.why).join("") + "</div>" +
+        '<dl class="kv" style="margin:12px 0"><dt>Hay</dt><dd>' + DEP.stockText(p) + "</dd><dt>Mínimo</dt><dd>" + (p.min ? qty(p.min, p.unit) : "—") + "</dd><dt>Ya pedido</dt><dd>" + (x.r.ordered ? qty(x.r.ordered, p.unit) : "—") + "</dd><dt>Sugerida</dt><dd>" + qty(x.r.suggested, p.unit) + "</dd>" + (costs ? "<dt>Costo</dt><dd>" + money(cost(x)) + " c/u</dd>" : "") + "</dl>" +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span><b>' + (p.pack ? "Cajas" : "Cantidad") + "</b>" + (p.pack ? '<span class="t2" style="display:block">de ' + p.pack + " · " + v * p.pack + " un.</span>" : "") + '</span><div class="stepper"><button data-st="-1" aria-label="Menos">' + icon("subtract") + '</button><input id="tq" value="' + v + '" inputmode="numeric"><button data-st="1" aria-label="Más">' + icon("add") + "</button></div></div>" +
         ((p.s || []).length > 1 ? '<button class="btn subtle" style="margin-top:12px" data-a="sup">' + icon("arrow-swap") + "Otro proveedor</button>" : "") +
         (has(x, "nosale") ? '<button class="btn subtle danger" style="margin-top:4px" data-a="rm">' + icon("delete") + "Quitar</button>" : "");
       FB2.iconize(L.el);

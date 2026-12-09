@@ -68,8 +68,7 @@
     var sh = FB2.sheet({ title: "", body: "", foot: "" });
     function paint() {
       var blocked = o && !moved;
-      sh.el.querySelector(".sheet-h h2").innerHTML = ('<div class="pc-e-p">' + D.thumb(p) + '<span class="grow"><b>' + esc(p.desc) + '</b><span class="t2">' + esc(p.brand) + "</span></span></div>");
-      sh.body.innerHTML = (blocked ? '<div class="pc-other">' + icon("location") + "<div><b>Está en " + esc(o.sector || "ningún sector") + ".</b>" + (o.counted != null ? "<p>" + esc(o.by.split(" ")[0]) + " ya lo contó ahí (" + qty(o.counted, p.unit) + "). Va a quedar solo en este.</p>" : "") + "</div></div>" +
+      sh.setTitle('<div class="pc-e-p">' + D.thumb(p) + '<span class="grow"><b>' + esc(p.desc) + '</b><span class="t2">' + esc(p.brand) + "</span></span></div>", { html: true }); sh.body.innerHTML = (blocked ? '<div class="pc-other">' + icon("location") + "<div><b>Está en " + esc(o.sector || "ningún sector") + ".</b>" + (o.counted != null ? "<p>" + esc(o.by.split(" ")[0]) + " ya lo contó ahí (" + qty(o.counted, p.unit) + "). Va a quedar solo en este.</p>" : "") + "</div></div>" +
           '<div class="pc-two"><button class="btn touch" data-a="cancel">Cancelar</button><button class="btn touch primary" data-a="move">Pasarlo acá</button></div>'
         : (a ? '<div class="pc-al">' + icon("info", "ic-16") + "<span>" + (a.by === me ? "Ya contaste " : esc(a.by.split(" ")[0]) + " ya contó ") + "<b>" + qty(a.qty, p.unit) + "</b></span></div>" +
           '<div class="pc-seg" role="radiogroup"><button role="radio" aria-checked="true" data-how="sum">' + icon("add", "ic-16") + 'Sumar</button><button role="radio" aria-checked="false" data-how="replace">' + icon("arrow-swap", "ic-16") + "Reemplazar</button></div>" : "") +

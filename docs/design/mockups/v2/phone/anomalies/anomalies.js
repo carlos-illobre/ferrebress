@@ -13,12 +13,12 @@
     dots: function () { return [{ label: "Tipo…", icon: "filter", act: typeMenu }, { label: "Todos los tipos", icon: "dismiss-circle", disabled: !type && !chap, act: function () { chap = type = null; draw(); } }]; },
     render: function (f) {
       F = f;
-      if (!A.can("Revisar las anomalías")) { FB2.noPermission(f.page, { perm: "Revisar las anomalías", what: "ver las anomalías" }); return; }
+      if (!FB2.can("Revisar las anomalías")) { FB2.noPermission(f.page, { perm: "Revisar las anomalías", what: "ver las anomalías" }); return; }
       build();
     }
   });
   function build() {
-    F.page.innerHTML = '<div class="pn-f' + (FB2.offline() ? " net-gray" : "") + '"><div class="bb-seg pn-seg" role="radiogroup"></div><button class="pr-chip pn-type">' + icon("filter", "ic-16") + '<span class="pn-tl">Tipo</span></button></div><div class="pn-list' + (FB2.offline() ? " net-gray" : "") + '"></div>';
+    F.page.innerHTML = '<div class="pn-f' + (FB2.offline() ? " net-gray" : "") + '"><div class="seg pn-seg" role="radiogroup"></div><button class="pr-chip pn-type">' + icon("filter", "ic-16") + '<span class="pn-tl">Tipo</span></button></div><div class="pn-list' + (FB2.offline() ? " net-gray" : "") + '"></div>';
     FB2.iconize(F.page);
     F.page.querySelector(".pn-type").onclick = typeMenu;
     draw();

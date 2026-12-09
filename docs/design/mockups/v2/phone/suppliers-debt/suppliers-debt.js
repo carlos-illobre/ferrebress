@@ -15,11 +15,11 @@
   });
   function draw() {
     if (!seeDebt) {
-      F.page.innerHTML = '<div class="p-list">' + window.CAT.SUPPLIERS.filter(function (s) { return !s.own; }).map(function (s) { return '<div class="p-row"><span class="grow"><span class="t1">' + esc(s.name) + '</span><span class="t2">' + esc(s.seller || "") + " · " + esc(s.phone || "") + '</span></span><a class="btn icon" href="#" aria-label="Llamar">' + icon(s.whatsapp ? "chat" : "phone") + "</a></div>"; }).join("") + "</div>";
+      F.page.innerHTML = '<div class="p-list">' + window.CAT.SUPPLIERS.filter(function (s) { return !s.own; }).map(function (s) { return '<div class="p-row"><span class="grow"><span class="t1">' + esc(s.name) + '</span><span class="t2">' + esc(s.seller || "") + " · " + esc(s.phone || "") + '</span></span><span class="masked">' + icon("lock-closed", "ic-16") + '$ ••••</span><a class="btn icon" href="#" aria-label="Llamar">' + icon(s.whatsapp ? "chat" : "phone") + "</a></div>"; }).join("") + "</div>";
       FB2.iconize(F.page); return;
     }
     var html = '<div class="dp-pband"><span class="t2">Se debe</span><b class="big">' + money(tot) + '</b><span class="t2">Saldo a favor ' + money(credit) + "</span></div>" +
-      '<div class="dp-pchips"><button class="dp-chip' + (lateOnly ? " on" : "") + '" aria-pressed="' + lateOnly + '" data-a="late">' + icon("clock") + "Vencido " + money(late) + '</button><button class="dp-chip' + (view === "inv" ? " on" : "") + '" aria-pressed="' + (view === "inv") + '" data-a="inv">' + icon("receipt") + 'Facturas<span class="n">' + invs.length + "</span></button></div>" +
+      '<div class="dp-pchips"><button class="fchip' + (lateOnly ? " on" : "") + '" aria-pressed="' + lateOnly + '" data-a="late">' + icon("clock") + "Vencido " + money(late) + '</button><button class="fchip' + (view === "inv" ? " on" : "") + '" aria-pressed="' + (view === "inv") + '" data-a="inv">' + icon("receipt") + 'Facturas<span class="n">' + invs.length + "</span></button></div>" +
       '<div class="input touch">' + icon("search") + '<input id="q" placeholder="Buscá un proveedor" value="' + esc(q) + '"></div>';
     if (empty) html += '<div class="empty"><div class="art">' + icon("checkmark-circle") + "</div><h3>No se le debe nada a nadie</h3></div>";
     else if (view === "sup") html += '<div class="p-list" style="margin-top:12px">' + debt.filter(function (d) { return (!lateOnly || d.late) && (!q || D.norm(DEP.sup(d.sid).name).indexOf(D.norm(q)) >= 0); }).map(function (d) {

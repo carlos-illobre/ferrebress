@@ -4,7 +4,7 @@
 .ps-acts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
 .ps-act { display: grid; justify-items: center; gap: 4px; padding: 10px 4px; border-radius: var(--r-l); border: 0; background: #fff; box-shadow: var(--sh-2); font: inherit; font-size: 13px; font-weight: 600; color: var(--brand-70); }
 .ps-act .ic { width: 22px; height: 22px; color: var(--brand-80); }
-.ps-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(-1 * var(--side)); padding: 0 var(--side); flex: none; } .ps-tabs .pl-chip { flex: none; }
+.ps-tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 calc(-1 * var(--side)); padding: 0 var(--side); flex: none; } .ps-tabs .fchip { flex: none; }
 .ps-body { display: flex; flex-direction: column; gap: 12px; } .ps-body > .btn { flex: none; }
 .ps-f { width: 100%; text-align: left; border-left: 0; border-right: 0; border-top: 0; font: inherit; color: inherit; } .ps-f > .ic:first-child { color: var(--fg-3); }
 .ps-f .t1 { font-weight: 500; } .ps-empty { color: var(--brand-70); font-weight: 600 !important; } .ps-f:disabled .ps-empty { color: var(--fg-3); }

@@ -55,7 +55,7 @@
     var sups = bz.SUP.filter(function (s) { return X.ranking.some(function (r) { return r.sup === s[0]; }); }).concat([["own", "Lista propia"]]);
     var tools = '<label class="bz-sel" title="Proveedor">' + icon("building-retail", "ic-16") + '<select data-f="sup"><option value="">Todos los proveedores</option>' + sups.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === sup ? " selected" : "") + ">" + esc(s[1]) + "</option>"; }).join("") + "</select></label>" +
       '<label class="bz-sel" title="Marca">' + icon("tag", "ic-16") + '<select data-f="brand"><option value="">Todas las marcas</option>' + brands.map(function (b) { return '<option' + (b === brand ? " selected" : "") + ">" + esc(b) + "</option>"; }).join("") + "</select></label>" +
-      '<span class="bz-seg" role="radiogroup" aria-label="Ordenar por" title="Ordenar (O)">' + SORTS.filter(function (s) { return s[0] !== "profit" || pOk; }).map(function (s) { return '<button role="radio" data-sort="' + s[0] + '" aria-checked="' + (s[0] === sort) + '">' + s[1] + "</button>"; }).join("") + "</span>";
+      '<span class="seg" role="radiogroup" aria-label="Ordenar por" title="Ordenar (O)">' + SORTS.filter(function (s) { return s[0] !== "profit" || pOk; }).map(function (s) { return '<button role="radio" data-sort="' + s[0] + '" aria-checked="' + (s[0] === sort) + '">' + s[1] + "</button>"; }).join("") + "</span>";
     var cols = pOk ? "sl-r" : "sl-r np";
     var body = '<div class="bz-t"><div class="bz-tr h ' + cols + '"><span>#</span><span>Producto</span><span class="r">Unidades</span><span class="r">Vendido</span>' + (pOk ? '<span class="r">Ganancia</span>' : "") + "<span></span></div>" +
       (list.length ? list.map(function (r, i) {

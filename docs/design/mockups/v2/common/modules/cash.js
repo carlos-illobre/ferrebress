@@ -11,13 +11,11 @@
   var DEV = FB2.device, S = FB2.S, money = FB2.money, icon = FB2.icon, esc = FB2.esc, big = DEV === "desktop";
   var me = FB2.PEOPLE[S.who].name;
 
-  /* ---------------- Quién puede qué (R1.2). En la maqueta, el Vendedor anota y cierra, pero no ve los cierres. ---------------- */
-  var SELLER_HAS = ["Mover dinero de la caja", "Cerrar la caja"];
+  /* ---------------- Quién puede qué (R1.2): los permisos del kit; los casos de la maqueta prueban permisos sueltos ---------------- */
   function can(p) {
     if (S["case"] === "noperm") return false;
-    if (S["case"] === "mover") return SELLER_HAS.indexOf(p) >= 0;
-    if (S.who === "admin") return true;
-    return SELLER_HAS.indexOf(p) >= 0;
+    if (S["case"] === "mover") return p === "Mover dinero de la caja" || p === "Cerrar la caja";
+    return FB2.can(p);
   }
 
   /* ---------------- Los ajustes de Administración (06 · R20.1) ---------------- */
@@ -274,9 +272,9 @@
     o = o || {};
     var e = c.account || { rows: groups(c).map(function (g) { return [g[0] + (g[3] > 1 ? " (" + g[3] + ")" : ""), g[1], g[2]]; }), total: c.expected };
     var head = '<div class="cx-cv-head"><div class="cx-cv-big"><span class="hint">Contado</span><b class="money">' + money(c.counted) + '</b></div><div class="cx-cv-big"><span class="hint">Debería haber</span><b class="money">' + (c.pendingSend ? "—" : money(c.expected)) + '</b></div><div class="cx-cv-big"><span class="hint">Diferencia</span>' + (c.pendingSend ? '<span class="tag">' + icon("cloud-off") + "Al volver la conexión</span>" : diffTag(c.diff)) + "</div></div>";
-    var facts = '<dl class="kv cx-kv"><dt>Cerró</dt><dd>' + esc(c.by) + " · " + c.day + " " + c.at + "</dd><dt>Cubre desde</dt><dd>" + esc(c.from || "—") + "</dd><dt>Se contó</dt><dd>" + (c.recounts.length === 1 ? "una vez" : c.recounts.length + " veces: " + c.recounts.map(money).join(" y ")) + "</dd>" +
+    var facts = '<dl class="kv kv"><dt>Cerró</dt><dd>' + esc(c.by) + " · " + c.day + " " + c.at + "</dd><dt>Cubre desde</dt><dd>" + esc(c.from || "—") + "</dd><dt>Se contó</dt><dd>" + (c.recounts.length === 1 ? "una vez" : c.recounts.length + " veces: " + c.recounts.map(money).join(" y ")) + "</dd>" +
       "<dt>Quedó en el cajón</dt><dd>" + money(c.left) + "</dd><dt>Se sacó</dt><dd>" + money(c.counted - c.left) + "</dd></dl>";
-    var note = c.note ? '<div class="cx-note">' + icon("note", "ic-16") + "<span>«" + esc(c.note) + "»</span></div>" : "";
+    var note = c.note ? '<div class="msgbar neutral">' + icon("note", "ic-16") + "<span>«" + esc(c.note) + "»</span></div>" : "";
     var over = Math.abs(c.diff) > CONF.tope && !c.pendingSend ? '<div class="msgbar warn">' + icon("warning") + '<span class="grow">' + (big ? "La diferencia pasa el tope de " + money(CONF.tope) + ": se guardó igual y quedó en Administración → Anomalías para revisarla." : "Pasa el tope: quedó en Anomalías.") + "</span></div>" : "";
     var pend = c.pendingSend ? '<div class="msgbar warn">' + icon("cloud-off") + '<span class="grow"><b>Sin mandar.</b> ' + (big ? "Lo que debería haber y la diferencia se ven cuando vuelva la conexión: dependen de lo que cobraron los demás. Te avisa cuando llegue." : "La diferencia, al volver la conexión.") + "</span></div>" : "";
     var late = c.late ? '<section class="cx-sec"><h3>' + icon("clock") + "Llegó después del cierre</h3>" + c.late.items.map(function (i) { return '<div class="cx-line"><span>' + i.t + " · " + esc(i.what) + ' <span class="faint">· ' + esc(i.by) + '</span></span><b class="money">' + (i.amt < 0 ? "− " : "+ ") + money(Math.abs(i.amt)) + "</b></div>"; }).join("") +

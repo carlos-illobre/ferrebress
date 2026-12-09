@@ -11,7 +11,7 @@
     sub: "Los errores que aparecieron y nadie avisó. Solo llegan el código, la pantalla, la versión y la hora: no dice quién ni qué estaba haciendo.",
     perm: "Atender mejoras y errores", permWhat: "ver los errores sin aviso", tabs: A.ticketsTabs(),
     cases: [["empty", "Sin errores"]],
-    render: function (f) { if (!A.can("Atender mejoras y errores")) { FB2.noPermission(f.page, { perm: "Atender mejoras y errores", what: "ver los errores sin aviso" }); return; } F = f; draw(); }, onKey: onKey
+    render: function (f) { if (!FB2.can("Atender mejoras y errores")) { FB2.noPermission(f.page, { perm: "Atender mejoras y errores", what: "ver los errores sin aviso" }); return; } F = f; draw(); }, onKey: onKey
   });
   FB2A_wireAvisar();
 

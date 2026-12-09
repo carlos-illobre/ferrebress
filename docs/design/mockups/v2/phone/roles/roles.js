@@ -29,7 +29,7 @@
       box.querySelector("[data-a=create]").onclick = function () { var d = R.draft(null); d.name = q; edit(d); }; return; }
     box.innerHTML = rs.map(function (r) {
       var hs = A.holders(r.id), w = R.why(r, q);
-      return '<button class="pr-card" data-r="' + r.id + '"><span class="pr-h"><span class="pr-ic' + (r.id === "super" ? " super" : "") + '">' + icon(r.icon) + '</span><span class="pr-t"><b>' + esc(r.name) + "</b>" + (w ? '<span class="pr-why">' + esc(w) + "</span>" : "<span>" + esc(r.desc) + "</span>") + "</span>" + icon("chevron-right", "ic-16") + "</span>" +
+      return '<button class="pr-card" data-r="' + r.id + '"><span class="pr-h"><span class="pr-ic' + (r.id === "super" ? " super" : "") + '">' + icon(r.icon) + '</span><span class="pr-t"><b>' + esc(r.name) + "</b>" + (w ? '<span class="pr-why">' + esc(w) + "</span>" : "<span>" + esc(r.short || r.desc) + "</span>") + "</span>" + icon("chevron-right", "ic-16") + "</span>" +
         '<span class="pr-nums"><span><b>' + r.perms.length + "</b>permisos</span><span><b>" + hs.length + "</b>" + (hs.length === 1 ? "persona" : "personas") + '<span class="pr-av">' + hs.slice(0, 2).map(function (p) { return A.avatar(p, "sm"); }).join("") + "</span></span></span></button>";
     }).join("");
     FB2.iconize(box);
@@ -53,15 +53,15 @@
     function render() {
       var n = Object.keys(d.perms).length, np = Object.keys(d.people).length;
       var html = '<div class="msgbar bad" data-prob hidden>' + icon("error-circle") + '<span class="grow"></span></div>' +
-        '<section class="pr-step" id="ps-1"><h3><span class="re-n">1</span>Información del rol</h3><div class="field"><label for="rn">Nombre</label><div class="input touch"><input id="rn" maxlength="40" placeholder="Nombre"></div></div>' +
+        '<section class="pr-step" id="ps-1"><h3><span class="nstep-n">1</span>Información del rol</h3><div class="field"><label for="rn">Nombre</label><div class="input touch"><input id="rn" maxlength="40" placeholder="Nombre"></div></div>' +
         '<div class="field"><label for="rd">Descripción</label><div class="input touch" style="height:auto;padding:10px 14px"><textarea id="rd" rows="2" maxlength="200" style="border:0;outline:0;width:100%;resize:none;background:transparent;font-size:16px" placeholder="Para quién es"></textarea></div><span class="hint" style="text-align:right" data-cnt></span></div>' +
         '<div class="pr-sum"><button data-to="ps-2"><b>' + n + "</b><span>permisos</span></button><button data-to=\"ps-3\"><b>" + np + "</b><span>" + (np === 1 ? "persona" : "personas") + "</span></button></div></section>" +
-        '<section class="pr-step" id="ps-2"><h3><span class="re-n">2</span>Asignar permisos</h3>' + A.GROUPS.map(function (g) {
+        '<section class="pr-step" id="ps-2"><h3><span class="nstep-n">2</span>Asignar permisos</h3>' + A.GROUPS.map(function (g) {
           var c = R.groupCount(d, g);
           return '<div class="pr-g' + (open[g.id] ? " open" : "") + '" data-g="' + g.id + '"><button class="pr-gh">' + icon(g.icon) + '<span class="grow"><b>' + g.name + '</b></span><span class="re-gc' + (c ? " on" : "") + '">' + c + " de " + g.perms.length + "</span>" + icon("chevron-down", "ic-16 re-chev") + "</button><div class=\"pr-gb\">" +
             g.perms.map(function (p) { var on = !!d.perms[p[0]], lk = R.locked(d, p[0]); return '<label class="pr-p' + (lk ? " locked" : "") + '"><span class="pr-pi">' + icon(p[2]) + '</span><span class="grow"><b>' + esc(p[0]) + "</b>" + (lk ? '<span class="re-lock">' + icon("lock-closed", "ic-16") + esc(lk) + "</span>" : "") + '</span><span class="switch"><input type="checkbox" data-p="' + esc(p[0]) + '"' + (on ? " checked" : "") + (lk ? " disabled" : "") + "></span></label>"; }).join("") + "</div></div>";
         }).join("") + "</section>" +
-        '<section class="pr-step" id="ps-3"><h3><span class="re-n">3</span>Quiénes lo tienen</h3><div class="p-list">' + A.PEOPLE.filter(function (p) { return !p.inactive; }).map(function (p) {
+        '<section class="pr-step" id="ps-3"><h3><span class="nstep-n">3</span>Quiénes lo tienen</h3><div class="p-list">' + A.PEOPLE.filter(function (p) { return !p.inactive; }).map(function (p) {
           var on = !!d.people[p.id], lk = R.personLock(d, p);
           return '<label class="p-row">' + A.avatar(p) + '<span class="grow"><span class="t1">' + esc(p.name) + (p.me ? " (vos)" : "") + '</span>' + (lk ? '<span class="t2" style="color:var(--warn-fg);white-space:normal">' + esc(lk) + "</span>" : "") + '</span><span class="switch"><input type="checkbox" data-person="' + p.id + '"' + (on ? " checked" : "") + (lk ? " disabled" : "") + "></span></label>";
         }).join("") + "</div></section>";
@@ -80,7 +80,7 @@
     l.el.querySelector("[data-a=dup]").onclick = function () { l.close(); edit(R.duplicate(r)); };
     l.el.querySelector("[data-a=save]").onclick = function () {
       var pr = R.problem(d); if (pr) { var m = l.body.querySelector("[data-prob]"); m.hidden = false; m.querySelector(".grow").textContent = pr[1]; l.body.scrollTop = 0; return; }
-      var b = this; (R.givesAccess(d) ? A.reauth : function (f) { f(); })(function () { FB2.busy(b, { ms: 600 }).then(function () { var x = R.save(d); FB2.toast("Guardado «" + esc(x.name) + "»."); l.el.querySelector(".sheet-h h2").textContent = x.name; state(); draw(); }); });
+      var b = this; (R.givesAccess(d) ? A.reauth : function (f) { f(); })(function () { FB2.busy(b, { ms: 600 }).then(function () { var x = R.save(d); FB2.toast("Guardado «" + esc(x.name) + "»."); l.setTitle(x.name); state(); draw(); }); });
     };
   }
 })();

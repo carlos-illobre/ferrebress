@@ -12,7 +12,7 @@
     dots: function () { return [{ label: auto ? "Actualizar solo · prendido" : "Actualizar solo · apagado", icon: auto ? "arrow-sync-f" : "arrow-sync", act: function () { auto = !auto; draw(); FB2.toast(auto ? "Actualiza solo" : "Ya no actualiza solo", { kind: "info", icon: "arrow-sync" }); } }]; },
     render: function (f) {
       F = f;
-      if (!A.can("Ver quién hizo qué")) { FB2.noPermission(f.page, { perm: "Ver quién hizo qué", what: "Quién hizo qué" }); return; }
+      if (!FB2.can("Ver quién hizo qué")) { FB2.noPermission(f.page, { perm: "Ver quién hizo qué", what: "Quién hizo qué" }); return; }
       auto = S["case"] === "auto"; build();
     }
   });

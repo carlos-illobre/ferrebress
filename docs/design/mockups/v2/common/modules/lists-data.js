@@ -1,34 +1,14 @@
 /* Versión 2 · Bloque C (07 · etapa c y 08): los datos y las cuentas que comparten Duplicados, Listas, Ver qué cambia,
    el proveedor, la lista propia, unir, separar y la historia, en los dos dispositivos. Lee window.CAT (data.js) y no
    lo cambia: lo que falta (las filas de una lista leída, las ofertas por marca, la historia) se arma acá.
-     window.PL   los permisos del bloque, los proveedores, la cola de duplicados, lo que cambia una lista, las
+     window.PL   los proveedores, la cola de duplicados, lo que cambia una lista, las
                  ofertas, los productos de un proveedor y la historia de un producto.
-   Se carga después de kit.js. También deja abrir las pantallas del bloque C aunque todavía no estén en ready.js. */
+   Se carga después de kit.js. Los permisos, con FB2.can. */
 (function () {
   "use strict";
   var C = window.CAT, FB = window.FB2, S = FB.S, esc = FB.esc;
 
-  /* Las pantallas del bloque C se abren entre ellas aunque ready.js todavía no las tenga. */
-  ["duplicates", "price-lists", "price-list-review", "supplier", "own-list"].forEach(function (id) { if (window.FB2_READY && window.FB2_READY.indexOf(id) < 0) window.FB2_READY.push(id); });
 
-  /* Los íconos que le faltan al kit (Fluent UI System Icons, MIT, 20 px) */
-  var I = window.I2;
-  I["mail"] = I["mail"] || '<path d="M15.5 4A2.5 2.5 0 0 1 18 6.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 2 13.5v-7A2.5 2.5 0 0 1 4.5 4h11ZM17 7.96l-6.75 3.97a.5.5 0 0 1-.42.04l-.08-.04L3 7.96v5.54c0 .83.67 1.5 1.5 1.5h11c.83 0 1.5-.67 1.5-1.5V7.96ZM15.5 5h-11C3.67 5 3 5.67 3 6.5v.3l7 4.12 7-4.12v-.3c0-.83-.67-1.5-1.5-1.5Z"/>';
-  I["document-table"] = I["document-table"] || '<path d="M6 2a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V7.41a1.5 1.5 0 0 0-.44-1.06l-3.91-3.91A1.5 1.5 0 0 0 10.59 2H6ZM5 4a1 1 0 0 1 1-1h4v3.5c0 .83.67 1.5 1.5 1.5H15v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4Zm9.8 3h-3.3a.5.5 0 0 1-.5-.5V3.2L14.8 7ZM7 10.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v4a.5.5 0 0 1-.5.5h-5a.5.5 0 0 1-.5-.5v-4Zm1 .5v1h1.5v-1H8Zm2.5 0v1H12v-1h-1.5ZM12 13h-1.5v1H12v-1Zm-2.5 1v-1H8v1h1.5Z"/>';
-  I["arrow-merge"] = I["arrow-merge"] || '<path d="M5.15 2.15a.5.5 0 0 1 .7 0L10 6.29l4.15-4.14a.5.5 0 0 1 .7.7L10.5 7.21v3.08c0 .53.21 1.04.59 1.41l3.06 3.06 1-1a.5.5 0 0 1 .85.35v3.39a.5.5 0 0 1-.5.5h-3.39a.5.5 0 0 1-.35-.85l1.03-1.04-3.07-3.06A3 3 0 0 1 10 12.17a3 3 0 0 1-.79.92l-3.06 3.06 1.03 1.04a.5.5 0 0 1-.35.85H3.5a.5.5 0 0 1-.5-.5v-3.39a.5.5 0 0 1 .85-.35l1 1 3.06-3.06c.38-.37.59-.88.59-1.41V7.21L5.15 2.85a.5.5 0 0 1 0-.7Z"/>';
-  I["arrow-split"] = I["arrow-split"] || '<path d="M3 3.5c0-.28.22-.5.5-.5h4.25a.5.5 0 0 1 .35.85L6.81 5.15 10 8.29l3.19-3.14-1.29-1.3a.5.5 0 0 1 .35-.85h4.25c.28 0 .5.22.5.5v4.25a.5.5 0 0 1-.85.35l-1.3-1.29-3.35 3.3V17.5a.5.5 0 0 1-1 0V10.21l-3.35-3.3-1.3 1.29A.5.5 0 0 1 3 7.85V3.5Z"/>';
-
-  /* ======================= Los permisos del bloque (08 · R1.2, 07 · R16.1, 08 · R10.14) =======================
-     «Administrar proveedores», «Cargar listas» y «Unir productos» incluyen «Ver costos»; «Chatear con la IA» pide
-     además «Cargar listas». El kit no los tiene a todos en lo que le falta al Vendedor: acá se cuentan juntos. */
-  var costs = FB.can("Ver costos");
-  var P = {
-    costs: costs,
-    admin: FB.can("Administrar proveedores") && costs,
-    load: FB.can("Cargar listas") && costs,
-    merge: FB.can("Unir productos") && costs,
-    chat: FB.can("Chatear con la IA") && FB.can("Cargar listas") && costs && S["case"] !== "nochat"
-  };
 
   /* ======================= Fechas y números ======================= */
   function cents(n, cur) { return C.money2(n, cur); }
@@ -245,7 +225,7 @@
     return { p: p, points: pts, rows: rows, since: "la lista de Bulonera Centro del 3/2/2025" };
   }
 
-  window.PL = { P: P, C: C, cents: cents, pctTxt: pctTxt, thousands: thousands, photo: photo, thumb: thumb, STATUS: STATUS, statusTag: statusTag, sup: sup, suppliers: suppliers,
+  window.PL = { C: C, cents: cents, pctTxt: pctTxt, thousands: thousands, photo: photo, thumb: thumb, STATUS: STATUS, statusTag: statusTag, sup: sup, suppliers: suppliers,
     badge: badge, initials: initials, review: review, REVIEW_LISTS: REVIEW_LISTS, costFor: costFor, noRate: noRate, offers: offers, brands: brands, products: products,
     MOTIVES: MOTIVES, SUGGESTIONS: SUGGESTIONS, motive: motive, full: full, stockTxt: stockTxt, mergePlan: mergePlan, history: history };
 })();

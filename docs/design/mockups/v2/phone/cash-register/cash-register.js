@@ -15,12 +15,17 @@
     cases: [["unclosed", "No se cerró desde el viernes"], ["empty", "Sin movimientos"], ["mover", "Sin «Ver los cierres»"], ["manycat", "Más de 8 categorías"], ["noperm", "Sin permisos de la caja"]],
     dots: function () {
       var it = [];
+      if (sees) it.push({ label: "Cierres", icon: "history", act: function () { FB2.go("register-closings"); } });   // Cierres está dentro de Caja (00 · R1.1)
       if (adjuster) it.push({ label: "Ajuste de caja", icon: "arrow-swap", net: true, act: function () { FB2.cashAdjust({ onSave: draw }); } });
       it.push({ head: "Persona" });
       [["all", "Todas"]].concat(WHO.map(function (w) { return [w, w]; })).forEach(function (w) { it.push({ label: w[1], icon: fWho === w[0] ? "checkmark" : "person", act: function () { fWho = w[0]; draw(); } }); });
       return it;
     },
-    render: function (f) { F = f; build(); }
+    render: function (f) {
+      F = f;
+      if (sees) { var cl = FB2.h('<button class="p-ib" data-a="closings" aria-label="Cierres">' + icon("history") + "</button>"); f.actions.insertBefore(cl, f.actions.firstChild); cl.onclick = function () { FB2.go("register-closings"); }; }
+      build();
+    }
   });
 
   function build() {
@@ -68,7 +73,7 @@
     if (m.go) { FB2.go(m.go); return; }
     var k = K[m.k], canVoid = !m.voided && (m.k === "adjust" ? adjuster : mover);
     var sh = FB2.sheet({ title: k.name, body: '<div class="cx-form"><div class="cx-cv-big"><span class="hint">' + m.t + " · " + esc(m.by) + '</span><b class="money">' + money(m.amt) + "</b></div>" +
-      '<dl class="kv cx-kv"><dt>' + (m.k === "expense" ? "Categoría" : "Motivo") + "</dt><dd>" + esc(m.what) + "</dd>" + (m.note ? "<dt>Nota</dt><dd>" + esc(m.note) + "</dd>" : "") +
+      '<dl class="kv kv"><dt>' + (m.k === "expense" ? "Categoría" : "Motivo") + "</dt><dd>" + esc(m.what) + "</dd>" + (m.note ? "<dt>Nota</dt><dd>" + esc(m.note) + "</dd>" : "") +
       (m.voided ? "<dt>Anulado</dt><dd>" + esc(m.voided.by) + " · «" + esc(m.voided.why) + "»</dd>" : "") + "</dl></div>",
       foot: canVoid ? '<button class="btn danger" data-a="void" data-net>' + icon("dismiss-circle") + "Anular</button>" : '<button class="btn" data-close>Cerrar</button>' });
     var v = sh.el.querySelector("[data-a=void]"); if (v) v.onclick = function () { sh.close(); if (FB2.offline()) { FB2.toast("Anular necesita conexión.", { kind: "warn" }); return; } FB2.cashVoid(m, draw); };

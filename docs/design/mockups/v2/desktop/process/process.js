@@ -7,7 +7,7 @@
   var FL = FB2.flow, A = FB2.adm, icon = FB2.icon, esc = FB2.esc, S = FB2.S;
   var p = FL.current(S["case"] === "draft" ? "close-cash" : "sell"), F, api, zl;
 
-  FB2.screen({
+  FB2.screen({ back: "processes",
     id: "process", part: "more", tab: "processes", title: p.name, icon: "flowchart",
     sub: esc(p.purpose || "Sin «para qué es» todavía."),
     cases: [["draft", "Con un borrador con cambios (Cerrar la caja)"], ["script", "Un paso con código escrito (se ve como texto)"]],

@@ -42,8 +42,8 @@
   function drawAll() { drawBar(); drawList(); drawDetail(); }
   function drawBar() {
     var seg = FB2.$(".ns-seg"), w = FB2.$(".ns-why");
-    seg.innerHTML = Object.keys(PER).map(function (k) { return '<button class="rc-chip" data-p="' + k + '" aria-pressed="' + (per === k) + '">' + (k === "range" ? icon("calendar", "ic-16") : "") + PER[k][0] + "</button>"; }).join("");
-    w.innerHTML = '<span class="hint">Motivo</span>' + [["", "Todos"]].concat(Object.keys(DE.REASONS).map(function (k) { return [k, DE.REASONS[k]]; })).map(function (x) { return '<button class="rc-chip" data-w="' + x[0] + '" aria-pressed="' + (why === x[0]) + '">' + x[1] + "</button>"; }).join("");
+    seg.innerHTML = Object.keys(PER).map(function (k) { return '<button class="fchip" data-p="' + k + '" aria-pressed="' + (per === k) + '">' + (k === "range" ? icon("calendar", "ic-16") : "") + PER[k][0] + "</button>"; }).join("");
+    w.innerHTML = '<span class="hint">Motivo</span>' + [["", "Todos"]].concat(Object.keys(DE.REASONS).map(function (k) { return [k, DE.REASONS[k]]; })).map(function (x) { return '<button class="fchip" data-w="' + x[0] + '" aria-pressed="' + (why === x[0]) + '">' + x[1] + "</button>"; }).join("");
     FB2.iconize(seg);
     FB2.$$("[data-p]", seg).forEach(function (b) { b.onclick = function () { if (b.dataset.p === "range" && per !== "range") FB2.toast("Rango: del 08/11 al 08/12. En la aplicación se eligen las dos fechas.", { kind: "info" }); per = b.dataset.p; drawAll(); }; });
     FB2.$$("[data-w]", w).forEach(function (b) { b.onclick = function () { why = b.dataset.w; drawAll(); }; });

@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var D = window.D2, DEP = window.DEP, icon = FB2.icon, esc = FB2.esc, S = FB2.S, qty = FB2.qty, money = FB2.money;
-  var costs = FB2.can("Ver costos"), order = FB2.can("Encargar compras"), recv = DEP.perm("Recibir mercadería");
+  var costs = FB2.can("Ver costos"), order = FB2.can("Encargar compras"), recv = FB2.can("Recibir mercadería");
   var Q = new URLSearchParams(location.search), C = S["case"];
   var BY_CASE = { draft: "P-0148", partial: "P-0146", received: "P-0144", cancelled: "P-0141", incomplete: "P-0139", "": "P-0147" };
   var o = C === "new" ? { id: "P-0149", sid: null, state: "draft", date: "8/12", made: "Hoy 12:05", madeBy: FB2.PEOPLE[S.who].name, lines: [] } : JSON.parse(JSON.stringify(DEP.order(Q.get("o") || BY_CASE[C] || "P-0147")));
@@ -35,7 +35,7 @@
       (draft ? '<div class="input touch">' + icon("add") + '<input id="add" placeholder="Sumar un producto" autocomplete="off"></div><div class="po-found"></div>' : "") +
       '<div class="p-list">' + (o.lines.length ? o.lines.map(function (l, i) { var p = D.product(l.pid), bx = p.pack ? l.qty / p.pack : null, miss = l.got != null ? Math.max(0, l.qty - l.got) : l.qty;
         return '<div class="p-row" data-i="' + i + '"><span class="grow"><span class="t1">' + esc(p.desc) + '</span><span class="t2">' + (l.cust ? icon("person", "ic-16") + esc(l.cust.split(" ")[0]) + " · " : "") + (draft ? (bx != null ? bx * p.pack + " un." : esc(p.unit)) : (l.got != null ? "llegó " + l.got + " · falta " + miss : "falta " + miss)) + "</span></span>" +
-          (draft ? '<div class="dp-stepper"><button data-st="-1" aria-label="Menos">' + icon("subtract") + '</button><input value="' + (bx != null ? bx : l.qty) + '" readonly><button data-st="1" aria-label="Más">' + icon("add") + "</button></div>" : '<b class="num">' + (bx != null ? bx + (bx === 1 ? " caja" : " cajas") : qty(l.qty, p.unit)) + "</b>") + "</div>"; }).join("") : '<div class="empty"><h3>Sin renglones</h3></div>') + "</div>" +
+          (draft ? '<div class="stepper"><button data-st="-1" aria-label="Menos">' + icon("subtract") + '</button><input value="' + (bx != null ? bx : l.qty) + '" readonly><button data-st="1" aria-label="Más">' + icon("add") + "</button></div>" : '<b class="num">' + (bx != null ? bx + (bx === 1 ? " caja" : " cajas") : qty(l.qty, p.unit)) + "</b>") + "</div>"; }).join("") : '<div class="empty"><h3>Sin renglones</h3></div>') + "</div>" +
       ((o.purchases || []).length ? '<div class="p-section">Recibido</div><div class="p-list">' + o.purchases.map(function (id) { var c = DEP.purchase(id); return '<button class="p-row dp-prow" data-c="' + id + '">' + icon("vehicle-truck") + '<span class="grow"><span class="t1">' + esc(c.doc) + '</span><span class="t2">' + c.at + "</span></span>" + icon("chevron-right", "dp-chev") + "</button>"; }).join("") + "</div>" : "");
     FB2.iconize(F.page);
     FB2.$$("[data-c]", F.page).forEach(function (b) { b.onclick = function () { FB2.go("purchase", { c: b.dataset.c }); }; });

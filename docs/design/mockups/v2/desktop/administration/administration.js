@@ -14,7 +14,7 @@
     cases: [["conflict", "Otra persona lo cambió recién"], ["super", "Entró el Superadministrador"], ["savefail", "No se pudo recalcular los precios"], ["never", "Sin conexión, sin haberla abierto (con «Sin conexión»)"]],
     dots: function () {
       return [{ label: "Ir a los grupos", icon: "text-bullet-list-square", key: "G", act: focusGroups },
-        { label: "Ver los cambios en Quién hizo qué", icon: "history", key: "Q", perm: "Ver la auditoría", act: function () { FB2.go("audit-log"); } }];
+        { label: "Ver los cambios en Quién hizo qué", icon: "history", key: "Q", perm: "Ver quién hizo qué", act: function () { FB2.go("audit-log"); } }];
     },
     onKey: onKey,
     render: function (f) { F = f; build(); }
@@ -80,12 +80,12 @@
     drawGroups();
   }
   function drawAside() {
-    var box = F.page.querySelector(".ad-aside"), can = A.can("Cambiar los ajustes");
+    var box = F.page.querySelector(".ad-aside"), can = FB2.can("Cambiar los ajustes");
     box.innerHTML = '<div class="coach">' + icon("lightbulb") + "<b>" + esc(cur.name) + "</b><p>" + esc(cur.help) + "</p></div>" +
       '<div class="card ad-card"><h3>' + icon("people", "ic-16") + "Vale para todos</h3><p class=\"muted\">Se guarda al cambiarlo, sin botón: abajo aparece lo que cambió y «Deshacer» por 5 segundos. Los dispositivos abiertos lo reciben con su próximo pedido.</p>" +
       (can ? '<p class="hint">' + icon("checkmark-circle", "ic-16") + " Podés cambiarlos: tenés «Cambiar los ajustes».</p>" : '<p class="hint">' + icon("lock-closed", "ic-16") + " Para cambiar hace falta «Cambiar los ajustes». Lo tienen " + esc(A.HOLDERS["Cambiar los ajustes"]) + ".</p>") + "</div>" +
       '<div class="card ad-card"><h3>' + icon("history", "ic-16") + "Lo último que se cambió</h3>" + A.LOG.map(function (l) { return '<div class="ad-log"><span class="avatar sm">' + l[1].split(" ").map(function (w) { return w[0]; }).join("") + "</span><div><b>" + esc(l[2]) + '</b><span class="hint">' + esc(l[1]) + " · " + l[0] + "</span></div></div>"; }).join("") +
-      (FB2.can("Ver la auditoría") ? '<button class="link" data-go="audit-log">Ver todo en Quién hizo qué</button>' : "") + "</div>" +
+      (FB2.can("Ver quién hizo qué") ? '<button class="link" data-go="audit-log">Ver todo en Quién hizo qué</button>' : "") + "</div>" +
       '<div class="coach ad-keys">' + icon("keyboard") + "<b>Con el teclado</b><ul><li><span class=\"kbd\">Alt</span> + <span class=\"kbd\">G</span> y la letra del grupo</li><li><span class=\"kbd\">↑</span> <span class=\"kbd\">↓</span> los ajustes del grupo</li><li><span class=\"kbd\">←</span> <span class=\"kbd\">→</span> la opción · <span class=\"kbd\">Enter</span> el número</li></ul></div>";
     FB2.iconize(box); FB2.wireGo(box);
   }

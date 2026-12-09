@@ -14,7 +14,7 @@
     cases: [["new", "Llegan acciones nuevas"], ["scrolled", "«3 nuevas» (en otra página)"], ["filtered", "Con filtros"], ["empty", "Nada coincide"], ["loading", "Cargando"]],
     render: function (f) {
       F = f;
-      if (!A.can("Ver quién hizo qué")) { f.page.classList.add("noscroll"); FB2.noPermission(f.page, { perm: "Ver quién hizo qué", what: "ver Quién hizo qué" }); return; }
+      if (!FB2.can("Ver quién hizo qué")) { f.page.classList.add("noscroll"); FB2.noPermission(f.page, { perm: "Ver quién hizo qué", what: "ver Quién hizo qué" }); return; }
       build();
     }, onKey: onKey
   });

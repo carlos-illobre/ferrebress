@@ -8,7 +8,7 @@
   var Q = new URLSearchParams(location.search), C = S["case"] || "";
   var BY = { remito: "C-0313", cancelled: "C-0308", corrected: "C-0310", unsent: "C-0314", "": "C-0312" };
   var c = JSON.parse(JSON.stringify(DEP.purchase(Q.get("c") || BY[C] || "C-0312") || DEP.purchase("C-0312")));
-  var costs = FB2.can("Ver costos"), seeDebt = FB2.can("Ver la deuda con proveedores"), recv = DEP.perm("Recibir mercadería"), canVoid = DEP.perm("Anular compras");
+  var costs = FB2.can("Ver costos"), seeDebt = FB2.can("Ver la deuda con proveedores"), recv = FB2.can("Recibir mercadería"), canVoid = FB2.can("Anular compras");
   var F, sup = DEP.sup(c.sid);
 
   FB2.screen({
@@ -47,11 +47,11 @@
           (l.noProduct && recv && !c.cancelled ? '<button class="dots-btn" data-dots="row" data-i="' + i + '" aria-label="Más">' + icon("more-horizontal") + "</button>" : "<span></span>") + "</div>";
       }).join("") + "</section>";
     var o = c.order ? DEP.order(c.order) : null;
-    var data = '<section class="card"><div class="card-h">' + icon("receipt") + "<h3>Comprobante</h3></div><div class=\"dp-card-b\"><dl class=\"dp-kv pu-kv4\">" +
+    var data = '<section class="card"><div class="card-h">' + icon("receipt") + "<h3>Comprobante</h3></div><div class=\"dp-card-b\"><dl class=\"kv pu-kv4\">" +
       kv("Proveedor", '<a href="#" class="dp-link" data-go="supplier-account" data-go-params=\'{"s":"' + c.sid + '"}\'>' + esc(sup.name) + "</a>") + kv("Comprobante", esc(c.doc)) + kv("Fecha", c.date) +
       (c.kind === "invoice" ? kv("Plazo", (c.terms || sup.terms || 0) + " días") + kv("Vence", c.due || "—") : "") +
       kv("Recibió", esc(c.by) + " · " + c.at) + kv("Pedido", o ? '<a href="#" class="dp-link" data-go="purchase-order" data-go-params=\'{"o":"' + o.id + '"}\'>' + o.id + "</a>" : "Sin pedido") + "</dl>" +
-      (amountsShown() && c.total ? '<dl class="dp-kv pu-kv4 pu-tots">' + (c.net ? kv("Neto", money(c.net)) + kv("IVA 21 %", money(c.vat["21"])) : "") + (c.other ? kv("Otros impuestos y percepciones", money(c.other)) : "") + (c.discount ? kv("Descuento al pie", "− " + money(c.discount)) : "") + kv("<b>Total</b>", "<b>" + money(c.total) + "</b>") + "</dl>" : "") + "</div></section>";
+      (amountsShown() && c.total ? '<dl class="kv pu-kv4 pu-tots">' + (c.net ? kv("Neto", money(c.net)) + kv("IVA 21 %", money(c.vat["21"])) : "") + (c.other ? kv("Otros impuestos y percepciones", money(c.other)) : "") + (c.discount ? kv("Descuento al pie", "− " + money(c.discount)) : "") + kv("<b>Total</b>", "<b>" + money(c.total) + "</b>") + "</dl>" : "") + "</div></section>";
     F.page.innerHTML = marks + '<div class="dp"><div class="dp-main scroll-thin" style="overflow:auto">' + data + lines + '</div><aside class="dp-side scroll-thin">' + side() + "</aside></div>";
     FB2.iconize(F.page); FB2.wireGo(F.page);
     FB2.$$("[data-dots][data-i]", F.page).forEach(function (b) { b.onclick = function () { FB2.setMark(b.closest(".dp-row")); FB2.menu(b, [{ label: "Unirlo a su producto…", icon: "link", key: "U", net: true, act: function () { joinProduct(+b.dataset.i); } }]); }; });
@@ -65,7 +65,7 @@
     if (!seeDebt || c.kind !== "invoice") return '<div class="coach">' + icon("lightbulb") + "<b>Corregir o anular</b><p>Corregir cambia renglones o comprobante y mueve el stock y la deuda por la diferencia. Anular resta todo lo que sumó y no se deshace.</p></div>";
     var pays = c.sid === "ace" ? [{ date: "5/12", amount: 200000, how: "Transferencia", by: "Lucía Ferreyra" }] : [];
     var paid = c.paid || 0, left = c.cancelled ? 0 : c.total - paid;
-    return '<section class="card"><div class="card-h">' + icon("money") + "<h3>Lo que debe</h3></div><div class=\"dp-card-b\"><dl class=\"dp-kv\">" + kv("Total", money(c.total)) + kv("Pagado", money(paid)) + kv("<b>Falta</b>", "<b>" + money(left) + "</b>") + kv("Vence", c.due || "—") + "</dl>" +
+    return '<section class="card"><div class="card-h">' + icon("money") + "<h3>Lo que debe</h3></div><div class=\"dp-card-b\"><dl class=\"kv\">" + kv("Total", money(c.total)) + kv("Pagado", money(paid)) + kv("<b>Falta</b>", "<b>" + money(left) + "</b>") + kv("Vence", c.due || "—") + "</dl>" +
       (c.cancelled ? '<p class="hint">Anulada: no debe nada.</p>' : pays.length ? '<div class="dp-tl">' + pays.map(function (p) { return "<div>" + icon("payment") + "<span><b>" + money(p.amount) + " · " + p.how + '</b><span class="hint">' + p.date + " · " + esc(p.by) + "</span></span></div>"; }).join("") + "</div>" : '<p class="hint">Todavía no tiene pagos ni notas de crédito.</p>') +
       '<a href="#" class="dp-link" data-go="supplier-account" data-go-params=\'{"s":"' + c.sid + '"}\'>Ver la cuenta de ' + esc(sup.name) + icon("chevron-right") + "</a></div></section>";
   }
@@ -73,7 +73,7 @@
   function join() {
     var others = [{ id: c.id, doc: c.doc, date: c.date, on: true }, { id: "C-0306", doc: "Remito 0001-00004498", date: "1/12", on: false }];
     var L = FB2.sheet({ title: "Unir la factura", wide: true, body: '<div style="display:grid;gap:14px"><div class="rg-pick"><button class="btn" data-net>' + icon("phone") + 'Sacar con el celular</button><button class="btn">' + icon("arrow-upload") + 'Elegir un archivo</button><span class="hint">O cargala a mano:</span></div>' +
-      '<div class="rg-fields"><div class="field"><label>Tipo</label><div class="dp-seg"><button aria-checked="true">A</button><button>B</button><button>C</button></div></div><div class="field"><label for="jn">Número</label><div class="input"><input id="jn" value="0002-00088140" autofocus></div></div><div class="field"><label>Fecha</label><div class="input"><input value="8/12"></div></div></div>' +
+      '<div class="rg-fields"><div class="field"><label>Tipo</label><div class="seg"><button aria-checked="true">A</button><button>B</button><button>C</button></div></div><div class="field"><label for="jn">Número</label><div class="input"><input id="jn" value="0002-00088140" autofocus></div></div><div class="field"><label>Fecha</label><div class="input"><input value="8/12"></div></div></div>' +
       '<div class="rg-fields"><div class="field"><label>Neto</label><div class="input"><input value="140.400"></div></div><div class="field"><label>IVA 21 %</label><div class="input"><input value="29.484"></div></div><div class="field"><label>Total</label><div class="input"><input value="172.900"></div></div></div>' +
       '<div class="field"><span class="label">¿Qué remitos de ' + esc(sup.name) + ' cubre?</span>' + others.map(function (o) { return '<label class="rg-radio"><input type="checkbox" class="dp-check"' + (o.on ? " checked" : "") + "><span><b>" + o.id + "</b> · " + esc(o.doc) + " · " + o.date + "</span></label>"; }).join("") + "</div>" +
       '<div class="msgbar warn">' + icon("warning") + '<span class="grow"><b>La factura trae otras cantidades:</b> tornillos autoperforantes 14 (se recibieron 12) · arandela plana: no viene. El stock no cambia: si hace falta, corregí la compra.</span></div></div>',

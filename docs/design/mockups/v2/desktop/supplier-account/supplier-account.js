@@ -9,7 +9,7 @@
   var Q = new URLSearchParams(location.search), C = S["case"] || "";
   var sid = Q.get("s") || (C === "credit" ? "pin" : C === "favor" ? "her" : "bul");
   var sup = DEP.sup(sid), cat = window.CAT.SUPPLIERS.filter(function (x) { return x.id === sid; })[0] || {};
-  var pay = DEP.perm("Registrar pagos a proveedores"), admin = DEP.perm("Administrar proveedores");
+  var pay = FB2.can("Registrar pagos a proveedores"), admin = FB2.can("Administrar proveedores");
   var d0 = DEP.DEBT.filter(function (d) { return d.sid === sid; })[0] || { debt: 0, late: 0, credit: 0 };
   var st = { debt: d0.debt, late: d0.late, credit: d0.credit, terms: cat.terms || 0 };
   var invs = JSON.parse(JSON.stringify(DEP.INVOICES.filter(function (i) { return i.sid === sid; }))).sort(function (a, b) { return (b.late || 0) - (a.late || 0); });
@@ -59,7 +59,7 @@
   function side() {
     var s = FB2.$(".dp-side", F.page);
     s.innerHTML = '<div class="dp-band"><span class="t2">' + (st.debt ? "Se le debe" : st.credit ? "Saldo a favor" : "No se le debe nada") + '</span><b class="big">' + money(st.debt || st.credit) + "</b>" + (st.late ? '<span class="t2">Vencido ' + money(st.late) + "</span>" : st.credit ? '<span class="t2">Sale de lo que sobró del pago del 3/12. Se aplica solo a la próxima factura.</span>' : "") + "</div>" +
-      '<section class="card"><div class="card-h">' + icon("person") + '<h3>Contacto</h3></div><div class="dp-card-b"><dl class="dp-kv">' +
+      '<section class="card"><div class="card-h">' + icon("person") + '<h3>Contacto</h3></div><div class="dp-card-b"><dl class="kv">' +
       "<dt>Vendedor</dt><dd>" + esc(cat.seller || "—") + "</dd><dt>Teléfono</dt><dd>" + esc(cat.phone || "—") + "</dd><dt>Correo</dt><dd>" + esc(cat.email || "—") + "</dd><dt>CUIT</dt><dd>" + esc(cat.cuit || "—") + "</dd><dt>Plazo de pago</dt><dd>" + (st.terms ? st.terms + " días" : "Contado") + "</dd></dl>" +
       (cat.note ? '<p class="hint">' + esc(cat.note) + "</p>" : "") + (cat.whatsapp ? '<button class="btn">' + icon("chat") + "Escribirle por WhatsApp</button>" : "") + "</div></section>";
     FB2.iconize(s);
@@ -69,7 +69,7 @@
     var open = invs.filter(function (i) { return i.total > i.paid; });
     var L = FB2.sheet({ title: "Anotar un pago a " + sup.name, wide: true, body: '<div style="display:grid;gap:14px">' +
       '<div class="rg-fields"><div class="field"><label for="pa">Importe</label><div class="input lg">' + icon("money") + '<input id="pa" value="142.300" inputmode="decimal" autofocus></div></div><div class="field"><label for="pd">Fecha</label><div class="input lg">' + icon("calendar") + '<input id="pd" value="Hoy, 8/12"></div></div><div class="field"><label for="px">Descuento por pronto pago</label><div class="input lg"><input id="px" placeholder="0" inputmode="decimal"></div></div></div>' +
-      '<div class="field"><span class="label">Medio</span><div class="dp-seg" role="radiogroup">' + ["Efectivo", "Transferencia", "Cheque", "Otro"].map(function (m, i) { return '<button role="radio" data-m="' + m + '" aria-checked="' + (i === 1) + '">' + m + "</button>"; }).join("") + "</div></div>" +
+      '<div class="field"><span class="label">Medio</span><div class="seg" role="radiogroup">' + ["Efectivo", "Transferencia", "Cheque", "Otro"].map(function (m, i) { return '<button role="radio" data-m="' + m + '" aria-checked="' + (i === 1) + '">' + m + "</button>"; }).join("") + "</div></div>" +
       '<div class="field"><span class="label">¿A qué facturas?</span><span class="hint">Sin tildar ninguna, va a las más viejas primero.</span>' + open.map(function (i, k) { return '<label class="rg-radio"><input type="checkbox" class="dp-check" data-k="' + k + '"><span class="grow"><b>' + esc(i.doc) + "</b> · falta " + money(i.total - i.paid) + " · vence " + i.due + (i.late ? ' <span class="tag bad">Vencida</span>' : "") + "</span></label>"; }).join("") + "</div>" +
       '<div class="field"><label for="pn">Nota</label><div class="input"><input id="pn" placeholder="Opcional"></div></div>' +
       '<div class="card sa-prev" style="padding:12px 14px;background:var(--surface-2)"></div></div>',
@@ -102,7 +102,7 @@
   function credit() {
     var fl = DEP.FAULTY.filter(function (f) { return f.sid === sid && f.qty - f.closed > 0; });
     var L = FB2.sheet({ title: "Nota de crédito de " + sup.name, wide: true, body: '<div style="display:grid;gap:14px"><div class="rg-pick"><button class="btn">' + icon("phone") + 'Sacar con el celular</button><button class="btn">' + icon("arrow-upload") + 'Elegir un archivo</button><span class="hint">O cargala a mano:</span></div>' +
-      '<div class="rg-fields"><div class="field"><label>Tipo</label><div class="dp-seg"><button aria-checked="true">A</button><button>B</button><button>C</button></div></div><div class="field"><label for="cn">Número</label><div class="input"><input id="cn" placeholder="0001-00000000" autofocus></div></div><div class="field"><label>Fecha</label><div class="input"><input value="8/12"></div></div></div>' +
+      '<div class="rg-fields"><div class="field"><label>Tipo</label><div class="seg"><button aria-checked="true">A</button><button>B</button><button>C</button></div></div><div class="field"><label for="cn">Número</label><div class="input"><input id="cn" placeholder="0001-00000000" autofocus></div></div><div class="field"><label>Fecha</label><div class="input"><input value="8/12"></div></div></div>' +
       '<div class="rg-fields"><div class="field"><label>Neto</label><div class="input"><input value="54.810"></div></div><div class="field"><label>IVA 21 %</label><div class="input"><input value="11.510"></div></div><div class="field"><label>Total</label><div class="input"><input id="ct" value="66.320"></div></div></div>' +
       '<div class="field"><span class="label">¿Es por fallados?</span><span class="hint">Los que cubre quedan cerrados como «Lo pagó el proveedor»; lo que no cubre sigue abierto.</span>' +
       (fl.length ? fl.map(function (f) { var p = DEP.P(f.pid), n = f.qty - f.closed; return '<label class="rg-radio"><input type="checkbox" class="dp-check" checked><span class="grow"><b>' + esc(p.desc) + '</b> <span class="hint">' + esc(f.from.label) + '</span></span><span class="input" style="width:64px;height:28px"><input value="' + n + '" aria-label="Unidades"></span><span class="hint">de ' + n + "</span></label>"; }).join("") : '<p class="hint">No hay fallados abiertos de ' + esc(sup.name) + ".</p>") + "</div>" +

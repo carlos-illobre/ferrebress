@@ -20,14 +20,14 @@
     onKey: onKey,
     render: function (f) {
       F = f;
-      if (!A.can("Revisar las anomalías")) { f.page.classList.add("noscroll"); FB2.noPermission(f.page, { perm: "Revisar las anomalías", what: "ver las anomalías" }); return; }
+      if (!FB2.can("Revisar las anomalías")) { f.page.classList.add("noscroll"); FB2.noPermission(f.page, { perm: "Revisar las anomalías", what: "ver las anomalías" }); return; }
       build();
     }
   });
 
   function build() {
     F.page.classList.add("noscroll");
-    F.page.innerHTML = '<div class="an' + (FB2.offline() ? " net-gray" : "") + '"><section class="card an-list"><div class="an-filters"><div class="bb-seg" role="radiogroup" aria-label="Estado"></div><button class="pr-chip an-type">' + icon("filter", "ic-16") + '<span class="an-tl">Todos los tipos</span>' + icon("chevron-down", "ic-16") + '</button></div><div class="an-sum"></div><div class="an-rows scroll-thin" data-list></div>' +
+    F.page.innerHTML = '<div class="an' + (FB2.offline() ? " net-gray" : "") + '"><section class="card an-list"><div class="an-filters"><div class="seg" role="radiogroup" aria-label="Estado"></div><button class="pr-chip an-type">' + icon("filter", "ic-16") + '<span class="an-tl">Todos los tipos</span>' + icon("chevron-down", "ic-16") + '</button></div><div class="an-sum"></div><div class="an-rows scroll-thin" data-list></div>' +
       '<div class="coach an-coach">' + icon("lightbulb") + "<b>¿Qué hago con una anomalía?</b><p>Mirala, resolvela si hace falta (desde acá o desde lo que la causó) y marcala revisada, con una nota si querés. Muchas se cierran solas cuando deja de pasar lo que las abrió.</p></div></section>" +
       '<section class="card an-detail"><div class="an-db scroll-thin"></div><footer class="an-foot"></footer></section></div>';
     FB2.iconize(F.page);
@@ -39,7 +39,7 @@
   }
   function setState(s) { state = s; sel = null; draw(); }
   function draw() {
-    var seg = F.page.querySelector(".an-filters .bb-seg"), n = function (s) { return A.ANOMALIES.filter(function (a) { return a.state === s; }).length; };
+    var seg = F.page.querySelector(".an-filters .seg"), n = function (s) { return A.ANOMALIES.filter(function (a) { return a.state === s; }).length; };
     seg.innerHTML = [["open", "Abiertas"], ["reviewed", "Revisadas"], ["closed", "Cerradas"]].map(function (s) { return '<button role="radio" data-s="' + s[0] + '" aria-checked="' + (state === s[0]) + '">' + s[1] + ' <span class="an-n">' + n(s[0]) + "</span></button>"; }).join("");
     FB2.$$("[data-s]", seg).forEach(function (b) { b.onclick = function () { setState(b.dataset.s); }; });
     var tb = F.page.querySelector(".an-type"); tb.querySelector(".an-tl").textContent = type || chap || "Todos los tipos"; tb.setAttribute("aria-pressed", !!(type || chap));

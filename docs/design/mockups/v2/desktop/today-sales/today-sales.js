@@ -37,10 +37,10 @@
     var s = sales.length ? DE.daySummary(sales) : null;
     var top = "";
     if (all && s) {
-      top = '<div class="rc-kpis ts-kpis" style="--n:' + (profit ? 5 : 4) + '">' +
+      top = '<div class="kpis ts-kpis" style="--n:' + (profit ? 5 : 4) + '">' +
         kpi("Total vendido", money(s.total), "Sin lo anulado ni lo devuelto", "money") + kpi("Ventas", s.n, "Cobradas hoy", "receipt") + kpi("Promedio por venta", money(s.avg), "Total ÷ ventas", "calculator") +
         (profit ? kpi("Ganancia", money(s.profit), money(s.noCost) + " vendidos sin costo, aparte", "data-trending", "ok") : "") +
-        '<div class="rc-kpi ts-apart"><span class="k">' + icon("arrow-undo", "ic-16") + 'Aparte: no suma al total</span><div class="ts-ap"><span>Devuelto</span><b class="money">' + money(s.returned) + '</b></div><div class="ts-ap"><span>Anulado</span><b class="money">' + money(s.annulled) + '</b></div><div class="ts-ap"><span>Cobros de cta. cte.</span><b class="money">' + money(s.collected) + "</b></div></div></div>";
+        '<div class="kpi ts-apart"><span class="kpi-l">' + icon("arrow-undo", "ic-16") + 'Aparte: no suma al total</span><div class="ts-ap"><span>Devuelto</span><b class="money">' + money(s.returned) + '</b></div><div class="ts-ap"><span>Anulado</span><b class="money">' + money(s.annulled) + '</b></div><div class="ts-ap"><span>Cobros de cta. cte.</span><b class="money">' + money(s.collected) + "</b></div></div></div>";
     } else if (!all) {
       top = '<div class="msgbar">' + icon("info") + '<span class="grow"><b>Ves solo las ventas que cobraste vos hoy.</b> Los totales del día y las ventas de los demás se ven con «Ver las ventas del día».</span></div>';
     }
@@ -53,7 +53,7 @@
     drawList(); drawDetail();
     setTimeout(function () { qi.focus(); }, 40);
   }
-  function kpi(k, v, s, ic, tone) { return '<div class="rc-kpi ' + (tone || "") + '"><span class="k">' + icon(ic, "ic-16") + k + '</span><span class="v">' + v + '</span><span class="s">' + s + "</span></div>"; }
+  function kpi(k, v, s, ic, tone) { return '<div class="kpi ' + (tone || "") + '"><span class="kpi-l">' + icon(ic, "ic-16") + k + '</span><span class="kpi-v">' + v + '</span><span class="kpi-s">' + s + "</span></div>"; }
   function listed() {
     if (!q) return sales;
     var v = D.norm(q.trim()), num = v.replace(/[^0-9]/g, "");

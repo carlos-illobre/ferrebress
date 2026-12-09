@@ -18,6 +18,7 @@
     id: "ticket", part: "more", tab: from === "tickets" ? "tickets" : from, title: "El aviso " + t.n, icon: "person-feedback", crumb: "Más › Mejoras y errores › " + t.n,
     tabs: A.ticketsTabs(),
     cases: [["conflict", "Otro lo cambió mientras tanto"], ["merged", "Unido a otro (el 55)"], ["old-media", "Sin la captura ni las fotos"], ["from-error", "Armado desde un error"], ["author", "Visto por quien lo mandó"]],
+    back: function () { back(); }, backLabel: from === "all-tickets" ? "Todos" : from === "unreported-errors" ? "Errores sin aviso" : "Mis avisos",
     render: function (f) { F = f; build(); }, onKey: onKey
   });
   FB2A_wireAvisar();
@@ -25,11 +26,9 @@
   function canWrite() { return mineT || T.attend; }
   function build() {
     var s = T.stateOf(t), closed = s.state === "done" || s.state === "no";
-    F.actions.innerHTML = '<button class="btn subtle" data-a="back">' + icon("arrow-left") + (from === "all-tickets" ? "Todos" : from === "unreported-errors" ? "Errores sin aviso" : "Mis avisos") + "</button>" +
-      (T.attend || (mineT && closed) ? '<button class="btn subtle icon" data-dots="page" data-a="more" aria-label="Más opciones (Alt + .)">' + icon("more-horizontal") + "</button>" : "") +
+    F.actions.innerHTML = (T.attend || (mineT && closed) ? '<button class="btn subtle icon" data-dots="page" data-a="more" aria-label="Más opciones (Alt + .)">' + icon("more-horizontal") + "</button>" : "") +
       (T.attend && !t.same ? '<button class="btn primary" data-key="S" data-a="state" data-net>' + icon("arrow-swap") + "Cambiar el estado</button>" : mineT && closed && !t.same ? '<button class="btn primary" data-a="reopen" data-net>' + icon("arrow-counterclockwise") + "Reabrir</button>" : "");
     FB2.iconize(F.actions);
-    F.actions.querySelector("[data-a=back]").onclick = back;
     var st = F.actions.querySelector("[data-a=state]"); if (st) st.onclick = function () { stateMenu(st); };
     var ro = F.actions.querySelector("[data-a=reopen]"); if (ro) ro.onclick = function () { T.reopen(t, build); };
     var mo = F.actions.querySelector("[data-a=more]"); if (mo) mo.onclick = function () { moreMenu(mo); };

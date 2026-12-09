@@ -33,50 +33,134 @@
     var s = p.toString(); return s ? "?" + s : "";
   }
 
-  /* ======================= Quién entró y sus permisos (02 · R7) ======================= */
+  /* ======================= Quién entró y sus permisos (02 · R7) =======================
+     Todos los permisos de la aplicación, con su nombre y por grupo, como los lista 02 · R7.1. Ningún módulo ni
+     pantalla suma permisos ni los parcha: se pregunta con FB2.can("Nombre") o FB2.can(["Uno", "Otro"]) (alcanza
+     con uno). Un nombre que no está acá avisa en la consola. */
   var PEOPLE = { admin: { name: "Lucía Ferreyra", initials: "LF", roles: "Administrador" }, seller: { name: "Marcos Paz", initials: "MP", roles: "Vendedor" } };
-  var SELLER_LACKS = ["Ver costos", "Cambiar márgenes", "Cambiar los datos de un producto", "Unir productos", "Cargar listas", "Ajustar stock", "Ver cómo va el negocio",
-    "Ver la ganancia", "Ver la deuda con proveedores", "Vender sobre el límite", "Ver las personas", "Administrar roles", "Ver lo que no se vendió", "Encargar compras",
-    "Administración", "Administrar clientes", "Ver las ventas del día", "Ver la auditoría", "Aceptar cambios sin la venta"];
-  function can(perm) { if (!perm) return true; if (S.who === "admin") return true; return SELLER_LACKS.indexOf(perm) < 0; }
-  var HOLDERS = { admin: "Lucía Ferreyra (Administrador) y Héctor Bustos (Superadministrador)" };
+  var PERM_GROUPS = [
+    { id: "users", name: "Usuarios", icon: "people-team", desc: "Las personas, sus sesiones y los roles", perms: [
+      ["Ver las personas", "Abrir Usuarios: la lista y la tarjeta de cada persona, con sus sesiones y sus celulares", "people"],
+      ["Administrar personas", "Cambiar el nombre y el correo, borrar, dar de baja y de alta; autorizar, junto con «Administrar roles»", "person-add"],
+      ["Cortar sesiones y huellas", "Cerrar sesiones, quitar celulares con huella y «Se perdió un celular»", "phone-dismiss"],
+      ["Administrar roles", "Abrir Roles, armar los roles y darlos o sacarlos", "lock-closed"],
+      ["Ver quién hizo qué", "Ver todo lo que hizo cada persona, sin huecos", "history"]] },
+    { id: "sell", name: "Vender", icon: "cart", desc: "El mostrador, las ventas y las devoluciones", perms: [
+      ["Vender", "Armar una venta y cobrarla", "cart"], ["Poner precio a mano", "Cambiar el precio de un renglón al vender", "edit"],
+      ["Hacer descuentos sobre el tope", "Pasar el descuento que fija Administración", "tag"], ["Vender en cuenta corriente", "Cobrar a la cuenta de un cliente", "receipt-money"],
+      ["Vender sobre el límite", "Pasarse del límite de la cuenta de un cliente", "warning"], ["Ver las ventas del día", "Ver lo vendido hoy por todos", "receipt"],
+      ["Ver ventas de otros días", "Buscar ventas pasadas", "calendar"], ["Anular ventas del día", "Anular una venta de hoy", "dismiss-circle"],
+      ["Anular ventas de cualquier día", "Anular una venta pasada", "delete"], ["Registrar devoluciones", "Cambiar o devolver lo vendido", "arrow-undo"],
+      ["Aceptar cambios sin la venta", "Hacer un cambio sin encontrar la venta", "arrow-swap"], ["Ver lo que no se vendió", "Ver lo que no se pudo vender por falta", "arrow-trending-down"]] },
+    { id: "catalog", name: "Catálogo", icon: "tag-multiple", desc: "Productos, listas de precios y proveedores", perms: [
+      ["Ver costos", "Ver costos, márgenes y proveedores", "eye"], ["Administrar proveedores", "Cargar y cambiar proveedores", "building-retail"],
+      ["Cargar listas", "Subir y aplicar listas de precios", "text-bullet-list-square"], ["Cambiar márgenes", "Poner el margen de un producto", "calculator"],
+      ["Cambiar los datos de un producto", "Unidad, IVA, código, foto, mínimo", "box"], ["Unir productos", "Unir y separar duplicados", "merge"],
+      ["Chatear con la IA", "Preguntarle a la IA por una lista", "bot"]] },
+    { id: "deposit", name: "Depósito", icon: "box-multiple", desc: "El stock y los conteos", perms: [
+      ["Ajustar stock", "«Hay N» y «Sacar N»", "box-checkmark"], ["Contar stock", "Contar un sector y poner sectores", "number-symbol"]] },
+    { id: "buy", name: "Compras", icon: "shopping-bag", desc: "Pedidos, mercadería y pagos a proveedores", perms: [
+      ["Encargar compras", "Armar pedidos a proveedores", "clipboard-text-ltr"], ["Recibir mercadería", "Recibir lo que llega", "vehicle-truck"],
+      ["Anular compras", "Anular una compra cargada", "dismiss-circle"], ["Registrar pagos a proveedores", "Anotar lo que se le paga a un proveedor", "money-hand"],
+      ["Ver la deuda con proveedores", "Ver cuánto se le debe a cada proveedor", "wallet"]] },
+    { id: "customers", name: "Clientes", icon: "people", desc: "Las cuentas de los clientes", perms: [
+      ["Ver clientes", "Ver la lista y la ficha de los clientes", "people"], ["Administrar clientes", "Dar de alta y cambiar clientes", "person-add"],
+      ["Cobrar cuentas corrientes", "Cobrar lo que debe un cliente", "receipt-money"], ["Devolver saldo a favor", "Devolver plata a un cliente", "arrow-undo"]] },
+    { id: "cash", name: "Caja", icon: "money", desc: "La caja y sus cierres", perms: [
+      ["Cerrar la caja", "Contar y cerrar la caja", "drawer"], ["Mover dinero de la caja", "Retiros, gastos e ingresos", "money-hand"],
+      ["Ver los cierres de caja", "Ver los cierres pasados", "history"], ["Ajustar la caja", "Anotar un ajuste de caja", "edit"]] },
+    { id: "business", name: "Negocio", icon: "data-trending", desc: "Cómo va el negocio", perms: [
+      ["Ver cómo va el negocio", "Ver ventas, compras e inventario", "data-trending"], ["Ver la ganancia", "Ver la ganancia en todas partes", "savings"],
+      ["Cargar gastos", "Anotar los gastos del negocio", "wallet"]] },
+    { id: "tickets", name: "Mejoras y errores", icon: "person-feedback", desc: "Los avisos de todos", perms: [
+      ["Atender mejoras y errores", "Ver todos los avisos, contestarlos y cambiarles el estado", "person-feedback"]] },
+    { id: "processes", name: "Procesos", icon: "flash", desc: "Los pasos guardados", perms: [
+      ["Ver procesos", "Ver y seguir los procesos", "flash"], ["Dibujar procesos", "Armar y cambiar procesos", "edit"]] },
+    { id: "offline", name: "Sin conexión", icon: "cloud-off", desc: "Seguir atendiendo sin internet", perms: [
+      ["Trabajar sin conexión", "Vender, cobrar y contar sin internet", "cloud-off"]] },
+    { id: "admin", name: "Administración", icon: "toolbox", desc: "Los ajustes para todos", perms: [
+      ["Cambiar los ajustes", "Los ajustes de Administración", "settings"], ["Revisar las anomalías", "Aceptar o rechazar lo que no pasó", "warning"],
+      ["Cambiar la clave de la IA", "La clave de la IA. Solo el Superadministrador", "key"], ["Cargar el certificado de ARCA", "El CUIT y el certificado para facturar. Solo el Superadministrador", "shield-keyhole"]] }
+  ];
+  var ALL_PERMS = []; PERM_GROUPS.forEach(function (g) { g.perms.forEach(function (p) { ALL_PERMS.push(p[0]); }); });
+  /* Los dos que van solo al Superadministrador (02 · R7.4): en la maqueta, con el caso «super» de la pantalla */
+  var SUPER_ONLY = ["Cambiar la clave de la IA", "Cargar el certificado de ARCA"];
+  /* Lo que incluye cada permiso (02 · R7.1 y el capítulo que lo define) */
+  var INCLUDES = {
+    "Administrar personas": ["Ver las personas"], "Cortar sesiones y huellas": ["Ver las personas"], "Administrar roles": ["Ver las personas"],
+    "Ver quién hizo qué": ["Ver las personas", "Ver costos"], "Ver la ganancia": ["Ver cómo va el negocio", "Ver costos", "Ver la deuda con proveedores"],
+    "Ajustar la caja": ["Ver los cierres de caja"], "Vender sobre el límite": ["Vender en cuenta corriente"], "Registrar pagos a proveedores": ["Ver la deuda con proveedores"],
+    "Administrar clientes": ["Ver clientes"], "Dibujar procesos": ["Ver procesos"],
+    "Anular ventas de cualquier día": ["Vender", "Ver las ventas del día", "Ver ventas de otros días", "Anular ventas del día"]
+  };
+  /* Los roles de quien entra en la maqueta: el Administrador tiene todo menos lo del Superadministrador; el Vendedor,
+     lo del rol que propone la maqueta (el mismo de Más → Usuarios → Roles): sin «Ver clientes», de un cliente ve
+     solo el nombre, el teléfono y el saldo */
+  var ROLE_PERMS = {
+    admin: ALL_PERMS.filter(function (p) { return SUPER_ONLY.indexOf(p) < 0; }),
+    seller: ["Vender", "Vender en cuenta corriente", "Registrar devoluciones", "Cobrar cuentas corrientes", "Cerrar la caja",
+      "Mover dinero de la caja", "Contar stock", "Recibir mercadería", "Ver procesos"]
+  };
+  var warned = {};
+  function can(perm) {
+    if (!perm) return true;
+    if (Array.isArray(perm)) return perm.some(can);
+    if (ALL_PERMS.indexOf(perm) < 0) { if (!warned[perm]) { warned[perm] = true; console.warn("FB2.can: el permiso «" + perm + "» no está en la lista de 02 · R7.1"); } return S.who === "admin"; }
+    if (SUPER_ONLY.indexOf(perm) >= 0) return S["case"] === "super";
+    return ROLE_PERMS[S.who === "seller" ? "seller" : "admin"].indexOf(perm) >= 0;
+  }
+  function permName(perm) { return Array.isArray(perm) ? perm.join("» o «") : perm; }
+  function holders(perm) {
+    var list = Array.isArray(perm) ? perm : [perm];
+    if (list.every(function (p) { return SUPER_ONLY.indexOf(p) >= 0; })) return "Héctor Bustos (Superadministrador)";
+    var seller = list.some(function (p) { return ROLE_PERMS.seller.indexOf(p) >= 0; });
+    return "Lucía Ferreyra (Administrador), Héctor Bustos (Superadministrador)" + (seller ? " y quien tiene el rol Vendedor" : "");
+  }
+  var PERMS = { groups: PERM_GROUPS, all: ALL_PERMS, superOnly: SUPER_ONLY, includes: INCLUDES, roles: ROLE_PERMS, holders: holders };
 
-  /* ======================= El menú: seis partes y sus pestañas (00 · R1.1, R1.2) ======================= */
+  /* ======================= El menú: seis partes y sus pestañas (00 · R1.1, R1.2) =======================
+     Cada pestaña: [id, nombre, ícono, permiso (o lista: alcanza con uno), número, tono, para qué sirve (en Más), "soon"].
+     Lo que no se puede usar no aparece (02 · R7.7). */
+  var CASH_ANY = ["Mover dinero de la caja", "Ver los cierres de caja", "Ajustar la caja"];   // la pestaña Caja: mover dinero o ver los cierres (14)
   var MENU = [
     { id: "sell", name: "Vender", icon: "cart", key: "V", tabs: [
-      ["sale", "Vender", "cart"], ["today-sales", "Ventas del día", "receipt"], ["quotes", "Presupuestos", "document-text"], ["customer-orders", "Pedidos de clientes", "clipboard-task"]] },
-    { id: "cash", name: "Caja", icon: "money", key: "J", tabs: [["cash-register", "Caja", "money"], ["register-closings", "Cierres", "history"]] },
+      ["sale", "Vender", "cart", "Vender"], ["today-sales", "Ventas del día", "receipt", ["Vender", "Ver las ventas del día"]],
+      ["quotes", "Presupuestos", "document-text", "Vender"], ["customer-orders", "Pedidos de clientes", "clipboard-task", "Vender"]] },
+    { id: "cash", name: "Caja", icon: "money", key: "J", tabs: [["cash-register", "Caja", "money", CASH_ANY], ["register-closings", "Cierres", "history", ["Ver los cierres de caja", "Ajustar la caja"]]] },
     { id: "catalog", name: "Catálogo", icon: "tag-multiple", key: "C", tabs: [
-      ["products", "Productos", "box"], ["price-lists", "Listas", "text-bullet-list-square", "Cargar listas"], ["duplicates", "Duplicados", "copy", "Unir productos", 6], ["free-items", "Ítems libres", "note", "Cargar listas"]] },
+      ["products", "Productos", "box"], ["price-lists", "Listas", "text-bullet-list-square"],                       // Listas, para todos (08 · R1.3)
+      ["duplicates", "Duplicados", "copy", "Unir productos", 6], ["free-items", "Ítems libres", "note", "Cargar listas"]] },
     { id: "deposit", name: "Depósito", icon: "box-multiple", key: "D", tabs: [
       ["stock", "Stock", "box-checkmark", null, 12], ["faulty", "Fallados", "wrench"], ["to-buy", "Para comprar", "shopping-bag", "Encargar compras"],
-      ["purchase-orders", "Pedidos a proveedores", "clipboard-text-ltr", "Encargar compras"], ["receive", "Recibir", "vehicle-truck"], ["counts", "Conteos", "number-symbol"]] },
-    { id: "business", name: "Negocio", icon: "data-trending", key: "N", tabs: [
+      ["purchase-orders", "Pedidos a proveedores", "clipboard-text-ltr", "Encargar compras"], ["receive", "Recibir", "vehicle-truck", ["Recibir mercadería", "Anular compras"]],
+      ["counts", "Conteos", "number-symbol", ["Contar stock", "Ajustar stock"]]] },
+    { id: "business", name: "Negocio", icon: "data-trending", key: "N", tabs: [                                       // 14 · R9.3
       ["overview", "Resumen", "data-trending", "Ver cómo va el negocio"], ["business-sales", "Ventas", "data-bar-vertical", "Ver cómo va el negocio"],
-      ["business-purchases", "Compras", "shopping-bag", "Ver cómo va el negocio"], ["inventory", "Inventario", "box", "Ver cómo va el negocio"],
-      ["expenses", "Gastos", "wallet", "Ver cómo va el negocio"], ["accountant", "Para el contador", "calculator", "Ver cómo va el negocio"],
-      ["customers", "Clientes", "people"], ["suppliers-debt", "Proveedores", "building-retail", "Ver la deuda con proveedores", 2, "bad"],
+      ["business-purchases", "Compras", "shopping-bag", "Ver la deuda con proveedores"], ["inventory", "Inventario", "box", ["Ver cómo va el negocio", "Ver la ganancia"]],
+      ["expenses", "Gastos", "wallet", ["Ver la ganancia", "Cargar gastos"]], ["accountant", "Para el contador", "calculator", "Ver la ganancia"],
+      ["customers", "Clientes", "people"], ["suppliers-debt", "Proveedores", "building-retail", null, 2, "bad", null, null, "Ver la deuda con proveedores"],   // para todos; los importes, con el permiso
       ["not-sold", "Lo que no se vendió", "arrow-trending-down", "Ver lo que no se vendió"]] },
     { id: "more", name: "Más", icon: "apps", key: "M", tabs: [
-      ["processes", "Procesos", "flash", null, null, null, "Los pasos guardados para tareas de todos los días"],
-      ["tickets", "Mejoras y errores", "person-feedback", null, 2, null, "Avisar algo que anda mal o pedir una mejora, y seguir tus avisos"],
-      ["users", "Usuarios", "people-team", "Ver las personas", null, null, "Quién entra, sus roles y quién hizo qué"],
+      ["processes", "Procesos", "flash", "Ver procesos", null, null, "Los pasos guardados para tareas de todos los días"],
+      ["tickets", "Mejoras y errores", "person-feedback", null, 2, "own", "Avisar algo que anda mal o pedir una mejora, y seguir tus avisos"],   // su número no suma al de Más
+
+      ["users", "Usuarios", "people-team", ["Ver las personas", "Administrar roles", "Ver quién hizo qué"], null, null, "Quién entra, sus roles y quién hizo qué"],
       ["device-settings", "Configuración", "settings", null, null, null, "Lo de este dispositivo: la hora, sin conexión y tus dispositivos"],
-      ["administration", "Administración", "toolbox", "Administración", 3, "bad", "Los ajustes para todos, las anomalías y la IA"],
+      ["administration", "Administración", "toolbox", null, 3, "bad", "Los ajustes para todos, las anomalías y la IA"],   // cualquiera con sesión (06 · R1.2)
       ["manual", "Manual", "question-circle", null, null, null, "Cómo se usa cada pantalla, paso a paso", "soon"]] }
   ];
   /* Las pestañas de Usuarios (Más → Usuarios) */
-  var USERS_TABS = [["users", "Usuarios", "people-team", "Ver las personas"], ["roles", "Roles", "lock-closed", "Administrar roles"], ["audit-log", "Quién hizo qué", "history", "Ver la auditoría"]];
-  function tabObj(t) { return { id: t[0], name: t[1], icon: t[2], perm: t[3], count: t[4], tone: t[5], desc: t[6], soon: t[7] === "soon" }; }
+  var USERS_TABS = [["users", "Usuarios", "people-team", "Ver las personas"], ["roles", "Roles", "lock-closed", "Administrar roles"], ["audit-log", "Quién hizo qué", "history", "Ver quién hizo qué"]];
+  function tabObj(t) { return { id: t[0], name: t[1], icon: t[2], perm: t[3], count: t[8] && !can(t[8]) ? null : t[4], tone: t[5], desc: t[6], soon: t[7] === "soon" }; }
   function partTabs(part) {
     var p = MENU.filter(function (m) { return m.id === part; })[0]; if (!p) return [];
     var tabs = p.tabs.map(tabObj);
-    if (DEV === "phone" && part === "sell") tabs = tabs.concat(MENU[1].tabs.map(tabObj));    // Caja va como pestaña de Vender (R1.1)
+    if (DEV === "phone" && part === "sell") tabs = tabs.concat([tabObj(MENU[1].tabs[0])]);    // Caja va como pestaña de Vender; Cierres, dentro de Caja (00 · R1.1)
     return tabs.filter(function (t) { return can(t.perm); });
   }
   function partCount(part) {
-    var tabs = partTabs(part); if (DEV === "phone" && part === "sell") tabs = tabs.slice(0, 4);
-    var n = 0, bad = false; tabs.forEach(function (t) { if (t.count) { n += t.count; if (t.tone === "bad") bad = true; } });
+    var tabs = partTabs(part);
+    var n = 0, bad = false; tabs.forEach(function (t) { if (t.count && t.tone !== "own") { n += t.count; if (t.tone === "bad") bad = true; } });
     return n ? { n: n, bad: bad } : null;
   }
   function partVisible(m) { return partTabs(m.id).length > 0; }
@@ -86,7 +170,10 @@
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function icon(name, cls) { var p = window.I2[name] || window.I2[String(name).replace(/-f$/, "")] || window.I2["circle"]; return '<span class="ic ' + (cls || "") + '" aria-hidden="true"><svg viewBox="0 0 20 20">' + p + "</svg></span>"; }
+  var missingIcons = {};
+  function icon(name, cls) {
+    var p = window.I2[name] || window.I2[String(name).replace(/-f$/, "")];
+    if (!p) { if (!missingIcons[name]) { missingIcons[name] = true; console.warn("FB2.icon: falta el ícono «" + name + "» en common/icons.js"); } p = window.I2["circle"]; } return '<span class="ic ' + (cls || "") + '" aria-hidden="true"><svg viewBox="0 0 20 20">' + p + "</svg></span>"; }
   function iconize(root) { $$("i[data-i]", root || document).forEach(function (i) { var t = document.createElement("span"); t.innerHTML = icon(i.dataset.i, i.className); i.replaceWith(t.firstChild); }); }
   function thousands(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/g, "."); }
   function money(n) { if (n == null) return "—"; var neg = n < 0; n = Math.round(Math.abs(n)); return (neg ? "− " : "") + "$ " + thousands(String(n)); }
@@ -148,6 +235,8 @@
       if (o.onClose && silent !== true) o.onClose();
     }
     l.el = el; l.body = b; l.close = close; l.kind = "sheet";
+    /* El título de una hoja que cambia (otro paso, otro modo): texto, o html con { html: true } */
+    l.setTitle = function (t, opt) { var t2 = el.querySelector(".sheet-h h2"); if (opt && opt.html) { t2.innerHTML = t; iconize(t2); } else t2.textContent = t; t2.classList.remove("swap"); void t2.offsetWidth; t2.classList.add("swap"); };
     pushLayer(l);
     setTimeout(function () { var f = DEV === "desktop" && el.querySelector("[autofocus], .sheet-b input:not([type=checkbox]):not([type=radio])"); if (f) f.focus(); }, 60);
     return l;
@@ -265,7 +354,7 @@
   var PENDING = [
     { what: "Venta de $ 18.500", when: "Hoy 11:42", icon: "cart" },
     { what: "Cobro de cuenta de Ramón Quiroga, $ 40.000", when: "Hoy 11:05", icon: "receipt-money" },
-    { what: "Conteo de Pasillo 1 · Fijaciones, 6 renglones", when: S.net === "late" ? "Ayer 17:30" : "Hoy 10:20", icon: "number-symbol", old: S.net === "late" }
+    { what: "Conteo de Pasillo 2 · Herramientas, 2 renglones", when: S.net === "late" ? "Ayer 17:30" : "Hoy 10:20", icon: "number-symbol", old: S.net === "late" }
   ];
 
   function linkDetail(anchor) {
@@ -320,17 +409,15 @@
         .then(function (ok) { if (ok) toast("Saliste. (En la aplicación, se vuelve a la entrada.)", { kind: "info" }); });
     } else toast("Saliste. (En la aplicación, se vuelve a la entrada.)", { kind: "info" });
   }
-  /* «Avisar»: el aviso nuevo (12 · pantalla 2). Anda también sin conexión. */
+  /* «Avisar»: el aviso nuevo completo (12 · pantalla 2), el de common/modules/new-ticket.js, desde cualquier pantalla:
+     la barra de arriba, el menú de la persona y Más del celular. Si la pantalla no lo cargó, se carga al pedirlo.
+     Anda también sin conexión. */
   function newTicket(o) {
-    o = o || {};
-    var l = sheet({ title: "Avisar", body:
-      '<div style="display:grid;gap:14px"><p class="muted">' + (DEV === "desktop" ? "Contanos qué pasó o qué te gustaría que haga la aplicación. Le llega a quien la mejora y lo seguís en Más → Mejoras y errores." : "Va a Mejoras y errores.") + '</p>' +
-      '<div class="opts" style="display:flex;gap:8px"><button class="tab" aria-selected="true" data-t="bad">' + icon("error-circle") + 'Algo anda mal</button><button class="tab" data-t="idea">' + icon("lightbulb") + "Quiero una mejora</button></div>" +
-      '<div class="field"><label for="tk">Qué pasó</label><div class="input" style="height:auto;padding:8px 10px"><textarea id="tk" rows="5" style="border:0;outline:0;width:100%;resize:none;background:transparent" placeholder="' + (DEV === "desktop" ? "Por ejemplo: al cobrar con débito no me dejó poner las cuotas" : "Qué pasó") + '"></textarea></div>' +
-      '<span class="hint">' + icon("image", "ic-16") + " Va con una captura de esta pantalla, con los datos de clientes y los costos tapados.</span></div></div>",
-      foot: '<button class="btn" data-close>Cancelar</button><button class="btn primary" data-a="send">' + icon("send") + "Mandar el aviso</button>" });
-    $$("[data-t]", l.el).forEach(function (b) { b.onclick = function () { $$("[data-t]", l.el).forEach(function (x) { x.setAttribute("aria-selected", "false"); }); b.setAttribute("aria-selected", "true"); }; });
-    l.el.querySelector("[data-a=send]").onclick = function () { l.close(); toast(S.net === "on" ? "Aviso mandado. Lo seguís en Mejoras y errores." : "Aviso guardado: sale cuando vuelva la conexión.", {}); };
+    o = o || { fromAvisar: true };
+    if (window.FB2.openNewTicket) { window.FB2.openNewTicket(o); return; }
+    var sc = document.createElement("script"); sc.src = "../../common/modules/new-ticket.js";
+    sc.onload = function () { window.FB2.openNewTicket(o); };
+    document.head.appendChild(sc);
   }
 
   /* ======================= Sin permiso (02 · pantalla 4) ======================= */
@@ -338,11 +425,11 @@
     var html = '<div class="np" style="display:grid;place-items:center;flex:1;padding:24px"><div class="card" style="max-width:' + (DEV === "desktop" ? "640px" : "100%") + ';width:100%;padding:' + (DEV === "desktop" ? "32px" : "24px 20px") + ';display:grid;gap:16px">' +
       '<div style="display:flex;gap:16px;align-items:center"><span style="width:56px;height:56px;border-radius:50%;background:var(--warn-bg);color:var(--warn);display:grid;place-items:center;flex:none">' + icon("lock-closed", "ic-28") + "</span>" +
       '<div><h2 class="t-sub1">' + (DEV === "desktop" ? "No tenés permiso para " + esc(o.what) : "Sin permiso") + '</h2><p class="muted">' + (DEV === "desktop" ? "Para usar esto hace falta un permiso que tu rol no tiene. No es un error: se pide." : esc(o.what)) + "</p></div></div>" +
-      '<dl class="kv" style="font-size:14px;grid-template-columns:auto 1fr"><dt>Falta</dt><dd style="text-align:left">«' + esc(o.perm) + '»</dd><dt>Lo tienen</dt><dd style="text-align:left">' + HOLDERS.admin + '</dd><dt>Lo da</dt><dd style="text-align:left">Quien tiene «Administrar roles», en Más → Usuarios → Roles</dd></dl>' +
+      '<dl class="kv" style="font-size:14px;grid-template-columns:auto 1fr"><dt>Falta</dt><dd style="text-align:left">«' + esc(permName(o.perm)) + '»</dd><dt>Lo tienen</dt><dd style="text-align:left">' + esc(holders(o.perm)) + '</dd><dt>Lo da</dt><dd style="text-align:left">Quien tiene «Administrar roles», en Más → Usuarios → Roles</dd></dl>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-a="copy">' + icon("copy") + 'Copiar el pedido</button><button class="btn" data-a="home">' + icon("arrow-left") + "Ir a Vender</button></div>" +
       (DEV === "desktop" ? '<div class="coach">' + icon("lightbulb") + '<b>¿Qué conviene hacer?</b><p>Copiá el pedido y mandáselo a quien lo da. Cuando te lo den, esta pantalla se abre sola la próxima vez: no hace falta salir.</p></div>' : "") + "</div></div>";
     target.innerHTML = html; iconize(target);
-    target.querySelector("[data-a=copy]").onclick = function () { toast("Copiado: «Marcos Paz pide «" + o.perm + "» para " + o.what + "».»"); };
+    target.querySelector("[data-a=copy]").onclick = function () { toast("Copiado: «" + PEOPLE[S.who].name + " pide «" + permName(o.perm) + "» para " + o.what + "».»"); };
     target.querySelector("[data-a=home]").onclick = function () { go("sale"); };
   }
 
@@ -356,7 +443,7 @@
     var l;
     if (DEV === "phone") {
       var nocam = S["case"] === "nocamera";
-      var modes = o.modes ? '<div class="sc-modes" role="radiogroup" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--stroke-3);margin-bottom:12px">' + o.modes.map(function (m) { return '<button role="radio" data-mode="' + m[0] + '" style="flex:1;height:40px;border:0;border-radius:999px;font:inherit;font-weight:600">' + esc(m[1]) + "</button>"; }).join("") + "</div>" : "";
+      var modes = o.modes ? '<div class="seg full sc-modes" role="radiogroup" style="margin-bottom:12px">' + o.modes.map(function (m) { return '<button role="radio" data-mode="' + m[0] + '">' + esc(m[1]) + "</button>"; }).join("") + "</div>" : "";
       l = sheet({ title: o.fromDesktop ? "La computadora quiere escanear" : "Escanear", full: true, back: true, body: modes +
         (nocam ? '<div style="display:grid;gap:10px;justify-items:center;text-align:center;padding:40px 8px">' + icon("camera", "ic-48") + '<h3 class="t-sub2">No se puede usar la cámara</h3><p class="muted">En Chrome: tocá el candado de la barra, Permisos, Cámara, Permitir.</p></div>'
           : '<div class="cam" style="position:relative;height:420px;border-radius:16px;overflow:hidden;background:radial-gradient(120% 80% at 50% 40%,#3a4048,#14171b)">' +
@@ -388,7 +475,7 @@
     }
     $$("[data-code]", l.el).forEach(function (b) { b.onclick = function () { read(b.dataset.code); }; });
     function paintModes() {
-      $$("[data-mode]", l.el).forEach(function (b) { var on = (b.dataset.mode === "run") === !!o.continuous; b.setAttribute("aria-checked", on); b.style.background = on ? "#fff" : "transparent"; b.style.color = on ? "var(--brand-80)" : "var(--fg-2)"; b.style.boxShadow = on ? "var(--sh-2)" : "none"; });
+      $$("[data-mode]", l.el).forEach(function (b) { b.setAttribute("aria-checked", (b.dataset.mode === "run") === !!o.continuous); });
       var cl = l.el.querySelector(".cam-label"); if (cl) cl.innerHTML = o.continuous ? 'Lee de corrido · <span class="rc">' + reads + "</span> leídos · cada uno suma 1" : "Apuntá al código";
     }
     $$("[data-mode]", l.el).forEach(function (b) { b.onclick = function () { o.continuous = b.dataset.mode === "run"; paintModes(); if (o.onMode) o.onMode(o.continuous); }; });
@@ -404,7 +491,7 @@
   /* ======================= La foto para la computadora (03 · pantalla 3) ======================= */
   function photoRequest(o) {
     if (DEV === "desktop") {
-      if (S.link === "none") { toast("La foto se saca con el celular: vinculalo primero.", { kind: "info", action: ["Vincular el celular", function () { linkDetail($(".link-chip")); }] }); return; }
+      if (S.link === "none") { toast("Sin celular vinculado: elegí la foto como archivo o vinculá el celular.", { kind: "info", action: ["Vincular el celular", function () { linkDetail($(".link-chip")); }] }); return; }
       var bar = h('<div class="waitbar" style="bottom:20px;min-width:520px" role="status">' + icon("phone", "ic-24") + '<div class="grow"><b>' + (S.link === "asleep" ? "Abrí Ferrebress en el celular" : S.link === "paused" ? "El espejo está en pausa" : "Esperando la foto del celular…") + '</b><span class="hint">' + esc(o.purpose) + ' · Esc cancela</span><div class="progress"><i></i></div></div><button class="btn" data-a="cancel">Cancelar</button></div>');
       document.body.appendChild(bar);
       var l = { close: function () { bar.remove(); popLayer(l); }, kind: "strip" }; pushLayer(l);
@@ -453,7 +540,7 @@
     document.body.appendChild(btn);
     btn.onclick = function () {
       var groups = [
-        ["Quién entró", "who", [["admin", "Administrador"], ["seller", "Vendedor"]], "El Vendedor no tiene «Ver costos», ni los números del negocio, ni cambiar márgenes ni datos de productos."],
+        ["Quién entró", "who", [["admin", "Administrador"], ["seller", "Vendedor"]], "El Vendedor tiene lo del rol Vendedor: vende, cobra, mueve la caja, la cierra, cuenta y recibe. No ve costos, ni los números del negocio, ni los cierres, ni los datos de los clientes."],
         ["Conexión", "net", [["on", "En línea"], ["sending", "Enviando"], ["off", "Sin conexión"], ["late", "Sin conexión hace mucho"]]],
         ["Trabajar sin conexión", "ow", [["1", "Habilitado"], ["0", "No"]]],
         ["Vínculo con el otro dispositivo", "link", [["none", "Sin vincular"], ["direct", "Directo"], ["server", "Por el servidor"], ["asleep", "Sin conectar"], ["paused", "En pausa"]]],
@@ -485,24 +572,60 @@
         "<span>" + esc(t.name) + "</span>" + (t.count ? '<span class="count' + (t.tone === "bad" ? " bad" : "") + '">' + t.count + "</span>" : "") + (t.soon ? '<span class="tab-soon">Pronto</span>' : "") + "</a>";
     }).join("");
   }
-  /* Deja a la vista las que entran enteras, en orden; las demás van a «Más», al final (00 · R1.11) */
+  /* Deja a la vista las que entran enteras, en orden; las demás van a «Más», al final (00 · R1.11, en los dos
+     dispositivos). Si la abierta queda en «Más», «Más» se pinta elegido con su ícono y su nombre, acortado con «…» si
+     no entra (el nombre entero, en el globo y en la lista). Se vuelve a medir cuando termina de cargar la letra. */
   function fitTabs(box, tabs, current) {
     box.innerHTML = tabsHtml(tabs, current); iconize(box);
-    var all = $$(".tab", box), avail = box.clientWidth;
-    var total = all.reduce(function (a, t) { return a + t.offsetWidth + 6; }, 0);
-    if (total <= avail + 2) { wireTabs(box); return; }
-    var more = h('<button class="tab more" role="tab" aria-haspopup="menu">' + icon("more-horizontal") + "<span>Más</span>" + icon("chevron-down", "chev") + "</button>");
+    var all = $$(".tab", box), avail = box.clientWidth, GAP = 6;
+    var widths = all.map(function (t) { return t.getBoundingClientRect().width; });
+    var total = widths.reduce(function (a, w) { return a + w + GAP; }, -GAP);
+    if (total <= avail + 1) { wireTabs(box); refit(box, tabs, current); return; }
+    var more = h('<button class="tab more" role="tab" aria-haspopup="menu">' + icon("more-horizontal") + '<span class="lbl">Más</span>' + icon("chevron-down", "chev") + "</button>");
     box.appendChild(more);
-    var room = avail - more.offsetWidth - 6, used = 0, hidden = [];
-    all.forEach(function (t, i) { used += t.offsetWidth + 6; if (used > room) { hidden.push(tabs[i]); t.remove(); } });
-    var selHidden = hidden.filter(function (t) { return t.id === current; })[0];
-    if (selHidden) { more.setAttribute("aria-selected", "true"); more.innerHTML = icon(selHidden.icon + "-f") + "<span>" + esc(selHidden.name) + "</span>" + icon("chevron-down", "chev"); }
-    var hiddenCount = hidden.reduce(function (a, t) { return a + (t.count || 0); }, 0);
-    if (hiddenCount && !selHidden) more.insertBefore(h('<span class="count">' + hiddenCount + "</span>"), more.lastChild);
+    function place(moreW) {   // cuántas entran enteras, dejando lugar para «Más»
+      var used = moreW, n = 0;
+      for (var i = 0; i < all.length; i++) { if (used + GAP + widths[i] > avail) break; used += GAP + widths[i]; n++; }
+      return n;
+    }
+    var n = place(more.getBoundingClientRect().width);
+    var selIdx = tabs.map(function (t) { return t.id; }).indexOf(current);
+    var selHidden = null;
+    function selInMore() {   // la pestaña abierta quedó escondida: «Más» la muestra
+      selHidden = tabs[selIdx];
+      more.setAttribute("aria-selected", "true"); more.title = selHidden.name + " · en Más";
+      more.innerHTML = icon(selHidden.icon + "-f") + '<span class="lbl">' + esc(selHidden.name) + "</span>" + icon("chevron-down", "chev");
+      more.querySelector(".lbl").style.maxWidth = Math.max(56, Math.min(DEV === "phone" ? 150 : 200, avail * 0.45)) + "px";
+      n = Math.min(n, place(more.getBoundingClientRect().width));
+    }
+    if (selIdx >= 0 && selIdx >= n) selInMore();
+    /* El número de «Más» (lo escondido que pide algo) también ocupa: si no entra, se esconde una pestaña más */
+    var hidden, cnt = null;
+    for (;;) {
+      hidden = tabs.slice(n);
+      if (cnt) more.removeChild(cnt); cnt = null;
+      var hiddenCount = hidden.reduce(function (a, t) { return a + (t.count && t.id !== current && t.tone !== "own" ? t.count : 0); }, 0);
+      var hiddenBad = hidden.some(function (t) { return t.count && t.tone === "bad"; });
+      /* Con la pestaña abierta adentro, el número va separado por una raya: es de lo escondido, no de la abierta */
+      if (hiddenCount) { cnt = h('<span class="more-n' + (selHidden ? " split" : "") + '" title="' + hiddenCount + ' para atender en las otras pestañas"><span class="count' + (hiddenBad ? " bad" : "") + '">' + hiddenCount + "</span></span>"); more.insertBefore(cnt, more.lastChild); }
+      var used = more.getBoundingClientRect().width; for (var k = 0; k < n; k++) used += GAP + widths[k];
+      if (used <= avail + 1 || n === 0) break;
+      n--; if (!selHidden && selIdx >= 0 && selIdx >= n) { cnt = null; selInMore(); }
+    }
+    all.forEach(function (t, i) { if (i >= n) box.removeChild(t); });
     more.onclick = function () {
-      menu(more, hidden.map(function (t) { return { label: t.name + (t.id === current ? " · abierta" : "") + (t.count ? " (" + t.count + ")" : ""), icon: t.id === current ? t.icon + "-f" : t.icon, act: function () { if (!t.soon) go(t.id); }, disabled: t.soon, why: t.soon ? "Pronto" : null }; }), { alignLeft: true });
+      menu(more, hidden.map(function (t) { return { label: t.name + (t.id === current ? " · abierta" : "") + (t.count ? " (" + t.count + ")" : ""), icon: t.id === current ? t.icon + "-f" : t.icon, act: function () { if (!t.soon && t.id !== current) go(t.id); }, disabled: t.soon, why: t.soon ? "Pronto" : null }; }), { alignLeft: true });
     };
     wireTabs(box);
+    refit(box, tabs, current);
+  }
+  /* Con la letra cargada o al cambiar el ancho, se vuelve a medir */
+  function refit(box, tabs, current) {
+    box._fit = [tabs, current];
+    if (box._refit) return; box._refit = true;
+    var again = function () { if (document.contains(box) && box._fit) fitTabs(box, box._fit[0], box._fit[1]); };
+    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(again);
+    var w = box.clientWidth; window.addEventListener("resize", function () { if (box.clientWidth !== w) { w = box.clientWidth; again(); } });
   }
   function wireTabs(box) {
     $$("a.tab", box).forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); if (a.classList.contains("soon")) return; if (a.getAttribute("aria-selected") === "true") return; go(a.dataset.tab); }); });
@@ -531,7 +654,7 @@
       b.addEventListener("mouseleave", function () { if (b._tip) { b._tip.remove(); b._tip = null; } });
     });
     nav.appendChild(h('<div class="nav-foot"><div class="nav-sep"></div><button class="nav-it" data-a="keys" title="Las teclas">' + icon("keyboard") + '<span class="lbl">Alt muestra las teclas</span></button></div>'));
-    var main = h('<main class="main"><div class="frame-notices"></div><header class="page-head"><span class="ph-icon">' + icon(cfg.icon || "apps") + '</span><div class="ph-t"><h1>' + esc(cfg.title) + "</h1>" +
+    var main = h('<main class="main"><div class="frame-notices"></div><header class="page-head">' + (cfg.back ? '<button class="ph-back" data-a="back" title="Volver (Esc)">' + icon("arrow-left") + "<span>" + esc(backLabel(cfg)) + "</span></button>" : "") + '<span class="ph-icon">' + icon(cfg.icon || "apps") + '</span><div class="ph-t"><h1>' + esc(cfg.title) + "</h1>" +
       (cfg.sub ? '<div class="ph-sub">' + cfg.sub + "</div>" : "") + '</div><div class="ph-actions"></div></header>' +
       (cfg.noTabs ? "" : '<div class="tabbar"><div class="tabs" role="tablist"></div><div class="tabs-aside"></div></div>') + '<div class="page ' + (cfg.pageClass || "") + '"></div></main>');
     app.appendChild(top); app.appendChild(nav); app.appendChild(main);
@@ -544,6 +667,7 @@
     top.querySelector("[data-a=ticket]").onclick = function () { newTicket(); };
     top.querySelector("[data-a=person]").onclick = function (e) { personMenu(e.currentTarget); };
     nav.querySelector("[data-a=keys]").onclick = shortcutsHelp;
+    var bk = main.querySelector(".ph-back"); if (bk) bk.onclick = backFn(cfg);
     return { app: app, page: main.querySelector(".page"), actions: main.querySelector(".ph-actions"), aside: main.querySelector(".tabs-aside"), notices: main.querySelector(".frame-notices"), head: main.querySelector(".page-head") };
   }
   function moreMenu(anchor) {
@@ -583,12 +707,30 @@
     var dock = null; if (cfg.dock) { dock = h('<div class="p-dock"></div>'); app.appendChild(dock); }
     if (!cfg.noNav) app.appendChild(nav);
     document.body.appendChild(app); iconize(app);
-    if (!cfg.noTabs) fitTabs(head.querySelector(".tabs"), cfg.tabs || partTabs(cfg.part === "cash" ? "sell" : cfg.part), cfg.tab);
+    if (!cfg.noTabs) fitTabs(head.querySelector(".tabs"), cfg.tabs || partTabs(cfg.part === "cash" ? "sell" : cfg.part), cfg.tab === "register-closings" ? "cash-register" : cfg.tab);   // Cierres está dentro de Caja
     var lc = head.querySelector(".link-chip"); if (lc) lc.onclick = function () { linkDetail(lc); };
     var nc = head.querySelector(".net-chip"); if (nc) nc.onclick = function () { pendingDetail(nc); };
-    var bk = head.querySelector("[data-a=back]"); if (bk) bk.onclick = cfg.back === true ? function () { history.back(); } : cfg.back;
+    var bk = head.querySelector("[data-a=back]"); if (bk) bk.onclick = backFn(cfg);
     body.addEventListener("scroll", function () { head.classList.toggle("shadow", body.scrollTop > 2 || !!cfg.noTabs); });
     return { app: app, page: body, actions: head.querySelector(".p-acts"), notices: notices, dock: dock, head: head };
+  }
+  /* «Volver» del encabezado, para las pantallas que no son pestañas: cfg.back = true (atrás), "<id>" (esa pantalla)
+     o una función; cfg.backLabel, a dónde vuelve («Pedidos», «Roles»…). Esc también vuelve, si nada está abierto. */
+  function backLabel(cfg) {
+    if (cfg.backLabel) return cfg.backLabel;
+    var n = typeof cfg.back === "string" ? nameOf(cfg.back) : null;
+    return n && n !== cfg.back ? n : "Volver";
+  }
+  function backFn(cfg) {
+    if (typeof cfg.back === "function") return cfg.back;
+    if (typeof cfg.back === "string") return function () { go(cfg.back); };
+    return function () { history.back(); };
+  }
+  /* A pantalla completa, sin el marco (la cinta): cfg.bare. La pantalla dibuja todo en f.page, incluso cómo salir. */
+  function buildBare(cfg) {
+    var app = h('<div id="app" class="bare"><div class="frame-notices"></div><div class="page bare-page"></div></div>');
+    document.body.appendChild(app); document.body.classList.add("bare-mode");
+    return { app: app, page: app.querySelector(".bare-page"), actions: h("<span></span>"), notices: app.querySelector(".frame-notices"), head: null };
   }
   /* Más en el celular: una sola lista, sin grupos, con la persona, «Avisar» y «Salir» (00 · R1.2, R1.10) */
   function phoneMore() {
@@ -640,7 +782,8 @@
     if (e.key === "Escape") {
       if (t) { e.preventDefault(); t.close(); return; }
       if (screenCfg && screenCfg.onKey && screenCfg.onKey(e)) { e.preventDefault(); return; }
-      if (marked()) { clearMark(); e.preventDefault(); }
+      if (marked()) { clearMark(); e.preventDefault(); return; }
+      if (screenCfg && screenCfg.back && !screenCfg.bare) { e.preventDefault(); backFn(screenCfg)(); }
       return;
     }
     if (t) return;   // en una hoja, las flechas son de sus campos
@@ -686,7 +829,7 @@
     if (S.ow) document.body.classList.add("offline-work");
     if (S.net === "late") document.body.classList.add("late");
     document.body.classList.add(DEV);
-    var f = DEV === "desktop" ? buildDesktop(cfg) : buildPhone(cfg);
+    var f = cfg.bare ? buildBare(cfg) : DEV === "desktop" ? buildDesktop(cfg) : buildPhone(cfg);
     if (cfg.dots) {
       var db = h('<button class="' + (DEV === "desktop" ? "dots-btn boxed" : "p-ib") + '" data-dots="page" aria-label="Más acciones de la pantalla" title="Más acciones (Alt + .)">' + icon("more-horizontal") + "</button>");
       f.actions.appendChild(db);
@@ -706,7 +849,7 @@
   function wireGo(root) { $$("[data-go]", root).forEach(function (el) { if (el._go) return; el._go = true; el.addEventListener("click", function (e) { e.preventDefault(); go(el.dataset.go, el.dataset.goParams ? JSON.parse(el.dataset.goParams) : null); }); }); }
 
   window.FB2 = {
-    device: DEV, S: S, can: can, MENU: MENU, partTabs: partTabs, PEOPLE: PEOPLE,
+    device: DEV, S: S, can: can, PERMS: PERMS, permName: permName, MENU: MENU, USERS_TABS: USERS_TABS, partTabs: partTabs, PEOPLE: PEOPLE,
     $: $, $$: $$, h: h, esc: esc, icon: icon, iconize: iconize, money: money, money2: money2, qty: qty,
     href: href, go: go, ready: ready, wireGo: wireGo, query: query,
     toast: toast, sheet: sheet, dialog: dialog, confirm: confirm, menu: menu, flyout: flyout, busy: busy,

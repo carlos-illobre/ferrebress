@@ -7,9 +7,9 @@
   var FROM = 7 * 60 + 30, TO = 12 * 60 + 30, acts, cols, all, cur = 0, iso = null, open = false, timer = null, day = 6, root;
   var reduce = S.motion === "reduce" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  FB2.screen({ id: "audit-tape", part: "more", tab: "audit-log", title: "La cinta", phoneTitle: "La cinta", icon: "filmstrip", noTabs: true,
+  FB2.screen({ id: "audit-tape", bare: true, part: "more", tab: "audit-log", title: "La cinta", phoneTitle: "La cinta", icon: "filmstrip", noTabs: true,
     cases: [["too-many", "Más de 2.000 acciones"], ["isolated", "Aislando a Lucía"], ["others", "Otras personas abiertas"]],
-    render: function (f) { if (!A.can("Ver quién hizo qué")) { FB2.noPermission(f.page, { perm: "Ver quién hizo qué", what: "ver la cinta" }); return; } build(); } });
+    render: function (f) { if (!FB2.can("Ver quién hizo qué")) { FB2.noPermission(f.page, { perm: "Ver quién hizo qué", what: "ver la cinta" }); return; } build(); } });
 
   function build() {
     acts = A.ACTIONS.slice().sort(function (a, b) { return a.min - b.min; });
@@ -19,7 +19,7 @@
     cur = acts.reduce(function (best, a, i) { return Math.abs(a.min - at) < Math.abs(acts[best].min - at) ? i : best; }, 0);
     if (S["case"] === "isolated") iso = "lf";
     if (S["case"] === "others") open = true;
-    root = FB2.h('<div class="pt" role="dialog" aria-label="La cinta"></div>'); document.body.appendChild(root);
+    root = FB2.h('<div class="pt" role="dialog" aria-label="La cinta"></div>'); (FB2.$(".bare-page") || document.body).appendChild(root);
     draw();
   }
   function y(min) { return (min - FROM) / (TO - FROM); }

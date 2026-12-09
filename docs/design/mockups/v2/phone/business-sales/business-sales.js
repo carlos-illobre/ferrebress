@@ -27,7 +27,7 @@
       (pOk() ? '<div class="bz-note">' + icon("info", "ic-16") + "Sin costo (ítems libres y servicios): " + money(X.noCost) + ", sin ganancia.</div>" : "");
     var rows = { pay: X.byPay, people: X.people, wd: X.weekdays, hours: X.hours }[split];
     h += '<div class="bz-sec">Cómo se vendió</div><div class="bz-chips hidden-scroll" role="radiogroup">' + SPLITS.map(function (s) { return '<button role="radio" data-split="' + s[0] + '" aria-checked="' + (s[0] === split) + '">' + s[1] + "</button>"; }).join("") + "</div>" +
-      '<div class="bz-list">' + rows.map(function (r) { return '<div class="bz-li">' + (r.icon ? icon(r.icon) : "") + '<span class="grow"><span class="t1">' + esc(r.name) + '</span><span class="t2">' + (r.n ? cnt(r.n) + " ventas" : "Cerrado") + '</span></span><span class="r"><b class="num">' + (r.amt ? money(r.amt) : "—") + "</b><span>" + bz.pct1(r.share * 100) + " %</span></span></div>"; }).join("") + "</div>";
+      '<div class="bz-list">' + rows.map(function (r) { return '<div class="bz-li">' + (r.icon ? icon(r.icon) : "") + '<span class="grow"><span class="t1">' + esc(r.name) + '</span><span class="t2">' + (r.n ? cnt(r.n) + " ventas" : "Cerrado") + '</span></span><span class="r"><b class="num">' + (r.amt ? money(r.amt) : "—") + "</b>" + bz.share(r.share) + "</span></div>"; }).join("") + "</div>";
     var list = X.ranking.filter(function (r) { return (!sup || r.sup === sup) && (!brand || r.brand === brand); })
       .sort(function (a, b) { return sort === "profit" ? (b.profit || -1) - (a.profit || -1) : b[sort] - a[sort]; });
     var shown = more ? list : list.slice(0, 6), fil = (sup ? 1 : 0) + (brand ? 1 : 0);

@@ -9,7 +9,7 @@
   var list = S["case"] === "empty" ? [] : C.CLOSINGS;
 
   FB2.screen({
-    id: "register-closings", part: "cash", tab: "register-closings", title: "Cierres", icon: "history",
+    id: "register-closings", part: "cash", tab: "register-closings", title: "Cierres", icon: "history", back: "cash-register",   // dentro de Caja (00 · R1.1)
     cases: [["empty", "Ninguno todavía"], ["open", "Con un cierre abierto"], ["mover", "Sin «Ver los cierres»"]],
     dots: function () {
       var it = [{ head: "Persona" }];

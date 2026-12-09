@@ -32,8 +32,8 @@
     var ai = { "ai-cap": "Solo con reglas: tope de la IA", "ai-off": "Solo con reglas: IA apagada" }[S["case"]];
     if (ai) html += '<div class="msgbar ' + (S["case"] === "ai-off" ? "" : "warn") + '">' + icon("sparkle") + '<span class="grow">' + ai + "</span></div>";
     if (searching) html += '<div class="pd-run">' + '<span class="spin" style="color:var(--brand-80)"></span><div class="grow"><b>Buscando duplicados</b><div class="progress"><i></i></div><span class="t2">0 de 9.828</span></div><button class="btn" data-a="cancel">Cancelar</button></div>';
-    html += '<div class="pd-chips hidden-scroll"><button class="pl-chip" data-m="" aria-pressed="' + !filt + '">Todas <span class="n">' + queue.length + "</span></button>" +
-      PL.MOTIVES.map(function (m) { return '<button class="pl-chip" data-m="' + m[0] + '" aria-pressed="' + (filt === m[0]) + '"' + (count(m[0]) ? "" : " disabled") + ">" + icon(m[2], "ic-16") + m[1] + ' <span class="n">' + count(m[0]) + "</span></button>"; }).join("") + "</div>";
+    html += '<div class="pd-chips hidden-scroll"><button class="fchip" data-m="" aria-pressed="' + !filt + '">Todas <span class="n">' + queue.length + "</span></button>" +
+      PL.MOTIVES.map(function (m) { return '<button class="fchip" data-m="' + m[0] + '" aria-pressed="' + (filt === m[0]) + '"' + (count(m[0]) ? "" : " disabled") + ">" + icon(m[2], "ic-16") + m[1] + ' <span class="n">' + count(m[0]) + "</span></button>"; }).join("") + "</div>";
     if (!v.length) {
       html += queue.length ? '<div class="empty"><div class="art">' + icon("filter") + '</div><h3>Ninguna con ese motivo</h3><button class="btn touch" data-a="nof">Sacar el filtro</button></div>'
         : '<div class="empty"><div class="art">' + icon("checkmark-circle") + '</div><h3>No hay duplicados para mirar</h3><button class="btn touch primary" data-a="search" data-net>' + icon("arrow-sync") + "Buscar duplicados</button></div>";

@@ -14,7 +14,7 @@
   });
   function build() {
     F.page.innerHTML = (FB2.offline() ? '<div class="msgbar warn">' + icon("wifi-off") + '<span class="grow">Necesita conexión · 12:38</span></div>' : "") +
-      '<div class="rc-kpis co-kpis" style="--n:3"></div><div class="rc-find"><div class="input touch">' + icon("search") + '<input id="q" placeholder="Nombre, teléfono o producto" autocomplete="off"></div></div><div class="co-list' + (FB2.offline() ? " net-gray" : "") + '"></div>';
+      '<div class="kpis co-kpis" style="--n:3"></div><div class="rc-find"><div class="input touch">' + icon("search") + '<input id="q" placeholder="Nombre, teléfono o producto" autocomplete="off"></div></div><div class="co-list' + (FB2.offline() ? " net-gray" : "") + '"></div>';
     if (F.dock) { F.dock.innerHTML = '<button class="btn primary touch block" data-a="take" data-net>' + icon("add") + "Tomar un pedido</button>"; FB2.iconize(F.dock); F.dock.querySelector("[data-a=take]").onclick = take; }
     FB2.iconize(F.page);
     var qi = FB2.$("#q"); qi.oninput = function () { clearTimeout(qi._t); qi._t = setTimeout(function () { q = qi.value; draw(); }, 150); };
@@ -27,7 +27,7 @@
     var n = function (f) { return list.filter(f).length; };
     var k = [["pending", "Pendientes", n(function (o) { return o.state === "pending"; })], ["arrived", "Llegaron", n(function (o) { return o.state === "arrived" || o.state === "partial"; })], ["unclaimed", "Sin retirar", n(function (o) { return o.state === "unclaimed"; })]];
     var kb = F.page.querySelector(".co-kpis");
-    kb.innerHTML = k.map(function (x) { return '<button class="rc-kpi' + (x[0] === "unclaimed" && x[2] ? " bad" : "") + '" data-k="' + x[0] + '" aria-pressed="' + (stat === x[0]) + '"><span class="k">' + x[1] + '</span><span class="v">' + x[2] + "</span></button>"; }).join("");
+    kb.innerHTML = k.map(function (x) { return '<button class="kpi' + (x[0] === "unclaimed" && x[2] ? " bad" : "") + '" data-k="' + x[0] + '" aria-pressed="' + (stat === x[0]) + '"><span class="kpi-l">' + x[1] + '</span><span class="kpi-v">' + x[2] + "</span></button>"; }).join("");
     FB2.$$("[data-k]", kb).forEach(function (b) { b.onclick = function () { stat = stat === b.dataset.k ? null : b.dataset.k; draw(); }; });
     var v = D.norm(q.trim());
     var ls = list.filter(function (o) {
@@ -79,7 +79,7 @@
     function render() {
       var keep = {}; ["tp-n", "tp-t", "tp-d", "tp-dep"].forEach(function (id) { var e = l.body.querySelector("#" + id); if (e) keep[id] = e.value; });
       l.body.innerHTML = '<div class="input touch">' + icon("search") + '<input id="tp-q" placeholder="Producto o descripción" autocomplete="off"></div><div class="re-pick" id="tp-pk"></div>' +
-        lines.map(function (x, i) { return '<div class="re-ln on"><div class="d"><b>' + esc(x.desc) + '</b><span class="hint">' + (x.p ? money(x.p.p) + " c/u" : "Libre") + '</span></div><span class="re-qty"><button data-m="' + i + '">' + icon("subtract", "ic-16") + "</button><span>" + x.q + '</span><button data-p="' + i + '">' + icon("add", "ic-16") + "</button></span></div>"; }).join("") +
+        lines.map(function (x, i) { return '<div class="re-ln on"><div class="d"><b>' + esc(x.desc) + '</b><span class="hint">' + (x.p ? money(x.p.p) + " c/u" : "Libre") + '</span></div><span class="stepper"><button data-m="' + i + '">' + icon("subtract", "ic-16") + "</button><span>" + x.q + '</span><button data-p="' + i + '">' + icon("add", "ic-16") + "</button></span></div>"; }).join("") +
         '<div class="field"><label for="tp-n">Nombre</label><div class="input touch"><input id="tp-n" value="' + esc(keep["tp-n"] != null ? keep["tp-n"] : C === "take" ? "Taller Los Hornos" : "") + '"></div></div><div class="field"><label for="tp-t">Teléfono</label><div class="input touch"><input id="tp-t" inputmode="tel" value="' + esc(keep["tp-t"] != null ? keep["tp-t"] : C === "take" ? "221 555-0131" : "") + '"></div></div>' +
         '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px"><div class="field"><label for="tp-d">Para el</label><div class="input touch"><input id="tp-d" value="' + esc(keep["tp-d"] != null ? keep["tp-d"] : "15/12") + '"></div></div><div class="field"><label for="tp-dep">Seña</label><div class="input touch">$<input id="tp-dep" inputmode="numeric" placeholder="Opcional" value="' + esc(keep["tp-dep"] || "") + '"></div></div></div>';
       FB2.iconize(l.body);

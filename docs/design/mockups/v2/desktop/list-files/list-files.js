@@ -6,7 +6,7 @@
   "use strict";
   var A = FB2.adm, icon = FB2.icon, esc = FB2.esc, S = FB2.S;
   var F, sel = null;
-  var del = function () { return A.can("Cambiar los ajustes"); };
+  var del = function () { return FB2.can("Cambiar los ajustes"); };
 
   FB2.screen({
     id: "list-files", part: "more", tab: "list-files", tabs: A.tabs(), title: "Archivos de listas", icon: "storage",
@@ -53,7 +53,7 @@
   }
   function rowMenu(r) {
     var f = A.FILES.filter(function (x) { return x.id === r.dataset.f; })[0], busy = f.status === "reading" || f.status === "applying";
-    A.menu(r.querySelector("[data-dots]"), [
+    FB2.menu(r.querySelector("[data-dots]"), [
       { label: "Bajar el archivo", icon: "arrow-download", key: "B", net: true, act: function () { FB2.toast("Bajando «" + esc(f.file) + "» (" + mb(f.mb) + ")."); } },
       { label: "Borrar", icon: "delete", key: "R", danger: true, perm: "Cambiar los ajustes", net: true, disabled: busy, why: busy ? "La lista se está " + (f.status === "reading" ? "leyendo" : "aplicando") : null, act: function () { remove(f); } }]);
   }

@@ -21,7 +21,7 @@
   function build() {
     F.page.classList.add("noscroll");
     F.page.innerHTML = '<div class="dp"><section class="card dp-list"><div class="dp-top"><div class="input lg dp-q" data-key="B">' + icon("search") + '<input id="q" placeholder="Buscá por producto o proveedor" autocomplete="off"></div>' +
-      '<div class="dp-seg" role="tablist"><button role="tab" data-v="open" data-key="A">' + icon("wrench") + 'Abiertos <span class="count">' + list.length + '</span></button><button role="tab" data-v="closed" data-key="C">' + icon("checkmark-circle") + "Cerrados</button></div></div>" +
+      '<div class="seg" role="tablist"><button role="tab" data-v="open" data-key="A">' + icon("wrench") + 'Abiertos <span class="count">' + list.length + '</span></button><button role="tab" data-v="closed" data-key="C">' + icon("checkmark-circle") + "Cerrados</button></div></div>" +
       '<div class="dp-rows scroll-thin" data-list></div></section><aside class="dp-side scroll-thin"></aside></div>';
     FB2.iconize(F.page);
     FB2.$("#q").oninput = function () { q = this.value; draw(); };
@@ -68,8 +68,8 @@
   }
   function side() {
     var s = FB2.$(".dp-side", F.page), n = list.reduce(function (a, x) { return a + x.qty; }, 0), sups = {}; list.forEach(function (x) { sups[x.sid] = 1; });
-    s.innerHTML = '<div class="dp-kpis" style="--n:2"><div class="card dp-kpi warn"><span class="lbl">' + icon("wrench") + "Abiertos</span><b>" + n + '</b><span class="hint">de ' + Object.keys(sups).length + " proveedores</span></div>" +
-      '<div class="card dp-kpi"><span class="lbl">' + icon("clock") + "El más viejo</span><b>" + (list.length ? Math.max.apply(null, list.map(function (x) { return x.days; })) : 0) + ' días</b><span class="hint">Taladro, Importadora Delta</span></div></div>' +
+    s.innerHTML = '<div class="kpis" style="--n:2"><div class="card kpi warn"><span class="kpi-l">' + icon("wrench") + "Abiertos</span><b>" + n + '</b><span class="hint">de ' + Object.keys(sups).length + " proveedores</span></div>" +
+      '<div class="card kpi"><span class="kpi-l">' + icon("clock") + "El más viejo</span><b>" + (list.length ? Math.max.apply(null, list.map(function (x) { return x.days; })) : 0) + ' días</b><span class="hint">Taladro, Importadora Delta</span></div></div>' +
       '<div class="coach">' + icon("lightbulb") + "<b>Cómo llega algo acá</b><ul><li>Un cliente lo devuelve fallado (Ventas del día → Cambiar o devolver).</li><li>Llega roto en una compra (Recibir → «Llegó roto»).</li><li>Está fallado en el estante: «Sacar N» con el motivo «Fallado».</li></ul><p>Lo fallado no vuelve al stock ni se vende.</p></div>" +
       '<div class="coach">' + icon("arrow-swap") + "<b>Cómo se cierra</b><p>Desde el «…» del fallado, cuando el proveedor responde:</p><ul><li><b>Lo cambió</b>: lo nuevo entra al stock.</li><li><b>Lo pagó</b>: se carga su nota de crédito.</li><li><b>Se descartó</b>: sale sin mover stock.</li></ul><p>Si cambia 2 de 3, cerrás 2 y queda 1 abierto.</p></div>" +
       (adjust ? "" : '<p class="hint">' + icon("lock-closed", "ic-16") + " Cerrar un fallado pide «Ajustar stock».</p>");
@@ -90,7 +90,7 @@
     var L = FB2.sheet({ title: "Cerrar el fallado", body:
       '<div class="sa-p">' + D.thumb(p) + '<span class="grow"><b>' + esc(p.desc) + '</b><span class="hint">' + esc(DEP.sup(x.sid).name) + " · " + esc(x.from.label) + '</span></span><span class="sa-now"><span class="hint">Abiertos</span><b>' + qty(x.qty, p.unit) + "</b></span></div>" +
       '<div class="field"><span class="label">¿Qué hizo el proveedor?</span><div class="fl-how" role="radiogroup">' + HOW.map(function (h) { return '<button role="radio" data-h="' + h[0] + '" aria-checked="' + (h[0] === how) + '">' + icon(h[2]) + "<span><b>" + h[1] + '</b><span class="hint">' + h[3] + "</span></span></button>"; }).join("") + "</div></div>" +
-      '<div class="field"><label for="fq">¿Cuántos?</label><div style="display:flex;gap:12px;align-items:center"><div class="dp-stepper"><button data-s="-1" aria-label="Uno menos">' + icon("subtract") + '</button><input id="fq" value="' + x.qty + '" inputmode="numeric"><button data-s="1" aria-label="Uno más">' + icon("add") + '</button></div><span class="hint">De arranque, todos los abiertos. Bajalo para cerrar una parte: el resto queda abierto.</span></div><span class="err" hidden></span></div>' +
+      '<div class="field"><label for="fq">¿Cuántos?</label><div style="display:flex;gap:12px;align-items:center"><div class="stepper"><button data-s="-1" aria-label="Uno menos">' + icon("subtract") + '</button><input id="fq" value="' + x.qty + '" inputmode="numeric"><button data-s="1" aria-label="Uno más">' + icon("add") + '</button></div><span class="hint">De arranque, todos los abiertos. Bajalo para cerrar una parte: el resto queda abierto.</span></div><span class="err" hidden></span></div>' +
       '<div class="field"><label for="fn">Nota <span class="hint">(opcional)</span></label><div class="input">' + icon("note") + '<input id="fn" placeholder="Ej.: los cambió Rubén en la visita del martes"></div></div><div class="fl-eff msgbar"></div>',
       foot: '<button class="btn" data-close>Cancelar</button><button class="btn primary" data-a="ok">Cerrar</button>' });
     L.el.classList.add("sa");
@@ -98,7 +98,7 @@
     function eff() {
       var n = Number(qi.value), e = L.el.querySelector(".fl-eff"), er = L.el.querySelector(".err"), bad = !(n > 0) || n > x.qty || (p.unit === "un." && n % 1);
       er.hidden = !bad; er.innerHTML = bad ? icon("error-circle") + (n > x.qty ? "Quedan " + x.qty + " abiertos: no se pueden cerrar " + n + "." : "Tiene que ser más que 0, sin decimales.") : ""; FB2.iconize(er);
-      L.el.querySelector(".dp-stepper").classList.toggle("bad", bad);
+      L.el.querySelector(".stepper").classList.toggle("bad", bad);
       e.innerHTML = icon("info") + '<span class="grow">' + (how === "changed" ? "Entran <b>" + qty(n || 0, p.unit) + "</b> al stock de " + esc(p.desc) + "." : how === "paid" ? "Al cerrarlo, se abre la ficha de " + esc(DEP.sup(x.sid).name) + " para cargar la nota de crédito." : "Salen de la lista sin mover el stock.") + (n < x.qty && !bad ? " Quedan " + (x.qty - n) + " abiertos." : "") + "</span>";
       FB2.iconize(e);
       L.el.querySelector("[data-a=ok]").textContent = how === "paid" ? "Cerrar e ir a la nota de crédito" : "Cerrar " + (n || 0) + (n === 1 ? " fallado" : " fallados");

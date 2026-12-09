@@ -13,7 +13,7 @@
   function pOk() { return bz.can("Ver la ganancia"); }
   function loadOk() { return bz.can("Cargar gastos"); }
   var T = FB2.bizTab({
-    id: "expenses", title: "Gastos", icon: "wallet",
+    id: "expenses", title: "Gastos", period: function () { return FB2.bz.can("Ver la ganancia") ? "period" : "this-month"; }, icon: "wallet",
     sub: "Lo que se gastó en el negocio y cuánto queda después de los gastos.",
     allowed: function () { return pOk() || loadOk(); }, needs: "Ver la ganancia", permWhat: "ver o cargar los gastos",
     cases: [["loader", "Solo «Cargar gastos»"], ["noprofit", "Sin «Ver la ganancia» ni «Cargar gastos»"], ["manycat", "Más de 8 categorías"], ["empty", "Sin gastos"]],

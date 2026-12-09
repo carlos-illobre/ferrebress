@@ -19,9 +19,9 @@
 
 .re { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; flex: 1; min-height: 0; }
 .re-main { overflow: auto; display: grid; gap: 16px; align-content: start; padding: 2px 4px 4px 2px; }
-.re-step > header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--stroke-3); }
-.re-step > header h2 { font-size: 17px; font-weight: 700; flex: 1; }
-.re-n { width: 28px; height: 28px; border-radius: 50%; background: var(--brand-80); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.nstep > header { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--stroke-3); }
+.nstep > header h2 { font-size: 17px; font-weight: 700; flex: 1; }
+.card.nstep { gap: 0; }
 .re-info { display: grid; grid-template-columns: 280px 1fr; gap: 16px; padding: 16px; align-items: start; }
 .re-cnt { text-align: right; }
 .re-groups { padding: 8px; display: grid; gap: 4px; }

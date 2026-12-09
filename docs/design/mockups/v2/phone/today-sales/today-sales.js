@@ -20,14 +20,14 @@
   });
   function build() {
     var s = sales.length ? DE.daySummary(sales) : null;
-    F.page.innerHTML = (all && s ? '<div class="rc-kpis" style="--n:2">' + kpi("Vendido", money(s.total)) + kpi("Ventas", s.n, "", "Promedio " + money(s.avg)) + (profit ? kpi("Ganancia", money(s.profit), "ok") : "") + kpi("Aparte", "− " + money(s.returned + s.annulled).replace("$ ", "$"), "", "Devuelto y anulado") + "</div>" : !all ? '<div class="msgbar">' + icon("info") + '<span class="grow">Solo tus ventas de hoy</span></div>' : "") +
+    F.page.innerHTML = (all && s ? '<div class="kpis" style="--n:2">' + kpi("Vendido", money(s.total)) + kpi("Ventas", s.n, "", "Promedio " + money(s.avg)) + (profit ? kpi("Ganancia", money(s.profit), "ok") : "") + kpi("Aparte", "− " + money(s.returned + s.annulled).replace("$ ", "$"), "", "Devuelto y anulado") + "</div>" : !all ? '<div class="msgbar">' + icon("info") + '<span class="grow">Solo tus ventas de hoy</span></div>' : "") +
       '<div class="rc-find"><div class="input touch">' + icon("search") + '<input id="q" placeholder="Producto, cliente, $ o factura" value="' + esc(q) + '" autocomplete="off"></div></div><div class="ts-list"></div>';
     FB2.iconize(F.page);
     var qi = FB2.$("#q"); qi.oninput = function () { clearTimeout(qi._t); qi._t = setTimeout(function () { q = qi.value; draw(); }, 150); };
     draw();
     var open = C === "refund" ? "s9" : C === "rejected" ? "s11" : null; if (open) setTimeout(function () { openSale(DE.sale(open)); }, 150);
   }
-  function kpi(k, v, tone, s) { return '<div class="rc-kpi ' + (tone || "") + '"><span class="k">' + k + '</span><span class="v">' + v + "</span>" + (s ? '<span class="s">' + s + "</span>" : "") + "</div>"; }
+  function kpi(k, v, tone, s) { return '<div class="kpi ' + (tone || "") + '"><span class="kpi-l">' + k + '</span><span class="kpi-v">' + v + "</span>" + (s ? '<span class="kpi-s">' + s + "</span>" : "") + "</div>"; }
   function draw() {
     var v = D.norm(q.trim()), num = v.replace(/\D/g, "");
     var ls = !q ? sales : sales.concat(DE.OLD_SALES).filter(function (s) { return D.norm(DE.custName(s) + " " + s.inv + " " + s.lines.map(function (l) { return l.desc; }).join(" ")).indexOf(v) >= 0 || (num.length >= 3 && String(s.total).indexOf(num) >= 0); });

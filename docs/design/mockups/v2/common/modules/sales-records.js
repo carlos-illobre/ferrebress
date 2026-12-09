@@ -8,10 +8,6 @@
   "use strict";
   var D = window.D2;
 
-  /* Las pantallas de este bloque se abren entre sí aunque todavía no estén en ../ready.js. */
-  var IDS = ["today-sales", "quotes", "customer-orders", "not-sold", "free-items", "customers", "customer", "to-remember"];
-  window.FB2_READY = window.FB2_READY || [];
-  IDS.forEach(function (id) { if (window.FB2_READY.indexOf(id) < 0) window.FB2_READY.push(id); });
 
   function P(id) { return D.product(id); }
   function L(pid, q, o) { var p = P(pid); o = o || {}; return { pid: pid, desc: o.desc || p.desc, unit: o.unit || p.unit, q: q, price: o.price != null ? o.price : p.p, disc: o.disc || 0, manual: !!o.manual, free: !!o.free, returned: o.returned || 0, faulty: !!o.faulty }; }

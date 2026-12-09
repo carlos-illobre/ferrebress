@@ -50,7 +50,7 @@
       F.actions.insertBefore(b, F.actions.firstChild);
       b.onclick = function () { FB2.menu(b, A.MONTHS.map(function (x) { return { label: x[1] + (x[2] ? " (" + x[2] + ")" : ""), icon: x[0] === month ? "checkmark" : "calendar", act: function () { month = x[0]; T.redraw(); } }; })); };
     }
-    var mb = F.actions.querySelector(".ac-month span"); if (mb) mb.textContent = A.name(month);
+    var mb = F.actions.querySelector(".ac-month span"); if (mb) mb.textContent = A.name(month) + (month === A.MONTHS[0][0] ? " · en curso" : "");
     FB2.$$("[data-dl]", F.page).forEach(function (b) { b.onclick = function () { A.download(b.dataset.dl, month); }; });
     FB2.$$("[data-m]", F.page).forEach(function (b) { b.onclick = function () { month = b.dataset.m; T.redraw(); }; });
   }

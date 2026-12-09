@@ -7,13 +7,13 @@
 (function () {
   "use strict";
   var D = window.D2, DEP = window.DEP, icon = FB2.icon, esc = FB2.esc, S = FB2.S, qty = FB2.qty, money = FB2.money;
-  var costs = FB2.can("Ver costos"), order = FB2.can("Encargar compras"), recv = DEP.perm("Recibir mercadería");
+  var costs = FB2.can("Ver costos"), order = FB2.can("Encargar compras"), recv = FB2.can("Recibir mercadería");
   var Q = new URLSearchParams(location.search), C = S["case"];
   var BY_CASE = { draft: "P-0148", partial: "P-0146", received: "P-0144", cancelled: "P-0141", incomplete: "P-0139", "": "P-0147" };
   var o = C === "new" ? { id: "P-0149", sid: null, state: "draft", date: "8/12", made: "Hoy 12:05", madeBy: FB2.PEOPLE[S.who].name, lines: [] } : JSON.parse(JSON.stringify(DEP.order(Q.get("o") || BY_CASE[C] || "P-0147")));
   var F, addQ = "";
 
-  FB2.screen({
+  FB2.screen({ back: "purchase-orders",
     id: "purchase-order", part: "deposit", tab: "purchase-orders", title: "Pedido " + o.id, icon: "clipboard-text-ltr", perm: "Encargar compras", permWhat: "ver los pedidos a proveedores",
     crumb: "Depósito › Pedidos a proveedores › " + o.id,
     sub: "", cases: [["new", "Armar uno de cero"], ["draft", "Borrador"], ["partial", "Recibido en parte"], ["received", "Recibido"], ["cancelled", "Cancelado"], ["incomplete", "Cerrado incompleto"]],
@@ -68,7 +68,7 @@
         return '<div class="row dp-row" data-row data-i="' + i + '" style="grid-template-columns:' + cols + '"><span class="dp-d"><b>' + esc(p.desc) + '</b><span class="hint">' + esc(sp ? sp.code : p.code) + " · " + esc(p.brand) + "</span></span>" +
           "<span>" + (l.cust ? '<span class="tag info">' + icon("person") + esc(l.cust) + "</span>" : '<span class="hint">stock</span>') + "</span>" +
           (sent ? '<b class="r num">' + (bx != null ? bx + (bx === 1 ? " caja" : " cajas") : qty(l.qty, p.unit)) + '</b><span class="r num">' + (l.got != null ? qty(l.got, p.unit) : "—") + '</span><span class="r">' + (o.state === "received" || miss === 0 ? '<span class="tag ok">' + icon("checkmark") + "Completo</span>" : o.state === "cancelled" || o.state === "incomplete" ? '<span class="hint num">' + qty(miss, p.unit) + "</span>" : '<b class="num" style="color:var(--warn-fg)">' + qty(miss, p.unit) + "</b>") + "</span>"
-            : '<span class="dp-qty" style="justify-items:start"><span class="dp-stepper"><button data-st="-1" aria-label="Menos">' + icon("subtract") + '</button><input data-q value="' + (bx != null ? bx : l.qty) + '" inputmode="numeric" aria-label="Cantidad"><button data-st="1" aria-label="Más">' + icon("add") + '</button></span><span class="hint">' + (bx != null ? (bx === 1 ? "caja" : "cajas") + " de " + p.pack + " = " + l.qty + " un." : esc(p.unit)) + "</span></span>") +
+            : '<span class="dp-qty" style="justify-items:start"><span class="stepper"><button data-st="-1" aria-label="Menos">' + icon("subtract") + '</button><input data-q value="' + (bx != null ? bx : l.qty) + '" inputmode="numeric" aria-label="Cantidad"><button data-st="1" aria-label="Más">' + icon("add") + '</button></span><span class="hint">' + (bx != null ? (bx === 1 ? "caja" : "cajas") + " de " + p.pack + " = " + l.qty + " un." : esc(p.unit)) + "</span></span>") +
           (costs ? '<span class="dp-n"><b class="num">' + money((cost(l) || 0) * l.qty) + '</b><span class="hint">' + money(cost(l)) + " c/u</span></span>" : "") +
           (draft ? '<button class="dots-btn" data-dots="row" aria-label="Más del renglón">' + icon("more-horizontal") + "</button>" : "") + "</div>"; }).join("") +
       (!o.lines.length ? '<div class="empty"><div class="art">' + icon("box") + "</div><h3>Todavía no tiene renglones</h3><p>Buscá arriba los productos que le pedís a " + esc(DEP.sup(o.sid).name) + ", o escanealos. Desde Para comprar llegan con la cantidad sugerida.</p></div>" : "") + "</div>" +
@@ -79,7 +79,7 @@
       ai.onkeydown = function (e) { if (e.key === "Enter") { var f = FB2.$(".po-found [data-p]", box); if (f) { e.preventDefault(); f.click(); } } if (e.key === "Escape" && ai.value) { e.stopPropagation(); ai.value = ""; addQ = ""; found(); } };
       FB2.$("[data-a=scan]", box).onclick = function () { FB2.scanner({ purpose: "el pedido", onRead: function (c) { var p = D.BARCODES[c]; if (p && (p.s || []).some(function (e) { return e.sid === o.sid; })) addLine(p.id); else FB2.toast(p ? esc(DEP.sup(o.sid).name) + " no vende «" + esc(p.desc) + "»." : "Ningún producto tiene ese código.", { kind: "warn" }); } }); };
       FB2.$$(".dp-row", box).forEach(function (r) { var l = o.lines[r.dataset.i], p = D.product(l.pid), qi = r.querySelector("[data-q]");
-        function set(v) { if (!(v > 0) || v % 1) { r.querySelector(".dp-stepper").classList.add("bad"); FB2.toast("Va en " + (p.pack ? "cajas" : "unidades") + " enteras, más que 0. Para sacarlo, quitá el renglón.", { kind: "warn" }); return; } var old = l.qty; l.qty = p.pack ? v * p.pack : v; lines(); FB2.toast("Guardado: " + esc(p.desc) + ", " + (p.pack ? v + (v === 1 ? " caja" : " cajas") : qty(l.qty, p.unit)) + ".", { undo: function () { l.qty = old; lines(); }, ms: 3000 }); }
+        function set(v) { if (!(v > 0) || v % 1) { r.querySelector(".stepper").classList.add("bad"); FB2.toast("Va en " + (p.pack ? "cajas" : "unidades") + " enteras, más que 0. Para sacarlo, quitá el renglón.", { kind: "warn" }); return; } var old = l.qty; l.qty = p.pack ? v * p.pack : v; lines(); FB2.toast("Guardado: " + esc(p.desc) + ", " + (p.pack ? v + (v === 1 ? " caja" : " cajas") : qty(l.qty, p.unit)) + ".", { undo: function () { l.qty = old; lines(); }, ms: 3000 }); }
         FB2.$$("[data-st]", r).forEach(function (b) { b.onclick = function () { set(Number(qi.value) + Number(b.dataset.st)); }; });
         qi.onchange = function () { set(Number(qi.value)); }; qi.onkeydown = function (e) { if (e.key === "Enter") { e.preventDefault(); qi.onchange(); } };
         r.querySelector("[data-dots]").onclick = function (e) { e.stopPropagation(); FB2.setMark(r); FB2.menu(e.currentTarget, [{ label: "Quitar el renglón", icon: "delete", key: "Q", danger: true, act: function () { remove(+r.dataset.i); } }]); };
@@ -109,7 +109,7 @@
     if (o.sent) tl.push(["send", "Lo mandó " + o.sentBy + " por " + o.via, o.sent]);
     if (DEP.waiting(o)) tl.push([DEP.late(o) ? "clock" : "timer", "Lleva " + o.days + " días" + (DEP.late(o) ? ": atrasado (más de " + DEP.LATE_DAYS + ")" : ""), "esperando la mercadería"]);
     if (o.end) tl.push([o.state === "cancelled" ? "dismiss-circle" : "subtract-circle", (o.state === "cancelled" ? "Lo canceló " : "Lo cerró ") + o.end.by, o.end.at + " · «" + o.end.why + "»"]);
-    s.innerHTML = (sp ? '<section class="card"><div class="card-h"><h3>' + esc(sp.name) + '</h3></div><div class="dp-card-b"><dl class="dp-kv"><dt>Vendedor</dt><dd>' + esc(full.seller || "—") + "</dd><dt>Teléfono</dt><dd>" + esc(sp.phone || "—") + (full.whatsapp ? " · WhatsApp" : "") + "</dd>" + (full.note ? "<dt>Nota</dt><dd>" + esc(full.note) + "</dd>" : "") + "</dl></div></section>" : "") +
+    s.innerHTML = (sp ? '<section class="card"><div class="card-h"><h3>' + esc(sp.name) + '</h3></div><div class="dp-card-b"><dl class="kv"><dt>Vendedor</dt><dd>' + esc(full.seller || "—") + "</dd><dt>Teléfono</dt><dd>" + esc(sp.phone || "—") + (full.whatsapp ? " · WhatsApp" : "") + "</dd>" + (full.note ? "<dt>Nota</dt><dd>" + esc(full.note) + "</dd>" : "") + "</dl></div></section>" : "") +
       '<section class="card"><div class="card-h"><h3>Qué pasó</h3></div><div class="dp-card-b dp-tl">' + tl.map(function (x) { return "<div>" + icon(x[0]) + "<span><b>" + esc(x[1]) + '</b><span class="hint">' + esc(x[2]) + "</span></span></div>"; }).join("") + "</div></section>" +
       ((o.purchases || []).length ? '<section class="card"><div class="card-h"><h3>Lo que se recibió</h3></div><div class="dp-card-b">' + o.purchases.map(function (id) { var c = DEP.purchase(id); return '<a href="#" class="po-pur" data-go="purchase" data-go-params=\'{"c":"' + id + '"}\'>' + icon("vehicle-truck") + '<span class="dp-d"><b>' + id + " · " + esc(c.doc) + '</b><span class="hint">' + c.at + " · " + esc(c.by) + "</span></span>" + icon("chevron-right", "ic-16") + "</a>"; }).join("") + "</div></section>" : "") +
       (o.state === "draft" ? '<div class="coach">' + icon("lightbulb") + "<b>Qué sale en el pedido</b><p>El nombre del negocio, la fecha y, por renglón, el código del proveedor, la descripción y la cantidad. <b>Nunca los costos.</b></p><p>Lo que es para un cliente se aparta solo para él al recibirlo.</p></div>" : "") +

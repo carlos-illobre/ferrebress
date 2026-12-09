@@ -93,7 +93,7 @@
     if (m.go) { FB2.go(m.go); return; }
     var k = K[m.k];
     var sh = FB2.sheet({ title: k.name, body: '<div class="cx-form"><div class="cx-cv-big" style="justify-items:start"><span class="hint">' + (C.signed(m) > 0 ? "Entró al cajón" : "Salió del cajón") + '</span><b class="money">' + money(m.amt) + "</b></div>" +
-      '<dl class="kv cx-kv"><dt>Hora</dt><dd>Hoy ' + m.t + "</dd><dt>" + (m.k === "expense" ? "Categoría" : "Motivo") + "</dt><dd>" + esc(m.what) + "</dd>" + (m.note ? "<dt>Nota</dt><dd>" + esc(m.note) + "</dd>" : "") + "<dt>Anotó</dt><dd>" + esc(m.by) + "</dd>" +
+      '<dl class="kv kv"><dt>Hora</dt><dd>Hoy ' + m.t + "</dd><dt>" + (m.k === "expense" ? "Categoría" : "Motivo") + "</dt><dd>" + esc(m.what) + "</dd>" + (m.note ? "<dt>Nota</dt><dd>" + esc(m.note) + "</dd>" : "") + "<dt>Anotó</dt><dd>" + esc(m.by) + "</dd>" +
       (m.voided ? "<dt>Anuló</dt><dd>" + esc(m.voided.by) + " · " + m.voided.t + "</dd><dt>Por qué</dt><dd>" + esc(m.voided.why) + "</dd>" : "") + "</dl>" +
       (m.pending ? '<div class="msgbar warn">' + icon("cloud-off") + '<span class="grow">Sin mandar: sale solo cuando vuelva la conexión.</span></div>' : "") +
       '<div class="coach">' + icon("lightbulb") + "<b>Si está mal</b><p>" + (m.voided ? "Ya está anulado: no cuenta en lo que debería haber." : "Hasta el cierre se puede anular, con un motivo. Después del cierre ya no se toca: se corrige con un «Ajuste de caja».") + "</p></div></div>",

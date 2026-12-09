@@ -23,10 +23,10 @@
   function draw() {
     F.page.classList.add("noscroll");
     if (!seeDebt) { contacts(); return; }
-    F.page.innerHTML = '<div class="dp-kpis" style="--n:3"><div class="card dp-kpi"><span class="lbl">' + icon("money") + "Se debe</span><b>" + money(tot) + '</b><span class="hint">A ' + debt.filter(function (d) { return d.debt; }).length + " proveedores</span></div>" +
-      '<button class="card dp-kpi bad" aria-pressed="' + lateOnly + '" data-a="late">' + '<span class="lbl">' + icon("clock") + "Vencido</span><b>" + money(late) + '</b><span class="hint">' + (lateOnly ? "Mostrando solo lo vencido · tocá para ver todo" : "Tocá para ver solo lo vencido") + "</span></button>" +
-      '<div class="card dp-kpi ok"><span class="lbl">' + icon("savings") + "Saldo a favor</span><b>" + money(credit) + '</b><span class="hint">' + (credit ? "Con Herrajes Oeste" : "Ninguno") + "</span></div></div>" +
-      '<section class="card" style="flex:1;min-height:0;display:flex;flex-direction:column;margin-top:12px"><div class="card-h"><div class="dp-seg" role="tablist"><button role="tab" data-key="P" aria-selected="' + (view === "sup") + '" data-v="sup">' + icon("building-retail") + 'Proveedores</button><button role="tab" data-key="F" aria-selected="' + (view === "inv") + '" data-v="inv">' + icon("receipt") + 'Facturas<span class="count quiet">' + invs.length + "</span></button></div>" +
+    F.page.innerHTML = '<div class="kpis" style="--n:3"><div class="card kpi"><span class="kpi-l">' + icon("money") + "Se debe</span><b>" + money(tot) + '</b><span class="hint">A ' + debt.filter(function (d) { return d.debt; }).length + " proveedores</span></div>" +
+      '<button class="card kpi bad" aria-pressed="' + lateOnly + '" data-a="late">' + '<span class="kpi-l">' + icon("clock") + "Vencido</span><b>" + money(late) + '</b><span class="hint">' + (lateOnly ? "Mostrando solo lo vencido · tocá para ver todo" : "Tocá para ver solo lo vencido") + "</span></button>" +
+      '<div class="card kpi ok"><span class="kpi-l">' + icon("savings") + "Saldo a favor</span><b>" + money(credit) + '</b><span class="hint">' + (credit ? "Con Herrajes Oeste" : "Ninguno") + "</span></div></div>" +
+      '<section class="card" style="flex:1;min-height:0;display:flex;flex-direction:column;margin-top:12px"><div class="card-h"><div class="seg" role="tablist"><button role="tab" data-key="P" aria-selected="' + (view === "sup") + '" data-v="sup">' + icon("building-retail") + 'Proveedores</button><button role="tab" data-key="F" aria-selected="' + (view === "inv") + '" data-v="inv">' + icon("receipt") + 'Facturas<span class="count quiet">' + invs.length + "</span></button></div>" +
       '<span style="flex:1"></span><div class="input" style="width:300px" data-key="B">' + icon("search") + '<input id="q" placeholder="' + (view === "sup" ? "Buscá un proveedor" : "Proveedor o número de factura") + '" value="' + esc(q) + '" autocomplete="off"></div></div><div class="sd-list scroll-thin" style="overflow:auto;flex:1"></div></section>';
     FB2.iconize(F.page); list();
     FB2.$("[data-a=late]", F.page).onclick = function () { lateOnly = !lateOnly; draw(); };
@@ -57,16 +57,16 @@
   }
   /* Sin «Ver la deuda con proveedores» (R1.3): solo los datos de contacto */
   function contacts() {
-    var cols = "minmax(0,1fr) 180px 160px 200px";
+    var cols = "minmax(0,1fr) 170px 160px 190px 120px";
     F.page.innerHTML = '<section class="card" style="flex:1;min-height:0;display:flex;flex-direction:column"><div class="card-h">' + icon("building-retail") + '<h3>Proveedores</h3><span style="flex:1"></span><div class="input" style="width:300px" data-key="B">' + icon("search") + '<input id="q" placeholder="Buscá un proveedor"></div></div>' +
-      '<div class="grid-h" style="grid-template-columns:' + cols + '"><span>Proveedor</span><span>Vendedor</span><span>Teléfono</span><span>Correo</span></div><div class="scroll-thin" style="overflow:auto">' +
-      window.CAT.SUPPLIERS.filter(function (s) { return !s.own; }).map(function (s) { return '<div class="row dp-row" data-row style="grid-template-columns:' + cols + '"><span class="dp-d"><b>' + esc(s.name) + '</b><span class="hint">' + esc(s.note || "") + "</span></span><span>" + esc(s.seller || "—") + "</span><span>" + esc(s.phone || "—") + (s.whatsapp ? ' <span class="tag ok">WhatsApp</span>' : "") + '</span><span class="hint">' + esc(s.email || "—") + "</span></div>"; }).join("") + "</div></section>";
+      '<div class="grid-h" style="grid-template-columns:' + cols + '"><span>Proveedor</span><span>Vendedor</span><span>Teléfono</span><span>Correo</span><span class="r">Se le debe</span></div><div class="scroll-thin" style="overflow:auto">' +
+      window.CAT.SUPPLIERS.filter(function (s) { return !s.own; }).map(function (s) { return '<div class="row dp-row" data-row style="grid-template-columns:' + cols + '"><span class="dp-d"><b>' + esc(s.name) + '</b><span class="hint">' + esc(s.note || "") + "</span></span><span>" + esc(s.seller || "—") + "</span><span>" + esc(s.phone || "—") + (s.whatsapp ? ' <span class="tag ok">WhatsApp</span>' : "") + '</span><span class="hint">' + esc(s.email || "—") + '</span><span class="r masked" title="Lo ve quien tiene «Ver la deuda con proveedores»">' + icon("lock-closed", "ic-16") + "$ ••••</span></div>"; }).join("") + "</div></section>";
     FB2.iconize(F.page);
   }
   /* La planilla para el contador (R6.7) */
   function sheet() {
     var L = FB2.sheet({ title: "Planilla para el contador", body: '<div style="display:grid;gap:14px"><p class="hint">Una fila por factura o nota de crédito: proveedor y CUIT, tipo, número, fecha, neto, IVA por tasa, «Otros impuestos y percepciones» en su columna y el total. Es la misma de «Para el contador».</p>' +
-      '<div class="field"><span class="label">Período</span><div class="dp-seg" role="radiogroup"><button role="radio" aria-checked="false">Este mes</button><button role="radio" aria-checked="true">Noviembre</button><button role="radio" aria-checked="false">Otro…</button></div></div>' +
+      '<div class="field"><span class="label">Período</span><div class="seg" role="radiogroup"><button role="radio" aria-checked="false">Este mes</button><button role="radio" aria-checked="true">Noviembre</button><button role="radio" aria-checked="false">Otro…</button></div></div>' +
       '<div class="msgbar info">' + icon("info") + '<span class="grow">Noviembre: 14 facturas y 1 nota de crédito, de 6 proveedores.</span></div></div>',
       foot: '<button class="btn" data-close>Cancelar</button><button class="btn primary" data-a="ok">' + icon("arrow-download") + "Bajar la planilla</button>" });
     FB2.$$("[role=radio]", L.el).forEach(function (b) { b.onclick = function () { FB2.$$("[role=radio]", L.el).forEach(function (x) { x.setAttribute("aria-checked", x === b); }); }; });

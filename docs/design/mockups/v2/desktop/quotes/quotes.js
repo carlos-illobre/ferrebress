@@ -25,7 +25,7 @@
     F.aside.innerHTML = '<span class="hint">' + icon("info", "ic-16") + " Vigencia de arranque: 7 días</span>";
     F.page.innerHTML = (FB2.offline() ? '<div class="msgbar warn">' + icon("wifi-off") + '<span class="grow"><b>Los presupuestos necesitan conexión.</b> Se ve lo último que se cargó, a las 12:38; convertir, mandar y editar vuelven con la conexión.</span></div>' : "") +
       '<div class="rc-split wide-list' + (FB2.offline() ? " net-gray" : "") + '"><section class="card rc-list"><div class="rc-top"><div class="input lg" data-key="B">' + icon("search") + '<input id="q" placeholder="Buscá por cliente, producto o número" autocomplete="off"><span class="kbd">↑ ↓</span></div></div>' +
-      '<div class="rc-chips"></div><div class="rc-rows scroll-thin"></div></section><section class="card rc-detail scroll-thin"></section></div>';
+      '<div class="fchips inset"></div><div class="rc-rows scroll-thin"></div></section><section class="card rc-detail scroll-thin"></section></div>';
     FB2.iconize(F.page); FB2.wireGo(F.app);
     var qi = FB2.$("#q"); qi.oninput = function () { clearTimeout(qi._t); qi._t = setTimeout(function () { q = qi.value; drawList(); }, 120); };
     drawList(); drawDetail(); setTimeout(function () { qi.focus(); }, 40);
@@ -41,8 +41,8 @@
   }
   function who(x) { var c = x.cust ? DE.customer(x.cust) : null; return c ? c.name : x.name || "Sin cliente"; }
   function drawList() {
-    var chips = FB2.$(".rc-chips");
-    chips.innerHTML = [["", "Todos"], ["valid", "Vigentes"], ["expired", "Vencidos"], ["converted", "Convertidos"]].map(function (x) { var n = list.filter(function (y) { return !x[0] || y.state === x[0]; }).length; return '<button class="rc-chip" data-f="' + x[0] + '" aria-pressed="' + (filt === x[0]) + '">' + x[1] + ' <span class="n">' + n + "</span></button>"; }).join("");
+    var chips = FB2.$(".fchips");
+    chips.innerHTML = [["", "Todos"], ["valid", "Vigentes"], ["expired", "Vencidos"], ["converted", "Convertidos"]].map(function (x) { var n = list.filter(function (y) { return !x[0] || y.state === x[0]; }).length; return '<button class="fchip" data-f="' + x[0] + '" aria-pressed="' + (filt === x[0]) + '">' + x[1] + ' <span class="n">' + n + "</span></button>"; }).join("");
     FB2.$$("[data-f]", chips).forEach(function (b) { b.onclick = function () { setFilt(b.dataset.f); }; });
     var ls = listed(), rows = FB2.$(".rc-rows");
     if (!ls.length) {

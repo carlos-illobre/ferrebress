@@ -17,7 +17,7 @@
     if (FB2.can("Administrar clientes")) { var nb = FB2.h('<button class="p-ib" aria-label="Dar de alta un cliente" data-net>' + icon("person-add") + "</button>"); F.actions.insertBefore(nb, F.actions.firstChild); nb.onclick = add; }
     var off = FB2.offline();
     F.page.innerHTML = (off ? '<div class="msgbar ' + (S.ow ? "info" : "warn") + '">' + icon("wifi-off") + '<span class="grow">' + (S.ow ? "Saldos de las 12:38 · se puede cobrar" : "Lo último, de las 12:38") + "</span></div>" : "") +
-      '<div class="rc-kpis cu-kpis" style="--n:2"></div><button class="cu-rem" data-go="to-remember"></button><div class="rc-find"><div class="input touch">' + icon("search") + '<input id="q" placeholder="Nombre, teléfono o CUIT" autocomplete="off"></div></div><div class="rc-chips hidden-scroll"></div><div class="cu-list' + (off && !S.ow ? " net-gray" : "") + '"></div>';
+      '<div class="kpis cu-kpis" style="--n:2"></div><button class="cu-rem" data-go="to-remember"></button><div class="rc-find"><div class="input touch">' + icon("search") + '<input id="q" placeholder="Nombre, teléfono o CUIT" autocomplete="off"></div></div><div class="fchips inset hidden-scroll"></div><div class="cu-list' + (off && !S.ow ? " net-gray" : "") + '"></div>';
     FB2.iconize(F.page); FB2.wireGo(F.page);
     var qi = FB2.$("#q"); qi.oninput = function () { clearTimeout(qi._t); qi._t = setTimeout(function () { q = qi.value; draw(); }, 120); };
     draw();
@@ -26,13 +26,13 @@
   function draw() {
     var act = list.filter(function (c) { return !c.gone; }), late = act.filter(function (c) { return c.late; });
     var kb = F.page.querySelector(".cu-kpis");
-    kb.innerHTML = '<button class="rc-kpi" data-k="debt" aria-pressed="' + (filt === "debt") + '"><span class="k">Deben</span><span class="v money">' + money(act.reduce(function (a, c) { return a + c.debt; }, 0)) + '</span></button><button class="rc-kpi ok" data-k="credit" aria-pressed="' + (filt === "credit") + '"><span class="k">A favor</span><span class="v money">' + money(act.reduce(function (a, c) { return a + c.credit; }, 0)) + "</span></button>";
+    kb.innerHTML = '<button class="kpi" data-k="debt" aria-pressed="' + (filt === "debt") + '"><span class="kpi-l">Deben</span><span class="v money">' + money(act.reduce(function (a, c) { return a + c.debt; }, 0)) + '</span></button><button class="kpi ok" data-k="credit" aria-pressed="' + (filt === "credit") + '"><span class="kpi-l">A favor</span><span class="v money">' + money(act.reduce(function (a, c) { return a + c.credit; }, 0)) + "</span></button>";
     FB2.$$("[data-k]", kb).forEach(function (b) { b.onclick = function () { filt = filt === b.dataset.k ? "" : b.dataset.k; draw(); }; });
     var rm = F.page.querySelector(".cu-rem");
     rm.innerHTML = icon("alert") + '<span class="grow"><b>Para recordar</b><span class="t2">' + late.length + " atrasados · " + money(late.reduce(function (a, c) { return a + c.lateAmount; }, 0)) + "</span></span>" + icon("chevron-right");
     rm.style.display = late.length ? "" : "none";
-    var ch = F.page.querySelector(".rc-chips");
-    ch.innerHTML = '<button class="rc-chip" data-f="" aria-pressed="' + !filt + '">Todos</button>' + FILTERS.map(function (x) { return '<button class="rc-chip" data-f="' + x[0] + '" aria-pressed="' + (filt === x[0]) + '">' + x[1] + "</button>"; }).join("");
+    var ch = F.page.querySelector(".fchips");
+    ch.innerHTML = '<button class="fchip" data-f="" aria-pressed="' + !filt + '">Todos</button>' + FILTERS.map(function (x) { return '<button class="fchip" data-f="' + x[0] + '" aria-pressed="' + (filt === x[0]) + '">' + x[1] + "</button>"; }).join("");
     FB2.$$("[data-f]", ch).forEach(function (b) { b.onclick = function () { filt = b.dataset.f; draw(); }; });
     var v = D.norm(q.trim()).replace(/[-\s]/g, "");
     var ls = list.filter(function (c) { return match(c, filt) && (!v || D.norm(c.name + c.phone + (c.doc || "")).replace(/[-\s]/g, "").indexOf(v) >= 0); }).sort(function (a, b) { return a.name.localeCompare(b.name, "es"); });

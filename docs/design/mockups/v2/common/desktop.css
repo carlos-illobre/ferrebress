@@ -64,6 +64,11 @@ body.nav-min .nav .nav-it .count-dot { display: block; }
 .frame-notices { display: grid; gap: 8px; padding: 12px 24px 0; }
 .frame-notices:empty { display: none; }
 .page-head { display: flex; align-items: center; gap: 14px; padding: 16px 24px 10px; min-height: 68px; }
+/* «Volver», para las pantallas que no son pestañas (el pedido, la compra, la ficha del cliente…) */
+.page-head .ph-back { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px 0 8px; margin-right: -2px; border-radius: var(--r-pill); border: 1px solid var(--stroke-1);
+  background: #fff; color: var(--fg-2); font-weight: 600; font-size: 13px; flex: none; box-shadow: var(--sh-2); }
+.page-head .ph-back:hover { background: var(--surface-hover); color: var(--fg-1); }
+.page-head .ph-back .ic { width: 18px; height: 18px; color: var(--brand-80); }
 .page-head .ph-icon { width: 40px; height: 40px; border-radius: var(--r-l); display: grid; place-items: center; background: #fff; color: var(--brand-80); box-shadow: var(--sh-2); flex: none; }
 .page-head .ph-icon .ic { width: 24px; height: 24px; }
 .page-head .ph-t { min-width: 0; flex: 1; }
@@ -111,5 +116,4 @@ body.nav-min .nav .nav-it .count-dot { display: block; }
 .flyout .fh h3 { flex: 1; font-size: 16px; font-weight: 600; }
 .flyout .fb { padding: 0 16px 16px; display: grid; gap: 10px; }
 .flyout .ff { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px; background: var(--surface-2); border-top: 1px solid var(--stroke-3); }
-.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 13px; }
-.kv dt { color: var(--fg-3); } .kv dd { margin: 0; font-weight: 600; text-align: right; }
+

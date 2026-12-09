@@ -31,7 +31,7 @@
     44: [{ who: "lf", when: "3/11", state: "done", version: "2.12.0" }],
     55: []
   };
-  var attend = A.can("Atender mejoras y errores");
+  var attend = FB2.can("Atender mejoras y errores");
   function mine() { return A.UNSENT.filter(function (u) { return u.by === ME; }).concat(A.TICKETS.filter(function (t) { return t.by === ME; })); }
   /* Lo que tiene algo sin ver va primero (R7.2) */
   function mineSorted() { var m = mine(); return m.filter(function (t) { return t.state === "unsent"; }).concat(m.filter(function (t) { return t.unread && t.state !== "unsent"; }), m.filter(function (t) { return !t.unread && t.state !== "unsent"; })); }

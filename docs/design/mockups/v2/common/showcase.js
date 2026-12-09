@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var icon = FB2.icon, h = FB2.h, $ = FB2.$, $$ = FB2.$$;
-  var SCREENS = [["sale", "Vender (con el escáner)"], ["charge", "Cobrar"], ["send-invoice", "Mandar la factura"], ["products", "Productos y su ficha"], ["overview", "Negocio → Resumen"], ["count", "El conteo"]];
+  var SCREENS = [["app-frame", "El marco"], ["app-notices", "Los avisos del marco"], ["app-no-permission", "Sin permiso"], ["device-link-indicator", "La luz del vínculo"], ["sale", "Vender (con el escáner)"], ["charge", "Cobrar"], ["send-invoice", "Mandar la factura"], ["products", "Productos y su ficha"], ["overview", "Negocio → Resumen"], ["count", "El conteo"]];
   function sec(id, ic, title, intro, body) {
     return '<section id="' + id + '"><h2 class="sec">' + icon(ic, "ic-24") + title + "</h2><p>" + intro + '</p><div class="panel" style="margin-top:12px">' + body + "</div></section>";
   }
@@ -16,10 +16,10 @@
   var sw = function (v, name, note) { return '<div><i style="background:' + v + '"></i><span><b>' + name + "</b>" + v.replace(/var\((--[a-z0-9-]+)\)/, "$1") + (note ? " · " + note : "") + "</span></div>"; };
 
   var html = '<header class="kit-top"><img src="brand/mark-on-dark.svg" alt=""><div><h1>El kit de la versión 2</h1><p>Las piezas con las que se arman todas las pantallas, en la computadora y en el celular. Referencia: Fluent 2 y Dynamics 365. Letra Open Sans (OFL); íconos Fluent UI System Icons (MIT). Cómo se usa, en <b>design-notes.md</b>.</p></div></header>' +
-    '<nav class="kit-toc">' + [["screens", "Pantallas"], ["palette", "Colores"], ["type", "Letra"], ["tabs", "Pestañas"], ["menu", "El menú"], ["buttons", "Botones"], ["fields", "Campos"], ["tags", "Etiquetas"], ["messages", "Mensajes"], ["frame", "El marco"], ["layers", "Capas"], ["noperm", "Sin permiso"], ["phone", "Celular"]].map(function (x) { return '<a href="#' + x[0] + '">' + x[1] + "</a>"; }).join("") + "</nav>" +
+    '<nav class="kit-toc">' + [["screens", "Pantallas"], ["palette", "Colores"], ["type", "Letra"], ["tabs", "Pestañas"], ["menu", "El menú"], ["buttons", "Botones"], ["fields", "Campos"], ["tags", "Etiquetas"], ["messages", "Mensajes"], ["pieces", "Piezas compartidas"], ["frame", "El marco"], ["layers", "Capas"], ["noperm", "Sin permiso"], ["phone", "Celular"]].map(function (x) { return '<a href="#' + x[0] + '">' + x[1] + "</a>"; }).join("") + "</nav>" +
     '<main class="kit">' +
 
-    sec("screens", "apps", "Las pantallas hechas", "Las seis pantallas piloto. Cada una abre con el panel «Estados» a la derecha: quién mira (Administrador o Vendedor), la conexión, el vínculo, los avisos del marco y los casos de esa pantalla.",
+    sec("screens", "apps", "Las pantallas hechas", "Las del marco y las seis piloto; todas las demás, en screens.md. Cada una abre con el panel «Estados» a la derecha: quién mira (Administrador o Vendedor), la conexión, el vínculo, los avisos del marco y los casos de esa pantalla.",
       '<table style="border-collapse:collapse;width:100%"><tbody>' + SCREENS.map(function (s) { return '<tr style="border-bottom:1px solid var(--stroke-3)"><td style="padding:8px 0;font-weight:600">' + s[1] + '</td><td class="links" style="padding:8px"><a href="../desktop/' + s[0] + '/index.html">' + icon("desktop", "ic-16") + ' Computadora</a></td><td class="links" style="padding:8px"><a href="../phone/' + s[0] + '/index.html">' + icon("phone", "ic-16") + " Celular</a></td></tr>"; }).join("") + "</tbody></table>") +
 
     sec("palette", "sparkle", "Colores", "Un solo azul de marca, la rampa «Azul Ferrebress» de Fluent 2: el marco en el tono más oscuro y la acción principal en el medio. Neutros grises de Fluent. Los estados van siempre con ícono y palabra; el color solo no dice nada.",
@@ -74,6 +74,18 @@
         '<div class="msgbar ok">' + icon("checkmark-circle") + '<span class="grow"><b>Cobrado.</b> Factura B 0003-00012345.</span></div>' +
         '<div class="two"><div class="coach">' + icon("lightbulb") + "<b>Cómo se cuenta</b><p>Escaneá o buscá el producto, escribí cuántos hay y Enter. El cursor vuelve solo al buscador.</p></div>" +
         '<div class="card"><div class="empty"><div class="art">' + icon("box") + "</div><h3>Sin productos</h3><p>Cargá una lista de precios y el catálogo se arma solo.</p><button class=\"btn primary\">Ir a Listas</button></div></div></div></div>") +
+
+    sec("pieces", "grid", "Piezas compartidas", "Las que usan varias pantallas, una sola vez en el kit. Elegir uno entre pocos, filtrar con su número, números que filtran, cantidades con − y +, pasos, dato y valor, el aviso neutro, el importe tapado y la letra para contar.",
+      '<div style="display:grid;gap:16px">' +
+      st("Control segmentado (.seg)", '<div class="seg" role="radiogroup"><button aria-checked="false">Hoy</button><button aria-checked="false">Semana</button><button aria-checked="true">Mes</button><button aria-checked="false">Año</button></div>') +
+      st("Chips de filtro con su número (.fchips)", '<div class="fchips"><button class="fchip" aria-pressed="true">' + icon("clock") + 'Vencidos<span class="n">12</span></button><button class="fchip warn">' + icon("warning") + 'Por vencer<span class="n">4</span></button><button class="fchip">' + icon("location") + 'Sin sector<span class="n">9</span></button></div>') +
+      st("Tarjetas de números que filtran (.kpis)", '<div class="kpis" style="--n:3"><button class="kpi bad" aria-pressed="true"><span class="kpi-l">' + icon("error-circle") + 'Vencido</span><span class="kpi-v">$ 304.800</span><span class="kpi-s">3 facturas</span></button><button class="kpi warn"><span class="kpi-l">' + icon("clock") + 'Esta semana</span><span class="kpi-v">$ 118.200</span><span class="kpi-s">2 facturas</span></button><button class="kpi"><span class="kpi-l">' + icon("calendar") + 'Más adelante</span><span class="kpi-v">$ 96.000</span><span class="kpi-s">4 facturas</span></button></div>') +
+      '<div class="two">' + st("Cantidad con − y + (.stepper)", '<span class="stepper"><button aria-label="Menos">' + icon("subtract") + '</button><input value="12" aria-label="Cantidad"><button aria-label="Más">' + icon("add") + "</button></span>") +
+      st("Dato y valor (.kv)", '<dl class="kv"><dt>Contado</dt><dd>$ 182.400</dd><dt>Debería haber</dt><dd>$ 183.000</dd><dt>Diferencia</dt><dd>− $ 600</dd></dl>') + "</div>" +
+      '<div class="two">' + st("Pasos (.steps)", '<div class="steps"><div class="step done"><span class="n">' + icon("checkmark") + '</span><span><b>Se contó</b><span class="hint t2">Ana y Lucía, 11 de 11</span></span></div><div class="step"><span class="n">2</span><span><b>Se revisan las diferencias</b><span class="hint t2">Quien tiene «Ajustar stock»</span></span></div><div class="step off"><span class="n">3</span><span><b>Se cierra</b><span class="hint t2">El stock queda como se contó</span></span></div></div>') +
+      st("Partes numeradas (.nsteps)", '<div class="nsteps"><div class="nstep"><h3><span class="nstep-n">1</span>Qué pide</h3><span class="hint">Nombre y descripción del rol</span></div><div class="nstep off"><h3><span class="nstep-n">2</span>Quién lo tiene</h3><span class="hint">Se elige después</span></div></div>') + "</div>" +
+      st("Aviso neutro, importe tapado y letra para contar", '<div style="display:grid;gap:10px"><div class="msgbar neutral">' + icon("lock-closed") + '<span class="grow">Sin «Ver clientes» se ven solo el nombre, el teléfono y el saldo.</span></div><div style="display:flex;gap:16px;align-items:center"><span class="masked">' + icon("lock-closed", "ic-16") + '$ ••••</span><span class="abc-letter abc-A">A</span><span class="abc-letter abc-B">B</span><span class="abc-letter">C</span></div></div>') +
+      "</div>") +
 
     sec("frame", "desktop", "El marco: vínculo, conexión y avisos", "Arriba a la derecha, dos chips que siempre dicen el estado: el vínculo con el otro dispositivo y la conexión con lo que falta mandar. Al tocarlos, el detalle. Los avisos del marco van arriba de la pantalla, a lo ancho.",
       '<div class="topdemo" id="chips">' +

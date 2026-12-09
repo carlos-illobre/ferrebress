@@ -22,7 +22,6 @@
         { label: "Dejar en espera", icon: "pause-circle", act: hold, disabled: !sale.lines.length, why: sale.lines.length ? "" : "Vacía" },
         { label: "Retomar (" + held.length + " en espera)", icon: "arrow-reply", act: pickHeld, disabled: !held.length },
         { label: "Pasar a la caja", icon: "desktop", act: passToDesk, net: true, disabled: !sale.lines.length },
-        { label: "Buscar con una foto", icon: "camera", act: function () { FB2.toast("Sacale una foto al producto: Claude busca en el catálogo.", { kind: "info", icon: "camera" }); }, net: true },
         { label: "Cobrar cuenta", icon: "receipt-money", perm: "Cobrar cuentas corrientes", act: collect },
         { label: "Sacar el cliente", icon: "person", act: function () { sale.customer = null; draw(); }, disabled: !sale.customer },
         { label: "No llevó", icon: "arrow-trending-down", act: function () { FB2.toast("Anotado en Lo que no se vendió.", {}); } },
@@ -36,10 +35,13 @@
   function build() {
     F.page.innerHTML = '<div class="ps-last"></div><button class="ps-cust"></button><div class="ps-lines"></div>';
     F.dock.innerHTML =
-      '<div class="ps-find"><button class="input touch ps-q" data-a="search">' + icon("search") + '<span>Buscar</span></button><button class="btn touch primary icon ps-scan" data-a="scan" aria-label="Escanear" data-net="work">' + icon("barcode-scanner", "ic-24") + "</button></div>" +
+      '<div class="ps-find"><button class="input touch ps-q" data-a="search">' + icon("search") + '<span>Buscar</span></button><span class="ps-photo"></span><button class="btn touch primary icon ps-scan" data-a="scan" aria-label="Escanear" data-net="work">' + icon("barcode-scanner", "ic-24") + "</button></div>" +
       '<div class="ps-pay"><div class="ps-tot"><span class="ps-n"></span><b class="money ps-t"></b></div><button class="btn primary ps-go" data-a="charge" data-net="work">' + icon("money", "ic-24") + "Cobrar</button></div>";
     FB2.iconize(F.dock);
-    F.dock.querySelector("[data-a=search]").onclick = openSearch;
+    F.dock.querySelector("[data-a=search]").onclick = function () { openSearch(); };
+    /* «Buscar con una foto», al lado de la búsqueda (07 · pantalla 7): abre la búsqueda y la cámara */
+    var cam = FB2.photoButton(document.createElement("input")); F.dock.querySelector(".ps-photo").replaceWith(cam);
+    cam.onclick = function () { if (cam.getAttribute("aria-disabled")) { FB2.toast(cam.title, { kind: "warn", icon: "camera" }); return; } FB2.photoSearch(openSearch()); };
     F.dock.querySelector("[data-a=scan]").onclick = scan;
     F.dock.querySelector("[data-a=charge]").onclick = charge;
     draw();
@@ -106,6 +108,7 @@
       FB2.$$("[data-p]", box).forEach(function (b) { b.onclick = function () { sale.add(b.dataset.p, 1); l.close(); draw(); FB2.toast("Agregado.", { ms: 1500 }); }; });
     }
     inp.oninput = function () { clearTimeout(inp._t); inp._t = setTimeout(go, 150); }; go();
+    return inp;
   }
   function scan() {
     FB2.scanner({ continuous: true, purpose: "la venta", onRead: function (code) {

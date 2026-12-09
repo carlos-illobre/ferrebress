@@ -35,7 +35,7 @@
     L.el.classList.add("sa");
     function draw(keep) {
       var v = keep != null ? keep : "", list = REASONS.filter(function (r) { return mode === "have" ? r.have : r.take; });
-      L.el.querySelector(".sheet-h h2").textContent = mode === "have" ? "Hay N" : "Sacar N";
+      L.setTitle(mode === "have" ? "Hay N" : "Sacar N");
       L.body.innerHTML =
         '<div class="sa-p">' + D.thumb(p) + '<span class="grow"><b>' + esc(p.desc) + '</b><span class="hint">' + esc(p.brand) + " · " + esc(p.code) + '</span></span><span class="sa-now"><span class="hint">' + (DESK ? "Figura hoy" : "Hay") + "</span><b>" + (now == null ? "sin contar" : qty(now, p.unit)) + "</b></span></div>" +
         (DESK ? '<div class="sa-modes" role="tablist"><button role="tab" data-m="have" aria-selected="' + (mode === "have") + '">' + icon("number-symbol") + 'Hay N<span class="hint">Digo cuántas hay</span></button><button role="tab" data-m="take" aria-selected="' + (mode === "take") + '">' + icon("subtract-circle") + 'Sacar N<span class="hint">Saco algunas</span></button></div>'

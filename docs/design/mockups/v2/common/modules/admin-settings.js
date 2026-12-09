@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   var A = FB2.adm, icon = FB2.icon, esc = FB2.esc, S = FB2.S, DEV = FB2.device, D = window.D2;
-  var edit = function () { return A.can("Cambiar los ajustes") && FB2.netOk(false); };
+  var edit = function () { return FB2.can("Cambiar los ajustes") && FB2.netOk(false); };
   var conflictUsed = false;
 
   function numInput(it, v, extra) {
@@ -22,7 +22,7 @@
       case "number": return numInput(it, it.value);
       case "choice":
         if (DEV === "phone") return '<button class="btn touch bb-pick" data-pick' + dis + ">" + esc(A.fmtVal(it)) + icon("chevron-down", "ic-16") + "</button>";
-        return '<div class="bb-seg' + (it.options.length > 7 ? " grid" : "") + '" role="radiogroup" aria-label="' + esc(it.name) + '">' + it.options.map(function (o) { return '<button role="radio" data-v="' + o[0] + '" aria-checked="' + (o[0] === it.value) + '"' + dis + ">" + esc(o[1]) + "</button>"; }).join("") + "</div>";
+        return '<div class="seg' + (it.options.length > 7 ? " grid" : "") + '" role="radiogroup" aria-label="' + esc(it.name) + '">' + it.options.map(function (o) { return '<button role="radio" data-v="' + o[0] + '" aria-checked="' + (o[0] === it.value) + '"' + dis + ">" + esc(o[1]) + "</button>"; }).join("") + "</div>";
       case "quick": return '<div class="bb-quick">' + it.value.map(function (v, i) { return '<label class="bb-q"><span class="kbd">' + (i + 1) + '</span><span class="input' + (DEV === "phone" ? " touch" : "") + '"><input data-q="' + i + '" inputmode="numeric" value="' + v + '"' + dis + ' aria-label="Margen rápido ' + (i + 1) + '"><span class="u">%</span></span></label>'; }).join("") + "</div>";
       case "pay": return '<div class="bb-pay">' + it.value.map(function (x, i) { return '<label class="bb-payrow"><span>' + esc(x[0]) + '</span><span class="input bb-num' + (DEV === "phone" ? " touch" : "") + '"><input data-p="' + i + '" inputmode="decimal" value="' + A.fmtNum(x[1], { dec: true }) + '"' + dis + '><span class="u">%</span></span></label>'; }).join("") + "</div>";
       case "plans": return '<div class="bb-plans"><div class="bb-plh"><span>Cuotas</span><span>Recargo</span><span></span></div>' + it.value.map(function (x, i) {
@@ -37,7 +37,7 @@
       case "text": return '<span class="input bb-text' + (DEV === "phone" ? " touch" : "") + '"><input data-t value="' + esc(it.value) + '"' + dis + ' aria-label="' + esc(it.name) + '"></span>';
       case "logo": return '<span class="bb-logo"><img src="../../common/brand/isotype.svg" alt="El logo"><button class="btn' + (DEV === "phone" ? " touch" : "") + '" data-logo' + dis + ">Cambiar</button></span>";
       case "arca":
-        var mine = A.can("Cargar el certificado de ARCA") && FB2.netOk(false);
+        var mine = FB2.can("Cargar el certificado de ARCA") && FB2.netOk(false);
         return '<div class="bb-arca"><span class="bb-ro">' + icon("checkmark-circle-f") + "<span><b>CUIT 30-71234567-9</b><br>Certificado cargado, vale hasta el 14/3/2027</span></span>" +
           (mine ? '<span class="bb-arca-b"><button class="btn" data-arca="change">' + icon("arrow-upload") + 'Cambiar</button><button class="btn" data-arca="test">' + icon("flash") + "Probar</button></span>" : '<span class="hint">' + icon("lock-closed", "ic-16") + " Lo carga " + esc(A.HOLDERS["Cargar el certificado de ARCA"]) + "</span>") + "</div>";
       case "link": return '<button class="btn' + (DEV === "phone" ? " touch" : "") + '" data-link="' + it.go[0] + '">' + esc(it.go[1]) + icon("chevron-right", "ic-16") + "</button>";

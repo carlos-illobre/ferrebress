@@ -22,7 +22,7 @@
       h += '<div class="bz-ks"><div class="bz-k wide"><span class="bz-kt">Invertido en mercadería</span><b class="num">' + money(X.invested) + '</b><span class="bz-kf">Lo que cuesta reponerlo hoy, sin IVA</span></div></div>' +
         '<button class="msgbar warn" data-go="stock" style="font:inherit;text-align:left;width:100%">' + icon("warning") + '<span class="grow"><b>' + X.notCounted + " sin contar</b> quedan afuera</span>" + icon("chevron-right", "ic-16") + "</button>" +
         '<div class="bz-chips hidden-scroll" role="radiogroup"><button role="radio" data-by="sup" aria-checked="' + (by === "sup") + '">Por proveedor</button><button role="radio" data-by="brand" aria-checked="' + (by === "brand") + '">Por marca</button></div>' +
-        '<div class="bz-list">' + rows.map(function (r) { return '<div class="bz-li"><span class="grow"><span class="t1">' + esc(r[0]) + "</span>" + (r[2] ? '<span class="t2">' + r[2] + "</span>" : "") + '</span><span class="r"><b class="num">' + money(r[1]) + "</b><span>" + bz.pct1(r[1] / tot * 100) + " %</span></span></div>"; }).join("") + "</div>";
+        '<div class="bz-list">' + rows.map(function (r) { return '<div class="bz-li"><span class="grow"><span class="t1">' + esc(r[0]) + "</span>" + (r[2] ? '<span class="t2">' + r[2] + "</span>" : "") + '</span><span class="r"><b class="num">' + money(r[1]) + "</b>" + bz.share(r[1] / tot) + "</span></div>"; }).join("") + "</div>";
     }
     h += '<div class="bz-sec">Lo que no rota<span class="grow"></span><span class="faint" style="font-size:13px;font-weight:400">' + X.stillDays + " días sin vender</span></div>" +
       '<div class="bz-list">' + X.still.map(function (r) {

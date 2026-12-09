@@ -28,7 +28,7 @@
       [p1, p2, p3, p4, p5, p6][step - 1]();
     FB2.iconize(F.page); wire();
     var last = step === 6, inv = r.kind && r.kind.length === 1;
-    var label = !last ? "Siguiente" : r.correcting ? "Guardar la corrección" : inv && seeDebt && s.priced ? "Recibir y sumar " + money(s.read != null ? s.read : s.total) : "Recibir " + s.items + (s.items === 1 ? " producto" : " productos");
+    var label = !last ? "Siguiente" : r.correcting ? "Guardar la corrección" : inv && seeDebt && s.priced ? "Recibir · suma " + money(s.read != null ? s.read : s.total) : "Recibir " + s.items + (s.items === 1 ? " producto" : " productos");
     F.dock.innerHTML = '<div class="rg-pdock"><span class="hint">' + s.items + " productos · " + s.units + " un." + (s.broken ? " · " + s.broken + " roto" : "") + (inv && seeDebt && s.priced ? " · " + money(s.read != null ? s.read : s.total) : "") + "</span>" +
       '<div class="rg-pdb">' + (step > 1 && !(r.correcting && step === 4) ? '<button class="btn touch" data-a="prev" aria-label="Atrás">' + icon("arrow-left", "ic-24") + "</button>" : "") + '<button class="btn touch' + (step === 1 && !r.photo ? "" : " primary") + '" data-a="next"' + (step === 2 && !r.sid ? " disabled" : "") + ">" + (last ? icon("checkmark-circle", "ic-24") : "") + (step === 1 && !r.photo && !reading ? "Seguir sin foto" : label) + (last ? "" : icon("arrow-right", "ic-24")) + "</button></div></div>";
     FB2.iconize(F.dock);
@@ -59,7 +59,7 @@
   }
   function p3() {
     var s = DEP.sums(r), inv = r.kind && r.kind.length === 1;
-    return '<div class="dp-seg rg-pseg" role="radiogroup">' + [["A", "Fact. A"], ["B", "B"], ["C", "C"], ["remito", "Remito"], ["none", "Nada"]].map(function (k) { return '<button role="radio" aria-checked="' + (r.kind === k[0]) + '" data-kind="' + k[0] + '">' + k[1] + "</button>"; }).join("") + "</div>" +
+    return '<div class="seg rg-pseg" role="radiogroup">' + [["A", "Fact. A"], ["B", "B"], ["C", "C"], ["remito", "Remito"], ["none", "Nada"]].map(function (k) { return '<button role="radio" aria-checked="' + (r.kind === k[0]) + '" data-kind="' + k[0] + '">' + k[1] + "</button>"; }).join("") + "</div>" +
       (r.kind && r.kind !== "none" ? '<div class="rg-pform"><label class="field"><span class="label">Número</span><span class="input touch"><input id="num" value="' + esc(r.num) + '" inputmode="numeric"></span></label><label class="field"><span class="label">Fecha</span><span class="input touch"><input value="' + r.date + '"></span></label>' +
         (inv ? '<div class="rg-kv"><span>Plazo</span><b>' + (r.terms || DEP.sup(r.sid).terms || 0) + " días</b></div>" : "") + "</div>" : "") +
       (inv && (costs || seeDebt) ? '<div class="p-list rg-pamt">' + [["Neto", s.net], ["IVA 21 %", s.vat], ["Otros imp. y percep.", r.other], ["Descuento al pie", r.discount]].map(function (x) { return '<div class="p-row"><span class="grow">' + x[0] + '</span><b class="num">' + money(x[1]) + "</b></div>"; }).join("") +

@@ -11,7 +11,7 @@
   });
   function draw() {
     var rows = list.filter(function (h) { return !sec || h.sec === sec; });
-    F.page.innerHTML = '<div class="dp-pchips"><label class="dp-chip" aria-pressed="' + !!sec + '">' + icon("location") + '<select id="sec"><option value="">Todos los sectores</option>' + D.SECTORS.map(function (s) { return '<option value="' + s.id + '"' + (sec === s.id ? " selected" : "") + ">" + esc(s.name) + "</option>"; }).join("") + "</select></label></div>" +
+    F.page.innerHTML = '<div class="dp-pchips"><label class="fchip" aria-pressed="' + !!sec + '">' + icon("location") + '<select id="sec"><option value="">Todos los sectores</option>' + D.SECTORS.map(function (s) { return '<option value="' + s.id + '"' + (sec === s.id ? " selected" : "") + ">" + esc(s.name) + "</option>"; }).join("") + "</select></label></div>" +
       (rows.length ? '<div class="p-list">' + rows.map(function (h) { return '<button class="p-row dp-prow" data-h="' + h.id + '"><span class="grow"><span class="t1">' + esc(D.sector(h.sec).name) + '</span><span class="t2">' + h.closed + " · " + h.n + " contados · cerró " + esc(h.closer.split(" ")[0]) + '</span></span><span class="dp-pq"><b class="num">' + h.diffs + ' dif.</b>' + (costs ? '<span class="hint">' + money(h.money) + "</span>" : "") + "</span></button>"; }).join("") + "</div>"
         : '<div class="empty"><div class="art">' + icon("history") + "</div><h3>Todavía no se cerró ningún conteo</h3></div>");
     FB2.iconize(F.page);

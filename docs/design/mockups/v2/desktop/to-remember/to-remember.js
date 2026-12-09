@@ -7,7 +7,7 @@
   var F, sent = {}, list = C === "empty" ? [] : DE.CUSTOMERS.filter(function (c) { return c.late && !c.gone; }).sort(function (a, b) { return b.late - a.late; });
   var sel = list.length ? (C === "nophone" ? "fv" : list[0].id) : null;
 
-  FB2.screen({
+  FB2.screen({ back: "customers",
     id: "to-remember", part: "business", tab: "customers", title: "Para recordar", icon: "alert",
     sub: "Los clientes con algo sin pagar de hace más de " + D.LATE_DAYS + " días. «Recordar» abre WhatsApp con el mensaje y el resumen; lo mandás vos.",
     cases: [["nophone", "Uno sin teléfono"], ["empty", "Nadie atrasado"]],
@@ -17,10 +17,9 @@
   function cust(id) { return list.filter(function (c) { return c.id === id; })[0]; }
   function build() {
     F.page.classList.add("noscroll");
-    F.aside.innerHTML = '<button class="link" data-go="customers">' + icon("arrow-left", "ic-16") + " Volver a Clientes</button>";
     var tot = list.reduce(function (a, c) { return a + c.lateAmount; }, 0);
     F.page.innerHTML = (FB2.offline() ? '<div class="msgbar warn">' + icon("wifi-off") + '<span class="grow"><b>Sin conexión.</b> «Recordar» necesita conexión; se puede cobrar.</span></div>' : "") +
-      (list.length ? '<div class="rc-kpis" style="--n:3;margin-bottom:16px;flex:none"><div class="rc-kpi bad"><span class="k">' + icon("alert", "ic-16") + 'Atrasados</span><span class="v">' + list.length + '</span><span class="s">clientes</span></div><div class="rc-kpi"><span class="k">' + icon("clock", "ic-16") + 'Atrasado</span><span class="v money">' + money(tot) + '</span><span class="s">de más de ' + D.LATE_DAYS + ' días</span></div><div class="rc-kpi"><span class="k">' + icon("receipt-money", "ic-16") + 'Deben en total</span><span class="v money">' + money(list.reduce(function (a, c) { return a + c.debt; }, 0)) + '</span><span class="s">con lo que todavía no está atrasado</span></div></div>' : "") +
+      (list.length ? '<div class="kpis" style="--n:3;margin-bottom:16px;flex:none"><div class="kpi bad"><span class="kpi-l">' + icon("alert", "ic-16") + 'Atrasados</span><span class="kpi-v">' + list.length + '</span><span class="kpi-s">clientes</span></div><div class="kpi"><span class="kpi-l">' + icon("clock", "ic-16") + 'Atrasado</span><span class="v money">' + money(tot) + '</span><span class="kpi-s">de más de ' + D.LATE_DAYS + ' días</span></div><div class="kpi"><span class="kpi-l">' + icon("receipt-money", "ic-16") + 'Deben en total</span><span class="v money">' + money(list.reduce(function (a, c) { return a + c.debt; }, 0)) + '</span><span class="kpi-s">con lo que todavía no está atrasado</span></div></div>' : "") +
       '<div class="rc-split wide-list"><section class="card rc-list"><div class="rc-sum"></div><div class="rc-rows scroll-thin"></div></section><section class="card rc-detail scroll-thin"></section></div>';
     FB2.iconize(F.page); FB2.wireGo(F.app);
     drawList(); drawDetail();
