@@ -2767,6 +2767,18 @@
    ]
   },
   {
+   "id": "v15-logo",
+   "title": "Logo: dos versiones",
+   "module": "Versión 1.5 · Logo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/logo/index.html"
+    }
+   ]
+  },
+  {
    "id": "v2-app-frame",
    "title": "El marco",
    "module": "Versión 2 · 00 · La aplicación",
