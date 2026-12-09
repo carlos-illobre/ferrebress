@@ -1,0 +1,24 @@
+/* app-frame · El marco explicado */
+.tour { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+.chalkboard { color: #f1efe6; border-radius: 8px; padding: 18px 22px 16px; box-shadow: 0 0 0 10px #7a4a22, 0 0 0 12px #4d2f16, 0 14px 26px rgba(0,0,0,.35); margin: 12px; }
+.chalkboard h2 { margin: 0 0 12px; font-size: 30px; color: #fff; }
+.chalkboard ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.chalkboard li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.3; }
+.chalkboard li b { display: block; font-size: 16px; color: #ffe27a; }
+.chalkboard li span { color: #e1ddd0; }
+.sticker { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--yellow); color: var(--ink); font: 700 15px/1 var(--f-print); box-shadow: 0 2px 4px rgba(0,0,0,.4); transform: rotate(-8deg); }
+.tour-sticker { position: fixed; z-index: 50; pointer-events: none; animation: pin-drop .4s var(--ease-back) both; }
+.tour-glow { outline: 4px dashed var(--yellow) !important; outline-offset: 4px; }
+.bench h3 { margin: 4px 0 10px; font-size: 26px; }
+.try-grid { display: flex; flex-direction: column; gap: 14px; }
+.try { position: relative; padding: 14px 14px 10px 44px; border-radius: 10px; background: rgba(255,250,240,.6); box-shadow: inset 0 0 0 2px rgba(120,80,40,.2); }
+.try .try-n { position: absolute; left: 10px; top: 14px; width: 26px; height: 26px; border-radius: 50%; background: var(--yellow); font: 700 14px/26px var(--f-print); text-align: center; transform: rotate(-8deg); box-shadow: 0 2px 3px rgba(0,0,0,.3); }
+.try p { margin: 8px 0 0; font-size: 14px; color: var(--ink-2); }
+.try-row { display: flex; align-items: center; gap: 12px; padding: 10px 40px 10px 12px; }
+.try-row div { flex: 1; } .try-row small { display: block; color: var(--ink-2); font-size: 12px; }
+.row-flip .face.back { min-height: 100%; }
+.keys-demo { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+kbd { display: inline-block; min-width: 26px; padding: 2px 6px; border-radius: 5px; background: linear-gradient(180deg, #fff, #ddd8cc); box-shadow: 0 2px 0 #9b9384; font: 700 12px var(--f-print); text-align: center; }
+[data-device="phone"] .tour { grid-template-columns: 1fr; gap: 14px; }
+[data-device="phone"] .chalkboard { margin: 6px 6px 0; padding: 14px 14px 12px; }
+[data-device="phone"] .chalkboard h2 { font-size: 24px; }

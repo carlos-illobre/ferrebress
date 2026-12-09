@@ -1,0 +1,53 @@
+/* Ferrebress · Versión 3 · El marco de la computadora (1366 × 768)
+   A la izquierda, el plano del local (las partes); arriba, la pared con la cajonera (las opciones de la
+   parte) y los objetos del marco (el foco, las latas, el gafete); el resto, el mostrador donde se trabaja. */
+
+.app { display: grid; grid-template-columns: var(--plan-w, 176px) 1fr; grid-template-rows: 100px 1fr; height: 100vh; transition: grid-template-columns .25s var(--ease); }
+.app.folded { --plan-w: 96px; }
+
+/* El plano */
+.plan { grid-row: 1 / 3; display: flex; flex-direction: column; align-items: center; padding: 12px 10px 10px; box-shadow: inset -6px 0 10px rgba(0,0,0,.35); position: relative; z-index: 5; }
+.shop-sign { position: relative; width: 100%; padding: 8px 6px 7px; margin-bottom: 14px; border-radius: 6px; text-align: center; background: linear-gradient(180deg, #2a63ad, var(--enamel)); color: #fff;
+  box-shadow: 0 0 0 2px #f2f2ec inset, 0 0 0 3px var(--enamel-2) inset, 0 4px 8px rgba(0,0,0,.45); }
+.shop-sign b { display: block; font: 400 21px/1 var(--f-hand); letter-spacing: .02em; }
+.shop-sign small { display: block; font: 700 10px var(--f-print); letter-spacing: .3em; text-transform: uppercase; opacity: .85; margin-top: 2px; }
+.shop-sign .screw { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: #c9ced2; box-shadow: inset 0 -1px 1px rgba(0,0,0,.5); }
+.shop-sign .screw:nth-child(1) { left: 5px; top: 5px; } .shop-sign .screw:nth-child(2) { right: 5px; top: 5px; }
+.shop-sign .screw:nth-child(5) { left: 5px; bottom: 5px; } .shop-sign .screw:nth-child(6) { right: 5px; bottom: 5px; }
+.rooms { display: flex; flex-direction: column; gap: 12px; width: 100%; flex: 1; }
+.plan .room .window { width: 150px; height: 66px; }
+.plan .room .window svg { width: 150px; height: 95px; margin-top: -14px; }
+.plan .fold { display: flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #d9c7a6; font-size: 12px; padding: 6px; border-radius: 6px; }
+.plan .fold:hover { background: rgba(255,255,255,.08); }
+.app.folded .plan .room .window { width: 70px; height: 52px; }
+.app.folded .plan .room .window svg { width: 82px; height: 52px; margin: 0 0 0 -6px; }
+.app.folded .plan .room .plaque, .app.folded .shop-sign small, .app.folded .fold span, .app.folded .room .pin { display: none; }
+.app.folded .shop-sign b { font-size: 13px; }
+.app.folded .fold .i { transform: rotate(180deg); }
+.app.folded .rooms { gap: 14px; }
+.app.folded .room:hover::after { content: attr(title); position: absolute; left: 86px; top: 14px; padding: 5px 10px; border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 700; white-space: nowrap; box-shadow: var(--shadow-2); z-index: 9; }
+.app.folded .room.is-marked::after { content: attr(title); position: absolute; left: 86px; top: 14px; padding: 5px 10px; border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 700; white-space: nowrap; box-shadow: var(--shadow-2); z-index: 9; }
+
+/* La pared con la cajonera y los objetos */
+.wall { display: flex; align-items: stretch; gap: 14px; padding: 0 16px 0 0; background: var(--wall);
+  background-image: linear-gradient(180deg, rgba(255,255,255,.35), transparent 40%), repeating-linear-gradient(90deg, transparent 0 239px, rgba(120,90,50,.07) 239px 240px); box-shadow: inset 0 -8px 10px -6px rgba(60,35,10,.4); position: relative; z-index: 4; }
+.wall .cabinet { flex: 1; min-width: 0; height: 74px; align-self: flex-end; padding: 10px 12px 0; border-radius: 0 0 0 0; box-shadow: inset 0 3px 6px rgba(0,0,0,.4); }
+.wall .cabinet.single { flex: 0 1 auto; }
+.fixtures { display: flex; align-items: center; gap: 6px; flex: none; }
+.fixtures .fixture { height: 70px; }
+.fixture.bulb { align-self: flex-start; height: 84px; padding-top: 0; }
+.fixture.bulb svg { width: 32px; height: 50px; }
+.fixture .cap { max-width: 120px; }
+
+/* El mostrador */
+.counter { position: relative; overflow: hidden; padding: 20px 22px 16px; }
+
+/* Lo que se abre encima, en la computadora */
+.sheet { left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.sheet.anim-in { animation: sheet-in-d .32s var(--ease); }
+@keyframes sheet-in-d { from { transform: translate(-50%, calc(-50% + 40px)) rotate(1.2deg); opacity: 0; } }
+.mock-tab { left: 188px; top: 4px; padding: 3px 9px; font-size: 11px; }
+.mock-tab .i { width: 14px; height: 14px; }
+.frame-notice { right: 18px; top: 112px; }
+.stub-dock { left: calc(50% + 88px); }
+.cajon-open { left: 420px; }

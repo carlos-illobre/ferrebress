@@ -1,0 +1,544 @@
+/* Ferrebress · Versión 3 · «La ferretería»
+   Los estilos comunes a la computadora y al celular: la letra, la paleta, las texturas, las piezas
+   físicas y el movimiento. El marco de cada dispositivo está en desktop.css y phone.css.
+   Lo que se toca parece algo que se toca: relieve, sombra y un hundimiento al apretarlo.
+   Solo se anima transform y opacity; con prefers-reduced-motion, nada se mueve. */
+
+/* ------------------------------------------------------------------ La letra (archivos locales) */
+@font-face { font-family: "Atkinson"; src: url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Atkinson"; src: url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Ticket"; src: url("fonts/courier-prime-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Ticket"; src: url("fonts/courier-prime-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Fibron"; src: url("fonts/permanent-marker-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: block; }
+
+/* ------------------------------------------------------------------ La paleta */
+:root {
+  /* las maderas */
+  --wood-1: #e2b47c;      /* el mostrador, arce claro */
+  --wood-2: #c98d55;      /* el frente de los cajones */
+  --wood-3: #9a6334;      /* el marco de la cajonera */
+  --wood-4: #5e3a1c;      /* lo oscuro: la pared del plano */
+  --wood-5: #3b2412;
+  /* los papeles */
+  --paper: #fffbf2;       /* el ticket, las fichas */
+  --paper-2: #f6ecd8;     /* la cartulina */
+  --kraft: #d4ad7b;       /* las cajas y las bolsas */
+  --kraft-2: #b98d55;
+  --wall: #efe4cc;        /* la pared, a la cal */
+  /* la tinta */
+  --ink: #2a2119;
+  --ink-2: #5f4f40;
+  --ink-3: #8e7c69;
+  /* las señales */
+  --enamel: #1d4f91;      /* la chapa enlozada: la acción principal, una por pantalla */
+  --enamel-2: #133769;
+  --enamel-3: #2f6bbd;
+  --red: #c23b22;         /* lo que falta, lo que está mal */
+  --red-2: #8f2615;
+  --green: #3f9a4f;       /* la luz prendida, lo que está bien */
+  --green-2: #2a6d36;
+  --amber: #e7a235;       /* enviando, por el servidor, «a mirar» */
+  --yellow: #ffd84a;      /* el resaltador: la marca del teclado */
+  --brass: #c9a14a;       /* los portaetiquetas y los tiradores */
+  --brass-2: #8d6a1f;
+  --steel: #a9b0b6;
+  --steel-2: #6d757c;
+  --night: #1f2a44;       /* la luz apagada de un lugar donde no estás */
+  /* los medios de pago: siempre del mismo color en todas partes */
+  --pay-cash: #4c8a3f;
+  --pay-debit: #2f6bbd;
+  --pay-credit: #7b4bb0;
+  --pay-transfer: #1b8a8a;
+  --pay-account: #b4602d;
+  --pay-credit-bal: #a8892a;
+
+  --f-body: "Atkinson", "Segoe UI", system-ui, sans-serif;
+  --f-print: "Ticket", "Courier New", monospace;
+  --f-hand: "Fibron", "Comic Sans MS", cursive;
+
+  --shadow-1: 0 1px 0 rgba(255,255,255,.45) inset, 0 2px 0 rgba(0,0,0,.18), 0 3px 6px rgba(40,20,5,.22);
+  --shadow-2: 0 2px 0 rgba(0,0,0,.18), 0 8px 18px rgba(40,20,5,.28);
+  --shadow-3: 0 18px 40px rgba(30,15,5,.42), 0 3px 8px rgba(30,15,5,.3);
+  --r: 10px;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --ease-back: cubic-bezier(.3,1.4,.5,1);
+}
+
+/* ------------------------------------------------------------------ Las texturas (CSS puro) */
+.tex-counter, body {
+  background-color: var(--wood-1);
+  background-image:
+    repeating-linear-gradient(91deg, rgba(120,70,25,.07) 0 1px, transparent 1px 7px, rgba(255,235,200,.10) 7px 9px, transparent 9px 19px),
+    repeating-linear-gradient(90deg, transparent 0 180px, rgba(90,50,20,.13) 180px 182px, transparent 182px 360px),
+    linear-gradient(180deg, #e8bd87, #dcaa6f);
+}
+.tex-wood {
+  background-color: var(--wood-2);
+  background-image:
+    repeating-linear-gradient(178deg, rgba(90,45,15,.12) 0 1px, transparent 1px 6px, rgba(255,220,170,.10) 6px 8px, transparent 8px 15px),
+    linear-gradient(180deg, #d39a60, #bd8048);
+}
+.tex-dark {
+  background-color: var(--wood-4);
+  background-image:
+    repeating-linear-gradient(178deg, rgba(0,0,0,.14) 0 1px, transparent 1px 7px, rgba(255,210,160,.05) 7px 9px, transparent 9px 17px),
+    linear-gradient(180deg, #6a4322, #4d2f16);
+}
+.tex-paper { background: var(--paper); }
+.tex-card { background: var(--paper-2); }
+.tex-kraft {
+  background-color: var(--kraft);
+  background-image: repeating-linear-gradient(87deg, rgba(120,80,30,.08) 0 1px, transparent 1px 5px), linear-gradient(180deg, #dbb685, #c89c66);
+}
+.tex-pegboard {
+  background-color: #c9a678;
+  background-image: radial-gradient(circle at 12px 12px, rgba(60,35,15,.55) 0 2.6px, transparent 3.2px);
+  background-size: 24px 24px;
+}
+.tex-chalk { background: #2f3b33; background-image: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.06), transparent 60%); }
+
+/* ------------------------------------------------------------------ La base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font-family: var(--f-body); color: var(--ink); font-size: 16px; line-height: 1.35; -webkit-font-smoothing: antialiased; overflow: hidden; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hand { font-family: var(--f-hand); font-weight: 400; letter-spacing: .01em; }
+.print { font-family: var(--f-print); }
+.muted { color: var(--ink-2); }
+.small { font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+svg.i { width: 1.25em; height: 1.25em; flex: none; vertical-align: -.22em; }
+
+/* ------------------------------------------------------------------ Las piezas que se tocan */
+
+/* El botón de madera: una tecla con relieve que se hunde al apretarla */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 8px 16px; border: 0; border-radius: 9px;
+  background: linear-gradient(180deg, #fff7e8, #ecdcbd); color: var(--ink);
+  font-weight: 700; font-size: 15px; letter-spacing: .01em; position: relative;
+  box-shadow: 0 1px 0 #fff inset, 0 -2px 0 rgba(120,80,30,.18) inset, 0 3px 0 #a5845a, 0 5px 8px rgba(40,20,5,.25);
+  transition: transform .08s var(--ease), box-shadow .08s;
+}
+.btn:hover { background: linear-gradient(180deg, #fffaf0, #f2e3c6); }
+.btn:active, .btn.is-pressed { transform: translateY(3px); box-shadow: 0 1px 0 #fff inset, 0 0 0 #a5845a, 0 1px 2px rgba(40,20,5,.3); }
+.btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.btn .i { width: 22px; height: 22px; }
+.btn.sm { min-height: 36px; padding: 5px 12px; font-size: 14px; }
+.btn.lg { min-height: 56px; padding: 10px 22px; font-size: 18px; }
+.btn.round { border-radius: 999px; }
+.btn.icon { width: 48px; padding: 0; }
+
+/* La chapa enlozada: la acción principal (una por pantalla) */
+.btn.main {
+  background: linear-gradient(180deg, var(--enamel-3), var(--enamel)); color: #fff;
+  box-shadow: 0 2px 0 rgba(255,255,255,.35) inset, 0 0 0 3px #f2f2ec inset, 0 0 0 4px var(--enamel-2) inset, 0 4px 0 var(--enamel-2), 0 7px 12px rgba(10,25,60,.35);
+}
+.btn.main:hover { background: linear-gradient(180deg, #3a78cc, #2257a0); }
+.btn.main:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(255,255,255,.35) inset, 0 0 0 3px #f2f2ec inset, 0 0 0 4px var(--enamel-2) inset, 0 0 0 var(--enamel-2), 0 1px 3px rgba(10,25,60,.4); }
+.btn.danger { background: linear-gradient(180deg, #e0573d, var(--red)); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 3px 0 var(--red-2), 0 5px 8px rgba(80,20,5,.3); }
+.btn.ghost { background: transparent; box-shadow: none; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; text-decoration-color: rgba(42,33,25,.35); }
+.btn.ghost:hover { background: rgba(255,255,255,.35); }
+.btn[disabled], .btn.is-off { opacity: .45; pointer-events: none; filter: grayscale(.6); }
+
+/* El sello de goma: acciones de un renglón, en el dorso de una tarjeta */
+.stamp {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 6px 12px;
+  border: 2px solid currentColor; border-radius: 7px; background: rgba(255,255,255,.55); color: var(--enamel-2);
+  font-weight: 700; font-size: 14px; text-transform: none; box-shadow: 0 2px 0 rgba(0,0,0,.12);
+  transition: transform .1s var(--ease);
+}
+.stamp:hover { transform: rotate(-1.5deg) scale(1.03); background: #fff; }
+.stamp:active { transform: scale(.95); }
+.stamp.red { color: var(--red-2); }
+.stamp.green { color: var(--green-2); }
+
+/* La etiqueta colgante: el precio, escrito con fibrón, colgado de un hilo */
+.tag {
+  --tag-bg: #fff6c8;
+  position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 6px 12px 6px 24px; min-width: 84px; background: var(--tag-bg); color: var(--ink);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 14px 100%, 0 50%);
+  filter: drop-shadow(0 2px 2px rgba(40,20,5,.3));
+}
+.tag::before { content: ""; position: absolute; left: 11px; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--wood-1); box-shadow: inset 0 1px 2px rgba(0,0,0,.45); }
+.tag .hand { font-size: 22px; line-height: 1; }
+.tag.red { --tag-bg: #ffd9cc; }
+.tag.gray { --tag-bg: #e6e1d8; }
+.tag-string { position: relative; }
+.tag-string::after { content: ""; position: absolute; left: -16px; top: 50%; width: 18px; height: 2px; background: #8a6a46; transform: rotate(-12deg); }
+
+/* La chapita: la letra fija (Alt + letra), un cuadradito de metal estampado */
+.key-chip {
+  position: absolute; top: -10px; right: -8px; z-index: 5; min-width: 24px; height: 24px; padding: 0 5px;
+  display: none; align-items: center; justify-content: center; border-radius: 5px;
+  background: linear-gradient(180deg, #f7f7f2, #c9ccc8); color: #222; font: 700 14px/1 var(--f-print);
+  box-shadow: 0 0 0 1.5px #6d757c, 0 2px 3px rgba(0,0,0,.35); pointer-events: none;
+}
+body.alt-on .key-chip { display: inline-flex; animation: chip-in .12s var(--ease-back); }
+@keyframes chip-in { from { transform: scale(.4); opacity: 0; } }
+
+/* La marca del teclado: un círculo de resaltador amarillo, igual en todas las pantallas */
+.is-marked { outline: 4px solid var(--yellow) !important; outline-offset: 3px; box-shadow: 0 0 0 9px rgba(255,216,74,.28) !important; border-radius: 10px; position: relative; z-index: 2; }
+body.mouse .is-marked { outline: none !important; box-shadow: none !important; }
+
+/* El interruptor de luz: un filtro que se prende y se apaga */
+.switch { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 4px 12px 4px 6px; border: 0; border-radius: 10px; background: rgba(255,250,240,.75); box-shadow: var(--shadow-1); font-weight: 700; font-size: 14px; }
+.switch .plate { width: 26px; height: 34px; border-radius: 5px; background: linear-gradient(180deg, #fbfbf6, #dad6cc); box-shadow: 0 0 0 1px #b9b3a6, 0 2px 2px rgba(0,0,0,.2); position: relative; flex: none; }
+.switch .plate::after { content: ""; position: absolute; left: 7px; right: 7px; top: 5px; height: 12px; border-radius: 3px; background: linear-gradient(180deg, #ffffff, #cfcabd); box-shadow: 0 2px 0 #a59f92, 0 3px 3px rgba(0,0,0,.25); transition: transform .14s var(--ease); }
+.switch[aria-pressed="true"] .plate::after { transform: translateY(12px); background: linear-gradient(180deg, #ffe58a, #f0b93a); box-shadow: 0 -2px 0 #b8892a, 0 -2px 3px rgba(0,0,0,.2); }
+.switch[aria-pressed="true"] { background: #fff3c4; }
+.switch .count { font: 700 13px var(--f-print); padding: 1px 6px; border-radius: 4px; background: rgba(42,33,25,.1); }
+
+/* La caja para escribir: un anotador con renglón */
+.field { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 14px; border-radius: 10px; background: var(--paper); box-shadow: inset 0 2px 4px rgba(60,35,10,.18), 0 0 0 1.5px #cdb48c; }
+.field:focus-within { box-shadow: inset 0 2px 4px rgba(60,35,10,.18), 0 0 0 3px var(--enamel-3); }
+.field input, .field textarea { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 18px; padding: 6px 0;
+  background-image: linear-gradient(transparent 0 calc(100% - 2px), rgba(60,90,160,.18) calc(100% - 2px)); }
+.field input::placeholder { color: #a6927a; }
+.field .i { width: 24px; height: 24px; color: var(--ink-2); }
+.field.big input { font-size: 22px; }
+.err-note { color: var(--red-2); font-weight: 700; font-size: 14px; display: flex; gap: 6px; align-items: center; }
+
+/* El número colgante: cuánto hay para mirar (un cartelito de turno) */
+.badge { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 4px;
+  background: var(--red); color: #fff; font: 700 13px/1 var(--f-print); box-shadow: 0 2px 0 var(--red-2), 0 3px 4px rgba(0,0,0,.25); transform: rotate(-4deg); }
+.badge.own { background: var(--enamel); box-shadow: 0 2px 0 var(--enamel-2), 0 3px 4px rgba(0,0,0,.25); }
+.badge.soft { background: #6f6252; box-shadow: 0 2px 0 #3e352b; }
+.pronto { display: inline-block; padding: 2px 8px; border-radius: 3px; background: repeating-linear-gradient(135deg, #f2c230 0 8px, #2a2119 8px 16px); color: #fff; font: 700 12px var(--f-print); text-shadow: 0 0 3px #000; transform: rotate(-3deg); }
+
+/* La marca de un renglón: un sellito en el margen («no alcanza», «precio a mano»…) */
+.mark { display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px; border: 1.5px solid currentColor; border-radius: 4px; font: 700 12px var(--f-print); text-transform: uppercase; letter-spacing: .02em; color: var(--red-2); transform: rotate(-1.5deg); background: rgba(255,255,255,.4); }
+.mark.blue { color: var(--enamel-2); }
+.mark.green { color: var(--green-2); }
+.mark.gray { color: var(--ink-2); }
+.mark.amber { color: #9a5f08; }
+
+/* La tarjeta: cartulina con relieve. Una con dorso se da vuelta por la esquina doblada. */
+.card { position: relative; background: var(--paper); border-radius: 8px; box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 2px 0 rgba(120,80,40,.25), 0 6px 14px rgba(40,20,5,.22); }
+.card.tilt-l { transform: rotate(-.6deg); }
+.card.tilt-r { transform: rotate(.5deg); }
+.flip { perspective: 1200px; position: relative; }
+.flip > .flip-inner { position: relative; transition: transform .45s var(--ease); transform-style: preserve-3d; }
+.flip.is-flipped > .flip-inner { transform: rotateY(180deg); }
+.flip .face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip .face.back { position: absolute; inset: 0; transform: rotateY(180deg); background: #efe2c6; border-radius: 8px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-content: center; align-items: center;
+  background-image: repeating-linear-gradient(0deg, transparent 0 23px, rgba(60,90,160,.13) 23px 24px); box-shadow: 0 6px 14px rgba(40,20,5,.22); }
+.flip .face.back .back-title { width: 100%; font: 700 12px var(--f-print); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; display: flex; justify-content: space-between; }
+/* La esquina doblada: lo que antes era el «…» de un renglón. Se toca y la tarjeta se da vuelta. */
+.dogear { position: absolute; top: 0; right: 0; width: 38px; height: 38px; border: 0; padding: 0; background: transparent; z-index: 3; }
+.dogear::before { content: ""; position: absolute; top: 0; right: 0; width: 26px; height: 26px; background: linear-gradient(225deg, var(--wood-1) 0 50%, #e9dcc0 50% 100%); border-bottom-left-radius: 6px; box-shadow: -2px 2px 3px rgba(0,0,0,.25); transition: transform .15s var(--ease); transform-origin: top right; }
+.dogear:hover::before { transform: scale(1.35); }
+.dogear::after { content: "↻"; position: absolute; top: 11px; right: 12px; font: 700 12px/1 var(--f-body); color: var(--ink-2); opacity: 0; transition: opacity .15s; }
+.dogear:hover::after { opacity: 1; }
+.dogear .key-chip { top: 2px; right: 24px; }
+
+/* El ticket: papel de la impresora de la caja, con el borde cortado */
+.ticket { position: relative; background: var(--paper); font-family: var(--f-print); box-shadow: 0 8px 18px rgba(40,20,5,.25); }
+.ticket::after { content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+  background: linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0 / 14px 10px repeat-x, linear-gradient(-135deg, var(--paper) 50%, transparent 50%) 7px 0 / 14px 10px repeat-x; }
+
+/* La miniatura: una polaroid pegada con cinta */
+.thumb { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; flex: none; background: #fff; border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.25); padding: 3px; }
+.thumb img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.thumb .i { width: 60%; height: 60%; color: #b9a78f; }
+.thumb.empty { background: repeating-linear-gradient(45deg, #f4ede0 0 6px, #ece2cf 6px 12px); }
+
+/* ------------------------------------------------------------------ Lo que se abre encima */
+
+/* La hoja: un papel en una tablilla con clip, que se desliza sobre el mostrador */
+.veil { position: fixed; inset: 0; z-index: 60; background: rgba(35,20,8,.5); opacity: 0; transition: opacity .2s; }
+.veil.on { opacity: 1; }
+.sheet { position: fixed; z-index: 61; background: var(--paper); border-radius: 12px; box-shadow: var(--shadow-3); display: flex; flex-direction: column; max-height: calc(100% - 40px); }
+.sheet .clip { position: absolute; top: -16px; left: 50%; width: 120px; height: 30px; margin-left: -60px; border-radius: 6px 6px 10px 10px; background: linear-gradient(180deg, #d9dde0, #8f979e); box-shadow: 0 2px 0 #5d656b, 0 4px 6px rgba(0,0,0,.3); }
+.sheet .clip::after { content: ""; position: absolute; left: 44px; right: 44px; top: 6px; height: 8px; border-radius: 4px; background: #5d656b; }
+.sheet-head { display: flex; align-items: center; gap: 12px; padding: 24px 22px 10px; }
+.sheet-head h2 { margin: 0; font: 400 28px/1.1 var(--f-hand); flex: 1; }
+.sheet-body { padding: 6px 22px 16px; overflow: auto; }
+.sheet-foot { display: flex; gap: 12px; justify-content: flex-end; align-items: center; padding: 12px 22px 18px; border-top: 2px dashed #e0cfb0; }
+.sheet.anim-in { animation: sheet-in .32s var(--ease); }
+@keyframes sheet-in { from { transform: translateY(40px) rotate(1.2deg); opacity: 0; } }
+
+/* El talón con «Deshacer»: sale de la ranura de abajo y se retira solo a los 5 segundos */
+.stub-dock { position: fixed; z-index: 80; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; }
+.stub { pointer-events: auto; display: flex; align-items: center; gap: 14px; min-width: 320px; max-width: 520px; padding: 12px 14px 14px 18px; background: var(--paper); font: 700 15px var(--f-print); box-shadow: var(--shadow-2); border-radius: 4px 4px 0 0; position: relative; animation: stub-in .35s var(--ease); }
+.stub .msg { flex: 1; }
+.stub .fuse { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--amber); transform-origin: left; animation: fuse 5s linear forwards; }
+.stub.out { animation: stub-out .3s var(--ease) forwards; }
+@keyframes stub-in { from { transform: translateY(110%); } }
+@keyframes stub-out { to { transform: translateY(120%); opacity: 0; } }
+@keyframes fuse { to { transform: scaleX(0); } }
+
+/* La espera: una tuerca que avanza por un bulón */
+.bolt { position: relative; height: 18px; border-radius: 3px; background: repeating-linear-gradient(100deg, #b8bfc4 0 5px, #8b949b 5px 7px); box-shadow: inset 0 2px 2px rgba(255,255,255,.5), inset 0 -2px 2px rgba(0,0,0,.25); overflow: hidden; }
+.bolt .nut { position: absolute; top: -3px; left: 0; width: 26px; height: 24px; background: linear-gradient(180deg, #e9ecee, #9aa2a8); clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); transform: translateX(calc(var(--p, 0) * 1%)); transition: transform .3s; }
+.bolt.run .nut { animation: nut-run 1.6s ease-in-out infinite alternate; }
+@keyframes nut-run { from { transform: translateX(0); } to { transform: translateX(calc(var(--w, 300px) - 26px)); } }
+.spin-nut { display: inline-block; width: 18px; height: 18px; background: currentColor; clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); animation: nut-spin .9s linear infinite; -webkit-mask: radial-gradient(circle, transparent 0 3px, #000 3.5px); mask: radial-gradient(circle, transparent 0 3px, #000 3.5px); }
+@keyframes nut-spin { to { transform: rotate(360deg); } }
+.btn.is-busy { pointer-events: none; }
+.btn.is-busy .busy-nut { display: inline-block; }
+.busy-nut { display: none; }
+.skel { border-radius: 6px; background: repeating-linear-gradient(90deg, rgba(42,33,25,.09) 0 60%, transparent 60% 100%); height: 14px; opacity: .8; animation: skel 1.2s ease-in-out infinite alternate; }
+@keyframes skel { to { opacity: .35; } }
+
+/* Sin conexión: lo que no anda queda atrás de un vidrio esmerilado, con su cartelito */
+body.offline [data-needs-net] { filter: grayscale(1) contrast(.85); opacity: .55; pointer-events: none; position: relative; }
+body.offline [data-needs-net]::after { content: "Sin conexión"; position: absolute; top: 4px; right: 4px; padding: 1px 6px; border-radius: 3px; background: #6d757c; color: #fff; font: 700 11px var(--f-print); }
+body.offline .net-only-hide { display: none !important; }
+body.offline .net-gray { filter: grayscale(1); opacity: .55; pointer-events: none; }
+
+/* El vidrio esmerilado del panel de la maqueta (no es de la aplicación: es para probarla) */
+.mock-tab { position: fixed; z-index: 200; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1.5px dashed #9fc3ff; border-radius: 6px; background: #1d3f73; color: #dbe9ff; font: 700 12px var(--f-print); letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 3px 8px rgba(0,0,0,.35); opacity: .88; }
+.mock-tab:hover { opacity: 1; }
+.mock-panel { position: fixed; z-index: 201; width: 340px; max-height: calc(100% - 24px); overflow: auto; padding: 14px 16px 16px; border-radius: 10px; background: #1d3f73; color: #e6efff; font: 13px/1.35 var(--f-print);
+  background-image: linear-gradient(rgba(159,195,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(159,195,255,.12) 1px, transparent 1px); background-size: 16px 16px; box-shadow: var(--shadow-3); border: 1.5px dashed #9fc3ff; }
+.mock-panel h3 { margin: 0 0 2px; font: 700 15px var(--f-print); text-transform: uppercase; letter-spacing: .06em; }
+.mock-panel .sub { opacity: .75; margin-bottom: 10px; }
+.mock-panel fieldset { border: 0; padding: 0; margin: 10px 0 0; }
+.mock-panel legend { font-weight: 700; color: #9fc3ff; margin-bottom: 4px; padding: 0; }
+.mock-panel .opts { display: flex; flex-wrap: wrap; gap: 5px; }
+.mock-panel .opt { border: 1px solid #9fc3ff; border-radius: 4px; padding: 4px 8px; background: transparent; color: #e6efff; font: 12px var(--f-print); }
+.mock-panel .opt.on { background: #e6efff; color: #1d3f73; font-weight: 700; }
+.mock-panel .why { margin-top: 4px; opacity: .7; font-size: 12px; }
+
+/* ------------------------------------------------------------------ Movimiento con sentido físico */
+@keyframes drop-in { from { transform: translateY(-26px) rotate(-3deg); opacity: 0; } }
+@keyframes slide-in-r { from { transform: translateX(28px); opacity: 0; } }
+@keyframes rise { from { transform: translateY(14px); opacity: 0; } }
+@keyframes crumple { 40% { transform: scale(.75, .55) rotate(8deg); } to { transform: scale(.1) rotate(40deg) translateY(200px); opacity: 0; } }
+@keyframes into-drawer { to { transform: translateY(60px) scale(.6); opacity: 0; } }
+@keyframes print-out { from { transform: translateY(-100%); } }
+@keyframes wobble { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@keyframes pop { 50% { transform: scale(1.12); } }
+@keyframes beam { from { transform: translateY(-40px); } to { transform: translateY(40px); } }
+@keyframes blink { 50% { opacity: .35; } }
+@keyframes swing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@keyframes pin-drop { 0% { transform: translateY(-30px); opacity: 0; } 60% { transform: translateY(3px); opacity: 1; } 100% { transform: none; } }
+.anim-drop { animation: drop-in .35s var(--ease-back); }
+.anim-rise { animation: rise .3s var(--ease); }
+.anim-pop { animation: pop .3s var(--ease); }
+.anim-crumple { animation: crumple .5s ease-in forwards; }
+.anim-into-drawer { animation: into-drawer .4s ease-in forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* ================================================================== Las piezas del marco, en los dos dispositivos */
+
+/* Los lugares del plano: una ventana con su dibujo; donde no estás, la luz está apagada */
+.room { position: relative; display: flex; flex-direction: column; align-items: center; border: 0; background: transparent; padding: 0; color: #f6ead2; }
+.room .window { position: relative; display: block; overflow: hidden; border-radius: 8px; box-shadow: 0 0 0 3px #2a1a0c, 0 0 0 5px #8d6a1f, 0 6px 10px rgba(0,0,0,.45); background: #efe4cc; }
+.room .window svg { display: block; width: 100%; height: 100%; }
+.room .night { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,26,52,.72), rgba(18,26,52,.6)); transition: opacity .25s; }
+.room:hover .night { opacity: .35; }
+.room.is-here .night { opacity: 0; }
+.room.is-here .window { box-shadow: 0 0 0 3px #2a1a0c, 0 0 0 5px #ffd84a, 0 0 22px 4px rgba(255,216,74,.55), 0 6px 10px rgba(0,0,0,.45); }
+.room .plaque { font: 400 17px/1 var(--f-hand); margin-top: 7px; color: #d9c7a6; letter-spacing: .02em; }
+.room.is-here .plaque { color: #ffe27a; }
+.room:active .window { transform: scale(.97); }
+.room .pin { position: absolute; top: 4px; right: 6px; animation: pin-drop .45s var(--ease-back); }
+.room .pin span { display: block; padding: 2px 7px; border-radius: 10px 10px 10px 2px; background: var(--red); color: #fff; font: 700 11px var(--f-body); box-shadow: 0 2px 4px rgba(0,0,0,.4); }
+.room .room-badge { position: absolute; top: -6px; left: 2px; }
+.room .menu-letter, .peg-tag .menu-letter { display: none; position: absolute; top: -8px; right: -4px; width: 24px; height: 24px; border-radius: 5px; background: var(--yellow); color: var(--ink); font: 700 14px/24px var(--f-print); text-align: center; box-shadow: 0 2px 3px rgba(0,0,0,.35); }
+.room.show-letter .menu-letter { display: block; }
+
+/* Los cajones (las opciones de un lugar): frente de madera, portaetiqueta de bronce y tirador */
+.cabinet { display: flex; align-items: flex-end; gap: 8px; padding: 8px 12px 0; overflow: hidden; }
+.drawer { position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border: 0; padding: 8px 14px 9px; border-radius: 5px 5px 0 0;
+  background-color: var(--wood-2); background-image: repeating-linear-gradient(178deg, rgba(90,45,15,.12) 0 1px, transparent 1px 6px, rgba(255,220,170,.10) 6px 8px, transparent 8px 15px), linear-gradient(180deg, #cf955b, #b27440);
+  box-shadow: inset 0 1px 0 rgba(255,230,190,.5), inset 0 -3px 0 rgba(60,30,10,.35), 0 -1px 0 #2a1a0c; transition: transform .2s var(--ease), filter .2s; filter: brightness(.86) saturate(.9); }
+.drawer:hover { filter: none; transform: translateY(2px); }
+.drawer .label { display: block; padding: 3px 10px; border-radius: 2px; background: #fbf6ea; color: var(--ink); font: 700 14px/1.15 var(--f-print); white-space: nowrap;
+  box-shadow: 0 0 0 2px var(--brass), 0 0 0 3px var(--brass-2), inset 0 1px 2px rgba(0,0,0,.18); }
+.drawer .knob { width: 22px; height: 9px; border-radius: 5px; background: linear-gradient(180deg, #f0d58a, #a8822c); box-shadow: 0 2px 0 #6b4f14, 0 3px 3px rgba(0,0,0,.4); }
+.drawer .lip { position: absolute; left: 0; right: 0; top: -9px; height: 9px; background: linear-gradient(180deg, #2a1a0c, #4a2e15); border-radius: 3px 3px 0 0; opacity: 0; transition: opacity .2s; }
+.drawer.is-open { filter: none; transform: translateY(9px); box-shadow: inset 0 1px 0 rgba(255,230,190,.6), 0 8px 12px rgba(30,15,5,.45); z-index: 2; }
+.drawer.is-open .lip { opacity: 1; }
+.drawer.is-open .label { background: #fff; box-shadow: 0 0 0 2px #ffd84a, 0 0 0 3.5px var(--brass-2), 0 0 12px rgba(255,216,74,.6); }
+.drawer.is-soon .label { opacity: .6; }
+.drawer .drawer-badge { position: absolute; top: -7px; right: -5px; z-index: 3; }
+.drawer .sep { display: inline-block; width: 1px; height: 12px; background: var(--ink-3); vertical-align: -1px; margin: 0 4px; }
+.drawer.mini { width: 100%; flex-direction: row; justify-content: space-between; border-radius: 5px; padding: 8px 10px; filter: none; transform: none; }
+.drawer.mini.is-open .label { box-shadow: 0 0 0 2px #ffd84a, 0 0 0 3.5px var(--brass-2); }
+.more-drawers { display: flex; flex-direction: column; gap: 8px; }
+
+/* Los objetos del marco: el foco, las latas, el gafete */
+.fixture { position: relative; display: flex; align-items: center; gap: 8px; border: 0; background: transparent; padding: 2px 6px; border-radius: 8px; text-align: left; color: var(--ink); }
+.fixture:hover { background: rgba(255,255,255,.4); }
+.fixture .cap b { display: block; font-size: 14px; line-height: 1.1; }
+.fixture .cap small { display: block; font-size: 12px; color: var(--ink-2); }
+.fixture svg { flex: none; }
+.fixture.bulb svg { width: 30px; height: 44px; transform-origin: 50% 0; }
+.fixture.bulb:hover svg { animation: swing .5s ease-in-out 2 alternate; }
+.fixture.bulb.sending .glow { animation: blink .8s infinite; }
+.fixture.bulb.late .cap b { color: var(--red-2); }
+.fixture.cans svg { width: 52px; height: 28px; }
+.fixture.person svg { width: 34px; height: 46px; transform-origin: 50% 0; }
+.fixture.person:hover svg { animation: swing .5s ease-in-out 2 alternate; }
+
+/* El globo que cuelga de un objeto del marco */
+.popover { position: fixed; z-index: 70; width: 360px; padding: 16px 18px 16px; }
+.popover::before { content: ""; position: absolute; top: -10px; left: var(--ax, 50%); width: 2px; height: 12px; background: #8a6a46; }
+.popover.side::before { display: none; }
+.pop-title { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 15px; }
+.pop-title.hand { font: 400 26px var(--f-hand); }
+.pop-title svg { width: 46px; height: 46px; flex: none; }
+.pop-title b { display: block; font-size: 18px; }
+.pop-title small { display: block; color: var(--ink-2); font-size: 13px; }
+.pop-title .cans-art { width: 64px; height: 34px; }
+.popover p { margin: 6px 0 10px; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0 0 12px; font-size: 14px; }
+.facts dt { color: var(--ink-2); } .facts dd { margin: 0; font-weight: 700; }
+.day-strip { margin: 4px 0 12px; font-size: 12px; }
+.strip-head { font-weight: 700; margin-bottom: 4px; }
+.strip { display: flex; height: 12px; border-radius: 3px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
+.strip .d, .strip-foot .d { background: var(--green); } .strip .s, .strip-foot .s { background: var(--amber); } .strip .g, .strip-foot .g { background: #b9b0a2; }
+.strip-foot { margin-top: 4px; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.strip-foot span { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-left: 6px; }
+.pop-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tray { display: flex; flex-direction: column; gap: 6px; margin: 6px 0 12px; padding: 10px; border-radius: 6px; background: #e9dcc0; box-shadow: inset 0 2px 5px rgba(0,0,0,.2); }
+.tray.empty { flex-direction: row; align-items: center; gap: 8px; color: var(--green-2); font-weight: 700; }
+.envelope { display: flex; gap: 10px; align-items: center; padding: 8px 10px; background: var(--paper); border-radius: 3px; box-shadow: 0 1px 3px rgba(0,0,0,.2); font-size: 14px; }
+.envelope small { display: block; color: var(--ink-2); font-size: 12px; }
+.envelope.late { box-shadow: 0 0 0 2px var(--red), 0 1px 3px rgba(0,0,0,.2); }
+.alert { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 6px; font-size: 14px; margin-bottom: 8px; }
+.alert.red { background: #ffe1d8; color: var(--red-2); }
+.alert.amber { background: #fff0cc; color: #7a4d05; }
+.alert.blue { background: #dfe9f8; color: var(--enamel-2); }
+.person-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.obj-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px; border: 0; border-radius: 10px; background: linear-gradient(180deg, #fff8ea, #efe0c2); box-shadow: var(--shadow-1); transition: transform .1s; }
+.obj-btn:hover { transform: translateY(-2px) rotate(-1deg); }
+.obj-btn:active { transform: translateY(2px); }
+.obj-btn svg { width: 70px; height: 80px; }
+.obj-btn small { color: var(--ink-2); font-size: 12px; }
+
+/* La trastienda (Más): el tablero perforado con las opciones colgadas */
+.pegboard { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 14px; padding: 22px 14px 16px; border-radius: 8px; box-shadow: inset 0 2px 6px rgba(0,0,0,.3); }
+.peg-tag { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 12px 10px; border: 0; border-radius: 6px; background: var(--paper); text-align: left; box-shadow: 0 3px 0 rgba(120,80,40,.3), 0 8px 12px rgba(40,20,5,.3); transform: rotate(var(--r)); transform-origin: 50% -14px; transition: transform .2s var(--ease); }
+.peg-tag:hover { transform: rotate(calc(var(--r) * -1.5)) translateY(-2px); }
+.peg-tag .hook { position: absolute; top: -16px; left: 50%; width: 14px; height: 18px; margin-left: -7px; border: 3px solid #8b949b; border-bottom: 0; border-radius: 8px 8px 0 0; }
+.peg-tag .peg-ico .i { width: 30px; height: 30px; color: var(--wood-3); }
+.peg-tag b { font-size: 16px; }
+.peg-tag small { color: var(--ink-2); font-size: 12px; line-height: 1.25; }
+.peg-tag .badge { position: absolute; top: 8px; right: 8px; }
+.peg-tag .pronto { position: absolute; top: 10px; right: 6px; }
+.peg-tag.is-soon { opacity: .75; }
+.pop-more { width: 440px; }
+.pop-drawers { width: 280px; }
+
+/* El cajón de abajo: lo que antes era el «…» de la pantalla */
+.cajon-handle { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 16px 6px 12px; border: 0; border-radius: 6px; position: relative;
+  background-color: var(--wood-2); background-image: repeating-linear-gradient(178deg, rgba(90,45,15,.12) 0 1px, transparent 1px 6px), linear-gradient(180deg, #cf955b, #b27440);
+  box-shadow: inset 0 1px 0 rgba(255,230,190,.5), inset 0 -3px 0 rgba(60,30,10,.3), 0 3px 6px rgba(40,20,5,.3); color: #fff8e8; font-weight: 700; font-size: 14px; text-shadow: 0 1px 0 rgba(0,0,0,.3); transition: transform .15s var(--ease); }
+.cajon-handle:hover { transform: translateY(2px); }
+.cajon-handle .pull, .cj-front .pull { width: 44px; height: 12px; border-radius: 6px; background: linear-gradient(180deg, #f0d58a, #a8822c); box-shadow: 0 2px 0 #6b4f14, 0 3px 3px rgba(0,0,0,.4); }
+.cajon-open { position: fixed; z-index: 66; bottom: 0; width: 520px; max-height: 76vh; display: flex; flex-direction: column; transform: translateY(105%); transition: transform .3s var(--ease); }
+.cajon-open.on { transform: none; }
+.cj-front { order: 2; display: flex; align-items: center; gap: 12px; justify-content: center; height: 46px; color: #fff8e8; font-weight: 700;
+  background-color: var(--wood-2); background-image: linear-gradient(180deg, #cf955b, #b27440); box-shadow: inset 0 1px 0 rgba(255,230,190,.5); }
+.cj-box { order: 1; overflow: auto; padding: 14px 14px 10px; background: #5a3818; background-image: linear-gradient(180deg, #3b2412, #5e3a1c 30px); border-radius: 10px 10px 0 0; box-shadow: 0 -10px 30px rgba(20,10,0,.45); }
+.cj-group + .cj-group { margin-top: 12px; }
+.cj-title { color: #f0d58a; font: 700 12px var(--f-print); text-transform: uppercase; letter-spacing: .08em; margin: 0 4px 6px; }
+.cj-items { display: grid; gap: 6px; }
+.cj-item { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 12px; border: 0; border-radius: 6px; background: var(--paper); text-align: left; font-weight: 700; box-shadow: 0 2px 0 rgba(0,0,0,.3); transition: transform .1s; }
+.cj-item:hover { transform: translateX(4px); }
+.cj-item small { display: block; font-weight: 400; font-size: 12px; color: var(--ink-2); }
+.cj-item > span:nth-child(2) { flex: 1; }
+.cj-ico .i { width: 24px; height: 24px; color: var(--wood-3); }
+.cj-letter { display: none; width: 22px; height: 22px; border-radius: 4px; background: var(--yellow); font: 700 13px/22px var(--f-print); text-align: center; }
+body:not(.mouse) .cj-letter { display: inline-block; }
+
+/* El candado: sin permiso */
+.locked { display: flex; align-items: center; justify-content: center; gap: 40px; height: 100%; padding: 20px; }
+.locked .door { position: relative; width: 220px; height: 330px; border-radius: 6px 6px 0 0; background: linear-gradient(90deg, #6a4322, #8a5a2e 50%, #6a4322); box-shadow: inset 0 0 0 10px #4d2f16, 0 10px 24px rgba(0,0,0,.4); flex: none; }
+.locked .door-panel { position: absolute; inset: 30px 28px 120px; border-radius: 3px; box-shadow: inset 0 0 0 4px #4d2f16, inset 0 0 18px rgba(0,0,0,.3); }
+.locked .lock-hang { position: absolute; left: 50%; top: 150px; width: 90px; margin-left: -45px; transform-origin: 50% 0; animation: swing 1.6s ease-in-out infinite alternate; }
+.locked .lock-hang svg { width: 90px; height: 105px; }
+.locked-text { max-width: 420px; }
+.locked-text h2 { font: 400 34px/1.1 var(--f-hand); margin: 0 0 12px; }
+
+/* Sin conexión: el cartel colgado sobre lo que no anda */
+.hanging-sign { position: absolute; top: 0; left: 50%; z-index: 20; width: 380px; margin-left: -190px; display: flex; flex-direction: column; align-items: center; pointer-events: auto; }
+.hanging-sign .cords { width: 200px; height: 40px; border-left: 2px solid #5f4f40; border-right: 2px solid #5f4f40; }
+.hanging-sign .board { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 14px 20px; border-radius: 6px; background: #f5efe2; box-shadow: 0 0 0 4px #6d757c, 0 12px 24px rgba(0,0,0,.35); transform-origin: 50% -40px; animation: swing 2s ease-in-out infinite alternate; }
+.hanging-sign .board b { font-size: 30px; color: var(--ink); }
+.hanging-sign .board span { font-size: 14px; color: var(--ink-2); }
+
+/* Los avisos del marco */
+.frame-notice { position: fixed; z-index: 75; display: flex; gap: 14px; align-items: center; width: 440px; padding: 14px 16px; background: var(--paper); border-radius: 10px; box-shadow: var(--shadow-3); }
+.frame-notice svg { width: 92px; height: 70px; flex: none; }
+.frame-notice b.hand { font-size: 24px; display: block; }
+.frame-notice p { margin: 2px 0 8px; font-size: 14px; color: var(--ink-2); }
+.frame-notice .row { display: flex; gap: 8px; }
+.late-notice svg { width: 36px; height: 52px; }
+.late-notice { border-left: 6px solid var(--red); }
+.shutter-down { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; }
+.shutter-down .slats { position: absolute; inset: 0; background: repeating-linear-gradient(180deg, #b7bec3 0 22px, #8b949b 22px 25px, #d2d7da 25px 27px); animation: shutter 0.9s cubic-bezier(.5,0,.3,1); box-shadow: inset 0 -12px 0 #5d656b; }
+@keyframes shutter { from { transform: translateY(-100%); } }
+.shutter-sign { position: relative; width: 420px; padding: 22px 26px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; animation: rise .4s .8s var(--ease) both; }
+.shutter-sign svg { width: 120px; height: 90px; }
+.shutter-sign b { font-size: 34px; }
+.wrong { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.wrong svg { width: 150px; height: 110px; }
+.wrong-ticket { display: flex; justify-content: space-between; gap: 30px; padding: 10px 16px; margin: 4px 0 12px; font-size: 15px; transform: rotate(-1deg); }
+.flying-letter { position: fixed; z-index: 99; left: 50%; top: 45%; color: var(--enamel); animation: letter 0.85s ease-in forwards; }
+.flying-letter .i { width: 60px; height: 60px; }
+@keyframes letter { 30% { transform: translate(-30px, -40px) rotate(-12deg); } to { transform: translate(260px, 300px) rotate(30deg) scale(.3); opacity: 0; } }
+.timecard-fly { position: fixed; z-index: 99; left: 50%; top: 50%; margin: -55px 0 0 -45px; animation: pop .6s var(--ease); }
+.timecard-fly svg { width: 90px; height: 110px; }
+.busy-bar { position: fixed; z-index: 95; left: 50%; top: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 8px; background: var(--paper); box-shadow: var(--shadow-2); font-weight: 700; animation: drop-in .3s var(--ease); }
+.busy-bar .bolt { width: 220px; }
+
+/* Avisar: elegir qué es tocando el objeto */
+.avisar-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.pick-card { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px; border: 0; border-radius: 10px; background: #f3e8d2; box-shadow: var(--shadow-1); opacity: .7; transition: transform .15s, opacity .15s; }
+.pick-card svg { width: 90px; height: 64px; }
+.pick-card.is-on { opacity: 1; background: #fff; box-shadow: 0 0 0 3px var(--enamel-3), var(--shadow-2); transform: translateY(-2px); }
+
+/* El lector de códigos */
+.sc-state { display: flex; gap: 18px; align-items: center; margin-bottom: 14px; }
+.sc-state svg { width: 62px; height: 104px; flex: none; }
+.sc-state.reading svg { animation: wobble 1.2s ease-in-out infinite; }
+.sc-state p { margin: 4px 0 8px; color: var(--ink-2); }
+.sheet.beep { animation: pop .25s var(--ease); }
+.cam-view { position: relative; height: 300px; border-radius: 10px; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #4c5a63, #1d2428 75%); }
+.cam-box { position: absolute; left: 50%; top: 50%; width: 220px; height: 120px; margin: -60px 0 0 -110px; background: #f6f1e6; border-radius: 4px; transform: rotate(-4deg); box-shadow: 0 8px 18px rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; }
+.fake-barcode { display: flex; flex-direction: column; align-items: center; color: #111; }
+.fake-barcode .i { width: 60px; height: 50px; display: none; }
+.fake-barcode .i:first-child { display: block; width: 170px; height: 60px; stroke-width: 1.6; }
+.fake-barcode span { font: 700 13px var(--f-print); letter-spacing: .12em; }
+.cam-view .corner { position: absolute; width: 34px; height: 34px; border: 4px solid #fff; }
+.corner.tl { left: 40px; top: 70px; border-right: 0; border-bottom: 0; } .corner.tr { right: 40px; top: 70px; border-left: 0; border-bottom: 0; }
+.corner.bl { left: 40px; bottom: 70px; border-right: 0; border-top: 0; } .corner.br { right: 40px; bottom: 70px; border-left: 0; border-top: 0; }
+.cam-view .laser { position: absolute; left: 30px; right: 30px; top: 50%; height: 3px; background: #ff3b2f; box-shadow: 0 0 12px 3px rgba(255,59,47,.7); animation: beam 1.1s ease-in-out infinite alternate; }
+.cam-hint { text-align: center; font-weight: 700; margin: 10px 0; }
+.cam-actions { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.no-cam-msg { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 30px 18px; border-radius: 10px; background: #2f363c; color: #fff; margin-bottom: 12px; }
+.no-cam-msg .i { width: 44px; height: 44px; }
+.no-cam-msg p { color: #cfd5d9; margin: 0; }
+
+/* Lo común de las pantallas: un título escrito con fibrón y lo vacío */
+.chalk-title { font: 400 30px/1 var(--f-hand); margin: 0; }
+.empty-hint { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; color: var(--ink-2); padding: 24px; }
+.empty-hint .hand { font-size: 26px; color: var(--ink); }
+.arrow-hand { font: 400 22px var(--f-hand); color: var(--enamel-2); }
+.field { position: relative; }
+.link { border: 0; background: none; padding: 0; color: var(--enamel-2); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; text-decoration-color: rgba(29,79,145,.35); cursor: pointer; }
+.link:hover { text-decoration-color: var(--enamel-2); }
+.chip { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 4px; background: #e9eef4; color: var(--enamel-2); font: 700 13px var(--f-print); box-shadow: 0 0 0 1.5px #b5c6db; }
+.stamp-line { display: inline-block; padding: 2px 10px; border: 2px solid rgba(42,33,25,.55); border-radius: 4px; font: 700 13px var(--f-print); color: var(--ink-2); transform: rotate(-.8deg); background: rgba(255,255,255,.35); }
+.back-btn { margin-bottom: 10px; }
+
+/* El anotador de búsqueda con la lectora al lado (Vender, Productos, Stock) */
+.search-row { display: flex; gap: 10px; align-items: stretch; }
+.search-row .field { flex: 1; min-width: 0; }
+[data-device="phone"] .search-row .gun-btn { width: 74px; }
+.gun-btn { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; width: 86px; border: 0; border-radius: 10px; background: linear-gradient(180deg, #fff8ea, #e8d6b2); box-shadow: var(--shadow-1); font-weight: 700; font-size: 12px; position: relative; transition: transform .1s; }
+.gun-btn svg { width: 54px; height: 40px; }
+.gun-btn:hover svg { animation: wobble .4s; }
+.gun-btn:active { transform: translateY(2px); }

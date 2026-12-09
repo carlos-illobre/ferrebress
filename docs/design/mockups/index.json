@@ -2862,6 +2862,125 @@
      "path": "mockups/v2/phone/count-history/index.html"
     }
    ]
+  },
+  {
+   "id": "v3-app-frame",
+   "title": "El marco",
+   "module": "Versión 3 · 00 · La aplicación",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/app-frame/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/app-frame/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-sale",
+   "title": "Vender",
+   "module": "Versión 3 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/sale/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/sale/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-charge",
+   "title": "Cobrar",
+   "module": "Versión 3 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/charge/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/charge/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-products",
+   "title": "Catálogo → Productos",
+   "module": "Versión 3 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/products/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/products/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-stock",
+   "title": "Depósito → Stock",
+   "module": "Versión 3 · 09 · Stock",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/stock/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/stock/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-cash-register",
+   "title": "Caja → Caja: la caja abierta",
+   "module": "Versión 3 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/cash-register/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/cash-register/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-overview",
+   "title": "Negocio → Resumen",
+   "module": "Versión 3 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/overview/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/overview/index.html"
+    }
+   ]
   }
  ]
 }

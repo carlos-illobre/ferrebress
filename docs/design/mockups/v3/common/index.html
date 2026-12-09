@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El kit · Ferrebress v3</title>
+<link rel="stylesheet" href="v3.css">
+<link rel="stylesheet" href="desktop.css">
+<style>
+  /* Solo para esta vitrina: el banco de trabajo donde se muestran las piezas */
+  body { margin: 0; background: var(--wall); color: var(--ink); font-family: var(--f-body); }
+  .kit-head { padding: 22px 32px 18px; background: var(--wood-4); color: #f6ead2; box-shadow: 0 6px 14px rgba(0,0,0,.3); }
+  .kit-head h1 { margin: 0; font: 400 38px var(--f-hand); color: #ffe27a; }
+  .kit-head p { margin: 4px 0 0; max-width: 900px; opacity: .9; }
+  .bench { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 22px; padding: 26px 32px 60px; }
+  .piece { position: relative; padding: 16px 18px 18px; border-radius: 12px; background-color: var(--wood-1); box-shadow: var(--shadow-2); }
+  .piece.dark { background: var(--wood-4); color: #f6ead2; }
+  .piece h2 { margin: 0 0 2px; font: 400 22px var(--f-hand); }
+  .piece .why { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-2); }
+  .piece.dark .why { color: #d9c7a6; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .row + .row { margin-top: 10px; }
+  .cap { display: block; font: 700 11px var(--f-print); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-top: 4px; text-align: center; }
+  .dark .cap { color: #b9a98b; }
+  .obj { display: flex; flex-direction: column; align-items: center; }
+  .obj svg { width: 64px; height: 54px; }
+  .rooms-demo { display: grid; grid-template-columns: repeat(3, 120px); gap: 18px 16px; }
+  .rooms-demo .room .window { width: 120px; height: 76px; }
+  .cab-demo { background: var(--wood-5); border-radius: 8px; padding-top: 4px; }
+  .pay-row svg { width: 54px; height: 44px; }
+  .fake-card { width: 100%; }
+  .notice-demo .frame-notice { position: relative; inset: auto; right: auto; top: auto; margin: 0; }
+  .piece .key-chip { position: static; display: inline-grid; }
+  .locked-demo { transform: scale(.55); transform-origin: top left; height: 190px; width: 180%; }
+</style>
+</head>
+<body data-device="desktop">
+<header class="kit-head">
+  <h1>El kit de la ferretería</h1>
+  <p>Las piezas de la versión 3, todas juntas. Cada una es una cosa del local: se toca como se tocaría la de verdad. Tocalas: las que se abren, se abren acá mismo.</p>
+</header>
+<main class="bench" id="bench"></main>
+<script>window.V3_READY = [];</script>
+<script src="model.js"></script>
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="kit.js"></script>
+<script>
+(function () {
+  var V3 = window.V3, icon = V3.icon, art = V3.art, h = V3.h, $ = V3.$;
+  var bench = document.getElementById("bench");
+  function piece(title, why, html, cls) { var p = h('<section class="piece ' + (cls || "") + '"><h2>' + title + '</h2><p class="why">' + why + "</p>" + html + "</section>"); bench.appendChild(p); return p; }
+  function obj(svg, cap) { return '<span class="obj">' + svg + '<span class="cap">' + cap + "</span></span>"; }
+
+  piece("El plano del local", "El menú. Cada parte es un lugar dibujado: donde estás, la luz prendida y el alfiler «Estás acá»; los demás, a oscuras.",
+    '<div class="rooms-demo">' + V3.ROOMS.map(function (r, i) {
+      return '<button class="room' + (i === 0 ? " is-here" : "") + '"><span class="window">' + art.room(r.id) + '<span class="night"></span>' + (i === 0 ? '<span class="pin"><span>Estás acá</span></span>' : "") + '</span><span class="plaque">' + r.name + "</span></button>";
+    }).join("") + "</div>", "dark");
+
+  piece("Los cajones", "Las pestañas. El abierto está tirado para afuera; los que no entran van al cajón «Más ▾». El número rojo es lo que pide algo.",
+    '<div class="cab-demo"><nav class="cabinet tex-dark">' +
+      '<button class="drawer is-open"><span class="lip"></span><span class="label">Stock</span><span class="knob"></span><span class="badge drawer-badge">4</span></button>' +
+      '<button class="drawer"><span class="lip"></span><span class="label">Fallados</span><span class="knob"></span></button>' +
+      '<button class="drawer"><span class="lip"></span><span class="label">Más ▾</span><span class="knob"></span></button></nav></div>');
+
+  piece("Los objetos del marco", "Arriba a la derecha: el foco es la conexión, las latas con hilo el vínculo con el otro dispositivo, el gafete la persona.",
+    '<div class="row">' + [["on", "En línea"], ["sending", "Mandando"], ["off", "Sin conexión"], ["late", "Más de 24 h"]].map(function (b) { return obj(art.bulb(b[0]), b[1]); }).join("") + "</div>" +
+    '<div class="row">' + [["server", "Directo"], ["waiting", "Esperando"], ["off", "Cortado"], ["none", "Sin vincular"]].map(function (b) { return obj(art.cans(b[0]), b[1]); }).join("") + obj(art.badge("LF"), "La persona") + "</div>");
+
+  piece("Los botones", "Una sola acción principal por pantalla: la chapa enlozada azul, la más grande. Las demás, de madera. Lo que borra, rojo.",
+    '<div class="row"><button class="btn main">' + icon("check") + 'Cobrar</button><button class="btn">' + icon("pencil") + 'Cambiar</button><button class="btn danger">' + icon("trash") + 'Borrar</button><button class="btn ghost">Cancelar</button></div>' +
+    '<div class="row"><button class="btn sm" data-busy>' + icon("check") + 'Guardar (espera)</button><button class="btn icon round">' + icon("x") + '</button><span class="key-chip" style="display:inline-grid">G</span><span class="cap">la chapita de la letra, con Alt</span></div>');
+
+  piece("Sellos, etiquetas y llaves de luz", "Elegir uno es sellar. La etiqueta colgante marca un estado. La llave de luz prende o apaga un filtro.",
+    '<div class="row"><button class="stamp is-on">Depósito en el banco</button><button class="stamp">Retiro del dueño</button><button class="stamp red">Anular</button></div>' +
+    '<div class="row"><span class="tag">Sin precio</span><span class="tag red">Stock bajo</span><span class="tag gray">Sin mandar</span><span class="badge">6</span><span class="pronto">Pronto</span></div>' +
+    '<div class="row"><button class="switch" aria-pressed="true" data-sw><span class="plate"></span>Stock bajo</button><button class="switch" aria-pressed="false" data-sw><span class="plate"></span>Sin foto</button></div>');
+
+  piece("Las cajas de texto", "Papel con un renglón para escribir. Lo que está mal se dice en el lugar, en rojo.",
+    '<label class="field">' + icon("search") + '<input placeholder="Buscar producto, código o marca"></label><div class="err-note" style="margin-top:6px">' + icon("warning") + "Poné cuánta plata.</div>");
+
+  var fp = piece("La esquina doblada (en vez de «…»)", "Lo que se hace con un renglón está del otro lado: se dobla la esquina y la tarjeta se da vuelta.", '<div id="flipdemo"></div>');
+  $("#flipdemo", fp).appendChild(V3.flipRow('<div style="padding:10px 30px 10px 12px"><b>Tarugos nylon S8</b><br><small>Fischer · $ 4.500</small></div>', [{ label: "Cambiar el precio", icon: "pencil" }, { label: "Dar de baja", icon: "x", tone: "red" }], { backTitle: "Tarugos nylon S8" }));
+
+  var cp = piece("El cajón de abajo (el «…» de la pantalla)", "Lo que se usa poco en una pantalla vive en su cajón «Otras cosas»: se tira de la manija y se abre.", '<div id="cjdemo"></div>');
+  $("#cjdemo", cp).appendChild(V3.cajon([{ title: "La caja", items: [{ label: "Ajuste de caja", icon: "scale" }] }, { title: "Ver solo", items: [{ label: "Retiros", icon: "mail" }, { label: "Gastos", icon: "spike" }] }]));
+
+  piece("La tablilla y el talón con «Deshacer»", "Lo que pide datos es una hoja en una tablilla con clip. Lo hecho deja un talón con «Deshacer»: la mecha se consume en 5 segundos.",
+    '<div class="row"><button class="btn" data-sheet>' + icon("note") + 'Abrir una hoja</button><button class="btn" data-done>' + icon("check") + 'Hacer algo</button><button class="btn" data-scan>' + art.gun().replace("<svg", '<svg style="width:34px;height:24px"') + "El lector</button></div>");
+
+  piece("La espera", "Nada antes de 300 ms; después, la tuerca gira en el botón y, pasado un segundo, avanza por el bulón con lo que se está haciendo.",
+    '<div class="bolt run" style="--w:300px;width:300px"><span class="nut"></span></div><div class="row" style="margin-top:12px"><span class="spin-nut"></span><span class="cap">la tuerca del botón</span></div>');
+
+  piece("Avisos del marco", "Versión nueva: un paquete. Hay que actualizar: la persiana baja. Rechazado: el sobre DEVUELTO. Algo salió mal: el tornillo roto. Más de 24 h: el foco rojo.",
+    '<div class="row">' + obj(art.parcel(), "Versión nueva") + obj(art.shutter(), "Actualizar") + obj(art.envelope(), "Rechazado") + obj(art.screwBroken(), "Algo salió mal") + obj(art.bulb("late"), "Más de 24 h") + "</div>");
+
+  piece("Sin conexión y sin permiso", "Sin conexión: todo gris y un cartel colgado con «Reintentar». Sin permiso: una puerta con candado, que dice quién tiene la llave.",
+    '<div class="row">' + obj(art.padlock(), "Sin permiso") + '<div class="hanging-sign" style="position:relative;left:auto;margin-left:0;width:240px"><span class="cords" style="width:140px;height:24px"></span><div class="board"><b class="hand">Sin conexión</b><span>Lo que ves es de las 11:58.</span><button class="btn sm">' + icon("refresh") + "Reintentar</button></div></div></div>");
+
+  piece("Los medios de pago", "Cada medio es un objeto con su color, siempre el mismo en todas las pantallas.",
+    '<div class="row pay-row">' + [["cash", "Efectivo"], ["debit", "Débito"], ["credit", "Crédito"], ["transfer", "Transf. o QR"], ["account", "Cta. cte."], ["credit_bal", "Saldo a favor"]].map(function (p) { return obj(art.pay(p[0]), p[1]); }).join("") + "</div>");
+
+  piece("El ticket y la espina", "La venta se imprime en un ticket de papel térmico. Las ventas en espera se pinchan en la espina.",
+    '<div class="row"><div class="ticket" style="width:290px;padding:12px 14px 16px;font-size:14px">FERREBRESS<br>2 × Tarugos S8 ..... $ 9.000<br>1 × Martillo ...... $ 38.500<br><b>TOTAL $ 47.500</b></div>' + obj(art.spike(2), "2 en espera") + "</div>");
+
+  piece("El buzón y el reloj de fichar", "En el gafete de la persona: «Avisar» un error o una idea es echar una carta al buzón; «Salir» es fichar la salida.",
+    '<div class="row">' + obj(art.mailbox(), "Avisar") + obj(art.timeclock(), "Salir") + obj(art.phoneArt(), "El celular") + obj(art.register(), "La registradora") + "</div>");
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-sheet],[data-done],[data-scan],[data-busy],[data-sw]"); if (!t) return;
+    if (t.hasAttribute("data-sheet")) V3.sheet({ title: "Una hoja", width: 440, body: "<p>Lo que pide datos va en una hoja como esta. Esc la cierra.</p>", foot: '<button class="btn main" data-close>' + icon("check") + "Listo</button>" });
+    if (t.hasAttribute("data-done")) V3.done("Listo: quedó guardado.", function () {});
+    if (t.hasAttribute("data-scan")) V3.scanner({ onRead: function (c) { V3.note("Leyó " + c + "."); } });
+    if (t.hasAttribute("data-busy")) V3.busy(t, 1600, "Guardando…");
+    if (t.hasAttribute("data-sw")) t.setAttribute("aria-pressed", t.getAttribute("aria-pressed") !== "true");
+  });
+})();
+</script>
+</body>
+</html>

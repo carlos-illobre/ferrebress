@@ -1,0 +1,64 @@
+/* Ferrebress · Versión 3 · El marco del celular (390 × 844)
+   Arriba, el título del lugar con las latas (y el foco, solo si no está todo en línea); debajo, la tira de
+   cajones; en el medio, el mostrador; abajo, el plano del local con cinco lugares, a mano del pulgar. */
+
+.app { display: flex; flex-direction: column; height: 100vh; }
+.top { display: flex; align-items: center; gap: 8px; padding: 8px 12px 6px 14px; background: var(--wall); box-shadow: 0 2px 0 rgba(120,80,40,.15); position: relative; z-index: 4; }
+.top .ttl { flex: 1; min-width: 0; }
+.top h1 { margin: 0; font-size: 28px; line-height: 1.05; font-weight: 400; }
+.top .link-line .fixture { padding: 0; margin-left: -2px; }
+.top .link-line .fixture svg { width: 40px; height: 22px; }
+.top .link-line .cap { display: flex; gap: 6px; align-items: baseline; }
+.top .link-line .cap b { font-size: 13px; } .top .link-line .cap small { font-size: 12px; }
+.top .fixture.bulb { flex-direction: column; gap: 0; align-self: flex-start; text-align: center; padding: 0 4px; }
+.top .fixture.bulb svg { width: 26px; height: 38px; }
+.top .fixture.bulb .cap b { font-size: 11px; } .top .fixture.bulb .cap small { font-size: 10px; max-width: 90px; }
+
+.cabinet { flex: none; height: 62px; padding: 8px 8px 0; gap: 5px; box-shadow: inset 0 3px 6px rgba(0,0,0,.4); }
+.cabinet .drawer { padding: 6px 9px 8px; gap: 4px; }
+.cabinet .drawer .label { font-size: 13px; padding: 3px 7px; }
+.cabinet .drawer .knob { width: 18px; height: 7px; }
+.cabinet .drawer.is-open { transform: translateY(6px); }
+
+.counter { flex: 1; min-height: 0; position: relative; overflow: auto; padding: 14px 12px 14px; -webkit-overflow-scrolling: touch; }
+
+.plan { flex: none; display: flex; justify-content: space-around; align-items: flex-start; height: 84px; padding: 8px 4px 4px; box-shadow: 0 -4px 10px rgba(0,0,0,.35); position: relative; z-index: 4; }
+.plan .room { width: 72px; }
+.plan .room .window { width: 64px; height: 46px; border-radius: 7px; }
+.plan .room .window svg { width: 74px; height: 47px; margin-left: -5px; }
+.plan .room .plaque { font-size: 14px; margin-top: 5px; }
+.plan .room .pin { display: none; }
+.plan .room.is-here::before { content: ""; position: absolute; top: -9px; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50% 50% 50% 0; background: var(--red); transform: rotate(-45deg); box-shadow: 0 1px 2px rgba(0,0,0,.5); animation: pin-drop .45s var(--ease-back); z-index: 2; }
+.plan .room .room-badge { top: -4px; left: 0; }
+
+/* Lo que se abre encima, en el celular: la hoja sube desde abajo */
+.sheet { left: 0; right: 0; bottom: 0; max-height: 92%; border-radius: 16px 16px 0 0; }
+.sheet .grip { display: block; width: 44px; height: 5px; border-radius: 3px; background: #cdb48c; margin: 8px auto 0; }
+.sheet-head { padding: 10px 16px 8px; }
+.sheet-head h2 { font-size: 26px; }
+.sheet-body { padding: 4px 16px 14px; }
+.sheet-foot { padding: 10px 16px 16px; }
+.sheet-foot .btn { flex: 1; }
+.sheet.anim-in { animation: sheet-up .32s var(--ease); }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+.mock-tab { left: auto; right: 0; top: 40%; padding: 8px 3px; font-size: 10px; writing-mode: vertical-rl; border-radius: 6px 0 0 6px; }
+.mock-tab .i { width: 14px; height: 14px; }
+.frame-notice { left: 8px; right: 8px; top: 70px; width: auto; }
+.frame-notice svg { width: 64px; height: 50px; }
+.shutter-sign { width: 330px; }
+.stub-dock { bottom: 96px; width: calc(100% - 16px); }
+.stub { min-width: 0; width: 100%; border-radius: 6px; }
+.cajon-open { left: 0; right: 0; width: auto; }
+.popover { width: auto; }
+.more-sheet .pegboard { grid-template-columns: 1fr 1fr; }
+.me-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 10px; border-radius: 10px; background: #f3e8d2; }
+.me-row svg { width: 34px; height: 46px; flex: none; }
+.me-row div { flex: 1; } .me-row small { display: block; color: var(--ink-2); }
+.locked { flex-direction: column; gap: 18px; text-align: center; }
+.locked .door { width: 170px; height: 250px; }
+.locked .door-panel { inset: 22px 22px 90px; }
+.locked .lock-hang { top: 108px; }
+.locked-text h2 { font-size: 28px; }
+.hanging-sign { width: 330px; margin-left: -165px; }
+.phone-cam .sheet-body { padding-bottom: 20px; }
+.cam-view { height: 330px; }

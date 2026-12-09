@@ -1,0 +1,142 @@
+/* cash-register · El cajón de la registradora, visto desde arriba, y el rollo de papel */
+[data-device="desktop"] .cash-screen { display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 22px; height: 100%; }
+.cash-left { display: grid; grid-template-columns: minmax(0, 1fr) 210px; grid-auto-rows: min-content; gap: 12px 14px; align-content: start; min-height: 0; }
+.cash-left > .since, .cash-left > .cvfd, .cash-left > .cash-drawer, .cash-left > .slips { grid-column: 1 / -1; }
+.cash-left > .cajon-handle { grid-column: 1 / -1; justify-self: start; }
+.since { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ink-2); }
+.since svg { width: 18px; height: 18px; }
+.since .btn { margin-left: auto; }
+.since.late .tag { font-size: 15px; display: inline-flex; flex-direction: row; align-items: center; gap: 8px; }
+.since.late .tag b { font-size: 16px; }
+
+/* El visor verde de la registradora: cuánto debería haber */
+.cvfd { display: flex; align-items: baseline; gap: 18px; padding: 10px 20px; border: 0; border-radius: 10px; text-align: left; cursor: pointer;
+  background: #1b2420; box-shadow: inset 0 3px 10px rgba(0,0,0,.6), 0 0 0 4px #5f6b73, 0 0 0 6px #2f363c; color: #7dff8a; font-family: var(--f-print); text-shadow: 0 0 8px rgba(125,255,138,.6); transition: transform .15s var(--ease); }
+.cvfd:hover { transform: translateY(-2px); }
+.cvfd .l { font-size: 13px; letter-spacing: .3em; opacity: .85; white-space: nowrap; }
+.cvfd b { font-size: 40px; line-height: 1.05; white-space: nowrap; }
+.cvfd small { margin-left: auto; font-size: 12px; opacity: .7; }
+
+/* El cajón: compartimentos de billetes arriba, cubetas de monedas abajo */
+.cash-drawer { position: relative; padding: 12px 14px 10px; border-radius: 6px 6px 14px 14px; background: linear-gradient(180deg, #3a3f44, #23272b); box-shadow: inset 0 2px 0 rgba(255,255,255,.12), inset 0 -6px 0 rgba(0,0,0,.35), 0 10px 18px rgba(30,15,5,.35); }
+.tray-top { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.comp { position: relative; height: 96px; border-radius: 4px; background: #15181b; box-shadow: inset 0 4px 8px rgba(0,0,0,.7); overflow: hidden; }
+.comp .clip { position: absolute; left: 50%; top: 18px; width: 54%; height: 10px; margin-left: -27%; border-radius: 3px; background: linear-gradient(180deg, #d5dade, #8b949b); z-index: 9; box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+.bill { position: absolute; left: 10%; right: 10%; top: calc(10px + var(--j) * 3px); height: 70px; border-radius: 3px; background: var(--bc); transform: rotate(var(--rot)); box-shadow: 0 1px 2px rgba(0,0,0,.4), inset 0 0 0 3px rgba(255,255,255,.35); }
+.bill i { position: absolute; right: 6px; bottom: 4px; font: 700 11px var(--f-print); font-style: normal; color: rgba(42,33,25,.75); }
+.comp .cval { position: absolute; left: 0; right: 0; bottom: 0; padding: 1px 0; text-align: center; font: 700 12px var(--f-print); color: #e9eef1; background: rgba(0,0,0,.55); z-index: 10; }
+.tray-bottom { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 8px; }
+.cup { position: relative; height: 34px; border-radius: 0 0 14px 14px; background: #15181b; box-shadow: inset 0 4px 8px rgba(0,0,0,.7); }
+.coin { position: absolute; left: 50%; top: 50%; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 50%; transform: translate(var(--x), var(--y));
+  background: radial-gradient(circle at 35% 30%, #fbe7a1, #c9a14a 60%, #8d6a1f); box-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.cup:nth-child(2n) .coin { background: radial-gradient(circle at 35% 30%, #f2f4f5, #a9b0b6 60%, #6d757c); }
+/* La tapa, para quien no ve los totales */
+.cash-drawer.lidded { padding: 10px; }
+.lid { display: flex; gap: 16px; align-items: center; padding: 22px 20px; border-radius: 4px; color: #e9eef1;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 2px, transparent 2px 6px), linear-gradient(180deg, #5f6b73, #3a3f44); box-shadow: inset 0 0 0 2px rgba(255,255,255,.12); }
+.lid b { display: block; font-size: 18px; } .lid span { font-size: 14px; opacity: .9; }
+.lid-lock { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--brass); color: var(--ink); box-shadow: inset 0 -3px 0 var(--brass-2); }
+.lid-lock svg { width: 28px; height: 28px; }
+
+/* Las tres cosas de la plata, y la llave */
+.money-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.mobj { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 6px 9px; border: 0; border-radius: 10px; cursor: pointer; text-align: center;
+  background: var(--paper-2); box-shadow: var(--shadow-1); transition: transform .15s var(--ease); }
+.mobj:hover { transform: translateY(-3px) rotate(-1deg); }
+.mobj:active { transform: translateY(1px); }
+.mobj .mart svg { width: 78px; height: 58px; display: block; }
+.mobj:hover .in-bill { transform: translateY(6px); transition: transform .2s var(--ease); }
+.mobj b { font-size: 17px; } .mobj small { font-size: 12px; color: var(--ink-2); }
+.close-key { flex-direction: column; justify-content: center; gap: 6px; height: auto; min-height: 100%; border-radius: 12px; font-size: 18px; }
+.close-key svg { width: 76px; height: 36px; transition: transform .25s var(--ease); }
+.close-key:hover svg { transform: rotate(-18deg); }
+
+/* Los comprobantes de los otros medios: un papelito por medio, con su color de siempre */
+.slips-title { font-size: 13px; color: var(--ink-2); margin-bottom: 6px; font-weight: 700; }
+.slip-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.slip { position: relative; display: flex; flex-direction: column; padding: 10px 8px 8px; background: var(--paper); font-family: var(--f-print); box-shadow: 0 2px 5px rgba(40,20,5,.22); min-width: 0; }
+.slip-top { position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--pc); }
+.slip .sname { font: 700 12px var(--f-body); color: var(--ink-2); line-height: 1.15; min-height: 28px; }
+.slip b { font-size: 16px; white-space: nowrap; } .slip small { font-size: 11px; color: var(--ink-3); }
+
+/* El rollo de papel de la registradora */
+.cash-right { display: flex; flex-direction: column; min-height: 0; align-items: stretch; }
+.roll { position: relative; height: 30px; margin: 0 -8px; border-radius: 15px; background: linear-gradient(180deg, #fffbf2, #e7dcc4 60%, #c9bb9c); box-shadow: 0 4px 6px rgba(0,0,0,.25); z-index: 2; }
+.roll-core { position: absolute; right: 10px; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: #8e7c69; box-shadow: inset 0 0 0 4px #c9bb9c; }
+.tape-paper { flex: 1; min-height: 0; display: flex; flex-direction: column; margin: -4px 10px 0; background: var(--paper); font-family: var(--f-print); box-shadow: 0 8px 18px rgba(40,20,5,.25);
+  -webkit-mask: linear-gradient(#000 calc(100% - 10px), transparent 0), conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  mask: linear-gradient(#000 calc(100% - 10px), transparent 0), conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; }
+.tape-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px 8px; border-bottom: 2px dashed #cbbfa8; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+.tape-head .chip { text-transform: none; cursor: pointer; border: 0; }
+.tape-head .chip svg { width: 14px; height: 14px; }
+.tape { flex: 1; min-height: 0; overflow: auto; padding: 4px 8px 18px; }
+.mv { animation: rise .3s var(--d, 0ms) var(--ease) both; }
+.mv.anim-print { animation: print-out .5s var(--ease) both; }
+.mv .face.front { display: grid; grid-template-columns: 44px 30px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 8px 26px 8px 6px; background: transparent; box-shadow: none; border-radius: 4px; border-bottom: 1px dotted #cbbfa8; }
+.mv .face.front:hover, .mv.is-marked .face.front { background: rgba(255,216,74,.14); }
+.mv .face.back { background: #f3ead6; padding: 6px 10px; font-family: var(--f-body); }
+.mv .dogear::before { background: linear-gradient(225deg, #e9dcc0 0 50%, #f4ecdb 50% 100%); }
+.mt { font-size: 14px; color: var(--ink-2); }
+.mico { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #fff; }
+.mico svg { width: 17px; height: 17px; }
+.t-cash { background: var(--pay-cash); } .t-account { background: var(--pay-account); } .t-red { background: var(--red); } .t-out { background: #8a5a2b; }
+.t-exp { background: #6d757c; } .t-in { background: var(--green-2); } .t-sup { background: #5f4f40; } .t-adj { background: var(--enamel); }
+.mwhat { min-width: 0; font-family: var(--f-body); }
+.mwhat b { display: block; font-size: 15px; line-height: 1.15; }
+.mwhat small { display: block; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sm-tag { display: inline-block; margin-top: 3px; padding: 1px 8px 1px 20px; font-size: 11px; }
+.mamt { font-size: 17px; font-weight: 700; white-space: nowrap; }
+.mamt.plus { color: var(--green-2); } .mamt.minus { color: var(--red-2); }
+.mv.voided .mwhat b, .mv.voided .mamt { text-decoration: line-through; opacity: .55; }
+.void-note { display: block; font-size: 12px; color: var(--red-2); font-weight: 700; }
+.void-stamp { position: absolute; right: 70px; top: 50%; padding: 1px 8px; border: 2.5px solid var(--red); border-radius: 4px; color: var(--red); font: 700 14px var(--f-print); letter-spacing: .12em; transform: translateY(-50%) rotate(-10deg); opacity: .8; pointer-events: none; }
+
+/* La hoja del retiro, el gasto y el ingreso */
+.sheet-art svg { width: 50px; height: 38px; display: block; }
+.amount-pad { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; padding: 6px 16px; border-radius: 8px; background: #1b2420; box-shadow: inset 0 3px 10px rgba(0,0,0,.6), 0 0 0 3px #5f6b73; }
+.amount-pad .cur { font: 700 30px var(--f-print); color: #7dff8a; }
+.amount-pad input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #7dff8a; font: 700 40px var(--f-print); text-shadow: 0 0 8px rgba(125,255,138,.6); }
+.amount-pad input::placeholder { color: rgba(125,255,138,.3); }
+.amount-pad:focus-within { box-shadow: inset 0 3px 10px rgba(0,0,0,.6), 0 0 0 3px #5f6b73, 0 0 0 6px var(--yellow); }
+.why-label { margin: 12px 0 6px; font-weight: 700; }
+.why-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.move-sheet .err-note { margin-top: 6px; } .move-sheet .err-note svg { width: 16px; height: 16px; }
+.move-sheet .alert { margin-top: 10px; }
+.anim-wobble { animation: wobble .3s var(--ease); }
+/* La tira de la sumadora: de dónde sale lo que debería haber */
+.adding-tape { padding: 12px 16px 14px; background: var(--paper); font-family: var(--f-print); box-shadow: inset 0 0 0 1px #e2d6bd; }
+.at-row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; font-size: 15px; border-bottom: 1px dotted #d8cbb0; }
+.at-row.zero { opacity: .45; }
+.at-total { display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 3px double var(--ink); font-size: 20px; font-weight: 700; }
+
+/* En el celular: todo en una columna, el rollo abajo */
+[data-device="phone"] .cash-screen { display: flex; flex-direction: column; gap: 12px; }
+[data-device="phone"] .cash-left { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+[data-device="phone"] .since { font-size: 13.5px; flex-wrap: wrap; }
+[data-device="phone"] .cvfd { flex-wrap: wrap; gap: 0 12px; padding: 8px 14px; }
+[data-device="phone"] .cvfd b { font-size: 30px; }
+[data-device="phone"] .cvfd small { margin-left: 0; flex-basis: 100%; }
+[data-device="phone"] .cash-drawer { padding: 8px; }
+[data-device="phone"] .tray-top { gap: 5px; } [data-device="phone"] .comp { height: 64px; }
+[data-device="phone"] .bill { height: 46px; } [data-device="phone"] .bill i { display: none; }
+[data-device="phone"] .comp .cval { font-size: 10px; } [data-device="phone"] .comp .clip { top: 12px; }
+[data-device="phone"] .tray-bottom { gap: 5px; margin-top: 5px; } [data-device="phone"] .cup { height: 24px; }
+[data-device="phone"] .coin { --s: 13px !important; }
+[data-device="phone"] .money-acts { gap: 8px; }
+[data-device="phone"] .mobj .mart svg { width: 58px; height: 44px; }
+[data-device="phone"] .mobj b { font-size: 15px; } [data-device="phone"] .mobj small { display: none; }
+[data-device="phone"] .close-key { flex-direction: row; min-height: 52px; }
+[data-device="phone"] .close-key svg { width: 54px; height: 26px; }
+[data-device="phone"] .slip-row { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+[data-device="phone"] .slip b { font-size: 14px; }
+[data-device="phone"] .cash-left, [data-device="phone"] .cash-right { flex: none; min-height: auto; }
+[data-device="phone"] .tape { overflow: visible; }
+[data-device="phone"] .mv .face.front { grid-template-columns: 40px 26px minmax(0, 1fr) auto; gap: 6px; padding-right: 34px; }
+[data-device="phone"] .mamt { font-size: 15px; }
+[data-device="phone"] .void-stamp { right: 30px; font-size: 12px; }
+[data-device="phone"] .mv .face.back { position: relative; transform: none; display: none; }
+[data-device="phone"] .mv.is-flipped .flip-inner { transform: none; }
+[data-device="phone"] .mv.is-flipped .face.front { display: none; }
+[data-device="phone"] .mv.is-flipped .face.back { display: flex; animation: drop-in .25s var(--ease); }
+[data-device="phone"] .amount-pad input { font-size: 32px; }
+@media (prefers-reduced-motion: reduce) { .mv, .mv.anim-print, .mobj, .close-key svg { animation: none !important; transition: none !important; } }
