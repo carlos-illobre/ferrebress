@@ -110,7 +110,8 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
 
 - **Depósito → Stock:** la lista con la cantidad y los filtros «Stock bajo», «Sin contar», «Con
   apartados» y «Dados de baja con stock», buscando por texto o escaneando; en la computadora, la
-  ficha del producto abierto se ve al costado de la lista.
+  tarjeta de stock del producto abierto se ve al costado, con la pantalla dividida como en Productos,
+  y la lista sigue a la vista.
 - **En la ficha:** «Hay N», la acción principal, «Sacar N», «Sector y mínimo» plegado, con los dos
   valores en su resumen, y la historia.
 - **Depósito → Fallados.**

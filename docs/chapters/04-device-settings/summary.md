@@ -8,7 +8,8 @@ en [rules.md](rules.md).
 
 ## Cada regla en una línea
 
-- **La pantalla:** en el celular y en la computadora, sin permiso; cada preferencia es de esa persona
+- **La pantalla:** en el celular y en la computadora, sin permiso; qué cambia cada preferencia, en
+  su «?»; cada preferencia es de esa persona
   en ese dispositivo (los colores, del dispositivo), se guarda en el dispositivo y vale en el momento; con el espejo, cada uno
   muestra y cambia lo suyo; no va a Quién hizo qué; arriba «Así la
   tenés» y «Volver a como viene», que también devuelve el modo claro u oscuro a como está el
@@ -30,7 +31,7 @@ en [rules.md](rules.md).
   prendida, muestra de cuándo es la copia, cuánto ocupa, cuánto hay sin mandar y hasta cuándo se
   puede trabajar (R5).
 - **Mis celulares con huella:** los propios, con «Este» en el que se usa; «Quitar» como en Usuarios,
-  salvo el de la mano, que sigue adentro; las computadoras que entraron con su código, debajo de
+  salvo el de la mano, que sigue adentro; las computadoras que entraron con su código, en la tarjeta
   «Este celular», cada una con «Cerrar»; «Vincular este celular con mi huella» (R6, R1.8).
 - **Mis sesiones:** las de otros dispositivos, con «Cerrar» y «Cerrar todas» (R7). Se manejan solo
   acá: la tarjeta propia de Usuarios lleva a Configuración en vez de repetirlas.

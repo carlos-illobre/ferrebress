@@ -229,8 +229,8 @@ lo que se lleva y Enter en el último paso confirma.
 
 La lista de presupuestos (R17). Necesita conexión.
 
-**Muestra:** un buscador por cliente, producto o número; un solo selector de estado, a la vista, que
-arranca en «Sin convertir» y se repite en «Otras cosas» de la pantalla (R17.7); y cada presupuesto
+**Muestra:** un buscador por cliente, producto o número; un solo selector de estado, a la vista, con
+cuántos hay en cada opción, que arranca en «Sin convertir» y se repite en «Otras cosas» de la pantalla (R17.7); y cada presupuesto
 con su número, fecha, cliente, total, hasta cuándo vale, estado y quién lo hizo (R17.7). Al abrir
 uno: sus renglones con cantidad y precio, sus descuentos, su total y, si está convertido, el acceso
 a su venta.
@@ -253,7 +253,8 @@ Los pedidos de clientes (R18). Necesita conexión.
 
 **Muestra:** arriba, cuántos hay pendientes, cuántos llegaron (enteros o en parte) y cuántos están
 sin retirar, que filtran al tocarlos; un buscador por nombre, teléfono o producto; y los pedidos,
-agrupados por estado y, dentro de cada estado, del más viejo al más nuevo (R18.11), cada uno
+en una sola lista ordenada por estado, sin un título por grupo, y dentro de cada estado del más viejo
+al más nuevo (R18.11), cada uno
 con sus renglones (producto o descripción, cantidad, y cuánto llegó y cuánto se retiró), nombre y
 teléfono, día prometido, seña, estado y quién lo tomó (R18.3, R18.11). Los
 que pasaron su día prometido sin llegar, marcados. De arranque no se ven los retirados ni los

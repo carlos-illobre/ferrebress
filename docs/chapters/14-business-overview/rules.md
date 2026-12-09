@@ -155,7 +155,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   electrónicos no se ven, porque dependen de lo que cobraron los demás: el cierre queda «Sin
   mandar» y se manda solo al volver la conexión. Al llegar, el servidor calcula lo esperado y la
   diferencia, aplica el tope (R4.6) y queda el resumen (pantalla 5), que quien cerró ve con un
-  aviso. Mientras está «Sin mandar», la caja no figura como «no se cerró» (R7.5). Si al llegar otra
+  aviso. Mientras se cierra sin conexión, el aviso de que no hay conexión se ve en todos los pasos,
+  en el celular y en la computadora (00 · R3.5). Mientras está «Sin mandar», la caja no figura como «no se cerró» (R7.5). Si al llegar otra
   persona ya había cerrado esa caja, vale el primero que llegó al servidor; el otro va a «Hecho sin
   conexión» (06 · R9.9) con lo que se contó, y quien lo hizo ve quién cerró y a qué hora (R4.8).
 
@@ -234,7 +235,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   el saldo a favor devuelto, los ajustes y los anulados; los recuentos; el fondo que quedó y lo que
   se sacó; los medios electrónicos (R6.1); la comparación con el posnet y el banco; la nota; lo que
   llegó después del cierre (R7.4, R7.7); y los ajustes posteriores que lo corrigen. Lo esperado se abre en su cuenta (00 · R8.1).
-  Arriba, a la vista, van lo contado, lo esperado y la diferencia. Lo demás va en desplegables, cerrados
+  Arriba, a la vista, van el título con la fecha y la hora, quién cerró y desde cuándo cubre, y lo
+  contado, lo esperado y la diferencia. Lo demás va en desplegables, cerrados
   al abrir, salvo lo que pide algo, que se ve abierto: la comparación con el posnet y el banco
   todavía sin hacer y los reintegros electrónicos sin el tilde de «hecho».
 - **R8.4** **Durante el día,** quien tiene «Ver los cierres de caja» ve en la caja abierta todos los
@@ -284,7 +286,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   tampoco cuenta como gráfico. Cada número se abre en su detalle y dice de dónde sale (00 · R8.1).
 - **R9.8** **Cada tabla se baja como planilla,** con el mismo permiso con que se ve y con los mismos
   números que se están viendo: el período y los filtros elegidos. Se baja en el dispositivo que la
-  pidió.
+  pidió. «Bajar planilla» está a la vista en cada tabla, sin letra, además de en su «Otras cosas»
+  (00 · R2.14).
 - **R9.9** **Con el celular y la computadora vinculados,** se espejan como cualquier pantalla (03 ·
   R6).
 - **R9.10** **La deuda con proveedores se ve con un solo permiso en todos lados:** «Ver la deuda con
@@ -364,7 +367,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 ## 13. El stock en dinero
 
 - **R13.1** **El stock vale** su cantidad por el costo de la lista vigente, sin IVA: lo que cuesta
-  reponerlo hoy (08). Es un número de hoy: no depende del período.
+  reponerlo hoy (08). Es un número de hoy: no depende del período. Debajo del dinero invertido, el
+  mismo texto en la computadora y en el celular: «Lo que cuesta reponerlo hoy: cantidad × costo de
+  la lista vigente, sin IVA», con cuántos productos suma (00 · R3.2).
 - **R13.2** **Lo «sin contar»** (09) no se suma, y se dice cuántos productos quedan afuera, con
   acceso a verlos. Los fallados no son stock (09).
 - **R13.3** **El dinero invertido** se ve en total, por proveedor y por marca, de mayor a menor.
@@ -410,8 +415,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 - **R15.1** **De las compras se ve** (11): lo comprado en el período por proveedor, los pagos hechos
   en el período, la deuda con proveedores a la fecha, y lo que vence en los próximos 7 y 30 días,
-  con lo ya vencido aparte. Lo que vence en 30 días incluye lo que vence en 7, y lo dice: «En 30
-  días, con las de 7». Los 7 y los 30 días son fijos: no se ajustan en Administración. El
+  con lo ya vencido aparte. Lo que vence en 30 días incluye lo que vence en 7, y lo dice corto,
+  sin repetir el plazo: «Con las de 7». Los 7 y los 30 días son fijos: no se ajustan en Administración. El
   saldo a favor con proveedores (11) se muestra aparte, en total y por proveedor: no se resta de la
   deuda total. Cada número lleva a Proveedores (11). Se ve con «Ver la deuda con proveedores»
   (R9.10).
@@ -602,6 +607,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E114** **Dado** el cierre de E36, en el que se sacaron $ 21.000, **cuando** se miran los
   movimientos de la caja y los retiros del dueño del período, **entonces** esos $ 21.000 no figuran
   como un retiro: están en el cierre, como lo que se sacó, sin motivo.
+- **E148** **Dado** un dispositivo con «Trabajar sin conexión» y sin conexión, en el celular o en la
+  computadora, **cuando** se cierra la caja, **entonces** el aviso de que no hay conexión se ve en
+  cada paso, del primero al último.
 
 ### Los medios electrónicos
 
@@ -697,6 +705,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   el PDF.
 - **E66** **Dado** un retiro, un cierre con dos recuentos y una comparación con el posnet, **cuando**
   se mira Quién hizo qué, **entonces** figura cada uno con sus importes y quién lo hizo.
+- **E147** **Dado** un cierre de las 20:05 de Lucía que cubre desde las 13:10, **cuando** se lo abre,
+  **entonces** el título dice, a la vista, la fecha y la hora, que cerró Lucía y que cubre desde las
+  13:10, sin abrir ningún desplegable.
 
 ### Cómo va el negocio: permisos y uso
 
@@ -828,12 +839,15 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   vista dice «este mes».
 - **E105** **Dado** una persona sin «Cargar gastos», **cuando** manda un gasto por fuera de la
   pantalla, **entonces** el servidor lo rechaza.
+- **E149** **Dado** quien tiene «Ver la ganancia», **cuando** abre Inventario en la computadora y en el
+  celular, **entonces** debajo del dinero invertido dice lo mismo en los dos: «Lo que cuesta
+  reponerlo hoy: cantidad × costo de la lista vigente, sin IVA», con cuántos productos suma.
 
 ### Compras, cuentas y «Para el contador»
 
 - **E106** **Dado** facturas de proveedores que vencen en 3, 20 y 45 días y una vencida ayer,
-  **cuando** se mira Compras, **entonces** «vence en 7 días» suma la primera, «En 30 días, con las de
-  7» suma la primera y la segunda, y lo vencido figura aparte.
+  **cuando** se mira Compras, **entonces** «vence en 7 días» suma la primera, «Vence en 30 días», con «Con las
+  de 7», suma la primera y la segunda, y lo vencido figura aparte.
 - **E126** **Dado** una deuda con proveedores de $ 500.000 y $ 50.000 de saldo a favor con un
   proveedor, **cuando** se mira Compras, **entonces** la deuda dice $ 500.000 y el saldo a favor,
   aparte, $ 50.000 con ese proveedor.

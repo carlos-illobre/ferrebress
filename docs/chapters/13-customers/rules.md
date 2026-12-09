@@ -244,7 +244,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   hasta hoy; si nunca quedó en cero, desde el primer movimiento.
 - **R9.3** **«Para recordar»** lista los clientes atrasados (R5.5), del que más días lleva al que
   menos, cada uno con su nombre, su teléfono, lo que debe, cuánto de eso está atrasado y los días de
-  lo más viejo. La ve cualquiera con sesión, como la lista (R1.3).
+  lo más viejo. La ve cualquiera con sesión, como la lista (R1.3). Un cliente dado de baja no está,
+  aunque esté atrasado (R10.3).
 - **R9.4** **«Recordar»,** en cada renglón de «Para recordar» y en la ficha, abre el WhatsApp del
   dispositivo con el teléfono del cliente y un mensaje armado con su nombre, lo que debe y el enlace
   a su resumen (R9.1); la persona lo puede cambiar ahí y toca «Enviar». Sin teléfono cargado, el
@@ -263,8 +264,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R10.2** **Al unir, los datos vacíos del que queda se completan con los del otro** (el teléfono,
   el CUIT, el domicilio, el correo); donde los dos tienen un dato, vale el del que queda.
 - **R10.3** **Un cliente no se borra: se da de baja,** con «Administrar clientes». Deja de aparecer
-  en la lista y al elegir un cliente en la venta (10 · R4.6), conserva todo lo suyo y no se le
-  vende en cuenta corriente. Se lo puede reactivar (R10.8).
+  en todas las listas: la de clientes, «Para recordar» (R9.3) y al elegir un cliente en la venta
+  (10 · R4.6); solo se lo ve con el filtro «Dados de baja» (R10.4). Conserva todo lo suyo y no se
+  le vende en cuenta corriente. Se lo puede reactivar (R10.8).
 - **R10.4** **Dar de baja un cliente con deuda o con saldo a favor** avisa cuánto debe o cuánto tiene
   y deja hacerlo. Queda en el filtro «Dados de baja con deuda o saldo», desde donde se le sigue
   cobrando la deuda (R7) y devolviendo el saldo (R8.4).
@@ -589,6 +591,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   «Recordar» dice que falta el teléfono.
 - **E70** **Dado** nadie atrasado, **cuando** se abre «Para recordar», **entonces** dice que no hay
   nadie atrasado.
+- **E117** **Dado** un cliente atrasado hace 60 días que se da de baja con su deuda, **cuando** se
+  abre «Para recordar», **entonces** no está; **y cuando** se elige el filtro «Dados de baja», está,
+  con su deuda, y se le puede cobrar.
 
 ### Duplicados, baja y datos personales
 

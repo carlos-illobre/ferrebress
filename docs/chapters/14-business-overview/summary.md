@@ -19,8 +19,9 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 ### Contar y cerrar
 
 - **Cierra quien tiene «Cerrar la caja»;** al instalar, el Administrador (02 · R7.4). Se puede
-  sin conexión: se cuenta y el cierre se manda al volver, y lo esperado y la diferencia se ven
-  recién entonces. El corte es el momento en que se toca «Cerrar la caja»: lo cobrado mientras se
+  sin conexión: se cuenta con el aviso de sin conexión a la vista en cada paso, en los dos
+  dispositivos, y el cierre se manda al volver, y lo esperado y la diferencia se ven recién
+  entonces. El corte es el momento en que se toca «Cerrar la caja»: lo cobrado mientras se
   cuenta va a la caja siguiente.
 - **Se cuenta a ciegas:** primero se tipea lo contado, y después aparecen lo esperado y la diferencia.
 - **Lo contado se tipea como total,** con una ayuda opcional que suma por billete y moneda; en el
@@ -81,8 +82,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   instalar, el Administrador. Sin ese permiso, en la caja se ven solo los retiros, los gastos, los
   ingresos, sin ventas ni totales: el cajón se ve tapado, con un texto que dice quién lo puede ver.
 - **El historial de cierres** es una lista con fecha, hora, quién cerró, contado, esperado y
-  diferencia, con filtros por persona y por «con diferencia». Al abrir un cierre se ven arriba lo
-  contado, lo esperado y la diferencia, y en desplegables cerrados todos sus movimientos: ventas en
+  diferencia, con filtros por persona y por «con diferencia». Al abrir un cierre se ven arriba, en el
+  título, la fecha, quién cerró y desde cuándo cubre, y lo contado, lo esperado y la diferencia, y en desplegables cerrados todos sus movimientos: ventas en
   efectivo, cobros, reintegros, retiros, gastos, ingresos, recuentos y la comparación con el posnet;
   lo que pide algo se ve abierto.
 - **El resumen del cierre** es un PDF que se manda por WhatsApp con un toque, como la factura (10); el
@@ -124,7 +125,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 - **El stock vale** su cantidad por el costo de la lista vigente: lo que cuesta reponerlo. Lo «sin
   contar» (09) no se suma, y se dice cuántos productos quedan afuera.
-- **El dinero invertido** se ve en total, por proveedor y por marca.
+- **El dinero invertido** se ve en total, por proveedor y por marca; debajo, «Lo que cuesta
+  reponerlo hoy…», igual en los dos dispositivos.
 - **Lo que no rota:** los productos con stock y sin ventas en los días que fija Administración (06),
   de arranque 90, ordenados por lo que vale lo parado.
 
@@ -154,7 +156,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   «IVA incluido», y no entra en la cuenta. La planilla de compras es la misma de Compras (11), con
   el CUIT de cada proveedor. En el celular, un bloque por comprobante; el detalle completo, en la
   planilla.
-- **Cada tabla se baja como planilla,** con el mismo permiso con que se ve.
+- **Cada tabla se baja como planilla,** con el mismo permiso con que se ve; «Bajar planilla», a la
+  vista en cada tabla, sin letra (00 · R2.14).
 
 ### Permisos (02)
 

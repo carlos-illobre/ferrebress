@@ -14,8 +14,8 @@ dispositivo. Lo que un Administrador fija para todos está en Administración (c
 - **Ver los importes con decimales no es una preferencia de cada persona:** los decimales salen del
   paso de redondeo que fija un Administrador, igual para todos (06 · R3.6).
 - **El formato de la fecha no se elige:** en el país todos los dispositivos la muestran igual (día,
-  mes y año) y la opción cambiaría poco. Cada pantalla la muestra en el orden día, mes y año, larga
-  o corta según el lugar, y dice «hoy» y «ayer» donde le sirve.
+  mes y año) y la opción cambiaría poco. Va en el orden día, mes y año: en las listas, «hoy», «ayer» y
+  el día y el mes; en las fichas, las planillas y lo impreso, entera (00 · R8.5).
 - **El modo claro u oscuro** no se elige en Configuración: se cambia a cada rato, según la luz, y
   por eso va con el sol y la luna siempre a la vista (00 · R11). Lo único que hay de él en
   Configuración es volver a como está el dispositivo, con «Volver a como viene» (R1.11). Los
@@ -28,9 +28,10 @@ dispositivo. Lo que un Administrador fija para todos está en Administración (c
 
 - **R1.1** **Más → Configuración**, en el celular y en la computadora. La ve cualquiera con sesión y
   no pide ningún permiso (02 · R7.2), salvo «Trabajar sin conexión» (R5).
-- **R1.2** **Cada preferencia dice en una línea qué cambia**, y la pantalla dice arriba que lo que se
-  elige vale solo para esa persona en ese dispositivo. Los colores, que son del dispositivo, lo
-  dicen en su renglón (R11.3).
+- **R1.2** **Cada preferencia explica qué cambia en su «?»,** al lado de su nombre, y no en una línea
+  a la vista: los textos que explican van en la ayuda (00 · R3.2). La pantalla dice arriba, a la
+  vista, que lo que se elige vale solo para esa persona en ese dispositivo. Los colores, que son del
+  dispositivo, lo dicen en su renglón (R11.3).
 - **R1.3** **Es de cada persona en ese dispositivo.** Se guarda en el dispositivo, no en el
   servidor. Queda al salir y al cerrar la aplicación, y vuelve cuando la misma persona entra de
   nuevo en ese dispositivo. Otra persona en el mismo dispositivo tiene las suyas, y lo que elige una
@@ -49,7 +50,7 @@ dispositivo. Lo que un Administrador fija para todos está en Administración (c
 - **R1.8** **Lo mío** (R6 a R9) se muestra **por dispositivo**: este dispositivo, con su nombre y
   sus preferencias, y cada uno de los otros dispositivos propios con su sesión y su huella juntas, y
   debajo de cada celular las computadoras que hizo entrar con su código. Las que entraron con el
-  código del celular que se está usando van debajo de «Este celular», cada una con «Cerrar» (R6.2).
+  código del celular que se está usando van en la tarjeta «Este celular», cada una con «Cerrar» (R6.2).
   En la computadora, al apuntar a «Se me perdió», se marca lo que se va a cortar antes de tocar. En
   el celular, donde no se puede apuntar, el botón dice cuánto corta: «Se me perdió · corta 3». En
   los dos, después queda un recibo con lo cortado. Mientras alguna no exista, aparece con «Pronto»
@@ -155,7 +156,7 @@ repite: lleva acá (02 · R5.1).
   perdido; solo deja de entrar con la huella y de aprobar la entrada de una computadora, y se le
   apaga «Trabajar sin conexión» (15 · R1.5). Las computadoras que hizo entrar con su código siguen
   abiertas, y como ya no tiene huella, «Se me perdió» sobre él tampoco las corta: se cierran una por
-  una con su «Cerrar», debajo de «Este celular» (R1.8).
+  una con su «Cerrar», en la tarjeta «Este celular» (R1.8).
 - **R6.3** **«Vincular este celular con mi huella»** aparece en el celular que se está usando si no tiene
   ninguna huella vinculada, y hace lo mismo que el ofrecimiento al entrar (01 · R2.2). Como vincular
   pide haber pasado por Google hace poco, primero pide volver a confirmar quién es (02 · R3.8) y al
@@ -276,6 +277,9 @@ repite: lleva acá (02 · R5.1).
   dispositivo con el sistema en claro, **cuando** se abre Configuración, **entonces** está «Volver a
   como viene»; **cuando** se lo toca, **entonces** pasa a claro, sigue al sistema y el botón
   desaparece.
+- **E75** **Dado** Configuración en la computadora o en el celular, **cuando** se la mira, **entonces**
+  cada preferencia muestra su nombre y lo elegido, sin una línea que explique; al abrir su «?», dice
+  qué cambia, igual en los dos dispositivos.
 
 ### Colores
 
@@ -426,7 +430,7 @@ repite: lleva acá (02 · R5.1).
   entrar, **cuando** se lo mira en Configuración desde el celular, **entonces** su botón dice «Se me
   perdió · corta 3»; al tocarlo, queda el recibo con lo cortado.
 - **E64** **Dado** dos computadoras que entraron con el código del celular que se está usando,
-  **cuando** se mira Configuración, **entonces** las dos están debajo de «Este celular», cada una con
+  **cuando** se mira Configuración en ese celular, **entonces** las dos están en la tarjeta «Este celular», cada una con
   «Cerrar»; al cerrar una, sin confirmación, la otra sigue abierta.
 
 ### El nombre del dispositivo

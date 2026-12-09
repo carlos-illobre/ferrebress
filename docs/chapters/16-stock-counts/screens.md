@@ -44,7 +44,8 @@ Lo primero que se ve: qué conviene contar hoy (R7).
 nada vencido, «Está todo al día», con cuándo vence lo próximo.
 
 **Teclado (computadora):** ↑ ↓ recorren los sectores, Enter abre el conteo del elegido. Ir a los
-sectores y al historial, en «Otras cosas» de la pantalla.
+sectores y al historial, en «Otras cosas» de la pantalla y, además, a la vista sin letra: «Los
+sectores» e «Historial» (00 · R2.14).
 
 ## 2. Los sectores
 

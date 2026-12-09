@@ -82,7 +82,8 @@ el celular, el cursor no arranca en la caja de texto (00 · R2.12).
 
 Un recorrido de pocos pasos, en este orden. Mientras dura no se ve ningún total de la caja (R4.2).
 
-**Sin conexión** (R4.10): solo los pasos 1, 3 y 5. Al guardar, el cierre queda «Sin mandar» y dice
+**Sin conexión** (R4.10): solo los pasos 1, 3 y 5, con el aviso de que no hay conexión a la vista en
+todos, en el celular y en la computadora. Al guardar, el cierre queda «Sin mandar» y dice
 que lo esperado y la diferencia se ven cuando vuelva la conexión.
 
 1. **Contar:** se tipea el total contado. Al lado, la ayuda opcional por billete y moneda: cuántos
@@ -131,8 +132,8 @@ cierres de caja» (R8.1).
 
 **Muestra** (R8.3): arriba, a la vista, lo contado, lo esperado con su cuenta y la diferencia. Lo
 demás, en desplegables cerrados, salvo lo que pide algo (la comparación con el posnet y el banco sin
-hacer, los reintegros electrónicos pendientes), que se ve abierto: la fecha y la hora, quién cerró y
-desde cuándo cubre; la nota; los recuentos, con lo que dio cada uno; el fondo que
+hacer, los reintegros electrónicos pendientes), que se ve abierto. En el título, a la vista, la
+fecha y la hora, quién cerró y desde cuándo cubre. En los desplegables: la nota; los recuentos, con lo que dio cada uno; el fondo que
 quedó y lo que se sacó; los movimientos, agrupados por tipo y con su total; los medios electrónicos
 y lo cobrado por cada persona; la comparación con el posnet y el banco, o «sin comparar»; los
 reintegros electrónicos pendientes; las ventas, los cobros de cuenta corriente y los movimientos que
@@ -164,7 +165,8 @@ tiene «Cargar gastos», que es siempre «este mes» (R14.7); «Actualizar» y d
 «Bajar planilla» (R9.8).
 
 **Teclado (computadora), en las seis:** ← → cambian de pestaña; Alt + P y después la letra del período (la primera de su nombre);
-↑ ↓ recorren las tablas; Enter abre el detalle. «Bajar planilla», en «Otras cosas» de cada tabla;
+↑ ↓ recorren las tablas; Enter abre el detalle. «Bajar planilla», a la vista en cada tabla, sin letra, y en su «Otras cosas»
+(00 · R2.14);
 «Actualizar», en «Otras cosas» de la pantalla.
 
 ## 7. Negocio → Resumen
@@ -214,7 +216,7 @@ Con «Ver la deuda con proveedores», que «Ver la ganancia» incluye (R9.10, R1
 
 **Muestra:** lo comprado en el período por proveedor, de mayor a menor; los pagos hechos en el
 período; la deuda con proveedores a la fecha; lo que vence en 7 y en 30 días, este con las de 7 y
-diciéndolo («En 30 días, con las de 7», R15.1); lo ya vencido,
+diciéndolo corto («Con las de 7», R15.1); lo ya vencido,
 aparte; y el saldo a favor con proveedores, aparte de la deuda, en total y por proveedor.
 
 **Se puede:** tocar un proveedor o un número para ir a Proveedores (11).
@@ -225,7 +227,9 @@ aparte; y el saldo a favor con proveedores, aparte de la deuda, en total y por p
 
 **Muestra:**
 
-- Con «Ver la ganancia»: el dinero invertido, en total, por proveedor y por marca, y cuántos
+- Con «Ver la ganancia»: el dinero invertido, en total (con «Lo que cuesta reponerlo hoy: cantidad ×
+  costo de la lista vigente, sin IVA» y cuántos productos suma, igual en los dos dispositivos, R13.1),
+  por proveedor y por marca, y cuántos
   productos quedan afuera por estar «sin contar», con acceso a verlos en Stock (R13.1 a R13.3, 09).
 - «Lo que no rota»: los productos con stock y sin ventas en los días del ajuste, con su cantidad y
   la fecha de su última venta; con «Ver la ganancia», también lo que vale lo parado (R13.4).

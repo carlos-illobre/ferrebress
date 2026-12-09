@@ -37,7 +37,8 @@ La lista de clientes.
 **Se puede:**
 
 - Abrir un cliente (pantalla 2).
-- Dar de alta un cliente, con «Administrar clientes» (pantalla 3).
+- Dar de alta un cliente, con «Administrar clientes» (pantalla 3). «Dar de alta» está a la vista,
+  sin letra, además de en «Otras cosas» de la pantalla (00 · R2.14).
 - Cobrarle a un cliente desde su renglón, con «Cobrar cuentas corrientes» (pantalla 4).
 
 **Vacía:** sin clientes, dice que un cliente se guarda al venderle (el alta rápida) o desde acá,
@@ -103,7 +104,8 @@ descuento; se puede cobrar; todo lo demás, gris (R11).
 corriente, poner el límite, poner el descuento, cargar la «Deuda anterior», «Unir con…», «Dar de
 baja» o «Reactivar», y «Borrar sus datos». En «Otras cosas» de cada pago, mandar de nuevo el recibo y
 anularlo; en el de la «Deuda anterior», anularla. Los datos se cambian llegando a cada uno con Tab,
-en la parte Datos.
+en la parte Datos. «Cargar deuda anterior» y «Devolver saldo a favor», cada uno con su permiso, están
+además a la vista en la ficha, sin letra (00 · R2.14).
 
 **Celular:** a la vista, lo de arriba (el nombre, el teléfono y el saldo), las partes y «Cobrar».
 Lo secundario va en «Otras cosas» de la ficha: configurar la cuenta corriente (habilitarla o quitarla, el
@@ -165,7 +167,8 @@ cliente o a uno tipeado en el momento. Necesita conexión.
 Los clientes atrasados. Se llega desde Negocio → Clientes y desde «Cómo va el negocio» (14).
 
 **Muestra:** cada cliente atrasado con su nombre, su teléfono, lo que debe, cuánto de eso está
-atrasado y los días de lo más viejo, del que más días lleva al que menos (R9.3).
+atrasado y los días de lo más viejo, del que más días lleva al que menos (R9.3). Los dados de baja
+no están (R10.3).
 
 **Se puede:** «Recordar» en cada uno, que abre WhatsApp con el mensaje armado y el resumen (R9.4);
 sin teléfono, dice que falta. Abrir la ficha. Cobrarle, con «Cobrar cuentas corrientes».

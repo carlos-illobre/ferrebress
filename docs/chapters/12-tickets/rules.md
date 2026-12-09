@@ -157,7 +157,8 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
   y la versión o el motivo que tenía quedan en sus mensajes.
 - **R6.5** **Cada aviso tiene mensajes** entre quien lo mandó y quien atiende, de texto, en orden,
   cada uno con quién lo escribió y cuándo. Escribe quien lo mandó y cualquiera con el permiso. Un
-  mensaje mandado no se cambia ni se borra. Cada cambio de estado se ve entre los mensajes, con
+  mensaje mandado no se cambia ni se borra, y lo dice el «?» de los mensajes, igual en la
+  computadora y en el celular (00 · R3.2). Cada cambio de estado se ve entre los mensajes, con
   quién lo hizo. En el celular, la conversación (los mensajes y los cambios de estado) queda
   guardada debajo de lo del aviso y se abre con «Cómo sigue»; en la computadora se ve
   abierta.
@@ -346,6 +347,9 @@ Avisar tiene que costar menos que contarlo de palabra: dos toques y una frase.
 - **E71** **Dado** un aviso con tres mensajes y un cambio de estado, **cuando** se lo abre en el
   celular, **entonces** la conversación está guardada y «Cómo sigue» la abre, con los tres mensajes
   y el cambio en orden; en la computadora se ve abierta desde el principio.
+- **E73** **Dado** un aviso con mensajes, en la computadora o en el celular, **cuando** se abre el «?»
+  de los mensajes, **entonces** dice que un mensaje mandado no se cambia ni se borra, igual en los
+  dos, y ningún mensaje ofrece cambiarlo ni borrarlo.
 - **E46** **Dado** los avisos 47 y 52 de personas distintas, **cuando** quien atiende marca el 52
   «Igual al 47», **entonces** el 52 muestra el estado del 47, el 47 dice que tiene uno unido y de
   quién, y el 52 deja de verse en «Todos» sin filtro.

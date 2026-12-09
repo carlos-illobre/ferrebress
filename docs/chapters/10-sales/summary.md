@@ -61,8 +61,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   cliente.
 - **No reserva stock:** avisa si al convertirlo no alcanza.
 - **La lista de presupuestos** muestra su estado (vigente, vencido, convertido) y se busca por
-  cliente, producto o número; el estado se filtra con un solo selector, que arranca en «Sin
-  convertir», y el filtro se repite en «Otras cosas».
+  cliente, producto o número; el estado se filtra con un solo selector, con la cantidad en cada
+  opción, que arranca en «Sin convertir», y el filtro se repite en «Otras cosas».
 
 ### El comprobante por WhatsApp o PDF
 
@@ -225,7 +225,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   crédito de la seña, que queda como saldo a favor del cliente. Si pasan los días que fija
   Administración (06), de arranque 30, desde el aviso sin que lo retire, queda «Sin retirar» y lo
   apartado se libera.
-- **La pantalla** los muestra agrupados por estado y, dentro de cada uno, del más viejo al más nuevo.
+- **La pantalla** los muestra en una sola lista ordenada por estado, sin un título por grupo, y dentro
+  de cada estado del más viejo al más nuevo.
 
 ### Dólares (07, 08 y 06)
 

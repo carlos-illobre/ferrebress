@@ -227,7 +227,8 @@ Está en Catálogo → Listas (pantalla 1), primera, como un proveedor más llam
 - No tiene CUIT, vendedor, teléfono ni correo, ni «Dar de baja», y no se le cambia el nombre. No
   figura en «Para comprar» (R14.7).
 - No tiene «Cómo cobra» ni «Ofertas» (R14.7).
-- Tiene «Bajar la planilla modelo» (R14.3), para cualquiera con «Cargar listas».
+- Tiene «Bajar la planilla modelo» (R14.3), para cualquiera con «Cargar listas». En el celular, el
+  botón dice solo «Planilla modelo», para que entre al lado de «Subir una lista».
 - En sus productos, los servicios van marcados «Servicio», con su precio de venta en lugar del costo
   (R14.5).
 

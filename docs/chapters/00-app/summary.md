@@ -24,7 +24,8 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
   modo en toda la aplicación; lo demás, en «Otras cosas» del renglón, de la ficha o de la pantalla, que se abre con
   Alt + . (el de una ficha puede ser su dorso, que se da vuelta), se recorre con ↑ ↓, se elige con Enter o con la letra de cada opción y se cierra con Esc;
   las letras solas de una lista a la que lleva una letra fija (los grupos de Administración) no
-  cuentan en las 8; un filtro que se toca de una vez puede estar además a la vista (R2).
+  cuentan en las 8; un filtro que se toca de una vez, o una acción principal sin letra que el capítulo
+  nombra, puede estar además a la vista (R2).
 - **Celular:** el cursor nunca arranca en una caja de texto (R2.12).
 - **Textos:** cortos en la computadora y en el celular; lo que explica va en una ayuda «?» o en un
   desplegable, al lado de lo que explica, igual en los dos; lo que una regla obliga a mostrar
@@ -41,12 +42,15 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
   sin nada a medio hacer, se actualiza sola; si el servidor ya no la entiende, se bloquea con
   «Actualizar» (R5).
 - **Manual:** desde la entrada y desde Más → Manual; selector de dispositivo,
-  buscador, capítulos plegables, «pronto» para lo que falta; cada paso con su captura; necesita
+  buscador, capítulos plegables, «pronto» para lo que falta, también en producción; cada paso con su
+  captura, lo señalado en un color propio del manual; como mucho 8 letras fijas; necesita
   internet (R6).
 - **Esperas:** nada antes de 300 ms, marca de espera después, qué se está haciendo pasado 1 s; búsquedas con 150
   ms de espera y cancelando la anterior (R7).
-- **Formatos:** «$ 45.500», con los decimales del paso de redondeo (los costos, con centavos); cantidades con su unidad; la hora del
-  servidor en la zona del negocio, igual para todos; las fechas, dd/mm/aaaa; cada persona elige solo el formato de la hora (R8).
+- **Formatos:** «$ 45.500», con los decimales del paso de redondeo (los costos y los importes de un
+  comprobante de compra, con centavos); cantidades con su unidad; la hora del
+  servidor en la zona del negocio, igual para todos; las fechas, en las listas «hoy», «ayer» y dd/mm,
+  y en fichas, planillas e impresos dd/mm/aaaa; cada persona elige solo el formato de la hora (R8).
 - **Si algo falla:** «Algo salió mal» con un botón para avisarlo, con la captura tapada y los últimos
   pasos; el aviso va a Mejoras y errores (12) y, sin mandar, no se borra al salir (R9).
 - **Ambiente de pruebas:** cinta de obra amarilla y negra fija y cartel (R10).

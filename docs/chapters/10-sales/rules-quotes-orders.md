@@ -38,8 +38,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   su cliente, su total, hasta cuándo vale, su estado y quién lo hizo. Se busca por cliente, producto
   o número, mientras se escribe, y se filtra por estado con un solo selector, a la vista en el
   celular y en la computadora: «Sin convertir» (los vigentes y los vencidos), «Vigente», «Vencido»,
-  «Convertido» y «Todos». Arranca en «Sin convertir», y el filtro se repite en «Otras cosas» de la
-  pantalla. La ve quien tiene «Vender».
+  «Convertido» y «Todos», cada opción con cuántos tiene («Sin convertir 5»). Arranca en «Sin
+  convertir», y el filtro se repite en «Otras cosas» de la pantalla. No hay pastillas por estado: el
+  selector es el único filtro de estado a la vista. La ve quien tiene «Vender».
 - **R17.8** **Convertirlo en venta** se cobra ahí mismo, sin salir de la lista: se abre Cobrar
   (R5) encima, con sus renglones, su cliente y sus descuentos. Para quitar renglones, cambiar
   cantidades o agregar algo, «Llevar a Vender» lo pasa a la venta en curso y se cobra ahí. Así se
@@ -121,9 +122,10 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   desde el último aviso (o desde que llegó, si no se avisó) sin que retire lo que llegó, el pedido
   queda «Sin retirar» y lo apartado se libera. Todavía se puede retirar, si hay, o cancelar; la seña
   queda en el pedido hasta entonces.
-- **R18.11** **La pantalla «Pedidos de clientes»** muestra los pedidos agrupados por estado, en el
+- **R18.11** **La pantalla «Pedidos de clientes»** muestra los pedidos ordenados por estado, en el
   orden de R18.3 (Pendiente, Llegó en parte, Llegó, Sin retirar, Retirado y Cancelado), y dentro de
-  cada estado del más viejo al más nuevo; cada pedido con sus
+  cada estado del más viejo al más nuevo, en una sola lista, sin un título por grupo: el estado lo
+  dice cada pedido; cada pedido con sus
   renglones (producto, cantidad y cuánto llegó), el nombre y el teléfono, el día prometido, la seña,
   su estado y quién lo tomó. Se busca por nombre, teléfono o producto y se filtra por estado; de
   arranque, los que no están retirados ni cancelados. Los que pasaron su día prometido sin llegar se
@@ -187,6 +189,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **E337** **Dado** Presupuestos, **cuando** se abre, **entonces** el selector de estado está en «Sin
   convertir» y se ven los vigentes y los vencidos; **cuando** se elige «Vencido» en el selector,
   **entonces** quedan solo los vencidos, y el mismo filtro está en «Otras cosas» de la pantalla.
+- **E342** **Dado** 3 presupuestos vigentes, 2 vencidos y 4 convertidos, **cuando** se abre el
+  selector de estado, **entonces** dice «Sin convertir 5», «Vigente 3», «Vencido 2», «Convertido 4» y
+  «Todos 9».
 - **E243** **Dado** un presupuesto vigente con un martillo a $ 12.000, que hoy vale $ 13.000,
   **cuando** se lo convierte, **entonces** se abre Cobrar en la lista, con el martillo a $ 12.000.
 - **E244** **Dado** E243, **cuando** se lo lleva a Vender, se quita un renglón, se cobra y se mira la lista,
@@ -253,6 +258,10 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   **entonces** no se puede.
 - **E270** **Dado** la pantalla «Pedidos de clientes», **cuando** se escribe un nombre, un teléfono o un producto,
   **entonces** quedan los que coinciden; de arranque no se ven los retirados ni los cancelados.
+- **E343** **Dado** un pedido «Llegó» del lunes, uno «Pendiente» del martes y otro «Pendiente» del
+  lunes, **cuando** se abre «Pedidos de clientes», **entonces** se ven en una sola lista, sin títulos
+  por estado: primero el «Pendiente» del lunes, después el del martes y al final el que llegó, cada
+  uno con su estado.
 - **E271** **Dado** una persona sin «Vender», **cuando** manda un pedido por fuera de la pantalla,
   **entonces** el servidor lo rechaza.
 - **E272** **Dado** un dispositivo sin conexión, **cuando** se quiere tomar un pedido, **entonces**

@@ -75,8 +75,8 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 - **Unir dos clientes** pide «Administrar clientes»: se elige cuál queda, y ventas, pagos, deuda,
   saldo, pedidos y presupuestos pasan a ese. Se confirma antes y no se deshace.
 - **Un cliente no se borra: se da de baja.** Si tiene deuda o saldo, avisa y deja hacerlo, y queda en
-  el filtro «Dados de baja con deuda o saldo». No aparece al elegir cliente en la venta ni se le
-  vende en cuenta corriente. Se lo puede reactivar.
+  el filtro «Dados de baja con deuda o saldo». No aparece en ninguna lista (la de clientes, «Para
+  recordar», al elegir cliente en la venta) salvo en ese filtro, ni se le vende en cuenta corriente. Se lo puede reactivar.
 - **Quien vende no tiene «Ver clientes»:** ve solo el nombre, el teléfono y el saldo. El domicilio, el correo, las notas y las
   compras del cliente se ven con «Ver clientes».
 - **Si un cliente pide que se borren sus datos** y no tiene deuda ni saldo, con «Administrar clientes»

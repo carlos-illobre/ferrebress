@@ -203,8 +203,9 @@ enviar es «Salir» (R5.2).
       va primero (el QR arriba, sus pasos debajo y después Google) y lo que vende, debajo.
   - **En el celular,** quien ya es cliente entra sin desplazarse: a la vista están la marca, «Iniciá
     sesión» con su «?», la promesa debajo y, una debajo de otra y separadas por «o», sus tres formas de
-    entrar, cada una con su línea: «Continuar con Google», «Ingresar con huella» (la acción
-    destacada) y «Escanear código QR», para hacer entrar a la computadora con su código. Al pie,
+    entrar: «Continuar con Google», que es el botón de Google, sin línea debajo; «Ingresar con
+    huella» (la acción destacada) y «Escanear código QR», para hacer entrar a la computadora con su
+    código, estas dos con su línea debajo. Al pie,
     «Conocela» invita a deslizar. Deslizando, lo que vende: las tres funcionalidades, las tres
     características técnicas, «Ver el manual» y «¿No tenés cuenta? Contactá a tu administrador.». La
     foto del local ocupa toda la pantalla, detrás de un velo que sigue el modo: en oscuro, el tono

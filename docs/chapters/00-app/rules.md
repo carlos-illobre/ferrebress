@@ -138,6 +138,11 @@ pantalla.
   si el renglón no tiene «Otras cosas», el de la ficha que se ve; sin ficha, el de la pantalla. Si la ficha
   muestra el renglón marcado (la lista con la ficha al lado), los dos son uno solo: el de la ficha.
   Un menú «Otras cosas» con muchas acciones las ordena en grupos, cada uno con su título.
+  **Una acción principal sin letra puede estar además a la vista:** una de las acciones
+  principales de la pantalla o de la ficha que no lleva letra fija (dar de alta en una lista, ver el
+  historial, bajar una planilla) puede verse como botón, sin letra, además de en «Otras cosas», y los
+  dos hacen lo mismo. Se ve menos que la acción principal (R1.12) y se alcanza con Tab, como
+  cualquier botón. El capítulo dice cuáles.
   **Un filtro puede estar además a la vista:** si es algo que se toca de una vez (un interruptor que se
   prende y se apaga, una marca con su nombre que se toca para elegirla), puede verse en la pantalla,
   además de en «Otras cosas», y los dos hacen lo mismo. Vale para todo filtro que un capítulo pone en
@@ -250,8 +255,9 @@ pantalla.
   usuario?». Las capturas y los clips se sacan sin
   la cinta ni el cartel del ambiente de pruebas, y con datos de una cuenta de demostración. Lo que
   el manual señala en una captura se marca con un aro (en un botón o una opción de un menú con ícono, sobre el ícono; un interruptor, sobre él), y su nombre va al costado, unido al aro por
-  una línea; el aro, la línea y el nombre van en un azul propio del manual, que la aplicación no
-  usa, para que no se confundan con la pantalla; se lee entero aunque salga de la captura. Un clip
+  una línea; el aro, la línea y el nombre van en un color propio del manual, fijo en las cuatro paletas, que no
+  se confunda con los medios de pago ni con la acción de ninguna paleta (R11.10), para que no se
+  confundan con la pantalla; se lee entero aunque salga de la captura. Un clip
   solo donde la funcionalidad es lo bastante grande para verla en video; es un video de la
   aplicación programada, arranca cuando se lo pide, sin sonido.
 - **R6.6** Tiene un buscador: muestra lo encontrado del dispositivo elegido, con su capítulo, y lleva
@@ -286,7 +292,8 @@ pantalla.
 - **R8.1** Todo número calculado deja ver cómo se calculó, con los números de origen, desde la misma
   pantalla donde se muestra. La forma la decide el director de arte.
 - **R8.2** Los importes van con «$» y punto de miles: «$ 45.500». Los precios, con los decimales del
-  paso de redondeo de Administración (06 · R3.6); los costos y las cuentas, siempre con centavos. La excepción son las tablas de totales (los números del
+  paso de redondeo de Administración (06 · R3.6). Los costos, los importes de un comprobante de compra
+  (11 · R6.3) y la cuenta de un número («Así se calcula», R8.1) llevan siempre centavos. La excepción son las tablas de totales (los números del
   negocio, 14, y «Para el contador»): en pantalla van en pesos enteros, para que entren, y la
   planilla que se baja lleva los centavos. Un costo de un producto nunca se redondea en pantalla.
 - **R8.3** Las cantidades van siempre con su unidad, abreviada igual en todas partes: «3 un.»,
@@ -295,9 +302,10 @@ pantalla.
   del negocio, que se fija al instalar el sistema y es la misma para todos (06 · R5). El día del negocio («hoy» para
   las ventas, el cierre de caja) sale de esa zona.
 - **R8.5** Cada persona elige en Configuración solo el formato de la hora (24 horas o a. m./p. m.);
-  por omisión, 24 horas (04 · R3). La fecha no se elige: se escribe dd/mm/aaaa, con dos cifras para
-  el día y el mes y cuatro para el año («09/12/2026»), en toda la aplicación, en las planillas que
-  se bajan y en lo que se imprime.
+  por omisión, 24 horas (04 · R3). La fecha no se elige. En las listas va corta, para que se lea de
+  un vistazo: «hoy», «ayer» y, antes, el día y el mes con dos cifras («07/12»). En las fichas, en las
+  planillas que se bajan y en lo que se imprime va entera, dd/mm/aaaa, con dos cifras para el día y
+  el mes y cuatro para el año («09/12/2026»).
 
 ## 9. Si algo falla
 
@@ -480,6 +488,10 @@ pantalla.
 - **E65** **Dado** una ficha cuyo «Otras cosas» es su dorso, **cuando** se toca Alt + ., **entonces**
   la ficha se da vuelta y muestra sus acciones con la primera marcada; **cuando** se toca Esc, vuelve
   a mostrar el frente y la marca queda donde estaba.
+- **E89** **Dado** una pantalla con una acción principal sin letra que su capítulo pone a la vista
+  (como «Dar de alta» en Clientes), **cuando** se la mira, **entonces** se ve como botón, sin letra
+  con Alt apretado y menos destacado que la acción principal; **y cuando** se la toca o se la elige en
+  «Otras cosas», hace lo mismo.
 
 ### Los textos
 
@@ -560,9 +572,9 @@ pantalla.
 - **E34** **Dado** el manual abierto en el celular, **cuando** se mira el selector, **entonces** está
   elegido Celular, y todo lo que se ve es del celular; al elegir Computadora, todo cambia a lo de la
   computadora.
-- **E35** **Dado** el índice en el ambiente de pruebas, **cuando** se lo mira, **entonces** están
-  todos los capítulos en el orden elegido; los que no están escritos dicen «pronto» y no se abren.
-  En producción solo están los escritos.
+- **E35** **Dado** el índice, en el ambiente de pruebas o en producción, **cuando** se lo mira,
+  **entonces** están todos los capítulos en el orden elegido; los que no están escritos dicen
+  «pronto» y no se abren.
 - **E36** **Dado** el buscador, **cuando** se escribe «huella», **entonces** muestra lo encontrado del
   dispositivo elegido, con su capítulo, y al elegir un resultado lleva a esa parte.
 - **E37** **Dado** el manual abierto desde la aplicación, **cuando** se toca «Volver», **entonces**
@@ -598,9 +610,13 @@ pantalla.
   «hoy» es el mismo día para las dos.
 - **E48** **Dado** un número calculado, **cuando** se lo mira, **entonces** se puede ver cómo se
   calculó desde la misma pantalla.
-- **E66** **Dado** una venta del 9 de diciembre de 2026, **cuando** se la mira en la pantalla, en la
-  planilla que se baja o en el comprobante, **entonces** la fecha dice «09/12/2026», sea cual sea
-  el formato de la hora que eligió la persona.
+- **E66** **Dado** una venta del 9 de diciembre de 2026, **cuando** se la mira en su ficha, en la
+  planilla que se baja o impresa, **entonces** la fecha dice «09/12/2026», sea cual sea el formato
+  de la hora que eligió la persona.
+- **E87** **Dado** hoy 9 de diciembre de 2026 y una lista con ventas de hoy, de ayer y del 7 de
+  diciembre, **cuando** se la mira, **entonces** las fechas dicen «hoy», «ayer» y «07/12».
+- **E88** **Dado** un comprobante de compra con un neto de $ 12.345,60, **cuando** se lo mira,
+  **entonces** el neto dice «$ 12.345,60», sea cual sea el paso de redondeo.
 
 ### Si algo falla
 

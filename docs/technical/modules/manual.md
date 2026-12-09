@@ -316,7 +316,7 @@ buscador y las capturas. Cambiarlo cierra «Todos los pasos» y vuelve al princi
   corrido).
 - **El aro y su rótulo:** el aro va sobre la captura, en el porcentaje de la escena; el rótulo, al
   costado y en diagonal, unido al aro por una línea que va del borde del aro a la esquina del
-  rótulo, todo en `--marker`, el azul del manual (R6.5). Cambia de lado cerca de un borde y
+  rótulo, todo en `--marker`, el color propio del manual (R6.5). Cambia de lado cerca de un borde y
   puede salir de la captura para leerse entero: va en la capa del paso, no dentro de la captura, y
   se ubica midiendo dónde quedó el aro.
 - **Las posiciones se ponen por CSSOM** (`element.style.setProperty` en un efecto), nunca con
@@ -332,10 +332,10 @@ buscador y las capturas. Cambiarlo cierra «Todos los pasos» y vuelve al princi
 ### El teclado (00 · R2)
 
 Como la maqueta, salvo «Volver», que lleva la R porque la O es del modo en toda la aplicación
-(00 · R11.2): Alt C Computadora, Alt L Celular, Alt R Volver, Alt V Ver el clip (y «Ver cómo se
-hace», que vuelve a pasarlo), Alt T Todos los pasos, Alt A anterior, Alt S siguiente, Alt 1 a Alt 9
-cada segmento del avance; ← → pasan de paso con el buscador vacío; ↑ ↓ y Enter recorren
-los resultados; `/` lleva al buscador; Esc cierra «Todos los pasos» o borra lo buscado. En la
+(00 · R11.2), y los segmentos del avance, que no llevan Alt 1 a 9: Alt C Computadora, Alt L Celular, Alt R Volver, Alt V Ver el clip (y «Ver cómo se
+hace», que vuelve a pasarlo), Alt T Todos los pasos, Alt A anterior, Alt S siguiente y `/` para el buscador: ocho, el tope
+de 00 · R2.8. Los segmentos del avance no llevan letra: se tocan, y ← → pasan de paso con el buscador vacío; ↑ ↓ y Enter recorren
+los resultados; Esc cierra «Todos los pasos» o borra lo buscado. En la
 computadora el cursor arranca en el buscador (R2.2); en el celular, en ningún lado (R2.12).
 
 **Lo que se agrega a las capas del teclado (`keyboard/`)** (código común, tarea propia), sin que las pantallas

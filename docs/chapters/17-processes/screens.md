@@ -110,7 +110,8 @@ borrar y Alt + U para publicar (R4.5);
 ↑ ↓ con Alt mueven lo elegido; los de siempre para deshacer y rehacer. En «Otras cosas» de lo elegido,
 cambiar quién lo hace, las respuestas de una decisión (agregar, cambiar y quitar) y a dónde va una
 flecha; en «Otras cosas» de la pantalla, ver la vigente, «Descartar el borrador» (o borrar el proceso),
-bajar el borrador y, en un proceso del sistema adaptado, «Ver el que trae la aplicación».
+bajar el borrador y, en un proceso del sistema adaptado, «Ver el que trae la aplicación». «Ver la
+vigente» y «Ver el que trae la aplicación» están además a la vista, sin letra (00 · R2.14).
 
 ## 4. Lo que se agrega a otras pantallas
 

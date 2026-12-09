@@ -215,7 +215,8 @@ capítulo que lo usa.
   llegó hecho sin conexión y el servidor no aplicó, con el dispositivo, la persona, la hora en que
   se hizo y la de llegada; cada cosa dice qué es y por qué no pasó y, si chocó con lo que hizo otro
   dispositivo, muestra los dos lados (15 · R11.1, R11.2). Cada cosa tiene **«Aceptar»** y
-  **«Rechazar»,** y el envío entero también; rechazar pide confirmación, con lo que va a pasar, y
+  **«Rechazar»,** y el envío entero también, a la vista en el envío («Aceptar las 5», «Rechazar las
+  5») además de en su «Otras cosas» (00 · R2.14); rechazar pide confirmación, con lo que va a pasar, y
   una decisión no se deshace (15 · R11.3, R11.8). Decide quien tiene «Revisar las anomalías», y
   nadie acepta ni rechaza lo que hizo él mismo (15 · R11.4). La anomalía se cierra sola cuando todo
   el envío quedó decidido (15 · R11.7).
@@ -699,7 +700,7 @@ Van en el grupo de los precios (R1.3).
 - **E74** **Dado** un envío de tres ventas hechas sin conexión por alguien dado de baja, **cuando**
   quien tiene «Revisar las anomalías» abre la anomalía, **entonces** ve el dispositivo, la persona,
   la hora en que se hizo y la de llegada, cada venta con por qué no pasó, y «Aceptar» y «Rechazar»
-  en cada una y en el envío entero; no hay «Revisada».
+  en cada una y, a la vista, «Aceptar las 3» y «Rechazar las 3» del envío entero; no hay «Revisada».
 - **E75** **Dado** E74, **cuando** acepta dos y rechaza una, confirmando el rechazo, **entonces** la
   anomalía se cierra sola y queda en Quién hizo qué quién decidió cada cosa (15 · R12.2).
 - **E76** **Dado** una persona con «Revisar las anomalías» y un envío con algo que hizo ella misma,

@@ -96,7 +96,8 @@ Todo lo de un aviso. Se llega desde «Mis avisos» o desde «Todos».
 
 **Puede quien lo mandó:**
 
-- Escribir un mensaje.
+- Escribir un mensaje. El «?» de los mensajes dice que un mensaje mandado no se cambia ni se borra,
+  en los dos dispositivos (R6.5).
 - Reabrirlo, si está «Resuelto» o «No se hace», con un mensaje obligatorio (R6.4).
 
 **Puede quien atiende,** además:
