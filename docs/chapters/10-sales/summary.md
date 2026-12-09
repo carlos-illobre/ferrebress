@@ -312,11 +312,6 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   todos van al Administrador (02 · R7.4); «Aceptar cambios sin la venta» no se suma solo a ningún
   otro rol.
 
-## Lo que falta decidir
-
-- **Cuántos días ofrece la lista de «otro día» en Ventas del día (R12.1):** se escribió 7, como
-  propuesta; falta que Carlos lo confirme.
-
 Lo que Vender usa de otros capítulos está en sus reglas: la cuenta corriente (13), el
 cierre de caja (14), el stock y sus ajustes (09) y «Para comprar» con los fallados (11). Qué letra
 lleva cada acción de cada pantalla va con la maqueta.

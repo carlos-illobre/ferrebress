@@ -175,9 +175,3 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 - **Negocio → Resumen, Ventas, Compras, Inventario, Gastos y «Para el contador».**
 
-## Lo que falta decidir
-
-- **Quién ve Caja (R1.3):** la regla dice que aparece solo para quien puede hacer algo en ella, con
-  «Mover dinero de la caja» o «Ver los cierres de caja», y suma «Cerrar la caja», porque sin ella
-  quien solo cierra no llegaría al cierre. Falta que Carlos confirme que «Cerrar la caja» también
-  la muestra.

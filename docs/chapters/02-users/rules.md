@@ -183,8 +183,8 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   propia computadora (capítulo 03).
 - **R7.3** **Un rol** es un grupo de permisos con un nombre y una descripción de
   hasta 200 letras que explica para quién es («Atiende el mostrador y cobra; no ve costos»). La
-  descripción tiene además una versión corta («Mostrador y cobro»), que es la que se ve en el
-  celular; la larga, en la computadora (00 · R3.1, R3.2). La descripción se ve en la lista de roles
+  descripción tiene además una versión corta, obligatoria y de hasta 40 letras («Mostrador y
+  cobro»), que es la que se ve en el celular; la larga, en la computadora (00 · R3.1, R3.2). La descripción se ve en la lista de roles
   y al elegir los roles de una persona. Se crea con un nombre
   y sus permisos, se renombra, se le cambian la descripción y los permisos, y se duplica (uno nuevo
   a partir de otro, para cambiarle lo que haga falta). Tiene un nombre que no se repite (sin
