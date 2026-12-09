@@ -596,6 +596,10 @@
           return isVisible(el) && !el.disabled && !el.classList.contains("is-disabled") && !el.closest(".is-offline-dim");
         })[0];
         if (!target && t) target = $$('.toast [data-key="' + k + '"]').filter(isVisible)[0];
+        // Alt O: el sol y la luna, desde cualquier lugar (00 · R11.2), salvo que lo use lo que está abierto encima
+        if (k === "O" && !(target && t && t.el.contains(target))) {
+          e.preventDefault(); if (t && t.menuKeys) closePopovers(); window.FBTheme.toggle(); return;
+        }
         if (target) {
           e.preventDefault();
           if (target.matches("input,select,textarea")) { target.focus(); if (target.select) target.select(); }

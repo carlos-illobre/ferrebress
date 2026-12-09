@@ -296,6 +296,7 @@
       var k = e.code.replace(/^(Key|Digit)/, "").toLowerCase();
       var b = $$('[data-key="' + k + '"]', scope()).filter(visible)[0];
       if (b) { e.preventDefault(); b.click(); }
+      else if (k === "o" && window.FBTheme) { e.preventDefault(); window.FBTheme.toggle(); } // Alt O vale en toda la entrada (00 · R11.2)
       return;
     }
     if (layer && /^(Key|Digit)/.test(e.code) && !e.ctrlKey && !e.metaKey) {

@@ -37,7 +37,7 @@
     var people = LIST.map(function (c) { return c.who; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
     section.innerHTML = C.topHtml("closings", '<span class="spacer"></span>') +
       '<div class="closings"><div class="cash-list"><div class="cash-list-head filters"><h3>Los cierres</h3>' +
-      '<select class="select" id="f-who" data-key="O" aria-label="Persona"><option value="">Todas las personas</option>' + people.map(function (p) { return "<option" + (p === F.who ? " selected" : "") + ">" + p + "</option>"; }).join("") + "</select>" +
+      '<select class="select" id="f-who" data-key="P" aria-label="Persona"><option value="">Todas las personas</option>' + people.map(function (p) { return "<option" + (p === F.who ? " selected" : "") + ">" + p + "</option>"; }).join("") + "</select>" +
       '<label class="t-label" for="f-from">Desde</label><input class="input num" id="f-from" data-key="D" placeholder="dd/mm/aaaa" value="' + F.from + '">' +
       '<label class="t-label" for="f-to">Hasta</label><input class="input num" id="f-to" data-key="H" placeholder="dd/mm/aaaa" value="' + F.to + '">' +
       '<label class="check" style="font-size:14px"><input type="checkbox" id="f-diff" data-key="F"' + (F.diff ? " checked" : "") + "> Con diferencia</label></div>" +

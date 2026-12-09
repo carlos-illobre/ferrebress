@@ -889,3 +889,9 @@ html[data-theme="dark"] .thumb img { filter: drop-shadow(0 2px 3px rgba(0, 0, 0,
 /* Lo que va encima de un fondo de color suave (el «?» sobre una tarjeta de señal) */
 :root { --on-soft: rgba(255, 255, 255, .6); }
 html[data-theme="dark"] { --on-soft: rgba(255, 255, 255, .1); }
+
+/* El sol y la luna en las fichas (FB.page) y en la cabecera chica que aparece al bajar (00 · R11.2) */
+.theme-btn.sm { width: 36px; height: 36px; box-shadow: none; }
+.theme-btn.sm .icon { width: 18px; height: 18px; }
+.page-head .side.r { flex: 0 1 auto; min-width: 96px; gap: 6px; }
+.ph-compact .theme-btn.sm { position: absolute; right: 8px; top: 6px; }

@@ -74,12 +74,16 @@ oscuro los cambie de una vez:
   claro muestra la luna y en oscuro el sol, o sea, el modo al que se pasa; su nombre dice lo mismo
   («Modo oscuro», «Modo claro»), en el globo, en `aria-label` y en `aria-pressed`.
   - **En la computadora,** de 40 px, en el menú lateral, arriba, entre el logo y el botón de
-    minimizar el menú. Con el menú minimizado queda debajo del logo, encima del de minimizar. Con
-    el teclado, como el resto del marco: Alt 0 lleva al menú y la O lo toca. No lleva Alt O
-    directo porque varias pantallas usan la O («Otro día», «Es otro», la persona en Caja).
-  - **En el celular,** de 44 px, en la cabecera de cada pantalla, a la izquierda de los botones de
-    la pantalla y del «…». Cuando la cabecera se achica al desplazarse, el título chico no lo lleva:
-    se vuelve a ver arriba.
+    minimizar el menú. Con el menú minimizado queda debajo del logo, encima del de minimizar.
+    **Alt O lo toca desde cualquier lugar** de cualquier pantalla, también con el cursor en una
+    caja de texto; solo se lo gana un diálogo abierto que use la O («Volver al calculado», «Es
+    otro», en Vender). Las pantallas que usaban la O pasaron a otra letra: «Otro día» (Ventas del
+    día) y «Foto» (la ficha del producto), H; la persona en Caja y en Cierres, P; «Cambiar el
+    correo» (Usuarios), M. Con el marco del teclado también se llega con Alt 0 y la O del menú.
+  - **En el celular,** en la cabecera de **todas** las pantallas, a la izquierda de los botones de
+    la pantalla y del «…»: de 44 px en la cabecera grande y de 36 px en la chica que aparece al
+    desplazarse y en la de las fichas que entran desde la derecha (`FB.page`: la ficha de un
+    producto, la de stock y las demás). Lo pone el kit; ninguna pantalla lo agrega.
   - **En la entrada,** en un rincón, de 40 o 44 px, con Alt O en la computadora (ahí no choca con
     nada).
   - En los muestrarios del kit (`common/index.html`, `common/phone.html`), al lado del título.
@@ -329,14 +333,12 @@ ambiente y **el modo**. Cada pantalla suma los suyos debajo.
    - **Propuesta:** que la regla diga «los que tienen algo».
 7. **El contraste del turquesa:** letra blanca sobre `#1FC7D4` da cerca de 2:1. Resuelto: Carlos
    eligió la letra violeta oscura (`--on-action`), 8:1, en claro y en oscuro.
-8. **00 · R11.2, el sol y la luna con el teclado:** la regla pide operarlo «como el resto del
-   marco». En la computadora se llega con Alt 0 y la O del menú; un Alt O directo chocaría con
-   pantallas que ya usan la O.
-   - **Propuesta:** que la regla no pida una letra directa.
-9. **00 · R11.2, «en la cabecera de cada pantalla» del celular:** cuando se desplaza, la cabecera se
-   achica a solo el título y el botón queda arriba.
-   - **Propuesta:** que alcance con que esté en la cabecera grande; sumarlo a la chica la
-     recargaría.
+8. **00 · R11.2, Alt O en toda la aplicación:** se cumple, y obligó a sacar la O a cinco
+   pantallas (ver «El botón»). Las letras propias de una pantalla pierden una más.
+   - **Propuesta:** ninguna; queda anotado para quien sume teclas.
+9. **00 · R11.2, «en la cabecera de cada pantalla» del celular:** se cumple también en la cabecera
+   chica y en las fichas, con un botón de 36 px que suma un ícono arriba de todo.
+   - **Propuesta:** ninguna; si recarga, que alcance con la cabecera grande.
 
 ## Por capítulo
 

@@ -77,7 +77,7 @@
       (C.since === "unsent" ? '<div class="notice" style="margin-bottom:12px">' + FB.icon("cloud-off", "icon") + '<span class="grow"><b>El cierre de ' + C.dayLabel(C.START.day) + ", " + C.START.time + " (" + C.START.who + ") está «Sin mandar»</b></span>" + '<button class="help-q" data-help="Se hizo sin conexión y sale solo cuando vuelva. Lo esperado y la diferencia se ven al llegar." data-help-title="Sin mandar">?</button></div>' : "") +
       '<div class="cash' + (C.since === "old" || C.since === "unsent" || offNote ? " with-notice" : "") + '"><div class="cash-list"><div class="cash-list-head"><h3>' + (C.can("view") ? "Los movimientos" : "Retiros, gastos e ingresos") + "</h3>" +
       '<select class="select" id="f-type" data-key="T" aria-label="Tipo"><option value="">Todos los tipos</option>' + types.map(function (t) { return '<option value="' + t + '"' + (t === fType ? " selected" : "") + ">" + C.TYPES[t].plural + "</option>"; }).join("") + "</select>" +
-      '<select class="select" id="f-who" data-key="O" aria-label="Persona"><option value="">Todas las personas</option>' + people.map(function (p) { return "<option" + (p === fWho ? " selected" : "") + ">" + p + "</option>"; }).join("") + "</select></div>" +
+      '<select class="select" id="f-who" data-key="P" aria-label="Persona"><option value="">Todas las personas</option>' + people.map(function (p) { return "<option" + (p === fWho ? " selected" : "") + ">" + p + "</option>"; }).join("") + "</select></div>" +
       '<div class="cash-list-body">' + listBody() + "</div></div>" +
       '<div class="cash-side">' + sideHtml() + "</div></div>";
     FB.decorate(section);

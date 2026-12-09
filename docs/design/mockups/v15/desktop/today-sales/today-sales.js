@@ -67,7 +67,7 @@
     '<div class="toolbar">' +
     '  <label class="search" for="ts-q" data-search><i class="icon" data-icon="search"></i><input id="ts-q" data-key="B" placeholder="Buscá una venta" autocomplete="off" spellcheck="false"><span class="hint">↑ ↓</span></label>' +
     '  <span class="day-pill"><i class="icon-s" data-icon="calendar"></i><span data-day-label></span></span>' +
-    '  <button class="btn sm" data-act="day" data-key="O"><i class="icon-s" data-icon="history"></i>Otro día</button>' +
+    '  <button class="btn sm" data-act="day" data-key="H"><i class="icon-s" data-icon="history"></i>Otro día</button>' +
     '  <span class="spacer"></span><span class="asof" data-asof></span>' +
     '  <button class="btn sm" data-act="refresh" data-key="R"><i class="icon-s" data-icon="refresh-cw"></i>Actualizar</button>' +
     "</div>" +

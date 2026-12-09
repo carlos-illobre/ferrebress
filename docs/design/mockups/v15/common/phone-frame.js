@@ -309,7 +309,7 @@
     $$("[data-close]", el).forEach(function (b) { b.addEventListener("click", function () { api.close("cancel"); }); });
     if (dismissable) dragToClose(el, api);
     pushLayer(api);
-    paint(el);
+    paint(el); paintThemeButton();
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("is-in"); }); });
     return api;
   }
@@ -326,7 +326,7 @@
     o = o || {};
     var el = h('<section class="page" role="dialog" aria-modal="true"><div class="page-head"><div class="side"><button class="ph-back" data-close>' + icon("chevron-left", "icon-l") + "<span>" + esc(o.back || "Atrás") + '</span></button></div><div class="ttl">' + (o.title || "") + '</div><div class="side r"></div></div><div class="page-body"></div><div class="page-foot"></div></section>');
     var body = $(".page-body", el), foot = $(".page-foot", el);
-    if (o.right) $(".side.r", el).innerHTML = o.right;
+    $(".side.r", el).innerHTML = themeButton("sm") + (o.right || "");   // el sol y la luna, también en las fichas (00 · R11.2)
     if (typeof o.body === "string") body.innerHTML = o.body; else if (o.body) body.appendChild(o.body);
     if (o.foot) { if (typeof o.foot === "string") foot.innerHTML = o.foot; else foot.appendChild(o.foot); }
     layerRoot.appendChild(el);
@@ -449,7 +449,7 @@
     var section = h('<section class="screen"></section>');
     if (screenEl) { if (screenEl.className) section.className += " " + screenEl.className; while (screenEl.firstChild) section.appendChild(screenEl.firstChild); screenEl.remove(); }
     scroll.appendChild(section);
-    var compact = h('<div class="ph-compact">' + (back ? '<a href="#" class="back-mini" data-go="' + back[1] + '" data-how="pop" aria-label="Volver">' + icon("chevron-left", "icon-l") + "</a>" : "") + '<span class="ttl">' + title + "</span></div>");
+    var compact = h('<div class="ph-compact">' + (back ? '<a href="#" class="back-mini" data-go="' + back[1] + '" data-how="pop" aria-label="Volver">' + icon("chevron-left", "icon-l") + "</a>" : "") + '<span class="ttl">' + title + "</span>" + themeButton("sm") + "</div>");
     app.appendChild(compact);
     app.appendChild(scroll);
     var bar = h('<div class="ph-actionbar"></div>');
@@ -482,7 +482,7 @@
         go(first.id, "fade");
       });
     });
-    $(".theme-btn", head).addEventListener("click", function () { window.FBTheme.toggle(); });
+    document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".ph-device .theme-btn")) window.FBTheme.toggle(); });
     paintThemeButton();
     $('[data-status="link"]', head).addEventListener("click", openLink);
     $('[data-status="conn"]', head).addEventListener("click", openPending);
@@ -559,8 +559,8 @@
     try { sessionStorage.setItem("fb-ph-ink", JSON.stringify({ part: document.body.dataset.part, x: a.offsetLeft, w: a.offsetWidth })); } catch (e) { /* nada */ }
   }
   /* El sol y la luna (00 · R11.2): en la cabecera de cada pantalla, a la izquierda del «…»; 44 px de toque */
-  function themeButton() {
-    return '<button class="theme-btn" aria-pressed="false" aria-label="Modo oscuro"><span class="theme-ico sun">' + icon("sun", "icon") + '</span><span class="theme-ico moon">' + icon("moon", "icon") + "</span></button>";
+  function themeButton(size) {
+    return '<button class="theme-btn' + (size ? " " + size : "") + '" aria-pressed="false" aria-label="Modo oscuro"><span class="theme-ico sun">' + icon("sun", "icon") + '</span><span class="theme-ico moon">' + icon("moon", "icon") + "</span></button>";
   }
   function paintThemeButton() {
     var dark = window.FBTheme.get() === "dark", label = dark ? "Modo claro" : "Modo oscuro";

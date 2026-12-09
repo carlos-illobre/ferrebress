@@ -114,7 +114,7 @@
     var never = !p.last, off = p.status === "off", more = D.hasMoreThanViewer(p);
     var acts = [];
     if (D.viewerCan("managePeople") && !more) acts.push('<button class="btn sm btn-soft" data-act="rename" data-key="N">' + FB.icon("pencil", "icon-s") + "Cambiar el nombre</button>");
-    if (mayManage(p) && never) acts.push('<button class="btn sm btn-soft" data-act="email" data-key="O">' + FB.icon("mail", "icon-s") + "Cambiar el correo</button>");
+    if (mayManage(p) && never) acts.push('<button class="btn sm btn-soft" data-act="email" data-key="M">' + FB.icon("mail", "icon-s") + "Cambiar el correo</button>");
     if (mayManage(p) && never) acts.push('<button class="btn sm btn-soft" data-act="delete" data-key="X">' + FB.icon("trash-2", "icon-s") + "Borrar</button>");
     if (mayManage(p) && !off && !p.me && !soleSuper(p)) acts.push('<button class="btn sm btn-danger" data-act="deactivate" data-key="D">' + FB.icon("user-x", "icon-s") + "Dar de baja</button>");
     if (mayManage(p) && off) acts.push('<button class="btn sm btn-dark" data-act="reactivate" data-key="D">' + FB.icon("user-check", "icon-s") + "Dar de alta</button>");

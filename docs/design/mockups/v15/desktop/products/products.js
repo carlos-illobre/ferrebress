@@ -226,7 +226,7 @@
     var sub = FB.esc(p.brand) + (combo ? " · " + p.code : u ? " · " + FB.esc(u.e.code) + (costs ? " de " + FB.esc(CAT.SUP[u.e.sid].name) : "") : p.s && p.s[0] ? " · " + FB.esc(p.s[0].code) : "");
     h += '<div class="f-sec"><div class="f-head">' + photoTile(p) + "<div>" +
       '<h2 class="f-desc">' + FB.esc(p.desc) + '</h2><div class="f-sub">' + sub + "</div>" + (pills.length ? '<div class="f-pills">' + pills.join("") + "</div>" : "") +
-      (canData ? '<div class="f-photo-acts"><span class="quiet" data-act="photo-focus" data-key="O" style="align-self:center;cursor:pointer">Foto</span>' +
+      (canData ? '<div class="f-photo-acts"><span class="quiet" data-act="photo-focus" data-key="H" style="align-self:center;cursor:pointer">Foto</span>' +
         '<button class="btn sm btn-plain" data-act="photo-pick"' + (busyPhoto ? " disabled" : "") + '><i class="icon-s" data-icon="image"></i>Archivo</button>' +
         '<button class="btn sm btn-plain" data-act="photo-phone"' + (busyPhoto || FB.offline() || (S.req && S.req.pid === p.id) ? " disabled" : "") + '><i class="icon-s" data-icon="smartphone"></i>Celular</button>' +
         (hasPhoto(p) ? '<button class="btn sm btn-plain" data-act="photo-remove" data-key="Q"' + (busyPhoto ? " disabled" : "") + '><i class="icon-s" data-icon="trash-2"></i>Quitar</button>' : "") +
