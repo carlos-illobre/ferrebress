@@ -3,7 +3,7 @@
 Donde se ven las extensiones de Ferrebress y se instalan o se desinstalan en esta ferretería. Reglas
 completas en [rules.md](rules.md); las pantallas, en [screens.md](screens.md).
 
-**Estado:** reglas y pantallas escritas con las respuestas de Carlos; por aprobar (etapa 1).
+**Estado:** reglas aprobadas; falta su maqueta 1.5 (etapa 2).
 
 **Entrega:** núcleo: sin la tienda no se suma ninguna extensión.
 

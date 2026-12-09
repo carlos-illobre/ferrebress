@@ -4,7 +4,7 @@ Una IA de afuera, la de la persona, se conecta a Ferrebress por MCP (el protocol
 una IA use las funciones de otro sistema) y hace lo que la persona le pide. Reglas completas en
 [rules.md](rules.md); las pantallas, en [screens.md](screens.md).
 
-**Estado:** reglas y pantallas escritas con las respuestas de Carlos; por aprobar (etapa 1).
+**Estado:** reglas aprobadas; falta su maqueta 1.5 (etapa 2).
 
 **Entrega:** extensión «Conectar una IA». Se construye después del núcleo, primero solo para leer.
 
