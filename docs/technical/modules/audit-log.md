@@ -567,7 +567,8 @@ dispositivos, que va por el Wi-Fi. Es de la plataforma: no sabe de pantallas, so
 - **Dónde se ve:**
   - Debajo del selector, `useRate('audit-log.new')`. **Apagado dice 0 en el momento** (R4.12; revisión,
     T.5), aunque el tema se suelte a los 10 s.
-  - El total, en la tarjeta del vínculo de la computadora debajo de la luz y en un renglón de la pastilla
+  - El total, en la tarjeta de la conexión de la computadora, que se abre desde la luz del menú
+    (00 · R4.1), y en un renglón de la pastilla
     del celular (03 · R4.5, E45, E46), con `useRate()` desde `device-link`. Sin canal, a lo sumo en un
     minuto dice 0.
 - **Cómo se escribe:** «0,2 KB/min», con una decimal y la coma del castellano; sin nada, «0 KB/min».
@@ -680,7 +681,7 @@ del vínculo.
    el celular, sin recordarse ni espejarse; solo con hoy en las fechas; «3 nuevas» lejos de arriba; solo
    el ícono y la llave.
 6. **Los dos medidores** (R4.12; 03 · R4.5): KB por minuto sobre el último minuto, sin acumulado; el de
-   la pantalla debajo del selector y el de la aplicación en la tarjeta del vínculo y en la pastilla.
+   la pantalla debajo del selector y el de la aplicación en la tarjeta de la conexión y en la pastilla.
    **Cuentan solo lo que el servidor manda por su cuenta por los canales**, ningún pedido.
 7. **Lo que la pantalla pide sola no cuenta como uso de la sesión** (01 · R3.3): con «Actualizar solo»
    prendido y nadie tocando, la sesión vence a los 60 minutos igual.
@@ -707,7 +708,7 @@ del vínculo.
    vieja, `architecture.md` (`platform/storage/audit/`, `platform/device.ts`) y la línea del ADR-004
    sobre tipo y persona como texto.
 8. **El medidor** (T118): `platform/meter.ts`, `useRate`, la cuenta en `sse.ts` por tema y el total en
-   la tarjeta y la pastilla del vínculo, con sus pruebas. No depende de nada.
+   la tarjeta de la conexión y la pastilla del vínculo, con sus pruebas. No depende de nada.
 9. **Los permisos fuera de un pedido** (T118): `permissions.of(userId)`, la nueva mirada del canal
    después de todo lo que corre al confirmar, el código del rechazo en `channel.ts` y la prueba de temas cerrados por defecto.
    No depende de nada.

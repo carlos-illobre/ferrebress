@@ -1135,13 +1135,13 @@ sigue sin internet (R3.4, E20) con la última confirmación (§ 7.1).
 Desde la maqueta aprobada, `docs/design/mockups/device-link-indicator/final/` (`changes.md` dice cada
 pieza). Las clases pasan al CSS con el nombre de la pieza; los tokens, de `styles/`.
 
-**Lo que gasta la aplicación** (R4.5, E45, E46): la tarjeta de la computadora, debajo de la luz, y la
-pastilla del celular, en un renglón debajo del estado, muestran `useRate()` del medidor de la plataforma
+**Lo que gasta la aplicación** (R4.5, E45, E46): la tarjeta de la conexión de la computadora, que se
+abre desde la luz del menú (00 · R4.1), y la pastilla del celular, en un renglón debajo del estado, muestran `useRate()` del medidor de la plataforma
 (diseño de 05, § 8.1), con la maqueta final de Quién hizo qué (`mockups/users-who-did-what/final/`).
 
 | Pieza | Dónde | Qué hace |
 |---|---|---|
-| `screens/Indicator/` | En el lugar de la luz de conexión: al pie del lateral de la computadora y, en el celular, debajo del título | El punto y el texto del estado (§ 8.1); Alt L abre el detalle. En la computadora, una sola tarjeta (`link-box`) con la luz de conexión siempre debajo; en el celular, la luz aparece al lado solo sin conexión. Viene en el arranque (unos 2 KB) |
+| `screens/Indicator/` | En la computadora, dentro de la tarjeta de la conexión (`link-box`), que se abre desde la luz al pie del lateral; en el celular, debajo del título, en el lugar de la luz | El punto y el texto del estado (§ 8.1); Alt L abre el detalle. En la computadora, en el menú queda solo la luz: la tarjeta, con el estado de la luz, el indicador y el medidor, se abre al tocarla o sola mientras la conexión tiene algo pendiente o el vínculo se cayó (R4.6); en el celular, la luz aparece al lado solo sin conexión. Viene en el arranque (unos 2 KB) |
 | `screens/Detail/` | Flota al lado del lateral; en el celular, una hoja | La frase del estado (o «No se pudo»), la ruta con la latencia, la tira, los datos y los botones de R4.2 (Alt D, R, P, V, X, C). La tira del día marca como mucho cuatro horas y ninguna en el último sexto, donde va «Ahora» |
 | `screens/Code/` | Solo la computadora | El QR de `/pair#…`; Alt O vuelve. Dibuja con `platform/camera/qr-draw.ts`. Al leerse, el tilde y, después, el detalle se cierra (pedido de Carlos) |
 | `screens/Read/` | Solo el celular | La cámara para leer el código, «Este celular está vinculado a Chrome en Windows. ¿Reemplazar?» (R1.4) y los avisos: «Este código es de otra cuenta», «Este código venció», «Para vincular hace falta internet…» (E36), «No se pudo vincular. Probá de nuevo en un momento» (un error que no es ninguno de esos) |
@@ -1172,8 +1172,14 @@ pastilla del celular, en un renglón debajo del estado, muestran `useRate()` del
 - Lo que se baja aparte (WebRTC, espejo y detalle): todo junto, enseguida después del arranque, en la
   misma pieza que el vínculo (`start.ts`). Un detalle bajado aparte desde el marco partía el arranque
   en tres archivos y costaba 2,6 KB más comprimido (gzip comprime peor cada pedazo).
-- **El marco no conoce el vínculo:** recibe `link` con sus tres piezas (el indicador del lateral, el del
-  título del celular y lo que abren) y las pone en su lugar. En el celular, `PhoneLight`, debajo del
+- **El marco no conoce el vínculo:** recibe `link` con sus tres piezas (el indicador de la tarjeta de la
+  conexión, el del título del celular y lo que abren) y las pone en su lugar.
+- **El vínculo caído abre la tarjeta** (R4.6, E70): `link` le da además al marco una marca, `wantsCard`.
+  Se prende cuando la máquina (§ 8.1) pasa a «Desconectado» o «Esperando al celular» y en esta sesión ya
+  estuvo en «Directo» o «Por el servidor» (un recuerdo en memoria, que empieza en falso al entrar), y se
+  apaga al volver a uno de esos dos. El marco abre la tarjeta si la pide el vínculo o la conexión tiene
+  algo pendiente, y la cierra cuando ninguno la pide. No consulta nada: sale de los cambios de estado
+  que ya tiene la máquina. En el celular, `PhoneLight`, debajo del
   título de cada pantalla, le pasa al indicador la luz de conexión: el indicador la pone a su lado sin
   conexión, o en su lugar si no tiene nada que mostrar (00 · R4.1). Mientras el vínculo se baja, el
   indicador muestra lo que dijo `/api/start`, así no aparece de golpe.

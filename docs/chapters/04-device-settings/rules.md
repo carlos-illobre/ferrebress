@@ -15,6 +15,9 @@ otros dispositivos, cortar mi propio celular perdido y el nombre del dispositivo
 - **El formato de la fecha no se elige:** en el país todos los dispositivos la muestran igual (día,
   mes y año) y la opción cambiaría poco. Cada pantalla la muestra en el orden día, mes y año, larga
   o corta según el lugar, y dice «hoy» y «ayer» donde le sirve.
+- **El modo claro u oscuro** no es una preferencia de Configuración: es del dispositivo, no de la
+  persona, y se cambia con el sol y la luna siempre a la vista (00 · R11). «Volver a como viene» no
+  lo toca.
 - **Cuánto guarda el dispositivo** se muestra solo con «Trabajar sin conexión» prendida (R5.6): sin
   la opción, el dispositivo no guarda nada del negocio (15 · R4.5).
 

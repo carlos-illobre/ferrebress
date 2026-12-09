@@ -1,8 +1,8 @@
 # 00 · La aplicación: reglas
 
 Lo que vale para toda la aplicación, sea cual sea el módulo: el marco y el menú, el teclado, los
-textos, la conexión, la versión nueva, el manual, las esperas, los formatos, los errores y el
-ambiente de pruebas.
+textos, la conexión, la versión nueva, el manual, las esperas, los formatos, los errores, el
+ambiente de pruebas y el modo claro y el oscuro.
 
 **Estado:** aprobado.
 
@@ -175,8 +175,10 @@ pantalla.
   fija Administración, y dice que hay que buscar internet (15 · R10.3). En la computadora, en el menú
   se ve solo la luz, con el color de su estado; la tarjeta con el detalle (el estado en palabras, el
   indicador del vínculo con el celular, 03 · R4.1, y lo que gasta la aplicación, 03 · R4.5) aparece
-  al tocarla, y sola mientras hay algo pendiente: sin conexión, algo por enviar, enviando o la luz
-  en rojo. Con todo enviado, la tarjeta se vuelve a cerrar. En el celular va
+  al tocarla, y sola mientras hay algo pendiente: sin conexión, algo por enviar, enviando, la luz
+  en rojo o el vínculo con el celular caído después de haberse usado en la sesión (03 · R4.6). Cuando
+  ya no queda nada de eso (todo enviado y el vínculo de vuelta), la tarjeta se vuelve a cerrar sola.
+  En el celular va
   en la cabecera de cada pantalla (sin el logotipo ni la persona: la persona y «Salir» están en
   Más), al lado del indicador del vínculo, y
   **solo cuando no está todo en línea**: con todo enviado, ahí se ve solo el indicador del vínculo. Sin
@@ -315,6 +317,34 @@ pantalla.
   y el cartel «Ambiente de prueba · nada de esto es real». Producción no tiene nada de eso.
 - **R10.2** La cinta y el cartel no siguen el lenguaje visual: son iguales sea cual sea el diseño de
   las pantallas.
+
+## 11. El modo claro y el modo oscuro
+
+- **R11.1** **La aplicación tiene un modo claro y un modo oscuro,** en la computadora y en el
+  celular, con la misma funcionalidad, la misma disposición y los mismos textos: cambia solo el
+  color.
+- **R11.2** **Se cambia con un botón de sol y luna, siempre a la vista:** en la computadora, en el
+  menú lateral, también con el menú minimizado (R1.6); en el celular, en la cabecera de cada
+  pantalla; en la entrada (01 · R7.3), en un rincón. Un toque pasa al otro modo. Su nombre dice a
+  qué modo lleva, al pasar el mouse o al llegar con la marca, y en la computadora se opera con el
+  teclado como el resto del marco (R2).
+- **R11.3** **Arranca como esté el dispositivo:** con el sistema en oscuro, oscuro; en claro, claro.
+  Mientras nadie tocó el botón en ese dispositivo, sigue lo que diga el sistema.
+- **R11.4** **Una vez que se lo toca, el dispositivo recuerda la elección,** y lo que diga el sistema
+  ya no la cambia. Es del dispositivo, no de la persona: vale para cualquiera que entre en él y
+  también en la entrada, antes de saber quién es, y no cambia otro dispositivo de la misma persona.
+  Se guarda en el dispositivo: no pasa por el servidor, no va a Quién hizo qué y no se espeja al
+  dispositivo vinculado (03 · R6). Por eso no está en Configuración, que guarda lo de cada persona
+  (04 · R1.3). Si el dispositivo no puede guardarla (una ventana privada, los datos bloqueados),
+  vale mientras la aplicación esté abierta, sin error.
+- **R11.5** **Cambiar de modo es una transición suave:** la pantalla pasa de un modo al otro con un
+  fundido, sin recargar y sin perder lo que se estaba haciendo. Con las animaciones apagadas o el
+  sistema pidiendo no animar, cambia en el acto (04 · R2.2, R2.3).
+- **R11.6** **Todo lo que tiene color tiene su versión oscura, con el mismo significado:** los medios
+  de pago, las señales (lo urgente, el error, lo que salió bien, la luz de conexión, el indicador del
+  vínculo) y la acción principal (R1.12) se reconocen igual en los dos modos y se distinguen entre
+  sí, y todo texto se lee igual de bien. La cinta y el cartel del ambiente de pruebas son iguales en
+  los dos modos (R10.2).
 
 ## Escenarios
 
@@ -550,6 +580,32 @@ pantalla.
   la cinta de obra amarilla y negra fija y el cartel «Ambiente de prueba · nada de esto es real».
 - **E52** **Dado** producción, **cuando** se abre cualquier pantalla, **entonces** no hay cinta ni
   cartel.
+
+### El modo claro y el modo oscuro
+
+- **E69** **Dado** un dispositivo con el sistema en oscuro y en el que nunca se tocó el sol y la luna,
+  **cuando** se abre la aplicación, en la entrada o ya adentro, **entonces** está en modo oscuro; con
+  el sistema en claro, en modo claro.
+- **E70** **Dado** la computadora en modo claro, con una venta a medio cargar, **cuando** se toca el
+  sol y la luna del menú lateral, **entonces** la pantalla pasa al modo oscuro con un fundido, sin
+  recargar, la venta sigue igual y no se pide nada al servidor.
+- **E71** **Dado** cualquier pantalla, **cuando** se la mira, **entonces** el sol y la luna está a la
+  vista: en la computadora, en el menú lateral, también minimizado; en el celular, en la cabecera; en
+  la entrada, en un rincón.
+- **E72** **Dado** un dispositivo con el sistema en oscuro en el que se eligió el modo claro,
+  **cuando** se cierra la aplicación y se la vuelve a abrir, **entonces** arranca en claro; **y
+  cuando** la persona sale y entra otra en ese dispositivo, sigue en claro, también en la entrada.
+- **E73** **Dado** la computadora y el celular vinculados, en espejo y los dos en claro, **cuando** se
+  pasa la computadora a oscuro, **entonces** el celular sigue en claro.
+- **E74** **Dado** las animaciones apagadas, o el sistema pidiendo no animar, **cuando** se toca el sol
+  y la luna, **entonces** el modo cambia en el acto, sin fundido.
+- **E75** **Dado** Cobrar con los cuatro medios de pago, un aviso urgente, un error y la acción
+  principal, **cuando** se pasa al modo oscuro, **entonces** cada medio de pago, cada señal y la
+  acción principal se reconocen como en claro y se distinguen entre sí, y todos los textos se leen.
+- **E76** **Dado** el ambiente de pruebas en modo oscuro, **cuando** se abre cualquier pantalla,
+  **entonces** la cinta de obra y el cartel son iguales que en claro.
+- **E77** **Dado** una ventana privada, **cuando** se toca el sol y la luna, **entonces** el modo
+  cambia y vale mientras la aplicación siga abierta, sin ningún error.
 
 ### Seguridad
 

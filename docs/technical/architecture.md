@@ -154,7 +154,11 @@ Y en cada vista (`views/<view>/<module>/`):
 | `<Screen>.css` | Su estilo, para el celular y la computadora, con media queries (ADR-002) |
 | `index.ts` | La carga diferida de las pantallas del módulo en esa vista |
 
-Una vista usa solo los tokens de sus `styles/` y las piezas de sus `ui/`. Lo que cualquier vista
+Una vista usa solo los tokens de sus `styles/` y las piezas de sus `ui/`. **El modo claro y el oscuro**
+(00 · R11) son el mismo juego de variables de color con un valor por modo: las piezas y las pantallas
+usan solo la variable, y el modo lo pone una marca en la raíz del documento, fijada antes de dibujar
+para que no parpadee al abrir. La elección se guarda en el dispositivo (`localStorage`, sin persona,
+sin servidor y sin espejo); sin elección, manda `prefers-color-scheme`. Lo que cualquier vista
 tiene que cumplir (el teclado, lo privado, los avisos, los textos, la accesibilidad) está en
 `platform/view/` (ADR-019, «El contrato de la vista»). Cada módulo se baja recién cuando se abre
 (`platform/lazy.ts`). Lo que repiten varios modelos está una sola vez en `platform/`: si la pantalla

@@ -179,6 +179,9 @@ enviar es «Salir» (R5.2).
 - **R7.2** La entrada de la computadora tiene «Ver el manual», debajo de lo que hace Ferrebress (en
   el celular, el manual se abre desde Más), y abre el manual sin haber entrado (00 · R6.1). Sin
   conexión se pone gris (00 · R4.4).
+- **R7.3** En un rincón tiene el botón de sol y luna, y la entrada también tiene su modo claro y su
+  modo oscuro, como toda la aplicación (00 · R11). Antes de saber quién es, vale lo del dispositivo:
+  lo último que se eligió en él o, si nunca se eligió, lo que diga el sistema.
 
 ## Escenarios
 

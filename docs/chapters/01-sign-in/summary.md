@@ -19,7 +19,7 @@ Entrar, salir y el marco vacío al que se llega. Reglas completas en [rules.md](
 - **Salir:** en la tarjeta de la persona (computadora) o en Más (celular), con o sin conexión (R5).
 - **Al entrar:** el marco vacío, con todo en «Pronto» en pruebas (R6).
 - **La entrada:** la de su maqueta aprobada, una sola pantalla para los dos, con Google también en el
-  celular (R7).
+  celular, y el sol y la luna en un rincón, con el modo del dispositivo (R7).
 
 ## Lo que falta decidir
 

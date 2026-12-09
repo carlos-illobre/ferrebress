@@ -148,6 +148,12 @@ quita, el resto sigue andando igual.
   acumulado: es un medidor. Sin ningún canal abierto, dice 0. No depende de ningún selector de una
   pantalla. Es aproximado: la aplicación suma lo que recibe más lo que agregan la conexión y el
   cifrado; lo que diga la compañía de teléfono puede no coincidir exactamente.
+- **R4.6** **Si el vínculo se cae, la computadora lo muestra sola.** Cuando el vínculo, que en esta
+  sesión ya estuvo en uso («Directo» o «Por el servidor»), pasa a «Desconectado» o a «Esperando al
+  celular», la tarjeta de la conexión aparece sola en el menú, con el indicador en ese estado
+  (00 · R4.1): así quien atiende se entera sin buscarlo. Se cierra sola cuando el vínculo vuelve a
+  «Directo» o «Por el servidor», salvo que la conexión tenga algo pendiente. Un vínculo que no se usó
+  en la sesión (sin vincular, o vinculado sin haberse encontrado desde que se entró) no la abre.
 
 ## 5. Desconectar, reconectar y desvincular
 
@@ -386,6 +392,12 @@ quita, el resto sigue andando igual.
 - **E26b** **Dado** dos dispositivos que hoy estuvieron 2 horas directo y 10 minutos por el servidor,
   **cuando** se toca el indicador, **entonces** la tira muestra esos tramos con sus colores y dice «Hoy
   juntos 2 h 10 min · 92 % directo»; **y** el servidor no recibió nada de eso.
+- **E70** **Dado** la computadora y el celular en «Directo», con la tarjeta de la conexión cerrada,
+  **cuando** el celular cierra la aplicación y la computadora pasa a «Esperando al celular»,
+  **entonces** la tarjeta aparece sola en el menú con el indicador en ese estado; **y cuando** el
+  celular vuelve y el vínculo pasa a «Directo», se cierra sola y queda solo la luz. **Dado** en
+  cambio una computadora vinculada que desde que se entró nunca se encontró con el celular,
+  **cuando** dice «Esperando al celular», **entonces** la tarjeta no se abre sola.
 
 ### Desconectar, reconectar y desvincular
 

@@ -29,7 +29,8 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
   al lado de lo que explica (larga en la computadora, resumida en el celular); lo que una regla
   obliga a mostrar (aviso, error, estado, bloqueo) se ve siempre, corto (R3).
 - **Conexión:** una luz con tres estados y el detalle de lo pendiente (en la computadora, en el menú
-  solo la luz, y su tarjeta al tocarla o mientras hay algo pendiente; en el celular, solo cuando no
+  solo la luz, y su tarjeta al tocarla, mientras hay algo pendiente o con el vínculo caído después de
+  usarlo; en el celular, solo cuando no
   está todo en línea), en rojo si algo lleva
   demasiado sin mandarse; sin conexión, lo que no anda se pone gris (se lee, no se toca) y solo deja
   salir y avisar; sin consultas propias (R4).
@@ -46,6 +47,10 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 - **Si algo falla:** «Algo salió mal» con un botón para avisarlo, con la captura tapada y los últimos
   pasos; el aviso va a Mejoras y errores (12) y, sin mandar, no se borra al salir (R9).
 - **Ambiente de pruebas:** cinta de obra amarilla y negra fija y cartel (R10).
+- **Modo claro y oscuro:** un botón de sol y luna siempre a la vista (menú lateral en la computadora,
+  cabecera en el celular, un rincón en la entrada); arranca como el dispositivo y, una vez tocado, el
+  dispositivo recuerda la elección (no la persona, no se espeja); el cambio es un fundido, en el acto
+  sin animaciones; cada color tiene su versión oscura con el mismo significado (R11).
 
 ## Lo que falta decidir
 

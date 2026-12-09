@@ -3,7 +3,7 @@
 El lenguaje visual oficial de Ferrebress: la paleta, la letra, los íconos, las piezas, el
 movimiento y el marco que toma por defecto cualquier pantalla nueva o rediseñada, en la
 computadora y en el celular. Solo cambia si el director de arte propone algo superador y Carlos lo
-elige; en ese caso se cambia acá, con el número de la decisión.
+elige; en ese caso se cambia acá, en el mismo commit que explica por qué.
 
 En [common/](common/): `common.css` (las variables y las piezas, la fuente de verdad de los
 valores), `icons.js` y `icons/`, las fuentes, las fotos de producto, `sample.png` (todo aplicado),
@@ -19,7 +19,11 @@ Guía corta para quien diseñe cualquier pantalla. Mirá primero `sample.png` (t
 partí de `desktop-frame.html` o `phone-frame.html`.
 
 **La idea en una línea:** papel cálido y tarjetas blancas; pino dice «dónde estoy», naranja dice
-«esto es lo que sigue»; ámbar, rojo y verde son señales chicas, nunca fondos.
+«esto es lo que sigue»; ámbar, rojo y verde son señales chicas, nunca fondos. En modo oscuro, lo
+mismo con su versión oscura: cada color sigue diciendo lo mismo.
+
+Hay un modo claro y un modo oscuro (00 · R11). Los valores de esta guía son los del claro; cada uno
+tiene su versión oscura con el mismo nombre (abajo, «Modo claro y modo oscuro»).
 
 ## Cómo enlazarlo
 
@@ -44,9 +48,9 @@ en el que se escribe). Las piezas: `.btn` es `.button` (`-accion` `-action`, `-o
 
 ## Paleta (cada color tiene un trabajo)
 
-| Uso | Variable | Valor | Cuándo |
+| Uso | Variable | Valor (claro) | Cuándo |
 |---|---|---|---|
-| Fondo de la app | `--fondo` | #F4F2EC | Siempre. Nunca un fondo de color ni oscuro de base |
+| Fondo de la app | `--fondo` | #F4F2EC | Siempre, con el valor de cada modo. Nunca un fondo de color |
 | Rellenos | `--hundido` / `--hundido-2` | #ECE9E1 / #E3DFD5 | Azulejo de la foto, segmentos, campo de solo lectura |
 | Tarjetas | `--superficie` | #FFFFFF | Tarjetas, renglones, hojas, campos |
 | Bordes | `--borde` / `--borde-fuerte` | #E6E2D8 / #CEC8BA | Tarjeta / campo y botón común |
@@ -62,6 +66,22 @@ Reglas: el color fuerte va en piezas chicas (pastilla, insignia, un botón, el n
 Texto sobre un `-suave` va en su `-texto`. Una pantalla, un panel o un fondo nunca llevan color
 propio. Lo oscuro (pino lleno o negro) solo cuando la tarea lo pide: la cámara, una tostada, el
 botón de escanear.
+
+## Modo claro y modo oscuro
+
+- **Una sola paleta con dos valores:** cada variable de color tiene su valor claro y su valor oscuro,
+  con el mismo nombre, en `common.css` (y en los `styles/` de la aplicación). Una pantalla nunca
+  pregunta en qué modo está: usa `var(--nombre)` y le sirve para los dos. Un color suelto no cambia
+  de modo; por eso no se escriben.
+- **El mismo significado en los dos:** pino sigue siendo «dónde estoy», naranja la acción principal,
+  ámbar, rojo y verde las señales, y cada medio de pago su color. En oscuro se reconocen igual, se
+  distinguen entre sí y el texto sobre un `-suave` se sigue leyendo en su `-texto`. Las reglas de la
+  paleta (color fuerte en piezas chicas, ninguna pantalla ni panel con color propio) valen igual.
+- **El logotipo** va con `logo-on-dark.png` sobre los fondos oscuros; las fotos de producto, sobre su
+  azulejo `--hundido` de cada modo. La cinta y el cartel del ambiente de pruebas no cambian.
+- **El botón de sol y luna** está siempre a la vista: al pie del lateral en la computadora (también
+  minimizado), en la cabecera del celular y en un rincón de la entrada. Los valores oscuros se fijan
+  con la maqueta del modo oscuro (00 · pantallas, «El modo oscuro»).
 
 ## Tipografía
 
@@ -144,6 +164,9 @@ Curvas y tiempos en variables: `--curva` (entra), `--curva-salida`, `--rebote` (
 `--t-micro` 120 ms (apretar), `--t` 200 ms (aparecer), `--t-nav` 320 ms (pantallas y hojas).
 Solo `transform` y `opacity`. Con «reducir movimiento» o Animaciones apagadas, nada se mueve.
 
+- Cambiar de modo: la pantalla de un modo se funde en la del otro (`--t-nav`), sin mover nada de
+  lugar; sin animaciones, en el acto (00 · R11.5).
+
 - Apretar: el botón baja a 97 % y vuelve (120 ms).
 - Algo nuevo en una lista: entra desde 8 px abajo con fundido y rebote corto; su borde se pinta
   de `--logro` 1 s y se apaga. En el celular, vibra 10 ms.
@@ -174,12 +197,13 @@ Entrar va fuera del marco, a pantalla completa. Cada parte abre en su primera pe
   seis partes (44 px, ícono + nombre), a 21 px del logotipo. La elegida va con fondo
   `--pino-suave`, bordes redondeados y el nombre y el ícono en `--pino`, sin raya; los números del menú son los de
   00 · R1.9, y Vender no lleva ninguno.
-- Al pie del lateral: la luz de conexión, sola, con el color de su estado, y la persona. Al tocar
-  la luz, o sola mientras hay algo pendiente (sin conexión, por enviar, enviando, en rojo), se abre
+- Al pie del lateral: el sol y la luna, la luz de conexión, sola, con el color de su estado, y la
+  persona. Al tocar la luz, o sola mientras hay algo pendiente (sin conexión, por enviar, enviando,
+  en rojo) o el vínculo con el celular se cayó después de usarlo (03 · R4.6), se abre
   su tarjeta: la conexión en palabras («En línea · todo enviado» / ámbar «Sin conexión · 2 por
   enviar»), el espejo con el celular (`.vinculo`, verde si están juntos) y lo que gasta la
   aplicación (00 · R4.1).
-- Se minimiza a 64 px de íconos con su botón (I, con la marca en el menú: 00 · R2.13): queda la F, los íconos, la luz como un punto y
+- Se minimiza a 64 px de íconos con su botón (I, con la marca en el menú: 00 · R2.13): queda la F, los íconos, el sol y la luna, la luz como un punto y
   la persona como sus iniciales, centrados en la columna. La maqueta de referencia es
   `mockups/app-frame/final/`.
 - Contenido: cabecera (título 28 + acciones a la derecha, la principal en naranja) y debajo las
@@ -188,7 +212,8 @@ Entrar va fuera del marco, a pantalla completa. Cada parte abre en su primera pe
 
 **Celular (390 × 844)** — `phone-frame.html`
 - Arriba: título grande (28), a la derecha el botón del espejo (`.btn-vinculo`: verde «En
-  espejo», gris «Desconectado», contorno «Vincular»); debajo, una línea con la conexión.
+  espejo», gris «Desconectado», contorno «Vincular») y el sol y la luna; debajo, una línea con la
+  conexión.
 - Pestañas como segmentos de 44 px (`.celu-pestanas`).
 - La acción principal, fija abajo en `.barra-accion` (blanca translúcida), justo arriba del menú.
 - Menú de abajo (`.nav-inferior`, 76 px): las cinco partes del celular (00 · R1.1), con el ícono y
