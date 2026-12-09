@@ -176,7 +176,7 @@ tres ajustes de las listas (06 · R8) y la pantalla de anomalías (06 · R9).
 
 ## 6. El chat con la IA
 
-**Maqueta:** las pantallas 6 a 10 se diseñan en la etapa 2.
+**Maqueta:** la de la versión 1.5, como las demás pantallas de este capítulo; dónde vive cada una, en el [inventario de la versión 1.5](../../design/mockups/v15/screens.md).
 
 Se abre dentro de «Subir una lista» (pantalla 2) cuando la IA pregunta, y desde «Ver qué cambia»
 (pantalla 3) de una lista leída por un lector generado, sin salir de ellas (R10.7, R10.9).

@@ -1,287 +1,305 @@
 # Lenguaje visual «Mostrador»
 
-El lenguaje visual oficial de Ferrebress: las paletas, la letra, los íconos, las piezas, el
-movimiento y el marco que toma por defecto cualquier pantalla nueva o rediseñada, en la
-computadora y en el celular. Solo cambia si el director de arte propone algo superador y Carlos lo
-elige; en ese caso se cambia acá, en el mismo commit que explica por qué.
+El lenguaje visual oficial de Ferrebress: la paleta, la letra, la forma, los íconos, las piezas, el
+movimiento y el marco que toma cualquier pantalla, en la computadora y en el celular. Es el de la
+maqueta final, la versión 1.5: el estilo de PancakeSwap llevado a una ferretería, minimalista,
+redondeado y amable. Es la guía que sigue el código. Solo cambia si Carlos elige otra cosa; en ese
+caso se cambia acá, en el mismo commit que explica por qué.
 
-En [common/](common/): `common.css` (las variables y las piezas; los valores de cada paleta, en las notas
-de diseño de abajo), `icons.js` y `icons/`, las fuentes, las fotos de producto, `sample.png` (todo aplicado),
-`desktop-frame.html` / `phone-frame.html` (el marco de la aplicación) y `brand/`, el único juego
-del logotipo para todas las pantallas: `logo-on-light.png` (sobre fondo claro),
-`logo-on-dark.png` (sobre fondo oscuro), con «errebress» pegado a la F para que se lea como una
-sola palabra, e `isotype.svg` (la F sola, para el menú minimizado y el centro del QR). Es el
-logo de la marca y no cambia con la paleta; las propuestas que no se eligieron están en
-[`mockups/v15/logo/`](mockups/v15/logo/index.html), con lo que se pidió de un logo en las
-[notas de la versión 1.5](mockups/v15/design-notes.md).
+Este documento dice las reglas y los valores que importan. Lo demás está en dos lugares, que mandan
+en el detalle:
 
-El ambiente de pruebas se distingue con una cinta de obra amarilla y negra y un cartel (00 · R10.2), que no siguen este lenguaje y
-solo aparecen en pruebas.
+- **El kit** ([`mockups/v15/common/`](mockups/v15/common/)): los valores reales de cada variable
+  y cada pieza armada. Sus muestrarios: [`index.html`](mockups/v15/common/index.html)
+  (computadora) y [`phone.html`](mockups/v15/common/phone.html) (celular).
+- **Las notas de diseño** ([`mockups/v15/design-notes.md`](mockups/v15/design-notes.md)): el porqué
+  de cada valor, el contraste medido de cada paleta y cómo se usa cada pieza.
 
-Guía corta para quien diseñe cualquier pantalla. Mirá primero `sample.png` (todo esto aplicado) y
-partí de `desktop-frame.html` o `phone-frame.html`.
+## La idea
 
-**La idea en una línea:** un fondo suave y tarjetas blancas; `--pino` dice «dónde estoy», `--accion`
-dice «esto es lo que sigue»; las señales (aviso, mal, bien) son chicas, nunca fondos. Cada color
-tiene un trabajo, y lo sigue haciendo en cualquier paleta y en cualquier modo.
+**Cada pantalla destaca su tarea; lo complementario va chico o detrás de un «?».** En Vender, la
+lista y «Cobrar»; en Catálogo, la búsqueda y el producto encontrado. Lo demás va más chico, en el
+color secundario, detrás de una ayuda «?», en un desplegable cerrado o en el «…» de la pantalla.
 
-Hay **cuatro paletas** (Lavanda, la de arranque; Arcilla, Acero y Bosque), que la persona elige en
-Configuración (04 · R11), y cada una tiene su **modo claro** y su **modo oscuro** (00 · R11). Las
-paletas cambian solo los colores: la letra, los íconos, las piezas, los espacios, el relieve y el
-movimiento de esta guía son los mismos con las cuatro. Los valores de cada paleta en cada modo están
-en las [notas de diseño de la 1.5](mockups/v15/design-notes.md) («Paleta» para Lavanda y «Las
-paletas en prueba» para las otras tres).
+- Un fondo suave y tarjetas blancas, con radios grandes y casi sin sombra.
+- **Un solo color fuerte por pantalla:** la acción (`--action`) es la única acción principal
+  («Cobrar», «Guardar»). Si hay otra, va en contorno violeta o en un botón suave.
+- El secundario (`--pine`) dice «dónde estoy» y «esto se toca»: lo elegido, los enlaces, el foco.
+- Las señales (bien, atención, mal) son chicas y siempre con texto o ícono, nunca un fondo.
+- Una pantalla, un panel o un fondo nunca llevan color propio.
 
-## Cómo enlazarlo
+**A la vista, lo justo** (00 · R3). Los textos son mínimos en los dos dispositivos. Lo que explica un
+campo o por qué algo está ahí va en la ayuda «?», al lado de lo que explica, nunca como un párrafo
+fijo debajo. Lo que una regla obliga a mostrar siempre (un aviso, un error, un estado, un bloqueo y
+su motivo) se ve sin tocar nada, en una línea, y su porqué va en su «?». Una lista vacía muestra su
+título y la acción; el pie de una lista dice solo cuántas hay, chico y apagado. «opcional» no se
+escribe: el error de lo obligatorio lo dice. Las teclas se ven con Alt y en la ayuda, nunca en una
+fila fija al pie (00 · R2.8, R2.9).
 
-```html
-<link rel="stylesheet" href="../../../../common/common.css">   <!-- variables, piezas, marco y la fuente -->
-<script src="../../../../common/icons.js"></script>           <!-- <i class="i" data-i="scan-barcode"></i> -->
-<img src="../../../../common/photos/hammer.webp">              <!-- fotos de producto ya recortadas -->
-```
+## Nombres
 
-Las rutas son desde una maqueta en `docs/design/mockups/<pantalla>/<dispositivo>/<versión>/index.html`.
-No copies colores sueltos: usá siempre `var(--nombre)`.
+Las variables del kit tienen los nombres que usa el código (`--background`, `--surface`, `--pine`,
+`--action`, `--s4`, `--radius`, `--time`…): se copian tal cual. `--pine` se llama así por la versión
+1, aunque hoy es violeta en Lavanda. Ninguna pantalla escribe un color suelto: siempre `var(--nombre)`,
+y un halo o una sombra que sale de un color se escribe con `color-mix()` sobre su variable (el halo
+de lo marcado, `--pine` al 14 %), así sigue a cualquier paleta y modo.
 
-**En la aplicación** las variables y las piezas tienen su nombre en inglés, como todo el código, y
-los valores son los mismos: `--fondo` es `--background`, `--hundido` `--sunken`, `--superficie`
-`--surface`, `--borde` `--border` (`-fuerte` es `-strong`), `--tinta` `--ink`, `--texto-2` `--text-2`,
-`--pino` `--pine`, `--accion` `--action`, `--urgente` `--urgent`, `--logro` `--success` (`-suave` es
-`-soft` y `-texto` es `-text`), `--e1`… `--s1`…, `--r` `--radius`, `--sombra-1` `--shadow-1`, `--curva`
-`--ease` y `--t` `--time`. La aplicación suma `--on-dark` (el texto sobre un fondo oscuro o de
-color), `--radius-round` (pastillas y círculos), `--ring` y `--ring-error` (el anillo de un campo
-en el que se escribe). Las piezas: `.btn` es `.button` (`-accion` `-action`, `-oscuro` `-dark`,
-`-fantasma` `-plain`), `.i` es `.icon`, la hoja es `.sheet` y la tarjeta blanca, `.surface`.
+Las clases del kit (`.btn-primary`, `.pill`, `.chip`…) son de la maqueta; en el código cada pieza
+es un componente propio, con el nombre de la pieza, que usa estas variables.
 
 ## Paleta (cada color tiene un trabajo)
 
-Lo que sigue es el trabajo de cada variable, igual en las cuatro paletas; sus valores, en las [notas
-de diseño](mockups/v15/design-notes.md).
+Lavanda, la paleta de arranque, en [`palette.css`](mockups/v15/common/palette.css) (claro) y
+[`theme-dark.css`](mockups/v15/common/theme-dark.css) (oscuro). El trabajo de cada variable es el
+mismo en las cuatro paletas y en los dos modos.
 
-| Uso | Variable | Cuándo |
-|---|---|---|
-| Fondo de la app | `--fondo` | Siempre, con el valor de cada paleta y cada modo. Nunca un fondo de color |
-| Rellenos | `--hundido` / `--hundido-2` | Azulejo de la foto, segmentos, campo de solo lectura |
-| Tarjetas | `--superficie` | Tarjetas, renglones, hojas, campos |
-| Bordes | `--borde` / `--borde-fuerte` | Tarjeta / campo y botón común |
-| Texto | `--tinta` / `--texto-2` / `--texto-3` | Principal / detalle / lo menos importante |
-| **Marca, lugar** | `--pino` (+ `-2`, `-suave`, `-texto`) | Menú y pestaña elegidos, chip elegido, botón oscuro (escanear), foco, enlaces |
-| **Acción** | `--accion` (+ `-fuerte`, `-suave`, `-texto`) | **Una sola acción principal por pantalla** (Cobrar, Confirmar). Insignias de cantidad. Parte activa del menú del celular |
-| **Urgente** | `--urgente` (+ `-suave`, `-texto`) | Mirá esto pronto, no frena: sin precio, stock bajo, por enviar |
-| **Error** | `--error` (+ `-suave`, `-texto`) | Está mal o frena: stock negativo, rechazo, anulada, borrar |
-| **Logro** | `--logro` (+ `-suave`, `-texto`) | Salió bien o hay: con stock, en línea, en espejo, venta registrada |
-| Medios de pago | `--efectivo` `--mp` `--tarjeta` `--cuenta` (+ `-suave`) | Solo para el medio de pago, siempre el mismo |
+| Trabajo | Variable | Claro | Oscuro |
+|---|---|---|---|
+| Fondo de la aplicación | `--background`, y el área de trabajo con `--wash` | `#F5F2FC`; lavado turquesa → lavanda | `#08060B`; el lavado, muy apagado |
+| Tarjeta, renglón, hoja | `--surface` (`-hover`, `--pressed`) | `#FFFFFF` | `#27262C` |
+| Campos y botones suaves (hundido) | `--sunken` / `--sunken-2` | `#EEEAF4` / `#E3DCF1` | `#372F47` / `#433A57` |
+| Bordes | `--border` / `--border-strong`; la raya entre renglones, `--rule` | `#E7E3EB` / `#D7CAEC`; `#F1EEF5` | `#383241` / `#524B63`; `#322D3A` |
+| Texto / secundario / apagado | `--ink` / `--text-2` / `--text-3` | `#280D5F` / `#6E629F` / `#6E61A2` | `#F4EEFF` / `#B8ADD2` / `#9D97B1` |
+| **Dónde estoy, lo elegido, enlaces, foco** | `--pine` (`-2`, `-soft`, `-text`) | `#7645D9` | `#AB85FC` |
+| **La acción principal** (una por pantalla) | `--action` (`-strong`, `-soft`, `-text`), su letra `--on-action` | `#1FC7D4`, letra `#280D5F` | `#1FC7D4`, letra `#191326` |
+| Lo elegido en un interruptor (pestaña, segmento, filtro) | `--selected` / `--on-selected` | `#6E629F` / blanco | `#6B55B5` / blanco |
+| Lo que flota con letra clara (tostada, globo) | `--float` / `--on-float` | `#280D5F` / blanco | `#3A3349` / `#F4EEFF` |
+| **Bien** (salió bien, hay, en línea) | `--success` (`-soft`, `-text`) | `#31D0AA` | `#31D0AA` |
+| **Atención** (mirá esto pronto, no frena) | `--urgent` (`-soft`, `-text`) | `#FFB237` | `#FFB237` |
+| **Mal** (está mal o frena, borrar) | `--error` (`-soft`, `-text`) | `#ED4B9E` | `#ED4B9E` |
+| La letra de un aviso sobre su fondo suave | `--notice-urgent`, `-error`, `-success` | oscuras | claras |
+| Medios de pago, siempre el mismo | `--cash`, `--transfer`, `--card`, `--account` (`-soft`); saldo a favor `--credit-balance` | `#1F9E78`, `#2F7FE0`, `#9A5CF0`, `#C0762A` | un paso más claros |
+| Detrás de una capa | `--backdrop` | violeta al 32 % | negro al 60 % |
 
-Reglas: el color fuerte va en piezas chicas (pastilla, insignia, un botón, el número de un dato).
-Texto sobre un `-suave` va en su `-texto`. Una pantalla, un panel o un fondo nunca llevan color
-propio. Lo oscuro (`--pino` lleno o negro) solo cuando la tarea lo pide: la cámara, una tostada, el
-botón de escanear.
+Las demás (`--on-pine`, `--on-dark`, `--on-soft`, `--disabled-text`, `--stage`, `--series-prev`,
+`--flow-edge`, `--qr-*`) y para qué es cada una, en las notas («Paleta»).
 
-**La entrada es la excepción** (01 · R7.1): es la puerta que vende la aplicación, y no es minimalista.
-Tiene una escena oscura con la foto de un local, en el tono hondo de cada paleta (variables propias de
-la escena, con un valor por paleta, nunca un color suelto), que en la computadora queda oscura en los
-dos modos y en el celular sigue al modo; la promesa grande con su última parte resaltada en la acción; las funcionalidades y las
-características técnicas, cada una con su «?»; y una muestra de Vender armada con las piezas de este
-lenguaje. Su maqueta es la de la versión 1.5 (`mockups/v15/desktop/sign-in/` y
-`mockups/v15/phone/sign-in/`).
+Reglas:
 
-## Paletas y modos
+- El color fuerte va en piezas chicas: una pastilla, un número, un botón. Un texto sobre un `-soft`
+  va en su `-text`.
+- La letra sobre la acción es oscura (`--on-action`), nunca blanca: blanco sobre turquesa no se lee.
+- Todo texto, salvo el de un botón apagado, pasa 4,5:1 contra lo que tiene detrás, en las cuatro
+  paletas y en los dos modos (00 · R11.11). Los valores medidos, en las notas («Contraste»).
 
-- **Cuatro paletas, cada una con dos modos:** cada variable de color tiene un valor por paleta y por
-  modo, con el mismo nombre. Una pantalla nunca pregunta en qué paleta ni en qué modo está: usa
-  `var(--nombre)` y le sirve para las ocho combinaciones. Un color suelto no cambia con la paleta ni
-  con el modo; por eso no se escriben, tampoco en un halo o una sombra (se sacan de la variable con
-  `color-mix()`).
+## Las cuatro paletas y los dos modos
+
+- **Cuatro paletas:** Lavanda (la de arranque, `lavender`), Arcilla (`clay`, cálida: crema, acción
+  naranja, petróleo), Acero (`steel`, fresca: gris azulado, acción amarilla, cobalto) y Bosque
+  (`forest`, de tierra: salvia, acción verde brote, verde bosque). Cada una en
+  [`common/palettes/<id>.css`](mockups/v15/common/palettes/), con sus valores claros y oscuros; la
+  hoja para compararlas, [`palettes/`](mockups/v15/palettes/index.html).
+- **Una paleta cambia solo colores.** La letra, los radios, las formas de las sombras, los espacios,
+  las piezas y el movimiento son los mismos en las cuatro.
+- **Cada paleta tiene una sola acción fuerte,** y lo elegido va lejos de ella en el círculo de color
+  o mucho más hondo, para que no compita con «Cobrar».
+- **Lo que no cambia de sentido** (00 · R11.10): `--pine` sigue diciendo «dónde estoy», `--action`
+  la acción principal, y las señales lo que dicen. Una señal que chocaría con la acción se corre de
+  tono (en Acero la atención es naranja, porque la acción es amarilla; en Bosque lo bueno es verde
+  agua). Cada medio de pago conserva su color (efectivo verde, transferencia azul, tarjeta violeta,
+  cuenta corriente ocre o marrón): el tono se mueve, pero nunca se confunde con otro medio ni con la
+  acción.
 - **La paleta y el modo se eligen por separado** (00 · R11.9): el sol y la luna cambian el modo y
-  dejan la paleta; «Colores», en Configuración, cambia la paleta y deja el modo. Los dos son del
-  dispositivo, y los dos cambian con el mismo fundido.
-- **Cada paleta tiene una sola acción fuerte,** y lo elegido (`--pino`) va lejos de ella en el
-  círculo de color o mucho más hondo, para que no compita con «Cobrar».
-- **Lo que no cambia entre paletas** (00 · R11.10, R11.11): `--pino` sigue siendo «dónde estoy»,
-  `--accion` la acción principal y las señales, lo que dicen. Cada medio de pago conserva su color
-  (efectivo verde, transferencia azul, tarjeta violeta, cuenta corriente ocre o marrón): el tono
-  puede moverse, pero nunca se confunde con otro medio ni con la acción. Una señal que chocaría con la
-  acción de una paleta se corre de tono (en Acero el aviso es naranja, porque la acción es amarilla).
-  Todo texto, salvo el de un botón apagado, pasa 4,5:1 contra lo que tiene detrás, en las cuatro y
-  en los dos modos. Las reglas de la paleta de arriba valen igual.
-- **El logotipo** va con `logo-on-dark.png` sobre los fondos oscuros; las fotos de producto, sobre su
-  azulejo `--hundido`. La cinta y el cartel del ambiente de pruebas, el botón de Google, el WhatsApp,
-  y la cámara no cambian con la paleta.
-- **El botón de sol y luna** está siempre a la vista: al pie del lateral en la computadora (también
-  minimizado), en la cabecera del celular y en un rincón de la entrada, y en la computadora lleva Alt
-  O.
-- **Lo impreso sale siempre en claro y con colores neutros** (facturas, listas, resúmenes), esté como
-  esté la pantalla y sea cual sea la paleta (00 · R11.8). El botón de Google de la entrada usa el tema
-  claro de Google en claro y el oscuro en oscuro (01 · R2.1).
+  dejan la paleta; «Colores», en Configuración, cambia la paleta y deja el modo (04 · R11), con su
+  muestra de colores: una tarjetita por paleta, en el modo puesto, que se reconoce sin leer. Los dos
+  son del dispositivo. De entrada, el modo es el del dispositivo (`prefers-color-scheme`) y la
+  paleta, Lavanda.
+- **El modo oscuro** sale del tema oscuro de PancakeSwap: fondo casi negro, tarjetas gris violáceo,
+  campos violeta hondo, el violeta más claro para que se lea. Sobre lo oscuro la sombra casi no se
+  ve: separan el borde y la tarjeta más clara que el fondo.
+- **El botón del sol y la luna** está siempre a la vista (00 · R11.2): en la computadora, de 40 px,
+  arriba del menú lateral, entre el logo y el botón de minimizar (minimizado, debajo del logo), con
+  Alt O desde cualquier lugar; en el celular, en la cabecera de todas las pantallas (44 px en la
+  grande, 36 en la chica); en la entrada, en un rincón. Muestra el modo al que se pasa.
+- **Cambiar de modo o de paleta** es un fundido de 260 ms de la vista vieja a la nueva, sin mover
+  nada de lugar; el sol y la luna se cruzan girando. Sin animaciones, en el acto (00 · R11.5).
+- **Lo impreso sale siempre en claro y con colores neutros** (facturas, listas, resúmenes), sea cual
+  sea el modo y la paleta (00 · R11.8).
 
-## Tipografía
+## Letra
 
-**Manrope** (la de la aplicación), variable, en `common/fonts/`. Una sola familia. Números
-tabulares (ya activados en `body`). El «$» va chico con `<span class="peso">$</span>`.
+Dos familias, locales, en [`common/fonts/`](mockups/v15/common/fonts/):
 
-| Clase | Tamaño / peso | Para |
-|---|---|---|
-| `.t-total` | 48 / 800 | El número que manda en la pantalla (el total a cobrar) |
-| `.t-numero` | 32 / 800 | Números de resumen |
-| `.t-titulo` | 28 / 800 | Título de pantalla |
-| `.t-seccion` | 20 / 750 | Título de sección (sin mayúsculas,) |
-| `.t-renglon` | 16 / 700 | Nombre de producto, título de renglón |
-| `.t-cuerpo` | 16 / 500 | Texto que explica |
-| `.t-detalle` | 14 / 500, `--texto-2` | Marca, código, proveedor, explicaciones cortas |
-| `.t-etiqueta` | 14 / 650, `--texto-2` | Rótulo arriba de un número |
+- **Kanit** (`--font-display`; pesos 400, 500 y 600) en títulos, números e importes, botones,
+  pestañas, el menú, pastillas, contadores, la ayuda «?», tostadas y los encabezados de tabla. Es la
+  que le da el carácter.
+- **Manrope** (`--font`; variable, 200 a 800) en el texto corrido, los campos, los renglones y las
+  tablas: Kanit en párrafos largos se lee apretada.
 
-Mayúsculas solo al principio. Celular: mismos tamaños, no se achican; los textos son cortos en los
-dos dispositivos (00 · R3.2).
+Números tabulares en todo el cuerpo. El «$» va chico (`.peso`, al 62 %). Mayúsculas solo al
+principio, salvo los encabezados de grupo y de tabla, chicos y espaciados.
+
+| Clase | Computadora | Celular | Familia | Para |
+|---|---|---|---|---|
+| `.t-total` | 48 / 600 | 42 / 600 | Kanit | El número que manda en la pantalla (el total a cobrar) |
+| `.hero-n` | 40 / 600 | 38 / 600 | Kanit | El número grande de un resumen |
+| `.t-title` | 28 / 600 | 30 / 600 | Kanit | Título de pantalla |
+| `.t-number` | 28 / 600 | 26 / 600 | Kanit | Números de resumen |
+| `.t-section` | 18 / 600 | 18 / 600 | Kanit | Título de sección |
+| `.t-row` | 15 / 700 | 16 / 700 | Manrope | Nombre de producto, título de renglón |
+| `.t-body` | 15 / 500 | 16 / 500 | Manrope | Texto que explica |
+| `.t-detail`, `.t-label` | 13, en `--text-2` | 13, en `--text-2` | Manrope | Detalle y rótulo arriba de un número |
+| `.quiet` / `.quieter` | 13 / 600 en `--text-2` · 12 / 600 en `--text-3` | igual | Manrope | Lo de al lado de la tarea (código, pasillo, marca), para que no compita |
+| `.group-head`, encabezado de tabla | 12, mayúsculas | 12, mayúsculas | Kanit | El nombre de un grupo o una columna |
+
+En el celular los campos van a 16 px, así el teléfono no agranda la página al tocarlos.
+
+## Forma
+
+- **Espacios:** múltiplos de 4: `--s1` 4 · `--s2` 8 · `--s3` 12 · `--s4` 16 · `--s5` 20 · `--s6`
+  24 · `--s8` 32 · `--s10` 40 · `--s12` 48. Margen de pantalla: 32 en la computadora, 16 en el
+  celular.
+- **Radios grandes y amables:** `--radius-sm` 12 (piezas chicas, botón chico) · `--radius` 16
+  (botones, campos, pestañas) · 20 (resúmenes, menús flotantes) · `--radius-card` 24 (tarjetas,
+  tablas) · `--radius-sheet` 32 (diálogos, hojas) · `--radius-round` (pastillas, chips, avatares).
+- **Sombras mínimas:** `--shadow-1` tarjetas y renglones (con borde de 1 px); `--shadow-2` lo que
+  se levanta; `--shadow-3` lo que flota (hojas, menús, tostadas); `--shadow-up` la barra de abajo
+  del celular.
+- **El leve relieve de PancakeSwap:** la acción principal lleva un borde hundido abajo
+  (`--shadow-action`, `inset 0 -2px 0`); un botón común, uno más fino (`--shadow-press`). Al
+  apretarlo, el botón baja 1 px y pierde el relieve.
+- **Los campos van hundidos:** fondo `--sunken`, borde fino y una sombra adentro (`--shadow-field`);
+  al foco, el anillo violeta (`--ring`; con error, `--ring-error`).
 
 ## Íconos
 
-**Lucide** (ISC), trazo 2, esquinas redondeadas. 96 en `common/icons/` y todos dentro de
-`icons.js`. Tamaños: `.i` 20 (compu), `.i-l` 24 (celu y menú), `.i-s` 16 (dentro de botones
-chicos y pastillas), `.i-xl` 32. Siempre del color del texto que acompañan. Los de cada parte:
-Vender `shopping-cart`, Catálogo `tags`, Depósito `package`, Negocio `chart-column`, Más `menu`
-(celu) / `ellipsis` (compu). Si falta uno, bajalo de `unpkg.com/lucide-static@0.460.0/icons/` a
+**Lucide 0.460** (ISC), trazo 2, esquinas redondeadas, del color del texto que acompañan. Están en
+[`common/icons.js`](mockups/v15/common/icons.js) y `icons-more.js`. Tamaños: 20 (el normal), 16
+(dentro de botones chicos y pastillas), 24 (menú del celular), 32. Los de cada parte: Vender
+`shopping-cart`, Caja `banknote`, Catálogo `tags`, Depósito `package`, Negocio `chart-column`, Más
+`ellipsis` en la computadora y `menu` en el celular.
 
-## El molde: renglón, dato y resumen
+## Piezas
 
-- **Renglón** (`.renglon`): foto o ícono 56 px sobre `--hundido` · título (16/700) y detalle
-  (14, «Marca · Código · Est. A-03-12») · **el número que importa en su caja** (`.dato`, teñida por
-  su significado: `logro`, `urgente`, `error`) · la acción (botón chico) · la flecha. Siempre en
-  ese orden; entre renglones, 8 px.
-- **Foto** (`.foto`): producto recortado, centrado, con sombra propia, sobre el azulejo hundido.
-  Todas iguales: nunca una foto con su fondo original. Sin foto: `.foto-icono` con el ícono.
-- **Resumen** (`.resumen`): ícono en círculo + etiqueta + número 24/800 (+ `.barra` de avance).
-  Neutro en blanco; con significado, el fondo `-suave` entero (como «Sin stock» en la
-  referencia). Van arriba de todo, en una fila.
-- **Orden de una pantalla:** resumen (números) → una visualización chica (barras, avance) →
-  filtros → la lista.
+Todas armadas en los muestrarios del kit; cómo se usa cada una, en las notas («Piezas»).
 
-## Botones
-
-| Clase | Aspecto | Cuándo |
+| Pieza | Cómo es | Cuándo |
 |---|---|---|
-| `.btn.btn-accion` | Lleno de `--accion`, con su letra (`--on-action`) | La acción principal, una por pantalla |
-| `.btn.btn-oscuro` | `--pino` lleno | La herramienta fuerte: escanear, abrir la cámara |
-| `.btn` | Blanco, borde, sombra 1 | Acciones comunes |
-| `.btn.btn-suave` | Hundido, sin borde | Terciarias, dentro de tarjetas |
-| `.btn.btn-fantasma` | Solo texto | Vaciar, No llevó, Cancelar |
-| `.btn.btn-peligro` | Rojo suave | Anular, quitar |
+| Botón de la acción (`.btn-primary`) | Lleno de `--action`, letra `--on-action`, relieve abajo | **Una sola por pantalla** |
+| Botón común (`.btn`) | Tarjeta, borde fino, letra `--pine` | Acciones comunes |
+| Botón secundario fuerte (`.btn-dark`) | Contorno violeta de 2 px, sin relleno | La herramienta que sigue en importancia (escanear) |
+| Botón suave (`.btn-soft`) | Hundido, sin borde, letra violeta | Terciarias, dentro de tarjetas; la segunda acción |
+| Botón liso (`.btn-plain`) | Solo texto | Cancelar, Vaciar, No llevó |
+| Peligro (`.btn-danger`; `.strong`, lleno) | Rojo suave; lleno solo para confirmar lo que no se deshace | Anular, quitar, borrar |
+| Botón apagado | Hundido, letra `--disabled-text` | Lo que todavía no se puede |
 
-Altos: **44** (normal, mínimo táctil), **56** (`.grande`, la acción principal), **36**
-(`.chico`, secundarios). Radio 12. En la computadora la tecla de cada botón se ve con `.kbd` solo
-mientras Alt está apretado, y en la ayuda (Alt + letra, sin teclas de función: 00 · R2.8, R2.9); no
-hay una fila fija de teclas al pie, y las ayudas «?» no llevan letra.
+Altos: en la computadora 40 (normal), 34 (chico) y 56 (la acción grande); en el celular 44 como
+mínimo, 36 y 56. En la computadora la tecla de cada botón se ve solo con Alt apretado (`.key`).
 
-## Pastillas, chips y segmentos
-
-- `.pastilla` (28 px, redonda, 14/650): estado de algo. Variantes `logro`, `urgente`, `error`,
-  `pino`, `accion`, `contorno`; con `.punto` delante para un estado vivo («En línea»).
-- `.insignia`: número chico en `--accion`, para lo que 00 · R1.9 dice que lleva número.
-- `.chip` (40 px): filtros de una lista; el elegido, pino lleno con su número «Todos (18)». Los que
-  filtran por un número muestran solo los que tienen algo (00 · R3.7).
-- `.segmentos`: elegir uno de pocos (margen, unidad, pestañas del celular); el elegido, blanco
-  con sombra 1.
-- `.cantidad`: − n + con la unidad («un.», «kg»).
-
-## Espaciado, radios y relieve
-
-- Múltiplos de 4: 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 (`--e1`…`--e12`). Entre tarjetas 8;
-  dentro de una tarjeta 12–16; entre bloques 20–24; margen de pantalla 16 (celu) y 32 (compu).
-- Radios: 8 (foto chica, tecla) · 12 (botón, campo, foto) · 16 (tarjeta) · 24 (hoja) · redondo
-  (pastilla, chip).
-- Relieve, solo tres: `--sombra-1` tarjetas y renglones (con borde de 1 px); `--sombra-2` paneles
-  que mandan (el panel de cobro) y botón oscuro; `--sombra-3` lo que flota (hojas, menús,
-  sugerencias, tostadas). Nada de bordes gruesos ni de sombras de color, salvo `--sombra-accion`.
+- **Pestañas y segmentos:** un interruptor segmentado sobre `--sunken`; lo elegido es una píldora
+  llena de `--selected` con letra blanca, que se desliza a la elegida (solo `translateX`). Así se nota
+  que son botones.
+- **Chips** (filtros de una lista): redondos, el elegido lleno de `--selected`. **Las pastillas con
+  número que filtran** (`.stat-pill`) reemplazan a las tarjetas grandes de resumen: el color va solo
+  en el número, la elegida lleva el anillo violeta y la que vale cero no se muestra (00 · R3.7).
+- **Pastillas** (`.pill`): el estado de algo, en el `-soft` de su señal con su `-text`; con un punto
+  delante para un estado vivo («En línea»). **Contadores** (`.count`): el número chico de 00 · R1.9.
+- **Tarjetas:** blancas, radio 24, borde fino, `--shadow-1`. **Tablas:** dentro de una tarjeta,
+  encabezado chico en mayúsculas, rayas `--rule`, el renglón abierto en `--pine-soft`.
+- **Renglón:** foto o ícono sobre su azulejo hundido (radio 14) · nombre (`.t-row`) y lo de al lado
+  en `.quiet` · el número que importa, teñido por su significado · la acción · la flecha.
+- **Foto de producto:** recortada, sin fondo, centrada, sobre el azulejo `--sunken`; todas iguales.
+  Sin foto, el ícono.
+- **La ayuda «?»** (`.help-q`): un círculo chico al lado de lo que explica. En la computadora abre un
+  globo (se cierra con otro clic o Esc); en el celular, una hoja con «Entendido», con 44 px de toque.
+- **El desplegable** (`details.disclosure`): cerrado de entrada, con un resumen de una línea en
+  violeta y el valor que se ve cerrado; adentro, lo que se consulta pero no es la tarea.
+- **El «…» de la pantalla:** lo que se usa poco, «Otras cosas» (00 · R2.14).
+- **El número grande** (`.hero`), **la fila de un ajuste con su «?»** (`.setting`), **la fila que
+  lleva a otra pantalla** (`.go-row`), **el ícono en un cuadro** (`.tile`) y **el avatar**: en el kit.
+- **Avisos en el lugar:** el hecho en una línea, en el `-soft` de su señal; el porqué, en su «?».
+- **Capas:** diálogos y hojas de radio 32 sobre `--backdrop`; la tostada, en `--float`.
 
 ## Movimiento
 
-Curvas y tiempos en variables: `--curva` (entra), `--curva-salida`, `--rebote` (lo que se suma);
-`--t-micro` 120 ms (apretar), `--t` 200 ms (aparecer), `--t-nav` 320 ms (pantallas y hojas).
-Solo `transform` y `opacity`. Con «reducir movimiento» o Animaciones apagadas, nada se mueve.
+Solo `transform` y `opacity`, entre 120 y 320 ms. Con «reducir movimiento» o con las animaciones
+apagadas en Configuración (04 · R2), nada se mueve.
 
-- Cambiar de modo: la pantalla de un modo se funde en la del otro (`--t-nav`), sin mover nada de
-  lugar; sin animaciones, en el acto (00 · R11.5).
+- Curvas: `--ease` (entra), `--ease-out` (sale), `--spring` (lo que se suma). Tiempos: `--time-micro`
+  120 ms (apretar), `--time` 200 ms (aparecer), `--time-nav` 320 ms (pantallas y hojas).
+- Apretar: el botón baja 1 px y pierde el relieve.
+- La píldora de las pestañas se desliza a la elegida; el globo de la ayuda, el desplegable y la
+  tarjeta de la conexión aparecen subiendo un poco y con fundido.
+- Algo nuevo en una lista entra desde abajo con fundido; un número que cambia (total, stock) rueda
+  hacia arriba si sube y hacia abajo si baja.
+- Hojas del celular: suben desde abajo (320 ms).
+- Navegar en el celular: entrar a algo desliza desde la derecha; cambiar de parte o de pestaña es un
+  fundido corto; el menú de abajo no se mueve.
+- Cambiar de modo o de paleta: el fundido de arriba.
 
-- Apretar: el botón baja a 97 % y vuelve (120 ms).
-- Algo nuevo en una lista: entra desde 8 px abajo con fundido y rebote corto; su borde se pinta
-  de `--logro` 1 s y se apaga. En el celular, vibra 10 ms.
-- Un número que cambia (total, stock): los dígitos ruedan hacia arriba si sube, hacia abajo si
-  baja (200 ms).
-- Hojas: suben desde abajo (320 ms, `--curva`); el fondo se oscurece a 30 %.
-- Navegar en el celular: como iPhone: entrar desliza desde la derecha, cambiar de
-  parte o de pestaña es un fundido corto; el menú de abajo no se mueve.
-- Éxito: el tilde se dibuja (300 ms), vibración doble 10-40-10 ms, y la pantalla queda lista para
-  lo siguiente.
+## El marco
 
-## El marco de la aplicación
+Las partes del menú y sus pestañas son las de 00 · R1.1 y R1.2: seis en la computadora (Vender ·
+Caja · Catálogo · Depósito · Negocio · Más) y cinco abajo en el celular. Entrar va fuera del marco.
+Los dos marcos del kit (`frame.js`, `phone-frame.js`) lo arman con los permisos de la maqueta.
 
-Cinco partes, en el mismo orden en los dos dispositivos:
+**Computadora (1366 × 768)**
 
-| Parte | Pestañas (sus pantallas) |
-|---|---|
-| **Vender** | Vender · Ventas de hoy |
-| **Catálogo** | Productos (con su ficha) · Listas de precios · Duplicados |
-| **Depósito** | Stock · Compras · Contar |
-| **Negocio** | Resumen |
-| **Más** | Anomalías · Procesos · Mejoras y errores · Usuarios (con sus pestañas Usuarios · Auditoría) · Configuración (lista de tarjetas, no pestañas) |
+- El menú lateral de 232 px, en `--surface`: arriba el logo, el sol y la luna y el botón de
+  minimizar; las partes de 44 px (ícono y nombre en Kanit, en `--text-2`); la elegida, con fondo
+  `--pine-soft` y el nombre y el ícono en `--pine`. Minimizado, 72 px de íconos, con el isotipo.
+- Al pie, la persona y la luz de la conexión, sola, con el color de su estado (00 · R4.1). Su
+  tarjeta (la conexión en palabras, el vínculo con el celular y lo que gasta) aparece encima al
+  tocarla, y sola mientras hay algo pendiente o el vínculo se cayó después de usarlo (03 · R4.6).
+- El área de trabajo, sobre `--wash`: la cabecera (título y las acciones a la derecha, la principal
+  en `--action`) y debajo las pestañas segmentadas.
+- Teclado: ← va al menú, ↑ ↓ lo recorren, → entra a las pestañas; Alt muestra las letras.
 
-Entrar va fuera del marco, a pantalla completa. Cada parte abre en su primera pestaña.
+**Celular (390 × 844)**
 
-**Computadora (1366 × 768)** — `desktop-frame.html`
-- Lateral blanco de 216 px (`.lateral`): el logotipo con el botón de minimizar a su derecha, las
-  seis partes (44 px, ícono + nombre), a 21 px del logotipo. La elegida va con fondo
-  `--pino-suave`, bordes redondeados y el nombre y el ícono en `--pino`, sin raya; los números del menú son los de
-  00 · R1.9, y Vender no lleva ninguno.
-- Al pie del lateral: el sol y la luna, la luz de conexión, sola, con el color de su estado, y la
-  persona. Al tocar la luz, o sola mientras hay algo pendiente (sin conexión, por enviar, enviando,
-  en rojo) o el vínculo con el celular se cayó después de usarlo (03 · R4.6), se abre
-  su tarjeta: la conexión en palabras («En línea · todo enviado» / en `--urgente` «Sin conexión · 2 por
-  enviar»), el espejo con el celular (`.vinculo`, verde si están juntos) y lo que gasta la
-  aplicación (00 · R4.1).
-- Se minimiza a 64 px de íconos con su botón (I, con la marca en el menú: 00 · R2.13): queda la F, los íconos, el sol y la luna, la luz como un punto y
-  la persona como sus iniciales, centrados en la columna. La maqueta de referencia es
-  `mockups/app-frame/final/`.
-- Contenido: cabecera (título 28 + acciones a la derecha, la principal en `--accion`) y debajo las
-  pestañas subrayadas en pino. Área útil ≈ 1.070 × 600 px.
-- Teclado: ← va al lateral, ↑ ↓ lo recorren, → entra a las pestañas; Alt muestra las letras.
+- Arriba, la cabecera de la pantalla: el título grande, el sol y la luna, los botones de la
+  pantalla y el «…»; debajo, el indicador del vínculo y, solo cuando no está todo en línea, la luz.
+  Al desplazarse queda una cabecera chica translúcida con el título.
+- Las pestañas, segmentadas como en la computadora (38 px); las que no entran, en un «Más» al final.
+- La acción principal, fija abajo en una barra translúcida de bordes redondeados, justo arriba del
+  menú.
+- El menú de abajo (64 px más la barra del sistema): las cinco partes, con el ícono y el nombre en
+  `--text-2`; la elegida, en `--pine`, con una píldora `--pine-soft` detrás del ícono.
+- La cámara y los modos de una sola tarea pueden tapar el marco a pantalla completa, con una × para
+  volver.
 
-**Celular (390 × 844)** — `phone-frame.html`
-- Arriba: título grande (28), a la derecha el botón del espejo (`.btn-vinculo`: verde «En
-  espejo», gris «Desconectado», contorno «Vincular») y el sol y la luna; debajo, una línea con la
-  conexión.
-- Pestañas como segmentos de 44 px (`.celu-pestanas`).
-- La acción principal, fija abajo en `.barra-accion` (blanca translúcida), justo arriba del menú.
-- Menú de abajo (`.nav-inferior`, 76 px): las cinco partes del celular (00 · R1.1), con el ícono y
-  el nombre en `--texto-2`; la elegida, con el ícono y el nombre en `--pino` y en negrita, sin
-  fondo ni raya, como en la computadora: el color de la acción queda solo para la acción principal. Con Más
-  abierto, la elegida es Más.
-- La cámara y los modos de una sola tarea (escanear, contar) pueden tapar el marco a pantalla
-  completa, con una × arriba a la izquierda para volver.
+## La entrada, la excepción
+
+La entrada es la puerta que vende la aplicación y no es minimalista (01 · R7.1). Su maqueta es la de
+la 1.5 (`mockups/v15/desktop/sign-in/` y `phone/sign-in/`), y su porqué, en las notas («La entrada
+sobre la actual»):
+
+- Una escena oscura con la foto de un local, en el tono hondo de cada paleta (variables propias de
+  la escena, con un valor por paleta, nunca un color suelto). En la computadora queda oscura en los
+  dos modos; en el celular, el velo sobre la foto sigue al modo.
+- La promesa grande, con su última parte resaltada en la acción; las tres funcionalidades y las
+  tres características técnicas, cada una con su «?»; «Ver el manual».
+- En la computadora, el celular vendiendo, armado con las piezas de este lenguaje, y la tarjeta con
+  el QR (siempre sobre blanco) y Google.
+
+## El logo
+
+El de la marca, en [`common/brand/`](common/brand/) (el kit lleva una copia): la «F» con caña de
+tornillo y su barra naranja, con «errebress» pegado, en verde y naranja. `logo-on-light.png` sobre
+fondo claro, `logo-on-dark.png` sobre fondo oscuro (también en el modo oscuro) e `isotype.svg`, la F
+sola, para el menú minimizado y el centro del QR. **Sus colores son fijos de marca:** no cambian con
+la paleta ni con el modo. Lo que se pidió de un logo y las propuestas que no se eligieron, en las
+notas («El logo») y en [`mockups/v15/logo/`](mockups/v15/logo/index.html).
+
+## Lo que no sigue la paleta ni el modo
+
+A propósito: la cinta y el cartel del ambiente de pruebas (00 · R10.2); el código QR de la entrada,
+siempre sobre blanco; la cámara, el visor de fotos y el lector, que son oscuros; el botón de Google
+(su tema claro en claro y el oscuro en oscuro, 01 · R2.1); el WhatsApp; el logo; los colores de los
+roles en Procesos, las franjas de la cinta de Quién hizo qué y las series «ventas» y «ganancia» de
+Negocio.
 
 ## Datos y textos
 
-Nombres reales y largos («Mecha acero rápido HSS 8 mm», «Tarugos nylon S8 con tope × 100»),
-marcas y proveedores argentinos, «un.» para unidades, punto de miles, sin centavos (con centavos
-solo en las explicaciones). Los importes de venta son múltiplos de $1.000, salvo el precio a mano.
-Castellano rioplatense: «escaneá», «elegí», «tocá».
+Nombres reales y largos («Mecha acero rápido HSS 8 mm», «Tarugos nylon S8 con tope × 100»), marcas y
+proveedores argentinos, «un.» para unidades, punto de miles, sin centavos (con centavos solo en las
+explicaciones). Los importes de venta son múltiplos de $1.000, salvo el precio a mano. Castellano
+rioplatense: «escaneá», «elegí», «tocá».
 
-**A la vista, lo justo** (00 · R3): cada pantalla destaca su tarea y los textos son mínimos. Las
-líneas que explican un campo o por qué algo está ahí van detrás de una ayuda «?» o de un
-desplegable, al lado de lo que explican; nunca como un párrafo fijo debajo. Lo que una regla obliga
-a mostrar siempre (un aviso, un error, un estado, un bloqueo y su motivo) se ve sin tocar nada, en
-pocas palabras, y su detalle va en la ayuda. Una lista vacía muestra su título y la acción; la
-explicación, en su «?» (00 · R3.6).
+## Fotos de producto
 
-## Fotos disponibles (`common/photos/`, 512 × 512, fondo transparente)
-
-cinta-metrica · clavos · lampara · llave-combinada · martillo · mecha · pinza · pintura ·
-puntas · tarugos · tornillos. Salen de Pexels (licencia libre; fotos 19658254, 190101, 7140253,
-210881, 4919430, 17368635, 6349399, 13606561, 20874129, 3926785, 3926784), recortadas con rembg.
-Para sumar una: bajala, recortala igual (sin fondo, centrada, 40 px de aire) y ponela en esta
-carpeta para que la usen todos.
-
-
-- `iconos.py`: rearma `icons.js` con los SVG de `icons/`.
-- `recortar.py`: el recorte de fotos (rembg, modelo `isnet-general-use` o `birefnet-general-lite`).
-- `capturar.py`: captura con Playwright (`compu` 1366 × 768, `celu` 390 × 844 a escala 2, `pagina` entera):
-  `uv run --with playwright==1.56.0 python capturar.py celu /ruta/index.html /ruta/captura.png`.
-
+En [`common/photos/`](mockups/v15/common/photos/), 512 × 512, sin fondo: cinta métrica, clavos,
+lámpara, llave combinada, martillo, mecha, pinza, pintura, puntas, tarugos y tornillos. Salen de
+Pexels (licencia libre; fotos 19658254, 190101, 7140253, 210881, 4919430, 17368635, 6349399,
+13606561, 20874129, 3926785, 3926784), recortadas sin fondo, centradas y con 40 px de aire. Una foto
+nueva se recorta igual.

@@ -4,7 +4,7 @@ Qué muestra cada pantalla y qué se puede hacer en ella, por su funcionalidad. 
 la vista se puede cambiar sin tocar la lógica (constitución, «Cómo se trabaja»). Las reglas están
 en [rules.md](rules.md); acá se nombran por su número.
 
-**Maqueta:** se diseña en la etapa 2, para todas las pantallas de este capítulo.
+**Maqueta:** la de la versión 1.5, para todas las pantallas de este capítulo; dónde vive cada una, en el [inventario de la versión 1.5](../../design/mockups/v15/screens.md).
 
 Valen para todas, salvo que se diga otra cosa:
 

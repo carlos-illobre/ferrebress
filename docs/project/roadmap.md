@@ -10,7 +10,7 @@ de GitHub no se usan.
 | Etapa | Qué abarca | Estado |
 |---|---|---|
 | 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás | Aprobado |
-| 2. Diseño gráfico | Las versiones de todas las pantallas, también la entrada; la maqueta final | Versiones aprobadas: Carlos eligió la 1.5, con el logo actual. Las otras (1, 2 y 3) y las propuestas de logo quedan en `docs/design/mockups/` como consulta |
+| 2. Diseño gráfico | Las versiones de todas las pantallas, también la entrada; la maqueta final | Versiones aprobadas: Carlos eligió la 1.5, con el logo actual. Las otras (1, 2 y 3) y las propuestas de logo quedan en `docs/design/mockups/` como consulta. La maqueta final es la 1.5, en su carpeta (`docs/design/mockups/v15/`). En curso: 2b, su revisión pantalla por pantalla contra las reglas, corregida ahí mismo y anotada en su `changes.md` |
 | 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas | Pendiente |
 | 4. Construcción | Las entregas, en el orden que fije Carlos, empezando por el recorrido del mostrador; la interfaz nueva de lo que ya está hecho | Pendiente |
 | 5. Manual y despliegue | El manual de toda la aplicación y las instrucciones de despliegue | Pendiente |
@@ -157,8 +157,9 @@ paralelo»).
   `pnpm check`). Lo que queda de la revisión (`docs/technical/ui-separation-review.md`) sigue en
   T137 (la navegación sobre los roles de accesibilidad) y en T138 («Algo salió mal», que lee la
   página, y la actividad que mira el vínculo en cada pestaña).
-- [ ] T135 [carlos] La interfaz gráfica de toda la aplicación: las etapas de trabajo 2 (la maqueta)
-  y 4 (ponerla, con vistas nuevas sobre la misma lógica). Depende de T134.
+- [ ] T135 [carlos] La interfaz gráfica de toda la aplicación: las etapas de trabajo 2 (la maqueta:
+  Carlos eligió la 1.5, que es la maqueta final; falta su revisión contra las reglas, la 2b) y 4
+  (ponerla, con vistas nuevas sobre la misma lógica). Depende de T134.
 - [x] T136 [agente] El redondeo nuevo (06 · R3.2 y R3.6, 00 · R8.2): los pasos de $ 0,05 a
   $ 10.000 con un 1 o un 5, «sin redondeo» como un centavo y los precios con los decimales del
   paso. Hoy la lista es la vieja. Con 07a, que es donde se ven los precios.

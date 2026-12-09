@@ -19,7 +19,7 @@ Valen para todas, salvo que se diga otra cosa:
 - **Mientras se cuenta no se ve el stock de ningún producto** (R4.2): solo en «Revisar y cerrar» y
   en el historial.
 
-**Maqueta:** se diseña en la etapa 2, para todas las pantallas de este capítulo.
+**Maqueta:** la de la versión 1.5, para todas las pantallas de este capítulo; dónde vive cada una, en el [inventario de la versión 1.5](../../design/mockups/v15/screens.md).
 
 ## 1. Depósito → Conteos: «Para contar»
 

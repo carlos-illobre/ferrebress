@@ -6,10 +6,11 @@
   dos palabras en inglés). No escribas en ningún otro lugar del repositorio, no anotes tareas y no
   uses git: de eso se encarga quien te llamó. No publiques páginas.
 - **Nombres de archivos y carpetas en inglés;** los textos de la maqueta, en castellano.
-- **Lenguaje común, obligatorio:** `docs/design/visual-language.md`. Mirá
-  `docs/design/common/sample.png`, `desktop-frame.html`, `phone-frame.html` y la versión `v2` de
-  alguna pantalla ya hecha. Usá `common/common.css`, `common/icons.js`, las fuentes y las fotos con
-  rutas relativas (desde `<screen>/<device>/variant-N-<idea>/index.html` es `../../../../common/`).
+- **Lenguaje común, obligatorio:** `docs/design/visual-language.md`. Mirá los muestrarios del kit
+  de la maqueta final (`docs/design/mockups/v15/common/index.html` y `phone.html`) y la pantalla de
+  `v15/` más parecida. Usá el kit de `v15/common/` (`v15.css` o `phone.css`, `icons.js`, las fuentes
+  y las fotos) con rutas relativas (desde `<screen>/<device>/variant-N-<idea>/index.html` es
+  `../../../v15/common/`).
   Las variantes se diferencian en la idea, no en el estilo; la audaz puede romperlo diciendo qué
   rompe. Lo que falte (íconos, fotos) va en tu carpeta; `common/` no se modifica. Una paleta o un
   estilo distinto va aparte, como propuesta para Carlos.

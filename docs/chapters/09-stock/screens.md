@@ -16,7 +16,7 @@ Valen para todas, salvo que se diga otra cosa:
   (R1.3). Mirar no pide permiso (R1.2).
 - **Las cantidades van siempre con su unidad** (R3.1) y nunca se muestra un costo.
 
-**Maqueta:** se diseña en la etapa 2, para todas las pantallas de este capítulo.
+**Maqueta:** la de la versión 1.5, para todas las pantallas de este capítulo; dónde vive cada una, en el [inventario de la versión 1.5](../../design/mockups/v15/screens.md).
 
 ## 1. Depósito → Stock
 

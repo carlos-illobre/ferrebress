@@ -163,7 +163,7 @@ margen; todo lo demás está en «Otras cosas» de la ficha.
 
 La tercera opción de Catálogo, después de Productos y Listas: las sugerencias de productos que
 pueden ser el mismo (R11). La ve quien tiene «Unir productos»; sin él, no está en el menú (R16.1).
-**Maqueta:** se diseña en la etapa 2.
+**Maqueta:** la de la versión 1.5 ([inventario](../../design/mockups/v15/screens.md)).
 
 **Muestra:**
 
@@ -203,7 +203,7 @@ otro producto; en «Otras cosas» de la pantalla, «Buscar duplicados» y el fil
 ## 4. Unir
 
 Se abre desde «Es el mismo» de una sugerencia o desde «Unir con…» de la ficha (R12.1), que primero
-deja buscar el otro producto como en Productos. **Maqueta:** se diseña en la etapa 2.
+deja buscar el otro producto como en Productos. **Maqueta:** la de la versión 1.5 ([inventario](../../design/mockups/v15/screens.md)).
 
 **El recorrido:**
 
@@ -227,7 +227,7 @@ proveedores aplicándose: «probá en un momento» (R12.13).
 ## 5. Separar
 
 En la ficha de un producto con más de un proveedor, desde el renglón de un proveedor (R13).
-**Maqueta:** se diseña en la etapa 2.
+**Maqueta:** la de la versión 1.5 ([inventario](../../design/mockups/v15/screens.md)).
 
 **Muestra:** qué proveedor se separa; cómo queda el producto nuevo (el código, la descripción, la
 marca y el código de barras de su lista; el margen, el sector y la unidad de este; sin foto, mínimo
@@ -242,7 +242,7 @@ un.»), o cancelar. Una cantidad mayor que el stock no se acepta, y se dice en e
 
 ## 6. Historia
 
-En la ficha del producto, para cualquiera con sesión (R14). **Maqueta:** se diseña en la etapa 2.
+En la ficha del producto, para cualquiera con sesión (R14). **Maqueta:** la de la versión 1.5 ([inventario](../../design/mockups/v15/screens.md)).
 
 **Muestra:**
 
@@ -267,8 +267,8 @@ y Esc vuelve a la ficha.
 
 En el celular, al lado de la caja de búsqueda de Productos y de la de Vender (10), sin permiso propio
 (R15.1, R15.6); en la computadora, con un celular vinculado, que saca la foto, y sin él, la cámara
-con «Vinculá el celular», que ofrece vincularlo (R15.1). **Maqueta:** se diseña en la
-etapa 2.
+con «Vinculá el celular», que ofrece vincularlo (R15.1). **Maqueta:** la de la versión 1.5
+([inventario](../../design/mockups/v15/screens.md)).
 
 **El recorrido:**
 

@@ -43,4 +43,4 @@ en [rules.md](rules.md).
 
 ## Lo que falta decidir
 
-- Aprobar los colores (R11) y la maqueta del renglón «Colores», que todavía no está.
+- Aprobar los colores (R11). Su maqueta, con el renglón «Colores» y la muestra de las cuatro paletas, es la de la versión 1.5.

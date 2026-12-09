@@ -6,7 +6,7 @@ Las reglas están en [rules.md](rules.md) y sus partes
 ([factura y comprobante](rules-invoicing.md), [después de cobrar](rules-after-sale.md),
 [presupuestos, pedidos y «No llevó»](rules-quotes-orders.md)); acá se nombran por su número.
 
-**Maqueta:** se diseña en la etapa 2, para todas las pantallas de este capítulo.
+**Maqueta:** la de la versión 1.5, para todas las pantallas de este capítulo; dónde vive cada una, en el [inventario de la versión 1.5](../../design/mockups/v15/screens.md).
 
 Valen para todas, salvo que se diga otra cosa:
 

@@ -66,7 +66,7 @@ le guste usarlo.
   - **Fotos reales de los productos**: bajalas de bancos de imágenes de uso libre (Unsplash,
     Pexels, Wikimedia Commons), recortadas y del mismo estilo (fondo claro o recortadas,
     misma luz), y guardalas en la carpeta de la maqueta. Ilustraciones para estados vacíos.
-  - **Tipografía de verdad**: la del lenguaje visual (Manrope, en `docs/design/common/fonts/`)
+  - **Tipografía de verdad**: la del lenguaje visual (Kanit y Manrope, en `docs/design/mockups/v15/common/fonts/`)
     o, como propuesta, una de Google Fonts metida en la maqueta.
   - Íconos de una sola familia (podés usar una librería de íconos libre, como Lucide o
     Phosphor, copiando los SVG que uses), escala tipográfica marcada, el número que importa

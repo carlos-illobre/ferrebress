@@ -10,7 +10,7 @@ no llega a la otra, y una misma funcionalidad queda repartida en el doble de arc
 límites estrictos de tamaño por archivo y por función parten el código en cientos de piezas
 chicas, difíciles de recorrer.
 
-La funcionalidad es la misma en los dos; cambia la disposición. Las maquetas v2 lo muestran: la
+La funcionalidad es la misma en los dos; cambia la disposición. Las maquetas lo muestran: la
 barra lateral pasa a barra inferior, la columna de cobro pasa a quedar fija abajo, las tarjetas
 de los renglones son las mismas.
 
@@ -30,7 +30,7 @@ de los renglones son las mismas.
   copia al otro dispositivo sin que la pantalla lo sepa (ADR-017).
 - **La entrada** es una sola pantalla con piezas; las opciones que muestra dependen de las
   capacidades del dispositivo y los adornos de cada ancho los elige el CSS. Se ve como su maqueta
-  aprobada (`docs/design/mockups/sign-in/adapted/`).
+  aprobada (`docs/design/mockups/v15/desktop/sign-in/` y `phone/sign-in/`).
 
 ## Opciones descartadas
 
