@@ -77,19 +77,27 @@
     }));
   }
 
+
+  /* 14 · R18.2: en el núcleo, en lugar del gráfico, el reparto por medio de pago */
+  function mediaCard(D) {
+    var tot = D.sales.total || 1;
+    return B.tcard({ id: "media", title: "Por medio de pago", noDownload: true, body: B.rows(D.byMedium.filter(function (m) { return m.total; }).map(function (m) {
+      return { label: B.mediumDot(m.color) + m.name, value: FB.money(m.total), value2: B.pct(m.total / tot, 0) }; })) });
+  }
   B.mount(function (body, D) {
-    var P = D.P, s = D.sales, profit = B.can("profit"), debt = B.can("debt"), html = "";
+    var P = D.P, s = D.sales, profit = B.can("profit"), debt = B.can("debt"), html = "", full = B.full();
     if (B.data === "empty") {
       html += B.empty("chart-column", "No hubo ventas " + (P.id === "today" ? "hoy" : "en el período"), "Elegí otro período para ver cómo va el negocio. Lo que se debe y lo invertido se ven igual.", '<div class="row-flex"><button class="btn" data-pick="month">Este mes</button><button class="btn" data-pick="year">Este año</button></div>');
     } else {
-      var ws = sentences(D);
-      html += '<div class="bz-words"><span class="ico">' + FB.icon("sparkles", "icon-s") + '</span><div class="grow"><div class="w-first">' + ws[0] + "</div>" + (ws.length > 1 ? '<details class="disclosure"><summary>' + (ws.length - 1) + ' más</summary><div class="disclosure-body"><ul>' + ws.slice(1).map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div></details>" : "") + "</div></div>";
+      var ws = full ? sentences(D) : null;
+      if (full) html += '<div class="bz-words"><span class="ico">' + FB.icon("sparkles", "icon-s") + '</span><div class="grow"><div class="w-first">' + ws[0] + "</div>" + (ws.length > 1 ? '<details class="disclosure"><summary>' + (ws.length - 1) + ' más</summary><div class="disclosure-body"><ul>' + ws.slice(1).map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div></details>" : "") + "</div></div>";
       html += '<div class="kpis">' +
-        B.kpi({ wide: true, label: "Total vendido", icon: "receipt", value: FB.money(s.total), explain: "total", go: "business-sales", goLabel: "Ventas", cmp: B.cmp(s.total, D.salesPrev && D.salesPrev.total, D.salesYear && D.salesYear.total, { goodUp: true }) }) +
+        B.kpi({ wide: true, label: "Total vendido", icon: "receipt", value: FB.money(s.total), explain: "total", go: B.coreGo("business-sales"), goLabel: full ? "Ventas" : "", cmp: B.cmp(s.total, D.salesPrev && D.salesPrev.total, D.salesYear && D.salesYear.total, { goodUp: true }) }) +
         B.kpi({ label: "Ventas", icon: "shopping-cart", value: FB.thousands(s.count), explain: "count", cmp: B.cmp(s.count, D.salesPrev && D.salesPrev.count, D.salesYear && D.salesYear.count, { goodUp: true }) }) +
         B.kpi({ label: "Promedio", icon: "calculator", value: FB.money(s.avg), explain: "avg", cmp: B.cmp(s.avg, D.salesPrev && D.salesPrev.avg, D.salesYear && D.salesYear.avg, { goodUp: true }) }) + "</div>";
       var C = D.chart;
-      html += B.tcard({ id: "chart", title: "Ventas por " + (C.byMonth ? "mes" : "día"), sub: "Contra " + P.prevShort,
+      if (!full) html += mediaCard(D);
+      else html += B.tcard({ id: "chart", title: "Ventas por " + (C.byMonth ? "mes" : "día"), sub: "Contra " + P.prevShort,
         tools: '<div class="segmented block"><button data-view="chart" class="' + (asTable ? "" : "is-selected") + '">' + FB.icon("chart-column", "icon-s") + 'Gráfico</button><button data-view="table" class="' + (asTable ? "is-selected" : "") + '">' + FB.icon("list", "icon-s") + "Tabla</button></div>",
         body: asTable ? chartTable(C, profit) : '<div class="bz-legend"><span><i style="background:var(--series-sales)"></i>Ventas</span><span><i class="ghost"></i>Antes</span>' + (profit ? '<span><i class="line" style="background:var(--series-profit)"></i>Ganancia bruta</span>' : "") + '</div><div class="bz-chart"></div><div class="bz-tip" data-tip></div>' });
     }
@@ -100,7 +108,7 @@
         { label: "Resultado", cls: "big", value: '<span class="explain" data-explain="result" style="color:var(--' + (D.result >= 0 ? "success" : "error") + '-text)">' + B.money2(D.result) + "</span>" },
         { label: "Retiros del dueño", sub: "Aparte: no restan", value: FB.money(D.ownerWithdrawals), cls: "muted" }]) });
       html += B.tcard({ id: "money", title: "A hoy", sub: "No dependen del período", noDownload: true, body: B.rows([
-        { label: "Dinero invertido", value: '<span class="explain" data-explain="invested">' + B.money2(D.invested.total) + "</span>", go: "inventory" },
+        full ? { label: "Dinero invertido", value: '<span class="explain" data-explain="invested">' + B.money2(D.invested.total) + "</span>", go: "inventory" } : null,
         { label: "Deuda con proveedores", value: '<span class="explain" data-explain="debt">' + FB.money(B.sum(D.debt, "debt")) + "</span>", go: "business-purchases" },
         { label: "Vence en 7 días", value: '<span class="explain" data-explain="d7" style="color:var(--urgent-text)">' + FB.money(B.sum(D.debt, "d7")) + "</span>", go: "business-purchases" },
         { label: "Deben los clientes", sub: "Atrasado: " + FB.money(D.customers.late), value: '<span class="explain" data-explain="owe">' + FB.money(D.customers.owe) + "</span>", go: "to-remember" },
@@ -111,6 +119,7 @@
         { label: "Deuda con proveedores", value: '<span class="explain" data-explain="debt">' + FB.money(B.sum(D.debt, "debt")) + "</span>", go: "business-purchases" },
         { label: "Vence en 7 días", value: '<span class="explain" data-explain="d7">' + FB.money(B.sum(D.debt, "d7")) + "</span>", go: "business-purchases" }]) });
     }
+    if (!full) html = html.replace(/data-goto="business-purchases"/g, 'data-goto="suppliers-debt"');
     body.innerHTML = html;
     var host = FB.$(".bz-chart", body);
     if (host) { drawChart(host, D.chart, profit); tip(D.chart, profit); }

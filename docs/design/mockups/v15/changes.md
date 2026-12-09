@@ -282,6 +282,47 @@ En los dos: el aviso de copia vieja (15 · R6.6).
 - En los dos, «Bajar» anda sin conexión (17 · R1.5), como dice la parte 15.
 - En el celular, «Seguir dibujando» pasó a «Dibujar», como en la computadora (mismos textos).
 
+### 18 · Tienda de extensiones (`extension-store`, nueva)
+
+- **Más → Extensiones**, en los dos dispositivos, después de Administración y antes del Manual (00 · R12.3); la ve todo el mundo. En la computadora, la lista a la izquierda y la ficha al costado, como Productos (↑ ↓, Enter; Alt I instala, Alt D desinstala, Alt P la pide); en el celular, la lista en tarjetas y la ficha en una página.
+- **La ficha:** «Gratis», «Para vos» o «Para toda la ferretería», cuánto pesa la descarga, qué agrega, qué necesita (con las extensiones que hacen falta, que se instalan juntas) y capturas. El botón grande es la tarea: «Instalar», «Desinstalar» (o «… para vos») o, sin «Instalar extensiones», «Pedírsela al administrador» con un renglón opcional; después, «Pedida» o «El administrador dijo que no por ahora», y se puede volver a pedir.
+- **Los pedidos sin contestar**, arriba de la lista, para quien tiene el permiso: quiénes, cuándo y para qué, con «Instalar» y «Ahora no»; el número va en la opción Extensiones.
+- **Instalar:** si hay que reiniciar el servidor, primero el aviso con Instalar y Cancelar; después «Descargando…» con su avance, «Instalando…» y «Reiniciando el servidor…», mientras el marco muestra «Reconectando…» (pieza nueva del kit, `FB.reconnecting`, también en el panel como aviso del marco). Si falla, «No se pudo instalar <extensión>» con «Probar de nuevo».
+- **Desinstalar** confirma con lo que deja de verse, los datos que se guardan, lo que está en curso y, en «Conectar una IA», que se cortan las conexiones; el Superadministrador puede «Borrar sus datos».
+- **Sin catálogo:** «La tienda de Ferrebress no contesta; lo instalado sigue andando»: no se instala, se desinstala. Sin conexión, nada.
+- **El panel «Estados»** suma: la ficha abierta, el catálogo, al instalar (sale bien o falla), lo que está en curso, Superadministrador, «dos a la vez», los pedidos y el pedido del Vendedor. La tienda vista por un Vendedor es «Quién entró: Vendedor».
+
+### Lo que no está instalado (18 · R3.4), en el kit
+
+- **Estado nuevo del panel, «Extensiones instaladas»:** todas, ninguna (solo el núcleo), todas menos IA y Lectores, o como quedaron en la tienda. Se guarda en la sesión del navegador (`fb-v15-ext`), así lo que se instala o desinstala en la tienda cambia el menú en la próxima pantalla. Se puede forzar con `?ext=all|core|noai|-id,-id`.
+- **De arranque está todo menos «Lectores generados por IA»,** que es la pedida del ejemplo.
+- **Más se abría con error en la computadora:** el marco buscaba la parte Más por su lugar en la lista, que cambió cuando Caja pasó a ser parte; ahora la busca por su id.
+- **Lo de una extensión que no está no aparece:** opciones del menú, pestañas, permisos (`FB.can` devuelve que no), el vínculo del celular (Espejo) y «Avisar» (Mejoras y errores). Si se abre una pantalla de una extensión que no está, dice «Ya no está instalada» y a los 5 segundos va a la primera opción.
+
+### Las versiones del núcleo de 02, 04, 06 y 14 (con «Extensiones instaladas: ninguna»)
+
+- **Usuarios (02):** solo los roles fijos, sin roles a medida, sin el filtro por rol ni las sesiones y los celulares de cada persona.
+- **Configuración (04):** solo «Instalar» y «Sin conexión»; los dispositivos con el nombre del navegador; sin «Así la tenés».
+- **Administración (06):** los ajustes del núcleo (redondeo, márgenes, el tope del DNI, ARCA, rubros y el negocio); sin IA, IA conectadas ni Archivos; Anomalías sin filtros.
+- **Cómo va el negocio (14):** sin el resumen en palabras, el gráfico, el rango libre, el año pasado ni bajar planillas; en su lugar, «Por medio de pago».
+
+### 19 · Conectar una IA (`ai-authorize` y `ai-connections`, nuevas; «Mis IA conectadas» en `device-settings`)
+
+- **`ai-authorize`**, sin el marco: «Entrar con Google» en ese momento (R11.3, con el porqué en «?»), y después la tarjeta con qué IA pide conectarse, quién entró, «Actúa con tus permisos», «Lo que lea sale hacia <IA>» y «El costo de la IA es tuyo» (cada uno con su «?»), el interruptor «Solo leer», «No autorizar» y «Autorizar». Estados: el paso, qué IA, el Vendedor (dice qué permiso falta y no deja) y sin la extensión. El marco suma `data-states="on"` para que una página sin marco tenga su panel.
+- **Mis IA conectadas**, en Configuración → Lo tuyo, con el interruptor «Dispositivos · IA conectadas»: cada conexión con desde cuándo, último uso, cuándo vence y «Solo leer»; «Cortar» con confirmación; la dirección para una IA nueva, con «Copiar».
+- **`ai-connections`**, en Más → Administración: el interruptor «Conectar una IA», con «Deshacer» (apagado: «ninguna IA anda; las conexiones siguen»), y las conexiones de todos, con su dueño y «Cortar». Sin «Cambiar los ajustes» se ve sin interruptor activo ni «Cortar».
+- **«Lo que pide la IA» (pantalla 3) no se hizo:** llega con las funciones que cambian algo.
+
+### El logo
+
+- **El oficial es la F de cintas (Mejorada A)**, en `common/brand/` (y en `docs/design/common/brand/`), con sus `.png` vueltos a sacar del vector. Va en el menú lateral (40 px; minimizado, el isotipo, con su versión oscura), en la entrada y la portada (96 px en la computadora), en el favicon (`isotype-small.svg`) y en el ícono de la aplicación (`isotype.svg`). La hoja `logo/` marca la A como la elegida.
+
 ## Lo que queda para Carlos
 
 - Nada del kit queda pendiente: lo que estaba en esta lista está corregido (ver «El kit»).
+- **¿El número de pedidos de extensiones va también en la parte Más?** Hoy va solo en la opción Extensiones; la parte Más cuenta solo las anomalías (00 · R1.9).
+- **¿«Desinstalar» en rosa suave?** La regla dice que la acción principal de la ficha de una instalada es desinstalar; en turquesa invitaría a hacerlo. Se puso en rosa suave, grande, y la confirmación en rosa fuerte.
+- **¿Las «Para vos» son por persona?** En la maqueta, lo instalado es uno solo para todos: «Configuración completa» y «Espejo» dicen «Instalada para vos», pero el Vendedor y el Administrador ven lo mismo.
+- **¿Qué ve el Vendedor de una «Para toda la ferretería» ya instalada?** Se puso «Instalada», sin botón.
+- **Las pantallas viejas que muestran la IA en los lectores** no cambian si «Lectores generados por IA» no está instalada: la puerta está en el menú y en Administración, no adentro de cada pantalla.
+- **Otras maquetas fuera de la 1.5** (`sign-in-google-loading/`, `sign-in-phone-dark/`, `app-frame/`) usan `logo-on-light.png` y `logo-on-dark.png` con `width="812" height="208"`: con el logo nuevo (más alto) se ven aplastadas. No se tocaron, porque no son de la 1.5.

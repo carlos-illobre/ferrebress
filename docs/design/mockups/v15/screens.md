@@ -210,6 +210,25 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `process` | El proceso | 2 | `desktop/process/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `process-editor` | El editor | 3 | `desktop/process-editor/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 
+## 18 · Tienda de extensiones
+
+| Id | Pantalla | Sección | Dónde vive | Estado | Celular |
+|---|---|---|---|---|---|
+| `extension-store` | Más → Extensiones: la lista, los pedidos y la ficha | 1 a 5 | `desktop/extension-store/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia; la ficha, en una página) |
+| `extension-install` | Instalar (también varias juntas), descargar, reiniciar y fallar | 2 y 3 | Diálogo y avance en `extension-store` | Hecha (vive en `extension-store`) | Sí · hecha (vive en `extension-store`) |
+| `extension-uninstall` | Desinstalar y borrar sus datos | 4 | Diálogos en `extension-store` | Hecha (vive en `extension-store`) | Sí · hecha (vive en `extension-store`) |
+| `reconnecting` | «Reconectando…» mientras se reinicia el servidor | 5 | Kit (`FB.reconnecting`, aviso del marco) | Hecha (kit) | Sí · hecha (kit) |
+| `core-versions` | Las versiones del núcleo de 02, 04, 06 y 14 | — | Estado «Extensiones instaladas» del panel, en `users`, `device-settings`, `administration` y `overview` | Hecha (vive en cada pantalla) | Sí · hecha (vive en cada pantalla) |
+
+## 19 · Conectar una IA
+
+| Id | Pantalla | Sección | Dónde vive | Estado | Celular |
+|---|---|---|---|---|---|
+| `ai-authorize` | Autorizar una IA (sin el marco) | 1 | `desktop/ai-authorize/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
+| `my-ai` | Mis IA conectadas | 2 | Configuración → Lo tuyo, en `device-settings` (`?mine=ai`) | Hecha (vive en `device-settings`) | Sí · hecha (vive en `device-settings`) |
+| `ai-requests` | Lo que pide la IA | 3 | — | Afuera: llega con las funciones que cambian algo | Afuera |
+| `ai-connections` | Más → Administración → IA conectadas | 4 | `desktop/ai-connections/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
+
 ## Lo que otros capítulos suman a pantallas existentes
 
 Las secciones «Lo que se agrega a otras pantallas» y «Lo que se agrega a Administración» de cada

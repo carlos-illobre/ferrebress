@@ -138,7 +138,7 @@ sin sumar variables.
   - la cámara, el visor de fotos y el lector, que ya eran oscuros;
   - el panel «Estados», que no es parte del diseño (en oscuro suma un borde);
   - el botón de Google, que es de Google: «outline» en claro y «filled_black» en oscuro.
-- **El logo:** `logo-on-dark.png` en oscuro, en el menú y en la entrada.
+- **El logo:** `logo-on-dark.svg` (la F y el nombre en crema, la punta naranja) en oscuro, en el menú y en la entrada; el isotipo, `isotype-dark.svg`.
 
 #### La paleta oscura (`common/theme-dark.css`)
 
@@ -306,12 +306,16 @@ el avatar de una persona dada de baja; y, por un pelo, el stock de un renglón a
 
 ### El logo: la F de cintas
 
-El logo nuevo es el del estilo que trajo Carlos (`logo/reference/carlos-reference.webp`): una «F»
-hecha de dos cintas que giran como la espiral de una mecha, con la punta naranja abajo y
-«errebress» pegado. La hoja [`logo/`](logo/index.html) lo muestra fiel a la referencia y con dos
-mejoras, en claro y en oscuro, a 64, 32 y 16 px, en una tinta y en el menú, la entrada, la pestaña,
-el ícono de 512 y el ticket. Carlos elige entre la fiel y las mejoradas; recién entonces se pasa a
-`../../common/brand/`.
+El logo oficial es **la F de cintas, en su versión Mejorada A** (`logo/brand-improved/`, copiada a
+`../../common/brand/` y a `common/brand/`), del estilo que trajo Carlos
+(`logo/reference/carlos-reference.webp`): una «F» hecha de dos cintas que giran como la espiral de
+una mecha, con la punta naranja abajo y «errebress» pegado. Va **a color en todas partes:** en el menú
+lateral (40 px de alto; minimizado, el isotipo de 34), en la entrada (96 px en la computadora, 80 en el
+celular) y en la portada; el favicon es la F simplificada (`isotype-small.svg`) y el ícono de la
+aplicación, el isotipo. Como es más alto y menos ancho que el anterior, cada lugar lo fija por su alto
+y sus atributos `width` y `height` guardan su proporción (641 × 228). La hoja [`logo/`](logo/index.html)
+lo muestra con la fiel y la B, que quedan como consulta, en claro y en oscuro, a 64, 32 y 16 px, en una
+tinta y en el menú, la entrada, la pestaña, el ícono de 512 y el ticket.
 
 **Qué lo hace distinto** de las propuestas anteriores, que eran ilustraciones (un taladro realista,
 pixel art, línea fina) o geometría quieta:
@@ -353,7 +357,7 @@ de una fuente instalada. Las capturas de la entrada con cada versión están en 
 (`new-`, `improved-` e `improved-b-sign-in-dark.png`).
 
 **Anteriores.** El logo que estaba (la «F» clara calada en un bloque verde, con caña de tornillo y
-barra naranja) se guarda en `logo/previous/`. Las propuestas descartadas siguen en `logo/` (los
+barra naranja) queda como consulta en `logo/previous/`. Las propuestas descartadas siguen en `logo/` (los
 `.svg` sueltos: taladro realista, pixel art, F taladro de línea y de bloques, tornillo con tilde,
 etiqueta, F tornillo) y aparecen apagadas al pie de la hoja.
 
@@ -1575,3 +1579,54 @@ No tiene pantallas propias con marco. La luz, lo pendiente, el aviso al salir, l
 - **Se achicó:** «Está completo: se puede publicar» pasó a «Listo para publicar», chico y verde.
 - **Se guardó:** «Bajar» y «Descartar el borrador» en el «…»; en «?», qué va en «Quién lo hace», el
   largo de las respuestas y las teclas.
+
+### 18 · Tienda de extensiones
+
+**El sistema, en el kit.** Cada pantalla, pestaña y permiso que viene con una extensión está atado a
+ella en los dos marcos (`SCREEN_EXT` y `PERM_EXT`); lo que no está instalado no aparece, y
+`FB.can` devuelve que no. Lo instalado vive en la sesión del navegador y se cambia en la tienda o con
+el estado «Extensiones instaladas» del panel (todas, ninguna, todas menos IA y Lectores, o como
+quedaron en la tienda): así se ven las versiones del núcleo de Usuarios, Configuración,
+Administración y Cómo va el negocio sin otra copia de esas pantallas. `FB.reconnecting(ms)` es la
+franja «Reconectando…» de arriba, mientras se reinicia el servidor. La lógica de la tienda es una
+sola para los dos dispositivos (`common/extension-store.js`, con los datos en
+`common/extensions-data.js`); cada uno solo arma su disposición.
+
+#### `extension-store` · Más → Extensiones (18 · 1 a 5)
+
+- **La tarea:** elegir una extensión y el botón grande de su ficha (Instalar, Desinstalar o
+  Pedírsela al administrador).
+- **A la vista:** la lista con su nombre, para qué es y si está instalada; la ficha con el botón, la
+  descripción, qué agrega y qué necesita; los pedidos sin contestar arriba, para quien instala.
+- **Se achicó:** «Gratis», «Para vos», el peso y el estado, en pastillas chicas; «Para toda la
+  ferretería · Gratis» en gris debajo de cada una; las capturas, dibujos chicos que se agrandan.
+- **Se guardó en «?»:** cuántas hay y qué es una extensión, por qué se reinicia el servidor, qué
+  pasa con los datos al desinstalar y por qué no contesta la tienda.
+
+### 19 · Conectar una IA
+
+#### `ai-authorize` · Autorizar una IA (19 · 1)
+
+- **La tarea:** «Autorizar» (o no).
+- **A la vista:** qué IA pide conectarse, quién entró, tres renglones cortos (actúa con tus permisos,
+  lo que lea sale hacia la IA, el costo es tuyo), «Solo leer» y los dos botones. Antes, «Entrar con
+  Google».
+- **Se guardó en «?»:** por qué se entra de nuevo, qué puede hacer, qué sale y qué no, y quién paga.
+- **Sin el marco:** es la página a la que lleva la IA, como la entrada; con `data-states="on"` tiene
+  igual el panel «Estados».
+
+#### `ai-connections` · Más → Administración → IA conectadas (19 · 4)
+
+- **La tarea:** ver quién conectó qué y cortar una.
+- **A la vista:** el interruptor «Conectar una IA» y las conexiones, con su dueño, la IA, «Solo leer»,
+  desde, último uso, vence y «Cortar».
+- **Se guardó en «?»:** qué hace el interruptor apagado y qué pasa al cortar.
+
+**«Mis IA conectadas»** vive en Configuración → Lo tuyo (`device-settings?mine=ai`), con la dirección
+para una IA nueva. **«Lo que pide la IA» (19 · 3)** no se hizo: llega con las funciones que cambian
+algo.
+
+**Lo que frena el minimalismo:** R3.2 pide que la página de autorizar diga, siempre a la vista, que
+actúa con los permisos, que lo que lea sale hacia la IA y que el costo es de la persona: se dejaron
+como tres renglones cortos con su «?». Propuesta: que la regla pida que se vean los tres avisos y deje
+el detalle en la ayuda, como quedó.

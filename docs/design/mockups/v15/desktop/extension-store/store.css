@@ -1,0 +1,69 @@
+/* Más → Extensiones (18): la lista a la izquierda y la ficha al costado, como Productos. */
+.xs { display: grid; grid-template-columns: minmax(0, 1fr) 468px; gap: 20px; height: 100%; min-height: 0; }
+.xs-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.xs-top { display: flex; align-items: center; gap: 8px; padding: 0 4px; }
+.xs-list { flex: 1; min-height: 0; overflow: auto; display: grid; gap: 8px; align-content: start; padding: 2px 2px 12px; }
+
+/* Un renglón: ícono, nombre, la línea corta y si está instalada */
+.xs-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 16px; border-radius: var(--radius-card); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-1); text-align: left; transition: transform var(--time-micro) var(--ease); }
+.xs-row:hover { background: var(--surface-hover); }
+.xs-row:active { transform: scale(.995); }
+.xs-row.is-open { border-color: var(--pine); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pine) 14%, transparent); }
+.xs-row .nm { font-weight: 750; font-size: 15.5px; line-height: 21px; }
+.xs-row .sh { font-size: 13.5px; color: var(--text-2); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xs-row .who { font-size: 12px; color: var(--text-3); font-weight: 650; }
+.xs-row .st { display: flex; gap: 6px; align-items: center; }
+
+/* Los pedidos sin contestar (R12.2), arriba de la lista */
+.xs-reqs { padding: 12px 14px; display: grid; gap: 10px; border-color: color-mix(in srgb, var(--urgent) 45%, var(--border)); }
+.xs-req { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.xs-req .nm { font-weight: 750; }
+.xs-req .why { font-size: 13px; color: var(--text-2); font-weight: 600; }
+.xs-req .acts { display: flex; gap: 6px; }
+
+/* La ficha */
+.xs-card { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.xs-card .xs-body { flex: 1; overflow: auto; padding: 20px 22px; display: grid; gap: 18px; align-content: start; }
+.xs-head { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; }
+.xs-head .type-ico { width: 56px; height: 56px; border-radius: 18px; }
+.xs-head .type-ico .icon { width: 28px; height: 28px; }
+.xs-head h2 { margin: 0; font: 600 22px/28px var(--font-display); }
+.xs-head .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.xs-act { display: grid; gap: 10px; }
+.xs-act .btn.lg { width: 100%; justify-content: center; }
+.xs-act .row { display: flex; gap: 8px; align-items: center; }
+.xs-progress { display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--radius); background: var(--sunken); }
+.xs-progress .l { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; }
+.xs-progress .meter { height: 8px; }
+.xs-progress .meter > b { width: 100%; transform: scaleX(0); transition: transform 240ms linear; }
+.xs-long { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink); font-weight: 500; }
+.xs-sec { display: grid; gap: 8px; }
+.xs-adds { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.xs-adds li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; font-size: 14px; font-weight: 600; line-height: 20px; }
+.xs-adds li .icon-s { color: var(--pine-text); margin-top: 2px; }
+.xs-adds li small { display: block; color: var(--text-3); font-weight: 650; font-size: 12px; }
+.xs-shots { display: flex; gap: 10px; }
+.xs-shot { flex: 1; display: grid; gap: 6px; text-align: left; min-width: 0; }
+.xs-shot .mini { height: 92px; border-radius: 12px; background: var(--wash, var(--background)); border: 1px solid var(--border); padding: 8px; display: grid; grid-template-columns: 22px 1fr; gap: 6px; overflow: hidden; transition: transform var(--time-micro) var(--ease); }
+.xs-shot:hover .mini { transform: translateY(-2px); }
+.xs-shot .mini .side { border-radius: 6px; background: var(--surface); display: grid; align-content: start; gap: 4px; padding: 4px; }
+.xs-shot .mini .side i { height: 4px; border-radius: 2px; background: var(--sunken-2); }
+.xs-shot .mini .side i:first-child { background: var(--pine); }
+.xs-shot .mini .main { display: grid; gap: 5px; align-content: start; }
+.xs-shot .mini .main .bar { height: 8px; width: 55%; border-radius: 4px; background: var(--ink); opacity: .75; }
+.xs-shot .mini .main .row { height: 14px; border-radius: 5px; background: var(--surface); display: flex; align-items: center; padding: 0 5px; gap: 4px; }
+.xs-shot .mini .main .row i { height: 4px; border-radius: 2px; background: var(--sunken-2); flex: 1; }
+.xs-shot .mini .main .row b { width: 14px; height: 6px; border-radius: 3px; background: var(--action); }
+.xs-shot .cap { font-size: 12.5px; color: var(--text-2); font-weight: 650; }
+.xs-shot-big .mini { height: 300px; grid-template-columns: 70px 1fr; gap: 14px; padding: 16px; border-radius: 16px; }
+.xs-shot-big .mini .side { gap: 10px; padding: 10px; }
+.xs-shot-big .mini .side i { height: 8px; }
+.xs-shot-big .mini .main { gap: 12px; }
+.xs-shot-big .mini .main .bar { height: 16px; }
+.xs-shot-big .mini .main .row { height: 36px; padding: 0 12px; gap: 10px; }
+.xs-shot-big .mini .main .row i { height: 8px; }
+.xs-shot-big .mini .main .row b { width: 40px; height: 14px; }
+.xs-foot { border-top: 1px solid var(--border); padding: 12px 22px; display: flex; align-items: center; gap: 10px; }
+.xs-foot .grow { flex: 1; }
+.xs-gone { display: grid; gap: 6px; margin: 0; padding-left: 18px; font-size: 14px; font-weight: 600; }
+.xs-ask { display: grid; gap: 8px; }

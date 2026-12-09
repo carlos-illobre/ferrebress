@@ -140,7 +140,7 @@
       '  <div style="display:grid;gap:10px"><h3 class="sec-title"><span class="grow">Roles · ' + p.roles.length + "</span>" +
       (D.viewerCan("manageRoles") ? '<button class="btn sm btn-plain" data-act="roles" data-key="L">' + FB.icon("shield-check", "icon-s") + "Cambiar los roles</button>" : "") + "</h3>" +
       '  <div class="pc-roles">' + p.roles.map(function (r) { var R = D.role(r); return '<div class="role-chip"><span class="tile sm">' + FB.icon(R.icon, "icon-s") + '</span><div style="min-width:0"><div class="nm">' + R.name + "</div>" + (R.desc ? '<div class="ds">' + FB.esc(R.desc) + "</div>" : "") + "</div></div>"; }).join("") + "</div></div>" +
-      (p.me ? // 02 · R5.1: la tarjeta propia no repite sus sesiones ni sus celulares: lleva a Configuración
+      (D.core && !p.me ? "" : p.me ? // 02 · R5.1; sin «Usuarios completo», sin sesiones ni celulares (R8.4): la tarjeta propia no repite sus sesiones ni sus celulares: lleva a Configuración
         '  <button class="me-link" data-go="device-settings">' + FB.icon("settings", "icon") + '<span class="grow"><b>Tus sesiones y celulares</b><span class="quiet">En Configuración</span></span>' + FB.icon("chevron-right", "icon-s") + "</button>" +
         (D.viewerCan("managePeople") ? '<div class="quieter">' + FB.icon("info", "icon-s") + " A vos mismo te da de baja otra persona.</div>" : "") :
       '  <div style="display:grid;gap:8px"><h3 class="sec-title"><span class="grow">Sesiones abiertas · ' + sessions.length + "</span>" +
@@ -426,10 +426,12 @@
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$;
     D.quietDialogs();
+    if (!FB.ext.installed("users-full")) D.applyCore();   // 02 · R8: la versión del núcleo
     if (!FB.can("users")) return; // Sin permiso: lo muestra el marco, sin los botones de la cabecera (R7.7)
     // Lo que no se puede usar no aparece (R7.7)
     $$("[data-need]").forEach(function (b) { if (b.dataset.need.split(" ").some(function (x) { return !D.viewerCan(x); })) b.remove(); });
     if (!D.viewerCan("manageRoles")) $$('.tab[data-go="roles"]').forEach(function (t) { t.remove(); });
+    if (D.core) $("#us-role").style.display = "none";   // 02 · R8.1: sin el filtro por rol
     $("#us-role").innerHTML = '<option value="">Todos los roles</option>' + D.ROLES.map(function (r) { return '<option value="' + r.id + '">' + r.name + "</option>"; }).join("");
     var input = $("#us-q");
     list = FB.list($(".people-list"), { rows: ".p-row", input: input, onEnter: function (el) {

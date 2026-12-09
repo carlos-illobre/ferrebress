@@ -349,8 +349,8 @@ body.mouse-mode tr.is-marked td { background: transparent; }
 .app { display: grid; grid-template-columns: var(--sidebar) 1fr; height: 100vh; min-width: 1024px; transition: grid-template-columns var(--time-nav) var(--ease); }
 .sidebar { position: relative; z-index: 5; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: var(--s4) var(--s3) var(--s3); gap: 2px; min-width: 0; }
 .brand { display: flex; align-items: center; gap: var(--s2); height: 40px; padding: 0 4px 0 8px; margin-bottom: 20px; }
-.brand .logo { height: 30px; width: auto; }
-.brand .iso { display: none; width: 30px; height: 30px; }
+.brand .logo { height: 40px; width: auto; }
+.brand .iso { display: none; width: 34px; height: 34px; }
 .brand .collapse { margin-left: auto; }
 .nav-part { position: relative; display: flex; align-items: center; gap: var(--s3); height: 42px; padding: 0 var(--s3); border-radius: var(--radius); color: var(--text-2); font-weight: 650; font-size: 15px; text-align: left; width: 100%; text-decoration: none; transition: background-color var(--time-micro); }
 .nav-part:hover { background: var(--sunken); color: var(--ink); }
@@ -735,6 +735,9 @@ html[data-theme="dark"] .theme-ico.moon { opacity: 0; transform: rotate(90deg) s
 html[data-theme="dark"] .brand .logo-light { display: none; }
 html[data-theme="dark"] .brand .logo-dark { display: block; }
 .app.is-collapsed .brand .logo-dark { display: none; }
+.app.is-collapsed .brand .iso-dark { display: none; }
+html[data-theme="dark"] .app.is-collapsed .brand .iso-light { display: none; }
+html[data-theme="dark"] .app.is-collapsed .brand .iso-dark { display: block; }
 .app.is-collapsed .brand .theme-btn { margin: 0; }
 
 /* La luz de la conexión (00 · R4.1): solo la luz; la tarjeta, arriba, al tocarla o sola si hay algo pendiente */

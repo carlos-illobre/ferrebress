@@ -89,6 +89,8 @@
 
   /* ---------- La lista ---------- */
   function renderFilters() {
+    // 06 · R23.3: sin «Administración completa», solo las abiertas, sin filtros ni revisadas ni cerradas
+    if (!FB.ext.installed("admin-full")) { $("[data-filters]").style.display = "none"; return; }
     var typeLabel = S.type || (S.chapter ? "Todo «" + S.chapter + "»" : "Tipo");
     $("[data-filters]").innerHTML = [["open", "Abiertas"], ["reviewed", "Revisadas"], ["closed", "Cerradas"]].map(function (s) {
       return '<button class="chip' + (S.state === s[0] ? " is-selected" : "") + '" data-st="' + s[0] + '">' + s[1] + ' <span class="n">' + count(s[0]) + "</span></button>";

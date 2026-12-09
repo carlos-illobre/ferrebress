@@ -13,6 +13,13 @@
   var offopt = q0.get("offopt") || null;              // off | downloading | on | old | nospace (manda sobre lo guardado)
   var deviceName = "Compu del mostrador", otherNamed = ["Compu de la caja", "Compu del depósito", "Notebook de casa"];
   var mineLoaded = true;
+  var full = true;                                     // 04 · R12: con «Configuración completa» (se fija en fb:ready)
+  var mineView = q0.get("mine") === "ai" ? "ai" : "devices";
+  /* Mis IA conectadas (19 · R3.5): con la extensión «Conectar una IA» y el permiso. Datos inventados. */
+  var AI_URL = "https://ferreteria.ejemplo.com.ar/mcp";
+  var MY_AI = q0.get("myai") === "none" ? [] : [
+    { id: "a1", name: "Claude", since: "02/12", read: true, used: ["hoy", "10:14"], until: "01/01/2027" },
+    { id: "a2", name: "Asistente del escritorio", since: "20/11", read: false, used: "05/12", until: "20/12" }];
 
   /* ---------------- Lo guardado (R1.3, R1.5): si no se puede guardar, vale mientras esté abierta ---------------- */
   function key() { return "fb-v15-prefs-" + (FB ? FB.state.persona : "admin"); }
@@ -84,6 +91,9 @@
   function renderPrefs(changed) {
     var off = FB.offline();
     var rows = [];
+    // 04 · R12.2: sin «Configuración completa», solo «Instalar» y «Trabajar sin conexión»: Lavanda, con
+    // movimiento, 24 horas y el nombre que arma el sistema, sin verse ni cambiarse
+    if (full) {
     // Los colores: la paleta de este dispositivo (arriba de todo, porque es lo más visual)
     rows.push(paletteRow());
     // El nombre del dispositivo (R9): es de la computadora y vive en el servidor
@@ -95,8 +105,9 @@
     rows.push(prefRow("motion", "sparkles", "Animaciones",
       systemReduce ? "Este dispositivo ya pide no animar: todo aparece en el acto, elijas lo que elijas. Lo que elijas vale el día que deje de pedirlo." : P.motion ? "Las pantallas, las hojas y los avisos entran y salen con un movimiento corto." : "Todo aparece y desaparece en el acto. La marca de espera y la barra de avance se siguen moviendo.",
       '<button class="switch' + (P.motion ? " is-on" : "") + '" role="switch" aria-checked="' + P.motion + '" aria-label="Animaciones" data-act="motion" data-key="A"></button>', "", "", systemReduce ? "Este dispositivo pide no animar" : ""));
+    }
     // Formato de la hora (R3)
-    rows.push(prefRow("hour", "clock", "Formato de la hora", "Cambia cómo se escribe la hora en toda la aplicación. La hora es la del negocio; lo que se imprime no cambia.", "",
+    if (full) rows.push(prefRow("hour", "clock", "Formato de la hora", "Cambia cómo se escribe la hora en toda la aplicación. La hora es la del negocio; lo que se imprime no cambia.", "",
       '<div class="segmented" role="radiogroup" aria-label="Formato de la hora" data-act="hour-toggle" data-key="H"><button role="radio" class="' + (P.hour === "24" ? "is-selected" : "") + '" aria-checked="' + (P.hour === "24") + '" data-act="hour" data-v="24">24 horas <span class="ex">14:30</span></button><button role="radio" class="' + (P.hour === "12" ? "is-selected" : "") + '" aria-checked="' + (P.hour === "12") + '" data-act="hour" data-v="12">a. m./p. m. <span class="ex">2:30 p. m.</span></button></div>'));
     // Instalar (R4)
     if (install === "can") rows.push(prefRow("install", "app-window", "Instalar en este dispositivo", "La abrís desde su ícono, como cualquier otra aplicación. Se desinstala desde el sistema.",
@@ -106,6 +117,7 @@
     if (FB.can("workOffline")) rows.push(offlineRow(off));
     $(".prefs").innerHTML = rows.join("");
     FB.decorate($(".prefs"));
+    if (!full) return;
     paintNameCount();
     summary(changed);
     var inp = $("#ds-name");
@@ -177,8 +189,11 @@
   }
 
   /* ---------------- Lo tuyo (R6 a R8, R10) ---------------- */
+  function aiOn() { return FB.ext.installed("connect-ai") && FB.can("connectAi"); }
   function renderMine() {
     var off = FB.offline(), box = $(".mine-body");
+    paintMineHead();
+    if (mineView === "ai" && aiOn()) { renderMyAi(box, off); return; }
     $("[data-mine-sub]").textContent = sessionsCount() ? sessionsCount() + " sesiones abiertas · " + DEVICES.filter(function (d) { return d.print; }).length + " celulares con huella" : "Sin sesiones abiertas en otros dispositivos";
     var closeAll = $('[data-act="close-all"]'); closeAll.hidden = sessionsCount() < 2;
     closeAll.classList.toggle("is-offline-dim", off || !mineLoaded);
@@ -196,6 +211,39 @@
       ["mouseleave", "blur"].forEach(function (ev) { b.addEventListener(ev, function () { blk.classList.remove("will-cut"); }); });
     });
   }
+  /* La cabecera de «Lo tuyo»: con «Conectar una IA», el interruptor Dispositivos · IA conectadas */
+  function paintMineHead() {
+    var seg = $(".mine-seg");
+    if (!aiOn()) { if (seg) seg.parentNode.removeChild(seg); mineView = "devices"; return; }
+    if (!seg) {
+      seg = FB.h('<div class="segmented mine-seg" role="tablist" aria-label="Lo tuyo"><button role="tab" data-act="mine-view" data-v="devices">Dispositivos</button><button role="tab" data-act="mine-view" data-v="ai">IA conectadas <span class="n"></span></button></div>');
+      $(".mine .card-head").insertBefore(seg, $('.mine [data-act="close-all"]'));
+    }
+    $$("button", seg).forEach(function (b) { var on = b.dataset.v === mineView; b.classList.toggle("is-selected", on); b.setAttribute("aria-selected", on); });
+    $(".n", seg).textContent = MY_AI.length || "";
+    $(".mine .t-section").firstChild.textContent = "Lo tuyo ";
+    if (mineView === "ai") { $("[data-mine-sub]").textContent = MY_AI.length ? MY_AI.length + (MY_AI.length === 1 ? " IA conectada" : " IA conectadas") : "Ninguna IA conectada"; $('[data-act="close-all"]').hidden = true; }
+  }
+  /* Mis IA conectadas (19 · R3.5): cada conexión, «Cortar» y la dirección para conectar una nueva */
+  function renderMyAi(box, off) {
+    var rows = MY_AI.map(function (a) {
+      return '<div class="dev-block ai-conn" data-ai="' + a.id + '"><div class="db-head"><span class="tile">' + FB.icon("bot", "icon") + '</span><div style="min-width:0"><div class="nm">' + FB.esc(a.name) + (a.read ? ' <span class="pill pine sm">Solo leer</span>' : "") + '</div><div class="dt">Desde el ' + a.since + " · último uso " + when(a.used) + " · vence el " + a.until + "</div></div>" +
+        '<button class="btn sm btn-soft" data-act="ai-cut" data-row>' + FB.icon("unplug", "icon-s") + "Cortar</button></div></div>";
+    }).join("");
+    box.innerHTML = (off ? '<div class="mine-offline fade-in">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión</span></div>' : "") +
+      '<div class="' + (off ? "is-offline-dim" : "") + '">' + (rows || '<div class="empty" style="padding:28px 12px"><div class="badge">' + FB.icon("bot", "icon-xl") + '</div><div class="t-section">Ninguna IA conectada</div></div>') +
+      '<div class="ai-new"><div class="group-head">Conectar una IA nueva <button class="help-q" data-help="Dale esta dirección a tu IA como servidor MCP. Ella te lleva a una página de Ferrebress donde entrás con Google y la autorizás. La IA es tuya: su costo y lo que lea, también." data-help-title="Conectar una IA" aria-label="Cómo se conecta">?</button></div>' +
+      '<div class="ai-url"><span class="num">' + AI_URL + '</span><button class="btn sm" data-act="ai-copy">' + FB.icon("copy", "icon-s") + "Copiar</button></div>" +
+      '<a href="../ai-authorize/index.html" class="link quiet">Ver la página de autorizar ›</a></div></div>';
+    FB.decorate(box);
+  }
+  function cutAi(id) {
+    var a = MY_AI.filter(function (x) { return x.id === id; })[0]; if (!a) return;
+    var d = FB.dialog({ size: "sm", icon: "unplug", tone: "error", title: "¿Cortar «" + FB.esc(a.name) + "»?", subtitle: "Su próximo pedido se rechaza",
+      body: '<p class="t-body" style="margin:0">No se deshace: para volver, se autoriza de nuevo.</p>',
+      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-danger strong" data-a="ok" data-key="C">Cortar</button>' });
+    FB.$('[data-a="ok"]', d.el).addEventListener("click", function () { d.close(); MY_AI = MY_AI.filter(function (x) { return x !== a; }); renderMine(); FB.toast("Cortaste «" + FB.esc(a.name) + "»", { ok: true }); });
+  }
   function cutTag() { return '<span class="pill error sm cut-tag">' + FB.icon("scissors", "icon-s") + "Se corta</span>"; }
   function block(d) {
     if (d.receipt) return '<div class="dev-block" data-dev="' + d.id + '">' + d.receipt + "</div>";
@@ -205,11 +253,11 @@
     if (d.print) items += '<div class="db-item" data-row data-cut data-kind="print"><span class="tile sm muted">' + FB.icon("fingerprint", "icon-s") + '</span><div style="min-width:0"><div class="nm">Huella</div><div class="dt">Vinculada el ' + d.print.linked + " · último uso " + when(d.print.used) + "</div></div>" +
       '<button class="btn sm btn-soft" data-act="remove" tabindex="-1">Quitar</button>' + cutTag() + "</div>";
     if (d.qr.length) items += '<div class="db-sub">Entraron con su código</div>' + d.qr.map(function (c) {
-      return '<div class="db-item sub" data-row data-cut data-kind="qr" data-qr="' + c.id + '"><span class="tile sm muted">' + FB.icon("monitor", "icon-s") + '</span><div style="min-width:0"><div class="nm">' + FB.esc(c.name) + ' <small class="t-detail">· ' + c.browser + '</small></div><div class="dt">Entró ' + when(c.since) + " · último uso " + when(c.used) + "</div></div>" +
+      return '<div class="db-item sub" data-row data-cut data-kind="qr" data-qr="' + c.id + '"><span class="tile sm muted">' + FB.icon("monitor", "icon-s") + '</span><div style="min-width:0"><div class="nm">' + FB.esc(c.name) + (c.browser ? ' <small class="t-detail">· ' + c.browser + "</small>" : "") + '</div><div class="dt">Entró ' + when(c.since) + " · último uso " + when(c.used) + "</div></div>" +
         '<button class="btn sm btn-soft" data-act="close-qr" tabindex="-1">Cerrar</button>' + cutTag() + "</div>";
     }).join("");
     var lostBtn = d.kind === "phone" && (d.session || d.print) ? '<button class="btn sm btn-danger" data-act="lost" data-row>' + FB.icon("scissors", "icon-s") + "Se me perdió</button>" : "";
-    return '<div class="dev-block" data-dev="' + d.id + '"><div class="db-head"><span class="tile">' + FB.icon(d.kind === "phone" ? "smartphone" : "laptop", "icon") + '</span><div style="min-width:0"><div class="nm">' + FB.esc(d.name) + " <small>· " + d.browser + '</small></div><div class="dt">' + (d.kind === "phone" ? (d.print ? "Celular con huella" : "Celular") : "Computadora") + "</div></div>" + lostBtn + "</div>" + items + "</div>";
+    return '<div class="dev-block" data-dev="' + d.id + '"><div class="db-head"><span class="tile">' + FB.icon(d.kind === "phone" ? "smartphone" : "laptop", "icon") + '</span><div style="min-width:0"><div class="nm">' + FB.esc(d.name) + (d.browser ? " <small>· " + d.browser + "</small>" : "") + '</div><div class="dt">' + (d.kind === "phone" ? (d.print ? "Celular con huella" : "Celular") : "Computadora") + "</div></div>" + lostBtn + "</div>" + items + "</div>";
   }
   function dev(el) { var id = el.closest(".dev-block").dataset.dev; return DEVICES.filter(function (d) { return d.id === id; })[0]; }
   function gone(d) { DEVICES = DEVICES.filter(function (x) { return x !== d; }); }
@@ -227,7 +275,8 @@
       if (d.session) lines.push("Se cerró su sesión: vuelve a la entrada.");
       d.qr.forEach(function (c) { lines.push("Se cerró la sesión de " + FB.esc(c.name) + ", que entró con su código."); });
       if (d.print) lines.push("Se le quitó la huella y, con ella, «Trabajar sin conexión».");
-      d.receipt = '<div class="receipt fade-in"><div class="t-section" style="font-size:16px">' + FB.icon("circle-check", "icon") + "Cortaste " + FB.esc(d.name) + '</div><ul class="cut-list">' + lines.map(function (l) { return "<li>" + FB.icon("check", "icon-s") + "<span>" + l + "</span></li>"; }).join("") + '</ul><div class="t-detail">Queda en Quién hizo qué. Si aparece, lo vinculás de nuevo desde ese celular.</div></div>';
+      if (!full) d.receipt = '<div class="notice success inline fade-in">' + FB.icon("circle-check", "icon-s") + "Cortaste " + FB.esc(d.name) + ": " + lines.length + (lines.length === 1 ? " cosa" : " cosas") + "</div>";   // 04 · R12.1: una línea, sin el recibo
+      else d.receipt = '<div class="receipt fade-in"><div class="t-section" style="font-size:16px">' + FB.icon("circle-check", "icon") + "Cortaste " + FB.esc(d.name) + '</div><ul class="cut-list">' + lines.map(function (l) { return "<li>" + FB.icon("check", "icon-s") + "<span>" + l + "</span></li>"; }).join("") + '</ul><div class="t-detail">Queda en Quién hizo qué. Si aparece, lo vinculás de nuevo desde ese celular.</div></div>';
       d.session = null; d.print = null; d.qr = [];
       renderMine();
     }
@@ -238,7 +287,14 @@
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$;
     if (window.PEOPLE_DATA) window.PEOPLE_DATA.quietDialogs();
-    load(); buildDevices(); applyMotion();
+    full = FB.ext.installed("settings-full");
+    load(); buildDevices();
+    if (!full) {   // 04 · R12.2: lo elegido queda guardado y no vale; los nombres, los que arma el sistema
+      P.motion = true; P.hour = "24";
+      $(".as-you-have").style.display = "none"; $(".ds").style.gridTemplateRows = "minmax(0, 1fr)";
+      DEVICES.forEach(function (d) { d.name = d.browser; d.browser = ""; d.qr.forEach(function (c) { c.name = c.browser; c.browser = ""; }); });
+    }
+    applyMotion();
     renderPrefs(); renderMine();
     if (P.offline === "downloading") download();
     var mineList = FB.list($(".mine-body"), { rows: ".db-item, [data-act=lost]", onEnter: function (el) { if (el.matches("[data-act=lost]")) el.click(); else { var b = FB.$(".btn", el); if (b) b.click(); } } });
@@ -267,6 +323,9 @@
       }
       else if (a === "refresh-copy") download("La copia quedó al día");
       else if (a === "save-name") saveName();
+      else if (a === "mine-view") { mineView = b.dataset.v; renderMine(); }
+      else if (a === "ai-cut") { if (!FB.offline()) cutAi(b.closest("[data-ai]").dataset.ai); }
+      else if (a === "ai-copy") FB.toast("Copiaste la dirección: pegala en tu IA", { ok: true });
       else if (a === "close-all") {
         var n = sessionsCount();
         var d = FB.dialog({ size: "sm", icon: "log-out", tone: "urgent", title: "¿Cerrar tus " + n + " sesiones?", subtitle: "En tus otros dispositivos",
@@ -298,6 +357,7 @@
       onChange: function (v) { P.offline = v; store(); renderPrefs("offline"); if (v === "downloading") { P.offline = "off"; download(); } } });
     FB.addState({ id: "install", label: "Instalar", value: install, options: [["can", "Se puede instalar"], ["installed", "Instalada, abierta en el navegador"], ["none", "Abierta desde su ícono (o el navegador no sabe)"]],
       onChange: function (v) { install = v; renderPrefs("install"); } });
+    if (aiOn()) FB.addState({ id: "myai", label: "Mis IA conectadas", value: q0.get("myai") || "two", options: [["two", "Dos conexiones"], ["none", "Ninguna"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("myai", v); u.searchParams.set("mine", "ai"); location.href = u.toString(); } });
     FB.addState({ id: "system", label: "El sistema", value: systemReduce ? "reduce" : "normal", options: [["normal", "No pide nada"], ["reduce", "Pide reducir movimiento"]],
       onChange: function (v) { systemReduce = v === "reduce"; applyMotion(); renderPrefs("motion"); } });
   });

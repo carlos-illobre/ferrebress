@@ -49,7 +49,7 @@ html[data-theme="dark"] .theme-ico.moon { opacity: 0; transform: rotate(90deg) s
 /* La marca: el logo y el lema, chico */
 .brand { text-align: center; padding: 0 0 22px; }
 .brand-logo { margin: 0; display: flex; justify-content: center; }
-.brand-logo img { width: 196px; height: auto; }
+.brand-logo img { height: 72px; width: auto; }
 .logo-dark { display: none !important; }
 html[data-theme="dark"] .logo-light { display: none !important; }
 html[data-theme="dark"] .logo-dark { display: block !important; }
@@ -203,7 +203,7 @@ html[data-theme="dark"] .scrim { background: rgba(0, 0, 0, .6); }
 /* Entrando (1b) */
 .entering { inset: 0; z-index: 45; background: var(--wash), var(--background); background-color: var(--background); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 24px; text-align: center; opacity: 0; transition: opacity 260ms var(--ease); }
 .entering.open { opacity: 1; }
-.entering-logo { width: 150px; height: auto; margin-bottom: 36px; }
+.entering-logo { height: 60px; width: auto; margin-bottom: 36px; }
 .entering h2 { margin: 0; font: 600 24px/30px var(--font-display); }
 .entering-sub { margin: 6px 0 0; font-size: 15px; color: var(--text-2); }
 .path { display: flex; align-items: center; justify-content: center; margin: 36px 0 32px; }

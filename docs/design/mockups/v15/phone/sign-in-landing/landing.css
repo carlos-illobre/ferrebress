@@ -20,7 +20,7 @@ html[data-theme="dark"] .glow span { opacity: .16; }
 /* Arriba: el logo chico, «Sin conexión» si falta y el sol/luna */
 .top { justify-content: flex-start; height: 60px; padding: 8px 14px 0 18px; transition: box-shadow 200ms var(--ease); }
 .top.is-stuck { box-shadow: 0 1px 0 var(--border); }
-.top-logo { height: 26px; width: auto; }
+.top-logo { height: 36px; width: auto; }
 .top .status-net { margin-left: auto; margin-right: 0; }
 .top .theme-btn { margin-left: auto; }
 body[data-net="offline"] .top .theme-btn { margin-left: 0; }

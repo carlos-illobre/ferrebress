@@ -148,6 +148,23 @@
   /* Lo que puede la persona que mira (la maqueta lo cambia con «Estados»). Lucía es Administrador:
      no tiene los dos permisos del Superadministrador. */
   var VIEWER = { id: "lf", perms: role("admin").perms.slice() };
+
+  /* 02 · R8: sin la extensión «Usuarios completo», la versión del núcleo. Solo los roles fijos
+     (Superadministrador, Administrador y Vendedor, con los permisos de R8.2), sin sesiones ni celulares
+     con huella en la tarjeta y sin «Cortar sesiones y huellas». Las personas con un rol armado quedan con
+     sus roles fijos (con la extensión instalada no se podría desinstalar: R8.9). Lo llama la pantalla en fb:ready. */
+  var FIXED = ["superadmin", "admin", "seller"];
+  function applyCore() {
+    api.core = true;
+    var keep = ROLES.filter(function (r) { return FIXED.indexOf(r.id) >= 0; });
+    ROLES.splice.apply(ROLES, [0, ROLES.length].concat(keep));
+    role("seller").perms = closure(["sell", "todaySales", "sellOnAccount", "returns", "collectAccounts", "moveCash", "closeRegister"]);
+    role("seller").desc = "Atiende, cobra y cierra la caja; no anula, no ve costos ni la ganancia";
+    role("seller").short = "Atiende, cobra y cierra la caja";
+    PEOPLE.forEach(function (p) { p.roles = p.roles.filter(function (r) { return FIXED.indexOf(r) >= 0; }); if (!p.roles.length) p.roles = ["seller"]; });
+    ["superadmin", "admin"].forEach(function (id) { role(id).perms = role(id).perms.filter(function (x) { return x !== "cutSessions"; }); });
+    VIEWER.perms = VIEWER.perms.filter(function (x) { return x !== "cutSessions"; });
+  }
   var q = new URLSearchParams(location.search);
   var as = q.get("as");
   if (as === "no-roles") VIEWER.perms = VIEWER.perms.filter(function (p) { return p !== "manageRoles"; });
@@ -181,7 +198,8 @@
     if (!r.desc || !r.short || r.desc === r.short) return '<div class="' + cls + '">' + esc(r.short || r.desc) + "</div>";
     return '<details class="ds-fold"><summary class="' + cls + '">' + esc(r.short) + '</summary><div class="ds-long">' + esc(r.desc) + "</div></details>";
   }
-  window.PEOPLE_DATA = {
+  var api = window.PEOPLE_DATA = {
+    applyCore: applyCore, core: false,
     reauth: reauth, quietDialogs: quietDialogs,
     GROUPS: GROUPS, PERMS: PERMS, ALL: ALL, SUPER_PERMS: SUPER_PERMS, ROLES: ROLES, PEOPLE: PEOPLE,
     role: role, person: person, descFold: descFold, displayName: displayName, initials: initials, permsOf: permsOf, holders: holders,

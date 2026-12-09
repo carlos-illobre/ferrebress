@@ -275,12 +275,18 @@ sobre la actual»):
 
 ## El logo
 
-El de la marca, en [`common/brand/`](common/brand/) (el kit lleva una copia): la «F» con caña de
-tornillo y su barra naranja, con «errebress» pegado, en verde y naranja. `logo-on-light.png` sobre
-fondo claro, `logo-on-dark.png` sobre fondo oscuro (también en el modo oscuro) e `isotype.svg`, la F
-sola, para el menú minimizado y el centro del QR. **Sus colores son fijos de marca:** no cambian con
-la paleta ni con el modo. Lo que se pidió de un logo y las propuestas que no se eligieron, en las
-notas («El logo») y en [`mockups/v15/logo/`](mockups/v15/logo/index.html).
+El oficial es **la F de cintas** (la Mejorada A): una «F» de dos cintas paralelas que giran como la
+espiral de una mecha, con la punta naranja abajo y «errebress» pegado, en verde `#08322F` y naranja
+`#D85F10`. Está en [`common/brand/`](common/brand/) (el kit lleva una copia) y va **a color en todas
+partes**: `logo-on-light.svg` sobre fondo claro y `logo-on-dark.svg` sobre fondo oscuro (también en el
+modo oscuro), con sus `.png` para lo que no toma vectores; `isotype.svg` e `isotype-dark.svg`, la F
+sola, para el menú minimizado, el centro del QR y el ícono de la aplicación; `isotype-small.svg` e
+`isotype-small-dark.svg`, la F simplificada para 16 a 24 px (el favicon); y `mono.svg`, de una tinta,
+para el ticket. Es más alto que ancho de lo que era el anterior: en el menú lateral va a 40 px de alto
+y en la entrada a 96. **Sus colores son fijos de marca:** no cambian con la paleta ni con el modo. El
+anterior y las propuestas que no se eligieron quedan como consulta en
+[`mockups/v15/logo/`](mockups/v15/logo/index.html), y lo que se pidió de un logo, en las notas («El
+logo»).
 
 ## Lo que no sigue la paleta ni el modo
 

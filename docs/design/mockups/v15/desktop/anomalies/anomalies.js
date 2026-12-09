@@ -295,6 +295,8 @@
     var ctx = FB.list($(".an-wrap"), { rows: "tr[data-row]", onEnter: function (el) { var a = LIST.filter(function (x) { return x.id === el.dataset.id; })[0]; if (a && a.type === "offline" && a.state === "open") openBatch(a); else if (a && a.state === "open") reviewSheet(a); } });
     var prevMark = FB.onMark;
     FB.onMark = function (el, c) { if (prevMark) prevMark(el, c); if (el && el.matches && el.matches(".an-wrap tr[data-id]") && S.selected !== el.dataset.id) { S.selected = el.dataset.id; $$(".an-wrap tr").forEach(function (r) { r.classList.toggle("is-open", r === el); }); renderDetail(true); } };
+    // 06 · R23.3: sin «Administración completa», solo las abiertas, sin filtros ni revisadas ni cerradas
+    if (!FB.ext.installed("admin-full")) $(".an-filters").style.display = "none";
     render();
     if (q0.get("batch")) { var a = LIST.filter(function (x) { return x.batch === q0.get("batch"); })[0]; if (a) { S.selected = a.id; render(); setTimeout(function () { openBatch(a); }, 300); } }
     FB.addState({ id: "anom", label: "Anomalías", value: q0.get("batch") ? "batch-" + q0.get("batch") : mode, options: [["normal", "Con anomalías abiertas"], ["empty", "Nada para revisar"], ["batch-b1", "«Hecho sin conexión»: ventas de una baja"], ["batch-b2", "«Hecho sin conexión»: un choque entre dispositivos"]],

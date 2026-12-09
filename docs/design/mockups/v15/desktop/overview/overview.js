@@ -91,21 +91,28 @@
       C.labels.map(function (l, i) { return "<tr data-row><td>" + (C.byMonth ? B.cap(B.MONTHS[i]) : l) + '</td><td class="r">' + FB.moneyHtml(C.cur[i]) + '</td><td class="r">' + FB.moneyHtml(C.prev[i]) + "</td>" + (withProfit ? '<td class="r">' + FB.moneyHtml(C.profit[i]) + "</td>" : "") + "</tr>"; }).join("") + "</tbody></table>";
   }
 
+
+  /* 14 · R18.2: en el núcleo, en lugar del gráfico, el reparto por medio de pago */
+  function mediaCard(D) {
+    var tot = D.sales.total || 1;
+    return B.tcard({ id: "media", title: "Por medio de pago", noDownload: true, body: '<div class="figs">' + D.byMedium.filter(function (m) { return m.total; }).map(function (m) {
+      return '<div class="fig"><span>' + B.mediumDot(m.color) + m.name + '</span><span class="v num">' + FB.money(m.total) + ' <small class="quieter">' + B.pct(m.total / tot, 0) + "</small></span></div>"; }).join("") + "</div>" });
+  }
   var asTable = false;
   B.mount(function (body, D) {
     var P = D.P, s = D.sales, profit = B.can("profit"), debt = B.can("debt");
-    var empty = B.data === "empty";
+    var empty = B.data === "empty", full = B.full();
     var html = "";
     // 1.5: el resumen en palabras, una línea; el resto, en un desplegable
-    if (!empty) { var ws = sentences(D); html += '<div class="words"><span class="ico">' + FB.icon("sparkles", "icon-s") + '</span><div class="grow"><div class="w-first">' + ws[0] + "</div>" + (ws.length > 1 ? '<details class="disclosure"><summary>' + (ws.length - 1) + ' más</summary><div class="disclosure-body"><ul>' + ws.slice(1).map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div></details>" : "") + "</div></div>"; }
+    if (!empty && full) { var ws = sentences(D); html += '<div class="words"><span class="ico">' + FB.icon("sparkles", "icon-s") + '</span><div class="grow"><div class="w-first">' + ws[0] + "</div>" + (ws.length > 1 ? '<details class="disclosure"><summary>' + (ws.length - 1) + ' más</summary><div class="disclosure-body"><ul>' + ws.slice(1).map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div></details>" : "") + "</div></div>"; }
     if (empty) html += B.empty("chart-column", "No hubo ventas " + (P.id === "today" ? "hoy" : "en " + P.label), "Elegí otro período para ver cómo va el negocio. Lo que se debe y lo invertido se ven igual.", '<div style="display:flex;gap:8px"><button class="btn" data-pick="month">Este mes</button><button class="btn" data-pick="year">Este año</button></div>');
     else html += '<div class="kpis" style="grid-template-columns:repeat(' + (profit ? 4 : 3) + ',minmax(0,1fr))">' +
-      B.kpi({ label: "Total vendido", icon: "receipt", value: FB.money(s.total), explain: "total", go: "business-sales", cmp: B.cmp(s.total, D.salesPrev && D.salesPrev.total, D.salesYear && D.salesYear.total, { goodUp: true }) }) +
-      B.kpi({ label: "Ventas", icon: "shopping-cart", value: FB.thousands(s.count), explain: "count", go: "business-sales", cmp: B.cmp(s.count, D.salesPrev && D.salesPrev.count, D.salesYear && D.salesYear.count, { goodUp: true, fmt: function (v) { return FB.thousands(v) + " ventas"; } }) }) +
-      B.kpi({ label: "Promedio por venta", icon: "calculator", value: FB.money(s.avg), explain: "avg", go: "business-sales", cmp: B.cmp(s.avg, D.salesPrev && D.salesPrev.avg, D.salesYear && D.salesYear.avg, { goodUp: true }) }) +
-      (profit ? B.kpi({ label: "Ganancia bruta", icon: "trending-up", value: B.money2(D.profit.gross), explain: "gross", go: "business-sales", sub: B.pct(D.profit.pct) + " de lo vendido sin IVA", cmp: B.cmp(D.profit.gross, D.profitPrev && D.profitPrev.gross, D.profitYear && D.profitYear.gross, { goodUp: true, fmt: B.money2 }) }) : "") +
+      B.kpi({ label: "Total vendido", icon: "receipt", value: FB.money(s.total), explain: "total", go: B.coreGo("business-sales"), cmp: B.cmp(s.total, D.salesPrev && D.salesPrev.total, D.salesYear && D.salesYear.total, { goodUp: true }) }) +
+      B.kpi({ label: "Ventas", icon: "shopping-cart", value: FB.thousands(s.count), explain: "count", go: B.coreGo("business-sales"), cmp: B.cmp(s.count, D.salesPrev && D.salesPrev.count, D.salesYear && D.salesYear.count, { goodUp: true, fmt: function (v) { return FB.thousands(v) + " ventas"; } }) }) +
+      B.kpi({ label: "Promedio por venta", icon: "calculator", value: FB.money(s.avg), explain: "avg", go: B.coreGo("business-sales"), cmp: B.cmp(s.avg, D.salesPrev && D.salesPrev.avg, D.salesYear && D.salesYear.avg, { goodUp: true }) }) +
+      (profit ? B.kpi({ label: "Ganancia bruta", icon: "trending-up", value: B.money2(D.profit.gross), explain: "gross", go: B.coreGo("business-sales"), sub: B.pct(D.profit.pct) + " de lo vendido sin IVA", cmp: B.cmp(D.profit.gross, D.profitPrev && D.profitPrev.gross, D.profitYear && D.profitYear.gross, { goodUp: true, fmt: B.money2 }) }) : "") +
       "</div>";
-    var chart = empty ? "" : '<section class="tcard chart-card" data-table="chart" data-table-name="Ventas por ' + (D.chart.byMonth ? "mes" : "día") + '">' +
+    var chart = empty ? "" : !full ? mediaCard(D) : '<section class="tcard chart-card" data-table="chart" data-table-name="Ventas por ' + (D.chart.byMonth ? "mes" : "día") + '">' +
       '<div class="tcard-head"><div class="titles"><h3>Ventas por ' + (D.chart.byMonth ? "mes" : "día") + "</h3><p>" + B.cap(P.label) + " contra " + P.prevLabel + "</p></div>" +
       '<div class="chart-tools"><div class="segmented"><button data-view="chart" class="' + (asTable ? "" : "is-selected") + '">' + FB.icon("chart-column", "icon-s") + 'Gráfico</button><button data-view="table" data-key="T" class="' + (asTable ? "is-selected" : "") + '">' + FB.icon("list", "icon-s") + "Tabla</button></div>" +
       '<button class="btn btn-plain sm" data-download="chart">' + FB.icon("download", "icon-s") + 'Bajar planilla<span class="key" data-scope="screen">B</span></button></div></div>' +
@@ -119,7 +126,7 @@
         '<div class="fig total big" data-row data-goto="expenses"><span>Resultado</span><span class="v explain num" data-explain="result" style="color:var(--' + (D.result >= 0 ? "success" : "error") + '-text)">' + B.money2(D.result) + "</span></div>" +
         '<div class="fig" style="font-size:14px"><span>Retiros del dueño, aparte</span><span class="v num">' + FB.money(D.ownerWithdrawals) + "</span></div></div>" });
       right += B.tcard({ id: "money", title: "A hoy", sub: "No dependen del período", noDownload: true, body: '<div class="figs">' +
-        '<div class="fig" data-row data-goto="inventory"><span>Dinero invertido en stock</span><span class="v explain num" data-explain="invested">' + B.money2(D.invested.total) + "</span></div>" +
+        (full ? '<div class="fig" data-row data-goto="inventory"><span>Dinero invertido en stock</span><span class="v explain num" data-explain="invested">' + B.money2(D.invested.total) + "</span></div>" : "") +
         '<div class="fig" data-row data-goto="business-purchases"><span>Deuda con proveedores</span><span class="v explain num" data-explain="debt">' + FB.money(B.sum(D.debt, "debt")) + "</span></div>" +
         '<div class="fig" data-row data-goto="business-purchases"><span>Vence en 7 días</span><span class="v explain num" data-explain="d7" style="color:var(--urgent-text)">' + FB.money(B.sum(D.debt, "d7")) + "</span></div>" +
         '<div class="fig" data-row data-goto="to-remember"><span>Deben los clientes</span><span class="v explain num" data-explain="owe">' + FB.money(D.customers.owe) + "</span></div>" +
@@ -130,6 +137,7 @@
       right += B.tcard({ id: "money", title: "Proveedores, a hoy", noDownload: true, body: '<div class="figs"><div class="fig" data-row data-goto="business-purchases"><span>Deuda con proveedores</span><span class="v explain num" data-explain="debt">' + FB.money(B.sum(D.debt, "debt")) + '</span></div><div class="fig" data-row data-goto="business-purchases"><span>Vence en 7 días</span><span class="v explain num" data-explain="d7">' + FB.money(B.sum(D.debt, "d7")) + "</span></div></div>" });
     }
     html += right ? '<div class="grid-main"><div class="col">' + chart + '</div><div class="col">' + right + "</div></div>" : chart;
+    if (!full) html = html.replace(/data-goto="business-purchases"/g, 'data-goto="suppliers-debt"');
     body.innerHTML = html;
     var host = FB.$(".chart", body);
     if (host) drawChart(host, D.chart, profit, P);

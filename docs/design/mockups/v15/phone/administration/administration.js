@@ -184,8 +184,9 @@
   function renderTop() {
     var doors = [
       FB.can("anomalies") ? ["anomalies", "triangle-alert", "Anomalías", "Para mirar", '<span class="count strong">' + (FB.count("administration") || 9) + "</span>", "amber"] : null,
-      ["ai-settings", "bot", "IA", "US$ 6,40 de 20", "", ""],
-      FB.can("viewCosts") ? ["list-files", "hard-drive", "Archivos", "80 de 100 MB", "", ""] : null,
+      FB.ext.installed("ai") ? ["ai-settings", "bot", "IA", "US$ 6,40 de 20", "", ""] : null,
+      FB.ext.installed("connect-ai") ? ["ai-connections", "plug", "IA conectadas", "3 conexiones", "", ""] : null,
+      FB.can("viewCosts") && FB.ext.installed("admin-full") ? ["list-files", "hard-drive", "Archivos", "80 de 100 MB", "", ""] : null,
       ["readers", "scan-text", "Lectores", "Por proveedor", "", ""]
     ].filter(Boolean);
     var note = canEdit ? "" : '<div class="notice urgent" style="margin-bottom:12px">' + FB.icon("lock", "icon") + '<span class="grow">Solo para ver: cambiarlos pide «Cambiar los ajustes»</span><button class="help-q" data-help="Lo que se fija acá vale para todos. El permiso lo tiene el rol Administrador (Lucía Ferreyra)." data-help-title="Sin permiso para cambiar" aria-label="Quién lo tiene">?</button></div>';
@@ -481,8 +482,41 @@
     FB.toast("Agregaste «" + esc(v) + "»", { ok: true, undo: function () { categories = categories.filter(function (c) { return c[0] !== v; }); renderCategories(root); } });
   }
 
+  /* ---------- El núcleo y las extensiones (06 · R23) ----------
+     Sin «Administración completa» quedan los del núcleo (R23.1): el redondeo, los márgenes rápidos, la zona
+     horaria, los datos del negocio, el CUIT y el certificado, el monto para pedir el DNI y las categorías de
+     gastos; los demás valen con su valor de arranque sin verse (R23.2). Con ella, los de cada extensión se
+     ven solo con esa extensión instalada (R23.4); la tarjeta de la IA llega con «IA» (R23.5). Lo instalado
+     sale del panel «Estados» («Extensiones instaladas») o de la tienda. */
+  var CORE_ITEMS = ["rounding", "margins", "dni-amount"], CORE_KINDS = ["arca", "categories", "business"];
+  var ITEM_EXT = { dollar: "dollar-products", "dollar-days": "dollar-products", "offline-diff": "offline", "offline-hours": "offline", "link-days": "mirror" };
+  var PANEL_EXT = { "Los conteos": "counts", "Mejoras y errores": "tickets", "Procesos": "processes" };
+  var GROUP_EXT = { ai: "ai", offline: "offline", "connect-ai": "connect-ai" };
+  function pruneGroups() {
+    var inst = FB.ext.installed, full = inst("admin-full");
+    // 06 · R23.8: los números de «Conectar una IA», con la extensión y con «Administración completa»
+    var at = GROUPS.map(function (g) { return g.id; }).indexOf("ai") + 1;
+    GROUPS.splice(at, 0, { id: "connect-ai", name: "IA conectadas", icon: "plug", key: "K", panels: [{ items: [
+      N("ai-confirm", "Minutos para confirmar lo que pide una IA", "Si no se confirma en ese tiempo, vence sin hacerse.", 1, 60, 10, "min"),
+      N("ai-rate", "Pedidos por minuto de cada conexión", "Pasado el tope, la IA recibe que espere.", 1, 300, 30, "por min"),
+      N("ai-rows", "Renglones por respuesta", "Una respuesta más larga se trae de a partes.", 10, 1000, 100, "renglones"),
+      N("ai-days", "Días que dura una conexión", "Vencida, la IA lleva a autorizar de nuevo.", 1, 365, 30, "días")
+    ] }] });
+    GROUPS = GROUPS.filter(function (g) { return !GROUP_EXT[g.id] || inst(GROUP_EXT[g.id]); });
+    GROUPS.forEach(function (g) {
+      g.panels = g.panels.filter(function (p) {
+        if (p.title && PANEL_EXT[p.title] && !inst(PANEL_EXT[p.title])) return false;
+        if (p.kind) return p.kind === "ai-card" || CORE_KINDS.indexOf(p.kind) >= 0 || full;
+        p.items = p.items.filter(function (s) { return (!ITEM_EXT[s.id] || inst(ITEM_EXT[s.id])) && (full || CORE_ITEMS.indexOf(s.id) >= 0); });
+        return p.items.length > 0;
+      });
+    });
+    GROUPS = GROUPS.filter(function (g) { return g.panels.length > 0; });
+  }
+
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; main = $(".screen") || main; $$ = FB.$$;
+    pruneGroups();
     canEdit = FB.can("settings");
     GROUPS.forEach(function (g) { g.panels.forEach(function (p) { (p.items || []).forEach(function (s) { if (s.kind === "number" || s.kind === "choice") V[s.id] = s.value; }); }); });
     refreshList();

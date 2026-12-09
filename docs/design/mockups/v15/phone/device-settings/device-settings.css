@@ -61,3 +61,12 @@
 .pref .this-qr .db-sub { padding: 2px 0 0 52px; }
 .pref .this-qr .db-item { padding: 6px 0 6px 52px; }
 .pref .this-qr .db-item .tile { left: 4px; }
+
+/* Mis IA conectadas (19 · R3.5) */
+.ai-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; position: relative; }
+.ai-row + .ai-row::before { content: ""; position: absolute; top: 0; right: 0; left: 68px; height: 1px; background: var(--border); }
+.ai-row .nm { font-weight: 800; font-size: 16px; line-height: 21px; }
+.ai-row .nm .pill { margin-left: 4px; vertical-align: 2px; }
+.ai-url { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 8px 8px 14px; border-radius: var(--radius); background: var(--sunken); }
+.ai-url .num { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 14px; }
+.ai-try { display: inline-block; margin: 10px 4px 0; font-size: 13.5px; }

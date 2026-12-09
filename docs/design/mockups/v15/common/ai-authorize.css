@@ -1,0 +1,35 @@
+/* 19 · Autorizar una IA: una sola tarjeta en el medio, sin el marco. La tarea: «Autorizar» (o no). */
+body[data-screen="ai-authorize"] { min-height: 100vh; margin: 0; background: var(--wash, var(--background)); }
+.aa { min-height: 100vh; display: grid; justify-items: center; align-content: center; gap: 18px; padding: 32px 16px; box-sizing: border-box; }
+.aa-brand .logo { height: 48px; width: auto; display: block; }
+.aa-brand .logo-dark { display: none; }
+html[data-theme="dark"] .aa-brand .logo-light { display: none; }
+html[data-theme="dark"] .aa-brand .logo-dark { display: block; }
+.aa-card { width: 100%; max-width: 440px; padding: 28px; display: grid; gap: 18px; justify-items: stretch; text-align: center; box-sizing: border-box; }
+.aa-ai { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.aa-ai-ico { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: var(--sunken); color: var(--pine-text); }
+.aa-ai-ico.mine { background: var(--surface); border: 1px solid var(--border); }
+.aa-plug { color: var(--text-3); }
+.aa-title { margin: 0; font: 600 24px/30px var(--font-display); color: var(--ink); }
+.aa-sub { margin: -8px 0 0; color: var(--text-2); font-weight: 600; font-size: 14.5px; }
+.aa-main { width: 100%; justify-content: center; }
+.aa-note { margin: -4px 0 0; display: inline-flex; gap: 6px; align-items: center; justify-content: center; color: var(--text-3); font-size: 13px; font-weight: 600; }
+.aa-who { display: flex; gap: 10px; align-items: center; justify-content: center; text-align: left; }
+.aa-who .av { width: 36px; height: 36px; border-radius: 50%; background: var(--sunken); display: grid; place-items: center; font-weight: 750; font-size: 13px; color: var(--pine-text); }
+.aa-who b { display: block; font-size: 14.5px; } .aa-who small { color: var(--text-3); font-weight: 650; font-size: 12.5px; }
+.aa-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; text-align: left; }
+.aa-facts li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--sunken); font-weight: 650; font-size: 15px; }
+.aa-facts li > .icon { color: var(--pine-text); }
+.aa-switch { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.aa-switch .grow { flex: 1; } .aa-switch b { display: block; font-size: 15px; } .aa-switch small { color: var(--text-2); font-weight: 600; font-size: 13px; }
+.aa-foot { display: flex; gap: 10px; justify-content: flex-end; align-items: center; }
+.aa-foot .btn-primary { flex: 1; justify-content: center; }
+.aa-card .notice { text-align: left; }
+.aa-big { justify-self: center; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: var(--sunken); color: var(--text-2); }
+.aa-big.ok { background: var(--success-soft); color: var(--success-text); }
+.aa-card > a.btn { justify-self: center; }
+.aa-legal { margin: 0; color: var(--text-3); font-size: 12px; font-weight: 600; }
+.g-mark { width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #4f2f9e; display: inline-grid; place-items: center; font-size: 13px; font-weight: 800; }
+.aa-ai-ico .logo-dark { display: none; }
+html[data-theme="dark"] .aa-ai-ico .logo-light { display: none; }
+html[data-theme="dark"] .aa-ai-ico .logo-dark { display: block; }

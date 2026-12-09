@@ -111,6 +111,56 @@
     paint(chosen);
   })();
 
+  /* ---------------- Las extensiones instaladas (18; 00 · R12) ----------------
+     Las 16 de 18 · R7.2. Lo instalado se guarda en sessionStorage «fb-v15-ext» (lo cambia la tienda,
+     ../desktop/extension-store/, y el panel «Estados»); sin nada guardado, todas menos «Lectores generados por IA». ?ext=all|core|noai
+     o ?ext=-processes,-counts (todas menos esas) lo fijan desde la dirección. Lo de una extensión que no
+     está no aparece en el menú, en Más, en las pestañas ni en los permisos (00 · R12.2; 18 · R6.2). */
+  var EXT_IDS = ["users-full", "settings-full", "admin-full", "business-full", "mirror", "duplicates-history", "ai-readers",
+    "formats-offers", "own-products", "dollar-products", "ai", "offline", "tickets", "counts", "processes", "connect-ai"];
+  // La pantalla (o la pestaña, o la opción de Más) que trae cada extensión
+  var SCREEN_EXT = { "ai-connections": "connect-ai", "ai-authorize": "connect-ai", roles: "users-full", duplicates: "duplicates-history", counts: "counts", sectors: "counts", count: "counts",
+    "count-review": "counts", "count-history": "counts", "business-sales": "business-full", "business-purchases": "business-full",
+    inventory: "business-full", accountant: "business-full", "not-sold": "business-full", processes: "processes", process: "processes",
+    "process-editor": "processes", tickets: "tickets", ticket: "tickets", "all-tickets": "tickets", "unreported-errors": "tickets",
+    "list-files": "admin-full", "ai-settings": "ai", "own-list": "own-products" };
+  // El permiso que trae cada extensión (02 · R8.3): sin ella, no vale para nadie
+  var PERM_EXT = { cutSessions: "users-full", countStock: "counts", viewProcesses: "processes", drawProcesses: "processes",
+    tickets: "tickets", workOffline: "offline", mergeProducts: "duplicates-history", aiChat: "ai", aiKey: "ai",
+    connectAi: "connect-ai", notSold: "business-full" };
+  var EXT_KEY = "fb-v15-ext";
+  function extPreset(v) {
+    if (v === "all") return EXT_IDS.slice();
+    if (v === "core") return [];
+    if (v === "noai") return EXT_IDS.filter(function (x) { return x !== "ai" && x !== "ai-readers"; });
+    if (v && v.charAt(0) === "-") { var out = v.slice(1).split(",").map(function (x) { return x.replace(/^-/, ""); }); return EXT_IDS.filter(function (x) { return out.indexOf(x) < 0; }); }
+    if (v) return v.split(",").filter(function (x) { return EXT_IDS.indexOf(x) >= 0; });
+    return null;
+  }
+  var extSet = (function () {
+    var q = null; try { q = extPreset(new URLSearchParams(location.search).get("ext")); } catch (e) { q = null; }
+    if (q) { try { sessionStorage.setItem(EXT_KEY, JSON.stringify(q)); } catch (e) { /* sin almacenamiento */ } return q; }
+    try { var s = JSON.parse(sessionStorage.getItem(EXT_KEY) || "null"); if (Array.isArray(s)) return s; } catch (e) { /* nada */ }
+    return EXT_IDS.filter(function (x) { return x !== "ai-readers"; });   // de arranque, la maqueta tiene una sin instalar, la pedida (18 · R12)
+  })();
+  function installed(id) { return !id || extSet.indexOf(id) >= 0; }
+  function extSave(list) { extSet = EXT_IDS.filter(function (x) { return list.indexOf(x) >= 0; }); try { sessionStorage.setItem(EXT_KEY, JSON.stringify(extSet)); } catch (e) { /* sin almacenamiento */ } }
+  function extValue() { return extSet.length === EXT_IDS.length ? "all" : !extSet.length ? "core" : extSet.join() === extPreset("noai").join() ? "noai" : "custom"; }
+  // Una pestaña o una opción se ve con su permiso y con su extensión instalada
+  function avail(t) { return can(t.perm) && installed(SCREEN_EXT[t.id]); }
+  var EXT_STATE = { id: "ext", label: "Extensiones instaladas", value: function () { return extValue(); },
+    options: [["all", "Todas (las 16)"], ["core", "Ninguna: solo el núcleo"], ["noai", "Todas menos «IA» y «Lectores generados por IA»"], ["custom", "Como quedaron en la tienda (de arranque, todas menos «Lectores generados por IA»)"]],
+    onChange: function (v) { if (v !== "custom") extSave(extPreset(v)); var u = new URL(location.href); u.searchParams.delete("ext"); location.href = u.toString(); } };
+  /* «Ya no está instalada» (18 · R4.4): la pantalla de una extensión que no está muestra el aviso y a los
+     5 segundos vuelve a la primera opción del menú, como al perder un permiso (02 · R7.7). */
+  function firstOption() { for (var i = 0; i < PARTS.length; i++) { var p = PARTS[i]; if (p.tabs) { var t = p.tabs.filter(avail)[0]; if (t) return t; } } return { id: "sale", name: "Vender" }; }
+  function goneScreen(section, extName) {
+    var f = firstOption(), n = 5;
+    section.innerHTML = '<div class="empty ext-gone"><div class="badge">' + icon("puzzle", "icon-l") + '</div><div class="t-section">Ya no está instalada</div>' +
+      '<p class="quiet">Volvés a ' + f.name + ' en <b class="ext-n">5</b> s</p><button class="btn btn-soft" data-go="' + f.id + '">Ir a ' + f.name + ' ahora</button></div>';
+    var t = setInterval(function () { n--; var el = section.querySelector(".ext-n"); if (el) el.textContent = n; if (n <= 0) { clearInterval(t); go(f.id); } }, 1000);
+  }
+
   /* ---------------- El menú (00 · R1.1, R1.2) ----------------
      En el celular las cinco partes van abajo (Vender · Catálogo · Depósito · Negocio · Más). Caja es una pestaña de Vender,
      fija al lado de Vender (nunca va a «Más» de la tira, R1.11), y Cierres está dentro de Caja. Más es una hoja con una sola
@@ -157,18 +207,20 @@
         { id: "audit-log", name: "Quién hizo qué", perm: "viewAudit" }] },
       { id: "device-settings", name: "Configuración", icon: "settings" },
       { id: "administration", name: "Administración", icon: "sliders-horizontal" },
+      { id: "extension-store", name: "Extensiones", icon: "puzzle" },   // 00 · R12.3; 18 · R1.2: la ven todos; el número, los pedidos sin contestar (R12.2)
       { id: "manual", name: "Manual", icon: "book-open" }] }
   ];
   /* Los números del menú (00 · R1.9): los mismos que la computadora */
   var COUNTS = {
     "stock": { n: 12 }, "duplicates": { n: 6, perm: "mergeProducts" }, "suppliers-debt": { n: 2, perm: "supplierDebt" },
-    "administration": { n: 9, perm: "anomalies" }, "tickets": { n: 2 }, "all-tickets": { n: 4, perm: "tickets" }, "unreported-errors": { n: 5, perm: "tickets" }
+    "administration": { n: 9, perm: "anomalies" }, "tickets": { n: 2 }, "all-tickets": { n: 4, perm: "tickets" }, "unreported-errors": { n: 5, perm: "tickets" },
+    "extension-store": { n: 1, perm: "installExtensions" }   // 18 · R12.2
   };
   function countOf(id) { var c = COUNTS[id]; return c && c.n && can(c.perm) ? c.n : 0; }
   function sumOf(ids) { return (ids || []).reduce(function (a, id) { return a + countOf(id); }, 0); }
   function countHtml(n, cls) { return n ? '<span class="count' + (cls ? " " + cls : "") + '">' + n + "</span>" : ""; }
-  function tabsVisible(tabs) { return !tabs || tabs.some(function (t) { return can(t.perm); }); }
-  function optionVisible(o) { return can(o.perm) && tabsVisible(o.tabs); }
+  function tabsVisible(tabs) { return !tabs || tabs.some(avail); }
+  function optionVisible(o) { return avail(o) && tabsVisible(o.tabs); }
   function partVisible(p) { return can(p.perm) && (p.options ? p.options.some(optionVisible) : tabsVisible(p.tabs)); }
   function optionCount(o) { return optionVisible(o) ? (o.countOf ? sumOf(o.countOf) : countOf(o.id)) : 0; }
   function partCount(p) { return p.countOf ? sumOf(p.countOf) : p.options ? p.options.reduce(function (a, o) { return a + optionCount(o); }, 0) : 0; }
@@ -199,6 +251,8 @@
     ["Mejoras y errores", [["tickets", "Atender mejoras y errores"]]],
     ["Procesos", [["viewProcesses", "Ver procesos"], ["drawProcesses", "Dibujar procesos"]]],
     ["Sin conexión", [["workOffline", "Trabajar sin conexión"]]],
+    ["Extensiones", [["installExtensions", "Instalar extensiones"]]],
+    ["Conectar una IA", [["connectAi", "Conectar una IA"]]],
     ["Administración", [["settings", "Cambiar los ajustes"], ["anomalies", "Revisar las anomalías"], ["aiKey", "Cambiar la clave de la IA"], ["arcaCert", "Cargar el certificado de ARCA"]]]
   ];
   var SUPER_ONLY = ["aiKey", "arcaCert"];
@@ -266,7 +320,7 @@
     if (!perm) return true;
     var list = Array.isArray(perm) ? perm : String(perm).split(",");
     var p = PEOPLE[state.persona] || PEOPLE.admin;
-    return list.some(function (x) { x = permId(x.trim()); if (p.perms === "*") return SUPER_ONLY.indexOf(x) < 0; return !!p.has[x]; });
+    return list.some(function (x) { x = permId(x.trim()); if (PERM_EXT[x] && !installed(PERM_EXT[x])) return false; if (p.perms === "*") return SUPER_ONLY.indexOf(x) < 0; return !!p.has[x]; });
   }
   function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p || 10); } catch (e) { /* nada */ } }
   function offline() { return state.conn === "offline" || state.conn === "red" || state.conn === "limit" || state.conn === "nowork"; }
@@ -483,14 +537,14 @@
       (back ? '<a href="#" class="ph-back" data-go="' + back[1] + '" data-how="pop">' + icon("chevron-left", "icon-l") + "<span>" + esc(back[0]) + "</span></a>" : "") +
       '<div class="ph-title-row"><h1 class="t-title">' + title + '</h1>' + themeButton() + '<div class="ph-actions"></div></div>' +
       '<div class="ph-status"><button class="st-pill" data-status="link"></button><button class="st-pill" data-status="conn" hidden></button></div></header>');
-    var needed = body.dataset.perm, denied = !!(needed && !can(needed));   // sin permiso, no se copian los botones de la pantalla
+    var needed = body.dataset.perm, gone = !installed(SCREEN_EXT[screenId]), denied = gone || !!(needed && !can(needed));   // sin permiso, no se copian los botones de la pantalla
     var tpl = $("#header-actions");
     if (tpl && !denied) $(".ph-actions", head).appendChild(tpl.content.cloneNode(true));
     scroll.appendChild(head);
     var tabs = tabsFor(part, body);
-    if (!back && tabs && tabs.filter(function (t) { return can(t.perm); }).length > 1) {
+    if (!back && tabs && tabs.filter(avail).length > 1) {
       var tabsEl = h('<nav class="ph-tabs" role="tablist"><div class="strip"></div></nav>');
-      $(".strip", tabsEl).innerHTML = tabs.filter(function (t) { return can(t.perm); }).map(function (t) {
+      $(".strip", tabsEl).innerHTML = tabs.filter(avail).map(function (t) {
         return '<a class="ph-tab' + (t.id === activeTab ? " is-active" : "") + '" role="tab" href="#" data-go="' + t.id + '" data-how="fade">' + t.name + countHtml(countOf(t.id)) + "</a>";
       }).join("") + '<span class="ink"></span>';
       scroll.appendChild(tabsEl);
@@ -527,7 +581,7 @@
       b.addEventListener("click", function () {
         var p = PARTS.filter(function (x) { return x.id === b.dataset.partId; })[0];
         if (p.id === "more") { openMore(b); return; }
-        var first = p.tabs.filter(function (t) { return can(t.perm); })[0];
+        var first = p.tabs.filter(avail)[0];
         if (first.id === screenId && !back) { scroll.scrollTo({ top: 0, behavior: "smooth" }); return; }
         go(first.id, "fade");
       });
@@ -542,6 +596,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitTabs(); remeasureInk(); });
     if (window.ResizeObserver && $(".ph-tabs .strip")) { var ro = new ResizeObserver(function () { remeasureInk(); }); ro.observe($(".ph-tabs .strip")); $$(".ph-tab", app).forEach(function (t) { ro.observe(t); }); }
     paint(device);
+    if (gone) { goneScreen(section); return true; }
     if (denied) {
       noPermission(section, { screen: body.dataset.permScreen || title.toLowerCase(), permission: body.dataset.permName || permName(needed.split(",")[0]) });
       return true;
@@ -653,16 +708,16 @@
       '<div style="display:flex;gap:12px;align-items:center;padding:4px 0 14px"><span class="avatar lg">' + person.initials + '</span><div style="flex:1;min-width:0"><div class="t-row">' + person.name + '</div><div class="t-detail">Entró con la huella · hoy 8:10</div><div class="pills" style="margin-top:6px">' + person.roles.map(function (r) { return '<span class="pill pine sm">' + r + "</span>"; }).join("") + "</div></div></div>" +
       '<div class="list" style="padding:0 12px"><div class="menu-list" data-opts></div></div>' +
       '<div class="list" style="padding:0 12px;margin-top:12px"><div class="menu-list">' +
-      '<button class="menu-item" data-act="report">' + icon("message-circle", "icon") + '<span class="grow">Avisar<small>Un error o una mejora</small></span></button>' +
+      (installed("tickets") ? '<button class="menu-item" data-act="report">' + icon("message-circle", "icon") + '<span class="grow">Avisar<small>Un error o una mejora</small></span></button>' : "") +   // 00 · R12.4
       '<button class="menu-item danger" data-act="exit">' + icon("log-out", "icon") + '<span class="grow">Salir</span></button></div></div></div>');
     $("[data-opts]", body).innerHTML = more.options.filter(optionVisible).map(function (o) {
-      var target = o.tabs ? o.tabs.filter(function (t) { return can(t.perm); })[0].id : o.id;
+      var target = o.tabs ? o.tabs.filter(avail)[0].id : o.id;
       return '<button class="menu-item' + (o.soon ? " is-disabled" : "") + '"' + (o.soon ? ' aria-disabled="true"' : ' data-target="' + target + '"') + ">" + icon(o.icon, "icon") + '<span class="grow">' + o.name + "</span>" +
         (o.soon ? '<span class="soon">Pronto</span>' : countHtml(optionCount(o)) + icon("chevron-right", "icon-s")) + "</button>";
     }).join("");
     var s = sheet({ title: "Más", body: body, onClose: function () { navBtns.forEach(function (b) { b.classList.toggle("is-active", b === was); }); } });
     $$("[data-target]", s.el).forEach(function (b) { b.addEventListener("click", function () { s.close("pick"); setTimeout(function () { go(b.dataset.target, "fade"); }, 120); }); });
-    $('[data-act="report"]', s.el).addEventListener("click", function () { s.close("pick"); setTimeout(newTicket, 200); });
+    var rp = $('[data-act="report"]', s.el); if (rp) rp.addEventListener("click", function () { s.close("pick"); setTimeout(newTicket, 200); });
     $('[data-act="exit"]', s.el).addEventListener("click", function () { s.close("pick"); setTimeout(signOut, 200); });
   }
 
@@ -700,6 +755,7 @@
     var lp = $('[data-status="link"]'), cp = $('[data-status="conn"]');
     if (!lp) return;
     lp.innerHTML = canPhone(state.link) + "<span>" + l.text + "<small>" + l.kb + "</small></span>";
+    lp.style.display = installed("mirror") ? "" : "none";   // 03 · R6: el vínculo es de la extensión «Espejo»
     // La luz solo cuando no está todo en línea (00 · R4.1)
     cp.hidden = state.conn === "online";
     cp.className = "st-pill" + (c.red ? " is-red" : state.conn !== "online" ? " is-amber" : "");
@@ -819,6 +875,20 @@
     $('[data-a="skip"]', d.el).addEventListener("click", function () { d.close("ok"); });
     $('[data-a="report"]', d.el).addEventListener("click", function () { d.close("ok"); toast("Avisaste el error E-4F2A", { ok: true }); });
   }
+  /* «Reconectando…» (18 · R3.6; 00 · R4): el servidor se reinicia unos segundos por una instalación. Una
+     franja arriba, con la espera; lo que se está haciendo no se pierde. FB.reconnecting(ms) la muestra. */
+  function reconnecting(ms) {
+    var old = document.querySelector(".fb-reconnect"); if (old) old.parentNode.removeChild(old);
+    var el = h('<div class="fb-reconnect" role="status"><span class="spinner" style="width:14px;height:14px;border-width:2px"></span><span>Reconectando…</span></div>');
+    if (!document.getElementById("fb-reconnect-css")) {
+      var st = document.createElement("style"); st.id = "fb-reconnect-css";
+      st.textContent = ".fb-reconnect{position:fixed;left:50%;top:14px;transform:translate(-50%,-8px);opacity:0;z-index:90;display:flex;gap:10px;align-items:center;padding:9px 16px;border-radius:999px;background:var(--float);color:var(--on-float);font:600 14px var(--font-display);box-shadow:var(--shadow-2);transition:transform var(--time) var(--ease),opacity var(--time) var(--ease)}.fb-reconnect.is-in{transform:translate(-50%,0);opacity:1}.ph-device .fb-reconnect{position:absolute;top:58px}@media (prefers-reduced-motion:reduce){.fb-reconnect{transition:none}}";
+      document.head.appendChild(st);
+    }
+    (document.querySelector(".ph-device") || document.body).appendChild(el);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("is-in"); }); });
+    setTimeout(function () { el.classList.remove("is-in"); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320); }, ms || 6000);
+  }
   function rejectedNotice() {
     sheet({ icon: "circle-x", tone: "error", title: "Una venta sin conexión no pasó", dismissable: false,
       body: '<dl class="facts stacked"><dt>Qué fue</dt><dd>Venta de ayer 18:40 · $ 32.000</dd><dt>Por qué</dt><dd>La misma venta ya la había corregido otra computadora.</dd><dt>Qué hizo el sistema</dt><dd>La dejó para revisar, en Anomalías.</dd></dl>',
@@ -846,7 +916,8 @@
       '<p class="t-body" style="margin:0">Falta «' + o.permission + "»" + (o.purpose ? ": " + o.purpose : "") + ".</p>" +
       '<button class="btn btn-primary block" data-go="sale">Ir a Vender</button><button class="btn block" data-a="copy">' + icon("clipboard-copy", "icon-s") + "Copiar el pedido</button>" +
       // 1.5: quién lo tiene y quién lo da, en un desplegable cerrado
-      '<details class="disclosure np-who"><summary>Te lo da Lucía Ferreyra</summary><div class="disclosure-body"><dl class="who"><div><dt>Lo tienen</dt><dd style="margin:0">Administrador (Lucía Ferreyra) · Encargado (Marcos Paz)</dd></div><div><dt>Te lo da</dt><dd style="margin:0">Lucía Ferreyra</dd></div><div><dt>Tus roles</dt><dd style="margin:0">' + person.roles.join(", ") + "</dd></div></dl></div></details></div>";
+      // 02 · R8.5: sin «Usuarios completo», sin el desplegable de quién lo tiene y quién lo da
+      (installed("users-full") ? '<details class="disclosure np-who"><summary>Te lo da Lucía Ferreyra</summary><div class="disclosure-body"><dl class="who"><div><dt>Lo tienen</dt><dd style="margin:0">Administrador (Lucía Ferreyra) · Encargado (Marcos Paz)</dd></div><div><dt>Te lo da</dt><dd style="margin:0">Lucía Ferreyra</dd></div><div><dt>Tus roles</dt><dd style="margin:0">' + person.roles.join(", ") + "</dd></div></dl></div></details>" : "") + "</div>";
     paint(container);
     $('[data-a="copy"]', container).addEventListener("click", function () { toast("Copiaste el pedido: pegalo en un mensaje", { ok: true }); });
   }
@@ -1001,6 +1072,7 @@
     else if (state.notice === "must-update") mustUpdate();
     else if (state.notice === "something-wrong") somethingWrong();
     else if (state.notice === "rejected") rejectedNotice();
+    else if (state.notice === "reconnecting") reconnecting();
     else if (state.notice === "relinked") relinked();
   }
   function applyAsk() {
@@ -1025,10 +1097,11 @@
         { id: "probe", label: "Al probar la conexión directa", options: [["fail", "No se pudo"], ["ok", "Anda"]] },
         { id: "ask", label: "La computadora pide", options: [["none", "Nada"], ["scan", "Escanear"], ["photo", "Una foto"], ["photo-heic", "Una foto (elige una HEIC)"], ["photo-cut", "Una foto (se corta)"]] },
         { id: "camera", label: "La cámara", options: [["ok", "Con permiso"], ["denied", "Sin permiso del navegador"]] },
-        { id: "notice", label: "Avisos del marco", options: [["none", "Ninguno"], ["new-version", "Hay una versión nueva"], ["must-update", "Hay que actualizar"], ["something-wrong", "Algo salió mal"], ["rejected", "Algo sin conexión no pasó"], ["relinked", "Ahora vinculado a otra computadora"]] },
+        { id: "notice", label: "Avisos del marco", options: [["none", "Ninguno"], ["new-version", "Hay una versión nueva"], ["must-update", "Hay que actualizar"], ["something-wrong", "Algo salió mal"], ["rejected", "Algo sin conexión no pasó"], ["relinked", "Ahora vinculado a otra computadora"], ["reconnecting", "Reconectando… (se reinicia el servidor)"]] },
         { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] },
         { id: "theme", label: "Modo", value: themeValue, options: [["device", "Como el dispositivo"], ["light", "Claro"], ["dark", "Oscuro"]], onChange: function (v) { window.FBTheme.set(v); } },
-        { id: "palette", label: "Paleta", value: function () { return window.FBPalette.get(); }, options: window.FBPalette.list, onChange: function (v) { window.FBPalette.set(v); } }
+        { id: "palette", label: "Paleta", value: function () { return window.FBPalette.get(); }, options: window.FBPalette.list, onChange: function (v) { window.FBPalette.set(v); } },
+        EXT_STATE
       ].concat(extraStates);
       var p = h('<div class="mock-states"><h4>Estados de la maqueta <button aria-label="Cerrar">×</button></h4></div>');
       groups.forEach(function (g) {
@@ -1182,9 +1255,15 @@
     closePopovers: function () {}, list: function () {}, mark: function () {}, clearMark: function () {}, onKey: null, phone: true,
     norm: norm, pickFrom: pickFrom, choose: choose, chooseButton: chooseButton, askQty: askQty, steps: steps, track: track, stepIn: stepIn,
     kpi: kpi, delta: delta, compare: compare, periodBar: periodBar, help: help, placeInk: function () { remeasureInk(); },
-    unsentPill: unsentPill, reviewPill: reviewPill
+    unsentPill: unsentPill, reviewPill: reviewPill, reconnecting: reconnecting,
+    ext: { ids: EXT_IDS, installed: installed, list: function () { return extSet.slice(); }, save: extSave, ofScreen: function (id) { return SCREEN_EXT[id] || null; } }
   };
   loadState();
+  /* El favicon y el ícono de la aplicación: la F de cintas; la simplificada, para los 16 px */
+  (function () {
+    if (document.querySelector('link[rel="icon"]')) return;
+    [["icon", "isotype-small.svg"], ["apple-touch-icon", "isotype.svg"]].forEach(function (l) { var k = document.createElement("link"); k.rel = l[0]; k.href = "../../common/brand/" + l[1]; if (l[0] === "icon") k.type = "image/svg+xml"; document.head.appendChild(k); });
+  })();
   function start() {
     if (document.body.dataset.frame === "none") {
       device = h('<div class="ph-device"><div class="ph-scroll" style="height:100%"></div></div>'); app = h('<div></div>');
@@ -1193,6 +1272,7 @@
       layerRoot = h('<div class="layer-root" style="position:fixed"></div>'); device.appendChild(layerRoot);
       toastStack = h('<div class="toast-stack" style="position:fixed"></div>'); device.appendChild(toastStack);
       person = PEOPLE[state.persona]; paint(device);
+      if (document.body.dataset.states === "on") statesPanel();   // las páginas sin marco que igual muestran sus estados (19 · autorizar)
       document.dispatchEvent(new CustomEvent("fb:ready")); return;
     }
     soonSetup();

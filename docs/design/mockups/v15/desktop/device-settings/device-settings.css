@@ -79,3 +79,15 @@ body.motion-off .dl .meter > b { transition-duration: 300ms !important; }
 .pref[data-pref="name"] label.nm { display: inline; }
 .pref .nm .help-q { margin-left: 4px; }
 .as-you-have .help-q { margin-right: 4px; }
+
+/* Lo tuyo: Dispositivos · IA conectadas (19 · R3.5) */
+.mine .card-head .mine-seg { flex: none; }
+.mine-seg .n { color: var(--text-3); font-weight: 600; margin-left: 2px; }
+.mine-seg .is-selected .n { color: inherit; opacity: .8; }
+.ai-conn .db-head { padding-bottom: 6px; }
+.ai-conn .nm .pill { margin-left: 6px; vertical-align: 2px; }
+.ai-new { margin-top: 18px; display: grid; gap: 8px; }
+.ai-new .group-head { display: flex; align-items: center; gap: 6px; }
+.ai-url { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; border-radius: var(--radius); background: var(--sunken); }
+.ai-url .num { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: var(--ink); }
+.ai-new .link { justify-self: start; font-size: 13px; }

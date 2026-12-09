@@ -46,7 +46,7 @@ html[data-theme="dark"] .theme-btn { background: rgba(255, 255, 255, .08); borde
 .hero { min-height: 844px; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 72px 0 14px; }
 .hero, .hero > *, .band { flex-shrink: 0; }
 .brand-logo { margin: 0; }
-.brand-logo img { width: 232px; height: auto; }
+.brand-logo img { height: 80px; width: auto; }
 .logo-dark { display: none !important; }
 html[data-theme="dark"] .logo-light { display: none !important; }
 html[data-theme="dark"] .logo-dark { display: block !important; }

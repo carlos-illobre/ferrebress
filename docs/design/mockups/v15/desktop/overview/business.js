@@ -81,6 +81,7 @@
 
   /* Cada período: qué días son, contra qué se compara y cuánto se mueve (relativo a «este mes») */
   function periodInfo() {
+    if (!B.full() && B.period === "range") B.period = "month";   // 14 · R18.2: sin rango en el núcleo
     var p = B.period, cur, prev, year, f, fp, fy, name;
     if (p === "today") {
       cur = [TODAY, TODAY]; prev = [d(2026, 11, 7), d(2026, 11, 7)]; year = [d(2025, 11, 8), d(2025, 11, 8)];
@@ -322,6 +323,11 @@
     return '<span class="delta ' + (good === null ? "" : good ? "good" : "bad") + '">' + FB.icon(up ? "trending-up" : "trending-down", "icon-s") + (up ? "+" : "−") + B.pct(Math.abs(ch)) + "</span>";
   }
   B.delta = deltaHtml;
+  /* 14 · R18: sin la extensión «Cómo va el negocio completo», el núcleo: sin rango, sin el año pasado,
+     sin gráfico ni resumen en palabras y sin bajar planillas (R18.2). Lo dice el panel «Estados». */
+  B.full = function () { return !(window.FB && FB.ext) || FB.ext.installed("business-full"); };
+  // Adónde lleva un número en el núcleo: lo que deben los proveedores está en Proveedores (11)
+  B.coreGo = function (id) { if (B.full()) return id; return { "business-purchases": "suppliers-debt", "business-sales": null, inventory: null }[id] === undefined ? id : { "business-purchases": "suppliers-debt", "business-sales": null, inventory: null }[id]; };
   B.cmp = function (cur, prev, year, o) {
     o = o || {}; var P = B.compute.last ? B.compute.last.P : periodInfo();
     var fmt = o.fmt || FB.money;
@@ -329,7 +335,7 @@
       return '<div class="cmp-line' + (cls || "") + '">' + deltaHtml(cur, val, o.goodUp) + '<span class="against-what">' + (val == null ? "" : fmt(val) + " · ") + label + "</span></div>";
     };
     // 14 · R10.2: a la vista, solo la comparación con el período anterior; la del año pasado, en la explicación que abre el número
-    return '<div class="cmp">' + line(prev, P.prevShort) + (P.sameAsYear ? "" : '<div class="cmp-year" hidden>' + line(year, P.yearShort + " (año pasado)") + "</div>") + "</div>";
+    return '<div class="cmp">' + line(prev, P.prevShort) + (P.sameAsYear || !B.full() ? "" : '<div class="cmp-year" hidden>' + line(year, P.yearShort + " (año pasado)") + "</div>") + "</div>";
   };
   // El número con sus comparaciones
   B.kpi = function (o) {
@@ -344,7 +350,7 @@
   B.tcard = function (o) {
     return '<section class="tcard" data-table="' + o.id + '" data-table-name="' + FB.esc(o.title) + '"' + (o.style ? ' style="' + o.style + '"' : "") + ">" +
       '<div class="tcard-head"><div class="titles"><h3>' + o.title + (o.sub ? ' <button class="help-q" data-help="' + FB.esc(String(o.sub).replace(/<[^>]+>/g, "")) + '" data-help-title="' + FB.esc(String(o.title).replace(/<[^>]+>/g, "")) + '">?</button>' : "") + "</h3></div>" + (o.tools || "") +
-      (o.noDownload ? "" : '<button class="btn ' + (o.dlKey ? "" : "btn-plain ") + 'sm" data-download="' + o.id + '"' + (o.dlKey ? ' data-key="' + o.dlKey + '"' : "") + ">" + FB.icon("download", "icon-s") + (o.dlLabel || "Bajar planilla") + "" + "</button>") + "</div>" +
+      (o.noDownload || !B.full() ? "" : '<button class="btn ' + (o.dlKey ? "" : "btn-plain ") + 'sm" data-download="' + o.id + '"' + (o.dlKey ? ' data-key="' + o.dlKey + '"' : "") + ">" + FB.icon("download", "icon-s") + (o.dlLabel || "Bajar planilla") + "" + "</button>") + "</div>" +
       (o.body || "") + (o.more ? '<div class="more">' + o.more + "</div>" : "") + "</section>";
   };
   // 00 · R3.6: la vacía muestra su título y la acción; por qué está vacía o cómo se llena, en su «?»
@@ -360,7 +366,7 @@
   /* ---------------- La barra del período ---------------- */
   function barHtml(opts) {
     var P = periodInfo();
-    var seg = [["today", "Hoy", "1"], ["week", "Esta semana", "2"], ["month", "Este mes", "3"], ["year", "Este año", "4"], ["range", "Rango…", "5"]];
+    var seg = [["today", "Hoy", "1"], ["week", "Esta semana", "2"], ["month", "Este mes", "3"], ["year", "Este año", "4"], ["range", "Rango…", "5"]].filter(function (s) { return s[0] !== "range" || B.full(); });
     var left;
     var order = ["today", "week", "month", "year"], nextP = order[(order.indexOf(P.id) + 1) % order.length];
     if (opts.fixed) left = '<span class="fixed-note">' + FB.icon("calendar", "icon-s") + opts.fixed + "</span>";
@@ -369,7 +375,7 @@
     else left = '<div class="segmented" role="radiogroup" aria-label="Período">' + seg.map(function (s) {
       return '<button data-period="' + s[0] + '"' + (s[0] === nextP ? ' data-key="P" data-dots-label="Período siguiente"' : "") + ' class="' + (P.id === s[0] ? "is-selected" : "") + '">' + (s[0] === "range" && P.id === "range" ? FB.icon("calendar", "icon-s") + fmtRange(P.cur[0], P.cur[1]) : s[1]) + "</button>";
     }).join("") + "</div>" +
-      '<span class="against">' + (P.id === "range" ? "" : "<b>" + cap(P.label) + "</b> ") + '<button class="help-q" data-help="Se compara contra ' + FB.esc(P.prevLabel + (P.sameAsYear ? "" : " y " + P.yearLabel) + (P.unfinished && P.id !== "today" && P.id !== "range" ? ", los mismos días" : "")) + '." data-help-title="Contra qué se compara" aria-label="Contra qué se compara">?</button></span>';
+      '<span class="against">' + (P.id === "range" ? "" : "<b>" + cap(P.label) + "</b> ") + '<button class="help-q" data-help="Se compara contra ' + FB.esc(P.prevLabel + (P.sameAsYear || !B.full() ? "" : " y " + P.yearLabel) + (P.unfinished && P.id !== "today" && P.id !== "range" ? ", los mismos días" : "")) + '." data-help-title="Contra qué se compara" aria-label="Contra qué se compara">?</button></span>';
     var st = FB.$("[data-stamp]"); if (st) st.innerHTML = FB.icon("clock", "icon-s") + "Números de las " + B.stamp;
     return '<div class="biz-bar">' + left + (opts.barRight || "") + "</div>";
   }

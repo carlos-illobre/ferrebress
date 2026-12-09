@@ -44,7 +44,7 @@ html[data-theme="dark"] .shape-light-2 { fill: color-mix(in srgb, var(--backgrou
 /* ---------------- A la izquierda: la marca ---------------- */
 .brand { position: absolute; z-index: 2; left: 72px; top: 50px; width: 440px; color: #FFFFFF; }
 .brand-logo { margin: 0; }
-.brand-logo img { height: 46px; width: auto; }
+.brand-logo img { height: 96px; width: auto; }
 .brand-kicker { margin: 30px 0 0; font: 500 13px/1 var(--font-display); letter-spacing: .3em; text-transform: uppercase; color: var(--scene-kick); }
 .brand-title { margin: 12px 0 0; font: 600 46px/1.06 var(--font-display); letter-spacing: -.01em; color: #FFFFFF; text-wrap: balance; }
 .brand-title em { font-style: normal; color: var(--scene-hi); }

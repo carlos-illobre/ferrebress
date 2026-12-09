@@ -82,6 +82,7 @@
 
   /* Cada período: qué días son, contra qué se compara y cuánto se mueve (relativo a «este mes») */
   function periodInfo() {
+    if (!B.full() && B.period === "range") B.period = "month";   // 14 · R18.2: sin rango en el núcleo
     var p = B.period, cur, prev, year, f, fp, fy, name;
     if (p === "today") {
       cur = [TODAY, TODAY]; prev = [d(2026, 11, 7), d(2026, 11, 7)]; year = [d(2025, 11, 8), d(2025, 11, 8)];
@@ -319,11 +320,16 @@
   /* La tarjeta de número, sus comparaciones y la barra del período son del kit (FB.kpi, FB.delta, FB.compare, FB.periodBar) */
   function deltaHtml(cur, other, goodUp) { return FB.delta(cur, other, goodUp, B.pct); }
   B.delta = deltaHtml;
+  /* 14 · R18: sin la extensión «Cómo va el negocio completo», el núcleo: sin rango, sin el año pasado,
+     sin gráfico ni resumen en palabras y sin bajar planillas (R18.2). Lo dice el panel «Estados». */
+  B.full = function () { return !(window.FB && FB.ext) || FB.ext.installed("business-full"); };
+  // Adónde lleva un número en el núcleo: lo que deben los proveedores está en Proveedores (11)
+  B.coreGo = function (id) { if (B.full()) return id; return { "business-purchases": "suppliers-debt", "business-sales": null, inventory: null }[id] === undefined ? id : { "business-purchases": "suppliers-debt", "business-sales": null, inventory: null }[id]; };
   B.cmp = function (cur, prev, year, o) {
     o = o || {}; var P = B.compute.last ? B.compute.last.P : periodInfo();
     // 14 · R10.2, en el celular: a la vista, solo la comparación con el período anterior; la del año pasado, al tocar el número
     return FB.compare([[cur, prev, P.prevShort]], o.goodUp, B.pct) +
-      (P.sameAsYear ? "" : '<div class="kpi-cmp-year" hidden>' + FB.compare([[cur, year, P.yearShort + " (año pasado)"]], o.goodUp, B.pct) + "</div>");
+      (P.sameAsYear || !B.full() ? "" : '<div class="kpi-cmp-year" hidden>' + FB.compare([[cur, year, P.yearShort + " (año pasado)"]], o.goodUp, B.pct) + "</div>");
   };
   // El número: se toca y dice de dónde sale (00 · R8.1); si tiene adónde ir, lo dice abajo
   B.kpi = function (o) { return FB.kpi(o); };
@@ -331,7 +337,7 @@
   B.tcard = function (o) {
     return '<section class="card bz-card" data-table="' + o.id + '" data-table-name="' + FB.esc(o.title) + '">' +
       '<div class="bz-card-head"><div class="titles"><h3>' + o.title + (o.sub ? ' <button class="help-q" data-help="' + FB.esc(String(o.sub).replace(/<[^>]+>/g, "")) + '" data-help-title="' + FB.esc(String(o.title).replace(/<[^>]+>/g, "")) + '">?</button>' : "") + "</h3></div>" +
-      (o.noDownload ? "" : '<button class="btn btn-plain sm" data-download="' + o.id + '" aria-label="Bajar la planilla de ' + FB.esc(o.title) + '">' + FB.icon("download", "icon-s") + (o.dlLabel || "Planilla") + "</button>") + "</div>" +
+      (o.noDownload || !B.full() ? "" : '<button class="btn btn-plain sm" data-download="' + o.id + '" aria-label="Bajar la planilla de ' + FB.esc(o.title) + '">' + FB.icon("download", "icon-s") + (o.dlLabel || "Planilla") + "</button>") + "</div>" +
       (o.tools ? '<div class="bz-tools">' + o.tools + "</div>" : "") + (o.body || "") + (o.more ? '<div class="bz-more">' + o.more + "</div>" : "") + "</section>";
   };
   // Los renglones de una tabla: rótulo (con su detalle) y valores a la derecha
@@ -360,7 +366,7 @@
   B.cap = cap;
   function barHtml(opts) {
     var P = periodInfo();
-    var seg = [["today", "Hoy"], ["week", "Semana"], ["month", "Mes"], ["year", "Año"], ["range", "Rango"]]; // 00 · R3.2: la forma corta
+    var seg = [["today", "Hoy"], ["week", "Semana"], ["month", "Mes"], ["year", "Año"], ["range", "Rango"]].filter(function (s) { return s[0] !== "range" || B.full(); }); // 00 · R3.2: la forma corta; sin rango en el núcleo (14 · R18.2)
     var left = opts.fixed ? null : opts.month ? (typeof opts.month === "function" ? opts.month() : opts.month) : null;
     return FB.periodBar({ options: seg, current: P.id, fixed: opts.fixed, left: left, stamp: "Números de las " + B.stamp,
       against: "<b>" + cap(P.id === "today" ? "hoy" : P.id === "year" ? "del 01/01 a hoy" : fmtShort(P.cur[0], P.cur[1])) + "</b> · contra " + P.prevShort });

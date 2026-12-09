@@ -33,7 +33,7 @@ html[data-theme="dark"] .glow-c { opacity: .1 !important; }
 }
 .top.is-stuck { background: color-mix(in srgb, var(--background) 86%, transparent); box-shadow: 0 1px 0 var(--border); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .brand-link { display: block; border-radius: 10px; }
-.logo { height: 32px; }
+.logo { height: 44px; width: auto; }
 .jump { display: flex; gap: 4px; margin-left: 28px; }
 .jump a { padding: 8px 14px; border-radius: 999px; color: var(--text-2); font: 500 15px/1 var(--font-display); text-decoration: none; transition: background-color var(--time) var(--ease), color var(--time) var(--ease); }
 .jump a:hover { background: var(--surface); color: var(--pine); }
@@ -258,7 +258,7 @@ html[data-theme="dark"] .tag-up { color: #0B1A14; }
 .cta-actions { display: flex; gap: 12px; }
 
 .foot { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 24px 0 40px; }
-.logo-s { height: 20px; width: auto; }
+.logo-s { height: 28px; width: auto; }
 .logo-s.logo-dark { display: none; }
 html[data-theme="dark"] .logo-s.logo-light { display: none; }
 html[data-theme="dark"] .logo-s.logo-dark { display: block; }

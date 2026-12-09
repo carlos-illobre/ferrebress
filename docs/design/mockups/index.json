@@ -5006,6 +5006,57 @@
      "path": "mockups/v3/phone/count-history/index.html"
     }
    ]
+  },
+  {
+   "id": "v15-extension-store",
+   "title": "Más → Extensiones",
+   "module": "Versión 1.5 · 18 · Tienda de extensiones",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/extension-store/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/extension-store/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-ai-authorize",
+   "title": "Autorizar una IA",
+   "module": "Versión 1.5 · 19 · Conectar una IA",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/ai-authorize/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/ai-authorize/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-ai-connections",
+   "title": "Más → Administración → IA conectadas",
+   "module": "Versión 1.5 · 19 · Conectar una IA",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/ai-connections/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/ai-connections/index.html"
+    }
+   ]
   }
  ]
 }

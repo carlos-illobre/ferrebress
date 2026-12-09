@@ -99,7 +99,7 @@
       '<label class="search" for="us-q">' + FB.icon("search", "icon") + '<input id="us-q" placeholder="Nombre o correo" autocomplete="off" spellcheck="false" enterkeyhint="search" value="' + FB.esc(S.q) + '"><button class="clear" data-a="clear-q" aria-label="Borrar"' + (S.q ? "" : " hidden") + ">" + FB.icon("x", "icon-s") + "</button></label>" +
       '<div><div class="section-title" style="margin-top:0">Mostrar</div><div class="segmented block" data-seg>' +
       [["all", "Todas"], ["active", "Activas"], ["off", "De baja"]].map(function (c) { return '<button data-f="' + c[0] + '"' + (S.filter === c[0] ? ' class="is-selected"' : "") + ">" + c[1] + "</button>"; }).join("") + "</div></div>" +
-      '<div><div class="section-title" style="margin-top:0">Rol</div><div class="chips" data-roles>' +
+      '<div' + (D.core ? ' style="display:none"' : "") + '><div class="section-title" style="margin-top:0">Rol</div><div class="chips" data-roles>' +
       '<button class="chip' + (!S.role ? " is-selected" : "") + '" data-r="">Todos los roles</button>' +
       D.ROLES.map(function (r) { var n = D.PEOPLE.filter(function (p) { return p.roles.indexOf(r.id) >= 0; }).length; return '<button class="chip' + (S.role === r.id ? " is-selected" : "") + '" data-r="' + r.id + '">' + r.name + ' <span class="n">' + n + "</span></button>"; }).join("") + "</div></div>" +
       '<div class="t-detail" data-n></div></div>');
@@ -152,7 +152,7 @@
       '<div class="meta"><span>' + FB.icon("mail", "icon-s") + FB.esc(p.email) + "</span><span>" + FB.icon("log-in", "icon-s") + (p.last || "Todavía no entró") + "</span></div></div>" +
       notes.join("") +
       '<div class="pc-sec"><div class="section-title">Roles <span class="n">' + p.roles.length + "</span>" + (D.viewerCan("manageRoles") && !more && !off ? '<button class="btn sm btn-soft" data-act="roles" data-net>' + FB.icon("shield-check", "icon-s") + "Cambiar</button>" : "") + '</div><div class="list">' + roles + "</div></div>" +
-      (me ? // 02 · R5.1: lo propio, en Configuración
+      (D.core && !me ? "" : me ? // 02 · R5.1: lo propio, en Configuración; sin «Usuarios completo», sin sesiones (R8.4)
         '<button class="me-link" data-go="device-settings">' + FB.icon("settings", "icon") + '<span class="grow"><b>Tus sesiones y celulares</b><span class="quiet">En Configuración</span></span>' + FB.icon("chevron-right", "icon-s") + "</button>" :
       '<div class="pc-sec"><div class="section-title">Sesiones abiertas <span class="n">' + p.sessions.length + "</span>" + (mayCut(p) && p.sessions.length > 1 ? '<button class="btn sm btn-soft" data-act="close-all">' + FB.icon("log-out", "icon-s") + "Cerrar todas</button>" : "") + "</div>" +
       '<div class="list">' + (p.sessions.length ? p.sessions.map(function (s) { return sessionRow(p, s); }).join("") : '<div class="dev-empty">' + (off ? "Se cerraron al darla de baja." : "Ninguna abierta.") + "</div>") + "</div>" +
@@ -504,6 +504,7 @@
   /* ---------------- Conectar ---------------- */
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$;
+    if (!FB.ext.installed("users-full")) D.applyCore();   // 02 · R8: la versión del núcleo
     renderBar(); renderList();
     document.addEventListener("click", function (e) {
       if (e.target.closest(".layer-root, .mock-states")) return;
