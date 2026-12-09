@@ -1,10 +1,11 @@
 # 04 · Configuración del dispositivo: reglas
 
 Lo que cada persona elige para sí misma. Se construye en dos etapas (roadmap): **a. Preferencias
-del dispositivo** (R1 a R5) y **b. Lo mío** (R6 a R10): mis celulares con huella, mis sesiones en
-otros dispositivos, cortar mi propio celular perdido y el nombre del dispositivo. Lo que un Administrador fija para todos está en Administración (capítulo 06).
+del dispositivo** (R1 a R5, y los colores, R11) y **b. Lo mío** (R6 a R10): mis celulares con
+huella, mis sesiones en otros dispositivos, cortar mi propio celular perdido y el nombre del
+dispositivo. Lo que un Administrador fija para todos está en Administración (capítulo 06).
 
-**Estado:** etapa a, aprobada; etapa b, aprobada.
+**Estado:** etapa a, aprobada; etapa b, aprobada; los colores (R11), escritos y por aprobar.
 
 **Lo que no está acá, y por qué:**
 
@@ -15,9 +16,11 @@ otros dispositivos, cortar mi propio celular perdido y el nombre del dispositivo
 - **El formato de la fecha no se elige:** en el país todos los dispositivos la muestran igual (día,
   mes y año) y la opción cambiaría poco. Cada pantalla la muestra en el orden día, mes y año, larga
   o corta según el lugar, y dice «hoy» y «ayer» donde le sirve.
-- **El modo claro u oscuro** no es una preferencia de Configuración: es del dispositivo, no de la
-  persona, y se cambia con el sol y la luna siempre a la vista (00 · R11). Lo único que hay de él en
-  Configuración es volver a como está el dispositivo, con «Volver a como viene» (R1.11).
+- **El modo claro u oscuro** no se elige en Configuración: se cambia a cada rato, según la luz, y
+  por eso va con el sol y la luna siempre a la vista (00 · R11). Lo único que hay de él en
+  Configuración es volver a como está el dispositivo, con «Volver a como viene» (R1.11). Los
+  colores, que se eligen una vez y no a cada rato, sí están acá (R11); como el modo, son del
+  dispositivo y no de la persona.
 - **Cuánto guarda el dispositivo** se muestra solo con «Trabajar sin conexión» prendida (R5.6): sin
   la opción, el dispositivo no guarda nada del negocio (15 · R4.5).
 
@@ -26,12 +29,14 @@ otros dispositivos, cortar mi propio celular perdido y el nombre del dispositivo
 - **R1.1** **Más → Configuración**, en el celular y en la computadora. La ve cualquiera con sesión y
   no pide ningún permiso (02 · R7.2), salvo «Trabajar sin conexión» (R5).
 - **R1.2** **Cada preferencia dice en una línea qué cambia**, y la pantalla dice arriba que lo que se
-  elige vale solo para esa persona en ese dispositivo.
+  elige vale solo para esa persona en ese dispositivo. Los colores, que son del dispositivo, lo
+  dicen en su renglón (R11.3).
 - **R1.3** **Es de cada persona en ese dispositivo.** Se guarda en el dispositivo, no en el
   servidor. Queda al salir y al cerrar la aplicación, y vuelve cuando la misma persona entra de
   nuevo en ese dispositivo. Otra persona en el mismo dispositivo tiene las suyas, y lo que elige una
   no cambia nada de la otra ni de otro dispositivo. En la entrada, antes de saber quién es, vale lo
   de arranque: las animaciones prendidas (salvo que el sistema pida no animar, R2.3) y 24 horas.
+  **Los colores son la excepción:** son del dispositivo, para cualquiera que lo use (R11.3).
 - **R1.4** **Vale en el momento,** sin recargar ni volver a entrar.
 - **R1.5** **Si el dispositivo no puede guardarla** (una ventana privada, los datos bloqueados), vale
   mientras la aplicación esté abierta, sin error.
@@ -52,14 +57,16 @@ otros dispositivos, cortar mi propio celular perdido y el nombre del dispositivo
 - **R1.9** **En la computadora, cada preferencia tiene su atajo** con Alt + letra y se cambia con
   Espacio, como el resto de la aplicación (00 · R2).
 - **R1.10** **«Así la tenés»:** arriba, un resumen de una línea con lo elegido en cada preferencia de
-  este dispositivo («Con movimiento · 14:30 · En el navegador»), para verlo todo de un vistazo. Dice
+  este dispositivo, también los colores («Con movimiento · 14:30 · Lavanda · En el navegador»), para
+  verlo todo de un vistazo. Dice
   lo que pasa de verdad: si el sistema pide no animar, dice «En el acto», elija lo que elija la
   persona (R2.3).
-- **R1.11** **«Volver a como viene»** deja las animaciones prendidas y el formato de la hora en «24 horas»,
-  y el modo claro u oscuro otra vez como está el dispositivo, siguiendo al sistema (00 · R11.7), sin
-  confirmación (se recupera eligiendo de nuevo). El modo es del dispositivo, no de la persona: vuelve
-  para cualquiera que use ese dispositivo. No toca «Trabajar sin conexión», que tiene sus propias
-  reglas (R5), ni instalar. Ya como viene (también el modo, sin elegir), no aparece.
+- **R1.11** **«Volver a como viene»** deja las animaciones prendidas, el formato de la hora en «24 horas»,
+  los colores en Lavanda (R11.6) y el modo claro u oscuro otra vez como está el dispositivo,
+  siguiendo al sistema (00 · R11.7), sin confirmación (se recupera eligiendo de nuevo). El modo y los
+  colores son del dispositivo, no de la persona: vuelven para cualquiera que use ese dispositivo. No
+  toca «Trabajar sin conexión», que tiene sus propias reglas (R5), ni instalar. Ya como viene
+  (también el modo, sin elegir, y los colores en Lavanda), no aparece.
 
 ## 2. Animaciones
 
@@ -201,6 +208,32 @@ repite: lleva acá (02 · R5.1).
   volver la conexión, para no gastar datos sin que nadie lo pida. Las preferencias de la etapa a
   siguen andando.
 
+## 11. Colores
+
+- **R11.1** **«Colores»**, con cuatro paletas para elegir una, cada una con una muestra de sus
+  colores y su nombre:
+  - **Lavanda:** fondo lavanda, la acción en turquesa. Es la de arranque.
+  - **Arcilla:** cálida, fondo crema, la acción en naranja.
+  - **Acero:** fresca, gris azulado, la acción en amarillo.
+  - **Bosque:** de tierra, salvia, la acción en verde brote.
+- **R11.2** **Cambia solo los colores:** la letra, las formas, los tamaños, la disposición, los textos
+  y el teclado son los mismos con cualquier paleta. Lo que se mantiene de un color a otro (los medios
+  de pago, las señales, el contraste) está en 00 · R11.10 y R11.11.
+- **R11.3** **Es del dispositivo, no de la persona,** como el modo claro u oscuro (00 · R11.4): vale
+  para cualquiera que entre en él y también en la entrada, antes de saber quién es, y no cambia otro
+  dispositivo de la misma persona. Se guarda en el dispositivo: no pasa por el servidor, no va a
+  Quién hizo qué (R1.7) y no se espeja al dispositivo vinculado (R1.6). El renglón dice en una línea
+  que vale para todos en este dispositivo. Si el dispositivo no puede guardarla, vale mientras la
+  aplicación esté abierta, sin error (R1.5).
+- **R11.4** **Cambia en el acto, con el mismo fundido que el modo** (00 · R11.5): sin recargar y sin
+  perder lo que se estaba haciendo. Con las animaciones apagadas o el sistema pidiendo no animar,
+  cambia sin fundido (R2.2, R2.3).
+- **R11.5** **El modo y los colores se eligen por separado** (00 · R11.9): cada paleta tiene su modo
+  claro y su modo oscuro, y elegir una paleta deja el modo como estaba.
+- **R11.6** **«Volver a como viene» la deja en Lavanda** (R1.11).
+- **R11.7** **En la computadora,** «Colores» tiene su atajo con Alt + letra, como cada preferencia
+  (R1.9), y las flechas pasan de una paleta a la otra, como las opciones del formato de la hora.
+
 ## Escenarios
 
 ### La pantalla
@@ -243,6 +276,32 @@ repite: lleva acá (02 · R5.1).
   dispositivo con el sistema en claro, **cuando** se abre Configuración, **entonces** está «Volver a
   como viene»; **cuando** se lo toca, **entonces** pasa a claro, sigue al sistema y el botón
   desaparece.
+
+### Colores
+
+- **E66** **Dado** un dispositivo en el que nunca se eligieron los colores, **cuando** se abre
+  Configuración, **entonces** «Colores» muestra Lavanda, Arcilla, Acero y Bosque, cada una con su
+  muestra, con Lavanda elegida, y la aplicación se ve en Lavanda.
+- **E67** **Dado** una venta a medio cargar y la aplicación en modo oscuro, **cuando** se elige Arcilla
+  en Configuración, **entonces** la aplicación pasa a Arcilla con un fundido, sin recargar, sigue en
+  oscuro, no se pide nada al servidor y, al volver a Vender, la venta sigue igual.
+- **E68** **Dado** las animaciones apagadas, o el sistema pidiendo no animar, **cuando** se elige otra
+  paleta, **entonces** los colores cambian en el acto, sin fundido.
+- **E69** **Dado** Juan eligió Acero en la computadora del local, **cuando** sale y entra María,
+  **entonces** ve Acero, también en la entrada; **y cuando** se cierra la aplicación y se la vuelve
+  a abrir, sigue en Acero.
+- **E70** **Dado** el celular y la computadora vinculados, en espejo y los dos en Lavanda, **cuando** se
+  elige Bosque en la computadora, **entonces** el celular sigue en Lavanda y su «Colores» no se mueve.
+- **E71** **Dado** una persona que elige Arcilla, **cuando** se mira Quién hizo qué, **entonces** no
+  figura.
+- **E72** **Dado** Acero elegido y las demás preferencias como vienen, **cuando** se abre
+  Configuración, **entonces** «Así la tenés» dice «Acero» y está «Volver a como viene»; **cuando** se
+  lo toca, **entonces** los colores vuelven a Lavanda y el botón desaparece.
+- **E73** **Dado** una ventana privada que no puede guardar nada, **cuando** se elige Bosque,
+  **entonces** vale mientras la aplicación esté abierta y no aparece ningún error.
+- **E74** **Dado** la computadora en Configuración, **cuando** se aprieta Alt, **entonces** se ve la
+  tecla de «Colores»; **cuando** se la toca, o se llega con Tab, **entonces** las flechas pasan de una
+  paleta a otra y los colores cambian en el acto.
 
 ### Animaciones
 

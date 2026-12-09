@@ -158,12 +158,25 @@ Una vista usa solo los tokens de sus `styles/` y las piezas de sus `ui/`. **El m
 (00 · R11) son el mismo juego de variables de color con un valor por modo: las piezas y las pantallas
 usan solo la variable, y el modo lo pone una marca en la raíz del documento, fijada antes de dibujar
 para que no parpadee al abrir. La elección se guarda en el dispositivo (`localStorage`, sin persona,
-sin servidor y sin espejo); sin elección, manda `prefers-color-scheme`. El sol y la luna pasa de un
+sin servidor y sin espejo); sin elección, manda `prefers-color-scheme`. **Las paletas** (04 · R11:
+`lavender`, la de arranque, `clay`, `steel` y `forest`) son otro juego de valores de las mismas
+variables de color, con su claro y su oscuro: cada una, una hoja de `styles/palettes/` que redefine
+solo colores bajo una segunda marca en la raíz (`data-palette`), sola y combinada con la del modo
+(`[data-palette="clay"]` y `[data-palette="clay"][data-theme="dark"]`), con más especificidad que
+`:root` y que el modo para no depender del orden de carga. Lavanda es la de `:root` y no lleva hoja.
+Modo y paleta se combinan sin saber uno del otro (00 · R11.9), y la paleta se guarda igual que el
+modo: en el dispositivo, sin persona, sin servidor y sin espejo; un valor que no es de la lista vale
+como Lavanda. Las dos marcas las fija el mismo guion antes de dibujar; la hoja de una paleta va en
+el arranque, para que se vea sin red y sin parpadeo. Lo que no cambia entre paletas (los medios de
+pago, las señales, el contraste, 00 · R11.10 y R11.11) se controla en las pruebas de captura, que
+miden el contraste de cada paleta en los dos modos. Un halo o una sombra que sale de un color se
+escribe con `color-mix()` sobre su variable, así sigue a cualquier paleta. El sol y la luna pasa de un
 modo al otro, y en la computadora también Alt O, desde cualquier pantalla y desde la entrada: es un
 atajo del contexto `app` del mapa de teclas (ADR-019), que ninguna pantalla puede usar para otra cosa
 (00 · R2.8, R11.2). Volver a seguir al sistema es borrar la elección, y lo hace solo «Volver a como
-viene» de Configuración (04 · R1.11, 00 · R11.7). Lo impreso sale siempre en claro: con `@media print`
-valen los valores del modo claro, esté como esté la marca (00 · R11.8). Lo que cualquier vista
+viene» de Configuración (04 · R1.11, 00 · R11.7). Lo impreso sale siempre en claro y con colores neutros:
+con `@media print` valen los valores neutros de la impresión, esté como esté la marca del modo y la
+de la paleta (00 · R11.8). Lo que cualquier vista
 tiene que cumplir (el teclado, lo privado, los avisos, los textos, la accesibilidad) está en
 `platform/view/` (ADR-019, «El contrato de la vista»). Cada módulo se baja recién cuando se abre
 (`platform/lazy.ts`). Lo que repiten varios modelos está una sola vez en `platform/`: si la pantalla

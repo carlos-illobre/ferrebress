@@ -2,7 +2,7 @@
 
 Lo que vale para toda la aplicación, sea cual sea el módulo: el marco y el menú, el teclado, los
 textos, la conexión, la versión nueva, el manual, las esperas, los formatos, los errores, el
-ambiente de pruebas y el modo claro y el oscuro.
+ambiente de pruebas, el modo claro y el oscuro, y lo que no cambia entre las paletas de colores.
 
 **Estado:** aprobado.
 
@@ -329,11 +329,12 @@ pantalla.
 - **R10.2** La cinta y el cartel no siguen el lenguaje visual: son iguales sea cual sea el diseño de
   las pantallas.
 
-## 11. El modo claro y el modo oscuro
+## 11. El modo claro y el modo oscuro, y las paletas
 
 - **R11.1** **La aplicación tiene un modo claro y un modo oscuro,** en la computadora y en el
   celular, con la misma funcionalidad, la misma disposición y los mismos textos: cambia solo el
-  color.
+  color. **Cada paleta de colores** (Lavanda, Arcilla, Acero y Bosque, 04 · R11) **tiene su modo claro
+  y su modo oscuro.**
 - **R11.2** **Se cambia con un botón de sol y luna, siempre a la vista:** en la computadora, en el
   menú lateral, también con el menú minimizado (R1.6); en el celular, en la cabecera de cada
   pantalla; en la entrada (01 · R7.3), en un rincón. Un toque pasa al otro modo. Su nombre dice a
@@ -346,8 +347,8 @@ pantalla.
   ya no la cambia. Es del dispositivo, no de la persona: vale para cualquiera que entre en él y
   también en la entrada, antes de saber quién es, y no cambia otro dispositivo de la misma persona.
   Se guarda en el dispositivo: no pasa por el servidor, no va a Quién hizo qué y no se espeja al
-  dispositivo vinculado (03 · R6). Por eso no se elige en Configuración, que guarda lo de cada
-  persona (04 · R1.3). Si el dispositivo no puede guardarla (una ventana privada, los datos bloqueados),
+  dispositivo vinculado (03 · R6), igual que la paleta (04 · R11.3). No se elige en Configuración:
+  se cambia a cada rato, y por eso va con el sol y la luna, siempre a la vista. Si el dispositivo no puede guardarla (una ventana privada, los datos bloqueados),
   vale mientras la aplicación esté abierta, sin error.
 - **R11.5** **Cambiar de modo es una transición suave:** la pantalla pasa de un modo al otro con un
   fundido, sin recargar y sin perder lo que se estaba haciendo. Con las animaciones apagadas o el
@@ -360,8 +361,21 @@ pantalla.
 - **R11.7** **Para volver a como está el dispositivo** después de haber tocado el sol y la luna, en
   Configuración (04 · R1.11) «Volver a como viene» también deja el modo siguiendo al sistema (R11.3).
   Es la única forma: el botón solo pasa de un modo al otro.
-- **R11.8** **Lo impreso sale siempre en claro:** las facturas, las listas, los resúmenes y todo lo
-  que se imprime o se baja para imprimir, esté como esté la pantalla.
+- **R11.8** **Lo impreso sale siempre en claro y con colores neutros:** las facturas, las listas, los
+  resúmenes y todo lo que se imprime o se baja para imprimir, esté como esté la pantalla y sea cual
+  sea la paleta. Sale igual con las cuatro: no lleva los colores de la paleta elegida.
+- **R11.9** **El modo y la paleta se eligen por separado:** el sol y la luna cambian el modo y dejan la
+  paleta; «Colores», en Configuración (04 · R11), cambia la paleta y deja el modo. Cualquier paleta va
+  con cualquier modo, y los dos se recuerdan en el dispositivo cada uno por su lado.
+- **R11.10** **Los colores con significado se reconocen en las cuatro paletas,** en los dos modos:
+  - **Cada medio de pago tiene siempre su color** (efectivo, transferencia, tarjeta y cuenta
+    corriente). El tono puede variar de una paleta a otra, pero un medio de pago nunca se confunde
+    con otro ni con la acción principal (R1.12).
+  - **Las señales de bien, aviso y mal se leen como tales** en cualquier paleta, y no se confunden
+    con la acción principal ni entre sí.
+- **R11.11** **El texto se lee igual de bien en las cuatro paletas, en los dos modos:** todo texto,
+  salvo el de un botón apagado, tiene un contraste de 4,5:1 o más contra lo que tiene detrás (el
+  fondo, la tarjeta, la acción, una señal o su fondo suave).
 
 ## Escenarios
 
@@ -607,7 +621,7 @@ pantalla.
 - **E52** **Dado** producción, **cuando** se abre cualquier pantalla, **entonces** no hay cinta ni
   cartel.
 
-### El modo claro y el modo oscuro
+### El modo claro y el modo oscuro, y las paletas
 
 - **E69** **Dado** un dispositivo con el sistema en oscuro y en el que nunca se tocó el sol y la luna,
   **cuando** se abre la aplicación, en la entrada o ya adentro, **entonces** está en modo oscuro; con
@@ -641,6 +655,15 @@ pantalla.
   diga el sistema.
 - **E83** **Dado** la aplicación en modo oscuro, **cuando** se imprime una factura, una lista o un
   resumen, **entonces** sale en claro.
+- **E84** **Dado** Acero en modo claro, **cuando** se toca el sol y la luna, **entonces** pasa a Acero
+  en oscuro; **y cuando** se elige Bosque en Configuración, **entonces** sigue en oscuro, ahora en
+  Bosque; **y cuando** se cierra la aplicación y se la vuelve a abrir, sigue en Bosque oscuro.
+- **E85** **Dado** Cobrar con los cuatro medios de pago, un aviso urgente, un error, algo que salió
+  bien y la acción principal, **cuando** se lo mira con cada una de las cuatro paletas, en claro y en
+  oscuro, **entonces** cada medio de pago tiene su color y no se confunde con otro ni con la acción,
+  cada señal se lee como tal y todo texto tiene un contraste de 4,5:1 o más.
+- **E86** **Dado** Bosque en modo oscuro, **cuando** se imprime una factura, una lista o un resumen,
+  **entonces** sale en claro y con los mismos colores neutros que con Lavanda.
 
 ### Seguridad
 

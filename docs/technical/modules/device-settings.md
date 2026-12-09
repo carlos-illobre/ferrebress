@@ -8,7 +8,8 @@ Corregido con sus dos revisiones ([diseño](device-settings-design-review.md),
 
 ## 1. Qué resuelve
 
-Las reglas R1 a R5 del capítulo 04 y sus escenarios E01 a E36, los cambios que trajo en 00 · R8.5,
+Las reglas R1 a R5 del capítulo 04 y sus escenarios E01 a E36, los colores (R11, E66 a E74, con
+00 · R11.8 a R11.11; § 12), los cambios que trajo en 00 · R8.5,
 03 · R6.2 y 15 · R1, y las dos pantallas aprobadas:
 [`mockups/device-settings-a/final/`](../../design/mockups/device-settings-a/final/) y
 [`mockups/device-settings-install/final/`](../../design/mockups/device-settings-install/final/).
@@ -28,11 +29,13 @@ ya sigue sin guardar si el navegador no deja, R1.5):
 | `preferences` | `{ order: userId[], of: { [userId]: { animations: boolean, timeFormat: 'h24' \| 'h12' } } }`: lo que eligió cada persona en este dispositivo. `order` va de la última que cambió algo a la más vieja; no se guarda ninguna hora. Una persona sin fila tiene lo de arranque | De cada persona (R1.3) |
 | `installed` | Si el navegador avisó que se instaló (`platform/install.ts`) | Del dispositivo (R4.2) |
 | `install-offered` | Si ya se ofreció el aviso para instalar | Del dispositivo (R4.5) |
+| `palette` | La paleta elegida: `'clay'`, `'steel'` o `'forest'`. Sin la clave, o con otro valor, Lavanda (`'lavender'`), que no se guarda | Del dispositivo (R11.3), como el modo |
 
 - **Tope:** como mucho `maxPeople` (20) personas; al pasarse, sale la última de `order`. El tope se
   aplica también al leer.
-- **Lo de arranque** no se guarda: «Volver a como viene» borra la fila de la persona y también la
-  elección del modo claro u oscuro, que es del dispositivo y no tiene fila: el modo vuelve a seguir al
+- **Lo de arranque** no se guarda: «Volver a como viene» borra la fila de la persona, `palette` (los
+  colores vuelven a Lavanda, R11.6) y también la elección del modo claro u oscuro, que es del
+  dispositivo y no tiene fila: el modo vuelve a seguir al
   sistema (R1.11, 00 · R11.7; architecture.md, «El modo claro y el oscuro»). Configuración no elige
   el modo: lo cambian el sol y la luna y Alt O.
 - **Se valida al leer,** con `platform/schema.ts`: solo claves con forma de UUID, leídas con
@@ -168,7 +171,7 @@ La hoja suma la propiedad `locked`: mientras está, no se cierra al bajarla, al 
 |---|---|
 | `index.ts` | La fachada: la pantalla, `watchPreferences()` para `main.ts` y el aviso para instalar (`InstallOffer`, que baja la hoja recién cuando toca) |
 | `preferences.ts` | Lo guardado por persona (§ 2): leer y validar, cambiar, volver a como viene, el tope. Al cambiar la persona de la sesión (o no haber nadie, en la entrada) pone `motionOff` y `timeFormat` con lo suyo o lo de arranque (R1.3, E05) |
-| `rules.ts` | La regla pura: lo de arranque, si algo cambió de lo de arranque (R1.11; también un modo elegido con el sol y la luna), el resumen de «Así la tenés» (R1.10, que con el sistema pidiendo no animar dice «En el acto»), qué renglón de instalar toca (R4) y qué estado tiene «Trabajar sin conexión» (R5) |
+| `rules.ts` | La regla pura: lo de arranque, si algo cambió de lo de arranque (R1.11; también un modo elegido con el sol y la luna), el resumen de «Así la tenés» (R1.10, con el nombre de la paleta; que con el sistema pidiendo no animar dice «En el acto»), qué renglón de instalar toca (R4) y qué estado tiene «Trabajar sin conexión» (R5) |
 | `install-offer.ts` | Si toca mostrar el aviso: celular, con sesión, en producción, `installState` en `'can'`, nunca ofrecido y sin otra hoja abierta. Cerrado de cualquier forma, queda `install-offered` (R4.5, E36) |
 | `texts.ts` | Los textos: el corto a la vista y el largo en su ayuda «?», iguales en la computadora y en el celular (00 · R3.2) |
 | `settings.ts` | `maxPeople` y lo que tarda el aviso en aparecer después de llegar al marco |
@@ -215,7 +218,11 @@ Desde la final aprobada, una sola pantalla para los dos anchos (ADR-002):
   instalada».
 - **«Lo tuyo»:** los cuatro renglones de la etapa b con «Pronto»; tocarlos dice con una tostada que
   todavía no está, como en Usuarios.
-- **Teclado (R1.9):** Alt D para «Animaciones», Alt H para el formato (pasa al siguiente), Alt I para
+- **«Colores» (R11):** en «En este dispositivo», después del formato de la hora: las cuatro muestras
+  como fichas, cada una con su nombre y sus colores dibujados con los valores de esa paleta, no con
+  los de la elegida; la línea del renglón dice que vale para todos en este dispositivo.
+- **Teclado (R1.9):** Alt C para «Colores» (lleva la marca a la elegida; las flechas eligen), Alt D
+  para «Animaciones», Alt H para el formato (pasa al siguiente), Alt I para
   instalar y Alt V para «Volver a como viene» (la O es del modo en toda la aplicación, 00 · R11.2). **La
   maqueta usa Alt A, que ya es una opción de Más,**
   y la M, que se había propuesto, es el botón «Más» del menú: va la D, libre en el marco. Las pastillas de «Así la tenés» y los
@@ -306,6 +313,8 @@ navegador sin pantalla: el evento del navegador se simula.
 | E25 a E27, E36 | Unitarias de `install-offer.ts` y de la hoja (trabada mientras contesta; con otra hoja abierta, espera); captura del aviso sobre Vender en el celular |
 | E28 a E31 | Unitarias del renglón en sus tres estados y de que Más ya no lo muestra; capturas |
 | E32 a E34 | Unitarias de `rules.ts` y de la pantalla |
+| E66 a E74 | Unitarias de `platform/palette.ts` (leer, validar, poner la marca, sin poder guardar) y de la pantalla (las muestras, las flechas, Alt C, «Así la tenés», «Volver a como viene» y que la clave no pasa por el canal del espejo); captura del fundido apagado |
+| 00 · E84 a E86 | Capturas de Cobrar con los cuatro medios de pago, las señales y la acción en las cuatro paletas y los dos modos, que miden el contraste de cada texto (4,5:1, salvo el botón apagado) y que cada medio de pago no se confunda con otro ni con la acción; una captura impresa en Bosque oscuro, igual que en Lavanda |
 | E65 | Unitarias de `rules.ts` y de la pantalla: con un modo elegido está «Volver a como viene»; al tocarlo, se borra la elección, el modo sigue al sistema y el botón desaparece |
 | Sin conexión | Configuración abre sin red después de una versión nueva, y «Trabajar sin conexión» se apaga |
 | Seguridad | Con el permiso, la huella de otra persona en el celular y la llave tocada, la opción guardada no cambia; lo guardado roto, con `__proto__`, con claves que no son UUID o con más de 20 filas se toma bien |
@@ -325,3 +334,30 @@ navegador sin pantalla: el evento del navegador se simula.
 5. Las pantallas: Configuración (en el arranque) y el aviso para instalar, con sus capturas. Depende de
    3 y 4.
 6. Las revisiones del código y de seguridad (paso 7), y el manual (paso 9).
+7. Los colores (§ 12): primero el código común (`platform/palette.ts`, las hojas de
+   `styles/palettes/` y la impresión neutra); después el renglón «Colores», con sus capturas.
+   Depende de la maqueta aprobada del renglón y de la del modo oscuro de cada paleta.
+
+## 12. Los colores (R11)
+
+- **Lo que sirve a cualquier aplicación,** en `platform/palette.ts`, junto al modo: la lista de
+  paletas, leer y validar lo guardado (`palette`, § 2), poner `data-palette` en `<html>` y avisar el
+  cambio. No sabe nada del negocio ni de la persona. Lavanda no pone la marca: es la de `:root`.
+- **Las hojas,** una por paleta en `styles/palettes/`, redefinen solo variables de color, con los
+  mismos nombres de `tokens.css`, bajo `[data-palette="<id>"]` y
+  `[data-palette="<id>"][data-theme="dark"]` (architecture.md, «Un módulo de la aplicación»). Van en
+  el arranque: son chicas (unos 2 KB cada una) y así Configuración y la entrada abren sin red y sin
+  parpadeo. Los valores, los de la maqueta (`mockups/v15/design-notes.md`, «Las paletas en prueba»).
+- **Antes del primer dibujo,** el mismo guion que pone la marca del modo pone la de la paleta, en la
+  entrada también, antes de saber quién es (R11.3).
+- **El cambio** usa el mismo fundido que el modo (00 · R11.5): una sola pieza para los dos, que con
+  `motionOff` no anima.
+- **Sin espejo:** `palette` no es un valor con nombre; la pantalla la lee y la cambia con un `Store`
+  del dispositivo, como las preferencias (R1.6).
+- **Lo impreso** no lleva la paleta: `@media print` pone los valores neutros, iguales con las cuatro
+  (00 · R11.8).
+- **Seguridad:** `palette` es un valor más de `localStorage`, que cualquiera con el dispositivo puede
+  cambiar; se valida contra la lista y lo que no está vale como Lavanda. Lo peor que logra quien lo
+  toque es cambiar los colores de ese dispositivo. No pasa por el servidor ni va a Quién hizo qué.
+- **Performance:** cero pedidos; cambiar de paleta es poner un atributo en `<html>`, dentro de un
+  cuadro. El arranque suma las tres hojas, dentro del tope de `pnpm boot`.

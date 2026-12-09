@@ -4,17 +4,21 @@ Lo que cada persona elige para sí misma, en Más → Configuración, en dos eta
 en [rules.md](rules.md).
 
 **Estado:** las dos etapas programadas; Carlos las probó y andan, con su manual en el capítulo
-«Configuración».
+«Configuración». Los colores (R11), escritos y por aprobar.
 
 ## Cada regla en una línea
 
 - **La pantalla:** en el celular y en la computadora, sin permiso; cada preferencia es de esa persona
-  en ese dispositivo, se guarda en el dispositivo y vale en el momento; con el espejo, cada uno
+  en ese dispositivo (los colores, del dispositivo), se guarda en el dispositivo y vale en el momento; con el espejo, cada uno
   muestra y cambia lo suyo; no va a Quién hizo qué; arriba «Así la
   tenés» y «Volver a como viene», que también devuelve el modo claro u oscuro a como está el
-  dispositivo (R1).
+  dispositivo, y los colores a Lavanda (R1).
 - **Animaciones:** prendidas de arranque; apagadas, nada se mueve por adorno, salvo la marca de
   espera y la barra de avance; si el sistema pide no animar, manda el sistema (R2).
+- **Colores:** cuatro paletas para elegir por su muestra (Lavanda, de arranque; Arcilla, Acero y
+  Bosque); cambian solo los colores, con el fundido del modo y en el acto sin animaciones; son del
+  dispositivo y no de la persona, como el modo: valen para todos en él y no se espejan; cada una con
+  su claro y su oscuro, elegidos aparte (R11). Por aprobar.
 - **El formato de la hora:** «24 horas» (de arranque) o «a. m./p. m.», con un ejemplo cada una; no hay
   «Como el sistema», porque el navegador no lo deja saber; la fecha no se elige (R3).
 - **Instalar:** solo donde el navegador sabe; «Ya está instalada» si se abrió en el navegador; los
@@ -35,8 +39,8 @@ en [rules.md](rules.md).
   (R8, R1.8).
 - **El nombre del dispositivo:** del dispositivo, lo pone cualquiera que lo use, hasta 30 letras; se ve en
   todos lados y queda en Quién hizo qué (R9). Sin conexión, «Lo tuyo» gris (R10).
-- **Afuera:** el vínculo (va solo en su indicador, 03) y los decimales (salen del redondeo de Administración, 06).
+- **Afuera:** el modo claro u oscuro (va con el sol y la luna, 00 · R11), el vínculo (va solo en su indicador, 03) y los decimales (salen del redondeo de Administración, 06).
 
 ## Lo que falta decidir
 
-Nada.
+- Aprobar los colores (R11) y la maqueta del renglón «Colores», que todavía no está.

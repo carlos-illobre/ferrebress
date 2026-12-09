@@ -49,12 +49,14 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 - **Si algo falla:** «Algo salió mal» con un botón para avisarlo, con la captura tapada y los últimos
   pasos; el aviso va a Mejoras y errores (12) y, sin mandar, no se borra al salir (R9).
 - **Ambiente de pruebas:** cinta de obra amarilla y negra fija y cartel (R10).
-- **Modo claro y oscuro:** un botón de sol y luna siempre a la vista (menú lateral en la computadora,
+- **Modo claro y oscuro, y las paletas:** un botón de sol y luna siempre a la vista (menú lateral en la computadora,
   cabecera en el celular, un rincón en la entrada); arranca como el dispositivo y, una vez tocado, el
   dispositivo recuerda la elección (no la persona, no se espeja); el cambio es un fundido, en el acto
   sin animaciones; cada color tiene su versión oscura con el mismo significado; Alt O lo cambia en la
-  computadora; «Volver a como viene» de Configuración lo devuelve a como está el dispositivo; lo
-  impreso sale siempre en claro (R11).
+  computadora; «Volver a como viene» de Configuración lo devuelve a como está el dispositivo; cada
+  paleta de colores (04 · R11) tiene su claro y su oscuro, y modo y paleta se eligen por separado;
+  los medios de pago y las señales se reconocen en las cuatro paletas, y el texto pasa 4,5:1 en todas;
+  lo impreso sale siempre en claro y con colores neutros, sea cual sea la paleta (R11).
 
 ## Lo que falta decidir
 

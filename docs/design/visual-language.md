@@ -1,12 +1,12 @@
 # Lenguaje visual «Mostrador»
 
-El lenguaje visual oficial de Ferrebress: la paleta, la letra, los íconos, las piezas, el
+El lenguaje visual oficial de Ferrebress: las paletas, la letra, los íconos, las piezas, el
 movimiento y el marco que toma por defecto cualquier pantalla nueva o rediseñada, en la
 computadora y en el celular. Solo cambia si el director de arte propone algo superador y Carlos lo
 elige; en ese caso se cambia acá, en el mismo commit que explica por qué.
 
-En [common/](common/): `common.css` (las variables y las piezas, la fuente de verdad de los
-valores), `icons.js` y `icons/`, las fuentes, las fotos de producto, `sample.png` (todo aplicado),
+En [common/](common/): `common.css` (las variables y las piezas; los valores de cada paleta, en las notas
+de diseño de abajo), `icons.js` y `icons/`, las fuentes, las fotos de producto, `sample.png` (todo aplicado),
 `desktop-frame.html` / `phone-frame.html` (el marco de la aplicación) y `brand/`, el único juego
 del logotipo para todas las pantallas: `logo-on-light.png` (sobre fondo claro),
 `logo-on-dark.png` (sobre fondo oscuro), con «errebress» pegado a la F para que se lea como una
@@ -18,12 +18,16 @@ solo aparecen en pruebas.
 Guía corta para quien diseñe cualquier pantalla. Mirá primero `sample.png` (todo esto aplicado) y
 partí de `desktop-frame.html` o `phone-frame.html`.
 
-**La idea en una línea:** papel cálido y tarjetas blancas; pino dice «dónde estoy», naranja dice
-«esto es lo que sigue»; ámbar, rojo y verde son señales chicas, nunca fondos. En modo oscuro, lo
-mismo con su versión oscura: cada color sigue diciendo lo mismo.
+**La idea en una línea:** un fondo suave y tarjetas blancas; `--pino` dice «dónde estoy», `--accion`
+dice «esto es lo que sigue»; las señales (aviso, mal, bien) son chicas, nunca fondos. Cada color
+tiene un trabajo, y lo sigue haciendo en cualquier paleta y en cualquier modo.
 
-Hay un modo claro y un modo oscuro (00 · R11). Los valores de esta guía son los del claro; cada uno
-tiene su versión oscura con el mismo nombre (abajo, «Modo claro y modo oscuro»).
+Hay **cuatro paletas** (Lavanda, la de arranque; Arcilla, Acero y Bosque), que la persona elige en
+Configuración (04 · R11), y cada una tiene su **modo claro** y su **modo oscuro** (00 · R11). Las
+paletas cambian solo los colores: la letra, los íconos, las piezas, los espacios, el relieve y el
+movimiento de esta guía son los mismos con las cuatro. Los valores de cada paleta en cada modo están
+en las [notas de diseño de la 1.5](mockups/v15/design-notes.md) («Paleta» para Lavanda y «Las
+paletas en prueba» para las otras tres).
 
 ## Cómo enlazarlo
 
@@ -48,43 +52,56 @@ en el que se escribe). Las piezas: `.btn` es `.button` (`-accion` `-action`, `-o
 
 ## Paleta (cada color tiene un trabajo)
 
-| Uso | Variable | Valor (claro) | Cuándo |
-|---|---|---|---|
-| Fondo de la app | `--fondo` | #F4F2EC | Siempre, con el valor de cada modo. Nunca un fondo de color |
-| Rellenos | `--hundido` / `--hundido-2` | #ECE9E1 / #E3DFD5 | Azulejo de la foto, segmentos, campo de solo lectura |
-| Tarjetas | `--superficie` | #FFFFFF | Tarjetas, renglones, hojas, campos |
-| Bordes | `--borde` / `--borde-fuerte` | #E6E2D8 / #CEC8BA | Tarjeta / campo y botón común |
-| Texto | `--tinta` / `--texto-2` / `--texto-3` | #1A1D1B / #545955 / #6B706B | Principal / detalle / lo menos importante |
-| **Marca, lugar** | `--pino` (+ `-2`, `-suave`, `-texto`) | #12382F | Menú y pestaña elegidos, chip elegido, botón oscuro (escanear), foco |
-| **Acción** | `--accion` (+ `-fuerte`, `-suave`, `-texto`) | #E8541C | **Una sola acción principal por pantalla** (Cobrar, Confirmar). Insignias de cantidad. Parte activa del menú del celular |
-| **Urgente** | `--urgente` (+ `-suave`, `-texto`) | #F0A20F | Mirá esto pronto, no frena: sin precio, stock bajo, por enviar |
-| **Error** | `--error` (+ `-suave`, `-texto`) | #D7372A | Está mal o frena: stock negativo, rechazo, anulada, borrar |
-| **Logro** | `--logro` (+ `-suave`, `-texto`) | #1E9E62 | Salió bien o hay: con stock, en línea, en espejo, venta registrada |
-| Medios de pago | `--efectivo` `--mp` `--tarjeta` `--cuenta` (+ `-suave`) | #23845A #0A72C2 #6A4BD1 #9A5B2E | Solo para el medio de pago, siempre el mismo |
+Lo que sigue es el trabajo de cada variable, igual en las cuatro paletas; sus valores, en las [notas
+de diseño](mockups/v15/design-notes.md).
+
+| Uso | Variable | Cuándo |
+|---|---|---|
+| Fondo de la app | `--fondo` | Siempre, con el valor de cada paleta y cada modo. Nunca un fondo de color |
+| Rellenos | `--hundido` / `--hundido-2` | Azulejo de la foto, segmentos, campo de solo lectura |
+| Tarjetas | `--superficie` | Tarjetas, renglones, hojas, campos |
+| Bordes | `--borde` / `--borde-fuerte` | Tarjeta / campo y botón común |
+| Texto | `--tinta` / `--texto-2` / `--texto-3` | Principal / detalle / lo menos importante |
+| **Marca, lugar** | `--pino` (+ `-2`, `-suave`, `-texto`) | Menú y pestaña elegidos, chip elegido, botón oscuro (escanear), foco, enlaces |
+| **Acción** | `--accion` (+ `-fuerte`, `-suave`, `-texto`) | **Una sola acción principal por pantalla** (Cobrar, Confirmar). Insignias de cantidad. Parte activa del menú del celular |
+| **Urgente** | `--urgente` (+ `-suave`, `-texto`) | Mirá esto pronto, no frena: sin precio, stock bajo, por enviar |
+| **Error** | `--error` (+ `-suave`, `-texto`) | Está mal o frena: stock negativo, rechazo, anulada, borrar |
+| **Logro** | `--logro` (+ `-suave`, `-texto`) | Salió bien o hay: con stock, en línea, en espejo, venta registrada |
+| Medios de pago | `--efectivo` `--mp` `--tarjeta` `--cuenta` (+ `-suave`) | Solo para el medio de pago, siempre el mismo |
 
 Reglas: el color fuerte va en piezas chicas (pastilla, insignia, un botón, el número de un dato).
 Texto sobre un `-suave` va en su `-texto`. Una pantalla, un panel o un fondo nunca llevan color
-propio. Lo oscuro (pino lleno o negro) solo cuando la tarea lo pide: la cámara, una tostada, el
+propio. Lo oscuro (`--pino` lleno o negro) solo cuando la tarea lo pide: la cámara, una tostada, el
 botón de escanear.
 
-## Modo claro y modo oscuro
+## Paletas y modos
 
-- **Una sola paleta con dos valores:** cada variable de color tiene su valor claro y su valor oscuro,
-  con el mismo nombre, en `common.css` (y en los `styles/` de la aplicación). Una pantalla nunca
-  pregunta en qué modo está: usa `var(--nombre)` y le sirve para los dos. Un color suelto no cambia
-  de modo; por eso no se escriben.
-- **El mismo significado en los dos:** pino sigue siendo «dónde estoy», naranja la acción principal,
-  ámbar, rojo y verde las señales, y cada medio de pago su color. En oscuro se reconocen igual, se
-  distinguen entre sí y el texto sobre un `-suave` se sigue leyendo en su `-texto`. Las reglas de la
-  paleta (color fuerte en piezas chicas, ninguna pantalla ni panel con color propio) valen igual.
+- **Cuatro paletas, cada una con dos modos:** cada variable de color tiene un valor por paleta y por
+  modo, con el mismo nombre. Una pantalla nunca pregunta en qué paleta ni en qué modo está: usa
+  `var(--nombre)` y le sirve para las ocho combinaciones. Un color suelto no cambia con la paleta ni
+  con el modo; por eso no se escriben, tampoco en un halo o una sombra (se sacan de la variable con
+  `color-mix()`).
+- **La paleta y el modo se eligen por separado** (00 · R11.9): el sol y la luna cambian el modo y
+  dejan la paleta; «Colores», en Configuración, cambia la paleta y deja el modo. Los dos son del
+  dispositivo, y los dos cambian con el mismo fundido.
+- **Cada paleta tiene una sola acción fuerte,** y lo elegido (`--pino`) va lejos de ella en el
+  círculo de color o mucho más hondo, para que no compita con «Cobrar».
+- **Lo que no cambia entre paletas** (00 · R11.10, R11.11): `--pino` sigue siendo «dónde estoy»,
+  `--accion` la acción principal y las señales, lo que dicen. Cada medio de pago conserva su color
+  (efectivo verde, transferencia azul, tarjeta violeta, cuenta corriente ocre o marrón): el tono
+  puede moverse, pero nunca se confunde con otro medio ni con la acción. Una señal que chocaría con la
+  acción de una paleta se corre de tono (en Acero el aviso es naranja, porque la acción es amarilla).
+  Todo texto, salvo el de un botón apagado, pasa 4,5:1 contra lo que tiene detrás, en las cuatro y
+  en los dos modos. Las reglas de la paleta de arriba valen igual.
 - **El logotipo** va con `logo-on-dark.png` sobre los fondos oscuros; las fotos de producto, sobre su
-  azulejo `--hundido` de cada modo. La cinta y el cartel del ambiente de pruebas no cambian.
+  azulejo `--hundido`. La cinta y el cartel del ambiente de pruebas, el botón de Google, el WhatsApp,
+  y la cámara no cambian con la paleta.
 - **El botón de sol y luna** está siempre a la vista: al pie del lateral en la computadora (también
   minimizado), en la cabecera del celular y en un rincón de la entrada, y en la computadora lleva Alt
-  O. Los valores oscuros se fijan con la maqueta del modo oscuro (00 · pantallas, «El modo oscuro»).
-- **Lo impreso sale siempre en claro** (facturas, listas, resúmenes), esté como esté la pantalla
-  (00 · R11.8). El botón de Google de la entrada usa el tema claro de Google en claro y el oscuro en
-  oscuro (01 · R2.1).
+  O.
+- **Lo impreso sale siempre en claro y con colores neutros** (facturas, listas, resúmenes), esté como
+  esté la pantalla y sea cual sea la paleta (00 · R11.8). El botón de Google de la entrada usa el tema
+  claro de Google en claro y el oscuro en oscuro (01 · R2.1).
 
 ## Tipografía
 
@@ -131,8 +148,8 @@ Vender `shopping-cart`, Catálogo `tags`, Depósito `package`, Negocio `chart-co
 
 | Clase | Aspecto | Cuándo |
 |---|---|---|
-| `.btn.btn-accion` | Naranja lleno, sombra naranja | La acción principal, una por pantalla |
-| `.btn.btn-oscuro` | Pino lleno | La herramienta fuerte: escanear, abrir la cámara |
+| `.btn.btn-accion` | Lleno de `--accion`, con su letra (`--on-action`) | La acción principal, una por pantalla |
+| `.btn.btn-oscuro` | `--pino` lleno | La herramienta fuerte: escanear, abrir la cámara |
 | `.btn` | Blanco, borde, sombra 1 | Acciones comunes |
 | `.btn.btn-suave` | Hundido, sin borde | Terciarias, dentro de tarjetas |
 | `.btn.btn-fantasma` | Solo texto | Vaciar, No llevó, Cancelar |
@@ -147,7 +164,7 @@ hay una fila fija de teclas al pie, y las ayudas «?» no llevan letra.
 
 - `.pastilla` (28 px, redonda, 14/650): estado de algo. Variantes `logro`, `urgente`, `error`,
   `pino`, `accion`, `contorno`; con `.punto` delante para un estado vivo («En línea»).
-- `.insignia`: número naranja chico, para lo que 00 · R1.9 dice que lleva número.
+- `.insignia`: número chico en `--accion`, para lo que 00 · R1.9 dice que lleva número.
 - `.chip` (40 px): filtros de una lista; el elegido, pino lleno con su número «Todos (18)». Los que
   filtran por un número muestran solo los que tienen algo (00 · R3.7).
 - `.segmentos`: elegir uno de pocos (margen, unidad, pestañas del celular); el elegido, blanco
@@ -206,13 +223,13 @@ Entrar va fuera del marco, a pantalla completa. Cada parte abre en su primera pe
 - Al pie del lateral: el sol y la luna, la luz de conexión, sola, con el color de su estado, y la
   persona. Al tocar la luz, o sola mientras hay algo pendiente (sin conexión, por enviar, enviando,
   en rojo) o el vínculo con el celular se cayó después de usarlo (03 · R4.6), se abre
-  su tarjeta: la conexión en palabras («En línea · todo enviado» / ámbar «Sin conexión · 2 por
+  su tarjeta: la conexión en palabras («En línea · todo enviado» / en `--urgente` «Sin conexión · 2 por
   enviar»), el espejo con el celular (`.vinculo`, verde si están juntos) y lo que gasta la
   aplicación (00 · R4.1).
 - Se minimiza a 64 px de íconos con su botón (I, con la marca en el menú: 00 · R2.13): queda la F, los íconos, el sol y la luna, la luz como un punto y
   la persona como sus iniciales, centrados en la columna. La maqueta de referencia es
   `mockups/app-frame/final/`.
-- Contenido: cabecera (título 28 + acciones a la derecha, la principal en naranja) y debajo las
+- Contenido: cabecera (título 28 + acciones a la derecha, la principal en `--accion`) y debajo las
   pestañas subrayadas en pino. Área útil ≈ 1.070 × 600 px.
 - Teclado: ← va al lateral, ↑ ↓ lo recorren, → entra a las pestañas; Alt muestra las letras.
 
@@ -224,7 +241,7 @@ Entrar va fuera del marco, a pantalla completa. Cada parte abre en su primera pe
 - La acción principal, fija abajo en `.barra-accion` (blanca translúcida), justo arriba del menú.
 - Menú de abajo (`.nav-inferior`, 76 px): las cinco partes del celular (00 · R1.1), con el ícono y
   el nombre en `--texto-2`; la elegida, con el ícono y el nombre en `--pino` y en negrita, sin
-  fondo ni raya, como en la computadora: el naranja queda solo para la acción principal. Con Más
+  fondo ni raya, como en la computadora: el color de la acción queda solo para la acción principal. Con Más
   abierto, la elegida es Más.
 - La cámara y los modos de una sola tarea (escanear, contar) pueden tapar el marco a pantalla
   completa, con una × arriba a la izquierda para volver.
