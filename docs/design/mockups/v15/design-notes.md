@@ -304,6 +304,31 @@ como texto, en claro) se ajustó. Quedan por debajo, a propósito, la letra de l
 el avatar de una persona dada de baja; y, por un pelo, el stock de un renglón abierto de Catálogo
 (4,4:1) y el avatar de «Otros» en la cinta (4,0:1).
 
+### El logo (en prueba, Carlos todavía no eligió)
+
+La hoja [`logo/`](logo/index.html) pone el logo actual junto a las propuestas, en el menú, la
+entrada, la pestaña, el ícono de la aplicación y el ticket. Hasta que Carlos elija, las pantallas
+siguen con el actual.
+
+Lo que Carlos pidió del logo, que vale para cualquier propuesta:
+
+- **El nombre no cambia:** Ferrebress.
+- **Distinto de Facebook:** nada de una letra clara calada en un bloque de color redondeado, y sin
+  azul (los colores del actual, verde y naranja, ya lo separan).
+- **Dice ferretería a primera vista:** una herramienta que se reconoce. Una etiqueta de precio sola,
+  o un símbolo que no llama la atención o no es original, no alcanza.
+- **Colores fijos de marca, iguales en todas las paletas,** porque se va a registrar como marca:
+  solo una variante clara y una oscura, más una de una tinta para el ticket. No toma la paleta.
+- **La F es un taladro que taladra hacia abajo:** el palo de la F, el trazo más largo, es el cuerpo
+  con el mandril y la mecha apuntando al piso; la barra de arriba, la mayor, es la empuñadura; la del
+  medio, la empuñadura auxiliar naranja. El nombre sigue como «F» + «errebress».
+- **En el pixel art, la grilla va solo en el símbolo:** el nombre va en Kanit, como en las demás.
+
+Las dos propuestas en juego son el **taladro realista** (`logo/real-*`, con una versión plana para
+la pestaña) y el **pixel art** (`logo/pixel-*`, en una grilla de 16 × 16, nítido a 16, 32 y 64 px).
+Las descartadas quedan al pie de la hoja: la etiqueta con la tuerca, la F tornillo fuera del bloque,
+el tornillo con tilde y la F taladro de línea y de bloques.
+
 ### Piezas (en `common/index.html` y `common/phone.html`)
 
 - **La ayuda «?»:** un botón redondo chico, `class="help-q" data-help="texto o #idDePlantilla"`.
