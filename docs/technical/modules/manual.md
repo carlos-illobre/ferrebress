@@ -259,8 +259,8 @@ de un capítulo es un renglón en `icons.ts`.
   del manual. Si la sesión se cierra con el manual abierto, la entrada aparece recién al volver.
 - **En el ambiente de pruebas** el manual lleva el marco y el cartel, como toda pantalla (R10.1).
 - «Ver el manual» de la entrada deja de llevar «Pronto», y Más → Manual tiene su dirección.
-  «Ver el manual» se muestra según el dispositivo (`isPhone()`), no según el ancho de la ventana
-  (R6.1).
+  «Ver el manual» está en la entrada de los dos dispositivos: en la computadora, debajo de las
+  funcionalidades; en el celular, al deslizar (R6.1, 01 · R7.2).
 
 ### Cómo se vuelve (R6.7, E37)
 

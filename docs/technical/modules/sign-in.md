@@ -506,15 +506,19 @@ como a quién, nunca como quien lo hizo (diseño de 05, § 2.1).
   no existe, con ZXing, que se baja recién al tocar «Escanear». Lee un cuadro cada 250 ms hasta que
   se cierra la cámara; lo que no es una dirección de este origen se descarta y sigue leyendo.
 - **Las pantallas:** la entrada es una sola pantalla que se adapta al ancho (01 · R7.1). Lo que
-  ofrece lo elige el dispositivo, no el ancho (`data-device` en la entrada): en la computadora se
-  destacan el QR con sus pasos y Google, aunque la ventana sea angosta; en el celular, Google,
-  «Ingresar con huella» y «Escanear código QR». Los textos son cortos: lo que explica cada forma de
-  entrar, el subtítulo y lo que hace Ferrebress van en su «?», y «Ver el manual» va al pie, solo en
-  la computadora (01 · R7.1, R7.2). Sigue el modo, como toda la aplicación, y Alt O lo cambia
-  (00 · R11.2). Su maqueta se rehace en la etapa 2, como las demás pantallas (01 · pantalla 1);
-  mientras tanto vale la aprobada: `docs/design/mockups/sign-in/adapted/` en la computadora y
-  `docs/design/mockups/sign-in-phone-dark/final/` en el celular, con la foto y la letra Google Sans,
-  que son solo de ella.
+  ofrece para entrar lo elige el dispositivo, no el ancho (`data-device` en la entrada): en la
+  computadora, el QR con sus pasos y Google, aunque la ventana sea angosta; en el celular, Google,
+  «Ingresar con huella» y «Escanear código QR». Es la excepción al minimalismo: vende la aplicación
+  con la promesa, las tres funcionalidades y las tres características técnicas, cada una con su «?»,
+  y «Ver el manual» a la vista en los dos (01 · R7.1, R7.2). En la computadora, todo en una vista: la
+  escena oscura con la foto del local a la izquierda, la muestra de Vender en un celular en el medio
+  y la tarjeta de entrar a la derecha, con las técnicas debajo. En el celular, lo que hace entrar
+  está a la vista sin desplazarse y lo que vende, deslizando. La escena, el resaltado y la muestra
+  salen de las variables de la paleta (00 · R11): ningún color fijo; la muestra se arma con las piezas
+  de la aplicación, no con una imagen. Sigue el modo, como toda la aplicación, y Alt O lo cambia
+  (00 · R11.2). La maqueta que vale: `docs/design/mockups/v15/desktop/sign-in/` en la computadora y
+  `docs/design/mockups/v15/phone/sign-in/` en el celular (01 · pantalla 1), con la foto del local,
+  que es solo de ella.
 - **El botón de Google sigue el modo** (01 · R2.1, E46): `theme: 'outline'` en claro y
   `theme: 'filled_black'` en oscuro. Lo dibuja Google en su propio marco y no cambia solo: al cambiar
   el modo, se vuelve a dibujar con el tema nuevo. En el celular, el botón de Google se pide más

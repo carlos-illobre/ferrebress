@@ -164,7 +164,8 @@ pantalla.
 - **R3.2** **Los textos de las pantallas son cortos, en la computadora y en el celular:** a la vista va
   la corta, y cada pantalla destaca su tarea. Los textos que explican (las líneas que dicen para qué
   es un campo o por qué algo está ahí) van en una ayuda «?» o en un desplegable, al lado de lo que
-  explican, y dicen lo mismo en los dos dispositivos. La «?» no lleva letra fija (R2.8).
+  explican, y dicen lo mismo en los dos dispositivos. La «?» no lleva letra fija (R2.8). La
+  excepción es la entrada, que vende la aplicación (01 · R7.1).
 - **R3.4** Lo que se explica solo no lleva ayuda.
 - **R3.5** **Lo que una regla obliga a mostrar siempre se ve sin tocar nada,** corto: un aviso, un
   error, un estado, un bloqueo y su motivo. Si tiene más detalle, el detalle va en su ayuda.
@@ -229,8 +230,8 @@ pantalla.
 
 ## 6. El manual
 
-- **R6.1** En la computadora se abre desde la entrada («Ver el manual») y desde Más → Manual. En el
-  celular, solo desde Más → Manual.
+- **R6.1** Se abre desde la entrada («Ver el manual», 01 · R7.2) y desde Más → Manual, en la
+  computadora y en el celular.
 - **R6.2** Se abre sin haber entrado: no muestra datos del negocio.
 - **R6.3** Arriba se elige el dispositivo: Computadora o Celular. Arranca en el que se está usando.
   Todo el manual (índice, capítulos, capturas) muestra solo lo del dispositivo elegido, salvo el
@@ -553,10 +554,9 @@ pantalla.
 
 ### El manual
 
-- **E32** **Dado** la entrada de la computadora, **cuando** se toca «Ver el manual», **entonces** se
-  abre el manual sin haber entrado.
-- **E33** **Dado** la aplicación, **cuando** se elige Más → Manual, **entonces** se abre el manual; en
-  el celular es la única forma de abrirlo.
+- **E32** **Dado** la entrada, en la computadora o en el celular, **cuando** se toca «Ver el manual»,
+  **entonces** se abre el manual sin haber entrado.
+- **E33** **Dado** la aplicación, **cuando** se elige Más → Manual, **entonces** se abre el manual.
 - **E34** **Dado** el manual abierto en el celular, **cuando** se mira el selector, **entonces** está
   elegido Celular, y todo lo que se ve es del celular; al elegir Computadora, todo cambia a lo de la
   computadora.

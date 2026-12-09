@@ -29,7 +29,8 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 - **Textos:** cortos en la computadora y en el celular; lo que explica va en una ayuda «?» o en un
   desplegable, al lado de lo que explica, igual en los dos; lo que una regla obliga a mostrar
   (aviso, error, estado, bloqueo) se ve siempre, corto; una lista vacía muestra su título y la
-  acción, con la explicación en «?»; los números que filtran muestran solo los que tienen algo (R3).
+  acción, con la explicación en «?»; los números que filtran muestran solo los que tienen algo; la
+  excepción es la entrada, que vende la aplicación (R3, 01 · R7.1).
 - **Conexión:** una luz con tres estados y el detalle de lo pendiente (en la computadora, en el menú
   solo la luz, y su tarjeta al tocarla, mientras hay algo pendiente o con el vínculo caído después de
   usarlo, salvo «Desconectar» tocado ahí; cerrada a mano, no vuelve hasta que cambie el estado; en
@@ -39,7 +40,7 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 - **Versión nueva:** recién abierta se actualiza sola; en uso avisa y se puede cerrar; en segundo plano y
   sin nada a medio hacer, se actualiza sola; si el servidor ya no la entiende, se bloquea con
   «Actualizar» (R5).
-- **Manual:** desde la entrada de la computadora y desde Más → Manual; selector de dispositivo,
+- **Manual:** desde la entrada y desde Más → Manual; selector de dispositivo,
   buscador, capítulos plegables, «pronto» para lo que falta; cada paso con su captura; necesita
   internet (R6).
 - **Esperas:** nada antes de 300 ms, marca de espera después, qué se está haciendo pasado 1 s; búsquedas con 150

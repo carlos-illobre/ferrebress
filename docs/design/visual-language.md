@@ -74,6 +74,14 @@ Texto sobre un `-suave` va en su `-texto`. Una pantalla, un panel o un fondo nun
 propio. Lo oscuro (`--pino` lleno o negro) solo cuando la tarea lo pide: la cámara, una tostada, el
 botón de escanear.
 
+**La entrada es la excepción** (01 · R7.1): es la puerta que vende la aplicación, y no es minimalista.
+Tiene una escena oscura con la foto de un local, en el tono hondo de cada paleta (variables propias de
+la escena, con un valor por paleta, nunca un color suelto), que en la computadora queda oscura en los
+dos modos y en el celular sigue al modo; la promesa grande con su última parte resaltada en la acción; las funcionalidades y las
+características técnicas, cada una con su «?»; y una muestra de Vender armada con las piezas de este
+lenguaje. Su maqueta es la de la versión 1.5 (`mockups/v15/desktop/sign-in/` y
+`mockups/v15/phone/sign-in/`).
+
 ## Paletas y modos
 
 - **Cuatro paletas, cada una con dos modos:** cada variable de color tiene un valor por paleta y por

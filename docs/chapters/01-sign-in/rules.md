@@ -164,24 +164,63 @@ enviar es «Salir» (R5.2).
 
 ## 7. La entrada
 
-- **R7.1** **Qué tiene que haber y qué se destaca.** Una sola pantalla que se adapta al ancho. Lo que
-  se ofrece depende del dispositivo y no del ancho:
-  - **En la computadora** se destacan el código QR, con sus pasos, y «Continuar con Google». Nunca
-    muestra la huella ni «Escanear», aunque su ventana sea angosta; ahí el QR va arriba, sus pasos
-    debajo, y después Google. Arriba a la derecha dice el nombre de la computadora (04 · R9), o «Esta
-    computadora» si no tiene, y si llega al servidor.
-  - **En el celular** se destacan sus tres formas de entrar: «Continuar con Google», «Ingresar con
-    huella» y «Escanear código QR», para hacer entrar a la computadora con su código. El botón de la
-    huella se llama «Ingresar con huella» en toda la entrada (R2.11).
-  - **Los textos son cortos** (00 · R3.2): dice «Iniciá sesión», y lo que explica cada forma de
-    entrar va en su «?». El subtítulo («Accedé a tu cuenta para gestionar precios, ventas y stock
-    desde cualquier lugar.») y lo que hace Ferrebress también van en «?»; «Ver el manual» queda al
-    pie (R7.2). Abajo dice «¿No tenés cuenta? Contactá a tu administrador.».
-  - «Iniciá sesión», «Continuar con Google», «Ingresar con huella» y «Escanear código QR» son
-    palabras solo de esta pantalla: el resto de la aplicación dice «Entrar».
-- **R7.2** La entrada de la computadora tiene «Ver el manual» al pie (en el celular, el manual se
-  abre desde Más), y abre el manual sin haber entrado (00 · R6.1). Sin
-  conexión se pone gris (00 · R4.4).
+- **R7.1** **La entrada es la excepción al minimalismo** (00 · R3.2): es la puerta que vende la
+  aplicación a otras ferreterías. Quien ya es cliente entra sin buscar; quien no lo es, ve qué hace
+  Ferrebress y abre el manual. Es una sola pantalla que se adapta al ancho; cómo se entra depende
+  del dispositivo y no del ancho.
+  - **Lo que tiene, en la computadora y en el celular:**
+    - **La promesa, grande:** «Vendé en segundos, con los precios siempre al día.», con la última
+      parte resaltada, junto a la marca y su lema, «El sistema del mostrador».
+    - **Las tres funcionalidades,** cada una con su línea a la vista y su «?» con el detalle:
+      «Vender en segundos» (buscar o escanear, cobrar con cualquier medio y la factura que sale
+      sola), «Precios siempre al día» (llega la lista del proveedor y los precios se recalculan con
+      el margen) y «Saber cómo va el negocio» (el stock, qué hay que comprar, la caja y la ganancia
+      del día).
+    - **Las tres características técnicas,** cada una con su «?» con el detalle: «Sigue vendiendo
+      sin internet», «El celular y la compu, juntos» y «La IA lee cualquier lista».
+    - **«Ver el manual»,** a la vista (R7.2).
+    - **La entrada:** en la computadora, el código QR con sus dos pasos y «Continuar con Google»; en
+      el celular, «Continuar con Google», «Ingresar con huella» y «Escanear código QR».
+    - **La escena:** la foto de un local de ferretería, con la escena oscura que toma el tono hondo
+      de la paleta elegida (04 · R11), en cualquiera de las paletas.
+  - **Lo que promete es lo que la aplicación hace:** cada funcionalidad y cada característica sale de
+    las reglas de su capítulo, y su «?» no dice nada que la aplicación no haga. No muestra cifras de
+    clientes, de ventas ni testimonios mientras no existan.
+  - **En la computadora,** todo en una sola vista, sin desplazarse, en tres bloques:
+    - a la izquierda, la escena oscura, que sigue oscura en los dos modos porque es lo que la hace
+      destacar: la marca, el lema, la promesa con una línea debajo, las tres funcionalidades y, debajo
+      de ellas, «Ver el manual»;
+    - en el medio, entre la escena y la tarjeta, con la foto del local detrás, una muestra de la
+      aplicación vendiendo en un celular: Vender con una venta armada, los medios de pago, el total y
+      «Cobrar»;
+    - a la derecha, lo más destacado: la tarjeta de entrar, con «Entrá con tu celular», el código QR y
+      sus dos pasos al lado (apuntar el celular al código; poner la huella en el celular, y la
+      computadora entra sola), «o», «Continuar con Google» y «Solo cuentas autorizadas», con su «?»
+      que dice quién puede entrar. Debajo de la tarjeta, más chicas, las tres características
+      técnicas. Arriba a la derecha dice el nombre de la computadora (04 · R9), o «Esta computadora»
+      si no tiene, y si llega al servidor.
+    - Nunca muestra la huella ni «Escanear», aunque su ventana sea angosta; ahí la tarjeta de entrar
+      va primero (el QR arriba, sus pasos debajo y después Google) y lo que vende, debajo.
+  - **En el celular,** quien ya es cliente entra sin desplazarse: a la vista están la marca, «Iniciá
+    sesión» con su «?», la promesa debajo y, una debajo de otra y separadas por «o», sus tres formas de
+    entrar, cada una con su línea: «Continuar con Google», «Ingresar con huella» (la acción
+    destacada) y «Escanear código QR», para hacer entrar a la computadora con su código. Al pie,
+    «Conocela» invita a deslizar. Deslizando, lo que vende: las tres funcionalidades, las tres
+    características técnicas, «Ver el manual» y «¿No tenés cuenta? Contactá a tu administrador.». La
+    foto del local ocupa toda la pantalla, detrás de un velo que sigue el modo: en oscuro, el tono
+    hondo de la paleta; en claro, el fondo de la paleta, con el local que se adivina detrás.
+  - **Lo que explica va en «?»:** el detalle de cada funcionalidad y de cada característica, lo que
+    explica cada forma de entrar, quién puede entrar y, en el celular, el subtítulo («Accedé a tu
+    cuenta para gestionar precios, ventas y stock desde cualquier lugar.»), en el «?» de «Iniciá
+    sesión». Los avisos de la entrada (sin conexión, intentos, sesión vencida) siguen a la vista
+    (00 · R3.5).
+  - «Iniciá sesión», «Entrá con tu celular», «Continuar con Google», «Ingresar con huella» y
+    «Escanear código QR» son palabras solo de esta pantalla: el resto de la aplicación dice «Entrar».
+    El botón de la huella se llama «Ingresar con huella» en toda la entrada (R2.11).
+- **R7.2** «Ver el manual» está a la vista en la entrada de los dos dispositivos, como invitación a
+  conocer la aplicación: en la computadora, debajo de las tres funcionalidades; en el celular, al
+  deslizar, después de lo que vende. Abre el manual sin haber entrado (00 · R6.1). Sin conexión se
+  pone gris (00 · R4.4).
 - **R7.3** En un rincón tiene el botón de sol y luna, y la entrada también tiene su modo claro y su
   modo oscuro, como toda la aplicación (00 · R11). Antes de saber quién es, vale lo del dispositivo:
   lo último que se eligió en él o, si nunca se eligió, lo que diga el sistema.
@@ -306,13 +345,21 @@ enviar es «Salir» (R5.2).
 
 ### La entrada
 
-- **E38** **Dado** la entrada, **cuando** se abre en la computadora, **entonces** se destacan el código
-  QR y «Continuar con Google», con «Ver el manual» al pie, y el subtítulo y lo que hace Ferrebress
-  están en «?», no a la vista; **y cuando** se abre en el celular, **entonces** se destacan
-  «Continuar con Google», «Ingresar con huella» y «Escanear código QR», y lo que explica cada una
-  está en su «?».
+- **E38** **Dado** la entrada en la computadora, **cuando** se abre, **entonces** se ven sin desplazarse
+  la promesa, las tres funcionalidades con su «?», «Ver el manual» debajo de ellas, la muestra de la
+  aplicación vendiendo, la tarjeta de entrar con el código QR, sus dos pasos y «Continuar con Google»,
+  y las tres características técnicas con su «?»; no se ofrecen la huella ni «Escanear».
 - **E46** **Dado** la entrada en modo claro, **cuando** se la mira, **entonces** el botón de Google está
   con el tema claro de Google; **cuando** se pasa a modo oscuro, **entonces** cambia al oscuro.
+- **E47** **Dado** la entrada en el celular, **cuando** se abre, **entonces** se ven sin desplazarse
+  «Continuar con Google», «Ingresar con huella» y «Escanear código QR», con la promesa; **y cuando** se
+  desliza, **entonces** aparecen las tres funcionalidades y las tres características técnicas, cada
+  una con su «?», y «Ver el manual».
+- **E48** **Dado** que no hay conexión, **cuando** se abre la entrada en la computadora o en el celular,
+  **entonces** «Ver el manual» está gris.
+- **E49** **Dado** la entrada, **cuando** se elige otra paleta o se cambia el modo, **entonces** la
+  escena toma el tono de esa paleta; en la computadora, la escena sigue oscura en los dos modos.
+
 ### Seguridad
 
 - **E40** **Dado** el pase de una sesión, **cuando** se lo busca en la base, **entonces** solo está su
