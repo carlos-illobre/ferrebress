@@ -2981,6 +2981,244 @@
      "path": "mockups/v3/phone/overview/index.html"
     }
    ]
+  },
+  {
+   "id": "v3-administration",
+   "title": "Administración",
+   "module": "Versión 3 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/administration/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/administration/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-anomalies",
+   "title": "Anomalías",
+   "module": "Versión 3 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/anomalies/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/anomalies/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-list-files",
+   "title": "Archivos de listas",
+   "module": "Versión 3 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/list-files/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/list-files/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-ai-settings",
+   "title": "La IA",
+   "module": "Versión 3 · 06 · Administración",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/ai-settings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/ai-settings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-readers",
+   "title": "Lectores",
+   "module": "Versión 3 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/readers/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/readers/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-processes",
+   "title": "Procesos",
+   "module": "Versión 3 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/processes/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/processes/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-process",
+   "title": "Un proceso",
+   "module": "Versión 3 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/process/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/process/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-process-editor",
+   "title": "El editor de procesos",
+   "module": "Versión 3 · 17 · Procesos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/process-editor/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/process-editor/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-duplicates",
+   "title": "Duplicados",
+   "module": "Versión 3 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/duplicates/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/duplicates/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-free-items",
+   "title": "Ítems libres",
+   "module": "Versión 3 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/free-items/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/free-items/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-price-lists",
+   "title": "Catálogo → Listas",
+   "module": "Versión 3 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/price-lists/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/price-lists/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-price-list-review",
+   "title": "Ver qué cambia y aplicar",
+   "module": "Versión 3 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/price-list-review/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/price-list-review/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-supplier",
+   "title": "El proveedor",
+   "module": "Versión 3 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/supplier/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/supplier/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-own-list",
+   "title": "La lista propia",
+   "module": "Versión 3 · 08 · Listas de precios",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/own-list/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/own-list/index.html"
+    }
+   ]
   }
  ]
 }

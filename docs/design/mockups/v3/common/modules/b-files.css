@@ -1,0 +1,64 @@
+/* list-files · El archivero: el cajón abierto con las carpetas colgantes y la regla de cuánto está lleno. */
+
+.b-cab-wrap { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 300px; gap: 22px; }
+
+/* El cajón abierto, visto desde arriba: dos rieles y las carpetas colgadas */
+.b-drawer-open { position: relative; min-height: 0; display: flex; flex-direction: column; padding: 14px 18px 10px; border-radius: 6px;
+  background: linear-gradient(90deg, #6d757c, #8a949b 3%, #9aa3aa 50%, #8a949b 97%, #6d757c); box-shadow: inset 0 6px 12px rgba(0,0,0,.45), 0 0 0 5px #b9c0c5, 0 0 0 7px #6d757c, var(--shadow-2); }
+.b-drawer-rail { position: absolute; left: 10px; right: 10px; top: 46px; bottom: 10px; border-left: 4px solid #c9ced2; border-right: 4px solid #c9ced2; pointer-events: none; }
+.b-folders { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.b-folders-head { display: flex; justify-content: space-between; align-items: center; color: #eef1f3; font: 700 13px var(--f-print); padding: 0 4px 10px; }
+.b-folders-head span { display: inline-flex; align-items: center; gap: 6px; }
+.b-folders-head .i { width: 16px; height: 16px; }
+.b-folder-list { flex: 1; min-height: 0; overflow: auto; padding: 12px 6px 6px; display: flex; flex-direction: column; gap: 4px; scrollbar-width: thin; }
+.b-folder { flex: none; }
+.b-folder .front { display: flex; align-items: center; gap: 14px; padding: 12px 46px 12px 14px; border-radius: 2px 2px 6px 6px; background: linear-gradient(180deg, #e8c98e, #d9b06c); box-shadow: 0 -2px 0 #b98d55 inset, 0 3px 4px rgba(0,0,0,.35); }
+.b-folder .front::before { content: ""; position: absolute; left: -8px; right: -8px; top: 6px; height: 5px; border-radius: 3px; background: #4e555b; z-index: -1; }
+.b-ftab { position: absolute; left: 22px; top: -13px; padding: 1px 12px; border-radius: 5px 5px 0 0; background: var(--tc); font: 700 12px var(--f-print); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6), 0 -1px 2px rgba(0,0,0,.2); max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-fbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.b-fname { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.b-fname b { font: 700 15px var(--f-print); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-fname .i { flex: none; width: 18px; height: 18px; }
+.b-fmeta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; color: var(--ink-2); align-items: center; }
+.b-fstat { padding: 1px 8px; border-radius: 3px; font-weight: 700; font-size: 12px; background: #fffbf2; box-shadow: inset 0 0 0 1.5px currentColor; }
+.b-fstat.s-green { color: var(--green-2); } .b-fstat.s-red { color: var(--red-2); } .b-fstat.s-amber { color: #8a5a06; } .b-fstat.s-blue { color: var(--enamel); }
+.b-fmb { font-size: 22px; white-space: nowrap; }
+.b-folder .face.back { background: #e9dcc0; }
+.b-nodel { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--ink-2); }
+.b-nodel .i { width: 16px; height: 16px; }
+.b-folder.is-marked .front { box-shadow: 0 0 0 3px var(--yellow), 0 3px 4px rgba(0,0,0,.35); }
+.anim-lift { animation: b-lift .55s var(--ease); }
+@keyframes b-lift { 40% { transform: translateY(-16px) rotate(-1deg); } }
+
+/* El frente del archivero, con la regla */
+.b-cab-front { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 18px 18px 16px; border-radius: 8px; background: linear-gradient(180deg, #b9c0c5, #9aa3aa); box-shadow: inset 0 2px 0 #e7eaec, var(--shadow-2); text-align: center; overflow: auto; }
+.b-cab-plate { padding: 6px; border-radius: 4px; background: linear-gradient(180deg, #f0d58a, #c9a14a); box-shadow: 0 2px 0 #8d6a1f; }
+.b-cab-label { display: block; padding: 4px 12px; background: var(--paper); font: 700 13px var(--f-print); }
+.b-meter { display: flex; gap: 8px; height: 230px; }
+.b-meter-ruler { display: flex; flex-direction: column; justify-content: space-between; font: 700 12px var(--f-print); color: var(--ink-2); text-align: right; padding: 0 2px; }
+.b-meter-tube { position: relative; width: 58px; border-radius: 6px; overflow: hidden; background: repeating-linear-gradient(0deg, #fffbf2 0 22px, #e2d4b6 22px 23px); box-shadow: inset 0 2px 6px rgba(0,0,0,.4), 0 0 0 3px #6d757c; }
+.b-meter-fill { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; transform-origin: 50% 100%; transform: scaleY(var(--p)); animation: b-fill .8s var(--ease);
+  background: repeating-linear-gradient(0deg, #d9b06c 0 6px, #c99a52 6px 8px, #e8c98e 8px 13px); box-shadow: inset 0 0 0 2px rgba(0,0,0,.1); }
+.b-meter.near .b-meter-fill { background: repeating-linear-gradient(0deg, #e07a5f 0 6px, #c23b22 6px 8px, #ee9b80 8px 13px); }
+@keyframes b-fill { from { transform: scaleY(0); } }
+.b-meter-line { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--red); }
+.b-meter-read b { display: block; font-size: 32px; line-height: 1; }
+.b-meter-read span { font: 700 14px var(--f-print); color: var(--ink-2); }
+.b-meter-note { margin: 0; font-size: 14px; color: var(--ink); display: flex; gap: 6px; align-items: flex-start; text-align: left; }
+.b-meter-note .i { flex: none; color: var(--red-2); width: 18px; height: 18px; }
+
+/* El celular */
+[data-device="phone"] .b-cab-wrap { display: flex; flex-direction: column; gap: 14px; }
+[data-device="phone"] .b-cab-front { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "meter read" "meter note" "meter tag"; gap: 4px 14px; padding: 12px 14px; text-align: left; align-items: center; overflow: visible; }
+[data-device="phone"] .b-cab-plate { display: none; }
+[data-device="phone"] .b-meter { grid-area: meter; height: 130px; }
+[data-device="phone"] .b-meter-tube { width: 40px; }
+[data-device="phone"] .b-meter-ruler { font-size: 10px; }
+[data-device="phone"] .b-meter-read { grid-area: read; }
+[data-device="phone"] .b-meter-note { grid-area: note; font-size: 13px; }
+[data-device="phone"] .b-cab-front .b-hangtag { grid-area: tag; justify-self: start; padding: 6px 12px 6px 24px; }
+[data-device="phone"] .b-drawer-open { padding: 10px 8px 8px; }
+[data-device="phone"] .b-folder-list { overflow: visible; }
+[data-device="phone"] .b-folder .front { flex-wrap: wrap; gap: 4px 10px; padding: 14px 40px 10px 10px; }
+[data-device="phone"] .b-fmb { font-size: 18px; }
+[data-device="phone"] .b-drawer-rail { top: 38px; }

@@ -1,0 +1,52 @@
+/* readers · La vitrina de la óptica: un exhibidor por proveedor, los anteojos abiertos o en su estuche. */
+
+.b-rd-top { display: flex; align-items: center; gap: 18px; flex: none; }
+.b-rd-search { width: 340px; flex: none; }
+.b-rd-say { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; color: var(--ink-2); }
+.b-rd-say svg { width: 48px; height: 42px; flex: none; }
+.b-readers > .b-glass-note { flex: none; }
+.b-vitrine { flex: 1; min-height: 0; overflow: auto; padding: 4px 4px 10px; scrollbar-width: thin; }
+.b-boards { columns: 3 320px; column-gap: 18px; }
+.b-board-card { break-inside: avoid; margin: 0 0 18px; padding: 0 12px 12px; border-radius: 8px; background: linear-gradient(180deg, #f7efdc, #efe2c6);
+  box-shadow: inset 0 0 0 3px #c98d55, inset 0 0 0 6px #e2b47c, var(--shadow-2); }
+.b-board-card.is-lost { background: repeating-linear-gradient(45deg, #efe2c6 0 14px, #e8d8b6 14px 28px); }
+.b-plate { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 -12px 10px; padding: 7px 10px; border-radius: 8px 8px 0 0; background: linear-gradient(180deg, #f0d58a, #c9a14a); box-shadow: inset 0 -2px 0 #8d6a1f; }
+.b-plate b { font: 700 15px var(--f-print); text-transform: uppercase; letter-spacing: .05em; }
+.b-plate .screw { width: 7px; height: 7px; border-radius: 50%; background: #8d6a1f; box-shadow: inset 0 1px 1px rgba(255,255,255,.5); }
+.b-lost, .b-gnote { display: flex; gap: 6px; align-items: flex-start; margin: 0 0 8px; font-size: 13px; color: var(--ink-2); }
+.b-lost { font: 400 17px var(--f-hand); color: var(--ink); }
+.b-lost .i, .b-gnote .i { width: 18px; height: 18px; flex: none; }
+.b-rlist { display: flex; flex-direction: column; gap: 10px; }
+.b-reader .front { display: flex; align-items: center; gap: 12px; padding: 10px 40px 10px 10px; }
+.b-reader.is-off .front { background: #f1ece2; }
+.b-reader.is-marked .front { box-shadow: 0 0 0 3px var(--yellow), 0 6px 14px rgba(40,20,5,.22); }
+.b-specs { width: 76px; height: 64px; flex: none; border: 0; padding: 4px; border-radius: 10px; background: radial-gradient(ellipse at 50% 85%, rgba(0,0,0,.12), transparent 60%); transition: transform .18s var(--ease); }
+.b-specs svg { width: 100%; height: 100%; }
+.b-specs:not([disabled]):hover { transform: translateY(-4px) rotate(-4deg); }
+.b-specs:not([disabled]):active { transform: scale(.94); }
+.b-specs.anim-fold { animation: b-fold .22s ease-in forwards; }
+@keyframes b-fold { to { transform: scaleX(.2); opacity: .3; } }
+.b-rinfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+.b-rinfo b { font-size: 15px; }
+.b-rinfo small { font-size: 12px; color: var(--ink-2); }
+.b-origin { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px 1px 5px; border-radius: 4px; font: 700 12px var(--f-print); background: #ece4d2; }
+.b-origin .i { width: 15px; height: 15px; }
+.b-origin.o-ai { background: #fff0cc; }
+.b-origin.o-dev { background: #e2e7ea; }
+.b-rstate { font: 700 12px var(--f-print); color: var(--ink-3); }
+.b-rstate.on { color: var(--green-2); }
+.b-sup-pick { display: flex; flex-wrap: wrap; gap: 10px; }
+.b-chat { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+.b-msg { max-width: 82%; padding: 8px 12px; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.15); font-size: 14px; }
+.b-msg b { display: block; font-size: 12px; color: var(--ink-2); }
+.b-msg.me { align-self: flex-end; background: #e9eef8; }
+.b-msg.sys { align-self: center; background: transparent; box-shadow: none; font: 400 12px var(--f-print); color: var(--ink-2); text-align: center; }
+
+[data-device="phone"] .b-rd-top { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 10px; }
+[data-device="phone"] .b-rd-search { width: auto; }
+[data-device="phone"] .b-rd-say { font-size: 13px; }
+[data-device="phone"] .b-rd-say svg { width: 38px; }
+[data-device="phone"] .b-readers > .b-glass-note { margin-bottom: 10px; }
+[data-device="phone"] .b-vitrine { overflow: visible; padding: 0; }
+[data-device="phone"] .b-boards { columns: 1; }
+[data-device="phone"] .b-specs { width: 62px; height: 54px; }
