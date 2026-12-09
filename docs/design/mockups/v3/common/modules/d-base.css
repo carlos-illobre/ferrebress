@@ -1,0 +1,131 @@
+/* Bloque D · Lo común del depósito: los dibujos, el cartel del pasillo, la planilla, la cinta de papel que tapa,
+   el aumentador (− y +), «Hay N», «Sacar N» y el libro de la estiba. */
+svg.dart { display: block; }
+.aisle-sign { display: inline-flex; flex-direction: column; align-items: center; }
+.aisle-sign .chains { width: 60%; height: 8px; border-left: 1.5px dashed #6d757c; border-right: 1.5px dashed #6d757c; }
+.aisle-sign .sign { padding: 4px 10px; border-radius: 3px; background: #2f6f4f; color: #fff; font: 700 12px var(--f-body); white-space: nowrap; box-shadow: 0 0 0 2px #f2f2ec inset, 0 2px 4px rgba(0,0,0,.35); }
+
+/* La cinta de papel que tapa un importe (sin permiso para verlo) */
+.taped { display: inline-block; min-width: 76px; height: 1.2em; vertical-align: middle; background: repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 3px, transparent 3px 7px), #e9d9a8; border-radius: 1px; transform: rotate(-2deg); box-shadow: 0 1px 2px rgba(0,0,0,.25); position: relative; }
+.taped::after { content: "tapado"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 10px var(--f-print); color: #8a7440; letter-spacing: .08em; }
+
+/* El aumentador: la cantidad con − y + (en cajas, si viene de a N) */
+.stepper { display: inline-flex; align-items: center; gap: 0; border-radius: 9px; background: var(--paper); box-shadow: inset 0 2px 3px rgba(60,35,10,.18), 0 0 0 1.5px #cdb48c; }
+.stepper button { width: 36px; height: 36px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+.stepper button:hover { background: rgba(0,0,0,.06); }
+.stepper button:active { transform: scale(.9); }
+.stepper input { width: 52px; border: 0; background: transparent; text-align: center; font: 700 18px var(--f-print); outline: 0; }
+.stepper .unit { font: 700 12px var(--f-print); color: var(--ink-2); padding-right: 8px; }
+.stepper.bad { box-shadow: inset 0 2px 3px rgba(60,35,10,.18), 0 0 0 2.5px var(--red); }
+
+/* La planilla en la tablilla */
+.planilla { position: relative; background: var(--paper); border-radius: 4px; background-image: linear-gradient(90deg, transparent 46px, rgba(194,59,34,.35) 46px 48px, transparent 48px), repeating-linear-gradient(180deg, transparent 0 33px, rgba(60,90,160,.16) 33px 34px); box-shadow: 0 2px 0 rgba(120,80,40,.25), 0 10px 22px rgba(40,20,5,.28); }
+.board-clip { position: absolute; top: -14px; left: 50%; width: 110px; height: 26px; margin-left: -55px; border-radius: 6px 6px 10px 10px; background: linear-gradient(180deg, #d9dde0, #8f979e); box-shadow: 0 2px 0 #5d656b, 0 4px 6px rgba(0,0,0,.3); z-index: 2; }
+.board-clip::after { content: ""; position: absolute; left: 40px; right: 40px; top: 6px; height: 7px; border-radius: 4px; background: #5d656b; }
+.clipboard { position: relative; padding: 18px 12px 12px; border-radius: 12px; background: var(--wood-3); background-image: repeating-linear-gradient(178deg, rgba(90,45,15,.15) 0 1px, transparent 1px 6px); box-shadow: var(--shadow-2); }
+
+/* El sello que cae */
+.big-stamp { display: inline-block; padding: 4px 14px; border: 4px double currentColor; border-radius: 8px; font: 700 22px var(--f-print); letter-spacing: .12em; transform: rotate(-8deg); opacity: .85; background: rgba(255,255,255,.2); }
+.big-stamp.green { color: var(--green-2); } .big-stamp.red { color: var(--red); } .big-stamp.blue { color: var(--enamel); } .big-stamp.gray { color: var(--ink-2); } .big-stamp.amber { color: #9a5f08; }
+@keyframes stamp-down { 0% { transform: scale(2.4) rotate(-8deg); opacity: 0; } 60% { transform: scale(.92) rotate(-8deg); opacity: 1; } 100% { transform: scale(1) rotate(-8deg); opacity: .85; } }
+.stamp-down { animation: stamp-down .38s var(--ease) both; }
+@keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.shake { animation: shake .35s; }
+.stamp.thump { animation: pop .25s var(--ease); }
+.stamp.is-on { background: currentColor; }
+.stamp.is-on, .stamp.is-on .i { color: #fff; }
+.stamp.sa-r.is-on { background: var(--enamel-2); border-color: var(--enamel-2); }
+.field.need { box-shadow: inset 0 2px 4px rgba(60,35,10,.18), 0 0 0 3px var(--red); }
+
+/* El número de pasos: cajitas apiladas que se llenan */
+.box-steps { display: flex; gap: 4px; align-items: flex-end; }
+.box-steps .bx { width: 26px; height: 22px; border-radius: 2px; background: #efe2c6; box-shadow: inset 0 0 0 1.5px #cdb48c; display: flex; align-items: center; justify-content: center; font: 700 12px var(--f-print); color: var(--ink-3); }
+.box-steps .bx.done { background: var(--kraft); box-shadow: inset 0 0 0 1.5px rgba(90,60,20,.4); color: var(--ink); }
+.box-steps .bx.here { background: var(--yellow); color: var(--ink); transform: translateY(-4px); box-shadow: 0 3px 0 #b8892a; }
+
+/* ---------------- «Hay N» y «Sacar N» ---------------- */
+.sa-intro { margin: 0 0 12px; }
+.sa-box { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: center; }
+.sa-crate { position: relative; height: 130px; }
+.sa-flaps { position: absolute; left: 0; right: 0; top: 18px; height: 16px; }
+.sa-flaps::before, .sa-flaps::after { content: ""; position: absolute; top: 0; width: 50%; height: 16px; background: #c39760; }
+.sa-flaps::before { left: 0; transform: skewX(-25deg); } .sa-flaps::after { right: 0; transform: skewX(25deg); }
+.sa-face { position: absolute; left: 0; right: 0; bottom: 0; height: 96px; padding: 8px; border-radius: 2px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 12px;
+  background-color: var(--kraft); background-image: repeating-linear-gradient(87deg, rgba(120,80,30,.08) 0 1px, transparent 1px 5px), linear-gradient(180deg, #ddb987, #c79b64); box-shadow: inset 0 0 0 1px rgba(90,60,20,.35), 0 4px 8px rgba(0,0,0,.25); }
+.sa-old { position: relative; font-size: 34px; line-height: 1; transition: opacity .2s; }
+.sa-old.unc { color: #7a4d05; }
+.sa-old::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 4px; background: var(--red); border-radius: 2px; transform: scaleX(0) rotate(-12deg); transform-origin: left; transition: transform .25s var(--ease); }
+.sa-sheet.has-new .sa-old::after { transform: scaleX(1) rotate(-12deg); }
+.sa-sheet.has-new .sa-old { opacity: .6; }
+.sa-new { font-size: 38px; line-height: 1; color: var(--enamel-2); }
+.sa-new:empty { display: none; }
+.sa-sheet.has-new .sa-new { animation: pop .3s var(--ease); }
+.sa-lbl { width: 100%; padding: 2px 4px; background: var(--paper); font-size: 11px; font-weight: 700; text-align: center; line-height: 1.15; max-height: 28px; overflow: hidden; }
+.sa-out { position: absolute; right: -14px; top: -6px; font: 400 26px var(--f-hand); color: var(--red); transform: rotate(8deg); }
+.sa-out:empty { display: none; }
+.sa-calc { font-size: 22px; color: var(--enamel-2); min-height: 28px; margin-top: 8px; line-height: 1.15; }
+.sa-err { margin-top: 6px; }
+.sa-why-title { margin: 16px 0 6px; font: 700 12px var(--f-print); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+.sa-why { display: flex; flex-wrap: wrap; gap: 8px; }
+.sa-why .stamp { position: relative; }
+.sa-note { margin-top: 12px; min-height: 44px; }
+.sa-note input { font-size: 16px; }
+.sa-warns { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+[data-device="phone"] .sa-box { grid-template-columns: 110px 1fr; gap: 12px; }
+[data-device="phone"] .sa-crate { height: 110px; }
+[data-device="phone"] .sa-face { height: 80px; }
+[data-device="phone"] .sa-old { font-size: 28px; } [data-device="phone"] .sa-new { font-size: 30px; }
+[data-device="phone"] .sa-calc { font-size: 18px; }
+[data-device="phone"] .sa-why .stamp { min-height: 40px; font-size: 13px; padding: 4px 10px; }
+
+/* ---------------- La historia del stock: el libro de la estiba ---------------- */
+.sh-top { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.sh-top b { display: block; }
+.sh-book { position: relative; display: flex; border-radius: 6px; overflow: hidden; box-shadow: 0 6px 16px rgba(40,20,5,.25); }
+.sh-spine { width: 14px; flex: none; background: linear-gradient(90deg, #5e3a1c, #9a6334 60%, #5e3a1c); }
+.sh-page { flex: 1; background: #fdf8ea; background-image: repeating-linear-gradient(180deg, transparent 0 55px, rgba(194,59,34,.14) 55px 56px); }
+.sh-row { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #ecdfc4; min-height: 56px; }
+.sh-ico { width: 30px; height: 30px; border-radius: 50%; background: #efe2c6; display: flex; align-items: center; justify-content: center; color: var(--ink-2); }
+.sh-ico .i { width: 17px; height: 17px; }
+.sh-what b { display: block; font-size: 14px; line-height: 1.2; }
+.sh-what small { color: var(--ink-2); font-size: 12px; margin-right: 8px; }
+.sh-note { display: block; font-size: 12px; color: var(--ink-2); }
+.sh-qty { display: grid; grid-template-columns: auto auto auto; grid-template-rows: auto auto; align-items: baseline; column-gap: 5px; text-align: right; }
+.sh-before { color: var(--ink-3); font-size: 14px; text-decoration: line-through; text-decoration-color: rgba(194,59,34,.6); }
+.sh-arrow { color: var(--ink-3); }
+.sh-qty b { font-size: 24px; line-height: 1; }
+.sh-qty small { grid-column: 1 / 4; font-size: 12px; font-weight: 700; }
+.sh-qty small.neg { color: var(--red-2); } .sh-qty small.pos { color: var(--green-2); }
+.sh-more { margin: 8px auto; display: flex; }
+
+/* El encabezado de una pantalla del depósito: el título escrito con fibrón y una línea corta */
+.d-title { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.d-title h2 { margin: 0; font: 400 30px/1 var(--f-hand); }
+.d-title .muted { font-size: 14px; }
+[data-device="phone"] .d-title h2 { font-size: 24px; }
+
+/* El teléfono del proveedor: una plaquita negra, para llamarlo */
+.fy-phone { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; background: #2f363c; color: #fff; font: 700 13px var(--f-print); text-decoration: none; box-shadow: 0 2px 0 #11161a; white-space: nowrap; }
+.fy-phone .i { width: 15px; height: 15px; }
+.fy-phone:active { transform: translateY(2px); box-shadow: none; }
+/* En el celular el título ya está arriba, en el marco: no se repite */
+[data-device="phone"] .d-title h2 { display: none; }
+[data-device="phone"] .d-title { gap: 8px; }
+
+/* Piezas que usan varias pantallas del bloque */
+.rv-h { display: block; margin: 0 0 8px; font: 700 12px var(--f-print); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+.rg-doc-fields { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.field.sm { min-height: 42px; padding: 2px 10px; gap: 6px; }
+.field.sm span { font: 700 11px var(--f-print); color: var(--ink-2); text-transform: uppercase; }
+.field.sm input { font-size: 15px; width: 130px; }
+.tb-cust { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 6px; background: #fff3c4; font-size: 12px; font-weight: 700; border-radius: 2px 8px 8px 2px; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.tb-cust .i { width: 13px; height: 13px; }
+.tb-move { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 8px; }
+.tb-move-pad { position: relative; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; min-width: 160px; padding: 18px 14px 10px; border: 0; border-radius: 4px 4px 8px 8px; background: var(--paper); box-shadow: var(--shadow-1); text-align: left; }
+.tb-move-pad b { font: 400 18px var(--f-hand); } .tb-move-pad small { color: var(--ink-2); } .tb-move-pad .print { font-weight: 700; }
+.tb-move-pad:hover { transform: translateY(-2px); }
+.po-sup-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.od-found { display: flex; flex-direction: column; gap: 6px; }
+.od-hit { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; border: 0; border-radius: 8px; background: #f3e8d2; text-align: left; font-weight: 700; font-size: 13px; }
+.od-hit span { flex: 1; } .od-hit .thumb { width: 36px; height: 36px; }
+.tb-move-pad .spiral { position: absolute; left: 10px; right: 10px; top: -6px; height: 14px; background: radial-gradient(circle at 6px 7px, #d9dde0 0 3.5px, transparent 4px) 0 0 / 14px 14px repeat-x; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); }

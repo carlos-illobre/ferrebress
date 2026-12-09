@@ -1,0 +1,110 @@
+/* faulty · El rincón de los reclamos: los cajones rojos de cada proveedor, las etiquetas y la mesa */
+[data-device="desktop"] .fy-screen { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 22px; height: 100%; }
+.fy-left { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.fy-head { display: flex; flex-direction: column; gap: 10px; }
+.fy-tools { display: flex; gap: 10px; align-items: center; }
+.fy-tools .field { flex: 1; min-height: 48px; }
+.fy-crates { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 18px; padding: 4px 6px 10px 2px; }
+.fy-left > .cajon-handle { align-self: flex-start; }
+
+/* El cajón rojo de un proveedor, con su cartel */
+.fy-crate { position: relative; animation: rise .35s var(--d, 0ms) var(--ease) both; }
+.fy-sign { display: flex; align-items: center; gap: 12px; padding: 7px 14px 7px 26px; margin: 0 0 -6px 16px; width: max-content; max-width: calc(100% - 16px); position: relative; z-index: 2;
+  border-radius: 4px; background: var(--paper); box-shadow: 0 2px 0 rgba(120,80,40,.25), 0 4px 8px rgba(40,20,5,.25); transform: rotate(-1deg); }
+.fy-nail { position: absolute; left: 9px; top: 50%; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e9ecee, #6d757c); }
+.fy-sign b { font: 400 20px/1 var(--f-hand); }
+.fy-count { font: 700 12px var(--f-print); color: var(--ink-2); }
+.fy-phone { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; background: #2f363c; color: #fff; font: 700 13px var(--f-print); text-decoration: none; box-shadow: 0 2px 0 #11161a; }
+.fy-phone .i { width: 15px; height: 15px; }
+.fy-phone:active { transform: translateY(2px); box-shadow: none; }
+.fy-bin { position: relative; border-radius: 6px 6px 14px 14px; padding: 22px 14px 16px; background: linear-gradient(180deg, #d4472c, #b3341d); box-shadow: inset 0 6px 10px rgba(0,0,0,.35), inset 0 -4px 0 #8f2615, 0 8px 14px rgba(60,15,5,.3); }
+.fy-bin::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; border-radius: 6px 6px 0 0; background: #e45a3f; box-shadow: 0 2px 0 #8f2615; }
+.fy-bin > svg.dart { display: none; }
+.fy-tags { display: flex; flex-wrap: wrap; gap: 14px; }
+.fy-crate.archive .fy-bin { background: linear-gradient(180deg, #8a8f86, #6f746c); box-shadow: inset 0 6px 10px rgba(0,0,0,.3), inset 0 -4px 0 #4c5049, 0 8px 14px rgba(0,0,0,.25); }
+.fy-crate.archive .fy-bin::before { background: #a2a69d; box-shadow: 0 2px 0 #4c5049; }
+
+/* La etiqueta atada: lo fallado */
+.fy-tag { width: 300px; transform: rotate(var(--r, 0deg)); transition: transform .18s var(--ease); outline: none; }
+.fy-tag:hover { transform: rotate(0) translateY(-3px); }
+.fy-tag .face.front { display: flex; gap: 10px; padding: 10px 14px 10px 26px; min-height: 104px; background: #fff3e6; border-radius: 6px 14px 14px 6px; clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%); cursor: pointer; }
+.fy-tag.is-sel .face.front { background: #fff8c9; box-shadow: 0 0 0 3px var(--yellow), 0 6px 14px rgba(40,20,5,.3); }
+.fy-hole { position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: #b3341d; box-shadow: inset 0 1px 2px rgba(0,0,0,.5); }
+.fy-string { position: absolute; left: -12px; top: calc(50% - 1px); width: 24px; height: 2px; background: #8a6a46; transform: rotate(-20deg); }
+.fy-red { position: absolute; right: 8px; bottom: 6px; padding: 1px 6px; border-radius: 3px; background: var(--red); color: #fff; font: 700 10px var(--f-print); letter-spacing: .1em; transform: rotate(-3deg); }
+.fy-thumb { width: 50px; height: 50px; }
+.fy-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.fy-body b { font-size: 14px; line-height: 1.15; max-height: 33px; overflow: hidden; }
+.fy-tag .fy-reopen ~ .fy-red, .fy-tag .face.front:has(.fy-reopen) { }
+.fy-tag .face.front:has(.fy-reopen) { padding-top: 22px; }
+.fy-qty { font-size: 26px; line-height: 1; color: var(--red-2); }
+.fy-part { font: 700 11px var(--f-print); color: var(--green-2); }
+.fy-from, .fy-when { font-size: 11.5px; color: var(--ink-2); line-height: 1.25; display: flex; gap: 4px; align-items: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 54px; }
+.fy-from { padding-right: 0; }
+.fy-from .i { width: 13px; height: 13px; flex: none; margin-top: 1px; }
+.fy-when .old { color: var(--red-2); }
+.fy-reopen { position: absolute; left: 24px; top: 2px; padding: 2px 8px; background: #ffe58a; font: 700 10.5px var(--f-print); border-radius: 2px; transform: rotate(-2deg); box-shadow: 0 1px 2px rgba(0,0,0,.3); max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fy-tag .face.back { border-radius: 6px 14px 14px 6px; }
+.fy-tag .face.back .stamp { min-height: 34px; font-size: 12.5px; padding: 3px 8px; }
+.fy-closed { display: flex; gap: 10px; padding: 12px; min-height: 110px; position: relative; overflow: hidden; }
+.fy-closed .big-stamp { position: absolute; right: 8px; bottom: 10px; font-size: 15px; padding: 2px 8px; }
+.fy-fly-up { animation: fly-up .45s ease-in forwards; }
+@keyframes fly-up { 30% { transform: translateY(8px) rotate(-3deg); } to { transform: translateY(-160px) rotate(6deg) scale(.6); opacity: 0; } }
+
+/* La mesa de reclamos */
+.fy-table { min-height: 0; overflow: auto; padding: 2px 4px 10px; }
+.fy-hint { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 30px 26px; border-radius: 10px; background: rgba(255,251,242,.6); border: 2px dashed rgba(94,58,28,.3); color: var(--ink-2); }
+.fy-hint svg { width: 120px; height: 96px; opacity: .85; }
+.fy-hint .hand { font-size: 26px; color: var(--ink); }
+.fy-big { position: relative; padding: 12px 14px 10px 30px; background: #fff3e6; border-radius: 8px 16px 16px 8px; box-shadow: var(--shadow-2); clip-path: polygon(20px 0, 100% 0, 100% 100%, 20px 100%, 0 50%); }
+.fy-big .fy-hole { left: 12px; width: 12px; height: 12px; margin-top: -6px; }
+.fy-big .fy-red { top: 10px; bottom: auto; font-size: 12px; }
+.fy-big-top { display: flex; gap: 12px; align-items: center; padding-right: 60px; }
+.fy-big-top b { display: block; font-size: 17px; line-height: 1.2; } .fy-big-top small { color: var(--ink-2); font-size: 12px; }
+.fy-big-thumb { width: 62px; height: 62px; }
+.fy-big-qty { margin: 10px 0 6px; padding: 4px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); text-align: center; }
+.fy-big-qty .hand { font-size: 36px; line-height: 1; color: var(--red-2); }
+.fy-big-qty small { display: block; color: var(--ink-2); font-size: 12px; }
+.fy-facts { display: grid; grid-template-columns: 82px 1fr; gap: 4px 10px; margin: 0; font-size: 13.5px; }
+.fy-facts dt { color: var(--ink-2); } .fy-facts dd { margin: 0; }
+.fy-big .alert { margin-top: 8px; }
+.fy-where { margin: 10px 0 6px; font: 700 12px var(--f-print); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; }
+.fy-dests { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.fy-dest { padding: 8px 6px 10px; }
+.fy-dest svg { width: 70px; height: 50px; }
+.fy-dest b { font-size: 15px; }
+.fy-dest small { text-align: center; line-height: 1.15; font-size: 11.5px; }
+.fy-dest.is-on { background: #fff; box-shadow: 0 0 0 3px var(--enamel-3), var(--shadow-2); transform: translateY(-3px); }
+.fy-close { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: rgba(255,251,242,.85); box-shadow: var(--shadow-1); }
+.fy-close-row { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+.fy-close p { margin: 0; }
+.fy-note { min-height: 44px; } .fy-note input { font-size: 15px; }
+.fy-go { width: 100%; }
+.fy-call { margin-top: 12px; }
+.fy-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 30px 20px; }
+.fy-empty .hand { font-size: 30px; }
+.fy-empty p { margin: 0; color: var(--ink-2); }
+.fy-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+.fy-ways div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; border-radius: 10px; background: var(--paper); box-shadow: var(--shadow-1); }
+.fy-ways .i { width: 30px; height: 30px; color: var(--red-2); }
+.fy-ways small { color: var(--ink-2); font-size: 12px; }
+.fy-sups { display: flex; flex-wrap: wrap; gap: 10px; }
+.fy-sup-crate { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border: 0; border-radius: 10px; background: #f3e8d2; box-shadow: var(--shadow-1); min-width: 140px; }
+.fy-sup-crate svg { width: 96px; height: 48px; }
+.fy-sup-crate small { color: var(--ink-2); }
+.fy-sup-crate.is-on { background: #fff; box-shadow: 0 0 0 3px var(--enamel-3); }
+
+/* Celular */
+[data-device="phone"] .fy-screen { display: block; }
+[data-device="phone"] .fy-tools { flex-wrap: wrap; }
+[data-device="phone"] .fy-tools .field { flex: 1 1 100%; }
+[data-device="phone"] .fy-left > .cajon-handle { margin-top: 4px; }
+[data-device="phone"] .fy-crates { overflow: visible; }
+[data-device="phone"] .fy-sign { flex-wrap: wrap; gap: 4px 10px; margin-left: 8px; }
+[data-device="phone"] .fy-bin { padding: 20px 10px 14px 18px; }
+[data-device="phone"] .fy-tag { width: 100%; }
+[data-device="phone"] .fy-tags { gap: 12px; }
+[data-device="phone"] .fy-ways { grid-template-columns: 1fr; }
+[data-device="phone"] .fy-dest svg { width: 70px; height: 52px; }
+[data-device="phone"] .fy-dest small { display: none; }
+.fy-sheet .fy-big { box-shadow: 0 2px 6px rgba(40,20,5,.25); }

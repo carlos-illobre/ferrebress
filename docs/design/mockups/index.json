@@ -3724,6 +3724,227 @@
      "path": "mockups/v3/phone/unreported-errors/index.html"
     }
    ]
+  },
+  {
+   "id": "v3-faulty",
+   "title": "Fallados",
+   "module": "Versión 3 · 09 · Stock",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/faulty/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/faulty/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-to-buy",
+   "title": "Para comprar",
+   "module": "Versión 3 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/to-buy/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/to-buy/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-purchase-orders",
+   "title": "Pedidos a proveedores",
+   "module": "Versión 3 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/purchase-orders/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/purchase-orders/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-purchase-order",
+   "title": "El pedido",
+   "module": "Versión 3 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/purchase-order/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/purchase-order/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-receive",
+   "title": "Recibir",
+   "module": "Versión 3 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/receive/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/receive/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-receive-goods",
+   "title": "Recibir mercadería",
+   "module": "Versión 3 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/receive-goods/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/receive-goods/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-purchase",
+   "title": "La compra",
+   "module": "Versión 3 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/purchase/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/purchase/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-supplier-account",
+   "title": "La cuenta del proveedor",
+   "module": "Versión 3 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/supplier-account/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/supplier-account/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-counts",
+   "title": "Para contar",
+   "module": "Versión 3 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/counts/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/counts/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-sectors",
+   "title": "Los sectores",
+   "module": "Versión 3 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/sectors/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/sectors/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-count",
+   "title": "El conteo",
+   "module": "Versión 3 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/count/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/count/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-count-review",
+   "title": "Revisar y cerrar",
+   "module": "Versión 3 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/count-review/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/count-review/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-count-history",
+   "title": "Conteos cerrados",
+   "module": "Versión 3 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/count-history/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/count-history/index.html"
+    }
+   ]
   }
  ]
 }

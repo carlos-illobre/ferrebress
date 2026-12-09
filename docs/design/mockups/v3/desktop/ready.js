@@ -7,5 +7,6 @@ window.V3_READY = [
   "customer-orders", "customers", "customer", "to-remember", "close-register", "register-closings", "register-adjustment", "business-sales",
   "business-purchases", "inventory", "expenses", "accountant", "suppliers-debt", "not-sold", "app-notices", "app-no-permission",
   "device-link-indicator", "users", "roles", "audit-log", "audit-tape", "device-settings", "tickets", "ticket",
-  "all-tickets", "unreported-errors"
+  "all-tickets", "unreported-errors", "faulty", "to-buy", "purchase-orders", "purchase-order", "receive", "receive-goods",
+  "purchase", "supplier-account", "counts", "sectors", "count", "count-review", "count-history"
 ];
