@@ -12,7 +12,7 @@ del logotipo para todas las pantallas: `logo-on-light.png` (sobre fondo claro),
 `logo-on-dark.png` (sobre fondo oscuro), con «errebress» pegado a la F para que se lea como una
 sola palabra, e `isotype.svg` (la F sola, para el menú minimizado y el centro del QR).
 
-El ambiente de pruebas se distingue con un marco magenta y un cartel, que no siguen este lenguaje y
+El ambiente de pruebas se distingue con una cinta de obra amarilla y negra y un cartel (00 · R10.2), que no siguen este lenguaje y
 solo aparecen en pruebas.
 
 Guía corta para quien diseñe cualquier pantalla. Mirá primero `sample.png` (todo esto aplicado) y
