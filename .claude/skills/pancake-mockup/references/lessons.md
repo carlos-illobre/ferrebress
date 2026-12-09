@@ -60,6 +60,22 @@ entrada minimalista (un logo y dos campos) no dice qué es ni por qué conviene,
 Sigue usando la paleta, la letra y las piezas del kit; lo que cambia es la cantidad de texto y de
 color. En el celular va todo en una columna, con la entrada arriba.
 
+**Lo que más destaca en la entrada es el contraste, no la cantidad.** Se probaron dos entradas. La
+primera era una portada toda clara, con secciones que se desplazan. La segunda partió de la entrada
+que el proyecto ya tenía: a la izquierda, una escena oscura y honda con letra blanca y la foto de un
+local real asomando; a la derecha, la tarjeta clara de entrar; y en el medio, un celular inclinado
+vendiendo que une las dos mitades. La segunda ganó, porque el ojo va derecho al corte entre lo oscuro
+y lo claro y la foto dice «esto es para tu negocio» antes de leer nada. Por eso:
+
+- **Si el proyecto ya tiene una entrada que gusta, se parte de ella** y se la viste con el kit, en
+  lugar de inventar otra.
+- **La escena oscura va oscura también en modo claro**, tomando el tono más hondo de la paleta;
+  sobre la foto, un velo de ese tono, así acompaña las cuatro paletas.
+- **La muestra de la aplicación se arma con las piezas del kit**, no con una imagen, para que siga
+  la paleta y el modo.
+- **Los bloques son pocos y con jerarquía:** la promesa grande, la tarjeta de entrar grande y las
+  tres técnicas como sellos chicos; las tres funcionalidades, como renglones con ícono y su «?».
+
 **La paleta se elige en la configuración, aparte del modo.**
 Si la aplicación tiene una pantalla de configuración, la paleta va ahí, en su renglón «Colores»,
 con la muestra de colores: tarjetitas que muestran cada paleta, no una lista de nombres

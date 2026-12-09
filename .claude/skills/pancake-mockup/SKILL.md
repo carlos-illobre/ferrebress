@@ -54,6 +54,11 @@ portada de PancakeSwap. Lleva, en este orden de peso:
 Sigue siendo del kit (paleta, letra, tarjetas, una sola acción fuerte: «Entrar»); lo que cambia es
 que acá sí hay más texto y más color. En el celular, lo mismo en una columna, con la entrada arriba.
 
+Lo que más la hace destacar es el **contraste**: una escena oscura con la foto de un local real y la
+tarjeta de entrar clara al lado, mejor que una portada toda clara. Si el proyecto ya tiene una
+entrada que gusta, partí de ella y vestila con el kit (`references/lessons.md`, «Lo que más destaca
+en la entrada»).
+
 ### 2. La paleta
 
 Por defecto, Lavanda (`lavender`; `?palette=pancake` y `current`, sus nombres viejos, siguen
