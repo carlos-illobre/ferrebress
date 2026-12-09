@@ -8,7 +8,7 @@ ambiente de pruebas.
 
 ## 1. El marco y el menú
 
-- **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra. En el celular el menú de abajo tiene cinco partes, como piden las guías de los teléfonos: Caja va como pestaña de Vender (Vender · Ventas del día · Presupuestos · Pedidos de clientes · Caja · Cierres).
+- **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra. En el celular el menú de abajo tiene cinco partes, como piden las guías de los teléfonos: Caja va como pestaña de Vender (Vender · Ventas del día · Presupuestos · Pedidos de clientes · Caja), y Cierres está dentro de Caja.
   En la computadora va a la izquierda; en el celular, abajo. Dónde va el menú no es una regla que
   limite al director de arte: es la elección de hoy.
 - **R1.2** Cada parte tiene sus pestañas (el submenú):
@@ -25,8 +25,8 @@ ambiente de pruebas.
     anomalías no son una opción de Más: están dentro de Administración (06 · R9.2). Usuarios tiene sus pestañas: Usuarios · Roles · Quién hizo qué (la auditoría registra lo que hacen
     las personas; administrarlas y ver lo que hicieron no es parte del negocio). En el celular, Más es una
     sola lista, sin grupos, en este mismo orden.
-- **R1.11** **En el celular, las pestañas que no entran en el ancho van a un «Más» al final de la
-  tira:** se ven las que entran enteras, en el orden de R1.2, y la última posición es «Más», que
+- **R1.11** **En el celular y en la computadora, las pestañas que no entran en el ancho van a un «Más» al
+  final de la tira:** se ven las que entran enteras, en el orden de R1.2, y la última posición es «Más», que
   abre la lista de las que faltan, en el mismo orden. Si la pestaña abierta es una de las de «Más»,
   la tira lo dice en «Más». Si entran todas, no hay «Más». No cambia qué pestañas hay ni su orden:
   solo dónde se ven.
@@ -37,7 +37,7 @@ ambiente de pruebas.
   (06 · R9.5) y lo nuevo en Mejoras y
   errores (12 · R7). Lo ve solo quien puede abrir esa opción; sin nada, no hay número. Llega con los
   pedidos que la aplicación ya hace, sin consultas propias (R4.3).
-- **R1.10** **El menú de la persona** (en la computadora, su tarjeta, al pie del menú; en el celular,
+- **R1.10** **El menú de la persona** (en la computadora, siempre a la vista en el marco; en el celular,
   en Más) dice quién entró y con qué roles, y tiene «Avisar» (12 · R2.2) y «Salir». «Avisar» está
   en cualquier pantalla y no pide ningún permiso.
 - **R1.7** El nombre de cada parte, opción y pestaña tiene que tener sentido para lo que abre. Dos
@@ -92,7 +92,7 @@ pantalla.
   - **Qué cuenta:** toda tecla propia de la pantalla, con Alt o sola (como «/» para buscar), salvo
     la navegación (R2.1 a R2.7), las que valen igual en toda la aplicación (Alt 0, R2.13; Alt + .,
     R2.14; la que abre «Avisar», 12 · pantalla 2), las letras de adentro de un «…» (R2.15) y las de
-    editar texto. Una fila de teclas, como Alt + 1 a 5, cuenta cada tecla. Lo que
+    editar texto. Una fila de teclas que hacen lo mismo con distinto número, como Alt + 1 a 5, cuenta como una sola. Lo que
     se ve junto, como la lista con la ficha al lado, es una sola pantalla y suma junto. Una hoja o
     un aviso que se abre encima es otra pantalla, con su propio tope.
   - **Qué tecla:** de preferencia, una letra de su nombre; si no hay una libre, un número. Sin
@@ -121,6 +121,7 @@ pantalla.
   lo abre, con la misma tecla en toda la aplicación: el del renglón marcado; sin renglón marcado, o
   si el renglón no tiene «…», el de la ficha que se ve; sin ficha, el de la pantalla. Si la ficha
   muestra el renglón marcado (la lista con la ficha al lado), los dos son uno solo: el de la ficha.
+  Un «…» con muchas acciones las ordena en grupos, cada uno con su título.
   Abre aunque el cursor esté en una caja de texto, sin escribir nada en ella, así se usa sin soltar
   el buscador. Con el mouse, se abre tocándolo.
 - **R2.15** **Adentro del «…».** Se abre al lado de lo que lo abrió, con la primera opción marcada:
@@ -144,8 +145,8 @@ pantalla.
 
 - **R4.1** Una luz de conexión dice uno de tres estados: «En línea · todo enviado», «Sin conexión · N
   por enviar» o «Enviando…». Se pone en rojo cuando algo lleva sin mandarse más horas que las que
-  fija Administración, y dice que hay que buscar internet (15 · R10.3). En la computadora está siempre a la vista, al pie del menú, en la misma
-  tarjeta que el indicador del vínculo con el celular (03 · R4.1), debajo de él. En el celular va
+  fija Administración, y dice que hay que buscar internet (15 · R10.3). En la computadora está siempre a la vista, en el marco, al lado del indicador del vínculo con el
+  celular (03 · R4.1). En el celular va
   debajo del título de cada pantalla, que empieza arriba de todo (el celular no tiene cabecera con el
   logotipo ni la persona: la persona y «Salir» están en Más), al lado del indicador del vínculo, y
   **solo cuando no está todo en línea**: con todo enviado, ahí se ve solo el indicador del vínculo. Sin

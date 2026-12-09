@@ -154,7 +154,7 @@ Las seis pestañas comparten, arriba: el período (hoy, esta semana, este mes, e
 R10.1), que vale para todas; «Actualizar» y de qué hora son los números (R9.5); y, en cada tabla,
 «Bajar planilla» (R9.8).
 
-**Teclado (computadora), en las seis:** ← → cambian de pestaña; una letra fija para el período;
+**Teclado (computadora), en las seis:** ← → cambian de pestaña; Alt + P y después la letra del período (la primera de su nombre);
 ↑ ↓ recorren las tablas; Enter abre el detalle. «Bajar planilla», en el «…» de cada tabla;
 «Actualizar», en el «…» de la pantalla.
 

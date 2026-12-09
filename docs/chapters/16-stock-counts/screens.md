@@ -139,8 +139,8 @@ estante: lo que se cuenta queda en este sector.
 
 **Teclado (computadora):** el cursor arranca en el buscador; ↑ ↓ recorren la lista sin sacarlo de
 ahí; Enter elige el producto y, en la cantidad, confirma; Esc vuelve al buscador. Letras fijas para
-escanear con el celular (Alt + E), «Contar escaneando», «Encontrado sin producto» y «Revisar y
-cerrar». En el «…» de cada renglón, corregirlo y quitarlo; «Descartar» el conteo, en el «…» de la
+escanear con el celular (Alt + E), «Contar escaneando» y «Revisar y cerrar». «Encontrado sin
+producto» tiene letra solo mientras se ofrece, después de leer un código que no es de ningún producto. En el «…» de cada renglón, corregirlo y quitarlo; «Descartar» el conteo, en el «…» de la
 pantalla.
 
 ## 5. Revisar y cerrar

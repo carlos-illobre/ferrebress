@@ -105,8 +105,8 @@ quita, el resto sigue andando igual.
 ## 4. El indicador del vínculo
 
 - **R4.1** Está **siempre a la vista**, en el celular y en la computadora: un punto de color con un
-  texto corto. En la computadora, al pie del menú; en el celular, debajo del título de cada
-  pantalla. En la computadora va en la misma tarjeta que la luz de conexión, que queda debajo y dice
+  texto corto. En la computadora, en el marco; en el celular, debajo del título de cada
+  pantalla. En la computadora va al lado de la luz de conexión, que dice
   siempre si ya se envió todo; en el celular va en el lugar de la luz, que aparece a su lado solo sin
   conexión o con algo por enviar (00 · R4.1). Dice uno de estos estados:
   - «Sin vincular»;

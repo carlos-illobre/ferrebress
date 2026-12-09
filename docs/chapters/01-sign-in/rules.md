@@ -147,7 +147,7 @@ enviar es «Salir» (R5.2).
 
 ## 5. Salir
 
-- **R5.1** En la computadora, «Salir» está en la tarjeta de la persona, al pie del menú; en el
+- **R5.1** En la computadora, «Salir» está en la tarjeta de la persona, siempre a la vista en el marco; en el
   celular, en Más.
 - **R5.2** Se puede salir con o sin conexión. Sin conexión, el dispositivo deja la sesión al
   instante y el servidor la cierra cuando vuelve la conexión.
