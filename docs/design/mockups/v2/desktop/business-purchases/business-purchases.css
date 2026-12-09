@@ -1,0 +1,12 @@
+/* Versión 2 · Negocio → Compras en la computadora */
+.pu-c { grid-template-columns: minmax(0, 1fr) 128px 128px 128px 116px 104px 72px 16px; }
+.pu-main { display: grid; gap: 16px; align-items: start; }
+.pu-side { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.pu-bad { box-shadow: var(--sh-2), inset 3px 0 0 var(--bad-fg); }
+.pu-bad .bz-kt, .pu-bad b { color: var(--bad-fg); }
+.pu-ok { color: var(--ok-fg); }
+.pu-link { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
+.pu-link:hover { box-shadow: var(--sh-8); }
+.pu-link > .ic { color: var(--brand-80); }
+.pu-link .grow { display: grid; flex: 1; }
+.pu-link .faint { font-size: 12px; }

@@ -1,0 +1,24 @@
+/* Versión 2 · Caja en el celular */
+.p-body > * { flex: none; }
+.pr-head { display: grid; gap: 4px; width: 100%; text-align: left; border: 0; font: inherit; color: #fff; background: var(--brand-30); border-radius: var(--r-xl); padding: 14px 16px; }
+.pr-head .pr-l { display: flex; align-items: center; gap: 6px; color: #BFDDF8; font-size: 13px; font-weight: 600; }
+.pr-head b { font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -.02em; }
+.pr-head .pr-line { display: flex; align-items: center; justify-content: space-between; }
+.pr-head .pr-line .ic { color: #BFDDF8; }
+.pr-elec { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; }
+.pr-elec > span { flex: none; display: grid; gap: 0; padding: 8px 12px; border-radius: var(--r-l); background: #fff; box-shadow: var(--sh-2); font-size: 12px; color: var(--fg-3); }
+.pr-elec > span b { font-size: 15px; color: var(--fg-1); }
+.pr-filter { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; }
+.pr-filter button { flex: none; height: 34px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--stroke-1); background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: var(--fg-2); }
+.pr-filter button[aria-checked="true"] { background: var(--brand-30); border-color: var(--brand-30); color: #fff; }
+.pr-row { width: 100%; border: 0; border-bottom: 1px solid var(--stroke-3); background: #fff; text-align: left; font: inherit; color: inherit; }
+.pr-row:last-child { border-bottom: 0; }
+.pr-row .t2 { display: flex; gap: 4px; align-items: center; }
+.pr-amt { display: grid; justify-items: end; gap: 2px; }
+.pr-amt .t2 { font-size: 12px; }
+.pr-dock { display: grid; grid-template-columns: repeat(3, 1fr) 1.5fr; gap: 8px; }
+.pr-dock .btn { height: 56px; flex-direction: column; gap: 2px; font-size: 12px; padding: 0 4px; border-radius: var(--r-l); }
+.pr-dock .btn .ic { width: 22px; height: 22px; }
+.pr-dock .btn.primary { font-size: 14px; }
+.pr-warn { font-size: 14px; }
+.pr-lock { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--fg-3); padding: 0 4px; }

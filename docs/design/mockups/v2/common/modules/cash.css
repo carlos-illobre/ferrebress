@@ -1,0 +1,77 @@
+/* Versión 2 · La caja (14): las piezas que comparten la computadora y el celular (cash.js). */
+.kbd.on-brand { background: rgba(255,255,255,.2); color: #fff; border-color: transparent; margin-left: 2px; }
+.cx-form { display: grid; gap: 14px; }
+.cx-help { color: var(--fg-3); font-size: 13px; line-height: 19px; }
+.cx-money .cx-cur { color: var(--fg-3); font-weight: 600; }
+.cx-money input { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 0; width: 100%; }
+.cx-money { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.input.xl.cx-money input { font-size: 22px; }
+.cx-err:empty { display: none; }
+
+/* Las pastillas para elegir: la misma forma que las pestañas, más chicas */
+.cx-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.cx-pills button { height: 32px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--stroke-1); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-2);
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer; transition: background-color var(--t-fast) var(--ease); }
+.cx-pills button:hover { background: var(--surface-hover); }
+.cx-pills button .ic { color: var(--fg-3); }
+.cx-pills button[aria-checked="true"] { background: var(--brand-80); border-color: transparent; color: #fff; }
+.cx-pills button[aria-checked="true"] .ic { color: #fff; }
+.cx-move .cx-pills[data-pills="kind"] button { height: 36px; padding: 0 16px; font-size: 14px; }
+.phone .cx-pills button { height: 40px; padding: 0 14px; font-size: 15px; }
+.phone .cx-move .cx-pills[data-pills="kind"] { display: grid; grid-template-columns: repeat(3, 1fr); }
+.phone .cx-move .cx-pills[data-pills="kind"] button { justify-content: center; height: 44px; }
+.cx-catpick { width: 100%; text-align: left; cursor: pointer; }
+.cx-void-what { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: var(--r-m); background: var(--surface-3); }
+.cx-void-what > span { display: grid; }
+.cx-wa { padding: 12px 14px; border-radius: 10px 10px 10px 2px; background: #E7F8E1; border: 1px solid #C9EBBE; font-size: 14px; line-height: 20px; }
+
+/* La cuenta de lo esperado (R2.4) */
+.cx-acc { display: grid; }
+.cx-acc-r { display: grid; grid-template-columns: 16px 1fr auto; gap: 10px; align-items: center; padding: 6px 0; font-size: 13px; color: var(--fg-2); border-bottom: 1px dashed var(--stroke-3); }
+.cx-acc-r .ic { color: var(--fg-4); }
+.cx-acc-r b { color: var(--fg-1); font-weight: 600; }
+.cx-acc-r b.neg { color: var(--fg-1); }
+.cx-acc-r.total { grid-template-columns: 1fr auto; border-bottom: 0; border-top: 1px solid var(--stroke-1); margin-top: 4px; padding-top: 10px; font-size: 14px; color: var(--fg-1); font-weight: 700; }
+.cx-acc-r.total b { font-size: 18px; font-weight: 700; }
+
+/* El cierre guardado (pantalla 5) */
+.cx-cv { display: grid; gap: 16px; align-content: start; }
+.cx-cv.wide { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; }
+.cx-cv-head { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cx-cv-big { display: grid; gap: 4px; align-content: start; justify-items: start; padding: 12px 14px; border-radius: var(--r-l); background: var(--surface-3); }
+.cx-cv-big b { font-size: 22px; line-height: 28px; font-weight: 700; }
+.cx-kv dd { font-weight: 600; }
+.cx-note { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border-radius: var(--r-m); background: #FFFBEA; border: 1px solid #F5E3A3; font-size: 13px; }
+.cx-sec { display: grid; gap: 2px; }
+.cx-sec h3 { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.cx-sec h3 .ic { color: var(--brand-80); width: 18px; height: 18px; }
+.cx-line { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--stroke-3); font-size: 13px; }
+.cx-line > span:first-child { min-width: 0; }
+.cx-line.soft { color: var(--fg-3); }
+.cx-line.total { border-bottom: 0; font-weight: 700; }
+.cx-cv-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Los movimientos: el importe con su signo y lo anulado */
+.cx-amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cx-amt.in { color: var(--ok-fg); }
+.cx-void .cx-amt { text-decoration: line-through; color: var(--fg-4); }
+.cx-fresh { animation: cx-fresh 1.2s var(--ease-out); }
+@keyframes cx-fresh { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.cx-ico { width: 36px; height: 36px; border-radius: var(--r-l); display: grid; place-items: center; flex: none; background: var(--surface-3); color: var(--fg-3); }
+.cx-ico.in { background: var(--ok-bg); color: var(--ok-fg); }
+.cx-ico.out { background: var(--brand-170); color: var(--brand-80); }
+.cx-ico.void { background: var(--surface-3); color: var(--fg-disabled); }
+
+/* Los datos en dos columnas (también en el celular, que no tiene .kv) */
+.cx-kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 13px; margin: 0; }
+.cx-kv dt { color: var(--fg-3); }
+.cx-kv dd { margin: 0; text-align: right; }
+
+/* En el celular, cada parte del cierre es una tarjeta blanca */
+.phone .cx-cv-head { gap: 6px; }
+.phone .cx-cv-big { background: #fff; box-shadow: var(--sh-2); padding: 10px 12px; border-radius: var(--r-xl); }
+.phone .cx-cv-big b { font-size: 18px; line-height: 24px; }
+.phone .cx-cv > .cx-kv, .phone .cx-sec { background: #fff; border-radius: var(--r-xl); box-shadow: var(--sh-2); padding: 12px 14px; }
+.phone .cx-line { font-size: 14px; }
+.phone .cx-line:last-child { border-bottom: 0; }
+.cx-catpick .grow { flex: 1; }

@@ -1,0 +1,20 @@
+/* Versión 2 · Caja → Cierres en la computadora */
+.rc { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 16px; flex: 1; min-height: 0; }
+.rc-list { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.rc-bar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; flex: none; }
+.rc-bar [data-n] { white-space: nowrap; font-size: 13px; }
+.rc-bar .grow { flex: 1; }
+.cr-sel { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 4px 0 10px; border-radius: var(--r-pill); border: 1px solid var(--stroke-1); background: #fff; color: var(--fg-3); }
+.cr-sel select { border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-1); height: 30px; cursor: pointer; outline: 0; }
+.rc-dates { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: var(--r-pill); border: 1px solid var(--stroke-1); background: #fff; color: var(--fg-3); }
+.rc-dates input { border: 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-1); background: transparent; outline: 0; width: 118px; }
+.rc-bar .switch span { font-size: 13px; font-weight: 600; }
+.rc-g { grid-template-columns: 122px minmax(0, 1fr) 88px 100px 124px 112px 16px; }
+.rc-g > span:nth-child(2) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rc-rows { flex: 1; overflow: auto; }
+.rc-row { cursor: pointer; }
+.rc-marks { display: flex; gap: 4px; flex-wrap: wrap; }
+.rc-chev { color: var(--fg-4); }
+.rc-side { display: flex; flex-direction: column; gap: 12px; overflow: auto; min-height: 0; }
+.rc-side > * { flex: none; }
+.rc-side .coach li { margin-bottom: 4px; }

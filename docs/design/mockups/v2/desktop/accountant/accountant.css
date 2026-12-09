@@ -1,0 +1,28 @@
+/* Versión 2 · Negocio → Para el contador en la computadora */
+.ac-top { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.ac-acc { padding: 16px 20px; display: grid; gap: 10px; align-content: start; }
+.ac-eq { display: flex; align-items: flex-end; gap: 10px; }
+.ac-eq > span:not(.ac-op) { display: grid; gap: 2px; }
+.ac-eq .faint { font-size: 12px; }
+.ac-eq b { font-size: 18px; line-height: 28px; font-weight: 700; }
+.ac-op { font-size: 20px; color: var(--fg-3); padding-bottom: 2px; }
+.ac-res { padding: 6px 12px; border-radius: var(--r-l); }
+.ac-res > span { font-size: 12px; font-weight: 600; }
+.ac-res b { font-size: 22px !important; line-height: 28px !important; }
+.ac-res.pay { background: var(--warn-bg); color: var(--warn-fg); }
+.ac-res.fav { background: var(--ok-bg); color: var(--ok-fg); }
+.ac-note { display: flex; gap: 6px; font-size: 12px; color: var(--fg-3); line-height: 17px; margin: 0; }
+.ac-note .ic { flex: none; margin-top: 1px; }
+.ac-out { padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.ac-out .bz-kt { color: var(--warn-fg); }
+.ac-o { display: flex; align-items: center; gap: 10px; border: 1px solid var(--stroke-2); background: #fff; border-radius: var(--r-m); padding: 6px 10px; font: inherit; font-size: 13px; color: inherit; cursor: pointer; text-align: left; }
+.ac-o:hover { background: var(--surface-hover); }
+.ac-o b { font-size: 18px; min-width: 18px; }
+.ac-o > span:not(.ic) { flex: 1; }
+.ac-o.bad b { color: var(--bad-fg); }
+.ac-r { grid-template-columns: minmax(0, 1fr) 64px 130px 120px 110px 100px 140px; }
+.ac-r.buy { grid-template-columns: minmax(0, 1fr) 56px 120px 110px 100px 96px 150px 130px; }
+.ac-r.h > span { white-space: normal; line-height: 15px; padding: 4px 0; }
+.ac-r.neg .num { color: var(--bad-fg); }
+.ac-month { min-width: 190px; justify-content: space-between; }
+.ac-o em { display: block; font-style: normal; color: var(--fg-3); font-size: 12px; }

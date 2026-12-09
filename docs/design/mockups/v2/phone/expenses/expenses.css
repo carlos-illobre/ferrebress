@@ -1,0 +1,11 @@
+/* Versión 2 · Negocio → Gastos en el celular */
+.ex-li.is-void .t1, .ex-li.is-void .r b { text-decoration: line-through; color: var(--fg-4); }
+.ex-li .t2 .ic { width: 14px; height: 14px; vertical-align: -2px; }
+.ex-pi { padding: 12px 14px; border-bottom: 1px solid var(--stroke-3); display: grid; gap: 10px; }
+.ex-pi:last-child { border-bottom: 0; }
+.ex-pt { display: flex; } .ex-pt .grow { display: grid; flex: 1; }
+.ex-pt .t1 { font-weight: 600; } .ex-pt .t2 { font-size: 13px; color: var(--fg-3); }
+.ex-pb { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px; }
+.ex-pb .btn { padding: 0 6px; font-size: 13px; }
+.ex-plist { box-shadow: none; border: 1px solid var(--stroke-2); }
+.ex-two { display: grid; gap: 14px; }

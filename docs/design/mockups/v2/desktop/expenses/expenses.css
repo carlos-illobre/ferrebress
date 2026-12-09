@@ -1,0 +1,29 @@
+/* Versión 2 · Negocio → Gastos en la computadora */
+.ex-main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.ex-r { grid-template-columns: 44px minmax(0, 1fr) 150px 112px 100px 32px; min-height: 56px; }
+.ex-r.h { min-height: 32px; }
+.ex-d { display: flex; gap: 10px; align-items: center; min-width: 0; padding: 8px 0; }
+.ex-i { color: var(--fg-3); display: inline-flex; }
+.ex-g { display: grid; gap: 2px; min-width: 0; }
+.ex-m { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; }
+.ex-n { font-weight: 600; }
+.ex-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.ex-cash { display: inline-flex; gap: 6px; align-items: center; color: var(--fg-2); }
+.ex-cash .ic { color: var(--cash, var(--ok-fg)); }
+.ex-r.is-void .ex-n, .ex-r.is-void .ex-amt { text-decoration: line-through; color: var(--fg-4); }
+.ex-c { grid-template-columns: minmax(0, 1fr) 96px 44px; column-gap: 8px; }
+.ex-c[data-cat] { cursor: pointer; }
+.ex-c[data-cat]:hover { background: var(--brand-170); }
+.ex-res b { color: var(--ok-fg); }
+.ex-res.neg b { color: var(--bad-fg); }
+.ex-prop { box-shadow: var(--sh-2), inset 3px 0 0 var(--brand-80); }
+.ex-prop .card-h { flex-wrap: wrap; }
+.ex-prop .card-h h2 { display: flex; align-items: center; gap: 8px; }
+.ex-prop .card-h h2 .ic { color: var(--brand-80); }
+.ex-prop .bz-sub { flex-basis: 100%; }
+.ex-p { grid-template-columns: minmax(0, 1fr) 170px 140px auto auto 32px; min-height: 56px; }
+.ex-pin { height: 32px; width: 140px; }
+.ex-pin input { text-align: right; font-variant-numeric: tabular-nums; }
+.ex-loader { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; }
+.ex-two { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px; }
+.ex-monthly { align-items: flex-start; }

@@ -1,0 +1,11 @@
+/* Versión 2 · Cierres en el celular */
+.p-body > * { flex: none; }
+.pz-filter { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 2px; }
+.pz-filter button { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid var(--stroke-1); background: #fff; font: inherit; font-size: 14px; font-weight: 600; color: var(--fg-2); }
+.pz-filter button[aria-checked="true"] { background: var(--brand-30); border-color: var(--brand-30); color: #fff; }
+.pz-row { width: 100%; border: 0; border-bottom: 1px solid var(--stroke-3); background: #fff; text-align: left; font: inherit; color: inherit; }
+.pz-row:last-child { border-bottom: 0; }
+.pz-r { display: grid; justify-items: end; gap: 4px; }
+.pz-r b { font-size: 16px; }
+.pz-chev { color: var(--fg-4); }
+.pz-sheet .sheet-b { background: var(--canvas); padding-top: 12px; }

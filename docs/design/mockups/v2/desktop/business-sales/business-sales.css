@@ -1,0 +1,7 @@
+/* Versión 2 · Negocio → Ventas en la computadora */
+.sl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.sl-c { grid-template-columns: minmax(0, 1fr) 70px 120px 64px; }
+.sl-r { grid-template-columns: 28px minmax(0, 1fr) 110px 120px 110px 16px; min-height: 52px; }
+.sl-r.np { grid-template-columns: 28px minmax(0, 1fr) 110px 120px 16px; }
+.sl-r.h { min-height: 32px; }
+.bz-card[data-card=rank] .card-h { flex-wrap: wrap; }

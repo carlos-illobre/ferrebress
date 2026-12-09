@@ -1,0 +1,32 @@
+/* Versión 2 · Caja → Caja en la computadora */
+.cr-acts { display: inline-flex; gap: 8px; }
+.cr-since { display: inline-flex; align-items: center; gap: 6px; }
+.cr-top { display: grid; gap: 8px; flex: none; }
+.cr { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; flex: 1; min-height: 0; }
+.cr-list { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.cr-h { display: flex; align-items: center; gap: 8px; padding: 12px 16px; flex: none; }
+.cr-h h2 { font-size: 16px; font-weight: 600; }
+.cr-filters { margin-left: auto; display: flex; gap: 8px; }
+.cr-sel { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 4px 0 10px; border-radius: var(--r-pill); border: 1px solid var(--stroke-1); background: #fff; color: var(--fg-3); }
+.cr-sel select { border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-1); height: 30px; cursor: pointer; outline: 0; }
+.cr-g { grid-template-columns: 44px 36px minmax(0, 1fr) 120px 112px 32px; }
+.cr-rows { flex: 1; overflow: auto; }
+.cr-row { cursor: pointer; padding-top: 6px; padding-bottom: 6px; }
+.cr-what { display: grid; min-width: 0; }
+.cr-what b { font-weight: 600; display: flex; gap: 6px; align-items: center; }
+.cr-what .faint { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-voidwhy { color: var(--fg-2); }
+.cr-by { font-size: 13px; color: var(--fg-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-go { color: var(--fg-4); display: grid; place-items: center; }
+.cr-row .cx-amt { font-size: 15px; }
+.cr-foot { display: flex; gap: 8px; align-items: center; padding: 12px 16px; font-size: 13px; color: var(--fg-3); }
+.cr-side { display: flex; flex-direction: column; gap: 12px; overflow: auto; min-height: 0; padding-bottom: 4px; }
+.cr-side > * { flex: none; }
+.cr-exp { padding: 16px; }
+.cr-exp-h { display: grid; gap: 2px; margin-bottom: 8px; }
+.cr-exp-h b { font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -.02em; }
+.cr-exp-s { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--fg-3); }
+.cr-elec .card-b { padding-bottom: 10px; }
+.cr-m { display: inline-flex; align-items: center; gap: 8px; }
+.cr-m .ic { color: var(--fg-3); }
+.cr-unclosed b { font-weight: 700; }

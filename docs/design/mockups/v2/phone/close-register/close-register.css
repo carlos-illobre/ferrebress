@@ -1,0 +1,32 @@
+/* Versión 2 · Cerrar la caja en el celular */
+.p-body > * { flex: none; }
+.pk-steps { display: flex; gap: 4px; }
+.pk-steps i { flex: 1; height: 4px; border-radius: 2px; background: var(--stroke-2); }
+.pk-steps i.on { background: var(--brand-80); }
+.pk-stl { font-size: 13px; font-weight: 600; color: var(--fg-3); margin-top: -4px; }
+.pk-h { font-size: 20px; line-height: 26px; font-weight: 700; }
+.pk-total .input { height: 64px; }
+.pk-total .input input { font-size: 30px; }
+.pk-dens { display: grid; gap: 8px; }
+.pk-den { display: grid; grid-template-columns: 92px 1fr 48px 64px 48px; gap: 8px; align-items: center; padding: 6px 10px; border-radius: var(--r-l); background: #fff; box-shadow: var(--sh-2); }
+.pk-chip { display: inline-grid; place-items: center; height: 30px; border-radius: 5px; background: #E6EFE3; border: 1px solid #C6D8C0; font-size: 14px; font-weight: 700; color: #2F4A2A; font-variant-numeric: tabular-nums; }
+.pk-chip.coin { border-radius: 999px; background: #F3EBDD; border-color: #E2D2B4; color: #5A4422; }
+.pk-sub { font-size: 12px; color: var(--fg-3); text-align: right; }
+.pk-den .btn { width: 48px; height: 44px; padding: 0; border-radius: var(--r-l); }
+.pk-den input { width: 64px; height: 44px; border: 1px solid var(--stroke-1); border-radius: var(--r-l); text-align: center; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--surface-3); }
+.pk-more { display: flex; align-items: center; gap: 8px; width: 100%; height: 48px; padding: 0 12px; border: 1px dashed var(--stroke-1); border-radius: var(--r-l); background: transparent; font: inherit; font-weight: 600; color: var(--brand-70); }
+.pk-more .grow { flex: 1; text-align: left; }
+.pk-res { display: grid; gap: 2px; justify-items: start; padding: 16px; border-radius: var(--r-xl); border: 1px solid; }
+.pk-res b { font-size: 28px; line-height: 34px; }
+.pk-res.ok { background: var(--ok-bg); border-color: var(--ok-stroke); color: var(--ok-fg); }
+.pk-res.warn { background: var(--warn-bg); border-color: var(--warn-stroke); color: var(--warn-fg); }
+.pk-res.bad { background: var(--bad-bg); border-color: var(--bad-stroke); color: var(--bad-fg); }
+.pk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pk-two > button, .pk-two > div { display: grid; gap: 2px; justify-items: start; padding: 12px 14px; border-radius: var(--r-xl); background: #fff; box-shadow: var(--sh-2); border: 0; font: inherit; color: inherit; text-align: left; }
+.pk-two b { font-size: 20px; }
+.pk-card { background: #fff; border-radius: var(--r-xl); box-shadow: var(--sh-2); padding: 4px 14px; }
+.pk-dock { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.pk-dock .pk-t { display: grid; font-size: 12px; color: var(--fg-3); }
+.pk-dock .pk-t b { font-size: 20px; color: var(--fg-1); }
+.pk-dock .btn { height: 52px; font-size: 16px; }
+.pk-dock .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; grid-column: 1 / -1; }

@@ -1,0 +1,16 @@
+/* Versión 2 · Negocio → Para el contador en el celular */
+.ac-pick { display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; font-weight: 600; text-align: left; }
+.ac-pick .grow { flex: 1; }
+.ac-acc { display: grid; gap: 4px; justify-items: start; padding: 14px; border-radius: var(--r-xl); background: #fff; box-shadow: var(--sh-2); }
+.ac-acc .t2 { font-size: 13px; color: var(--fg-3); }
+.ac-acc b { font-size: 30px; line-height: 38px; font-weight: 700; }
+.ac-acc .t3 { font-size: 12px; color: var(--fg-3); margin-top: 4px; }
+.ac-blocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ac-b { background: #fff; border-radius: var(--r-xl); box-shadow: var(--sh-2); padding: 12px; display: grid; gap: 8px; min-width: 0; }
+.ac-b.tot { grid-column: 1 / -1; background: var(--brand-170); box-shadow: inset 0 0 0 1px var(--brand-150, var(--stroke-2)); }
+.ac-bh { display: flex; justify-content: space-between; gap: 6px; font-size: 14px; }
+.ac-kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; font-size: 13px; }
+.ac-kv span { color: var(--fg-3); }
+.ac-kv b { text-align: right; font-weight: 600; }
+.ac-kv b.big { font-weight: 700; font-size: 15px; }
+.ac-b.neg .ac-kv b { color: var(--bad-fg); }

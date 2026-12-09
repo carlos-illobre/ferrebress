@@ -1852,6 +1852,142 @@
      "path": "mockups/v2/phone/count/index.html"
     }
    ]
+  },
+  {
+   "id": "v2-cash-register",
+   "title": "Caja",
+   "module": "Versión 2 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/cash-register/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/cash-register/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-close-register",
+   "title": "Cerrar la caja",
+   "module": "Versión 2 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/close-register/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/close-register/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-register-closings",
+   "title": "Caja → Cierres",
+   "module": "Versión 2 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/register-closings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/register-closings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-business-sales",
+   "title": "Negocio → Ventas",
+   "module": "Versión 2 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/business-sales/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/business-sales/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-business-purchases",
+   "title": "Negocio → Compras",
+   "module": "Versión 2 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/business-purchases/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/business-purchases/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-inventory",
+   "title": "Negocio → Inventario",
+   "module": "Versión 2 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/inventory/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/inventory/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-expenses",
+   "title": "Negocio → Gastos",
+   "module": "Versión 2 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/expenses/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/expenses/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-accountant",
+   "title": "Negocio → Para el contador",
+   "module": "Versión 2 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/accountant/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/accountant/index.html"
+    }
+   ]
   }
  ]
 }
