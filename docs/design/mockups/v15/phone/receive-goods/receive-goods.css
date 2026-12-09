@@ -1,0 +1,99 @@
+/* Recibir mercadería en el celular (11 · pantalla 5): por pasos, para una mano. */
+
+/* Arriba: en qué paso va (toca para saltar) */
+.rg-steps { display: grid; gap: 10px; margin-bottom: 14px; }
+.rg-where { display: grid; gap: 0; }
+.rg-where .t-section { font-size: 22px; line-height: 28px; }
+.rg-who { margin-top: 2px; }
+
+/* El cuerpo del paso: entra de costado según para dónde se va */
+.rg-body { display: grid; gap: 12px; }
+
+.rg-card { display: grid; gap: 14px; padding: 16px; }
+.rg-card > .pill { justify-self: start; }
+.rg-card .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* 1. De quién es */
+.rg-sup { display: flex; align-items: center; gap: 12px; }
+.rg-sup .grow { flex: 1; min-width: 0; display: grid; }
+.rg-shortcut { display: flex; align-items: center; gap: 12px; padding: 14px 16px; width: 100%; text-align: left; }
+.rg-shortcut .grow { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.rg-shortcut .chev { color: var(--text-3); }
+.rg-shortcut:active { transform: scale(.99); }
+.rg-supfind { margin: 6px 0 0; }
+
+/* 2. La foto */
+.rg-photo { justify-items: stretch; }
+.rg-shot { position: relative; justify-self: center; width: 120px; height: 150px; border-radius: 14px; background: var(--sunken); border: 1px dashed var(--border-strong); display: grid; place-items: center; color: var(--text-3); overflow: hidden; }
+.rg-shot.sm { width: 64px; height: 80px; border-style: solid; gap: 0; align-content: center; justify-items: center; color: var(--pine-text); background: var(--pine-soft); border-color: transparent; }
+.rg-shot.sm small { font-size: 11.5px; font-weight: 700; }
+.rg-shot .beam { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--action); box-shadow: 0 0 12px var(--action); animation: rg-beam 1.4s var(--ease) infinite alternate; }
+@keyframes rg-beam { from { transform: translateY(0); } to { transform: translateY(147px); } }
+@media (prefers-reduced-motion: reduce) { .rg-shot .beam { animation: none; opacity: .6; } }
+.rg-photos { display: flex; gap: 8px; }
+.rg-reading { justify-items: center; text-align: center; }
+.rg-reading .meter { width: 100%; }
+.rg-cam { display: grid; gap: 12px; }
+.rg-cam-view { position: relative; height: 300px; border-radius: 16px; background: #1d2421; display: grid; place-items: center; color: rgba(255,255,255,.55); }
+.rg-cam-view .corner { position: absolute; width: 28px; height: 28px; border: 3px solid #fff; }
+.rg-cam-view .tl { top: 18px; left: 18px; border-right: 0; border-bottom: 0; border-radius: 8px 0 0 0; }
+.rg-cam-view .tr { top: 18px; right: 18px; border-left: 0; border-bottom: 0; border-radius: 0 8px 0 0; }
+.rg-cam-view .bl { bottom: 18px; left: 18px; border-right: 0; border-top: 0; border-radius: 0 0 0 8px; }
+.rg-cam-view .br { bottom: 18px; right: 18px; border-left: 0; border-top: 0; border-radius: 0 0 8px 0; }
+.rg-shutter { justify-self: center; margin: 0 auto; width: 72px; height: 72px; border-radius: 50%; border: 4px solid var(--ink); display: grid; place-items: center; transition: transform var(--time-micro) var(--ease); }
+.rg-shutter span { width: 56px; height: 56px; border-radius: 50%; background: var(--action); }
+.rg-shutter:active { transform: scale(.92); }
+
+/* 3. El comprobante */
+.rg-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rg-kinds .opt { min-height: 52px; }
+.rg-kinds .opt:last-child { grid-column: span 2; }
+.rg-two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
+.rg-ro { display: flex; align-items: center; background: var(--sunken); color: var(--text-2); }
+.rg-money { width: 128px; height: 40px; text-align: right; }
+.acc-line { align-items: center; }
+
+/* 4. Los renglones, de a uno */
+.rg-nav { display: flex; align-items: center; gap: 8px; }
+.rg-pos { flex: 1; display: grid; justify-items: center; text-align: center; padding: 4px; border-radius: 12px; }
+.rg-pos:active { background: var(--sunken); }
+.rg-prod { display: flex; gap: 12px; align-items: flex-start; }
+.rg-prod .grow { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.rg-prod .btn-icon { margin: -6px -8px 0 0; }
+.rg-nothumb { display: grid; place-items: center; background: var(--sunken); color: var(--text-3); }
+.rg-facts { padding: 10px 12px; border-radius: 12px; background: var(--sunken); }
+.rg-qty .input { flex: 1; min-width: 0; }
+.rg-qty .btn-icon { width: 60px; height: 60px; border-radius: 16px; flex: none; }
+.rg-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.rg-broken input { width: 100%; min-width: 0; }
+.rg-sector { margin: 0 -16px -16px; width: calc(100% + 32px); border-top: 1px solid var(--border); border-radius: 0 0 var(--radius-card) var(--radius-card); }
+.rg-add { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; }
+
+/* 5. Escanear */
+.rg-scan { justify-items: center; }
+.rg-scan-ico { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine-text); }
+.rg-scan .btn { width: 100%; }
+.rg-gotv { font-weight: 800; font-size: 16px; white-space: nowrap; }
+.rg-gotv.is-zero { color: var(--text-3); }
+.rg-gotv.is-short { color: var(--urgent-text); }
+.po-lh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 4px 0; }
+
+/* 6. Confirmar */
+.rg-sum .st-row { min-height: 64px; }
+.rg-sum .lbl { display: grid; gap: 1px; }
+.rg-debt { font-size: 18px; font-weight: 800 !important; }
+.rg-block { display: flex; gap: 6px; margin: 0 4px; }
+.rg-saved { display: flex; gap: 6px; align-items: center; margin: 0 4px; }
+.rg-donecard .badge { animation-duration: var(--time-nav); }
+
+/* La barra de abajo: atrás y siguiente */
+.rg-actions { display: flex; gap: 8px; }
+.rg-actions .btn-primary, .rg-actions .btn-dark { flex: 1; min-width: 0; justify-content: center; }
+.rg-actions .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rg-back { width: 56px; flex: none; padding: 0; }
+#rg-num, #rg-date { text-align: left; }
+
+/* 11 · R5.4: en cajas, con las unidades al lado y «Llegó suelto» para pasarlo a unidades */
+.rg-units { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rg-units b { color: var(--ink); }
+.rg-units .btn { margin-left: auto; min-height: 32px; }

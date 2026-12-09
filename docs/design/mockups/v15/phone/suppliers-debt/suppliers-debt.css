@@ -1,0 +1,22 @@
+/* Negocio → Proveedores en el celular (11 · pantalla 7). */
+.sd-stats { grid-template-columns: 1fr 1fr; margin-bottom: 12px; }
+.sd-stats .sd-total { grid-column: span 2; }
+.sd-stats .sd-total .value { font-size: 28px; }
+.sd-stats .value { font-size: 19px; }
+.sd-views { margin-bottom: 2px; }
+.sd-row { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.sd-row .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.sd-row .chev { align-self: center; }
+.sd-amt { font-size: 17px; font-weight: 800; white-space: nowrap; }
+.sd-amt.is-zero { color: var(--text-3); }
+.sd-row .end small { white-space: nowrap; }
+.sd-late { color: var(--error-text); font-weight: 700; }
+.sd-lock { display: flex; gap: 6px; margin: 12px 4px; }
+.sd-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* 1.5 */
+.sd-stats .dp-hero { padding-bottom: 4px; }
+.sd-stats .dp-hero .n { font-size: 40px; }
+.sd-sub { display: flex; align-items: center; gap: 12px; margin: 0 2px 14px; flex-wrap: wrap; }
+.sd-sub .sd-over:not(.is-selected) { color: var(--error-text); border-color: var(--error-soft); }
+.sd-sub .quiet b { color: var(--text-2); }
+.sd-cover { color: var(--text-3); letter-spacing: .04em; font-weight: 700; }

@@ -1,0 +1,12 @@
+/* El historial de conteos en el celular (16 · pantalla 6). */
+.kh-row, .kh-line { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.kh-row .chev, .kh-line .chev { align-self: center; }
+.kh-d { font-size: 20px; font-weight: 800; line-height: 22px; }
+.kh-row .end small, .kh-line .end small { font-size: 12.5px; color: var(--text-3); font-weight: 650; white-space: nowrap; }
+.kh-row .end small.neg { color: var(--error-text); }
+.kh { display: grid; gap: 12px; }
+.kh-card { padding: 14px 16px; }
+.kh-dd { font-size: 17px; font-weight: 800; white-space: nowrap; }
+.kh-dd.neg { color: var(--error-text); }
+.kh-dd.pos { color: var(--success-text); }
+.po-lh { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 4px -2px; }

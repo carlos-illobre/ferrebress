@@ -1,0 +1,16 @@
+/* 16 · Conteos, pantalla 1 «Depósito → Conteos: Para contar». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.ct { gap: 18px; }
+.ct-block { display: grid; gap: 10px; }
+.ct-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ct-opencard { display: grid; gap: 8px; text-align: left; padding: 14px 18px; font: inherit; color: inherit; cursor: pointer; transition: transform var(--time-micro) var(--ease); }
+.ct-opencard:hover { transform: translateY(-1px); }
+.ct-opencard.is-late { border-color: var(--error); }
+.ct-open-head, .ct-open-foot { display: flex; align-items: center; gap: 10px; }
+.ct-prog { height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; }
+.ct-prog span { display: block; height: 100%; background: var(--pine); transform-origin: left; }
+.ct-due { font-size: 18px; font-weight: 800; }
+.ct-nosector { align-items: center; }
+@media (prefers-reduced-motion: reduce) { .ct-opencard { transition: none; } .ct-opencard:hover { transform: none; } }
+.ct-opencard { width: 100%; }
+.ct-opencard > * { width: 100%; }
+.ct td { white-space: nowrap; }

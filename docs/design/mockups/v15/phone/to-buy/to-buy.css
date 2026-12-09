@@ -1,0 +1,22 @@
+/* Para comprar en el celular (11 · pantalla 1, sección 3). Lo demás es del kit y de ../stock/depot-phone.css. */
+.tb-sum { display: flex; align-items: center; gap: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.tb-cost { display: grid; justify-items: end; gap: 0; text-align: right; padding: 4px 6px; border-radius: 10px; }
+.tb-cost:active { background: var(--sunken); }
+.tb-cost b { font-size: 15px; }
+.tb-all { width: 40px; height: 40px; display: grid; place-items: center; }
+.tb-row { position: relative; display: grid; grid-template-columns: 40px 1fr 40px; align-items: start; gap: 4px; padding: 12px 4px 12px 8px; border-top: 1px solid var(--border); }
+.tb-row:not(.is-on) .tb-main > .t-row { color: var(--text-2); }
+.tb-chk { width: 40px; height: 40px; display: grid; place-items: center; }
+.tb-main { min-width: 0; display: grid; gap: 3px; }
+.tb-main .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.tb-qrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.tb-qrow .qty input { width: 64px; }
+.tb-c { display: grid; justify-items: end; text-align: right; }
+.tb-c small { font-size: 12px; color: var(--text-3); font-weight: 650; }
+.tb-note { font-size: 13px; color: var(--text-3); display: flex; gap: 6px; align-items: center; }
+.tb-note.warn { color: var(--urgent-text); }
+.tb-row .go { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--text-2); }
+.tb-row .go:active { background: var(--sunken); }
+.tb-c b, .tb-c small { white-space: nowrap; }
+.tb-qrow .qty { flex: 0 0 auto; }
+.tb-qrow .qty input { width: 56px; }

@@ -2483,6 +2483,261 @@
    ]
   },
   {
+   "id": "v15-stock",
+   "title": "Depósito → Stock",
+   "module": "Versión 1.5 · 09 · Stock",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/stock/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/stock/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-faulty",
+   "title": "Depósito → Fallados",
+   "module": "Versión 1.5 · 09 · Stock",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/faulty/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/faulty/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-to-buy",
+   "title": "Depósito → Para comprar",
+   "module": "Versión 1.5 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/to-buy/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/to-buy/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-purchase-orders",
+   "title": "Depósito → Pedidos a proveedores",
+   "module": "Versión 1.5 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/purchase-orders/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/purchase-orders/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-purchase-order",
+   "title": "El pedido",
+   "module": "Versión 1.5 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/purchase-order/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/purchase-order/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-receive",
+   "title": "Depósito → Recibir",
+   "module": "Versión 1.5 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/receive/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/receive/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-receive-goods",
+   "title": "Recibir mercadería",
+   "module": "Versión 1.5 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/receive-goods/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/receive-goods/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-purchase",
+   "title": "La compra",
+   "module": "Versión 1.5 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/purchase/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/purchase/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-suppliers-debt",
+   "title": "Negocio → Proveedores",
+   "module": "Versión 1.5 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/suppliers-debt/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/suppliers-debt/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-supplier-account",
+   "title": "El proveedor: deuda, facturas y pagos",
+   "module": "Versión 1.5 · 11 · Compras",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/supplier-account/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/supplier-account/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-counts",
+   "title": "Depósito → Conteos",
+   "module": "Versión 1.5 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/counts/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/counts/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-sectors",
+   "title": "Los sectores",
+   "module": "Versión 1.5 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/sectors/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/sectors/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-count",
+   "title": "El conteo",
+   "module": "Versión 1.5 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/count/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/count/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-count-review",
+   "title": "Revisar y cerrar",
+   "module": "Versión 1.5 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/count-review/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/count-review/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-count-history",
+   "title": "El historial y un conteo cerrado",
+   "module": "Versión 1.5 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/count-history/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/count-history/index.html"
+    }
+   ]
+  },
+  {
    "id": "v2-app-frame",
    "title": "El marco",
    "module": "Versión 2 · 00 · La aplicación",

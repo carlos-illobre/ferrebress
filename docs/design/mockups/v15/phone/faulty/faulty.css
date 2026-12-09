@@ -1,0 +1,13 @@
+/* Fallados en el celular (09 · pantalla 5). Lo demás es del kit y de ../stock/depot-phone.css. */
+.fa-seg { margin-bottom: 2px; }
+.fa-seg .count { margin-left: 2px; }
+.fa-item { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: start; padding: 12px 8px 12px 16px; column-gap: 4px; }
+.fa-item + .fa-item { border-top: 1px solid var(--border); }
+.fa-tap { display: flex; align-items: flex-start; gap: 12px; text-align: left; min-width: 0; }
+.fa-tap .main { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.fa-tap .end { display: grid; justify-items: end; text-align: right; gap: 2px; }
+.fa-tap .end small { font-size: 12.5px; color: var(--text-3); font-weight: 650; }
+.fa-more { grid-column: 1; display: grid; gap: 4px; padding-left: 52px; margin-top: 6px; justify-items: start; }
+.fa-note { font-style: italic; }
+.fa-item .go { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; color: var(--text-2); }
+.fa-item .go:active { background: var(--sunken); }

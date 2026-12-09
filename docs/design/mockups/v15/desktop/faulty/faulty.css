@@ -1,0 +1,9 @@
+/* 09 · Stock, pantalla 5 «Depósito → Fallados». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.fa-scroll { flex: 1; min-height: 0; overflow: auto; padding: 2px; margin: -2px; }
+.fa-scroll .table td { vertical-align: top; }
+.fa-scroll .dp-prod { align-items: flex-start; }
+.fa-scroll td:nth-child(2) { white-space: nowrap; width: 280px; }
+.fa-scroll td:nth-child(4) .t-detail { display: block; }
+.fa-note { margin: 4px 0 0 52px; font-style: italic; }
+.fa-note .pill { font-style: normal; }
+.dp-group-head .quieter { margin-top: 2px; }

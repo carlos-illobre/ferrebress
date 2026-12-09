@@ -1,0 +1,13 @@
+/* 11 · Compras, pantalla 6 «La compra». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.pu-main { display: grid; gap: 12px; align-content: start; }
+.pu-side { display: grid; gap: 12px; align-content: start; }
+.pu-side .card-body { display: grid; gap: 12px; }
+.pu-marks { margin-top: 4px; }
+.pu-marks .pill { height: 22px; font-size: 12px; }
+.pu-totals { justify-self: end; width: 360px; }
+.pu-totals .card-body { display: grid; gap: 8px; }
+.pu-join-photo { display: flex; align-items: center; gap: 12px; }
+.pu-join-fields { display: grid; grid-template-columns: 1fr 1.3fr 1fr 1fr; gap: 12px; }
+.pu-remitos { display: grid; gap: 6px; }
+.check-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; }
+

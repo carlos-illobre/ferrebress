@@ -1,0 +1,77 @@
+/* 11 · Compras, pantalla 5 «Recibir mercadería». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.rg { display: grid; gap: 12px; padding-bottom: 8px; }
+.rg-main { display: grid; gap: 12px; }
+.rg-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.rg-col { display: grid; gap: 12px; }
+.rg-foot { position: sticky; bottom: 0; z-index: 5; }
+.rg-foot .card { box-shadow: var(--shadow-3); }
+.rg-foot .card-body { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 16px; }
+.rg-foot .notice, .rg-foot > .card > .card-body > .t-detail:not(.rg-saved) { order: -1; flex-basis: 100%; }
+.rg-foot .acc { min-width: 260px; }
+.rg-saved { display: inline-flex; gap: 6px; align-items: center; }
+.rg-sec { display: grid; gap: 12px; }
+.rg-step { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rg-step .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine-text); font-weight: 800; font-size: 13px; }
+.rg-kind { justify-self: start; }
+.rg-fields { display: grid; grid-template-columns: 1.3fr 0.8fr 1fr; gap: 12px; align-items: start; }
+.rg-ro { display: flex; align-items: center; background: var(--sunken); color: var(--text-2); }
+.rg-totals { display: grid; gap: 10px; }
+.rg-totals .acc-line { align-items: center; }
+.rg-money { width: 140px; text-align: right; }
+.rg-photo-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rg-photos { display: flex; gap: 12px; align-items: center; }
+.rg-photo { width: 52px; height: 64px; border-radius: 8px; border: 1px solid var(--border); background: var(--sunken); display: grid; place-items: center; align-content: center; gap: 2px; color: var(--text-2); }
+.rg-photo small { font-size: 11px; }
+.rg-reading { display: flex; align-items: center; gap: 12px; }
+.rg-reading .spin { display: inline-grid; animation: rg-spin 1s linear infinite; color: var(--pine-text); }
+.rg-bar { height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; margin-top: 6px; }
+.rg-bar span { display: block; height: 100%; background: var(--pine); transform-origin: left; transition: transform 400ms var(--ease); }
+@keyframes rg-spin { to { transform: rotate(360deg); } }
+.rg-add { display: flex; gap: 8px; align-items: center; }
+.rg-add .results { top: 50px; }
+.rg-lines td { vertical-align: top; padding-top: 10px; padding-bottom: 10px; }
+.rg-lines .dp-prod .name { white-space: normal; }
+.rg-marks { margin-top: 4px; flex-wrap: wrap; }
+.rg-marks .pill { height: 22px; font-size: 12px; }
+.rg-pick { display: flex; gap: 6px; margin-top: 6px; }
+.rg-q { display: flex; align-items: center; gap: 4px; }
+.rg-q .input { width: 76px; height: 36px; text-align: right; }
+.rg-q.sm .input { width: 56px; }
+.rg-q .unit { font-size: 13px; color: var(--text-2); font-weight: 600; }
+.rg-price { width: 92px; height: 36px; text-align: right; }
+.rg-sum { list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; }
+.rg-sum li { display: flex; gap: 10px; align-items: flex-start; }
+.rg-sum li > .icon-s { margin-top: 3px; color: var(--text-2); }
+.rg-qr { width: 120px; height: 120px; border-radius: 16px; border: 1px solid var(--border); display: grid; place-items: center; }
+.rg-done { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 32px; }
+.rg-done .badge { width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: var(--success-soft, #e3f4e8); color: var(--success-text, #1d6b3a); }
+.rg-notify { width: 100%; max-width: 560px; display: grid; gap: 8px; text-align: left; }
+.rg-notify-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; }
+.rg-done-actions { display: flex; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .rg-reading .spin { animation: none; } .rg-bar span { transition: none; } }
+.rg-top { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+.rg-kind > button { white-space: nowrap; padding: 0 10px; }
+.rg-sum li { align-items: center; gap: 6px; }
+.rg-sum li > .icon-s { margin-top: 0; }
+.rg-debt { color: var(--text-2); font-weight: 600; }
+.rg-debt b { color: var(--ink); font-size: 17px; margin-left: 4px; }
+.rg-foot .card-body { padding: 10px 16px; }
+.rg .card { overflow: visible; }
+.rg-top.one { grid-template-columns: minmax(0, 640px); }
+
+/* 11: el precio comparado con la lista, en el detalle del total */
+.rg-cmp { margin: 2px 0 6px; }
+.rg-cmp summary { cursor: pointer; font-size: 13px; }
+.rg-cmp .acc-line { font-size: 13px; }
+
+/* 11 · R5.4: el renglón en cajas, con − y + y las unidades al lado */
+.rg-boxq { height: 34px; }
+.rg-boxq input { width: 46px; text-align: right; border: 0; font: inherit; font-weight: 700; background: transparent; }
+.rg-boxq .unit { padding: 0 6px 0 4px; color: var(--text-2); font-size: 13px; }
+.rg-units, .rg-tobox { display: block; margin-top: 2px; font-size: 12px; }
+.rg-units .link, .rg-tobox { font-size: 12px; }
+/* 1.5: los importes plegados, con el total a la vista */
+.rg-tot > summary { display: flex; width: 100%; min-height: 40px; padding: 0 10px; }
+.rg-tot > summary::after { margin-left: 8px; }
+.rg-tot .sum-val { color: var(--ink); font-family: var(--font-display); font-weight: 500; font-size: 15px; }
+.rg-step .quieter { margin-left: -4px; }

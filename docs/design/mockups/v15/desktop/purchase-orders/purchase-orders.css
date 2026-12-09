@@ -1,0 +1,7 @@
+/* 11 · Compras, pantalla 2 «Depósito → Pedidos a proveedores». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.po-stats { grid-template-columns: repeat(3, minmax(0, 260px)); }
+.po-stats button.stat { text-align: left; cursor: pointer; font: inherit; }
+.po-stats .stat.is-selected { outline: 2px solid var(--pine); outline-offset: -2px; }
+/* 1.5: «Atrasados» con el color de la urgencia; la fila, con el proveedor como protagonista */
+.chip.po-late:not(.is-selected) { color: var(--error-text); border-color: #F7C6DF; background: #FFF5FA; }
+.chip.po-late .n { background: #FDE3F0; color: var(--error-text); }

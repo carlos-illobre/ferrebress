@@ -6,5 +6,7 @@ window.FB_READY = [
   "quotes", "customer-orders", "not-sold", "free-items", "customers", "customer", "to-remember", "cash-register",
   "close-register", "register-closings", "overview", "business-sales", "business-purchases", "inventory", "expenses", "accountant",
   "users", "roles", "device-settings", "audit-log", "audit-tape", "administration", "anomalies", "list-files",
-  "ai-settings", "readers"
+  "ai-settings", "readers", "stock", "faulty", "to-buy", "purchase-orders", "purchase-order", "receive",
+  "receive-goods", "purchase", "suppliers-debt", "supplier-account", "counts", "sectors", "count", "count-review",
+  "count-history"
 ];

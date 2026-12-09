@@ -1,0 +1,13 @@
+/* 11 · Compras, pantalla 7 «Negocio → Proveedores». Lo propio de esta pantalla; lo común del depósito está en ../stock/depot.css. */
+.sd-stats { grid-template-columns: repeat(3, minmax(0, 280px)); }
+.sd-stats button.stat { text-align: left; cursor: pointer; font: inherit; }
+.sd-stats .stat.is-selected { outline: 2px solid var(--error); outline-offset: -2px; }
+.rg-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* 1.5: lo que se debe, grande y arriba; lo vencido, un filtro */
+.sd-hero { display: flex; align-items: flex-end; gap: 16px; padding: 2px 4px 4px; }
+.sd-hero .t-label { margin-bottom: 2px; }
+.sd-over { height: 36px; color: var(--error-text); border-color: #F7C6DF; background: #FFF5FA; }
+.sd-over .num { font-family: var(--font-display); font-weight: 600; }
+.sd-favor { display: inline-flex; align-items: center; gap: 4px; height: 36px; }
+.sd-favor b { color: var(--success-text); }
+.sd-hidden { font-family: var(--font-display); color: var(--text-3); letter-spacing: .08em; }

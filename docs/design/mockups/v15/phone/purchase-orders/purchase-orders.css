@@ -1,0 +1,13 @@
+/* Pedidos a proveedores en el celular (11 · pantalla 2). */
+.po-stats { grid-template-columns: repeat(3, 1fr); margin-bottom: 10px; }
+.po-stats .stat { padding: 10px 12px; }
+.po-stats .label { font-size: 12.5px; line-height: 16px; }
+.po-row { align-items: flex-start; padding-top: 12px; padding-bottom: 12px; }
+.po-row .pills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.po-row .chev { align-self: center; }
+.po-days { font-size: 20px; font-weight: 800; line-height: 22px; }
+.po-days.is-late { color: var(--error-text); }
+/* 1.5 */
+.po-stats { margin-bottom: 0; align-items: center; }
+.po-stats .po-late:not(.is-selected) { color: var(--error); }
+.po-stats + .dp-chips { margin-top: 6px; }
