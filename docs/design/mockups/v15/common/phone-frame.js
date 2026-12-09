@@ -10,6 +10,9 @@
    ========================================================================= */
 (function () {
   "use strict";
+  // Si un fundido corta a otro (el modo y la paleta a la vez, «Volver a como viene»), el primero se salta sin error
+  function quiet(t) { if (t) { [t.ready, t.finished, t.updateCallbackDone].forEach(function (p) { if (p && p.catch) p.catch(function () {}); }); } return t; }
+
 
   /* Íconos que el kit de la computadora no tiene (Lucide 0.460, ISC) */
   var EXTRA_ICONS = {
@@ -53,7 +56,7 @@
     function swap(v) {
       if (document.documentElement.dataset.theme === v) return;
       var still = reduced.matches || (document.body && document.body.classList.contains("motion-off"));
-      if (document.startViewTransition && !still) document.startViewTransition(function () { paint(v); }); else paint(v);
+      if (document.startViewTransition && !still) quiet(document.startViewTransition(function () { paint(v); })); else paint(v);
     }
     window.FBTheme = { get: current, source: function () { return forced ? "forced" : stored() ? "chosen" : "device"; },
       toggle: function () { forced = null; var v = current() === "dark" ? "light" : "dark"; store(v); swap(v); },
@@ -63,33 +66,47 @@
   })();
 
   /* ---------------- La paleta en prueba ----------------
-     Tres paletas nuevas, para que Carlos elija (../design-notes.md, «Las paletas en prueba»).
-     ?palette=clay|steel|forest|current la elige y la recuerda en localStorage «v15-palette»;
-     sin elección, la actual. Pone html[data-palette] y carga common/palettes/<id>.css, que
+     Tres paletas nuevas, para que Carlos elija (../design-notes.md, «Las paletas»).
+     ?palette=lavender|clay|steel|forest la elige y la recuerda en localStorage «v15-palette»;
+     sin elección, Lavanda («lavender», que no carga archivo: es la de palette.css). «current», el
+     nombre viejo de Lavanda, vale igual en la dirección y en lo guardado. Pone html[data-palette] y carga common/palettes/<id>.css, que
      pisa solo los colores. La misma lógica en theme.js, frame.js y phone-frame.js. */
   if (!window.FBPalette) (function () {
     var KEY = "v15-palette", IDS = ["clay", "steel", "forest"];
-    var NAMES = [["current", "Actual"], ["clay", "Arcilla"], ["steel", "Acero"], ["forest", "Bosque"]];
+    var NAMES = [["lavender", "Lavanda"], ["clay", "Arcilla"], ["steel", "Acero"], ["forest", "Bosque"]];
     var src = document.currentScript && document.currentScript.src, base = src ? src.replace(/[^\/]*$/, "") : "";
     function valid(v) { return IDS.indexOf(v) >= 0 ? v : null; }
     function stored() { try { return valid(localStorage.getItem(KEY)); } catch (e) { return null; } }
     function store(v) { try { if (v) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) { /* sin almacenamiento: vale para esta vista */ } }
     var asked = null; try { asked = new URLSearchParams(location.search).get("palette"); } catch (e) { asked = null; }
-    var chosen = asked === "current" ? null : valid(asked) || stored();
-    if (asked === "current" || valid(asked)) store(chosen);
+    function lav(v) { return v === "lavender" || v === "current"; }
+    var chosen = lav(asked) ? null : valid(asked) || stored();
+    if (lav(asked) || valid(asked)) store(chosen);
+    // Devuelve una promesa que se cumple cuando el archivo de la paleta ya cargó (para el fundido)
     function paint(v) {
-      var root = document.documentElement, link = document.getElementById("fb-palette");
+      var root = document.documentElement, link = document.getElementById("fb-palette"), ready = null;
       if (!v) { root.removeAttribute("data-palette"); if (link) link.remove(); }
       else {
+        var href = base + "palettes/" + v + ".css";
         if (!link) { link = document.createElement("link"); link.id = "fb-palette"; link.rel = "stylesheet"; (document.head || root).appendChild(link); }
-        link.href = base + "palettes/" + v + ".css"; root.dataset.palette = v;
+        if (link.getAttribute("href") !== href) { var l = link; ready = new Promise(function (ok) { l.onload = l.onerror = function () { ok(); }; setTimeout(ok, 800); }); }
+        link.href = href; root.dataset.palette = v;
       }
-      document.dispatchEvent(new CustomEvent("palettechange", { detail: v || "current" }));
+      document.dispatchEvent(new CustomEvent("palettechange", { detail: v || "lavender" }));
+      return ready;
+    }
+    // Al elegirla (Configuración, el panel «Estados»): el mismo fundido que el modo; sin animaciones, en el acto
+    var reducedP = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+    function swapP(v) {
+      var still = reducedP.matches || (document.body && document.body.classList.contains("motion-off"));
+      if (document.startViewTransition && !still) quiet(document.startViewTransition(function () { return paint(v); }));
+      else paint(v);
     }
     window.FBPalette = {
       list: NAMES,
-      get: function () { return chosen || "current"; },
-      set: function (v) { chosen = valid(v); store(chosen); paint(chosen); }
+      get: function () { return chosen || "lavender"; },
+      name: function (id) { var n = NAMES.filter(function (x) { return x[0] === (id || chosen || "lavender"); })[0]; return n ? n[1] : "Lavanda"; },
+      set: function (v) { var next = valid(v); if (next === chosen) return; chosen = next; store(chosen); swapP(chosen); }
     };
     paint(chosen);
   })();

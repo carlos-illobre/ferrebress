@@ -51,18 +51,22 @@
     '    <section class="card ds-card"><div class="card-head"><span class="tile">' + '<i class="icon" data-icon="laptop"></i>' + '</span><div style="flex:1;min-width:0"><div class="t-section">Esta computadora</div><div class="quieter">Chrome en Windows</div></div></div>' +
     '      <div class="ds-body prefs"></div></section>' +
     '    <section class="card ds-card mine"><div class="card-head"><span class="tile">' + '<i class="icon" data-icon="user-round"></i>' + '</span><div style="flex:1;min-width:0"><div class="t-section">Lo tuyo en otros dispositivos <button class="help-q" data-help="La sesión de esta computadora no figura: se cierra con «Salir». Lo que cortes queda en Quién hizo qué." data-help-title="Lo tuyo" aria-label="Qué es">?</button></div><div class="quieter" data-mine-sub></div></div>' +
-    '      <button class="btn sm btn-soft" data-act="close-all" data-key="C"><i class="icon-s" data-icon="log-out"></i>Cerrar todas</button></div>' +
+    '      <button class="btn sm btn-soft" data-act="close-all" data-key="X"><i class="icon-s" data-icon="log-out"></i>Cerrar todas</button></div>' +
     '      <div class="ds-body mine-body"></div></section>' +
     "  </div>" +
     "</div>";
   document.body.insertBefore(main, document.body.firstChild);
 
   /* ---------------- Las preferencias (R1 a R5, R9) ---------------- */
-  function asViene() { return P.motion && P.hour === "24"; }
+  function pal() { return window.FBPalette ? window.FBPalette.get() : "lavender"; }
+  function palName() { return window.FBPalette ? window.FBPalette.name() : "Lavanda"; }
+  function modeChosen() { return !!(window.FBTheme && window.FBTheme.source && window.FBTheme.source() === "chosen"); }
+  function asViene() { return P.motion && P.hour === "24" && pal() === "lavender" && !modeChosen(); }
   function summary(changed) {
     var parts = [
       ["motion", systemReduce || !P.motion ? "En el acto" : "Con movimiento"],
       ["hour", hhmm("14:30")],
+      ["palette", palName()],
       ["install", install === "can" ? "En el navegador" : install === "installed" ? "Instalada, abierta en el navegador" : ""],
       ["offline", FB.can("workOffline") ? (P.offline === "off" || P.offline === "nospace" ? "Sin «Trabajar sin conexión»" : P.offline === "downloading" ? "Bajando la copia" : "Trabaja sin conexión") : ""]
     ].filter(function (p) { return p[1]; });
@@ -78,6 +82,8 @@
   function renderPrefs(changed) {
     var off = FB.offline();
     var rows = [];
+    // Los colores: la paleta de este dispositivo (arriba de todo, porque es lo más visual)
+    rows.push(paletteRow());
     // El nombre del dispositivo (R9): es de la computadora y vive en el servidor
     rows.push('<div class="pref" data-pref="name"><span class="tile">' + FB.icon("pencil", "icon") + '</span><div style="min-width:0;grid-column:2/4"><label class="nm" for="ds-name">El nombre de esta computadora</label>' +
       ' <button class="help-q" data-help="Es de la computadora: lo ven todos los que la usan, en las sesiones, el vínculo y Quién hizo qué. Vacío, se llama «Chrome en Windows»." data-help-title="El nombre" aria-label="Qué es">?</button><div style="height:8px"></div>' +
@@ -103,6 +109,24 @@
     var inp = $("#ds-name");
     inp.addEventListener("input", function () { paintNameCount(); $('[data-act="save-name"]').hidden = inp.value.trim() === deviceName; $(".name-note").innerHTML = ""; });
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); saveName(); } if (e.key === "Escape" && inp.value !== deviceName) { e.stopPropagation(); inp.value = deviceName; paintNameCount(); $('[data-act="save-name"]').hidden = true; } });
+  }
+  /* Colores: una muestra que se toca por paleta; cambia en el acto y queda en este dispositivo
+     (localStorage «v15-palette», el mismo que usa el kit) */
+  function paletteRow() {
+    var cur = pal(), list = window.FBPalette ? window.FBPalette.list : [["lavender", "Lavanda"]];
+    var sw = list.map(function (p) {
+      var on = p[0] === cur;
+      return '<button role="radio" class="pal-sw' + (on ? " is-selected" : "") + '" aria-checked="' + on + '" tabindex="' + (on ? 0 : -1) + '" data-act="palette" data-v="' + p[0] + '">' +
+        '<span class="pal-mini" aria-hidden="true" data-audit-skip><span class="pal-card"><i class="l1"></i><i class="l2"></i><span class="pal-row"><i class="pal-sel"></i><i class="pal-act"></i></span></span><span class="pal-check">' + FB.icon("check", "icon-s") + "</span></span>" +
+        '<span class="pal-nm">' + p[1] + "</span></button>";
+    }).join("");
+    return prefRow("palette", "palette", "Colores", "Vale para esta computadora, para todos los que la usan. Lo impreso no cambia: tickets, presupuestos y etiquetas salen igual.", "",
+      '<div class="palette-pick" role="radiogroup" aria-label="Colores" data-act="palette-next" data-key="C">' + sw + "</div>");
+  }
+  function paintPalette() {
+    var cur = pal();
+    $$(".pal-sw").forEach(function (b) { var on = b.dataset.v === cur; b.classList.toggle("is-selected", on); b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; });
+    summary("palette");
   }
   function paintNameCount() { var n = $("#ds-name").value.length; var c = $("[data-ncount]"); c.textContent = n + "/30"; c.style.color = n >= 28 ? "var(--urgent-text)" : ""; }
   function saveName() {
@@ -221,10 +245,12 @@
     document.addEventListener("click", function (e) {
       var b = e.target.closest("[data-act]"); if (!b || b.closest(".dialog,.popover")) return;
       var a = b.dataset.act;
-      if (a === "motion") { P.motion = !P.motion; store(); applyMotion(); renderPrefs("motion"); $('[data-act="motion"]').focus(); }
+      if (a === "palette") { window.FBPalette.set(b.dataset.v); b.focus(); }
+      else if (a === "palette-next") { var L = window.FBPalette.list, i = L.map(function (x) { return x[0]; }).indexOf(pal()); window.FBPalette.set(L[(i + 1) % L.length][0]); }
+      else if (a === "motion") { P.motion = !P.motion; store(); applyMotion(); renderPrefs("motion"); $('[data-act="motion"]').focus(); }
       else if (a === "hour-toggle") { P.hour = P.hour === "24" ? "12" : "24"; store(); renderPrefs("hour"); renderMine(); }
       else if (a === "hour") { P.hour = b.dataset.v; store(); renderPrefs("hour"); renderMine(); $('[data-act="hour"][data-v="' + P.hour + '"]').focus(); }
-      else if (a === "reset") { P.motion = true; P.hour = "24"; store(); applyMotion(); renderPrefs(); renderMine(); FB.toast("Volvió a como viene: con movimiento y 24 horas", { ok: true }); }
+      else if (a === "reset") { P.motion = true; P.hour = "24"; store(); applyMotion(); if (window.FBPalette) window.FBPalette.set("lavender"); if (modeChosen()) window.FBTheme.set("device"); renderPrefs(); renderMine(); FB.toast("Volvió a como viene: con movimiento, 24 horas y Lavanda", { ok: true }); }
       else if (a === "install") {
         var dd = FB.dialog({ size: "sm", icon: "app-window", title: "¿Instalar Ferrebress?", subtitle: "Esta ventana la muestra el navegador",
           body: '<div style="display:flex;gap:12px;align-items:center"><img src="../../common/brand/isotype.svg" alt="" style="width:40px;height:40px"><div><b>Ferrebress</b><div class="t-detail">' + (FB.state.env === "test" ? "Ferrebress pruebas · " : "") + "ferrebress.com.ar</div></div></div>",
@@ -250,6 +276,18 @@
       else if (["close", "close-qr", "remove", "lost"].indexOf(a) >= 0) { if (FB.offline()) return; act(a, b); }
     });
 
+    // La paleta cambia acá o desde el panel «Estados»: se marca la elegida sin rehacer la lista
+    document.addEventListener("palettechange", paintPalette);
+    // El sol y la luna: «Volver a como viene» aparece si el modo quedó elegido (R1.11)
+    document.addEventListener("themechange", function () { summary(); });
+    // Las flechas mueven la elección dentro de «Colores», como en cualquier grupo de opciones
+    document.addEventListener("keydown", function (e) {
+      var b = e.target.closest && e.target.closest(".pal-sw"); if (!b) return;
+      var d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0; if (!d) return;
+      e.preventDefault(); e.stopPropagation();
+      var all = $$(".pal-sw"), n = all[(all.indexOf(b) + d + all.length) % all.length];
+      window.FBPalette.set(n.dataset.v); n.focus();
+    }, true);
     // Al cambiar la conexión: lo tuyo queda gris y no vuelve solo, hasta «Reintentar» (R10.1)
     FB.on(function () { if (FB.offline()) mineLoaded = false; renderPrefs(); renderMine(); });
     if (FB.offline()) { mineLoaded = false; renderMine(); }

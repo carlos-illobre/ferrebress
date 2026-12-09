@@ -30,11 +30,11 @@ html[data-theme="dark"] {
   /* Textos: lila casi blanco y lila apagado */
   --ink: #F4EEFF;                 /* text */
   --text-2: #B8ADD2;              /* textSubtle */
-  --text-3: #8C84A3;              /* entre textSubtle y textDisabled (#666171), legible sobre la tarjeta */
+  --text-3: #9D97B1;              /* 4,5:1 sobre un campo, 5,4:1 sobre la tarjeta (00 · R11.11) */
   --on-dark: #FFFFFF;
 
   /* Violeta: más claro para que se lea sobre lo oscuro */
-  --pine: #A881FC;                /* secondary del sitio de hoy (en uikit 0.64, #9A6AFF) */
+  --pine: #AB85FC;                /* secondary del sitio de hoy (#A881FC), un punto más claro: 4,5:1 sobre un campo (00 · R11.11) */
   --pine-2: #9A6AFF;              /* secondary de uikit 0.64: el hover */
   --pine-soft: #33294D;           /* el violeta al 20 % sobre la tarjeta: lo elegido, la ayuda abierta */
   --pine-text: #C2A6FF;           /* violeta sobre pine-soft */
@@ -46,7 +46,7 @@ html[data-theme="dark"] {
   --action-text: #53DEE9;         /* primaryBright: turquesa como texto */
   --on-action: #191326;           /* invertedContrast: la letra sobre turquesa sigue oscura (decisión del piloto) */
 
-  /* Lo elegido: el lila de claro (#7A6EAA) sobre lo oscuro se confunde con el texto; un violeta medio, letra blanca 5,6:1 */
+  /* Lo elegido: el lila de claro (#6E629F) sobre lo oscuro se confunde con el texto; un violeta medio, letra blanca 5,6:1 */
   --selected: #6B55B5; --on-selected: #FFFFFF;
   /* Lo que flota: un paso más claro que la tarjeta, con borde, y la letra clara */
   --float: #3A3349; --on-float: #F4EEFF;
@@ -77,6 +77,6 @@ html[data-theme="dark"] {
   --shadow-up: 0 -12px 30px -16px rgba(0, 0, 0, .7), 0 -1px 0 rgba(255, 255, 255, .04);
   --shadow-action: inset 0 -2px 0 rgba(0, 0, 0, .32);
   --shadow-press: inset 0 -1px 0 rgba(0, 0, 0, .3);
-  --ring: 0 0 0 1px #A881FC, 0 0 0 4px rgba(168, 129, 252, .35);
+  --ring: 0 0 0 1px #AB85FC, 0 0 0 4px rgba(171, 133, 252, .35);
   --ring-error: 0 0 0 1px #ED4B9E, 0 0 0 4px rgba(237, 75, 158, .3);
 }

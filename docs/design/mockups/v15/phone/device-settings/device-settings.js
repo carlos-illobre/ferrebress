@@ -55,12 +55,16 @@
   document.body.insertBefore(main, document.body.firstChild);
 
   /* ---------------- Las preferencias (R1 a R5, R9) ---------------- */
-  function asViene() { return P.motion && P.hour === "24"; }
+  function pal() { return window.FBPalette ? window.FBPalette.get() : "lavender"; }
+  function palName() { return window.FBPalette ? window.FBPalette.name() : "Lavanda"; }
+  function modeChosen() { return !!(window.FBTheme && window.FBTheme.source && window.FBTheme.source() === "chosen"); }
+  function asViene() { return P.motion && P.hour === "24" && pal() === "lavender" && !modeChosen(); }
   function offOn() { return P.offline === "on" || P.offline === "old" || P.offline === "downloading"; }
   function summary(changed) {
     var parts = [
       ["motion", systemReduce || !P.motion ? "En el acto" : "Con movimiento"],
       ["hour", hhmm("14:30")],
+      ["palette", palName()],
       ["install", install === "none" ? "Instalada" : "En el navegador"],
       ["offline", FB.can("workOffline") ? (offOn() && P.offline !== "downloading" ? "Sin conexión" : P.offline === "downloading" ? "Bajando la copia" : "Solo con conexión") : ""]
     ].filter(function (p) { return p[1]; });
@@ -77,6 +81,8 @@
   }
   function renderPrefs(changed) {
     var off = FB.offline(), rows = [];
+    // Los colores: la paleta de este celular (arriba de todo, porque es lo más visual)
+    rows.push(paletteRow());
     // El nombre (R9): es del celular y vive en el servidor
     rows.push(prefRow("name", "pencil", "El nombre de este celular", "Lo ven todos. Vacío: «Chrome en Android».", "",
       '<div class="name-field' + (off ? " is-offline-dim" : "") + '"><div class="input-group"><input id="ds-name" class="input" maxlength="30" value="' + FB.esc(deviceName) + '" placeholder="Chrome en Android" autocomplete="off"><span class="affix end num" data-ncount></span></div><button class="btn btn-dark" data-act="save-name" data-net hidden>Guardar</button></div><div class="name-note"></div>'));
@@ -102,6 +108,24 @@
     var inp = $("#ds-name");
     inp.addEventListener("input", function () { paintNameCount(); $('[data-act="save-name"]').hidden = inp.value.trim() === deviceName; $(".name-note").innerHTML = ""; });
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); inp.blur(); saveName(); } });
+  }
+  /* Colores: una muestra que se toca por paleta; cambia en el acto y queda en este celular
+     (localStorage «v15-palette», el mismo que usa el kit) */
+  function paletteRow() {
+    var cur = pal(), list = window.FBPalette ? window.FBPalette.list : [["lavender", "Lavanda"]];
+    var sw = list.map(function (p) {
+      var on = p[0] === cur;
+      return '<button role="radio" class="pal-sw' + (on ? " is-selected" : "") + '" aria-checked="' + on + '" data-act="palette" data-v="' + p[0] + '">' +
+        '<span class="pal-mini" aria-hidden="true" data-audit-skip><span class="pal-card"><i class="l1"></i><i class="l2"></i><span class="pal-row"><i class="pal-sel"></i><i class="pal-act"></i></span></span><span class="pal-check">' + FB.icon("check", "icon-s") + "</span></span>" +
+        '<span class="pal-nm">' + p[1] + "</span></button>";
+    }).join("");
+    return prefRow("palette", "palette", "Colores", "Vale para este celular, para todos los que lo usan. Lo impreso no cambia.", "",
+      '<div class="palette-pick" role="radiogroup" aria-label="Colores">' + sw + "</div>");
+  }
+  function paintPalette() {
+    var cur = pal();
+    $$(".pal-sw").forEach(function (b) { var on = b.dataset.v === cur; b.classList.toggle("is-selected", on); b.setAttribute("aria-checked", on); });
+    summary("palette");
   }
   function paintNameCount() { var n = $("#ds-name").value.length; var c = $("[data-ncount]"); c.textContent = n + "/30"; c.style.color = n >= 28 ? "var(--urgent-text)" : ""; }
   function saveName() {
@@ -264,9 +288,10 @@
       if (e.target.closest(".layer-root, .mock-states")) return;
       var b = e.target.closest("[data-act]"); if (!b || b.disabled) return;
       var a = b.dataset.act;
-      if (a === "motion") { P.motion = !P.motion; store(); applyMotion(); renderPrefs("motion"); FB.vibrate(8); }
+      if (a === "palette") { if (b.dataset.v !== pal()) FB.vibrate(8); window.FBPalette.set(b.dataset.v); }
+      else if (a === "motion") { P.motion = !P.motion; store(); applyMotion(); renderPrefs("motion"); FB.vibrate(8); }
       else if (a === "hour") { P.hour = b.dataset.v; store(); renderPrefs("hour"); renderMine(); }
-      else if (a === "reset") { P.motion = true; P.hour = "24"; store(); applyMotion(); renderPrefs(); renderMine(); FB.toast("Volvió a como viene", { ok: true }); }
+      else if (a === "reset") { P.motion = true; P.hour = "24"; store(); applyMotion(); if (window.FBPalette) window.FBPalette.set("lavender"); if (modeChosen()) window.FBTheme.set("device"); renderPrefs(); renderMine(); FB.toast("Volvió a como viene", { ok: true }); }
       else if (a === "install") browserInstall(true);
       else if (a === "offline") {
         if (offOn()) { P.offline = "off"; store(); renderPrefs("offline"); var pend = FB.offline() ? 2 : 0; FB.toast("Apagaste «Trabajar sin conexión»: se borró la copia" + (pend ? ". Las " + pend + " cosas sin mandar salen solas" : ""), { ok: true, ms: 5000 }); }
@@ -300,6 +325,10 @@
     document.addEventListener("pointerdown", function (e) { var b = e.target.closest('[data-act="lost"]'); if (b) b.closest(".dev-block").classList.add("will-cut"); });
     document.addEventListener("pointercancel", function () { $$(".dev-block.will-cut").forEach(function (x) { x.classList.remove("will-cut"); }); });
 
+    // La paleta cambia acá o desde el panel «Estados»: se marca la elegida sin rehacer la lista
+    document.addEventListener("palettechange", paintPalette);
+    // El sol y la luna: «Volver a como viene» aparece si el modo quedó elegido (R1.11)
+    document.addEventListener("themechange", function () { summary(); });
     FB.on(function () { if (FB.offline()) mineLoaded = false; renderPrefs(); renderMine(); });
     if (FB.offline()) { mineLoaded = false; renderMine(); }
 

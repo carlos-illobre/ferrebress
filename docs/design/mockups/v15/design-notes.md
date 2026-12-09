@@ -24,7 +24,8 @@ Los nombres de los tokens son los de la versión 1, así cada pantalla copiada t
 | Tarjeta | `--surface` | `#FFFFFF`, borde `#E7E3EB` | `cardBorder` |
 | Hundido (campos) | `--sunken` | `#EEEAF4` | `input` |
 | Texto | `--ink` | `#280D5F` | `text` |
-| Texto suave | `--text-2` | `#7A6EAA` | `textSubtle` |
+| Texto suave | `--text-2` | `#6E629F` | `textSubtle` (`#7A6EAA`) un punto más oscuro: 4,8:1 sobre el fondo, 5,3:1 sobre la tarjeta, 4,5:1 sobre un campo |
+| Texto apagado | `--text-3` | `#6E61A2` | Para pasar 4,5:1 también sobre un campo (00 · R11.11) quedó en el tono del secundario: lo separan el tamaño y el peso, no el color |
 | Marca, foco, enlaces | `--pine` | `#7645D9` | `secondary` |
 | La acción principal (Cobrar, Guardar) | `--action` | `#1FC7D4`, hundido `#0098A1` | `primary`, `primaryDark` |
 | Bien | `--success` | `#31D0AA` | `success` |
@@ -33,14 +34,16 @@ Los nombres de los tokens son los de la versión 1, así cada pantalla copiada t
 | Medios de pago | — | efectivo `#1F9E78`, transferencia `#2F7FE0`, tarjeta `#9A5CF0`, cuenta `#C0762A` | Propios: un color fijo por medio, el mismo en todas partes |
 
 Los textos de color sobre blanco usan una variante más oscura de cada señal (`--success-text`
-`#0E8566`, `--urgent-text` `#9A5E00`, `--error-text` `#C0246F`, `--action-text` `#00828A`).
+`#0D795C`, `--urgent-text` `#9A5E00`, `--error-text` `#C0246F`, `--action-text` `#00767E`). En
+Lavanda, el verde y el turquesa como texto se oscurecieron un punto para pasar 4,5:1 también sobre
+su fondo suave y sobre el fondo lavanda (00 · R11.11; antes daban 4,2:1).
 
 Los tokens que sumó el cierre del kit, para que ninguna pantalla escriba un color fijo y el modo
 oscuro los cambie de una vez:
 
 | Token | Claro | Oscuro | Para qué |
 |---|---|---|---|
-| `--selected` / `--on-selected` | `#7A6EAA` / blanco | `#6B55B5` / blanco | Lo elegido en un interruptor: la pestaña, el segmento, el filtro, el margen rápido |
+| `--selected` / `--on-selected` | `#6E629F` / blanco (5,3:1) | `#6B55B5` / blanco | Lo elegido en un interruptor: la pestaña, el segmento, el filtro, el margen rápido |
 | `--on-pine` | blanco | `#1A1030` | La letra sobre el violeta lleno (una marca, un paso, un mensaje propio). En oscuro el violeta es claro y la letra va oscura |
 | `--float` / `--on-float` | `#280D5F` / blanco | `#3A3349` / `#F4EEFF` | Lo que flota encima: la tostada y el globo del menú minimizado |
 | `--rule` | `#F1EEF5` | `#322D3A` | La raya entre renglones de una lista o tabla |
@@ -52,7 +55,7 @@ oscuro los cambie de una vez:
 | `--stage` | `#1E0A47` | negro | Lo de afuera del teléfono, si la ventana es más ancha que él |
 | `--series-prev` | `#CEC8BA` | `#5A5368` | La serie «el año pasado» de los gráficos de Negocio |
 | `--flow-edge` | `#9AA09A` | `#6E6880` | Las flechas de Procesos |
-| `--qr-ink`, `--qr-accent`, `--qr-muted` | `#280D5F`, `#7645D9`, `#7A6EAA` | los mismos | El QR de la entrada y lo que se le encima: va siempre sobre blanco |
+| `--qr-ink`, `--qr-accent`, `--qr-muted` | `#280D5F`, `#7645D9`, `#6E629F` | los mismos | El QR de la entrada y lo que se le encima: va siempre sobre blanco |
 
 Los halos que salen de un color de la paleta se escriben con `color-mix()` sobre su variable (el
 halo de lo marcado con el teclado, `--pine` al 14 % o 22 %; la pantalla bloqueada, `--background`
@@ -151,14 +154,14 @@ se usa el del sitio, que se lee mejor sobre la tarjeta.
 | `--surface-hover` / `--pressed` | `#2F2D36` / `#353240` | La tarjeta, uno y dos pasos más clara |
 | `--sunken` / `--sunken-2` | `#372F47` / `#433A57` | `input`: los campos y los botones suaves, violeta hondo |
 | `--border` / `--border-strong` | `#383241` / `#524B63` | `cardBorder` y `disabled` (el `inputSecondary` de PancakeSwap es más oscuro que la tarjeta y no se ve como borde) |
-| `--ink` / `--text-2` / `--text-3` | `#F4EEFF` / `#B8ADD2` / `#8C84A3` | `text`, `textSubtle` y uno entre `textSubtle` y `textDisabled`: 14:1, 8:1 y 4,4:1 sobre la tarjeta |
-| `--pine` / `--pine-2` / `--pine-soft` / `--pine-text` | `#A881FC` / `#9A6AFF` / `#33294D` / `#C2A6FF` | El violeta claro (5,5:1 sobre la tarjeta), su hover, lo elegido y el violeta como texto |
+| `--ink` / `--text-2` / `--text-3` | `#F4EEFF` / `#B8ADD2` / `#9D97B1` | `text`, `textSubtle` y uno entre `textSubtle` y `textDisabled`: 13:1, 7:1 y 5,3:1 sobre la tarjeta; el apagado, 4,5:1 sobre un campo |
+| `--pine` / `--pine-2` / `--pine-soft` / `--pine-text` | `#AB85FC` (el `#A881FC` del sitio, un punto más claro: 4,5:1 sobre un campo) / `#9A6AFF` / `#33294D` / `#C2A6FF` | El violeta claro (5,5:1 sobre la tarjeta), su hover, lo elegido y el violeta como texto |
 | `--action` / `--action-strong` / `--action-soft` / `--action-text` | `#1FC7D4` / `#0098A1` / `#15363F` / `#53DEE9` | El mismo turquesa, la única acción fuerte; como texto, `primaryBright` |
 | `--on-action` | `#191326` | `invertedContrast`: la letra sobre turquesa sigue oscura, como decidió Carlos en el piloto |
 | `--success`, `--urgent`, `--error` | Los mismos, con su fondo hondo (`#16352F`, `#3A2E1A`, `#3E1F34`) y su texto un paso más claro (`#5EE0BF`, `#FFC867`, `#FF7DBF`) | Se reconocen igual que en claro (00 · R11.6) |
 | Medios de pago | efectivo `#2DBE93`, transferencia `#5A9CF0`, tarjeta `#B48AF7`, cuenta `#E0954A`, con sus fondos hondos | El mismo tono de cada medio, un paso más claro |
 | Sombras | Negro al 35–85 % | Sobre lo oscuro la sombra violeta no se ve; la separación la dan el borde y la tarjeta más clara que el fondo |
-| `--ring` | `#A881FC` con halo al 35 % | El foco con el violeta claro |
+| `--ring` | `#AB85FC` con halo al 35 % | El foco con el violeta claro |
 
 La letra, los espacios, los radios y el movimiento no cambian.
 
@@ -172,21 +175,28 @@ los botones apagados («Anterior» en la primera página, «Se está leyendo»),
 dada de baja y la barra de muestra de una captura dentro de un aviso. La consola, sin errores en
 las 236 aperturas. Las capturas `screenshot-dark.png` muestran cada pantalla tal como abre.
 
-### Las paletas en prueba
+### Las paletas: Lavanda, Arcilla, Acero y Bosque
 
 A Carlos le gustan las formas, las sombras y la letra de la 1.5; pidió tres paletas nuevas para
-elegir, «solo los colores». Cada una tiene modo claro y oscuro y está en
+elegir, «solo los colores», y después que la persona elija entre las cuatro en Configuración
+(04 · R11). La de arranque se llama **Lavanda** (la de `palette.css`, sin archivo propio; su valor
+interno es `lavender`). Cada una tiene modo claro y oscuro y está en
 `common/palettes/<id>.css`. La hoja para compararlas, con la muestra de colores, el porqué y las
 capturas de Vender y Catálogo (computadora) y de Vender y Stock (celular) en claro y en oscuro, es
 `palettes/index.html` (capturas en `palettes/shots/`).
 
 #### Cómo se elige
 
-- `?palette=clay`, `steel` o `forest` en la dirección de cualquier pantalla (también la entrada y
-  los muestrarios del kit) la elige y la recuerda en `localStorage` «v15-palette», envuelto en
-  `try/catch`; `?palette=current` vuelve a la actual. Sin elección, queda la actual.
-- El panel «Estados» tiene «Paleta: Actual, Arcilla, Acero, Bosque».
-- La lógica (`window.FBPalette`: `list`, `get`, `set`, y el evento `palettechange`) está en
+- **En Configuración, «Colores»** (ver «La muestra de colores», en Piezas): es como la elige la
+  persona.
+- `?palette=lavender`, `clay`, `steel` o `forest` en la dirección de cualquier pantalla (también la
+  entrada y los muestrarios del kit) la elige y la recuerda en `localStorage` «v15-palette»,
+  envuelto en `try/catch`. Sin elección, Lavanda. `current`, el nombre viejo de Lavanda, sigue
+  valiendo como alias, en la dirección y guardado.
+- El panel «Estados» tiene «Paleta: Lavanda, Arcilla, Acero, Bosque».
+- **Cambia con el mismo fundido que el modo** (`startViewTransition`, que espera a que cargue el
+  archivo de la paleta) y sin fundido con las animaciones apagadas o el sistema pidiendo no animar.
+- La lógica (`window.FBPalette`: `list`, `get`, `name`, `set`, y el evento `palettechange`) está en
   `theme.js` y, igual que la del modo, repetida al principio de `frame.js` y `phone-frame.js`. Pone
   `html[data-palette="<id>"]` y agrega `<link id="fb-palette">` con el archivo de la paleta.
 - Cada archivo redefine **solo variables de color**, con los mismos nombres que `palette.css` y
@@ -218,37 +228,42 @@ Por qué cada ajuste:
   elegido no compita con «Cobrar».
 - **Las señales se mueven si chocan con la acción.** En Acero el aviso pasa a naranja, porque el
   amarillo es la acción; en Bosque lo bueno pasa a verde agua, para no confundirse con el verde
-  brote. Siempre van con texto o ícono, como en la actual.
+  brote. Siempre van con texto o ícono, como en Lavanda.
 - **Los medios de pago conservan su color** (verde, azul, violeta, ocre) y solo cambian de tono:
   en Arcilla la cuenta corriente baja a marrón para no parecer el naranja de la acción; en Acero la
   transferencia va a celeste para no parecer el cobalto de lo elegido.
-- **El texto apagado** (`--text-3`) quedó un poco más oscuro que en la actual (3,7 a 3,8:1 sobre
-  la tarjeta, contra 3,3:1), porque con fondos más cálidos o más fríos el lila de la actual se perdía.
+- **El texto apagado** (`--text-3`) pasa 4,5:1 en las cuatro, en los dos modos, contra el fondo, la
+  tarjeta y un campo (00 · R11.11). Antes daba de 3,1 a 4,0:1. Como un campo es lo más oscuro (en
+  claro) o lo más claro (en oscuro) que tiene detrás, quedó casi en el tono del secundario: la
+  diferencia entre los dos niveles la hacen el tamaño (12 a 13 px contra 14) y el peso.
 
 #### Contraste (WCAG)
 
-Lo pedido (texto, secundario y letra sobre la acción, 4,5:1 o más) se cumple en las tres, en los
-dos modos. «Sobre la acción apretada» es la letra sobre el color de la acción al pasar el mouse o
+Lo pedido (todo texto, salvo el de un botón apagado, 4,5:1 o más; 00 · R11.11) se cumple en las
+cuatro, en los dos modos. «Sobre la acción apretada» es la letra sobre el color de la acción al pasar el mouse o
 apretar.
 
-| Paleta | Modo | Texto / tarjeta | Texto / fondo | Secundario / tarjeta | Secundario / fondo | Sobre la acción | Sobre la acción apretada | Pestaña elegida | Enlace |
-|---|---|---|---|---|---|---|---|---|---|
-| Arcilla | claro | 16,4 | 15,2 | 5,6 | 5,1 | 6,0 | 4,8 | 5,6 | 6,9 |
-| Arcilla | oscuro | 13,7 | 17,8 | 7,8 | 10,1 | 7,2 | 5,5 | 5,5 | 8,7 |
-| Acero | claro | 15,8 | 14,2 | 5,8 | 5,2 | 9,8 | 6,5 | 5,8 | 6,9 |
-| Acero | oscuro | 14,0 | 17,9 | 7,6 | 9,7 | 9,8 | 6,5 | 6,6 | 8,0 |
-| Bosque | claro | 14,9 | 13,4 | 5,7 | 5,1 | 7,2 | 5,2 | 5,7 | 7,1 |
-| Bosque | oscuro | 13,6 | 17,9 | 7,6 | 10,1 | 9,1 | 5,8 | 5,9 | 9,1 |
-| Actual | claro | 16,0 | 14,5 | 4,5 | **4,1** | 7,8 | 4,6 | 4,5 | 6,8 |
-| Actual | oscuro | 13,2 | 17,8 | 7,1 | 9,6 | 8,8 | 5,2 | 5,8 | 7,3 |
+| Paleta | Modo | Texto / tarjeta | Texto / fondo | Secundario / tarjeta | Secundario / fondo | Apagado (peor de fondo, tarjeta y campo) | Sobre la acción | Sobre la acción apretada | Pestaña elegida | Enlace |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Arcilla | claro | 16,4 | 15,2 | 5,6 | 5,1 | 4,5 (`#7F6656`) | 6,0 | 4,8 | 5,6 | 6,9 |
+| Arcilla | oscuro | 13,7 | 17,8 | 7,8 | 10,1 | 4,5 (`#A99687`) | 7,2 | 5,5 | 5,5 | 8,7 |
+| Acero | claro | 15,8 | 14,2 | 5,8 | 5,2 | 4,5 (`#606C81`) | 9,8 | 6,5 | 5,8 | 6,9 |
+| Acero | oscuro | 14,0 | 17,9 | 7,6 | 9,7 | 4,5 (`#8F9AAC`) | 9,8 | 6,5 | 6,6 | 8,0 |
+| Bosque | claro | 14,9 | 13,4 | 5,7 | 5,1 | 4,5 (`#606E61`) | 7,2 | 5,2 | 5,7 | 7,1 |
+| Bosque | oscuro | 13,6 | 17,9 | 7,6 | 10,1 | 4,5 (`#8F9E90`) | 9,1 | 5,8 | 5,9 | 9,1 |
+| Lavanda | claro | 16,0 | 14,5 | 5,3 | 4,8 | 4,5 (`#6E61A2`) | 7,8 | 4,6 | 5,3 | 6,8 |
+| Lavanda | oscuro | 13,2 | 17,8 | 7,1 | 9,6 | 4,5 (`#9D97B1`) | 8,8 | 5,2 | 5,8 | 7,3 |
 
 Los textos de las señales sobre la tarjeta y sobre su fondo suave también pasan 4,5:1 en las tres.
-La actual, para comparar: su secundario sobre el fondo lavanda queda en 4,1:1 (sobre la tarjeta,
-4,5:1); si se queda con ella, conviene oscurecer `--text-2` un punto (`#6F63A0`: 4,8:1 sobre el fondo).
+Lavanda va por defecto: su secundario (`--text-2`) pasó de `#7A6EAA` (4,1:1 sobre el fondo) a
+`#6E629F` (4,8:1 sobre el fondo, 5,3:1 sobre la tarjeta, 4,5:1 sobre un campo; se había propuesto
+`#6F63A0`, que sobre un campo da 4,46:1). Lo elegido en un interruptor (`--selected`) lo sigue:
+letra blanca a 5,3:1. En oscuro ya pasaba (7,1:1 sobre la tarjeta, 9,6:1 sobre el fondo) y no
+cambió. Queda por debajo, a propósito, la letra de un botón apagado (`--disabled-text`).
 
 #### Lo que no seguía la paleta y cómo se arregló
 
-Un script (fuera del repositorio) abre cada pantalla con la actual y con otra paleta, en claro y en
+Un script (fuera del repositorio) abre cada pantalla con Lavanda y con otra paleta, en claro y en
 oscuro, y anota las propiedades de color que dan igual en las dos. Lo que encontró:
 
 - **El halo de lo marcado con el teclado** (violeta fijo), **el fondo detrás de una capa** (violeta
@@ -276,11 +291,18 @@ un aviso y el panel «Estados», que no es parte del diseño.
 
 #### Cómo se revisó
 
-Las 118 páginas (59 por dispositivo) con cada paleta y la actual, en claro y en oscuro (944
+Las 118 páginas (59 por dispositivo) con cada paleta y Lavanda, en claro y en oscuro (944
 aperturas): la consola, sin errores; la paleta puesta en todas; ningún texto nuevo por debajo de
 3,2:1 en oscuro. En claro, lo que quedaba por debajo era `--text-3`, y se oscureció; los avisos que
 siguen en el celular son del script, que toma como fondo lo de afuera del teléfono. En Acero oscuro el
 amarillo de la acción es lo único claro encendido de la pantalla: es la acción, a propósito.
+
+Con los colores en Configuración, las 236 aperturas (118 páginas en claro y en oscuro, con Lavanda)
+otra vez: la consola, sin errores, y el contraste medido contra 4,5:1. Lo que quedaba por debajo en
+Lavanda (el violeta de una pestaña sin elegir sobre su píldora, en oscuro; el verde y el turquesa
+como texto, en claro) se ajustó. Quedan por debajo, a propósito, la letra de los botones apagados y
+el avatar de una persona dada de baja; y, por un pelo, el stock de un renglón abierto de Catálogo
+(4,4:1) y el avatar de «Otros» en la cinta (4,0:1).
 
 ### Piezas (en `common/index.html` y `common/phone.html`)
 
@@ -326,6 +348,16 @@ Las pantallas hechas antes del cierre tienen sus propias versiones de algunas de
 Usuarios, `.day-more` y `.media-card` en Ventas del día y Caja, `.stats.compact` en Clientes). Se
 ven igual que las del kit; no se rehicieron para no tocar su marcado. Una pantalla nueva usa las
 del kit.
+
+- **La muestra de colores** (`.palette-pick` con un `button.pal-sw[role=radio][data-v]` por
+  paleta, en `v15.css` y, más chica, en `phone.css`): una tarjetita por paleta que se ve sin leer.
+  Adentro, el fondo de la paleta, una tarjeta con dos rayas (el texto y el secundario), lo elegido
+  (una rayita) y la acción (la píldora con su relieve); abajo, el nombre. Muestra cada paleta en el
+  modo que está puesto (en oscuro, su versión oscura), con sus colores escritos en la pieza
+  (`--s-bg`, `--s-card`, `--s-border`, `--s-ink`, `--s-text`, `--s-pine`, `--s-act`), no con los de
+  la paleta puesta. La elegida lleva un anillo violeta y un tilde; al apuntar sube 2 px. Es un grupo
+  de opciones (`role="radiogroup"`): en la computadora, las flechas pasan de una a otra y Alt C
+  pasa a la siguiente. La usa Configuración, en el renglón «Colores».
 
 ### Movimiento
 
@@ -389,7 +421,7 @@ Se ve desde el panel «Estados» de cualquier pantalla («Avisos del marco», «
 La pestaña al borde derecho. No es parte del diseño: sirve para recorrer los estados sin
 servidor. Lo del marco: quién entró (Administrador o Vendedor), la conexión, el celular (el
 vínculo), **el vínculo en esta sesión** (ya se usó o no, para R4.6), los avisos del marco, el
-ambiente, **el modo** y **la paleta** (Actual, Arcilla, Acero o Bosque; ver «Las paletas en prueba»).
+ambiente, **el modo** y **la paleta** (Lavanda, Arcilla, Acero o Bosque; ver «Las paletas»).
 Cada pantalla suma los suyos debajo.
 
 ### Cómo se hace una pantalla nueva de la 1.5
@@ -639,6 +671,15 @@ ayuda y la ventana.
 - **Queda a la vista, corto:** lo que es un estado («El dispositivo pide no animar», «Tiene la huella
   de otra persona», «Vinculada el…», «La copia tiene más de 3 días», «No entra: faltan 120 MB»).
 - El aviso para instalar sigue en el celular (`?prompt=install`).
+- **«Colores» (04 · R11):** el primer renglón de «Esta computadora» / «Este celular», arriba de
+  todo porque es lo más visual (no hay otro renglón de apariencia: el modo está en el sol y la luna).
+  Cuatro muestras (Lavanda, Arcilla, Acero, Bosque); al tocar una, la aplicación cambia en el acto
+  con el fundido del modo y queda guardada en el dispositivo (`localStorage` «v15-palette»). Lo que
+  explica (que vale para todos en este dispositivo y que lo impreso no cambia) va en «?». En la
+  computadora, Alt C y las flechas; «Cerrar todas» pasó a Alt X, como en el diseño técnico (Alt D es «Animaciones»).
+- **«Así la tenés»** suma los colores después de la hora («Con movimiento · 14:30 · Lavanda · En el
+  navegador», R1.10). **«Volver a como viene»** deja también Lavanda y el modo como el dispositivo
+  (R1.11), y aparece si cualquiera de las dos cosas se cambió.
 
 #### Quién hizo qué (`audit-log`)
 

@@ -894,3 +894,40 @@ html[data-theme="dark"] { --on-soft: rgba(255, 255, 255, .1); }
 .theme-btn.sm .icon { width: 18px; height: 18px; }
 .page-head .side.r { flex: 0 1 auto; min-width: 96px; gap: 6px; }
 .ph-compact .theme-btn.sm { position: absolute; right: 8px; top: 6px; }
+
+/* =========================================================================
+   1.5 · LA MUESTRA DE COLORES (Configuración · «Colores»)
+   Cada opción es una tarjetita con los colores de su paleta, en el modo que esté puesto:
+   el fondo, una tarjeta con el texto y el secundario, lo elegido (la rayita) y la acción
+   (la píldora). Los valores son los de palette.css, theme-dark.css y palettes/<id>.css.
+   La misma pieza, más chica, en v15.css (la computadora).
+   ========================================================================= */
+.palette-pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; position: relative; }
+.pal-sw { display: grid; gap: 7px; padding: 0; border: 0; background: none; cursor: pointer; text-align: center; font: inherit; font-weight: 700; font-size: 13.5px; line-height: 17px; min-height: 44px; color: var(--text-2); border-radius: 14px; transition: transform var(--time-micro) var(--ease); }
+.pal-sw:hover { transform: translateY(-2px); color: var(--ink); }
+.pal-sw:active { transform: scale(.97); }
+.pal-sw:focus-visible { outline: 2px solid var(--pine); outline-offset: 3px; }
+.pal-sw.is-selected { color: var(--ink); font-weight: 800; }
+.pal-mini { position: relative; display: flex; align-items: flex-end; height: 58px; padding: 7px; border-radius: 14px; background: var(--s-bg); box-shadow: inset 0 0 0 1px var(--s-border); transition: box-shadow var(--time-micro) var(--ease); }
+.pal-sw.is-selected .pal-mini { box-shadow: 0 0 0 2px var(--pine), inset 0 0 0 1px var(--s-border); }
+.pal-card { flex: 1; display: grid; gap: 5px; padding: 6px 7px 7px; border-radius: 8px; background: var(--s-card); box-shadow: 0 0 0 1px var(--s-border), 0 1px 3px rgba(0, 0, 0, .08); }
+.pal-card i { display: block; height: 5px; border-radius: 3px; }
+.pal-card .l1 { width: 74%; background: var(--s-ink); }
+.pal-card .l2 { width: 48%; background: var(--s-text); }
+.pal-row { display: flex; justify-content: space-between; align-items: center; margin-top: 3px; }
+.pal-card .pal-sel { width: 16px; height: 7px; border-radius: 4px; background: var(--s-pine); }
+.pal-card .pal-act { width: 24px; height: 11px; border-radius: 6px; background: var(--s-act); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .14); }
+.pal-check { position: absolute; top: -7px; right: -7px; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--pine); color: var(--on-pine); box-shadow: 0 0 0 2px var(--surface); opacity: 0; transform: scale(.5); transition: opacity var(--time-micro) var(--ease), transform var(--time-micro) var(--ease); }
+.pal-check svg { width: 13px; height: 13px; stroke-width: 3; }
+.pal-sw.is-selected .pal-check { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .pal-sw, .pal-mini, .pal-check { transition: none; } .pal-sw:hover { transform: none; } }
+/* Los colores de cada paleta, en claro y en oscuro */
+.pal-sw[data-v="lavender"] { --s-bg: #F5F2FC; --s-card: #FFFFFF; --s-border: #E7E3EB; --s-ink: #280D5F; --s-text: #6E629F; --s-pine: #7645D9; --s-act: #1FC7D4; }
+.pal-sw[data-v="clay"] { --s-bg: #FBF5EE; --s-card: #FFFFFF; --s-border: #EDE3D9; --s-ink: #2E1B10; --s-text: #83614C; --s-pine: #1D6F8C; --s-act: #F47B20; }
+.pal-sw[data-v="steel"] { --s-bg: #F0F3F7; --s-card: #FFFFFF; --s-border: #E1E6ED; --s-ink: #13233A; --s-text: #56667D; --s-pine: #2D5BD8; --s-act: #FFC21A; }
+.pal-sw[data-v="forest"] { --s-bg: #F1F4EC; --s-card: #FFFFFF; --s-border: #E2E7DB; --s-ink: #1B2B1F; --s-text: #596B5C; --s-pine: #2E6B4A; --s-act: #8BC53F; }
+html[data-theme="dark"] .pal-sw[data-v="lavender"] { --s-bg: #08060B; --s-card: #27262C; --s-border: #383241; --s-ink: #F4EEFF; --s-text: #B8ADD2; --s-pine: #AB85FC; --s-act: #1FC7D4; }
+html[data-theme="dark"] .pal-sw[data-v="clay"] { --s-bg: #0C0907; --s-card: #2A2420; --s-border: #3D342E; --s-ink: #FBF1E8; --s-text: #CDB4A2; --s-pine: #55B6D6; --s-act: #F7892F; }
+html[data-theme="dark"] .pal-sw[data-v="steel"] { --s-bg: #07090D; --s-card: #1F242C; --s-border: #2F3642; --s-ink: #EEF3FA; --s-text: #A9B6C9; --s-pine: #7A9CFF; --s-act: #FFC21A; }
+html[data-theme="dark"] .pal-sw[data-v="forest"] { --s-bg: #070A08; --s-card: #222823; --s-border: #313931; --s-ink: #EEF5EC; --s-text: #ADBDAE; --s-pine: #6CC497; --s-act: #9AD14B; }
+html[data-theme="dark"] .pal-card { box-shadow: 0 0 0 1px var(--s-border); }

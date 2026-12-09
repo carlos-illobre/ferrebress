@@ -9,5 +9,5 @@
 .po-days.is-late { color: var(--error-text); }
 /* 1.5 */
 .po-stats { margin-bottom: 0; align-items: center; }
-.po-stats .po-late:not(.is-selected) { color: var(--error); }
+.po-stats .po-late:not(.is-selected) { color: var(--error-text); }
 .po-stats + .dp-chips { margin-top: 6px; }

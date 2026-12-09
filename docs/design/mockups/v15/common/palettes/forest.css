@@ -30,7 +30,7 @@ html[data-palette="forest"] {
   --surface: #FFFFFF; --surface-hover: #F8FAF5; --pressed: #EEF2E9;
   --border: #E2E7DB; --border-strong: #C9D4BE;
   /* Textos */
-  --ink: #1B2B1F; --text-2: #596B5C; --text-3: #788A7A; --on-dark: #FFFFFF;
+  --ink: #1B2B1F; --text-2: #596B5C; --text-3: #606E61; --on-dark: #FFFFFF;
   /* El secundario: lo elegido, los enlaces, dónde estoy */
   --pine: #2E6B4A; --pine-2: #245A3D; --pine-soft: #E3EFE6; --pine-text: #2A6345;
   /* La única acción fuerte */
@@ -79,7 +79,7 @@ html[data-palette="forest"][data-theme="dark"] {
   --surface: #222823; --surface-hover: #29302A; --pressed: #303830;
   --border: #313931; --border-strong: #4B584C;
   /* Textos */
-  --ink: #EEF5EC; --text-2: #ADBDAE; --text-3: #859686; --on-dark: #FFFFFF;
+  --ink: #EEF5EC; --text-2: #ADBDAE; --text-3: #8F9E90; --on-dark: #FFFFFF;
   /* El secundario: lo elegido, los enlaces, dónde estoy */
   --pine: #6CC497; --pine-2: #58B385; --pine-soft: #1E3A2B; --pine-text: #8FD9B1;
   /* La única acción fuerte */

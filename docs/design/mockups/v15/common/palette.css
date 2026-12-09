@@ -39,8 +39,8 @@
 
   /* Textos: violeta muy oscuro y lila apagado */
   --ink: #280D5F;
-  --text-2: #7A6EAA;
-  --text-3: #9187B8;
+  --text-2: #6E629F;          /* Lavanda va por defecto: 4,9:1 sobre el fondo, 5,4:1 sobre la tarjeta, 4,5:1 sobre un campo */
+  --text-3: #6E61A2;          /* 4,5:1 también sobre un campo (00 · R11.11): el tono del secundario; lo separa el tamaño */
   --on-dark: #FFFFFF;
 
   /* Violeta: lo secundario, los enlaces, dónde estoy, lo elegido, la marca del teclado.
@@ -54,11 +54,11 @@
   --action: #1FC7D4;
   --action-strong: #0098A1;
   --action-soft: #E5FBFD;
-  --action-text: #00828A;
+  --action-text: #00767E;
   --on-action: #280D5F; /* letra sobre turquesa: violeta oscuro, contraste 8:1 */
 
   /* Lo elegido en un interruptor (la pestaña, el segmento, el filtro): lila lleno con letra blanca */
-  --selected: #7A6EAA; --on-selected: #FFFFFF;
+  --selected: #6E629F; --on-selected: #FFFFFF;
   /* Lo que flota encima con letra clara (la tostada, el globo del menú minimizado) */
   --float: #280D5F; --on-float: #FFFFFF;
   /* Las rayas entre renglones de una lista o tabla */
@@ -76,10 +76,10 @@
   /* La serie «el año pasado» de los gráficos de Negocio y las flechas de Procesos */
   --series-prev: #CEC8BA; --flow-edge: #9AA09A;
   /* El QR de la entrada va siempre sobre blanco: su tinta y lo que se le encima, en los dos modos */
-  --qr-ink: #280D5F; --qr-accent: #7645D9; --qr-muted: #7A6EAA;
+  --qr-ink: #280D5F; --qr-accent: #7645D9; --qr-muted: #6E629F;
 
   /* Señales: menta, amarillo, rosa fuerte. Siempre con texto, nunca solo color */
-  --success: #31D0AA; --success-soft: #E4F9F3; --success-text: #0E8566;
+  --success: #31D0AA; --success-soft: #E4F9F3; --success-text: #0D795C;
   --urgent: #FFB237;  --urgent-soft: #FFF4DF;  --urgent-text: #9A5E00;
   --error: #ED4B9E;   --error-soft: #FDEAF3;   --error-text: #C0246F;
 
@@ -88,7 +88,7 @@
   --transfer: #2F7FE0; --transfer-soft: #E6F0FC;
   --card: #9A5CF0;     --card-soft: #F1E9FE;
   --account: #C0762A;  --account-soft: #FBEFE2;
-  --credit-balance: #0E8566; --credit-balance-soft: #E4F9F3;
+  --credit-balance: #0D795C; --credit-balance-soft: #E4F9F3;
 
   /* Letra: Kanit (redondeada) en títulos, números, botones y pestañas; Manrope en el texto corrido */
   --font-display: "Kanit", "Manrope", system-ui, sans-serif;
