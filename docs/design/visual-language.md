@@ -1,9 +1,10 @@
-# Lenguaje visual «Mostrador»
+# Lenguaje visual «Barrio»
 
 El lenguaje visual oficial de Ferrebress: la paleta, la letra, la forma, los íconos, las piezas, el
 movimiento y el marco que toma cualquier pantalla, en la computadora y en el celular. Es el de la
 maqueta final, la versión 1.5: el estilo de PancakeSwap llevado a una ferretería, minimalista,
-redondeado y amable. Es la guía que sigue el código. Solo cambia si Carlos elige otra cosa; en ese
+redondeado y amable. Se llama «Barrio» porque busca lo mismo que la ferretería de barrio: cercana,
+simple y sin vueltas. Es la guía que sigue el código. Solo cambia si Carlos elige otra cosa; en ese
 caso se cambia acá, en el mismo commit que explica por qué.
 
 Este documento dice las reglas y los valores que importan. Lo demás está en dos lugares, que mandan

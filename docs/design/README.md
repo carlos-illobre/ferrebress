@@ -5,7 +5,7 @@ tocar las reglas, que mandan sobre cualquier maqueta (constitución, principio I
 
 | Dónde | Qué tiene |
 |---|---|
-| [visual-language.md](visual-language.md) | El lenguaje visual «Mostrador»: la guía que sigue el código, con los valores de la maqueta final |
+| [visual-language.md](visual-language.md) | El lenguaje visual «Barrio»: la guía que sigue el código, con los valores de la maqueta final |
 | [mockups/v15/](mockups/v15/) | **La maqueta final:** la versión 1.5, la que eligió Carlos |
 | [common/brand/](common/brand/) | El logo de la marca, el mismo en todas las paletas y en las dos versiones del kit |
 | [index.html](index.html) | El visor: muestra cada pantalla funcionando, en la computadora y en el celular. Se publica en https://carlos-illobre.github.io/ferrebress/ con cada subida a `main` |
@@ -44,15 +44,17 @@ Todo lo demás de `mockups/` es consulta: no se modifica y no vale para programa
   las variantes del director de arte (`variant-<n>-<idea>/`), sus notas (`art-director-notes.md`),
   las finales del maquetador (`final/`, con su `changes.md`) y las `v2/` del proyecto anterior. El
   código que ya existe se hizo sobre ellas, y su diseño técnico las nombra; los pedidos de Carlos
-  sobre ellas están en el `screens.md` de cada capítulo.
+  sobre ellas están en el `screens.md` de cada capítulo. De esos pedidos, los de funcionamiento
+  (qué hay en la pantalla, dónde va y cómo se usa) siguen valiendo para la 1.5; los de aspecto
+  (medidas, colores, relieves) ceden ante ella.
 - **`common/`** (salvo `brand/`): el kit del lenguaje anterior (`common.css`, sus íconos, su letra,
   sus fotos y sus dos marcos), que usan esas carpetas. El de la 1.5 está en `mockups/v15/common/`.
 - **`mockups/v15/desktop/sign-in-landing/` y `phone/sign-in-landing/`**: la entrada como portada,
   que no se eligió.
 
-**Lo que la 1.5 no cubre y vale:** el manual. La 1.5 no lo maqueta (en Más dice «Pronto»), y su
-maqueta aprobada es [`mockups/manual/final/`](mockups/manual/final/), con su diseño técnico
-aprobado (`docs/technical/modules/manual.md`).
+**El manual:** la maqueta del manual en la 1.5 está en preparación. Hasta que Carlos la apruebe,
+la anterior, [`mockups/manual/final/`](mockups/manual/final/), con su diseño técnico
+(`docs/technical/modules/manual.md`), es la referencia de lo que tiene.
 
 ## Cómo se trabaja con las maquetas
 

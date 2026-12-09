@@ -4,7 +4,7 @@ Lo que cada persona elige para sí misma, en Más → Configuración, en dos eta
 en [rules.md](rules.md).
 
 **Estado:** las dos etapas programadas; Carlos las probó y andan, con su manual en el capítulo
-«Configuración». Los colores (R11), escritos y por aprobar.
+«Configuración». Los colores (R11), aprobados con la versión 1.5 de la maqueta.
 
 ## Cada regla en una línea
 
@@ -18,7 +18,7 @@ en [rules.md](rules.md).
 - **Colores:** cuatro paletas para elegir por su muestra (Lavanda, de arranque; Arcilla, Acero y
   Bosque); cambian solo los colores, con el fundido del modo y en el acto sin animaciones; son del
   dispositivo y no de la persona, como el modo: valen para todos en él y no se espejan; cada una con
-  su claro y su oscuro, elegidos aparte (R11). Por aprobar.
+  su claro y su oscuro, elegidos aparte (R11).
 - **El formato de la hora:** «24 horas» (de arranque) o «a. m./p. m.», con un ejemplo cada una; no hay
   «Como el sistema», porque el navegador no lo deja saber; la fecha no se elige (R3).
 - **Instalar:** solo donde el navegador sabe; «Ya está instalada» si se abrió en el navegador; los
@@ -40,7 +40,3 @@ en [rules.md](rules.md).
 - **El nombre del dispositivo:** del dispositivo, lo pone cualquiera que lo use, hasta 30 letras; se ve en
   todos lados y queda en Quién hizo qué (R9). Sin conexión, «Lo tuyo» gris (R10).
 - **Afuera:** el modo claro u oscuro (va con el sol y la luna, 00 · R11), el vínculo (va solo en su indicador, 03) y los decimales (salen del redondeo de Administración, 06).
-
-## Lo que falta decidir
-
-- Aprobar los colores (R11). Su maqueta, con el renglón «Colores» y la muestra de las cuatro paletas, es la de la versión 1.5.

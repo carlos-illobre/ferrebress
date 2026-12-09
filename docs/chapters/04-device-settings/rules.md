@@ -5,7 +5,7 @@ del dispositivo** (R1 a R5, y los colores, R11) y **b. Lo mío** (R6 a R10): mis
 huella, mis sesiones en otros dispositivos, cortar mi propio celular perdido y el nombre del
 dispositivo. Lo que un Administrador fija para todos está en Administración (capítulo 06).
 
-**Estado:** etapa a, aprobada; etapa b, aprobada; los colores (R11), escritos y por aprobar.
+**Estado:** etapa a, aprobada; etapa b, aprobada; los colores (R11), aprobados.
 
 **Lo que no está acá, y por qué:**
 
