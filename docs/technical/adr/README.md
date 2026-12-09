@@ -31,4 +31,4 @@ Cada tecnología elegida tiene su ADR, con las opciones, los pros, los contras y
 | [ADR-021](ADR-021-reading-price-lists.md) | Leer las listas de precios: SheetJS para abrir, lectores encerrados en QuickJS | Aceptado |
 | [ADR-022](ADR-022-catalog-search.md) | Buscar en el catálogo con un índice en la memoria del servidor | Aceptado |
 | [ADR-023](ADR-023-product-photos.md) | Las fotos se achican en el servidor, con sharp en un proceso aparte | Aceptado |
-| [ADR-024](ADR-024-one-installation-per-store-and-extensions.md) | Una instalación por ferretería, y las extensiones adentro de cada versión | Aceptado |
+| [ADR-024](ADR-024-one-installation-per-store-and-extensions.md) | Una instalación por ferretería, y las extensiones bajadas de un catálogo | Aceptado |

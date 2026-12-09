@@ -332,6 +332,10 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Rol fijo | Uno de los roles que trae el núcleo y que, sin «Usuarios completo», no se cambian: Superadministrador, Administrador y Vendedor | `fixedRole` |
 | Vendedor | El rol fijo de quien atiende: vende (también en cuenta corriente), ve las ventas del día, registra devoluciones, cobra cuentas corrientes, mueve el dinero de la caja y la cierra; no anula ventas | `seller` |
 | Datos de una extensión | Lo que guardó una extensión, que se conserva al desinstalarla y se borra aparte | `extensionData` |
+| Catálogo de Ferrebress | El servicio de Ferrebress en la nube del que cada instalación baja las extensiones | `extensionCatalog` |
+| Paquete (de una extensión) | Una versión de una extensión, firmada por Ferrebress, con su código, sus pantallas y los cambios de su base | `extensionPackage` |
+| Para vos / Para toda la ferretería | Para quién es una extensión: la instala cada persona solo para sí, o vale para todos | `personal` / `storeWide` |
+| Pedido de una extensión | Lo que manda quien no puede instalar una extensión «Para toda la ferretería», para que la instale el administrador | `extensionRequest` |
 | Precio de la extensión | Lo que cuesta instalarla; hoy todas son gratis | `extensionPrice` |
 | Conectar una IA (MCP) | Que una IA de afuera use las funciones de Ferrebress como la persona que la conectó, por el protocolo MCP | `mcp` |
 | Conexión de una IA | La autorización que una persona le da a una IA para usar Ferrebress en su nombre, que se puede cortar | `aiConnection` |

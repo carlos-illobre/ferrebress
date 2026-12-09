@@ -1,6 +1,7 @@
 # 18 · Tienda de extensiones: reglas
 
-Donde se ven las extensiones de Ferrebress y se instalan o se desinstalan en esta ferretería. El
+Donde se ven las extensiones de Ferrebress y se bajan e instalan, o se desinstalan, en esta
+ferretería, para toda la ferretería o solo para quien la instala. El
 resumen está en [summary.md](summary.md); las pantallas, en [screens.md](screens.md).
 
 **El núcleo** es lo que no puede faltar: lo tiene toda instalación y no se desinstala. **Las
@@ -12,42 +13,61 @@ capítulo.
 
 - **R1.1** **La tienda es del núcleo:** sin ella no se suma ninguna extensión. El núcleo no aparece en
   la tienda y no se desinstala.
-- **R1.2** **Más → Extensiones** (00 · R1.2), solo para quien tiene **«Instalar extensiones»**, del
-  grupo Extensiones (02 · R7.1). Al instalar el sistema lo tienen el Administrador y el
-  Superadministrador; Vendedor, no (02 · R8.2). Quien no lo tiene no ve la opción: por la dirección,
-  ve «Sin permiso» (02 · R7.7).
+- **R1.2** **Más → Extensiones** (00 · R12.3) lo ve **toda persona que entró.** Qué puede hacer cada
+  una depende de para quién es la extensión (R11): las **«Para vos»** las instala y las desinstala
+  cualquiera, solo para sí; las **«Para toda la ferretería»** necesitan **«Instalar extensiones»**,
+  del grupo Extensiones (02 · R7.1), que al instalar el sistema tienen el Administrador y el
+  Superadministrador, y Vendedor no (02 · R8.2). Quien no lo tiene ve esas extensiones con
+  «Pedírsela al administrador» (R12) en vez de «Instalar».
 - **R1.3** **En el celular y en la computadora,** con las mismas reglas (00 · R1.5). Todo necesita
   conexión: sin ella, la tienda se ve gris con «Sin conexión» y vuelve sola al volver la conexión
-  (00 · R4.4).
+  (00 · R4.4). Si el que no contesta es el catálogo de Ferrebress (R7.1), la tienda dice «La tienda
+  de Ferrebress no contesta; lo instalado sigue andando» y no se puede instalar; desinstalar, sí.
 - **R1.4** **Cada ambiente tiene sus extensiones:** lo instalado en pruebas no pasa a producción, ni
   al revés.
 
 ## 2. Qué se ve
 
 - **R2.1** **La lista** muestra todas las extensiones de Ferrebress (R7.2), instaladas y sin instalar,
-  cada una con su ícono, su nombre, su descripción corta, su precio y si está instalada.
+  cada una con su ícono, su nombre, su descripción corta, su precio, para quién es («Para vos» o
+  «Para toda la ferretería», R11) y si está instalada. Solo están las que andan con la versión de
+  Ferrebress de esta instalación (R7.4).
 - **R2.2** **La ficha de una extensión** muestra además su descripción larga; qué agrega (sus
   pantallas, sus permisos y sus ajustes); qué necesita (otras extensiones, internet, la IA); y
-  capturas de lo que agrega. Tiene «Instalar» o «Desinstalar», según esté.
+  capturas de lo que agrega; cuánto pesa la descarga. Tiene «Instalar» o «Desinstalar», según esté,
+  o «Pedírsela al administrador» (R1.2).
 - **R2.3** **El precio** se ve en la lista y en la ficha. Hoy todas dicen «Gratis» (R8.1).
 
 ## 3. Instalar
 
-- **R3.1** **«Instalar»,** en la ficha, sin confirmación: instalar se deshace desinstalando.
+- **R3.1** **«Instalar»,** en la ficha, sin confirmación: instalar se deshace desinstalando. Si la
+  extensión trae algo que corre en el servidor y su código todavía no está ahí (R4.7), antes avisa
+  «Se reinicia el servidor unos segundos; lo que se está haciendo no se pierde» con «Instalar» y
+  «Cancelar»: es la única vez que pregunta.
 - **R3.2** **Si necesita otras extensiones que no están instaladas,** antes dice cuáles y las instala
   todas juntas con «Instalar las N» («Instalar las 2»). Se instalan todas o ninguna.
-- **R3.3** **Al instalarla,** sus permisos se les suman al Administrador y al Superadministrador
+- **R3.3** **Al instalar una «Para toda la ferretería»,** sus permisos se les suman al Administrador y al Superadministrador
   (02 · R7.4); a Vendedor, no (02 · R8.3). Sus pantallas propias llegan con ella; sus números del
   negocio se ven y se cambian con «Administración completa» y, sin ella, valen con su valor de
   arranque (06 · R23.7). Sus tipos de anomalía empiezan a contar desde ese momento.
 - **R3.4** **Lo instalado se ve en todos los dispositivos** con su próximo pedido al servidor, sin
-  recargar la aplicación ni avisar (00 · R12.6).
+  recargar la aplicación ni avisar (00 · R12.6): en los de todos, si es «Para toda la ferretería»; en
+  los de quien la instaló, si es «Para vos». Las pantallas de una extensión las baja cada dispositivo
+  la primera vez que se abren; con «Sin conexión» (15) instalada, quedan guardadas para usarlas sin
+  conexión.
 - **R3.5** **Volver a instalar una extensión** la deja como estaba al desinstalarla, con sus datos
   (R4.5), salvo que se hayan borrado (R4.6).
+- **R3.6** **Al instalar se baja del catálogo de Ferrebress** (R7.1): la ficha muestra «Descargando…»
+  con su avance, después «Instalando…». El servidor verifica que el paquete esté firmado por
+  Ferrebress y entero, que ande con su versión y que estén las extensiones que necesita; crea sus
+  tablas y la engancha. Si algo falla, queda como estaba, sin nada a medias, y dice «No se pudo
+  instalar <extensión>» con «Probar de nuevo». Mientras se instala, las otras personas siguen
+  trabajando; si hace falta reiniciar (R3.1), ven «Reconectando…» unos segundos (00 · R4).
 
 ## 4. Desinstalar
 
-- **R4.1** **«Desinstalar»,** en la ficha, con una confirmación que dice qué deja de verse (sus
+- **R4.1** **«Desinstalar»,** en la ficha (una «Para toda la ferretería», con «Instalar extensiones»;
+  una «Para vos», quien la tiene, solo para sí), con una confirmación que dice qué deja de verse (sus
   pantallas, sus permisos y sus ajustes) y que sus datos se guardan.
 - **R4.2** **No se desinstala una extensión que otra instalada necesita:** dice cuál, para
   desinstalar primero esa.
@@ -62,6 +82,9 @@ capítulo.
 - **R4.6** **Borrar los datos de una extensión** lo hace solo el Superadministrador, aparte, solo con la
   extensión desinstalada, desde su ficha, con «Borrar sus datos» y una confirmación que dice qué se borra y que no se
   recupera. Quién hizo qué no se borra nunca (05 · R7.2).
+- **R4.7** **Cuando nadie la tiene instalada,** su código se borra del servidor: volver a instalarla
+  la baja de nuevo (R3.6). Si trae algo que corre en el servidor, desinstalarla también lo reinicia
+  unos segundos, con el mismo aviso de R3.1.
 
 ## 5. Dos personas a la vez
 
@@ -79,11 +102,10 @@ capítulo.
 
 ## 7. Las extensiones de Ferrebress
 
-- **R7.1** **Solo extensiones propias de Ferrebress,** que vienen con cada versión: la tienda las
-  instala y las desinstala, y no se sube ni se baja ninguna de otro lado. Una extensión nueva aparece
-  en la tienda, sin instalar, con la versión nueva de Ferrebress (00 · R5); una instalada se pone al
-  día sola con cada versión. Las de terceros y las que arme una IA no están: quedan para más
-  adelante.
+- **R7.1** **Solo extensiones propias de Ferrebress,** que se bajan del **catálogo de Ferrebress**: un
+  servicio de Ferrebress en la nube que guarda cada extensión como un paquete firmado. El servidor de
+  la ferretería trae solo el núcleo y lo que se instaló. No se sube ni se baja ninguna de otro lado.
+  Las de terceros y las que arme una IA no están: quedan para más adelante.
 - **R7.2** **Las extensiones:**
 
   | Extensión | Qué agrega | Necesita |
@@ -107,6 +129,15 @@ capítulo.
 - **R7.3** **Cada extensión depende solo del núcleo** y de las que dice que necesita (R7.2). Una
   parte de una extensión puede pedir además otra, sin necesitarla para lo demás: buscar con una foto,
   de «Duplicados e historia», está solo con «IA» instalada (07 · R17.3).
+- **R7.4** **Van en tren con Ferrebress:** cada versión de Ferrebress se publica con su juego de
+  extensiones, con el mismo número. La tienda muestra solo las de la versión de esta instalación; una
+  extensión nueva aparece, sin instalar, con la versión nueva de Ferrebress (00 · R5). Un arreglo de
+  una extensión llega con la próxima versión.
+- **R7.5** **Lo instalado se pone al día solo,** a la «Hora de actualizar» (06 · R23.10): el servidor
+  baja el núcleo nuevo y la misma versión de cada extensión instalada, y si algo no contesta bien
+  vuelve todo junto a lo anterior.
+- **R7.6** **Corren adentro del servidor de la ferretería,** junto al núcleo, porque son de
+  Ferrebress; ninguna se sale de lo que su ficha dice que agrega.
 
 ## 8. El precio
 
@@ -124,9 +155,34 @@ capítulo.
 - **R10.1** **El servidor controla el permiso en cada pedido** de la tienda, no solo la aplicación.
 - **R10.2** **Lo de una extensión que no está instalada no responde,** para nadie: el servidor lo
   trata como si no existiera, también para una IA conectada (19).
-- **R10.3** **No se puede subir código** a la tienda: solo se prenden y se apagan las extensiones que
-  vienen con la versión (R7.1).
+- **R10.3** **No se puede subir código** a la tienda: solo se instalan paquetes del catálogo de
+  Ferrebress firmados por Ferrebress (R7.1). Uno sin firma, con otra firma o dañado no se instala, y
+  queda anotado el intento.
 - **R10.4** **Una IA conectada no instala ni desinstala extensiones** (19 · R6.2).
+
+## 11. Para vos o para toda la ferretería
+
+- **R11.1** **Cada extensión dice para quién es.** **«Para vos»:** la instala cualquier persona, solo
+  para ella, en todos sus dispositivos; no toca datos de los demás ni trae permisos. Son
+  «Configuración completa» (04 · R12.3) y «Espejo» (03 · R11.2). **«Para toda la ferretería»:** las
+  demás; cambian lo que ven todos y necesitan «Instalar extensiones».
+- **R11.2** **Una «Para vos» instalada** se ve en la lista como «Instalada para vos»; quien no la
+  tiene la ve sin instalar, aunque otros la tengan. Una «Para toda la ferretería» se ve igual para
+  todos.
+- **R11.3** **Quien da de baja a una persona** no le toca sus «Para vos»: vuelven si vuelve (02 · R4).
+
+## 12. Pedírsela al administrador
+
+- **R12.1** **Quien no tiene «Instalar extensiones»** ve en la ficha de una «Para toda la ferretería»
+  «Pedírsela al administrador», con un renglón opcional para decir para qué. Después la ficha dice
+  «Pedida».
+- **R12.2** **Quienes tienen «Instalar extensiones»** ven en Más → Extensiones el número de pedidos
+  sin contestar y, arriba de la lista, cada extensión pedida con quiénes la pidieron, cuándo y para
+  qué, con «Instalar» (R3) y «Ahora no». Varios pedidos de la misma extensión son un solo renglón.
+- **R12.3** **Al contestar,** quien la pidió ve en la ficha «Instalada» o «El administrador dijo que
+  no por ahora», y puede volver a pedirla. Una extensión que se instala por otro camino deja sus
+  pedidos contestados.
+- **R12.4** **Se anotan** pedir, instalar por un pedido y «Ahora no», con quién y cuándo (05).
 
 ## Escenarios
 
@@ -134,8 +190,8 @@ capítulo.
 
 - **E01** **Dado** una persona con el rol Administrador, **cuando** abre Más, **entonces** ve
   «Extensiones» y la tienda.
-- **E02** **Dado** una persona con solo el rol Vendedor, **cuando** abre Más, **entonces** no ve
-  «Extensiones»; **y cuando** la abre por la dirección, **entonces** ve «Sin permiso».
+- **E02** **Dado** una persona con solo el rol Vendedor, **cuando** abre Más → Extensiones,
+  **entonces** ve la tienda: «Espejo» con «Instalar» y «Conteos» con «Pedírsela al administrador».
 - **E03** **Dado** la tienda abierta, **cuando** se corta la conexión, **entonces** se ve gris con
   «Sin conexión» y no se puede instalar ni desinstalar; vuelve sola al volver la conexión.
 - **E04** **Dado** «Conteos» instalada en pruebas, **cuando** se abre la tienda en producción,
@@ -200,6 +256,36 @@ capítulo.
   hizo qué, **entonces** están las dos cosas, con quién y cuándo.
 - **E25** **Dado** «Procesos» sin instalar, **cuando** llega al servidor un pedido de los procesos,
   **entonces** lo contesta como si no existiera, también para un Superadministrador.
+- **E31** **Dado** «Conteos» sin instalar y sin su código en el servidor, **cuando** se toca
+  «Instalar», **entonces** avisa que el servidor se reinicia unos segundos; al confirmar, la ficha
+  muestra «Descargando…» y «Instalando…», y las otras personas ven «Reconectando…» unos segundos.
+- **E32** **Dado** una descarga cortada a la mitad, **cuando** termina, **entonces** «Conteos» no
+  quedó instalada ni a medias y la ficha dice «No se pudo instalar Conteos» con «Probar de nuevo».
+- **E33** **Dado** un paquete que no está firmado por Ferrebress, **cuando** el servidor lo baja,
+  **entonces** no lo instala y queda anotado el intento.
+- **E34** **Dado** el catálogo de Ferrebress sin contestar, **cuando** se abre la tienda, **entonces**
+  dice «La tienda de Ferrebress no contesta; lo instalado sigue andando», sin «Instalar», y todo lo
+  instalado anda.
+- **E35** **Dado** una instalación en la versión 3 de Ferrebress, **cuando** se abre la tienda,
+  **entonces** solo están las extensiones de la versión 3; **y cuando** se actualiza a la 4 a la
+  «Hora de actualizar», **entonces** lo instalado pasa a su versión 4, y si algo no contesta bien,
+  todo vuelve a la 3.
+- **E36** **Dado** «Procesos» instalada, **cuando** se desinstala, **entonces** su código se borra del
+  servidor y sus dibujos se guardan; al reinstalarla se baja de nuevo y los dibujos están.
+- **E37** **Dado** un Vendedor, **cuando** instala «Configuración completa», **entonces** él elige sus
+  colores en todos sus dispositivos y los demás siguen sin la extensión.
+- **E38** **Dado** «Espejo» instalada por Ana, **cuando** Luis abre la tienda, **entonces** ve «Espejo»
+  sin instalar.
+- **E39** **Dado** un Vendedor, **cuando** toca «Pedírsela al administrador» en «Conteos» y escribe
+  «para el inventario de fin de mes», **entonces** la ficha dice «Pedida» y los Administradores ven
+  en Más → Extensiones el número 1 y el pedido arriba de la lista, con quién, cuándo y para qué.
+- **E40** **Dado** dos personas que pidieron «Conteos», **cuando** un Administrador abre la tienda,
+  **entonces** ve un solo renglón con las dos; **y cuando** toca «Instalar», **entonces** a las dos
+  les dice «Instalada».
+- **E41** **Dado** un pedido de «Procesos», **cuando** un Administrador toca «Ahora no»,
+  **entonces** quien la pidió ve «El administrador dijo que no por ahora» y puede volver a pedirla.
+- **E42** **Dado** un Vendedor, **cuando** manda al servidor el pedido de instalar «Conteos»,
+  **entonces** se rechaza y queda anotado el intento.
 - **E26** **Dado** una persona sin «Instalar extensiones», **cuando** manda al servidor el pedido de
   instalar una extensión, **entonces** se rechaza y queda anotado el intento.
 - **E27** **Dado** la tienda, **cuando** se quiere subir un archivo para instalar algo, **entonces**

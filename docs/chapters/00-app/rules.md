@@ -397,7 +397,7 @@ pantalla.
 
 - **R12.1** **Este capítulo es del núcleo:** entero: el marco, el menú, el teclado, los textos, la conexión, la versión nueva, el manual, las esperas, los formatos y «Algo salió mal» valen en toda instalación (18 · R1.1).
 - **R12.2** **Lo que trae una extensión que no está instalada no aparece:** en el menú, en Más, en las pestañas ni dentro de las pantallas, para nadie: sin hueco, sin «Pronto» y sin «Instalá…». «Pronto» (R1.3) queda solo para lo que todavía no existe. Las pestañas y las opciones de R1.2 que da una extensión se ven solo con ella instalada; las demás conservan su orden (18 · R6).
-- **R12.3** **Más → Extensiones:** es la tienda de extensiones (capítulo 18), para quien tiene «Instalar extensiones»; va después de Administración y antes del Manual.
+- **R12.3** **Más → Extensiones:** es la tienda de extensiones (capítulo 18), para todos; quien tiene «Instalar extensiones» ve ahí el número de pedidos sin contestar (18 · R12.2); va después de Administración y antes del Manual.
 - **R12.4** **Sin la extensión «Mejoras y errores» (12):** «Algo salió mal» muestra qué pasó, el código del error y la hora, con un solo botón, «Seguir»: el error se manda como un error sin aviso (12 · R5.1), sin captura ni pasos. El menú de la persona no tiene «Avisar» (R1.10). Los errores sin aviso se guardan igual y se ven en «Errores sin aviso» cuando la extensión se instala.
 - **R12.5** **Sin la extensión «Sin conexión» (15):** ningún dispositivo guarda nada del negocio: al cortarse internet, lo que necesita conexión se pone gris con «Sin conexión» (R4.4) y lo que se estaba armando (una venta, un pedido) sigue en la pantalla, sin guardarse en el dispositivo, hasta que vuelve la conexión o se cierra la aplicación. La luz de conexión no tiene lo pendiente (R4.1).
 - **R12.6** **Instalar o desinstalar una extensión se ve en todos los dispositivos:** con su próximo pedido al servidor, sin recargar la aplicación (18 · R3.4).
@@ -719,5 +719,5 @@ pantalla.
 - **E93** **Dado** «Mejoras y errores» sin instalar, **cuando** algo sale mal, **entonces** se ve qué pasó, el código y la hora con «Seguir», sin «Avisar y seguir»; el error llega como un error sin aviso, sin decir quién fue, y el menú de la persona no tiene «Avisar».
 - **E94** **Dado** «Mejoras y errores» sin instalar y tres errores sin aviso guardados, **cuando** se instala, **entonces** los tres están en «Errores sin aviso».
 - **E95** **Dado** «Sin conexión» sin instalar y una venta a medio armar en la computadora, **cuando** se corta internet, **entonces** se ve gris con «Sin conexión», la venta sigue en la pantalla y no se guarda nada en el dispositivo; al volver la conexión se sigue con la misma venta.
-- **E96** **Dado** una persona sin «Instalar extensiones», **cuando** abre Más, **entonces** no ve «Extensiones».
+- **E96** **Dado** una persona sin «Instalar extensiones», **cuando** abre Más, **entonces** ve «Extensiones», sin número de pedidos.
 - **E97** **Dado** el celular abierto en Depósito, **cuando** alguien instala «Conteos» desde la computadora, **entonces** con el próximo pedido del celular aparece la pestaña Conteos, sin recargar.

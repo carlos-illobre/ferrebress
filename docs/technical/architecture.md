@@ -43,8 +43,8 @@ Cada ferretería tiene su propio servidor, en la nube, a nombre de ella: sus con
 auditoría y sus archivos. Nada se comparte entre ferreterías y los datos no dicen de qué ferretería
 son. Todas corren la misma imagen, que se actualiza sola fuera del horario del local, con vuelta
 atrás; un control central sabe que cada una está viva y con qué versión, y las copias son
-automáticas. Las extensiones (capítulo 18) vienen adentro de cada versión: la tienda las prende y las
-apaga en cada instalación, y lo apagado no responde. El porqué, la licencia y cómo se prueba, en
+automáticas. Las extensiones (capítulo 18) se bajan del catálogo de Ferrebress como
+paquetes firmados, en tren con cada versión: cada servidor tiene solo el núcleo y lo que instaló. El porqué, la licencia y cómo se prueba, en
 ADR-024.
 
 ## El código

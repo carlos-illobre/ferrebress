@@ -239,7 +239,7 @@ repite: lleva acá (02 · R5.1).
 
 - **R12.1** **Del núcleo, la versión simplificada:** Más → Configuración con «Instalar en este dispositivo» (R4) y lo mío: mis celulares con huella (R6), mis sesiones, con «Cerrar» y «Cerrar todas» (R7), y «Se me perdió» (R8), que al cortar dice en una línea qué cortó, sin el recibo. Cerrar las sesiones a distancia es del núcleo porque es seguridad (constitución, VIII).
 - **R12.2** **Sin la extensión «Configuración completa»:** todo dispositivo tiene los colores Lavanda, con el modo claro u oscuro (00 · R11); las animaciones prendidas, salvo que el sistema pida no animar (R2.3); la hora en 24 horas (R3); y como nombre, el que arma el sistema con su navegador y su sistema («Chrome en Windows», R9).
-- **R12.3** **La extensión «Configuración completa»:** los colores (R11), las animaciones (R2), el formato de la hora (R3), el nombre del dispositivo (R9), «Así la tenés» y «Volver a como viene» (R1.11) y el recibo de lo cortado (R8).
+- **R12.3** **La extensión «Configuración completa»,** «Para vos», que instala cada persona solo para sí (18 · R11): los colores (R11), las animaciones (R2), el formato de la hora (R3), el nombre del dispositivo (R9), «Así la tenés» y «Volver a como viene» (R1.11) y el recibo de lo cortado (R8).
 - **R12.4** **«Trabajar sin conexión» (R5):** está solo con la extensión «Sin conexión» (15).
 - **R12.5** **Al desinstalar «Configuración completa»:** cada dispositivo pasa a lo de R12.2 en su próximo pedido; lo que había elegido cada uno queda guardado y vuelve al instalarla de nuevo (18 · R4.5).
 

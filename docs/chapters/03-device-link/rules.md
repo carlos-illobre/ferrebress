@@ -297,7 +297,7 @@ quita, el resto sigue andando igual.
 ## 11. El núcleo y las extensiones
 
 - **R11.1** **Del núcleo:** vincular, cuánto dura, la conexión entre los dos, el indicador, desconectar y desvincular, el mecanismo de conexión, lo que queda anotado, el lector de códigos (R9) y las fotos para la computadora (R10) (R1 a R5, R7 a R10).
-- **R11.2** **El espejo (R6) es la extensión «Espejo»:** sin ella, vinculados, cada dispositivo muestra su propia pantalla: el vínculo sirve para que la cámara del celular lea códigos y saque fotos para la computadora, y el indicador no ofrece el espejo. Con la extensión instalada, vale R6.
+- **R11.2** **El espejo (R6) es la extensión «Espejo»,** «Para vos», que instala cada persona solo para sí (18 · R11): sin ella, vinculados, cada dispositivo muestra su propia pantalla: el vínculo sirve para que la cámara del celular lea códigos y saque fotos para la computadora, y el indicador no ofrece el espejo. Con la extensión instalada, vale R6.
 - **R11.3** **Al desinstalar «Espejo»:** los vínculos siguen y los dos dispositivos dejan de mostrar la misma pantalla en su próximo pedido: cada uno se queda en la que tenía.
 
 ## Escenarios
