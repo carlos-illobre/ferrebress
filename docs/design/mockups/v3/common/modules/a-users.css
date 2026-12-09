@@ -1,0 +1,160 @@
+/* users · El tarjetero del reloj de fichar, la tarjeta grande y los llaveros de una persona */
+.a-users { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+.au-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex: none; }
+.au-acts { display: flex; align-items: center; gap: 14px; padding-bottom: 8px; }
+
+/* La caja roja de emergencia: «Se perdió un celular» */
+.au-alarm { position: relative; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 14px 6px 8px; border: 0; border-radius: 8px; text-align: left; color: #fff;
+  background: linear-gradient(180deg, #d9503a, var(--red)); box-shadow: inset 0 0 0 3px #a32e18, 0 3px 0 var(--red-2), 0 6px 10px rgba(80,20,5,.3); transition: transform .1s; }
+.au-alarm .glass { position: absolute; inset: 6px 6px 6px 6px; border-radius: 4px; background: linear-gradient(135deg, rgba(255,255,255,.28), rgba(255,255,255,.05) 45%, rgba(255,255,255,.18) 46%, transparent 60%); pointer-events: none; }
+.au-alarm-ico { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--red-2); box-shadow: inset 0 -2px 0 rgba(0,0,0,.2); }
+.au-alarm b { display: block; font-size: 15px; }
+.au-alarm small { display: block; font-size: 12px; opacity: .9; }
+.au-alarm:hover { transform: translateY(-1px); }
+.au-alarm:active { transform: translateY(2px); box-shadow: inset 0 0 0 3px #a32e18, 0 0 0 var(--red-2); }
+
+.au-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 22px; }
+.au-rack-col { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.au-find { display: flex; flex-direction: column; gap: 8px; }
+.au-find .field { min-height: 46px; }
+.au-rolefilter { display: flex; gap: 2px; flex-wrap: wrap; }
+.au-rf .a-rtag b { font-size: 11px; padding: 1px 6px 1px 7px; }
+.au-rf { border: 0; background: transparent; padding: 4px 6px; border-radius: 8px; opacity: .72; transition: transform .15s, opacity .15s; }
+.au-rf:hover { opacity: 1; transform: rotate(-3deg); }
+.au-rf[aria-pressed="true"] { opacity: 1; background: #fff3c4; box-shadow: 0 0 0 2px var(--yellow); transform: rotate(-3deg); }
+
+/* El tarjetero: una caja de metal con ranuras; cada tarjeta asoma de su ranura */
+.au-rack { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 0; padding: 10px 14px 10px 10px; border-radius: 6px;
+  background: linear-gradient(90deg, #8b949b, #a9b0b6 8%, #a9b0b6 92%, #8b949b); box-shadow: inset 0 0 0 3px #6d757c, inset 0 4px 10px rgba(0,0,0,.3), 0 4px 10px rgba(0,0,0,.25); }
+.au-tc { position: relative; display: grid; grid-template-columns: 28px minmax(0, 1.1fr) minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 62px; padding: 8px 14px 8px 18px; margin: 0 0 6px;
+  border: 0; border-radius: 2px 6px 6px 2px; background: var(--paper); text-align: left; color: var(--ink);
+  background-image: repeating-linear-gradient(0deg, transparent 0 15px, rgba(60,90,160,.08) 15px 16px);
+  box-shadow: 0 2px 0 rgba(0,0,0,.18), 0 4px 6px rgba(0,0,0,.18), -6px 0 0 #6d757c; transition: transform .22s var(--ease), box-shadow .22s; animation: rise .3s var(--d, 0ms) var(--ease) both; }
+.au-tc::after { content: ""; position: absolute; left: -6px; right: 0; bottom: -6px; height: 6px; background: linear-gradient(180deg, rgba(0,0,0,.25), transparent); }
+.au-tc-band { position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--tone); border-radius: 2px 0 0 2px; }
+.au-tc:hover { transform: translateX(8px); }
+.au-tc.is-out { transform: translateX(22px) rotate(-.4deg); box-shadow: 0 0 0 3px var(--yellow), 0 8px 14px rgba(0,0,0,.25); z-index: 2; }
+.au-tc.off { opacity: .62; filter: grayscale(.7); background: #efe8db; }
+.au-tc-who b { display: block; font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.au-tc-who small { display: block; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.au-tc-roles { display: flex; gap: 6px; flex-wrap: wrap; }
+.au-tc-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.au-tc-right small { font: 700 11.5px var(--f-print); color: var(--ink-2); }
+.au-vos { display: inline-block; padding: 1px 7px; border-radius: 3px; background: var(--enamel); color: #fff; font: 700 11px var(--f-print); vertical-align: 2px; letter-spacing: .04em; }
+/* El sello del reloj: tinta violeta, un poco torcida */
+.au-punch { display: inline-block; padding: 1px 6px; border: 1.5px solid #6a3f9e; border-radius: 3px; color: #6a3f9e; font: 700 11.5px var(--f-print); transform: rotate(-2deg); opacity: .9; white-space: nowrap; }
+.au-punch.never { color: var(--ink-3); border-color: var(--ink-3); }
+
+/* La caja de cartón de las dadas de baja */
+.au-archive { flex: none; max-height: 150px; overflow: auto; padding: 8px 12px 4px; border-radius: 4px; background-color: var(--kraft);
+  background-image: repeating-linear-gradient(87deg, rgba(120,80,30,.08) 0 1px, transparent 1px 5px), linear-gradient(180deg, #dbb685, #c89c66); box-shadow: inset 0 3px 8px rgba(80,50,10,.35); }
+.au-archive:empty { display: none; }
+.au-box-lbl { font-size: 18px; color: #5e3a1c; margin: -2px 0 6px; }
+.au-archive .au-tc { box-shadow: 0 2px 3px rgba(0,0,0,.2); }
+
+/* La tarjeta grande, sacada del tarjetero */
+.au-card-col { min-height: 0; display: flex; flex-direction: column; }
+.au-bigcard { height: 100%; }
+.au-bigcard > .flip-inner, .au-bigcard .face.front { height: 100%; }
+.au-bigcard .face.front { overflow: auto; }
+.au-bigcard.anim-pull { animation: slide-in-r .32s var(--ease); }
+.au-big { padding: 18px 20px 16px; display: flex; flex-direction: column; gap: 14px; }
+.au-big-top { position: relative; display: flex; gap: 16px; align-items: flex-start; padding-right: 40px; }
+.au-hang { transform-origin: 50% 0; animation: swing 2.2s ease-in-out infinite alternate; }
+.au-id h2 { margin: 2px 0 4px; font-size: 30px; line-height: 1.05; }
+.au-mail { display: flex; gap: 6px; align-items: center; color: var(--ink-2); font-size: 14px; margin-bottom: 8px; word-break: break-all; }
+.au-id .a-seal { margin-left: 8px; }
+.au-ren { position: absolute; right: 26px; top: 0; }
+.au-sec { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 700 12px var(--f-print); text-transform: uppercase; letter-spacing: .07em; color: var(--ink-2); margin: 2px 0 6px; }
+.au-keys { padding: 10px 12px; border-radius: 8px; background: #f3e8d2; box-shadow: inset 0 1px 3px rgba(0,0,0,.12); }
+.au-keyring { position: relative; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 4px 0 10px 26px; }
+.au-hook { position: absolute; left: 2px; top: 2px; width: 16px; height: 20px; border: 3px solid #8b949b; border-top: 0; border-radius: 0 0 9px 9px; }
+.au-keyring .a-rtag { transform: rotate(4deg); transform-origin: left center; }
+.au-keyring .a-rtag:nth-child(odd) { transform: rotate(-3deg); }
+.au-where .a-line .btn { flex: none; }
+.a-dev-ico.finger { background: #efe0f6; color: #6a3f9e; }
+.au-mine { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px; border-radius: 8px; background: #e7eef8; color: var(--enamel-2); }
+.au-mine span { flex: 1; min-width: 180px; }
+.au-lim { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 8px; background: #fff3c4; font-size: 14px; }
+.au-lim svg { width: 40px; height: 46px; flex: none; }
+.au-revive { padding: 12px; border-radius: 8px; background: #f0e9dc; }
+.au-revive p { margin: 0 0 8px; font-size: 14px; }
+
+/* El celular: la tira de abajo con «Autorizar» y la tarjeta a pantalla completa */
+[data-device="phone"] .a-users { display: block; height: auto; }
+[data-device="phone"] .a-users > * + * { margin-top: 10px; }
+[data-device="phone"] .au-head { flex-direction: column; align-items: stretch; gap: 8px; }
+[data-device="phone"] .au-acts { padding: 0; }
+[data-device="phone"] .au-alarm { width: 100%; min-height: 48px; }
+[data-device="phone"] .au-body { display: block; }
+[data-device="phone"] .au-find { flex-direction: row; }
+[data-device="phone"] .au-find .btn { width: 100%; justify-content: flex-start; }
+[data-device="phone"] .au-rack { overflow: visible; padding: 8px 8px 4px 8px; margin-top: 10px; }
+[data-device="phone"] .au-tc { grid-template-columns: 24px minmax(0, 1fr) auto; gap: 8px; padding: 8px 10px 8px 14px; min-height: 64px; }
+[data-device="phone"] .au-tc-roles { grid-column: 2 / 4; grid-row: 2; }
+[data-device="phone"] .au-tc:hover, [data-device="phone"] .au-tc.is-out { transform: none; }
+[data-device="phone"] .au-archive { max-height: none; margin-top: 10px; }
+.au-phfoot { position: sticky; bottom: -14px; margin: 6px -12px -14px; padding: 10px 12px 12px; background: linear-gradient(180deg, rgba(220,170,111,0), #dcaa6f 30%); z-index: 3; }
+.au-phfoot .btn { width: 100%; }
+.au-phcard .sheet-body { padding: 4px 10px 16px; }
+.au-phcard .au-bigcard, .au-phcard .au-bigcard > .flip-inner, .au-phcard .au-bigcard .face.front { height: auto; }
+.au-phcard .au-big { padding: 14px 12px; }
+.au-phcard .au-id h2 { font-size: 24px; }
+.au-phcard .a-gaf.xl { width: 58px; height: 78px; }
+.au-phcard .au-bigcard .face.back { position: relative; transform: none; display: none; }
+.au-phcard .au-bigcard.is-flipped .flip-inner { transform: none; }
+.au-phcard .au-bigcard.is-flipped .face.front { display: none; }
+.au-phcard .au-bigcard.is-flipped .face.back { display: flex; }
+.au-phcard .a-line { flex-wrap: wrap; }
+
+/* Se perdió un celular */
+.au-lost-who, .au-lost-ph, .au-like { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.au-lw { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; padding: 8px 10px 6px; border-radius: 10px; background: #f3e8d2; box-shadow: var(--shadow-1); transition: transform .15s; }
+.au-lw .a-gaf { width: 34px; height: 46px; }
+.au-lw.on { background: #ffe1d8; box-shadow: 0 0 0 3px var(--red), var(--shadow-1); transform: translateY(-2px); }
+.au-like .au-lw { padding: 6px 8px; }
+.au-lp { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 14px; border: 0; border-radius: 8px; background: #f3e8d2; font-weight: 700; box-shadow: var(--shadow-1); }
+.au-lp.on { background: #ffe1d8; box-shadow: 0 0 0 3px var(--red), var(--shadow-1); }
+.au-willcut { display: flex; gap: 12px; padding: 12px 14px; border-radius: 8px; border: 2px dashed var(--red); color: var(--red-2); background: #fff6f2; }
+.au-willcut > .i { width: 30px; height: 30px; flex: none; }
+.au-willcut ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.au-willcut li { display: flex; gap: 8px; align-items: center; }
+
+/* Los llaveros: cada rol es una chapa con su argolla, colgada de la barra; tocarla la cuelga en la persona */
+.au-pr { display: flex; flex-direction: column; gap: 12px; }
+.au-pr-who { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; }
+.au-pr-who small { display: block; color: var(--ink-2); }
+.au-pr-who p { grid-column: 1 / 3; margin: 6px 0 0; color: var(--ink-2); font-size: 14px; }
+.au-auth-f { display: grid; gap: 8px; }
+.au-ring-board { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; padding: 22px 12px 12px; border-radius: 8px; background: #c9a678;
+  background-image: radial-gradient(circle at 12px 12px, rgba(60,35,15,.5) 0 2.4px, transparent 3px); background-size: 24px 24px; box-shadow: inset 0 2px 6px rgba(0,0,0,.3); }
+.au-bar { position: absolute; left: 10px; right: 10px; top: 8px; height: 6px; border-radius: 3px; background: linear-gradient(180deg, #d9dde0, #8b949b); box-shadow: 0 2px 3px rgba(0,0,0,.3); }
+.au-ring { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 22px 12px 10px; border: 0; border-radius: 6px 6px 18px 18px; text-align: left;
+  background: linear-gradient(180deg, #fffbf2, #f1e6cf); color: var(--ink); box-shadow: inset 6px 0 0 var(--rc), 0 3px 0 rgba(120,80,40,.3), 0 6px 10px rgba(40,20,5,.25);
+  transform-origin: 50% -10px; transform: rotate(-1.5deg) translateY(6px); opacity: .78; transition: transform .25s var(--ease-back), opacity .2s, box-shadow .2s; }
+.au-ring:nth-child(odd) { transform: rotate(1.5deg) translateY(6px); }
+.au-ring-hole { position: absolute; top: -12px; left: 50%; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; border: 4px solid #8b949b; background: transparent; }
+.au-ring b { font-size: 15px; }
+.au-ring small { color: var(--ink-2); font-size: 12.5px; line-height: 1.25; }
+.au-ring-n { margin-top: 4px; font: 700 12px var(--f-print); color: var(--ink-2); }
+.au-ring.on { opacity: 1; transform: none; box-shadow: inset 6px 0 0 var(--rc), 0 0 0 3px var(--rc), 0 8px 14px rgba(40,20,5,.3); }
+.au-ring.on .au-ring-hole { border-color: var(--brass); }
+.au-ring.on::after { content: "✓"; position: absolute; right: 10px; top: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--rc); color: #fff; font: 700 15px/24px var(--f-body); text-align: center; }
+.au-ring:hover { opacity: 1; }
+.au-ring.locked { filter: grayscale(.8); cursor: not-allowed; }
+.au-ring-lock { display: flex; gap: 4px; align-items: center; font-size: 11.5px; color: var(--red-2); margin-top: 4px; }
+.au-diff { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.au-diff > div { padding: 10px 12px; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+.au-diff h4 { width: 100%; margin: 0 0 2px; display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.au-diff .plus { background: #e4f1e0; color: var(--green-2); }
+.au-diff .minus { background: #fbe3dc; color: var(--red-2); }
+.au-key { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,.7); font-size: 12.5px; font-weight: 700; }
+.au-key.in { animation: rise .3s var(--ease); }
+.au-key.out { text-decoration: line-through; text-decoration-thickness: 2px; }
+.au-can { display: grid; gap: 6px; }
+.au-can-g { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 6px; background: #f6efe1; }
+.au-can-g small { display: block; color: var(--ink-2); font-size: 12px; }
+.au-can-g > span { font: 700 14px var(--f-print); color: var(--green-2); }
+[data-device="phone"] .au-ring-board { grid-template-columns: 1fr; }
+[data-device="phone"] .au-diff { grid-template-columns: 1fr; }
+@media (prefers-reduced-motion: reduce) { .au-hang { animation: none; } }

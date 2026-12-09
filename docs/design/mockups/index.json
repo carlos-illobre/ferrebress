@@ -3508,6 +3508,222 @@
      "path": "mockups/v3/phone/not-sold/index.html"
     }
    ]
+  },
+  {
+   "id": "v3-app-notices",
+   "title": "Los avisos del marco",
+   "module": "Versión 3 · 00 · La aplicación",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/app-notices/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/app-notices/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-app-no-permission",
+   "title": "Sin permiso",
+   "module": "Versión 3 · 00 · La aplicación",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/app-no-permission/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/app-no-permission/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-device-link-indicator",
+   "title": "El vínculo",
+   "module": "Versión 3 · 03 · El vínculo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/device-link-indicator/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/device-link-indicator/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-users",
+   "title": "Usuarios",
+   "module": "Versión 3 · 02 · Personas",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/users/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/users/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-roles",
+   "title": "Roles",
+   "module": "Versión 3 · 02 · Personas",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/roles/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/roles/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-audit-log",
+   "title": "Quién hizo qué",
+   "module": "Versión 3 · 05 · Quién hizo qué",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/audit-log/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/audit-log/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-audit-tape",
+   "title": "La cinta del día",
+   "module": "Versión 3 · 05 · Quién hizo qué",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/audit-tape/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/audit-tape/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-device-settings",
+   "title": "Configuración",
+   "module": "Versión 3 · 04 · Configuración del dispositivo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/device-settings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/device-settings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-install-prompt",
+   "title": "El aviso para instalar",
+   "module": "Versión 3 · 04 · Configuración del dispositivo",
+   "variants": [
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/install-prompt/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-tickets",
+   "title": "Mejoras y errores: Mis avisos",
+   "module": "Versión 3 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/tickets/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/tickets/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-ticket",
+   "title": "El aviso",
+   "module": "Versión 3 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/ticket/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/ticket/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-all-tickets",
+   "title": "Todos los avisos",
+   "module": "Versión 3 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/all-tickets/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/all-tickets/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v3-unreported-errors",
+   "title": "Errores sin aviso",
+   "module": "Versión 3 · 12 · Mejoras y errores",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 3",
+     "path": "mockups/v3/desktop/unreported-errors/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 3",
+     "path": "mockups/v3/phone/unreported-errors/index.html"
+    }
+   ]
   }
  ]
 }

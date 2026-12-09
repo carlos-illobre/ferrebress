@@ -1,0 +1,72 @@
+/* La foto para la computadora: el tendedero (computadora) y la cámara de rollo (celular); el código para vincular */
+/* El tendedero: cruza abajo, la pantalla de arriba se sigue usando y deja lugar */
+body.ap-open [data-device="desktop"] main, body.ap-open main.counter { padding-bottom: 150px; }
+.ap-line { position: fixed; left: 190px; right: 14px; bottom: 0; z-index: 60; height: 132px; pointer-events: none; animation: ap-in .35s cubic-bezier(.4,1.4,.5,1); }
+.ap-line.out { transition: transform .25s, opacity .25s; transform: translateY(40px); opacity: 0; }
+.ap-rope { position: absolute; left: 0; right: 0; top: 14px; height: 3px; border-radius: 2px; background: repeating-linear-gradient(90deg, #b8a27e 0 6px, #8d7653 6px 9px); box-shadow: 0 2px 3px rgba(0,0,0,.25); }
+.ap-in { position: absolute; left: 30px; right: 20px; top: 24px; bottom: 10px; display: flex; align-items: center; gap: 18px; padding: 10px 16px 10px 128px; border-radius: 10px;
+  background: rgba(255,251,242,.97); box-shadow: 0 -2px 0 rgba(255,255,255,.6) inset, 0 8px 24px rgba(40,20,5,.35); pointer-events: auto; }
+.ap-polaroid { position: absolute; left: 18px; top: -26px; width: 92px; height: 112px; padding: 7px 7px 0; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.3); transform: rotate(-4deg); transform-origin: 50% 0;
+  animation: ap-sway 3s ease-in-out infinite; }
+.ap-pin { position: absolute; left: 50%; top: -14px; width: 12px; height: 26px; margin-left: -6px; border-radius: 3px; background: linear-gradient(90deg, #d9b37a, #b08550); box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.ap-pic { display: block; height: 78px; background: #2c2620 center/cover no-repeat; position: relative; }
+.ap-pic::after { content: ""; position: absolute; inset: 0; background: #2c2620; transition: opacity 1.4s; }
+.ap-polaroid.dev .ap-pic::after { opacity: 0; }
+.ap-polaroid.sending .ap-pic::after { opacity: .85; }
+.ap-polaroid.fail { transform: rotate(8deg); }
+.ap-cap { display: block; font-family: var(--f-hand); font-size: 11px; color: var(--ink-2); text-align: center; line-height: 22px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ap-txt { flex: 1; min-width: 0; }
+.ap-txt b { display: block; font-size: 18px; }
+.ap-txt span { display: block; font-size: 13.5px; color: var(--ink-2); }
+.ap-bar { height: 8px !important; margin-top: 6px; border-radius: 4px; background: #e6dccb; overflow: hidden; max-width: 320px; }
+.ap-bar i, .ap-roll i { display: block; height: 100%; background: var(--amber); transform-origin: left; }
+.ap-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.ap-acts kbd { font-size: 10px; padding: 1px 4px; border-radius: 3px; background: rgba(0,0,0,.08); margin-left: 4px; }
+.ap-sim { font-size: 11.5px; color: var(--ink-3); border: 1px dashed var(--ink-3); border-radius: 6px; padding: 3px 8px; }
+.ap-sim button { border: 0; background: none; font: inherit; color: var(--enamel); text-decoration: underline; cursor: pointer; padding: 0 2px; }
+@keyframes ap-in { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ap-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-1deg); } }
+
+/* El celular: la cámara de rollo */
+.ap-cam { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ap-camera { position: relative; width: 160px; height: 104px; border-radius: 12px; background: linear-gradient(180deg, #3a3f44 0 30%, #b98d55 30% 100%); box-shadow: inset 0 0 0 3px #23272b, 0 6px 14px rgba(0,0,0,.3); }
+.ap-lens { position: absolute; left: 50%; top: 52%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: radial-gradient(circle, #24323d 30%, #0f1418 32%, #565d63 60%, #23272b 62%); box-shadow: 0 3px 6px rgba(0,0,0,.4); }
+.ap-lens i { position: absolute; left: 18px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.55); }
+.ap-flash { position: absolute; right: 14px; top: 8px; width: 30px; height: 14px; border-radius: 3px; background: linear-gradient(180deg, #fff, #d6dbe0); }
+.ap-shutter { position: absolute; left: 16px; top: -8px; width: 26px; height: 10px; border-radius: 4px 4px 0 0; background: var(--red); }
+.ap-camera.click .ap-flash { animation: ap-flash .4s; }
+@keyframes ap-flash { 0% { opacity: 1; } 30% { opacity: .2; } 100% { opacity: 1; } }
+.ap-for { margin: 0; font-size: 16px; text-align: center; }
+.ap-msg { width: 100%; }
+.ap-film { width: 100%; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.ap-film[hidden] { display: none; }
+.ap-roll { width: 100%; height: 26px; border-radius: 3px; overflow: hidden; background: #2b2520; position: relative; }
+.ap-roll::before, .ap-roll::after { content: ""; position: absolute; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, transparent 0 6px, #e8dccb 6px 10px); z-index: 2; }
+.ap-roll::before { top: 2px; } .ap-roll::after { bottom: 2px; }
+.ap-btns { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.ap-btns[hidden] { display: none; }
+.ap-gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ap-ph { position: relative; aspect-ratio: 1; border: 0; padding: 0; border-radius: 4px; overflow: hidden; background: #eee; cursor: pointer; }
+.ap-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ap-ph span { position: absolute; left: 4px; bottom: 4px; padding: 1px 5px; border-radius: 3px; background: rgba(0,0,0,.65); color: #fff; font-size: 11px; font-weight: 700; }
+.ap-ph:active { transform: scale(.96); }
+
+/* El código para vincular: un cartelito colgado con un reloj de arena */
+.ap-qrwrap { display: flex; gap: 22px; align-items: center; }
+.ap-qrcard { position: relative; flex: none; width: 220px; padding: 12px; border-radius: 8px; background: #fff; box-shadow: var(--shadow-2); text-align: center; transform: rotate(-1.5deg); }
+.ap-hang { position: absolute; left: 50%; top: -10px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--brass); box-shadow: 0 1px 0 var(--brass-2); }
+.ap-qr { width: 196px; height: 196px; display: block; }
+.ap-sand { height: 6px; margin: 8px 4px 4px; border-radius: 3px; background: #eee; overflow: hidden; }
+.ap-sand-run { display: block; height: 100%; background: var(--amber); transform-origin: left; transition: transform 1s linear; }
+.ap-qrcard small { font-size: 12px; color: var(--ink-2); }
+.ap-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; counter-reset: s; }
+.ap-steps li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; }
+.ap-steps svg { width: 22px; height: 22px; flex: none; color: var(--enamel); }
+.ap-qr-sheet .sheet-foot { justify-content: space-between; }
+.ap-qrbox { width: 170px !important; height: 170px !important; margin: -85px 0 0 -85px !important; padding: 0; background: #fff !important; }
+.ap-qrbox .ap-qr { width: 160px; height: 160px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-line, .ap-polaroid, .ap-camera.click .ap-flash { animation: none; }
+  .ap-pic::after, .ap-sand-run, .ap-line.out { transition: none; }
+}

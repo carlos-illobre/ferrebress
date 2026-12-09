@@ -1,0 +1,101 @@
+/* audit-tape · La cinta: el rollo de la pianola, a pantalla completa, sin el menú */
+.at-full { position: fixed; inset: 0; z-index: 72; display: flex; flex-direction: column; background: #2b1a0d;
+  background-image: repeating-linear-gradient(178deg, rgba(0,0,0,.14) 0 1px, transparent 1px 7px, rgba(255,210,160,.05) 7px 9px, transparent 9px 17px), linear-gradient(180deg, #4d2f16, #2b1a0d);
+  opacity: 0; transform: scale(.98); transition: opacity .25s, transform .25s var(--ease); }
+.at-full.on { opacity: 1; transform: none; }
+.at-top { display: flex; align-items: center; gap: 18px; padding: 12px 18px 10px; color: #f6ead2; }
+.at-title .hand { display: block; font-size: 34px; line-height: 1; color: #ffe27a; }
+.at-title small { display: block; font: 700 13px var(--f-print); color: #d9c7a6; margin-top: 4px; }
+.at-week { flex: 1; display: flex; gap: 8px; justify-content: center; }
+/* Las hojas del almanaque: una por día, con su argolla */
+.at-day { position: relative; width: 82px; padding: 10px 6px 6px; border: 0; border-radius: 4px; background: var(--paper); color: var(--ink); text-align: center; box-shadow: 0 3px 0 #b9a78f, 0 6px 10px rgba(0,0,0,.4); transition: transform .15s; }
+.at-day .ring { position: absolute; top: -6px; left: 50%; width: 22px; height: 10px; margin-left: -11px; border-radius: 6px 6px 0 0; border: 3px solid #a9b0b6; border-bottom: 0; }
+.at-day b { display: block; font: 700 11px var(--f-print); text-transform: uppercase; color: var(--red-2); }
+.at-day .num { display: block; font: 400 26px/1 var(--f-hand); }
+.at-day small { display: block; font-size: 11px; color: var(--ink-2); }
+.at-day .bar { display: flex; height: 5px; margin-top: 4px; border-radius: 2px; overflow: hidden; background: #e0d6c4; }
+.at-day .bar i { background: #8e7c69; } .at-day .bar i.w { background: var(--amber); } .at-day .bar i.r { background: var(--red); }
+.at-day.on { transform: translateY(-4px) rotate(-2deg); box-shadow: 0 0 0 3px var(--yellow), 0 8px 14px rgba(0,0,0,.45); }
+.at-day.none { opacity: .4; }
+.at-day:not(.none):hover { transform: translateY(-3px); }
+.at-x { flex: none; }
+
+.at-stage { flex: 1; min-height: 0; padding: 4px 18px; overflow: hidden; display: flex; align-items: center; }
+.at-roll { position: relative; display: flex; width: 100%; border-radius: 6px; background: #1b1009; box-shadow: inset 0 0 0 4px #8d6a1f, 0 10px 24px rgba(0,0,0,.5); padding: 10px 0; }
+.at-heads { position: relative; width: 150px; flex: none; }
+.at-who { position: absolute; left: 0; right: 6px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 10px; border: 0; background: transparent; color: #f6ead2; text-align: left; border-radius: 6px; transition: opacity .2s, background .2s; }
+.at-who b { font-size: 13px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.at-who small { font: 700 11px var(--f-print); color: #d9c7a6; }
+.at-who:hover { background: rgba(255,255,255,.08); }
+.at-who.iso { background: rgba(255,216,74,.22); box-shadow: inset 0 0 0 2px var(--yellow); }
+.at-roll.isolating .at-who:not(.iso) { opacity: .4; }
+.at-anon { width: 24px; height: 32px; display: grid; place-items: center; border-radius: 4px; background: #6d757c; color: #fff; font: 700 13px var(--f-print); flex: none; }
+.at-who.others b { text-align: center; }
+/* El papel del rollo, con sus líneas de hora y los agujeros */
+.at-paper { position: relative; flex: 1; min-width: 0; background: #f3e6c7; background-image: linear-gradient(90deg, rgba(120,80,30,.08) 0 1px, transparent 1px); background-size: 6px 100%; box-shadow: inset 0 2px 6px rgba(0,0,0,.25); touch-action: none; cursor: ew-resize; }
+.at-svg { display: block; }
+.at-svg .tk { stroke: rgba(90,60,20,.18); stroke-width: 1; }
+.at-svg .tk.hr { stroke: rgba(90,60,20,.45); stroke-width: 1.5; }
+.at-svg .tl { font: 700 11px var(--f-print); fill: #6b5438; }
+.at-svg .lane { stroke: rgba(90,60,20,.22); stroke-dasharray: 2 4; }
+.at-svg .hole { fill: #3a2a1b; stroke: #f3e6c7; stroke-width: 1.5; opacity: .22; transition: opacity .2s; }
+.at-svg .hole.lit { opacity: 1; }
+.at-svg .hole.bad { fill: var(--red); }
+.at-svg .hole.warn { fill: var(--amber); }
+.at-svg .hole.to { fill: none; stroke: var(--red); stroke-width: 2; opacity: .8; }
+.at-svg .hole.now { stroke: var(--yellow); stroke-width: 4; }
+.at-svg .thread { fill: none; stroke: var(--red); stroke-width: 1.6; opacity: .15; }
+.at-svg .thread.lit { opacity: .8; }
+/* El cabezal: una barra de bronce con su perilla */
+.at-head { position: absolute; left: 0; top: -12px; bottom: -12px; width: 4px; margin-left: -2px; background: linear-gradient(90deg, #8d6a1f, #f0d58a, #8d6a1f); box-shadow: 0 0 10px rgba(255,216,74,.8); transition: transform .25s var(--ease); pointer-events: none; }
+.at-knob { position: absolute; top: -8px; left: -9px; width: 22px; height: 16px; border-radius: 4px; background: linear-gradient(180deg, #f0d58a, #a8822c); box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+
+/* El teletipo: lo que lee el cabezal, escrito entero */
+.at-foot { display: flex; gap: 16px; align-items: center; padding: 12px 18px 16px; }
+.at-sub { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; padding: 12px 16px; min-height: 76px; border-radius: 2px; }
+.at-sub.type { animation: rise .2s var(--ease); }
+.at-sub-ico { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #e9e0cf; color: var(--ink); }
+.at-sub-ico.bad { background: #ffd9cc; color: var(--red-2); } .at-sub-ico.warn { background: #ffe8b8; color: #7a4d05; }
+.at-sub-t { flex: 1; min-width: 0; }
+.at-sub-t b { display: block; font-size: 15px; }
+.at-sub-t span { display: block; font: 400 16px var(--f-body); }
+.at-sub-t small { display: block; font-size: 12px; color: var(--ink-2); margin-top: 2px; }
+.at-pos { font: 700 13px var(--f-print); color: var(--ink-2); white-space: nowrap; }
+/* Las teclas del grabador: gruesas, de plástico, que se hunden */
+.at-keys { display: flex; gap: 6px; padding: 8px; border-radius: 8px; background: #1b1009; box-shadow: inset 0 2px 6px rgba(0,0,0,.6); }
+.at-k { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 58px; height: 58px; padding: 0 14px; border: 0; border-radius: 4px 4px 8px 8px;
+  background: linear-gradient(180deg, #e9ecee, #a9b0b6); color: var(--ink); font-weight: 700; box-shadow: 0 6px 0 #5d656b, 0 8px 10px rgba(0,0,0,.5); transition: transform .08s, box-shadow .08s; }
+.at-k:active, .at-k.on { transform: translateY(5px); box-shadow: 0 1px 0 #5d656b, 0 2px 3px rgba(0,0,0,.5); }
+.at-k.play { background: linear-gradient(180deg, var(--enamel-3), var(--enamel)); color: #fff; box-shadow: 0 6px 0 var(--enamel-2), 0 8px 10px rgba(0,0,0,.5); padding: 0 20px; }
+.at-k.play.on { box-shadow: 0 1px 0 var(--enamel-2); }
+.at-k .i { width: 26px; height: 26px; }
+
+/* En el celular: el rollo de arriba hacia abajo */
+[data-device="phone"] .at-top { flex-wrap: wrap; gap: 8px; padding: 10px 10px 6px; }
+[data-device="phone"] .at-title { flex: 1; }
+[data-device="phone"] .at-title .hand { font-size: 26px; }
+[data-device="phone"] .at-week { order: 3; width: 100%; flex: none; gap: 4px; }
+[data-device="phone"] .at-day { width: auto; flex: 1; padding: 8px 2px 4px; }
+[data-device="phone"] .at-day .num { font-size: 20px; }
+[data-device="phone"] .at-day small { font-size: 9px; }
+[data-device="phone"] .at-stage { display: block; overflow: auto; padding: 4px 8px; }
+[data-device="phone"] .at-roll { flex-direction: column; padding: 0 0 10px; width: max-content; min-width: 100%; }
+[data-device="phone"] .at-heads { width: auto; height: 62px; position: sticky; top: 0; z-index: 3; background: #1b1009; }
+[data-device="phone"] .at-who { top: 0; bottom: 0; right: auto; flex-direction: column; justify-content: center; gap: 1px; padding: 4px 2px; text-align: center; }
+[data-device="phone"] .at-who b { font-size: 10.5px; }
+[data-device="phone"] .at-who small { font-size: 9px; }
+[data-device="phone"] .at-who .a-gaf.sm { width: 18px; height: 24px; }
+[data-device="phone"] .at-who.from-others { background: rgba(255,255,255,.08); }
+[data-device="phone"] .at-paper { cursor: ns-resize; margin-left: 0; background-size: 100% 6px; background-image: linear-gradient(180deg, rgba(120,80,30,.08) 0 1px, transparent 1px); }
+[data-device="phone"] .at-head { left: -6px; right: -6px; top: 0; bottom: auto; width: auto; height: 4px; margin: -2px 0 0; background: linear-gradient(180deg, #8d6a1f, #f0d58a, #8d6a1f); }
+[data-device="phone"] .at-knob { left: auto; right: -10px; top: -7px; width: 16px; height: 18px; }
+[data-device="phone"] .at-foot { flex-direction: column; align-items: stretch; gap: 8px; padding: 8px 8px 12px; }
+[data-device="phone"] .at-sub { min-height: 104px; padding: 10px 12px; gap: 10px; align-items: flex-start; }
+[data-device="phone"] .at-sub-ico { width: 36px; height: 36px; }
+[data-device="phone"] .at-sub-t span { font-size: 14.5px; }
+[data-device="phone"] .at-pos { position: absolute; right: 18px; margin-top: -4px; font-size: 11px; }
+[data-device="phone"] .at-keys { justify-content: space-between; }
+[data-device="phone"] .at-k { height: 52px; }
+[data-device="phone"] .at-k.play { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .at-head { transition: none; } .at-full { transition: none; } }
+[data-device="desktop"] .at-who b { white-space: normal; line-height: 1.1; font-size: 12.5px; }

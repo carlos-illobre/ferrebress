@@ -1,0 +1,66 @@
+/* Bloque A · Lo que comparten las pantallas de la trastienda: la repisa con los objetos (lo que antes eran las
+   pestañas de Usuarios y de Mejoras y errores), el gafete, el llaverito de un rol, el recibo de lo cortado. */
+
+/* La repisa: tres objetos sobre un estante de madera; el del lugar donde estás, con la luz prendida */
+.a-shelf { position: relative; display: flex; align-items: flex-end; gap: 14px; padding: 0 14px; height: 84px; flex: none; }
+.a-shelf.single { display: none; }
+.a-shelf-board { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; border-radius: 2px; z-index: 0;
+  background: linear-gradient(180deg, #b27440, #8a5a2e); box-shadow: 0 5px 8px rgba(40,20,5,.35), inset 0 1px 0 rgba(255,230,190,.5); }
+.a-obj { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; border: 0; padding: 0 4px 14px; background: transparent; color: var(--ink); transition: transform .2s var(--ease); }
+.a-obj .a-obj-art { position: relative; display: block; width: 78px; height: 50px; }
+.a-obj .a-obj-art svg { position: relative; z-index: 1; width: 78px; height: 50px; filter: brightness(.72) saturate(.7) drop-shadow(0 3px 2px rgba(0,0,0,.3)); transition: filter .2s, transform .2s var(--ease); }
+.a-obj .glow { position: absolute; inset: -8px -4px -6px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,216,74,.6), transparent 70%); opacity: 0; transition: opacity .25s; }
+.a-obj .a-obj-name { font: 700 13px/1 var(--f-print); padding: 3px 8px; border-radius: 2px; background: #efe2c6; box-shadow: 0 0 0 1.5px var(--brass), 0 1px 2px rgba(0,0,0,.25); white-space: nowrap; position: absolute; bottom: -2px; z-index: 2; }
+.a-obj:hover { transform: translateY(-3px); }
+.a-obj:hover .a-obj-art svg { filter: none; }
+.a-obj.is-here .a-obj-art svg { filter: drop-shadow(0 3px 2px rgba(0,0,0,.3)); transform: translateY(-4px) scale(1.06); }
+.a-obj.is-here .glow { opacity: 1; }
+.a-obj.is-here .a-obj-name { background: #fff; box-shadow: 0 0 0 2px var(--yellow), 0 0 0 3.5px var(--brass-2), 0 0 10px rgba(255,216,74,.6); }
+.a-obj .badge { position: absolute; top: -4px; right: -6px; z-index: 3; }
+.a-obj:active .a-obj-art svg { transform: scale(.96); }
+[data-device="phone"] .a-shelf { height: 74px; gap: 4px; justify-content: space-around; padding: 0 4px; margin: -4px -4px 10px; }
+[data-device="phone"] .a-obj .a-obj-art, [data-device="phone"] .a-obj .a-obj-art svg { width: 66px; height: 42px; }
+[data-device="phone"] .a-obj .a-obj-name { font-size: 11.5px; padding: 3px 6px; }
+
+/* El gafete */
+.a-gaf { width: 34px; height: 46px; flex: none; transform-origin: 50% 0; }
+.a-gaf.sm { width: 24px; height: 32px; }
+.a-gaf.lg { width: 60px; height: 80px; }
+.a-gaf.xl { width: 78px; height: 104px; }
+
+/* El llaverito de un rol: una chapita colgada de una argolla */
+.a-rtag { display: inline-flex; align-items: center; gap: 0; font-size: 12.5px; white-space: nowrap; }
+.a-rtag .ring { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid #8b949b; margin-right: -3px; position: relative; z-index: 1; background: transparent; }
+.a-rtag b { padding: 2px 8px 2px 9px; border-radius: 2px 9px 9px 2px; background: var(--rc); color: #fff; font: 700 12px var(--f-print); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 1px 2px rgba(0,0,0,.3); }
+.a-rtag.off b { background: #b9b0a2; }
+
+/* Preguntar */
+.a-confirm { display: flex; gap: 14px; align-items: flex-start; }
+.a-confirm p { margin: 4px 0; }
+.a-big-ico { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #f3e8d2; color: var(--enamel-2); box-shadow: inset 0 2px 4px rgba(0,0,0,.15); }
+.a-big-ico .i { width: 30px; height: 30px; }
+
+/* El recibo de lo cortado: papel de recibo con tinta roja */
+.a-receipt { padding: 12px 14px 14px; background: #fff1ec; color: var(--red-2); font-size: 14px; transform: rotate(-.6deg); animation: print-out .5s var(--ease); margin: 6px 0 16px; }
+.a-receipt::after { background: linear-gradient(135deg, #fff1ec 50%, transparent 50%) 0 0 / 14px 10px repeat-x, linear-gradient(-135deg, #fff1ec 50%, transparent 50%) 7px 0 / 14px 10px repeat-x; }
+.a-rc-head { display: flex; gap: 8px; align-items: center; font-size: 15px; letter-spacing: .06em; border-bottom: 1.5px dashed rgba(143,38,21,.4); padding-bottom: 6px; margin-bottom: 6px; }
+.a-receipt p { margin: 4px 0; }
+.a-receipt ul { margin: 4px 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+.a-receipt li { display: flex; gap: 8px; align-items: center; }
+.a-receipt .small { color: #8f4a3c; }
+
+/* El dispositivo dibujado (sesiones y huellas) */
+.a-dev-ico { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; background: #e9e0cf; color: var(--ink-2); box-shadow: inset 0 1px 3px rgba(0,0,0,.18); }
+.a-dev-ico .i { width: 24px; height: 24px; }
+
+/* Un renglón con su botón a la derecha */
+.a-line { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 4px; }
+.a-line + .a-line { border-top: 1.5px dashed #e0cfb0; }
+.a-line .grow { flex: 1; min-width: 0; }
+.a-line small { display: block; color: var(--ink-2); font-size: 12.5px; }
+
+/* La etiqueta de estado de un aviso: un sello de goma */
+.a-seal { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border: 2.5px solid var(--sc); border-radius: 5px; color: var(--sc); font: 700 12.5px var(--f-print); text-transform: uppercase; letter-spacing: .04em; transform: rotate(-3deg); background: rgba(255,255,255,.4); white-space: nowrap; }
+.a-seal.lg { font-size: 18px; padding: 4px 14px; border-width: 3.5px; }
+
+@media (prefers-reduced-motion: reduce) { .a-receipt { animation: none; } }

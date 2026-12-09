@@ -5,5 +5,7 @@ window.V3_READY = [
   "anomalies", "list-files", "ai-settings", "readers", "processes", "process", "process-editor", "duplicates",
   "free-items", "price-lists", "price-list-review", "supplier", "own-list", "today-sales", "send-invoice", "quotes",
   "customer-orders", "customers", "customer", "to-remember", "close-register", "register-closings", "register-adjustment", "business-sales",
-  "business-purchases", "inventory", "expenses", "accountant", "suppliers-debt", "not-sold"
+  "business-purchases", "inventory", "expenses", "accountant", "suppliers-debt", "not-sold", "app-notices", "app-no-permission",
+  "device-link-indicator", "users", "roles", "audit-log", "audit-tape", "device-settings", "tickets", "ticket",
+  "all-tickets", "unreported-errors"
 ];
