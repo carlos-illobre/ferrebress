@@ -1,0 +1,45 @@
+/* La ficha del cliente: la banda de arriba, las partes y la vista previa del resumen (solo tokens del kit) */
+.cu-page { gap: 12px; }
+.cu-top { display: flex; align-items: center; gap: 20px; padding: 14px 20px; }
+.cu-id { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
+.cu-avatar { width: 48px; height: 48px; border-radius: 99px; background: var(--pine-soft); color: var(--pine); display: grid; place-items: center; font-weight: 800; font-size: 17px; flex: none; }
+.cu-sub { display: flex; align-items: center; gap: 6px; color: var(--text-2); font-weight: 600; font-size: 14px; flex-wrap: wrap; }
+.cu-balance { display: grid; justify-items: end; gap: 0; text-align: right; padding: 8px 14px; border-radius: 14px; border: 1px solid transparent; background: var(--sunken); font: inherit; color: inherit; cursor: pointer; transition: transform var(--time-micro) var(--ease); }
+.cu-balance:active { transform: scale(.98); }
+.cu-balance .v { font-size: 26px; line-height: 32px; font-weight: 800; }
+.cu-balance.error { background: var(--error-soft); } .cu-balance.error .v { color: var(--error-text); }
+.cu-balance.success { background: var(--success-soft); } .cu-balance.success .v { color: var(--success-text); }
+.cu-body { flex: 1; min-height: 0; overflow: auto; }
+.cu-grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 16px; align-items: start; }
+.cu-grid.wide { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.cu-box { padding: 14px 16px; display: grid; gap: 12px; align-content: start; }
+.cu-row { display: flex; align-items: center; gap: 12px; }
+.cu-row .grow { flex: 1; display: grid; }
+button.switch { border: 0; padding: 0; cursor: pointer; }
+.cu-aging { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cu-aging > div { display: grid; gap: 4px; }
+.cu-aging .bar { height: 6px; border-radius: 99px; background: var(--sunken-2); overflow: hidden; }
+.cu-aging .bar b { display: block; height: 100%; background: var(--success); transform-origin: left; transition: transform var(--time-nav) var(--ease); }
+.cu-aging .bar.urgent b { background: var(--urgent); } .cu-aging .bar.error b { background: var(--error); }
+.cu-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+.cu-big { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; background: var(--sunken); }
+.cu-big b { font-size: 26px; line-height: 32px; }
+.cu-big.success { background: var(--success-soft); } .cu-big.success b { color: var(--success-text); }
+.table s { text-decoration-thickness: 1px; }
+/* La hoja: lo que va a llevar el PDF del resumen */
+.cu-pdf { border: 1px solid var(--border-strong); border-radius: 12px; padding: 16px; display: grid; gap: 8px; background: #fff; font-size: 13px; box-shadow: var(--shadow-1); }
+.cu-pdf .pdf-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.cu-pdf .pdf-head span { display: block; color: var(--text-2); font-size: 12px; }
+.cu-pdf .pdf-title { font-weight: 800; font-size: 15px; border-top: 1px solid var(--border); padding-top: 8px; }
+.cu-pdf .pdf-title span { display: block; font-weight: 600; font-size: 12px; color: var(--text-2); }
+.cu-pdf .pdf-sec { font-weight: 800; color: var(--text-2); margin-top: 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.cu-pdf .pdf-ln { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; padding: 3px 0; border-bottom: 1px dashed var(--border); }
+@media (prefers-reduced-motion: reduce) { .cu-aging .bar b { transition: none; } }
+
+/* ---------------- 1.5 ----------------
+   La tarea: ver cuánto debe y cobrarle. El saldo grande y «Cobrar», el único turquesa; lo demás, en partes. */
+.cu-top { padding: 12px 18px; }
+.cu-balance .v { font-family: var(--font-display); font-weight: 600; font-size: 34px; line-height: 40px; }
+.cu-balance { padding: 10px 18px; border-radius: 18px; }
+.cu-collect { min-height: 44px; padding: 0 22px; font-size: 16px; }
+.cu-row .grow { display: flex; align-items: center; gap: 8px; }

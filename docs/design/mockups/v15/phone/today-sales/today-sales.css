@@ -1,0 +1,60 @@
+/* Ventas del día en el celular (10 · pantallas 4 y 5). Lo demás, en ../customers/sc.css y el kit. */
+
+/* Los números del día */
+.ts-sum { padding: 14px 16px 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 12px; overflow: hidden; }
+.ts-total { display: grid; justify-items: start; gap: 0; text-align: left; }
+.ts-total .big { font-size: 34px; line-height: 40px; font-weight: 800; letter-spacing: -.02em; border-bottom: 2px dashed var(--border-strong); }
+.ts-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
+.ts-nums button { display: grid; gap: 0; padding: 8px 10px; border-radius: 12px; background: var(--background); text-align: left; transition: transform var(--time-micro) var(--ease); }
+.ts-nums button:active { transform: scale(.97); }
+.ts-nums b { font-size: 17px; font-weight: 800; }
+.ts-nums .t-label { font-size: 12.5px; }
+.ts-bar { display: flex; gap: 2px; height: 10px; border-radius: 99px; overflow: hidden; }
+.ts-bar b { display: block; min-width: 0; }
+.ts-bar .m-cash { background: var(--cash); } .ts-bar .m-debit, .ts-bar .m-credit { background: var(--card); } .ts-bar .m-transfer { background: var(--transfer); } .ts-bar .m-account { background: var(--account); }
+.ts-legend { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; }
+.ts-leg { display: grid; justify-items: start; gap: 0; min-height: 44px; padding: 2px 0; font-size: 13.5px; text-align: left; }
+.ts-leg b { font-size: 16px; padding-left: 15px; }
+.ts-leg .mp { font-weight: 600; color: var(--text-2); }
+.ts-leg b { font-weight: 800; }
+.ts-aside { display: grid; gap: 0; padding-top: 8px; border-top: 1px solid var(--border); }
+.ts-aside > * { display: flex; justify-content: space-between; align-items: center; min-height: 32px; font-size: 14px; color: var(--text-2); font-weight: 600; text-align: left; width: 100%; }
+.ts-aside b { color: var(--ink); font-weight: 800; }
+.ts-mine { margin-bottom: 12px; }
+
+/* El día que se mira */
+.ts-day { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.ts-day .spacer { flex: 1; }
+.ts-day .btn-icon { margin-right: -8px; }
+
+
+/* Corregir */
+.ts-fixrow { gap: 10px; }
+.ts-fixrow.is-muted .t-row { color: var(--text-3); text-decoration: line-through; }
+.ts-fixrow .qty input { width: 44px; }
+
+/* Cambiar o devolver (pantalla 5) */
+.rx { display: grid; gap: 18px; }
+.rx-item { display: grid; gap: 8px; padding: 12px 14px; }
+.rx-item + .rx-item { border-top: 1px solid var(--border); }
+.rx-item .top { display: flex; align-items: flex-start; gap: 10px; }
+.rx-item .top .grow { flex: 1; min-width: 0; }
+.rx-item .bottom { display: flex; align-items: center; gap: 12px; }
+.rx-item .bottom .check { font-size: 15px; min-height: 44px; }
+.rx-item .val { margin-left: auto; font-weight: 800; }
+.rx-item.is-on { background: linear-gradient(90deg, var(--pine-soft), transparent 70%); }
+.rx-item.is-locked { opacity: .55; }
+.rx-item .qty.is-disabled { opacity: .45; }
+.rx-item .qty input { width: 40px; }
+.rx-pay { display: grid; gap: 8px; }
+.rx-pay .row { display: flex; align-items: center; gap: 10px; }
+.rx-pay .row .grow { flex: 1; min-width: 0; display: grid; }
+.rx-pay .input-group { width: 140px; }
+
+/* ---------------- 1.5 ---------------- */
+.ts-sum { gap: 10px; padding: 14px 16px 8px; }
+.ts-total .big { font-family: var(--font-display); font-weight: 600; font-size: 36px; border-bottom-width: 1px; }
+.ts-nums button { background: var(--sunken); }
+.ts-nums b { font-family: var(--font-display); font-weight: 500; }
+.ts-more > summary { margin-left: -10px; }
+.ts-more-body { display: grid; gap: 10px; }

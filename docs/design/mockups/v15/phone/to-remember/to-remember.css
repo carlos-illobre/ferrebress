@@ -1,0 +1,18 @@
+/* Para recordar en el celular (13 · pantalla 6). Lo común del bloque, en ../customers/sc.css. */
+.tr-asof { align-items: center; gap: 6px; margin: 0 4px 6px; }
+.tr-cards { display: grid; gap: 10px; }
+.tr-card { padding: 4px 14px 14px; display: grid; gap: 10px; }
+.tr-card.is-muted .t-row { color: var(--text-2); }
+.tr-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 0 0; text-align: left; font: inherit; color: inherit; }
+.tr-head .grow { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.tr-head > .icon:last-child { color: var(--text-3); }
+.tr-nums { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--background); }
+.tr-nums > div { display: grid; gap: 2px; justify-items: start; }
+.tr-nums b { font-size: 16px; font-weight: 800; }
+.tr-nums .t-detail { font-size: 12.5px; }
+.tr-nophone { color: var(--text-2); border-style: dashed; }
+/* 1.5: la tarjeta, más baja: los tres números en una franja chica */
+.tr-card { gap: 10px !important; padding: 12px 14px !important; }
+.tr-nums { padding: 8px 12px !important; }
+.tr-nums b { font-family: var(--font-display); font-weight: 600; }
+.tr-card .pf .btn { min-height: 44px; }

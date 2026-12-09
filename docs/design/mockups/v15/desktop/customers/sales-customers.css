@@ -1,0 +1,129 @@
+/* Lo común de las pantallas de Vender (lo de después de cobrar) y de Clientes: la lista con el detalle al
+   lado, la barra de búsqueda y filtros, los resúmenes de arriba, la historia de algo y el mensaje de
+   WhatsApp. Solo piezas armadas con los tokens del kit; cada pantalla suma lo suyo en su CSS. */
+
+.page { display: flex; flex-direction: column; gap: 12px; height: 100%; min-height: 0; }
+.toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.toolbar .search { flex: 1; min-width: 260px; max-width: 520px; }
+.toolbar .spacer { flex: 1; }
+.toolbar .asof { font-size: 13px; color: var(--text-2); font-weight: 650; white-space: nowrap; }
+
+/* Los resúmenes de arriba, más bajos que el .stat del kit para dejarle lugar a la lista */
+.stats.compact { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stats.compact .stat { padding: 8px 14px; min-height: 58px; }
+.stats.compact .stat .ico { width: 32px; height: 32px; }
+.stats.compact .stat .value { font-size: 19px; line-height: 24px; }
+.stats.compact .stat .label { font-size: 13px; line-height: 16px; }
+button.stat { font: inherit; color: inherit; cursor: pointer; position: relative; }
+button.stat .key { position: absolute; top: 6px; right: 6px; }
+.stat.is-selected { border-color: var(--pine); box-shadow: 0 0 0 1px var(--pine) inset; }
+
+/* La lista con el detalle al lado (10 · R12.4: «en la computadora, al lado») */
+.split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 452px; gap: 20px; }
+.list-col { display: flex; flex-direction: column; min-height: 0; gap: 10px; }
+.list-col .table-wrap { flex: 1; min-height: 0; }
+.list-col .table td { padding: 9px 12px; }
+.list-col .table th { padding: 10px 12px; }
+.table tbody tr[data-row] { cursor: pointer; }
+.table .nowrap { white-space: nowrap; }
+.table .strong { font-weight: 800; }
+.table .marks { display: flex; gap: 4px; flex-wrap: wrap; }
+.table .muted td { color: var(--text-3); }
+.table .muted td b { color: var(--text-2); }
+.list-foot { font-size: 13px; color: var(--text-2); font-weight: 600; display: flex; gap: 14px; align-items: center; }
+
+.detail { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.detail-head { padding: 16px 20px 12px; border-bottom: 1px solid var(--border); display: grid; gap: 6px; }
+.detail-head .top { display: flex; align-items: flex-start; gap: 10px; }
+.detail-head .top .grow { flex: 1; min-width: 0; }
+.detail-body { flex: 1; overflow: auto; padding: 14px 20px 18px; display: grid; gap: 16px; align-content: start; }
+.detail-foot { padding: 12px 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px; background: var(--surface); }
+.detail-empty { flex: 1; display: grid; place-items: center; text-align: center; color: var(--text-2); padding: 24px; }
+.detail .enter { animation: detail-in var(--time-nav) var(--ease) both; }
+@keyframes detail-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.sec-title { font-size: 13px; font-weight: 800; color: var(--text-2); letter-spacing: .01em; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; }
+.sec-title .grow { flex: 1; }
+
+/* Renglones de una venta, un presupuesto o un pedido, dentro del detalle */
+.mini-lines { display: grid; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.mini-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 14px; }
+.mini-line:last-child { border-bottom: 0; }
+.mini-line .nm { font-weight: 700; }
+.mini-line .am { font-weight: 800; text-align: right; white-space: nowrap; }
+.mini-line .sub { grid-column: 1 / -1; color: var(--text-2); font-size: 13px; font-weight: 600; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.mini-line.is-gone .nm, .mini-line.is-gone .am { text-decoration: line-through; color: var(--text-3); }
+
+/* Renglones de una cuenta (rótulo a la izquierda, número a la derecha) */
+.kv { display: grid; gap: 2px; }
+.kv .ln { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; padding: 2px 0; }
+.kv .ln span:first-child { color: var(--text-2); font-weight: 600; }
+.kv .ln .v { font-weight: 750; }
+.kv .ln.tot { border-top: 1px solid var(--border-strong); margin-top: 4px; padding-top: 8px; font-size: 15px; font-weight: 800; }
+.kv .ln.tot span:first-child { color: var(--ink); font-weight: 800; }
+
+/* Los medios de pago: un punto con su color, igual en toda la aplicación (decisión de la paleta) */
+.mp { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; white-space: nowrap; }
+.mp::before { content: ""; width: 8px; height: 8px; border-radius: 99px; background: var(--c, var(--text-3)); flex: none; }
+.mp.pay-cash { --c: var(--cash); } .mp.pay-card { --c: var(--card); } .mp.pay-transfer { --c: var(--transfer); } .mp.pay-account { --c: var(--account); } .mp.pay-balance { --c: var(--credit-balance); }
+
+/* La historia de algo: qué le pasó, con quién y cuándo */
+.history { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.history li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; position: relative; padding-bottom: 12px; font-size: 14px; }
+.history li::before { content: ""; position: absolute; left: 9px; top: 20px; bottom: 0; width: 2px; background: var(--border); }
+.history li:last-child::before { display: none; }
+.history li:last-child { padding-bottom: 0; }
+.history .ic { width: 20px; height: 20px; border-radius: 99px; background: var(--sunken); color: var(--text-2); display: grid; place-items: center; z-index: 1; }
+.history .ic.error { background: var(--error-soft); color: var(--error-text); }
+.history .ic.urgent { background: var(--urgent-soft); color: var(--urgent-text); }
+.history .ic.success { background: var(--success-soft); color: var(--success-text); }
+.history b { font-weight: 750; }
+.history .t-detail { display: block; }
+
+/* WhatsApp: en el kit (common/whatsapp.js y v1.css) */
+
+/* Un paso a paso dentro de un diálogo (cambiar o devolver, unir) */
+.steps { display: flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 750; color: var(--text-3); }
+.steps .st { display: inline-flex; align-items: center; gap: 6px; }
+.steps .st b { width: 22px; height: 22px; border-radius: 99px; display: grid; place-items: center; background: var(--sunken); color: var(--text-2); font-size: 12px; }
+.steps .st.on { color: var(--ink); }
+.steps .st.on b { background: var(--pine); color: #fff; }
+.steps .st.done b { background: var(--success-soft); color: var(--success-text); }
+.steps .sep { width: 18px; height: 1px; background: var(--border-strong); }
+
+/* Una lista de opciones con radio, en tarjetas (cómo se arregla, cuál queda) */
+.choice { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); cursor: pointer; transition: transform var(--time-micro) var(--ease); }
+.choice:active { transform: scale(.99); }
+.choice.is-on { border-color: var(--pine); box-shadow: 0 0 0 1px var(--pine) inset; background: var(--pine-soft); }
+.choice[aria-disabled="true"] { background: var(--sunken); border-color: transparent; cursor: default; color: var(--text-2); }
+.choice .grow { flex: 1; min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) { .detail .enter { animation: fade var(--time) both; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+/* Tabla apretada para el panel de detalle (cada vez, movimientos) */
+.table.tight th, .table.tight td { padding: 8px 10px; font-size: 14px; }
+.table.tight th:first-child, .table.tight td:first-child { padding-left: 14px; }
+
+/* ---------------- 1.5 · lo común de este bloque ----------------
+   El pie de cada lista dice solo cuántas hay, chico; los atajos se ven con «Las teclas a la vista». */
+.list-foot { font-size: 12px; color: var(--text-3); gap: 8px; }
+.detail-head .t-section { font-size: 20px; }
+.detail-foot .help-q { align-self: center; }
+.notice .help-q { margin-left: auto; align-self: center; background: rgba(255,255,255,.6); }
+.sec-title { font-family: var(--font-display); font-weight: 500; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+
+.detail-foot .btn-primary:not(.sm) { min-height: 44px; padding: 0 22px; font-size: 16px; }
+.detail-foot { align-items: center; }
+
+/* Los números de arriba que filtran: píldoras chicas, el número en Kanit y el color solo en el número */
+.stats.compact { display: flex; flex-wrap: wrap; gap: 8px; }
+.stats.compact .stat { flex: none; min-height: 0; padding: 6px 16px 6px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); box-shadow: none; }
+.stats.compact .stat > div { display: flex; align-items: baseline; gap: 8px; }
+.stats.compact .stat .ico { width: 28px; height: 28px; background: var(--sunken); color: var(--text-2); }
+.stats.compact .stat .label { font-size: 13px; font-weight: 600; }
+.stats.compact .stat .value { font-size: 18px; line-height: 22px; }
+.stats.compact .stat.success .ico, .stats.compact .stat.urgent .ico, .stats.compact .stat.error .ico { background: var(--sunken); }
+.stats.compact .stat.is-selected { background: var(--pine-soft); outline: 2px solid var(--pine); }
+button.stat .key { top: -6px; right: -4px; }
+
+.toolbar .search.lg { max-width: 560px; }

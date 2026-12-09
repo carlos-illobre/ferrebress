@@ -1,0 +1,117 @@
+/* La caja (14 · pantallas 1 a 6): lo que comparten la caja abierta, cerrar la caja y los cierres.
+   Usa el kit; acá, solo las piezas propias. Lo cargan cash-register, close-register y register-closings. */
+
+/* Las dos vistas de Caja (R1.1): la caja abierta y «Cierres», debajo de las pestañas de Negocio */
+.cash-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; flex-wrap: wrap; }
+.cash-top .segmented > button { min-height: 34px; padding: 0 14px; }
+.cash-top .since { font-size: 14px; color: var(--text-2); font-weight: 650; display: inline-flex; align-items: center; gap: 8px; }
+.cash-top .since b { color: var(--ink); }
+.cash-top .spacer { flex: 1; }
+
+.cash { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 18px; height: calc(100% - 50px); min-height: 0; }
+.cash.with-notice { height: calc(100% - 50px - 62px); }
+.cash-list { display: flex; flex-direction: column; min-height: 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-1); overflow: hidden; }
+.cash-list-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; border-bottom: 1px solid var(--border); }
+.cash-list-head h3 { margin: 0; font-size: 16px; font-weight: 800; flex: 1; }
+.cash-list-head .select { width: auto; min-width: 170px; height: 34px; font-size: 14px; border-radius: 10px; }
+.cash-list-body { flex: 1; overflow: auto; }
+.cash-list .table th { padding: 8px 14px; }
+.cash-list .table td { padding: 8px 14px; }
+.cash-list .table tr.day td { background: var(--background); font-size: 13px; font-weight: 800; color: var(--text-2); padding: 6px 16px; position: sticky; top: 37px; z-index: 0; }
+.cash-list .table tr[data-mov] { cursor: pointer; }
+.cash-list .table tr.is-voided td { color: var(--text-3); }
+.cash-list .table tr.is-voided .amt { text-decoration: line-through; color: var(--text-3) !important; }
+.mov-what { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.mov-ico { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex: none; background: var(--sunken); color: var(--text-2); }
+.mov-ico.in { background: var(--cash-soft); color: var(--cash); }
+.mov-ico.out { background: var(--error-soft); color: var(--error-text); }
+.mov-ico.adj { background: var(--pine-soft); color: var(--pine-text); }
+.mov-what .tx { min-width: 0; }
+.mov-what b { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mov-what .t-detail { font-size: 13px; line-height: 17px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.amt { font-weight: 800; white-space: nowrap; }
+.amt.in { color: var(--success-text); }
+.amt.out { color: var(--ink); }
+.mov-marks { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.mov-marks .pill { height: 22px; font-size: 12px; padding: 0 8px; }
+
+/* El panel de la derecha: lo que debería haber, los medios y las acciones */
+.cash-side { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: auto; }
+.expected { padding: 16px 18px 14px; }
+.expected .t-label { display: flex; align-items: center; gap: 8px; }
+.expected .t-total { font-size: 34px; line-height: 40px; margin: 2px 0 6px; }
+.expected .flow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.expected .flow div { padding: 6px 8px; border-radius: 10px; background: var(--background); }
+.expected .flow span { display: block; font-size: 12px; font-weight: 700; color: var(--text-2); }
+.expected .flow b { font-size: 14px; font-weight: 800; }
+.media-list { padding: 4px 16px 10px; }
+.media-list .fig { padding: 4px 0; font-size: 14px; }
+.media-list .fig small { color: var(--text-3); font-weight: 650; margin-left: 4px; }
+.cash-actions { padding: 12px; display: grid; gap: 8px; }
+.cash-actions .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cash-actions .trio .btn { padding: 0 8px; gap: 6px; font-size: 14px; }
+.cash-actions .why { font-size: 13px; color: var(--text-2); font-weight: 650; text-align: center; }
+
+/* Diálogos: el tipo arriba, el importe grande */
+.mv-type { margin-bottom: 2px; }
+.reason-list { display: grid; gap: 6px; }
+.reason-list .check { padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; }
+.reason-list .check:has(input:checked) { border-color: var(--pine); background: var(--pine-soft); }
+
+/* El cierre: el resumen (pantalla 5), en la hoja y al terminar de cerrar */
+.drawer.wide { width: 620px; }
+.closing { display: grid; gap: 14px; }
+.closing .block { border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); overflow: hidden; }
+.closing .block-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-hover); }
+.closing .block-head h4 { margin: 0; font-size: 15px; font-weight: 800; flex: 1; }
+.closing .block .figs { padding: 2px 14px 6px; }
+.closing .block .fig { font-size: 14px; padding: 7px 0; }
+.closing .block .table td, .closing .block .table th { padding: 7px 14px; font-size: 14px; }
+.closing .headline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.closing .headline > div { padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.closing .headline > div > span:first-child { display: block; font-size: 13px; font-weight: 700; color: var(--text-2); }
+.closing .headline b { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.diff-pill { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 99px; font-weight: 800; font-size: 15px; }
+.diff-pill.ok { background: var(--success-soft); color: var(--success-text); }
+.diff-pill.short { background: var(--error-soft); color: var(--error-text); }
+.diff-pill.over { background: var(--urgent-soft); color: var(--urgent-text); }
+.closing .group-row td:first-child { padding-left: 14px; }
+.closing .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 14px; align-items: start; }
+
+/* Los cierres (pantalla 4) */
+.closings { display: flex; flex-direction: column; height: calc(100% - 50px); min-height: 0; }
+.closings .cash-list { flex: 1; }
+.filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.filters .input { width: 128px; height: 34px; font-size: 14px; border-radius: 10px; }
+.filters .select { width: auto; min-width: 170px; height: 34px; font-size: 14px; border-radius: 10px; }
+.filters .t-label { color: var(--ink); }
+
+/* Las cifras en renglones (como en Negocio): el nombre a la izquierda, el importe a la derecha */
+.figs { display: grid; }
+.fig { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border); }
+.fig:last-child { border-bottom: 0; }
+.fig > span:first-child { min-width: 0; color: var(--text-2); font-weight: 650; }
+.media-list .fig > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+.fig .v { font-weight: 800; white-space: nowrap; }
+.medium-dot { width: 10px; height: 10px; border-radius: 99px; flex: none; display: inline-block; }
+
+/* La lista de movimientos, con anchos fijos para que el importe siempre se vea */
+.cash-list .table.movs { table-layout: fixed; width: 100%; }
+.cash-list .table.movs col.c-time { width: 76px; }
+.cash-list .table.movs col.c-who { width: 128px; }
+.cash-list .table.movs col.c-marks { width: 112px; }
+.cash-list .table.movs col.c-amt { width: 118px; }
+.cash-list .table.movs col.c-menu { width: 50px; }
+.cash-list .table.movs td { overflow: hidden; text-overflow: ellipsis; }
+.table .medium-dot { margin-right: 8px; vertical-align: 1px; }
+.closing .block .table td:first-child { white-space: nowrap; }
+
+/* ---------------- 1.5 ----------------
+   La tarea: anotar lo que entra y sale y cerrar. Lo esperado, grande; «Cerrar la caja», el único turquesa. */
+.expected .t-total { font-size: 44px; line-height: 50px; }
+.expected .flow div { background: var(--sunken); }
+.expected .flow b { font-family: var(--font-display); font-weight: 500; }
+.media-card { padding: 8px 10px; }
+.media-card .media-list { padding: 0 6px 4px; }
+.why { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.since .quieter { font-weight: 600; }

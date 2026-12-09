@@ -2024,6 +2024,295 @@
    ]
   },
   {
+   "id": "v15-today-sales",
+   "title": "Vender → Ventas del día",
+   "module": "Versión 1.5 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/today-sales/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/today-sales/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-quotes",
+   "title": "Vender → Presupuestos",
+   "module": "Versión 1.5 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/quotes/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/quotes/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-customer-orders",
+   "title": "Vender → Pedidos de clientes",
+   "module": "Versión 1.5 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/customer-orders/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/customer-orders/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-not-sold",
+   "title": "Negocio → Lo que no se vendió",
+   "module": "Versión 1.5 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/not-sold/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/not-sold/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-free-items",
+   "title": "Catálogo → Ítems libres",
+   "module": "Versión 1.5 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/free-items/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/free-items/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-customers",
+   "title": "Negocio → Clientes",
+   "module": "Versión 1.5 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/customers/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/customers/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-customer",
+   "title": "La ficha del cliente",
+   "module": "Versión 1.5 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/customer/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/customer/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-to-remember",
+   "title": "Para recordar",
+   "module": "Versión 1.5 · 13 · Clientes",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/to-remember/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/to-remember/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-cash-register",
+   "title": "Negocio → Caja: la caja abierta",
+   "module": "Versión 1.5 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/cash-register/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/cash-register/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-close-register",
+   "title": "Cerrar la caja",
+   "module": "Versión 1.5 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/close-register/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/close-register/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-register-closings",
+   "title": "Caja → Cierres",
+   "module": "Versión 1.5 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/register-closings/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/register-closings/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-overview",
+   "title": "Negocio → Resumen",
+   "module": "Versión 1.5 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/overview/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/overview/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-business-sales",
+   "title": "Negocio → Ventas",
+   "module": "Versión 1.5 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/business-sales/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/business-sales/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-business-purchases",
+   "title": "Negocio → Compras",
+   "module": "Versión 1.5 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/business-purchases/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/business-purchases/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-inventory",
+   "title": "Negocio → Inventario",
+   "module": "Versión 1.5 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/inventory/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/inventory/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-expenses",
+   "title": "Negocio → Gastos",
+   "module": "Versión 1.5 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/expenses/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/expenses/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-accountant",
+   "title": "Negocio → Para el contador",
+   "module": "Versión 1.5 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/accountant/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/accountant/index.html"
+    }
+   ]
+  },
+  {
    "id": "v2-app-frame",
    "title": "El marco",
    "module": "Versión 2 · 00 · La aplicación",

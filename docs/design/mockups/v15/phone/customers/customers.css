@@ -1,0 +1,17 @@
+/* Clientes en el celular (13 · pantallas 1 y 3). Lo común del bloque, en sc.css; lo demás, en el kit. */
+.cu-remember { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; margin-bottom: 12px; text-align: left; font: inherit; color: inherit; transition: transform var(--time-micro) var(--ease); }
+.cu-remember:active { transform: scale(.98); }
+.cu-remember .ic { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--urgent-soft); color: var(--urgent-text); flex: none; }
+.cu-remember .grow { flex: 1; min-width: 0; display: grid; gap: 1px; }
+.cu-remember > .icon:last-child { color: var(--text-3); }
+.cu-asof { align-items: center; gap: 6px; margin: 0 4px 10px; }
+.cu-wb { margin: 8px 4px 0; font-size: 15px; }
+.cu-row { cursor: pointer; }
+.cu-row .end { display: grid; justify-items: end; gap: 2px; }
+.cu-row .end .btn { margin-top: 6px; }
+.sc-stats .stat .label { padding-right: 30px; }
+
+/* 1.5: «Para recordar» es una fila chica, no una tarjeta */
+.cu-remember { padding: 8px 12px !important; min-height: 48px; border-radius: 16px; box-shadow: none; }
+.cu-remember .ic { width: 30px; height: 30px; }
+.cu-remember b { font-family: var(--font-display); font-weight: 500; font-size: 15px; }

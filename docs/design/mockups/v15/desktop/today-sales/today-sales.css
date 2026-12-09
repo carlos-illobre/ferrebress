@@ -1,0 +1,81 @@
+/* Ventas del día (10 · pantalla 4) y Cambiar o devolver (pantalla 5). Lo común está en ../customers/sales-customers.css. */
+
+/* Los totales del día, en una sola franja (R12.2) */
+.split { grid-template-columns: minmax(0, 1fr) 420px; }
+.day-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 0; padding: 12px 6px; }
+.day-sum > .aside .lbl { font-size: 12px; }
+.day-sum > .aside .mid { font-size: 16px; line-height: 22px; }
+.day-sum > .by-method { flex-basis: 100%; border-right: 0; border-top: 1px solid var(--border); padding-top: 10px; display: flex; align-items: center; gap: 16px; }
+.by-method .bar { display: flex; gap: 2px; width: 200px; height: 10px; border-radius: 99px; overflow: hidden; flex: none; }
+.by-method .bar .mp { display: block; height: 100%; background: var(--c); }
+.by-method .bar .mp::before { display: none; }
+.by-method .legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+.by-method .legend b { font-weight: 800; margin-left: 2px; }
+.day-sum > .grow-col { flex: 1; min-width: 0; }
+.day-sum > div { padding: 0 18px; border-right: 1px solid var(--border); display: grid; gap: 2px; }
+.day-sum > .grow-col, .day-sum > div:nth-last-child(2) { border-right: 0; }
+.day-sum .lbl { font-size: 13px; font-weight: 700; color: var(--text-2); white-space: nowrap; }
+.day-sum .big { font-size: 26px; line-height: 30px; font-weight: 800; letter-spacing: -.02em; }
+.day-sum .mid { font-size: 18px; line-height: 24px; font-weight: 800; letter-spacing: -.01em; }
+.day-sum .small { font-size: 12px; color: var(--text-3); font-weight: 650; white-space: nowrap; }
+.day-sum .methods-line { display: grid; grid-template-columns: repeat(2, max-content); gap: 2px 20px; font-size: 14px; }
+.day-sum .methods-line .mp b { font-weight: 800; margin-left: 2px; }
+.day-sum .apart { display: grid; gap: 1px; font-size: 13px; }
+.day-sum .apart div { display: flex; justify-content: space-between; gap: 14px; }
+.day-sum .apart span:first-child { color: var(--text-2); font-weight: 650; }
+.day-sum .apart b { font-weight: 800; }
+.mine-note { font-size: 14px; color: var(--text-2); font-weight: 600; display: flex; gap: 8px; align-items: center; }
+
+.day-pill { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: var(--radius); background: var(--sunken); font-weight: 750; font-size: 14px; }
+
+/* Cambiar o devolver */
+.rx { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) 300px; gap: 16px; min-height: 380px; }
+.rx-col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rx-col .sec-title { margin: 0; }
+.rx-list { display: grid; gap: 8px; align-content: start; overflow: auto; max-height: 360px; padding: 2px; }
+.rx-item { border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; display: grid; gap: 8px; background: var(--surface); }
+.rx-item.is-on { border-color: var(--pine); box-shadow: 0 0 0 1px var(--pine) inset; }
+.rx-item.is-locked { background: var(--sunken); }
+.rx-item .top { display: flex; gap: 10px; align-items: flex-start; }
+.rx-item .top .grow { flex: 1; min-width: 0; }
+.rx-item .nm { font-weight: 700; font-size: 14px; line-height: 18px; }
+.rx-item .bottom { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.rx-item .qty { height: 36px; }
+.rx-item .qty input { width: 44px; }
+.rx-item .val { margin-left: auto; font-weight: 800; white-space: nowrap; }
+.rx-sum { grid-template-columns: minmax(0, 1fr); min-width: 0; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 14px 16px; display: grid; gap: 10px; align-content: start; }
+.rx-sum .result { font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
+.rx-sum .result.out { color: var(--error-text); }
+.rx-sum .result.in { color: var(--success-text); }
+.rx-pay { display: grid; gap: 6px; }
+.rx-pay .row { display: grid; grid-template-columns: minmax(0, 1fr) 118px; align-items: center; gap: 2px 8px; font-size: 14px; }
+.rx-pay .row .t-detail { grid-column: 1; font-size: 12px; }
+.rx-pay .row .input-group { grid-column: 2; grid-row: 1 / span 2; }
+.rx-search { position: relative; }
+.rx-results { position: absolute; left: 0; right: 0; top: 46px; z-index: 5; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-3); padding: 4px; display: none; }
+.rx-results.is-open { display: block; }
+.rx-results button { display: flex; width: 100%; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; text-align: left; font-size: 14px; }
+.rx-results button:hover, .rx-results button.is-marked { background: var(--pine-soft); }
+.rx-results button .grow { flex: 1; font-weight: 700; }
+.foot-why { font-size: 13px; color: var(--text-2); font-weight: 650; text-align: right; max-width: 360px; }
+
+/* Corregir */
+.fix { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; }
+.fix .mini-line { grid-template-columns: minmax(0, 1fr) auto auto 32px; align-items: center; }
+.fix .mini-line .qty { height: 34px; }
+.fix .mini-line .qty input { width: 40px; }
+
+/* ---------------- 1.5 ---------------- */
+.day-sum { padding: 14px 6px 10px; }
+.day-sum .big { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 34px; }
+.day-sum .mid { font-family: var(--font-display); font-weight: 500; font-size: 18px; }
+.day-sum > .grow-col { border-right: 0; }
+.day-sum > .day-more { border-right: 0; flex-basis: auto; align-self: center; padding: 0 12px; display: block; }
+.day-sum > .day-more[open] { flex-basis: 100%; order: 10; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
+.day-more-body { display: grid; gap: 10px; }
+.day-more .by-method { display: flex; align-items: center; gap: 16px; border: 0; padding: 0; }
+.apart-row { display: flex; gap: 22px; align-items: center; font-size: 13px; color: var(--text-2); font-weight: 600; }
+.apart-row b { color: var(--ink); font-weight: 700; margin-left: 4px; }
+.mine-note { font-size: 13px; }
+.danger-plain { color: var(--error-text); }
+.danger-plain:hover { background: var(--error-soft); color: var(--error-text); }
