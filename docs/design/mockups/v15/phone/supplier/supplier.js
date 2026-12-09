@@ -408,7 +408,7 @@
     FB.menu({ title: OWN ? "Lista propia" : FB.esc(SP.name), items: [
       can ? { icon: "upload", label: OWN ? "Subir la lista propia" : "Subir una lista", onClick: function () { FB.openUpload({ sid: sid }); } } : null,
       OWN && FB.can("loadLists") ? { icon: "file-down", label: "Bajar la planilla modelo", onClick: model } : null,
-      !OWN && can && FB.can("costs") ? { icon: "badge-percent", label: "Cargar una oferta", onClick: function () { S.part = "offers"; render(); offerSheet(null); } } : null,
+      !OWN && can && FB.can("costs") && FB.ext.installed("formats-offers") ? { icon: "badge-percent", label: "Cargar una oferta", onClick: function () { S.part = "offers"; render(); offerSheet(null); } } : null,
       !OWN && mg && FB.can("costs") && !SP.inactive ? { icon: "percent", label: "Agregar un descuento", onClick: function () { S.part = "billing"; render(); discSheet(null); } } : null,
       !OWN && mg ? "sep" : null,
       !OWN && mg && !SP.inactive ? { icon: "ban", label: "Dar de baja el proveedor", sub: "Sus productos pierden su costo. Se puede reactivar.", danger: true, onClick: dropSupplier } : null,
@@ -422,6 +422,8 @@
   /* ---------------- Eventos ---------------- */
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$;
+    if (!FB.ext.installed("formats-offers")) PARTS = PARTS.filter(function (p) { return p[0] !== "offers"; });   // 00 · R12.2: las ofertas vienen con «Otros formatos y ofertas»
+    if (!FB.ext.installed("dollar-products")) document.head.insertAdjacentHTML("beforeend", "<style>.sp-row-set:has([data-set=currency]), .sp-set:has([data-set=currency]) { display: none !important; }</style>");   // la moneda, con «Productos en dólares»
     render();
     document.addEventListener("cat:lists", render);
     document.addEventListener("click", function (e) {

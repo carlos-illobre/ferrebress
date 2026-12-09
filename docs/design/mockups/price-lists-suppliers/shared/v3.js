@@ -5,7 +5,7 @@
   var PL = window.PL, $ = PL.$, $$ = PL.$$, m = PL.miles;
   var lienzo = $("#lienzo"), q = "", sel = "bulonera", J = null, MAX = 7096;
 
-  lienzo.innerHTML = '<header class="e-cab"><button type="button" class="e-f" data-ir="products" aria-label="Volver a Catálogo"><img src="../../../../common/brand/isotype.svg" alt="" width="28" height="28"></button>' +
+  lienzo.innerHTML = '<header class="e-cab"><button type="button" class="e-f" data-ir="products" aria-label="Volver a Catálogo"><img src="../../../../common/brand-previous/isotype.svg" alt="" width="28" height="28"></button>' +
     '<div class="e-tit"><h1 class="t-titulo">Listas de precios</h1><div class="t-detalle" id="e-sub"></div></div>' +
     '<label class="e-busca"><i class="i" data-i="search"></i><input id="q" type="search" placeholder="Escribí para buscar" aria-label="Buscar un proveedor" autocomplete="off"></label>' +
     '<button type="button" class="btn btn-accion grande e-subir" id="subir" data-sube data-c><i class="i" data-i="upload"></i>Subir lista <span class="kbd siempre">Alt S</span></button></header>' +

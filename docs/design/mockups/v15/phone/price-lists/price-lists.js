@@ -43,7 +43,7 @@
     var costs = FB.can("viewCosts");
     var n = active().filter(function (s) { return !s.own; }).length;
     // 1.5: una línea chica con cuántos hay y, al lado, solo los pendientes que existen (filtran al tocarlos)
-    var h = '<span class="quiet pl-n"><b>' + n + "</b> " + (n === 1 ? "proveedor" : "proveedores") + " y la lista propia</span>";
+    var h = '<span class="quiet pl-n"><b>' + n + "</b> " + (n === 1 ? "proveedor" : "proveedores") + (CAT.SUPPLIERS.some(function (s) { return s.own; }) ? " y la lista propia" : "") + "</span>";
     if (costs) h += stat("waiting", count("waiting"), "hourglass", "urgent") + stat("unreadable", count("unreadable"), "file-x", "error") + stat("question", count("question"), "message-circle", "");
     $("[data-stats]").innerHTML = CAT.SUPPLIERS.length ? h : "";
     FB.decorate($("[data-stats]"));

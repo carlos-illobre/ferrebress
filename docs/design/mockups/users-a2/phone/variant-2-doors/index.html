@@ -246,7 +246,7 @@
   // ---- El pase ----
   function pase() {
     var c = $("#correo").value.trim(), n = $("#nombre-nuevo").value.trim();
-    $("#pase").innerHTML = '<div class="franja"><img src="../../../../common/brand/logo-on-dark.png" alt="Ferrebress"></div><div class="cp">' + U.cara({ nombre: n, nunca: true }) + '<div class="pn">' + (n || c || "Nombre") + '</div><div class="pc">' + (n ? c : "Todavía no entró") + "</div></div>";
+    $("#pase").innerHTML = '<div class="franja"><img src="../../../../common/brand-previous/logo-on-dark.png" alt="Ferrebress"></div><div class="cp">' + U.cara({ nombre: n, nunca: true }) + '<div class="pn">' + (n || c || "Nombre") + '</div><div class="pc">' + (n ? c : "Todavía no entró") + "</div></div>";
     U.pintar($("#pase"));
   }
   $("#btn-autorizar").onclick = function () { $("#pase").classList.remove("vuela"); pase(); U.abrir("hoja-autorizar"); };

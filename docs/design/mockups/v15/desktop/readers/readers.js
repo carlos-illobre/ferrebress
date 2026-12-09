@@ -71,7 +71,7 @@
     var body = '<div class="dp-section"><div class="t-label">Proveedor</div><div class="t-body">' + esc(supName(r)) + pick + "</div></div>" +
       '<div class="dp-section"><div class="t-label">Estado</div><div class="t-body">' + (r.on ? '<span class="pill success">Activo</span>' : '<span class="pill">Desactivado</span>') + ' <button class="help-q" data-help="' + (r.on ? "Se prueba con cada planilla de este proveedor." : "No se usa desde la planilla siguiente.") + ' Un lector no se edita: un formato nuevo es un lector nuevo." data-help-title="Estado" aria-label="Qué es">?</button></div></div>' +
       '<div class="dp-section"><div class="t-label">Última lista que leyó</div><div class="t-body">' + esc(r.last) + "</div></div>";
-    if (r.origin === "ai") {
+    if (r.origin === "ai" && FB.ext.installed("ai-readers")) {
       if (!cost) body += '<div class="dp-section"><div class="t-label">Lo conversado con la IA</div><div class="t-detail">' + FB.icon("lock", "icon-s") + " Se ve con «Ver costos».</div></div>";
       else if (!r.chat) body += '<div class="dp-section"><div class="t-label">Lo conversado con la IA</div><div class="t-detail">La IA lo escribió sin preguntar nada, en ' + r.tries + " intentos · costó US$ " + r.cost.toFixed(2).replace(".", ",") + ".</div></div>";
       else body += '<details class="disclosure dp-chat"><summary>Lo conversado con la IA<span class="sum-val">' + r.tries + " de 3 intentos · US$ " + r.cost.toFixed(2).replace(".", ",") + '</span></summary><div class="disclosure-body"><div class="quieter" style="margin-bottom:8px">Por qué lee como lee</div><div class="thread">' + CHAT.map(function (m) {

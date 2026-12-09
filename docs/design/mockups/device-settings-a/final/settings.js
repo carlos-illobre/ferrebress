@@ -71,7 +71,7 @@
     var c = document.createElement("div");
     c.className = "capa";
     c.innerHTML = '<div class="dialogo" role="dialog" aria-modal="true" aria-labelledby="pedido-titulo">' + (celu() ? '<div class="asa"></div>' : "") +
-      '<div class="pedido-nav"><span class="pedido-ico"><img src="../../../common/brand/isotype.svg" alt=""></span><h2 id="pedido-titulo">¿Instalar la aplicación?</h2><span class="pedido-sitio">Ferrebress · ferrebress.com.ar</span></div>' +
+      '<div class="pedido-nav"><span class="pedido-ico"><img src="../../../common/brand-previous/isotype.svg" alt=""></span><h2 id="pedido-titulo">¿Instalar la aplicación?</h2><span class="pedido-sitio">Ferrebress · ferrebress.com.ar</span></div>' +
       '<p class="t-detalle pedido-nota">Esto lo pregunta el navegador, no Ferrebress. Queda con su ícono, como cualquier otra aplicación.</p>' +
       '<div class="pie-dialogo"><button type="button" class="btn btn-fantasma" data-cerrar>Cancelar</button><button type="button" class="btn btn-oscuro" data-confirma>Instalar</button></div></div>';
     document.body.appendChild(c);

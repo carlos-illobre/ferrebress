@@ -112,7 +112,9 @@
     if (u.phase === "uploading") {
       u.t = setInterval(function () {
         u.up = Math.min(100, u.up + (u.size > 5 ? 6 : 22));
-        if (u.up >= 100) { clearInterval(u.t); u.phase = u.rows > BIG_ROWS ? "big" : u.ai ? "ai" : "reading"; draw(); tick(u); return; }
+        if (u.up >= 100) { clearInterval(u.t); u.phase = u.rows > BIG_ROWS ? "big" : u.ai ? "ai" : "reading";
+          if (u.phase === "ai" && aiMode === "noext") { u.phase = "failed"; u.why = "No se pudo leer: ningún lector la reconoce. Espera el de una versión nueva."; markUnreadable(u); draw(); return; }
+          draw(); tick(u); return; }
         drawOne(u);
       }, 260);
       return;
@@ -305,12 +307,13 @@
 
   document.addEventListener("fb:ready", function () {
     FB = window.FB; CAT = window.CAT; $ = FB.$; $$ = FB.$$;
+    if (!FB.ext.installed("ai-readers")) { aiMode = "noext"; SAMPLES.forEach(function (s) { if (s.ai) s.what = "Formato nuevo: ningún lector la reconoce"; }); }   // 00 · R12.2
     FB.openUpload = openUpload; FB.pickSupplier = pickSupplier; FB.newSupplier = newSupplier; FB.dropUpload = dropFile;
     // Alt G: completa o solo cambios de la subida más nueva
     document.addEventListener("keydown", function (e) {
       if (!e.altKey || e.code !== "KeyG" || !ups.length || FB.top()) return;
       e.preventDefault(); var u = ups[0]; u.kind = u.kind === "full" ? "changes" : "full"; drawOne(u);
     });
-    if (FB.can("loadLists")) FB.addState({ id: "ai", label: "La IA, si hay que escribir un lector", value: aiMode, options: [["ok", "Andando"], ["cap", "Se alcanzó el tope"], ["nokey", "Falta la clave"], ["credit", "Sin crédito"], ["down", "Claude no contesta"]], onChange: function (v) { aiMode = v; } });
+    if (FB.can("loadLists") && aiMode !== "noext") FB.addState({ id: "ai", label: "La IA, si hay que escribir un lector", value: aiMode, options: [["ok", "Andando"], ["cap", "Se alcanzó el tope"], ["nokey", "Falta la clave"], ["credit", "Sin crédito"], ["down", "Claude no contesta"]], onChange: function (v) { aiMode = v; } });
   });
 })();

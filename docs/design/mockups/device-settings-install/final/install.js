@@ -105,7 +105,7 @@
     p.innerHTML =
       '<div class="nav-pedido-dlg" role="dialog" aria-modal="true" aria-labelledby="nav-pedido-titulo">' +
       '<h3 class="nav-pedido-titulo" id="nav-pedido-titulo">¿Instalar app?</h3>' +
-      '<div class="nav-pedido-app"><span class="app-icono"><img src="../../../common/brand/isotype.svg" alt=""></span><div><b>Ferrebress</b><span>ferrebress.com.ar</span></div></div>' +
+      '<div class="nav-pedido-app"><span class="app-icono"><img src="../../../common/brand-previous/isotype.svg" alt=""></span><div><b>Ferrebress</b><span>ferrebress.com.ar</span></div></div>' +
       '<div class="nav-pedido-botones"><button type="button" data-no>Cancelar</button><button type="button" class="lleno" data-si>Instalar</button></div></div>';
     celu.appendChild(p);
     requestAnimationFrame(function () { requestAnimationFrame(function () { p.classList.add("ver"); }); });

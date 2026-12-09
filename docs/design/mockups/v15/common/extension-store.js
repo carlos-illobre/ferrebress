@@ -14,14 +14,16 @@
     isSuper: q0.get("super") === "1",            // R4.6
     race: q0.get("race") === "1",                // R5.1
     myreq: q0.get("myreq") || "none",            // none | asked | declined (R12.1, R12.3)
-    reqs: q0.get("reqs") || "some",              // some | none (R12.2)
+    reqs: null,                                  // some | none (R12.2): lo guarda el marco (estado «Pedidos de extensiones sin contestar»)
+    fresh: q0.get("fresh") || "one",             // one | none: «Nueva» los primeros 30 días
     work: null,                                  // { ids, phase: "down"|"inst", pct, failed }
     retried: false
   };
   var DEL_KEY = "fb-v15-ext-deleted";
   function deleted() { try { return JSON.parse(sessionStorage.getItem(DEL_KEY) || "[]"); } catch (e) { return []; } }
   function setDeleted(l) { try { sessionStorage.setItem(DEL_KEY, JSON.stringify(l)); } catch (e) { /* nada */ } }
-  var REQ = S.reqs === "none" ? [] : C.REQUESTS.slice();
+  var REQ = null;   // se arma al empezar, con lo que guarda el marco
+  var FRESH = { "ai-readers": 12 };   // días desde que salió en el catálogo
   var ui = {};
 
   function esc(s) { return FB.esc(s == null ? "" : s); }
@@ -37,6 +39,8 @@
   function repaint() { ui.paint(); }
 
   /* ---------- Lo que se ve ---------- */
+  function isNew(e) { return S.fresh !== "none" && FRESH[e.id] != null && FRESH[e.id] < 30; }
+  function newPill(e) { return isNew(e) ? '<span class="pill action sm" title="Salió hace ' + FRESH[e.id] + ' días">Nueva</span>' : ""; }
   function statusPill(e) {
     if (inst(e.id)) return '<span class="pill success sm">' + FB.icon("circle-check", "icon-s") + (e.who === "me" ? "Instalada para vos" : "Instalada") + "</span>";
     if (S.work && S.work.ids.indexOf(e.id) >= 0) return '<span class="pill action sm">' + (S.work.phase === "down" ? "Descargando…" : "Instalando…") + "</span>";
@@ -46,7 +50,7 @@
   function rowHtml(e) {
     return '<button class="xs-row' + (e.id === S.sel ? " is-open" : "") + '" data-x="' + e.id + '"><span class="type-ico lg ' + (inst(e.id) ? "pine" : "") + '">' + FB.icon(e.icon, "icon") + '</span>' +
       '<span style="min-width:0"><span class="nm">' + esc(e.name) + '</span><span class="sh" style="display:block">' + esc(e.short) + '</span><span class="who">' + C.whoLabel(e) + " · Gratis</span></span>" +
-      '<span class="st">' + statusPill(e) + "</span></button>";
+      '<span class="st">' + newPill(e) + statusPill(e) + "</span></button>";
   }
   function summaryLine() {
     var n = C.LIST.filter(function (e) { return inst(e.id); }).length;
@@ -63,7 +67,7 @@
         (whys.length ? '<div class="why quieter">«' + esc(whys[0][2]) + "»</div>" : "") + '</div><div class="acts"><button class="btn sm btn-dark" data-a="req-install"' + (S.catalog === "down" ? " disabled" : "") + '>Instalar</button><button class="btn sm btn-plain" data-a="req-no">Ahora no</button></div></div>';
     }).join("") + "</div>";
   }
-  function listHtml() { return C.LIST.map(rowHtml).join(""); }
+  function listHtml() { return C.LIST.filter(isNew).concat(C.LIST.filter(function (e) { return !isNew(e); })).map(rowHtml).join(""); }   // las nuevas, arriba
 
   function shotHtml(e, cap, big) {
     var rows = big ? 6 : 3, r = "";
@@ -113,7 +117,7 @@
       '<button class="btn btn-primary lg" data-a="install" data-key="I"' + (down || FB.offline() ? " disabled" : "") + ">" + FB.icon("download", "icon-s") + (miss.length ? "Instalar las " + (miss.length + 1) : "Instalar") + (e.who === "me" ? " para vos" : "") + "</button>";
   }
   function cardHtml(e) {
-    return '<div class="xs-head"><span class="type-ico ' + (inst(e.id) ? "pine" : "") + '">' + FB.icon(e.icon, "icon") + '</span><div style="min-width:0"><h2>' + esc(e.name) + '</h2><div class="pills"><span class="pill sm">Gratis</span><span class="pill sm outline">' + C.whoLabel(e) + '</span><span class="pill sm outline">' + e.size + "</span>" + statusPill(e) + "</div></div></div>" +
+    return '<div class="xs-head"><span class="type-ico ' + (inst(e.id) ? "pine" : "") + '">' + FB.icon(e.icon, "icon") + '</span><div style="min-width:0"><h2>' + esc(e.name) + '</h2><div class="pills"><span class="pill sm">Gratis</span><span class="pill sm outline">' + C.whoLabel(e) + '</span><span class="pill sm outline">' + e.size + "</span>" + newPill(e) + statusPill(e) + "</div></div></div>" +
       '<div class="xs-act">' + actionHtml(e) + "</div>" +
       '<p class="xs-long">' + esc(e.long) + "</p>" +
       '<div class="xs-sec"><div class="group-head">Qué agrega</div>' + addsHtml(e) + "</div>" +
@@ -153,7 +157,7 @@
         if (restart) { S.work.phase = "restart"; ui.paintCard(); FB.reconnecting(2400); }
         setTimeout(function () {
           FB.ext.save(FB.ext.list().concat(ids)); S.work = null;
-          REQ = REQ.filter(function (r) { return ids.indexOf(r.ext) < 0; });   // R12.3: deja sus pedidos contestados
+          REQ = REQ.filter(function (r) { return ids.indexOf(r.ext) < 0; }); if (!REQ.length) FB.ext.setReqs("none");   // R12.3: deja sus pedidos contestados
           paintCount(); repaint();
           FB.toast("Instalaste " + names(list.map(q)), { ok: true });
         }, restart ? 2600 : 200);
@@ -190,6 +194,7 @@
   function ask() { S.myreq = "asked"; repaint(); FB.toast("Se la pediste al administrador", { ok: true }); }
   function reqNo(id) {
     var r = REQ.filter(function (x) { return x.ext === id; })[0]; REQ = REQ.filter(function (x) { return x !== r; });
+    if (!REQ.length) FB.ext.setReqs("none");
     paintCount(); repaint(); FB.toast("Ahora no: les avisa a " + esc(names(r.people.map(function (p) { return p[0]; }))), { icon: "circle-slash" });
   }
   function shot(e, i) {
@@ -213,17 +218,17 @@
   function states() {
     function rl(k, v) { var u = new URL(location.href); u.searchParams.set(k, v); location.href = u.toString(); }
     FB.addState({ id: "xs-sel", label: "La ficha abierta", value: S.sel, options: C.LIST.map(function (e) { return [e.id, e.name]; }), onChange: function (v) { rl("sel", v); } });
+    FB.addState({ id: "xs-fresh", label: "Extensión nueva (30 días)", value: S.fresh, options: [["one", "«Lectores generados por IA», hace 12 días"], ["none", "Ninguna"]], onChange: function (v) { rl("fresh", v); } });
     FB.addState({ id: "xs-catalog", label: "El catálogo de Ferrebress", value: S.catalog, options: [["ok", "Contesta"], ["down", "No contesta"]], onChange: function (v) { rl("catalog", v); } });
     FB.addState({ id: "xs-fail", label: "Al instalar", value: S.fail, options: [["ok", "Sale bien"], ["fail", "Falla (y anda al probar de nuevo)"]], onChange: function (v) { rl("fail", v); } });
     FB.addState({ id: "xs-busy", label: "Lo que está en curso", value: S.busy, options: [["some", "Un conteo abierto, un rol armado, una oferta y una lista en dólares"], ["none", "Nada"]], onChange: function (v) { rl("busy", v); } });
     FB.addState({ id: "xs-super", label: "Superadministrador", value: S.isSuper ? "1" : "0", options: [["0", "No"], ["1", "Sí: puede borrar los datos"]], onChange: function (v) { rl("super", v); } });
     FB.addState({ id: "xs-race", label: "Dos a la vez", value: S.race ? "1" : "0", options: [["0", "Nadie más"], ["1", "Héctor instala o desinstala antes"]], onChange: function (v) { rl("race", v); } });
-    FB.addState({ id: "xs-reqs", label: "Pedidos sin contestar", value: S.reqs, options: [["some", "Uno: Lectores generados por IA"], ["none", "Ninguno"]], onChange: function (v) { rl("reqs", v); } });
     FB.addState({ id: "xs-myreq", label: "Tu pedido (Vendedor)", value: S.myreq, options: [["none", "Sin pedir"], ["asked", "Pedida"], ["declined", "El administrador dijo que no"]], onChange: function (v) { rl("myreq", v); } });
   }
 
   window.XS = {
     S: S, C: C, listHtml: listHtml, reqsHtml: reqsHtml, catalogNotice: catalogNotice, summaryLine: summaryLine, cardHtml: cardHtml, footHtml: footHtml, onClick: onClick,
-    start: function (o) { FB = window.FB; ui = o; paintCount(); states(); }
+    start: function (o) { FB = window.FB; ui = o; S.reqs = FB.ext.reqs(); REQ = S.reqs === "none" ? [] : C.REQUESTS.slice(); FB.ext.seen(); paintCount(); states(); }
   };
 })();

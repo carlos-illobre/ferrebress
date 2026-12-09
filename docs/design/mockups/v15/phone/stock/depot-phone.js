@@ -102,6 +102,7 @@
     else if (!items.length) body = empty("history", "Todavía no se movió", p.stock == null ? "Está «sin contar»: su primer número sale de contarlo o de un «Hay N»." : "Cada venta, compra o ajuste aparece acá.");
     else body = '<div class="quieter" style="margin:0 4px 10px">' + F.esc(p.desc) + "</div>" + '<div class="list">' + items.map(function (it) {
       var who = D.person(it.who);
+      if (it.link === "count-history" && !window.FB.ext.installed("counts")) it = Object.assign({}, it, { link: null });   // sin «Conteos», sin ir al conteo (00 · R12.2)
       var ref = it.ref ? (it.link !== "today-sales" || F.can("sell") ? ' <a class="link" href="#" data-go="' + it.link + '">' + it.ref + "</a>" : " " + it.ref) : it.link ? ' <a class="link" href="#" data-go="' + it.link + '">Ver el conteo</a>' : "";
       var to = it.entered != null ? '<span class="num">+ ' + F.qty(it.entered, p.unit) + "</span><small>sigue sin contar</small>" :
         '<span class="num">' + F.qty(it.to, p.unit) + "</span><small>había " + F.qty(it.from, p.unit) + "</small>";

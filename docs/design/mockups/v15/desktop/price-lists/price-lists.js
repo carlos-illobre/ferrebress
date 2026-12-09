@@ -42,7 +42,7 @@
   function renderStats() {
     var costs = FB.can("costs");
     var n = active().filter(function (s) { return !s.own; }).length;
-    $(".pl-count").innerHTML = "<b>" + n + "</b> proveedores y la lista propia";
+    $(".pl-count").innerHTML = "<b>" + n + "</b> proveedores" + (CAT.SUPPLIERS.some(function (s) { return s.own; }) ? " y la lista propia" : "");
     var h = "";
     if (costs) h +=
       stat("waiting", "En espera", count("waiting"), "hourglass", "urgent", "1") +

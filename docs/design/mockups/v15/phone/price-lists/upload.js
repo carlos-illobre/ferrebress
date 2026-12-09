@@ -95,7 +95,9 @@
     if (u.phase === "uploading") {
       u.t = setInterval(function () {
         u.up = Math.min(100, u.up + (u.size > 5 ? 6 : 22));
-        if (u.up >= 100) { clearInterval(u.t); u.phase = u.rows > BIG_ROWS ? "big" : u.ai ? "ai" : "reading"; draw(); tick(u); return; }
+        if (u.up >= 100) { clearInterval(u.t); u.phase = u.rows > BIG_ROWS ? "big" : u.ai ? "ai" : "reading";
+          if (u.phase === "ai" && aiMode === "noext") { u.phase = "failed"; u.why = "No se pudo leer: ningún lector la reconoce. Espera el de una versión nueva."; markUnreadable(u); draw(); return; }
+          draw(); tick(u); return; }
         draw();
       }, 260);
       return;
@@ -287,8 +289,9 @@
 
   document.addEventListener("fb:ready", function () {
     FB = window.FB; CAT = window.CAT; $ = FB.$; $$ = FB.$$;
+    if (!FB.ext.installed("ai-readers")) { aiMode = "noext"; SAMPLES.forEach(function (s) { if (s.ai) s.what = "Formato nuevo: ningún lector la reconoce"; }); }   // 00 · R12.2
     FB.openUpload = openUpload; FB.pickSupplier = pickSupplier; FB.newSupplier = newSupplier;
     document.addEventListener("click", function (e) { var t = e.target.closest('[data-a="tray"]'); if (t) openTray(); });
-    if (FB.can("loadLists")) FB.addState({ id: "ai", label: "La IA, si hay que escribir un lector", value: aiMode, options: [["ok", "Andando"], ["cap", "Llegó al tope"], ["nokey", "Falta la clave"], ["credit", "Sin crédito"], ["down", "Claude no contesta"]], onChange: function (v) { aiMode = v; } });
+    if (FB.can("loadLists") && aiMode !== "noext") FB.addState({ id: "ai", label: "La IA, si hay que escribir un lector", value: aiMode, options: [["ok", "Andando"], ["cap", "Llegó al tope"], ["nokey", "Falta la clave"], ["credit", "Sin crédito"], ["down", "Claude no contesta"]], onChange: function (v) { aiMode = v; } });
   });
 })();

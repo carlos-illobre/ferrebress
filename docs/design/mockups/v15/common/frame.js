@@ -123,6 +123,20 @@
   var EXT_STATE = { id: "ext", label: "Extensiones instaladas", value: function () { return extValue(); },
     options: [["all", "Todas (las 16)"], ["core", "Ninguna: solo el núcleo"], ["noai", "Todas menos «IA» y «Lectores generados por IA»"], ["custom", "Como quedaron en la tienda (de arranque, todas menos «Lectores generados por IA»)"]],
     onChange: function (v) { if (v !== "custom") extSave(extPreset(v)); var u = new URL(location.href); u.searchParams.delete("ext"); location.href = u.toString(); } };
+
+  /* 18 · R12.2: los pedidos sin contestar (cuentan en Más para quien instala) y el punto de lo nuevo en Extensiones,
+     hasta que la persona abre la tienda. Viven en la sesión del navegador, como lo instalado. */
+  function ss(k, d) { try { return sessionStorage.getItem(k) || d; } catch (e) { return d; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } }
+  function extReqs() { return ss("fb-v15-ext-reqs", "some"); }
+  function extSeen() { return ss("fb-v15-ext-seen", "no") === "yes"; }
+  var EXT_REQ_STATE = { id: "ext-reqs", label: "Pedidos de extensiones sin contestar", value: function () { return extReqs(); },
+    options: [["some", "Uno: «Lectores generados por IA», de Tomás y Marcos"], ["none", "Ninguno"]],
+    onChange: function (v) { ssSet("fb-v15-ext-reqs", v); location.reload(); } };
+  var EXT_NEW_STATE = { id: "ext-new", label: "La tienda, para quien entró", value: function () { return extSeen() ? "seen" : "new"; },
+    options: [["new", "Hay una nueva y no abrió la tienda (punto en Extensiones)"], ["seen", "Ya abrió la tienda (sin punto)"]],
+    onChange: function (v) { ssSet("fb-v15-ext-seen", v === "seen" ? "yes" : "no"); location.reload(); } };
+  function newDot(o) { return o.id === "extension-store" && !extSeen() ? '<span class="new-dot" role="img" aria-label="Hay algo nuevo" style="width:8px;height:8px;border-radius:50%;background:var(--pine);flex:none;margin-right:4px"></span>' : ""; }
   /* «Ya no está instalada» (18 · R4.4): la pantalla de una extensión que no está muestra el aviso y a los
      5 segundos vuelve a la primera opción del menú, como al perder un permiso (02 · R7.7). */
   function firstOption() { for (var i = 0; i < PARTS.length; i++) { var p = PARTS[i]; if (p.tabs) { var t = p.tabs.filter(avail)[0]; if (t) return t; } } return { id: "sale", name: "Vender" }; }
@@ -168,7 +182,7 @@
       { id: "customers", name: "Clientes" },                                  // 13 · R1.3
       { id: "suppliers-debt", name: "Proveedores" },                          // 11 · pantalla 7: sin permiso, los contactos
       { id: "not-sold", name: "Lo que no se vendió", perm: "notSold" }] },    // 10 · R1.2
-    { id: "more", name: "Más", icon: "ellipsis", key: "M", countOf: ["administration"], options: [   // 00 · R1.9: solo las anomalías abiertas; Mejoras y errores lleva el suyo en su opción
+    { id: "more", name: "Más", icon: "ellipsis", key: "M", countOf: ["administration", "extension-store"], options: [   // 00 · R1.9: las anomalías abiertas y, para quien instala, los pedidos de extensiones; Mejoras y errores lleva el suyo en su opción
       { id: "processes", name: "Procesos", icon: "workflow", key: "O", perm: ["viewProcesses", "drawProcesses"] },
       { id: "tickets", name: "Mejoras y errores", icon: "bug", key: "E", countOf: ["tickets", "all-tickets"], tabs: [
         { id: "tickets", name: "Mis avisos" },                                // 12 · R1.2
@@ -195,7 +209,7 @@
     "tickets": { n: 2 },                                   // 12 · R7.2: avisos propios que cambiaron
     "all-tickets": { n: 4, perm: "tickets" },              // 12 · R7.3: nuevos o con mensaje del autor
     "unreported-errors": { n: 5, perm: "tickets" },
-    "extension-store": { n: 1, perm: "installExtensions" }   // 18 · R12.2: pedidos de extensiones sin contestar
+    "extension-store": { n: (extReqs() === "some" && !installed("ai-readers") ? 1 : 0), perm: "installExtensions" }   // 18 · R12.2: pedidos de extensiones sin contestar
   };
   function countOf(id) { var c = COUNTS[id]; return c && c.n && can(c.perm) ? c.n : 0; }
   function sumOf(ids) { return (ids || []).reduce(function (a, id) { return a + countOf(id); }, 0); }
@@ -962,7 +976,7 @@
     var more = PARTS.filter(function (p) { return p.id === "more"; })[0];
     var html = '<div class="menu-list" style="width:260px">' + more.options.filter(optionVisible).map(function (o) {
       return '<button class="menu-item' + (o.soon ? " is-disabled" : "") + '" ' + (o.soon ? 'aria-disabled="true"' : 'data-go="' + (o.tabs ? o.tabs.filter(avail)[0].id : o.id) + '" data-menu-key="' + o.key + '"') + ">" +
-        icon(o.icon, "icon") + '<span class="grow">' + o.name + "</span>" + (o.soon ? '<span class="soon">Pronto</span>' : "") + countHtml(optionCount(o)) + "</button>";
+        icon(o.icon, "icon") + '<span class="grow">' + o.name + "</span>" + newDot(o) + (o.soon ? '<span class="soon">Pronto</span>' : "") + countHtml(optionCount(o)) + "</button>";
     }).join("") + "</div>";
     popover(anchor, html, { side: "right", menuKeys: true });
   }
@@ -1225,7 +1239,7 @@
         { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] },
         { id: "theme", label: "Modo", value: themeValue, options: [["device", "Como el dispositivo"], ["light", "Claro"], ["dark", "Oscuro"]], onChange: function (v) { window.FBTheme.set(v); } },
         { id: "palette", label: "Paleta", value: function () { return window.FBPalette.get(); }, options: window.FBPalette.list, onChange: function (v) { window.FBPalette.set(v); } },
-        EXT_STATE
+        EXT_STATE, EXT_REQ_STATE, EXT_NEW_STATE
       ].concat(extraStates);
       var p = h('<div class="mock-states"><h4>Estados de la maqueta <button aria-label="Cerrar">×</button></h4></div>');
       groups.forEach(function (g) {
@@ -1370,7 +1384,7 @@
     setCount: setCount, count: countOf, permName: permName, PERMISSIONS: PERM, prefs: prefs, time: fmtTime,
     help: help, locate: locate, placeInk: function () { placeInk(true); },
     unsentPill: unsentPill, reviewPill: reviewPill, reconnecting: reconnecting,
-    ext: { ids: EXT_IDS, installed: installed, list: function () { return extSet.slice(); }, save: extSave, ofScreen: function (id) { return SCREEN_EXT[id] || null; } }
+    ext: { ids: EXT_IDS, installed: installed, reqs: extReqs, setReqs: function (v) { ssSet("fb-v15-ext-reqs", v); }, seen: function () { ssSet("fb-v15-ext-seen", "yes"); $$(".new-dot").forEach(function (d) { d.parentNode.removeChild(d); }); }, list: function () { return extSet.slice(); }, save: extSave, ofScreen: function (id) { return SCREEN_EXT[id] || null; } }
   };
   loadState();
   /* El favicon y el ícono de la aplicación: la F de cintas; la simplificada, para los 16 px */

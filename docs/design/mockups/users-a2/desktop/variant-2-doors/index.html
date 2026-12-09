@@ -126,7 +126,7 @@
 <body>
 <div class="app">
   <nav class="lateral">
-    <img class="logo-img" src="../../../../common/brand/logo-on-light.png" alt="Ferrebress">
+    <img class="logo-img" src="../../../../common/brand-previous/logo-on-light.png" alt="Ferrebress">
     <a class="nav-item" data-ir="sales"><i class="i" data-i="shopping-cart"></i><span class="txt">Vender</span><span class="insignia">3</span></a>
     <a class="nav-item" data-ir="products"><i class="i" data-i="tags"></i><span class="txt">Catálogo</span></a>
     <a class="nav-item" data-ir="stock"><i class="i" data-i="package"></i><span class="txt">Depósito</span></a>
@@ -327,7 +327,7 @@
   // ---- El pase ----
   function pase() {
     var c = $("#correo").value.trim(), n = $("#nombre-nuevo").value.trim(), fake = { nombre: n, correo: c || "correo@gmail.com", nunca: true };
-    $("#pase").innerHTML = '<div class="franja"><img src="../../../../common/brand/logo-on-dark.png" alt="Ferrebress"></div><div class="cuerpo-p">' + U.cara(fake, "xl") +
+    $("#pase").innerHTML = '<div class="franja"><img src="../../../../common/brand-previous/logo-on-dark.png" alt="Ferrebress"></div><div class="cuerpo-p">' + U.cara(fake, "xl") +
       '<div class="pn">' + (n || c || "Nombre") + '</div><div class="pc">' + (n ? c : c ? "Hasta que entre, se ve el correo" : "") + '</div><div class="pp"><span class="pastilla pino">Administrador</span><span class="pastilla urgente">Todavía no entró</span></div>' +
       '<div class="pie-p"><i class="i i-s" data-i="log-in"></i>Entra con Google. Sin correo de aviso.</div></div>';
     U.pintar($("#pase"));

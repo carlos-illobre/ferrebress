@@ -2,7 +2,7 @@
    pantallas muestren exactamente lo mismo. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var LOGO = "../../../../common/brand/isotype.svg";
+  var LOGO = "../../../../common/brand-previous/isotype.svg";
 
   function op(o) {
     return '<button class="op" role="radio" aria-checked="' + (o.on ? "true" : "false") + '"' + (o.dis ? " disabled" : "") + ' data-op="' + o.id + '">' +

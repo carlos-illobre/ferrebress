@@ -65,7 +65,7 @@
   }
 
   function codeView() {
-    return '<div class="cod"><div class="qr" id="qr">' + V.qr(seed, "#121513") + '<span class="iso"><img src="../../../../common/brand/isotype.svg" alt=""></span><span class="ok"><i class="i i-xl" data-i="check"></i></span></div>' +
+    return '<div class="cod"><div class="qr" id="qr">' + V.qr(seed, "#121513") + '<span class="iso"><img src="../../../../common/brand-previous/isotype.svg" alt=""></span><span class="ok"><i class="i i-xl" data-i="check"></i></span></div>' +
       "<div><ol><li>En el celular, con tu misma cuenta, tocá la isla de arriba.</li><li>Tocá «Leer» y apuntá acá.</li><li>Listo: el celular viene a esta pantalla.</li></ol>" +
       (V.linked() ? '<div class="aviso-isla"><i class="i" data-i="triangle-alert"></i><span>Si lo lee otro celular, reemplaza a ' + V.FACTS.con + ".</span></div>" : "") +
       '<div class="anillo"><span>Se renueva en <b id="cuenta">1:00</b></span><span class="riel"><b id="riel"></b></span></div>' +

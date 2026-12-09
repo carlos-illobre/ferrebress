@@ -368,6 +368,8 @@
   /* ---------------- Eventos ---------------- */
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$;
+    if (!FB.ext.installed("formats-offers")) PARTS = PARTS.filter(function (p) { return p[0] !== "offers"; });   // 00 · R12.2: las ofertas vienen con «Otros formatos y ofertas»
+    if (!FB.ext.installed("dollar-products")) document.head.insertAdjacentHTML("beforeend", "<style>.sp-row-set:has([data-set=currency]), .sp-set:has([data-set=currency]) { display: none !important; }</style>");   // la moneda, con «Productos en dólares»
     $$("[data-need]").forEach(function (b) { if (!FB.can(b.dataset.need)) b.remove(); });
     if (OWN) { var crumbH = $(".header h1"); if (crumbH) crumbH.textContent = "Lista propia"; }
     render();

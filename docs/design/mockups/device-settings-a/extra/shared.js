@@ -75,7 +75,7 @@
     var c = document.createElement("div");
     c.className = "capa" + (phone ? " de-hoja" : "");
     c.id = "pedido-instalar";
-    var logo = "../../../../common/brand/isotype.svg";
+    var logo = "../../../../common/brand-previous/isotype.svg";
     c.innerHTML = '<div class="' + (phone ? "hoja" : "dialogo") + '" role="dialog" aria-label="Instalar la aplicación">' + (phone ? '<div class="asa"></div>' : "") +
       '<div class="pedido-nav"><span class="app-ico"><img src="' + logo + '" alt=""></span><h2 style="margin:0">¿Instalar la aplicación?</h2><span class="sitio">Ferrebress · ferrebress.com.ar</span></div>' +
       '<p class="t-detalle" style="margin:16px 0 0">Esto lo pregunta el navegador, no Ferrebress. Queda con su ícono, como cualquier otra aplicación.</p>' +

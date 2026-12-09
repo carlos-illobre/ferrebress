@@ -202,6 +202,7 @@
     } else {
       body = '<div class="hist">' + items.map(function (it) {
         var who = person(it.who);
+        if (it.link === "count-history" && !window.FB.ext.installed("counts")) it = Object.assign({}, it, { link: null });   // sin «Conteos», sin ir al conteo (00 · R12.2)
         var ref = it.ref ? (FB.can("sell") || it.link !== "today-sales" ? ' <a class="link" href="#" data-go="' + it.link + '">' + it.ref + "</a>" : " " + it.ref) : (it.link ? ' <a class="link" href="#" data-go="' + it.link + '">Ver el conteo</a>' : "");
         var right = it.entered != null ? '<span class="num">+ ' + FB.qty(it.entered, p.unit) + "</span><small>sigue «sin contar»</small>" :
           '<span class="num">' + FB.qty(it.to, p.unit) + "</span><small>había " + FB.qty(it.from, p.unit) + " · " + (it.to >= it.from ? "+ " : "− ") + FB.qty(Math.abs(it.to - it.from), p.unit) + "</small>";

@@ -261,7 +261,7 @@
       }).join("") + "</div></details>");
     }
     // Lo demás
-    html += '<div class="list"><button class="item" data-act="history">' + FB.icon("history", "icon") + '<div class="main"><div class="t-row">Historia</div></div>' + FB.icon("chevron-right", "icon chev") + "</button>" +
+    html += '<div class="list">' + (FB.ext.installed("duplicates-history") ? '<button class="item" data-act="history">' + FB.icon("history", "icon") + '<div class="main"><div class="t-row">Historia</div></div>' + FB.icon("chevron-right", "icon chev") + "</button>" : "") +
       (FB.can("mergeProducts") && !p.kind ? '<button class="item" data-act="merge" data-net>' + FB.icon("merge", "icon") + '<div class="main"><div class="t-row">Unir con…</div></div>' + FB.icon("chevron-right", "icon chev") + "</button>" : "") + "</div>";
     el.innerHTML = html;
     FB.decorate(el);

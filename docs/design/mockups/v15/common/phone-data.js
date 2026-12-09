@@ -178,6 +178,36 @@
     { id: "thinner", desc: "Thinner standard", brand: "Ribera", unit: "L", vat: 21, margin: 100, barcode: "", photo: null,
       s: [{ sid: "pin", code: "TH-1", lp: 4100, list: "pin-1101" }], stock: 23.5, sector: "Pinturería" }
   ];
+  /* 00 · R12.2: lo que da una extensión no se ve si no está instalada. Lo instalado lo guarda el marco
+     (estado «Extensiones instaladas»); acá se lee igual, porque estos datos se arman antes del marco. */
+  function extOn(id) {
+    var v = new URLSearchParams(location.search).get("ext"), L = null;
+    try { L = JSON.parse(sessionStorage.getItem("fb-v15-ext")); } catch (e) { L = null; }
+    if (v === "all") return true;
+    if (v === "core") return false;
+    if (v === "noai") return id !== "ai" && id !== "ai-readers";
+    if (v && v.charAt(0) === "-") return v.slice(1).split(",").map(function (x) { return x.replace(/^-/, ""); }).indexOf(id) < 0;
+    if (v) return v.split(",").indexOf(id) >= 0;
+    return L ? L.indexOf(id) >= 0 : id !== "ai-readers";
+  }
+  // Sin la extensión, sus datos se guardan pero no se ven (18 · R4.4)
+  if (!extOn("own-products")) {   // la lista propia, los servicios y los combos
+    SUPPLIERS = SUPPLIERS.filter(function (s) { return !s.own; });
+    LISTS = LISTS.filter(function (l) { return l.sid !== "own"; });
+    PRODUCTS = PRODUCTS.filter(function (p) { return p.kind !== "service" && p.kind !== "combo"; });
+  }
+  if (!extOn("dollar-products")) {   // el proveedor que lista en dólares y sus productos
+    var usdSup = SUPPLIERS.filter(function (s) { return s.currency === "USD"; }).map(function (s) { return s.id; });
+    SUPPLIERS = SUPPLIERS.filter(function (s) { return usdSup.indexOf(s.id) < 0; });
+    LISTS = LISTS.filter(function (l) { return usdSup.indexOf(l.sid) < 0; });
+    PRODUCTS = PRODUCTS.filter(function (p) { return !(p.s || []).length || (p.s || []).some(function (e) { return !e.usd && usdSup.indexOf(e.sid) < 0; }); });
+    PRODUCTS.forEach(function (p) { if (p.s) p.s = p.s.filter(function (e) { return !e.usd && usdSup.indexOf(e.sid) < 0; }); });
+  }
+  if (!extOn("formats-offers")) PRODUCTS.forEach(function (p) { (p.s || []).forEach(function (e) { delete e.offer; }); });   // las ofertas
+  if (!extOn("ai-readers")) LISTS.forEach(function (l) {   // lo que la IA pregunta o escribe
+    if (l.status === "question" || l.status === "reading") { l.status = "unreadable"; l.reason = "Ningún lector la reconoce: espera el de una versión nueva"; }
+    l.noAi = false; l.generated = false; l.newReader = false;
+  });
   var PROD = {}; PRODUCTS.forEach(function (p) { PROD[p.id] = p; });
 
   /* ---------------- Las cuentas ---------------- */

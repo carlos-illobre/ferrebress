@@ -73,7 +73,7 @@
     var o = ORIGIN[r.origin], cost = FB.can("viewCosts");
     var b = '<div class="row-flex" style="gap:12px;align-items:flex-start"><span class="type-ico ' + (r.origin === "ai" ? "amber" : r.origin === "auto" ? "pine" : "") + '" style="width:44px;height:44px;border-radius:13px">' + FB.icon(o[1], "icon") + '</span><div style="flex:1;min-width:0"><div class="t-title" style="font-size:20px;line-height:25px;font-weight:800">' + esc(r.name) + '</div><div class="t-detail">' + o[0] + " · desde el " + r.since + "</div></div></div>" +
       '<div class="card card-body"><dl class="facts stacked"><dt>Proveedor</dt><dd>' + esc(supName(r)) + (!r.sup && FB.can("settings") ? ' <button class="btn sm btn-soft" data-act="pick-sup" data-id="' + r.id + '" data-net>Elegir el proveedor</button>' : "") + "</dd><dt>Estado</dt><dd>" + (r.on ? "Activo: se prueba con cada planilla de este proveedor" : "Desactivado: no se usa desde la planilla siguiente") + "</dd><dt>Última lista que leyó</dt><dd>" + esc(r.last) + "</dd></dl></div>";
-    if (r.origin === "ai") {
+    if (r.origin === "ai" && FB.ext.installed("ai-readers")) {
       b += '<div class="section-title" style="margin-top:0">Lo conversado con la IA</div>';
       if (!cost) b += '<div class="notice">' + FB.icon("lock", "icon") + '<span class="grow">Se ve con «Ver costos»: muestra precios de la planilla.</span></div>';
       else if (!r.chat) b += '<p class="t-detail" style="margin:0 4px">La IA lo escribió sin preguntar nada, en ' + r.tries + " intentos · costó US$ " + r.cost.toFixed(2).replace(".", ",") + ".</p>";

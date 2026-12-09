@@ -286,7 +286,7 @@ En los dos: el aviso de copia vieja (15 · R6.6).
 
 - **Más → Extensiones**, en los dos dispositivos, después de Administración y antes del Manual (00 · R12.3); la ve todo el mundo. En la computadora, la lista a la izquierda y la ficha al costado, como Productos (↑ ↓, Enter; Alt I instala, Alt D desinstala, Alt P la pide); en el celular, la lista en tarjetas y la ficha en una página.
 - **La ficha:** «Gratis», «Para vos» o «Para toda la ferretería», cuánto pesa la descarga, qué agrega, qué necesita (con las extensiones que hacen falta, que se instalan juntas) y capturas. El botón grande es la tarea: «Instalar», «Desinstalar» (o «… para vos») o, sin «Instalar extensiones», «Pedírsela al administrador» con un renglón opcional; después, «Pedida» o «El administrador dijo que no por ahora», y se puede volver a pedir.
-- **Los pedidos sin contestar**, arriba de la lista, para quien tiene el permiso: quiénes, cuándo y para qué, con «Instalar» y «Ahora no»; el número va en la opción Extensiones.
+- **Los pedidos sin contestar**, arriba de la lista, para quien tiene el permiso: quiénes, cuándo y para qué, con «Instalar» y «Ahora no»; el número va en la opción Extensiones y suma en Más.
 - **Instalar:** si hay que reiniciar el servidor, primero el aviso con Instalar y Cancelar; después «Descargando…» con su avance, «Instalando…» y «Reiniciando el servidor…», mientras el marco muestra «Reconectando…» (pieza nueva del kit, `FB.reconnecting`, también en el panel como aviso del marco). Si falla, «No se pudo instalar <extensión>» con «Probar de nuevo».
 - **Desinstalar** confirma con lo que deja de verse, los datos que se guardan, lo que está en curso y, en «Conectar una IA», que se cortan las conexiones; el Superadministrador puede «Borrar sus datos».
 - **Sin catálogo:** «La tienda de Ferrebress no contesta; lo instalado sigue andando»: no se instala, se desinstala. Sin conexión, nada.
@@ -317,12 +317,26 @@ En los dos: el aviso de copia vieja (15 · R6.6).
 
 - **El oficial es la F de cintas (Mejorada A)**, en `common/brand/` (y en `docs/design/common/brand/`), con sus `.png` vueltos a sacar del vector. Va en el menú lateral (40 px; minimizado, el isotipo, con su versión oscura), en la entrada y la portada (96 px en la computadora), en el favicon (`isotype-small.svg`) y en el ícono de la aplicación (`isotype.svg`). La hoja `logo/` marca la A como la elegida.
 
+### Lo que contestó Carlos (extensiones y logo)
+
+- **El número de Más suma las anomalías y los pedidos de extensiones sin contestar** (estos, solo para quien tiene «Instalar extensiones»: el Vendedor no los ve). Los pedidos viven en la sesión del navegador; el panel tiene «Pedidos de extensiones sin contestar» (uno o ninguno). Instalar la pedida o decir «Ahora no» los contesta y el número baja en todo el menú.
+- **«Desinstalar» queda en rosa suave**, y los tres avisos de autorizar una IA, como renglones cortos con su «?».
+- **«Nueva» durante 30 días, arriba de la lista:** «Lectores generados por IA» salió hace 12 días, va primera y lleva la marca, en la lista y en la ficha. Estado de la tienda: «Extensión nueva (30 días)».
+- **El punto en Más → Extensiones** hasta que la persona abre la tienda (al abrirla, se apaga). Estado del panel: «La tienda, para quien entró» (con punto o ya abierta).
+- **Lo que da una extensión no instalada tampoco se ve adentro de las pantallas (00 · R12.2).** Se ve con «Extensiones instaladas: ninguna» y, en lo de la IA en Listas, ya de arranque, porque «Lectores generados por IA» no está instalada:
+  - *Lectores generados por IA:* en Listas y en el proveedor no hay listas «Con una pregunta» ni «Leyendo con la IA», ni «Probar de nuevo con la IA»: la que ningún lector reconoce dice «No se pudo leer · Ningún lector la reconoce: espera el de una versión nueva». Al subir una planilla de formato nuevo pasa lo mismo, sin el estado de la IA. En «Ver qué cambia», sin «Decile a la IA qué leyó mal»; en Lectores, sin «Lo conversado con la IA».
+  - *Otros formatos y ofertas:* sin la parte Ofertas del proveedor, sin «Cargar una oferta» y sin ofertas en los costos.
+  - *Productos propios y combos:* sin la lista propia en Listas, ni servicios ni combos en Productos y en Vender (la venta de ejemplo los saca y sus totales se recalculan).
+  - *Productos en dólares:* sin el proveedor que lista en dólares, sus listas y sus productos, y sin «La moneda de su lista».
+  - *Duplicados e historia:* sin «Historia» en la ficha del producto (la historia del stock es del núcleo y queda).
+  - *Conteos:* en la historia del stock, el ajuste de un conteo queda, pero sin ir al conteo.
+  Los datos de muestra lo hacen al armarse (`catalog-data.js`, `phone-data.js`, Vender) leyendo lo instalado como el marco; las pantallas, con `FB.ext.installed`.
+- **Las maquetas viejas usan el logo anterior:** se copió `logo/previous/` a `docs/design/common/brand-previous/` y las 72 páginas y piezas fuera de la 1.5 que tomaban `docs/design/common/brand/` (entrada, marco, ajustes, listas, usuarios, manual…) apuntan ahí. v1 y v2 tienen su propia copia en su `common/brand/` y no cambiaron.
+- **Negocio en el celular, en el núcleo,** daba error (faltaba el punto del medio de pago y un renglón vacío): corregido.
+
 ## Lo que queda para Carlos
 
 - Nada del kit queda pendiente: lo que estaba en esta lista está corregido (ver «El kit»).
-- **¿El número de pedidos de extensiones va también en la parte Más?** Hoy va solo en la opción Extensiones; la parte Más cuenta solo las anomalías (00 · R1.9).
-- **¿«Desinstalar» en rosa suave?** La regla dice que la acción principal de la ficha de una instalada es desinstalar; en turquesa invitaría a hacerlo. Se puso en rosa suave, grande, y la confirmación en rosa fuerte.
 - **¿Las «Para vos» son por persona?** En la maqueta, lo instalado es uno solo para todos: «Configuración completa» y «Espejo» dicen «Instalada para vos», pero el Vendedor y el Administrador ven lo mismo.
 - **¿Qué ve el Vendedor de una «Para toda la ferretería» ya instalada?** Se puso «Instalada», sin botón.
-- **Las pantallas viejas que muestran la IA en los lectores** no cambian si «Lectores generados por IA» no está instalada: la puerta está en el menú y en Administración, no adentro de cada pantalla.
-- **Otras maquetas fuera de la 1.5** (`sign-in-google-loading/`, `sign-in-phone-dark/`, `app-frame/`) usan `logo-on-light.png` y `logo-on-dark.png` con `width="812" height="208"`: con el logo nuevo (más alto) se ven aplastadas. No se tocaron, porque no son de la 1.5.
+- **Los lectores que ya escribió la IA siguen leyendo sin la extensión instalada** (se esconde solo lo conversado). ¿Está bien, o dejan de usarse?

@@ -16,7 +16,7 @@
   };
   var scenario = q0.get("sale") || (document.body.dataset.screen === "send-invoice" ? "charged" : "built");
   var S = {
-    lines: (SCEN[scenario] || SCEN.built)(),
+    lines: (SCEN[scenario] || SCEN.built)().filter(function (l) { return l.free || D.product(l.pid); }),   // sin «Productos propios y combos», sin servicios ni combos (00 · R12.2)
     client: q0.get("client") ? D.CLIENTS.filter(function (c) { return c.id === q0.get("client"); })[0] || null : null,
     totalDisc: 0,
     holds: [

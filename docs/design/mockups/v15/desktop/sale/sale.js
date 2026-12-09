@@ -32,6 +32,19 @@
     { id: "lh", name: "Taller Los Hornos", phone: "221 555-0131", debt: 12000, account: true, limit: 50000 },
     { id: "js", name: "Julián Sosa", phone: "11 5555-0109" }
   ];
+  /* 00 · R12.2: lo que da una extensión no se ve si no está instalada. Lo instalado lo guarda el marco
+     (estado «Extensiones instaladas»); acá se lee igual, porque estos datos se arman antes del marco. */
+  function extOn(id) {
+    var v = new URLSearchParams(location.search).get("ext"), L = null;
+    try { L = JSON.parse(sessionStorage.getItem("fb-v15-ext")); } catch (e) { L = null; }
+    if (v === "all") return true;
+    if (v === "core") return false;
+    if (v === "noai") return id !== "ai" && id !== "ai-readers";
+    if (v && v.charAt(0) === "-") return v.slice(1).split(",").map(function (x) { return x.replace(/^-/, ""); }).indexOf(id) < 0;
+    if (v) return v.split(",").indexOf(id) >= 0;
+    return L ? L.indexOf(id) >= 0 : id !== "ai-readers";
+  }
+  if (!extOn("own-products")) PRODUCTS = PRODUCTS.filter(function (p) { return p.kind !== "service" && p.kind !== "combo"; });
   function prod(id) { return PRODUCTS.filter(function (p) { return p.id === id; })[0]; }
   function norm(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
 
@@ -46,7 +59,7 @@
   var q0 = new URLSearchParams(location.search);
   var scenario = q0.get("sale") || (document.body.dataset.screen === "send-invoice" ? "charged" : "built");
   var S = {
-    lines: SCENARIOS[scenario] ? SCENARIOS[scenario]() : SCENARIOS.built(),
+    lines: (SCENARIOS[scenario] ? SCENARIOS[scenario]() : SCENARIOS.built()).filter(function (l) { return l.free || prod(l.pid); }),
     client: q0.get("client") ? CLIENTS.filter(function (c) { return c.id === q0.get("client"); })[0] || null : null,
     totalDisc: 0,
     holds: [

@@ -73,6 +73,7 @@
   B.fmtDateLong = function (s) { var x = parse(s); return String(x.getDate()).padStart(2, "0") + "/" + String(x.getMonth() + 1).padStart(2, "0") + "/" + x.getFullYear(); };
   B.MONTHS = MONTHS; B.parse = parse; B.iso = iso;
   // Las fechas se tipean día, mes y año (00 · R8.5): 08/12/2026
+  B.mediumDot = function (c) { return '<span class="medium-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--' + c + ')"></span>'; };   // el color de cada medio de pago (decisión de Carlos: el mismo en todas partes)
   B.toDMY = function (s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; };
   B.fromDMY = function (s) {
     var m = /^\s*(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2}|\d{4})\s*$/.exec(s || ""); if (!m) return null;
@@ -343,7 +344,7 @@
   // Los renglones de una tabla: rótulo (con su detalle) y valores a la derecha
   B.rows = function (rows, o) {
     o = o || {};
-    return '<div class="bz-rows">' + rows.map(function (r) {
+    return '<div class="bz-rows">' + rows.filter(Boolean).map(function (r) {
       var tag = r.go ? "button" : "div";
       return "<" + tag + ' class="bz-r' + (r.cls ? " " + r.cls : "") + '"' + (r.go ? ' data-goto="' + r.go + '"' : "") + (r.attr || "") + ">" + (r.lead || "") +
         '<span class="l"><span class="n">' + r.label + "</span>" + (r.sub ? "<small>" + r.sub + "</small>" : "") + "</span>" +

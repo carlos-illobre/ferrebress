@@ -311,7 +311,7 @@
     var plain = !p.kind;
     var acts = [];
     if (plain && FB.can("mergeProducts")) acts.push('<button class="btn" data-act="merge" data-key="N"' + (FB.offline() ? " disabled" : "") + '><i class="icon-s" data-icon="merge"></i>Unir con…</button>');
-    if (p.kind !== "combo" || true) acts.push('<button class="btn" data-act="history" data-key="T"><i class="icon-s" data-icon="history"></i>Historia</button>');
+    if (FB.ext.installed("duplicates-history")) acts.push('<button class="btn" data-act="history" data-key="T"><i class="icon-s" data-icon="history"></i>Historia</button>');
     foot.innerHTML = acts.join(""); foot.hidden = !acts.length;
     FB.decorate(body); FB.decorate(foot);
     supList = FB.list(body, { rows: "[data-sup-row]", onEnter: function (el) { var b = $('[data-act="use-sup"]', el); if (b) b.click(); } });

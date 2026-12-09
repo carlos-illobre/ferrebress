@@ -165,7 +165,7 @@
   }
   // Instalar: el pedido del navegador, simulado (R4.1, E20)
   function instalar() {
-    capa('<div class="pedido-nav"><span class="pedido-ico"><img src="../../../common/brand/isotype.svg" alt=""></span><h2 id="capa-t">¿Instalar la aplicación?</h2><span class="pedido-sitio">Ferrebress · ferrebress.com.ar</span></div>' +
+    capa('<div class="pedido-nav"><span class="pedido-ico"><img src="../../../common/brand-previous/isotype.svg" alt=""></span><h2 id="capa-t">¿Instalar la aplicación?</h2><span class="pedido-sitio">Ferrebress · ferrebress.com.ar</span></div>' +
       '<p class="t-detalle pedido-nota">Esto lo pregunta el navegador, no Ferrebress. Queda con su ícono, como cualquier otra aplicación.</p>' +
       '<div class="pie-dialogo"><button type="button" class="btn btn-fantasma" data-cerrar>Cancelar</button><button type="button" class="btn btn-oscuro" data-confirma>Instalar</button></div>',
       function () { setTimeout(function () { E.casos.instalar = "navegador"; pintar(); tostada("Listo: Ferrebress quedó con su ícono", "circle-check"); vibrar([10, 40, 10]); }, 180); }, "capa-t");

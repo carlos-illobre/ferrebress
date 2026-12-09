@@ -357,7 +357,7 @@ de una fuente instalada. Las capturas de la entrada con cada versión están en 
 (`new-`, `improved-` e `improved-b-sign-in-dark.png`).
 
 **Anteriores.** El logo que estaba (la «F» clara calada en un bloque verde, con caña de tornillo y
-barra naranja) queda como consulta en `logo/previous/`. Las propuestas descartadas siguen en `logo/` (los
+barra naranja) queda como consulta en `logo/previous/` y, para las maquetas anteriores a la 1.5, en `../../common/brand-previous/`. Las propuestas descartadas siguen en `logo/` (los
 `.svg` sueltos: taladro realista, pixel art, F taladro de línea y de bloques, tornillo con tilde,
 etiqueta, F tornillo) y aparecen apagadas al pie de la hoja.
 

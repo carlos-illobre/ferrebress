@@ -53,7 +53,7 @@ window.AS_VARIANTE = function () {
     var err = AS.notas.margenes && AS.notas.margenes.tipo === "error" ? AS.notas.margenes.i : -1;
     ticket.innerHTML =
       '<div class="sello">Solo para ver<br>Falta «Cambiar los ajustes»</div><div class="sello sello-red">Sin conexión<br>Visto 10:41</div>' +
-      '<div class="t-cab"><img src="../../../../common/brand/logo-on-light.png" alt="Ferrebress"><div class="nombre">REGLAS DE LA CASA</div><div class="sub">Valen para todos · <span data-hora>' + AS.hora() + '</span> en Buenos Aires</div></div>' +
+      '<div class="t-cab"><img src="../../../../common/brand-previous/logo-on-light.png" alt="Ferrebress"><div class="nombre">REGLAS DE LA CASA</div><div class="sub">Valen para todos · <span data-hora>' + AS.hora() + '</span> en Buenos Aires</div></div>' +
       '<hr class="corte"><div class="t-sec">PRECIOS</div>' +
       linea("redondeo", "Redondeo para arriba", AS.fmt("redondeo"), "Al múltiplo siguiente: " + AS.plata(15001) + " → " + AS.plata(AS.redondear(15001, S.redondeo)) + ". El precio a mano no se toca.", "R",
         function () { return chips("redondeo", AS.OPC.redondeo, function (v) { return v ? AS.plata(v) : "Sin"; }, function (v) { return v === S.redondeo ? "" : '<span class="e">' + AS.miles(AS.cambian(v)) + "</span>"; }) + '<div class="expl" style="width:100%">En naranja, cuántos precios cambian. Se confirma antes.</div>'; }) +
