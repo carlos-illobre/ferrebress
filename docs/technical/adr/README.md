@@ -6,6 +6,11 @@ historia está en los commits.
 
 Cada tecnología elegida tiene su ADR, con las opciones, los pros, los contras y el porqué.
 
+**Las decisiones genéricas son de Zócalo** ([sus ADR](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/adr/README.md)): los ADR 001 a 020 de
+Ferrebress solo apuntan al de Zócalo con el mismo número, salvo el 011 y el 014, que además dicen cómo
+se despliega Ferrebress; el 024 apunta al ADR-021 de Zócalo y dice cómo lo toma Ferrebress. Los de la
+ferretería (021 a 023) y el 025 son de Ferrebress.
+
 | ADR | Decisión | Estado |
 |---|---|---|
 | [ADR-001](ADR-001-one-modular-server.md) | Un solo servidor partido en módulos | Aceptado |

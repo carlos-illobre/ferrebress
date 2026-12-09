@@ -53,7 +53,7 @@ es la del capítulo.
 - **R12.9** **Sin conexión,** en un dispositivo con «Trabajar sin conexión»: las ventas propias sin
   mandar llevan la marca «Sin mandar»; lo de los demás se ve como estaba en el último contacto, con
   su hora (15). En otro dispositivo, gris con lo último que se vio y «Reintentar».
-- **R12.10** **Mirar no se anota** en Quién hizo qué (05 · R1.3).
+- **R12.10** **Mirar no se anota** en Quién hizo qué (Zócalo 05 · R1.3).
 
 ## 13. Anular
 

@@ -82,14 +82,14 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
   proveedor, el tipo, el número, la fecha, los renglones (código, descripción, cantidad y precio) y
   los totales. La persona revisa y confirma. La foto nunca se guarda: solo los datos leídos. Acepta
   varias fotos por comprobante y el PDF que manda el proveedor.
-- **En la computadora,** la foto se le pide al celular vinculado (03 · R10) o se sube como archivo,
+- **En la computadora,** la foto se le pide al celular vinculado (Zócalo 03 · R10) o se sube como archivo,
   sin el celular vinculado.
 - **Lo leído se une al catálogo** primero por el código del proveedor y después por la descripción; lo
   que no se reconoce queda marcado para elegirlo a mano. Nada se guarda sin confirmar.
 - **El modelo y la clave** se eligen en Administración, como para las listas (08), y el gasto entra en
   el tope mensual de la IA.
 - **Si se llegó al tope o no hay conexión,** se carga a mano, con un mensaje que dice por qué. Nunca
-  frena la recepción. Con «Comprobantes de compra» apagado en Administración (06 · R13), también se
+  frena la recepción. Con «Comprobantes de compra» apagado en Administración (Zócalo 10 · R1), también se
   carga a mano, y no es un error.
 
 ### Pagos y deuda con el proveedor

@@ -41,10 +41,10 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **R1.3** **Conteos la ve quien tiene «Contar stock» o «Ajustar stock».** El sector de cada
   producto lo ve cualquiera con sesión, en la ficha y al vender (09 · R3.5).
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
-  qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
+  qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (Zócalo 05 · R1.2).
 - **R1.5** **Con el celular y la computadora vinculados,** la pantalla se espeja como cualquiera
-  (03 · R6): el sector abierto, lo contado y «Revisar». La computadora escanea con el celular
-  (03 · R9.5).
+  (Zócalo 03 · R6): el sector abierto, lo contado y «Revisar». La computadora escanea con el celular
+  (Zócalo 03 · R9.5).
 - **R1.6** **Los cambios de un sector se guardan al hacerlos,** sin botón «Guardar», con «Deshacer»
   durante 5 segundos (como 06 · R2.1). Lo contado se guarda renglón por renglón, al confirmarlo.
   Cerrar un conteo se confirma antes, porque no se deshace (R6.5).
@@ -95,7 +95,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **R4.2** **Se cuenta a ciegas:** mientras se cuenta no se ve el stock de ningún producto, ni si lo
   contado coincide. Tampoco en la búsqueda del conteo.
 - **R4.3** **El producto se elige** de tres formas:
-  - **escaneando** su código (03 · R9);
+  - **escaneando** su código (Zócalo 03 · R9);
   - **buscando** por texto, con las reglas de la búsqueda del catálogo (07 · R3);
   - **recorriendo la lista del sector,** que muestra sus productos en orden alfabético, primero los
     que falta contar y después los contados, con lo que se contó de cada uno.
@@ -256,7 +256,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 
 ## 9. Quién hizo qué y las anomalías
 
-- **R9.1** **El cierre de un conteo es una sola acción** en Quién hizo qué (05 · R1.1), con el
+- **R9.1** **El cierre de un conteo es una sola acción** en Quién hizo qué (Zócalo 05 · R1.1), con el
   sector, quién cerró y, adentro, cada renglón: el producto, lo contado, lo esperado, la diferencia,
   quién lo contó y cuándo; lo que se eligió para lo no contado; y lo encontrado sin producto. El
   cambio de stock de cada producto va dentro de esa acción (09 · R10.1).
@@ -264,7 +264,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   crear, renombrar, ordenar y borrar un sector (con cuántos productos quedaron «Sin sector»); y
   ponerle o cambiarle el sector a un producto, con el anterior y el nuevo (los de una elección de
   varios, en una sola acción).
-- **R9.3** **Las anomalías de este capítulo** (06 · R9):
+- **R9.3** **Las anomalías de este capítulo** (Zócalo 06 · R9):
   - **«Diferencia grande en un conteo»:** una por conteo cerrado que tuvo diferencias sobre el tope
     del ajuste grande (09 · R5.8), con cada producto, lo contado, lo esperado y la diferencia. La
     cierra una persona, marcándola «Revisada».

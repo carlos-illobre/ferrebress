@@ -1,6 +1,6 @@
 # ADR-025: Lo genérico es Zócalo, una plataforma aparte
 
-**Estado:** aceptado
+**Estado:** aceptado. Su versión genérica, para cualquier aplicación, es el [ADR-022 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/adr/ADR-022-zocalo-platform.md).
 
 ## Contexto
 
@@ -28,8 +28,12 @@ las extensiones genéricas se instalen en cualquiera de ellos.
   qué se guarda sin conexión).
 - **Ferrebress es una aplicación sobre Zócalo** y documenta solo lo de la ferretería. Usa Zócalo como
   **paquete con número de versión**: elige cuándo pasa a una versión nueva.
-- **La documentación genérica se muda a Zócalo,** reescrita sin palabras de ferretería. Ferrebress
-  nombra la regla de Zócalo cuando la necesita, en vez de repetirla.
+- **La documentación genérica está en Zócalo,** reescrita sin palabras de ferretería: sus capítulos,
+  su constitución, su glosario, su arquitectura, sus ADR (de 001 a 020 con los mismos números, y la
+  instalación y las extensiones en su ADR-021) y su lenguaje visual. Ferrebress nombra la regla de
+  Zócalo cuando la necesita («Zócalo 02 · R7.4»), en vez de repetirla, y cada uno de sus capítulos que
+  tiene par en Zócalo guarda solo lo que pone la ferretería en él. El kit visual, las maquetas genéricas
+  y el código siguen en Ferrebress hasta que se muden (plan, etapa 2c).
 - **La división:**
   - **Zócalo, en el núcleo:** el marco, entrar, Usuarios simplificado, la configuración del dispositivo
     simplificada, Quién hizo qué, la administración simplificada (lo genérico), el vínculo del celular
@@ -42,7 +46,7 @@ las extensiones genéricas se instalen en cualquiera de ellos.
     ofertas, Productos propios y combos, Productos en dólares, Conteos y Cómo va el negocio completo.
 - **Las versiones:** las extensiones de Zócalo van en tren con Zócalo, y las de Ferrebress, con
   Ferrebress. Cada versión de Ferrebress dice con qué versión de Zócalo anda, y el catálogo instala el
-  juego que corresponde (ADR-024).
+  juego que corresponde (ADR-024; Zócalo ADR-021).
 - **Se separa antes de seguir programando módulos de Ferrebress,** para no escribir más código
   genérico que después haya que mudar.
 

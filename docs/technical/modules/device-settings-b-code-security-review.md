@@ -3,7 +3,7 @@
 ## Paso 7: el código
 
 Revisión independiente del código ya programado de la etapa b, contra las
-[reglas](../../chapters/04-device-settings/rules.md) (R6 a R10, E40 a E60), el
+[reglas](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/04-device-settings/rules.md) (R6 a R10, E40 a E60), el
 [diseño](device-settings-b.md) (§ 3, § 4, § 5, § 8 y § 12) y lo que pidió la
 [revisión de seguridad del diseño](device-settings-b-security-review.md) (paso 4). Mirada como la haría
 alguien del local o de afuera que quiere ver o cortar lo de otra persona, hacerse pasar por otro

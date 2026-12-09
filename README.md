@@ -9,6 +9,11 @@ control remoto de la computadora.
 negocio y reconstruir el sistema está en [`docs/`](docs/). El código está en `src/` y puede
 rehacerse desde la documentación: si se borra `src/`, no se pierde ninguna regla ni ningún diseño.
 
+**Se arma sobre [Zócalo](https://github.com/carlos-illobre/zocalo)**, la base de lo que no depende del
+rubro (entrar, usuarios, el celular y la computadora, la auditoría, la administración, las extensiones,
+sin conexión, los avisos, la IA y los procesos). Sus reglas están allá; acá, lo de la ferretería
+([ADR-025](docs/technical/adr/ADR-025-zocalo-platform.md)).
+
 ## Índice
 
 | Dónde | Qué tiene |

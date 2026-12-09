@@ -194,7 +194,7 @@ consulta de `costSourceOf` en cada cambio.
 
 - Se pone 80 %, enseguida 100 %, y se toca el «Deshacer» del 80 % (los dos avisos duran 5 s). Sale con
   `before: 80` y el servidor tiene 100: `409` y «Lo cambió otra persona recién», pero fue la misma.
-- Lo mismo con el celular y la computadora vinculados, que son de la misma persona (03 · R1.1): un
+- Lo mismo con el celular y la computadora vinculados, que son de la misma persona (Zócalo 03 · R1.1): un
   cambio desde cada uno da «otra persona».
 
 **Qué propongo:** que un cambio nuevo del mismo dato saque el «Deshacer» anterior (un solo
@@ -276,7 +276,7 @@ seguridad de a1 (punto 15) lo dejó para a2.
   abre Catálogo ya sin conexión.
 - No dice que nada se guarda en el dispositivo (ni `localStorage` ni IndexedDB). No dice qué pasa con
   los costos y márgenes que ya se están mostrando si a la persona le quitan «Ver costos» con la
-  pantalla abierta: los permisos llegan solos (02 · R7.8), pero la lista y la ficha siguen
+  pantalla abierta: los permisos llegan solos (Zócalo 02 · R7.8), pero la lista y la ficha siguen
   mostrándolos hasta el próximo pedido.
 
 **Qué propongo:** que diga que lo último que se vio vive en memoria, con `useLastSeen`; que los

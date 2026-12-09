@@ -114,7 +114,7 @@ columnas que suma Usuarios están en ese diseño (§ 2).
 | `device_id` | `uuid` | El dispositivo |
 | `device_label` | `text` | «Chrome en Windows», armado por el servidor (§ 5) |
 | `ip_address` | `inet` | Desde dónde se entró |
-| `created_at` | `timestamptz` | Para el tope de la sesión (06 · R6) |
+| `created_at` | `timestamptz` | Para el tope de la sesión (Zócalo 06 · R6) |
 | `last_used_at` | `timestamptz` | Para los 60 minutos sin uso; se escribe por tandas |
 | `google_at` | `timestamptz` | Cuándo pasó por Google en esta sesión (para vincular la huella) |
 | `closed_at` | `timestamptz` | |
@@ -174,8 +174,8 @@ Todo bajo `/api`, con JSON validado con los contratos de `src/shared/contracts/`
 
 | Ruta | Qué hace | Sesión |
 |---|---|---|
-| `GET /api/sign-in/google/nonce` | Solo un `nonce` nuevo (`{"nonce":"…"}`, menos de 50 bytes), para la entrada que quedó abierta: lo pide un minuto antes de que venza el anterior, mientras se ve (01 · R2.1). Ninguna consulta a la base, el mismo límite que `/api/start` | No |
-| `GET /api/start` | El primer pedido al abrir: ambiente, versión, identificador de cliente de Google, la dirección del script de Google (en las pruebas de punta a punta, uno de prueba), un `nonce` de Google, el nombre de este dispositivo si tiene (`deviceName`, de la memoria, también sin sesión: la entrada lo muestra, 04 · R9.4) y, si hay cookie válida, quién es | Opcional |
+| `GET /api/sign-in/google/nonce` | Solo un `nonce` nuevo (`{"nonce":"…"}`, menos de 50 bytes), para la entrada que quedó abierta: lo pide un minuto antes de que venza el anterior, mientras se ve (Zócalo 01 · R2.1). Ninguna consulta a la base, el mismo límite que `/api/start` | No |
+| `GET /api/start` | El primer pedido al abrir: ambiente, versión, identificador de cliente de Google, la dirección del script de Google (en las pruebas de punta a punta, uno de prueba), un `nonce` de Google, el nombre de este dispositivo si tiene (`deviceName`, de la memoria, también sin sesión: la entrada lo muestra, Zócalo 04 · R9.4) y, si hay cookie válida, quién es | Opcional |
 | `POST /api/sign-in/google` | Recibe el pase de Google, lo verifica, crea la sesión. Devuelve la persona y si es un celular sin huella vinculada | No |
 | `POST /api/sign-in/passkey/options` | Un desafío para entrar con la huella | No |
 | `POST /api/sign-in/passkey` | Verifica la huella y crea la sesión | No |
@@ -183,7 +183,7 @@ Todo bajo `/api`, con JSON validado con los contratos de `src/shared/contracts/`
 | `POST /api/passkeys` | Guarda la llave pública | Igual |
 | `POST /api/sign-in/codes` | La computadora abre su canal de códigos; pone la cookie `__Host-sign-in-screen` | No |
 | `GET /api/realtime?s=sign-in.codes:<pestaña>` | El canal común (`platform/realtime`, diseño de 03, § 3) con el tema `sign-in.codes`: le llegan los códigos, «leído», «cancelado» y el permiso | La cookie de la pantalla |
-| `POST /api/sign-in/codes/read` | El celular manda el código leído (en el cuerpo); lo reserva. Contesta la computadora con su navegador y, si tiene, su nombre: «¿Entrar en Compu del mostrador (Chrome en Windows)?» (04 · R9.7) | No |
+| `POST /api/sign-in/codes/read` | El celular manda el código leído (en el cuerpo); lo reserva. Contesta la computadora con su navegador y, si tiene, su nombre: «¿Entrar en Compu del mostrador (Chrome en Windows)?» (Zócalo 04 · R9.7) | No |
 | `POST /api/sign-in/codes/approve` | El celular aprueba con la huella; si no tenía sesión, entra también | No (lleva la huella) |
 | `POST /api/sign-in/codes/cancel` | El celular toca «No soy yo» | No (lleva el código) |
 | `POST /api/sign-in/codes/claim` | La computadora cambia el permiso por su sesión | La cookie de la pantalla |
@@ -193,7 +193,7 @@ Todo bajo `/api`, con JSON validado con los contratos de `src/shared/contracts/`
 **Errores**, con un código y el texto que muestra la pantalla: `not-authorized` (con el correo;
 R1.3), `too-many-attempts` (con los segundos que faltan; R2.9, R2.10), `code-expired`,
 `code-used`, `phone-has-other-account` (R2.3, E09), `session-closed` (con el motivo; R3.5),
-`update-required` (00 · R5.5), `sign-in-expired` (un pase de Google bueno con un `nonce` vencido o
+`update-required` (Zócalo 00 · R5.5), `sign-in-expired` (un pase de Google bueno con un `nonce` vencido o
 ya usado: la aplicación pide otro a `/api/start` y la persona vuelve a tocar Google) y
 `bad-request` (forma, tamaño, origen o un cuerpo que no es JSON, que no deja traza en el
 registro). La aplicación pide un `nonce` nuevo también al salir y
@@ -356,7 +356,7 @@ la computadora. Solo el celular usa la huella.
   descarta lo que había a medio hacer: cada módulo anota lo suyo en el marco (`registerWork`, con
   si tiene algo pendiente y cómo descartarlo), y la sesión, al entrar otra persona, le pide al marco
   que lo descarte. El mismo registro le dice al marco si puede aplicar sola una versión nueva en
-  segundo plano (00 · R5.6). Hoy ningún módulo anota nada: las pruebas de E25, E26 y E30c usan algo
+  segundo plano (Zócalo 00 · R5.6). Hoy ningún módulo anota nada: las pruebas de E25, E26 y E30c usan algo
   a medio hacer de prueba.
 - **Sin conexión (R3.6):** la aplicación no muestra la entrada por vencimiento mientras no hay
   conexión, y sigue con lo último que dijo el servidor, también el ambiente. Si el servidor no
@@ -462,12 +462,12 @@ como a quién, nunca como quien lo hizo (diseño de 05, § 2.1).
   su tecla; el motor muestra las teclas con Alt, dentro del botón a la derecha, y las ejecuta. Las
   pantallas no escuchan teclas.
 - **`platform/server/api`:** un `fetch` que pone las cabeceras, lee `X-Ferrebress` y traduce los errores.
-- **`platform/waiting`:** las esperas (00 · R7) de lo que se toca: nada antes de 300 ms, la marca
+- **`platform/waiting`:** las esperas (Zócalo 00 · R7) de lo que se toca: nada antes de 300 ms, la marca
   después y la barra pasado 1 s, que muestra el marco. El botón de `ui/` la usa sola; mientras
   espera, volver a tocarlo no hace nada. Las búsquedas (R7.4) llegan con la primera que haya.
 - **`platform/router`:** la dirección es un valor compartido, que el menú cambia. Atrás y adelante
   del navegador funcionan. Cada opción del menú tiene su dirección (`frame/menu.ts`); el marco
-  muestra la pantalla de la opción de la dirección, o la primera que existe (00 · R1.4), y cada
+  muestra la pantalla de la opción de la dirección, o la primera que existe (Zócalo 00 · R1.4), y cada
   módulo le pasa su pantalla por `views/basic/index.tsx`.
 - **`platform/realtime`:** el canal común con temas (diseño de 03, § 3), que reemplaza al canal propio
   de la entrada; la espera del código es el tema `sign-in.codes`. `platform/server/api` lee la cabecera.
@@ -477,7 +477,7 @@ como a quién, nunca como quien lo hizo (diseño de 05, § 2.1).
 - **`platform/device/device`:** el identificador y si es celular (Android o iPhone, por
   `navigator.userAgentData` o, si no está, por el agente; sin bibliotecas). El nombre «Chrome en
   Windows» lo arma el servidor (§ 5); si hay cámara se sabe recién al tocar «Escanear».
-- **La versión nueva (00 · R5) y la instalación:** un service worker escrito a mano, sin
+- **La versión nueva (Zócalo 00 · R5) y la instalación:** un service worker escrito a mano, sin
   bibliotecas (`platform/offline`), que Vite arma aparte como `/sw.js`, con una dirección que no
   cambia. Con él y el manifiesto (`public/manifest.webmanifest`, con los íconos de la F), el
   celular puede instalar la aplicación (04 · «Instalar en este dispositivo»).
@@ -489,9 +489,9 @@ como a quién, nunca como quien lo hizo (diseño de 05, § 2.1).
   - Nunca guarda ni contesta nada de `/api`, ni de otros sitios, ni el marco del botón de Google.
   - Caddy sirve la página, `/sw.js` y el manifiesto sin que el navegador los guarde.
   - Al entrar, si la respuesta trajo una versión nueva y no hay nada a medio hacer, recarga antes
-    de mostrar el marco, con la sesión ya guardada (00 · R5.2). Si está por ofrecerse la huella,
+    de mostrar el marco, con la sesión ya guardada (Zócalo 00 · R5.2). Si está por ofrecerse la huella,
     que se perdería al recargar, avisa como en uso (R5.3).
-- **«Algo salió mal» (00 · R9):** muestra qué hacer y guarda el aviso, con la captura y los últimos
+- **«Algo salió mal» (Zócalo 00 · R9):** muestra qué hacer y guarda el aviso, con la captura y los últimos
   pasos, para mandarlo cuando exista el módulo 12. La captura se saca con `html-to-image` (unos
   10 KB), que se baja recién cuando hace falta.
 - **El script de Google** se carga solo cuando se muestra la entrada, y solo dentro del marco del
@@ -510,16 +510,16 @@ como a quién, nunca como quien lo hizo (diseño de 05, § 2.1).
   computadora, el QR con sus pasos y Google, aunque la ventana sea angosta; en el celular, Google,
   «Ingresar con huella» y «Escanear código QR». Es la excepción al minimalismo: vende la aplicación
   con la promesa, las tres funcionalidades y las tres características técnicas, cada una con su «?»,
-  y «Ver el manual» a la vista en los dos (01 · R7.1, R7.2). En la computadora, todo en una vista: la
+  y «Ver el manual» a la vista en los dos (01 · R7.1, Zócalo 01 · R7.2). En la computadora, todo en una vista: la
   escena oscura con la foto del local a la izquierda, la muestra de Vender en un celular en el medio
   y la tarjeta de entrar a la derecha, con las técnicas debajo. En el celular, lo que hace entrar
   está a la vista sin desplazarse y lo que vende, deslizando. La escena, el resaltado y la muestra
-  salen de las variables de la paleta (00 · R11): ningún color fijo; la muestra se arma con las piezas
+  salen de las variables de la paleta (Zócalo 00 · R11): ningún color fijo; la muestra se arma con las piezas
   de la aplicación, no con una imagen. Sigue el modo, como toda la aplicación, y Alt O lo cambia
-  (00 · R11.2). La maqueta que vale: `docs/design/mockups/v15/desktop/sign-in/` en la computadora y
+  (Zócalo 00 · R11.2). La maqueta que vale: `docs/design/mockups/v15/desktop/sign-in/` en la computadora y
   `docs/design/mockups/v15/phone/sign-in/` en el celular (01 · pantalla 1), con la foto del local,
   que es solo de ella.
-- **El botón de Google sigue el modo** (01 · R2.1, E46): `theme: 'outline'` en claro y
+- **El botón de Google sigue el modo** (Zócalo 01 · R2.1, E46): `theme: 'outline'` en claro y
   `theme: 'filled_black'` en oscuro. Lo dibuja Google en su propio marco y no cambia solo: al cambiar
   el modo, se vuelve a dibujar con el tema nuevo. En el celular, el botón de Google se pide más
   angosto y se agranda un 20 % con `transform` (Google no lo dibuja de más de 40 px de alto), y los espacios grandes se achican con la altura
@@ -585,7 +585,7 @@ los desafíos y el `nonce`, y la versión mínima de la aplicación.
   | `/api/start` con la sesión ya en memoria | 0 (quién es la persona también queda en memoria) |
   | `/api/sign-in/google/nonce` | 0 |
   | El primero de una sesión después de reiniciar | 2 (la sesión y la persona); sin prueba, porque la prueba no reinicia el servidor |
-  | Entrar con Google | 4 (buscar la cuenta, crear la sesión, anotar la entrada, 02 · R3.2, y sus roles y permisos, 02 · R7.1); la primera vez, una más para atar `google_subject`; en el celular, una más, porque mira si ya tiene huella para no ofrecerla |
+  | Entrar con Google | 4 (buscar la cuenta, crear la sesión, anotar la entrada, Zócalo 02 · R3.2, y sus roles y permisos, 02 · R7.1); la primera vez, una más para atar `google_subject`; en el celular, una más, porque mira si ya tiene huella para no ofrecerla |
   | Entrar con la huella | 5 (la credencial, su contador, la persona, crear la sesión y anotar la entrada); sus roles y permisos, si no estaban en memoria, una más |
   | Leer un código | hasta 3 (la sesión, si el celular tiene huella, la persona para vincularla) |
   | Aprobar un código | hasta 5 (las de la huella y la sesión de la computadora) |
@@ -689,7 +689,7 @@ los desafíos y el `nonce`, y la versión mínima de la aplicación.
     botón: medido, el botón queda listo unos 300 ms antes. El marco aparece recién cuando el
     botón quedó dibujado: cuando cargaron los estilos de Google y el marco del botón
     personalizado, o a los 3 segundos si alguno no llega. Mientras tanto, su lugar muestra «El
-    hilo» (01 · R2.1): los momentos están en `useGooglePhase`, con las esperas de
+    hilo» (Zócalo 01 · R2.1): los momentos están en `useGooglePhase`, con las esperas de
     `platform/waiting` y 8 s para decir que no respondió; «Reintentar» y la vuelta de la conexión
     cargan un marco nuevo. «Salir» deja anotado en
     el dispositivo que, la próxima vez, Google vuelva a pedir la cuenta (R2.1).

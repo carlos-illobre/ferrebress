@@ -430,7 +430,7 @@ se baja al abrir y la pantalla por dirección antes de fijar su forma.
 
 Revisión del paso 7 de la etapa b: los commits desde `304b123` («Roles y permisos en el servidor de
 Usuarios») hasta `a9d5a8f`, contra el [capítulo](../../chapters/02-users/rules.md) (R7, los cambios a
-R1 a R6, E34 a E60 y los de la etapa a que cambian), 00 · R1.4 y R1.8, 15 · R1.2, las
+R1 a R6, E34 a E60 y los de la etapa a que cambian), Zócalo 00 · R1.4 y R1.8, Zócalo 08 · R1.2, las
 [pantallas](../../chapters/02-users/screens.md) (filas 2 a 4), el [diseño](users.md) (§§ 14 a 24) y sus
 revisiones.
 
@@ -519,7 +519,7 @@ Gravedad: **Frena** (se arregla antes de cerrar), **Conviene** o **Menor**.
 
 - **Dónde:** `src/app/modules/users/screens/Card/Phone.tsx:43-65` (`Tiles`).
 - **Qué dicen:** R7.7, «lo que no se puede usar no aparece… ni como botón»; E46, sin «Cerrar todas» ni
-  «Quitar»; 00 · R1.5, las mismas reglas en los dos.
+  «Quitar»; Zócalo 00 · R1.5, las mismas reglas en los dos.
 - **Qué hace:** en el celular, «Cortar sesiones» y «Quitar huella» se ven **apagados** para quien no
   tiene «Cortar sesiones y huellas» o mira a alguien con más permisos, y «Cambiar sus roles» se ve
   apagado sin «Administrar roles». En la computadora no aparecen. La prueba de E46
@@ -750,7 +750,7 @@ Aprobadas «tal cual».
 ### 9.3 La pestaña Roles — Conviene
 
 - **Computadora:** los renglones no tienen la barra de segmentos de los permisos (el aviso «↑ ↓ para
-  recorrer · Enter para abrir» de la maqueta no va: sin fila de teclas al pie, 00 · R2.9); el ícono de «Cortar sesiones y huellas» es «prohibido» y no la tijera, y
+  recorrer · Enter para abrir» de la maqueta no va: sin fila de teclas al pie, Zócalo 00 · R2.9); el ícono de «Cortar sesiones y huellas» es «prohibido» y no la tijera, y
   el de «Administrar personas» es el de personas y no el de la persona con engranaje.
 - **Celular:** la maqueta no tiene las dos cuentas (roles y personas) arriba; «Quién puede qué, sumando
   sus roles» se pega con «de 4 personas» («sus rolesde 4 personas»); cada renglón muestra los permisos
@@ -843,7 +843,7 @@ código, el CSS y la maqueta.
 ## Resumen
 
 Frenan el cierre: el teclado de la pestaña (Alt N choca con «Negocio» y faltan atajos y el foco de
-00 · R2), la prueba de punta a punta de roles que quedó con la pantalla vieja, el error de «sacarse lo
+Zócalo 00 · R2), la prueba de punta a punta de roles que quedó con la pantalla vieja, el error de «sacarse lo
 suyo» que no aparece en su lugar (y la prueba que dice que sí) y una regresión en el resaltado del
 buscador del manual por el `plain` nuevo. El servidor (`give`/`take`, el bloqueo, las cuatro
 consultas, la auditoría) cumple el diseño y sus pruebas lo comprueban de verdad.
@@ -898,12 +898,12 @@ consultas, la auditoría) cumple el diseño y sus pruebas lo comprueban de verda
 
 ## 4. El diseño
 
-9. **El teclado (diseño § 20, maqueta, 00 · R2.2, R2.6, R2.8).** Frena.
+9. **El teclado (diseño § 20, maqueta, Zócalo 00 · R2.2, R2.6, R2.8).** Frena.
    - **Alt N «Nuevo rol»** (`RoleList.tsx:45`, diseño § 20) choca en el código con «Negocio»
      (`frame/menu.ts:31`). Los dos están en la misma capa (`Frame.tsx:73`) y `keyboard.ts:143-147` toca
      el primero que encuentra, que es el del menú lateral. La regla es que el menú no usa letras con
-     Alt (00 · R2.13, ADR-019): el menú tiene que salir de esa capa. La O no sirve, porque es del modo
-     en toda la aplicación (00 · R11.2).
+     Alt (Zócalo 00 · R2.13, ADR-019): el menú tiene que salir de esa capa. La O no sirve, porque es del modo
+     en toda la aplicación (Zócalo 00 · R11.2).
    - **Faltan atajos que pide R2.8 y que la maqueta fija:** Alt A Cancelar, Alt R «Darle este rol
      a…», Alt L el camino «Roles»; «Duplicar» va con D (`RoleActions.tsx:42`) y la maqueta dice U.
    - **La lista no pone el cursor en el buscador** (R2.2), **no tiene `data-slash`** («/» de la
@@ -924,7 +924,7 @@ consultas, la auditoría) cumple el diseño y sus pruebas lo comprueban de verda
     en el documento.
     - Qué hace: el código no lo hace. `closes` en «Cancelar» (`RoleActions.tsx:73`) no tiene efecto,
       porque la pantalla está en la capa base y `onEscape` solo saca la marca (`keyboard.ts:117-121`).
-    - Así está bien: la maqueta y 00 · R2.7 dicen que Esc saca la marca, y un Esc que descarta el
+    - Así está bien: la maqueta y Zócalo 00 · R2.7 dicen que Esc saca la marca, y un Esc que descarta el
       borrador sería peligroso.
     - Corrección: quitar la frase del diseño y el `closes` sobrante.
 12. **«Salir»** (§ 20: «usan `navigate(…, { force: true })`»). Mejora, en el documento. Salir no

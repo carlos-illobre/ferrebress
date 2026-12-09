@@ -4,6 +4,17 @@ Un capítulo por módulo del negocio, con el mismo nombre que el módulo en el c
 fijo y sigue el orden en que se construye ([roadmap](../project/roadmap.md)); un capítulo nuevo va
 al final.
 
+**Ferrebress se arma sobre Zócalo,** la plataforma genérica ([sus capítulos](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/README.md)):
+el marco, entrar, las personas, el vínculo, la configuración, Quién hizo qué, Administración, la tienda,
+sin conexión, mejoras y errores, la IA, conectar una IA y procesos son de Zócalo. Los capítulos 00 a 03,
+05, 06, 15, 17, 18 y 19 de Ferrebress tienen solo lo que la ferretería pone en el capítulo de Zócalo que
+les corresponde, con sus mismos números de regla, y nombran las reglas de Zócalo como «Zócalo 02 ·
+R7.4». **No hay capítulo 04 de Zócalo ni 12:** todo lo de Configuración del dispositivo (Zócalo 04) y de Mejoras
+y errores (Zócalo 09) es de Zócalo; lo privado de la ferretería que tapa la captura de un aviso está en
+00 · R9.4. Los números de Zócalo que cambian: Mejoras y errores es Zócalo 09; Sin conexión, Zócalo 08;
+Procesos, Zócalo 12; la tienda, Zócalo 07; Conectar una IA, Zócalo 11; y la IA (la clave, los modelos,
+el tope y los interruptores), Zócalo 10.
+
 Cada uno tiene `summary.md` (se lee primero), `rules.md` (las reglas vigentes, con sus
 escenarios) y `screens.md` (qué se tiene que poder hacer en cada pantalla y qué maqueta de
 [docs/design](../design/README.md) vale). Describen el estado actual; la historia está en los
@@ -15,32 +26,30 @@ se dejó y qué propone mejorar (constitución, paso 1).
 
 | Capítulo | Qué cubre | Estado |
 |---|---|---|
-| 00 · La aplicación ([`00-app`](00-app/summary.md)) | El marco, el menú (con «Pedidos de clientes» en Vender y «Pedidos a proveedores» en Depósito), el teclado, la luz de conexión, la versión nueva, el manual | Reglas aprobadas; sus pantallas se diseñan con el módulo que las necesita |
-| 01 · Entrar ([`01-sign-in`](01-sign-in/summary.md)) | Entrar y salir, y el marco vacío al que se llega | Programado; Carlos lo probó y lo aprobó; paso 9: el manual |
-| 02 · Personas ([`02-users`](02-users/summary.md)) | Personas, roles, permisos y sesiones, en dos etapas: a. personas y sesiones; b. roles y permisos | Etapa a: reglas, pantallas y diseño aprobados; se programa |
-| 03 · Celular y computadora ([`03-device-link`](03-device-link/summary.md)) | Vincular, espejo, lector de códigos, fotos, en dos etapas: a. vínculo y espejo; b. lector de códigos y fotos | Etapa a: reglas y pantallas aprobadas; diseño técnico; etapa b: por escribir |
-| 04 · Configuración del dispositivo ([`04-device-settings`](04-device-settings/summary.md)) | Lo que cada persona elige para sí misma, en dos etapas: a. preferencias del dispositivo; b. lo mío | Etapa a: Carlos la probó y anda, con su manual; etapa b: por escribir |
-| 05 · Quién hizo qué ([`05-audit-log`](05-audit-log/summary.md)) | El registro de cada acción y cómo se consulta, en Más → Usuarios | Programado; paso 7: las revisiones del código |
-| 06 · Administración ([`06-administration`](06-administration/summary.md)) | Lo que un Administrador fija para todos, en dos etapas: a. ajustes para todos; b. anomalías | Etapa a: Carlos la probó y la aprobó, con su manual; etapa b (anomalías): reglas aprobadas; se construye con el capítulo 08 |
+| 00 · La aplicación ([`00-app`](00-app/summary.md)) | Lo que pone en el marco de Zócalo 00: las partes del menú (con «Pedidos de clientes» en Vender y «Pedidos a proveedores» en Depósito), los formatos, lo privado y los colores de los medios de pago | Reglas aprobadas; sus pantallas se diseñan con el módulo que las necesita |
+| 01 · Entrar ([`01-sign-in`](01-sign-in/summary.md)) | Los textos de la entrada (Zócalo 01) | Programado; Carlos lo probó y lo aprobó; paso 9: el manual |
+| 02 · Personas ([`02-users`](02-users/summary.md)) | Sus permisos y el rol fijo Vendedor (Zócalo 02) | Etapa a: reglas, pantallas y diseño aprobados; se programa |
+| 03 · Celular y computadora ([`03-device-link`](03-device-link/summary.md)) | Qué pantallas leen códigos de corrido y piden fotos (Zócalo 03) | Etapa a: reglas y pantallas aprobadas; diseño técnico; etapa b: por escribir |
+| 05 · Quién hizo qué ([`05-audit-log`](05-audit-log/summary.md)) | Sus grupos, sus datos privados y la historia de un producto (Zócalo 05) | Programado; paso 7: las revisiones del código |
+| 06 · Administración ([`06-administration`](06-administration/summary.md)) | Sus ajustes para todos, sus anomalías, Archivos de listas y los usos de la IA (Zócalo 06 y 10) | Etapa a: Carlos la probó y la aprobó, con su manual; etapa b (anomalías): reglas aprobadas; se construye con el capítulo 08 |
 | 07 · Catálogo ([`07-catalog`](07-catalog/summary.md)) | Productos, proveedores, costo, margen, precio, búsqueda, duplicados, en tres etapas: a. catálogo base; b. código y foto; c. duplicados e historia | Etapas a y b: el detalle, en su resumen; etapa c: reglas y pantallas aprobadas (etapa 1) |
 | 08 · Listas de precios ([`08-price-lists`](08-price-lists/summary.md)) | Proveedores y sus listas, de donde salen los productos, en tres etapas: a. la lista a mano; b. los lectores generados por IA; c. otros formatos y ofertas | Etapa a: el detalle, en su resumen; etapas b y c: reglas y pantallas aprobadas (etapa 1) |
 | 09 · Stock ([`09-stock`](09-stock/summary.md)) | Cuánto hay, correcciones y anomalías de stock | Reglas y pantallas aprobadas (etapa 1) |
 | 10 · Vender ([`10-sales`](10-sales/summary.md)) | Vender, cobrar, ventas del día, corregir, anular, cambio, consultas no satisfechas | Reglas y pantallas aprobadas (etapa 1) |
 | 11 · Compras ([`11-purchases`](11-purchases/summary.md)) | Ingreso de mercadería y pedidos a proveedores | Reglas y pantallas aprobadas (etapa 1) |
-| 12 · Mejoras y errores ([`12-tickets`](12-tickets/summary.md)) | Avisar de un error o pedir una mejora | Reglas y pantallas aprobadas (etapa 1) |
 | 13 · Clientes ([`13-customers`](13-customers/summary.md)) | Clientes importantes y cuenta corriente | Reglas y pantallas aprobadas (etapa 1) |
 | 14 · Números del negocio ([`14-business-overview`](14-business-overview/summary.md)) | Ventas, compras, inventario y cierre de caja | Reglas y pantallas aprobadas (etapa 1) |
-| 15 · Sin conexión ([`15-offline`](15-offline/summary.md)) | Atender sin internet y lo que llega de alguien dado de baja | Etapa a (entrar sin conexión): Carlos la probó y anda, falta el manual; etapa b: reglas y pantallas aprobadas (etapa 1) |
+| 15 · Sin conexión ([`15-offline`](15-offline/summary.md)) | Qué se hace sin conexión en la ferretería, la copia y lo que revisa el servidor de cada cosa (Zócalo 08) | Etapa a (entrar sin conexión): Carlos la probó y anda, falta el manual; etapa b: reglas y pantallas aprobadas (etapa 1) |
 | 16 · Conteos ([`16-stock-counts`](16-stock-counts/summary.md)) | Contar por sector | Reglas y pantallas aprobadas (etapa 1) |
-| 17 · Procesos ([`17-processes`](17-processes/summary.md)) | Los procesos del negocio, dibujados | Reglas y pantallas aprobadas (etapa 1) |
-| 18 · Tienda de extensiones ([`18-extension-store`](18-extension-store/summary.md)) | Ver las extensiones e instalarlas o desinstalarlas en esta ferretería | Reglas y pantallas por aprobar (etapa 1) |
-| 19 · Conectar una IA ([`19-mcp`](19-mcp/summary.md)) | Una IA de afuera usa Ferrebress por MCP, como la persona que la conectó; primero solo para leer | Reglas y pantallas por aprobar (etapa 1) |
+| 17 · Procesos ([`17-processes`](17-processes/summary.md)) | Los procesos del sistema que trae Ferrebress (Zócalo 12) | Reglas y pantallas aprobadas (etapa 1) |
+| 18 · Tienda de extensiones ([`18-extension-store`](18-extension-store/summary.md)) | El catálogo de Ferrebress y sus extensiones (Zócalo 07) | Reglas y pantallas por aprobar (etapa 1) |
+| 19 · Conectar una IA ([`19-mcp`](19-mcp/summary.md)) | Qué funciones de la ferretería ve una IA conectada (Zócalo 11) | Reglas y pantallas por aprobar (etapa 1) |
 
 Qué es del núcleo y qué es una extensión, por capítulo: la sección «El núcleo y las extensiones» de
-las reglas de cada uno y la línea «Entrega» de su resumen; la lista de las extensiones, en
-[18 · R7.2](18-extension-store/rules.md).
+las reglas de cada uno y la línea «Entrega» de su resumen; la lista de las extensiones de Ferrebress,
+en [18 · R7.2](18-extension-store/rules.md), y las de Zócalo, en Zócalo 07 · R7.2.
 
-Qué funciona sin internet y qué no, en toda la aplicación: [what-needs-internet.md](what-needs-internet.md).
+Qué funciona sin internet y qué no, en lo que suma Ferrebress: [what-needs-internet.md](what-needs-internet.md); lo de Zócalo, en su tabla.
 
 Los requerimientos no funcionales generales (disponibilidad, seguridad, ambientes, performance)
 están en la [constitución](../project/constitution.md) y en [docs/technical](../technical/architecture.md).
@@ -55,16 +64,6 @@ Carlos ya las confirmó. El analista de negocio de cada capítulo parte de acá 
   persona activa. La pantalla para crear roles, darles
   permisos y asignarlos a las personas existe desde el principio; cada módulo define solo los
   permisos que justifica.
-- **03 · Celular y computadora:** se vinculan con un botón en la computadora, y solo dos
-  dispositivos con la misma persona adentro. Vinculados, muestran exactamente la misma pantalla,
-  como un control remoto; al desvincularse, cada uno sigue por su lado. La cámara del celular lee
-  códigos de barras para la computadora y saca fotos. Lo que se toca en uno se ve en el otro en
-  menos de 50 ms. Es un módulo enchufable: ningún otro depende de él (ADR-003).
-- **04 · Configuración del dispositivo:** «Instalar en este dispositivo», solo donde el navegador lo
-  permite; se desinstala desde el sistema. Cada persona elige el formato de la hora (por omisión,
-  el del sistema). Trabajar sin conexión se habilita acá, en el celular y en la computadora, con su
-  permiso (15). El vínculo entre celular y
-  computadora no está acá: va solo en su indicador (03).
 - **06 · Administración:** la pantalla de anomalías, a la que cada módulo le suma las suyas (etapa b;
   los ajustes de la etapa a ya están en su capítulo). Se abre solo desde Más → Administración →
   Anomalías: no es una opción de Más. Cada ajuste que es un número tiene su rango y su valor de

@@ -7,12 +7,12 @@ en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado. En el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado. En el
   celular, con una mano, el pulgar y sin desplazarse al costado: se cuenta parado frente al estante,
   con la otra mano en la mercadería.
-- **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R8.2; contar es la excepción, R8.1), sin permiso (02 · R7.7) y vacía (su título y la acción; la
-  explicación en «?», 00 · R3.6).
+- **Los estados de siempre:** cargando (Zócalo 00 · R7), sin conexión (gris con lo último que se vio y
+  «Reintentar», R8.2; contar es la excepción, R8.1), sin permiso (Zócalo 02 · R7.7) y vacía (su título y la acción; la
+  explicación en «?», Zócalo 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.5).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso
   (R1.2).
@@ -45,7 +45,7 @@ nada vencido, «Está todo al día», con cuándo vence lo próximo.
 
 **Teclado (computadora):** ↑ ↓ recorren los sectores, Enter abre el conteo del elegido. Ir a los
 sectores y al historial, en «Otras cosas» de la pantalla y, además, a la vista sin letra: «Los
-sectores» e «Historial» (00 · R2.14).
+sectores» e «Historial» (Zócalo 00 · R2.14).
 
 ## 2. Los sectores
 

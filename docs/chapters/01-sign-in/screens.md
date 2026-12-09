@@ -1,5 +1,8 @@
 # 01 · Entrar: pantallas
 
+Las pantallas son las de Zócalo 01; esta es la maqueta de la entrada de Ferrebress, con lo que dice
+(R7.1).
+
 La maqueta es la de la versión 1.5; se ve funcionando en el
 [visor](https://carlos-illobre.github.io/ferrebress/).
 

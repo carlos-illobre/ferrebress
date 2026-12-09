@@ -50,15 +50,15 @@ leyendo el orden en que corre el código, no de una prueba que falle.
 
 | Escenario | Dónde se prueba | Comentario |
 |---|---|---|
-| 03 · E59 | `photo-request.test.ts:22`, `PhotoRequest.test.tsx:42` y `:75`, `tests/screens/photo-request.spec.ts:134` | |
-| 03 · E60 | `photo-request.test.ts:22`, `device-link/files.test.ts:33`, captura `:134` (3.000 × 2.000 llega en 1.200 × 800) | Sin pasar por la cámara: ver 1 y 2 |
+| Zócalo 03 · E59 | `photo-request.test.ts:22`, `PhotoRequest.test.tsx:42` y `:75`, `tests/screens/photo-request.spec.ts:134` | |
+| Zócalo 03 · E60 | `photo-request.test.ts:22`, `device-link/files.test.ts:33`, captura `:134` (3.000 × 2.000 llega en 1.200 × 800) | Sin pasar por la cámara: ver 1 y 2 |
 | 03 · E61 | `device-link/files.test.ts:52`, `server/.../meet.test.ts:100`, `wire.test.ts:51` | «El canal no se cierra por lento» con 10 partes de a una: ver 6 |
-| 03 · E62 | `photo-request.test.ts:60`, `shrink.test.ts:80`, `PhotoRequest.test.tsx:75` | |
-| 03 · E63 | `photo-request.test.ts:101` y `:118`, `sides.test.ts:79` y `:128` | |
-| 03 · E64 | `photo-request.test.ts:76`, `PhotoRequest.test.tsx:75` | |
-| 03 · E65 | Ninguna la nombra; la segunda mitad está en `photo-request.test.ts:165`, llamada «E66» | Ver 3 |
-| 03 · E66 | `PhotoRequest.test.tsx:63`, captura `:33` | |
-| 03 · E67 | `photo-request.test.ts:199` | No comprueba lo que nombra: ver 3 |
+| Zócalo 03 · E62 | `photo-request.test.ts:60`, `shrink.test.ts:80`, `PhotoRequest.test.tsx:75` | |
+| Zócalo 03 · E63 | `photo-request.test.ts:101` y `:118`, `sides.test.ts:79` y `:128` | |
+| Zócalo 03 · E64 | `photo-request.test.ts:76`, `PhotoRequest.test.tsx:75` | |
+| Zócalo 03 · E65 | Ninguna la nombra; la segunda mitad está en `photo-request.test.ts:165`, llamada «E66» | Ver 3 |
+| Zócalo 03 · E66 | `PhotoRequest.test.tsx:63`, captura `:33` | |
+| Zócalo 03 · E67 | `photo-request.test.ts:199` | No comprueba lo que nombra: ver 3 |
 | 07 · E71 | `photo-from-phone.test.tsx:59`, captura `:134` | Sin «Deshacer» ni «se ve en los dos»: ver 6 |
 | 07 · E72 | `photo-from-phone.test.tsx:71`, `photo-request.test.ts:139` | |
 | 07 · E73 | `photo-from-phone.test.tsx:80`, `photo-request.test.ts:139` | |

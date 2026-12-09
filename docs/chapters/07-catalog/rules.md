@@ -45,7 +45,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R1.5** **Si dos personas cambian el mismo dato a la vez,** la segunda no pisa a la primera: su
   cambio no se guarda y se le dice «Lo cambió otra persona recién: ahora dice <valor>», con el valor
   nuevo ya en la pantalla, para que decida de nuevo (como los datos de un proveedor, 08, y los
-  ajustes, 06 · R2.3). Si cambian datos distintos, se guardan los dos.
+  ajustes, Zócalo 06 · R2.3). Si cambian datos distintos, se guardan los dos.
 - **R1.6** **Un producto dado de baja** (08 · R7.4) no aparece en la búsqueda, salvo mientras le
   queda stock (R9.2); se ve con el filtro
   «Dados de baja», con su margen guardado, que busca por palabras empezadas y por marca, sin el error
@@ -105,8 +105,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   margen y el precio a la vista se podría sacar el costo. Por lo mismo, «Ver quién hizo qué» incluye
   «Ver costos» (05 · R3.1).
 - **R4.2** **El servidor controla cada cambio:** sin el permiso, lo rechaza sin cambiar nada,
-  diciendo qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué
-  (05 · R1.2).
+  diciendo qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué
+  (Zócalo 05 · R1.2).
 - **R4.3** **Dos permisos nuevos,** en el grupo «Catálogo»: «Cambiar márgenes» (incluye «Ver costos»;
   deja también elegir el proveedor en uso, R10.4)
   y «Cambiar los datos de un producto» (la unidad, el IVA, el código de barras, la foto, el mínimo y
@@ -122,9 +122,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 ## 6. El espejo y sin conexión
 
 - **R6.1** **Con el celular y la computadora vinculados,** lo buscado, los filtros y el producto
-  elegido se espejan como en cualquier pantalla (03 · R6).
+  elegido se espejan como en cualquier pantalla (Zócalo 03 · R6).
 - **R6.2** **Sin conexión,** se ve en gris lo último que se vio, con «Reintentar», y no se puede
-  cambiar nada (como 06 · R1.6).
+  cambiar nada (como Zócalo 06 · R1.6).
 
 ## 7. El código de barras
 
@@ -133,7 +133,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   puntos) y, si lo que queda es otra cosa, no se guarda y se dice «Un código de 4 a 32 letras y
   números». El de la lista queda como viene.
 - **R7.2** **Cargarlo a mano** pide «Cambiar los datos de un producto»: en la ficha se lo escanea con
-  el lector (03 · R9) o se lo tipea, y reemplaza al que tenía. «Sacar el código» lo deja sin código.
+  el lector (Zócalo 03 · R9) o se lo tipea, y reemplaza al que tenía. «Sacar el código» lo deja sin código.
   Se guarda al cambiarlo, con «Deshacer» como R1.4, que lo deja como estaba. Dos personas a la vez:
   R1.5.
 - **R7.3** **Cargado o sacado a mano, ninguna lista lo vuelve a tocar** (08 · R7.3), como la unidad y
@@ -205,12 +205,12 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   Mientras la aplicación está abierta, una imagen ya vista no se vuelve a bajar; no se guardan en el
   dispositivo.
 - **R8.10** **Un producto dado de baja** se puede fotografiar igual (R1.6).
-- **R8.11** **Con el teclado (computadora):** «Foto», en «Otras cosas» de la ficha (00 · R2.14), lleva a la
+- **R8.11** **Con el teclado (computadora):** «Foto», en «Otras cosas» de la ficha (Zócalo 00 · R2.14), lleva a la
   foto, Enter elige un archivo, y con un producto elegido Ctrl + V pega como su foto una imagen
   copiada (un texto copiado se pega como siempre, donde está el cursor). «Sacar con el celular» está
   al lado de «Elegir un archivo»: se llega con «Foto» y Tab, sin opción propia.
 - **R8.12** **«Sacar con el celular»** (b2b), en la ficha de la computadora, le pide la foto al celular
-  vinculado, con el servicio de 03 · R10. Lo ve quien tiene «Cambiar los datos de un producto», y está
+  vinculado, con el servicio de Zócalo 03 · R10. Lo ve quien tiene «Cambiar los datos de un producto», y está
   apagado sin conexión con el servidor (R8.9: aunque el celular y la computadora se hablen por el
   Wi-Fi, la foto no se podría guardar) y mientras otra foto sube (R8.8). El celular dice «La computadora
   quiere una foto de <descripción>». La que llega, achicada a 1.200 píxeles, se sube como un archivo
@@ -450,13 +450,13 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R15.1** **En el celular, «Buscar con una foto»,** al lado de la caja de búsqueda de Catálogo y de
   la de Vender (10), abre la cámara del teléfono para sacarle una foto a la pieza que trae el
   cliente. En la computadora está solo con un celular vinculado: la foto se le pide a él, como la de
-  la mercadería que llega (03 · R10; 11 · R7.3). Sin celular vinculado, la cámara se ve igual, con
+  la mercadería que llega (Zócalo 03 · R10; 11 · R7.3). Sin celular vinculado, la cámara se ve igual, con
   «Vinculá el celular»: al tocarla, ofrece vincularlo (03), en lugar de no verse.
 - **R15.2** **Claude la describe con palabras de ferretería** (qué es, el material, la medida si se
   ve): esas palabras quedan escritas en la caja y se buscan como cualquier búsqueda (R3.1). Se pueden
   corregir tipeando.
 - **R15.3** **Nunca frena:** siempre se puede tipear, también mientras se espera la respuesta, y
-  tipear la cancela. Necesita conexión y entra en el tope de la IA (08 · R11): sin conexión, sin
+  tipear la cancela. Necesita conexión y entra en el tope de la IA (Zócalo 10 · R2): sin conexión, sin
   clave o con el tope alcanzado, el botón se ve apagado y dice por qué. Con «Buscar con una foto»
   apagado en Administración, o con toda la IA apagada (06 · R13.7), también: dice «La IA está
   apagada», se busca tipeando y no es un error.
@@ -472,10 +472,10 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R16.1** **Un permiso nuevo, «Unir productos»,** en el grupo «Catálogo»: deja ver Duplicados,
   pedir «Buscar duplicados», contestar una sugerencia, unir y separar. Incluye «Ver costos» (08 ·
   R1.2): al tildarlo, se tilda solo (02 · R7.1). Como todo permiso nuevo, se le suma solo al rol
-  Administrador (02 · R7.4). Sin él, «Duplicados» no está en el menú (02 · R7.7).
+  Administrador (02 · R7.4). Sin él, «Duplicados» no está en el menú (Zócalo 02 · R7.7).
 - **R16.2** **El servidor controla cada pedido** (R4.2): sin el permiso lo rechaza sin cambiar nada y
   queda como intento rechazado.
-- **R16.3** **A Quién hizo qué** (05 · R1.1), en el grupo «Catálogo»:
+- **R16.3** **A Quién hizo qué** (Zócalo 05 · R1.1), en el grupo «Catálogo»:
   - **unir:** cuál quedó, los datos descartados del otro y el stock que tenía cada uno;
   - **separar:** qué proveedor se separó y cuánto stock se llevó;
   - **«Son distintos»,** con los dos productos;

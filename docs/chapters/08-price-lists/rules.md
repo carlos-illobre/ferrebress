@@ -49,7 +49,7 @@ una línea, en el [resumen](summary.md).
 - **R1.3** **Sin ningún permiso se ven** los proveedores con sus datos de contacto (R2.1): a quien
   atiende le sirve el teléfono del proveedor. No se ven costos, descuentos, listas ni productos.
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
-  qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
+  qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (Zócalo 05 · R1.2).
 - **R1.5** **Todo necesita conexión:** los proveedores, las listas y los productos están en el
   servidor. Sin conexión, la pantalla se ve gris con lo último que se vio, con «Reintentar», y no
   deja subir ni cambiar nada.
@@ -112,7 +112,7 @@ una línea, en el [resumen](summary.md).
   en que están. Con precio de lista $ 2.314, general 25 % y contado 5 %: $ 2.314 − 25 % = $ 1.735,50;
   − 5 % = $ 1.648,73.
 - **R3.4** **El costo no se redondea** y se muestra siempre con sus centavos. Cada costo deja ver su
-  cuenta paso a paso, con los números de origen y la fecha de la lista (00 · R8.1).
+  cuenta paso a paso, con los números de origen y la fecha de la lista (Zócalo 00 · R8.1).
 - **R3.5** **Cambiar cómo cobra un proveedor** (el IVA incluido o los descuentos), según lo elegido en
   ese proveedor:
   - «Recalcular con la última lista»: se vuelven a calcular los costos de sus productos con su
@@ -172,7 +172,7 @@ una línea, en el [resumen](summary.md).
 - **R4.11** **Se puede cancelar en cualquier momento:** mientras sube, no queda nada; mientras lee,
   la lista queda descartada y su archivo, guardado (R4.4); mientras se aplica, se deshace todo lo que
   llevaba aplicado y la lista sigue en espera (R6.6).
-- **R4.9** **El avance se ve siempre** (00 · R7.3): al subir, cuánto del archivo; al leer, cuántas
+- **R4.9** **El avance se ve siempre** (Zócalo 00 · R7.3): al subir, cuánto del archivo; al leer, cuántas
   filas de cuántas. Una lista de 10.000 filas muestra qué cambia en menos de 10 segundos.
 - **R4.12** **No hay tope de filas ni de hojas:** una planilla grande se lee y se aplica de a
   bloques. Si tiene más filas que las que fija un Administrador (06 · R8), antes de leerla se avisa
@@ -304,14 +304,14 @@ una línea, en el [resumen](summary.md).
 
 ## 9. Quién hizo qué y las anomalías
 
-- **R9.1** **A Quién hizo qué** (05 · R1.1) va, con quién y cuándo: dar de alta, cambiar, dar de baja
+- **R9.1** **A Quién hizo qué** (Zócalo 05 · R1.1) va, con quién y cuándo: dar de alta, cambiar, dar de baja
   o reactivar un proveedor, con lo anterior y lo nuevo, salvo los datos de contacto del vendedor
   (nombre, teléfono, correo), que son datos personales de alguien de afuera: de esos queda qué dato
   cambió, sin sus valores; cambiar cómo cobra, con cuántos costos
   cambiaron; subir, aplicar o descartar una lista, con sus números; y de cada producto que una lista
   crea, cambia o da de baja, su costo anterior y el nuevo, para poder leer después la historia de su
   costo. También activar o desactivar un lector.
-- **R9.2** **Las anomalías de este capítulo** (06 · R9):
+- **R9.2** **Las anomalías de este capítulo** (Zócalo 06 · R9):
   - **«No se pudo leer la lista»:** con el proveedor si se sabe, el archivo y el motivo. Se cierra
     sola cuando esa lista se lee o cuando el proveedor sube otra que sí se lee.
   - **«Filas salteadas»:** una por cada lista aplicada que salteó filas, con cuántas y por qué
@@ -390,7 +390,7 @@ una línea, en el [resumen](summary.md).
 - **R10.15** **Descartar la lista, o subir otra del mismo proveedor** (R4.8), cierra la pregunta
   abierta y corta lo que la IA estuviera haciendo.
 - **R10.16** **Con «Lectores de listas» apagado en Administración,** o con toda la IA apagada
-  (06 · R13.7, R13.8), no se generan lectores, como en R10.12, y las listas se leen
+  (06 · R13.7, Zócalo 10 · R1.8), no se generan lectores, como en R10.12, y las listas se leen
   por el camino sin IA: los lectores que ya tiene el proveedor, también los generados antes, y el
   lector automático (R5.3). Lo que ninguno de ellos lee queda «No se pudo leer», con su anomalía
   «No se pudo leer la lista», que dice «La IA está apagada»: es de la lista, no de la IA, y no se
@@ -410,47 +410,19 @@ una línea, en el [resumen](summary.md).
   generado que lee mal no se corrige desde la aplicación: su lista se descarta, y ese formato
   espera un lector de una versión nueva, como en R10.16.
 
-## 11. La IA: la clave, los modelos y el tope
+## 11. La IA (punto «Los usos de la IA»)
 
-- **R11.1** **Toda la IA del sistema se configura en un solo lugar: Más → Administración → IA.**
-  Tiene la clave, el interruptor general y el de cada uso (06 · R13.7), el modelo para cada uso y
-  el tope mensual, y muestra lo gastado en el mes. Los
-  usos son cinco: los lectores (sección 10), el chat con la IA (R10.7 a R10.11, R10.17), los
-  comprobantes de compra (11), los duplicados (07 · R11.3) y buscar con una foto (07 · R15). De
-  arranque están todos prendidos (06 · R13.7).
-- **R11.2** **El servicio es Claude, con una clave de API** (constitución, XIV). El servidor es el
-  único que habla con Claude: la clave se guarda cifrada y nunca llega a la aplicación.
-- **R11.3** **La clave nunca se vuelve a mostrar:** se ven solo sus últimos 4 caracteres, con
-  «Cambiar», «Quitar» y «Probar». «Probar» le hace a Claude un pedido mínimo y dice el resultado:
-  «La clave anda», «La clave no vale», «La cuenta no tiene crédito» o «No se pudo llegar a Claude».
-- **R11.4** **La clave la cambia, la quita y la prueba solo quien tiene «Cambiar la clave de la
-  IA»,** un permiso propio del grupo «Administración» que no se le suma al rol Administrador. Lo
-  tiene el rol **«Superadministrador»**: todo lo del Administrador más los dos permisos que solo él
-  tiene, este y «Cargar el certificado de ARCA» (10 · R10.13). Al instalar, el rol lo recibe el
-  primer Administrador, y esos dos permisos los da solo quien los tiene (02 · R7.4, R7.14).
-- **R11.5** **El modelo de cada uso** se elige de la lista de modelos de Claude, con «Cambiar los
-  ajustes» (06), y vale desde el próximo pedido. Para cada uso va el más barato que alcance: el de arranque de cada
-  uso lo fija el diseño técnico, probándolo con listas reales.
-- **R11.6** **El tope mensual** es un importe en dólares, para todos los usos juntos; lo fija quien
-  tiene «Cambiar los ajustes». De arranque, US$ 20. El mes es el del calendario, en la zona del
-  negocio. Lo gastado se calcula con lo que consumió cada pedido a Claude, y la pantalla lo muestra
-  en total y por uso.
-- **R11.7** **Al llegar al 80 % del tope, avisa:** en la pantalla de la IA y con una anomalía
-  (R16.2).
-- **R11.8** **Alcanzado el tope, lo que usa IA deja de usarla y lo dice,** hasta el mes siguiente o
-  hasta que se suba el tope: no se generan lectores ni se chatea (R10.12), los duplicados se
-  sugieren solo con reglas (07 · R11.4), buscar con una foto se apaga (07 · R15.3) y los comprobantes
-  se cargan a mano (11). Un pedido que ya salió, termina. Nada del mostrador se frena.
-- **R11.9** **Sin clave** pasa lo mismo que con el tope alcanzado, y cada lugar dice «Falta cargar la
-  clave de la IA».
-- **R11.10** **Si Claude rechaza la clave o la cuenta se queda sin crédito,** lo que usa IA se
-  comporta igual, dice cuál fue, y queda una anomalía (R16.2).
-- **R11.11** **La pantalla la ve cualquiera con sesión,** como Administración (06 · R1), sin la
-  clave. Necesita conexión.
-- **R11.12** **La IA se prende y se apaga,** entera o por uso, con los interruptores de
-  Administración (06 · R13.7 a R13.11). Apagado, un uso se comporta como con el tope alcanzado
-  (R11.8), sin ser un error: no suma las anomalías de la IA (R16.2) y cada lugar dice «La IA está
-  apagada». Lo gastado en el mes se sigue contando y mostrando por uso.
+La clave, los modelos, el tope y los interruptores de la IA son de Zócalo ([capítulo 10 de
+Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/rules.md)). Lo que pone Ferrebress:
+
+- **R11.1** **Los usos son cinco:** los lectores (sección 10), el chat con la IA (R10.7 a R10.11,
+  R10.17), los comprobantes de compra (11), los duplicados (07 · R11.3) y buscar con una foto
+  (07 · R15). Cada uno, con qué hace la IA y cómo sigue sin ella, en 06 · R13.7.
+- **R11.4** **El Superadministrador** tiene, además de «Cambiar la clave de la IA», «Cargar el
+  certificado de ARCA» (10 · R10.13).
+- **R11.8** **Alcanzado el tope** (Zócalo 10 · R2.8), no se generan lectores ni se chatea (R10.12),
+  los duplicados se sugieren solo con reglas (07 · R11.4), buscar con una foto se apaga (07 · R15.3) y
+  los comprobantes se cargan a mano (11). Nada del mostrador se frena.
 
 ## 12. Los PDF
 
@@ -564,22 +536,17 @@ una línea, en el [resumen](summary.md).
 
 ## 16. Quién hizo qué y las anomalías de las etapas b y c
 
-- **R16.1** **A Quién hizo qué** (05 · R1.1), además de R9.1:
+- **R16.1** **A Quién hizo qué** (Zócalo 05 · R1.1), además de R9.1:
   - cada lector generado: para qué lista, cuántos intentos llevó y lo conversado, con quién escribió
     cada mensaje;
-  - poner, cambiar, quitar y probar la clave de la IA, sin la clave; cambiar un modelo o el tope,
-    con el valor anterior y el nuevo; prender o apagar la IA o uno de sus usos (06 · R13.11);
   - cada oferta cargada, cambiada o anulada, con su porcentaje, su fecha de fin y cuántos productos
     toca;
   - cada cambio de la cotización, con el valor anterior y el nuevo y cuántos precios cambiaron.
-- **R16.2** **Las anomalías que se suman** (06 · R9):
+- **R16.2** **Las anomalías que se suman** (Zócalo 06 · R9):
   - **«No se pudo leer la lista»** (R9.2) dice además si fue por falta de IA (sin clave, tope
     alcanzado, sin crédito, Claude no contesta, o la IA apagada, R10.16) o porque se agotaron los
     intentos.
-  - **«La IA llegó al 80 % del tope»** y **«Se alcanzó el tope de la IA»:** con lo gastado por uso.
-    Se cierran solas al empezar el mes siguiente o al subir el tope.
-  - **«La clave de la IA no anda»:** Claude la rechazó o la cuenta no tiene crédito. Se cierra sola
-    cuando un pedido vuelve a andar.
+  - Las de la IA (el 80 % y el tope, y la clave que no anda) son de Zócalo (Zócalo 10 · R3.2).
   - **«Oferta grande»:** una oferta que baja el costo más que el porcentaje «para revisar», con el
     proveedor, el porcentaje y cuántos productos. Se cierra sola cuando la oferta termina o se
     anula.
@@ -945,32 +912,11 @@ catálogo.
 - **E115** **Dado** el celular y la computadora vinculados, **cuando** en la computadora la IA hace
   una pregunta, **entonces** el celular la ve y se puede contestar desde cualquiera de los dos.
 
-### La IA: la clave, los modelos y el tope (b)
+### La IA (b)
 
-- **E116** **Dado** quien tiene «Cambiar la clave de la IA», **cuando** carga una clave,
-  **entonces** queda guardada, se ven solo sus últimos 4 caracteres y Quién hizo qué dice que la
-  puso, sin la clave.
-- **E117** **Dado** una clave cargada, **cuando** cualquiera pide la pantalla de la IA o lo que sea
-  al servidor, **entonces** nunca recibe la clave entera.
-- **E118** **Dado** un Administrador sin «Cambiar la clave de la IA», **cuando** abre la pantalla,
-  **entonces** cambia los modelos y el tope, y no ve «Cambiar», «Quitar» ni «Probar»; si manda una
-  clave al servidor, la rechaza.
-- **E119** **Dado** una instalación nueva, **cuando** se miran los roles, **entonces** el primer
-  Administrador tiene el rol «Superadministrador», y el rol Administrador no tiene «Cambiar la clave
-  de la IA».
-- **E120** **Dado** una clave que no vale, **cuando** se toca «Probar», **entonces** dice «La clave
-  no vale»; con una cuenta sin crédito, «La cuenta no tiene crédito».
-- **E121** **Dado** el tope en US$ 20 y US$ 16 gastados en el mes, **cuando** se abre la pantalla,
-  **entonces** avisa que se llegó al 80 %, y hay una anomalía «La IA llegó al 80 % del tope».
 - **E122** **Dado** el tope alcanzado, **cuando** se sube una planilla sin lector, **entonces** no
   se genera el lector, la lista queda «No se pudo leer» con su anomalía, el chat se ve
   deshabilitado diciendo por qué, y una planilla con lector se lee como siempre.
-- **E123** **Dado** E122, **cuando** empieza el mes siguiente o se sube el tope, **entonces** la IA
-  vuelve a usarse y la anomalía del tope se cierra sola.
-- **E124** **Dado** quien tiene «Cambiar los ajustes», **cuando** escribe un tope negativo o un
-  texto, **entonces** no se guarda y se dice en el lugar por qué.
-- **E125** **Dado** una clave cargada, **cuando** se toca «Quitar», **entonces** lo que usa IA deja
-  de usarla y cada lugar dice «Falta cargar la clave de la IA».
 - **E126** **Dado** el modelo de los lectores, **cuando** se lo cambia, **entonces** el próximo
   lector se genera con el nuevo, y queda en Quién hizo qué el anterior y el nuevo.
 

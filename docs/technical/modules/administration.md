@@ -1,7 +1,7 @@
 # Diseño técnico · 06 · Administración (`administration`), etapa a: ajustes para todos
 
 Implementa la etapa a del [capítulo 06](../../chapters/06-administration/rules.md): R1 a R7, con sus
-escenarios E01 a E40, y lo que trae en 00 · R8.4, 01 · R3.2 y 03 · R2.2. La pantalla aprobada es
+escenarios E01 a E40, y lo que trae en 00 · R8.4, Zócalo 01 · R3.2 y Zócalo 03 · R2.2. La pantalla aprobada es
 [`mockups/administration-settings/final/`](../../design/mockups/administration-settings/final/).
 Corregido con sus dos revisiones ([diseño](administration-design-review.md),
 [seguridad](administration-security-review.md)); lo que decidió Carlos está en § 12.
@@ -85,7 +85,7 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
   contrato (`constructor` o `__proto__` no son claves). El cuerpo se valida estricto: sin campos de más,
   `version` entera de 0 a 2.147.483.647 y `value` con la forma de esa clave.
 - **Si puede cambiarlos** la pantalla lo sabe por los permisos de la sesión (`can`), que ya tiene y que se
-  ponen al día solos cuando cambian (02 · R7.8). El `GET` no lo dice.
+  ponen al día solos cuando cambian (Zócalo 02 · R7.8). El `GET` no lo dice.
 - **Quién lo tiene** (R1.2, E02): la pantalla usa la ruta que ya existe, `GET
   /api/permissions/:permission/holders` (diseño de 02).
 - **Errores del `POST`:**
@@ -133,7 +133,7 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
 
 - **`sign-in`:**
   - `closedReasonOf`, `isOpen`, la limpieza diaria y las listas de sesiones abiertas leen los dos tiempos
-    de la fachada de `administration` en lugar de su `settings.ts` (01 · R3.2).
+    de la fachada de `administration` en lugar de su `settings.ts` (Zócalo 01 · R3.2).
   - La cookie de la sesión dura lo que la opción más larga de `sessionMax` en el contrato (hoy, 24 horas):
     el servidor es quien cierra la sesión. Si la cookie durara el tope de ese momento, subir el tope no
     alargaría las sesiones abiertas (E36).
@@ -141,21 +141,21 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
   - **La entrada (R11):** `sign-in` recibe los ajustes de ahora (`settings()`, que reemplaza a los dos
     tiempos de la sesión) y arma sus límites en cada intento (`ctx.entry`), así un cambio vale desde el
     próximo (R11.4); la ventana sigue fija (un minuto, una hora). Cada intento cuenta primero por
-    dirección, con un tope fijo de 60 por minuto (01 · R2.9), y después por dispositivo, con el número de
+    dirección, con un tope fijo de 60 por minuto (Zócalo 01 · R2.9), y después por dispositivo, con el número de
     Administración. La ventana de entrar sin conexión del servidor (`offline.windowMs`)
-    también sale de ahí, con `offlineHours`, al confirmar una entrada (15 · R3): si bajó mientras el
+    también sale de ahí, con `offlineHours`, al confirmar una entrada (Zócalo 08 · R3): si bajó mientras el
     celular estaba sin conexión, la confirmación usa la de ahora y una entrada pasada de ese plazo se
     cierra, como cualquier entrada que no se puede confirmar (E57).
   - **Las horas sin conexión viajan en la cabecera `X-Ferrebress`** (campo `h`), en cada respuesta a un
     celular con sesión: así llegan con su próximo pedido, también con la aplicación abierta todo el día
     (R11.4). El celular las guarda junto a su último contacto, en el mismo momento, y decide con ellas
-    si deja entrar sin conexión (15 · R2.2). Un contacto guardado sin horas usa 4, las más cortas de
+    si deja entrar sin conexión (Zócalo 08 · R2.2). Un contacto guardado sin horas usa 4, las más cortas de
     la lista: es lo más seguro.
 - **`device-link`:**
   - `viewOf`, la limpieza diaria y la comprobación de cada contacto (`pairingOf`, `stillPaired`) leen
     `pairingDays` de la fachada.
   - **En cada contacto,** si `mirroredAt + días` ya pasó, el vínculo se termina como vencido, por el mismo
-    camino que la limpieza (03 · R2.3, R7.3, E39). Así un vínculo no vive más que su plazo, también con
+    camino que la limpieza (Zócalo 03 · R2.3, 03 · R7.3, Zócalo 03 · E39). Así un vínculo no vive más que su plazo, también con
     1 día.
   - Antes de limpiar, la limpieza escribe lo espejado que quedó en memoria, como hace `sign-in`.
 - **`users`:** nada; el permiso nuevo se le suma solo al rol Administrador al arrancar (02 · R7.4).
@@ -192,7 +192,7 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
 |---|---|
 | `index.ts` | La opción de Más (ya está en el menú, sin dirección: se le suma) |
 | `api.ts` | Las tres llamadas |
-| `texts.ts` | Los textos: el corto a la vista y el largo en su ayuda «?», iguales en la computadora y en el celular (00 · R3.2) |
+| `texts.ts` | Los textos: el corto a la vista y el largo en su ayuda «?», iguales en la computadora y en el celular (Zócalo 00 · R3.2) |
 | `useAdministration.ts` | Los ajustes, el ajuste elegido, guardar, deshacer, el choque con otro, la confirmación |
 | `preview.ts` | Lo que muestra cada opción antes de tocarla (el día de mostrador, el calendario del vínculo): cuentas puras, sin pedidos |
 | `screens/Administration/` | La lista, el panel del ajuste elegido y la confirmación, con su CSS |

@@ -315,7 +315,7 @@ principio (puntos 12 a 16).
 ### 9. Las anomalías muestran precios de una lista a quien no tiene «Ver costos» — **Frena**
 
 - **Dónde:** R9.2 («Filas salteadas: […] con cada fila, lo que traía y su motivo»), R1.3 (sin «Ver
-  costos» «no se ven costos, descuentos, listas ni productos»), 06 · R9.3 (un solo permiso para las
+  costos» «no se ven costos, descuentos, listas ni productos»), Zócalo 06 · R9.3 (un solo permiso para las
   anomalías); § 2, `anomalies.summary` («las filas»); § 3, `GET /api/anomalies` con «Revisar las
   anomalías».
 - **El ataque:** un rol con «Revisar las anomalías» y sin «Ver costos», por ejemplo uno armado para
@@ -329,7 +329,7 @@ principio (puntos 12 a 16).
   filas se piden aparte con `GET /api/price-lists/lists/:id/rows?show=skipped`, que pide «Ver costos»
   y ya está en el diseño (las de una lista aplicada se guardan mientras la anomalía siga abierta,
   § 2). Sin «Ver costos», la anomalía se ve sin las filas y dice qué permiso hace falta para verlas.
-  Si Carlos prefiere que «Revisar las anomalías» deje ver las filas, que lo diga 06 · R9.3. Cuesta
+  Si Carlos prefiere que «Revisar las anomalías» deje ver las filas, que lo diga Zócalo 06 · R9.3. Cuesta
   poco. **La prueba:** con «Revisar las anomalías» y sin «Ver costos», ni `GET /api/anomalies` ni el
   detalle traen un precio, y `GET …/rows` da `403`.
 

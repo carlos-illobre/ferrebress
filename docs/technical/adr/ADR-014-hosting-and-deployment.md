@@ -1,6 +1,7 @@
 # ADR-014: Dónde corre y cómo se despliega
 
-**Estado:** aceptado
+**Estado:** aceptado. La decisión genérica, para cualquier aplicación hecha con Zócalo, es la
+[ADR-014 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/adr/ADR-014-hosting-and-deployment.md); esta es la de Ferrebress, con sus dominios, sus puertos y su máquina.
 
 ## Contexto
 
@@ -54,7 +55,6 @@ La CI no entra a la máquina:
    los contenedores y espera a que estén sanos; si no lo están, vuelve a la etiqueta anterior.
 4. Un candado evita dos despliegues a la vez. Al arrancar la máquina, `deploy.sh` corre una vez,
    por si se perdió un aviso. Opcionalmente, el resultado se manda a otro canal de ntfy.
-
 
 | | Aviso y la máquina pregunta (elegida) | SSH con una llave limitada (descartada) |
 |---|---|---|

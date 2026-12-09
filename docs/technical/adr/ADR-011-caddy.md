@@ -1,6 +1,7 @@
 # ADR-011: Caddy como puerta de entrada
 
-**Estado:** aceptado
+**Estado:** aceptado. La decisión genérica, para cualquier aplicación hecha con Zócalo, es la
+[ADR-011 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/adr/ADR-011-caddy.md); esta es la de Ferrebress, con sus dominios, sus puertos y su máquina.
 
 ## Contexto
 

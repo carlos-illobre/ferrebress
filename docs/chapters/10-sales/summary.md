@@ -105,7 +105,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Vinculados,** la venta se cobra desde cualquiera de los dos, una sola vez; el otro muestra
   «Cobrada» y queda vacío.
 - **El celular como lector en la venta:** la cámara sigue leyendo hasta que se la cierra, y cada
-  código va a la venta y suena o vibra. En el resto de la aplicación lee uno y se cierra (03 · R9).
+  código va a la venta y suena o vibra. En el resto de la aplicación lee uno y se cierra (Zócalo 03 · R9).
 - **«Pasar a la caja»:** una venta armada en un celular se manda a la computadora del mostrador,
   donde queda en espera aunque la use otra persona, sin contar para el tope de ventas en espera. Si
   hay más de una computadora, se elige a cuál.
@@ -300,7 +300,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   una anomalía. Si dos dispositivos corrigen la misma venta, se aplica la primera y la segunda va a
   «Hecho sin conexión».
 - **Se puede vender sin conexión** hasta las horas desde el último contacto con el servidor que fija
-  Administración, con el mismo ajuste que para entrar sin conexión (06 · R11.1), de arranque 24;
+  Administración, con el mismo ajuste que para entrar sin conexión (Zócalo 06 · R11.1), de arranque 24;
   pasado eso, solo se ve. La copia del catálogo muestra de cuándo es. La hora de lo hecho es la del
   servidor en el último contacto más el tiempo que midió el dispositivo (15).
 - **Una venta sin conexión que el servidor no acepta al volver** va a las anomalías, y quien la hizo

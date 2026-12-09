@@ -4,6 +4,11 @@ Lo que no se negocia. Todo capítulo, diseño, tarea y línea de código se revi
 documento; si algo lo contradice, se cambia ese algo o se cambia la constitución con la
 aprobación de Carlos.
 
+**Ferrebress se arma sobre Zócalo** (ADR-025), y la [constitución de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/project/constitution.md) vale también
+acá. Esta repite sus principios con las palabras de la ferretería y suma lo propio: el mostrador
+(II, IV), los números del negocio de la ferretería (XIII) y la excepción de la IA (XIV). Si las dos
+dicen distinto sobre algo que no es de la ferretería, manda la de Zócalo y se corrige esta.
+
 ## Principios
 
 ### I. La documentación manda y no depende del código
@@ -200,10 +205,10 @@ Además:
 
 Ningún número del negocio queda fijo en el código: umbrales, topes, tamaños, porcentajes, plazos,
 márgenes. Cada uno tiene un valor de arranque y lo cambia un Administrador en Administración
-(capítulo 06), con las reglas de cualquier ajuste para todos. Los que el núcleo necesita cambiar
+(Zócalo, capítulo 06), con las reglas de cualquier ajuste para todos. Los que el núcleo necesita cambiar
 seguido (el redondeo, los márgenes rápidos) están en la Administración del núcleo; los demás se
 cambian con la extensión «Administración completa» instalada, y sin ella valen con su valor de
-arranque (06 · R23). Vale para toda la aplicación y para
+arranque (Zócalo 06 · R23). Vale para toda la aplicación y para
 todo lo que venga: el capítulo que trae un número del negocio lo suma a Administración. Los tiempos
 técnicos (cuánto dura «Deshacer», cuánto se espera una respuesta, los reintentos) quedan fijos en el
 código, con nombre y en un solo lugar (XII).
@@ -218,7 +223,7 @@ hasta el mes siguiente.
 
 **La aplicación funciona entera sin IA:** la IA es una facilidad de uso, nunca el único camino. Todo
 lo que hace con IA se puede hacer también a mano, y nada del mostrador depende de ella para vender o
-cobrar (principio IV). Toda la IA es la extensión «IA» (capítulo 18): sin ella, nada usa IA. Con ella, Administración tiene un interruptor general, que prende o apaga toda la IA, y
+cobrar (principio IV). Toda la IA es la extensión «IA» (Zócalo, capítulos 07 y 10): sin ella, nada usa IA. Con ella, Administración tiene un interruptor general, que prende o apaga toda la IA, y
 uno por cada funcionalidad que la usa; cada uno muestra cuánto lleva gastado y deja elegir con qué
 modelo trabaja. Apagada, la funcionalidad sigue andando por su camino sin IA. La única excepción: una lista
 de precios en un formato que ningún lector lee espera, sin IA, un lector de una versión nueva.
@@ -243,7 +248,10 @@ de precios en un formato que ningún lector lee espera, sin IA, un lector de una
 
 ### Los capítulos
 
-Cada módulo del negocio es un capítulo en `docs/chapters/`, con un número fijo:
+Cada módulo del negocio es un capítulo en `docs/chapters/`, con un número fijo. Lo que no depende
+del rubro está en los capítulos de Zócalo; el capítulo de Ferrebress con el mismo tema guarda solo lo
+que pone la ferretería en él y nombra la regla de Zócalo («Zócalo 02 · R7.4») en vez de repetirla
+(el [índice](../chapters/README.md) dice cuál es cuál):
 
 | Archivo | Qué tiene |
 |---|---|
@@ -281,7 +289,7 @@ entra.
 | 4. Construcción, por entregas | Desarrollador | Cada entrega, en el orden que fijó Carlos. La primera es el núcleo, con la tienda de extensiones (el [plan](roadmap.md), «El núcleo y las extensiones»); después, las extensiones. Primero las pruebas: una por escenario y las que miden las metas de performance, todas fallando; después el código que las hace pasar, con cobertura total y sin diferencias entre desarrollo, pruebas y producción: lo que cambia de un ambiente a otro va en el `.env`. `pnpm check` en verde. Una entrega no cambia reglas: si hace falta, vuelve a la etapa 1 solo en eso | Pruebas y código | — |
 | 4b | Revisor del código (agente `code-reviewer`) y revisor de seguridad (agente `security-reviewer`) | Al final de cada entrega. El primero compara el código con las reglas, la maqueta final (la versión 1.5) y el diseño, y mira que la vista no tenga lógica. El segundo busca cómo atacarlo y que cada riesgo cubierto tenga una prueba que lo intente. Lo que encuentran lo arregla el desarrollador; lo que es una mejora y no un error ni un riesgo, va al plan como tarea | `docs/technical/reviews/<entrega>-code-review.md` y `-security-review.md` | — |
 | 4c | Carlos | Prueba la entrega en el ambiente de pruebas; lo que no anda vuelve al desarrollador | — | Sí: cierra la entrega |
-| 5. Manual y despliegue | Redactor | El manual para quien atiende la ferretería sin saber de informática, con capturas y, solo si la funcionalidad es lo bastante grande, un clip; los procesos del negocio dibujados (capítulo 17); y las instrucciones de despliegue | `docs/manual/` y `docs/operations/` | Sí |
+| 5. Manual y despliegue | Redactor | El manual para quien atiende la ferretería sin saber de informática, con capturas y, solo si la funcionalidad es lo bastante grande, un clip; los procesos del negocio dibujados (capítulo 17, sobre Zócalo 12); y las instrucciones de despliegue | `docs/manual/` y `docs/operations/` | Sí |
 
 **Lo que ya está hecho** (los módulos cerrados del plan) no vuelve a la etapa 1: sus reglas
 aprobadas valen. Sí pasa por la etapa 2, porque se rehace su interfaz, y por la 4, para ponérsela.

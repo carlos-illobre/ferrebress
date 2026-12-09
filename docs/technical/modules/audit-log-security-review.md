@@ -95,7 +95,7 @@ huellas no salen nunca: la aplicación ve otros, opacos», y la API de 02 los es
 **El ataque, con el `device_id`:** quien tiene «Ver quién hizo qué» (o una sesión robada de quien lo
 tiene) abre los `sign-in.throttled` o los celulares cortados, copia el `X-Device-Id` del celular de
 Lucía y, desde cualquier lado, sin sesión, manda 20 pedidos por minuto a la entrada con huella con
-esa cabecera: el límite por dispositivo (01 · R2.9) la frena minuto a minuto. Es el mismo bloqueo
+esa cabecera: el límite por dispositivo (Zócalo 01 · R2.9) la frena minuto a minuto. Es el mismo bloqueo
 que la revisión de 02 (punto 6) cerró; hace falta el permiso, por eso no frena.
 
 **Qué propongo:** que § 2 y § 5 digan qué no sale nunca en la respuesta: `device_id`, el
@@ -120,7 +120,7 @@ insinúa.
 
 **Qué propongo:** que § 5 diga que `/people` pide sesión, `audit-log.view` y el mismo límite que la
 consulta, y que § 10 tenga para ella la prueba sin permiso (`403`, sin datos, `permission.denied`
-anotado). Aparte, para Carlos: el correo de una persona **borrada** (02 · R3.7, «desaparece del
+anotado). Aparte, para Carlos: el correo de una persona **borrada** (Zócalo 02 · R3.7, «desaparece del
 todo») queda para siempre en `names.sqlite` y se sigue mostrando; E30 pide el nombre, no el correo.
 Se puede mostrar el correo solo de las que siguen en PostgreSQL y, para las borradas, el nombre con
 «(borrada)». Cuesta: dos líneas y una prueba.
@@ -250,7 +250,7 @@ filtro nunca puede cambiar una fila. Cuesta: unas líneas; WAL deja leer mientra
 1. **Entrar sin permiso:** el módulo no abre sesiones ni maneja pases; lo único es quién figura como
    autor de una entrada (punto 1).
 2. **Permisos:** la consulta, bien; `/people` no lo dice (punto 3). El permiso se lo puede dar quien
-   tiene «Administrar roles» (02 · R7.3, decidido por Carlos) y queda anotado como `role.changed`.
+   tiene «Administrar roles» (Zócalo 02 · R7.3, decidido por Carlos) y queda anotado como `role.changed`.
    No hay ruta que cambie ni borre. `by` y `to` validan solo la forma, así no sirven para saber si
    una persona existe.
 3. **Lo que entra de afuera:** parámetros con zod y como parámetros de SQLite; falta el tope de las
@@ -492,7 +492,7 @@ revisión de 01 ya propuso contar IPv6 por `/64`.
 
 Revisión del diseño de «Actualizar solo» antes de programarlo (paso 4): [audit-log.md](audit-log.md)
 § 1, § 5 (`latest` y `GET /api/audit-log/new`), § 7, § 8.1, § 9, § 10 y § 11, y la fila del tema en
-[device-link.md](device-link.md) § 3.1. Fuentes: 05 · R4.6, R4.12, E34, E49 a E56; 03 · R4.5, E45 y
+[device-link.md](device-link.md) § 3.1. Fuentes: Zócalo 05 · R4.6, R4.12, E34, E49 a E56; Zócalo 03 · R4.5, E45 y
 E46; el canal tal como está programado (`src/server/platform/realtime/`, `src/app/platform/realtime/`),
 la escritura de la auditoría (`platform/storage/audit/write.ts`), los permisos
 (`platform/permissions.ts`, `modules/users/roles/access.ts`), las sesiones (`platform/session.ts`,

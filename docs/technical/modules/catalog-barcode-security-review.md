@@ -69,7 +69,7 @@ Lo mismo sin pedido previo: el celular escribe `{ place: 'catalog.barcode', by: 
 code: 'X' }` con un `nonce` inventado; si la computadora no tiene anotado que pidió `M`, no debe usarlo.
 
 Qué se consigue: cambiar el código de un producto en nombre de la persona de la computadora. La persona
-es la misma (03 · R6.6) y con su sesión el celular podría llamar a la ruta directamente, por eso no frena;
+es la misma (Zócalo 03 · R6.6) y con su sesión el celular podría llamar a la ruta directamente, por eso no frena;
 lo que se agrega es el rato después de cortar el celular como perdido, y la auditoría, que lo anota como
 hecho desde la computadora.
 

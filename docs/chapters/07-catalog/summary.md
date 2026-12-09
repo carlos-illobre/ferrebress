@@ -58,7 +58,7 @@ c: reglas y pantallas aprobadas (etapa 1).
   fijas para la lista y la ficha juntas: «/» vuelve a la búsqueda, Alt + E escanea con el celular,
   Alt + 1 a 5 eligen el margen y Alt + M lleva a otro margen. Lo demás de la ficha (la unidad, el
   IVA, «Así se calcula», el código de barras, la foto, el stock, los proveedores, unir, la historia)
-  está en su menú «Otras cosas», que abre Alt + . (00 · R2.14).
+  está en su menú «Otras cosas», que abre Alt + . (Zócalo 00 · R2.14).
 - **El código de barras (b1):** uno por producto; lo pone la lista, como viene, o se carga a mano
   (de 4 a 32 letras y números, sin los signos) desde la ficha, escaneado o tipeado, con «Cambiar los datos de un producto». Cargado
   o sacado a mano, ninguna lista lo vuelve a tocar. Si otro producto lo tiene, se guarda igual y se
@@ -73,7 +73,7 @@ c: reglas y pantallas aprobadas (etapa 1).
   lista, grande en la ficha y a pantalla completa al tocarla; filtro «Sin foto», que va con todos, y
   su cuenta arriba. «Foto», en «Otras cosas» de la ficha, lleva a ella.
 - **Pedírsela al celular (b2b):** en la ficha de la computadora, «Sacar con el celular» se la pide al
-  celular vinculado (03 · R10); llega achicada a 1.200 píxeles y se sube como un archivo elegido, con
+  celular vinculado (Zócalo 03 · R10); llega achicada a 1.200 píxeles y se sube como un archivo elegido, con
   «Deshacer». Apagado sin conexión con el servidor. Elegir otro producto cierra el pedido; una foto ya
   en camino queda en el producto para el que se pidió (R8.12).
 
@@ -92,7 +92,7 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
 - **Se sugieren primero sin IA:** el mismo código de barras, o la misma descripción sin acentos,
   mayúsculas, signos ni espacios. Para las descripciones parecidas, Claude (constitución, XIV) dice
   de cada par candidato (los que el buscador ya encuentra parecidos) «es el mismo», «puede ser» o «son distintos», con el motivo. Alcanzado el
-  tope de la IA, o con «Duplicados» apagado en Administración (06 · R13), quedan solo las reglas.
+  tope de la IA, o con «Duplicados» apagado en Administración (Zócalo 10 · R1), quedan solo las reglas.
 - **Nada se une solo:** siempre lo decide una persona.
 - **Se buscan** al aplicar una lista, solo con sus productos nuevos, y a pedido, con «Buscar
   duplicados», en todo el catálogo.
@@ -158,7 +158,7 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
 - **Con la cámara del celular se le saca una foto a la pieza;** Claude la describe con palabras de
   ferretería y esas palabras van al buscador de siempre. Entra en el tope de la IA, necesita conexión
   y nunca frena: siempre se puede tipear. Sin clave, con el tope alcanzado o con la IA apagada
-  (06 · R13), se ve apagada y dice el motivo. La foto no se guarda: solo las palabras, en Quién hizo qué.
+  (Zócalo 10 · R1), se ve apagada y dice el motivo. La foto no se guarda: solo las palabras, en Quién hizo qué.
 
 ## Lo que falta preguntar al retomarla
 

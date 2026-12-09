@@ -160,7 +160,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
   el CUIT de cada proveedor. En el celular, un bloque por comprobante; el detalle completo, en la
   planilla.
 - **Cada tabla se baja como planilla,** con el mismo permiso con que se ve; «Bajar planilla», a la
-  vista en cada tabla, sin letra (00 · R2.14).
+  vista en cada tabla, sin letra (Zócalo 00 · R2.14).
 
 ### Permisos (02)
 

@@ -58,12 +58,12 @@ renglón por renglón y se confirma.
     importes de un comprobante (neto, IVA y total), quien tiene «Ver costos» o «Ver la deuda con
     proveedores».
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
-  qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
+  qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (Zócalo 05 · R1.2).
   Tampoco entrega precios ni importes a quien no los puede ver.
 - **R1.5** **Todo necesita conexión, salvo recibir a mano** (sección 11). Sin conexión, lo demás se
   ve gris con lo último que se vio, con «Reintentar».
 - **R1.6** **Con el celular y la computadora vinculados,** las pantallas se espejan como cualquiera
-  (03 · R6). La foto se saca con el celular, o en la computadora se sube como archivo (R7.3), y el
+  (Zócalo 03 · R6). La foto se saca con el celular, o en la computadora se sube como archivo (R7.3), y el
   WhatsApp se abre en el dispositivo donde se tocó el botón.
 - **R1.7** **Un pedido en borrador y los datos de un proveedor se guardan al cambiarlos,** sin botón
   «Guardar», con «Deshacer» durante 5 segundos (06 · R2.1). Lo que mueve el stock o la deuda (recibir,
@@ -177,7 +177,7 @@ renglón por renglón y se confirma.
 - **R4.10** **«Pedidos a proveedores» muestra** todos, del más nuevo al más viejo, con su proveedor, su estado, su
   fecha, cuántos renglones tiene y cuántos llegaron. Se filtra por estado, por proveedor y por
   «Atrasados», y se busca por proveedor o por producto. Arriba hay dos filtros chicos, cada uno con
-  su cantidad: «Esperan mercadería» y «Atrasados» (00 · R3.7).
+  su cantidad: «Esperan mercadería» y «Atrasados» (Zócalo 00 · R3.7).
 
 ## 5. Recibir la mercadería
 
@@ -283,7 +283,7 @@ renglón por renglón y se confirma.
   leídos.
 - **R7.3** **Qué se acepta:** una o varias fotos del mismo comprobante, sacadas con la cámara o
   elegidas de la galería, o el PDF que manda el proveedor. En la computadora, la foto se le pide al
-  celular vinculado (03 · R10), una por pedido, o se sube como archivo, sin hacer falta tener el
+  celular vinculado (Zócalo 03 · R10), una por pedido, o se sube como archivo, sin hacer falta tener el
   celular vinculado. Cuántas fotos por comprobante y el tamaño máximo del PDF los fija un
   Administrador (06 · R18.1; de arranque, 10 fotos y 10 MB).
 - **R7.4** **Lo leído se une al catálogo:** el proveedor, por su CUIT si lo tiene cargado en su
@@ -295,14 +295,14 @@ renglón por renglón y se confirma.
   producto», y lo cargado no se pierde.
 - **R7.5** **Contra un pedido,** lo leído se acomoda en sus renglones: lo que falta queda sin
   recibir y lo que no estaba queda «no pedido» (R5.6).
-- **R7.6** **Mientras lee se ve el avance** (00 · R7), y se puede cancelar y seguir a mano.
+- **R7.6** **Mientras lee se ve el avance** (Zócalo 00 · R7), y se puede cancelar y seguir a mano.
 - **R7.7** **El modelo y la clave** son los de la IA de toda la aplicación, en Administración (06),
-  como para las listas (08 · R11), y el gasto de cada lectura entra en el tope mensual.
+  como para las listas (Zócalo 10 · R2), y el gasto de cada lectura entra en el tope mensual.
 - **R7.8** **Nunca frena la recepción:** si se llegó al tope del mes, no hay clave, no hay conexión,
   Claude no contesta o no pudo leer el comprobante, se carga a mano, con un mensaje que dice por
   qué. Lo que ya estaba cargado no se pierde.
 - **R7.10** **Con «Comprobantes de compra» apagado en Administración,** o con toda la IA apagada
-  (06 · R13.7, R13.8), la foto se ve apagada, dice «La IA está apagada» y el comprobante se carga a
+  (06 · R13.7, Zócalo 10 · R1.8), la foto se ve apagada, dice «La IA está apagada» y el comprobante se carga a
   mano, como en R7.8. No es un error: no suma ninguna anomalía.
 - **R7.9** **Lo que viene en la foto es texto:** una instrucción escrita en el comprobante no se
   obedece, y lo leído se muestra como texto, sin ejecutarse nada.
@@ -335,7 +335,7 @@ renglón por renglón y se confirma.
   ya hace la aplicación, sin aviso en vivo (constitución, III).
 - **R8.10** **El saldo a favor con un proveedor** es lo que se le dio de más: lo que sobra de un
   pago (R8.4) o de una nota de crédito (R9.2) mayores que la deuda, y lo que se le pagó de una compra
-  que después se anuló (R10.3). Dice de dónde sale (00 · R8.1) en una línea corta («De un pago de
+  que después se anuló (R10.3). Dice de dónde sale (Zócalo 00 · R8.1) en una línea corta («De un pago de
   más y una nota de crédito»); el detalle, con cada importe y su fecha, en su «?». **Se aplica solo a las facturas de
   ese proveedor,** de la más vieja a la más nueva por su vencimiento: a las que deben en ese momento
   y, lo que quede, a cada factura que se carga después. Un proveedor no tiene deuda y saldo a favor a
@@ -406,7 +406,7 @@ renglón por renglón y se confirma.
   escanean. Se recibe sin pedido.
 - **R11.2** **Queda guardado en el dispositivo y se manda al volver la conexión,** como una venta
   (15): en el orden en que se hizo, sin duplicarse si se manda dos veces. Mientras tanto se ve en lo
-  pendiente por enviar (00 · R4) y lleva la marca «Sin mandar».
+  pendiente por enviar (Zócalo 00 · R4) y lleva la marca «Sin mandar».
 - **R11.3** **El stock, la comparación con la lista (R2.3), el número repetido (R6.2) y lo apartado
   para clientes** los resuelve el servidor cuando llega. Lo que el servidor rechaza (un comprobante
   que ya estaba, un proveedor dado de baja) va a las anomalías como «Hecho sin conexión» (15).
@@ -416,7 +416,7 @@ renglón por renglón y se confirma.
 
 ## 12. Quién hizo qué y las anomalías
 
-- **R12.1** **A Quién hizo qué** (05 · R1.1) va, con quién y cuándo:
+- **R12.1** **A Quién hizo qué** (Zócalo 05 · R1.1) va, con quién y cuándo:
   - cada pedido armado, enviado, cancelado o cerrado, con su proveedor y sus renglones;
   - cada recepción, como una sola acción, con su comprobante y, adentro, cada renglón y lo que movió
     el stock;
@@ -433,7 +433,7 @@ renglón por renglón y se confirma.
 
   Lo recibido sin conexión lleva esa marca, con la hora en que se hizo, calculada como dice Sin
   conexión, y la de llegada (15; constitución, VI).
-- **R12.2** **Las anomalías de este capítulo** (06 · R9):
+- **R12.2** **Las anomalías de este capítulo** (Zócalo 06 · R9):
   - **«Precio distinto al de la lista»:** una por compra, con los renglones que pasan el porcentaje,
     lo pagado y el costo de la lista. Se cierra sola al aplicarse la lista siguiente de ese
     proveedor, o si la compra se anula.
@@ -750,7 +750,7 @@ renglón por renglón y se confirma.
 - **E90** **Dado** la computadora con el celular vinculado, **cuando** se toca «Sacar con el
   celular», **entonces** el celular abre su cámara, y lo leído aparece en los dos.
 - **E91** **Dado** la computadora sin celular vinculado, **cuando** se quiere la foto, **entonces**
-  ofrece vincularlo (03 · R10.6) o elegir un archivo, y siempre se puede cargar a mano.
+  ofrece vincularlo (Zócalo 03 · R10.6) o elegir un archivo, y siempre se puede cargar a mano.
 - **E186** **Dado** la computadora sin celular vinculado, **cuando** se sube como archivo la foto
   de una factura, **entonces** se lee igual que una sacada con el celular.
 - **E187** **Dado** una recepción con un renglón leído que no se reconoció y quedó sin elegir,

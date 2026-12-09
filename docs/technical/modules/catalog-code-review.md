@@ -2,8 +2,8 @@
 
 Paso 7 de la constitución. Revisé los commits `ed766db` (T132), `a705c04` (T136), `1be9476` y
 `2b044bc` (07a1) contra, en orden de autoridad, [07 · reglas](../../chapters/07-catalog/rules.md),
-[06 · R3 y R11](../../chapters/06-administration/rules.md), [08 · R7.7, E28, E72, E76, E95](../../chapters/08-price-lists/rules.md),
-[01 · R2.9 y R2.10](../../chapters/01-sign-in/rules.md), [15 · R2.2 y R3.1](../../chapters/15-offline/rules.md),
+[06 · R3 y Zócalo 06 · R11](../../chapters/06-administration/rules.md), [08 · R7.7, E28, E72, E76, E95](../../chapters/08-price-lists/rules.md),
+[Zócalo 01 · R2.9 y R2.10](../../chapters/01-sign-in/rules.md), [Zócalo 08 · R2.2 y R3.1](../../chapters/15-offline/rules.md),
 el diseño [catalog.md](catalog.md) (en la versión anterior a `2b044bc`, ver el punto 1), el de
 [administration.md](administration.md), sus revisiones y [ADR-022](../adr/ADR-022-catalog-search.md). Las
 pantallas de 07 son de a2: no las busqué.
@@ -177,7 +177,7 @@ PGlite, con una sola conexión: dos transacciones no se pisan nunca). Lo que dig
 - **Qué hace el código:** cada respuesta primero cuenta como contacto (con las horas que se oyeron en la
   respuesta anterior) y después lee el campo `h`. Si Administración baja de 24 a 4 y el celular se queda
   sin conexión justo después de la primera respuesta que dice `h=4`, guarda 24 y deja entrar sin conexión
-  hasta 24 horas; el servidor después no lo confirma (15 · R3.1), así que no abre nada en el servidor, pero
+  hasta 24 horas; el servidor después no lo confirma (Zócalo 08 · R3.1), así que no abre nada en el servidor, pero
   la persona trabaja y después pierde la entrada. La prueba (`option.test.ts`) llama a las dos funciones a
   mano en el orden que le conviene, así que no lo ve.
 - **Qué propongo:** leer los campos antes de avisar el contacto, o que `heardOfflineHours` también
@@ -314,7 +314,7 @@ Además del diseño vacío (punto 1):
 
 - **Escenarios:** E01 a E20 y E23 a E26 tienen una prueba que los nombra y los comprueba desde la API
   o desde la función compartida (E10 y E11 van en el mismo `it` que E06 y E05). E15 corre en `pnpm perf`
-  (de 1 a 8 ms). E21 y E22 son de a2. 08 · E28, E72, E76 y E95, y 06 · E41, E56 a E59 y 01 · R2.9 (60
+  (de 1 a 8 ms). E21 y E22 son de a2. 08 · E28, E72, E76 y E95, y 06 · E41, Zócalo 06 · E56 a E59 y Zócalo 01 · R2.9 (60
   por dirección), también. Salvo lo dicho en los puntos 3, 6 y 11.
 - **Seguridad (§ 9 del diseño):** sesión en todas las rutas (E26 y `routes-permissions.test.ts`); sin
   «Ver costos», ni margen, ni costo, ni proveedor, ni cuenta, en toda respuesta (`views.ts`, también el
@@ -329,9 +329,9 @@ Además del diseño vacío (punto 1):
 - **El recálculo del redondeo:** cuenta en una consulta, recalcula en una sentencia dentro de la
   transacción de Administración, vuelve a contar ahí y, si el número cambió, se deshace y vuelve a
   preguntar (06 · R3.4, E41). Con 100.000 productos, alrededor de 1 s.
-- **T132:** los intentos se leen de Administración en cada intento (06 · R11.4), primero por dirección
+- **T132:** los intentos se leen de Administración en cada intento (Zócalo 06 · R11.4), primero por dirección
   con su tope fijo y después por dispositivo; los fallidos por cuenta con el número de ahora; la
-  confirmación sin conexión con las horas de ahora (15 · R3.1); el campo `h` solo a celulares con sesión.
+  confirmación sin conexión con las horas de ahora (Zócalo 08 · R3.1); el campo `h` solo a celulares con sesión.
 - **Paginación con `after`:** la siguiente página sale de la búsqueda guardada sin volver a buscar; otra
   búsqueda con un `after` viejo busca de nuevo y no mezcla resultados; un `after` más allá del final
   devuelve una página vacía sin `next`.

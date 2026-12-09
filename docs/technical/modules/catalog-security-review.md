@@ -4,7 +4,7 @@
 
 Revisión independiente del [diseño de a1](catalog.md), del
 [ADR-022](../adr/ADR-022-catalog-search.md) y del cambio de T132 en el
-[diseño de 06](administration.md) (06 · R11: las horas sin conexión y los límites de entrar como
+[diseño de 06](administration.md) (Zócalo 06 · R11: las horas sin conexión y los límites de entrar como
 ajustes), desde el punto de vista de un atacante. Todavía no hay código del módulo. Leí la
 constitución, las [reglas de 07](../../chapters/07-catalog/rules.md), R3, R8 y R11 de
 [06](../../chapters/06-administration/rules.md), R2 y R3 de [15](../../chapters/15-offline/rules.md),
@@ -59,7 +59,7 @@ ejemplo.
 **El ataque:**
 
 1. Un cajero sin «Ver costos» entra con su cuenta y abre Administración (verla no pide permiso,
-   06 · R1.2), o pide `GET /api/administration/rounding` desde la consola del navegador.
+   Zócalo 06 · R1.2), o pide `GET /api/administration/rounding` desde la consola del navegador.
 2. Recibe cinco productos con su nombre y `calculated`, el precio antes de redondear, con centavos
    (06 · R3.6: la cuenta se muestra con centavos).
 3. Busca cada uno en el catálogo, que le muestra el margen y el IVA sin permiso (R4.1, E17).
@@ -264,7 +264,7 @@ no lo pone.
 ### 9. Las horas sin conexión llegan solo con `/api/start`: el celular las tiene viejas todo el día — Mejora (T132)
 
 **Dónde:** administration.md § 5, `sign-in` («`/api/start` suma `offlineHours` … llega con el próximo
-contacto, sin un pedido más»); 06 · R11.4 («las recibe cada celular con su próximo pedido al
+contacto, sin un pedido más»); Zócalo 06 · R11.4 («las recibe cada celular con su próximo pedido al
 servidor»).
 
 **El ataque (más bien, el hueco):**
@@ -286,7 +286,7 @@ celular la guarde cada vez que cambia. Así cumple R11.4. Costo: un campo de dos
 ### 10. El corte de la sesión sin conexión y el valor que falta — Mejora (T132), antes de programar
 
 **Dónde:** administration.md § 5; offline.md § 4, paso 8, y § 5 («El corte de las 24 horas»);
-15 · R2.7 y R3.1 (dicen «24 horas»); `app/modules/sign-in/offline/option.ts:78` y `:86` (la entrada y
+Zócalo 08 · R2.7 y R3.1 (dicen «24 horas»); `app/modules/sign-in/offline/option.ts:78` y `:86` (la entrada y
 el corte usan la misma constante).
 
 **Lo que pasa:**
@@ -306,7 +306,7 @@ el corte usan la misma constante).
 **Qué propongo:** las horas en el mismo registro que el contacto (`offline-contact`:
 `{ at, maxSeenAt, hours }`), para que se guarden y se pierdan juntas; sin `hours`, **la opción más
 corta** (4), no la de arranque; la entrada, el texto «podés entrar hasta…» y el corte leen ese mismo
-valor; y offline.md y 15 · R2.7 y R3.1 pasan a decir «las horas de R2.2». Una prueba: con 4 horas
+valor; y offline.md y Zócalo 08 · R2.7 y R3.1 pasan a decir «las horas de R2.2». Una prueba: con 4 horas
 guardadas, una sesión abierta sin conexión a las 3 horas se corta a las 4. Costo: chico.
 
 ### 11. Qué pasa si alguien con «Cambiar los ajustes» pone los de la entrada al máximo o al mínimo — Mejora (T132)
@@ -334,7 +334,7 @@ para las dos claves); `platform/limits/rate-limit.ts`.
     entrar a todo el local con tres pedidos por minuto, sin cuenta.
   - **Fallidos por cuenta en 5 por hora:** quien conozca el identificador de una huella bloquea esa
     forma de entrar de la persona con 5 firmas malas por hora en lugar de 20. La persona sigue entrando
-    con Google (01 · R2.10). Las confirmaciones sin conexión también cuentan ese límite (diseño de 15,
+    con Google (Zócalo 01 · R2.10). Las confirmaciones sin conexión también cuentan ese límite (diseño de 15,
     § 4): no pude comprobar si un `too-many-attempts` en una confirmación es «probá después» o un
     rechazo que la saca de lo pendiente; si es un rechazo, el bloqueo hace perder entradas sin conexión.
 
@@ -404,8 +404,8 @@ de a uno, cediendo el turno como hace 08 al aplicar.
 Con 72 horas sin conexión (punto 11), un celular robado se abre y muestra lo que el catálogo haya
 dejado en el dispositivo. Que el diseño diga, como el de 06 («No se guarda nada en el dispositivo»),
 que lo último que se vio vive solo en la memoria de la pestaña, nunca en `localStorage` ni en
-IndexedDB; y que, al perder «Ver costos» con la pantalla abierta (los permisos llegan solos, 02 · R7.8),
-se descarte lo que trae costos. El espejo (R6.1) es entre dispositivos de la misma persona (03 · R1.1):
+IndexedDB; y que, al perder «Ver costos» con la pantalla abierta (los permisos llegan solos, Zócalo 02 · R7.8),
+se descarte lo que trae costos. El espejo (R6.1) es entre dispositivos de la misma persona (Zócalo 03 · R1.1):
 no encontré cómo llevaría costos a otra persona.
 
 ### 16. Los documentos del paso del redondeo no dicen lo mismo — Mejora

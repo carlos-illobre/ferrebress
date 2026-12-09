@@ -144,7 +144,7 @@ archivos.
    - Qué dicen los documentos: E05 tiene tres partes: no se guarda, se dice que ya no tiene el permiso, y
      la pantalla queda sin poder tocarse.
    - Qué hace el código: la tercera parte depende de que la huella de permisos de la cabecera ponga al día
-     a la persona (02 · R7.8). La prueba solo mira el texto. No lo pude comprobar.
+     a la persona (Zócalo 02 · R7.8). La prueba solo mira el texto. No lo pude comprobar.
 
 10. **E14 y E29 no tienen prueba.** **Mejora.**
     - Por construcción se cumplen: no hay canal ni pedido automático (E14), y `quickMargins` no llama a
@@ -244,7 +244,7 @@ Lo demás está y tiene una prueba que lo comprueba:
      maqueta). La tostada (`Toast.tsx`) no tiene `data-key`, así que no hay atajo para deshacer.
 7. **La confirmación no se traba mientras guarda.** **Mejora.**
    - Dónde: `Confirm.tsx:42`.
-   - Qué dicen los documentos: la maqueta (`changes.md`, «La espera del recálculo») y 00 · R7: al
+   - Qué dicen los documentos: la maqueta (`changes.md`, «La espera del recálculo») y Zócalo 00 · R7: al
      confirmar, los botones se traban, y a los 300 ms aparece la marca de espera. La barra con el avance
      queda para 07 (§ 12, 2).
    - Qué hace el código: «Cambiar N precios» se puede tocar dos veces. El segundo `POST` lleva la versión
@@ -366,7 +366,7 @@ Comparé las capturas de referencia con las de la maqueta (`screenshot.png`, `sc
 4. **Las tiras del celular.** **Mejora.**
    - La maqueta usa nombres cortos: «Márgenes», «Hora», «Sesión 60 min». El código usa los largos
      («Márgenes rápidos», «Zona horaria») y separa «Sin uso» y «Tope de la sesión».
-   - La regla de textos cortos, en el celular y en la computadora (00 · R3.2), pide la versión corta.
+   - La regla de textos cortos, en el celular y en la computadora (Zócalo 00 · R3.2), pide la versión corta.
 5. **El panel de los márgenes no muestra «Vende a $ X»** ni «Con qué se calcula». **Mejora.**
    - Es lo que la maqueta muestra debajo de cada tecla y abajo del panel.
    - La revisión del diseño (4.2) proponía armarlo con `src/shared/pricing/`. Sin catálogo puede ir con el

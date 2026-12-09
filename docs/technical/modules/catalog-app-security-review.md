@@ -27,7 +27,7 @@ a1 `routes/products.ts`, `rules/views.ts`, `settings.ts`, `shared/search/index.t
 (a1, `views.ts`), los cambios los controla el servidor con su permiso, el `before` y el límite por
 persona, la API sale con `Cache-Control: no-store` y CSP sin terceros, los pedidos de otros sitios no
 llevan la cookie (`SameSite=Strict`) ni la cabecera del dispositivo, y el espejo valida con esquema todo
-lo que llega del otro y solo une dispositivos de la misma persona (03 · R1.1).
+lo que llega del otro y solo une dispositivos de la misma persona (Zócalo 03 · R1.1).
 
 Lo más importante que falta escribir, en orden:
 
@@ -72,7 +72,7 @@ en un valor con nombre (`q:<clave>`) hasta el próximo pedido.
 
 1. Un encargado con «Ver costos» tiene abierta en la computadora la lista con «Sin precio» y la ficha
    de un producto: se ven el margen de cada renglón, el costo, el proveedor y «Así se calcula».
-2. El dueño le saca «Ver costos» desde Personas (02 · R7.8).
+2. El dueño le saca «Ver costos» desde Personas (Zócalo 02 · R7.8).
 3. El próximo pedido de la computadora trae la huella nueva y la aplicación pide `/api/start`: el menú
    cambia y el modelo deja de ofrecer los cambios (`editable`). Pero la lista, la ficha y los productos
    cambiados que el modelo guarda «hasta la próxima búsqueda» siguen con el margen y el costo, porque
@@ -112,7 +112,7 @@ dispositivo o del permiso», y el diseño de 05 eligió `refetch` para lo que ti
 **Por qué importa para seguridad:**
 
 - Con `forward`, por el directo, el celular **no pide**: muestra lo que pidió la computadora con su
-  sesión. Como la persona es la misma (03 · R1.1, R6.6) no le llega nada que no pueda ver, salvo en el
+  sesión. Como la persona es la misma (Zócalo 03 · R1.1, R6.6) no le llega nada que no pueda ver, salvo en el
   rato en que los dos tienen permisos distintos (punto 1). Con el punto 1 hecho, queda cubierto.
 - Con `refetch`, cada uno pide lo suyo con su sesión, que es lo más estricto, pero **cada búsqueda y
   cada ficha cuentan dos veces** contra los límites por persona de a1 (`catalog-search:user:<id>` y

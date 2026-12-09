@@ -34,7 +34,7 @@ con la pantalla apagada.
 - **Dónde:** § 5.3 («pide siempre la computadora»), § 7 (`direct` sin canal), § 3.5 (el buzón).
 - **Qué propone:** por la conexión directa, todo lo que se ve lo pide la computadora y el celular no hace
   ningún pedido.
-- **Qué se ve:** según 01 · R3.1 y R3.3, la sesión vence a los 60 minutos sin pedidos y mirar una
+- **Qué se ve:** según Zócalo 01 · R3.1 y R3.3, la sesión vence a los 60 minutos sin pedidos y mirar una
   pantalla no cuenta como uso. Un celular que se usa una hora solo como espejo pierde la sesión
   mientras se usa: su próximo toque que cambia algo (un POST) da `session-closed` y aparece la entrada
   encima. Por la misma razón el celular no recibe la huella de los permisos (`p=`), así que R6.6 («los
@@ -42,7 +42,7 @@ con la pantalla apagada.
   las señales del buzón, así que, si terminan el vínculo desde Usuarios mientras están en «Directo», el
   celular no se entera por el servidor. El diseño no dice nada de ninguna de las tres.
 - **Opciones:** (a) que el servidor cuente como uso de la sesión del celular los pedidos de la
-  computadora con la que está en espejo (sin bytes de más, pero cambia la letra de 01 · R3.3 y hay que
+  computadora con la que está en espejo (sin bytes de más, pero cambia la letra de Zócalo 01 · R3.3 y hay que
   preguntarle a Carlos); (b) que la computadora le reenvíe al celular por el canal de datos lo que
   trae la cabecera de cada respuesta (la huella de permisos, las señales del buzón del celular, que el
   servidor podría poner en la respuesta de la computadora) y que el celular haga un pedido mínimo
@@ -55,7 +55,7 @@ con la pantalla apagada.
 - **Qué propone:** lo elegido y lo que trajo el servidor son valores con nombre iguales en los dos, y lo
   pide siempre la computadora.
 - **Qué se ve en el código:** hay pantallas cuyo estado o cuyo pedido dependen del ancho, por regla:
-  - Auditoría pide de a 20 en la computadora y de a 10 en lo angosto (`audit-log/state.ts`, 05 · R4.3). Si
+  - Auditoría pide de a 20 en la computadora y de a 10 en lo angosto (`audit-log/state.ts`, Zócalo 05 · R4.3). Si
     la clave es la misma, el celular muestra 20 renglones; si la clave lleva el tamaño, la del celular nunca
     llega desde la computadora, el celular espera 3 s y la pide él (`query-timeout` en cada página). E31
     (abrir Auditoría en el espejo) cae justo ahí.
@@ -95,7 +95,7 @@ con la pantalla apagada.
   evento `online` nunca llega: la máquina iría a `waiting` («Esperando…» en vez de «Sin internet»), el
   canal fallaría tres veces y quedaría esperando un aviso del navegador que no viene. «Y cuando vuelve
   internet, se encuentran solos» necesita volver a probar cada tanto, que es un temporizador que toca la
-  red (00 · R4.3) y tiene que ir a `mobile-data.md` con la aprobación de Carlos, como `useReconnect`.
+  red (Zócalo 00 · R4.3) y tiene que ir a `mobile-data.md` con la aprobación de Carlos, como `useReconnect`.
 - **Opciones:** definir «hay internet» como el resultado del último intento de llegar al servidor (el de
   `api.ts`), probar al perder la directa, y reusar `useReconnect` (2, 4, 8, 16, 32 s y cada minuto, con la
   pantalla a la vista) para volver a encontrarse; o que vuelvan a encontrarse solo con un toque o con el
@@ -171,7 +171,7 @@ con la pantalla apagada.
     toque cada 5 s en vez de 270 KB.
   - **«Escribir "tornillo" no manda ocho pedidos» no se cumple:** se juntan los mensajes de 50 ms y una
     persona teclea una letra cada 150 a 250 ms, así que cada letra sale en su propio POST. Para lo
-    escrito, juntar durante los 150 ms que ya espera la búsqueda (00 · R7.4) sí lo junta.
+    escrito, juntar durante los 150 ms que ya espera la búsqueda (Zócalo 00 · R7.4) sí lo junta.
   - **Presentarse: 4 KB entre los dos.** No suma la conexión segura nueva, que el mismo diseño estima en 4 a
     5 KB y que es lo normal cuando el celular vuelve después de unos minutos con la pantalla apagada
     (`mobile-data.md`). En el celular son unos 7 KB por encuentro. Y no hay cuenta por día: con la
@@ -533,4 +533,4 @@ Punto por punto, en el [diseño](device-link.md) corregido (paso 5).
   están en las reglas.
 
 Carlos aceptó las seis decisiones de § 22 como estaban recomendadas y aprobó el diseño; quedaron en
-las reglas del capítulo 03 (y en 01 · R3.3) y en `mobile-data.md`.
+las reglas del capítulo 03 (y en Zócalo 01 · R3.3) y en `mobile-data.md`.

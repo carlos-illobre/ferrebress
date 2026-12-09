@@ -39,7 +39,7 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   o número, mientras se escribe, y se filtra por estado con un solo selector, a la vista en el
   celular y en la computadora: «Sin convertir» (los vigentes y los vencidos), «Vigente», «Vencido»,
   «Convertido» y «Todos», cada opción con cuántos tiene («Sin convertir 5»), también las que están en 0 («Vencido 0»):
-  es un selector, no una pastilla (00 · R3.7). Arranca en «Sin
+  es un selector, no una pastilla (Zócalo 00 · R3.7). Arranca en «Sin
   convertir», y el filtro se repite en «Otras cosas» de la pantalla. No hay pastillas por estado: el
   selector es el único filtro de estado a la vista. La ve quien tiene «Vender».
 - **R17.8** **Convertirlo en venta** se cobra ahí mismo, sin salir de la lista: se abre Cobrar

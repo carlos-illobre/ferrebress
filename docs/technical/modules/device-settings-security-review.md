@@ -4,7 +4,7 @@
 
 Revisión independiente del [diseño](device-settings.md) desde el punto de vista de un atacante
 (constitución, paso 4). Todavía no hay código del módulo. Leí la constitución, el
-[capítulo 04](../../chapters/04-device-settings/rules.md) (R1 a R5, E01 a E36), 15 · R1 y 03 · R6.2,
+[capítulo 04 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/04-device-settings/rules.md) (R1 a R5, E01 a E36), Zócalo 08 · R1 y 03 · R6.2,
 la [arquitectura](../architecture.md) y lo que ya existe y el diseño reutiliza o cambia:
 `src/app/platform/device/storage.ts`, `src/app/platform/schema.ts`, `src/app/platform/back-step.ts`,
 `src/app/ui/sheet/Sheet.tsx`, `src/app/modules/sign-in/offline/setting.ts`, `option.ts` y
@@ -254,7 +254,7 @@ no puede apagar la opción y el renglón le dice que la huella es de otra person
 **Dónde:** `src/app/modules/sign-in/offline/setting.ts:30-37`, con `option.ts:19` (la opción guarda la
 persona sin `offline`) y `enter.ts:53` (`signedInOffline({ ...current.person, email: '' }, …)`).
 Diseño § 3: «Sin conexión, Configuración abre igual, también para apagar "Trabajar sin conexión" sin
-red»; 15 · R1.5, «el celular deja de poder entrar sin conexión cuando la persona apaga la opción».
+red»; Zócalo 08 · R1.5, «el celular deja de poder entrar sin conexión cuando la persona apaga la opción».
 
 **Lo que pasa, paso a paso** (comprobado leyendo el código, no con una prueba):
 

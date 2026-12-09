@@ -1,7 +1,7 @@
 # Revisión del código · 15 · Sin conexión (`offline`), etapa a
 
 Revisión independiente del código (constitución, paso 7), hecha solo con los documentos y el código:
-el capítulo [15](../../chapters/15-offline/rules.md) y 01 · R2.8, las maquetas aprobadas que nombra su
+el capítulo [15](../../chapters/15-offline/rules.md) y Zócalo 01 · R2.8, las maquetas aprobadas que nombra su
 `screens.md` (`sign-in-phone-dark/final/`, estados «Sin conexión, con la huella» y «No se pudo
 confirmar»; `app-frame/final/`, el renglón «Trabajar sin conexión» de Más), el [diseño](offline.md) y
 sus revisiones ([diseño](offline-design-review.md), [seguridad](offline-security-review.md)), y la
@@ -89,7 +89,7 @@ Gravedad:
 - **Qué hace el código:** `lastReply` se publica dentro de `api()`, **antes** de que quien pidió lea
   la respuesta. El suscriptor mira `person.get()`, que todavía es lo de antes:
   - **Cuenta de más:** el celular guarda a la persona, la sesión venció en el servidor (por no usarla,
-    01 · R3.1) y se abre la aplicación con red: `/api/start` contesta 200 **sin** persona, el
+    Zócalo 01 · R3.1) y se abre la aplicación con red: `/api/start` contesta 200 **sin** persona, el
     suscriptor ve la persona vieja y mueve el contacto a ahora; recién después `confirmed(undefined)`
     la borra. El celular deja entrar sin conexión 24 horas más, y al volver la red el servidor la
     rechaza (`too-late`) y aparece «No se pudo confirmar». Es el caso de todos los días: el celular
@@ -235,7 +235,7 @@ persona. Mejora en todos:
 ### 4.5 Con lo pendiente, el reintento de la entrada deja de pedir el nonce — Mejora (no comprobado al correr)
 
 - **Dónde:** `src/app/App.tsx:152`: `useReconnect(entrance || pending, pending ? recheck : renew)`.
-- **Qué dice 01 · R2.8:** con la entrada a la vista, vuelve a probar sola hasta que un pedido llegue,
+- **Qué dice Zócalo 01 · R2.8:** con la entrada a la vista, vuelve a probar sola hasta que un pedido llegue,
   y los botones se prenden.
 - **Qué hace el código (leído):** con la entrada a la vista **y** algo pendiente (salió sin conexión
   de una sesión sin conexión), el reintento llama a `recheck` en lugar de `renew`; `recheck` manda lo
@@ -277,7 +277,7 @@ el diseño promete (§ 4, paso 4: «ningún dato se puede cambiar después de fi
   o que la regla lo diga. Mejora.
 - **«Tu sesión venció» al cortar a las 24 horas** (`watch.ts:22`, motivo `max-age`): R2.7 dice que
   aparece la entrada con «Para entrar hace falta internet». El código suma arriba «Tu sesión venció ·
-  Entrá de nuevo para seguir donde estabas.». Es razonable (01 · R3.4), pero ninguna regla ni
+  Entrá de nuevo para seguir donde estabas.». Es razonable (Zócalo 01 · R3.4), pero ninguna regla ni
   maqueta lo pide. Mejora.
 - **El contacto de otra persona cuenta para la opción de esta** (`watch.ts:33`, `permit.ts:38-42`):
   si en el celular de Ana entra Beto, cada respuesta con la sesión de Beto mueve el plazo de Ana y le
@@ -343,7 +343,7 @@ Más no tienen captura en `tests/screens/`: no los pude comparar dibujados.
   internet.» con `wifi-off`; `showToast` usa el reloj por omisión. Mejora.
 - **9.3 El lugar de Google:** en la maqueta dice «Sin internet, Google no carga»; en la captura se ve
   el botón «Continuar con Google» apagado, porque la prueba corta la red después de que Google
-  cargó. No es del módulo (es 01 · R2.1), pero la captura de referencia no muestra el estado aprobado.
+  cargó. No es del módulo (es Zócalo 01 · R2.1), pero la captura de referencia no muestra el estado aprobado.
   Mejora.
 - **9.4 El renglón de Más:** el código (`PhoneMore.tsx:86-110`) tiene el mismo molde, ícono, textos e
   interruptor que la maqueta, debajo de Configuración. La maqueta nombra el interruptor con

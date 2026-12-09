@@ -185,7 +185,7 @@ E16, E17, E18, E19, E20, E21 (salvo 1.1), E23, E24, E26, E27, E28, E29, E30, E31
   fecha y pinta la tira por `at` (la llegada). Una entrada de las 9:40 que llega a las 15:00 aparece
   entre las de las 15:00, y con «Ayer» puede no salir si llegó hoy. Es razonable, pero tiene que estar
   escrito, y el detalle debería mostrar las dos («hora del celular, sin confirmar: 9:40 · llegó
-  15:00»), como pide 15 · R3.3.
+  15:00»), como pide Zócalo 08 · R3.3.
 
 ### 1.9 El catálogo: falta `audit-log.throttled`; `sign-in.rejected` tiene muchos motivos — Mejora
 
@@ -513,7 +513,7 @@ Lo que haría distinto, en orden de lo que más simplifica:
 
 Revisión de lo que T118 sumó al diseño: §§ 1, 5 (`latest` y `GET /api/audit-log/new`), 7, 8, 8.1 y
 9 a 14 de [audit-log.md](audit-log.md), y en [device-link.md](device-link.md) § 3.1 (la fila de
-`audit-log.new`) y § 13. Fuentes: 05 · R4.6, R4.12, E34, E49 a E56; 03 · R4.5, R7, E45, E46; 01 · R3.1
+`audit-log.new`) y § 13. Fuentes: Zócalo 05 · R4.6, R4.12, E34, E49 a E56; Zócalo 03 · R4.5, R7, E45, E46; Zócalo 01 · R3.1
 y R3.3; la maqueta final `mockups/users-who-did-what/final/` con su `changes.md`;
 [mobile-data.md](../mobile-data.md); y el código de hoy: `src/server/platform/realtime/` (`hub.ts`,
 `routes.ts`, `realtime.ts`, `topics.ts`), `src/server/platform/permissions.ts`,
@@ -526,7 +526,7 @@ y R3.3; la maqueta final `mockups/users-who-did-what/final/` con su `changes.md`
 
 La idea es buena y simple: un tema sin datos con clave `all`, el aviso como mucho cada 5 s en el
 servidor, la lista de siempre con sus filtros y el «n nuevas» con una ruta que solo cuenta. No arma otro
-mecanismo (03 · R7.1), no saca datos por el canal y reusa el alta del tema para «ponerse al día una
+mecanismo (Zócalo 03 · R7.1), no saca datos por el canal y reusa el alta del tema para «ponerse al día una
 vez» al volver. Lo que frena: **`latest` no es una foto de la misma lista** y **se rompe en el cambio de
 año**; **el permiso del tema no se puede mirar** con lo que la plataforma da hoy; **el temporizador de la
 pantalla puede pedir con la pestaña oculta o apagado**; **el medidor no dice 0 al apagar** (R4.12); **las
@@ -659,7 +659,7 @@ Carlos.
 ### T.8 La sesión no vence mientras «Actualizar solo» pide la lista — Frena (lo decide Carlos)
 
 - **Dónde:** § 9, § 14. No está.
-- **Qué veo:** 01 · R3.1 cuenta como uso «cada pedido al servidor», y R3.3 dice que mirar sin pedir no
+- **Qué veo:** Zócalo 01 · R3.1 cuenta como uso «cada pedido al servidor», y R3.3 dice que mirar sin pedir no
   cuenta. El canal no alarga la sesión (diseño de 03, § 3.3), pero la lista que se pide sola sí. Una
   computadora que queda con Quién hizo qué abierto y prendido (está prendido al abrir) no vence por
   los 60 minutos sin uso mientras alguien haga algo en el negocio, hasta las 8 horas. Es la pantalla más
@@ -688,7 +688,7 @@ Carlos.
 - No pude comprobar en un navegador real cuánto se aleja el número de lo que cuenta el sistema del
   celular.
 
-### T.10 03 · R4.5 «sin ningún canal abierto, dice 0» — Mejora
+### T.10 Zócalo 03 · R4.5 «sin ningún canal abierto, dice 0» — Mejora
 
 - **Dónde:** § 8.1 y § 14.1.
 - **Qué veo:** el total también cuenta los pedidos solos del vínculo (`check` cada 4 minutos con uso,
@@ -763,7 +763,7 @@ Carlos.
 ### T.16 Alt N para «3 nuevas» — Mejora
 
 - **Dónde:** § 8 (`NewOnes`, «Las teclas»).
-- **Qué veo:** la maqueta da Alt N y 00 · R2.8 pide un atajo por botón; el diseño no lo nombra.
+- **Qué veo:** la maqueta da Alt N y Zócalo 00 · R2.8 pide un atajo por botón; el diseño no lo nombra.
 
 ### T.17 `mobile-data.md` y § 7.3 — Mejora
 

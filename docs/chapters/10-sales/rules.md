@@ -43,11 +43,11 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   Sin conexión (15). Acá se dice solo lo que hace la venta con cada uno.
 - **Qué acciones llevan letra fija y qué va en cada menú «Otras cosas»** lo dicen las pantallas
   ([screens.md](screens.md)); qué letra lleva cada una se define con la maqueta (etapa 2), con las
-  reglas del teclado de siempre (00 · R2).
+  reglas del teclado de siempre (Zócalo 00 · R2).
 
 ## 1. La pantalla y los permisos
 
-- **R1.1** **Vender es la primera parte del menú** y lo primero que se abre (00 · R1.4), en el
+- **R1.1** **Vender es la primera parte del menú** y lo primero que se abre (Zócalo 00 · R1.4), en el
   celular y en la computadora, con las mismas reglas. Sus pantallas: **Vender** (armar y cobrar),
   **Ventas del día** (R12), **Presupuestos** (R17) y **Pedidos de clientes** (R18). Fuera de Vender: **Negocio →
   Lo que no se vendió** (R19) y **Catálogo → Ítems libres** (R2.9).
@@ -81,18 +81,18 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   «Cargar listas» (08) para la lista de ítems libres (R2.9); «Cobrar cuentas corrientes» (13) para
   «Cobrar cuenta» (R4.5); «Encargar compras» (11) para pasar a «para comprar» (R19.5); «Cambiar los
   ajustes» (06) para los números de R9.5.
-- **R1.5** **Sin «Vender»,** la parte Vender no está en el menú (02 · R7.7). Los precios y el stock
+- **R1.5** **Sin «Vender»,** la parte Vender no está en el menú (Zócalo 02 · R7.7). Los precios y el stock
   se siguen viendo en el Catálogo, con solo la sesión (07 · R4.1).
 - **R1.6** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada,
-  diciendo qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05
+  diciendo qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (05
   · R1.2). Lo que llega hecho sin conexión se controla al llegar: lo de quien nunca tuvo el permiso
   se rechaza, y lo de quien lo perdió después de hacerlo queda sin aplicar, para revisar (15 ·
   R8.4).
 - **R1.7** **Lo que anda sin conexión,** en un dispositivo con «Trabajar sin conexión» (15): vender,
   cobrar, dejar en espera, anotar «No llevó», anular, corregir, cambiar y vender en cuenta corriente
   (R8). Todo lo demás necesita conexión: sin ella se ve gris lo último que se vio, con «Reintentar»
-  (00 · R4.4).
-- **R1.8** **Con el celular y la computadora vinculados,** todo se espeja (03 · R6): la venta en
+  (Zócalo 00 · R4.4).
+- **R1.8** **Con el celular y la computadora vinculados,** todo se espeja (Zócalo 03 · R6): la venta en
   curso, lo buscado, el cobro a medio cargar y lo abierto encima (R6).
 - **R1.9** **La vara es el cuaderno** (constitución, II): el orden de la pantalla es buscar, precio,
   cantidad y cobro; agregar un renglón, cambiar una cantidad y ver el total responden en menos de 100
@@ -101,7 +101,7 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   recuperan con «Deshacer».
 - **R1.10** **Los importes** van con «$» y los decimales del paso del redondeo (00 · R8.2); las
   cantidades, siempre con su unidad (00 · R8.3). Todo número calculado (el total, el redondeo, un
-  recargo, lo que se devuelve) deja ver su cuenta con los números de origen (00 · R8.1).
+  recargo, lo que se devuelve) deja ver su cuenta con los números de origen (Zócalo 00 · R8.1).
 
 ## 2. Armar la venta
 
@@ -294,15 +294,15 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 
 ## 6. El celular y la computadora
 
-- **R6.1** **Vinculados, los dos muestran la misma venta** (03 · R6): lo que se agrega, se cambia o
+- **R6.1** **Vinculados, los dos muestran la misma venta** (Zócalo 03 · R6): lo que se agrega, se cambia o
   se carga en el cobro en uno se ve en el otro.
 - **R6.2** **Se cobra desde cualquiera de los dos, una sola vez:** el otro muestra «Cobrada» con el
   resumen (R5.10) y queda vacío.
 - **R6.3** **El celular como lector en la venta:** la cámara sigue leyendo hasta que se la cierra.
   Cada código leído va a la venta (agrega el producto o suma 1 a su renglón, R2.2) y el celular suena
   o vibra. En el resto de la aplicación lee uno y se cierra (03 · R9.2). La caja para tipear el
-  código sigue estando (03 · R9.3), y la cámara se apaga sola como siempre (03 · R9.2).
-- **R6.4** **La computadora lee con el celular vinculado** (03 · R9.5), también de corrido: cada
+  código sigue estando (Zócalo 03 · R9.3), y la cámara se apaga sola como siempre (03 · R9.2).
+- **R6.4** **La computadora lee con el celular vinculado** (Zócalo 03 · R9.5), también de corrido: cada
   código que lee el celular cae en la venta de los dos.
 - **R6.5** **«Pasar a la caja»:** una venta armada en un celular se manda a la computadora del
   mostrador, donde queda en espera aunque la esté usando otra persona. Si hay más de una computadora
@@ -327,7 +327,7 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R7.3** **El precio de un combo** es la suma de los precios de venta de sus componentes, cada uno
   por su cantidad, menos el porcentaje de descuento del combo (de 0 a menos de 100, con hasta dos
   decimales), redondeado para arriba al paso como todo precio calculado (06 · R3.1). Se actualiza
-  solo cuando cambia el precio de un componente. «Así se calcula» muestra la cuenta (00 · R8.1).
+  solo cuando cambia el precio de un componente. «Así se calcula» muestra la cuenta (Zócalo 00 · R8.1).
 - **R7.4** **Si un componente queda sin precio o se da de baja,** el combo queda «sin precio» hasta
   que alguien lo corrija (cambiando el componente o poniéndole precio), y va a las anomalías (R9.4).
   Un combo «sin precio» se vende como cualquier producto sin precio (R2.7).
@@ -381,26 +381,26 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   si quedó por debajo del costo.
 - **R8.5** **El tope de horas:** se puede vender sin conexión hasta las horas desde el último
   contacto con el servidor que fija Administración; es el mismo ajuste que para entrar sin conexión
-  (06 · R11.1), de arranque 24. Pasado eso, solo se ve: no se puede cobrar ni cambiar nada, y se
+  (Zócalo 06 · R11.1), de arranque 24. Pasado eso, solo se ve: no se puede cobrar ni cambiar nada, y se
   dice que hay que buscar conexión.
 - **R8.6** **Necesitan conexión:** cambiar un margen (R3.3), buscar con una foto (R2.16), «Pasar a
   la caja» (R6.5), una devolución sin llevarse otra cosa (R15), el cambio sin la venta (R16), los
   presupuestos (R17), los pedidos de clientes (R18), mirar «Lo que no se vendió» (R19.4), mandar la
   factura (R11), traer los datos del padrón (R10.4) y «Ventas del día» de los demás (R12.9).
 - **R8.7** **Al volver la conexión,** lo hecho sale solo, en el orden en que se hizo, y el servidor
-  lo revisa (15 · R8): lo que pasa se aplica tal cual y se factura con la fecha de la venta (R10.8);
+  lo revisa (Zócalo 08 · R8): lo que pasa se aplica tal cual y se factura con la fecha de la venta (R10.8);
   lo que no pasa va a las anomalías, como «Hecho sin conexión», donde lo acepta o lo rechaza quien
-  tiene «Revisar las anomalías», nunca quien lo hizo (15 · R11.4). Un precio distinto, por debajo
+  tiene «Revisar las anomalías», nunca quien lo hizo (Zócalo 08 · R11.4). Un precio distinto, por debajo
   del costo o una deuda sobre el límite no frenan: la venta se aplica y suma su anomalía (R8.4).
   Quien hizo algo que se rechazó ve, la próxima vez que abre la aplicación, un aviso que no se va
   solo, con qué fue, por qué no pasó y qué hizo el sistema.
 - **R8.8** **Lo propio sin mandar** se ve en «Ventas del día» con la marca «Sin mandar» (R12.9), y la
-  luz de conexión dice cuánto hay por enviar (00 · R4.1).
+  luz de conexión dice cuánto hay por enviar (Zócalo 00 · R4.1).
 - **R8.9** **Una venta hecha sin conexión que llega después del cierre de caja de su día** cuenta en
   su día: ese cierre queda marcado «con ventas que llegaron después» y la diferencia va a las
   anomalías (14 · R7.4). Lo mismo un cobro de cuenta corriente hecho sin conexión (14 · R7.7).
 - **R8.10** **En un dispositivo sin «Trabajar sin conexión»,** sin conexión Vender se ve gris y no
-  deja cobrar (00 · R4.4). La venta que se estaba armando no se pierde: sigue ahí cuando vuelve.
+  deja cobrar (Zócalo 00 · R4.4). La venta que se estaba armando no se pierde: sigue ahí cuando vuelve.
 - **R8.11** **La hora de lo hecho sin conexión** es la del servidor (constitución, VI): la de la
   última conexión más el tiempo que midió el dispositivo desde entonces, que no depende del reloj
   que la persona puede cambiar (15). Con esa hora se decide en qué día y en qué caja cuenta la
@@ -408,7 +408,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 
 ## 9. Quién hizo qué, las anomalías y los ajustes
 
-- **R9.1** **A Quién hizo qué** (05 · R1.1) va **una acción por venta,** con el total, los medios con
+- **R9.1** **A Quién hizo qué** (Zócalo 05 · R1.1) va **una acción por venta,** con el total, los medios con
   sus importes, el cliente y la factura. Al abrirla se ve cada renglón con su cantidad y su precio, y
   si fue a mano o con descuento, y lo que movió del stock (09). Lo mismo, una acción cada uno, para:
   el cobro de una cuenta corriente, una anulación, una corrección (con lo anterior y lo nuevo), un
@@ -418,10 +418,10 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   caja, un combo armado o cambiado, y un cambio de cotización (R7.12).
 - **R9.2** **Llevan su tipo propio,** para filtrarlos: el precio a mano por debajo del costo, el
   descuento sobre el tope, pasarse del límite de cuenta corriente y el cambio sin la venta.
-- **R9.3** **No se anota** lo que no quedó guardado (05 · R1.4): buscar, armar, dejar en espera,
+- **R9.3** **No se anota** lo que no quedó guardado (Zócalo 05 · R1.4): buscar, armar, dejar en espera,
   retomar o vaciar una venta. Lo hecho sin conexión lleva esa marca, con su hora (R8.11) y la de
   llegada (15).
-- **R9.4** **Las anomalías de este capítulo** (06 · R9):
+- **R9.4** **Las anomalías de este capítulo** (Zócalo 06 · R9):
 
   | Anomalía | Cuándo | Cómo se cierra |
   |---|---|---|
@@ -437,7 +437,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   después» (14) y «Hecho sin conexión» (15).
 - **R9.5** **Los números que este capítulo suma a Administración** (constitución, XIII), en un grupo
   «Vender» y otro «Factura». Los cambia quien tiene «Cambiar los ajustes» (06 · R1.4), con las reglas
-  de cualquier ajuste (06 · R2). El rango de cada uno está en Administración (06 · R15.1, R16.1):
+  de cualquier ajuste (Zócalo 06 · R2). El rango de cada uno está en Administración (06 · R15.1, R16.1):
 
   | Ajuste | Qué fija | De arranque |
   |---|---|---|
@@ -456,7 +456,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   | Datos del negocio | Razón social, domicilio, condición frente al IVA, punto de venta, logo y teléfono (R10.1, R11.6) | Se cargan |
   | CUIT y certificado de ARCA | Solo con «Cargar el certificado de ARCA», del Superadministrador (R10.13) | Se cargan |
 
-  No son ajustes de este capítulo, que solo los usa: las horas para vender sin conexión (06 · R11.1,
+  No son ajustes de este capítulo, que solo los usa: las horas para vender sin conexión (Zócalo 06 · R11.1,
   R8.5), y la cotización del dólar y los días sin cambiarla (08 · R15, R7.10).
   Cambiar un ajuste vale desde la venta siguiente: una venta ya cobrada no cambia.
 
@@ -464,7 +464,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 
 - **R20.1** **Del núcleo:** vender, cobrar, «Ventas del día», anular, corregir, los cambios y las devoluciones, el cambio sin la venta, «No llevó», los presupuestos, los pedidos de clientes, el comprobante por WhatsApp o PDF y la factura de ARCA.
 - **R20.2** **Las extensiones de este capítulo:** «Productos propios y combos» (los combos, los productos propios y los servicios de R7) y «Productos en dólares» (lo que se vende en dólares, R7); «Sin conexión» (R8, con el capítulo 15). La pantalla «Lo que no se vendió» (R19.4) es de «Cómo va el negocio completo» (14); anotar «No llevó» es del núcleo.
-- **R20.3** **Sin «Sin conexión»:** vender necesita conexión: sin ella, Vender se ve gris con «Sin conexión», no se cobra y la venta en curso sigue en la pantalla, sin guardarse en el dispositivo, hasta que vuelve la conexión (00 · R12.5).
+- **R20.3** **Sin «Sin conexión»:** vender necesita conexión: sin ella, Vender se ve gris con «Sin conexión», no se cobra y la venta en curso sigue en la pantalla, sin guardarse en el dispositivo, hasta que vuelve la conexión (Zócalo 00 · R12.5).
 - **R20.4** **Sin «Productos propios y combos»:** la búsqueda de la venta no trae combos, productos propios ni servicios; un ítem libre se vende igual.
 
 ## Escenarios
@@ -775,7 +775,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   **entonces** se aplica a $ 10.000 y no hay anomalía.
 - **E116** **Dado** una venta hecha sin conexión con un precio a mano por debajo del costo,
   **cuando** llega, **entonces** se aplica y hay una anomalía.
-- **E117** **Dado** las horas para entrar sin conexión (06 · R11.1) en 24 y un celular cuyo último
+- **E117** **Dado** las horas para entrar sin conexión (Zócalo 06 · R11.1) en 24 y un celular cuyo último
   contacto fue hace 25 horas, **cuando** se quiere cobrar, **entonces** no se puede, se ve lo que
   había y se dice que hay que buscar conexión.
 - **E118** **Dado** un cliente con límite $ 100.000 y deuda conocida $ 90.000, y una persona con

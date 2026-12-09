@@ -1,7 +1,7 @@
 # Revisión del diseño · 00 · El manual (`manual`)
 
 Revisión del paso 4 sobre [manual.md](manual.md), contra la constitución, el capítulo 00 (R6, R2,
-R4, R7.4, R10), 01 · R7.2 y E39, la arquitectura, los ADR, la maqueta final aprobada
+R4, R7.4, R10), Zócalo 01 · R7.2 y 01 · E39, la arquitectura, los ADR, la maqueta final aprobada
 (`docs/design/mockups/manual/final/`) y el código que existe hoy. Cada punto dice dónde está, qué
 propone el diseño, qué veo y qué tan grave es.
 
@@ -409,7 +409,7 @@ los capítulos): el formato lo cumple, pero las capturas de referencia lo rompen
   queda debajo, hay que pensar qué hace «Volver a Vender» con la sesión cerrada.
 - **Gravedad:** mejora.
 
-### 25. 01 · R7.2 y E39, y su prueba (§ 5)
+### 25. Zócalo 01 · R7.2 y 01 · E39, y su prueba (§ 5)
 
 - **Qué propone:** «Ver el manual» deja de llevar «Pronto».
 - **Qué veo:** 01 · E39 y su prueba (`src/app/modules/sign-in/entrance.test.tsx`) describen el

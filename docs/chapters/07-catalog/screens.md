@@ -12,10 +12,10 @@ a 8), aprobadas (etapa 1).
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
-- **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R6.2: todo a la vista y apagado, sin poder cambiar nada) y vacía (su título y la acción; la explicación en «?», 00 · R3.6).
+- **Los estados de siempre:** cargando (Zócalo 00 · R7), sin conexión (gris con lo último que se vio y
+  «Reintentar», R6.2: todo a la vista y apagado, sin poder cambiar nada) y vacía (su título y la acción; la explicación en «?», Zócalo 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados: lo buscado, los filtros y el producto
   elegido (R6.1). También cerrar la ficha: «atrás» en el celular deja a la computadora en «Elegí un
   producto».
@@ -75,10 +75,10 @@ que es de Vender (10); cada una se ve con su permiso, y el orden lo fija el men�
 - Sin resultados para lo buscado o los filtros: lo dice y ofrece sacar los filtros.
 
 **Teclado (computadora):** la lista y la ficha (pantalla 2) son una sola pantalla, así que sus
-letras fijas se cuentan juntas: estas dos y las seis de la ficha, ocho en total (00 · R2.8).
+letras fijas se cuentan juntas: estas dos y las seis de la ficha, ocho en total (Zócalo 00 · R2.8).
 
 - «/» lleva a la búsqueda desde cualquier lugar de la pantalla; Esc la vacía.
-- Alt + E escanea con el celular para buscar (03 · R9.5).
+- Alt + E escanea con el celular para buscar (Zócalo 03 · R9.5).
 - ↑ ↓ cambian de producto sin sacar el cursor de la búsqueda, y la ficha muestra el elegido; sin
   ninguno elegido, ↓ elige el primero.
 - «Otras cosas» de la pantalla (Alt + ., sin producto elegido): los filtros y, con «Cambiar los datos de
@@ -147,7 +147,7 @@ margen; todo lo demás está en «Otras cosas» de la ficha.
 - Alt + 1 a 5 eligen el margen rápido de esa tecla (con Alt, porque se pueden apretar mientras se
   escribe: Mayús + 2 es la comilla).
 - Alt + M lleva a la caja del margen: Enter guarda y Esc vuelve a la búsqueda.
-- Alt + . abre «Otras cosas» de la ficha del producto elegido (00 · R2.14), con estas opciones, cada una
+- Alt + . abre «Otras cosas» de la ficha del producto elegido (Zócalo 00 · R2.14), con estas opciones, cada una
   con su letra sola:
   - «Unidad» e «IVA»: llevan a sus opciones; ← → las recorren y Enter elige.
   - «Así se calcula»: lo pliega y lo despliega.

@@ -10,8 +10,8 @@ revisiones independientes están en [users-design-review.md](users-design-review
 
 - **El capítulo 02, etapa a:** R1 a R6 y E01 a E32.
 - **Lo que cambia en el 01:**
-  - el primer Administrador deja de salir de la configuración (01 · R1.2);
-  - el nombre que da Google deja de pisar el escrito (02 · R3.4);
+  - el primer Administrador deja de salir de la configuración (Zócalo 01 · R1.2);
+  - el nombre que da Google deja de pisar el escrito (Zócalo 02 · R3.4);
   - entrar anota cómo se entró, si es un celular y la última vez que la persona entró (R3.2, R5.2);
   - tres arreglos del 01 que esta etapa destapa (§ 6): la memoria de sesiones que puede volver a
     guardar una sesión ya cerrada, la memoria de «de quién es la huella de cada celular» que nadie
@@ -168,7 +168,7 @@ una sola vez para el servidor y la aplicación.
   `sign-in` olvida a esa persona de su memoria, así `/api/start` devuelve el nombre nuevo.
 - **Cerrar, Cerrar todas y Cortar** cierran con el motivo `revoked`, el que ya hace que el
   dispositivo vuelva a la entrada con «Tu sesión se cerró desde otro dispositivo» en su próximo
-  pedido (01 · R3.5). Nada en tiempo real: se entera con su próximo pedido, sin consultas propias.
+  pedido (Zócalo 01 · R3.5). Nada en tiempo real: se entera con su próximo pedido, sin consultas propias.
 - **La memoria de `sign-in` se pone al día en un solo lugar.** Cada camino que cierra sesiones o borra
   huellas (cerrar, cerrar todas, cortar, la baja) pasa por una función que, después de confirmar la
   transacción, saca las sesiones de la memoria, olvida a la persona y borra la entrada de su celular en
@@ -202,7 +202,7 @@ una sola vez para el servidor y la aplicación.
 ## 8. La aplicación (`src/app/modules/users/`)
 
 - **Dónde:** Más → Usuarios, con las pestañas Usuarios · Auditoría (Auditoría con «Pronto» hasta el
-  05), como dicen 00 · R1.2 y 02 · R2.1. Como pidió Carlos, en el paso 6 se le muestra el menú antes de
+  05), como dicen 00 · R1.2 y Zócalo 02 · R2.1. Como pidió Carlos, en el paso 6 se le muestra el menú antes de
   tocarlo, y él decide el final. La opción lleva `needsInternet` (R2.2), como el manual.
 - **Una sola pantalla para los dos tamaños** (ADR-002), con piezas: lista, tarjeta, autorizar, «Se
   perdió un celular» y las confirmaciones (dar de baja y Cerrar todas). En la computadora la lista y la
@@ -223,14 +223,14 @@ una sola vez para el servidor y la aplicación.
   sesiones en una sola tarjeta con «Ver historial» («Pronto»); abajo, tres renglones que llevan a cada
   parte (Huella digital, Dispositivos e Historial de acceso, este con «Pronto» hasta el 05) y «Dar de
   baja» con borde rojo. En la computadora no cambia nada.
-- **«Autorizar a alguien», en la computadora,** abre con el cursor en la caja del nombre (00 · R2.2,
+- **«Autorizar a alguien», en la computadora,** abre con el cursor en la caja del nombre (Zócalo 00 · R2.2,
   pedido de Carlos); en el celular no, para que no se abra el teclado (R2.12).
 - **El estado:** la lista entera se pide al abrir la opción; el buscador, los filtros (Todas, Activas,
   Sin entrar, De baja) y el orden de R3.1 los hace la aplicación sobre esa lista. La tarjeta se pide al
   elegir a alguien. No se guarda nada en el dispositivo.
 - **Sin conexión:** gris. Al volver la conexión se prende sola, con la lista que tenía, sin pedirla de
   nuevo: no es un pedido automático (`mobile-data.md` no cambia). Un cambio sobre un dato viejo lo
-  frena la `version` (§ 5). Con una entrada sin conexión que el servidor todavía no confirmó (15 · R3),
+  frena la `version` (§ 5). Con una entrada sin conexión que el servidor todavía no confirmó (Zócalo 08 · R3),
   la lista espera a esa confirmación: antes, su sesión no existe en el servidor y el pedido la daría
   por cerrada.
 - **«Entró hace 3 días»** se calcula con la hora del servidor que la aplicación ya tiene
@@ -240,7 +240,7 @@ una sola vez para el servidor y la aplicación.
 - **El menú:** Usuarios es una opción de Más, entre «Mejoras y errores» y «Configuración», con Alt S
   y sus pestañas Usuarios · Auditoría (Auditoría, «Pronto» hasta la etapa b). En el celular, Más es
   una sola lista, sin grupos, en el mismo orden que la computadora.
-- **El teclado** (00 · R2): el menú está siempre a la vista, así que las teclas de la pantalla no
+- **El teclado** (Zócalo 00 · R2): el menú está siempre a la vista, así que las teclas de la pantalla no
   usan las suyas: Alt Z autorizar, Alt I «Se perdió un celular», Alt D cerrar todas, Alt B dar de
   baja o borrar, Alt L dar de alta, `/` buscar; en la tarjeta, «Cerrar» y «Quitar» con las flechas y
   Enter (R5.8).
@@ -367,7 +367,7 @@ dispositivo» con su próximo pedido. Cruza dos navegadores, la cookie y la memo
   [seguridad](users-security-review.md), sección «Etapa b»): este diseño ya las incorpora, con las
   decisiones de Carlos sobre los puntos que cambiaban reglas (R1.3, R4.3, R7.1 y R7.11).
 - **Lo que cambia en otros capítulos:** el menú esconde lo que no se puede usar y abre la primera
-  opción permitida (00 · R1.4, R1.8); «Trabajar sin conexión» pasa a pedir su permiso (15 · R1.2).
+  opción permitida (Zócalo 00 · R1.4, R1.8); «Trabajar sin conexión» pasa a pedir su permiso (Zócalo 08 · R1.2).
 - **No resuelve:** la pantalla de la auditoría (05), las sesiones propias en
   Configuración (04) ni pedir un permiso desde la aplicación (Carlos lo descartó).
 
@@ -395,7 +395,7 @@ Migración `003-roles` del esquema `users`, con claves foráneas:
 
 - **Una lista fija en el código,** compartida por el servidor y la aplicación:
   `src/shared/contracts/permissions.ts`. Cada permiso tiene su id en inglés, la parte a la que
-  pertenece, su nombre y su explicación en castellano (los de R7.1 y 15 · R1.2) y los que incluye:
+  pertenece, su nombre y su explicación en castellano (los de R7.1 y Zócalo 08 · R1.2) y los que incluye:
 
   | Id | Nombre | Parte | Incluye |
   |---|---|---|---|
@@ -442,7 +442,7 @@ Migración `003-roles` del esquema `users`, con claves foráneas:
 - **`sign-in`** deja de inventar `role: 'Administrador'`: la persona de `/api/start` y de entrar
   lleva sus roles (id y nombre), sus permisos y quién le cambió los roles y cuándo, de la fachada de
   `users`. Todo lo de «Trabajar sin conexión» (`canWorkOffline`, los cinco lugares que hoy miran si
-  la persona está activa, también confirmar una entrada sin conexión, 15 · R3.1) pide `offline.work`.
+  la persona está activa, también confirmar una entrada sin conexión, Zócalo 08 · R3.1) pide `offline.work`.
 
 ## 18. API
 
@@ -550,9 +550,9 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   `rolesChangedBy` / `rolesChangedAt`. `can()` (de `shared/`) la usan el marco y las pantallas. La
   persona guardada en el dispositivo para entrar sin conexión (`offline/option.ts`) guarda también
   roles y permisos (R7.9, E52).
-- **El menú** (00 · R1.8): cada opción y pestaña puede decir el permiso que pide (`permission` en
+- **El menú** (Zócalo 00 · R1.8): cada opción y pestaña puede decir el permiso que pide (`permission` en
   `menu.ts`); sin él, no aparece. Usuarios aparece con `users.view`, que tienen los cuatro permisos de
-  R7.1. Al abrir se elige la primera permitida (00 · R1.4).
+  R7.1. Al abrir se elige la primera permitida (Zócalo 00 · R1.4).
 - **Saber que cambió** (R7.8) sin pedidos extra: la cabecera `X-Ferrebress` de cada respuesta suma
   `p=<huella de los permisos de la sesión>` (8 caracteres). Si cambia, la aplicación vuelve a pedir
   `/api/start` (anotado en `mobile-data.md`: un pedido chico, solo cuando cambian los permisos de esa
@@ -624,8 +624,8 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   - **Sin conexión** (R2.2): la pestaña se ve gris como el resto de Usuarios; un borrador abierto se
     conserva y «Guardar rol» espera la conexión, diciéndolo al lado. Si no se pudieron traer los
     roles, lo dice con «Reintentar».
-  - **Teclado** (constitución II, maqueta, 00 · R2.8): el menú no usa letras con Alt (00 · R2.13,
-    ADR-019) y la O es del modo en toda la aplicación (00 · R11.2). Alt N nuevo rol, Alt G guardar, Alt U duplicar, Alt B borrar, Alt R «Darle este
+  - **Teclado** (constitución II, maqueta, Zócalo 00 · R2.8): el menú no usa letras con Alt (Zócalo 00 · R2.13,
+    ADR-019) y la O es del modo en toda la aplicación (Zócalo 00 · R11.2). Alt N nuevo rol, Alt G guardar, Alt U duplicar, Alt B borrar, Alt R «Darle este
     rol a…», Alt L el camino «Roles» y, en «¿Descartar…?», Alt T descartar (Esc es «Seguir
     editando»). En la lista, el cursor arranca en el buscador, / lleva a él, Esc lo vacía y Enter abre
     el primer rol (o crea uno con lo escrito). En el rol, el cursor arranca en el nombre y Enter ahí

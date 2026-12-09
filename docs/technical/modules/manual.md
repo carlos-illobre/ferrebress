@@ -260,7 +260,7 @@ de un capítulo es un renglón en `icons.ts`.
 - **En el ambiente de pruebas** el manual lleva el marco y el cartel, como toda pantalla (R10.1).
 - «Ver el manual» de la entrada deja de llevar «Pronto», y Más → Manual tiene su dirección.
   «Ver el manual» está en la entrada de los dos dispositivos: en la computadora, debajo de las
-  funcionalidades; en el celular, al deslizar (R6.1, 01 · R7.2).
+  funcionalidades; en el celular, al deslizar (R6.1, Zócalo 01 · R7.2).
 
 ### Cómo se vuelve (R6.7, E37)
 
@@ -329,12 +329,12 @@ buscador y las capturas. Cambiarlo cierra «Todos los pasos» y vuelve al princi
   celular es una hoja que se cierra como las otras.
 - Las animaciones son las de la maqueta (`../design/mockups/manual/final/changes.md`).
 
-### El teclado (00 · R2)
+### El teclado (Zócalo 00 · R2)
 
 Como la maqueta, salvo «Volver», que lleva la R porque la O es del modo en toda la aplicación
-(00 · R11.2), y los segmentos del avance, que no llevan Alt 1 a 9: Alt C Computadora, Alt L Celular, Alt R Volver, Alt V Ver el clip (y «Ver cómo se
+(Zócalo 00 · R11.2), y los segmentos del avance, que no llevan Alt 1 a 9: Alt C Computadora, Alt L Celular, Alt R Volver, Alt V Ver el clip (y «Ver cómo se
 hace», que vuelve a pasarlo), Alt T Todos los pasos, Alt A anterior, Alt S siguiente y `/` para el buscador: ocho, el tope
-de 00 · R2.8. Los segmentos del avance no llevan letra: se tocan, y ← → pasan de paso con el buscador vacío; ↑ ↓ y Enter recorren
+de Zócalo 00 · R2.8. Los segmentos del avance no llevan letra: se tocan, y ← → pasan de paso con el buscador vacío; ↑ ↓ y Enter recorren
 los resultados; Esc cierra «Todos los pasos» o borra lo buscado. En la
 computadora el cursor arranca en el buscador (R2.2); en el celular, en ningún lado (R2.12).
 

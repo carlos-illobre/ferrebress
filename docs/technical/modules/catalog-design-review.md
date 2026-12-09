@@ -10,8 +10,8 @@ Revisa [catalog.md](catalog.md) y el [ADR-022](../adr/ADR-022-catalog-search.md)
 fachada), `src/server/platform/events.ts` y `guards.ts`, `administration/routes.ts` y
 `recalculator.ts`, `src/shared/pricing/`, `src/shared/text/search-key.ts`,
 `src/shared/audit-log/administration.ts` y `src/shared/contracts/administration.ts`. También revisa el
-cambio de T132 en [administration.md](administration.md) (los cuatro ajustes de «La entrada», 06 · R11)
-contra 06 · R2.4 y R11, el capítulo 15 y el código de `sign-in` que lo toma
+cambio de T132 en [administration.md](administration.md) (los cuatro ajustes de «La entrada», Zócalo 06 · R11)
+contra Zócalo 06 · R2.4 y R11, el capítulo 15 y el código de `sign-in` que lo toma
 (`sign-in/settings.ts`, `offline/rules.ts`) y del celular (`app/modules/sign-in/offline/option.ts`).
 
 Gravedad: **Frena** = hay que resolverlo, o que Carlos lo decida, antes de aprobar el diseño;
@@ -376,7 +376,7 @@ significa «cambiado a mano» después de deshacer): se le pregunta a Carlos.
 
 **Dónde:** administration.md, § 5, «`/api/start` suma `offlineHours`».
 
-**Qué veo:** 06 · R11.4 y R2.4 dicen que cada celular recibe las horas nuevas **con su próximo pedido al
+**Qué veo:** Zócalo 06 · R11.4 y R2.4 dicen que cada celular recibe las horas nuevas **con su próximo pedido al
 servidor**. `/api/start` se pide al abrir la aplicación (y al volver de una salida), no en cada
 pedido. Un celular con la aplicación abierta todo el día sigue pidiendo cosas y nunca recibe las horas
 nuevas; si después se queda sin conexión, entra con las viejas. El celular ya hace algo en cada pedido
@@ -519,9 +519,9 @@ cierra».
 celular entra a las 10 horas con las 24 que tenía (E57), trabaja, y al volver la conexión el servidor
 dice `too-late`: «No se pudo confirmar tu entrada sin conexión». Por seguridad es lo correcto (bajar
 las horas suele ser porque se perdió un celular, y el servidor no puede creerle al celular qué horas
-tenía), y lo hecho sin conexión no se pierde («Entrá de nuevo para seguir donde estabas», 15 · R3.2).
+tenía), y lo hecho sin conexión no se pierde («Entrá de nuevo para seguir donde estabas», Zócalo 08 · R3.2).
 Pero E57 se puede leer como «sigue con 24», y el capítulo 15 todavía dice «24 horas» en R2.1, R2.7 y
-R3.1. Se le dice a Carlos y se escribe en 06 · R11.4 o en 15 · R3.1, para que no lo arregle nadie
+R3.1. Se le dice a Carlos y se escribe en Zócalo 06 · R11.4 o en Zócalo 08 · R3.1, para que no lo arregle nadie
 «a favor» del celular.
 
 ### M11 · Los límites se arman una vez al registrar las rutas

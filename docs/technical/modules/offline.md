@@ -16,7 +16,7 @@ mismo resultado.
 
 ## 1. Qué resuelve
 
-Las reglas R1 a R3 del capítulo 15 y sus escenarios E01 a E21, y la excepción de 01 · R2.8.
+Las reglas R1 a R3 del capítulo 15 y sus escenarios E01 a E21, y la excepción de Zócalo 01 · R2.8.
 
 **La idea técnica:** sin conexión, el celular hace con la huella lo mismo que con conexión
 (`navigator.credentials.get()`), pero con un desafío que arma él y que ata la firma a esa entrada.
@@ -105,7 +105,7 @@ El servidor, en orden, y se queda en el primero que falla:
 
 1. El contrato y `Origin` (como todo `POST`, diseño de 01, § 4).
 2. Los límites de la huella: 20 por minuto por dirección y por dispositivo, y el de intentos
-   fallidos por cuenta (01 · R2.10), igual que entrar con la huella con conexión.
+   fallidos por cuenta (Zócalo 01 · R2.10), igual que entrar con la huella con conexión.
 3. Si `id` ya existe: `confirmed` o `ended` responde `offline-already-confirmed`, sin cookie (§ 5
    dice qué hace la aplicación); `rejected`, `offline-not-confirmed`. Se anota
    `sign-in.offline-repeated` a nombre de quien la mandó la primera vez (no del que dice el pedido)
@@ -131,7 +131,7 @@ El servidor, en orden, y se queda en el primero que falla:
    confirmación anterior): ni un pedido sin sesión ni la sesión de otra cuenta con el mismo
    identificador de celular lo mueven (revisión de seguridad, 1 y 10). Si esa sesión la cerró otro
    dispositivo, `revoked-session`. Si la confirmación **llega** más tarde que las horas de Administración de ahora
-   desde ese contacto (06 · R11.1; con 5 minutos de margen por la escritura por tandas del último
+   desde ese contacto (Zócalo 06 · R11.1; con 5 minutos de margen por la escritura por tandas del último
    uso), `too-late`: si las horas bajaron mientras el celular estaba sin conexión, valen las de ahora
    (R3.1). Si `signedAt` tiene más de 29 días o está más de un día en el futuro según el reloj
    del servidor, `too-old`.

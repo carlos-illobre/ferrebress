@@ -38,7 +38,7 @@ manda por su cuenta por el canal, por tema: el de la pantalla y el total de la a
 | `changes` | `{ campo: { before, after } }`, solo lo que cambió | R2.5 |
 | `data` | Lo demás que el texto necesita (el motivo de un rechazo, el permiso que faltó, cómo entró) | R2.1 |
 | `tone` | `red`, `amber` o `plain`, calculado al anotar (§ 4) | R4.4 |
-| `device` | Códigos, no texto: `{ phone, browser, os }` (`chrome`, `android`), y el nombre que tenía el dispositivo de la sesión en ese momento, si tenía (`name`, 04 · R9.4); sin sesión, sin nombre | R2.6 |
+| `device` | Códigos, no texto: `{ phone, browser, os }` (`chrome`, `android`), y el nombre que tenía el dispositivo de la sesión en ese momento, si tenía (`name`, Zócalo 04 · R9.4); sin sesión, sin nombre | R2.6 |
 | `ipAddress` | La dirección del pedido, la que ya calcula la plataforma | R2.6 |
 
 ### 2.1 Quién es el autor
@@ -146,7 +146,7 @@ momento** va en cada acción (§ 2), no se busca acá.
   con su primera acción).
 - **Al arrancar**, `users` le da a la auditoría las personas que no tiene (`audit.knowPeople`), para
   las que ya existían antes de este módulo.
-- **Al borrar a alguien** (02 · R3.7), su fila queda con el nombre y `state = deleted`, y se le borra
+- **Al borrar a alguien** (Zócalo 02 · R3.7), su fila queda con el nombre y `state = deleted`, y se le borra
   el correo: el filtro la muestra con «(borrada)» y sin correo. Las acciones de antes (autorizarla)
   conservan lo que pasó.
 
@@ -223,7 +223,7 @@ Los tipos de hoy (los 34 íconos están en Lucide 0.460; Carlos los ve en `mocku
 correo no autorizado» (`not-authorized`), «… con una cuenta dada de baja» (`deactivated`), «… con un
 pase de Google que no sirve» (`invalid-credential`, `nonce`), «… con una huella que no se conoce»
 (`unknown-passkey`), «… con un código que no sirve» (`invalid-permit` y los del código), «… y llegó
-al límite de intentos de su cuenta» (01 · R2.10).
+al límite de intentos de su cuenta» (Zócalo 01 · R2.10).
 
 ## 5. API
 
@@ -412,7 +412,7 @@ su detalle.». Al arrancar se le suma solo al Administrador (diseño de 02, § 1
   - tienen su propio límite, 30 por minuto por sesión (`auditLogSettings.autoReads`), aparte de los 60
     por persona de lo que se pide al tocar: varias pestañas prendidas no dejan sin respuesta a un toque
     (revisión de seguridad, 20);
-  - no cuentan como uso de la sesión (01 · R3.3), como ya pasa con el canal: la sesión que toca
+  - no cuentan como uso de la sesión (Zócalo 01 · R3.3), como ya pasa con el canal: la sesión que toca
     `lastUsed` lo saltea si el pedido es una lectura con `X-Auto`. Si nadie toca nada, vence a los 60
     minutos como en cualquier otra pantalla.
 - **Pedir el tema sin permiso** se anota con `permissions.noteDenied`, el mismo de las rutas (una vez
@@ -462,7 +462,7 @@ su detalle.». Al arrancar se le suma solo al Administrador (diseño de 02, § 1
   persona sí los muestra, como hoy (revisión, T.15).
 - **Si le sacan el permiso** (`onRefused` con `forbidden`), pide algo que solo pide la sesión
   (`/api/permissions/audit-log.view/holders`): la respuesta trae la huella de los permisos nuevos, la
-  aplicación se entera y Usuarios cierra la pestaña con «Ya no tenés permiso» (02 · R6.6, R7.8). No pide
+  aplicación se entera y Usuarios cierra la pestaña con «Ya no tenés permiso» (02 · R6.6, Zócalo 02 · R7.8). No pide
   la lista, que anotaría un rechazo que la persona no hizo (revisión de seguridad del código, 28).
 - **Sin conexión** (R5.1), la pestaña se pone gris como hoy. Al volver, si está prendido, el primer aviso
   la pone al día; si está apagado, solo sale del gris.
@@ -498,14 +498,14 @@ de punta a punta del vínculo lo usa por Caddy.
 
 Viaja con la pantalla de Usuarios, que ya se baja aparte del arranque: `users` la muestra en el lugar
 de la pestaña importando solo la fachada `audit-log/index.ts`, y la pestaña aparece solo con
-`audit-log.view` (02 · R7.7). Bajarla en una parte propia hacía que Vite separara del arranque las
+`audit-log.view` (Zócalo 02 · R7.7). Bajarla en una parte propia hacía que Vite separara del arranque las
 piezas que comparten (botones, íconos, la hoja) y el arranque pasaba su tope.
 
 **Sin el permiso, por la dirección** (E13): el menú del marco conoce `/users/audit-log` como algo de
 adentro de Usuarios con su propio permiso (`inside` de la opción). Abierta así sin
 «Ver quién hizo qué», el marco muestra su «Sin permiso» en lugar de Usuarios y no se pide nada al
 servidor. Si se lo sacan con la pestaña abierta, en cambio, no: Usuarios la cierra y vuelve a la
-lista de personas (02 · R7.8).
+lista de personas (Zócalo 02 · R7.8).
 
 Las piezas, sobre la maqueta final `mockups/users-who-did-what/final/`:
 
@@ -545,11 +545,11 @@ Las piezas, sobre la maqueta final `mockups/users-who-did-what/final/`:
 - **Los íconos** del catálogo se copian de Lucide 0.460 a `audit-log-shapes.tsx`, que se baja con la
   pantalla (`addShapes`). La prueba del catálogo mira que cada ícono esté ahí.
 - **Los textos** de la pantalla, en `texts.ts`: el corto a la vista y el largo en su ayuda «?», iguales
-  en la computadora y en el celular (00 · R3.2).
+  en la computadora y en el celular (Zócalo 00 · R3.2).
 
 ### 8.1. El medidor (`platform/meter.ts`)
 
-Lo que manda el servidor por su cuenta (03 · R4.5; R4.12; decidido por Carlos): solo lo que **llega por
+Lo que manda el servidor por su cuenta (Zócalo 03 · R4.5; R4.12; decidido por Carlos): solo lo que **llega por
 el canal común**, en KB por minuto sobre el último minuto. No cuenta ningún pedido (ni los que se hacen
 al tocar ni la lista que se pide sola al llegar un aviso), ni lo que se manda, ni el directo entre los dos
 dispositivos, que va por el Wi-Fi. Es de la plataforma: no sabe de pantallas, solo de temas.
@@ -568,8 +568,8 @@ dispositivos, que va por el Wi-Fi. Es de la plataforma: no sabe de pantallas, so
   - Debajo del selector, `useRate('audit-log.new')`. **Apagado dice 0 en el momento** (R4.12; revisión,
     T.5), aunque el tema se suelte a los 10 s.
   - El total, en la tarjeta de la conexión de la computadora, que se abre desde la luz del menú
-    (00 · R4.1), y en un renglón de la pastilla
-    del celular (03 · R4.5, E45, E46), con `useRate()` desde `device-link`. Sin canal, a lo sumo en un
+    (Zócalo 00 · R4.1), y en un renglón de la pastilla
+    del celular (Zócalo 03 · R4.5, E45, E46), con `useRate()` desde `device-link`. Sin canal, a lo sumo en un
     minuto dice 0.
 - **Cómo se escribe:** «0,2 KB/min», con una decimal y la coma del castellano; sin nada, «0 KB/min».
 
@@ -656,7 +656,7 @@ dispositivos, que va por el Wi-Fi. Es de la plataforma: no sabe de pantallas, so
 | E23 a E31, E35c | De la consulta (cada filtro y sus combinaciones, los atajos con el reloj del servidor, contra archivos de dos años con una acción el 31 de diciembre a las 22) y de la pantalla (volver a la página 1, «Sacar los filtros», los números que filtran) |
 | E32, E33, E35, E35d | De la pantalla: el detalle, tocar una persona, el teclado |
 | E34, E49 a E56 | De la pantalla, con el servidor de mentira y el canal de mentira de las pruebas del vínculo: apagado no pide nada solo; prendido en la computadora y apagado en el celular al abrir; arriba de todo entra marcado y se ponen al día el resumen y la tira; abajo o en la página 2, «3 nuevas» y tocarlo; diez avisos en 5 s, una puesta al día; otro día, sin selector ni tema; oculta, sin tema, y al volver, una puesta al día; prenderlo en el celular pide y muestra los KB; el selector no viaja por el espejo. Además, de la pantalla: un aviso con la cinta abierta se atiende al cerrarla; una respuesta vieja (otro filtro, la lista bajada) se tira; con la pestaña oculta o apagado no pide; prender y apagar seguido no rehace el canal; con `429` espera; Alt + N. Del servidor (`live.test.ts`): el tema pide el permiso, se anota sin él y lo suelta al sacarlo, aunque quien borra la memoria se registre después del tema; el alta manda `{}`; diez tandas en 5 s dan dos avisos; sin oyentes no hay temporizador; un error de un oyente de `onWritten` no corta la escritura ni el pedido que la hizo correr. De las rutas: `latest` y la página de la misma foto aunque una tanda caiga en el medio; `withToday` con cada atajo; `/new` con filtros, con una entrada sin conexión en el archivo del año anterior, el 1 de enero sin archivo nuevo, el tope de 100, su plan y un `since` mal (otro año, un número inseguro); `X-Auto` no anota «Abrió Quién hizo qué», no alarga la sesión y tiene su límite. De los temas: todo tema sin `anonymous` rechaza sin sesión, como la prueba de rutas cerradas por defecto. De punta a punta, la de Usuarios: `/api` comprimido |
-| 03 · E45, E46 | Del medidor (`meter.test.ts`, con reloj de prueba): cuenta bytes y no caracteres, por tema y el total una vez, el latido de un tema solo es suyo, a los 60 s sin nada dice 0. De `sse.ts`: cada trozo se cuenta. De la pantalla: apagado dice 0 en el momento. De las pantallas del vínculo: el total en la tarjeta y en la pastilla |
+| Zócalo 03 · E45, E46 | Del medidor (`meter.test.ts`, con reloj de prueba): cuenta bytes y no caracteres, por tema y el total una vez, el latido de un tema solo es suyo, a los 60 s sin nada dice 0. De `sse.ts`: cada trozo se cuenta. De la pantalla: apagado dice 0 en el momento. De las pantallas del vínculo: el total en la tarjeta y en la pastilla |
 | E40 a E48 | De la pantalla, con el servidor de mentira y un reloj de prueba: abrir desde la tira y desde «Ver el día», cerrar y volver igual, la línea de quién a quién, ← →, reproducir y detenerse, aislar, cambiar de día, más de 2.000. De la ruta `/day`: el día entero sin filtros, la semana y `tooMany` |
 | E36 | De la pantalla: gris sin conexión; al volver sale del gris sin pedir nada |
 | E37, E38, E39 | De las rutas: no hay `POST`/`PUT`/`DELETE`; un parámetro mal, uno desconocido o una página de más dan `400`. De la pantalla: un nombre con HTML se ve como texto |
@@ -680,10 +680,10 @@ del vínculo.
 5. **«Actualizar solo» reemplaza a «Actualizar»** (R4.6): prendido al abrir en la computadora y apagado en
    el celular, sin recordarse ni espejarse; solo con hoy en las fechas; «3 nuevas» lejos de arriba; solo
    el ícono y la llave.
-6. **Los dos medidores** (R4.12; 03 · R4.5): KB por minuto sobre el último minuto, sin acumulado; el de
+6. **Los dos medidores** (R4.12; Zócalo 03 · R4.5): KB por minuto sobre el último minuto, sin acumulado; el de
    la pantalla debajo del selector y el de la aplicación en la tarjeta de la conexión y en la pastilla.
    **Cuentan solo lo que el servidor manda por su cuenta por los canales**, ningún pedido.
-7. **Lo que la pantalla pide sola no cuenta como uso de la sesión** (01 · R3.3): con «Actualizar solo»
+7. **Lo que la pantalla pide sola no cuenta como uso de la sesión** (Zócalo 01 · R3.3): con «Actualizar solo»
    prendido y nadie tocando, la sesión vence a los 60 minutos igual.
 
 ## 13. Tareas

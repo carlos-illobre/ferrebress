@@ -204,7 +204,7 @@ Para «Quitar», la aplicación necesita el identificador de la huella, que hoy 
 la credencial (`passkeys.id`). Para «Cortar», el `deviceId`. Hasta ahora ninguno de los dos salía del
 servidor. Los dos sirven para bloquear a otro sin entrar:
 
-- **La credencial:** el límite por cuenta de la huella (01 · R2.10, 20 fallos por hora) cuenta las
+- **La credencial:** el límite por cuenta de la huella (Zócalo 01 · R2.10, 20 fallos por hora) cuenta las
   firmas que no verifican **para una credencial que existe**. Quien conozca la credencial de otro
   pide un desafío y manda 20 firmas falsas con ese `id`, sin sesión, desde cualquier lado: la persona
   no entra con la huella por una hora, y tampoco se le confirma lo hecho sin conexión

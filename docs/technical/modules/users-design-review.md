@@ -4,7 +4,7 @@ Revisión independiente del [diseño](users.md) (constitución, paso 4), hecha c
 constitución, el [capítulo 02](../../chapters/02-users/rules.md) (R1 a R6, E01 a E32), su
 `summary.md` y `screens.md`, las maquetas aprobadas (`users-a/final/desktop/`, `final/phone/`,
 `final/shared/` y `final/changes.md`), el [capítulo 01](../../chapters/01-sign-in/rules.md) y el
-[15](../../chapters/15-offline/rules.md) en lo que toca (01 · R1.2 a R1.4, R3.5; 15 · R1.5), la
+[15](../../chapters/15-offline/rules.md) en lo que toca (Zócalo 01 · R1.2 a R1.4, R3.5; Zócalo 08 · R1.5), la
 [arquitectura](../architecture.md), el ADR-001, el ADR-002, [mobile-data.md](../mobile-data.md) y
 el [diseño de 01](sign-in.md). Como el diseño cambia tablas y rutas que ya existen, miré el código
 de hoy en lo que dice reusar o cambiar: `src/server/modules/users/` entero; de
@@ -119,7 +119,7 @@ no cierran; y faltan datos que muestra la maqueta aprobada.
   - `withOffline` sigue diciendo `offline: true` a ese celular cuando vuelve a entrar con Google:
     el `revoked` de la sesión cortada (`watch.ts`, `revokeOffline`) frena hasta el próximo contacto,
     y en ese contacto el servidor le vuelve a prender «Trabajar sin conexión». Va contra R5.6, E26,
-    E31 y 15 · R1.5. La confirmación posterior sí se rechaza (`findActive` va a la base, E27 se
+    E31 y Zócalo 08 · R1.5. La confirmación posterior sí se rechaza (`findActive` va a la base, E27 se
     cumple), pero la persona ve la huella prendida en la entrada sin conexión y no le anda.
   - Al entrar con Google, `offerPasskey` sale de `ownerOf`: con el dueño viejo en memoria, no se le
     ofrece vincular la huella, y quien fue dado de alta no la puede vincular de nuevo (R4.2, E19).
@@ -584,7 +584,7 @@ con los documentos: la constitución, el [capítulo 02](../../chapters/02-users/
 E34 a E57 y los cambios a R1.1, R1.3, R2.1, R3.1, R3.3, R3.8, R5.1 y R6.1), su `summary.md` y
 `screens.md` (filas 2 a 4), las capturas de las maquetas aprobadas (`users-roles/desktop/variant-1-card`,
 `users-person-roles/desktop/variant-1-card` y `app-no-permission/desktop/variant-1-door`, la de
-«Ya no tenés permiso»), 00 · R1.4 y R1.8, 15 · R1.2, R1.5, R2.2 y R3.1, la
+«Ya no tenés permiso»), Zócalo 00 · R1.4 y R1.8, Zócalo 08 · R1.2, R1.5, R2.2 y R3.1, la
 [arquitectura](../architecture.md) y [mobile-data.md](../mobile-data.md). Como la etapa b cambia lo
 que ya está programado, miré el código de la etapa a en lo que el diseño dice cambiar o reusar:
 `src/server/modules/users/` (`index.ts`, `people.ts`, `routes.ts`, `rules.ts`, `data.ts`, `first.ts`),
@@ -620,7 +620,7 @@ dicen sus claves foráneas, de las que dependen borrar a una persona y borrar un
 | b1.1 | Las pastillas y el filtro por rol (R3.1, E06, E54) necesitan nombres de roles que `GET /api/users` no da | Frena |
 | b1.2 | La pestaña Roles con solo «Administrar roles»: sin nombres de quienes lo tienen ni forma de darles el rol | Frena |
 | b1.3 | Usuarios en Más para quien tiene «Administrar roles» sin «Ver las personas» (R2.1 contra E45) | Frena (decisión de Carlos) |
-| b1.4 | La confirmación de una entrada sin conexión (15 · R3.1) sigue sin mirar `offline.work` | Frena |
+| b1.4 | La confirmación de una entrada sin conexión (Zócalo 08 · R3.1) sigue sin mirar `offline.work` | Frena |
 | b1.5 | La persona guardada en el celular no tiene permisos (R7.9, E52) | Frena |
 | b1.6 | «Ya no tenés permiso» cuando lo que cambió son los permisos de un rol, no los roles de la persona | Mejora |
 | b1.7 | Lo que muestra la tarjeta de quien entró con varios roles (`person.role`) | Mejora |
@@ -704,7 +704,7 @@ E56. Los que no quedan cubiertos del todo:
   conexión se le confirma la entrada. Además `canWorkOffline` está en `rules.ts` de `sign-in` y hoy
   recibe `{ active }`: tiene que pasar a recibir los permisos, que da `users`.
 - **Qué propongo:** que § 17 diga que los cinco caminos piden `offline.work` con `permissionsOf`, con
-  una prueba de 15 · R3.1 sin el permiso (`offline-E…`).
+  una prueba de Zócalo 08 · R3.1 sin el permiso (`offline-E…`).
 
 ### b1.5 La persona guardada en el celular no tiene permisos (Frena)
 
@@ -1008,7 +1008,7 @@ siempre que el conteo de § 19 decida en `roles.ts` con lo que le da `data.ts`, 
 - **Qué propongo:** que quede detrás de la misma pieza de la plataforma que b4.1 propone, y que la
   arquitectura la sume a la lista (que cambie a `LISTEN/NOTIFY` junto con los avisos).
 
-El módulo no atiende clientes ni proveedores. Lo que toca de sin conexión (R7.9, 15 · R3.1) está en
+El módulo no atiende clientes ni proveedores. Lo que toca de sin conexión (R7.9, Zócalo 08 · R3.1) está en
 b1.4 y b1.5; con eso, sumar la cola sin conexión del 15 no obliga a rehacer nada, porque el servidor
 igual pasa cada pedido por el paso de permisos. La hora de `last_roles_change.at` la pone el servidor.
 Con 100 personas y 20 roles, el bloqueo único de § 19 no se nota (son cambios raros) y el conteo es
@@ -1260,7 +1260,7 @@ exportado en `frame/index.ts`).
     navegación: la guarda no lo cubre.
   - **Sin conexión** (R2.2): la pestaña se pone gris. No dice qué pasa con un borrador abierto; como
     en Usuarios (§ 8), debería quedar como estaba y prenderse sola al volver.
-  - **El teclado** (00 · R2): el cursor en el buscador y en el nombre, `/`, la marca con ↑ ↓, Enter
+  - **El teclado** (Zócalo 00 · R2): el cursor en el buscador y en el nombre, `/`, la marca con ↑ ↓, Enter
     sin marca, las teclas Alt N, G, A, U, B, R, L, T; en el celular, el cursor nunca en una caja. § 8
     las lista para Usuarios; § 20 no nombra ninguna.
 - **Qué propongo:** una línea por cada una en § 20 y, para el teclado, «las de la maqueta» con la

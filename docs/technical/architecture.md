@@ -6,6 +6,13 @@ la aplicación hace sola y lo que gastan de los datos del celular, en
 [mobile-data.md](mobile-data.md). Esta página no tiene reglas del negocio: esas están en los
 [capítulos](../chapters/README.md).
 
+**La arquitectura genérica es la de Zócalo** ([su arquitectura](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/architecture.md)): la plataforma, los módulos de
+sus capítulos (00 a 06, y los de Ferrebress 12, 15, 17, 18 y 19), las conexiones, los datos y los
+controles. El código vive todavía acá y se muda a Zócalo en la etapa 3 (el [plan](../project/roadmap.md),
+etapa 2c); hasta entonces esta página describe el código entero, y lo propio de Ferrebress es lo que
+nombra a la ferretería: los precios en `src/shared/`, las listas de precios, las fotos de los productos,
+el índice para buscar productos y sus ADR (021 a 023).
+
 ## Las piezas
 
 ```
@@ -43,7 +50,7 @@ Cada ferretería tiene su propio servidor, en la nube, a nombre de ella: sus con
 auditoría y sus archivos. Nada se comparte entre ferreterías y los datos no dicen de qué ferretería
 son. Todas corren la misma imagen, que se actualiza sola fuera del horario del local, con vuelta
 atrás; un control central sabe que cada una está viva y con qué versión, y las copias son
-automáticas. Las extensiones (capítulo 18) se bajan del catálogo de Ferrebress como
+automáticas. Las extensiones (Zócalo, capítulo 07) se bajan del catálogo de Ferrebress como
 paquetes firmados, en tren con cada versión: cada servidor tiene solo el núcleo y lo que instaló. El porqué, la licencia y cómo se prueba, en
 ADR-024.
 
@@ -152,7 +159,7 @@ pantallas con los modelos del módulo.
 | `api.ts` | Las llamadas al servidor del módulo, una sola vez |
 | `state.ts` | La máquina de estados del proceso (la venta en curso, el ingreso): acciones con nombre y un reductor puro |
 | `rules.ts` | Las reglas puras de la aplicación, si las hay |
-| `texts.ts` | Los textos en castellano, con su forma corta, la que se ve, y la larga, la de su ayuda «?», iguales en la computadora y en el celular (00 · R3.1, R3.2) |
+| `texts.ts` | Los textos en castellano, con su forma corta, la que se ve, y la larga, la de su ayuda «?», iguales en la computadora y en el celular (Zócalo 00 · R3.1, R3.2) |
 | `shortcuts/<screen>.ts` | Los atajos de una pantalla: sus comandos sobre el modelo, sin teclas (las pone `keyboard/shortcuts/keymap.ts`) |
 | `use<Screen>.ts` | El modelo de una pantalla: los datos listos para mostrar y las acciones con nombre. Todo el estado y los efectos de la pantalla están acá |
 
@@ -165,28 +172,28 @@ Y en cada vista (`views/<view>/<module>/`):
 | `index.ts` | La carga diferida de las pantallas del módulo en esa vista |
 
 Una vista usa solo los tokens de sus `styles/` y las piezas de sus `ui/`. **El modo claro y el oscuro**
-(00 · R11) son el mismo juego de variables de color con un valor por modo: las piezas y las pantallas
+(Zócalo 00 · R11) son el mismo juego de variables de color con un valor por modo: las piezas y las pantallas
 usan solo la variable, y el modo lo pone una marca en la raíz del documento, fijada antes de dibujar
 para que no parpadee al abrir. La elección se guarda en el dispositivo (`localStorage`, sin persona,
-sin servidor y sin espejo); sin elección, manda `prefers-color-scheme`. **Las paletas** (04 · R11:
+sin servidor y sin espejo); sin elección, manda `prefers-color-scheme`. **Las paletas** (Zócalo 04 · R11:
 `lavender`, la de arranque, `clay`, `steel` y `forest`) son otro juego de valores de las mismas
 variables de color, con su claro y su oscuro: cada una, una hoja de `styles/palettes/` que redefine
 solo colores bajo una segunda marca en la raíz (`data-palette`), sola y combinada con la del modo
 (`[data-palette="clay"]` y `[data-palette="clay"][data-theme="dark"]`), con más especificidad que
 `:root` y que el modo para no depender del orden de carga. Lavanda es la de `:root` y no lleva hoja.
-Modo y paleta se combinan sin saber uno del otro (00 · R11.9), y la paleta se guarda igual que el
+Modo y paleta se combinan sin saber uno del otro (Zócalo 00 · R11.9), y la paleta se guarda igual que el
 modo: en el dispositivo, sin persona, sin servidor y sin espejo; un valor que no es de la lista vale
 como Lavanda. Las dos marcas las fija el mismo guion antes de dibujar; la hoja de una paleta va en
 el arranque, para que se vea sin red y sin parpadeo. Lo que no cambia entre paletas (los medios de
-pago, las señales, el contraste, 00 · R11.10 y R11.11) se controla en las pruebas de captura, que
+pago, las señales, el contraste, 00 · R11.10 y Zócalo 00 · R11.11) se controla en las pruebas de captura, que
 miden el contraste de cada paleta en los dos modos. Un halo o una sombra que sale de un color se
 escribe con `color-mix()` sobre su variable, así sigue a cualquier paleta. El sol y la luna pasa de un
 modo al otro, y en la computadora también Alt O, desde cualquier pantalla y desde la entrada: es un
 atajo del contexto `app` del mapa de teclas (ADR-019), que ninguna pantalla puede usar para otra cosa
-(00 · R2.8, R11.2). Volver a seguir al sistema es borrar la elección, y lo hace solo «Volver a como
-viene» de Configuración (04 · R1.11, 00 · R11.7). Lo impreso sale siempre en claro y con colores neutros:
+(Zócalo 00 · R2.8, R11.2). Volver a seguir al sistema es borrar la elección, y lo hace solo «Volver a como
+viene» de Configuración (Zócalo 04 · R1.11, Zócalo 00 · R11.7). Lo impreso sale siempre en claro y con colores neutros:
 con `@media print` valen los valores neutros de la impresión, esté como esté la marca del modo y la
-de la paleta (00 · R11.8). Lo que cualquier vista
+de la paleta (Zócalo 00 · R11.8). Lo que cualquier vista
 tiene que cumplir (el teclado, lo privado, los avisos, los textos, la accesibilidad) está en
 `platform/view/` (ADR-019, «El contrato de la vista»). Cada módulo se baja recién cuando se abre
 (`platform/lazy.ts`). Lo que repiten varios modelos está una sola vez en `platform/`: si la pantalla
@@ -210,7 +217,7 @@ otro. El módulo solo dice qué comparte y qué hace con lo que llega; la pieza 
 ni cuáles son los lados, y sirve igual en otro proyecto. El teclado son
 dos capas aparte (`keyboard/`, ADR-019) y la cola sin conexión guarda comandos (ADR-007).
 
-**El lector de códigos es un servicio de la plataforma** (`platform/scanner/`, 03 · R9): una pantalla
+**El lector de códigos es un servicio de la plataforma** (`platform/scanner/`, Zócalo 03 · R9): una pantalla
 le pide un código para un lugar suyo (`scanner.open(place, onCode)`) y lo recibe una vez, leído con la
 cámara o tipeado, de este lado o del otro dispositivo. Se espeja con `mirrorByOwner` (lo que cada lado
 pide, contesta y cierra, con el número del pedido); el pedido abierto vive en la memoria de quien
@@ -224,7 +231,7 @@ el vínculo (`modules/device-link/other/fill.ts`); sin el vínculo, el lector es
 cámara de este dispositivo. La hoja del lector es del marco (`modules/frame/scanner/`) y se monta una
 vez, en él.
 
-**La foto para la computadora es otro servicio igual** (`platform/photo-request/`, 03 · R10): la
+**La foto para la computadora es otro servicio igual** (`platform/photo-request/`, Zócalo 03 · R10): la
 computadora pide una foto (`photoRequest.open({ what, maxSide }, onPhoto)`) y el celular vinculado la
 saca o la elige, la achica en su navegador (`platform/images/`) y la manda. Se espeja con
 `mirrorByOwner`, con una sola forma para los dos lados; la imagen no va por el espejo sino por el

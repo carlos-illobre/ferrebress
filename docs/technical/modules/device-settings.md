@@ -1,6 +1,6 @@
 # Diseño técnico · 04 · Configuración del dispositivo (`device-settings`), etapa a: preferencias del dispositivo
 
-Implementa la etapa a del [capítulo 04](../../chapters/04-device-settings/rules.md): Más →
+Implementa la etapa a del [capítulo 04 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/04-device-settings/rules.md): Más →
 Configuración con las animaciones, el formato de la hora, instalar y «Trabajar sin conexión», y el
 aviso para instalar del celular. La etapa b (lo mío) tiene su propio diseño cuando le toque.
 Corregido con sus dos revisiones ([diseño](device-settings-design-review.md),
@@ -8,9 +8,9 @@ Corregido con sus dos revisiones ([diseño](device-settings-design-review.md),
 
 ## 1. Qué resuelve
 
-Las reglas R1 a R5 del capítulo 04 y sus escenarios E01 a E36, los colores (R11, E66 a E74, con
-00 · R11.8 a R11.11; § 12), los cambios que trajo en 00 · R8.5,
-03 · R6.2 y 15 · R1, y las dos pantallas aprobadas:
+Las reglas R1 a R5 del capítulo 04 de Zócalo y sus escenarios E01 a E36, los colores (R11, E66 a E74, con
+Zócalo 00 · R11.8 a R11.11; § 12), los cambios que trajo en Zócalo 00 · R8.5,
+03 · R6.2 y Zócalo 08 · R1, y las dos pantallas aprobadas:
 [`mockups/device-settings-a/final/`](../../design/mockups/device-settings-a/final/) y
 [`mockups/device-settings-install/final/`](../../design/mockups/device-settings-install/final/).
 
@@ -36,7 +36,7 @@ ya sigue sin guardar si el navegador no deja, R1.5):
 - **Lo de arranque** no se guarda: «Volver a como viene» borra la fila de la persona, `palette` (los
   colores vuelven a Lavanda, R11.6) y también la elección del modo claro u oscuro, que es del
   dispositivo y no tiene fila: el modo vuelve a seguir al
-  sistema (R1.11, 00 · R11.7; architecture.md, «El modo claro y el oscuro»). Configuración no elige
+  sistema (R1.11, Zócalo 00 · R11.7; architecture.md, «El modo claro y el oscuro»). Configuración no elige
   el modo: lo cambian el sol y la luna y Alt O.
 - **Se valida al leer,** con `platform/schema.ts`: solo claves con forma de UUID, leídas con
   `Object.hasOwn`; cada valor, uno de los esperados. Lo que no pasa se toma como lo de arranque; un
@@ -117,7 +117,7 @@ negocio. Es código común: una tarea propia que se toma antes (constitución, �
   que lo muestra en el momento; las demás lo toman al abrirse (E18). Ninguna guarda horas ya escritas:
   guardan instantes.
 
-**No hay «Como el sistema» (04 · R3.4).** Los navegadores no dejan leer la llave de 24 horas del
+**No hay «Como el sistema» (Zócalo 04 · R3.4).** Los navegadores no dejan leer la llave de 24 horas del
 celular ni de Windows: dan el formato del idioma, con los datos de Unicode (CLDR). Comprobado en
 Chromium: en castellano de Argentina, el del idioma es «2:30 p. m.». Por eso hay dos opciones y arranca
 en 24 horas.
@@ -173,7 +173,7 @@ La hoja suma la propiedad `locked`: mientras está, no se cierra al bajarla, al 
 | `preferences.ts` | Lo guardado por persona (§ 2): leer y validar, cambiar, volver a como viene, el tope. Al cambiar la persona de la sesión (o no haber nadie, en la entrada) pone `motionOff` y `timeFormat` con lo suyo o lo de arranque (R1.3, E05) |
 | `rules.ts` | La regla pura: lo de arranque, si algo cambió de lo de arranque (R1.11; también un modo elegido con el sol y la luna), el resumen de «Así la tenés» (R1.10, con el nombre de la paleta; que con el sistema pidiendo no animar dice «En el acto»), qué renglón de instalar toca (R4) y qué estado tiene «Trabajar sin conexión» (R5) |
 | `install-offer.ts` | Si toca mostrar el aviso: celular, con sesión, en producción, `installState` en `'can'`, nunca ofrecido y sin otra hoja abierta. Cerrado de cualquier forma, queda `install-offered` (R4.5, E36) |
-| `texts.ts` | Los textos: el corto a la vista y el largo en su ayuda «?», iguales en la computadora y en el celular (00 · R3.2) |
+| `texts.ts` | Los textos: el corto a la vista y el largo en su ayuda «?», iguales en la computadora y en el celular (Zócalo 00 · R3.2) |
 | `settings.ts` | `maxPeople` y lo que tarda el aviso en aparecer después de llegar al marco |
 | `screens/Settings/` | La pantalla de Configuración |
 | `screens/InstallSheet/` | El aviso para instalar |
@@ -223,7 +223,7 @@ Desde la final aprobada, una sola pantalla para los dos anchos (ADR-002):
   los de la elegida; la línea del renglón dice que vale para todos en este dispositivo.
 - **Teclado (R1.9):** Alt C para «Colores» (lleva la marca a la elegida; las flechas eligen), Alt D
   para «Animaciones», Alt H para el formato (pasa al siguiente), Alt I para
-  instalar y Alt V para «Volver a como viene» (la O es del modo en toda la aplicación, 00 · R11.2). **La
+  instalar y Alt V para «Volver a como viene» (la O es del modo en toda la aplicación, Zócalo 00 · R11.2). **La
   maqueta usa Alt A, que ya es una opción de Más,**
   y la M, que se había propuesto, es el botón «Más» del menú: va la D, libre en el marco. Las pastillas de «Así la tenés» y los
   renglones de «Pronto» se alcanzan con Tab y las flechas, sin tecla propia. En las fichas, las
@@ -254,7 +254,7 @@ pantalla dice por qué (architecture.md, «Lo que se ve vive en valores con nomb
 - **Datos que toca:** en el dispositivo, las preferencias de cada persona que entró en él, por su
   identificador y en el orden en que las cambiaron (sin horas), y dos marcas del dispositivo. Nada del
   negocio, nada secreto, nada nuevo en el servidor.
-- **Quién puede:** cualquiera con sesión, sin permiso (02 · R7.2). «Trabajar sin conexión» se prende
+- **Quién puede:** cualquiera con sesión, sin permiso (Zócalo 02 · R7.2). «Trabajar sin conexión» se prende
   solo con `offline` del servidor (§ 5): mudarlo de lugar no cambia quién puede, y nadie puede
   reemplazar la opción de la dueña de la huella del celular.
 - **Qué entra de afuera:** lo guardado en `localStorage`, que cualquiera con el dispositivo puede
@@ -283,7 +283,7 @@ pantalla dice por qué (architecture.md, «Lo que se ve vive en valores con nomb
 
 ## 9. Lo que decidió Carlos
 
-1. **Sin «Como el sistema»:** dos opciones y arranca en 24 horas (04 · R3.1, R3.4).
+1. **Sin «Como el sistema»:** dos opciones y arranca en 24 horas (Zócalo 04 · R3.1, R3.4).
 2. **El celular con la huella de otra persona** dice «Este celular tiene la huella de otra persona:
    solo ella puede trabajar sin conexión acá.» (R5.3); el texto lo elige la marca de huella del
    celular, que no decide nada más.
@@ -314,7 +314,7 @@ navegador sin pantalla: el evento del navegador se simula.
 | E28 a E31 | Unitarias del renglón en sus tres estados y de que Más ya no lo muestra; capturas |
 | E32 a E34 | Unitarias de `rules.ts` y de la pantalla |
 | E66 a E74 | Unitarias de `platform/palette.ts` (leer, validar, poner la marca, sin poder guardar) y de la pantalla (las muestras, las flechas, Alt C, «Así la tenés», «Volver a como viene» y que la clave no pasa por el canal del espejo); captura del fundido apagado |
-| 00 · E84 a E86 | Capturas de Cobrar con los cuatro medios de pago, las señales y la acción en las cuatro paletas y los dos modos, que miden el contraste de cada texto (4,5:1, salvo el botón apagado) y que cada medio de pago no se confunda con otro ni con la acción; una captura impresa en Bosque oscuro, igual que en Lavanda |
+| Zócalo 00 · E84 a E86 | Capturas de Cobrar con los cuatro medios de pago, las señales y la acción en las cuatro paletas y los dos modos, que miden el contraste de cada texto (4,5:1, salvo el botón apagado) y que cada medio de pago no se confunda con otro ni con la acción; una captura impresa en Bosque oscuro, igual que en Lavanda |
 | E65 | Unitarias de `rules.ts` y de la pantalla: con un modo elegido está «Volver a como viene»; al tocarlo, se borra la elección, el modo sigue al sistema y el botón desaparece |
 | Sin conexión | Configuración abre sin red después de una versión nueva, y «Trabajar sin conexión» se apaga |
 | Seguridad | Con el permiso, la huella de otra persona en el celular y la llave tocada, la opción guardada no cambia; lo guardado roto, con `__proto__`, con claves que no son UUID o con más de 20 filas se toma bien |
@@ -350,12 +350,12 @@ navegador sin pantalla: el evento del navegador se simula.
   parpadeo. Los valores, los de la maqueta (`mockups/v15/design-notes.md`, «Las paletas en prueba»).
 - **Antes del primer dibujo,** el mismo guion que pone la marca del modo pone la de la paleta, en la
   entrada también, antes de saber quién es (R11.3).
-- **El cambio** usa el mismo fundido que el modo (00 · R11.5): una sola pieza para los dos, que con
+- **El cambio** usa el mismo fundido que el modo (Zócalo 00 · R11.5): una sola pieza para los dos, que con
   `motionOff` no anima.
 - **Sin espejo:** `palette` no es un valor con nombre; la pantalla la lee y la cambia con un `Store`
   del dispositivo, como las preferencias (R1.6).
 - **Lo impreso** no lleva la paleta: `@media print` pone los valores neutros, iguales con las cuatro
-  (00 · R11.8).
+  (Zócalo 00 · R11.8).
 - **Seguridad:** `palette` es un valor más de `localStorage`, que cualquiera con el dispositivo puede
   cambiar; se valida contra la lista y lo que no está vale como Lavanda. Lo peor que logra quien lo
   toque es cambiar los colores de ese dispositivo. No pasa por el servidor ni va a Quién hizo qué.

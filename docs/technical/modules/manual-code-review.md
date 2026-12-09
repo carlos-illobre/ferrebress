@@ -1,7 +1,7 @@
 # Revisión del código · 00 · El manual (`manual`)
 
 Revisión del paso 7 sobre los commits `8a348e3`, `442792b`, `7f54aad`, `97322e1` y `f0be623`. Compara
-el código con las reglas (00 · parte 6, E32 a E39 y E53, R1.4, R2, R4.4, R7.4 y R10; 01 · R7.2),
+el código con las reglas (00 · parte 6, E32 a E39 y E53, R1.4, R2, R4.4, R7.4 y R10; Zócalo 01 · R7.2),
 con la [maqueta final aprobada](../../design/mockups/manual/final/) y su `changes.md`, y con el
 [diseño](manual.md) y sus dos revisiones ([diseño](manual-design-review.md),
 [seguridad](manual-security-review.md)). También con la constitución y la arquitectura.
@@ -371,7 +371,7 @@ con la [maqueta final aprobada](../../design/mockups/manual/final/) y su `change
   - R4.4: «Ver el manual» y Más → Manual se ponen grises sin conexión, con sus pruebas.
   - R7.4: la espera de 150 ms está.
   - R10.1: el manual dibuja el marco y el cartel en pruebas.
-  - 01 · E39 se retiró y 01 · R7.2 se corrigió.
+  - 01 · E39 se retiró y Zócalo 01 · R7.2 se corrigió.
 - **La seguridad:**
   - La política de contenido no cambió. `'unsafe-inline'` sigue solo en `/google-button.html`: el
     `Caddyfile` solo agrega `handle /manual/*`, y los estilos en línea de `clip.ts` son de una página

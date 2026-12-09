@@ -9,15 +9,15 @@ reglas están en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
-- **Los estados de siempre:** cargando, con su avance si tarda (00 · R7); sin conexión (gris con lo
-  último que se vio, su hora y «Reintentar», R9.6); sin permiso (00 · R2, 02 · R7.7); y vacía (su título y la acción;
-  la explicación en «?», 00 · R3.6).
+- **Los estados de siempre:** cargando, con su avance si tarda (Zócalo 00 · R7); sin conexión (gris con lo
+  último que se vio, su hora y «Reintentar», R9.6); sin permiso (Zócalo 00 · R2, Zócalo 02 · R7.7); y vacía (su título y la acción;
+  la explicación en «?», Zócalo 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.5, R9.9).
 - **Lo que no se puede usar no se ve:** cada pestaña, cada número y cada acción aparecen solo para
   quien tiene su permiso (R1.2, R9.2).
-- **Cada número dice de dónde sale** al tocarlo (00 · R8.1).
+- **Cada número dice de dónde sale** al tocarlo (Zócalo 00 · R8.1).
 
 ## La caja
 
@@ -76,7 +76,7 @@ Un importe que no vale o una nota que falta se dicen en el lugar. Al guardar, el
 en la lista, con «Deshacer» durante 5 segundos (R3.7). Funcionan sin conexión (R3.4).
 
 **Teclado (computadora):** el cursor arranca en el importe; Enter guarda; Esc cierra sin guardar. En
-el celular, el cursor no arranca en la caja de texto (00 · R2.12).
+el celular, el cursor no arranca en la caja de texto (Zócalo 00 · R2.12).
 
 ## 3. Cerrar la caja
 
@@ -166,7 +166,7 @@ tiene «Cargar gastos», que es siempre «este mes» (R14.7); «Actualizar» y d
 
 **Teclado (computadora), en las seis:** ← → cambian de pestaña; Alt + P y después la letra del período (la primera de su nombre);
 ↑ ↓ recorren las tablas; Enter abre el detalle. «Bajar planilla», a la vista en cada tabla, sin letra, y en su «Otras cosas»
-(00 · R2.14);
+(Zócalo 00 · R2.14);
 «Actualizar», en «Otras cosas» de la pantalla.
 
 ## 7. Negocio → Resumen

@@ -5,7 +5,7 @@
 Se revisó el código de los commits `f912241` (código común y servidor), `33603e9` (el lector) y
 `1b6c0e2` (el catálogo en la aplicación) contra el diseño aprobado ([catalog-barcode.md](catalog-barcode.md),
 § 8) y la revisión de seguridad del diseño ([catalog-barcode-security-review.md](catalog-barcode-security-review.md)),
-con las reglas de [07 · R7](../../chapters/07-catalog/rules.md) y [03 · R9](../../chapters/03-device-link/rules.md).
+con las reglas de [07 · R7](../../chapters/07-catalog/rules.md) y [Zócalo 03 · R9](../../chapters/03-device-link/rules.md).
 
 Se leyó: la ruta `POST /api/catalog/products/:id/barcode` y su regla (`routes/changes.ts`,
 `rules/changes.ts`, `data/changes.ts`), las consultas nuevas (`data/pages.ts`: `withSame`, `discontinued`,
@@ -129,7 +129,7 @@ espejo. Lo que queda es parte de la función, pero conviene tenerlo escrito:
   1 sin arreglar, también lo carga un clic en un acceso de la ficha.
 
 En los dos casos hace falta una acción de la persona en la computadora, el resultado se ve y tiene
-«Deshacer», y la persona es la misma en los dos dispositivos (03 · R6.6): no frena.
+«Deshacer», y la persona es la misma en los dos dispositivos (Zócalo 03 · R6.6): no frena.
 
 **Propuesta:** dejarlo así, escrito en § 8 del diseño como riesgo aceptado, y que el corte por pérdida
 (03) corte el espejo apenas se marca, que es donde se resuelve. Si se quiere un paso más barato acá: que
@@ -158,7 +158,7 @@ y comprueba que no entra. **Costo:** nulo.
 `/administration` (el navegador resuelve los `..`); `pageOf` valida el UUID al leer la dirección, pero
 `navigate` ya fue a otra parte. Esos identificadores llegan del servidor o, por el espejo, de la primera
 página que manda el que lidera (`useMirroredQuery`; el que sigue no la puede mandar). Lo más que consigue
-quien controla el otro dispositivo es mover la pantalla, cosa que el espejo ya le permite (03 · R6.3):
+quien controla el otro dispositivo es mover la pantalla, cosa que el espejo ya le permite (Zócalo 03 · R6.3):
 no agrega nada hoy, pero es un camino que no debería existir.
 
 **Propuesta:** `productId` (UUID) en el esquema de la página para `byCodeId` y `byCodeGone.id`, y que

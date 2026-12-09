@@ -4,7 +4,7 @@
 
 Revisión independiente, como atacante, del código de los commits `ed766db` (T132), `a705c04` (T136),
 `1be9476` y `2b044bc` (07a1), contra las [reglas de 07](../../chapters/07-catalog/rules.md) (sobre todo
-R4), 06 · R3.7 y R11, 01 · R2.9 y R2.10, 15 · R2.2 y R3.1, el diseño de 07 (§ 9) y la
+R4), 06 · R3.7 y Zócalo 06 · R11, Zócalo 01 · R2.9 y R2.10, Zócalo 08 · R2.2 y R3.1, el diseño de 07 (§ 9) y la
 [revisión de seguridad del diseño](catalog-security-review.md). Leí `src/server/modules/catalog/`
 entero, `src/shared/search/`, `src/shared/contracts/catalog.ts`, `src/shared/pricing/sale.ts` y
 `rounding.ts`, `src/shared/audit-log/products.ts`, los permisos nuevos, `administration/routes.ts`,
@@ -40,7 +40,7 @@ contacto. No encontré inyección SQL, rutas sin permiso ni datos personales nue
 **Un punto frena, y lo tiene que decidir Carlos:** Quién hizo qué le muestra a quien tiene «Ver quién
 hizo qué», aunque no tenga «Ver costos», el margen y el precio de cada cambio de margen (y, desde 08,
 el costo de cada producto de cada lista aplicada). Con el margen y el precio sale el costo, que es lo
-que 07 · R4.1 reserva. 05 · R3.2 dice que ese permiso lo ve todo: las dos reglas chocan (punto 1).
+que 07 · R4.1 reserva. Zócalo 05 · R3.2 dice que ese permiso lo ve todo: las dos reglas chocan (punto 1).
 
 **Antes de esto hay un aviso que no es de seguridad:** el commit `2b044bc` dejó vacío el diseño del
 módulo (`docs/technical/modules/catalog.md`, 0 líneas): la § 9 contra la que se revisa ya no está en
@@ -106,7 +106,7 @@ el costo de antes y el de después de cada producto, y `shows: ['costs']` lo mue
 **Qué consigue:** el costo y el margen que 07 · R4.1 reserva a «Ver costos», sin tenerlo. La tarea
 pide que no salgan «en ninguna respuesta»; esta es una respuesta del servidor.
 
-**Por qué decide Carlos:** 05 · R3.2 dice, aprobado, que quien tiene «Ver quién hizo qué» ve todo,
+**Por qué decide Carlos:** Zócalo 05 · R3.2 dice, aprobado, que quien tiene «Ver quién hizo qué» ve todo,
 «también los datos de capítulos que no puede usar (un costo, cuando exista el catálogo)», y que no se
 esconde parte de una acción. Las dos reglas no pueden cumplirse a la vez. Opciones:
 
@@ -278,7 +278,7 @@ Costo: chico en los tres.
 
 **Lo que pasa:** el límite que elige Administración cuenta por un identificador que inventa quien pide.
 Quien prueba desde afuera manda un UUID nuevo en cada pedido y solo lo frena el tope fijo por dirección
-(60 por minuto por forma de entrar). Es lo que decidió 01 · R2.9 y no abre nada: con Google no hay nada
+(60 por minuto por forma de entrar). Es lo que decidió Zócalo 01 · R2.9 y no abre nada: con Google no hay nada
 que adivinar y con la huella, una firma. Dos cosas que quedan:
 
 - **IPv6:** la clave es la dirección entera. Si el servidor se publica también por IPv6, quien tiene un

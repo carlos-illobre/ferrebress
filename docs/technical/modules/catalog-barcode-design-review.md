@@ -154,7 +154,7 @@ definidas.
 ### 1.8 Escenarios que sí están cubiertos
 
 Los cubren las rutas, las tablas y las pruebas que nombra el diseño: E39, E40, E41, E42, E43 (salvo
-1.3 y 11), E44, E46 (salvo 12), E47 (salvo 20), E49, E50, y 03 · E47 a E54 (salvo lo dicho en 1.1 y
+1.3 y 11), E44, E46 (salvo 12), E47 (salvo 20), E49, E50, y Zócalo 03 · E47 a E54 (salvo lo dicho en 1.1 y
 1.6).
 
 ## 2. Performance

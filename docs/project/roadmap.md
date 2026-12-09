@@ -11,7 +11,7 @@ de GitHub no se usan.
 |---|---|---|
 | 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás. Además, la tienda de extensiones (18), conectar una IA (19) y las versiones simplificadas de Usuarios (02), Configuración (04), Administración (06) y «Cómo va el negocio» (14) para el núcleo («El núcleo y las extensiones», abajo) | Aprobado |
 | 2. Diseño gráfico | Las versiones de todas las pantallas, también la entrada; la maqueta final. Pendientes: las pantallas de la tienda de extensiones (18), de conectar una IA (19) y lo que cambia en las versiones simplificadas de 02, 04, 06 y 14 | Versiones aprobadas: Carlos eligió la 1.5, con el logo actual. Las otras (1, 2 y 3) y las propuestas de logo quedan en `docs/design/mockups/` como consulta. La maqueta final es la 1.5, en su carpeta (`docs/design/mockups/v15/`). En curso: 2b, su revisión pantalla por pantalla contra las reglas, corregida ahí mismo y anotada en su `changes.md` |
-| 2c. Separar Zócalo | Lo genérico pasa a Zócalo, la plataforma (ADR-025): sus capítulos, reescritos sin palabras de ferretería, el lenguaje visual y las piezas de pantalla; Ferrebress queda con lo suyo. Va antes de seguir programando | En curso |
+| 2c. Separar Zócalo | Lo genérico pasa a Zócalo, la plataforma (ADR-025): sus capítulos, reescritos sin palabras de ferretería, el lenguaje visual y las piezas de pantalla; Ferrebress queda con lo suyo. Va antes de seguir programando. Las tareas, en «Separar Zócalo», abajo | En curso: la documentación, hecha (T146); falta el kit visual y las maquetas genéricas (T147), los diseños técnicos (T148), el código (T149) y publicar el paquete (T150) |
 | 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas. Los diseños de los módulos ya hechos pasan de las maquetas viejas a la 1.5 | Pendiente |
 | 4. Construcción | Las entregas, en el orden que fije Carlos. La primera es el núcleo, con la tienda de extensiones; después, las extensiones. La interfaz nueva de lo que ya está hecho | Pendiente |
 | 5. Manual y despliegue | El manual de toda la aplicación y las instrucciones de despliegue | Pendiente |
@@ -52,6 +52,12 @@ El mismo nombre se usa en el capítulo (`docs/chapters/NN-<module>/`), en el dis
 | 17 | `processes` | Los procesos del negocio, dibujados | Muy importante, pero puede ir al final | 02b | Libre |
 | 18 | `extension-store` | La tienda de extensiones: ver las extensiones, instalarlas y desinstalarlas en esta ferretería; cada una preparada para tener un precio, hoy todas gratis | Es del núcleo: sin ella no se suma ninguna extensión | 02b, 06a | Libre: reglas aprobadas; falta su maqueta (etapa 2) |
 | 19 | `mcp` | Conectar una IA: una IA de afuera se conecta a Ferrebress por MCP y usa sus funciones como la persona que la conectó, primero solo para leer | Se analiza y se diseña ahora; se construye después del núcleo, como extensión | 18, 02b, 05 | Libre: reglas aprobadas; falta su maqueta (etapa 2) |
+
+**Los capítulos de 00 a 06, 12, 15, 17, 18 y 19 están en Zócalo** (en Zócalo, 00 a 06, 09, 08, 12, 07 y
+11; la IA de 06, 08 y 18, en su capítulo 10); Ferrebress guarda de cada uno, con su número, lo que pone
+la ferretería, y 04 y 12 no tienen nada propio, así que no tienen capítulo acá. Su módulo sigue en
+este plan, con su estado, mientras su código viva en Ferrebress (T149); el plan de Zócalo lleva el
+mismo estado desde su lado ([plan de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/project/roadmap.md)).
 
 Se pueden hacer a la vez dos módulos cuando ninguno depende del otro, ni directa ni
 indirectamente, y los dos tienen terminados los módulos de los que dependen. Por ejemplo, con 01 cerrado,
@@ -194,8 +200,8 @@ paralelo»).
   Administración (constitución, XIII): por ejemplo, las 24 horas sin conexión (15) y los topes de
   entradas (01). Primero, la lista completa para que Carlos la vea; cada uno es un cambio de regla
   en su capítulo.
-- [x] T133 [agente] El avance a la vista pasado 1 segundo, en toda la aplicación (00 · R7.3), también
-  en la entrada con Google (01 · R2.1) y con las animaciones apagadas (04 · E14).
+- [x] T133 [agente] El avance a la vista pasado 1 segundo, en toda la aplicación (Zócalo 00 · R7.3), también
+  en la entrada con Google (Zócalo 01 · R2.1) y con las animaciones apagadas (Zócalo 04 · E14).
 - [x] T134 [agente] **Antes de programar 08a.** Que la interfaz se pueda rehacer entera sin tocar nada más: en la aplicación, lo
   gráfico (las pantallas, sus estilos, las piezas de `ui/` y los tokens) queda separado de todo lo
   demás (las reglas, los datos, la sesión, sin conexión, el espejo, el teclado), que se usa sin
@@ -209,7 +215,7 @@ paralelo»).
 - [x] T136 [agente] El redondeo nuevo (06 · R3.2 y R3.6, 00 · R8.2): los pasos de $ 0,05 a
   $ 10.000 con un 1 o un 5, «sin redondeo» como un centavo y los precios con los decimales del
   paso. Hoy la lista es la vieja. Con 07a, que es donde se ven los precios.
-- [ ] T137 [carlos] Las reglas de navegación con el teclado (00 · R2.1 a R2.7), iguales para toda
+- [ ] T137 [carlos] Las reglas de navegación con el teclado (Zócalo 00 · R2.1 a R2.7), iguales para toda
   la aplicación: Carlos las va pasando a medida que usa la aplicación, hasta llegar al juego que le
   sirve. Cada una es un cambio de regla en 00 y un archivo de `keyboard/navigation/rules/`. Con
   ellas, la navegación pasa a trabajar sobre los roles de accesibilidad (ADR-019) en vez de las
@@ -238,6 +244,28 @@ paralelo»).
   hoy no se puede descifrar mañana. El de pruebas lo hace (Caddy 2.11.4 con Go 1.26.3, sin nada que
   lo apague; Chrome muestra TLS 1.3 con X25519MLKEM768). Producción, cuando nazca en la tercera
   etapa, va en la misma máquina y detrás del mismo proxy (ADR-014): lo hereda.
+
+## Separar Zócalo (etapa 2c)
+
+Lo genérico pasa a Zócalo (ADR-025); el plan de Zócalo tiene las mismas tareas desde su lado.
+
+- [x] T146 [agente] La documentación: los capítulos genéricos (00 a 06, 12, 15, 17, 18 y 19, y la IA
+  de 06, 08 y 18) pasaron a Zócalo reescritos sin palabras de ferretería, con la constitución, el
+  glosario, la arquitectura, los ADR 001 a 020, la instalación y las extensiones (ADR-024) y el
+  lenguaje visual. Acá quedan, con su número, lo que pone la ferretería y las referencias «Zócalo NN ·
+  Rx»; los ADR genéricos apuntan al de Zócalo.
+- [ ] T147 [agente] Mudar a Zócalo el kit visual y las maquetas genéricas de `docs/design/` (el kit de
+  la 1.5, sus muestrarios, sus notas y las maquetas de las pantallas de los capítulos de Zócalo); acá
+  quedan el logo, la escena de la entrada, los colores de los medios de pago y las maquetas de la
+  ferretería. Después de que termine el diseñador que hoy trabaja en esa carpeta.
+- [ ] T148 [agente] Mudar a Zócalo los diseños técnicos de los módulos genéricos
+  (`docs/technical/modules/`, con sus revisiones), lo genérico de `mobile-data.md` y la revisión de
+  la separación de la vista. Con la etapa 3.
+- [ ] T149 [agente] Mudar el código a Zócalo (etapa 3): la plataforma, las piezas de la vista, los
+  módulos de sus capítulos, `packages/` y los controles; Ferrebress pasa a usar el paquete sin cambiar
+  lo que hace. Depende de T150.
+- [ ] T150 [carlos] Dónde se publica el paquete de Zócalo y cómo se prueba un cambio en Zócalo y en
+  Ferrebress a la vez (ADR-025).
 
 ## Tareas futuras
 
@@ -298,7 +326,7 @@ No se construyen ahora; el diseño no les cierra la puerta.
   solo cuando la persona abre o deja la aplicación (el servidor sabe quién la tiene abierta). Fuera
   de esta versión.
 
-- [x] T118 [agente] La auditoría que se actualiza sola (05 · R4.6, R4.12; 03 · R4.5): «Actualizar
+- [x] T118 [agente] La auditoría que se actualiza sola (Zócalo 05 · R4.6, R4.12; Zócalo 03 · R4.5): «Actualizar
   solo», «3 nuevas», la marca de lo que entra y los medidores de lo que manda el servidor por los
   canales. Carlos la probó y anda; los detalles gráficos de la pantalla quedan para T128.
 - [ ] T119 [carlos] Avisarle al celular vinculado con la aplicación cerrada (03). Fuera de esta versión.
@@ -315,6 +343,6 @@ No se construyen ahora; el diseño no les cierra la puerta.
   afectado con su índice; falta la pantalla y su consulta, que se diseñan con un producto real.
 - [ ] T116 [carlos] Cuánto se guarda la auditoría (05, con T107): entera, 5 años; lo más viejo se
   archiva fuera de la base.
-- [ ] T111 [carlos] Probar en el ambiente de pruebas que la sesión vence (01 · R3.1, R3.5). Ya
+- [ ] T111 [carlos] Probar en el ambiente de pruebas que la sesión vence (Zócalo 01 · R3.1, R3.5). Ya
   probado: vence a los 60 minutos sin usarla. Falta: que vence a las 8 horas desde que se entró, y
   que al volver a entrar se sigue donde se estaba.

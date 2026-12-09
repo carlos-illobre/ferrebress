@@ -30,7 +30,7 @@ Gravedad:
 | 1.5 | E25, E26, E28 y E28b no tienen prueba; lo de R3.6 al volver la conexión no está hecho | Frena |
 | 1.6 | Escenarios del 00 sin una prueba que los nombre | Frena |
 | 1.7 | Una prueba afirma lo contrario de R10.1/E51: sin conexión al abrir, sin marco de pruebas (y el menú queda vacío) | Frena |
-| 1.8 | «Algo salió mal» lleva el nombre de la persona y nada usa `data-private` (00 · R9.4, E54) | Frena |
+| 1.8 | «Algo salió mal» lleva el nombre de la persona y nada usa `data-private` (00 · R9.4, Zócalo 00 · E54) | Frena |
 | 1.9 | La sesión vencida por la cookie dice «Tu sesión se cerró desde otro dispositivo» (R3.5) | Mejora importante |
 | 1.10 | La cámara deja de leer después de un QR que no es de Ferrebress | Mejora importante |
 | 1.11 | E39 cambió y el código no lo tiene | Pendiente de la maqueta |
@@ -103,7 +103,7 @@ Gravedad:
 - **Dónde:** `src/app/platform/api.ts:63` (`await response.json()` sin atrapar),
   `src/app/App.tsx:42-50` y `:76`.
 - **Qué dicen los documentos:** constitución IV («El mostrador no para»), R3.6 (sin servidor se sigue
-  con lo que había), 00 · R9.1 («Algo salió mal» con qué hacer **para seguir**).
+  con lo que había), Zócalo 00 · R9.1 («Algo salió mal» con qué hacer **para seguir**).
 - **Qué hace el código:** cualquier respuesta que no es JSON (el 502 de Caddy mientras el servidor
   se reinicia en cada despliegue, una página de error del proxy de la máquina) tira una excepción.
   Si pasa en `/api/start`, `boot()` se rechaza, `start` nunca se carga y `App` muestra solo los
@@ -139,7 +139,7 @@ Gravedad:
 
 - **Dónde:** `src/app/App.tsx:35-40` (`unknown` con `environment: 'production'`),
   `src/app/App.test.tsx:63-69`.
-- **Qué dicen los documentos:** 00 · R10.1 y E51: en el ambiente de pruebas, **toda** pantalla tiene el
+- **Qué dicen los documentos:** Zócalo 00 · R10.1 y E51: en el ambiente de pruebas, **toda** pantalla tiene el
   marco magenta. R1.3: en pruebas se ve lo que todavía no existe, con «Pronto».
 - **Qué hace el código:** si `/api/start` no contesta, la aplicación supone producción: no hay marco
   magenta y, como en producción solo se ve lo que existe, el menú queda sin ninguna parte. La prueba
@@ -152,7 +152,7 @@ Gravedad:
 - **Dónde:** `src/app/modules/frame/notices/crash.ts:23-38` (los pasos usan el `aria-label`),
   `src/app/modules/frame/screens/Phone/Phone.tsx:22`, `Side/SideFooter.tsx:66`; ningún componente
   usa `data-private`.
-- **Qué dicen los documentos:** 00 · R9.4 y E54: sin datos de clientes ni la sesión de la persona.
+- **Qué dicen los documentos:** 00 · R9.4 y Zócalo 00 · E54: sin datos de clientes ni la sesión de la persona.
   Diseño § 10: «las piezas que muestran datos personales llevan la marca `data-private`, y la captura
   las tapa».
 - **Qué hace el código:** la captura filtra `data-private`, pero ninguna pieza la lleva: el nombre, el
@@ -335,7 +335,7 @@ pedido pasa (`Number(undefined) < 1` es falso); lo comprobé con `abc` y sin cab
 `deploy/Caddyfile`: `@fresh path /index.html …` pone `Cache-Control: no-cache`, pero la página se pide
 como `/` o `/link`, y `header` corre antes que `try_files` (orden de directivas de Caddy), así que esas
 direcciones no lo llevan. Sin esa cabecera, el navegador puede guardar la página por su cuenta y
-recargar trae la vieja, en contra de 00 · R5.2 y del diseño (§ 10: «Caddy sirve la página … sin que el
+recargar trae la vieja, en contra de Zócalo 00 · R5.2 y del diseño (§ 10: «Caddy sirve la página … sin que el
 navegador los guarde»). `tests/e2e/headers.spec.ts` no mira `Cache-Control`. No lo pude comprobar
 corriendo Caddy.
 
@@ -433,7 +433,7 @@ de dispositivo), falta escribirlo.
 ### 9.3 Google sin tecla ni marca — Mejora
 
 La maqueta tiene «Continuar con Google» con `data-mark` y Alt G (`sign-in/adapted/index.html:86-88`) y
-00 · R2.8 pide una tecla para todo botón. En el código, el botón vive en un marco de otra página (la
+Zócalo 00 · R2.8 pide una tecla para todo botón. En el código, el botón vive en un marco de otra página (la
 excepción de la política de contenido) y no tiene tecla ni lo recorren las flechas. Puede ser una
 excepción razonable, pero no está escrita en ningún documento.
 

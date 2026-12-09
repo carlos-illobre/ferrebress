@@ -7,10 +7,10 @@ en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
-- **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio, su
-  hora y «Reintentar», R1.5), sin permiso (02 · R7.7) y vacía (su título y la acción; la explicación en «?», 00 · R3.6).
+- **Los estados de siempre:** cargando (Zócalo 00 · R7), sin conexión (gris con lo último que se vio, su
+  hora y «Reintentar», R1.5), sin permiso (Zócalo 02 · R7.7) y vacía (su título y la acción; la explicación en «?», Zócalo 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.6).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso
   (R1.3). Mirar no pide permiso (R1.2).
@@ -28,7 +28,7 @@ La lista de los productos con cuánto hay de cada uno (R3.6).
   apartados» y «Dados de baja con stock» (R3.7). Se combinan; tocar uno de nuevo lo saca. Aparte,
   el filtro por sector, con «Sin sector» (16 · R3.4).
 - Un buscador, que filtra mientras se escribe con las reglas de la búsqueda del catálogo, y
-  «Escanear» (03 · R9).
+  «Escanear» (Zócalo 03 · R9).
 - Los productos, agrupados por sector, en el orden en que se recorre el depósito, y dentro de cada
   sector en orden alfabético; los «Sin sector», al final (R3.6). Cada uno con su descripción, su marca, su código, su foto en
   miniatura si tiene, su cantidad con la unidad o «sin contar» (con cuánto entró y desde cuándo,

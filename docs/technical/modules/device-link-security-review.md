@@ -198,7 +198,7 @@ gastar nada.
 **Dónde.** § 7: «Sin sesión, el módulo no corre: el vínculo está dormido». Pero en la tabla de
 transiciones (§ 7.1) no hay ningún evento para «la sesión de este dispositivo se cerró»: `peerGone`
 habla del otro y `ended` del vínculo. La aplicación muestra la entrada **encima de lo que había**
-cuando la sesión vence (01 · R3.4; `sign-in/session.ts:42` a `:44`: si entra otra persona se descarta
+cuando la sesión vence (Zócalo 01 · R3.4; `sign-in/session.ts:42` a `:44`: si entra otra persona se descarta
 lo que había a medio hacer, pero sin recargar la página).
 
 **Ataque, sobre la computadora compartida (E11).**
@@ -661,4 +661,4 @@ Punto por punto, en el [diseño](device-link.md) corregido (paso 5).
 - **El STUN de Google:** Carlos eligió no usarlo.
 
 Carlos aceptó las seis decisiones de § 22 como estaban recomendadas y aprobó el diseño; quedaron en
-las reglas del capítulo 03 (y en 01 · R3.3) y en `mobile-data.md`.
+las reglas del capítulo 03 (y en Zócalo 01 · R3.3) y en `mobile-data.md`.

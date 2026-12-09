@@ -35,7 +35,7 @@ tiempos de la auditoría, que no es de este módulo). También `queries.test.ts`
 | 9 | Quien sube guarda el original como «la grande» en memoria: rompe el tope de 7 MB y pierde direcciones `blob:` | Mejora |
 | 10 | Una imagen que falló no se vuelve a pedir: el lugar queda vacío para siempre | Mejora |
 | 11 | Lo que no se guardó queda dicho en ese producto hasta la próxima foto | Mejora (regla inventada) |
-| 12 | Pruebas que no comprueban lo que nombran, y escenarios a medias (E63, E70, R8.1, R8.9, R12.4, 06 · E60, E57 en la aplicación) | Mejora |
+| 12 | Pruebas que no comprueban lo que nombran, y escenarios a medias (E63, E70, R8.1, R8.9, R12.4, 06 · E60, Zócalo 06 · E57 en la aplicación) | Mejora |
 | 13 | Una carrera chica entre la limpieza y una subida de la misma imagen | Mejora (menor) |
 | 14 | Decisiones en las vistas | Mejora |
 | 15 | Comentarios de cabecera que quedaron atrás | Mejora |
@@ -157,7 +157,7 @@ Los comentarios de los archivos nuevos dicen de qué se encargan y por qué, y s
 - **Dónde:** `src/app/modules/catalog/products/use-sheet.ts:53-70` (`useShared`).
 - **Qué dicen los documentos:** el diseño, § 5: se espeja «el último producto cambiado desde este
   dispositivo», y «los renglones propios se distinguen de los que llegan para no volver a aplicarlos».
-  03 · R6.3: al conectarse, cada dispositivo manda la foto de todo lo vivo.
+  Zócalo 03 · R6.3: al conectarse, cada dispositivo manda la foto de todo lo vivo.
 - **Qué hace el código:** `catalog.changed` es un valor espejado como lo buscado o el filtro: queda
   vivo con el último renglón cambiado, aunque sea de hace horas. Cuando el otro dispositivo se vuelve a
   conectar, le llega con la foto del espejo; como no está en su `WeakSet` de propios, lo pone en su

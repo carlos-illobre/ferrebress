@@ -1,7 +1,7 @@
 # Revisión del código · 04 · Configuración del dispositivo (`device-settings`), etapa a
 
 Revisión del paso 7 sobre los commits `3a847c5` a `c88c60e`, contra el
-[capítulo 04](../../chapters/04-device-settings/rules.md) (y 00 · R8.5, 03 · R6.2, 15 · R1), las
+[capítulo 04 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/04-device-settings/rules.md) (y Zócalo 00 · R8.5, 03 · R6.2, Zócalo 08 · R1), las
 maquetas aprobadas (`device-settings-a/final/` y `device-settings-install/final/`), el
 [diseño](device-settings.md) y sus dos revisiones. No cambia el código.
 
@@ -214,7 +214,7 @@ Cada punto del § 7 del diseño:
 - El aviso tarda 1 s en aparecer (`settings.ts:9`, `offerAfterMs`). Ninguna regla lo pide; el diseño
   lo nombra (§ 5). Está bien, pero falta escribirlo en el diseño con su valor.
 - **Configuración pasó a ser la primera opción** para quien no tiene Usuarios (`permissions.test.tsx`:
-  «Te llevo a Configuración»). Es lo que dice 00 · R1.4 (la primera opción que existe), no una regla
+  «Te llevo a Configuración»). Es lo que dice Zócalo 00 · R1.4 (la primera opción que existe), no una regla
   nueva. Pero quien no es Administrador abre ahora la aplicación en Configuración: conviene que
   Carlos lo sepa.
 - Ninguna otra.
@@ -252,7 +252,7 @@ Cada punto del § 7 del diseño:
   dicen que «Volver a como viene» deja el formato en «Como el sistema». R3.4 (línea 71) dice que esa
   opción no existe. El código deja «24 horas». Hay que corregir R1.11 y E33.
 - **8.3 (Mejora).** Las horas pasaron de «9:05» a «09:05» en 24 horas (`es-AR` con `h23` escribe dos
-  cifras): `sign-in/offline/when.ts`, la tarjeta de Usuarios y el detalle del vínculo. 15 · R2.1
+  cifras): `sign-in/offline/when.ts`, la tarjeta de Usuarios y el detalle del vínculo. Zócalo 08 · R2.1
   (`15-offline/rules.md:36`) sigue con el ejemplo «el martes 9:40». O se cambia el ejemplo, o se pide
   la hora con una cifra.
 - **8.4 (Mejora).** `tests/screens/playwright.config.ts:24` saca todas las capturas con «reducir
