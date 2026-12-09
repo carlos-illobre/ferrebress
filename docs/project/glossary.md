@@ -223,6 +223,8 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Lo mío | Lo de la persona de la sesión en Configuración: sus dispositivos, sesiones y huellas, sin permiso | `mine`; en la API, `/api/me` |
 | Clave del dispositivo | El identificador opaco con que la aplicación nombra a otro dispositivo propio para cortarlo: el de su huella o el de su sesión, nunca el del dispositivo | `deviceKey` (`key`) |
 | Recibo | Lo que queda en Configuración después de cortar: qué se cortó, hasta «Listo» | `receipt` |
+| Modo (claro / oscuro) | Cómo se ve la aplicación, de día o de noche; se cambia con el botón de sol y luna y queda en el dispositivo | `theme` (`light`, `dark`) |
+| Colores / paleta | El juego de colores de la aplicación, que se elige en Configuración y queda en el dispositivo: Lavanda, Arcilla, Acero o Bosque | `palette` (`lavender`, `clay`, `steel`, `forest`) |
 
 ## Usuarios y acceso
 
