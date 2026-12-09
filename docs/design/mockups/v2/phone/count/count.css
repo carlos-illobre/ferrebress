@@ -1,0 +1,43 @@
+/* Versión 2 · El conteo en el celular */
+[hidden] { display: none !important; }
+.p-body > * { flex: none; }
+.pc-head { background: var(--brand-30); color: #fff; border-radius: var(--r-xl); padding: 14px 16px; display: grid; gap: 8px; }
+.pc-sec { display: flex; gap: 6px; align-items: center; font-weight: 600; color: #BFDDF8; font-size: 14px; }
+.pc-prog { display: flex; align-items: center; gap: 8px; }
+.pc-prog b { font-size: 32px; line-height: 36px; }
+.pc-prog > span:not(.progress):not(.pc-who) { color: #BFDDF8; font-size: 15px; }
+.pc-prog .progress { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,.2); }
+.pc-prog .progress > i { background: #fff; }
+.pc-who { display: inline-flex; }
+.pc-who .avatar + .avatar { margin-left: -6px; box-shadow: 0 0 0 2px var(--brand-30); }
+.pc-review { width: 100%; }
+.pc-row { width: 100%; border: 0; border-bottom: 1px solid var(--stroke-3); background: #fff; text-align: left; font: inherit; color: inherit; }
+.pc-row:last-child { border-bottom: 0; }
+.pc-row .t2 { display: inline-flex; gap: 4px; align-items: center; }
+.pc-q { display: grid; justify-items: end; }
+.pc-q b { font-size: 17px; }
+.pc-chev { color: var(--fg-4, #707070); }
+.pc-fi { color: var(--warn); width: 24px; height: 24px; }
+.pc-dock { display: flex; gap: 10px; }
+.pc-find { flex: 1 1 0; min-width: 0; width: auto; }
+.pc-find input { min-width: 0; width: 100%; }
+.pc-scan { flex: none; padding: 0 16px; width: auto; }
+.pc-e-p { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 400; }
+.pc-e-p .grow { display: grid; min-width: 0; }
+.pc-e-p b { font-size: 15px; line-height: 20px; }
+.pc-other { display: flex; gap: 10px; padding: 12px; border-radius: var(--r-l); background: var(--warn-bg); border: 1px solid var(--warn-stroke); margin-bottom: 12px; }
+.pc-other > .ic { color: var(--warn); flex: none; }
+.pc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pc-al { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+.pc-seg { display: flex; padding: 4px; gap: 4px; border-radius: var(--r-pill); background: var(--stroke-3); margin-bottom: 12px; }
+.pc-seg button { flex: 1; height: 40px; border: 0; border-radius: var(--r-pill); background: transparent; font: inherit; font-weight: 600; display: inline-flex; gap: 6px; align-items: center; justify-content: center; color: var(--fg-2); }
+.pc-seg button[aria-checked="true"] { background: #fff; color: var(--brand-80); box-shadow: var(--sh-2); }
+.pc-qty { display: grid; grid-template-columns: 56px 1fr 56px; gap: 10px; align-items: center; }
+.pc-step { height: 56px; border-radius: var(--r-l); border: 1px solid var(--stroke-1); background: #fff; display: grid; place-items: center; color: var(--brand-80); }
+.pc-in { height: 56px; min-width: 0; }
+.pc-in input { min-width: 0; width: 100%; }
+.pc-in input { font-size: 28px; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.pc-in .unit { color: var(--fg-3); }
+.input.bad { box-shadow: inset 0 -2px 0 var(--bad); border-color: var(--bad-stroke); }
+.pc-err { margin-top: 6px; justify-content: center; }
+.pc-ok { width: 100%; margin-top: 14px; height: 52px; font-size: 17px; }

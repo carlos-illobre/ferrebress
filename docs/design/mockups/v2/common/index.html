@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es" data-device="desktop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El kit · Ferrebress · Versión 2</title>
+<link rel="stylesheet" href="v2.css">
+<link rel="stylesheet" href="desktop.css">
+<link rel="stylesheet" href="phone.css">
+<style>
+  /* Esta página no es una pantalla de la aplicación: es el catálogo de las piezas. */
+  html, body { height: auto; }
+  body { overflow: auto; font-size: 14px; line-height: 20px; background: var(--canvas); }
+  .kit-top { background: var(--frame); color: #fff; padding: 28px 48px 24px; display: flex; gap: 20px; align-items: center; }
+  .kit-top img { width: 48px; height: 48px; }
+  .kit-top h1 { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; }
+  .kit-top p { color: var(--frame-fg-2); max-width: 90ch; }
+  .kit-toc { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 48px; background: #fff; box-shadow: var(--sh-2); position: sticky; top: 0; z-index: 30; }
+  .kit-toc a { padding: 4px 12px; border-radius: var(--r-pill); color: var(--fg-2); text-decoration: none; font-weight: 600; font-size: 13px; }
+  .kit-toc a:hover { background: var(--surface-hover); color: var(--fg-1); }
+  main.kit { padding: 24px 48px 80px; display: grid; gap: 28px; max-width: 1320px; }
+  .kit h2.sec { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.015em; display: flex; gap: 10px; align-items: center; }
+  .kit h2.sec + p { color: var(--fg-3); max-width: 100ch; margin-top: 2px; }
+  .kit h3.sub { font-size: 14px; font-weight: 700; color: var(--fg-2); text-transform: uppercase; letter-spacing: .05em; margin: 18px 0 8px; }
+  .panel { background: #fff; border-radius: var(--r-xl, 12px); box-shadow: var(--sh-4); padding: 20px 24px; }
+  .row-demo { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .state { display: grid; gap: 8px; justify-items: start; }
+  .state > small { font-size: 12px; color: var(--fg-3); font-weight: 600; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .sw div { border-radius: var(--r-l); overflow: hidden; box-shadow: var(--sh-2); background: #fff; }
+  .sw i { display: block; height: 54px; }
+  .sw span { display: grid; padding: 6px 10px; font-size: 12px; line-height: 16px; }
+  .sw b { font-size: 13px; }
+  .type-row { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--stroke-3); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .navbox { width: 232px; background: var(--frame); border-radius: var(--r-l); padding: 8px; display: grid; gap: 2px; }
+  .navbox .nav { display: contents; }
+  .tabdemo { width: 100%; display: flex; }
+  .tabdemo.narrow { width: 640px; border: 1px dashed var(--stroke-1); padding: 8px; border-radius: var(--r-l); background: var(--canvas); }
+  .tab.demo-hover { background: var(--surface-hover); color: var(--fg-1); }
+  .tab.demo-hover .ic { color: var(--brand-80); }
+  .p-tabs.demo { width: 358px; padding: 8px 0; }
+  .phonebox { width: 390px; border-radius: 28px; overflow: hidden; box-shadow: var(--sh-16); background: #fff; border: 1px solid var(--stroke-2); }
+  .phonebox .p-head { padding-bottom: 0; }
+  .phonebox .p-nav { position: relative; }
+  .frames { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+  .frames iframe { border: 0; border-radius: 12px; box-shadow: var(--sh-16); background: #fff; }
+  .note { font-size: 13px; color: var(--fg-3); }
+  .links a { color: var(--brand-80); font-weight: 600; }
+  .np-box { min-height: 300px; display: flex; border: 1px dashed var(--stroke-1); border-radius: var(--r-l); background: var(--canvas); }
+  .toasts { left: 50%; right: auto; bottom: 24px; transform: translateX(-50%); min-width: 360px; }
+  .dialog { width: 480px; }
+  .topdemo { position: relative; background: var(--frame); border-radius: var(--r-l); display: flex; gap: 8px; padding: 8px 12px; align-items: center; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script>window.FB2_READY = ["sale", "charge", "send-invoice", "products", "overview", "count"];</script>
+<script src="kit.js"></script>
+<script src="showcase.js"></script>
+</body>
+</html>

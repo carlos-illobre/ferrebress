@@ -1,0 +1,115 @@
+/* Versión 2 · El marco de la computadora (1366 × 768).
+   Un marco en «L» azul noche: la barra de arriba (la marca, el vínculo, la conexión, «Avisar» y la persona) y,
+   pegado a ella, el menú de la izquierda con las seis partes. Adentro, sobre el gris claro, la pantalla:
+   su encabezado (ícono, título y para qué sirve, con sus acciones a la derecha), las pestañas en pastillas y el
+   trabajo en tarjetas blancas. */
+
+:root { --nav-w: 232px; --nav-w-min: 56px; --top-h: 48px; --frame: #0D2B4E; --frame-2: #123A66; --frame-fg: rgba(255,255,255,.86); --frame-fg-2: rgba(255,255,255,.64); }
+
+#app { display: grid; grid-template-columns: var(--nav-w) 1fr; grid-template-rows: var(--top-h) 1fr; height: 100vh; width: 100vw; }
+body.nav-min #app { grid-template-columns: var(--nav-w-min) 1fr; }
+
+/* ---------------- La barra de arriba ---------------- */
+.topbar { grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 4px; background: var(--frame); color: #fff; position: relative; z-index: 20; }
+.topbar .tb-btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px; border-radius: var(--r-s); border: 0; background: transparent; color: var(--frame-fg); font-weight: 600; font-size: 13px; position: relative; }
+.topbar .tb-btn:hover { background: rgba(255,255,255,.1); color: #fff; }
+.topbar .tb-btn.icon { width: 40px; padding: 0; justify-content: center; }
+.brandmark { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 6px; height: 100%; color: #fff; font-weight: 700; font-size: 16px; letter-spacing: -.01em; }
+.brandmark img { width: 26px; height: 26px; }
+.brandmark .env { font-weight: 400; color: var(--frame-fg-2); font-size: 13px; padding-left: 12px; margin-left: 2px; border-left: 1px solid rgba(255,255,255,.2); }
+.topbar .spacer { flex: 1; }
+.tb-chip { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px 0 10px; border-radius: var(--r-pill); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+  color: #fff; font-size: 13px; font-weight: 600; position: relative; }
+.tb-chip:hover { background: rgba(255,255,255,.16); }
+.tb-chip .ic { width: 18px; height: 18px; color: var(--frame-fg); }
+.tb-chip .sub { font-weight: 400; color: var(--frame-fg-2); }
+.tb-chip .dot { box-shadow: 0 0 0 2px rgba(255,255,255,.15); }
+.tb-chip.red { background: #C50F1F; border-color: #E37D80; }
+.tb-chip.red .sub { color: #FDE7E9; }
+.tb-person { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px 0 4px; border-radius: var(--r-pill); border: 0; background: transparent; color: #fff; text-align: left; }
+.tb-person:hover { background: rgba(255,255,255,.1); }
+.tb-person .who { display: grid; line-height: 16px; }
+.tb-person .who b { font-size: 13px; } .tb-person .who span { font-size: 12px; color: var(--frame-fg-2); }
+.tb-person .avatar { background: #FFD6A5; color: #6A3A00; }
+.tb-div { width: 1px; height: 24px; background: rgba(255,255,255,.18); margin: 0 6px; }
+
+/* ---------------- El menú (las seis partes, 00 · R1.1) ---------------- */
+.nav { grid-row: 2; background: var(--frame); color: var(--frame-fg); display: flex; flex-direction: column; padding: 8px 8px 12px; gap: 2px; overflow: hidden; position: relative; z-index: 10; }
+.nav .nav-it { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 12px; border-radius: var(--r-m); border: 0; background: transparent; color: var(--frame-fg);
+  font-size: 14px; font-weight: 600; text-align: left; position: relative; white-space: nowrap; }
+.nav .nav-it .ic { width: 22px; height: 22px; color: var(--frame-fg-2); }
+.nav .nav-it .lbl { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.nav .nav-it:hover { background: rgba(255,255,255,.08); color: #fff; }
+.nav .nav-it:hover .ic { color: #fff; }
+.nav .nav-it[aria-current="page"] { background: #fff; color: var(--brand-30); box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.nav .nav-it[aria-current="page"] .ic { color: var(--brand-80); }
+.nav .nav-it .count { background: #479EF5; color: #061427; }
+.nav .nav-it .count.bad { background: #FF8A94; color: #3B0509; }
+.nav .nav-it[aria-current="page"] .count { background: var(--brand-80); color: #fff; }
+.nav .nav-it .keytip { right: 8px; left: auto; top: 13px; background: #fff; color: var(--brand-30); }
+.nav .nav-it.is-marked { outline: 2px solid #fff; outline-offset: 0; box-shadow: none; }
+.nav .nav-it[aria-current="page"].is-marked { outline: 2px solid #9CCBF5; outline-offset: 2px; }
+.nav .nav-sep { height: 1px; background: rgba(255,255,255,.12); margin: 8px 6px; }
+.nav .nav-foot { margin-top: auto; display: grid; gap: 2px; }
+.nav .nav-foot .nav-it { height: 36px; font-weight: 400; font-size: 13px; color: var(--frame-fg-2); }
+body.nav-min .nav .lbl, body.nav-min .nav .count, body.nav-min .nav .nav-foot .hint-k { display: none; }
+body.nav-min .nav .nav-it { justify-content: center; padding: 0; }
+body.nav-min .nav .nav-it .count-dot { display: block; }
+.nav .count-dot { display: none; position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #479EF5; box-shadow: 0 0 0 2px var(--frame); }
+.navtip { position: fixed; z-index: 600; background: #242424; color: #fff; padding: 6px 10px; border-radius: var(--r-s); font-size: 13px; font-weight: 600; pointer-events: none; box-shadow: var(--sh-8);
+  animation: fade-in var(--t-fast); }
+
+/* ---------------- La pantalla ---------------- */
+.main { grid-row: 2; grid-column: 2; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--canvas); position: relative; border-top-left-radius: 12px; overflow: hidden; }
+.frame-notices { display: grid; gap: 8px; padding: 12px 24px 0; }
+.frame-notices:empty { display: none; }
+.page-head { display: flex; align-items: center; gap: 14px; padding: 16px 24px 10px; min-height: 68px; }
+.page-head .ph-icon { width: 40px; height: 40px; border-radius: var(--r-l); display: grid; place-items: center; background: #fff; color: var(--brand-80); box-shadow: var(--sh-2); flex: none; }
+.page-head .ph-icon .ic { width: 24px; height: 24px; }
+.page-head .ph-t { min-width: 0; flex: 1; }
+.page-head h1 { font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.015em; display: flex; align-items: center; gap: 10px; }
+.page-head .ph-sub { color: var(--fg-3); font-size: 13px; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.page-head .ph-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.tabbar { display: flex; align-items: center; gap: 8px; padding: 0 24px 12px; min-height: 44px; }
+.tabbar .tabs { flex: 1; min-width: 0; }
+.tabbar .tabs-aside { display: flex; align-items: center; gap: 8px; color: var(--fg-3); font-size: 13px; flex: none; }
+.page { flex: 1; min-height: 0; padding: 0 24px 20px; display: flex; flex-direction: column; gap: 16px; overflow: auto; }
+.page.noscroll { overflow: hidden; }
+
+/* Botones de la pantalla y su «…» (00 · R2.14) */
+.dots-btn { width: 32px; height: 32px; display: inline-grid; place-items: center; border-radius: var(--r-s); border: 1px solid transparent; background: transparent; color: var(--fg-2); position: relative; }
+.dots-btn:hover { background: var(--surface-hover); }
+.dots-btn.boxed { border-color: var(--stroke-1); background: #fff; }
+
+/* Las letras fijas sobre los botones */
+[data-key] { position: relative; }
+.keytip.on-btn { top: -9px; right: -6px; }
+
+/* ---------------- Las listas y las tablas ---------------- */
+.grid-h, .row { display: grid; align-items: center; column-gap: 12px; padding: 0 16px; }
+.grid-h { height: 36px; font-size: 12px; font-weight: 600; color: var(--fg-3); border-bottom: 1px solid var(--stroke-2); }
+.row { min-height: 52px; border-bottom: 1px solid var(--stroke-3); background: #fff; position: relative; }
+.row:hover { background: var(--surface-2); }
+.row.sel { background: var(--brand-160); }
+.row.sel::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--brand-80); }
+.r { text-align: right; justify-self: end; }
+
+/* ---------------- Las hojas: en la computadora, un panel que entra por la derecha ---------------- */
+.sheet.side { top: 0; right: 0; bottom: 0; width: 520px; border-radius: 12px 0 0 12px; animation: side-in var(--t-slow) var(--ease-out); }
+.sheet.side.wide { width: 640px; }
+.sheet.side.out { animation: side-out var(--t-norm) var(--ease-in) forwards; }
+@keyframes side-in { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes side-out { to { transform: translateX(40px); opacity: 0; } }
+.toasts { left: 50%; bottom: 24px; transform: translateX(-50%); min-width: 360px; }
+.waitbar { left: 50%; bottom: 24px; transform: translateX(-50%); }
+
+/* ---------------- Los avisos del marco ---------------- */
+.blocker { position: fixed; inset: 0; z-index: 7000; display: grid; place-items: center; background: rgba(13,43,78,.92); }
+.blocker .card { width: 440px; padding: 32px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.flyout { position: fixed; z-index: 400; background: #fff; border-radius: var(--r-l); box-shadow: var(--sh-16); border: 1px solid var(--stroke-3); width: 380px; animation: menu-in var(--t-norm) var(--ease-out); overflow: hidden; }
+.flyout .fh { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; }
+.flyout .fh h3 { flex: 1; font-size: 16px; font-weight: 600; }
+.flyout .fb { padding: 0 16px 16px; display: grid; gap: 10px; }
+.flyout .ff { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 16px; background: var(--surface-2); border-top: 1px solid var(--stroke-3); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 13px; }
+.kv dt { color: var(--fg-3); } .kv dd { margin: 0; font-weight: 600; text-align: right; }

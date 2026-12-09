@@ -1,0 +1,25 @@
+/* Versión 2 · Vender en el celular */
+.ps-cust { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--stroke-2); background: #fff; text-align: left; }
+.ps-cust .grow { flex: 1; min-width: 0; display: grid; }
+.ps-cust .t2 { font-size: 13px; color: var(--fg-3); }
+.ps-ci { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-160); color: var(--brand-80); }
+.ps-row { align-items: flex-start; }
+.ps-row .grow { display: grid; gap: 2px; }
+.ps-row .t2 { white-space: normal; }
+.ps-row .ps-q { color: var(--fg-1); }
+.ps-r { display: grid; justify-items: end; gap: 2px; }
+.ps-r .p-ib { width: 36px; height: 36px; margin-right: -8px; color: var(--fg-3); }
+.sl-w { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.ps-sum { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--fg-3); padding: 0 4px; }
+.ps-find { display: flex; gap: 10px; }
+.ps-q { flex: 1; justify-content: flex-start; color: var(--fg-3); text-align: left; cursor: text; }
+.ps-scan { width: 56px !important; }
+.ps-pay { display: flex; align-items: center; gap: 12px; }
+.ps-tot { flex: 1; display: grid; }
+.ps-n { font-size: 12px; color: var(--fg-3); }
+.ps-t { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; }
+.ps-go { height: 56px; padding: 0 26px; font-size: 18px; border-radius: 12px; }
+.ps-done { display: flex; gap: 10px; align-items: center; padding: 12px 12px 12px 14px; border-radius: 12px; background: var(--ok-bg); border: 1px solid var(--ok-stroke); animation: toast-in var(--t-slow) var(--ease-out); }
+.ps-done > .ic { color: var(--ok); }
+.ps-done .t2 { display: block; font-size: 13px; color: var(--fg-3); }
+.ps-last:empty { display: none; }

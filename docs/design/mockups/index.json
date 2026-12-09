@@ -1750,6 +1750,108 @@
      "path": "mockups/v1/phone/process-editor/index.html"
     }
    ]
+  },
+  {
+   "id": "v2-sale",
+   "title": "Vender",
+   "module": "Versión 2 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/sale/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/sale/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-charge",
+   "title": "Cobrar",
+   "module": "Versión 2 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/charge/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/charge/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-send-invoice",
+   "title": "Mandar la factura",
+   "module": "Versión 2 · 10 · Vender",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/send-invoice/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/send-invoice/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-products",
+   "title": "Catálogo → Productos",
+   "module": "Versión 2 · 07 · Catálogo",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/products/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/products/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-overview",
+   "title": "Negocio → Resumen",
+   "module": "Versión 2 · 14 · Cómo va el negocio y la caja",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/overview/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/overview/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v2-count",
+   "title": "El conteo",
+   "module": "Versión 2 · 16 · Conteos",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 2",
+     "path": "mockups/v2/desktop/count/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 2",
+     "path": "mockups/v2/phone/count/index.html"
+    }
+   ]
   }
  ]
 }
