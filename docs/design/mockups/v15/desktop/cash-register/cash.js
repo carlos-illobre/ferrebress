@@ -207,6 +207,13 @@
     var rowC = function (label, typed, ours) { var d = typed - ours; return '<div class="fig"><span>' + label + '</span><span class="v num">' + FB.money(typed) + " · " + (d === 0 ? '<span class="pill success">' + FB.icon("circle-check", "icon-s") + "Coincide</span>" : '<span class="pill ' + (Math.abs(d) > C.TOPE ? "error" : "urgent") + '">Diferencia ' + FB.money(Math.abs(d)) + (Math.abs(d) > C.TOPE ? " · para revisar" : "") + "</span>") + "</span></div>"; };
     return '<div class="figs">' + rowC("Cierre del posnet, contra Débito + Crédito (" + FB.money(c.compared.cards) + ")", c.compared.posnet, c.compared.cards) + rowC("Transferencia o QR en el banco (" + FB.money(c.compared.transfer) + ")", c.compared.bank, c.compared.transfer) + "</div>";
   }
+  // Un bloque del cierre como desplegable (14 · R8.3): la cabecera del bloque es el resumen
+  function fold(html, open) {
+    if (!html) return html;
+    var m = /^<div class="block"([^>]*)><div class="block-head"([^>]*)>([^]*?)<\/div>([^]*)<\/div>$/.exec(html);
+    if (!m) return html;
+    return '<details class="block fold"' + m[1] + (open ? " open" : "") + '><summary class="block-head"' + m[2] + ">" + m[3] + "</summary>" + m[4] + "</details>";
+  }
   C.closingHtml = function (c, o) {
     o = o || {};
     var groups = o.groups || closingGroups(c), elec = o.elec || closingElec(c);
@@ -215,8 +222,7 @@
       "<div><span>Contado</span><b class=\"num\">" + FB.money(c.counted) + "</b></div>" +
       '<div><span>Esperado</span><b class="num explain" data-act="explain-closing">' + FB.money(c.expected) + "</b></div>" +
       "<div><span>Diferencia</span>" + C.diffPill(c.diff) + "</div></div>" +
-      (Math.abs(c.diff) > C.TOPE ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<span class="grow">La diferencia pasa el tope de ' + FB.money(C.TOPE) + ": se guardó igual y quedó para revisar en Anomalías.</span></div>" : "") +
-      (c.note ? '<div class="notice">' + FB.icon("message-circle", "icon") + '<span class="grow"><b>Nota:</b> «' + FB.esc(c.note) + "»</span></div>" : "");
+      (Math.abs(c.diff) > C.TOPE ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<span class="grow">La diferencia pasa el tope de ' + FB.money(C.TOPE) + ": se guardó igual y quedó para revisar en Anomalías.</span></div>" : "");
     var recounts = c.recounts && c.recounts.length > 1 ? '<div class="block"><div class="block-head"><h4>Se contó ' + c.recounts.length + ' veces</h4><span class="t-detail">Vale el último</span></div><div class="figs">' +
       c.recounts.map(function (v, i) { return '<div class="fig"><span>' + (i + 1) + ".º recuento</span><span class=\"v num\">" + FB.money(v) + " · " + C.diffText(v - c.expected) + "</span></div>"; }).join("") + "</div></div>" : "";
     var fund = '<div class="block"><div class="block-head"><h4>El fondo para el cambio</h4></div><div class="figs">' +
@@ -237,8 +243,13 @@
       '<div class="fig"><span>Con eso, lo esperado sería</span><span class="v num">' + FB.money(c.expected + late) + '</span></div><div class="fig total"><span>Y la diferencia queda</span><span class="v">' + C.diffPill(c.counted - c.expected - late, true) + '</span></div><div class="t-detail" style="padding:2px 0 8px">El cierre conserva sus números. La diferencia quedó en Anomalías. No entra en la caja abierta.</div></div></div>' : "";
     var adj = c.adjusted ? '<div class="block"><div class="block-head"><h4>Ajustes que lo corrigen</h4><span class="pill pine">Con ajuste</span></div><div class="figs">' +
       c.adjusted.map(function (a) { return '<div class="fig"><span>«' + FB.esc(a.why) + '»<span class="t-detail" style="display:block">' + a.when + " · " + a.who + ' · en la caja siguiente</span></span><span class="v num">' + (a.amount > 0 ? "+ " : "− ") + FB.money(Math.abs(a.amount)) + "</span></div>"; }).join("") + "</div></div>" : "";
-    if (o.layout === "page") return '<div class="closing">' + head + '<div class="two"><div class="closing">' + recounts + fund + movs + '</div><div class="closing">' + electronic + people + compare + refunds + "</div></div></div>";
-    return '<div class="closing">' + head + lateBlock + adj + recounts + fund + movs + electronic + people + compare + refunds + "</div>";
+    // 14 · R8.3: arriba, a la vista, lo contado, lo esperado y la diferencia; lo demás, en desplegables cerrados al abrir,
+    // salvo lo que pide algo (la comparación todavía sin hacer y los reintegros sin el tilde), que se ve abierto
+    var note = c.note ? '<div class="block"><div class="block-head"><h4>La nota</h4></div><div class="figs"><div class="fig"><span>«' + FB.esc(c.note) + "»</span></div></div></div>" : "";
+    lateBlock = fold(lateBlock, false); adj = fold(adj, false); recounts = fold(recounts, false); fund = fold(fund, false); movs = fold(movs, false);
+    electronic = fold(electronic, false); people = fold(people, false); note = fold(note, false); compare = fold(compare, !c.compared); refunds = fold(refunds, true);
+    if (o.layout === "page") return '<div class="closing">' + head + '<div class="two"><div class="closing">' + note + recounts + fund + movs + '</div><div class="closing">' + electronic + people + compare + refunds + "</div></div></div>";
+    return '<div class="closing">' + head + note + lateBlock + adj + recounts + fund + movs + electronic + people + compare + refunds + "</div>";
   };
   C.explainClosing = function (anchor, c, groups) {
     groups = groups || closingGroups(c);

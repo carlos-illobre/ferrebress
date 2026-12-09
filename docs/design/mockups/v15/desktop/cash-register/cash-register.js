@@ -27,7 +27,7 @@
   function listBody() {
     var rows = visibleMovs(), html = "", day = null;
     if (!C.MOVS.length) {
-      return '<div class="empty"><div class="badge">' + FB.icon("banknote", "icon-xl") + '</div><div class="t-section">Todavía no pasó nada desde el último cierre</div><p>Cerró ' + C.START.who + " " + C.dayLabel(C.START.day) + ", " + C.START.time + ", y dejó " + FB.money(C.START.fund) + " de fondo. Las ventas en efectivo aparecen solas; acá podés anotar un retiro, un gasto o un ingreso.</p></div>";
+      return '<div class="empty"><div class="badge">' + FB.icon("banknote", "icon-xl") + '</div><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">Todavía no pasó nada desde el último cierre <button class="help-q" data-help="Las ventas en efectivo y los cobros aparecen solos." aria-label="Por qué está vacía">?</button></span></div><p>Podés anotar un retiro, un gasto o un ingreso.</p></div>';
     }
     if (!rows.length) return '<div class="empty" style="padding:32px"><p>No hay movimientos con esos filtros.</p><button class="btn sm" data-clear>Sacar los filtros</button></div>';
     var multi = rows.some(function (x) { return x.day !== rows[0].day; });
@@ -70,7 +70,7 @@
       : '<span class="since">' + FB.icon("clock", "icon-s") + "Abierta desde <b>" + C.dayLabel(C.START.day) + ", " + C.START.time + '</b> <span class="quieter">· cerró ' + C.START.who + "</span></span>";
     var people = C.MOVS.map(function (x) { return x.who; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
     var types = Object.keys(C.TYPES).filter(function (t) { return (C.can("view") || C.TYPES[t].own && t !== "adjust") && C.MOVS.some(function (x) { return x.type === t; }); });
-    var offNote = FB.offline() && FB.state.conn !== "nowork" ? '<div class="offline-banner amber" style="margin:0 0 12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · lo que anotes queda «Sin mandar» y sale solo al volver. Lo de los demás, como estaba a las 11:32. Cerrar se puede; anular y ajustar necesitan conexión.</span></div>' : "";
+    var offNote = FB.offline() && FB.state.conn !== "nowork" ? '<div class="offline-banner amber" style="margin:0 0 12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · lo que anotes queda «Sin mandar». Lo demás, como a las 11:32.</span><button class="help-q" data-help="Lo que anotes sale solo al volver la conexión. Cerrar la caja se puede; anular y el ajuste necesitan conexión." aria-label="Qué anda sin conexión">?</button></div>' : "";
     section.innerHTML = C.topHtml("open", since + '<span class="spacer"></span>') + offNote +
       (C.since === "old" ? '<div class="notice urgent" style="margin-bottom:12px">' + FB.icon("triangle-alert", "icon") + '<span class="grow"><b>La caja no se cerró desde el jueves 3</b></span><button class="help-q" data-help="El último cierre fue el jueves 3 a las 20:10 (Marcos Paz). Se cierra todo junto, en un solo cierre. Ya quedó en Anomalías." data-help-title="Sin cerrar">?</button></div>' : "") +
       // Un cierre hecho sin conexión: mientras no llega, la caja no figura como «no se cerró» (14 · R4.10, R7.5)

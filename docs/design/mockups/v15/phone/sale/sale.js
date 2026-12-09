@@ -6,6 +6,7 @@
   "use strict";
   var D = window.PDATA, STEP = D.STEP, CAP = 15; // el tope de descuento de Administración (R3.4, R9.5)
   var q0 = new URLSearchParams(location.search);
+  var OVER = q0.get("hours") === "over";
   var SCEN = {
     built: function () { return [{ pid: "hammer", qty: 1 }, { pid: "plugs", qty: 5 }, { pid: "nails", qty: 0.35 }, { pid: "bit8", qty: 2, disc: 10 }, { pid: "key", qty: 2 }, { pid: "kit", qty: 1 }]; },
     empty: function () { return []; },
@@ -97,7 +98,7 @@
   function lineHtml(l, i, fresh) {
     var p = l.free ? null : prod(l.pid), u = unitPrice(l);
     var meta = l.free ? "Ítem libre · IVA " + l.free.vat : [p.brand, p.sector ? D.sector(p.sector).name : null].filter(Boolean).join(" · ");
-    var cost = p && p.c && FB.can("viewCosts") && showCosts && !p.kind ? "Costo " + FB.money(Math.round(p.c)) + " · margen " + p.m + "\u00a0%" : "";
+    var cost = p && p.c && FB.can("viewCosts") && showCosts && !p.kind ? "Costo " + FB.money(p.c, { decimals: 2 }) + " · margen " + p.m + "\u00a0%" : "";
     var dec = p && (p.unit === "kg" || p.unit === "m");
     return '<div class="sl-line' + (fresh ? " enter-row flash-ok" : "") + '" data-i="' + i + '">' + (p ? D.thumb(p) : '<span class="thumb"><i class="icon" data-icon="pencil"></i></span>') +
       '<div class="top"><div class="name"><div class="t-row clamp-2">' + FB.esc(label(l)) + '</div><div class="quieter">' + FB.esc(meta) + "</div>" + (cost ? '<div class="quiet sl-cost fade-in">' + cost + "</div>" : "") + "</div>" +
@@ -113,7 +114,7 @@
     var box = $("[data-lines]");
     if (!S.lines.length) {
       box.className = "sl-lines";
-      box.innerHTML = S.last ? "" : '<div class="empty"><div class="badge">' + FB.icon("scan-barcode", "icon-xl") + '</div><div class="t-section">Empezá la venta</div><p>Buscá o escaneá abajo.</p></div>';
+      box.innerHTML = S.last ? "" : '<div class="empty"><div class="badge">' + FB.icon("scan-barcode", "icon-xl") + '</div><div class="t-section">Buscá o escaneá un producto</div><p>El buscador ya está listo, abajo.</p></div>';
       return;
     }
     box.className = "sl-lines list";
@@ -186,8 +187,10 @@
   }
   function renderCopy() {
     var box = $("[data-copy]");
+    // 10 · R8.5: pasado el tope de horas sin conexión, solo se ve
+    if (OVER) { box.innerHTML = '<div class="offline-banner red" style="margin-bottom:12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Hace 25 horas sin internet: buscá conexión</span><button class="help-q" data-help="Pasado el tope de horas que fija Administración, la venta se ve pero no se cobra ni se cambia." data-help-title="Sin conexión">?</button></div>'; FB.decorate(box); return; }
     if (!FB.offline() || FB.state.conn === "red" || FB.state.conn === "nowork") { box.innerHTML = ""; return; }
-    box.innerHTML = '<div class="offline-banner amber" style="margin-bottom:12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · catálogo de hoy 8:10. Vendés igual.</span></div>';
+    box.innerHTML = '<div class="offline-banner amber" style="margin-bottom:12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · catálogo de hoy 9:15. Vendés igual.</span><button class="help-q" data-help="Se vende con la copia del catálogo, sin costos. Lo que cobres sale solo cuando vuelva internet." data-help-title="Sin conexión">?</button></div>'; FB.decorate(box);
   }
   function renderBar() {
     var t = totals(), why = $("[data-why]"), btn = $('[data-act="charge"]');
@@ -195,7 +198,7 @@
     var tot = $("[data-total]"), prev = tot.dataset.v ? +tot.dataset.v : null;
     tot.innerHTML = FB.moneyHtml(t.total); tot.dataset.v = t.total;
     if (prev != null && prev !== t.total) { tot.firstChild.classList.add(t.total > prev ? "roll-up" : "roll-down"); }
-    var reason = !S.lines.length ? "" : t.missing ? "Hay un renglón sin precio: ponele precio a mano o quitalo" : t.total <= 0 ? "Con total $ 0 no se cobra" : "";
+    var reason = !S.lines.length ? "" : OVER ? "Hace 25 horas sin internet: buscá conexión para cobrar" : t.missing ? "Hay un renglón sin precio: ponele precio a mano o quitalo" : t.total <= 0 ? "Con total $ 0 no se cobra" : "";
     btn.disabled = !S.lines.length || !!reason;
     why.hidden = !reason; why.textContent = reason;
     var hn = $("[data-holds-n]"), nh = S.holds.length + S.passed.length; hn.textContent = nh; hn.hidden = !nh;
@@ -486,6 +489,8 @@
     FB.on(renderAll);
     FB.addState({ id: "sale", label: "La venta", value: scenario, options: [["built", "Armada · 6 renglones"], ["empty", "Vacía"], ["charged", "Recién cobrada"], ["noprice", "Con un renglón sin precio"], ["resumed", "Retomada (precio que cambió, a mano)"]], onChange: function (v) { FB.reloadWith("sale", v); } });
     FB.addState({ id: "client", label: "El cliente", value: q0.get("client") || "", options: [["", "Sin cliente"], ["rq", "Ramón Quiroga · cuenta atrasada"], ["oo", "Obras del Oeste SRL · CUIT, a favor"], ["gb", "Graciela Benítez"], ["lh", "Taller Los Hornos · cuenta corriente"]], onChange: function (v) { FB.reloadWith("client", v); } });
+    FB.addState({ id: "hours", label: "Sin conexión", value: OVER ? "over" : "ok", options: [["ok", "Dentro del tope de horas"], ["over", "Pasado el tope de horas (25 h)"]],
+      onChange: function (v) { var u = new URL(location.href); u.searchParams.set("hours", v); u.searchParams.set("conn", v === "over" ? "offline" : "online"); location.href = u.toString(); } });
     FB.addState({ id: "pcs", label: "Computadoras con Vender abierto", value: S.pcs, options: [["2", "Dos: Mostrador y Depósito"], ["1", "Una: Mostrador"]], onChange: function (v) { S.pcs = v; } });
     FB.addState({ id: "ia", label: "Buscar con una foto (IA)", value: S.ai, options: [["on", "Prendida"], ["off", "Apagada en Administración"]], onChange: function (v) { S.ai = v; renderBar(); } });
     document.dispatchEvent(new CustomEvent("sale:ready"));

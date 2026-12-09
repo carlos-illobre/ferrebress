@@ -49,12 +49,12 @@
       var m = matchWhy(r, qn); if (!m.ok) return "";
       shown++;
       var act = activeHolders(r), off = offHolders(r).length;
-      return '<button class="card ro-card" data-id="' + r.id + '"><div class="top"><span class="tile">' + FB.icon(r.icon, "icon") + '</span><div class="main">' +
-        '<div class="nm">' + FB.esc(r.name) + (r.id === "superadmin" || r.id === "admin" ? '<span class="pill sm">' + FB.icon("lock", "icon-s") + "No se borra</span>" : "") + "</div>" +
-        (r.short || r.desc ? '<div class="ds">' + FB.esc(r.short || r.desc) + "</div>" : '<div class="ds none">Sin descripción</div>') + (m.why ? '<span class="why">' + m.why + "</span>" : "") + "</div>" + FB.icon("chevron-right", "icon chev") + "</div>" +
+      return '<div class="card ro-card" data-id="' + r.id + '"><div class="top"><span class="tile">' + FB.icon(r.icon, "icon") + '</span><div class="main">' +
+        '<button class="nm ro-open" data-id="' + r.id + '">' + FB.esc(r.name) + (r.id === "superadmin" || r.id === "admin" ? '<span class="pill sm">' + FB.icon("lock", "icon-s") + "No se borra</span>" : "") + "</button>" +
+        D.descFold(r, "ds") + (m.why ? '<span class="why">' + m.why + "</span>" : "") + "</div>" + FB.icon("chevron-right", "icon chev") + "</div>" +
         '<div class="ro-nums"><div class="ro-num"><b class="num">' + r.perms.length + "</b><span>de " + D.ALL.length + " permisos</span></div>" +
         '<div class="ro-num"><b class="num">' + act.length + "</b><span>" + (act.length === 1 ? "persona" : "personas") + (off ? " · " + off + " de baja" : "") + "</span>" +
-        (act.length ? '<span class="avatars">' + act.slice(0, 5).map(function (p) { return '<span class="avatar pine">' + D.initials(p) + "</span>"; }).join("") + (act.length > 5 ? '<span class="avatar">+' + (act.length - 5) + "</span>" : "") + "</span>" : "") + "</div></div></button>";
+        (act.length ? '<span class="avatars">' + act.slice(0, 5).map(function (p) { return '<span class="avatar pine">' + D.initials(p) + "</span>"; }).join("") + (act.length > 5 ? '<span class="avatar">+' + (act.length - 5) + "</span>" : "") + "</span>" : "") + "</div></div></div>";
     }).join("");
     var box = $("[data-rows]");
     box.innerHTML = shown ? html : '<div class="card"><div class="empty"><div class="badge">' + FB.icon("search-x", "icon-xl") + '</div><div class="t-section">Ningún rol coincide con «' + FB.esc(listQuery.trim()) + '»</div><button class="btn btn-dark" data-act="new-named" data-net>' + FB.icon("plus", "icon-s") + "Crear el rol «" + FB.esc(listQuery.trim()) + "»</button></div></div>";
@@ -74,17 +74,17 @@
     E.perms.forEach(function (x) { if (D.PERMS[x]) E.openGroups[D.PERMS[x].group] = true; });
     if (!E.perms.length) E.openGroups.users = true;
   }
+  function canDelete() { return E && !E.isNew && E.id !== "superadmin" && E.id !== "admin"; }
   function renderEdit() {
     view = "edit";
     document.body.classList.add("ro-edit");
     var lock = readOnly();
     setTitle(E.isNew ? (E.name || "Rol nuevo") : E.name);
-    var canDel = !E.isNew && E.id !== "superadmin" && E.id !== "admin";
     var sec = $(".screen");
     sec.innerHTML = '<div class="ro-bar">' +
-      (canDel ? '<button class="btn btn-danger" data-act="delete" data-net aria-label="Borrar el rol">' + FB.icon("trash-2", "icon-s") + "Borrar</button>" : "") +
-      (!E.isNew ? '<button class="btn btn-soft" data-act="duplicate" data-net>' + FB.icon("copy", "icon-s") + "Duplicar</button>" : "") +
-      '<button class="btn btn-primary grow" data-act="save" data-net>' + FB.icon("check", "icon-s") + (E.isNew ? "Crear el rol" : "Guardar") + "</button></div>" +
+      '<button class="btn btn-primary grow" data-act="save" data-net>' + FB.icon("check", "icon-s") + (E.isNew ? "Crear el rol" : "Guardar") + "</button>" +
+      // 02 · R7.13: «Duplicar» y «Borrar», en «Otras cosas» del rol, también en el celular
+      (!E.isNew ? '<button class="btn btn-soft btn-icon" data-act="more" aria-label="Otras cosas">' + FB.icon("ellipsis", "icon") + "</button>" : "") + "</div>" +
       '<div class="re fade-in">' +
       '<div class="notice error save-errors" hidden></div>' +
       (lock ? '<div class="notice info">' + FB.icon("lock", "icon") + '<span class="grow">Solo lectura</span><button class="help-q" data-help="Da la clave de la IA y el certificado de ARCA, que vos no tenés: lo ves sin poder tocarlo." data-help-title="Solo lectura" aria-label="Por qué">?</button></div>' : "") +
@@ -303,7 +303,7 @@
     document.addEventListener("click", function (e) {
       if (e.target.closest(".layer-root, .mock-states")) return;
       var gh = e.target.closest(".group-head"); if (gh) { var g = gh.closest(".group").dataset.g; E.openGroups[g] = !E.openGroups[g]; gh.closest(".group").classList.toggle("is-open", E.openGroups[g]); gh.setAttribute("aria-expanded", !!E.openGroups[g]); return; }
-      var card = e.target.closest(".ro-card"); if (card) { open(card.dataset.id); return; }
+      var card = e.target.closest(".ro-card"); if (card && !e.target.closest(".ds-fold")) { open(card.dataset.id); return; }
       var gt = e.target.closest("[data-goto]"); if (gt) { var st = $('[data-step="' + gt.dataset.goto + '"]'); $(".ph-scroll").scrollTo({ top: st.offsetTop - 70, behavior: "smooth" }); return; }
       var b = e.target.closest("[data-act]"); if (!b) return;
       switch (b.dataset.act) {
@@ -311,6 +311,10 @@
         case "new-named": startEdit(null, { name: listQuery.trim() }); history.pushState({ fbRole: "new" }, ""); renderEdit(); break;
         case "clear-q": listQuery = ""; renderList(); break;
         case "save": save(); break;
+        case "more": FB.menu({ title: FB.esc(E.name || "El rol"), items: [
+          { icon: "copy", label: "Duplicar", net: true, onClick: function () { var t = document.createElement("button"); t.dataset.act = "duplicate"; t.hidden = true; $(".screen").appendChild(t); t.click(); t.remove(); } },
+          canDelete() ? { icon: "trash-2", label: "Borrar", danger: true, net: true, onClick: del } : null
+        ] }); break;
         case "delete": del(); break;
         case "duplicate": guard(function () { var r = D.role(E.id); startEdit(r, { copy: true }); history.replaceState({ fbRole: "new" }, ""); renderEdit(); FB.toast("Es una copia de «" + FB.esc(r.name) + "»: cambiale el nombre", { icon: "copy" }); }); break;
         case "take": E.holders = E.holders.filter(function (x) { return x !== b.closest(".holder").dataset.pid; }); paintHolders(); paintState(); break;

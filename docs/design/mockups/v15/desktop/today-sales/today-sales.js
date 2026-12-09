@@ -157,9 +157,9 @@
     FB.$("thead th", FB.$("#ts-table")).textContent = q ? "Cuándo" : "Hora";
     if (!list.length) {
       tb.innerHTML = '<tr><td colspan="5" style="padding:0"><div class="empty">' +
-        (q ? '<span class="badge">' + FB.icon("search", "icon-l") + '</span><div class="t-section">No hay ventas con «' + FB.esc(q) + '»</div><p>Probá con otro dato.</p>' +
+        (q ? '<span class="badge">' + FB.icon("search", "icon-l") + '</span><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">No hay ventas con «' + FB.esc(q) + '» <button class="help-q" data-help="Probá con otro dato: el producto, el cliente, el importe o el número de factura." aria-label="Cómo se busca">?</button></div>' +
           (FB.can("acceptNoSale") ? '<button class="btn" data-act="nosale">' + FB.icon("arrow-up-down", "icon-s") + "Cambio sin la venta</button>" : "")
-          : '<span class="badge">' + FB.icon("receipt", "icon-l") + '</span><div class="t-section">Todavía no hay ventas ' + (DAY === "yesterday" ? "ese día" : "hoy") + '</div><p>Lo que se cobra en Vender aparece acá.</p><button class="btn" data-go="sale">' + FB.icon("shopping-cart", "icon-s") + "Ir a Vender</button>") +
+          : '<span class="badge">' + FB.icon("receipt", "icon-l") + '</span><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">Todavía no hay ventas ' + (DAY === "yesterday" ? "ese día" : "hoy") + ' <button class="help-q" data-help="Cada venta que se cobra en Vender aparece acá." aria-label="Por qué">?</button></div><button class="btn" data-go="sale">' + FB.icon("shopping-cart", "icon-s") + "Ir a Vender</button>") +
         "</div></td></tr>";
       foot.textContent = "";
       renderDetail(null);
@@ -222,7 +222,7 @@
     acts.push('<button class="btn sm btn-soft" data-act="invoice" data-key="F"' + (off ? " disabled" : "") + ">" + FB.icon("send", "icon-s") + "Mandar la factura</button>");
     if (!s.voided) {
       var exch = canVoid(s), ret = FB.can("registerReturns");
-      if (exch || ret) acts.push('<button class="btn sm btn-soft" data-act="return" data-key="D">' + FB.icon("undo-2", "icon-s") + (exch && ret ? "Cambiar o devolver" : exch ? "Cambiar" : "Devolver") + "</button>");
+      if (exch || ret) acts.push('<button class="btn sm btn-soft" data-act="return" data-key="C">' + FB.icon("undo-2", "icon-s") + (exch && ret ? "Cambiar o devolver" : exch ? "Cambiar" : "Devolver") + "</button>");
       if (exch) {
         var closed = s.day !== "today";
         if (!closed) acts.push('<button class="btn sm btn-plain" data-act="fix" data-key="G">' + FB.icon("pencil", "icon-s") + "Corregir</button>");

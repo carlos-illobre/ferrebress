@@ -66,7 +66,9 @@
     var pane = $(".detail-pane"), r = R.filter(function (x) { return x.id === S.cur; })[0];
     if (!r) { pane.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("scan-text", "icon-l") + '</div><div class="t-section">Elegí un lector</div></div>'; return; }
     var o = ORIGIN[r.origin], canEdit = FB.can("changeSettings"), cost = FB.can("seeCosts");
-    var body = '<div class="dp-section"><div class="t-label">Proveedor</div><div class="t-body">' + esc(supName(r)) + "</div></div>" +
+    // 08 · R5.1, R5.8: el de un programador que todavía no tiene proveedor: «Elegir el proveedor», en «Otras cosas» del lector
+    var pick = !r.sup && canEdit ? ' <button class="btn sm btn-plain" data-act="pick-sup" data-id="' + r.id + '" data-dots-item>Elegir el proveedor</button>' : "";
+    var body = '<div class="dp-section"><div class="t-label">Proveedor</div><div class="t-body">' + esc(supName(r)) + pick + "</div></div>" +
       '<div class="dp-section"><div class="t-label">Estado</div><div class="t-body">' + (r.on ? '<span class="pill success">Activo</span>' : '<span class="pill">Desactivado</span>') + ' <button class="help-q" data-help="' + (r.on ? "Se prueba con cada planilla de este proveedor." : "No se usa desde la planilla siguiente.") + ' Un lector no se edita: un formato nuevo es un lector nuevo." data-help-title="Estado" aria-label="Qué es">?</button></div></div>' +
       '<div class="dp-section"><div class="t-label">Última lista que leyó</div><div class="t-body">' + esc(r.last) + "</div></div>";
     if (r.origin === "ai") {
@@ -87,6 +89,14 @@
     r.on = !r.on; S.cur = id; render();
     if (!quiet) FB.toast((r.on ? "Activaste" : "Desactivaste") + " «" + esc(r.name) + "», de " + esc(supName(r)) + ". Vale desde la planilla siguiente", { undo: function () { toggle(id, true); } });
   }
+  var SUPS = ["Bulonera Centro", "Eléctrica Norte", "Ferretera Mayorista", "Herramientas Delta", "Pinturería Sur", "Sanitarios Oeste"];
+  function pickSup(id, anchor) {
+    var r = R.filter(function (x) { return x.id === id; })[0]; if (!r) return;
+    FB.dots(anchor, SUPS.map(function (name) { return { label: name, fn: function () {
+      r.sup = name; S.cur = id; render();
+      FB.toast("«" + esc(r.name) + "» queda de " + esc(name), { undo: function () { r.sup = null; render(); } });
+    } }; }), { title: "El proveedor del lector" });
+  }
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$; esc = FB.esc;
     $(".readers").innerHTML = '<div class="split"><div class="list-col"><div class="rd-search"><label class="search"><i class="icon" data-icon="search"></i><input id="rd-q" data-key="B" placeholder="Buscá por proveedor" autocomplete="off" spellcheck="false"></label>' +
@@ -100,6 +110,7 @@
     $(".readers").addEventListener("click", function (e) {
       var b = e.target.closest("[data-act]");
       if (b && b.dataset.act === "toggle") { e.stopPropagation(); toggle(b.dataset.id); return; }
+      if (b && b.dataset.act === "pick-sup") { e.stopPropagation(); pickSup(b.dataset.id, b); return; }
       if (b && b.dataset.act === "clear") { S.q = ""; $("#rd-q").value = ""; render(); return; }
       var tr = e.target.closest("tr[data-row]"); if (tr && tr.dataset.id !== S.cur) { S.cur = tr.dataset.id; renderPane(true); }
     });

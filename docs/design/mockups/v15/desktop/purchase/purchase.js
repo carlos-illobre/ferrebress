@@ -59,16 +59,16 @@
         (!p && D.can("receiveGoods") && !PU.voided ? '<button class="btn sm" data-joinline="' + i + '" style="margin-top:6px">' + FB.icon("link", "icon-s") + "Unir a su producto</button>" : "") + "</td>" +
         '<td class="r"><span class="num" style="font-weight:700">' + FB.qty(l.got, p ? p.unit : "un.") + "</span></td>" +
         '<td class="r">' + (l.broken ? '<span class="num" style="color:var(--error-text);font-weight:700">' + FB.qty(l.broken, p ? p.unit : "un.") + '</span><a class="link quieter" style="display:block" href="../faulty/index.html">en Fallados</a>' : '<span class="t-muted">—</span>') + "</td>" +
-        (costs() ? '<td class="r"><span class="num">' + (l.price ? FB.money(l.price) : "—") + '</span></td><td class="r"><span class="num">' + (l.price ? FB.money(l.price * l.got) : "—") + "</span></td>" : "") + "</tr>";
+        (costs() ? '<td class="r"><span class="num">' + (l.price ? FB.money(l.price, { decimals: 2 }) : "—") + '</span></td><td class="r"><span class="num">' + (l.price ? FB.money(l.price * l.got, { decimals: 2 }) : "—") + "</span></td>" : "") + "</tr>";
     }).join("");
     var net = PU.lines.reduce(function (a, l) { return a + (l.price || 0) * l.got; }, 0);
     html += '<div class="table-wrap"><table class="table dense"><thead>' + head + "</thead><tbody>" + rows + "</tbody></table></div>";
     if (costs() && PU.net) html += '<div class="card pu-totals"><div class="card-body"><div class="acc">' +
-      '<div class="acc-line"><span>Neto</span><span class="v num">' + FB.money(PU.net) + "</span></div>" +
-      '<div class="acc-line"><span>IVA 21 %</span><span class="v num">' + FB.money(PU.vat21) + "</span></div>" +
-      '<div class="acc-line"><span>Otros impuestos y percepciones</span><span class="v num">' + FB.money(PU.other) + "</span></div>" +
-      '<div class="acc-line tot"><span>Total de la factura</span><span class="v num">' + FB.money(PU.total) + "</span></div></div>" +
-      (net !== PU.net ? '<div class="quieter">Los renglones suman ' + FB.money(net) + " de neto</div>" : "") + "</div></div>";
+      '<div class="acc-line"><span>Neto</span><span class="v num">' + FB.money(PU.net, { decimals: 2 }) + "</span></div>" +
+      '<div class="acc-line"><span>IVA 21 %</span><span class="v num">' + FB.money(PU.vat21, { decimals: 2 }) + "</span></div>" +
+      '<div class="acc-line"><span>Otros impuestos y percepciones</span><span class="v num">' + FB.money(PU.other, { decimals: 2 }) + "</span></div>" +
+      '<div class="acc-line tot"><span>Total de la factura</span><span class="v num">' + FB.money(PU.total, { decimals: 2 }) + "</span></div></div>" +
+      (net !== PU.net ? '<div class="quieter">Los renglones suman ' + FB.money(net, { decimals: 2 }) + " de neto</div>" : "") + "</div></div>";
     m.innerHTML = html; FB.decorate(m);
     var b;
     if ((b = $('[data-act="join"]', m))) b.addEventListener("click", joinInvoice);

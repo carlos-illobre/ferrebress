@@ -188,7 +188,7 @@
       FB.can("viewCosts") ? ["list-files", "hard-drive", "Archivos", "80 de 100 MB", "", ""] : null,
       ["readers", "scan-text", "Lectores", "Por proveedor", "", ""]
     ].filter(Boolean);
-    var note = canEdit ? "" : '<div class="notice urgent" style="margin-bottom:12px">' + FB.icon("lock", "icon") + '<span class="grow">Solo para ver</span><button class="help-q" data-help="Para cambiarlos hace falta «Cambiar los ajustes»: lo tiene Lucía Ferreyra (Administrador)." data-help-title="Sin permiso para cambiar" aria-label="Por qué">?</button></div>';
+    var note = canEdit ? "" : '<div class="notice urgent" style="margin-bottom:12px">' + FB.icon("lock", "icon") + '<span class="grow">Solo para ver: cambiarlos pide «Cambiar los ajustes»</span><button class="help-q" data-help="Lo que se fija acá vale para todos. El permiso lo tiene el rol Administrador (Lucía Ferreyra)." data-help-title="Sin permiso para cambiar" aria-label="Quién lo tiene">?</button></div>';
     var miss = [];
     GROUPS.forEach(function (g) { miss = miss.concat(missingIn(g)); });
     var missNote = miss.length ? '<div class="notice urgent" style="margin-bottom:12px">' + FB.icon("circle-alert", "icon") + '<span class="grow">Falta cargar ' + miss.join(", ") + ".</span></div>" : "";

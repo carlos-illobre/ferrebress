@@ -76,7 +76,9 @@
   }
   function render() {
     var n = thread.filter(function (x) { return x[0] === "msg"; }).length;
-    $(".tkt").innerHTML = cardHtml() + '<div class="section-title">Mensajes y cambios<span class="spacer" style="flex:1"></span><span class="t-detail">' + n + (n === 1 ? " mensaje" : " mensajes") + '</span></div><div class="thread">' + thread.map(function (x) { return threadItem(x); }).join("") + "</div>";
+    // 12 · R6.5: en el celular la conversación queda guardada debajo de lo del aviso y se abre con «Cómo sigue»
+    var was = $(".tkt-follow"), isOpen = was ? was.open : false;
+    $(".tkt").innerHTML = cardHtml() + '<details class="card disclosure tkt-follow" style="padding:10px 12px;margin-top:12px"' + (isOpen ? " open" : "") + '><summary>Cómo sigue<span class="sum-val quieter" style="margin-left:6px">' + n + (n === 1 ? " mensaje" : " mensajes") + '</span></summary><div class="disclosure-body"><div class="thread">' + thread.map(function (x) { return threadItem(x); }).join("") + "</div></div></details>";
     FB.decorate($(".tkt"));
     renderComposer();
   }
@@ -91,6 +93,7 @@
   }
   function addThread(x) {
     thread.push(x);
+    var f = $(".tkt-follow"); if (f) { f.open = true; var n = thread.filter(function (y) { return y[0] === "msg"; }).length; $(".sum-val", f).textContent = n + (n === 1 ? " mensaje" : " mensajes"); }
     var th = $(".tkt .thread"); th.insertAdjacentHTML("beforeend", threadItem(x, true)); FB.decorate(th);
     var last = th.lastElementChild; if (last) last.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }

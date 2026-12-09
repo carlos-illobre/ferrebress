@@ -173,7 +173,7 @@
     return m.join("");
   }
   function linesStep() {
-    if (!S.lines.length) return '<section class="card">' + PD.empty("package-plus", "Todavía no hay renglones", "Escaneá o buscá lo que llegó, o sacale la foto al comprobante.") + "</section>" + addButtons();
+    if (!S.lines.length) return '<section class="card">' + PD.empty("package-plus", "Todavía no hay renglones <button class=\"help-q\" data-help=\"Buscá o escaneá lo que llegó, o sacale la foto al comprobante.\" aria-label=\"Cómo se llena\">?</button>", "") + "</section>" + addButtons();
     if (S.cur >= S.lines.length) S.cur = S.lines.length - 1;
     var i = S.cur, l = S.lines[i], p = P(l), sec = p ? D.sector(l.sector) : null, unit = p ? p.unit : "un.";
     if (p && p.box && l.inUnits === undefined) l.inUnits = !!(num(l.got) % p.box || num(l.broken) % p.box);
@@ -342,7 +342,7 @@
   function total() { return S.typedTotal != null ? S.typedTotal : computed(); }
   function confirmLabel() {
     var m = summary(), debt = S.doc !== "R" && S.doc !== "N";
-    return FIX ? "Corregir la compra" : off() ? "Guardar en este celular" : debt && costs() ? "Recibir y sumar " + FB.money(total()) : "Recibir " + m.recv.length + (m.recv.length === 1 ? " producto" : " productos");
+    return FIX ? "Corregir la compra" : off() ? "Guardar en este dispositivo" : debt && costs() ? "Recibir · suma " + FB.money(total()) + " a la deuda" : "Recibir " + m.recv.length + (m.recv.length === 1 ? " producto" : " productos");
   }
   function confirmStep() {
     var m = summary(), debt = S.doc !== "R" && S.doc !== "N", block = blockOf();

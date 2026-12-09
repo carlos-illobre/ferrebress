@@ -26,7 +26,7 @@
     html += '<div class="bz-section"><h2>A hoy</h2><p>No depende del período</p></div><div class="kpis">' +
       B.kpi({ wide: true, label: "Deuda con proveedores", icon: "landmark", value: FB.money(B.sum(D.debt, "debt")), explain: "debt", go: "suppliers-debt", goLabel: "Proveedores" }) +
       B.kpi({ label: "Vence en 7 días", icon: "clock", value: FB.money(B.sum(D.debt, "d7")), explain: "d7", tone: "urgent" }) +
-      B.kpi({ label: "Vence en 30 días", icon: "calendar", value: FB.money(B.sum(D.debt, "d30")), explain: "d30", sub: "Incluye los 7" }) +
+      B.kpi({ label: "Vence en 30 días", icon: "calendar", value: FB.money(B.sum(D.debt, "d30")), explain: "d30", sub: "Con las de 7" }) +
       B.kpi({ label: "Ya vencido", icon: "triangle-alert", value: FB.money(B.sum(D.debt, "overdue")), explain: "overdue", tone: "error", sub: "Aparte" }) +
       B.kpi({ label: "Saldo a favor", icon: "piggy-bank", value: FB.money(B.sum(D.debt, "credit")), explain: "credit", apart: true, sub: "Aparte: no se resta" }) + "</div>";
     var sorted = R.slice().sort(function (a, b) { return b.bought - a.bought || b.debt - a.debt; });

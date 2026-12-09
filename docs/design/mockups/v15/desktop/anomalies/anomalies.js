@@ -143,7 +143,7 @@
     }
     if (a.state === "reviewed") body += '<div class="dp-section"><div class="t-label">La revisó</div><div class="t-body">' + esc(a.by) + "</div>" + (a.note ? '<div class="msg"><div class="bubble">' + esc(a.note) + "</div></div>" : '<div class="t-detail">Sin nota.</div>') + "</div>";
     if (a.state === "closed") body += '<div class="notice success">' + FB.icon("circle-check", "icon") + '<span class="grow">' + esc(a.closed) + "</span></div>";
-    if (a.state === "open" && a.type !== "offline") foot += '<span class="spacer" style="flex:1"></span><button class="btn btn-dark" data-act="review" data-key="R">' + FB.icon("circle-check", "icon-s") + "Marcar revisada</button>";
+    if (a.state === "open" && a.type !== "offline") foot += '<span class="spacer" style="flex:1"></span><button class="btn btn-dark" data-act="review" data-key="M">' + FB.icon("circle-check", "icon-s") + "Marcar revisada</button>";
     if (a.state === "reviewed") foot = '<span class="spacer" style="flex:1"></span><button class="btn" data-act="reopen" data-key="V">' + FB.icon("rotate-ccw", "icon-s") + "Volver a abrir</button>";
     pane.innerHTML = '<div class="dp-head' + (anim ? " dp-swap" : "") + '"><span class="type-ico lg ' + (t.tone || "") + '">' + FB.icon(t.icon, "icon") + '</span><div style="flex:1;min-width:0"><div class="t-row">' + esc(t.name) + '</div><div class="t-detail">' + esc(t.chapter) + "</div></div>" + stateLine + "</div>" +
       '<div class="dp-body' + (anim ? " dp-swap" : "") + '">' + body + "</div>" + (foot ? '<div class="dp-foot">' + foot + "</div>" : "");
@@ -219,8 +219,9 @@
       delete ra.dataset.keyPlaced; delete aa.dataset.keyPlaced; FB.decorate(d.el);
       ra.disabled = aa.disabled = !n || b.items.some(function (i) { return i.mine && !i.decided; }) && n === 0;
       ra.hidden = aa.hidden = n < 2;
-      $(".ob-left", d.el).innerHTML = '<span class="hint">↑ ↓</span> recorren · <span class="hint">A</span> acepta · <span class="hint">R</span> rechaza la marcada';
+      $(".ob-left", d.el).innerHTML = '<button class="help-q" data-help="↑ ↓ recorren las cosas del envío. Alt + A acepta y Alt + R rechaza la marcada; rechazar pide confirmación." data-help-title="Con el teclado" aria-label="Con el teclado">?</button>';
       FB.decorate($(".ob-list", d.el));
+      if (typeof keysOnMarked === "function") keysOnMarked();
       var mine = b.items.some(function (i) { return i.mine && !i.decided; });
       if (!undecided().length && !mine) {
         a.state = "closed"; a.closed = "Se cerró sola: todo el envío quedó decidido (" + b.items.filter(function (i) { return i.decided === "ok"; }).length + " aceptadas, " + b.items.filter(function (i) { return i.decided === "no"; }).length + " rechazadas).";
@@ -255,16 +256,23 @@
     paint();
     FB.list($(".ob-list", d.el), { rows: ".ob-item" });
     var first = $(".ob-item:not(.is-decided)", d.el); if (first) FB.mark(first, null);
-    var prev = FB.onKey;
-    FB.onKey = function (e) {
-      if (FB.top() === d && !e.altKey && !e.ctrlKey) {
-        var m = FB.marked();
-        if (m && m.dataset.item && (e.key === "a" || e.key === "A")) { var x = $('[data-act="accept"]', m); if (x) x.click(); return true; }
-        if (m && m.dataset.item && (e.key === "r" || e.key === "R")) { var y = $('[data-act="reject"]', m); if (y) y.click(); return true; }
-      }
-      return prev ? prev(e) : false;
-    };
-    var oc = d.close; d.close = function (r) { FB.onKey = prev; oc(r); };
+    // 06 · pantalla 2: Alt + A acepta y Alt + R rechaza la cosa marcada. Las dos letras van solo en los
+    // botones del renglón marcado: Alt las muestra ahí y el marco las toca (00 · R2.9, R2.10)
+    function keysOnMarked() {
+      FB.$$(".ob-item [data-act=accept], .ob-item [data-act=reject]", d.el).forEach(function (b) {
+        b.removeAttribute("data-key"); delete b.dataset.keyPlaced;
+        FB.$$(".key", b).forEach(function (k) { k.parentNode.removeChild(k); });
+      });
+      var m = FB.marked(); if (!m || !d.el.contains(m)) return;
+      var ac = $('[data-act="accept"]', m), rj = $('[data-act="reject"]', m);
+      if (ac) ac.dataset.key = "A";
+      if (rj) rj.dataset.key = "R";
+      FB.decorate(m);
+    }
+    var prevMark = FB.onMark;
+    FB.onMark = function () { if (prevMark) prevMark.apply(this, arguments); if (FB.top() === d) keysOnMarked(); };
+    keysOnMarked();
+    var oc = d.close; d.close = function (r) { FB.onMark = prevMark; oc(r); };
   }
 
   document.addEventListener("fb:ready", function () {

@@ -80,7 +80,7 @@
   B.mount(function (body, D) {
     var P = D.P, s = D.sales, profit = B.can("profit"), debt = B.can("debt"), html = "";
     if (B.data === "empty") {
-      html += B.empty("chart-column", "No hubo ventas " + (P.id === "today" ? "hoy" : "en el período"), "Elegí otro período. Lo que se debe y lo invertido se ven igual.", '<div class="row-flex"><button class="btn" data-pick="month">Este mes</button><button class="btn" data-pick="year">Este año</button></div>');
+      html += B.empty("chart-column", "No hubo ventas " + (P.id === "today" ? "hoy" : "en el período"), "Elegí otro período para ver cómo va el negocio. Lo que se debe y lo invertido se ven igual.", '<div class="row-flex"><button class="btn" data-pick="month">Este mes</button><button class="btn" data-pick="year">Este año</button></div>');
     } else {
       var ws = sentences(D);
       html += '<div class="bz-words"><span class="ico">' + FB.icon("sparkles", "icon-s") + '</span><div class="grow"><div class="w-first">' + ws[0] + "</div>" + (ws.length > 1 ? '<details class="disclosure"><summary>' + (ws.length - 1) + ' más</summary><div class="disclosure-body"><ul>' + ws.slice(1).map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul></div></details>" : "") + "</div></div>";

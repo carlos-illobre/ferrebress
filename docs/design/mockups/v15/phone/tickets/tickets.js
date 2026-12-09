@@ -30,7 +30,7 @@
   function render() {
     var list = mineList(), box = $(".tk");
     if (!list.length && !unsent.length) {
-      box.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("message-square-text", "icon-xl") + '</div><div class="t-section">Todavía no mandaste ningún aviso</div><p>Contá lo que anda mal o lo que querés mejorar. Te contestan acá mismo.</p></div>';
+      box.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("message-square-text", "icon-xl") + '</div><div class="t-section">Todavía no mandaste ningún aviso</div><p style="display:flex;gap:8px;align-items:center;justify-content:center">Desde acá o con «Avisar», en cualquier pantalla <button class="help-q" data-help="Sirve para contar lo que anda mal o lo que querés mejorar. Te contestan acá mismo." data-help-title="Avisar" aria-label="Para qué sirve">?</button></p></div>';
       FB.decorate(box); return;
     }
     var news = list.filter(function (t) { return t.news; }).length;
@@ -40,7 +40,7 @@
         '<button class="btn btn-icon btn-plain" data-unsent="' + u.id + '" aria-label="Qué hacer con el aviso sin mandar">' + FB.icon("ellipsis", "icon") + "</button></div>";
     }).join("") + "</div>";
     if (list.length) h += '<div class="list" data-net>' + list.map(function (t) {
-      return '<button class="item tk-row' + (t.news ? " has-news" : "") + '" data-n="' + t.n + '"><div class="main"><div class="top"><span class="tk-n">' + t.n + "</span>" + stateBits(t) + (t.news ? '<span class="pill action sm"><span class="news-dot" style="background:currentColor"></span>' + (t.n === 124 ? "Mensaje nuevo" : "Cambió") + "</span>" : "") + '</div><div class="text">' + esc(t.text) + '</div><div class="sub"><span class="tk-type ' + t.type + '">' + FB.icon(TK.typeIcon(t.type), "icon-s") + TK.typeName(t.type) + "</span>" + (t.blocks ? '<span class="blocks">' + FB.icon("hand", "icon-s") + "Me frena</span>" : "") + "<span>· " + t.when + "</span></div>" +
+      return '<button class="item tk-row' + (t.news ? " has-news" : "") + '" data-n="' + t.n + '"><div class="main"><div class="top"><span class="tk-n">' + t.n + "</span>" + stateBits(t) + (t.news ? '<span class="pill action sm"><span class="news-dot" style="background:currentColor"></span>' + (t.n === 124 ? "Mensaje nuevo" : "Cambió de estado") + "</span>" : "") + '</div><div class="text">' + esc(t.text) + '</div><div class="sub"><span class="tk-type ' + t.type + '">' + FB.icon(TK.typeIcon(t.type), "icon-s") + TK.typeName(t.type) + "</span>" + (t.blocks ? '<span class="blocks">' + FB.icon("hand", "icon-s") + "Me frena el trabajo</span>" : "") + "<span>· " + t.when + "</span></div>" +
         (t.state === "wont" && !t.mergedInto ? '<div class="extra">No se hace: ' + esc(t.reason) + "</div>" : "") + "</div>" + FB.icon("chevron-right", "icon-s") + "</button>";
     }).join("") + "</div>";
     box.innerHTML = h; FB.decorate(box);

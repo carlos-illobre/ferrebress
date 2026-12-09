@@ -124,3 +124,15 @@ button.switch:disabled { opacity: .45; cursor: not-allowed; }
 /* 1.5: «Se perdió un celular» se distingue, pero no compite con la lista */
 .us-lost { min-height: 48px; padding: 6px 12px; font-size: 15px; }
 .us-lost .tile { width: 32px; height: 32px; }
+
+/* 02 · R7.3: la descripción corta, con la larga plegada debajo (lista de roles, tarjeta y roles de una persona) */
+.ds-fold > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.ds-fold > summary::-webkit-details-marker { display: none; }
+.ds-fold > summary::after { content: ""; flex: none; width: 6px; height: 6px; border-right: 2px solid var(--text-3); border-bottom: 2px solid var(--text-3); transform: translateY(-2px) rotate(45deg); transition: transform var(--time) var(--ease); }
+.ds-fold[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.ds-fold .ds-long { margin-top: 2px; font-size: 13.5px; line-height: 18px; font-weight: 500; color: var(--text-3); }
+.ds-fold[open] > .ds-long { animation: disclose var(--time) var(--ease) both; }
+.ro-card { cursor: pointer; }
+.ro-card .ro-open { text-align: left; color: inherit; padding: 0; background: none; }
+@media (prefers-reduced-motion: reduce) { .ds-fold > summary::after { transition: none; } .ds-fold[open] > .ds-long { animation: none; } }
+body.motion-off .ds-fold[open] > .ds-long { animation: none; }

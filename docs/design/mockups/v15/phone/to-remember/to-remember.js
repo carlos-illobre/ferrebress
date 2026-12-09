@@ -20,7 +20,7 @@
     $("[data-sum]").innerHTML = l.length ? '<div class="sc-stats" style="--n:2"><div class="stat error"><span class="label">Atrasado · ' + l.length + ' clientes</span><span class="value num">' + FB.money(late) + '</span></div><div class="stat"><span class="label">Deben en total</span><span class="value num">' + FB.money(debt) + "</span></div></div>" : "";
     var box = $("[data-list]");
     if (!l.length) {
-      box.innerHTML = window.SC.empty("circle-check", "No hay nadie atrasado", "Ningún cliente tiene una venta impaga de hace más de " + C.lateDays + " días.", '<button class="btn" data-go="customers" data-how="pop">' + FB.icon("users", "icon-s") + "Ver los clientes</button>");
+      box.innerHTML = window.SC.empty("circle-check", '<span style="display:inline-flex;gap:8px;align-items:center">No hay nadie atrasado <button class="help-q" data-help="Ningún cliente tiene una venta impaga de hace más de ' + C.lateDays + ' días." aria-label="Por qué está vacía">?</button></span>', "", '<button class="btn" data-go="customers" data-how="pop">' + FB.icon("users", "icon-s") + "Ver los clientes</button>");
       FB.decorate(box); return;
     }
     box.innerHTML = '<div class="sc-count" style="display:flex;align-items:center;gap:6px">Del que más días lleva <button class="help-q" data-help="Un cliente está atrasado cuando tiene una venta impaga de hace más de ' + C.lateDays + ' días. Los días se cambian en Administración." data-help-title="Atrasado">?</button></div><div class="tr-cards">' + l.map(function (c) {

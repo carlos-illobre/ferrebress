@@ -57,9 +57,10 @@
       if (m.id === "account") {
         if (mode === "account") return "hide"; // 13 · R7.3: Efectivo, Débito, Crédito y Transferencia o QR
         if (mode !== "sale") return "No va para una seña";
-        if (!FB.can("salesOnAccount")) return "Hace falta «Vender en cuenta corriente»";
-        if (!client) return "Elegí un cliente con cuenta corriente";
-        if (!client.account) return client.name.split(" ")[0] + " no tiene la cuenta habilitada";
+        // 10 · R5.7: el motivo, en tres o cuatro palabras; el detalle, en la ayuda del medio
+        if (!FB.can("salesOnAccount")) return "Falta el permiso|Hace falta «Vender en cuenta corriente».";
+        if (!client) return "Elegí un cliente|Cuenta corriente necesita un cliente con la cuenta habilitada.";
+        if (!client.account) return "Cuenta no habilitada|" + client.name + " no tiene la cuenta corriente habilitada: se habilita en su ficha, en Clientes.";
       }
       if (m.id === "balance") { if (!client || !client.credit) return "hide"; if (mode === "account") return "hide"; }
       return "";
@@ -179,7 +180,8 @@
         var why = availability(m); if (why === "hide") return "";
         var used = rows.some(function (r) { return r.m === m.id; });
         // 1.5: el nombre y, si cambia el total, un número chico; el porqué de lo que no se puede elegir, corto
-        var sub = why || (m.id === "balance" ? "Hasta " + FB.money(Math.min(client.credit, T0)) : "");
+        var det = why.split("|")[1] || ""; why = why.split("|")[0];
+        var sub = why ? why + (det ? ' <span class="help-q" role="button" tabindex="0" data-help="' + FB.esc(det) + '" data-help-title="' + m.name + '" aria-label="Por qué">?</span>' : "") : (m.id === "balance" ? "Hasta " + FB.money(Math.min(client.credit, T0)) : "");
         var tag = !why && mode === "sale" ? (m.cuotas ? '<span class="tag">Cuotas</span>' : m.pct ? '<span class="tag">+' + m.pct + " %</span>" : "") : "";
         return '<button class="method ' + m.cls + (used ? " is-used" : "") + '" data-m="' + m.id + '"' + (why ? ' aria-disabled="true"' : ' data-key="' + m.key + '"') + '><span class="sw">' + FB.icon(m.icon, "icon") + '</span><span class="mt"><span class="nm">' + m.name + "</span>" + (sub ? '<span class="why">' + sub + "</span>" : "") + "</span>" + tag + "</button>";
       }).join("");

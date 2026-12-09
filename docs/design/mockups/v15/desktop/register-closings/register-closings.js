@@ -22,7 +22,7 @@
   }
   function rows() {
     var list = filtered();
-    if (!LIST.length) return '<div class="empty"><div class="badge">' + FB.icon("history", "icon-xl") + '</div><div class="t-section">Todavía no se cerró ninguna caja</div><p>Cada cierre aparece acá.</p><button class="btn" data-go="cash-register">Ir a la caja abierta</button></div>';
+    if (!LIST.length) return '<div class="empty"><div class="badge">' + FB.icon("history", "icon-xl") + '</div><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">Todavía no se cerró ninguna caja <button class="help-q" data-help="Cada cierre aparece acá con lo contado, lo esperado y la diferencia." aria-label="Por qué está vacía">?</button></span></div><button class="btn" data-go="cash-register">Ir a la caja abierta</button></div>';
     if (!list.length) return '<div class="empty" style="padding:32px"><p>No hay cierres con esos filtros.</p><button class="btn sm" data-clear>Sacar los filtros</button></div>';
     var html = '<table class="table movs closings-table"><colgroup><col style="width:220px"><col style="width:76px"><col style="width:150px"><col style="width:120px"><col style="width:120px"><col style="width:160px"><col></colgroup><thead><tr><th>Fecha</th><th>Hora</th><th>Cerró</th><th class="r">Contado</th><th class="r">Esperado</th><th>Diferencia</th><th></th></tr></thead><tbody>';
     list.slice(0, shown).forEach(function (c) {

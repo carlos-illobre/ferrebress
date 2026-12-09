@@ -47,7 +47,7 @@
   B.mount(function (body, D) {
     var s = D.sales, P = D.P, profit = B.can("profit");
     if (B.data === "empty") {
-      body.innerHTML = B.empty("receipt", "No hubo ventas " + (P.id === "today" ? "hoy" : "en el período"), "Elegí otro período. Las de hoy, una por una, están en «Ventas del día».", '<button class="btn" data-goto="today-sales">' + FB.icon("receipt", "icon-s") + "Ventas del día</button>");
+      body.innerHTML = B.empty("receipt", "No hubo ventas " + (P.id === "today" ? "hoy" : "en el período"), "Elegí otro período arriba. Las ventas de hoy, una por una, están en «Ventas del día».", '<button class="btn" data-goto="today-sales">' + FB.icon("receipt", "icon-s") + "Ventas del día</button>");
       return;
     }
     var html = '<div class="kpis">' +

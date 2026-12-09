@@ -186,6 +186,8 @@
   };
   C.block = function (title, body, o) {
     o = o || {};
+    // o.fold: desplegable, cerrado salvo o.open (14 · R8.3, el cierre guardado)
+    if (o.fold) return '<details class="card cr-block fold' + (o.cls ? " " + o.cls : "") + '"' + (o.attr || "") + (o.open ? " open" : "") + '><summary class="cr-block-head"><h3>' + title + "</h3>" + (o.right || "") + "</summary>" + body + "</details>";
     return '<section class="card cr-block' + (o.cls ? " " + o.cls : "") + '"' + (o.attr || "") + '><div class="cr-block-head"><h3>' + title + "</h3>" + (o.right || "") + "</div>" + body + "</section>";
   };
   C.elecRows = function (rows, other) {
@@ -243,21 +245,22 @@
     var html = '<div class="card cr-head3"><div><span>Contado</span><b class="num">' + FB.money(c.counted) + '</b></div><button data-act="explain-closing"><span>Esperado</span><b class="num explain">' + FB.money(c.expected) + "</b></button>" +
       '<div class="wide">' + C.diffPill(c.diff, true) + (c.recounts && c.recounts.length > 1 ? '<span class="t-detail">Se contó ' + c.recounts.length + " veces</span>" : "") + "</div></div>";
     if (Math.abs(c.diff) > C.TOPE) html += '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow">Pasa el tope de ' + FB.money(C.TOPE) + ": quedó para revisar.</div></div>";
-    if (c.note) html += '<div class="notice">' + FB.icon("message-circle", "icon") + '<div class="grow">«' + FB.esc(c.note) + "»</div></div>";
+    // 14 · R8.3: arriba, lo contado, lo esperado y la diferencia; lo demás, en desplegables cerrados, salvo lo que pide algo
+    if (c.note) html += C.block("La nota", '<p class="cr-foot-note" style="font-size:15px">«' + FB.esc(c.note) + "»</p>", { fold: true });
     if (c.late) html += C.block("Llegó después del cierre", C.rows(c.late.map(function (x) { return [x.what, "+ " + FB.money(x.amount), "", x.when + " · " + C.first(x.who)]; }).concat([["Esperado con eso", FB.money(c.expected + late)], ["Y la diferencia queda", C.diffPill(c.counted - c.expected - late), "total"]])) +
-      '<p class="cr-foot-note">El cierre conserva sus números. La diferencia quedó para revisar.</p>', { cls: "is-late", right: '<span class="pill urgent sm">Con ventas que llegaron después</span>' });
-    if (c.adjusted) html += C.block("Ajustes que lo corrigen", C.rows(c.adjusted.map(function (a) { return ["«" + FB.esc(a.why) + "»", signed(a.amount), "", a.when + " · " + C.first(a.who) + " · en la caja siguiente"]; })), { right: '<span class="pill pine sm">Con ajuste</span>' });
-    if (c.recounts && c.recounts.length > 1) html += C.block("Los recuentos", C.rows(c.recounts.map(function (v, i) { return [(i + 1) + ".º" + (i === c.recounts.length - 1 ? " · vale este" : ""), FB.money(v), "", C.diffText(v - c.expected)]; })));
-    html += C.block("El fondo", C.rows([["Quedó en el cajón", FB.money(c.left)], ["Se sacó al cerrar", FB.money(c.out), "", "Parte del cierre: no es un retiro"]]));
+      '<p class="cr-foot-note">El cierre conserva sus números. La diferencia quedó para revisar.</p>', { fold: true, cls: "is-late", right: '<span class="pill urgent sm">Con ventas que llegaron después</span>' });
+    if (c.adjusted) html += C.block("Ajustes que lo corrigen", C.rows(c.adjusted.map(function (a) { return ["«" + FB.esc(a.why) + "»", signed(a.amount), "", a.when + " · " + C.first(a.who) + " · en la caja siguiente"]; })), { fold: true, right: '<span class="pill pine sm">Con ajuste</span>' });
+    if (c.recounts && c.recounts.length > 1) html += C.block("Los recuentos", C.rows(c.recounts.map(function (v, i) { return [(i + 1) + ".º" + (i === c.recounts.length - 1 ? " · vale este" : ""), FB.money(v), "", C.diffText(v - c.expected)]; })), { fold: true });
+    html += C.block("El fondo", C.rows([["Quedó en el cajón", FB.money(c.left)], ["Se sacó al cerrar", FB.money(c.out), "", "Parte del cierre: no es un retiro"]]), { fold: true });
     html += C.block("Los movimientos", C.rows([["Fondo del cierre anterior", FB.money(c.startFund)]].concat(groups.map(function (g) { return [g.name, signed(g.total), "", g.n === 1 ? "1 movimiento" : g.n + " movimientos"]; }))
-      .concat(o.voided ? [["Anulados (" + o.voided + ")", "no cuentan", "muted"]] : []).concat([["Esperado", FB.money(c.expected), "total"]])), { right: '<span class="t-detail">Por tipo</span>' });
-    html += C.block("Medios electrónicos", C.elecRows(elec, o.other || [{ name: "Cuenta corriente", color: "account", total: Math.round(c.expected * 0.25 / 500) * 500, ops: 3 }, { name: "Saldo a favor", color: "credit-balance", total: 7000, ops: 1 }]), { right: '<span class="t-detail">No entran en la diferencia</span>' });
-    html += C.block("Lo cobrado por persona", C.personRows(o.people || [{ name: "Tomás Rivas", cash: Math.round(c.expected * 0.5 / 500) * 500, card: 64000, transfer: 18000 }, { name: "Lucía Ferreyra", cash: Math.round(c.expected * 0.32 / 500) * 500, card: 51000, transfer: 22000 }, { name: "Marcos Paz", cash: Math.round(c.expected * 0.18 / 500) * 500, card: 22000, transfer: 12000 }]));
-    html += C.block("Posnet y banco", compareBody(c), { attr: " data-compare-block", right: '<span class="t-detail">Opcional</span>' });
+      .concat(o.voided ? [["Anulados (" + o.voided + ")", "no cuentan", "muted"]] : []).concat([["Esperado", FB.money(c.expected), "total"]])), { fold: true, right: '<span class="t-detail">Por tipo</span>' });
+    html += C.block("Medios electrónicos", C.elecRows(elec, o.other || [{ name: "Cuenta corriente", color: "account", total: Math.round(c.expected * 0.25 / 500) * 500, ops: 3 }, { name: "Saldo a favor", color: "credit-balance", total: 7000, ops: 1 }]), { fold: true, right: '<span class="t-detail">No entran en la diferencia</span>' });
+    html += C.block("Lo cobrado por persona", C.personRows(o.people || [{ name: "Tomás Rivas", cash: Math.round(c.expected * 0.5 / 500) * 500, card: 64000, transfer: 18000 }, { name: "Lucía Ferreyra", cash: Math.round(c.expected * 0.32 / 500) * 500, card: 51000, transfer: 22000 }, { name: "Marcos Paz", cash: Math.round(c.expected * 0.18 / 500) * 500, card: 22000, transfer: 12000 }]), { fold: true });
+    html += C.block("Posnet y banco", compareBody(c), { fold: true, open: !c.compared, attr: " data-compare-block", right: '<span class="t-detail">Opcional</span>' });
     var pend = o.pending || (c.id === "c1" ? [C.PENDING_REFUNDS[0]] : []);
     if (pend.length) html += C.block("Reintegros sin hacer", '<div class="cr-ticks">' + pend.map(function (p, i) {
       return '<label class="cr-tick"><span class="l"><b>' + p.what + "</b><small>" + p.medium + " · " + FB.money(p.amount) + "</small></span>" + (o.canTick ? '<span class="row-flex"><span class="t-detail">Hecho</span><input type="checkbox" data-tick="' + i + '"></span>' : "") + "</label>";
-    }).join("") + '</div><p class="cr-foot-note">Pasan a la caja siguiente hasta que alguien los tilda.</p>');
+    }).join("") + '</div><p class="cr-foot-note">Pasan a la caja siguiente hasta que alguien los tilda.</p>', { fold: true, open: true });
     return '<div class="cr-closing stack">' + html + "</div>";
   };
   C.explainClosing = function (c, groups) {

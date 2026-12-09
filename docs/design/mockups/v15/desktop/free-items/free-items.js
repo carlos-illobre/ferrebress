@@ -33,7 +33,7 @@
     var l = list(), tb = FB.$("#fi-table tbody");
     FB.$("#fi-table thead").innerHTML = "<tr><th>Descripción</th><th class=\"num\">Cant.</th><th class=\"num\">Precio</th><th>Quién lo vendió</th><th>Cuándo</th><th>" + (S.view === "todo" ? "" : "Corresponde a") + "</th></tr>";
     if (!l.length) {
-      tb.innerHTML = '<tr><td colspan="6" style="padding:0"><div class="empty"><span class="badge">' + FB.icon("list-checks", "icon-l") + '</span><div class="t-section">' + (S.view === "todo" ? "No hay ítems libres para revisar" : "Todavía no se revisó ninguno") + "</div><p>" + (S.view === "todo" ? "Cuando en Vender se venda algo que no está en el catálogo, aparece acá para anotar a qué producto corresponde." : "Los que anotes o marques «Revisado» quedan acá.") + "</p></div></td></tr>";
+      tb.innerHTML = '<tr><td colspan="6" style="padding:0"><div class="empty"><span class="badge">' + FB.icon("list-checks", "icon-l") + '</span><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">' + (S.view === "todo" ? "No hay ítems libres para revisar" : "Todavía no se revisó ninguno") + (S.view === "todo" ? ' <button class="help-q" data-help="Lo que se vende como ítem libre en Vender aparece acá, para anotar a qué producto corresponde." aria-label="Por qué">?</button>' : ' <button class="help-q" data-help="Los que anotes o marques «Revisado» quedan acá." aria-label="Por qué">?</button>') + "</div></div></td></tr>";
       FB.$(".list-foot").textContent = ""; return;
     }
     tb.innerHTML = l.map(function (i) {
@@ -74,7 +74,7 @@
       var w = window.CUSTOMERS.norm(q.value.trim()).split(/\s+/).filter(Boolean);
       var r = CATALOG.filter(function (c) { var hay = window.CUSTOMERS.norm(c[0] + " " + c[1]); return w.every(function (x) { return hay.indexOf(x) >= 0; }); });
       tb.innerHTML = r.length ? r.map(function (c) { return '<tr data-row data-code="' + c[1] + '"><td><b>' + FB.esc(c[0]) + '</b><span class="t-detail">' + c[1] + '</span></td><td class="num nowrap">' + FB.money(c[2]) + '</td><td class="nowrap" style="text-align:right"><span class="t-detail" style="display:inline">Enter</span></td></tr>'; }).join("") :
-        '<tr><td><div class="empty" style="padding:20px"><div class="t-section">No hay un producto así</div><p>Probá con otra palabra o marcalo «Revisado».</p></div></td></tr>';
+        '<tr><td><div class="empty" style="padding:20px"><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">No hay un producto así <button class="help-q" data-help="Probá con otra palabra o marcalo «Revisado»." aria-label="Qué hacer">?</button></div></div></td></tr>';
       FB.$$("tr[data-row]", tb).forEach(function (tr) { tr.addEventListener("click", function () { choose(tr.dataset.code); }); });
     }
     function choose(code) {

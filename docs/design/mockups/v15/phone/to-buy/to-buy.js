@@ -98,7 +98,7 @@
   function renderList() {
     var el = $("[data-list]");
     if (!live().length) {
-      el.innerHTML = PD.empty("shopping-bag", "No hay nada para comprar", "", '<button class="btn" data-go="purchase-orders">' + FB.icon("clipboard-list", "icon-s") + "Ver los pedidos</button>");
+      el.innerHTML = PD.empty("shopping-bag", "No hay nada para comprar <button class=\"help-q\" data-help=\"Aparece lo que baja de su mínimo, lo que pide un cliente y lo que se pasa desde «No llevó».\" aria-label=\"Por qué\">?</button>", "", '<button class="btn" data-go="purchase-orders">' + FB.icon("clipboard-list", "icon-s") + "Ver los pedidos</button>");
       FB.decorate(el); return;
     }
     var rows = visibleRows();

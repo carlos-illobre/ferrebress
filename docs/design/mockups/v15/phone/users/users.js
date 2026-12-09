@@ -141,7 +141,7 @@
     if (soleSuper(p) && !more) notes.push('<div class="notice info">' + FB.icon("shield-check", "icon") + '<span class="grow">Único Superadministrador</span>' + hq("El único Superadministrador", "No se le cortan las sesiones ni se da de baja. Primero dale el rol a otra persona.") + "</div>");
     if (off) notes.push('<div class="notice">' + FB.icon("user-x", "icon") + '<span class="grow">De baja desde el ' + p.offSince + "</span>" + hq("De baja", "Conserva sus roles; sus celulares con huella, no.") + "</div>");
     if (never && !off) notes.push('<div class="notice urgent">' + FB.icon("clock", "icon") + '<span class="grow">Todavía no entró · avisale vos</span>' + hq("Todavía no entró", "No le llega ningún correo. Mientras tanto se le puede cambiar el correo o borrarla.") + "</div>");
-    var roles = p.roles.map(function (r) { var R = D.role(r); return '<div class="item role-line"><span class="tile sm">' + FB.icon(R.icon, "icon-s") + '</span><div class="main"><div class="t-row">' + R.name + "</div>" + (R.short || R.desc ? '<div class="t-detail">' + FB.esc(R.short || R.desc) + "</div>" : "") + "</div></div>"; }).join("");
+    var roles = p.roles.map(function (r) { var R = D.role(r); return '<div class="item role-line"><span class="tile sm">' + FB.icon(R.icon, "icon-s") + '</span><div class="main"><div class="t-row">' + R.name + "</div>" + (R.short || R.desc ? D.descFold(R, "t-detail") : "") + "</div></div>"; }).join("");
     var bottom = [];
     if (mayManage(p) && !off && !me && !soleSuper(p)) bottom.push('<button class="btn btn-danger block" data-act="deactivate" data-net>' + FB.icon("user-x", "icon-s") + "Dar de baja</button>");
     if (mayManage(p) && off) bottom.push('<button class="btn btn-dark block" data-act="reactivate" data-net>' + FB.icon("user-check", "icon-s") + "Dar de alta</button>");
@@ -243,7 +243,7 @@
       FB.$("[data-roles]", el).innerHTML = D.ROLES.map(function (r) {
         var on = picked.indexOf(r.id) >= 0, lock = lockOf(r);
         return '<div class="role-sw' + (on ? " is-on" : "") + (lock ? " is-locked" : "") + '" data-rid="' + r.id + '"><span class="tile sm">' + FB.icon(r.icon, "icon-s") + '</span><div class="main"><div class="t-row">' + r.name + "</div>" +
-          (r.short || r.desc ? '<div class="ds">' + FB.esc(r.short || r.desc) + "</div>" : '<div class="ds none">Sin descripción</div>') + '<div class="ds">' + plural(r.perms.length, "permiso", "permisos") + "</div>" +
+          D.descFold(r, "ds") + '<div class="ds">' + plural(r.perms.length, "permiso", "permisos") + "</div>" +
           (lock ? '<div class="lock">' + FB.icon("lock", "icon-s") + lock + "</div>" : "") + "</div>" +
           '<button class="switch' + (on ? " is-on" : "") + '" role="switch" aria-checked="' + on + '" aria-label="' + r.name + '"' + (lock ? " disabled" : "") + "></button></div>";
       }).join("");
@@ -267,6 +267,7 @@
       if (o.onChange) o.onChange(changed, picked.slice(), gain, lose);
     }
     el.addEventListener("click", function (e) {
+      if (e.target.closest(".ds-fold")) return; // abrir la descripción larga no prende ni apaga el rol
       var sw = e.target.closest(".role-sw");
       if (sw && !sw.classList.contains("is-locked")) {
         var id = sw.dataset.rid, i = picked.indexOf(id);

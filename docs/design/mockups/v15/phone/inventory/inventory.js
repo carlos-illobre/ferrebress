@@ -32,7 +32,7 @@
   B.mount(function (body, D) {
     var profit = B.can("profit"), I = D.invested, html = "";
     if (B.data === "empty") {
-      body.innerHTML = B.empty("package", "Todavía no hay stock contado", "El dinero invertido aparece cuando se cuentan los productos.", '<button class="btn" data-goto="counts">' + FB.icon("clipboard-list", "icon-s") + "Ir a Conteos</button>");
+      body.innerHTML = B.empty("package", "Todavía no hay stock contado", "El dinero invertido aparece cuando se cuentan los productos: cantidad por costo. Se cuentan en Depósito → Conteos.", '<button class="btn" data-goto="counts">' + FB.icon("clipboard-list", "icon-s") + "Ir a Conteos</button>");
       return;
     }
     if (profit) {

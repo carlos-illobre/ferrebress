@@ -87,7 +87,7 @@
 
   /* ---------- Las partes ---------- */
   function parts() {
-    var p = [["account", "Cuenta"], ["data", "Datos", seesDocs()], ["payments", "Pagos"], ["credit", "Saldo a favor", c.credit || CREDIT[c.id]], ["purchases", "Compras", seesDocs()]];
+    var p = [["account", "Cuenta"], ["data", "Datos", seesDocs()], ["payments", "Pagos"], ["credit", "Saldo a favor", !!(c.credit || CREDIT[c.id])], ["purchases", "Compras", seesDocs()]];
     return p.filter(function (x) { return x[2] === undefined || x[2]; });
   }
   function renderParts() {
@@ -141,7 +141,7 @@
     }).concat(vp.map(function (v) { return '<div class="mini-line is-gone"><span class="nm">Deuda anterior</span><span class="am num">' + FB.money(v.amount) + '</span><span class="sub"><span class="pill outline">Anulada</span><span>' + v.date + " · por " + v.by.split(" ")[0] + " el " + v.at + ": «" + v.why + "»</span></span></div>"; })).join("");
     var unpaid = '<div class="card sc-box"><div class="sec">Ventas impagas</div>' +
       (c.unpaid.length || vp.length ? '<div class="mini-lines">' + rows + "</div>" + (c.debt ? window.SC.kv([], ["Debe", FB.money(c.debt)]) : "") :
-        '<div class="empty" style="padding:20px 8px"><div class="badge">' + FB.icon("circle-check", "icon-xl") + '</div><div class="t-section">No debe nada</div><p>' + (c.account ? "Cuando compre en cuenta corriente, la venta aparece acá hasta que la pague." : "No tiene la cuenta corriente habilitada.") + "</p></div>") +
+        '<div class="empty" style="padding:20px 8px"><div class="badge">' + FB.icon("circle-check", "icon-xl") + '</div><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">No debe nada <button class="help-q" data-help="' + (c.account ? "Cuando compre en cuenta corriente, la venta aparece acá hasta que la pague." : "No tiene la cuenta corriente habilitada.") + '" aria-label="Por qué está vacía">?</button></span></div></div>') +
       "</div>";
     return unpaid + aging + view;
   }
@@ -158,7 +158,7 @@
 
   function partPayments() {
     var list = PAYMENTS[c.id] || [];
-    if (!list.length) return window.SC.empty("receipt", "Todavía no hay pagos", "Los pagos de su cuenta aparecen acá, con a qué ventas se aplicaron.");
+    if (!list.length) return window.SC.empty("receipt", '<span style="display:inline-flex;gap:8px;align-items:center">Todavía no hay pagos <button class="help-q" data-help="Los pagos de su cuenta aparecen acá, con a qué ventas se aplicaron." aria-label="Por qué está vacía">?</button></span>');
     return '<div class="card sc-box"><div class="mini-lines">' + list.map(function (p) {
       var v = p.voided;
       return '<div class="mini-line' + (v ? " is-gone" : "") + '"><span class="nm">Pago del ' + p.date + '</span><span class="am num">' + FB.money(p.amount) + "</span>" +

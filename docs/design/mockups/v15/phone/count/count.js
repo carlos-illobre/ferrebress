@@ -1,7 +1,7 @@
 /* El conteo en el celular (16 · pantalla 4): contar Sanitarios, a ciegas (R4.2).
    Arriba, cuánto va y quiénes cuentan; la lista, primero lo que falta y después lo contado;
    abajo, a mano del pulgar: el buscador y «Escanear»; «Contar escaneando» es una forma de «Escanear», que se elige
-   al abrir la cámara (R4.4). «Revisar y cerrar» va en el «…» mientras falta contar; con todo contado, a la vista (R6.1, E88).
+   al abrir la cámara (R4.4). «Revisar y cerrar» siempre a la vista: uno más mientras falta contar; con todo contado, la acción principal (R6.1).
    Estados: ?sector=open|empty|done · ?lost=1 (renglones perdidos al volver la conexión, R8.5) */
 (function () {
   "use strict";
@@ -59,7 +59,7 @@
     '<button class="btn btn-dark scan" data-act="scan" aria-label="Escanear"><i class="icon-l" data-icon="scan-barcode"></i></button></div>' +
     '<div class="cb-acts" data-review-row hidden><button class="btn lg btn-primary" data-act="review" data-net data-perm-btn="adjustStock"><i class="icon" data-icon="list-checks"></i>Revisar y cerrar</button></div></div>';
   var main = document.createElement("main"); main.id = "screen";
-  main.innerHTML = '<div data-lost></div><div data-head></div><div data-list></div>';
+  main.innerHTML = '<div data-copy></div><div data-lost></div><div data-head></div><div data-list></div>';
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(bar, document.body.firstChild);
   document.body.insertBefore(tpl, document.body.firstChild);
@@ -132,8 +132,10 @@
   function bindGo(el) { $$("[data-go]", el).forEach(function (b) { b.addEventListener("click", function () { FB.go(b.dataset.go, "pop"); }); }); }
   function paintBar() {
     var rv = $('[data-act="review"]'); if (!rv) return;
-    // A la vista solo con todo contado; mientras falta, en el «…» (R6.1, E88)
-    $("[data-review-row]").hidden = !FB.can("adjustStock") || !ROWS.length || todo().length > 0;
+    // 16 · R6.1: en el celular, un botón siempre a la vista; mientras falta contar es uno más (lila suave),
+    // y con todo contado pasa a ser la acción principal (turquesa)
+    $("[data-review-row]").hidden = !FB.can("adjustStock") || !ROWS.length;
+    rv.classList.toggle("btn-primary", !todo().length); rv.classList.toggle("btn-soft", !!todo().length);
     var off = FB.offline() || S.discarded;
     rv.disabled = off;
     $('[data-act="scan"]').disabled = $("#cn-q").disabled = S.discarded;
@@ -280,7 +282,6 @@
   function moreMenu() {
     var off = FB.offline();
     FB.menu({ title: "Conteo de " + SEC.name, subtitle: counted().length + " de " + ROWS.length + " contados", items: [
-      FB.can("adjustStock") && todo().length ? { icon: "list-checks", label: "Revisar y cerrar", sub: off ? null : "Faltan contar " + todo().length + ": quedan en «No se contó»", disabled: off, why: off ? "Necesita conexión" : null, onClick: review } : null,
       { icon: "history", label: "Historial de conteos", onClick: function () { FB.go("count-history"); } },
       "sep",
       { icon: "trash-2", label: "Descartar el conteo", danger: true, disabled: off, why: off ? "Necesita conexión" : "Se pierde lo contado; el stock no cambia", onClick: discard }
@@ -302,9 +303,28 @@
     } else FB.go("count-review");
   }
 
+
+  /* 15 · R6.6: una copia vieja avisa de cuándo es y ofrece «Ponerla al día con datos», con cuánto va a bajar;
+     se sigue trabajando con la que hay. Estado de la maqueta: ?copy=old */
+  function copyNotice() {
+    if (new URLSearchParams(location.search).get("copy") !== "old") return "";
+    return '<div class="notice urgent" data-copy-old style="margin-bottom:12px;align-items:center;flex-wrap:wrap">' + FB.icon("database", "icon") + '<span class="grow">Copia del jueves 3</span>' +
+      '<button class="help-q" data-help="Pasaron más de 3 días sin ponerse al día por Wi-Fi. Podés seguir trabajando con la que hay." data-help-title="La copia" aria-label="Por qué avisa">?</button>' +
+      '<button class="btn sm' + (FB.offline() ? " is-offline-dim" : "") + '" data-copy-update style="flex-basis:100%"' + (FB.offline() ? ' title="Necesita conexión"' : "") + '>Ponerla al día con datos · 1,2 MB</button></div>';
+  }
+  function wireCopy(root) {
+    var b = root.querySelector("[data-copy-update]"); if (!b) return;
+    b.addEventListener("click", function () { FB.busy(b, 900, null, function () { var n = root.querySelector("[data-copy-old]"); if (n) n.remove(); FB.toast("La copia quedó al día", { ok: true }); }); });
+  }
+  function copyState() {
+    FB.addState({ id: "copy", label: "La copia del dispositivo", value: new URLSearchParams(location.search).get("copy") || "fresh", options: [["fresh", "Al día"], ["old", "Vieja: de hace 5 días (15 · R6.6)"]],
+      onChange: function (v) { var u = new URL(location.href); u.searchParams.set("copy", v); location.href = u.toString(); } });
+  }
+
   /* ---------------- Arranque ---------------- */
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$;
+    copyState(); var cp = $("[data-copy]"); cp.innerHTML = copyNotice(); FB.decorate(cp); wireCopy(cp);
     render();
     var inp = $("#cn-q"), clr = $('[data-act="clear-q"]');
     if (inp) {

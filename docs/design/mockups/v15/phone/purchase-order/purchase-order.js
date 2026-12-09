@@ -89,7 +89,7 @@
   function linesHtml() {
     var sent = !draft(), showGot = sent && O.status !== "cancelled";
     var head = '<div class="po-lh"><span class="t-section">' + O.lines.length + (O.lines.length === 1 ? " renglón" : " renglones") + "</span>" + "" + "</div>";
-    if (!O.lines.length) return head + '<div class="card">' + PD.empty("package-plus", "El pedido está vacío", "Buscá o escaneá abajo un producto de " + D.sup(O.sup).name + ".") + "</div>";
+    if (!O.lines.length) return head + '<div class="card">' + PD.empty("package-plus", 'El pedido está vacío <button class="help-q" data-help="Buscá o escaneá un producto de ' + FB.esc(D.sup(O.sup).name) + '." aria-label="Cómo se llena">?</button>', "") + "</div>";
     return head + '<div class="list">' + O.lines.map(function (l, i) {
       var p = P(l.pid), miss = Math.max(0, l.qty - l.got), b = boxes(p, l.qty);
       var end = "";
@@ -99,6 +99,7 @@
       return '<div class="item has-thumb po-line' + (l.fresh ? " dp-row is-fresh" : "") + '" data-i="' + i + '">' + D.thumb(p, "thumb") + '<span class="main"><span class="t-row clamp-2">' + FB.esc(p.desc) + '</span><span class="t-detail">' + l.code + " · " + FB.esc(p.brand) + (p.box ? " · de a " + p.box : "") + "</span>" +
         (l.client ? '<span class="pills"><span class="pill sm pine">' + FB.icon("user-check", "icon-s") + "Para " + D.customers[l.client] + "</span></span>" : "") +
         (showGot && l.got ? '<span class="t-detail">Llegó ' + FB.qty(l.got, p.unit) + "</span>" : "") +
+        (costs() && p.cost ? '<span class="t-detail num">' + PD.cents(p.cost * l.qty) + " · " + PD.cents(p.cost) + " c/u</span>" : "") + // 11 · pantalla 3: con «Ver costos», el costo de cada renglón
         (editable() ? '<span class="po-edit"><span class="qty' + (l.err ? " is-invalid" : "") + '"><button data-minus="' + i + '" aria-label="Menos">' + FB.icon("minus", "icon-s") + '</button><input class="num" data-qty="' + i + '" inputmode="' + (p.box ? "numeric" : "decimal") + '" value="' + (p.box ? l.qty / p.box : String(l.qty).replace(".", ",")) + '" aria-label="' + (p.box ? "Cajas" : "Cantidad") + '"><span class="unit">' + (p.box ? boxWord(p, l.qty / p.box) : p.unit) + "</span>" + '<button data-plus="' + i + '" aria-label="Más">' + FB.icon("plus", "icon-s") + '</button></span><button class="btn btn-plain btn-icon" data-rm="' + i + '" aria-label="Quitar el renglón">' + FB.icon("trash-2", "icon") + "</button></span>" +
           (l.err ? '<span class="error-text">' + FB.icon("circle-alert", "icon-s") + l.err + "</span>" : l.rounded === l.qty && p.box ? '<span class="tb-warn">' + FB.icon("package", "icon-s") + "Viene de a " + p.box + ": quedan " + FB.thousands(l.qty) + "</span>" : p.box ? '<span class="t-detail"><b>' + FB.qty(l.qty, p.unit) + "</b> · de a " + p.box + "</span>" : "") : "") +
         "</span>" + end + "</div>";

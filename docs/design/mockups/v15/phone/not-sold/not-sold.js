@@ -63,7 +63,7 @@
     var list = groups(), box = $("[data-list]");
     if (!list.length) {
       var other = S.reason !== "all" || S.period !== "month";
-      box.innerHTML = '<div style="margin-top:12px">' + window.SC.empty("clipboard-list", "En este período no se anotó nada", "Se anota en Vender, con «No llevó».", other ? '<button class="btn" data-clear>Ver este mes, con todos los motivos</button>' : "") + "</div>";
+      box.innerHTML = '<div style="margin-top:12px">' + window.SC.empty("clipboard-list", "En este período no se anotó nada <button class=\"help-q\" data-help=\"Se anota en Vender, con «No llevó».\" aria-label=\"Cómo se anota\">?</button>", "", other ? '<button class="btn" data-clear>Ver este mes, con todos los motivos</button>' : "") + "</div>";
       FB.decorate(box);
       var c = $("[data-clear]", box); if (c) c.addEventListener("click", function () { S.reason = "all"; S.period = "month"; render(); });
       return;

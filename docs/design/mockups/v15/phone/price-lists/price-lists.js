@@ -43,7 +43,7 @@
     var costs = FB.can("viewCosts");
     var n = active().filter(function (s) { return !s.own; }).length;
     // 1.5: una línea chica con cuántos hay y, al lado, solo los pendientes que existen (filtran al tocarlos)
-    var h = '<span class="quiet pl-n"><b>' + n + "</b> " + (n === 1 ? "proveedor" : "proveedores") + "</span>";
+    var h = '<span class="quiet pl-n"><b>' + n + "</b> " + (n === 1 ? "proveedor" : "proveedores") + " y la lista propia</span>";
     if (costs) h += stat("waiting", count("waiting"), "hourglass", "urgent") + stat("unreadable", count("unreadable"), "file-x", "error") + stat("question", count("question"), "message-circle", "");
     $("[data-stats]").innerHTML = CAT.SUPPLIERS.length ? h : "";
     FB.decorate($("[data-stats]"));
@@ -95,8 +95,8 @@
   function renderList() {
     var el = $("[data-list]"), rows = visible(), up = FB.can("loadLists");
     if (!CAT.SUPPLIERS.length) {
-      el.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("file-spreadsheet", "icon-xl") + '</div><div class="t-section">Todavía no hay proveedores</div><p>' +
-        (up ? "El primer paso es subir la primera lista: el proveedor se da de alta al subirla." : FB.can("manageSuppliers") ? "El primer paso es dar de alta un proveedor." : "Los da de alta quien carga las listas.") + "</p>" +
+      el.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("file-spreadsheet", "icon-xl") + '</div><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">Todavía no hay proveedores <button class="help-q" data-help="' +
+        (up ? "El primer paso es subir la primera lista: el proveedor se da de alta al subirla." : FB.can("manageSuppliers") ? "El primer paso es dar de alta un proveedor." : "Los da de alta quien carga las listas.") + '" aria-label="Cómo se empieza">?</button></div>' +
         (up ? '<button class="btn btn-primary" data-act="upload">' + FB.icon("upload", "icon-s") + "Subir la primera lista</button>" : FB.can("manageSuppliers") ? '<button class="btn btn-dark" data-act="new">' + FB.icon("user-plus", "icon-s") + "Proveedor nuevo</button>" : "") + "</div>";
     } else if (!rows.length) {
       el.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("search-x", "icon-xl") + '</div><div class="t-section">' + (S.q ? "No hay un proveedor «" + FB.esc(S.q) + "»" : "No hay proveedores así") + "</div>" +

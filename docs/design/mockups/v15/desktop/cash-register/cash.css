@@ -115,3 +115,18 @@
 .media-card .media-list { padding: 0 6px 4px; }
 .why { display: flex; align-items: center; justify-content: center; gap: 6px; }
 .since .quieter { font-weight: 600; }
+
+/* El bloque del cierre como desplegable (14 · R8.3): cerrado al abrir, salvo lo que pide algo */
+.closing details.block.fold > summary { list-style: none; cursor: pointer; user-select: none; }
+.closing details.block.fold > summary::-webkit-details-marker { display: none; }
+.closing details.block.fold > summary::after {
+  content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 0 2px; border-right: 2px solid var(--pine); border-bottom: 2px solid var(--pine);
+  transform: translateY(-2px) rotate(45deg); transition: transform var(--time) var(--ease);
+}
+.closing details.block.fold[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.closing details.block.fold:not([open]) > summary { border-bottom: 0; }
+.closing details.block.fold > summary:hover { background: var(--sunken); }
+.closing details.block.fold[open] > summary ~ * { animation: disclose var(--time) var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .closing details.block.fold > summary::after { transition: none; } .closing details.block.fold[open] > summary ~ * { animation: none; } }
+body.motion-off .closing details.block.fold > summary::after { transition: none; }
+body.motion-off .closing details.block.fold[open] > summary ~ * { animation: none; }

@@ -435,7 +435,7 @@
     var Q = [300, 200, 100, 50, 25];
     function priceFor(m) { return Math.ceil(p.cost * (1 + m / 100) / STEP) * STEP; }
     var body = FB.h('<div style="display:grid;gap:14px">' +
-      '<dl class="facts"><dt>Producto</dt><dd>' + FB.esc(p.desc) + "</dd><dt>Costo</dt><dd class='num'>" + FB.money(p.cost) + "</dd><dt>Margen de hoy</dt><dd>" + (current != null ? current + " % · " + FB.money(p.price) : "Sin margen") + "</dd></dl>" +
+      '<dl class="facts"><dt>Producto</dt><dd>' + FB.esc(p.desc) + "</dd><dt>Costo</dt><dd class='num'>" + FB.money(p.cost, { decimals: 2 }) + "</dd><dt>Margen de hoy</dt><dd>" + (current != null ? current + " % · " + FB.money(p.price) : "Sin margen") + "</dd></dl>" +
       '<div class="field"><div class="label">Márgenes rápidos <span class="optional">teclas 1 a 5</span></div><div class="quick-margins">' + Q.map(function (m, k) { return '<button data-m="' + m + '">' + m + " %<small>" + (k + 1) + " · " + FB.money(priceFor(m)) + "</small></button>"; }).join("") + "</div></div>" +
       '<div class="field"><label for="mg-pct">U otro</label><div class="input-group" style="width:160px"><input id="mg-pct" class="input num" inputmode="numeric" placeholder="' + (current || "") + '"><span class="affix end">%</span></div></div>' +
       '<div class="notice info" data-prev hidden></div><div class="t-detail">Queda guardado en el producto, como si lo cambiaras en su ficha, y el renglón toma el precio nuevo.</div></div>');
@@ -771,8 +771,8 @@
     var st = FB.state.conn;
     if (!(st === "offline" || st === "red") && !S.overLimitHours) { $(".copy-note").hidden = true; return; }
     var b;
-    if (S.overLimitHours) b = FB.h('<div class="offline-banner red sale-owned fade-in">' + FB.icon("wifi-off", "icon") + '<span class="grow">Hace 25 horas que este dispositivo no habla con el servidor: buscá internet. Hasta entonces, la venta se ve pero no se cobra ni se cambia.</span></div>');
-    else b = FB.h('<div class="offline-banner amber sale-owned fade-in">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión: vendés con la copia del catálogo de hoy 9:15, sin costos. Lo que cobres sale solo cuando vuelva internet.</span></div>');
+    if (S.overLimitHours) b = FB.h('<div class="offline-banner red sale-owned fade-in">' + FB.icon("wifi-off", "icon") + '<span class="grow">Hace 25 horas sin internet: buscá conexión</span><button class="help-q" data-help="Pasado el tope de horas que fija Administración, la venta se ve pero no se cobra ni se cambia." data-help-title="Sin conexión">?</button></div>');
+    else b = FB.h('<div class="offline-banner amber sale-owned fade-in">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · catálogo de hoy 9:15. Vendés igual.</span><button class="help-q" data-help="Se vende con la copia del catálogo, sin costos. Lo que cobres sale solo cuando vuelva internet." data-help-title="Sin conexión">?</button></div>');
     var sec = document.querySelector(".screen"); sec.parentNode.insertBefore(b, sec);
     var cn = $(".copy-note"); cn.hidden = false; cn.textContent = "Copia de hoy 9:15";
   }

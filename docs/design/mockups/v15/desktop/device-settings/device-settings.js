@@ -45,8 +45,8 @@
   var main = document.createElement("main"); main.id = "screen";
   main.innerHTML =
     '<div class="ds">' +
-    '  <div class="card as-you-have"><span class="tile">' + '<i class="icon" data-icon="settings"></i>' + '</span><div class="grow"><div class="t-label" style="margin-bottom:2px">Así la tenés</div><div class="what"></div></div>' +
-    '    <button class="help-q" data-who-help data-help-title="Así la tenés" aria-label="A quién vale">?</button><button class="btn sm btn-plain" data-act="reset" data-key="V"><i class="icon-s" data-icon="rotate-ccw"></i>Volver a como viene</button></div>' +
+    '  <div class="card as-you-have"><span class="tile">' + '<i class="icon" data-icon="settings"></i>' + '</span><div class="grow"><div class="t-label" style="margin-bottom:2px">Así la tenés · <span class="who"></span></div><div class="what"></div></div>' +
+    '    <button class="help-q" data-who-help data-help-title="Así la tenés" aria-label="Cómo vale">?</button><button class="btn sm btn-plain" data-act="reset" data-key="V"><i class="icon-s" data-icon="rotate-ccw"></i>Volver a como viene</button></div>' +
     '  <div class="ds-cols">' +
     '    <section class="card ds-card"><div class="card-head"><span class="tile">' + '<i class="icon" data-icon="laptop"></i>' + '</span><div style="flex:1;min-width:0"><div class="t-section">Esta computadora</div><div class="quieter">Chrome en Windows</div></div></div>' +
     '      <div class="ds-body prefs"></div></section>' +
@@ -72,7 +72,9 @@
     ].filter(function (p) { return p[1]; });
     $(".as-you-have .what").innerHTML = parts.map(function (p) { return '<span class="' + (p[0] === changed ? "changed" : "") + '">' + p[1] + "</span>"; }).join("");
     $('[data-act="reset"]').hidden = asViene();
-    $("[data-who-help]").dataset.help = "Vale solo para " + FB.person().name.split(" ")[0] + " en esta computadora. Cada cambio vale en el momento.";
+    // 04 · R1.2: arriba dice a quién vale lo elegido, como en el celular; el «?» explica el resto
+    $(".as-you-have .who").textContent = "Solo para " + FB.person().name.split(" ")[0] + " en esta computadora";
+    $("[data-who-help]").dataset.help = "Cada cambio vale en el momento, sin recargar. Los colores, para cualquiera que use esta computadora.";
   }
   // 1.5: la línea que explica va al «?»; lo que es un estado («!texto») queda a la vista, corto
   function prefRow(id, icon, name, line, ctrl, more, key, status) {
@@ -121,7 +123,7 @@
         '<span class="pal-nm">' + p[1] + "</span></button>";
     }).join("");
     return prefRow("palette", "palette", "Colores", "Vale para esta computadora, para todos los que la usan. Lo impreso no cambia: tickets, presupuestos y etiquetas salen igual.", "",
-      '<div class="palette-pick" role="radiogroup" aria-label="Colores" data-act="palette-next" data-key="C">' + sw + "</div>");
+      '<div class="palette-pick" role="radiogroup" aria-label="Colores" data-act="palette-next" data-key="C">' + sw + "</div>", null, "Para todos en esta computadora"); // 04 · R11.3: el renglón lo dice en una línea
   }
   function paintPalette() {
     var cur = pal();

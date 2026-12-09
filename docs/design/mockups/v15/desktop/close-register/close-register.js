@@ -26,7 +26,7 @@
       var s = STEPS[n - 1], cls = n < S.step ? "is-done" : n === S.step ? "is-current" : "";
       return '<li class="' + cls + '" data-step="' + n + '"><span class="n">' + (n < S.step ? FB.icon("check", "icon-s") : i + 1) + '</span><span class="tx">' + s[0] + "<small>" + (OFF && n === 5 ? "Queda «Sin mandar»" : s[1]) + "</small></span></li>";
     }).join("") + '<li class="cut" style="display:block">' + FB.icon("clock", "icon-s") + " Corte: hoy, " + CUT + ' <button class="help-q" data-help="Lo que se cobre mientras contás ya es de la caja siguiente." data-help-title="El corte">?</button>' +
-      (OFF ? "<br>" + FB.icon("wifi-off", "icon-s") + " Sin conexión: lo esperado y la diferencia se ven cuando vuelva." : "") + "</li></ol>";
+      (OFF ? '<span class="cut-off">' + FB.icon("wifi-off", "icon-s") + "<span>Sin conexión: lo esperado y la diferencia se ven cuando vuelva.</span></span>" : "") + "</li></ol>";
   }
 
   /* ---------- 1 · Contar ---------- */

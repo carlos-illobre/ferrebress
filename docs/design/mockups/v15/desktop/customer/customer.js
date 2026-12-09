@@ -1,6 +1,6 @@
 /* La ficha del cliente (13 · pantalla 2), con lo que vive adentro: Cobrar una cuenta (pantalla 4, con
    FB.openCharge), el resumen de cuenta (pantalla 5, hoja lateral), «Recordar» (R9.4) y Unir dos clientes
-   (pantalla 7, diálogo). Arriba, siempre: nombre, teléfono y saldo. Abajo, las partes con Alt 1 a Alt 5. */
+   (pantalla 7, diálogo). Arriba, siempre: nombre, teléfono y saldo. Abajo, las partes con Alt D, U, F, P y M (13 · pantalla 2, teclado). */
 (function () {
   "use strict";
   var Q = new URLSearchParams(location.search);
@@ -77,7 +77,7 @@
 
   /* ---------- Las partes ---------- */
   function parts() {
-    var p = [["account", "Cuenta", "1"], ["data", "Datos", "2", seesDocs()], ["payments", "Pagos", "3"], ["credit", "Saldo a favor", "4", c.credit || CREDIT[c.id]], ["purchases", "Compras", "5", seesDocs()]];
+    var p = [["account", "Cuenta", "U"], ["data", "Datos", "D", seesDocs()], ["payments", "Pagos", "P"], ["credit", "Saldo a favor", "F", !!(c.credit || CREDIT[c.id])], ["purchases", "Compras", "M", seesDocs()]];
     return p.filter(function (x) { return x[3] === undefined || x[3]; });
   }
   function renderParts() {
@@ -107,12 +107,12 @@
     var vp = VOIDED_PRIOR[c.id] || [];
     var rows = c.unpaid.map(function (u) {
       return '<tr><td class="nowrap">' + u.date + '</td><td><b>' + (u.prior ? "Deuda anterior" : u.label) + '</b><span class="t-detail">' + (u.prior ? "La del cuaderno · no es una venta" : "Factura " + (u.inv || "B")) + '</span></td><td class="num">' + FB.money(u.amount) + '</td><td class="num"><b>' + FB.money(u.left) + '</b></td><td class="nowrap">' + (u.days > C.lateDays ? '<span class="pill error">' + u.days + " días</span>" : u.days + " días") + "</td>" +
-        '<td class="nowrap" style="text-align:right">' + (u.prior && manage ? '<button class="btn sm btn-plain" data-a="void-prior" data-id="' + u.id + '">Anular</button>' : "") + "</td></tr>";
+        '<td class="nowrap" style="text-align:right">' + (u.prior && manage ? '<button class="btn sm btn-plain' + (off() ? " is-offline-dim" : "") + '" data-a="void-prior" data-id="' + u.id + '"' + (off() ? ' title="Necesita conexión"' : "") + '>Anular</button>' : "") + "</td></tr>";
     }).concat(vp.map(function (v) { return '<tr class="muted"><td class="nowrap"><s>' + v.date + "</s></td><td><s>Deuda anterior</s><span class=\"t-detail\">Anulada por " + v.by.split(" ")[0] + " el " + v.at + ": «" + v.why + "»</span></td><td class=\"num\"><s>" + FB.money(v.amount) + '</s></td><td class="num">—</td><td><span class="pill outline">Anulada</span></td><td></td></tr>'; })).join("");
-    var unpaid = '<div class="card cu-box" style="min-width:0"><div class="sec-title"><span class="grow">Ventas impagas</span>' + (manage && c.account ? gray('<button class="btn sm btn-plain" data-a="add-prior" data-key="D">' + FB.icon("notebook-pen", "icon-s") + "Cargar deuda anterior</button>") : "") + "</div>" +
+    var unpaid = '<div class="card cu-box" style="min-width:0"><div class="sec-title"><span class="grow">Ventas impagas</span>' + (manage && c.account ? gray('<button class="btn sm btn-plain" data-a="add-prior">' + FB.icon("notebook-pen", "icon-s") + "Cargar deuda anterior</button>") : "") + "</div>" +
       (c.unpaid.length || vp.length ? '<div class="table-wrap"><table class="table tight"><thead><tr><th>Fecha</th><th>Qué</th><th class="num">Importe</th><th class="num">Falta</th><th>Días</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
         (c.debt ? '<div class="kv" style="margin-top:10px"><div class="ln tot"><span>Debe</span><span class="v num">' + FB.money(c.debt) + "</span></div></div>" : "") :
-        '<div class="empty" style="padding:28px"><span class="badge">' + FB.icon("circle-check", "icon-l") + '</span><div class="t-section">No debe nada</div><p>' + (c.account ? "Cuando compre en cuenta corriente, la venta aparece acá hasta que la pague." : "No tiene la cuenta corriente habilitada.") + "</p></div>") + "</div>";
+        '<div class="empty" style="padding:28px"><span class="badge">' + FB.icon("circle-check", "icon-l") + '</span><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">No debe nada <button class="help-q" data-help="' + (c.account ? "Cuando compre en cuenta corriente, la venta aparece acá hasta que la pague." : "No tiene la cuenta corriente habilitada.") + '" aria-label="Por qué está vacía">?</button></span></div></div>') + "</div>";
     return '<div class="cu-grid">' + gray(setup) + unpaid + "</div>";
   }
 
@@ -128,7 +128,7 @@
 
   function partPayments() {
     var list = PAYMENTS[c.id] || [];
-    if (!list.length) return '<div class="card cu-box"><div class="empty" style="padding:28px"><span class="badge">' + FB.icon("receipt", "icon-l") + '</span><div class="t-section">Todavía no hay pagos</div><p>Los pagos de su cuenta aparecen acá.</p></div></div>';
+    if (!list.length) return '<div class="card cu-box"><div class="empty" style="padding:28px"><span class="badge">' + FB.icon("receipt", "icon-l") + '</span><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">Todavía no hay pagos <button class="help-q" data-help="Los pagos de su cuenta aparecen acá." aria-label="Por qué está vacía">?</button></span></div></div></div>';
     return '<div class="card cu-box"><div class="table-wrap"><table class="table tight"><thead><tr><th>Fecha</th><th class="num">Importe</th><th>Medios</th><th>Cobró</th><th>Se aplicó a</th><th></th></tr></thead><tbody>' + list.map(function (p) {
       var v = p.voided;
       return "<tr" + (v ? ' class="muted"' : "") + '><td class="nowrap">' + (v ? "<s>" + p.date + "</s>" : p.date) + '</td><td class="num nowrap"><b>' + (v ? "<s>" + FB.money(p.amount) + "</s>" : FB.money(p.amount)) + "</b></td>" +
@@ -136,7 +136,7 @@
         '<td class="nowrap">' + p.who.split(" ")[0] + "</td>" +
         '<td style="font-size:13px">' + p.to.map(function (t) { return t[0] + " · " + FB.money(t[1]); }).join("<br>") + (p.credit ? '<br><span class="mp pay-balance">' + FB.money(p.credit) + " quedó a favor</span>" : "") +
         (v ? '<span class="t-detail">Anulado por ' + v.by.split(" ")[0] + " el " + v.at + ": «" + v.why + "»" + (v.outside ? " · " + v.outside + (v.done ? " ✓ hecho" : " · falta hacerlo") : "") + "</span>" : "") + "</td>" +
-        '<td class="nowrap" style="text-align:right">' + (v ? '<span class="pill outline">Anulado</span>' : '<button class="btn sm btn-plain" data-a="receipt" data-id="' + p.id + '">' + FB.icon("send", "icon-s") + "Recibo</button>" + (can("collectAccounts") ? '<button class="btn sm btn-plain" data-a="void-pay" data-id="' + p.id + '">Anular</button>' : "")) + "</td></tr>";
+        '<td class="nowrap" style="text-align:right">' + (v ? '<span class="pill outline">Anulado</span>' : '<button class="btn sm btn-plain" data-a="receipt" data-id="' + p.id + '">' + FB.icon("send", "icon-s") + "Recibo</button>" + (can("collectAccounts") ? '<button class="btn sm btn-plain' + (off() ? " is-offline-dim" : "") + '" data-a="void-pay" data-id="' + p.id + '"' + (off() ? ' title="Necesita conexión"' : "") + '>Anular</button>' : "")) + "</td></tr>";
     }).join("") + "</tbody></table></div></div>";
   }
 
@@ -144,7 +144,7 @@
     var mv = CREDIT[c.id] || [];
     return '<div class="cu-grid"><div class="card cu-box"><div class="sec-title">El saldo a favor</div><div class="cu-big ' + (c.credit ? "success" : "") + '"><span class="t-label">Tiene a favor</span><b class="num">' + FB.money(c.credit) + "</b></div>" +
       '<p class="quiet" style="margin:0;display:flex;gap:6px;align-items:center">No vence <button class="help-q" data-help="Se usa como medio de pago en una venta' + (c.debt ? "" : "; si llegara a deber, baja primero la deuda") + '." data-help-title="El saldo a favor">?</button></p>' +
-      (c.credit && can("refundCredit") ? gray('<button class="btn" data-a="refund" data-key="E">' + FB.icon("banknote", "icon-s") + "Devolver saldo a favor</button>") : "") + "</div>" +
+      (c.credit && can("refundCredit") ? gray('<button class="btn" data-a="refund">' + FB.icon("banknote", "icon-s") + "Devolver saldo a favor</button>") : "") + "</div>" +
       '<div class="card cu-box"><div class="sec-title">Cada suma y cada resta</div><ul class="history">' + mv.map(function (m) { return '<li><span class="ic ' + (m[2] > 0 ? "success" : "") + '">' + FB.icon(m[2] > 0 ? "plus" : "minus", "icon-s") + "</span><span><b class=\"num\">" + (m[2] > 0 ? "+ " : "− ") + FB.money(Math.abs(m[2])) + "</b> · " + m[1] + '<span class="t-detail">' + m[0] + "</span></span></li>"; }).join("") + "</ul></div></div>";
   }
 
@@ -300,13 +300,21 @@
 
   /* ---------- Más: unir, dar de baja, reactivar, borrar ---------- */
   function moreItems() {
+    // «Otras cosas» de la ficha, en el orden de 13 · pantalla 2 (teclado): Resumen, Recordar, Devolver saldo a favor y,
+    // con «Administrar clientes», la cuenta corriente, el límite, el descuento, la deuda anterior, Unir, la baja y Borrar
     var o = off(), first = [];
     if (canRemind() && !BORRADO) first.push({ label: "Resumen", icon: "file-text", key: "R", disabled: o, fn: statement });
     if (canRemind() && c.debt && !BORRADO) first.push(c.phone ? { label: "Recordar", icon: "message-circle", key: "W", disabled: o, fn: remind } : { label: "Recordar · falta el teléfono", icon: "message-circle", disabled: true, fn: function () {} });
+    if (c.credit && can("refundCredit") && !BORRADO) first.push({ label: "Devolver saldo a favor", icon: "banknote", key: "E", disabled: o, fn: refund });
     if (!can("manageCustomers") || BORRADO) return first;
-    return first.concat(c.inactive ? [{ label: "Reactivar", icon: "user-check", key: "A", disabled: o, fn: reactivate }]
-      : [{ label: "Unir con…", icon: "users", key: "U", disabled: o, fn: merge }, { label: "Dar de baja", icon: "user-x", key: "B", disabled: o, fn: deactivate },
-         { label: "Borrar sus datos", icon: "trash-2", key: "X", danger: true, disabled: o, fn: erase }]);
+    function goAccount(sel) { return function () { PART = "account"; renderAll(); setTimeout(function () { var x = FB.$(sel); if (x) { x.focus(); if (x.select) x.select(); } }, 60); }; }
+    var acc = c.inactive ? [] : [{ label: c.account ? "Quitar la cuenta corriente" : "Habilitar la cuenta corriente", icon: "wallet", key: "H", disabled: o, fn: toggleAccount }]
+      .concat(c.account ? [{ label: "Poner el límite", icon: "gauge", key: "L", disabled: o, fn: goAccount("#cu-limit") }] : [])
+      .concat([{ label: "Poner el descuento", icon: "percent", key: "S", disabled: o, fn: goAccount("#cu-disc") }])
+      .concat(c.account ? [{ label: "Cargar la deuda anterior", icon: "notebook-pen", key: "D", disabled: o, fn: addPrior }] : []);
+    return first.concat(acc).concat(c.inactive ? [{ label: "Reactivar", icon: "user-check", key: "A", disabled: o, fn: reactivate }]
+      : [{ label: "Unir con…", icon: "users", key: "U", disabled: o, fn: merge }, { label: "Dar de baja", icon: "user-x", key: "B", disabled: o, fn: deactivate }]).concat(
+         [{ label: "Borrar sus datos", icon: "trash-2", key: "X", danger: true, disabled: o, fn: erase }]);
   }
   function moreMenu(anchor) {
     var html = '<div class="menu-list">' + (c.inactive ? '<button class="menu-item" data-m="reactivate" data-menu-key="R">' + FB.icon("user-check", "icon") + '<span class="grow">Reactivar</span></button>' :

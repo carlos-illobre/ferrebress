@@ -74,9 +74,9 @@
 
   B.mount(function (body) {
     var A = calc(), name = monthName(month);
-    if (B.data === "empty") { body.innerHTML = B.empty("file-text", "No hay facturas de " + name, "Ni ventas emitidas en ARCA ni facturas de proveedores. Elegí otro mes."); return; }
+    if (B.data === "empty") { body.innerHTML = B.empty("file-text", "No hay facturas de " + name, "Ni ventas emitidas en ARCA ni facturas de proveedores con fecha en ese mes. Elegí otro mes arriba."); return; }
     var html = '<div class="kpis">' +
-      B.kpi({ wide: true, label: "La cuenta aproximada", icon: "scale", value: "≈ " + B.money2(Math.abs(A.diff)), small: A.diff >= 0 ? "a pagar" : "a favor", explain: "vat-account", tone: A.diff >= 0 ? "urgent" : "success", sub: "IVA de las ventas menos el de las compras. La liquidación la hace el contador; no cuenta otros impuestos y percepciones." }) +
+      B.kpi({ wide: true, label: 'La cuenta aproximada <button class="help-q" data-help="Esta cuenta no incluye «Otros impuestos y percepciones» (' + B.money2(A.bt.other) + ') ni las compras con factura B o C. La liquidación la hace el contador." data-help-title="La cuenta aproximada" aria-label="Qué no cuenta">?</button>', icon: "scale", value: "≈ " + B.money2(Math.abs(A.diff)), small: A.diff >= 0 ? "a pagar" : "a favor", explain: "vat-account", tone: A.diff >= 0 ? "urgent" : "success", sub: "IVA de las ventas menos el de las compras" }) +
       B.kpi({ label: "IVA de las ventas", icon: "receipt", value: B.money2(A.st.vat), sub: FB.thousands(A.st.docs) + " comprobantes" }) +
       B.kpi({ label: "IVA de las compras", icon: "truck", value: B.money2(A.bt.vat), sub: A.bt.docs + " comprobantes" }) + "</div>" +
       B.tcard({ id: "acc-sales", title: "Ventas de " + name, sub: "Emitidas en ARCA, en A y B · el IVA por tasa y cada comprobante, en la planilla", dlLabel: "Planilla", body: docs(A.sr, A.st, false) }) +

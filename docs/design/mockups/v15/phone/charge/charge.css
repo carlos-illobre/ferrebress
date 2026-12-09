@@ -70,3 +70,6 @@
 .coverage { border-radius: 16px; font-weight: 650; font-size: 14px; }
 .coverage.success { background: transparent; padding: 4px 2px; }
 .ch-invoice { border-radius: 20px; }
+/* Revisión: el nombre del medio no se corta («Crédit / o») y el «?» del motivo va en su línea */
+.method .nm { overflow-wrap: normal; word-break: normal; hyphens: none; }
+.method .why .help-q { margin-left: 2px; }

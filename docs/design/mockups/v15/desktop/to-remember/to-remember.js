@@ -19,7 +19,7 @@
     FB.$("[data-sum]").innerHTML = l.length ? l.length + " clientes atrasados · deben " + FB.money(l.reduce(function (a, c) { return a + c.debt; }, 0)) + ", de eso <b style=\"color:var(--error-text)\">" + FB.money(late) + " atrasado</b>" : "";
     FB.$("[data-asof]").innerHTML = (off ? "Sin conexión · lo último, de las 12:40 " : "") + '<button class="help-q" data-help="Un cliente está atrasado cuando tiene una venta impaga de hace más de ' + C.lateDays + ' días. Los días se cambian en Administración." data-help-title="Atrasado" aria-label="Cuándo está atrasado">?</button>';
     if (!l.length) {
-      tb.innerHTML = '<tr><td colspan="6" style="padding:0"><div class="empty"><span class="badge">' + FB.icon("circle-check", "icon-l") + '</span><div class="t-section">No hay nadie atrasado</div><p>Ningún cliente tiene una venta impaga de hace más de ' + C.lateDays + " días.</p><a class=\"btn\" href=\"../customers/index.html\">" + FB.icon("users", "icon-s") + "Ver los clientes</a></div></td></tr>";
+      tb.innerHTML = '<tr><td colspan="6" style="padding:0"><div class="empty"><span class="badge">' + FB.icon("circle-check", "icon-l") + '</span><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">No hay nadie atrasado <button class="help-q" data-help="Ningún cliente tiene una venta impaga de hace más de ' + C.lateDays + ' días." aria-label="Por qué está vacía">?</button></span></div><a class="btn" href="../customers/index.html">' + FB.icon("users", "icon-s") + "Ver los clientes</a></div></td></tr>";
       FB.$(".list-foot").textContent = ""; return;
     }
     tb.innerHTML = l.map(function (c) {

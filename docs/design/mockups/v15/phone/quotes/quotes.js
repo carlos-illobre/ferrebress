@@ -34,10 +34,13 @@
   var bar = document.createElement("template"); bar.id = "action-bar";
   bar.innerHTML = '<div class="bar-row"><label class="search" for="qt-q"><i class="icon" data-icon="search"></i><input id="qt-q" placeholder="Cliente, producto o número" autocomplete="off" spellcheck="false" enterkeyhint="search"><button class="clear" data-act="clear" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button></label>' +
     '<button class="btn btn-dark btn-icon" data-act="new" aria-label="Presupuesto nuevo"><i class="icon-l" data-icon="plus"></i></button></div>';
+  var tpl = document.createElement("template"); tpl.id = "header-actions";
+  tpl.innerHTML = '<button class="btn btn-icon sm btn-soft" data-act="screen-more" aria-label="Más acciones de Presupuestos"><i class="icon" data-icon="ellipsis"></i></button>';
   var main = document.createElement("main"); main.id = "screen";
-  main.innerHTML = '<div class="sc-chips" data-chips role="radiogroup" aria-label="Estado"></div><div data-list></div>';
+  main.innerHTML = '<select class="select qt-state" data-chips aria-label="Estado" style="width:auto;min-width:190px;margin-bottom:4px"></select><div data-list></div>';
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(bar, document.body.firstChild);
+  document.body.insertBefore(tpl, document.body.firstChild);
 
   function all() { return MODE === "empty" ? [] : QUOTES.filter(function (x) { return !x.deleted; }); }
   function visible() {
@@ -50,16 +53,25 @@
       return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
     });
   }
+  function CHIPS(a, c) { return [["open", "Sin convertir", a.length - c("convertido")], ["vigente", "Vigente", c("vigente")], ["vencido", "Vencido", c("vencido")], ["convertido", "Convertido", c("convertido")], ["all", "Todos", a.length]]; }
+  function screenMenu() {
+    var a = all(), c = function (st) { return a.filter(function (x) { return x.state === st; }).length; };
+    FB.menu({ title: "Presupuestos", items: CHIPS(a, c).map(function (x) {
+      return { icon: "list-filter", label: x[1], end: S.filter === x[0] ? FB.icon("check", "icon") : "", onClick: function () { S.filter = x[0]; render(); } };
+    }).concat(["sep", { icon: "plus", label: "Presupuesto nuevo", onClick: function () { $('[data-act="new"]').click(); } }]) });
+  }
   function pill(st) { var s = STATE[st]; return '<span class="pill ' + s[1] + '">' + FB.icon(s[2], "icon-s") + s[0] + "</span>"; }
   function render() {
     var a = all(), c = function (st) { return a.filter(function (x) { return x.state === st; }).length; };
-    var chips = [["open", "Sin convertir", a.length - c("convertido")], ["vigente", "Vigentes", c("vigente")], ["vencido", "Vencidos", c("vencido")], ["convertido", "Convertidos", c("convertido")], ["all", "Todos", a.length]];
-    $("[data-chips]").innerHTML = chips.map(function (x) { return '<button class="chip' + (S.filter === x[0] ? " is-selected" : "") + '" role="radio" aria-checked="' + (S.filter === x[0]) + '" data-f="' + x[0] + '">' + x[1] + ' <span class="n">' + x[2] + "</span></button>"; }).join("");
-    $$("[data-f]").forEach(function (b) { b.addEventListener("click", function () { S.filter = b.dataset.f; render(); }); });
+    var chips = CHIPS(a, c);
+    // 10 · R17.7: un solo selector de estado, a la vista, que arranca en «Sin convertir»; se repite en «Otras cosas»
+    var sel = $("[data-chips]");
+    sel.innerHTML = chips.map(function (x) { return '<option value="' + x[0] + '"' + (S.filter === x[0] ? " selected" : "") + ">" + x[1] + " · " + x[2] + "</option>"; }).join("");
+    if (!sel._wired) { sel._wired = true; sel.addEventListener("change", function () { S.filter = sel.value; render(); }); }
     var list = visible(), box = $("[data-list]");
     if (!list.length) {
-      box.innerHTML = MODE === "empty" ? window.SC.empty("file-text", "Todavía no hay presupuestos", "Se arma en Vender y se guarda con «Guardar como presupuesto».", '<button class="btn" data-go="sale">' + FB.icon("shopping-cart", "icon-s") + "Ir a Vender</button>")
-        : window.SC.empty("search-x", S.query.trim() ? "No hay presupuestos con «" + FB.esc(S.query.trim()) + "»" : "No hay presupuestos " + FB.$(".chip.is-selected").firstChild.textContent.trim().toLowerCase(), "Probá con el cliente, un producto o el número.", '<button class="btn" data-clear>Ver todos</button>');
+      box.innerHTML = MODE === "empty" ? window.SC.empty("file-text", 'Todavía no hay presupuestos <button class="help-q" data-help="Se arma en Vender y se guarda con «Guardar como presupuesto»." data-help-title="Presupuestos" aria-label="Cómo se hace uno">?</button>', "", '<button class="btn" data-go="sale">' + FB.icon("shopping-cart", "icon-s") + "Ir a Vender</button>")
+        : window.SC.empty("search-x", (S.query.trim() ? "No hay presupuestos con «" + FB.esc(S.query.trim()) + "»" : "No hay presupuestos así") + ' <button class="help-q" data-help="Probá con el nombre del cliente, un producto o el número." aria-label="Cómo se busca">?</button>', "", '<button class="btn" data-clear>Ver todos</button>');
       FB.decorate(box);
       var cl = $("[data-clear]", box); if (cl) cl.addEventListener("click", function () { S.filter = "all"; S.query = ""; $("#qt-q").value = ""; render(); });
       return;
@@ -152,6 +164,7 @@
     var q = $("#qt-q"), clr = $('[data-act="clear"]');
     q.addEventListener("input", function () { S.query = q.value; clr.hidden = !q.value; render(); });
     clr.addEventListener("click", function () { q.value = ""; S.query = ""; clr.hidden = true; render(); });
+    $('[data-act="screen-more"]').addEventListener("click", screenMenu);
     $('[data-act="new"]').addEventListener("click", function () { FB.toast("Un presupuesto se arma en Vender, como una venta", { icon: "file-text", ms: 1800 }); setTimeout(function () { FB.go("sale", "fade"); }, 900); });
     FB.addState({ id: "quotes", label: "Presupuestos", value: MODE, options: [["list", "Con presupuestos"], ["empty", "Todavía no hay"]], onChange: function (v) { FB.reloadWith("quotes", v); } });
     FB.addState({ id: "open", label: "Abrir", value: Q.get("open") || "", options: [["", "La lista"], ["0148", "N.º 0148 · vigente"], ["0144", "N.º 0144 · vencido, cambió el precio"], ["0141", "N.º 0141 · con uno dado de baja"], ["0145", "N.º 0145 · convertido"]], onChange: function (v) { FB.reloadWith("open", v); } });

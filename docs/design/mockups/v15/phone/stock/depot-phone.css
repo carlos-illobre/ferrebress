@@ -108,3 +108,12 @@
 .dp-hero { padding: 6px 4px 12px; }
 .dp-hero .n { font-family: var(--font-display, "Kanit"), sans-serif; font-size: 34px; line-height: 1.1; color: var(--ink); }
 .dp-hero .quiet { font-size: 14px; }
+
+/* 09 · pantalla 2: «Sector y mínimo», plegado dentro de la tarjeta */
+.disclosure.in-card.st-secmin { margin: 0; padding: 0; border-top: 0; min-width: 0; max-width: 100%; overflow: hidden; }
+.disclosure.in-card.st-secmin > summary { min-height: 56px; padding: 0 16px; border-radius: 0; white-space: nowrap; min-width: 0; overflow: hidden; }
+.disclosure.in-card.st-secmin .sum-val { flex: 1; min-width: 0; max-width: none; text-align: right; }
+.st-secmin[open] > summary { border-bottom: 1px solid var(--border); }
+.st-secmin + .st-row { border-top: 1px solid var(--border); }
+.st > .card:has(> .st-secmin) { min-width: 0; }
+.disclosure.in-card.st-secmin .sum-val { white-space: normal; line-height: 18px; padding: 8px 0 8px 10px; }

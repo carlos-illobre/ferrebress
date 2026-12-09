@@ -175,7 +175,7 @@
       // 1.5: «Bajar» y «Descartar», en el «…»; a la vista, deshacer, la vigente y «Publicar»
       '<button hidden data-dots-item data-act="download">Bajar el dibujo</button>' +
       '<button hidden data-dots-item data-act="discard">' + (P.published ? "Descartar el borrador" : "Borrar el proceso") + "</button>" +
-      '<button class="btn btn-primary" data-act="publish" data-key="P"' + (pr.length || live ? ' aria-disabled="true" title="' + (pr.length ? "Falta: " + pr.length + (pr.length === 1 ? " cosa" : " cosas") : "") + '"' : "") + (pr.length ? ' style="opacity:.5"' : "") + ">" + FB.icon("send", "icon-s") + "Publicar</button>";
+      '<button class="btn btn-primary" data-act="publish" data-key="U"' + (pr.length || live ? ' aria-disabled="true" title="' + (pr.length ? "Falta: " + pr.length + (pr.length === 1 ? " cosa" : " cosas") : "") + '"' : "") + (pr.length ? ' style="opacity:.5"' : "") + ">" + FB.icon("send", "icon-s") + "Publicar</button>";
     if (FB.refreshDots) FB.refreshDots();
   }
   function sideHtml() {
@@ -249,14 +249,14 @@
     if (!FB.can("drawProcesses")) return;
     $(".pe").innerHTML = '<div class="pe-status"></div>' +
       '<div class="pe-canvas"><div class="pe-tools">' +
-      '<button class="btn btn-soft sm" data-act="add-step" data-key="A">' + FB.icon("plus", "icon-s") + "Agregar un paso</button>" +
+      '<button class="btn btn-soft sm" data-act="add-step" data-key="P">' + FB.icon("plus", "icon-s") + "Agregar un paso</button>" +
       '<button class="btn btn-soft sm" data-act="add-dec" data-key="D">' + FB.icon("diamond", "icon-s") + "Agregar una decisión</button><span class=\"sep\"></span>" +
       '<button class="btn btn-plain sm" data-act="up" data-needs-sel title="Mover antes (Alt ↑)">' + FB.icon("arrow-up", "icon-s") + 'Antes</button>' +
       '<button class="btn btn-plain sm" data-act="down" data-needs-sel title="Mover después (Alt ↓)">' + FB.icon("arrow-down", "icon-s") + 'Después</button>' +
-      '<button class="btn btn-plain sm" data-act="del" data-needs-sel title="Borrar (Supr)">' + FB.icon("trash-2", "icon-s") + 'Borrar</button>' +
+      '<button class="btn btn-plain sm" data-act="del" data-key="B" data-needs-sel title="Borrar (Supr)">' + FB.icon("trash-2", "icon-s") + 'Borrar</button>' +
       '</div><div class="flow-legend"></div>' +
       '<div class="flow-wrap"><div class="flow-zoom"><button class="btn btn-plain btn-icon sm" data-act="zout" aria-label="Achicar (−)" title="Achicar (−)">' + FB.icon("zoom-out", "icon-s") + '</button><span class="pct">100 %</span><button class="btn btn-plain btn-icon sm" data-act="zin" aria-label="Agrandar (+)" title="Agrandar (+)">' + FB.icon("zoom-in", "icon-s") + "</button></div></div>" +
-      '<div class="pe-help"><button class="help-q" data-help="Las flechas siguen el dibujo; Enter cambia lo elegido; Ctrl Z deshace, Ctrl Y rehace y Alt P publica. Cada respuesta de una decisión, hasta 30 letras." data-help-title="Dibujar" aria-label="Las teclas">?</button></div></div>' +
+      '<div class="pe-help"><button class="help-q" data-help="Las flechas siguen el dibujo; Enter cambia lo elegido; Ctrl Z deshace, Ctrl Y rehace y Alt U publica. Cada respuesta de una decisión, hasta 30 letras." data-help-title="Dibujar" aria-label="Las teclas">?</button></div></div>' +
       '<aside class="pe-side"></aside>';
     draw();
     var view = $(".flow-view");

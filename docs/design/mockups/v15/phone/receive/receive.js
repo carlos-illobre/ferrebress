@@ -75,7 +75,7 @@
       el.innerHTML = PD.empty("package", "Todavía no se recibió nada", "");
       FB.decorate(el); return;
     }
-    if (!rows.length) { el.innerHTML = PD.empty("search-x", "Ninguna compra con «" + FB.esc(S.text) + "»", "Se busca por proveedor, N.º de comprobante o producto."); FB.decorate(el); return; }
+    if (!rows.length) { el.innerHTML = PD.empty("search-x", "Ninguna compra con «" + FB.esc(S.text) + "» <button class=\"help-q\" data-help=\"Se busca por proveedor, número de comprobante o producto.\" aria-label=\"Cómo se busca\">?</button>", ""); FB.decorate(el); return; }
     el.innerHTML = '<div class="list">' + rows.map(function (pu) {
       var m = marks(pu);
       return '<button class="item rc-pu' + (pu.voided ? " is-voided" : "") + '" data-pu="' + pu.id + '"><span class="main"><span class="t-row">' + D.sup(pu.sup).name + '</span><span class="t-detail num">' + D.docLabel(pu) + '</span><span class="t-detail">N.º ' + pu.id + (pu.order ? " · pedido " + pu.order : "") + " · " + D.person(pu.by).name.split(" ")[0] + "</span>" + (m ? '<span class="pills">' + m + "</span>" : "") + '</span><span class="end"><span class="num t-detail">' + pu.date + "</span></span>" + FB.icon("chevron-right", "icon chev") + "</button>";

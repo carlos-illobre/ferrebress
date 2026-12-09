@@ -88,14 +88,14 @@
     }).join("") : "";
     tabs.hidden = parts.length < 2;
     var l = CAT.lastApplied(sid);
-    $(".sp-meta").innerHTML = SP.inactive ? '<span class="pill urgent">Dado de baja el ' + CAT.long(SP.inactiveSince) + "</span>" : FB.can("costs") ? (l ? "Última lista: " + CAT.short(l.date) + " · " + CAT.ago(l.date) : "Sin listas todavía") + (SP.currency === "USD" ? ' <span class="pill pine sm">En dólares</span>' : "") : "";
+    $(".sp-meta").innerHTML = SP.inactive ? '<span class="pill urgent">Dado de baja el ' + CAT.long(SP.inactiveSince) + "</span>" : FB.can("costs") ? (l ? "Última lista aplicada: " + CAT.short(l.date) + " · " + CAT.ago(l.date) : "Sin listas todavía") + (SP.currency === "USD" ? ' <span class="pill pine sm">En dólares</span>' : "") : "";
     renderBar();
   }
   function renderBar() {
     var el = $("[data-bar]"); if (!el) return;
     var can = FB.can("loadLists") && !SP.inactive, h = "";
     if (S.part === "offers" && can) h = '<button class="btn btn-primary lg block" data-act="offer-new">' + FB.icon("badge-percent", "icon-s") + "Cargar una oferta</button>";
-    else if (can) h = (OWN ? '<button class="btn lg" data-act="model" aria-label="Bajar la planilla modelo">' + FB.icon("file-down", "icon-s") + "Planilla modelo</button>" : "") + '<button class="btn btn-primary lg grow" data-act="upload">' + FB.icon("upload", "icon-s") + (OWN ? "Subir la lista" : "Subir una lista") + "</button>";
+    else if (can) h = (OWN ? '<button class="btn lg" data-act="model" aria-label="Bajar la planilla modelo">' + FB.icon("file-down", "icon-s") + "Planilla modelo</button>" : "") + '<button class="btn btn-primary lg grow" data-act="upload">' + FB.icon("upload", "icon-s") + "Subir una lista" + "</button>";
     el.innerHTML = h; FB.decorate(el);
   }
   var lastPart = null;
@@ -165,7 +165,7 @@
   function setTitle(v) { $$(".ph-title h1, .ph-bar .ttl, .ph-head h1").forEach(function (h) { h.textContent = v; }); document.body.dataset.title = v; }
   function ownCounts() {
     var svc = prods.filter(function (x) { return x.p.kind === "service"; }).length, own = prods.length - svc;
-    if (!prods.length) return '<div class="empty" style="padding:12px 0"><div class="t-section">Todavía no hay nada</div><p>Se empieza bajando la planilla modelo y subiéndola completa.</p></div>';
+    if (!prods.length) return '<div class="empty" style="padding:12px 0"><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">Todavía no hay nada <button class="help-q" data-help="Acá van los productos propios y los servicios. Se empieza bajando la planilla modelo y subiéndola completa." aria-label="Cómo se empieza">?</button></div></div>';
     return '<div class="stats"><div class="stat"><span class="label">Productos propios</span><span class="value">' + own + '</span></div><div class="stat"><span class="label">Servicios</span><span class="value">' + svc + "</span></div></div>";
   }
   function dropSupplier() {
@@ -265,7 +265,7 @@
   function partLists(box) {
     var ls = CAT.listsOf(sid).filter(function (l) { return STATUS[l.status]; });
     if (applying && ls[0]) ls[0] = Object.assign({}, ls[0], { status: "applying" });
-    if (!ls.length) { box.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("file-spreadsheet", "icon-xl") + '</div><div class="t-section">Todavía no tiene listas</div><p>' + (OWN ? "Se empieza bajando la planilla modelo, completándola y subiéndola." : "Subí la primera: los productos salen de ahí.") + "</p></div>"; return; }
+    if (!ls.length) { box.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("file-spreadsheet", "icon-xl") + '</div><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">Todavía no tiene listas <button class="help-q" data-help="' + (OWN ? "Se empieza bajando la planilla modelo, completándola y subiéndola." : "Subí la primera: los productos salen de ahí.") + '" aria-label="Cómo se empieza">?</button></div></div>'; return; }
     box.innerHTML = '<div class="list">' + ls.map(function (l) {
       var st = STATUS[l.status];
       var act = l.status === "waiting" ? '<button class="link-btn" data-review="' + l.id + '">Ver qué cambia' + FB.icon("chevron-right", "icon-s") + "</button>" : l.status === "question" ? '<button class="link-btn" data-chat="' + l.id + '">' + (FB.can("chatAi") ? "Contestarle a la IA" : "Ver la pregunta") + "</button>" : "";
@@ -305,9 +305,9 @@
       h += gone.length ? '<div class="list">' + gone.map(function (p) { var L = CAT.list(p.discontinued.from); return '<div class="item pr-row"><div class="main"><span class="code">' + FB.esc(p.code || CAT.codeOf(p) || "—") + '</span><div class="t-row">' + FB.esc(p.desc) + ' <span class="brd">· ' + FB.esc(p.brand) + '</span></div><div class="t-detail">Dejó de venir en la lista del ' + (L ? CAT.long(L.date) : "—") + ((p.stock || 0) > 0 ? " · le quedan " + p.stock + " un." : "") + "</div></div></div>"; }).join("") + "</div>"
         : '<div class="empty"><div class="t-section">No hay dados de baja con «' + FB.esc(S.q) + "»</div></div>";
     } else if (!prods.length) {
-      h += '<div class="empty"><div class="badge">' + FB.icon("package", "icon-xl") + '</div><div class="t-section">' + (OWN ? "Todavía no hay productos propios ni servicios" : "Todavía no tiene productos") + "</div><p>" + (OWN ? "Se empieza bajando la planilla modelo." : "Salen de su primera lista.") + "</p></div>";
+      h += '<div class="empty"><div class="badge">' + FB.icon("package", "icon-xl") + '</div><div class="t-section">' + (OWN ? "Todavía no hay productos propios ni servicios" : "Todavía no tiene productos") + ' <button class="help-q" data-help="' + (OWN ? "Se empieza bajando la planilla modelo." : "Salen de su primera lista.") + '" aria-label="Cómo se llena">?</button></div></div>';
     } else if (!rows.length) {
-      h += '<div class="empty"><div class="badge">' + FB.icon("search-x", "icon-xl") + '</div><div class="t-section">No hay productos con «' + FB.esc(S.q) + '»</div><p>Se busca por código o por palabras de la descripción o la marca.</p></div>';
+      h += '<div class="empty"><div class="badge">' + FB.icon("search-x", "icon-xl") + '</div><div class="t-section">No hay productos con «' + FB.esc(S.q) + '» <button class="help-q" data-help="Se busca por código o por palabras de la descripción o la marca." aria-label="Cómo se busca">?</button></div></div>';
     } else {
       h += '<div class="list">' + rows.slice(0, S.shown).map(function (x) {
         var of = x.e.offer && CAT.offerActive(x.e.offer) ? x.e.offer : null;
@@ -330,7 +330,7 @@
     }
     box.innerHTML = '<div class="sp-of-head"><span class="t-section">Vigentes</span><button class="help-q" data-help="Mientras dura, la oferta se resta del costo como un descuento más, el último, y el precio de venta baja con él. Al terminar, vuelve solo." data-help-title="Ofertas" aria-label="Cómo funciona">?</button></div>' +
       (act.length ? '<div class="list">' + act.map(function (o) { return row(o, true); }).join("") + "</div>"
-        : '<div class="empty"><div class="badge">' + FB.icon("badge-percent", "icon-xl") + '</div><div class="t-section">' + FB.esc(SP.name) + ' no tiene ofertas</div><p>Se cargan acá, para un producto o una marca suya, o llegan con su lista.</p></div>') +
+        : '<div class="empty"><div class="badge">' + FB.icon("badge-percent", "icon-xl") + '</div><div class="t-section">' + FB.esc(SP.name) + ' no tiene ofertas <button class="help-q" data-help="Se cargan acá, para un producto o una marca suya, o llegan con su lista." aria-label="Cómo se cargan">?</button></div></div>') +
       (old.length ? '<div class="section-title">Terminadas y anuladas</div><div class="list" style="opacity:.85">' + old.map(function (o) { return row(o, false); }).join("") + "</div>" : "");
   }
   function offerSheet(o) {

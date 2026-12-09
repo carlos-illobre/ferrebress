@@ -31,6 +31,7 @@
     return { ok: false };
   }
   function renderList() {
+    document.body.dataset.keys = "N,B";
     view = "list";
     setHeader('<button class="btn btn-primary" data-act="new" data-key="N"><i class="icon-s" data-icon="plus"></i>Nuevo rol</button>', null, "Roles");
     var sec = $(".screen");
@@ -83,10 +84,13 @@
   }
   function renderEdit(focusName) {
     view = "edit";
+    // 00 · R2.8: las letras fijas del rol (la lista tiene las suyas): Guardar, los campos, «Dar el rol a» y volver
+    document.body.dataset.keys = "G,N,D,V,A,R";
     var r = E.isNew ? null : D.role(E.id);
     var acts = "";
-    if (!E.isNew) acts += '<button class="btn sm" data-act="duplicate" data-key="U"><i class="icon-s" data-icon="copy"></i>Duplicar</button>';
-    if (!E.isNew && E.id !== "superadmin" && E.id !== "admin") acts += '<button class="btn sm btn-danger" data-act="delete" data-key="B"><i class="icon-s" data-icon="trash-2"></i>Borrar</button>';
+    // 02 · R7.13: «Duplicar» y «Borrar», en «Otras cosas» del rol (el «…», Alt + .); a la vista, solo «Guardar rol»
+    if (!E.isNew) acts += '<button hidden data-dots-item data-act="duplicate">Duplicar</button>';
+    if (!E.isNew && E.id !== "superadmin" && E.id !== "admin") acts += '<button hidden data-dots-item data-act="delete">Borrar</button>';
     acts += '<button class="btn btn-primary" data-act="save" data-key="G"><i class="icon-s" data-icon="check"></i>' + (E.isNew ? "Crear el rol" : "Guardar rol") + "</button>";
     setHeader(acts, true, E.isNew ? (E.name ? E.name : "Rol nuevo") : r.name);
     var sec = $(".screen");

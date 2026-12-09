@@ -53,12 +53,12 @@
   function render() {
     FB.$$("[data-p]").forEach(function (b) { b.classList.toggle("is-selected", b.dataset.p === S.period); if (b.dataset.p === "range") b.textContent = S.period === "range" ? "Del " + S.range : "Un rango…"; });
     var rs = [["all", "Todos los motivos"]].concat(Object.keys(REASONS).filter(function (k) { return k !== "none"; }).map(function (k) { return [k, REASONS[k]]; })).concat([["none", "Sin motivo"]]);
-    FB.$("[data-reasons]").innerHTML = rs.map(function (r, i) { return '<button class="chip' + (S.reason === r[0] ? " is-selected" : "") + '" data-r="' + r[0] + '"' + (i === 0 ? ' data-key="M"' : "") + ">" + r[1] + "</button>"; }).join("");
+    FB.$("[data-reasons]").innerHTML = rs.map(function (r, i) { return '<button class="chip' + (S.reason === r[0] ? " is-selected" : "") + '" data-r="' + r[0] + '"' + (i === 0 ? ' data-key="M"' : i <= 4 ? ' data-key="' + (i + 4) + '"' : "") + ">" + r[1] + "</button>"; }).join("");
     FB.$$("[data-r]").forEach(function (b) { b.addEventListener("click", function () { S.reason = b.dataset.r; S.open = null; render(); }); });
     FB.decorate(FB.$("[data-reasons]"));
     var list = groups(), tb = FB.$("#ns-table tbody");
     if (!list.length) {
-      tb.innerHTML = '<tr><td colspan="4" style="padding:0"><div class="empty"><span class="badge">' + FB.icon("clipboard-list", "icon-l") + '</span><div class="t-section">En este período no se anotó nada</div><p>Se anota en Vender, con «No llevó».</p>' +
+      tb.innerHTML = '<tr><td colspan="4" style="padding:0"><div class="empty"><span class="badge">' + FB.icon("clipboard-list", "icon-l") + '</span><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">En este período no se anotó nada <button class="help-q" data-help="Se anota en Vender, con «No llevó»." aria-label="Cómo se anota">?</button></div>' +
         (S.reason !== "all" || S.period !== "month" ? '<button class="btn" data-clear>Ver este mes, con todos los motivos</button>' : "") + "</div></td></tr>";
       var c = FB.$("[data-clear]", tb); if (c) c.addEventListener("click", function () { S.reason = "all"; S.period = "month"; render(); });
       FB.$(".list-foot").textContent = ""; detail(null); return;

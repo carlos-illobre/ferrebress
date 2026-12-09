@@ -66,9 +66,10 @@
     function availability(m) {
       if (m.id === "account") {
         if (!sale) return "hide";
-        if (!FB.can("sellOnAccount")) return "Hace falta «Vender en cuenta corriente»";
-        if (!client) return "Elegí un cliente con cuenta";
-        if (!client.account) return "No tiene la cuenta habilitada";
+        // 10 · R5.7: el motivo, en tres o cuatro palabras; el detalle, en la ayuda del medio
+        if (!FB.can("sellOnAccount")) return "Falta el permiso|Hace falta «Vender en cuenta corriente».";
+        if (!client) return "Elegí un cliente|Cuenta corriente necesita un cliente con la cuenta habilitada.";
+        if (!client.account) return "Cuenta no habilitada|" + client.name + " no tiene la cuenta corriente habilitada: se habilita en su ficha, en Clientes.";
       }
       if (m.id === "balance" && (!sale || !client || !client.credit)) return "hide";
       if (hidden.indexOf(m.id) >= 0) return "hide";
@@ -142,11 +143,12 @@
       $("[data-methods]", el).innerHTML = METHODS.map(function (m) {
         var why = availability(m); if (why === "hide") return "";
         var used = rows.some(function (r) { return r.m === m.id; });
-        var sub = why || (m.id === "balance" ? "Tiene " + FB.money(client.credit) : "");
+        var det = why.split("|")[1] || ""; why = why.split("|")[0];
+        var sub = why ? why + (det ? ' <span class="help-q" role="button" tabindex="0" data-help="' + FB.esc(det) + '" data-help-title="' + m.name + '" aria-label="Por qué">?</span>' : "") : (m.id === "balance" ? "Tiene " + FB.money(client.credit) : "");
         var tag = !why && sale ? (m.cuotas ? '<span class="tag">Cuotas</span>' : m.pct ? '<span class="tag">+' + m.pct + " %</span>" : "") : "";
         return '<button class="method ' + m.cls + (used ? " is-used" : "") + '" data-m="' + m.id + '"' + (why ? ' aria-disabled="true"' : "") + '><span class="sw">' + FB.icon(m.icon, "icon") + '</span><span style="min-width:0;flex:1"><span class="nm">' + m.name + "</span>" + (sub ? '<span class="why">' + sub + "</span>" : "") + "</span>" + tag + "</button>";
       }).join("");
-      $$(".method", el).forEach(function (b) { b.addEventListener("click", function () { if (b.getAttribute("aria-disabled")) { FB.toast(b.querySelector(".why").textContent, { icon: "info" }); return; } choose(b.dataset.m); }); });
+      $$(".method", el).forEach(function (b) { b.addEventListener("click", function () { if (b.getAttribute("aria-disabled")) return; choose(b.dataset.m); }); });
     }
     function choose(id) {
       var x = sums(), ex = rows.filter(function (r) { return r.m === id; })[0];

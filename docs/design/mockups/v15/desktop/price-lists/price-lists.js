@@ -90,8 +90,8 @@
     $(".pl-table thead").innerHTML = "<tr><th>Proveedor</th><th>Contacto</th>" + (costs ? "<th>Última lista aplicada</th><th>Pendiente</th>" : "") + "<th></th></tr>";
     var tb = $(".pl-table tbody");
     if (!CAT.SUPPLIERS.length) {
-      tb.innerHTML = '<tr><td colspan="5"><div class="empty"><div class="badge">' + FB.icon("file-spreadsheet", "icon-xl") + '</div><div class="t-section">Todavía no hay proveedores</div><p>' +
-        (up ? "El primer paso es subir la primera lista: el proveedor se da de alta al subirla." : FB.can("manageSuppliers") ? "El primer paso es dar de alta un proveedor." : "Los da de alta quien carga las listas.") + "</p>" +
+      tb.innerHTML = '<tr><td colspan="5"><div class="empty"><div class="badge">' + FB.icon("file-spreadsheet", "icon-xl") + '</div><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">Todavía no hay proveedores <button class="help-q" data-help="' +
+        (up ? "El primer paso es subir la primera lista: el proveedor se da de alta al subirla." : FB.can("manageSuppliers") ? "El primer paso es dar de alta un proveedor." : "Los da de alta quien carga las listas.") + '" aria-label="Cómo se empieza">?</button></div>' +
         (up ? '<button class="btn btn-primary" data-act="upload">' + FB.icon("upload", "icon-s") + "Subir la primera lista</button>" : FB.can("manageSuppliers") ? '<button class="btn btn-primary" data-act="new">Proveedor nuevo</button>' : "") + "</div></td></tr>";
       FB.decorate(tb); return;
     }

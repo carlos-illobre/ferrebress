@@ -140,14 +140,14 @@
   function stats() {
     var c = counts(), of = C.offers ? ROWS.filter(function (r) { return r.offer; })[0].offer : null;
     return '<div class="stats pl-stats rv-stats">' +
-      stat("change", "Cambian", c.ch, "", c.ch ? sgn(avg()) : "") +
+      stat("change", "Cambian", c.ch, "", "") /* 08 · pantalla 3: el promedio va en el «?» */ +
       stat("new", "Nuevos", c.nw, "success", "") +
       stat("gone", "Ya no vienen", c.gone, "urgent", "") +
       stat("same", "Igual", c.same, "", "") +
       stat("skip", "Salteadas", c.skip, "", "") +
       (C.offers ? stat("offers", "En oferta", c.offers, "", of.pct + " %") : "") +
       '<button class="help-q" data-help="#help-prv" data-help-title="Ver qué cambia" aria-label="Qué es cada número">?</button>' +
-      '<template id="help-prv"><p><b>Cambian</b>: los costos que cambian, con su promedio' + (c.review ? " (sin los " + c.review + " para revisar)" : "") + '.</p><p><b>Para revisar</b>: cambian más del ' + CAT.REVIEW_PCT + ' %; puede ser una columna mal leída.</p><p><b>Nuevos</b>: sin precio hasta que se les elija margen.</p><p><b>Ya no vienen</b>: se dan de baja' + (L.kind === "changes" ? "; esta es de solo cambios: ninguno" : "") + '.</p><p><b>Salteadas</b>: filas que no se leyeron, con su motivo.</p>' + (C.offers ? "<p><b>En oferta</b>: " + of.pct + " % hasta el " + CAT.short(of.until) + ".</p>" : "") + "<p>Tocá un número para filtrar.</p></template></div>";
+      '<template id="help-prv"><p><b>Cambian</b>: los costos que cambian' + (c.ch ? "; en promedio, " + sgn(avg()) + ", sin contar los «Para revisar»" : "") + '.</p><p><b>Para revisar</b>: cambian más del ' + CAT.REVIEW_PCT + ' %; puede ser una columna mal leída.</p><p><b>Nuevos</b>: sin precio hasta que se les elija margen.</p><p><b>Ya no vienen</b>: se dan de baja' + (L.kind === "changes" ? "; esta es de solo cambios: ninguno" : "") + '.</p><p><b>Salteadas</b>: filas que no se leyeron, con su motivo.</p>' + (C.offers ? "<p><b>En oferta</b>: " + of.pct + " % hasta el " + CAT.short(of.until) + ".</p>" : "") + "<p>Tocá un número para filtrar.</p></template></div>";
   }
   function notices() {
     var c = counts(), h = "", b = blocked();
@@ -184,7 +184,7 @@
       return;
     }
     rowsNow = filtered();
-    if (!rowsNow.length) { el.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("search-x", "icon-xl") + '</div><div class="t-section">No hay productos con «' + FB.esc(S.q) + '»</div><p>Se busca por código o por palabras.</p></div>'; FB.decorate(el); return; }
+    if (!rowsNow.length) { el.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("search-x", "icon-xl") + '</div><div class="t-section">No hay productos con «' + FB.esc(S.q) + '» <button class="help-q" data-help="Se busca por código o por palabras de la descripción." aria-label="Cómo se busca">?</button></div></div>'; FB.decorate(el); return; }
     var h = "", last = null, open = false;
     rowsNow.slice(0, S.shown).forEach(function (r, i) {
       var g = r.review ? "review" : r.k;
@@ -273,7 +273,7 @@
     var root = $("[data-rv]");
     renderBar();
     if (S.phase === "none" || !L) {
-      root.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("file-question", "icon-xl") + '</div><div class="t-section">Elegí una lista en espera</div><p>Desde Listas, en el proveedor que dice «En espera».</p><button class="btn btn-dark" data-go="price-lists">Ir a Listas</button></div>';
+      root.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("file-question", "icon-xl") + '</div><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">Elegí una lista en espera <button class="help-q" data-help="Desde Listas, en el proveedor que dice «En espera»." aria-label="Dónde está">?</button></div><button class="btn btn-dark" data-go="price-lists">Ir a Listas</button></div>';
       FB.decorate(root); return;
     }
     if (S.phase === "applied" || S.phase === "discarded") {

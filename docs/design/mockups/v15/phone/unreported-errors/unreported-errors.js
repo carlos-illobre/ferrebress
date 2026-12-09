@@ -14,7 +14,7 @@
 
   function render() {
     var box = $(".ue");
-    if (!L.length) { box.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("circle-check", "icon-xl") + '</div><div class="t-section">No hubo errores sin avisar</div><p>Cuando alguien toca «Seguir sin avisar», el error llega acá: el código, la pantalla, la versión y la hora.</p></div>'; FB.decorate(box); return; }
+    if (!L.length) { box.innerHTML = '<div class="empty"><div class="badge">' + FB.icon("circle-check", "icon-xl") + '</div><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">No hubo errores sin avisar <button class="help-q" data-help="Llegan cuando alguien toca «Seguir sin avisar» en «Algo salió mal»: el código, la pantalla, la versión y la hora." aria-label="Por qué">?</button></div></div>'; FB.decorate(box); return; }
     var max = L[0].times;
     // 1.5: qué es esta lista, en «?»
     box.innerHTML = '<div class="tk-sum ue-top">' + L.length + (L.length === 1 ? " error" : " errores") + " · " + L.reduce(function (s, e) { return s + e.times; }, 0) + ' veces <button class="help-q" data-help="Los errores que nadie avisó, juntando los iguales: el mismo código en la misma pantalla y versión. No dicen quién fue: se miran o se pasan a aviso. Se guardan 90 días." data-help-title="Errores sin aviso" aria-label="Qué es esta lista">?</button></div>' +

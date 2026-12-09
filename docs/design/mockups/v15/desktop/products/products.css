@@ -267,3 +267,9 @@ body.show-keys .quick-m button.qm small { visibility: visible; }
 /* Modo oscuro */
 html[data-theme="dark"] .photo-strip .btn { background: color-mix(in srgb, var(--on-pine) 12%, transparent); }
 html[data-theme="dark"] .photo-strip .btn:hover { background: color-mix(in srgb, var(--on-pine) 20%, transparent); }
+
+/* 07 · pantalla 1: el resumen («37 productos · 6 sin precio · 12 sin foto») no entra al lado de los
+   filtros: va en su renglón, chico, debajo de ellos */
+.cat-filters { flex-wrap: wrap; row-gap: 4px; }
+.cat-filters .spacer { display: none; }
+.cat-filters .cat-counts { flex-basis: 100%; padding-left: 4px; }

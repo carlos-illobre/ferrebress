@@ -56,7 +56,7 @@
       html = INV.length ? '<div class="list">' + INV.map(function (i) {
         var left = i.total - i.paid;
         return '<button class="item sa-row" data-pu="' + i.id + '"><span class="main"><span class="t-row num">' + i.label.replace("Factura ", "Fact. ") + '</span><span class="t-detail">Del ' + i.date + " · vence " + i.due + (left && i.dueIn < 0 ? ' · <b class="sa-late">vencida</b>' : "") + "</span>" + (i.paid && left ? '<span class="t-detail">Pagado ' + FB.money(i.paid) + " de " + FB.money(i.total) + "</span>" : "") + '</span><span class="end">' + (left ? '<span class="num sa-amt">' + FB.money(left) + "</span>" : '<span class="pill sm success">' + FB.icon("check", "icon-s") + "Pagada</span>") + "</span>" + FB.icon("chevron-right", "icon chev") + "</button>";
-      }).join("") + "</div>" : PD.empty("receipt", "Sin facturas", "Todavía no se le recibió nada con factura a " + SUP.name + ".");
+      }).join("") + "</div>" : PD.empty("receipt", "Sin facturas", "");
       if (NOINV.length) html += '<div class="po-lh"><span class="t-section">Con remito, sin factura</span><button class="help-q" data-help="Llegaron con remito: suman stock pero todavía no suman deuda. Al unirle la factura, empiezan a deber." data-help-title="Sin factura">?</button></div><div class="list">' + NOINV.map(function (p) { return '<button class="item sa-row" data-pu="' + p.id + '"><span class="main"><span class="t-row num">' + D.docLabel(p) + '</span><span class="t-detail">' + p.date + " · " + p.units + ' un.</span></span><span class="end"><span class="pill sm urgent">' + FB.icon("file-text", "icon-s") + "Falta la factura</span></span>" + FB.icon("chevron-right", "icon chev") + "</button>"; }).join("") + "</div>";
     } else {
       html = PAY.length ? '<div class="list">' + PAY.map(function (p) {
@@ -64,7 +64,7 @@
           '<span class="t-detail">' + (p.to.length ? "A " + p.to.map(function (x) { return x[0].replace("Factura ", "fact. ") + " (" + FB.money(x[1]) + ")"; }).join(", ") : "No se aplicó a ninguna factura") + (p.discount ? " · desc. pronto pago " + FB.money(p.discount) : "") + (p.favor ? " · " + FB.money(p.favor) + " a favor" + (p.favorUsed ? ", ya usado" : "") : "") + (p.faulty ? " · por " + p.faulty : "") + "</span>" +
           (p.voided ? '<span class="pills"><span class="pill sm error">' + FB.icon("ban", "icon-s") + "Anulado</span></span><span class=\"t-detail\">" + D.person(p.voided[0]).name.split(" ")[0] + " el " + p.voided[1] + ": «" + FB.esc(p.voided[2]) + "»</span>" : "") + "</span>" +
           '<span class="end"><span class="num sa-amt">' + FB.money(p.amount) + "</span>" + (canPay() && !p.voided ? '<button class="btn btn-icon btn-plain sm" data-void="' + p.id + '" aria-label="Más acciones">' + FB.icon("ellipsis", "icon") + "</button>" : "") + "</span></div>";
-      }).join("") + "</div>" : PD.empty("hand-coins", "Todavía no hay pagos ni notas", "Lo que se le pague a " + SUP.name + " aparece acá.");
+      }).join("") + "</div>" : PD.empty("hand-coins", "Todavía no hay pagos ni notas de crédito", "");
     }
     body.innerHTML = html; FB.decorate(body);
     $$("[data-pu]", body).forEach(function (b) { b.addEventListener("click", function () { PD.go("purchase", "pu=" + (b.dataset.pu === "0441" ? "0459" : b.dataset.pu)); }); });

@@ -114,3 +114,18 @@
 .cr-more { margin-top: 10px; }
 .cr-more > summary { margin-left: -4px; }
 .cr-hero .t-total { font-size: 44px; line-height: 50px; }
+
+/* El bloque del cierre como desplegable (14 · R8.3): cerrado al abrir, salvo lo que pide algo */
+details.cr-block.fold > summary { list-style: none; cursor: pointer; user-select: none; min-height: 44px; padding-bottom: 8px; }
+details.cr-block.fold > summary::-webkit-details-marker { display: none; }
+details.cr-block.fold > summary::after {
+  content: ""; flex: none; width: 8px; height: 8px; margin: 0 4px 0 2px; border-right: 2px solid var(--pine); border-bottom: 2px solid var(--pine);
+  transform: translateY(-2px) rotate(45deg); transition: transform var(--time) var(--ease);
+}
+details.cr-block.fold[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+details.cr-block.fold:not([open]) { padding-bottom: 0; }
+details.cr-block.fold[open] > summary ~ * { animation: disclose var(--time) var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { details.cr-block.fold > summary::after { transition: none; } details.cr-block.fold[open] > summary ~ * { animation: none; } }
+details.cr-block.fold > summary.cr-block-head { flex-wrap: nowrap; }
+details.cr-block.fold > summary.cr-block-head h3 { flex: 1 1 auto; min-width: 0; }
+details.cr-block.fold > summary.cr-block-head > .t-detail { text-align: right; font-size: 12.5px; line-height: 15px; }

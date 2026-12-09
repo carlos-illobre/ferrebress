@@ -329,8 +329,8 @@
     var line = function (val, label, cls) {
       return '<div class="cmp-line' + (cls || "") + '">' + deltaHtml(cur, val, o.goodUp) + '<span class="against-what">' + (val == null ? "" : fmt(val) + " · ") + label + "</span></div>";
     };
-    // 1.5: la comparación con el período anterior, a la vista; la del año pasado, más apagada
-    return '<div class="cmp">' + line(prev, P.prevShort) + (P.sameAsYear ? "" : line(year, P.yearShort, " year")) + "</div>";
+    // 14 · R10.2: a la vista, solo la comparación con el período anterior; la del año pasado, en la explicación que abre el número
+    return '<div class="cmp">' + line(prev, P.prevShort) + (P.sameAsYear ? "" : '<div class="cmp-year" hidden>' + line(year, P.yearShort + " (año pasado)") + "</div>") + "</div>";
   };
   // El número con sus comparaciones
   B.kpi = function (o) {
@@ -345,11 +345,12 @@
   B.tcard = function (o) {
     return '<section class="tcard" data-table="' + o.id + '" data-table-name="' + FB.esc(o.title) + '"' + (o.style ? ' style="' + o.style + '"' : "") + ">" +
       '<div class="tcard-head"><div class="titles"><h3>' + o.title + (o.sub ? ' <button class="help-q" data-help="' + FB.esc(String(o.sub).replace(/<[^>]+>/g, "")) + '" data-help-title="' + FB.esc(String(o.title).replace(/<[^>]+>/g, "")) + '">?</button>' : "") + "</h3></div>" + (o.tools || "") +
-      (o.noDownload ? "" : '<button class="btn ' + (o.dlKey ? "" : "btn-plain ") + 'sm" data-download="' + o.id + '"' + (o.dlKey ? ' data-key="' + o.dlKey + '"' : "") + ">" + FB.icon("download", "icon-s") + (o.dlLabel || "Bajar planilla") + (o.dlKey ? "" : '<span class="key" data-scope="screen">B</span>') + "</button>") + "</div>" +
+      (o.noDownload ? "" : '<button class="btn ' + (o.dlKey ? "" : "btn-plain ") + 'sm" data-download="' + o.id + '"' + (o.dlKey ? ' data-key="' + o.dlKey + '"' : "") + ">" + FB.icon("download", "icon-s") + (o.dlLabel || "Bajar planilla") + "" + "</button>") + "</div>" +
       (o.body || "") + (o.more ? '<div class="more">' + o.more + "</div>" : "") + "</section>";
   };
+  // 00 · R3.6: la vacía muestra su título y la acción; por qué está vacía o cómo se llena, en su «?»
   B.empty = function (icon, title, text, btn) {
-    return '<div class="card"><div class="empty"><div class="badge">' + FB.icon(icon, "icon-xl") + '</div><div class="t-section">' + title + "</div><p>" + text + "</p>" + (btn || "") + "</div></div>";
+    return '<div class="card"><div class="empty"><div class="badge">' + FB.icon(icon, "icon-xl") + '</div><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">' + title + (text ? ' <button class="help-q" data-help="' + FB.esc(text) + '" aria-label="Por qué está vacía">?</button>' : "") + "</span></div>" + (btn || "") + "</div></div>";
   };
   B.mediumDot = function (c) { return '<span class="medium-dot" style="background:var(--' + c + ')"></span>'; };
 
@@ -495,15 +496,17 @@
       pickTable(e.target);
       var dl = e.target.closest("[data-download]"); if (dl) { download(dl.closest(".tcard")); return; }
       var ex = e.target.closest("[data-explain]");
-      if (ex && ex.dataset.explain && explainers[ex.dataset.explain]) { e.stopPropagation(); var o = explainers[ex.dataset.explain](B.compute.last); FB.explain(ex, o); return; }
+      if (ex && ex.dataset.explain && explainers[ex.dataset.explain]) {
+        e.stopPropagation();
+        var o = explainers[ex.dataset.explain](B.compute.last), card = ex.closest(".kpi"), yr = card && card.querySelector(".cmp-year");
+        if (yr) o = Object.assign({}, o, { note: (o.note ? o.note + '<div style="height:8px"></div>' : "") + '<div class="t-label" style="margin-bottom:4px">Contra el mismo período del año pasado</div>' + yr.innerHTML });
+        FB.explain(ex, o); return;
+      }
       var g = e.target.closest("[data-goto]");
       if (g) { FB.go(g.dataset.goto); return; }
     });
     FB.onMark = (function (prev) { return function (el, ctx) { if (prev) prev(el, ctx); pickTable(el); }; })(FB.onMark);
-    // Bajar la planilla de la tabla elegida (la de la fila marcada o la última tocada)
-    document.addEventListener("keydown", function (e) {
-      if (e.altKey && e.code === "KeyB" && !FB.top()) { e.preventDefault(); e.stopPropagation(); pickTable(FB.marked()); download(); }
-    }, true);
+    // «Bajar planilla» no lleva letra fija: va en «Otras cosas» de cada tabla (14 · pantallas, teclado de las seis pestañas)
   });
 })();
 

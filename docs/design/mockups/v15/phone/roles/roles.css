@@ -86,3 +86,4 @@ body.ro-edit .ph-tabs { display: none; }
 /* 1.5: la explicación de cada permiso, en segundo plano */
 .perm-row .ds, .perm .ds, .group-head .ds { color: var(--text-3, #9A90C2); font-size: 12.5px; }
 .notice .help-q { margin-left: auto; }
+.ro-bar .btn.btn-icon { width: 48px; padding: 0; }

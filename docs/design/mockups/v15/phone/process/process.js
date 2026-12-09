@@ -70,7 +70,7 @@
       '<div class="flow-legend"></div><div class="flow-wrap"><div class="flow-zoom"><button class="btn btn-plain btn-icon sm" data-act="zout" aria-label="Achicar">' + FB.icon("zoom-out", "icon-s") + '</button><span class="pct">80 %</span><button class="btn btn-plain btn-icon sm" data-act="zin" aria-label="Agrandar">' + FB.icon("zoom-in", "icon-s") + '</button><button class="btn btn-plain btn-icon sm" data-act="zfit" aria-label="Que entre de ancho">' + FB.icon("maximize-2", "icon-s") + "</button></div></div>" +
       '<p class="pe-hint">Se recorre con el dedo para los cuatro lados.</p>';
     info(); FB.decorate($(".proc"));
-    $("[data-bar]").innerHTML = '<button class="btn lg' + (canDraw() ? "" : " grow") + '" data-act="download">' + FB.icon("download", "icon-s") + "Bajar</button>" + (canDraw() ? '<button class="btn btn-primary lg grow" data-act="draw">' + FB.icon("pen-line", "icon-s") + (P.draft ? "Seguir dibujando" : "Dibujar") + "</button>" : "");
+    $("[data-bar]").innerHTML = '<button class="btn lg' + (canDraw() ? "" : " grow") + '" data-act="download">' + FB.icon("download", "icon-s") + "Bajar</button>" + (canDraw() ? '<button class="btn btn-primary lg grow" data-act="draw">' + FB.icon("pen-line", "icon-s") + "Dibujar" + "</button>" : "");
     FB.decorate($("[data-bar]"));
     draw(); centerStart();
     document.addEventListener("click", function (e) {
@@ -90,6 +90,14 @@
           canDraw() ? { icon: "trash-2", label: "Borrar el proceso", danger: true, onClick: del } : null] }); break;
       }
     });
+    // 17 · R1.5: sin conexión la pantalla queda gris con lo último que se vio, pero «Bajar» sigue andando
+    // (la excepción a la pantalla común): solo se apaga «Dibujar». Corre después de que el marco pone el gris.
+    function keepDownload() {
+      if (!FB.offline()) return;
+      var row = $("[data-bar]"); if (row) row.classList.remove("is-offline-dim");
+      var d = $('[data-bar] [data-act="draw"]'); if (d) d.classList.add("is-offline-dim");
+    }
+    setTimeout(keepDownload, 0); FB.on(function () { setTimeout(keepDownload, 0); });
     FB.addState({ id: "p", label: "Qué proceso", value: P.id, options: F.PROCS.map(function (p) { return [p.id, p.name]; }), onChange: function (v) { var u = new URL(location.href); u.searchParams.set("p", v); location.href = u.toString(); } });
   });
 })();

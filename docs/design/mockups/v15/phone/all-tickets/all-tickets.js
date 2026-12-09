@@ -49,7 +49,7 @@
   function label(arr, v) { return arr.filter(function (x) { return x[0] === v; })[0][1]; }
   function render() {
     var open = DATA.filter(function (t) { return !t.mergedInto && t.state !== "done" && t.state !== "wont"; });
-    $(".at-stats").innerHTML = [["new", "Nuevos", "urgent", open.filter(function (t) { return t.state === "new"; }).length], ["blocks", "Frenan el trabajo", "error", open.filter(function (t) { return t.blocks; }).length], ["unread", "Mensaje sin abrir", "", open.filter(function (t) { return t.unread; }).length]]
+    $(".at-stats").innerHTML = [["new", "Nuevos", "urgent", open.filter(function (t) { return t.state === "new"; }).length], ["blocks", "Frenan el trabajo", "error", open.filter(function (t) { return t.blocks; }).length], ["unread", "Con un mensaje sin abrir", "", open.filter(function (t) { return t.unread; }).length]]
       .map(function (x) { return '<button class="pl-stat ' + (x[3] ? x[2] : "") + (F.stat === x[0] ? " is-selected" : "") + '" data-stat="' + x[0] + '" aria-pressed="' + (F.stat === x[0]) + '"><span class="label">' + x[1] + '</span><b class="value">' + x[3] + "</b></button>"; }).join("");
     // Los filtros elegidos en el «…» se dicen arriba de la lista; cada uno con su × para sacarlo
     var on = [];
@@ -63,13 +63,13 @@
     $(".at-count").textContent = l.length ? l.length + (l.length === 1 ? " aviso" : " avisos") + (F.state ? "" : " sin terminar") + (picking ? " · tocá para elegir" : "") : "";
     if (!l.length) {
       box.innerHTML = anyFilter() ? '<div class="empty"><div class="badge">' + FB.icon("list-filter", "icon-xl") + '</div><div class="t-section">Ningún aviso con estos filtros</div><button class="btn" data-act="reset">Sacar los filtros</button></div>'
-        : '<div class="empty"><div class="badge">' + FB.icon("circle-check", "icon-xl") + '</div><div class="t-section">No hay avisos sin atender</div><p>Los terminados y los unidos se ven eligiendo su estado.</p></div>';
+        : '<div class="empty"><div class="badge">' + FB.icon("circle-check", "icon-xl") + '</div><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">No hay avisos sin atender <button class="help-q" data-help="Los resueltos, los que no se hacen y los unidos a otro se ven eligiendo su estado." aria-label="Por qué">?</button></div></div>';
     } else {
       box.innerHTML = '<div class="list">' + l.slice(0, shown).map(function (t) {
         var st = t.mergedInto ? ["Igual al " + t.mergedInto, ""] : TK.STATES[t.state];
         return '<button class="item tk-row' + (picked[t.n] ? " is-picked" : "") + (t.unread ? " has-news" : "") + '" data-n="' + t.n + '">' + (picking ? '<span class="tk-pick' + (picked[t.n] ? " is-on" : "") + '" aria-hidden="true">' + (picked[t.n] ? FB.icon("check", "icon-s") : "") + "</span>" : "") +
           '<div class="main"><div class="top"><span class="tk-n">' + t.n + '</span><span class="pill sm ' + st[1] + '">' + st[0] + "</span>" + (t.merged ? '<span class="pill sm pine">' + FB.icon("git-merge", "icon-s") + t.merged + "</span>" : "") + (t.unread ? '<span class="pill action sm"><span class="news-dot" style="background:currentColor"></span>Sin abrir</span>' : "") + "</div>" +
-          '<div class="text">' + esc(t.text) + '</div><div class="sub"><span class="tk-type ' + t.type + '">' + FB.icon(TK.typeIcon(t.type), "icon-s") + TK.typeName(t.type) + "</span>" + (t.blocks ? '<span class="blocks">' + FB.icon("hand", "icon-s") + "Me frena</span>" : "") + "<span>· " + esc(TK.P[t.by]) + " · " + t.when + "</span></div></div>" + (picking ? "" : FB.icon("chevron-right", "icon-s")) + "</button>";
+          '<div class="text">' + esc(t.text) + '</div><div class="sub"><span class="tk-type ' + t.type + '">' + FB.icon(TK.typeIcon(t.type), "icon-s") + TK.typeName(t.type) + "</span>" + (t.blocks ? '<span class="blocks">' + FB.icon("hand", "icon-s") + "Me frena el trabajo</span>" : "") + "<span>· " + esc(TK.P[t.by]) + " · " + t.when + "</span></div></div>" + (picking ? "" : FB.icon("chevron-right", "icon-s")) + "</button>";
       }).join("") + "</div>" + (l.length > shown ? '<div class="at-more"><button class="btn" data-act="more">Ver ' + Math.min(PAGE, l.length - shown) + " más · quedan " + (l.length - shown) + "</button></div>" : "");
     }
     FB.decorate($(".screen"));

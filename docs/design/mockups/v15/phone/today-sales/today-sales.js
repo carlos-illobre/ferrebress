@@ -140,8 +140,8 @@
     if (q) { var pool = DATA.today.concat(DATA.yesterday, DATA.older); if (!canSeeAll()) pool = pool.filter(own); list = pool.filter(function (s) { return matches(s, q); }); }
     else list = salesOfDay();
     if (!list.length) {
-      box.innerHTML = q ? window.SC.empty("search-x", "No hay ventas con «" + FB.esc(q) + "»", "Probá con otro dato: el producto, el cliente, el importe o el número de factura.", FB.can("exchangeNoSale") ? '<button class="btn" data-act="nosale" data-net>' + FB.icon("arrow-up-down", "icon-s") + "Cambio sin la venta</button>" : "")
-        : window.SC.empty("receipt", "Todavía no hay ventas " + (DAY === "yesterday" ? "ese día" : "hoy"), "Cada venta que se cobra en Vender aparece acá.", '<button class="btn" data-go="sale">' + FB.icon("shopping-cart", "icon-s") + "Ir a Vender</button>");
+      box.innerHTML = q ? window.SC.empty("search-x", "No hay ventas con «" + FB.esc(q) + "» <button class=\"help-q\" data-help=\"Probá con otro dato: el producto, el cliente, el importe o el número de factura.\" aria-label=\"Cómo se busca\">?</button>", "", FB.can("exchangeNoSale") ? '<button class="btn" data-act="nosale" data-net>' + FB.icon("arrow-up-down", "icon-s") + "Cambio sin la venta</button>" : "")
+        : window.SC.empty("receipt", "Todavía no hay ventas " + (DAY === "yesterday" ? "ese día" : "hoy") + " <button class=\"help-q\" data-help=\"Cada venta que se cobra en Vender aparece acá.\" aria-label=\"Por qué\">?</button>", "", '<button class="btn" data-go="sale">' + FB.icon("shopping-cart", "icon-s") + "Ir a Vender</button>");
       FB.decorate(box); wireEmpty(box); return;
     }
     box.innerHTML = '<div class="sc-count">' + list.length + (list.length === 1 ? " venta" : " ventas") + (q ? " · en la garantía" : "") + "</div>" +

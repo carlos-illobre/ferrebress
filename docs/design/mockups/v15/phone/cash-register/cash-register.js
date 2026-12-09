@@ -36,7 +36,7 @@
       '<button class="go" data-open="' + x.id + '" aria-label="Más acciones">' + FB.icon("ellipsis", "icon") + "</button></div>";
   }
   function listHtml() {
-    if (!C.MOVS.length) return '<div class="card"><div class="empty"><div class="badge">' + FB.icon("banknote", "icon-xl") + '</div><div class="t-section">No pasó nada desde el último cierre</div><p>Las ventas en efectivo aparecen solas. Podés anotar un retiro, un gasto o un ingreso.</p></div></div>';
+    if (!C.MOVS.length) return '<div class="card"><div class="empty"><div class="badge">' + FB.icon("banknote", "icon-xl") + '</div><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">Todavía no pasó nada desde el último cierre <button class="help-q" data-help="Las ventas en efectivo y los cobros aparecen solos." aria-label="Por qué está vacía">?</button></span></div><p>Podés anotar un retiro, un gasto o un ingreso.</p></div></div>';
     var rows = visible();
     if (!rows.length) return '<div class="card"><div class="empty"><p>Nada con esos filtros.</p><button class="btn sm" data-clear>Sacar los filtros</button></div></div>';
     var multi = rows.some(function (x) { return x.day !== rows[0].day; }), day = null, html = '<div class="list">';
@@ -72,7 +72,7 @@
     var since = C.since === "old" ? '<div class="notice urgent" style="margin-bottom:12px">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>La caja no se cerró desde el jueves 3</b></div><button class="help-q" data-help="El último cierre fue el jueves 3 a las 20:10 (Marcos Paz). Se cierra todo junto, en un solo cierre. Ya está en Anomalías." data-help-title="Sin cerrar">?</button></div>'
       : C.since === "unsent" ? '<div class="notice" style="margin-bottom:12px">' + FB.icon("cloud-off", "icon") + '<div class="grow"><b>El cierre de ayer 20:12 está «Sin mandar»</b></div><button class="help-q" data-help="Se hizo sin conexión y sale solo cuando vuelva. Lo esperado y la diferencia se ven al llegar." data-help-title="Sin mandar">?</button></div>'
       : '<div class="cr-since">' + FB.icon("clock", "icon-s") + "<span>Abierta desde <b>ayer 20:12</b> · cerró " + C.first(C.START.who) + "</span></div>";
-    var offNote = off ? '<div class="offline-banner amber" style="margin-bottom:12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · lo que anotes queda «Sin mandar». Lo demás, como a las 11:32.</span></div>' : "";
+    var offNote = off ? '<div class="offline-banner amber" style="margin-bottom:12px">' + FB.icon("wifi-off", "icon") + '<span class="grow">Sin conexión · lo que anotes queda «Sin mandar». Lo demás, como a las 11:32.</span><button class="help-q" data-help="Lo que anotes sale solo al volver la conexión. Cerrar la caja se puede; anular y el ajuste necesitan conexión." aria-label="Qué anda sin conexión">?</button></div>' : "";
     var n = visible().length;
     section.innerHTML = offNote + since + heroHtml() +
       '<div class="section-title">' + (C.can("view") ? "Movimientos" : "Retiros, gastos e ingresos") + (C.MOVS.length ? ' <span class="t-muted" style="font-weight:700">' + n + "</span>" : "") + "</div>" +

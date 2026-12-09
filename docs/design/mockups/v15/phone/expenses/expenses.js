@@ -57,7 +57,7 @@
         lead: '<span class="tile ' + (e.cash ? "" : "muted") + '">' + FB.icon(e.cash ? "banknote" : "wallet", "icon-s") + "</span>",
         label: e.cat, sub: FB.esc(e.note || "Sin nota") + "<br>" + B.fmtDate(e.date) + " · " + (e.cash ? "Efectivo de la caja" : e.medium) + " · " + e.who.split(" ")[0] + (marks ? '<div class="pills">' + marks + "</div>" : ""),
         value: FB.money(e.amount) };
-    })) : '<div class="empty" style="padding:24px 16px"><div class="badge">' + FB.icon("wallet", "icon-xl") + '</div><div class="t-section">No hay gastos' + (catFilter ? " de «" + catFilter + "»" : "") + ' en el período</div><p>Acá van los que no salen de la caja: alquiler, sueldos, servicios. Los de la caja aparecen solos.</p>' +
+    })) : '<div class="empty" style="padding:24px 16px"><div class="badge">' + FB.icon("wallet", "icon-xl") + '</div><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">No hay gastos' + (catFilter ? " de «" + catFilter + "»" : "") + ' en el período <button class="help-q" data-help="Acá van los gastos que no salen de la caja: el alquiler, los sueldos, los servicios. Los de la caja aparecen solos." aria-label="Por qué está vacía">?</button></span></div>' +
       (B.can("expenses") ? '<button class="btn" data-act="new-expense-empty">' + FB.icon("plus", "icon-s") + "Cargar un gasto</button>" : "") + "</div>";
     return B.tcard({ id: "list", title: profit ? "Los gastos" : "Los cargados acá", sub: profit ? "Los de acá y los de la caja, del más nuevo al más viejo" : "Los de la caja se corrigen en la caja", tools: chips, body: body,
       more: all.length > shown ? '<button class="btn btn-plain sm" data-more>' + FB.icon("chevron-down", "icon-s") + "Ver más · hay " + all.length + "</button>" : "" });

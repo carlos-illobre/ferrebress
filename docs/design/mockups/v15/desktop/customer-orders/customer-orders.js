@@ -56,7 +56,10 @@
       if (!q) return true;
       var hay = window.CUSTOMERS.norm(o.n + " " + o.name + " " + o.phone + " " + o.phone.replace(/\D/g, "") + " " + o.lines.map(function (l) { return l.desc; }).join(" "));
       return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
-    }).sort(function (a, b) { return a.n < b.n ? -1 : 1; }); // del más viejo al más nuevo (R18.11)
+    }).sort(function (a, b) { // 10 · R18.11: agrupados por estado, en el orden de R18.3, y en cada uno del más viejo al más nuevo
+      var o = ["pendiente", "parte", "llego", "sinretirar", "retirado", "cancelado"], d = o.indexOf(a.state) - o.indexOf(b.state);
+      return d || (a.n < b.n ? -1 : 1);
+    });
   }
   function renderStats() {
     var c = function (f) { return all().filter(f).length; };
@@ -71,8 +74,8 @@
     var list = visible(), tb = FB.$("#co-table tbody");
     if (!list.length) {
       tb.innerHTML = '<tr><td colspan="5" style="padding:0"><div class="empty">' + (MODE === "empty" ?
-        '<span class="badge">' + FB.icon("clipboard-list", "icon-l") + '</span><div class="t-section">No hay pedidos de clientes</div><p>Cuando alguien encarga algo que no hay, tomalo con «Tomar un pedido».</p><button class="btn" data-a="new">' + FB.icon("clipboard-list", "icon-s") + "Tomar un pedido</button>" :
-        '<span class="badge">' + FB.icon("search", "icon-l") + '</span><div class="t-section">No hay pedidos así</div><p>Probá con otro dato o sacá el filtro.</p><button class="btn" data-clear>Ver todos</button>') + "</div></td></tr>";
+        '<span class="badge">' + FB.icon("clipboard-list", "icon-l") + '</span><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">No hay pedidos de clientes <button class="help-q" data-help="Cuando alguien encarga algo que no hay, tomalo con «Tomar un pedido»." aria-label="Cómo se toma uno">?</button></div><button class="btn" data-a="new">' + FB.icon("clipboard-list", "icon-s") + "Tomar un pedido</button>" :
+        '<span class="badge">' + FB.icon("search", "icon-l") + '</span><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">No hay pedidos así <button class="help-q" data-help="Probá con otro dato o sacá el filtro." aria-label="Cómo se busca">?</button></div><button class="btn" data-clear>Ver todos</button>') + "</div></td></tr>";
       var cl = FB.$("[data-clear]", tb); if (cl) cl.addEventListener("click", function () { S.stat = null; S.view = "all"; S.query = ""; FB.$("#co-q").value = ""; render(); });
       FB.$(".list-foot").textContent = ""; detail(null); return;
     }

@@ -43,7 +43,7 @@
     var l = list(), wrap = $(".tk-wrap");
     if (!l.length) {
       wrap.innerHTML = anyFilter() ? '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("list-filter", "icon-l") + '</div><div class="t-section">Ningún aviso con estos filtros</div><button class="btn btn-soft" data-act="reset">Sacar los filtros</button></div>'
-        : '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("circle-check", "icon-l") + '</div><div class="t-section">No hay avisos sin atender</div><p>Los resueltos, los que no se hacen y los unidos a otro se ven eligiendo su estado.</p></div>';
+        : '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("circle-check", "icon-l") + '</div><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">No hay avisos sin atender <button class="help-q" data-help="Los resueltos, los que no se hacen y los unidos a otro se ven eligiendo su estado." aria-label="Por qué">?</button></div></div>';
       updDl(); return;
     }
     var page = l.slice(0, shown);

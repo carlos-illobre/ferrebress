@@ -60,7 +60,10 @@
       if (!q) return true;
       var hay = N(o.n + " " + o.name + " " + o.phone + " " + o.phone.replace(/\D/g, "") + " " + o.lines.map(function (l) { return l.desc; }).join(" "));
       return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
-    }).sort(function (a, b) { return a.n < b.n ? -1 : 1; });
+    }).sort(function (a, b) { // 10 · R18.11: agrupados por estado, en el orden de R18.3, y en cada uno del más viejo al más nuevo
+      var o = ["pendiente", "parte", "llego", "sinretirar", "retirado", "cancelado"], d = o.indexOf(a.state) - o.indexOf(b.state);
+      return d || (a.n < b.n ? -1 : 1);
+    });
   }
   function pill(st, short) { var s = STATE[st]; return '<span class="pill ' + s[1] + '">' + FB.icon(s[2], "icon-s") + (short && st === "parte" ? "En parte" : s[0]) + "</span>"; }
   function render() {
@@ -73,8 +76,8 @@
     $$("[data-v]").forEach(function (b) { b.addEventListener("click", function () { S.view = b.dataset.v; S.stat = null; render(); }); });
     var list = visible(), box = $("[data-list]");
     if (!list.length) {
-      box.innerHTML = MODE === "empty" ? window.SC.empty("clipboard-list", "No hay pedidos de clientes", "Cuando alguien encarga algo que no hay, tomalo con «Tomar un pedido».", '<button class="btn" data-a="new">' + FB.icon("clipboard-plus", "icon-s") + "Tomar un pedido</button>")
-        : window.SC.empty("search-x", "No hay pedidos así", "Probá con otro dato o sacá el filtro.", '<button class="btn" data-clear>Ver todos</button>');
+      box.innerHTML = MODE === "empty" ? window.SC.empty("clipboard-list", "No hay pedidos de clientes <button class=\"help-q\" data-help=\"Cuando alguien encarga algo que no hay, tomalo con «Tomar un pedido».\" aria-label=\"Cómo se toma uno\">?</button>", "", '<button class="btn" data-a="new">' + FB.icon("clipboard-plus", "icon-s") + "Tomar un pedido</button>")
+        : window.SC.empty("search-x", "No hay pedidos así <button class=\"help-q\" data-help=\"Probá con otro dato o sacá el filtro.\" aria-label=\"Cómo se busca\">?</button>", "", '<button class="btn" data-clear>Ver todos</button>');
       FB.decorate(box);
       var cl = $("[data-clear]", box); if (cl) cl.addEventListener("click", function () { S.stat = null; S.view = "all"; S.query = ""; $("#co-q").value = ""; render(); });
       var nw = $('[data-a="new"]', box); if (nw) nw.addEventListener("click", take);

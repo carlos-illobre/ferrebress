@@ -345,8 +345,9 @@
         '<span class="v"><b class="num">' + r.value + "</b>" + (r.value2 ? '<small class="num">' + r.value2 + "</small>" : "") + "</span>" + (r.go ? FB.icon("chevron-right", "icon-s chev") : "") + "</" + tag + ">";
     }).join("") + (o.total ? '<div class="bz-r total"><span class="l"><span class="n">' + o.total[0] + '</span></span><span class="v"><b class="num">' + o.total[1] + "</b>" + (o.total[2] ? '<small class="num">' + o.total[2] + "</small>" : "") + "</span></div>" : "") + "</div>";
   };
+  // 00 · R3.6: la vacía muestra su título y la acción; por qué está vacía o cómo se llena, en su «?»
   B.empty = function (icon, title, text, btn) {
-    return '<div class="card"><div class="empty"><div class="badge">' + FB.icon(icon, "icon-xl") + '</div><div class="t-section">' + title + "</div><p>" + text + "</p>" + (btn || "") + "</div></div>";
+    return '<div class="card"><div class="empty"><div class="badge">' + FB.icon(icon, "icon-xl") + '</div><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">' + title + (text ? ' <button class="help-q" data-help="' + FB.esc(text) + '" aria-label="Por qué está vacía">?</button>' : "") + "</span></div>" + (btn || "") + "</div></div>";
   };
   B.dot = function (c) { return '<span class="bz-dot" style="background:var(--' + c + ')"></span>'; };
   B.photo = function (r) { return r.photo ? '<span class="thumb sm"><img src="../../common/photos/' + r.photo + '.webp" alt=""></span>' : '<span class="thumb sm">' + FB.icon(r.service ? "hand" : r.free ? "pencil" : "package", "icon-s") + "</span>"; };

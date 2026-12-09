@@ -174,10 +174,17 @@
   }
   function quietDialogs() { /* en el celular no hay marca del teclado */ }
 
+  /* 02 · R7.3: en el celular, la descripción corta y, plegada debajo, la larga, que se abre al tocarla */
+  function descFold(r, cls) {
+    var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    if (!r.short && !r.desc) return '<div class="' + cls + ' none">Sin descripción</div>';
+    if (!r.desc || !r.short || r.desc === r.short) return '<div class="' + cls + '">' + esc(r.short || r.desc) + "</div>";
+    return '<details class="ds-fold"><summary class="' + cls + '">' + esc(r.short) + '</summary><div class="ds-long">' + esc(r.desc) + "</div></details>";
+  }
   window.PEOPLE_DATA = {
     reauth: reauth, quietDialogs: quietDialogs,
     GROUPS: GROUPS, PERMS: PERMS, ALL: ALL, SUPER_PERMS: SUPER_PERMS, ROLES: ROLES, PEOPLE: PEOPLE,
-    role: role, person: person, displayName: displayName, initials: initials, permsOf: permsOf, holders: holders,
+    role: role, person: person, descFold: descFold, displayName: displayName, initials: initials, permsOf: permsOf, holders: holders,
     closure: closure, includedBy: includedBy, norm: norm, viewer: VIEWER, viewerCan: viewerCan, hasMoreThanViewer: hasMoreThanViewer,
     asState: as || "all",
     fresh: q.get("fresh") === "yes"

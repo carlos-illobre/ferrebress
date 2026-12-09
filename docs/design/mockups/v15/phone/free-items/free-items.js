@@ -33,12 +33,12 @@
     $('[data-c="todo"]').textContent = pend; $('[data-c="todo"]').hidden = !pend;
     var l = list(), box = $("[data-list]");
     if (!l.length) {
-      box.innerHTML = '<div style="margin-top:12px">' + window.SC.empty("list-checks", S.view === "todo" ? "No hay ítems libres para revisar" : "Todavía no se revisó ninguno", S.view === "todo" ? "Lo que se venda como ítem libre aparece acá." : "Los que anotes o marques «Revisado» quedan acá.") + "</div>";
+      box.innerHTML = '<div style="margin-top:12px">' + window.SC.empty("list-checks", S.view === "todo" ? "No hay ítems libres para revisar <button class=\"help-q\" data-help=\"Lo que se vende como ítem libre en Vender aparece acá, para anotar a qué producto corresponde.\" aria-label=\"Por qué\">?</button>" : "Todavía no se revisó ninguno <button class=\"help-q\" data-help=\"Los que anotes o marques «Revisado» quedan acá.\" aria-label=\"Por qué\">?</button>", "") + "</div>";
       FB.decorate(box); return;
     }
-    box.innerHTML = '<div class="sc-count">' + l.length + (S.view === "todo" ? " por revisar" : " revisados") + ' <button class="help-q" data-help="Anotar el producto no cambia la venta ni mueve stock: sirve para saber qué falta en las listas." data-help-title="Para qué sirve">?</button></div><div class="list">' + l.map(function (i) {
+    box.innerHTML = '<div class="sc-count">' + l.length + (S.view === "todo" ? " por revisar" : " revisados") + ' <button class="help-q" data-help="Anotar el producto no cambia la venta ni mueve stock: sirve para saber qué falta en las listas." data-help-title="Para qué sirve">?</button></div><div class="list">' + l.map(function (i, n) { // n: 00 · R1.12, se destaca solo la acción del primer renglón
       var bottom = S.view === "todo" ?
-        '<div class="acts"><button class="btn btn-soft" data-a="pick">' + FB.icon("search", "icon-s") + 'Es este producto…</button><button class="btn btn-plain" data-a="done" style="flex:0 0 auto">' + FB.icon("check", "icon-s") + "Revisado</button></div>" :
+        '<div class="acts"><button class="btn ' + (n === 0 ? "btn-primary" : "btn-soft") + '" data-a="pick">' + FB.icon("search", "icon-s") + 'Es este producto…</button><button class="btn btn-plain" data-a="done" style="flex:0 0 auto">' + FB.icon("check", "icon-s") + "Revisado</button></div>" :
         (i.done.product ? '<div class="fi-done">' + FB.icon("link", "icon-s") + "<span>" + FB.esc(i.done.product) + "</span></div>" : '<div class="pills"><span class="pill outline">Revisado, sin producto</span></div>') + '<div class="t-detail" style="margin-top:2px">' + (i.done.code ? i.done.code + " · " : "") + i.done.by.split(" ")[0] + " el " + i.done.at + "</div>";
       var todo = S.view === "todo";
       return '<div class="item sc-row fi-row" data-id="' + i.id + '"><div class="main"><div class="t-row">' + FB.esc(i.desc) + '</div><div class="t-detail">' + i.who.split(" ")[0] + " · " + i.when + " · venta N.º " + i.sale + "</div>" + (todo ? "" : bottom) + '</div><div class="end"><b class="num">' + FB.qty(i.qty, i.unit) + '</b><span class="t-detail">' + FB.money(i.price) + "</span></div>" + (todo ? bottom : "") + "</div>";
@@ -63,7 +63,7 @@
       var w = window.CUSTOMERS.norm(q.value.trim()).split(/\s+/).filter(Boolean);
       var r = CATALOG.filter(function (c) { var hay = window.CUSTOMERS.norm(c[0] + " " + c[1]); return w.every(function (x) { return hay.indexOf(x) >= 0; }); });
       box.innerHTML = r.length ? r.map(function (c) { return '<button class="item" data-code="' + c[1] + '"><div class="main"><div class="t-row">' + FB.esc(c[0]) + '</div><div class="t-detail">' + c[1] + '</div></div><div class="end"><b class="num">' + FB.money(c[2]) + "</b></div></button>"; }).join("") :
-        '<div class="empty" style="padding:20px"><div class="t-section">No hay un producto así</div><p>Probá con otra palabra o marcalo «Revisado».</p></div>';
+        '<div class="empty" style="padding:20px"><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">No hay un producto así <button class="help-q" data-help="Probá con otra palabra o marcalo «Revisado»." aria-label="Qué hacer">?</button></div></div>';
       $$("[data-code]", box).forEach(function (b) { b.addEventListener("click", function () { choose(b.dataset.code); }); });
     }
     function choose(code) {

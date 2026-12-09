@@ -30,7 +30,7 @@
       '<div class="kpis" style="grid-template-columns:repeat(5,minmax(0,1fr))">' +
       B.kpi({ label: "Deuda", icon: "landmark", value: FB.money(B.sum(D.debt, "debt")), explain: "debt", go: "suppliers-debt" }) +
       B.kpi({ label: "Vence en 7 días", icon: "clock", value: FB.money(B.sum(D.debt, "d7")), explain: "d7", go: "suppliers-debt", tone: "urgent" }) +
-      B.kpi({ label: "Vence en 30 días", icon: "calendar", value: FB.money(B.sum(D.debt, "d30")), explain: "d30", go: "suppliers-debt", sub: "Incluye los 7" }) +
+      B.kpi({ label: "Vence en 30 días", icon: "calendar", value: FB.money(B.sum(D.debt, "d30")), explain: "d30", go: "suppliers-debt", sub: "Con las de 7" }) +
       B.kpi({ label: "Ya vencido", icon: "triangle-alert", value: FB.money(B.sum(D.debt, "overdue")), explain: "overdue", go: "suppliers-debt", tone: "error", sub: "Aparte" }) +
       B.kpi({ label: "Saldo a favor", icon: "piggy-bank", value: FB.money(B.sum(D.debt, "credit")), explain: "credit", go: "suppliers-debt", apart: true, sub: "Aparte: no se resta" }) + "</div>";
     if (!bought) html += '<div class="notice info">' + FB.icon("info", "icon") + '<span class="grow">No hubo compras en ' + P.label + ". La deuda y los vencimientos se ven igual, en la tabla.</span></div>";

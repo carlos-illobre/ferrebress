@@ -180,7 +180,8 @@
     if (s.kind === "number") return settingShell(s, numberCtl(s));
     if (s.kind === "choice") return settingShell(s, choiceCtl(s));
     if (s.kind === "info") return settingShell(s, '<button class="link" data-goto-group="' + s.link[0] + '" style="font-weight:700">' + s.link[1] + "</button>");
-    if (s.kind === "margins") return settingShell(s, '<div class="margins">' + margins.map(function (m, i) { return '<label class="m"><div class="input-group"><input class="input num" data-margin="' + i + '" value="' + fmt(m) + '" aria-label="Margen rápido ' + (i + 1) + '"' + (canEdit ? "" : " readonly") + '><span class="affix end">%</span></div><small>Tecla ' + (i + 1) + "</small></label>"; }).join("") + "</div>");
+    // 06 · R1.3: a la vista, el rango corto (como en el celular, R4: enteros de 1 a 10.000 %, sin repetirse)
+    if (s.kind === "margins") return settingShell(s, '<span class="s-range">1 a 10.000 %</span><div class="margins">' + margins.map(function (m, i) { return '<label class="m"><div class="input-group"><input class="input num" data-margin="' + i + '" value="' + fmt(m) + '" aria-label="Margen rápido ' + (i + 1) + '"' + (canEdit ? "" : " readonly") + '><span class="affix end">%</span></div><small>Tecla ' + (i + 1) + "</small></label>"; }).join("") + "</div>");
     if (s.kind === "dollar") {
       var ctl = '<span class="s-range">Hasta $ 1.000.000</span><div class="input-group wide"><span class="affix">$</span><input class="input num" data-dollar value="' + (dollar === null ? "" : FB.thousands(Math.floor(dollar)) + "," + ("0" + Math.round((dollar % 1) * 100)).slice(-2)) + '" placeholder="Falta cargarla" aria-label="Cotización del dólar"' + (canEdit ? "" : " readonly") + "></div>";
       return settingShell(Object.assign({}, s, { what: s.what + (dollar === null ? ' <span class="missing">' + FB.icon("circle-alert", "icon-s") + "Falta cargarla: lo que viene en dólares dice «sin precio».</span>" : " Desde el 2 de diciembre.") }), ctl);

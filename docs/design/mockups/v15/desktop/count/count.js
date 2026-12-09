@@ -20,7 +20,7 @@
   var tpl = document.createElement("template"); tpl.id = "header-actions";
   tpl.innerHTML = '<span data-head style="display:contents"></span>';
   var main = document.createElement("main"); main.id = "screen";
-  main.innerHTML = '<div class="cn"><div class="cn-top" data-top></div><div class="cn-entry" data-entry></div><div class="cn-list" data-list></div></div>';
+  main.innerHTML = '<div class="cn"><div data-copy></div><div class="cn-top" data-top></div><div class="cn-entry" data-entry></div><div class="cn-list" data-list></div></div>';
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(tpl, document.body.firstChild);
 
@@ -33,9 +33,10 @@
 
   function renderHead() {
     var h = $("[data-head]"), o = off();
-    h.innerHTML = (can() ? '<button class="btn sm btn-plain' + (o ? " is-disabled" : "") + '" data-act="discard"' + (o ? ' title="Necesita conexión"' : "") + '><i class="icon-s" data-icon="trash-2"></i>Descartar</button>' : "") +
+    // 16 · pantalla 4, teclado: «Descartar» el conteo va en «Otras cosas» de la pantalla (el «…» de la cabecera)
+    h.innerHTML = (can() ? '<button hidden data-dots-item data-dots-label="Descartar el conteo" class="btn sm btn-plain' + (o ? " is-disabled" : "") + '" data-act="discard"' + (o ? ' title="Necesita conexión"' : "") + '><i class="icon-s" data-icon="trash-2"></i>Descartar</button>' : "") +
       (D.can("adjustStock") ? '<button class="btn sm btn-dark' + (o ? " is-disabled" : "") + '" data-act="review" data-key="R"><i class="icon-s" data-icon="list-checks"></i>Revisar y cerrar</button>' : "");
-    FB.decorate(h);
+    FB.decorate(h); FB.refreshDots();
     var b;
     if ((b = $('[data-act="review"]', h))) b.addEventListener("click", function () { if (off()) { FB.toast("«Revisar y cerrar» necesita conexión", { icon: "wifi-off" }); return; } D.goWith("count-review", "sector=" + sec.id); });
     if ((b = $('[data-act="discard"]', h))) b.addEventListener("click", discard);
@@ -187,8 +188,27 @@
   }
   function render() { renderHead(); var pg = $("[data-prog]"); if (pg) { pg.innerHTML = progHtml(); FB.decorate(pg); } else renderTop(); var q = $("#cn-q"); if (q && q.value !== S.text) q.value = S.text; renderEntry(); renderList(); }
 
+
+  /* 15 · R6.6: una copia vieja avisa de cuándo es y ofrece «Ponerla al día con datos», con cuánto va a bajar;
+     se sigue trabajando con la que hay. Estado de la maqueta: ?copy=old */
+  function copyNotice() {
+    if (new URLSearchParams(location.search).get("copy") !== "old") return "";
+    return '<div class="notice urgent" data-copy-old style="margin-bottom:12px;align-items:center">' + FB.icon("database", "icon") + '<span class="grow">Copia del jueves 3</span>' +
+      '<button class="help-q" data-help="Pasaron más de 3 días sin ponerse al día por Wi-Fi. Podés seguir trabajando con la que hay." data-help-title="La copia" aria-label="Por qué avisa">?</button>' +
+      '<button class="btn sm' + (FB.offline() ? " is-offline-dim" : "") + '" data-copy-update' + (FB.offline() ? ' title="Necesita conexión"' : "") + '>Ponerla al día con datos · 1,2 MB</button></div>';
+  }
+  function wireCopy(root) {
+    var b = root.querySelector("[data-copy-update]"); if (!b) return;
+    b.addEventListener("click", function () { FB.busy(b, 900, null, function () { var n = root.querySelector("[data-copy-old]"); if (n) n.remove(); FB.toast("La copia quedó al día", { ok: true }); }); });
+  }
+  function copyState() {
+    FB.addState({ id: "copy", label: "La copia del dispositivo", value: new URLSearchParams(location.search).get("copy") || "fresh", options: [["fresh", "Al día"], ["old", "Vieja: de hace 5 días (15 · R6.6)"]],
+      onChange: function (v) { var u = new URL(location.href); u.searchParams.set("copy", v); location.href = u.toString(); } });
+  }
+
   document.addEventListener("fb:ready", function () {
     FB = window.FB; $ = FB.$; $$ = FB.$$;
+    copyState(); var cp = $("[data-copy]"); cp.innerHTML = copyNotice(); FB.decorate(cp); wireCopy(cp);
     render();
     listCtx = FB.list($("[data-list]"), { rows: "[data-row]", input: $("#cn-q"), onEnter: function (r) { if (r.dataset.other) other(r.dataset.other); else pick(r.dataset.pid); } });
     var q = $("#cn-q"); if (q) q.focus();

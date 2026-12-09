@@ -37,7 +37,7 @@
   var main = document.createElement("main"); main.id = "screen";
   main.innerHTML = '<div class="page">' +
     '<div class="toolbar"><label class="search" for="qt-q"><i class="icon" data-icon="search"></i><input id="qt-q" data-key="B" placeholder="Cliente, producto o número" autocomplete="off" spellcheck="false"><span class="hint">↑ ↓</span></label>' +
-    '<div class="chips" role="radiogroup" aria-label="Estado" data-chips></div></div>' +
+    '<select class="select qt-state" id="qt-state" aria-label="Estado" data-key="F" style="width:auto;min-width:190px" data-chips></select></div>' +
     '<div class="split"><div class="list-col"><div class="table-wrap"><table class="table" id="qt-table"><thead><tr><th>N.º</th><th>Cliente</th><th class="r">Total</th><th>Vale hasta</th><th>Estado</th></tr></thead><tbody></tbody></table></div><div class="list-foot"></div></div>' +
     '<aside class="card raised detail" aria-live="polite"></aside></div></div>';
   document.body.insertBefore(main, document.body.firstChild);
@@ -58,9 +58,11 @@
   function renderChips() {
     var all = MODE === "empty" ? [] : QUOTES.filter(function (x) { return !x.deleted; });
     var c = function (st) { return all.filter(function (x) { return x.state === st; }).length; };
-    var chips = [["open", "Sin convertir", all.length - c("convertido")], ["vigente", "Vigentes", c("vigente")], ["vencido", "Vencidos", c("vencido")], ["convertido", "Convertidos", c("convertido")], ["all", "Todos", all.length]];
-    FB.$("[data-chips]").innerHTML = chips.map(function (x, i) { return '<button class="chip' + (S.filter === x[0] ? " is-selected" : "") + '" data-f="' + x[0] + '" data-key="' + (i + 1) + '">' + x[1] + ' <span class="n">' + x[2] + "</span></button>"; }).join("");
-    FB.$$("[data-f]").forEach(function (b) { b.addEventListener("click", function () { S.filter = b.dataset.f; S.open = null; render(); }); });
+    var chips = [["open", "Sin convertir", all.length - c("convertido")], ["vigente", "Vigente", c("vigente")], ["vencido", "Vencido", c("vencido")], ["convertido", "Convertido", c("convertido")], ["all", "Todos", all.length]];
+    // 10 · R17.7: un solo selector de estado, a la vista, que arranca en «Sin convertir»; se repite en «Otras cosas»
+    var sel = FB.$("[data-chips]");
+    sel.innerHTML = chips.map(function (x) { return '<option value="' + x[0] + '"' + (S.filter === x[0] ? " selected" : "") + ">" + x[1] + " · " + x[2] + "</option>"; }).join("");
+    if (!sel._wired) { sel._wired = true; sel.addEventListener("change", function () { S.filter = sel.value; S.open = null; render(); }); }
   }
   function pill(st) { var s = STATE[st]; return '<span class="pill ' + s[1] + '">' + FB.icon(s[2], "icon-s") + s[0] + "</span>"; }
   function render() {
@@ -69,8 +71,8 @@
     if (!list.length) {
       var q = S.query.trim();
       tb.innerHTML = '<tr><td colspan="5" style="padding:0"><div class="empty">' + (MODE === "empty" ?
-        '<span class="badge">' + FB.icon("file-text", "icon-l") + '</span><div class="t-section">Todavía no hay presupuestos</div><p>Se arma en Vender y se guarda con «Guardar como presupuesto».</p><button class="btn" data-go="sale">' + FB.icon("shopping-cart", "icon-s") + "Ir a Vender</button>" :
-        '<span class="badge">' + FB.icon("search", "icon-l") + '</span><div class="t-section">' + (q ? "No hay presupuestos con «" + FB.esc(q) + "»" : "No hay presupuestos " + FB.$(".chip.is-selected").firstChild.textContent.trim().toLowerCase()) + '</div><p>Probá con el nombre del cliente, un producto o el número.</p><button class="btn" data-clear>Ver todos</button>') + "</div></td></tr>";
+        '<span class="badge">' + FB.icon("file-text", "icon-l") + '</span><div class="t-section" style="display:flex;gap:8px;align-items:center">Todavía no hay presupuestos <button class="help-q" data-help="Se arma en Vender y se guarda con «Guardar como presupuesto»." data-help-title="Presupuestos" aria-label="Cómo se hace uno">?</button></div><button class="btn" data-go="sale">' + FB.icon("shopping-cart", "icon-s") + "Ir a Vender</button>" :
+        '<span class="badge">' + FB.icon("search", "icon-l") + '</span><div class="t-section" style="display:flex;gap:8px;align-items:center">' + (q ? "No hay presupuestos con «" + FB.esc(q) + "»" : "No hay presupuestos así") + ' <button class="help-q" data-help="Probá con el nombre del cliente, un producto o el número." aria-label="Cómo se busca">?</button></div><button class="btn" data-clear>Ver todos</button>') + "</div></td></tr>";
       var cl = FB.$("[data-clear]", tb); if (cl) cl.addEventListener("click", function () { S.filter = "all"; S.query = ""; FB.$("#qt-q").value = ""; render(); });
       FB.$(".list-foot").textContent = ""; detail(null); return;
     }

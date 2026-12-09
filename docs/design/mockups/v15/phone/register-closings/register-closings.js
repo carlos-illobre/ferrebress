@@ -30,7 +30,7 @@
   function render() {
     var section = $(".screen");
     if (!LIST.length) {
-      section.innerHTML = '<div class="card"><div class="empty"><div class="badge">' + FB.icon("history", "icon-xl") + '</div><div class="t-section">Todavía no se cerró ninguna caja</div><p>Cada cierre aparece acá con lo contado, lo esperado y la diferencia.</p><button class="btn" data-go="cash-register">Ir a la caja</button></div></div>';
+      section.innerHTML = '<div class="card"><div class="empty"><div class="badge">' + FB.icon("history", "icon-xl") + '</div><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">Todavía no se cerró ninguna caja <button class="help-q" data-help="Cada cierre aparece acá con lo contado, lo esperado y la diferencia." aria-label="Por qué está vacía">?</button></span></div><button class="btn" data-go="cash-register">Ir a la caja</button></div></div>';
       FB.decorate(section); return;
     }
     var list = filtered();

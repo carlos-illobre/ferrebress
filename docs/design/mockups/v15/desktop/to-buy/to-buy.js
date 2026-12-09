@@ -106,11 +106,11 @@
     }).join("");
     $$("[data-f]").forEach(function (b) { b.addEventListener("click", function () { S.filters[b.dataset.f] = !S.filters[b.dataset.f]; render(); }); });
     if (!ROWS.filter(function (r) { return !r.gone; }).length) {
-      wrap.innerHTML = '<div class="card"><div class="empty"><div class="badge">' + FB.icon("shopping-bag", "icon-xl") + '</div><div class="t-section">No hay nada para comprar</div><p>Aparece lo que baja de su mínimo, lo que pide un cliente y lo que se pasa desde «No llevó».</p><button class="btn" data-go="purchase-orders">' + FB.icon("clipboard-list", "icon-s") + "Ver los pedidos a proveedores</button></div></div>";
+      wrap.innerHTML = '<div class="card"><div class="empty"><div class="badge">' + FB.icon("shopping-bag", "icon-xl") + '</div><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">No hay nada para comprar <button class="help-q" data-help="Aparece lo que baja de su mínimo, lo que pide un cliente y lo que se pasa desde «No llevó»." aria-label="Por qué">?</button></div><button class="btn" data-go="purchase-orders">' + FB.icon("clipboard-list", "icon-s") + "Ver los pedidos a proveedores</button></div></div>";
       $("[data-bar]").innerHTML = ""; return;
     }
     if (!rows.length) {
-      wrap.innerHTML = '<div class="card"><div class="empty"><div class="badge">' + FB.icon("search", "icon-xl") + '</div><div class="t-section">Nada con lo que buscaste</div><p>Probá con otra palabra, o sacá los filtros.</p><button class="btn" data-act="clear">Sacar la búsqueda y los filtros</button></div></div>';
+      wrap.innerHTML = '<div class="card"><div class="empty"><div class="badge">' + FB.icon("search", "icon-xl") + '</div><div class="t-section">Nada con lo que buscaste</div><button class="btn" data-act="clear">Sacar la búsqueda y los filtros</button></div></div>';
       $('[data-act="clear"]').addEventListener("click", function () { S.text = ""; S.filters = {}; $("#tb-q").value = ""; render(); });
       return;
     }
@@ -120,7 +120,7 @@
       return '<section class="dp-group" data-group="' + g.id + '"><div class="dp-group-head">' +
         '<label class="check" title="Tildar todos"><input type="checkbox" data-gall="' + g.id + '"' + (checked === g.rows.length ? " checked" : "") + (g.sup ? "" : " disabled") + "></label>" +
         '<div class="grow"><div class="t-section">' + (g.sup ? g.sup.name : "Sin proveedor") + '</div><div class="quieter">' + (g.sup ? checked + " de " + g.rows.length + (checked === 1 ? " tildado" : " tildados") + (DRAFTS[g.id] ? ' · borrador <a class="link" href="../purchase-order/index.html?po=' + DRAFTS[g.id] + '">N.º ' + DRAFTS[g.id] + "</a>" : "") : g.rows.length + (g.rows.length === 1 ? " renglón" : " renglones") + ' · no se puede pedir <button class="help-q" data-help="Ningún proveedor activo lo trae en su lista: se puede pedir cuando vuelva en una." data-help-title="Sin proveedor">?</button>') + "</div></div>" +
-        (costs() && g.sup ? '<div class="tb-cost"><span class="t-label">Costo estimado</span><span class="explain num" data-explain="' + g.id + '">' + FB.money(cost) + "</span></div>" : "") +
+        (costs() && g.sup ? '<div class="tb-cost"><span class="t-label">Costo estimado</span><span class="explain num" data-explain="' + g.id + '">' + FB.money(cost, { decimals: 2 }) + "</span></div>" : "") +
         (g.sup ? '<button class="btn sm btn-soft" data-build="' + g.id + '"' + (checked ? "" : " disabled") + ">" + FB.icon("clipboard-list", "icon-s") + "Armar pedido</button>" : "") + "</div>" +
         '<div class="table-wrap"><table class="table dense tb-table"><thead><tr><th class="chk"></th><th>Producto</th><th class="r">Hay</th><th>Por qué está</th><th>A pedir</th>' + (costs() ? '<th class="r">Costo</th>' : "") + "<th></th></tr></thead><tbody>" +
         g.rows.map(function (r) {
@@ -131,7 +131,7 @@
             '<td class="r">' + hayHtml(p) + '<small class="quieter" style="display:block">' + (p.min != null ? "mín. " + FB.qty(p.min, p.unit) : "sin mínimo") + "</small>" + (r.ordered ? '<small class="quieter" style="display:block">ya pedido <a class="link num" href="../purchase-order/index.html?po=' + r.orderedIn + '">' + FB.qty(r.ordered, p.unit) + "</a></small>" : "") + "</td>" +
             '<td><div class="dp-marks">' + whyHtml(r) + "</div></td>" +
             '<td class="tb-qty">' + qtyCell(r) + "</td>" +
-            (costs() ? '<td class="r">' + (c ? '<span class="num">' + FB.money(c * (r.qty || 0)) + '</span><small class="quieter" style="display:block">' + FB.money(c) + " c/u</small>" : '<span class="t-muted">—</span>') + "</td>" : "") +
+            (costs() ? '<td class="r">' + (c ? '<span class="num">' + FB.money(c * (r.qty || 0), { decimals: 2 }) + '</span><small class="quieter" style="display:block">' + FB.money(c, { decimals: 2 }) + " c/u</small>" : '<span class="t-muted">—</span>') + "</td>" : "") +
             '<td class="r"><button class="btn btn-plain btn-icon sm" data-menu="' + r.i + '" aria-label="Más">' + FB.icon("ellipsis", "icon") + "</button></td></tr>";
         }).join("") + "</tbody></table></div></section>";
     }).join("");
@@ -158,7 +158,7 @@
     $$("[data-explain]").forEach(function (x) {
       x.addEventListener("click", function () {
         var g = groups(ROWS.filter(function (r) { return !r.gone; })).filter(function (gg) { return gg.id === x.dataset.explain; })[0];
-        FB.explain(x, { title: "Costo estimado de " + g.sup.name, lines: g.rows.filter(function (r) { return r.qty && costOf(r); }).map(function (r) { var p = P(r.pid); return [FB.qty(r.qty, p.unit) + " × " + FB.money(costOf(r)) + " · " + p.desc.split(" ").slice(0, 3).join(" "), FB.money(r.qty * costOf(r))]; }), total: ["Costo estimado", FB.money(groupCost(g))], note: "Con el costo de la lista de " + g.sup.name + ", sin IVA.", alignRight: true });
+        FB.explain(x, { title: "Costo estimado de " + g.sup.name, lines: g.rows.filter(function (r) { return r.qty && costOf(r); }).map(function (r) { var p = P(r.pid); return [FB.qty(r.qty, p.unit) + " × " + FB.money(costOf(r), { decimals: 2 }) + " · " + p.desc.split(" ").slice(0, 3).join(" "), FB.money(r.qty * costOf(r), { decimals: 2 })]; }), total: ["Costo estimado", FB.money(groupCost(g), { decimals: 2 })], note: "Con el costo de la lista de " + g.sup.name + ", sin IVA.", alignRight: true });
       });
     });
   }
@@ -191,7 +191,7 @@
     var body = FB.h('<div style="display:grid;gap:12px"><p class="t-body" style="margin:0">' + FB.esc(p.desc) + ": elegí a quién se lo pedís esta vez. No cambia el proveedor en uso del producto.</p>" +
       '<div style="display:grid;gap:6px">' + opts.map(function (o) {
         var s = D.sup(o[0]);
-        return '<label class="check" style="padding:12px 14px;border:1px solid var(--border);border-radius:12px"><input type="radio" name="mv" value="' + s.id + '"' + (s.id === r.sup ? " checked" : "") + '><span style="flex:1"><span class="t-row">' + s.name + '</span><span class="t-detail" style="display:block">' + (s.id === p.sup ? "Proveedor en uso" : "También lo vende") + "</span></span>" + (costs() ? '<span class="num t-row">' + FB.money(o[1]) + "</span>" : "") + "</label>";
+        return '<label class="check" style="padding:12px 14px;border:1px solid var(--border);border-radius:12px"><input type="radio" name="mv" value="' + s.id + '"' + (s.id === r.sup ? " checked" : "") + '><span style="flex:1"><span class="t-row">' + s.name + '</span><span class="t-detail" style="display:block">' + (s.id === p.sup ? "Proveedor en uso" : "También lo vende") + "</span></span>" + (costs() ? '<span class="num t-row">' + FB.money(o[1], { decimals: 2 }) + "</span>" : "") + "</label>";
       }).join("") + "</div></div>");
     var d = FB.dialog({ size: "sm", icon: "truck", title: "Pasarlo a otro proveedor", subtitle: "Para este pedido", body: body, foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary" data-act="ok">Pasarlo</button>' });
     $('[data-act="ok"]', d.el).addEventListener("click", function () {
@@ -221,7 +221,7 @@
     if (!g) { bar.innerHTML = ""; return; }
     var checked = g.rows.filter(function (x) { return x.checked; });
     bar.innerHTML = '<div class="dp-selbar">' + FB.icon("clipboard-list", "icon") + '<span class="grow">' + g.sup.name + " · " + checked.length + (checked.length === 1 ? " renglón tildado" : " renglones tildados") +
-      (costs() ? " · costo estimado " + FB.money(checked.reduce(function (a, x) { return a + (costOf(x) || 0) * x.qty; }, 0)) : "") + "</span>" +
+      (costs() ? " · costo estimado " + FB.money(checked.reduce(function (a, x) { return a + (costOf(x) || 0) * x.qty; }, 0), { decimals: 2 }) : "") + "</span>" +
       '<button class="btn sm btn-primary" data-act="build" data-key="P"' + (checked.length ? "" : " disabled") + ">" + FB.icon("clipboard-list", "icon-s") + (DRAFTS[gid] ? "Sumar al borrador N.º " + DRAFTS[gid] : "Armar pedido") + "</button></div>";
     FB.decorate(bar);
     $('[data-act="build"]', bar).addEventListener("click", function () { build(gid); });

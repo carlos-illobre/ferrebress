@@ -12,12 +12,29 @@
   tpl.innerHTML = '<button class="btn sm" data-a="remember" data-key="P"><i class="icon-s" data-icon="bell"></i>Para recordar <span class="count" data-late></span></button>' +
     '<button class="btn sm btn-dark" data-a="new" data-key="A" data-perm-need="manageCustomers"><i class="icon-s" data-icon="user-plus"></i>Dar de alta</button>';
   var main = document.createElement("main"); main.id = "screen";
-  main.innerHTML = '<div class="page"><div class="stats compact" data-stats style="grid-template-columns:repeat(2,minmax(0,280px))"></div>' +
+  main.innerHTML = '<div class="page"><div data-copy></div><div class="stats compact" data-stats style="grid-template-columns:repeat(2,minmax(0,280px))"></div>' +
     '<div class="toolbar"><label class="search lg" for="cu-q"><i class="icon" data-icon="search"></i><input id="cu-q" data-key="B" autocomplete="off" spellcheck="false"><span class="hint">↑ ↓</span></label><div class="chips" data-chips></div><span class="spacer"></span><span class="asof" data-asof hidden></span></div>' +
     '<div class="list-col" style="flex:1;min-height:0"><div class="table-wrap"><table class="table" id="cu-table"><thead><tr><th>Cliente</th><th>Teléfono</th><th class="num">Saldo</th><th></th><th></th></tr></thead><tbody></tbody></table></div><div class="list-foot"></div></div></div>';
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(tpl, document.body.firstChild);
 
+
+  /* 15 · R6.6: una copia vieja avisa de cuándo es y ofrece «Ponerla al día con datos», con cuánto va a bajar;
+     se sigue trabajando con la que hay. Estado de la maqueta: ?copy=old */
+  function copyNotice() {
+    if (new URLSearchParams(location.search).get("copy") !== "old") return "";
+    return '<div class="notice urgent" data-copy-old style="margin-bottom:12px;align-items:center">' + FB.icon("database", "icon") + '<span class="grow">Copia del jueves 3</span>' +
+      '<button class="help-q" data-help="Pasaron más de 3 días sin ponerse al día por Wi-Fi. Podés seguir trabajando con la que hay." data-help-title="La copia" aria-label="Por qué avisa">?</button>' +
+      '<button class="btn sm' + (FB.offline() ? " is-offline-dim" : "") + '" data-copy-update' + (FB.offline() ? ' title="Necesita conexión"' : "") + '>Ponerla al día con datos · 1,2 MB</button></div>';
+  }
+  function wireCopy(root) {
+    var b = root.querySelector("[data-copy-update]"); if (!b) return;
+    b.addEventListener("click", function () { FB.busy(b, 900, null, function () { var n = root.querySelector("[data-copy-old]"); if (n) n.remove(); FB.toast("La copia quedó al día", { ok: true }); }); });
+  }
+  function copyState() {
+    FB.addState({ id: "copy", label: "La copia del dispositivo", value: new URLSearchParams(location.search).get("copy") || "fresh", options: [["fresh", "Al día"], ["old", "Vieja: de hace 5 días (15 · R6.6)"]],
+      onChange: function (v) { var u = new URL(location.href); u.searchParams.set("copy", v); location.href = u.toString(); } });
+  }
   function all() { return MODE === "empty" ? [] : C.all; }
   function canCollect() { return FB.can("collectAccounts"); }
   function canSeeDocs() { return FB.can("viewCustomers") || FB.can("manageCustomers"); }
@@ -47,24 +64,29 @@
     FB.$("[data-late]").textContent = late; FB.$("[data-late]").hidden = !late;
     FB.$("[data-stats]").innerHTML = '<button class="stat error' + (S.top === "debt" ? " is-selected" : "") + '" data-top="debt" data-key="1"><span class="ico">' + FB.icon("hand-coins", "icon") + '</span><div><div class="label">Deben todos · ' + nDebt + ' clientes</div><div class="value num" data-x="debt">' + FB.money(debt) + "</div></div></button>" +
       '<button class="stat success' + (S.top === "credit" ? " is-selected" : "") + '" data-top="credit" data-key="2"><span class="ico">' + FB.icon("wallet", "icon") + '</span><div><div class="label">A favor de los clientes · ' + nCredit + '</div><div class="value num" data-x="credit">' + FB.money(credit) + "</div></div></button>";
+    // 00 · R3.7: el número que filtra y vale cero no se ve, salvo que sea el filtro puesto
+    if (!debt && S.top !== "debt") FB.$('[data-top="debt"]').hidden = true;
+    if (!credit && S.top !== "credit") FB.$('[data-top="credit"]').hidden = true;
     FB.$$("[data-top]").forEach(function (b) { b.addEventListener("click", function (e) {
       if (e.target.closest("[data-x]")) { explainTop(b.dataset.top, e.target.closest("[data-x]")); return; }
-      S.top = S.top === b.dataset.top ? null : b.dataset.top; render(); }); });
+      S.top = S.top === b.dataset.top ? null : b.dataset.top; S.chip = null; S.withBalance = false; render(); }); });
     var chips = [["debt", "Con deuda"], ["late", "Atrasados"], ["credit", "Con saldo a favor"], ["inactive", "Dados de baja"]];
     FB.$("[data-chips]").innerHTML = chips.map(function (x, i) { return '<button class="chip' + (S.chip === x[0] ? " is-selected" : "") + '" data-chip="' + x[0] + '" data-key="' + (i + 3) + '">' + x[1] + "</button>"; }).join("") +
       (S.chip === "inactive" ? '<label class="check" style="font-size:14px;margin-left:4px"><input type="checkbox" data-wb' + (S.withBalance ? " checked" : "") + "> con deuda o saldo</label>" : "");
-    FB.$$("[data-chip]").forEach(function (b) { b.addEventListener("click", function () { S.chip = S.chip === b.dataset.chip ? null : b.dataset.chip; if (S.chip !== "inactive") S.withBalance = false; render(); }); });
+    FB.$$("[data-chip]").forEach(function (b) { b.addEventListener("click", function () { S.chip = S.chip === b.dataset.chip ? null : b.dataset.chip; S.top = null; if (S.chip !== "inactive") S.withBalance = false; render(); }); });
     var wb = FB.$("[data-wb]"); if (wb) wb.addEventListener("change", function () { S.withBalance = wb.checked; render(); });
     FB.decorate(FB.$(".page"));
     var off = FB.offline();
+    // 13 · pantalla 3: el alta completa pide conexión; sin ella, gris (00 · R4.4, 13 · R11.5)
+    var nb = FB.$('.header [data-a="new"]'); if (nb) { nb.classList.toggle("is-offline-dim", off); nb.title = off ? "Necesita conexión" : ""; }
     var asof = FB.$("[data-asof]"); asof.hidden = !off; asof.textContent = "Saldos de las 12:40, lo último que se supo";
 
     var rows = visible(), tb = FB.$("#cu-table tbody");
     if (!rows.length) {
       var filt = [S.top === "debt" ? "deben" : S.top === "credit" ? "con saldo a favor" : null, S.chip ? { debt: "con deuda", late: "atrasados", credit: "con saldo a favor", inactive: S.withBalance ? "dados de baja con deuda o saldo" : "dados de baja" }[S.chip] : null].filter(Boolean);
       tb.innerHTML = '<tr><td colspan="5" style="padding:0"><div class="empty">' + (MODE === "empty" ?
-        '<span class="badge">' + FB.icon("users", "icon-l") + '</span><div class="t-section">Todavía no hay clientes</div><p>Un cliente se guarda al venderle, con «Cliente nuevo» en Vender' + (FB.can("manageCustomers") ? ", o acá con «Dar de alta»." : ".") + "</p>" + (FB.can("manageCustomers") ? '<button class="btn" data-a="new">' + FB.icon("user-plus", "icon-s") + "Dar de alta un cliente</button>" : "") :
-        '<span class="badge">' + FB.icon("search", "icon-l") + '</span><div class="t-section">No hay clientes ' + (filt.length ? filt.join(" y ") : "así") + (S.query ? " con «" + FB.esc(S.query) + "»" : "") + '</div><p>Probá con otro dato o sacá el filtro.</p><button class="btn" data-clear>Sacar el filtro</button>') + "</div></td></tr>";
+        '<span class="badge">' + FB.icon("users", "icon-l") + '</span><div class="t-section"><span style="display:inline-flex;gap:8px;align-items:center">Todavía no hay clientes <button class="help-q" data-help="Un cliente se guarda al venderle, con «Cliente nuevo» en Vender' + (FB.can("manageCustomers") ? ", o acá con «Dar de alta»." : ".") + '" aria-label="Cómo se llena">?</button></span></div>' + (FB.can("manageCustomers") ? '<button class="btn" data-a="new">' + FB.icon("user-plus", "icon-s") + "Dar de alta un cliente</button>" : "") :
+        '<span class="badge">' + FB.icon("search", "icon-l") + '</span><div class="t-section">No hay clientes ' + (filt.length ? filt.join(" y ") : "así") + (S.query ? " con «" + FB.esc(S.query) + "»" : "") + '</div><button class="btn" data-clear>Sacar el filtro</button>') + "</div></td></tr>";
       var cl = FB.$("[data-clear]", tb); if (cl) cl.addEventListener("click", function () { S.top = S.chip = null; S.withBalance = false; S.query = ""; FB.$("#cu-q").value = ""; render(); });
       FB.$(".list-foot").textContent = ""; return;
     }
@@ -171,6 +193,7 @@
     });
     FB.list(FB.$("#cu-table"), { rows: "tr[data-row]", input: q, onEnter: function (tr) { C.open(tr.dataset.id); } });
     var prev = FB.onMark; FB.onMark = function (el, ctx) { if (prev) prev(el, ctx); markKeys(); };
+    copyState(); var cp = FB.$("[data-copy]"); cp.innerHTML = copyNotice(); FB.decorate(cp); wireCopy(cp);
     FB.addState({ id: "customers", label: "Clientes", value: MODE, options: [["list", "Con clientes"], ["empty", "Todavía no hay clientes"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("customers", v); location.href = u.toString(); } });
     FB.on(function () { location.reload(); });
     render();

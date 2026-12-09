@@ -113,6 +113,7 @@
   function sgn(n) { return (n > 0 ? "+" : n < 0 ? "−" : "") + CAT.pct(Math.abs(Math.round(n * 10) / 10)) + " %"; }
   function supCount() { return C.ch + C.same + C.gone; } // los que el proveedor tenía antes de esta lista
   function blocked() {
+    if (!L) return ""; // ninguna lista elegida
     var last = CAT.lastApplied(L.sid);
     if (last && L.date < last.date) return "No se puede aplicar: es del " + CAT.long(L.date) + " y ya se aplicó la del " + CAT.long(last.date) + ". Se puede descartar.";
     if (USD && !CAT.RATE) return "rate";
@@ -159,7 +160,7 @@
     var c = counts(), last = C.offers ? ROWS.filter(function (r) { return r.offer; })[0].offer : null;
     return '<div class="stats" style="grid-template-columns:repeat(' + (C.offers ? 6 : 5) + ', minmax(0, 1fr))">' +
       stat("new", "Nuevos", c.nw, "package-plus", "success", "", "1") +
-      stat("change", "Cambian de costo", c.ch, "trending-up", "", c.ch ? "promedio " + sgn(avg()) : "", "2") +
+      stat("change", "Cambian de costo", c.ch, "trending-up", "", "", "2") /* 08 · pantalla 3: el promedio va en el «?» */ +
       stat("same", "Quedan igual", c.same, "equal", "", "", "3") +
       stat("gone", "Ya no vienen", c.gone, "ban", "urgent", "", "4") +
       stat("skip", "Filas salteadas", c.skip, "file-x", "", "", "5") +
@@ -205,7 +206,7 @@
       if (g !== lastGroup && !S.filter) { h += '<tr class="group' + (g === "review" ? " review" : "") + '"><td colspan="5">' + { review: "Para revisar · cambian más del " + CAT.REVIEW_PCT + " %", change: "Cambian de costo", new: "Nuevos · sin precio hasta elegir su margen", gone: "Ya no vienen", same: "Quedan igual" }[g] + "</td></tr>"; lastGroup = g; }
       h += rowHtml(r, i);
     });
-    if (!rowsNow.length) h = '<tr><td colspan="5"><div class="empty" style="padding:32px"><div class="t-section">No hay productos con «' + FB.esc(S.q) + '»</div><p>Se busca por código o por palabras de la descripción.</p></div></td></tr>';
+    if (!rowsNow.length) h = '<tr><td colspan="5"><div class="empty" style="padding:32px"><div class="t-section">No hay productos con «' + FB.esc(S.q) + '» <button class="help-q" data-help="Se busca por código o por palabras de la descripción." aria-label="Cómo se busca">?</button></div></div></td></tr>';
     if (rowsNow.length > S.shown) h += '<tr class="more"><td colspan="5"><button class="btn sm" data-act="more" data-key="M">Traer 50 más · se ven ' + FB.thousands(S.shown) + " de " + FB.thousands(rowsNow.length) + "</button></td></tr>";
     wrap.innerHTML = '<table class="table"><thead><tr><th>Código</th><th>Producto</th><th class="r">Costo de antes</th><th class="r">Costo nuevo</th><th class="r">Cambia</th></tr></thead><tbody>' + h + "</tbody></table>";
     FB.decorate(wrap);
@@ -248,7 +249,7 @@
     var root = $(".rv");
     header();
     if (S.phase === "none" || !L) {
-      root.innerHTML = '<div class="empty" style="flex:1"><div class="badge">' + FB.icon("file-question", "icon-xl") + '</div><div class="t-section">Elegí una lista en espera</div><p>Desde Listas, en el proveedor que dice «En espera».</p><button class="btn btn-primary" data-go="price-lists">Ir a Listas</button></div>';
+      root.innerHTML = '<div class="empty" style="flex:1"><div class="badge">' + FB.icon("file-question", "icon-xl") + '</div><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">Elegí una lista en espera <button class="help-q" data-help="Desde Listas, en el proveedor que dice «En espera»." aria-label="Dónde está">?</button></div><button class="btn btn-primary" data-go="price-lists">Ir a Listas</button></div>';
       FB.decorate(root); return;
     }
     if (S.phase === "applied" || S.phase === "discarded") {
@@ -266,7 +267,7 @@
       '<div class="rv-bar"><label class="search" for="rv-q"><i class="icon" data-icon="search"></i><input id="rv-q" placeholder="Buscá por código o palabras" autocomplete="off" value="' + FB.esc(S.q) + '"><span class="hint">/</span></label>' +
       (S.filter ? '<button class="chip is-selected" data-act="clear-filter" data-key="Z">' + { new: "Nuevos", change: "Cambian de costo", same: "Quedan igual", gone: "Ya no vienen", skip: "Filas salteadas", offers: "En oferta" }[S.filter] + " " + FB.icon("x", "icon-s") + "</button>" : "") +
       '<button class="help-q" data-help="#help-rv" data-help-title="Ver qué cambia" aria-label="Cómo se lee">?</button><span class="spacer"></span></div>' +
-      '<template id="help-rv"><p><b>Para revisar</b>: el costo cambia más del ' + CAT.REVIEW_PCT + ' %; puede ser una columna mal leída. El promedio de «Cambian de costo» no los cuenta.</p><p><b>Nuevos</b>: entran sin margen y sin precio hasta que se les elija uno.</p><p>Cada número de arriba filtra el detalle. <b>↑ ↓</b> recorren y <b>Enter</b> abre la cuenta del costo.</p>' + (L.kind === "changes" ? "<p>Es de solo cambios: no da de baja nada.</p>" : "") + "</template>" +
+      '<template id="help-rv"><p><b>Para revisar</b>: el costo cambia más del ' + CAT.REVIEW_PCT + ' %; puede ser una columna mal leída.</p>' + (counts().ch ? '<p><b>Cambian de costo</b>: en promedio, ' + sgn(avg()) + ', sin contar los «Para revisar».</p>' : "") + '<p><b>Nuevos</b>: entran sin margen y sin precio hasta que se les elija uno.</p><p>Cada número de arriba filtra el detalle. <b>↑ ↓</b> recorren y <b>Enter</b> abre la cuenta del costo.</p>' + (L.kind === "changes" ? "<p>Es de solo cambios: no da de baja nada.</p>" : "") + "</template>" +
       '<div class="table-wrap rv-table"></div>';
     FB.decorate(root);
     var q = $("#rv-q");

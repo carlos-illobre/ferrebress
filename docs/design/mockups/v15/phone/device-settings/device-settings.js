@@ -73,10 +73,10 @@
     $(".as-you .who").textContent = "Solo para " + first() + " en este celular";
   }
   // 1.5: lo que explica va al «?»; un estado («!texto») queda a la vista
-  function prefRow(id, icon, name, line, ctrl, more) {
+  function prefRow(id, icon, name, line, ctrl, more, status) {
     var st = line && line.charAt(0) === "!";
     var help = !st && line ? ' <button class="help-q" data-help="' + FB.esc(line) + '" data-help-title="' + FB.esc(name.replace(/<[^>]+>/g, "").trim()) + '" aria-label="Qué es">?</button>' : "";
-    return '<div class="pref" data-pref="' + id + '"><span class="tile">' + FB.icon(icon, "icon") + '</span><div style="min-width:0"><div class="nm">' + name + help + "</div>" + (st ? '<div class="ln">' + line.slice(1) + "</div>" : "") + "</div>" +
+    return '<div class="pref" data-pref="' + id + '"><span class="tile">' + FB.icon(icon, "icon") + '</span><div style="min-width:0"><div class="nm">' + name + help + "</div>" + (st ? '<div class="ln">' + line.slice(1) + "</div>" : status ? '<div class="ln">' + status + "</div>" : "") + "</div>" +
       '<div class="ctrl">' + (ctrl || "") + "</div>" + (more ? '<div class="more">' + more + "</div>" : "") + "</div>";
   }
   function renderPrefs(changed) {
@@ -120,7 +120,7 @@
         '<span class="pal-nm">' + p[1] + "</span></button>";
     }).join("");
     return prefRow("palette", "palette", "Colores", "Vale para este celular, para todos los que lo usan. Lo impreso no cambia.", "",
-      '<div class="palette-pick" role="radiogroup" aria-label="Colores">' + sw + "</div>");
+      '<div class="palette-pick" role="radiogroup" aria-label="Colores">' + sw + "</div>", "Para todos en este celular"); // 04 · R11.3: el renglón lo dice en una línea
   }
   function paintPalette() {
     var cur = pal();
@@ -229,7 +229,9 @@
     if (d.print) items += '<div class="db-item" data-cut><span class="tile sm muted">' + FB.icon("fingerprint", "icon-s") + '</span><div class="main"><div class="nm">Huella</div><div class="dt">Vinculada el ' + d.print.linked + " · usada " + when(d.print.used) + "</div></div>" +
       '<button class="btn sm btn-soft" data-act="remove" data-net>Quitar</button>' + cutTag() + "</div>";
     if (d.qr.length) items += '<div class="db-sub">Entraron con su código</div>' + d.qr.map(qrRow).join("");
-    var lost = d.kind === "phone" && (d.session || d.print) ? '<div class="db-lost"><button class="btn btn-danger block" data-act="lost" data-net>' + FB.icon("scissors", "icon-s") + "Se me perdió</button></div>" : "";
+    // 04 · R8.1, R1.8: en el celular, donde no se puede apuntar, el botón dice cuánto corta
+    var cuts = (d.session ? 1 : 0) + (d.print ? 1 : 0) + d.qr.length;
+    var lost = d.kind === "phone" && (d.session || d.print) ? '<div class="db-lost"><button class="btn btn-danger block" data-act="lost" data-net>' + FB.icon("scissors", "icon-s") + "Se me perdió · corta " + cuts + "</button></div>" : "";
     return '<div class="dev-block" data-dev="' + d.id + '"><div class="db-head"><span class="tile">' + FB.icon(d.kind === "phone" ? "smartphone" : "laptop", "icon") + '</span><div class="main"><div class="nm">' + FB.esc(d.name) + '</div><div class="t-detail">' + d.browser + "</div></div></div>" + items + lost + "</div>";
   }
   function devOf(el) { var id = el.closest(".dev-block").dataset.dev; return id === "this" ? THIS : DEVICES.filter(function (d) { return d.id === id; })[0]; }

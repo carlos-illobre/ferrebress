@@ -119,8 +119,7 @@
     $(".plist").classList.toggle("no-costs", !FB.can("costs"));
     $(".cat-counts").innerHTML = counts();
     $$("[data-filter]").forEach(function (c) { c.classList.toggle("is-selected", !!S[c.dataset.filter]); });
-    var filtering = S.q.trim() || S.brand || S.noPrice || S.noPhoto;
-    if (filtering) $(".cat-counts").innerHTML = "<b>" + rows.length + "</b> de " + CAT.PRODUCTS.filter(function (p) { return !p.discontinued; }).length;
+    // 07 · pantalla 1: arriba, siempre cuántos hay, sin precio y sin foto (con la marca elegida, los de esa marca), como en el celular
     if (!CAT.PRODUCTS.length) {
       body.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("file-spreadsheet", "icon-xl") + '</div><div class="t-section">Todavía no hay productos</div><p>Los productos salen de las listas de precios de los proveedores: subí la primera y aparecen acá.</p><button class="btn btn-primary" data-go="price-lists" data-key="L">Ir a Listas</button></div>';
       return;

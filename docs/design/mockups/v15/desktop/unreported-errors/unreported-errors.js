@@ -9,7 +9,7 @@
   function render() {
     var wrap = $(".tk-wrap");
     $(".ue-sum").innerHTML = L.length ? L.length + (L.length === 1 ? " error" : " errores") + " · " + L.reduce(function (s, e) { return s + e.times; }, 0) + " veces" : "";
-    if (!L.length) { wrap.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("circle-check", "icon-l") + '</div><div class="t-section">No hubo errores sin avisar</div><p>Llegan cuando alguien toca «Seguir sin avisar» en «Algo salió mal».</p></div>'; return; }
+    if (!L.length) { wrap.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("circle-check", "icon-l") + '</div><div class="t-section" style="display:flex;gap:8px;align-items:center;justify-content:center">No hubo errores sin avisar <button class="help-q" data-help="Llegan cuando alguien toca «Seguir sin avisar» en «Algo salió mal»: el código, la pantalla, la versión y la hora." aria-label="Por qué">?</button></div></div>'; return; }
     var max = L[0].times;
     wrap.innerHTML = '<table class="table"><thead><tr><th style="width:120px">Código</th><th>Pantalla</th><th style="width:90px">Versión</th><th style="width:150px">Cuántas veces</th><th style="width:118px">La primera</th><th style="width:118px">La última</th><th style="width:150px"></th></tr></thead><tbody>' +
       L.map(function (e, i) {

@@ -49,7 +49,8 @@
     // 1.5: lo que se le debe, grande; el contacto y el plazo, chicos al lado
     t.innerHTML = '<div class="card sa-hero"><div class="card-body"><div class="t-label">' + (o ? "Se le debe" : "No se le debe nada") + '</div><div class="dp-hero-n num">' + FB.money(o) + "</div>" +
       '<div class="sa-hero-sub">' + (ov ? '<span class="pill error">' + FB.icon("clock", "icon-s") + FB.money(ov) + " vencido</span>" : "") +
-      '<span class="quiet">' + FB.icon("piggy-bank", "icon-s") + " A favor <b class=\"num\">" + FB.money(S.favor) + "</b>" + (S.favor ? ' <span class="quieter">· sobró del pago del 05/12</span>' : "") + "</span></div></div></div>" +
+      // 11 · R8.10: el saldo a favor, solo si lo tiene, con de dónde sale en una línea corta y el detalle en su «?»
+      (S.favor ? '<span class="quiet">' + FB.icon("piggy-bank", "icon-s") + " A favor <b class=\"num\">" + FB.money(S.favor) + '</b> <span class="quieter">· sobró del pago del 05/12</span> <button class="help-q" data-help="Se aplica solo a sus facturas, de la más vieja a la más nueva, y a las que se carguen después." data-help-title="Saldo a favor">?</button></span>' : "") + "</div></div></div>" +
       '<div class="card"><div class="card-body sa-contact"><div class="quiet">' + FB.icon("phone", "icon-s") + ' <span class="num" style="color:var(--ink)">' + SUP.phone + "</span>" + (SUP.contact ? ' · <span class="quieter">' + SUP.contact + "</span>" : "") + "</div>" +
       '<div class="quiet">Plazo <b data-term style="color:var(--ink)">' + D.termLabel(SUP.term) + "</b>" + (D.can("manageSuppliers") ? ' <button class="btn sm btn-plain" data-act="term" data-key="Z">Cambiar</button>' : "") + "</div>" +
       '<a class="link quieter" href="#" data-go="supplier">Su ficha y sus listas</a></div></div>';

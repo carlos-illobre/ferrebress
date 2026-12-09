@@ -41,7 +41,7 @@
   function table(rows, tot, withOther) {
     var head = "<tr><th>Comprobante</th><th class=\"r\">Neto</th><th class=\"r\">IVA 21 %</th><th class=\"r\">IVA 10,5 %</th><th class=\"r\">IVA 27 %</th>" + (withOther ? '<th class="r">Otros impuestos y percepciones</th>' : "") + '<th class="r">Total</th></tr>';
     var tr = function (r, foot) {
-      return (foot ? "<tr>" : "<tr data-row>") + "<td>" + (foot ? "Total" : "<b style=\"font-weight:700\">" + r.label + '</b><span class="t-detail">' + r.docs + " comprobantes" + (r.noVat ? " · sin IVA discriminado" : "") + "</span>") + "</td>" +
+      return (foot ? "<tr>" : "<tr data-row>") + "<td>" + (foot ? "Total" : "<b style=\"font-weight:700\">" + r.label + '</b><span class="t-detail">' + FB.thousands(r.docs) + " comprobantes" + (r.noVat ? " · sin IVA discriminado" : "") + "</span>") + "</td>" +
         '<td class="r num">' + M(r.net) + '</td><td class="r num">' + M(r.v21) + '</td><td class="r num">' + M(r.v105) + '</td><td class="r num">' + M(r.v27) + "</td>" +
         (withOther ? '<td class="r num other-col">' + M(r.other) + "</td>" : "") + '<td class="r num"><b>' + B.money2(r.total) + "</b></td></tr>";
     };
@@ -73,10 +73,10 @@
       return;
     }
     var html = '<div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">' +
-      B.kpi({ label: "IVA de las ventas", icon: "receipt", value: B.money2(A.st.vat), sub: "De " + A.st.docs + " comprobantes emitidos" }) +
-      B.kpi({ label: "IVA de las compras", icon: "truck", value: B.money2(A.bt.vat), sub: "De " + A.bt.docs + " comprobantes · sin otros impuestos" }) +
-      B.kpi({ label: "La cuenta aproximada", icon: "scale", value: "≈ " + B.money2(Math.abs(A.diff)), small: A.diff >= 0 ? "a pagar" : "a favor", explain: "vat-account", tone: A.diff >= 0 ? "urgent" : "success", sub: "IVA de las ventas menos el de las compras" }) + "</div>" +
-      '<div class="notice">' + FB.icon("info", "icon") + '<span class="grow">Aproximada: sin «Otros impuestos y percepciones» (' + B.money2(A.bt.other) + ") ni las compras con factura B o C.</span>" + '<button class="help-q" data-help="La liquidación la hace el contador. Esta cuenta es solo IVA de las ventas menos IVA de las compras con factura A." data-help-title="La cuenta aproximada">?</button></div>' +
+      B.kpi({ label: "IVA de las ventas", icon: "receipt", value: B.money2(A.st.vat), sub: "De " + FB.thousands(A.st.docs) + " comprobantes emitidos" }) +
+      B.kpi({ label: "IVA de las compras", icon: "truck", value: B.money2(A.bt.vat), sub: "De " + FB.thousands(A.bt.docs) + " comprobantes · sin otros impuestos" }) +
+      B.kpi({ label: 'La cuenta aproximada <button class="help-q" data-help="Esta cuenta no incluye «Otros impuestos y percepciones» (' + B.money2(A.bt.other) + ') ni las compras con factura B o C. La liquidación la hace el contador." data-help-title="La cuenta aproximada" aria-label="Qué no cuenta">?</button>', icon: "scale", value: "≈ " + B.money2(Math.abs(A.diff)), small: A.diff >= 0 ? "a pagar" : "a favor", explain: "vat-account", tone: A.diff >= 0 ? "urgent" : "success", sub: "IVA de las ventas menos el de las compras" }) + "</div>" +
+      // 14 · R16.4: a la vista dice «aproximada»; lo que no cuenta y que la liquidación la hace el contador, en su «?»
       B.tcard({ id: "acc-sales", title: "Ventas de " + name, sub: "Las facturas y notas de crédito emitidas en ARCA, en A y B", body: table(A.sr, A.st, false), dlLabel: "Planilla de ventas", dlKey: "V" }) +
       '<div class="notice urgent">' + FB.icon("clock", "icon") + '<span class="grow">Quedan afuera <b>2 facturas pendientes y 1 rechazada, por ' + FB.money(Math.round(62500 * (month === "2026-11" ? 1 : A.f) / 100) * 100) + "</b>: no cuentan hasta que ARCA las emita.</span>" +
       '<button class="btn sm" data-goto="today-sales">Verlas</button></div>' +

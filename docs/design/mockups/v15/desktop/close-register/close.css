@@ -93,3 +93,7 @@
 .bills-wrap > summary { margin-left: -10px; }
 .count-grid { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); }
 .count-total .input-group.lg { height: 72px; } .count-total .input-group.lg input { font-family: var(--font-display); font-size: 36px; font-weight: 600; }
+/* Sin conexión, la línea del corte suma una segunda línea, debajo (no al costado) */
+.steps .cut { flex-wrap: wrap; }
+.steps .cut .cut-off { flex-basis: 100%; display: flex; align-items: flex-start; gap: 6px; margin-top: 6px; }
+.steps .cut .cut-off svg { flex: none; margin-top: 2px; }

@@ -22,7 +22,7 @@
   function render() {
     var list = mineList(), wrap = $(".tk-wrap"), off = FB.offline();
     if (!list.length && !unsent.length) {
-      wrap.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("message-square-text", "icon-l") + '</div><div class="t-section">Todavía no mandaste ningún aviso</div><p>Contá lo que anda mal o lo que querés mejorar <button class="help-q" data-help="Desde acá, o con «Avisar» en tu menú desde cualquier pantalla. Te contestan acá mismo." data-help-title="Avisar" aria-label="Cómo se avisa">?</button></p><button class="btn btn-primary" data-act="new">' + FB.icon("message-square-plus", "icon-s") + "Nuevo aviso</button></div>";
+      wrap.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("message-square-text", "icon-l") + '</div><div class="t-section">Todavía no mandaste ningún aviso</div><p style="display:flex;gap:8px;align-items:center;justify-content:center">Desde acá o con «Avisar», en cualquier pantalla <button class="help-q" data-help="Sirve para contar lo que anda mal o lo que querés mejorar. Te contestan acá mismo." data-help-title="Avisar" aria-label="Para qué sirve">?</button></p><button class="btn" data-act="new">' + FB.icon("message-square-plus", "icon-s") + "Nuevo aviso</button></div>";
       return;
     }
     var news = list.filter(function (t) { return t.news; }).length;
@@ -30,7 +30,7 @@
     wrap.innerHTML = '<table class="table"><thead><tr><th style="width:62px">N.º</th><th>Qué contaste</th><th style="width:190px">Estado</th><th style="width:124px">Mandado</th><th style="width:' + (unsent.length ? 232 : 48) + 'px"></th></tr></thead><tbody>' +
       unsent.map(function (u) {
         return '<tr data-row data-unsent="' + u.id + '" class="is-unsent"><td><span class="t-detail">—</span></td><td><span class="tk-text">' + esc(u.text) + '</span><span class="tk-sub"><span class="tk-type ' + u.type + '">' + FB.icon(TK.typeIcon(u.type), "icon-s") + TK.typeName(u.type) + "</span>· desde " + esc(u.screen) + (u.photos ? " · " + u.photos + " foto" : "") + "</span></td>" +
-          '<td><span class="pill urgent">' + FB.icon("cloud-off", "icon-s") + 'Sin mandar</span><span class="state-extra">Sale al volver internet</span></td><td class="t-detail">Escrito ' + u.when.toLowerCase() + '</td><td><div class="row-actions"><button class="btn sm btn-soft" data-act="edit" data-id="' + u.id + '">' + FB.icon("square-pen", "icon-s") + 'Cambiar</button><button class="btn sm btn-plain" data-act="discard" data-id="' + u.id + '">' + FB.icon("trash-2", "icon-s") + "Descartar</button></div></td></tr>";
+          '<td><span class="pill urgent">' + FB.icon("cloud-off", "icon-s") + 'Sin mandar</span><span class="state-extra">Sale solo cuando vuelva internet</span></td><td class="t-detail">Escrito ' + u.when.toLowerCase() + '</td><td><div class="row-actions"><button class="btn sm btn-soft" data-act="edit" data-id="' + u.id + '">' + FB.icon("square-pen", "icon-s") + 'Cambiar</button><button class="btn sm btn-plain" data-act="discard" data-id="' + u.id + '">' + FB.icon("trash-2", "icon-s") + "Descartar</button></div></td></tr>";
       }).join("") +
       list.map(function (t) {
         return '<tr data-row data-n="' + t.n + '" class="' + (t.news ? "has-news" : "") + (off ? " tk-offline-dim" : "") + '"><td><span class="tk-n">' + t.n + "</span></td>" +
