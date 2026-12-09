@@ -20,13 +20,13 @@
   /* ---------------- Las personas (02 · R3) ---------------- */
   var ME = S.who === "admin" ? "lf" : "mp";
   var PEOPLE = [
-    { id: "lf", name: "Lucía Ferreyra", initials: "LF", email: "lucia.ferreyra@gmail.com", roles: ["admin"], last: "Hoy 8:12", tone: 1 },
+    { id: "lf", name: "Lucía Ferreyra", initials: "LF", email: "lucia.ferreyra@ejemplo.com", roles: ["admin"], last: "Hoy 8:12", tone: 1 },
     { id: "hb", name: "Héctor Bustos", initials: "HB", email: "hector.bustos@ferrebress.com.ar", roles: ["super"], last: "Ayer 19:40", tone: 2, owner: true },
-    { id: "an", name: "Ana Núñez", initials: "AN", email: "ana.nunez@gmail.com", roles: ["seller", "deposit"], last: "Hace 3 días", tone: 3 },
-    { id: "cs", name: "Carla Sosa", initials: "CS", email: "carlasosa.ferre@gmail.com", roles: ["seller"], last: null, tone: 4, google: null },
-    { id: "mp", name: "Marcos Paz", initials: "MP", email: "marcos.paz@gmail.com", roles: ["seller"], last: "Hoy 8:05", tone: 5 },
-    { id: "tr", name: "Tomás Rivas", initials: "TR", email: "tomas.rivas@gmail.com", roles: ["deposit"], last: "Hoy 7:58", tone: 6 },
-    { id: "jg", name: "Julián Gómez", initials: "JG", email: "julian.gomez@gmail.com", roles: ["seller"], last: "Hace 2 meses", tone: 7, inactive: true }
+    { id: "an", name: "Ana Núñez", initials: "AN", email: "ana.nunez@ejemplo.com", roles: ["seller", "deposit"], last: "Hace 3 días", tone: 3 },
+    { id: "cs", name: "Carla Sosa", initials: "CS", email: "carlasosa.ferre@ejemplo.com", roles: ["seller"], last: null, tone: 4, google: null },
+    { id: "mp", name: "Marcos Paz", initials: "MP", email: "marcos.paz@ejemplo.com", roles: ["seller"], last: "Hoy 8:05", tone: 5 },
+    { id: "tr", name: "Tomás Rivas", initials: "TR", email: "tomas.rivas@ejemplo.com", roles: ["deposit"], last: "Hoy 7:58", tone: 6 },
+    { id: "jg", name: "Julián Gómez", initials: "JG", email: "julian.gomez@ejemplo.com", roles: ["seller"], last: "Hace 2 meses", tone: 7, inactive: true }
   ];
   var BY = {}; PEOPLE.forEach(function (p) { BY[p.id] = p; });
   BY[ME].me = true;
@@ -101,9 +101,9 @@
     var acts = [], fixed = [
       ["8:05", "mp", "signfp", null, "phone", "Samsung A15 de Marcos"], ["8:10", "lf", "signfp", null, "phone", "Moto G54 del mostrador"], ["8:12", "lf", "signin", null, "desktop", "Compu del mostrador"],
       ["8:20", "mp", "signqr", null, "desktop", "Compu del mostrador"], ["7:58", "tr", "offline", null, "phone", "Redmi 12 de Tomás"], ["9:02", "lf", "role", "cs", "desktop", "Compu del mostrador", "Le dio el rol Vendedor a Carla Sosa"],
-      ["9:03", "lf", "auth", "cs", "desktop", "Compu del mostrador", "Autorizó a Carla Sosa (carlasosa.ferre@gmail.com)"], ["9:41", "mp", "denied", null, "desktop", "Compu del mostrador", "Intentó abrir Negocio → Resumen sin «Ver cómo va el negocio»"],
+      ["9:03", "lf", "auth", "cs", "desktop", "Compu del mostrador", "Autorizó a Carla Sosa (carlasosa.ferre@ejemplo.com)"], ["9:41", "mp", "denied", null, "desktop", "Compu del mostrador", "Intentó abrir Negocio → Resumen sin «Ver cómo va el negocio»"],
       ["10:15", "lf", "rolechg", "seller", "desktop", "Compu del mostrador", "Le sacó «Ver costos» al rol Vendedor"], ["10:52", "lf", "sclose", "an", "desktop", "Compu del mostrador", "Le cerró la sesión de Notebook del depósito a Ana Núñez"],
-      ["11:20", "lf", "off", "jg", "desktop", "Compu del mostrador", "Dio de baja a Julián Gómez"], ["11:31", "anon", "denied", null, "desktop", "Chrome en Windows", "Intentó entrar con pedro.ferre@gmail.com, que no está autorizado"],
+      ["11:20", "lf", "off", "jg", "desktop", "Compu del mostrador", "Dio de baja a Julián Gómez"], ["11:31", "anon", "denied", null, "desktop", "Chrome en Windows", "Intentó entrar con pedro.ferre@ejemplo.com, que no está autorizado"],
       ["11:44", "mp", "void", null, "desktop", "Compu del mostrador", "Anuló la venta 0004-00012841 de $ 18.500"], ["11:58", "mp", "ticket", null, "desktop", "Compu del mostrador", "Mandó el aviso 58: «Al cobrar con débito no me deja poner las cuotas»"],
       ["12:10", "lf", "opened", null, "desktop", "Compu del mostrador", "Abrió Quién hizo qué"]
     ];

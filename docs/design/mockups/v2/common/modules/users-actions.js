@@ -34,7 +34,7 @@
   function authorize(done) {
     var chosen = {};
     var body = '<div style="display:grid;gap:16px">' + (D ? '<p class="muted">Cargá el correo de Google con el que va a entrar. No se le manda nada: avisale vos. Elegí sus roles a mano, así nadie entra con más de lo que necesita.</p>' : "") +
-      '<div class="field"><label for="ua-mail">Correo de Google</label><div class="input ' + (D ? "lg" : "touch") + '">' + icon("mail") + '<input id="ua-mail" type="email" placeholder="nombre@gmail.com" autocomplete="off"></div><div class="err" data-e="mail" hidden></div>' + (D ? '<span class="hint">De cualquier dominio, también uno de Google Workspace.</span>' : "") + "</div>" +
+      '<div class="field"><label for="ua-mail">Correo de Google</label><div class="input ' + (D ? "lg" : "touch") + '">' + icon("mail") + '<input id="ua-mail" type="email" placeholder="nombre@ejemplo.com" autocomplete="off"></div><div class="err" data-e="mail" hidden></div>' + (D ? '<span class="hint">De cualquier dominio, también uno de Google Workspace.</span>' : "") + "</div>" +
       '<div class="field"><label for="ua-name">Nombre <span class="faint" style="font-weight:400">· opcional</span></label><div class="input ' + (D ? "lg" : "touch") + '">' + icon("person") + '<input id="ua-name" placeholder="' + (D ? "Si lo dejás vacío, se usa el de Google" : "El de Google") + '"></div></div>' +
       '<div class="field"><span class="label">Roles</span><div class="ua-roles">' + rolesList(chosen) + '</div><div class="err" data-e="roles" hidden>' + icon("error-circle") + "Elegí al menos un rol.</div></div>" +
       (D ? '<div data-can></div>' : "") + "</div>";
@@ -45,7 +45,7 @@
     var mail = l.el.querySelector("#ua-mail");
     mail.oninput = function () { l.el.querySelector("[data-e=mail]").hidden = true; mail.closest(".input").classList.remove("invalid"); };
     l.el.querySelector("[data-ok]").onclick = function () {
-      var v = mail.value.trim(), e = l.el.querySelector("[data-e=mail]"), bad = !emailOk(v) ? "No tiene forma de correo: falta algo como «@gmail.com»." : taken(v) ? "Ese correo ya está cargado." : "";
+      var v = mail.value.trim(), e = l.el.querySelector("[data-e=mail]"), bad = !emailOk(v) ? "No tiene forma de correo: falta algo como «@ejemplo.com»." : taken(v) ? "Ese correo ya está cargado." : "";
       if (bad) { e.hidden = false; e.innerHTML = icon("error-circle") + bad; mail.closest(".input").classList.add("invalid"); mail.focus(); return; }
       if (!Object.keys(chosen).length) { l.el.querySelector("[data-e=roles]").hidden = false; return; }
       A.reauth(function () {
