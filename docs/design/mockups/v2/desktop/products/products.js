@@ -9,10 +9,11 @@
   if (S["case"] === "selected" || S["case"] === "offer" || S["case"] === "changed" || S["case"] === "combo") sel = { selected: "plugs", offer: "paint", changed: "hammer", combo: "kit" }[S["case"]];
   var askP = new URLSearchParams(location.search).get("p"); if (askP && D.product(askP)) sel = askP;   // ?p=<id> abre ese producto
 
+  if (S["case"] === "no-phone") S.link = "none";                              // 07 · R15.1: sin celular, sin «Buscar con una foto»
   FB2.screen({
     id: "products", part: "catalog", tab: "products", title: "Productos", icon: "box",
     sub: "El catálogo. Elegí un producto para ver su ficha: el precio, cómo se calcula, el stock y sus proveedores.",
-    cases: [["selected", "Con un producto elegido"], ["offer", "En oferta, con apartados"], ["combo", "Un combo"], ["changed", "Lo cambió otra persona"], ["empty", "Catálogo vacío"], ["nocode", "Código que no es de nadie"]],
+    cases: [["selected", "Con un producto elegido"], ["offer", "En oferta, con apartados"], ["combo", "Un combo"], ["changed", "Lo cambió otra persona"], ["empty", "Catálogo vacío"], ["nocode", "Código que no es de nadie"], ["no-phone", "Sin celular vinculado (sin la cámara)"], ["photo-unknown", "Foto que no reconoce"], ["ai-off", "La IA apagada"]],
     dots: function () {
       return [{ head: "Filtros" },
         { label: (filt.noPrice ? "Sacar «Sin precio»" : "Solo sin precio"), icon: "filter", key: "P", act: function () { toggle("noPrice"); } },
@@ -30,7 +31,7 @@
     F.page.classList.add("noscroll");
     F.aside.innerHTML = '<span class="hint">' + icon("info", "ic-16") + " Los precios salen de las listas de los proveedores</span>";
     F.page.innerHTML = '<div class="pr"><section class="card pr-list">' +
-      '<div class="pr-top"><div class="input lg pr-q">' + icon("search") + '<input id="q" placeholder="Buscá por descripción, marca o código" autocomplete="off"><span class="kbd">/</span></div>' +
+      '<div class="pr-top"><div class="input lg pr-q">' + icon("search") + '<input id="q" placeholder="Descripción, marca o código" autocomplete="off"><span class="kbd">/</span></div>' +
       '<button class="btn lg" data-key="E" data-a="scan">' + icon("barcode-scanner") + "Escanear</button></div>" +
       '<div class="pr-filters"><div class="input pr-brand">' + icon("tag", "ic-16") + '<input id="brand" list="brands" placeholder="Marca"><datalist id="brands">' + uniq(D.PRODUCTS.map(function (p) { return p.brand; })).map(function (b) { return "<option>" + esc(b) + "</option>"; }).join("") + "</datalist></div>" +
       chip("noPrice", "Sin precio") + chip("gone", "Dados de baja") + chip("noPhoto", "Sin foto") + "</div>" +
@@ -43,6 +44,8 @@
     FB2.$("#brand").onchange = function () { filt.brand = this.value; drawList(); };
     FB2.$$("[data-f]").forEach(function (b) { b.onclick = function () { toggle(b.dataset.f); }; });
     FB2.$("[data-a=scan]").onclick = function () { FB2.scanner({ purpose: "Productos", onRead: readCode }); };
+    var cam = FB2.photoButton && FB2.photoButton(qi, "Productos");               // 07 · R15.1: solo con el celular vinculado
+    if (cam) FB2.$(".pr-top").insertBefore(cam, FB2.$("[data-a=scan]"));
     drawList(); drawCard();
     var sr = FB2.$(".pr-row.sel"); if (sr) sr.scrollIntoView({ block: "center" });
     setTimeout(function () { qi.focus(); }, 40);

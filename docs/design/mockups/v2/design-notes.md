@@ -134,7 +134,7 @@ ningún módulo trae sus propios íconos, permisos o piezas.
   un nombre que no está avisa en la consola.
 - **Piezas de comportamiento.** `FB2.toast`, `sheet` (con `setTitle`, el título que cambia de costado),
   `dialog`, `confirm`, `menu`, `flyout`, `busy`, `noPermission`, `scanner` (con «Uno por vez» y «Contar
-  escaneando»), `photoRequest` (sin celular vinculado, la foto se elige como archivo), `newTicket`
+  escaneando»), `photoRequest` (sin celular vinculado, la foto se elige como archivo; la usan también `photo-search.js` en la computadora), `newTicket`
   (abre el aviso completo de `new-ticket.js`), `somethingWrong`, `linkDetail`, `pendingDetail`,
   `personMenu`, `fitTabs`, `money`, `qty`.
 - **Piezas de forma** (en `v2.css`, con su tamaño de celular en `phone.css`):
@@ -195,10 +195,16 @@ ningún módulo trae sus propios íconos, permisos o piezas.
   abierta va adentro de «Más».
 - **Vender en el celular.** Cinco pestañas con Caja; la cámara para buscar con una foto, al lado de la
   búsqueda. Lo mismo en Productos.
+- **Buscar con una foto en la computadora** (Vender y Productos). La cámara va entre la caja de búsqueda y
+  «Escanear», solo con un celular vinculado (sin él no se ve: caso «Sin celular vinculado» en Estados). Le
+  pide la foto al celular con la misma barra que la foto de la mercadería («Esperando la foto del
+  celular…», con «Cancelar»; tipear también la cancela); al llegar, la caja dice que Claude la está mirando
+  y quedan escritas las palabras. No lleva letra fija: Vender ya tiene sus ocho.
 - **Productos.** Abre directo un producto con `?p=<id>`. La ficha tiene «Hay N», «Sacar N», la historia
   del stock, «Unir con…», «Historia», «Separar» y la letra para contar (A, B o C, sale de lo que se
   vende, con su explicación).
-- **Stock (computadora).** Al elegir un producto, su ficha se abre al costado.
+- **Stock (computadora).** Al elegir un producto, su tarjeta de stock se abre al costado, sin tapar la
+  lista, con «Ver la ficha completa», que lleva a Productos con ese producto abierto (`?p=<id>`).
 - **Recibir mercadería.** El botón final dice cuánto suma a la deuda («Recibir · suma $ X a la deuda»);
   la foto del comprobante se saca con el celular o se elige como archivo.
 - **Negocio.** Con solo «Cargar gastos», Gastos no muestra el período: dice «este mes». Para el contador,

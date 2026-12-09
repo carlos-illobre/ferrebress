@@ -1,7 +1,8 @@
 /* Versión 2 · Depósito → Stock en la computadora (09 · pantallas 1 a 4).
    A la izquierda la lista: el buscador, Escanear, los filtros con cuántos tiene cada uno (se combinan) y el sector; los
    productos en orden alfabético con su cantidad y sus marcas. A la derecha, la parte de stock de la ficha del elegido:
-   la cantidad, las marcas, el sector, el mínimo, «Hay N», «Sacar N» y la historia. Nunca un costo.
+   la cantidad, las marcas, el sector, el mínimo, «Hay N», «Sacar N», la historia y «Ver la ficha completa»
+   (09 · R3.6: lleva a products?p=<id>). Nunca un costo.
    Letras fijas: Alt + B busca · Alt + E escanea · Alt + H «Hay N» · Alt + N «Sacar N». Los filtros y «Elegir varios», en
    el «…» de la pantalla; el mínimo, el sector y la historia, en el «…» de la ficha. */
 (function () {
@@ -116,7 +117,8 @@
       (p.id === "plugs" ? '<div class="msgbar bad">' + icon("warning") + '<span class="grow"><b>Se vendieron 2 sin stock</b> (anomalía «no inventariado»). Se cierra sola al contarlo o con un «Hay N».</span></div>' : "") +
       '<dl class="kv"><dt>Sector</dt><dd>' + (sector ? esc(sector) : "Sin sector") + "</dd><dt>Mínimo</dt><dd>" + (p.min ? qty(p.min, p.unit) : "Sin mínimo") + "</dd><dt>Viene de a</dt><dd>" + (p.pack ? p.pack + " " + p.unit : "—") + "</dd><dt>Unidad</dt><dd>" + esc(p.unit) + "</dd></dl>" +
       (adjust ? '<div class="st-acts"><button class="btn" data-key="H" data-a="have" data-net>' + icon("number-symbol") + 'Hay N</button><button class="btn" data-key="N" data-a="take" data-net>' + icon("subtract-circle") + "Sacar N</button></div>" : '<p class="hint">' + icon("lock-closed", "ic-16") + " Corregir el stock pide «Ajustar stock».</p>") +
-      '<button class="btn subtle st-hist" data-a="hist">' + icon("history") + "Historia del stock" + icon("chevron-right", "ic-16") + "</button></div></section>" +
+      '<button class="btn subtle st-hist" data-a="hist">' + icon("history") + "Historia del stock" + icon("chevron-right", "ic-16") + "</button>" +
+      '<a href="#" class="dp-link st-full" data-go="products" data-go-params=\'{"p":"' + p.id + '"}\' style="padding:2px 12px" title="Abre el producto en Catálogo → Productos: el precio, los proveedores y todo lo demás">' + icon("box") + "Ver la ficha completa</a></div></section>" +
       '<div class="coach">' + icon("lightbulb") + "<b>¿«Hay N» o «Sacar N»?</b><p><b>Hay N</b>: contaste y hay otra cantidad; el sistema calcula la diferencia.<br><b>Sacar N</b>: se rompió, se regaló, se usó en el local, está fallado o vuelve al proveedor.</p><p>Las dos se deshacen con «Deshacer» durante 5 segundos.</p></div>";
     FB2.iconize(side); FB2.wireGo(side);
     var h = FB2.$("[data-a=have]", side); if (h) h.onclick = function () { FB2.openStockAdjust({ p: p, mode: "have", onDone: refresh }); };
@@ -130,7 +132,7 @@
       { label: "Cambiar el mínimo", icon: "arrow-trending-down", key: "M", perm: "Cambiar los datos de un producto", net: true, act: minDialog },
       { label: "Cambiar el sector", icon: "location", key: "S", perm: "Contar stock", net: true, act: function () { setSector([p]); } },
       { label: "Historia del stock", icon: "history", key: "T", act: function () { FB2.openStockHistory(p); } },
-      { sep: true }, { label: "Abrir la ficha completa", icon: "box", key: "F", act: function () { FB2.go("products"); } }]);
+      { sep: true }, { label: "Ver la ficha completa", icon: "box", key: "F", act: function () { FB2.go("products", { p: p.id }); } }]);
   }
   function minDialog() {
     var p = sel, d = FB2.dialog({ title: "El mínimo de " + p.desc, icon: "arrow-trending-down", body: '<p class="hint" style="margin-bottom:12px">Con lo libre por debajo del mínimo, el producto se marca «stock bajo» y aparece en Para comprar. Vacío: sin mínimo.</p><div class="field"><label for="mn">Mínimo</label><div class="input">' + icon("number-symbol") + '<input id="mn" value="' + (p.min || "") + '" inputmode="numeric"><span class="hint">' + p.unit + '</span></div></div>',

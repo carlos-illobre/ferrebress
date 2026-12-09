@@ -13,7 +13,8 @@
   var costs = FB2.can("Ver costos");
   var F, results = [], ri = -1;
 
-  var CASES = [["empty", "Vacía"], ["charged", "Recién cobrada"], ["warnings", "Renglones con avisos"], ["late-customer", "Cliente atrasado"], ["customer", "Cliente con descuento"], ["other-charged", "Ya la cobró otro"]];
+  var CASES = [["empty", "Vacía"], ["charged", "Recién cobrada"], ["warnings", "Renglones con avisos"], ["late-customer", "Cliente atrasado"], ["customer", "Cliente con descuento"], ["other-charged", "Ya la cobró otro"], ["no-phone", "Sin celular vinculado (sin la cámara)"], ["photo-unknown", "Foto que no reconoce"], ["ai-off", "La IA apagada"]];
+  if (!OPEN && S["case"] === "no-phone") S.link = "none";                     // 07 · R15.1: sin celular, sin «Buscar con una foto»
   if (OPEN === "charge") CASES = [["", "Cobrar una venta"], ["account", "Cobrar una cuenta"], ["customer", "Con cliente y saldo a favor"], ["late-customer", "Cuenta corriente, se pasa"], ["other-charged", "Ya la cobró otro"]];
   if (OPEN === "send-invoice") CASES = [["", "Factura emitida"], ["pending", "Factura pendiente"], ["rejected", "Factura rechazada"], ["many", "Con nota de crédito"], ["nophone", "Sin teléfono"]];
 
@@ -72,6 +73,8 @@
     q.addEventListener("input", function () { clearTimeout(q._t); q._t = setTimeout(search, 150); });   // 00 · R7.4
     q.addEventListener("focus", function () { if (q.value) search(); });
     FB2.$("[data-a=scan]").onclick = scan;
+    var cam = FB2.photoButton && FB2.photoButton(q, "Vender");                   // 10 · R2.16: solo con el celular vinculado
+    if (cam) FB2.$(".sl-search").insertBefore(cam, FB2.$("[data-a=scan]"));
     FB2.$("[data-a=hold]").onclick = hold;
     FB2.$("[data-a=qty]").onclick = editQty;
     FB2.$("[data-a=price]").onclick = editPrice;
@@ -92,7 +95,7 @@
     FB2.$$(".sl-lines .card-h .btn").forEach(function (b) { b.disabled = !hasSel; });
     if (!sale.lines.length) {
       rows.innerHTML = '<div class="sl-empty"><div class="empty"><div class="art">' + icon("cart") + "</div><h3>" + (last ? "Lista para la venta siguiente" : "Buscá o escaneá un producto para empezar") + '</h3><p>El buscador ya está listo: escribí parte del nombre, la marca o el código, y Enter lo agrega.</p></div>' +
-        '<div class="sl-steps"><div>' + icon("search") + "<b>1 · Buscá</b><span>Escribí o apretá <span class=\"kbd\">Alt</span> + <span class=\"kbd\">E</span> para leer con el celular</span></div>" +
+        '<div class="sl-steps"><div>' + icon("search") + "<b>1 · Buscá</b><span>Escribí o apretá <span class=\"kbd\">Alt</span> + <span class=\"kbd\">E</span> para leer con el celular" + (S.link !== "none" ? "; si no sabés qué es, la cámara le pide una foto al celular" : "") + "</span></div>" +
         "<div>" + icon("number-symbol") + "<b>2 · Ajustá</b><span>↑ ↓ eligen el renglón; <span class=\"kbd\">Alt</span> + <span class=\"kbd\">N</span> cambia la cantidad</span></div>" +
         "<div>" + icon("money") + "<b>3 · Cobrá</b><span><span class=\"kbd\">Alt</span> + <span class=\"kbd\">C</span>: en efectivo, sin elegir nada más</span></div></div></div>";
     } else {

@@ -1,8 +1,12 @@
-/* Versión 2 · Buscar con una foto (07 · pantalla 7, R15): solo en el celular, al lado de la caja de búsqueda de
-   Productos y de Vender. Abre la cámara; al aceptar la foto, la caja dice que Claude la está mirando (se puede tipear
-   igual, y tipear cancela la espera); las palabras que devuelve quedan escritas en la caja y la lista filtra.
-     FB2.photoButton(input)     arma el botón de la cámara para esa caja y lo devuelve (sin agregarlo)
-     FB2.photoSearch(input)     el recorrido entero sobre esa caja
+/* Versión 2 · Buscar con una foto (07 · pantalla 7, R15): al lado de la caja de búsqueda de Productos y de Vender.
+   En el celular abre la cámara. En la computadora está solo con un celular vinculado (07 · R15.1; 10 · R2.16): la foto
+   se le pide a él con FB2.photoRequest (03 · R10.1, la misma pieza que la foto de la mercadería), que dice «Esperando
+   la foto del celular…» con «Cancelar»; sin celular vinculado el botón no se ve (photoButton devuelve null).
+   Al llegar la foto, la caja dice que Claude la está mirando (se puede tipear igual, y tipear cancela la espera, también
+   mientras se espera al celular); las palabras que devuelve quedan escritas en la caja y la lista filtra.
+     FB2.photoButton(input, where)  arma el botón de la cámara para esa caja y lo devuelve (sin agregarlo); where, en la
+                                    computadora, dice para qué es la foto («Vender», «Productos»)
+     FB2.photoSearch(input, where)  el recorrido entero sobre esa caja
    Apagado, diciendo por qué: sin conexión, sin clave de la IA o con el tope alcanzado. Caso ?case=photo-unknown: no la
    reconoce. */
 (function () {
@@ -16,12 +20,26 @@
     if (S["case"] === "ai-off") return "La IA está apagada: la prende Administración.";
     return null;
   }
-  function button(input) {
-    var w = why(), b = FB2.h('<button class="btn touch icon ps-cam' + (w ? " off" : "") + '" aria-label="Buscar con una foto"' + (w ? ' aria-disabled="true" title="' + esc(w) + '"' : "") + ">" + icon("camera", "ic-24") + "</button>");
-    b.onclick = function () { var r = why(); if (r) { FB2.toast(r, { kind: "warn", icon: "camera" }); return; } run(input); };
+  var DESK = FB2.device === "desktop";
+  function button(input, where) {
+    if (DESK && S.link === "none") return null;                                   // 07 · R15.1: sin celular, no se ve
+    var w = why(), tip = w || (DESK ? "Buscar con una foto: la saca el celular vinculado y Claude dice qué es" : "");
+    var b = FB2.h('<button class="btn ' + (DESK ? "lg icon" : "touch icon") + ' ps-cam' + (w ? " off" : "") + '" aria-label="Buscar con una foto"' + (w ? ' aria-disabled="true"' : "") + (tip ? ' title="' + esc(tip) + '"' : "") + ">" + icon("camera", DESK ? "" : "ic-24") + "</button>");
+    b.onclick = function () { var r = why(); if (r) { FB2.toast(r, { kind: "warn", icon: "camera" }); return; } run(input, where); };
     return b;
   }
-  function run(input) {
+  /* En la computadora: se le pide la foto al celular vinculado (03 · R10.1) */
+  function ask(input, where) {
+    var shot = SHOTS[Math.floor(Math.random() * SHOTS.length)];
+    var l = FB2.photoRequest({ purpose: "Para buscar con una foto en " + (where || "esta pantalla") + ": se puede seguir tipeando", onPhoto: function () { input.removeEventListener("input", typed); look(input, shot); } });
+    if (!l) return;
+    function typed() { input.removeEventListener("input", typed); if (!document.querySelector(".waitbar")) return; l.close(); FB2.toast("Se canceló la foto: buscás con lo que escribiste.", { kind: "info" }); }
+    input.addEventListener("input", typed);
+    var close = l.close; l.close = function () { input.removeEventListener("input", typed); close(); };
+    input.focus();
+  }
+  function run(input, where) {
+    if (DESK) { ask(input, where); return; }
     var shot = SHOTS[Math.floor(Math.random() * SHOTS.length)], src = "../../common/photos/" + shot[0] + ".webp";
     var cam = document.createElement("div"); cam.className = "psr-cam";
     cam.innerHTML = '<div class="psr-vf"><img src="' + src + '" alt="" onerror="this.remove()"><span class="psr-frame"></span><p>Apuntá al producto, sin etiqueta hace falta</p></div>' +

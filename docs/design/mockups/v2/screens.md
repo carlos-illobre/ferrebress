@@ -51,7 +51,7 @@ Las piezas del kit, todas juntas y en todos sus estados (las pestañas incluidas
 |---|---|---|---|---|---|
 | `device-link` | El indicador del vínculo y su detalle | Kit (`FB2.linkDetail`): el chip del vínculo; sus cinco estados, en `desktop/device-link-indicator/` y `phone/device-link-indicator/` | Hecha | Hecha | A |
 | `barcode-reader` | El lector de códigos | Kit (`FB2.scanner`, con «Uno por vez» y «Contar escaneando») | Hecha | Hecha | A |
-| `photo-request` | La foto para la computadora (lo que se ve en la computadora) | Kit (`FB2.photoRequest`); la abre la ficha de `products` | Hecha | Hecha | A |
+| `photo-request` | La foto para la computadora (lo que se ve en la computadora) | Kit (`FB2.photoRequest`); la abren la ficha de `products`, `receive-goods` y «Buscar con una foto» en `sale` y `products` | Hecha | Hecha | A |
 
 ## 04 · Configuración del dispositivo
 
@@ -88,7 +88,7 @@ Las piezas del kit, todas juntas y en todos sus estados (las pestañas incluidas
 | `merge-products` | Unir | Diálogo en `duplicates` | Hecha | Hecha | C |
 | `unmerge-product` | Separar | Diálogo en la ficha de `products` | Hecha | Hecha | C |
 | `product-history` | Historia | Hoja en la ficha de `products` | Hecha | Hecha | C |
-| `photo-search` | Buscar con una foto | Solo celular: el botón de la cámara junto a la búsqueda de `sale` y de `products` (módulo `common/modules/photo-search.js`); a la vista en `phone/photo-search/` | No va | Hecha | C |
+| `photo-search` | Buscar con una foto | Módulo `common/modules/photo-search.js`: el botón de la cámara junto a la búsqueda de `sale` y de `products`. En el celular abre la cámara (a la vista en `phone/photo-search/`); en la computadora, solo con un celular vinculado, le pide la foto con `photo-request` (caso «Sin celular vinculado» en Estados: no se ve) | Hecha | Hecha | C |
 
 ## 08 · Listas de precios
 
