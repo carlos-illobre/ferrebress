@@ -33,6 +33,11 @@ se dejó y qué propone mejorar (constitución, paso 1).
 | 15 · Sin conexión ([`15-offline`](15-offline/summary.md)) | Atender sin internet y lo que llega de alguien dado de baja | Etapa a (entrar sin conexión): Carlos la probó y anda, falta el manual; etapa b: reglas y pantallas aprobadas (etapa 1) |
 | 16 · Conteos ([`16-stock-counts`](16-stock-counts/summary.md)) | Contar por sector | Reglas y pantallas aprobadas (etapa 1) |
 | 17 · Procesos ([`17-processes`](17-processes/summary.md)) | Los procesos del negocio, dibujados | Reglas y pantallas aprobadas (etapa 1) |
+| 18 · Tienda de extensiones ([`18-extension-store`](18-extension-store/summary.md)) | Ver las extensiones e instalarlas o desinstalarlas en esta ferretería | Análisis pendiente (etapa 1) |
+| 19 · Conectar una IA ([`19-mcp`](19-mcp/summary.md)) | Una IA de afuera usa Ferrebress por MCP, como la persona que la conectó; primero solo para leer | Análisis pendiente (etapa 1) |
+
+Qué es del núcleo y qué es una extensión, por capítulo: el [roadmap](../project/roadmap.md), «El núcleo
+y las extensiones», y la línea «Entrega» del resumen de cada capítulo.
 
 Qué funciona sin internet y qué no, en toda la aplicación: [what-needs-internet.md](what-needs-internet.md).
 

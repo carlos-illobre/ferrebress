@@ -6,6 +6,8 @@ en [rules.md](rules.md).
 **Estado:** etapa a (vínculo y espejo), aprobada. Etapa b: el lector de códigos (R9), con 07b1,
 aprobado; las fotos (R10), con 07b2b (que la computadora se la pida al celular), aprobadas.
 
+**Entrega:** La etapa b (la cámara del celular como lector de códigos de barras y para las fotos del producto) es del núcleo. Si la etapa a (vínculo y espejo) es del núcleo o una extensión, por decidir: el celular como lector de la computadora la necesita.
+
 ## Cada regla en una línea
 
 - **Vincular:** misma persona en los dos, uno con uno para cada persona, sin permiso; con «Vincular el celular» en el

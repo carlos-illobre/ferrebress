@@ -11,6 +11,8 @@ aprobadas; **b2**, la foto, en dos: **b2a**, desde el mismo dispositivo, con sus
 aprobadas; **b2b**, que la computadora se la pida al celular, con su regla (R8.12) aprobada. Etapa
 c: reglas y pantallas aprobadas (etapa 1).
 
+**Entrega:** Núcleo, con el código de barras y la foto del producto por la cámara del celular (etapa b). Si duplicados e historia (etapa c) quedan en el núcleo o son una extensión, por decidir.
+
 ## Lo confirmado
 
 - **Los productos salen solo de las listas de precios:** nunca se dan de alta a mano. Lo que se da

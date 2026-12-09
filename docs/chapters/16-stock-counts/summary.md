@@ -4,6 +4,8 @@ Los sectores del local y contar lo que hay en cada uno. Reglas completas en [rul
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
+**Entrega:** Extensión.
+
 ## Lo decidido hasta ahora
 
 ### El sector

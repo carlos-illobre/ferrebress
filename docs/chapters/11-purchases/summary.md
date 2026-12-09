@@ -5,6 +5,8 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
+**Entrega:** Núcleo.
+
 ## Lo decidido hasta ahora
 
 ### El costo

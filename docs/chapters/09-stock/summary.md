@@ -5,6 +5,8 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
+**Entrega:** Núcleo.
+
 ## Lo decidido hasta ahora
 
 ### Cómo arranca

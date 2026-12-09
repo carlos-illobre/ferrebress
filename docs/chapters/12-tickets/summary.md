@@ -5,6 +5,8 @@ Reglas completas en [rules.md](rules.md).
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
+**Entrega:** Extensión.
+
 ## Lo decidido hasta ahora
 
 ### Mandar un aviso

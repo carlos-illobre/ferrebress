@@ -319,6 +319,23 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Tope de la IA | Lo más que se puede gastar en IA por mes, en dólares, entre todos los usos | `aiMonthlyCap` |
 | Anomalía | Algo que el sistema encontró y alguien tiene que mirar | `anomaly` |
 
+## Núcleo y extensiones
+
+| Castellano | Qué es | En el código |
+|---|---|---|
+| Instalación (de Ferrebress) | El servidor de una ferretería, con su base, su auditoría y sus archivos: una por ferretería | `installation` |
+| Núcleo | Lo que tiene toda instalación y no se desinstala | `core` |
+| Extensión | Una funcionalidad que se suma al núcleo desde la tienda y se puede quitar; también la versión completa de lo que el núcleo trae simplificado | `extension` |
+| Versión simplificada / completa | De un capítulo partido: lo que trae el núcleo, y lo que suma su extensión | `simplified` / `full` |
+| Tienda de extensiones | La pantalla donde se ven las extensiones y se instalan o se desinstalan | `extensionStore` |
+| Instalar / desinstalar (una extensión) | Sumar una extensión a esta instalación, o quitarla. No es «Instalar en este dispositivo» (`install`), que deja la aplicación con su ícono | `installExtension` / `uninstallExtension` |
+| Precio de la extensión | Lo que cuesta instalarla; hoy todas son gratis | `extensionPrice` |
+| Conectar una IA (MCP) | Que una IA de afuera use las funciones de Ferrebress como la persona que la conectó, por el protocolo MCP | `mcp` |
+| Conexión de una IA | La autorización que una persona le da a una IA para usar Ferrebress en su nombre, que se puede cortar | `aiConnection` |
+| Herramienta (de la IA) | Cada función de Ferrebress que una IA conectada puede usar | `mcpTool` |
+| Vía IA | La marca en Quién hizo qué de lo que hizo una IA por una persona | `viaAi` |
+| Confirmación (de la IA) | El sí de la persona, antes de que se haga algo que pidió la IA y que cambia algo | `aiConfirmation` |
+
 ## Auditoría, mejoras y procesos
 
 | Castellano | Qué es | En el código |

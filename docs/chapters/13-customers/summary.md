@@ -4,6 +4,8 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
+**Entrega:** Núcleo.
+
 ## Lo decidido hasta ahora
 
 ### La ficha
@@ -76,7 +78,9 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
   saldo, pedidos y presupuestos pasan a ese. Se confirma antes y no se deshace.
 - **Un cliente no se borra: se da de baja.** Si tiene deuda o saldo, avisa y deja hacerlo, y queda en
   el filtro «Dados de baja con deuda o saldo». No aparece en ninguna lista (la de clientes, «Para
-  recordar», al elegir cliente en la venta) salvo en ese filtro, ni se le vende en cuenta corriente. Se lo puede reactivar.
+  recordar», al elegir cliente en la venta) salvo en ese filtro, ni se le vende en cuenta corriente.
+  Aunque esté atrasado, no cuenta en «Atrasados» ni en «Para recordar»; su deuda sí suma en el total
+  que deben los clientes. Se lo puede reactivar.
 - **Quien vende no tiene «Ver clientes»:** ve solo el nombre, el teléfono y el saldo. El domicilio, el correo, las notas y las
   compras del cliente se ven con «Ver clientes».
 - **Si un cliente pide que se borren sus datos** y no tiene deuda ni saldo, con «Administrar clientes»

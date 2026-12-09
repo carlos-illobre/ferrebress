@@ -8,6 +8,8 @@ Reglas completas en [rules.md](rules.md); sus pantallas, por su funcionalidad, e
 **Estado:** etapa a, reglas, pantallas y diseño técnico aprobados; se está programando; etapas b y c,
 reglas y pantallas aprobadas (etapa 1).
 
+**Entrega:** Núcleo. Si los lectores generados por IA (etapa b) y otros formatos y ofertas (etapa c) quedan en el núcleo o son extensiones, por decidir.
+
 ## Cada regla en una línea (etapa a)
 
 - **La pantalla y los permisos:** en el celular y en la computadora; «Ver costos», «Administrar

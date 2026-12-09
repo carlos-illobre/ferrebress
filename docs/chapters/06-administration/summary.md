@@ -8,6 +8,8 @@ dos etapas: a. ajustes para todos; b. anomalías, que se construye con las lista
 «Administración»; los ajustes de las listas (R8) y la etapa b (R9), con las reglas aprobadas, se
 construyen con el capítulo 08.
 
+**Entrega:** Núcleo, en su versión simplificada: lo mínimo e indispensable. La versión completa es una extensión; qué va en cada una, por decidir.
+
 ## Cada regla en una línea
 
 - **La pantalla:** en el celular y en la computadora; la ve cualquiera con sesión, y la cambia solo
@@ -94,4 +96,4 @@ construyen con el capítulo 08.
 
 ## Lo que falta decidir
 
-Nada.
+- Qué va en la versión simplificada, la del núcleo, y qué en la completa, la extensión; y cómo queda el principio XIII de la constitución (los números del negocio los fija el Administrador) sin la versión completa.

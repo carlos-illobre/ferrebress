@@ -37,6 +37,15 @@ afuera sin ver la base, los archivos, las claves ni internet (ADR-023). La audit
 proxy de la máquina no es parte de Ferrebress: lo comparten las aplicaciones de la VM, y Ferrebress
 le agrega un archivo con sus dominios (ADR-011).
 
+## Una instalación por ferretería
+
+Cada ferretería tiene su propio servidor: sus contenedores, su base, su auditoría y sus archivos. Nada
+se comparte entre ferreterías y los datos no dicen de qué ferretería son, porque en cada instalación
+hay una sola. Qué extensiones tiene instaladas (capítulo 18) es de cada instalación. Una versión nueva
+llega a cada servidor por separado, con el despliegue de ADR-014. Lo que haga falta para que muchas
+instalaciones se mantengan al día (las versiones, las extensiones, las licencias el día que se cobre)
+se diseña con la tienda de extensiones.
+
 ## El código
 
 ```

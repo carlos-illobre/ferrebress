@@ -6,6 +6,8 @@ en [rules.md](rules.md).
 **Estado:** las dos etapas programadas; Carlos las probó y andan, con su manual en el capítulo
 «Configuración». Los colores (R11), aprobados con la versión 1.5 de la maqueta.
 
+**Entrega:** Núcleo, en su versión simplificada. La versión completa es una extensión; qué va en cada una, por decidir.
+
 ## Cada regla en una línea
 
 - **La pantalla:** en el celular y en la computadora, sin permiso; qué cambia cada preferencia, en
@@ -41,3 +43,7 @@ en [rules.md](rules.md).
 - **El nombre del dispositivo:** del dispositivo, lo pone cualquiera que lo use, hasta 30 letras; se ve en
   todos lados y queda en Quién hizo qué (R9). Sin conexión, «Lo tuyo» gris (R10).
 - **Afuera:** el modo claro u oscuro (va con el sol y la luna, 00 · R11), el vínculo (va solo en su indicador, 03) y los decimales (salen del redondeo de Administración, 06).
+
+## Lo que falta decidir
+
+- Qué va en la versión simplificada, la del núcleo, y qué en la completa, la extensión.

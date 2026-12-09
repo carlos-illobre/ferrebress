@@ -4,6 +4,8 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 
 **Estado:** aprobado.
 
+**Entrega:** Núcleo: el marco, el menú, el teclado, la conexión y la versión nueva valen para toda instalación ([roadmap](../../project/roadmap.md), «El núcleo y las extensiones»).
+
 ## Cada regla en una línea
 
 - **Marco:** menú Vender · Caja · Catálogo · Depósito · Negocio · Más, con pestañas por parte (la vista, no la forma: pueden ser pestañas, cajones u objetos, cada una con su número) (Vender:
@@ -30,7 +32,8 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
 - **Textos:** cortos en la computadora y en el celular; lo que explica va en una ayuda «?» o en un
   desplegable, al lado de lo que explica, igual en los dos; lo que una regla obliga a mostrar
   (aviso, error, estado, bloqueo) se ve siempre, corto; una lista vacía muestra su título y la
-  acción, con la explicación en «?»; los números que filtran muestran solo los que tienen algo; la
+  acción, con la explicación en «?»; los números que filtran muestran solo los que tienen algo, salvo
+  un selector, que muestra todas sus opciones, también las que están en 0 («Vencido 0»); la
   excepción es la entrada, que vende la aplicación (R3, 01 · R7.1).
 - **Conexión:** una luz con tres estados y el detalle de lo pendiente (en la computadora, en el menú
   solo la luz, y su tarjeta al tocarla, mientras hay algo pendiente o con el vínculo caído después de
@@ -47,10 +50,12 @@ Lo que vale para toda la aplicación. Reglas completas en [rules.md](rules.md).
   internet (R6).
 - **Esperas:** nada antes de 300 ms, marca de espera después, qué se está haciendo pasado 1 s; búsquedas con 150
   ms de espera y cancelando la anterior (R7).
-- **Formatos:** «$ 45.500», con los decimales del paso de redondeo (los costos y los importes de un
-  comprobante de compra, con centavos); cantidades con su unidad; la hora del
-  servidor en la zona del negocio, igual para todos; las fechas, en las listas «hoy», «ayer» y dd/mm,
-  y en fichas, planillas e impresos dd/mm/aaaa; cada persona elige solo el formato de la hora (R8).
+- **Formatos:** «$ 45.500», los precios con los decimales del paso de redondeo (los costos y los
+  importes de un comprobante de compra, con centavos); las deudas y los totales, en pesos enteros si el
+  paso es de $ 1 o más, y si no, con los decimales del paso; el total que se cobra y la deuda con
+  proveedores, siempre exactos, con sus centavos; cantidades con su unidad; la hora del
+  servidor en la zona del negocio, igual para todos; las fechas, en las listas «hoy», «ayer» y dd/mm
+  (dd/mm/aa si no es del año actual), y en fichas, planillas e impresos dd/mm/aaaa; cada persona elige solo el formato de la hora (R8).
 - **Si algo falla:** «Algo salió mal» con un botón para avisarlo, con la captura tapada y los últimos
   pasos; el aviso va a Mejoras y errores (12) y, sin mandar, no se borra al salir (R9).
 - **Ambiente de pruebas:** cinta de obra amarilla y negra fija y cartel (R10).

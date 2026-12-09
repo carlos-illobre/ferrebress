@@ -5,6 +5,8 @@ Reglas completas en [rules.md](rules.md).
 
 **Estado:** etapa a (personas y sesiones), aprobada. Etapa b (roles y permisos), aprobada; la pantalla de roles se rehace (R7.12 y R7.13, aprobadas).
 
+**Entrega:** Núcleo, en su versión simplificada: autorizar y dar de baja personas. La versión completa es una extensión; qué va en cada una, por decidir.
+
 ## Cada regla en una línea
 
 - **Quién administra:** cada cosa la hace quien tiene su permiso; el primer Administrador se carga al
@@ -50,4 +52,4 @@ Reglas completas en [rules.md](rules.md).
 
 ## Lo que falta decidir
 
-Nada.
+- Qué va en la versión simplificada, la del núcleo, y qué en la completa, la extensión.

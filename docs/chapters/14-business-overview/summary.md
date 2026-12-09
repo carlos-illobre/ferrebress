@@ -4,6 +4,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
+**Entrega:** La caja es del núcleo, entera. «Cómo va el negocio» es del núcleo en su versión simplificada, lo mínimo y necesario, y la versión completa es una extensión; qué va en cada una, por decidir.
+
 ## Lo decidido hasta ahora: la caja
 
 ### Qué es una caja
@@ -147,7 +149,8 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 - **De las compras se ve** lo comprado por proveedor, los pagos hechos, la deuda a la fecha y lo que
   vence en 7 y en 30 días, plazos fijos, el de 30 con las de 7 y diciéndolo (11); el saldo a favor con proveedores, aparte de la deuda.
   Todo eso se ve con «Ver la deuda con proveedores», en todos lados.
-- **De los clientes se ve** el total que deben, lo atrasado y el saldo a favor, con un toque para ir a
+- **De los clientes se ve** el total que deben, lo atrasado y el saldo a favor (un cliente dado de
+  baja suma su deuda en el total, pero no en lo atrasado), con un toque para ir a
   «Para recordar» (13).
 - **«Para el contador»:** por mes, elegido entre los últimos 12 (el actual, «en curso»), las ventas
   (de las facturas de ARCA) y las compras, cada una con su IVA por tasa, y una cuenta aproximada de
@@ -183,4 +186,4 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ## Lo que falta decidir
 
-Nada.
+- Qué va en la versión simplificada de «Cómo va el negocio», la del núcleo, y qué en la completa, la extensión.

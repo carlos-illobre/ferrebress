@@ -4,6 +4,8 @@ Entrar, salir y el marco vacío al que se llega. Reglas completas en [rules.md](
 
 **Estado:** aprobado.
 
+**Entrega:** Núcleo.
+
 ## Cada regla en una línea
 
 - **Quién entra:** solo cuentas de Google autorizadas; el primer Administrador se carga al

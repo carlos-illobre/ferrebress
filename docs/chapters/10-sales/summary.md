@@ -6,6 +6,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
+**Entrega:** Núcleo, con los presupuestos y los pedidos de clientes. Si la factura de ARCA, las devoluciones y los cambios quedan en el núcleo o son extensiones, por decidir.
+
 ## Lo decidido hasta ahora
 
 ### Qué entra
@@ -62,7 +64,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **No reserva stock:** avisa si al convertirlo no alcanza.
 - **La lista de presupuestos** muestra su estado (vigente, vencido, convertido) y se busca por
   cliente, producto o número; el estado se filtra con un solo selector, con la cantidad en cada
-  opción, que arranca en «Sin convertir», y el filtro se repite en «Otras cosas».
+  opción, también las que están en 0 («Vencido 0»), que arranca en «Sin convertir», y el filtro se repite en «Otras cosas».
 
 ### El comprobante por WhatsApp o PDF
 
