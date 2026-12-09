@@ -179,7 +179,7 @@ E10, E12, E13 (lo que se hace en código), E15, E16, E17, E19, E20 a E28, E30 a 
   abrir Configuración. El diseño no la pide en § 10, pero la meta del § 8 dice «cero pedidos».
 - Lo demás coincide: ni tablas, ni rutas, ni eventos en el servidor; `/device-settings` en
   `frame/menu.ts:87`; «Trabajar sin conexión» sale del marco y pasa por la fachada de `sign-in`
-  (`OfflineRow`), sin ciclo; Alt D, Alt H, Alt I y Alt O como en § 6; la hoja trabada; y las
+  (`OfflineRow`), sin ciclo; Alt D, Alt H, Alt I y Alt V como en § 6; la hoja trabada; y las
   capas de CSS fijas en cada hoja armada (comprobado en el armado: `Sheet-*.css` empieza con
   `@layer base, pieces, screens, widths;`).
 

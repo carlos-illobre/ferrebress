@@ -31,7 +31,10 @@ ya sigue sin guardar si el navegador no deja, R1.5):
 
 - **Tope:** como mucho `maxPeople` (20) personas; al pasarse, sale la última de `order`. El tope se
   aplica también al leer.
-- **Lo de arranque** no se guarda: «Volver a como viene» borra la fila de la persona.
+- **Lo de arranque** no se guarda: «Volver a como viene» borra la fila de la persona y también la
+  elección del modo claro u oscuro, que es del dispositivo y no tiene fila: el modo vuelve a seguir al
+  sistema (R1.11, 00 · R11.7; architecture.md, «El modo claro y el oscuro»). Configuración no elige
+  el modo: lo cambian el sol y la luna y Alt O.
 - **Se valida al leer,** con `platform/schema.ts`: solo claves con forma de UUID, leídas con
   `Object.hasOwn`; cada valor, uno de los esperados. Lo que no pasa se toma como lo de arranque; un
   JSON roto, como si no hubiera nada.
@@ -165,9 +168,9 @@ La hoja suma la propiedad `locked`: mientras está, no se cierra al bajarla, al 
 |---|---|
 | `index.ts` | La fachada: la pantalla, `watchPreferences()` para `main.ts` y el aviso para instalar (`InstallOffer`, que baja la hoja recién cuando toca) |
 | `preferences.ts` | Lo guardado por persona (§ 2): leer y validar, cambiar, volver a como viene, el tope. Al cambiar la persona de la sesión (o no haber nadie, en la entrada) pone `motionOff` y `timeFormat` con lo suyo o lo de arranque (R1.3, E05) |
-| `rules.ts` | La regla pura: lo de arranque, si algo cambió de lo de arranque (R1.11), el resumen de «Así la tenés» (R1.10, que con el sistema pidiendo no animar dice «En el acto»), qué renglón de instalar toca (R4) y qué estado tiene «Trabajar sin conexión» (R5) |
+| `rules.ts` | La regla pura: lo de arranque, si algo cambió de lo de arranque (R1.11; también un modo elegido con el sol y la luna), el resumen de «Así la tenés» (R1.10, que con el sistema pidiendo no animar dice «En el acto»), qué renglón de instalar toca (R4) y qué estado tiene «Trabajar sin conexión» (R5) |
 | `install-offer.ts` | Si toca mostrar el aviso: celular, con sesión, en producción, `installState` en `'can'`, nunca ofrecido y sin otra hoja abierta. Cerrado de cualquier forma, queda `install-offered` (R4.5, E36) |
-| `texts.ts` | Los textos, largos en la computadora y cortos en el celular |
+| `texts.ts` | Los textos: el corto a la vista y el largo en su ayuda «?», iguales en la computadora y en el celular (00 · R3.2) |
 | `settings.ts` | `maxPeople` y lo que tarda el aviso en aparecer después de llegar al marco |
 | `screens/Settings/` | La pantalla de Configuración |
 | `screens/InstallSheet/` | El aviso para instalar |
@@ -213,7 +216,8 @@ Desde la final aprobada, una sola pantalla para los dos anchos (ADR-002):
 - **«Lo tuyo»:** los cuatro renglones de la etapa b con «Pronto»; tocarlos dice con una tostada que
   todavía no está, como en Usuarios.
 - **Teclado (R1.9):** Alt D para «Animaciones», Alt H para el formato (pasa al siguiente), Alt I para
-  instalar y Alt O para «Volver a como viene». **La maqueta usa Alt A, que ya es una opción de Más,**
+  instalar y Alt V para «Volver a como viene» (la O es del modo en toda la aplicación, 00 · R11.2). **La
+  maqueta usa Alt A, que ya es una opción de Más,**
   y la M, que se había propuesto, es el botón «Más» del menú: va la D, libre en el marco. Las pastillas de «Así la tenés» y los
   renglones de «Pronto» se alcanzan con Tab y las flechas, sin tecla propia. En las fichas, las
   flechas; Espacio cambia la llave.
@@ -302,6 +306,7 @@ navegador sin pantalla: el evento del navegador se simula.
 | E25 a E27, E36 | Unitarias de `install-offer.ts` y de la hoja (trabada mientras contesta; con otra hoja abierta, espera); captura del aviso sobre Vender en el celular |
 | E28 a E31 | Unitarias del renglón en sus tres estados y de que Más ya no lo muestra; capturas |
 | E32 a E34 | Unitarias de `rules.ts` y de la pantalla |
+| E65 | Unitarias de `rules.ts` y de la pantalla: con un modo elegido está «Volver a como viene»; al tocarlo, se borra la elección, el modo sigue al sistema y el botón desaparece |
 | Sin conexión | Configuración abre sin red después de una versión nueva, y «Trabajar sin conexión» se apaga |
 | Seguridad | Con el permiso, la huella de otra persona en el celular y la llave tocada, la opción guardada no cambia; lo guardado roto, con `__proto__`, con claves que no son UUID o con más de 20 filas se toma bien |
 

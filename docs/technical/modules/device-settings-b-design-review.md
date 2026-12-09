@@ -119,7 +119,7 @@ mano, y dos teclas chocan.
 
 ### 1.7 Las teclas que faltan y las que chocan — **Frena** (es chico)
 
-- **Dónde:** § 7, «Teclado: las teclas de la final (Alt O, L, B y 1 a 3)».
+- **Dónde:** § 7, «Teclado: las teclas de la final (Alt V, L, B y 1 a 3)».
 - **Qué veo:** la final usa **Alt D** para «Ponele nombre» y «Cambiar el nombre», y **Alt T** para
   «Cerrar todas». El diseño no las nombra, y las dos chocan: en la etapa a, Alt D ya es «Animaciones»
   (`Rows.tsx`, `data-key="d"`, que se eligió porque Alt A era «Anomalías»), y Alt T es «Administración»

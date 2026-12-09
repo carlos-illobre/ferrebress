@@ -577,9 +577,10 @@ capturas de la maqueta.
   vincular», del título y de «Reconectados» habla desde la computadora («El celular no tiene
   Ferrebress abierto», «El vínculo con tu celular», «el celular vino a esta pantalla») y la corta
   desde el celular. `Say` elige por el ancho: un celular acostado de más de 900 px muestra los de la
-  computadora, y una computadora angosta, los del celular. La regla de 00 es que largo y corto
-  **dicen lo mismo**; acá dicen cosas distintas. Propuesta: elegir el texto por `side` y, dentro de
-  cada lado, el largo o el corto.
+  computadora, y una computadora angosta, los del celular. La regla de 00 es que a la vista va el
+  corto, en los dos, con el largo en su «?», y que **dicen lo mismo** (R3.2); acá dicen cosas
+  distintas. Propuesta: elegir el texto por `side`, sin mirar el ancho, con el corto a la vista y el
+  largo en su «?».
 - **9.3 · Importante · En una segunda pestaña el indicador desaparece.** `view.ts:46`: una pestaña que
   abrió sin el candado queda en `asleep` y `hidden`, así que no muestra el indicador hasta que la
   persona la toca (R4.1, «siempre a la vista»). Mientras el vínculo se baja sí lo muestra (con lo de

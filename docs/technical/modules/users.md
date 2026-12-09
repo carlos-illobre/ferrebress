@@ -216,8 +216,8 @@ una sola vez para el servidor y la aplicación.
   «Buscar usuario», que abre un diálogo como el de «Autorizar a alguien» con la caja para buscar y los
   filtros: la lista cambia mientras se escribe, «Limpiar» saca todo y el botón principal dice cuántas
   personas se ven (un punto en «Buscar usuario» dice que hay algo puesto); las cuentas, en tres
-  tarjetas con su ícono de color; abajo, «Se perdió un celular» como botón secundario neutro (no
-  es un aviso: sin rojo) al lado de «Autorizar a alguien». La tarjeta
+  tarjetas con su ícono de color; arriba de la lista, «Se perdió un celular» como una fila de una
+  línea, que se distingue de las personas y se ve que se toca (R5.7; no es un aviso: sin rojo). La tarjeta
   tiene arriba «‹ Usuarios», las iniciales a la izquierda del nombre y del correo, y tres botones: «Cortar sesión» (Cerrar todas), «Quitar huella» (con un
   solo celular lo quita; con más, lleva a la lista) y «Cambiar rol» («Pronto» hasta la etapa b); las
   sesiones en una sola tarjeta con «Ver historial» («Pronto»); abajo, tres renglones que llevan a cada
@@ -561,8 +561,10 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   cambió fueron los permisos de un rol que tiene. A los 5 segundos va a su primera opción. Lo que se
   estaba escribiendo en otra pantalla vive en su estado y no se toca.
 - **«Sin permiso»** (R7.7, maqueta aprobada `app-no-permission/variant-1-door`): es del marco
-  (`modules/frame/screens/NoPermission`), porque vale para cualquier opción. Pide
-  `/api/permissions/:id/holders` y arma «Copiar el pedido» en el portapapeles.
+  (`modules/frame/screens/NoPermission`), porque vale para cualquier opción. A la vista, qué falta,
+  «Ir a <primera opción>» y «Copiar el pedido», que arma el texto en el portapapeles; para qué sirve
+  el permiso, los roles que lo tienen y quiénes son, quién lo da y los roles propios van en un
+  desplegable, cerrado al llegar. Pide `/api/permissions/:id/holders`.
 - **La pestaña Roles** (maqueta final `users-roles/final/`, aprobada): `modules/users/roles/`, que se
   baja recién al abrirla, con `screens/` (lo de abajo), `draft.ts`, `search.ts`, `actions.ts`,
   `paths.ts` (las direcciones y quiénes tienen cada rol) y `texts.ts`. Los roles de una persona
@@ -572,13 +574,15 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   se puede recargar. Sin «Administrar roles» la pestaña no está, y si se pierde usándola se cierra
   como cualquier pantalla (R7.8). Dos vistas que ocupan la pestaña, nunca a la vez:
   - **La lista** (`RoleList.tsx` y `RoleRow.tsx`, R7.12; `Roles.tsx` elige la vista por la dirección): el buscador, «Nuevo rol» y una tarjeta por rol (`RoleRow.tsx`)
-    con su ícono, nombre, descripción, cuántos permisos, cuántas personas y sus iniciales (en el
+    con su ícono, nombre, descripción (en la computadora, la larga; en el celular, la corta, con la
+    larga plegada debajo, que se abre al tocarla: R7.3), cuántos permisos, cuántas personas y sus iniciales (en el
     celular, los dos números en recuadros y como mucho dos círculos). Sin coincidencias, «Crear el rol
     «…»» abre uno nuevo con lo escrito como nombre.
   - **El rol** (`RoleScreen.tsx`, R7.13): el camino «Roles › …», el título, los botones y, debajo,
     `RoleInfo.tsx` (paso 1, con «n/200»), `RolePermissions.tsx` (paso 2: un grupo plegable por parte,
-    con su ícono y «n de m»; al abrir, solo el primero desplegado; cada permiso con su ícono y, en la
-    computadora, su explicación; lo incluido con candado), `RoleHolders.tsx` (paso 3: quienes lo
+    con su ícono y «n de m»; al abrir, solo el primero desplegado; cada permiso con su ícono, su
+    explicación, que se ve solo con su grupo abierto, y su ayuda «?», en la computadora y en el celular
+    (R7.1); lo incluido con candado), `RoleHolders.tsx` (paso 3: quienes lo
     tienen, lo dado y lo sacado marcado hasta guardar con «Deshacer», y «Darle este rol a…»,
     `GivePicker.tsx`, que busca entre las personas activas) y, en la computadora, `RolePreview.tsx`.
     Los botones, en `RoleActions.tsx`; lo que no se pudo guardar, en `Problems.tsx`; «¿Descartar…?»,
@@ -620,8 +624,8 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   - **Sin conexión** (R2.2): la pestaña se ve gris como el resto de Usuarios; un borrador abierto se
     conserva y «Guardar rol» espera la conexión, diciéndolo al lado. Si no se pudieron traer los
     roles, lo dice con «Reintentar».
-  - **Teclado** (constitución II, maqueta): las teclas de la maqueta, que no chocan con las del menú:
-    Alt O nuevo rol, Alt G guardar, Alt U duplicar, Alt B borrar, Alt R «Darle este
+  - **Teclado** (constitución II, maqueta, 00 · R2.8): el menú no usa letras con Alt (00 · R2.13,
+    ADR-019) y la O es del modo en toda la aplicación (00 · R11.2). Alt N nuevo rol, Alt G guardar, Alt U duplicar, Alt B borrar, Alt R «Darle este
     rol a…», Alt L el camino «Roles» y, en «¿Descartar…?», Alt T descartar (Esc es «Seguir
     editando»). En la lista, el cursor arranca en el buscador, / lleva a él, Esc lo vacía y Enter abre
     el primer rol (o crea uno con lo escrito). En el rol, el cursor arranca en el nombre y Enter ahí

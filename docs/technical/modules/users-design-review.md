@@ -1261,7 +1261,7 @@ exportado en `frame/index.ts`).
   - **Sin conexión** (R2.2): la pestaña se pone gris. No dice qué pasa con un borrador abierto; como
     en Usuarios (§ 8), debería quedar como estaba y prenderse sola al volver.
   - **El teclado** (00 · R2): el cursor en el buscador y en el nombre, `/`, la marca con ↑ ↓, Enter
-    sin marca, las teclas Alt O, G, A, U, B, R, L, T; en el celular, el cursor nunca en una caja. § 8
+    sin marca, las teclas Alt N, G, A, U, B, R, L, T; en el celular, el cursor nunca en una caja. § 8
     las lista para Usuarios; § 20 no nombra ninguna.
 - **Qué propongo:** una línea por cada una en § 20 y, para el teclado, «las de la maqueta» con la
   lista, así `pnpm check` (o la prueba de teclas) controla que no chocan con las del menú.

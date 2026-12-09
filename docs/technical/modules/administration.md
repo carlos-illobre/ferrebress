@@ -192,7 +192,7 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
 |---|---|
 | `index.ts` | La opción de Más (ya está en el menú, sin dirección: se le suma) |
 | `api.ts` | Las tres llamadas |
-| `texts.ts` | Los textos, largos en la computadora y cortos en el celular |
+| `texts.ts` | Los textos: el corto a la vista y el largo en su ayuda «?», iguales en la computadora y en el celular (00 · R3.2) |
 | `useAdministration.ts` | Los ajustes, el ajuste elegido, guardar, deshacer, el choque con otro, la confirmación |
 | `preview.ts` | Lo que muestra cada opción antes de tocarla (el día de mostrador, el calendario del vínculo): cuentas puras, sin pedidos |
 | `screens/Administration/` | La lista, el panel del ajuste elegido y la confirmación, con su CSS |

@@ -219,7 +219,7 @@ vaciar su `tmp/` al arrancar, la imagen de prueba al arrancar, el grupo de proce
 `platform/workers/` (las listas lo usan desde ahí), `sniff.ts`, `job.ts`, `process.ts` e `images.ts`, el
 camino de subida con parámetros en `http.ts`, el bloque de Caddy, los tres ajustes de 06 · R12, la
 auditoría, `noPhoto` en el índice y en la clave de la búsqueda guardada, el filtro espejado
-`catalog.noPhoto`, `catalog.enlarged`, Alt + O y Alt + F: están como dice el diseño. Las diferencias son
+`catalog.noPhoto`, `catalog.enlarged`, «Foto» en «Otras cosas» y Alt + F: están como dice el diseño. Las diferencias son
 las de 3 (cambios hechos en el paso 6), 4 y 19.
 
 ## 5. Seguridad
@@ -396,7 +396,7 @@ No hay maqueta (los pasos 2 y 2b están en pausa): se compara con `screens.md` y
   solo `url | undefined`), y el texto o la marca de «no llegó» (10).
 - `Photo.tsx:72-91`: la etiqueta de la cámara viene del modelo (`actions.camera`), pero las de la
   galería y del archivo las elige la vista (`texts.gallery`, `texts.chooseFile`), y la vista decide cuál
-  es el «primero» al que lleva Alt + O (`first`) y cuál abre la cámara (`capture`). **El modelo
+  es el «primero» al que lleva «Foto» (`first`) y cuál abre la cámara (`capture`). **El modelo
   debería exponer** una lista de acciones `{ label, camera, keyTarget }` y la vista dibujarlas.
 - `Photo.tsx:41` (`view.place.to === 'photo'`): compara el lugar como ya hacen `Barcode.tsx:46` y
   `Margin.tsx:41`; es la costumbre del módulo. Mejor `view.focusTo('photo')` o un número por lugar.
@@ -413,7 +413,7 @@ No hay maqueta (los pasos 2 y 2b están en pausa): se compara con `screens.md` y
 - **E63** (`photo.test.ts:159`): se llama «403 sin leer el cuerpo», pero manda el cuerpo entero con
   `upload`, no con `held()` como la de E67: pasaría igual si se leyera. Tampoco mira que quede el
   rechazo en Quién hizo qué (R4.2).
-- **E70** (`photo-ways.test.tsx:89`): Alt + O lleva al botón; que «Enter» abra la elección lo prueba
+- **E70** (`photo-ways.test.tsx:89`): «Foto», en «Otras cosas» de la ficha, lleva al botón; que «Enter» abra la elección lo prueba
   aparte el clic (`photo-sheet.test.tsx`, «el botón abre la caja»). En jsdom Enter no aprieta un botón,
   así que se acepta, pero la prueba de E70 debería decirlo.
 - **E57 en la aplicación:** el diseño, § 11, pide «la ficha con "Deshacer", y pasados los 5 s, sin cómo
@@ -451,7 +451,7 @@ No hay maqueta (los pasos 2 y 2b están en pausa): se compara con `screens.md` y
   no son ajustes.
 - **13:** guardar una foto y la limpieza van de a uno.
 - **14:** el modelo dice si la ficha recibe lo arrastrado (`acceptsDrop`), los botones de la foto (una
-  lista con su texto, si abren la cámara y cuál es el de Alt + O) y la foto entera abierta, con su
+  lista con su texto, si abren la cámara y cuál es al que lleva «Foto») y la foto entera abierta, con su
   texto.
 - **15:** las cabeceras dicen lo de ahora.
 - **16:** lo de la foto está en `modules/catalog/photos/`; `NumberParts` y `NumberField`, en

@@ -142,7 +142,7 @@ pantallas con los modelos del módulo.
 | `api.ts` | Las llamadas al servidor del módulo, una sola vez |
 | `state.ts` | La máquina de estados del proceso (la venta en curso, el ingreso): acciones con nombre y un reductor puro |
 | `rules.ts` | Las reglas puras de la aplicación, si las hay |
-| `texts.ts` | Los textos en castellano, con su forma larga y corta |
+| `texts.ts` | Los textos en castellano, con su forma corta, la que se ve, y la larga, la de su ayuda «?», iguales en la computadora y en el celular (00 · R3.1, R3.2) |
 | `shortcuts/<screen>.ts` | Los atajos de una pantalla: sus comandos sobre el modelo, sin teclas (las pone `keyboard/shortcuts/keymap.ts`) |
 | `use<Screen>.ts` | El modelo de una pantalla: los datos listos para mostrar y las acciones con nombre. Todo el estado y los efectos de la pantalla están acá |
 
@@ -158,7 +158,12 @@ Una vista usa solo los tokens de sus `styles/` y las piezas de sus `ui/`. **El m
 (00 · R11) son el mismo juego de variables de color con un valor por modo: las piezas y las pantallas
 usan solo la variable, y el modo lo pone una marca en la raíz del documento, fijada antes de dibujar
 para que no parpadee al abrir. La elección se guarda en el dispositivo (`localStorage`, sin persona,
-sin servidor y sin espejo); sin elección, manda `prefers-color-scheme`. Lo que cualquier vista
+sin servidor y sin espejo); sin elección, manda `prefers-color-scheme`. El sol y la luna pasa de un
+modo al otro, y en la computadora también Alt O, desde cualquier pantalla y desde la entrada: es un
+atajo del contexto `app` del mapa de teclas (ADR-019), que ninguna pantalla puede usar para otra cosa
+(00 · R2.8, R11.2). Volver a seguir al sistema es borrar la elección, y lo hace solo «Volver a como
+viene» de Configuración (04 · R1.11, 00 · R11.7). Lo impreso sale siempre en claro: con `@media print`
+valen los valores del modo claro, esté como esté la marca (00 · R11.8). Lo que cualquier vista
 tiene que cumplir (el teclado, lo privado, los avisos, los textos, la accesibilidad) está en
 `platform/view/` (ADR-019, «El contrato de la vista»). Cada módulo se baja recién cuando se abre
 (`platform/lazy.ts`). Lo que repiten varios modelos está una sola vez en `platform/`: si la pantalla

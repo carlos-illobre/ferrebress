@@ -366,7 +366,7 @@ Comparé las capturas de referencia con las de la maqueta (`screenshot.png`, `sc
 4. **Las tiras del celular.** **Mejora.**
    - La maqueta usa nombres cortos: «Márgenes», «Hora», «Sesión 60 min». El código usa los largos
      («Márgenes rápidos», «Zona horaria») y separa «Sin uso» y «Tope de la sesión».
-   - La regla de textos cortos en el celular (00 · R1.5) pide la versión corta.
+   - La regla de textos cortos, en el celular y en la computadora (00 · R3.2), pide la versión corta.
 5. **El panel de los márgenes no muestra «Vende a $ X»** ni «Con qué se calcula». **Mejora.**
    - Es lo que la maqueta muestra debajo de cada tecla y abajo del panel.
    - La revisión del diseño (4.2) proponía armarlo con `src/shared/pricing/`. Sin catálogo puede ir con el

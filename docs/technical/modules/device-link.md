@@ -1143,14 +1143,14 @@ abre desde la luz del menú (00 · R4.1), y la pastilla del celular, en un rengl
 |---|---|---|
 | `screens/Indicator/` | En la computadora, dentro de la tarjeta de la conexión (`link-box`), que se abre desde la luz al pie del lateral; en el celular, debajo del título, en el lugar de la luz | El punto y el texto del estado (§ 8.1); Alt L abre el detalle. En la computadora, en el menú queda solo la luz: la tarjeta, con el estado de la luz, el indicador y el medidor, se abre al tocarla o sola mientras la conexión tiene algo pendiente o el vínculo se cayó (R4.6); en el celular, la luz aparece al lado solo sin conexión. Viene en el arranque (unos 2 KB) |
 | `screens/Detail/` | Flota al lado del lateral; en el celular, una hoja | La frase del estado (o «No se pudo»), la ruta con la latencia, la tira, los datos y los botones de R4.2 (Alt D, R, P, V, X, C). La tira del día marca como mucho cuatro horas y ninguna en el último sexto, donde va «Ahora» |
-| `screens/Code/` | Solo la computadora | El QR de `/pair#…`; Alt O vuelve. Dibuja con `platform/camera/qr-draw.ts`. Al leerse, el tilde y, después, el detalle se cierra (pedido de Carlos) |
+| `screens/Code/` | Solo la computadora | El QR de `/pair#…`; Alt R vuelve, como en el manual (la O es del modo en toda la aplicación, 00 · R11.2). Dibuja con `platform/camera/qr-draw.ts`. Al leerse, el tilde y, después, el detalle se cierra (pedido de Carlos) |
 | `screens/Read/` | Solo el celular | La cámara para leer el código, «Este celular está vinculado a Chrome en Windows. ¿Reemplazar?» (R1.4) y los avisos: «Este código es de otra cuenta», «Este código venció», «Para vincular hace falta internet…» (E36), «No se pudo vincular. Probá de nuevo en un momento» (un error que no es ninguno de esos) |
 | `screens/Confirm/` | Diálogo en la computadora, hoja en el celular | Desvincular (Alt C, Alt X) |
 | Las tostadas | Los dos | Las de la maqueta («Vinculados: fuiste a la pantalla de la compu», «Desconectados…», «Ahora van directo por el Wi-Fi»), en `screens/Detail/Over.tsx`, y la de R1.5, en `replaced.ts` |
 | La cámara | Solo el celular | Común: el lector y el dibujo del QR en `platform/camera/` y la pantalla en `ui/camera/Camera.tsx`; la entrada y el vínculo le pasan sus textos y qué código les sirve |
 
-- El indicador se enchufa en el marco por la composición de la vista (`views/basic/index.tsx`); quitarlo es quitar esa línea. Los textos, largos y
-  cortos, en `device-link/texts.ts`.
+- El indicador se enchufa en el marco por la composición de la vista (`views/basic/index.tsx`); quitarlo es quitar esa línea. Los textos, en
+  `device-link/texts.ts`: el corto a la vista y el largo en su «?», iguales en los dos (00 · R3.2).
 - **La tira** (R4.4): tramos `[desde, hasta, grupo]` en `localStorage`, con la clave
   `device-link.strip.<hash corto de la persona>`, así otra persona en la misma computadora no ve ni suma
   los tramos de la anterior. Menos de 1 KB, del día del negocio según la hora del servidor (00 · R8.4).
@@ -1177,9 +1177,14 @@ abre desde la luz del menú (00 · R4.1), y la pastilla del celular, en un rengl
 - **El vínculo caído abre la tarjeta** (R4.6, E70): `link` le da además al marco una marca, `wantsCard`.
   Se prende cuando la máquina (§ 8.1) pasa a «Desconectado» o «Esperando al celular» y en esta sesión ya
   estuvo en «Directo» o «Por el servidor» (un recuerdo en memoria, que empieza en falso al entrar), y se
-  apaga al volver a uno de esos dos. El marco abre la tarjeta si la pide el vínculo o la conexión tiene
-  algo pendiente, y la cierra cuando ninguno la pide. No consulta nada: sale de los cambios de estado
-  que ya tiene la máquina. En el celular, `PhoneLight`, debajo del
+  apaga al volver a uno de esos dos. No se prende si el paso a «Desconectado» lo pidió «Desconectar»
+  tocado en esta computadora: quien lo tocó ya lo sabe (R4.6, E71); tocado en el celular, sí. El marco
+  abre la tarjeta si la pide el vínculo o la conexión tiene algo pendiente, y la cierra cuando ninguno
+  la pide. **Cerrada a mano** mientras alguno la sigue pidiendo, el marco recuerda en memoria el estado
+  con que se cerró (el de la luz y el del vínculo) y no la vuelve a abrir sola hasta que uno de los
+  dos cambie; con el estado nuevo, la abre si también la pide (00 · R4.1, E80). Sumar algo por enviar
+  sin cambiar de estado no la abre. No consulta nada: sale de los cambios de estado que ya tiene la
+  máquina. En el celular, `PhoneLight`, debajo del
   título de cada pantalla, le pasa al indicador la luz de conexión: el indicador la pone a su lado sin
   conexión, o en su lugar si no tiene nada que mostrar (00 · R4.1). Mientras el vínculo se baja, el
   indicador muestra lo que dijo `/api/start`, así no aparece de golpe.

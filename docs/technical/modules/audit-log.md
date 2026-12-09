@@ -544,8 +544,8 @@ Las piezas, sobre la maqueta final `mockups/users-who-did-what/final/`:
   el selector), `page`, `filter`, `select` y las de la cinta.
 - **Los íconos** del catálogo se copian de Lucide 0.460 a `audit-log-shapes.tsx`, que se baja con la
   pantalla (`addShapes`). La prueba del catálogo mira que cada ícono esté ahí.
-- **Los textos** de la pantalla, en `texts.ts`, largos en la computadora y cortos en el celular
-  (00 · R1.5).
+- **Los textos** de la pantalla, en `texts.ts`: el corto a la vista y el largo en su ayuda «?», iguales
+  en la computadora y en el celular (00 · R3.2).
 
 ### 8.1. El medidor (`platform/meter.ts`)
 

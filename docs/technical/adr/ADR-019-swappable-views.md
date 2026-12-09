@@ -81,15 +81,18 @@ navegación. Las dos trabajan sobre los modelos, no sobre el HTML, y ninguna sab
   tocar la pantalla ni su lógica. Un comando sin tecla en el mapa no se puede usar con el teclado;
   una tecla del mapa cuyo comando no existe es un error.
 - **Una tecla vale en el contexto de su pantalla:** la misma combinación puede hacer cosas
-  distintas en pantallas distintas. Lo que valga en toda la aplicación lleva el contexto `app`.
+  distintas en pantallas distintas. Lo que valga en toda la aplicación lleva el contexto `app`
+  (Alt + . para «Otras cosas», Alt O para el modo claro u oscuro: 00 · R2.8, R11.2).
   `pnpm check` controla que dentro de un contexto, y entre un contexto y `app`, ninguna combinación
   se repita, y que no se use una que reserva el navegador (Ctrl+T, Ctrl+W, F5…).
 - **El menú no usa el mapa:** sus teclas son de la navegación (00 · R2.13). Alt 0 lleva la marca al
   menú y ahí cada opción se elige con su letra sola. Así las pantallas tienen todas las letras con
   Alt para sus botones, sin que el menú les quite ninguna. La letra de cada opción es un dato del
   menú; la vista la pone con `data-key` en una región con `data-letters`.
-- **Lo que se ve:** qué atajo tiene cada acción, para mostrarlo con Alt (00 · R2.9), lo da
-  `useShortcutHints(<pantalla>)`; sin la capa, devuelve nada.
+- **Lo que se ve:** qué atajo tiene cada acción, para mostrarlo sobre su botón mientras Alt está
+  apretado y en la ayuda (00 · R2.9), lo da `useShortcutHints(<pantalla>)`; sin la capa, devuelve
+  nada. No hay una fila fija de teclas al pie de la pantalla ni de las listas, y las ayudas «?» no
+  llevan letra (00 · R2.8).
 
 **La capa de la navegación** (`src/app/keyboard/navigation/`):
 
@@ -148,7 +151,9 @@ eso dependen reglas que no son gráficas.
 3. **Los avisos:** la lógica los pide con `notify(…)`; la vista los dibuja con lo que lee de
    `useNotices()`.
 4. **Los textos** salen de los `texts.ts` de los módulos (con su forma larga y corta); la vista no
-   escribe textos propios, salvo los que son solo de su aspecto.
+   escribe textos propios, salvo los que son solo de su aspecto. A la vista va la corta, en la
+   computadora y en el celular; la larga, si la hay, en la ayuda «?» o el desplegable que va al lado,
+   y dice lo mismo en los dos. Ni la vista ni la lógica eligen un texto por el ancho (00 · R3.2).
 5. **Accesibilidad:** cada control tiene su rol y su nombre accesible, que son los textos. Es lo que
    usan las pruebas de la vista.
 

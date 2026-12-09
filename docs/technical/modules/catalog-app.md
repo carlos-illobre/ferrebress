@@ -87,7 +87,7 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
 | `product/changes.ts` | Los tres cambios (margen, unidad e IVA) y lo que se dice si no se guardan |
 | `product/lines.ts` | Lo que muestra la ficha: el precio o por qué no tiene, los márgenes rápidos con su precio, «Así se calcula», la unidad y el IVA con sus opciones, la baja |
 | `shortcuts/` | Los atajos de `catalog-products` |
-| `texts.ts` | Los textos, largos en la computadora y cortos en el celular |
+| `texts.ts` | Los textos: el corto a la vista y el largo en su ayuda «?», iguales en la computadora y en el celular (00 · R3.2) |
 | `model.ts` | Lo que usan las vistas (ADR-019) |
 
 - **Arriba:** «30 productos · 4 sin precio» son los de todo el catálogo, o de la marca elegida, aunque

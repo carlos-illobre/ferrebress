@@ -144,7 +144,7 @@ after }`, con `null` como «Sin código» (R5.1, E50). Lo leído con la cámara 
 | `pages.ts` | `openProduct` no navega con un identificador que no es un UUID: se pega a la dirección |
 | `products/use-products.ts` | La marca de lo leído, la página recién llegada de lo pedido ahora y `useReconnect` |
 | `products/assign.ts` | Nuevo, sin tecnología: qué pasa con un código según `byCode` (abrir la ficha, la lista o el aviso), el texto del aviso y el esquema del modo de cargarlo |
-| `texts.ts` | Los textos nuevos, largos y cortos |
+| `texts.ts` | Los textos nuevos: el corto a la vista y el largo en su «?» (00 · R3.2) |
 | `shortcuts/` | Alt + E y Alt + K |
 | `scanner/` | Nuevo, la parte del catálogo del lector: sus lugares (la búsqueda y la caja del código de un producto). Se piden con `scanner.open` de la plataforma |
 
@@ -289,7 +289,7 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 - **La hoja es del marco, no del vínculo:** sus textos (`frame/scanner/texts.ts`; cómo dar permiso a
   la cámara según el navegador es de la cámara, `platform/camera/permission.ts`) y su modelo
   (`frame/scanner/use-scanner.ts`) están en el módulo del marco, que es el núcleo. El modelo arma `scannerView` con lo tipeado, lo que dice cada
-  estado, el título de la pregunta, el tope de la caja y los textos de la cámara (largos o cortos), y
+  estado, el título de la pregunta, el tope de la caja y los textos de la cámara (los cortos y, en su «?», los largos), y
   qué pasa cuando la cámara se apaga sola. Sin el vínculo, la aplicación compila y el lector es la
   caja y la cámara de este dispositivo (ADR-020).
 - **Lo leído o tipeado se comprueba igual:** de 1 a 64 caracteres imprimibles, sin los espacios de

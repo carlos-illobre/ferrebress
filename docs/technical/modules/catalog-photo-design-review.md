@@ -51,7 +51,7 @@ Lo que no pude comprobar está dicho en su punto.
 | 28 | Escala y copias: el volumen local, `pathOf` y el plan de copias | Mejora |
 | 29 | Los 20 MB y los tamaños: ¿números del negocio (XIII)? | Mejora: pregunta para Carlos |
 | 30 | Nombres: `photo` frente a `productPhoto` del glosario; «Foto» ya es `snapshot` | Mejora |
-| 31 | Lo que no pude comprobar: Alt + O y la cámara de Android que recarga la página | Para mirar |
+| 31 | Lo que no pude comprobar: cómo se llega a la foto con el teclado y la cámara de Android que recarga la página | Para mirar |
 
 ### Consultas de cada pedido
 
@@ -469,9 +469,9 @@ que la fila nueva lo aclare, porque en el código del espejo «foto» no es una 
 
 ### 31. Para mirar
 
-- **Alt + O:** `keyboard/shortcuts/keymap.ts` ya lo usa en otras pantallas (`manual.back`,
-  `device-settings.reset`, `users-roles.newRole`, `link-code.back`). No comprobé si alguna de esas puede
-  estar abierta a la vez que la ficha (el manual encima del catálogo, por ejemplo).
+- **Llegar a la foto con el teclado:** es «Foto», en «Otras cosas» de la ficha (R8.11), sin letra fija
+  con Alt: Alt O es del modo en toda la aplicación (00 · R11.2). No comprobé que la letra sola de «Foto»
+  no se repita con las demás opciones de ese menú (00 · R2.15).
 - **La cámara de Android:** con `capture`, el navegador abre la cámara como otra aplicación; en un
   celular con poca memoria Android puede cerrar la pestaña y, al volver, la página se recarga y la foto
   se pierde. No lo pude probar: vale mirarlo en el celular del local antes de cerrar el módulo.

@@ -214,7 +214,7 @@ entra en el tope de 7 MB). Sin nada del catálogo.
 | Archivo | Qué cambia |
 |---|---|
 | `api.ts`, `schemas.ts` | Las dos rutas de cambio, la foto en el renglón y en la ficha (huellas de 64 letras hexadecimales: otra cosa no entra), `noPhoto` y `discontinuedNoPhoto` en la página |
-| `photos/photo.ts` | Nuevo, sin tecnología: qué se ofrece según el permiso, el dispositivo y si tiene foto: la lista de botones que abren la elección, cada uno con su texto, si abre la cámara y si es al que lleva Alt + O («Sacar la foto» o «Sacar otra foto» y «Elegir de la galería» en el celular; «Elegir un archivo» en la computadora, que dice que se puede arrastrar o pegar), y «Quitar la foto»; el control antes de subir (tipo y tamaño de 06 · R12.1, con los textos de R8.4); el `type` que se manda; el texto de cada error; lo que dice mientras sube («Subiendo la foto… 40 %») |
+| `photos/photo.ts` | Nuevo, sin tecnología: qué se ofrece según el permiso, el dispositivo y si tiene foto: la lista de botones que abren la elección, cada uno con su texto, si abre la cámara y si es al que lleva «Foto» («Sacar la foto» o «Sacar otra foto» y «Elegir de la galería» en el celular; «Elegir un archivo» en la computadora, que dice que se puede arrastrar o pegar), y «Quitar la foto»; el control antes de subir (tipo y tamaño de 06 · R12.1, con los textos de R8.4); el `type` que se manda; el texto de cada error; lo que dice mientras sube («Subiendo la foto… 40 %») |
 | `photos/uploads.ts` | Nuevo: las subidas en curso, fuera de la ficha (un `createStore` del módulo), así una subida sigue aunque la ficha se cierre (en el celular, volver a la lista la desmonta). Una a la vez (R8.8). Al terminar, el renglón que vuelve pone al día ese producto; el aviso con «Deshacer» o el error dicen el nombre del producto si ya no es el que se ve («Le pusiste la foto a Martillo», E66). «Quitar la foto» y «Deshacer» (`choose`, con `saveChoice`) también viven acá, para que deshacer ande aunque la ficha de ese producto ya no esté. Lo que no se guardó queda dicho para ese producto hasta la próxima foto o hasta que se elige otro producto, como los otros avisos de la ficha |
 | `photos/use-photo.ts` | Nuevo: elegir, arrastrar o pegar → `uploads.ts`; si la ficha recibe lo arrastrado (en la computadora); mirar el avance del producto que se ve; «Quitar la foto» → `uploads.ts`. Con choque, «Lo cambió otra persona recién», sin valor que decir, con la foto nueva a la vista (R1.5, E67) |
 | `photos/use-photo-of.ts` | Nuevo: junta en la ficha la foto, pegar, la foto entera (la foto y su texto, o nada si no está abierta) y lo que vuelve de una subida (a la ficha si es el producto que se ve; si no, a la lista). La grande se pide recién cuando la ficha se queda quieta 150 ms (`useSettled`), como el resto de la ficha |
@@ -224,7 +224,7 @@ entra en el tope de 7 MB). Sin nada del catálogo.
 | `products/lines.ts` | La miniatura de cada renglón (su huella), o el lugar vacío |
 | `products/use-products.ts`, `pages.ts` | El filtro «Sin foto», espejado como `catalog.noPhoto` (`useMirrored`, un `boolean`), aparte de `catalog.show`, porque va con todos; en la clave de la búsqueda; la cuenta de arriba (`texts.ts`: «· 12 sin foto»; con «Dados de baja», «12 dados de baja · 5 sin foto») |
 | `photos/use-enlarged.ts` | Nuevo: la foto a pantalla completa, espejada como `catalog.enlarged` (lo abierto encima se espeja, 03 · R6.2); Esc o «atrás» (`back-step.ts`) la cierra; elegir otro producto, también. El paso de «atrás» recuerda la dirección en que se abrió: si al cerrarse ya se fue a otro producto, no vuelve atrás (si no, volvería al de antes) |
-| `shortcuts/products.ts`, `keymap.ts` | Alt + O lleva al botón de la foto (R8.11). Alt + O ya lo usan otras pantallas (el manual, Configuración, Roles, el código del vínculo): el mapa de atajos controla que no haya dos en la misma pantalla, y si el manual puede estar abierto encima del catálogo, se mira ahí |
+| `shortcuts/products.ts` | «Foto», en «Otras cosas» de la ficha (Alt + . y su letra sola, 00 · R2.14, R2.15), lleva al botón de la foto (R8.11). No tiene letra fija con Alt: la O es del modo en toda la aplicación (00 · R11.2) |
 
 - **Lo que se espeja:** el filtro, la foto agrandada y el último producto cambiado desde este
   dispositivo (`catalog.changed`, el renglón que devolvió el servidor): el otro lo pone al día en su
@@ -251,7 +251,8 @@ entra en el tope de 7 MB). Sin nada del catálogo.
 
 ## 6. El teclado
 
-`keymap.ts` suma Alt + O («Ir a la foto») y, en Administración, Alt + F (el panel de las fotos).
+«Otras cosas» de la ficha suma «Foto» («Ir a la foto», con su letra sola, 00 · R2.15) y «Quitar la foto», si
+tiene una; `keymap.ts` suma, en Administración, Alt + F (el panel de las fotos).
 Enter sobre el botón lo aprieta, como cualquier botón.
 Ctrl + V no es un atajo: es el `paste` del navegador, que llega igual con el cursor en la búsqueda.
 
@@ -366,7 +367,7 @@ Se miden con `pnpm perf`.
 | E67 | La ruta con un `before` viejo: `409` antes de leer el cuerpo, y en la transacción si cambió mientras se achicaba |
 | E68 | El modelo con dos espejos conectados (como las pruebas del espejo): el cambio en uno se ve en el otro, que pide la imagen; un renglón que llega con una versión que no es más nueva no pisa el que se ve. En el servidor, la versión sube con la foto, con «Deshacer» y con una lista aplicada, que deja la foto como estaba (R8.1) |
 | E69 | La auditoría de las tres acciones, con las huellas guardadas y sin mostrarlas; su texto |
-| E70 | Alt + O; la foto agrandada con Esc, con «atrás» y espejada (Enter sobre la foto es apretar su botón: lo cubre tocarla) |
+| E70 | «Foto» en «Otras cosas» de la ficha; la foto agrandada con Esc, con «atrás» y espejada (Enter sobre la foto es apretar su botón: lo cubre tocarla) |
 | R8.10 | La ruta cambia la foto de un dado de baja |
 | Seguridad | Subir como foto de B los bytes exactos de la grande y de la miniatura de A: las de A siguen; el temporal no queda en el disco, y al arrancar se vacía; la foto de antes de un producto viejo sigue para «Deshacer» con la limpieza corriendo enseguida; el proceso arranca sin variables de entorno; una SVG, una TIFF, una GIF y una AVIF con los primeros bytes de una PNG: `photo-unreadable` sin pasar por su lector; una imagen de 60.000 × 60.000 no se abre; el proceso que tarda o se pasa de memoria se termina y el siguiente anda; con la cola llena, `503` sin leer el cuerpo; una segunda subida a la vez de la misma persona, `429`; una recepción que gotea se corta a los 180 s; una ruta JSON del catálogo sigue con el tope de 64 KB; una huella que no es hexadecimal o que no está (`404`, `photo-gone`); `choose` con una miniatura, `photo-gone`; lo servido es WebP con `nosniff` y `same-origin` aunque lo subido fuera PNG; una foto que usa otro producto no se borra; `products.photo-rejected` una vez por ventana |
 | R8.9 | Sin conexión, las acciones apagadas y la foto que ya se vio sigue a la vista; una que no llegó se vuelve a pedir al volver la conexión |

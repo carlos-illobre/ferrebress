@@ -51,7 +51,7 @@ los capítulos): el formato lo cumple, pero las capturas de referencia lo rompen
     `useBackStep`. Sin esa marca, la limpieza de `useBackStep` no hace `history.back()`, queda una
     entrada de más, y el `history.back()` de «Volver» cae en otra entrada del manual en vez de
     salir.
-  - El diseño tampoco dice qué hace «Volver» con una hoja abierta. Alt O con «Todos los pasos»
+  - El diseño tampoco dice qué hace «Volver» con una hoja abierta. Alt R con «Todos los pasos»
     abierto en la computadora, por ejemplo, haría `back()` sobre la entrada de la hoja.
 - **Qué falta:**
   - `navigate(path, { state, replace })` en el router, y que el reemplazo conserve el estado.

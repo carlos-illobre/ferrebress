@@ -331,7 +331,8 @@ buscador y las capturas. Cambiarlo cierra «Todos los pasos» y vuelve al princi
 
 ### El teclado (00 · R2)
 
-Como la maqueta: Alt C Computadora, Alt L Celular, Alt O Volver, Alt V Ver el clip (y «Ver cómo se
+Como la maqueta, salvo «Volver», que lleva la R porque la O es del modo en toda la aplicación
+(00 · R11.2): Alt C Computadora, Alt L Celular, Alt R Volver, Alt V Ver el clip (y «Ver cómo se
 hace», que vuelve a pasarlo), Alt T Todos los pasos, Alt A anterior, Alt S siguiente, Alt 1 a Alt 9
 cada segmento del avance; ← → pasan de paso con el buscador vacío; ↑ ↓ y Enter recorren
 los resultados; `/` lleva al buscador; Esc cierra «Todos los pasos» o borra lo buscado. En la
@@ -344,7 +345,7 @@ escuchen teclas:
   cerrar la capa o mover la marca, salvo con el cursor en una caja con texto.
 - `data-slash` en una caja: `/` lleva el cursor ahí.
 - `data-clear` en una caja: Esc la vacía si tiene texto, antes de cerrar nada.
-- La capa del manual no lleva `data-close` en su raíz: Esc nunca saca del manual; se sale con Alt O.
+- La capa del manual no lleva `data-close` en su raíz: Esc nunca saca del manual; se sale con Alt R.
 
 ## 6. Conexiones
 

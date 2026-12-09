@@ -260,7 +260,8 @@ El `nonce` es el del espejo (`platform/mirror/nonce.ts`), el mismo del lector.
 | `unlinked` | La computadora, sin celular vinculado | Que la foto se saca con el celular, «Vincular el celular» (cierra el pedido y abre el vínculo) y «Cerrar» |
 
 - **La hoja es del marco,** como la del lector: su modelo (`frame/photo-request/use-photo-request.ts`)
-  y sus textos (`frame/photo-request/texts.ts`), largos en la computadora y cortos en el celular. Se
+  y sus textos (`frame/photo-request/texts.ts`), cortos a la vista y con lo que explica en su «?», iguales
+  en los dos (00 · R3.2). Se
   monta una vez, en el marco.
 - **En la computadora no es modal:** una franja sobre la pantalla, que deja usar la ficha y el teclado.
   Es una región del teclado (`data-region`, paquete `keyboard`): Esc con el foco adentro aprieta su
@@ -308,7 +309,8 @@ La vista no decide nada: lo que se ofrece, los textos y el avance salen del mode
 
 ## 7. El teclado
 
-- Alt + O lleva a la foto; Tab, a «Sacar con el celular» (R8.11). Sin atajo propio.
+- «Foto», en «Otras cosas» de la ficha, lleva a la foto; Tab, a «Sacar con el celular» (R8.11). Sin
+  atajo propio.
 - Con la franja de la computadora con el foco, Esc cancela el pedido (`data-region`, § 4).
 
 ## 8. Conexiones y lo que cambia en otros lugares

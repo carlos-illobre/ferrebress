@@ -14,7 +14,7 @@ incorpora.
   la aplicación, la base de datos, la auditoría, las pruebas, `pnpm check` (ADR-016) y el
   despliegue.
 - **Las reglas del capítulo 00 que hacen falta desde el primer día:** el marco y el menú (R1), el
-  teclado (R2), los textos largos y cortos (R3), la luz de conexión y «Sin conexión» (R4), la
+  teclado (R2), los textos cortos con lo que explica en «?» (R3), la luz de conexión y «Sin conexión» (R4), la
   versión nueva (R5), las esperas (R7), «Algo salió mal» (R9) y el marco del ambiente de pruebas
   (R10). Los formatos (R8) llegan cuando haya algo que mostrar; el manual (R6), en el paso 9 de
   este módulo.
@@ -505,12 +505,20 @@ como a quién, nunca como quien lo hizo (diseño de 05, § 2.1).
   la computadora lo muestra, así no pesa en el arranque; se lee con `BarcodeDetector` y, donde
   no existe, con ZXing, que se baja recién al tocar «Escanear». Lee un cuadro cada 250 ms hasta que
   se cierra la cámara; lo que no es una dirección de este origen se descarta y sigue leyendo.
-- **Las pantallas:** la entrada, desde `docs/design/mockups/sign-in/adapted/`, y en el celular la
-  oscura, desde `docs/design/mockups/sign-in-phone-dark/final/` (la elige el dispositivo, no el
-  ancho: `data-device` en la entrada; la computadora con la ventana angosta sigue con la clara; la
-  foto, la letra Google Sans y el botón blanco de Google, con `theme: 'outline'`, son solo de ella).
-  En la oscura, el botón de Google se pide más angosto y se agranda un 20 % con `transform`
-  (Google no lo dibuja de más de 40 px de alto), y los espacios grandes se achican con la altura
+- **Las pantallas:** la entrada es una sola pantalla que se adapta al ancho (01 · R7.1). Lo que
+  ofrece lo elige el dispositivo, no el ancho (`data-device` en la entrada): en la computadora se
+  destacan el QR con sus pasos y Google, aunque la ventana sea angosta; en el celular, Google,
+  «Ingresar con huella» y «Escanear código QR». Los textos son cortos: lo que explica cada forma de
+  entrar, el subtítulo y lo que hace Ferrebress van en su «?», y «Ver el manual» va al pie, solo en
+  la computadora (01 · R7.1, R7.2). Sigue el modo, como toda la aplicación, y Alt O lo cambia
+  (00 · R11.2). Su maqueta se rehace en la etapa 2, como las demás pantallas (01 · pantalla 1);
+  mientras tanto vale la aprobada: `docs/design/mockups/sign-in/adapted/` en la computadora y
+  `docs/design/mockups/sign-in-phone-dark/final/` en el celular, con la foto y la letra Google Sans,
+  que son solo de ella.
+- **El botón de Google sigue el modo** (01 · R2.1, E46): `theme: 'outline'` en claro y
+  `theme: 'filled_black'` en oscuro. Lo dibuja Google en su propio marco y no cambia solo: al cambiar
+  el modo, se vuelve a dibujar con el tema nuevo. En el celular, el botón de Google se pide más
+  angosto y se agranda un 20 % con `transform` (Google no lo dibuja de más de 40 px de alto), y los espacios grandes se achican con la altura
   de la pantalla (`--short`), así se ve todo hasta el pie sin correrla. Como el marco, ocupa la
   ventana con su propio borde (`position: fixed`) y mide su alto como contenedor (`cqh`), no con
   `100dvh`: instalada, Android calcula esa altura al abrir con la de la pantalla de bienvenida. «Entrando» en la

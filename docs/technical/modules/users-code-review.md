@@ -749,8 +749,8 @@ Aprobadas «tal cual».
 
 ### 9.3 La pestaña Roles — Conviene
 
-- **Computadora:** los renglones no tienen la barra de segmentos de los permisos ni el aviso «↑ ↓ para
-  recorrer · Enter para abrir»; el ícono de «Cortar sesiones y huellas» es «prohibido» y no la tijera, y
+- **Computadora:** los renglones no tienen la barra de segmentos de los permisos (el aviso «↑ ↓ para
+  recorrer · Enter para abrir» de la maqueta no va: sin fila de teclas al pie, 00 · R2.9); el ícono de «Cortar sesiones y huellas» es «prohibido» y no la tijera, y
   el de «Administrar personas» es el de personas y no el de la persona con engranaje.
 - **Celular:** la maqueta no tiene las dos cuentas (roles y personas) arriba; «Quién puede qué, sumando
   sus roles» se pega con «de 4 personas» («sus rolesde 4 personas»); cada renglón muestra los permisos
@@ -899,10 +899,11 @@ consultas, la auditoría) cumple el diseño y sus pruebas lo comprueban de verda
 ## 4. El diseño
 
 9. **El teclado (diseño § 20, maqueta, 00 · R2.2, R2.6, R2.8).** Frena.
-   - **Alt N «Nuevo rol»** (`RoleList.tsx:45`) choca con «Negocio» (`frame/menu.ts:31`). Los dos
-     están en la misma capa (`Frame.tsx:73`) y `keyboard.ts:143-147` toca el primero que encuentra,
-     que es el del menú lateral. La maqueta usa **Alt O** justamente por eso («no chocan con las del
-     menú (V, C, P, N, …)»). El diseño § 20 también dice Alt N, así que está mal en los dos lados.
+   - **Alt N «Nuevo rol»** (`RoleList.tsx:45`, diseño § 20) choca en el código con «Negocio»
+     (`frame/menu.ts:31`). Los dos están en la misma capa (`Frame.tsx:73`) y `keyboard.ts:143-147` toca
+     el primero que encuentra, que es el del menú lateral. La regla es que el menú no usa letras con
+     Alt (00 · R2.13, ADR-019): el menú tiene que salir de esa capa. La O no sirve, porque es del modo
+     en toda la aplicación (00 · R11.2).
    - **Faltan atajos que pide R2.8 y que la maqueta fija:** Alt A Cancelar, Alt R «Darle este rol
      a…», Alt L el camino «Roles»; «Duplicar» va con D (`RoleActions.tsx:42`) y la maqueta dice U.
    - **La lista no pone el cursor en el buscador** (R2.2), **no tiene `data-slash`** («/» de la
