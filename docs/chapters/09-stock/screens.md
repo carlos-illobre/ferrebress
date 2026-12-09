@@ -36,8 +36,8 @@ La lista de los productos con cuánto hay de cada uno (R3.6).
 
 **Se puede:**
 
-- Abrir un producto: su ficha, en la parte de stock (pantalla 2). En la computadora, la ficha se ve
-  al costado de la lista, que sigue a la vista; en el celular, ocupa la pantalla (R3.6).
+- Abrir un producto: su ficha, en la parte de stock (pantalla 2). En la computadora, su tarjeta de stock
+  se ve al costado de la lista, que sigue a la vista, con un enlace a la ficha completa; en el celular, ocupa la pantalla (R3.6).
 - Elegir varios productos a la vez para ponerles un sector, con «Contar stock» (16).
 
 **Vacía:** sin productos, dice que los productos salen de las listas de precios (08). Con un filtro

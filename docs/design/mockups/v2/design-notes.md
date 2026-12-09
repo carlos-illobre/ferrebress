@@ -217,17 +217,8 @@ Lo que ya resolvió Carlos (la luz y la persona en el marco, las letras de un re
 «Encontrado sin producto» con letra solo cuando se ofrece, «Revisar y cerrar» en el «…» del celular y la
 versión corta de los avisos) ya está en la maqueta y salió de esta lista. Queda:
 
-1. **El número de «Más» cuando lleva la pestaña abierta (00 · R1.11).** La regla dice que «Más» toma el
-   nombre de la abierta, pero no qué pasa con el número de lo escondido. En la versión 2 va al lado,
-   separado por una raya. **Propuesta:** escribirlo así en R1.11, o dejar el número solo en la lista que
-   abre «Más».
-2. **Buscar con una foto solo en el celular (07 §7).** En la computadora no hay cámara, pero con el
-   celular vinculado se podría pedir la foto como en la mercadería. **Propuesta:** que la computadora
-   tenga «Buscar con una foto» cuando hay un celular vinculado (usa la misma pieza que la foto de la
-   mercadería).
-3. **Las pantallas de muestra del marco.** `app-frame`, `app-notices`, `app-no-permission` y
-   `device-link-indicator` no existen en la aplicación: el marco pone todo eso en cada pantalla. Sirven
-   para mirarlo junto. **Propuesta:** dejarlas solo en la maqueta, sin regla.
+Nada: Carlos resolvió también el número de «Más» (00 · R1.11), «Buscar con una foto» en la computadora
+con el celular vinculado (07 · R15.1) y las pantallas de muestra del marco, que quedan solo en la maqueta.
 
 ## Licencias
 

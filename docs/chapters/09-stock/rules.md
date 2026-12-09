@@ -87,8 +87,9 @@ aunque el sistema diga que no hay.
 - **R3.6** **Depósito → Stock** muestra los productos con su descripción, su marca, su código, su
   cantidad con las marcas y su sector, en orden alfabético. Se busca mientras se escribe, con las
   reglas de la búsqueda del catálogo (07 · R3), o escaneando el código (03 · R9). Se baja de a
-  partes. Al abrir un producto, en la computadora su ficha se ve al costado de la lista, sin
-  taparla; en el celular, ocupa la pantalla.
+  partes. Al abrir un producto, en la computadora su tarjeta de stock (lo de la ficha que es del
+  depósito: cantidad, sector, «Hay N», «Sacar N» e historia) se ve al costado de la lista, sin
+  taparla, con un enlace a la ficha completa; en el celular, la ficha ocupa la pantalla.
 - **R3.7** **Los filtros de la lista,** que se combinan entre sí y con lo buscado: «Stock bajo»,
   «Sin contar», «Con apartados» y «Dados de baja con stock» (R9.2). Cada uno dice cuántos productos
   tiene. Se filtra además por sector y por «Sin sector» (16 · R3.4).

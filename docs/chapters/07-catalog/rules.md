@@ -444,7 +444,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 
 - **R15.1** **En el celular, «Buscar con una foto»,** al lado de la caja de búsqueda de Catálogo y de
   la de Vender (10), abre la cámara del teléfono para sacarle una foto a la pieza que trae el
-  cliente. En la computadora no está.
+  cliente. En la computadora está solo con un celular vinculado: la foto se le pide a él, como la de
+  la mercadería que llega (03 · R10; 11 · R7.3), y sin celular vinculado el botón no se ve.
 - **R15.2** **Claude la describe con palabras de ferretería** (qué es, el material, la medida si se
   ve): esas palabras quedan escritas en la caja y se buscan como cualquier búsqueda (R3.1). Se pueden
   corregir tipeando.

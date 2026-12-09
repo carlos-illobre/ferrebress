@@ -241,8 +241,8 @@ quita, el resto sigue andando igual.
 ## 10. Las fotos para la computadora
 
 - **R10.1** **La computadora le pide una foto al celular vinculado, por el espejo (R6),** para la
-  pantalla que la pide: la ficha de un producto (07 · R8.12) y, cuando se escriban, Compras (la
-  factura) y Tickets (la captura). El celular dice «La computadora quiere una foto» y para qué (lo dice
+  pantalla que la pide: la ficha de un producto (07 · R8.12), «Buscar con una foto» en Productos y
+  en Vender (07 · R15.1) y, cuando se escriban, Compras (la factura) y Tickets (la captura). El celular dice «La computadora quiere una foto» y para qué (lo dice
   la pantalla: «de Martillo carpintero»), con «Sacar la foto», «Elegir de la galería» y «Cancelar»; la
   computadora dice «Esperando la foto del celular…», con «Cancelar». No hay un modo aparte ni un código
   que leer para empezar.

@@ -28,7 +28,8 @@ ambiente de pruebas.
 - **R1.11** **En el celular y en la computadora, las pestañas que no entran en el ancho van a un «Más» al
   final de la tira:** se ven las que entran enteras, en el orden de R1.2, y la última posición es «Más», que
   abre la lista de las que faltan, en el mismo orden. Si la pestaña abierta es una de las de «Más»,
-  la tira lo dice en «Más». Si entran todas, no hay «Más». No cambia qué pestañas hay ni su orden:
+  la tira lo dice en «Más»: su nombre y, si las escondidas tienen algo que mirar, su número, separado
+  por una raya fina. Si entran todas, no hay «Más». No cambia qué pestañas hay ni su orden:
   solo dónde se ven.
 - **R1.9** **Un número al lado de una parte o de una opción** dice cuánto hay ahí para mirar, y lo
   define el capítulo de esa opción: las sugerencias pendientes en Duplicados (07 · R11.1), los

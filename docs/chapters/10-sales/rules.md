@@ -163,7 +163,7 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R2.16** **Buscar con una foto** (07 · R15): en el celular, también desde Vender, con un botón al
   lado de la caja de búsqueda, como en Productos (07 · pantalla 7), se le saca una foto a la pieza y
   las palabras con que se la describe van al buscador de la venta. No pide un permiso propio,
-  necesita conexión y nunca frena: siempre se puede tipear. En la computadora no está. Con «Buscar
+  necesita conexión y nunca frena: siempre se puede tipear. En la computadora, solo con un celular vinculado, que saca la foto (07 · R15.1). Con «Buscar
   con una foto» apagado en Administración, o con toda la IA apagada, el botón se ve apagado, dice
   «La IA está apagada» y se busca tipeando (06 · R13.7; 07 · R15.3).
 

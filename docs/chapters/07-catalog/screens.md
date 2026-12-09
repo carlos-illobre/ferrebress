@@ -264,7 +264,7 @@ y Esc vuelve a la ficha.
 ## 7. Buscar con una foto
 
 En el celular, al lado de la caja de búsqueda de Productos y de la de Vender (10), sin permiso propio
-(R15.1, R15.6); en la computadora no está. **Maqueta:** se diseña en la
+(R15.1, R15.6); en la computadora, solo con un celular vinculado, que saca la foto (R15.1). **Maqueta:** se diseña en la
 etapa 2.
 
 **El recorrido:**
