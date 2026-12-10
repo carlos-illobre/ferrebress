@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { navigate, route } from '../../../platform/router.ts';
 import { topScreen } from '../../../platform/screens.ts';
 import { online } from '../../../platform/server/api.ts';
-import { startKeyboard } from '../../../testing/keyboard.ts';
+import { startKeyboard } from '../../../testing/keyboard/start.ts';
 import {
   costsOnly,
   file,

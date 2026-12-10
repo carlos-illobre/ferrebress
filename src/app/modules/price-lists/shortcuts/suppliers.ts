@@ -3,9 +3,17 @@
 // flechas (la navegación).
 import { defineShortcuts } from '@ferrebress/keyboard';
 import type { Suppliers } from '../suppliers/suppliers.ts';
+import { suppliersTexts } from '../suppliers/texts-suppliers.ts';
+import { uploadsTexts } from '../uploads/texts.ts';
 
 export const shortcuts = defineShortcuts<Suppliers>('price-lists-suppliers', {
-  retry: (model) => (model.failed || !model.live) && model.retry(),
-  add: (model) => model.canAdd && !model.adding && model.startAdding(),
-  upload: (model) => model.canUpload && model.pick(),
+  retry: {
+    run: (model) => (model.failed || !model.live) && model.retry(),
+    name: suppliersTexts.retry,
+  },
+  add: {
+    run: (model) => model.canAdd && !model.adding && model.startAdding(),
+    name: suppliersTexts.add,
+  },
+  upload: { run: (model) => model.canUpload && model.pick(), name: uploadsTexts.upload },
 });

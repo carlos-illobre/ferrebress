@@ -3,7 +3,7 @@
 // Los tamaños en que se guarda la foto los fija el sistema: no están acá.
 import { fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { startKeyboard } from '../../testing/keyboard.ts';
+import { startKeyboard } from '../../testing/keyboard/start.ts';
 import { openAdministration, saveOf, seller, tab } from '../../views/basic/administration/kit.tsx';
 
 const field = (name: string) => screen.getByLabelText(name) as HTMLInputElement;

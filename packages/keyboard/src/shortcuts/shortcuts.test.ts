@@ -12,11 +12,12 @@ const press = (code: string, extra: KeyboardEventInit = {}) =>
   );
 
 const role = defineShortcuts<Model>('role', {
-  save: (model) => model.dirty && model.saved.push('role.save') > 0,
-  back: (model) => model.saved.push('role.back') > 0,
+  save: { run: (model) => model.dirty && model.saved.push('role.save') > 0, name: 'Guardar' },
+  back: { run: (model) => model.saved.push('role.back') > 0, name: 'Volver' },
+  scan: { run: (model) => model.saved.push('role.scan') > 0, name: 'Escanear' },
 });
 const discard = defineShortcuts<Model>('role-discard', {
-  discard: (model) => model.saved.push('discard') > 0,
+  discard: { run: (model) => model.saved.push('discard') > 0, name: 'Descartar' },
 });
 
 describe('el motor de los atajos', () => {
@@ -61,5 +62,63 @@ describe('el motor de los atajos', () => {
     stop();
     stop = () => {};
     expect(hints).toEqual({});
+  });
+
+  it('cada acción lleva el nombre de su botón', () => {
+    expect(role.names).toEqual({ save: 'Guardar', back: 'Volver', scan: 'Escanear' });
+  });
+
+  it('E27: una de toda la aplicación vale en cualquier pantalla; si la pantalla tiene ese comando, es el suyo', () => {
+    const model: Model = { saved: [], dirty: false };
+    const done: string[] = [];
+    const app = defineShortcuts('app', {
+      mode: { run: () => done.push('mode'), name: 'Cambia el modo' },
+      scan: { run: () => done.push('app.scan') && false, name: 'Escanear' },
+    });
+    let top = 'role';
+    let hints: ShortcutHints = {};
+    stop = startShortcuts({
+      declared: [role, discard, app],
+      keymap: { 'app.mode': 'Alt+O', 'app.scan': 'Alt+E' },
+      topScreen: () => ({ name: top, model: () => model }),
+      publishHints: (shown) => {
+        hints = shown;
+      },
+    });
+    expect(hints.app).toEqual({ mode: 'O', scan: 'E' });
+    // La E se ve en «Escanear» de la pantalla que lo tiene.
+    expect(hints.role).toEqual({ scan: 'E' });
+    expect(hints['role-discard']).toBeUndefined();
+    expect(press('KeyO', { altKey: true })).toBe(false);
+    expect(press('KeyE', { altKey: true })).toBe(false);
+    top = 'role-discard';
+    // Una pantalla sin «Escanear»: lo de «app», que acá no hace nada, y la tecla sigue de largo.
+    expect(press('KeyE', { altKey: true })).toBe(true);
+    press('KeyO', { altKey: true });
+    expect(model.saved).toEqual(['role.scan']);
+    expect(done).toEqual(['mode', 'app.scan', 'mode']);
+  });
+
+  it('una pantalla con arrows: screen se queda con las flechas, aunque no tengan atajo', () => {
+    const model: Model = { saved: [], dirty: false };
+    const drawing = defineShortcuts<Model>(
+      'drawing',
+      { up: { run: (m) => m.saved.push('up') > 0, name: 'Subir' } },
+      { arrows: 'screen' },
+    );
+    let top = 'drawing';
+    stop = startShortcuts({
+      declared: [drawing, role],
+      keymap: { 'drawing.up': 'Alt+ArrowUp' },
+      topScreen: () => ({ name: top, model: () => model }),
+      publishHints: () => undefined,
+    });
+    const arrow = (key: string, extra: KeyboardEventInit = {}) =>
+      window.dispatchEvent(new KeyboardEvent('keydown', { key, code: key, cancelable: true, ...extra }));
+    expect(arrow('ArrowUp', { altKey: true })).toBe(false);
+    expect(arrow('ArrowDown')).toBe(false);
+    top = 'role';
+    expect(arrow('ArrowDown')).toBe(true);
+    expect(model.saved).toEqual(['up']);
   });
 });

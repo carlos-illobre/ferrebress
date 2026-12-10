@@ -1,7 +1,7 @@
 // Las teclas de Usuarios en la computadora (00 · R2.8; diseño de 02, § 8).
 import { act, fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { startKeyboard } from '../../testing/keyboard.ts';
+import { startKeyboard } from '../../testing/keyboard/start.ts';
 import { keyShown } from '../../views/basic/kit.ts';
 import {
   access,

@@ -3,7 +3,7 @@
 // quitan y se ordenan (también con Alt ↑ ↓).
 import { fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { startKeyboard } from '../../../testing/keyboard.ts';
+import { startKeyboard } from '../../../testing/keyboard/start.ts';
 import { admin, toast } from '../../../views/basic/price-lists/readers-kit.tsx';
 import {
   openSupplier,

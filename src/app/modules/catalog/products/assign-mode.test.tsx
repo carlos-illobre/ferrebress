@@ -8,7 +8,7 @@ import { otherDevice } from '../../../platform/peer/other.ts';
 import { navigate, route } from '../../../platform/router.ts';
 import { scanner, watchScanner } from '../../../platform/scanner/scanner.ts';
 import { held, type Reply } from '../../../testing/fake-server.ts';
-import { keyboardForEachTest } from '../../../testing/keyboard.ts';
+import { keyboardForEachTest } from '../../../testing/keyboard/start.ts';
 import {
   detail,
   id,

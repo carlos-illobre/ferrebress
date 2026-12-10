@@ -1,26 +1,9 @@
-// La capa de los atajos (00 · R2.8 a R2.11, ADR-019): el motor es el paquete @ferrebress/keyboard;
-// acá se le pasan los atajos que declara cada pantalla (modules/<module>/shortcuts/), el mapa de
-// teclas, qué pantalla está arriba y dónde dejar las teclas para que la vista las muestre. La
-// encuentra main.ts sola (ADR-020); borrar esta carpeta y las carpetas shortcuts/ de los módulos la
+// La capa de los atajos (Zócalo 13; ADR-019, ADR-020, ADR-041): anda solo con la puerta del teclado
+// abierta (la persona entrada, con «Atajos de teclado», en la computadora) y, con la puerta cerrada, ni
+// se baja. La encuentra main.ts sola; borrar esta carpeta y las carpetas shortcuts/ de los módulos la
 // saca sin romper nada.
-import { type ScreenShortcuts, startShortcuts } from '@ferrebress/keyboard';
-import { isPhone } from '../../platform/device/device.ts';
-import { topScreen } from '../../platform/screens.ts';
-import { shortcutHints } from '../../platform/view/shortcut-hints.ts';
-import { keymap } from './keymap.ts';
-
-export const declared = Object.values(
-  import.meta.glob<{ shortcuts: ScreenShortcuts }>(
-    ['../../modules/*/shortcuts/*.ts', '!**/*.test.ts'],
-    { eager: true },
-  ),
-).map((file) => file.shortcuts);
+import { keyboardGate } from '../../modules/keyboard-shortcuts/index.ts';
+import { whileOpen } from '../../platform/layers/gated.ts';
 
 export const start = () =>
-  startShortcuts({
-    declared,
-    keymap,
-    topScreen,
-    publishHints: (hints) => shortcutHints.set(hints),
-    touchOnly: isPhone(),
-  });
+  whileOpen(keyboardGate, () => import('./layer.ts').then((layer) => layer.start));

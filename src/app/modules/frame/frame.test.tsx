@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { online } from '../../platform/server/api.ts';
-import { startKeyboard } from '../../testing/keyboard.ts';
+import { startKeyboard } from '../../testing/keyboard/start.ts';
 import { later } from '../../testing/later.ts';
 import { withoutCatalog } from '../../testing/menu.ts';
 import {

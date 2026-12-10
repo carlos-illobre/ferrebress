@@ -2,7 +2,7 @@
 // o el correo, borrar el alta, dar de baja y de alta, y los rechazos del servidor.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { keyboardForEachTest } from '../../testing/keyboard.ts';
+import { keyboardForEachTest } from '../../testing/keyboard/start.ts';
 import { narrowOnly, stubMedia } from '../../testing/media.ts';
 import {
   access,

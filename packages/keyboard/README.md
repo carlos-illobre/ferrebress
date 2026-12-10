@@ -8,10 +8,13 @@ El teclado de una aplicación web, en dos capas independientes (ADR-019 y ADR-02
   propias, como un menú). La lista de marcas está al principio de `navigation/navigation.ts` y
   `navigation/boxes.ts`. Ninguna vista escucha teclas. Con `toMenu` («Alt+0»), esa combinación lleva
   la marca al menú.
-- **Los atajos** (`startShortcuts`): cada pantalla declara sus comandos sobre su modelo
-  (`defineShortcuts`), y un mapa de teclas les pone la combinación. La aplicación le pasa sus
-  comandos, su mapa, qué pantalla está arriba y dónde publicar las teclas para que la vista las
-  muestre.
+- **Los atajos** (`startShortcuts`): cada pantalla declara sus comandos sobre su modelo, cada uno con
+  el nombre de su acción (`defineShortcuts(screen, { command: { run, name } })`), y un mapa de teclas
+  les pone la combinación. La aplicación le pasa sus comandos, su mapa, qué pantalla está arriba y
+  dónde publicar las teclas para que la vista las muestre. La pantalla `app` declara los que valen en
+  toda la aplicación: `app.<comando>` hace el comando de ese nombre de la pantalla de arriba si lo
+  tiene, o si no el de `app`. Una pantalla con `{ arrows: 'screen' }` se queda con las flechas. Los
+  atajos escuchan antes que la navegación, y una tecla que usó un atajo ya no navega.
 
 No sabe nada del negocio ni de la aplicación que lo usa: todo lo que necesita se lo pasan al
 prenderlo.

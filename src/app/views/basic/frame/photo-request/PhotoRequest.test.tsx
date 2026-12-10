@@ -11,7 +11,7 @@ import {
   watchPhotoRequest,
 } from '../../../../platform/photo-request/photo-request.ts';
 import { createStore } from '../../../../platform/store.ts';
-import { startKeyboard } from '../../../../testing/keyboard.ts';
+import { startKeyboard } from '../../../../testing/keyboard/start.ts';
 import { choose, fileBoxes } from './kit.tsx';
 import { PhotoRequest } from './PhotoRequest.tsx';
 

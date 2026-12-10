@@ -2,7 +2,7 @@
 // sola elige; con Alt, las letras son de la pantalla.
 import { act, screen } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { startKeyboard } from '../../testing/keyboard.ts';
+import { startKeyboard } from '../../testing/keyboard/start.ts';
 import { later } from '../../testing/later.ts';
 import {
   alt,

@@ -170,6 +170,15 @@ describe('el teclado de la computadora', () => {
     expect(document.querySelector('.show-keys')).toBeNull();
   });
 
+  it('una tecla que ya usó un atajo no mueve la marca', () => {
+    page('<main data-layer><button id="a" data-mark>A</button></main>');
+    const taken = (event: Event) => event.preventDefault();
+    addEventListener('keydown', taken, true);
+    press('ArrowDown');
+    removeEventListener('keydown', taken, true);
+    expect(markedId()).toBeUndefined();
+  });
+
   it('app-E15: el mouse saca la marca; sin nada marcable las flechas no hacen nada', () => {
     page('<button id="x" data-mark>X</button>');
     press('ArrowDown');

@@ -2,7 +2,7 @@
 // no está y un error cualquiera.
 import { fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { keyboardForEachTest } from '../../testing/keyboard.ts';
+import { keyboardForEachTest } from '../../testing/keyboard/start.ts';
 import {
   access,
   choose,

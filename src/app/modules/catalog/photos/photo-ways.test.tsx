@@ -4,7 +4,7 @@
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { route } from '../../../platform/router.ts';
-import { keyboardForEachTest } from '../../../testing/keyboard.ts';
+import { keyboardForEachTest } from '../../../testing/keyboard/start.ts';
 import {
   changedTo,
   choose,
@@ -87,10 +87,10 @@ describe('pegar, arrastrar, el teclado y verla entera', () => {
   });
 
   // Enter sobre la foto es apretar su botón: lo cubre tocarla.
-  it('catalog-E70: Alt + O lleva al botón de la foto; tocar la foto la abre entera y Esc la cierra', async () => {
+  it('catalog-E70: Alt + F lleva al botón de la foto; tocar la foto la abre entera y Esc la cierra', async () => {
     openPhoto(photo('a', 'b'), { [imagePath('a')]: image });
     await ready();
-    fireEvent.keyDown(search(), { key: 'o', code: 'KeyO', altKey: true });
+    fireEvent.keyDown(search(), { key: 'f', code: 'KeyF', altKey: true });
     expect(document.activeElement).toBe(sheetButton(/Elegir un archivo/));
     act(() => sheetButton('Ver la foto de Martillo carpintero entera').click());
     expect(enlarged()).toBeTruthy();

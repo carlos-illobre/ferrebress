@@ -3,7 +3,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { held } from '../../testing/fake-server.ts';
-import { startKeyboard } from '../../testing/keyboard.ts';
+import { startKeyboard } from '../../testing/keyboard/start.ts';
 import { all, one, openAuditLog, page, rows } from '../../views/basic/audit-log/audit-test-kit.tsx';
 import { keyShown } from '../../views/basic/kit.ts';
 

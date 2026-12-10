@@ -4,7 +4,7 @@ import { act, fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { route } from '../../../platform/router.ts';
 import { online } from '../../../platform/server/api.ts';
-import { startKeyboard } from '../../../testing/keyboard.ts';
+import { startKeyboard } from '../../../testing/keyboard/start.ts';
 import { toast } from '../../../views/basic/price-lists/readers-kit.tsx';
 import {
   listPath,

@@ -3,7 +3,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { online } from '../../../platform/server/api.ts';
-import { startKeyboard } from '../../../testing/keyboard.ts';
+import { startKeyboard } from '../../../testing/keyboard/start.ts';
 import { listPath, openReview, pending } from '../../../views/basic/price-lists/review/kit.tsx';
 
 const applyLabel = /^Aplicar: 4 nuevos, 31 costos, 2 bajas/;

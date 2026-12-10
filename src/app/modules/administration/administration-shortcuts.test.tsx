@@ -1,9 +1,9 @@
 // Administración con los atajos (06 · R1.8, 00 · R2.8): la tecla de cada ajuste, «Reintentar» y la
-// confirmación del redondeo, con las teclas del mapa (keyboard/shortcuts/keymap.ts).
+// confirmación del redondeo, con las teclas del mapa (los keys.ts de cada módulo).
 import { fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { online } from '../../platform/server/api.ts';
-import { startKeyboard } from '../../testing/keyboard.ts';
+import { startKeyboard } from '../../testing/keyboard/start.ts';
 import { openAdministration, saveOf, tab } from '../../views/basic/administration/kit.tsx';
 import { keyShown } from '../../views/basic/kit.ts';
 

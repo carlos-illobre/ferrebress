@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { navigate, route } from '../../../platform/router.ts';
 import { scanner } from '../../../platform/scanner/scanner.ts';
 import { online } from '../../../platform/server/api.ts';
-import { keyboardForEachTest } from '../../../testing/keyboard.ts';
+import { keyboardForEachTest } from '../../../testing/keyboard/start.ts';
 import {
   barcodeShown,
   detail,

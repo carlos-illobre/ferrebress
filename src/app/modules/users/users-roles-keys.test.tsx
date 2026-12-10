@@ -2,7 +2,7 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { navigate, route } from '../../platform/router.ts';
 import { online } from '../../platform/server/api.ts';
-import { startKeyboard } from '../../testing/keyboard.ts';
+import { startKeyboard } from '../../testing/keyboard/start.ts';
 import { keyShown } from '../../views/basic/kit.ts';
 import {
   all,
@@ -30,13 +30,13 @@ describe('la pestaña Roles con el teclado, sin conexión y al salir (02 · R7.1
     vi.unstubAllGlobals();
   });
 
-  it('teclado: el cursor arranca en el buscador; Enter abre el primero; Alt L vuelve; Alt O, un rol nuevo', async () => {
+  it('teclado: el cursor arranca en el buscador; Enter abre el primero; Alt L vuelve; Alt N, un rol nuevo', async () => {
     stop = startKeyboard();
     await openRoles();
     const box = screen.getByRole('searchbox', { name: /Buscá un rol/ });
     expect(document.activeElement).toBe(box);
     expect(box.hasAttribute('data-slash')).toBe(true);
-    expect(keyShown(screen.getByRole('button', { name: /Nuevo rol/ }))).toBe('O');
+    expect(keyShown(screen.getByRole('button', { name: /Nuevo rol/ }))).toBe('N');
     search('encargado');
     fireEvent.keyDown(box, { key: 'a' });
     fireEvent.keyDown(box, { key: 'Enter' });
@@ -45,7 +45,7 @@ describe('la pestaña Roles con el teclado, sin conexión y al salir (02 · R7.1
     alt('L');
     await screen.findByRole('button', { name: /Nuevo rol/ });
     expect(route.get().path).toBe('/users/roles');
-    alt('O');
+    alt('N');
     await screen.findByText('Información del rol');
     expect(route.get().path).toBe('/users/roles/new');
   });

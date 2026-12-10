@@ -3,7 +3,7 @@
 import type { ChapterEntry, Task } from '@ferrebress/shared/contracts/manual';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { startKeyboard } from '../../testing/keyboard.ts';
+import { startKeyboard } from '../../testing/keyboard/start.ts';
 import { keyShown } from '../../views/basic/kit.ts';
 import {
   chapter,

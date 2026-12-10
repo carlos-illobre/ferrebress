@@ -210,6 +210,8 @@ export function startNavigation({
 }: { touchOnly?: boolean; toMenu?: string } = {}): () => void {
   if (touchOnly) return () => {};
   const onKeyDown = (event: KeyboardEvent) => {
+    // Una tecla que ya usó un atajo (o una pantalla que se queda con las flechas) no navega.
+    if (event.defaultPrevented) return;
     if (toMenu && comboOf(event) === toMenu) toLetters(event);
     else if (!(event.altKey || letter(event))) actions[event.key]?.(event);
   };

@@ -3,10 +3,14 @@
 // recorren el detalle y Enter abre la cuenta del costo elegido (la navegación).
 import { defineShortcuts } from '@ferrebress/keyboard';
 import type { Review } from '../review/review.ts';
+import { reviewTexts } from '../review/texts.ts';
 
 export const shortcuts = defineShortcuts<Review>('price-lists-review', {
-  retry: (model) => (model.failed || !model.live) && model.retry(),
-  apply: (model) => model.canApply && void model.apply(),
-  discard: (model) => model.canDiscard && void model.discard(),
-  cancel: (model) => model.canCancel && void model.cancel(),
+  retry: {
+    run: (model) => (model.failed || !model.live) && model.retry(),
+    name: reviewTexts.retry,
+  },
+  apply: { run: (model) => model.canApply && void model.apply(), name: 'Aplicar' },
+  discard: { run: (model) => model.canDiscard && void model.discard(), name: reviewTexts.discard },
+  cancel: { run: (model) => model.canCancel && void model.cancel(), name: reviewTexts.cancel },
 });

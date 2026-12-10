@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { navigate, route } from '../../../platform/router.ts';
 import { topScreen } from '../../../platform/screens.ts';
 import { online } from '../../../platform/server/api.ts';
-import { startKeyboard } from '../../../testing/keyboard.ts';
+import { startKeyboard } from '../../../testing/keyboard/start.ts';
 import { toast } from '../../../views/basic/price-lists/readers-kit.tsx';
 import {
   addForm,

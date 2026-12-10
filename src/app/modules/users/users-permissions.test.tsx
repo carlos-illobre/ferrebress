@@ -4,7 +4,7 @@
 import type { Person } from '@ferrebress/shared/contracts/sign-in';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { keyboardForEachTest } from '../../testing/keyboard.ts';
+import { keyboardForEachTest } from '../../testing/keyboard/start.ts';
 import { narrowOnly, stubMedia } from '../../testing/media.ts';
 import {
   abilitiesText,

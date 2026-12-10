@@ -2,7 +2,7 @@
 // valor de arranque, guardar lo escrito, lo que no vale y su tecla.
 import { fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { startKeyboard } from '../../testing/keyboard.ts';
+import { startKeyboard } from '../../testing/keyboard/start.ts';
 import { openAdministration, saveOf, seller, tab } from '../../views/basic/administration/kit.tsx';
 import { shown } from './model.ts';
 

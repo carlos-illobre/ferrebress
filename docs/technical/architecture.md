@@ -193,7 +193,7 @@ pantallas con los modelos del módulo.
 | `state.ts` | La máquina de estados del proceso (la venta en curso, el ingreso): acciones con nombre y un reductor puro |
 | `rules.ts` | Las reglas puras de la aplicación, si las hay |
 | `texts.ts` | Los textos en castellano, con su forma corta, la que se ve, y la larga, la de su ayuda «?», iguales en la computadora y en el celular (Zócalo 00 · R3.1, R3.2) |
-| `shortcuts/<screen>.ts` | Los atajos de una pantalla: sus comandos sobre el modelo, sin teclas (las pone `keyboard/shortcuts/keymap.ts`) |
+| `shortcuts/<screen>.ts`, `shortcuts/keys.ts` | Los atajos de una pantalla: sus comandos sobre el modelo, con el nombre de cada acción y sin teclas; las teclas de arranque del módulo, en `keys.ts` |
 | `use<Screen>.ts` | El modelo de una pantalla: los datos listos para mostrar y las acciones con nombre. Todo el estado y los efectos de la pantalla están acá |
 
 **La aplicación depende del contrato, no del servidor:** `api.ts` habla con la forma de

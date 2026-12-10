@@ -7,7 +7,7 @@ import { motionOff, still, watchMotion } from '../../platform/motion.ts';
 import { navigate } from '../../platform/router.ts';
 import { timeFormat } from '../../platform/time.ts';
 import { fakeServer } from '../../testing/fake-server.ts';
-import { startKeyboard } from '../../testing/keyboard.ts';
+import { startKeyboard } from '../../testing/keyboard/start.ts';
 import { stubMedia } from '../../testing/media.ts';
 import { administrator } from '../../testing/person.ts';
 import { formats, seenText, summary } from '../../views/basic/device-settings/kit.ts';
@@ -107,7 +107,7 @@ describe('Más → Configuración', () => {
     vi.useRealTimers();
   });
 
-  it('device-settings-E11: Alt D cambia las animaciones, Alt H pasa al otro formato y Alt O vuelve a como viene', () => {
+  it('device-settings-E11: Alt D cambia las animaciones, Alt H pasa al otro formato y Alt V vuelve a como viene', () => {
     openSettings();
     const stopKeys = startKeyboard();
     const alt = (key: string) =>
@@ -122,7 +122,7 @@ describe('Más → Configuración', () => {
     expect(timeFormat.get()).toBe('h12');
     alt('h');
     expect(timeFormat.get()).toBe('h24');
-    alt('o');
+    alt('v');
     expect(animations().getAttribute('aria-checked')).toBe('true');
     stopKeys();
   });

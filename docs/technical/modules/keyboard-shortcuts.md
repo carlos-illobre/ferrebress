@@ -126,7 +126,10 @@ Las dos rutas actúan siempre sobre la persona de la sesión: no reciben un iden
   botón, el lector de mostrador que escribe y aprieta Enter; E01 a E04; 00 · R12.2): las capas no
   existen y no hay letras a la vista.
 - **En la entrada no hay atajos** (R1.5, E49): sin persona, la puerta está cerrada.
-- `main.ts` deja de prender las capas sin permiso: las pasa por la puerta (assembly.md).
+- **Cómo se engancha sin tocar `main.ts`:** el `index.ts` de cada capa es chico y solo mira la puerta
+  (`keyboardGate`, que sigue a la persona de la sesión) con `whileOpen` de `platform/gated.ts`; recién con
+  la puerta abierta baja su `layer.ts` (el motor, los atajos y las teclas) con un `import()` y lo prende,
+  y lo apaga al cerrarse. `main.ts` sigue prendiendo las capas con su glob, como cualquier capa.
 
 ### 7.2. La navegación y «Otras cosas»
 
@@ -155,6 +158,16 @@ letras sin Alt adentro, la ficha con dorso (R2, E05 a E21). Lo que cambia con la
   (`screens: string[]` en cada pestaña, assembly.md).
 - **La capa junta los mapas** con un glob (`modules/*/shortcuts/keys.ts`, ADR-020), los resuelve con lo
   elegido (§ 7.5) y se los pasa a `startShortcuts` como hoy.
+- **Las de toda la aplicación son comandos de la pantalla `app`**, que declara el marco en
+  `modules/frame/shortcuts/app.ts` (el modo y el ojo). `app.<comando>` hace el comando de ese nombre de
+  la pantalla de arriba si lo tiene, así Alt + E escanea donde la pantalla ofrece «Escanear» sin que la
+  pantalla repita la tecla, y su letra se ve en ese botón. Alt 0 y Alt + . son de la navegación. Mientras
+  `tickets` no exista, Alt + Mayús + A no hace nada.
+- **Las teclas de hoy que chocaban con R3.1 y R3.5 se movieron:** Alt O era de cinco pantallas (la foto
+  del producto pasa a Alt F, «Volver a como viene» de Configuración a Alt V, «Volver» del manual a Alt R,
+  «Nuevo rol» a Alt N y «Volver» del código del vínculo a Alt V); la entrada de Administración usaba
+  Alt E y era la novena letra de la pantalla, y queda sin letra (se alcanza con las flechas o Tab).
+- **En la entrada no hay atajos** (R1.5): la entrada ya no declara ninguno.
 - **Lo que se controla en la prueba** (`keys.test.ts`, que reemplaza a `keymap.test.ts`):
   - cada `command` existe en una pantalla declarada, y cada atajo declarado tiene tecla;
   - **como mucho 8 letras con Alt fijas por pantalla** (R3.1, E24) sin contar las de toda la

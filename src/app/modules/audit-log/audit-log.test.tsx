@@ -4,7 +4,7 @@ import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
 import { act, fireEvent, screen } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { online } from '../../platform/server/api.ts';
-import { keyboardForEachTest } from '../../testing/keyboard.ts';
+import { keyboardForEachTest } from '../../testing/keyboard/start.ts';
 import {
   all,
   detail,

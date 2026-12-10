@@ -1,9 +1,9 @@
 // La entrada en Administración (06 · R11): las horas sin conexión de una lista, los tres números de
-// intentos con su rango, y su tecla.
+// intentos con su rango; la entrada no tiene letra (Alt E es escanear).
 import { fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { startKeyboard } from '../../testing/keyboard.ts';
-import { openAdministration, saveOf, tab } from '../../views/basic/administration/kit.tsx';
+import { startKeyboard } from '../../testing/keyboard/start.ts';
+import { openAdministration, saveOf } from '../../views/basic/administration/kit.tsx';
 
 const field = (name: string) => screen.getByLabelText(name) as HTMLInputElement;
 const type = (name: string, value: string) => {
@@ -52,14 +52,5 @@ describe('Administración, la entrada', () => {
     type('Intentos fallidos', '101');
     expect(await screen.findByText('Va un entero entre 5 y 100.')).toBeTruthy();
     expect(server.sent.filter((s) => s.path.startsWith(saveOf('')))).toEqual([]);
-  });
-
-  it('app-E12: Alt E abre el panel de la entrada', async () => {
-    openAdministration();
-    await screen.findByRole('tab', { name: /Horas sin conexión/ });
-    fireEvent.keyDown(window, { key: 'E', code: 'KeyE', altKey: true });
-    await waitFor(() =>
-      expect(tab(/Horas sin conexión/).getAttribute('aria-selected')).toBe('true'),
-    );
   });
 });

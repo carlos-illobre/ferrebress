@@ -215,7 +215,7 @@ es una sola para todos (sección 12, ADR de los puntos):
 | Los módulos del servidor | `server/modules.ts` | `serverModules(zocalo): ServerModule[]`: la aplicación recibe las fachadas de Zócalo (los nombres de las personas, los ajustes, las anomalías) y devuelve sus módulos. `ServerModule` suma `extension?: string` (7.2) |
 | Los tipos de las tablas | `server/table-types.ts` (los `overrides` de `price_lists`) | `overrides` en la configuración de la aplicación |
 | Las extensiones | No existe: hoy todo está en el núcleo | `Extension` (7.2): cada extensión instalada suma su parte a los puntos de esta tabla |
-| Los atajos de arranque | `app/keyboard/shortcuts/keymap.ts` (las teclas del catálogo) y el `import.meta.glob` de `modules/*/shortcuts/` | Es un punto de la extensión «Atajos de teclado», no del núcleo: `keymap`, con la forma de hoy, y `shortcuts: ScreenShortcuts[]`, en lo que la aplicación le pone a esa extensión (7.6) |
+| Los atajos de arranque | los `modules/*/shortcuts/keys.ts` (las teclas de cada módulo) y el `import.meta.glob` de `modules/*/shortcuts/` | Es un punto de la extensión «Atajos de teclado», no del núcleo: `keymap`, con la forma de hoy, y `shortcuts: ScreenShortcuts[]`, en lo que la aplicación le pone a esa extensión (7.6) |
 
 Los puntos que ya están en el índice de capítulos de Zócalo («La marca», «Los formatos», «Los permisos»,
 «Los ajustes para todos», «El menú», «Los atajos de arranque», «La entrada» y los demás) toman el

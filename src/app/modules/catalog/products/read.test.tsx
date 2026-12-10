@@ -9,7 +9,7 @@ import { otherDevice } from '../../../platform/peer/other.ts';
 import { navigate, route } from '../../../platform/router.ts';
 import { scanner } from '../../../platform/scanner/scanner.ts';
 import { online } from '../../../platform/server/api.ts';
-import { keyboardForEachTest } from '../../../testing/keyboard.ts';
+import { keyboardForEachTest } from '../../../testing/keyboard/start.ts';
 import {
   detail,
   id,

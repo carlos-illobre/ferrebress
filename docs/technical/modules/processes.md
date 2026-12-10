@@ -201,7 +201,7 @@ marco.
 - **Lo espejado:** la dirección, lo escrito en el buscador (`processes.query`) y la lista
   (`useMirroredQuery`). **Local:** ninguna.
 - **Teclado:** `shortcuts/processes.ts`: crear, ir al buscador, ↑ ↓ sin salir del buscador, Enter abre
-  (Zócalo 12, pantalla 1). Las letras, en `keyboard/shortcuts/keymap.ts`.
+  (Zócalo 12, pantalla 1). Las letras, en `shortcuts/keys.ts` del módulo.
 
 ### 8.2 El proceso (`useProcess`, pantalla 2)
 

@@ -1,12 +1,12 @@
 // Las teclas de los avisos del marco (00 · R5.3 a R5.5, R9.5) y de «Sin permiso» (02 · R7.7), del
-// mapa de teclas (keyboard/shortcuts/keymap.ts), con la tecla a la vista en cada botón.
+// mapa de teclas (los keys.ts de cada módulo), con la tecla a la vista en cada botón.
 import { act, render, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readStored } from '../../../platform/device/storage.ts';
 import { navigate } from '../../../platform/router.ts';
 import { newVersion, updateRequired } from '../../../platform/server/api.ts';
 import { fakeServer } from '../../../testing/fake-server.ts';
-import { keyboardForEachTest } from '../../../testing/keyboard.ts';
+import { keyboardForEachTest } from '../../../testing/keyboard/start.ts';
 import { open, person } from '../../../views/basic/frame/frame-test-kit.tsx';
 import { Dialogs, VersionNotice } from '../../../views/basic/frame/notices/Notices.tsx';
 import { keyShown } from '../../../views/basic/kit.ts';

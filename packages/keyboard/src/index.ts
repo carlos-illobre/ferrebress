@@ -2,7 +2,12 @@
 // README.md.
 export { startNavigation } from './navigation/navigation.ts';
 export { comboOf, normalizeCombo, shownKey } from './shortcuts/combo.ts';
-export { type Command, defineShortcuts, type ScreenShortcuts } from './shortcuts/define.ts';
+export {
+  type Action,
+  type Command,
+  defineShortcuts,
+  type ScreenShortcuts,
+} from './shortcuts/define.ts';
 export { type Choice, type ResolvedKeymap, resolveKeymap } from './shortcuts/keymap.ts';
 export { type ReservedKind, reservedKind } from './shortcuts/reserved.ts';
 export {
