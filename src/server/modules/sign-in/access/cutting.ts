@@ -4,6 +4,7 @@
 import type { ErrorCode } from '@ferrebress/shared/contracts/errors';
 import type { ClosedResponse, CutResponse } from '@ferrebress/shared/contracts/users';
 import type { Context } from 'hono';
+import type { Publish, ServerEvents } from '../../../platform/events.ts';
 import { fail } from '../../../platform/http.ts';
 import { sessionOf } from '../../../platform/session.ts';
 import type { SignInContext } from '../context.ts';
@@ -14,6 +15,13 @@ import { accessData } from './data.ts';
 export type Place = 'users' | 'settings';
 export type How = 'remove' | 'lost';
 const fromOf = (place: Place) => (place === 'settings' ? { from: 'settings' } : {});
+
+// «Cerrar todas» y «Se perdió un celular» desde Usuarios cortan también las IA conectadas de esa
+// persona (02 · R5.4): se avisa en la transacción del corte, así quien escucha corta junto o nada, y
+// lo suyo de después corre al confirmarla. Lo mío (Configuración) no lo avisa: R5.4 es de Usuarios.
+type Cut = ServerEvents['user.sessions-cut'];
+const announceCut = (publish: Publish, place: Place, cut: Cut) =>
+  place === 'users' ? publish('user.sessions-cut', cut) : Promise.resolve();
 
 // Un rechazo, anotado una vez por minuto por motivo y persona, como los de las personas (02 · R6.1).
 export function refuse(
@@ -49,6 +57,7 @@ export async function closeSessions(
     const rows = await accessData(trx as never).closeSessions(userId, id, asking.id, clock.now());
     if (rows.length > 0)
       await publish('sessions.revoked', { userId, deviceIds: rows.map((row) => row.deviceId) });
+    if (!id) await announceCut(publish, place, { userId, how: 'all-sessions' });
     return rows;
   });
   const ids = closed.map((row) => row.id);
@@ -83,6 +92,7 @@ export async function cutPhone(
   const done = await events.transaction(db, async (trx, publish) => {
     const result = await accessData(trx as never).cutPhone(userId, phone.deviceId, clock.now());
     await publish('passkey.removed', { userId, deviceId: phone.deviceId, cause });
+    if (how === 'lost') await announceCut(publish, place, { userId, how: 'lost-phone' });
     return result;
   });
   ctx.store.ended(done.sessionIds, userId, 'revoked');

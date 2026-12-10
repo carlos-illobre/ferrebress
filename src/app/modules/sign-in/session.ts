@@ -90,7 +90,16 @@ export function confirmed(who: Person | undefined): void {
   person.set(who);
 }
 
+// Lo que otro módulo hace al tocar «Salir», con la sesión todavía guardada: los avisos sin mandar
+// borran la clave de la pestaña (ADR-052). Devuelve cómo dejar de escuchar.
+const leaving = new Set<() => void>();
+export function onSignOut(listener: () => void): () => void {
+  leaving.add(listener);
+  return () => leaving.delete(listener);
+}
+
 export async function signOut(): Promise<void> {
+  for (const listener of leaving) listener();
   const saved = readStored<Saved>(sessionKey);
   forget(sessionKey);
   person.set(undefined);

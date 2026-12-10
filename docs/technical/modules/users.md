@@ -923,6 +923,18 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
   (`documents`).
 - **«Salir» avisa a la aplicación antes de borrar la sesión**, para borrar la clave de la pestaña
   (`tickets`, [ADR-052](../adr/ADR-052-pending-reports-encrypted-per-person.md)).
+
+**Cómo está hecho:**
+
+- **`isActive(userId)`** guarda la respuesta en una memoria con contador (§ 17) y la olvida, al confirmar,
+  con `users.permissions-changed`, que publican la baja y el alta: una persona ya preguntada no consulta
+  la base. Borrar no avisa, pero solo se borra a quien nunca entró, que no dejó enlaces.
+- **`user.sessions-cut`** lo publica `sign-in`, que tiene las rutas de cortar, dentro de la transacción
+  del corte: «Cerrar todas» siempre, aunque no quede ninguna sesión abierta (las IA conectadas se cortan
+  igual, R5.4), y «Cortar» con `from: 'lost'`. Solo desde Usuarios: lo mío de Configuración («Cerrar
+  todas» y «Se me perdió») no lo publica, porque R5.4 nombra las acciones de Usuarios.
+- **«Salir» avisa** con `onSignOut(listener)` del módulo `sign-in` de la aplicación: cada oyente corre
+  al tocar «Salir», con la sesión todavía guardada, también sin conexión.
 - **`audit-log.view` ya no incluye `price-lists.costs`** («Ver quién hizo qué» no suma «Ver costos»): cambio
   de código de la E1a en `src/shared/contracts/permissions.ts`.
 - **`tickets.handle`** en el grupo «Mejoras y errores», sumado al Administrador (R1.3); **`ai.key`** del

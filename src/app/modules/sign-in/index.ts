@@ -26,6 +26,7 @@ export {
   confirmed,
   hasPendingSignOut,
   offerPasskey,
+  onSignOut,
   person,
   rejectedBefore,
   signOut,

@@ -1,10 +1,12 @@
 // La fachada de las personas (diseños de 01, § 2, y de 02, § 3): lo único que los otros módulos
 // usan de users. Publica `user.deactivated` y `user.renamed`, así sign-in cierra las sesiones y
-// olvida lo que recordaba sin que users lo conozca. En las pruebas de punta a punta, el arranque
+// olvida lo que recordaba sin que users lo conozca; y declara `user.sessions-cut`, que publica
+// sign-in desde las rutas de Usuarios. En las pruebas de punta a punta, el arranque
 // carga a la primera persona (02, § 7).
 import { isPermission, type PermissionId } from '@ferrebress/shared/contracts/permissions';
 import type { Kysely } from 'kysely';
 import type { Platform, ServerModule } from '../../platform/modules.ts';
+import { createActive } from './active.ts';
 import { peopleNow } from './audit.ts';
 import { type UsersTables, usersData } from './data.ts';
 import { addFirstAdministrator } from './first.ts';
@@ -33,6 +35,9 @@ declare module '../../platform/events.ts' {
     // Cambiaron los permisos de esas personas (o de todas, al cambiar un rol): se olvidan los que
     // estaban en memoria (diseño de 02, § 17).
     'users.permissions-changed': { userIds: string[] | 'all' };
+    // «Cerrar todas» o «Se perdió un celular» desde Usuarios: se cortan también las IA conectadas
+    // de esa persona (02 · R5.4); lo escucha mcp. «Cerrar» una sola y «Quitar» no lo publican.
+    'user.sessions-cut': { userId: string; how: 'all-sessions' | 'lost-phone' };
   }
 }
 
@@ -44,6 +49,7 @@ export function createUsersModule({ accessCounts }: { accessCounts: AccessCounts
   let platform: Platform;
   let people: People;
   let access: Access;
+  let isActive: (userId: string) => Promise<boolean>;
   const data = () => usersData(platform.db as Kysely<UsersTables>);
 
   const module: ServerModule = {
@@ -56,6 +62,7 @@ export function createUsersModule({ accessCounts }: { accessCounts: AccessCounts
       platform = given;
       people = createPeople(given);
       access = createAccess(given);
+      isActive = createActive(given);
       given.permissions.provide(access.permissionsOf);
       await access.addNewPermissions();
       registerPeopleRoutes(given, people, () => data().findAll(), accessCounts, access);
@@ -71,6 +78,7 @@ export function createUsersModule({ accessCounts }: { accessCounts: AccessCounts
     () => platform,
     data,
     () => access,
+    (userId) => isActive(userId),
   );
 
   // Lo que se hace desde Usuarios; existe después de registrar el módulo.
@@ -96,14 +104,31 @@ async function signedIn(data: ReturnType<typeof usersData>, id: string, at: Date
   return user && { name: displayName(user), email: user.email };
 }
 
+// Sus roles con nombre, sus permisos y quién le cambió los roles por última vez y cuándo (R7.8).
+async function profileOf(platform: Platform, user: User): Promise<Profile> {
+  const { roles, permissions, changer } = await rolesData(
+    platform.db as Kysely<RolesTables>,
+  ).profileOf(user.id, user.rolesChangedBy);
+  return {
+    roles,
+    permissions: permissions.filter(isPermission),
+    rolesChangedBy: changer && displayName(changer),
+    rolesChangedAt: user.rolesChangedAt?.getTime() ?? null,
+  };
+}
+
 // Lo que usan los otros módulos.
 function facade(
   platform: () => Platform,
   data: () => ReturnType<typeof usersData>,
   access: () => Access,
+  isActive: (userId: string) => Promise<boolean>,
 ) {
   return {
     findById: (id: string) => data().findById(id),
+    // Si sigue activa, sin consultar la base para alguien ya preguntado (§ 25.9): así no se abren
+    // los enlaces de una persona dada de baja (ADR-029).
+    isActive,
     findByIds: (ids: string[]) => data().findByIds(ids),
     nameOf: (id: string) => nameOf(data(), id),
 
@@ -133,18 +158,7 @@ function facade(
     outranking: (asking: string, userIds: readonly string[]) =>
       access().outranking(asking, userIds),
 
-    // Sus roles con nombre, sus permisos y quién le cambió los roles por última vez y cuándo (R7.8).
-    async profileOf(user: User): Promise<Profile> {
-      const { roles, permissions, changer } = await rolesData(
-        platform().db as Kysely<RolesTables>,
-      ).profileOf(user.id, user.rolesChangedBy);
-      return {
-        roles,
-        permissions: permissions.filter(isPermission),
-        rolesChangedBy: changer && displayName(changer),
-        rolesChangedAt: user.rolesChangedAt?.getTime() ?? null,
-      };
-    },
+    profileOf: (user: User) => profileOf(platform(), user),
   };
 }
 

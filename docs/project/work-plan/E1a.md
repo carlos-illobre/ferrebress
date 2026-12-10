@@ -30,7 +30,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.03 | Las piezas comunes del servidor: el día del negocio, las claves derivadas y a quién mandarle | 1 | — | En curso | Opus |
 | E1a.04 | Los estilos de la 1.5, las cuatro paletas y el modo claro u oscuro | 1 | — | Libre | Sonnet |
 | E1a.05 | Las teclas reservadas y `resolveKeymap` | 1 | — | Hecho | Sonnet |
-| E1a.06 | Las sesiones cortadas, `isActive` y «Salir» que avisa | 1 | — | En curso | Opus |
+| E1a.06 | Las sesiones cortadas, `isActive` y «Salir» que avisa | 1 | — | Hecho | Opus |
 | E1a.07 | El catálogo de permisos con `Need` | 2 | E1a.01 | Libre | Opus |
 | E1a.08 | Las piezas del kit, primera parte (ayuda, pestañas, «…», hojas) | 2 | E1a.04 | Libre | Sonnet |
 | E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | Libre | Sonnet |
@@ -231,7 +231,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
      para no abrir los enlaces de una persona dada de baja).
   4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   5. Reutiliza: `ServerEvents` de `src/server/platform/events.ts` (cada módulo lo amplía en su `index.ts`,
-     como ya hace `users`), las rutas de sesiones de `src/server/modules/users/`.
+     como ya hace `users`), las rutas de cortar sesiones de Usuarios, que están en
+     `src/server/modules/sign-in/access/` (`cutting.ts` y `users-routes.ts`), la memoria con contador de
+     `src/server/platform/memory.ts`, y «Salir» en `src/app/modules/sign-in/session.ts`.
 - **Entrega:** nada visible: el evento al cortar sesiones y la pregunta «¿sigue activa?» para quien la
   necesite después.
 - **Terminado cuando:** el evento sale una vez, después de confirmar, en los dos casos; `isActive` sin

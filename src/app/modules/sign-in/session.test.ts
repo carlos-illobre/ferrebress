@@ -11,6 +11,7 @@ import {
   hasPasskey,
   offered,
   offerPasskey,
+  onSignOut,
   passkeyLinked,
   passkeyRemovedHere,
   person,
@@ -87,6 +88,20 @@ describe('la sesión en la aplicación', () => {
     expect(person.get()).toBeUndefined();
     expect(server.bodies('/api/sign-out')).toEqual([{}]);
     expect(readStored('pending-sign-out')).toBeUndefined();
+  });
+
+  it('ADR-052: «Salir» avisa a la aplicación antes de borrar la sesión, también sin conexión', async () => {
+    fakeServer({ '/api/sign-out': 'offline' });
+    signedIn({ person: ana, sessionId, offerPasskey: false });
+    const seen: unknown[] = [];
+    const stop = onSignOut(() => seen.push(readStored('session')));
+    await signOut();
+    expect(seen).toEqual([{ sessionId, person: ana }]);
+    expect(readStored('session')).toBeUndefined();
+    stop();
+    signedIn({ person: ana, sessionId, offerPasskey: false });
+    await signOut();
+    expect(seen).toHaveLength(1);
   });
 
   it('sign-in-E36: sin conexión sale al instante y deja la salida firmada, que se manda al volver', async () => {
