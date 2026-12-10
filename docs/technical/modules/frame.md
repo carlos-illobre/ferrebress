@@ -472,6 +472,25 @@ constitución, «Trabajo en paralelo»; la 14 y la 15 no dependen de nada):
     - `realtime.listeners(topic)` y `realtime.sendTo(deviceId, topic, data)` en `realtime/`;
     - `isUuidV7(id)` en `ids.ts`, sin ventana de hora.
 
+    Lo que el código precisó:
+    - `onBusinessDay(platform, fn, { lastDay })` es una función de `clock.ts` que recibe el `clock` y el
+      `every` de la plataforma (el `Clock` sigue siendo solo `now`). Mira cada minuto
+      (`platformSettings.businessDayCheckMs`). El servidor no guarda el último día: lo guarda el módulo
+      en su tabla (como `price_lists.daily.done_on`, ADR-065) y lo da en `lastDay`; al arrancar, si ese día
+      es anterior al de hoy o no hay, llama a `fn` una vez y la promesa termina después, así el módulo la
+      puede esperar antes de atender. Sin `lastDay` no corre al arrancar. Si `fn` falla, se vuelve a probar
+      en la vuelta siguiente.
+    - Los secretos se arman con `createSecrets(platform.config)`, que da `seal`, `open`, `derive` y
+      `reseal`; `last4` va suelta. `reseal(sellado, dueño)` es lo que el módulo dueño corre al arrancar
+      por cada secreto: devuelve el sellado con la llave nueva si se abrió con `SECRETS_KEY_OLD`, o
+      `null`. El sellado lleva los primeros 8 bytes de la huella SHA-256 de la llave como su número. El
+      `purpose` de `derive` tiene la forma `modulo.nombre:vN` o falla.
+    - `realtime.listeners(topic)` da `{ deviceId, name, deviceLabel }` de cada dispositivo con sesión que
+      espera el tema, una vez por dispositivo (`name` es el que le puso la persona, o `null`); con clave,
+      `listeners(topic, key)` sigue contando cuántas pestañas la escuchan. Un tema que no está declarado en
+      el canal falla, como al publicar. `sendTo` devuelve a cuántas pestañas llegó.
+    - `isUuidV7` acepta solo minúsculas, como las escribe `newId`.
+
     `Actor` con `via` y `offline` (`actor.ts`) va en la tarea 3 de [audit-log.md](audit-log.md), § 14.10,
     que lo lleva a Quién hizo qué. Los diseños que los usan (la caja, presupuestos y pedidos, conteos,
     ofertas, compras, `ai`, `tickets`, la factura, «Pasar a la caja» y sin conexión) no los vuelven a hacer.

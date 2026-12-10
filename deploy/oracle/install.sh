@@ -78,6 +78,10 @@ if unset_value POSTGRES_PASSWORD; then
     fill DATABASE_URL "postgres://ferrebress:$password@db/ferrebress" # secretlint-disable-line
 fi
 fill GOOGLE_CLIENT_ID "$GOOGLE_CLIENT_ID"
+# La llave de los secretos (ADR-030) se genera acá, una sola vez, y no se muestra; un .env de antes
+# de que existiera la recibe también.
+grep -q '^SECRETS_KEY=' <<<"$current" || current+=$'\nSECRETS_KEY=<nueva>'
+fill SECRETS_KEY "$(openssl rand -base64 32)"
 # La base de ciudades ya no se usa: se saca lo que haya dejado una instalación anterior.
 current=$(grep -v -e '^GEO_DIR=' -e '^# La base de ciudades' <<<"$current")
 sudo rm -rf "$home/ferrebress/geo"

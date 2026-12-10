@@ -2,6 +2,7 @@
 // aplicación armada detrás de Caddy y el servidor, con la base en memoria y un emisor de Google de
 // prueba (ENVIRONMENT=e2e). Devuelve cómo apagarlo todo.
 import { execFile, spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { cpSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { type AddressInfo, createServer as createNetServer } from 'node:net';
@@ -89,6 +90,7 @@ export default async function start(): Promise<() => Promise<void>> {
       E2E_FIRST_ADMIN_EMAIL: adminEmail,
       TRUSTED_PROXY: '127.0.0.1',
       BUSINESS_TIME_ZONE: 'America/Argentina/Buenos_Aires',
+      SECRETS_KEY: randomBytes(32).toString('base64'),
     },
   });
   // El servidor arranca mientras se arma la aplicación: es lo que más tarda.

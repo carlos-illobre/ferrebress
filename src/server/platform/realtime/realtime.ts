@@ -1,12 +1,14 @@
 // El canal en tiempo real del servidor, armado (diseño de 03, § 3, y ADR-017): los temas que declara
 // cada módulo, la central, los topes, las rutas y el latido. Es lo que la plataforma le da a cada
-// módulo como `realtime`: declarar un tema, publicar en una clave y soltar una clave.
+// módulo como `realtime`: declarar un tema, publicar en una clave y soltar una clave, saber quién
+// espera un tema y mandarle a un solo dispositivo.
+import type { DeviceNames } from '../device-names.ts';
 import type { Events, ServerEvents } from '../events.ts';
 import type { Http } from '../http.ts';
 import type { RateLimiter } from '../limits/rate-limit.ts';
 import type { SessionGate } from '../session.ts';
 import { createAdmission, realtimeSettings } from './admission.ts';
-import { createHub } from './hub.ts';
+import { createHub, type Hub } from './hub.ts';
 import { registerRealtimeRoutes } from './routes.ts';
 import { createTopics, type TopicDefinition } from './topics.ts';
 
@@ -15,10 +17,28 @@ type Deps = {
   sessions: SessionGate;
   limiter: RateLimiter;
   events: Events;
+  devices: DeviceNames;
   every(ms: number, job: () => Promise<void>): void;
 };
 
-export function createRealtime({ http, sessions, limiter, events, every }: Deps) {
+// Un dispositivo que espera un tema: su nombre, si la persona le puso uno (04 · R9), y si no, cuál es.
+export type DeviceListening = { deviceId: string; name: string | null; deviceLabel: string };
+
+// Sin clave, qué dispositivos esperan el tema (ADR-033); con clave, cuántas pestañas la escuchan.
+function listenersOf(hub: Hub, devices: DeviceNames) {
+  function listeners(name: string): DeviceListening[];
+  function listeners(name: string, key: string): number;
+  function listeners(name: string, key?: string): DeviceListening[] | number {
+    if (key !== undefined) return hub.listeners(name, key);
+    return hub.devicesListening(name).map(({ deviceId, deviceLabel }) => ({
+      ...{ deviceId, deviceLabel },
+      name: devices.nameOf(deviceId) ?? null,
+    }));
+  }
+  return listeners;
+}
+
+export function createRealtime({ http, sessions, limiter, events, devices, every }: Deps) {
   const topics = createTopics();
   const hub = createHub(topics);
   const admission = createAdmission(limiter);
@@ -51,7 +71,9 @@ export function createRealtime({ http, sessions, limiter, events, every }: Deps)
     publish: hub.publish,
     topics: () => topics.list().map(({ name, anonymous }) => ({ name, anonymous: !!anonymous })),
     drop: hub.drop,
-    listeners: hub.listeners,
+    listeners: listenersOf(hub, devices),
+    // Le manda a un solo dispositivo, en las pestañas que esperan ese tema (ADR-083).
+    sendTo: hub.sendTo,
   };
 }
 

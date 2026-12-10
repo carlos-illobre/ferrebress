@@ -27,7 +27,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 |---|---|---|---|---|---|
 | E1a.01 | `Need`, `can`, los importes y las letras de la cabecera | 1 | — | En curso | Opus |
 | E1a.02 | Los formatos de precios, costos, deudas y cantidades | 1 | — | Hecho | Sonnet |
-| E1a.03 | Las piezas comunes del servidor: el día del negocio, las claves derivadas y a quién mandarle | 1 | — | En curso | Opus |
+| E1a.03 | Las piezas comunes del servidor: el día del negocio, las claves derivadas y a quién mandarle | 1 | — | Hecho | Opus |
 | E1a.04 | Los estilos de la 1.5, las cuatro paletas y el modo claro u oscuro | 1 | — | Libre | Sonnet |
 | E1a.05 | Las teclas reservadas y `resolveKeymap` | 1 | — | Hecho | Sonnet |
 | E1a.06 | Las sesiones cortadas, `isActive` y «Salir» que avisa | 1 | — | Hecho | Opus |
@@ -139,7 +139,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** nada.
 - **Ola:** 1 (va a la vez que E1a.01, E1a.02, E1a.04 a E1a.06 y E1a.42).
 - **Código común:** toma `src/server/platform/clock.ts`, `src/server/platform/secrets.ts` (nuevo),
-  `src/server/platform/ids.ts`, `src/server/platform/realtime/` y `src/server/platform/config.ts`.
+  `src/server/platform/ids.ts`, `src/server/platform/realtime/` y `src/server/platform/config.ts`; además,
+  una línea de `src/server/platform/settings.ts` (`businessDayCheckMs`), pasarle `devices` a
+  `createRealtime` en `src/server/app.ts`, y `src/server/testing/realtime.ts` (un dispositivo por sesión).
 - **Modelo:** Opus: piezas comunes del servidor, con las claves derivadas (`secrets`).
 - **Leer:**
   1. ADR-033 entero; ADR-030 (`SECRETS_KEY`, en el `.env`); ADR-083 («Pasar a la caja», quien usa `sendTo`).
@@ -149,7 +151,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   5. Reutiliza: `Clock` y `systemClock` de `clock.ts`; `every` de `src/server/platform/modules.ts`;
      `businessTimeZone()` de `src/shared/time/business.ts`; el `hub.ts` y `topics.ts` de
-     `src/server/platform/realtime/`.
+     `src/server/platform/realtime/`; `src/server/platform/device-names.ts` (el nombre del dispositivo en
+     `listeners`); `deploy/oracle/install.sh` («La configuración»: genera `SECRETS_KEY`).
 - **Entrega:** nada visible: el aviso al empezar cada día del negocio (y una vez al arrancar si cambió con el
   servidor apagado), las claves derivadas de `SECRETS_KEY`, guardar un secreto cifrado y abrirlo (`seal`,
   `open`, `last4`), reconocer un `id` UUID v7 y mandarle un tema a un solo dispositivo.

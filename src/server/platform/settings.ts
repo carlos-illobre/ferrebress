@@ -9,4 +9,7 @@ export const platformSettings = {
   limiterSweep: { above: 10_000, everyMs: 60_000 },
   // Los trabajos periódicos corren una vez a este tiempo de arrancar, además de cada tanto.
   firstJobAfterMs: 60_000,
+  // Cada cuánto se mira si empezó otro día del negocio (ADR-033): el aviso llega, a más tardar, un
+  // minuto después de la medianoche, con una cuenta en memoria y sin consultas.
+  businessDayCheckMs: 60_000,
 };

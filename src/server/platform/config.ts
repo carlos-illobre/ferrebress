@@ -7,6 +7,10 @@ import * as z from 'zod/mini';
 const text = z.string().check(z.minLength(1));
 const googleIssuer = 'https://accounts.google.com';
 const googleScript = 'https://accounts.google.com/gsi/client';
+// Una llave de los secretos: 32 bytes al azar en base64 (ADR-030).
+const isKey = (value: string) =>
+  /^[A-Za-z0-9+/]{43}=$/.test(value) && Buffer.from(value, 'base64').length === 32;
+const secretsKey = text.check(z.refine(isKey));
 
 // Sin valores por omisión: lo que cambia entre ambientes tiene que estar escrito.
 const configSchema = z.object({
@@ -31,6 +35,11 @@ const configSchema = z.object({
   IMAGES_URL: z.optional(z.url()),
   // La zona horaria del negocio (06 · R5): se fija al instalar y no cambia con el servidor andando.
   BUSINESS_TIME_ZONE: text.check(z.refine(isTimeZone)),
+  // La llave de los secretos que carga el negocio y de las claves derivadas (ADR-030, ADR-033),
+  // distinta en cada ambiente; sin ella el servidor no arranca. La anterior, solo mientras se cambia:
+  // lo sellado con ella se vuelve a sellar con la nueva al arrancar.
+  SECRETS_KEY: secretsKey,
+  SECRETS_KEY_OLD: z.optional(secretsKey),
 });
 
 export type Config = z.infer<typeof configSchema>;
@@ -45,6 +54,8 @@ export function readConfig(env: Record<string, string | undefined>): Config {
     throw new ConfigError(`Faltan o están mal estas variables del .env: ${names.join(', ')}`);
   }
   assertRealGoogle(result.data);
+  if (result.data.SECRETS_KEY_OLD === result.data.SECRETS_KEY)
+    throw new ConfigError('SECRETS_KEY_OLD tiene que ser distinta de SECRETS_KEY');
   return result.data;
 }
 

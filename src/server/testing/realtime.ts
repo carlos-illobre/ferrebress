@@ -1,7 +1,8 @@
 // Para las pruebas del canal en tiempo real: un servidor con la plataforma mínima (la cabecera, la
-// sesión resuelta por una cabecera de prueba, el latido a mano) y una pestaña que abre su canal y junta
-// lo que le llega.
+// sesión resuelta por una cabecera de prueba, cada una en su dispositivo, el latido a mano) y una
+// pestaña que abre su canal y junta lo que le llega.
 
+import { createDeviceNames } from '../platform/device-names.ts';
 import { createEvents } from '../platform/events.ts';
 import { createHttp } from '../platform/http.ts';
 import { createRateLimiter } from '../platform/limits/rate-limit.ts';
@@ -30,7 +31,7 @@ export function createRealtimeServer() {
       return {
         id,
         userId: `u-${id}`,
-        deviceId: 'd',
+        deviceId: `d-${id}`,
         deviceLabel: 'Chrome en Windows',
         isPhone: false,
         confirmedAt: null,
@@ -39,9 +40,12 @@ export function createRealtimeServer() {
     (id) => open.has(id),
   );
   const events = createEvents();
+  // Solo el dispositivo de la sesión «caja» tiene nombre.
+  const devices = createDeviceNames();
+  devices.provide((deviceId) => (deviceId === 'd-caja' ? 'Caja 1' : undefined));
   const beats: (() => Promise<void>)[] = [];
   const realtime = createRealtime({
-    ...{ http, sessions, limiter, events },
+    ...{ http, sessions, limiter, events, devices },
     every: (_ms, job) => void beats.push(job),
   });
   return {

@@ -16,6 +16,7 @@ const valid = {
   TRUSTED_PROXY: '172.20.0.2',
   IMAGES_URL: 'http://images:3100',
   BUSINESS_TIME_ZONE: 'America/Argentina/Buenos_Aires',
+  SECRETS_KEY: Buffer.alloc(32, 1).toString('base64'),
 };
 
 describe('la configuración del .env', () => {
@@ -75,5 +76,31 @@ describe('la configuración del .env', () => {
     expect(() => readConfig({ ...without, ENVIRONMENT: 'production' })).toThrow(/falta IMAGES_URL/);
     const e2e = { ...without, ENVIRONMENT: 'e2e', DATABASE_URL: 'memory://' };
     expect(readConfig(e2e).IMAGES_URL).toBeUndefined();
+  });
+
+  it('SECRETS_KEY es obligatoria y son 32 bytes en base64, sin decir su valor (ADR-030)', () => {
+    const { SECRETS_KEY: _, ...without } = valid;
+    expect(() => readConfig(without)).toThrow(/SECRETS_KEY/);
+    for (const bad of [Buffer.alloc(16, 1).toString('base64'), 'no es base64 de 32 bytes!!']) {
+      const error = (() => {
+        try {
+          readConfig({ ...valid, SECRETS_KEY: bad });
+        } catch (thrown) {
+          return thrown as Error;
+        }
+      })();
+      expect(error?.message).toContain('SECRETS_KEY');
+      expect(error?.message).not.toContain(bad);
+    }
+  });
+
+  it('SECRETS_KEY_OLD es optativa, con la misma forma y distinta de la nueva', () => {
+    const old = Buffer.alloc(32, 2).toString('base64');
+    expect(readConfig(valid).SECRETS_KEY_OLD).toBeUndefined();
+    expect(readConfig({ ...valid, SECRETS_KEY_OLD: old }).SECRETS_KEY_OLD).toBe(old);
+    expect(() => readConfig({ ...valid, SECRETS_KEY_OLD: 'corta' })).toThrow(/SECRETS_KEY_OLD/);
+    expect(() => readConfig({ ...valid, SECRETS_KEY_OLD: valid.SECRETS_KEY })).toThrow(
+      /SECRETS_KEY_OLD tiene que ser distinta/,
+    );
   });
 });

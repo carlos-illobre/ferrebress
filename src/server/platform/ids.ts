@@ -12,3 +12,10 @@ export function newId(clock: Clock): string {
   const hex = bytes.toString('hex');
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
+
+// Un identificador que manda el dispositivo es un UUID v7 escrito como lo escribe `newId`: en
+// minúsculas, con la versión 7 y la variante de RFC 9562 (ADR-033). No mira su hora: la ventana, si la
+// hay, la pone quien lo recibe, y el servidor nunca saca la hora de un identificador (arquitectura,
+// «La plata, los identificadores y lo que se hace sin conexión»).
+const uuidV7 = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+export const isUuidV7 = (id: string): boolean => uuidV7.test(id);

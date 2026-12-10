@@ -20,6 +20,8 @@ export const testConfig: Config = {
   GOOGLE_SCRIPT_URL: 'https://accounts.google.com/gsi/client',
   TRUSTED_PROXY: '172.20.0.2',
   BUSINESS_TIME_ZONE: 'America/Argentina/Buenos_Aires',
+  // Una llave fija de prueba, armada acá y no escrita, que no sirve en ningún ambiente.
+  SECRETS_KEY: Buffer.alloc(32, 7).toString('base64'),
 };
 
 // Las cabeceras que la aplicación manda en todo pedido: su dispositivo y su versión del contrato.

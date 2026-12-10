@@ -69,7 +69,7 @@ export async function createServer(
     ...{ devices, files: openFiles(config.FILES_PATH) },
     start: createStartParts(),
     permissions: createPermissionGate({ audit, clock, limiter }, sessions),
-    realtime: createRealtime({ http, sessions, limiter, events, every }),
+    realtime: createRealtime({ http, sessions, limiter, events, devices, every }),
     onClose: (job) => void closing.push(job),
   };
 
