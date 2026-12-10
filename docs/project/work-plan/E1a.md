@@ -51,7 +51,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.24 | El servidor de los ajustes de todos | 4 | E1a.14, E1a.42 | Libre | medio |
 | E1a.25 | La vista del marco: el menú, la cabecera y Más | 4 | E1a.04, E1a.08, E1a.09, E1a.11, E1a.12, E1a.15 | En curso | medio |
 | E1a.26 | La vista del marco: la conexión, los avisos y «Sin permiso» | 4 | E1a.08, E1a.09, E1a.11, E1a.16 | En curso | medio |
-| E1a.27 | Los atajos elegidos, en la aplicación | 4 | E1a.05, E1a.17, E1a.18 | Libre | medio |
+| E1a.27 | Los atajos elegidos, en la aplicación | 4 | E1a.05, E1a.17, E1a.18 | En curso | medio |
 | E1a.28 | La historia de un dato y «lo que había» | 4 | E1a.19 | En curso | medio |
 | E1a.29 | Quién hizo qué y la cinta en la 1.5 | 4 | E1a.08 a E1a.10, E1a.19 | En curso | medio |
 | E1a.30 | Lo cerrado y el Superadministrador | 5 | E1a.21 | Libre | alto |
