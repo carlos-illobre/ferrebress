@@ -10,7 +10,7 @@ export {
   updateOnSignIn,
   watchBackground,
 } from './notices/update/update.ts';
-export { groupIcons, permissionIcons } from './permission-icons.ts';
+export { groupIcon, permissionIcons } from './permission-icons.ts';
 export { checkMenu } from './registry/check.ts';
 export { countsFor, type MenuCounts, useMenuCounts } from './registry/counts.ts';
 export { type Fitted, fitTabs } from './registry/fit-tabs.ts';

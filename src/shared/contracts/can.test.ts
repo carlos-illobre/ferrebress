@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { can, missingPermission } from './can.ts';
+import { can, missingPermission, permissionsHash } from './can.ts';
 
 const person = (...permissions: string[]) => ({ permissions });
 
@@ -61,5 +61,15 @@ describe('qué falta, para «Sin permiso»', () => {
     const need = { all: ['users.view'], any: ['users.manage', 'roles.manage'] } as const;
     expect(missingPermission(person('users.view'), need)).toBe('users.manage');
     expect(missingPermission(undefined, { any: ['roles.manage'] })).toBe('roles.manage');
+  });
+});
+
+describe('la huella de los permisos (02 · R7.8)', () => {
+  it('no depende del orden y cambia con lo que cambia', () => {
+    const one = permissionsHash(['users.view', 'roles.manage']);
+    expect(one).toMatch(/^[0-9a-f]{8}$/);
+    expect(permissionsHash(['roles.manage', 'users.view'])).toBe(one);
+    expect(permissionsHash(['users.view'])).not.toBe(one);
+    expect(permissionsHash([])).toMatch(/^[0-9a-f]{8}$/);
   });
 });

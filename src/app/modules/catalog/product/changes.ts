@@ -3,13 +3,14 @@
 // de guardar al elegir (el valor que se vio, «Deshacer» durante 5 s). Lo que contesta el servidor se
 // dice en la ficha: otra persona lo cambió recién (con el valor de ahora ya puesto), una lista de su
 // proveedor se está aplicando, el código no es de 4 a 32 letras y números (R7.1), falta un permiso, ya no está, muchos pedidos o no se pudo.
+
+import { catalog } from '@ferrebress/shared/assembly/permissions';
 import type {
   ProductChanged,
   ProductChangeResponse,
   Unit,
   Vat,
 } from '@ferrebress/shared/contracts/catalog';
-import { permissions } from '@ferrebress/shared/contracts/permissions';
 import { type Refusal, saveChoice } from '../../../platform/view/save-choice.ts';
 import { catalogApi } from '../api.ts';
 import { marginText } from '../products/lines.ts';
@@ -38,7 +39,8 @@ export const valueText: Record<Field, (row: ProductChangeResponse) => string> = 
 
 export const missing = (refusal: Refusal) =>
   texts.missing(
-    permissions.find((one) => one.id === refusal.permission)?.name ?? String(refusal.permission),
+    catalog.permissions.find((one) => one.id === refusal.permission)?.name ??
+      String(refusal.permission),
   );
 
 // Lo que se dice tal cual, sin nada del producto.

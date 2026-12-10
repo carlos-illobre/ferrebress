@@ -198,4 +198,26 @@ describe('el catálogo de permisos de la ferretería (02 · R7.1, R9.2)', () => 
       'price-lists.ai-readers',
     ]);
   });
+
+  it('administrar personas, cortar y administrar roles incluyen ver a las personas (02 · R7.1)', () => {
+    expect(catalog.withIncluded(['users.cut'])).toEqual(['users.cut', 'users.view']);
+    expect(catalog.withIncluded(['roles.manage', 'users.manage'])).toEqual([
+      'roles.manage',
+      'users.manage',
+      'users.view',
+    ]);
+    expect(catalog.withIncluded(['offline.work'])).toEqual(['offline.work']);
+  });
+
+  it('price-lists-E03: administrar proveedores y cargar listas incluyen ver costos', () => {
+    expect(catalog.withIncluded(['price-lists.load'])).toEqual([
+      'price-lists.costs',
+      'price-lists.load',
+    ]);
+    expect(catalog.withIncluded(['price-lists.suppliers'])).toEqual([
+      'price-lists.costs',
+      'price-lists.suppliers',
+    ]);
+    expect(catalog.withIncluded(['anomalies.review'])).toEqual(['anomalies.review']);
+  });
 });

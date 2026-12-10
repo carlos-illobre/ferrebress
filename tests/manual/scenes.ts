@@ -3,8 +3,8 @@
 // cartel del ambiente de pruebas), con una persona inventada y el reloj fijo.
 
 import { type BrowserContext, expect, type Locator, type Page } from '@playwright/test';
+import { catalog } from '../../src/shared/assembly/permissions.ts';
 import type { Device } from '../../src/shared/contracts/manual.ts';
-import { permissionIds } from '../../src/shared/contracts/permissions.ts';
 import type { Person, StartResponse } from '../../src/shared/contracts/sign-in.ts';
 
 export type Scene = {
@@ -20,7 +20,7 @@ export const ana: Person = {
   name: 'Ana Gómez',
   email: 'ana@example.com',
   roles: [{ id: '0190a000-0000-7000-8000-00000000a001', name: 'Administrador' }],
-  permissions: [...permissionIds],
+  permissions: catalog.permissions.map((one) => one.id),
   rolesChangedBy: null,
   rolesChangedAt: null,
 };
@@ -52,7 +52,7 @@ export const sceneRoles = [
   { ...adminRole, description: 'Puede todo: las personas, sus sesiones y los roles.' },
 ];
 export const sceneRoleRows = () => [
-  { ...sceneRoles[0], system: true, version: 1, permissions: [...permissionIds] },
+  { ...sceneRoles[0], system: true, version: 1, permissions: ana.permissions },
 ];
 
 // La lista de Usuarios, que el marco abre al entrar: la persona y dos más, inventadas.

@@ -2,13 +2,7 @@
 // resuelto para cualquier vista: qué hay que corregir y el motivo de cada cosa, quiénes lo tienen y
 // qué les pasa al guardar, cada grupo de permisos con lo tildado y lo que queda atado, la vista previa
 // y el resumen del celular.
-import {
-  type PermissionGroup,
-  type PermissionId,
-  permissionGroups,
-  permissionOf,
-  permissions,
-} from '@ferrebress/shared/contracts/permissions';
+import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
 import { maxRoleDescription, maxRoleName } from '@ferrebress/shared/contracts/roles';
 import type { PersonRow } from '@ferrebress/shared/contracts/users';
 import { initialsOf } from '../logic.ts';
@@ -16,7 +10,7 @@ import { type Draft, type DraftErrors, holdersOf, type PersonError, tiedBy } fro
 import { facesOf } from './lines.ts';
 import { rolesTexts as t } from './texts.ts';
 
-const groups = Object.keys(permissionGroups) as PermissionGroup[];
+const { groups, permissions, permissionOf } = catalog;
 const quoted = (ids: PermissionId[]) => ids.map((id) => `«${permissionOf(id).name}»`);
 
 export const nameProblem = (error: DraftErrors['name']) =>
@@ -98,13 +92,13 @@ export function permissionLines(draft: Draft, errors: DraftErrors | undefined) {
   return {
     noPermissions: errors?.permissions ? t.noPermissionsError : undefined,
     selfGroup: errors?.self ? permissionOf(errors.self).group : undefined,
-    groups: groups.map((group) => {
+    groups: groups.map(({ id: group, name, detail }) => {
       const items = permissions.filter((one) => one.group === group);
       const count = items.filter((one) => draft.permissions.includes(one.id)).length;
       return {
         group,
-        name: permissionGroups[group].name,
-        detail: permissionGroups[group].detail,
+        name,
+        detail,
         some: count > 0,
         count: t.ofTotal(count, items.length),
         items: items.map((one) => {
@@ -136,13 +130,13 @@ export function previewLines(draft: Draft) {
     name: draft.name.trim() || t.name,
     description: draft.description.trim() || undefined,
     lead: draft.id ? t.previewLead : t.previewLeadNew,
-    groups: groups.map((group) => {
+    groups: groups.map(({ id: group, name }) => {
       const count = permissions.filter(
         (one) => one.group === group && draft.permissions.includes(one.id),
       ).length;
       return {
         group,
-        name: permissionGroups[group].name,
+        name,
         on: count > 0,
         text: count ? t.permissions(count) : t.noPermissions,
       };

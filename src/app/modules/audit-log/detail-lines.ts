@@ -1,7 +1,8 @@
 // El detalle de una acción (05 · R4.7, R2.6), resuelto para cualquier vista: su marca, cuándo pasó
 // (con la hora del dispositivo si la trajo), a quiénes, qué cambió en palabras y desde dónde.
+
+import { catalog } from '@ferrebress/shared/assembly/permissions';
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
-import { isPermission, permissionOf } from '@ferrebress/shared/contracts/permissions';
 import { browserOf, businessDay, dayTitle, timeOf } from './logic.ts';
 import { iconOf, saidOf } from './row-lines.ts';
 import { texts } from './texts.ts';
@@ -13,7 +14,7 @@ function shown(field: string, value: unknown): string {
   if (!Array.isArray(value)) return String(value);
   const named =
     field === 'permissions'
-      ? value.map((id) => (isPermission(id) ? permissionOf(id).name : id))
+      ? value.map((id) => (catalog.isPermission(id) ? catalog.permissionOf(id).name : id))
       : value;
   return named.join(', ');
 }

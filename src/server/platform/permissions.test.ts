@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { describe, expect, it } from 'vitest';
 import { permissionsHash } from '../../shared/contracts/can.ts';
 import { createRateLimiter } from './limits/rate-limit.ts';
-import { createPermissionGate, permissionsHashOf, permissionsOf } from './permissions.ts';
+import { createPermissionGate, needOf, permissionsHashOf, permissionsOf } from './permissions.ts';
 import { createSessionGate } from './session.ts';
 import type { AuditEvent } from './storage/audit/write.ts';
 
@@ -37,6 +37,12 @@ function setUp(granted: Record<string, string[]>) {
   const http = new Hono();
   http.get('/ver', sessions.require, gate.require('users.view'), (c) =>
     c.json({ ok: true, hash: permissionsHashOf(c) }),
+  );
+  http.get(
+    '/conteos',
+    sessions.require,
+    gate.require({ all: ['stock-counts.use'], any: ['stock-counts.count', 'stock.adjust'] }),
+    (c) => c.json({ ok: true }),
   );
   http.get('/solo-sesion', sessions.require, (c) => c.json({ hash: permissionsHashOf(c) }));
   return { http, gate, recorded, asked: () => asked };
@@ -79,6 +85,34 @@ describe('el paso de permisos (02 · R7.6)', () => {
     const { gate } = setUp({ ana: ['audit-log.view'] });
     expect(await gate.of('ana')).toEqual(['audit-log.view']);
     expect(await gate.of('beto')).toEqual([]);
+  });
+
+  it('una condición (`Need`): todos los de `all` y alguno de `any`; si no, 403 con el primero que falta', async () => {
+    const { http, recorded } = setUp({
+      ana: ['stock-counts.use', 'stock.adjust'],
+      beto: ['stock-counts.count'],
+      caro: ['stock-counts.use'],
+    });
+    expect((await http.request('/conteos', as('ana'))).status).toBe(200);
+    const beto = await http.request('/conteos', as('beto'));
+    expect([beto.status, await beto.json()]).toEqual([
+      403,
+      { error: 'forbidden', permission: 'stock-counts.use' },
+    ]);
+    const caro = await http.request('/conteos', as('caro'));
+    expect(await caro.json()).toEqual({ error: 'forbidden', permission: 'stock-counts.count' });
+    expect(recorded.map((event) => event.data)).toEqual([
+      { permission: 'stock-counts.use', path: '/conteos' },
+      { permission: 'stock-counts.count', path: '/conteos' },
+    ]);
+  });
+
+  it('cada paso dice lo que pide, para la prueba de cerrado por defecto; lo demás no pide nada', () => {
+    const { gate } = setUp({});
+    const need = { any: ['users.view', 'roles.manage'] } as const;
+    expect(needOf(gate.require('users.view'))).toBe('users.view');
+    expect(needOf(gate.require(need))).toEqual(need);
+    expect(needOf(() => undefined)).toBeUndefined();
   });
 
   it('sin sesión no hay permisos ni huella', async () => {

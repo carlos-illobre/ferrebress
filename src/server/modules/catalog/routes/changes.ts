@@ -5,6 +5,8 @@
 // foto elegida se traba antes de escribir, así la limpieza no la borra en el medio. Si una lista de su proveedor se
 // está aplicando, espera su turno como mucho 5 s. Contesta el producto como quedó, o el de ahora si
 // otro lo cambió antes.
+
+import type { PermissionId } from '@ferrebress/shared/assembly/permissions';
 import { barcodeOf } from '@ferrebress/shared/catalog/barcode';
 import {
   type BarcodeBody,
@@ -18,7 +20,6 @@ import {
   unitBody,
   vatBody,
 } from '@ferrebress/shared/contracts/catalog';
-import type { PermissionId } from '@ferrebress/shared/contracts/permissions';
 import type { Context } from 'hono';
 import { type Kysely, sql, type Transaction } from 'kysely';
 import { bySchema, readBody } from '../../../platform/guards.ts';

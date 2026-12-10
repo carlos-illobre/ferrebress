@@ -818,6 +818,14 @@ En una instalación nueva, el comando del primer Administrador (R1.2) le da los 
   ([assembly.md](assembly.md)), con **el orden de los grupos** de 02 · E66 (Usuarios, Vender,
   Catálogo, Depósito, Compras, Clientes, Caja, Negocio, Mejoras y errores, Procesos, Sin conexión,
   Administración, Configuración y Conectar una IA).
+- **El paso de cada ruta, `permissions.require(need)`,** deja su `need` en el paso (`needOf`, en la
+  plataforma): la prueba de cerrado por defecto lo lee de los pasos de cada ruta registrada y lo compara
+  con su tabla, así una ruta que no lo declara no pasa. Las dos de vincular la huella (`/api/passkeys` y
+  sus opciones) piden la sesión dentro de la ruta, porque miran además que se haya pasado por Google hace
+  poco: la prueba las nombra aparte.
+- **El ícono de cada permiso y de cada grupo** (`frame/permission-icons.ts`) cubre el catálogo entero: el
+  de la maqueta si la vista ya lo dibuja y, si no, uno parecido de los que dibuja; una prueba exige uno por
+  permiso y por grupo.
 - **Lo incluido se cierra en el catálogo** (`includes` y `extends`, ADR-027), y la pantalla del rol
   tilda lo incluido con candado (E70, E94). «Vender sobre el límite» y «Ajustar la caja» no los incluye
   nadie (E66): lo prueba el catálogo.
@@ -936,7 +944,7 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
 - **«Salir» avisa** con `onSignOut(listener)` del módulo `sign-in` de la aplicación: cada oyente corre
   al tocar «Salir», con la sesión todavía guardada, también sin conexión.
 - **`audit-log.view` ya no incluye `price-lists.costs`** («Ver quién hizo qué» no suma «Ver costos»): cambio
-  de código de la E1a en `src/shared/contracts/permissions.ts`.
+  de código de la E1a en el `extends` de `src/shared/assembly/permissions.ts`.
 - **`tickets.handle`** en el grupo «Mejoras y errores», sumado al Administrador (R1.3); **`ai.key`** del
   Superadministrador, que no se suma al Administrador, y E119.
 

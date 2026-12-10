@@ -1,7 +1,7 @@
 // Elegir roles (R3.3, R7.5), resuelto para cualquier vista: cada rol con si está elegido, tildar o
 // destildar uno, lo que va a poder con los elegidos (y de cuáles le viene cada permiso) y lo que
 // cambia contra los que tiene.
-import { permissions } from '@ferrebress/shared/contracts/permissions';
+import { catalog } from '@ferrebress/shared/assembly/permissions';
 import type { RoleRow, RoleSummary } from '@ferrebress/shared/contracts/roles';
 
 export const picksOf = (roles: readonly RoleSummary[], chosen: readonly string[]) =>
@@ -18,7 +18,7 @@ export const toggled = (chosen: readonly string[], id: string) =>
 // Cada permiso, si lo va a tener y de qué roles le viene; mientras no llegaron los roles, ninguno.
 export function abilitiesOf(roleRows: readonly RoleRow[] | undefined, chosen: readonly string[]) {
   const giving = (roleRows ?? []).filter((role) => chosen.includes(role.id));
-  return permissions.map((one) => {
+  return catalog.permissions.map((one) => {
     const from = giving.filter((role) => (role.permissions as string[]).includes(one.id));
     return {
       id: one.id,

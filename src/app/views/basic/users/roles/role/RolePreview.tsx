@@ -2,7 +2,7 @@
 // por parte de la aplicación, cuántos permisos da, con una marca verde si da alguno o gris si no. Al
 // pie, que se puede cambiar cuando se quiera.
 import {
-  groupIcons,
+  groupIcon,
   type RoleScreenModel,
   rolesTexts as t,
 } from '../../../../../modules/users/model.ts';
@@ -25,7 +25,7 @@ export function RolePreview({ role }: { role: RoleScreenModel }) {
         {preview.groups.map((group) => (
           <li key={group.group}>
             <span class="users-item-icon">
-              <Icon name={groupIcons[group.group]} size="small" />
+              <Icon name={groupIcon(group.group)} size="small" />
             </span>
             <span>
               <b>{group.name}</b>

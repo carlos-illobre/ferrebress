@@ -2,12 +2,7 @@
 // activa (la unión de sus roles), guardados en memoria hasta que cambian; si una persona tiene más
 // que otra (R7.11); los roles de cada una para las pastillas (R3.1); quiénes tienen un permiso
 // («Sin permiso», R7.7); y, al arrancar, los permisos nuevos que se le suman al Administrador (R7.4).
-import {
-  isPermission,
-  type PermissionId,
-  permissionIds,
-  permissions,
-} from '@ferrebress/shared/contracts/permissions';
+import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
 import type { HoldersResponse, RoleSummary } from '@ferrebress/shared/contracts/roles';
 import type { Kysely } from 'kysely';
 import { createGuardedMemory } from '../../../platform/memory.ts';
@@ -21,7 +16,7 @@ export function createAccess(platform: Platform) {
   const memory = createGuardedMemory<string, PermissionId[]>();
   const permissionsOf = (userId: string): Promise<PermissionId[]> =>
     memory.load(userId, async () =>
-      (await data().permissionsOf(userId, true)).filter(isPermission),
+      (await data().permissionsOf(userId, true)).filter(catalog.isPermission),
     );
 
   platform.events.on(
@@ -38,7 +33,7 @@ export function createAccess(platform: Platform) {
     // también si está dada de baja (dar de alta).
     async outranks(asking: string, target: string): Promise<boolean> {
       return outranks(
-        (await data().permissionsOf(target, false)).filter(isPermission),
+        (await data().permissionsOf(target, false)).filter(catalog.isPermission),
         await permissionsOf(asking),
       );
     },
@@ -54,9 +49,11 @@ export function createAccess(platform: Platform) {
 }
 
 // R7.4: los permisos que el sistema todavía no conocía se le suman al Administrador, en una
-// transacción (§ 16); queda anotado.
+// transacción (§ 16); queda anotado. Los del Superadministrador no (Zócalo 02 · R7.4): los recibe él
+// cuando el arranque lo conozca (users.md § 25.3).
 // Y cada rol recibe lo que incluyen sus permisos, aunque la inclusión sea más nueva (R7.1).
-const inclusions = permissions.flatMap((one) =>
+const permissionIds = catalog.permissions.filter((one) => !one.superadmin).map((one) => one.id);
+const inclusions = catalog.permissions.flatMap((one) =>
   one.includes.map((included) => [one.id, included] as const),
 );
 

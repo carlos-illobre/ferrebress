@@ -2,10 +2,9 @@
 // y «n de m»; al abrir el rol, solo el primero desplegado (pedido de Carlos), y uno con un problema se
 // despliega solo. Cada permiso con su casilla, su ícono y, en la computadora, su explicación. Lo
 // incluido en otro tildado queda con candado y lo dice al lado (E36).
-import type { PermissionGroup } from '@ferrebress/shared/contracts/permissions';
 import { useState } from 'preact/hooks';
 import {
-  groupIcons,
+  groupIcon,
   permissionIcons,
   type RoleScreenModel,
   rolesTexts as t,
@@ -61,7 +60,7 @@ function Group(props: {
         data-mark=""
       >
         <span class="users-item-icon">
-          <Icon name={groupIcons[group.group]} />
+          <Icon name={groupIcon(group.group)} />
         </span>
         <span class="role-group-name">
           <b>{group.name}</b>
@@ -84,10 +83,8 @@ function Group(props: {
 export function RolePermissions({ role }: { role: RoleScreenModel }) {
   const lines = role.permissionLines;
   // vista: los grupos desplegados; al abrir, solo el primero.
-  const [open, setOpen] = useState<PermissionGroup[]>(() =>
-    lines.groups.slice(0, 1).map((g) => g.group),
-  );
-  const flip = (group: PermissionGroup) => () =>
+  const [open, setOpen] = useState<string[]>(() => lines.groups.slice(0, 1).map((g) => g.group));
+  const flip = (group: string) => () =>
     setOpen((now) => (now.includes(group) ? now.filter((one) => one !== group) : [...now, group]));
   return (
     <section class="role-step" aria-labelledby="role-permissions">

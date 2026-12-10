@@ -1,7 +1,8 @@
 // Las rutas de los roles (02 · R7, R3.3, R3.8; diseño de 02, §§ 18 y 23), desde la aplicación:
 // crear, cambiar y borrar roles, darlos al autorizar y qué permite cada uno.
-import { permissionIds } from '@ferrebress/shared/contracts/permissions';
+
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { adminPermissions } from '../../../testing/users/administrator.ts';
 import { createRolesKit, type RolesKit } from '../../../testing/users/roles-kit.ts';
 
 describe('los roles, desde Usuarios', () => {
@@ -20,7 +21,7 @@ describe('los roles, desde Usuarios', () => {
         description: expect.any(String),
         system: true,
         version: 1,
-        permissions: [...permissionIds].sort(),
+        permissions: adminPermissions,
       },
     ]);
     expect((await kit.row(kit.adminId)).roleIds).toEqual([roles[0].id]);
@@ -61,7 +62,7 @@ describe('los roles, desde Usuarios', () => {
       { name: '   ', permissions: ['users.view'] },
       { name: 'Otro', permissions: [] },
       { name: 'Otro', permissions: ['users.view', 'users.view'] },
-      { name: 'Otro', permissions: ['sales.sell'] },
+      { name: 'Otro', permissions: ['users.delete'] },
       { name: 'Otro', permissions: ['users.view'], system: true },
     ])
       expect((await create(body)).status).toBe(400);

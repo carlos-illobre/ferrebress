@@ -3,7 +3,7 @@
 // el límite de cambios de Usuarios; lo que da algo pide Google o la huella reciente (R3.8). Cada
 // cambio queda en la auditoría con lo de antes y lo de después, con nombres (así se lee aunque el
 // rol se borre); cada rechazo, una vez por minuto por motivo y por quien lo pide.
-import { isPermission } from '@ferrebress/shared/contracts/permissions';
+import { catalog } from '@ferrebress/shared/assembly/permissions';
 import {
   changeRoleBody,
   createRoleBody,
@@ -34,7 +34,7 @@ export async function roleRows(platform: Platform): Promise<RoleRow[]> {
     permissions: granting
       .filter((row) => row.roleId === role.id)
       .map((row) => row.permission)
-      .filter(isPermission)
+      .filter(catalog.isPermission)
       .sort(),
   }));
 }
@@ -99,7 +99,7 @@ export function registerRoleRoutes(platform: Platform, changes: RoleChanges, acc
   // «Sin permiso» (R7.7): con cualquier sesión, solo nombres de personas activas.
   http.get('/api/permissions/:permission/holders', sessions.require, async (c) => {
     const permission = c.req.param('permission');
-    if (!isPermission(permission)) return fail(c, 404, 'not-found');
+    if (!catalog.isPermission(permission)) return fail(c, 404, 'not-found');
     const users = await usersData(platform.db as Kysely<UsersTables>).findAll();
     return c.json(await access.holders(permission, new Map(users.map((user) => [user.id, user]))));
   });
@@ -112,7 +112,7 @@ async function rowOf(platform: Platform, roleId: string): Promise<RoleRow | unde
     data.roleById(roleId),
     data.rolePermissionsOf(roleId),
   ]);
-  return role && { ...role, permissions: permissions.filter(isPermission).sort() };
+  return role && { ...role, permissions: permissions.filter(catalog.isPermission).sort() };
 }
 
 // Crear, cambiar y borrar roles.

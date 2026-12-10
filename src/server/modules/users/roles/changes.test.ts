@@ -213,7 +213,7 @@ describe('los cambios de roles', () => {
     expect(holders.body.roles[0].people).toContain('Lucía');
     expect(holders.body.roles[0].people).toContain('Sin nombre');
     expect(JSON.stringify(holders.body)).not.toContain('@');
-    expect((await named.device.request('/api/permissions/sales.sell/holders')).status).toBe(404);
+    expect((await named.device.request('/api/permissions/users.delete/holders')).status).toBe(404);
     await kit3.server.close();
   });
 });

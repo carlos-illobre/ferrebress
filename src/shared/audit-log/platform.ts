@@ -1,6 +1,6 @@
 // Los tipos de acción que anota la plataforma, para cualquier módulo, en Quién hizo qué: los
 // pedidos frenados por un límite, los que no venían de la aplicación y los permisos que faltaron.
-import { permissions } from '../contracts/permissions.ts';
+import { catalog } from '../assembly/permissions.ts';
 import { type Entry, text } from './kinds.ts';
 
 const topics: Record<string, string> = {
@@ -33,7 +33,7 @@ export const platformTypes = {
     name: 'Quiso usar algo sin permiso',
     shows: ['permission'],
     says: (e) => {
-      const permission = permissions.find((one) => one.id === e.data.permission);
+      const permission = catalog.permissions.find((one) => one.id === e.data.permission);
       return [text(`Quiso usar algo sin el permiso «${permission?.name ?? 'que hace falta'}»`)];
     },
   },

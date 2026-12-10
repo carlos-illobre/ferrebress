@@ -1,6 +1,7 @@
-// El ícono de cada permiso y de cada parte (02 · R7.1): el mismo en «Sin permiso» y en la pestaña
-// Roles (maqueta users-roles/final).
-import type { PermissionGroup, PermissionId } from '@ferrebress/shared/contracts/permissions';
+// El ícono de cada permiso y de cada grupo del catálogo (02 · R7.1): el mismo en «Sin permiso» y en la
+// pestaña Roles. Los de la maqueta (users-roles/final y, para los que no están ahí, la 1.5, people.js)
+// cuando la vista ya sabe dibujarlos; si no, uno parecido de los que dibuja.
+import type { PermissionId } from '@ferrebress/shared/assembly/permissions';
 import type { IconName } from '../../platform/view/icon-name.ts';
 
 export const permissionIcons: Record<PermissionId, IconName> = {
@@ -9,19 +10,82 @@ export const permissionIcons: Record<PermissionId, IconName> = {
   'users.cut': 'scissors',
   'roles.manage': 'shield',
   'audit-log.view': 'file-text',
-  'offline.work': 'wifi-off',
-  'settings.change': 'sliders-horizontal',
-  'anomalies.review': 'triangle-alert',
+  'sales.sell': 'shopping-cart',
+  'sales.manual-price': 'pencil-line',
+  'sales.over-discount': 'percent',
+  'sales.on-account': 'notebook-pen',
+  'sales.over-limit': 'triangle-alert',
+  'sales.today': 'receipt',
+  'sales.other-days': 'calendar',
+  'sales.void-today': 'circle-x',
+  'sales.void-any': 'file-x',
+  'sales.returns': 'rotate-ccw',
+  'sales.exchange-without-sale': 'refresh-cw',
+  'sales.not-sold': 'ban',
   'price-lists.costs': 'tag',
   'price-lists.suppliers': 'store',
   'price-lists.load': 'package',
   'catalog.margins': 'badge-percent',
   'catalog.products': 'ruler',
+  'catalog.merge': 'link',
+  'price-lists.ai-chat': 'sparkles',
+  'catalog.duplicates': 'copy',
+  'price-lists.ai-readers': 'scan-line',
+  'price-lists.formats': 'file-up',
+  'price-lists.own': 'archive',
+  'price-lists.dollars': 'circle-dollar-sign',
+  'stock.adjust': 'sliders-horizontal',
+  'stock-counts.count': 'clipboard-check',
+  'stock-counts.use': 'clipboard-list',
+  'purchases.order': 'clipboard-list',
+  'purchases.receive': 'package',
+  'purchases.void': 'file-x',
+  'purchases.pay': 'send',
+  'purchases.debt': 'notebook-pen',
+  'customers.view': 'user-round',
+  'customers.manage': 'users',
+  'customers.collect': 'circle-dollar-sign',
+  'customers.refund-credit': 'undo-2',
+  'business-overview.close-register': 'lock',
+  'business-overview.cash-move': 'arrow-right',
+  'business-overview.closings': 'file-text',
+  'business-overview.adjust-register': 'calculator',
+  'business-overview.view': 'chart-column',
+  'business-overview.profit': 'circle-dollar-sign',
+  'business-overview.expenses': 'receipt',
+  'business-overview.full': 'chart-column',
+  'tickets.handle': 'bug',
+  'processes.view': 'workflow',
+  'processes.draw': 'pencil',
+  'offline.work': 'wifi-off',
+  'settings.change': 'sliders-horizontal',
+  'anomalies.review': 'triangle-alert',
+  'administration.full': 'settings',
+  'ai.use': 'sparkles',
+  'ai.key': 'key-round',
+  'sales.arca-certificate': 'file-check',
+  'device-settings.full': 'settings',
+  'device-link.mirror': 'monitor-smartphone',
+  'keyboard-shortcuts.use': 'zap',
+  'mcp.connect': 'plug-zap',
 };
 
-export const groupIcons: Record<PermissionGroup, IconName> = {
+// Por el identificador del grupo, que el catálogo no cierra en un tipo: la prueba mira que estén todos.
+const groupIcons: Readonly<Record<string, IconName>> = {
   users: 'users',
-  offline: 'wifi-off',
+  sales: 'shopping-cart',
   catalog: 'tags',
+  stock: 'package',
+  purchases: 'clipboard-list',
+  customers: 'user-round',
+  cash: 'calculator',
+  business: 'chart-column',
+  tickets: 'bug',
+  processes: 'workflow',
+  offline: 'wifi-off',
   administration: 'sliders-horizontal',
+  settings: 'settings',
+  mcp: 'plug-zap',
 };
+
+export const groupIcon = (group: string): IconName => groupIcons[group] as IconName;

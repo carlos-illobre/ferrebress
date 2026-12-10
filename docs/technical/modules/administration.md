@@ -164,7 +164,7 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
 ### Código común
 
 - `src/shared/contracts/administration.ts`: la lista de ajustes, sus formas y sus errores.
-- `src/shared/contracts/permissions.ts`: el grupo `administration` y el permiso `settings.change`,
+- `src/shared/contracts/permissions/administration.ts`: el grupo `administration` y el permiso `settings.change`,
   «Cambiar los ajustes».
 - `src/shared/audit-log/administration.ts`: cómo se ve `settings.changed` en Quién hizo qué.
 - `src/shared/pricing/rounding.ts`: el redondeo para arriba al paso, en centavos enteros (E15 a E17). Lo

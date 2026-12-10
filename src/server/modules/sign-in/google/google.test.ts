@@ -1,4 +1,3 @@
-import { permissionIds } from '@ferrebress/shared/contracts/permissions';
 import { sql } from 'kysely';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
@@ -6,6 +5,7 @@ import {
   createSignInServer,
   type SignInServer,
 } from '../../../testing/sign-in/sign-in-server.ts';
+import { adminPermissions } from '../../../testing/users/administrator.ts';
 
 describe('entrar con Google', () => {
   let server: SignInServer;
@@ -32,7 +32,7 @@ describe('entrar con Google', () => {
         name: 'Ana Gómez',
         email: 'admin@example.com',
         roles: [{ id: expect.any(String), name: 'Administrador' }],
-        permissions: [...permissionIds].sort(),
+        permissions: adminPermissions,
         rolesChangedBy: null,
         rolesChangedAt: null,
       },

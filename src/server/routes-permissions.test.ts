@@ -1,13 +1,15 @@
-// Cerrado por defecto (diseño de 02, § 21): cada ruta de /api dice qué pide, su permiso o solo la
+// Cerrado por defecto (diseño de 02, § 21): cada ruta de /api dice qué pide, su `need` o solo la
 // sesión, o que es pública (entrar, la salud del servidor). Esta prueba recorre las rutas que tiene
-// Hono: una ruta nueva que no está en la tabla no pasa. Y cada una se pide sin lo que pide: sin la
-// sesión, 401; sin el permiso, 403 con el que falta, y la sesión sigue (02 · R7.6).
-import type { PermissionId } from '@ferrebress/shared/contracts/permissions';
+// Hono y lee lo que declara cada una en sus pasos: una ruta nueva que no está en la tabla, o que no
+// pide lo que dice la tabla, no pasa. Y cada una se pide sin lo que pide: sin la sesión, 401; sin el
+// permiso, 403 con el que falta, y la sesión sigue (02 · R7.6).
+import { missingPermission, type Need } from '@ferrebress/shared/contracts/can';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { needOf } from './platform/permissions.ts';
 import { createDevice } from './testing/sign-in/sign-in-server.ts';
 import { createRolesKit, type RolesKit } from './testing/users/roles-kit.ts';
 
-type Needs = 'public' | 'session' | PermissionId;
+type Needs = 'public' | 'session' | Need;
 
 const routes: Record<string, Needs> = {
   'GET /api/health': 'public',
@@ -128,14 +130,37 @@ describe('lo que pide cada ruta de /api', () => {
   });
   afterAll(() => kit.server.close());
 
-  it('cada ruta registrada dice lo que pide', () => {
-    const registered = new Set(
-      (kit.server.http.routes as { method: string; path: string }[])
-        // Los pasos de todas las rutas (`/api/*`) no son rutas; una ruta para todos los métodos, sí.
-        .filter((route) => route.path.startsWith('/api/') && !route.path.endsWith('*'))
-        .map((route) => `${route.method} ${route.path}`),
+  // Las únicas que piden la sesión dentro de la ruta y no en un paso: vincular la huella mira además
+  // que se haya pasado por Google hace poco (sign-in, `requireSession`). Su 401 lo prueba abajo.
+  const sessionInside = ['POST /api/passkeys/options', 'POST /api/passkeys'];
+
+  // Lo que declara cada ruta registrada en sus pasos: el `need` del paso de permisos o, si no tiene, la
+  // sesión si la exige, y si no, nada.
+  const declared = () => {
+    const steps = new Map<string, unknown[]>();
+    // Los pasos de todas las rutas (`/api/*`) no son rutas; una ruta para todos los métodos, sí.
+    for (const route of kit.server.http.routes as {
+      method: string;
+      path: string;
+      handler: unknown;
+    }[])
+      if (route.path.startsWith('/api/') && !route.path.endsWith('*')) {
+        const key = `${route.method} ${route.path}`;
+        steps.set(key, [...(steps.get(key) ?? []), route.handler]);
+      }
+    const needOfRoute = (handlers: unknown[]): Needs =>
+      handlers.map(needOf).find((need) => need !== undefined) ??
+      (handlers.includes(kit.server.platform.sessions.require) ? 'session' : 'public');
+    return Object.fromEntries(
+      [...steps].map(([key, handlers]) => [
+        key,
+        sessionInside.includes(key) ? 'session' : needOfRoute(handlers),
+      ]),
     );
-    expect([...registered].sort()).toEqual(Object.keys(routes).sort());
+  };
+
+  it('cada ruta registrada declara su `need`, y es el de la tabla', () => {
+    expect(declared()).toEqual(routes);
   });
 
   // Lo mismo con los temas del canal: cada uno dice si se escucha sin sesión, y uno nuevo que no está
@@ -182,7 +207,8 @@ describe('lo que pide cada ruta de /api', () => {
   });
 
   it('users-E47: sin el permiso, 403 con el que falta, y la sesión sigue', async () => {
-    const nobody = await kit.person([await kit.role('Sin Usuarios', ['offline.work'])]);
+    const granted = ['offline.work'] as const;
+    const nobody = await kit.person([await kit.role('Sin Usuarios', [...granted])]);
     for (const [route, needs] of Object.entries(routes)) {
       if (needs === 'public' || needs === 'session') continue;
       const method = route.split(' ')[0];
@@ -194,7 +220,7 @@ describe('lo que pide cada ruta de /api', () => {
       expect([route, reply.status, reply.body]).toEqual([
         route,
         403,
-        { error: 'forbidden', permission: needs },
+        { error: 'forbidden', permission: missingPermission({ permissions: granted }, needs) },
       ]);
     }
     expect((await nobody.device.request('/api/start')).body.person.userId).toBe(nobody.id);

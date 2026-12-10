@@ -25,6 +25,17 @@ describe('las consultas de cada ruta de Usuarios', () => {
     await admin.request('/api/users');
   });
 
+  it('el paso de permisos: cero consultas con la persona en memoria; una, roles y permisos juntos, si no (§ 22)', async () => {
+    const { permissions } = kit.server.platform;
+    const { userId } = (await admin.request('/api/start')).body.person;
+    expect(await kit.server.countQueries(() => permissions.of(userId))).toBe(0);
+    const roles = [(await admin.request('/api/users')).body.roles[0].id];
+    const { person } = (await admin.request('/api/users', { email: 'paso@example.com', roles }))
+      .body;
+    expect(await kit.server.countQueries(() => permissions.of(person.id))).toBe(1);
+    expect(await kit.server.countQueries(() => permissions.of(person.id))).toBe(0);
+  });
+
   it('las de las personas', async () => {
     for (let i = 0; i < 3; i++) await kit.linkedPhone();
     const counts: Record<string, number> = {};

@@ -2,8 +2,9 @@
 // (venció o la cerraron desde otro lado), la entrada va encima de lo que había sin borrarlo (R3.4):
 // lo que pide «Ver costos» deja de estar en la página en ese momento, así quien se sienta después no
 // lo lee debajo de la entrada; vuelve al entrar de nuevo.
+
+import type { PermissionId } from '@ferrebress/shared/assembly/permissions';
 import { can } from '@ferrebress/shared/contracts/can';
-import type { PermissionId } from '@ferrebress/shared/contracts/permissions';
 import { sessionClosed } from '../../platform/server/api.ts';
 import { useStore } from '../../platform/store.ts';
 import { person } from './session.ts';

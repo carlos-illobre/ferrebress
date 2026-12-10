@@ -42,8 +42,8 @@ con los de la ferretería (rompe «Lo genérico y lo de la ferretería»); solo 
   Cada acción muestra sus importes solo a quien tiene el permiso de la pantalla de donde viene, con una
   sola forma para todos los módulos: `shownWith` en cada campo con importe del grupo de la auditoría
   del módulo; sin el permiso, el servidor no manda el valor y la vista pone «$ •••». El código de hoy
-  todavía incluye «Ver costos» en «Ver quién hizo qué» (`src/shared/contracts/permissions.ts`): se saca
-  en E1a.
+  todavía incluye «Ver costos» en «Ver quién hizo qué» (el `extends` de `src/shared/assembly/permissions.ts`):
+  se saca en E1a.
 - **El catálogo** (`createPermissionCatalog`, genérico) junta las declaraciones, cierra las
   inclusiones (también las encadenadas) y falla al arrancar si un identificador se repite, si una
   inclusión nombra uno que no existe, si hay un ciclo o **si un permiso sin `superadmin` incluye,

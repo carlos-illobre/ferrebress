@@ -1,8 +1,9 @@
 // El menú (00 · R1.1 y R1.2): las cinco partes en su orden, y las opciones de Más. Una opción sin
 // pantalla todavía no existe: dice «Pronto» y no se abre, en pruebas y en producción (R1.3). Cada
 // módulo, cuando llegue, le pone su pantalla a la opción que le toca.
+
+import type { PermissionId } from '@ferrebress/shared/assembly/permissions';
 import { can } from '@ferrebress/shared/contracts/can';
-import type { PermissionId } from '@ferrebress/shared/contracts/permissions';
 import { navigate } from '../../platform/router.ts';
 import type { IconName } from '../../platform/view/icon-name.ts';
 

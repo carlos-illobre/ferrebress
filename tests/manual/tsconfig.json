@@ -9,7 +9,6 @@
   "include": [
     "**/*.ts",
     "../../src/shared/contracts/sign-in.ts",
-    "../../src/shared/contracts/permissions.ts",
     "../../src/shared/contracts/permissions/**/*.ts",
     "../../src/shared/assembly/permissions.ts",
     "../../src/shared/contracts/can.ts",

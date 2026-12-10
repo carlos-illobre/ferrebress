@@ -74,10 +74,8 @@ describe('cambiar un producto', () => {
   it('catalog-E18: «Cambiar márgenes» incluye «Ver costos»', async () => {
     const one = await kit.product(id, kit.margins.device);
     expect(one).toHaveProperty('cost', '1500000000');
-    const { permissions } = await import('@ferrebress/shared/contracts/permissions');
-    expect(permissions.find((one) => one.id === 'catalog.margins')?.includes).toEqual([
-      'price-lists.costs',
-    ]);
+    const { catalog } = await import('@ferrebress/shared/assembly/permissions');
+    expect(catalog.permissionOf('catalog.margins').includes).toEqual(['price-lists.costs']);
   });
 
   it('el IVA, con su texto en Quién hizo qué', async () => {

@@ -1,8 +1,7 @@
 // Los permisos en el marco, sin HTML (02 · R7.7, R7.8): qué se mira (lo de adentro con su propio
 // permiso), «Sin permiso» al abrir por la dirección algo que no puede usar y «Ya no tenés permiso»
 // cuando se lo sacan con la pantalla abierta.
-import type { PermissionId } from '@ferrebress/shared/contracts/permissions';
-import { permissionOf } from '@ferrebress/shared/contracts/permissions';
+import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
 import type { HoldersResponse } from '@ferrebress/shared/contracts/roles';
 import type { Person } from '@ferrebress/shared/contracts/sign-in';
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
@@ -104,7 +103,7 @@ function holdersLines(holders: HoldersResponse) {
 
 // «Sin permiso»: qué permiso falta, quiénes lo tienen (lo trae el servidor) y copiar el pedido.
 export function useNoPermission(person: Person, option: Option & { permission: PermissionId }) {
-  const permission = permissionOf(option.permission);
+  const permission = catalog.permissionOf(option.permission);
   // local: lo que trae el servidor para este dispositivo.
   const [holders, setHolders] = useState<HoldersResponse>();
   useEffect(() => {

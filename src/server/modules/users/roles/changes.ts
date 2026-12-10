@@ -3,7 +3,7 @@
 // roles». Dar algo sin haber confirmado quién es (R3.8) se deshace. Cada cambio deja en la
 // auditoría lo de antes y lo de después, con nombres e id, así se lee aunque el rol se renombre o se
 // borre.
-import { withIncluded } from '@ferrebress/shared/contracts/permissions';
+import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { maxRoleDescription, maxRoleName, maxRoles } from '@ferrebress/shared/contracts/roles';
 import { newId } from '../../../platform/ids.ts';
 import type { Platform } from '../../../platform/modules.ts';
@@ -61,7 +61,7 @@ const createRole =
   async (data: Data): Promise<Done<Role & { permissions: string[] }>> => {
     if (!confirmed) refuse('confirm-first');
     if ((await data.roles()).length >= maxRoles) refuse('too-many-roles');
-    const permissions = withIncluded(fields.permissions as never);
+    const permissions = catalog.withIncluded(fields.permissions as never);
     const { name, description } = clean(fields);
     const role =
       (await data.insertRole({
@@ -123,7 +123,7 @@ const changeRole =
 
 // Los permisos que va a tener: los pedidos con lo que incluyen, o los de antes.
 const withChanges = (before: string[], asked: string[] | undefined) =>
-  asked ? [...withIncluded(asked as never)].sort() : before;
+  asked ? [...catalog.withIncluded(asked as never)].sort() : before;
 
 // Borrar: ni el del sistema ni uno que alguien tiene (R7.3, R7.4).
 const removeRole =

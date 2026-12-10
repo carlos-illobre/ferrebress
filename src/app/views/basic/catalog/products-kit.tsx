@@ -1,8 +1,9 @@
 // Lo que comparten las pruebas de Catálogo → Productos y la ficha (07 · pantallas 1 y 2): los productos
 // como los trae el servidor, quién los mira y la pantalla montada con un servidor de mentira, en la
 // dirección que diga la prueba.
+
+import type { PermissionId } from '@ferrebress/shared/assembly/permissions';
 import type { Product, ProductRow, ProductsPage } from '@ferrebress/shared/contracts/catalog';
-import type { PermissionId } from '@ferrebress/shared/contracts/permissions';
 import { fireEvent, screen } from '@testing-library/preact';
 import { useCatalogPage } from '../../../modules/catalog/model.ts';
 import { navigate } from '../../../platform/router.ts';

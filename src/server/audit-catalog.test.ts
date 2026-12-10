@@ -3,9 +3,9 @@
 // anota.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { catalog as permissionCatalog } from '@ferrebress/shared/assembly/permissions';
 import { catalog, type Entry, type Piece } from '@ferrebress/shared/audit-log/index';
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
-import { isPermission } from '@ferrebress/shared/contracts/permissions';
 import { describe, expect, it } from 'vitest';
 
 const sources = (dir: string): string[] =>
@@ -74,7 +74,7 @@ describe('el catálogo y lo que anota el servidor', () => {
       for (const match of code.matchAll(
         /(?:record\(c, |recordOnce\(c, [^;]*?|done\(c, |type: |const type = [^;]*?|answer\([^;]*?|\? )'([a-z-]+\.[a-z.-]+|sign-out)'/g,
       ))
-        if (!isPermission(match[1])) recorded.add(match[1] as string);
+        if (!permissionCatalog.isPermission(match[1])) recorded.add(match[1] as string);
     }
     expect(recorded.size).toBeGreaterThan(28);
     expect([...recorded].filter((type) => !(type in catalog))).toEqual([]);

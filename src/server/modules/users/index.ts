@@ -3,7 +3,7 @@
 // olvida lo que recordaba sin que users lo conozca; y declara `user.sessions-cut`, que publica
 // sign-in desde las rutas de Usuarios. En las pruebas de punta a punta, el arranque
 // carga a la primera persona (02, § 7).
-import { isPermission, type PermissionId } from '@ferrebress/shared/contracts/permissions';
+import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
 import type { Kysely } from 'kysely';
 import type { Platform, ServerModule } from '../../platform/modules.ts';
 import { createActive } from './active.ts';
@@ -111,7 +111,7 @@ async function profileOf(platform: Platform, user: User): Promise<Profile> {
   ).profileOf(user.id, user.rolesChangedBy);
   return {
     roles,
-    permissions: permissions.filter(isPermission),
+    permissions: permissions.filter(catalog.isPermission),
     rolesChangedBy: changer && displayName(changer),
     rolesChangedAt: user.rolesChangedAt?.getTime() ?? null,
   };

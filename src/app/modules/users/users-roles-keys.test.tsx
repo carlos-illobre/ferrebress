@@ -37,7 +37,7 @@ describe('la pestaña Roles con el teclado, sin conexión y al salir (02 · R7.1
     expect(document.activeElement).toBe(box);
     expect(box.hasAttribute('data-slash')).toBe(true);
     expect(keyShown(screen.getByRole('button', { name: /Nuevo rol/ }))).toBe('O');
-    search('encar');
+    search('encargado');
     fireEvent.keyDown(box, { key: 'a' });
     fireEvent.keyDown(box, { key: 'Enter' });
     await screen.findByText('Información del rol');

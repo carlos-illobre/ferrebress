@@ -2,7 +2,7 @@
 // permisos o el nombre o el correo de alguien activo que lo tiene, sin mayúsculas ni tildes. Todo en
 // la aplicación, con lo que ya está cargado. El texto de cada rol se arma una vez por lista, no en
 // cada tecla.
-import { permissionOf } from '@ferrebress/shared/contracts/permissions';
+import { catalog } from '@ferrebress/shared/assembly/permissions';
 import type { RoleRow } from '@ferrebress/shared/contracts/roles';
 import type { PersonRow } from '@ferrebress/shared/contracts/users';
 import { plain } from '../../../platform/text.ts';
@@ -16,7 +16,7 @@ export function searchIndex(roles: RoleRow[], people: PersonRow[]): SearchIndex 
     const words = [
       role.name,
       role.description ?? '',
-      ...role.permissions.map((id) => permissionOf(id).name),
+      ...role.permissions.map((id) => catalog.permissionOf(id).name),
       ...holders.flatMap((one) => [one.displayName, one.email]),
     ];
     return { role, text: plain(words.join('\n')) };

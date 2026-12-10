@@ -354,7 +354,7 @@ orden, con la misma forma que la lista. Con más de 2.000 acciones en el día de
 que el módulo 06 la deje elegir, es `America/Argentina/Buenos_Aires`, en un solo lugar
 (`src/shared/time/business.ts`), que el 06 cambia por su ajuste.
 
-**El permiso** va en `src/shared/contracts/permissions.ts`, con la parte «Usuarios»:
+**El permiso** va en `src/shared/contracts/permissions/audit-log.ts`, en el grupo «Usuarios»:
 `audit-log.view`, «Ver quién hizo qué», «Abrir Quién hizo qué y ver todas las acciones de todos, con
 su detalle.». Al arrancar se le suma solo al Administrador (diseño de 02, § 16; E15).
 
@@ -810,7 +810,7 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
 - **El filtro «vía IA»:** el parámetro `via=ai`, que se combina con los demás (Zócalo 05 · E66, E67); usa el
   índice parcial.
 - **`audit-log.view` ya no incluye `price-lists.costs`** (05 · R3.1; arquitectura, «Los permisos de rol»):
-  se saca la inclusión de `src/shared/contracts/permissions.ts` en la misma tarea que pone el `shownWith`
+  se saca la inclusión (el `extends` de `src/shared/assembly/permissions.ts`) en la misma tarea que pone el `shownWith`
   de `catalog` y `price-lists`, así nunca hay un momento en que un costo se vea sin el permiso.
 
 ### 14.5 La aplicación y la vista 1.5

@@ -2,11 +2,7 @@
 // rol hasta «Guardar rol». Reglas sin pantalla: sale de un rol, de nada o de duplicar otro; cambia
 // con funciones puras; dice si hay algo para guardar, lo que ya se sabe que no se puede (R7.3,
 // R7.5, E56) y arma el pedido con solo lo que cambió, así no pisa lo que otro cambió mientras tanto.
-import {
-  type PermissionId,
-  permissionOf,
-  withIncluded,
-} from '@ferrebress/shared/contracts/permissions';
+import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
 import type { RoleRow } from '@ferrebress/shared/contracts/roles';
 
 type Fields = { name: string; description: string; permissions: PermissionId[] };
@@ -66,7 +62,7 @@ export const duplicateOf = (role: RoleRow): Draft => ({
 // Los permisos tildados que incluyen a este (R7.1): mientras estén, no se destilda.
 export const tiedBy = (draft: Draft, id: PermissionId): PermissionId[] =>
   draft.permissions.filter((other) =>
-    (permissionOf(other).includes as readonly string[]).includes(id),
+    (catalog.permissionOf(other).includes as readonly string[]).includes(id),
   );
 
 export function toggle(draft: Draft, id: PermissionId): Draft {
@@ -74,7 +70,7 @@ export function toggle(draft: Draft, id: PermissionId): Draft {
   if (on && tiedBy(draft, id).length > 0) return draft;
   const permissions = on
     ? draft.permissions.filter((one) => one !== id)
-    : withIncluded([...draft.permissions, id]);
+    : catalog.withIncluded([...draft.permissions, id]);
   return { ...draft, permissions: [...permissions].sort() };
 }
 
@@ -163,7 +159,7 @@ export function reapply(draft: Draft, role: RoleRow, holders: string[]): Draft {
   const what = changed(draft);
   const added = draft.permissions.filter((id) => !draft.original.permissions.includes(id));
   const removed = draft.original.permissions.filter((id) => !draft.permissions.includes(id));
-  const permissions = withIncluded([
+  const permissions = catalog.withIncluded([
     ...base.permissions.filter((id) => !removed.includes(id)),
     ...added,
   ]);

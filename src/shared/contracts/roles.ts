@@ -1,7 +1,7 @@
 // La forma de lo que entra y sale de las rutas de roles (02 · R7; diseño de 02, § 18). Estricta: un
 // campo que no está (`system`, por ejemplo) no se acepta. Las listas, sin repetidos y con tope.
 import * as z from 'zod/mini';
-import { isPermission, type PermissionId, permissions } from './permissions.ts';
+import { catalog, type PermissionId } from '../assembly/permissions.ts';
 
 const version = z.int().check(z.minimum(1), z.maximum(2 ** 31 - 1));
 const distinct = <T>(list: T[]) => new Set(list).size === list.length;
@@ -15,8 +15,8 @@ export const maxRoles = 100;
 const roleName = z.string().check(z.minLength(1), z.maxLength(maxRoleName));
 const description = z.nullable(z.string().check(z.maxLength(maxRoleDescription)));
 const permissionList = z
-  .array(z.string().check(z.refine(isPermission)))
-  .check(z.minLength(1), z.maxLength(permissions.length), z.refine(distinct));
+  .array(z.string().check(z.refine(catalog.isPermission)))
+  .check(z.minLength(1), z.maxLength(catalog.permissions.length), z.refine(distinct));
 
 // A quiénes se les da o se les saca el rol al guardarlo (R7.13): solo lo que cambia, sin repetidos
 // y sin la misma persona en las dos listas.
