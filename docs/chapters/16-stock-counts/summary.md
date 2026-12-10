@@ -46,7 +46,8 @@ existen siempre y los ve cualquiera; quien recibe mercadería se los asigna (R3.
 - **Hay un solo conteo abierto por sector,** que se retoma desde cualquier dispositivo. Pasados los
   días que fija Administración (06), de arranque 7, va a las anomalías.
 - **Cada producto se compara con el stock del momento en que se contó;** lo vendido o recibido después
-  se aplica encima.
+  se aplica encima. Un «Hay N» hecho después de contarlo gana: ese renglón ya no cambia el stock. Si
+  lo vendido después deja la cuenta debajo de 0, queda en 0 y lo que faltó va a «no inventariado».
 - **Un conteo abierto se descarta** sin mover nada.
 
 ### Cerrar

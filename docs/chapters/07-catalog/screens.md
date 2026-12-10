@@ -242,7 +242,8 @@ un.»), o cancelar. Una cantidad mayor que el stock no se acepta, y se dice en e
 
 ## 6. Historia
 
-En la ficha del producto, para cualquiera con sesión (R14). **Maqueta:** la de la versión 1.5 ([inventario](../../design/mockups/v15/screens.md)).
+En la ficha del producto, para quien tiene «Duplicados e historia» (R14, R17.2); sin él, la ficha no
+tiene la historia. **Maqueta:** la de la versión 1.5 ([inventario](../../design/mockups/v15/screens.md)).
 
 **Muestra:**
 

@@ -86,8 +86,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   vino, R18.10), **Retirado** (se retiró todo) y **Cancelado**. Cada renglón muestra además lo suyo:
   cuánto falta, cuánto llegó y cuánto ya se retiró.
 - **R18.4** **La seña es opcional.** Si se deja, se cobra en el momento con los medios de pago de
-  una venta, menos «Cuenta corriente», entra en la caja como lo cobrado de una venta (14) y se
-  factura como adelanto (R10.14). Al retirar, se descuenta de lo que hay que cobrar: toda en el
+  una venta, menos «Cuenta corriente», sin el recargo o el descuento del medio de pago (R5.5) y sin
+  redondeo (R3.8), como un pago de cuenta: lo que entra es la seña. Entra en la caja como lo cobrado de una
+  venta (14) y se factura como adelanto (R10.14). Al retirar, se descuenta de lo que hay que cobrar: toda en el
   primer retiro y, si sobra, en el siguiente.
 - **R18.5** **El precio al retirar,** de cada renglón, es el del día del pedido mientras siga
   vigente: los mismos días de la vigencia de los presupuestos (R17.3), contados desde el pedido.
@@ -230,6 +231,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **E257** **Dado** un pedido de un producto de $ 30.000, **cuando** se deja una seña de
   $ 10.000 en efectivo, **entonces** se cobra, entran $ 10.000 a la caja y se emite una factura por
   el adelanto.
+- **E356** **Dado** el débito con 5 % de recargo y el paso de redondeo en $ 1.000, **cuando** se deja
+  una seña de $ 10.250 con débito, **entonces** se cobran $ 10.250, sin recargo ni redondeo, y esa es
+  la seña (R18.4).
 - **E258** **Dado** E254, **cuando** se carga una compra que trae 2 un. de ese producto,
   **entonces** el pedido pasa solo a «Llegó», las 2 quedan apartadas y se ofrece avisarle a Rosa.
 - **E259** **Dado** lo mismo, **cuando** se toca «Avisar por WhatsApp», **entonces** se abre el

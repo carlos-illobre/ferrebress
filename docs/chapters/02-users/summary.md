@@ -16,7 +16,8 @@ sesiones son de Zócalo (Zócalo 02). Reglas completas en [rules.md](rules.md).
   la ganancia» incluye «Ver cómo va el negocio», «Ver costos» y «Ver la deuda con proveedores», y
   «Ajustar la caja», «Ver los cierres de caja» (R7.1).
 - **El Superadministrador:** además de la clave de la IA, el único con «Cargar el certificado de
-  ARCA» (R7.4).
+  ARCA» (R7.4). Al pasar a los roles fijos una instalación con personas, lo recibe el primer
+  Administrador si sigue activo; si no, los Administradores activos que ya entraron (R7.10).
 - **Vendedor:** «Vender», «Ver las ventas del día», «Vender en cuenta corriente», «Registrar
   devoluciones», «Cobrar cuentas corrientes», «Mover dinero de la caja» y «Cerrar la caja»; no anula,
   no ve costos ni la ganancia, no cambia ajustes; al empezar no tiene ninguno de los permisos que
@@ -25,7 +26,8 @@ sesiones son de Zócalo (Zócalo 02). Reglas completas en [rules.md](rules.md).
   cada extensión de Zócalo y de Ferrebress es un permiso, con la tabla de equivalencias; «la extensión
   X» se lee «el permiso X», y una que necesitaba otra lo incluye (R9.1 a R9.3).
 - **Al empezar:** Administrador y Superadministrador los tienen todos; Vendedor, ninguno. Los «Para
-  vos» se tienen prendidos; sacar un permiso no borra nada (R9.4 a R9.6).
+  vos» se tienen prendidos; sacar un permiso no borra nada (R9.4 a R9.6). El nombre del dispositivo
+  se ve siempre; ponerlo o cambiarlo pide «Configuración completa» (R9.5).
 
 ## Lo que falta decidir
 

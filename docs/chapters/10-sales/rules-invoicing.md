@@ -27,6 +27,8 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   ARCA exige identificar al comprador, que se carga en Administración al instalar (R9.5). Por
   debajo, no se pide nada. Cuando hace falta, el cobro lo pide (DNI o CUIT) antes de cobrar, y sin
   él esa venta no se cobra. Si la venta tiene un cliente con DNI o CUIT en su ficha, se toma de ahí.
+  **Mientras ese monto no esté cargado,** el DNI no se pide en ninguna venta, y Administración lo
+  avisa con la anomalía «Falta el monto para pedir el DNI» (R9.4), que se cierra sola al cargarlo.
 - **R10.4** **Para una factura A, el CUIT se pide en la venta,** al cobrar. Al tipearlo, la razón
   social, el domicilio y la condición frente al IVA se traen solos del padrón de ARCA, y el cliente
   queda guardado con esos datos (13) y elegido en la venta. Si ya había un cliente con ese CUIT, es
@@ -46,12 +48,10 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   anomalía se cierra sola cuando la factura se emite.
 - **R10.8** **Una venta hecha sin conexión** se factura sola al volver la conexión, cuando el
   servidor la acepta (R8.7), con la fecha de la venta (R8.11). Lo que queda sin aplicar hasta que
-  alguien lo acepta (15) se factura en ese momento, también con la fecha de la venta. Si la venta es
-  tan vieja que ARCA ya no acepta esa fecha, la factura no se emite sola con otra: queda pendiente y
-  va a las anomalías como «Factura sin emitir», con ese motivo. Desde la anomalía o desde la venta,
-  quien puede anular esa venta (R13.1) la emite con la fecha del día, con «Emitir con la fecha de
-  hoy»; la factura dice su fecha y la venta conserva la suya. La anomalía se cierra sola cuando la
-  factura se emite.
+  alguien lo acepta (15) se factura en ese momento, también con la fecha de la venta. **Si ARCA ya no
+  acepta esa fecha** y es la única traba, la factura se emite sola con la fecha del día, sin anomalía
+  y sin que nadie lo pida: la factura dice su fecha y la venta conserva la suya, en la caja y en los
+  números del negocio. Quién hizo qué lo dice en la acción de la venta (R10.16).
 - **R10.9** **Anular una venta facturada** emite sola la nota de crédito por toda la factura (R13.4).
   Anular una venta cuya factura todavía está pendiente no emite ninguna de las dos.
 - **R10.10** **Corregir, cambiar o devolver una venta facturada** emite nota de crédito solo por lo
@@ -78,7 +78,10 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   emite otra factura solo por el resto: lo que se cobra en ese momento (R18.8). Si el pedido se
   cancela, se emite la nota de crédito de la factura de la seña (R18.9).
 - **R10.15** **Las facturas se emiten en el orden en que se cobraron las ventas.** Las de ventas que
-  llegan después (R10.8) llevan la fecha de su venta y el número que les toque al llegar.
+  llegan después (R10.8) llevan la fecha de su venta y el número que les toque al llegar. Una que
+  ARCA no contesta frena las siguientes hasta que vuelva; **una que ARCA rechaza por sus datos sale
+  del orden y no frena las siguientes:** queda rechazada, con su anomalía (R10.7), y se emite cuando
+  alguien la corrige.
 - **R10.16** **Cada factura, nota de crédito, rechazo y reintento a mano** queda en la acción de su
   venta en Quién hizo qué (R9.1), con su tipo, su número y el motivo. De los datos del cliente se
   anota el CUIT o el DNI y la razón social.
@@ -109,8 +112,9 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
 - **R11.7** **Cuando una venta tiene más de un comprobante** (su factura, y las notas de crédito y
   facturas nuevas de R10.10), se elige cuál mandar; se propone el último.
 - **R11.8** **Necesita conexión.** Sin ella, «Mandar la factura» está en gris (R8.6).
-- **R11.9** **Cada factura enviada o reenviada** va a Quién hizo qué, con el teléfono (R9.1). Bajar
-  el PDF no se anota (Zócalo 05 · R1.3).
+- **R11.9** **Cada factura enviada o reenviada** va a Quién hizo qué, con la venta y el comprobante,
+  sin el teléfono, que es un dato personal (05 · R2.5; 13 · R12.3). Bajar el PDF no se anota
+  (Zócalo 05 · R1.3).
 - **R11.10** **Mandar por WhatsApp es uno solo para toda la aplicación:** la factura, el presupuesto
   (R17), el aviso de un pedido (R18), el pedido a un proveedor (11), el recordatorio y el resumen de
   cuenta de un cliente (13) y el resumen del cierre (14) se mandan de la misma forma, y cada uno
@@ -129,6 +133,9 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   «Emitida», con su tipo y su número.
 - **E132** **Dado** el monto de ARCA en $ 200.000 y una venta de $ 250.000 sin cliente, **cuando** se
   abre el cobro, **entonces** pide el DNI o el CUIT, y no se puede cobrar hasta cargarlo.
+- **E357** **Dado** el monto de ARCA sin cargar y una venta de $ 900.000 sin cliente, **cuando** se
+  abre el cobro, **entonces** no se pide el DNI, y en Administración hay una anomalía «Falta el monto
+  para pedir el DNI», que se cierra sola al cargarlo (R10.3).
 - **E133** **Dado** lo mismo con un cliente elegido que tiene DNI en su ficha, **cuando** se abre el
   cobro, **entonces** no se pide: se toma el de la ficha.
 - **E134** **Dado** una venta, **cuando** en el cobro se tipea el CUIT de un responsable
@@ -199,15 +206,16 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   «Mandar la factura» y «WhatsApp», **entonces** se abre el WhatsApp del dispositivo con ese número
   y un mensaje con el enlace al PDF, sin mandarlo.
 - **E162** **Dado** E161, **cuando** se mira Quién hizo qué, **entonces** está el envío, con la
-  venta y el teléfono.
+  venta, y no figura el teléfono.
 - **E163** **Dado** una venta sin cliente, **cuando** se manda la factura a un número tipeado,
   **entonces** se abre WhatsApp con ese número, y el número no queda guardado en ningún cliente.
 - **E164** **Dado** «Mandar la factura», **cuando** se tipea «abc» o tres dígitos como número,
   **entonces** no se acepta y se dice que no parece un teléfono.
 - **E165** **Dado** un enlace a una factura, **cuando** lo abre alguien sin sesión, **entonces** ve el
   PDF de esa factura y nada más.
-- **E166** **Dado** un enlace cambiado en una letra, **cuando** se lo abre, **entonces** no muestra
-  nada.
+- **E166** **Dado** un enlace cambiado en una letra, **cuando** se lo abre, **entonces** muestra lo
+  mismo que un enlace vencido: que ya no está disponible y que se le pida de nuevo al negocio, sin
+  decir si existió (R11.4).
 - **E167** **Dado** los días del enlace en 30, **cuando** se lo abre a los 31 días, **entonces** dice
   que ya no está disponible; desde la venta se manda de nuevo, con un enlace nuevo.
 - **E168** **Dado** una venta con la factura pendiente, **cuando** se toca «Mandar la factura»,
@@ -231,18 +239,17 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
 - **E299** **Dado** una venta, **cuando** en el cobro se tipea el CUIT de un monotributista,
   **entonces** se traen sus datos del padrón y se emite una factura A.
 - **E300** **Dado** una venta hecha sin conexión que llega cuando ARCA ya no acepta su fecha,
-  **cuando** el servidor la aplica, **entonces** la venta queda cobrada, la factura queda pendiente
-  sin emitirse con otra fecha, y hay una anomalía «Factura sin emitir» con ese motivo.
+  **cuando** el servidor la aplica, **entonces** la venta queda cobrada con su fecha, la factura se
+  emite sola con la fecha del día, no hay anomalía y Quién hizo qué lo dice en la acción de la venta
+  (R10.8).
 - **E301** **Dado** un pedido de $ 30.000 con una seña de $ 10.000 ya facturada, **cuando** se lo
   retira y se cobran los $ 20.000 que faltan, **entonces** se emite una factura por $ 20.000 y la de
   la seña no cambia.
 - **E302** **Dado** un pedido con una seña de $ 10.000 ya facturada, **cuando** se lo cancela,
   **entonces** se emite la nota de crédito de esa factura y los $ 10.000 quedan como saldo a favor
   del cliente.
-- **E348** **Dado** una anomalía «Factura sin emitir» porque ARCA ya no acepta la fecha de la venta,
-  y quien puede anular esa venta, **cuando** toca «Emitir con la fecha de hoy», **entonces** la
-  factura se emite con la fecha del día, la venta conserva su fecha, la anomalía se cierra sola y
-  queda en Quién hizo qué.
-- **E318** **Dado** esa anomalía y una persona con «Revisar las anomalías» que no puede anular esa
-  venta, **cuando** la abre, **entonces** la ve y no ve «Emitir con la fecha de hoy»; por fuera de
-  la pantalla, el servidor lo rechaza.
+- **E348** **Dado** E300, **cuando** se miran la caja y los números del negocio, **entonces** la venta
+  cuenta en el día en que se hizo, no en el de su factura.
+- **E318** **Dado** tres ventas cobradas una tras otra y ARCA que rechaza la factura de la primera por
+  el documento del comprador, **cuando** ARCA contesta las otras dos, **entonces** sus facturas se
+  emiten y la primera queda rechazada, con su anomalía (R10.15).

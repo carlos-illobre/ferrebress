@@ -36,6 +36,9 @@ reglas son los mismos que en Zócalo.
   «Cómo va el negocio» (14). **Se ven siempre,** con el ojo cerrado, los precios de venta y el total
   de la venta en curso, con su cobro, porque son lo que el cliente va a pagar. Cada capítulo cita esta
   regla; Vender no tiene un ojo propio (10 · R2.3).
+- **R1.15** **El ojo está siempre para quien entró,** con cualquier permiso (Zócalo 00 · R1.15 y E102
+  se leen así en Ferrebress): no depende de que la persona pueda ver algún importe sensible. El resto
+  de Zócalo 00 · R1.15 vale igual: el ojo no es un permiso y oculta solo la pantalla.
 
 ## 8. Los formatos (punto «Los formatos»)
 
@@ -144,6 +147,8 @@ reglas son los mismos que en Zócalo.
   proveedores se ven como «$ ••••».
 - **E131** **Dado** una persona con solo el rol Vendedor, que ve las ventas del día (02 · R8.2),
   **cuando** mira la barra de arriba, **entonces** está el ojo.
+- **E102** **Dado** una persona con sesión y con cualquier permiso, **cuando** mira la barra de
+  arriba, **entonces** está el ojo (R1.15; reemplaza a Zócalo 00 · E102).
 
 ### Los formatos
 

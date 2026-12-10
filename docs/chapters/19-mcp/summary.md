@@ -9,6 +9,9 @@ Lo que Ferrebress pone en «Conectar una IA» de Zócalo (Zócalo 11). Reglas co
 
 ## Cada regla en una línea
 
+- **IA conectadas:** la ven quien tiene «Conectar una IA» o «Cambiar los ajustes»; cortar y el
+  interruptor, solo el segundo. Quien pierde «Conectar una IA» conserva la conexión, que no anda
+  hasta que se lo devuelvan (R3.6, R3.7).
 - **Leer:** productos con precio y stock, ventas y «Cómo va el negocio», lo que deben los clientes,
   la deuda con proveedores, los pedidos pendientes y las anomalías abiertas; sin «Ver la ganancia»,
   sin ganancia; sin «Ver costos», sin costos (R4.1).

@@ -196,8 +196,8 @@ Se abre dentro de «Subir una lista» (pantalla 2) cuando la IA pregunta, y desd
   el navegador en un campo así, con o sin «Atajos de teclado»). Sin el primero, se lee lo conversado y dice que la pregunta la contesta quien tenga el
   permiso.
 - Cerrar: la lista queda «Con una pregunta» y se retoma desde Listas.
-- Con «Cargar listas», «Probar de nuevo con la IA» en una lista que quedó sin leer por falta de IA
-  (R10.13).
+- Con «Cargar listas» y «Lectores generados por IA», «Probar de nuevo con la IA» en una lista que
+  quedó sin leer por falta de IA (R10.13).
 
 **Atajos de arranque (computadora, con «Atajos de teclado»):** Esc cierra.
 
@@ -223,7 +223,8 @@ aparte, las terminadas y las anuladas.
 ## 8. La lista propia
 
 Está en Catálogo → Listas (pantalla 1), primera, como un proveedor más llamado «Lista propia»
-(R14.1). Su pantalla es la del proveedor (pantalla 4), con estas diferencias:
+(R14.1), para quien tiene «Productos propios y combos» (R14.6). Su pantalla es la del proveedor
+(pantalla 4), con estas diferencias:
 
 - No tiene CUIT, vendedor, teléfono ni correo, ni «Dar de baja», y no se le cambia el nombre. No
   figura en «Para comprar» (R14.7).

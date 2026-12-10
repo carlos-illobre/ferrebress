@@ -30,7 +30,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Punto de venta:** uno solo, electrónico, para todo el local.
 - **Consumidor final:** el DNI se pide solo cuando el total pasa el monto desde el que ARCA exige
   identificar al comprador; el monto se carga en Administración (06) al instalar. Sobre ese monto,
-  sin DNI no se cobra.
+  sin DNI no se cobra. Mientras el monto no esté cargado, no se pide el DNI y hay una anomalía hasta
+  cargarlo.
 - **Los datos del cliente de una factura A** (razón social, domicilio, condición frente al IVA) se
   traen solos del padrón de ARCA al tipear el CUIT, y el cliente queda guardado (13). Sin conexión se
   tipean a mano y se verifican al volver.
@@ -39,8 +40,9 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   anomalías con el motivo. Quien puede anular la venta corrige los datos de una factura rechazada y
   la reintenta.
 - **Una venta hecha sin conexión** se factura sola al volver la conexión, con la fecha de la venta.
-  No hay talonario en papel. Si ARCA ya no acepta esa fecha, va a las anomalías, y quien puede
-  anular la venta la emite con la fecha del día.
+  No hay talonario en papel. Si ARCA ya no acepta esa fecha, se emite sola con la fecha del día; la
+  venta conserva la suya y Quién hizo qué lo dice. Una factura rechazada por sus datos no frena las
+  siguientes.
 - **Corregir, cambiar o devolver una venta facturada** emite nota de crédito solo por lo que vuelve o
   baja, y factura nueva solo por lo que se agrega o sube.
 - **En la factura,** el descuento de un renglón va como bonificación de ese renglón; lo que se aplica
@@ -75,7 +77,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Mandar por WhatsApp es uno solo en toda la aplicación,** con textos cortos en los dos
   dispositivos y lo que explica en su ayuda «?» (00).
 - **El enlace al PDF** es imposible de adivinar y vence a los días que fija Administración (06), de
-  arranque 30; después se manda de nuevo desde la venta.
+  arranque 30; después se manda de nuevo desde la venta. Uno alterado muestra lo mismo que uno
+  vencido. Cada envío queda en Quién hizo qué, sin el teléfono.
 - **Se manda** al teléfono del cliente elegido o a uno tipeado en el momento, que no se guarda.
 - **El PDF lleva** los datos del negocio que exige la factura, más el logo y el teléfono, cargados en
   Administración (06).
@@ -98,7 +101,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Una venta se busca** por producto, cliente, importe o número de factura, entre las que siguen
   dentro de la garantía de lo fallado; las que ya pasaron el plazo de cambios lo dicen.
 - **Un cambio o devolución sin encontrar la venta** se acepta con un permiso aparte, al precio de
-  hoy, solo como cambio o saldo a favor, nunca devolviendo dinero, y va a las anomalías.
+  hoy, solo como cambio o saldo a favor, nunca devolviendo dinero, y va a las anomalías. Se factura
+  lo que se lleva y lo que vuelve lleva nota de crédito, asociada al período.
 
 ### Celular y computadora (03)
 
@@ -150,7 +154,9 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Ventas en espera:** una venta a medio armar se deja en espera para atender a otro cliente y se
   retoma con un toque (o una tecla, con «Atajos de teclado»); cuántas a la vez lo fija Administración (06), de arranque 5 por
   dispositivo. No son ventas: el cierre de caja no las cuenta y siguen en espera hasta que se cobran
-  o se vacían. Al retomarlas, si cambió algún precio se ve la diferencia antes de cobrar.
+  o se vacían. Al retomarlas, si cambió algún precio se ve la diferencia antes de cobrar; lo mismo
+  si un precio cambia mientras se arma una venta con conexión: se ven el viejo y el nuevo y se
+  cobra el nuevo.
 - **El ítem libre** lo vende cualquiera con «Vender», sin «Poner precio a mano»; su IVA es 21 % de
   arranque y se cambia en el renglón. Se devuelve como cualquier producto, sin mover stock.
 - **La lista de ítems libres vendidos** la ve quien tiene «Cargar listas» (08): de cada uno anota a
@@ -195,12 +201,13 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 ### Combos, productos propios y servicios (07 y 08)
 
 - **Un combo** es un producto con su código que, al venderse, descuenta el stock de sus componentes.
-  Lo arma en el Catálogo quien tiene «Cambiar los datos de un producto»: elige los componentes y sus
+  Lo arma en el Catálogo quien tiene «Cambiar los datos de un producto» y «Productos propios y
+  combos»: elige los componentes y sus
   cantidades. El sistema le da un código propio y se le puede cargar un código de barras. No hay
   combos dentro de combos.
 - **El precio de un combo** es la suma de los precios de sus componentes menos un porcentaje de
   descuento propio del combo, redondeado al paso; se actualiza solo cuando cambia el precio de un
-  componente.
+  componente. En la factura, cada parte del precio lleva el IVA de su componente, prorrateado.
 - **Si un componente queda sin precio o se da de baja,** el combo queda «sin precio» hasta que alguien
   lo corrija, y va a las anomalías.
 - **Un combo se devuelve** entero, o un componente suelto por lo que se pagó por él dentro del combo.
@@ -217,7 +224,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Lo toma quien tiene «Vender»,** con conexión: uno o más productos (o una descripción libre, si
   no está en el catálogo) con su cantidad, el nombre y el teléfono, todos obligatorios; el día
   prometido es opcional.
-- **La seña es opcional:** si se deja, se cobra y se factura en el momento como adelanto; al retirar
+- **La seña es opcional:** si se deja, se cobra sin recargo por medio ni redondeo y se factura en
+  el momento como adelanto; al retirar
   se descuenta de la venta y se factura solo el resto. Con retiro en partes, se descuenta toda en el
   primer retiro y, si sobra, en el siguiente.
 - **El precio al retirar** es el del día del pedido mientras siga vigente (los días de vigencia de
@@ -249,7 +257,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 ### Clientes y cuenta corriente (13)
 
 - **El cliente se elige desde la venta** entre los guardados; si no está, se da de alta rápido con
-  nombre y teléfono.
+  el nombre y, si lo da, el teléfono.
 - **La cuenta corriente** es solo para clientes con la cuenta habilitada, con un límite de deuda
   opcional; pasarse del límite avisa sin frenar y pide el permiso «Vender sobre el límite».
 - **Precio para un cliente:** un porcentaje de descuento fijo en su ficha, que se aplica solo a los
@@ -259,7 +267,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 ### Después de cobrar
 
 - **Anular** pide «Anular ventas del día» para las de hoy y «Anular ventas de cualquier día» para las
-  demás.
+  demás. Una venta con una devolución se anula por lo que queda; el saldo a favor de esa devolución
+  sigue.
 - **Corregir** se puede hasta el cierre de caja del día de la venta; después, se hace un cambio o una
   devolución.
 - **Devolución sin llevarse otra cosa:** el cliente elige reintegro por el mismo medio con que pagó, o

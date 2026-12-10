@@ -209,7 +209,8 @@ aunque el sistema diga que no hay.
 - **R6.4** **Un fallado se cierra de tres formas,** con «Ajustar stock»:
   - **«Lo cambió el proveedor»:** lo nuevo entra al stock, como una compra (R4.7, R2.4).
   - **«Lo pagó el proveedor»:** con su nota de crédito, que se carga en Compras (11). No mueve stock.
-    Cargar en Compras una nota de crédito por un fallado lo cierra así (11 · R9.3).
+    Cargar en Compras una nota de crédito por un fallado lo cierra así (11 · R9.3). Mientras la
+    aplicación no tenga Compras, esta forma no aparece.
   - **«Se descartó»:** no mueve stock.
 
   Queda quién lo cerró, cuándo y cómo, con una nota opcional.
@@ -270,7 +271,9 @@ aunque el sistema diga que no hay.
 
 - **R9.1** **Cambiarle la unidad a un producto con stock** (07 · R1.4) lo deja «sin contar»: 12
   unidades no son 12 kilos. Antes de guardar se avisa, y si tenía apartados, también cuántos. Con
-  «Deshacer» vuelve la unidad y el stock que tenía.
+  «Deshacer» vuelve la unidad y el stock que tenía. La unidad se cambia aunque haya algo abierto con
+  ese producto: los pedidos a proveedores, los pedidos de clientes y los conteos abiertos conservan
+  su cantidad, sin convertirla, marcada «en la unidad anterior» para que alguien la corrija.
 - **R9.2** **Un producto dado de baja con stock** (08 · R7.4) sigue apareciendo al buscar y se sigue
   vendiendo, con su último precio y un aviso (10). Está en el filtro «Dados de baja con stock». Al
   llegar a 0 deja de aparecer al buscar (07 · R9.2). **Uno dado de baja y «sin contar»** no aparece
@@ -279,7 +282,8 @@ aunque el sistema diga que no hay.
 - **R9.3** **Unir dos duplicados** (07 · R12) suma el stock en el producto que queda. Si alguno
   estaba «sin contar», el unido queda «sin contar» y muestra el número que tenía el otro, como lo
   que entró (R2.4). **Separarlos** (07 · R13) pide cuánto se lleva el que sale: lo que no se dice
-  queda «sin contar». El que sale no hereda el mínimo.
+  queda «sin contar». El que sale no hereda el mínimo. **Al unir, el mínimo** es el del principal; si
+  no tiene, el del otro, como el sector (07 · R12.6).
 - **R9.4** **Cuando un artículo pasa a otro proveedor,** el stock no pasa solo: el producto viejo
   queda dado de baja con su stock (R9.2), y el stock pasa al unirlos como duplicados (R9.3).
 - **R9.5** **Un producto dado de baja que vuelve** con una lista posterior (08 · R7.5) vuelve con el
@@ -590,6 +594,12 @@ aunque el sistema diga que no hay.
   lo busca al vender, **entonces** aparece, con su aviso, y está en «Dados de baja con stock».
 - **E110** **Dado** un producto unido con mínimo 10, **cuando** se separa un proveedor,
   **entonces** el que sale queda sin mínimo.
+- **E118** **Dado** dos duplicados, el principal con mínimo 10 y el otro con mínimo 4, **cuando** se
+  los une, **entonces** el unido queda con mínimo 10; **y dado** un principal sin mínimo, queda con
+  mínimo 4 (R9.3).
+- **E119** **Dado** un producto de 12 un. que está en un pedido a proveedor abierto por 6 un.,
+  **cuando** se le cambia la unidad a kg, **entonces** el stock queda «sin contar» y el pedido sigue
+  con 6, marcado «en la unidad anterior» (R9.1).
 
 ### La historia, Quién hizo qué y las anomalías
 

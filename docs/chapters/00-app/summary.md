@@ -18,7 +18,8 @@ completas en [rules.md](rules.md).
   Proveedores · Lo que no se vendió) (R1.1, R1.2).
 - **El ojo:** oculta los costos, los márgenes, la ganancia, la caja y sus cierres, las ventas del
   día, la deuda con proveedores, las cuentas corrientes y «Cómo va el negocio»; los precios de venta
-  y el total de la venta en curso, siempre a la vista; Vender no tiene ojo propio (R1.13).
+  y el total de la venta en curso, siempre a la vista; Vender no tiene ojo propio (R1.13). Está
+  siempre para quien entró, con cualquier permiso (R1.15).
 - **Números del menú:** Duplicados, stock bajo en Depósito, facturas vencidas en Negocio y en
   Proveedores (R1.9).
 - **Formatos:** «$ 45.500», los precios con los decimales del paso de redondeo (los costos y los

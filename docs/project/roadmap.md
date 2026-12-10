@@ -285,6 +285,9 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   de pruebas (ADR-032). Antes de la entrega de la factura (E7).
 - [ ] T167 [agente] Al borrar `views/basic/`, pasar las rutas del código común («Partes compartidas»,
   arriba, y la constitución) a `views/v15/`. Con la entrega E1b.
+- [ ] T168 [carlos] Juntar unas 20 fotos de remitos y facturas de proveedores de la ferretería, para
+  elegir el modelo de la IA que lee los comprobantes ([purchases.md](../technical/modules/purchases.md)).
+  Antes de la entrega de la IA y la foto de la factura de compra (después de E9).
 
 ## Separar Zócalo (etapa 2c)
 

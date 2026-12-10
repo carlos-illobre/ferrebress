@@ -95,8 +95,10 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
   de cada par candidato (los que el buscador ya encuentra parecidos) «es el mismo», «puede ser» o «son distintos», con el motivo. Alcanzado el
   tope de la IA, o con «Duplicados» apagado en Administración (Zócalo 10 · R1), quedan solo las reglas.
 - **Nada se une solo:** siempre lo decide una persona.
-- **Se buscan** al aplicar una lista, solo con sus productos nuevos, y a pedido, con «Buscar
-  duplicados», en todo el catálogo.
+- **Se buscan** al aplicar una lista, solo con sus productos nuevos y con los permisos de quien la
+  aplicó (sin «IA» o sin «Unir productos», solo con reglas), y a pedido, con «Buscar duplicados», en
+  todo el catálogo. Un grupo de más de 20 productos con el mismo código o la misma descripción no se
+  sugiere par por par: queda anotado.
 - **Una sugerencia** muestra los dos productos lado a lado (descripción, marca, código de barras,
   proveedor, costo y fecha de la lista, unidad, foto, stock y el motivo), con «Es el mismo», «Son
   distintos», que no vuelve a aparecer, y «Después». En las seguras, «Es el mismo» es el botón
@@ -114,7 +116,8 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
   otro pasan al unido.
 - **El stock se suma** (09). Si alguno estaba «sin contar», el unido queda «sin contar», muestra el
   número que tenía el otro y va primero en «Para contar» (16).
-- **El sector** es el del principal; si no tiene, el del otro. Si eran distintos, avisa.
+- **El sector y el mínimo** son los del principal; si no tiene, los del otro. Si los sectores eran
+  distintos, avisa.
 - **Con distinta unidad no se unen** hasta igualarla. Con distinto IVA se unen, quedan con el del
   principal y avisa.
 - **Una lista nueva que trae un producto ya unido** actualiza el costo de ese proveedor dentro del

@@ -55,8 +55,8 @@ mouse (R13; 02 · R9.2).
   WhatsApp con un toque.
 - **Un pago mal cargado** se deshace con «Deshacer»; después se anula con motivo, con el permiso de
   cobrar, y la deuda vuelve. Si fue en efectivo y esa caja ya se cerró, se compensa con un ajuste en
-  la caja abierta (14); si fue con un medio electrónico, lleva un tilde de «hecho», como los
-  reintegros. Un pago cuyo excedente quedó como saldo a favor y ya se usó no se anula.
+  la caja abierta (14); si fue con un medio electrónico, antes o después del cierre, lleva un tilde
+  de «hecho», como los reintegros. Un pago cuyo excedente quedó como saldo a favor y ya se usó no se anula.
 
 ### El saldo a favor
 
@@ -86,8 +86,8 @@ mouse (R13; 02 · R9.2).
 - **Quien vende no tiene «Ver clientes»:** ve solo el nombre, el teléfono y el saldo. El domicilio, el correo, las notas y las
   compras del cliente se ven con «Ver clientes».
 - **Si un cliente pide que se borren sus datos** y no tiene deuda ni saldo, con «Administrar clientes»
-  se borran sus datos personales y sus ventas quedan a nombre de «Cliente borrado». Las facturas ya
-  emitidas no cambian.
+  se borran sus datos personales, también de sus presupuestos, sus pedidos y sus ventas sin factura,
+  y sus ventas quedan a nombre de «Cliente borrado». Las facturas ya emitidas no cambian.
 
 ### Permisos (02)
 

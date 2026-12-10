@@ -203,9 +203,10 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   anulación deja un «Ajuste de caja» en la caja abierta, que resta ese efectivo, con la referencia
   al pago. La parte cobrada con otros medios deja de contar en los totales de su medio de la caja
   abierta o, si ya se cerró, se informa aparte en el cierre siguiente, como un reintegro
-  electrónico (10 · R15.7): dice qué hacer afuera («Anular en el posnet», «Hacer la
-  transferencia») y lleva un tilde de «hecho» que marca quien lo hace; mientras no lo tiene, se
-  lista en cada cierre (14 · R6.4).
+  electrónico (10 · R15.7). **En los dos casos,** antes o después del cierre, dice qué hacer afuera
+  («Anular en el posnet», «Hacer la transferencia») y lleva un tilde de «hecho» que marca quien
+  lo hace, así no se olvida devolverlo afuera; mientras no lo tiene, se lista en cada cierre
+  (14 · R6.4).
 - **R7.10** **Cobrar dos veces lo mismo no duplica:** si el mismo pago llega dos veces al servidor,
   se guarda una sola vez (constitución, IV).
 - **R7.11** **Un pago cuyo excedente ya se usó no se anula:** si el pago dejó saldo a favor (R7.6) y
@@ -277,8 +278,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   clientes» (R1.2).
 - **R10.6** **Si un cliente pide que se borren sus datos** y no tiene deuda ni saldo a favor, quien
   tiene «Administrar clientes» borra sus datos personales: el nombre, el teléfono, el DNI o CUIT, la
-  razón social, el domicilio, el correo y la nota. Sus ventas y sus pagos quedan a nombre de
-  «Cliente borrado». Las facturas ya emitidas no cambian. Se confirma antes, con «Borrar los datos
+  razón social, el domicilio, el correo y la nota. Se borran también de sus presupuestos, sus
+  pedidos y sus ventas cuya factura nunca se emitió, aunque estén tipeados en ellos (10). Sus ventas y
+  sus pagos quedan a nombre de «Cliente borrado». Las facturas ya emitidas no cambian, por ley. Se confirma antes, con «Borrar los datos
   de Juan Pérez», porque no se recupera.
 - **R10.7** **Con deuda o con saldo a favor no se borra:** se dice cuánto debe o cuánto tiene, y que
   primero hay que cobrarlo o devolverlo.
@@ -565,6 +567,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **E99** **Dado** el pago de E50, que dejó $ 5.000 a favor, y el cliente con esos $ 5.000 sin
   usar, **cuando** se lo anula con su motivo, **entonces** la deuda vuelve a $ 30.000 y el saldo a
   favor queda en $ 0.
+- **E120** **Dado** un pago de $ 20.000 con débito, **cuando** se lo anula antes del cierre de su
+  caja, **entonces** deja de contar en el total del débito, dice «Anular en el posnet» y queda con
+  el tilde de «hecho» sin marcar, listado en el cierre hasta que alguien lo marca (R7.9).
 - **E100** **Dado** el pago de E50 y el cliente que ya usó $ 2.000 de ese saldo en una venta,
   **cuando** se lo quiere anular, **entonces** no se anula y se dice que el pago dejó $ 5.000 a
   favor y que quedan $ 3.000.
@@ -652,6 +657,10 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   se ofrece.
 - **E108** **Dado** una persona sin «Administrar clientes», **cuando** intenta reactivar un cliente
   por fuera de la pantalla, **entonces** el servidor lo rechaza.
+- **E121** **Dado** un cliente con un presupuesto, un pedido y una venta sin factura emitida con su
+  nombre y su teléfono, y una venta facturada, **cuando** se borran sus datos, **entonces**
+  desaparecen del presupuesto, del pedido y de la venta sin factura, y la factura emitida sigue
+  igual (R10.6).
 
 ### Sin conexión
 

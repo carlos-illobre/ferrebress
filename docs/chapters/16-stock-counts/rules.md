@@ -145,7 +145,11 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   cierre: ese es su «esperado». Lo vendido o recibido después de contarlo se aplica encima al
   cerrar. Si a las 10 se cuentan 20, a las 11 se venden 3 y a las 12 se cierra, el stock queda en
   17. Con «Sumar», el momento es el de la primera vez que se contó; con «Reemplazar», el de la
-  última.
+  última. **Un «Hay N» hecho después de contarlo gana** (09 · R5.1): al cerrar, ese renglón ya no
+  cambia el stock, que queda en lo que dijo el «Hay N», y el renglón sigue en el historial. **Si lo
+  vendido después de contarlo deja la cuenta debajo de 0,** el stock queda en 0 y lo que faltó va a
+  la anomalía «no inventariado», como una venta sin stock (09 · R4.2): contados 0 con 5 en el
+  sistema y 3 vendidos después, queda en 0 con 3 no inventariados.
 - **R5.4** **Un conteo abierto se descarta,** con «Contar stock»: no mueve ningún stock y lo contado
   se pierde. Se confirma antes, diciendo cuántos renglones tiene («Descartar el conteo con sus 34
   renglones»). Los sectores que se pusieron al contar (R3.2) quedan.
@@ -415,6 +419,12 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   **entonces** hay una anomalía «Conteo abierto hace mucho», y se puede seguir contando.
 - **E41** **Dado** E40, **cuando** el conteo se cierra o se descarta, **entonces** la anomalía se
   cierra sola.
+- **E94** **Dado** un producto con 18 en stock contado con 20 en un conteo abierto, y después un
+  «Hay 20» y una venta de 2, **cuando** se cierra el conteo, **entonces** el stock queda en 18, lo
+  del «Hay N» menos lo vendido después, y el renglón contado sigue en el historial (R5.3).
+- **E95** **Dado** un producto con 5 en el sistema contado con 0, y una venta de 3 después,
+  **cuando** se cierra el conteo, **entonces** el stock queda en 0 y hay una anomalía «no
+  inventariado» por 3 (R5.3).
 
 ### Revisar y cerrar
 

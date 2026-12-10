@@ -13,8 +13,8 @@ gastos (R20.2, R20.3) y, con «Cargar el certificado de ARCA», cargar y probar 
 certificado; sin él, ver solo si está cargado y hasta cuándo vale (R16.3). En Anomalías, sus tipos
 (más de 30, por eso se filtra por capítulo y tipo), el detalle de cada uno (como cuántas filas se
 saltearon y por qué, cada fila con lo que traía, con «Ver costos» además, 08 · R9.2) y lo que los
-resuelve: desde «No inventariado», «Hay N» con «Ajustar stock», y desde «Factura sin emitir» con una
-fecha que ARCA ya no acepta, emitirla con la fecha del día (R9.10). En IA, los cinco renglones de sus
+resuelve: desde «No inventariado», «Hay N» con «Ajustar stock», y desde «Posible cliente duplicado»,
+unir los dos clientes (R9.10). En IA, los cinco renglones de sus
 usos y los intentos de la IA para corregir un lector (R13).
 
 Sus maquetas siguen en Ferrebress hasta que se muden a Zócalo (plan, etapa 2c): Administración

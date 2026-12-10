@@ -12,7 +12,7 @@ sin conexión, mejoras y errores, la IA, conectar una IA, procesos y los atajos 
 les corresponde, con sus mismos números de regla, y nombran las reglas de Zócalo como «Zócalo 02 ·
 R7.4». **No hay capítulo 04 de Zócalo ni 12, ni uno de atajos de teclado:** todo lo de Configuración del
 dispositivo (Zócalo 04), de Mejoras y errores (Zócalo 09) y de Atajos de teclado (Zócalo 13) es de
-Zócalo; lo privado de la ferretería que tapa la captura de un aviso está en 00 · R9.4, y los atajos
+Zócalo; lo privado de la ferretería que tapa la captura de un aviso está en 00 · R9.4; el nombre del dispositivo, que se ve siempre, en 02 · R9.5; y los atajos
 de arranque de Ferrebress, en las pantallas de cada capítulo (00 · R12.2). Los números de Zócalo que cambian: Mejoras y errores es Zócalo 09; Sin conexión, Zócalo 08;
 Procesos, Zócalo 12; la tienda, Zócalo 07; Conectar una IA, Zócalo 11; la IA (la clave, los modelos,
 el tope y los interruptores), Zócalo 10; y Atajos de teclado, Zócalo 13.

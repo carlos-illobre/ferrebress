@@ -213,7 +213,8 @@ por marca; abrir un producto del ranking en su ficha (07).
 
 ## 9. Negocio → Compras
 
-Con «Ver la deuda con proveedores», que «Ver la ganancia» incluye (R9.10, R15.1).
+Con «Ver la deuda con proveedores», que «Ver la ganancia» incluye, y «Cómo va el negocio completo»,
+los dos (R9.3, R9.10, R15.1). Quien tiene solo la deuda la ve en Negocio → Proveedores (11).
 
 **Muestra:** lo comprado en el período por proveedor, de mayor a menor; los pagos hechos en el
 período; la deuda con proveedores a la fecha; lo que vence en 7 y en 30 días, este con las de 7 y

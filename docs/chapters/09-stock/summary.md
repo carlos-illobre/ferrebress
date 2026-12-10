@@ -68,8 +68,9 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
   encuentra en el estante, con el motivo «Fallado» de «Sacar N». Toma el proveedor en uso del
   producto, y se puede cambiar.
 - **Un fallado se cierra,** con «Ajustar stock», como «Lo cambió el proveedor», y lo nuevo entra al
-  stock; como «Lo pagó el proveedor», con su nota de crédito (11); o como «Se descartó». Los dos
-  últimos no mueven stock. Queda quién lo cerró.
+  stock; como «Lo pagó el proveedor», con su nota de crédito (11), que no aparece mientras la
+  aplicación no tenga Compras; o como «Se descartó». Los dos últimos no mueven stock. Queda quién lo
+  cerró.
 - **Se puede cerrar una parte:** de 3 fallados, el proveedor cambia 2 y queda 1 abierto.
 - **Un fallado cerrado no se reabre,** salvo que se anule la nota de crédito que lo cerró (11).
 
@@ -90,13 +91,16 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
 
 ### Productos que cambian
 
-- **Cambiarle la unidad a un producto con stock** lo deja «sin contar»; si tenía apartados, avisa.
+- **Cambiarle la unidad a un producto con stock** lo deja «sin contar»; si tenía apartados, avisa. Se
+  cambia aunque haya pedidos o conteos abiertos con él: conservan su cantidad, marcada «en la unidad
+  anterior».
 - **Un producto dado de baja con stock** sigue vendiéndose (10) y aparece en el filtro «Dados de baja
   con stock»; al llegar a 0, deja de aparecer al buscar (07). Uno dado de baja y «sin contar» no
   aparece al buscar, salvo que haya recibido compras.
 - **Al unir dos duplicados** (07) el stock se suma en el que queda (si alguno estaba «sin contar», el
   unido queda «sin contar»); al separarlos, se dice cuánto se lleva el que sale, y lo que no se dice
-  queda «sin contar». El que sale no hereda el mínimo.
+  queda «sin contar». El que sale no hereda el mínimo; el unido queda con el mínimo del principal o,
+  si no tiene, con el del otro.
 - **Cuando un artículo pasa a otro proveedor,** el stock no pasa solo: pasa al unirlos como
   duplicados. Mientras tanto, el viejo queda en «Dados de baja con stock».
 

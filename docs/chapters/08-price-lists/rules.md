@@ -382,8 +382,8 @@ una línea, en el [resumen](summary.md).
   con su anomalía, que dice cuál de esos motivos fue. Las listas que ya tienen lector siguen
   entrando. El chat se ve deshabilitado, con un mensaje que dice por qué.
 - **R10.13** **Una lista que quedó sin leer por falta de IA** se vuelve a intentar con «Probar de
-  nuevo con la IA», de quien tiene «Cargar listas», cuando la IA vuelve a estar. No se reintenta
-  sola.
+  nuevo con la IA», de quien tiene «Cargar listas» y «Lectores generados por IA» (R17.3), cuando la
+  IA vuelve a estar. No se reintenta sola.
 - **R10.14** **Un permiso nuevo, «Chatear con la IA»,** en el grupo «Catálogo»: deja contestarle a la
   IA y escribirle. Hace falta además «Cargar listas». Como todo permiso nuevo, se le suma solo al rol
   Administrador (Zócalo 02 · R7.4). El servidor rechaza un mensaje de quien no tiene los dos (R1.4).
@@ -403,7 +403,9 @@ una línea, en el [resumen](summary.md).
 - **R10.17** **El chat con la IA tiene su propio interruptor en Administración,** con su gasto y
   su modelo aparte de los de los lectores (06 · R13.7): cuenta como del chat lo que consume cada
   pregunta de la IA, cada respuesta y cada corrección pedida (R10.7 a R10.9), y como de los
-  lectores, escribir el lector sin conversación (R10.1 a R10.4). Con «Chat con la IA» apagado y
+  lectores, escribir el lector sin conversación (R10.1 a R10.4). La vuelta que se pidió para escribir
+  el lector y terminó en la primera pregunta de la IA cuenta como de los lectores; desde el primer
+  mensaje de una persona en el chat, todo cuenta como del chat. Con «Chat con la IA» apagado y
   los lectores prendidos, la IA sigue escribiendo lectores; el chat se ve deshabilitado, con «La
   IA está apagada», no se ofrece «Decile a la IA qué leyó mal», y una lista «Con una pregunta»
   queda así hasta que se prenda. No es un error ni suma anomalías. Sin el chat, un lector
@@ -505,8 +507,9 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/
 - **R14.7** **La lista propia no es un proveedor al que se le compra:** sus productos con stock bajo
   no entran en «Para comprar» (11). Tampoco tiene «Cómo cobra» (R3.2) ni «Ofertas» (R13): sus
   precios son en pesos, sin descuentos, y su IVA es el de cada fila (R14.3, R14.5).
-- **R14.6** **Lo ve cualquiera con sesión,** como todo precio de venta; el costo de un producto
-  propio, con «Ver costos».
+- **R14.6** **La ve quien tiene «Productos propios y combos»** (R17.6), con el costo de un producto
+  propio solo con «Ver costos». Sin ese permiso, los productos propios, los servicios y los combos
+  no se ven en ningún lado: ni la lista propia, ni en el catálogo, ni al vender (10 · R20.4).
 
 ## 15. Las listas en dólares
 
@@ -534,7 +537,8 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/
   cotización usada.
 - **R15.8** **Cambiar la moneda de un proveedor** es cambiar cómo cobra: vale R3.5.
 - **R15.9** **Si la cotización no se cambia en los días que fija un Administrador** (06 · R14.3; de
-  arranque, 7) y hay productos con costo en dólares, queda una anomalía (R16.2).
+  arranque, 7) y hay productos con costo en dólares, queda una anomalía (R16.2). Se abre al cumplirse
+  esos días: con 7, a los 7 días del último cambio.
 
 ## 16. Quién hizo qué y las anomalías de las etapas b y c
 
@@ -561,7 +565,9 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/
 - **R17.3** **Quien no tiene «Lectores generados por IA»:** una planilla que sube, que ningún lector entiende y que el lector automático no puede leer, queda «No se pudo leer» y espera un lector de una versión nueva, como con la IA apagada (R11).
 - **R17.4** **Quien no tiene «Otros formatos y ofertas»** sube solo planillas Excel o CSV: un PDF no se acepta y dice que no es una planilla; no ve ni carga ofertas. Una oferta vigente baja el costo igual, para todos (02 · R9.3).
 - **R17.5** **Quien no tiene «Productos en dólares»** no elige la moneda del proveedor. Una lista que otro marcó en dólares se lee igual, con la cotización (02 · R9.3).
-- **R17.6** **Quien no tiene «Productos propios y combos»** no ve la lista propia.
+- **R17.6** **Quien no tiene «Productos propios y combos»** no ve la lista propia ni, en ningún lado,
+  los productos propios, los servicios y los combos (R14.6; 10 · R20.4). Armar un combo pide este
+  permiso y «Cambiar los datos de un producto», los dos (10 · R7.2).
 - **R17.7** **Fuera de esta etapa, con la tienda (18).** Desinstalar «Productos en dólares» no deja mientras algún proveedor tenga su lista en dólares, y «Otros formatos y ofertas», mientras haya una oferta vigente (18 · R4.3). **«Productos propios y combos»** no deja mientras haya un producto propio, un servicio o un combo activo, o un presupuesto, un pedido de cliente o una venta abiertos que tengan alguno: dice cuántos hay de cada cosa y dónde, para darlos de baja o terminarlos antes (18 · R4.3; Zócalo 07 · R4.3).
 - **R17.8** **A quien no tiene «Lectores generados por IA»,** los lectores que ya escribió la IA le
   siguen leyendo las planillas de sus proveedores, como cualquier lector; no ve lo conversado con la
@@ -1012,8 +1018,8 @@ catálogo.
 - **E155** **Dado** un producto a US$ 10 y una lista nueva que lo trae a US$ 10 después de un cambio
   de cotización, **cuando** se ve qué cambia, **entonces** ese producto figura entre los que quedan
   igual.
-- **E156** **Dado** los días de la cotización en 7 y productos en dólares, **cuando** pasan 8 días
-  sin cambiarla, **entonces** hay una anomalía «Cotización sin actualizar», que se cierra sola al
+- **E156** **Dado** los días de la cotización en 7 y productos en dólares, **cuando** se cumplen 7
+  días sin cambiarla, **entonces** hay una anomalía «Cotización sin actualizar», que se cierra sola al
   cargar una.
 - **E157** **Dado** una persona sin «Cambiar los ajustes», **cuando** le manda una cotización al
   servidor, **entonces** la rechaza sin cambiar ningún precio.
@@ -1072,6 +1078,10 @@ catálogo.
 - **E176** **Dado** una pregunta de la IA contestada en el chat, **cuando** se mira lo gastado en
   la pantalla de la IA, **entonces** lo de esa conversación figura en «Chat con la IA» y lo de
   escribir el lector, en «Lectores de listas».
+- **E194** **Dado** una planilla sin lector con la que la IA, al escribir el lector, contesta con una
+  pregunta, **cuando** se mira lo gastado en la pantalla de la IA, **entonces** lo de esa vuelta
+  figura en «Lectores de listas»; lo que se gasta desde que una persona contesta en el chat, en
+  «Chat con la IA» (R10.17).
 - **E177** **Dado** el tope de la IA alcanzado, **cuando** se sube una planilla que ningún lector
   entiende, **entonces** tampoco hay forma de cargarla a mano: queda «No se pudo leer» hasta que
   haya un lector de una versión nueva, se suba el tope o empiece el mes siguiente.
@@ -1081,6 +1091,12 @@ catálogo.
 - **E183** **Dado** una persona sin «Lectores generados por IA», **cuando** sube una planilla que ningún lector entiende y el automático no puede leer, **entonces** queda «No se pudo leer» y no se ofrece el chat con la IA.
 - **E184** **Dado** una persona sin «Otros formatos y ofertas», **cuando** sube un PDF, **entonces** no se acepta y dice que no es una planilla Excel o CSV.
 - **E185** **Dado** una persona sin «Productos en dólares», **cuando** mira cómo cobra un proveedor, **entonces** no hay moneda para elegir.
+- **E195** **Dado** una lista que quedó sin leer por falta de IA y una persona con «Cargar listas» y
+  sin «Lectores generados por IA», **cuando** la IA vuelve a estar, **entonces** no tiene «Probar de
+  nuevo con la IA»; con los dos permisos, sí (R10.13).
+- **E196** **Dado** una persona sin «Productos propios y combos», **cuando** abre Catálogo → Listas,
+  busca en el Catálogo o busca al vender, **entonces** no ve la lista propia, ni ningún producto
+  propio, servicio o combo (R14.6, R17.6).
 - **E188** **Dado** un proveedor con un lector escrito por la IA, **cuando** una persona sin «Lectores generados por IA» sube una lista de ese proveedor, **entonces** el lector la lee igual y no ve lo conversado con la IA.
 
 #### Fuera de esta etapa (con la tienda, 18)

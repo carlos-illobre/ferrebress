@@ -171,6 +171,10 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   Sin clave de la IA, con el tope alcanzado, con «Buscar con una foto» apagado en Administración o
   con toda la IA apagada, el botón se ve apagado, dice el motivo («La IA está apagada», si es eso)
   y se busca tipeando (06 · R13.7; 07 · R15.3).
+- **R2.17** **Un precio que cambia mientras se arma una venta con conexión** (una lista aplicada, un
+  margen o la cotización): antes de cobrar, el renglón muestra el precio que tenía y el nuevo, como al
+  retomar una venta en espera (R2.12), y se cobra el nuevo: nunca se cobra un precio que nadie vio.
+  El precio a mano y el del ítem libre quedan como se tipearon. Sin conexión vale R8.4.
 
 ## 3. Precios, descuentos y redondeo
 
@@ -228,8 +232,8 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R4.1** **El cliente es opcional.** Se elige desde la venta entre los guardados, buscando por
   nombre, teléfono o CUIT mientras se escribe. Quien vende ve de cada uno el nombre, el teléfono y el
   saldo (lo que debe o lo que tiene a favor), y nada más (13).
-- **R4.2** **El alta rápida:** si no está, se lo da de alta desde la venta con nombre y teléfono, los
-  dos obligatorios. La hace cualquiera con «Vender». Si ya hay un cliente con ese nombre o ese
+- **R4.2** **El alta rápida:** si no está, se lo da de alta desde la venta con nombre y teléfono; el
+  nombre es obligatorio y el teléfono puede quedar vacío (13 · R3.1). La hace cualquiera con «Vender». Si ya hay un cliente con ese nombre o ese
   teléfono, avisa y deja elegirlo o seguir (13).
 - **R4.3** **Al elegirlo** se aplica su descuento (R3.6) y se ven sus avisos: «Cuenta atrasada», si
   lo está (13); cuánto le queda antes de su límite, si tiene cuenta corriente; y su saldo a favor, si
@@ -325,7 +329,8 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 
 - **R7.1** **Un combo** es un producto con su código que, al venderse, descuenta el stock de sus
   componentes. No tiene stock propio: el aviso de que no alcanza (R2.5) mira cada componente.
-- **R7.2** **Lo arma en el Catálogo** quien tiene «Cambiar los datos de un producto» (07): le pone
+- **R7.2** **Lo arma en el Catálogo** quien tiene «Cambiar los datos de un producto» (07) y
+  «Productos propios y combos» (R20.2), los dos: le pone
   una descripción, elige los componentes (productos del catálogo que no sean combos) con la cantidad
   de cada uno, y su porcentaje de descuento. El sistema le da un código propio y se le puede cargar
   un código de barras (07 · R7.2). Necesita conexión.
@@ -333,6 +338,8 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   por su cantidad, menos el porcentaje de descuento del combo (de 0 a menos de 100, con hasta dos
   decimales), redondeado para arriba al paso como todo precio calculado (06 · R3.1). Se actualiza
   solo cuando cambia el precio de un componente. «Así se calcula» muestra la cuenta (Zócalo 00 · R8.1).
+  **Su IVA:** cada parte del precio lleva el IVA de su componente, prorrateado según lo que pesa cada
+  componente en la suma; una canilla al 21 % y un flexible al 10,5 % salen así en la factura.
 - **R7.4** **Si un componente queda sin precio o se da de baja,** el combo queda «sin precio» hasta
   que alguien lo corrija (cambiando el componente o poniéndole precio), y va a las anomalías (R9.4).
   Un combo «sin precio» se vende como cualquier producto sin precio (R2.7).
@@ -436,6 +443,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   | Cambio sin la venta | Cada cambio o devolución aceptado sin encontrar la venta (R16.4) | Se marca revisada |
   | Combo sin precio | Un componente quedó sin precio o dado de baja (R7.4) | Sola, cuando el combo vuelve a tener precio |
   | Precio distinto sin conexión | Una venta hecha sin conexión con un precio que difiere del servidor más del porcentaje, o por debajo del costo (R8.4) | Se marca revisada |
+  | Falta el monto para pedir el DNI | El monto desde el que ARCA exige identificar al comprador no está cargado en Administración (R10.3) | Sola, cuando se carga |
 
   Además, la venta genera anomalías que son de otros capítulos: «Cotización sin actualizar» (08 · R16.2), «no inventariado» (09), pasarse del
   límite de cuenta corriente y el posible cliente duplicado (13), el cierre «con ventas que llegaron
@@ -470,7 +478,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **R20.1** **Para cualquiera que use Vender,** con sus permisos: vender, cobrar, «Ventas del día», anular, corregir, los cambios y las devoluciones, el cambio sin la venta, «No llevó», los presupuestos, los pedidos de clientes, el comprobante por WhatsApp o PDF y la factura de ARCA.
 - **R20.2** **Los permisos de este capítulo que reemplazan a extensiones** (02 · R9.2): «Productos propios y combos» (los combos, los productos propios y los servicios de R7) y «Productos en dólares» (lo que se vende en dólares, R7); «Trabajar sin conexión» (R8, con el capítulo 15). La pantalla «Lo que no se vendió» (R19.4) es de «Cómo va el negocio completo» (14); anotar «No llevó» lo hace cualquiera que vende.
 - **R20.3** **Quien no tiene «Trabajar sin conexión»** necesita conexión para vender: sin ella, Vender se ve gris con «Sin conexión», no se cobra y la venta en curso sigue en la pantalla, sin guardarse en el dispositivo, hasta que vuelve la conexión (Zócalo 00 · R12.5).
-- **R20.4** **A quien no tiene «Productos propios y combos»,** la búsqueda de la venta no le trae combos, productos propios ni servicios; un ítem libre se vende igual.
+- **R20.4** **A quien no tiene «Productos propios y combos»,** la búsqueda de la venta no le trae combos, productos propios ni servicios, y no los ve en ningún otro lado (08 · R14.6, R17.6); un ítem libre se vende igual.
 - **R20.5** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse, también cobrar («Cobrar»
   se toca), y el lector de mostrador sigue andando (R6.8). Con ella, las teclas de cada pantalla, Enter
   para «Cobrar» incluido, son sus atajos de arranque ([pantallas](screens.md)).
@@ -574,6 +582,9 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   y se dice que hay que agregar algo.
 - **E039** **Dado** una venta cuyo único renglón tiene precio a mano $ 0, **cuando** se la quiere
   cobrar, **entonces** no se puede y se dice que para regalar o sacar mercadería se ajusta el stock.
+- **E354** **Dado** una venta con conexión con un renglón de $ 5.000, **cuando** se aplica una lista
+  que lo pasa a $ 5.500 antes de cobrar, **entonces** al ir a cobrar el renglón muestra $ 5.000 y
+  $ 5.500, y se cobra $ 5.500 (R2.17).
 
 ### Precios, descuentos y redondeo
 
@@ -636,6 +647,8 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   su saldo, y nada más.
 - **E058** **Dado** un cliente que no está, **cuando** se lo da de alta desde la venta con nombre y
   teléfono, **entonces** queda guardado, elegido en la venta y en Quién hizo qué.
+- **E355** **Dado** un cliente que no está, **cuando** se lo da de alta desde la venta con el nombre y
+  sin teléfono, **entonces** queda guardado y elegido en la venta (R4.2).
 - **E059** **Dado** un cliente guardado con el teléfono 11 5555-0000, **cuando** se da de alta otro
   con ese teléfono, **entonces** avisa que ya hay uno y deja elegirlo o seguir.
 - **E060** **Dado** un cliente con la cuenta atrasada, **cuando** se lo elige, **entonces** se ve
@@ -731,7 +744,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 
 ### Combos, productos propios, servicios y dólares
 
-- **E093** **Dado** una persona con «Cambiar los datos de un producto», **cuando** arma un combo
+- **E093** **Dado** una persona con «Cambiar los datos de un producto» y «Productos propios y combos», **cuando** arma un combo
   con 1 «Canilla» ($ 20.000) y 2 «Flexible» ($ 5.000 cada uno) y 10 % de descuento, **entonces** el
   combo tiene un código propio y su precio es $ 27.000.
 - **E094** **Dado** E093, **cuando** el precio del flexible pasa a $ 6.000, **entonces** el precio
@@ -748,6 +761,12 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   fuera de la pantalla, **entonces** el servidor lo rechaza.
 - **E100** **Dado** un combo, **cuando** se le quiere agregar otro combo como componente,
   **entonces** no se puede y se dice por qué.
+- **E352** **Dado** E093, con la canilla al 21 % y el flexible al 10,5 %, **cuando** se factura el
+  combo, **entonces** $ 18.000 van con 21 % y $ 9.000 con 10,5 %: cada componente con su IVA, en
+  proporción a lo que pesa en la suma (R7.3).
+- **E353** **Dado** una persona con «Cambiar los datos de un producto» y sin «Productos propios y
+  combos», **cuando** quiere armar un combo, **entonces** no puede, y el servidor rechaza uno que
+  mande por fuera de la pantalla (R7.2).
 - **E101** **Dado** el servicio «Copia de llave» a $ 3.500 en la lista propia y el paso en $ 1.000,
   **cuando** se venden 2, **entonces** el renglón dice $ 7.000, el total es $ 7.000 sin renglón
   «Redondeo», no muestra stock ni avisa que no alcanza, y al cobrar no hay movimiento de stock ni
@@ -856,8 +875,9 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **E292** **Dado** el celular en Vender, con conexión, **cuando** se toca «Buscar con una foto» y
   se le saca una foto a una pieza, **entonces** las palabras que la describen quedan en el buscador
   de la venta y se ven los resultados; mientras tanto se puede tipear.
-- **E293** **Dado** la computadora en Vender, **cuando** se mira el buscador, **entonces** no está
-  «Buscar con una foto».
+- **E293** **Dado** la computadora en Vender con el celular vinculado, **cuando** se toca «Buscar con
+  una foto» al lado del buscador, **entonces** la foto la saca el celular y las palabras quedan en el
+  buscador de la venta; sin celular vinculado, la cámara se ve con «Vinculá el celular» (R2.16).
 - **E294** **Dado** un combo con un componente «Flexible» que se une con otro producto, **cuando**
   se mira el combo, **entonces** lleva el producto unido y su precio sale del precio del unido.
 - **E295** **Dado** un celular sin conexión con «Trabajar sin conexión», **cuando** se toca «No

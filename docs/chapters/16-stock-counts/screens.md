@@ -109,8 +109,8 @@ Contar un sector (R4). Es la pantalla que más se usa con el celular.
 
 1. Se elige el producto: escaneando, buscando o tocándolo en la lista (R4.3).
 2. Si no es de este sector: si estaba en otro, avisa en cuál, con «Pasarlo acá» y «Cancelar»
-   (R3.2); si además ya estaba contado en el conteo abierto de ese otro sector, dice con cuánto, y
-   que va a quedar solo en este (R4.12).
+   (R3.2); si además ya estaba contado en el conteo abierto de ese otro sector, lo dice sin decir
+   con cuánto, porque se cuenta a ciegas, y que va a quedar solo en este (R4.12).
 3. Se escribe la cantidad, con el teclado de números en el celular y el cursor ya en la caja en la
    computadora. Una que no vale se dice en el lugar.
 4. Si ya estaba contado, por esta persona o por otra: «Ya contaste 8» o «Ana ya contó 8», con
@@ -124,8 +124,9 @@ Contar un sector (R4). Es la pantalla que más se usa con el celular.
   leído y se ve cuánto lleva; con cada una, el contador muestra un «clic» visible y, en el celular,
   vibra, una vez que la persona tocó la pantalla (R4.4).
 - Corregir o quitar un renglón (R4.10).
-- Anotar algo «Encontrado sin producto», con descripción y cantidad (R4.8); se ofrece solo cuando
-  se lee un código que no es de ningún producto (R4.6).
+- Anotar algo «Encontrado sin producto», con descripción y cantidad (R4.8): se ofrece cuando se lee
+  un código que no es de ningún producto (R4.6) y también en «Otras cosas» del conteo, para lo que no
+  tiene código.
 - Descartar el conteo, confirmando con cuántos renglones se pierden (R5.4).
 - Ir a «Revisar y cerrar», con «Ajustar stock» (pantalla 5). En el celular es un botón siempre
   a la vista; con todo contado, pasa a ser la acción principal (R6.1).

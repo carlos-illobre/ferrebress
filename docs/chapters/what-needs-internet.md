@@ -11,6 +11,7 @@ el servidor (Zócalo 08 · R4.3); qué se puede hacer sin conexión en la ferret
 
 | Módulo | Qué | Sin conexión | Por qué |
 |---|---|---|---|
+| Todos · La IA | Todo lo que usa Claude: leer una lista, el chat con la IA, los duplicados, buscar con una foto y leer la foto de un comprobante | No | Claude es un servicio de afuera: el servidor le habla en `api.anthropic.com`, que tiene que estar permitido en la red del servidor (constitución, XIV; 06 · R13) |
 | 07 · Catálogo | Buscar un producto para vender, recibir o contar, con su precio y su stock | Sí, en la copia del catálogo, que dice de cuándo es: sin costos, y con las fotos que el dispositivo ya había mostrado (15 · R6.2, R6.4) | Buscar precios es atender el mostrador; la copia lleva lo mínimo |
 | 07 · Catálogo | La pantalla Catálogo: la lista, la ficha, cambiar datos, márgenes y fotos, leer un código para cargarlo | No | El catálogo vive en el servidor y lo que se cambia vale para todos; sin conexión se ve gris lo último que se vio, con «Reintentar» (07 · R6.2) |
 | 07 · Catálogo | El proveedor en uso, Duplicados, unir, separar, la historia de un producto y buscar con una foto | No | Están en el servidor, y buscar con una foto usa la IA (07 · R16.4) |
@@ -20,9 +21,9 @@ el servidor (Zócalo 08 · R4.3); qué se puede hacer sin conexión en la ferret
 | 09 · Stock | Ver el stock de un producto | Sí, el de la copia, con su hora (09 · R1.5) | Es lo último que el dispositivo conoció; lo vendido y recibido sin conexión mueve el stock al llegar (09 · R4.9) |
 | 09 · Stock | Ajustar («Hay N», «Sacar N»), cerrar un fallado, cambiar un mínimo y ver la historia del stock | No | Ajustar cambia un número que vale para todos y lo tiene que ver el servidor en el momento |
 | 10 · Vender | Vender, cobrar con cualquier medio (también en cuenta corriente) y dejar en espera | Sí, hasta el tope de horas (Zócalo 08 · R4.3) | El mostrador no para; el servidor revisa al volver (10 · R8) |
-| 10 · Vender | Anular, corregir y cambiar una venta que el dispositivo tiene | Sí | Es atender al cliente; si otro dispositivo tocó la misma venta, se aplica lo primero y lo segundo va a «Hecho sin conexión», donde lo decide una persona (Zócalo 08 · R8.3) |
+| 10 · Vender | Anular, corregir y cambiar una venta que el dispositivo tiene | Sí | Es atender al cliente; si otro dispositivo tocó la misma venta, se aplica lo que llega primero al servidor y lo otro va a «Hecho sin conexión», donde lo decide una persona (15 · R8.3) |
 | 10 · Vender | Anotar «No llevó» | Sí; pasarlo a «Para comprar» y mirar «Lo que no se vendió», no | Se anota en el momento, con el cliente adelante; lo demás está en el servidor |
-| 10 · Vender | La factura de una venta hecha sin conexión | La venta sí; la factura se emite sola al volver, con la fecha de la venta (10 · R10.8) | La emite ARCA; no hay talonario en papel |
+| 10 · Vender | La factura de una venta hecha sin conexión | La venta sí; la factura se emite sola al volver, con la fecha de la venta, o con la del día si ARCA ya no acepta esa (10 · R10.8) | La emite ARCA; no hay talonario en papel |
 | 10 · Vender | Cambiar un margen, buscar con una foto, «Pasar a la caja», una devolución sin llevarse otra cosa, el cambio sin la venta, los presupuestos, los pedidos de clientes, mandar la factura, traer los datos del padrón, «Ventas del día» de los demás y «Lo que no se vendió» | No | Cambian o leen cosas que están en el servidor o en un servicio de afuera (10 · R8.6) |
 | 11 · Compras | Recibir mercadería a mano, sin pedido | Sí | Es atender al proveedor; el stock y la comparación con la lista los resuelve el servidor al llegar (11 · R11) |
 | 11 · Compras | Lo recibido sin conexión: el stock, la comparación con la lista, el comprobante repetido y lo apartado para clientes | Se resuelven al llegar; lo que el servidor rechaza va a «Hecho sin conexión» | Los tiene que ver el servidor (11 · R11.3) |

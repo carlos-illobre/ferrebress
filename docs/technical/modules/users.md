@@ -776,7 +776,7 @@ sigue; donde esta sección dice otra cosa, manda esta.
 | Reglas | Escenarios | Dónde |
 |---|---|---|
 | 02 · R7.1, R9.2 a R9.4; Zócalo 02 · R7.1 | 02 · E66, E70, E71, E94 | § 25.3 |
-| 02 · R7.4, R8.2, R8.3; Zócalo 02 · R7.4 | 02 · E82, E84, E88, E92 | § 25.2, § 25.4 |
+| 02 · R7.4, R8.2, R8.3; Zócalo 02 · R7.4 | 02 · E82, E84, E88, E101 | § 25.2, § 25.4 |
 | Zócalo 02 · R7.14 | 02 · E83 | § 25.5 |
 | Zócalo 02 · R7.15, R7.11 (el único Superadministrador) | Ninguno escrito: las pruebas nombran la regla (§ 25.10) | § 25.5 |
 | 02 · R9.2 («Administrar roles», «Cortar sesiones y huellas», el «Sin permiso» completo) | 02 · E86, E87; Zócalo 02 · E81, E85, E86, E87, leídos con 02 · R9.3 | § 25.6, § 25.7 |
@@ -948,7 +948,7 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 25.
     con `Need` y `can(person, need)`. Pruebas: 02 · E66, E70, E94. Depende del catálogo de la base
     (E1a).
 13. **Migración `004-role-keys` y el arranque de los roles fijos** (`boot.ts`, `boot-rules.ts`,
-    `registerFixedRole`, Vendedor desde el armado). Pruebas: 02 · E82, E84, E88, E92. Depende de 12 y de
+    `registerFixedRole`, Vendedor desde el armado). Pruebas: 02 · E82, E84, E88, E101. Depende de 12 y de
     la respuesta de § 25.10.
 14. **Lo cerrado y el Superadministrador** en las rutas de roles y de personas (§ 25.5). Pruebas: 02 ·
     E83; Zócalo 02 · E83; y las que nombran R7.15 y R7.11 (el único Superadministrador). Depende de 13.

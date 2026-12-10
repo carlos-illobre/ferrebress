@@ -7,6 +7,15 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/11-mcp
 
 **Estado:** reglas y maqueta 1.5 aprobadas.
 
+## 3. Conectar y las conexiones
+
+- **R3.6** **Más → Administración → IA conectadas la ve quien tiene «Conectar una IA» o «Cambiar los
+  ajustes»** (Zócalo 11 · R3.6 y E10 se leen así en Ferrebress); cortar una conexión y el interruptor,
+  solo quien tiene «Cambiar los ajustes». Sin ninguno de los dos, la opción no aparece.
+- **R3.7** **Quien pierde «Conectar una IA»** con su IA conectada no pierde la conexión: queda, pero
+  la IA no puede usarla hasta que se le devuelva el permiso (02 · R9.6). Se corta como dice Zócalo
+  11 · R3.7.
+
 ## 4. Lo que la IA puede leer (punto «Las funciones para una IA conectada»)
 
 - **R4.1** **Las funciones de la primera versión son solo de leer:** buscar un producto, con su
@@ -35,6 +44,12 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/11-mcp
 
 ## Escenarios
 
+- **E37** **Dado** una persona con «Conectar una IA» y sin «Cambiar los ajustes», **cuando** abre
+  Administración → IA conectadas, **entonces** ve las conexiones de todas las personas, sin «Cortar»
+  ni el interruptor; una persona sin ninguno de los dos permisos no ve la opción (R3.6).
+- **E38** **Dado** una persona a la que le sacan «Conectar una IA» con su IA conectada, **cuando** la
+  IA pide algo, **entonces** se rechaza y la conexión sigue en la lista; **y cuando** le devuelven el
+  permiso, la IA vuelve a andar sin autorizar de nuevo (R3.7).
 - **E02** **Dado** una persona con solo el rol Vendedor, **cuando** su IA la lleva a autorizar,
   **entonces** ve que le falta «Conectar una IA» y no puede autorizar.
 - **E11** **Dado** una IA conectada por quien tiene «Ver costos», **cuando** busca «tornillo 8 x 1»,

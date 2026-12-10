@@ -32,13 +32,14 @@ quien tiene además «Administración completa» (R23; 02 · R9.2).
 - **Los archivos de las listas:** en Más → Administración → Archivos de listas, cuánto ocupan y
   cada uno, el más nuevo adelante; quien tiene «Cambiar los ajustes» borra uno a mano (R10).
 - **Las anomalías:** los tipos de la ferretería (R9.8); «Ventas que llegaron después del cierre»
-  junta también cobros y movimientos; lo que las resuelve, como «Hay N» o emitir con la fecha del día
-  una factura cuya fecha ARCA ya no acepta (R9.10).
+  junta también cobros y movimientos; lo que las resuelve, como «Hay N» o unir dos clientes
+  (R9.10).
 - **Los usos de la IA:** Lectores de listas, Chat con la IA, Duplicados, Buscar con una foto y
   Comprobantes de compra, cada uno con su camino sin IA (la única excepción: una lista que ningún
   lector lee espera un lector de una versión nueva); el modelo de cada uso, el más barato que
   alcance, que fija el diseño técnico probando con listas reales; de 1 a 10 intentos de la IA para
-  corregir un lector, 3 de arranque (R13).
+  corregir un lector, 3 de arranque; el tope por persona y por día, US$ 2 de arranque, lo cambia
+  quien tiene «Cambiar los ajustes» (R13).
 - **El dólar y los costos viejos:** la cotización y los días sin cambiarla son ajustes de Listas
   de precios, y Vender solo los usa; la cotización, una sola, hasta $ 1.000.000 y sin valor de
   arranque, al cambiar muestra cuántos precios cambian y se confirma, sin «Deshacer»; de 1 a 90 días

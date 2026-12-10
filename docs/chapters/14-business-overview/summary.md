@@ -23,18 +23,21 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 - **Cierra quien tiene «Cerrar la caja»;** al instalar, el Administrador (Zócalo 02 · R7.4). Se puede
   sin conexión: se cuenta con el aviso de sin conexión a la vista en cada paso, en los dos
   dispositivos, y el cierre se manda al volver, y lo esperado y la diferencia se ven recién
-  entonces. El corte es el momento en que se toca «Cerrar la caja»: lo cobrado mientras se
+  entonces. Si al llegar otra persona ya cerró esa caja, choca y va a «Hecho sin conexión», donde
+  solo se rechaza o se marca «Visto», y se avisa a quien lo cerró. El corte es el momento en que se toca «Cerrar la caja»: lo cobrado mientras se
   cuenta va a la caja siguiente.
 - **Se cuenta a ciegas:** primero se tipea lo contado, y después aparecen lo esperado y la diferencia.
 - **Lo contado se tipea como total,** con una ayuda opcional que suma por billete y moneda; en el
-  celular, a la vista los cinco billetes de mayor valor y el resto en «Más billetes y monedas».
+  celular, a la vista los cinco billetes de mayor valor y el resto en «Más billetes y monedas». Los
+  billetes y las monedas vienen con la aplicación; no son un ajuste.
 - **Si hay diferencia, se puede volver a contar** antes de guardar; queda cuántas veces se contó y qué
   dio cada vez.
 - **Una diferencia hasta el tope** que fija Administración (06), de arranque $ 1.000, se guarda sin
   más; si lo pasa, sobrante o faltante, se guarda igual y va a las anomalías.
 - **La nota de la diferencia** se puede escribir siempre y nunca es obligatoria.
 - **El fondo para el cambio:** al cerrar se dice cuánto efectivo queda en el cajón (de arranque, el
-  monto que fija Administración, 06, que arranca en $ 0) y cuánto se saca. Lo que queda es el punto
+  monto que fija Administración, 06, que no tiene valor de arranque: se carga al instalar) y cuánto
+  se saca. Lo que queda es el punto
   de partida de la caja siguiente. Lo que se saca es parte del cierre: no pide motivo ni es un
   retiro.
 - **Un día que no se cerró** se ve en la pantalla de la caja («La caja no se cerró desde el…») y se
@@ -106,7 +109,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ### Períodos y ventas
 
-- **Períodos:** hoy, esta semana, este mes, este año o un rango. Cada número se compara con el
+- **Períodos:** hoy, esta semana, este mes, este año o un rango de hasta 3 años. Cada número se compara con el
   período anterior y con el mismo período del año pasado; un período que no terminó, contra los
   mismos días del otro, y «hoy», contra ayer hasta la misma hora. En la computadora y en el celular, a la vista
   la del período anterior; la del año pasado, al tocar el número.
@@ -146,9 +149,11 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ### Compras, cuentas e impuestos
 
-- **De las compras se ve** lo comprado por proveedor, los pagos hechos, la deuda a la fecha y lo que
+- **De las compras se ve** lo comprado por proveedor (las facturas por su fecha, menos sus notas de
+  crédito), los pagos hechos, la deuda a la fecha y lo que
   vence en 7 y en 30 días, plazos fijos, el de 30 con las de 7 y diciéndolo (11); el saldo a favor con proveedores, aparte de la deuda.
-  Todo eso se ve con «Ver la deuda con proveedores», en todos lados.
+  La deuda se ve con «Ver la deuda con proveedores», en todos lados; la pestaña Compras pide además
+  «Cómo va el negocio completo», y sin él la deuda se ve en Negocio → Proveedores (11).
 - **De los clientes se ve** el total que deben, lo atrasado y el saldo a favor (un cliente dado de
   baja suma su deuda en el total, pero no en lo atrasado), con un toque para ir a
   «Para recordar» (13).

@@ -63,13 +63,27 @@ conexión ya se cobró y la mercadería ya salió.
   el domicilio, el correo, las notas ni las compras; de los proveedores, solo el nombre (R6.1).
 - **R6.4** **Las fotos de los productos no se guardan:** sin conexión se ven solo las que ese
   dispositivo ya había mostrado; las demás, sin foto.
+- **R6.7** **Cuándo se abre lo guardado** (Zócalo 08 · R6.7 se lee así en Ferrebress):
+  - **En el celular, la huella se pide una vez por apertura de la aplicación, y solo cuando hace
+    falta:** la primera vez que una pantalla necesita lo guardado, o en la misma huella de la entrada
+    sin conexión. Mandar lo hecho no la pide.
+  - **Un celular que no puede cifrar con la huella no prende la opción,** y dice por qué. Como en el
+    celular la opción es entrar y trabajar sin conexión juntas (Zócalo 08 · R5.1), ese celular
+    tampoco entra sin conexión.
+  - **En la computadora, la clave que da el servidor dura lo que dura la pestaña:** recargarla sin
+    conexión sigue andando; cerrarla deja lo guardado sin poder leerse hasta volver a entrar con
+    conexión.
 
 ## 7. Mandar lo hecho
 
 - **R7.6** **La hora en que se hizo** es la que queda en la venta, en su factura y en la caja.
 - **R7.7** **La factura de una venta hecha sin conexión se emite al volver,** sola, con la fecha de
-  la venta (10 · R10.8). Si ARCA ya no acepta esa fecha, va a las anomalías, y desde ahí quien
-  puede anular la venta emite la factura con la fecha del día (10 · R10.8).
+  la venta (10 · R10.8). Si ARCA ya no acepta esa fecha, se emite sola con la fecha del día y la
+  venta conserva la suya (10 · R10.8).
+
+- **R7.5** **Lo que llega más de 30 días después de cerrada la sesión con que se hizo** no se puede
+  atar a esa sesión (Zócalo 08 · R7.5): no se aplica, queda en Quién hizo qué como intento rechazado
+  y quien lo mandó recibe el aviso de R10.4.
 
 ## 8. Lo que revisa el servidor
 
@@ -82,7 +96,10 @@ conexión ya se cobró y la mercadería ya salió.
   se aplica con los precios que puso quien vendió.
 - **R8.2** **Lo que el servidor rechaza,** por ejemplo, 11 · R11.3.
 - **R8.3** **Dos ventas del mismo producto** pasan las dos; si el stock no alcanza, vale la regla de
-  siempre (09: queda en 0 y va a «no inventariado»).
+  siempre (09: queda en 0 y va a «no inventariado»). **Dos correcciones de lo mismo** (Zócalo 08 ·
+  R8.3 se lee así en Ferrebress): se aplica la que llega primero al servidor, aunque se haya hecho
+  después, y la otra va a «Hecho sin conexión», con los dos lados a la vista, para que quien revisa
+  elija.
 - **R8.6** **Lo que nombra un producto que mientras tanto se unió a otro** se aplica al producto
   unido (07 · R12.14), y pasa.
 - **R8.7** **Lo contado en un conteo que al llegar ya estaba cerrado o descartado se pierde** (16):
@@ -97,12 +114,22 @@ conexión ya se cobró y la mercadería ya salió.
 
 - **R10.2** **La marca «Sin mandar»** va en «Ventas del día», en la caja y en cada lista.
 - **R10.4** **El aviso de algo rechazado** dice la venta, con su hora y su total; el mismo aviso
-  recibe quien contó en un conteo que ya estaba cerrado (R8.7).
+  recibe quien contó en un conteo que ya estaba cerrado (R8.7). **También avisa lo que va a
+  revisión** (Zócalo 08 · R10.4 se lee así en Ferrebress): quien lo hizo ve qué fue, que quedó en
+  «Hecho sin conexión» para que lo revise quien tiene «Revisar las anomalías» y, mientras tanto, lo
+  ve «En revisión» (Zócalo 08 · R10.5). Lo aceptado y lo que pasó no avisan.
 
 ## 11. La anomalía «Hecho sin conexión»
 
+
 - **R11.2** **Cada cosa del envío** se muestra como una venta con sus renglones y su total, un pago o
   un ingreso de mercadería.
+- **R11.3** **Un cierre de caja que chocó con otro** (14 · R4.10) no tiene «Aceptar», que dejaría dos
+  cierres de la misma caja: tiene «Rechazar» (R11.5) y «Visto», con el porqué a la vista. «Visto» lo
+  deja como recuento del cierre que valió, a la vista en él, y la diferencia aparece en el cierre
+  siguiente (14 · R4.10). En los dos casos se avisa a quien lo cerró (R10.4).
+- **R11.4** **La revisa quien tiene «Revisar las anomalías»** (Zócalo 08 · R11.4): no pide otro
+  permiso.
 - **R11.5** **Rechazar** deja la cosa sin efecto en los números, pero no esconde lo que pasó en el
   mostrador: de una venta rechazada, la mercadería igual salió y el dinero igual entró, así que el
   stock se ajusta por lo que salió y el dinero queda como diferencia de caja (14 · R7.9). Lo demás,
@@ -177,10 +204,34 @@ conexión ya se cobró y la mercadería ya salió.
 - **E84** **Dado** un cobro de cuenta corriente en efectivo hecho sin conexión el lunes y la caja
   del lunes ya cerrada, **cuando** llega el martes, **entonces** cuenta en la caja del lunes, ese
   cierre queda marcado «con ventas que llegaron después» y hay una anomalía (14).
-- **E89** **Dado** la copia de los clientes, **cuando** se mira lo guardado, **entonces** está el CUIT
+- **E96** **Dado** la copia de los clientes, **cuando** se mira lo guardado, **entonces** está el CUIT
   de cada cliente activo, y no están su DNI, su razón social, su domicilio, su correo ni su nota.
 - **E85** **Dado** E22 y una venta armada que el cliente no lleva, **cuando** se toca «No llevó»,
   **entonces** queda anotado con «Sin mandar» y sale solo al volver la conexión.
+- **E58** **Dado** dos dispositivos que corrigieron la misma venta sin conexión, y la corrección
+  hecha después llega primero, **cuando** llega la otra, **entonces** queda aplicada la que llegó
+  primero, la otra va a «Hecho sin conexión» con los dos lados, y las dos quedan en Quién hizo qué
+  (R8.3; reemplaza a Zócalo 08 · E58).
+- **E97** **Dado** un celular con la opción prendida, **cuando** se abre la aplicación con conexión
+  y se vende, y después se queda sin conexión y abre Vender, **entonces** la huella se pide una sola
+  vez, al abrir Vender sin conexión, y no otra vez en esa apertura (R6.7).
+- **E98** **Dado** un celular que no puede cifrar con la huella, **cuando** se quiere prender
+  «Trabajar sin conexión», **entonces** no se prende, dice por qué, y ese celular no entra sin
+  conexión (R6.7).
+- **E99** **Dado** una computadora con la opción prendida y sin conexión, **cuando** se recarga la
+  pestaña, **entonces** sigue andando con lo guardado; **y cuando** se cierra la pestaña y se vuelve
+  a abrir sin conexión, lo guardado no se puede leer hasta entrar con conexión (R6.7).
+- **E100** **Dado** una venta hecha sin conexión en una sesión cerrada hace 31 días, **cuando**
+  llega, **entonces** no se aplica, queda en Quién hizo qué como intento rechazado y quien la mandó
+  ve el aviso (R7.5).
+- **E101** **Dado** una venta hecha sin conexión que al llegar va a «Hecho sin conexión»,
+  **cuando** quien la hizo abre la aplicación con conexión, **entonces** ve un aviso que dice qué fue
+  y que quedó para revisar, y la venta figura «En revisión» (R10.4).
+- **E102** **Dado** un cierre de caja hecho sin conexión que llega después de que otra persona cerró
+  esa caja, **cuando** quien tiene «Revisar las anomalías» lo abre en «Hecho sin conexión»,
+  **entonces** tiene «Rechazar» y «Visto», no «Aceptar»; con «Visto», queda como recuento del cierre
+  que valió y la diferencia aparece en el cierre siguiente; y quien lo cerró recibe el aviso
+  (R11.3).
 - **E88** **Dado** el celular con la opción prendida y la computadora sin ella, vinculados y sin
   internet, con la conexión directa, **cuando** se cobra una venta en la computadora, **entonces**
   queda guardada una sola vez, en el celular, y sale por el celular al volver la conexión.

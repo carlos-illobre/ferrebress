@@ -136,7 +136,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   los cierres de caja».
 - **R4.3** **Lo contado se tipea como un total.** Una ayuda opcional suma por billete y moneda: se
   tipea cuántos hay de cada uno y el total se arma solo. Los billetes y las monedas de la ayuda son
-  los de curso legal. En el celular, a la vista van los cinco billetes de curso legal de mayor
+  los de curso legal: vienen con la aplicación y se ponen al día con una versión nueva cuando sale
+  uno; no son un ajuste de Administración. En el celular, a la vista van los cinco billetes de curso legal de mayor
   valor, que son los más usados; el resto de los billetes y las monedas, en «Más billetes y
   monedas», que se abre al tocarlo. Lo tipeado ahí suma igual al total, y se ve aunque esté
   cerrado.
@@ -158,9 +159,13 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   mandar» y se manda solo al volver la conexión. Al llegar, el servidor calcula lo esperado y la
   diferencia, aplica el tope (R4.6) y queda el resumen (pantalla 5), que quien cerró ve con un
   aviso. Mientras se cierra sin conexión, el aviso de que no hay conexión se ve en todos los pasos,
-  en el celular y en la computadora (Zócalo 00 · R3.5). Mientras está «Sin mandar», la caja no figura como «no se cerró» (R7.5). Si al llegar otra
-  persona ya había cerrado esa caja, vale el primero que llegó al servidor; el otro va a «Hecho sin
-  conexión» (Zócalo 06 · R9.9) con lo que se contó, y quien lo hizo ve quién cerró y a qué hora (R4.8).
+  en el celular y en la computadora (Zócalo 00 · R3.5). Mientras está «Sin mandar», el dispositivo
+  que cerró no muestra «La caja no se cerró» (R7.5); los demás no saben de ese cierre y lo muestran,
+  y otra persona puede cerrar esa caja. Si al llegar otra persona ya había cerrado esa caja, vale el
+  primero que llegó al servidor; el otro choca y va a «Hecho sin conexión» (Zócalo 06 · R9.9) con lo
+  que se contó, donde solo se puede rechazar o marcar «Visto» (15 · R11.3): con «Visto» queda como
+  recuento del cierre que valió, a la vista en él, y la diferencia aparece en el cierre siguiente.
+  Quien lo hizo recibe un aviso con quién cerró y a qué hora (R4.8).
 
 ## 5. El fondo para el cambio
 
@@ -275,7 +280,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   todo permiso nuevo, se le suman solos al rol Administrador (Zócalo 02 · R7.4).
 - **R9.3** **Cada pestaña aparece solo para quien puede ver algo de ella** (Zócalo 02 · R7.7): Resumen y
   Ventas, con «Ver cómo va el negocio»; Inventario, con ese permiso, mostrando solo lo que no rota,
-  o con «Ver la ganancia», entero; Compras, con «Ver la deuda con proveedores» (R9.10); «Para el
+  o con «Ver la ganancia», entero; Compras, con «Ver la deuda con proveedores» y «Cómo va el negocio
+  completo», los dos (R9.10, R18.3); «Para el
   contador», con «Ver la ganancia»; Gastos, con «Ver la ganancia» o «Cargar gastos».
 - **R9.4** **El servidor controla cada pedido** (Zócalo 02 · R7.6): sin el permiso no entrega el número, y
   queda el intento rechazado en Quién hizo qué (Zócalo 05 · R1.2). A quien no tiene «Ver la ganancia» no le
@@ -298,9 +304,10 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R9.9** **Con el celular y la computadora vinculados,** se espejan como cualquier pantalla (03 ·
   R6).
 - **R9.10** **La deuda con proveedores se ve con un solo permiso en todos lados:** «Ver la deuda con
-  proveedores» (11 · R1.2). Con él se ven la pestaña Compras (R15.1), la deuda y lo que vence en
-  Resumen (R10.5, R10.6), y se baja la planilla de compras (R16.5). «Ver la ganancia» lo incluye
-  (R9.2); quien tiene «Ver la deuda con proveedores» sin «Ver la ganancia» ve Compras y nada más de
+  proveedores» (11 · R1.2). Con él se ven la deuda y lo que vence en Resumen (R10.5, R10.6) y en
+  Negocio → Proveedores (11), que tiene lo mismo por proveedor; con «Cómo va el negocio completo»
+  además, la pestaña Compras (R15.1) y la planilla de compras (R16.5). «Ver la ganancia» lo incluye
+  (R9.2); quien tiene solo «Ver la deuda con proveedores» la ve en Negocio → Proveedores y nada de
   «Cómo va el negocio».
 - **R9.11** **Toda ganancia pide «Ver la ganancia»,** también la ganancia del día de «Ventas del
   día» (10): con «Ver costos» solo, no se ve. Como «Ver la ganancia» incluye «Ver costos» (R9.2),
@@ -309,7 +316,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 ## 10. Los períodos y el resumen
 
 - **R10.1** **Los períodos:** hoy, esta semana (de lunes a domingo), este mes, este año o un rango de
-  fechas. Los días son los del negocio, en su zona horaria (00 · R8.4). El período elegido vale para
+  fechas, de hasta 3 años. Los días son los del negocio, en su zona horaria (00 · R8.4). El período elegido vale para
   todas las pestañas hasta que se cambia; al abrir, es «este mes».
 - **R10.2** **Cada número se compara** con el período anterior y con el mismo período del año pasado:
   muestra el importe de cada uno y cuánto subió o bajó, en porcentaje. A la vista va la comparación
@@ -420,13 +427,15 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 ## 15. Las compras y las cuentas
 
-- **R15.1** **De las compras se ve** (11): lo comprado en el período por proveedor, los pagos hechos
+- **R15.1** **De las compras se ve** (11): lo comprado en el período por proveedor (las facturas de
+  compra por su fecha, menos sus notas de crédito: lo recibido con remito suma cuando llega su
+  factura), los pagos hechos
   en el período, la deuda con proveedores a la fecha, y lo que vence en los próximos 7 y 30 días,
   con lo ya vencido aparte. Lo que vence en 30 días incluye lo que vence en 7, y lo dice corto,
   sin repetir el plazo: «Con las de 7». Los 7 y los 30 días son fijos: no se ajustan en Administración. El
   saldo a favor con proveedores (11) se muestra aparte, en total y por proveedor: no se resta de la
-  deuda total. Cada número lleva a Proveedores (11). Se ve con «Ver la deuda con proveedores»
-  (R9.10).
+  deuda total. Cada número lleva a Proveedores (11). Se ve con «Ver la deuda con proveedores» y
+  «Cómo va el negocio completo» (R9.10).
 - **R15.2** **De los clientes se ve** (13), en Resumen: el total que deben, cuánto de eso está
   atrasado y el total en saldo a favor, con un toque para ir a «Para recordar». Un cliente dado de
   baja suma su deuda en el total, pero no en lo atrasado (13 · R10.3), también en el resumen en
@@ -460,7 +469,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   fecha, tipo, número, cliente o proveedor con su CUIT, neto, IVA por tasa y total; la de compras,
   además, «Otros impuestos y percepciones» en su columna. El CUIT del proveedor es el de su ficha
   (08 · R2.1). La de compras es la misma planilla que se baja en Compras (11 · R6.7): hay una sola, con los
-  mismos comprobantes y los mismos números, y se baja con «Ver la deuda con proveedores» (R9.10).
+  mismos comprobantes y los mismos números, y se baja con «Ver la deuda con proveedores» y «Cómo va
+  el negocio completo» (R9.10).
 
 ## 17. Quién hizo qué y las anomalías
 
@@ -620,8 +630,10 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E159** **Dado** un cierre de caja hecho sin conexión que va a «Hecho sin conexión», **cuando** se
   lo rechaza, **entonces** no cuenta como cierre, y lo que se sacó del cajón al cerrarlo queda como
   diferencia de caja.
-- **E128** **Dado** un cierre hecho sin conexión que todavía no llegó, **cuando** al día siguiente se
-  abre la caja en otro dispositivo, **entonces** no dice «La caja no se cerró».
+- **E128** **Dado** un cierre hecho sin conexión que todavía no llegó, y otra persona que al día
+  siguiente ve «La caja no se cerró» en otro dispositivo y cierra esa caja, **cuando** llega el
+  cierre sin conexión, **entonces** choca y va a «Hecho sin conexión», donde solo se puede rechazar
+  o marcar «Visto», y quien lo cerró recibe un aviso con quién cerró y a qué hora (R4.10).
 - **E129** **Dado** un cierre hecho sin conexión, **cuando** llega después de que otra persona cerró
   esa caja con conexión, **entonces** vale el de la otra persona, el que llegó tarde va a «Hecho sin
   conexión» con lo contado, y quien lo hizo ve quién cerró y a qué hora.
@@ -752,9 +764,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E122** **Dado** una persona con «Ver costos» y «Ver las ventas del día», y sin «Ver la
   ganancia», **cuando** abre «Ventas del día», **entonces** no ve la ganancia del día; por fuera de
   la pantalla, el servidor no se la da.
-- **E123** **Dado** una persona con «Ver la deuda con proveedores» y sin «Ver la ganancia» ni «Ver
-  cómo va el negocio», **cuando** mira Negocio, **entonces** de «Cómo va el negocio» ve solo
-  Compras, con la deuda y los vencimientos, y puede bajar la planilla de compras.
+- **E123** **Dado** una persona con «Ver la deuda con proveedores» y sin «Ver la ganancia», «Ver
+  cómo va el negocio» ni «Cómo va el negocio completo», **cuando** mira Negocio, **entonces** ve
+  Proveedores, con la deuda y los vencimientos por proveedor, y no ve Compras (R9.3, R9.10).
 - **E124** **Dado** una persona con «Ver cómo va el negocio» y sin «Ver la deuda con proveedores»,
   **cuando** abre Resumen, **entonces** no ve la deuda con proveedores ni lo que vence, y Compras
   no aparece.
@@ -783,6 +795,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   año pasado, **entonces** dice «sin datos».
 - **E79** **Dado** un rango elegido a mano, **cuando** la fecha de inicio es posterior a la de fin,
   **entonces** no se aplica y se dice por qué.
+- **E161** **Dado** un rango elegido a mano, **cuando** pasa de 3 años, **entonces** no se aplica y
+  se dice que el rango llega hasta 3 años (R10.1).
 - **E119** **Dado** el día 12 de un mes con ventas por $ 480.000, y un mes pasado que vendió
   $ 400.000 en sus primeros 12 días y $ 1.500.000 entero, **cuando** se mira «este mes»,
   **entonces** dice que subió 20 % contra los primeros 12 días del mes pasado, y no que bajó
@@ -876,6 +890,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 ### Compras, cuentas y «Para el contador»
 
+- **E162** **Dado** en marzo una compra recibida con remito el 28 y su factura de $ 50.000 del 2 de
+  abril, y una nota de crédito de $ 5.000 de abril, **cuando** se mira lo comprado en marzo y en
+  abril, **entonces** marzo no la cuenta y abril muestra $ 45.000 (R15.1).
 - **E106** **Dado** facturas de proveedores que vencen en 3, 20 y 45 días y una vencida ayer,
   **cuando** se mira Compras, **entonces** «vence en 7 días» suma la primera, «Vence en 30 días», con «Con las
   de 7», suma la primera y la segunda, y lo vencido figura aparte.

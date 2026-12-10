@@ -181,8 +181,7 @@ Las ventas ya cobradas (R12).
   total anterior, el nuevo y la diferencia a cobrar o a devolver (R14).
 - Cambiar o devolver (pantalla 5).
 - Marcar «hecho» un reintegro (R15.7).
-- Cambiar los datos de una factura rechazada y reintentarla (R10.7); emitir con la fecha de hoy la
-  de una venta cuya fecha ARCA ya no acepta (R10.8).
+- Cambiar los datos de una factura rechazada y reintentarla (R10.7).
 - «Cambio sin la venta», con «Aceptar cambios sin la venta» (pantalla 5, R16).
 
 **Vacía:** «Todavía no hay ventas hoy»; al buscar sin resultados, que se pruebe con otro dato o,
@@ -191,7 +190,7 @@ con el permiso, «Cambio sin la venta».
 **Atajos de arranque (computadora, con «Atajos de teclado»):** las letras fijas son tres: Alt + B, el buscador; y en la venta abierta,
 Alt + F, mandar la factura, y Alt + C, cambiar o devolver, lo que más se hace con una venta ya
 cobrada. ↑ ↓ recorren las ventas y Enter abre la elegida. El resto (anular, corregir, marcar
-«hecho» un reintegro, reintentar la factura rechazada o emitirla con la fecha de hoy) va en «Otras cosas»
+«hecho» un reintegro o reintentar la factura rechazada) va en «Otras cosas»
 de la venta. En «Otras cosas»
 de la pantalla, actualizar, cambiar de día y «Cambio sin la venta».
 

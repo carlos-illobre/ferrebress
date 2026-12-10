@@ -42,6 +42,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   deja como estaba: un IVA que ponía la lista vuelve a ser de la lista, que lo sigue poniendo. Hay un
   solo aviso a la vez en toda la aplicación: un cambio nuevo, de este dato o de otro, reemplaza el
   «Deshacer» anterior aunque no hayan pasado los 5 segundos. Vale también para el margen (R2.7).
+  La unidad se cambia aunque el producto tenga stock o esté en algo abierto: qué pasa con su stock y
+  con lo abierto lo dice 09 · R9.1.
 - **R1.5** **Si dos personas cambian el mismo dato a la vez,** la segunda no pisa a la primera: su
   cambio no se guarda y se le dice «Lo cambió otra persona recién: ahora dice <valor>», con el valor
   nuevo ya en la pantalla, para que decida de nuevo (como los datos de un proveedor, 08, y los
@@ -320,7 +322,10 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 
   Entran también los dados de baja: un artículo que pasó a otro proveedor queda dado de baja con su
   stock, y unirlo es la forma de pasarlo (09). No entran los combos, los servicios, dos productos
-  que comparten un proveedor ni un par ya marcado «Son distintos» (R11.7).
+  que comparten un proveedor ni un par ya marcado «Son distintos» (R11.7). **Un grupo de más de 20
+  productos con el mismo código de barras o la misma descripción** (todos «S/D», o un código repetido
+  por un error de una lista) no se sugiere par por par: queda anotado cuántos productos se saltearon
+  (R16.3).
 - **R11.3** **Para las descripciones parecidas, Claude** (constitución, XIV). Los pares candidatos
   son los que el buscador ya encuentra parecidos: productos de proveedores distintos que aparecen al
   buscar la descripción del otro, con las reglas de R3.1, y no son iguales.
@@ -337,7 +342,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   Claude ya había dado quedan como estaban.
 - **R11.5** **Cuándo se buscan:**
   - **al aplicar una lista** (08 · R6), solo con sus productos nuevos, cada uno contra todo el
-    catálogo. Se hace después de aplicar, sin demorarlo;
+    catálogo. Se hace después de aplicar, sin demorarlo, con los permisos de quien la aplicó: si no
+    tiene «IA» o «Unir productos», se buscan solo con reglas (R11.2), y lo que gasta la IA queda a su
+    nombre;
   - **a pedido,** con «Buscar duplicados», en todo el catálogo, con el avance a la vista (Zócalo 00 ·
     R7.3) y «Cancelar». Hay una sola búsqueda a la vez: si otra persona ya la pidió, se ve su
     avance.
@@ -370,8 +377,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R12.1** **Se une** desde una sugerencia, con «Es el mismo», o desde la ficha de un producto, con
   «Unir con…», que deja buscar el otro como en el catálogo. Pide «Unir productos».
 - **R12.2** **Se elige cuál es el principal, y quedan sus datos:** la descripción con su marca, el
-  código de barras, la foto, el margen, la unidad, el IVA, el mínimo y «Viene de a N». Los códigos de
-  los dos proveedores quedan en el producto unido, cada uno con su costo. Los datos del otro se
+  código de barras, la foto, el margen, la unidad, el IVA, el mínimo (si no tiene, el del otro,
+  R12.6) y «Viene de a N». Los códigos de los dos proveedores quedan en el producto unido, cada uno con su costo. Los datos del otro se
   descartan. De ahí en más, la descripción, la marca y el código de barras del unido los actualiza
   solo la lista del proveedor del principal (08 · R7.3); las de los otros proveedores cambian su
   costo y nada más.
@@ -388,7 +395,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R12.5** **El stock se suma** (09), y también lo apartado. Si alguno estaba «sin contar», el unido
   queda «sin contar», muestra el número que tenía el otro y va primero en «Para contar» (16).
 - **R12.6** **El sector** es el del principal; si no tiene, el del otro. Si eran distintos, avisa:
-  «Estaban en Estante 4 y en Pasillo 2: queda en Estante 4».
+  «Estaban en Estante 4 y en Pasillo 2: queda en Estante 4». **El mínimo,** lo mismo: el del
+  principal y, si no tiene, el del otro (09 · R9.3).
 - **R12.7** **Con distinto IVA se unen:** queda el del principal, y avisa («Uno tenía 21 % y el otro
   10,5 %: queda 21 %»).
 - **R12.8** **Todo lo del otro pasa al unido:** sus ventas, sus pedidos, sus apartados, sus renglones
@@ -485,7 +493,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   - **separar:** qué proveedor se separó y cuánto stock se llevó;
   - **«Son distintos»,** con los dos productos;
   - **cada sugerencia de Claude,** con su respuesta y su motivo;
-  - **«Buscar duplicados»:** quién lo pidió y cuántas sugerencias dejó;
+  - **«Buscar duplicados»:** quién lo pidió y cuántas sugerencias dejó; y, en esa búsqueda o en la de
+    una lista, cuántos productos se saltearon por estar en un grupo de más de 20 (R11.2);
   - **elegir el proveedor en uso a mano,** o volver al más barato;
   - **buscar con una foto:** quién y las palabras que devolvió Claude, sin la foto.
 - **R16.4** **Todo lo de la etapa c necesita conexión** (R6.2): Duplicados, unir, separar, la
@@ -792,6 +801,12 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   «Después» siguen estando.
 - **E101** **Dado** 30 sugerencias, 4 de «Mismo código de barras», **cuando** se filtra por ese
   motivo, **entonces** quedan las 4; sin filtro, van primeras.
+- **E167** **Dado** 300 productos de distintos proveedores con la misma descripción «S/D», **cuando**
+  se buscan duplicados, **entonces** no se sugiere ningún par entre ellos y queda anotado que se
+  saltearon 300 productos (R11.2).
+- **E168** **Dado** una persona con «Cargar listas» y sin «IA», **cuando** aplica una lista con
+  productos nuevos, **entonces** sus duplicados se buscan solo con reglas y no se gasta nada de la IA
+  (R11.5).
 - **E161** **Dado** 30 sugerencias, 4 de «Mismo código de barras» y 26 de «Misma descripción», **cuando**
   se abre el filtro por motivo, **entonces** es un desplegable que dice «Mismo código de barras 4» y
   «Misma descripción 26».

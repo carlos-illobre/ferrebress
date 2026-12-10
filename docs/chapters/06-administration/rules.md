@@ -153,7 +153,7 @@ Van en el grupo de los precios (R1.3).
 
   | Ajuste | Qué fija | Rango | De arranque |
   |---|---|---|---|
-  | Monto para identificar al comprador | El total desde el que una venta a consumidor final pide el DNI (10 · R10.3) | Un importe en pesos enteros, de $ 1 a $ 1.000.000.000 | No tiene: se carga al instalar |
+  | Monto para identificar al comprador | El total desde el que una venta a consumidor final pide el DNI (10 · R10.3) | Un importe en pesos enteros, de $ 1 a $ 1.000.000.000 | No tiene: se carga al instalar; mientras falta, no se pide el DNI y hay una anomalía (10 · R10.3) |
   | Plazo de una factura pendiente | Los días que se reintenta sola antes de la anomalía «Factura sin emitir» (10 · R10.7) | De 1 a 10 días | 5 días |
   | Días del enlace a la factura | A los cuántos días vence el enlace al PDF (10 · R11.4) | De 1 a 365 días | 30 días |
 
@@ -235,7 +235,7 @@ Van en el grupo de los precios (R1.3).
   |---|---|
   | Listas de precios (08 · R9.2, R16.2) | «No se pudo leer la lista» · «Filas salteadas» · «Oferta grande» · «Cotización sin actualizar» |
   | Stock (09 · R10.4) | «No inventariado» · «Ajuste grande» |
-  | Vender (10 · R9.4) | «Precio a mano por debajo del costo» · «Factura sin emitir» · «Datos de factura sin verificar» · «Cambio sin la venta» · «Combo sin precio» · «Precio distinto sin conexión» |
+  | Vender (10 · R9.4) | «Precio a mano por debajo del costo» · «Factura sin emitir» · «Datos de factura sin verificar» · «Cambio sin la venta» · «Combo sin precio» · «Precio distinto sin conexión» · «Falta el monto para pedir el DNI» |
   | Compras (11 · R12.2) | «Precio distinto al de la lista» · «Recibido sin producto» · «El total no da» · «La anulación dejó el stock en 0» |
   | Clientes (13 · R12.2) | «Se pasó del límite de cuenta corriente» · «Venta sin conexión sobre el límite» · «Posible cliente duplicado» |
   | Números del negocio (14 · R17.2) | «Diferencia de caja» · «Diferencia con el posnet o el banco» · «Ventas que llegaron después del cierre», que conserva ese nombre aunque junta también los cobros de cuenta corriente y los movimientos de caja que llegaron después · «La caja no se cerró» |
@@ -249,17 +249,16 @@ Van en el grupo de los precios (R1.3).
 - **R9.10** **Una anomalía puede ofrecer lo que la resuelve** (punto «Lo que resuelve una anomalía»;
   Zócalo 06 · R9.10), para quien tiene el permiso de eso:
   desde «No inventariado» se abre el «Hay N» de ese producto, con «Ajustar stock» (09 · R7.4); desde
-  «Posible cliente duplicado», unir los dos clientes (13 · R12.2); desde «Factura sin emitir», cuando
-  ARCA ya no acepta la fecha de la factura, quien puede anular esa venta la emite con la fecha del
-  día (10 · R10.8).
+  «Posible cliente duplicado», unir los dos clientes (13 · R12.2).
 
 ## 13. La IA (punto «Los usos de la IA»)
 
 - **R13.3** **El modelo de cada uso** (los lectores, el chat con la IA, los comprobantes de compra, los
   duplicados y buscar con una foto), como dice Zócalo 10 · R1.3.
 - **R13.4** **Además del tope del mes (Zócalo 10 · R1.4), un tope por persona y por día,** en
-  dólares, para todos sus usos juntos: un entero de US$ 1 a US$ 100; de arranque, US$ 2. Lo fija quien
-  tiene «IA» (02 · R9.2), en la misma pantalla, debajo del tope del mes. Una persona que lo alcanza deja
+  dólares, para todos sus usos juntos: un entero de US$ 1 a US$ 100; de arranque, US$ 2. Lo cambia quien
+  tiene «Cambiar los ajustes», como el tope del mes, en la misma pantalla, debajo de él; quien solo
+  tiene «IA» lo ve sin poder cambiarlo. Una persona que lo alcanza deja
   de usar la IA hasta el día siguiente, con lo mismo que pasa con el tope del mes alcanzado (Zócalo
   10 · R2.8) pero solo para ella; los demás siguen. Lo que la IA hace sola, sin que nadie la pida, no
   cuenta para ninguna persona.
@@ -430,4 +429,7 @@ Van en el grupo de los precios (R1.3).
 - **E103** **Dado** una persona con «Administración completa» y «Conteos», **cuando** abre Administración, **entonces** está el grupo del depósito con los ajustes de los conteos.
 - **E106** **Dado** una persona sin «Administración completa» y el ajuste sin cambiar, **cuando** busca Archivos de listas, **entonces** no está, y un archivo de una lista que nunca se aplicó se borra solo a los 30 días.
 - **E107** **Dado** el tope de descuento cambiado a 15 % y un rol al que se le sacó «Administración completa», **cuando** alguien con ese rol vende con 12 % de descuento, **entonces** vale el 15 %; **y cuando** se le da de nuevo el permiso, **entonces** ve el ajuste en 15 %.
+- **E111** **Dado** una persona con «IA» y sin «Cambiar los ajustes», **cuando** abre la pantalla
+  de la IA, **entonces** ve el tope por persona sin poder cambiarlo; por fuera de la pantalla, el
+  servidor lo rechaza (R13.4).
 - **E110** **Dado** el tope por persona en US$ 2 y una persona que gastó US$ 2 hoy, **cuando** busca con una foto, **entonces** se busca como con la IA apagada, y otra persona que no llegó a su tope sí usa la IA; **y al** día siguiente la primera vuelve a usarla.

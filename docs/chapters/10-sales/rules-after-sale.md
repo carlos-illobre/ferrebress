@@ -74,7 +74,8 @@ es la del capítulo.
 - **R13.6** **Una venta ya anulada no se anula, no se corrige ni se cambia.** Si dos personas anulan
   la misma a la vez, se anula una sola vez y la segunda ve que ya está anulada.
 - **R13.7** **Una venta con cambios o devoluciones** se anula por lo que queda de ella: lo ya
-  devuelto no vuelve a devolverse.
+  devuelto no vuelve a devolverse. El saldo a favor que dejó una devolución anterior sigue en la
+  ficha del cliente, aunque no se haya usado.
 - **R13.8** **Sin conexión** se anula una venta que el dispositivo tiene (R8.1); el servidor lo
   revisa al volver. Si la venta ya había sido anulada o cambiada desde otro dispositivo, lo que ya no
   tiene sentido no se aplica y va a las anomalías, con los dos lados a la vista (15).
@@ -173,6 +174,9 @@ es la del capítulo.
 - **R16.4** **Cada uno va a las anomalías,** como «Cambio sin la venta», con qué volvió, qué se llevó
   y quién lo aceptó (R9.4), y lleva su tipo propio en Quién hizo qué (R9.2).
 - **R16.5** **Necesita conexión** (R8.6).
+- **R16.6** **Cómo se factura:** una factura por lo que se lleva y una nota de crédito por lo que
+  vuelve, asociada al período en lugar de a una factura, porque no se encontró la venta (a confirmar
+  en la homologación con ARCA).
 
 ## Escenarios
 
@@ -251,6 +255,9 @@ es la del capítulo.
   **entonces** se anula una sola vez, el dinero sale una vez y la segunda ve que ya está anulada.
 - **E198** **Dado** una venta de dos productos de la que ya se devolvió uno, **cuando** se la anula,
   **entonces** vuelve al stock y se devuelve solo lo del otro.
+- **E358** **Dado** una venta de dos productos de $ 10.000 de la que ya se devolvió uno como saldo a
+  favor, sin usarlo, **cuando** se la anula, **entonces** se devuelven solo los $ 10.000 del otro y el
+  cliente sigue con $ 10.000 de saldo a favor (R13.7).
 - **E199** **Dado** un celular sin conexión con una venta propia sin mandar, **cuando** se la anula,
   **entonces** queda anulada en el celular y, al volver, llegan la venta y su anulación, en ese
   orden.
@@ -362,6 +369,8 @@ es la del capítulo.
   pantalla, el servidor lo rechaza y queda el intento en Quién hizo qué.
 - **E237** **Dado** un cambio sin la venta, **cuando** se manda por fuera de la pantalla con un
   reintegro en dinero, **entonces** el servidor lo rechaza.
+- **E359** **Dado** E233, **cuando** se guarda, **entonces** se emite una factura por el martillo y
+  una nota de crédito por la pinza, asociada al período (R16.6).
 
 ### Lo que completa las secciones anteriores
 

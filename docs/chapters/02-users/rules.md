@@ -51,6 +51,10 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
   los conserva siempre (Zócalo 02 · R7.15). Al único Superadministrador activo, los botones que no
   aparecen dicen «Es el único que puede cargar la clave de la IA y el certificado de ARCA»
   (Zócalo 02 · R7.11).
+- **R7.10** **Al pasar a los roles fijos una instalación que ya tiene personas** (Zócalo 02 · R7.10),
+  el rol Superadministrador lo recibe quien quedó como primer Administrador (Zócalo 02 · R1.2), si
+  sigue activo; si no, todas las personas activas con el rol Administrador que ya entraron alguna vez.
+  Las demás quedan con el rol Administrador.
 
 ## 8. El rol fijo Vendedor (punto «Los roles fijos»)
 
@@ -114,6 +118,10 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
   Zócalo 07 · R11): quien tiene el permiso lo tiene prendido en todos sus dispositivos. Lo que
   eligió (los colores, sus atajos) queda guardado si se le saca el permiso y vuelve si se lo dan de
   nuevo.
+  **El nombre del dispositivo se ve siempre** (Zócalo 04 · R9, R12.2 y E79 se leen así en
+  Ferrebress): el que se le puso, en Quién hizo qué y donde se nombre el dispositivo, también para
+  quien no tiene «Configuración completa»; si nadie le puso uno, el que arma el sistema («Chrome en
+  Windows»). Ponerlo o cambiarlo pide «Configuración completa».
 - **R9.6** **Sacarle un permiso a un rol no borra nada:** lo hecho con él queda y se vuelve a ver al
   darlo de nuevo, como dice Zócalo 07 · R4.4 y R4.5 para lo desinstalado. **Lo que se refiere a
   instalar, desinstalar, pedir una extensión, lo que está «en curso» al desinstalar, borrar los datos
@@ -149,7 +157,35 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
 
 - **E88** **Dado** una instalación nueva, **cuando** se miran los roles, **entonces** «Contar stock» y «Conteos» los tienen Administrador y Superadministrador, y Vendedor no.
 
-- **E92** **Dado** una persona con solo Vendedor, **cuando** quiere anular una venta del día, **entonces** no puede.
+- **E101** **Dado** una persona con solo Vendedor, **cuando** quiere anular una venta del día, **entonces** no puede.
+
+### El Superadministrador
+
+- **E95** **Dado** un único Superadministrador activo, **cuando** alguien abre su tarjeta,
+  **entonces** no están dar de baja, cerrar sesiones ni quitar el celular con huella, y un aviso
+  dice «Es el único que puede cargar la clave de la IA y el certificado de ARCA» (R7.4; Zócalo 02 ·
+  R7.11).
+
+- **E96** **Dado** el rol Superadministrador, **cuando** se lo mira en la pestaña Roles, **entonces**
+  «Cargar el certificado de ARCA» está tildado y no se puede destildar (R7.4; Zócalo 02 · R7.15).
+
+- **E97** **Dado** una instalación con personas y sin roles fijos, cuyo primer Administrador sigue
+  activo, **cuando** pasa a los roles fijos, **entonces** solo esa persona recibe el rol
+  Superadministrador y las demás quedan con Administrador (R7.10).
+
+- **E98** **Dado** E97, pero con el primer Administrador dado de baja y dos personas activas con
+  Administrador, una que ya entró y otra que nunca entró, **cuando** pasa a los roles fijos,
+  **entonces** el rol Superadministrador lo recibe solo la que ya entró (R7.10).
+
+### El nombre del dispositivo
+
+- **E99** **Dado** una computadora a la que alguien le puso «Mostrador», **cuando** una persona sin
+  «Configuración completa» mira Quién hizo qué, **entonces** esa computadora se nombra «Mostrador»; un
+  dispositivo sin nombre puesto se nombra con su navegador y su sistema («Chrome en Windows») (R9.5;
+  reemplaza a Zócalo 04 · E79).
+
+- **E100** **Dado** una persona sin «Configuración completa», **cuando** abre Configuración,
+  **entonces** ve el nombre del dispositivo y no lo puede cambiar (R9.5).
 
 ### Las extensiones son permisos
 
