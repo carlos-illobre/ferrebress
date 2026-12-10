@@ -679,8 +679,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Terminado cuando:** `main.ts` monta solo `views/v15/` y `?view=` ya no se lee; no queda nada de
   `views/basic/` ni de sus capturas y conductores; todas las pruebas de captura y de punta a punta
   pasan sin `?view=v15`; la constitución nombra `src/app/views/v15/ui/` y `views/v15/styles/` como
-  código común; `.jscpd.json` ya no ignora `views/v15/styles/tokens.css` (se ignoraba por parecerse a la
-  hoja de `views/basic/`); el arranque dentro de `pnpm boot`; `pnpm check`.
+  código común; `.jscpd.json` ya no ignora `views/v15/styles/tokens.css` ni `views/v15/ui/icon/**` (se
+  ignoraban por parecerse a la hoja y a los íconos de `views/basic/`); el arranque dentro de `pnpm boot`; `pnpm check`.
 - **Ojo:** Anomalías es la última pantalla que vive en `views/basic/`: este paquete espera su vista 1.5
   (E1b.29). Las demás pantallas de la 1.5 que llegan después (Stock, Clientes…) nacen en `views/v15/`.
 
@@ -736,7 +736,9 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   sin sesión, la limpieza diaria, y `documents.sheet` para las planillas, probados con una clase de prueba; y
   el botón «Imprimir» del mapa de atajos (Zócalo 13 · R6.1), que la sección de E1a.40 deja para cuando haya
   `documents`.
-- **Terminado cuando:** 10 · E162, E165, E166, E167 y E171 en verde (con la clase de prueba); el enlace de
+- **Terminado cuando:** 10 · E162, E165, E166, E167 y E171 en verde (con la clase de prueba); Zócalo 00 ·
+  E104 (una planilla con un importe sensible sale completa: el ojo es de la pantalla y el servidor no lo
+  conoce); el enlace de
   una persona dada de baja y el de un dato borrado no abren; cortar; los límites (30 por minuto por
   dirección, 10 por enlace); las cabeceras de `/d/`; una planilla con un texto que empieza con `=` lo deja
   como texto; las metas de documents § 9 (`GET /d/:token` 1 consulta más las del dueño, el rechazo 1

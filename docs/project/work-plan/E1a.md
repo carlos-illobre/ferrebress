@@ -341,11 +341,11 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** las piezas que usan todas las pantallas, cada una con su CSS al lado, sin lógica: reciben
   datos y avisan lo que se toca.
 - **Terminado cuando:** Zócalo 00 · E12g, E18, E19, E62, E64, E65, E79 y E89, con la prueba de cada pieza
-  y su captura en claro y oscuro, en la computadora y el celular; la píldora de `tabs/` se mueve solo con
-  `transform`; `pnpm check`.
+  (las capturas de las piezas, en claro y oscuro, en la computadora y el celular, las saca E1a.34, cuando
+  la 1.5 ya se monta); la píldora de `tabs/` se mueve solo con `transform`; `pnpm check`.
 - **Ojo:** «Sin forma larga, no hay «?»» (R3.4). `dots/` recibe las acciones con nombre del modelo con
   las mismas reglas que su botón (permiso, sin conexión, si confirma): la pieza no decide nada. Ninguna
-  pieza importa `platform/` ni reglas.
+  pieza importa de `platform/` más que `platform/view/`, ni reglas.
 
 ### E1a.09 · Las piezas del kit, segunda parte (filas, botones, medios de pago, espera)
 
@@ -371,8 +371,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   lista vacía, el botón principal, el medio de pago con su color, las marcas de lo hecho sin conexión, la
   muestra de colores, la espera con avance y las teclas.
 - **Terminado cuando:** 00 · E60 y Zócalo 00 · E60 (la acción principal solo en el primer renglón, con
-  la prueba de `row-action/`) y Zócalo 00 · E78 (la lista vacía), cada pieza con su captura en claro y
-  oscuro, en la computadora y el celular; `pnpm check`.
+  la prueba de `row-action/`) y Zócalo 00 · E78 (la lista vacía), cada pieza con su prueba (las capturas,
+  en E1a.34); `pnpm check`.
 - **Ojo:** `payment-method/` lee el color de `styles/payment-methods.css` por el nombre del medio que le
   da el modelo; la pieza no conoce los medios. Apagado, muestra el motivo corto y la ayuda larga.
 
@@ -382,7 +382,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.01 y E1a.04.
 - **Ola:** 2 (va a la vez que E1a.07 a E1a.09, E1a.11 y E1a.12).
 - **Código común:** toma `src/shared/visibility/` (nueva), `src/shared/audit-log/index.ts` y
-  `kinds.ts`, `src/server/platform/storage/audit/` y `src/app/views/v15/ui/hidden/`.
+  `kinds.ts`, `src/shared/contracts/audit-log.ts` (`Change`, con el «cambió» sin valores),
+  `src/server/platform/storage/audit/`, `src/server/modules/audit-log/index.ts` (donde se le da a la
+  plataforma cómo sacar lo personal) y `src/app/views/v15/ui/hidden/`.
 - **Esfuerzo:** alto: lo tapado por permiso y lo personal en la auditoría de la plataforma.
 - **Leer:**
   1. `docs/chapters/05-audit-log/summary.md`; `rules.md` R2.5, R3.1 y R3.2; `13-customers/rules.md` R12.3
@@ -438,7 +440,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Diseño:** `frame.md`, tarea 4.
 - **Depende de:** E1a.01 y E1a.04.
 - **Ola:** 2 (va a la vez que E1a.07 a E1a.11).
-- **Código común:** toma `src/app/views/v15/ui/amount/`.
+- **Código común:** toma `src/app/views/v15/ui/amount/`, `src/app/modules/frame/eye.ts` (nuevo) y
+  `src/app/modules/frame/settings.ts` (el tope de personas del ojo).
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/rules.md` R1.13 y los escenarios «El ojo»; Zócalo 00 · R1.13 a R1.16.
@@ -448,7 +451,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   5. Reutiliza: `src/app/platform/device/storage.ts` y `src/app/platform/schema.ts`.
 - **Entrega:** el estado del ojo por persona en el dispositivo y `ui/amount/`, que pone «$ ••••» en la
   misma letra sin mover nada.
-- **Terminado cuando:** Zócalo 00 · E99 a E101, E103 y E104; 00 · E131; el ojo cambia en un cuadro, sin
+- **Terminado cuando:** Zócalo 00 · E99 a E101 y E103 (E104, la planilla y el PDF, va en E1b.24, que arma
+  los documentos); 00 · E131; el ojo cambia en un cuadro, sin
   pedidos (frame.md § 9); `pnpm check`.
 - **Ojo:** lo guardado en `eye` se valida (UUID, tope de 20, `Object.hasOwn`) y lo roto vale como «ojo
   abierto». El ojo no es un control: lo que el permiso no deja ver no llega. Lo que se manda o se
@@ -693,7 +697,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** «Quién tiene este permiso» pide «Ver las personas»; las sesiones y los celulares de otra
   persona, «Cortar sesiones y huellas»; el filtro por rol solo con «Administrar roles».
 - **Terminado cuando:** 02 · E86 y E87; Zócalo 02 · E85; la lista no trae la cuenta de sesiones sin
-  `users.cut`; las consultas de cada ruta, contadas (users.md § 22); `pnpm check`.
+  `users.cut`; la explicación de «Ver las personas» (`permissions/users.ts`) deja de nombrar las sesiones y
+  los celulares con huella, que pasan a «Cortar sesiones y huellas» (users.md § 25.4); las consultas de cada
+  ruta, contadas (users.md § 22); `pnpm check`.
 - **Ojo:** lo que no se puede ver no viaja (no basta con esconderlo en la pantalla).
 
 ### E1a.23 · «Ver quién hizo qué» sin «Ver costos», y los grupos
@@ -742,7 +748,12 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** cada persona recibe solo los ajustes que puede ver; los de «Administración completa» no
   viajan sin el permiso; cambiar el redondeo sigue pidiendo confirmar cuántos precios cambian.
 - **Terminado cuando:** Zócalo 06 · E100, E101 y E107; 06 · E100, E101 y E107; 06 · E18 a E22 y E41 con el
-  puerto de mentira; un ajuste `full` da `403` anotado; `reauth` sin confirmación; el evento sale solo
+  puerto de mentira; un ajuste `full` da `403` anotado; `reauth` sin confirmación, y
+  `administration.rejected` en el catálogo de Quién hizo qué con el texto de `confirm-first`, como
+  `users.rejected` (la prueba del catálogo lo pide en cuanto Administración usa `reauth`); un
+  `settings.changed` se tapa con el `see` de su ajuste (`audit-log.md` § 14.3), con una prueba que lo
+  anota con cada clave real y no encuentra el valor de un ajuste de «Administración completa» para quien
+  no lo ve; el evento sale solo
   después de confirmar; `GET /api/administration` con 60 ajustes en 0 consultas, menos de 5 ms y unos
   3 KB (§ 13.7); `pnpm check`.
 - **Ojo:** un ajuste que la persona no ve da `404`, igual que uno que no existe. Lo que no se ve vale
@@ -984,9 +995,12 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
      arregló».
   4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   5. Reutiliza: `ui/payment-method/`, `ui/button/` y las hojas de E1a.04.
-- **Entrega:** una página de prueba del kit medida en las cuatro paletas y los dos modos.
+- **Entrega:** una página de prueba del kit medida en las cuatro paletas y los dos modos, y las capturas
+  de las piezas.
 - **Terminado cuando:** 00 · E75 y E85; Zócalo 00 · E75 y E83 a E86 (todo texto 4,5:1 o más, cada medio de
-  pago lejos de los otros y de la acción, lo impreso neutro); `pnpm check`.
+  pago lejos de los otros y de la acción, lo impreso neutro); la captura de cada pieza de E1a.08, E1a.09 y
+  E1a.12 en claro y oscuro, en la computadora y el celular (T172), con el importe sensible con el ojo
+  abierto y cerrado (Zócalo 00 · E99, que la unitaria solo controla leyendo el CSS); `pnpm check`.
 - **Ojo:** un valor que no da se corrige en la hoja de tokens, igual en el celular y la computadora; si
   cambia un color de la maqueta, se para y se le muestra a Carlos (es un cambio de interfaz).
 
