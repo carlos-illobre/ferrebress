@@ -11,4 +11,17 @@ export {
   watchBackground,
 } from './notices/update/update.ts';
 export { groupIcons, permissionIcons } from './permission-icons.ts';
+export { checkMenu } from './registry/check.ts';
+export { type Fitted, fitTabs } from './registry/fit-tabs.ts';
+export { type PhonePart, phoneParts, type StripTab } from './registry/phone.ts';
+export {
+  type Menu,
+  type MenuPart,
+  type MenuTab,
+  type MoreOption,
+  provideMenu,
+  registeredMenu,
+  type TabNeed,
+} from './registry/registry.ts';
+export { firstTab, isSoon, menuFor, tabAt } from './registry/visible.ts';
 export { discardWork, halfDone, registerWork, type Work } from './work.ts';

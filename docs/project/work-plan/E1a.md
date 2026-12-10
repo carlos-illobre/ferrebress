@@ -35,7 +35,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.08 | Las piezas del kit, primera parte (ayuda, pestañas, «…», hojas) | 2 | E1a.04 | Hecho | medio |
 | E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | En curso | medio |
 | E1a.10 | El tapado por permiso y lo personal en Quién hizo qué | 2 | E1a.01, E1a.04 | En curso | alto |
-| E1a.11 | El registro del menú y qué ve cada persona | 2 | E1a.01 | En curso | medio |
+| E1a.11 | El registro del menú y qué ve cada persona | 2 | E1a.01 | Hecho | medio |
 | E1a.12 | El ojo y la pieza del importe | 2 | E1a.01, E1a.04 | Hecho | medio |
 | E1a.13 | El código usa el catálogo; se borra la lista única | 3 | E1a.07 | Libre | medio |
 | E1a.14 | El registro de los ajustes | 3 | E1a.07 | Libre | medio |
@@ -418,6 +418,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   6. Reutiliza: `src/app/modules/frame/menu.ts` y `permission.ts` de hoy (las reglas que se conservan),
      `src/app/platform/lazy.ts`, `useFit` (`src/app/platform/view/space/fit.ts`).
+  7. `keyboard-shortcuts.md` § 7.3 (qué es `screens` en cada pestaña) y la revisión de performance, tabla
+     «El marco, el arranque y los atajos» (la meta del menú y `fitTabs`).
 - **Entrega:** nada visible: el marco recibe las partes con `provideMenu(parts, more)` en lugar de
   tenerlas escritas, y decide qué pestañas ve cada persona, la primera opción, «Pronto», la pestaña fija
   del celular (`phoneParts`) y qué pestañas entran en la tira (`fitTabs`).
@@ -1001,7 +1003,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Entrega:** en el ambiente de pruebas, abrir con `?view=v15` muestra la 1.5 con las seis partes de la
   ferretería (Caja como pestaña fija de Vender en el celular) y lo recuerda en el dispositivo;
   `?view=basic` vuelve. Producción sigue con la vista de hoy.
-- **Terminado cuando:** `assembleApp()` no baja ninguna pantalla, solo sus `import()` (assembly.md § 7);
+- **Terminado cuando:** las pruebas de 00 del registro del menú (`frame/registry/hardware-store.test.ts`,
+  de E1a.11, que hoy usan un menú de prueba) corren contra el menú registrado, y `checkMenu` corre con el
+  catálogo de permisos al armar; `assembleApp()` no baja ninguna pantalla, solo sus `import()` (assembly.md § 7);
   el arranque bajo 256 KB (`pnpm boot`), ya con `views/v15/styles/index.css` cargada: es la medición de
   verdad de la meta de las hojas de E1a.04, que hasta acá solo tenían un control previo en
   `styles.test.ts`; la elección de vista no se lee en producción; `pnpm check`.

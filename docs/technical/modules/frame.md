@@ -178,6 +178,28 @@ que nombra, justo después de la primera, y nunca va a «Más». Sus otras pesta
 tira del celular: se abren desde su pantalla, que es de su dueño (G6). La regla es una función pura,
 `phoneParts(parts)`, con su prueba (E01, E61).
 
+**Lo que el código precisó** (E1a.11):
+
+- **Dónde vive:** en `src/app/modules/frame/registry/`, una carpeta propia y genérica: la forma
+  (`types.ts`, que `registry.ts` reexporta), `provideMenu` y `registeredMenu` (`registry.ts`), el orden de
+  Más (`more-order.ts`), el control (`check.ts`), qué ve cada persona (`visible.ts`: `menuFor`, `isSoon`,
+  `firstTab` y `tabAt`), `phoneParts` (`phone.ts`) y `fitTabs` (`fit-tabs.ts`). El `menu.ts` de hoy queda
+  para la vista `basic` hasta que se borre con ella (ADR-026).
+- **`need` es obligatorio** en cada pestaña: un permiso, una condición o `'session'`.
+- **El control** es `checkMenu(menu, catalog?)`: `provideMenu` lo corre sin el catálogo (los `id` de las
+  partes y de las pestañas, las direcciones, `pinnedBeside` y que cada opción de Más sea una de las de
+  Zócalo) y no guarda un menú roto; con el catálogo (un `Set` de identificadores) mira además cada
+  permiso de los `need`, también dentro de `all` y `any`. Lo llama con el catálogo el armado (E1a.35).
+- **La primera opción y Configuración:** Configuración (`deviceSettings`) es solo el último recurso, si
+  ni ella tiene dirección; si la tiene, ya la encuentra la búsqueda en Más.
+- **La fija sin su parte:** si la persona no ve la parte que nombra `pinnedBeside`, la fijada sigue
+  siendo una parte en el celular, así no se pierde.
+- **`fitTabs(tabs, { widths, room }, open?)`** recibe las pestañas (las de `phoneParts` llevan `pinned`)
+  y lo que mide `useFit`: un ancho por pestaña y, al final, el de «Más», que la tira dibuja siempre
+  para medirlo. Devuelve `{ shown, more, openInMore }`: las que se ven, las de «Más» y la abierta si
+  está en «Más», para que la tira la diga ahí. Se ven las primeras que entran enteras, sin saltear
+  ninguna, dejando lugar a la fija y a «Más».
+
 ### 7.2. El marco en la computadora y en el celular
 
 `views/v15/frame/`, desde el kit (`common/frame.js` y `common/phone-frame.js`, que se pasan a
