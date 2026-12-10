@@ -236,8 +236,8 @@
   function foot() {
     if (S.step === 6) return "";
     var back = S.step === 1 ? '<button class="btn btn-plain" data-act="exit">Salir sin cerrar <span class="hint">Esc</span></button>' : '<button class="btn btn-plain" data-act="prev">' + FB.icon("arrow-left", "icon-s") + 'Volver <span class="hint">Esc</span></button>';
-    var next = S.step === 5 ? '<button class="btn btn-primary lg" data-act="save">' + FB.icon("lock", "icon") + 'Guardar el cierre <span class="hint">Enter</span></button>'
-      : '<button class="btn btn-primary" data-act="next">' + (S.step === 1 ? (OFF ? "Seguir con el fondo" : "Ver la diferencia") : S.step === 2 ? "Seguir con el fondo" : S.step === 3 && !OFF ? "Seguir con los medios" : "Seguir") + ' <span class="hint">Enter</span></button>';
+    var next = S.step === 5 ? '<button class="btn btn-primary lg" data-act="save">' + FB.icon("lock", "icon") + 'Guardar <span class="hint">Enter</span></button>'
+      : '<button class="btn btn-primary" data-act="next">Siguiente' + FB.icon("arrow-right", "icon-s") + ' <span class="hint">Enter</span></button>';
     return '<div class="close-foot">' + back + '<span class="t-detail" style="flex:1;text-align:center">Paso ' + (seq().indexOf(S.step) + 1) + " de " + seq().length + "</span>" + next + "</div>";
   }
   function render() {

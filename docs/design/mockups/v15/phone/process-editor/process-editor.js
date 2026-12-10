@@ -45,7 +45,7 @@
   var bar = document.createElement("template"); bar.id = "action-bar";
   bar.innerHTML = '<div class="bar-row" data-bar></div>';
   var main = document.createElement("main"); main.id = "screen";
-  main.innerHTML = '<div class="pe-status"></div><div data-miss></div><div class="flow-legend"></div><div class="pe-canvas"><div class="flow-wrap"><div class="flow-zoom"><button class="btn btn-plain btn-icon sm" data-act="zout" aria-label="Achicar"><i class="icon-s" data-icon="zoom-out"></i></button><span class="pct">70 %</span><button class="btn btn-plain btn-icon sm" data-act="zin" aria-label="Agrandar"><i class="icon-s" data-icon="zoom-in"></i></button></div></div></div><p class="pe-hint">Tocá una caja para cambiarla, agregar después, moverla o borrarla.</p>';
+  main.innerHTML = '<div class="pe-status"></div><div data-miss></div><div class="flow-legend"></div><div class="pe-canvas"><div class="flow-wrap"><div class="flow-zoom"><button class="btn btn-plain btn-icon sm" data-act="zout" aria-label="Achicar"><span class="zsign">−</span></button><span class="pct">70 %</span><button class="btn btn-plain btn-icon sm" data-act="zin" aria-label="Agrandar"><span class="zsign">+</span></button></div></div></div><p class="pe-hint">Tocá una caja para cambiarla, agregar después, moverla o borrarla.</p>';
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(bar, document.body.firstChild);
   document.body.insertBefore(tpl, document.body.firstChild);

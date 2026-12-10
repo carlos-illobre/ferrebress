@@ -334,9 +334,25 @@ En los dos: el aviso de copia vieja (15 · R6.6).
 - **Las maquetas viejas usan el logo anterior:** se copió `logo/previous/` a `docs/design/common/brand-previous/` y las 72 páginas y piezas fuera de la 1.5 que tomaban `docs/design/common/brand/` (entrada, marco, ajustes, listas, usuarios, manual…) apuntan ahí. v1 y v2 tienen su propia copia en su `common/brand/` y no cambiaron.
 - **Negocio en el celular, en el núcleo,** daba error (faltaba el punto del medio de pago y un renglón vacío): corregido.
 
+### Atajos de teclado (extensión), el ojo y la captura tapada
+
+- **El núcleo no tiene teclado (00 · R12, Zócalo 13).** «Atajos de teclado» es una extensión más (`shortcuts`, «Para vos», en la tienda). Sin ella no aparecen la letra de Alt en las esquinas, las teclas dentro de los botones (Enter, Esc, /) ni el mapa de atajos, y las teclas de las pantallas no hacen nada: el marco deja pasar solo Tab, Espacio, Enter y Esc, y los campos se siguen escribiendo. Estado del panel: «Atajos de teclado» (instalada o no); de arranque, instalada. Las ayudas «?» que nombran una tecla no se cambiaron.
+- **`keyboard-shortcuts`, nueva (solo en la computadora):** Configuración → Atajos de teclado (el renglón aparece en Configuración solo con la extensión). Las acciones por parte, cada una con su tecla: se toca, se aprieta la tecla nueva y queda. Si la usa otra acción de la misma pantalla o de toda la aplicación, el aviso «Alt + S ya es «En espera»» con «Cambiarlas de lugar» y «Cancelar»; las teclas del navegador (Ctrl + W, Ctrl + T, F5…) y las de moverse (flechas, Tab) se rechazan con su porqué. «Volver a como viene» en cada atajo cambiado y para todos (con «Deshacer»), «Sin tecla», el buscador e «Imprimir» (el mapa). Estados: con atajos cambiados o ninguno, sin tecla, esperando la tecla, el choque, una del navegador y una de moverse. Las teclas que elige la persona no se reflejan en las demás pantallas de la maqueta.
+- **El ojo, en la barra de arriba de todas las pantallas (Zócalo 00 · R1.13 a R1.16; 00 · R1.13).** Al tocarlo, los importes sensibles pasan a «$ ••••»: costos, márgenes (y los precios de los márgenes rápidos), la ganancia, la caja y los cierres, las ventas del día, la deuda con proveedores, las cuentas corrientes y «Cómo va el negocio». Los precios de venta y el total de la venta en curso siguen a la vista. Queda cerrado o abierto en el dispositivo (`FB.eye`). No se ve para quien no puede ver ningún importe sensible; el panel tiene «El ojo» (abierto, cerrado o sin ojo). En la computadora, con la extensión, Alt + Mayús + O.
+- **Vender ya no tiene ojo propio** (10 · R2.3): ni el botón de la computadora ni «Ver costos» en el menú del celular; los costos se tapan con el ojo de arriba.
+- **Cerrar la caja (14 · R4.1):** cada paso tiene «Siguiente» y el último, «Guardar», en los dos dispositivos (antes, «Ver la diferencia», «Seguir con el fondo»… y «Guardar el cierre»).
+- **El chat con la IA (08 · R10.18):** un campo de un solo renglón que se manda con «Mandar» o con Enter, con o sin la extensión (antes, un texto de varios renglones con Mayús + Enter).
+- **El dibujo de un proceso (Zócalo 12 · R4.6):** los botones dicen «−» y «+» (antes, lupas), siempre a la vista, y la rueda del mouse achica y agranda, en el editor y al mirarlo; con la extensión, también + y −. Pellizcar en el celular no se dibujó.
+- **Listas:** el orden de los descuentos ya no se cambia con Alt y las flechas (quedaba una variable sin uso en el proveedor; se sacó).
+- **La captura de «Algo salió mal» y de un aviso (00 · R9.4):** al agrandarla en el aviso (`ticket`, los dos dispositivos) se ve una ficha con el producto y su precio a la vista, y tapados el costo, el margen, el proveedor, el cliente, el CUIT y el saldo, con «Se tapan los datos personales y todo lo que pide un permiso, aunque quien avisa lo vea». El «?» de «Algo salió mal» y el de «Avisar» dicen lo mismo (antes, «sin datos de clientes ni costos»).
+
 ## Lo que queda para Carlos
 
 - Nada del kit queda pendiente: lo que estaba en esta lista está corregido (ver «El kit»).
 - **¿Las «Para vos» son por persona?** En la maqueta, lo instalado es uno solo para todos: «Configuración completa» y «Espejo» dicen «Instalada para vos», pero el Vendedor y el Administrador ven lo mismo.
 - **¿Qué ve el Vendedor de una «Para toda la ferretería» ya instalada?** Se puso «Instalada», sin botón.
 - **Los lectores que ya escribió la IA siguen leyendo sin la extensión instalada** (se esconde solo lo conversado). ¿Está bien, o dejan de usarse?
+- **La tecla del ojo es Alt + Mayús + O,** porque ninguna letra sola con Alt estaba libre en todas las pantallas. ¿Va esa, u otra?
+- **«Avisar» queda en Alt + Mayús + A**, por lo mismo. ¿Está bien?
+- **La rueda del mouse en el dibujo de un proceso achica y agranda;** para recorrerlo se arrastra o se usan las barras. ¿O la rueda recorre y achica solo con Ctrl, como en otros programas?
+- **Los sectores del depósito** se ordenan con «Subir» y «Bajar» y, con la extensión, también con Alt y las flechas. ¿Queda así, o se saca también lo de las flechas?

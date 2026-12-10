@@ -246,7 +246,7 @@
     if (svc) h += '<div class="quiet">Servicio: precio de la lista propia, sin redondear <button class="help-q" data-help="Un servicio no tiene stock, costo ni margen: su precio es el de la lista propia, tal como está escrito." data-help-title="Servicio">?</button></div>';
     if (plain && pr.value == null && pr.state !== "nocost" && !costs) h += '<div class="t-detail">Todavía nadie le puso margen: no se puede vender hasta que tenga precio.</div>';
     if (plain && costs) {
-      h += '<div style="display:flex;align-items:center;gap:8px"><span class="t-label" style="flex:1">Margen ' + (p.margin != null ? "<b style='color:var(--ink)'>" + p.margin + " %</b>" : "<b style='color:var(--error-text)'>sin margen</b>") + "</span>" + lock("margins") +
+      h += '<div style="display:flex;align-items:center;gap:8px"><span class="t-label" style="flex:1" data-sens>Margen ' + (p.margin != null ? "<b style='color:var(--ink)'>" + p.margin + " %</b>" : "<b style='color:var(--error-text)'>sin margen</b>") + "</span>" + lock("margins") +
         (canM && p.margin != null ? '<button class="btn sm btn-plain" data-act="margin-drop" data-key="X">Sacar el margen</button>' : "") + "</div>";
       if (canM && u) {
         var isQuick = CAT.QUICK.indexOf(p.margin) >= 0;

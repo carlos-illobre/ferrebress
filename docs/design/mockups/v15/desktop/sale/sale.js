@@ -154,7 +154,7 @@
   /* ---------------- Dibujar ---------------- */
   var $, $$, FB;
   function lineLabel(l) { return l.free ? l.free.desc : prod(l.pid).desc; }
-  var showCosts = false; try { showCosts = sessionStorage.getItem("fb-v15-sale-costs") === "1"; } catch (e) { /* nada */ }
+  var showCosts = true;   // 10 · R2.3: el costo y el margen se ven u ocultan con el ojo de arriba, el de toda la aplicación (sin ojo propio)
   function canCosts() { return FB.can("costs") && showCosts; }
   function flagsOf(l) {
     var out = [];
@@ -218,7 +218,7 @@
     var t = totals();
     $("[data-count-label]").innerHTML = S.lines.length ? S.lines.length + " renglón" + (S.lines.length === 1 ? "" : "es") : "";
     var slot = $(".costs-slot");
-    if (slot) slot.innerHTML = FB.can("costs") ? '<button class="cost-eye' + (showCosts ? " is-on" : "") + '" data-act="costs" aria-pressed="' + showCosts + '" data-tip="' + (showCosts ? "Ocultar" : "Ver") + ' costos" aria-label="' + (showCosts ? "Ocultar" : "Ver") + ' el costo y el margen">' + FB.icon(showCosts ? "eye-off" : "eye", "icon-s") + "</button>" : "";
+    if (slot) slot.innerHTML = false ? '<button class="cost-eye' + (showCosts ? " is-on" : "") + '" data-act="costs" aria-pressed="' + showCosts + '" data-tip="' + (showCosts ? "Ocultar" : "Ver") + ' costos" aria-label="' + (showCosts ? "Ocultar" : "Ver") + ' el costo y el margen">' + FB.icon(showCosts ? "eye-off" : "eye", "icon-s") + "</button>" : "";
   }
   function renderAccount() {
     var t = totals();

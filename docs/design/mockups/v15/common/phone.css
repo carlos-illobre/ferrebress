@@ -939,3 +939,8 @@ html[data-theme="dark"] .pal-card { box-shadow: 0 0 0 1px var(--s-border); }
 .sheet-head .head-icon.link-head { background: var(--sunken); }
 /* Un título largo baja con «…» y no empuja los botones de la cabecera fuera de la pantalla */
 .ph-title-row { min-width: 0; }
+
+/* El ojo de los importes (00 · R1.13), al lado del sol y la luna */
+.eye-btn { position: relative; width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--border); color: var(--pine); box-shadow: var(--shadow-press); transition: transform var(--time-micro) var(--ease); }
+.eye-btn:active { transform: scale(.92); }
+.eye-btn[aria-pressed="true"] { background: var(--pine-soft); }

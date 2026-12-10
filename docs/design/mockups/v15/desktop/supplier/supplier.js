@@ -394,7 +394,7 @@
       }
       var dsc = e.target.closest(".disc[data-i]");
       if (dsc) {
-        var i = +dsc.dataset.i, mv = e.target.closest("[data-mv]"), rm = e.target.closest("[data-rm]");
+        var i = +dsc.dataset.i, rm = e.target.closest("[data-rm]");
         if (rm) { var gone = SP.discounts[i]; changeBilling(function () { SP.discounts = SP.discounts.filter(function (_, j) { return j !== i; }); }, "discounts"); return; }
       }
       var a = e.target.closest("[data-act]"); if (!a || a.disabled) return;

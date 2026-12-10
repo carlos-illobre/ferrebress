@@ -440,6 +440,11 @@ del kit.
   de opciones (`role="radiogroup"`): en la computadora, las flechas pasan de una a otra y Alt C
   pasa a la siguiente. La usa Configuración, en el renglón «Colores».
 
+### El ojo y el teclado
+
+- **El ojo** va en la barra de arriba, a la izquierda de los botones de la pantalla (en el celular, al lado del modo oscuro), como un botón redondo suave. Cerrado, se pinta violeta y los importes sensibles pasan a «$ ••••» en la misma letra, sin mover nada: el marco los busca en el texto de la pantalla (`FB.eye`) y una pantalla marca con `data-sens` lo que el texto no delata. No está para quien no puede ver ningún importe sensible.
+- **El teclado es una extensión.** Sin «Atajos de teclado», la pantalla queda más limpia: sin letras en las esquinas ni teclas en los botones. Con ella, todo sigue como estaba, y Configuración → Atajos de teclado muestra cada acción con su tecla en una pastilla; la cambiada, violeta y con «Volver a como viene» al lado en chico; la que espera la tecla, latiendo suave.
+
 ### Movimiento
 
 - Solo `transform` y `opacity`: la píldora de las pestañas, el globo de ayuda, la hoja del
@@ -1630,3 +1635,8 @@ algo.
 actúa con los permisos, que lo que lea sale hacia la IA y que el costo es de la persona: se dejaron
 como tres renglones cortos con su «?». Propuesta: que la regla pida que se vean los tres avisos y deje
 el detalle en la ayuda, como quedó.
+
+### Zócalo 13 · Atajos de teclado (`keyboard-shortcuts`, solo en la computadora)
+
+- **Tarea:** encontrar una acción y cambiarle la tecla.
+- **Lo grande:** la lista de acciones, con la tecla a la derecha en una pastilla que se toca. **Lo chico:** el grupo de cada parte, «Volver a como viene», «Imprimir». **Guardado:** el porqué del rechazo de una tecla, en el aviso que aparece debajo del renglón.

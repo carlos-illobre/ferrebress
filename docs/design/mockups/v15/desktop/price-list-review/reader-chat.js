@@ -34,7 +34,7 @@
     ".rc-snip .hl{background:var(--urgent-soft);font-weight:800}" +
     ".rc-typing{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--pine-text)}" +
     ".rc-box{position:sticky;bottom:0;background:var(--surface);padding:10px 0 14px;border-top:1px solid var(--border);display:grid;gap:6px}" +
-    ".rc-box .textarea{min-height:76px;resize:none}" +
+    ".rc-box .input{width:100%}" +
     ".rc-box .row{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--text-2);font-weight:650}" +
     ".rc-box .row .spacer{flex:1}" +
     ".rc-box .row .over{color:var(--error-text)}";
@@ -81,12 +81,12 @@
     function drawBox() {
       if (off) { slot.innerHTML = '<div class="notice urgent" style="margin-bottom:14px">' + FB.icon("circle-alert", "icon-s") + '<span class="grow">' + off + "</span></div>"; return; }
       if (!canChat) { slot.innerHTML = '<div class="notice" style="margin-bottom:14px">' + FB.icon("lock", "icon-s") + '<span class="grow">Podés leer lo conversado. La pregunta la contesta quien tiene «Chatear con la IA» y «Cargar listas»: Lucía Ferreyra o Marcos Paz.</span></div>'; return; }
-      slot.innerHTML = '<div class="rc-box"><label class="sr-only" for="rc-t">Tu mensaje</label><textarea class="textarea" id="rc-t" placeholder="' + (o.mode === "review" ? "Por ejemplo: la columna de precio que tomaste ya trae el IVA" : "Por ejemplo: el costo es «P. Lista»; el 10 % es el descuento de contado") + '"></textarea>' +
-        '<div class="row"><span><span class="hint">Enter</span> manda · <span class="hint">Mayús</span> + <span class="hint">Enter</span> baja de renglón · <span class="hint">Esc</span> cierra</span><span class="spacer"></span><span class="cnt">0 / 2.000</span><button class="btn sm btn-primary" data-a="send" disabled>' + FB.icon("send-horizontal", "icon-s") + "Mandar</button></div></div>";
+      slot.innerHTML = '<div class="rc-box"><label class="sr-only" for="rc-t">Tu mensaje</label><input class="input" id="rc-t" type="text" autocomplete="off" placeholder="' + (o.mode === "review" ? "Por ejemplo: la columna de precio que tomaste ya trae el IVA" : "Por ejemplo: el costo es «P. Lista»; el 10 % es el descuento de contado") + '">' +
+        '<div class="row"><span class="spacer"></span><span class="cnt">0 / 2.000</span><button class="btn sm btn-primary" data-a="send" disabled>' + FB.icon("send-horizontal", "icon-s") + "Mandar</button></div></div>";
       var t = FB.$("#rc-t", d.el), cnt = FB.$(".cnt", d.el), sb = FB.$('[data-a="send"]', d.el);
       function upd() { var n = t.value.length; cnt.textContent = FB.thousands(n) + " / 2.000"; cnt.classList.toggle("over", n > MAX); sb.disabled = !t.value.trim() || n > MAX; }
       t.addEventListener("input", upd);
-      t.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); if (!sb.disabled) send(t.value.trim()); } });
+      t.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); if (!sb.disabled) send(t.value.trim()); } });
       sb.addEventListener("click", function () { send(t.value.trim()); });
       setTimeout(function () { t.focus(); }, 60);
     }

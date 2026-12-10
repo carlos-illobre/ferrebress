@@ -886,3 +886,6 @@ html[data-theme="dark"] .pal-card { box-shadow: 0 0 0 1px var(--s-border); }
    Sobre un botón va en la esquina, encima, como la del menú: así una barra de botones no se corta en dos renglones. */
 body.show-keys .screen .btn > .key[data-scope="screen"] { position: absolute; top: -9px; right: -7px; z-index: 2; box-shadow: var(--shadow-1); }
 .status-line .can-phone { width: 22px; height: 11px; }
+
+/* El ojo de los importes (00 · R1.13), primero en la barra de arriba */
+.header .eye-btn[aria-pressed="true"] { background: var(--pine-soft); color: var(--pine-text); }

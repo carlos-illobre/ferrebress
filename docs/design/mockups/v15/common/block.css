@@ -156,3 +156,10 @@ button.switch:focus-visible { outline: 2px solid var(--pine); outline-offset: 2p
 .group-nav .group-head { color: var(--ink); font-weight: 800; }
 .group-nav .key[data-scope="groups"] { margin-left: auto; }
 body.show-group-keys .group-nav .key[data-scope="groups"] { display: inline-flex; }
+
+/* La captura en grande, ya tapada (00 · R9.4) */
+.shot-big { border: 1px solid var(--border); border-radius: 16px; background: var(--background); padding: 6px 16px; }
+.shot-big .sb-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 40px; border-bottom: 1px solid var(--border); }
+.shot-big .sb-row:last-child { border-bottom: 0; }
+.shot-big .sb-row span { color: var(--text-2); font-size: 14px; }
+.shot-big .sb-row i { display: block; width: 96px; height: 14px; border-radius: 4px; background: var(--ink); opacity: .82; }

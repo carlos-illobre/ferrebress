@@ -104,6 +104,15 @@
 
   // Dibuja en host. opts: {sel, onSelect(id), problems:{id:true}, changed:{id:true}, fresh:id, zoom}
   function render(host, g, opts) {
+    // 12 · R4.6: la rueda del mouse achica y agranda (con los mismos botones «+» y «−», que siempre están)
+    if (host && !host.__wheel) {
+      host.__wheel = true;
+      host.addEventListener("wheel", function (e) {
+        var b = host.querySelector('[data-act="' + (e.deltaY < 0 ? "zin" : "zout") + '"]');
+        if (!b) return;
+        e.preventDefault(); b.click();
+      }, { passive: false });
+    }
     opts = opts || {};
     var L = layout(g), m = byId(g), rs = roles(g), rmap = {};
     rs.forEach(function (r) { rmap[r.who] = r; });

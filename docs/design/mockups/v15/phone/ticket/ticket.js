@@ -174,7 +174,7 @@
     addThread(["merge", me(), now(), "Lo separó del " + into + ": vuelve a «" + TK.STATES[t.state][0] + "»"]);
   }
   function zoom(what) {
-    var body = what === "shot" ? '<div class="mock-shot"><div class="side"></div><div class="body"><b style="width:60%"></b><b class="tap" style="width:85%"></b><b style="width:70%"></b><b style="width:40%"></b></div><span class="pill sm tag">Tapada: sin costos ni datos de clientes</span></div>' : '<div class="photo ' + what + '">' + FB.icon("camera", "icon-xl") + "</div>";
+    var body = what === "shot" ? '<div class="shot-big"><div class="sb-row"><span>Producto</span><b>Martillo carpintero 27 mm</b></div>' +'<div class="sb-row"><span>Precio</span><b class="num">$ 18.500</b></div>' +'<div class="sb-row"><span>Costo</span><i></i></div><div class="sb-row"><span>Margen</span><i></i></div>' +'<div class="sb-row"><span>Proveedor</span><i></i></div><div class="sb-row"><span>Cliente</span><i></i></div>' +'<div class="sb-row"><span>CUIT</span><i></i></div><div class="sb-row"><span>Saldo</span><i></i></div></div>' +'<p class="t-detail" style="margin:10px 0 0">Se tapan los datos personales y todo lo que pide un permiso, aunque quien avisa lo vea.</p>' : '<div class="photo ' + what + '">' + FB.icon("camera", "icon-xl") + "</div>";
     FB.sheet({ title: what === "shot" ? "La captura" : "Foto " + what.slice(1), subtitle: "Aviso " + t.n + " · " + esc(t.screen), body: body });
   }
   function download() {

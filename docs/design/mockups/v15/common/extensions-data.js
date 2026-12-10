@@ -73,7 +73,11 @@
     X("connect-ai", "Conectar una IA", "plug", "all", "0,6 MB", "Que tu IA use Ferrebress por MCP",
       "Cada uno conecta su propia IA, por ejemplo Claude, para que busque productos y mire las ventas y lo que se debe. Por ahora, solo para leer.",
       [["Configuración → Mis IA conectadas", "Administración → IA conectadas"], ["Conectar una IA"], ["4 ajustes en Administración"]],
-      { internet: true, server: true, data: "3 conexiones", shots: ["Mis IA conectadas"] })
+      { internet: true, server: true, data: "3 conexiones", shots: ["Mis IA conectadas"] }),
+    X("shortcuts", "Atajos de teclado", "keyboard", "me", "0,2 MB", "Las letras con Alt y las flechas, en la computadora",
+      "Con el teclado: las flechas recorren el menú y las listas, Alt más una letra hace lo de cada botón y cada pantalla trae sus teclas. Cambiás la tecla de cada acción a tu gusto. Solo en la computadora: en el celular no aparece.",
+      [["Configuración → Atajos de teclado", "Las letras con Alt y las teclas en los botones"], [], []],
+      { data: "Tus 3 atajos cambiados", shots: ["Los atajos de teclado", "Las letras con Alt"] })
   ];
   var BY = {}; LIST.forEach(function (e) { BY[e.id] = e; });
   // Los pedidos sin contestar (R12.2): uno por extensión, con quiénes la pidieron

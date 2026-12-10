@@ -1,0 +1,35 @@
+/* Configuración → Atajos de teclado (Zócalo 13 · pantallas 1 y 2): la lista es el mapa de atajos. */
+.ks { display: grid; gap: 14px; max-width: 900px; align-content: start; height: 100%; min-height: 0; overflow: auto; padding-bottom: 16px; }
+.ks-top { display: flex; gap: 10px; align-items: center; }
+.ks-top .search { flex: 1; max-width: 420px; position: relative; }
+.ks-top .search .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-3); }
+.ks-top .search input { width: 100%; padding-left: 42px; }
+.ks-top .grow { flex: 1; }
+.ks-group { padding: 6px 0; }
+.ks-group .group-head { padding: 12px 20px 4px; margin: 0; }
+.ks-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; width: 100%; padding: 10px 20px; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; border-top: 1px solid var(--border); transition: background-color var(--time-micro) var(--ease); }
+.ks-group .ks-row:first-of-type { border-top: 0; }
+.ks-row:hover { background: var(--surface-hover); }
+.ks-row .nm { font-weight: 650; font-size: 15px; }
+.ks-row .nm small { display: block; font-size: 12.5px; color: var(--text-3); font-weight: 600; }
+.ks-row .reset { font-size: 13px; font-weight: 700; color: var(--pine-text); background: none; border: 0; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+.ks-row .reset:hover { background: var(--pine-soft); }
+.kcap { display: inline-flex; align-items: center; gap: 4px; min-width: 44px; justify-content: center; height: 30px; padding: 0 10px; border-radius: 9px; background: var(--sunken); border: 1px solid var(--border); border-bottom-width: 2px; font: 600 13.5px/1 var(--font-display); color: var(--ink); white-space: nowrap; }
+.kcap.changed { background: var(--pine-soft); border-color: color-mix(in srgb, var(--pine) 35%, var(--border)); color: var(--pine-text); }
+.kcap.none { background: transparent; border-style: dashed; color: var(--urgent-text); }
+.ks-row.is-wait { background: var(--action-soft); }
+.ks-row.is-wait .kcap { background: var(--surface); border-color: var(--action); color: var(--action-text); animation: ks-blink 1.2s ease-in-out infinite; }
+@keyframes ks-blink { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .ks-row.is-wait .kcap { animation: none; } }
+.ks-msg { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-size: 14px; font-weight: 650; }
+.ks-msg.warn { background: var(--urgent-soft); color: var(--urgent-text); }
+.ks-msg.bad { background: var(--error-soft); color: var(--error-text); }
+.ks-msg .grow { flex: 1; }
+.ks-clash { grid-column: 1 / -1; }
+.ks.is-off .ks-list { opacity: .5; pointer-events: none; }
+@media print {
+  .side, .header .actions, .ks-top, .mock-states-tab, .ks-row .reset { display: none !important; }
+  .ks { overflow: visible; height: auto; }
+  .ks-row { padding: 6px 0; }
+}
+.ks-list { display: grid; gap: 14px; align-content: start; }

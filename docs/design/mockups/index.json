@@ -5057,6 +5057,18 @@
      "path": "mockups/v15/phone/ai-connections/index.html"
     }
    ]
+  },
+  {
+   "id": "v15-keyboard-shortcuts",
+   "title": "Configuración → Atajos de teclado",
+   "module": "Versión 1.5 · Zócalo 13 · Atajos de teclado",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/keyboard-shortcuts/index.html"
+    }
+   ]
   }
  ]
 }

@@ -94,7 +94,7 @@
     if (FB.can("viewCosts") && p.c && unitPrice(l) != null && unitPrice(l) < p.c * 1.21) out.push('<span class="pill sm error">Debajo del costo</span>');
     return out.join("");
   }
-  var showCosts = false; try { showCosts = sessionStorage.getItem("fb-v15-sale-costs") === "1"; } catch (e) { /* nada */ }
+  var showCosts = true;   // 10 · R2.3: el costo y el margen, con el ojo de arriba (sin ojo propio)
   function lineHtml(l, i, fresh) {
     var p = l.free ? null : prod(l.pid), u = unitPrice(l);
     var meta = l.free ? "Ítem libre · IVA " + l.free.vat : [p.brand, p.sector ? D.sector(p.sector).name : null].filter(Boolean).join(" · ");
@@ -456,7 +456,7 @@
       { icon: "ban", label: "No llevó", disabled: !has, onClick: notSold },
       S.client ? { icon: "user-x", label: "Sacar el cliente", sub: FB.esc(S.client.name), onClick: function () { var was = S.client; S.client = null; renderAll(); FB.toast("Sacaste a " + FB.esc(was.name) + " de la venta", { undo: function () { S.client = was; renderAll(); } }); } } : null,
       FB.can("collectAccounts") ? { icon: "hand-coins", label: "Cobrar cuenta", sub: S.client && S.client.debt ? FB.esc(S.client.name) + " debe " + FB.money(S.client.debt) : "Elegís a quién", onClick: function () { if (S.client && S.client.debt) collectAccount(); else pickClient(); } } : null,
-      FB.can("viewCosts") ? { icon: showCosts ? "eye-off" : "eye", label: showCosts ? "Ocultar costos" : "Ver costos", onClick: function () { showCosts = !showCosts; try { sessionStorage.setItem("fb-v15-sale-costs", showCosts ? "1" : "0"); } catch (e) { /* nada */ } renderAll(); } } : null,
+      false ? { icon: showCosts ? "eye-off" : "eye", label: showCosts ? "Ocultar costos" : "Ver costos", onClick: function () { showCosts = !showCosts; try { sessionStorage.setItem("fb-v15-sale-costs", showCosts ? "1" : "0"); } catch (e) { /* nada */ } renderAll(); } } : null,
       "sep",
       { icon: "trash-2", label: "Vaciar", danger: true, disabled: !has, onClick: clear }
     ] });

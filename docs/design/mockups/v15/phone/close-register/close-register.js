@@ -226,8 +226,8 @@
       : '<button class="btn lg btn-soft" data-act="back-cash">Listo</button><button class="btn lg btn-primary" data-act="send">' + FB.icon("message-circle", "icon") + "Enviar por WhatsApp</button>";
     else {
       var back = S.step === 1 ? '<button class="btn lg btn-soft" data-act="exit">Salir</button>' : '<button class="btn lg btn-soft" data-act="prev">' + FB.icon("arrow-left", "icon") + "Volver</button>";
-      var fwd = S.step === 5 ? '<button class="btn lg btn-primary grow-btn" data-act="save">' + FB.icon("lock", "icon") + "Guardar el cierre</button>"
-        : '<button class="btn lg btn-primary grow-btn" data-act="next">' + (S.step === 1 ? (OFF ? "Seguir" : "Ver la diferencia") : S.step === 2 ? "Seguir con el fondo" : S.step === 3 && !OFF ? "Seguir" : "Seguir") + FB.icon("arrow-right", "icon") + "</button>";
+      var fwd = S.step === 5 ? '<button class="btn lg btn-primary grow-btn" data-act="save">' + FB.icon("lock", "icon") + "Guardar</button>"
+        : '<button class="btn lg btn-primary grow-btn" data-act="next">' + "Siguiente" + FB.icon("arrow-right", "icon") + "</button>";
       html = back + fwd;
     }
     el.innerHTML = html; FB.decorate(el);

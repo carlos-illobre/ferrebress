@@ -117,9 +117,9 @@
      o ?ext=-processes,-counts (todas menos esas) lo fijan desde la dirección. Lo de una extensión que no
      está no aparece en el menú, en Más, en las pestañas ni en los permisos (00 · R12.2; 18 · R6.2). */
   var EXT_IDS = ["users-full", "settings-full", "admin-full", "business-full", "mirror", "duplicates-history", "ai-readers",
-    "formats-offers", "own-products", "dollar-products", "ai", "offline", "tickets", "counts", "processes", "connect-ai"];
+    "formats-offers", "own-products", "dollar-products", "ai", "offline", "tickets", "counts", "processes", "connect-ai", "shortcuts"];
   // La pantalla (o la pestaña, o la opción de Más) que trae cada extensión
-  var SCREEN_EXT = { "ai-connections": "connect-ai", "ai-authorize": "connect-ai", roles: "users-full", duplicates: "duplicates-history", counts: "counts", sectors: "counts", count: "counts",
+  var SCREEN_EXT = { "keyboard-shortcuts": "shortcuts", "ai-connections": "connect-ai", "ai-authorize": "connect-ai", roles: "users-full", duplicates: "duplicates-history", counts: "counts", sectors: "counts", count: "counts",
     "count-review": "counts", "count-history": "counts", "business-sales": "business-full", "business-purchases": "business-full",
     inventory: "business-full", accountant: "business-full", "not-sold": "business-full", processes: "processes", process: "processes",
     "process-editor": "processes", tickets: "tickets", ticket: "tickets", "all-tickets": "tickets", "unreported-errors": "tickets",
@@ -149,7 +149,7 @@
   // Una pestaña o una opción se ve con su permiso y con su extensión instalada
   function avail(t) { return can(t.perm) && installed(SCREEN_EXT[t.id]); }
   var EXT_STATE = { id: "ext", label: "Extensiones instaladas", value: function () { return extValue(); },
-    options: [["all", "Todas (las 16)"], ["core", "Ninguna: solo el núcleo"], ["noai", "Todas menos «IA» y «Lectores generados por IA»"], ["custom", "Como quedaron en la tienda (de arranque, todas menos «Lectores generados por IA»)"]],
+    options: [["all", "Todas (las 17)"], ["core", "Ninguna: solo el núcleo"], ["noai", "Todas menos «IA» y «Lectores generados por IA»"], ["custom", "Como quedaron en la tienda (de arranque, todas menos «Lectores generados por IA»)"]],
     onChange: function (v) { if (v !== "custom") extSave(extPreset(v)); var u = new URL(location.href); u.searchParams.delete("ext"); location.href = u.toString(); } };
 
   /* 18 · R12.2: los pedidos sin contestar (cuentan en Más para quien instala) y el punto de lo nuevo en Extensiones,
@@ -165,6 +165,63 @@
     options: [["new", "Hay una nueva y no abrió la tienda (punto en Extensiones)"], ["seen", "Ya abrió la tienda (sin punto)"]],
     onChange: function (v) { ssSet("fb-v15-ext-seen", v === "seen" ? "yes" : "no"); location.reload(); } };
   function newDot(o) { return o.id === "extension-store" && !extSeen() ? '<span class="new-dot" role="img" aria-label="Hay algo nuevo" style="width:8px;height:8px;border-radius:50%;background:var(--pine);flex:none;margin-right:4px"></span>' : ""; }
+
+  /* ---------------- El ojo (Zócalo 00 · R1.13 a R1.16; 00 · R1.13) ----------------
+     Uno solo, arriba, para todas las pantallas. Cerrado, los importes sensibles se ven «$ ••••»: en las
+     pantallas que son todas sensibles (la caja y sus cierres, las ventas del día, la deuda con proveedores,
+     las compras, las cuentas corrientes y «Cómo va el negocio»), todos los importes; en las demás, solo lo
+     marcado (los costos y los márgenes, con su clase o con data-sens). Los precios de venta y el total de la
+     venta en curso se ven siempre. Queda como lo dejó la persona en este dispositivo (localStorage). */
+  var EYE_KEY = "fb-v15-eye";
+  function eyeClosed() { try { return localStorage.getItem(EYE_KEY) === "closed"; } catch (e) { return false; } }
+  function eyeNone() { try { return sessionStorage.getItem("fb-v15-eye-none") === "1"; } catch (e) { return false; } }
+  var SENS_ALL = ["cash-register", "close-register", "register-closings", "today-sales", "suppliers-debt", "supplier-account", "customers", "customer",
+    "purchases", "purchase", "purchase-orders", "purchase-order", "receive", "receive-goods", "to-buy",
+    "overview", "expenses", "business-sales", "business-purchases", "inventory", "accountant", "not-sold"];
+  var SENS_PCT = ["overview", "expenses", "business-sales", "business-purchases", "inventory", "accountant", "not-sold"];
+  var SENS_SEL = { sale: ".cost, .sl-cost", products: ".calc-box, .cost-btn, .cost, .col-margin, .qm, .fc-margins, .fc-calc, .f-costs, [data-cost]",
+    supplier: ".calc-card, .cost-btn, .cost", "price-list-review": ".cost, .old, .new, .num.cost", "own-list": ".cost, .calc-box",
+    duplicates: ".cost", charge: ".acct-debt" };
+  var MONEY_RE = /(?:US)?\$\s?[−-]?\s?\d[\d.]*(?:,\d+)?/g, PCT_RE = /[−+-]?\d+(?:,\d+)?\s?%/g, MASK = "$ ••••", maskedNodes = [];
+  function eyeAllowed() {   // R1.15: lo ve quien puede ver algún importe sensible
+    if (eyeNone()) return false;
+    return ["costs", "viewCosts", "viewProfit", "supplierDebt", "viewClosings", "viewCustomers", "sell"].some(function (p) { return can(p); });
+  }
+  function maskNow() {
+    if (!eyeClosed() || !document.body) return;
+    var id = document.body.dataset.screen, all = SENS_ALL.indexOf(id) >= 0, pct = !all || SENS_PCT.indexOf(id) >= 0;
+    var sel = (SENS_SEL[id] ? SENS_SEL[id] + ", " : "") + "[data-sens]";
+    var scopes = [document.querySelector("section.screen"), layerRoot].filter(Boolean), roots = [];
+    scopes.forEach(function (s) { if (all) roots.push(s); else roots = roots.concat([].slice.call(s.querySelectorAll(sel))); });
+    roots.forEach(function (root) {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) {
+        var p = n.parentNode; if (!p || (p.closest && p.closest(".mock-states, .eye-btn, [data-public]"))) continue;
+        var v = n.nodeValue, nv = v.replace(MONEY_RE, MASK); if (pct) nv = nv.replace(PCT_RE, "•• %");
+        if (nv !== v) { maskedNodes.push([n, v, nv]); n.nodeValue = nv; }
+      }
+    });
+  }
+  function unmask() { maskedNodes.forEach(function (m) { if (m[0].nodeValue === m[2]) m[0].nodeValue = m[1]; }); maskedNodes = []; }
+  var maskQueued = false;
+  function queueMask() { if (maskQueued || !eyeClosed()) return; maskQueued = true; requestAnimationFrame(function () { maskQueued = false; maskNow(); }); }
+  function eyeButton(cls) {
+    var c = eyeClosed(), label = c ? "Mostrar los importes" : "Ocultar los importes";
+    return '<button class="eye-btn ' + (cls || "") + '" aria-pressed="' + c + '" aria-label="' + label + '" data-tip="' + label + '" title="' + label + '">' + icon(c ? "eye-off" : "eye", "icon") + "</button>";
+  }
+  function paintEye() {
+    var c = eyeClosed(), label = c ? "Mostrar los importes" : "Ocultar los importes";
+    $$(".eye-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(c)); b.setAttribute("aria-label", label); b.dataset.tip = label; b.title = label; b.innerHTML = icon(c ? "eye-off" : "eye", "icon"); });
+  }
+  function toggleEye() {
+    var c = !eyeClosed(); try { localStorage.setItem(EYE_KEY, c ? "closed" : "open"); } catch (e) { /* sin almacenamiento */ }
+    if (c) maskNow(); else unmask();
+    paintEye();
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".eye-btn"); if (b) { e.preventDefault(); toggleEye(); } });
+  var EYE_STATE = { id: "eye", label: "El ojo de los importes", value: function () { return eyeNone() ? "none" : eyeClosed() ? "closed" : "open"; },
+    options: [["open", "Abierto: los importes a la vista"], ["closed", "Cerrado: los sensibles como «$ ••••»"], ["none", "Sin importes sensibles para ver (no hay ojo)"]],
+    onChange: function (v) { try { sessionStorage.setItem("fb-v15-eye-none", v === "none" ? "1" : "0"); if (v !== "none") localStorage.setItem(EYE_KEY, v); } catch (e) { /* nada */ } location.reload(); } };
   /* «Ya no está instalada» (18 · R4.4): la pantalla de una extensión que no está muestra el aviso y a los
      5 segundos vuelve a la primera opción del menú, como al perder un permiso (02 · R7.7). */
   function firstOption() { for (var i = 0; i < PARTS.length; i++) { var p = PARTS[i]; if (p.tabs) { var t = p.tabs.filter(avail)[0]; if (t) return t; } } return { id: "sale", name: "Vender" }; }
@@ -549,7 +606,7 @@
     var scroll = h('<div class="ph-scroll"></div>');
     var head = h('<header class="ph-head">' +
       (back ? '<a href="#" class="ph-back" data-go="' + back[1] + '" data-how="pop">' + icon("chevron-left", "icon-l") + "<span>" + esc(back[0]) + "</span></a>" : "") +
-      '<div class="ph-title-row"><h1 class="t-title">' + title + '</h1>' + themeButton() + '<div class="ph-actions"></div></div>' +
+      '<div class="ph-title-row"><h1 class="t-title">' + title + '</h1>' + (!denied && eyeAllowed() ? eyeButton() : "") + themeButton() + '<div class="ph-actions"></div></div>' +
       '<div class="ph-status"><button class="st-pill" data-status="link"></button><button class="st-pill" data-status="conn" hidden></button></div></header>');
     var needed = body.dataset.perm, gone = !installed(SCREEN_EXT[screenId]), denied = gone || !!(needed && !can(needed));   // sin permiso, no se copian los botones de la pantalla
     var tpl = $("#header-actions");
@@ -884,7 +941,7 @@
   }
   function somethingWrong() {
     var d = sheet({ icon: "triangle-alert", tone: "error", title: "Algo salió mal", dismissable: false,
-      body: '<div class="stack"><p class="t-body" style="margin:0">Lo que hacías sigue como estaba.</p><p class="quiet" style="margin:0;display:flex;align-items:center;gap:8px">Código <b class="num">E-4F2A</b> · hoy 11:32 <button class="help-q" data-help="Si avisás, va la captura tapada (sin datos de clientes ni costos) y los últimos pasos, sin lo que escribiste. «Seguir sin avisar» manda solo el código, la hora y la pantalla." data-help-title="Qué se manda">?</button></p></div>',
+      body: '<div class="stack"><p class="t-body" style="margin:0">Lo que hacías sigue como estaba.</p><p class="quiet" style="margin:0;display:flex;align-items:center;gap:8px">Código <b class="num">E-4F2A</b> · hoy 11:32 <button class="help-q" data-help="Si avisás, va la captura tapada: sin datos personales ni costos, márgenes, ganancia, deuda, cierres ni saldos, aunque vos los veas, y los últimos pasos, sin lo que escribiste. «Seguir sin avisar» manda solo el código, la hora y la pantalla." data-help-title="Qué se manda">?</button></p></div>',
       foot: '<button class="btn btn-plain" data-a="skip">Seguir sin avisar</button><button class="btn btn-primary" data-a="report">Avisar y seguir</button>' });
     $('[data-a="skip"]', d.el).addEventListener("click", function () { d.close("ok"); });
     $('[data-a="report"]', d.el).addEventListener("click", function () { d.close("ok"); toast("Avisaste el error E-4F2A", { ok: true }); });
@@ -1115,7 +1172,7 @@
         { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] },
         { id: "theme", label: "Modo", value: themeValue, options: [["device", "Como el dispositivo"], ["light", "Claro"], ["dark", "Oscuro"]], onChange: function (v) { window.FBTheme.set(v); } },
         { id: "palette", label: "Paleta", value: function () { return window.FBPalette.get(); }, options: window.FBPalette.list, onChange: function (v) { window.FBPalette.set(v); } },
-        EXT_STATE, EXT_REQ_STATE, EXT_NEW_STATE
+        EXT_STATE, EXT_REQ_STATE, EXT_NEW_STATE, EYE_STATE
       ].concat(extraStates);
       var p = h('<div class="mock-states"><h4>Estados de la maqueta <button aria-label="Cerrar">×</button></h4></div>');
       groups.forEach(function (g) {
@@ -1270,7 +1327,7 @@
     norm: norm, pickFrom: pickFrom, choose: choose, chooseButton: chooseButton, askQty: askQty, steps: steps, track: track, stepIn: stepIn,
     kpi: kpi, delta: delta, compare: compare, periodBar: periodBar, help: help, placeInk: function () { remeasureInk(); },
     unsentPill: unsentPill, reviewPill: reviewPill, reconnecting: reconnecting,
-    ext: { ids: EXT_IDS, installed: installed, reqs: extReqs, setReqs: function (v) { ssSet("fb-v15-ext-reqs", v); }, seen: function () { ssSet("fb-v15-ext-seen", "yes"); $$(".new-dot").forEach(function (d) { d.parentNode.removeChild(d); }); }, list: function () { return extSet.slice(); }, save: extSave, ofScreen: function (id) { return SCREEN_EXT[id] || null; } }
+    eye: { closed: eyeClosed, toggle: toggleEye, allowed: eyeAllowed }, ext: { ids: EXT_IDS, installed: installed, reqs: extReqs, setReqs: function (v) { ssSet("fb-v15-ext-reqs", v); }, seen: function () { ssSet("fb-v15-ext-seen", "yes"); $$(".new-dot").forEach(function (d) { d.parentNode.removeChild(d); }); }, list: function () { return extSet.slice(); }, save: extSave, ofScreen: function (id) { return SCREEN_EXT[id] || null; } }
   };
   loadState();
   /* El favicon y el ícono de la aplicación: la F de cintas; la simplificada, para los 16 px */
@@ -1295,6 +1352,8 @@
     applyEnv(); statesPanel();
     if (!prefs().motion) document.body.classList.add("motion-off");
     if (!denied) { if (FB.ready) FB.ready(); document.dispatchEvent(new CustomEvent("fb:ready")); }
+    new MutationObserver(function () { queueMask(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    queueMask();
     applyConn();
     FB.on(function () { applyConn(); });
     setTimeout(function () { applyNotice(); applyAsk(); }, 450);

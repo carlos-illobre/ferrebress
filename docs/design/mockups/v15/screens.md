@@ -229,6 +229,13 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `ai-requests` | Lo que pide la IA | 3 | — | Afuera: llega con las funciones que cambian algo | Afuera |
 | `ai-connections` | Más → Administración → IA conectadas | 4 | `desktop/ai-connections/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 
+## Zócalo 13 · Atajos de teclado (extensión)
+
+| Id | Pantalla | Sección | Dónde vive | Estado | Celular |
+|---|---|---|---|---|---|
+| `keyboard-shortcuts` | Configuración → Atajos de teclado: cambiar la tecla de cada acción, el aviso «la usa…», «Volver a como viene» y el mapa para imprimir | 1 | `desktop/keyboard-shortcuts/` | Hecha (carpeta propia) | No va: el celular no tiene teclado |
+| `eye` | El ojo de la barra de arriba: tapa los importes sensibles | Zócalo 00 · R1.13 a R1.16 | Kit (`FB.eye`, en el marco) | Hecha (kit) | Sí · hecha (kit) |
+
 ## Lo que otros capítulos suman a pantallas existentes
 
 Las secciones «Lo que se agrega a otras pantallas» y «Lo que se agrega a Administración» de cada

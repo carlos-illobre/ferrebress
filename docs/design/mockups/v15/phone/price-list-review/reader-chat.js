@@ -55,11 +55,12 @@
     function drawBox() {
       if (off) { slot.innerHTML = '<div class="notice urgent inline">' + FB.icon("circle-alert", "icon-s") + '<span class="grow">' + off + "</span></div>"; FB.decorate(slot); return; }
       if (!canChat) { slot.innerHTML = '<div class="notice inline">' + FB.icon("lock", "icon-s") + '<span class="grow">Podés leer. Contesta quien tiene «Chatear con la IA» y «Cargar listas».</span></div>'; FB.decorate(slot); return; }
-      slot.innerHTML = '<div class="rc-box"><label class="sr-only" for="rc-t">Tu mensaje</label><textarea class="textarea" id="rc-t" rows="1" placeholder="' + (o.mode === "review" ? "Qué leyó mal" : "Tu respuesta") + '"></textarea>' +
+      slot.innerHTML = '<div class="rc-box"><label class="sr-only" for="rc-t">Tu mensaje</label><input class="input" id="rc-t" type="text" autocomplete="off" enterkeyhint="send" placeholder="' + (o.mode === "review" ? "Qué leyó mal" : "Tu respuesta") + '">' +
         '<button class="btn btn-primary" data-a="send" disabled aria-label="Mandar">' + FB.icon("send-horizontal", "icon") + '</button></div><div class="rc-cnt">0 / 2.000</div>';
       FB.decorate(slot);
       var t = FB.$("#rc-t", slot), cnt = FB.$(".rc-cnt", slot), sb = FB.$('[data-a="send"]', slot);
-      t.addEventListener("input", function () { var n = t.value.length; cnt.textContent = FB.thousands(n) + " / 2.000"; cnt.classList.toggle("over", n > MAX); sb.disabled = !t.value.trim() || n > MAX; t.style.height = "auto"; t.style.height = Math.min(120, t.scrollHeight + 2) + "px"; });
+      t.addEventListener("input", function () { var n = t.value.length; cnt.textContent = FB.thousands(n) + " / 2.000"; cnt.classList.toggle("over", n > MAX); sb.disabled = !t.value.trim() || n > MAX; });
+      t.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); if (!sb.disabled) send(t.value.trim()); } });
       sb.addEventListener("click", function () { send(t.value.trim()); });
     }
     function send(text) {

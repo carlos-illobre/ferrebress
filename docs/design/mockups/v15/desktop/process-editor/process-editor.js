@@ -255,7 +255,7 @@
       '<button class="btn btn-plain sm" data-act="down" data-needs-sel title="Mover después (Alt ↓)">' + FB.icon("arrow-down", "icon-s") + 'Después</button>' +
       '<button class="btn btn-plain sm" data-act="del" data-key="B" data-needs-sel title="Borrar (Supr)">' + FB.icon("trash-2", "icon-s") + 'Borrar</button>' +
       '</div><div class="flow-legend"></div>' +
-      '<div class="flow-wrap"><div class="flow-zoom"><button class="btn btn-plain btn-icon sm" data-act="zout" aria-label="Achicar (−)" title="Achicar (−)">' + FB.icon("zoom-out", "icon-s") + '</button><span class="pct">100 %</span><button class="btn btn-plain btn-icon sm" data-act="zin" aria-label="Agrandar (+)" title="Agrandar (+)">' + FB.icon("zoom-in", "icon-s") + "</button></div></div>" +
+      '<div class="flow-wrap"><div class="flow-zoom"><button class="btn btn-plain btn-icon sm" data-act="zout" aria-label="Achicar (−)" title="Achicar (−)">' + '<span class="zsign">−</span>' + '</button><span class="pct">100 %</span><button class="btn btn-plain btn-icon sm" data-act="zin" aria-label="Agrandar (+)" title="Agrandar (+)">' + '<span class="zsign">+</span>' + "</button></div></div>" +
       '<div class="pe-help"><button class="help-q" data-help="Las flechas siguen el dibujo; Enter cambia lo elegido; Ctrl Z deshace, Ctrl Y rehace y Alt U publica. Cada respuesta de una decisión, hasta 30 letras." data-help-title="Dibujar" aria-label="Las teclas">?</button></div></div>' +
       '<aside class="pe-side"></aside>';
     draw();

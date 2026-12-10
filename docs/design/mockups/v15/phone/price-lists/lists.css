@@ -105,7 +105,8 @@
 .rc-snip th { background: var(--background); color: var(--text-2); font-weight: 750; }
 .rc-snip .hl { background: var(--urgent-soft); font-weight: 800; }
 .rc-typing { display: flex; gap: 8px; align-items: center; font-size: 14px; font-weight: 700; color: var(--pine-text); }
-.rc-box { display: flex; gap: 8px; align-items: flex-end; }
+.rc-box { display: flex; gap: 8px; align-items: center; }
+.rc-box .input { flex: 1; height: 48px; }
 .rc-box .textarea { flex: 1; min-height: 48px; max-height: 120px; padding: 12px; }
 .rc-box .btn { width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 14px; }
 .rc-cnt { font-size: 12.5px; color: var(--text-3); font-weight: 650; margin-top: 4px; text-align: right; }

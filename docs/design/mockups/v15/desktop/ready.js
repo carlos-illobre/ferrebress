@@ -8,5 +8,5 @@ window.FB_READY = [
   "users", "roles", "device-settings", "audit-log", "audit-tape", "administration", "anomalies", "list-files",
   "ai-settings", "readers", "stock", "faulty", "to-buy", "purchase-orders", "purchase-order", "receive",
   "receive-goods", "purchase", "suppliers-debt", "supplier-account", "counts", "sectors", "count", "count-review",
-  "count-history", "extension-store", "ai-connections", "ai-authorize"
+  "count-history", "extension-store", "ai-connections", "ai-authorize", "keyboard-shortcuts"
 ];

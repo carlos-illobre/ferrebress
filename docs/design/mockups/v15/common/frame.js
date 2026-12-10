@@ -89,9 +89,9 @@
      o ?ext=-processes,-counts (todas menos esas) lo fijan desde la dirección. Lo de una extensión que no
      está no aparece en el menú, en Más, en las pestañas ni en los permisos (00 · R12.2; 18 · R6.2). */
   var EXT_IDS = ["users-full", "settings-full", "admin-full", "business-full", "mirror", "duplicates-history", "ai-readers",
-    "formats-offers", "own-products", "dollar-products", "ai", "offline", "tickets", "counts", "processes", "connect-ai"];
+    "formats-offers", "own-products", "dollar-products", "ai", "offline", "tickets", "counts", "processes", "connect-ai", "shortcuts"];
   // La pantalla (o la pestaña, o la opción de Más) que trae cada extensión
-  var SCREEN_EXT = { "ai-connections": "connect-ai", "ai-authorize": "connect-ai", roles: "users-full", duplicates: "duplicates-history", counts: "counts", sectors: "counts", count: "counts",
+  var SCREEN_EXT = { "keyboard-shortcuts": "shortcuts", "ai-connections": "connect-ai", "ai-authorize": "connect-ai", roles: "users-full", duplicates: "duplicates-history", counts: "counts", sectors: "counts", count: "counts",
     "count-review": "counts", "count-history": "counts", "business-sales": "business-full", "business-purchases": "business-full",
     inventory: "business-full", accountant: "business-full", "not-sold": "business-full", processes: "processes", process: "processes",
     "process-editor": "processes", tickets: "tickets", ticket: "tickets", "all-tickets": "tickets", "unreported-errors": "tickets",
@@ -121,7 +121,7 @@
   // Una pestaña o una opción se ve con su permiso y con su extensión instalada
   function avail(t) { return can(t.perm) && installed(SCREEN_EXT[t.id]); }
   var EXT_STATE = { id: "ext", label: "Extensiones instaladas", value: function () { return extValue(); },
-    options: [["all", "Todas (las 16)"], ["core", "Ninguna: solo el núcleo"], ["noai", "Todas menos «IA» y «Lectores generados por IA»"], ["custom", "Como quedaron en la tienda (de arranque, todas menos «Lectores generados por IA»)"]],
+    options: [["all", "Todas (las 17)"], ["core", "Ninguna: solo el núcleo"], ["noai", "Todas menos «IA» y «Lectores generados por IA»"], ["custom", "Como quedaron en la tienda (de arranque, todas menos «Lectores generados por IA»)"]],
     onChange: function (v) { if (v !== "custom") extSave(extPreset(v)); var u = new URL(location.href); u.searchParams.delete("ext"); location.href = u.toString(); } };
 
   /* 18 · R12.2: los pedidos sin contestar (cuentan en Más para quien instala) y el punto de lo nuevo en Extensiones,
@@ -137,6 +137,84 @@
     options: [["new", "Hay una nueva y no abrió la tienda (punto en Extensiones)"], ["seen", "Ya abrió la tienda (sin punto)"]],
     onChange: function (v) { ssSet("fb-v15-ext-seen", v === "seen" ? "yes" : "no"); location.reload(); } };
   function newDot(o) { return o.id === "extension-store" && !extSeen() ? '<span class="new-dot" role="img" aria-label="Hay algo nuevo" style="width:8px;height:8px;border-radius:50%;background:var(--pine);flex:none;margin-right:4px"></span>' : ""; }
+
+  /* ---------------- El ojo (Zócalo 00 · R1.13 a R1.16; 00 · R1.13) ----------------
+     Uno solo, arriba, para todas las pantallas. Cerrado, los importes sensibles se ven «$ ••••»: en las
+     pantallas que son todas sensibles (la caja y sus cierres, las ventas del día, la deuda con proveedores,
+     las compras, las cuentas corrientes y «Cómo va el negocio»), todos los importes; en las demás, solo lo
+     marcado (los costos y los márgenes, con su clase o con data-sens). Los precios de venta y el total de la
+     venta en curso se ven siempre. Queda como lo dejó la persona en este dispositivo (localStorage). */
+  var EYE_KEY = "fb-v15-eye";
+  function eyeClosed() { try { return localStorage.getItem(EYE_KEY) === "closed"; } catch (e) { return false; } }
+  function eyeNone() { try { return sessionStorage.getItem("fb-v15-eye-none") === "1"; } catch (e) { return false; } }
+  var SENS_ALL = ["cash-register", "close-register", "register-closings", "today-sales", "suppliers-debt", "supplier-account", "customers", "customer",
+    "purchases", "purchase", "purchase-orders", "purchase-order", "receive", "receive-goods", "to-buy",
+    "overview", "expenses", "business-sales", "business-purchases", "inventory", "accountant", "not-sold"];
+  var SENS_PCT = ["overview", "expenses", "business-sales", "business-purchases", "inventory", "accountant", "not-sold"];
+  var SENS_SEL = { sale: ".cost, .sl-cost", products: ".calc-box, .cost-btn, .cost, .col-margin, .qm, .fc-margins, .fc-calc, .f-costs, [data-cost]",
+    supplier: ".calc-card, .cost-btn, .cost", "price-list-review": ".cost, .old, .new, .num.cost", "own-list": ".cost, .calc-box",
+    duplicates: ".cost", charge: ".acct-debt" };
+  var MONEY_RE = /(?:US)?\$\s?[−-]?\s?\d[\d.]*(?:,\d+)?/g, PCT_RE = /[−+-]?\d+(?:,\d+)?\s?%/g, MASK = "$ ••••", maskedNodes = [];
+  function eyeAllowed() {   // R1.15: lo ve quien puede ver algún importe sensible
+    if (eyeNone()) return false;
+    return ["costs", "viewCosts", "viewProfit", "supplierDebt", "viewClosings", "viewCustomers", "sell"].some(function (p) { return can(p); });
+  }
+  function maskNow() {
+    if (!eyeClosed() || !document.body) return;
+    var id = document.body.dataset.screen, all = SENS_ALL.indexOf(id) >= 0, pct = !all || SENS_PCT.indexOf(id) >= 0;
+    var sel = (SENS_SEL[id] ? SENS_SEL[id] + ", " : "") + "[data-sens]";
+    var scopes = [document.querySelector("section.screen"), layerRoot].filter(Boolean), roots = [];
+    scopes.forEach(function (s) { if (all) roots.push(s); else roots = roots.concat([].slice.call(s.querySelectorAll(sel))); });
+    roots.forEach(function (root) {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) {
+        var p = n.parentNode; if (!p || (p.closest && p.closest(".mock-states, .eye-btn, [data-public]"))) continue;
+        var v = n.nodeValue, nv = v.replace(MONEY_RE, MASK); if (pct) nv = nv.replace(PCT_RE, "•• %");
+        if (nv !== v) { maskedNodes.push([n, v, nv]); n.nodeValue = nv; }
+      }
+    });
+  }
+  function unmask() { maskedNodes.forEach(function (m) { if (m[0].nodeValue === m[2]) m[0].nodeValue = m[1]; }); maskedNodes = []; }
+  var maskQueued = false;
+  function queueMask() { if (maskQueued || !eyeClosed()) return; maskQueued = true; requestAnimationFrame(function () { maskQueued = false; maskNow(); }); }
+  function eyeButton(cls) {
+    var c = eyeClosed(), label = c ? "Mostrar los importes" : "Ocultar los importes";
+    return '<button class="eye-btn ' + (cls || "") + '" aria-pressed="' + c + '" aria-label="' + label + '" data-tip="' + label + '" title="' + label + '">' + icon(c ? "eye-off" : "eye", "icon") + "</button>";
+  }
+  function paintEye() {
+    var c = eyeClosed(), label = c ? "Mostrar los importes" : "Ocultar los importes";
+    $$(".eye-btn").forEach(function (b) { b.setAttribute("aria-pressed", String(c)); b.setAttribute("aria-label", label); b.dataset.tip = label; b.title = label; b.innerHTML = icon(c ? "eye-off" : "eye", "icon"); });
+  }
+  function toggleEye() {
+    var c = !eyeClosed(); try { localStorage.setItem(EYE_KEY, c ? "closed" : "open"); } catch (e) { /* sin almacenamiento */ }
+    if (c) maskNow(); else unmask();
+    paintEye();
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".eye-btn"); if (b) { e.preventDefault(); toggleEye(); } });
+  var EYE_STATE = { id: "eye", label: "El ojo de los importes", value: function () { return eyeNone() ? "none" : eyeClosed() ? "closed" : "open"; },
+    options: [["open", "Abierto: los importes a la vista"], ["closed", "Cerrado: los sensibles como «$ ••••»"], ["none", "Sin importes sensibles para ver (no hay ojo)"]],
+    onChange: function (v) { try { sessionStorage.setItem("fb-v15-eye-none", v === "none" ? "1" : "0"); if (v !== "none") localStorage.setItem(EYE_KEY, v); } catch (e) { /* nada */ } location.reload(); } };
+
+  /* ---------------- Atajos de teclado (Zócalo 13), extensión «Para vos» ----------------
+     Sin ella (13 · R1.3): sin letras con Alt, sin marca con las flechas, sin el mapa y sin las teclas en los
+     botones; el teclado hace solo lo del navegador: Tab, Enter y Espacio, Enter en la búsqueda y Esc. */
+  var KEYS_STATE = { id: "shortcuts", label: "Atajos de teclado (extensión)", value: function () { return installed("shortcuts") ? "on" : "off"; },
+    options: [["on", "Instalada: letras con Alt, flechas y teclas"], ["off", "Sin instalar: solo Tab, Enter, Espacio y Esc"]],
+    onChange: function (v) { var l = extSet.filter(function (x) { return x !== "shortcuts"; }); if (v === "on") l.push("shortcuts"); extSave(l); var u = new URL(location.href); u.searchParams.delete("ext"); location.href = u.toString(); } };
+  if (!installed("shortcuts")) {
+    document.documentElement.classList.add("no-shortcuts");
+    document.head.insertAdjacentHTML("beforeend", '<style id="fb-no-shortcuts">html.no-shortcuts .key, html.no-shortcuts .hint, html.no-shortcuts .key-only { display: none !important; }</style>');
+  }
+  window.addEventListener("keydown", function (e) {
+    if (document.body.dataset.frame === "none") return;
+    if (installed("shortcuts")) {   // la tecla del ojo (13 · R3.5): Alt + Mayús + O
+      if (e.altKey && e.shiftKey && !e.ctrlKey && e.code === "KeyO") { e.preventDefault(); e.stopImmediatePropagation(); if (eyeAllowed()) toggleEye(); }
+      return;
+    }
+    if (e.target.closest && e.target.closest(".mock-states")) return;
+    if (e.key === "Tab" || e.key === " " || e.key === "Enter" || e.key === "Escape") return;   // lo del navegador
+    e.stopImmediatePropagation();   // la aplicación no escucha ninguna otra tecla; lo que se escribe en una caja, sí se escribe
+  }, true);
   /* «Ya no está instalada» (18 · R4.4): la pantalla de una extensión que no está muestra el aviso y a los
      5 segundos vuelve a la primera opción del menú, como al perder un permiso (02 · R7.7). */
   function firstOption() { for (var i = 0; i < PARTS.length; i++) { var p = PARTS[i]; if (p.tabs) { var t = p.tabs.filter(avail)[0]; if (t) return t; } } return { id: "sale", name: "Vender" }; }
@@ -858,6 +936,7 @@
     var needed = body.dataset.perm, gone = !installed(SCREEN_EXT[screenId]), denied = gone || !!(needed && !can(needed));
     var tpl = $("#header-actions");
     if (tpl && !denied) $(".actions", header).appendChild(tpl.content.cloneNode(true));
+    if (!denied && eyeAllowed()) $(".actions", header).insertAdjacentHTML("afterbegin", eyeButton("btn btn-plain btn-icon"));   // el ojo, arriba (00 · R1.13)
     main.appendChild(header);
 
     var tabs = tabsFor(part, body);
@@ -1111,7 +1190,7 @@
     var body = h('<div style="display:grid;gap:16px">' +
       '<div class="segmented block" role="radiogroup"><button class="is-selected" data-type="bug">' + icon("bug", "icon-s") + 'Algo anda mal</button><button data-type="idea">' + icon("sparkles", "icon-s") + "Quiero una mejora</button></div>" +
       '<div class="field"><label for="tk-text">Contá qué pasó</label><textarea id="tk-text" class="textarea" placeholder="Por ejemplo: al cobrar con Débito no me dejó poner las cuotas"></textarea><div class="error-text" hidden>' + icon("circle-alert", "icon-s") + "Escribí qué pasó: es lo único que hace falta.</div></div>" +
-      '<div class="field"><div class="label">La captura de la pantalla <span class="optional">ya tapada: sin datos de clientes ni costos</span></div>' +
+      '<div class="field"><div class="label">La captura de la pantalla <span class="optional">ya tapada: sin datos personales ni lo privado</span></div>' +
       '<div style="display:flex;gap:12px;align-items:center"><div class="shot" style="width:168px;height:96px;border-radius:10px;border:1px solid var(--border);background:var(--background);display:grid;grid-template-columns:28px 1fr;overflow:hidden"><div style="background:var(--surface);border-right:1px solid var(--border)"></div><div style="padding:8px;display:grid;gap:5px;align-content:start"><b style="height:7px;width:50%;background:var(--sunken-2);border-radius:4px"></b><b style="height:16px;background:var(--surface);border-radius:4px"></b><b style="height:10px;background:var(--ink);opacity:.8;border-radius:3px;width:70%"></b><b style="height:10px;background:var(--ink);opacity:.8;border-radius:3px;width:40%"></b></div></div>' +
       '<div style="display:grid;gap:8px"><button class="btn sm btn-plain" data-act="drop-shot" data-key="Q">' + icon("trash-2", "icon-s") + 'Quitar</button><button class="btn sm btn-plain" data-act="steps" data-key="P">' + icon("list", "icon-s") + "Qué pasos van</button></div></div>" +
       '<ol class="steps-list t-detail" hidden style="margin:4px 0 0;padding-left:20px"><li>Vender · tocó «Cobrar»</li><li>Cobrar · eligió Débito</li><li>Cobrar · tocó «Crédito»</li></ol></div>' +
@@ -1137,7 +1216,7 @@
   function somethingWrong() {
     var d = dialog({ size: "sm", icon: "triangle-alert", tone: "error", title: "Algo salió mal", dismissable: false,
       body: '<p class="t-body" style="margin:0">Lo que estabas haciendo sigue como estaba: podés seguir.</p><p class="quiet" style="margin:0">Código <b class="num">E-4F2A</b> · hoy 11:32</p>',
-      foot: '<button class="help-q" data-help="Si avisás, va la captura de la pantalla ya tapada (sin datos de clientes ni costos) y los últimos pasos, sin lo que escribiste. «Seguir sin avisar» manda solo el código, la hora y la pantalla, sin decir quién fue." data-help-title="Qué se manda">?</button><span class="spacer"></span><button class="btn btn-plain" data-act="skip" data-key="S">Seguir sin avisar</button><button class="btn btn-primary" data-act="report" data-key="A">Avisar y seguir</button>' });
+      foot: '<button class="help-q" data-help="Si avisás, va la captura de la pantalla ya tapada: sin datos personales de clientes y proveedores, ni costos, márgenes, ganancia, deuda con proveedores, cierres de caja ni saldos, aunque vos los veas, y los últimos pasos, sin lo que escribiste. «Seguir sin avisar» manda solo el código, la hora y la pantalla, sin decir quién fue." data-help-title="Qué se manda">?</button><span class="spacer"></span><button class="btn btn-plain" data-act="skip" data-key="S">Seguir sin avisar</button><button class="btn btn-primary" data-act="report" data-key="A">Avisar y seguir</button>' });
     $('[data-act="skip"]', d.el).addEventListener("click", function () { d.close(); });
     $('[data-act="report"]', d.el).addEventListener("click", function () { d.close(); toast("Avisaste el error E-4F2A", { ok: true }); });
   }
@@ -1239,7 +1318,7 @@
         { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] },
         { id: "theme", label: "Modo", value: themeValue, options: [["device", "Como el dispositivo"], ["light", "Claro"], ["dark", "Oscuro"]], onChange: function (v) { window.FBTheme.set(v); } },
         { id: "palette", label: "Paleta", value: function () { return window.FBPalette.get(); }, options: window.FBPalette.list, onChange: function (v) { window.FBPalette.set(v); } },
-        EXT_STATE, EXT_REQ_STATE, EXT_NEW_STATE
+        EXT_STATE, EXT_REQ_STATE, EXT_NEW_STATE, EYE_STATE, KEYS_STATE
       ].concat(extraStates);
       var p = h('<div class="mock-states"><h4>Estados de la maqueta <button aria-label="Cerrar">×</button></h4></div>');
       groups.forEach(function (g) {
@@ -1384,7 +1463,7 @@
     setCount: setCount, count: countOf, permName: permName, PERMISSIONS: PERM, prefs: prefs, time: fmtTime,
     help: help, locate: locate, placeInk: function () { placeInk(true); },
     unsentPill: unsentPill, reviewPill: reviewPill, reconnecting: reconnecting,
-    ext: { ids: EXT_IDS, installed: installed, reqs: extReqs, setReqs: function (v) { ssSet("fb-v15-ext-reqs", v); }, seen: function () { ssSet("fb-v15-ext-seen", "yes"); $$(".new-dot").forEach(function (d) { d.parentNode.removeChild(d); }); }, list: function () { return extSet.slice(); }, save: extSave, ofScreen: function (id) { return SCREEN_EXT[id] || null; } }
+    eye: { closed: eyeClosed, toggle: toggleEye, allowed: eyeAllowed }, ext: { ids: EXT_IDS, installed: installed, reqs: extReqs, setReqs: function (v) { ssSet("fb-v15-ext-reqs", v); }, seen: function () { ssSet("fb-v15-ext-seen", "yes"); $$(".new-dot").forEach(function (d) { d.parentNode.removeChild(d); }); }, list: function () { return extSet.slice(); }, save: extSave, ofScreen: function (id) { return SCREEN_EXT[id] || null; } }
   };
   loadState();
   /* El favicon y el ícono de la aplicación: la F de cintas; la simplificada, para los 16 px */
@@ -1398,6 +1477,7 @@
     var denied = buildFrame();
     applyEnv(); applyConn(); statesPanel();
     var hour12 = prefs().hour === "12";
+    new MutationObserver(function () { queueMask(); }).observe(document.body, { childList: true, subtree: true, characterData: true });
     new MutationObserver(function (muts) { var any = false; muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { any = true; decorate(n.parentNode || n); if (hour12) applyHour(n); } }); }); if (any) queueDots(); }).observe(document.body, { childList: true, subtree: true });
     // Sin permiso, la pantalla no se arma: solo queda el aviso del marco (fb:ready no sale).
     FB.denied = denied;
@@ -1405,6 +1485,7 @@
     // Lo que la pantalla armó al arrancar también se pone gris (o sigue andando, con data-offline="works")
     applyConn(); FB.on(function () { applyConn(); });
     queueDots();
+    queueMask();
     applyPrefs();
     setTimeout(applyNotice, 400);
   }
