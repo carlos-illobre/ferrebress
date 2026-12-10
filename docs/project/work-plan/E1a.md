@@ -28,7 +28,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.01 | `Need`, `can`, los importes y las letras de la cabecera | 1 | — | Libre | Opus |
 | E1a.02 | Los formatos de precios, costos, deudas y cantidades | 1 | — | Libre | Sonnet |
 | E1a.03 | Las piezas comunes del servidor: el día del negocio, las claves derivadas y a quién mandarle | 1 | — | Libre | Opus |
-| E1a.04 | Los estilos de la 1.5, las cuatro paletas y el modo claro u oscuro | 1 | — | Libre | Sonnet |
+| E1a.04 | Los estilos de la 1.5, las cuatro paletas y el modo claro u oscuro | 1 | — | En curso | Sonnet |
 | E1a.05 | Las teclas reservadas y `resolveKeymap` | 1 | — | Libre | Sonnet |
 | E1a.06 | Las sesiones cortadas, `isActive` y «Salir» que avisa | 1 | — | Libre | Opus |
 | E1a.07 | El catálogo de permisos con `Need` | 2 | E1a.01 | Libre | Opus |
