@@ -4,9 +4,9 @@
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
 import type { Context } from 'hono';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { doneOffline } from '../../platform/actor/offline.ts';
+import { viaAi } from '../../platform/actor/via-ai.ts';
 import { type Actor, actorOf } from '../../platform/actor.ts';
-import { doneOffline } from '../../platform/actor-offline.ts';
-import { viaAi } from '../../platform/actor-via-ai.ts';
 import { createGuards } from '../../platform/guards.ts';
 import type { Platform } from '../../platform/modules.ts';
 import { createRolesKit, minutes, type RolesKit } from '../../testing/users/roles-kit.ts';

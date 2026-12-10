@@ -48,13 +48,13 @@ module.exports = {
       name: 'via-ia-solo-desde-mcp',
       severity: 'error',
       from: { pathNot: '^src/server/modules/mcp/' },
-      to: { path: '^src/server/platform/actor-via-ai\\.ts$' },
+      to: { path: '^src/server/platform/actor/via-ai\\.ts$' },
     },
     {
       name: 'sin-conexion-solo-desde-offline',
       severity: 'error',
       from: { pathNot: '^src/server/modules/offline/' },
-      to: { path: '^src/server/platform/actor-offline\\.ts$' },
+      to: { path: '^src/server/platform/actor/offline\\.ts$' },
     },
     {
       name: 'platform-sin-negocio',

@@ -1,8 +1,8 @@
 import { Hono } from 'hono';
 import { describe, expect, it } from 'vitest';
+import { doneOffline } from './actor/offline.ts';
+import { viaAi } from './actor/via-ai.ts';
 import { type Actor, actorOf } from './actor.ts';
-import { doneOffline } from './actor-offline.ts';
-import { viaAi } from './actor-via-ai.ts';
 import { createDeviceNames } from './device-names.ts';
 import { createGuards } from './guards.ts';
 import type { Platform } from './modules.ts';

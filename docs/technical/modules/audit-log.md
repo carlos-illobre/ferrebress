@@ -758,11 +758,11 @@ Lo de las secciones 1 a 13 sigue, salvo donde esta lo cambia.
 - Lo pone solo `mcp` (G7), al correr una función de su registro, con `guards.record` por un parámetro que
   solo arma `mcp` (como `proven`, § 2.1): un módulo no lo puede poner libre.
 - **El actor** (`src/server/platform/actor.ts`, ADR-033) es un tipo sellado: sale de la sesión del pedido
-  con `actorOf(c)`; `viaAi(actor, { name, connectionId })` (`actor-via-ai.ts`) le suma la IA y
-  `doneOffline(actor, { madeAt, sentAt, timeUnconfirmed })` (`actor-offline.ts`) la hora sin conexión. La
+  con `actorOf(c)`; `viaAi(actor, { name, connectionId })` (`actor/via-ai.ts`) le suma la IA y
+  `doneOffline(actor, { madeAt, sentAt, timeUnconfirmed })` (`actor/offline.ts`) la hora sin conexión. La
   fachada lo pasa como `guards.record(c, tipo, { actor, … })`, que pone la persona, la dirección y el
-  nombre del dispositivo del actor, `via` y las horas. `actor-via-ai.ts` lo importa solo `modules/mcp/` y
-  `actor-offline.ts` solo `modules/offline/`: lo controla una regla de `pnpm imports`, que ve el import
+  nombre del dispositivo del actor, `via` y las horas. `actor/via-ai.ts` lo importa solo `modules/mcp/` y
+  `actor/offline.ts` solo `modules/offline/`: lo controla una regla de `pnpm imports`, que ve el import
   aunque cambie de nombre. Ninguna hora sale del cuerpo del pedido.
 - **Las horas de lo hecho sin conexión:** `at` es `madeAt` (nunca posterior a `sentAt`) y `arrivedAt` es
   `sentAt`, la hora en que llegó; con `timeUnconfirmed`, la acción va en `sentAt`, con `arrivedAt` y

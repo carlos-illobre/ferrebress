@@ -1,8 +1,8 @@
 import { Hono } from 'hono';
 import { describe, expect, it } from 'vitest';
+import { doneOffline } from './actor/offline.ts';
+import { viaAi } from './actor/via-ai.ts';
 import { type Actor, actorOf } from './actor.ts';
-import { doneOffline } from './actor-offline.ts';
-import { viaAi } from './actor-via-ai.ts';
 
 const session = { id: 's', userId: 'u-ana', deviceId: 'd-caja', deviceLabel: 'Chrome en Windows' };
 

@@ -2,7 +2,7 @@
 // su dispositivo y su dirección, y, si corresponde, la IA conectada que la pidió (`via`) o cuándo se
 // hizo sin conexión (`offline`). `guards.record` lo lleva tal cual a Quién hizo qué, así ningún módulo
 // anota «vía IA» ni la hora por su cuenta. Nadie lo arma a mano: sale de la sesión con `actorOf`; `via`
-// lo suma solo `mcp` (actor-via-ai.ts) y la hora sin conexión solo `offline` (actor-offline.ts), y
+// lo suma solo `mcp` (actor/via-ai.ts) y la hora sin conexión solo `offline` (actor/offline.ts), y
 // `pnpm imports` no deja que nadie más los importe. Por eso una ruta con conexión nunca toma una hora
 // del cuerpo (revisión de seguridad, hallazgo 3).
 import type { Context } from 'hono';
