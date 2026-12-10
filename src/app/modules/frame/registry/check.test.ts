@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   genericMore,
   hardwareStoreParts,
@@ -59,6 +59,15 @@ describe('el control del registro del menú (frame.md § 7.1)', () => {
     const broken = [part('a', 'A', [tab('x', 'X')], 'nowhere')];
     expect(() => provideMenu(broken, [])).toThrow();
     expect(registeredMenu().parts).toBe(hardwareStoreParts);
+  });
+
+  it('registrar el menú no baja ninguna pantalla: la de una pestaña se baja al abrirla', async () => {
+    const lazy = vi.fn(tab('x', 'X').lazy);
+    provideMenu([part('a', 'A', [{ ...tab('x', 'X'), lazy }])], []);
+    expect(lazy).not.toHaveBeenCalled();
+    const Screen = (await registeredMenu().parts[0]?.tabs[0]?.lazy()) as () => null;
+    expect(lazy).toHaveBeenCalledOnce();
+    expect(Screen()).toBeNull();
   });
 });
 
