@@ -856,6 +856,23 @@ En una instalación nueva, el comando del primer Administrador (R1.2) le da los 
      el Superadministrador recibe los que le falten (Zócalo 02 · R7.15) (`role.permissions-removed`,
      `role.permissions-added`).
   Correrlo dos veces no cambia nada. Su prueba nombra 02 · E82, E84 y E88.
+- **Cómo está hecho el arranque** (`roles/boot.ts`, con las consultas en `boot-data.ts`):
+  - Recibe del armado `{ catalog, fixedRoles }` (`bootRoles(platform, registries)`): esa es la forma de
+    `registerFixedRole`. Mientras no esté `src/server/assembly/boot.ts`, lo llama el `register` de `users`.
+  - **El Superadministrador al pasar de la instalación de hoy** (§ 25.10) lo da el arranque, no la
+    migración, así queda anotado: si nadie tiene el rol `superadmin` y hay personas, a quien quedó como
+    primer Administrador (la persona más vieja que nadie autorizó: la cargó el comando de la instalación)
+    si sigue activa; si no, a las activas con `admin` que ya entraron (02 · E97, E98). Les sube la versión.
+  - **Un rol del negocio con el nombre de un fijo que se crea** conserva sus permisos y sus personas, con
+    « (anterior)» al final del nombre: el índice único de los nombres no deja otro camino sin borrar nada.
+  - **En Quién hizo qué, hecho por el sistema:** `role.created` por cada fijo creado, una sola
+    `role.permissions-added` con los permisos nuevos, `role.changed` (con los permisos de antes y de después)
+    por cada rol al que lo incluido o lo cerrado le cambió los permisos, y `user.roles-changed` por cada
+    persona que recibe el Superadministrador.
+  - **`system` en la API** (`RoleRow`) dice si el rol es fijo (`key` no nula): los tres no se borran
+    (`409 system-role`, § 25.4). Ninguna consulta lee ya la columna `system`.
+  - **El orden de los roles** en todas las listas: Superadministrador, Administrador, los demás fijos y
+    después los del negocio, cada grupo por nombre (02 · E82).
 
 ### 25.4. Lo que pide cada ruta (cambia sobre § 18)
 

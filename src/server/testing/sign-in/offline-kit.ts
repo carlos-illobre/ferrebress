@@ -90,7 +90,7 @@ export async function createOfflineKit() {
     await sql`insert into users.users (id, email, active, created_at)
       values (${id}, ${email}, true, now())`.execute(server.platform.db);
     await sql`insert into users.user_roles (user_id, role_id)
-      select ${id}, id from users.roles where system`.execute(server.platform.db);
+      select ${id}, id from users.roles where key = 'admin'`.execute(server.platform.db);
   };
 
   const newAccount = async () => {

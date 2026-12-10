@@ -45,7 +45,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.18 | El servidor de los atajos elegidos | 3 | E1a.01, E1a.07 | Hecho | medio |
 | E1a.19 | El autor con «vía IA» y «Hecho sin conexión» | 3 | E1a.03, E1a.10, E1a.42 | Hecho | alto |
 | E1a.20 | Lo privado en la captura | 3 | E1a.12 | Hecho | medio |
-| E1a.21 | Los roles fijos y el armado compartido | 4 | E1a.01, E1a.07, E1a.13 | En curso | alto |
+| E1a.21 | Los roles fijos y el armado compartido | 4 | E1a.01, E1a.07, E1a.13 | Hecho | alto |
 | E1a.22 | Los permisos nuevos de las rutas de Usuarios y el filtro por rol | 4 | E1a.13 | Hecho | medio |
 | E1a.23 | «Ver quién hizo qué» sin «Ver costos», y los grupos | 4 | E1a.07, E1a.10, E1a.13 | Hecho | alto |
 | E1a.24 | El servidor de los ajustes de todos | 4 | E1a.14, E1a.42 | Hecho | medio |
@@ -676,6 +676,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   6. Reutiliza: la memoria de permisos y el bloqueo de `src/server/modules/users/roles/` (`lock.ts`),
      `src/server/modules/users/first.ts` (el primer Administrador), la línea del sistema en la auditoría.
+  7. `frame.md` § 5 (las letras `d`, `s` y `o`, con su dueño y su `need`); `users.md` § 25.4 (los fijos no se
+     borran); las descripciones de los roles fijos, en la maqueta `docs/design/mockups/v15/desktop/users/people.js`.
 - **Entrega:** al arrancar, los tres roles fijos existen, buscados por su clave: el Superadministrador
   con todo, el Administrador sin lo `superadmin`, Vendedor con sus siete permisos. Las letras `d`, `s` y
   `o` de la ferretería y `checkRegistries` de lo compartido.

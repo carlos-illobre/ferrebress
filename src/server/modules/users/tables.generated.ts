@@ -21,8 +21,8 @@ export interface UsersRoles {
   created_at: Generated<Timestamp>;
   description: string | null;
   id: string;
+  key: string | null;
   name: string;
-  system: Generated<boolean>;
   version: Generated<number>;
 }
 

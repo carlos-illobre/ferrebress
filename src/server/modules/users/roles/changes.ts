@@ -30,7 +30,10 @@ export type RoleFields = {
 type NewRole = RoleFields & { name: string; permissions: string[]; give?: string[] | undefined };
 
 // Cómo es un rol para la auditoría.
-const shownAs = (role: Pick<Role, 'name' | 'description'>, permissions: readonly string[]) => ({
+export const shownAs = (
+  role: Pick<Role, 'name' | 'description'>,
+  permissions: readonly string[],
+) => ({
   name: role.name,
   description: role.description,
   permissions: [...permissions].sort(),
@@ -39,7 +42,7 @@ type Shown = ReturnType<typeof shownAs>;
 
 // La línea de un rol creado, cambiado o borrado (05 · R2.4, R2.5): el rol con su nombre, y solo lo
 // que cambió, con lo de antes y lo de después.
-function roleRecord(roleId: string, before: Shown | null, after: Shown | null): AuditFields {
+export function roleRecord(roleId: string, before: Shown | null, after: Shown | null): AuditFields {
   const fields = ['name', 'description', 'permissions'] as const;
   const changed = fields.filter(
     (field) => JSON.stringify(before?.[field] ?? null) !== JSON.stringify(after?.[field] ?? null),

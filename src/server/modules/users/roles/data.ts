@@ -3,7 +3,7 @@
 // ya entraron (R1.3).
 import { type Kysely, sql } from 'kysely';
 import type { Administration } from './rules.ts';
-import { type Role, type RolesTables, roleColumns } from './tables.ts';
+import { type Role, type RolesTables, roleColumns, shownOrder } from './tables.ts';
 import { writingHolders, writingPermissions, writingRoleHolders, writingRoles } from './writing.ts';
 
 export type { Role, RolesTables } from './tables.ts';
@@ -14,19 +14,16 @@ type Db = Kysely<RolesTables>;
 function readingRoles(db: Db) {
   return {
     roles: (): Promise<Role[]> =>
-      db
-        .selectFrom('users.roles')
-        .select(roleColumns)
-        .orderBy('system', 'desc')
-        .orderBy(sql`lower(name)`)
-        .execute(),
+      db.selectFrom('users.roles').select(roleColumns).orderBy(shownOrder('users.roles')).execute(),
 
+    // El del Superadministrador, que tiene todo y cuya fila bloquea lo que puede dejar sin quien
+    // administre (§ 19).
     systemRoleId: async (): Promise<string> =>
       (
         await db
           .selectFrom('users.roles')
           .select('id')
-          .where('system', '=', true)
+          .where('key', '=', 'superadmin')
           .executeTakeFirstOrThrow()
       ).id,
 
@@ -98,7 +95,7 @@ function readingPeople(db: Db) {
         changer: { name: string | null; googleName: string | null; email: string } | null;
       }>`select
           coalesce((select json_agg(json_build_object('id', r.id, 'name', r.name)
-              order by r.system desc, lower(r.name))
+              order by ${shownOrder('r')})
             from users.user_roles ur join users.roles r on r.id = ur.role_id
             where ur.user_id = ${userId}), '[]'::json) as roles,
           array(select distinct rp.permission
@@ -130,11 +127,11 @@ function readingPeople(db: Db) {
 }
 
 // Quién administra (R1.3), en una consulta: las personas activas que ya entraron con cada permiso, y
-// si quien hace el cambio tiene cada uno. Con `lock`, antes bloquea la fila del rol del sistema, el
+// si quien hace el cambio tiene cada uno. Con `lock`, antes bloquea la fila del Superadministrador, el
 // bloqueo de todo lo que puede dejar sin quien administre (§ 19).
 async function administration(db: Db, asking: string, lock: boolean): Promise<Administration> {
   const locked = lock
-    ? sql`(select count(*) from (select id from users.roles where system for update) as l)`
+    ? sql`(select count(*) from (select id from users.roles where key = 'superadmin' for update) as l)`
     : sql`0`;
   const row = await sql<{
     managers: number;

@@ -1,6 +1,7 @@
 // Las consultas de las personas a la base, cada una de una escritura o una lectura. Las que dependen de que nadie
 // cambie la fila a la vez llevan la condición en el mismo `where` (diseño de 02, § 5).
 import { type Kysely, sql } from 'kysely';
+import { shownOrder } from './roles/tables.ts';
 import type { User } from './rules.ts';
 import type { DB } from './tables.generated.ts';
 
@@ -87,9 +88,9 @@ function signingIn(db: Db) {
           trx,
         );
         if (inserted.numAffectedRows !== 1n) return false;
-        // El rol del sistema (02 · R7.4), que crea la migración de los roles.
+        // El Superadministrador y el Administrador (users.md § 25.2), que crean las migraciones.
         await sql`insert into users.user_roles (user_id, role_id)
-          select ${id}, id from users.roles where system`.execute(trx);
+          select ${id}, id from users.roles where key in ('superadmin', 'admin')`.execute(trx);
         return true;
       }),
   };
@@ -134,7 +135,7 @@ function insertWithRoles(
       // Los nombres de sus roles, para la auditoría (R6.1).
       .select(
         sql<string[]>`array(select name from users.roles where id = any(${roleIds}::uuid[])
-        order by system desc, lower(name))`.as('roleNames'),
+        order by ${shownOrder('users.roles')})`.as('roleNames'),
       )
       .executeTakeFirst()
   );

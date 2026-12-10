@@ -4,6 +4,7 @@
 // sign-in desde las rutas de Usuarios. En las pruebas de punta a punta, el arranque
 // carga a la primera persona (02, § 7).
 import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
+import { fixedRoles } from '@ferrebress/shared/assembly/roles';
 import type { Kysely } from 'kysely';
 import type { Platform, ServerModule } from '../../platform/modules.ts';
 import { createActive } from './active.ts';
@@ -13,8 +14,10 @@ import { addFirstAdministrator } from './first.ts';
 import { createUsers } from './migrations/001-users.ts';
 import { addPeople } from './migrations/002-people.ts';
 import { addRoles } from './migrations/003-roles.ts';
+import { addRoleKeys } from './migrations/004-role-keys.ts';
 import { createPeople, type People } from './people.ts';
 import { type Access, createAccess } from './roles/access.ts';
+import { bootRoles } from './roles/boot.ts';
 import { createRoleChanges } from './roles/changes.ts';
 import { type RolesTables, rolesData } from './roles/data.ts';
 import { registerRoleRoutes } from './roles/routes.ts';
@@ -56,7 +59,12 @@ export function createUsersModule({ accessCounts }: { accessCounts: AccessCounts
     name: 'users',
     schema: {
       schema: 'users',
-      migrations: { '001-users': createUsers, '002-people': addPeople, '003-roles': addRoles },
+      migrations: {
+        '001-users': createUsers,
+        '002-people': addPeople,
+        '003-roles': addRoles,
+        '004-role-keys': addRoleKeys,
+      },
     },
     async register(given) {
       platform = given;
@@ -64,7 +72,7 @@ export function createUsersModule({ accessCounts }: { accessCounts: AccessCounts
       access = createAccess(given);
       isActive = createActive(given);
       given.permissions.provide(access.permissionsOf);
-      await access.addNewPermissions();
+      await bootRoles(given, { catalog, fixedRoles });
       registerPeopleRoutes(given, people, () => data().findAll(), accessCounts, access);
       // Las personas que ya estaban, para «(hoy: …)» y los filtros de Quién hizo qué (05, § 3).
       given.audit.knowPeople(peopleNow(await data().findAll()));

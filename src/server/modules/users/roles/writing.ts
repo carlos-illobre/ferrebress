@@ -30,14 +30,14 @@ export function writingRoles(db: Db) {
         .returning(roleColumns)
         .executeTakeFirst(),
 
-    // Solo si nadie lo tiene y no es el del sistema (R7.3, R7.4).
+    // Solo si nadie lo tiene y no es fijo (R7.3, R7.4; users.md § 25.4).
     deleteRole: async (id: string, version: number): Promise<boolean> =>
       (
         await db
           .deleteFrom('users.roles')
           .where('id', '=', id)
           .where('version', '=', version)
-          .where('system', '=', false)
+          .where('key', 'is', null)
           .where(({ not, exists, selectFrom }) =>
             not(exists(selectFrom('users.user_roles').select('user_id').where('role_id', '=', id))),
           )
@@ -123,7 +123,7 @@ export function writingRoleHolders(db: Db) {
   };
 }
 
-// Escribir los permisos de cada rol, y los permisos nuevos.
+// Escribir los permisos de cada rol.
 export function writingPermissions(db: Db) {
   return {
     setPermissions: async (roleId: string, permissions: readonly string[]) => {
@@ -132,36 +132,6 @@ export function writingPermissions(db: Db) {
         .insertInto('users.role_permissions')
         .values(permissions.map((permission) => ({ role_id: roleId, permission })))
         .execute();
-    },
-
-    // R7.4: los permisos que el sistema todavía no conocía, anotados y sumados al rol del sistema.
-    addNewPermissions: async (ids: readonly string[]): Promise<string[]> => {
-      const added = (
-        await db
-          .insertInto('users.known_permissions')
-          .values(ids.map((permission) => ({ permission })))
-          .onConflict((oc) => oc.column('permission').doNothing())
-          .returning('permission')
-          .execute()
-      ).map((row) => row.permission);
-      if (added.length > 0)
-        await sql`insert into users.role_permissions (role_id, permission)
-          select roles.id, p from users.roles, unnest(${added}::text[]) as p where roles.system
-          on conflict do nothing`.execute(db);
-      return added;
-    },
-
-    // R7.1: cada rol tiene también lo que incluyen sus permisos, aunque la inclusión sea más nueva
-    // que el rol. Devuelve cuántos sumó.
-    addIncluded: async (pairs: readonly (readonly [string, string])[]): Promise<number> => {
-      const { numAffectedRows } = await sql`
-        insert into users.role_permissions (role_id, permission)
-        select distinct rp.role_id, v."to"
-        from users.role_permissions rp
-        join jsonb_to_recordset(${JSON.stringify(pairs.map(([from, to]) => ({ from, to })))}::jsonb)
-          as v("from" text, "to" text) on v."from" = rp.permission
-        on conflict do nothing`.execute(db);
-      return Number(numAffectedRows ?? 0);
     },
   };
 }

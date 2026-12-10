@@ -339,6 +339,11 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   § 14.5): «Otras N» en la cinta del celular (seis columnas como mucho), las fechas como botones juntos en
   vez de una lista y los textos «Intentos rechazados» y «Borró o sacó algo» (hoy «Rechazos» y «Sacó o
   borró»). Decidir cuáles se hacen: cada uno es un cambio del diseño de 05, con su prueba.
+- [ ] T183 [agente] Los textos que quedaron de cuando había un solo rol fijo (E1a.21): en Quién hizo qué,
+  `role.permissions-added` dice «Le sumó al rol Administrador los permisos nuevos», y ahora los recibe
+  también el Superadministrador; y en Usuarios, `system-role` dice «El Administrador no se borra», y ahora
+  no se borra ninguno de los tres fijos. Los catálogos son de E1a.23 (`src/shared/audit-log/`) y de las
+  pantallas de Usuarios (E1a.30, E1a.34).
 
 ## Separar Zócalo (etapa 2c)
 

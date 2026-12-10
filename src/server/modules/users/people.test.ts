@@ -222,7 +222,7 @@ describe('las personas, desde Usuarios', () => {
     expect(lines.find((line) => line.type === 'user.authorized')).toMatchObject({
       actor: { kind: 'person', userId: adminId },
       targets: [{ kind: 'person', id: expect.any(String), name: expect.any(String) }],
-      data: { roles: ['Administrador'] },
+      data: { roles: ['Superadministrador'] },
     });
     expect(lines.find((line) => line.type === 'user.deactivated')).toMatchObject({
       actor: { kind: 'person', userId: adminId },

@@ -1,7 +1,7 @@
 // Lo que users sabe de los permisos de cada persona (diseño de 02, §§ 16 y 17): los de una persona
 // activa (la unión de sus roles), guardados en memoria hasta que cambian; si una persona tiene más
 // que otra (R7.11); los roles de cada una para las pastillas (R3.1); quiénes tienen un permiso
-// («Sin permiso», R7.7); y, al arrancar, los permisos nuevos que se le suman al Administrador (R7.4).
+// («Sin permiso», R7.7). Lo que cambia los roles al arrancar está en boot.ts.
 import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
 import type { HoldersResponse, RoleSummary } from '@ferrebress/shared/contracts/roles';
 import type { Kysely } from 'kysely';
@@ -43,39 +43,7 @@ export function createAccess(platform: Platform) {
 
     rolesForList: () => rolesForList(data()),
     holders: (permission: string, names: Names) => holdersOf(data(), permission, names),
-
-    addNewPermissions: () => addNewPermissions(platform, memory),
   };
-}
-
-// R7.4: los permisos que el sistema todavía no conocía se le suman al Administrador, en una
-// transacción (§ 16); queda anotado. Los del Superadministrador no (Zócalo 02 · R7.4): los recibe él
-// cuando el arranque lo conozca (users.md § 25.3).
-// Y cada rol recibe lo que incluyen sus permisos, aunque la inclusión sea más nueva (R7.1).
-export const adminPermissionIds = catalog.permissions
-  .filter((one) => !one.superadmin)
-  .map((one) => one.id);
-const inclusions = catalog.permissions.flatMap((one) =>
-  one.includes.map((included) => [one.id, included] as const),
-);
-
-async function addNewPermissions(platform: Platform, memory: { forget: (keys: 'all') => void }) {
-  const [added, included] = await platform.db.transaction().execute(async (trx) => {
-    const data = rolesData(trx as Kysely<RolesTables>);
-    return [
-      await data.addNewPermissions(adminPermissionIds),
-      await data.addIncluded(inclusions),
-    ] as const;
-  });
-  if (included > 0) memory.forget('all');
-  if (added.length === 0) return;
-  memory.forget('all');
-  platform.audit.record({
-    type: 'role.permissions-added',
-    at: platform.clock.now(),
-    actor: { kind: 'system' },
-    data: { permissions: added },
-  });
 }
 
 type Data = ReturnType<typeof rolesData>;

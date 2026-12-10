@@ -1,12 +1,15 @@
 // Los cambios de roles (02 · R7, R1.3, R3.8; diseño de 02, §§ 17, 19 y 23): valen desde el próximo
 // pedido, dar algo pide confirmar, quedan en la auditoría, nadie se saca lo suyo ni deja sin quien
 // administre, y nadie actúa sobre quien tiene más.
+
+import { catalog } from '@ferrebress/shared/assembly/permissions';
+import { fixedRoles } from '@ferrebress/shared/assembly/roles';
 import { parseServerHeader } from '@ferrebress/shared/contracts/header/server-header';
 import { sql } from 'kysely';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createRolesKit, type RolesKit } from '../../../testing/users/roles-kit.ts';
 import { createPeople } from '../people.ts';
-import { createAccess } from './access.ts';
+import { bootRoles } from './boot.ts';
 import { createRoleChanges } from './changes.ts';
 
 describe('los cambios de roles', () => {
@@ -87,6 +90,8 @@ describe('los cambios de roles', () => {
       error: 'self',
       permission: 'roles.manage',
     });
+    // Que administre solo por ese rol: el primero tiene también el Administrador (users.md § 25.2).
+    expect((await kit.setRoles(kit.adminId, [system])).status).toBe(200);
     const { version } = await roleOf(system);
     const removing = { version, permissions: ['users.view', 'users.manage'] };
     expect((await kit.admin.request(`/api/roles/${system}`, removing)).body).toEqual({
@@ -102,9 +107,10 @@ describe('los cambios de roles', () => {
     const roles = await kit2.role('Arma roles', ['roles.manage']);
     const asking = await kit2.person([roles]);
     await kit2.person([system], { signIn: false });
+    const before = (await kit2.row(kit2.adminId)).roleIds;
     const left = await kit2.setRoles(kit2.adminId, [roles], asking.device);
     expect(left.body).toEqual({ error: 'last-administrator' });
-    expect((await kit2.row(kit2.adminId)).roleIds).toEqual([system]);
+    expect((await kit2.row(kit2.adminId)).roleIds).toEqual(before);
     await kit2.server.close();
   });
 
@@ -126,15 +132,14 @@ describe('los cambios de roles', () => {
     expect(renamed.status).toBe(200);
   });
 
-  it('users-E51: un permiso nuevo se le suma solo al Administrador, una vez y con su línea', async () => {
+  it('users-E51: un permiso nuevo se le suma al Superadministrador y al Administrador, no a otro rol, una vez y con su línea', async () => {
     const { db } = kit.server.platform;
     const other = await kit.role('Sin conexión', ['users.view']);
     await sql`delete from users.known_permissions where permission = 'offline.work'`.execute(db);
     await sql`delete from users.role_permissions where permission = 'offline.work'`.execute(db);
     const before = kit.audited('role.permissions-added').length;
-    const access = createAccess(kit.server.platform);
-    await access.addNewPermissions();
-    await access.addNewPermissions();
+    await bootRoles(kit.server.platform, { catalog, fixedRoles });
+    await bootRoles(kit.server.platform, { catalog, fixedRoles });
     expect(
       kit
         .audited('role.permissions-added')
@@ -148,7 +153,7 @@ describe('los cambios de roles', () => {
   it('audit-log-R3.1: un rol con «Ver quién hizo qué» no recibe «Ver costos», tampoco al sumar los permisos nuevos', async () => {
     const auditor = await kit.role('Auditor', ['audit-log.view']);
     expect((await roleOf(auditor)).permissions).toEqual(['audit-log.view', 'users.view']);
-    await createAccess(kit.server.platform).addNewPermissions();
+    await bootRoles(kit.server.platform, { catalog, fixedRoles });
     expect((await roleOf(auditor)).permissions).not.toContain('price-lists.costs');
   });
 
@@ -203,9 +208,10 @@ describe('los cambios de roles', () => {
     await kit3.person([await kit3.systemRole()], { signIn: false });
     const holders = await named.device.request('/api/permissions/roles.manage/holders');
     expect(holders.body.roles).toEqual([
-      { id: await kit3.systemRole(), name: 'Administrador', people: expect.any(Array) },
+      { id: await kit3.systemRole(), name: 'Superadministrador', people: expect.any(Array) },
+      { id: expect.any(String), name: 'Administrador', people: expect.any(Array) },
     ]);
-    expect(holders.body.grantedBy).toEqual(holders.body.roles[0].people);
+    expect(holders.body.grantedBy.sort()).toEqual(holders.body.roles[0].people.sort());
     expect(holders.body.roles[0].people).toContain('Lucía');
     expect(holders.body.roles[0].people).toContain('Sin nombre');
     expect(JSON.stringify(holders.body)).not.toContain('@');

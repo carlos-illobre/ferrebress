@@ -5,7 +5,7 @@ import {
   createSignInServer,
   type SignInServer,
 } from '../../../testing/sign-in/sign-in-server.ts';
-import { adminPermissions } from '../../../testing/users/administrator.ts';
+import { firstAdministratorPermissions } from '../../../testing/users/administrator.ts';
 
 describe('entrar con Google', () => {
   let server: SignInServer;
@@ -31,8 +31,11 @@ describe('entrar con Google', () => {
       person: {
         name: 'Ana Gómez',
         email: 'admin@example.com',
-        roles: [{ id: expect.any(String), name: 'Administrador' }],
-        permissions: adminPermissions,
+        roles: [
+          { id: expect.any(String), name: 'Superadministrador' },
+          { id: expect.any(String), name: 'Administrador' },
+        ],
+        permissions: firstAdministratorPermissions,
         rolesChangedBy: null,
         rolesChangedAt: null,
       },

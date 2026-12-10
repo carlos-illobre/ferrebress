@@ -19,6 +19,7 @@ describe('los permisos que reemplazan a «Usuarios completo» (02 · R9.2; dise�
     const holders = await viewer.device.request('/api/permissions/business-overview.view/holders');
     expect(holders.status).toBe(200);
     expect(holders.body.roles.map((role: { name: string }) => role.name)).toEqual([
+      'Superadministrador',
       'Administrador',
     ]);
   });

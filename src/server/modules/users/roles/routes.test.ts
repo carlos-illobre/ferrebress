@@ -2,7 +2,10 @@
 // crear, cambiar y borrar roles, darlos al autorizar y qué permite cada uno.
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { adminPermissions } from '../../../testing/users/administrator.ts';
+import {
+  adminPermissions,
+  firstAdministratorPermissions,
+} from '../../../testing/users/administrator.ts';
 import { createRolesKit, type RolesKit } from '../../../testing/users/roles-kit.ts';
 
 describe('los roles, desde Usuarios', () => {
@@ -12,19 +15,22 @@ describe('los roles, desde Usuarios', () => {
   });
   afterAll(() => kit.server.close());
 
-  it('users-E34, E53: recién instalado hay un solo rol, Administrador, con todo, y lo tiene el primero', async () => {
+  it('users-E34, E53: recién instalado están los roles fijos, el Administrador con todo lo suyo, y el primero tiene el Superadministrador y el Administrador', async () => {
     const { roles } = (await kit.admin.request('/api/roles')).body;
+    const fixed = (name: string, permissions: string[]) => ({
+      id: expect.any(String),
+      name,
+      description: expect.any(String),
+      system: true,
+      version: 1,
+      permissions,
+    });
     expect(roles).toEqual([
-      {
-        id: expect.any(String),
-        name: 'Administrador',
-        description: expect.any(String),
-        system: true,
-        version: 1,
-        permissions: adminPermissions,
-      },
+      fixed('Superadministrador', firstAdministratorPermissions),
+      fixed('Administrador', adminPermissions),
+      fixed('Vendedor', expect.any(Array)),
     ]);
-    expect((await kit.row(kit.adminId)).roleIds).toEqual([roles[0].id]);
+    expect((await kit.row(kit.adminId)).roleIds.sort()).toEqual([roles[0].id, roles[1].id].sort());
     expect(kit.audited('role.permissions-added')).toHaveLength(1);
   });
 

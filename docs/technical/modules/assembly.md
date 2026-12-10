@@ -106,7 +106,9 @@ registra en los que existen antes que él o en los de la plataforma.
 
 ## 4. El control al arrancar
 
-Una sola función por lado, `checkRegistries(...)`, que corre en el arranque y en una prueba:
+Una sola función por lado, `checkRegistries(...)`, que corre en el arranque y en una prueba. La de lo
+compartido (`src/shared/assembly/check.ts`) recibe `{ catalog, fixedRoles, headerFields }` y falla con un
+error que nombra el registro y el módulo; la de cada lado le suma lo suyo:
 
 - **Permisos:** lo de ADR-027 (identificadores repetidos, inclusiones que no existen, ciclos, un
   permiso sin `superadmin` que incluye uno con `superadmin`), y que todo `need` de cualquier registro
