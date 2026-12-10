@@ -10,7 +10,7 @@ reglas son los mismos que en Zócalo.
 
 ## 1. El menú (punto «El menú» y «Los números del menú»)
 
-- **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra. En el celular el menú de abajo tiene cinco partes, como piden las guías de los teléfonos: Caja va como pestaña de Vender, fija al lado de la pestaña Vender (Vender · Caja · Ventas del día · Presupuestos · Pedidos de clientes), y Cierres está dentro de Caja. Caja no va nunca a «Más» (Zócalo 00 · R1.11), aunque no entren las demás pestañas: es la que más se usa después de vender.
+- **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra. En el celular el menú de abajo tiene cinco partes, como piden las guías de los teléfonos: Caja va como pestaña de Vender, fija al lado de la pestaña Vender (Vender · Caja · Ventas del día · Presupuestos · Pedidos de clientes), y Cierres está dentro de Caja. Caja no va nunca a «Más» (Zócalo 00 · R1.11), aunque no entren las demás pestañas: es la que más se usa después de vender. Quien puede abrir Caja y no Vender ve en el celular Caja como parte del menú de abajo, en el lugar de Vender: así no pasa de cinco partes y no pierde la pantalla que más usa.
   En la computadora va a la izquierda; en el celular, abajo. Dónde va el menú no es una regla que
   limite al director de arte: es la elección de hoy.
 
@@ -136,6 +136,10 @@ reglas son los mismos que en Zócalo.
   **cuando** se abre Negocio, **entonces** cada cajón muestra su nombre y su número de lo que hay para
   mirar, en el orden de R1.2, y se pasa de uno a otro tocándolo; con «Atajos de teclado», también
   con ← y →, como entre pestañas.
+
+- **E133** **Dado** una persona que puede abrir Caja y no Vender, **cuando** abre la aplicación en el
+  celular, **entonces** el menú de abajo empieza con Caja, en el lugar de Vender, con sus pestañas, y
+  no tiene Vender.
 
 ### El ojo
 

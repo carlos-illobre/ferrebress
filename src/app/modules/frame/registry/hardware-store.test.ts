@@ -83,6 +83,18 @@ describe('el menú de la ferretería (00 · R1 y R12)', () => {
     }
   });
 
+  it('00 · E133: quien puede abrir Caja y no Vender ve en el celular Caja en el lugar de Vender', () => {
+    const sellNeedsPermission = hardwareStoreParts.map((part) =>
+      part.id === 'sell'
+        ? { ...part, tabs: part.tabs.map((one) => ({ ...one, need: 'sales.sell' })) }
+        : part,
+    );
+    provideMenu(sellNeedsPermission, genericMore);
+    const phone = phoneParts(menuFor(registeredMenu(), withPermissions()).parts);
+    expect(names(phone)).toEqual(['Caja', 'Catálogo', 'Depósito', 'Negocio']);
+    expect(names(phone[0]?.tabs ?? [])).toEqual(['Caja', 'Cierres']);
+  });
+
   it('00 · E63: Negocio en cajones: cada uno con su nombre y su número, en el orden de R1.2', () => {
     const business = tabsOf(menuOf(withEverything), 'business');
     expect(business.map((one) => [one.name.short, one.count?.field ?? null])).toEqual([

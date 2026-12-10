@@ -151,7 +151,8 @@ describe('el registro del menú y qué ve cada persona (Zócalo 00 · R1)', () =
     expect(ids(roomy.more)).toEqual(['queue']);
   });
 
-  it('Zócalo 00 · E61: si quien la fija no se ve, la fija sigue siendo una parte en el celular', () => {
+  // Lo que pasa en la ferretería lo dice 00 · E133 (hardware-store.test.ts).
+  it('si la parte de al lado no se ve, la fijada sigue siendo una parte en el celular', () => {
     const lonely = [
       part('front', 'Atender', [tab('front', 'Atender', { need: 'front.use' })]),
       parts[2] as (typeof parts)[number],

@@ -26,7 +26,7 @@ de la 1.5 y se dibuja en `views/v15/frame/` ([ADR-026](../adr/ADR-026-view-v15.m
 
 | Reglas | Escenarios | Dónde |
 |---|---|---|
-| 00 · R1.1, R1.2; Zócalo 00 · R1.1 a R1.8, R1.11, R12.2 | 00 · E01, E01b, E57, E61, E63, E91, E92; Zócalo 00 · E01, E01b, E01d, E02, E02b, E03, E03b, E04, E57, E58, E61, E63, E91 | § 7.1, § 7.2 |
+| 00 · R1.1, R1.2; Zócalo 00 · R1.1 a R1.8, R1.11, R12.2 | 00 · E01, E01b, E57, E61, E63, E91, E92, E133; Zócalo 00 · E01, E01b, E01d, E02, E02b, E03, E03b, E04, E57, E58, E61, E63, E91 | § 7.1, § 7.2 |
 | 00 · R1.9; Zócalo 00 · R1.9, R4.3 | 00 · E01c, E59; Zócalo 00 · E01c, E59 | § 5, § 7.3 |
 | 00 · R1.12; Zócalo 00 · R1.12 | 00 · E60; Zócalo 00 · E60 | § 7.6 (la pieza); la pantalla la prueba su dueño (§ 11) |
 | 00 · R1.13; Zócalo 00 · R1.13 a R1.16 | 00 · E128 a E131; Zócalo 00 · E99 a E101, E103, E104 | § 7.4 |
@@ -192,8 +192,8 @@ tira del celular: se abren desde su pantalla, que es de su dueño (G6). La regla
   permiso de los `need`, también dentro de `all` y `any`. Lo llama con el catálogo el armado (E1a.35).
 - **La primera opción y Configuración:** Configuración (`deviceSettings`) es solo el último recurso, si
   ni ella tiene dirección; si la tiene, ya la encuentra la búsqueda en Más.
-- **La fija sin su parte:** si la persona no ve la parte que nombra `pinnedBeside`, la fijada sigue
-  siendo una parte en el celular, así no se pierde.
+- **La fija sin su parte** (00 · R1.1, E133): si la persona no ve la parte que nombra `pinnedBeside`, la
+  fijada sigue siendo una parte en el celular, en el lugar de esa (Caja en el de Vender), así no se pierde.
 - **`fitTabs(tabs, { widths, room }, open?)`** recibe las pestañas (las de `phoneParts` llevan `pinned`)
   y lo que mide `useFit`: un ancho por pestaña y, al final, el de «Más», que la tira dibuja siempre
   para medirlo. Devuelve `{ shown, more, openInMore }`: las que se ven, las de «Más» y la abierta si
