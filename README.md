@@ -27,9 +27,3 @@ sin conexión, los avisos, la IA y los procesos). Sus reglas están allá; acá,
 | `src/shared/` | Lo que usan el servidor y la aplicación: precios, dinero, contratos de la API |
 | `src/server/` | El servidor: un proceso, un módulo por capítulo |
 | `src/app/` | La aplicación, una sola para el celular y la computadora |
-
-## De dónde viene
-
-Ferrebress se construye desde cero, tomando lo que sirve de un proyecto anterior. Mientras dure
-la migración, cómo se usa ese proyecto está en la
-[guía de migración](docs/project/migration-from-ferre.md).

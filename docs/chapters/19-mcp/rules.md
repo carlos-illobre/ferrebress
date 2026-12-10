@@ -5,7 +5,7 @@ datos no salen nunca, qué no hace nunca y qué textos son de afuera. Conectar, 
 el interruptor, los límites y la seguridad son de Zócalo ([capítulo 11 de
 Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/11-mcp/rules.md)). Los números de las reglas son los mismos que en Zócalo.
 
-**Estado:** reglas aprobadas; falta su maqueta 1.5 (etapa 2).
+**Estado:** reglas y maqueta 1.5 aprobadas.
 
 ## 4. Lo que la IA puede leer (punto «Las funciones para una IA conectada»)
 

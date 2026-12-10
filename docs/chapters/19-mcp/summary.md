@@ -3,7 +3,7 @@
 Lo que Ferrebress pone en «Conectar una IA» de Zócalo (Zócalo 11). Reglas completas en
 [rules.md](rules.md).
 
-**Estado:** reglas aprobadas; falta su maqueta 1.5 (etapa 2).
+**Estado:** reglas y maqueta 1.5 aprobadas.
 
 **Entrega:** con la extensión «Conectar una IA» de Zócalo.
 

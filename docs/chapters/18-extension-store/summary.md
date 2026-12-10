@@ -2,7 +2,7 @@
 
 Lo que Ferrebress pone en la tienda de Zócalo (Zócalo 07). Reglas completas en [rules.md](rules.md).
 
-**Estado:** reglas aprobadas; falta su maqueta 1.5 (etapa 2).
+**Estado:** reglas y maqueta 1.5 aprobadas.
 
 **Entrega:** núcleo.
 

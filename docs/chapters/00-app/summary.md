@@ -27,4 +27,4 @@ completas en [rules.md](rules.md).
 
 ## Lo que falta decidir
 
-- Nada. Más adelante: importes en dólares para algunos productos (tarea T108).
+- Nada.

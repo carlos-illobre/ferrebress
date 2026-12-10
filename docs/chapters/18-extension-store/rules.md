@@ -5,7 +5,7 @@ considera en curso y el nombre de las «Para toda la ferretería». La tienda es
 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/07-extension-store/rules.md)). Los números de las reglas son los mismos que
 en Zócalo.
 
-**Estado:** reglas aprobadas; falta su maqueta 1.5 (etapa 2).
+**Estado:** reglas y maqueta 1.5 aprobadas.
 
 ## 1. La tienda y el permiso
 

@@ -10,7 +10,7 @@ de GitHub no se usan.
 | Etapa | Qué abarca | Estado |
 |---|---|---|
 | 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás. Además, la tienda de extensiones (18), conectar una IA (19) y las versiones simplificadas de Usuarios (02), Configuración (04), Administración (06) y «Cómo va el negocio» (14) para el núcleo («El núcleo y las extensiones», abajo) | Aprobado |
-| 2. Diseño gráfico | Las versiones de todas las pantallas, también la entrada; la maqueta final. Pendientes: las pantallas de la tienda de extensiones (18), de conectar una IA (19) y lo que cambia en las versiones simplificadas de 02, 04, 06 y 14 | Versiones aprobadas: Carlos eligió la 1.5, con el logo actual. Las otras (1, 2 y 3) y las propuestas de logo quedan en `docs/design/mockups/` como consulta. La maqueta final es la 1.5, en su carpeta (`docs/design/mockups/v15/`). En curso: 2b, su revisión pantalla por pantalla contra las reglas, corregida ahí mismo y anotada en su `changes.md` |
+| 2. Diseño gráfico | Las versiones de todas las pantallas, también la entrada; la maqueta final. | Versiones aprobadas: Carlos eligió la 1.5, con el logo actual. Las otras (1, 2 y 3) y las propuestas de logo quedan en `docs/design/mockups/` como consulta. La maqueta final es la 1.5, en su carpeta (`docs/design/mockups/v15/`). En curso: 2b, su revisión pantalla por pantalla contra las reglas, corregida ahí mismo y anotada en su `changes.md` |
 | 2c. Separar Zócalo | Lo genérico pasa a Zócalo, la plataforma (ADR-025): sus capítulos, reescritos sin palabras de ferretería, el lenguaje visual y las piezas de pantalla; Ferrebress queda con lo suyo. Va antes de seguir programando. Las tareas, en «Separar Zócalo», abajo | En curso: la documentación, hecha (T146); falta el kit visual y las maquetas genéricas (T147), los diseños técnicos (T148), el código (T149) y publicar el paquete (T150) |
 | 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas. Los diseños de los módulos ya hechos pasan de las maquetas viejas a la 1.5 | Pendiente |
 | 4. Construcción | Las entregas, en el orden que fije Carlos. La primera es el núcleo, con la tienda de extensiones; después, las extensiones. La interfaz nueva de lo que ya está hecho | Pendiente |
@@ -50,8 +50,8 @@ El mismo nombre se usa en el capítulo (`docs/chapters/NN-<module>/`), en el dis
 | 15 | `offline` | En dos etapas. **a. Entrar sin conexión** con la huella del celular (T109). **b. Trabajar sin conexión** al atender clientes y proveedores: lo hecho se guarda en el dispositivo, cifrado, y al volver la conexión el servidor lo revisa; lo que pasa se aplica y lo que no, va a anomalías (T110) | La etapa a, ahora, por pedido de Carlos; la b, desde el módulo 10 todo se programa para poder sumarla sin rehacer nada | a: 01; b: 10, 11 | a: hecha, con su manual en el capítulo «Entrar»; b: libre |
 | 16 | `stock-counts` | Contar por sector | | 09 | Libre |
 | 17 | `processes` | Los procesos del negocio, dibujados | Muy importante, pero puede ir al final | 02b | Libre |
-| 18 | `extension-store` | La tienda de extensiones: ver las extensiones, instalarlas y desinstalarlas en esta ferretería; cada una preparada para tener un precio, hoy todas gratis | Es del núcleo: sin ella no se suma ninguna extensión | 02b, 06a | Libre: reglas aprobadas; falta su maqueta (etapa 2) |
-| 19 | `mcp` | Conectar una IA: una IA de afuera se conecta a Ferrebress por MCP y usa sus funciones como la persona que la conectó, primero solo para leer | Se analiza y se diseña ahora; se construye después del núcleo, como extensión | 18, 02b, 05 | Libre: reglas aprobadas; falta su maqueta (etapa 2) |
+| 18 | `extension-store` | La tienda de extensiones: ver las extensiones, instalarlas y desinstalarlas en esta ferretería; cada una preparada para tener un precio, hoy todas gratis | Es del núcleo: sin ella no se suma ninguna extensión | 02b, 06a | Libre: reglas y maqueta 1.5 aprobadas |
+| 19 | `mcp` | Conectar una IA: una IA de afuera se conecta a Ferrebress por MCP y usa sus funciones como la persona que la conectó, primero solo para leer | Se analiza y se diseña ahora; se construye después del núcleo, como extensión | 18, 02b, 05 | Libre: reglas y maqueta 1.5 aprobadas |
 
 **Los capítulos de 00 a 06, 12, 15, 17, 18 y 19 están en Zócalo** (en Zócalo, 00 a 06, 09, 08, 12, 07 y
 11; la IA de 06, 08 y 18, en su capítulo 10); Ferrebress guarda de cada uno, con su número, lo que pone
@@ -129,7 +129,7 @@ paralelo»).
   de su diseño técnico, que Carlos aprueba antes.
 - [x] T004 [carlos] Habilitar GitHub Pages en el repositorio (Settings → Pages → Source: «GitHub
   Actions»), para que se publique el visor de maquetas.
-- [ ] T006 [agente] Cuando el último capítulo tenga sus reglas aprobadas, borrar la guía de
+- [x] T006 [agente] Cuando el último capítulo tenga sus reglas aprobadas, borrar la guía de
   migración y toda mención del proyecto anterior (`CLAUDE.md`, `README.md`, la constitución, el
   índice de capítulos, el roadmap y `docs/design/README.md`).
 - [x] T112 [agente] Limpieza para poder extraer lo no funcional a una librería algún día (sin
@@ -287,25 +287,24 @@ No se construyen ahora; el diseño no les cierra la puerta.
   ofrezcan: la huella (hoy ES256), la llave que prueba el dispositivo (hoy ECDSA P-256) y el
   certificado de la conexión directa. Hoy no se puede: lo deciden los celulares y los navegadores; el
   acuerdo de claves de HTTPS ya resiste con T144.
-- [ ] T100 [carlos] Factura electrónica de ARCA.
+- [x] T100 [carlos] Factura electrónica de ARCA. Hecho: analizada en Vender (10, la facturación).
 - [ ] T101 [carlos] Venta online, con devoluciones. Fuera de esta versión.
-- [ ] T102 [carlos] Licencias para otras ferreterías, cada una con su instalación. Fuera de esta
-  versión; se cuida que nada lo impida. El modelo de licencias se decide en la sesión del portafolio.
-- [ ] T103 [carlos] Buscar un producto sacándole una foto. Entra en esta versión (capítulo 07).
-- [ ] T104 [carlos] Devoluciones con reintegro o saldo a favor.
-- [ ] T105 [carlos] Productos propios y combos armados por la ferretería, con su código y su
-  precio, cuando haya datos de producción.
+- [x] T102 [carlos] Licencias para otras ferreterías, cada una con su instalación. Hecho: analizada: una instalación por ferretería y la tienda de extensiones (ADR-024, capítulo 18).
+- [x] T103 [carlos] Buscar un producto sacándole una foto. Hecho: analizada en Catálogo (07), como parte de «Duplicados e historia».
+- [x] T104 [carlos] Devoluciones con reintegro o saldo a favor. Hecho: analizada en Vender (10, después de la venta).
+- [x] T105 [carlos] Productos propios y combos armados por la ferretería, con su código y su
+  precio, cuando haya datos de producción. Hecho: analizada en Listas (08) y Vender (10), como la extensión «Productos propios y combos».
 - [ ] T106 [carlos] Análisis de los datos guardados (rotación, combos), con una herramienta de
   análisis que lea la auditoría (ADR-004). Fuera de esta versión.
-- [ ] T108 [carlos] Productos que se venden en dólares: cómo se muestran y se cobran los importes
-  en otra moneda.
+- [x] T108 [carlos] Productos que se venden en dólares: cómo se muestran y se cobran los importes
+  en otra moneda. Hecho: analizada en Listas (08), Vender (10) y Administración (06), como la extensión «Productos en dólares».
 - [x] T109 [agente] Módulo 15, etapa a (Entrar sin conexión): entrar sin conexión con la huella del
   celular, verificada en el dispositivo con la llave pública guardada; la firma viaja con lo que se
   manda como prueba y el servidor la verifica al volver la conexión. Solo la cuenta vinculada a ese
   celular, solo si en el último contacto el servidor dijo que estaba activa, y como mucho 24 horas
   desde ese contacto. La opción la prende cada persona en su celular, si un Administrador le dio
   permiso.
-- [ ] T110 [agente] Módulo 15, etapa b (Trabajar sin conexión), lo que ya decidió Carlos: el sistema
+- [x] T110 [agente] Módulo 15, etapa b (Trabajar sin conexión), lo que ya decidió Carlos: el sistema
   no frena, revisa. Al volver la conexión el servidor revisa todo: lo que pasa se aplica tal cual,
   con los precios que puso quien vendió (la última palabra la tiene el vendedor, no la aplicación),
   y lo que no pasa va a anomalías para un Administrador. Rechazar una anomalía ajusta el stock o
@@ -321,7 +320,7 @@ No se construyen ahora; el diseño no les cierra la puerta.
   para buscar en lo bajado. Zustand queda descartado: es estado en memoria, como
   `platform/store.ts`; su `persist` guarda todo el estado como un solo JSON en cada cambio, sin
   índices ni cifrado, rompe lo que no es JSON (la llave de prueba, los bytes cifrados), no es una
-  cola y con Preact necesita la capa de compatibilidad de React.
+  cola y con Preact necesita la capa de compatibilidad de React. Hecho: analizada en Sin conexión (15 y Zócalo 08).
 - [ ] T113 [agente] Quién está en línea, en vivo: un punto de color junto a las iniciales de cada
   persona, en la lista y en la tarjeta de Usuarios, en el celular y en la computadora, que cambia
   solo cuando la persona abre o deja la aplicación (el servidor sabe quién la tiene abierta). Fuera

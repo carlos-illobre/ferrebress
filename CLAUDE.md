@@ -40,10 +40,6 @@ secundario.**
 - **Las pantallas se especifican por su funcionalidad** en `screens.md`, y la vista está separada de
   toda la lógica: así la maqueta elegida se pone sin tocar las reglas ni el servidor. La entrada (01)
   se rehace como las demás, y es la excepción al minimalismo: la puerta que vende la aplicación.
-- **El proyecto anterior (`ferre`) se usa solo para leer** y se deja de usar cuando el último
-  capítulo tenga sus reglas aprobadas (T006): la documentación no
-  lo nombra, salvo la [guía de migración](docs/project/migration-from-ferre.md), que dice cómo
-  usarla. Todo lo de ahí se puede cuestionar y mejorar, y lo que se toma se confirma con Carlos.
 - **El orden de autoridad:** reglas, maquetas, diseño técnico, pruebas y código. Las pruebas se
   escriben antes que el código y no se cambian para que el código pase.
 - **Las pruebas de punta a punta se justifican antes de escribirlas:** antes de crear una, se le

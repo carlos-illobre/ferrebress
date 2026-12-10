@@ -42,7 +42,7 @@ Todo lo demás de `mockups/` es consulta: no se modifica y no vale para programa
 - **Las carpetas por pantalla** (`sign-in*/`, `app-frame/`, `app-notices/`, `users-*/`,
   `device-*/`, `administration-settings/` y las demás): las maquetas aprobadas antes de la 1.5, con
   las variantes del director de arte (`variant-<n>-<idea>/`), sus notas (`art-director-notes.md`),
-  las finales del maquetador (`final/`, con su `changes.md`) y las `v2/` del proyecto anterior. El
+  las finales del maquetador (`final/`, con su `changes.md`) y unas `v2/` más viejas. El
   código que ya existe se hizo sobre ellas, y su diseño técnico las nombra; los pedidos de Carlos
   sobre ellas están en el `screens.md` de cada capítulo. De esos pedidos, los de funcionamiento
   (qué hay en la pantalla, dónde va y cómo se usa) siguen valiendo para la 1.5; los de aspecto
