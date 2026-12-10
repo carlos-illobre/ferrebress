@@ -2,7 +2,7 @@
 // tecnología: cada acción con forma de identificador, cada tecla escrita como la deja `normalizeCombo`
 // y fuera de las reservadas (la misma lista que usa la aplicación), y ninguna acción dos veces. Que dos
 // acciones de una pantalla compartan tecla no se controla acá: depende del mapa de la versión.
-import { normalizeCombo, reservedKind } from '@ferrebress/keyboard';
+import { normalizeCombo, reservedKind } from '@ferrebress/keyboard/combos';
 import { permissionsHash } from '@ferrebress/shared/contracts/can';
 import type { ShortcutChoice } from '@ferrebress/shared/contracts/keyboard-shortcuts';
 
@@ -21,6 +21,11 @@ export function invalidRow(choices: readonly ShortcutChoice[]): number | undefin
   });
   return index === -1 ? undefined : index;
 }
+
+// El orden en que se contestan, letra por letra: se ordena acá y no en la base, porque la base ordena
+// con el idioma de su intercalación y `GET` y `PUT` tienen que dar el mismo.
+export const byCommand = (choices: readonly ShortcutChoice[]): ShortcutChoice[] =>
+  choices.toSorted((a, b) => (a.command < b.command ? -1 : 1));
 
 // La huella de lo elegido para el campo `k`: el FNV-1a de las filas ordenadas, como la de los permisos.
 export const choicesHash = (choices: readonly ShortcutChoice[]): string =>

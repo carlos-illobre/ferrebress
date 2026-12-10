@@ -12,7 +12,7 @@ import { fail } from '../../platform/http.ts';
 import type { Platform } from '../../platform/modules.ts';
 import { sessionOf } from '../../platform/session.ts';
 import type { ChoicesData } from './data.ts';
-import { invalidRow } from './rules.ts';
+import { byCommand, invalidRow } from './rules.ts';
 import { keyboardShortcutsSettings } from './settings.ts';
 
 export type ChoicesHashes = {
@@ -36,7 +36,7 @@ export function registerRoutes(platform: Platform, data: ChoicesData, hashes: Ch
     c.json<MyShortcuts>({ hash: hashes.of(sessionOf(c).userId), choices });
 
   http.get('/api/me/shortcuts', sessions.require, allowed, async (c) =>
-    reply(c, await data.of(sessionOf(c).userId)),
+    reply(c, byCommand(await data.of(sessionOf(c).userId))),
   );
 
   http.put('/api/me/shortcuts', sessions.require, allowed, limited, body.step, async (c) => {
@@ -46,9 +46,6 @@ export function registerRoutes(platform: Platform, data: ChoicesData, hashes: Ch
     const { userId } = sessionOf(c);
     await data.replace(userId, choices, clock.now());
     hashes.set(userId, choices);
-    return reply(
-      c,
-      choices.toSorted((a, b) => (a.command < b.command ? -1 : 1)),
-    );
+    return reply(c, byCommand(choices));
   });
 }

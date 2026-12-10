@@ -7,6 +7,7 @@ const topics: Record<string, string> = {
   'sign-in': ' para entrar',
   users: ' en Usuarios',
   'audit-log': ' en Quién hizo qué',
+  'keyboard-shortcuts': ' en los atajos de teclado',
 };
 
 export const platformTypes = {

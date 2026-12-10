@@ -12,14 +12,9 @@ const table = 'keyboard_shortcuts.choices';
 
 export function choicesData(db: Db) {
   return {
-    // Los de una persona, por acción: una consulta.
+    // Los de una persona: una consulta. Los ordena quien contesta (`byCommand`).
     of: (userId: string): Promise<ShortcutChoice[]> =>
-      db
-        .selectFrom(table)
-        .select(['command', 'combo'])
-        .where('user_id', '=', userId)
-        .orderBy('command')
-        .execute(),
+      db.selectFrom(table).select(['command', 'combo']).where('user_id', '=', userId).execute(),
 
     // Los de todas las personas, por persona.
     async all(): Promise<Map<string, ShortcutChoice[]>> {

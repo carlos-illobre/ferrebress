@@ -160,6 +160,9 @@ describe('el catálogo de Quién hizo qué', () => {
     expect(says('request.throttled', { data: { topic: 'sign-in' } })).toBe(
       'Llegó al límite de intentos para entrar',
     );
+    expect(says('request.throttled', { data: { topic: 'keyboard-shortcuts' } })).toBe(
+      'Llegó al límite de intentos en los atajos de teclado',
+    );
     expect(says('request.throttled')).toBe('Llegó al límite de intentos');
     expect(says('request.rejected')).toBe('Se rechazó un pedido que no venía de la aplicación');
     expect(says('permission.denied', { data: { permission: 'roles.manage' } })).toBe(

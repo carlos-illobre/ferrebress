@@ -237,8 +237,9 @@ R1.14) y la medida de la tira (sale del ancho de cada dispositivo, 03 · R6.2).
   `onField(field)` guarda el número; la pestaña lo muestra si es mayor que cero; la parte suma las de
   sus pestañas visibles con `toPart` (Más: solo las anomalías, E59). Una pestaña que la persona no ve
   no suma: el servidor no le manda el campo, y el marco no lo suma aunque llegue.
-- Sin el campo en la respuesta, el número queda como estaba; un campo vacío o `0` lo saca. Llegan con
-  los pedidos que ya se hacen (R4.3): ningún temporizador.
+- Una respuesta sin la cabecera (sin conexión, un error) deja el número como estaba. Con la cabecera,
+  un campo que falta (el servidor no manda un campo en 0), vacío, en `0` o que no es un entero lo saca.
+  Llegan con los pedidos que ya se hacen (R4.3): ningún temporizador.
 
 **Lo que el código precisó** (E1a.15):
 

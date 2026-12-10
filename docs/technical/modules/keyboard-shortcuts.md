@@ -91,10 +91,12 @@ Las dos rutas actúan siempre sobre la persona de la sesión: no reciben un iden
   que ya tiene el servidor, en el `PUT`: 60 por minuto.
 - **El reemplazo es una sola sentencia** (`data.ts`): borra las filas que no están en la lista y pone
   al día las demás (`insert … on conflict do update`), atómica sin abrir una transacción; una fila que
-  no cambió conserva su `updated_at`. La respuesta de los dos lleva las filas ordenadas por acción.
+  no cambió conserva su `updated_at`. La respuesta de los dos lleva las filas ordenadas por acción, letra
+  por letra (`byCommand` de `rules.ts`, en JavaScript: la base ordenaría con el idioma de su intercalación).
 - **La forma** (el cuerpo, los topes y la respuesta) está en `src/shared/contracts/keyboard-shortcuts.ts`,
   que usan el servidor y la aplicación. El servidor importa `reservedKind` y `normalizeCombo` de
-  `packages/keyboard`, así que su imagen lleva ese paquete.
+  `@ferrebress/keyboard/combos`, la entrada del paquete sin la navegación ni el motor de los atajos (lo
+  controla `pnpm imports`), así que su imagen lleva ese paquete.
 
 **La cabecera:** el campo `k` (`need: 'keyboard-shortcuts.use'`) lleva la huella de lo elegido
 (FNV-1a de las filas ordenadas, como `p`). Cuando cambia, la aplicación pide `GET /api/me/shortcuts`

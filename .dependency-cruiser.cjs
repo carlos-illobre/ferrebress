@@ -29,6 +29,20 @@ module.exports = {
       to: { path: '^src/' },
     },
     {
+      // Del teclado, el servidor usa solo escribir y controlar una tecla (`combos.ts`): no carga la
+      // navegación ni el motor de los atajos, que son del navegador.
+      name: 'el-servidor-usa-solo-las-teclas',
+      severity: 'error',
+      from: { path: '^src/server/' },
+      to: {
+        path: ['^@ferrebress/keyboard', 'packages/keyboard/src/'],
+        pathNot: [
+          '^@ferrebress/keyboard/combos$',
+          'packages/keyboard/src/(combos|shortcuts/combo|shortcuts/reserved)\\.ts$',
+        ],
+      },
+    },
+    {
       name: 'platform-sin-negocio',
       severity: 'error',
       from: { path: '^src/(server|app)/platform/' },

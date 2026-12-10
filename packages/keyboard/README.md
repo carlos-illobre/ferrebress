@@ -16,5 +16,8 @@ El teclado de una aplicación web, en dos capas independientes (ADR-019 y ADR-02
   tiene, o si no el de `app`. Una pantalla con `{ arrows: 'screen' }` se queda con las flechas. Los
   atajos escuchan antes que la navegación, y una tecla que usó un atajo ya no navega.
 
+Un servidor que controla las teclas que elige cada persona importa `@ferrebress/keyboard/combos`
+(`normalizeCombo` y `reservedKind`), sin la navegación ni el motor de los atajos.
+
 No sabe nada del negocio ni de la aplicación que lo usa: todo lo que necesita se lo pasan al
 prenderlo.

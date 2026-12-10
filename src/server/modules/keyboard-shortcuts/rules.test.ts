@@ -1,6 +1,6 @@
 // Lo que controla el servidor de cada atajo elegido (diseño de keyboard-shortcuts, § 3), sin base.
 import { describe, expect, it } from 'vitest';
-import { choicesHash, invalidRow } from './rules.ts';
+import { byCommand, choicesHash, invalidRow } from './rules.ts';
 
 const ok = { command: 'catalog-products.save', combo: 'Alt+Y' };
 
@@ -42,5 +42,10 @@ describe('las reglas de los atajos elegidos', () => {
     expect(choicesHash([ok, none])).not.toBe(choicesHash([ok, { ...none, combo: 'Alt+M' }]));
     expect(choicesHash([ok])).not.toBe(choicesHash([]));
     expect(choicesHash([])).toMatch(/^[0-9a-f]{8}$/);
+  });
+
+  it('ordena por la acción letra por letra, sin el idioma de la base: GET y PUT dan el mismo orden', () => {
+    const choices = ['a.b', 'a-b.c', 'A.b', 'a_b.c'].map((command) => ({ command, combo: null }));
+    expect(byCommand(choices).map((one) => one.command)).toEqual(['A.b', 'a-b.c', 'a.b', 'a_b.c']);
   });
 });
