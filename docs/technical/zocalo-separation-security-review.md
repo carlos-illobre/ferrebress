@@ -321,7 +321,7 @@ costo.
 ### 11. Bajo: la marca sin validar
 
 **Qué vi.** Diseño, 2.3 (línea 120): `name` arma la cabecera (`X-${name}`) y el `rpName`; `id`, las
-claves del dispositivo. Hoy es una constante (`src/shared/contracts/server-header.ts:4` y `:72`).
+claves del dispositivo. Hoy es una constante (`src/shared/contracts/header/server-header.ts:4` y `:72`).
 
 **El ataque.** Una aplicación con `name: 'Ferre Bress'` o `'Zócalo'` arma un nombre de cabecera
 inválido: Node corta al escribir la respuesta y **todas** las respuestas de la API fallan (el servidor

@@ -4,7 +4,7 @@
 // mientras se usa, la entrada aparece encima de lo que había, sin perderlo (R3.4). Atiende también la
 // dirección del QR (/link#<código>), la cámara de «Escanear» y el manual, que va encima de todo.
 
-import type { Environment } from '@ferrebress/shared/contracts/server-header';
+import type { Environment } from '@ferrebress/shared/contracts/header/server-header';
 import type { StartResponse } from '@ferrebress/shared/contracts/sign-in';
 import {
   businessTimeZone,

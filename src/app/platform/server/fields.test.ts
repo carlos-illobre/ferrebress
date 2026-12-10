@@ -6,7 +6,7 @@ import { createMirror } from '../mirror/registry.ts';
 import { api, decorate, guardWrites } from './api.ts';
 import { forgetFields, onField } from './fields.ts';
 
-const header = (extra = '') => ({ 'X-Ferrebress': `v=app-test; t=1; e=testing${extra}` });
+const header = (extra = '') => ({ 'X-Ferrebress': `v=app-test; e=testing${extra}` });
 const answerWith = (extra: string) => {
   const fetch = vi.fn(async () => new Response('{}', { headers: header(extra) }));
   vi.stubGlobal('fetch', fetch);

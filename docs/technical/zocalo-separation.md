@@ -261,7 +261,7 @@ puntos del código», antes de usarlos:
 | `shared/contracts/administration.ts` | Los ajustes de precios, listas y fotos | Los ajustes para todos |
 | `shared/audit-log/administration.ts` | `money/money.ts`, la tabla `shown` de cada ajuste, «precios» | Los ajustes para todos (`audit`, `confirm.counted`) |
 | `shared/contracts/errors.ts` | Los códigos del catálogo y `confirm-prices` | Los códigos de error; `confirm.code` |
-| `shared/contracts/server-header.ts` | `contractVersion`, que subió por el redondeo | El número del contrato |
+| `shared/contracts/header/server-header.ts` | `contractVersion`, que subió por el redondeo | El número del contrato |
 | `shared/audit-log/index.ts` | `products`, `price-lists` | Los tipos de Quién hizo qué |
 | `app/main.ts` | `watchUploads` | Al arrancar |
 | `app/modules/administration/{panel-lines,logic}.ts` | `money`, `pricing` | Las pantallas que suma a Administración |
@@ -277,7 +277,7 @@ puntos del código», antes de usarlos:
 Los archivos que nombran la marca a mano (la fila «Ver la lista de abajo» de la tabla):
 
 - `server/modules/sign-in/passkeys/webauthn.ts`
-- `shared/contracts/server-header.ts`
+- `shared/contracts/header/server-header.ts`
 - `app/platform/device/{device,proof-key}.ts`
 - `app/platform/offline/worker.ts`
 - `app/modules/frame/notices/update/update.ts`

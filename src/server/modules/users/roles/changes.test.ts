@@ -1,7 +1,7 @@
 // Los cambios de roles (02 · R7, R1.3, R3.8; diseño de 02, §§ 17, 19 y 23): valen desde el próximo
 // pedido, dar algo pide confirmar, quedan en la auditoría, nadie se saca lo suyo ni deja sin quien
 // administre, y nadie actúa sobre quien tiene más.
-import { parseServerHeader } from '@ferrebress/shared/contracts/server-header';
+import { parseServerHeader } from '@ferrebress/shared/contracts/header/server-header';
 import { sql } from 'kysely';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createRolesKit, type RolesKit } from '../../../testing/users/roles-kit.ts';

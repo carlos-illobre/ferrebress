@@ -1,10 +1,11 @@
-import { contractVersion } from '@ferrebress/shared/contracts/server-header';
+import { contractVersion } from '@ferrebress/shared/contracts/header/server-header';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { api, newVersion, online, permissionsHash, sessionClosed, updateRequired } from './api.ts';
 import { serverNow } from './clock.ts';
 
 const serverHeader = (version = 'app-test') => ({
-  'X-Ferrebress': `v=${version}; t=1793102400000; e=testing`,
+  'X-Ferrebress': `v=${version}; e=testing`,
+  'X-Ferrebress-Time': '1793102400000',
 });
 
 function answer(status: number, body: unknown, headers: Record<string, string> = serverHeader()) {
@@ -48,8 +49,17 @@ describe('hablar con el servidor', () => {
     await api('/api/start');
   });
 
+  it('la hora sale de X-Ferrebress-Time, no de X-Ferrebress (ADR-033)', async () => {
+    answer(200, {}, { 'X-Ferrebress': 'v=app-test; t=1700000000000; e=testing' });
+    await api('/api/start');
+    expect(serverNow()?.getUTCFullYear()).not.toBe(2023);
+    answer(200, {}, { ...serverHeader(), 'X-Ferrebress-Time': '1700000000000' });
+    await api('/api/start');
+    expect(serverNow()?.getUTCFullYear()).toBe(2023);
+  });
+
   it('02 · R7.8: guarda la huella de los permisos que trae la cabecera', async () => {
-    answer(200, {}, { 'X-Ferrebress': 'v=app-test; t=1793102400000; e=testing; p=0a1b2c3d' });
+    answer(200, {}, { 'X-Ferrebress': 'v=app-test; e=testing; p=0a1b2c3d' });
     await api('/api/users');
     expect(permissionsHash.get()).toBe('0a1b2c3d');
   });

@@ -555,7 +555,7 @@ T118 sumó o cambió varias piezas no funcionales:
 - **La cuenta en el canal** (`realtime/sse.ts` `onBytes` y el código del rechazo; `channel.ts`
   `measure`, con el latido para el único tema). Genérico, nada del negocio. Grupo: base de la
   aplicación (tiempo real).
-- **`X-Auto`** (`shared/contracts/server-header.ts`, `sign-in/sessions/store.ts` y `require.ts`, el
+- **`X-Auto`** (`shared/contracts/header/server-header.ts`, `sign-in/sessions/store.ts` y `require.ts`, el
   límite aparte en `routes.ts`): «lo que una pantalla pide sola no alarga la sesión ni cuenta como
   toque». Sirve a cualquier proyecto con sesiones por inactividad. Lo ata que la lectura de la cabecera
   esté repartida entre `sign-in` y un módulo de negocio. Grupo: identidad (sesión) y base del

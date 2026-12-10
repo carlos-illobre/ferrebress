@@ -25,9 +25,9 @@ export const ana: Person = {
   rolesChangedAt: null,
 };
 
-// La cabecera del servidor, de producción.
-// La hora del servidor, la misma del reloj fijo: lo que dice «hace…» no cambia de un día a otro.
-export const header = () => ({ 'X-Ferrebress': `v=screens; t=${now.getTime()}; e=production` });
+// La cabecera de producción, con la hora del reloj fijo: «hace…» no cambia de un día a otro.
+const time = { 'X-Ferrebress-Time': String(now.getTime()) };
+export const header = () => ({ 'X-Ferrebress': 'v=screens; e=production', ...time });
 
 export const start = (person?: Person): StartResponse => ({
   environment: 'production',

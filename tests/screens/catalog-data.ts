@@ -79,7 +79,10 @@ export async function signedIn(page: Page) {
     const start = await (await route.fetch()).json();
     await route.fulfill({
       json: { ...start, person: ana },
-      headers: { 'X-Ferrebress': `v=screens; t=${now.getTime()}; e=testing` },
+      headers: {
+        'X-Ferrebress': `v=screens; e=testing`,
+        'X-Ferrebress-Time': String(now.getTime()),
+      },
     });
   });
   await page.route('**/api/catalog/products?*', (route) =>

@@ -17,7 +17,10 @@ async function signedIn(page: Page, environment = 'testing') {
     const start = await (await route.fetch()).json();
     await route.fulfill({
       json: { ...start, environment, person: ana },
-      headers: { 'X-Ferrebress': `v=screens; t=${now.getTime()}; e=${environment}` },
+      headers: {
+        'X-Ferrebress': `v=screens; e=${environment}`,
+        'X-Ferrebress-Time': String(now.getTime()),
+      },
     });
   });
   // Sin la hora del servidor: la pone /api/start, y una segunda movería la hora por milisegundos.

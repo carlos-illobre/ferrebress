@@ -226,7 +226,7 @@ saca sus puntos.
 
 ### I3. La versión del contrato de la API mezcla los dos repositorios
 
-`contractVersion = 3` (`src/shared/contracts/server-header.ts:65`) es un número único para toda la API,
+`contractVersion = 3` (`src/shared/contracts/header/server-header.ts:65`) es un número único para toda la API,
 genérica y de la ferretería. El comentario de ahí dice que subió a 3 por el redondeo en centavos, que
 es de la ferretería. El archivo va a Zócalo (2.2, `shared/contracts`), y el diseño no dice quién sube
 el número cuando cambia un contrato de Ferrebress ni cuando cambia uno de Zócalo. La aplicación la

@@ -10,7 +10,7 @@ import {
   weeks,
   what,
 } from '../../../modules/administration/model.ts';
-import { useNarrow } from '../../../platform/view/narrow.ts';
+import { useNarrow } from '../../../platform/view/space/narrow.ts';
 import { Heading, Said, Subhead } from './Heading.tsx';
 import { locked, type PanelProps } from './look.ts';
 

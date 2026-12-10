@@ -7,7 +7,7 @@ import type {
   AuditPage,
   AuditPeople,
 } from '@ferrebress/shared/contracts/audit-log';
-import { automaticHeaderName } from '@ferrebress/shared/contracts/server-header';
+import { automaticHeaderName } from '@ferrebress/shared/contracts/header/server-header';
 import { api } from '../../platform/server/api.ts';
 
 type Params = Record<string, string | number | undefined>;

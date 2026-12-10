@@ -1,6 +1,6 @@
 // La configuración del .env (diseño de 01, § 11): la valida al arrancar y frena si falta algo,
 // así un error de configuración se ve antes de atender el primer pedido.
-import { environments } from '@ferrebress/shared/contracts/server-header';
+import { environments } from '@ferrebress/shared/contracts/header/server-header';
 import { isTimeZone } from '@ferrebress/shared/time/business';
 import * as z from 'zod/mini';
 

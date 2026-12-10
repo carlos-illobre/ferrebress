@@ -14,7 +14,8 @@ const start = {
   googleNonce: 'screens',
 };
 const header = (version = 'screens') => ({
-  'X-Ferrebress': `v=${version}; t=${Date.now()}; e=testing`,
+  'X-Ferrebress': `v=${version}; e=testing`,
+  'X-Ferrebress-Time': String(Date.now()),
 });
 
 // Contesta `path` con `body` (y `status`), con la cabecera del servidor.

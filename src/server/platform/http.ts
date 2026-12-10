@@ -10,8 +10,10 @@ import {
   deviceIdHeaderName,
   type Environment,
   formatServerHeader,
+  formatServerTime,
   serverHeaderName,
-} from '@ferrebress/shared/contracts/server-header';
+  serverTimeHeaderName,
+} from '@ferrebress/shared/contracts/header/server-header';
 import { type Context, Hono, type MiddlewareHandler } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
@@ -142,14 +144,14 @@ function identify({
 function stamp({ version, environment, clock, fields }: HttpOptions): MiddlewareHandler {
   return async (c, next) => {
     await next();
-    const serverTime = clock.now().getTime();
     const permissions = c.get('permissionsHash') as string | undefined;
     const extra = fields?.collect(c) ?? {};
-    const header = { version, serverTime, environment, ...(permissions && { permissions }) };
+    const header = { version, environment, ...(permissions && { permissions }) };
     c.header(
       serverHeaderName,
       formatServerHeader(Object.keys(extra).length > 0 ? { ...header, fields: extra } : header),
     );
+    c.header(serverTimeHeaderName, formatServerTime(clock.now().getTime()));
     c.header('Cache-Control', 'no-store');
   };
 }

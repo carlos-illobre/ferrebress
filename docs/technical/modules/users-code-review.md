@@ -786,7 +786,7 @@ La etapa b agregó bastante de lo no funcional. Parte por parte:
   - Iría a calidad.
   - Para extraerlo fácil: un ayudante `everyRouteDeclares(http, tabla, pedirSin)` y que la tabla quede
     en cada proyecto.
-- **La huella de los permisos en la cabecera y quien la mira** (`shared/contracts/server-header.ts`,
+- **La huella de los permisos en la cabecera y quien la mira** (`shared/contracts/header/server-header.ts`,
   `can.ts`, `app/platform/server/api.ts`, `app/modules/sign-in/permissions-watch.ts`).
   - Sirve a cualquier aplicación que quiera enterarse de un cambio de permisos sin pedidos extra.
   - Lo ata a Ferrebress: el nombre de la cabecera sale del producto, y quien mira llama a

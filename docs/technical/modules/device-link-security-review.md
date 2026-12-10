@@ -9,7 +9,7 @@ hay código del módulo. Leí la constitución, el capítulo [03](../../chapters
 (en especial E37 a E40), la [arquitectura](../architecture.md), el ADR-003 y el ADR-015, y el código
 que el diseño toca o migra: las sesiones (`src/server/modules/sign-in/sessions/`,
 `src/server/platform/session.ts`), el canal del QR de entrada (`sign-in/codes/computer/`), la cabecera
-`X-Ferrebress` (`src/shared/contracts/server-header.ts`, `src/server/platform/http.ts`), el lector de
+`X-Ferrebress` (`src/shared/contracts/header/server-header.ts`, `src/server/platform/http.ts`), el lector de
 SSE y `api.ts` de la aplicación, `deploy/Caddyfile` y `deploy/compose.yml`.
 
 Las reglas que decidió Carlos no se discuten: vincular no pide permiso (R1.2), al entrar con el

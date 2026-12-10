@@ -2,8 +2,8 @@
 // para cada campo (revisión de seguridad, punto 7). La usan el servidor para validar y la
 // aplicación para armar los pedidos.
 import * as z from 'zod/mini';
+import type { Environment } from './header/server-header.ts';
 import type { PermissionId } from './permissions.ts';
-import type { Environment } from './server-header.ts';
 
 const base64url = (max: number) =>
   z.string().check(z.minLength(1), z.maxLength(max), z.regex(/^[A-Za-z0-9_-]+$/));

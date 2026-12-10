@@ -6,7 +6,7 @@
 import { texts, UsersContext, useUsers, useUsersContext } from '../../../../modules/users/model.ts';
 import { useBackStep } from '../../../../platform/view/back-step.ts';
 import { useLoaded } from '../../../../platform/view/lazy.ts';
-import { useNarrow } from '../../../../platform/view/narrow.ts';
+import { useNarrow } from '../../../../platform/view/space/narrow.ts';
 import { AuditLog as AuditLogTab } from '../../audit-log/AuditLog.tsx';
 import { loadConfirmSheet } from '../../sign-in/index.ts';
 import { addShapes } from '../../ui/icon/Icon.tsx';

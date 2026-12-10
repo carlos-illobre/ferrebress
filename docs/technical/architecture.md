@@ -77,7 +77,8 @@ src/
 │   ├── contracts/   la forma de lo que entra y sale por la API, por módulo; y, por módulo, lo que
 │   │                registra en lo genérico: permissions/, settings/, anomalies/, ai-uses/; los
 │   │                contratos comunes amount.ts ({ cents, sensitive, private? }), units.ts (las
-│   │                unidades y sus abreviaturas), header-fields.ts (las letras genéricas) y
+│   │                unidades y sus abreviaturas), header/ (la cabecera X-Ferrebress y sus letras
+│   │                genéricas, header-fields.ts) y
 │   │                private-fields.ts (lo que no sale a una IA conectada ni a la copia sin conexión)
 │   └── assembly/    de la ferretería: permissions.ts, roles.ts, settings.ts, anomalies.ts,
 │                    header-fields.ts y ai-uses.ts, para los dos main.ts (assembly.md)
@@ -522,8 +523,9 @@ type Need = PermissionId | { all?: PermissionId[]; any?: PermissionId[] };
 // «Conteos» y, además, «Contar stock» o «Ajustar stock» (16 · R1.3, R10.1)
 ```
 
-`can(person, need)` cumple si tiene todos los de `all` y, si hay `any`, alguno de ellos. «Sin permiso»
-nombra el primero de `all` que falta o, si están todos, el primero de `any`, con quién lo tiene. Una
+`can(person, need)` cumple si tiene todos los de `all` y, si hay `any`, alguno de ellos; una lista vacía no
+pide nada, y sin persona no cumple nunca. «Sin permiso» nombra el primero de `all` que falta o, si están
+todos, el primero de `any` (`missingPermission(person, need)`), con quién lo tiene. Una
 parte que pedía dos extensiones (02 · R9.3), como buscar con una foto (07 · R17.3), es un `all`.
 
 ### Cómo se pregunta
@@ -722,7 +724,7 @@ de su dueño, pero ninguna entrega anterior las programa: así ninguna entrega e
 | Tipos de anomalía | `AnomalyTypeDef { id, group, name, says(summary), link(summary), schema, see: Need, counts, shownWith?, privateFields?, decided?, action?: { id, need? } }`: `privateFields`, los campos de `summary` con datos personales, que nunca salen hacia una IA; `id` empieza con el módulo; `group`, el filtro; `decided`, si se resuelve en su tarjeta en vez de marcarse «Revisada»; `action`, lo que lo resuelve a un toque, con su propio `need` si pide otro permiso que verla (10 · E318) | `src/shared/contracts/anomalies/<module>.ts` | `src/shared/assembly/anomalies.ts` |
 | Grupos de quién hizo qué | Los de hoy, con `shownWith` en cada campo con importe, `privateFields` en los datos de las personas de afuera y `movesStock` en los tipos que llevan `stockMovements` | `src/shared/audit-log/<module>.ts` | el mismo |
 | Menú | `MenuPart { id, icon, pinnedBeside?, tabs: MenuTab[] }`; `MenuTab { id, name, path, need, screens, count?: { field, toPart }, offline, lazy }` (`need: 'session'` si alcanza la sesión); `MoreOption` para Más ([frame.md](modules/frame.md), § 7.1) | El diseño de cada módulo lo lista | `src/app/assembly/menu.ts` |
-| Números del menú | Una letra de la cabecera con su `need`, en una sola lista por lado ([ADR-033](adr/ADR-033-shared-platform-pieces.md)) | `<module>/realtime.ts` | `src/shared/contracts/header-fields.ts` y `src/shared/assembly/header-fields.ts` |
+| Números del menú | Una letra de la cabecera con su `need`, en una sola lista por lado ([ADR-033](adr/ADR-033-shared-platform-pieces.md)) | `<module>/realtime.ts` | `src/shared/contracts/header/header-fields.ts` y `src/shared/assembly/header-fields.ts` |
 | Usos de la IA | `AiUseDef { id, name, group, withoutAi, need, model, maxTokens }` ([ADR-050](adr/ADR-050-ai-settings-and-uses.md)) | `src/shared/contracts/ai-uses/<module>.ts` | `src/shared/assembly/ai-uses.ts` |
 | Documentos | `DocumentKind { kind, name, group, need, idSchema, canRead(person, can, id), describe(id), render(id), linkDays? }`: `kind` es `<module>.<cosa>`; `render` devuelve `undefined` si el dato ya no existe (404); sin `linkDays`, se baja y no se manda por enlace | El `index.ts` del módulo | `documents.register` (ADR-029) |
 | Funciones para una IA conectada | `{ id, title, description, input, output, list?, need, changes?: { propose, apply } }`: `mcp` mira el `need` en ese momento, rechaza lo que cambia en «Solo leer» y manda lo que cambia a «Lo que pide la IA» (Zócalo 11 · R2; [mcp.md](modules/mcp.md), § 4.1) | El `index.ts` del módulo | `mcp` |

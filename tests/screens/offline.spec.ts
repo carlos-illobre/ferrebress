@@ -19,7 +19,7 @@ async function answerStart(page: Page, body: unknown, at = Date.now()) {
   await page.route('**/api/start', (route) =>
     route.fulfill({
       json: body,
-      headers: { 'X-Ferrebress': `v=screens; t=${at}; e=testing; h=24` },
+      headers: { 'X-Ferrebress': `v=screens; e=testing; h=24`, 'X-Ferrebress-Time': String(at) },
     }),
   );
 }

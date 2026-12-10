@@ -591,7 +591,7 @@ que ya está programado, miré el código de la etapa a en lo que el diseño dic
 `src/server/modules/sign-in/` (`index.ts`, `context.ts`, `sessions/store.ts`, `sessions/require.ts`,
 `offline/rules.ts`, `offline/phone-owner.ts` y dónde se usa `canWorkOffline`), `src/server/platform/`
 (`http.ts`, `session.ts`, `guards.ts`, `modules.ts`, `events.ts`), `src/server/modules.ts`, `app.ts`,
-`src/shared/contracts/server-header.ts` y `sign-in.ts`, y en la aplicación `modules/frame/menu.ts`,
+`src/shared/contracts/header/server-header.ts` y `sign-in.ts`, y en la aplicación `modules/frame/menu.ts`,
 `modules/sign-in/offline/option.ts` y `watch.ts`, y quién usa `person.role`.
 
 No miré las maquetas funcionando (solo sus capturas) ni corrí nada: lo que dependa de cómo se

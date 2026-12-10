@@ -1,7 +1,7 @@
 // Las anomalías desde la aplicación (06 · R9; diseño de 08, § 3): verlas, marcarlas revisadas y
 // volver a abrirlas con «Revisar las anomalías», el número de la cabecera y lo que abre y cierra
 // cada capítulo por la fachada.
-import { parseServerHeader } from '@ferrebress/shared/contracts/server-header';
+import { parseServerHeader } from '@ferrebress/shared/contracts/header/server-header';
 import { sql } from 'kysely';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createRolesKit, type RolesKit } from '../../testing/users/roles-kit.ts';

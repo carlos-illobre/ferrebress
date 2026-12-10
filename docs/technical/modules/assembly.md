@@ -34,7 +34,7 @@ Ninguna. Son archivos de TypeScript, sin estado.
 | `roles.ts` | `fixedRoles`, `soleSuperadminNote` | `{ key, name, description, permissions: PermissionId[] }[]` y un `Text` | La ferretería: Vendedor (02 · R8.2) y el texto del único Superadministrador (02 · R7.4). `superadmin` y `admin` los pone `users` |
 | `settings.ts` | `settings` | `SettingDef[]` (arquitectura) | Cada módulo, su `src/shared/contracts/settings/<module>.ts` (G2 fija el resto) |
 | `anomalies.ts` | `anomalyTypes` | `AnomalyTypeDef[]` (arquitectura) | Cada módulo, su `src/shared/contracts/anomalies/<module>.ts` (G2) |
-| `header-fields.ts` | `headerFields` | `{ letter, owner, need }[]`: las letras de la cabecera de la ferretería (frame.md § 5) | La ferretería; las genéricas (`v`, `t`, `e`, `p`, `a`, `h`, `l`, `k`, `n`, `m`, `w`, ADR-033) en `src/shared/contracts/header-fields.ts` |
+| `header-fields.ts` | `headerFields` | `{ letter, owner, need }[]`: las letras de la cabecera de la ferretería (frame.md § 5) | La ferretería; las genéricas (`v`, `t`, `e`, `p`, `a`, `h`, `l`, `k`, `n`, `m`, `w`, ADR-033) en `src/shared/contracts/header/header-fields.ts` |
 
 Cada archivo es **una lista escrita a mano** de lo que importa (ADR-042): el orden de la lista es el
 orden en que se muestra (los grupos de permisos, los roles al autorizar).

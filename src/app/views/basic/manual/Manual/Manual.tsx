@@ -6,8 +6,8 @@
 import type { Device } from '@ferrebress/shared/contracts/manual';
 import type { Back, View } from '../../../../modules/manual/model.ts';
 import { type ManualScreen, texts, useManualScreen } from '../../../../modules/manual/model.ts';
-import { useNarrow } from '../../../../platform/view/narrow.ts';
 import { useShortcutHints } from '../../../../platform/view/shortcut-hints.ts';
+import { useNarrow } from '../../../../platform/view/space/narrow.ts';
 import { TestEnvironment } from '../../frame/index.ts';
 import logo from '../../styles/brand/logo-on-light.webp';
 import { AllSteps } from '../AllSteps/AllSteps.tsx';

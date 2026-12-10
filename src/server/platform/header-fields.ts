@@ -1,12 +1,10 @@
 // Los campos que cada módulo suma a la cabecera X-Ferrebress (diseño de 03, § 3.5): una letra y un
 // valor corto, calculados en memoria para la respuesta de cada pedido. Así lo que puede esperar viaja
 // en las respuestas que la aplicación ya recibe, sin canal ni consultas (la forma `piggyback`). La
-// cabecera no sabe qué significa ningún campo: sumar uno no la toca.
-import {
-  fieldLetter,
-  fieldValue,
-  reservedFields,
-} from '@ferrebress/shared/contracts/server-header';
+// cabecera no sabe qué significa ningún campo: sumar uno no la toca. Una letra repetida hace fallar el
+// arranque (ADR-033).
+import { fieldLetter, ownLetters } from '@ferrebress/shared/contracts/header/header-fields';
+import { fieldValue } from '@ferrebress/shared/contracts/header/server-header';
 import type { Context } from 'hono';
 
 type Field = (c: Context) => string | undefined;
@@ -15,7 +13,7 @@ export function createHeaderFields() {
   const fields = new Map<string, Field>();
   return {
     contribute(letter: string, field: Field): void {
-      if (!fieldLetter.test(letter) || reservedFields.has(letter) || fields.has(letter))
+      if (!fieldLetter.test(letter) || ownLetters.has(letter) || fields.has(letter))
         throw new Error(`La letra «${letter}» no está libre para la cabecera`);
       fields.set(letter, field);
     },

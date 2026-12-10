@@ -1,5 +1,5 @@
 import type { AddressInfo } from 'node:net';
-import { parseServerHeader } from '@ferrebress/shared/contracts/server-header';
+import { parseServerHeader } from '@ferrebress/shared/contracts/header/server-header';
 import { serve } from '@hono/node-server';
 import type { Context } from 'hono';
 import { describe, expect, it, vi } from 'vitest';
@@ -50,9 +50,9 @@ describe('todo pedido de /api', () => {
     const response = await setUp().http.request('/api/echo', get());
     expect(parseServerHeader(response.headers.get('X-Ferrebress'))).toEqual({
       version: 'abc123',
-      serverTime: now.getTime(),
       environment: 'testing',
     });
+    expect(response.headers.get('X-Ferrebress-Time')).toBe(String(now.getTime()));
     expect(response.headers.get('Cache-Control')).toBe('no-store');
   });
 

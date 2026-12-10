@@ -44,7 +44,7 @@ Para cada pieza, una sola en la plataforma frente a una por módulo. Una por mó
   campos que no se pueden ver cambiados por la marca de tapado (`{ hidden: true }`), que la vista dibuja
   como «$ •••». La usan `audit-log`, `anomalies` y cualquier registro con `shownWith`.
 - **Las letras de la cabecera, en una sola lista por lado:** las genéricas en
-  `src/shared/contracts/header-fields.ts` (`v`, `t`, `e`, `p`, `a`, `h`, `l`, `k`, `n`, `m`, `w`) y las de la
+  `src/shared/contracts/header/header-fields.ts` (`v`, `t`, `e`, `p`, `a`, `h`, `l`, `k`, `n`, `m`, `w`) y las de la
   ferretería en `src/shared/assembly/header-fields.ts` (`d` duplicados, `s` stock bajo, `o` facturas
   vencidas). Una letra, nunca un nombre de módulo; el arranque falla con una repetida. La tabla de
   cada letra está en el diseño del marco ([frame.md](../modules/frame.md), § 5). Los campos van siempre en

@@ -3,7 +3,7 @@ import {
   appVersionHeaderName,
   contractVersion,
   deviceIdHeaderName,
-} from '@ferrebress/shared/contracts/server-header';
+} from '@ferrebress/shared/contracts/header/server-header';
 import type { Config } from '../platform/config.ts';
 
 export const testConfig: Config = {

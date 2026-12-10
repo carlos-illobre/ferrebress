@@ -4,8 +4,8 @@
 
 import type { PersonRow } from '@ferrebress/shared/contracts/users';
 import { personRoleTexts as t, usePersonRoles } from '../../../../modules/users/model.ts';
-import { useNarrow } from '../../../../platform/view/narrow.ts';
 import { privateProps } from '../../../../platform/view/private.ts';
+import { useNarrow } from '../../../../platform/view/space/narrow.ts';
 import { Button } from '../../ui/button/Button.tsx';
 import { Icon } from '../../ui/icon/Icon.tsx';
 import { Problem } from './Problem.tsx';

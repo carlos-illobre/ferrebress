@@ -7,7 +7,7 @@ import { expect, type Frame, type Page, test } from '@playwright/test';
 import { ana, id, now, signedIn } from './catalog-data.ts';
 import { fakeWebRtc } from './device-link-fakes.ts';
 
-const header = { 'X-Ferrebress': 'v=screens; t=0; e=testing' };
+const header = { 'X-Ferrebress': 'v=screens; e=testing', 'X-Ferrebress-Time': '0' };
 const day = 24 * 3_600_000;
 const pairing = (side: 'computer' | 'phone') => ({
   id: '0190a000-0000-7000-8000-0000000d1e01',

@@ -15,7 +15,7 @@ export type Sent = { path: string; body: unknown };
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body ?? { ok: true }), {
     status,
-    headers: { 'X-Ferrebress': 'v=app-test; t=1700000000000; e=testing' },
+    headers: { 'X-Ferrebress': 'v=app-test; e=testing', 'X-Ferrebress-Time': '1700000000000' },
   });
 
 function answer(reply: Reply): Promise<Response> | Response {

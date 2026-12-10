@@ -25,7 +25,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 
 | Paquete | Qué hace | Ola | Depende de | Estado | Modelo |
 |---|---|---|---|---|---|
-| E1a.01 | `Need`, `can`, los importes y las letras de la cabecera | 1 | — | En curso | Opus |
+| E1a.01 | `Need`, `can`, los importes y las letras de la cabecera | 1 | — | Hecho | Opus |
 | E1a.02 | Los formatos de precios, costos, deudas y cantidades | 1 | — | Hecho | Sonnet |
 | E1a.03 | Las piezas comunes del servidor: el día del negocio, las claves derivadas y a quién mandarle | 1 | — | Hecho | Opus |
 | E1a.04 | Los estilos de la 1.5, las cuatro paletas y el modo claro u oscuro | 1 | — | Hecho | Sonnet |
@@ -83,9 +83,12 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** nada.
 - **Ola:** 1 (va a la vez que E1a.02 a E1a.06 y E1a.42).
 - **Código común:** toma `src/shared/contracts/can.ts`, `src/shared/contracts/amount.ts`,
-  `src/shared/contracts/header-fields.ts`, `src/shared/contracts/server-header.ts`,
-  `src/server/platform/header-fields.ts` y `src/app/platform/view/fit.ts`; nadie más los toca mientras
-  dure.
+  `src/shared/contracts/header/header-fields.ts`, `src/shared/contracts/header/server-header.ts`,
+  `src/server/platform/header-fields.ts` y `src/app/platform/view/space/fit.ts`; nadie más los toca mientras
+  dure. Para no pasar de 20 archivos por carpeta, la cabecera se agrupó en `src/shared/contracts/header/` y
+  `fit.ts` va con `narrow.ts` en `src/app/platform/view/space/` (se actualizaron quienes los importan); la
+  hora aparte tocó además el sello de `src/server/platform/http.ts`, el lector de
+  `src/app/platform/server/api.ts` y las cabeceras de mentira de las pruebas.
 - **Modelo:** Opus: contratos base que usa toda la aplicación (`can`, los importes, la cabecera).
 - **Leer:**
   1. `docs/chapters/00-app/summary.md`; `rules.md` R1 (los números del menú).
@@ -93,8 +96,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   3. `docs/technical/architecture.md`, «Un permiso, o una condición» y «Los números del menú».
   4. ADR-027 (`Need`) y ADR-033 (las letras en una lista por lado, la hora aparte).
   5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
-  6. Reutiliza: `can` y `permissionsHash` de `src/shared/contracts/can.ts`; `fieldLetter` y `reservedFields`
-     de `server-header.ts`; `createHeaderFields().contribute` de `src/server/platform/header-fields.ts`, que
+  6. Reutiliza: `can` y `permissionsHash` de `src/shared/contracts/can.ts`; `fieldLetter` y `ownLetters`
+     de `header/header-fields.ts`; `createHeaderFields().contribute` de `src/server/platform/header-fields.ts`, que
      ya rechaza una letra repetida.
 - **Entrega:** nada visible: `can(person, need)` entiende `{ all, any }`; la lista de letras genéricas
   (`v`, `t`, `e`, `p`, `a`, `h`, `l`, `k`, `n`, `m`, `w`) y la hora en `X-Ferrebress-Time`; el contrato
@@ -107,6 +110,11 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   la aplicación de hoy la lee de la cabecera vieja (`src/app/platform/server/clock.ts`), y hay que
   cambiar el lector en el mismo paquete. Las letras de la ferretería (`d`, `s`, `o`) no van acá: son de
   `src/shared/assembly/header-fields.ts` (E1a.21).
+- **Lo que deja:** `Need`, `can` y `missingPermission` en `can.ts`; `Amount` en `amount.ts`;
+  `headerLetters`, `ownLetters` y `joinLetters` en `header/header-fields.ts` (E1a.21 junta su lista con
+  `joinLetters`); `X-Ferrebress-Time` con `formatServerTime` y `parseServerTime`; `useFit(changes)` en
+  `view/space/fit.ts`. El lector de la aplicación es `readServerHeader` de
+  `src/app/platform/server/api.ts` (`clock.ts` solo guarda la hora).
 
 ### E1a.02 · Los formatos de precios, costos, deudas y cantidades
 
@@ -399,7 +407,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   4. ADR-026 y ADR-028.
   5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   6. Reutiliza: `src/app/modules/frame/menu.ts` y `permission.ts` de hoy (las reglas que se conservan),
-     `src/app/platform/lazy.ts`, `useFit` (`src/app/platform/view/fit.ts`).
+     `src/app/platform/lazy.ts`, `useFit` (`src/app/platform/view/space/fit.ts`).
 - **Entrega:** nada visible: el marco recibe las partes con `provideMenu(parts, more)` en lugar de
   tenerlas escritas, y decide qué pestañas ve cada persona, la primera opción, «Pronto», la pestaña fija
   del celular (`phoneParts`) y qué pestañas entran en la tira (`fitTabs`).

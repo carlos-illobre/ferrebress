@@ -8,8 +8,10 @@ import {
   contractVersion,
   deviceIdHeaderName,
   parseServerHeader,
+  parseServerTime,
   serverHeaderName,
-} from '@ferrebress/shared/contracts/server-header';
+  serverTimeHeaderName,
+} from '@ferrebress/shared/contracts/header/server-header';
 import { deviceId } from '../device/device.ts';
 import { createStore } from '../store.ts';
 import { syncServerTime } from './clock.ts';
@@ -116,10 +118,12 @@ export async function settle<T>(response: Response | undefined): Promise<ApiResu
   return { ok: false, ...data };
 }
 
+// La hora viene aparte, en X-Ferrebress-Time (ADR-033).
 export async function readServerHeader(response: Response): Promise<void> {
+  const serverTime = parseServerTime(response.headers.get(serverTimeHeaderName));
+  if (serverTime !== undefined) syncServerTime(serverTime);
   const header = parseServerHeader(response.headers.get(serverHeaderName));
   if (!header) return;
-  syncServerTime(header.serverTime);
   if (header.version !== appVersion) newVersion.set(true);
   if (header.permissions) permissionsHash.set(header.permissions);
   await readFields(header.fields ?? {});

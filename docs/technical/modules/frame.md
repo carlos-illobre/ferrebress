@@ -88,9 +88,14 @@ No publica ni escucha eventos del servidor. En la aplicación reacciona a:
 Todo por `piggyback`: **ningún pedido propio** (Zócalo 00 · R1.9, R4.3). Cada número del menú es un
 campo de la cabecera que suma el dueño del dato en su `realtime.ts`, con su `need`: el servidor no
 calcula el campo para quien no lo tiene (arquitectura, «Los números del menú»). Las letras están en un
-solo lugar por lado (`src/shared/contracts/header-fields.ts` las genéricas, `src/shared/assembly/
+solo lugar por lado (`src/shared/contracts/header/header-fields.ts` las genéricas, `src/shared/assembly/
 header-fields.ts` las de la ferretería), y el arranque del servidor falla si dos módulos suman la misma
-(una prueba lo controla):
+(una prueba lo controla). Las genéricas son `headerLetters`, por lo que cuentan (`headerLetters.anomalies`
+es `a`); `joinLetters(generic, ferreteria)` junta las dos listas y falla con una repetida, y
+`createHeaderFields().contribute` falla con una letra de la cabecera misma (`v`, `t`, `e`, `p`) o una ya
+sumada. La `t` no la usa nadie aunque la hora vaya en `X-Ferrebress-Time`: una aplicación vieja la leería
+como la hora. Los campos se escriben ordenados por su letra, así la cabecera es igual mientras no cambia
+nada, sumen los módulos en el orden que sea:
 
 | Letra | Número | Dueño | `need` | Dónde se ve | Suma a la parte |
 |---|---|---|---|---|---|
@@ -180,7 +185,7 @@ componentes; ADR-026). Cada pieza dibuja lo que le da el modelo del marco (`useF
 | `Side/` | La computadora: el menú de 232 px, con la marca, el sol y la luna, las partes con su número y, abajo, la persona y la luz | `parts`, `open`, `minimized` y `minimize()`; minimizado, cada ícono dice su nombre al pasar el mouse o con Tab (R1.6, E03b) |
 | `BottomBar/` | El celular: las cinco partes, con Más al final | `phoneParts` |
 | `Header/` | Arriba de cada pantalla: el título, la tira, los botones de la pantalla, el ojo y el «…»; en el celular, el sol y la luna y, debajo, el indicador del vínculo y la luz | Lo de la pantalla abierta (`Screen`) y `eye` |
-| `TabStrip/` | La tira de pestañas segmentadas con la píldora | `tabs` (con su número) y la elegida; mide cuántas entran con `useFit` (`platform/view/fit.ts`) y le pide al modelo `fitTabs(widths, room)`, que devuelve las que se ven y las de «Más» (Zócalo 00 · R1.11, E57, E58, E61); la pestaña fija nunca va a «Más» |
+| `TabStrip/` | La tira de pestañas segmentadas con la píldora | `tabs` (con su número) y la elegida; mide cuántas entran con `useFit(changes)` (`platform/view/space/fit.ts`: el lugar `room` del elemento y el ancho `widths` de cada hijo, al día con el ancho y con `changes`) y le pide al modelo `fitTabs(widths, room)`, que devuelve las que se ven y las de «Más» (Zócalo 00 · R1.11, E57, E58, E61); la pestaña fija nunca va a «Más» |
 | `More/` | Más: menú flotante en la computadora; hoja en el celular, con el menú de la persona («Avisar» y «Salir», R1.10) | `more` con sus números; la persona y sus roles |
 | `PersonMenu/` | La computadora: el menú de la persona, al tocar su nombre | La persona, sus roles, «Avisar» (sin permiso, E01d) y «Salir» |
 | `ConnectionCard/`, `PhoneStatus/` | § 7.5 | `connection` y el vínculo |
@@ -428,7 +433,7 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
 
 1. **Código común** (tarea propia): `Need` y `can(person, need)` en `src/shared/contracts/can.ts` (lo
    pide la base, E1a); `amount.ts`; las letras de la cabecera en un lugar con el control de repetidas;
-   `platform/view/fit.ts`. Sin dependencias.
+   `platform/view/space/fit.ts`. Sin dependencias.
 2. **El registro y qué ve cada persona** (`registry.ts`, `menu.ts`, `phoneParts`, `fitTabs`, la primera
    opción, «Pronto», el control del registro). Pruebas: 00 · E01, E01b, E57, E61, E91, E92; Zócalo 00 ·
    E01, E01b, E02, E02b, E03, E04, E57, E58, E61, E63, E91. Depende de 1.
