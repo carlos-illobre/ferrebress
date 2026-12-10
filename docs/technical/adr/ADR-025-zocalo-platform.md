@@ -27,15 +27,17 @@ las extensiones genéricas se instalen en cualquiera de ellos.
   colores, su menú, sus permisos y lo suyo en cada extensión genérica (qué funciones le ofrece a una IA,
   qué se guarda sin conexión).
 - **Ferrebress es una aplicación sobre Zócalo** y documenta solo lo de la ferretería. Usa Zócalo como
-  **paquete con número de versión**: elige cuándo pasa a una versión nueva.
+  **con número de versión**, como submódulo de git fijado en una etiqueta (Zócalo ADR-022): elige cuándo pasa a una versión nueva.
 - **La documentación genérica está en Zócalo,** reescrita sin palabras de ferretería: sus capítulos,
   su constitución, su glosario, su arquitectura, sus ADR (de 001 a 020 con los mismos números, y la
   instalación y las extensiones en su ADR-021) y su lenguaje visual. Ferrebress nombra la regla de
   Zócalo cuando la necesita («Zócalo 02 · R7.4»), en vez de repetirla, y cada uno de sus capítulos que
   tiene par en Zócalo guarda solo lo que pone la ferretería en él. El kit visual, las maquetas genéricas
   y el código siguen en Ferrebress hasta que se muden (plan, etapa 2c), con el diseño técnico de la
-  separación aprobado antes. **El kit visual viaja en el paquete de Zócalo,** con su versión (Zócalo
-  ADR-022): las maquetas de Ferrebress lo toman de ahí, y el visor publicado, al armarse. Los diseños
+  separación aprobado antes. **El kit visual viaja con Zócalo,** con su versión (Zócalo
+  ADR-022): las maquetas de Ferrebress y el visor publicado lo toman de la carpeta de Zócalo.
+  **Al servidor de una ferretería va solo el núcleo** de Zócalo y de Ferrebress: el código de una
+  extensión llega recién cuando se instala (ADR-024). Los diseños
   técnicos de los módulos genéricos se rehacen en Zócalo con la etapa 3, sin mudarse tal cual.
 - **La división:**
   - **Zócalo, en el núcleo:** el marco, entrar, Usuarios simplificado, la configuración del dispositivo
@@ -63,5 +65,5 @@ las extensiones genéricas se instalen en cualquiera de ellos.
 
 ## Lo que falta decidir
 
-Nada: cómo se publica el paquete de Zócalo y quién firma sus extensiones, en los ADR-021 y ADR-022 de
+Nada: cómo toma Ferrebress a Zócalo y quién firma sus extensiones, en los ADR-021 y ADR-022 de
 Zócalo. Ferrebress publica las extensiones de Zócalo en su catálogo, firmadas por Ferrebress.

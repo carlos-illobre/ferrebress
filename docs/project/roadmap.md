@@ -11,7 +11,7 @@ de GitHub no se usan.
 |---|---|---|
 | 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás. Además, la tienda de extensiones (18), conectar una IA (19) y las versiones simplificadas de Usuarios (02), Configuración (04), Administración (06) y «Cómo va el negocio» (14) para el núcleo («El núcleo y las extensiones», abajo) | Aprobado |
 | 2. Diseño gráfico | Las versiones de todas las pantallas, también la entrada; la maqueta final. | Versiones aprobadas: Carlos eligió la 1.5, con el logo actual. Las otras (1, 2 y 3) y las propuestas de logo quedan en `docs/design/mockups/` como consulta. La maqueta final es la 1.5, en su carpeta (`docs/design/mockups/v15/`). Hecha la 2b: su revisión pantalla por pantalla contra las reglas, con dos revisiones independientes de cobertura, corregida ahí mismo y anotada en su `changes.md`. Aprobada: el análisis y el diseño UI/UX están cerrados |
-| 2c. Separar Zócalo | Lo genérico pasa a Zócalo, la plataforma (ADR-025): sus capítulos, reescritos sin palabras de ferretería, el lenguaje visual y las piezas de pantalla; Ferrebress queda con lo suyo. Va antes de seguir programando. Las tareas, en «Separar Zócalo», abajo | En curso: la documentación, hecha (T146); falta el diseño técnico de la separación (T151), y con él aprobado, el kit visual y las maquetas genéricas (T147) y el código con su paquete (T149); los diseños técnicos genéricos se rehacen en Zócalo con la etapa 3 (T148) |
+| 2c. Separar Zócalo | Lo genérico pasa a Zócalo, la plataforma (ADR-025): sus capítulos, reescritos sin palabras de ferretería, el lenguaje visual y las piezas de pantalla; Ferrebress queda con lo suyo. Va antes de seguir programando. Las tareas, en «Separar Zócalo», abajo | En curso: la documentación, hecha (T146); falta el diseño técnico de la separación (T151), y con él aprobado, el kit visual y las maquetas genéricas (T147) y el código (T149); los diseños técnicos genéricos se rehacen en Zócalo con la etapa 3 (T148) |
 | 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas. Los diseños de los módulos ya hechos pasan de las maquetas viejas a la 1.5 | Pendiente |
 | 4. Construcción | Las entregas, en el orden que fije Carlos. La primera es el núcleo, con la tienda de extensiones; después, las extensiones. La interfaz nueva de lo que ya está hecho | Pendiente |
 | 5. Manual y despliegue | El manual de toda la aplicación y las instrucciones de despliegue | Pendiente |
@@ -257,25 +257,26 @@ Lo genérico pasa a Zócalo (ADR-025); el plan de Zócalo tiene las mismas tarea
   lenguaje visual. Acá quedan, con su número, lo que pone la ferretería y las referencias «Zócalo NN ·
   Rx»; los ADR genéricos apuntan al de Zócalo.
 - [ ] T151 [agente] El diseño técnico de la separación, primera pieza de la etapa 3, con sus revisiones
-  de diseño y de seguridad, que aprueba Carlos: qué va en el paquete de Zócalo y qué queda en
-  Ferrebress, el kit visual dentro del paquete (Zócalo ADR-022) y cómo lo toman las maquetas y el
-  visor publicado, la aplicación de ejemplo de Zócalo, cómo se publica el paquete y qué controles
+  de diseño y de seguridad, que aprueba Carlos: qué va en Zócalo y qué queda en
+  Ferrebress, el kit visual con Zócalo (Zócalo ADR-022) y cómo lo toman las maquetas y el
+  visor publicado, la aplicación de ejemplo de Zócalo, cómo se fija la versión, que al servidor vaya
+  solo el núcleo y qué controles
   corren en cada repositorio. T147 y T149 dependen de esta.
 - [ ] T147 [agente] Mudar a Zócalo el kit visual y las maquetas genéricas de `docs/design/` (el kit de
   la 1.5, sus muestrarios, sus notas y las maquetas de las pantallas de los capítulos de Zócalo); acá
   quedan el logo, la escena de la entrada, los colores de los medios de pago y las maquetas de la
-  ferretería. El kit va en el paquete de Zócalo y las maquetas de Ferrebress lo toman de ahí
+  ferretería. El kit viaja con Zócalo y las maquetas de Ferrebress lo toman de ahí
   (ADR-025). Depende de T151.
 - [ ] T148 [agente] Los diseños técnicos de los módulos genéricos (`docs/technical/modules/`, con sus
   revisiones), lo genérico de `mobile-data.md` y la revisión de la separación de la vista: no se mudan
   tal cual, se rehacen sin palabras de ferretería en Zócalo con el diseño técnico de cada módulo
   (etapa 3). Cuáles van, en el índice de `docs/technical/modules/`.
 - [ ] T149 [agente] Mudar el código a Zócalo (etapa 3): la plataforma, las piezas de la vista, los
-  módulos de sus capítulos, `packages/` y los controles; Ferrebress pasa a usar el paquete sin cambiar
+  módulos de sus capítulos, `packages/` y los controles; Ferrebress pasa a usar Zócalo como submódulo sin cambiar
   lo que hace. Depende de T150 y T151.
 - [x] T150 [carlos] Dónde se publica el paquete de Zócalo y cómo se prueba un cambio en Zócalo y en
-  Ferrebress a la vez: en el registro de paquetes de GitHub, público, y con los dos repositorios en un
-  mismo espacio de trabajo (ADR-022 de Zócalo).
+  Ferrebress a la vez: Zócalo adentro de Ferrebress como submódulo de git, fijado en una etiqueta de
+  versión, sin publicar un paquete (ADR-022 de Zócalo).
 
 ## Tareas futuras
 
