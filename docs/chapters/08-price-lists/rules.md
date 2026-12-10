@@ -409,6 +409,8 @@ una línea, en el [resumen](summary.md).
   queda así hasta que se prenda. No es un error ni suma anomalías. Sin el chat, un lector
   generado que lee mal no se corrige desde la aplicación: su lista se descarta, y ese formato
   espera un lector de una versión nueva, como en R10.16.
+- **R10.18** **El mensaje se manda con «Mandar», o con Enter,** porque se escribe en un campo de una
+  sola línea y Enter lo manda, como cualquiera del navegador: anda con o sin «Atajos de teclado».
 
 ## 11. La IA (punto «Los usos de la IA»)
 
@@ -917,6 +919,11 @@ catálogo.
   manda y dice el máximo.
 - **E115** **Dado** el celular y la computadora vinculados, **cuando** en la computadora la IA hace
   una pregunta, **entonces** el celular la ve y se puede contestar desde cualquiera de los dos.
+- **E192** **Dado** el chat abierto sin «Atajos de teclado», **cuando** se escribe «leíste mal la
+  marca» y se toca «Mandar», **entonces** el mensaje sale; **y cuando** se escribe otro y se aprieta
+  Enter, también sale.
+- **E193** **Dado** un proveedor con dos descuentos, **cuando** se mira su ficha, **entonces** no hay
+  cómo cambiarles el orden, y el costo da lo mismo en cualquier orden (R3.2).
 
 ### La IA (b)
 

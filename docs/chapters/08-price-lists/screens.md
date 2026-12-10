@@ -151,7 +151,7 @@ Todo lo de un proveedor. Se llega desde la pantalla 1.
 
 **Atajos de arranque (computadora, con «Atajos de teclado»):** una letra fija para cada parte y otra para subir una lista. En «Otras cosas»
 de la ficha, agregar un descuento y dar de baja o reactivar el proveedor; en «Otras cosas» de cada
-descuento, quitarlo; ↑ ↓ con Alt cambian el orden de los descuentos.
+descuento, quitarlo. Los descuentos no tienen orden (R3.2): no hay cómo moverlos.
 
 ## 5. Más → Administración → Lectores
 
@@ -192,13 +192,14 @@ Se abre dentro de «Subir una lista» (pantalla 2) cuando la IA pregunta, y desd
 **Se puede:**
 
 - Contestar o escribir, con «Chatear con la IA» y «Cargar listas» (R10.8): un mensaje de hasta 2.000
-  letras. Sin el primero, se lee lo conversado y dice que la pregunta la contesta quien tenga el
+  letras, en un campo de una sola línea, que se manda con el botón «Mandar» o con Enter (lo que hace
+  el navegador en un campo así, con o sin «Atajos de teclado»). Sin el primero, se lee lo conversado y dice que la pregunta la contesta quien tenga el
   permiso.
 - Cerrar: la lista queda «Con una pregunta» y se retoma desde Listas.
 - Con «Cargar listas», «Probar de nuevo con la IA» en una lista que quedó sin leer por falta de IA
   (R10.13).
 
-**Atajos de arranque (computadora, con «Atajos de teclado»):** Enter manda el mensaje, Mayús + Enter baja de renglón y Esc cierra.
+**Atajos de arranque (computadora, con «Atajos de teclado»):** Esc cierra.
 
 ## 7. Las ofertas
 

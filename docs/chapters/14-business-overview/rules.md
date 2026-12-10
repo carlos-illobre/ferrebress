@@ -128,7 +128,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 - **R4.1** **Cierra quien tiene «Cerrar la caja»,** con conexión o sin ella (R4.10). El corte es el momento en que se
   toca «Cerrar la caja»: lo que se cobra o se anota mientras se cuenta ya es de la caja siguiente.
-  Si se sale sin guardar, no hubo cierre y la caja sigue como estaba.
+  Si se sale sin guardar, no hubo cierre y la caja sigue como estaba. Cada paso del cierre tiene un
+  botón «Siguiente» que pasa al otro, y el último, «Guardar»: todo se hace con el mouse o el dedo
+  (con «Atajos de teclado», también con Enter).
 - **R4.2** **Se cuenta a ciegas:** primero se tipea lo contado; recién después aparecen lo esperado y
   la diferencia. Mientras se cuenta no se ve ningún total de la caja, tampoco para quien tiene «Ver
   los cierres de caja».
@@ -602,6 +604,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   **entonces** propone dejar los $ 12.000.
 - **E40** **Dado** una persona contando, **cuando** en otro dispositivo se cobra una venta en
   efectivo, **entonces** esa venta es de la caja siguiente y no cambia lo esperado del cierre.
+- **E160** **Dado** una persona cerrando la caja sin «Atajos de teclado», **cuando** tipea lo contado
+  y toca «Siguiente», **entonces** pasa a ver la diferencia; y así en cada paso hasta «Guardar».
 - **E41** **Dado** una persona contando, **cuando** sale sin guardar, **entonces** no hay cierre y la
   venta de E40 sigue en la misma caja.
 - **E42** **Dado** dos personas que cierran a la vez, **cuando** las dos guardan, **entonces** hay un

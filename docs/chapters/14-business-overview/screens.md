@@ -102,6 +102,7 @@ que lo esperado y la diferencia se ven cuando vuelva la conexión.
    reintegros electrónicos sin el tilde de «hecho», y los pagos de cuenta corriente con medio
    electrónico anulados después del cierre, con acceso a tildarlos para quien puede (R6.4,
    10).
+Cada paso tiene «Siguiente», que pasa al otro (R4.1).
 5. **Guardar.** Queda el resumen del cierre (pantalla 5), con «Enviar por WhatsApp» (R8.5).
 
 **Se puede:** salir en cualquier paso sin guardar: no hubo cierre (R4.1). Si otra persona cerró
