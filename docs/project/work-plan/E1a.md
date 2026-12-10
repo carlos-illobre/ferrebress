@@ -66,7 +66,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.39 | Usuarios y Roles en la 1.5 | 6 | E1a.22, E1a.25, E1a.29, E1a.30 | Libre | medio |
 | E1a.40 | Configuración → Atajos de teclado en la 1.5 | 6 | E1a.08, E1a.09, E1a.16, E1a.36 | Libre | medio |
 | E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | Libre | medio |
-| E1a.42 | El paso de ruta `reauth` | 1 | — | En curso | alto |
+| E1a.42 | El paso de ruta `reauth` | 1 | — | Hecho | alto |
 | E1a.43 | Cierre de la entrega | 7 | Todos los anteriores | Libre | alto |
 
 La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.43.
@@ -262,7 +262,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** nada.
 - **Ola:** 1 (va a la vez que E1a.01 a E1a.06).
 - **Código común:** toma `src/server/platform/guards.ts` (suma el paso `reauth` a los pasos de una ruta), y
-  nadie más lo toca mientras dure.
+  nadie más lo toca mientras dure; muda el tope de R3.8 de `users/settings.ts` a `platform/settings.ts` y
+  `confirmed` de `users/guards.ts` llama a la regla de la plataforma.
 - **Esfuerzo:** alto: el paso `reauth` de la plataforma, para Usuarios, Administración y ARCA.
 - **Leer:**
   1. `docs/technical/modules/sign-in.md` § 6 (la sesión) y § 18.4 («El paso de ruta `reauth`»).
@@ -270,7 +271,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   3. ADR-015.
   4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   5. Reutiliza: `confirmed` de `src/server/modules/users/guards.ts` (la confirmación reciente de la sesión)
-     y la forma de los pasos de `src/server/platform/guards.ts`.
+     y la forma de los pasos de `src/server/platform/guards.ts`; cómo anota un rechazo Usuarios (`rejected` de
+     `src/server/modules/users/routes.ts`: `users.rejected` con el motivo, una vez por ventana).
 - **Entrega:** un paso que cualquier ruta declara antes de lo suyo y que pide haberse identificado hace poco,
   igual que Usuarios.
 - **Terminado cuando:** una ruta de prueba con `reauth` sin la confirmación reciente se rechaza con el motivo

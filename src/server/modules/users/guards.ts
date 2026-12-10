@@ -2,7 +2,7 @@
 // estado HTTP de cada rechazo, en una sola tabla completa, y si se confirmó quién es hace poco.
 import type { UsersErrorCode } from '@ferrebress/shared/contracts/errors';
 import type { Context } from 'hono';
-import { createGuards } from '../../platform/guards.ts';
+import { confirmedRecently, createGuards } from '../../platform/guards.ts';
 import type { Platform } from '../../platform/modules.ts';
 import { sessionOf } from '../../platform/session.ts';
 import { usersSettings } from './settings.ts';
@@ -38,8 +38,5 @@ export function usersGuards(platform: Platform) {
   return { guards, limited };
 }
 
-// R3.8: con Google o la huella de los últimos minutos.
-export function confirmed(platform: Platform, c: Context) {
-  const at = sessionOf(c).confirmedAt;
-  return !!at && platform.clock.now().getTime() - at.getTime() < usersSettings.confirmWithinMs;
-}
+// R3.8: con Google o la huella de los últimos minutos; la regla es la del paso `reauth`.
+export const confirmed = (platform: Platform, c: Context) => confirmedRecently(platform, c);

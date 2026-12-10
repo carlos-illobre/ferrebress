@@ -1,8 +1,8 @@
 // Los pasos que una ruta declara antes de lo suyo, iguales para cualquier módulo: leer y validar
 // el cuerpo, frenar por límite de pedidos (anotándolo en la auditoría una vez por ventana) y anotar
 // en la auditoría con lo que trae cada pedido (diseño de 05, § 2): quién (la persona de la sesión o
-// la recién probada; si no, alguien sin entrar), el dispositivo y la dirección. Así la ruta queda
-// solo con su regla:
+// la recién probada; si no, alguien sin entrar), el dispositivo y la dirección, y pedir haberse
+// identificado hace poco (`reauth`, diseño de 01, § 18.4). Así la ruta queda solo con su regla:
 //
 //   http.post('/api/x', body.step, guards.limit(keys, window), (c) => hacer(body.of(c)))
 import type { Context, MiddlewareHandler } from 'hono';
@@ -10,7 +10,8 @@ import { deviceCodes } from './device.ts';
 import { fail } from './http.ts';
 import type { Window } from './limits/rate-limit.ts';
 import type { Platform } from './modules.ts';
-import type { RequestSession } from './session.ts';
+import { type RequestSession, sessionOf } from './session.ts';
+import { platformSettings } from './settings.ts';
 import type { Actor, AuditEvent } from './storage/audit/event.ts';
 
 // El tema que se anota cuando un pedido se frena, y cada cuánto como mucho por clave.
@@ -75,6 +76,13 @@ const recorder =
     });
   };
 
+// Si quien pregunta pasó por Google o la huella hace poco (02 · R3.8): la única regla para Usuarios,
+// los ajustes que piden volver a identificarse y cualquier ruta con el paso `reauth`.
+export function confirmedRecently({ clock }: Pick<Platform, 'clock'>, c: Context): boolean {
+  const at = sessionOf(c).confirmedAt;
+  return !!at && clock.now().getTime() - at.getTime() < platformSettings.confirmWithinMs;
+}
+
 export function createGuards(platform: Platform, throttled: ThrottledAudit) {
   const { limiter } = platform;
   const record = recorder(platform);
@@ -108,7 +116,19 @@ export function createGuards(platform: Platform, throttled: ThrottledAudit) {
     async (c, next) =>
       throttle(c, keysOf(c), window) ?? (await next());
 
-  return { record, recordOnce, throttle, tooMany, limit };
+  // El paso de una ruta que pide haberse identificado hace poco, después de `sessions.require`: sin
+  // eso, `confirm-first`, anotado como los rechazos de Usuarios (`<tema>.rejected` con el motivo),
+  // una vez por ventana y por persona.
+  const reauth: MiddlewareHandler = async (c, next) => {
+    if (confirmedRecently(platform, c)) return await next();
+    const { topic } = throttled;
+    recordOnce(c, `${topic}:confirm-first:${sessionOf(c).userId}`, `${topic}.rejected`, {
+      data: { reason: 'confirm-first' },
+    });
+    return fail(c, 403, 'confirm-first');
+  };
+
+  return { record, recordOnce, throttle, tooMany, limit, reauth };
 }
 
 export type Guards = ReturnType<typeof createGuards>;

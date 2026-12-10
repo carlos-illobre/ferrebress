@@ -886,7 +886,10 @@ cosa, manda esta.
 - **`sign-in/offline/` y el permiso `offline.work` pasan a `offline`**, con las pruebas de Zócalo 01 · E50
   y E51, y lo que decide la ventana (`offlineUntil`, `offlineSessionOver`) queda en `useOfflineWindow`.
 - **El paso de ruta `reauth`**, usable por cualquier ruta (cargar el certificado de ARCA), no solo por un
-  ajuste.
+  ajuste. Es de la plataforma (`guards.reauth`, después de `sessions.require`) y usa la misma regla que
+  Usuarios (`confirmedRecently`: Google o la huella de hace menos de 5 minutos, 02 · R3.8, con el tope en los
+  ajustes de la plataforma). Sin eso contesta `403 confirm-first` y lo anota como Usuarios: `<tema>.rejected`
+  con el motivo, una vez por ventana y por persona; el tema es el de las marcas de la ruta.
 
 **Pido:**
 
