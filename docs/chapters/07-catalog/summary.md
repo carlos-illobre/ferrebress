@@ -161,6 +161,6 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
   y nunca frena: siempre se puede tipear. Sin clave, con el tope alcanzado o con la IA apagada
   (Zócalo 10 · R1), se ve apagada y dice el motivo. La foto no se guarda: solo las palabras, en Quién hizo qué.
 
-## Lo que falta preguntar al retomarla
+## Lo que falta decidir
 
 Nada.

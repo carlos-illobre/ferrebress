@@ -66,7 +66,7 @@ La venta en curso. Es lo primero que se abre (R1.1).
   (R2.10).
 - Dejar la venta en espera y retomar otra (R2.11); vaciarla, con «Deshacer» (R2.13).
 - «Pasar a la caja», en el celular; con más de una computadora, eligiendo a cuál (R6.5).
-- «Buscar con una foto», en el celular, al lado de la caja de búsqueda (R2.16; 07 · pantalla 7).
+- «Buscar con una foto», al lado de la caja de búsqueda; en la computadora, la foto la saca el celular vinculado y, sin él, dice «Vinculá el celular» (R2.16; 07 · pantalla 7).
 - «No llevó», con su motivo opcional, también sin conexión (R19.1, R19.2, R19.6).
 - «Guardar como presupuesto», eligiendo la vigencia (R17.2, R17.3).
 - Tomar un pedido de cliente del producto que se está mirando (R18.1).

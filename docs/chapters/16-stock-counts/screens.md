@@ -59,7 +59,7 @@ cuántos productos no tienen.
 
 - Crear un sector, con solo su nombre; el repetido o el vacío se rechazan en el lugar (R2.1).
 - Renombrarlo y cambiarlo de lugar en la lista: en la computadora, arrastrándolo; en el celular, con
-  «Más adelante» y «Más atrás», sin arrastrar. Se guarda al hacerlo, con «Deshacer» (R1.6, R2.2).
+  «Subir» y «Bajar», sin arrastrar. Se guarda al hacerlo, con «Deshacer» (R1.6, R2.2).
 - Borrarlo: si tiene productos, antes dice cuántos quedan «Sin sector»; con un conteo abierto, no se
   puede y dice por qué (R2.6).
 - Abrir un sector (pantalla 3).

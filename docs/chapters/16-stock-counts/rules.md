@@ -56,8 +56,8 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **R2.2** **Están en una sola lista, que se ordena a mano** como se recorre el local. Un sector
   nuevo va al final. En la computadora, un sector se cambia de lugar arrastrándolo o con sus botones
   «Subir» y «Bajar»;
-  en el celular no se arrastra: cada sector tiene «Más adelante» y «Más atrás», que lo mueven un
-  lugar.
+  en el celular no se arrastra: cada sector tiene «Subir» y «Bajar», que lo mueven un lugar, como
+  en Listas.
 - **R2.3** **De cada sector se ve:** cuántos productos tiene, cuándo se cerró su último conteo y
   quién lo cerró (o «Nunca se contó»), y si tiene un conteo abierto, con quién lo empezó y cuándo.
 - **R2.4** **Un producto tiene un solo sector, o ninguno** («Sin sector»). Es el que se ve en la

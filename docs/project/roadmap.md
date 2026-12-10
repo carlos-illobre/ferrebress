@@ -178,8 +178,8 @@ paralelo»).
   direcciones de las dos computadoras (§ 11.2), que el aviso de la entrada todavía no trae.
 - [x] T127 [agente] Que las capturas salgan siempre iguales: la del código del vínculo esperaba el ícono
   de «Volver» en lugar del QR, y el botón de Google tardaba más de 5 s con todas en paralelo.
-- [ ] T128 [carlos] Los detalles gráficos de Quién hizo qué con «Actualizar solo» que quedaron
-  desprolijos: Carlos los marca cuando quiera verlos.
+- [x] T128 [carlos] Los detalles gráficos de Quién hizo qué con «Actualizar solo» que quedaron
+  desprolijos: Carlos los marca cuando quiera verlos. Hecho: los reemplaza la maqueta 1.5 (`audit-log`, `audit-tape`).
 - [x] T129 [carlos] Decidir ADR-018: que los tipos de las tablas se generen desde las migraciones
   con `kysely-codegen` sobre PGlite, en lugar de escribirlos a mano en cada `data.ts`.
 - [x] T130 [agente] Si se acepta ADR-018: `pnpm db:types`, un `tables.generated.ts` por esquema, los
@@ -340,9 +340,9 @@ No se construyen ahora; el diseño no les cierra la puerta.
   (lo elige el diseño técnico, con su ADR); se guardan las 7 últimas diarias, 4 semanales y 12
   mensuales; si una falla, llega un correo al Administrador; una vez por mes se prueba que una copia
   se recupera.
-- [ ] T115 [agente] La historia de un dato (05, con el módulo 07): todo lo que le pasó a una cosa,
+- [x] T115 [agente] La historia de un dato (05, con el módulo 07): todo lo que le pasó a una cosa,
   como el precio o el stock de un producto, leído de la auditoría. La auditoría ya guarda el dato
-  afectado con su índice; falta la pantalla y su consulta, que se diseñan con un producto real.
+  afectado con su índice; falta la pantalla y su consulta, que se diseñan con un producto real. Hecho: analizada en Catálogo (07), como parte de «Duplicados e historia».
 - [ ] T116 [carlos] Cuánto se guarda la auditoría (05, con T107): entera, 5 años; lo más viejo se
   archiva fuera de la base.
 - [ ] T111 [carlos] Probar en el ambiente de pruebas que la sesión vence (Zócalo 01 · R3.1, R3.5). Ya

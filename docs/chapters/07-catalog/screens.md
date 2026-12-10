@@ -34,7 +34,7 @@ que es de Vender (10); cada una se ve con su permiso, y el orden lo fija el men�
 **Muestra:**
 
 - Una caja para buscar (R3.1, R3.2), que busca mientras se escribe, esperando un momento entre letra
-  y letra para no pedir una vez por cada una, con «Escanear» al lado (el lector, 03 · pantalla 2).
+  y letra para no pedir una vez por cada una, con «Escanear» al lado (el lector, Zócalo 03 · pantalla 2).
 - Los filtros: por marca, «Sin precio», «Dados de baja» y «Sin foto» (R3.4, R1.6, R8.7). La marca se
   elige en una caja que sugiere las del catálogo mientras se escribe, y se combina con cualquiera de
   los otros; «Sin precio» y «Dados de baja» no van juntos: elegir uno saca el otro. «Sin foto» va
