@@ -211,8 +211,8 @@ paralelo»).
   T137 (la navegación sobre los roles de accesibilidad) y en T138 («Algo salió mal», que lee la
   página, y la actividad que mira el vínculo en cada pestaña).
 - [ ] T135 [carlos] La interfaz gráfica de toda la aplicación: las etapas de trabajo 2 (la maqueta:
-  Carlos eligió la 1.5, que es la maqueta final; falta su revisión contra las reglas, la 2b) y 4
-  (ponerla, con vistas nuevas sobre la misma lógica). Depende de T134.
+  Carlos eligió la 1.5, que es la maqueta final; la 2b, hecha y aprobada) y 4
+  (ponerla, con vistas nuevas sobre la misma lógica; falta esta). Depende de T134.
 - [x] T136 [agente] El redondeo nuevo (06 · R3.2 y R3.6, 00 · R8.2): los pasos de $ 0,05 a
   $ 10.000 con un 1 o un 5, «sin redondeo» como un centavo y los precios con los decimales del
   paso. Hoy la lista es la vieja. Con 07a, que es donde se ven los precios.
