@@ -4,7 +4,11 @@ import type {
   PermissionGroupDef,
 } from './permission-catalog/create-permission-catalog.ts';
 
-export const customersGroup: PermissionGroupDef = { id: 'customers', name: 'Clientes' };
+export const customersGroup: PermissionGroupDef = {
+  id: 'customers',
+  name: 'Clientes',
+  detail: 'Las fichas de los clientes y sus cuentas',
+};
 
 export const customersPermissions = [
   {

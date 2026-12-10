@@ -4,7 +4,11 @@ import type {
   PermissionGroupDef,
 } from './permission-catalog/create-permission-catalog.ts';
 
-export const processesGroup: PermissionGroupDef = { id: 'processes', name: 'Procesos' };
+export const processesGroup: PermissionGroupDef = {
+  id: 'processes',
+  name: 'Procesos',
+  detail: 'Cómo se hace cada cosa en el local',
+};
 
 export const processesPermissions = [
   {

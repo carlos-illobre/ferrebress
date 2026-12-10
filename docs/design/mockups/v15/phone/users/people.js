@@ -41,7 +41,7 @@
     { id: "catalog", name: "Catálogo", icon: "tags", detail: "Los productos, los proveedores y sus listas", perms: [
       { id: "viewCosts", name: "Ver costos", icon: "coins", desc: "Ver cómo cobra cada proveedor, sus listas, los costos con su explicación y los productos de cada proveedor" },
       { id: "manageSuppliers", name: "Administrar proveedores", icon: "truck", desc: "Dar de alta, cambiar, dar de baja y reactivar un proveedor, y cambiar cómo cobra" },
-      { id: "loadLists", name: "Cargar listas", icon: "file-down", desc: "Subir una lista, aplicarla y descartarla; cargar, cambiar y anular ofertas" },
+      { id: "loadLists", name: "Cargar listas", icon: "file-down", desc: "Subir una lista, aplicarla y descartarla; con «Otros formatos y ofertas», también cargar, cambiar y anular ofertas" },
       { id: "margins", name: "Cambiar márgenes", icon: "sliders-horizontal", desc: "Cambiar los márgenes y elegir el proveedor en uso", inc: ["viewCosts"] },
       { id: "productData", name: "Cambiar los datos de un producto", icon: "pencil", desc: "La unidad, el IVA, el código de barras, la foto, el mínimo, «Viene de a N» y los combos" },
       { id: "mergeProducts", name: "Unir productos", icon: "layers", desc: "Ver Duplicados, buscar duplicados, unir y separar", inc: ["viewCosts"] },

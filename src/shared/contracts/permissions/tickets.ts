@@ -4,7 +4,11 @@ import type {
   PermissionGroupDef,
 } from './permission-catalog/create-permission-catalog.ts';
 
-export const ticketsGroup: PermissionGroupDef = { id: 'tickets', name: 'Mejoras y errores' };
+export const ticketsGroup: PermissionGroupDef = {
+  id: 'tickets',
+  name: 'Mejoras y errores',
+  detail: 'Los avisos de todos',
+};
 
 export const ticketsPermissions = [
   {

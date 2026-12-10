@@ -7,7 +7,7 @@ import type {
 export const usersGroup: PermissionGroupDef = {
   id: 'users',
   name: 'Usuarios',
-  detail: 'Las personas, sus roles, sesiones y huellas',
+  detail: 'Quién entra, sus roles, sus sesiones y lo que hizo',
 };
 
 export const usersPermissions = [

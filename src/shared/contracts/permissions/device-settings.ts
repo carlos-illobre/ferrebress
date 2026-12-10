@@ -5,7 +5,11 @@ import type {
   PermissionGroupDef,
 } from './permission-catalog/create-permission-catalog.ts';
 
-export const settingsGroup: PermissionGroupDef = { id: 'settings', name: 'Configuración' };
+export const settingsGroup: PermissionGroupDef = {
+  id: 'settings',
+  name: 'Configuración',
+  detail: 'Lo que cada uno prende para sí',
+};
 
 export const deviceSettingsPermissions = [
   {

@@ -28,7 +28,8 @@ export type ClosedPermission<Id extends string> = Omit<PermissionDef<Id>, 'inclu
 
 export type PermissionCatalog<Id extends string> = {
   readonly groups: readonly PermissionGroupDef[];
-  // En el orden de los grupos y, dentro de cada uno, en el de la lista del armado.
+  // En el orden de los grupos y, dentro de cada uno, en el de `order` o, si no tiene, en el de la lista
+  // del armado.
   readonly permissions: readonly ClosedPermission<Id>[];
   isPermission(value: unknown): value is Id;
   permissionOf(id: Id): ClosedPermission<Id>;
@@ -41,6 +42,9 @@ type Options = {
   readonly groups: readonly PermissionGroupDef[];
   // Una inclusión sobre un permiso de otro módulo, que declara quien la necesita.
   readonly extends?: Readonly<Record<string, readonly string[]>>;
+  // El orden en que se muestran los permisos de un grupo que declaran varios módulos (02 · R7.1): nombra
+  // una vez a cada uno de sus permisos.
+  readonly order?: Readonly<Record<string, readonly string[]>>;
 };
 
 const fail = (problem: string): never => {
@@ -97,16 +101,35 @@ function checkClosed(
   }
 }
 
+function checkOrder(defs: readonly PermissionDef[], order: Options['order'] = {}) {
+  for (const [group, ids] of Object.entries(order)) {
+    const own = defs.filter((one) => one.group === group).map((one) => one.id);
+    const once = new Set(ids).size === ids.length && ids.length === own.length;
+    if (!once || own.some((id) => !ids.includes(id)))
+      fail(`el orden de «${group}» no nombra una vez a cada uno de sus permisos`);
+  }
+}
+
+// La posición de un permiso: su grupo y, dentro de él, su lugar en el orden del grupo o en la lista.
+function rankOf(defs: readonly PermissionDef[], options: Options) {
+  const groupOrder = options.groups.map((group) => group.id);
+  return (one: PermissionDef) => {
+    const within = options.order?.[one.group]?.indexOf(one.id) ?? defs.indexOf(one);
+    return groupOrder.indexOf(one.group) * defs.length + within;
+  };
+}
+
 export function createPermissionCatalog<Id extends string>(
   defs: readonly PermissionDef<Id>[],
   options: Options,
 ): PermissionCatalog<Id> {
   const closed = closeIncludes(directIncludes(defs, options.extends));
   checkClosed(defs, closed, options.groups);
-  const groupOrder = options.groups.map((group) => group.id);
-  const permissions = defs
-    .map((one) => ({ ...one, includes: closed.get(one.id) as Id[] }))
-    .sort((a, b) => groupOrder.indexOf(a.group) - groupOrder.indexOf(b.group));
+  checkOrder(defs, options.order);
+  const rank = rankOf(defs, options);
+  const permissions = [...defs]
+    .sort((a, b) => rank(a) - rank(b))
+    .map((one) => ({ ...one, includes: closed.get(one.id) as Id[] }));
   const closedById = new Map<string, ClosedPermission<Id>>(permissions.map((one) => [one.id, one]));
   const permissionOf = (id: Id) => closedById.get(id) as ClosedPermission<Id>;
   return {

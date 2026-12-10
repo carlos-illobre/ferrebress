@@ -8,7 +8,7 @@ import type {
 export const administrationGroup: PermissionGroupDef = {
   id: 'administration',
   name: 'Administración',
-  detail: 'Los ajustes que valen para todos',
+  detail: 'Los ajustes de todos, las anomalías, la IA y ARCA',
 };
 
 export const administrationPermissions = [

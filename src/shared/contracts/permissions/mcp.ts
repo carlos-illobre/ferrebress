@@ -4,7 +4,11 @@ import type {
   PermissionGroupDef,
 } from './permission-catalog/create-permission-catalog.ts';
 
-export const mcpGroup: PermissionGroupDef = { id: 'mcp', name: 'Conectar una IA' };
+export const mcpGroup: PermissionGroupDef = {
+  id: 'mcp',
+  name: 'Conectar una IA',
+  detail: 'Una IA propia que hace lo que puede la persona',
+};
 
 export const mcpPermissions = [
   {

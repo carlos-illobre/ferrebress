@@ -33,8 +33,7 @@ import { stockCountsPermissions } from '../contracts/permissions/stock-counts.ts
 import { ticketsGroup, ticketsPermissions } from '../contracts/permissions/tickets.ts';
 import { usersGroup, usersPermissions } from '../contracts/permissions/users.ts';
 
-// El orden de la lista es el de cada grupo por dentro. Vender va después de la IA porque suma a
-// Administración el certificado de ARCA, que va al final de ese grupo.
+// El orden de la lista es el de cada grupo por dentro, salvo en los que da `order`.
 export const catalog = createPermissionCatalog(
   [
     ...usersPermissions,
@@ -75,6 +74,31 @@ export const catalog = createPermissionCatalog(
       settingsGroup,
       mcpGroup,
     ],
+    // Los grupos que declaran varios módulos, en el orden de 02 · R7.1 y de la maqueta.
+    order: {
+      catalog: [
+        'price-lists.costs',
+        'price-lists.suppliers',
+        'price-lists.load',
+        'catalog.margins',
+        'catalog.products',
+        'catalog.merge',
+        'price-lists.ai-chat',
+        'catalog.duplicates',
+        'price-lists.ai-readers',
+        'price-lists.formats',
+        'price-lists.own',
+        'price-lists.dollars',
+      ],
+      administration: [
+        'settings.change',
+        'anomalies.review',
+        'administration.full',
+        'ai.use',
+        'ai.key',
+        'sales.arca-certificate',
+      ],
+    },
     // Quién hizo qué todavía muestra los costos sin taparlos: hasta que E1a.23 ponga `shownWith` en sus
     // grupos, quien lo ve tiene que tener «Ver costos» (05 · R3.1).
     extends: { 'audit-log.view': ['price-lists.costs'] },

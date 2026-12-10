@@ -41,7 +41,7 @@ una línea, en el [resumen](summary.md).
   |---|---|
   | Ver costos | Ver cómo cobra cada proveedor, sus listas, los costos con su explicación y los productos de cada proveedor, y bajar el archivo original de una lista |
   | Administrar proveedores | Dar de alta, cambiar, dar de baja y reactivar un proveedor, y cambiar cómo cobra |
-  | Cargar listas | Subir una lista, aplicarla y descartarla; cargar, cambiar y anular ofertas (R13) |
+  | Cargar listas | Subir una lista, aplicarla y descartarla; con «Otros formatos y ofertas», también cargar, cambiar y anular ofertas (R13, R17.4) |
 
   «Administrar proveedores» y «Cargar listas» incluyen «Ver costos»: al tildar cualquiera de los dos
   en un rol, se tilda solo (02 · R7.1). Como todo permiso nuevo, se le suman solos al rol

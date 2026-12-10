@@ -1,4 +1,4 @@
-// Los permisos del catálogo de productos (07 · R4.3, R16.1, R17.2), con el grupo Catálogo, que comparte
+// Los permisos del catálogo de productos (07 · R4.3, R10.4, R16.1, R17.2), con el grupo Catálogo, que comparte
 // con las listas de precios.
 import type {
   PermissionDef,
@@ -8,7 +8,7 @@ import type {
 export const catalogGroup: PermissionGroupDef = {
   id: 'catalog',
   name: 'Catálogo',
-  detail: 'Los productos, sus márgenes, los proveedores, sus listas de precios y los costos',
+  detail: 'Los productos, los proveedores y sus listas',
 };
 
 export const catalogPermissions = [
@@ -17,14 +17,15 @@ export const catalogPermissions = [
     group: 'catalog',
     name: 'Cambiar márgenes',
     explanation:
-      'Elegir el margen de cada producto, que forma su precio de venta. Incluye «Ver costos»: quien elige un margen ve el costo sobre el que lo pone.',
+      'Elegir el margen de cada producto, que forma su precio de venta, y el proveedor en uso. Incluye «Ver costos»: quien elige un margen ve el costo sobre el que lo pone.',
     includes: ['price-lists.costs'],
   },
   {
     id: 'catalog.products',
     group: 'catalog',
     name: 'Cambiar los datos de un producto',
-    explanation: 'Cambiar la unidad y el IVA de un producto.',
+    explanation:
+      'Cambiar la unidad, el IVA, el código de barras, la foto, el mínimo y «Viene de a N» de un producto, y armar combos.',
     includes: [],
   },
   {

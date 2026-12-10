@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { catalog } from './permissions.ts';
 
-// El catálogo cerrado entero (arquitectura, «El catálogo»): cada permiso, en su grupo, con todo lo que
-// incluye, directo o encadenado. Una inclusión nueva cambia esta tabla y se ve en el commit.
+// El catálogo cerrado entero (arquitectura, «El catálogo»): cada permiso, en su grupo y en el orden en
+// que se muestra (el de la tabla, 02 · R7.1 y la maqueta), con todo lo que incluye, directo o
+// encadenado. Una inclusión nueva cambia esta tabla y se ve en el commit.
 const closedCatalog = {
   users: {
     'users.view': '',
@@ -85,12 +86,15 @@ const marked = (mark: 'superadmin' | 'personal') =>
   catalog.permissions.filter((one) => one[mark]).map((one) => one.id);
 
 describe('el catálogo de permisos de la ferretería (02 · R7.1, R9.2)', () => {
-  it('cada permiso, en su grupo, con todo lo que incluye, como la tabla de la arquitectura', () => {
-    const closed: Record<string, Record<string, string>> = {};
+  it('cada permiso, en su grupo y en su orden, con todo lo que incluye, como la tabla de la arquitectura', () => {
+    const closed: Record<string, [string, string][]> = {};
     for (const one of catalog.permissions) {
-      closed[one.group] = { ...closed[one.group], [one.id]: [...one.includes].sort().join(' ') };
+      const includes = [...one.includes].sort().join(' ');
+      closed[one.group] = [...(closed[one.group] ?? []), [one.id, includes]];
     }
-    expect(closed).toEqual(closedCatalog);
+    expect(Object.entries(closed)).toEqual(
+      Object.entries(closedCatalog).map(([group, ones]) => [group, Object.entries(ones)]),
+    );
   });
 
   it('solo el Superadministrador tiene la clave de la IA y el certificado de ARCA; tres son «Para vos»', () => {
@@ -100,6 +104,42 @@ describe('el catálogo de permisos de la ferretería (02 · R7.1, R9.2)', () => 
       'device-link.mirror',
       'keyboard-shortcuts.use',
     ]);
+  });
+
+  // Configuración y Conectar una IA no están en la maqueta: su línea la dice 02-users/screens.md.
+  it('cada grupo lleva su línea: la de la maqueta (people.js) o, si no está en ella, la de screens.md', () => {
+    const details = Object.fromEntries(catalog.groups.map((one) => [one.id, one.detail]));
+    expect(details).toEqual({
+      users: 'Quién entra, sus roles, sus sesiones y lo que hizo',
+      sales: 'El mostrador, las ventas del día, los cambios y las devoluciones',
+      catalog: 'Los productos, los proveedores y sus listas',
+      stock: 'El stock, los fallados y los conteos',
+      purchases: 'Los pedidos a proveedores, lo que llega y lo que se les debe',
+      customers: 'Las fichas de los clientes y sus cuentas',
+      cash: 'La caja del día, sus movimientos y sus cierres',
+      business: 'Cómo va el negocio, la ganancia y los gastos',
+      tickets: 'Los avisos de todos',
+      processes: 'Cómo se hace cada cosa en el local',
+      offline: 'Seguir trabajando cuando se corta internet',
+      administration: 'Los ajustes de todos, las anomalías, la IA y ARCA',
+      settings: 'Lo que cada uno prende para sí',
+      mcp: 'Una IA propia que hace lo que puede la persona',
+    });
+  });
+
+  it('07 · R4.3: «Cambiar márgenes» y «Cambiar los datos de un producto» dicen todo lo que dejan hacer', () => {
+    expect(catalog.permissionOf('catalog.margins').explanation).toBe(
+      'Elegir el margen de cada producto, que forma su precio de venta, y el proveedor en uso. Incluye «Ver costos»: quien elige un margen ve el costo sobre el que lo pone.',
+    );
+    expect(catalog.permissionOf('catalog.products').explanation).toBe(
+      'Cambiar la unidad, el IVA, el código de barras, la foto, el mínimo y «Viene de a N» de un producto, y armar combos.',
+    );
+  });
+
+  it('08 · R1.2: «Cargar listas» dice que las ofertas piden además «Otros formatos y ofertas»', () => {
+    expect(catalog.permissionOf('price-lists.load').explanation).toBe(
+      'Subir una lista, aplicarla y descartarla; con «Otros formatos y ofertas», también cargar, cambiar y anular ofertas. Incluye «Ver costos».',
+    );
   });
 
   it('cada permiso tiene su nombre y su explicación', () => {
@@ -147,7 +187,7 @@ describe('el catálogo de permisos de la ferretería (02 · R7.1, R9.2)', () => 
     ]);
   });
 
-  it('02 · E71: «Ver costos» no trae «Ver la ganancia»', () => {
+  it('02 · E71 (la parte del catálogo): «Ver costos» no trae «Ver la ganancia»', () => {
     expect(catalog.withIncluded(['price-lists.costs'])).toEqual(['price-lists.costs']);
   });
 

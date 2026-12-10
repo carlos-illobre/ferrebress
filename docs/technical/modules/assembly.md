@@ -47,6 +47,7 @@ import { salesGroup, salesPermissions } from '../contracts/permissions/sales.ts'
 // … un import por módulo
 export const catalog = createPermissionCatalog([...usersPermissions, ...salesPermissions /* … */], {
   groups: [usersGroup, salesGroup /* … en el orden de 02 · E66 */],
+  order: { catalog: ['price-lists.costs', /* … */], administration: ['settings.change', /* … */] },
   extends: { 'audit-log.view': ['price-lists.costs'] }, // hasta E1a.23
 });
 ```
@@ -55,9 +56,11 @@ export const catalog = createPermissionCatalog([...usersPermissions, ...salesPer
   (`usersGroup`): Caja y Negocio, `business-overview`; Catálogo, `catalog`; Depósito, `stock`;
   Configuración, `device-settings`. Un módulo suma permisos al grupo de otro con solo nombrarlo (las
   listas, los conteos, la IA, el certificado de ARCA). `detail` es la línea que acompaña al grupo en la
-  pantalla del rol; la tienen Usuarios, Catálogo, Sin conexión y Administración.
-- **El orden de la lista de permisos** es el orden dentro de cada grupo: Vender va después de la IA para
-  que el certificado de ARCA quede al final de Administración.
+  pantalla del rol, con el texto de la maqueta (`people.js`); la de Configuración y la de Conectar una IA,
+  que la maqueta no tiene, la dice `02-users/screens.md`.
+- **El orden dentro de cada grupo** es el de 02 · R7.1 y la maqueta: el de la lista de permisos, salvo en
+  los grupos a los que suman varios módulos (Catálogo y Administración), cuyo orden da `order`, que nombra
+  una vez a cada permiso del grupo (si no, falla al arrancar).
 - **`createPermissionCatalog`** está en `permissions/permission-catalog/`, aparte de los archivos de cada
   módulo (`permissions/catalog.ts` es el del módulo `catalog`). Devuelve los grupos, los permisos ya
   cerrados (`includes`, directo y encadenado), `isPermission`, `permissionOf` y `withIncluded`.

@@ -23,7 +23,8 @@ export const priceListsPermissions = [
     id: 'price-lists.load',
     group: 'catalog',
     name: 'Cargar listas',
-    explanation: 'Subir una lista de precios, aplicarla y descartarla. Incluye «Ver costos».',
+    explanation:
+      'Subir una lista, aplicarla y descartarla; con «Otros formatos y ofertas», también cargar, cambiar y anular ofertas. Incluye «Ver costos».',
     includes: ['price-lists.costs'],
   },
   {

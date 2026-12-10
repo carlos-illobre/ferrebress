@@ -7,7 +7,7 @@ import type {
 export const offlineGroup: PermissionGroupDef = {
   id: 'offline',
   name: 'Sin conexión',
-  detail: 'Entrar con la huella sin internet',
+  detail: 'Seguir trabajando cuando se corta internet',
 };
 
 export const offlinePermissions = [

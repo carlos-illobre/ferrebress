@@ -37,6 +37,14 @@ describe('el catálogo de permisos (ADR-027)', () => {
     expect(catalog.groups.map((one) => one.name)).toEqual(['Primero', 'Segundo']);
   });
 
+  it('dentro de un grupo con su orden, los pone en ese orden aunque los declaren módulos distintos', () => {
+    const catalog = createPermissionCatalog(
+      [def('a.one'), def('a.two'), def('b.one', [], { group: 'second' }), def('c.one')],
+      { groups, order: { first: ['a.two', 'c.one', 'a.one'] } },
+    );
+    expect(catalog.permissions.map((one) => one.id)).toEqual(['a.two', 'c.one', 'a.one', 'b.one']);
+  });
+
   it('reconoce los identificadores del catálogo y nada más', () => {
     const catalog = createPermissionCatalog([def('a.one')], { groups });
     expect(catalog.isPermission('a.one')).toBe(true);
@@ -100,6 +108,16 @@ describe('el catálogo de permisos (ADR-027)', () => {
       expect(create([def('a.one', [], { group: 'ghost' })])).toThrow(
         '«a.one» es del grupo «ghost», que no está',
       );
+    });
+
+    it('el orden de un grupo que no nombra a cada uno de sus permisos una vez', () => {
+      const ordered = (order: string[]) => () =>
+        createPermissionCatalog([def('a.one'), def('a.two')], { groups, order: { first: order } });
+      expect(ordered(['a.one'])).toThrow(
+        'el orden de «first» no nombra una vez a cada uno de sus permisos',
+      );
+      expect(ordered(['a.one', 'a.two', 'a.one'])).toThrow('el orden de «first»');
+      expect(ordered(['a.one', 'a.two', 'b.one'])).toThrow('el orden de «first»');
     });
   });
 });

@@ -5,8 +5,16 @@ import type {
   PermissionGroupDef,
 } from './permission-catalog/create-permission-catalog.ts';
 
-export const cashGroup: PermissionGroupDef = { id: 'cash', name: 'Caja' };
-export const businessGroup: PermissionGroupDef = { id: 'business', name: 'Negocio' };
+export const cashGroup: PermissionGroupDef = {
+  id: 'cash',
+  name: 'Caja',
+  detail: 'La caja del día, sus movimientos y sus cierres',
+};
+export const businessGroup: PermissionGroupDef = {
+  id: 'business',
+  name: 'Negocio',
+  detail: 'Cómo va el negocio, la ganancia y los gastos',
+};
 
 export const businessOverviewPermissions = [
   {
