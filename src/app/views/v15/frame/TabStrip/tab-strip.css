@@ -1,0 +1,38 @@
+/* La tira de pestañas (maqueta: v15.css «Las pestañas» en la computadora, phone.css «.ph-tabs» en el
+   celular): la pieza tabs/ debajo del título. La fila que mide queda escondida, del ancho de la tira, sin
+   cortar ni correr nada. */
+.tab-strip {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  margin: 14px var(--s8) 0;
+}
+.tab-strip.is-phone {
+  margin: 0;
+  padding: 4px 16px 6px;
+}
+.tab-measure {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.tab-measure .tab {
+  flex: none;
+  white-space: nowrap;
+}
+.tab-strip .tabs:not(.tab-measure) {
+  max-width: 100%;
+  overflow: hidden;
+}
+.tab-strip .tab {
+  white-space: nowrap;
+}
+.tab-more-pop {
+  top: calc(100% + 6px);
+  left: auto;
+  right: 0;
+  width: 260px;
+}

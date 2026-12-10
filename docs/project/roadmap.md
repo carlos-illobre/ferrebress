@@ -309,6 +309,10 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
 - [ ] T175 [agente] Que lo que eligió cada persona en Configuración (`modules/device-settings/preferences.ts`)
   se guarde con `platform/device/by-person.ts`, como la copia de los atajos (E1a.27): las dos guardan lo
   de cada persona en el dispositivo, con tope de 20 y validado al leer, y hoy lo hacen cada una a su modo.
+- [ ] T176 [agente] Las capturas del marco de la 1.5 (E1a.25 y E1a.26), en claro y oscuro, en la computadora
+  y el celular, y tocando en el navegador de verdad Más, el «…» y la tarjeta de la conexión, en
+  `tests/screens/` con la imagen de Playwright de Docker: van con las de T172, en E1a.34, cuando E1a.35 monte
+  la 1.5. Los paquetes dejaron las pruebas del marco, pero la sesión no tenía Docker ni navegador.
 
 ## Separar Zócalo (etapa 2c)
 

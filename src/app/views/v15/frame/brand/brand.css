@@ -1,0 +1,32 @@
+/* El logo del menú (maqueta, v15.css «El marco»): agrandado, el logo de 40 px; minimizado, el isotipo de
+   34. La versión la elige el modo; la paleta no la toca (00 · R13.2, E127). */
+.brand .logo {
+  height: 40px;
+  width: auto;
+}
+.brand .iso {
+  display: none;
+  width: 34px;
+  height: 34px;
+}
+.brand .logo-dark {
+  display: none;
+}
+html[data-theme="dark"] .brand .logo-light {
+  display: none;
+}
+html[data-theme="dark"] .brand .logo-dark {
+  display: block;
+}
+.app.is-collapsed .brand .logo {
+  display: none;
+}
+.app.is-collapsed .brand .iso-light {
+  display: block;
+}
+html[data-theme="dark"] .app.is-collapsed .brand .iso-light {
+  display: none;
+}
+html[data-theme="dark"] .app.is-collapsed .brand .iso-dark {
+  display: block;
+}

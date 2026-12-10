@@ -1,0 +1,71 @@
+/* El marco (maqueta, v15.css «El marco» y phone.css «.ph-app»): la grilla del menú y lo principal en la
+   computadora, que se achica al minimizar; la columna con la barra de abajo en el celular. Sin conexión,
+   lo que no anda se ve gris (00 · R4.4). */
+.app {
+  display: grid;
+  grid-template-columns: 232px 1fr;
+  height: 100vh;
+  transition: grid-template-columns var(--time-nav) var(--ease);
+}
+.app.is-collapsed {
+  grid-template-columns: 64px 1fr;
+}
+.main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--wash);
+}
+.screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--s5) var(--s8);
+}
+.ph-app {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+}
+.ph-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ph-app .screen {
+  overflow: visible;
+  padding: var(--s4) 16px;
+}
+.offline-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  margin: 12px var(--s8) 0;
+  padding: 8px 8px 8px 14px;
+  border-radius: var(--radius);
+  background: var(--sunken-2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+}
+.ph-app .offline-banner {
+  margin: 8px 16px 0;
+}
+.is-offline-dim {
+  filter: grayscale(1);
+  opacity: 0.5;
+  pointer-events: none;
+  user-select: none;
+}
+html[data-motion="off"] .app {
+  transition: none;
+}

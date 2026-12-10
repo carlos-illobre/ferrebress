@@ -4,6 +4,10 @@
 export { useMenuCount, useMoreCount } from './counts.ts';
 export { type ActionGroup, groupActions } from './kit/actions.ts';
 export { shownFilters } from './kit/filters.ts';
+export type { ShownOption, ShownPart, ShownTab } from './layout/shown.ts';
+export { layoutTexts } from './layout/texts.ts';
+export { useEye, useThemeToggle } from './layout/use-appearance.ts';
+export { type FrameInput, type FrameModel, type Measure, useFrame } from './layout/use-frame.ts';
 export {
   allowed,
   exists,

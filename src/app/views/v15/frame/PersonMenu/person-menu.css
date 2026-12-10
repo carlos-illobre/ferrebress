@@ -1,0 +1,91 @@
+/* El menú de la persona y los menús flotantes del marco (maqueta, v15.css «Menú flotante» y la versión
+   1.5): la tarjeta flotante al lado del menú, sus renglones de 40 px, el avatar y los roles en pastillas. */
+.side-pop {
+  position: absolute;
+  z-index: 20;
+  left: calc(100% + 8px);
+  width: 280px;
+  padding: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-3);
+  animation: pop-in var(--time) var(--ease) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+.person-pop {
+  bottom: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.person-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: var(--s3) var(--s3) 0;
+}
+.menu-sep {
+  height: 1px;
+  margin: 2px 0;
+  background: var(--border);
+}
+/* Cada opción es la `.menu-item` de la pieza dots/ (dots.css); acá, lo que suma el menú del marco. */
+.menu-list {
+  display: grid;
+  gap: 2px;
+}
+.menu-item small {
+  display: block;
+  color: var(--text-2);
+  font-size: 13px;
+  font-weight: 550;
+}
+.menu-item.is-disabled {
+  color: var(--text-3);
+  cursor: default;
+}
+.menu-item.is-disabled:hover {
+  background: none;
+}
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pine-soft);
+  color: var(--pine);
+  font: 600 14px / 1 var(--font-display);
+}
+.avatar-large {
+  width: 56px;
+  height: 56px;
+  font-size: 18px;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-round);
+  background: var(--pine-soft);
+  color: var(--pine-text);
+  font: 500 13px / 1 var(--font-display);
+}
+html[data-motion="off"] .side-pop {
+  animation: none;
+}
+.person-pop .pills {
+  padding: 0 var(--s3);
+}

@@ -2,6 +2,7 @@
 // avisos (la versión nueva, «Algo salió mal»). Su vista está en views/basic/frame.
 
 export { setMenuCount, useMenuCount } from './counts.ts';
+export { provideReport } from './layout/report.ts';
 export { isMenuPath, moreOptions, parts } from './menu.ts';
 export { forgetReport, watchCrashes } from './notices/crash/crash.ts';
 export {

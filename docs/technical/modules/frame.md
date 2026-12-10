@@ -226,6 +226,21 @@ componentes; ADR-026). Cada pieza dibuja lo que le da el modelo del marco (`useF
   marca y no hace nada al tocarla; por la dirección, el marco abre la pantalla «Próximamente» con el
   menú y las pestañas de su parte.
 
+- **El modelo de la vista** está en `modules/frame/layout/` y sale por `model.ts`: `useFrame({ person,
+  worksOffline, onSignOut })` arma, sobre el menú que ve la persona, las partes, las de la barra de abajo
+  y las opciones de Más con su número y sus marcas (`soon`: todas sus pestañas están pronto; `off`: sin
+  conexión, ninguna de las que existen anda), la pestaña abierta, las dos partes adonde ir desde
+  «Próximamente» (las dos primeras que abren algo, sin la abierta), la tira (`tabs`, `partName`, `fit`),
+  `go(tab)` (no hace nada con una pestaña pronto o gris, y cierra Más), Más abierto, el menú minimizado,
+  «Avisar» y «Salir». `worksOffline` dice si el dispositivo tiene «Trabajar sin conexión»: con él, sin red,
+  sigue lo que declara `offline: 'works'`; sin él, todo se pone gris (E24, E25). Lo pasa el armado.
+- **`Frame/`** arma las piezas: en la computadora, el menú a la izquierda y, a la derecha, la cabecera y
+  el área de trabajo; en el celular, la cabecera, el área y la barra de abajo. Con la pestaña abierta
+  gris, el área queda inerte (se lee, no se toca) con el aviso «Sin conexión» arriba, a la vista sin
+  tocar nada (E67). **`Soon/`** es «Próximamente»: también cuando una pantalla no se puede bajar sin red.
+- **«Avisar»**, en el menú de la persona, llama a lo que pone `tickets` con `provideReport(run)`
+  (`index.ts`); sin él, un aviso dice «Avisar · pronto.». Elegir «Avisar» o «Salir» cierra el menú.
+
 **Lo que se espeja** (architecture.md, «Lo que se ve vive en valores con nombre»): la dirección (como
 hoy) y Más abierto (`frame.more`, un valor con nombre: es lo abierto encima). **Queda local**, con su
 comentario: el menú minimizado, la tarjeta de la conexión, el ojo (de la persona en ese dispositivo,
@@ -382,9 +397,12 @@ impresos, `fullDateOf` (dd/mm/aaaa) (Zócalo 00 · E47, E66, E87).
 
 - El nombre sale de `src/shared/contracts/product.ts` (existe); el manifiesto del ambiente de pruebas
   dice «Ferrebress pruebas» (E125, E126).
-- **El logo** del menú es el SVG de `docs/design/mockups/v15/common/brand/`, en `views/v15/frame/brand/`:
-  dos versiones (fondo claro y oscuro) elegidas por el modo con CSS; sus colores son fijos, no variables
-  de la paleta (E127).
+- **El logo** del menú son las formas del SVG de `docs/design/mockups/v15/common/brand/`, en
+  `views/v15/frame/brand/shapes.ts`, dibujadas en línea: la F con el nombre y el isotipo, cada uno para
+  fondo claro y oscuro, elegidos por el modo con CSS; cambia solo el color de la F y del nombre. Los
+  colores son los de la marca, fijos, no variables de la paleta (E127).
+- **Los íconos de la aplicación instalada** (`src/app/public/icons/`, que nombran el manifiesto y
+  `index.html`) son el isotipo sobre crema (`#FBF8F2`), como el ícono de 512 de la maqueta (E125).
 
 ### 7.12. Los lugares con nombre (`slots/`)
 

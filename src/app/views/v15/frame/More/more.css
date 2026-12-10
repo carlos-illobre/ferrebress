@@ -1,0 +1,32 @@
+/* Más (maqueta: el menú flotante de 260 px al lado del botón en la computadora; la hoja del celular con
+   la persona arriba y las opciones en tarjetas). */
+.more-pop {
+  top: 0;
+  width: 260px;
+}
+.more-person {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 4px 0 14px;
+}
+.more-person .grow {
+  flex: 1;
+  min-width: 0;
+}
+.more-name {
+  margin-bottom: 6px;
+  font: 600 16px / 22px var(--font-display);
+}
+.more-list {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.more-list + .more-list {
+  margin-top: 12px;
+}
+.more-list .menu-item {
+  min-height: 48px;
+}

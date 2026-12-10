@@ -1,0 +1,54 @@
+/* La cabecera (maqueta: v15.css «.header» en la computadora; phone.css «.ph-head» en el celular). */
+.t-title {
+  margin: 0;
+  color: var(--ink);
+  font: 600 26px / 32px var(--font-display);
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  min-height: 60px;
+  padding: 22px var(--s8) 0;
+}
+.header .titles {
+  min-width: 0;
+}
+.header .actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-left: auto;
+}
+.ph-head {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px 10px;
+}
+.ph-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 40px;
+}
+.ph-title-row h1 {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ph-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.ph-actions:empty {
+  display: none;
+}
+.ph-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}

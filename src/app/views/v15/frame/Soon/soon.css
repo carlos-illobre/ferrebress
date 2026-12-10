@@ -1,0 +1,42 @@
+/* «Próximamente» (maqueta, v15.css «.soon-page» y «.soon-card»): la tarjeta en el medio, con el reloj de
+   arena en su cuadro, el título, la línea y los botones suaves. */
+.soon-page {
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.soon-card {
+  width: min(420px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 40px 36px 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  text-align: center;
+}
+.soon-card .badge {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  background: var(--pine-soft);
+  color: var(--pine);
+}
+.soon-card h2 {
+  margin: 6px 0 0;
+  font: 600 24px / 30px var(--font-display);
+}
+.soon-card p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.soon-exits {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
