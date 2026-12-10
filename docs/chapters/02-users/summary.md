@@ -11,7 +11,8 @@ sesiones son de Zócalo (Zócalo 02). Reglas completas en [rules.md](rules.md).
 ## Cada regla en una línea
 
 - **Los permisos:** los grupos Vender, Catálogo, Depósito, Compras, Clientes, Caja y Negocio, y
-  «Cargar el certificado de ARCA» en Administración; «Ver quién hizo qué» incluye «Ver costos»; «Ver
+  «Cargar el certificado de ARCA» en Administración; «Ver quién hizo qué» no incluye «Ver costos» (los
+  tapa, 05 · R3.1); «Ver
   la ganancia» incluye «Ver cómo va el negocio», «Ver costos» y «Ver la deuda con proveedores», y
   «Ajustar la caja», «Ver los cierres de caja» (R7.1).
 - **El Superadministrador:** además de la clave de la IA, el único con «Cargar el certificado de

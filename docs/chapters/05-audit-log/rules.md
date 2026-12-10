@@ -24,11 +24,13 @@ entero (Zócalo 05).
 
 ## 3. Quién lo ve
 
-- **R3.1** **«Ver quién hizo qué» incluye «Ver costos»** (08 · R1.2): las acciones de las listas y del
-  catálogo muestran costos, márgenes y precios, y con eso se saca el costo (07 · R4.1).
+- **R3.1** **«Ver quién hizo qué» no incluye «Ver costos»** (08 · R1.2): en las acciones de las listas
+  y del catálogo, los costos, los márgenes y los precios de compra se ven solo con «Ver costos»; sin él,
+  la acción se ve igual, con esos números tapados por «$ •••», porque con ellos se saca el costo
+  (07 · R4.1).
 - **R3.2** **Los importes de las otras pantallas** (la caja, los cobros y los pagos, la cuenta corriente
-  de un cliente, lo que se les debe a los proveedores y las ventas de otros días) se ven en una acción
-  solo si la persona tiene el permiso que los muestra en la pantalla de donde viene la acción. Sin él,
+  de un cliente, lo que se les debe a los proveedores y las ventas de otros días) se ven en una acción,
+  como los costos (R3.1), solo si la persona tiene el permiso que los muestra en la pantalla de donde viene la acción. Sin él,
   la acción se ve igual, con el importe tapado por «$ •••». «Ver quién hizo qué» no incluye esos
   permisos.
 

@@ -25,8 +25,9 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
   | Negocio | Ver cómo va el negocio · Ver la ganancia · Cargar gastos · Cómo va el negocio completo | 14 · R9.2; «Cómo va el negocio completo», R9.2 |
   | Administración | Cargar el certificado de ARCA, que se suma a los de Zócalo | 10 · R10.13 |
 
-  «Ver quién hizo qué» (Zócalo 05 · R3.1) incluye además «Ver costos»: las acciones de las listas y
-  del catálogo muestran costos, márgenes y precios (05 · R3.1).
+  «Ver quién hizo qué» (Zócalo 05 · R3.1) no incluye ningún permiso de ver de Ferrebress: en sus
+  acciones, los costos y los importes se tapan a quien no tiene el permiso que los muestra (05 · R3.1
+  y R3.2).
 
   «Vender sobre el límite» deja cobrar en cuenta corriente pasándose del límite del cliente
   (10 · R5.7), y «Ajustar la caja», anotar un «Ajuste de caja» (14 · R7.2): cada uno es un permiso

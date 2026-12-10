@@ -13,7 +13,8 @@ Lo que Ferrebress pone en Quién hizo qué de Zócalo. El registro y su pantalla
 - **Los grupos:** Catálogo, Vender, Depósito, Compras, Clientes, Caja y Negocio (R2.1).
 - **Lo privado:** de los datos personales de clientes y de proveedores (la lista de 13 · R12.3), qué
   dato cambió, sin sus valores (R2.5).
-- **Quién lo ve:** «Ver quién hizo qué» incluye «Ver costos» (R3.1).
+- **Quién lo ve:** en las acciones, los costos y los importes de otras pantallas se ven solo con el
+  permiso que los muestra en su pantalla; sin él, tapados (R3.1, R3.2).
 - **En rojo:** una venta anulada (R4.4).
 
 ## Lo que falta decidir

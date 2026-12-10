@@ -103,8 +103,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 
 - **R4.1** **Ver el catálogo y los precios de venta pide solo la sesión.** Con «Ver costos» se ven
   además el margen, el proveedor, el costo y «Así se calcula»; sin él, solo el precio de venta: con el
-  margen y el precio a la vista se podría sacar el costo. Por lo mismo, «Ver quién hizo qué» incluye
-  «Ver costos» (05 · R3.1).
+  margen y el precio a la vista se podría sacar el costo. Por lo mismo, en Quién hizo qué los costos
+  se tapan a quien no tiene «Ver costos» (05 · R3.1).
 - **R4.2** **El servidor controla cada cambio:** sin el permiso, lo rechaza sin cambiar nada,
   diciendo qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué
   (Zócalo 05 · R1.2).
