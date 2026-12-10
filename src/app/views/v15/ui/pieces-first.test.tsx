@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/preact';
+import { act, fireEvent, render, screen, within } from '@testing-library/preact';
 import { describe, expect, it, vi } from 'vitest';
 import { Dialog } from './dialog/Dialog.tsx';
 import { Disclosure } from './disclosure/Disclosure.tsx';
@@ -78,7 +78,32 @@ describe('las piezas de la 1.5, primera parte', () => {
     expect(screen.getByRole('complementary').textContent).toBe('Martillo');
   });
 
+  it('la hoja deja inerte lo de atrás y se dibuja arriba de todo, aunque la abra algo que se mueve', () => {
+    const app = document.createElement('div');
+    app.id = 'app';
+    document.body.append(app);
+    const moved = document.createElement('div');
+    moved.style.transform = 'rotateY(180deg)';
+    app.append(moved);
+    const { unmount } = render(
+      <Sheet title="Ayuda" onClose={() => {}}>
+        Adentro
+      </Sheet>,
+      { container: moved },
+    );
+    const sheet = screen.getByRole('dialog', { name: 'Ayuda' });
+    expect(app.inert).toBe(true);
+    expect(moved.contains(sheet)).toBe(false);
+    expect(sheet.parentElement).toBe(document.body);
+    act(() => unmount());
+    expect(app.inert).toBe(false);
+    app.remove();
+  });
+
   it('la hoja es otra pantalla con su título; se cierra afuera o deslizándola, salvo trabada', () => {
+    const app = document.createElement('div');
+    app.id = 'app';
+    document.body.append(app);
     const onClose = vi.fn();
     const { rerender } = render(
       <Sheet
@@ -105,6 +130,7 @@ describe('las piezas de la 1.5, primera parte', () => {
     );
     fireEvent.click(screen.getByRole('dialog').previousElementSibling as HTMLElement);
     expect(onClose).toHaveBeenCalledTimes(2);
+    app.remove();
   });
 
   it('el diálogo deja inerte lo de atrás y muestra su título, su línea y sus botones', () => {

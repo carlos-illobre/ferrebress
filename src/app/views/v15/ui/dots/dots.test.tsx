@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/preact';
 import { useState } from 'preact/hooks';
 import { describe, expect, it, vi } from 'vitest';
-import type { NamedAction } from './action.ts';
+import type { NamedAction, NamedActionGroup } from './action.ts';
 import { Dots } from './Dots.tsx';
 import { DotsShown } from './DotsShown.tsx';
 import { FlipCard } from './FlipCard.tsx';
@@ -13,13 +13,16 @@ const action = (id: string, more: Partial<NamedAction> = {}): NamedAction => ({
   ...more,
 });
 
+// Las opciones en una sola lista, sin título: como las da el modelo con pocas opciones.
+const inOne = (actions: NamedAction[]): NamedActionGroup[] => [{ title: '', actions }];
+
 describe('«Otras cosas» de la 1.5', () => {
   it('Zócalo 00 · E12g: se abre al lado del renglón, afuera cierra sin hacer nada y una opción hace lo de su botón', () => {
     const remove = action('Borrar');
     render(
       <ul>
         <li aria-label="Tornillo">
-          Tornillo <Dots label="Otras cosas" actions={[remove]} />
+          Tornillo <Dots label="Otras cosas" groups={inOne([remove])} />
         </li>
         <li>Tuerca</li>
       </ul>,
@@ -47,8 +50,8 @@ describe('«Otras cosas» de la 1.5', () => {
       });
       return (
         <>
-          <DotsShown actions={[filter]} />
-          <Dots label="Otras cosas" actions={[filter]} />
+          <DotsShown groups={inOne([filter])} />
+          <Dots label="Otras cosas" groups={inOne([filter])} />
           <p>{late ? 'Atrasados' : 'Todos'}</p>
         </>
       );
@@ -70,7 +73,7 @@ describe('«Otras cosas» de la 1.5', () => {
     const history = action('Ver el historial');
     render(
       <>
-        <FlipCard label="Otras cosas de la ficha" actions={[history]}>
+        <FlipCard label="Otras cosas de la ficha" groups={inOne([history])}>
           <h3>Martillo</h3>
         </FlipCard>
         <p>Afuera</p>
@@ -95,8 +98,8 @@ describe('«Otras cosas» de la 1.5', () => {
         <button type="button" class="btn-primary">
           Guardar
         </button>
-        <DotsShown actions={[newRole, action('Bajar la planilla')]} />
-        <Dots label="Otras cosas" actions={[newRole, action('Bajar la planilla')]} />
+        <DotsShown groups={inOne([newRole, action('Bajar la planilla')])} />
+        <Dots label="Otras cosas" groups={inOne([newRole, action('Bajar la planilla')])} />
       </>,
     );
     const shown = screen.getByRole('button', { name: 'Nuevo rol' });
@@ -108,22 +111,24 @@ describe('«Otras cosas» de la 1.5', () => {
     expect(newRole.run).toHaveBeenCalledTimes(2);
   });
 
-  it('con más de un grupo y más de tres opciones, las agrupa con su título, en el orden en que aparecen', () => {
-    const actions = [
-      action('Actualizar', { group: 'Acciones', icon: 'refresh-cw' }),
-      action('Solo con stock', { group: 'Filtros', on: false }),
-      action('Dar de alta', { group: 'Acciones' }),
-      action('Borrar', { group: 'Acciones', danger: true, disabled: true }),
+  it('dibuja cada grupo que le da el modelo con su título, en su orden', () => {
+    const groups = [
+      {
+        title: 'Acciones',
+        actions: [
+          action('Actualizar', { icon: 'refresh-cw' }),
+          action('Dar de alta'),
+          action('Borrar', { danger: true, disabled: true }),
+        ],
+      },
+      { title: 'Filtros', actions: [action('Solo con stock', { on: false })] },
     ];
-    render(<Dots label="Otras cosas" actions={actions} />);
+    render(<Dots label="Otras cosas" groups={groups} />);
     fireEvent.click(screen.getByRole('button', { name: 'Otras cosas' }));
-    const groups = screen.getAllByRole('group');
-    expect(groups.map((group) => group.getAttribute('aria-label'))).toEqual([
-      'Acciones',
-      'Filtros',
-    ]);
+    const shown = screen.getAllByRole('group');
+    expect(shown.map((group) => group.getAttribute('aria-label'))).toEqual(['Acciones', 'Filtros']);
     expect(
-      within(groups[0] as HTMLElement)
+      within(shown[0] as HTMLElement)
         .getAllByRole('menuitem')
         .map((b) => b.textContent),
     ).toEqual(['Actualizar', 'Dar de alta', 'Borrar']);
@@ -132,8 +137,8 @@ describe('«Otras cosas» de la 1.5', () => {
     );
   });
 
-  it('con pocas opciones van en una sola lista, sin títulos', () => {
-    render(<Dots label="Otras cosas" actions={[action('A', { group: 'Filtros' }), action('B')]} />);
+  it('el grupo sin título va sin título', () => {
+    render(<Dots label="Otras cosas" groups={inOne([action('A'), action('B')])} />);
     fireEvent.click(screen.getByRole('button', { name: 'Otras cosas' }));
     expect(screen.getByRole('group').getAttribute('aria-label')).toBeNull();
   });

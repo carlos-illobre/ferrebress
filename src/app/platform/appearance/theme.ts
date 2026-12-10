@@ -6,6 +6,7 @@
 import { forget, readStored, store } from '../device/storage.ts';
 import { still } from '../motion.ts';
 import { createStore } from '../store.ts';
+import { markPage } from './page-mark.ts';
 
 export type Mode = 'light' | 'dark';
 
@@ -30,7 +31,7 @@ function chosen(): Mode | undefined {
 }
 
 function paint(next: Mode): void {
-  document.documentElement.dataset.theme = next;
+  markPage('theme', next);
   mode.set(next);
 }
 

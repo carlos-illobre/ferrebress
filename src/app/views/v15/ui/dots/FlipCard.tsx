@@ -4,18 +4,18 @@ import type { ComponentChildren } from 'preact';
 import { useId, useState } from 'preact/hooks';
 import { useOutside } from '../../../../platform/view/page.ts';
 import { Icon } from '../icon/Icon.tsx';
-import type { NamedAction } from './action.ts';
+import type { NamedActionGroup } from './action.ts';
 import { MenuItems } from './MenuItems.tsx';
 import './dots.css';
 
 export type FlipCardProps = {
   // El nombre de su «…».
   label: string;
-  actions: readonly NamedAction[];
+  groups: readonly NamedActionGroup[];
   children: ComponentChildren;
 };
 
-export function FlipCard({ label, actions, children }: FlipCardProps) {
+export function FlipCard({ label, groups, children }: FlipCardProps) {
   const [flipped, setFlipped] = useState(false); // vista: si muestra el dorso
   const id = useId();
   useOutside(flipped, `[data-flip="${id}"]`, () => setFlipped(false));
@@ -36,7 +36,7 @@ export function FlipCard({ label, actions, children }: FlipCardProps) {
       {flipped && (
         <div class="flip-back" role="menu" aria-label={label}>
           <MenuItems
-            actions={actions}
+            groups={groups}
             onChosen={(action) => {
               setFlipped(false);
               action.run();

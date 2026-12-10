@@ -32,12 +32,17 @@ describe('la ayuda «?» de la 1.5', () => {
 
   it('Zócalo 00 · E18: en el celular, la misma «?» abre una hoja con el mismo texto largo y «Entendido»', () => {
     asPhone();
-    render(<Said words={words} ok="Entendido" />);
+    // La hoja deja inerte la aplicación, que vive en #app.
+    const app = document.body.appendChild(
+      Object.assign(document.createElement('div'), { id: 'app' }),
+    );
+    render(<Said words={words} ok="Entendido" />, { container: app });
     fireEvent.click(screen.getByRole('button', { name: 'Margen' }));
     const sheet = screen.getByRole('dialog', { name: 'Margen' });
     expect(within(sheet).getByText(words.long)).toBeTruthy();
     fireEvent.click(within(sheet).getByRole('button', { name: 'Entendido' }));
     expect(screen.queryByRole('dialog')).toBeNull();
+    app.remove();
   });
 
   it('Zócalo 00 · E19: con la ventana angosta se ve la forma corta y la ayuda dice lo mismo que en la ancha', () => {

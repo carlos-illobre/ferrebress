@@ -18,16 +18,6 @@ export type NamedAction = {
   on?: boolean;
 };
 
-// Con más de un grupo y más de tres opciones, las opciones van juntas por grupo, cada grupo con su
-// título, en el orden en que aparece (R2.14); si no, en una sola lista sin títulos.
-export function grouped(
-  actions: readonly NamedAction[],
-): { title: string; actions: NamedAction[] }[] {
-  const groupOf = (action: NamedAction) => action.group ?? '';
-  const titles = [...new Set(actions.map(groupOf))];
-  if (titles.length < 2 || actions.length < 4) return [{ title: '', actions: [...actions] }];
-  return titles.map((title) => ({
-    title,
-    actions: actions.filter((action) => groupOf(action) === title),
-  }));
-}
+// Un grupo de opciones, con su título o sin él: cómo se agrupan lo decide el modelo con `groupActions`
+// del marco (R2.14).
+export type NamedActionGroup = { title: string; actions: readonly NamedAction[] };

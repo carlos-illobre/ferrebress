@@ -286,11 +286,12 @@ llevan adentro, para que todas las pantallas las cumplan igual:
 - **`help/`** (Zócalo 00 · R3.2, E18, E19): recibe la forma larga del texto ya resuelta por el modelo
   (con o sin teclas, keyboard-shortcuts.md § 7.4); globo en la computadora, hoja con «Entendido» en el
   celular. Sin forma larga, no hay «?» (R3.4, E62).
-- **`stat-pill/`** (R3.7, E79): el modelo da los filtros con su número; la pieza no dibuja los que están
-  en 0 salvo el elegido. Un selector (`tabs/` con números) los dibuja todos.
+- **`stat-pill/`** (R3.7, E79): el modelo da los filtros que se ven, con su número: los elige con
+  `shownFilters` del marco (los que están en 0 no, salvo el elegido), y la pieza dibuja los que recibe. Un
+  selector (`tabs/` con números) los dibuja todos.
 - **Lista vacía** (R3.6, E78): `ui/empty/` con el título, la acción y el porqué en «?».
-- **`dots/`** (R2.14, R2.15, E12g, E64, E65, E89): recibe las acciones con nombre del modelo, en grupos
-  («Filtros», «Acciones»), con las mismas reglas que su botón (su permiso, si anda sin conexión, si
+- **`dots/`** (R2.14, R2.15, E12g, E64, E65, E89): recibe las acciones con nombre del modelo, ya en grupos
+  («Filtros», «Acciones») con `groupActions` del marco, con las mismas reglas que su botón (su permiso, si anda sin conexión, si
   confirma); se cierra tocando afuera. Una acción con `alsoShown` se ve además como botón, menos
   destacado; un filtro de un toque con `alsoShown`, como interruptor. Una ficha con `flip` muestra su
   dorso.
@@ -558,12 +559,14 @@ constitución, «Trabajo en paralelo»; la 14 y la 15 no dependen de nada):
     Lo que el código precisó:
     - De la plataforma, las piezas usan solo el contrato de las vistas (`platform/view/`: `device`, `page`,
       `notify`, `words`, `icon-name`, `private`). Lo abierto encima (`sheet/`, `dialog/`) lo anuncia el
-      modelo con `useScreen` (`platform/screens.ts`), que la vista no puede importar.
+      modelo con `useScreen` (`platform/screens.ts`), que la vista no puede importar; los dos dejan inerte
+      lo de atrás (`useModal`) y se dibujan arriba de todo (`pageTop()`), no adentro de quien los abre.
     - `help/`: `Help({ label, text, ok })` no dibuja nada sin `text`; `Said({ words, ok })` muestra la forma
       corta y pone la larga en su «?» solo si es distinta. El «Entendido» de la hoja lo da el modelo.
     - `dots/`: el modelo da `NamedAction` (`id`, `label`, `run`, `group`, `disabled`, `danger`, `alsoShown`
-      y, en un filtro de un toque, `on`). Con más de un grupo y más de tres opciones van por grupo, en el
-      orden en que aparecen. `DotsShown` dibuja lo que tiene `alsoShown` (un botón suave o un interruptor)
+      y, en un filtro de un toque, `on`), ya agrupadas (`groups`): con más de un grupo y más de tres opciones
+      van por grupo, en el orden en que aparecen, lo que decide `groupActions` de `frame/kit/`, como
+      `shownFilters` decide qué pastillas se ven; la pieza dibuja lo que recibe. `DotsShown` dibuja lo que tiene `alsoShown` (un botón suave o un interruptor)
       y `FlipCard`, la ficha cuyo «…» es su dorso. Esc y las flechas son de la capa del teclado.
     - `icon/` es una copia de la de `basic/` (una vista no importa otra), fuera de `pnpm repeated` hasta
       que se borre `basic/`.

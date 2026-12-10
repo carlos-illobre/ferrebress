@@ -2,6 +2,8 @@
 // muestran. Las vistas no importan nada más del módulo; index.ts es lo que va en el arranque.
 
 export { useMenuCount, useMoreCount } from './counts.ts';
+export { type ActionGroup, groupActions } from './kit/actions.ts';
+export { shownFilters } from './kit/filters.ts';
 export {
   allowed,
   exists,

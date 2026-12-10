@@ -3,6 +3,7 @@
 // decide el atributo `data-eye` de <html>, que lee la pieza `ui/amount/`: cambiarlo no vuelve a dibujar
 // ni a pedir nada. El ojo no es un permiso: lo que el permiso no deja ver ni siquiera llega.
 import * as z from 'zod/mini';
+import { markPage } from '../../platform/appearance/page-mark.ts';
 import { readStored, store } from '../../platform/device/storage.ts';
 import type { Store } from '../../platform/store.ts';
 import { createStore } from '../../platform/store.ts';
@@ -29,8 +30,7 @@ export const eye = createStore<{ hidden: boolean } | undefined>(undefined);
 let current: string | undefined;
 
 function paint(hidden: boolean | undefined): void {
-  if (hidden) document.documentElement.dataset.eye = 'hidden';
-  else delete document.documentElement.dataset.eye;
+  markPage('eye', hidden ? 'hidden' : undefined);
   eye.set(hidden === undefined ? undefined : { hidden });
 }
 

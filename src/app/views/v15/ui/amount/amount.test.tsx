@@ -36,6 +36,7 @@ describe('la pieza del importe (Zócalo 00 · R1.13; frame.md § 7.4)', () => {
     expect(price.childElementCount).toBe(0);
   });
 
+  // Control previo del CSS: lo que se ve de verdad lo mira la captura del kit (E1a.34).
   it('Zócalo 00 · E99: con el ojo cerrado se tapa solo el sensible, en la misma letra y sin mover nada', () => {
     expect(onScreen).toContain(
       ':root[data-eye="hidden"] .amount[data-sensitive] > .amount-value { visibility: hidden; }',
@@ -55,7 +56,8 @@ describe('la pieza del importe (Zócalo 00 · R1.13; frame.md § 7.4)', () => {
     expect(container.innerHTML).toBe('');
   });
 
-  it('Zócalo 00 · E104: lo impreso sale completo, sin «$ ••••»', () => {
+  // Zócalo 00 · E104 (la planilla y el PDF) lo prueba el paquete que arme el primero con importes.
+  it('lo impreso con el navegador sale completo, sin «$ ••••»: el CSS de imprimir no lee el ojo', () => {
     expect(outsideScreen).not.toContain('data-eye');
     expect(outsideScreen).not.toMatch(/amount-value[^{]*\{[^}]*visibility/);
   });

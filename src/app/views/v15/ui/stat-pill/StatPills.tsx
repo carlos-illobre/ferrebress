@@ -1,6 +1,6 @@
-// Las pastillas con número que filtran (Zócalo 00 · R3.7): el modelo da cada filtro con su número y su
-// tono; la pastilla que vale 0 no se dibuja, salvo la elegida, que se sigue viendo hasta que se la
-// suelte. Tocar una avisa cuál; elegir o soltar lo decide el modelo.
+// Las pastillas con número que filtran (Zócalo 00 · R3.7): el modelo da los filtros que se ven (los
+// elige con `shownFilters` del marco), cada uno con su número y su tono, y cuál está elegido. Tocar una
+// avisa cuál; elegir o soltar lo decide el modelo.
 import type { IconName } from '../../../../platform/view/icon-name.ts';
 import { Icon } from '../icon/Icon.tsx';
 import './stat-pill.css';
@@ -21,10 +21,9 @@ export type StatPillsProps = {
 };
 
 export function StatPills({ label, filters, selected, onPick }: StatPillsProps) {
-  const shown = filters.filter((filter) => filter.count > 0 || filter.id === selected);
   return (
     <fieldset class="stat-pills" aria-label={label}>
-      {shown.map((filter) => (
+      {filters.map((filter) => (
         <button
           key={filter.id}
           type="button"
