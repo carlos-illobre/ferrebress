@@ -63,7 +63,11 @@ src/
 ├── shared/          TypeScript puro que usan el servidor y la aplicación
 │   ├── pricing/     costo, margen, precio, redondeo y su explicación
 │   ├── money/       pesos y cantidades
-│   └── contracts/   la forma de lo que entra y sale por la API, por módulo
+│   ├── payments/    los medios de pago: varios medios, lo que falta, el vuelto, el recargo
+│   ├── contracts/   la forma de lo que entra y sale por la API, por módulo; y, por módulo, lo que
+│   │                registra en lo genérico: permissions/, settings/, anomalies/
+│   └── assembly/    de la ferretería: junta lo que registró cada módulo (el catálogo de permisos,
+│                    los roles fijos, los ajustes, los tipos de anomalía) para los dos main.ts
 ├── server/
 │   ├── main.ts      arma el servidor: registra cada módulo
 │   ├── platform/    tecnología sin negocio: storage/ (db, audit/, files), device, http, session,
@@ -82,8 +86,9 @@ src/
     │                toda la aplicación, con su mapa)
     ├── shell/       la lógica de la aplicación entera: arrancar, la sesión, qué pantalla va
     ├── modules/<module>/  la lógica de cada módulo y el modelo de cada pantalla
+    ├── assembly/    de la ferretería: las partes del menú con sus pestañas, permisos y números
     └── views/<view>/      una vista: su composición, sus piezas (ui/), sus estilos (styles/) y
-                           las pantallas de cada módulo
+                           las pantallas de cada módulo. La 1.5 es views/v15/ (ADR-026)
 ```
 
 `src/` no tiene reglas que no estén en `docs/`. Cada módulo puede tener un `README.md` corto que
@@ -243,6 +248,362 @@ es la foto del pedido abierto de esta computadora, y se entrega como un `File` q
 como un archivo elegido. No sabe de productos; su hoja (en el celular) y su franja (en la computadora)
 son del marco (`modules/frame/photo-request/`). Diseño: [catalog-photo-request.md](modules/catalog-photo-request.md).
 
+## La vista 1.5
+
+La maqueta final es la 1.5 ([`docs/design/mockups/v15/`](../design/mockups/v15/screens.md)), con su
+kit en `common/`. En el código es la vista `views/v15/` ([ADR-026](adr/ADR-026-view-v15.md)), que
+dibuja los mismos modelos que la de hoy (`views/basic/`) y la reemplaza entera al terminar el paso de
+lo hecho («Pasar un módulo hecho a la 1.5», abajo).
+
+### El kit, en piezas
+
+Cada pieza del kit (`common/index.html`, `common/phone.html` y las notas de diseño, «Piezas») es un
+componente de `views/v15/ui/<pieza>/`, con su CSS al lado, sin lógica: recibe datos y avisa lo que se
+toca. Las que usan todas las pantallas:
+
+| Pieza | En la maqueta | Qué recibe del modelo |
+|---|---|---|
+| `help/` | La ayuda «?» (`help-q`): globo en la computadora, hoja con «Entendido» en el celular | La forma larga del texto (`texts.ts`) |
+| `disclosure/` | El desplegable con su resumen (`disclosure`, `in-card`) | El resumen de una línea y lo de adentro; si arranca abierto («lo que pide algo se ve abierto») |
+| `tabs/` | Las pestañas segmentadas con la píldora que se desliza | Las pestañas con su nombre, su número y la elegida |
+| `stat-pill/` | La pastilla con número que filtra | Cada filtro con su número y su tono; la que vale 0 no se dibuja salvo que esté puesta |
+| `search-top/` | El buscador grande con «Escanear» | Lo escrito, el lugar del lector (`scanner.open`) y si anda la foto |
+| `setting-row/`, `go-row/`, `hero/`, `group-head/` | La fila de un ajuste, la que lleva a otra pantalla, el número grande, el encabezado de grupo | Nombre, valor, ayuda y acción |
+| `dots/` | El «…» de la pantalla («Otras cosas», Zócalo 00 · R2.14) | Las acciones con nombre del modelo, agrupadas en «Filtros» y «Acciones» |
+| `split/` | La pantalla dividida: la lista y la ficha al costado (Productos, Stock) | La lista, lo elegido y la ficha |
+| `sheet/`, `dialog/`, `toast/` | La hoja, el diálogo, la tostada | Lo abierto encima, que es otra pantalla con su nombre (`platform/screens.ts`) |
+| `amount/` | Un importe, que el ojo tapa con «$ ••••» | `{ cents, sensitive }`: el modelo marca lo sensible (00 · R1.13) |
+| `offline-pill/` | «Sin mandar» y «En revisión» | El estado de lo hecho sin conexión |
+| `palette-pick/` | La muestra de colores | Las paletas y la elegida |
+| `payment-method/` | El medio de pago con su color (00 · R11.10) | El medio, su importe y si se puede usar, con el motivo |
+| `icon/` | Los íconos | Su nombre (`platform/view/icon-name.ts`) |
+
+Los tokens (`common/palette.css`, `theme-dark.css`, `palettes/`) pasan a `views/v15/styles/` con los
+mismos nombres; la letra (Kanit y Manrope) va local. Los colores de los medios de pago son de la
+ferretería y van en `styles/payment-methods.css`, que ninguna pieza genérica nombra. El movimiento
+es el de la maqueta: solo `transform` y `opacity`, de 160 a 320 ms, y nada con las animaciones
+apagadas o `prefers-reduced-motion`.
+
+### El marco
+
+La lógica del marco es del módulo `frame` (genérico); su dibujo, de `views/v15/frame/`. El marco no
+nombra ninguna parte de la ferretería: **las partes, sus pestañas y sus números los registra la
+ferretería** en `src/app/assembly/menu.ts` (ADR-028), y `main.ts` se los da al marco:
+
+```ts
+// src/app/assembly/menu.ts (de la ferretería)
+export const menu: MenuPart[] = [
+  { id: 'sell', icon: 'shopping-cart', tabs: [
+      { id: 'sell', path: '/sell', permission: 'sales.sell' },
+      { id: 'today-sales', path: '/sell/today', permission: 'sales.sell' }, … ] },
+  { id: 'cash', icon: 'wallet', pinnedBeside: 'sell',          // en el celular, pestaña de Vender
+    tabs: [{ id: 'cash', path: '/cash', anyOf: ['business-overview.cash-move',
+      'business-overview.closings', 'business-overview.close-register'] }, … ] },
+  …
+];
+```
+
+- **En la computadora:** el menú de 232 px a la izquierda, que se minimiza a íconos (Zócalo 00 ·
+  R1.6), con la marca, el sol y la luna arriba, las seis partes (00 · R1.1) con su número, y abajo la
+  persona y la luz de la conexión, que abre su tarjeta (el estado, el vínculo con el teléfono de
+  latas, lo que gasta y lo pendiente). Arriba de cada pantalla, su título, sus pestañas (las que no
+  entran van a «Más» al final de la tira, Zócalo 00 · R1.11), sus botones, el ojo y el «…».
+- **En el celular:** la barra de abajo con cinco partes (Vender, Catálogo, Depósito, Negocio y Más);
+  la parte con `pinnedBeside` va como pestaña fija al lado de la primera de la otra y nunca va a «Más»
+  (00 · R1.1). La cabecera tiene el título, el sol y la luna, los botones, el ojo y el «…»; debajo, el
+  indicador del vínculo y, si no está todo en línea, la luz.
+- **Más** (Zócalo 00 · R1.2) es del marco: Procesos, Mejoras y errores, Usuarios, Configuración,
+  Administración y Manual, cada una con su permiso; en la computadora, un menú flotante; en el
+  celular, una hoja, con el menú de la persona («Avisar» y «Salir»). Su número suma solo lo que pide
+  hacer algo (las anomalías abiertas, Zócalo 00 · R1.9).
+- **Los números** de las partes y las opciones llegan en la cabecera de las respuestas (`piggyback`),
+  un campo por módulo, solo para quien puede abrir esa opción: las anomalías abiertas (`anomalies`),
+  los duplicados (`catalog`), el stock bajo (`stock`), las facturas vencidas de proveedores
+  (`purchases`) y lo nuevo en Mejoras y errores (`tickets`).
+- **El ojo** (Zócalo 00 · R1.13 a R1.16) es del marco: su estado vive en el dispositivo
+  (`localStorage`, por persona), se ve solo si la persona tiene algún permiso marcado `sensitive`
+  (ADR-027), y cada importe que el modelo marca sensible lo tapa `ui/amount/`. Lo que se manda o se
+  imprime sale completo.
+- **«Sin permiso» y «Ya no tenés permiso»** son del marco, como hoy (`modules/frame/permission.ts`),
+  sobre el registro del menú.
+
+### Cómo usa una pantalla el kit sin tocar su lógica
+
+Una pantalla de la 1.5 llama al modelo de su pantalla (`use<Screen>()`, del `model.ts` de su módulo)
+y lo dibuja con piezas de `ui/`. No calcula, no pregunta por permisos, no elige textos y no pide nada:
+
+```tsx
+// views/v15/stock/StockList.tsx
+export function StockList() {
+  const m = useStockList();                         // modules/stock/model.ts
+  return (
+    <Screen title={m.texts.title} actions={m.actions}>      {/* lo que no entra va al «…» */}
+      <StatPills filters={m.filters} onPick={m.filter} />
+      <SearchTop query={m.query} onInput={m.search} scan={m.scan} />
+      <Split list={<StockRows rows={m.rows} onOpen={m.open} />} sheet={m.opened && <StockCard />} />
+    </Screen>
+  );
+}
+```
+
+- **Los textos** salen del modelo: la forma corta a la vista y la larga en `help/` (Zócalo 00 · R3.2).
+- **Lo que pide un permiso** llega del modelo como un dato (`m.showsCosts`, `m.canAdjust`).
+- **Lo que se usa poco** son acciones con nombre del modelo; la vista decide cuáles van al «…» según
+  el ancho y la maqueta.
+- **Lo que un módulo pone en la pantalla de otro** va en un lugar con nombre de `views/v15/slots/`:
+  la ficha del producto ofrece `catalog.product-sheet`, y `stock`, `purchases` y `stock-counts`
+  registran ahí su tarjeta desde el `index.ts` de su carpeta en la vista (ADR-026).
+- **Lo privado** lleva `privateProps()` y **lo sensible**, `ui/amount/`; **lo marcado por el teclado**,
+  los roles de accesibilidad (ADR-019).
+
+### Las paletas, el modo oscuro y los «Para vos»
+
+Valen las reglas de «Un módulo de la aplicación» (arriba): las dos marcas en la raíz, fijadas por el
+guion de antes de dibujar. **El modo claro u oscuro lo elige cualquiera** (Zócalo 00 · R11); **la
+paleta, quien tiene «Configuración completa»** (Zócalo 04 · R12): sin el permiso se ve Lavanda y la
+elección guardada no se borra (02 · R9.5). Como el guion corre antes de saber quién entró, lee del
+dispositivo la elección y si la última persona que entró tenía el permiso, que la aplicación anota al
+entrar y cada vez que cambian sus permisos. Las demás preferencias de «Configuración completa» (las
+animaciones, la hora, el nombre del dispositivo) siguen la misma regla: `effective(elegido,
+tiene el permiso, de arranque)` ([ADR-027](adr/ADR-027-role-permissions.md)).
+
+## Los permisos de rol
+
+En esta etapa no hay extensiones: cada una es un permiso de rol (02 · R9). Los permisos que las
+reemplazan son permisos como cualquier otro: los define el módulo que los usa y la vista y el
+servidor los miran igual que «Ver costos». Cómo y por qué, en
+[ADR-027](adr/ADR-027-role-permissions.md).
+
+### El catálogo
+
+Cada módulo declara sus permisos en `src/shared/contracts/permissions/<module>.ts`, con su grupo, lo
+que incluyen y sus marcas (`superadmin`, `personal`, `sensitive`); la ferretería los junta en
+`src/shared/assembly/permissions.ts`, que cierra las inclusiones y falla al arrancar si algo no
+cierra. Los identificadores son `<module>.<qué deja>` y el diseño de cada módulo usa estos:
+
+| Grupo | Permiso | Identificador | Incluye | Marcas |
+|---|---|---|---|---|
+| Usuarios | Ver las personas | `users.view` | | |
+| | Administrar personas | `users.manage` | `users.view` | |
+| | Cortar sesiones y huellas | `users.cut` | `users.view` | |
+| | Administrar roles | `roles.manage` | `users.view` | |
+| | Ver quién hizo qué | `audit-log.view` | `users.view`; `price-lists.costs` (lo suma `price-lists`) | `sensitive` |
+| Vender | Vender | `sales.sell` | | |
+| | Poner precio a mano | `sales.manual-price` | `sales.sell` | |
+| | Hacer descuentos sobre el tope | `sales.over-discount` | `sales.sell` | |
+| | Vender en cuenta corriente | `sales.on-account` | `sales.sell` | |
+| | Vender sobre el límite | `sales.over-limit` | `sales.on-account` | |
+| | Ver las ventas del día | `sales.today` | `sales.sell` | `sensitive` |
+| | Ver ventas de otros días | `sales.other-days` | `sales.today` | `sensitive` |
+| | Anular ventas del día | `sales.void-today` | `sales.today` | |
+| | Anular ventas de cualquier día | `sales.void-any` | `sales.void-today`, `sales.other-days` | |
+| | Registrar devoluciones | `sales.returns` | `sales.today` | |
+| | Aceptar cambios sin la venta | `sales.exchange-without-sale` | `sales.sell` | |
+| | Ver lo que no se vendió | `sales.not-sold` | `business-overview.full` | |
+| Catálogo | Ver costos | `price-lists.costs` | | `sensitive` |
+| | Administrar proveedores | `price-lists.suppliers` | `price-lists.costs` | |
+| | Cargar listas | `price-lists.load` | `price-lists.costs` | |
+| | Cambiar márgenes | `catalog.margins` | `price-lists.costs` | |
+| | Cambiar los datos de un producto | `catalog.products` | | |
+| | Unir productos | `catalog.merge` | `catalog.duplicates` | |
+| | Chatear con la IA | `price-lists.ai-chat` | `price-lists.ai-readers` | |
+| | Duplicados e historia | `catalog.duplicates` | | |
+| | Lectores generados por IA | `price-lists.ai-readers` | `ai.use` | |
+| | Otros formatos y ofertas | `price-lists.formats` | | |
+| | Productos propios y combos | `price-lists.own` | | |
+| | Productos en dólares | `price-lists.dollars` | | |
+| Depósito | Ajustar stock | `stock.adjust` | | |
+| | Contar stock | `stock-counts.count` | `stock-counts.use` | |
+| | Conteos | `stock-counts.use` | | |
+| Compras | Encargar compras | `purchases.order` | | |
+| | Recibir mercadería | `purchases.receive` | | |
+| | Anular compras | `purchases.void` | | |
+| | Registrar pagos a proveedores | `purchases.pay` | `purchases.debt` | |
+| | Ver la deuda con proveedores | `purchases.debt` | | `sensitive` |
+| Clientes | Ver clientes | `customers.view` | | |
+| | Administrar clientes | `customers.manage` | | |
+| | Cobrar cuentas corrientes | `customers.collect` | | |
+| | Devolver saldo a favor | `customers.refund-credit` | | |
+| Caja | Cerrar la caja | `business-overview.close-register` | | |
+| | Mover dinero de la caja | `business-overview.cash-move` | | |
+| | Ver los cierres de caja | `business-overview.closings` | | `sensitive` |
+| | Ajustar la caja | `business-overview.adjust-register` | `business-overview.closings` | |
+| Negocio | Ver cómo va el negocio | `business-overview.view` | | `sensitive` |
+| | Ver la ganancia | `business-overview.profit` | `business-overview.view`, `price-lists.costs`, `purchases.debt` | `sensitive` |
+| | Cargar gastos | `business-overview.expenses` | | |
+| | Cómo va el negocio completo | `business-overview.full` | | |
+| Mejoras y errores | Atender mejoras y errores | `tickets.handle` | | |
+| Procesos | Ver procesos · Dibujar procesos | `processes.view` · `processes.draw` | (`processes.draw` incluye `processes.view`) | |
+| Sin conexión | Trabajar sin conexión | `offline.work` | | |
+| Administración | Cambiar los ajustes | `settings.change` | | |
+| | Revisar las anomalías | `anomalies.review` | | |
+| | Administración completa | `administration.full` | | |
+| | IA | `ai.use` | | |
+| | Cambiar la clave de la IA | `ai.key` | | `superadmin` |
+| | Cargar el certificado de ARCA | `sales.arca-certificate` | | `superadmin` |
+| Configuración | Configuración completa · Espejo · Atajos de teclado | `device-settings.full` · `device-link.mirror` · `keyboard-shortcuts.use` | | `personal` |
+| Conectar una IA | Conectar una IA | `mcp.connect` | | |
+
+Las inclusiones son las de 02 · R7.1, 02 · R9.2, 10 · R1.3 y 16 · R1.2; si un capítulo dice otra cosa,
+manda el capítulo y se corrige esta tabla. Los que ya existen en el código (`users.*`, `roles.manage`,
+`audit-log.view`, `offline.work`, `settings.change`, `anomalies.review` y los de 07 y 08) conservan su
+identificador, así los roles guardados siguen valiendo.
+
+### Cómo se pregunta
+
+| Dónde | Cómo |
+|---|---|
+| Una ruta | `permissions.require(id)` o `permissions.requireAny(ids)` en sus pasos comunes |
+| Una regla del servidor | Recibe `can(id)` de la ruta; lo que no se puede ver no se arma en la respuesta |
+| Un tema del canal, un campo de la cabecera | Lo declara al registrarse (`realtime.ts`) |
+| Una parte, una pestaña o una opción de Más | `permission` o `anyOf` en el registro del menú |
+| Una parte de una pantalla | El modelo la expone como un dato, con `can(person, id)` (`src/shared/contracts/can.ts`) |
+| Una capa entera (un «Para vos») | El arranque le pasa `enabled()`: el teclado mira `keyboard-shortcuts.use`; el espejo, `device-link.mirror`; las preferencias, `device-settings.full` |
+| Lo que hace el servidor solo | No mira permisos: es del negocio entero (02 · R9.3) |
+
+### El arranque de cada rol
+
+Al arrancar, `users` pone al día los roles en una transacción ([ADR-027](adr/ADR-027-role-permissions.md)):
+los permisos nuevos van al Superadministrador y, salvo los `superadmin`, al Administrador (Zócalo 02 ·
+R7.4); cada rol recibe lo que incluyen los suyos; y los roles fijos que faltan se crean por su clave:
+`superadmin`, `admin` y `seller` (Vendedor, que registra la ferretería con los permisos de 02 · R8.2 y
+ninguno de los de 02 · R9.2). Un rol fijo ya creado no se vuelve a sembrar: lo cambia quien tiene
+«Administrar roles». El primer Administrador del `.env` recibe el Superadministrador (Zócalo 02 · R7.4).
+
+### Sacar un permiso no borra nada
+
+Un permiso decide quién ve y usa pantallas y acciones; sacarlo no borra ni esconde nada en la base
+(02 · R9.6). Lo del negocio entero sigue para todos (02 · R9.3). Lo que alguien eligió con un «Para
+vos» queda guardado y vuelve con el permiso (02 · R9.5). Ninguna ruta, migración ni tarea borra datos
+porque un rol perdió un permiso.
+
+## Lo que cruza entre módulos
+
+Cómo se hablan los módulos, en [ADR-028](adr/ADR-028-module-contract.md): **la fachada hacia atrás,
+un puerto o un evento hacia adelante**. Un módulo llama por su fachada (`index.ts`) solo a los que
+están antes que él en el orden de abajo, dentro de la transacción de quien llama; lo que necesita de
+uno que está después lo pide por un puerto (una interfaz en su `context.ts` que `src/server/modules.ts`
+llena, con un valor inofensivo si el otro módulo no está) o lo escucha como evento. Así no hay ciclos
+y cada módulo se puede entregar sin los que le siguen.
+
+### El orden y los dueños de los datos
+
+Cada tabla tiene un solo dueño, el módulo que la usa en sus consultas; los demás la leen por su
+fachada y la nombran por su identificador, sin clave foránea entre esquemas.
+
+| Orden | Módulo | Esquema y tablas de las que es dueño |
+|---|---|---|
+| 1 | Los genéricos (`users`, `sign-in`, `administration`, `anomalies`, `audit-log`, `tickets`, `documents`, `ai`, …) | Los suyos; `documents.links` (ADR-029); `ai.spend` (ADR-031) |
+| 2 | `catalog` (07) | `catalog.products`, sus códigos, fotos, márgenes y la historia de las uniones |
+| 3 | `price-lists` (08) | `price_lists.suppliers`, las listas, sus filas y los lectores |
+| 4 | `stock` (09) | `stock.levels`, `stock.reservations`, `stock.faulty`, `stock.sectors` (los sectores son de stock aunque los cambie Conteos, 16) |
+| 5 | `customers` (13) | `customers.customers`, `account_entries`, `payments`, `payment_allocations`, `balances` |
+| 6 | `sales` (10) | `sales.sales`, sus líneas y cobros, las facturas, las notas de crédito, las devoluciones, los reintegros, los presupuestos, los pedidos de clientes, «No llevó» y lo que pasó a la caja |
+| 7 | `purchases` (11) | `purchases.orders`, recepciones, facturas, pagos, imputaciones, notas de crédito, saldos, bultos y condiciones de cada proveedor |
+| 8 | `business-overview` (14) | `business_overview.cash_movements`, cierres, ajustes, categorías de gastos, gastos y gastos fijos |
+| 9 | `stock-counts` (16) | `stock_counts.counts`, sus líneas y las clases de productos |
+
+`customers` va antes que `sales`: la venta en cuenta corriente carga la cuenta del cliente en la misma
+transacción. La caja y los números del negocio son de 14, que lee lo cobrado y lo pagado de las
+fachadas de 10, 11 y 13 (`cashBetween`): mientras 14 no está, nadie guarda un total que después haya
+que rehacer.
+
+### Las fachadas
+
+Lo que cada módulo ofrece a los que vienen después. Los nombres son los que usan los diseños; cada
+diseño fija sus tipos y lo que devuelve.
+
+| Módulo | Funciones |
+|---|---|
+| `catalog` | `forSale(ids)` (nombre, precio, unidad, si se vende y lo que pide el precio), `namesOf(ids)`, `costOf(ids)` y las que ya ofrece |
+| `price-lists` | `costSourceOf(productId)` (ya existe), `suppliers.namesOf(ids)`, `suppliers.of(productId)` |
+| `stock` | `levelsOf(ids)`; `take(trx, { ref, lines })` y `giveBack`; `receive` y `unreceive`; `reserve(holder, …)` y `release(holder)`; `addFaulty`, `closeFaulty`, `reopenFaulty`; `setCounted` y `countSnapshot` (para 16); `sectors.*`; `lowStock()`; lo que pide la valuación |
+| `customers` | `pick(query)`, `forSale(id)` (nombre, límite, saldo, si puede comprar en cuenta), `quickCreate`, `fromTaxRegistry(cuit)`; `accounts.charge`, `credit`, `useCredit`, `reverse`; `cashBetween(from, to)`; `namesOf`; `debtSummary()` |
+| `sales` | `cashBetween`, `lateArrivals`, `report`, `unitsSold(ids, desde)`, `customerOrders.pending/arrived`, `notSold.toBuy/ordered`, `activityOf(customerId)`, `describeHolders(holders)`, `invoicesForAccountant` |
+| `purchases` | `cashBetween`, `report`, `vatForAccountant`, `overdueCount()`, `packSizeOf(productId, supplierId)` |
+| `business-overview` | Lo que muestra; nadie la llama |
+| `stock-counts` | Lo que muestra; nadie la llama |
+
+### Los eventos
+
+Se emiten dentro de la transacción y quien escucha decide si corre en ella o después de confirmar
+(`AfterCommit`), con el tipo sumado a `ServerEvents` en el `index.ts` de quien lo emite.
+
+| Evento | Lo emite | Lo escuchan |
+|---|---|---|
+| `catalog.products-merged { keptId, mergedIds }` | `catalog` | `price-lists`, `stock`, `sales`, `purchases`, `stock-counts`: pasan lo suyo al que queda |
+| `catalog.product-split { fromId, newId, carry }` | `catalog` | `stock` (lo que se lleva el nuevo) |
+| `catalog.unit-changed { productId, from, to }` | `catalog` | `stock` |
+| `price-lists.list-applied { supplierId, listId, created }` | `price-lists` | `purchases` (los pedidos en curso) |
+| `stock.reservation-reduced { holder, productId, quantity }` | `stock` | `sales` (el pedido del cliente que reservó) |
+| `customers.customers-merged { keptId, mergedIds }`, `customers.customer-erased { id }` | `customers` | `sales` |
+
+### Los puertos
+
+| Puerto | Lo pide | Lo llena | Sin el que lo llena |
+|---|---|---|---|
+| `StockReader.levelsOf` | `catalog` (el stock en la lista y la ficha) | `stock` | Sin columna de stock |
+| `costSourceOf` | `catalog` | `price-lists` | Ya existe |
+| `ReservationHolders.describe` | `stock` (quién reservó) | `sales` | «Reservado» sin nombre |
+| `CustomerActivity` | `customers` (si se puede borrar o unir) | `sales` | Sin actividad |
+| `TaxIdRegistry` | `customers` (el padrón de ARCA) | El adaptador de ARCA | Se escribe a mano |
+| `InvoiceIssuer` | `sales` (la factura electrónica) | El adaptador de ARCA | Sin factura: la venta queda «Para facturar» |
+
+### Los registros
+
+Lo que un genérico necesita de la ferretería se registra (ADR-020, ADR-028): cada módulo deja lo suyo
+en un archivo propio y la ferretería lo junta.
+
+| Registro | Cada módulo lo deja en | Lo junta |
+|---|---|---|
+| Permisos | `src/shared/contracts/permissions/<module>.ts` | `src/shared/assembly/permissions.ts` |
+| Roles fijos | — | `src/shared/assembly/roles.ts` |
+| Ajustes de Administración | `src/shared/contracts/settings/<module>.ts` | `src/shared/assembly/settings.ts` |
+| Tipos de anomalía | `src/shared/contracts/anomalies/<module>.ts` | `src/shared/assembly/anomalies.ts` |
+| Grupos de quién hizo qué | `src/shared/audit-log/<module>.ts` (ya existe) | el mismo |
+| Menú y números | — y `<module>/realtime.ts` | `src/app/assembly/menu.ts` |
+| Usos de la IA | El `index.ts` del módulo | `ai.register` (ADR-031) |
+| Documentos | El `index.ts` del módulo | `documents.register` (ADR-029) |
+| Funciones para una IA conectada | El `index.ts` del módulo | `mcp` (Zócalo 19) |
+| Lo que se hace sin conexión | La carpeta de la capa del módulo | `offline` (ADR-007) |
+| Lugares en otra pantalla | `views/v15/<module>/index.ts` | `views/v15/slots/` (ADR-026) |
+
+### Lo que se comparte en la aplicación
+
+- **Buscar un producto** (`useProductSearch`, el lector y la foto) es de `catalog`, y lo usan Vender,
+  Stock, Compras y Conteos.
+- **Elegir un cliente** (`useCustomerPick`, con el alta rápida) es de `customers`, y lo usa Vender.
+- **Los medios de pago** (cuáles hay, sus recargos y la cuenta del vuelto) están en
+  `src/shared/payments/`, una sola vez para el servidor y la aplicación, como `pricing/`.
+
+### La plata y lo que se hace sin conexión
+
+- **La plata** va en centavos (`bigint` en la base, `number` entero en TypeScript); los costos, en
+  millonésimas, como en 07 y 08. Cada línea de venta guarda el costo de ese momento, así la ganancia
+  no cambia cuando cambia la lista.
+- **Lo que se puede hacer sin conexión** (vender, cobrar, recibir, contar; 15) se escribe desde el
+  principio como un comando con su identificador del cliente (UUID v7) y la hora estimada del
+  servidor; el servidor lo aplica una sola vez. Así la segunda entrega de sin conexión (15b) no rehace
+  los módulos.
+
+## Pasar un módulo hecho a la 1.5
+
+Los módulos hechos (01 a 08) tienen su vista en `views/basic/`. Su paso a la 1.5 es una tarea por
+módulo, que no toca las reglas ni el servidor:
+
+1. Se lee la pantalla de la 1.5 (`docs/design/mockups/v15/`) y su `screens.md`, y se lista lo que la
+   maqueta muestra y el modelo no da. Si falta un dato o una acción, es un cambio de diseño de ese
+   módulo, aparte, con su prueba.
+2. Se arma `views/v15/<module>/` con piezas de `ui/`, y la pantalla se registra en el menú.
+3. Las pruebas de captura y las de punta a punta del módulo pasan con `?view=v15`, en el celular y la
+   computadora, en claro y oscuro.
+4. Lo que la maqueta pone en otra pantalla va por un lugar de `slots/`.
+
+Mientras dura el paso, la aplicación de pruebas abre la 1.5 con `?view=v15`; producción sigue con la
+de hoy. Cuando pasan todos, la 1.5 queda como la única y `views/basic/` se borra (ADR-026). Un permiso
+que la 1.5 pide y el módulo no tiene (por ejemplo, «Chatear con la IA» en 08) es su propia tarea, con
+su cambio en el diseño del módulo.
+
 ## Las conexiones
 
 Un solo módulo, `realtime`, con cuatro formas de conectarse. Cada funcionalidad declara qué
@@ -285,6 +646,12 @@ que cada módulo suma a la cabecera y los códigos de 60 segundos que comparten 
   computadora, la tira del día de cada persona y el diario de la conexión, sin datos personales
   (diseño de 03); y, en IndexedDB, la llave
   de prueba de la sesión, que no se puede exportar (ADR-015).
+- **Los secretos del negocio** (la clave de la IA, el certificado y la clave de ARCA) se guardan
+  cifrados en la base, con una llave que vive fuera de ella (`platform/secrets.ts`,
+  [ADR-030](adr/ADR-030-business-secrets.md)); de cada uno se muestra solo lo que lo reconoce.
+- **Los documentos** (facturas, remitos, presupuestos, resúmenes de cuenta) no se guardan: se arman al
+  pedirlos de lo que hay en la base. Lo que se guarda es el enlace para mandarlos, con su huella y su
+  vencimiento (`documents.links`, [ADR-029](adr/ADR-029-documents.md)).
 - **Los identificadores** los genera quien crea el dato (UUID v7, ordenables por tiempo), así lo
   que se repite no se duplica.
 - **La hora** la pone el servidor (ADR-007).
@@ -319,8 +686,8 @@ configuración de `pnpm imports` (ADR-025):
 
 | Clase | Módulos (servidor y aplicación) |
 |---|---|
-| **Genéricos:** vienen de capítulos de Zócalo | `sign-in`, `users`, `device-link`, `device-settings`, `audit-log`, `administration`, `anomalies`, `frame`, `manual`, `tickets`, `offline`, `processes`, `mcp`; y `platform/`, `keyboard/` y `packages/` |
-| **De la ferretería** | `catalog`, `price-lists`, `stock`, `sales`, `purchases`, `customers`, `business-overview`, `stock-counts`, y lo de la ferretería en `src/shared/` (`pricing/` y los contratos de estos módulos) |
+| **Genéricos:** vienen de capítulos de Zócalo | `sign-in`, `users`, `device-link`, `device-settings`, `audit-log`, `administration`, `anomalies`, `frame`, `manual`, `tickets`, `offline`, `processes`, `mcp`, `ai` (Zócalo 10, ADR-031), `documents` (ADR-029) y `keyboard-shortcuts` (Zócalo 13); y `platform/`, `keyboard/`, `packages/` y, en la vista, `ui/`, `styles/` (salvo los colores de los medios de pago), `frame/` y `slots/` |
+| **De la ferretería** | `catalog`, `price-lists`, `stock`, `sales`, `purchases`, `customers`, `business-overview`, `stock-counts`; lo de la ferretería en `src/shared/` (`pricing/`, `payments/`, `assembly/` y los contratos y registros de estos módulos); `src/app/assembly/`; y los adaptadores que nombran a un proveedor del negocio (ARCA) |
 
 **Lo genérico no importa nada de la ferretería;** la ferretería sí importa lo genérico, por su
 fachada. Lo que un módulo genérico necesita de la ferretería (sus permisos, sus ajustes, sus tipos de
@@ -338,7 +705,8 @@ el módulo que los usa, y la vista y el servidor los miran igual que «Ver costo
 - Qué puede importar a qué: entre módulos solo por la fachada; `rules.ts` sin tecnología;
   `platform/` sin negocio; los módulos genéricos sin nada de la ferretería («Lo genérico y lo de la
   ferretería»); `shared/` sin nada de afuera; ningún módulo importa un adaptador (solo `main.ts` los
-  conecta).
+  conecta); un módulo llama solo a la fachada de los que están antes que él («Lo que cruza entre
+  módulos»); las vistas no importan nada de `platform/` ni de las reglas, solo modelos y piezas.
 - Complejidad, tamaño de archivo y de función, y código repetido, con los límites del ADR-016.
 - Pruebas unitarias con cobertura del 100 % (ADR-005).
 - Los enlaces de `docs/` funcionan.

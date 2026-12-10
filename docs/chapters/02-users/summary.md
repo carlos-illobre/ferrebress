@@ -28,17 +28,4 @@ sesiones son de Zócalo (Zócalo 02). Reglas completas en [rules.md](rules.md).
 
 ## Lo que falta decidir
 
-Las reglas de R9 toman la opción más simple en cada punto; Carlos confirma o elige la otra:
-
-- **Vendedor, al empezar:** sin ninguno de los permisos de R9.2, o con los tres «Para vos»
-  (Configuración completa, Espejo y Atajos de teclado), que antes instalaba cada persona para sí.
-- **Vendedor y los servicios y combos:** sin «Productos propios y combos» no los encuentra al vender
-  hasta que se lo sumen al rol, o lo trae al empezar.
-- **Los «Para vos»:** tener el permiso es tenerlo prendido, o el permiso deja prenderlo y cada persona
-  elige en Configuración.
-- **«Usuarios completo»:** «Administrar roles» también arma roles, o un permiso aparte para armarlos.
-- **Avisar un error o pedir una mejora:** lo hace cualquiera, sin permiso, o pide uno.
-- **Una extensión que necesitaba otra:** el permiso incluye al otro, o son independientes y la parte
-  con IA aparece solo con los dos.
-- **Los nombres:** los permisos nuevos se llaman como la extensión («Conteos», «IA»), o con un verbo
-  como los demás («Ver conteos», «Usar la IA»).
+Nada.

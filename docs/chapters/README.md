@@ -28,10 +28,10 @@ todo lo que falte (constitución, paso 1).
 | Capítulo | Qué cubre | Estado |
 |---|---|---|
 | 00 · La aplicación ([`00-app`](00-app/summary.md)) | Lo que pone en el marco de Zócalo 00: las partes del menú (con «Pedidos de clientes» en Vender y «Pedidos a proveedores» en Depósito), los formatos, lo privado, el ojo, la marca y los colores de los medios de pago | Reglas aprobadas; sus pantallas se diseñan con el módulo que las necesita |
-| 01 · Entrar ([`01-sign-in`](01-sign-in/summary.md)) | Los textos de la entrada (Zócalo 01) | Programado; Carlos lo probó y lo aprobó; paso 9: el manual |
-| 02 · Personas ([`02-users`](02-users/summary.md)) | Sus permisos y el rol fijo Vendedor (Zócalo 02) | Etapa a: reglas, pantallas y diseño aprobados; se programa |
-| 03 · Celular y computadora ([`03-device-link`](03-device-link/summary.md)) | Qué pantallas leen códigos de corrido y piden fotos (Zócalo 03) | Etapa a: reglas y pantallas aprobadas; diseño técnico; etapa b: por escribir |
-| 05 · Quién hizo qué ([`05-audit-log`](05-audit-log/summary.md)) | Sus grupos, sus datos privados y la historia de un producto (Zócalo 05) | Programado; paso 7: las revisiones del código |
+| 01 · Entrar ([`01-sign-in`](01-sign-in/summary.md)) | Los textos de la entrada (Zócalo 01) | Programado; Carlos lo probó y lo aprobó |
+| 02 · Personas ([`02-users`](02-users/summary.md)) | Sus permisos y el rol fijo Vendedor (Zócalo 02) | Etapas a y b programadas |
+| 03 · Celular y computadora ([`03-device-link`](03-device-link/summary.md)) | Qué pantallas leen códigos de corrido y piden fotos (Zócalo 03) | Etapas a y b programadas; Carlos las probó |
+| 05 · Quién hizo qué ([`05-audit-log`](05-audit-log/summary.md)) | Sus grupos, sus datos privados y la historia de un producto (Zócalo 05) | Programado; Carlos lo probó y lo aprobó |
 | 06 · Administración ([`06-administration`](06-administration/summary.md)) | Sus ajustes para todos, sus anomalías, Archivos de listas y los usos de la IA (Zócalo 06 y 10) | Etapa a: Carlos la probó y la aprobó, con su manual; etapa b (anomalías): reglas aprobadas; se construye con el capítulo 08 |
 | 07 · Catálogo ([`07-catalog`](07-catalog/summary.md)) | Productos, proveedores, costo, margen, precio, búsqueda, duplicados, en tres etapas: a. catálogo base; b. código y foto; c. duplicados e historia | Etapas a y b: el detalle, en su resumen; etapa c: reglas y pantallas aprobadas (etapa 1) |
 | 08 · Listas de precios ([`08-price-lists`](08-price-lists/summary.md)) | Proveedores y sus listas, de donde salen los productos, en tres etapas: a. la lista a mano; b. los lectores generados por IA; c. otros formatos y ofertas | Etapa a: el detalle, en su resumen; etapas b y c: reglas y pantallas aprobadas (etapa 1) |

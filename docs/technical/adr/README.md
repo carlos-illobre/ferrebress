@@ -9,7 +9,7 @@ Cada tecnología elegida tiene su ADR, con las opciones, los pros, los contras y
 **Las decisiones genéricas son de Zócalo** ([sus ADR](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/adr/README.md)), en pausa y como están en su `main` (ADR-025): los ADR 001 a 020 de
 Ferrebress solo apuntan al de Zócalo con el mismo número, salvo el 011 y el 014, que además dicen cómo
 se despliega Ferrebress; el 024 apunta al ADR-021 de Zócalo y dice cómo lo toma Ferrebress. Los de la
-ferretería (021 a 023) y el 025 son de Ferrebress.
+ferretería (021 a 023) y del 025 en adelante son de Ferrebress.
 
 | ADR | Decisión | Estado |
 |---|---|---|
@@ -38,3 +38,13 @@ ferretería (021 a 023) y el 025 son de Ferrebress.
 | [ADR-023](ADR-023-product-photos.md) | Las fotos se achican en el servidor, con sharp en un proceso aparte | Aceptado |
 | [ADR-024](ADR-024-one-installation-per-store-and-extensions.md) | Una instalación por ferretería; las extensiones, fuera de esta etapa | Aceptado |
 | [ADR-025](ADR-025-zocalo-platform.md) | Zócalo en pausa; Ferrebress, un monolito con lo genérico separado | Aceptado |
+| [ADR-026](ADR-026-view-v15.md) | La vista 1.5: el marco y el kit como piezas, y el paso de lo hecho | Aceptado |
+| [ADR-027](ADR-027-role-permissions.md) | Los permisos de rol en el código, en lugar de las extensiones | Aceptado |
+| [ADR-028](ADR-028-module-contract.md) | Entre módulos: fachada hacia atrás, puertos y eventos hacia adelante, y los registros | Aceptado |
+| [ADR-029](ADR-029-documents.md) | Los documentos que salen: PDF con pdfmake, planillas con SheetJS y enlaces que vencen | Aceptado |
+| [ADR-030](ADR-030-business-secrets.md) | Los secretos que carga el negocio, cifrados en la base | Propuesto |
+| [ADR-031](ADR-031-ai-module.md) | La IA, un módulo genérico con el gasto medido y topeado | Aceptado |
+
+**Los números que siguen están repartidos** para que los grupos del diseño técnico trabajen en
+paralelo sin chocar ([plan de la etapa 3](../design-plan.md)): del 032 al 039, la base; y diez por
+grupo, del 040 en adelante. Cada grupo suma solo sus filas, en su rango.
