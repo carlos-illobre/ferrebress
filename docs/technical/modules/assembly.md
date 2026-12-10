@@ -30,7 +30,7 @@ Ninguna. Son archivos de TypeScript, sin estado.
 
 | Archivo | Qué exporta | Forma | Quién aporta |
 |---|---|---|---|
-| `permissions.ts` | `catalog` | `createPermissionCatalog(defs, { groupOrder, extends })` sobre `PermissionDef` (arquitectura) | Cada módulo, su `src/shared/contracts/permissions/<module>.ts`; el orden de los grupos es de la ferretería (users.md § 25.3) |
+| `permissions.ts` | `catalog`, `PermissionId` | `createPermissionCatalog(defs, { groups, extends })` sobre `PermissionDef` (arquitectura) y `PermissionGroupDef { id, name, detail? }` | Cada módulo, su `src/shared/contracts/permissions/<module>.ts`, con los grupos de los que es dueño; el orden de los grupos es de la ferretería (users.md § 25.3) |
 | `roles.ts` | `fixedRoles`, `soleSuperadminNote` | `{ key, name, description, permissions: PermissionId[] }[]` y un `Text` | La ferretería: Vendedor (02 · R8.2) y el texto del único Superadministrador (02 · R7.4). `superadmin` y `admin` los pone `users` |
 | `settings.ts` | `settings` | `SettingDef[]` (arquitectura) | Cada módulo, su `src/shared/contracts/settings/<module>.ts` (G2 fija el resto) |
 | `anomalies.ts` | `anomalyTypes` | `AnomalyTypeDef[]` (arquitectura) | Cada módulo, su `src/shared/contracts/anomalies/<module>.ts` (G2) |
@@ -41,15 +41,29 @@ orden en que se muestra (los grupos de permisos, los roles al autorizar).
 
 ```ts
 // src/shared/assembly/permissions.ts (de la ferretería)
-import { createPermissionCatalog } from '../contracts/permissions/catalog.ts';
-import { users } from '../contracts/permissions/users.ts';
-import { sales } from '../contracts/permissions/sales.ts';
-// … un import por módulo, en el orden de los grupos de 02 · E66
-export const catalog = createPermissionCatalog([...users, ...sales /* … */], {
-  groupOrder: ['users', 'sales', 'catalog', 'stock', 'purchases', 'customers', 'cash',
-    'business', 'tickets', 'processes', 'offline', 'administration', 'settings', 'mcp'],
+import { createPermissionCatalog } from '../contracts/permissions/permission-catalog/create-permission-catalog.ts';
+import { usersGroup, usersPermissions } from '../contracts/permissions/users.ts';
+import { salesGroup, salesPermissions } from '../contracts/permissions/sales.ts';
+// … un import por módulo
+export const catalog = createPermissionCatalog([...usersPermissions, ...salesPermissions /* … */], {
+  groups: [usersGroup, salesGroup /* … en el orden de 02 · E66 */],
+  extends: { 'audit-log.view': ['price-lists.costs'] }, // hasta E1a.23
 });
 ```
+
+- **Los grupos** los declara, con su nombre, el módulo que es su dueño, en su archivo de permisos
+  (`usersGroup`): Caja y Negocio, `business-overview`; Catálogo, `catalog`; Depósito, `stock`;
+  Configuración, `device-settings`. Un módulo suma permisos al grupo de otro con solo nombrarlo (las
+  listas, los conteos, la IA, el certificado de ARCA). `detail` es la línea que acompaña al grupo en la
+  pantalla del rol; la tienen Usuarios, Catálogo, Sin conexión y Administración.
+- **El orden de la lista de permisos** es el orden dentro de cada grupo: Vender va después de la IA para
+  que el certificado de ARCA quede al final de Administración.
+- **`createPermissionCatalog`** está en `permissions/permission-catalog/`, aparte de los archivos de cada
+  módulo (`permissions/catalog.ts` es el del módulo `catalog`). Devuelve los grupos, los permisos ya
+  cerrados (`includes`, directo y encadenado), `isPermission`, `permissionOf` y `withIncluded`.
+- **`extends`** suma una inclusión a un permiso de otro módulo. Hoy hay una sola, que es transitoria:
+  `audit-log.view` sigue incluyendo `price-lists.costs` hasta que E1a.23 ponga `shownWith` en Quién hizo
+  qué.
 
 ### 3.2. `src/server/assembly/`
 

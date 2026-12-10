@@ -31,7 +31,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.04 | Los estilos de la 1.5, las cuatro paletas y el modo claro u oscuro | 1 | — | Hecho | medio |
 | E1a.05 | Las teclas reservadas y `resolveKeymap` | 1 | — | Hecho | medio |
 | E1a.06 | Las sesiones cortadas, `isActive` y «Salir» que avisa | 1 | — | Hecho | alto |
-| E1a.07 | El catálogo de permisos con `Need` | 2 | E1a.01 | En curso | alto |
+| E1a.07 | El catálogo de permisos con `Need` | 2 | E1a.01 | Hecho | alto |
 | E1a.08 | Las piezas del kit, primera parte (ayuda, pestañas, «…», hojas) | 2 | E1a.04 | En curso | medio |
 | E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | En curso | medio |
 | E1a.10 | El tapado por permiso y lo personal en Quién hizo qué | 2 | E1a.01, E1a.04 | En curso | alto |
@@ -301,6 +301,11 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   6. Reutiliza: `src/shared/contracts/permissions.ts` de hoy (los identificadores, nombres y explicaciones
      que se conservan) y su prueba.
+  7. Las explicaciones de los permisos nuevos, de la tabla «Qué deja hacer» del capítulo que define cada
+     uno: 10 · R1.2 y `rules-invoicing.md` R10.13; 08 · R1.2, R10.14 y R17.2; 07 · R4.3, R16.1 y R17.2;
+     09 · R1.3; 16 · R1.2 y R10.1; 11 · R1.2; 13 · R1.2; 14 · R1.2, R9.2 y R18.3; y de Zócalo, 05 · R3.1,
+     06 · R1.4, R9.3 y R23.4, 09 · R1.3, 12 · R1.2, 10 · R2.4 y R4.1, 11 · R2.1, 04 · R12.3, 03 · R6.1 y
+     R11.2, 13 · R1.1. `keyboard-shortcuts.md` § 10 (el permiso, grupo Configuración, `personal`).
 - **Entrega:** nada visible: un archivo de permisos por módulo con todos los de la tabla de la
   arquitectura (también los de los módulos que llegan después), `createPermissionCatalog` que cierra
   las inclusiones y falla al arrancar si algo no cierra, y el orden de los grupos de 02 · E66.
