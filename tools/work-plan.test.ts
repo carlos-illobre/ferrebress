@@ -10,8 +10,8 @@ type Spec = {
   deps: string;
   wave: number | string;
   title?: string;
-  model?: string;
-  row?: { wave?: string; deps?: string; model?: string } | null;
+  effort?: string;
+  row?: { wave?: string; deps?: string; effort?: string } | null;
   omit?: string[];
 };
 type Plan = Record<string, Spec[]>;
@@ -21,7 +21,7 @@ const close = (id: string, deps: string, wave: number): Spec => ({
   deps,
   wave,
   title: 'Cierre de la entrega',
-  model: 'Opus: el cierre.',
+  effort: 'alto: el cierre.',
   row: { deps: 'Todos los anteriores' },
 });
 
@@ -57,7 +57,7 @@ function packageText(spec: Spec): string {
     'Depende de': spec.deps.replace(/ /, '\n  '),
     Ola: String(spec.wave),
     'Código común': 'ninguno.',
-    Modelo: spec.model ?? 'Sonnet.',
+    Esfuerzo: spec.effort ?? 'medio.',
     Leer: '\n  1. La constitución.\n  2. El glosario.',
     Entrega: 'lo suyo.',
     'Terminado cuando': '09 · E01 y E02.',
@@ -70,8 +70,8 @@ function packageText(spec: Spec): string {
 
 function rowText(spec: Spec): string {
   const wave = spec.row?.wave ?? /^\d+/.exec(String(spec.wave))?.[0];
-  const model = spec.row?.model ?? /^\w+/.exec(spec.model ?? 'Sonnet')?.[0];
-  return `| ${spec.id} | Lo que hace, con \`a|b\` | ${wave} | ${spec.row?.deps ?? spec.deps} | Libre | ${model} |`;
+  const effort = spec.row?.effort ?? /^\w+/.exec(spec.effort ?? 'medio')?.[0];
+  return `| ${spec.id} | Lo que hace, con \`a|b\` | ${wave} | ${spec.row?.deps ?? spec.deps} | Libre | ${effort} |`;
 }
 
 function project(plan: Plan): string {
@@ -82,7 +82,7 @@ function project(plan: Plan): string {
   for (const [id, specs] of Object.entries(plan)) {
     const rows = specs.filter((s) => s.row !== null).map(rowText);
     const table = [
-      '| Paquete | Qué hace | Ola | Depende de | Estado | Modelo |',
+      '| Paquete | Qué hace | Ola | Depende de | Estado | Esfuerzo |',
       '|---|---|---|---|---|---|',
     ];
     writeFileSync(
@@ -118,7 +118,7 @@ describe('findWorkPlanProblems', () => {
     const root = project(plan);
     writeFileSync(
       join(root, 'docs/project/work-plan/E3.md'),
-      `| E3.07 | Sin paquete | 1 | E3.01 | Libre | Sonnet |\n`,
+      `| E3.07 | Sin paquete | 1 | E3.01 | Libre | medio |\n`,
       { flag: 'a' },
     );
     expect(findWorkPlanProblems(root)).toEqual([
@@ -128,11 +128,11 @@ describe('findWorkPlanProblems', () => {
     ]);
   });
 
-  it('avisa la ola, el modelo y las dependencias de la tabla que no son las del paquete', () => {
-    const row = { wave: '5', deps: 'E2.01', model: 'Opus' };
+  it('avisa la ola, el esfuerzo y las dependencias de la tabla que no son las del paquete', () => {
+    const row = { wave: '5', deps: 'E2.01', effort: 'alto' };
     expect(findWorkPlanProblems(broken('E2.03', { row }))).toEqual([
       'E2.03: la tabla dice ola 5 y el paquete, 3',
-      'E2.03: la tabla dice modelo Opus y el paquete, Sonnet',
+      'E2.03: la tabla dice esfuerzo alto y el paquete, medio',
       'E2.03: la tabla dice que depende de E2.01 y el paquete, de E2.01, E2.02a, E2.02b',
     ]);
   });
@@ -148,16 +148,16 @@ describe('findWorkPlanProblems', () => {
     ]);
   });
 
-  it('pide el modelo de cada paquete, Opus en el cierre, y que la tabla diga el mismo', () => {
-    expect(found('E2.01', { omit: ['Modelo'] })).toEqual(['E2.01: falta «Modelo»']);
-    expect(found('E2.01', { model: 'Haiku.' })).toEqual([
-      'E2.01: el modelo empieza con «Sonnet» u «Opus»',
+  it('pide el esfuerzo de cada paquete, alto en el cierre, y que la tabla diga el mismo', () => {
+    expect(found('E2.01', { omit: ['Esfuerzo'] })).toEqual(['E2.01: falta «Esfuerzo»']);
+    expect(found('E2.01', { effort: 'Sonnet.' })).toEqual([
+      'E2.01: el esfuerzo empieza con «medio» o «alto»',
     ]);
-    expect(found('E2.04', { model: 'Sonnet.' })).toEqual([
-      'E2.04: el cierre de la entrega va con Opus',
+    expect(found('E2.04', { effort: 'medio.' })).toEqual([
+      'E2.04: el cierre de la entrega va con esfuerzo alto',
     ]);
-    expect(found('E2.01', { model: 'Opus: el contrato.', row: { model: '' } })).toEqual([
-      'E2.01: la tabla dice modelo — y el paquete, Opus',
+    expect(found('E2.01', { effort: 'alto: el contrato.', row: { effort: '' } })).toEqual([
+      'E2.01: la tabla dice esfuerzo — y el paquete, alto',
     ]);
   });
 
@@ -225,6 +225,21 @@ describe('findWorkPlanProblems', () => {
     ];
     expect(findWorkPlanProblems(project(plan))).toEqual([
       'E9: tiene que tener un cierre de la entrega y tiene 0',
+    ]);
+  });
+  it('pide que nada fuera de E10 y E15 dependa de E10 o E15, que van al final', () => {
+    const plan = healthy();
+    plan.E11 = [
+      { id: 'E11.01', deps: 'E9.02 y E10.01.', wave: 1 },
+      close('E11.02', 'todos los paquetes de E11.', 2),
+    ];
+    plan.E15 = [
+      { id: 'E15.01', deps: 'E10.01.', wave: 1 },
+      { id: 'E15.02', deps: 'E15.01 y E11.02.', wave: 2 },
+      close('E15.03', 'todos los paquetes de E15.', 3),
+    ];
+    expect(findWorkPlanProblems(project(plan))).toEqual([
+      'E11.01: depende de E10.01, y E10 y E15 van al final (necesitan la clave de IA)',
     ]);
   });
 });

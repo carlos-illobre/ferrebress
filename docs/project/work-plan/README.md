@@ -137,13 +137,22 @@ antes de empezar y se anota en el plan.
    ../zocalo`. Nunca se escribe una prueba sin haber leído el escenario que prueba.
 3. **Primero las pruebas:** una por escenario de «Terminado cuando» y las que miden sus metas de
    performance, todas fallando. Después el código que las hace pasar.
-4. **Se revisa contra «Lo que revisa cada paquete»** y se corre `pnpm check`.
+4. **Se revisa contra «Lo que revisa cada paquete»** y se corren solo las pruebas de lo que se tocó
+   (`pnpm vitest related <archivos> --run`, o lo equivalente), más `pnpm types` y `pnpm lint`. El
+   `pnpm check` completo, también el que nombra «Terminado cuando», lo corre quien coordina, una vez al
+   final de cada ola, antes de la revisión de la ola. Los comandos se corren con salida mínima: solo
+   los errores.
 5. **Se cierra.** El estado pasa a «Hecho», con el commit; si quedó algo afuera, va como paquete nuevo
    o como tarea del [plan del proyecto](../roadmap.md), nunca en silencio. Si hizo falta cambiar una
    regla o el diseño, se para y se le pregunta a Carlos (una entrega no cambia reglas).
    Al mudar, partir o cerrar un paquete, `pnpm plan` tiene que dar verde (la tabla y los paquetes
-   coinciden, las dependencias existen y van hacia atrás, sin ciclos); `pnpm plan --route` muestra la
-   ruta crítica y cuántos pasos hay hasta el cierre de cada entrega.
+   coinciden, las dependencias existen y van hacia atrás, sin ciclos, y ningún paquete fuera de E10 y
+   E15 depende de uno de E10 o E15, que van al final porque necesitan la clave de IA); `pnpm plan
+   --route` muestra la ruta crítica y cuántos pasos hay hasta el cierre de cada entrega.
+
+Quien coordina puede darle a un solo agente varios paquetes de la misma ola que leen los mismos
+documentos: los hace uno tras otro, con un commit por paquete. El informe del agente es corto: los
+commits, si pasaron los controles y qué quedó dudoso.
 
 Cuando están hechos todos los paquetes de una entrega, se cierra la entrega: las revisiones de código
 y de seguridad (4b), las pruebas de punta a punta que Carlos aprobó, y Carlos la prueba en el ambiente
@@ -182,25 +191,30 @@ check`; los demás, el agente y después la revisión 4b.
 9. **La documentación sigue cierta.** Si el código obligó a precisar algo del diseño, se escribe en el
    diseño del módulo; el comentario de cada archivo dice para qué existe.
 
-## Con qué modelo
+## Con qué esfuerzo
 
-Cada paquete dice en «Modelo» con qué modelo se programa, y su fila de la tabla dice lo mismo. Quien
-lanza la sesión de un paquete usa ese modelo. Va con Opus lo que es difícil de hacer bien o caro de
-hacer mal: el código común que usan muchos paquetes (los contratos base, el catálogo de permisos, los
-registros, las plataformas, `packages/` y el armado), la seguridad (permisos, sesiones, claves y
-cifrado, lo que entra de afuera con riesgo, el MCP y su OAuth), la plata con reglas delicadas (Cobrar,
-la caja, la factura, las notas de crédito, la cuenta corriente) y los estados difíciles o a la vez (sin
-conexión, los conteos a ciegas, unir y separar productos, las reservas de stock). Lo demás, Sonnet. El
-cierre de cada entrega va con Opus, y sus revisiones 4b (`code-reviewer` y `security-reviewer`), también.
+Todos los agentes que ejecutan paquetes usan Opus; lo que cambia entre paquetes es el esfuerzo, cuánto
+piensa el modelo antes de responder. Opus da la calidad y el esfuerzo regula el costo. Cada paquete dice
+en «Esfuerzo» con cuál se programa, y su fila de la tabla dice lo mismo. Quien lanza la sesión de un
+paquete usa ese esfuerzo.
 
-La primera ola de E1a sirve para calibrar: si la revisión encuentra muchos problemas en lo que hizo
-Sonnet, se pasan más paquetes a Opus, y el cambio se anota en el paquete y en su fila. `pnpm plan`
-controla que cada paquete diga su modelo, que empiece con «Sonnet» u «Opus», que el cierre sea Opus y
-que la tabla diga lo mismo.
+- **`alto`:** lo que es difícil de hacer bien o caro de hacer mal: los cobros y el dinero (Cobrar, la
+  caja, la factura, las notas de crédito, la cuenta corriente), lo que anda sin conexión, los permisos,
+  la seguridad (sesiones, claves y cifrado, lo que entra de afuera con riesgo, el MCP y su OAuth), la
+  concurrencia (los conteos a ciegas, unir y separar productos, las reservas de stock) y el código común
+  que usan muchos paquetes (los contratos base, el catálogo de permisos, los registros, las plataformas,
+  `packages/` y el armado). El paquete que cierra cada entrega va con `alto`, y sus revisiones 4b
+  (`code-reviewer` y `security-reviewer`), también.
+- **`medio`:** lo demás.
+
+La primera ola de E1a sirve para calibrar: si la revisión encuentra muchos problemas en lo que se hizo
+con `medio`, se pasan más paquetes a `alto`, y el cambio se anota en el paquete y en su fila. `pnpm
+plan` controla que cada paquete diga su esfuerzo, que empiece con `medio` o `alto`, que el cierre sea
+`alto` y que la tabla diga lo mismo.
 
 ## Cómo está escrito cada paquete
 
-Cada entrega tiene su archivo (`E1a.md`, `E2.md`…), con la tabla de sus paquetes, su estado y su modelo
+Cada entrega tiene su archivo (`E1a.md`, `E2.md`…), con la tabla de sus paquetes, su estado y su esfuerzo
 arriba, y después cada paquete así:
 
 ```markdown
@@ -210,7 +224,7 @@ arriba, y después cada paquete así:
 - **Depende de:** E2.01 y E2.02; de otras entregas, E1a.05.
 - **Ola:** 2 (va a la vez que E2.04 y E2.05).
 - **Código común:** ninguno. (O: toma `src/server/platform/`, y nadie más lo toca mientras dure.)
-- **Modelo:** Sonnet. (O: Opus: el motivo corto, como «la cuenta corriente y su límite al vender».)
+- **Esfuerzo:** medio. (O: alto: el motivo corto, como «la cuenta corriente y su límite al vender».)
 - **Leer:**
   1. `docs/chapters/09-stock/summary.md`; `rules.md` R3 a R5.
   2. `docs/technical/modules/stock.md` § 2, 3, 4 y 9.

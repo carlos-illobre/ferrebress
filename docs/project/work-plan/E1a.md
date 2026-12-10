@@ -23,51 +23,51 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
   código común como `views/basic/ui/` y `views/basic/styles/` (constitución, «Trabajo en paralelo»):
   cada pieza es su propia carpeta y tiene un dueño por vez.
 
-| Paquete | Qué hace | Ola | Depende de | Estado | Modelo |
+| Paquete | Qué hace | Ola | Depende de | Estado | Esfuerzo |
 |---|---|---|---|---|---|
-| E1a.01 | `Need`, `can`, los importes y las letras de la cabecera | 1 | — | Hecho | Opus |
-| E1a.02 | Los formatos de precios, costos, deudas y cantidades | 1 | — | Hecho | Sonnet |
-| E1a.03 | Las piezas comunes del servidor: el día del negocio, las claves derivadas y a quién mandarle | 1 | — | Hecho | Opus |
-| E1a.04 | Los estilos de la 1.5, las cuatro paletas y el modo claro u oscuro | 1 | — | Hecho | Sonnet |
-| E1a.05 | Las teclas reservadas y `resolveKeymap` | 1 | — | Hecho | Sonnet |
-| E1a.06 | Las sesiones cortadas, `isActive` y «Salir» que avisa | 1 | — | Hecho | Opus |
-| E1a.07 | El catálogo de permisos con `Need` | 2 | E1a.01 | Libre | Opus |
-| E1a.08 | Las piezas del kit, primera parte (ayuda, pestañas, «…», hojas) | 2 | E1a.04 | Libre | Sonnet |
-| E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | Libre | Sonnet |
-| E1a.10 | El tapado por permiso y lo personal en Quién hizo qué | 2 | E1a.01, E1a.04 | Libre | Opus |
-| E1a.11 | El registro del menú y qué ve cada persona | 2 | E1a.01 | Libre | Sonnet |
-| E1a.12 | El ojo y la pieza del importe | 2 | E1a.01, E1a.04 | Libre | Sonnet |
-| E1a.13 | El código usa el catálogo; se borra la lista única | 3 | E1a.07 | Libre | Sonnet |
-| E1a.14 | El registro de los ajustes | 3 | E1a.07 | Libre | Sonnet |
-| E1a.15 | Los números del menú, desde el registro | 3 | E1a.11 | Libre | Sonnet |
-| E1a.16 | Los lugares con nombre | 3 | E1a.11 | Libre | Sonnet |
-| E1a.17 | La puerta del teclado y los atajos de arranque de cada módulo | 3 | E1a.05, E1a.07, E1a.11 | Libre | Sonnet |
-| E1a.18 | El servidor de los atajos elegidos | 3 | E1a.01, E1a.07 | Libre | Sonnet |
-| E1a.19 | El autor con «vía IA» y «Hecho sin conexión» | 3 | E1a.03, E1a.10, E1a.42 | Libre | Opus |
-| E1a.20 | Lo privado en la captura | 3 | E1a.12 | Libre | Sonnet |
-| E1a.21 | Los roles fijos y el armado compartido | 4 | E1a.01, E1a.07, E1a.13 | Libre | Opus |
-| E1a.22 | Los permisos nuevos de las rutas de Usuarios y el filtro por rol | 4 | E1a.13 | Libre | Sonnet |
-| E1a.23 | «Ver quién hizo qué» sin «Ver costos», y los grupos | 4 | E1a.07, E1a.10, E1a.13 | Libre | Opus |
-| E1a.24 | El servidor de los ajustes de todos | 4 | E1a.14, E1a.42 | Libre | Sonnet |
-| E1a.25 | La vista del marco: el menú, la cabecera y Más | 4 | E1a.04, E1a.08, E1a.09, E1a.11, E1a.12, E1a.15 | Libre | Sonnet |
-| E1a.26 | La vista del marco: la conexión, los avisos y «Sin permiso» | 4 | E1a.08, E1a.09, E1a.11, E1a.16 | Libre | Sonnet |
-| E1a.27 | Los atajos elegidos, en la aplicación | 4 | E1a.05, E1a.17, E1a.18 | Libre | Sonnet |
-| E1a.28 | La historia de un dato y «lo que había» | 4 | E1a.19 | Libre | Sonnet |
-| E1a.29 | Quién hizo qué y la cinta en la 1.5 | 4 | E1a.08 a E1a.10, E1a.19 | Libre | Sonnet |
-| E1a.30 | Lo cerrado y el Superadministrador | 5 | E1a.21 | Libre | Opus |
-| E1a.31 | El armado del servidor | 5 | E1a.18, E1a.21, E1a.22, E1a.24 | Libre | Opus |
-| E1a.32 | Administración en la 1.5 | 5 | E1a.08, E1a.09, E1a.11, E1a.16, E1a.24 | Libre | Sonnet |
-| E1a.33 | «Sin permiso» completo, solo con «Ver las personas» | 5 | E1a.22, E1a.26 | Libre | Sonnet |
-| E1a.34 | El contraste del kit en las cuatro paletas | 5 | E1a.09, E1a.25, E1a.26 | Libre | Sonnet |
-| E1a.35 | El armado de la aplicación y `?view=v15` | 5 | E1a.11, E1a.21, E1a.25, E1a.26 | Libre | Sonnet |
-| E1a.36 | Las reglas y el modelo de Configuración → Atajos | 5 | E1a.27 | Libre | Sonnet |
-| E1a.37 | Las flechas y «Otras cosas» en la 1.5 | 5 | E1a.08, E1a.17, E1a.25 | Libre | Sonnet |
-| E1a.38 | Las teclas en los textos | 5 | E1a.27 | Libre | Sonnet |
-| E1a.39 | Usuarios y Roles en la 1.5 | 6 | E1a.22, E1a.25, E1a.29, E1a.30 | Libre | Sonnet |
-| E1a.40 | Configuración → Atajos de teclado en la 1.5 | 6 | E1a.08, E1a.09, E1a.16, E1a.36 | Libre | Sonnet |
-| E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | Libre | Sonnet |
-| E1a.42 | El paso de ruta `reauth` | 1 | — | Libre | Opus |
-| E1a.43 | Cierre de la entrega | 7 | Todos los anteriores | Libre | Opus |
+| E1a.01 | `Need`, `can`, los importes y las letras de la cabecera | 1 | — | Hecho | alto |
+| E1a.02 | Los formatos de precios, costos, deudas y cantidades | 1 | — | Hecho | medio |
+| E1a.03 | Las piezas comunes del servidor: el día del negocio, las claves derivadas y a quién mandarle | 1 | — | Hecho | alto |
+| E1a.04 | Los estilos de la 1.5, las cuatro paletas y el modo claro u oscuro | 1 | — | Hecho | medio |
+| E1a.05 | Las teclas reservadas y `resolveKeymap` | 1 | — | Hecho | medio |
+| E1a.06 | Las sesiones cortadas, `isActive` y «Salir» que avisa | 1 | — | Hecho | alto |
+| E1a.07 | El catálogo de permisos con `Need` | 2 | E1a.01 | Libre | alto |
+| E1a.08 | Las piezas del kit, primera parte (ayuda, pestañas, «…», hojas) | 2 | E1a.04 | Libre | medio |
+| E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | Libre | medio |
+| E1a.10 | El tapado por permiso y lo personal en Quién hizo qué | 2 | E1a.01, E1a.04 | Libre | alto |
+| E1a.11 | El registro del menú y qué ve cada persona | 2 | E1a.01 | Libre | medio |
+| E1a.12 | El ojo y la pieza del importe | 2 | E1a.01, E1a.04 | Libre | medio |
+| E1a.13 | El código usa el catálogo; se borra la lista única | 3 | E1a.07 | Libre | medio |
+| E1a.14 | El registro de los ajustes | 3 | E1a.07 | Libre | medio |
+| E1a.15 | Los números del menú, desde el registro | 3 | E1a.11 | Libre | medio |
+| E1a.16 | Los lugares con nombre | 3 | E1a.11 | Libre | medio |
+| E1a.17 | La puerta del teclado y los atajos de arranque de cada módulo | 3 | E1a.05, E1a.07, E1a.11 | Libre | medio |
+| E1a.18 | El servidor de los atajos elegidos | 3 | E1a.01, E1a.07 | Libre | medio |
+| E1a.19 | El autor con «vía IA» y «Hecho sin conexión» | 3 | E1a.03, E1a.10, E1a.42 | Libre | alto |
+| E1a.20 | Lo privado en la captura | 3 | E1a.12 | Libre | medio |
+| E1a.21 | Los roles fijos y el armado compartido | 4 | E1a.01, E1a.07, E1a.13 | Libre | alto |
+| E1a.22 | Los permisos nuevos de las rutas de Usuarios y el filtro por rol | 4 | E1a.13 | Libre | medio |
+| E1a.23 | «Ver quién hizo qué» sin «Ver costos», y los grupos | 4 | E1a.07, E1a.10, E1a.13 | Libre | alto |
+| E1a.24 | El servidor de los ajustes de todos | 4 | E1a.14, E1a.42 | Libre | medio |
+| E1a.25 | La vista del marco: el menú, la cabecera y Más | 4 | E1a.04, E1a.08, E1a.09, E1a.11, E1a.12, E1a.15 | Libre | medio |
+| E1a.26 | La vista del marco: la conexión, los avisos y «Sin permiso» | 4 | E1a.08, E1a.09, E1a.11, E1a.16 | Libre | medio |
+| E1a.27 | Los atajos elegidos, en la aplicación | 4 | E1a.05, E1a.17, E1a.18 | Libre | medio |
+| E1a.28 | La historia de un dato y «lo que había» | 4 | E1a.19 | Libre | medio |
+| E1a.29 | Quién hizo qué y la cinta en la 1.5 | 4 | E1a.08 a E1a.10, E1a.19 | Libre | medio |
+| E1a.30 | Lo cerrado y el Superadministrador | 5 | E1a.21 | Libre | alto |
+| E1a.31 | El armado del servidor | 5 | E1a.18, E1a.21, E1a.22, E1a.24 | Libre | alto |
+| E1a.32 | Administración en la 1.5 | 5 | E1a.08, E1a.09, E1a.11, E1a.16, E1a.24 | Libre | medio |
+| E1a.33 | «Sin permiso» completo, solo con «Ver las personas» | 5 | E1a.22, E1a.26 | Libre | medio |
+| E1a.34 | El contraste del kit en las cuatro paletas | 5 | E1a.09, E1a.25, E1a.26 | Libre | medio |
+| E1a.35 | El armado de la aplicación y `?view=v15` | 5 | E1a.11, E1a.21, E1a.25, E1a.26 | Libre | medio |
+| E1a.36 | Las reglas y el modelo de Configuración → Atajos | 5 | E1a.27 | Libre | medio |
+| E1a.37 | Las flechas y «Otras cosas» en la 1.5 | 5 | E1a.08, E1a.17, E1a.25 | Libre | medio |
+| E1a.38 | Las teclas en los textos | 5 | E1a.27 | Libre | medio |
+| E1a.39 | Usuarios y Roles en la 1.5 | 6 | E1a.22, E1a.25, E1a.29, E1a.30 | Libre | medio |
+| E1a.40 | Configuración → Atajos de teclado en la 1.5 | 6 | E1a.08, E1a.09, E1a.16, E1a.36 | Libre | medio |
+| E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | Libre | medio |
+| E1a.42 | El paso de ruta `reauth` | 1 | — | Libre | alto |
+| E1a.43 | Cierre de la entrega | 7 | Todos los anteriores | Libre | alto |
 
 La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.43.
 
@@ -89,7 +89,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `fit.ts` va con `narrow.ts` en `src/app/platform/view/space/` (se actualizaron quienes los importan); la
   hora aparte tocó además el sello de `src/server/platform/http.ts`, el lector de
   `src/app/platform/server/api.ts` y las cabeceras de mentira de las pruebas.
-- **Modelo:** Opus: contratos base que usa toda la aplicación (`can`, los importes, la cabecera).
+- **Esfuerzo:** alto: contratos base que usa toda la aplicación (`can`, los importes, la cabecera).
 - **Leer:**
   1. `docs/chapters/00-app/summary.md`; `rules.md` R1 (los números del menú).
   2. `docs/technical/modules/frame.md` § 3, § 5 y § 7.4 (el contrato del importe).
@@ -122,7 +122,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** nada.
 - **Ola:** 1 (va a la vez que E1a.01, E1a.03 a E1a.06 y E1a.42).
 - **Código común:** toma `src/shared/money/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/summary.md`; `rules.md` R8 y sus escenarios «Los formatos».
   2. `docs/technical/modules/frame.md` § 7.8.
@@ -150,7 +150,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `src/server/platform/ids.ts`, `src/server/platform/realtime/` y `src/server/platform/config.ts`; además,
   una línea de `src/server/platform/settings.ts` (`businessDayCheckMs`), pasarle `devices` a
   `createRealtime` en `src/server/app.ts`, y `src/server/testing/realtime.ts` (un dispositivo por sesión).
-- **Modelo:** Opus: piezas comunes del servidor, con las claves derivadas (`secrets`).
+- **Esfuerzo:** alto: piezas comunes del servidor, con las claves derivadas (`secrets`).
 - **Leer:**
   1. ADR-033 entero; ADR-030 (`SECRETS_KEY`, en el `.env`); ADR-083 («Pasar a la caja», quien usa `sendTo`).
   2. `docs/technical/architecture.md`, «Escala» (lo de `onBusinessDay` con varias copias) y «Los números del
@@ -184,7 +184,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** nada.
 - **Ola:** 1 (va a la vez que E1a.01 a E1a.03, E1a.05, E1a.06 y E1a.42).
 - **Código común:** toma `src/app/views/v15/styles/` y `src/app/platform/appearance/theme.ts` (nuevo).
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/design/mockups/v15/design-notes.md`, «Paleta», «Letra», «Forma», «El modo oscuro», «Las paletas:
      Lavanda, Arcilla, Acero y Bosque» y «Movimiento».
@@ -214,7 +214,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** nada.
 - **Ola:** 1 (va a la vez que E1a.01 a E1a.04, E1a.06 y E1a.42).
 - **Código común:** toma `packages/keyboard/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `keyboard-shortcuts.md` § 3 (lo reservado), § 7.5 (la última fila de la tabla) y § 9.
   2. Zócalo 13 · R3.4, R5.2, R5.5 y R5.9 (en el `main` de Zócalo).
@@ -234,7 +234,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** nada.
 - **Ola:** 1 (va a la vez que E1a.01 a E1a.05 y E1a.42).
 - **Código común:** ninguno.
-- **Modelo:** Opus: seguridad: cortar las sesiones de una persona.
+- **Esfuerzo:** alto: seguridad: cortar las sesiones de una persona.
 - **Leer:**
   1. `docs/chapters/02-users/summary.md`; `rules.md` R5 (R5.4).
   2. `users.md` § 25.9.
@@ -262,7 +262,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ola:** 1 (va a la vez que E1a.01 a E1a.06).
 - **Código común:** toma `src/server/platform/guards.ts` (suma el paso `reauth` a los pasos de una ruta), y
   nadie más lo toca mientras dure.
-- **Modelo:** Opus: el paso `reauth` de la plataforma, para Usuarios, Administración y ARCA.
+- **Esfuerzo:** alto: el paso `reauth` de la plataforma, para Usuarios, Administración y ARCA.
 - **Leer:**
   1. `docs/technical/modules/sign-in.md` § 6 (la sesión) y § 18.4 («El paso de ruta `reauth`»).
   2. `docs/technical/modules/administration.md` § 13.8 (la reautenticación en una ruta que no es un ajuste).
@@ -289,7 +289,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ola:** 2 (va a la vez que E1a.08 a E1a.12).
 - **Código común:** toma `src/shared/contracts/permissions/` (nueva) y
   `src/shared/assembly/permissions.ts` (nuevo).
-- **Modelo:** Opus: el catálogo de permisos, que usan todos los módulos.
+- **Esfuerzo:** alto: el catálogo de permisos, que usan todos los módulos.
 - **Leer:**
   1. `docs/chapters/02-users/summary.md`; `rules.md` R7, R8 y R9.
   2. `docs/technical/architecture.md`, «El catálogo» (la tabla entera) y «Cómo se pregunta».
@@ -317,7 +317,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ola:** 2 (va a la vez que E1a.07 y E1a.09 a E1a.12).
 - **Código común:** toma, en `src/app/views/v15/ui/`, las carpetas `help/`, `disclosure/`, `tabs/`,
   `stat-pill/`, `search-top/`, `dots/`, `split/`, `sheet/`, `dialog/`, `toast/` e `icon/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. Zócalo 00 · R2.14, R2.15, R3.2, R3.4 y R3.7 (en el `main` de Zócalo).
   2. `frame.md` § 7.6; arquitectura, «El kit, en piezas» y «Cómo usa una pantalla el kit sin tocar su
@@ -347,7 +347,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Código común:** toma, en `src/app/views/v15/ui/`, las carpetas `button/`, `row-action/`, `empty/`,
   `setting-row/`, `go-row/`, `hero/`, `group-head/`, `offline-pill/`, `palette-pick/`,
   `payment-method/`, `progress-wait/`, `key/` y `key-hint/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/rules.md` R11 (los colores con significado); Zócalo 00 · R1.12, R3.6 y R7.3.
   2. `frame.md` § 7.6; arquitectura, «El kit, en piezas»; `keyboard-shortcuts.md` § 7.3 (lo que pinta
@@ -372,7 +372,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ola:** 2 (va a la vez que E1a.07 a E1a.09, E1a.11 y E1a.12).
 - **Código común:** toma `src/shared/visibility/` (nueva), `src/shared/audit-log/index.ts` y
   `kinds.ts`, `src/server/platform/storage/audit/` y `src/app/views/v15/ui/hidden/`.
-- **Modelo:** Opus: lo tapado por permiso y lo personal en la auditoría de la plataforma.
+- **Esfuerzo:** alto: lo tapado por permiso y lo personal en la auditoría de la plataforma.
 - **Leer:**
   1. `docs/chapters/05-audit-log/summary.md`; `rules.md` R2.5, R3.1 y R3.2.
   2. `audit-log.md` § 2.2, § 14.3, § 14.4, § 14.6 y § 14.7.
@@ -398,7 +398,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.01.
 - **Ola:** 2 (va a la vez que E1a.07 a E1a.10 y E1a.12).
 - **Código común:** ninguno (usa `fit.ts`, que es de E1a.01).
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/summary.md`; `rules.md` R1, R12 y sus escenarios «El menú» y «Lo que ve cada
      rol»; Zócalo 00 · R1.1 a R1.8, R1.11 y R12.2.
@@ -425,7 +425,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.01 y E1a.04.
 - **Ola:** 2 (va a la vez que E1a.07 a E1a.11).
 - **Código común:** toma `src/app/views/v15/ui/amount/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/rules.md` R1.13 y los escenarios «El ojo»; Zócalo 00 · R1.13 a R1.16.
   2. `frame.md` § 2, § 7.4 y § 8 (lo guardado en `eye`).
@@ -452,7 +452,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Código común:** toma `src/shared/contracts/permissions.ts` (se borra),
   `src/server/platform/permissions.ts`
   y `src/shared/audit-log/platform.ts`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `users.md` § 25.3 y § 25.4 (primera parte).
   2. Arquitectura, «Cómo se pregunta» y «Controles en `pnpm check`».
@@ -476,7 +476,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ola:** 3 (va a la vez que E1a.13 y E1a.15 a E1a.20).
 - **Código común:** toma `src/shared/contracts/settings/` (nueva), `src/shared/contracts/administration.ts`
   y `src/shared/assembly/settings.ts` (nuevo).
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/06-administration/summary.md`; `rules.md` R1.3, R1.4, R2.1 y R23.
   2. `administration.md` § 2 («Los ajustes») y § 13.2.
@@ -499,7 +499,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.11.
 - **Ola:** 3 (va a la vez que E1a.13, E1a.14 y E1a.16 a E1a.20).
 - **Código común:** ninguno.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/rules.md` R1 (los números) y Zócalo 00 · R1.9 y R4.3.
   2. `frame.md` § 4, § 5 y § 7.3.
@@ -518,7 +518,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.11.
 - **Ola:** 3 (va a la vez que E1a.13 a E1a.15 y E1a.17 a E1a.20).
 - **Código común:** toma `src/app/views/v15/slots/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `frame.md` § 7.12.
   2. Arquitectura, «Los lugares con nombre» (la lista entera, que va a `slots/names.ts`).
@@ -539,7 +539,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.05, E1a.07 y E1a.11.
 - **Ola:** 3 (va a la vez que E1a.13 a E1a.16 y E1a.18 a E1a.20).
 - **Código común:** toma `packages/keyboard/` y `src/app/keyboard/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. Zócalo 13 · R1, R3 y R4 (en el `main` de Zócalo); `docs/chapters/02-users/rules.md` R9.2 y R9.5;
      `00-app/rules.md` R12.2.
@@ -563,7 +563,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.01 (la letra `k`) y E1a.07.
 - **Ola:** 3 (va a la vez que E1a.13 a E1a.17, E1a.19 y E1a.20).
 - **Código común:** ninguno.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. Zócalo 13 · R5 y R7.4.
   2. `keyboard-shortcuts.md` § 2, § 3, § 4, § 8 y § 9.
@@ -589,7 +589,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ola:** 3 (va a la vez que E1a.13 a E1a.18 y E1a.20).
 - **Código común:** toma `src/server/platform/actor.ts` (nuevo), `src/server/platform/guards.ts`,
   `src/server/platform/storage/audit/` y `src/shared/contracts/audit-log.ts`.
-- **Modelo:** Opus: el autor de cada acción en la plataforma (`guards`), que no se puede falsear.
+- **Esfuerzo:** alto: el autor de cada acción en la plataforma (`guards`), que no se puede falsear.
 - **Leer:**
   1. `docs/chapters/05-audit-log/rules.md` R2 y sus escenarios; Zócalo 05 · E66 a E68.
   2. `audit-log.md` § 2.1, § 14.2, § 14.5 y § 14.8.
@@ -614,7 +614,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.12.
 - **Ola:** 3 (va a la vez que E1a.13 a E1a.19).
 - **Código común:** toma `src/app/views/v15/ui/amount/` y `src/app/platform/view/private.ts`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/rules.md` R9 y los escenarios «Lo privado en la captura de un aviso»; Zócalo 00 ·
      R9.4.
@@ -641,7 +641,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ola:** 4 (va a la vez que E1a.22 a E1a.29).
 - **Código común:** toma `src/shared/assembly/roles.ts`, `src/shared/assembly/header-fields.ts` y
   `src/shared/assembly/check.ts` (nuevos).
-- **Modelo:** Opus: los roles fijos y el armado compartido.
+- **Esfuerzo:** alto: los roles fijos y el armado compartido.
 - **Leer:**
   1. `docs/chapters/02-users/rules.md` R7.4, R8.2 y R8.3.
   2. `users.md` § 25.2, § 25.3 y § 25.10; `assembly.md` § 3.1 y § 4 (lo compartido).
@@ -668,7 +668,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.13.
 - **Ola:** 4 (va a la vez que E1a.21 y E1a.23 a E1a.29).
 - **Código común:** ninguno.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/02-users/rules.md` R9.2.
   2. `users.md` § 25.4 y § 25.8.
@@ -689,7 +689,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ola:** 4 (va a la vez que E1a.21, E1a.22 y E1a.24 a E1a.29).
 - **Código común:** toma `src/shared/audit-log/` (sin `platform.ts`) y el archivo de permisos que declara
   `audit-log.view` en `src/shared/contracts/permissions/`.
-- **Modelo:** Opus: que un costo nunca se vea sin «Ver costos».
+- **Esfuerzo:** alto: que un costo nunca se vea sin «Ver costos».
 - **Leer:**
   1. `docs/chapters/05-audit-log/rules.md` R2.1, R3.1 y R3.2.
   2. `audit-log.md` § 14.3, § 14.4 y § 14.9.
@@ -712,7 +712,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.14 y E1a.42 (el paso `reauth` de los ajustes que lo piden).
 - **Ola:** 4 (va a la vez que E1a.21 a E1a.23 y E1a.25 a E1a.29).
 - **Código común:** ninguno.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/06-administration/rules.md` R1.2, R1.4, R2, R3 y R23.
   2. `administration.md` § 3, § 8, § 12, § 13.3, § 13.4, § 13.6 y § 13.7.
@@ -741,7 +741,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ola:** 4 (va a la vez que E1a.21 a E1a.24 y E1a.26 a E1a.29).
 - **Código común:** toma, en `src/app/views/v15/frame/`, las carpetas `Side/`, `BottomBar/`, `Header/`,
   `TabStrip/`, `More/`, `PersonMenu/`, `ThemeToggle/`, `Eye/` y `brand/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/rules.md` R1 y R13; Zócalo 00 · R1, R4.4, R4.5 y R11.2.
   2. `frame.md` § 6, § 7.2, § 7.10 y § 7.11.
@@ -772,7 +772,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ola:** 4 (va a la vez que E1a.21 a E1a.25 y E1a.27 a E1a.29).
 - **Código común:** toma, en `src/app/views/v15/frame/`, las carpetas `ConnectionCard/`, `PhoneStatus/`,
   `NoPermission/`, `NoLongerAllowed/`, `Notices/` y `TestRibbon/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. Zócalo 00 · R3.5, R4, R5, R7, R9 y R10; Zócalo 02 · R7.7 y R7.8.
   2. `frame.md` § 6, § 7.5 y § 7.7.
@@ -801,7 +801,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.05, E1a.17 y E1a.18.
 - **Ola:** 4 (va a la vez que E1a.21 a E1a.26, E1a.28 y E1a.29).
 - **Código común:** ninguno.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. Zócalo 13 · R5.7 a R5.9.
   2. `keyboard-shortcuts.md` § 2 (lo guardado en el dispositivo), § 3 (el campo `k`) y § 6.
@@ -821,7 +821,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.19.
 - **Ola:** 4 (va a la vez que E1a.21 a E1a.27 y E1a.29).
 - **Código común:** toma `src/server/platform/storage/audit/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `audit-log.md` § 3 y § 14.8.
   2. ADR-061, ADR-073 y ADR-092 (quiénes lo usan y para qué).
@@ -841,7 +841,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.08, E1a.09, E1a.10 y E1a.19.
 - **Ola:** 4 (va a la vez que E1a.21 a E1a.28).
 - **Código común:** ninguno.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/05-audit-log/summary.md`; `rules.md` R4; `screens.md`.
   2. `audit-log.md` § 8 y § 14.5; arquitectura, «Pasar un módulo hecho a la 1.5».
@@ -867,7 +867,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.21.
 - **Ola:** 5 (va a la vez que E1a.31 a E1a.38).
 - **Código común:** ninguno.
-- **Modelo:** Opus: el Superadministrador y lo cerrado, controlados en la transacción.
+- **Esfuerzo:** alto: el Superadministrador y lo cerrado, controlados en la transacción.
 - **Leer:**
   1. `docs/chapters/02-users/rules.md` R7.4 y los escenarios «El Superadministrador»; Zócalo 02 · R7.11,
      R7.14 y R7.15.
@@ -889,7 +889,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.18, E1a.21, E1a.22 y E1a.24.
 - **Ola:** 5 (va a la vez que E1a.30 y E1a.32 a E1a.38).
 - **Código común:** toma `src/server/assembly/` (nueva) y `src/server/main.ts`.
-- **Modelo:** Opus: el armado del servidor, que tocan todos los módulos.
+- **Esfuerzo:** alto: el armado del servidor, que tocan todos los módulos.
 - **Leer:**
   1. `assembly.md` § 3.2, § 4 y § 7.
   2. Arquitectura, «El orden y los dueños de los datos» y «Los registros».
@@ -911,7 +911,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.08, E1a.09, E1a.11, E1a.16 y E1a.24.
 - **Ola:** 5 (va a la vez que E1a.30, E1a.31 y E1a.33 a E1a.38).
 - **Código común:** ninguno.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/06-administration/summary.md`; `rules.md` R1, R2.1 y R23; `screens.md`.
   2. `administration.md` § 7 y § 13.5.
@@ -939,7 +939,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.22 y E1a.26.
 - **Ola:** 5 (va a la vez que E1a.30 a E1a.32 y E1a.34 a E1a.38).
 - **Código común:** toma `src/app/views/v15/frame/NoPermission/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/02-users/rules.md` R9.2.
   2. `frame.md` § 7.7; `users.md` § 25.6.
@@ -957,7 +957,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.09, E1a.25 y E1a.26.
 - **Ola:** 5 (va a la vez que E1a.30 a E1a.33 y E1a.35 a E1a.38).
 - **Código común:** toma `src/app/views/v15/styles/` (por si una medida obliga a corregir un valor).
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/rules.md` R11; Zócalo 00 · R11.8, R11.10 y R11.11.
   2. `frame.md` § 7.10.
@@ -977,7 +977,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.11, E1a.21, E1a.25 y E1a.26.
 - **Ola:** 5 (va a la vez que E1a.30 a E1a.34 y E1a.36 a E1a.38).
 - **Código común:** toma `src/app/assembly/` (nueva), `src/app/main.ts` y `src/app/views/v15/index.tsx`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/rules.md` R1.1 y R1.2.
   2. `assembly.md` § 3.3; `frame.md` § 7.1 (la pestaña fija); arquitectura, «El marco» (el ejemplo de
@@ -1000,7 +1000,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.27.
 - **Ola:** 5 (va a la vez que E1a.30 a E1a.35, E1a.37 y E1a.38).
 - **Código común:** ninguno.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. Zócalo 13 · R3.3, R5 y R6.1.
   2. `keyboard-shortcuts.md` § 7.5 (la tabla de reglas) y § 9.
@@ -1020,7 +1020,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.08 y E1a.25; E1a.17 (`src/app/keyboard/navigation/` vive dentro de `src/app/keyboard/`).
 - **Ola:** 5 (va a la vez que E1a.30 a E1a.36 y E1a.38).
 - **Código común:** toma `src/app/keyboard/navigation/`.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. Zócalo 13 · R2.
   2. `keyboard-shortcuts.md` § 7.2.
@@ -1039,7 +1039,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.27.
 - **Ola:** 5 (va a la vez que E1a.30 a E1a.37).
 - **Código común:** toma `src/app/platform/view/keys-in-text.ts` (nuevo).
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. Zócalo 13 · R6.2.
   2. `keyboard-shortcuts.md` § 7.4; `manual.md` § 12 (quién la usa).
@@ -1059,7 +1059,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.22, E1a.25, E1a.29 y E1a.30.
 - **Ola:** 6 (va a la vez que E1a.40 y E1a.41).
 - **Código común:** ninguno.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/02-users/summary.md`; `rules.md` R9.2 y R9.3; `screens.md`.
   2. `users.md` § 20 (el teclado de hoy) y § 25.7.
@@ -1083,7 +1083,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.08, E1a.09, E1a.16 y E1a.36.
 - **Ola:** 6 (va a la vez que E1a.39 y E1a.41).
 - **Código común:** ninguno.
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. Zócalo 13 · R5.1 y R6.1.
   2. `keyboard-shortcuts.md` § 7.5 (la vista y la sección).
@@ -1105,7 +1105,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** E1a.31 y E1a.35.
 - **Ola:** 6 (va a la vez que E1a.39 y E1a.40).
 - **Código común:** ninguno (cambia la configuración de `pnpm imports` en `tools/`).
-- **Modelo:** Sonnet.
+- **Esfuerzo:** medio.
 - **Leer:**
   1. `assembly.md` § 6.
   2. Arquitectura, «Lo genérico y lo de la ferretería» y «Controles en `pnpm check`».
@@ -1126,7 +1126,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Depende de:** todos los paquetes de E1a.
 - **Ola:** 7.
 - **Código común:** ninguno, salvo lo que pidan arreglar las revisiones (se toma lo que se toque).
-- **Modelo:** Opus: el cierre de la entrega, con las revisiones 4b y lo que haya que arreglar.
+- **Esfuerzo:** alto: el cierre de la entrega, con las revisiones 4b y lo que haya que arreglar.
 - **Leer:**
   1. Constitución, «Las etapas del proyecto» (4b y 4c).
   2. `frame.md` § 12 (tarea 12); `keyboard-shortcuts.md` § 12 (tarea 10).

@@ -18,7 +18,10 @@ secundario.**
 6. En la construcción, [docs/project/work-plan/](docs/project/work-plan/README.md): el paquete que
    tomás, con lo que tenés que leer, lo que entrega y cuándo está terminado. **Quien ejecuta un
    paquete no lee lo de arriba entero:** lee solo el «Leer» de su paquete, «Cómo se escribe el
-   código» de la constitución y «Lo que revisa cada paquete» del plan.
+   código» de la constitución y «Lo que revisa cada paquete» del plan. Todos los paquetes se
+   ejecutan con Opus, con el esfuerzo que dice el paquete (`medio` o `alto`); el agente corre solo
+   las pruebas de lo que tocó, los tipos y el lint, y el `pnpm check` entero lo corre quien coordina
+   al final de cada ola.
 
 ## Reglas que no se olvidan
 

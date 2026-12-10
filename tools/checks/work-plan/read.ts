@@ -8,14 +8,14 @@ export const planDir = 'docs/project/work-plan';
 export const packageId = 'E(?:1a|1b|\\d+)\\.\\d+[a-z]?';
 const heading = new RegExp(`^###\\s+(${packageId})\\s*·\\s*(.*)$`);
 const field = /^- \*\*([^*]+):\*\*\s*(.*)$/;
-// | Paquete | Qué hace | Ola | Depende de | Estado | Modelo |: la ola, las dependencias y el modelo se
+// | Paquete | Qué hace | Ola | Depende de | Estado | Esfuerzo |: la ola, las dependencias y el esfuerzo se
 // toman desde el final, por si el «Qué hace» tuviera una barra.
 const row = new RegExp(
   `^\\|\\s*(${packageId})\\s*\\|.*\\|\\s*([^|]*?)\\s*\\|\\s*([^|]*?)\\s*\\|[^|]*\\|\\s*([^|]*?)\\s*\\|\\s*$`,
 );
 
 export type Package = { id: string; title: string; fields: Map<string, string> };
-export type Row = { id: string; wave: string; deps: string; model: string };
+export type Row = { id: string; wave: string; deps: string; effort: string };
 export type Delivery = { id: string; packages: Package[]; rows: Row[] };
 
 // Un número y una letra que puede faltar, en orden: E1a antes que E1b y las dos antes que E2; E17.05b
@@ -46,9 +46,9 @@ export function readWorkPlan(root: string): Delivery[] {
 function readDelivery(id: string, text: string): Delivery {
   const lines = text.split('\n');
   const rows = lines.flatMap((line) => {
-    const [, rowId, wave, deps, model] = row.exec(line) ?? [];
+    const [, rowId, wave, deps, effort] = row.exec(line) ?? [];
     return rowId
-      ? [{ id: rowId, wave: wave as string, deps: deps as string, model: model as string }]
+      ? [{ id: rowId, wave: wave as string, deps: deps as string, effort: effort as string }]
       : [];
   });
   return { id, rows, packages: splitPackages(lines).map(readPackage) };

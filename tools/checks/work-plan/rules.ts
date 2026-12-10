@@ -1,7 +1,7 @@
 // Que el plan de trabajo de la construcción sea coherente (pnpm plan): la tabla de cada entrega y
-// sus paquetes dicen lo mismo, cada paquete tiene sus campos y dice con qué modelo se programa (el
-// cierre, con Opus), las dependencias existen, van hacia
-// atrás y a una ola anterior, no hay ciclos y lo de E10 en adelante espera el cierre de E9. Solo lo
+// sus paquetes dicen lo mismo, cada paquete tiene sus campos y dice con qué esfuerzo se programa (el
+// cierre, con `alto`), las dependencias existen, van hacia atrás y a una ola anterior, no hay ciclos,
+// lo de E10 en adelante espera el cierre de E9 y nada fuera de E10 y E15 espera a E10 o E15. Solo lo
 // que se decide sin dudar: los escenarios repetidos y el código común que se pisa los mira quien
 // muda paquetes, porque leerlos del texto da falsos avisos.
 import { buildGraph, closesOf, findCycles, type Graph, isClose, references } from './graph.ts';
@@ -19,16 +19,17 @@ export const requiredFields = [
   'Depende de',
   'Ola',
   'Código común',
-  'Modelo',
+  'Esfuerzo',
   'Leer',
   'Entrega',
   'Terminado cuando',
 ];
-// Las entregas que van a la vez pueden esperarse entre sí: E2 a E4, E6 a E8 y E10 a E18.
-// El modelo con que se programa el paquete: la primera palabra del campo «Modelo».
-const modelOf = (pkg: Package): string | undefined =>
-  /^(Sonnet|Opus)\b/.exec(pkg.fields.get('Modelo') ?? '')?.[1];
+// El esfuerzo con que se programa el paquete (todos con Opus): la primera palabra del campo
+// «Esfuerzo».
+const effortOf = (pkg: Package): string | undefined =>
+  /^(medio|alto)\b/.exec(pkg.fields.get('Esfuerzo') ?? '')?.[1];
 
+// Las entregas que van a la vez pueden esperarse entre sí: E2 a E4, E6 a E8 y E10 a E18.
 const together: [number, number][] = [
   [2, 4],
   [6, 8],
@@ -47,6 +48,7 @@ export function findWorkPlanProblems(root: string): string[] {
   ];
   const cycles = findCycles(graph.deps);
   if (cycles.length === 0) problems.push(...lateWithoutE9(graph));
+  problems.push(...waitsForAi(graph));
   return [...new Set([...graph.problems, ...problems, ...cycles])];
 }
 
@@ -87,7 +89,7 @@ function packageProblems(
   const missing = requiredFields.filter((name) => !pkg.fields.has(name));
   const problems = missing.map((name) => `${pkg.id}: falta «${name}»`);
   if (Number.isNaN(waves.get(pkg.id))) problems.push(`${pkg.id}: la ola no empieza con su número`);
-  problems.push(...modelProblems(pkg));
+  problems.push(...effortProblems(pkg));
   if (isClose(pkg)) {
     if (!deps.startsWith(`todos los paquetes de ${delivery}`))
       problems.push(`${pkg.id}: el cierre depende de «todos los paquetes de ${delivery}»`);
@@ -102,15 +104,17 @@ function packageProblems(
   return problems;
 }
 
-// «Modelo» empieza con «Sonnet» u «Opus», y el del cierre de la entrega es Opus.
-function modelProblems(pkg: Package): string[] {
-  const model = modelOf(pkg);
-  if (!pkg.fields.has('Modelo')) return [];
-  if (!model) return [`${pkg.id}: el modelo empieza con «Sonnet» u «Opus»`];
-  return isClose(pkg) && model !== 'Opus' ? [`${pkg.id}: el cierre de la entrega va con Opus`] : [];
+// «Esfuerzo» empieza con «medio» o «alto», y el del cierre de la entrega es «alto».
+function effortProblems(pkg: Package): string[] {
+  const effort = effortOf(pkg);
+  if (!pkg.fields.has('Esfuerzo')) return [];
+  if (!effort) return [`${pkg.id}: el esfuerzo empieza con «medio» o «alto»`];
+  return isClose(pkg) && effort !== 'alto'
+    ? [`${pkg.id}: el cierre de la entrega va con esfuerzo alto`]
+    : [];
 }
 
-// La fila de cada paquete dice la misma ola, el mismo modelo y las mismas dependencias que el
+// La fila de cada paquete dice la misma ola, el mismo esfuerzo y las mismas dependencias que el
 // paquete. La del cierre dice «Todos los anteriores».
 function tableProblems(graph: Graph, delivery: Delivery, waves: Map<string, number>): string[] {
   return delivery.rows.flatMap((row) => {
@@ -128,15 +132,15 @@ function tableProblems(graph: Graph, delivery: Delivery, waves: Map<string, numb
   });
 }
 
-// La ola y el modelo de la fila, contra los del paquete (si el paquete los dice bien).
+// La ola y el esfuerzo de la fila, contra los del paquete (si el paquete los dice bien).
 function rowFieldProblems(row: Row, pkg: Package, waves: Map<string, number>): string[] {
   const problems: string[] = [];
   const wave = waves.get(row.id) as number;
   if (!Number.isNaN(wave) && String(wave) !== row.wave)
     problems.push(`${row.id}: la tabla dice ola ${row.wave} y el paquete, ${wave}`);
-  const model = modelOf(pkg);
-  if (model && model !== row.model)
-    problems.push(`${row.id}: la tabla dice modelo ${row.model || '—'} y el paquete, ${model}`);
+  const effort = effortOf(pkg);
+  if (effort && effort !== row.effort)
+    problems.push(`${row.id}: la tabla dice esfuerzo ${row.effort || '—'} y el paquete, ${effort}`);
   return problems;
 }
 
@@ -184,4 +188,20 @@ function lateWithoutE9(graph: Graph): string[] {
   return [...graph.packages.keys()]
     .filter((id) => deliveryRank(id) >= deliveryRank('E10') && !waitsForClose(id))
     .map((id) => `${id}: es de E10 en adelante y no espera al cierre de E9 (${close})`);
+}
+
+// E10 y E15 son lo que necesita la clave de IA y van al final: nada fuera de ellas las espera.
+const aiDeliveries = ['E10', 'E15'];
+
+function waitsForAi(graph: Graph): string[] {
+  return [...graph.deps].flatMap(([id, deps]) =>
+    aiDeliveries.includes(deliveryOf(id))
+      ? []
+      : deps
+          .filter((dep) => aiDeliveries.includes(deliveryOf(dep)))
+          .map(
+            (dep) =>
+              `${id}: depende de ${dep}, y E10 y E15 van al final (necesitan la clave de IA)`,
+          ),
+  );
 }
