@@ -265,6 +265,8 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Lo de Administración y lo genérico»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - `GET /api/ai`: 3 consultas por clave primaria; menos de 15 ms; menos de 3 KB.
 - `ai.run` sin el pedido al proveedor: 2 transacciones cortas (la reserva y el ajuste), cada una de 2 a 5
   sentencias por clave primaria, menos de 10 ms entre las dos. Lo que tarda el proveedor depende del modelo y del uso; cada
@@ -316,8 +318,9 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
 
 1. **El registro y los ajustes** (código común): `AiUseDef`, `src/shared/assembly/ai-uses.ts`, los
    `SettingDef` de `settings/ai.ts` armados desde el registro, los textos de cada `why` y la forma de
-   `src/shared/contracts/ai.ts`. Prueba: un uso con un modelo que no está en la lista o sin `ai.use` en su
-   `need` no deja arrancar. Depende del registro de ajustes de Administración (diseño de 06, § 13).
+   `src/shared/contracts/ai.ts`. Prueba: un uso con un modelo que no está en la lista, o cuyo `need`
+   **cerrado** (con lo que incluye cada permiso) no pide `ai.use`, no deja arrancar: `price-lists.readers`
+   pide `price-lists.ai-readers`, que incluye `ai.use`, y pasa. Depende del registro de ajustes de Administración (diseño de 06, § 13).
 2. **El adaptador:** `AiProvider`, `src/server/adapters/anthropic/` con el SDK, la lista de modelos y
    precios, `estimate`, los errores por tipo; y el proveedor de mentira para las pruebas
    (`adapters/fake-ai/`), que contesta, rechaza la clave, se queda sin crédito, no llega o tarda. Prueba
@@ -332,7 +335,8 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
    tope); E85 (apagado no abre anomalías); 06 · E110 (con el tope por persona en US$ 2 y US$ 2
    gastados hoy, esa persona recibe `person-cap-reached` y otra no; al día siguiente vuelve a andar; diez
    pedidos a la vez de la misma persona no pasan su tope; lo que pide el sistema no cuenta para nadie; el
-   ajuste se cambia con `ai.use` y no pide `settings.change`); E126 (el próximo pedido sale con el modelo nuevo); una clave
+   ajuste lo cambia quien tiene `settings.change` (`change: 'settings.change'` en su `SettingDef`); con solo
+   `ai.use`, `403`); E126 (el próximo pedido sale con el modelo nuevo); una clave
    rechazada abre `ai.key-failing` y un pedido que anda la cierra; un reinicio deja la reserva en 0.
    Depende de 1 y 2.
 4. **La aplicación y la vista 1.5:** el modelo, las reglas, los textos, la pantalla en
@@ -342,5 +346,5 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
 5. **La documentación:** la lista de lo que necesita internet, la variable de entorno del adaptador si hace
    falta y el manual de la pantalla IA cuando Carlos lo pida. Depende de 3.
 
-**La tarea de lo que piden los demás diseños** (T164): `ai.run` con `no-credit`, `unavailable`, `signal`, imágenes y `output.schema`; el tope por persona y por día; el cambio de modelo anotado (§ 10). Pruebas: E126 y las de 06 · R13.4.
+**Tarea 6, lo que piden los demás diseños** (entrega: la de la IA y la foto de la factura de compra, después de E9; va después de las tareas de arriba que toca): `ai.run` con `no-credit`, `unavailable`, `signal`, imágenes y `output.schema`; el tope por persona y por día; el cambio de modelo anotado (§ 10). Pruebas: E126 y las de 06 · R13.4.
 

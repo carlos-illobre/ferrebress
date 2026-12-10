@@ -43,7 +43,8 @@ productos, con lo que devuelve la fachada del catálogo; si eso falla, se vuelve
   descripciones como las de una lista de verdad, y unos 2,5 s al arrancar. Las listas de cada palabra
   van en un solo arreglo plano: una por palabra pesaba más.
 - Tiene dos partes: uno grande que no cambia y uno chico con lo cambiado. Cuando lo cambiado crece, el
-  grande se vuelve a armar de a pedazos, sin frenar a quien busca más de unos 120 ms.
+  grande se vuelve a armar en tandas de 20 ms (`platform/yielding.ts`, unos 1.000 productos), sin frenar a
+  quien busca o cobra más de eso.
 - Con varias copias del servidor, cada una tiene su índice y se pone al día con lo que confirma; la
   arquitectura lo suma a «Escala»: un cambio en una copia tendría que avisar a las demás.
 - Si un día la meta no se cumple o la memoria no alcanza, se cambia el índice detrás de la misma

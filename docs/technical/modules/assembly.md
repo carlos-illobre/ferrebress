@@ -119,6 +119,8 @@ No aplican: el armado corre una vez, al arrancar, sin red.
 
 ## 7. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «El marco, el arranque y los atajos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - El armado y el control, en menos de 50 ms al arrancar el servidor con 300 permisos y 30 módulos.
 - En la aplicación, `assembleApp()` no baja ninguna pantalla: solo sus `import()`.
 

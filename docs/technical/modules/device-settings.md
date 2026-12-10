@@ -273,6 +273,8 @@ pantalla dice por qué (architecture.md, «Lo que se ve vive en valores con nomb
 
 ## 8. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «El marco, el arranque y los atajos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - **Cero pedidos** al servidor por esta etapa, también al abrir Configuración.
 - Cambiar una preferencia se ve en menos de 16 ms (un cuadro): es poner un atributo en `<html>` o
   volver a dibujar una pantalla.
@@ -469,5 +471,5 @@ quien tenga un «Para vos» con algo elegido (el espejo no lo usa; el teclado, s
     y la computadora, y los atajos en `keys.ts`. Prueba: Zócalo 04 · E76. Depende de 8, 9 y del marco
     (frame.md, tarea 7).
 
-**La tarea de lo que piden los demás diseños** (T164): El interruptor de «Lo tuyo» con `group: 'mine'` (§ 13.7).
+**Tarea 11, lo que piden los demás diseños** (entrega: E1b; va después de las tareas de arriba que toca): El interruptor de «Lo tuyo» con `group: 'mine'` (§ 13.7).
 

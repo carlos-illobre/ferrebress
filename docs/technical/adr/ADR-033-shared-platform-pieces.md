@@ -36,8 +36,10 @@ Para cada pieza, una sola en la plataforma frente a una por módulo. Una por mó
   transacción. Los nombres que usaban los diseños quedan reemplazados por este.
 - **`platform/secrets.ts`** ofrece `seal`, `open` (ADR-030), `last4(text)` y **`derive(purpose,
   ...parts)`**: una clave de 32 bytes con HKDF-SHA-256 desde `SECRETS_KEY`, con `purpose` como
-  información y `parts` (por ejemplo, la persona) como sal. La clave de una persona para Mejoras y
-  errores es `derive('tickets.pending', userId)`; no hay `personKey`.
+  información y `parts` (por ejemplo, la persona) como sal, **cada parte con su largo delante**, así dos
+  combinaciones distintas nunca dan la misma sal. `purpose` lleva su versión (`offline.computer:v1`,
+  `tickets.pending:v1`): cambiar una clave es subir la versión, sin tocar `SECRETS_KEY`. La clave de una persona para Mejoras y
+  errores es `derive('tickets.pending:v1', userId)`; no hay `personKey`.
 - **`src/shared/visibility/hide.ts`**: `hideFields(value, shownWith, can)` devuelve el valor con los
   campos que no se pueden ver cambiados por la marca de tapado (`{ hidden: true }`), que la vista dibuja
   como «$ •••». La usan `audit-log`, `anomalies` y cualquier registro con `shownWith`.
@@ -45,9 +47,12 @@ Para cada pieza, una sola en la plataforma frente a una por módulo. Una por mó
   `src/shared/contracts/header-fields.ts` (`v`, `t`, `e`, `p`, `a`, `h`, `l`, `k`, `n`, `m`, `w`) y las de la
   ferretería en `src/shared/assembly/header-fields.ts` (`d` duplicados, `s` stock bajo, `o` facturas
   vencidas). Una letra, nunca un nombre de módulo; el arranque falla con una repetida. La tabla de
-  cada letra está en el diseño del marco ([frame.md](../modules/frame.md), § 5).
+  cada letra está en el diseño del marco ([frame.md](../modules/frame.md), § 5). Los campos van siempre en
+  el mismo orden, y **la hora del servidor va aparte, en `X-Ferrebress-Time`**: así `X-Ferrebress` queda
+  igual mientras no cambia nada y HTTP/2 la guarda en su tabla (HPACK).
 - **`Actor`** (`src/server/platform/actor.ts`): `{ userId, deviceId, ip, via?: { kind: 'ai'; name;
-  connectionId }, offline?: { madeAt, sentAt } }`. Toda fachada que escribe lo recibe y `record` lo lleva
+  connectionId }, offline?: { madeAt, sentAt, timeUnconfirmed } }`. La hora de lo hecho sin conexión llega solo por acá
+  (la pasa `offline` a `apply`): las rutas con conexión no reciben hora en el cuerpo. Toda fachada que escribe lo recibe y `record` lo lleva
   a Quién hizo qué tal cual: «vía IA» y «Hecho sin conexión» salen de ahí, sin que cada módulo los anote.
 - **`realtime.listeners(topic)`** devuelve quiénes esperan un tema `temporary` (el dispositivo y su
   nombre) y **`realtime.sendTo(deviceId, topic, data)`** le manda a uno solo.

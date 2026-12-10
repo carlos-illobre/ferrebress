@@ -40,8 +40,7 @@ qué (09 · R10).
 
 - La diferencia que se muestra en «Revisar» es `contado − esperado`, la del momento del conteo, que es
   lo que pide R6.2.
-- Un movimiento que no es venta ni compra (un «Hay N» sobre un producto ya contado en un conteo
-  abierto) también se aplica encima. Si Carlos decide otra cosa, cambia solo `rules/close.ts`
-  (pregunta abierta en el diseño de [stock-counts](../modules/stock-counts.md)).
-- Si lo que se vendió después de contar deja la cuenta debajo de 0, el stock queda en 0 (09 · R4.2);
-  qué pasa con lo que faltó es otra pregunta abierta del mismo diseño.
+- Un «Hay N» sobre un producto ya contado en un conteo abierto gana: `stock-counts` escucha
+  `stock.products-counted`, marca ese renglón (`superseded_at`) y al cerrar no cambia el stock.
+- Si lo que se vendió después de contar deja la cuenta debajo de 0, el stock queda en 0 (09 · R4.2) y lo
+  que faltó se suma a la «no inventariado» del producto, como al vender sin stock.

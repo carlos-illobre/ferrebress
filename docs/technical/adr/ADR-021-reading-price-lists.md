@@ -48,7 +48,10 @@ entero: un `.xls` no pasa de 65.536 filas por hoja; un `.xlsx` grande podría le
 su XML, si alguna lista real no entra.
 
 **La comprobación de un bloque mira solo lo que vio el lector:** el bloque y sus filas anteriores. Una
-celda señalada fuera de eso no existe.
+celda señalada fuera de eso no existe. **El código y el precio de cada producto salen de la misma fila**
+(o de las filas que el lector declara como un renglón): el lector devuelve, por producto, la fila de
+donde lo sacó, y la comprobación mira que el código y el precio estén escritos en esa fila. Un lector que
+pone a un producto el precio de otra fila no pasa, aunque ese precio esté escrito en la planilla.
 
 - **Antes de SheetJS se mira el índice del ZIP** de un `.xlsx`: cuántas partes, que cada una declare su
   tamaño en la cabecera (sin el bit 3, que Excel no usa y que SheetJS descomprime sin tope), que la suma

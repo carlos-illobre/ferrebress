@@ -618,6 +618,8 @@ dispositivos, que va por el Wi-Fi. Es de la plataforma: no sabe de pantallas, so
 
 ## 10. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Lo de Administración y lo genérico»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - `GET /api/audit-log` con un año de acciones (730.000, a 2.000 por día): menos de 150 ms en la
   notebook del local, en el peor caso que se prueba (todos los filtros, el período más largo, la
   última página), sin frenar el hilo principal: mientras corre, una ruta cualquiera contesta igual.
@@ -875,5 +877,5 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
 5. **La vista 1.5** de la pestaña y la cinta. Pruebas de captura en la computadora y el celular, claro y
    oscuro, con una acción tapada y una «vía IA». Depende de 1 y del kit 1.5 (G1).
 
-**La tarea de lo que piden los demás diseños** (T164): `history({ kind, ids }, …, can?)` con la tanda sin escribir, `latest`, `stockMovements` con `movesStock`, el grupo «Depósito», el filtro «vía IA» y la marca «Hecho sin conexión» (§ 14.8). Pruebas: la historia trae lo de la tanda pendiente; `latest` usa el índice por sujeto.
+**Tarea 6, lo que piden los demás diseños** (entrega: E1a (`stockMovements`, con E2); va después de las tareas de arriba que toca): `history({ kind, ids }, …, can?)` con la tanda sin escribir, `latest`, `stockMovements` con `movesStock`, el grupo «Depósito», el filtro «vía IA» y la marca «Hecho sin conexión» (§ 14.8). Pruebas: la historia trae lo de la tanda pendiente; `latest` usa el índice por sujeto.
 

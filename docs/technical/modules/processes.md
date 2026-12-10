@@ -31,7 +31,7 @@ Esquema `processes`, una sola tabla y una chica para los del sistema que se borr
 |---|---|---|
 | `id` | `uuid` PK | UUID v7 que pone el servidor: un proceso se crea solo con conexión (arquitectura, «Los identificadores») |
 | `name` | `text`, hasta 60 | El nombre (R2.1) |
-| `name_key` | `text`, único | El nombre sin acentos ni mayúsculas (`searchKey` de `src/shared/text/`): el índice único hace cumplir R2.1 y E10 aunque dos lleguen a la vez |
+| `name_key` | `text`, único | El nombre sin acentos ni mayúsculas (`searchKey` de `src/shared/search/`): el índice único hace cumplir R2.1 y E10 aunque dos lleguen a la vez |
 | `purpose` | `text`, nulo, hasta 120 | Para qué es |
 | `published` | `jsonb`, nulo | La versión vigente: el dibujo (`FlowGraph`, § 2.1). Nulo si nunca se publicó |
 | `published_at`, `published_by` | `timestamptz`, `uuid`, nulos | Cuándo y quién publicó (R5.8 la pide en lo que se baja) |
@@ -64,7 +64,8 @@ type FlowGraph = {
   nodes: FlowNode[];                      // el primero es el comienzo (R3.2)
   roles: { who: string; color: RoleColor }[];   // el color fijo de cada rol (R3.4)
 };
-type RoleColor = 'red' | 'yellow' | 'green' | 'sky' | 'black';
+type RoleColor = 'red' | 'yellow' | 'green' | 'sky' | 'black';  // el esquema zod es este enum: nunca un
+                                                                 // texto libre que llegue a un atributo del SVG
 ```
 
 - **El color de un rol se guarda,** no se calcula del orden: el primer paso con un rol nuevo le da el
@@ -251,8 +252,9 @@ marco.
   - al escribir quién lo hace se ofrecen los roles del dibujo.
 - **Deshacer y Rehacer** (R4.4, E23): `past` y `future` guardan dibujos enteros desde que se abrió el
   editor (como mucho 100, `settings.ts`); deshacer también se guarda.
-- **Guardar solo** (R4.3, E26): cada cambio pide un guardado; sale uno por vez y, si llegan varios
-  cambios mientras uno viaja, el siguiente lleva el último dibujo. Se ve «Guardado 9:41». Si falla,
+- **Guardar solo** (R4.3, E26): como mucho un guardado en vuelo; los cambios se juntan y sale el último
+  dibujo 1 s después del último toque, o al salir del editor. Mover diez cajas seguidas es un pedido, no
+  diez. Se ve «Guardado 9:41». Si falla,
   el dibujo sigue en la pantalla, dice que no se guardó y ofrece «Reintentar».
 - **Si otra persona lo cambió** (`draft-changed`, R4.7, E27): el cambio no se guardó; el modelo
   muestra quién y cuándo, y el borrador como quedó (`conflict`), y sigue desde ahí. Lo que tenía en
@@ -309,6 +311,8 @@ cajas, así un dibujo de 55 con el tope en 40 se sigue pudiendo cambiar y public
 - **Auditoría:** § 5.
 
 ## 11. Metas de performance
+
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Lo de Administración y lo genérico»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
 
 - `GET /api/processes`: 1 consulta, menos de 10 ms, unos 6 KB con 50 procesos.
 - `GET /api/processes/:id` y `…/draft`: 1 consulta, menos de 10 ms, de 2 a 40 KB (el dibujo).
@@ -392,5 +396,5 @@ La revisión de performance (3b) puede cambiar estas metas.
 8. Los dibujos de los cinco procesos del sistema, en la etapa 5. Depende de 4.
 9. Las revisiones del código y de seguridad.
 
-**La tarea de lo que piden los demás diseños** (T164): Registrar los cinco procesos en `src/server/assembly/processes.ts` y sumar `packages/flow/` a `pnpm imports` (§ 12).
+**Tarea 10, lo que piden los demás diseños** (entrega: 17; va después de las tareas de arriba que toca): Registrar los cinco procesos en `src/server/assembly/processes.ts` y sumar `packages/flow/` a `pnpm imports` (§ 12).
 

@@ -39,7 +39,8 @@ pantalla de `sales`: la pide § 11.
   y la aplicación (para mostrar el período antes de que llegue la respuesta). Los días son los del
   negocio (`src/shared/time/business.ts`).
 - **Una lectura por fachada con todos los rangos:** `sales.report(ranges, parts)` contesta los tres
-  rangos de una vez, así la comparación no triplica los pedidos.
+  rangos de una vez, por día, así la comparación no triplica los pedidos; los días cerrados se leen de
+  `sales_days` (§ 3) y solo hoy y los cortes «hasta la misma hora» se piden en vivo.
 - **El servidor arma solo lo que se puede ver:** cada respuesta pasa por `rules/shape.ts`, que con los
   permisos de quien pide deja afuera la ganancia, los costos, los gastos, la deuda y lo que pide «Cómo va
   el negocio completo» (R9.4, R9.11, R18). No es la vista la que tapa.
@@ -51,6 +52,20 @@ pantalla de `sales`: la pide § 11.
 ## 3. Entidades
 
 Esquema `business_overview`, además de lo de la caja.
+
+**`business_overview.sales_days`**: lo que contestó `sales.report` para cada día cerrado, guardado (no es
+una copia de datos ajenos: es la respuesta de la fachada).
+
+| Columna | Tipo | Para qué |
+|---|---|---|
+| `business_day` | `date` PK | Un día del negocio anterior a hoy |
+| `rules_version` | `integer` | La versión de las reglas de qué cuenta; si sube, las filas viejas se ignoran |
+| `data` | `jsonb` | La fila de ese día de `sales.report`, con los repartos por medio, persona y hora |
+
+- **Cómo se llena:** al leer, los días del rango que faltan se piden en una sola llamada a `sales.report`
+  agrupada por día y se guardan. Hoy y los días de corte de cada comparación «hasta la misma hora» (R10.2)
+  se piden en vivo: como mucho tres días. Sin tarea programada.
+- **Cuándo se borra un día:** con `sales.day-changed` (§ 5).
 
 **`business_overview.expenses`**: los gastos que no salen de la caja (R14.3).
 
@@ -161,7 +176,9 @@ R11.2): una venta cuenta en el día en que se hizo aunque llegue sin conexión d
 en espera no cuentan (E82); un cobro de cuenta corriente no es venta (E84). Con `profit`, la ganancia
 bruta en pesos y en porcentaje y lo vendido «sin costo» (R12.5, R12.6, E88, E91, E92).
 
-**El ranking** (R11.4, E86): `sales.ranking(range, { order, productIds, after, limit: 50 })`. El filtro
+**El ranking** (R11.4, E86): `sales.ranking(range, { order, productIds, after, limit: 50 })`: la primera
+página suma el rango una vez y `sales` deja el resultado 1 minuto por sesión en la memoria; `after` es la
+posición. La planilla del ranking sale del mismo resultado. El filtro
 por marca pasa los productos de esa marca (`catalog.idsByBrand`) y el de proveedor, los de ese proveedor
 en uso (`price-lists.productIdsOf`). Los ítems libres y los servicios van con su descripción. Sin `profit`,
 la ganancia no se arma y el orden por ganancia es `403` (E69).
@@ -183,7 +200,8 @@ Números de hoy: el período no los cambia, y la respuesta lo dice (R13.1).
   cuesta reponerlo hoy…» con cuántos productos suma va en `texts.ts`, el mismo para los dos (E149). Los
   fallados no son stock.
 - **Lo que no rota** (R13.4, E95, E96): los productos con stock sin ninguna venta en los días del ajuste
-  `slowMoverDays`, con `sales.lastSoldAt(ids)`; ordenados por lo que vale lo parado, con la cantidad y la
+  `slowMoverDays`: lo contado de `stock` por el costo de `catalog`, de memoria, menos lo que devuelve
+  `sales.soldSince(día)` (solo los vendidos); `sales.lastSoldAt(ids)` solo para los 50 de la página; ordenados por lo que vale lo parado, con la cantidad y la
   fecha de la última venta. Sin `profit`, el mismo orden sin los importes: el servidor ordena y no los
   manda.
 
@@ -225,7 +243,8 @@ los importes con `shownWith: 'business-overview.profit'`): cada gasto cargado, c
 el después) o anulado (E97, E99), «Este mes no», y cada planilla bajada con qué tabla, qué período y qué
 filtros (E74). Mirar y cambiar de período no se anota (E75).
 
-**Escucha:** ninguno.
+**Escucha:** `sales.day-changed { businessDay }`, en la transacción de quien lo publica: borra esa fila de
+`sales_days` (una venta de un día anterior llegó sin conexión, se anuló, se corrigió o se cambió).
 
 ## 6. Conexiones y sin conexión
 
@@ -285,39 +304,43 @@ Módulo `business-overview` de la aplicación y `views/v15/business-overview/`. 
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Cómo va el negocio (con 5 años de datos)»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 Las fija la revisión 3b. Las que propone este diseño, con 5 años de datos y 300 ventas por día:
 
 | Pedido | Consultas | Tiempo en el servidor | Baja |
 |---|---|---|---|
 | Resumen, «este mes» | `sales` 1 (los 3 rangos), `customers` 1, `purchases` 1, gastos 2, invertido de memoria | < 300 ms | < 15 KB |
-| Ventas, «este año» | `sales` 2 | < 1,5 s, con avance | < 20 KB |
+| Ventas, «este año» | `sales_days` 1 y `sales` 1 (los días en vivo) | < 300 ms, sin avance | < 20 KB |
 | Ranking, de a 50 | 1 | < 200 ms | < 10 KB |
-| Inventario | `stock` y `catalog` de memoria, `sales.lastSoldAt` 1 | < 400 ms con 100.000 productos | < 40 KB |
+| Inventario | `stock` y `catalog` de memoria, `sales.soldSince` 1, `sales.lastSoldAt` 1 (la página) | < 400 ms con 100.000 productos | < 40 KB |
 | Para el contador | 2 | < 200 ms | < 10 KB |
 
-Si «este año» o el rango no llegan, la arquitectura ya prevé un resumen por día en el esquema propio,
-armado de las fachadas («Escala»): se decide en 3b.
+Con `sales_days` (§ 3), «este año» y un rango de 3 años leen unas 1.100 filas: menos de 300 ms, sin avance.
+El ranking vuelve a sumar solo en la primera página.
 
 ## 10. Lo que ofrezco
 
 - **La fachada:** nada; nadie la llama (arquitectura).
 - **Lo que registra:**
   - **Permisos** (grupo «Negocio»): `business-overview.view`; `profit`, que incluye `view`,
-    `price-lists.costs` y `purchases.debt` (R9.2, E70); `expenses`; y `full`, que incluye `sales.not-sold`
-    según la tabla de la arquitectura.
+    `price-lists.costs` y `purchases.debt` (R9.2, E70); `expenses`; y `full`. Es `sales.not-sold` el que
+    incluye `full`, como dicen la arquitectura y 02 · R7.1 (lo decidió Carlos); `full` no incluye
+    `sales.not-sold`.
   - **Ajuste** `slowMoverDays` (de 30 a 730, 90, `full`, 06 · R20.1, R23.4).
   - **Menú:** las seis pestañas de Negocio (§ 7).
   - **Planillas:** con `documents.sheet`, una por tabla.
 
 **Lo que me piden los demás diseños** (juntado en la 3d, T164):
 - **La valuación** lee `stock.quantities()` ([stock.md](stock.md), § 10).
-- **Sus funciones para una IA conectada** ([mcp.md](mcp.md), § 4.4), con su esquema de salida sin datos
-  privados.
+- **Su función para una IA conectada** ([mcp.md](mcp.md), § 4.4): `business-overview.summary`
+  (`business-overview.view`, solo leer: «Cómo va el negocio» del período; la ganancia y el resultado solo
+  con «Ver la ganancia»), con su esquema de salida sin datos privados.
 - **La caja** está en [business-overview-cash.md](business-overview-cash.md), § 10.
 
 ## 11. Lo que pido a otros módulos
 
-- **`sales`:** `report`, `ranking`, `lastSoldAt`, `invoicesForAccountant` y E122: resuelto en [sales.md](sales.md), § 10.
+- **`sales`:** `report` por día, `ranking` por sesión, `soldSince`, `lastSoldAt` por página, `sales.day-changed`, `invoicesForAccountant` y E122: resuelto en [sales.md](sales.md), § 10.
 - **`customers`:** `debtSummary()`: resuelto en [customers.md](customers.md), § 10.
 - **`purchases`:** `report(ranges)` y `vatForAccountant(month)`: resuelto en [purchases.md](purchases.md), § 12
   y [la arquitectura](../architecture.md), «Las fachadas».
@@ -338,7 +361,7 @@ armado de las fachadas («Escala»): se decide en 3b.
 | N3 | `rules/shape.ts` y la prueba de permisos de cada pestaña | N1 | E67 a E69, E124, E153, E155 (servidor) |
 | N4 | Gastos: migración, rutas, todos los meses | C2, N1 | E97 a E101, E104, E105, E138, E154 |
 | N5 | Resumen | N2, N3; `sales`, `customers`, `purchases` | E77, E80, E107, E150, E151, E152 |
-| N6 | Ventas y el ranking | N2, N3; `sales`, `catalog`, `price-lists` | E82 a E92 |
+| N6 | Ventas y el ranking: `sales_days` (su migración), el oyente de `sales.day-changed`, el ranking por sesión | N2, N3; `sales`, `catalog`, `price-lists` | E82 a E92 |
 | N7 | Compras | N3; `purchases` | E106, E126, E123 (según la pregunta 1) |
 | N8 | Inventario | N3; `stock`, `catalog`, `sales` | E93 a E96 |
 | N9 | Para el contador | N2, N3; `sales`, `purchases` | E108 a E112, E127, E137, E139, E145 |
@@ -346,7 +369,7 @@ armado de las fachadas («Escala»): se decide en 3b.
 | N11 | Aplicación: modelos, textos, atajos, menú, sin conexión | N5 a N9 | E71 a E73, E133, E156 |
 | N12 | Vista 1.5, en el celular y en la computadora, claro y oscuro | N11 | Capturas: E80, E140, E134, E136, E149, E133; la captura de un aviso tapa Resumen (frame · E123) |
 
-**La tarea de lo que piden los demás diseños** (T164): La valuación con `stock.quantities()` y sus funciones para una IA conectada (§ 10).
+**Tarea N13, lo que piden los demás diseños** (entrega: «Cómo va el negocio», después de E9; va después de las tareas de arriba que toca): La valuación con `stock.quantities()` y sus funciones para una IA conectada (§ 10).
 
 ## Lo que decidió Carlos
 

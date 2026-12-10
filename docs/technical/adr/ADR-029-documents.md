@@ -38,7 +38,10 @@ Para las planillas: **SheetJS** ya está en el servidor para leer las listas (AD
   - `GET /api/documents/<kind>/<id>`, con sesión, mira `need` y después `canRead`, y recién entonces
     llama a `render`. **Un `id` que no existe y uno que no se puede ver contestan igual, 404**, para no
     confirmar que existe. Una prueba por clase pide el `id` de otro día o de otro dueño y recibe el 404;
-  - el PDF se arma cada vez que se pide: no se guarda (constitución, V). **La factura y la nota de
+  - el PDF se arma cada vez que se pide, **en el proceso de los documentos** (`platform/workers/`: un
+    `worker` aparte con 256 MB y 10 s como mucho por documento, así un PDF grande o una planilla no frena
+    a quien cobra): no se guarda (constitución, V). La factura y la nota de crédito, que no cambian,
+    salen con `ETag` (la huella de su `snapshot`): abrir el enlace de nuevo contesta `304` sin armar nada. **La factura y la nota de
     crédito se arman solo con lo que mostraron al emitirse,** que `sales` guarda con ellas (el
     receptor, los renglones, los importes y los datos del negocio de ese momento): son parte de la
     factura, no una copia del cliente, y no cambian si después cambia el cliente o se borra. Lo demás

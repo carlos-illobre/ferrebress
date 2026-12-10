@@ -278,3 +278,20 @@ que dicen «las fija la 3b» no tienen número aprobado.
 - **Contradicciones con la maqueta o las reglas:** F4 (la entrada a los sectores), F5 a F12, C9, C12. Las
   tres que `stock-counts.md` ya lista en «Lo que no cierra entre reglas» siguen abiertas para Carlos
   («Encontrado sin producto» desde «Otras cosas», «con cuánto» en la pantalla 4, y el resumen de 09).
+
+## Lo que no se hizo y por qué
+
+Lo demás de esta revisión quedó corregido en la base y en los diseños.
+
+- **M2, una sola pieza para «Deshacer»:** las cinco formas andan y cada una está probada en su diseño;
+  juntarlas toca cinco módulos por una mejora de orden. Se vuelve a mirar en la etapa 4, si al programar se
+  repite el código.
+- **F4, la entrada a los sectores desde el «…» de Stock:** el diseño ya la tiene, pero cambia la maqueta y
+  la tiene que ver Carlos. Queda en sus preguntas.
+- **F6:** no hizo falta preguntar: Carlos ya lo había decidido (`sales.not-sold` incluye
+  `business-overview.full`). Se corrigió `business-overview.md`.
+- **C12, la factura con conexión que ARCA ya no acepta por la fecha:** sigue con la acción «Emitir con la
+  fecha de hoy», como dice 10 · R10.8. Solo la venta sin conexión se emite sola (respuesta 26). No se
+  inventó otra regla.
+- **C18, `sales.find` y `sales.lost-sales` para una IA:** se sacaron, porque 19 · R4.1 no las nombra. Si
+  Carlos las quiere, es un cambio de regla de 19.

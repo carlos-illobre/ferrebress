@@ -136,15 +136,35 @@ que le siguen.
 | E1b. Lo hecho, en la 1.5 | 01 a 06, 07a y b, 08a y 15a en `views/v15/`, con lo que piden sus permisos; al final se borra `views/basic/` | E1a |
 | E2. Stock (09) | Cuánto hay, el mínimo, ajustes, fallados, sectores y sus anomalías; en la ficha del producto | E1b |
 | E3. Mejoras y errores (12) | Avisar y atender; puede ir a la vez que E2 | E1b |
-| E4. Clientes (13) | Los clientes y su cuenta corriente, sin vender todavía | E1b |
+| E4. Clientes (13) | Los clientes y su cuenta corriente, sin vender todavía; Cobrar (`payments`) llega acá, con el pago de una cuenta | E1b |
 | E5. Vender (10, primera parte) | Vender, Cobrar con todos los medios, en cuenta corriente, ventas del día, anular, cambios y devoluciones | E2, E4 |
 | E6. La caja (14, primera parte) | Abrir la caja, mover dinero y cerrarla, con sus cierres y ajustes; lo de Compras se suma cuando llega | E5 |
 | E7. La factura (10, segunda parte) | ARCA, la factura y la nota de crédito, el PDF y mandarla por WhatsApp | E5 |
 | E8. Presupuestos y pedidos (10, tercera parte) | Presupuestos, pedidos de clientes con sus reservas y «No llevó» | E5 |
-| E9. Compras (11, sin IA) | Pedidos, recepción con el sector, facturas, pagos y deuda con los proveedores; el pago en efectivo entra en la caja | E2, E6 |
+| E9. Compras (11, sin IA) | Pedidos, recepción con el sector, facturas, pagos y deuda con los proveedores; el pago en efectivo entra en la caja | E2, E6, E8 (los pedidos de clientes y «No llevó» que usa «Para comprar») |
 
 Con E1 a E9 está lo necesario para empezar a usarlo en la ferretería (roadmap, «Etapas del
 producto»). Después, en este orden: la IA y la foto de la factura de compra (11 con `ai`), «Cómo va el
 negocio» y lo demás de 14, los conteos (16), trabajar sin conexión (15 b), duplicados e historia
 (07 c), los lectores con IA (08 b), otros formatos, propios, combos y dólares (08 c, con lo suyo en
 10), los procesos (17) y conectar una IA (19).
+
+### Cada tarea, en su entrega
+
+Cada diseño numera sus tareas; esta tabla dice en qué entrega va cada una cuando no es la de su capítulo.
+La tarea «Lo que piden los demás diseños» de cada diseño dice la suya al lado del número.
+
+| Entrega | Tareas que van en ella aunque su diseño sea de otra |
+|---|---|
+| E1a | `frame` 1 a 13; `keyboard-shortcuts`; `administration` 1 a 5 (el registro de ajustes); `audit-log` 1 a 6 sin `stockMovements`; `users` 1 a 17 |
+| E1b | `catalog.md` § 13 lo que ya existe; `device-settings`; `sign-in` 1 a 13 |
+| E2 | Todo `stock`, con sus sectores (tarea 11: la ABM y la asignación sin «Conteos»), salvo `take` con los combos abiertos (08 c); de `catalog-c`: `search` con `stocked` y `withDiscontinued`, `cardsOf`, `catalog.products-discontinued`, `setListedWithStock` con la columna `listed_with_stock` (de la migración `007-merge`, que se adelanta solo con esa columna) y el puerto `StockReader`; `audit-log` con `stockMovements`; `anomalies` 1 a 7 sin la función para una IA |
+| E3 | `tickets` |
+| E4 | `customers` CL1 a CL11, CL13 a CL15 y CL17, CL18 sin los comandos; `payments` P0 a P5 (la `Bill`, el reparto y `allocate` primero) |
+| E5 | `sales` S1 a S8, S10, S11, S15, S16, S18, S19; de `catalog.md` § 13, `forSale` ampliado (con su migración `008`); de `catalog-c`, la tabla `product_equivalences` y `resolve` (sin uniones todavía, devuelve el mismo `id`); `customers` CL16; `sales-after-sale` D1 a D10 |
+| E6 | `business-overview-cash` C1 a C11 y C13 a C16; C12 con `sales` y `customers`; `sales` S9; `customers` CL12 |
+| E7 | `sales-invoicing`; `documents`; el paso `reauth` de `sign-in` 14 |
+| E8 | `sales-quotes-orders` |
+| E9 | `purchases` P1 a P13, P15, P16, P18 (sin la foto) y P19 a P21; C12 con `purchases`; de `price-lists-c`, las funciones de proveedores |
+| Después de E9 | La IA y la foto: `ai`, `purchases` P14 y la parte de P18 de la foto. «Cómo va el negocio»: `business-overview`; `sales` `report`, `ranking`, `lastSoldAt`. 16: `stock-counts` y `unitsSold`. 15 b: `offline-b`, `device-link` 18, `sign-in` 14, `sales` S14, `sales-after-sale` D11, `customers` (los comandos), `purchases` P17. 07 c: lo demás de `catalog-c`, `catalog-photo`, `sales` S12. 08 b: `price-lists-b`. 08 c: `price-lists-c`, `sales` S13 y S17, `take` con los combos abiertos. 17: `processes`. 19: `mcp` y la función de `anomalies` |
+

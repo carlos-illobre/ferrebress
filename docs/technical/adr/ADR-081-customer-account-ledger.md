@@ -27,7 +27,8 @@ excedente ya se usó no se anula (R7.11). Dos cobros a la vez no pueden pisarse 
 - **`payment_allocations`:** cuánto de cada crédito cancela cada débito, y qué escritura lo hizo (`made_by`).
   Lo que falta de un débito y lo libre de un crédito se restan de ahí. **La deuda** es lo que falta de los
   débitos; **el saldo a favor**, lo libre de los créditos.
-- **Una sola regla pura reparte** (`rules/account.ts`): después de cada escritura aplica lo libre a lo que
+- **Una sola regla pura reparte** (`rules/account.ts`, que usa `allocate` de `src/shared/payments/allocate.ts`,
+  la misma de las compras, ADR-091): después de cada escritura aplica lo libre a lo que
   falta, primero lo que pidió quien escribe (las ventas elegidas de un pago, la venta de su reducción) y
   después de lo más viejo a lo más nuevo, hasta que uno de los dos lados queda en cero. Así nunca hay deuda y
   saldo a la vez, sin casos especiales: un pago de más deja crédito libre; una venta en cuenta con saldo a

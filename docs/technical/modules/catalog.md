@@ -88,6 +88,16 @@ hasta 80 letras; `show`, uno de los dos; `after`, la posición en la lista (un e
 baja», la clave y el identificador; `value` del margen, entero de 1 a 10.000 o `null`; la unidad y el
 IVA, de su lista; el identificador, un UUID.
 
+**Qué productos se ven** (`rules/views.ts`, `visibleKinds(can)`): sin «Productos propios y combos»
+(`price-lists.own`), quedan afuera los combos, los servicios y los productos propios (`kind` y `own`) **en
+todas las salidas** (10 · R20.4; price-lists-c, «Lo que decidió Carlos», 2): la lista y la ficha de
+Productos, el buscador (`useProductSearch` y `GET /api/catalog/products`), la lista de Stock (que pasa el
+filtro a `search`), las líneas de «Ventas del día» y lo que arma `sales` con `forSale`, la copia sin conexión
+(los combos, los servicios y los propios van en su propia parte, `catalog.own-products`, con `need:
+'price-lists.own'`, así las cubetas de `catalog.products` son las mismas para todos) y la función
+`catalog.search-products` de una IA conectada. Las fachadas devuelven sin filtrar (arquitectura); filtra
+cada salida con esta función, y una prueba por salida lo comprueba con una persona sin el permiso.
+
 **Lo que sale** (`rules/views.ts`, que arma toda respuesta con un producto, también la de un cambio y
 la de un `409`):
 
@@ -167,9 +177,9 @@ El índice ([ADR-022](../adr/ADR-022-catalog-search.md)), en `src/shared/search/
 
 - **Dos partes** (`index.ts`): uno grande armado de una vez, que no cambia (`built.ts`), y uno chico
   con lo que cambió después, que se arma de nuevo en cada cambio; buscar recorre los dos y junta lo
-  encontrado por la clave de orden. Cuando lo cambiado pasa de 2.000, el grande se vuelve a armar de a
-  pedazos (de a 5.000 productos), cediendo el turno entre uno y otro: lo más largo sin ceder es de unos
-  120 ms. Mientras tanto, con tantos cambios juntos (una lista grande), se busca en el grande de antes:
+  encontrado por la clave de orden. Cuando lo cambiado pasa de 2.000, el grande se vuelve a armar en tandas
+  de 20 ms (unos 1.000 productos, con `platform/yielding.ts`), cediendo el turno entre una y otra: un cobro
+  nunca espera más de 20 ms. Mientras tanto, con tantos cambios juntos (una lista grande), se busca en el grande de antes:
   la lista nueva se ve unos segundos después.
 - **Lo que guarda,** de cada producto que no está dado de baja: un número de orden, su identificador,
   su clave de orden (la descripción como `searchKey`, comparada letra por letra, igual que los dados de
@@ -199,8 +209,9 @@ El índice ([ADR-022](../adr/ADR-022-catalog-search.md)), en `src/shared/search/
   2.000.000 de encontrados (unos 16 MB): pasado eso se olvidan las más viejas.
 - **Al arrancar** se arma con una consulta. **Al confirmar** cada transacción de las listas que cambia
   productos, quien la abrió corre `catalog.committed(trx)`, que pone los productos que tocó en la cola
-  del índice; un cambio de un producto, también. La cola los lee de la base de a uno y en orden, así
-  ninguno pisa a otro más nuevo; si poner al día falla, el índice se vuelve a armar desde la base, y si
+  del índice; un cambio de un producto, también. La cola los lee de la base **en tandas de hasta
+  1.000, en orden** (`where id = any($1::uuid[])`), así ninguno pisa a otro más nuevo y una lista de 10.000
+  son 10 consultas, no 10.000; si poner al día falla, el índice se vuelve a armar desde la base, y si
   eso también falla, se anota y la cola sigue.
 - **El tope** (R3.5): 200.000 productos que no están dados de baja. Lo que suma activos (crear y traer
   de vuelta) los cuenta en la base la primera vez en la transacción y suma lo suyo; si se pasa, lanza
@@ -293,13 +304,15 @@ El índice ([ADR-022](../adr/ADR-022-catalog-search.md)), en `src/shared/search/
 
 ## 10. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Catálogo»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 | Qué | Meta | Medido (`pnpm perf`, base de pruebas) |
 |---|---|---|
 | Buscar en 100.000 productos | Menos de 100 ms (R3.3, E15), sin consultar la base para buscar; la página, una consulta por clave | De 2 a 15 ms |
 | La lista sin nada escrito | Del índice, y la página por clave | 12 ms |
 | Un cambio de margen | 4 consultas, menos de 100 ms (R2.7) | 4, más abrir y confirmar, y 1 de la cola del índice |
 | Armar el índice al arrancar | 100.000 productos en menos de 2 s, una consulta | 1,1 s de leer y 1,3 s de armar |
-| Poner al día el índice | Sin frenar a nadie | Un producto, al instante; una lista de 10.000, de a pedazos de hasta 120 ms |
+| Poner al día el índice | Sin frenar a nadie | Un producto, al instante; una lista de 10.000, 10 lecturas de 1.000 y tandas de 20 ms |
 | Contar para el redondeo | Una consulta; recalcular, una sentencia, menos de 5 s con 100.000 | 20 ms y 1 s |
 | Memoria del índice | Menos de 150 MB por cada 100.000 productos | 67 MB con 100.000; 134 MB con 200.000 |
 
@@ -364,7 +377,7 @@ etapa c ([catalog-c.md](catalog-c.md)) y las listas ([price-lists-c.md](price-li
   en [catalog-c.md](catalog-c.md), § 5.
 - **El menú** (`MenuPart` de la parte Catálogo): Productos (sesión), Listas (de `price-lists`) y
   Duplicados (`catalog.merge`, con su número). La pestaña de los ítems libres es de `sales`.
-- **Las anomalías:** `catalog.bundle-no-price` ([price-lists-c.md](price-lists-c.md), § 5).
+- **Las anomalías:** `catalog.combo-without-price`, en `src/shared/contracts/anomalies/catalog.ts` ([catalog-c.md](catalog-c.md), § 10).
 
 ### Los datos que suma
 
@@ -381,13 +394,14 @@ etapa c ([catalog-c.md](catalog-c.md)) y las listas ([price-lists-c.md](price-li
 | `namesOf(ids)` | Todos | La descripción y la marca, también de un dado de baja o unido (por `resolve`) |
 | `costOf(ids)` | `stock`, `business-overview` | El costo en uso de cada uno; lo llama quien ya miró `price-lists.costs` |
 | `resolve(ids)` | `sales`, `purchases`, `stock-counts` | El producto de ahora de cada uno, siguiendo las uniones (07 · R12.14) |
-| `setCosts(trx, rows)` | `price-lists` | Suma, por producto, la fecha de fin de la oferta, el costo sin la oferta y la causa ([ADR-061](../adr/ADR-061-price-history-from-audit.md)); al terminar, rehace los combos tocados y anota `products.prices-changed` |
+| `setCosts(trx, rows)` | `price-lists` | Suma, por producto, la fecha de fin de la oferta, el costo sin la oferta y la causa ([ADR-061](../adr/ADR-061-price-history-from-audit.md)); al terminar, rehace los combos tocados (abre o cierra «Combo sin precio») y anota `products.prices-changed`; con la causa `preferred`, también `products.preferred-chosen` (el anterior y el nuevo) |
 | `create(trx, rows)` | `price-lists` | Suma `kind` (`service` de la lista propia), `own`, el IVA y el precio de un servicio |
 | `linkSuppliers`, `setListedWithStock`, `duplicates.findFor` | `price-lists`, `stock` | [catalog-c.md](catalog-c.md), § 10 |
 
 ### Los eventos, los puertos y los lugares
 
-- **Publica** `catalog.products-merged`, `catalog.product-split` (con `supplierId`) y `catalog.unit-changed
+- **Publica** `catalog.products-merged`, `catalog.product-split` (con `supplierId`),
+  `catalog.products-discontinued { ids, discontinued }` (en E2, con Stock) y `catalog.unit-changed
   { productId, from, to }` al cambiar la unidad (arquitectura, «Los eventos»), sin factor: nada se convierte
   (§ 14). Su «Deshacer» es el mismo evento al revés.
 - **Pide** `StockReader.levelsOf(ids)` (lo llena `stock`) y `SupplierItems.of(ids)` (lo llena

@@ -25,7 +25,7 @@ una regla parecida y su propio diseño (ADR-081, del grupo de Clientes).
 
 ## Decisión
 
-- **`allocate(open, amount, { chosen? })`** en `src/shared/purchases/allocate.ts`: recibe las facturas que
+- **`allocate(open, amount, { chosen? })`** en `src/shared/payments/allocate.ts`, la misma que usa la cuenta de los clientes (ADR-081): recibe las facturas que
   deben (con su vencimiento y lo que deben), el importe y las elegidas, y devuelve qué baja de cada una y
   lo que sobra. Sin elegir, de la más vieja a la más nueva por vencimiento. Es pura, en centavos.
 - **`purchases.allocations`** guarda cada imputación (factura, origen y cuánto, con la parte del descuento
@@ -41,4 +41,5 @@ una regla parecida y su propio diseño (ADR-081, del grupo de Clientes).
 - Una prueba de propiedades comprueba que, para cualquier secuencia de comprobantes, pagos y anulaciones,
   lo que deben las facturas menos el saldo a favor es el total de las facturas menos el de los pagos y las
   notas sin anular.
-- Si más adelante las dos cuentas convergen, `allocate` es la pieza que se comparte; hoy no se fuerza.
+- `allocate` es una sola pieza para las dos cuentas (proveedores y clientes): lo que cambia entre ellas es
+  qué se le pasa (el orden por vencimiento o por fecha), no la regla.

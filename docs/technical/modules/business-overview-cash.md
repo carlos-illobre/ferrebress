@@ -137,7 +137,8 @@ La única lista de categorías, para la caja y para Negocio → Gastos (R14.1).
 | Columna | Tipo | Para qué |
 |---|---|---|
 | `id` | `uuid` | |
-| `name` | `text` | Hasta 40 letras; `unique` sobre `lower(unaccent(name))`: no se repite (R14.2) |
+| `name` | `text` | Hasta 40 letras (R14.2) |
+| `name_key` | `text`, `unique` | El nombre como `searchKey` de `src/shared/search/` (sin acentos ni mayúsculas), la misma función que en todos lados: no se repite (R14.2) |
 | `position` | `smallint` | El orden: las de arranque como las lista 06 · R20.2; las nuevas, antes de «Otros» |
 | `active` | `boolean` | Dada de baja: deja de ofrecerse y sus gastos la siguen mostrando (R14.2, E103) |
 
@@ -157,7 +158,7 @@ R1.2).
 | `POST /api/business-overview/register/movements` | Anota un retiro, un gasto, un ingreso (`cash-move`) o un ajuste (`adjust-register`) | Según `kind` | 2 y confirmar |
 | `DELETE /api/business-overview/register/movements/:id` | «Deshacer», dentro de los 5 s, quien lo anotó (R3.7) | El de su clase | 2 |
 | `POST /api/business-overview/register/movements/:id/void` | `{ reason }`: anula hasta el cierre de su caja (R3.7, R3.8) | El de su clase | 2 |
-| `POST /api/business-overview/register/closings/preview` | `{ previousId, cutAt, counted }`: lo esperado y la diferencia; un recuento (R4.2, R4.5) | `close-register` | 1 propia + 1 por fuente |
+| `POST /api/business-overview/register/closings/preview` | `{ previousId, cutAt, counted }`: lo esperado y la diferencia; un recuento (R4.2, R4.5). `previousId` tiene que ser el último cierre de la memoria (si no, `409 already-closed`) y `cutAt` pasa el mismo control que al guardar: una sola función para la ruta, el cierre y el comando sin conexión | `close-register` | 1 propia + 1 por fuente |
 | `POST /api/business-overview/register/closings` | Guarda el cierre (§ 4.2) | `close-register` | 2 propias + 1 por fuente, en una transacción |
 | `GET /api/business-overview/register/closings` | El historial: `?by=&from=&to=&withDifference=&after=`, de a 50 (R8.2) | `closings` | 1 |
 | `GET /api/business-overview/register/closings/:id` | Un cierre, con sus renglones, lo que llegó después y sus ajustes (R8.3) | `closings`, o quien lo cerró mientras es el último (R8.1) | 2 propias + 1 por fuente |
@@ -210,8 +211,8 @@ type ExpectedBreakdown = { floatStart: number; rows: { type: CashLineType; cents
 type CloseRegister = {
   id: string;                  // UUID v7 del dispositivo
   previousId: string | null;   // el último cierre que vio al tocar «Cerrar la caja»
-  cutAt: string;               // el corte, hora estimada del servidor (R4.1)
-  timeUnconfirmed?: boolean;
+  cutAt: string;               // el corte, hora estimada del servidor (R4.1); se valida igual en preview y al guardar
+                               // si está confirmada, sin conexión, la pasa `offline` a `apply`, no el cuerpo
   counts: number[];            // cada recuento, en orden (1 a 20), cada uno de 0 a 10^13 centavos
   left: number;                // lo que queda en el cajón (R5.1, R5.3)
   note?: string;
@@ -234,10 +235,12 @@ pone al día el último cierre de la memoria y cierra la anomalía «La caja no 
 
 ### 4.3. Anotar, deshacer y anular
 
-- **Anotar:** `{ id, kind, cents, reason?, text?, categoryId?, closingId?, at?, timeUnconfirmed? }`. El
+- **Anotar:** `{ id, kind, cents, reason?, text?, categoryId?, closingId? }`, sin hora: con conexión es la del
+  servidor, y sin conexión la estimada la pasa `offline` a `apply` (ADR-104); una ruta que recibe `at` contesta
+  `400` (contrato estricto, con su prueba). El
   importe es entero y mayor que 0 en centavos (R3.1 a R3.3, E19), el signo lo pone la regla; un ajuste
   lleva `sign: 'add' | 'subtract'`. La categoría tiene que estar activa. El ajuste nombra un cierre que
-  existe (E55). `at` solo lo trae lo hecho sin conexión; con conexión, la hora es la del servidor.
+  existe (E55). 
 - **Deshacer:** solo quien lo anotó y hasta `undoMs` (5 s) más `undoGraceMs` (2 s, la red) desde
   `recorded_at`; después, `409 undo-expired`.
 - **Anular:** motivo obligatorio, hasta 200 letras (E22); solo si su caja sigue abierta (su `at` es
@@ -280,7 +283,7 @@ Lo propio sin conexión que llega tarde (un retiro, un gasto, un ingreso) hace l
   | Comando | Regla al llegar | Lo que va a «Hecho sin conexión» |
   |---|---|---|
   | `business-overview.add-movement` (retiro, gasto, ingreso) | La misma de la ruta; si su caja ya cerró, cuenta en ella y abre «Ventas que llegaron después del cierre» (R7.7, E116) | Un gasto cuya categoría se borró mientras tanto (una dada de baja sigue valiendo: el gasto ya se hizo) |
-  | `business-overview.close-register` | La misma de la ruta, sin `preview`: el servidor calcula lo esperado y la diferencia al llegar (R4.10, E43) | El que choca con otro cierre de la misma caja (R4.10, E129) |
+  | `business-overview.close-register` | La misma de la ruta, sin `preview`: el servidor calcula lo esperado y la diferencia al llegar (R4.10, E43) | El que choca con otro cierre de la misma caja (R4.10, E129). Su `OfflineCommandDef` **no tiene `accept`**: la tarjeta ofrece «Visto» o «Rechazar», y se le avisa a quien cerró |
 
   Rechazar uno no deshace nada acá: el movimiento o el cierre nunca se aplicaron, y el dinero que se movió
   queda como diferencia en el cierre siguiente (R7.9, E158, E159).
@@ -343,7 +346,9 @@ Módulo de la aplicación `business-overview` (lógica) y `views/v15/business-ov
 - **Lo que entra de afuera:** todo por el contrato (zod): importes enteros acotados, textos con largo
   máximo y mostrados como texto, UUID v7 validados por `platform/ids.ts` (ADR-028). `cutAt` acotado
   (§ 4.2): quien cierra no puede elegir un corte que deje afuera lo de otro día.
-- **Ver lo esperado sin contar:** quien tiene «Cerrar la caja» puede pedir `preview` con cualquier número;
+- **Ver lo esperado sin contar:** quien tiene «Cerrar la caja» puede pedir `preview` con cualquier número,
+  pero solo del tramo abierto (desde el último cierre): un `previousId` viejo da `409 already-closed`, con su
+  prueba, y no se ve el efectivo de un tramo cerrado;
   cada pedido queda en Quién hizo qué como un recuento, con lo que mandó y lo que vio (R17.1). Es el mismo
   número que ve al contar: no hay otra forma de cerrar a ciegas sin quitarle la diferencia.
 - **Repetir y la carrera:** el `id` del dispositivo hace idempotente cada comando; la restricción de
@@ -354,6 +359,8 @@ Módulo de la aplicación `business-overview` (lógica) y `views/v15/business-ov
 - **Quién hizo qué:** § 5. Mirar no se anota (Zócalo 05 · R1.3); cada rechazo por permiso, sí.
 
 ## 9. Metas de performance
+
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «La caja»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
 
 Las fija la revisión de performance (3b). Las que propone este diseño, con la caja de un día (unas 200
 ventas):
@@ -473,7 +480,7 @@ Cada una con sus pruebas primero, que nombran sus escenarios (`business-overview
 | C14 | Vista 1.5: las seis pantallas, en el celular y en la computadora, claro y oscuro | C13 | Capturas: E142, E146, E147, E148, E144; la captura de un aviso tapa un cierre (frame · E124) |
 | C15 | Punta a punta: cerrar con dos dispositivos vinculados; dos que cierran a la vez | C14 | E06, E42 |
 
-**La tarea de lo que piden los demás diseños** (T164): Llenar `RegisterClosings.closedThrough(at)` para `sales` y `customers`, y el documento `business-overview.closing` (§ 10). Pruebas: sin la caja, «No cerró nunca»; con un cierre, una venta de antes ya no se corrige.
+**Tarea C16, lo que piden los demás diseños** (entrega: E6; va después de las tareas de arriba que toca): Llenar `RegisterClosings.closedThrough(at)` para `sales` y `customers`, y el documento `business-overview.closing` (§ 10). Pruebas: sin la caja, «No cerró nunca»; con un cierre, una venta de antes ya no se corrige.
 
 ## Lo que decidió Carlos
 

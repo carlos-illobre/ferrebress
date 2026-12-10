@@ -40,8 +40,9 @@ servidor y la aplicación.
   en el grupo `ai`, que la pantalla general de Administración no lista porque los muestra la pantalla
   IA:
   - `ai.enabled` (el general, `true`), `ai.cap` (el tope del mes, entero de 1 a 500 dólares, 20) y
-    `ai.person-day-cap` (el tope por persona y por día, entero de 1 a 100 dólares, 2; 06 · R13.4), que se
-    cambia con `ai.use` y no con `settings.change`, como dice esa regla;
+    `ai.person-day-cap` (el tope por persona y por día, entero de 1 a 100 dólares, 2; 06 · R13.4), que lo
+    cambia quien tiene «Cambiar los ajustes» (`settings.change`), como los demás: con solo `ai.use` no se
+    cambia (06 · R13.4), así nadie se sube su propio tope;
   - por cada uso del registro, `ai.use.<id>.enabled` (`true`) y `ai.use.<id>.model` (el `model` del uso;
     uno de la lista del adaptador).
   Se ven con `ai.use` (la pantalla IA, 02 · R9.2) y se cambian con `settings.change`. Los guarda

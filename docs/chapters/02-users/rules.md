@@ -8,6 +8,13 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
 
 **Estado:** aprobado.
 
+## 5. Las sesiones y los celulares
+
+- **R5.4** **Cortar también corta las IA conectadas** (Zócalo 02 · R5.4 y R5.7 se leen así en
+  Ferrebress): «Cerrar todas» y «Se perdió un celular» cortan, además de las sesiones, todas las IA
+  conectadas de esa persona (19), como cuando se la da de baja; muestran cuántas cortó. Para volver a
+  usar una, la persona la autoriza de nuevo.
+
 ## 7. Los permisos de la ferretería (punto «Los permisos»)
 
 - **R7.1** **Los grupos y los permisos de Ferrebress,** en el lugar que Zócalo 02 · R7.1 deja a la
@@ -192,6 +199,11 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
 - **E94** **Dado** un rol sin permisos de Catálogo, **cuando** se le tilda «Chatear con la IA»,
   **entonces** «Lectores generados por IA» e «IA» se tildan solos y no se pueden destildar mientras
   siga «Chatear con la IA».
+
+- **E102** **Dado** una persona con dos IA conectadas, **cuando** quien tiene «Cortar sesiones y
+  huellas» toca «Cerrar todas» en su tarjeta, **entonces** se cierran sus sesiones y se cortan sus dos
+  conexiones; la próxima vez que una de esas IA pide algo, se rechaza y la lleva a autorizar de nuevo
+  (R5.4).
 
 ### Fuera de esta etapa (con la tienda, 18)
 

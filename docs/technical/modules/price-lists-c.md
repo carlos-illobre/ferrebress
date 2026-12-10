@@ -254,7 +254,7 @@ Formas y errores en `src/shared/contracts/price-lists.ts` y `catalog.ts`. Todas 
 - **Se rehace** en la misma transacción que cambia el precio de un componente: `setCosts`, el redondeo y
   el margen terminan con `rules/bundles.ts` sobre los combos de esos productos (por `component_id`).
 - **Sin precio** (10 · R7.4, E097, E098): si un componente no tiene precio o está dado de baja, el combo
-  queda sin precio y se abre la anomalía «Combo sin precio» (`catalog.bundle-no-price`); se cierra sola al
+  queda sin precio y se abre la anomalía «Combo sin precio» (`catalog.combo-without-price`, del catálogo); se cierra sola al
   volver a tener precio.
 - **No hay combos dentro de combos** (E100), ni se unen ni se separan (07 · R12.3). Al unir un componente,
   lo pasa el catálogo ([catalog-c.md](catalog-c.md), § 4, E294).
@@ -277,16 +277,20 @@ A Quién hizo qué (R16.1), grupo «Listas de precios»:
 | `offers.changed`, `offers.cancelled` | «Cambió…», «Anuló…» | Lo de antes y lo de después | igual |
 | `offers.ended` | «Terminó la oferta de <proveedor>» | Por qué (vencida, la lista siguiente) | igual |
 | `exchange-rate.changed` | «Cambió la cotización del dólar: 214 precios» | El valor anterior, el nuevo y cuántos precios (E104) | Los valores, `price-lists.dollars` |
-| `products.preferred-chosen` | «Eligió a mano <proveedor> para <producto>» | El anterior y el nuevo | El costo, `price-lists.costs`; grupo «Catálogo» |
 | `bundles.created`, `bundles.changed` | «Armó el combo <combo>» | Los componentes, sus cantidades y el descuento; grupo «Catálogo» | — |
 
-**Las anomalías** (R16.2, 10 · R7.4), registradas en `src/shared/contracts/anomaly-types/`:
+**Las anomalías** (R16.2), registradas en `src/shared/contracts/anomalies/price-lists.ts`:
 
 | Tipo | Dice | Se cierra |
 |---|---|---|
 | `price-lists.big-offer` | «Oferta grande»: el proveedor, el porcentaje y cuántos productos | Al terminar o anularse |
 | `price-lists.stale-exchange-rate` | «Cotización sin actualizar», desde cuándo | Al cargar una |
-| `catalog.bundle-no-price` | «Combo sin precio»: el combo y qué componente | Al volver a tener precio |
+
+- **«Combo sin precio»** (`catalog.combo-without-price`, 10 · R7.4) es del catálogo, en
+  `src/shared/contracts/anomalies/catalog.ts` ([catalog-c.md](catalog-c.md), § 10): la abre y la cierra
+  `catalog` al rehacer el combo dentro de `setCosts`.
+- **Elegir a mano el proveedor en uso** (`products.preferred-chosen`) lo anota `catalog` dentro de
+  `setCosts` con la causa `preferred`: el grupo «Catálogo» tiene un solo dueño.
 
 ## 6. Conexiones
 
@@ -335,7 +339,8 @@ La lógica en `src/app/modules/price-lists/` y `catalog/`, la vista en `src/app/
 - **Quién puede cada cosa:** § 3. Las ofertas, `price-lists.load` y `price-lists.formats` (R1.2, R17.4); la
   cotización, `settings.change` y `price-lists.dollars`; la moneda, `price-lists.dollars`; la lista
   propia, `price-lists.own`; los combos, `catalog.products` y `price-lists.own`; elegir el proveedor en
-  uso, `catalog.margins`. Una oferta vigente baja el costo para todos aunque no se vea (R17.4).
+  uso, `catalog.margins` y `catalog.duplicates` (07 · R4.3 y R17.2: la etapa c es de «Duplicados e
+  historia»), como la ruta. Una oferta vigente baja el costo para todos aunque no se vea (R17.4).
 - **Lo que entra de afuera:**
   - **El PDF:** `pdfjs-dist` fijo y sin evaluar código (ADR-062), solo en el proceso lector, con sus
     topes y 2.000 páginas como mucho; el texto que sale es una celda más.
@@ -352,8 +357,8 @@ La lógica en `src/app/modules/price-lists/` y `catalog/`, la vista en `src/app/
 ## 10. Lo que ofrezco
 
 - **La fachada** (`price-lists/index.ts`):
-  - `suppliers.of(productId)`: sus proveedores con cuál está en uso y si es la lista propia (lo usa
-    «Para comprar», 11, E168);
+  - `suppliers.of(productIds)`, en lote (un `uuid[]`): de cada producto, sus proveedores con su costo y sus
+    datos de contacto, cuál está en uso y si es la lista propia (lo usa «Para comprar», 11, E168);
   - `dollarRate()`: la cotización y desde cuándo (lo cita Vender, 10 · R7.10);
   - el puerto `SupplierItems` del catálogo ([catalog-c.md](catalog-c.md), § 11).
 - **Los permisos** `price-lists.formats` («Otros formatos y ofertas»), `price-lists.own` («Productos
@@ -370,7 +375,7 @@ La lógica en `src/app/modules/price-lists/` y `catalog/`, la vista en `src/app/
   `setTaxIdIfMissing`, `sell`, `costsFrom`, `itemsByCode`, `ownProductIds`, `productIdsOf(supplierId)` y el
   proveedor en uso de `costSourceOf` ([la arquitectura](../architecture.md), «Las fachadas»).
 - **Lleno `SupplierItems.of(productIds)`** del catálogo; escucho `catalog.products-merged` y
-  `catalog.product-split`; publico `products.preferred-chosen` en el grupo «Catálogo»; llamo a
+  `catalog.product-split`; paso la causa `preferred` a `setCosts` y el catálogo anota `products.preferred-chosen`; llamo a
   `duplicates.findFor` y a `linkSuppliers`; pongo la tarjeta de proveedores en `catalog.product-sheet`.
 - **Mis dos tipos de anomalía** (`price-lists.unreadable`, `price-lists.skipped-rows`) en el registro, con el
   detalle de las filas salteadas en su tarjeta de `anomalies.action`.
@@ -409,6 +414,8 @@ Sin pruebas de punta a punta nuevas.
 
 ## 13. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Listas de precios»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 | Qué | Meta |
 |---|---|
 | Leer un PDF de 100 páginas | Menos de 5 s en el proceso lector; `pdf-check`, menos de 2 s |
@@ -435,7 +442,7 @@ Sin pruebas de punta a punta nuevas.
 11. La aplicación: ofertas, la lista propia, la cotización, la tarjeta de proveedores y el combo, en la 1.5.
     Depende de 6 a 10.
 
-**La tarea de lo que piden los demás diseños** (T164): Las funciones de proveedores de § 10 (con `create(trx, actor, { name })`), `SupplierItems.of`, los tipos de anomalía con su tarjeta, el panel de la cotización y los usos de la IA (§ 10). Pruebas: E32 y R2.5 de 03 con `sell` e `itemsByCode`.
+**Tarea 12, lo que piden los demás diseños** (entrega: E9 las funciones de proveedores; `SupplierItems.of` con 07 c; lo demás con 08 c; va después de las tareas de arriba que toca): Las funciones de proveedores de § 10 (con `create(trx, actor, { name })`), `SupplierItems.of`, los tipos de anomalía con su tarjeta, el panel de la cotización y los usos de la IA (§ 10). Pruebas: E32 y R2.5 de 03 con `sell` e `itemsByCode`.
 
 ## 15. Lo que decidió Carlos
 

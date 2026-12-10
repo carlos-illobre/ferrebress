@@ -169,8 +169,9 @@ Todo bajo `/api`, con JSON validado con los contratos de `src/shared/contracts/`
   dispositivo). `X-App-Version` es la versión del contrato de la API (`src/shared/`), un número que
   sube solo cuando un cambio deja de ser compatible con la aplicación anterior; la versión del
   código, la del commit, va aparte en la respuesta (`X-Ferrebress`).
-- **Cada respuesta lleva** `X-Ferrebress`: la versión del servidor, la hora del servidor y el
-  ambiente. Es la forma `piggyback` del ADR-003.
+- **Cada respuesta lleva** `X-Ferrebress`: la versión del servidor y el ambiente, con los campos siempre en
+  el mismo orden; **la hora del servidor va aparte, en `X-Ferrebress-Time`**, así `X-Ferrebress` queda igual
+  mientras no cambia nada y HTTP/2 la guarda en su tabla (ADR-033). Es la forma `piggyback` del ADR-003.
 
 | Ruta | Qué hace | Sesión |
 |---|---|---|
@@ -871,7 +872,9 @@ cosa, manda esta.
 - **`verifyGoogle(credential, nonce, actor)`** en la fachada: verifica una credencial de Google con su `nonce`
   y devuelve la persona **sin abrir sesión**, con los mismos límites que entrar; y la pieza de Google de la
   entrada, que usa `/connect-ai` (`mcp`).
-- **`proofOf(ref)`** → `{ personId, deviceId, proofPublicKey, lastUsedAt, confirmed }`, de una sesión
+- **`proofOf(ref)`** → `{ personId, deviceId, proofPublicKey, lastUsedAt, confirmed, closedAt?, closedReason? }`
+  (`closed_reason` de la sesión; `revoked`, el corte de «Cerrar», «Cerrar todas» o «Se perdió un celular», es
+  el que `offline` manda a revisión, 15 · R8.2; `sign-out`, `idle` y `max-age` no), de una sesión
   (también cerrada, mientras se guarda) o de una entrada sin conexión; y **`wasCut(deviceId)`** (`offline`).
 - **`/api/start` con persona** devuelve `grant` (los permisos firmados con HMAC: `personId`, la huella de los
   permisos, la hora) y `pendingKey` (y `pendingKeyOld`), también en las respuestas de entrar (`offline`,
@@ -897,5 +900,5 @@ cosa, manda esta.
 13. **Entrar sin conexión con el permiso**: la prueba de Zócalo 01 · E50 y E51 con y sin `offline.work`,
     cuando `offline` (G7) se lleve lo suyo. Depende de G7.
 
-**La tarea de lo que piden los demás diseños** (T164): `verifyGoogle`, `proofOf`, `wasCut`, `grant` y `pendingKey` en `/api/start`, el campo `h` en la computadora, la PRF y el paso `reauth` (§ 18.4).
+**Tarea 14, lo que piden los demás diseños** (entrega: 15 b (el paso `reauth`, con E7); va después de las tareas de arriba que toca): `verifyGoogle`, `proofOf`, `wasCut`, `grant` y `pendingKey` en `/api/start`, el campo `h` en la computadora, la PRF y el paso `reauth` (§ 18.4).
 

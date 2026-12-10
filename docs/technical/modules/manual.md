@@ -379,6 +379,8 @@ No baja nada ni encola nada (R6.8, E39). Su conducta sin conexión está en § 4
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «El marco, el arranque y los atajos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 Las controla `pnpm manual` (los topes de § 2) y, para el arranque, `pnpm boot`.
 
 - **Antes de abrirlo:** cero bytes. El arranque de la aplicación crece lo de `ManualSlot` y `place/`

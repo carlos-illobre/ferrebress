@@ -26,10 +26,11 @@ el tope o un total cambiado tienen que rechazarse (R1.6).
 ## Decisión
 
 - **`src/shared/sales/`**, sin tecnología: `line.ts` (importe, descuento del cliente, del renglón y si queda
-  por debajo del costo), `bill.ts` (la `Bill` de una venta o un presupuesto: lo que se redondea y lo exacto, con
-  el descuento del total repartido), `invoice.ts` (el contenido de la factura, R10.11), `return-value.ts` (lo
-  que vale lo devuelto, R15.5, R15.11) y `prorate.ts` (el reparto). `src/shared/payments/settle.ts` hace el
-  recargo por medio y el redondeo (diseño de [payments](../modules/payments.md)). La plata en centavos
+  por debajo del costo), `invoice.ts` (el contenido de la factura, R10.11) y `return-value.ts` (lo que vale lo
+  devuelto, R15.5, R15.11). **La `Bill`** (lo que se redondea y lo exacto, con el descuento del total
+  repartido) **y el reparto proporcional** viven en `src/shared/payments/` (`bill.ts`, `prorate.ts`), sin
+  depender de la venta: los usan Cobrar (desde E4, con la cuenta corriente) y la venta (E5), y van en una
+  tarea propia antes de las dos. `src/shared/payments/settle.ts` hace el recargo por medio y el redondeo (diseño de [payments](../modules/payments.md)). La plata en centavos
   `bigint` adentro de la cuenta (como `src/shared/pricing/`), y `number` entero en la API.
 - **El importe de un renglón** es cantidad × precio (R3.1): con cantidades en centésimos (ADR-070) puede dar
   fracción de centavo, que se redondea al centavo, la mitad para arriba. Es la única vez que la cuenta redondea

@@ -21,8 +21,8 @@ abre el proceso lector, con tope de memoria y sin nada del servidor (ADR-021).
 
 ## Decisión
 
-- **`pdfjs-dist`, con la versión fija y nunca menos de la 4.2.67** (CVE-2024-4367), con
-  `isEvalSupported: false`, `disableFontFace: true`, sin `worker` aparte (corre dentro del proceso
+- **`pdfjs-dist`, con la versión fija y nunca menos de la 6.2.108** (CVE-2024-4367 y CVE-2026-16633), con
+  `enableScripting: false`, `isEvalSupported: false`, `disableFontFace: true`, sin `worker` aparte (corre dentro del proceso
   lector, que ya está aislado) y sin bajar nada de afuera (letras y mapas de caracteres, de la copia
   local). Se usa solo en `price-lists/reading/pdf.ts`.
 - **Un PDF se vuelve una planilla:** cada página es una hoja, cada renglón (los textos con la misma

@@ -89,7 +89,7 @@ borran a los 30 días) y ya hay uno por persona.
   lee con `sessionOf(c)`: quién es, su sesión, su dispositivo y cuándo confirmó quién es por última
   vez (R3.8). Así `users` sabe quién pregunta sin importar `sign-in`.
 - **Los eventos del proceso**, para que `sign-in` reaccione sin que `users` lo conozca:
-  `user.deactivated` (ya está) y `user.renamed` (nuevo).
+  `user.deactivated` (ya está), `user.renamed` (nuevo) y `user.sessions-cut` (para `mcp`, 02 · R5.4).
 
 ## 4. API
 
@@ -167,6 +167,10 @@ una sola vez para el servidor y la aplicación.
 - **Dar de alta:** `active = true`, `deactivated_at` nulo. Las huellas no vuelven (R4.2).
 - **Renombrar:** cambia el nombre y publica `user.renamed` en la misma transacción; al confirmarla,
   `sign-in` olvida a esa persona de su memoria, así `/api/start` devuelve el nombre nuevo.
+- **Cerrar todas y «Se perdió un celular»** (`from: 'lost'`) publican también
+  `user.sessions-cut { userId, how: 'all-sessions' | 'lost-phone' }` en la misma transacción: `mcp` corta
+  todas las IA conectadas de esa persona (02 · R5.4, E102). «Cerrar» una sola sesión y «Quitar» desde la
+  tarjeta no lo publican.
 - **Cerrar, Cerrar todas y Cortar** cierran con el motivo `revoked`, el que ya hace que el
   dispositivo vuelva a la entrada con «Tu sesión se cerró desde otro dispositivo» en su próximo
   pedido (Zócalo 01 · R3.5). Nada en tiempo real: se entera con su próximo pedido, sin consultas propias.
@@ -285,6 +289,8 @@ una sola vez para el servidor y la aplicación.
   así contesta cómo está y no anota nada. `session.ended` se anota después de confirmar.
 
 ## 10. Metas de performance
+
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «El marco, el arranque y los atajos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
 
 - Las consultas de cada ruta, en la tabla de § 4, cada una con su prueba que las cuenta.
 - `GET /api/users` con 100 personas (constitución, IX): menos de 50 ms y menos de 20 KB.
@@ -958,5 +964,5 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 25.
     `keys.ts`), con sus pruebas de captura en claro y oscuro, en el celular y la computadora. Depende de
     14, 15 y del marco (frame.md, tarea 7).
 
-**La tarea de lo que piden los demás diseños** (T164): Los identificadores de Vendedor en `roles.ts`, `isActive`, «Salir» que avisa a la aplicación, `audit-log.view` sin `price-lists.costs`, `tickets.handle` y `ai.key` (§ 25.9).
+**Tarea 17, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `user.sessions-cut` al «Cerrar todas» y al «Se perdió un celular» (02 · R5.4; la prueba de 02 · E102 la cierra `mcp` en 19, con su oyente); Los identificadores de Vendedor en `roles.ts`, `isActive`, «Salir» que avisa a la aplicación, `audit-log.view` sin `price-lists.costs`, `tickets.handle` y `ai.key` (§ 25.9).
 

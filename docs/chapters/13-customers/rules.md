@@ -225,7 +225,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R8.4** **Se devuelve en efectivo** con «Devolver saldo a favor», en la ficha, con el permiso del
   mismo nombre: todo o una parte, nunca más de lo que tiene. Sale de la caja abierta, donde se ve
   como «Saldo a favor devuelto», y resta de lo esperado (14). Necesita conexión. Se deshace con
-  «Deshacer».
+  «Deshacer». **Si el cliente tiene saldo a favor que salió de un cambio sin la venta** (10 · R16.2),
+  devolverlo en efectivo abre la anomalía «Saldo de un cambio sin la venta devuelto» (R12.2): por ahí
+  podría salir dinero del cajón por un producto que nunca entró.
 - **R8.5** **El saldo a favor dice de dónde sale** (Zócalo 00 · R8.1): cada suma y cada resta, con su fecha
   y lo que la causó.
 - **R8.6** **Un cliente no debe y tiene saldo a favor a la vez:** el saldo se aplica solo a la deuda
@@ -346,9 +348,12 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
     al llegar, deja la deuda sobre el límite (10, 15).
   - **«Posible cliente duplicado»:** un alta rápida hecha sin conexión cuyo teléfono ya tenía otro
     cliente, con los dos a la vista y un acceso a unirlos (R10.1).
+  - **«Saldo de un cambio sin la venta devuelto»:** un saldo a favor devuelto en efectivo a un cliente
+    que tenía saldo a favor de un cambio sin la venta (R8.4), con el cliente, lo devuelto, el cambio del
+    que salió y quién lo devolvió. También se ve en la tarjeta del cliente.
 
   Las dos primeras se cierran solas cuando la deuda del cliente vuelve a quedar dentro del límite;
-  la tercera, cuando los dos clientes se unen.
+  la tercera, cuando los dos clientes se unen; la cuarta se marca revisada.
 
 ## 13. Lo que ve cada rol
 
@@ -701,3 +706,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 ### Lo que ve cada rol
 
 - **E118** **Dado** una persona sin «Trabajar sin conexión», **cuando** se corta internet mientras cobra una cuenta corriente, **entonces** «Cobrar» se ve gris con «Sin conexión» y no se guarda nada en el dispositivo.
+- **E122** **Dado** un cliente con $ 8.000 a favor que salieron de un cambio sin la venta, **cuando**
+  quien tiene «Devolver saldo a favor» le devuelve $ 8.000 en efectivo, **entonces** sale de la caja
+  como siempre y hay una anomalía «Saldo de un cambio sin la venta devuelto» con el cliente, los
+  $ 8.000, el cambio y quién lo devolvió (R8.4, R12.2).
+

@@ -230,6 +230,8 @@ con el permiso, en la computadora, haya o no «Configuración completa» (R5.1).
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «El marco, el arranque y los atajos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - `GET /api/me/shortcuts` en menos de 20 ms (p95) con 500 filas; `PUT`, en menos de 50 ms.
 - `resolveKeymap` con 1.000 acciones en menos de 2 ms; buscar en la lista, menos de 5 ms por tecla.
 - La capa de atajos y la pantalla se bajan aparte: con la puerta cerrada no se bajan (no suman al
@@ -292,5 +294,5 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
 10. **La prueba de punta a punta** de cambiar un atajo en una computadora y usarlo en otra (E39): se le
     justifica a Carlos antes de escribirla (CLAUDE.md).
 
-**La tarea de lo que piden los demás diseños** (T164): `name` en `defineShortcuts`, «Parte · Pantalla» con `screens`, `arrows: 'screen'` y Alt + Mayús + A con `'session'` (§ 10).
+**Tarea 11, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `name` en `defineShortcuts`, «Parte · Pantalla» con `screens`, `arrows: 'screen'` y Alt + Mayús + A con `'session'` (§ 10).
 

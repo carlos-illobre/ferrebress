@@ -25,8 +25,9 @@ la IA un lector ([ADR-064](../adr/ADR-064-ai-written-readers.md)).
   `asking` cuando la IA pregunta (R10.7). Una pregunta no gasta nada mientras espera: es una fila.
 - **Cada vuelta pasa por `ai.run(use, actor, request)`**, que mira el interruptor, la clave, el tope y el
   permiso (ADR-050) y contesta por qué no, si no deja. Este módulo no lee la clave ni cuenta lo gastado.
-- **Los dos usos** (R10.17): `price-lists.readers` (escribir y corregir sin conversación) y
-  `price-lists.chat` (las vueltas que siguen a un mensaje de una persona). Lo que gasta cada uno lo
+- **Los dos usos** (R10.17): `price-lists.readers` (escribir y corregir sin conversación, `need:
+  'price-lists.ai-readers'`, que incluye `ai.use`) y `price-lists.chat` (las vueltas que siguen a un mensaje
+  de una persona, `need: 'price-lists.ai-chat'`), como `AiUseDef` en `src/shared/contracts/ai-uses/price-lists.ts`. Lo que gasta cada uno lo
   cuenta `ai` por el uso que se le pasa.
 
 ## 2. Entidades
@@ -285,6 +286,8 @@ listas reales en la tarea 5.
 
 ## 13. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Listas de precios»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 | Qué | Meta |
 |---|---|
 | Armar la muestra | Menos de 200 ms con 10.000 filas, en el proceso lector |
@@ -305,7 +308,7 @@ listas reales en la tarea 5.
 6. El chat y «Probar de nuevo con la IA» (R10.7 a R10.13, R10.17). Depende de 4.
 7. La aplicación: el chat, lo que suma a las pantallas 1, 2, 3 y 5, en la 1.5. Depende de 6.
 
-**La tarea de lo que piden los demás diseños** (T164): Mostrar el ajuste de los intentos desde la pantalla IA (grupo `ai`, § 10).
+**Tarea 8, lo que piden los demás diseños** (entrega: 08 b; va después de las tareas de arriba que toca): Mostrar el ajuste de los intentos desde la pantalla IA (grupo `ai`, § 10).
 
 ## 15. Lo que decidió Carlos
 

@@ -265,6 +265,8 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Lo de Administración y lo genérico»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - `GET /api/administration`: 0 consultas; menos de 5 ms; unos 500 bytes comprimido.
 - `GET /api/administration/rounding`: hoy 0 consultas. Con el catálogo, una consulta que cuenta por paso
   en la base y otra con los ejemplos: menos de 100 ms con 10.000 precios.
@@ -491,5 +493,5 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
    kit 1.5 (G1).
 4. **Los ajustes de cada capítulo:** cada dueño, con su trabajo (§ 13.9). Depende de 1.
 
-**La tarea de lo que piden los demás diseños** (T164): `SettingDef` con `confirm`, `reauth` e `initial` opcional, `setting-changed`, `administration.panels`, `jump` y `count`, la opción de Más con `{ any }`, `admin-jump` y `business.get()` (§ 13.8). Pruebas: el arranque rechaza un panel o una pantalla con un `need` que no existe; un ajuste sin `initial` lee `undefined`.
+**Tarea 5, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `SettingDef` con `confirm`, `reauth` e `initial` opcional, `setting-changed`, `administration.panels`, `jump` y `count`, la opción de Más con `{ any }`, `admin-jump` y `business.get()` (§ 13.8). Pruebas: el arranque rechaza un panel o una pantalla con un `need` que no existe; un ajuste sin `initial` lee `undefined`.
 

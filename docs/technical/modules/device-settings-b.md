@@ -196,6 +196,8 @@ cambiar su lógica ni sus piezas (`AnimationsRow`, `TimeRow`, `InstallRow`, `Off
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «El marco, el arranque y los atajos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - `GET /api/me/devices`: 2 consultas por índice de la persona; menos de 15 ms; unos 2 KB.
 - Cambiar el nombre: en su transacción con el aviso, leer el nombre de antes con la fila trabada,
   escribir el nuevo y que el vínculo busque los suyos con ese dispositivo (más abrir y confirmar). Los

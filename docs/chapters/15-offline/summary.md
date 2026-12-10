@@ -24,6 +24,8 @@ Lo que Ferrebress pone en «Sin conexión» de Zócalo (Zócalo 08). Reglas comp
 - **La factura** de una venta hecha sin conexión se emite al volver, con la fecha de la venta; si ARCA
   ya no la acepta, se emite sola con la fecha del día (R7.7).
 - **Lo que llega más de 30 días después** de cerrada su sesión se rechaza y se avisa (R7.5).
+- **Va a revisión** lo hecho con una sesión cortada con «Cortar sesiones y huellas» y lo hecho después
+  del tope de horas, que también controla el servidor (R4.3, R8.2).
 - **Lo que revisa el servidor:** precio distinto o debajo del costo, venta sobre el límite, cliente
   repetido y lo que llega después del cierre de caja pasan con anomalía; dos ventas del mismo
   producto pasan las dos; de dos correcciones de lo mismo, se aplica la que llega primero y la otra va

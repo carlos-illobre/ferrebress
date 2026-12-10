@@ -60,7 +60,7 @@ sin mínimo y sin sector ([ADR-071](../adr/ADR-071-stock-levels-and-memory.md)).
 | `holder` | `text` | Quién lo apartó, opaco (`sales:order-line:<id>`, ADR-028) |
 | `product_id` | `uuid` | El producto |
 | `quantity` | `integer`, `check (quantity > 0)` | Cuánto |
-| `created_at` | `timestamptz` | Para que lo pierda primero el más nuevo (R4.8) |
+| `created_at` | `timestamptz` | Para que lo pierda primero el pedido más nuevo (R4.8, 10 · R18.7): el único orden, sin preguntarle a `sales` |
 
 - **PK** `(holder, product_id)`. **Índice** `reservations_by_product (product_id, created_at desc)`:
   lo apartado de un producto y cuál pierde primero, en una lectura.
@@ -137,9 +137,20 @@ minuto por persona; escrituras, 60.
 | `POST /api/stock/products/:id/remove` | `{ id, quantity, reason, note? }` («Sacar N») | `{ card, undo }` | `stock.adjust` | `400`; `409 more-than-there { quantity }` (R5.2) |
 | `POST /api/stock/undo/:id` | | Lo que quedó (`card`, o la lista tocada) | El `need` guardado | `410 undo-expired`; `403` si no lo hizo esa persona |
 | `PUT /api/stock/products/:id/min-stock` | `{ before, value }` (`null` lo saca) | `card` | `catalog.products` | `400`; `409 product-changed` con el de ahora (07 · R1.5) |
-| `PUT /api/stock/products/:id/sector` | `{ before, sectorId }` (`null`, «Sin sector») | `{ card, undo }` | `{ any: ['stock-counts.count', 'purchases.receive'] }` | `400`; `409 product-changed`; `403` si solo tiene «Recibir mercadería» y el producto ya tenía sector (16 · R3.3, E81) |
-| `POST /api/stock/sectors/assign` | `{ id, productIds (1 a 500), sectorId }` | `{ assigned, undo }` | `stock-counts.count` | `400`; `404` si el sector no existe |
+| `PUT /api/stock/products/:id/sector` | `{ before, sectorId }` (`null`, «Sin sector») | `{ card, undo }` | `{ any: ['stock.adjust', 'stock-counts.count', 'purchases.receive'] }` | `400`; `409 product-changed`; `403` si solo tiene «Recibir mercadería» y el producto ya tenía sector (16 · R3.3, E81) |
+| `POST /api/stock/sectors/assign` | `{ id, productIds (1 a 500), sectorId }` | `{ assigned, undo }` | `SECTORS` | `400`; `404` si el sector no existe |
 | `GET /api/stock/sectors` | | Los sectores en su orden, con cuántos productos tiene cada uno, y cuántos no tienen | `'session'` | |
+| `GET /api/stock/sectors/:id` | | El sector y sus productos, en orden alfabético, con código y descripción, **sin cantidades** | `'session'` | `404` |
+| `POST /api/stock/sectors` | `{ id, name }` | El sector, al final (16 · R2.2, E07) | `SECTORS` | `400` vacío o largo; `409 name-taken` (16 · E08) |
+| `PATCH /api/stock/sectors/:id` | `{ before, name }` | El sector | `SECTORS` | `400`; `409 name-taken`; `409 sector-changed` |
+| `POST /api/stock/sectors/:id/move` | `{ to }` (la posición; «Subir» y «Bajar» mandan ±1) | La lista | `SECTORS` | `400` |
+| `DELETE /api/stock/sectors/:id` | | `{ productIds: number, undo }` | `SECTORS` | `409 open-count` si el puerto `SectorCounts` dice que tiene un conteo abierto (16 · R2.6, E12) |
+
+`SECTORS` es `{ any: ['stock.adjust', 'stock-counts.count'] }`: los sectores llegan con Stock en E2 y no
+piden «Conteos» (16 · R10.1). Crear se deshace borrándolo; renombrar y mover, con el de antes; borrar,
+reponiendo el sector en su lugar con sus productos (16 · R2.6, E10, E11), con el «Deshacer» de
+`stock.undo`. **El puerto `SectorCounts.openIn(sectorId)`** lo pide `stock` en su `context.ts` y lo llena
+`stock-counts`; mientras no está (E2), ningún sector tiene un conteo abierto.
 
 - **`id`** de cada escritura es un UUID v7 del dispositivo (`platform/ids.ts`): repetirlo no repite el
   ajuste (constitución, IV), y es la clave del «Deshacer».
@@ -227,14 +238,13 @@ ofrece si el modelo dice que la persona puede abrirlo. Necesita conexión (R10.2
 |---|---|---|
 | `stock.reservation-reduced { holder, productId, quantity }` | Una venta, un ajuste, un conteo o una compra anulada deja lo apartado sin cubrir (R4.8) | `sales` (el pedido vuelve a «Pendiente» o a «Llegó en parte») |
 | `stock.reservation-restored { holder, productId, quantity }` | «Deshacer» de un ajuste que había quitado lo apartado (R5.10) | `sales` (el pedido vuelve a como estaba) |
-| `stock.products-counted { productIds }` | Un «Hay N» o el cierre de un conteo | `purchases` (cierra «La anulación dejó el stock en 0», R10.4; 11 · R12.2) |
+| `stock.products-counted { productIds }` | Un «Hay N» o el cierre de un conteo | `purchases` (cierra «La anulación dejó el stock en 0», R10.4; 11 · R12.2); `stock-counts` (marca el renglón ya contado: gana el «Hay N») |
 
 ### Lo que escucha
 
 | Evento | Qué hace |
 |---|---|
-| `catalog.products-merged { keptId, mergedIds, mergeId }` | Suma el stock en el que queda; si alguno estaba «sin contar», queda «sin contar» con lo del otro como entrado (R9.3, E89, E90); pasa lo apartado, los fallados y la «no inventariado» (una sola, con la suma, 07 · R12.8); el sector del principal o, si no tiene, el del otro (07 · R12.6); guarda el estado de antes en `stock.undo` con `mergeId` |
-| `catalog.products-unmerged { mergeId }` | «Deshacer» de la unión (07 · R12.11): repone el estado guardado |
+| `catalog.products-merged { keptId, mergedIds }` | Llega cuando la unión ya es firme: su «Deshacer» pasa antes, en `catalog`, y este módulo no guarda nada para deshacerla ([ADR-060](../adr/ADR-060-merge-confirmed-after-undo.md)). Suma el stock en el que queda; si alguno estaba «sin contar», queda «sin contar» con lo del otro como entrado (R9.3, E89, E90); pasa lo apartado, los fallados y la «no inventariado» (una sola, con la suma, 07 · R12.8); el sector del principal o, si no tiene, el del otro (07 · R12.6); el mínimo del principal o, si no tiene, el del otro (09 · E118, «Lo que decidió Carlos», 1). Lo que vuelve atrás una unión firme es separar (07 · R13) |
 | `catalog.product-split { fromId, newId, carry }` | El nuevo se lleva `carry` (no más de lo que hay); sin `carry`, queda «sin contar» (R9.3, E91, E92); el nuevo toma el sector, no el mínimo (E110; 07 · R13.2) |
 | `catalog.unit-changed { productId, from, to }` | El producto queda «sin contar», con su estado de antes en `stock.undo`; nada se convierte: lo apartado conserva su número marcado «en la unidad anterior» para que alguien la corrija (09 · R9.1, E119) y el mínimo, el suyo (R9.1, E85); el evento al revés repone el número que tenía y saca la marca (E86) |
 | `catalog.products-discontinued { ids, discontinued }` | Pone al día el espejo: un dado de baja no lleva «stock bajo» (R8.5, E84) y va al filtro «Dados de baja con stock» (R9.2, E87, E88, E93, E108, E109) |
@@ -321,6 +331,12 @@ nombre; ninguna pantalla pregunta por un permiso ni calcula.
 - **El menú:** la parte Depósito (`warehouse`) con sus pestañas `stock` (`/warehouse/stock`,
   `'session'`) y `faulty` (`/warehouse/faulty`, `'session'`), y el número de stock bajo con
   `countOf: 'stock'`; Conteos es de `stock-counts`.
+- **Los sectores (7), desde E2:** las pantallas 2 y 3 de 16 («Los sectores» y un sector, sin lo de los
+  conteos) son de este módulo (`useSectors`, `useSector`, `views/v15/stock/sectors/`), y se entra desde el
+  «…» de Depósito → Stock, «Los sectores», con `SECTORS`. Cuando llega `stock-counts`, la misma pantalla
+  suma el último conteo y el conteo abierto de cada sector desde su lugar `stock.sector-extra`, y
+  también se entra desde «Para contar». La entrada desde el «…» cambia la maqueta: se le muestra a
+  Carlos.
 
 ## 8. Seguridad
 
@@ -346,6 +362,8 @@ nombre; ninguna pantalla pregunta por un permiso ni calcula.
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Stock y conteos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 Hasta que la revisión de performance (3b) fije las suyas:
 
 | Qué | Meta |
@@ -370,7 +388,7 @@ type Line = { productId: string; quantity: number };
 type StockMovement = { productId: string; before: number | null; after: number | null; cause: MovementCause };
 
 levelsOf(ids): Map<string, Level>;                 // memoria; lo usa StockReader de catalog
-take(trx, actor, { ref, lines: Line[] }): { movements; short: Line[] };           // venta (R4.2, R4.4)
+take(trx, actor, { ref, lines: Line[] }): { movements; short: Line[]; reduced: Reduced[] };  // venta (R4.2, R4.4); lo apartado que perdió, del más nuevo
 giveBack(trx, actor, { ref, cause: 'void' | 'correction' | 'return', lines: Line[] }): { movements };
   // anular y corregir restan las unidades de `ref` de su «no inventariado» (R7.5); devolver, no (R7.6)
 receive(trx, actor, { ref, supplierId, lines: (Line & { broken: number })[] }): { movements; faulty };
@@ -385,10 +403,9 @@ openFaulty(supplierId): FaultySummary[];                                      //
 countSnapshot(trx, ids): Map<string, number | null>;   // ADR-073
 levelAt(ids, at): Map<string, number | null>;          // ADR-073, lo contado sin conexión
 setCounted(trx, actor, { ref, lines: { productId; counted; expected }[] }): { movements }; // 16 · R6.5
+  // lo que da bajo 0 queda en 0 y suma la diferencia a su «no inventariado», como `take` (16, «Lo que decidió Carlos», 3)
 largeChange(before, after): boolean;                    // 09 · R5.8, también para 16 · R6.3
-sectors.list(); sectors.of(ids);
-sectors.create(trx, actor, name); sectors.rename(...); sectors.move(...);
-sectors.remove(trx, actor, id): { productIds; undo };   // 16 · R2.6
+sectors.list(); sectors.of(ids);                        // la ABM es de las rutas de stock (abajo)
 sectors.assign(trx, actor, productId, sectorId);        // al recibir, solo si no tiene (16 · R3.3)
 countables(): { productId; sectorId; uncounted }[];     // para «Para contar», de memoria
 lowStock(): string[];                                   // «Para comprar» (11 · R3)
@@ -419,8 +436,10 @@ quantities(): { counted: Map<string, number>; uncounted: number };  // la valuac
   **`addFaulty(trx, actor, { productId, quantity, ref })`** pone el proveedor que corresponde (R15.4).
 - **`levelsOf(ids)`** trae lo apartado aparte (10 · R2.5) y, para `StockReader`, la cantidad, la unidad,
   «sin contar», «stock bajo» y el sector (07 · R9.1, R12.5, R12.6).
-- **Lo apartado se reduce** empezando por el titular de rango más alto de `ReservationHolders.describe`, con
-  `stock.reservation-reduced` por cada titular (10 · R18.7, E314).
+- **Lo apartado se reduce** empezando por el más nuevo (`created_at`, 09 · R4.8 y 10 · R18.7). `take`
+  devuelve lo que redujo (`reduced: { holder, productId, quantity }[]`) y `sales` lo resuelve en su regla,
+  sin escuchar su propio evento; `stock.reservation-reduced` queda para cuando el que llama no es
+  `sales` (un «Hay N», un conteo, una compra anulada).
 - **Llamo a `catalog.setListedWithStock`** cuando un dado de baja gana o pierde su stock o recibe compras
   (07 · R9.2, E78, E153), y escucho el evento de separar con `carry` y el sector.
 - **La parte `stock.levels` de la copia sin conexión**, con lo de `levelsOf` (§ 6).
@@ -430,8 +449,8 @@ quantities(): { counted: Map<string, number>; uncounted: number };  // la valuac
 
 ## 11. Lo que pido a otros módulos
 
-- **A `catalog`:** `searchIds`, `cardsOf`, `forSale` con la unidad, los eventos con `mergeId`,
-  `products-unmerged`, `products-discontinued`, `discontinuedAmong` y `costOf`: resuelto en [catalog-c.md](catalog-c.md), § 10;
+- **A `catalog`:** `searchIds`, `cardsOf`, `forSale` con la unidad, los eventos (la unión llega firme,
+  ADR-060), `products-discontinued`, `discontinuedAmong` y `costOf`: resuelto en [catalog-c.md](catalog-c.md), § 10;
   `searchIds` es `search(text, { limit, stocked, withDiscontinued })`. La ficha con el filtro «Stock» usa
   la misma lectura de la historia ([audit-log.md](audit-log.md), § 14.8).
 - **A `price-lists`:** `suppliers.namesOf` con el teléfono, `suppliers.of` y el proveedor en uso: resuelto en
@@ -478,17 +497,19 @@ escenario, contra la base de pruebas.
 9. **La lista, la ficha y la historia** (rutas de lectura, `views.ts`, historia de la auditoría).
    E01, E03, E04, E09, E17, E20 a E23, E94, E95, E96, E97, E113, E114, E116, E117. (4; pedidos 1 a 3
    a `catalog` y 1 a `audit-log`)
-10. **Lo que escucha del catálogo** (unir, deshacer la unión, separar, cambiar la unidad). E85, E86,
+10. **Lo que escucha del catálogo** (unir, con el mínimo; separar; cambiar la unidad). E85, E86,
     E87, E88, E89 a E93, E108, E109, E110. (5; pedido 4 a `catalog`)
-11. **`countSnapshot`, `levelAt`, `setCounted`, `sectors.*`, `countables`, `lowStock`, `quantities`**,
+11. **Los sectores, en E2** (las rutas de la ABM, la asignación, el puerto `SectorCounts`, las pantallas 2
+    y 3 de 16 sin los conteos y la entrada desde el «…»). De 16: E04, E07 a E13, E90, E81. (3, 7)
+12. **`countSnapshot`, `levelAt`, `setCounted`, `sectors.of`, `countables`, `lowStock`, `quantities`**,
     lo que usan los de después. E72 (con 16), E83 (con 11). (5, 9)
-12. **La aplicación** (`src/app/modules/stock/`): los modelos, la máquina del ajuste, los textos y los
+13. **La aplicación** (`src/app/modules/stock/`): los modelos, la máquina del ajuste, los textos y los
     atajos. E05, E07, E18, E19, E40, E45 a E49, E57, E59, E112. (9)
-13. **La vista 1.5** (`views/v15/stock/`), la tarjeta en `catalog.product-sheet`, el diálogo
+14. **La vista 1.5** (`views/v15/stock/`), la tarjeta en `catalog.product-sheet`, el diálogo
     compartido y el menú. Capturas en celular y computadora, claro y oscuro: E01, E06, E16, E17, E22,
     E112, E113, E115. (12; lugares de G1 y G3)
-14. **Las pruebas de performance** de § 9 (`pnpm perf`, con 200.000 productos). E23. (9)
-15. **De punta a punta,** justificada ante Carlos antes de escribirla: un ajuste con «Deshacer» y el
+15. **Las pruebas de performance** de § 9 (`pnpm perf`, con 200.000 productos). E23. (9)
+16. **De punta a punta,** justificada ante Carlos antes de escribirla: un ajuste con «Deshacer» y el
     celular y la computadora vinculados (E07, E42), que una unitaria no prueba porque pide los dos
     navegadores y el servidor. (13)
 
@@ -506,7 +527,7 @@ escenario, contra la base de pruebas.
 | E94 a E99 | 9, 6, 2 |
 | E116, E117 | 9 |
 
-**La tarea de lo que piden los demás diseños** (T164): `take` con los combos abiertos, `giveBack` con la «no inventariado», `addFaulty` con el proveedor, `levelsOf` con lo apartado, la reducción por rango, `setListedWithStock` y la parte `stock.levels` (§ 10). Pruebas: R13.3 y R18.7 de 10, E314.
+**Tarea 17, lo que piden los demás diseños** (entrega: E2 (`take` con los combos abiertos, con 08 c); va después de las tareas de arriba que toca): `take` con los combos abiertos, `giveBack` con la «no inventariado», `addFaulty` con el proveedor, `levelsOf` con lo apartado, la reducción por rango, `setListedWithStock` y la parte `stock.levels` (§ 10). Pruebas: R13.3 y R18.7 de 10, E314.
 
 ## Lo que decidió Carlos
 

@@ -33,7 +33,8 @@ mandar ni poner al día pueden pedir la huella.
     guardado con un solo toque;
   - **en la computadora,** una clave que da el servidor (`GET /api/offline/unlock`) solo a esa persona
     con sesión en ese dispositivo y con `offline.work`, derivada de `SECRETS_KEY` con la persona y el
-    dispositivo (`platform/secrets.ts`, ADR-030), sin guardarla. La aplicación la tiene en
+    dispositivo (`derive('offline.computer:v1', personId, deviceId)`, ADR-033), sin guardarla; subir la
+    versión la cambia sin tocar `SECRETS_KEY`. La aplicación la tiene en
     `sessionStorage` mientras dura la pestaña.
 - **Abierta, la privada queda en la memoria** como `CryptoKey` no exportable, hasta salir o cerrar la
   pestaña.
@@ -50,5 +51,10 @@ mandar ni poner al día pueden pedir la huella.
   ADR-030. Cambiarla cambia la llave del servidor: el servidor prueba con la anterior mientras haya
   dispositivos con cosas cerradas con ella (dos llaves, la vieja con fecha de baja).
 - Un dispositivo cuya opción se apaga sola manda su cola igual: está cerrada para el servidor.
+- **Riesgo aceptado:** los navegadores de escritorio pueden guardar `sessionStorage` en el perfil para
+  restaurar pestañas, así que la clave de la computadora puede quedar en el mismo disco que lo cifrado.
+  Quien se lleva la notebook o copia el perfil podría abrir la copia sin entrar como esa persona. Lo
+  protege la cuenta del sistema de la computadora; la alternativa (pedir la clave en cada apertura con
+  conexión y guardar solo una envuelta con una llave no exportable) queda para si Carlos lo pide.
 - Cifrar y descifrar la copia de los productos lleva menos de un segundo en un celular de gama media;
   se mide en la tarea 1.

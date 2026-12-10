@@ -91,7 +91,7 @@ Los renglones como quedaron. Lo que había antes de una corrección se guarda en
 | `manual` | `boolean` | Si fue a mano (R3.2) |
 | `amount_cents`, `discount_cents` | `bigint` | El importe (cantidad × precio, R3.1) y el descuento del renglón en pesos (R3.5) |
 | `vat_bp` | `integer` | El IVA: el del producto, o el elegido en el ítem libre (R2.8, E024) |
-| `cost_micro` | `bigint`, `null` | El costo de una unidad en ese momento (R3.9; 14 · R12.1); sin costo el ítem libre y el servicio (R7.8) |
+| `cost_micro` | `bigint`, `null` | El costo de una unidad en ese momento (R3.9; 14 · R12.1); sin costo el ítem libre y el servicio (R7.8). Del combo, la suma del costo de sus componentes al venderse, o `null` si alguno no tenía costo: el informe y la ganancia no abren `components` |
 | `components` | `jsonb`, `null` | Del combo: cada componente con su cantidad por combo, su precio, su IVA y su costo (R7.5, R10.11, R15.11) |
 | `returned_qty` | `integer` | Lo ya devuelto (R15.1, R13.7) |
 | `review_product_id`, `reviewed_at`, `reviewed_by` | `null` | Solo el ítem libre: a qué producto corresponde o «Revisado» (R2.9) |
@@ -150,7 +150,7 @@ Todas piden sesión. Las de este tema:
 | Ruta | Qué recibe y qué devuelve | `Need` | Consultas |
 |---|---|---|---|
 | `GET /api/sales/start` | Lo que Vender necesita al abrir: los ajustes de Vender que usa la cuenta (tope de descuento, recargos, cuotas, paso, tope de ventas en espera, monto para el DNI), las ventas en espera de este dispositivo y si la factura está lista para emitir | `sales.sell` | 3 |
-| `POST /api/sales/products` | `{ ids }`: lo que la venta necesita de cada producto al agregarlo o al retomar: precio, unidad, IVA, si se vende, si es combo (con sus componentes) o servicio, «dado de baja», el stock libre y lo apartado; con `price-lists.costs`, el costo | `sales.sell` | 3 (por las fachadas) |
+| `POST /api/sales/products` | `{ ids }` o `{ code }` (una lectura del lector o la cámara: lo resuelve con el código exacto del índice en memoria, una ida y vuelta; `404 code-not-found`): lo que la venta necesita de cada producto al agregarlo o al retomar: precio, unidad, IVA, si se vende, si es combo (con sus componentes) o servicio, «dado de baja», el stock libre y lo apartado; con `price-lists.costs`, el costo | `sales.sell` | 3 (por las fachadas) |
 | `POST /api/sales/charge` | El comando de cobrar (§ 3.1); también sin conexión | `sales.sell` y lo que pida (§ 3.1) | 10 a 14 |
 | `PUT /api/sales/held/:id` | `{ draft }`: dejar en espera o poner al día; también sin conexión | `sales.sell` | 3 |
 | `DELETE /api/sales/held/:id` | Vaciarla (R2.13) o retomarla y vaciarla; vale lo primero que llega (R6.6) | `sales.sell` | 2 |
@@ -177,8 +177,9 @@ type ChargeCommand = {
              typed?: { legalName: string; address: string; vatCondition: VatCondition } };  // sin conexión, R10.5
   expectedTotal: number;              // lo que vio la persona
   from?: { quoteId: string } | { orderId: string; lines: { orderLineId: string; quantity: number }[] };
-  at?: string; timeUnconfirmed?: boolean;   // solo los comandos sin conexión (ADR-007)
 };
+// La ruta con conexión no recibe hora: la pone el servidor. Sin conexión, la hora estimada y si está
+// confirmada las pasa `offline` a `apply` en su `offline` (ADR-104), nunca el cuerpo.
 ```
 
 La regla (`rules/charge.ts`), en una transacción:
@@ -203,7 +204,9 @@ La regla (`rules/charge.ts`), en una transacción:
    /api/customers/tax-registry`; sin conexión viene `typed` y se verifica al emitir (R10.5).
 6. **Escribe:** la venta, sus renglones, sus movimientos de dinero; `stock.take(trx, actor, { ref:
    'sales:sale:<id>', lines })` con los productos y los componentes de cada combo, nunca el servicio ni el
-   ítem libre (R5.10, R7.5, R7.7); `customers.accounts.charge` por lo de `creditAccount` (con `deny` si no
+   ítem libre (R5.10, R7.5, R7.7); `take` devuelve lo apartado que perdió (del pedido más nuevo, 09 ·
+   R4.8) y la regla vuelve a «falta» esos renglones de pedido en la misma transacción, sin escuchar su
+   propio evento (R18.7); `customers.accounts.charge` por lo de `creditAccount` (con `deny` si no
    tiene `sales.over-limit`, `allow` si lo tiene, `offline` sin conexión: R5.7, R8.3) y
    `customers.accounts.useCredit` por lo de `storeCredit` (R5.8); termina su venta en espera (`charged`); la
    factura queda pendiente para la cola ([sales-invoicing.md](sales-invoicing.md)); lo del presupuesto o el
@@ -229,7 +232,8 @@ Devuelve `ChargedSale { id, total, change?, invoice: { status }, at }`: el resum
 
 ## 4. Eventos
 
-**Publica:** `sales.offline-cash-applied { at }` al aplicar un comando sin conexión que mueve dinero (una venta,
+**Publica:** `sales.day-changed { businessDay }` cuando una venta, una anulación o una corrección cambia lo
+vendido de un día (para el resumen `sales_days` de `business-overview`); y `sales.offline-cash-applied { at }` al aplicar un comando sin conexión que mueve dinero (una venta,
 una anulación, un cambio): la caja marca el cierre de esa hora (pedido de la [caja](business-overview-cash.md),
 § 11; R8.9, E120).
 
@@ -239,9 +243,9 @@ una anulación, un cambio): la caja marca el cierre de esa hora (pedido de la [c
 |---|---|
 | `catalog.products-merged { keptId, mergedIds }` | Pasa al que queda los renglones de pedidos abiertos, los presupuestos vigentes y «No llevó»; las ventas cobradas quedan como se vendieron (R3.9) |
 | `catalog.unit-changed { productId, from, to }` | Lo que falta de los pedidos de clientes abiertos conserva su número, sin convertir, marcada «en la unidad anterior» para que alguien la corrija (09 · R9.1, E119) ([sales-quotes-orders.md](sales-quotes-orders.md)) |
-| `stock.reservation-reduced { holder, productId, quantity }` | El renglón del pedido vuelve a faltar ([sales-quotes-orders.md](sales-quotes-orders.md), R18.7) |
+| `stock.reservation-reduced { holder, productId, quantity }` | El renglón del pedido vuelve a faltar ([sales-quotes-orders.md](sales-quotes-orders.md), R18.7). Llega de un «Hay N», un conteo o una compra anulada; al cobrar, `take` lo devuelve y no se publica |
 | `customers.customers-merged { keptId, mergedIds }` | Pasa al que queda las ventas, presupuestos y pedidos (13 · R10.1) |
-| `customers.customer-erased { id }` | Borra el nombre y el teléfono tipeados en sus presupuestos y pedidos (13 · R10.6) |
+| `customers.customer-erased { id }` | Borra el nombre y el teléfono tipeados en sus presupuestos y pedidos, y vacía `buyer` de sus ventas sin factura emitida (13 · R10.6, «Lo que decidió Carlos»); las facturadas no se tocan (ARCA) |
 
 **Quién hizo qué** (`src/shared/audit-log/sales.ts`, grupo «Vender»; los costos con `shownWith:
 'price-lists.costs'`, los importes de la venta sin tapar):
@@ -284,7 +288,8 @@ En un dispositivo con «Trabajar sin conexión» (15), lo que define la etapa b 
   | `sales.lost-sale` | En [sales-quotes-orders.md](sales-quotes-orders.md) (E295) | — |
 
 - **El tope de horas** (R8.5, E117): el dispositivo no deja cobrar pasadas las horas del ajuste de entrar sin
-  conexión desde el último contacto; el servidor no lo vuelve a mirar (la hora estimada ya dice cuándo fue).
+  conexión desde el último contacto; **el servidor lo vuelve a mirar** al llegar: lo hecho pasado el tope va a
+  «Hecho sin conexión» con «Pasado el tope de horas» (15 · R4.3, E104; [offline-b.md](offline-b.md), § 4).
 - **Necesitan conexión** (R8.6, E121): el margen, la foto, «Pasar a la caja», la devolución sin llevarse otra
   cosa, el cambio sin la venta, presupuestos, pedidos, «Lo que no se vendió», mandar la factura, el padrón y
   «Ventas del día» de los demás.
@@ -315,7 +320,9 @@ App: `src/app/modules/sales/`. Vista: `views/v15/sales/`. Las de este tema:
   lo que devuelve `customers` (sin datos que quien vende no ve, 13 · R10.5).
 - **«Pasar a la caja»** (R6.5): con una sola computadora va directo; con más, una hoja con sus nombres.
 - **El lector de mostrador** (R6.8, E349): el buscador es un formulario que se manda con Enter; la lectura
-  agrega o suma 1 y el cursor vuelve al buscador, con o sin «Atajos de teclado».
+  agrega o suma 1 y el cursor vuelve al buscador, con o sin «Atajos de teclado». Una lectura (lector o
+  cámara) va directo a `POST /api/sales/products { code }`: una ida y vuelta, sin pasar por el buscador;
+  agregar desde la lista de resultados sigue como está.
 - **Atajos** (`shortcuts/sell.ts`), con «Atajos de teclado»: las ocho letras fijas de la pantalla 1 (cobrar,
   escanear con Alt E, cantidad, precio, quitar, descuento, cliente, en espera), ↑ ↓ por resultados y renglones,
   y los menús «Otras cosas». Sin él, todo con el mouse (R20.5, E350).
@@ -351,6 +358,8 @@ App: `src/app/modules/sales/`. Vista: `views/v15/sales/`. Las de este tema:
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Vender»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 Las fija la revisión de performance (3b). Las que propone este diseño, con 100.000 productos y 300 ventas por
 día:
 
@@ -367,13 +376,22 @@ día:
 ## 10. Lo que ofrezco
 
 - **La fachada** (`index.ts`), para los que vienen después (`purchases`, `business-overview`, `stock-counts`):
-  - `report(from, to)` (14 · R10 a R12): por día, el total vendido con recargos y redondeo, la cantidad, lo
-    devuelto, lo cobrado por medio (Crédito por cuotas), lo vendido sin IVA, el costo y lo vendido sin costo;
-    `topProducts(from, to, by)` (por unidades, pesos o ganancia, R11.4 de 14);
-  - `unitsSold(ids, since)` (lo que no rota y el mínimo sugerido, 14 · R13.4, 09);
-  - `customerOrders.pending()` y `customerOrders.arrived(trx, actor, lines)`, `notSold.toBuy()` y
-    `notSold.ordered(trx, actor, productIds)` ([sales-quotes-orders.md](sales-quotes-orders.md));
-  - `describeHolders(holders)`; `invoicesForAccountant(from, to)` ([sales-invoicing.md](sales-invoicing.md)).
+  - `report(ranges, parts)` (14 · R10 a R12), **por día**, en una consulta para todos los rangos: el total
+    vendido con recargos y redondeo, la cantidad, lo devuelto, lo cobrado por medio (Crédito por cuotas), lo
+    vendido sin IVA, el costo y lo vendido sin costo, con los repartos por persona y hora; `business-overview`
+    guarda los días cerrados en su `sales_days` y los borra con `sales.day-changed`;
+  - `ranking(range, { order, productIds?, after, limit })` (por unidades, pesos o ganancia, 14 · R11.4): la
+    primera página suma el rango y lo deja 1 minuto por sesión en memoria; `after` es la posición;
+  - `soldSince(day)` (los productos vendidos desde ese día, por el índice de día) y `lastSoldAt(productIds)`
+    solo para una página (`lateral … limit 1`);
+  - `unitsSold(since)`, sin ids: solo los vendidos, en una consulta agrupada (las letras de 16 y el mínimo
+    sugerido, 14 · R13.4, 09);
+  - `customerOrders.pending()`, `customerOrders.pendingByDescription()` y
+    `customerOrders.arrived(trx, actor, lines)` (reparte lo pedido por producto y por descripción, en 3
+    consultas fijas), `notSold.toBuy()`, `notSold.ordered(trx, actor, productIds)`, `notSold.dismiss` y
+    `notSold.restore` ([sales-quotes-orders.md](sales-quotes-orders.md));
+  - `invoicesForAccountant(month)`, con las pendientes y rechazadas aparte ([sales-invoicing.md](sales-invoicing.md)).
+  - Quién tiene apartado no va en la fachada: es el puerto `ReservationHolders.describe`.
   - `cashBetween` y `lateArrivals` de la arquitectura quedan cubiertos por el puerto `CashSources`, que lee
     la caja con sus dos horas (ADR-090): no hacen falta como funciones aparte.
 - **Los puertos que llena:** `CashSources` (las filas de `sales.payments`, con la forma de la caja, y
@@ -395,21 +413,20 @@ día:
     `below-cost-manual-price` y `offline-price-difference` (se marcan revisadas; el costo, con `shownWith:
     'price-lists.costs'`, E126); `invoice-not-issued`, `invoice-data-unverified` (en
     [sales-invoicing.md](sales-invoicing.md)); `exchange-without-sale` (en [sales-after-sale.md](sales-after-sale.md)).
-  - **Documentos, comandos sin conexión, funciones para una IA conectada** (`sales.today-total`,
-    `sales.find`, solo leer, con `sales.today` y `sales.other-days`): en cada diseño.
+  - **Documentos y comandos sin conexión:** en cada diseño. **Funciones para una IA conectada** (los nombres de
+    [mcp.md](mcp.md), § 4.4, 19 · R4.1): `sales.summary` (las ventas de un período: cantidad, total, ticket
+    promedio; `sales.today`, otros días con `sales.other-days`) y `sales.pending-customer-orders`
+    ([sales-quotes-orders.md](sales-quotes-orders.md)).
   - **Menú:** § 7.
 
 **Lo que me piden los demás diseños** (juntado en la 3d, T164):
-- **En la fachada** ([la arquitectura](../architecture.md), «Las fachadas»): `report(ranges, parts)` (una consulta para todos los rangos, con
-  las reglas de 14 · R10.3, R11.2, R12.1 y R12.2), `ranking(range, { order, productIds?, after, limit })`,
-  `lastSoldAt(productIds)`, `unitsSold(ids, since)` en una consulta agrupada, `invoicesForAccountant(month)`
-  con las pendientes y rechazadas aparte, `customerOrders.*`, `notSold.*` y `describeHolders`.
+- **En la fachada:** la de arriba (con las reglas de 14 · R10.3, R11.2, R12.1 y R12.2 en `report`).
 - **E122:** «Ventas del día» no arma la ganancia sin `business-overview.profit` (14 · R9.11), con su prueba.
 - **Lleno `CustomerActivity`** (`counts`, `invoiceLabels`, `mostBought`) en el `context.ts` de `customers`.
 - **Su `CashSource`** (las ventas sin el vuelto, las señas, los reintegros, lo vendido en cuenta corriente y
   con saldo a favor; las ventas en espera no) y el evento **`sales.offline-cash-applied { at }`**.
 - **Llama a la fachada de `stock`** con las formas de [stock.md](stock.md), § 10, en centésimos: guarda en
-  cada renglón sus `movements`, llena `ReservationHolders.describe`, escucha `stock.reservation-reduced` y
+  cada renglón sus `movements`, llena `ReservationHolders.describe` (solo el nombre), resuelve lo que devuelve `take` y escucha `stock.reservation-reduced` y
   `stock.reservation-restored`, y pone los `movements` en `stockMovements` (E96); la venta rechazada en la
   revisión de lo hecho sin conexión también llama a `take` (15 · R11.5).
 - **«Emitir con la fecha de hoy»** es la acción de «Factura sin emitir» en `anomalies.action`, con el permiso
@@ -444,7 +461,7 @@ Las de la factura (F), de después de cobrar (D) y de presupuestos, pedidos y «
 
 | # | Tarea | Depende de | Pruebas |
 |---|---|---|---|
-| S1 | `src/shared/sales/` (ADR-080): el renglón, el descuento del cliente y de la venta, la `Bill`, el reparto proporcional | P1 | E040, E041, E049, E051 a E054, E056, E284 a E286, E316, E101 (la cuenta); 13 · E25 a E27, E91, E92 |
+| S1 | `src/shared/sales/` (ADR-080): el renglón, el descuento del cliente y de la venta, la factura y lo devuelto (la `Bill` y el reparto son de `payments`, P0) | P0, P1 | E040, E041, E049, E051 a E054, E056, E284 a E286, E316, E101 (la cuenta); 13 · E25 a E27, E91, E92 |
 | S2 | Contratos (`contracts/sales.ts`), permisos, ajustes, tipos de anomalía, grupo de Quién hizo qué | E1 (base) | E005, E006, E289, E127 a E129 |
 | S3 | Migración: `sales`, `lines`, `payments`, `held_sales`; `pnpm db:types` | S2 | — |
 | S4 | `POST /api/sales/products` y `GET /api/sales/start` | S3, `catalog.forSale`, `stock.levelsOf` | E014, E016 a E019, E096, E113 (sin conexión, la copia) |
@@ -466,7 +483,7 @@ Las de la factura (F), de después de cobrar (D) y de presupuestos, pedidos y «
 E345 (sin «Productos propios y combos») y E346 (sin «Cómo va el negocio completo») se prueban en S10 con la
 búsqueda de `catalog` y en Q, respectivamente.
 
-**La tarea de lo que piden los demás diseños** (T164): `report`, `ranking`, `lastSoldAt`, `unitsSold` agrupado, `invoicesForAccountant`, E122, `CustomerActivity`, su `CashSource`, `sales.offline-cash-applied`, la acción de «Factura sin emitir» y los comandos con `accept`, `reject`, `describe` y `rejectSays` (§ 10). Pruebas: E122 de 14, E318.
+**Tarea S19, lo que piden los demás diseños** (entrega: E5 (`report`, `ranking`, `lastSoldAt` y `unitsSold`, con «Cómo va el negocio» y 16; los comandos sin conexión, con 15 b); va después de las tareas de arriba que toca): `report` por día con `sales.day-changed`, `ranking` por sesión, `soldSince`, `lastSoldAt` por página, `unitsSold(since)` sin ids, `take` que devuelve lo reducido, `customer-erased` con el `buyer` de las ventas sin factura, `invoicesForAccountant`, E122, `CustomerActivity`, su `CashSource`, `sales.offline-cash-applied`, la acción de «Factura sin emitir» y los comandos con `accept`, `reject`, `describe` y `rejectSays` (§ 10). Pruebas: E122 de 14, E318.
 
 ## Lo que decidió Carlos
 

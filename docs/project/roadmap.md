@@ -274,11 +274,11 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
 - [ ] T160 [agente] G6, compras y la caja; primero `business-overview-cash.md`. Depende de T154.
 - [ ] T161 [agente] G7, sin conexión, procesos y MCP; `offline-b.md` con los comandos de T158 a T160.
   Depende de T154.
-- [ ] T162 [agente] La 3b, performance del diseño entero, con las metas de cada pantalla. Depende de
+- [x] T162 [agente] La 3b, performance del diseño entero, con las metas de cada pantalla. Depende de
   T155 a T161.
-- [ ] T163 [agente] La 3c del diseño entero, diseño y seguridad, también lo que cruza entre grupos.
+- [x] T163 [agente] La 3c del diseño entero, diseño y seguridad, también lo que cruza entre grupos.
   Depende de T155 a T161.
-- [ ] T164 [agente] La 3d: juntar lo que cada diseño pide a otros módulos, corregir con las
+- [x] T164 [agente] La 3d: juntar lo que cada diseño pide a otros módulos, corregir con las
   revisiones y presentarle a Carlos el diseño y las entregas. Depende de T162 y T163.
 - [ ] T165 [carlos] Aprobar el diseño final, con las entregas en el orden del plan. Depende de T164.
 - [ ] T166 [carlos] Sacar el certificado de homologación de ARCA para probar la factura en el ambiente

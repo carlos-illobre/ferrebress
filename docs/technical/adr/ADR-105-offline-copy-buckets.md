@@ -24,9 +24,13 @@ módulo distinto, que `offline` no conoce. Los borrados también tienen que lleg
   parte, su `need`, su esquema estricto, cuántas cubetas, cómo leer sus filas (todas o algunas) y qué
   eventos dicen qué cambió.
 - **La memoria:** al arrancar, después de abrir el puerto, cada parte se lee una vez y se guardan las
-  huellas de sus cubetas; cada evento de la parte recalcula las cubetas de los ids que trae.
+  huellas de sus cubetas **y la de cada fila** (8 bytes); cada evento de la parte recalcula solo las filas
+  de los ids que trae y, con ellas, la huella de su cubeta, sin volver a leer la cubeta entera. El
+  arranque y los recálculos corren en tandas de 20 ms (`platform/yielding.ts`).
 - **`POST /api/offline/copy`** con las huellas que tiene el dispositivo: con `dryRun`, cuántos bytes
-  bajaría; sin él, las cubetas distintas como líneas JSON, para mostrar el avance.
+  bajaría **comprimido**; sin él, las cubetas distintas como líneas JSON (`application/x-ndjson`, que Caddy
+  comprime), para mostrar el avance. Cada tanda de cubetas se lee entera, se suelta la conexión de la base y
+  recién entonces se escribe, respetando `drain`.
 - **La versión** (8 letras de la huella de las huellas de las partes que recibe esa persona) viaja en
   la cabecera; la aplicación pide solo cuando cambia, y sola solo por Wi-Fi.
 - **256 cubetas para los productos** (unas 400 filas cada una con 100.000) y 16 para lo chico.

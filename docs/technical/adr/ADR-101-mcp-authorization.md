@@ -26,20 +26,26 @@ registrarse solo y usa el código con PKCE.
 - **Descubrimiento:** `/.well-known/oauth-protected-resource` (RFC 9728) y
   `/.well-known/oauth-authorization-server` (RFC 8414). `/mcp` sin clave válida contesta `401` con
   `WWW-Authenticate` que apunta al primero.
-- **Registro dinámico** (RFC 7591) sin clave de cliente: nombre y direcciones de vuelta, `https` o de
-  la misma máquina (`localhost`, `127.0.0.1`). El nombre es texto de afuera: se limpia y se recorta. Un
-  cliente que no llega a conectarse se borra al día. Con límite por dirección.
+- **Registro dinámico** (RFC 7591) sin clave de cliente: nombre y direcciones de vuelta, `https` de un
+  dominio de la lista que fija «Cambiar los ajustes» (de arranque, los de Claude; 19 · R3.2) o de la misma
+  máquina (`localhost`, `127.0.0.1`). El nombre es texto de afuera: se limpia y se recorta. Un
+  cliente que no llega a conectarse se borra al día. Con límite por dirección y un tope total de clientes sin conexión.
 - **Autorizar:** `GET /mcp/authorize` valida el cliente, la dirección de vuelta exacta y el PKCE
-  `S256` (sin `plain`); si el cliente o la vuelta no valen, no vuelve a ningún lado. El pedido queda
-  10 minutos en memoria y la persona sigue en la aplicación (`/connect-ai`), con el número del pedido
+  `S256` (sin `plain`); si el cliente o la vuelta no valen, no vuelve a ningún lado. La pantalla
+  muestra grande el dominio adonde vuelve. Con 5 conexiones vigentes, la persona no autoriza otra (19 ·
+  R3.3). El pedido queda 10 minutos en memoria (límite por dirección y un tope de pedidos abiertos: se
+  descarta el más viejo) y la persona sigue en la aplicación (`/connect-ai`), con el número del pedido
   en el fragmento de la dirección, que no viaja al servidor ni queda en registros. Ahí entra con Google
   (la verificación es de `sign-in`, sin abrir sesión) y decide.
 - **El código:** 128 bits al azar, 60 segundos, un solo uso, atado al cliente, a la vuelta y al
-  `code_challenge`.
+  `code_challenge`. Si llega por segunda vez, se rechaza y se corta la conexión que se creó con él (OAuth
+  2.1: el código se filtró).
+- **El emisor y las direcciones** de `/.well-known/*` salen del dominio configurado, nunca de `Host`. El
+  `nonce` de Google de `/connect-ai` es de ese pedido: el pase de la entrada no sirve para autorizar.
 - **La clave de la conexión:** 256 bits al azar, que se entrega una vez en `POST /mcp/token`; la base
   guarda su SHA-256. Vale lo que dura la conexión (los días de Administración, de arranque 30); sin
-  renovación: al vencer, la IA vuelve a autorizar. Cortar, la baja de la persona o el vencimiento
-  borran la fila y la clave deja de servir en el pedido siguiente.
+  renovación: al vencer, la IA vuelve a autorizar. Cortar, la baja de la persona, «Cerrar todas» o
+  «Se perdió un celular» de esa persona (02 · R5.4) o el vencimiento borran la fila y la clave deja de servir en el pedido siguiente.
 - **En cada pedido** se busca la conexión por la huella de la clave (en memoria), y se miran el
   interruptor, la persona, sus permisos de ese momento y el tope (R11.2).
 - **La clave no sirve para otra cosa:** `/api` no lee `Authorization`; la sesión es la cookie de

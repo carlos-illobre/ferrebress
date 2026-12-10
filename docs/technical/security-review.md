@@ -488,3 +488,20 @@ dato de la venta que lo provoque a propósito, así que no es un ataque probado;
 - [MAL-2025-47317, `html-to-base64-image` (OSV)](https://osv.dev/vulnerability/MAL-2025-47317)
 - [CVE-2026-34451, `@anthropic-ai/sdk` (GitLab)](https://advisories.gitlab.com/npm/@anthropic-ai/sdk/CVE-2026-34451/)
 - [CVE-2026-41686, `@anthropic-ai/sdk` (GitLab)](https://advisories.gitlab.com/npm/@anthropic-ai/sdk/CVE-2026-41686/)
+
+## Lo que no se hizo y por qué
+
+Los 18 hallazgos están llevados a los capítulos (las cinco reglas nuevas), a la base, a los ADR y a los
+diseños. Lo que queda:
+
+- **10, segunda mitad:** que una lista leída por un lector de la IA con más de N cambios fuera de lo normal
+  espere revisión es una regla de 08. Se le pregunta a Carlos. La primera mitad (el código y el precio,
+  de la misma fila) está en ADR-021 y ADR-064.
+- **13, pedir la clave de la computadora en cada apertura:** quedó escrito en ADR-103 como riesgo aceptado,
+  con la versión en `derive`. Lo otro, si Carlos lo pide.
+- **14, el precio sin conexión:** es la regla (10 · R8.4) y queda como riesgo aceptado, a la vista con su
+  anomalía.
+- **16, fflate 0.8.3:** no se pudo confirmar si el aviso de VulnCheck la incluye. ADR-053 dice que, si la
+  incluye, va la siguiente, y que fflate nunca abre un ZIP de afuera.
+- **`deploy/Caddyfile`:** es código. Lo que cambia (`application/x-ndjson`, de la revisión de performance)
+  está escrito en el diseño de `offline-b` y se programa en la etapa 4.

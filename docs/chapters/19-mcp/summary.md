@@ -9,6 +9,9 @@ Lo que Ferrebress pone en «Conectar una IA» de Zócalo (Zócalo 11). Reglas co
 
 ## Cada regla en una línea
 
+- **Autorizar:** la pantalla muestra bien grande el dominio al que vuelve la IA; solo se aceptan los
+  dominios de la lista que fija quien tiene «Cambiar los ajustes» (de arranque, los de Claude); como
+  mucho 5 IA conectadas por persona (R3.2, R3.3).
 - **IA conectadas:** la ven quien tiene «Conectar una IA» o «Cambiar los ajustes»; cortar y el
   interruptor, solo el segundo. Quien pierde «Conectar una IA» conserva la conexión, que no anda
   hasta que se lo devuelvan (R3.6, R3.7).

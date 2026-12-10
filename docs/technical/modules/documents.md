@@ -16,7 +16,7 @@ pantalla propia: tiene una pieza, la hoja para mandar, que usan todos.
 | Quien no puede ver el dato no baja su documento ni crea su enlace (10 · R11.2; ADR-029) | 10 · E171 | `documents` (la regla) y cada dueño (su `canRead`) |
 | Mandar por WhatsApp es uno solo, con textos cortos y su «?» (10 · R11.3, R11.10) | 10 · E161, E163, E164, E332, E250; 13 · E65 a E68 | `documents` (la hoja y el número) y cada dueño (su mensaje) |
 | Lo que lleva cada PDF y cuándo no hay PDF (10 · R11.5 a R11.7, R17.11; 11 · R4.4; 13 · R7.7, R9; 14 · R8.5; 16 · R4.7) | 10 · E168 a E170, E249; 11 · E34 a E37; 16 · E30 | Cada dueño |
-| Cada envío a Quién hizo qué, con el teléfono; bajar no se anota (10 · R11.9, R17.12) | 10 · E162 | `documents` |
+| Cada envío a Quién hizo qué, sin el teléfono; bajar no se anota (10 · R11.9, R17.12) | 10 · E162 | `documents` |
 | Sin conexión, en gris (10 · R11.8) | 10 · E172 | La hoja |
 | Borrar un presupuesto corta su enlace; «Deshacer» lo devuelve (10 · R17.14) | 10 · E de R17.14 | `sales`, con la regla de § 3 |
 | Las planillas, con el mismo permiso que la tabla, completas, con cada celda de su tipo (11 · R6.7; 14 · R9.8, R16.5, R17.1) | 14 · los de sus planillas | Cada dueño, con `documents.sheet` |
@@ -65,6 +65,9 @@ pantalla propia: tiene una pieza, la hoja para mandar, que usan todos.
      un presupuesto borrado deja de andar y vuelve con «Deshacer», 10 · R17.14).
   3. Si abre: `render` del dueño con lo que se ve sin sesión (el mismo documento que vio quien lo creó,
      ADR-029), `Content-Disposition: inline` con un nombre sin datos personales (`factura-0001-00001234.pdf`).
+     Las clases que salen de un `snapshot` que no cambia (la factura y la nota de crédito) declaran
+     `etag(id)` (la huella del `snapshot`): si el pedido trae `If-None-Match` igual, contesta `304` sin armar
+     nada (el cliente que vuelve a abrirlo, la vista previa de WhatsApp). El resumen de cuenta, que cambia, no.
   4. Si no: una página HTML corta y siempre igual, «Este enlace ya no está disponible. Pedíselo de nuevo
      al negocio.», con el nombre del negocio y sin decir de qué era (10 · E166, E167). Contesta igual y en
      un tiempo parecido el token que no existe, el vencido, el cortado y el de un dato borrado: la consulta
@@ -92,8 +95,8 @@ pide (14 · R17.1). Tope: 200.000 filas por planilla; pasado, el dueño parte po
 
 - **Publica y escucha:** ninguno.
 - **Quién hizo qué,** en el grupo de la clase (`group` de su registro):
-  - `documents.sent`: «Mandó <la clase> <número> por WhatsApp a <teléfono>» (10 · R11.9, R17.12, E162), con
-    `kind`, `subject` y el teléfono si se mandó a uno; el número del documento lo pone el dueño con
+  - `documents.sent`: «Mandó <la clase> <número> a <cliente> por WhatsApp» (10 · R11.9, R17.12, E162), con
+    `kind` y `subject`, sin el teléfono (05 · R2.5); el número del documento lo pone el dueño con
     `describe(id)`;
   - `documents.link-cut`: «Cortó el enlace de <la clase> <número>»;
   - `documents.link-opened`: «Se abrió el enlace de <la clase> <número>», con autor `outsider`, quien lo
@@ -159,9 +162,11 @@ No tiene pantalla. Tiene **la hoja para mandar** («Mandar la factura» en la ma
 
 ## 9. Metas de performance
 
-- Un PDF de una página: menos de 100 ms en la notebook del local, en el proceso del servidor; uno de diez
-  páginas (un resumen de cuenta largo), menos de 500 ms. Si no se cumple, se arma en `platform/workers/`
-  (ADR-029).
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «La factura, los presupuestos y los pedidos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
+- Un PDF de una página: menos de 100 ms en la notebook del local; uno de diez páginas (un resumen de cuenta
+  largo), menos de 500 ms. Todos se arman en `platform/workers/` (256 MB y 10 s como mucho), nunca en el
+  proceso que atiende los pedidos (ADR-029), igual que las planillas.
 - `GET /d/:token`: 1 consulta por clave única más las del dueño; el rechazo, 1 consulta y menos de 10 ms.
 - `POST …/links`: 1 inserción más las de `canRead`.
 - Una planilla de 10.000 filas: menos de 1 s y menos de 50 MB de memoria.
@@ -219,7 +224,7 @@ No tiene pantalla. Tiene **la hoja para mandar** («Mandar la factura» en la ma
    `sheet`. Pruebas con una clase de prueba: E165 (abre sin sesión y muestra solo ese documento), E166 (un
    token cambiado en una letra no muestra nada y contesta lo mismo que uno vencido), E167 (a los 31 días,
    «ya no está disponible»; el nuevo anda), E171 (el `404` igual para el que no existe y el que no se ve),
-   E162 (el envío anotado con el teléfono; bajar no se anota), el enlace de una persona dada de baja y el de
+   E162 (el envío anotado sin el teléfono; bajar no se anota), el enlace de una persona dada de baja y el de
    un dato borrado no abren, cortar, los límites, las cabeceras, la planilla con un texto que empieza con
    `=`. Depende de 1.
 3. **La aplicación:** `src/shared/phone/` con sus pruebas (E164, con y sin código de país),
@@ -230,5 +235,5 @@ No tiene pantalla. Tiene **la hoja para mandar** («Mandar la factura» en la ma
 5. **La documentación:** «Qué necesita internet» (WhatsApp lo abre el dispositivo), el `Caddyfile` y la
    arquitectura donde nombra `documents`. Depende de 2.
 
-**La tarea de lo que piden los demás diseños** (T164): `DocumentKind` con `group`, `name`, `idSchema`, `describe`, `render` que devuelve `undefined` y `linkDays` opcional; el QR; `documents.sheet` para el mapa de teclas (§ 10). Pruebas: un `render` sin dato contesta `404`; una clase sin `linkDays` no crea enlace.
+**Tarea 6, lo que piden los demás diseños** (entrega: E7; va después de las tareas de arriba que toca): `DocumentKind` con `group`, `name`, `idSchema`, `describe`, `render` que devuelve `undefined` y `linkDays` opcional; el QR; `documents.sheet` para el mapa de teclas (§ 10). Pruebas: un `render` sin dato contesta `404`; una clase sin `linkDays` no crea enlace.
 

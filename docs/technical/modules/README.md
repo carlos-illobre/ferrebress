@@ -22,7 +22,9 @@ Si se borra `src/`, con este diseño y el capítulo se reconstruye el módulo ig
    lo que trae el servidor, en `forward` o `refetch`), y lo que queda local.
 8. **Seguridad:** qué datos toca, quién puede hacer cada cosa, qué entra de afuera y cómo se
    valida, qué secretos usa y qué queda en la auditoría.
-9. **Metas de performance:** consultas por pedido, milisegundos, bytes que baja.
+9. **Metas de performance:** consultas por pedido, milisegundos, bytes que baja (comprimido). Valen las de
+   [performance-review.md](../performance-review.md), «Las metas de cada pantalla»: el diseño las copia o
+   las enlaza. Muchos identificadores van como un solo parámetro `uuid[]`, y una fachada no recibe «todos».
 10. **Lo que ofrezco:** su fachada, sus eventos, los puertos que llena, sus lugares con nombre y lo
     que registra en los genéricos (con la forma y el `need` que fija la
     [arquitectura](../architecture.md), «Lo que cruza entre módulos»).

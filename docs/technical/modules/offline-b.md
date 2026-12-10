@@ -58,7 +58,7 @@ Esquema `offline`. Todas guardan solo lo vigente; lo decidido se borra a los 90 
 | `id` | `uuid` PK | El `id` del comando (R7.3) |
 | `device_id` | `text`, `not null` | El dispositivo que lo mandó |
 | `fingerprint` | `bytea`, `not null` | SHA-256 de `kind` y `payload` canónicos: el mismo `id` con otro contenido se rechaza y se anota (arquitectura, «La plata, los identificadores…») |
-| `outcome` | `text`, `not null` | `applied`, `applied-anomaly`, `review`, `lost`, `invalid` o `unproven` |
+| `outcome` | `text`, `not null` | `applied`, `applied-anomaly`, `review`, `lost`, `invalid`, `unproven` o `expired` |
 | `received_at` | `timestamptz`, `not null` | La llegada |
 
 - **Índice:** la clave. Una segunda llegada lee la fila y contesta el mismo resultado sin aplicar nada
@@ -84,23 +84,23 @@ Se crea con el primer comando del envío que va a revisión; un envío en que to
 | `kind`, `payload` | `text`, `jsonb` | El comando ya validado con su esquema: lo que se aplica si se acepta |
 | `made_at`, `time_unconfirmed` | `timestamptz`, `boolean` | La hora resuelta (§ 7.4) |
 | `person_id`, `session_ref` | `uuid`, `text` | Quién y con qué sesión o entrada |
-| `reason` | `text`, `not null` | `deactivated`, `device-lost`, `sign-in-not-confirmed`, `permission-lost`, `conflict` o `module` (R8.2) |
+| `reason` | `text`, `not null` | `deactivated`, `device-lost`, `sign-in-not-confirmed`, `session-cut` («Sesión cortada», 15 · R8.2), `past-hours` («Pasado el tope de horas», 15 · R4.3), `permission-lost`, `conflict` o `module` (R8.2) |
 | `other_side` | `jsonb`, nulo | El otro lado, cuando chocó con lo de otro dispositivo (R8.3, R11.2) |
 | `says` | `jsonb`, `not null` | Lo que muestra su módulo (`describe`, § 7.2), guardado al llegar |
-| `status` | `text`, `not null` | `open`, `accepted` o `rejected` |
+| `status` | `text`, `not null` | `open`, `accepted`, `rejected` o `seen` («Visto», para el comando sin `accept`) |
 | `decided_by`, `decided_at` | `uuid`, `timestamptz`, nulos | Quién y cuándo (R12.2) |
 | `version` | `integer`, `not null`, 0 | Sube con cada decisión: aceptar y rechazar mandan la que vieron |
 
 - **Índices:** `(batch_id)` para la tarjeta del envío; `(person_id) where status = 'open'` para
   «En revisión» de cada persona (R10.5).
 
-### `offline.notices`: el aviso de algo rechazado o perdido
+### `offline.notices`: el aviso de algo rechazado, perdido o en revisión
 
 | Columna | Tipo | Para qué |
 |---|---|---|
 | `id` | `uuid` PK | UUID v7 del servidor |
 | `person_id` | `uuid`, `not null` | A quién (R10.4) |
-| `kind` | `text`, `not null` | `rejected`, `lost` o `arrived` (el aviso informativo que pide la caja, § 12) |
+| `kind` | `text`, `not null` | `rejected`, `lost`, `review` (fue a revisión, «Lo que decidió Carlos», 8), `expired` (llegó más de 30 días después, «Lo que decidió Carlos», 6) o `arrived` (el aviso informativo que pide la caja, § 12) |
 | `says` | `jsonb`, `not null` | Qué fue, por qué no pasó y qué hizo el sistema, armado por el módulo del comando |
 | `created_at`, `seen_at` | `timestamptz` | Se va con «Entendido» (`seen_at`) |
 
@@ -124,7 +124,7 @@ Todas en `src/server/modules/offline/routes.ts`. Zod estricto en todos los cuerp
 
 | Ruta | Qué hace | Permiso | Errores |
 |---|---|---|---|
-| `POST /api/offline/commands` | Un comando, cerrado y firmado (§ 7.3). Contesta `{ outcome, notice? }` | **Sin cookie:** la firma lo ata a su sesión o a su entrada sin conexión | `400 invalid-command` (no se descifra o no tiene la forma), `409 id-reused` (el mismo `id` con otro contenido), `429` por dispositivo |
+| `POST /api/offline/commands` | De 1 a 20 comandos de la misma persona, en orden, cada uno cerrado y firmado (§ 7.3). El servidor los aplica uno por uno, **cada uno en su transacción**, y contesta `[{ id, outcome, notice? }]`; si uno da error del servidor, para ahí y contesta los anteriores | **Sin cookie:** la firma lo ata a su sesión o a su entrada sin conexión | `400 invalid-command` (no se descifra o no tiene la forma), `409 id-reused` (el mismo `id` con otro contenido), `429` por dirección (antes de descifrar) y por dispositivo **probado** por la firma |
 | `POST /api/offline/option` | Prender la opción (R5.2, R5.5): anota y, en la computadora, devuelve la clave del dispositivo (ADR-103) | `offline.work` | `403`; `409 phone-cut` si el celular está denunciado |
 | `GET /api/offline/unlock` | La clave de la computadora, para abrir lo guardado al entrar (R6.7, E80) | `offline.work`, solo desde una computadora | `403` |
 | `POST /api/offline/copy` | `{ have: { [part]: { [bucket]: hash } }, dryRun? }`: con `dryRun`, cuánto va a bajar (R5.5, R6.6, E32, E39); sin él, las cubetas que cambiaron, como flujo de líneas JSON, para mostrar el avance (E34) | `offline.work`, y cada parte con su `need` | `403` |
@@ -133,11 +133,13 @@ Todas en `src/server/modules/offline/routes.ts`. Zod estricto en todos los cuerp
 | `GET /api/offline/batches/:id` | El envío de una anomalía: cada cosa con lo que es, su hora, por qué no pasó y el otro lado (R11.2) | `anomalies.review` | `404` |
 | `POST /api/offline/reviews/:id/accept` | `{ version }`: aplica (R11.6). Si ya no se puede, `409 cannot-apply` con el porqué, y sigue abierta (E75) | `anomalies.review`; nunca lo propio (E74) | `403 own-item`, `409 stale` |
 | `POST /api/offline/reviews/:id/reject` | `{ version }`: lo que dice su módulo del rechazo (R11.5) y el aviso | Ídem | Ídem |
+| `POST /api/offline/reviews/:id/seen` | `{ version }`: «Visto», para el comando sin `accept` (el cierre de caja que chocó): no aplica nada y cierra la cosa | Ídem | Ídem; `409 cannot-accept` si se manda `accept` a un comando sin él |
 | `POST /api/offline/batches/:id/accept` y `…/reject` | «Aceptar las 5», «Rechazar las 5» (R11.3): cada cosa en su propia transacción; contesta cuáles no se pudieron | Ídem | Ídem, por cosa |
 
 - **El `403` de las rutas de revisión** se anota como intento rechazado en Quién hizo qué (E73).
-- **El límite** (`guards.limit`): 120 comandos por minuto por dispositivo (un envío de una mañana sin
-  conexión sale en menos de un minuto), y 60 pedidos por minuto por sesión en las demás.
+- **El límite** (`guards.limit`): primero 60 pedidos por minuto **por dirección**, antes de descifrar;
+  después, 120 comandos por minuto por dispositivo, con el dispositivo probado por la firma (el que dice
+  el pedido no cuenta); 60 pedidos por minuto por sesión en las demás.
 
 ## 4. Lo que corre en el servidor al llegar un comando
 
@@ -146,22 +148,30 @@ Todas en `src/server/modules/offline/routes.ts`. Zod estricto en todos los cuerp
 1. **Abre y valida** (ADR-104): descifra con la llave del servidor, valida la forma común con zod y el
    `payload` con el esquema del registro (`kind` contra el registro con `Object.hasOwn`). Lo que no
    tiene la forma no vale: `invalid`, se anota y se contesta (E61; 15 · E61).
-2. **Repetido:** si `id` ya está en `received`, contesta lo mismo; con otra huella, `409 id-reused`.
-3. **La prueba** (R7.5): la sesión o la entrada que nombra, por la fachada de `sign-in` (`proofOf`,
+2. **La prueba** (R7.5): la sesión o la entrada que nombra, por la fachada de `sign-in` (`proofOf`,
    § 12), y la firma con su llave pública sobre el contenido canónico. Sin prueba válida, `unproven`:
-   no se aplica ni va a revisión, y queda como intento rechazado en Quién hizo qué (E60).
+   no se aplica ni va a revisión, y queda como intento rechazado en Quién hizo qué, con `recordOnce` por
+   dirección y ventana (E60). Si la sesión se cerró hace más de 30 días, `expired`: no se aplica, se
+   anota y se le avisa a quien lo mandó con un aviso `expired` («Lo que decidió Carlos», 6).
+3. **Repetido** (después de la firma, para que un repetido sin firma no devuelva el resultado de otro):
+   si `id` ya está en `received`, contesta lo mismo; con otra huella, `409 id-reused`.
 4. **La hora** (R7.6, § 7.4).
 5. **Quién, ahora** (R8.2, R9.1): persona dada de baja (`users`), celular denunciado (`sign-in`,
-   `wasCut`) o entrada sin conexión no confirmada (`sign-in`, `proofOf().confirmed`): **todo el
-   envío** va a revisión con ese motivo (E62, E63, E66).
+   `wasCut`), entrada sin conexión no confirmada (`sign-in`, `proofOf().confirmed`) o **sesión cortada**
+   (`proofOf().closedReason` es `revoked`: «Cerrar», «Cerrar todas» o «Se perdió un celular», Zócalo 02 ·
+   R5.3, R5.4, R5.7; «Salir» o vencer no cuentan, 15 · R8.2, E103): **todo el envío** va a revisión con ese motivo (E62, E63,
+   E66). **Pasado el tope de horas** (15 · R4.3, E104): si la hora resuelta pasa `offlineHours` desde
+   `proofOf().lastUsedAt`, ese comando y los que siguen van a revisión con `past-hours`, aunque el
+   dispositivo lo haya dejado hacer.
 6. **El permiso** (R8.4): `can(personaDeAhora, def.need)`. Si no, mira el permiso que el dispositivo
    conocía, que viaja firmado por el servidor (`grant`, § 7.3): si lo tenía, va a revisión
    (`permission-lost`, E81; 15 · E81); si nunca lo tuvo, `invalid` y se anota como intento rechazado.
 7. **La regla del módulo** (`def.apply`): devuelve `applied`, `applied` con sus anomalías, `review`
    (con su motivo y el otro lado, R8.3), `lost` (con su aviso, R8.6), `ask` (§ 7.2) o `invalid`. El módulo valida
    todo como cualquier pedido (R8.5) y aplica con la hora resuelta.
-8. **Anota** `received` y, si va a revisión, `batches` y `reviews`, y abre o pone al día la anomalía
-   `offline.done-offline` del envío (`anomalies.open`, sujeto `offline:batch:<id>`).
+8. **Anota** `received` y, si va a revisión, `batches` y `reviews`, abre o pone al día la anomalía
+   `offline.done-offline` del envío (`anomalies.open`, sujeto `offline:batch:<id>`) y deja un aviso
+   `review` a quien lo hizo («Lo que decidió Carlos», 8; uno por envío, no por comando).
 
 ## 5. Eventos y auditoría
 
@@ -197,7 +207,10 @@ Todas en `src/server/modules/offline/routes.ts`. Zod estricto en todos los cuerp
 - **El vínculo** (R7.9, E53, E88; 15 · E88): con el celular y la computadora vinculados sin internet, la
   pantalla que confirma algo en el dispositivo sin la opción le pasa el comando al otro por `peer`
   (mensaje `offline.enqueue`), que lo guarda en su cola con su firma; si ninguno tiene la opción, la
-  acción está gris (E89). Lo pide a `device-link` (§ 12).
+  acción está gris (E89). Lo pide a `device-link` (§ 12). **Antes de firmar,** el celular valida lo que le
+  llega igual que lo suyo: el `kind` contra su registro, el esquema, el tamaño, su ventana y sus permisos, y
+  que la persona de la computadora sea la misma que la suya; `doneOn` va dentro de lo firmado. Lo que no
+  pasa no se firma y la computadora lo dice.
 
 ## 7. Sin conexión: los comandos y la copia
 
@@ -216,7 +229,7 @@ Todas en `src/server/modules/offline/routes.ts`. Zod estricto en todos los cuerp
   compartido, cierra, firma y encola (§ 7.3); fuera de la ventana, no. Con el último `can()` conocido
   (R4.1, E25).
 - **Mandar** (R7.1 a R7.4): `sendPending()` (offline.md, § 5) manda, después de la salida pendiente y
-  de las entradas sin conexión, la cola de la persona de la sesión, de a uno, en orden. Borra cada
+  de las entradas sin conexión, la cola de la persona de la sesión, en orden, de a tandas de hasta 20. Borra cada
   uno cuando el servidor contesta un resultado, cualquiera (R7.4); con error de red o `5xx`, para y
   espera la próxima vuelta de la red (`recheck`), nunca un temporizador propio (R7.4, E54). La luz pasa
   por «Enviando…» (E44).
@@ -240,7 +253,8 @@ type OfflineCommandDef<P> = {
   need: Need;                                // el mismo permiso que con conexión (R4.1)
   schema: ZodType<P>;                        // el compartido, estricto
   apply(trx: Trx, cmd: OfflineCommand<P>, actor: Actor): Promise<Outcome>;
-  accept(trx: Trx, cmd: OfflineCommand<P>, actor: Actor): Promise<Outcome>; // R9.2, R11.6: sin el motivo que lo frenó
+  accept?(trx: Trx, cmd: OfflineCommand<P>, actor: Actor): Promise<Outcome>; // R9.2, R11.6: sin el motivo que lo frenó;
+                                             // sin él (el cierre de caja), la tarjeta muestra «Visto» y «Aceptar las N» lo saltea
   reject(trx: Trx, cmd: OfflineCommand<P>, actor: Actor): Promise<NoticeSays>; // R11.5: lo que su capítulo hace al rechazar
   describe(payload: P): Says;                // qué es, con su hora y su importe (R11.2, R10.1, R10.4)
   maxBytes?: number;                         // de arranque 64 KB; más grande, solo si lo pide (las fotos de un aviso)
@@ -325,7 +339,15 @@ type OfflineCopyPartDef<Row> = {
   (`hash(id) mod buckets`); con cada evento de `changedBy`, recalcula las cubetas de esos ids. La
   versión de la copia de la cabecera sale de ahí, sin consultas.
 - **Bajar:** el dispositivo manda las huellas que tiene; el servidor contesta las cubetas distintas,
-  enteras (lo que cambió, lo nuevo y lo borrado, de una vez). La aplicación muestra de cuándo es la
+  enteras (lo que cambió, lo nuevo y lo borrado, de una vez), como `application/x-ndjson` comprimido por
+  Caddy (el `match` del `encode` de `/api/*` en `deploy/Caddyfile` suma ese tipo, con `flush_interval -1`
+  para que el avance siga llegando); `dryRun` dice el tamaño **comprimido**: junto a la huella de cada
+  cubeta se guarda cuánto pesó comprimida la última vez que se mandó, y una que nunca se mandó se estima
+  con lo que pesa sin comprimir dividido 3. Una prueba de `pnpm headers` pide la copia con
+  `Accept-Encoding: gzip` y mira que vuelva comprimida. Cada tanda de cubetas (unos 1.000 productos) se lee
+  entera, se suelta la conexión de la base y recién entonces se escribe, respetando `drain`.
+- **Las huellas de cada fila** (ADR-105): la memoria guarda, por cubeta, la huella de cada fila (8
+  bytes), así un evento recalcula solo esas filas y no la cubeta entera. La aplicación muestra de cuándo es la
   copia en cada pantalla que la usa (R6.2, E22).
 - **Sola, solo por Wi-Fi** (R6.5, E37, E38): cuando la `w` trae otra versión, la pantalla está a la vista
   y `navigator.connection.type` es `wifi` o `ethernet`; en una computadora sin ese dato, sí; en un
@@ -339,7 +361,8 @@ type OfflineCopyPartDef<Row> = {
   (`src/shared/contracts/private-fields.ts`, la de [mcp.md](mcp.md)); un campo privado solo pasa si
   la parte lo nombra en `exceptions`, con el punto del capítulo que lo justifica (el CUIT, 15 · R6.3).
 - **Las fotos** no van (R6.4, E43): la pantalla sin conexión muestra la que el navegador ya tenía
-  guardada y, si no, sin foto.
+  guardada (la ruta de la foto sale con `private, max-age=31536000, immutable`,
+  [catalog-photo.md](catalog-photo.md)) y, si no, sin foto.
 
 ### 7.6 Lo que ponen los módulos
 
@@ -348,7 +371,7 @@ type OfflineCopyPartDef<Row> = {
 | Módulo | Comandos | Lo que baja | Diseño |
 |---|---|---|---|
 | `sales` | `sales.charge` (vender, también en cuenta corriente), `sales.hold` y `sales.empty-held` (la venta en espera) | Los ajustes de Vender; las ventas en espera del dispositivo; las ventas propias de hoy y las que se vieron en «Ventas del día», con sus renglones (10 · R8.1) | [sales.md](sales.md), § 6 |
-| `customers` | `customers.quick-add` (el alta rápida) y `customers.collect` (cobrar un pago) | La parte de los clientes activos (15 · R6.3) | [customers.md](customers.md), § 6 |
+| `customers` | `customers.quick-add` (el alta rápida) y `customers.collect-payment` (cobrar un pago; el permiso es `customers.collect`) | La parte de los clientes activos (15 · R6.3) | [customers.md](customers.md), § 6 |
 | `stock-counts` | `stock-counts.count-line` (un renglón contado), con el resultado `ask` (§ 7.2) | El conteo abierto que la persona tenía en pantalla | [stock-counts.md](stock-counts.md), § 6 |
 | `business-overview` | `business-overview.add-movement` (retiro, gasto, ingreso) y `business-overview.close-register` | Las categorías activas, el fondo para el cambio, el último cierre y los billetes | [business-overview-cash.md](business-overview-cash.md), § 6 |
 | `purchases` | `purchases.receive` (recibir a mano, sin pedido ni foto) | Los proveedores activos, solo el nombre; «viene de a N»; los sectores | [purchases.md](purchases.md), § 7 |
@@ -362,15 +385,14 @@ type OfflineCopyPartDef<Row> = {
   **lo que se vio** (las ventas abiertas en «Ventas del día», el conteo abierto) lo guarda la pantalla al
   verlo con `remember(part, rows)`, cifrado como la copia, y se borra con ella.
 
-**Pendiente, porque su diseño todavía no está** (lo que pide la regla; el nombre del comando, su esquema
-y su regla al llegar los fija su diseño):
+**También diseñado** (en la 3d):
 
-| Módulo | Lo que hace sin conexión (15 · R4.1) | Lo que su regla al llegar tiene que hacer |
-|---|---|---|
-| `sales` (`sales-after-sale.md`, que [sales.md](sales.md) nombra y todavía no está) | Anular, corregir, cambiar (`sales.void`, `sales.correct`, `sales.exchange`) | Corregir o anular lo que otro tocó va a revisión con los dos lados (Zócalo 08 · R8.3, E57, E58); el rechazo, lo que diga 10 |
-| `sales` (`sales-quotes-orders.md`, ídem) | «No llevó» (`sales.not-sold`, 15 · E85) | — |
-| `catalog` | — | La parte `catalog.products`: lo que lista 15 · R6.2, sin costos, márgenes ni proveedor, con la fecha de fin de la oferta y el precio normal (`offerEndsOn`, `regularSaleCents`, lo pide [price-lists-c](price-lists-c.md), § 11), para que sin conexión valga el precio normal pasada la fecha (E143 de 08); la regla de qué precio vale, una sola vez en `src/shared/` |
-| `administration` | — | Los ajustes de Administración que usan esas pantallas (15 · R6.1): los medios de pago y los de Vender, si no los baja `sales` |
+| Módulo | Comandos o parte | Lo que su regla al llegar hace | Diseño |
+|---|---|---|---|
+| `sales` | `sales.void`, `sales.correct`, `sales.exchange` (anular, corregir, cambiar) | Corregir o anular lo que otro tocó va a revisión con los dos lados (Zócalo 08 · R8.3, E57, E58); de dos correcciones de la misma venta, la que llega primero y la otra a revisión; el rechazo, lo que diga 10 | [sales-after-sale.md](sales-after-sale.md), § 6 |
+| `sales` | `sales.lost-sale` («No llevó», 15 · E85) | La de la ruta | [sales-quotes-orders.md](sales-quotes-orders.md), § 6 |
+| `catalog` | La parte `catalog.products`: lo que lista 15 · R6.2, sin costos, márgenes ni proveedor, con `offerEndsOn` y `regularSaleCents` (E143 de 08), sin combos, propios ni servicios, que van en la parte `catalog.own-products` con `need: 'price-lists.own'` (la regla de lectura del catálogo) | — | [catalog-c.md](catalog-c.md), § 10 |
+| `administration` | Los ajustes de Administración que usan esas pantallas (15 · R6.1): los medios de pago y los de Vender los baja `sales` | — | [sales.md](sales.md), § 6 |
 
 Las ventas y los cobros que llegan después del cierre suman a la caja por los eventos
 `sales.offline-cash-applied` y `customers.offline-cash-applied` que escucha `business-overview`
@@ -399,15 +421,17 @@ textos, en `offline/texts.ts`, largos en la computadora y cortos en el celular.
   lista los suma a lo que trae del servidor. Lo de los demás es lo del último contacto, con su hora.
   Lo «En revisión» no se puede cambiar: su acción está apagada con el porqué.
 - **El aviso al salir** (R7.8, E51): `signOutWarning()` da cuántas hay; lo dibuja el diálogo del marco.
-- **El aviso de algo rechazado o perdido** (R10.4, E68, E69, E83): al abrir con conexión, si la `w` trae
+- **El aviso de algo rechazado, perdido, en revisión o vencido** (R10.4, E68, E69, E83): al abrir con conexión, si la `w` trae
   avisos, `useOfflineNotices()` los pide y los muestra de a uno, en un diálogo que no se cierra solo:
   qué fue, por qué y qué hizo el sistema, con «Entendido». Lo pone `offline` en el lugar de los
   diálogos de la aplicación del marco (§ 12).
 - **«Hecho sin conexión»** en Anomalías (R11, E72 a E76; maqueta `anomalies`, «Abrir el envío»):
   `OfflineBatchCard` en el lugar `anomalies.action`, con su modelo `useOfflineBatch(anomaly)`: la
   persona, el dispositivo, las dos horas y cada cosa con lo que es, su hora, por qué no pasó, el otro
-  lado si chocó, «Aceptar» y «Rechazar»; abajo «Aceptar las N» y «Rechazar las N». Rechazar confirma con
-  `rejectSays`. Lo propio sale sin botones, con «Lo decide otra persona» (E74).
+  lado si chocó, «Aceptar» y «Rechazar» (o «Visto» y «Rechazar», si su comando no tiene `accept`: el
+  cierre de caja que chocó); abajo «Aceptar las N» (saltea los que no tienen `accept`) y «Rechazar las N».
+  Rechazar confirma con `rejectSays`. El motivo se ve con su texto: «Sesión cortada», «Pasado el tope de
+  horas», «Dado de baja»… Lo propio sale sin botones, con «Lo decide otra persona» (E74).
 - **Lo que se espeja** (valores con nombre): la cosa elegida del envío y la confirmación abierta. **Del
   servidor:** el envío, con `useMirroredQuery` y `refetch` después de decidir. **Local:** la cola y la
   copia, que son de cada dispositivo.
@@ -455,6 +479,8 @@ en `administration.screens`: lo suyo se decide en Anomalías (§ 12).
 - **Auditoría:** § 5.
 
 ## 11. Metas de performance
+
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Sin conexión»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
 
 | Qué | Meta |
 |---|---|
@@ -546,7 +572,9 @@ Cada prueba nombra su escenario: `offline-E44` los de Zócalo 08 y `offline-15-E
 | Zócalo 08 · E72 a E78; Zócalo 06 · E74 a E76, E81 | Las rutas de revisión y la tarjeta; E78, del registro de ajustes |
 | Zócalo 08 · E88, E89; 15 · E88 | Del vínculo con un `peer` de prueba |
 | 15 · E50, E55, E56, E59, E82 a E84 | Las escriben `sales` (S14), `customers` (CL13) y `stock-counts` (tarea 10) con su comando, sobre el módulo de prueba de esta |
-| 15 · E85 | **Pendiente:** la escribe `sales` con «No llevó», cuando esté su diseño |
+| 15 · E85 | La escribe `sales` con «No llevó» ([sales-quotes-orders.md](sales-quotes-orders.md)) |
+| 15 · E103, E104 | La ruta con una sesión cortada (y una cerrada con «Salir», que pasa) y con un comando hecho después del tope de horas |
+| Lo de las revisiones | La ruta con un comando sin `accept` («Visto»), el aviso `review`, uno vencido (`expired`) y la firma antes del repetido; el límite por dirección con dispositivos inventados; el vínculo que no firma lo que no valida |
 | De punta a punta (se le justifica a Carlos antes) | Vender sin conexión en el celular, volver la red y ver que llega una vez; rechazar desde Anomalías y ver el aviso |
 | Pantallas | Capturas de la sección, la luz en rojo, el aviso, la tarjeta del envío y «Sin mandar» en una lista, en claro y oscuro |
 
@@ -576,12 +604,12 @@ E91 se prueban como quitar y dar ese permiso.
    4, 7 y 8.
 10. **El vínculo:** `offline.enqueue` por `peer`. Depende de 7.
 11. **Los comandos y las partes de cada módulo** los programa cada uno en su entrega, sobre esta:
-    `sales`, `customers`, `stock-counts`, `business-overview`, `purchases` y `stock` ya diseñados;
-    anular, corregir, cambiar y «No llevó» de `sales`, y la parte de `catalog`, cuando esté su diseño.
+    `sales` (también anular, corregir, cambiar y «No llevó»), `customers`, `stock-counts`,
+    `business-overview`, `purchases`, `stock` y la parte de `catalog`, todos diseñados.
 12. La prueba de punta a punta, `what-needs-internet.md` y `mobile-data.md` con lo medido; las
     revisiones del código y de seguridad. Depende de 9 a 11.
 
-**La tarea de lo que piden los demás diseños** (T164): Las filas de `mobile-data.md` de § 12, la parte `stock.levels` y la oferta en la copia (§ 12).
+**Tarea 13, lo que piden los demás diseños** (entrega: 15 b; va después de las tareas de arriba que toca): Las filas de `mobile-data.md` de § 12, la parte `stock.levels` y la oferta en la copia (§ 12).
 
 ## Lo que decidió Carlos
 
@@ -589,14 +617,16 @@ E91 se prueban como quitar y dar ese permiso.
    necesita la copia, o en la misma huella de la entrada sin conexión.
 2. **Un celular sin PRF** no prende «Trabajar sin conexión» (y no entra sin conexión), y dice por qué.
 3. **El cierre de caja que chocó con otro** tiene solo «Rechazar» o «Visto» (el dinero queda como diferencia,
-   R11.5), con el porqué a la vista, y se le avisa a quien cerró.
+   R11.5), con el porqué a la vista, y se le avisa a quien cerró: su comando no tiene `accept` (§ 7.2).
 4. **Dos correcciones de lo mismo:** se aplica la que llega primero y la otra va a revisión con los dos lados.
    Zócalo 08 · R8.3 y E58 se reescriben en Ferrebress con ese número.
 5. **La computadora que se recarga sin conexión** sigue andando mientras no se cierre la pestaña: la clave
    va en `sessionStorage`.
-6. **Lo que llega más de 30 días después** de cerrada su sesión se rechaza y se avisa a quien lo mandó.
+6. **Lo que llega más de 30 días después** de cerrada su sesión se rechaza y se avisa a quien lo mandó
+   (`expired`, § 4, paso 2).
 7. **El E89 de 15** pasa al primer número libre: cada prueba nombra uno solo.
-8. **Se avisa también lo que va a revisión**, además de lo rechazado y lo perdido; se corrige R10.4.
+8. **Se avisa también lo que va a revisión**, además de lo rechazado y lo perdido; se corrige R10.4 (el aviso
+   `review`, § 4, paso 8).
 9. **«Hecho sin conexión»** se revisa con «Revisar las anomalías».
 
 **Lo que contesto de otros diseños:** la pregunta 3 de [customers.md](customers.md) (qué lleva la copia de

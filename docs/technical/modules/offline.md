@@ -331,6 +331,8 @@ Nada nuevo de `realtime`.
 
 ## 10. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Sin conexión»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - `/api/start` y las respuestas de entrar: sin sesión, nada nuevo; con sesión y desde un celular,
   una consulta por índice la primera vez (después, de la memoria) y unos 15 bytes.
 - `POST /api/sign-in/offline`: como mucho 9 consultas, todas por índice (la fila, la huella, su

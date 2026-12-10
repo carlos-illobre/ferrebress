@@ -172,6 +172,8 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
 
 ## 7. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Catálogo»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 | Qué | Meta |
 |---|---|
 | La lista después de la última letra | 150 ms de espera más el pedido: menos de 300 ms en el local |

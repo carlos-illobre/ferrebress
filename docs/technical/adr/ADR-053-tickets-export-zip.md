@@ -28,7 +28,8 @@ y leer el texto sin la aplicación.
   - `avisos.md`: lo mismo para leer, un aviso por sección;
   - `<número>/captura.jpg` y `<número>/foto-<n>.<ext>`: las imágenes, sin comprimir de nuevo (ya lo están);
   - si una imagen ya se borró (R9.1), el aviso lo dice en su texto y no lleva el archivo (R8.3).
-- **fflate** (la última 0.8.x, con la versión fija) arma el zip en el servidor, de a un archivo, con
+- **fflate** (la última 0.8.x, con la versión fija y nunca menos de 0.8.3; si se confirma que el aviso de
+  VulnCheck incluye 0.8.3, la siguiente; solo comprime: nunca se usa para abrir un ZIP que llega de afuera) arma el zip en el servidor, de a un archivo, con
   `download()` de la plataforma (`platform/download.ts`), que ya pone `attachment` y `nosniff`. Los nombres
   de adentro los arma el servidor con el número del aviso: nunca con texto de la persona.
 - **Bajar marca «En el plan»** los avisos que no estaban «Resuelto» ni «No se hace» (R8.2), en la misma

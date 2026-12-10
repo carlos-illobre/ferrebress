@@ -130,7 +130,9 @@ Una fila por cada corrección, cambio, devolución, anulación y cambio sin la v
 Lo que vuelve se elige del catálogo y vale el precio de hoy (R16.2, R16.3); no hay plazo. Solo `charge`,
 `store-credit` o `none`: un reintegro en dinero se rechaza (`422 no-refund-without-sale`, E237). El saldo a favor
 pide un cliente (E235). Abre la anomalía «Cambio sin la venta» con qué volvió, qué se llevó y quién lo aceptó, y
-la acción lleva su tipo propio en Quién hizo qué (R16.4, E234). Cómo se factura, en «Lo que decidió Carlos», 1.
+la acción lleva su tipo propio en Quién hizo qué (R16.4, E234). El saldo a favor se deja con
+`customers.accounts.credit(…, { kind: 'store-credit', withoutSale: true })`: si después se devuelve en
+efectivo, `customers` abre su anomalía (13 · R8.4, E122). Cómo se factura, en «Lo que decidió Carlos», 1.
 
 ## 4. Eventos
 
@@ -158,8 +160,8 @@ ese dispositivo aparece enseguida, porque el modelo la suma de su propio resumen
 - **Los comandos** `sales.void`, `sales.correct` y `sales.exchange` (el cambio, no la devolución sola), con la
   regla de la ruta al llegar. **Si la venta cambió mientras tanto** (otra `version`, ya anulada, la caja
   cerrada para una corrección), lo que ya no tiene sentido no se aplica y va a «Hecho sin conexión» con los dos
-  lados a la vista (R13.8, R14.8, E199, E209); de dos correcciones sin conexión, se aplica la primera por su
-  hora.
+  lados a la vista (R13.8, R14.8, E199, E209); de dos correcciones sin conexión de la misma venta, se aplica la que
+  llega primero (su `version` coincide) y la otra va a revisión (offline-b, «Lo que decidió Carlos», 4).
 - **«Ventas del día» sin conexión** (R12.9, E185): las propias sin mandar llevan «Sin mandar» (de la cola de
   `offline`); lo de los demás, como estaba en el último contacto, con su hora.
 - **Necesitan conexión:** la devolución sin llevarse otra cosa (E232) y el cambio sin la venta (R16.5).
@@ -195,6 +197,8 @@ ese dispositivo aparece enseguida, porque el modelo la suma de su propio resumen
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Vender»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 | Pedido | Consultas | Tiempo | Baja |
 |---|---|---|---|
 | «Ventas del día», 300 ventas, con totales | 3 + 1 | < 80 ms | < 30 KB comprimido |
@@ -206,8 +210,8 @@ ese dispositivo aparece enseguida, porque el modelo la suma de su propio resumen
 
 Lo de [sales.md](sales.md) § 10; de acá, las filas de reintegro y de anulación en `CashSources` y
 `pendingRefunds()` (R15.7; 14 · R6.4), y el tipo de anomalía `exchange-without-sale` (`see: 'anomalies.review'`,
-se marca revisada). Los comandos sin conexión de § 6. Una función para una IA conectada, `sales.find` (buscar
-una venta, solo leer, `{ any: [sales.today, sales.other-days] }`).
+se marca revisada). Los comandos sin conexión de § 6. Ninguna función para una IA conectada: buscar una venta no está entre las
+de 19 · R4.1.
 
 **Lo que me piden los demás diseños** (juntado en la 3d, T164):
 - **Los dos lados de una venta que cambió** en «Hecho sin conexión» (R13.8, R14.8), con el `describe` de sus
@@ -237,7 +241,7 @@ una venta, solo leer, `{ any: [sales.today, sales.other-days] }`).
 | D9 | Aplicación: `useTodaySales`, `useSaleDetail`, `useCorrectSale`, `useReturnExchange`, textos, atajos | D2 a D6 | E184, E188, E189, E190, E226, E236 (unitarias del modelo) |
 | D10 | Vista 1.5: Ventas del día, el detalle, anular, corregir, Cambiar o devolver | D9 | Capturas: E341, E183, E214 |
 
-**La tarea de lo que piden los demás diseños** (T164): «Hecho sin conexión» con los dos lados de una venta que cambió (R13.8, R14.8; § 10).
+**Tarea D11, lo que piden los demás diseños** (entrega: 15 b; va después de las tareas de arriba que toca): «Hecho sin conexión» con los dos lados de una venta que cambió (R13.8, R14.8; § 10).
 
 ## Lo que decidió Carlos
 

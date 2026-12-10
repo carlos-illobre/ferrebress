@@ -31,7 +31,7 @@ Lo base, como está: la arquitectura (la fachada `stock.reserve(holder, …)` y 
 | `created_at`, `created_by`, `updated_at` | | Quién lo hizo (R17.7) |
 | `valid_days`, `valid_until` | `integer`, `date` | La vigencia elegida y el último día en que vale (R17.3) |
 | `customer_id` | `uuid`, `null` | Un cliente guardado; si no, `contact_name` y `contact_phone` tipeados, que no se guardan como cliente (R17.4, E240) |
-| `contact_key` | `text` | Nombre y teléfono para buscar sin acentos (R17.7) |
+| `contact_key` | `text` | Nombre y teléfono para buscar sin acentos, con `searchKey` de `src/shared/search/` (R17.7) |
 | `total_discount_bp`, `subtotal_cents`, `total_discount_cents`, `rounding_cents`, `total_cents` | | La cuenta, sin recargo por medio (R17.2) |
 | `converted_sale_id`, `converted_at` | `null` | El estado «convertido» y el acceso a la venta (R17.6) |
 | `deleted_at` | `null` | Borrado con «Deshacer» (R17.14): la lista no lo muestra; la fila se borra pasados 10 s, en la próxima escritura |
@@ -130,18 +130,21 @@ Convertir un presupuesto y retirar un pedido **son cobrar**: el comando de [sale
 
 ### 3.1. Cuando llega la mercadería (`customerOrders.arrived`)
 
-`purchases` la llama en la transacción de recibir (11 · R5): con un producto, reparte lo recibido entre los
+`purchases` la llama en la transacción de recibir (11 · R5), una vez con todos los renglones: trae en una
+consulta (`unnest` de los productos llegados) los renglones abiertos de esos productos, ordenados, reparte en
+memoria y escribe en dos sentencias (3 consultas fijas, sin una por producto). Con un producto, reparte lo recibido entre los
 renglones abiertos de ese producto, del pedido más viejo al más nuevo, hasta donde alcance (E260), y aparta cada
 parte con `stock.reserve(trx, actor, 'sales:order-line:<id>', productId, quantity)`; con un renglón de
 descripción libre (el «sin producto» de 11 · R5.15), lo marca llegado sin apartar stock (E313, E324). Cada pedido
 pasa solo a «Llegó» o «Llegó en parte» (E258, E261, E310). Devuelve los pedidos que cambiaron, con el nombre, el
 teléfono y qué llegó, para que la pantalla de la compra ofrezca avisar (R18.6).
 
-### 3.2. Cuando lo apartado se va (`stock.reservation-reduced`)
+### 3.2. Cuando lo apartado se va
 
 Una venta a otro, un ajuste o la anulación de la compra (R18.7, 09 · R5.9) bajan lo apartado: `stock` reduce
-primero el titular de rango más alto (el pedido más nuevo, por `ReservationHolders.describe`, E314) y publica el
-evento; `sales` baja `arrived_qty`, el pedido vuelve a «Pendiente» o «Llegó en parte» (E262, E315) y lo que
+primero el pedido más nuevo (por `created_at` de lo apartado, 09 · R4.8, E314). Al cobrar, `take` devuelve lo
+reducido y la regla de cobrar lo resuelve; en los demás casos llega `stock.reservation-reduced`. En los dos,
+`sales` baja `arrived_qty`, el pedido vuelve a «Pendiente» o «Llegó en parte» (E262, E315) y lo que
 falta vuelve a `customerOrders.pending()`, que es «Para comprar» (R18.12).
 
 ### 3.3. Cancelar y «Sin retirar»
@@ -171,9 +174,9 @@ su número, sin convertir, marcada «en la unidad anterior» para que alguien la
 
 | Acción | Texto | Lleva |
 |---|---|---|
-| `quote.saved` / `.edited` / `.deleted` / `.sent` | «Guardó el presupuesto 128 por $ 45.000», «Mandó el presupuesto 128 al 11 5555-0000» | El total, el cliente, lo que había (editar, borrar), el teléfono (R17.12, R17.14) |
+| `quote.saved` / `.edited` / `.deleted` / `.sent` | «Guardó el presupuesto 128 por $ 45.000», «Mandó el presupuesto 128 por WhatsApp» | El total, el cliente, lo que había (editar, borrar); el envío, sin el teléfono (R17.12, R17.14) |
 | La conversión | Dentro de `sale.charged`: «del presupuesto 128» | (R17.12) |
-| `customer-order.taken` / `.arrived` / `.notified` / `.cancelled` / `.not-collected` / `.collected` | «Tomó un pedido de 2 un. de “Bisagra 4"” con seña de $ 10.000» | La seña, el teléfono del aviso, el motivo (R18.13) |
+| `customer-order.taken` / `.arrived` / `.notified` / `.cancelled` / `.not-collected` / `.collected` | «Tomó un pedido de 2 un. de “Bisagra 4"” con seña de $ 10.000» | La seña, el motivo; el aviso, sin el teléfono (R18.13) |
 | `lost-sale.noted` | «Anotó “No llevó”: martillo, pinza; motivo “Precio”» | Sus renglones y su motivo (R19.7) |
 | `to-buy.passed` | «Pasó “Martillo Stanley” a para comprar» | |
 
@@ -207,7 +210,7 @@ Todo es `request`: las listas se calculan al abrir y con «Actualizar» (R19.6).
 ## 8. Seguridad
 
 - **Qué datos toca:** el nombre y el teléfono tipeados en presupuestos y pedidos (datos personales de 13 ·
-  R12.3): no van a Quién hizo qué (salvo el teléfono de un envío, como pide R11.9) y se borran con
+  R12.3): no van a Quién hizo qué (tampoco el teléfono de un envío: se anota que se mandó, sin el número) y se borran con
   `customers.customer-erased` si eran de ese cliente.
 - **Quién puede:** § 3. Sin `sales.sell`, nada de esto (E252, E271); «Lo que no se vendió» con `sales.not-sold`
   (E282); pasar a comprar, además, `purchases.order` (E281).
@@ -217,11 +220,13 @@ Todo es `request`: las listas se calculan al abrir y con «Actualizar» (R19.6).
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «La factura, los presupuestos y los pedidos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 | Pedido | Consultas | Tiempo | Baja |
 |---|---|---|---|
 | La lista de presupuestos o de pedidos, de a 50 | 3 | < 40 ms | < 10 KB |
 | Guardar un presupuesto | 4 | < 40 ms | < 1 KB |
-| `customerOrders.arrived` en una recepción de 100 renglones | 2 + 1 por producto con pedidos | < 50 ms | — |
+| `customerOrders.arrived` en una recepción de 100 renglones | 3 fijas | < 50 ms | — |
 | «Lo que no se vendió» de un mes (5.000 renglones) | 2 | < 80 ms | < 15 KB |
 
 ## 10. Lo que ofrezco
@@ -234,18 +239,21 @@ Todo es `request`: las listas se calculan al abrir y con «Actualizar» (R19.6).
   rango ordena quién pierde primero, § 3.2).
 - **Lo que registra:** el documento `sales.quote` (`need: 'sales.sell'`, `render` de lo que hay hoy, con «No
   válido como factura», `linkDays` el de la factura, E249); el comando sin conexión `sales.lost-sale`; la
-  función para una IA conectada `sales.lost-sales` (solo leer, `sales.not-sold`).
+  función para una IA conectada `sales.pending-customer-orders` (solo leer, `sales.today`: los pedidos de
+  clientes pendientes con el nombre del cliente y sus renglones, 19 · R4.1). «Lo que no se vendió» no es una
+  función: no está en 19 · R4.1.
 
 **Lo que me piden los demás diseños** (juntado en la 3d, T164):
 - **«Sin retirar»** corre con `clock.onBusinessDay` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
-- **`customerOrders.pending`, `pendingByDescription`, `arrived`, `arrivedByDescription`, `notSold.toBuy`,
-  `notSold.ordered`, `notSold.dismiss`, `notSold.restore` y `describeHolders`** en la fachada de `sales`
+- **`customerOrders.pending`, `pendingByDescription`, `arrived` (también lo pedido por descripción),
+  `notSold.toBuy`, `notSold.ordered`, `notSold.dismiss` y `notSold.restore`** en la fachada de `sales`; quién
+  tiene apartado es el puerto `ReservationHolders.describe`
   ([la arquitectura](../architecture.md), «Las fachadas»), para `purchases`.
 
 ## 11. Lo que pido a otros módulos
 
-- **A `stock`:** reducir desde el titular de rango más alto y `stock.reservation-reduced` por titular:
-  resuelto en [stock.md](stock.md), § 10.
+- **A `stock`:** reducir desde el pedido más nuevo, que `take` devuelva lo reducido y
+  `stock.reservation-reduced` para los demás casos: resuelto en [stock.md](stock.md), § 10.
 - **A `purchases`:** `arrived`, `ordered`, `pending()`, `toBuy()` y sin «Recibido sin producto» por una
   descripción libre: resuelto en [purchases.md](purchases.md), § 12.
 - **A la base:** `onBusinessDayChange`: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) como `clock.onBusinessDay`.
@@ -264,5 +272,5 @@ Todo es `request`: las listas se calculan al abrir y con «Actualizar» (R19.6).
 | Q8 | Aplicación: los modelos de las pantallas 6 a 8 y lo de Vender | Q1 a Q7 | Unitarias del modelo de cada pantalla |
 | Q9 | Vista 1.5: las pantallas 6 a 8, celular y computadora, claro y oscuro | Q8 | Capturas: E337, E342, E343, E333 |
 
-**La tarea de lo que piden los demás diseños** (T164): «Sin retirar» con `clock.onBusinessDay` (§ 10).
+**Tarea Q10, lo que piden los demás diseños** (entrega: E8; va después de las tareas de arriba que toca): «Sin retirar» con `clock.onBusinessDay` (§ 10).
 

@@ -88,7 +88,7 @@ puede tener varios artículos y guarda lo cambiado a mano), y sus pruebas se esc
 |---|---|---|
 | `id` | `uuid`, clave | UUID v7, lo genera quien lo crea |
 | `name` | `text`, `not null` | Como se escribió, de 1 a 80 letras |
-| `name_key` | `text`, `not null`, único | `searchKey(name)` (`src/shared/text/`): sin acentos, mayúsculas ni espacios de más. Único entre todos, también los dados de baja (R2.1, E10, E94) |
+| `name_key` | `text`, `not null`, único | `searchKey(name)` (`src/shared/search/`): sin acentos, mayúsculas ni espacios de más. Único entre todos, también los dados de baja (R2.1, E10, E94) |
 | `seller`, `phone`, `email`, `note` | `text` | Los datos de R2.1, opcionales: hasta 80, 40, 120 y 500 letras; el correo con forma de correo |
 | `terms` | `jsonb`, `not null` | Cómo cobra (R3.2): `{ vatIncluded, discounts: [{ id, name, percent, brand }], defaultVat, onChange }`; `percent` en centésimos (1 a 9.999), `brand` como se escribió (se compara con `searchKey`) o `null` para todas; hasta 20 descuentos; `defaultVat` en décimos (210, 105, 270); `onChange`, `recalculate` o `next` |
 | `terms_version` | `integer`, `not null` | Cómo cobra va entero: guardar manda la versión que se vio |
@@ -605,6 +605,8 @@ Los modelos de § 7, con lo que espeja cada uno (ADR-019):
 
 ## 11. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Listas de precios»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 | Qué | Meta |
 |---|---|
 | Subir: el pedido | 3 consultas; contesta apenas guarda el archivo, sin tenerlo entero en memoria |
@@ -612,7 +614,7 @@ Los modelos de § 7, con lo que espeja cada uno (ADR-019):
 | Probar los lectores | `recognizes` con las primeras 50 filas: menos de 50 ms por lector; con 150 lectores, menos de 3 s |
 | El resumen | 1 consulta (con la lista, su proveedor y quién la subió, 4 en todo el pedido), menos de 100 ms con 10.000 filas; pesa menos de 5 KB |
 | Una página del detalle | 1 consulta con índice (y la que mira que la lista existe), 50 filas, menos de 20 KB |
-| Aplicar 10.000 filas | Menos de 30 s (R6.6, E67): tandas de 1.000 con `unnest`, 4 sentencias por tanda |
+| Aplicar 10.000 filas | La meta del servidor es **menos de 8 s** (sin la cola del índice ni la copia, que van después de confirmar); los 30 s son lo que promete la regla (R6.6, E67). Tandas de 1.000 con `unnest`, 4 sentencias por tanda; un cambio de margen sobre un producto trabado espera como mucho eso y contesta `409 list-applying` |
 | Cambiar cómo cobra con «Recalcular» | Contar: 1 consulta; recalcular los artículos y las filas de su lista viva, en tandas |
 | Los artículos de un proveedor | 1 consulta (y la que mira que el proveedor existe), 50 filas |
 | Lo que agrega a la cabecera | Un número, solo con el permiso |

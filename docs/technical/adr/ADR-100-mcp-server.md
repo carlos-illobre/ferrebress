@@ -23,14 +23,21 @@ registros»), y el servidor controla cada pedido (R11.2). Con varias copias del 
 ## Decisión
 
 - **`@modelcontextprotocol/sdk`**, la última 1.x al programar, con la versión fija, **nunca menos de
-  1.26.0** (corrige CVE-2025-66414, la falta de protección contra el *DNS rebinding*, y CVE-2026-25536,
-  la mezcla de respuestas entre clientes al reusar un servidor o un transporte), bajo el control de
+  1.32.0** (corrige CVE-2025-66414, la falta de protección contra el *DNS rebinding*; CVE-2026-25536,
+  la mezcla de respuestas entre clientes al reusar un servidor o un transporte; CVE-2026-111768, la
+  memoria agotada al validar argumentos con muchos elementos, y GHSA-f897-62hf-6gxq, el cuerpo y los lotes
+  sin tope), bajo el control de
   fallas conocidas de `pnpm check` (ADR-016). Solo el lado del servidor; no llega a la aplicación.
 - **`POST /mcp`, sin estado:** cada pedido arma su servidor y su transporte, con las herramientas que
   la persona puede ver ahora (§ 3.1 del [diseño](../modules/mcp.md)), y contesta con JSON, sin SSE. No
   se reusa nada entre pedidos: así no se mezclan respuestas entre clientes.
 - **El transporte va sobre `Request` y `Response` estándar,** que Hono ya da; si la versión elegida
   solo trae el de Node, se usa con lo que Hono deja de Node, sin Express.
+- **Los topes, antes del SDK:** el servidor rechaza un cuerpo de más de 64 KB y los lotes de JSON-RPC
+  (un pedido, un mensaje) antes de dárselo al SDK, y pone `maxToolInputElements` chico (las funciones de
+  leer reciben un período o un texto): actualizar solo no alcanza. Sin las tareas experimentales del SDK
+  (`InMemoryTaskStore`). Una prueba manda un `tools/call` de 60 KB con 50.000 elementos y mira que se
+  rechaza sin pasar de un tope de memoria.
 - **La autorización no es del SDK:** es propia (ADR-101), porque el SDK la trae armada para Express y
   porque las conexiones son del módulo `mcp`. El SDK recibe el pedido ya autorizado.
 - **`Host` y `Origin`:** `/mcp` acepta solo el dominio de la instalación y pide siempre

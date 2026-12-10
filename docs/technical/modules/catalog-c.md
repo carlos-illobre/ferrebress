@@ -303,6 +303,8 @@ Todas piden sesión. Formas y errores en `src/shared/contracts/catalog.ts`. El p
 |---|---|---|
 | `catalog.products-merged { keptId, mergedIds }` | Al hacerse una unión (ADR-060) | `price-lists`, `stock`, `sales`, `purchases`, `stock-counts` (arquitectura) |
 | `catalog.product-split { fromId, newId, supplierId, carry }` | Al separar | `price-lists` (el artículo y el proveedor en uso), `stock` (lo que se lleva y el sector) |
+| `catalog.products-discontinued { ids, discontinued }` | Cuando una lista da de baja o trae de vuelta productos (va en E2, con Stock) | `stock` |
+| `catalog.unit-changed { productId, from, to }` | Al cambiar la unidad (sin factor, [catalog.md](catalog.md), § 14) | `stock`, `stock-counts` |
 
 `supplierId` en el de separar es nuevo: lo necesita `price-lists` para saber qué artículo pasa (§ 11).
 
@@ -319,8 +321,9 @@ Todas piden sesión. Formas y errores en `src/shared/contracts/catalog.ts`. El p
 | `products.photo-searched` | «Buscó con una foto: codo bronce 1/2 rosca» | Las palabras, sin la foto (E141) | — |
 | `products.prices-changed` | «Cambió el precio de 80 productos: lista de <proveedor>» | De a 80 (ADR-061): cada producto como dato afectado y, en orden, el costo, el proveedor en uso y el precio de antes y de después; la causa | El costo y el proveedor, `price-lists.costs` |
 
-- `products.preferred-chosen` (elegir el proveedor en uso a mano, R16.3) lo publica `price-lists` en el
-  grupo «Catálogo» (§ 10).
+- `products.preferred-chosen` («Eligió a mano <proveedor> para <producto>», el anterior y el nuevo; el
+  costo con `price-lists.costs`) lo anota `catalog` dentro de `setCosts` con la causa `preferred` (R16.3):
+  el grupo tiene un solo dueño.
 - **Los rechazos:** sin permiso, el `permission.denied` de la plataforma (E102, E120). Los `409` no se
   anotan.
 
@@ -456,19 +459,22 @@ dice qué espeja (valores con nombre, `platform/mirror/`) y qué trae del servid
   `describe` son `namesOf` y `costOf`.
 - **`useProductSearch`** trae el precio, la unidad, el stock con sus marcas y si es combo o servicio; tiene
   las opciones `{ showStock?: false, kinds?: ['product'] }` (los conteos) y deja afuera los combos, los
-  propios y los servicios a quien no tiene «Productos propios y combos» (10 · R20.4, E345).
-- **Los eventos** [la arquitectura](../architecture.md), «Los eventos»: `catalog.products-merged` con `mergeId`,
-  `catalog.products-unmerged { mergeId }`, `catalog.product-split` con `supplierId`, `carry` y el sector,
+  propios y los servicios a quien no tiene «Productos propios y combos» (10 · R20.4, E345), con
+  `visibleKinds(can)` de `rules/views.ts`, la misma regla que usan todas las salidas del catálogo
+  ([catalog.md](catalog.md), «Qué productos se ven»).
+- **Los eventos** [la arquitectura](../architecture.md), «Los eventos»: `catalog.products-merged { keptId,
+  mergedIds }` al vencer el «Deshacer» (sin evento al revés, ADR-060), `catalog.product-split` con `supplierId`, `carry` y el sector,
   `catalog.products-discontinued { ids, discontinued }` y `catalog.unit-changed { productId, from, to }`
   sin factor (§ 14).
-- **La anomalía «Combo sin precio»** (`catalog.combo-without-price`): la abre y la cierra el catálogo, que
+- **La anomalía «Combo sin precio»** (`catalog.combo-without-price`, en `src/shared/contracts/anomalies/catalog.ts`): la abre y la cierra el catálogo, que
   ve el hecho (10 · R7.4, E097, E098).
 - **La foto que busca desde Vender**, en el celular y, por el celular vinculado, en la computadora (10 ·
   R2.16), con el uso `catalog.photo-search`.
 - **La lista de unidades** y sus abreviaturas en `src/shared/contracts/units.ts`, para `formatQuantity`.
 - **La función `catalog.search-products`** para una IA conectada, con el costo solo con
   `price-lists.costs` y el stock por `StockReader`.
-- **La parte `catalog.products` de la copia sin conexión**; el stock va en la parte `stock.levels`, de
+- **La parte `catalog.products` de la copia sin conexión** (sin combos, servicios ni propios, que van en la
+  parte `catalog.own-products` con `need: 'price-lists.own'`); el stock va en la parte `stock.levels`, de
   `stock` (cada parte es de su dueño).
 - **Para `price-lists`:** `kind`, `own`, `offer_ends_on`, `regular_sale_cents`, los combos, y `setCosts` con
   la fecha de fin de la oferta, el costo sin oferta y la causa; `setListedWithStock` para `stock`.
@@ -519,6 +525,8 @@ dice qué espeja (valores con nombre, `platform/mirror/`) y qué trae del servid
 
 ## 13. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Catálogo»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 | Qué | Meta |
 |---|---|
 | La lista de Duplicados | 3 consultas y los dos puertos (en lote), menos de 100 ms, menos de 20 KB por página de 20 |
@@ -527,7 +535,7 @@ dice qué espeja (valores con nombre, `platform/mirror/`) y qué trae del servid
 | Hacer una unión | Una transacción: 6 consultas del catálogo más lo de cada módulo que escucha, menos de 500 ms |
 | Separar | Una transacción, menos de 500 ms |
 | «Buscar duplicados» por reglas | Dos consultas con índice (`barcodeKey`, `descriptionKey`) sobre 100.000 productos, menos de 2 s |
-| Los candidatos para Claude | Una búsqueda en el índice por producto (de 2 a 15 ms): 100.000 productos en menos de 25 minutos, cediendo el turno; sin frenar a nadie (cada tanda, menos de 120 ms seguidos) |
+| Los candidatos para Claude | Una búsqueda en el índice por producto (de 2 a 15 ms): 100.000 productos en menos de 25 minutos, cediendo el turno; sin frenar a nadie (tandas de 20 ms con `platform/yielding.ts`) |
 | Después de aplicar una lista | Aplicar no tarda más (E98): corre después de confirmar |
 | La historia | Una página de 30, menos de 200 ms y menos de 15 KB; el gráfico, menos de 20 KB |
 | Buscar con una foto | Lo que tarde Claude; el servidor, menos de 300 ms sin contar la IA; la foto viaja una vez, de hasta 300 KB |
@@ -556,7 +564,7 @@ La revisión de performance (3b) fija las metas finales de cada pantalla.
     «Historia», «Unir con…» y la cámara. Depende de 4 a 9 y de la 1.5 de la ficha ([catalog-app.md](catalog-app.md)).
 11. La prueba de performance de Duplicados y la historia (`pnpm perf`).
 
-**La tarea de lo que piden los demás diseños** (T164): `forSale` ampliado, `search` con `stocked` y `withDiscontinued`, `cardsOf`, `namesOf` con la unidad, `costOf` en lote, los eventos de § 10, «Combo sin precio», `units.ts`, `catalog.search-products` y la parte `catalog.products` (§ 10). Pruebas: E345 de 10, E097 y E098.
+**Tarea 12, lo que piden los demás diseños** (entrega: E2 lo que usa Stock (`search` con `stocked` y `withDiscontinued`, `cardsOf`, los eventos, el puerto `StockReader`); E5 `forSale` ampliado y `resolve`; lo demás con 07 c; va después de las tareas de arriba que toca): `forSale` ampliado, `search` con `stocked` y `withDiscontinued`, `cardsOf`, `namesOf` con la unidad, `costOf` en lote, los eventos de § 10, «Combo sin precio», `units.ts`, `catalog.search-products` y la parte `catalog.products` (§ 10). Pruebas: E345 de 10, E097 y E098.
 
 ## 15. Lo que decidió Carlos
 

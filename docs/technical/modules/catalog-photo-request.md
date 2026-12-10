@@ -359,6 +359,8 @@ La vista no decide nada: lo que se ofrece, los textos y el avance salen del mode
 
 ## 10. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Catálogo»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - **Achicar en el celular** una foto de 12 MP: menos de 1 s en un celular de gama media.
 - **Mandar** 250 KB: por el directo, menos de 0,5 s en el Wi-Fi del local; por el servidor, unos 6
   lotes en orden, de 1 a 2 s según la conexión. Por el servidor gasta unos 330 KB de subida en el celular

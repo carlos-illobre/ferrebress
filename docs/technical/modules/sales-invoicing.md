@@ -80,7 +80,7 @@ Cada factura y cada nota de crédito, desde que se pide hasta que ARCA la autori
 | `GET /api/sales/:id/invoices` | Los comprobantes de una venta, con su estado y su motivo (R10.6, R11.7) | Poder ver esa venta (R12.1) | 2 |
 | `POST /api/sales/:id/invoice-data` | `{ buyerId?, letter?, customerId? }`: corrige los datos de la factura rechazada o sin verificar y la vuelve a la cola (R10.7, E146) | Poder anular esa venta (R14.1) | 4 + el padrón |
 | `POST /api/sales/invoices/:id/issue-today` | La emite con la fecha de hoy (R10.8, E348); solo con `failure = date-not-accepted` | Poder anular esa venta (R13.1); sin él, `403` aunque vea la anomalía (E318) | 3 |
-| `POST /api/sales/invoices/:id/send` | `{ phone }`: crea el enlace (por `documents`), anota el envío con el teléfono y devuelve el enlace y el mensaje para WhatsApp (R11.3, R11.9, E161 a E164) | Poder ver esa venta (E171) | 3 |
+| `POST /api/sales/invoices/:id/send` | `{ phone }`: crea el enlace (por `documents`), anota el envío sin el teléfono (05 · R2.5) y devuelve el enlace y el mensaje para WhatsApp (R11.3, R11.9, E161 a E164) | Poder ver esa venta (E171) | 3 |
 | `GET /api/sales/arca` | Si el certificado está cargado, hasta cuándo vale y el CUIT (R10.13, E157) | `settings.change` (lo ve el Administrador, sin cambiarlo) | 1 |
 | `POST /api/sales/arca/request` | `{ cuit }`: crea la clave en el servidor y devuelve el pedido de certificado (CSR) para pegar en la página de ARCA (ADR-085) | `sales.arca-certificate`, con reautenticación | 2 |
 | `PUT /api/sales/arca` | `{ certificate }`: el certificado que dio ARCA; se verifica que sea de esa clave y de ese CUIT (E158) | `sales.arca-certificate`, con reautenticación | 2 |
@@ -116,8 +116,11 @@ probar.
      «Factura sin emitir» con el motivo (R10.7, E143, E159);
    - un rechazo que reintentar no arregla (el documento del comprador, por ejemplo): `rejected`, con el motivo,
      y la anomalía enseguida (E145);
-   - la fecha anterior a la que ARCA acepta: `rejected` con `date-not-accepted` y la anomalía con «Emitir con la
-     fecha de hoy» (R10.8, E300). Ver «Lo que decidió Carlos», 1.
+   - la fecha anterior a la que ARCA acepta: **si la venta se hizo sin conexión** (`actor.offline` al cobrar),
+     se emite sola con la fecha de hoy, una sola vez, y Quién hizo qué lo dice (`invoice.issued-today`, sin
+     quién: «Lo que decidió Carlos», 1); **si se hizo con conexión** (quedó pendiente días por ARCA caída o
+     sin certificado), `rejected` con `date-not-accepted` y la anomalía con «Emitir con la fecha de hoy», que
+     decide una persona (R10.8, E300).
 5. **Lo que queda trabado no frena a los demás:** lo `rejected` sale de la cola; lo `pending` por ARCA caída
    frena a todos, porque ninguno puede salir (el orden se conserva, R10.15).
 6. **Anular** una venta con la factura `pending` la pasa a `cancelled` (R10.9, E154); con la factura `sending`,
@@ -144,7 +147,7 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
 | `invoice.retried` | «Cambió los datos de la factura y la reintentó» | Qué dato cambió (sin el valor, 13 · R12.3) |
 | `invoice.issued-today` | «Emitió la factura con la fecha de hoy» | La fecha de la venta y la de la factura |
 | `credit-note.issued` | «ARCA autorizó la nota de crédito B 0003-00000045» | Su factura |
-| `invoice.sent` | «Mandó la factura por WhatsApp al 11 5555-0000» | El teléfono (R11.9, E162) |
+| `invoice.sent` | «Mandó la factura 0001-00000123 a <cliente> por WhatsApp» | El comprobante y el cliente, sin el teléfono (R11.9, 05 · R2.5, E162) |
 | `arca.certificate-loaded` / `.tested` | «Cargó el certificado de ARCA, vale hasta el 10/12/2027» | Sin el certificado (06 · R16.3) |
 
 ## 5. Conexiones
@@ -194,11 +197,13 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
   ajuste (R11.4, E165 a E167); muestra solo esa factura, armada de su `snapshot`. Un enlace cambiado o vencido
   no muestra nada de la venta.
 - **Quién manda:** quien puede ver esa venta (R11.2); por fuera de la pantalla, el servidor lo controla (E171).
-- **El teléfono tipeado** no se guarda en ningún cliente (R11.3, E163); va en Quién hizo qué, como pide R11.9.
+- **El teléfono tipeado** no se guarda en ningún cliente (R11.3, E163); tampoco va a Quién hizo qué: el envío se anota sin el número (05 · R2.5).
 - **El comprador:** la factura guarda sus datos porque los exige ARCA; un cliente borrado no cambia una factura
   emitida (13 · R10.6).
 
 ## 9. Metas de performance
+
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «La factura, los presupuestos y los pedidos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
 
 | Qué | Meta |
 |---|---|
@@ -212,14 +217,17 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
 - **La fachada:** `invoicesForAccountant(from, to)`: cada factura y nota de crédito emitida del período, con su
   fecha, tipo, número, comprador, neto e IVA por alícuota y total (14 · R16).
 - **Lo que registra:**
-  - **Documento** `sales.invoice` (`documents.register`): `need: 'sales.sell'`, `canRead` = poder ver esa venta
+  - **Documentos** `sales.invoice` y `sales.credit-note` (`documents.register`, dos clases con el mismo `render`;
+    la nota dice su factura): `need: 'sales.sell'`, `canRead` = poder ver esa venta
     (R12.1), `render` solo del `snapshot` (con los datos del negocio, el logo, el teléfono, el comprador, los
     renglones, el IVA, la autorización y el código QR que pide ARCA; la nota de crédito, con su factura, R11.6,
     E170), `linkDays` el ajuste `invoiceLinkDays`. Sin `snapshot` (pendiente o rechazada) no hay documento.
-  - **Tipos de anomalía:** `invoice-not-issued` (con el motivo; `action: 'sales.issue-today'` cuando es por la
+  - **Tipos de anomalía:** `buyer-id-threshold-missing` («Falta el monto para pedir el DNI», abierta mientras
+    `buyerIdThreshold` no tiene valor, con `action` que lleva al ajuste, `need: 'settings.change'`; se cierra
+    sola al cargarlo; «Lo que decidió Carlos», 2); `invoice-not-issued` (con el motivo; `action: 'sales.issue-today'` cuando es por la
     fecha, que pide poder anular esa venta, E318; se cierra sola al emitirse, E144, E348) e
     `invoice-data-unverified` (se cierra sola al emitirse, R10.5).
-  - **Pantalla de Administración** «Factura: CUIT y certificado» (`administration.screens`, `need:
+  - **Panel de Administración** «Factura: CUIT y certificado» (`administration.panels`, `need:
     'settings.change'` para verla, `sales.arca-certificate` para cambiarla).
 - **El puerto que pide:** `InvoiceIssuer` (lo llena el adaptador de ARCA): `lastAuthorized(pos, letter, kind)`,
   `find(pos, letter, kind, number)`, `issue(request)`, `test()`.
@@ -245,7 +253,7 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
 | F1 | `src/shared/sales/invoice.ts`: el contenido, las bonificaciones, el reparto entre tasas, el combo | S1 | E149 a E152 |
 | F2 | Migración `invoices` y `arca_credentials`; el certificado: pedido, carga, prueba, pantalla de Administración | S3, `platform/secrets.ts` | E157, E158 |
 | F3 | La cola y el trabajador (ADR-082) con un `InvoiceIssuer` de mentira: orden, reintento, plazo, rechazo, la consulta del último | F1, F2 | E130, E131, E141 a E145, E148, E159 |
-| F4 | Lo que pide la factura al cobrar: DNI sobre el monto, A con CUIT y padrón, B con CUIT | F3, S5, CL5 | E132 a E137, E299 |
+| F4 | Lo que pide la factura al cobrar: DNI sobre el monto, A con CUIT y padrón, B con CUIT; la anomalía `buyer-id-threshold-missing` | F3, S5, CL5 | E132 a E137, E299; la anomalía se abre sin el monto y se cierra al cargarlo |
 | F5 | Corregir los datos y reintentar; emitir con la fecha de hoy; las dos anomalías | F3 | E145 a E147, E300, E318, E348 |
 | F6 | Notas de crédito y facturas por diferencia | F3, D3 a D6 | E153 a E156 |
 | F7 | La seña y el retiro | F3, Q6 | E301, E302 |
@@ -255,7 +263,7 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
 | F11 | Vista 1.5: la parte de la factura en Cobrar, Mandar la factura, el certificado | F10 | Capturas: E332, E347 |
 | F12 | El adaptador contra respuestas grabadas de homologación (ADR-032, T166) | F3 | La consulta del último ante un corte; los rechazos clasificados; el XML con entidades rechazado |
 
-**La tarea de lo que piden los demás diseños** (T164): El panel del CUIT y el certificado con el paso `reauth`, y el QR de la factura (§ 10).
+**Tarea F13, lo que piden los demás diseños** (entrega: E7; va después de las tareas de arriba que toca): El panel del CUIT y el certificado con el paso `reauth`, y el QR de la factura (§ 10).
 
 ## Lo que decidió Carlos
 

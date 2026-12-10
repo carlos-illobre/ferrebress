@@ -37,7 +37,7 @@ Quién hizo qué) y [ADR-093](../adr/ADR-093-voucher-photo.md) (la foto del comp
 - **La deuda se lleva por comprobante** (R8.1), con una regla parecida a la de la cuenta corriente de un cliente
   (13): cada factura debe su total menos lo que le imputaron los pagos, las notas de crédito y el saldo a
   favor; lo que sobra es saldo a favor y se imputa solo a lo que se deba después, de la más vieja a la más
-  nueva. La regla de imputar está una sola vez, en `src/shared/purchases/allocate.ts` (ADR-091), y la usan
+  nueva. La regla de imputar está una sola vez, en `src/shared/payments/allocate.ts` (ADR-091, la misma de la cuenta de los clientes), y la usan
   el servidor y la aplicación (para mostrar «cómo queda cada factura» antes de confirmar, sin pedir nada).
 - **Lo que mueve stock lo escribe `stock`** dentro de la transacción de la compra (`receive` con lo roto, `unreceive`,
   `closeFaulty`, `reopenFaulty`), con la referencia de la compra
@@ -246,7 +246,7 @@ se nombran sin su grupo: `order` es `purchases.order`, y así.
   llevó» quedó pedido (`notSold.ordered`) y devuelve el texto del pedido, armado por
   `src/shared/purchases/order-text.ts` (nombre del negocio, fecha, código, descripción y cantidad, «2 cajas
   de 12 (24 un.)», sin costos ni clientes; E34, E35, E180). El PDF es la clase de documento
-  `purchase-order`, con el mismo contenido (E37): bajarlo también lo deja «Enviado».
+  `purchases.order`, con el mismo contenido (E37): bajarlo también lo deja «Enviado».
 - **Un pedido enviado** no acepta cambios de renglones (`409 order-sent`, E40); volver a mandarlo es pedir
   el texto o el PDF otra vez, sin cambiar nada.
 - **Cancelar** solo un «Enviado»; **cerrar** solo un «Recibido en parte» (E41 a E43).
@@ -280,8 +280,9 @@ type Receive = {
          & { quantity: number; faulty?: number; enteredAs: 'box' | 'unit'; price?: number; vat?: number;
              sectorId?: string; review?: boolean }[];        // hasta 500
   reading?: { read: number; corrected: number; taxId?: string };   // de la foto (R12.1, R7.4)
-  at?: string; timeUnconfirmed?: boolean;                          // solo sin conexión
 };
+// Sin hora: con conexión, la del servidor; sin conexión, `offline` la pasa a `apply` (ADR-104). `voucher.date`
+// es la fecha del comprobante y nunca mueve la caja: el efectivo pagado cae en la caja a la hora del servidor.
 ```
 
 En una transacción, en este orden:
@@ -320,7 +321,7 @@ Si algo falla, no se movió nada y la aplicación conserva lo cargado con «Rein
 | `GET /api/purchases/suppliers-debt` | Negocio → Proveedores (§ 4.6) | Sesión |
 | `GET /api/purchases/invoices` | La vista «Facturas»: las que deben, por vencimiento (R8.8) | `debt` |
 | `GET /api/purchases/suppliers/:id/account` | Facturas, compras sin factura, pagos y notas, saldo a favor y de dónde sale (pantalla 8) | `debt`; sin él, los datos de contacto |
-| `POST /api/purchases/payments` | `{ id, supplierId, date, cents, method, discount?, note?, invoiceIds? }` (R8.4 a R8.7) | `pay` |
+| `POST /api/purchases/payments` | `{ id, supplierId, date, cents, method, discount?, note?, invoiceIds? }` (R8.4 a R8.7). `date` es la fecha del pago para la cuenta del proveedor; el efectivo cae en la caja a la hora del servidor, nunca en la de `date` | `pay` |
 | `DELETE /api/purchases/payments/:id` | «Deshacer», 5 s, quien lo anotó (E159) | `pay` |
 | `POST /api/purchases/payments/:id/void` | `{ reason }` (R8.11 a R8.13) | `pay` |
 | `POST /api/purchases/credit-notes` | `{ id, supplierId, letter, number, date, net, vat, total, invoiceIds?, faulty?: [{ faultyId, quantity }] }` (R9) | `pay` |
@@ -405,7 +406,8 @@ type ToBuy = { computedAt: string; groups: { supplier: { id: string; name: strin
 | `purchases.total-mismatch` | Una por compra, si la diferencia pasa el tope (E79) | Al corregir y dar el total (E133) o al anular |
 | `purchases.void-zeroed-stock` | Una por producto, con lo que faltó restar, al anular o corregir (E122, E131) | Al contarse el producto o con un «Hay N» (`stock.products-counted`, E123) |
 
-Todas con `see: 'anomalies.review'`, `counts: true`, el grupo «Compras» y el esquema de su resumen
+Las de un renglón o un producto se abren todas juntas, con `anomalies.open(trx, items[])` en una
+sentencia, no una por cosa. Todas con `see: 'anomalies.review'`, `counts: true`, el grupo «Compras» y el esquema de su resumen
 ([anomalies.md](anomalies.md)); las de precio, con lo pagado y el costo tapados sin «Ver costos»
 (`shownWith: 'price-lists.costs'`); la del total, con los importes tapados sin «Ver la deuda con
 proveedores».
@@ -551,6 +553,8 @@ Lo decide [ADR-093](../adr/ADR-093-voucher-photo.md):
 
 ## 11. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Compras»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 Las fija la revisión 3b. Las que propone este diseño:
 
 | Pedido | Consultas | Tiempo en el servidor | Baja |
@@ -563,10 +567,11 @@ Las fija la revisión 3b. Las que propone este diseño:
 
 ## 12. Lo que ofrezco
 
+- **El puerto que llena:** su fuente de `CashSources` (`cashBetween(from, to)` y `pendingRefunds()`, que no
+  tiene ninguno), en el `context.ts` de `business-overview`, como `sales` y `customers`: los pagos en
+  efectivo, con su hora (la del servidor), su anulación y la etiqueta «Bulonera Centro · factura A
+  0003-00012345» ([business-overview-cash.md](business-overview-cash.md), § 11). No va en la fachada.
 - **La fachada** (`index.ts`):
-  - `cashBetween(from, to)` y `pendingRefunds()` (ninguno) para `CashSources` de la caja: los pagos en
-    efectivo, con su hora, su anulación y la etiqueta «Bulonera Centro · factura A 0003-00012345»
-    ([business-overview-cash.md](business-overview-cash.md), § 11);
   - `report(ranges)`: por cada rango, lo comprado por proveedor (las facturas por su fecha, menos sus notas
     de crédito) y los pagos hechos; y a hoy, la deuda, lo que vence en 7 y en 30 días, lo vencido y el saldo
     a favor por proveedor (14 · R15.1);
@@ -581,9 +586,11 @@ Las fija la revisión 3b. Las que propone este diseño:
     (pesos enteros, 0 a 1.000.000, 1.000), `voucherPhotos` (1 a 30, 10), `voucherPdfMb` (1 a 50, 10). El
     porcentaje para revisar es el de `price-lists` (06 · R18.2).
   - **Tipos de anomalía:** § 4.7.
-  - **Uso de la IA:** `ai.uses.register({ id: 'purchases.voucher-photo', name: 'Comprobantes de compra',
-    withoutAi: 'Se carga a mano', need: { all: ['purchases.receive', 'ai.use'] } })`.
-  - **Documentos:** `purchase-order` (`need: 'purchases.order'`); la planilla, con `documents.sheet`.
+  - **Uso de la IA:** un `AiUseDef` en `src/shared/contracts/ai-uses/purchases.ts` ([ADR-050](../adr/ADR-050-ai-settings-and-uses.md)):
+    `{ id: 'purchases.voucher-photo', name: 'Comprobantes de compra', group: 'purchases', withoutAi: 'Se
+    carga a mano', need: { all: ['purchases.receive', 'ai.use'] }, model, maxTokens }`, con el modelo y el
+    tope de lo que contesta que fija la tarea P14 con los 20 comprobantes reales.
+  - **Documentos:** `purchases.order` (`need: 'purchases.order'`); la planilla, con `documents.sheet`.
   - **Comando sin conexión:** `purchases.receive` (§ 7).
   - **Lugares:** las tarjetas de `catalog.product-sheet` y `price-lists.supplier-sheet` (§ 8).
   - **Menú y número:** § 6 y § 8.
@@ -601,7 +608,10 @@ Las fija la revisión 3b. Las que propone este diseño:
   (03 · E75).
 - **Recuenta las facturas vencidas** con `clock.onBusinessDay` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
 - **Sus comandos sin conexión** con `accept`, `reject`, `describe` y `rejectSays`, y su parte de la copia
-  ([offline-b.md](offline-b.md), § 7.2); **sus funciones para una IA conectada** ([mcp.md](mcp.md), § 4.4).
+  ([offline-b.md](offline-b.md), § 7.2); **sus funciones para una IA conectada**
+  ([mcp.md](mcp.md), § 4.4), solo leer: `purchases.debts` (`purchases.debt`: lo que se debe a cada proveedor,
+  con su nombre, sin CUIT ni contacto) y `purchases.pending-orders` (`purchases.order`: los pedidos a
+  proveedores pendientes).
 
 ## 13. Lo que pido a otros módulos
 
@@ -610,7 +620,7 @@ Las fija la revisión 3b. Las que propone este diseño:
   nombre, `setTaxIdIfMissing`, `ownProductIds` y la tarjeta: resuelto en [price-lists-c.md](price-lists-c.md), § 10; el alta es
   `suppliers.create(trx, actor, { name })`.
 - **`stock`:** lo de su § 10: resuelto en [stock.md](stock.md), § 10 y [la arquitectura](../architecture.md), «Las fachadas».
-- **`sales`:** `customerOrders.*`, `notSold.*` y `describeHolders`: resuelto en [sales.md](sales.md), § 10.
+- **`sales`:** `customerOrders.*`, `notSold.*` (quién tiene apartado es el puerto `ReservationHolders`): resuelto en [sales.md](sales.md), § 10.
 - **`audit-log`:** `latest({ module, action, subject })`: resuelto en [audit-log.md](audit-log.md), § 14.8.
 - **`documents`:** una clase sin enlace (`linkDays` opcional): resuelto en [documents.md](documents.md), § 10.
 - **`offline`:** `purchases.receive`, lo que baja y el borrador en la cola: resuelto en [offline-b.md](offline-b.md), § 12.
@@ -623,7 +633,7 @@ Las fija la revisión 3b. Las que propone este diseño:
 |---|---|---|---|
 | P1 | Contratos, permisos, ajustes, tipos de anomalía, grupo de Quién hizo qué | E1a | E03, E175 (catálogo cerrado, con business-overview) |
 | P2 | Migraciones y `pnpm db:types` | P1 | — |
-| P3 | `src/shared/purchases/allocate.ts` (ADR-091) | P1 | E107, E108, E157, E158, E172, E173 (la regla) |
+| P3 | Usar `src/shared/payments/allocate.ts` (ADR-091; la escribe `payments`, P0, en E4) con las facturas por vencimiento | P1 | E107, E108, E157, E158, E172, E173 (la regla) |
 | P4 | `src/shared/purchases/packs.ts` y `order-text.ts` | P1 | E33, E179, E180, E35 |
 | P5 | «Viene de a N» y el plazo de pago: rutas y tarjetas en las fichas | P2, P4 | E104, E105, E116, E57 |
 | P6 | «Para comprar» | P2, P4; `stock`, `sales` | E19 a E28, E147 a E149, E169, E170 |
@@ -638,7 +648,7 @@ Las fija la revisión 3b. Las que propone este diseño:
 | P15 | Negocio → Proveedores, la cuenta del proveedor, «Facturas», la planilla, el número del menú | P11 | E01, E06, E85, E113, E114, E188, E189, E193, E175 |
 | P16 | `CashSources`, `report` y `vatForAccountant` | P11 | E109, E110, E162, E163 (con la caja); 14 · E106, E112, E126, E127, E137 (con business-overview) |
 | P17 | Sin conexión: el comando y lo que baja | P8; `offline` | E135 a E139, E196 |
-| P18 | Aplicación: modelos, máquina de Recibir, textos, atajos, menú | P7 a P15 | E08, E09, E63, E68, E69, E90, E91, E97, E117, E134, E140, E182, E183, E185, E187, E190, E194, E195 |
+| P18 | Aplicación: modelos, máquina de Recibir, textos, atajos, menú; la parte de la foto, con P14 después de E9 | P7 a P13, P15 | E08, E09, E63, E68, E69, E90, E91, E97, E117, E134, E140, E182, E183, E185, E187, E190, E194, E195 |
 | P19 | Vista 1.5, en el celular y en la computadora, claro y oscuro | P18 | Capturas: E188, E189, E191, E192, E182; la acción principal solo en el primer renglón de Para comprar (frame · E60) |
 | P20 | Punta a punta: recibir con la foto sacada con el celular vinculado; recibir sin conexión y mandar al volver | P19 | E90, E135 a E137 |
 
@@ -646,7 +656,7 @@ Los escenarios que piden otro capítulo se prueban con él (rules.md de 11, al f
 P12 y P13 usan `stock` y `sales` de verdad cuando están; mientras no, sus fachadas de mentira con la forma
 pedida en § 13.
 
-**La tarea de lo que piden los demás diseños** (T164): Su `CashSource`; «Para comprar» sin `own` (E168) y sin «Recibido sin producto» por una descripción libre (E324 de 10); escuchar `stock.products-counted`; la foto con `maxSide: 2000`; recontar las vencidas con `clock.onBusinessDay` (§ 12).
+**Tarea P21, lo que piden los demás diseños** (entrega: E9; va después de las tareas de arriba que toca): Su `CashSource`; «Para comprar» sin `own` (E168) y sin «Recibido sin producto» por una descripción libre (E324 de 10); escuchar `stock.products-counted`; la foto con `maxSide: 2000`; recontar las vencidas con `clock.onBusinessDay` (§ 12).
 
 ## Lo que decidió Carlos
 

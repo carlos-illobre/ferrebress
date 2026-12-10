@@ -1388,6 +1388,8 @@ useTopic(live ? 'audit-log.new' : undefined, { onEvent: () => notice() });
 
 ## 18. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «El marco, el arranque y los atajos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 ### 18.1. Bytes
 
 Medidos en el cable: con TCP y TLS cada paquete suma unos 60 a 90 bytes, y una conexión segura nueva
@@ -1700,7 +1702,9 @@ del núcleo.
 **Lo que me piden los demás diseños** (juntado en la 3d, T164):
 
 - **El mensaje `offline.enqueue` por `peer`**, que lleva el comando de la computadora al celular con la
-  opción (R7.9, E53, E88).
+  opción (R7.9, E53, E88). El celular no firma lo que no valida como lo suyo (el `kind` de su registro, el
+  esquema, el tamaño, su ventana, sus permisos y que la persona de la computadora sea la suya), y `doneOn`
+  va dentro de lo firmado ([offline-b.md](offline-b.md), § 6).
 - **La foto desde la hoja de «Avisar»** con `platform/photo-request/`, como el catálogo (`tickets`).
 - **`enabled()` del espejo** quedó en [la arquitectura](../architecture.md), «Las conexiones» como dice § 23.2.
 
@@ -1719,5 +1723,5 @@ del núcleo.
 17. **El comprobante de 2.000 px** lo prueba G6 en su pantalla (03 · E75); el lector de corrido y la foto de
     5 MB por el servidor (03 · E68, E61), los diseños del catálogo.
 
-**La tarea de lo que piden los demás diseños** (T164): El mensaje `offline.enqueue` por `peer` y la foto desde «Avisar» (§ 23.7).
+**Tarea 18, lo que piden los demás diseños** (entrega: 15 b; va después de las tareas de arriba que toca): El mensaje `offline.enqueue` por `peer` y la foto desde «Avisar» (§ 23.7).
 

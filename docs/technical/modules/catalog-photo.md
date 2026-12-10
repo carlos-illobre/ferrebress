@@ -92,7 +92,7 @@ Las formas y los errores, en `src/shared/contracts/catalog.ts`.
 |---|---|---|
 | `POST /api/catalog/products/:id/photo?before=<huella o none>&type=jpeg\|png\|webp` | Nueva. El cuerpo es la imagen, cruda (`application/octet-stream`, el camino de subida de `http.ts`). `type` es lo que dice ser el archivo (`File.type`): la aplicación no manda otra cosa (R8.4). Con «Cambiar los datos de un producto» (R8.2). **Antes de leer el cuerpo:** el permiso, el límite (20 por minuto por persona) y una sola subida a la vez por persona (`429`); el producto existe (`404`) y su foto es `before` (`409 product-changed` con la de ahora, sin gastar la subida); el proceso no está lleno (`503 photos-busy`); quedan 2 GB libres en el disco (`507 photos-no-space`); quien la sube no hizo caer el proceso 3 veces en los últimos 10 minutos (`429 too-many-attempts`, por 10 minutos); `Content-Length` no pasa el tope de 06 · R12.1 (`413 file-too-large` con `maxMb`, el mismo código que las listas). **Después:** recibe al temporal cortando en el tope, sin datos por 30 s o pasados 180 s en total; mira los primeros 16 bytes; lo achica; guarda; hace el cambio con `before` | 10: el producto con su foto y la fila de la foto, antes; abrir, el cambio con su foto (5) y confirmar |
 | `POST /api/catalog/products/:id/photo/choose` | Nueva. `{ before: huella \| null, value: huella \| null }`: `null` es «Quitar la foto»; una huella, «Deshacer» hacia la de antes. La huella tiene que ser la de una grande que esté en `product_photos` (`400 photo-gone`), nunca la de una miniatura. Mismo permiso y mismas respuestas | 7: ver la foto, abrir, el cambio con su foto y confirmar |
-| `GET /api/catalog/photos/:sha` | Nueva. La grande o la miniatura por su huella (64 letras hexadecimales; otra cosa, `404`). **Sin consultar la base:** en el almacén de las fotos solo hay WebP armadas por el servidor, así que se sirve lo que esté; se mira que el archivo exista antes de contestar, y `404` si no. Pide la sesión (R8.6) y su límite (1.000 por minuto por persona). `image/webp`, `Content-Disposition: inline`, `Cross-Origin-Resource-Policy: same-origin`; `nosniff`, `default-src 'none'` y `no-store` ya los pone la plataforma en `/api` | Ninguna |
+| `GET /api/catalog/photos/:sha` | Nueva. La grande o la miniatura por su huella (64 letras hexadecimales; otra cosa, `404`). **Sin consultar la base:** en el almacén de las fotos solo hay WebP armadas por el servidor, así que se sirve lo que esté; se mira que el archivo exista antes de contestar, y `404` si no. Pide la sesión (R8.6) y su límite (1.000 por minuto por persona). `image/webp`, `Content-Disposition: inline`, `Cross-Origin-Resource-Policy: same-origin`; `nosniff` y `default-src 'none'` los pone la plataforma en `/api`; **esta ruta cambia el `no-store` por `Cache-Control: private, max-age=31536000, immutable`**: la foto se nombra por su huella y nunca cambia, sigue pidiendo la sesión para bajarla y lo guardado es de ese navegador (lo confirmó la revisión de seguridad: una foto de un producto no es un dato personal ni un importe) | Ninguna |
 | `GET /api/catalog/products/:id` | La ficha suma `photo: { sha, thumb, width, height } \| null` | Ninguna más: una subconsulta en la misma |
 | `GET /api/catalog/products` | Cada renglón suma `photo` (lo mismo). La página suma `noPhoto`, cuántos sin foto de todo el catálogo o de la marca (R8.7, como `noPrice`), y acepta `noPhoto=1`, que se combina con `brand` y con `show=noPrice` o `show=discontinued`. Con «Dados de baja», `discontinuedNoPhoto` | Ninguna más: con «Dados de baja», la cuenta sin foto va en la misma consulta que cuenta cuántos hay |
 
@@ -200,7 +200,7 @@ Administración borra las filas de los dos que hubo.
 
 ### Las fotos en memoria, `platform/images/`
 
-`useImage(path)` pide la imagen con `fetchFile` (`platform/server/download.ts`, que ya pide un archivo
+`useImage(path)` pide la imagen con `fetchFile` con el `cache` normal del navegador, así usa lo guardado entre sesiones y sin conexión (`platform/server/download.ts`, que ya pide un archivo
 con las cabeceras de la aplicación: un `<img>` no las manda), la convierte en una dirección `blob:` y la
 guarda en un mapa en memoria, con su tope (400 miniaturas y 20 grandes; al pasarse, suelta la más
 vieja y la revoca). Devuelve `{ url } | 'loading' | 'failed'`. Una que falló no se guarda: se vuelve a
@@ -323,6 +323,8 @@ Ctrl + V no es un atajo: es el `paste` del navegador, que llega igual con el cur
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Catálogo»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 Se miden con `pnpm perf`.
 
 - **Achicar una foto de 12 MP:** menos de 1 s en la máquina del servidor. Medido acá
@@ -330,7 +332,10 @@ Se miden con `pnpm perf`.
   máximo. La peor PNG permitida, menos de 5 s y dentro del tope de memoria del proceso (400 MB): la
   PNG de 16 bits RGBA de 7.071 × 7.071 (50 MP), 1.895 ms y 247 MB. Entra: no hace falta bajar
   `limitInputPixels`.
-- **Subir:** una foto de celular de 3 a 6 MB, por el Wi-Fi del local, de 1 a 3 s, con su avance.
+- **Subir:** la foto se achica en el dispositivo a 1.600 px con `platform/images/shrink.ts` antes de subirla,
+  como en `tickets` y `purchases` (unos 400 KB en lugar de 3 a 6 MB): menos de 1 s por el Wi-Fi del local,
+  con su avance; el servidor sigue controlando el tipo y armando sus WebP. Lo mismo la foto pedida al
+  celular ([catalog-photo-request.md](catalog-photo-request.md)).
 - **La lista:** la página no suma consultas (la foto va en la misma); cada miniatura, un pedido
   sin consultas, de 6 a 9 KB; una página de 50, unos 400 KB la primera vez y nada al volver a verla.
 - **La ficha:** una imagen de 60 KB como mucho, pedida cuando la ficha se queda quieta 150 ms, como el

@@ -51,5 +51,6 @@ Para el código: al azar (como hoy), un número del servidor, o una huella del e
   cada pantalla con datos privados, y la revisión de seguridad de cada entrega lo mira.
 - El código ya no se puede usar para saber cuándo pasó; para eso está la hora, que «Algo salió mal» ya
   muestra.
-- `html-to-image` queda como dependencia de la aplicación, bajo `pnpm audit`; su peso solo se baja al
+- `html-to-image` (ese nombre exacto, no `html-to-base64-image` ni otro parecido, que se publicó con código
+  malicioso) queda como dependencia de la aplicación, con la versión fija, bajo `pnpm audit`; su peso solo se baja al
   avisar.

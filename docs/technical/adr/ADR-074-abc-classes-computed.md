@@ -23,7 +23,8 @@ de los dos y los lee por su fachada (ADR-028).
 
 - **`stock-counts` guarda en memoria las letras** de todos los productos con la clave «día del negocio
   y versión de los ajustes de los conteos». La primera lectura del día (o después de un cambio de
-  ajustes) las calcula: `sales.unitsSold(ids, desde)` (una consulta agrupada) y `catalog.costOf(ids)`,
+  ajustes) las calcula: `sales.unitsSold(desde)` sin ids (solo los vendidos, unos miles, en una consulta agrupada) y
+  `catalog.costOf` solo de esos (los ids como un `uuid[]`),
   y `rules/classes.ts` (puro) ordena por costo × unidades, corta en los porcentajes y marca C a los que
   no tienen ventas o costo (R7.1, E61, E62). Mientras se calcula, las lecturas esperan la misma
   promesa: no se calcula dos veces.

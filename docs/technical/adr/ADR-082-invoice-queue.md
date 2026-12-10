@@ -32,6 +32,10 @@ servidor (ADR-001).
 - **Reintento** cada vez más espaciado (1, 2, 5, 15 minutos, después cada hora). Pasado el plazo del ajuste
   desde el primer intento, la anomalía «Factura sin emitir»; un rechazo que reintentar no arregla (los datos,
   la fecha) sale de la cola como `rejected` con su anomalía enseguida, y las siguientes siguen.
+- **Una que nunca sale no frena todas:** si una factura falla 5 veces seguidas sin respuesta clasificada
+  mientras la consulta del último autorizado anda (ARCA contesta, pero no a esa), pasa a `rejected` con
+  «Factura sin emitir» y las siguientes salen. Si la consulta tampoco anda, ARCA está caída y la cola espera
+  en orden.
 - **Lo emitido guarda su foto** (`snapshot`) y el PDF se arma solo de ahí (ADR-029).
 
 ## Consecuencias

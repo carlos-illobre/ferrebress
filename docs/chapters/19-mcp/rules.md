@@ -9,6 +9,13 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/11-mcp
 
 ## 3. Conectar y las conexiones
 
+- **R3.2** **La pantalla de autorizar muestra arriba y bien grande el dominio al que vuelve la IA**
+  («claude.ai»), además de lo que dice Zócalo 11 · R3.2 (se lee así en Ferrebress). **Solo se aceptan
+  IA que vuelven a un dominio de la lista** que fija quien tiene «Cambiar los ajustes», en
+  Administración → IA conectadas; de arranque trae los de Claude. Una IA que vuelve a otro dominio no
+  llega a la pantalla de autorizar: dice que ese dominio no está permitido y a quién pedírselo.
+- **R3.3** **Como mucho 5 IA conectadas por persona** (Zócalo 11 · R3.3 se lee así en Ferrebress).
+  Con 5 vigentes, autorizar otra dice que corte una antes, en Configuración → Lo tuyo.
 - **R3.6** **Más → Administración → IA conectadas la ve quien tiene «Conectar una IA» o «Cambiar los
   ajustes»** (Zócalo 11 · R3.6 y E10 se leen así en Ferrebress); cortar una conexión y el interruptor,
   solo quien tiene «Cambiar los ajustes». Sin ninguno de los dos, la opción no aparece.
@@ -84,3 +91,11 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/11-mcp
   teléfono, el CUIT, la nota ni el contacto del vendedor.
 - **E32** **Dado** el local sin internet, **cuando** la IA de la persona pide algo desde su celular con
   datos, **entonces** el servidor contesta como siempre.
+- **E39** **Dado** una IA que pide conectarse y vuelve a «claude.ai», **cuando** la persona llega a la
+  pantalla de autorizar, **entonces** ve «claude.ai» arriba y bien grande, antes de «Autorizar» (R3.2).
+- **E40** **Dado** la lista de dominios con solo los de Claude, **cuando** alguien arma un pedido de
+  conexión que vuelve a «conector.example», **entonces** la persona no llega a autorizar: ve que ese
+  dominio no está permitido y que lo puede sumar quien tiene «Cambiar los ajustes» (R3.2).
+- **E41** **Dado** una persona con 5 IA conectadas vigentes, **cuando** autoriza una sexta,
+  **entonces** no se conecta y le dice que corte una antes (R3.3).
+

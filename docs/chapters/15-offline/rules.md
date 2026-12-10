@@ -38,6 +38,10 @@ conexión ya se cobró y la mercadería ya salió.
   (10); crear sectores y empezar o cerrar un conteo (16); lo demás que cada capítulo dice que
   necesita conexión (10 · R8.6; 11 · R11.4; 13 · R11.5; 14 · R3.7; 16 · R8.2); y todo lo de los
   capítulos que no están en R4.1. Sin conexión se ve gris, con lo último que se vio (Zócalo 00 · R4.4).
+- **R4.3** **El tope de horas también lo controla el servidor** (Zócalo 08 · R4.3 se lee así en
+  Ferrebress): lo que llega hecho después de cumplidas las horas que fija Administración desde el
+  último contacto de esa sesión con el servidor no se aplica solo: va a «Hecho sin conexión» con el
+  motivo «Pasado el tope de horas» (R8.2), aunque el dispositivo lo haya dejado hacer.
 - **R4.4** **Pasado el tope,** una venta sin cobrar queda en la pantalla, sin perderse.
 - **R4.6** **Sin conexión se ve lo último que el dispositivo conoció,** con su hora: el stock (09),
   el saldo de un cliente (13), las ventas del día y la caja de los demás (R10.2).
@@ -94,7 +98,12 @@ conexión ya se cobró y la mercadería ya salió.
   después del cierre de su caja: cuenta en esa caja y el cierre queda marcado «con ventas que
   llegaron después», que es el nombre de la marca también para cobros y movimientos (14). Lo que pasa
   se aplica con los precios que puso quien vendió.
-- **R8.2** **Lo que el servidor rechaza,** por ejemplo, 11 · R11.3.
+- **R8.2** **Lo que el servidor rechaza,** por ejemplo, 11 · R11.3. **Además de lo que dice Zócalo
+  08 · R8.2, no pasa** (se lee así en Ferrebress) y va a «Hecho sin conexión», con su motivo a la vista:
+  - lo hecho con una sesión que se cortó con «Cortar sesiones y huellas» (Zócalo 02 · R5.3, R5.4 y
+    R5.7), con el motivo «Sesión cortada»: el servidor no puede saber si lo hizo la persona o quien
+    se quedó con el dispositivo. Una sesión cerrada con «Salir» o que venció no cuenta;
+  - lo hecho después del tope de horas (R4.3), con el motivo «Pasado el tope de horas».
 - **R8.3** **Dos ventas del mismo producto** pasan las dos; si el stock no alcanza, vale la regla de
   siempre (09: queda en 0 y va a «no inventariado»). **Dos correcciones de lo mismo** (Zócalo 08 ·
   R8.3 se lee así en Ferrebress): se aplica la que llega primero al servidor, aunque se haya hecho
@@ -235,3 +244,12 @@ conexión ya se cobró y la mercadería ya salió.
 - **E88** **Dado** el celular con la opción prendida y la computadora sin ella, vinculados y sin
   internet, con la conexión directa, **cuando** se cobra una venta en la computadora, **entonces**
   queda guardada una sola vez, en el celular, y sale por el celular al volver la conexión.
+- **E103** **Dado** un Vendedor con «Trabajar sin conexión» prendido en el celular, **cuando** un
+  Administrador le corta las sesiones con «Cerrar todas» mientras el celular sigue sin conexión, se
+  cobra una venta en ese celular y después vuelve la conexión, **entonces** la venta no se aplica: queda
+  en «Hecho sin conexión» con el motivo «Sesión cortada», y el Vendedor ve el aviso de que quedó para
+  revisar (R8.2, R10.4).
+- **E104** **Dado** el tope de 24 horas y un celular cuyo último contacto con el servidor fue hace 30
+  horas, **cuando** llega una venta hecha sin conexión 26 horas después de ese contacto, **entonces**
+  no se aplica sola: queda en «Hecho sin conexión» con el motivo «Pasado el tope de horas» (R4.3,
+  R8.2).

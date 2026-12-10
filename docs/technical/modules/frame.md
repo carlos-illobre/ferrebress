@@ -67,7 +67,8 @@ Ninguna ruta nueva. El marco usa:
 - **`/api/start`**, como hoy: la persona (sus roles y sus permisos ya cerrados, ADR-027), la versión y
   el ambiente.
 - **La cabecera `X-Ferrebress`:** `p=` (la huella de los permisos, diseño de 02, § 20) y un campo por
-  número del menú (§ 5), que suma el módulo dueño de cada número.
+  número del menú (§ 5), que suma el módulo dueño de cada número, siempre en el mismo orden; la hora va
+  aparte, en `X-Ferrebress-Time` (ADR-033).
 
 ## 4. Eventos
 
@@ -361,6 +362,8 @@ Lo que un módulo pone en la pantalla de otro (ADR-026; arquitectura, «Los luga
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «El marco, el arranque y los atajos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - **Cero pedidos propios** del marco: los números y la luz viajan en las respuestas que ya existen.
 - **El arranque** (marco, entrada, kit y las hojas de las paletas) bajo el tope de `pnpm boot`
   (256 KB comprimido); las pantallas de cada pestaña se bajan al abrirlas.
@@ -451,5 +454,5 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
     personas (una con todo y una con solo Vendedor): las partes, la pestaña fija, «Más» de la tira y
     «Sin permiso» por la dirección. Se le justifica a Carlos antes de escribirla (CLAUDE.md).
 
-**La tarea de lo que piden los demás diseños** (T164): `MenuTab` con sus campos, `need: 'session'`, las letras `k` y `w`, `amount.ts`, el aviso de «Sin conexión» en cada paso, `ui/progress-wait/`, `frame.pinned-dialogs`, la luz con `useOfflineStatus` y los avisos de `tickets`, «Avisar» y «Algo salió mal» (§ 10). Pruebas: E148 de Zócalo 00; el arranque falla con una letra repetida.
+**Tarea 13, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `MenuTab` con sus campos, `need: 'session'`, las letras `k` y `w`, `amount.ts`, el aviso de «Sin conexión» en cada paso, `ui/progress-wait/`, `frame.pinned-dialogs`, la luz con `useOfflineStatus` y los avisos de `tickets`, «Avisar» y «Algo salió mal» (§ 10). Pruebas: E148 de Zócalo 00; el arranque falla con una letra repetida.
 

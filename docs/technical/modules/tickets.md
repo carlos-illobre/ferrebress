@@ -317,6 +317,8 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Lo de Administración y lo genérico»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - `POST /api/tickets`: 3 sentencias (la secuencia, el aviso con sus fotos y su entrada) y la auditoría;
   menos de 30 ms sin contar las imágenes.
 - Subir una imagen: la de `images` (unos 200 ms por una foto de 1.600 px) y 2 sentencias.
@@ -338,14 +340,14 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
 - **El grupo «Mejoras y errores»** de Quién hizo qué.
 
 **Lo que me piden los demás diseños** (juntado en la 3d, T164):
-- **La clave de lo guardado** es `secrets.derive('tickets.pending', userId)` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md), [ADR-052](../adr/ADR-052-pending-reports-encrypted-per-person.md)).
+- **La clave de lo guardado** es `secrets.derive('tickets.pending:v1', userId)` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md), [ADR-052](../adr/ADR-052-pending-reports-encrypted-per-person.md)).
 - **Alt + Mayús + A** vale con el `need` de «Avisar» (`'session'`).
 
 ## 11. Lo que pido a otros módulos
 
 - **A `users`:** `tickets.handle` y «Salir» que avisa antes: resuelto en [users.md](users.md), § 25.9.
 - **A `sign-in`:** `pendingKey` en `/api/start` y al entrar: resuelto en [sign-in.md](sign-in.md), § 18.4.
-- **A la base:** la clave por persona: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) como `secrets.derive('tickets.pending',
+- **A la base:** la clave por persona: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) como `secrets.derive('tickets.pending:v1',
   userId)`.
 - **A `frame`:** «Avisar», Mejoras y errores en Más, la luz y «Algo salió mal»: resuelto en [frame.md](frame.md), § 10.
 - **A `offline`:** `tickets.send` y `sendPending()`: resuelto en [offline-b.md](offline-b.md), § 12.
@@ -382,5 +384,5 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
 7. **La documentación:** `mobile-data.md` (lo guardado sin mandar), la arquitectura donde nombra `tickets`,
    el manual cuando Carlos lo pida. Depende de 3.
 
-**La tarea de lo que piden los demás diseños** (T164): La clave con `secrets.derive('tickets.pending', userId)` (§ 10).
+**Tarea 8, lo que piden los demás diseños** (entrega: E3; va después de las tareas de arriba que toca): La clave con `secrets.derive('tickets.pending:v1', userId)` (§ 10).
 

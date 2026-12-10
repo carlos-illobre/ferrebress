@@ -371,6 +371,8 @@ ferreterías, solo «este lado» y «el otro». Arranca con la aplicación, una 
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Catálogo»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - **De la cámara a la ficha, menos de 1 s** en un celular de gama media: un cuadro cada 250 ms; la
   búsqueda por código entero sale del índice en menos de 5 ms; la ficha, la de siempre.
 - **ZXing se baja solo donde falta `BarcodeDetector`** (iPhone, algunos navegadores), al abrir la

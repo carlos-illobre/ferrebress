@@ -169,6 +169,8 @@ de 06); no es una opción de Más (E82).
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Lo de Administración y lo genérico»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - `GET /api/anomalies`: 1 consulta y menos de 20 ms con 10.000 anomalías en la tabla; unos 6 KB sin
   comprimir por página de 30.
 - `POST` de revisar o volver a abrir: 1 sentencia (`update … where id = $1 and version = $2 and status =
@@ -182,8 +184,10 @@ de 06); no es una opción de Más (E82).
 ## 10. Lo que ofrezco
 
 - **La fachada** (`index.ts`), para los que vienen después en el orden:
-  - `open(trx, { kind, subject, summary })`: abre una, o pone al día la que ya hay de esa cosa sin cerrar
-    y la vuelve a abrir si estaba revisada (como hoy). Valida `kind` contra el registro y `summary` con su
+  - `open(trx, items)`, con una o una lista de `{ kind, subject, summary }`: abre cada una, o pone al día la
+    que ya hay de esa cosa sin cerrar y la vuelve a abrir si estaba revisada (como hoy), todas en una
+    sentencia (`insert … select from unnest … on conflict`); quien abre una por renglón (`purchases`) pasa la
+    lista entera. Valida `kind` contra el registro y `summary` con su
     `schema`. Devuelve el `AfterCommit` que cuenta de nuevo.
   - `close(trx, subject, kind?)`: cierra las de esa cosa (E50).
   - `closeKind(trx, kind)`: **nueva**, cierra todas las de un tipo (las del tope de la IA al empezar el
@@ -203,7 +207,10 @@ de 06); no es una opción de Más (E82).
 - **`open(trx, { kind, subject, summary }, { overReviewed?, reviewed? })`:** `overReviewed: 'reopen'` (el
   de siempre) vuelve a abrir la revisada; `'new'` abre otra (`stock`, E74). `reviewed: true` la abre ya
   revisada (`offline.impossible-time`, R7.6).
-- **`AnomalyTypeDef`** con `group`, `schema`, `shownWith`, `decided` y `action: { id, need? }`: la acción
+- **`AnomalyTypeDef`** con `group`, `schema`, `shownWith`, `privateFields` (los campos de `summary` con
+  datos personales: teléfono, CUIT, DNI; la función para una IA arma el texto sin ellos con `hideFields`, y
+  una prueba arma cada tipo con un teléfono y un CUIT de prueba y mira que no salgan), `decided` y
+  `action: { id, need? }`: la acción
   puede pedir un permiso distinto del de verla (`sales`, «Emitir con la fecha de hoy», E318); `stock` pone
   `stock.adjust` ([la arquitectura](../architecture.md), «Los registros»).
 - **`hideFields`** es la pieza común de `src/shared/visibility/hide.ts` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
@@ -249,5 +256,5 @@ de 06); no es una opción de Más (E82).
 6. **La documentación:** el diseño de 08 deja de describir el módulo y remite a este; `mobile-data.md` no
    cambia (nada baja al celular). Depende de 2.
 
-**La tarea de lo que piden los demás diseños** (T164): `current`, `open` con `overReviewed` y `reviewed`, `action.need` y la función `anomalies.open` (§ 10). Pruebas: E74 de 09 (una nueva sobre la revisada) y R7.6 de 15 (abierta ya revisada).
+**Tarea 7, lo que piden los demás diseños** (entrega: E2 (la función para una IA, con 19); va después de las tareas de arriba que toca): `current`, `open` con `overReviewed` y `reviewed`, `action.need` y la función `anomalies.open` (§ 10). Pruebas: E74 de 09 (una nueva sobre la revisada) y R7.6 de 15 (abierta ya revisada).
 

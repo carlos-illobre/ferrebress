@@ -41,7 +41,7 @@ sin conexión, con su marca); los porcentajes, en centésimos de punto (`integer
 |---|---|---|
 | `id` | `uuid` PK | UUID v7. El alta rápida lo genera el dispositivo (anda sin conexión, R11.4); el alta completa, el servidor |
 | `name` | `text` | Lo único obligatorio (R2.1), hasta 120 caracteres |
-| `name_key` | `text` | El nombre sin acentos, mayúsculas ni espacios de más (`src/shared/text/search-key.ts`): los repetidos (R2.2) y el orden de la lista |
+| `name_key` | `text` | El nombre sin acentos, mayúsculas ni espacios de más (`searchKey` de `src/shared/search/`, la misma de los sectores y de `sales`): los repetidos (R2.2) y el orden de la lista |
 | `phone`, `phone_key` | `text`, `null` | Como se tipeó y solo sus dígitos: «11 5555-1234» y «1155551234» son el mismo (E13) |
 | `tax_id_kind`, `tax_id` | enum `dni`/`cuit`, `text`, `null` | El DNI o el CUIT, solo dígitos; el CUIT con su dígito verificador (R2.4) |
 | `vat_condition` | enum, `null` | Condición frente al IVA: `registered` (responsable inscripto), `monotax`, `exempt`, `final` |
@@ -83,7 +83,8 @@ Cada cosa que cambia lo que el cliente debe o tiene a favor ([ADR-081](../adr/AD
 | `side` | enum | `debit` (sube la deuda o consume saldo a favor) o `credit` (baja la deuda o deja saldo) |
 | `kind` | enum | Débito: `sale` (venta en cuenta corriente), `opening-debt`, `credit-use` (saldo a favor usado como medio de pago), `credit-refund` (saldo devuelto en efectivo). Crédito: `account-payment`, `sale-reduction` (lo que una corrección, un cambio, una devolución o una anulación le baja a una venta en cuenta corriente), `store-credit` (lo que una devolución, un cambio, la seña de un pedido cancelado o la anulación de lo pagado con saldo le deja a favor) |
 | `cents` | `bigint` | Mayor que cero; el sentido lo da `side` |
-| `ref` | `text`, `null` | Lo que lo causó, opaco: `sales:sale:<id>`, `sales:change:<id>`, `sales:customer-order:<id>`, `customers:account-payment:<id>` |
+| `ref` | `text`, `null` | Lo que lo causó, opaco: `sales:sale:<id>`, `sales:change:<id>`, `sales:exchange-without-sale:<id>`, `sales:customer-order:<id>`, `customers:account-payment:<id>` |
+| `without_sale` | `boolean`, `false` | El saldo a favor salió de un cambio sin la venta (10 · R16.4): devolverlo en efectivo abre una anomalía (13 · R8.4) |
 | `sale_id` | `uuid`, `null` | La venta de un `sale` o de un `sale-reduction`: la reducción se aplica primero a su venta |
 | `dated_on` | `date` | El día para el atraso: el de la venta o el que se le puso a la deuda anterior (R5.5, R6.3) |
 | `at`, `recorded_at`, `time_unconfirmed` | | Cuándo pasó y cuándo lo confirmó el servidor (ADR-007); la antigüedad de la deuda anterior cuenta desde `at` (R5.7, R6.3) |
@@ -165,11 +166,11 @@ hizo qué (R1.5). `sesión` es solo la sesión: lo que ve cualquiera (R1.3).
 | `POST /api/customers/:id/account` | `{ onAccount?, creditLimit?, discount? }` (R4.1, R5.1, R5.2, R5.9) | `customers.manage` | 3 |
 | `POST /api/customers/:id/opening-debts` | `{ id, cents, datedOn }` (R6.1, R6.3) | `customers.manage` | 4 |
 | `POST /api/customers/opening-debts/:id/void` | `{ reason, preview? }`: con `preview`, cuánto pasa a otras ventas y cuánto queda a favor (R6.4) | `customers.manage` | 5 |
-| `POST /api/customers/:id/account-payments` | `{ id, parts, cents, saleIds?, at?, timeUnconfirmed? }`: el pago (R7.1 a R7.6); también comando sin conexión | `customers.collect` | 6 |
+| `POST /api/customers/:id/account-payments` | `{ id, parts, cents, saleIds? }`: el pago (R7.1 a R7.6), sin hora (la del servidor; sin conexión la pasa `offline` a `apply`, ADR-104; `at` en el cuerpo da `400`); también comando sin conexión | `customers.collect` | 6 |
 | `POST /api/customers/account-payments/:id/undo` | Dentro de los 10 s, solo quien lo cobró (R7.8) | `customers.collect` | 5 |
 | `POST /api/customers/account-payments/:id/void` | `{ reason }` (R7.8, R7.9, R7.11) | `customers.collect` | 6 + 1 del puerto |
 | `POST /api/customers/account-payment-parts/:id/refund-done` | El tilde de «hecho» (R7.9) | `customers.collect` | 2 |
-| `POST /api/customers/:id/credit-refunds` | `{ id, cents }`: devolver saldo a favor en efectivo; «Deshacer» por la ruta de `undo` de pagos (R8.4) | `customers.refund-credit` | 5 |
+| `POST /api/customers/:id/credit-refunds` | `{ id, cents }`: devolver saldo a favor en efectivo; «Deshacer» por la ruta de `undo` de pagos (R8.4). Si lo devuelto toca saldo con `without_sale` (lo libre se gasta primero de lo más viejo, con `allocate`), abre «Saldo de un cambio sin la venta devuelto» ya revisada, con el cambio y quién lo aceptó (13 · R8.4, R12.2, E122) | `customers.refund-credit` | 5 |
 | `POST /api/customers/:id/merge-preview` | `{ otherId }`: qué pasa, qué datos se completan, cómo quedan deuda y saldo (R10.1, R10.2) | `customers.manage` | 4 + 1 del puerto |
 | `POST /api/customers/merge` | `{ keptId, otherId }` | `customers.manage` | 8 + el evento |
 | `POST /api/customers/:id/deactivate`, `/reactivate`, `/erase` | Dar de baja (con el aviso de deuda o saldo), reactivar, borrar los datos (R10.3 a R10.8) | `customers.manage` | 3 |
@@ -204,7 +205,7 @@ elegidas y después a lo más viejo (R7.4), deja libre lo que sobra (saldo a fav
 | Evento | Cuándo | Para qué |
 |---|---|---|
 | `customers.customers-merged { keptId, mergedIds }` | Al unir (R10.1) | `sales` pasa sus ventas, presupuestos y pedidos al que queda |
-| `customers.customer-erased { id }` | Al borrar los datos (R10.6) | `sales` borra el nombre y el teléfono tipeados en sus presupuestos y pedidos de ese cliente |
+| `customers.customer-erased { id }` | Al borrar los datos (R10.6) | `sales` borra el nombre y el teléfono tipeados en sus presupuestos y pedidos de ese cliente y vacía `buyer` de sus ventas sin factura emitida |
 | `customers.offline-cash-applied { at }` | Al aplicar un pago hecho sin conexión | La caja marca el cierre de esa hora (diseño de la [caja](business-overview-cash.md), § 11; 14 · R7.7, E109) |
 
 **Quién hizo qué** (`src/shared/audit-log/customers.ts`, grupo «Clientes»; los importes con `shownWith:
@@ -244,7 +245,7 @@ En un dispositivo con «Trabajar sin conexión» (15), lo que define la etapa b 
   | Comando | Regla al llegar | Si no pasa |
   |---|---|---|
   | `customers.quick-add` | La de la ruta. Con un teléfono que ya tenía otro cliente, se guarda igual y abre «Posible cliente duplicado» (R11.4, E83) | Quien nunca tuvo «Vender» |
-  | `customers.collect` | La de la ruta, con la hora estimada (R11.2). Si supera la deuda que hay al llegar, lo que sobra queda a favor (R11.3, E82). Publica `customers.offline-cash-applied` | Quien nunca tuvo «Cobrar cuentas corrientes», o un cliente borrado: va a «Hecho sin conexión»; rechazado, la deuda no baja y el dinero queda como diferencia de caja (R11.6, E119): no se aplica nada y no se manda el recibo |
+  | `customers.collect-payment` (el comando; el permiso es `customers.collect`) | La de la ruta, con la hora estimada (R11.2). Si supera la deuda que hay al llegar, lo que sobra queda a favor (R11.3, E82). Publica `customers.offline-cash-applied` | Quien nunca tuvo «Cobrar cuentas corrientes», o un cliente borrado: va a «Hecho sin conexión»; rechazado, la deuda no baja y el dinero queda como diferencia de caja (R11.6, E119): no se aplica nada y no se manda el recibo |
 
   Un comando que nombra a un cliente unido mientras tanto se aplica al que quedó (`merges`).
 - **Necesitan conexión** las demás rutas (R11.5, E85): la aplicación las muestra grises.
@@ -289,19 +290,24 @@ App: `src/app/modules/customers/`. Vista: `views/v15/customers/`.
   capturas de un aviso los tapan, con el saldo (`data-private` de la vista, 00 · R9.4); la copia sin conexión
   deja pasar solo nombre, teléfono y CUIT de la lista (más los números de la cuenta, que no son de la lista);
   una IA conectada recibe solo el nombre. Borrar a pedido (R10.6) vacía la fila y publica
-  `customer-erased`, para que `sales` borre lo tipeado en sus presupuestos y pedidos; las facturas emitidas no
+  `customer-erased`, para que `sales` borre lo tipeado en sus presupuestos y pedidos y el `buyer` de sus ventas
+  sin factura emitida (con su prueba en CL10); las facturas emitidas no
   cambian (son documentos fiscales). Ver «Lo que decidió Carlos», 4.
 - **Lo que entra de afuera:** todo por el contrato (zod): textos con largo máximo, el CUIT con su dígito
   verificador, el teléfono con `platform/whatsapp.ts` (`phoneOf`), importes enteros acotados, UUID v7 por
   `platform/ids.ts`. **Lo que trae el padrón se valida como lo tipeado** (largo, caracteres) antes de
   guardarlo (ADR-032).
 - **El padrón no es un buscador de personas:** `POST /tax-registry` tiene el tope por persona y por día del
-  adaptador y cada consulta queda en Quién hizo qué con quién y qué CUIT (ADR-032).
+  adaptador y cada consulta queda en Quién hizo qué con quién y, en lugar del CUIT (que lleva el DNI adentro, 13 ·
+  R12.3), el cliente que resultó (su `id`) o, si no se creó, la huella del CUIT con una sal del servidor
+  (`derive('customers.tax-id-log:v1')`) (ADR-032).
 - **Repetir y la carrera:** el `id` del dispositivo hace idempotente el pago y el alta rápida; la fila de
   `balances` trabada serializa todo lo de un cliente (E58).
 - **Secretos:** ninguno propio.
 
 ## 9. Metas de performance
+
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Clientes»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
 
 Las fija la revisión de performance (3b). Las que propone este diseño, con 10.000 clientes y 200.000
 movimientos:
@@ -309,7 +315,7 @@ movimientos:
 | Pedido | Consultas | Tiempo en el servidor | Baja |
 |---|---|---|---|
 | La lista, una página, buscando | 2 (la página, los totales de `balances`) | < 40 ms | < 8 KB comprimido |
-| Elegir en la venta, mientras se escribe | 1 | < 25 ms | < 2 KB |
+| Elegir en la venta, mientras se escribe (`platform/view/typed-search.ts`: 150 ms quieto, desde 2 letras, cancela el anterior) | 1 | < 25 ms | < 2 KB |
 | La ficha con su cuenta | 2 + 3, por índice de cliente | < 40 ms | < 10 KB |
 | Cobrar un pago | 6, en una transacción | < 60 ms | < 2 KB |
 | «Para recordar» | 1, por el índice de atraso | < 20 ms | < 6 KB |
@@ -328,7 +334,7 @@ Los números (`queries.test.ts`) los controla `pnpm check`; la búsqueda con 10.
   - `accounts.charge(trx, actor, { customerId, saleId, cents, datedOn, at, overLimit: 'allow' | 'deny' |
     'offline' })` → `{ debtAfter, overBy }`: con `deny` y pasándose, `409 over-limit { available }`; con
     `allow` o `offline`, abre la anomalía que corresponde (R5.3, R12.2);
-  - `accounts.credit(trx, actor, { customerId, ref, saleId?, cents, kind: 'sale-reduction' | 'store-credit' })`:
+  - `accounts.credit(trx, actor, { customerId, ref, saleId?, cents, kind: 'sale-reduction' | 'store-credit', withoutSale? })`:
     la reducción va primero a su venta; lo que sobra se aplica a lo más viejo y después queda a favor (R8.6,
     10 · R15.8, E304);
   - `accounts.useCredit(trx, actor, { customerId, ref, cents })`: `409 not-enough-credit` si no alcanza;
@@ -348,14 +354,17 @@ Los números (`queries.test.ts`) los controla `pnpm check`; la búsqueda con 10.
     30, `simple` (06 · R19.1).
   - **Tipos de anomalía** (`src/shared/contracts/anomalies/customers.ts`), con `see: 'anomalies.review'`:
     `over-limit` y `offline-over-limit` (se cierran solas cuando la deuda vuelve dentro del límite) y
-    `possible-duplicate` (con `action` «Unir», que abre la pantalla 7; se cierra al unir) (R12.2, E84).
+    `possible-duplicate` (con `action: { id: 'merge', need: 'customers.manage' }` «Unir», que abre la pantalla 7;
+    se cierra al unir; quien solo revisa anomalías la ve sin la acción) (R12.2, E84); `without-sale-refund`
+    («Saldo de un cambio sin la venta devuelto», se abre ya revisada y se ve en la tarjeta del cliente, 13 ·
+    R12.2, E122). Los que nombran un teléfono o un CUIT lo marcan en `privateFields`.
   - **Documentos** (`documents.register`): `customers.receipt` (el recibo, R7.7) y `customers.statement` (el
     resumen, R9.1), con `need: { any: ['customers.collect', 'customers.manage'] }`, `linkDays` el de la
     factura (10 · R11.4), `render` de lo que hay hoy en la base (ADR-029). El recibo dice que no es factura.
   - **Comandos sin conexión:** § 6.
   - **Menú:** la pestaña `customers` de Negocio (`/business/customers`, sesión).
-  - **Funciones para una IA conectada:** `customers.balance-of` (`need: 'customers.view'`, solo leer): el
-    nombre y el saldo (13 · R12.3, «Una IA conectada»).
+  - **Funciones para una IA conectada:** `customers.debts` (`need: 'customers.view'`, solo leer): el nombre
+    y lo que debe, nada más (13 · R12.3, 19 · R4.2; el nombre de [mcp.md](mcp.md), § 4.4).
 
 **Lo que me piden los demás diseños** (juntado en la 3d, T164):
 - **`debtSummary()`** → `{ totalCents, overdueCents, creditCents }`: lo atrasado sin los dados de baja
@@ -388,14 +397,14 @@ Cada una con sus pruebas primero, que nombran sus escenarios (`customers-E44`).
 |---|---|---|---|
 | CL1 | Contratos (`contracts/customers.ts`), permisos, ajuste, tipos de anomalía, grupo de Quién hizo qué | E1 (base) | E03 |
 | CL2 | Migración: las seis tablas; `pnpm db:types` | CL1 | E14 (el índice único), E24 |
-| CL3 | `rules/account.ts` (ADR-081): débitos, créditos, aplicar lo más viejo, lo elegido primero, la reducción a su venta, el saldo solo a la deuda, atraso y antigüedad | CL1 | E34, E36 a E38, E42, E46, E47, E50, E96, E101 a E104, E110, E111, E114, y las propiedades (nunca deuda y saldo a la vez; lo aplicado nunca pasa lo que falta) |
+| CL3 | `rules/account.ts` (ADR-081), sobre `allocate` de `src/shared/payments/`: débitos, créditos, aplicar lo más viejo, lo elegido primero, la reducción a su venta, el saldo solo a la deuda, atraso y antigüedad | CL1 | E34, E36 a E38, E42, E46, E47, E50, E96, E101 a E104, E110, E111, E114, y las propiedades (nunca deuda y saldo a la vez; lo aplicado nunca pasa lo que falta) |
 | CL4 | Clientes: lista, búsqueda, filtros, totales, ficha por permiso, alta completa, repetidos, CUIT, guardar al cambiar | CL2 | E01, E02, E04, E06, E07, E08, E10 a E18, E74, E90, E104, E113 |
 | CL5 | Alta rápida y padrón (`TaxIdRegistry` de mentira) | CL4 | E20 a E24 |
 | CL6 | La cuenta: habilitar, límite, descuento, deuda anterior y su anulación | CL3, CL4 | E28 a E31, E39, E40, E41, E43, E94, E97, E98, E110, E111, E114 |
 | CL7 | Pagos: cobrar, deshacer, anular, el tilde, el recibo; la carrera | CL3, P1 | E05, E44 a E58, E99, E100, E112 |
-| CL8 | Saldo a favor: devolverlo, de dónde sale | CL3 | E59 (con S6), E60 a E64 |
+| CL8 | Saldo a favor: devolverlo, de dónde sale | CL3 | E59 (con S6), E60 a E64, E122 (con `sales-after-sale`: el saldo de un cambio sin la venta devuelto en efectivo abre su anomalía) |
 | CL9 | Resumen, «Para recordar», «Recordar» | CL3, `documents` | E65 a E70, E95, E117 |
-| CL10 | Unir, dar de baja, reactivar, borrar; los dos eventos | CL4, CL7 | E71 a E79, E105 a E108, E88 |
+| CL10 | Unir, dar de baja, reactivar, borrar; los dos eventos | CL4, CL7 | E71 a E79, E105 a E108, E88; borrar vacía también el `buyer` de las ventas sin factura emitida (con `sales`) y no toca las facturadas |
 | CL11 | La fachada para `sales` y las anomalías de límite | CL3 | E32, E33, E93 (con S6), E86 |
 | CL12 | `CashSources` y `offline-cash-applied` | CL7, la caja (C12) | E45, E54, E55, E109, E112 (contra la caja) |
 | CL13 | Sin conexión: la copia y los dos comandos | CL5, CL7, `offline` 15b | E80 a E84, E119 |
@@ -404,7 +413,7 @@ Cada una con sus pruebas primero, que nombran sus escenarios (`customers-E44`).
 | CL16 | Lo que se prueba con la venta: el descuento del cliente y «Lo que más compra» (`CustomerActivity.mostBought`) | S3, S5 | E19, E25 a E27, E91, E92 |
 | CL17 | Quién hizo qué de todo el capítulo | CL4 a CL10 | E87 a E89, E16, E30, E72 |
 
-**La tarea de lo que piden los demás diseños** (T164): `debtSummary()`, su `CashSource`, `customers.offline-cash-applied`, sus comandos con `accept`, `reject`, `describe` y `rejectSays`, y sus funciones para una IA conectada (§ 10). Pruebas: E150 de 14.
+**Tarea CL18, lo que piden los demás diseños** (entrega: E4 (los comandos sin conexión, con 15 b); va después de las tareas de arriba que toca): `debtSummary()`, su `CashSource`, `customers.offline-cash-applied`, sus comandos con `accept`, `reject`, `describe` y `rejectSays`, y sus funciones para una IA conectada (§ 10). Pruebas: E150 de 14.
 
 ## Lo que decidió Carlos
 

@@ -64,7 +64,8 @@ mouse (R13; 02 · R9.2).
 - **No vence.**
 - **Un cliente no debe y tiene saldo a favor a la vez:** el saldo se aplica solo a la deuda y queda
   un único número.
-- **Se devuelve en efectivo** con «Devolver saldo a favor», y sale de la caja (14).
+- **Se devuelve en efectivo** con «Devolver saldo a favor», y sale de la caja (14). Si el cliente tiene
+  saldo de un cambio sin la venta, devolverlo abre una anomalía (R8.4, R12.2).
 
 ### Reclamar
 

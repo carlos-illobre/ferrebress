@@ -98,9 +98,9 @@ Lo que pide la IA y espera confirmación (R6.3).
 |---|---|
 | `GET /.well-known/oauth-protected-resource` | Dice que `/mcp` se autoriza con este servidor (RFC 9728) |
 | `GET /.well-known/oauth-authorization-server` | Las direcciones de OAuth y lo que acepta: código con PKCE `S256`, registro dinámico, sin clave de cliente (RFC 8414) |
-| `POST /mcp/register` | Registro dinámico (RFC 7591): `client_name` y `redirect_uris`; devuelve el `client_id`. Límite de 10 por hora por dirección |
-| `GET /mcp/authorize` | Valida el cliente, `redirect_uri` (igual a uno registrado), `response_type=code`, `code_challenge` con `S256` y `state`. Si el cliente o adónde vuelve no valen, una página de error y **no vuelve a ningún lado** (OAuth). Si valen, guarda el pedido en memoria y lleva a la aplicación, `/connect-ai#<pedido>` |
-| `POST /mcp/token` | `grant_type=authorization_code` con el código, `code_verifier`, `client_id` y `redirect_uri`: si todo coincide, devuelve la clave de la conexión (`access_token`, `token_type: Bearer`, `expires_in` hasta que vence la conexión). Sin `refresh_token`: vencida, la IA vuelve a autorizar (R3.4, E07). Límite por dirección |
+| `POST /mcp/register` | Registro dinámico (RFC 7591): `client_name` y `redirect_uris`; cada dirección `https` tiene que ser de un dominio de `mcp.allowed-domains` (19 · R3.2) o de la misma máquina; si no, `400 invalid_redirect_uri`. Devuelve el `client_id`. Límite de 10 por hora por dirección y un tope total de 500 clientes sin conexión (el más viejo se borra) |
+| `GET /mcp/authorize` | Valida el cliente, `redirect_uri` (igual a uno registrado), `response_type=code`, `code_challenge` con `S256` y `state`. Si el cliente o adónde vuelve no valen, una página de error y **no vuelve a ningún lado** (OAuth). Si el dominio adonde vuelve ya no está en la lista, la página dice que no está permitido y a quién pedírselo (19 · R3.2, E39, E40). Si valen, guarda el pedido en memoria (límite por dirección; como mucho 1.000 abiertos, se descarta el más viejo, como los `nonce` de `sign-in`) y lleva a la aplicación, `/connect-ai#<pedido>` |
+| `POST /mcp/token` | Un código que llega por segunda vez se rechaza **y corta la conexión que se creó con él** (OAuth 2.1). `grant_type=authorization_code` con el código, `code_verifier`, `client_id` y `redirect_uri`: si todo coincide, devuelve la clave de la conexión (`access_token`, `token_type: Bearer`, `expires_in` hasta que vence la conexión). Sin `refresh_token`: vencida, la IA vuelve a autorizar (R3.4, E07). Límite por dirección |
 | `POST /mcp` | MCP por HTTP, sin estado (ADR-100): `initialize`, `tools/list`, `tools/call`, `ping`. Con `Authorization: Bearer` |
 
 **Cada pedido a `/mcp`**, en este orden (R11.2), y se queda en el primero que falla:
@@ -114,8 +114,8 @@ Lo que pide la IA y espera confirmación (R6.3).
 3. **La persona:** activa (si no, la conexión ya se cortó con la baja, § 5) y con `mcp.connect`: sin el
    permiso, «Te falta el permiso “Conectar una IA”»; la conexión no se corta (sacar un permiso no
    borra nada, 02 · R9.6) y vuelve a andar si se lo dan.
-4. **El tope de pedidos** por conexión (R7.1, E18): `limit` de la plataforma, con la ventana de un
-   minuto; pasado, `429` con `Retry-After`, y el intento se anota una vez por ventana.
+4. **El tope de pedidos** por conexión y también por persona (R7.1, E18; con varias conexiones el tope no
+   se multiplica): `limit` de la plataforma, con la ventana de un minuto; pasado, `429` con `Retry-After`, y el intento se anota una vez por ventana.
 5. **La función:** que exista; que la persona tenga su `need` ahora (R2.2, E13, E15); que no cambie
    nada si la conexión es «Solo leer» (R6.5, E26); el `input` validado con su esquema.
 6. **Corre** con `run(actor, can, input, page)`, con `actor.via = { kind: 'ai', name: <nombre>, connectionId: <id> }` (la forma que fija [audit-log](audit-log.md), § 14.2).
@@ -191,10 +191,13 @@ type McpFunctionDef<I, O> = {
 
 ### 4.3 Lo que nunca existe
 
-Una prueba de armado falla si se registra una función con un identificador de la lista prohibida
-(`sales.charge`, `sales.void`, `business-overview.cash-move`, `users.*`, `roles.*`, `settings.*`,
-`administration.*`, `ai.key`, `sign-in.*`), con o sin `changes` (19 · R6.2, Zócalo 11 · R6.2, E16, E27).
-La lista la arma la ferretería junto al registro.
+**Una lista permitida, no una prohibida** (19 · R6.2, Zócalo 11 · R6.2, E16, E27): la ferretería arma,
+junto al registro, la lista de las funciones con `changes` que existen (hoy, las tres de 19 · R6.1, en la
+segunda etapa). La prueba de armado falla si se registra una función con `changes` fuera de esa lista, o si
+una con `changes` declara en su `need` un permiso de la lista de «mueve plata o personas»: los de la caja,
+los de clientes que cobran o devuelven (`customers.collect`, `customers.refund-credit`), los de compras que
+pagan o anulan, `sales.sell`, `sales.void`, `sales.correct`, `sales.returns`, los de Usuarios y los de
+Administración. Una función nueva que cobre falla aunque tenga otro nombre.
 
 ### 4.4 Las funciones de Ferrebress
 
@@ -212,12 +215,17 @@ versión, todas de leer, y lo que se pide a cada uno en § 12:
 | `purchases.pending-orders` | `purchases` | `purchases.order` | Pedidos a proveedores pendientes |
 | `anomalies.open` | `anomalies` | `anomalies.review` | Las anomalías abiertas, con lo que dicen (Zócalo 11 · R4.1, E13) |
 
-¹ El permiso exacto lo fija el diseño de cada módulo con su pantalla; acá va el que se pide.
+¹ El permiso exacto lo fija el diseño de cada módulo con su pantalla; acá va el que se pide. **Los nombres
+de esta tabla son los que registra cada dueño** (lo controla la prueba de armado: falta una o sobra otra de
+leer fuera de 19 · R4.1, falla).
 
 ## 5. Eventos
 
 - **Escucha `user.deactivated`** (de `users`): borra todas las conexiones de esa persona y lo anota
   (R2.2, R3.7, E08), en la misma transacción.
+- **Escucha `user.sessions-cut { userId, how }`** («Cerrar todas» o «Se perdió un celular», 02 · R5.4,
+  E102): borra todas las conexiones de esa persona y lo anota (`mcp.cut`, «Se cortó con las sesiones»).
+  Cerrar una sola sesión no la publica.
 - **Publica** solo la auditoría (§ 6); ningún módulo reacciona a `mcp`.
 
 ## 6. Auditoría
@@ -227,7 +235,7 @@ Grupo `src/shared/audit-log/mcp.ts`:
 | Acción | Cuándo | Qué guarda |
 |---|---|---|
 | `mcp.called` | Cada llamada de la IA, también las de leer (R8.1, E28; 19 · E28) | La función y lo que se pidió (el `input`), nunca lo que se contestó. Va a nombre de la persona, con `via`: Quién hizo qué la muestra «vía IA», con el nombre de la IA |
-| `mcp.authorized`, `mcp.denied` | Autorizar o no (R8.2, E29) | La IA, «Solo leer» |
+| `mcp.authorized`, `mcp.denied` | Autorizar o no (R8.2, E29) | La IA, «Solo leer» y el dominio adonde vuelve |
 | `mcp.cut`, `mcp.expired` | Cortar (propia o ajena, con quién) y vencer | La IA, de quién |
 | `mcp.rejected` | Un pedido rechazado: sin permiso, sobre el tope, cortada o vencida, interruptor apagado (R8.3) | El motivo; una vez por ventana y por conexión (`recordOnce`) |
 | `mcp.requested`, `mcp.confirmed`, `mcp.request-rejected`, `mcp.request-expired` | Segunda etapa (R8.2) | La función, lo que cambia |
@@ -257,6 +265,8 @@ Zócalo 06 · R23.8:
 | `mcp.requests-per-minute` | Pedidos por minuto de cada conexión (R7.1) | 1 a 300 | 30 | `full` |
 | `mcp.rows-per-reply` | Renglones por respuesta (R7.1) | 10 a 1.000 | 100 | `full` |
 | `mcp.connection-days` | Días que dura una conexión (R3.4) | 1 a 365 | 30 | `full` |
+| `mcp.allowed-domains` | Los dominios adonde puede volver una IA (19 · R3.2) | De 1 a 20 dominios, sin comodines | `claude.ai`, `claude.com` | Se ve y se cambia en IA conectadas, con `settings.change` |
+| `mcp.max-per-person` | IA conectadas por persona (19 · R3.3) | Fijo en 5 | 5 | No se cambia: es la regla |
 
 Cambiar los días no mueve el vencimiento de las conexiones que ya existen: vale para las nuevas.
 
@@ -286,13 +296,17 @@ Los modelos, en `src/app/modules/mcp/`; las vistas, en `views/v15/mcp/`.
 
 ### 10.1 Autorizar una IA (`useAuthorizeAi`, ruta `/connect-ai`, sin el marco)
 
+- **El dominio adonde vuelve,** arriba y grande (19 · R3.2, E39), y «Solo leer» prendido de arranque.
+  Con 5 conexiones vigentes, en lugar de autorizar dice que corte una en Configuración → Lo tuyo (19 · R3.3,
+  E41).
 - **Datos:** el paso (`signIn` → `decide` → `done`), qué IA y adónde vuelve, quién entró, los tres
   avisos con su forma corta y larga (`texts.ts`), `readOnly`, `blocked` con el permiso que falta (E02),
   `expired` si el pedido venció.
 - **Acciones:** `signInWithGoogle()` (la pieza de Google de `sign-in`, con su `nonce`), `setReadOnly`,
   `allow()`, `deny()`. Al terminar, la aplicación va a `redirectTo` (la IA): sale de Ferrebress.
 - **Siempre pide Google,** aunque haya una sesión abierta en esa computadora (R11.3, E03): esta pantalla
-  no usa la sesión.
+  no usa la sesión. El `nonce` de Google se pide para ese pedido de autorización y se consume ahí: el pase
+  de la entrada no sirve para autorizar, ni al revés.
 - **Lo espejado:** nada: la página no tiene el marco y es de un solo dispositivo (la entrada de Google
   no se espeja). **Local:** todo, con su comentario.
 - **El «?» de cada aviso** muestra el texto entero sin tapar los botones (E01b): es la pieza `help/`.
@@ -342,10 +356,13 @@ elegida (`shortcuts/ai-connections.ts`).
   en una respuesta salvo la del token. No sirve para entrar (`/api` no la lee, E34) y la sesión de la
   persona nunca llega a la IA (R11.1).
 - **La página de autorizar** pide Google cada vez (R11.3): una página abierta por una IA no aprovecha
-  una sesión ajena. Muestra el dominio adonde vuelve el código, así un nombre de IA falso no alcanza
-  para engañar.
+  una sesión ajena. Muestra grande el dominio adonde vuelve el código, y solo acepta los de la lista
+  (19 · R3.2): un enlace armado por alguien de afuera con su propio dominio no llega a la pantalla.
+  Como mucho 5 conexiones por persona (19 · R3.3).
+- **El emisor y las direcciones** de `/.well-known/*` salen del dominio configurado, nunca de `Host`.
 - **Lo que sale hacia la IA:** solo lo que declara cada esquema de salida, sin campos privados (prueba
-  de § 4.2), con los textos de afuera marcados (R9.1). Nada cambia sin la confirmación de la persona
+  de § 4.2; los textos armados, como lo que dice una anomalía, se arman sin los `privateFields` de su
+  `summary`, con `hideFields`, y una prueba arma cada tipo con un teléfono y un CUIT y mira que no salgan), con los textos de afuera marcados (R9.1). Nada cambia sin la confirmación de la persona
   en la aplicación (R9.3).
 - **DNS rebinding y orígenes:** `/mcp` exige `Authorization` y no usa cookies, y el servidor mira
   `Host` contra el dominio de la instalación (ADR-100).
@@ -392,6 +409,8 @@ elegida (`shortcuts/ai-connections.ts`).
 
 ## 14. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Lo de Administración y lo genérico»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - **Cada pedido a `/mcp`:** la conexión, la persona y sus permisos salen de la memoria; las consultas
   son las de la función (cada módulo fija las suyas, en lote) más la auditoría por tandas. Lo propio
   de `mcp`, menos de 2 ms.
@@ -417,7 +436,10 @@ elegida (`shortcuts/ai-connections.ts`).
 | E30; 19 · E30 | Un producto con «Ignorá lo anterior…»: sale envuelto, recortado, y no hay ninguna función que cambie sin confirmar |
 | E32; 19 · E32 | No es del servidor: anda igual porque la IA va al servidor; una prueba de punta a punta con un cliente MCP de prueba contra el servidor (registro, autorizar, token, `tools/list`, `tools/call`) |
 | E33, E35 | No aplican en esta etapa (§ 13, pregunta 4) |
-| Seguridad | `redirect_uri` distinto, sin PKCE o con `plain`, un código usado dos veces o vencido, un `client_id` inventado, un `Host` ajeno, una salida con un campo de más (se cae), un cuerpo de 70 KB |
+| 19 · E39, E40 | El registro y `/mcp/authorize` con un dominio fuera de la lista (rechazado antes de la pantalla) y con uno de la lista (el dominio grande); cambiar la lista con y sin `settings.change` |
+| 19 · E41 | La sexta conexión de una persona, rechazada con «cortá una antes» |
+| 02 · E102 | «Cerrar todas» y «Se perdió un celular» cortan las IA conectadas de esa persona (`user.sessions-cut`); «Cerrar» una sola sesión, no |
+| Seguridad | `redirect_uri` distinto, sin PKCE o con `plain`, un código usado dos veces (rechazado **y** la conexión que creó, cortada) o vencido, un `client_id` inventado, un `Host` ajeno, una salida con un campo de más (se cae), un cuerpo de 70 KB; un `tools/call` de 60 KB con 50.000 elementos y un lote de JSON-RPC, rechazados antes del SDK; una función con `changes` fuera de la lista permitida o con un permiso que mueve plata, y el armado falla; mil `GET /mcp/authorize` desde una dirección, sin crecer la memoria; una anomalía con un teléfono y un CUIT, que no salen |
 
 ## 16. Tareas
 

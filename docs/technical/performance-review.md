@@ -578,3 +578,15 @@ cortan por `sale_id >= <el primero de hace 6 meses>` en el mismo índice, sin le
 | [price-lists.md](modules/price-lists.md), [processes.md](modules/processes.md) | La meta de aplicar; el borrador en tandas (M7, M9) |
 | Arquitectura («Los datos», «Escala») | El grupo de conexiones y la cola de lo largo; el tope de 20 ms; arrancar en paralelo (M6, F7, M14) |
 | Cada diseño de módulo | Copia sus filas de las metas de esta página en su sección «Metas de performance» |
+
+## Lo que no se hizo y por qué
+
+F1 a F7 y M1 a M14 están en la base, en los ADR y en los diseños. Lo que queda:
+
+- **Copiar las filas de las metas a cada diseño:** cada «Metas de performance» dice que valen las de esta
+  página, con el nombre de su tabla, y que, donde el diseño dice otra cosa, vale esta. Así la meta está una
+  sola vez y no se pueden separar.
+- **`deploy/Caddyfile` (F1):** es código y se cambia en la etapa 4. El diseño de `offline-b` ya lo pide,
+  con la prueba de `pnpm headers`.
+- **Las filas nuevas de [mobile-data.md](mobile-data.md):** están escritas con su peso y marcadas
+  «Pendiente de aprobación de Carlos», como pide esa página.

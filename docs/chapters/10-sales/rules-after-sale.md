@@ -172,7 +172,8 @@ es la del capítulo.
 - **R16.3** **Lo que vuelve** se elige del catálogo, con su cantidad; vuelve al stock, salvo lo
   marcado «Fallado» (R15.4). No hay plazo que controlar: no hay venta de la que contarlo.
 - **R16.4** **Cada uno va a las anomalías,** como «Cambio sin la venta», con qué volvió, qué se llevó
-  y quién lo aceptó (R9.4), y lleva su tipo propio en Quién hizo qué (R9.2).
+  y quién lo aceptó (R9.4), y lleva su tipo propio en Quién hizo qué (R9.2). El saldo a favor que deja
+  recuerda que salió de un cambio sin la venta: devolverlo en efectivo abre otra anomalía (13 · R8.4).
 - **R16.5** **Necesita conexión** (R8.6).
 - **R16.6** **Cómo se factura:** una factura por lo que se lleva y una nota de crédito por lo que
   vuelve, asociada al período en lugar de a una factura, porque no se encontró la venta (a confirmar

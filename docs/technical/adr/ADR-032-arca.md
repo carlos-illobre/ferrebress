@@ -32,7 +32,7 @@ padrón. El certificado y su clave los carga el Superadministrador (10 · R10.13
   seguridad de TLS, se baja solo en el agente HTTPS del adaptador y solo para los nombres de ARCA, con
   una prueba que lo comprueba; nunca para todo el proceso.
 - **El padrón no es un buscador de personas:** cada consulta tiene un límite por persona y por día y
-  queda anotada con quién y qué CUIT. Lo que devuelve se valida como lo que escribe una persona (largo,
+  queda anotada con quién y el cliente que resultó o la huella del CUIT con sal, nunca el número (13 · R12.3). Lo que devuelve se valida como lo que escribe una persona (largo,
   caracteres) antes de guardarlo o ponerlo en un documento.
 - **Los errores de ARCA se anotan armados a mano** (el código y el mensaje), nunca la respuesta entera.
 

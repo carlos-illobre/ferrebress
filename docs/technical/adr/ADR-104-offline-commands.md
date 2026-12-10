@@ -21,24 +21,36 @@ caja, compras, conteos) que `offline` no puede nombrar (ADR-028).
 
 ## Decisión
 
-- **`POST /api/offline/commands`**, un comando por pedido, cerrado para el servidor (ADR-103) y
+- **`POST /api/offline/commands`**, de 1 a 20 comandos por pedido, en orden, cada uno en su
+  transacción y con su resultado, cerrado para el servidor (ADR-103) y
   firmado con la llave de prueba de la sesión o de la entrada sin conexión donde se hizo (ECDSA P-256,
   no exportable, ADR-015). Sin cookie: la firma es la prueba. Un comando sin firma válida no se aplica
   ni va a revisión (E60).
 - **Una vez:** la tabla `offline.received` guarda el `id`, el dispositivo y la huella del contenido.
   Repetido, contesta lo mismo; el mismo `id` con otro contenido se rechaza y se anota. El `id` es el de
   lo que el comando crea, así la clave de cada módulo también lo frena.
-- **El orden lo da el dispositivo:** manda de a uno y no sigue hasta tener respuesta.
+- **El orden lo da el dispositivo:** manda en orden, de a tandas de hasta 20, y no sigue hasta tener
+  respuesta; si uno da error del servidor, el servidor para ahí y contesta los anteriores.
+- **Primero la firma, después el repetido:** un repetido sin firma no devuelve el resultado de otro. El
+  límite va por dirección antes de descifrar y por dispositivo probado por la firma.
+- **Quién, ahora:** además de la baja, el celular denunciado y la entrada no confirmada, van a revisión lo
+  firmado con una **sesión cortada** (no con una cerrada por «Salir» o por vencer) y lo hecho **pasado el
+  tope de horas** desde el último contacto (15 · R4.3, R8.2): el servidor no confía en la ventana del
+  dispositivo. Lo que llega más de 30 días después de cerrada la sesión se rechaza con aviso (`expired`).
 - **El permiso que el dispositivo conocía** viaja firmado por el servidor (HMAC, lo da `/api/start`):
   si la persona ya no lo tiene, el servidor sabe sin historia guardada si lo perdió (revisión) o nunca
   lo tuvo (rechazo, R8.4).
 - **Cinco resultados:** pasa, pasa con anomalía, va a revisión (con el motivo y el otro lado), se pierde
   con aviso, no vale. La revisión se guarda en `offline.reviews` con el comando ya validado; aceptar
-  llama a `accept` de su módulo y rechazar a `reject`, que hace lo que su capítulo dice (R11.5).
+  llama a `accept` de su módulo y rechazar a `reject`, que hace lo que su capítulo dice (R11.5). `accept`
+  es opcional: sin él (el cierre de caja que chocó) la revisión ofrece «Visto». Lo que va a revisión
+  también se le avisa a quien lo hizo.
 - **El registro** `OfflineCommandDef` (diseño de [offline-b](../modules/offline-b.md), § 7.2) en la
   carpeta `offline/` de cada módulo, con su esquema compartido con la aplicación.
 - **Con conexión, la pantalla llama a la ruta de su módulo** con el mismo cuerpo y el mismo `id`; si la
-  conexión se corta a mitad, encola ese mismo comando.
+  conexión se corta a mitad, encola ese mismo comando. **La hora no va en el cuerpo:** con conexión es la
+  del servidor (la ruta rechaza `at`); sin conexión, `offline` pasa la hora resuelta y si está confirmada
+  a `apply` en el `Actor` (`actor.offline`), fuera del `payload`.
 
 ## Consecuencias
 

@@ -35,7 +35,10 @@ Ninguna: no tiene servidor ni guarda nada. Lo que ocupa mientras está abierto v
 | `methods.ts` | Los medios, con los nombres del glosario (`cash`, `debit`, `credit`, `transfer`, `creditAccount`, `storeCredit`), cuáles mueven el cajón (`cash`), cuáles son electrónicos (los tres del medio, para los reintegros de 10 · R15.7) y cuáles no tienen recargo (`storeCredit`, R5.5) |
 | `settle.ts` | `settle(bill, parts, rates)`: el recargo o descuento de cada parte, el redondeo único, lo cobrado con cada medio, lo que falta o sobra (§ 2.1) |
 | `change.ts` | `changeFor(tendered, cashCharged)`: el vuelto; `null` si «Paga con» es menor (R5.4) |
-| `types.ts` | `Bill`, `Part`, `Rates`, `Settlement`, `MethodState` (§ 2.2) |
+| `bill.ts` | `Bill` y cómo se arma desde los renglones con el descuento del total repartido (ADR-080) |
+| `prorate.ts` | El reparto proporcional de un importe entre partes, sin perder centavos |
+| `allocate.ts` | Imputar un crédito a lo más viejo: deudas, créditos, las elegidas primero, lo que sobra queda a favor; la usan `customers` (ADR-081) y `purchases` (ADR-091) |
+| `types.ts` | `Part`, `Rates`, `Settlement`, `MethodState` (§ 2.2) |
 
 ### 2.1. La cuenta
 
@@ -142,6 +145,8 @@ viaja con la aplicación y sirve sin red.
 
 ## 9. Metas de performance
 
+**Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Vender»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
+
 - Cargar un importe y ver lo que falta: < 16 ms en la aplicación (es una cuenta sobre pocas partes).
 - El diálogo baja con la pantalla que lo abre (< 12 KB comprimido, sin la vista).
 
@@ -170,10 +175,13 @@ Cada una con sus pruebas primero, que nombran sus escenarios.
 
 | # | Tarea | Depende de | Pruebas |
 |---|---|---|---|
-| P1 | `src/shared/payments/`: medios, `settle`, `changeFor`, tipos | ADR-080 (`src/shared/sales/`, la `Bill`) | 10 · E284 a E286, E316, E325 a E331 (la cuenta), E066, E067, E068, E070 (lo que falta, «Paga con», el vuelto, el recargo) y las propiedades de § 2.1 |
+| P0 | `src/shared/payments/bill.ts`, `prorate.ts` y `allocate.ts`: la `Bill`, el reparto proporcional (ADR-080) e imputar un crédito a lo más viejo (ADR-081, ADR-091), sin la venta. Va en **E4** | — | 10 · E284 a E286 (el reparto), las propiedades de la `Bill` y de `allocate` (lo imputado nunca pasa lo que falta; las elegidas primero) |
+| P1 | `src/shared/payments/`: medios, `settle`, `changeFor`, tipos. Va en **E4** (Cobrar llega con la cuenta corriente de 13) | P0 | 10 · E284 a E286, E316, E325 a E331 (la cuenta), E066, E067, E068, E070 (lo que falta, «Paga con», el vuelto, el recargo) y las propiedades de § 2.1 |
 | P2 | Módulo de la aplicación: `state.ts`, `useCharge`, `texts.ts`, `shortcuts/charge.ts`; las formas venta, seña, diferencia y cuenta | P1 | 10 · E063 a E065, E069, E071 a E075, E077, E078 (con un `MethodState` de mentira); 13 · E44, E45, E47 (la forma cuenta) |
 | P3 | Vista 1.5: Cobrar, celular y computadora, claro y oscuro, con el lugar `extra` | P2 | Capturas del diálogo en sus cuatro formas; 10 · E350 (sin atajos, «Cobrar» se toca) |
 | P4 | El espejo: lo cargado en un dispositivo se ve en el otro; cobra el que tocó | P2 | 10 · E083 (la parte del cobro), con la prueba del espejo de cualquier valor con nombre |
 
-**La tarea de lo que piden los demás diseños** (T164): Usar el motivo corto y la ayuda larga de `payment-method/` (§ 10).
+| P5 | Lo que piden los demás diseños: el motivo corto y la ayuda larga de `payment-method/` (§ 10). Va en **E4** | P3 | Capturas |
+
+P2 a P4 también van en **E4**: el diálogo de Cobrar lo estrena el pago de una cuenta corriente.
 
