@@ -43,9 +43,9 @@ Los números de las reglas son los mismos que en Zócalo.
 - **E68** **Dado** el lector abierto en Vender o en «Contar escaneando», **cuando** lee un código,
   **entonces** la cámara sigue abierta y lee el siguiente sin volver a tocar «Escanear»; se cierra
   cuando la persona la cierra, o sola a los 2 minutos sin leer nada.
-- **E72** **Dado** «Espejo» sin instalar y el celular y la computadora vinculados, **cuando** en la computadora se abre Catálogo, **entonces** el celular sigue en su pantalla.
-- **E73** **Dado** «Espejo» sin instalar y el celular y la computadora vinculados, **cuando** en Vender de la computadora se pide leer un código, **entonces** el celular abre la cámara, lo lee y el código llega a la venta de la computadora.
+- **E72** **Dado** una persona sin «Espejo», con su celular y su computadora vinculados, **cuando** en la computadora se abre Catálogo, **entonces** el celular sigue en su pantalla.
+- **E73** **Dado** una persona sin «Espejo», con su celular y su computadora vinculados, **cuando** en Vender de la computadora se pide leer un código, **entonces** el celular abre la cámara, lo lee y el código llega a la venta de la computadora.
 - **E75** **Dado** la computadora recibiendo un comprobante de compra, **cuando** le pide la foto al
   celular vinculado, **entonces** la foto llega con 2.000 píxeles de lado más largo; la de un producto,
   con 1.200.
-- **E74** **Dado** «Espejo» sin instalar y el celular y la computadora vinculados, **cuando** la computadora le pide la foto de un producto al celular, **entonces** el celular la saca y la manda, como dice R10.
+- **E74** **Dado** una persona sin «Espejo», con su celular y su computadora vinculados, **cuando** la computadora le pide la foto de un producto al celular, **entonces** el celular la saca y la manda, como dice R10.

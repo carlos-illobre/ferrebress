@@ -4,8 +4,9 @@ Un capítulo por módulo del negocio, con el mismo nombre que el módulo en el c
 fijo y sigue el orden en que se construye ([roadmap](../project/roadmap.md)); un capítulo nuevo va
 al final.
 
-**Ferrebress se arma sobre Zócalo,** la plataforma genérica ([sus capítulos](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/README.md)):
-el marco, entrar, las personas, el vínculo, la configuración, Quién hizo qué, Administración, la tienda,
+**Las reglas genéricas están en Zócalo** ([sus capítulos](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/README.md)),
+congeladas como están en su `main` mientras Zócalo esté en pausa (ADR-025): Ferrebress las cita y no
+las copia, y su código se programa entero en Ferrebress. El marco, entrar, las personas, el vínculo, la configuración, Quién hizo qué, Administración, la tienda,
 sin conexión, mejoras y errores, la IA, conectar una IA, procesos y los atajos de teclado son de Zócalo. Los capítulos 00 a 03,
 05, 06, 15, 17, 18 y 19 de Ferrebress tienen solo lo que la ferretería pone en el capítulo de Zócalo que
 les corresponde, con sus mismos números de regla, y nombran las reglas de Zócalo como «Zócalo 02 ·
@@ -42,12 +43,13 @@ todo lo que falte (constitución, paso 1).
 | 15 · Sin conexión ([`15-offline`](15-offline/summary.md)) | Qué se hace sin conexión en la ferretería, la copia y lo que revisa el servidor de cada cosa (Zócalo 08) | Etapa a (entrar sin conexión): Carlos la probó y anda, falta el manual; etapa b: reglas y pantallas aprobadas (etapa 1) |
 | 16 · Conteos ([`16-stock-counts`](16-stock-counts/summary.md)) | Contar por sector | Reglas y pantallas aprobadas (etapa 1) |
 | 17 · Procesos ([`17-processes`](17-processes/summary.md)) | Los procesos del sistema que trae Ferrebress (Zócalo 12) | Reglas y pantallas aprobadas (etapa 1) |
-| 18 · Tienda de extensiones ([`18-extension-store`](18-extension-store/summary.md)) | El catálogo de Ferrebress y sus extensiones (Zócalo 07) | Reglas y maqueta 1.5 aprobadas |
+| 18 · Tienda de extensiones ([`18-extension-store`](18-extension-store/summary.md)) | El catálogo de Ferrebress y sus extensiones (Zócalo 07) | **Fuera de esta etapa:** no hay extensiones ni tienda; cada extensión es un permiso (02 · R9). Sus reglas y su maqueta 1.5 quedan aprobadas |
 | 19 · Conectar una IA ([`19-mcp`](19-mcp/summary.md)) | Qué funciones de la ferretería ve una IA conectada (Zócalo 11) | Reglas y maqueta 1.5 aprobadas |
 
-Qué es del núcleo y qué es una extensión, por capítulo: la sección «El núcleo y las extensiones» de
-las reglas de cada uno y la línea «Entrega» de su resumen; la lista de las extensiones de Ferrebress,
-en [18 · R7.2](18-extension-store/rules.md), y las de Zócalo, en Zócalo 07 · R7.2.
+**En esta etapa no hay extensiones:** en el servidor está todo instalado, y cada extensión de Zócalo
+y de Ferrebress es un permiso de rol. La equivalencia, una sola vez, en [02 · R9](02-users/rules.md):
+donde Zócalo o un capítulo dice «la extensión X», vale «el permiso X». Qué ve cada rol, por capítulo:
+la sección «Lo que ve cada rol» de las reglas de cada uno y la línea del mismo nombre de su resumen.
 
 Qué funciona sin internet y qué no, en lo que suma Ferrebress: [what-needs-internet.md](what-needs-internet.md); lo de Zócalo, en su tabla.
 

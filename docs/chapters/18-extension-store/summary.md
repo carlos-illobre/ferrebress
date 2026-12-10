@@ -2,9 +2,12 @@
 
 Lo que Ferrebress pone en la tienda de Zócalo (Zócalo 07). Reglas completas en [rules.md](rules.md).
 
-**Estado:** reglas y maqueta 1.5 aprobadas.
+**Estado:** **fuera de esta etapa.** No hay extensiones ni tienda de extensiones: en el servidor está
+todo instalado y cada extensión es un permiso de rol (02 · R9). La tienda, el catálogo firmado y el
+precio de las extensiones vuelven cuando se decida sumarlos; sus reglas y su maqueta 1.5 quedan
+aprobadas como están.
 
-**Entrega:** núcleo.
+**Lo que ve cada rol:** nada, en esta etapa.
 
 ## Cada regla en una línea
 

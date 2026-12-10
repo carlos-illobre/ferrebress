@@ -42,9 +42,9 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   recibir la mercadería,** de Compras (11); **lo que se guarda en el dispositivo y cómo se manda,** de
   Sin conexión (15). Acá se dice solo lo que hace la venta con cada uno.
 - **Qué va en cada menú «Otras cosas»** (Zócalo 00 · R2.14) y **qué acciones llevan atajo de
-  arranque** lo dicen las pantallas ([screens.md](screens.md)); los atajos son de la extensión
-  «Atajos de teclado» (Zócalo 13), y qué letra lleva cada uno se define con la maqueta. Sin ella, todo
-  se hace con el mouse (R20.5).
+  arranque** lo dicen las pantallas ([screens.md](screens.md)); los atajos son del permiso
+  «Atajos de teclado» (Zócalo 13; 02 · R9.2), y qué letra lleva cada uno se define con la maqueta. Sin
+  él, todo se hace con el mouse (R20.5).
 
 ## 1. La pantalla y los permisos
 
@@ -465,13 +465,13 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   R8.5), y la cotización del dólar y los días sin cambiarla (08 · R15; R7.10).
   Cambiar un ajuste vale desde la venta siguiente: una venta ya cobrada no cambia.
 
-## 20. El núcleo y las extensiones
+## 20. Lo que ve cada rol
 
-- **R20.1** **Del núcleo:** vender, cobrar, «Ventas del día», anular, corregir, los cambios y las devoluciones, el cambio sin la venta, «No llevó», los presupuestos, los pedidos de clientes, el comprobante por WhatsApp o PDF y la factura de ARCA.
-- **R20.2** **Las extensiones de este capítulo:** «Productos propios y combos» (los combos, los productos propios y los servicios de R7) y «Productos en dólares» (lo que se vende en dólares, R7); «Sin conexión» (R8, con el capítulo 15). La pantalla «Lo que no se vendió» (R19.4) es de «Cómo va el negocio completo» (14); anotar «No llevó» es del núcleo.
-- **R20.3** **Sin «Sin conexión»:** vender necesita conexión: sin ella, Vender se ve gris con «Sin conexión», no se cobra y la venta en curso sigue en la pantalla, sin guardarse en el dispositivo, hasta que vuelve la conexión (Zócalo 00 · R12.5).
-- **R20.4** **Sin «Productos propios y combos»:** la búsqueda de la venta no trae combos, productos propios ni servicios; un ítem libre se vende igual.
-- **R20.5** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse, también cobrar («Cobrar»
+- **R20.1** **Para cualquiera que use Vender,** con sus permisos: vender, cobrar, «Ventas del día», anular, corregir, los cambios y las devoluciones, el cambio sin la venta, «No llevó», los presupuestos, los pedidos de clientes, el comprobante por WhatsApp o PDF y la factura de ARCA.
+- **R20.2** **Los permisos de este capítulo que reemplazan a extensiones** (02 · R9.2): «Productos propios y combos» (los combos, los productos propios y los servicios de R7) y «Productos en dólares» (lo que se vende en dólares, R7); «Trabajar sin conexión» (R8, con el capítulo 15). La pantalla «Lo que no se vendió» (R19.4) es de «Cómo va el negocio completo» (14); anotar «No llevó» lo hace cualquiera que vende.
+- **R20.3** **Quien no tiene «Trabajar sin conexión»** necesita conexión para vender: sin ella, Vender se ve gris con «Sin conexión», no se cobra y la venta en curso sigue en la pantalla, sin guardarse en el dispositivo, hasta que vuelve la conexión (Zócalo 00 · R12.5).
+- **R20.4** **A quien no tiene «Productos propios y combos»,** la búsqueda de la venta no le trae combos, productos propios ni servicios; un ítem libre se vende igual.
+- **R20.5** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse, también cobrar («Cobrar»
   se toca), y el lector de mostrador sigue andando (R6.8). Con ella, las teclas de cada pantalla, Enter
   para «Cobrar» incluido, son sus atajos de arranque ([pantallas](screens.md)).
 
@@ -904,11 +904,11 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   el descuento es $ 2.000, el recargo $ 1.025, hay un solo «Redondeo $ 475» y el total es $ 40.000:
   con un recargo se redondea todo.
 
-### El núcleo y las extensiones
+### Lo que ve cada rol
 
-- **E344** **Dado** «Sin conexión» sin instalar y una venta de 3 renglones armada, **cuando** se corta internet, **entonces** «Cobrar» se ve gris con «Sin conexión», los 3 renglones siguen y al volver la conexión se cobra.
-- **E345** **Dado** «Productos propios y combos» sin instalar, **cuando** se busca «copia de llave» en la venta, **entonces** no aparece ningún servicio, y se puede vender como ítem libre.
-- **E346** **Dado** «Cómo va el negocio completo» sin instalar, **cuando** se anota «No llevó» en una venta, **entonces** queda anotado, y se ve en «Lo que no se vendió» cuando la extensión se instala.
-- **E350** **Dado** «Atajos de teclado» sin instalar y una venta armada en la computadora, **cuando**
+- **E344** **Dado** una persona sin «Trabajar sin conexión» y una venta de 3 renglones armada, **cuando** se corta internet, **entonces** «Cobrar» se ve gris con «Sin conexión», los 3 renglones siguen y al volver la conexión se cobra.
+- **E345** **Dado** una persona sin «Productos propios y combos», **cuando** busca «copia de llave» en la venta, **entonces** no aparece ningún servicio, y se puede vender como ítem libre.
+- **E346** **Dado** una persona sin «Cómo va el negocio completo», **cuando** anota «No llevó» en una venta, **entonces** queda anotado, y lo ve en «Lo que no se vendió» quien tiene ese permiso.
+- **E350** **Dado** una persona sin «Atajos de teclado» y una venta armada en la computadora, **cuando**
   se aprieta Alt + B, **entonces** no pasa nada; **y cuando** se toca «Cobrar», se abre el cobro.
-- **E347** **Dado** un cliente que pide factura A, **cuando** se cobra, **entonces** se emite como dice R10, sin ninguna extensión instalada.
+- **E347** **Dado** un cliente que pide factura A, **cuando** se cobra, **entonces** se emite como dice R10, aunque quien cobra no tenga ninguno de los permisos de 02 · R9.2.

@@ -11,7 +11,7 @@ aprobadas; **b2**, la foto, en dos: **b2a**, desde el mismo dispositivo, con sus
 aprobadas; **b2b**, que la computadora se la pida al celular, con su regla (R8.12) aprobada. Etapa
 c: reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo: las etapas a y b. La etapa c es la extensión «Duplicados e historia»; buscar con una foto pide además «IA» (R17). Sin «Atajos de teclado» (Zócalo 13), todo se hace con el mouse, y la búsqueda sigue andando con un lector por USB (R17.5).
+**Lo que ve cada rol:** las etapas a y b, cualquiera que use Catálogo, con sus permisos. La etapa c, quien tiene el permiso «Duplicados e historia»; buscar con una foto pide además «IA» (R17; 02 · R9.2). Quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse, y la búsqueda sigue andando con un lector por USB (R17.5).
 
 ## Lo confirmado
 
@@ -101,8 +101,8 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
   proveedor, costo y fecha de la lista, unidad, foto, stock y el motivo), con «Es el mismo», «Son
   distintos», que no vuelve a aparecer, y «Después». En las seguras, «Es el mismo» es el botón
   principal; las «Claude: puede ser» van al final de la cola, con «Después» como botón principal.
-- **Une y separa** quien tiene «Unir productos», que necesita también «Ver costos» (08); al instalar,
-  el Administrador (Zócalo 02 · R7.4).
+- **Une y separa** quien tiene «Unir productos», que necesita también «Ver costos» (08) e incluye
+  «Duplicados e historia» (02 · R7.1); al instalar, el Administrador (Zócalo 02 · R7.4).
 
 ### Unir
 

@@ -554,19 +554,19 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/
     anula.
   - **«Cotización sin actualizar»:** con desde cuándo no cambia. Se cierra sola al cargar una.
 
-## 17. El núcleo y las extensiones
+## 17. Lo que ve cada rol
 
-- **R17.1** **Del núcleo:** la etapa a: los proveedores, cómo cobran, subir una lista, los lectores, ver qué cambia y aplicar (R1 a R9).
-- **R17.2** **Las extensiones de este capítulo:** «Lectores generados por IA» (R10 y R11), que necesita la extensión «IA»; «Otros formatos y ofertas» (los PDF, R12, y las ofertas, R13); «Productos propios y combos» (la lista propia, R14, con 10 · R7); y «Productos en dólares» (las listas en dólares, R15, con la cotización, 06 · R14).
-- **R17.3** **Sin «Lectores generados por IA»:** una planilla que ningún lector entiende y que el lector automático no puede leer queda «No se pudo leer» y espera un lector de una versión nueva, como con la IA apagada (R11).
-- **R17.4** **Sin «Otros formatos y ofertas»:** se suben solo planillas Excel o CSV: un PDF no se acepta y dice que no es una planilla; los proveedores no tienen ofertas.
-- **R17.5** **Sin «Productos en dólares»:** la moneda del proveedor no se elige: todas las listas son en pesos.
-- **R17.6** **Sin «Productos propios y combos»:** no está la lista propia.
-- **R17.7** **Desinstalar «Productos en dólares»:** no deja mientras algún proveedor tenga su lista en dólares, y «Otros formatos y ofertas», mientras haya una oferta vigente (18 · R4.3). **«Productos propios y combos»** no deja mientras haya un producto propio, un servicio o un combo activo, o un presupuesto, un pedido de cliente o una venta abiertos que tengan alguno: dice cuántos hay de cada cosa y dónde, para darlos de baja o terminarlos antes (18 · R4.3; Zócalo 07 · R4.3).
-- **R17.8** **Desinstalar «Lectores generados por IA»:** los lectores que ya escribió la IA siguen
-  leyendo las planillas de sus proveedores, como cualquier lector; solo deja de verse lo conversado con
-  la IA y no se pueden escribir lectores nuevos. Vuelve todo al instalarla de nuevo.
-- **R17.9** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse. Con ella, las
+- **R17.1** **Para cualquiera que use Listas,** con sus permisos: la etapa a: los proveedores, cómo cobran, subir una lista, los lectores, ver qué cambia y aplicar (R1 a R9).
+- **R17.2** **Los permisos de este capítulo que reemplazan a extensiones** (02 · R9.2): «Lectores generados por IA» (R10 y R11), que incluye «IA»; «Otros formatos y ofertas» (los PDF, R12, y las ofertas, R13); «Productos propios y combos» (la lista propia, R14, con 10 · R7); y «Productos en dólares» (las listas en dólares, R15, con la cotización, 06 · R14).
+- **R17.3** **Quien no tiene «Lectores generados por IA»:** una planilla que sube, que ningún lector entiende y que el lector automático no puede leer, queda «No se pudo leer» y espera un lector de una versión nueva, como con la IA apagada (R11).
+- **R17.4** **Quien no tiene «Otros formatos y ofertas»** sube solo planillas Excel o CSV: un PDF no se acepta y dice que no es una planilla; no ve ni carga ofertas. Una oferta vigente baja el costo igual, para todos (02 · R9.3).
+- **R17.5** **Quien no tiene «Productos en dólares»** no elige la moneda del proveedor. Una lista que otro marcó en dólares se lee igual, con la cotización (02 · R9.3).
+- **R17.6** **Quien no tiene «Productos propios y combos»** no ve la lista propia.
+- **R17.7** **Fuera de esta etapa, con la tienda (18).** Desinstalar «Productos en dólares» no deja mientras algún proveedor tenga su lista en dólares, y «Otros formatos y ofertas», mientras haya una oferta vigente (18 · R4.3). **«Productos propios y combos»** no deja mientras haya un producto propio, un servicio o un combo activo, o un presupuesto, un pedido de cliente o una venta abiertos que tengan alguno: dice cuántos hay de cada cosa y dónde, para darlos de baja o terminarlos antes (18 · R4.3; Zócalo 07 · R4.3).
+- **R17.8** **A quien no tiene «Lectores generados por IA»,** los lectores que ya escribió la IA le
+  siguen leyendo las planillas de sus proveedores, como cualquier lector; no ve lo conversado con la
+  IA ni pide lectores nuevos. Lo vuelve a ver si se le da el permiso (02 · R9.6).
+- **R17.9** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse. Con ella, las
   teclas de cada pantalla son sus atajos de arranque ([pantallas](screens.md)), que cada persona
   puede cambiar.
 
@@ -1076,13 +1076,16 @@ catálogo.
   entiende, **entonces** tampoco hay forma de cargarla a mano: queda «No se pudo leer» hasta que
   haya un lector de una versión nueva, se suba el tope o empiece el mes siguiente.
 
-### El núcleo y las extensiones
+### Lo que ve cada rol
 
-- **E183** **Dado** «Lectores generados por IA» sin instalar, **cuando** se sube una planilla que ningún lector entiende y el automático no puede leer, **entonces** queda «No se pudo leer» y no se ofrece el chat con la IA.
-- **E184** **Dado** «Otros formatos y ofertas» sin instalar, **cuando** se sube un PDF, **entonces** no se acepta y dice que no es una planilla Excel o CSV.
-- **E185** **Dado** «Productos en dólares» sin instalar, **cuando** se mira cómo cobra un proveedor, **entonces** no hay moneda para elegir.
+- **E183** **Dado** una persona sin «Lectores generados por IA», **cuando** sube una planilla que ningún lector entiende y el automático no puede leer, **entonces** queda «No se pudo leer» y no se ofrece el chat con la IA.
+- **E184** **Dado** una persona sin «Otros formatos y ofertas», **cuando** sube un PDF, **entonces** no se acepta y dice que no es una planilla Excel o CSV.
+- **E185** **Dado** una persona sin «Productos en dólares», **cuando** mira cómo cobra un proveedor, **entonces** no hay moneda para elegir.
+- **E188** **Dado** un proveedor con un lector escrito por la IA, **cuando** una persona sin «Lectores generados por IA» sube una lista de ese proveedor, **entonces** el lector la lee igual y no ve lo conversado con la IA.
+
+#### Fuera de esta etapa (con la tienda, 18)
+
 - **E186** **Dado** un proveedor con su lista en dólares, **cuando** se quiere desinstalar «Productos en dólares», **entonces** no deja y dice qué proveedor la tiene.
-- **E188** **Dado** un proveedor con un lector escrito por la IA, **cuando** se desinstala «Lectores generados por IA» y se sube una lista de ese proveedor, **entonces** el lector la lee igual y no se ve lo conversado con la IA.
 - **E189** **Dado** un combo activo, **cuando** se quiere desinstalar «Productos propios y combos»,
   **entonces** no deja y dice que hay un combo activo y dónde está.
 - **E190** **Dado** ningún producto propio, servicio ni combo activo y un presupuesto abierto con un

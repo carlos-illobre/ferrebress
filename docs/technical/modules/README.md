@@ -21,10 +21,11 @@ Si se borra `src/`, con este diseño y el capítulo se reconstruye el módulo ig
 9. **Metas de performance:** consultas por pedido, milisegundos, bytes que baja.
 10. **Tareas:** en orden, con sus dependencias.
 
-## Lo que va a Zócalo
+## Los módulos genéricos
 
-Los diseños de los módulos genéricos no se mudan tal cual: se rehacen sin palabras de ferretería en
-Zócalo, con el diseño técnico de cada módulo (etapa 3; plan, T148). Van a Zócalo: `sign-in`, `users`,
+Zócalo está en pausa (ADR-025): los diseños de todos los módulos, también los genéricos, se escriben y
+se siguen acá, como el código. El día que otra aplicación necesite un módulo, su diseño no se muda tal
+cual: se rehace sin palabras de ferretería en Zócalo (plan, T148, en pausa). Son genéricos: `sign-in`, `users`,
 `device-link`, `device-settings` (con `device-settings-b`), `audit-log`, `administration` (lo
 genérico; los ajustes de la ferretería quedan acá), `offline` y `manual` (el marco), con sus
 revisiones, lo genérico de [`mobile-data.md`](../mobile-data.md) y la

@@ -1,9 +1,10 @@
 # 02 · Personas: reglas
 
 Lo que Ferrebress pone en Usuarios de Zócalo: sus permisos y sus grupos, los que se incluyen entre
-sí, el permiso que solo tiene el Superadministrador y el rol fijo Vendedor. Las personas, los roles,
+sí, el permiso que solo tiene el Superadministrador, el rol fijo Vendedor y los permisos que reemplazan
+a las extensiones (sección 9). Las personas, los roles,
 los permisos y las sesiones son de Zócalo ([capítulo 02 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/02-users/rules.md)).
-Los números de las reglas son los mismos que en Zócalo.
+Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo de Ferrebress.
 
 **Estado:** aprobado.
 
@@ -13,16 +14,16 @@ Los números de las reglas son los mismos que en Zócalo.
   aplicación, después de Usuarios. Qué deja hacer cada permiso y cuáles incluyen a otros lo dice el
   capítulo que lo define:
 
-  | Grupo | Permisos | Llega con | Dónde se definen |
-  |---|---|---|---|
-  | Vender | Vender · Poner precio a mano · Hacer descuentos sobre el tope · Vender en cuenta corriente · Vender sobre el límite · Ver las ventas del día · Ver ventas de otros días · Anular ventas del día · Anular ventas de cualquier día · Registrar devoluciones · Aceptar cambios sin la venta · Ver lo que no se vendió | «Ver lo que no se vendió»: Cómo va el negocio completo; los demás, el núcleo | 10 · R1.2, R1.3 |
-  | Catálogo | Ver costos · Administrar proveedores · Cargar listas · Cambiar márgenes · Cambiar los datos de un producto · Unir productos · Chatear con la IA | «Unir productos»: Duplicados e historia; «Chatear con la IA»: Lectores generados por IA; los demás, el núcleo | 08 · R1.2, R10.14; 07 · R4.3, R16.1 |
-  | Depósito | Ajustar stock · Contar stock | «Contar stock»: Conteos; «Ajustar stock», el núcleo | 09 · R1.3; 16 · R1.2 |
-  | Compras | Encargar compras · Recibir mercadería · Anular compras · Registrar pagos a proveedores · Ver la deuda con proveedores | El núcleo | 11 · R1.2 |
-  | Clientes | Ver clientes · Administrar clientes · Cobrar cuentas corrientes · Devolver saldo a favor | El núcleo | 13 · R1.2 |
-  | Caja | Cerrar la caja · Mover dinero de la caja · Ver los cierres de caja · Ajustar la caja | El núcleo | 14 · R1.2, R7.2 |
-  | Negocio | Ver cómo va el negocio · Ver la ganancia · Cargar gastos | El núcleo | 14 · R9.2 |
-  | Administración | Cargar el certificado de ARCA, que se suma a los de Zócalo | El núcleo | 10 · R10.13 |
+  | Grupo | Permisos | Dónde se definen |
+  |---|---|---|
+  | Vender | Vender · Poner precio a mano · Hacer descuentos sobre el tope · Vender en cuenta corriente · Vender sobre el límite · Ver las ventas del día · Ver ventas de otros días · Anular ventas del día · Anular ventas de cualquier día · Registrar devoluciones · Aceptar cambios sin la venta · Ver lo que no se vendió | 10 · R1.2, R1.3 |
+  | Catálogo | Ver costos · Administrar proveedores · Cargar listas · Cambiar márgenes · Cambiar los datos de un producto · Unir productos · Chatear con la IA · Duplicados e historia · Lectores generados por IA · Otros formatos y ofertas · Productos propios y combos · Productos en dólares | 08 · R1.2, R10.14; 07 · R4.3, R16.1; los cinco últimos, R9.2 |
+  | Depósito | Ajustar stock · Contar stock · Conteos | 09 · R1.3; 16 · R1.2; «Conteos», R9.2 |
+  | Compras | Encargar compras · Recibir mercadería · Anular compras · Registrar pagos a proveedores · Ver la deuda con proveedores | 11 · R1.2 |
+  | Clientes | Ver clientes · Administrar clientes · Cobrar cuentas corrientes · Devolver saldo a favor | 13 · R1.2 |
+  | Caja | Cerrar la caja · Mover dinero de la caja · Ver los cierres de caja · Ajustar la caja | 14 · R1.2, R7.2 |
+  | Negocio | Ver cómo va el negocio · Ver la ganancia · Cargar gastos · Cómo va el negocio completo | 14 · R9.2; «Cómo va el negocio completo», R9.2 |
+  | Administración | Cargar el certificado de ARCA, que se suma a los de Zócalo | 10 · R10.13 |
 
   «Ver quién hizo qué» (Zócalo 05 · R3.1) incluye además «Ver costos»: las acciones de las listas y
   del catálogo muestran costos, márgenes y precios (05 · R3.1).
@@ -39,6 +40,10 @@ Los números de las reglas son los mismos que en Zócalo.
   | Ajustar la caja | «Ver los cierres de caja» | Para corregir un cierre hay que verlo (14 · R1.2) |
   | Vender sobre el límite | «Vender en cuenta corriente» | 10 · R1.3 |
   | Registrar pagos a proveedores | «Ver la deuda con proveedores» | 11 · R1.2 |
+  | Unir productos | «Duplicados e historia» | Se une en la pestaña Duplicados (07 · R16.1) |
+  | Chatear con la IA | «Lectores generados por IA» | El chat es parte del lector que escribe la IA (08 · R10.14) |
+  | Contar stock | «Conteos» | Se cuenta en la pestaña Conteos (16 · R1.2) |
+  | Ver lo que no se vendió | «Cómo va el negocio completo» | La pantalla es de la versión completa (10 · R19.4; 14 · R18.3) |
 - **R7.4** **El permiso del Superadministrador de la ferretería** (punto «Los permisos del
   Superadministrador»; Zócalo 02 · R7.4): «Cargar el certificado de ARCA» (10 · R10.13). Con él, el
   Superadministrador es el único que cambia la clave de la IA y el CUIT y el certificado de ARCA, y
@@ -53,15 +58,73 @@ Los números de las reglas son los mismos que en Zócalo.
   «Registrar devoluciones», «Cobrar cuentas corrientes», «Mover dinero de la caja» y «Cerrar la
   caja»: atiende, cobra y cierra la caja, sin anular ventas, sin ver costos ni la ganancia y sin
   cambiar ajustes.
-- **R8.3** **Vendedor no recibe permisos de ninguna extensión** (Zócalo 02 · R8.3; 18 · R3.3).
-- **R8.9** **Al desinstalar «Usuarios completo»,** Vendedor vuelve a sus permisos de R8.2
-  (Zócalo 02 · R8.9).
+- **R8.3** **Vendedor no tiene, al empezar, ninguno de los permisos que reemplazan a las
+  extensiones** (R9.4; Zócalo 02 · R8.3): ve cada pantalla como la describe su capítulo para quien no
+  los tiene. Un Administrador se los suma al rol si quiere (Zócalo 02 · R7.3).
+- **R8.9** **Fuera de esta etapa, con la tienda (18):** al desinstalar «Usuarios completo», Vendedor
+  vuelve a sus permisos de R8.2 (Zócalo 02 · R8.9). En esta etapa no se desinstala nada (R9.1).
+
+## 9. Las extensiones son permisos
+
+- **R9.1** **En esta etapa no hay extensiones ni tienda de extensiones:** en el servidor está todo
+  instalado, y el Administrador, al armar los roles, decide qué puede ver y usar cada uno. La tienda
+  (18), el catálogo firmado y el precio de las extensiones quedan fuera de esta etapa.
+- **R9.2** **Cada extensión es un permiso, o un grupo de permisos,** con el mismo nombre cuando no
+  había un permiso que ya hiciera lo mismo. Esta tabla es la única equivalencia; los demás capítulos
+  la citan:
+
+  | Extensión (Zócalo 07 · R7.2; 18 · R7.2) | Permiso en Ferrebress | Grupo |
+  |---|---|---|
+  | Usuarios completo | «Administrar roles», que además de dar y quitar roles los arma, los cambia, los duplica y los borra, también los fijos, y suma el filtro por rol; y «Cortar sesiones y huellas», con las sesiones y los celulares con huella en la tarjeta de cada persona (Zócalo 02 · R7.1, R8.7). El «Sin permiso» completo, con quién tiene el permiso y quién lo da (Zócalo 02 · R7.7), lo ve quien tiene «Ver las personas» | Usuarios |
+  | Configuración completa | «Configuración completa» (Zócalo 04 · R12.3) | Configuración |
+  | Administración completa | «Administración completa» (Zócalo 06 · R23.4; en Ferrebress, también Archivos de listas, 06 · R23.4) | Administración |
+  | Espejo | «Espejo» (Zócalo 03 · R11.2) | Configuración |
+  | IA | «IA»: la pantalla IA de Administración y todo lo que la persona usa con IA (Zócalo 10 · R4.1) | Administración |
+  | Sin conexión | «Trabajar sin conexión», el que ya existe (Zócalo 08 · R1.2): entrar y trabajar sin conexión | Sin conexión |
+  | Mejoras y errores | «Atender mejoras y errores», el que ya existe (Zócalo 09 · R1.3). Avisar un error o pedir una mejora y ver los avisos propios lo hace cualquiera con sesión, sin permiso (Zócalo 09 · R1.2) | Mejoras y errores |
+  | Procesos | «Ver procesos» y «Dibujar procesos», los que ya existen (Zócalo 12 · R1.2) | Procesos |
+  | Conectar una IA | «Conectar una IA», el que ya existe (Zócalo 11 · R2.1), con el filtro «vía IA» de Quién hizo qué (Zócalo 05 · R7.4) | Conectar una IA |
+  | Atajos de teclado | «Atajos de teclado» (Zócalo 13 · R1.1) | Configuración |
+  | Cómo va el negocio completo | «Cómo va el negocio completo» (14 · R18.3) | Negocio |
+  | Duplicados e historia | «Duplicados e historia» (07 · R17.2) | Catálogo |
+  | Lectores generados por IA | «Lectores generados por IA» (08 · R17.2), que incluye «IA» | Catálogo |
+  | Otros formatos y ofertas | «Otros formatos y ofertas» (08 · R17.2) | Catálogo |
+  | Productos propios y combos | «Productos propios y combos» (08 · R17.2; 10 · R20.2) | Catálogo |
+  | Productos en dólares | «Productos en dólares» (08 · R17.2; 06 · R23.6) | Catálogo |
+  | Conteos | «Conteos» (16 · R10.1) | Depósito |
+
+  El grupo Configuración va donde Zócalo pone el grupo Extensiones (Zócalo 02 · R7.1), que con su
+  permiso «Instalar extensiones» queda fuera de esta etapa.
+- **R9.3** **Cómo se leen las reglas que hablan de extensiones,** en Zócalo y en Ferrebress:
+  - **«La extensión X» es «el permiso X»** de la tabla. «Con X instalada» vale para quien tiene ese
+    permiso; «sin X», para quien no lo tiene: ve la pantalla como la describe esa regla.
+  - **«Del núcleo»** es lo que tiene cualquiera que use esa pantalla, con los permisos que la
+    pantalla ya pide.
+  - **Una extensión que necesitaba otra** es un permiso que incluye al otro: al tildarlo en un rol,
+    el otro se tilda solo (R7.1). **Una parte que pedía además otra extensión** (Zócalo 07 · R7.3)
+    la ve quien tiene los dos permisos.
+  - **Lo que es del negocio entero no depende de quién mira:** los datos que quedan (productos
+    unidos, combos, sectores, ofertas, la cotización), lo que hace el servidor solo (el proveedor en
+    uso, revisar lo hecho sin conexión) y los números de Administración valen siempre, para todos.
+    El permiso decide quién ve y usa las pantallas y las acciones.
+- **R9.4** **Al empezar,** el Administrador y el Superadministrador tienen todos los permisos de la
+  tabla, como todo permiso (Zócalo 02 · R7.4), y Vendedor ninguno (R8.3).
+- **R9.5** **Los que Zócalo llama «Para vos»** (Configuración completa, Espejo y Atajos de teclado;
+  Zócalo 07 · R11): quien tiene el permiso lo tiene prendido en todos sus dispositivos. Lo que
+  eligió (los colores, sus atajos) queda guardado si se le saca el permiso y vuelve si se lo dan de
+  nuevo.
+- **R9.6** **Sacarle un permiso a un rol no borra nada:** lo hecho con él queda y se vuelve a ver al
+  darlo de nuevo, como dice Zócalo 07 · R4.4 y R4.5 para lo desinstalado. **Lo que se refiere a
+  instalar, desinstalar, pedir una extensión, lo que está «en curso» al desinstalar, borrar los datos
+  de una extensión y su precio** queda fuera de esta etapa, con la tienda (18).
+- **R9.7** **Una IA conectada** puede lo que puede la persona que la conectó, también con estos
+  permisos (Zócalo 11 · R2.2).
 
 ## Escenarios
 
 - **E66** **Dado** la pantalla de un rol, **cuando** se miran los permisos, **entonces** están en
   sus grupos (Usuarios, Vender, Catálogo, Depósito, Compras, Clientes, Caja, Negocio, Mejoras y
-  errores, Procesos, Sin conexión, Administración, Extensiones y Conectar una IA), y «Vender sobre el límite» y «Ajustar la caja»
+  errores, Procesos, Sin conexión, Administración, Configuración y Conectar una IA), y «Vender sobre el límite» y «Ajustar la caja»
   no se tildan solos al tildar ningún otro; al tildar «Ajustar la caja», «Ver los cierres de caja»
   se tilda solo.
 
@@ -73,18 +136,27 @@ Los números de las reglas son los mismos que en Zócalo.
   **entonces** puede pedir ver costos y márgenes, que arrancan ocultos (10 · R2.3), y no ve la
   ganancia del día (10 · R12.3).
 
-- **E82** **Dado** «Usuarios completo» sin instalar, **cuando** un Superadministrador autoriza a alguien, **entonces** elige entre Superadministrador, Administrador y Vendedor, uno o más.
+- **E82** **Dado** ningún rol armado, **cuando** un Superadministrador autoriza a alguien, **entonces** elige entre Superadministrador, Administrador y Vendedor, uno o más.
 
-- **E83** **Dado** «Usuarios completo» sin instalar, **cuando** un Administrador sin los permisos del Superadministrador autoriza a alguien, **entonces** elige entre Administrador y Vendedor (Zócalo 02 · R7.14).
+- **E83** **Dado** ningún rol armado, **cuando** un Administrador sin los permisos del Superadministrador autoriza a alguien, **entonces** elige entre Administrador y Vendedor (Zócalo 02 · R7.14).
 
 - **E84** **Dado** una persona con solo el rol Vendedor, **cuando** entra, **entonces** puede vender, también en cuenta corriente, ver las ventas del día, registrar devoluciones, cobrar cuentas corrientes, anotar retiros, gastos e ingresos y cerrar la caja; no puede anular ventas, no ve costos ni la ganancia y no puede cambiar ajustes.
 
-- **E86** **Dado** «Usuarios completo» sin instalar y una persona con solo Vendedor, **cuando** abre por la dirección Negocio → Resumen, **entonces** ve que le falta «Ver cómo va el negocio», con «Ir a Vender» y «Copiar el pedido», sin el desplegable.
+- **E86** **Dado** una persona con solo Vendedor, que no tiene «Ver las personas», **cuando** abre por la dirección Negocio → Resumen, **entonces** ve que le falta «Ver cómo va el negocio», con «Ir a Vender» y «Copiar el pedido», sin el desplegable.
 
-- **E87** **Dado** «Usuarios completo» instalada, **cuando** se abre Más → Usuarios, **entonces** está la pestaña Roles y se le pueden cambiar los permisos a Vendedor.
+- **E87** **Dado** una persona con «Administrar roles», **cuando** abre Más → Usuarios, **entonces** está la pestaña Roles y se le pueden cambiar los permisos a Vendedor.
 
-- **E88** **Dado** «Usuarios completo» sin instalar, **cuando** se instala «Conteos», **entonces** «Contar stock» lo tienen Administrador y Superadministrador, y Vendedor no.
+- **E88** **Dado** una instalación nueva, **cuando** se miran los roles, **entonces** «Contar stock» y «Conteos» los tienen Administrador y Superadministrador, y Vendedor no.
+
+- **E92** **Dado** una persona con solo Vendedor, **cuando** quiere anular una venta del día, **entonces** no puede.
+
+### Las extensiones son permisos
+
+- **E94** **Dado** un rol sin permisos de Catálogo, **cuando** se le tilda «Chatear con la IA»,
+  **entonces** «Lectores generados por IA» e «IA» se tildan solos y no se pueden destildar mientras
+  siga «Chatear con la IA».
+
+### Fuera de esta etapa (con la tienda, 18)
 
 - **E91** **Dado** Vendedor sin «Registrar devoluciones», cambiado con «Usuarios completo», y ninguna persona activa con un rol armado, **cuando** se desinstala la extensión, **entonces** Vendedor vuelve a tener «Registrar devoluciones».
 
-- **E92** **Dado** una persona con solo Vendedor, **cuando** quiere anular una venta del día, **entonces** no puede.

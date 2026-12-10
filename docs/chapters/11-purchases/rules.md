@@ -450,12 +450,12 @@ renglón por renglón y se confirma.
     pasa al corregir. Se cierra sola cuando el producto se cuenta (16) o se le hace un «Hay N» (09).
   - **«Hecho sin conexión»** (15): lo recibido sin conexión que el servidor rechaza.
 
-## 13. El núcleo y las extensiones
+## 13. Lo que ve cada rol
 
-- **R13.1** **Este capítulo es del núcleo:** entero, salvo lo hecho sin conexión (R11), que es de la extensión «Sin conexión» (15), y la foto leída con IA (R7), que es uno de los usos de la extensión «IA».
-- **R13.2** **Sin «IA»:** el comprobante se carga a mano y no se ofrece sacarle una foto.
-- **R13.3** **Sin «Sin conexión»:** recibir mercadería necesita conexión: sin ella se ve gris con «Sin conexión», y lo cargado sigue en la pantalla sin guardarse en el dispositivo.
-- **R13.4** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse. Con ella, las teclas de
+- **R13.1** **Este capítulo lo tiene cualquiera que use Compras,** entero, con sus permisos, salvo lo hecho sin conexión (R11), que pide «Trabajar sin conexión» (15), y la foto leída con IA (R7), que pide «IA» (02 · R9.2).
+- **R13.2** **Quien no tiene «IA»** carga el comprobante a mano y no se le ofrece sacarle una foto.
+- **R13.3** **Quien no tiene «Trabajar sin conexión»** necesita conexión para recibir mercadería: sin ella se ve gris con «Sin conexión», y lo cargado sigue en la pantalla sin guardarse en el dispositivo.
+- **R13.4** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse. Con ella, las teclas de
   cada pantalla son sus atajos de arranque ([pantallas](screens.md)).
 
 ## Escenarios
@@ -964,7 +964,7 @@ Los escenarios que piden lo de otro capítulo se prueban con él: el stock, «si
 E152), con el 16; lo hecho sin conexión (E135 a E139), con el 15; el alta del proveedor (E150,
 E151), con el 08; el proveedor en uso con más de un proveedor (E25), con la etapa c del 07.
 
-### El núcleo y las extensiones
+### Lo que ve cada rol
 
-- **E194** **Dado** «IA» sin instalar, **cuando** se carga un comprobante, **entonces** no hay botón para la foto y se tipea.
-- **E195** **Dado** «Sin conexión» sin instalar y una recepción a medio cargar, **cuando** se corta internet, **entonces** se ve gris con «Sin conexión», lo cargado sigue en la pantalla y se guarda al volver la conexión.
+- **E194** **Dado** una persona sin «IA», **cuando** carga un comprobante, **entonces** no hay botón para la foto y se tipea.
+- **E195** **Dado** una persona sin «Trabajar sin conexión» y una recepción a medio cargar, **cuando** se corta internet, **entonces** se ve gris con «Sin conexión», lo cargado sigue en la pantalla y se guarda al volver la conexión.

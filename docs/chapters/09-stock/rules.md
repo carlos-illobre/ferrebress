@@ -312,12 +312,12 @@ aunque el sistema diga que no hay.
   porcentaje y la cantidad del ajuste grande (R5.8), de arranque 50 % y 10. Valen desde el ajuste
   siguiente.
 
-## 11. El núcleo y las extensiones
+## 11. Lo que ve cada rol
 
-- **R11.1** **Este capítulo es del núcleo:** entero (Zócalo 07 · R1.1).
-- **R11.2** **Sin la extensión «Conteos» (16):** un producto «sin contar» pasa a tener un número solo con una corrección a mano (R5), y no se ven los sectores.
-- **R11.3** **Sin la extensión «Productos propios y combos»:** no hay combos que descuenten sus componentes.
-- **R11.4** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse. Con ella, las teclas de
+- **R11.1** **Este capítulo lo tiene cualquiera que use Stock,** entero, con sus permisos.
+- **R11.2** **Quien no tiene el permiso «Conteos» (16; 02 · R9.2)** no ve los sectores, y un producto «sin contar» le pasa a tener un número solo con una corrección a mano (R5).
+- **R11.3** **Un combo vendido descuenta sus componentes siempre,** lo venda quien lo venda (02 · R9.3); quien no tiene «Productos propios y combos» no ve los combos (10 · R20.4).
+- **R11.4** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse. Con ella, las teclas de
   cada pantalla son sus atajos de arranque ([pantallas](screens.md)).
 
 ## Escenarios
@@ -608,7 +608,7 @@ aunque el sistema diga que no hay.
 - **E99** **Dado** una anomalía «Ajuste grande», **cuando** quien tiene «Revisar las anomalías» la
   marca «Revisada» con una nota, **entonces** deja de estar entre las abiertas.
 
-### El núcleo y las extensiones
+### Lo que ve cada rol
 
-- **E116** **Dado** «Conteos» sin instalar y un producto «sin contar», **cuando** se lo corrige a mano a 12, **entonces** pasa a tener 12.
-- **E117** **Dado** «Conteos» sin instalar, **cuando** se abre la ficha de stock de un producto, **entonces** no tiene sector.
+- **E116** **Dado** una persona sin «Conteos» y un producto «sin contar», **cuando** lo corrige a mano a 12, **entonces** pasa a tener 12.
+- **E117** **Dado** una persona sin «Conteos», **cuando** abre la ficha de stock de un producto, **entonces** no tiene sector.

@@ -9,18 +9,18 @@ de GitHub no se usan.
 
 | Etapa | Qué abarca | Estado |
 |---|---|---|
-| 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás. Además, la tienda de extensiones (18), conectar una IA (19) y las versiones simplificadas de Usuarios (02), Configuración (04), Administración (06) y «Cómo va el negocio» (14) para el núcleo («El núcleo y las extensiones», abajo) | Aprobado |
+| 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás. Además, la tienda de extensiones (18, fuera de esta etapa), conectar una IA (19) y las versiones simplificadas de Usuarios (02), Configuración (04), Administración (06) y «Cómo va el negocio» (14), para quien no tiene el permiso que las completa («Las extensiones son permisos», abajo) | Aprobado |
 | 2. Diseño gráfico | Las versiones de todas las pantallas, también la entrada; la maqueta final. | Versiones aprobadas: Carlos eligió la 1.5, con el logo actual. Las otras (1, 2 y 3) y las propuestas de logo quedan en `docs/design/mockups/` como consulta. La maqueta final es la 1.5, en su carpeta (`docs/design/mockups/v15/`). Hecha la 2b: su revisión pantalla por pantalla contra las reglas, con dos revisiones independientes de cobertura, corregida ahí mismo y anotada en su `changes.md`. Aprobada: el análisis y el diseño UI/UX están cerrados |
-| 2c. Separar Zócalo | Lo genérico pasa a Zócalo, la plataforma (ADR-025): sus capítulos, reescritos sin palabras de ferretería, el lenguaje visual y las piezas de pantalla; Ferrebress queda con lo suyo. Va antes de seguir programando. Las tareas, en «Separar Zócalo», abajo | En curso: la documentación, hecha (T146); falta el diseño técnico de la separación (T151), y con él aprobado, el kit visual y las maquetas genéricas (T147) y el código (T149); los diseños técnicos genéricos se rehacen en Zócalo con la etapa 3 (T148) |
+| 2c. Separar Zócalo | Las reglas genéricas están en Zócalo (ADR-025), reescritas sin palabras de ferretería, y Ferrebress las cita. El código no se separa: Ferrebress se construye entero como un monolito, y un módulo pasa a Zócalo recién cuando otra aplicación lo necesite. Las tareas, en «Separar Zócalo», abajo | **En pausa, con Zócalo, hasta que otra aplicación necesite un módulo.** La documentación está hecha (T146) y las reglas genéricas quedan congeladas como están en el `main` de Zócalo; lo que quedó a medio hacer está en la rama `pausa-librerias` de los dos repositorios |
 | 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas. Los diseños de los módulos ya hechos pasan de las maquetas viejas a la 1.5 | Pendiente |
-| 4. Construcción | Las entregas, en el orden que fije Carlos. La primera es el núcleo, con la tienda de extensiones; después, las extensiones. La interfaz nueva de lo que ya está hecho | Pendiente |
+| 4. Construcción | Las entregas, en el orden que fije Carlos. Ferrebress entero, como un monolito, también lo que dicen los capítulos de Zócalo (con el MCP, 19, como cualquier módulo); sin extensiones: cada una es un permiso de rol (02 · R9). La interfaz nueva de lo que ya está hecho | Pendiente |
 | 5. Manual y despliegue | El manual de toda la aplicación y las instrucciones de despliegue | Pendiente |
 
 ## Etapas del producto
 
 | Etapa | Qué pasa | Termina cuando |
 |---|---|---|
-| a. Desarrollo | Se construyen los módulos, en el orden de abajo. Hay un solo ambiente: pruebas | Está el núcleo |
+| a. Desarrollo | Se construyen los módulos, en el orden de abajo. Hay un solo ambiente: pruebas | Están los módulos que Carlos fije para empezar a usarlo |
 | b. Pruebas reales | El empleado de la ferretería usa el sistema y se corrige lo que reporta. Se diseña el plan de copias de la base | No queda nada reportado sin resolver |
 | c. Producción | Primera versión en producción. Empiezan las copias de la base | — |
 
@@ -50,63 +50,62 @@ El mismo nombre se usa en el capítulo (`docs/chapters/NN-<module>/`), en el dis
 | 15 | `offline` | En dos etapas. **a. Entrar sin conexión** con la huella del celular (T109). **b. Trabajar sin conexión** al atender clientes y proveedores: lo hecho se guarda en el dispositivo, cifrado, y al volver la conexión el servidor lo revisa; lo que pasa se aplica y lo que no, va a anomalías (T110) | La etapa a, ahora, por pedido de Carlos; la b, desde el módulo 10 todo se programa para poder sumarla sin rehacer nada | a: 01; b: 10, 11 | a: hecha, con su manual en el capítulo «Entrar»; b: libre |
 | 16 | `stock-counts` | Contar por sector | | 09 | Libre |
 | 17 | `processes` | Los procesos del negocio, dibujados | Muy importante, pero puede ir al final | 02b | Libre |
-| 18 | `extension-store` | La tienda de extensiones: ver las extensiones, instalarlas y desinstalarlas en esta ferretería; cada una preparada para tener un precio, hoy todas gratis | Es del núcleo: sin ella no se suma ninguna extensión | 02b, 06a | Libre: reglas y maqueta 1.5 aprobadas |
-| 19 | `mcp` | Conectar una IA: una IA de afuera se conecta a Ferrebress por MCP y usa sus funciones como la persona que la conectó, primero solo para leer | Se analiza y se diseña ahora; se construye después del núcleo, como extensión | 18, 02b, 05 | Libre: reglas y maqueta 1.5 aprobadas |
+| 18 | `extension-store` | La tienda de extensiones: ver las extensiones, instalarlas y desinstalarlas en esta ferretería; cada una preparada para tener un precio | Fuera de esta etapa: no hay extensiones; cada una es un permiso de rol (02 · R9) | 02b, 06a | Fuera de esta etapa: reglas y maqueta 1.5 aprobadas |
+| 19 | `mcp` | Conectar una IA: una IA de afuera se conecta a Ferrebress por MCP y usa sus funciones como la persona que la conectó, primero solo para leer. Se programa acá, como cualquier módulo, con lo de Zócalo 11 | Lo usa quien tiene el permiso «Conectar una IA» (02 · R9.2) | 02b, 05 | Libre: reglas y maqueta 1.5 aprobadas |
 
-**Los capítulos de 00 a 06, 12, 15, 17, 18 y 19 están en Zócalo** (en Zócalo, 00 a 06, 09, 08, 12, 07 y
-11; la IA de 06, 08 y 18, en su capítulo 10); Ferrebress guarda de cada uno, con su número, lo que pone
-la ferretería, y 04 y 12 no tienen nada propio, así que no tienen capítulo acá. Su módulo sigue en
-este plan, con su estado, mientras su código viva en Ferrebress (T149); el plan de Zócalo lleva el
-mismo estado desde su lado ([plan de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/project/roadmap.md)).
+**Las reglas de los capítulos 00 a 06, 12, 15, 17, 18 y 19 están en Zócalo** (en Zócalo, 00 a 06, 09,
+08, 12, 07 y 11; la IA de 06, 08 y 18, en su capítulo 10), congeladas como están en su `main` mientras
+Zócalo esté en pausa (ADR-025). Ferrebress guarda de cada uno, con su número, lo que pone la
+ferretería, y 04 y 12 no tienen nada propio, así que no tienen capítulo acá. **Su código se programa
+acá,** como el de cualquier módulo, y su estado se lleva en este plan.
 
 Se pueden hacer a la vez dos módulos cuando ninguno depende del otro, ni directa ni
 indirectamente, y los dos tienen terminados los módulos de los que dependen. Por ejemplo, con 01 cerrado,
 pueden ir a la vez 02, 03, 04, 05 y 12. Cómo se trabaja en paralelo está en la
 constitución, «Trabajo en paralelo».
 
-## El núcleo y las extensiones
+## Las extensiones son permisos
 
-**El núcleo** es lo que no puede faltar: lo tiene toda instalación de Ferrebress y no se desinstala.
-**Las extensiones** son todo lo demás, más las versiones completas de lo que el núcleo trae
-simplificado: se instalan y se desinstalan desde la tienda de extensiones (18). Hoy son todas propias
-de Ferrebress y gratis; cada una queda preparada para tener un precio. Las extensiones de terceros y
-las que arme una IA quedan para más adelante. La primera entrega de la construcción (etapa 4) es el
-núcleo.
+**En esta etapa no hay extensiones ni tienda de extensiones.** En el servidor está todo instalado, y el
+Administrador, al armar los roles, decide qué puede ver y usar cada uno. Cada extensión de Zócalo y de
+Ferrebress es un permiso de rol, o un grupo de permisos; la equivalencia está una sola vez, en
+[02 · R9](../chapters/02-users/rules.md), y donde Zócalo o un capítulo dice «la extensión X», vale «el
+permiso X». La tienda (18), el catálogo firmado y el precio de las extensiones quedan fuera de esta
+etapa.
 
-Cada ferretería tiene su propio servidor, que Ferrebress aloja en la nube a nombre de ella, y qué
-extensiones tiene instaladas es de cada una (ADR-024; la [arquitectura](../technical/architecture.md),
-«Una instalación por ferretería»).
+Cada ferretería tiene su propio servidor, que Ferrebress aloja en la nube a nombre de ella (ADR-024; la
+[arquitectura](../technical/architecture.md), «Una instalación por ferretería»).
 
-| # | Módulo | Núcleo | Extensión |
+| # | Módulo | Para cualquiera que use la pantalla, con sus permisos | Con su permiso (02 · R9.2) |
 |---|---|---|---|
-| 00 | `app` | Entero | Los atajos de teclado, con Atajos de teclado (Zócalo 13): las flechas, las letras con Alt y las teclas de cada pantalla |
-| 01 | `sign-in` | Entero, salvo entrar sin conexión | — |
-| 02 | `users` | Simplificado: personas, con los roles fijos Superadministrador, Administrador y Vendedor | Usuarios completo |
-| 03 | `device-link` | El vínculo, el lector de códigos y las fotos para la computadora | Espejo |
-| 04 | `device-settings` | Simplificado: instalar y lo mío | Configuración completa |
-| 05 | `audit-log` | Entero | — |
-| 06 | `administration` | Simplificado: lo mínimo e indispensable y las anomalías abiertas | Administración completa; la pantalla IA, con IA |
-| 07 | `catalog` | Las etapas a y b | Duplicados e historia |
-| 08 | `price-lists` | La etapa a | Lectores generados por IA; Otros formatos y ofertas; la lista propia, con Productos propios y combos; las listas en dólares, con Productos en dólares |
+| 00 | `app` | Entero | Los atajos de teclado, con «Atajos de teclado» (Zócalo 13): las flechas, las letras con Alt y las teclas de cada pantalla |
+| 01 | `sign-in` | Entero, salvo entrar sin conexión | Entrar sin conexión, con «Trabajar sin conexión» |
+| 02 | `users` | Simplificado: personas, con los roles fijos Superadministrador, Administrador y Vendedor | Armar roles, con «Administrar roles»; las sesiones y huellas de cada persona, con «Cortar sesiones y huellas» |
+| 03 | `device-link` | El vínculo, el lector de códigos y las fotos para la computadora | «Espejo» |
+| 04 | `device-settings` | Simplificado: instalar y lo mío | «Configuración completa» |
+| 05 | `audit-log` | Entero | El filtro «vía IA», con «Conectar una IA» |
+| 06 | `administration` | Simplificado: lo mínimo e indispensable y las anomalías abiertas | «Administración completa»; la pantalla IA, con «IA» |
+| 07 | `catalog` | Las etapas a y b | «Duplicados e historia» |
+| 08 | `price-lists` | La etapa a | «Lectores generados por IA»; «Otros formatos y ofertas»; la lista propia, con «Productos propios y combos»; las listas en dólares, con «Productos en dólares» |
 | 09 | `stock` | Entero | — |
-| 10 | `sales` | Vender, con presupuestos, pedidos de clientes, la factura de ARCA, cambios y devoluciones | Productos propios y combos; Productos en dólares; sin conexión, con Sin conexión |
-| 11 | `purchases` | Entero, salvo sin conexión y la foto leída con IA | Sin conexión; IA |
-| 12 | `tickets` | — | Mejoras y errores |
-| 13 | `customers` | Entero, salvo sin conexión | Sin conexión |
-| 14 | `business-overview` | La caja y «Cómo va el negocio» simplificado | Cómo va el negocio completo |
-| 15 | `offline` | — | Sin conexión |
-| 16 | `stock-counts` | — | Conteos |
-| 17 | `processes` | — | Procesos |
-| 18 | `extension-store` | Entero | — |
-| 19 | `mcp` | — | Conectar una IA |
-| — | `keyboard-shortcuts` (Zócalo 13) | — (sin ella, todo con el mouse y el teclado del navegador) | Atajos de teclado, «Para vos»; los atajos de arranque, en las pantallas de cada capítulo |
+| 10 | `sales` | Vender, con presupuestos, pedidos de clientes, la factura de ARCA, cambios y devoluciones | «Productos propios y combos»; «Productos en dólares»; sin conexión, con «Trabajar sin conexión» |
+| 11 | `purchases` | Entero, salvo sin conexión y la foto leída con IA | «Trabajar sin conexión»; «IA» |
+| 12 | `tickets` | Avisar un error o pedir una mejora y ver los avisos propios | Atender los avisos, con «Atender mejoras y errores» |
+| 13 | `customers` | Entero, salvo sin conexión | «Trabajar sin conexión» |
+| 14 | `business-overview` | La caja y «Cómo va el negocio» simplificado | «Cómo va el negocio completo» |
+| 15 | `offline` | — | «Trabajar sin conexión» |
+| 16 | `stock-counts` | — | «Conteos» |
+| 17 | `processes` | — | «Ver procesos» y «Dibujar procesos» |
+| 18 | `extension-store` | Fuera de esta etapa | Fuera de esta etapa |
+| 19 | `mcp` | — | «Conectar una IA» |
+| — | `keyboard-shortcuts` (Zócalo 13) | — (sin el permiso, todo con el mouse y el teclado del navegador) | «Atajos de teclado»; los atajos de arranque, en las pantallas de cada capítulo |
 
-Cada capítulo lo dice en sus reglas («El núcleo y las extensiones»), con cómo andan sus pantallas sin
-cada extensión; la lista de las extensiones, en 18 · R7.2.
+Cada capítulo lo dice en sus reglas («Lo que ve cada rol»), con cómo andan sus pantallas para quien no
+tiene cada permiso.
 
-**Lo ya programado que pasa a una extensión** (Roles y la tarjeta con sesiones y huellas de 02, los
+**Lo ya programado que pasa a pedir un permiso** (Roles y la tarjeta con sesiones y huellas de 02, los
 colores y las demás preferencias de 04, los ajustes y Archivos de listas de 06, entrar sin conexión de
-15) se separa al rehacer la interfaz con la versión 1.5, en la etapa 4.
+15) se ajusta al rehacer la interfaz con la versión 1.5, en la etapa 4.
 
 ## Partes compartidas
 
@@ -147,6 +146,16 @@ paralelo»).
   ventana, una sola tabla de errores, la transacción con lo de después en un solo lugar y las
   consultas de más; en la aplicación, las piezas repetidas (cargar bajo demanda, cargando y
   reintentar, lo angosto, el buscador, la tarjeta, las pastillas) y los valores fuera de los tokens.
+
+- [ ] T152 [agente] El control de lo genérico, en `pnpm check`: el código de los módulos que vienen
+  de capítulos de Zócalo (00 a 06, 12, 15, 17 y 19, en el servidor y en la aplicación, y `platform/`)
+  no importa nada de los módulos propios de la ferretería (catálogo, listas de precios, stock, ventas,
+  compras, clientes, números del negocio y conteos). Va en `pnpm imports` (dependency-cruiser), como una
+  regla más junto a «`platform/` sin negocio», con la lista de los módulos genéricos en un solo lugar;
+  qué carpeta de `src/shared/` es de cuál se decide ahí. Lo que hoy lo rompe se arregla en la misma
+  tarea, sin cambiar lo que hace la aplicación (arquitectura, «Lo genérico y lo de la
+  ferretería»; ADR-025). Toca código común: se toma «Código común» antes. Antes de seguir programando
+  módulos genéricos (etapa 4).
 
 - [ ] T121 [agente] Bajar el tiempo de despliegue de ~5 min a ~2 min (análisis del 2026-11-04, sobre 17
   corridas), sin desplegar nada que no pasó el control: (1) construir las imágenes en paralelo con el
@@ -216,16 +225,16 @@ paralelo»).
 - [x] T136 [agente] El redondeo nuevo (06 · R3.2 y R3.6, 00 · R8.2): los pasos de $ 0,05 a
   $ 10.000 con un 1 o un 5, «sin redondeo» como un centavo y los precios con los decimales del
   paso. Hoy la lista es la vieja. Con 07a, que es donde se ven los precios.
-- [ ] T137 [carlos] Las reglas de navegación con el teclado (Zócalo 13 · R2.1 a R2.7), de la extensión
-  «Atajos de teclado» (Zócalo 13), iguales para toda la aplicación: Carlos las va pasando a medida que
+- [ ] T137 [carlos] Las reglas de navegación con el teclado (Zócalo 13 · R2.1 a R2.7), del permiso
+  «Atajos de teclado» (Zócalo 13; 02 · R9.2), iguales para toda la aplicación: Carlos las va pasando a medida que
   usa la aplicación, hasta llegar al juego que le sirve. Cada una es un cambio de regla en Zócalo 13 y
-  un archivo de `keyboard/navigation/rules/`, que pasa a ser parte de la extensión. Con
+  un archivo de `keyboard/navigation/rules/`, que es parte de los atajos de teclado. Con
   ellas, la navegación pasa a trabajar sobre los roles de accesibilidad (ADR-019) en vez de las
   marcas de hoy (`data-mark`, `data-layer`): cambia qué recorren las flechas, así que va con sus
   reglas.
 - [ ] T138 [agente] Las capas enchufables (ADR-020): sin conexión (con instalar y la versión
   nueva), el vínculo con su espejo, «Algo salió mal», el medidor de datos y la anotación de la
-  auditoría en el servidor pasan a sus carpetas, enganchados en puntos con nombre del núcleo, con los controles de `pnpm check`. Y
+  auditoría en el servidor pasan a sus carpetas, enganchados en puntos con nombre del centro del código, con los controles de `pnpm check`. Y
   el tiempo real, en sus tres partes: el protocolo en `src/shared/realtime/`, el hub y el canal sin
   nada de la ferretería, y los temas de cada módulo en su `realtime.ts`.
   Sin cambiar lo que hace la aplicación. Después de T134, que hace lo mismo con el teclado.
@@ -249,34 +258,39 @@ paralelo»).
 
 ## Separar Zócalo (etapa 2c)
 
-Lo genérico pasa a Zócalo (ADR-025); el plan de Zócalo tiene las mismas tareas desde su lado.
+**En pausa, con Zócalo** (ADR-025). Las tareas que faltan (T147, T148, T149 y T151) se retoman cuando
+otra aplicación necesite un módulo, y entonces se mudan de a un módulo por vez; T150 queda decidida
+para ese día. Lo que quedó a medio hacer está en la rama `pausa-librerias` de Ferrebress y de Zócalo.
+Mientras tanto, las reglas genéricas quedan congeladas como están en el `main` de Zócalo, Ferrebress
+las cita sin copiarlas, y su código se programa acá; T152 cuida que mudarlo después sea barato.
 
 - [x] T146 [agente] La documentación: los capítulos genéricos (00 a 06, 12, 15, 17, 18 y 19, y la IA
   de 06, 08 y 18) pasaron a Zócalo reescritos sin palabras de ferretería, con la constitución, el
   glosario, la arquitectura, los ADR 001 a 020, la instalación y las extensiones (ADR-024) y el
   lenguaje visual. Acá quedan, con su número, lo que pone la ferretería y las referencias «Zócalo NN ·
   Rx»; los ADR genéricos apuntan al de Zócalo.
-- [ ] T151 [agente] El diseño técnico de la separación, primera pieza de la etapa 3, con sus revisiones
+- [ ] T151 [agente] En pausa: cuando otra aplicación necesite un módulo. El diseño técnico de la separación, primera pieza de la etapa 3, con sus revisiones
   de diseño y de seguridad, que aprueba Carlos: qué va en Zócalo y qué queda en
   Ferrebress, el kit visual con Zócalo (Zócalo ADR-022) y cómo lo toman las maquetas y el
   visor publicado, la aplicación de ejemplo de Zócalo, cómo se fija la versión, que al servidor vaya
   solo el núcleo y qué controles
   corren en cada repositorio. T147 y T149 dependen de esta.
-- [ ] T147 [agente] Mudar a Zócalo el kit visual y las maquetas genéricas de `docs/design/` (el kit de
+- [ ] T147 [agente] En pausa: cuando otra aplicación necesite un módulo. Mudar a Zócalo el kit visual y las maquetas genéricas de `docs/design/` (el kit de
   la 1.5, sus muestrarios, sus notas y las maquetas de las pantallas de los capítulos de Zócalo); acá
   quedan el logo, la escena de la entrada, los colores de los medios de pago y las maquetas de la
   ferretería. El kit viaja con Zócalo y las maquetas de Ferrebress lo toman de ahí
   (ADR-025). Depende de T151.
-- [ ] T148 [agente] Los diseños técnicos de los módulos genéricos (`docs/technical/modules/`, con sus
+- [ ] T148 [agente] En pausa: cuando otra aplicación necesite un módulo. Los diseños técnicos de los módulos genéricos (`docs/technical/modules/`, con sus
   revisiones), lo genérico de `mobile-data.md` y la revisión de la separación de la vista: no se mudan
   tal cual, se rehacen sin palabras de ferretería en Zócalo con el diseño técnico de cada módulo
   (etapa 3). Cuáles van, en el índice de `docs/technical/modules/`.
-- [ ] T149 [agente] Mudar el código a Zócalo (etapa 3): la plataforma, las piezas de la vista, los
+- [ ] T149 [agente] En pausa: cuando otra aplicación necesite un módulo, y de a un módulo. Mudar el código a Zócalo: la plataforma, las piezas de la vista, los
   módulos de sus capítulos, `packages/` y los controles; Ferrebress pasa a usar Zócalo como submódulo sin cambiar
   lo que hace. Depende de T150 y T151.
 - [x] T150 [carlos] Dónde se publica el paquete de Zócalo y cómo se prueba un cambio en Zócalo y en
   Ferrebress a la vez: Zócalo adentro de Ferrebress como submódulo de git, fijado en una etiqueta de
-  versión, sin publicar un paquete (ADR-022 de Zócalo).
+  versión, sin publicar un paquete (ADR-022 de Zócalo). En pausa, con Zócalo: vale para cuando se
+  retome.
 
 ## Tareas futuras
 
@@ -299,15 +313,15 @@ No se construyen ahora; el diseño no les cierra la puerta.
   acuerdo de claves de HTTPS ya resiste con T144.
 - [x] T100 [carlos] Factura electrónica de ARCA. Hecho: analizada en Vender (10, la facturación).
 - [ ] T101 [carlos] Venta online, con devoluciones. Fuera de esta versión.
-- [x] T102 [carlos] Licencias para otras ferreterías, cada una con su instalación. Hecho: analizada: una instalación por ferretería y la tienda de extensiones (ADR-024, capítulo 18).
+- [x] T102 [carlos] Licencias para otras ferreterías, cada una con su instalación. Hecho: analizada: una instalación por ferretería (ADR-024); la tienda de extensiones (18), fuera de esta etapa.
 - [x] T103 [carlos] Buscar un producto sacándole una foto. Hecho: analizada en Catálogo (07), como parte de «Duplicados e historia».
 - [x] T104 [carlos] Devoluciones con reintegro o saldo a favor. Hecho: analizada en Vender (10, después de la venta).
 - [x] T105 [carlos] Productos propios y combos armados por la ferretería, con su código y su
-  precio, cuando haya datos de producción. Hecho: analizada en Listas (08) y Vender (10), como la extensión «Productos propios y combos».
+  precio, cuando haya datos de producción. Hecho: analizada en Listas (08) y Vender (10), con el permiso «Productos propios y combos» (02 · R9.2).
 - [ ] T106 [carlos] Análisis de los datos guardados (rotación, combos), con una herramienta de
   análisis que lea la auditoría (ADR-004). Fuera de esta versión.
 - [x] T108 [carlos] Productos que se venden en dólares: cómo se muestran y se cobran los importes
-  en otra moneda. Hecho: analizada en Listas (08), Vender (10) y Administración (06), como la extensión «Productos en dólares».
+  en otra moneda. Hecho: analizada en Listas (08), Vender (10) y Administración (06), con el permiso «Productos en dólares» (02 · R9.2).
 - [x] T109 [agente] Módulo 15, etapa a (Entrar sin conexión): entrar sin conexión con la huella del
   celular, verificada en el dispositivo con la llave pública guardada; la firma viaja con lo que se
   manda como prueba y el servidor la verifica al volver la conexión. Solo la cuenta vinculada a ese

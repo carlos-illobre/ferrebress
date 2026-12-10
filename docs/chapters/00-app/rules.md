@@ -72,11 +72,12 @@ reglas son los mismos que en Zócalo.
   corriente), en las cuatro paletas y en los dos modos (Zócalo 00 · R11.10). El tono puede variar de
   una paleta a otra, pero un medio de pago nunca se confunde con otro ni con la acción principal.
 
-## 12. El núcleo y las extensiones
+## 12. Lo que ve cada rol
 
-- **R12.1** **Este capítulo es del núcleo,** entero, como el de Zócalo. Las pestañas de R1.2 que da
-  una extensión se ven solo con ella instalada (Zócalo 00 · R12.2).
-- **R12.2** **Sin «Atajos de teclado»** (Zócalo 13), todo se hace con el mouse, y el teclado hace solo
+- **R12.1** **Este capítulo lo tiene cualquiera,** entero, como el de Zócalo. Las pestañas de R1.2
+  que da uno de los permisos que reemplazan a las extensiones (02 · R9.2) las ve solo quien lo tiene
+  (Zócalo 00 · R12.2).
+- **R12.2** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse, y el teclado hace solo
   lo del navegador (Zócalo 00 · R2.16). Ferrebress no tiene un capítulo propio de atajos: cada
   capítulo dice los suyos de arranque en sus pantallas (punto «Los atajos de arranque»;
   Zócalo 13 · R4.1).
@@ -171,11 +172,11 @@ reglas son los mismos que en Zócalo.
   oscuro, **entonces** cada medio de pago tiene su color y no se confunde con otro ni con la acción,
   cada señal se lee como tal y todo texto tiene un contraste de 4,5:1 o más.
 
-### El núcleo y las extensiones
+### Lo que ve cada rol
 
-- **E91** **Dado** «Conteos» sin instalar, **cuando** se abre Depósito, **entonces** las pestañas son Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir, sin Conteos y sin «Pronto».
+- **E91** **Dado** una persona sin «Conteos», **cuando** abre Depósito, **entonces** las pestañas son Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir, sin Conteos y sin «Pronto».
 
-- **E92** **Dado** «Cómo va el negocio completo» sin instalar, **cuando** quien tiene «Ver la ganancia» abre Negocio, **entonces** ve Resumen · Gastos · Clientes · Proveedores, en ese orden.
+- **E92** **Dado** una persona con «Ver la ganancia» y sin «Cómo va el negocio completo», **cuando** abre Negocio, **entonces** ve Resumen · Gastos · Clientes · Proveedores, en ese orden.
 
 ### La marca
 

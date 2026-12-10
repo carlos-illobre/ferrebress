@@ -4,7 +4,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** La caja es del núcleo, entera; «Cómo va el negocio», en su versión simplificada; «Cómo va el negocio completo» es una extensión. Sin «Atajos de teclado» (Zócalo 13), todo se hace con el mouse (R18).
+**Lo que ve cada rol:** la caja, entera, y «Cómo va el negocio» en su versión simplificada, cualquiera que los use, con sus permisos; la versión completa, quien tiene además el permiso «Cómo va el negocio completo». Quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse (R18; 02 · R9.2).
 
 ## Lo decidido hasta ahora: la caja
 
@@ -184,11 +184,11 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 - **Negocio → Resumen, Ventas, Compras, Inventario, Gastos y «Para el contador».**
 
-## El núcleo y la extensión
+## Lo que ve cada rol
 
-- **El núcleo y «Cómo va el negocio completo»:** en el núcleo, la caja entera y Negocio → Resumen (hoy,
+- **«Cómo va el negocio completo»:** sin ese permiso, la caja entera y Negocio → Resumen (hoy,
   semana, mes o año; ventas, medios de pago, ganancia, gastos y resultado contra el período anterior; enlaces
-  a lo que deben los clientes y a la deuda con proveedores) y Gastos, sin «todos los meses». La extensión
+  a lo que deben los clientes y a la deuda con proveedores) y Gastos, sin «todos los meses». El permiso
   suma Ventas, Compras, Inventario, Para el contador, Lo que no se vendió, el rango, el año pasado, el gráfico,
   el resumen en palabras, los gastos que se repiten y las planillas (R18).
 

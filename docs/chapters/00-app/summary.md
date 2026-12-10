@@ -6,7 +6,7 @@ completas en [rules.md](rules.md).
 
 **Estado:** aprobado.
 
-**Entrega:** Núcleo, entero (R12).
+**Lo que ve cada rol:** el capítulo entero, salvo las pestañas que pide un permiso de los que reemplazan a las extensiones (02 · R9.2) y los atajos, con «Atajos de teclado» (R12).
 
 ## Cada regla en una línea
 

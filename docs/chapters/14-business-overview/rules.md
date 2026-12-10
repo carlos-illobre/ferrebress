@@ -481,13 +481,13 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
   Las tres primeras quedan abiertas hasta que alguien las marca revisadas.
 
-## 18. El núcleo y las extensiones
+## 18. Lo que ve cada rol
 
-- **R18.1** **Del núcleo:** la caja, entera (R1 a R8), salvo lo que se hace sin conexión, que es de la extensión «Sin conexión» (15); y «Cómo va el negocio» simplificado (R18.2).
-- **R18.2** **«Cómo va el negocio», en el núcleo:** Negocio → Resumen y Gastos, además de Clientes (13) y Proveedores (11). **Resumen:** el período (hoy, esta semana, este mes o este año, sin rango); de las ventas, el total, la cantidad, el promedio por venta y el reparto por medio de pago; con «Ver la ganancia», la ganancia bruta, los gastos y el resultado (R12); cada número comparado con el período anterior (R10), sin el año pasado; y un toque para ir a lo que deben los clientes (13) y, con «Ver la deuda con proveedores», a la deuda con proveedores (11). Se calcula al abrir y con «Actualizar», y cada número abre de dónde sale (R9). **Gastos:** cargar los que no salen de la caja y ver los cargados (R14), sin «todos los meses». Los permisos son los de R9.2.
-- **R18.3** **La extensión «Cómo va el negocio completo»:** las pestañas Ventas, Compras, Inventario, Para el contador y Lo que no se vendió (R11, R13, R15, R16; 10 · R19.4); el rango de fechas y la comparación con el mismo período del año pasado (R10); el gráfico y el resumen en palabras (R9, R10); los gastos «todos los meses» (R14); y bajar las planillas (R9.8).
-- **R18.4** **Al desinstalarla:** los gastos «todos los meses» dejan de proponerse y vuelven a proponerse al instalarla de nuevo (Zócalo 07 · R4.5).
-- **R18.5** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse, también pasar de un paso
+- **R18.1** **Para cualquiera que los use, con sus permisos:** la caja, entera (R1 a R8), salvo lo que se hace sin conexión, que pide «Trabajar sin conexión» (15; 02 · R9.2); y «Cómo va el negocio» simplificado (R18.2).
+- **R18.2** **«Cómo va el negocio», simplificado,** para quien no tiene «Cómo va el negocio completo»: Negocio → Resumen y Gastos, además de Clientes (13) y Proveedores (11). **Resumen:** el período (hoy, esta semana, este mes o este año, sin rango); de las ventas, el total, la cantidad, el promedio por venta y el reparto por medio de pago; con «Ver la ganancia», la ganancia bruta, los gastos y el resultado (R12); cada número comparado con el período anterior (R10), sin el año pasado; y un toque para ir a lo que deben los clientes (13) y, con «Ver la deuda con proveedores», a la deuda con proveedores (11). Se calcula al abrir y con «Actualizar», y cada número abre de dónde sale (R9). **Gastos:** cargar los que no salen de la caja y ver los cargados (R14), sin «todos los meses». Los permisos son los de R9.2.
+- **R18.3** **El permiso «Cómo va el negocio completo»** (02 · R9.2) suma: las pestañas Ventas, Compras, Inventario, Para el contador y Lo que no se vendió (R11, R13, R15, R16; 10 · R19.4); el rango de fechas y la comparación con el mismo período del año pasado (R10); el gráfico y el resumen en palabras (R9, R10); los gastos «todos los meses» (R14); y bajar las planillas (R9.8).
+- **R18.4** **Fuera de esta etapa, con la tienda (18):** al desinstalarla, los gastos «todos los meses» dejan de proponerse y vuelven a proponerse al instalarla de nuevo (Zócalo 07 · R4.5).
+- **R18.5** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse, también pasar de un paso
   al otro del cierre de caja. Con ella, las teclas de cada pantalla son sus atajos de arranque
   ([pantallas](screens.md)).
 
@@ -914,12 +914,12 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **E139** **Dado** «Para el contador» abierto en diciembre, **cuando** se elige el mes, **entonces**
   se ofrecen de enero a diciembre de ese año, se abre en noviembre y diciembre dice «en curso».
 
-### El núcleo y las extensiones
+### Lo que ve cada rol
 
-- **E151** **Dado** «Cómo va el negocio completo» sin instalar, **cuando** quien tiene «Ver la ganancia» abre Negocio → Resumen, **entonces** elige entre hoy, esta semana, este mes y este año, y ve el total, la cantidad, el promedio, el reparto por medio de pago, la ganancia bruta, los gastos y el resultado, cada uno contra el período anterior.
-- **E152** **Dado** «Cómo va el negocio completo» sin instalar, **cuando** se toca un número del resumen, **entonces** se ve de dónde sale, sin la comparación con el año pasado.
-- **E153** **Dado** «Cómo va el negocio completo» sin instalar, **cuando** quien tiene «Ver cómo va el negocio» y no «Ver la ganancia» abre el resumen, **entonces** ve las ventas, sin ganancia, gastos ni resultado.
-- **E154** **Dado** «Cómo va el negocio completo» sin instalar, **cuando** se carga un gasto en Negocio → Gastos, **entonces** no se ofrece «todos los meses».
-- **E155** **Dado** «Cómo va el negocio completo» sin instalar, **cuando** se abre el resumen, **entonces** no hay gráfico, ni resumen en palabras, ni «Bajar planilla».
-- **E156** **Dado** «Cómo va el negocio completo» instalada, **cuando** se abre Negocio, **entonces** están Resumen · Ventas · Compras · Inventario · Gastos · Para el contador · Clientes · Proveedores · Lo que no se vendió.
-- **E157** **Dado** «Sin conexión» sin instalar, **cuando** se corta internet al cerrar la caja, **entonces** no se puede cerrar: se ve gris con «Sin conexión» y lo contado sigue en la pantalla.
+- **E151** **Dado** una persona con «Ver la ganancia» y sin «Cómo va el negocio completo», **cuando** abre Negocio → Resumen, **entonces** elige entre hoy, esta semana, este mes y este año, y ve el total, la cantidad, el promedio, el reparto por medio de pago, la ganancia bruta, los gastos y el resultado, cada uno contra el período anterior.
+- **E152** **Dado** una persona sin «Cómo va el negocio completo», **cuando** toca un número del resumen, **entonces** ve de dónde sale, sin la comparación con el año pasado.
+- **E153** **Dado** una persona con «Ver cómo va el negocio», sin «Ver la ganancia» y sin «Cómo va el negocio completo», **cuando** abre el resumen, **entonces** ve las ventas, sin ganancia, gastos ni resultado.
+- **E154** **Dado** una persona sin «Cómo va el negocio completo», **cuando** carga un gasto en Negocio → Gastos, **entonces** no se ofrece «todos los meses».
+- **E155** **Dado** una persona sin «Cómo va el negocio completo», **cuando** abre el resumen, **entonces** no hay gráfico, ni resumen en palabras, ni «Bajar planilla».
+- **E156** **Dado** un Administrador, que tiene todos los permisos, **cuando** abre Negocio, **entonces** están Resumen · Ventas · Compras · Inventario · Gastos · Para el contador · Clientes · Proveedores · Lo que no se vendió.
+- **E157** **Dado** una persona sin «Trabajar sin conexión», **cuando** se corta internet al cerrar la caja, **entonces** no se puede cerrar: se ve gris con «Sin conexión» y lo contado sigue en la pantalla.

@@ -199,7 +199,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 
 Las palabras de la aplicación en general (el marco, usuarios y acceso, sin conexión, el celular y la
 computadora, administración, el núcleo y las extensiones, la auditoría, los avisos y los procesos)
-están en el [glosario de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/project/glossary.md) y valen igual acá. Lo que la ferretería pone en ellas:
+están en el [glosario de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/project/glossary.md), como está en su `main` mientras Zócalo esté en pausa (ADR-025), y valen igual acá. Lo que la ferretería pone en ellas:
 
 | Castellano | Qué es | En el código |
 |---|---|---|
@@ -211,7 +211,10 @@ están en el [glosario de Zócalo](https://github.com/carlos-illobre/zocalo/blob
 | Paso del redondeo | El múltiplo al que se redondea: $ 1.000, $ 500… o sin redondeo | `roundingStep` |
 | Margen rápido | Uno de los cinco márgenes que se eligen de un toque para un producto | `quickMargin` |
 | Usos de la IA de Ferrebress | Los lectores, el chat con la IA, los comprobantes de compra, los duplicados y buscar con una foto | `aiUse` |
-| Catálogo de Ferrebress | El catálogo de extensiones de Ferrebress, con las de Zócalo y las suyas, firmadas por Ferrebress | `extensionCatalog` |
-| Para toda la ferretería | Lo que Zócalo llama «Para todo el negocio» | `storeWide`, hasta que el código se mude a Zócalo (`businessWide`) |
-| Precio de la extensión | Lo que cuesta instalarla; hoy todas son gratis | `extensionPrice` |
+| Núcleo | En esta etapa no hay núcleo aparte: está todo instalado. Donde Zócalo dice «del núcleo», es lo que tiene cualquiera que use esa pantalla, con los permisos que ya pide (02 · R9.3) | `core` |
+| Extensión | En esta etapa, un permiso de rol (02 · R9.2): «la extensión X» se lee «el permiso X». No se instala ni se desinstala | `extension` |
+| Permiso de extensión | Uno de los permisos que reemplazan a las extensiones: deja ver y usar lo que la extensión agregaba (02 · R9.2) | `featurePermission` |
+| Catálogo de Ferrebress | El catálogo de extensiones de Ferrebress, firmadas por Ferrebress. Fuera de esta etapa, con la tienda (18) | `extensionCatalog` |
+| Para toda la ferretería | Lo que Zócalo llama «Para todo el negocio». Fuera de esta etapa, con la tienda (18) | `storeWide` |
+| Precio de la extensión | Lo que cuesta instalarla. Fuera de esta etapa, con la tienda (18) | `extensionPrice` |
 | Cabecera de Ferrebress | La cabecera propia de la aplicación en las respuestas | `X-Ferrebress` |

@@ -6,7 +6,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo, con presupuestos, pedidos de clientes, la factura de ARCA, cambios y devoluciones. Extensiones: «Productos propios y combos», «Productos en dólares» y «Sin conexión»; sin esta, vender necesita conexión. Sin «Atajos de teclado» (Zócalo 13), todo se hace con el mouse, también cobrar, y el lector de mostrador sigue andando (R6.8, R20).
+**Lo que ve cada rol:** cualquiera que use Vender, con sus permisos, vende, con presupuestos, pedidos de clientes, la factura de ARCA, cambios y devoluciones. Con su permiso cada una (02 · R9.2): «Productos propios y combos», «Productos en dólares» y «Trabajar sin conexión»; sin este, vender necesita conexión. Quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse, también cobrar, y el lector de mostrador sigue andando (R6.8, R20).
 
 ## Lo decidido hasta ahora
 

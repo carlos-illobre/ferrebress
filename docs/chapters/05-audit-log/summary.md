@@ -5,7 +5,7 @@ Lo que Ferrebress pone en Quién hizo qué de Zócalo. El registro y su pantalla
 
 **Estado:** reglas aprobadas.
 
-**Entrega:** Núcleo.
+**Lo que ve cada rol:** el capítulo entero, con los permisos de Zócalo 05.
 
 ## Cada regla en una línea
 

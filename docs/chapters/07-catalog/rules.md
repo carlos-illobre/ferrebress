@@ -493,13 +493,13 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   cualquier pantalla (R6.1): la sugerencia abierta, lo elegido antes de unir y los filtros de la
   historia.
 
-## 17. El núcleo y las extensiones
+## 17. Lo que ve cada rol
 
-- **R17.1** **Del núcleo:** las etapas a y b: el producto, el margen y el precio, buscar, quién ve qué, el código de barras y la foto con la cámara del celular (R1 a R9).
-- **R17.2** **La etapa c es la extensión «Duplicados e historia»:** el proveedor en uso, encontrar duplicados, unir, separar, la historia y buscar con una foto (R10 a R16). Sin ella: no está la pestaña Duplicados, la ficha no tiene la historia ni los proveedores de un producto unido, y la búsqueda no tiene el botón de la foto. Cada producto toma el costo de su proveedor.
-- **R17.3** **Buscar con una foto y las sugerencias de duplicados con IA:** necesitan además la extensión «IA»: sin ella, la búsqueda no tiene el botón de la foto y las sugerencias salen solo de las reglas.
-- **R17.4** **Desinstalar «Duplicados e historia»:** no deja mientras haya productos unidos: primero se separan (18 · R4.3).
-- **R17.5** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse, y la búsqueda sigue
+- **R17.1** **Para cualquiera que use Catálogo,** con sus permisos: las etapas a y b: el producto, el margen y el precio, buscar, quién ve qué, el código de barras y la foto con la cámara del celular (R1 a R9).
+- **R17.2** **La etapa c es del permiso «Duplicados e historia»** (02 · R9.2): el proveedor en uso, encontrar duplicados, unir, separar, la historia y buscar con una foto (R10 a R16). Quien no lo tiene: no ve la pestaña Duplicados, la ficha no tiene la historia ni los proveedores de un producto unido, y la búsqueda no tiene el botón de la foto. El costo de un producto unido sale del proveedor en uso para todos (02 · R9.3).
+- **R17.3** **Buscar con una foto y las sugerencias de duplicados con IA:** piden además el permiso «IA» (02 · R9.3): quien no lo tiene no ve el botón de la foto, y las sugerencias que pide salen solo de las reglas.
+- **R17.4** **Fuera de esta etapa, con la tienda (18):** desinstalar «Duplicados e historia» no deja mientras haya productos unidos: primero se separan (18 · R4.3).
+- **R17.5** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse, y la búsqueda sigue
   andando con un lector por USB (R7.6). Con ella, las teclas de la lista y de la ficha son sus atajos
   de arranque ([pantallas](screens.md)), que cada persona puede cambiar.
 
@@ -949,12 +949,15 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   de Catálogo en el celular, **entonces** el botón se ve apagado, dice «La IA está apagada», y se
   puede tipear.
 
-### El núcleo y las extensiones
+### Lo que ve cada rol
 
-- **E162** **Dado** «Duplicados e historia» sin instalar, **cuando** se abre Catálogo, **entonces** las pestañas son Productos · Listas · Ítems libres.
-- **E163** **Dado** «Duplicados e historia» sin instalar, **cuando** se abre la ficha de un producto, **entonces** no tiene la historia.
-- **E164** **Dado** «Duplicados e historia» instalada y «IA» sin instalar, **cuando** se busca en el celular, **entonces** no hay botón de la foto y se tipea.
-- **E166** **Dado** «Atajos de teclado» sin instalar, **cuando** se abre Catálogo → Productos en la
+- **E162** **Dado** una persona sin «Duplicados e historia», **cuando** abre Catálogo, **entonces** las pestañas son Productos · Listas · Ítems libres.
+- **E163** **Dado** una persona sin «Duplicados e historia», **cuando** abre la ficha de un producto, **entonces** no tiene la historia.
+- **E164** **Dado** una persona con «Duplicados e historia» y sin «IA», **cuando** busca en el celular, **entonces** no hay botón de la foto y se tipea.
+- **E166** **Dado** una persona sin «Atajos de teclado», **cuando** abre Catálogo → Productos en la
   computadora, **entonces** las letras con Alt no hacen nada, ningún renglón muestra la marca de las
   flechas, y todo se hace con el mouse: elegir un producto, el margen rápido, «Otras cosas» y la foto.
+
+#### Fuera de esta etapa (con la tienda, 18)
+
 - **E165** **Dado** dos productos unidos, **cuando** se quiere desinstalar «Duplicados e historia», **entonces** no deja y dice que hay productos unidos para separar.

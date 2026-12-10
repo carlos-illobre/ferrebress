@@ -273,11 +273,11 @@ Van en el grupo de los precios (R1.3).
   Son las cinco funcionalidades que usan IA. Una funcionalidad nueva que la use suma acá su renglón,
   con su camino sin IA escrito en su capítulo.
 
-## 23. El núcleo y las extensiones
+## 23. Lo que ve cada rol
 
-- **R23.1** **Lo de Ferrebress en el núcleo de Administración:** el redondeo (R3), los márgenes rápidos (R4), los datos del negocio, el CUIT y el certificado de ARCA y el monto para pedir el DNI (R16.1), las categorías de gastos (R20.2, R20.3) y el fondo para el cambio (R20.1), que cada cierre de caja propone (14 · R5.1); y el acceso a Lectores (08).
-- **R23.4** **Con «Administración completa»:** los demás ajustes de Ferrebress (R8, R12, R14.4, R15, R17 a R19, R20.1 salvo el fondo para el cambio, y los demás de R16.1: el plazo de una factura pendiente y los días del enlace a la factura) y Archivos de listas (R10). Sin ella, cada archivo de una lista se borra solo, como dice R8.
-- **R23.6** **La cotización del dólar y los días sin cambiarla (R14.1 a R14.3):** son de la extensión «Productos en dólares».
+- **R23.1** **Lo de Ferrebress en la versión simplificada de Administración,** que ve cualquiera que entra a Administración: el redondeo (R3), los márgenes rápidos (R4), los datos del negocio, el CUIT y el certificado de ARCA y el monto para pedir el DNI (R16.1), las categorías de gastos (R20.2, R20.3) y el fondo para el cambio (R20.1), que cada cierre de caja propone (14 · R5.1); y el acceso a Lectores (08).
+- **R23.4** **Con el permiso «Administración completa»** (02 · R9.2): los demás ajustes de Ferrebress (R8, R12, R14.4, R15, R17 a R19, R20.1 salvo el fondo para el cambio, y los demás de R16.1: el plazo de una factura pendiente y los días del enlace a la factura) y Archivos de listas (R10). Quien no lo tiene no los ve ni los cambia; valen igual, con el valor que tengan, y cada archivo de una lista se borra solo, como dice R8.
+- **R23.6** **La cotización del dólar y los días sin cambiarla (R14.1 a R14.3):** los ve quien tiene el permiso «Productos en dólares» (02 · R9.2).
 
 ## Escenarios
 
@@ -419,8 +419,8 @@ Van en el grupo de los precios (R1.3).
   clave, las cinco andan sin tocar ningún interruptor.
 - **E90** **Dado** «Lectores de listas» prendido y «Chat con la IA» apagado, **cuando** se mira la
   pantalla, **entonces** cada uno muestra su gasto del mes y su modelo por separado.
-- **E100** **Dado** «Administración completa» sin instalar, **cuando** un Administrador abre Más → Administración, **entonces** ve el redondeo, los márgenes rápidos, la zona horaria, los datos del negocio y la factura (el monto para pedir el DNI), las categorías de gastos, el fondo para el cambio, Anomalías y Lectores, y nada más.
-- **E101** **Dado** «Administración completa» sin instalar, **cuando** se vende con un descuento del 12 %, **entonces** vale el tope de arranque, 10 %, aunque nadie lo pueda ver ni cambiar.
-- **E103** **Dado** «Administración completa» instalada y «Conteos» instalada, **cuando** se abre Administración, **entonces** está el grupo del depósito con los ajustes de los conteos.
-- **E106** **Dado** «Administración completa» sin instalar, **cuando** se busca Archivos de listas, **entonces** no está, y un archivo de una lista que nunca se aplicó se borra solo a los 30 días.
-- **E107** **Dado** el tope de descuento cambiado a 15 % y «Administración completa» desinstalada, **cuando** se vende con 12 % de descuento, **entonces** vale el 15 %; **y cuando** se instala de nuevo, **entonces** el ajuste se ve en 15 %.
+- **E100** **Dado** un Administrador sin «Administración completa», **cuando** abre Más → Administración, **entonces** ve el redondeo, los márgenes rápidos, la zona horaria, los datos del negocio y la factura (el monto para pedir el DNI), las categorías de gastos, el fondo para el cambio, Anomalías y Lectores, y nada más.
+- **E101** **Dado** el tope de descuento sin cambiar, **cuando** quien no tiene «Administración completa» vende con un descuento del 12 %, **entonces** vale el tope de arranque, 10 %, aunque no lo pueda ver ni cambiar.
+- **E103** **Dado** una persona con «Administración completa» y «Conteos», **cuando** abre Administración, **entonces** está el grupo del depósito con los ajustes de los conteos.
+- **E106** **Dado** una persona sin «Administración completa» y el ajuste sin cambiar, **cuando** busca Archivos de listas, **entonces** no está, y un archivo de una lista que nunca se aplicó se borra solo a los 30 días.
+- **E107** **Dado** el tope de descuento cambiado a 15 % y un rol al que se le sacó «Administración completa», **cuando** alguien con ese rol vende con 12 % de descuento, **entonces** vale el 15 %; **y cuando** se le da de nuevo el permiso, **entonces** ve el ajuste en 15 %.

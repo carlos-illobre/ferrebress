@@ -5,7 +5,7 @@ fotos para la computadora son de Zócalo (Zócalo 03). Reglas completas en [rule
 
 **Estado:** aprobado.
 
-**Entrega:** Núcleo; el espejo es la extensión «Espejo» de Zócalo.
+**Lo que ve cada rol:** el capítulo entero, para cualquiera; el espejo, quien tiene el permiso «Espejo» (Zócalo 03 · R11.2; 02 · R9.2).
 
 ## Cada regla en una línea
 

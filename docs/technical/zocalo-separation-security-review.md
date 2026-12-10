@@ -1,5 +1,7 @@
 # Revisión de seguridad del diseño de la separación de Zócalo
 
+> **En pausa, junto con Zócalo** (ADR-025): Ferrebress se construye entero como un monolito y este documento no se aplica hasta que otra aplicación necesite un módulo. Lo que quedó a medio hacer está en la rama `pausa-librerias`.
+
 Revisión del diseño [zocalo-separation.md](zocalo-separation.md) (etapa 3c), hecha como alguien que
 quiere meter código propio en el servidor o en la aplicación de Ferrebress, ver lo que no le toca o
 tirar el sistema. Todavía no hay código de la separación: se revisó el diseño y se comprobó en el código

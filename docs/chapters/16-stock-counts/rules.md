@@ -274,11 +274,11 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   - **«Encontrado sin producto»** (R4.8): una por cada cosa encontrada, con la descripción, la
     cantidad, el sector y quién la anotó. La cierra una persona, marcándola «Revisada».
 
-## 10. El núcleo y las extensiones
+## 10. Lo que ve cada rol
 
-- **R10.1** **Este capítulo es la extensión «Conteos»:** entera, con los sectores. Sin ella no está la pestaña Conteos, ni el sector en la ficha y al vender, y el stock se corrige a mano (09 · R11.2).
-- **R10.2** **Desinstalarla:** no deja mientras haya un conteo abierto (18 · R4.3).
-- **R10.3** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse, y el lector por USB
+- **R10.1** **Este capítulo es el permiso «Conteos»** (02 · R9.2): entero, con los sectores. Quien no lo tiene no ve la pestaña Conteos ni el sector en la ficha y al vender, y corrige el stock a mano (09 · R11.2).
+- **R10.2** **Fuera de esta etapa, con la tienda (18):** desinstalarla no deja mientras haya un conteo abierto (18 · R4.3).
+- **R10.3** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse, y el lector por USB
   sigue andando en el buscador (07 · R7.6). Con ella, las teclas de cada pantalla son sus atajos de
   arranque ([pantallas](screens.md)).
 
@@ -532,7 +532,10 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **E80** **Dado** un conteo cerrado sin ninguna diferencia sobre el tope, **cuando** se abren las
   anomalías, **entonces** no hay ninguna «Diferencia grande en un conteo» de ese conteo.
 
-### El núcleo y las extensiones
+### Lo que ve cada rol
+
+- **E93** **Dado** un rol al que se le sacó «Conteos» y se le dio de nuevo, **cuando** alguien con ese rol abre la ficha de un producto, **entonces** tiene el sector que tenía.
+
+#### Fuera de esta etapa (con la tienda, 18)
 
 - **E92** **Dado** un conteo abierto, **cuando** se quiere desinstalar «Conteos», **entonces** no deja y dice qué conteo hay que cerrar.
-- **E93** **Dado** «Conteos» desinstalada y vuelta a instalar, **cuando** se abre la ficha de un producto, **entonces** tiene el sector que tenía.

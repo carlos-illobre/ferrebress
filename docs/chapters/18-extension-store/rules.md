@@ -5,7 +5,10 @@ considera en curso y el nombre de las «Para toda la ferretería». La tienda es
 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/07-extension-store/rules.md)). Los números de las reglas son los mismos que
 en Zócalo.
 
-**Estado:** reglas y maqueta 1.5 aprobadas.
+**Estado:** **fuera de esta etapa,** con sus escenarios. No hay extensiones ni tienda: en el servidor
+está todo instalado y cada extensión es un permiso de rol, con la equivalencia en 02 · R9. Las reglas
+quedan aprobadas como están, para cuando vuelva la tienda; la lista de R7.2 es la que usa esa
+equivalencia.
 
 ## 1. La tienda y el permiso
 

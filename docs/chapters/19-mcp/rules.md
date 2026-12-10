@@ -23,8 +23,9 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/11-mcp
 
 - **R6.1** **Llega después de las funciones de leer.** Las primeras: armar un presupuesto (10 · R17),
   armar un pedido a un proveedor (11 · R4) y cambiar el margen de un producto (07 · R2).
-- **R6.2** **Una IA nunca** cobra, anula, mueve dinero de la caja, administra personas ni roles, cambia
-  ajustes, ni instala o desinstala extensiones (Zócalo 07 · R10.4).
+- **R6.2** **Una IA nunca** cobra, anula, mueve dinero de la caja, administra personas ni roles
+  (tampoco da ni saca los permisos que reemplazan a las extensiones, 02 · R9.2), ni cambia ajustes
+  (Zócalo 07 · R10.4).
 
 ## 9. Lo que llega de afuera
 
@@ -55,7 +56,7 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/11-mcp
 - **E26** **Dado** una conexión «Solo leer», **cuando** la IA pide armar un presupuesto, **entonces**
   se rechaza sin llegar a «Lo que pide la IA».
 - **E27** **Dado** una IA conectada por un Superadministrador, **cuando** pide cobrar, anular una
-  venta, mover dinero de la caja, autorizar a una persona, cambiar un ajuste o instalar una extensión,
+  venta, mover dinero de la caja, autorizar a una persona, cambiar un ajuste o darle un permiso a un rol,
   **entonces** no hay función para eso.
 - **E28** **Dado** una IA que consulta las ventas de la semana, **cuando** se abre Quién hizo qué,
   **entonces** está la consulta, de la persona, «vía IA», con el nombre de la IA, sin los importes.

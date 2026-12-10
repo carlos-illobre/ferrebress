@@ -1,5 +1,7 @@
 # Diseño técnico de la separación de Zócalo
 
+> **En pausa, junto con Zócalo** (ADR-025): Ferrebress se construye entero como un monolito y este documento no se aplica hasta que otra aplicación necesite un módulo. Lo que quedó a medio hacer está en la rama `pausa-librerias`.
+
 Cómo pasa lo genérico de Ferrebress a Zócalo sin cambiar lo que hace Ferrebress. Zócalo queda adentro de
 Ferrebress como **submódulo de git**, fijado en una etiqueta de versión, y Ferrebress usa su código fuente
 por el espacio de trabajo de pnpm. Es la tarea T151 del [plan](../project/roadmap.md) (T007 del plan de

@@ -4,10 +4,14 @@ Lo que no se negocia. Todo capítulo, diseño, tarea y línea de código se revi
 documento; si algo lo contradice, se cambia ese algo o se cambia la constitución con la
 aprobación de Carlos.
 
-**Ferrebress se arma sobre Zócalo** (ADR-025), y la [constitución de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/project/constitution.md) vale también
+**Las reglas genéricas están en Zócalo, que está en pausa** (ADR-025): Ferrebress se construye entero
+como un monolito, con todo su código acá, y cita esas reglas como están en el `main` de Zócalo
+(«Zócalo 02 · R7.4»). La [constitución de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/project/constitution.md) vale también
 acá. Esta repite sus principios con las palabras de la ferretería y suma lo propio: el mostrador
 (II, IV), los números del negocio de la ferretería (XIII) y la excepción de la IA (XIV). Si las dos
-dicen distinto sobre algo que no es de la ferretería, manda la de Zócalo y se corrige esta.
+dicen distinto sobre algo que no es de la ferretería, manda la de Zócalo y se corrige esta, con una
+excepción: en esta etapa no hay extensiones ni tienda, y donde Zócalo dice «la extensión X», vale «el
+permiso X» (02 · R9).
 
 ## Principios
 
@@ -45,8 +49,8 @@ Una pantalla más lenta que anotar en el cuaderno está mal, aunque sea más com
 - El orden de la pantalla es el orden del mostrador: buscar, precio, cantidad, cobro.
 - Nada obligatorio que el cuaderno no tenga: producto, cantidad, precio.
 - Se aprende sin manual: cada pantalla se explica sola y su estado vacío dice qué hacer.
-- Todo se hace con el mouse (o el dedo); con la extensión «Atajos de teclado», también con el
-  teclado. Sin ella, el teclado hace solo lo del navegador (Tab, Enter, Espacio y Esc en lo nativo).
+- Todo se hace con el mouse (o el dedo); con el permiso «Atajos de teclado» (02 · R9.2), también con
+  el teclado. Sin él, el teclado hace solo lo del navegador (Tab, Enter, Espacio y Esc en lo nativo).
 - Sin ventanas de confirmación, salvo para lo que no se puede recuperar.
 - Los errores van en el lugar, en castellano, y dicen qué hacer.
 - Buscar y cambiar un margen responden en menos de 100 ms; lo que tarda muestra su avance.
@@ -67,13 +71,13 @@ lo aprueba Carlos.
 
 ### IV. El mostrador no para
 
-Con la extensión «Sin conexión» instalada, atender clientes y proveedores (vender, buscar precios,
-cobrar, corregir y anular ventas, recibir mercadería) sigue andando sin internet en el dispositivo
-que lo tenga habilitado. Lo hecho sin conexión vive en el dispositivo hasta que el servidor lo
-confirma, y repetirlo no lo duplica. La administración y los procesos necesitan conexión. Un
-dispositivo que no habilitó el trabajo sin conexión, o una instalación sin la extensión, no guarda
-nada (ADR-007). **El núcleo se hace preparado para sumarla sin rehacer nada:** todo lo que atiende
-clientes y proveedores se programa para poder trabajar sin conexión el día que se instale.
+Para quien tiene el permiso «Trabajar sin conexión» (02 · R9.2), atender clientes y proveedores
+(vender, buscar precios, cobrar, corregir y anular ventas, recibir mercadería) sigue andando sin
+internet en el dispositivo donde lo habilitó. Lo hecho sin conexión vive en el dispositivo hasta que
+el servidor lo confirma, y repetirlo no lo duplica. La administración y los procesos necesitan
+conexión. Un dispositivo que no habilitó el trabajo sin conexión, o de quien no tiene el permiso, no
+guarda nada (ADR-007). Todo lo que atiende clientes y proveedores se programa para trabajar sin
+conexión.
 
 ### V. La base guarda el presente; la auditoría, la historia
 
@@ -180,7 +184,7 @@ Además:
 - **Lo transversal, en capas enchufables** (ADR-020): el teclado, trabajar sin conexión, el
   vínculo entre el celular y la computadora, «Algo salió mal», el medidor de datos y la anotación
   de la auditoría viven en sus propias carpetas, se enganchan en puntos con nombre del centro del código y
-  el centro del código no las conoce («núcleo» es solo del negocio: lo que tiene toda instalación). Todo lo tecnológico se diseña como un aspecto, sin nada del negocio, para
+  el centro del código no las conoce. Todo lo tecnológico se diseña como un aspecto, sin nada del negocio, para
   usarlo en otros proyectos agregándole sus capas; se programa como capa, no con programación
   orientada a aspectos.
 - **Carpetas chicas, agrupadas por concepto.** Siempre que varios archivos comparten un concepto,
@@ -200,16 +204,19 @@ Además:
   donde hay variantes, comando para lo que se manda y se puede repetir, máquina de estados para
   cada proceso con pasos, y eventos dentro del proceso para que un módulo reaccione a otro sin
   conocerlo. Un patrón fuera de la lista necesita un ADR.
+- **Lo genérico no conoce a la ferretería:** el código de los módulos que vienen de capítulos de
+  Zócalo no importa nada de los módulos propios de la ferretería, así uno pasa a Zócalo sin rehacerlo
+  el día que otra aplicación lo necesite (ADR-025).
 - **Los límites se controlan con herramientas** en `pnpm check`, no con la buena voluntad.
 
 ### XIII. Los números del negocio los fija el Administrador
 
 Ningún número del negocio queda fijo en el código: umbrales, topes, tamaños, porcentajes, plazos,
 márgenes. Cada uno tiene un valor de arranque y lo cambia un Administrador en Administración
-(Zócalo, capítulo 06), con las reglas de cualquier ajuste para todos. Los que el núcleo necesita cambiar
-seguido (el redondeo, los márgenes rápidos) están en la Administración del núcleo; los demás se
-cambian con la extensión «Administración completa» instalada, y sin ella valen con su valor de
-arranque (Zócalo 06 · R23). Vale para toda la aplicación y para
+(Zócalo, capítulo 06), con las reglas de cualquier ajuste para todos. Los que se cambian seguido (el
+redondeo, los márgenes rápidos) están en la versión simplificada de Administración; los demás los ve
+y los cambia quien tiene el permiso «Administración completa» (02 · R9.2), y valen para todos con el
+valor que tengan, el de arranque si nadie lo cambió (Zócalo 06 · R23). Vale para toda la aplicación y para
 todo lo que venga: el capítulo que trae un número del negocio lo suma a Administración. Los tiempos
 técnicos (cuánto dura «Deshacer», cuánto se espera una respuesta, los reintentos) quedan fijos en el
 código, con nombre y en un solo lugar (XII).
@@ -224,7 +231,7 @@ hasta el mes siguiente.
 
 **La aplicación funciona entera sin IA:** la IA es una facilidad de uso, nunca el único camino. Todo
 lo que hace con IA se puede hacer también a mano, y nada del mostrador depende de ella para vender o
-cobrar (principio IV). Toda la IA es la extensión «IA» (Zócalo, capítulos 07 y 10): sin ella, nada usa IA. Con ella, Administración tiene un interruptor general, que prende o apaga toda la IA, y
+cobrar (principio IV). Toda la IA es del permiso «IA» (Zócalo 10; 02 · R9.2): quien no lo tiene no usa nada con IA. Administración tiene un interruptor general, que prende o apaga toda la IA, y
 uno por cada funcionalidad que la usa; cada uno muestra cuánto lleva gastado y deja elegir con qué
 modelo trabaja. Apagada, la funcionalidad sigue andando por su camino sin IA. La única excepción: una lista
 de precios en un formato que ningún lector lee espera, sin IA, un lector de una versión nueva.
@@ -287,7 +294,7 @@ entra.
 | 3b | Revisor de performance | Busca cómo bajar al mínimo los datos que viajan y el tiempo de respuesta: consultas por pedido, bytes, milisegundos. Fija las **metas de performance** de cada pantalla | `docs/technical/performance-review.md` | — |
 | 3c | Revisor del diseño (agente `design-reviewer`) y revisor de seguridad (agente `security-reviewer`) | El primero busca puntos débiles y mejoras al diseño, contra esta constitución. El segundo lo mira como un atacante: entrar sin permiso, ver o cambiar lo ajeno, lo que entra de afuera, datos personales, abuso, despliegue y dependencias | `docs/technical/design-review.md` y `security-review.md` | — |
 | 3d | Arquitecto | Corrige el diseño con lo que encontraron los revisores y se lo presenta a Carlos | El diseño final | Sí |
-| 4. Construcción, por entregas | Desarrollador | Cada entrega, en el orden que fijó Carlos. La primera es el núcleo, con la tienda de extensiones (el [plan](roadmap.md), «El núcleo y las extensiones»); después, las extensiones. Primero las pruebas: una por escenario y las que miden las metas de performance, todas fallando; después el código que las hace pasar, con cobertura total y sin diferencias entre desarrollo, pruebas y producción: lo que cambia de un ambiente a otro va en el `.env`. `pnpm check` en verde. Una entrega no cambia reglas: si hace falta, vuelve a la etapa 1 solo en eso | Pruebas y código | — |
+| 4. Construcción, por entregas | Desarrollador | Cada entrega, en el orden que fijó Carlos. Ferrebress se construye entero como un monolito, también lo que dicen los capítulos de Zócalo, sin extensiones: cada una es un permiso de rol (02 · R9; ADR-025). Primero las pruebas: una por escenario y las que miden las metas de performance, todas fallando; después el código que las hace pasar, con cobertura total y sin diferencias entre desarrollo, pruebas y producción: lo que cambia de un ambiente a otro va en el `.env`. `pnpm check` en verde. Una entrega no cambia reglas: si hace falta, vuelve a la etapa 1 solo en eso | Pruebas y código | — |
 | 4b | Revisor del código (agente `code-reviewer`) y revisor de seguridad (agente `security-reviewer`) | Al final de cada entrega. El primero compara el código con las reglas, la maqueta final (la versión 1.5) y el diseño, y mira que la vista no tenga lógica. El segundo busca cómo atacarlo y que cada riesgo cubierto tenga una prueba que lo intente. Lo que encuentran lo arregla el desarrollador; lo que es una mejora y no un error ni un riesgo, va al plan como tarea | `docs/technical/reviews/<entrega>-code-review.md` y `-security-review.md` | — |
 | 4c | Carlos | Prueba la entrega en el ambiente de pruebas; lo que no anda vuelve al desarrollador | — | Sí: cierra la entrega |
 | 5. Manual y despliegue | Redactor | El manual para quien atiende la ferretería sin saber de informática, con capturas y, solo si la funcionalidad es lo bastante grande, un clip; los procesos del negocio dibujados (capítulo 17, sobre Zócalo 12); y las instrucciones de despliegue | `docs/manual/` y `docs/operations/` | Sí |

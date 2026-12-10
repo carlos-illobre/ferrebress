@@ -8,7 +8,7 @@ Reglas completas en [rules.md](rules.md); sus pantallas, por su funcionalidad, e
 **Estado:** etapa a, reglas, pantallas y diseño técnico aprobados; se está programando; etapas b y c,
 reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo: la etapa a. Extensiones: «Lectores generados por IA» (con «IA»), «Otros formatos y ofertas», «Productos propios y combos» (la lista propia) y «Productos en dólares» (R17). No se desinstalan con algo suyo en curso: un proveedor en dólares, una oferta vigente, o productos propios, servicios o combos activos o algo abierto que los tenga (R17.7). Sin «Atajos de teclado» (Zócalo 13), todo se hace con el mouse.
+**Lo que ve cada rol:** la etapa a, cualquiera que use Listas, con sus permisos. Con su permiso cada una (02 · R9.2): «Lectores generados por IA» (que incluye «IA»), «Otros formatos y ofertas», «Productos propios y combos» (la lista propia) y «Productos en dólares»; lo que dejan en los datos (una oferta, una lista en dólares) vale para todos (R17). Quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse.
 
 ## Cada regla en una línea (etapa a)
 

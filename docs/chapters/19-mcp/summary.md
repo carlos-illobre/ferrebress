@@ -5,7 +5,7 @@ Lo que Ferrebress pone en «Conectar una IA» de Zócalo (Zócalo 11). Reglas co
 
 **Estado:** reglas y maqueta 1.5 aprobadas.
 
-**Entrega:** con la extensión «Conectar una IA» de Zócalo.
+**Lo que ve cada rol:** quien tiene el permiso «Conectar una IA» (Zócalo 11 · R2.1; 02 · R9.2).
 
 ## Cada regla en una línea
 

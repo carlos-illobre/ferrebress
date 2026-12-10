@@ -5,7 +5,7 @@ completas en [rules.md](rules.md).
 
 **Estado:** aprobado.
 
-**Entrega:** Núcleo, entero.
+**Lo que ve cada rol:** el capítulo entero, para cualquiera; entrar sin conexión, con «Trabajar sin conexión» (Zócalo 01 · R8.2; 02 · R9.2).
 
 ## Cada regla en una línea
 

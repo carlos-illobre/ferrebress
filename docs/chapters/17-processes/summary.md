@@ -4,7 +4,7 @@ Lo que Ferrebress pone en Procesos de Zócalo (Zócalo 12). Reglas completas en 
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** con la extensión «Procesos» de Zócalo.
+**Lo que ve cada rol:** quien tiene «Ver procesos» o «Dibujar procesos», los permisos que reemplazan a la extensión «Procesos» (Zócalo 12 · R1.2; 02 · R9.2).
 
 ## Cada regla en una línea
 

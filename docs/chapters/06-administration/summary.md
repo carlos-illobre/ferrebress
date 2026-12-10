@@ -7,8 +7,8 @@ todos, sus tipos de anomalía, sus pantallas y los usos de la IA. Reglas complet
 **Estado:** aprobado y programado; los ajustes de las listas (R8) y los tipos de anomalía, con el
 capítulo 08.
 
-**Entrega:** Núcleo, en la versión simplificada de Zócalo; lo demás, con «Administración completa»
-(R23).
+**Lo que ve cada rol:** la versión simplificada de Zócalo, quien entra a Administración; lo demás,
+quien tiene además «Administración completa» (R23; 02 · R9.2).
 
 ## Cada regla en una línea
 
@@ -60,11 +60,12 @@ capítulo 08.
   Negocio (de arranque, Sueldos, Alquiler, Servicios, Impuestos, Flete, Mantenimiento, Limpieza, Librería, Comida y Otros), que con gastos se dan de baja y no se borran
   (R20).
 
-## El núcleo y la extensión
+## Lo que ve cada rol
 
-- En el núcleo, el redondeo, los márgenes rápidos, los datos del negocio y el monto para pedir el DNI,
+- Sin permisos extra, el redondeo, los márgenes rápidos, los datos del negocio y el monto para pedir el DNI,
   las categorías de gastos, el fondo para el cambio y Lectores; con «Administración completa», los demás ajustes y Archivos de listas; la
-  cotización, con «Productos en dólares» (R23).
+  cotización, con «Productos en dólares» (R23). Lo que no ve quien no tiene el permiso vale igual,
+  para todos.
 
 ## Lo que falta decidir
 

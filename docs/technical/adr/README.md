@@ -6,7 +6,7 @@ historia está en los commits.
 
 Cada tecnología elegida tiene su ADR, con las opciones, los pros, los contras y el porqué.
 
-**Las decisiones genéricas son de Zócalo** ([sus ADR](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/adr/README.md)): los ADR 001 a 020 de
+**Las decisiones genéricas son de Zócalo** ([sus ADR](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/adr/README.md)), en pausa y como están en su `main` (ADR-025): los ADR 001 a 020 de
 Ferrebress solo apuntan al de Zócalo con el mismo número, salvo el 011 y el 014, que además dicen cómo
 se despliega Ferrebress; el 024 apunta al ADR-021 de Zócalo y dice cómo lo toma Ferrebress. Los de la
 ferretería (021 a 023) y el 025 son de Ferrebress.
@@ -36,5 +36,5 @@ ferretería (021 a 023) y el 025 son de Ferrebress.
 | [ADR-021](ADR-021-reading-price-lists.md) | Leer las listas de precios: SheetJS para abrir, lectores encerrados en QuickJS | Aceptado |
 | [ADR-022](ADR-022-catalog-search.md) | Buscar en el catálogo con un índice en la memoria del servidor | Aceptado |
 | [ADR-023](ADR-023-product-photos.md) | Las fotos se achican en el servidor, con sharp en un proceso aparte | Aceptado |
-| [ADR-024](ADR-024-one-installation-per-store-and-extensions.md) | Una instalación por ferretería, y las extensiones bajadas de un catálogo | Aceptado |
-| [ADR-025](ADR-025-zocalo-platform.md) | Lo genérico es Zócalo, una plataforma aparte | Aceptado |
+| [ADR-024](ADR-024-one-installation-per-store-and-extensions.md) | Una instalación por ferretería; las extensiones, fuera de esta etapa | Aceptado |
+| [ADR-025](ADR-025-zocalo-platform.md) | Zócalo en pausa; Ferrebress, un monolito con lo genérico separado | Aceptado |

@@ -5,7 +5,7 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo, entero; sin «Conteos», el stock se corrige a mano y no hay sectores; sin «Atajos de teclado» (Zócalo 13), todo se hace con el mouse (R11).
+**Lo que ve cada rol:** el capítulo entero, cualquiera que use Stock, con sus permisos; quien no tiene «Conteos» corrige el stock a mano y no ve los sectores; quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse (R11; 02 · R9.2).
 
 ## Lo decidido hasta ahora
 

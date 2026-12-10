@@ -6,12 +6,14 @@ la aplicación hace sola y lo que gastan de los datos del celular, en
 [mobile-data.md](mobile-data.md). Esta página no tiene reglas del negocio: esas están en los
 [capítulos](../chapters/README.md).
 
-**La arquitectura genérica es la de Zócalo** ([su arquitectura](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/architecture.md)): la plataforma, los módulos de
-sus capítulos (00 a 06, y los de Ferrebress 12, 15, 17, 18 y 19), las conexiones, los datos y los
-controles. El código vive todavía acá y se muda a Zócalo en la etapa 3 (el [plan](../project/roadmap.md),
-etapa 2c); hasta entonces esta página describe el código entero, y lo propio de Ferrebress es lo que
-nombra a la ferretería: los precios en `src/shared/`, las listas de precios, las fotos de los productos,
-el índice para buscar productos y sus ADR (021 a 023).
+**La arquitectura genérica es la de Zócalo** ([su arquitectura](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/architecture.md)), como está en su `main`:
+Zócalo está en pausa (ADR-025). **Ferrebress es un monolito:** todo el código, también el de la
+plataforma y los módulos de los capítulos de Zócalo (00 a 06, y los de Ferrebress 12, 15, 17 y 19),
+vive y se programa acá, y esta página lo describe entero. Lo propio de Ferrebress es lo que nombra a
+la ferretería: los precios en `src/shared/`, sus módulos, las fotos de los productos, el índice para
+buscar productos y sus ADR (021 a 023). Un control mantiene lo genérico sin nada de la ferretería
+(«Lo genérico y lo de la ferretería», abajo), para que un módulo pase a Zócalo sin rehacerlo el día
+que otra aplicación lo necesite.
 
 ## Las piezas
 
@@ -50,9 +52,9 @@ Cada ferretería tiene su propio servidor, en la nube, a nombre de ella: sus con
 auditoría y sus archivos. Nada se comparte entre ferreterías y los datos no dicen de qué ferretería
 son. Todas corren la misma imagen, que se actualiza sola fuera del horario del local, con vuelta
 atrás; un control central sabe que cada una está viva y con qué versión, y las copias son
-automáticas. Las extensiones (Zócalo, capítulo 07) se bajan del catálogo de Ferrebress como
-paquetes firmados, en tren con cada versión: cada servidor tiene solo el núcleo y lo que instaló. El porqué, la licencia y cómo se prueba, en
-ADR-024.
+automáticas. **Cada servidor tiene todo instalado:** no hay extensiones ni catálogo en esta etapa, y lo
+que era una extensión es un permiso de rol (02 · R9), que el servidor controla en cada pedido como
+cualquier otro (Zócalo 02 · R7.6). El porqué, en ADR-024.
 
 ## El código
 
@@ -310,12 +312,33 @@ grupo de procesos (`platform/workers/`), con tope de memoria y de tiempo (ADR-02
 del servidor, el almacén de las fotos sería el mismo bucket, y el proceso bajaría el original a un
 temporal antes de achicarlo.
 
+## Lo genérico y lo de la ferretería
+
+Los módulos son de dos clases, y la lista de cuáles son genéricos está en un solo lugar, la
+configuración de `pnpm imports` (ADR-025):
+
+| Clase | Módulos (servidor y aplicación) |
+|---|---|
+| **Genéricos:** vienen de capítulos de Zócalo | `sign-in`, `users`, `device-link`, `device-settings`, `audit-log`, `administration`, `anomalies`, `frame`, `manual`, `tickets`, `offline`, `processes`, `mcp`; y `platform/`, `keyboard/` y `packages/` |
+| **De la ferretería** | `catalog`, `price-lists`, `stock`, `sales`, `purchases`, `customers`, `business-overview`, `stock-counts`, y lo de la ferretería en `src/shared/` (`pricing/` y los contratos de estos módulos) |
+
+**Lo genérico no importa nada de la ferretería;** la ferretería sí importa lo genérico, por su
+fachada. Lo que un módulo genérico necesita de la ferretería (sus permisos, sus ajustes, sus tipos de
+anomalía, lo que muestra en el menú, las funciones que le ofrece a una IA conectada, lo que se guarda
+sin conexión) se lo da la ferretería registrándolo en los puntos con nombre del módulo genérico
+(ADR-020), al armar el servidor y la aplicación en `main.ts`. Es la misma regla que «`platform/` sin
+negocio», un escalón más arriba: así un módulo genérico pasa a Zócalo moviendo sus carpetas.
+
+Los permisos que reemplazan a las extensiones (02 · R9.2) son permisos como cualquier otro: los define
+el módulo que los usa, y la vista y el servidor los miran igual que «Ver costos».
+
 ## Controles en `pnpm check`
 
 - Tipos de TypeScript estrictos.
 - Qué puede importar a qué: entre módulos solo por la fachada; `rules.ts` sin tecnología;
-  `platform/` sin negocio; `shared/` sin nada de afuera; ningún módulo importa un adaptador
-  (solo `main.ts` los conecta).
+  `platform/` sin negocio; los módulos genéricos sin nada de la ferretería («Lo genérico y lo de la
+  ferretería»); `shared/` sin nada de afuera; ningún módulo importa un adaptador (solo `main.ts` los
+  conecta).
 - Complejidad, tamaño de archivo y de función, y código repetido, con los límites del ADR-016.
 - Pruebas unitarias con cobertura del 100 % (ADR-005).
 - Los enlaces de `docs/` funcionan.

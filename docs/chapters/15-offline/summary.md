@@ -5,7 +5,7 @@ Lo que Ferrebress pone en «Sin conexión» de Zócalo (Zócalo 08). Reglas comp
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** con la extensión «Sin conexión» de Zócalo.
+**Lo que ve cada rol:** el capítulo entero, quien tiene el permiso «Trabajar sin conexión» (Zócalo 08 · R1.2; 02 · R9.2).
 
 ## Cada regla en una línea
 

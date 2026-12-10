@@ -348,11 +348,11 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   Las dos primeras se cierran solas cuando la deuda del cliente vuelve a quedar dentro del límite;
   la tercera, cuando los dos clientes se unen.
 
-## 13. El núcleo y las extensiones
+## 13. Lo que ve cada rol
 
-- **R13.1** **Este capítulo es del núcleo:** entero, salvo lo hecho sin conexión (R11), que es de la extensión «Sin conexión» (15).
-- **R13.2** **Sin «Sin conexión»:** cobrar una cuenta corriente necesita conexión, como vender (10 · R20.3).
-- **R13.3** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse. Con ella, las teclas de
+- **R13.1** **Este capítulo lo tiene cualquiera que use Clientes,** entero, con sus permisos, salvo lo hecho sin conexión (R11), que pide «Trabajar sin conexión» (15; 02 · R9.2).
+- **R13.2** **Quien no tiene «Trabajar sin conexión»** necesita conexión para cobrar una cuenta corriente, como para vender (10 · R20.3).
+- **R13.3** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse. Con ella, las teclas de
   cada pantalla son sus atajos de arranque ([pantallas](screens.md)).
 
 ## Escenarios
@@ -689,6 +689,6 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **E89** **Dado** una persona que abre una ficha y manda un resumen, **cuando** se mira Quién hizo
   qué, **entonces** no hay nada de eso.
 
-### El núcleo y las extensiones
+### Lo que ve cada rol
 
-- **E118** **Dado** «Sin conexión» sin instalar, **cuando** se corta internet mientras se cobra una cuenta corriente, **entonces** «Cobrar» se ve gris con «Sin conexión» y no se guarda nada en el dispositivo.
+- **E118** **Dado** una persona sin «Trabajar sin conexión», **cuando** se corta internet mientras cobra una cuenta corriente, **entonces** «Cobrar» se ve gris con «Sin conexión» y no se guarda nada en el dispositivo.

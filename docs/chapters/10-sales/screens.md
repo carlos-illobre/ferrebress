@@ -11,7 +11,7 @@ Las reglas están en [rules.md](rules.md) y sus partes
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con la extensión «Atajos de teclado» (Zócalo 13), también con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con el permiso «Atajos de teclado» (Zócalo 13; 02 · R9.2), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado. En el celular el cursor no arranca en una caja
   de texto (Zócalo 00 · R2.12).
 - **Los estados de siempre:** cargando (Zócalo 00 · R7); sin conexión (lo que anda sin conexión sigue
@@ -24,7 +24,7 @@ Valen para todas, salvo que se diga otra cosa:
 - **«Otras cosas»:** cada pantalla dice qué opciones tiene cada menú «Otras cosas» (Zócalo 00 · R2.14).
 - **Atajos de arranque (computadora, con «Atajos de teclado»):** cada pantalla dice qué acciones llevan
   letra fija (como mucho ocho, Zócalo 13 · R3.1); qué letra lleva cada una se define con la maqueta,
-  con las reglas de Zócalo 13. Sin la extensión, todo se hace con el mouse, también «Cobrar», y el
+  con las reglas de Zócalo 13. Sin el permiso, todo se hace con el mouse, también «Cobrar», y el
   lector de mostrador sigue andando en el buscador (R6.8, R20.5).
 
 ## 1. Vender

@@ -5,8 +5,9 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo, entero, salvo sin conexión («Sin conexión») y la foto leída con IA («IA»); sin «Atajos de teclado»
-(Zócalo 13), todo se hace con el mouse (R13).
+**Lo que ve cada rol:** el capítulo entero, cualquiera que use Compras, con sus permisos, salvo sin
+conexión («Trabajar sin conexión») y la foto leída con IA («IA»); quien no tiene «Atajos de teclado»
+(Zócalo 13) hace todo con el mouse (R13; 02 · R9.2).
 
 ## Lo decidido hasta ahora
 

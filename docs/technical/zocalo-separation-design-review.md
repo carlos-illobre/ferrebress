@@ -1,5 +1,7 @@
 # Revisión del diseño técnico de la separación de Zócalo
 
+> **En pausa, junto con Zócalo** (ADR-025): Ferrebress se construye entero como un monolito y este documento no se aplica hasta que otra aplicación necesite un módulo. Lo que quedó a medio hacer está en la rama `pausa-librerias`.
+
 Revisión de [zocalo-separation.md](zocalo-separation.md) (etapa 3c), contra el código de hoy (`src/`,
 `packages/`, `tools/`, `tests/`, `deploy/`, `.github/`), la constitución y la arquitectura de los dos
 repositorios, el ADR-024 y el ADR-025 de Ferrebress y el ADR-020, el ADR-021 y el ADR-022 de Zócalo.
