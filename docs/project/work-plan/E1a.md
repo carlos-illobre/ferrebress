@@ -32,8 +32,8 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.05 | Las teclas reservadas y `resolveKeymap` | 1 | — | Hecho | medio |
 | E1a.06 | Las sesiones cortadas, `isActive` y «Salir» que avisa | 1 | — | Hecho | alto |
 | E1a.07 | El catálogo de permisos con `Need` | 2 | E1a.01 | Libre | alto |
-| E1a.08 | Las piezas del kit, primera parte (ayuda, pestañas, «…», hojas) | 2 | E1a.04 | Libre | medio |
-| E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | Libre | medio |
+| E1a.08 | Las piezas del kit, primera parte (ayuda, pestañas, «…», hojas) | 2 | E1a.04 | En curso | medio |
+| E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | En curso | medio |
 | E1a.10 | El tapado por permiso y lo personal en Quién hizo qué | 2 | E1a.01, E1a.04 | Libre | alto |
 | E1a.11 | El registro del menú y qué ve cada persona | 2 | E1a.01 | Libre | medio |
 | E1a.12 | El ojo y la pieza del importe | 2 | E1a.01, E1a.04 | Libre | medio |
