@@ -1,0 +1,24 @@
+/* El importe y su «$ ••••» van en la misma celda: el ancho es el del más largo, así tapar no mueve nada.
+   Toman la letra de donde están. El que no se ve queda invisible y fuera de lo que lee el lector de
+   pantalla. Solo en la pantalla: lo impreso sale completo (Zócalo 00 · R1.15, E104). */
+.amount {
+  display: inline-grid;
+}
+
+.amount > * {
+  grid-area: 1 / 1;
+}
+
+.amount-mask {
+  visibility: hidden;
+}
+
+@media screen {
+  :root[data-eye="hidden"] .amount[data-sensitive] > .amount-value {
+    visibility: hidden;
+  }
+
+  :root[data-eye="hidden"] .amount[data-sensitive] > .amount-mask {
+    visibility: visible;
+  }
+}

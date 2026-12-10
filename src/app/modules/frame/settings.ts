@@ -8,4 +8,6 @@ export const frameSettings = {
   tipMs: 2600,
   // Lo que dura plegar o desplegar un panel.
   collapseMs: 240,
+  // De cuántas personas guarda el ojo cada dispositivo (frame.md § 2): las demás vuelven a «abierto».
+  eyePeople: 20,
 };

@@ -222,7 +222,9 @@ R1.14) y la medida de la tira (sale del ancho de cada dispositivo, 03 · R6.2).
 
 - **El estado** vive en `modules/frame/eye.ts`: `hidden` de la persona que entró, leído de `eye` (§ 2) al
   entrar y al cambiar de persona; tocarlo lo da vuelta y lo guarda (R1.14, E100, E101). Sin sesión no
-  hay ojo.
+  hay ojo. `watchEye(person)` sigue a quien entró (lo engancha la vista del marco: `frame` no importa
+  `sign-in`) y `toggleEye()` lo da vuelta; lo cerrado se marca con `data-eye="hidden"` en `<html>`, que
+  lee `amount.css` solo en la pantalla (`@media screen`): lo impreso sale completo.
 - **Está siempre para quien entró** (00 · E131): no depende de los permisos (arquitectura, «Cuándo se
   ve el ojo»).
 - **Qué tapa lo marca el modelo de cada pantalla:** cada importe llega como `{ cents, sensitive }`

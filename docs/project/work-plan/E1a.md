@@ -36,7 +36,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | En curso | medio |
 | E1a.10 | El tapado por permiso y lo personal en Quién hizo qué | 2 | E1a.01, E1a.04 | En curso | alto |
 | E1a.11 | El registro del menú y qué ve cada persona | 2 | E1a.01 | En curso | medio |
-| E1a.12 | El ojo y la pieza del importe | 2 | E1a.01, E1a.04 | En curso | medio |
+| E1a.12 | El ojo y la pieza del importe | 2 | E1a.01, E1a.04 | Hecho | medio |
 | E1a.13 | El código usa el catálogo; se borra la lista única | 3 | E1a.07 | Libre | medio |
 | E1a.14 | El registro de los ajustes | 3 | E1a.07 | Libre | medio |
 | E1a.15 | Los números del menú, desde el registro | 3 | E1a.11 | Libre | medio |
@@ -755,7 +755,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
      aplicación».
   5. ADR-026 y ADR-019.
   6. Reutiliza: las piezas `tabs/`, `dots/`, `sheet/`, `icon/`, `amount/` y `help/`; `useFrame()` y el
-     modelo de E1a.11 y E1a.15; `src/app/platform/appearance/theme.ts` de E1a.04.
+     modelo de E1a.11 y E1a.15; `src/app/platform/appearance/theme.ts` de E1a.04; `watchEye`, `eye` y
+     `toggleEye` de `src/app/modules/frame/eye.ts` (E1a.12): `Eye/` engancha `watchEye(person)` de
+     `sign-in` (frame.md § 7.4).
 - **Entrega:** con `?view=v15`, el menú de la computadora (que se minimiza), la barra de abajo del
   celular con la pestaña fija, la cabecera con la tira, el ojo y el «…», Más, el menú de la persona, el
   sol y la luna, el logo y «Pronto».
