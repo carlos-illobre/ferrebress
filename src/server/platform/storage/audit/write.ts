@@ -4,7 +4,15 @@
 // personas de hoy, que la consulta usa para «(hoy: …)» y los filtros.
 import type { DatabaseSync, StatementSync } from 'node:sqlite';
 import { decode, type EventRow, encode, shortName } from './codec.ts';
-import type { AuditEvent, PersonUpdate, StoredEvent, Target, ToneOf } from './event.ts';
+import type {
+  AuditEvent,
+  PersonUpdate,
+  PrivateFieldsOf,
+  StoredEvent,
+  Target,
+  ToneOf,
+} from './event.ts';
+import { withoutPrivate } from './private-fields.ts';
 import { openPeopleForWriting, openYearForWriting } from './schema.ts';
 
 export type { AuditEvent, StoredEvent } from './event.ts';
@@ -14,6 +22,8 @@ export type AuditLog = {
   record(event: AuditEvent): void;
   // Cómo se calcula el color: lo da el módulo que conoce los tipos (diseño de 05, § 4).
   provideTone(toneOf: ToneOf): void;
+  // Qué datos personales saca de cada tipo al anotar, como el color (diseño de 05, § 14.3).
+  providePrivateFields(privateOf: PrivateFieldsOf): void;
   // Las personas que ya existían: se suman las que no tiene, sin pisar las que sí (diseño de 05, § 3).
   knowPeople(people: PersonUpdate[]): void;
   // Escribe lo que está esperando: antes de leer, para que se vea lo recién hecho.
@@ -89,35 +99,41 @@ function knowPeople({ people, known }: Files, list: PersonUpdate[]) {
   }
 }
 
+// Fuera de la pila de quien hizo escribir (un pedido de otro módulo), y cada uno aislado: un error
+// del aviso no corta la escritura ni el pedido.
+function notify(listeners: Set<() => void>) {
+  for (const listener of listeners)
+    try {
+      listener();
+    } catch {
+      // El aviso es de más: si falla, lo escrito igual quedó.
+    }
+}
+
 export function openAuditLog(path: string): AuditLog {
   const files = writingFiles(path);
   const pending: AuditEvent[] = [];
   let toneOf: ToneOf = () => 'plain';
+  let privateOf: PrivateFieldsOf = () => [];
   const listeners = new Set<() => void>();
   const flush = (): void => {
     if (pending.length === 0) return;
     const byYear = Map.groupBy(pending.splice(0), (event) => event.at.getUTCFullYear());
     for (const [year, events] of byYear) writeAll(files, year, events, toneOf);
-    // Fuera de la pila de quien hizo escribir (un pedido de otro módulo), y cada uno aislado: un
-    // error del aviso no corta la escritura ni el pedido.
-    queueMicrotask(() => {
-      for (const listener of listeners)
-        try {
-          listener();
-        } catch {
-          // El aviso es de más: si falla, lo escrito igual quedó.
-        }
-    });
+    queueMicrotask(() => notify(listeners));
   };
   const timer = setInterval(flush, flushEveryMs);
   timer.unref();
   return {
     record(event) {
-      pending.push(event);
+      pending.push(withoutPrivate(event, privateOf));
       if (pending.length >= batchSize) flush();
     },
     provideTone(given) {
       toneOf = given;
+    },
+    providePrivateFields(given) {
+      privateOf = given;
     },
     knowPeople: (list) => knowPeople(files, list),
     flush,

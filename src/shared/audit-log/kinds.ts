@@ -1,7 +1,9 @@
 // Cómo se describe un tipo de acción en el catálogo de Quién hizo qué (diseño de 05, § 4): su grupo,
 // su color, su ícono, su nombre, los datos que se pueden mostrar y su texto, en trozos. Lo comparten
 // el servidor (el color al anotar, qué sale) y la aplicación (lo demás).
-import type { AuditView, TargetView, ToneName } from '../contracts/audit-log.ts';
+import type { AuditView, Change, TargetView, ToneName } from '../contracts/audit-log.ts';
+import type { Need } from '../contracts/can.ts';
+import type { ShownWith } from '../visibility/hide.ts';
 
 export const groups = {
   'sign-in': 'Entrar',
@@ -22,7 +24,7 @@ export type Group = keyof typeof groups;
 export type ToneInput = {
   actor: { kind: string; userId?: string };
   targets?: readonly { kind: string; id: string }[];
-  changes?: Record<string, { before: unknown; after: unknown }>;
+  changes?: Record<string, Change>;
   data?: Record<string, unknown>;
 };
 
@@ -36,6 +38,12 @@ export type Entry = {
   name: string;
   shows: readonly string[];
   says: (event: AuditView) => Piece[];
+  // El permiso que muestra cada campo con un importe («data.total», «changes.cost.after») en la
+  // pantalla de donde viene la acción: sin él, sale tapado (05 · R3.1, R3.2; diseño de 05, § 14.3).
+  shownWith?: ShownWith<AuditView, Extract<Need, string>>;
+  // Los campos de `changes` que son datos personales de alguien de afuera (13 · R12.3): se anotan
+  // sin el antes ni el después (05 · R2.5).
+  privateFields?: readonly string[];
 };
 
 export const text = (value: string): Piece => ({ text: value });

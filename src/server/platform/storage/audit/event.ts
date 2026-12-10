@@ -12,7 +12,11 @@ export type Target = { kind: string; id: string; name?: string };
 
 export type Tone = 'plain' | 'amber' | 'red';
 
-export type Changes = Record<string, { before: unknown; after: unknown }>;
+// De un dato personal de alguien de afuera queda solo que cambió (diseño de 05, § 14.3).
+export type Changes = Record<
+  string,
+  { before: unknown; after: unknown } | { changed: true; before?: never; after?: never }
+>;
 
 // El dispositivo en códigos (la lista cerrada de platform/device.ts), no en texto, y el nombre que le
 // puso la persona en ese momento, si tiene (04 · R9).
@@ -43,3 +47,6 @@ export type StoredEvent = AuditEvent & { id: string; tone: Tone; truncated?: tru
 
 // Cómo se calcula el color de una acción: lo da el módulo que conoce los tipos (diseño de 05, § 4).
 export type ToneOf = (event: AuditEvent) => Tone;
+
+// Los campos de `changes` de un tipo que se anotan sin valores: los da quien conoce los tipos.
+export type PrivateFieldsOf = (type: string) => readonly string[];

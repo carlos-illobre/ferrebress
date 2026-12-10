@@ -15,6 +15,12 @@ export type TargetView = { kind: string; id: string; name?: string; today?: stri
 
 export type DeviceView = { phone: boolean; browser?: string; os?: string; name?: string };
 
+// Un cambio: lo que había y lo que quedó; de un dato personal de alguien de afuera, solo que
+// cambió (05 · R2.5).
+export type Change =
+  | { before: unknown; after: unknown }
+  | { changed: true; before?: never; after?: never };
+
 export type AuditView = {
   id: string;
   at: string;
@@ -24,7 +30,7 @@ export type AuditView = {
   tone: ToneName;
   actor: ActorView;
   targets: TargetView[];
-  changes: Record<string, { before: unknown; after: unknown }>;
+  changes: Record<string, Change>;
   data: Record<string, unknown>;
   device?: DeviceView;
   ipAddress?: string;

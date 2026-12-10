@@ -34,7 +34,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.07 | El catálogo de permisos con `Need` | 2 | E1a.01 | Hecho | alto |
 | E1a.08 | Las piezas del kit, primera parte (ayuda, pestañas, «…», hojas) | 2 | E1a.04 | Hecho | medio |
 | E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | En curso | medio |
-| E1a.10 | El tapado por permiso y lo personal en Quién hizo qué | 2 | E1a.01, E1a.04 | En curso | alto |
+| E1a.10 | El tapado por permiso y lo personal en Quién hizo qué | 2 | E1a.01, E1a.04 | Hecho | alto |
 | E1a.11 | El registro del menú y qué ve cada persona | 2 | E1a.01 | Hecho | medio |
 | E1a.12 | El ojo y la pieza del importe | 2 | E1a.01, E1a.04 | Hecho | medio |
 | E1a.13 | El código usa el catálogo; se borra la lista única | 3 | E1a.07 | Libre | medio |
@@ -384,7 +384,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `kinds.ts`, `src/server/platform/storage/audit/` y `src/app/views/v15/ui/hidden/`.
 - **Esfuerzo:** alto: lo tapado por permiso y lo personal en la auditoría de la plataforma.
 - **Leer:**
-  1. `docs/chapters/05-audit-log/summary.md`; `rules.md` R2.5, R3.1 y R3.2.
+  1. `docs/chapters/05-audit-log/summary.md`; `rules.md` R2.5, R3.1 y R3.2; `13-customers/rules.md` R12.3
+     (la lista de los datos personales).
   2. `audit-log.md` § 2.2, § 14.3, § 14.4, § 14.6 y § 14.7.
   3. ADR-033 (`hideFields`) y ADR-004.
   4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
@@ -714,7 +715,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Terminado cuando:** 05 · R3.1 (sin «Ver costos», un cambio de costo sale tapado, y la prueba busca el
   número en la respuesta, también en `/day`); 05 · E61 y Zócalo 05 · E61; Zócalo 05 · E65 (un tipo de un
   grupo de un módulo que no se registró); la prueba del catálogo cerrado pasa a la tabla sin la
-  excepción; `pnpm check`.
+  excepción; en `src/server/audit-catalog.test.ts`, `pendingInE1a23` queda vacía (los márgenes, que la
+  prueba no encuentra porque van en %, se declaran igual) y la prueba suma que ningún tipo de los grupos
+  Clientes y Compras guarda en `data` un dato de 13 · R12.3 (`audit-log.md` § 14.6); `pnpm check`.
 - **Ojo:** **sacar la inclusión y poner `shownWith` en `catalog` y `price-lists` van en el mismo commit**:
   nunca un momento en que un costo se vea sin el permiso.
 

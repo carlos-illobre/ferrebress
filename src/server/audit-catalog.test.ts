@@ -3,7 +3,8 @@
 // anota.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { catalog } from '@ferrebress/shared/audit-log/index';
+import { catalog, type Entry, type Piece } from '@ferrebress/shared/audit-log/index';
+import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
 import { isPermission } from '@ferrebress/shared/contracts/permissions';
 import { describe, expect, it } from 'vitest';
 
@@ -15,6 +16,52 @@ const sources = (dir: string): string[] =>
         ? [join(dir, entry.name)]
         : [],
   );
+
+// Un campo con importe es uno que el texto escribe con «$»: se le da a cada campo que lee el texto,
+// solo, un número como los que anotan los módulos (en número o en texto, como un `bigint`).
+const samples = [123_456, '123456'];
+const fieldsRead = (read: Set<string>, part: string, value: (key: string) => unknown) =>
+  new Proxy({} as Record<string, never>, {
+    get: (_, key) => {
+      if (typeof key !== 'string') return undefined;
+      read.add(`${part}.${key}`);
+      return value(key);
+    },
+  });
+const sayWith = (entry: Entry, read: Set<string>, value: (path: string) => unknown): string =>
+  entry
+    .says({
+      id: '2026:1',
+      at: '2026-11-04T13:00:00.000Z',
+      type: 'probe',
+      tone: 'plain',
+      actor: { kind: 'person', id: 'u-1', name: 'Marcos' },
+      targets: [],
+      data: fieldsRead(read, 'data', (key) => value(`data.${key}`)),
+      changes: fieldsRead(read, 'changes', (key) => {
+        const one = value(`changes.${key}`);
+        return one === undefined ? undefined : { before: one, after: one };
+      }),
+    } as AuditView)
+    .map((piece: Piece) => ('text' in piece ? piece.text : 'thing' in piece ? piece.thing : ''))
+    .join('');
+function amountFields(entry: Entry): string[] {
+  const read = new Set<string>();
+  for (const sample of samples) sayWith(entry, read, () => sample);
+  return [...read].filter((path) =>
+    samples.some((sample) =>
+      sayWith(entry, new Set(), (asked) => (asked === path ? sample : undefined)).includes('$'),
+    ),
+  );
+}
+const declared = (entry: Entry, path: string) =>
+  Object.keys(entry.shownWith ?? {}).some((one) => one === path || one.startsWith(`${path}.`));
+
+// Lo que pone E1a.23, en el mismo commit que saca «Ver costos» de «Ver quién hizo qué».
+const pendingInE1a23 = [
+  'products.margin-changed changes.price',
+  'products.vat-changed changes.price',
+];
 
 describe('el catálogo y lo que anota el servidor', () => {
   it('cada tipo que se anota está en el catálogo', () => {
@@ -29,5 +76,14 @@ describe('el catálogo y lo que anota el servidor', () => {
     }
     expect(recorded.size).toBeGreaterThan(28);
     expect([...recorded].filter((type) => !(type in catalog))).toEqual([]);
+  });
+
+  it('05 · R3.1, R3.2: todo campo con importe declara su `shownWith`', () => {
+    const missing = Object.entries(catalog).flatMap(([type, entry]) =>
+      amountFields(entry)
+        .filter((path) => !declared(entry, path))
+        .map((path) => `${type} ${path}`),
+    );
+    expect(missing).toEqual(pendingInE1a23);
   });
 });

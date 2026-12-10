@@ -785,9 +785,14 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   `customers.view`; lo que se les debe a los proveedores con `purchases.debt`; una venta de otro día con
   `sales.other-days`. Puede ser una función del evento: una venta de hoy no se tapa y una de otro día sí;
   un `settings.changed` se tapa con el `see` de ese ajuste ([diseño de 06](administration.md), § 13.4).
+  Cada camino llega hasta el valor que se tapa: un cambio de costo declara `changes.cost.before` y
+  `changes.cost.after`; un camino que la acción no trae no se tapa. La prueba del catálogo
+  (`src/server/audit-catalog.test.ts`) encuentra los campos con importe dándole a cada campo que lee el
+  texto, solo, un número y buscando «$» en lo que escribe; un margen, que se escribe en %, no lo
+  encuentra, y su módulo lo declara igual.
 - **`privateFields`:** los campos de `changes` que son datos personales de alguien de afuera (la lista de 13 ·
-  R12.3). **Se sacan al anotar, no al leer:** `audit.record` los guarda como `{ changed: true }`, sin el
-  antes ni el después, así borrar los datos de un cliente a pedido (13 · R10.6) no deja copias en el
+  R12.3). **Se sacan al anotar, no al leer:** `audit.record` los guarda como `{ changed: true }` (la otra
+  forma de `Change`, en `contracts/audit-log.ts`), sin el antes ni el después, así borrar los datos de un cliente a pedido (13 · R10.6) no deja copias en el
   registro (05 · R2.5, E60, E68). Como el color, la plataforma no importa el catálogo: `audit-log` le da al
   arrancar cómo se sacan (`audit.providePrivateFields`), igual que `provideTone`. En `data`, un tipo con datos
   personales no los pone: lo revisa la prueba del catálogo (abajo).

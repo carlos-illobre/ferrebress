@@ -1,0 +1,7 @@
+/* Lo tapado por permiso: «$ •••» en la letra de alrededor, en el tono de lo secundario, como en la
+   maqueta (desktop/suppliers-debt). */
+.hidden-amount {
+  color: var(--text-3);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}

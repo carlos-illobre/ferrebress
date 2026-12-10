@@ -1,6 +1,8 @@
 // El catálogo de Quién hizo qué (diseño de 05, § 4): junta los tipos de acción de cada módulo. Cada
 // archivo es del módulo que nombra; este, del código común.
 import type { AuditView, ToneName } from '../contracts/audit-log.ts';
+import type { Need } from '../contracts/can.ts';
+import { hideFields } from '../visibility/hide.ts';
 import { administrationTypes } from './administration.ts';
 import { anomaliesTypes } from './anomalies.ts';
 import { auditLogTypes } from './audit-log.ts';
@@ -63,5 +65,16 @@ export function shownData(type: string, data: Record<string, unknown> = {}) {
   const { shows } = entryOf(type);
   return Object.fromEntries(Object.entries(data).filter(([key]) => shows.includes(key)));
 }
+
+const none: readonly string[] = [];
+
+// Los datos personales de un tipo, que la auditoría saca al anotar: se los da `audit-log` al
+// arrancar, porque la plataforma no conoce el catálogo (05 · R2.5; diseño de 05, § 14.3).
+export const privateFieldsOf = (type: string): readonly string[] =>
+  entryOf(type).privateFields ?? none;
+
+// La acción como la puede ver quien pide: cada importe sin su permiso, tapado (05 · R3.1, R3.2).
+export const hiddenFor = (view: AuditView, can: (need: Need) => boolean): AuditView =>
+  hideFields(view, entryOf(view.type).shownWith, can);
 
 export type { AuditView };
