@@ -264,8 +264,9 @@ Lo genérico pasa a Zócalo (ADR-025); el plan de Zócalo tiene las mismas tarea
 - [ ] T149 [agente] Mudar el código a Zócalo (etapa 3): la plataforma, las piezas de la vista, los
   módulos de sus capítulos, `packages/` y los controles; Ferrebress pasa a usar el paquete sin cambiar
   lo que hace. Depende de T150.
-- [ ] T150 [carlos] Dónde se publica el paquete de Zócalo y cómo se prueba un cambio en Zócalo y en
-  Ferrebress a la vez (ADR-025).
+- [x] T150 [carlos] Dónde se publica el paquete de Zócalo y cómo se prueba un cambio en Zócalo y en
+  Ferrebress a la vez: en el registro de paquetes de GitHub, público, y con los dos repositorios en un
+  mismo espacio de trabajo (ADR-022 de Zócalo).
 
 ## Tareas futuras
 

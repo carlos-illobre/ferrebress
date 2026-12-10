@@ -60,4 +60,5 @@ las extensiones genéricas se instalen en cualquiera de ellos.
 
 ## Lo que falta decidir
 
-- Dónde se publica el paquete de Zócalo y cómo se prueba un cambio en las dos a la vez.
+Nada: cómo se publica el paquete de Zócalo y quién firma sus extensiones, en los ADR-021 y ADR-022 de
+Zócalo. Ferrebress publica las extensiones de Zócalo en su catálogo, firmadas por Ferrebress.

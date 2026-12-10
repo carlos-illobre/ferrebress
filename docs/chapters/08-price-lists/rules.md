@@ -561,6 +561,9 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/
 - **R17.5** **Sin «Productos en dólares»:** la moneda del proveedor no se elige: todas las listas son en pesos.
 - **R17.6** **Sin «Productos propios y combos»:** no está la lista propia.
 - **R17.7** **Desinstalar «Productos en dólares»:** no deja mientras algún proveedor tenga su lista en dólares, y «Otros formatos y ofertas», mientras haya una oferta vigente (18 · R4.3).
+- **R17.8** **Desinstalar «Lectores generados por IA»:** los lectores que ya escribió la IA siguen
+  leyendo las planillas de sus proveedores, como cualquier lector; solo deja de verse lo conversado con
+  la IA y no se pueden escribir lectores nuevos. Vuelve todo al instalarla de nuevo.
 
 ## Escenarios
 
@@ -1069,4 +1072,5 @@ catálogo.
 - **E184** **Dado** «Otros formatos y ofertas» sin instalar, **cuando** se sube un PDF, **entonces** no se acepta y dice que no es una planilla Excel o CSV.
 - **E185** **Dado** «Productos en dólares» sin instalar, **cuando** se mira cómo cobra un proveedor, **entonces** no hay moneda para elegir.
 - **E186** **Dado** un proveedor con su lista en dólares, **cuando** se quiere desinstalar «Productos en dólares», **entonces** no deja y dice qué proveedor la tiene.
+- **E188** **Dado** un proveedor con un lector escrito por la IA, **cuando** se desinstala «Lectores generados por IA» y se sube una lista de ese proveedor, **entonces** el lector la lee igual y no se ve lo conversado con la IA.
 - **E187** **Dado** «Lectores generados por IA» y «IA» sin instalar, **cuando** se instala «Lectores generados por IA», **entonces** ofrece instalar también «IA» y se instalan las dos juntas.

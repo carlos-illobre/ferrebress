@@ -20,5 +20,5 @@ las pruebas). Este ADR dice solo cómo la toma Ferrebress.
 ## Lo que falta decidir
 
 - Lo que dice el ADR-021 de Zócalo: dónde viven el control de salud y el catálogo, cómo se guarda la
-  clave que firma, quién firma las extensiones de Zócalo y cuándo se diseña una extensión que corra
+  clave que firma y cuándo se diseña una extensión que corra
   en su propio contenedor.
