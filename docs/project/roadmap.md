@@ -306,6 +306,9 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
 - [ ] T174 [carlos] Qué son `name` y `countryCode` en `business.get()` (administration.md § 13.8): los datos
   del negocio de 06 · R16.2 no tienen un nombre aparte de la razón social ni un país. Hace falta antes de
   E1a.24, que arma `business.get()`.
+- [ ] T175 [agente] Que lo que eligió cada persona en Configuración (`modules/device-settings/preferences.ts`)
+  se guarde con `platform/device/by-person.ts`, como la copia de los atajos (E1a.27): las dos guardan lo
+  de cada persona en el dispositivo, con tope de 20 y validado al leer, y hoy lo hacen cada una a su modo.
 
 ## Separar Zócalo (etapa 2c)
 

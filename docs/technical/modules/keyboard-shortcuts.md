@@ -122,6 +122,16 @@ consulta la base.
 ## 6. Sin conexión
 
 - **Los atajos andan sin conexión** (R5.8, E40) con la copia de `localStorage` `shortcuts`.
+- **Cómo se tiene al día la copia** (`modules/keyboard-shortcuts/choices/`): la huella `k` se escucha
+  desde el arranque (la cabecera avisa solo cuando un campo cambia, y la capa de los atajos se baja
+  después del primer pedido); con la puerta abierta, si la huella no es la de la copia de quien está
+  adentro, se baja `GET /api/me/shortcuts` una vez por huella, se guarda y se vuelve a prender el motor
+  con el mapa nuevo. Si la bajada no llega, se intenta con la próxima respuesta que contesta bien; lo que
+  llega cuando ya entró otra persona, o con el teclado apagado, se descarta. Con la puerta cerrada (el
+  celular, sin el permiso) no se baja nada.
+- **La copia** la guarda `platform/device/by-person.ts` (lo de cada persona bajo una clave, con tope): la
+  persona que bajó hace más tiempo sale primero, y cada valor se valida al leer con la forma de la
+  respuesta; lo que no la tiene se descarta y valen las de arranque.
 - **Cambiarlos necesita conexión:** sin ella, la lista de Configuración se ve gris con «Sin conexión»
   (00 · R4.4); el `PUT` no se encola.
 - **Entrar sin conexión** con «Trabajar sin conexión» (sign-in.md): la puerta mira el permiso de la
