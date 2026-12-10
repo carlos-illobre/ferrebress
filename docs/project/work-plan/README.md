@@ -22,12 +22,14 @@ paquete de cierre de cada una).
 | H4 · Vender | [E5](E5.md) | Vender en el mostrador y con el celular, cobrar con todos los medios, en cuenta corriente, ventas del día, anular, corregir, cambios y devoluciones | Carlos (E5.27) |
 | H5 · Caja, factura y pedidos | [E6](E6.md), [E7](E7.md) y [E8](E8.md) | Abrir, mover y cerrar la caja; facturar en ARCA (la factura real necesita el certificado de homologación de Carlos, T166); presupuestos, pedidos de clientes con seña y «No llevó» | Carlos (E6.15, E7.17 y E8.12) |
 | H6 · Listo para usar en la ferretería | [E9](E9.md) | Comprar: qué pedir, el pedido al proveedor, recibir, lo que se le debe y los pagos. Con H6 está todo lo necesario para usarlo de verdad: E9.25 espera también a los cierres de E1a a E8 | Carlos (E9.25) |
-| H7 · La IA y el negocio | [E10](E10.md) y [E11](E11.md) | La clave de Claude con sus topes; la foto del remito o la factura llena la recepción; «Cómo va el negocio» con sus seis pestañas | Carlos (E10.08 y E11.16) |
-| H8 · Conteos y sin conexión | [E12](E12.md), [E13](E13.md) y [E14](E14.md) | Contar por sector a ciegas; vender, cobrar, recibir y mover la caja sin internet; duplicados, unir y separar, la historia del precio y buscar con una foto | Carlos (E12.16, E13.23 y E14.16) |
-| H9 · Lo que completa | [E15](E15.md) a [E18](E18.md) | Los lectores que escribe la IA; listas en PDF, ofertas, la lista propia, combos y dólares; los procesos dibujados; conectar una IA a la ferretería | Carlos (E15.09, E16.14, E17.07 y E18.09) |
+| H7 · El negocio, los conteos y sin conexión | [E11](E11.md), [E12](E12.md), [E13](E13.md) y [E14](E14.md) | «Cómo va el negocio» con sus seis pestañas; contar por sector a ciegas; vender, cobrar, recibir y mover la caja sin internet; duplicados por reglas, unir y separar, y la historia del precio | Carlos (E11.16, E12.16, E13.23 y E14.16) |
+| H8 · Lo que completa | [E16](E16.md), [E17](E17.md) y [E18](E18.md) | Ofertas, la lista propia, combos y dólares; los procesos dibujados; conectar una IA a la ferretería | Carlos (E16.14, E17.07 y E18.09) |
+| H9 · La IA | [E10](E10.md) y [E15](E15.md) | La clave de Claude con sus topes; la foto del remito o la factura llena la recepción; duplicados con Claude y buscar un producto con una foto; los lectores que escribe la IA y las listas en PDF | Carlos (E10.11 y E15.11) |
 
 Las entregas de E10 a E18 empiezan cuando cerró E9 (sus paquetes de la primera ola dependen de E9.25):
-lo necesario para la ferretería va primero.
+lo necesario para la ferretería va primero. **Lo que necesita la clave de IA va al final de todo:** E10 y
+E15 empiezan cuando cerraron todas las demás (E11 a E14 y E16 a E18), y ninguna otra entrega depende de
+ellas.
 
 ## Las entregas
 
@@ -43,20 +45,21 @@ lo necesario para la ferretería va primero.
 | [E7 · La factura (10, segunda parte)](E7.md) | La factura en ARCA y las notas de crédito | E5 y E4 | 12 | 5 | H5 |
 | [E8 · Presupuestos y pedidos (10, tercera parte)](E8.md) | Presupuestos, pedidos de clientes con seña y su factura, «No llevó» | E5; E7 (E7.05, E7.07 y E7.08b) | 13 | 5 | H5 |
 | [E9 · Compras (11, sin IA)](E9.md) | Compras: pedir, recibir, deber y pagar; lo propio | E2, E6 y E8; los cierres de E1a a E8 | 24 | 9 | H6 |
-| [E10 · La IA y la foto de la factura de compra](E10.md) | La IA con su clave y sus topes; la foto del comprobante de compra | E9 | 8 | 6 | H7 |
 | [E11 · Cómo va el negocio y lo demás de 14](E11.md) | «Cómo va el negocio» y los gastos | E9, E7 y E14 (E14.01) | 15 | 6 | H7 |
-| [E12 · Los conteos (16)](E12.md) | Los conteos por sector | E9, E13 (E13.04, E13.07, E13.08) y E14 (E14.01, E14.07) | 16 | 8 | H8 |
-| [E13 · Trabajar sin conexión (15 b)](E13.md) | Trabajar sin conexión | E9 | 22 | 9 | H8 |
-| [E14 · Duplicados e historia (07 c)](E14.md) | Duplicados, unir, separar, la historia del precio y buscar con una foto | E10 | 16 | 8 | H8 |
-| [E15 · Los lectores con IA (08 b)](E15.md) | Los lectores de listas que escribe la IA | E10 | 10 | 6 | H9 |
-| [E16 · Otros formatos, propios, combos y dólares (08 c)](E16.md) | Listas en PDF, ofertas, lista propia, combos y dólares | E13, E14 y E15 | 17 | 6 | H9 |
-| [E17 · Los procesos (17)](E17.md) | Los procesos dibujados | E9 | 11 | 5 | H9 |
-| [E18 · Conectar una IA (19)](E18.md) | Conectar una IA a la ferretería | E9 y E13 (E13.03) | 12 | 6 | H9 |
-| **Total** | | | **340** | **126** | |
+| [E12 · Los conteos (16)](E12.md) | Los conteos por sector | E9, E13 (E13.04, E13.07, E13.08) y E14 (E14.01, E14.07) | 16 | 8 | H7 |
+| [E13 · Trabajar sin conexión (15 b)](E13.md) | Trabajar sin conexión | E9 | 22 | 9 | H7 |
+| [E14 · Duplicados e historia (07 c)](E14.md) | Duplicados por reglas, unir, separar y la historia del precio | E9 y E13 (E13.03) | 13 | 8 | H7 |
+| [E16 · Otros formatos, propios, combos y dólares (08 c)](E16.md) | Ofertas, lista propia, combos y dólares | E13 y E14 | 16 | 6 | H8 |
+| [E17 · Los procesos (17)](E17.md) | Los procesos dibujados | E9 | 11 | 5 | H8 |
+| [E18 · Conectar una IA (19)](E18.md) | Conectar una IA a la ferretería | E9 y E13 (E13.03) | 12 | 6 | H8 |
+| [E10 · La IA y la foto de la factura de compra](E10.md) | La IA con su clave y sus topes; la foto del comprobante de compra; duplicados con Claude y buscar con una foto | Los cierres de E11 a E14 y de E16 a E18 | 11 | 8 | H9 |
+| [E15 · Los lectores con IA (08 b)](E15.md) | Los lectores de listas que escribe la IA y las listas en PDF | E10 y los cierres de E11 a E14 y de E16 a E18 | 11 | 6 | H9 |
+| **Total** | | | **340** | **128** | |
 
-«Depende de» dice qué entregas tienen que estar hechas, o qué paquetes de ellas; el número exacto de
-cada dependencia está en el paquete. Las olas son de cada entrega: un paquete de la ola 1 puede esperar
-también a paquetes de otra entrega.
+Las filas van en el orden en que se construyen: E10 y E15, las de la IA, van últimas. «Depende de» dice
+qué entregas tienen que estar hechas, o qué paquetes de ellas; el número exacto de cada dependencia está
+en el paquete. Las olas son de cada entrega: un paquete de la ola 1 puede esperar también a paquetes de
+otra entrega.
 
 ### Lo que va a la vez
 
@@ -69,24 +72,28 @@ también a paquetes de otra entrega.
   espera a la cola de facturas de E7 (E7.07).
 - **E9** empieza con sus contratos apenas están los de E5 a E8 (E9.01) y cierra cuando cerraron todas
   las anteriores (E9.25).
-- **E10 a E18**, después de E9.25: E10, E11, E13 y E17 empiezan enseguida; E12 espera a E14.01; E14 y
-  E15, a la IA (E10); E16, a E13, E14 y E15; E18, a E13.03.
+- **E11 a E14 y E16 a E18**, después de E9.25: E11, E13, E14, E17 y E18 empiezan enseguida; E12 espera a
+  E11.02, E14.01 y lo de E13 que nombra; E16, a E13 y E14; E14.06 y E18.03b, a E13.03.
+- **E10 y E15**, las de la IA, al final: empiezan cuando cerraron todas las demás. E15 espera a la IA de E10
+  (E15.01 a E10.08, el último paquete de la IA que toma `src/shared/`), así que va casi entera después;
+  E15.03 empieza con E10.
 
 Dos paquetes que toman el mismo código común nunca van a la vez: uno depende del otro, y el paquete
 dice cuál va primero y por qué. Lo comprueba el script del plan con el «Código común» de cada paquete.
 
 ### La ruta crítica
 
-La cadena de paquetes más larga de punta a punta tiene **36 pasos** (cada paso es un paquete que
+La cadena de paquetes más larga de punta a punta tiene **47 pasos** (cada paso es un paquete que
 espera al anterior):
 
-E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.35 → E1b.02 → E1b.06 → E1b.18 → E1b.22 → E2.02 → E2.04 → E2.07 → E2.10 → E2.14 → E2.20 → E5.05 → E5.08 → E8.05 → E8.07 → E9.06 → E9.07 → E9.08 → E9.09 → E9.14 → E9.15 → E9.25 → E14.01 → E14.02 → E14.03 → E14.05 → E14.07 → E14.08 → E16.04a → E16.06 → E16.09 → E16.14
+E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.35 → E1b.02 → E1b.06 → E1b.18 → E1b.22 → E2.02 → E2.04 → E2.07 → E2.10 → E2.14 → E2.20 → E5.05 → E5.08 → E8.05 → E8.07 → E9.06 → E9.07 → E9.08 → E9.09 → E9.14 → E9.15 → E9.25 → E14.01 → E14.02 → E14.03 → E14.05 → E14.07 → E14.08 → E16.04a → E16.06 → E16.09 → E16.14 → E10.01 → E10.03 → E10.04 → E10.06 → E10.08 → E15.01 → E15.02 → E15.04a → E15.04b → E15.05 → E15.11
 
 Pasa por la base y la vista única (E1a, E1b), el stock (E2), Vender (E5), los pedidos de clientes
-(E8.05 y E8.07, que «Para comprar» lee), Compras entera (E9) y, después del cierre de E9, el catálogo de
-07 c (E14) y el costo efectivo de 08 c (E16). Un atraso en cualquiera de esos paquetes atrasa el final;
-los demás tienen margen. E9.25 llega en el paso 26: es el primer momento en que se puede usar en la
-ferretería.
+(E8.05 y E8.07, que «Para comprar» lee), Compras entera (E9), después del cierre de E9 el catálogo de 07 c
+(E14) y el costo efectivo de 08 c (E16), y al final la IA: la clave y la puerta `ai.run`, la foto del
+comprobante y los duplicados con Claude (E10), y los lectores con IA (E15). Un atraso en cualquiera de esos
+paquetes atrasa el final; los demás tienen margen. E9.25 llega en el paso 26: es el primer momento en que
+se puede usar en la ferretería. Lo que no es de la IA termina en el paso 36 (E16.14).
 
 ### Lo que espera a Carlos
 
@@ -94,15 +101,15 @@ ferretería.
   grabar las respuestas de ARCA, y la prueba de E7.17. Lo demás de E7 avanza con el `InvoiceIssuer` de
   mentira.
 - **Las 20 fotos de remitos y facturas de la ferretería (T168).** Con ellas E10.06 elige el modelo de
-  arranque que lee los comprobantes.
+  arranque que lee los comprobantes. Hacen falta antes de E10, la entrega de la IA, que va al final.
 - **La prueba con Claude de E18.01.** Carlos conecta su Claude a un servidor de prueba para confirmar la
   autorización de ADR-101; hasta entonces no empieza E18.02.
 - **Las pruebas de punta a punta**, que se le justifican antes de escribirlas (qué prueban y por qué no
   alcanza con una unitaria o una de captura): las de los cierres E1a.43, E2.26, E3.10, E5.27, E6.15,
   E12.16, E13.23, E17.07 y E18.09.
 - **La prueba de cada entrega en el ambiente de pruebas (4c)**, en su cierre: E1a.43, E1b.30, E2.26,
-  E3.10, E4.20, E5.27, E6.15, E7.17, E8.12, E9.25, E10.08, E11.16, E12.16, E13.23, E14.16, E15.09,
-  E16.14, E17.07 y E18.09.
+  E3.10, E4.20, E5.27, E6.15, E7.17, E8.12, E9.25, E11.16, E12.16, E13.23, E14.16, E16.14, E17.07,
+  E18.09, E10.11 y E15.11.
 - **Dos preguntas abiertas:** la meta del PDF de un proceso (E17.02: el diseño la pone en el
   dispositivo y la revisión de performance en el servidor), y si cortar las sesiones de una persona
   corta también sus IA conectadas (E1a.06, hallazgo 12 de la revisión de seguridad). Ninguna se

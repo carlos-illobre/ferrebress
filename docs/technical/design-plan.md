@@ -142,22 +142,24 @@ que le siguen.
 | E7. La factura (10, segunda parte) | ARCA, la factura y la nota de crédito, el PDF de la factura y mandarla (con los documentos de E1b) | E5; E4 (el padrón) |
 | E8. Presupuestos y pedidos (10, tercera parte) | Presupuestos, pedidos de clientes con sus reservas, la seña y el retiro facturados, y «No llevó» | E5; de E7, E7.05 (los contratos de `sales`), E7.07 (la cola de facturas) y E7.08b |
 | E9. Compras (11, sin IA) | Pedidos, recepción con el sector, facturas, pagos y deuda con los proveedores; el pago en efectivo entra en la caja; los productos propios | E2, E6, E8 (los pedidos de clientes y «No llevó» que usa «Para comprar»); su cierre espera a los de E1a a E8 |
-| E10. La IA y la foto de la factura de compra (11 con `ai`) | La clave de Claude con sus topes y sus usos; la foto del remito o la factura llena la recepción | E9 |
 | E11. Cómo va el negocio (14) | Las seis pestañas de Negocio y los gastos | E9; E14.01 (`namesOf` y `costOf`) |
 | E12. Los conteos (16) | Contar por sector, revisar y cerrar; la hoja para contar en papel | E9; E13 (el comando sin conexión) y E14 (E14.01 y E14.07) |
 | E13. Trabajar sin conexión (15 b) | La copia cifrada y los comandos de cada módulo: vender, cobrar, clientes, recibir y la caja sin internet; «Hecho sin conexión» | E9 |
-| E14. Duplicados e historia (07 c) | Duplicados, unir y separar, la historia del precio, buscar con una foto | E10 |
-| E15. Los lectores con IA (08 b) | La IA escribe el lector de una planilla nueva | E10 |
-| E16. Otros formatos, propios, combos y dólares (08 c) | Listas en PDF, ofertas, la lista propia con sus servicios, combos y dólares; el proveedor en uso | E13, E14 y E15 |
+| E14. Duplicados e historia (07 c) | Duplicados por reglas, unir y separar, la historia del precio | E9; E13.03 |
+| E16. Otros formatos, propios, combos y dólares (08 c) | Ofertas, la lista propia con sus servicios, combos y dólares; el proveedor en uso | E13 y E14 |
 | E17. Los procesos (17) | Los procesos dibujados y su editor | E9 |
 | E18. Conectar una IA (19) | Una IA conectada que lee con los permisos de la persona | E9; E13.03 (`verifyGoogle`) |
+| E10. La IA y la foto de la factura de compra (11 con `ai`) | La clave de Claude con sus topes y sus usos; la foto del remito o la factura llena la recepción; duplicados con Claude y buscar con una foto (07 c) | Los cierres de E11 a E14 y de E16 a E18 |
+| E15. Los lectores con IA (08 b) | La IA escribe el lector de una planilla nueva; las listas en PDF (08 c) | E10 y los cierres de E11 a E14 y de E16 a E18 |
 
 Con E1 a E9 está lo necesario para empezar a usarlo en la ferretería (roadmap, «Etapas del
-producto»). Después, en este orden: la IA y la foto de la factura de compra (11 con `ai`), «Cómo va el
-negocio» y lo demás de 14, los conteos (16), trabajar sin conexión (15 b), duplicados e historia
-(07 c), los lectores con IA (08 b), otros formatos, propios, combos y dólares (08 c, con lo suyo en
-10), los procesos (17) y conectar una IA (19): de E10 a E18, que empiezan cuando cerró E9. El [plan de
-trabajo](../project/work-plan/README.md) parte cada entrega en paquetes, con sus hitos.
+producto»). Después, en este orden: «Cómo va el negocio» y lo demás de 14, los conteos (16), trabajar sin
+conexión (15 b), duplicados e historia (07 c, sin lo de la IA), otros formatos, propios, combos y dólares
+(08 c, con lo suyo en 10, sin el PDF), los procesos (17) y conectar una IA (19), que empiezan cuando cerró
+E9; y al final de todo, lo que necesita la clave de IA: la IA y la foto de la factura de compra (11 con `ai`, con los
+duplicados con Claude y buscar con una foto) y los lectores con IA (08 b, con las listas en PDF), que
+empiezan cuando cerraron todas las demás. El [plan de trabajo](../project/work-plan/README.md) parte cada
+entrega en paquetes, con sus hitos, y la tabla de arriba va en ese orden.
 
 ### Cada tarea, en su entrega
 
@@ -176,13 +178,13 @@ La tarea «Lo que piden los demás diseños» de cada diseño dice la suya al la
 | E7 | `sales-invoicing` sin F7; de `documents`, las clases de la factura y la nota de crédito |
 | E8 | `sales-quotes-orders`; de `sales-invoicing`, F7 (la seña y el retiro facturados, con Q6) |
 | E9 | `purchases` P1 a P13, P15, P16, P18 (sin la foto) y P19 a P21; C12 con `purchases`; de `price-lists-c` 12, `ownProductIds` con las migraciones `009-own` del catálogo y `007-own` de las listas |
-| E10 | `ai`; `purchases` P14 y la parte de P18 de la foto |
 | E11 | `business-overview`; de `sales` S19, `report`, `ranking`, `soldSince` y `lastSoldAt`; lo que quedaba de `business-overview-cash` (`cashExpensesBetween`) |
 | E12 | `stock-counts`; de `sales` S19, `unitsSold` |
 | E13 | `offline-b` (la 11: todos los comandos sin conexión de cada módulo); `sign-in` 14 sin `reauth` ni `pendingKey`; `device-link` 18; `sales` S14 y los comandos de S19; `sales-after-sale` D8 y D11; `customers` CL13 y los comandos de CL18; `purchases` P17; los comandos de `tickets` y de la caja |
-| E14 | Lo demás de `catalog-c` (las migraciones `010-merge` y `011-duplicates`); `catalog-photo` § 14 (unir y buscar con una foto); `sales` S12 |
-| E15 | `price-lists-b` (la migración `008-ai-readers`) |
-| E16 | `price-lists-c` (las migraciones `009-offers-dollars` y `012-bundles`); `sales` S13 y S17; `stock` 17, `take` con los combos abiertos |
+| E14 | Lo demás de `catalog-c` (las migraciones `010-merge` y `011-duplicates`) sin lo de la IA; `catalog-photo` § 14, unir |
+| E16 | `price-lists-c` (las migraciones `009-offers-dollars` y `012-bundles`) sin la 5 (el PDF); `sales` S13 y S17; `stock` 17, `take` con los combos abiertos |
 | E17 | `processes` |
 | E18 | `mcp` (la 5: todas las funciones para una IA, con la de `anomalies` 7 y la de `business-overview` N13) |
+| E10 | `ai`; `purchases` P14 y la parte de P18 de la foto; de `catalog-c`, los usos de la IA de la 1, la 9 (duplicados con Claude y buscar con una foto) y lo de la IA de la 10; `catalog-photo` § 14, buscar con una foto; `sales` S12 |
+| E15 | `price-lists-b` (la migración `008-ai-readers`); de `price-lists-c`, la 5 (el PDF) y la subida que acepta PDF de la 11 |
 
