@@ -236,7 +236,7 @@ ofrece si el modelo dice que la persona puede abrirlo. Necesita conexión (R10.2
 | `catalog.products-merged { keptId, mergedIds, mergeId }` | Suma el stock en el que queda; si alguno estaba «sin contar», queda «sin contar» con lo del otro como entrado (R9.3, E89, E90); pasa lo apartado, los fallados y la «no inventariado» (una sola, con la suma, 07 · R12.8); el sector del principal o, si no tiene, el del otro (07 · R12.6); guarda el estado de antes en `stock.undo` con `mergeId` |
 | `catalog.products-unmerged { mergeId }` | «Deshacer» de la unión (07 · R12.11): repone el estado guardado |
 | `catalog.product-split { fromId, newId, carry }` | El nuevo se lleva `carry` (no más de lo que hay); sin `carry`, queda «sin contar» (R9.3, E91, E92); el nuevo toma el sector, no el mínimo (E110; 07 · R13.2) |
-| `catalog.unit-changed { productId, from, to, factor }` | El producto queda «sin contar», con su estado de antes en `stock.undo`; lo apartado y el mínimo pasan a la unidad nueva con `factor` (R9.1, E85); el evento al revés repone el número que tenía (E86) |
+| `catalog.unit-changed { productId, from, to }` | El producto queda «sin contar», con su estado de antes en `stock.undo`; nada se convierte: lo apartado conserva su número marcado «en la unidad anterior» para que alguien la corrija (09 · R9.1, E119) y el mínimo, el suyo (R9.1, E85); el evento al revés repone el número que tenía y saca la marca (E86) |
 | `catalog.products-discontinued { ids, discontinued }` | Pone al día el espejo: un dado de baja no lleva «stock bajo» (R8.5, E84) y va al filtro «Dados de baja con stock» (R9.2, E87, E88, E93, E108, E109) |
 
 ### Quién hizo qué
@@ -273,7 +273,7 @@ Registradas en `src/shared/contracts/anomalies/stock.ts` (`AnomalyTypeDef`, con 
 ## 5. Conexiones
 
 - **`request`** para todo: la lista, la ficha, la historia, los fallados y cada cambio.
-- **`piggyback`:** el campo `stock` de la cabecera (letra en `src/shared/contracts/stock.ts`) con
+- **`piggyback`:** el campo `s` de la cabecera (la letra está en `src/shared/assembly/header-fields.ts`, ADR-033) con
   cuántos productos están con stock bajo, sin campo si son 0 (R8.3, E79). `need: 'session'`: Depósito
   lo ve cualquiera con sesión (R1.2). Sale del espejo, sin consulta. No hay aviso en vivo (R8.3).
 - **Sin `temporary`:** nada de este módulo espera algo del servidor.
@@ -411,80 +411,46 @@ quantities(): { counted: Map<string, number>; uncounted: number };  // la valuac
     'settings.change'] }` (06 · R17.1, R23.4);
   - los dos tipos de anomalía de § 4;
   - el grupo «Depósito» de Quién hizo qué y `stock-movements.ts`;
-  - el menú: las pestañas Stock y Fallados de Depósito y el campo `stock` de la cabecera.
+  - el menú: las pestañas Stock y Fallados de Depósito y el campo `s` de la cabecera.
+
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **`take`** recibe los combos ya abiertos en sus componentes (los abre `sales`) y devuelve, por renglón, lo
+  que sumó a «no inventariado»; **`giveBack(trx, actor, { ref, lines })`** devuelve también eso (10 · R13.3);
+  **`addFaulty(trx, actor, { productId, quantity, ref })`** pone el proveedor que corresponde (R15.4).
+- **`levelsOf(ids)`** trae lo apartado aparte (10 · R2.5) y, para `StockReader`, la cantidad, la unidad,
+  «sin contar», «stock bajo» y el sector (07 · R9.1, R12.5, R12.6).
+- **Lo apartado se reduce** empezando por el titular de rango más alto de `ReservationHolders.describe`, con
+  `stock.reservation-reduced` por cada titular (10 · R18.7, E314).
+- **Llamo a `catalog.setListedWithStock`** cuando un dado de baja gana o pierde su stock o recibe compras
+  (07 · R9.2, E78, E153), y escucho el evento de separar con `carry` y el sector.
+- **La parte `stock.levels` de la copia sin conexión**, con lo de `levelsOf` (§ 6).
+- **La fachada de la arquitectura** suma `levelAt`, `openFaulty`, `countables` y `quantities`, y ya no tiene
+  `takeOutReasons.register`; los eventos `stock.reservation-restored` y `stock.products-counted` están en
+  su tabla ([la arquitectura](../architecture.md), «Las fachadas» y «Los eventos»).
 
 ## 11. Lo que pido a otros módulos
 
-**A `catalog` (G3):**
-
-1. `searchIds(q, { stocked, withDiscontinued })`: los identificadores que coinciden, en el orden del
-   catálogo, del índice en memoria, sin servicios ni combos con `stocked`, y con los dados de baja que
-   se le pasan si coinciden (la lista de Stock, R3.6, R9.2).
-2. `cardsOf(ids)`: descripción, marca, código, miniatura, unidad y si está dado de baja, en una
-   consulta (los renglones de la lista).
-3. `forSale(ids)` con la unidad (los decimales de un ajuste, R5.3).
-4. `catalog.products-merged` con un `mergeId`, y `catalog.products-unmerged { mergeId }` al deshacer
-   una unión (07 · R12.11), para reponer el stock de antes.
-5. `catalog.products-discontinued { ids, discontinued }` cuando una lista da de baja o trae de vuelta
-   productos, y `discontinuedAmong(ids)` para armar el espejo al arrancar (R8.5, R9.2, R9.5).
-6. `costOf(ids)` ya está pedido en la base; lo usan los conteos (16 · R6.2).
-7. La ficha (`catalog.product-sheet`) con el filtro «Stock» de la historia del producto que use mi ruta
-   de la historia, o los mismos tipos (R10.2: «es el filtro Stock de su historia»).
-
-**A `price-lists` (G3):** `suppliers.namesOf(ids)` con el teléfono (Fallados, 09 · pantalla 5);
-`suppliers.of(productId)` (cambiar el proveedor de un fallado, R6.2); el proveedor en uso, de
-`costSourceOf` (R6.2).
-
-**A `anomalies` (G2):**
-
-1. `current(trx, kind, subject)`: la abierta o revisada de esa cosa, con su estado y su resumen, para
-   sumar unidades y ventas (R7.2) y restar las de una venta anulada (R7.5).
-2. Que `open` sobre una **revisada** pueda abrir una nueva en lugar de reabrirla (hoy la reabre): E74
-   pide «una anomalía nueva por 1». Propongo `open(trx, a, { overReviewed: 'new' })`.
-3. `AnomalyTypeDef.action: 'stock.adjust'`, que abra el diálogo compartido con el producto del sujeto.
-
-**A `audit-log` (G2):**
-
-1. `history({ kind, id }, types, after, limit)`: las acciones de una cosa de esos tipos, de la más nueva
-   a la más vieja, con `targets (target_id, event_id)` (T115), **incluida la tanda que todavía no se
-   escribió**, porque `levelAt` la usa para lo contado sin conexión (ADR-073).
-2. El campo `stockMovements` en el `payload` de las acciones que mueven stock, con el tipo de
-   `src/shared/audit-log/stock-movements.ts`, y la lista de los tipos que lo llevan (`movesStock: true` en
-   el catálogo de tipos).
-3. El grupo «Depósito» para `stock` y `stock-counts`.
-
-**A `sales` (G5):** llamar a `take`, `giveBack`, `addFaulty`, `reserve` y `release` con estas formas y
-en centésimos ([ADR-070](../adr/ADR-070-stock-quantities.md)); guardar en cada renglón lo que se llevó
-(`movements`) para devolver solo eso al anular (R4.6); llenar `ReservationHolders.describe`; escuchar
-`stock.reservation-reduced` y `stock.reservation-restored`; poner los `movements` en `stockMovements` de su
-acción (E96); la venta rechazada en la revisión de lo hecho sin conexión también llama a `take`
-(15 · R11.5).
-
-**A `purchases` (G6):** `receive`, `unreceive`, `closeFaulty`, `reopenFaulty`, `openFaulty` y
-`sectors.assign` dentro de su transacción; escuchar `stock.products-counted` para cerrar «La anulación
-dejó el stock en 0»; abrir esa anomalía con el `short` de `unreceive`; el selector de sector del
-renglón con `GET /api/stock/sectors`; `lowStock()` para «Para comprar»; los `movements` en su acción.
-
-**A `business-overview` (G6):** la valuación con `quantities()`.
-
-**A `offline` (G7):** la copia del catálogo con lo de `levelsOf` (§ 6).
-
-**A `frame` y `keyboard-shortcuts` (G1):** la parte Depósito con mis dos pestañas y el número
-`stock`; los diálogos compartidos registrables (`stock.adjust`); mis letras en el mapa.
-
-**A la base (3d):**
-
-1. **Sacar `stock.takeOutReasons.register`** de la fachada de la arquitectura: «Devolución al
-   proveedor» es un motivo de 09 (R5.4) y está en la lista fija de `stock`; nadie lo registra.
-2. Sumar los eventos `stock.reservation-restored` y `stock.products-counted`, y los de `catalog` que
-   pido, a la tabla de eventos.
-3. Sumar a la fachada de `stock` `levelAt`, `openFaulty`, `countables` y `quantities` (este último es
-   «lo que pide la valuación»).
-4. «Escala»: el espejo del stock vive en memoria (ADR-071).
-5. Las rutas que crean, renombran, ordenan y borran sectores son de `stock-counts` (necesitan saber si
-   hay un conteo abierto, 16 · R2.6), sobre `stock.sectors.*`; las que ponen el sector a un producto,
-   de `stock`. La tabla de dueños ya dice que los sectores son de `stock`.
-6. El glosario llamaba `area` al sector y la arquitectura `sectors`: queda `sector` (en mi sección).
+- **A `catalog`:** `searchIds`, `cardsOf`, `forSale` con la unidad, los eventos con `mergeId`,
+  `products-unmerged`, `products-discontinued`, `discontinuedAmong` y `costOf`: resuelto en [catalog-c.md](catalog-c.md), § 10;
+  `searchIds` es `search(text, { limit, stocked, withDiscontinued })`. La ficha con el filtro «Stock» usa
+  la misma lectura de la historia ([audit-log.md](audit-log.md), § 14.8).
+- **A `price-lists`:** `suppliers.namesOf` con el teléfono, `suppliers.of` y el proveedor en uso: resuelto en
+  [price-lists-c.md](price-lists-c.md), § 10.
+- **A `anomalies`:** `current`, `open` con `overReviewed: 'new'` y la acción `stock.adjust`: resuelto en
+  [anomalies.md](anomalies.md), § 10.
+- **A `audit-log`:** `history` con la tanda sin escribir, `stockMovements` con `movesStock` y el grupo
+  «Depósito»: resuelto en [audit-log.md](audit-log.md), § 14.8; `history` es la misma lectura que pide `catalog`, con `ids`.
+- **A `sales`:** las llamadas en centésimos, los `movements`, `ReservationHolders` y los eventos: resuelto en
+  [sales.md](sales.md), § 10.
+- **A `purchases`:** las llamadas, `stock.products-counted`, el selector de sector, `lowStock()` y los
+  `movements`: resuelto en [purchases.md](purchases.md), § 12 y [purchases.md](purchases.md), § 12.
+- **A `business-overview`:** la valuación con `quantities()`: resuelto en [business-overview.md](business-overview.md), § 10.
+- **A `offline`:** la copia con lo de `levelsOf`: resuelto en [offline-b.md](offline-b.md), § 12 (la parte `stock.levels`).
+- **A `frame` y `keyboard-shortcuts`:** la parte Depósito, el número y `stock.adjust`: resuelto en
+  [frame.md](frame.md), § 5 (letra `s`) y [la arquitectura](../architecture.md), «Los diálogos compartidos».
+- **A la base:** sacar `takeOutReasons.register`, los eventos, la fachada, «Escala», las rutas de los
+  sectores y `sector` en el glosario: resuelto en [la arquitectura](../architecture.md), «Las fachadas», «Los eventos», «Escala» y «El orden y
+  los dueños de los datos», y en el [glosario](../../project/glossary.md).
 
 ## 12. Tareas
 
@@ -540,12 +506,9 @@ escenario, contra la base de pruebas.
 | E94 a E99 | 9, 6, 2 |
 | E116, E117 | 9 |
 
-## Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): `take` con los combos abiertos, `giveBack` con la «no inventariado», `addFaulty` con el proveedor, `levelsOf` con lo apartado, la reducción por rango, `setListedWithStock` y la parte `stock.levels` (§ 10). Pruebas: R13.3 y R18.7 de 10, E314.
 
-1. **La unión de dos productos con mínimo.** 07 · R12.6 dice qué sector queda; del mínimo no dice nada.
-   a. Queda el del principal y, si no tiene, el del otro, como el sector (recomendada).
-   b. Queda solo el del principal; si no tiene, el unido queda sin mínimo.
-2. **«Lo pagó el proveedor» antes de Compras.** Stock (E2) se entrega antes que Compras (E9), y esa
-   forma de cerrar un fallado se hace cargando la nota de crédito en Compras (11 · R9.3).
-   a. Hasta que llegue Compras, la opción no aparece en Fallados (recomendada).
-   b. Aparece apagada, diciendo que llega con Compras.
+## Lo que decidió Carlos
+
+1. **Al unir dos productos con mínimo** queda el del principal; si no tiene, el del otro (como el sector).
+2. **«Lo pagó el proveedor»** no aparece en Fallados mientras no exista Compras.

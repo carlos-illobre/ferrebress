@@ -331,30 +331,28 @@ La revisión de performance (3b) puede cambiar estas metas.
 - **Al manual** ([manual.md](manual.md), § 12.6): el capítulo «Procesos» (`processes`), con el ícono
   `workflow`, el de la maqueta.
 
-## 13. Lo que pido a otros módulos y las preguntas
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **Los cinco procesos del sistema** se registran en `src/server/assembly/processes.ts`, con su `need`
+  (`count` con `stock-counts.use`), y Más → Procesos en `src/app/assembly/menu.ts` ([la arquitectura](../architecture.md), «Los registros»).
+- **`packages/flow/`** está en la arquitectura («Fuera de `src/`») y en los genéricos de `pnpm imports`.
+
+## 13. Lo que pido a otros módulos y lo que decidió Carlos
 
 **A otros módulos:**
 
-- **A la ferretería (armado del servidor, G1 en su forma):** registrar los cinco procesos del sistema
-  con su `need` (`count` con `stock-counts.use`), con los dibujos de la etapa 5; y la opción
-  Más → Procesos en `src/app/assembly/menu.ts`.
-- **A `frame` y `keyboard-shortcuts` (G1):** el contexto de teclado del editor admite flechas que
-  recorren el dibujo y Alt + ↑ ↓; si el mapa de teclas no tiene forma de declarar «las flechas, para
-  esta pantalla», que la sume.
-- **A la base:** `packages/flow/` es un paquete nuevo del espacio de trabajo: se suma a la lista de
-  genéricos de `pnpm imports` y a la arquitectura («Fuera de `src/`»), junto a `keyboard/`.
+- **Al armado del servidor:** los cinco procesos con su `need` y Más → Procesos: resuelto en
+  [processes.md](processes.md), § 12 y [la arquitectura](../architecture.md), «Los registros».
+- **A `frame` y `keyboard-shortcuts`:** las flechas de esta pantalla: resuelto en [keyboard-shortcuts.md](keyboard-shortcuts.md), § 10
+  (`arrows: 'screen'`).
+- **A la base:** `packages/flow/`: resuelto en [la arquitectura](../architecture.md), «El código» y «Lo genérico y lo de la ferretería».
 
-**Preguntas para Carlos** (la recomendada primero):
+**Lo que decidió Carlos:**
 
-1. **¿Qué es «adaptar» un proceso del sistema?** (Zócalo 12 · R6.2 dice «hasta que se lo cambia»; E40
-   habla de publicar.) a) Publicar un dibujo, cambiar el nombre o para qué es: cualquier cambio lo
-   deja como del negocio. b) Solo publicar un dibujo: un nombre cambiado sigue recibiendo el dibujo
-   nuevo de la aplicación.
-2. **Lo último que se vio de un proceso, sin conexión** (Zócalo 12 · R1.5, E48 «visto el 05/12», contra
-   Zócalo 08 · R4.5 «un dispositivo sin la opción no guarda nada»). a) Solo en la memoria de la
-   pestaña: anda mientras la aplicación siga abierta; al recargar sin conexión, la pantalla común de
-   sin conexión. b) Guardarlo también en el dispositivo, cifrado, solo con «Trabajar sin conexión»
-   prendida.
+1. **«Adaptar» un proceso del sistema** (Zócalo 12 · R6.2, E40) es cualquier cambio: publicar un dibujo,
+   cambiar el nombre o para qué es. Desde ahí es del negocio y no recibe el dibujo nuevo de la aplicación.
+2. **Lo último que se vio de un proceso, sin conexión** (Zócalo 12 · R1.5, E48) vive solo en la memoria de la
+   pestaña: anda mientras la aplicación siga abierta; al recargar sin conexión, la pantalla común de sin
+   conexión.
 
 ## 14. Escenarios y pruebas
 
@@ -393,3 +391,6 @@ La revisión de performance (3b) puede cambiar estas metas.
    `what-needs-internet.md` de Zócalo, si cambia. Depende de 6.
 8. Los dibujos de los cinco procesos del sistema, en la etapa 5. Depende de 4.
 9. Las revisiones del código y de seguridad.
+
+**La tarea de lo que piden los demás diseños** (T164): Registrar los cinco procesos en `src/server/assembly/processes.ts` y sumar `packages/flow/` a `pnpm imports` (§ 12).
+

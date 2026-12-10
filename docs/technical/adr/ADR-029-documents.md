@@ -28,10 +28,13 @@ Para las planillas: **SheetJS** ya está en el servidor para leer las listas (AD
 
 - **Un módulo genérico, `documents`,** que no sabe de qué es cada documento:
   - cada módulo registra sus clases de documento con
-    `documents.register(kind, { need, canRead(person, can, id), render(id), linkDays })`: `need` es el
+    `documents.register(kind, { name, group, need, idSchema, canRead(person, can, id), describe(id), render(id),
+    linkDays? })`: `kind` es `<module>.<cosa>`; `need` es el
     permiso de la clase; `canRead` decide con el dato, con la misma regla que usa la pantalla del
     módulo («la venta es de hoy o tengo `sales.other-days`»; el cierre que estoy haciendo o tengo «Ver
-    los cierres de caja», 14 · R1.2); `render` devuelve la definición de pdfmake;
+    los cierres de caja», 14 · R1.2); `render` devuelve la definición de pdfmake (con el nodo `qr` para el
+    código de la factura), o `undefined` si el dato ya no existe, que contesta 404; sin `linkDays`, la clase
+    solo se baja y no crea enlaces;
   - `GET /api/documents/<kind>/<id>`, con sesión, mira `need` y después `canRead`, y recién entonces
     llama a `render`. **Un `id` que no existe y uno que no se puede ver contestan igual, 404**, para no
     confirmar que existe. Una prueba por clase pide el `id` de otro día o de otro dueño y recibe el 404;
@@ -45,12 +48,16 @@ Para las planillas: **SheetJS** ya está en el servidor para leer las listas (AD
       clase y qué dato;
     - el token tiene 128 bits al azar y la base guarda solo su SHA-256 (`documents.links`:
       `token_hash`, `kind`, `subject`, `expires_at`, `created_by`); vence a los días del ajuste de su
-      clase, se puede cortar antes desde donde se creó, y los de una persona dada de baja se cortan;
+      clase, se puede cortar antes desde donde se creó, y los de una persona dada de baja se cortan (lo
+      mira `users.isActive`);
     - como corre sin sesión, `render` no depende de quién abre: arma lo mismo que vio quien lo creó;
     - tiene un límite de pedidos por dirección y otro por token; uno que no existe contesta igual y
       tan rápido como uno vencido, que dice que se pida de nuevo sin decir de qué era;
     - responde con `Cache-Control: no-store`, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex`,
-      `Content-Security-Policy: sandbox` y un `Content-Disposition` sin datos personales en el nombre;
+      `Content-Security-Policy: sandbox` y un `Content-Disposition` sin datos personales en el nombre; la
+      primera entrega prueba que el navegador del celular y el de la computadora muestran el PDF así, y si
+      alguno no, la política pasa a `default-src 'none'; img-src 'self'; style-src 'unsafe-inline';
+      frame-ancestors 'none'`, que tampoco deja correr nada;
     - Caddy no anota la ruta `/d/*` en sus registros, así el token no queda escrito;
     - cada apertura queda en Quién hizo qué de quien lo creó, con la dirección; los rechazos, una vez
       por ventana (`recordOnce`);

@@ -26,8 +26,8 @@ la limpieza de archivos ya corre cada hora (diseño de 08, § 8).
 
 ## Decisión
 
-- **`price-lists/daily.ts`:** cada hora (`platform.every`), si el día del negocio de ahora es mayor que
-  `price_lists.daily.done_on`, corre la pasada y guarda el día, en una transacción por tanda de 1.000
+- **`price-lists/daily.ts`:** con `clock.onBusinessDay` (ADR-033), si el día del negocio de ahora es
+  mayor que `price_lists.daily.done_on`, corre la pasada y guarda el día, en una transacción por tanda de 1.000
   productos:
   1. termina las ofertas con fecha de fin anterior a hoy (`ended_reason = 'expired'`) y cierra su
      anomalía «Oferta grande»;
@@ -45,5 +45,5 @@ la limpieza de archivos ya corre cada hora (diseño de 08, § 8).
 - Una oferta que vence el 31/8 sigue valiendo hasta la primera pasada del 1/9 (a más tardar, la 1 de la
   mañana). La copia sin conexión no espera: muestra el precio normal pasada la fecha, con lo que trae
   (08 · R13.12).
-- Si otros módulos necesitan la misma señal (las facturas vencidas de 11, los clientes atrasados de 13),
-  conviene un `platform.dayChanged(handler)` de la plataforma; mientras, esta pasada usa `every`.
+- La señal es la de la plataforma, `clock.onBusinessDay` (ADR-033), la misma que usan la caja, las
+  facturas vencidas, los pedidos sin retirar y los conteos.

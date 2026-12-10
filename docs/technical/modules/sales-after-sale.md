@@ -130,7 +130,7 @@ Una fila por cada corrección, cambio, devolución, anulación y cambio sin la v
 Lo que vuelve se elige del catálogo y vale el precio de hoy (R16.2, R16.3); no hay plazo. Solo `charge`,
 `store-credit` o `none`: un reintegro en dinero se rechaza (`422 no-refund-without-sale`, E237). El saldo a favor
 pide un cliente (E235). Abre la anomalía «Cambio sin la venta» con qué volvió, qué se llevó y quién lo aceptó, y
-la acción lleva su tipo propio en Quién hizo qué (R16.4, E234). Cómo se factura, en «Preguntas para Carlos», 1.
+la acción lleva su tipo propio en Quién hizo qué (R16.4, E234). Cómo se factura, en «Lo que decidió Carlos», 1.
 
 ## 4. Eventos
 
@@ -209,14 +209,18 @@ Lo de [sales.md](sales.md) § 10; de acá, las filas de reintegro y de anulació
 se marca revisada). Los comandos sin conexión de § 6. Una función para una IA conectada, `sales.find` (buscar
 una venta, solo leer, `{ any: [sales.today, sales.other-days] }`).
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **Los dos lados de una venta que cambió** en «Hecho sin conexión» (R13.8, R14.8), con el `describe` de sus
+  comandos ([offline-b.md](offline-b.md), § 12).
+
 ## 11. Lo que pido a otros módulos
 
-- **A `business-overview` (G6):** `RegisterClosings.closedThrough(at)` (ya pedido); y que la contrapartida de un
-  cobro anulado diga «Anulado» o «Ajuste de caja» sin que `sales` escriba otro punto (diseño de la caja, § 2).
-- **A `stock` (G4):** `giveBack(trx, actor, { ref, lines })` que devuelva también lo que había sumado a «no
-  inventariado» esa referencia (R13.3); `addFaulty(trx, actor, { productId, quantity, ref })` con el proveedor
-  que corresponda (R15.4).
-- **A `offline` (G7):** «Hecho sin conexión» con los dos lados de una venta que cambió (R13.8, R14.8).
+- **A `business-overview`:** `RegisterClosings.closedThrough(at)` y la contrapartida sin otro punto:
+  resuelto en [business-overview-cash.md](business-overview-cash.md), § 10 y [la arquitectura](../architecture.md), «El orden y los dueños de los datos» (la anulación es
+  `voided` del mismo punto).
+- **A `stock`:** `giveBack` con la «no inventariado» y `addFaulty` con el proveedor: resuelto en
+  [stock.md](stock.md), § 10.
+- **A `offline`:** los dos lados de una venta que cambió: resuelto en [offline-b.md](offline-b.md), § 12.
 
 ## 12. Tareas
 
@@ -233,15 +237,11 @@ una venta, solo leer, `{ any: [sales.today, sales.other-days] }`).
 | D9 | Aplicación: `useTodaySales`, `useSaleDetail`, `useCorrectSale`, `useReturnExchange`, textos, atajos | D2 a D6 | E184, E188, E189, E190, E226, E236 (unitarias del modelo) |
 | D10 | Vista 1.5: Ventas del día, el detalle, anular, corregir, Cambiar o devolver | D9 | Capturas: E341, E183, E214 |
 
-## Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): «Hecho sin conexión» con los dos lados de una venta que cambió (R13.8, R14.8; § 10).
 
-1. **Cómo se factura el cambio sin la venta** (R16): las reglas no lo dicen, y una nota de crédito de ARCA
-   necesita nombrar la factura que anula, que acá no se encontró. Opciones:
-   a. **(Recomendada)** Factura por lo que se lleva y nota de crédito por lo que vuelve, asociada al período de
-      la garantía en lugar de a una factura (ARCA lo permite; a confirmar en homologación).
-   b. Solo factura por la diferencia que se cobra, como un renglón «Diferencia por cambio»; lo que vuelve no
-      lleva nota de crédito.
-   c. Sin factura ni nota de crédito: solo se mueve stock y saldo a favor.
-2. **Anular una venta después de una devolución con saldo a favor** (R13.7): lo devuelto no vuelve a
-   devolverse, así que la anulación devuelve solo lo que queda, y el saldo a favor de aquella devolución
-   sigue en la ficha del cliente. ¿Está bien, o la anulación debería quitar ese saldo si todavía no se usó?
+## Lo que decidió Carlos
+
+1. **El cambio sin la venta** se factura con una factura por lo que se lleva y una nota de crédito por lo que
+   vuelve, asociada al período de la garantía (a confirmar en homologación).
+2. **Anular una venta después de una devolución con saldo a favor** (R13.7) devuelve solo lo que quedaba, y
+   el saldo a favor de aquella devolución sigue en la ficha del cliente.

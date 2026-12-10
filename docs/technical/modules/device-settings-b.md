@@ -274,9 +274,9 @@ regla de qué vale y la pantalla en la 1.5 están en [device-settings.md](device
   no está.
 - **Qué nombre se muestra sin el permiso** (Zócalo 04 · R12.2, E79: «el que arma el sistema con su
   navegador») choca con que el nombre es del dispositivo y el permiso es de la persona: un dispositivo
-  que nombró alguien con el permiso, ¿cómo se ve en las sesiones de quien no lo tiene? Lo decide
-  Carlos (§ 13.5). Mientras tanto, este diseño sigue la opción recomendada.
-- **Con la opción (a):** el nombre se ve siempre (en la entrada, en Quién hizo qué, en Usuarios y en el
+  que nombró alguien con el permiso, ¿cómo se ve en las sesiones de quien no lo tiene? Lo decidió
+  Carlos (§ 13.5): el nombre se ve siempre.
+- **Así,** el nombre se ve siempre (en la entrada, en Quién hizo qué, en Usuarios y en el
   vínculo): no cambia nada de § 3 a § 5. E79 se cumple para un dispositivo que nunca nombró nadie con el
   permiso.
 
@@ -284,16 +284,10 @@ regla de qué vale y la pantalla en la 1.5 están en [device-settings.md](device
 
 7. **El recibo de una línea** sin el permiso. Prueba: Zócalo 04 · E77. Depende de device-settings.md
    § 13.8, tarea 8.
-8. **La ruta del nombre con el permiso** y el renglón solo con él. Prueba: Zócalo 04 · E79 (con la
-   opción que elija Carlos). Depende de 7.
+8. **La ruta del nombre con el permiso** y el renglón solo con él. Prueba: Zócalo 04 · E79 (el nombre se ve siempre, § 13.5). Depende de 7.
 
-### 13.5. Lo que decide Carlos
+### 13.5. Lo que decidió Carlos
 
-- **El nombre de un dispositivo que nombró alguien con «Configuración completa», en las sesiones de
-  quien no lo tiene:**
-  - **(a, recomendada)** Se ve siempre; ponerlo y cambiarlo pide el permiso. Es lo más simple, y el
-    nombre sirve a todos (al revisar Quién hizo qué, al cortar un celular). E79 vale solo para un
-    dispositivo sin nombre.
-  - **(b)** Quien no tiene el permiso ve, en lo suyo, el nombre que arma el sistema; los demás (Quién hizo
-    qué, Usuarios) ven el nombre. Cumple E79 al pie de la letra, pero el mismo dispositivo se llama
-    distinto según quién mira.
+- **El nombre de un dispositivo** se ve siempre (en la entrada, en Quién hizo qué, en Usuarios y en el
+  vínculo); ponerlo o cambiarlo pide «Configuración completa». Zócalo 04 · R12.2 y E79 se escriben en
+  Ferrebress con ese número.

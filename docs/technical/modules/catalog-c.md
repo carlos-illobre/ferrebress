@@ -224,7 +224,7 @@ Todas piden sesión. Formas y errores en `src/shared/contracts/catalog.ts`. El p
   no es un error y no se abre ninguna anomalía (las de la IA son de `ai`).
 - **Al aplicar una lista** (R11.5, E98): `price-lists` llama a `catalog.duplicates.findFor(createdIds,
   actor)` después de confirmar; corre en segundo plano, solo con esos productos contra todo el catálogo,
-  y aplicar no espera. Usa la IA con los permisos de quien aplicó la lista (pregunta para Carlos, § 15).
+  y aplicar no espera. Usa la IA con los permisos de quien aplicó la lista (lo decidió Carlos, § 15).
 - **«Buscar duplicados»** (R11.5, E105): un trabajo en memoria, uno solo a la vez: recorre los productos de
   a 500, cediendo el turno entre tanda y tanda, con el avance por el tema `catalog.duplicates-search` y
   «Cancelar». Al terminar anota quién lo pidió y cuántas sugerencias dejó (R16.3).
@@ -331,7 +331,7 @@ Todas piden sesión. Formas y errores en `src/shared/contracts/catalog.ts`. El p
   pedirlo (`{ running, done, total, by, aiReason? }`, a lo sumo dos veces por segundo) y, al terminar,
   la pantalla vuelve a pedir la lista. `need: 'catalog.merge'`. Su fila, en
   [mobile-data.md](../mobile-data.md) (lo pide este diseño a G7, § 12).
-- **Cuántas sugerencias hay pendientes:** el campo `catalog` de la cabecera, en la forma `piggyback`, de
+- **Cuántas sugerencias hay pendientes:** el campo `d` de la cabecera (ADR-033), en la forma `piggyback`, de
   la memoria del servidor, con `need: 'catalog.merge'` (arquitectura, «Los números del menú»). Lo muestra
   Catálogo y la pestaña Duplicados (R11.1).
 - **Todo lo demás, `request`:** la historia, unir, separar y buscar con una foto se piden al tocarlos.
@@ -440,36 +440,55 @@ dice qué espeja (valores con nombre, `platform/mirror/`) y qué trae del servid
   solo con reglas») y `catalog.photo-search` («Buscar con una foto», `need: { all:
   ['catalog.duplicates', 'ai.use'] }`, sin IA: «Se busca tipeando»), con el modelo más barato que acierte
   con listas y piezas reales (se prueba en la tarea 9).
-- **El tema** `catalog.duplicates-search` y el campo `catalog` de la cabecera (§ 6).
+- **El tema** `catalog.duplicates-search` y el campo `d` de la cabecera (§ 6).
 - **El menú:** la pestaña Duplicados en la parte Catálogo (`{ id: 'duplicates', path:
   '/catalog/duplicates', need: 'catalog.merge' }`), con su número.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **`forSale(ids)`** trae de cada producto la unidad, el IVA, si es combo (con sus componentes: producto,
+  cantidad, precio, IVA y costo) o servicio, si está dado de baja con su último precio y si tiene precio
+  (`sales`, `stock`, `purchases`).
+- **`search(text, { limit, stocked?, withDiscontinued? })`** devuelve los identificadores en el orden del
+  catálogo, del índice en memoria; con `stocked`, sin servicios ni combos. Junta el `searchIds` de `stock`
+  y el `search` de `purchases`. Con él, **`cardsOf(ids)`** (descripción, marca, código, miniatura, unidad,
+  dado de baja), **`namesOf(ids)`** (con la unidad), **`costOf(ids)`** en lote (el costo de la lista vigente
+  sin IVA), **`idsByBrand(brand)`** y **`discontinuedAmong(ids)`**: lo que pedía `business-overview` como
+  `describe` son `namesOf` y `costOf`.
+- **`useProductSearch`** trae el precio, la unidad, el stock con sus marcas y si es combo o servicio; tiene
+  las opciones `{ showStock?: false, kinds?: ['product'] }` (los conteos) y deja afuera los combos, los
+  propios y los servicios a quien no tiene «Productos propios y combos» (10 · R20.4, E345).
+- **Los eventos** [la arquitectura](../architecture.md), «Los eventos»: `catalog.products-merged` con `mergeId`,
+  `catalog.products-unmerged { mergeId }`, `catalog.product-split` con `supplierId`, `carry` y el sector,
+  `catalog.products-discontinued { ids, discontinued }` y `catalog.unit-changed { productId, from, to }`
+  sin factor (§ 14).
+- **La anomalía «Combo sin precio»** (`catalog.combo-without-price`): la abre y la cierra el catálogo, que
+  ve el hecho (10 · R7.4, E097, E098).
+- **La foto que busca desde Vender**, en el celular y, por el celular vinculado, en la computadora (10 ·
+  R2.16), con el uso `catalog.photo-search`.
+- **La lista de unidades** y sus abreviaturas en `src/shared/contracts/units.ts`, para `formatQuantity`.
+- **La función `catalog.search-products`** para una IA conectada, con el costo solo con
+  `price-lists.costs` y el stock por `StockReader`.
+- **La parte `catalog.products` de la copia sin conexión**; el stock va en la parte `stock.levels`, de
+  `stock` (cada parte es de su dueño).
+- **Para `price-lists`:** `kind`, `own`, `offer_ends_on`, `regular_sale_cents`, los combos, y `setCosts` con
+  la fecha de fin de la oferta, el costo sin oferta y la causa; `setListedWithStock` para `stock`.
+- **El gráfico de la historia** vive en `views/v15/catalog/`: lo usa una sola pantalla y el kit no lo suma.
+
 ## 11. Lo que pido a otros módulos
 
-- **A `price-lists` (este grupo, [price-lists-c.md](price-lists-c.md)):** el puerto `SupplierItems` del
-  catálogo (`of(productIds)`: de cada producto, sus artículos con el proveedor y su nombre, el código, la
-  descripción, la marca, el código de barras, el costo efectivo, la fecha de su lista y si está en uso o
-  elegido a mano), escuchar `catalog.products-merged` y `catalog.product-split`, publicar
-  `products.preferred-chosen` en el grupo «Catálogo», llamar a `duplicates.findFor` y a `linkSuppliers`, y
-  la tarjeta de proveedores en `catalog.product-sheet`.
-- **A la base (arquitectura, «Los puertos» y «Los eventos»):** sumar el puerto `SupplierItems` (lo pide
-  `catalog`, lo llena `price-lists`; mientras no está: «sin proveedores», y unir y separar no se pueden,
-  porque deciden si se puede unir), y `supplierId` en `catalog.product-split`.
-- **A `audit-log` (G2):** leer por dato afectado y por tipo, en lote y paginado:
-  `auditLog.byTargets({ kind: 'product', ids }, { types, after, limit }, can)`, con índice por dato
-  afectado en cada archivo del año, y que arme cada renglón con `shownWith` y el `can` de quien pide. Lo
-  usa la historia (ADR-061).
-- **A `stock` (G4):** llenar `StockReader.levelsOf(ids)` con la cantidad, la unidad, «sin contar», los
-  apartados, «stock bajo» y el sector de cada producto (R9.1, R12.5, R12.6), y llamar a
-  `catalog.setListedWithStock` cuando un dado de baja gana o pierde su stock o recibe compras (R9.2,
-  E78, E153). Escuchar el evento de separar con `carry` y el sector.
-- **A `sales`, `purchases` y `stock-counts` (G5, G6, G4):** al aplicar un comando hecho sin conexión,
-  pasar sus productos por `catalog.resolve` (R12.14, E123).
-- **A `mobile-data.md` (G7):** la fila del tema `catalog.duplicates-search`.
-- **A `frame` (G1):** la pieza `ui/sparkline/` para el gráfico de la historia, si la quiere en el kit; si
-  no, vive en `views/v15/catalog/`.
-- **A `ai` (G2):** que `ai.run` acepte una imagen en el pedido (la foto de buscar) y un pedido con varios
-  pares que conteste un JSON con su esquema.
+- **A `price-lists`:** `SupplierItems`, los eventos, `products.preferred-chosen`, `findFor`, `linkSuppliers` y
+  la tarjeta: resuelto en [price-lists-c.md](price-lists-c.md), § 10.
+- **A la base:** el puerto `SupplierItems` y `supplierId` en `catalog.product-split`: resuelto en
+  [la arquitectura](../architecture.md), «Los puertos» y «Los eventos».
+- **A `audit-log`:** `byTargets`: resuelto en [audit-log.md](audit-log.md), § 14.8, como `history({ kind, ids }, …, can)`, la
+  misma lectura que pide `stock`.
+- **A `stock`:** `StockReader.levelsOf`, `setListedWithStock` y el evento de separar: resuelto en
+  [stock.md](stock.md), § 10.
+- **A `sales`, `purchases` y `stock-counts`:** `catalog.resolve` al aplicar un comando sin conexión:
+  resuelto en [sales.md](sales.md), § 10, [purchases.md](purchases.md), § 12 y [stock-counts.md](stock-counts.md), § 10 (su tarea de los comandos).
+- **A `mobile-data.md`:** la fila de `catalog.duplicates-search`: resuelto en [offline-b.md](offline-b.md), § 12.
+- **A `frame`:** `ui/sparkline/`: resuelto en [frame.md](frame.md), § 10: el gráfico vive en `views/v15/catalog/`.
+- **A `ai`:** la imagen y el JSON con esquema en `ai.run`: resuelto en [ai.md](ai.md), § 10.
 
 ## 12. Escenarios y pruebas
 
@@ -537,19 +556,15 @@ La revisión de performance (3b) fija las metas finales de cada pantalla.
     «Historia», «Unir con…» y la cámara. Depende de 4 a 9 y de la 1.5 de la ficha ([catalog-app.md](catalog-app.md)).
 11. La prueba de performance de Duplicados y la historia (`pnpm perf`).
 
-## 15. Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): `forSale` ampliado, `search` con `stocked` y `withDiscontinued`, `cardsOf`, `namesOf` con la unidad, `costOf` en lote, los eventos de § 10, «Combo sin precio», `units.ts`, `catalog.search-products` y la parte `catalog.products` (§ 10). Pruebas: E345 de 10, E097 y E098.
 
-1. **Los duplicados que se buscan solos al aplicar una lista** (R11.5) ¿usan la IA con los permisos de
-   quien aplicó la lista? **a.** Sí: si quien la aplicó no tiene «IA» o «Unir productos», se buscan solo
-   con reglas, y lo que gasta queda a su nombre (recomendada: es su acción). **b.** Siempre con la IA, si
-   está prendida, como algo que hace el servidor solo (02 · R9.3).
-2. **La historia en la ficha:** la pantalla 6 dice «para cualquiera con sesión», y R17.2 y E163, que sin
-   «Duplicados e historia» la ficha no la tiene. **a.** Con «Duplicados e historia», como R17.2
-   (recomendada: es lo último que se aprobó y la maqueta lo hace así). **b.** Para cualquiera con sesión.
-3. **«Buscar con una foto» en la computadora, en Vender:** 07 · R15.1 y E151 dicen que está, con el
-   celular vinculado o con «Vinculá el celular»; 10 · E293 dice que en la computadora, en Vender, no está.
-   **a.** Está, como 07 y la maqueta (recomendada). **b.** No está en Vender en la computadora.
-4. **Un grupo enorme de productos con la misma descripción o el mismo código** (todos «S/D», o el mismo
-   código de barras en 300 productos por un error de una lista) ¿se sugiere par por par? **a.** No: un
-   grupo de más de 20 no se sugiere y queda anotado (recomendada: serían miles de pares falsos). **b.** Sí,
-   todos.
+## 15. Lo que decidió Carlos
+
+1. **Los duplicados que se buscan solos al aplicar una lista** (R11.5) usan los permisos de quien aplicó la
+   lista: sin «IA» o sin «Unir productos», se buscan solo con reglas, y lo que gasta queda a su nombre.
+2. **La historia del precio en la ficha** se ve solo con «Duplicados e historia» (R17.2, E163); se corrige la
+   pantalla 6.
+3. **«Buscar con una foto» en Vender, en la computadora**, está, con el celular vinculado (07 · R15.1, E151);
+   se corrige 10 · E293.
+4. **Un grupo de más de 20 productos** con la misma descripción o el mismo código no se sugiere par por par y
+   queda anotado.

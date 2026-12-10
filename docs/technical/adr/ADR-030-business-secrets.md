@@ -25,7 +25,9 @@ servidor (T107): un secreto guardado tal cual en la base viaja con cada copia.
   cifrado con AES-256-GCM, un nonce de 12 bytes al azar por cada vez y el número de la clave;
   `open(sealed, { module, name })` lo descifra o falla. `{ module, name }` va como dato asociado del
   cifrado: un cifrado copiado a otra fila o a otro secreto no se abre. Lo cifrado se guarda en la tabla
-  del módulo dueño (la de `ai` y la de `sales`), nunca en Quién hizo qué ni en una respuesta.
+  del módulo dueño (la de `ai` y la de `sales`), nunca en Quién hizo qué ni en una respuesta. El mismo
+  archivo da `last4(text)` y `derive(purpose, ...parts)`, la clave derivada para otro uso
+  ([ADR-033](ADR-033-shared-platform-pieces.md)).
 - **La clave es `SECRETS_KEY` del `.env`** (32 bytes en base64), distinta en cada ambiente y en cada
   ferretería; `SECRETS_KEY_OLD` deja cambiarla: lo que se abre con la vieja se vuelve a cifrar con la
   nueva al arrancar. Sin `SECRETS_KEY`, el servidor no arranca.

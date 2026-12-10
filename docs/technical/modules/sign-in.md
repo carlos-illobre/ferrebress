@@ -866,13 +866,27 @@ cosa, manda esta.
 
 **Ofrezco:** el lugar de lo que vende la entrada (`provideLanding`), que llama el armado.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+
+- **`verifyGoogle(credential, nonce, actor)`** en la fachada: verifica una credencial de Google con su `nonce`
+  y devuelve la persona **sin abrir sesión**, con los mismos límites que entrar; y la pieza de Google de la
+  entrada, que usa `/connect-ai` (`mcp`).
+- **`proofOf(ref)`** → `{ personId, deviceId, proofPublicKey, lastUsedAt, confirmed }`, de una sesión
+  (también cerrada, mientras se guarda) o de una entrada sin conexión; y **`wasCut(deviceId)`** (`offline`).
+- **`/api/start` con persona** devuelve `grant` (los permisos firmados con HMAC: `personId`, la huella de los
+  permisos, la hora) y `pendingKey` (y `pendingKeyOld`), también en las respuestas de entrar (`offline`,
+  `tickets`).
+- **El campo `h`** va también a la computadora con la opción prendida (Zócalo 08 · R4.3).
+- **La evaluación PRF** en la misma llamada de la huella de la entrada sin conexión (ADR-103).
+- **`sign-in/offline/` y el permiso `offline.work` pasan a `offline`**, con las pruebas de Zócalo 01 · E50
+  y E51, y lo que decide la ventana (`offlineUntil`, `offlineSessionOver`) queda en `useOfflineWindow`.
+- **El paso de ruta `reauth`**, usable por cualquier ruta (cargar el certificado de ARCA), no solo por un
+  ajuste.
+
 **Pido:**
 
-- **A `offline` (G7):** llevarse `sign-in/offline/` y el permiso `offline.work`, con las pruebas de
-  Zócalo 01 · E50 y E51.
-- **A `sales` (G5):** nada: la muestra de Vender es de la ferretería, armada con las piezas del kit y datos
-  fijos en el armado; si G5 prefiere que la muestra use su propia vista de Vender con datos de mentira,
-  la registra en `landing.ts`.
+- **A `offline`:** llevarse `sign-in/offline/` y el permiso: resuelto en [offline-b.md](offline-b.md), § 12.
+- **A `sales`:** nada.
 
 ### 18.5. Tareas
 
@@ -882,3 +896,6 @@ cosa, manda esta.
     computadora. Depende de 11 y de las piezas del kit (E1a).
 13. **Entrar sin conexión con el permiso**: la prueba de Zócalo 01 · E50 y E51 con y sin `offline.work`,
     cuando `offline` (G7) se lleve lo suyo. Depende de G7.
+
+**La tarea de lo que piden los demás diseños** (T164): `verifyGoogle`, `proofOf`, `wasCut`, `grant` y `pendingKey` en `/api/start`, el campo `h` en la computadora, la PRF y el paso `reauth` (§ 18.4).
+

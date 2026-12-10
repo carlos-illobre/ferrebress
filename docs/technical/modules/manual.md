@@ -511,11 +511,14 @@ lector (`tools/manual/`) no cambia: la lista es de datos.
 **Ofrezco:** la marca `[[…]]` y `{{…||…}}` en el texto del manual; la lista de capítulos en el orden del
 menú.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164): nada más que lo de § 12.6; `offline` y `mcp`
+ya dieron su capítulo con su ícono.
+
 **Pido:**
 
-- **A cada grupo** (G2 a G7): el identificador, el nombre y el ícono del capítulo de cada módulo suyo para
-  la lista, y sus tareas escritas con las marcas de teclas cuando Carlos pida el manual.
-- **A `keyboard-shortcuts`:** `defaultKeys()` sin sesión y `keysInText` (keyboard-shortcuts.md § 7.4).
+- **A cada grupo:** el capítulo de cada módulo para la lista: resuelto en el «Lo que ofrezco» de cada diseño
+  cuando Carlos pida el manual (`offline` y `mcp` ya lo dieron).
+- **A `keyboard-shortcuts`:** `defaultKeys()` y `keysInText`: resuelto en [keyboard-shortcuts.md](keyboard-shortcuts.md), § 10.
 
 ### 12.7. Tareas
 

@@ -164,8 +164,8 @@ catálogo no se puede pasar a «para comprar» (R19.5).
 ## 4. Eventos
 
 Escucha `stock.reservation-reduced`, `catalog.products-merged` (pasa los renglones de pedidos abiertos, los
-presupuestos vigentes y «No llevó» al que queda), `catalog.unit-changed` (pasa a la unidad nueva lo que falta de
-los pedidos abiertos con su factor, `src/shared/quantity/convert`) y los de `customers` ([sales.md](sales.md) § 4).
+presupuestos vigentes y «No llevó» al que queda), `catalog.unit-changed` (lo que falta de los pedidos abiertos conserva
+su número, sin convertir, marcada «en la unidad anterior» para que alguien la corrija (09 · R9.1, E119)) y los de `customers` ([sales.md](sales.md) § 4).
 
 **Quién hizo qué** (grupo «Vender»):
 
@@ -236,15 +236,19 @@ Todo es `request`: las listas se calculan al abrir y con «Actualizar» (R19.6).
   válido como factura», `linkDays` el de la factura, E249); el comando sin conexión `sales.lost-sale`; la
   función para una IA conectada `sales.lost-sales` (solo leer, `sales.not-sold`).
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **«Sin retirar»** corre con `clock.onBusinessDay` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
+- **`customerOrders.pending`, `pendingByDescription`, `arrived`, `arrivedByDescription`, `notSold.toBuy`,
+  `notSold.ordered`, `notSold.dismiss`, `notSold.restore` y `describeHolders`** en la fachada de `sales`
+  ([la arquitectura](../architecture.md), «Las fachadas»), para `purchases`.
+
 ## 11. Lo que pido a otros módulos
 
-- **A `stock` (G4):** reducir lo apartado empezando por el titular de rango más alto que devuelve
-  `ReservationHolders.describe` (R18.7, E314), y publicar `stock.reservation-reduced` por cada titular.
-- **A `purchases` (G6/G4, quien lo diseñe):** llamar a `customerOrders.arrived` al recibir y a
-  `notSold.ordered` al enviar un pedido; leer `pending()` y `toBuy()` para «Para comprar»; no abrir «Recibido
-  sin producto» por el renglón que es de un pedido de descripción libre (E324).
-- **A la base:** un enganche al cambiar el día del negocio (`onBusinessDayChange`) para «Sin retirar»; la
-  arquitectura ya nombra ese momento para los números del menú.
+- **A `stock`:** reducir desde el titular de rango más alto y `stock.reservation-reduced` por titular:
+  resuelto en [stock.md](stock.md), § 10.
+- **A `purchases`:** `arrived`, `ordered`, `pending()`, `toBuy()` y sin «Recibido sin producto» por una
+  descripción libre: resuelto en [purchases.md](purchases.md), § 12.
+- **A la base:** `onBusinessDayChange`: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) como `clock.onBusinessDay`.
 
 ## 12. Tareas
 
@@ -259,3 +263,6 @@ Todo es `request`: las listas se calculan al abrir y con «Actualizar» (R19.6).
 | Q7 | Lo que llega y lo que se va: `arrived`, el evento, `pending` | Q5, `stock` | E258, E260 a E262, E310, E313 a E315, E324 (con `purchases`) |
 | Q8 | Aplicación: los modelos de las pantallas 6 a 8 y lo de Vender | Q1 a Q7 | Unitarias del modelo de cada pantalla |
 | Q9 | Vista 1.5: las pantallas 6 a 8, celular y computadora, claro y oscuro | Q8 | Capturas: E337, E342, E343, E333 |
+
+**La tarea de lo que piden los demás diseños** (T164): «Sin retirar» con `clock.onBusinessDay` (§ 10).
+

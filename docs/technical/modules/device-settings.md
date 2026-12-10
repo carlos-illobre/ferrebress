@@ -444,13 +444,19 @@ toque es ver otros colores en la entrada.
 **Ofrezco:** el lugar `device-settings.sections`; el permiso `device-settings.full`; `effective` para
 quien tenga un «Para vos» con algo elegido (el espejo no lo usa; el teclado, sí, por lo que eligió).
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+
+- **«Lo tuyo»** dibuja el interruptor «Dispositivos · IA conectadas» con las secciones que tienen
+  `group: 'mine'` (`mcp`).
+- **Las secciones de `offline`** («Trabajar sin conexión», con su renglón de tres estados) **y de `mcp`**
+  («Mis IA conectadas») entran por `device-settings.sections`, con la forma de [la arquitectura](../architecture.md), «Los registros»
+  (`desktopOnly`, `offline`), y `effective` en la arquitectura.
+
 **Pido:**
 
-- **A `offline` (G7):** registrar «Trabajar sin conexión» como sección, con su renglón de tres
-  estados (§ 5).
-- **A `mcp` (G2):** registrar «Mis IA conectadas».
-- **A la base (3d):** que `effective` y la forma de `device-settings.sections` queden en la
-  arquitectura como dice este diseño (`desktopOnly`, `offline`).
+- **A `offline`:** «Trabajar sin conexión» como sección: resuelto en [offline-b.md](offline-b.md), § 12.
+- **A `mcp`:** «Mis IA conectadas»: resuelto en [mcp.md](mcp.md), § 12.
+- **A la base:** `effective` y la forma de `device-settings.sections`: resuelto en [la arquitectura](../architecture.md), «Los registros» y la sección de las paletas y los «Para vos».
 
 ### 13.8. Tareas
 
@@ -462,3 +468,6 @@ quien tenga un «Para vos» con algo elegido (el espejo no lo usa; el teclado, s
 10. **La pantalla en la 1.5**, simplificada y completa, con sus capturas en claro y oscuro, en el celular
     y la computadora, y los atajos en `keys.ts`. Prueba: Zócalo 04 · E76. Depende de 8, 9 y del marco
     (frame.md, tarea 7).
+
+**La tarea de lo que piden los demás diseños** (T164): El interruptor de «Lo tuyo» con `group: 'mine'` (§ 13.7).
+

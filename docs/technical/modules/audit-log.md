@@ -839,16 +839,28 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
 - **El campo `via`** y el parámetro con que `mcp` lo pone.
 - **`privateFields` y `shownWith`** en la forma del catálogo, para cada módulo.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **Una sola lectura por dato afectado:** `history({ kind, ids }, { types?, after?, limit }, can?)`, de la
+  más nueva a la más vieja, paginada, con el índice `targets (target_id, event_id)` en cada archivo del año
+  e **incluida la tanda que todavía no se escribió**. Con `can`, cada renglón sale armado con `shownWith`
+  (la historia del producto de `catalog`, la de `stock`); sin `can`, sin tapar, para lo que calcula el
+  servidor (`stock.levelAt`, ADR-073). Junta lo que pedían `catalog` (`byTargets`) y `stock` (`history`).
+- **`latest({ module, action, subject })`**, con un índice por sujeto, para «Ver lo que había» de
+  `purchases` ([ADR-092](../adr/ADR-092-previous-version-from-audit-log.md)).
+- **`stockMovements`** en el `payload` de las acciones que mueven stock, con el tipo de
+  `src/shared/audit-log/stock-movements.ts`, y `movesStock: true` en los grupos que lo llevan.
+- **El grupo «Depósito»** para `stock` y `stock-counts`.
+- **El filtro «vía IA»** leyendo `via`, con el nombre de la IA en cada acción ([mcp.md](mcp.md)).
+- **La marca «Hecho sin conexión»** con las dos horas cuando el actor trae `offline` (R12.1, E48).
+- **`Actor`** con `via` y `offline` es el de [ADR-033](../adr/ADR-033-shared-platform-pieces.md).
+
 ### 14.9 Lo que pido a otros módulos
 
-- **A la base:** `hideFields` en `src/shared/visibility/hide.ts`; `via` en la forma común de la arquitectura
-  («La forma común de una acción»); `privateFields` en la forma de los grupos («Los registros»).
-- **A cada módulo que anota** (`catalog`, `price-lists`, `stock`, `sales`, `purchases`, `customers`,
-  `business-overview`, `stock-counts`): su grupo con `shownWith` en cada campo con importe y `privateFields` en
-  los datos de las personas de afuera; `sales`, el rojo de la venta anulada (05 · R4.4) y E57, E61.
-- **A `mcp` (G7):** poner `via` en lo que anota una IA conectada, sin los importes de la respuesta (05 ·
-  E66).
-- **A `users` (G1):** sacar la inclusión de `price-lists.costs` en `audit-log.view`.
+- **A la base:** `hideFields`, `via` y `privateFields`: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) y [la arquitectura](../architecture.md), «Los registros».
+- **A cada módulo que anota:** su grupo con `shownWith` y `privateFields`; el rojo de la venta anulada y E57,
+  E61: resuelto en la tarea de los registros de cada uno ([assembly.md](assembly.md), § 3.1).
+- **A `mcp`:** `via` en lo que anota una IA conectada: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) (el `Actor`).
+- **A `users`:** sacar `price-lists.costs` de `audit-log.view`: resuelto en [users.md](users.md), § 25.9.
 
 ### 14.10 Tareas
 
@@ -862,3 +874,6 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
    con un tipo de un grupo de un módulo que no se registró. Depende de 1.
 5. **La vista 1.5** de la pestaña y la cinta. Pruebas de captura en la computadora y el celular, claro y
    oscuro, con una acción tapada y una «vía IA». Depende de 1 y del kit 1.5 (G1).
+
+**La tarea de lo que piden los demás diseños** (T164): `history({ kind, ids }, …, can?)` con la tanda sin escribir, `latest`, `stockMovements` con `movesStock`, el grupo «Depósito», el filtro «vía IA» y la marca «Hecho sin conexión» (§ 14.8). Pruebas: la historia trae lo de la tanda pendiente; `latest` usa el índice por sujeto.
+

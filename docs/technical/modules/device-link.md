@@ -1697,12 +1697,17 @@ de 03 · R9.1, la cámara abierta en Vender y al contar, 03 · R9.2, E68) y
 **Ofrezco:** el permiso `device-link.mirror`; la puerta del espejo; `mirrorByOwner` para los servicios
 del núcleo.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+
+- **El mensaje `offline.enqueue` por `peer`**, que lleva el comando de la computadora al celular con la
+  opción (R7.9, E53, E88).
+- **La foto desde la hoja de «Avisar»** con `platform/photo-request/`, como el catálogo (`tickets`).
+- **`enabled()` del espejo** quedó en [la arquitectura](../architecture.md), «Las conexiones» como dice § 23.2.
+
 **Pido:**
 
-- **A `purchases` (G6):** pedir la foto del comprobante con `maxSide: 2000` y medir el tope del respaldo
-  con remitos reales (03 · E75).
-- **A la base (3d):** que `enabled()` del espejo quede en la arquitectura como dice § 23.2 (el espejo,
-  no el vínculo).
+- **A `purchases`:** la foto con `maxSide: 2000` y el tope medido: resuelto en [purchases.md](purchases.md), § 12.
+- **A la base:** `enabled()` del espejo: resuelto en [la arquitectura](../architecture.md), «Las conexiones».
 
 ### 23.8. Tareas
 
@@ -1713,3 +1718,6 @@ del núcleo.
     claro y oscuro. Depende de 15 y del marco (frame.md, tarea 7).
 17. **El comprobante de 2.000 px** lo prueba G6 en su pantalla (03 · E75); el lector de corrido y la foto de
     5 MB por el servidor (03 · E68, E61), los diseños del catálogo.
+
+**La tarea de lo que piden los demás diseños** (T164): El mensaje `offline.enqueue` por `peer` y la foto desde «Avisar» (§ 23.7).
+

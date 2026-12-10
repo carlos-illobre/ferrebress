@@ -363,48 +363,32 @@ elegida (`shortcuts/ai-connections.ts`).
   `administration.screens` (IA conectadas); el campo `m` de la cabecera (segunda etapa).
 - **Al manual** ([manual.md](manual.md), § 12.6): el capítulo «Conectar una IA» (`mcp`), con el ícono
   `plug`, el de la maqueta.
+- **Lo que piden los demás diseños** (juntado en la 3d, T164): la forma de las funciones, el `Actor` con
+  `via`, las rutas de Caddy y `private-fields.ts` quedaron en [la arquitectura](../architecture.md), «Los registros», [ADR-033](../adr/ADR-033-shared-platform-pieces.md) y
+  [la arquitectura](../architecture.md), «Las conexiones».
 
 ### Lo que pido a otros módulos
 
-- **A la base (arquitectura):**
-  - La forma del registro de funciones con `title`, `description`, `output`, `list` y `changes` con
-    `propose` y `apply` (§ 4.1), en «Los registros».
-  - `Actor` con `via?: { kind: 'ai'; name: string; connectionId: string }`, que `record` lleve a la auditoría: lo
-    anota cualquier fachada que escriba por una IA.
-  - Caddy: pasar al servidor `/mcp`, `/mcp/*` y `/.well-known/oauth-*`, y servir la aplicación en
-    `/connect-ai`; y no anotar en sus registros el cuerpo de `/mcp/token`.
-  - `src/shared/contracts/private-fields.ts` como registro de la ferretería (la lista de 13 · R12.3)
-    que reciben `mcp` y la copia sin conexión.
-- **A `sign-in` (G1):** una función de la fachada que verifique una credencial de Google con su `nonce`
-  y devuelva la persona, **sin abrir sesión**, con los mismos límites que entrar
-  (`verifyGoogle(credential, nonce, actor)`); y la pieza de Google de la entrada, para usarla en
-  `/connect-ai`.
-- **A `device-settings` (G1):** que «Lo tuyo» dibuje el interruptor «Dispositivos · IA conectadas» con
-  las secciones de `device-settings.sections` que tengan `group: 'mine'`.
-- **A `audit-log` (G2):** el filtro «vía IA» (Zócalo 05 · R7.4) leyendo `via`, y mostrar el nombre de la
-  IA en cada acción.
-- **A `anomalies` (G2):** la función `anomalies.open` (§ 4.4).
-- **A `catalog` (G3):** `catalog.search-products`, con el costo solo con `price-lists.costs` y el stock
-  por `StockReader`.
-- **A `customers`, `sales`, `purchases` y `business-overview` (G5 y G6):** las funciones de § 4.4, con su
-  esquema de salida sin datos privados; y, en la segunda etapa, el presupuesto (`sales`), el pedido a
-  un proveedor (`purchases`) y el margen (`catalog`) con `propose` y `apply`.
-- **A la ferretería (armado):** la lista prohibida de § 4.3.
+- **A la base:** la forma de las funciones, el `Actor` con `via`, las rutas de Caddy y `private-fields.ts`:
+  resuelto en [la arquitectura](../architecture.md), «Los registros», el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) y [la arquitectura](../architecture.md), «Las conexiones».
+- **A `sign-in`:** `verifyGoogle` sin sesión y la pieza de Google: resuelto en [sign-in.md](sign-in.md), § 18.4.
+- **A `device-settings`:** las secciones `group: 'mine'`: resuelto en [device-settings.md](device-settings.md), § 13.7.
+- **A `audit-log`:** el filtro «vía IA» y el nombre de la IA: resuelto en [audit-log.md](audit-log.md), § 14.8.
+- **A `anomalies`:** `anomalies.open`: resuelto en [anomalies.md](anomalies.md), § 10.
+- **A `catalog`:** `catalog.search-products`: resuelto en [catalog-c.md](catalog-c.md), § 10.
+- **A `customers`, `sales`, `purchases` y `business-overview`:** sus funciones: resuelto en
+  [customers.md](customers.md), § 10, [sales.md](sales.md), § 10, [purchases.md](purchases.md), § 12 y [business-overview.md](business-overview.md), § 10.
+- **A la ferretería (armado):** la lista prohibida de § 4.3: resuelto en
+  `src/shared/contracts/private-fields.ts` ([la arquitectura](../architecture.md), «Los registros»).
 
-## 13. Preguntas para Carlos
+## 13. Lo que decidió Carlos
 
-1. **¿Quién ve Administración → IA conectadas?** (Zócalo 11 · R3.6 y E10 dicen que la ve quien no tiene
-   «Cambiar los ajustes»; Zócalo 06 · R1.2, que Administración la ve cualquiera con sesión; 02 · R9.3,
-   que lo de una extensión lo ve quien tiene su permiso.) a) Quien tiene «Conectar una IA» o «Cambiar
-   los ajustes»; corta y usa el interruptor solo el segundo. b) Solo quien tiene «Conectar una IA».
-   c) Cualquiera con sesión, como el resto de Administración.
-2. **Una persona que pierde «Conectar una IA» con su IA conectada.** a) La conexión queda, pero no anda
-   hasta que se lo devuelvan (sacar un permiso no borra nada, 02 · R9.6). b) Se corta, como con la
-   baja.
-3. **«Lo que pide la IA» no tiene maqueta** (Zócalo 11, pantalla 3). Hace falta antes de programar la
-   segunda etapa: ¿se suma a la etapa 2b cuando le toque?
-4. **Los escenarios de instalar y desinstalar** (Zócalo 11 · E33, E35) no aplican en esta etapa (no hay
-   extensiones, 02 · R9.6). Quedan sin prueba hasta que vuelva la tienda.
+1. **Administración → IA conectadas** la ven quien tiene «Conectar una IA» o «Cambiar los ajustes»; cortar una
+   conexión y el interruptor, solo quien tiene «Cambiar los ajustes».
+2. **Quien pierde «Conectar una IA»** conserva su conexión, que no anda hasta que se lo devuelvan (02 · R9.6).
+3. **«Lo que pide la IA»** se dibuja cuando le toque a esa etapa del MCP.
+4. **Los escenarios de instalar y desinstalar** (Zócalo 11 · E33, E35) quedan sin prueba hasta que vuelva la
+   tienda (no hay extensiones, 02 · R9.6).
 
 ## 14. Metas de performance
 

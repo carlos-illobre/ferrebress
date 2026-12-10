@@ -238,7 +238,7 @@ una anulación, un cambio): la caja marca el cierre de esa hora (pedido de la [c
 | Evento | Qué hace |
 |---|---|
 | `catalog.products-merged { keptId, mergedIds }` | Pasa al que queda los renglones de pedidos abiertos, los presupuestos vigentes y «No llevó»; las ventas cobradas quedan como se vendieron (R3.9) |
-| `catalog.unit-changed { productId, from, to, factor }` | Pasa a la unidad nueva lo que falta de los pedidos de clientes abiertos ([sales-quotes-orders.md](sales-quotes-orders.md)) |
+| `catalog.unit-changed { productId, from, to }` | Lo que falta de los pedidos de clientes abiertos conserva su número, sin convertir, marcada «en la unidad anterior» para que alguien la corrija (09 · R9.1, E119) ([sales-quotes-orders.md](sales-quotes-orders.md)) |
 | `stock.reservation-reduced { holder, productId, quantity }` | El renglón del pedido vuelve a faltar ([sales-quotes-orders.md](sales-quotes-orders.md), R18.7) |
 | `customers.customers-merged { keptId, mergedIds }` | Pasa al que queda las ventas, presupuestos y pedidos (13 · R10.1) |
 | `customers.customer-erased { id }` | Borra el nombre y el teléfono tipeados en sus presupuestos y pedidos (13 · R10.6) |
@@ -332,7 +332,7 @@ App: `src/app/modules/sales/`. Vista: `views/v15/sales/`. Las de este tema:
 
 - **Qué datos toca:** las ventas (plata y lo vendido), los costos y márgenes (sensibles), los datos del
   comprador para la factura (DNI o CUIT, razón social, domicilio), que guarda la venta porque la factura los
-  lleva (13 · R12.3; ver «Preguntas para Carlos», 4) y el certificado de ARCA.
+  lleva (13 · R12.3; ver «Lo que decidió Carlos», 4) y el certificado de ARCA.
 - **Quién puede:** las tablas de § 3 de cada diseño. **El servidor recalcula todo** con la misma regla que la
   aplicación (ADR-080): un precio a mano, un descuento sobre el tope o la cuenta corriente sin permiso se
   rechazan aunque la pantalla los deje (E044, E050, E288); el total se cobra como lo calcula el servidor; el
@@ -399,34 +399,43 @@ día:
     `sales.find`, solo leer, con `sales.today` y `sales.other-days`): en cada diseño.
   - **Menú:** § 7.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **En la fachada** ([la arquitectura](../architecture.md), «Las fachadas»): `report(ranges, parts)` (una consulta para todos los rangos, con
+  las reglas de 14 · R10.3, R11.2, R12.1 y R12.2), `ranking(range, { order, productIds?, after, limit })`,
+  `lastSoldAt(productIds)`, `unitsSold(ids, since)` en una consulta agrupada, `invoicesForAccountant(month)`
+  con las pendientes y rechazadas aparte, `customerOrders.*`, `notSold.*` y `describeHolders`.
+- **E122:** «Ventas del día» no arma la ganancia sin `business-overview.profit` (14 · R9.11), con su prueba.
+- **Lleno `CustomerActivity`** (`counts`, `invoiceLabels`, `mostBought`) en el `context.ts` de `customers`.
+- **Su `CashSource`** (las ventas sin el vuelto, las señas, los reintegros, lo vendido en cuenta corriente y
+  con saldo a favor; las ventas en espera no) y el evento **`sales.offline-cash-applied { at }`**.
+- **Llama a la fachada de `stock`** con las formas de [stock.md](stock.md), § 10, en centésimos: guarda en
+  cada renglón sus `movements`, llena `ReservationHolders.describe`, escucha `stock.reservation-reduced` y
+  `stock.reservation-restored`, y pone los `movements` en `stockMovements` (E96); la venta rechazada en la
+  revisión de lo hecho sin conexión también llama a `take` (15 · R11.5).
+- **«Emitir con la fecha de hoy»** es la acción de «Factura sin emitir» en `anomalies.action`, con el permiso
+  de anular esa venta (E318).
+- **Los permisos de Vendedor** de `sales`, con sus identificadores, para `users`.
+- **Sus comandos sin conexión** (anular, corregir, cambiar, «No llevó» incluidos) con `accept`, `reject`,
+  `describe` y `rejectSays`; **sus funciones para una IA conectada** ([mcp.md](mcp.md), § 4.4) y, en la
+  segunda etapa, el presupuesto con `propose` y `apply`.
+- **Los productos de un comando sin conexión** pasan por `catalog.resolve` al aplicarse (07 · R12.14, E123),
+  como en `purchases` y `stock-counts`.
+- **Prueba con los datos de `price-lists`** el combo como un renglón con sus componentes (E095, E096), los
+  servicios sin stock ni redondeo (E101) y todo en pesos (E109).
+
 ## 11. Lo que pido a otros módulos
 
-- **A `catalog` (G3):**
-  - que `forSale(ids)` traiga, de cada producto, el IVA, si es combo (con sus componentes: producto, cantidad,
-    precio, IVA y costo) o servicio, si está dado de baja con su último precio y si tiene precio (R2.6, R2.7,
-    R7.5, R7.7);
-  - que el resultado de `useProductSearch` traiga el precio, la unidad, el stock con sus marcas y si es combo o
-    servicio, para que el renglón aparezca sin esperar (R1.9, R2.1); y que no traiga combos, productos propios
-    ni servicios a quien no tiene «Productos propios y combos» (R20.4, E345);
-  - que abra y cierre la anomalía «Combo sin precio» (R7.4, E097, E098), que este capítulo nombra pero cuyo
-    hecho detecta el catálogo, y registre su tipo;
-  - la foto que busca desde Vender, en el celular y, por el celular vinculado, en la computadora (R2.16).
-- **A `stock` (G4):** que `take` reciba combos ya abiertos en componentes (lo hace `sales`) y devuelva lo que
-  sumó a «no inventariado» por renglón, para que anular lo reste (R13.3); `levelsOf` con lo apartado aparte
-  (R2.5).
-- **A `business-overview` (G6):** el puerto `RegisterClosings.closedThrough(at)` (ya pedido por la caja) para
-  `sales` y `customers`; y que `CashPoint.method` use los nombres del glosario (`creditAccount`,
-  `storeCredit`).
-- **A `administration`:** los datos del negocio (06 · R16.2: razón social, domicilio, condición frente al IVA,
-  punto de venta, logo y teléfono) como ajustes que guarda y ofrece `administration`, dueña de «los datos del
-  negocio» en la arquitectura, porque los leen los documentos de `sales`, `customers` y `business-overview`; el
-  logo, como imagen chica.
-- **A `realtime` (base):** que el hub diga quiénes escuchan un tema `temporary` (`listeners(topic)`, con el
-  dispositivo y su nombre), para la lista de «Pasar a la caja» (ADR-083); y mandar a uno solo de ellos.
-- **A `offline` (G7):** los comandos de § 6 de cada diseño, la copia de las ventas propias y vistas, y el aviso
-  de lo rechazado (R8.7, E119).
-- **A `anomalies` (G2):** que un tipo pueda declarar una acción que pide un permiso distinto del de verlo
-  («Emitir con la fecha de hoy» pide poder anular esa venta, E318).
+- **A `catalog`:** `forSale` ampliado, `useProductSearch` con precio, unidad, stock y la restricción de
+  «Productos propios y combos», «Combo sin precio» y la foto desde Vender: resuelto en [catalog-c.md](catalog-c.md), § 10.
+- **A `stock`:** `take` con los combos abiertos y lo de «no inventariado» por renglón, y `levelsOf` con lo
+  apartado: resuelto en [stock.md](stock.md), § 10.
+- **A `business-overview`:** `RegisterClosings.closedThrough(at)` y los medios del glosario: resuelto en
+  [business-overview-cash.md](business-overview-cash.md), § 10.
+- **A `administration`:** los datos del negocio: resuelto en [administration.md](administration.md), § 13.8.
+- **A `realtime`:** `listeners(topic)` y mandar a uno solo: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md)
+  (`realtime.listeners`, `realtime.sendTo`).
+- **A `offline`:** los comandos, la copia y el aviso de lo rechazado: resuelto en [offline-b.md](offline-b.md), § 12.
+- **A `anomalies`:** una acción con su propio permiso: resuelto en [anomalies.md](anomalies.md), § 10.
 
 ## 12. Tareas
 
@@ -457,23 +466,15 @@ Las de la factura (F), de después de cobrar (D) y de presupuestos, pedidos y «
 E345 (sin «Productos propios y combos») y E346 (sin «Cómo va el negocio completo») se prueban en S10 con la
 búsqueda de `catalog` y en Q, respectivamente.
 
-## Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): `report`, `ranking`, `lastSoldAt`, `unitsSold` agrupado, `invoicesForAccountant`, E122, `CustomerActivity`, su `CashSource`, `sales.offline-cash-applied`, la acción de «Factura sin emitir» y los comandos con `accept`, `reject`, `describe` y `rejectSays` (§ 10). Pruebas: E122 de 14, E318.
 
-1. **La foto en la computadora.** R2.16, la pantalla 1 y la maqueta ponen «Buscar con una foto» también en la
-   computadora (la saca el celular vinculado, o dice «Vinculá el celular»); E293 dice que en la computadora no
-   está. Este diseño sigue a R2.16. Opciones:
-   a. **(Recomendada)** Corregir E293: en la computadora está, con el celular vinculado.
-   b. Sacarla de la computadora y corregir R2.16 y la pantalla.
-2. **Un precio que cambia mientras se arma una venta con conexión.** Las reglas dicen qué pasa al retomar una
-   venta en espera (R2.12) y sin conexión (R8.4), no con una venta en curso. Este diseño hace lo de R2.12:
-   antes de cobrar, el renglón muestra el precio que tenía y el nuevo, y se cobra de nuevo. Opciones:
-   a. **(Recomendada)** Así: nunca se cobra un precio que nadie vio.
-   b. Aceptar el precio que se vio, como sin conexión, con la anomalía si pasa el porcentaje.
-3. **La seña con recargo.** R18.4 dice que la seña se cobra con los medios de una venta; no dice si lleva el
-   recargo o descuento por medio, ni el redondeo. Este diseño la cobra sin recargo ni redondeo, como un pago de
-   cuenta (lo que entra es lo que cuenta como seña). Opciones:
-   a. **(Recomendada)** Sin recargo ni redondeo. Desventaja: con débito, el negocio absorbe el costo del medio.
-   b. Con el recargo del medio, que no se devuelve como saldo a favor si se cancela.
-4. **Los datos del comprador en la venta y el borrado a pedido** (13 · R10.6): la factura emitida no cambia por
-   ley, y la venta guarda el DNI o el CUIT y la razón social porque la factura los lleva. Este diseño los
-   conserva solo en la venta facturada y los borra de las ventas cuya factura nunca se emitió.
+## Lo que decidió Carlos
+
+1. **«Buscar con una foto» en la computadora** está, con el celular vinculado (R2.16); se corrige E293.
+2. **Un precio que cambia mientras se arma una venta con conexión:** antes de cobrar, el renglón muestra el
+   precio viejo y el nuevo, y se cobra el nuevo.
+3. **La seña** se cobra sin recargo por medio ni redondeo.
+4. **Los datos del comprador al borrar un cliente** (13 · R10.6): se conservan solo en la venta facturada y se
+   borran de las ventas sin factura, los presupuestos y los pedidos.
+5. **El envío por WhatsApp** se anota en Quién hizo qué sin el teléfono; se corrige 10 · R11.9.
+6. **Un enlace alterado** (10 · E166) muestra la misma página que uno vencido («ya no está disponible»).

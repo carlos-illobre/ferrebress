@@ -92,13 +92,16 @@ header-fields.ts` las de la ferretería), y el arranque del servidor falla si do
 |---|---|---|---|---|---|
 | `a` | Anomalías abiertas (ya existe) | `anomalies` | `anomalies.review` | Más y Administración | Sí: es el único de Más (Zócalo 00 · R1.9) |
 | `n` | Lo nuevo en Mejoras y errores | `tickets` | `tickets.handle` (lo propio, con sesión) | Más → Mejoras y errores | No (Zócalo 00 · R1.9) |
-| `d` | Sugerencias de duplicados pendientes | `catalog` | `catalog.duplicates` | Catálogo → Duplicados | Sí |
-| `s` | Productos con stock bajo | `stock` | `{ any: ['stock.adjust', 'purchases.order'] }`, lo que fije `stock.md` | Depósito → Stock | Sí |
+| `d` | Sugerencias de duplicados pendientes | `catalog` | `catalog.merge` ([catalog-c.md](catalog-c.md), § 6) | Catálogo → Duplicados | Sí |
+| `s` | Productos con stock bajo | `stock` | `'session'` ([stock.md](stock.md), § 5) | Depósito → Stock | Sí |
 | `o` | Facturas vencidas de proveedores | `purchases` | `purchases.debt` | Negocio → Proveedores | Sí |
 | `m` | Lo que pide una IA conectada | `mcp` | `mcp.connect` | Más → Administración | Lo que fije `mcp.md` |
+| `k` | La huella de los atajos elegidos (no es un número) | `keyboard-shortcuts` | `keyboard-shortcuts.use` ([keyboard-shortcuts.md](keyboard-shortcuts.md), § 3) | No se ve | No |
+| `w` | La copia sin conexión, los avisos y lo que está en revisión | `offline` | `offline.work`, o quien tiene avisos sin ver ([offline-b.md](offline-b.md), § 6) | La luz de conexión | No |
 
-Las letras de `d`, `s`, `o`, `n` y `m` son la propuesta de este diseño; el `need` y lo que cuenta cada
-una los fija el diseño de su dueño (§ 11). Las que ya usan otros módulos (`h`, `l`) siguen.
+La lista completa, con las que ya usan otros módulos (`v`, `t`, `e`, `p`, `h`, `l`), está en el
+[ADR-033](../adr/ADR-033-shared-platform-pieces.md); el `need` y lo que cuenta cada una los fija el diseño
+de su dueño.
 
 **Sin temas del canal:** el marco no abre nada (`temporary`). Lo de la conexión directa es del vínculo.
 
@@ -377,28 +380,41 @@ Lo que un módulo pone en la pantalla de otro (ADR-026; arquitectura, «Los luga
 - **Las funciones de formato** de § 7.8.
 - **Lo que registra en los genéricos:** nada; el marco no tiene permisos propios ni ajustes.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **`MenuTab`** con `name`, `screens`, `count { field, toPart }`, `offline` y `lazy`, `MoreOption`, y
+  `need: 'session'` para una pestaña que solo pide la sesión (Negocio → Proveedores) ([la arquitectura](../architecture.md), «Los registros»).
+- **Las letras de la cabecera**, una lista por lado y el arranque que falla con una repetida, con `k` y `w`
+  (§ 5 y [ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
+- **`src/shared/contracts/amount.ts`** (`{ cents, sensitive, private? }`), en la lista de contratos
+  compartidos de la arquitectura.
+- **El aviso de «Sin conexión» en cada paso** de un recorrido abierto encima (Zócalo 00 · R3.5, E148): lo
+  usa el cierre de caja.
+- **La pieza de espera con avance** (`ui/progress-wait/`, Zócalo 00 · R7.3), para lo que tarda.
+- **El lugar `frame.pinned-dialogs`** para los diálogos que no se cierran solos (el aviso de `offline`,
+  R10.4).
+- **La tarjeta de la luz** con `useOfflineStatus` de `offline`, que también cuenta los avisos de
+  `tickets` sin mandar.
+- **«Avisar» en el menú de la persona, Mejoras y errores en Más con su número `n`**, y «Algo salió mal» que
+  llama a `tickets` y deja de guardar `crash-report`.
+- **La fachada de lo pendiente sin conexión** (la luz en rojo, el tope de horas) pasa a `offline`, que la
+  ofrece en [offline-b.md](offline-b.md), § 12.
+- **El gráfico de la historia** no entra al kit: vive en `views/v15/catalog/`.
+
 ## 11. Lo que pido a otros módulos
 
-- **A la base (3d):**
-  - Que `MenuTab` sume a la forma de la arquitectura (`{ id, path, need }`) los campos `name`, `count`
-    (`{ field, toPart }`), `offline` y `lazy`, y que exista `MoreOption` (§ 7.1). Sin eso, el marco no
-    sabe dibujar el número ni qué se pone gris.
-  - Que la lista de letras de la cabecera tenga un solo lugar por lado (§ 5) y el arranque falle con una
-    repetida.
-  - `src/shared/contracts/amount.ts` (`{ cents, sensitive, private? }`) en la lista de contratos
-    compartidos.
-- **A cada dueño de un número** (`catalog`, `stock`, `purchases`, `tickets`, `mcp`): su campo de la
-  cabecera, con la letra de § 5, su `need` y qué cuenta, en su `realtime.ts`.
-- **A `administration` (G2):** el `need` de la opción Administración de Más (las anomalías, los ajustes,
-  la IA, las IA conectadas y lo hecho sin conexión piden permisos distintos: un `{ any }`).
-- **A `offline` (G7):** la fachada de la aplicación con lo pendiente, la luz en rojo y el tope de horas,
-  que hoy está en `sign-in/offline/`; y que `mobile-data.md` no sume nada por el marco.
-- **A cada módulo con importes** (G3 a G6): marcar `sensitive` y `private` en sus modelos según 00 ·
-  R1.13 y R9.4, con una prueba que nombre E128 a E130 (el ojo en su pantalla) y E121 a E124 (la captura
-  tapada) en la suya; y a G6, la prueba de captura de Para comprar (E60).
-- **A cada módulo con pantallas:** su pestaña en el registro, con `need`, `offline` y su pantalla
-  (assembly.md); y sus acciones con nombre (`offline`, `alsoShown`, `primary`) en el modelo.
-- **A `catalog` (G3):** la lista de unidades y sus abreviaturas, para `formatQuantity`.
+- **A la base:** `MenuTab` y `MoreOption`, una lista de letras por lado y `amount.ts`: resuelto en
+  [la arquitectura](../architecture.md), «Los registros», el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) y [frame.md](frame.md), § 10.
+- **A cada dueño de un número:** su campo con su letra y su `need`: resuelto en § 5 (`d` en
+  [catalog-c.md](catalog-c.md), § 6; `s` en [stock.md](stock.md), § 5; `o` en [purchases.md](purchases.md);
+  `n` en [tickets.md](tickets.md); `m` en [mcp.md](mcp.md); `w` en [offline-b.md](offline-b.md), § 6; `k` en
+  [keyboard-shortcuts.md](keyboard-shortcuts.md), § 3).
+- **A `administration`:** el `need` de la opción Administración de Más: resuelto en [administration.md](administration.md), § 13.8.
+- **A `offline`:** la fachada de lo pendiente y nada en `mobile-data.md`: resuelto en [offline-b.md](offline-b.md), § 12.
+- **A cada módulo con importes:** `sensitive` y `private` con sus pruebas: resuelto en la tarea de cada uno
+  (lo controla la prueba de captura, ADR-051).
+- **A cada módulo con pantallas:** su pestaña y sus acciones con nombre: resuelto en
+  [assembly.md](assembly.md), § 3 y [la arquitectura](../architecture.md), «Los registros».
+- **A `catalog`:** la lista de unidades: resuelto en [catalog-c.md](catalog-c.md), § 10.
 
 ## 12. Tareas
 
@@ -434,3 +450,6 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
 12. **Las pruebas de punta a punta** del marco: una, en la computadora y en el celular, con dos
     personas (una con todo y una con solo Vendedor): las partes, la pestaña fija, «Más» de la tira y
     «Sin permiso» por la dirección. Se le justifica a Carlos antes de escribirla (CLAUDE.md).
+
+**La tarea de lo que piden los demás diseños** (T164): `MenuTab` con sus campos, `need: 'session'`, las letras `k` y `w`, `amount.ts`, el aviso de «Sin conexión» en cada paso, `ui/progress-wait/`, `frame.pinned-dialogs`, la luz con `useOfflineStatus` y los avisos de `tickets`, «Avisar» y «Algo salió mal» (§ 10). Pruebas: E148 de Zócalo 00; el arranque falla con una letra repetida.
+

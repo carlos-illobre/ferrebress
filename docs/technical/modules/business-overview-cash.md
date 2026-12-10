@@ -168,7 +168,7 @@ R1.2).
 | `DELETE /api/business-overview/expense-categories/:id` | Borra una sin gastos (06 · R20.3) | `settings.change` | 2 |
 
 Los permisos se nombran sin su grupo en la tabla: `cash-move` es `business-overview.cash-move`, y así.
-El PDF del resumen no tiene ruta propia: es la clase de documento `register-closing` de `documents` (§ 10).
+El PDF del resumen no tiene ruta propia: es la clase de documento `business-overview.closing` de `documents` (§ 10).
 
 ### 4.1. La caja abierta
 
@@ -202,7 +202,7 @@ type ExpectedBreakdown = { floatStart: number; rows: { type: CashLineType; cents
   que tiene un punto en ella (`cashBetween`, § 11).
 - **`notClosedSince`** sale cuando el día del negocio del último corte es anterior a ayer (R7.5, E60): un
   cierre de anoche no lo muestra a la mañana. La regla de un cierre sin conexión que todavía no llegó
-  está en «Preguntas para Carlos», 1.
+  está en «Lo que decidió Carlos», 1.
 
 ### 4.2. Cerrar
 
@@ -313,7 +313,7 @@ Módulo de la aplicación `business-overview` (lógica) y `views/v15/business-ov
   `saved` muestra el cierre (pantalla 5).
 - **La ayuda por billete** suma con `src/shared/money/` (`sumDenominations`); los billetes y monedas de
   curso legal están en `src/shared/money/denominations.ts`, del mayor al menor (los cinco primeros, a la
-  vista en el celular, E131). Ver «Preguntas para Carlos», 2.
+  vista en el celular, E131). Ver «Lo que decidió Carlos», 2.
 - **Lo que dice la diferencia** («Da justo», «Sobran $ 500», «Faltan $ 1.200», «coincide», «revisá», «no
   coincide») sale de una sola función de `rules.ts` del módulo de la aplicación, la misma que usa el PDF
   por `src/shared/` (`describeDifference`), así la pantalla y el resumen dicen lo mismo.
@@ -387,7 +387,7 @@ renglón.
     'business-overview.closings'` y `counts: true`: `cash-difference`, `terminal-difference`,
     `late-arrivals` (uno por cierre, que suma lo que va llegando) y `register-not-closed` (R17.2). Este
     último lo abre la regla al cambiar el día del negocio y se cierra solo al guardar un cierre.
-  - **Documento** `register-closing` (`documents.register`): `need: { any: [closings, close-register] }`,
+  - **Documento** `business-overview.closing` (`documents.register`): `need: { any: [closings, close-register] }`,
     `canRead` como § 8, `render` con la foto del cierre (R8.5), `linkDays` el de la factura (10 · R11.4).
   - **Pantalla de Administración** «Categorías de gastos» (`administration.screens`, `need:
     'settings.change'` para cambiar; la ve cualquiera que entra a Administración, 06 · R23.1).
@@ -395,10 +395,21 @@ renglón.
   - **Menú:** § 7.
 - **Lo que no ofrece:** ningún lugar con nombre ni evento para otros módulos.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **Lleno `RegisterClosings.closedThrough(at)`** en el `context.ts` de `sales` y de `customers`
+  ([la arquitectura](../architecture.md), «Los puertos»); mientras la caja no está, «No cerró nunca».
+- **`CashSources`** con la forma de § 11, que llenan `customers`, `sales` y `purchases`, uno cada uno, con
+  los medios del glosario.
+- **El documento `business-overview.closing`**, con la forma de [documents.md](documents.md), § 10.
+- **Los permisos de Vendedor** de la caja, «Mover dinero de la caja» (`business-overview.cash-move`) y
+  «Cerrar la caja» (`business-overview.close-register`), para `users` (02 · R8.2).
+- **El aviso de cambio de día** es `clock.onBusinessDay` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
+
 ## 11. Lo que pido a otros módulos
 
-- **A `customers`, `sales` y `purchases` (G5 y este grupo): llenar `CashSources`** con esta forma, que
-  define `business-overview` en su `context.ts`:
+- **A `customers`, `sales` y `purchases`: llenar `CashSources`** con esta forma, que define
+  `business-overview` en su `context.ts` (está también en [la arquitectura](../architecture.md), «Los puertos»): resuelto en
+  [customers.md](customers.md), § 10, [sales.md](sales.md), § 10 y [purchases.md](purchases.md), § 12.
 
   ```ts
   type CashPoint = {
@@ -424,36 +435,21 @@ renglón.
   - **Una anulación es `voided` del mismo punto, nunca otro punto:** la caja arma la contrapartida (el
     «Anulado» o el «Ajuste de caja», § 2). Una devolución o un cambio parcial sí es un punto aparte, del
     tipo `refund`, con su hora.
-  - `sales`: las ventas (lo cobrado en efectivo sin el vuelto, E08), las señas de pedidos de clientes y los
-    reintegros; lo vendido en cuenta corriente y con saldo a favor, con su medio (R6.1, E10); las ventas en
-    espera no (E11). `customers`: los cobros de cuenta corriente y el «Saldo a favor devuelto». `purchases`:
-    los pagos a proveedores ([purchases.md](purchases.md), § 12).
   - Lo rechazado sin conexión no se devuelve: nunca se aplicó (R7.9).
   - Un índice sobre la hora y otro sobre la hora de anulación en cada tabla de donde sale un punto.
-- **A `sales` y `customers`: el evento `<module>.offline-cash-applied { at }`** cuando aplican un comando sin
-  conexión que mueve dinero (una venta, una anulación, un cobro), para marcar el cierre de esa caja (§ 5).
-- **A `sales` y `customers`: un puerto `RegisterClosings.closedThrough(at)`** en su `context.ts`, que este
-  módulo llena, para decidir si una venta todavía se corrige (10 · R14.2, R7.6) y si un pago anulado deja el
-  tilde de su parte electrónica (13 · R7.9). Mientras no está la caja, «no cerró
-  nunca»: se corrige (es lo que pasa hoy sin caja).
-- **A `documents` (G2):** la clase `register-closing` y que `canRead` reciba la sesión para saber quién
-  pide.
-- **A `administration` (G2):** sumar `business-overview` a los que ponen pantalla en
-  `administration.screens` (la tabla de la arquitectura nombra `price-lists`, `ai`, `mcp` y `offline`); y
-  cómo se pide al instalar un ajuste sin valor de arranque (el fondo, 06 · R20.1: «se carga al instalar»).
-  Mientras no tiene valor, el cierre propone dejar todo lo contado.
-- **A la plataforma (base, 033 a 039):** un aviso con nombre al cambiar el día del negocio
-  (`clock.onBusinessDay(fn)`), para abrir «La caja no se cerró» (R7.5, E61) y, en `purchases`, recontar las
-  facturas vencidas; la arquitectura dice que existe («Los números del menú») y hoy no hay más que
-  `platform.every`.
-- **A `offline` (G7):**
-  - los dos comandos de § 6 y lo que bajan;
-  - que «Hecho sin conexión» ofrezca solo «Rechazar» (o «Visto») para un cierre que chocó con otro: no
-    hay cómo aceptarlo sin dos cierres para la misma caja (ver «Preguntas para Carlos», 3);
-  - que la aplicación avise a quien cerró sin conexión cuando su cierre llegó, con un acceso a su resumen
-    (R4.10: «quien cerró ve con un aviso»); el cierre recién llegado lo puede ver mientras sea el último.
-- **A `frame` (G1):** que el aviso de «Sin conexión» se vea en cada paso de un recorrido abierto encima
-  (Zócalo 00 · R3.5, E148): el cierre es una pantalla con pasos, no una hoja.
+- **A `sales` y `customers`: `<module>.offline-cash-applied { at }`:** resuelto en [sales.md](sales.md), § 10,
+  [customers.md](customers.md), § 10 y [la arquitectura](../architecture.md), «Los eventos».
+- **El puerto `RegisterClosings.closedThrough(at)`:** resuelto en [business-overview-cash.md](business-overview-cash.md), § 10 y
+  [la arquitectura](../architecture.md), «Los puertos».
+- **A `documents`:** la clase y `canRead` con la sesión: resuelto en [documents.md](documents.md), § 10; la clase se llama
+  `business-overview.closing`.
+- **A `administration`:** la pantalla en `administration.screens` y el ajuste sin valor de arranque:
+  resuelto en [administration.md](administration.md), § 13.8.
+- **A la plataforma:** `clock.onBusinessDay(fn)`: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md).
+- **A `offline`:** los dos comandos y el aviso de «tu cierre llegó»: resuelto en [offline-b.md](offline-b.md), § 12. **Un
+  cierre que chocó con otro** tiene solo «Rechazar» o «Visto», y se avisa a quien cerró: resuelto en
+  [offline-b.md](offline-b.md), § 12 («Lo que decidió Carlos», 3).
+- **A `frame`:** el aviso de «Sin conexión» en cada paso: resuelto en [frame.md](frame.md), § 10.
 
 ## 12. Tareas
 
@@ -477,25 +473,17 @@ Cada una con sus pruebas primero, que nombran sus escenarios (`business-overview
 | C14 | Vista 1.5: las seis pantallas, en el celular y en la computadora, claro y oscuro | C13 | Capturas: E142, E146, E147, E148, E144; la captura de un aviso tapa un cierre (frame · E124) |
 | C15 | Punta a punta: cerrar con dos dispositivos vinculados; dos que cierran a la vez | C14 | E06, E42 |
 
-## Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): Llenar `RegisterClosings.closedThrough(at)` para `sales` y `customers`, y el documento `business-overview.closing` (§ 10). Pruebas: sin la caja, «No cerró nunca»; con un cierre, una venta de antes ya no se corrige.
 
-1. **«La caja no se cerró» con un cierre sin conexión que todavía no llegó** (R4.10, E128). Ni el servidor ni
-   otro dispositivo pueden saber de un cierre que no llegó. Opciones:
-   a. **(Recomendada)** No lo dicen el dispositivo que cerró ni la computadora vinculada a él (que lo sabe
-      por el espejo); en los demás, el aviso suma «o se cerró sin conexión y todavía no llegó». E128 se
-      ajusta a eso.
-   b. El aviso no aparece hasta los días de la anomalía (R7.5, de arranque 2), que es cuando seguro no
-      llegó.
-2. **Los billetes y monedas de curso legal** (R4.3) cambian cuando sale uno nuevo. Opciones:
-   a. **(Recomendada)** Una lista en el código, que se pone al día con una versión.
-   b. Una lista en Administración, como las categorías de gastos.
-3. **Un cierre sin conexión que choca con otro** va a «Hecho sin conexión» (R4.10), donde se acepta o se
-   rechaza (15 · R11). Aceptarlo dejaría dos cierres para la misma caja. Opciones:
-   a. **(Recomendada)** Para un cierre, la revisión ofrece solo «Visto»: queda como recuento del cierre que
-      ganó, a la vista en él, y la diferencia aparece en el cierre siguiente (R7.9).
-   b. Aceptar reemplaza al que ganó, que pasa a recuento.
-4. **El fondo de arranque:** el resumen de 14 dice que «arranca en $ 0» y 06 · R20.1 y 14 · R5.1 dicen que
-   no tiene valor y se carga al instalar. Este diseño sigue a las reglas (sin valor; mientras no se carga,
-   se propone dejar todo lo contado). Opciones:
-   a. **(Recomendada)** Corregir el resumen de 14: se carga al instalar.
-   b. Arranca en $ 0 y se corrige 06 · R20.1 y 14 · R5.1.
+## Lo que decidió Carlos
+
+1. **«La caja no se cerró» con un cierre sin conexión que todavía no llegó** (R4.10, E128): no lo dicen el
+   dispositivo que cerró ni la computadora vinculada a él (lo sabe por el espejo); en los demás, el aviso suma
+   «o se cerró sin conexión y todavía no llegó».
+2. **Los billetes y monedas de curso legal** (R4.3): una lista fija en el código, que se pone al día con una
+   versión.
+3. **Un cierre sin conexión que llega después de otro** choca y va a «Hecho sin conexión» con solo «Rechazar»
+   o «Visto» (el dinero queda como diferencia del cierre siguiente, R7.9), y se le avisa a quien cerró. E128
+   se reescribe así en el capítulo.
+4. **El fondo para el cambio** no tiene valor de arranque: se carga al instalar (06 · R20.1, 14 · R5.1); se
+   corrige el resumen de 14. Mientras no se carga, el cierre propone dejar todo lo contado.

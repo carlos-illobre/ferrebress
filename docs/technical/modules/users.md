@@ -796,8 +796,8 @@ sigue; donde esta sección dice otra cosa, manda esta.
 - El rol que tenía `system = true` pasa a `key = 'admin'`, y la columna `system` y su índice se
   borran.
 - Se crea el rol Superadministrador (`key = 'superadmin'`). **A quién se le da al pasar de la
-  instalación de hoy** es una pregunta para Carlos (§ 25.10); mientras no conteste, la migración no se
-  escribe.
+  instalación de hoy** está en § 25.10: a quien quedó como primer Administrador
+  y sigue activo; si no queda, a los Administradores activos que ya entraron.
 - `users.known_permissions` sigue.
 
 En una instalación nueva, el comando del primer Administrador (R1.2) le da los roles `superadmin` y
@@ -909,27 +909,36 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
 **Ofrezco:** el arranque de los roles fijos, `registerFixedRole` para la ferretería (por
 `src/shared/assembly/roles.ts`), `moreOption` de Usuarios, y los cuatro permisos del grupo Usuarios.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+
+- **Los identificadores de los siete permisos de Vendedor** en `src/shared/assembly/roles.ts`, con los que
+  declaran `sales`, `customers` y la caja ([la arquitectura](../architecture.md), «Los registros»).
+- **`isActive(userId)`** en la fachada, para no abrir los enlaces de una persona dada de baja
+  (`documents`).
+- **«Salir» avisa a la aplicación antes de borrar la sesión**, para borrar la clave de la pestaña
+  (`tickets`, [ADR-052](../adr/ADR-052-pending-reports-encrypted-per-person.md)).
+- **`audit-log.view` ya no incluye `price-lists.costs`** («Ver quién hizo qué» no suma «Ver costos»): cambio
+  de código de la E1a en `src/shared/contracts/permissions.ts`.
+- **`tickets.handle`** en el grupo «Mejoras y errores», sumado al Administrador (R1.3); **`ai.key`** del
+  Superadministrador, que no se suma al Administrador, y E119.
+
 **Pido:**
 
-- **A `offline` (G7):** declarar `offline.work` en `permissions/offline.ts`.
-- **A `sales`, `customers` y `cash` (G5, G6):** los identificadores de los siete permisos de Vendedor
-  (02 · R8.2).
-- **A `audit-log` (G2):** la pestaña Quién hizo qué, con su `need`, en la opción Usuarios.
-- **A `ai` y a `invoicing` (G2, G6):** marcar `superadmin` en «Cambiar la clave de la IA» y «Cargar el
-  certificado de ARCA».
+- **A `offline`:** `offline.work` en `permissions/offline.ts`: resuelto en [offline-b.md](offline-b.md), § 12.
+- **A `sales`, `customers` y la caja:** los identificadores de Vendedor: resuelto en [sales.md](sales.md), § 10 y
+  [customers.md](customers.md), § 10 y [business-overview-cash.md](business-overview-cash.md), § 10
+  (`business-overview.cash-move` y `business-overview.close-register`).
+- **A `audit-log`:** la pestaña Quién hizo qué en Usuarios: resuelto en [la arquitectura](../architecture.md), «Los registros» (`MenuTab`).
+- **A `ai` y a la facturación:** `superadmin` en «Cambiar la clave de la IA» y «Cargar el certificado de
+  ARCA»: resuelto en [ai.md](ai.md), § 10 y [sales-invoicing.md](sales-invoicing.md), § 10.
 
-### 25.10. Lo que decide Carlos
+### 25.10. Lo que decidió Carlos
 
-- **R7.15 y el único Superadministrador de R7.11 no tienen escenario** en Zócalo ni en Ferrebress.
-  Las pruebas nombran la regla; si Carlos quiere, se escriben los escenarios en el capítulo 02.
-
-- **A quién se le da el Superadministrador al pasar de la instalación de hoy** (Zócalo 02 · R7.4 lo
-  dice para una instalación nueva, no para una que ya tiene personas):
-  - **(a, recomendada)** A las personas activas que ya entraron y tienen hoy el rol Administrador y
-    figuran como primer Administrador en el comando de la instalación; si no queda ninguna, a todas las
-    activas que ya entraron con el rol Administrador. Así la persona que instaló sigue pudiendo todo.
-  - **(b)** A todas las personas activas que tienen hoy el rol Administrador. Más simple, pero da la
-    clave de la IA y el certificado a quien hoy solo administra.
+- **El Superadministrador al pasar de la instalación de hoy** (Zócalo 02 · R7.4): se le da a quien quedó como
+  primer Administrador en el comando de la instalación y sigue activo; si no queda, a los Administradores
+  activos que ya entraron.
+- **R7.15 y el aviso del único Superadministrador** (Zócalo 02 · R7.11) tienen escenarios en el capítulo 02;
+  las pruebas los nombran.
 
 ### 25.11. Tareas
 
@@ -948,3 +957,6 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 25.
 16. **Las pantallas de Usuarios en la 1.5** (`views/v15/users/`, la opción de Más, los atajos en
     `keys.ts`), con sus pruebas de captura en claro y oscuro, en el celular y la computadora. Depende de
     14, 15 y del marco (frame.md, tarea 7).
+
+**La tarea de lo que piden los demás diseños** (T164): Los identificadores de Vendedor en `roles.ts`, `isActive`, «Salir» que avisa a la aplicación, `audit-log.view` sin `price-lists.costs`, `tickets.handle` y `ai.key` (§ 25.9).
+

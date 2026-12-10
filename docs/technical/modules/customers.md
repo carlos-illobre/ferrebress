@@ -81,9 +81,9 @@ Cada cosa que cambia lo que el cliente debe o tiene a favor ([ADR-081](../adr/AD
 | `id` | `uuid` PK | El de quien lo causa cuando es uno solo (el pago, la deuda anterior); si no, del servidor |
 | `customer_id` | `uuid` | |
 | `side` | enum | `debit` (sube la deuda o consume saldo a favor) o `credit` (baja la deuda o deja saldo) |
-| `kind` | enum | Débito: `sale` (venta en cuenta corriente), `opening-debt`, `credit-use` (saldo a favor usado como medio de pago), `credit-refund` (saldo devuelto en efectivo). Crédito: `payment`, `sale-reduction` (lo que una corrección, un cambio, una devolución o una anulación le baja a una venta en cuenta corriente), `store-credit` (lo que una devolución, un cambio, la seña de un pedido cancelado o la anulación de lo pagado con saldo le deja a favor) |
+| `kind` | enum | Débito: `sale` (venta en cuenta corriente), `opening-debt`, `credit-use` (saldo a favor usado como medio de pago), `credit-refund` (saldo devuelto en efectivo). Crédito: `account-payment`, `sale-reduction` (lo que una corrección, un cambio, una devolución o una anulación le baja a una venta en cuenta corriente), `store-credit` (lo que una devolución, un cambio, la seña de un pedido cancelado o la anulación de lo pagado con saldo le deja a favor) |
 | `cents` | `bigint` | Mayor que cero; el sentido lo da `side` |
-| `ref` | `text`, `null` | Lo que lo causó, opaco: `sales:sale:<id>`, `sales:change:<id>`, `sales:customer-order:<id>`, `customers:payment:<id>` |
+| `ref` | `text`, `null` | Lo que lo causó, opaco: `sales:sale:<id>`, `sales:change:<id>`, `sales:customer-order:<id>`, `customers:account-payment:<id>` |
 | `sale_id` | `uuid`, `null` | La venta de un `sale` o de un `sale-reduction`: la reducción se aplica primero a su venta |
 | `dated_on` | `date` | El día para el atraso: el de la venta o el que se le puso a la deuda anterior (R5.5, R6.3) |
 | `at`, `recorded_at`, `time_unconfirmed` | | Cuándo pasó y cuándo lo confirmó el servidor (ADR-007); la antigüedad de la deuda anterior cuenta desde `at` (R5.7, R6.3) |
@@ -123,7 +123,7 @@ Una fila por cliente, creada con él, puesta al día en la misma transacción de
 - **Atrasado** se calcula al leer: `oldest_unpaid_on < hoy − días del ajuste` (R5.5). Cambiar el ajuste vale al
   abrir de nuevo, sin recalcular nada (E38).
 
-### `customers.payments` y `customers.payment_parts`
+### `customers.account_payments` y `customers.account_payment_parts`
 
 | Columna | Tipo | Para qué |
 |---|---|---|
@@ -134,12 +134,12 @@ Una fila por cliente, creada con él, puesta al día en la misma transacción de
 | `at`, `recorded_at`, `time_unconfirmed`, `by`, `device_id`, `fingerprint` | | Las dos horas (la caja las lee, ADR-090), quién, desde dónde y la huella del comando (ADR-028) |
 | `voided_at`, `voided_recorded_at`, `voided_by`, `void_reason` | `null` | La anulación (R7.8, R7.9) |
 
-`payment_parts`: `payment_id`, `position`, `method` (`cash`, `debit`, `credit`, `transfer`), `installments`,
+`account_payment_parts`: `account_payment_id`, `position`, `method` (`cash`, `debit`, `credit`, `transfer`), `installments`,
 `cents`, y `refund_done_at`/`refund_done_by` para el tilde de «hecho» de la parte electrónica de un pago
 anulado después del cierre de su caja (R7.9, E112).
 
 - **Índices:** `(at)` y `(voided_at) where voided_at is not null`, que lee la caja por ventanas (ADR-090);
-  `(customer_id, at desc)` para los pagos de la ficha; `(payment_id) where refund_done_at is null and method
+  `(customer_id, at desc)` para los pagos de la ficha; `(account_payment_id) where refund_done_at is null and method
   <> 'cash'` en las partes, para los reintegros pendientes (14 · R6.4).
 - **«Deshacer»** (R7.8, R8.4) borra el pago, su movimiento y sus aplicaciones, y anota «deshecho»: no queda
   como anulado (E53).
@@ -156,7 +156,7 @@ hizo qué (R1.5). `sesión` es solo la sesión: lo que ve cualquiera (R1.3).
 | `GET /api/customers/:id` | La cabecera (nombre, teléfono, saldo, atraso, estado) y, con `customers.view`, los datos (R2.6, R10.5) | sesión | 2 |
 | `GET /api/customers/:id/account` | La cuenta: habilitada, límite y lo que queda, descuento, ventas impagas (fecha, factura, importe, lo que falta, días), deudas anteriores (también las anuladas), antigüedad en tres tramos (R5.7, R6.3) | sesión | 3 + 1 del puerto |
 | `GET /api/customers/:id/movements` | `?of=balance\|credit`: de dónde sale el saldo o el saldo a favor, cada suma y resta con su fecha y lo que la causó (R5.8, R8.5) | sesión | 2 |
-| `GET /api/customers/:id/payments` | `?after=`: de a 50, con medios, quién, a qué se aplicó, anulados (R7.8) | sesión | 2 |
+| `GET /api/customers/:id/account-payments` | `?after=`: de a 50, con medios, quién, a qué se aplicó, anulados (R7.8) | sesión | 2 |
 | `GET /api/customers/reminders` | «Para recordar»: atrasados activos, del que más días lleva (R9.3) | sesión | 1 |
 | `POST /api/customers` | `{ name, phone?, taxIdKind?, taxId?, vatCondition?, legalName?, address?, email?, note?, confirmDuplicate? }` (R2.1, R2.5) | `customers.manage` | 3 |
 | `POST /api/customers/quick` | `{ id, name, phone?, confirmDuplicate? }`; también comando sin conexión (R3.1, R11.4) | `sales.sell` | 3 |
@@ -165,10 +165,10 @@ hizo qué (R1.5). `sesión` es solo la sesión: lo que ve cualquiera (R1.3).
 | `POST /api/customers/:id/account` | `{ onAccount?, creditLimit?, discount? }` (R4.1, R5.1, R5.2, R5.9) | `customers.manage` | 3 |
 | `POST /api/customers/:id/opening-debts` | `{ id, cents, datedOn }` (R6.1, R6.3) | `customers.manage` | 4 |
 | `POST /api/customers/opening-debts/:id/void` | `{ reason, preview? }`: con `preview`, cuánto pasa a otras ventas y cuánto queda a favor (R6.4) | `customers.manage` | 5 |
-| `POST /api/customers/:id/payments` | `{ id, parts, cents, saleIds?, at?, timeUnconfirmed? }`: el pago (R7.1 a R7.6); también comando sin conexión | `customers.collect` | 6 |
-| `POST /api/customers/payments/:id/undo` | Dentro de los 10 s, solo quien lo cobró (R7.8) | `customers.collect` | 5 |
-| `POST /api/customers/payments/:id/void` | `{ reason }` (R7.8, R7.9, R7.11) | `customers.collect` | 6 + 1 del puerto |
-| `POST /api/customers/payment-parts/:id/refund-done` | El tilde de «hecho» (R7.9) | `customers.collect` | 2 |
+| `POST /api/customers/:id/account-payments` | `{ id, parts, cents, saleIds?, at?, timeUnconfirmed? }`: el pago (R7.1 a R7.6); también comando sin conexión | `customers.collect` | 6 |
+| `POST /api/customers/account-payments/:id/undo` | Dentro de los 10 s, solo quien lo cobró (R7.8) | `customers.collect` | 5 |
+| `POST /api/customers/account-payments/:id/void` | `{ reason }` (R7.8, R7.9, R7.11) | `customers.collect` | 6 + 1 del puerto |
+| `POST /api/customers/account-payment-parts/:id/refund-done` | El tilde de «hecho» (R7.9) | `customers.collect` | 2 |
 | `POST /api/customers/:id/credit-refunds` | `{ id, cents }`: devolver saldo a favor en efectivo; «Deshacer» por la ruta de `undo` de pagos (R8.4) | `customers.refund-credit` | 5 |
 | `POST /api/customers/:id/merge-preview` | `{ otherId }`: qué pasa, qué datos se completan, cómo quedan deuda y saldo (R10.1, R10.2) | `customers.manage` | 4 + 1 del puerto |
 | `POST /api/customers/merge` | `{ keptId, otherId }` | `customers.manage` | 8 + el evento |
@@ -191,7 +191,7 @@ Los errores, con su código del contrato (`src/shared/contracts/customers.ts`) y
 | `503 tax-registry-unavailable` | El padrón no contesta: la venta ofrece tipear los datos (10 · R10.5) |
 | `429 limit` | El tope del padrón por persona y por día (ADR-032) |
 
-**Un pago, en el servidor** (`rules/payments.ts`): valida las partes con `settle` de `src/shared/payments/` en
+**Un pago, en el servidor** (`rules/account-payments.ts`): valida las partes con `settle` de `src/shared/payments/` en
 la forma cuenta (sin recargo ni redondeo: E49), traba la fila de `balances`, aplica el crédito a las ventas
 elegidas y después a lo más viejo (R7.4), deja libre lo que sobra (saldo a favor, R7.6), pone al día
 `balances`, cierra las anomalías de límite si la deuda volvió a entrar (R12.2, E33) y anota. Repetido (mismo
@@ -216,8 +216,8 @@ elegidas y después a lo más viejo (R7.4), deja libre lo que sobra (saldo a fav
 | `customer.changed` | «Cambió el teléfono de un cliente» | Qué dato, sin el valor anterior ni el nuevo (R12.3, E90) |
 | `account.enabled` / `account.disabled` | «Habilitó la cuenta corriente con límite $ 100.000» | Límite y descuento, anterior y nuevo (E30) |
 | `opening-debt.loaded` / `.voided` | «Cargó una deuda anterior de $ 40.000 del 21/10» / «Anuló … porque “Era de otro cliente”» | Fecha, importe, motivo, a dónde fue lo pagado |
-| `payment.collected` / `.undone` / `.voided` | «Cobró $ 30.000: efectivo $ 10.000, transferencia $ 20.000» | Medios, a qué ventas se aplicó, saldo que dejó, motivo (E87) |
-| `payment.refund-done` | «Marcó hecho el reintegro de $ 20.000 por transferencia» | |
+| `account-payment.collected` / `.undone` / `.voided` | «Cobró $ 30.000: efectivo $ 10.000, transferencia $ 20.000» | Medios, a qué ventas se aplicó, saldo que dejó, motivo (E87) |
+| `account-payment.refund-done` | «Marcó hecho el reintegro de $ 20.000 por transferencia» | |
 | `credit.refunded` | «Devolvió $ 5.000 de saldo a favor en efectivo» | |
 | `customers.merged` | «Unió dos clientes» | Cuál quedó y cuántas ventas, pagos, pedidos y presupuestos pasaron, sin datos personales (E72) |
 | `customer.deactivated` / `.reactivated` / `.erased` | «Dio de baja un cliente que debe $ 12.000», «Borró los datos de un cliente» | Sin los datos borrados (E88) |
@@ -238,7 +238,7 @@ En un dispositivo con «Trabajar sin conexión» (15), lo que define la etapa b 
 
 - **Lo que baja** (la copia de clientes, 15 · R6.3): de los activos, `id`, nombre, teléfono, CUIT, condición
   frente al IVA, saldo con su hora, límite, descuento, si tiene la cuenta habilitada y si está atrasado (R11.1;
-  ver «Preguntas para Carlos», 3). Nada de domicilio, correo, nota ni compras.
+  ver «Lo que decidió Carlos», 3). Nada de domicilio, correo, nota ni compras.
 - **Los comandos que acepta** (`offline/`):
 
   | Comando | Regla al llegar | Si no pasa |
@@ -290,7 +290,7 @@ App: `src/app/modules/customers/`. Vista: `views/v15/customers/`.
   deja pasar solo nombre, teléfono y CUIT de la lista (más los números de la cuenta, que no son de la lista);
   una IA conectada recibe solo el nombre. Borrar a pedido (R10.6) vacía la fila y publica
   `customer-erased`, para que `sales` borre lo tipeado en sus presupuestos y pedidos; las facturas emitidas no
-  cambian (son documentos fiscales). Ver «Preguntas para Carlos», 4.
+  cambian (son documentos fiscales). Ver «Lo que decidió Carlos», 4.
 - **Lo que entra de afuera:** todo por el contrato (zod): textos con largo máximo, el CUIT con su dígito
   verificador, el teléfono con `platform/whatsapp.ts` (`phoneOf`), importes enteros acotados, UUID v7 por
   `platform/ids.ts`. **Lo que trae el padrón se valida como lo tipeado** (largo, caracteres) antes de
@@ -357,23 +357,28 @@ Los números (`queries.test.ts`) los controla `pnpm check`; la búsqueda con 10.
   - **Funciones para una IA conectada:** `customers.balance-of` (`need: 'customers.view'`, solo leer): el
     nombre y el saldo (13 · R12.3, «Una IA conectada»).
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **`debtSummary()`** → `{ totalCents, overdueCents, creditCents }`: lo atrasado sin los dados de baja
+  (14 · R15.2, E150).
+- **Su `CashSource`:** los cobros de cuenta corriente y el «Saldo a favor devuelto», con la forma de
+  [business-overview-cash.md](business-overview-cash.md), § 11.
+- **El evento `customers.offline-cash-applied { at }`** al aplicar un comando sin conexión que mueve dinero.
+- **Los permisos de Vendedor** de `customers`, con sus identificadores, para `users`.
+- **Sus comandos sin conexión** con `accept`, `reject`, `describe` y `rejectSays`, y su parte de la copia con
+  su esquema estricto y `exceptions` (el CUIT) ([offline-b.md](offline-b.md), § 7.2).
+- **Sus funciones para una IA conectada** ([mcp.md](mcp.md), § 4.4).
+- **La tarjeta de unir** en `anomalies.action`, desde «Posible cliente duplicado».
+
 ## 11. Lo que pido a otros módulos
 
-- **A `sales` (este grupo): llenar `CustomerActivity`** en el `context.ts` de `customers`: `counts(customerIds)`
-  (ventas, presupuestos y pedidos, para la vista previa de unir), `invoiceLabels(saleIds)` (la factura de cada
-  venta impaga, R5.7) y `mostBought(customerId)` (R2.7, para la tarjeta). Mientras no está, la cuenta muestra
-  la fecha sin la factura y unir dice «no se puede» (arquitectura, «Los puertos»).
-- **A `business-overview` (G6): el puerto `RegisterClosings.closedThrough(at)`** también para `customers`, el
-  mismo que pide `sales`: anular un pago necesita saber si su caja ya cerró para dejar el tilde de la parte
-  electrónica (R7.9, E112). Mientras no está la caja, «no cerró».
-- **A `business-overview` (G6):** que `CashPoint.method` use los nombres del glosario (`creditAccount`,
-  `storeCredit`) en lugar de `on-account` y `store-credit`.
-- **A `offline` (G7):** la copia de clientes con los campos de § 6 y los dos comandos; la marca «Sin mandar» y
-  el aviso de lo rechazado (R11.2).
-- **A `documents` (G2):** la clase de documento con `render` que puede devolver «ya no está» (un cliente
-  borrado deja de tener resumen).
-- **Al adaptador de ARCA (ADR-032):** `TaxIdRegistry.lookup(cuit)` → `{ legalName, address, vatCondition }` o
-  `not-found`, con su tope y su anotación.
+- **A `sales`: `CustomerActivity`:** resuelto en [sales.md](sales.md), § 10 y [la arquitectura](../architecture.md), «Los puertos».
+- **A `business-overview`: `RegisterClosings.closedThrough(at)`:** resuelto en [business-overview-cash.md](business-overview-cash.md), § 10.
+- **A `business-overview`: los medios con los nombres del glosario:** resuelto en
+  [business-overview-cash.md](business-overview-cash.md), § 11 y [la arquitectura](../architecture.md), «El orden y los dueños de los datos».
+- **A `offline`:** la copia de clientes, los dos comandos, «Sin mandar» y lo rechazado: resuelto en
+  [offline-b.md](offline-b.md), § 12.
+- **A `documents`:** `render` que devuelve «ya no está»: resuelto en [documents.md](documents.md), § 10.
+- **Al adaptador de ARCA:** `TaxIdRegistry.lookup(cuit)`: resuelto en el [ADR-032](../adr/ADR-032-arca.md) y [la arquitectura](../architecture.md), «Los puertos».
 
 ## 12. Tareas
 
@@ -399,27 +404,14 @@ Cada una con sus pruebas primero, que nombran sus escenarios (`customers-E44`).
 | CL16 | Lo que se prueba con la venta: el descuento del cliente y «Lo que más compra» (`CustomerActivity.mostBought`) | S3, S5 | E19, E25 a E27, E91, E92 |
 | CL17 | Quién hizo qué de todo el capítulo | CL4 a CL10 | E87 a E89, E16, E30, E72 |
 
-## Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): `debtSummary()`, su `CashSource`, `customers.offline-cash-applied`, sus comandos con `accept`, `reject`, `describe` y `rejectSays`, y sus funciones para una IA conectada (§ 10). Pruebas: E150 de 14.
 
-1. **El alta rápida y el teléfono.** 13 · R3.1 y E21 dicen que pide nombre y teléfono, y que el teléfono puede
-   quedar vacío; 10 · R4.2 dice que los dos son obligatorios. Este diseño sigue a 13 (solo el nombre es
-   obligatorio). Opciones:
-   a. **(Recomendada)** El teléfono es opcional en el alta rápida; se corrige 10 · R4.2. Desventaja: un
-      cliente sin teléfono no recibe la factura por WhatsApp ni «Recordar» sin tipearlo.
-   b. El teléfono es obligatorio; se corrige 13 · R3.1 y E21. Desventaja: frena la venta si el cliente no lo
-      quiere dar.
-2. **La anulación de un pago con medio electrónico antes del cierre** (R7.9): deja de contar en el total de su
-   medio, pero la plata ya pasó por el posnet o el banco. Este diseño no pide tilde en ese caso (lo pide solo
-   después del cierre, como dice la regla). Opciones:
-   a. **(Recomendada)** Pedir el tilde de «hecho» también antes del cierre, así no se olvida devolverlo
-      afuera. Desventaja: un paso más en un caso raro.
-   b. Como dice la regla: sin tilde antes del cierre.
-3. **Qué lleva la copia sin conexión de cada cliente:** 13 · R11.1 suma la condición frente al IVA, el límite,
-   el descuento y «atrasado»; el resumen de 15 nombra solo nombre, teléfono y CUIT. Este diseño sigue a 13 ·
-   R11.1 (el descuento y el límite hacen falta para vender en cuenta sin conexión). Opciones:
-   a. **(Recomendada)** Corregir el resumen de 15 para que diga lo de 13 · R11.1.
-   b. Dejar solo nombre, teléfono y CUIT: sin conexión no se aplica el descuento del cliente ni se controla
-      el límite.
-4. **Borrar los datos de un cliente que tiene presupuestos o pedidos con su nombre tipeado:** este diseño los
-   borra también (por el evento). Las facturas emitidas no cambian por ley. Si Carlos prefiere otra cosa,
-   decide él.
+## Lo que decidió Carlos
+
+1. **El teléfono es opcional en el alta rápida** (13 · R3.1, E21); se corrige 10 · R4.2.
+2. **Anular un pago con medio electrónico antes del cierre** también pide el tilde «devuelto» (R7.9): este
+   diseño lo pide antes y después del cierre.
+3. **La copia sin conexión de cada cliente** lleva lo de 13 · R11.1 (la condición frente al IVA, el límite, el
+   descuento y «atrasado»); se corrige el resumen de 15.
+4. **Borrar los datos de un cliente** los borra también de sus presupuestos, sus pedidos y sus ventas sin
+   factura; las facturas emitidas no se tocan.

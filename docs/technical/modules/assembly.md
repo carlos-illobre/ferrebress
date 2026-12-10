@@ -34,7 +34,7 @@ Ninguna. Son archivos de TypeScript, sin estado.
 | `roles.ts` | `fixedRoles`, `soleSuperadminNote` | `{ key, name, description, permissions: PermissionId[] }[]` y un `Text` | La ferretería: Vendedor (02 · R8.2) y el texto del único Superadministrador (02 · R7.4). `superadmin` y `admin` los pone `users` |
 | `settings.ts` | `settings` | `SettingDef[]` (arquitectura) | Cada módulo, su `src/shared/contracts/settings/<module>.ts` (G2 fija el resto) |
 | `anomalies.ts` | `anomalyTypes` | `AnomalyTypeDef[]` (arquitectura) | Cada módulo, su `src/shared/contracts/anomalies/<module>.ts` (G2) |
-| `header-fields.ts` | `headerFields` | `{ letter, owner, need }[]`: las letras de la cabecera de la ferretería (frame.md § 5) | La ferretería; las genéricas (`v`, `t`, `e`, `p`, `a`, `h`, `l`, `k`, `n`, `m`) en `src/shared/contracts/header-fields.ts` |
+| `header-fields.ts` | `headerFields` | `{ letter, owner, need }[]`: las letras de la cabecera de la ferretería (frame.md § 5) | La ferretería; las genéricas (`v`, `t`, `e`, `p`, `a`, `h`, `l`, `k`, `n`, `m`, `w`, ADR-033) en `src/shared/contracts/header-fields.ts` |
 
 Cada archivo es **una lista escrita a mano** de lo que importa (ADR-042): el orden de la lista es el
 orden en que se muestra (los grupos de permisos, los roles al autorizar).
@@ -127,15 +127,20 @@ No aplican: el armado corre una vez, al arrancar, sin red.
 - La forma de los tres `assembly/` y de `create` y `register` en cada módulo del servidor.
 - `checkRegistries` en cada lado.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **La arquitectura nombra** `boot.ts`, `header-fields.ts`, `landing.ts` e `index.ts` en el árbol, y T152 suma
+  las reglas de § 6 ([la arquitectura](../architecture.md), «El código» y «Controles en `pnpm check`»).
+- **La forma final de `settings.ts` y `anomalies.ts`** es la de [la arquitectura](../architecture.md), «Los registros», con lo que sumaron
+  [administration.md](administration.md), § 13.8 y [anomalies.md](anomalies.md), § 10.
+- **Las letras de la cabecera:** las genéricas y las de la ferretería, en [ADR-033](../adr/ADR-033-shared-platform-pieces.md).
+
 ## 9. Lo que pido a otros módulos
 
-- **A cada grupo:** que su diseño liste, en «Lo que ofrezco», qué deja en cada archivo de § 3 (su archivo
-  de permisos, sus ajustes, sus anomalías, sus pestañas con su `need` y su número, sus registros del
-  servidor).
-- **A la base (3d):** que la arquitectura nombre `boot.ts`, `header-fields.ts`, `landing.ts` e `index.ts`
-  en el árbol, y que T152 sume las reglas de § 6.
-- **A G2 (`administration`, `anomalies`):** la forma final de `settings.ts` y `anomalies.ts`, que este
-  diseño toma de la arquitectura.
+- **A cada grupo:** qué deja en cada archivo de § 3: resuelto en el «Lo que ofrezco» de cada diseño.
+- **A la base:** `boot.ts`, `header-fields.ts`, `landing.ts`, `index.ts` y las reglas de T152: resuelto en
+  [la arquitectura](../architecture.md), «El código» y «Controles en `pnpm check`».
+- **A `administration` y `anomalies`:** la forma de `settings.ts` y `anomalies.ts`: resuelto en
+  [la arquitectura](../architecture.md), «Los registros».
 
 ## 10. Tareas
 

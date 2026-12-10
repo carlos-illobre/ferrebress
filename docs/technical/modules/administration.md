@@ -440,19 +440,40 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
 - **Los lugares** `administration.screens` (con `jump` y `count`) y `administration.panels`, y la pieza
   `admin-jump`.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **`SettingDef`** con `confirm` (lo llena `SettingConfirmations`: el redondeo de `catalog` y la cotización
+  de `price-lists`), `reauth` e `initial` opcional ([la arquitectura](../architecture.md), «Los registros»). Un ajuste sin `initial` se carga
+  en la puesta en marcha (06 · R20.1); hasta entonces `settings.read` devuelve `undefined` y su dueño dice qué
+  hace (la caja: el cierre propone dejar todo lo contado).
+- **El evento `administration.setting-changed { key, before, after }`**, después de confirmar (lo escucha
+  `ai`).
+- **La pantalla general no lista el grupo `ai`:** lo muestra la pantalla IA, que lee sus ajustes con
+  `settings.read(keys)` y su versión, como las demás.
+- **El lugar `administration.panels` `{ id, group, need, panel }`:** la cotización del dólar con su vista
+  previa y «Cambiar N precios» (`price-lists`), el CUIT y el certificado de ARCA (`sales`), las categorías de
+  gastos (`business-overview`).
+- **`administration.screens` con `jump?` y `count?`:** ponen pantalla `price-lists`, `ai`, `mcp` y
+  `business-overview`; `offline` no (lo suyo va por `anomalies.action`).
+- **La opción Administración de Más** con `need: { any: [...] }` armado de los `need` de sus pantallas y
+  paneles: aparece si la persona puede ver alguno.
+- **El acceso directo a Anomalías (`admin-jump`)** con el número `a`, y la tarjeta de Anomalías solo con
+  `anomalies.review` (E45, E97).
+- **Los datos del negocio en la fachada:** `business.get()` → `{ legalName, name, phone, taxId, address,
+  vatCondition, pointOfSale, countryCode, logo }`, ajustes que guarda `administration`; el logo es una
+  imagen chica de `images`. Lo leen los documentos de `sales`, `customers` y `business-overview`.
+- **La reautenticación en una ruta que no es un ajuste** (cargar el certificado) es el paso de ruta de
+  `sign-in` ([sign-in.md](sign-in.md), § 18.4); `administration` lo usa para los `SettingDef` con `reauth`.
+
 ### 13.9 Lo que pido a otros módulos
 
-- **A la base (arquitectura, «Los registros» y «Los lugares con nombre»):** sumar a `SettingDef` `confirm`
-  y que `initial` pueda faltar; sumar `jump` y `count` a las pantallas de Administración; el lugar nuevo
-  `administration.panels`; el evento `administration.setting-changed` en la tabla de eventos.
-- **A cada módulo con ajustes** (`catalog`, `price-lists`, `sign-in`, `device-link`, `sales`, `stock`,
-  `stock-counts`, `purchases`, `customers`, `business-overview`, `tickets`, `processes`, `mcp`, `offline`,
-  `ai`): su archivo en `settings/`, con `group`, `edition`, `see` y `change` según 06 · R23 (lo de la
-  versión simplificada, `simple`; lo demás, `full`; la cotización del dólar, `see: 'price-lists.dollars'`;
-  los de los conteos, `see: { all: ['stock-counts.use'] }` además de `full`, 06 · E103).
-- **A `catalog` y `price-lists`:** llenar `SettingConfirmations` para el redondeo y la cotización.
-- **A `business-overview` y `sales`:** sus paneles en `administration.panels` (las categorías de gastos; el
-  CUIT y el certificado de ARCA).
+- **A la base:** `SettingDef` con `confirm` e `initial` opcional, `jump` y `count`, `administration.panels` y
+  `administration.setting-changed`: resuelto en [la arquitectura](../architecture.md), «Los registros», «Los lugares con nombre» y «Los
+  eventos», y en [administration.md](administration.md), § 13.8.
+- **A cada módulo con ajustes:** su archivo en `settings/` con `group`, `edition`, `see` y `change`: resuelto
+  en [la arquitectura](../architecture.md), «Los registros» y [assembly.md](assembly.md), § 3.1; el arranque controla que estén.
+- **A `catalog` y `price-lists`:** `SettingConfirmations`: resuelto en [price-lists-c.md](price-lists-c.md), § 10.
+- **A `business-overview` y `sales`:** sus paneles: resuelto en [sales-invoicing.md](sales-invoicing.md), § 10 y
+  [administration.md](administration.md), § 13.8.
 
 ### 13.10 Tareas
 
@@ -469,3 +490,6 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
    con el servidor de mentira; de captura en la computadora y el celular, claro y oscuro. Depende de 2 y del
    kit 1.5 (G1).
 4. **Los ajustes de cada capítulo:** cada dueño, con su trabajo (§ 13.9). Depende de 1.
+
+**La tarea de lo que piden los demás diseños** (T164): `SettingDef` con `confirm`, `reauth` e `initial` opcional, `setting-changed`, `administration.panels`, `jump` y `count`, la opción de Más con `{ any }`, `admin-jump` y `business.get()` (§ 13.8). Pruebas: el arranque rechaza un panel o una pantalla con un `need` que no existe; un ajuste sin `initial` lee `undefined`.
+

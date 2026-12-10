@@ -493,45 +493,38 @@ Lo que baja y sube solo va en [mobile-data.md](../mobile-data.md).
 - **Al manual:** el capítulo «Sin conexión» (`offline`), con el ícono `cloud-off`.
 - **A la caja** ([business-overview-cash.md](business-overview-cash.md), § 11): los dos comandos entran
   por el registro tal cual; el aviso de «tu cierre llegó» con `notify`; el cierre que chocó con otro,
-  ver «Preguntas para Carlos», 3.
+  ver «Lo que decidió Carlos», 3.
 - **A `sales`, `customers`, `stock-counts` y `purchases`:** sus comandos entran por el registro tal
   cual; el aviso de lo rechazado (10 · R8.7, 13 · R11.2) y de lo perdido con el sector y cuántos
   renglones (16 · R8.5) salen de su `reject` y de su `lost`; el resultado `ask` (§ 7.2); `remember` para
   lo visto y las partes de cada persona (§ 7.6); el borrador de una recepción sin conexión queda en la
   cola como cualquier comando hasta que el servidor contesta (lo pide `purchases`).
+- **Lo que piden los demás diseños** (juntado en la 3d, T164): la parte `stock.levels` de `stock` aparte de
+  `catalog.products`; la fila del tema `catalog.duplicates-search` y los campos del avance de una lista
+  (`waitingFor: 'ai'`, `ai`, `asking`) en `mobile-data.md`; la copia trae `offerEndsOn` y
+  `regularSaleCents`, y el dispositivo muestra el precio normal pasada la fecha (E143); lo de la luz y el
+  tope de horas que tenía el marco es `useOfflineStatus` y `useOfflineWindow`; «Hecho sin conexión» muestra
+  los dos lados de una venta que cambió; `mobile-data.md` no suma nada por el marco ni por los atajos.
 
 ### Lo que pido a otros módulos
 
-- **A `sign-in`:**
-  - `proofOf(ref)` en la fachada: de una sesión (también cerrada, mientras se guarda, 30 días) o de
-    una entrada sin conexión, `{ personId, deviceId, proofPublicKey, lastUsedAt, confirmed }`.
-  - `wasCut(deviceId)`: si el celular fue denunciado como perdido.
-  - Que `/api/start` devuelva `grant`: los permisos de la persona firmados con HMAC por el servidor
-    (`personId`, la huella de los permisos, la hora), para § 4, paso 6.
-  - Que el campo `h` vaya también a la computadora con la opción prendida (Zócalo 08 · R4.3), y que su
-    módulo de la aplicación pase a `offline` lo que hoy decide la ventana (`offlineUntil`,
-    `offlineSessionOver`) para que `useOfflineWindow` lo use sin copiarlo.
-  - La evaluación PRF en la misma llamada de la huella de la entrada sin conexión, para abrir lo
-    guardado con un solo toque (ADR-103).
-- **A la base (`platform/`):** en `platform/secrets.ts`, `derive(purpose, data)` con HKDF desde
-  `SECRETS_KEY`; en `platform/ids.ts`, `isUuidV7`; en el `Actor`, el campo `offline` (§ 5).
-- **A `audit-log`:** mostrar la marca «Hecho sin conexión» con las dos horas cuando el actor la trae
-  (R12.1, E48).
-- **A `anomalies`:** que `open` acepte abrirla ya revisada (`offline.impossible-time`, R7.6).
-- **A `frame`:** un lugar con nombre para los diálogos de la aplicación que no se cierran solos (el
-  aviso de R10.4), y la tarjeta de la luz con `useOfflineStatus`. Sacar `offline` de los que ponen
-  pantalla en `administration.screens` (arquitectura, «Los lugares con nombre»).
-- **A `device-link`:** el mensaje `offline.enqueue` por `peer`, que lleva el comando de la computadora al
-  celular con la opción (R7.9, E53, E88).
-- **A `catalog` (G3):** la parte `catalog.products` (15 · R6.2), con lo de `stock` sumado por su
-  fachada o como parte aparte `stock.levels`, lo que prefieran los dos.
-- **A `sales` (G5):** los comandos de anular, corregir, cambiar y «No llevó» en los diseños que faltan
-  (§ 7.6), y en todos sus comandos `accept`, `reject`, `describe` y `rejectSays` (§ 7.2).
-- **A `customers`, `stock-counts`, `purchases` y `business-overview`:** `accept`, `reject`, `describe` y
-  `rejectSays` de sus comandos (§ 7.2), y su parte de la copia con su esquema estricto y `exceptions`
-  (`customers`: el CUIT).
-- **A `tickets`:** nada más que su comando: el aviso guardado sin la opción es suyo (Zócalo 09 · R4.1,
-  ADR-052).
+- **A `sign-in`:** `proofOf`, `wasCut`, `grant`, el campo `h` en la computadora, la ventana y la PRF:
+  resuelto en [sign-in.md](sign-in.md), § 18.4.
+- **A la base:** `derive`, `isUuidV7` y `offline` en el `Actor`: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) y
+  [la arquitectura](../architecture.md), «La plata, los identificadores y lo que se hace sin conexión».
+- **A `audit-log`:** la marca «Hecho sin conexión»: resuelto en [audit-log.md](audit-log.md), § 14.8.
+- **A `anomalies`:** abrirla ya revisada: resuelto en [anomalies.md](anomalies.md), § 10 (`reviewed: true`).
+- **A `frame`:** `frame.pinned-dialogs`, la tarjeta de la luz y sacar `offline` de
+  `administration.screens`: resuelto en [frame.md](frame.md), § 10 y [la arquitectura](../architecture.md), «Los lugares con nombre».
+- **A `device-link`:** `offline.enqueue` por `peer`: resuelto en [device-link.md](device-link.md), § 23.7.
+- **A `catalog`:** la parte `catalog.products`, con el stock en la parte `stock.levels` de `stock`:
+  resuelto en [catalog-c.md](catalog-c.md), § 10 y [stock.md](stock.md), § 10.
+- **A `sales`:** los comandos que faltan con `accept`, `reject`, `describe` y `rejectSays`: resuelto en
+  [sales.md](sales.md), § 10.
+- **A `customers`, `stock-counts`, `purchases` y `business-overview`:** lo mismo y su parte de la copia:
+  resuelto en [customers.md](customers.md), § 10, [stock-counts.md](stock-counts.md), § 10, [purchases.md](purchases.md), § 12 y
+  [business-overview-cash.md](business-overview-cash.md), § 11. El cierre que chocó con otro: solo «Rechazar» o «Visto» («Lo que decidió Carlos», 3).
+- **A `tickets`:** nada más que su comando.
 
 ## 13. Escenarios y pruebas
 
@@ -588,44 +581,23 @@ E91 se prueban como quitar y dar ese permiso.
 12. La prueba de punta a punta, `what-needs-internet.md` y `mobile-data.md` con lo medido; las
     revisiones del código y de seguridad. Depende de 9 a 11.
 
-## Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): Las filas de `mobile-data.md` de § 12, la parte `stock.levels` y la oferta en la copia (§ 12).
 
-1. **Cuándo pedir la huella para abrir lo guardado en el celular.** Lo guardado se abre con la huella
-   (R6.7); lo hecho sale sin ella. Opciones: **a)** (recomendada) la primera vez que una pantalla
-   necesita la copia sin conexión en esa apertura de la aplicación, o en la misma huella de la entrada
-   sin conexión: un toque por apertura, solo cuando hace falta; **b)** al abrir la aplicación con la
-   opción prendida, siempre: más toques, también con conexión, cuando no hace falta.
-2. **Un celular sin la huella que cifra (PRF)** no puede prender la opción (R6.7). Como en el celular la
-   opción es entrar y trabajar juntas (R5.1), ese celular pierde también entrar sin conexión, que hoy
-   tiene. **a)** (recomendada) Como dice la regla: no se prende, y dice por qué. **b)** Dejarle entrar
-   sin conexión sin guardar nada.
-3. **El cierre de caja que chocó con otro** (lo pide la caja): R11.3 dice que cada cosa tiene «Aceptar»
-   y «Rechazar», pero aceptar dejaría dos cierres de la misma caja. **a)** (recomendada) Para ese
-   comando, solo «Rechazar» (el dinero queda como diferencia, R11.5), con el porqué a la vista. **b)**
-   «Aceptar» lo aplica como un cierre nuevo que deja al otro sin efecto.
-4. **Dos correcciones de lo mismo** (Zócalo 08 · R8.3, E58: «se aplica la que se hizo primero»). Si la
-   que se hizo después llega antes, ya está aplicada cuando llega la otra. **a)** (recomendada) La que
-   llega segunda va a revisión con los dos lados, aunque se haya hecho antes; quien revisa elige (el
-   ADR-007 ya dice «guarda la primera que llega»). **b)** Deshacer la aplicada y aplicar la otra: una
-   venta ya facturada cambiaría sola.
-5. **La computadora que se recarga sin conexión:** la clave que da el servidor (R6.7) se guarda solo
-   en la pestaña. **a)** (recomendada) En `sessionStorage`: recargar la pestaña sigue andando, cerrarla
-   no; **b)** solo en la memoria: recargar sin conexión deja la computadora sin poder trabajar hasta
-   que vuelva internet.
-6. **Lo que llega más de 30 días después** de cerrada su sesión: el servidor ya no tiene su llave de
-   prueba (las sesiones cerradas se guardan 30 días) y no lo puede atar a nadie (R7.5). **a)**
-   (recomendada) No se aplica y queda como intento rechazado, con aviso a quien lo mande; **b)**
-   guardar las llaves más tiempo.
-7. **El escenario E89 está dos veces con dos significados:** Zócalo 08 · E89 (vinculados y ninguno con la
-   opción: todo gris) y 15 · E89 (el CUIT en la copia). 15 dice que sus números son los de Zócalo.
-   **a)** (recomendada) Pasar el de 15 al primer número libre (E96), para que cada prueba nombre uno
-   solo. **b)** Dejarlo y distinguir las pruebas por el capítulo (`offline-E89`, `offline-15-E89`), como
-   hace este diseño mientras tanto.
-8. **El aviso de la maqueta** («Una venta que hiciste sin conexión no pasó… La dejó para que la revise un
-   Administrador») avisa algo que va a revisión, y R10.4 dice que avisan lo rechazado y lo perdido, no lo
-   que espera (eso es «En revisión», R10.5). **a)** (recomendada) Como la regla: el aviso sale al
-   rechazar o al perderse, y dice qué hizo el sistema (el stock ajustado, la diferencia de caja); el texto
-   de la maqueta es un ejemplo. **b)** Avisar también cuando algo va a revisión.
+## Lo que decidió Carlos
+
+1. **La huella para abrir lo guardado** se pide una vez por apertura de la aplicación, cuando una pantalla
+   necesita la copia, o en la misma huella de la entrada sin conexión.
+2. **Un celular sin PRF** no prende «Trabajar sin conexión» (y no entra sin conexión), y dice por qué.
+3. **El cierre de caja que chocó con otro** tiene solo «Rechazar» o «Visto» (el dinero queda como diferencia,
+   R11.5), con el porqué a la vista, y se le avisa a quien cerró.
+4. **Dos correcciones de lo mismo:** se aplica la que llega primero y la otra va a revisión con los dos lados.
+   Zócalo 08 · R8.3 y E58 se reescriben en Ferrebress con ese número.
+5. **La computadora que se recarga sin conexión** sigue andando mientras no se cierre la pestaña: la clave
+   va en `sessionStorage`.
+6. **Lo que llega más de 30 días después** de cerrada su sesión se rechaza y se avisa a quien lo mandó.
+7. **El E89 de 15** pasa al primer número libre: cada prueba nombra uno solo.
+8. **Se avisa también lo que va a revisión**, además de lo rechazado y lo perdido; se corrige R10.4.
+9. **«Hecho sin conexión»** se revisa con «Revisar las anomalías».
 
 **Lo que contesto de otros diseños:** la pregunta 3 de [customers.md](customers.md) (qué lleva la copia de
 cada cliente) ya la contesta 15 · R6.3, que nombra la condición frente al IVA, el saldo, el límite, el

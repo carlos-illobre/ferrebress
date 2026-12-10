@@ -197,27 +197,29 @@ de 06); no es una opción de Más (E82).
 - **Los tipos genéricos que se registran en otro lado:** `offline.done-offline` y `offline.impossible-time`
   (de `offline`), `ai.cap-80`, `ai.cap-reached` y `ai.key-failing` (de `ai`, [diseño](ai.md)).
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **`current(trx, kind, subject)`** → `{ id, state, summary }` o nada: la abierta o revisada de esa cosa
+  (lo usa `stock` para sumar y restar).
+- **`open(trx, { kind, subject, summary }, { overReviewed?, reviewed? })`:** `overReviewed: 'reopen'` (el
+  de siempre) vuelve a abrir la revisada; `'new'` abre otra (`stock`, E74). `reviewed: true` la abre ya
+  revisada (`offline.impossible-time`, R7.6).
+- **`AnomalyTypeDef`** con `group`, `schema`, `shownWith`, `decided` y `action: { id, need? }`: la acción
+  puede pedir un permiso distinto del de verla (`sales`, «Emitir con la fecha de hoy», E318); `stock` pone
+  `stock.adjust` ([la arquitectura](../architecture.md), «Los registros»).
+- **`hideFields`** es la pieza común de `src/shared/visibility/hide.ts` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
+- **La función `anomalies.open` para una IA conectada** ([mcp.md](mcp.md), § 4.4), con el `need` de ver
+  anomalías y el tapado de `shownWith`.
+
 ## 11. Lo que pido a otros módulos
 
-- **A la base (arquitectura, «Los registros»):** sumar a `AnomalyTypeDef` tres campos: `group` (el
-  capítulo del filtro, uno de los grupos del menú: «Listas de precios», «Stock», «Vender», «Compras»,
-  «Clientes», «Números del negocio», «Conteos», «Sin conexión», «La IA»), `shownWith` (los campos del
-  resumen con importe y el permiso que los muestra, como en los grupos de Quién hizo qué) y `decided`
-  (el tipo no se marca «Revisada»: se decide en su tarjeta, como «Hecho sin conexión»); y `schema`, el
-  esquema de su `summary`.
-- **A la base:** la función común `hideFields(value, shownWith, can)` y la marca de tapado en
-  `src/shared/visibility/hide.ts`, que comparten `anomalies` y `audit-log` (diseño de 05).
-- **A cada módulo que abre anomalías** (`price-lists`, `stock`, `sales`, `purchases`, `customers`,
-  `business-overview`, `stock-counts`, `offline`, `ai`): declarar sus tipos de 06 · R9.8 y Zócalo 06 · R9.8
-  con `group`, `see`, `counts`, `shownWith` y `schema`; usar `kind` con el nombre de su módulo adelante;
-  y poner su tarjeta en `anomalies.action` cuando el tipo tiene lo que lo resuelve (06 · R9.10): `stock`
-  («Hay N» desde «No inventariado»), `sales` (emitir con la fecha del día desde «Factura sin emitir»),
-  `customers` (unir desde «Posible cliente duplicado») y `offline` (el envío de «Hecho sin conexión»).
-- **A `price-lists`:** pasar sus dos tipos al registro (`price-lists.unreadable` y
-  `price-lists.skipped-rows`) y su detalle de filas salteadas, que hoy pide aparte con «Ver costos», a su
-  tarjeta en `anomalies.action`.
-- **A `administration`:** el acceso directo a Anomalías (`admin-jump`) con el número de la cabecera, y la
-  tarjeta de Anomalías en la lista de Administración solo con `anomalies.review` (E45, E97).
+- **A la base:** `group`, `shownWith`, `decided` y `schema` en `AnomalyTypeDef`; `hideFields`: resuelto en
+  [la arquitectura](../architecture.md), «Los registros» y el [ADR-033](../adr/ADR-033-shared-platform-pieces.md).
+- **A cada módulo que abre anomalías:** sus tipos y su tarjeta en `anomalies.action`: resuelto en
+  [stock.md](stock.md), § 10, [sales.md](sales.md), § 10, [customers.md](customers.md), § 10, [price-lists-c.md](price-lists-c.md), § 10 y [offline-b.md](offline-b.md), § 12; los demás los
+  declaran en su tarea de los registros ([assembly.md](assembly.md), § 3.1).
+- **A `price-lists`:** sus dos tipos y la tarjeta de las filas salteadas: resuelto en [price-lists-c.md](price-lists-c.md), § 10.
+- **A `administration`:** `admin-jump` con el número y la tarjeta solo con `anomalies.review`: resuelto en
+  [administration.md](administration.md), § 13.8.
 
 ## 12. Tareas
 
@@ -246,3 +248,6 @@ de 06); no es una opción de Más (E82).
    Depende de 1.
 6. **La documentación:** el diseño de 08 deja de describir el módulo y remite a este; `mobile-data.md` no
    cambia (nada baja al celular). Depende de 2.
+
+**La tarea de lo que piden los demás diseños** (T164): `current`, `open` con `overReviewed` y `reviewed`, `action.need` y la función `anomalies.open` (§ 10). Pruebas: E74 de 09 (una nueva sobre la revisada) y R7.6 de 15 (abierta ya revisada).
+

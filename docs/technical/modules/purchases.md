@@ -427,7 +427,7 @@ conexión lleva esa marca y sus dos horas.
 | Evento | Qué hace |
 |---|---|
 | `catalog.products-merged` | Pasa al que queda los renglones de pedidos abiertos (sumando si ya estaba), los de compras y «viene de a N» |
-| `catalog.unit-changed` | Pasa por `factor` las cantidades de los pedidos abiertos y «viene de a N» (09 · E86) |
+| `catalog.unit-changed` | Las cantidades de los pedidos abiertos conservan su número, sin convertir, marcada «en la unidad anterior» para que alguien la corrija (09 · R9.1, E119); «viene de a N» tampoco se convierte; el evento al revés saca la marca |
 | `price-lists.list-applied` | Cierra «Precio distinto al de la lista» de ese proveedor (E144) |
 | `stock.products-counted { productIds }` | Cierra «La anulación dejó el stock en 0» de esos productos (E123) |
 
@@ -589,41 +589,33 @@ Las fija la revisión 3b. Las que propone este diseño:
   - **Menú y número:** § 6 y § 8.
 - **Escucha** los eventos de § 5.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **Su `CashSource`:** los pagos a proveedores, con la forma de
+  [business-overview-cash.md](business-overview-cash.md), § 11.
+- **«Para comprar»** no sugiere un producto `own` (E168), con `ownProductIds`; llama a
+  `customerOrders.arrived` al recibir y a `notSold.ordered` al enviar un pedido; lee `pending()` y `toBuy()`;
+  no abre «Recibido sin producto» por el renglón de un pedido de descripción libre (E324).
+- **Escucha `stock.products-counted`** para cerrar «La anulación dejó el stock en 0», y abre esa anomalía
+  con el `short` de `unreceive`.
+- **La foto del comprobante** se pide con `maxSide: 2000`, y el tope del respaldo se mide con remitos reales
+  (03 · E75).
+- **Recuenta las facturas vencidas** con `clock.onBusinessDay` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
+- **Sus comandos sin conexión** con `accept`, `reject`, `describe` y `rejectSays`, y su parte de la copia
+  ([offline-b.md](offline-b.md), § 7.2); **sus funciones para una IA conectada** ([mcp.md](mcp.md), § 4.4).
+
 ## 13. Lo que pido a otros módulos
 
-- **`catalog` (G3):** `search(text, { limit })` en la fachada, para unir lo leído por la descripción (hoy
-  el índice solo lo usa su ruta); `forSale(ids)` con la unidad (ya en la arquitectura).
-- **`price-lists` (G3):**
-  - `suppliers.sell(supplierId, productIds)`: cuáles vende (E32);
-  - `costsFrom(supplierId, productIds)`: el costo de cada uno en la lista de ese proveedor (R2.3);
-  - `itemsByCode(supplierId, codes)`: los artículos de sus listas aplicadas por código (R2.5, R7.4);
-  - `suppliers.of(productIds)` **en lote** (la arquitectura lo nombra de a uno), con el proveedor en uso y
-    los demás con su costo (R3.2, R3.5), y sus datos de contacto;
-  - `suppliers.byName(name)`, `suppliers.quickCreate(trx, actor, name)` (el alta con solo el nombre,
-    R5.1, como 08 · R2.2) y `suppliers.setTaxIdIfMissing(trx, actor, id, cuit)` (R7.4);
-  - `ownProductIds(ids)`: cuáles son de la lista propia (R3.1);
-  - que el lugar `price-lists.supplier-sheet` reciba la tarjeta de `purchases` (ya en la arquitectura).
-- **`stock` (G4):** lo que su diseño ya ofrece ([stock.md](stock.md), § 10), con esas formas: `receive`
-  con lo roto, `unreceive` con su `short` (y que saque de «Fallados» lo abierto de esa referencia, 09 ·
-  R6.8), `closeFaulty`, `reopenFaulty`, `openFaulty`, `sectors.assign`, `lowStock()`, `levelsOf` y el
-  evento `stock.products-counted`. Nada nuevo.
-- **`sales` (G5):** `customerOrders.pending()` (por producto, con el cliente y lo que falta),
-  `customerOrders.arrived(trx, actor, lines)` (aparta del más viejo al más nuevo y devuelve a quién avisar,
-  con su teléfono y el texto), `customerOrders.pendingByDescription()` y
-  `customerOrders.arrivedByDescription(trx, actor, lineIds)` (R5.15); `notSold.toBuy()`,
-  `notSold.ordered(trx, productIds)` y su vuelta al deshacer el envío, y **`notSold.dismiss` y
-  `notSold.restore`** (quitar a mano de «Para comprar», R3.6); `describeHolders` para el nombre del cliente
-  de un renglón (R4.8).
-- **`audit-log` (G2):** `latest({ module, action, subject })` en la fachada, con un índice por sujeto, para
-  «Ver lo que había» ([ADR-092](../adr/ADR-092-previous-version-from-audit-log.md)).
-- **`documents` (G2):** una clase sin enlace para mandar (`linkDays` opcional): el PDF del pedido se baja,
-  no se manda por enlace (R4.4).
-- **`offline` (G7):** el comando `purchases.receive`, lo que baja (§ 7) y que el borrador de una recepción
-  sin conexión quede en la cola hasta confirmarse.
-- **`frame` (G1):** que una pestaña del menú pueda pedir solo la sesión (`need: 'session'`), como Negocio →
-  Proveedores (R1.3).
-- **A la base:** el aviso al cambiar el día del negocio ([business-overview-cash.md](business-overview-cash.md),
-  § 11), para recontar las facturas vencidas.
+- **`catalog`:** `search(text, { limit })` y `forSale` con la unidad: resuelto en [catalog-c.md](catalog-c.md), § 10.
+- **`price-lists`:** `sell`, `costsFrom`, `itemsByCode`, `suppliers.of` en lote, `byName`, el alta con solo el
+  nombre, `setTaxIdIfMissing`, `ownProductIds` y la tarjeta: resuelto en [price-lists-c.md](price-lists-c.md), § 10; el alta es
+  `suppliers.create(trx, actor, { name })`.
+- **`stock`:** lo de su § 10: resuelto en [stock.md](stock.md), § 10 y [la arquitectura](../architecture.md), «Las fachadas».
+- **`sales`:** `customerOrders.*`, `notSold.*` y `describeHolders`: resuelto en [sales.md](sales.md), § 10.
+- **`audit-log`:** `latest({ module, action, subject })`: resuelto en [audit-log.md](audit-log.md), § 14.8.
+- **`documents`:** una clase sin enlace (`linkDays` opcional): resuelto en [documents.md](documents.md), § 10.
+- **`offline`:** `purchases.receive`, lo que baja y el borrador en la cola: resuelto en [offline-b.md](offline-b.md), § 12.
+- **`frame`:** `need: 'session'` en una pestaña: resuelto en [frame.md](frame.md), § 10.
+- **A la base:** el aviso al cambiar el día: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) (`clock.onBusinessDay`).
 
 ## 14. Tareas
 
@@ -654,13 +646,11 @@ Los escenarios que piden otro capítulo se prueban con él (rules.md de 11, al f
 P12 y P13 usan `stock` y `sales` de verdad cuando están; mientras no, sus fachadas de mentira con la forma
 pedida en § 13.
 
-## Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): Su `CashSource`; «Para comprar» sin `own` (E168) y sin «Recibido sin producto» por una descripción libre (E324 de 10); escuchar `stock.products-counted`; la foto con `maxSide: 2000`; recontar las vencidas con `clock.onBusinessDay` (§ 12).
 
-1. **Lo comprado en el período, en «Cómo va el negocio»** (14 · R15.1): una compra con remito no tiene
-   importe hasta que llega su factura. Opciones:
-   a. **(Recomendada)** Lo comprado son las facturas por su fecha, menos sus notas de crédito: lo recibido
-      con remito suma cuando llega su factura.
-   b. Lo recibido en el período, por su fecha de recepción, con el importe de su factura cuando llega (lo
-      recibido sin factura, sin importe).
-2. **El modelo de la foto:** el más barato que lea bien los comprobantes reales. Hacen falta 20 fotos de
-   remitos y facturas de proveedores de la ferretería para elegirlo (P14). ¿Las puede juntar?
+## Lo que decidió Carlos
+
+1. **Lo comprado en el período** (14 · R15.1) son las facturas por su fecha, menos sus notas de crédito: lo
+   recibido con remito suma cuando llega su factura.
+2. **Las fotos de comprobantes** para elegir el modelo las junta Carlos y las pasa cuando las tenga (tarea
+   suya en el roadmap); mientras tanto, el modelo de arranque es el de `AiUseDef`.

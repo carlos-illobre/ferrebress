@@ -154,12 +154,15 @@ viaja con la aplicación y sirve sin red.
 - **El lugar dentro del diálogo** para lo del dueño (`extra`, por nombre: `sales.charge-invoice`,
   `customers.charge-allocations`), que se registra como cualquier lugar (`views/v15/slots/`).
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **Los lugares `sales.charge-invoice` y `customers.charge-allocations`** ([la arquitectura](../architecture.md), «Los lugares con nombre»).
+- **La pieza `payment-method/` del kit** recibe el motivo corto y la ayuda larga de un medio apagado (R5.7)
+  ([la arquitectura](../architecture.md), «El kit, en piezas»).
+
 ## 11. Lo que pido a otros módulos
 
-- **A la base (vista 1.5):** que `payment-method/` del kit reciba el motivo corto y la ayuda larga de un medio
-  apagado (R5.7). Si ya lo trae, nada.
-- **A Administración (06):** los recargos por medio y la lista de cuotas son ajustes de `sales` (diseño de
-  [sales](sales.md) § 10), que Cobrar recibe ya leídos: no pide nada más.
+- **A la base:** el motivo corto y la ayuda larga en `payment-method/`: resuelto en [la arquitectura](../architecture.md), «El kit, en piezas».
+- **A Administración:** nada: los recargos y las cuotas son ajustes de `sales` ([sales.md](sales.md), § 10).
 
 ## 12. Tareas
 
@@ -171,3 +174,6 @@ Cada una con sus pruebas primero, que nombran sus escenarios.
 | P2 | Módulo de la aplicación: `state.ts`, `useCharge`, `texts.ts`, `shortcuts/charge.ts`; las formas venta, seña, diferencia y cuenta | P1 | 10 · E063 a E065, E069, E071 a E075, E077, E078 (con un `MethodState` de mentira); 13 · E44, E45, E47 (la forma cuenta) |
 | P3 | Vista 1.5: Cobrar, celular y computadora, claro y oscuro, con el lugar `extra` | P2 | Capturas del diálogo en sus cuatro formas; 10 · E350 (sin atajos, «Cobrar» se toca) |
 | P4 | El espejo: lo cargado en un dispositivo se ve en el otro; cobra el que tocó | P2 | 10 · E083 (la parte del cobro), con la prueba del espejo de cualquier valor con nombre |
+
+**La tarea de lo que piden los demás diseños** (T164): Usar el motivo corto y la ayuda larga de `payment-method/` (§ 10).
+

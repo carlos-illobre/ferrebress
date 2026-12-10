@@ -117,7 +117,7 @@ probar.
    - un rechazo que reintentar no arregla (el documento del comprador, por ejemplo): `rejected`, con el motivo,
      y la anomalía enseguida (E145);
    - la fecha anterior a la que ARCA acepta: `rejected` con `date-not-accepted` y la anomalía con «Emitir con la
-     fecha de hoy» (R10.8, E300). Ver «Preguntas para Carlos», 1.
+     fecha de hoy» (R10.8, E300). Ver «Lo que decidió Carlos», 1.
 5. **Lo que queda trabado no frena a los demás:** lo `rejected` sale de la cola; lo `pending` por ARCA caída
    frena a todos, porque ninguno puede salir (el orden se conserva, R10.15).
 6. **Anular** una venta con la factura `pending` la pasa a `cancelled` (R10.9, E154); con la factura `sending`,
@@ -224,16 +224,19 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
 - **El puerto que pide:** `InvoiceIssuer` (lo llena el adaptador de ARCA): `lastAuthorized(pos, letter, kind)`,
   `find(pos, letter, kind, number)`, `issue(request)`, `test()`.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **El panel del CUIT y el certificado de ARCA** en `administration.panels`, con el paso de reautenticación
+  de `sign-in`.
+- **El documento `sales.invoice`** con el código QR ([documents.md](documents.md), § 10).
+
 ## 11. Lo que pido a otros módulos
 
-- **Al adaptador de ARCA (ADR-032):** `InvoiceIssuer` con las cuatro funciones de § 10 y la condición frente al
-  IVA del receptor en el pedido; devolver los rechazos clasificados (`unreachable`, `rejected`,
-  `date-not-accepted`) para que la regla no lea códigos de ARCA.
-- **A `documents` (G2):** que `render` pueda incluir un código QR (pdfmake lo trae) y que `canRead` reciba la
-  sesión para saber si puede ver la venta.
-- **A `administration`:** los datos del negocio (ya pedido en [sales.md](sales.md) § 11) y la reautenticación
-  para `reauth` también en una ruta que no es un ajuste (cargar el certificado).
-- **A `anomalies` (G2):** la acción de un tipo con su propio permiso (ya pedido en [sales.md](sales.md) § 11).
+- **Al adaptador de ARCA:** `InvoiceIssuer` con los rechazos clasificados: resuelto en el [ADR-032](../adr/ADR-032-arca.md) y
+  [la arquitectura](../architecture.md), «Los puertos».
+- **A `documents`:** el QR y `canRead` con la sesión: resuelto en [documents.md](documents.md), § 10.
+- **A `administration`:** los datos del negocio: resuelto en [administration.md](administration.md), § 13.8; la reautenticación en una
+  ruta que no es un ajuste: resuelto en [sign-in.md](sign-in.md), § 18.4.
+- **A `anomalies`:** la acción con su propio permiso: resuelto en [anomalies.md](anomalies.md), § 10.
 
 ## 12. Tareas
 
@@ -252,21 +255,12 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
 | F11 | Vista 1.5: la parte de la factura en Cobrar, Mandar la factura, el certificado | F10 | Capturas: E332, E347 |
 | F12 | El adaptador contra respuestas grabadas de homologación (ADR-032, T166) | F3 | La consulta del último ante un corte; los rechazos clasificados; el XML con entidades rechazado |
 
-## Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): El panel del CUIT y el certificado con el paso `reauth`, y el QR de la factura (§ 10).
 
-1. **ARCA no acepta una fecha anterior a la de la última factura del mismo tipo** (a confirmar en
-   homologación). Con eso, toda venta sin conexión que llega después de que se emitió otra factura de ese día
-   cae en «la fecha que ARCA ya no acepta» (R10.8) y pide «Emitir con la fecha de hoy» a mano: puede ser todos
-   los días. Opciones:
-   a. **(Recomendada)** Si la única traba es la fecha, emitirla sola con la fecha de hoy; la venta conserva su
-      día (en la caja y en los números) y Quién hizo qué lo dice. Desventaja: la factura dice otro día que la
-      venta.
-   b. Como dicen las reglas: queda pendiente con la anomalía y alguien toca «Emitir con la fecha de hoy».
-2. **El monto para identificar al comprador sin cargar** (06 · R16.1 no le da valor de arranque). Mientras no
-   está, no se sabe cuándo pedir el DNI. Opciones:
-   a. **(Recomendada)** No pedir el DNI y mostrar en Administración que falta, con una anomalía hasta cargarlo.
-   b. Pedir siempre el DNI hasta que se cargue.
-3. **El orden de las facturas y una caída larga de ARCA:** las reglas piden emitir en el orden en que se
-   cobró (R10.15). Si una factura queda trabada por ARCA, ninguna sale hasta que ARCA vuelva, que es lo mismo
-   que pasaría sin orden. Si una queda rechazada por sus datos, este diseño deja salir las siguientes
-   (sacarla del orden). ¿Está bien?
+## Lo que decidió Carlos
+
+1. **Una venta sin conexión que llega cuando ARCA ya no acepta su fecha** se factura sola con la fecha de hoy;
+   la venta conserva su día (en la caja y en los números) y Quién hizo qué lo dice.
+2. **Sin el monto para pedir el DNI cargado** no se pide, y Administración avisa con una anomalía hasta
+   cargarlo.
+3. **Una factura rechazada por sus datos** sale del orden y no frena las siguientes.

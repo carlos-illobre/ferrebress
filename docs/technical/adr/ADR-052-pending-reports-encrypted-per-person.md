@@ -25,7 +25,7 @@ Lo guardado ya está tapado (R4.5): el cifrado cuida el texto, las fotos y lo qu
 
 - **La clave:** `HKDF-SHA-256` de `SECRETS_KEY` (ADR-030), con el identificador de la persona como sal y
   `ferrebress:pending-reports:v1` como información: 32 bytes, distintos para cada persona y cada
-  ambiente. La arma `platform/secrets.ts` (`personKey(userId, purpose)`), que también la arma con
+  ambiente. La arma `platform/secrets.ts` (`derive(purpose, userId)`, ADR-033), que también la arma con
   `SECRETS_KEY_OLD` mientras exista.
 - **Cómo llega:** `/api/start` con persona y las respuestas de entrar la suman como `pendingKey` (y
   `pendingKeyOld` mientras haya una clave vieja), en base64, con `Cache-Control: no-store`, como el resto
@@ -49,4 +49,4 @@ Lo guardado ya está tapado (R4.5): el cifrado cuida el texto, las fotos y lo qu
   se pudo recuperar»).
 - Sin sesión y con la pestaña cerrada, los avisos sin mandar quedan en el dispositivo sin que nadie los
   pueda leer hasta que entre su autor.
-- `platform/secrets.ts` suma `personKey`; es de la base (ADR-030) y se pide en el diseño de `tickets`.
+- La clave sale de `platform/secrets.ts`, `derive("tickets.pending", userId)` (ADR-033): la base no suma otra función.

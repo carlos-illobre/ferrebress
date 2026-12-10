@@ -337,24 +337,22 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
 - **Los ajustes** `tickets.photos` y `tickets.keepDays`.
 - **El grupo «Mejoras y errores»** de Quién hizo qué.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **La clave de lo guardado** es `secrets.derive('tickets.pending', userId)` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md), [ADR-052](../adr/ADR-052-pending-reports-encrypted-per-person.md)).
+- **Alt + Mayús + A** vale con el `need` de «Avisar» (`'session'`).
+
 ## 11. Lo que pido a otros módulos
 
-- **A `users` (G1):** el permiso `tickets.handle` en el grupo «Mejoras y errores», sumado al
-  Administrador (R1.3); y que «Salir» le avise a la aplicación antes de borrar la sesión, para borrar la
-  clave de la pestaña (ADR-052).
-- **A `sign-in` (G1):** `pendingKey` (y `pendingKeyOld`) en `/api/start` con persona y en las respuestas de
-  entrar (ADR-052).
-- **A la base:** `personKey(userId, purpose)` en `platform/secrets.ts` (ADR-052).
-- **A `frame` (G1):** «Avisar» en el menú de la persona; Mejoras y errores en Más con su número; la luz de
-  conexión cuenta los avisos sin mandar; «Algo salió mal» llama a `tickets` (§ 10) y deja de guardar
-  `crash-report`.
-- **A `offline` (G7):** el comando `tickets.send` en la cola de quien tiene «Trabajar sin conexión», con las
-  imágenes; y que `sendPending()` mande también `tickets-outbox`.
-- **A `device-link` (G1):** pedir la foto al celular desde la hoja de «Avisar» (`platform/photo-request/`),
-  como el catálogo.
-- **A cada módulo de la aplicación:** marcar `data-private` lo que pide un permiso de ver y los datos de las
-  personas de afuera, con su prueba de captura (ADR-051).
-- **Preguntas para Carlos:** unir un aviso que ya tiene otros unidos (§ 3).
+- **A `users`:** `tickets.handle` y «Salir» que avisa antes: resuelto en [users.md](users.md), § 25.9.
+- **A `sign-in`:** `pendingKey` en `/api/start` y al entrar: resuelto en [sign-in.md](sign-in.md), § 18.4.
+- **A la base:** la clave por persona: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) como `secrets.derive('tickets.pending',
+  userId)`.
+- **A `frame`:** «Avisar», Mejoras y errores en Más, la luz y «Algo salió mal»: resuelto en [frame.md](frame.md), § 10.
+- **A `offline`:** `tickets.send` y `sendPending()`: resuelto en [offline-b.md](offline-b.md), § 12.
+- **A `device-link`:** la foto desde «Avisar»: resuelto en [device-link.md](device-link.md), § 23.7.
+- **A cada módulo de la aplicación:** `data-private` con su prueba de captura: resuelto en la tarea de cada
+  uno (ADR-051).
+- **Unir un aviso que ya tiene otros unidos:** lo decidió Carlos: no se puede (`409 has-merged`, § 3).
 
 ## 12. Tareas
 
@@ -370,7 +368,7 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
    E66 (estados, reabrir, mensajes, unir, separar, dos a la vez, nada se cambia), E57 (el archivo y «En el
    plan»), E59, E60 (la limpieza y volver a contar), E61 (el ajuste), E62 a E64 (Quién hizo qué), E69, E70
    (los números). Depende de 1.
-3. **Lo guardado sin mandar:** `personKey`, `pendingKey` en la entrada, `outbox.ts` cifrado, el envío con
+3. **Lo guardado sin mandar:** `secrets.derive` (ADR-033), `pendingKey` en la entrada, `outbox.ts` cifrado, el envío con
    `sendPending()` y el comando de `offline`. Pruebas: E28 a E31, E65, E67 (sin la clave no se lee; otra
    persona no lo ve), E32, E33 (el error de la entrada). Depende de 2 y de lo pedido a G1 y G7.
 4. **La aplicación y la vista 1.5:** Mis avisos, un aviso, Todos, Errores sin aviso, «Avisar» y «Nuevo
@@ -383,3 +381,6 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
 6. **E74 y E75** como sacar y dar `tickets.handle`. Depende de 4.
 7. **La documentación:** `mobile-data.md` (lo guardado sin mandar), la arquitectura donde nombra `tickets`,
    el manual cuando Carlos lo pida. Depende de 3.
+
+**La tarea de lo que piden los demás diseños** (T164): La clave con `secrets.derive('tickets.pending', userId)` (§ 10).
+

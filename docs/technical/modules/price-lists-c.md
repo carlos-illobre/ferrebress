@@ -363,19 +363,33 @@ La lógica en `src/app/modules/price-lists/` y `catalog/`, la vista en `src/app/
   06 · R14.3), que cambia `settings.change`.
 - **Las anomalías** de § 5 y la tarjeta de proveedores en `catalog.product-sheet`.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **Los proveedores en la fachada:** `suppliers.namesOf(ids)` con el teléfono, `suppliers.of(productIds)` en
+  lote (el proveedor en uso y los demás con su costo y sus datos de contacto), `byTaxId`, `byName`,
+  `create(trx, actor, { name })` (el alta con solo el nombre: junta el `quickCreate` de `purchases`),
+  `setTaxIdIfMissing`, `sell`, `costsFrom`, `itemsByCode`, `ownProductIds`, `productIdsOf(supplierId)` y el
+  proveedor en uso de `costSourceOf` ([la arquitectura](../architecture.md), «Las fachadas»).
+- **Lleno `SupplierItems.of(productIds)`** del catálogo; escucho `catalog.products-merged` y
+  `catalog.product-split`; publico `products.preferred-chosen` en el grupo «Catálogo»; llamo a
+  `duplicates.findFor` y a `linkSuppliers`; pongo la tarjeta de proveedores en `catalog.product-sheet`.
+- **Mis dos tipos de anomalía** (`price-lists.unreadable`, `price-lists.skipped-rows`) en el registro, con el
+  detalle de las filas salteadas en su tarjeta de `anomalies.action`.
+- **La cotización** es un panel en `administration.panels`, con su vista previa y «Cambiar N precios», y
+  `SettingConfirmations` para el redondeo y la cotización.
+- **Mis usos de la IA** (`price-lists.readers`, `price-lists.chat`) con su modelo y su `maxTokens`, y el
+  ajuste de los intentos en el grupo `ai` ([ai.md](ai.md), § 10).
+- **El cambio de día** es `clock.onBusinessDay` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md), [ADR-065](../adr/ADR-065-business-day-pass.md)).
+
 ## 11. Lo que pido a otros módulos
 
-- **A `catalog` (este grupo):** `kind`, `own`, `offer_ends_on`, `regular_sale_cents`, los combos y que
-  `setCosts` acepte la fecha de fin de la oferta, el costo sin oferta y la causa (ADR-061).
-- **A `administration` (G2):** una fila propia para la cotización entre los ajustes de precios, con su
-  vista previa y «Cambiar N precios» (como el redondeo), que no es un `SettingDef` de valor simple: un
-  lugar con nombre o una fila que un módulo dibuja.
-- **A la plataforma (base):** `platform.dayChanged(handler)` si otro módulo lo necesita también (ADR-065).
-- **A `offline` y `mobile-data.md` (G7):** que la copia traiga `offerEndsOn` y `regularSaleCents` y el
-  dispositivo muestre el precio normal pasada la fecha (E143).
-- **A `purchases` (G6):** no sugerir en «Para comprar» un producto `own` (E168), con `suppliers.of`.
-- **A `sales` (G5):** el combo como un renglón con sus componentes (E095, E096), los servicios sin stock
-  ni redondeo (E101) y todo en pesos (E109): se prueban allá con los datos de acá.
+- **A `catalog`:** `kind`, `own`, la oferta, los combos y `setCosts`: resuelto en [catalog-c.md](catalog-c.md), § 10.
+- **A `administration`:** la fila de la cotización: resuelto en [administration.md](administration.md), § 13.8
+  (`administration.panels`).
+- **A la plataforma:** `platform.dayChanged`: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) como `clock.onBusinessDay`, que
+  usan también la caja, `purchases`, `sales` y `stock-counts`.
+- **A `offline` y `mobile-data.md`:** `offerEndsOn` y `regularSaleCents`: resuelto en [offline-b.md](offline-b.md), § 12.
+- **A `purchases`:** no sugerir un producto `own`: resuelto en [purchases.md](purchases.md), § 12.
+- **A `sales`:** el combo, los servicios y los pesos, probados allá: resuelto en [sales.md](sales.md), § 10.
 
 ## 12. Escenarios y pruebas
 
@@ -421,14 +435,14 @@ Sin pruebas de punta a punta nuevas.
 11. La aplicación: ofertas, la lista propia, la cotización, la tarjeta de proveedores y el combo, en la 1.5.
     Depende de 6 a 10.
 
-## 15. Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): Las funciones de proveedores de § 10 (con `create(trx, actor, { name })`), `SupplierItems.of`, los tipos de anomalía con su tarjeta, el panel de la cotización y los usos de la IA (§ 10). Pruebas: E32 y R2.5 de 03 con `sell` e `itemsByCode`.
 
-1. **El IVA de un combo con componentes de distinto IVA** (una canilla al 21 % y un flexible al 10,5 %).
-   **a.** Cada parte del precio lleva el IVA de su componente, prorrateado (recomendada: la factura queda
-   bien). **b.** Un solo IVA para el combo, el que se elija al armarlo.
-2. **Quién ve los combos, los servicios y los productos propios sin «Productos propios y combos»:**
-   08 · R17.6 dice que no ve la lista propia; 10 · R20.4, que no los ve en ningún lado; 08 · R14.6, que la
-   lista propia la ve cualquiera con sesión. **a.** No los ve en ningún lado, como 10 · R20.4 (recomendada).
-   **b.** Los ve en la búsqueda y la venta; solo no ve la lista propia ni arma combos.
-3. **«Cotización sin actualizar» a los 7 días:** E108 la abre al pasar 7 días y E156 a los 8. **a.** Al
-   cumplir los días del ajuste (recomendada; E156 queda cubierto). **b.** Al pasarlos.
+## 15. Lo que decidió Carlos
+
+1. **El IVA de un combo** con componentes de distinto IVA: cada parte del precio lleva el IVA de su
+   componente, prorrateado.
+2. **Sin «Productos propios y combos»** no se ven los combos, los servicios ni los productos propios en
+   ningún lado (10 · R20.4); se corrige 08 · R14.6.
+3. **«Cotización sin actualizar»** se abre al cumplir los días del ajuste. La anomalía de 10 · E108 y de 08 ·
+   E156 es de 7 días en los dos.
+4. **Los combos** piden `catalog.products` y «Productos propios y combos», los dos.

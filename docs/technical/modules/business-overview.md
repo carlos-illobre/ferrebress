@@ -309,28 +309,25 @@ armado de las fachadas («Escala»): se decide en 3b.
   - **Menú:** las seis pestañas de Negocio (§ 7).
   - **Planillas:** con `documents.sheet`, una por tabla.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **La valuación** lee `stock.quantities()` ([stock.md](stock.md), § 10).
+- **Sus funciones para una IA conectada** ([mcp.md](mcp.md), § 4.4), con su esquema de salida sin datos
+  privados.
+- **La caja** está en [business-overview-cash.md](business-overview-cash.md), § 10.
+
 ## 11. Lo que pido a otros módulos
 
-- **`sales` (G5):**
-  - `report(ranges, parts)`: por cada rango, el total, la cantidad, lo devuelto (importe y cantidad), los
-    repartos (medio con cuotas, persona, día de la semana, hora, día del período o mes), lo vendido sin IVA,
-    el costo guardado de lo vendido y lo vendido sin costo; con las reglas de qué cuenta de 14 · R10.3,
-    R11.2, R12.1 y R12.2. Una consulta para todos los rangos;
-  - `ranking(range, { order, productIds?, after, limit })`, con ítems libres y servicios por descripción;
-  - `lastSoldAt(productIds)` (la arquitectura nombra `unitsSold(ids, desde)`, que no da la fecha);
-  - `invoicesForAccountant(month)` con las pendientes y rechazadas aparte;
-  - **E122:** que «Ventas del día» no arme la ganancia del día sin `business-overview.profit` (R9.11), con su
-    prueba.
-- **`customers` (G5):** `debtSummary()` con el total, lo atrasado sin los dados de baja y el saldo a favor
-  (R15.2, E150).
-- **`purchases` (este grupo):** `report(ranges)` y `vatForAccountant(month)` ([purchases.md](purchases.md), § 12).
-- **`stock` (G4):** `quantities()` ([stock.md](stock.md), § 10).
-- **`catalog` (G3):** `describe(ids)` (el costo de la lista vigente sin IVA, la marca y la descripción) e
-  `idsByBrand(brand)`, en la fachada; hoy la arquitectura nombra `costOf` y `namesOf`, de a uno.
-- **`price-lists` (G3):** `suppliers.of(ids)` en lote (el mismo pedido de Compras) y
-  `productIdsOf(supplierId)`, los productos con ese proveedor en uso.
-- **`frame` (G1):** que el permiso `full` se pueda nombrar en el `need` de una pestaña (ya se puede: es un
-  permiso); y la pieza de espera con avance para lo que tarda (Zócalo 00 · R7.3).
+- **`sales`:** `report`, `ranking`, `lastSoldAt`, `invoicesForAccountant` y E122: resuelto en [sales.md](sales.md), § 10.
+- **`customers`:** `debtSummary()`: resuelto en [customers.md](customers.md), § 10.
+- **`purchases`:** `report(ranges)` y `vatForAccountant(month)`: resuelto en [purchases.md](purchases.md), § 12
+  y [la arquitectura](../architecture.md), «Las fachadas».
+- **`stock`:** `quantities()`: resuelto en [stock.md](stock.md), § 10 y [la arquitectura](../architecture.md), «Las fachadas».
+- **`catalog`:** `describe(ids)` e `idsByBrand(brand)`: resuelto en [catalog-c.md](catalog-c.md), § 10, con `namesOf` y
+  `costOf` en lote en lugar de `describe`.
+- **`price-lists`:** `suppliers.of(ids)` en lote y `productIdsOf(supplierId)`: resuelto en
+  [price-lists-c.md](price-lists-c.md), § 10.
+- **`frame`:** `full` en el `need` de una pestaña (ya se puede) y la pieza de espera con avance: resuelto en
+  [frame.md](frame.md), § 10.
 
 ## 12. Tareas
 
@@ -349,14 +346,10 @@ armado de las fachadas («Escala»): se decide en 3b.
 | N11 | Aplicación: modelos, textos, atajos, menú, sin conexión | N5 a N9 | E71 a E73, E133, E156 |
 | N12 | Vista 1.5, en el celular y en la computadora, claro y oscuro | N11 | Capturas: E80, E140, E134, E136, E149, E133; la captura de un aviso tapa Resumen (frame · E123) |
 
-## Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): La valuación con `stock.quantities()` y sus funciones para una IA conectada (§ 10).
 
-1. **La pestaña Compras con solo «Ver la deuda con proveedores»:** R9.3, R9.10 y E123 la muestran con ese
-   permiso solo; R18.3 dice que Compras es una de las pestañas que suma «Cómo va el negocio completo».
-   a. **(Recomendada)** Compras pide los dos (R18.3); quien tiene solo la deuda la ve en Negocio →
-      Proveedores (11), que tiene lo mismo por proveedor. E123 cambia: ve Proveedores y no Compras.
-   b. Compras con «Ver la deuda con proveedores» solo, también sin «completo»; R18.3 deja de nombrarla.
-2. **El rango más largo:** las reglas no lo limitan. Este diseño pone 3 años, para que un pedido no lea
-   toda la historia de una vez.
-   a. **(Recomendada)** Hasta 3 años.
-   b. Sin límite, con el avance a la vista aunque tarde.
+## Lo que decidió Carlos
+
+1. **La pestaña Compras** pide «Ver la deuda con proveedores» y «Cómo va el negocio completo» (R18.3); quien
+   tiene solo la deuda la ve en Negocio → Proveedores. Se corrigen R9.3, R9.10 y E123.
+2. **El rango más largo** es de 3 años.

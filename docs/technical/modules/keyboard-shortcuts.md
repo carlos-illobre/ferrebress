@@ -250,17 +250,22 @@ con el permiso, en la computadora, haya o no «Configuración completa» (R5.1).
 - **Lo que registra en los genéricos:** su permiso; su campo `k` de la cabecera; su sección de
   Configuración; nada en Quién hizo qué, Administración ni anomalías.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **`defineShortcuts`** con `name` en cada comando y la «Parte · Pantalla» armada con `MenuTab.screens`.
+- **La letra `k`** está en la lista de la cabecera ([ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
+- **Las flechas de una pantalla:** un contexto puede declarar `arrows: 'screen'`, y entonces las flechas y
+  Alt + ↑ ↓ van a la pantalla (el editor de `processes`), no a la lista.
+- **Alt + Mayús + A** vale con el `need` de «Avisar» de `tickets` (`'session'`).
+- **`defaultKeys()` sin sesión y `keysInText`** (§ 7.4), para el manual.
+
 ## 11. Lo que pido a otros módulos
 
-- **A la base (3d):** que `defineShortcuts` sume `name` a cada comando y que cada `MenuTab` diga qué
-  pantallas tiene (`screens`), para armar «Parte · Pantalla»; que la letra `k` quede reservada en la
-  lista de la cabecera.
-- **A cada módulo con pantallas** (G1 a G7): su `shortcuts/keys.ts` con los atajos de arranque de su
-  capítulo (como mucho 8 letras con Alt por pantalla), y en sus ayudas las teclas con `[[…]]`, nunca
-  escritas.
-- **A `tickets` (G2):** el permiso con el que vale Alt + Mayús + A.
-- **A `documents` (G2):** imprimir una lista de filas en claro (el mapa).
-- **A `offline` (G7), en `mobile-data.md`:** nada; los atajos no se usan en el celular.
+- **A la base:** `name`, `screens` y la letra `k`: resuelto en [la arquitectura](../architecture.md), «Los registros» y el [ADR-033](../adr/ADR-033-shared-platform-pieces.md).
+- **A cada módulo con pantallas:** su `shortcuts/keys.ts` y las teclas con `[[…]]`: resuelto en la tarea de
+  pantallas de cada uno ([assembly.md](assembly.md), § 3).
+- **A `tickets`:** el permiso de Alt + Mayús + A: resuelto en [tickets.md](tickets.md), § 10 (`'session'`).
+- **A `documents`:** imprimir una lista de filas: resuelto en [documents.md](documents.md), § 10 (`documents.sheet`).
+- **A `offline`:** nada: confirmado en [offline-b.md](offline-b.md), § 12.
 
 ## 12. Tareas
 
@@ -286,3 +291,6 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
    la usa manual.md (tarea de la 1.5).
 10. **La prueba de punta a punta** de cambiar un atajo en una computadora y usarlo en otra (E39): se le
     justifica a Carlos antes de escribirla (CLAUDE.md).
+
+**La tarea de lo que piden los demás diseños** (T164): `name` en `defineShortcuts`, «Parte · Pantalla» con `screens`, `arrows: 'screen'` y Alt + Mayús + A con `'session'` (§ 10).
+

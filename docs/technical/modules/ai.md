@@ -84,12 +84,12 @@ Sin fila, no hay clave (R2.9). Quitarla borra la fila (R1.2): nada de ella queda
 |---|---|---|---|
 | `ai.enabled` | El interruptor general | `true` | Booleano (R1.7) |
 | `ai.cap` | El tope del mes, en dólares | 20 | Entero de 1 a 500 (R1.4, E124) |
-| `ai.person-day-cap` | El tope por persona y por día, en dólares | 2 | Entero de 1 a 100 (06 · R13.4); lo cambia quien tiene `ai.use` (`change: 'ai.use'`), no `settings.change` |
+| `ai.person-day-cap` | El tope por persona y por día, en dólares | 2 | Entero de 1 a 100 (06 · R13.4); lo cambia quien tiene `settings.change`, como los demás (06 · R13.4) |
 | `ai.use.<id>.enabled` | El interruptor de cada uso | `true` | Booleano |
 | `ai.use.<id>.model` | El modelo de cada uso | El `model` de su `AiUseDef` | Uno de la lista del adaptador (R1.3) |
 
 Los declara `src/shared/contracts/settings/ai.ts` a partir del registro de los usos, con `see: 'ai.use'`,
-`change: 'settings.change'` (salvo el tope por persona, que dice 06 · R13.4 que fija quien tiene «IA») y `edition: 'simple'`: la pantalla IA llega con el permiso de la IA aunque no
+`change: 'settings.change'` y `edition: 'simple'`: la pantalla IA llega con el permiso de la IA aunque no
 esté «Administración completa» (Zócalo 06 · R23.5). El de los intentos para corregir un lector (06 ·
 R13.5, 1 a 10, 3) lo declara `price-lists` en el grupo `ai`, y la pantalla IA lo muestra en «Tope y
 intentos».
@@ -222,7 +222,7 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
   - `model.ts` y `api.ts`: lo que trae `GET /api/ai` y las rutas de la clave; los cambios de ajustes, por
     la `api.ts` de `administration`.
   - `rules.ts`: qué se puede tocar (los interruptores, los modelos y el tope del mes con
-    `settings.change`; el tope por persona con `ai.use`; la clave con `ai.key`); con el general apagado, los de cada uso se ven como están y no se tocan (R1.8,
+    `settings.change`, también el tope por persona; la clave con `ai.key`); con el general apagado, los de cada uso se ven como están y no se tocan (R1.8,
     E84); el estado de cada renglón («Anda», «Apagada», «Falta la clave», «Tope alcanzado»); el aviso al
     80 % (E121); la forma de US$ con dos decimales.
   - `texts.ts`, `state.ts`, `useAiSettings.ts` y `shortcuts/ai.ts` (Alt + U el general; ↑ ↓ los renglones;
@@ -246,7 +246,7 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
 - **Qué datos toca:** la clave de la cuenta de Claude del negocio, que gasta plata; lo gastado; y, en cada
   pedido, lo que manda cada uso, que arma su módulo con lo justo (ADR-031).
 - **Quién puede:** ver la pantalla, `ai.use`; cambiar interruptores, modelos y el tope del mes,
-  `settings.change`; el tope por persona y por día, `ai.use` (06 · R13.4);
+  `settings.change`, también el tope por persona y por día (06 · R13.4);
   la clave, `ai.key`, que es del Superadministrador y no se suma al Administrador (Zócalo 10 · R2.4,
   E119, que prueba `users`), más la confirmación reciente para cargarla, cambiarla o quitarla (ADR-030).
 - **La clave:** cifrada en la base (ADR-030), abierta solo dentro de `send` y `test`, nunca en la memoria
@@ -287,27 +287,30 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
   nunca las abre (R1.10, E85), porque `off` corta antes del pedido.
 - **Los textos** de cada `why`, para que todos los lugares digan lo mismo.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **`ai.run`** devuelve `no-credit` y `unavailable` aparte de `failed` (08 · R10.12), recibe `signal:
+  AbortSignal` (R10.15), acepta imágenes en el pedido (`{ image: ImageRef }`, la foto de buscar) y
+  `output: { schema }` para contestar un JSON con ese esquema, con varios pares en un pedido.
+- **El cambio del modelo de un uso** se anota con el anterior y el nuevo (E126).
+- **El tope por persona y por día** (06 · R13.4), reservado en la misma transacción que el del mes, y los
+  usos declarados como `AiUseDef` en `src/shared/contracts/ai-uses/<module>.ts` ([ADR-050](../adr/ADR-050-ai-settings-and-uses.md)); quedó también
+  en el [ADR-031](../adr/ADR-031-ai-module.md).
+- **Los intentos para corregir un lector** (06 · R13.5) son un ajuste de `price-lists` en el grupo `ai`: se
+  ven en la pantalla IA, porque la regla es de la IA en Administración.
+
 ## 11. Lo que pido a otros módulos
 
-- **A la base (3d):** corregir en el ADR-031 la consecuencia «No hay un tope por persona», que 06 ·
-  R13.4 cambió: hay un tope por persona y por día, reservado en la misma transacción que el del mes
-  (§ 3).
-- **A la base (3d):** corregir el ADR-031 y la tabla «Los registros» con el ADR-050: los usos se declaran
-  en `src/shared/contracts/ai-uses/<module>.ts` (`AiUseDef { id, name, group, withoutAi, need, model,
-  maxTokens }`, con `group`, el grupo de Quién hizo qué del uso) y los ajustes de la IA son `SettingDef`
-  guardados por `administration`.
-- **A la base:** `platform/secrets.ts` (ADR-030) con `seal`, `open` y `last4`, y el aviso de cambio de día
-  del negocio que ya piden los números del menú, con el mes.
-- **A `administration`:** el evento `administration.setting-changed { key, before, after }` después de
-  confirmar; que la pantalla general no liste el grupo `ai` (lo muestra la pantalla IA); que `GET /api/ai`
-  pueda leer los ajustes con su versión de la fachada.
-- **A `users` (G1):** `ai.key` como permiso del Superadministrador que no se suma al Administrador, y E119.
-- **A `price-lists` (G3):** el ajuste de los intentos para corregir un lector en el grupo `ai`; sus dos usos
-  (`price-lists.readers`, `price-lists.chat`) con su modelo y su `maxTokens` probados con listas reales.
-- **A `catalog` (G3) y `purchases` (G6):** sus usos (`catalog.duplicates`, `catalog.photo-search`,
-  `purchases.voucher-photo`) con su modelo y su `maxTokens` probados con datos reales, y lo que manda cada
-  uno sin datos personales que no hagan falta (ADR-031).
-- **Al diseño de operación:** `api.anthropic.com` en «Qué necesita internet».
+- **El tope por persona y los usos con `AiUseDef`:** resuelto en el [ADR-031](../adr/ADR-031-ai-module.md) y [la arquitectura](../architecture.md), «Los registros».
+- **`platform/secrets.ts` y el aviso de cambio de día:** resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md)
+  (`seal`, `open`, `last4`, `derive`; `clock.onBusinessDay` con el mes).
+- **A `administration`:** `setting-changed`, el grupo `ai` fuera de la pantalla general y la lectura con
+  versión: resuelto en [administration.md](administration.md), § 13.8.
+- **A `users`:** `ai.key` y E119: resuelto en [users.md](users.md), § 25.9.
+- **A `price-lists`:** los intentos en el grupo `ai` y sus dos usos: resuelto en [price-lists-c.md](price-lists-c.md), § 10.
+- **A `catalog` y `purchases`:** sus usos probados con datos reales: resuelto en [catalog-c.md](catalog-c.md), § 10; los de
+  `purchases`, en su tarea de la IA ([purchases.md](purchases.md), § 14).
+- **Al diseño de operación:** `api.anthropic.com` en «Qué necesita internet»: es un capítulo, lo escribe la
+  coordinación (no lo toca la 3d).
 
 ## 12. Tareas
 
@@ -338,3 +341,6 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
    la computadora y el celular, claro y oscuro; del marco, E104 y E105. Depende de 3 y del kit 1.5 (G1).
 5. **La documentación:** la lista de lo que necesita internet, la variable de entorno del adaptador si hace
    falta y el manual de la pantalla IA cuando Carlos lo pida. Depende de 3.
+
+**La tarea de lo que piden los demás diseños** (T164): `ai.run` con `no-credit`, `unavailable`, `signal`, imágenes y `output.schema`; el tope por persona y por día; el cambio de modelo anotado (§ 10). Pruebas: E126 y las de 06 · R13.4.
+

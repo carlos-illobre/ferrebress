@@ -129,7 +129,7 @@ escaneando, R4.4); lo demás, 60.
   de `stock`.
 - **El PDF del sector** (R4.7, E30) es un documento: `documents.register('stock-counts.sector-sheet',
   …)`, que se pide en `GET /api/documents/stock-counts.sector-sheet/<sectorId>` con `need: SEE`, sin
-  enlace para mandar (`linkDays: 0`). `render` arma el nombre del sector, la fecha y, por producto, el
+  enlace para mandar (sin `linkDays`: solo se baja, [documents.md](documents.md), § 10). `render` arma el nombre del sector, la fecha y, por producto, el
   código, la descripción, la unidad y el lugar para la cantidad, sin ninguna cantidad esperada.
 
 ### El conteo
@@ -219,7 +219,7 @@ abierta.
 | Evento | Qué hace |
 |---|---|
 | `catalog.products-merged { keptId, mergedIds }` | Los renglones de los unidos en un conteo abierto pasan al que queda (si estaba en el mismo, se suman contado y esperado); `counted_products` del que queda se borra si el unido quedó «sin contar», para que vaya primero (R7.4, E67) |
-| `catalog.unit-changed { productId, factor }` | Su renglón en un conteo abierto pasa a la unidad nueva con `factor`, sin esperado (quedó «sin contar»); se borra su `counted_products` (R7.4) |
+| `catalog.unit-changed { productId, from, to }` | Su renglón en un conteo abierto conserva lo contado, sin convertir, marcada «en la unidad anterior» para que alguien la corrija (09 · R9.1, E119), sin esperado (quedó «sin contar»); se borra su `counted_products` (R7.4) |
 
 **A Quién hizo qué,** grupo «Depósito» (`src/shared/audit-log/stock-counts.ts`); sin importes, sin
 `shownWith`:
@@ -359,35 +359,29 @@ modelo de las pantallas del conteo expone el stock de un producto (R4.2): la bú
   - el grupo «Depósito» de Quién hizo qué (con `stock`);
   - la pestaña Conteos de Depósito.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **Las rutas de los sectores** (crear, renombrar, ordenar, borrar) son de `stock-counts`, sobre
+  `stock.sectors.*` ([la arquitectura](../architecture.md), «El orden y los dueños de los datos»).
+- **«Conteo abierto hace mucho» y las letras del día** corren con `clock.onBusinessDay` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md)); las
+  letras viven en memoria ([la arquitectura](../architecture.md), «Escala», [ADR-074](../adr/ADR-074-abc-classes-computed.md)).
+- **Sus comandos sin conexión** con el resultado `ask` ([offline-b.md](offline-b.md), § 7.2).
+
 ## 11. Lo que pido a otros módulos
 
-**A `stock` ([su diseño](stock.md)):** `countSnapshot`, `levelAt`, `setCounted`, `largeChange`,
-`sectors.*`, `countables` y el «Deshacer» de los sectores, como dice su § 10.
-
-**A `sales` (G5):** `unitsSold(ids, since)` para todos los productos en **una** consulta agrupada
-(las letras, ADR-074).
-
-**A `catalog` (G3):** `costOf(ids)` (las letras y las diferencias en pesos); `useProductSearch` con una
-opción para no mostrar el stock y para dejar afuera servicios y combos (R3.5, R4.2); `namesOf(ids)`
-con la unidad, para los renglones; los eventos de unir y cambiar la unidad, como en la base.
-
-**A `anomalies` (G2):** los tipos con `see` y `counts`, como la base; nada más.
-
-**A `documents` (G2):** una clase sin enlace para mandar (`linkDays: 0`), solo para bajar.
-
-**A `administration` o la plataforma (G2 y la 3d):** **un aviso al cambiar el día del negocio**
-(`onNewBusinessDay`), que la arquitectura ya supone («Los números del menú») y el código no tiene:
-abre «Conteo abierto hace mucho» sin que nadie abra Conteos, y vence las letras del día.
-
-**A `offline` (G7):** el comando `stock-counts.count-line`; un resultado que **deja el comando en el
-dispositivo esperando que la persona elija** (`ask`, con lo que hay del otro lado), para «Sumar» o
-«Reemplazar» y «Pasarlo acá» (R8.4); el aviso de lo perdido con el sector y la cantidad de renglones
-(R8.5; 15 · R10.4); bajar el conteo abierto (15 · R6.1).
-
-**A `frame` (G1):** la pestaña Conteos con `need: SEE`.
-
-**A la base (3d):** «Escala» suma las letras en memoria (ADR-074); la tabla de dueños dice «las clases
-de productos»: no se guardan, se calculan.
+- **A `stock`:** `countSnapshot`, `levelAt`, `setCounted`, `largeChange`, `sectors.*`, `countables` y el
+  «Deshacer»: resuelto en [stock.md](stock.md), § 10 y [la arquitectura](../architecture.md), «Las fachadas».
+- **A `sales`:** `unitsSold(ids, since)` en una consulta agrupada: resuelto en [sales.md](sales.md), § 10.
+- **A `catalog`:** `costOf(ids)`, las opciones de `useProductSearch`, `namesOf` con la unidad y los eventos:
+  resuelto en [catalog-c.md](catalog-c.md), § 10. El cambio de unidad no lleva factor: el stock queda «sin contar» (09 · R9.1);
+  su renglón en un conteo abierto conserva lo contado, marcado «en la unidad anterior» ([catalog.md](catalog.md), § 14).
+- **A `anomalies`:** los tipos con `see` y `counts`: resuelto en [la arquitectura](../architecture.md), «Los registros».
+- **A `documents`:** una clase sin enlace: resuelto en [documents.md](documents.md), § 10 (sin `linkDays`).
+- **A la plataforma:** `onNewBusinessDay`: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) como `clock.onBusinessDay`.
+- **A `offline`:** `stock-counts.count-line`, `ask`, el aviso de lo perdido y bajar el conteo: resuelto en
+  [offline-b.md](offline-b.md), § 12.
+- **A `frame`:** la pestaña Conteos con `need: SEE`: resuelto en [la arquitectura](../architecture.md), «Los registros» (`MenuTab`).
+- **A la base:** las letras en memoria y las clases calculadas: resuelto en [la arquitectura](../architecture.md), «Escala», [ADR-074](../adr/ADR-074-abc-classes-computed.md) y
+  [la arquitectura](../architecture.md), «El orden y los dueños de los datos».
 
 ## 12. Tareas
 
@@ -433,26 +427,16 @@ En orden, con su dependencia; cada una, primero sus pruebas.
 | E93 | 12 |
 | E92 | Fuera de esta etapa (la tienda, 18): no se cubre |
 
-## Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): Las rutas de los sectores sobre `stock.sectors.*`, «Conteo abierto hace mucho» con `clock.onBusinessDay` y el comando con `ask` (§ 10).
 
-1. **Los sectores antes de Conteos.** Stock (E2) trae los sectores, pero crearlos es de la pantalla de
-   sectores de Conteos (16), que se entrega casi al final; mientras tanto, nadie puede crear uno y
-   todo queda «Sin sector» (también al recibir, E9).
-   a. E2 trae también las pantallas de los sectores (16, pantallas 2 y 3, sin contar), con «Contar
-      stock» (recomendada).
-   b. Los sectores esperan a Conteos.
-2. **Un «Hay N» sobre un producto ya contado en un conteo abierto.** 16 · R5.3 dice que lo vendido o
-   recibido después de contar se aplica encima; un ajuste a mano no lo dice. Con 18 en stock, contados
-   20, después «Hay 20»: al cerrar, encima del «Hay N» quedan 22.
-   a. El «Hay N» gana: ese renglón ya no cambia el stock al cerrar (sigue en el historial)
-      (recomendada).
-   b. El conteo gana: al cerrar queda lo contado más lo vendido y recibido después, sin el «Hay N».
-   c. Se aplica encima, como una venta (22).
-3. **Lo que se vende después de contar y deja la cuenta debajo de 0.** Contados 0 con 5 en el sistema,
-   después se venden 3 (el sistema tenía): al cerrar, 2 − 5 da −3.
-   a. Queda en 0 y los 3 van a «no inventariado», como una venta sin stock (09 · R4.2)
-      (recomendada).
-   b. Queda en 0, sin anomalía.
+## Lo que decidió Carlos
+
+1. **Los sectores llegan con Stock** (entrega 2), con sus pantallas (16, pantallas 2 y 3, sin contar), antes
+   que los conteos.
+2. **Un «Hay N» sobre un producto ya contado en un conteo abierto:** gana el «Hay N»; ese renglón ya no cambia
+   el stock al cerrar (sigue en el historial).
+3. **Lo vendido después de contar que deja la cuenta debajo de 0** queda en 0, y lo que falta va a «no
+   inventariado», como una venta sin stock (09 · R4.2).
 
 ## Lo que no cierra entre reglas
 

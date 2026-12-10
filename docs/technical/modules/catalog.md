@@ -388,8 +388,8 @@ etapa c ([catalog-c.md](catalog-c.md)) y las listas ([price-lists-c.md](price-li
 ### Los eventos, los puertos y los lugares
 
 - **Publica** `catalog.products-merged`, `catalog.product-split` (con `supplierId`) y `catalog.unit-changed
-  { productId, from, to, factor }` al cambiar la unidad (arquitectura, «Los eventos»), con su «Deshacer»
-  como el mismo evento al revés. La pregunta de § 14.
+  { productId, from, to }` al cambiar la unidad (arquitectura, «Los eventos»), sin factor: nada se convierte
+  (§ 14). Su «Deshacer» es el mismo evento al revés.
 - **Pide** `StockReader.levelsOf(ids)` (lo llena `stock`) y `SupplierItems.of(ids)` (lo llena
   `price-lists`), con su valor de reemplazo: sin stock, la columna no está; sin proveedores, la ficha no
   los muestra y unir no se ofrece.
@@ -414,11 +414,9 @@ no tiene costo, margen, stock ni «Así se calcula» (07 · R9.7).
 4. El lugar `catalog.product-sheet` y los puertos con su valor de reemplazo. Depende de 1.
 5. Lo de [catalog-c.md](catalog-c.md) y [price-lists-c.md](price-lists-c.md), § 14.
 
-## 14. Preguntas para Carlos
+## 14. Lo que decidió Carlos
 
-1. **Cambiar la unidad de un producto con stock** (07 · R1.4): la arquitectura publica `unit-changed` con un
-   factor para que cada módulo pase sus cantidades; 09 · R9.1 dice que el stock queda «sin contar». Y los
-   pedidos de compra y de clientes abiertos, y los conteos abiertos, tienen cantidades en la unidad vieja.
-   **a.** El stock queda «sin contar» (como 09) y lo abierto conserva su número, marcado «en la unidad
-   anterior» para que alguien lo corrija (recomendada: no se inventa un factor que nadie dijo). **b.** No
-   se deja cambiar la unidad mientras haya algo abierto con ese producto.
+1. **Cambiar la unidad de un producto con stock** (07 · R1.4, 09 · R9.1) se puede: el stock queda «sin
+   contar» y lo abierto (pedidos a proveedores, pedidos de clientes, conteos) conserva su número, marcado «en
+   la unidad anterior» para que alguien lo corrija. `catalog.unit-changed` no lleva factor: nada se convierte
+   (arquitectura, «Los eventos»).

@@ -152,8 +152,8 @@ No tiene pantalla. Tiene **la hoja para mandar** («Mandar la factura» en la ma
 - **El número de teléfono** (`src/shared/phone/`): se sacan espacios, guiones, paréntesis y puntos; queda
   entre 8 y 15 dígitos con el `+` opcional; sin código de país se le pone el del negocio (54) y, para
   Argentina, el 9 de los celulares que pide WhatsApp; «abc» o tres dígitos no se aceptan (10 · E164).
-- **El teléfono en Quién hizo qué:** lo pide 10 · R11.9, aunque 05 · R2.5 diga que los datos personales de
-  alguien de afuera no se anotan (pregunta para Carlos, § 11).
+- **El teléfono en Quién hizo qué:** no se anota (05 · R2.5): el envío por WhatsApp dice a qué cliente y
+  qué documento, sin el número.
 - **Secretos:** ninguno nuevo.
 - **Auditoría:** § 4.
 
@@ -182,26 +182,32 @@ No tiene pantalla. Tiene **la hoja para mandar** («Mandar la factura» en la ma
   manda solo el mensaje.
 - **Los tipos de Quién hizo qué** de § 4.
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **`DocumentKind`** con `group`, `name`, `idSchema`, `describe(id)`, `render(id)` que devuelve `undefined`
+  cuando el dato ya no existe (contesta `404`) y **`linkDays` opcional:** sin él, la clase solo se baja
+  (`purchases.order`, `stock-counts.sector-sheet`) ([la arquitectura](../architecture.md), «Los registros»).
+- **`canRead(person, can, id)`** ya recibe a la persona: alcanza para la caja y la factura.
+- **El código QR** en `render`, con el nodo `qr` de pdfmake ([ADR-029](../adr/ADR-029-documents.md)).
+- **`documents.sheet`** imprime una lista de filas en claro: la usa el mapa de teclas.
+- **Las clases:** `sales.invoice`, `sales.credit-note`, `sales.quote`, `purchases.order`, `customers.receipt`,
+  `customers.statement`, `business-overview.closing` y `stock-counts.sector-sheet`.
+- **El otro encabezado de seguridad** si un navegador no muestra el PDF con `sandbox`, en el
+  [ADR-029](../adr/ADR-029-documents.md); `users.isActive(userId)` en [users.md](users.md), § 25.9.
+
 ## 11. Lo que pido a otros módulos
 
-- **A la base (arquitectura, «Los registros»):** sumar a `DocumentKind` `group` (el grupo de Quién hizo qué
-  del envío), `name` (cómo se dice la clase), `idSchema` y `describe(id)` (el número del documento para el
-  texto); y que `render(id)` devuelva `undefined` cuando el dato ya no existe.
-- **A la base (ADR-029):** probar en la primera entrega que el navegador del celular y el de la computadora
-  muestran el PDF con `Content-Security-Policy: sandbox`: hay navegadores que no muestran un PDF en un documento con
-  `sandbox`. Si alguno no lo muestra, se cambia por `default-src 'none'; img-src 'self'; style-src 'unsafe-inline';
-  frame-ancestors 'none'`, que también impide que corra nada.
-- **A `users` (G1):** `isActive(userId)` en su fachada (o lo que ya dé), para no abrir los enlaces de una
-  persona dada de baja.
-- **A `administration`:** los datos del negocio (nombre, teléfono, CUIT, dirección y el logo, con su
-  `images`) en la fachada, y el código del país del negocio; los días del enlace de cada clase son ajustes
-  de su dueño (el de la factura, 06 · R16).
-- **A cada dueño** (`sales`, `purchases`, `customers`, `business-overview`, `stock-counts`): registrar sus
-  clases (`sales.invoice`, `sales.credit-note`, `sales.quote`, `purchases.order`, `customers.receipt`,
-  `customers.statement`, `business-overview.closing`, `stock-counts.sector`) con su `canRead`, su `render`
-  y sus pruebas de § 1; sus planillas con `documents.sheet`; y abrir la hoja con su mensaje.
-- **Al diseño de operación:** que el `Caddyfile` no anote `/d/*` (ADR-029).
-- **Preguntas para Carlos:** el teléfono en Quién hizo qué (10 · R11.9 contra 05 · R2.5).
+- **A la base:** `group`, `name`, `idSchema`, `describe` y `render` con `undefined`: resuelto en
+  [la arquitectura](../architecture.md), «Los registros» y [documents.md](documents.md), § 10.
+- **A la base (ADR-029):** el PDF con `sandbox` y el otro encabezado si no se ve: resuelto en el [ADR-029](../adr/ADR-029-documents.md).
+- **A `users`:** `isActive(userId)`: resuelto en [users.md](users.md), § 25.9.
+- **A `administration`:** los datos del negocio y el código del país: resuelto en [administration.md](administration.md), § 13.8.
+- **A cada dueño:** sus clases con `canRead`, `render` y pruebas: resuelto en [sales.md](sales.md), § 10,
+  [sales-invoicing.md](sales-invoicing.md), § 10, [customers.md](customers.md), § 10, [purchases.md](purchases.md), § 12,
+  [business-overview-cash.md](business-overview-cash.md), § 10 y [stock-counts.md](stock-counts.md), § 4 (las clases, con los nombres de
+  [documents.md](documents.md), § 10).
+- **Al diseño de operación:** que Caddy no anote `/d/*`: resuelto en [la arquitectura](../architecture.md), «Las conexiones».
+- **El teléfono en Quién hizo qué:** lo decidió Carlos: el envío se anota sin el teléfono (05 · R2.5; se
+  corrige 10 · R11.9).
 
 ## 12. Tareas
 
@@ -223,3 +229,6 @@ No tiene pantalla. Tiene **la hoja para mandar** («Mandar la factura» en la ma
 4. **Las clases de cada capítulo:** las hace cada dueño con su trabajo (§ 11). Depende de 1.
 5. **La documentación:** «Qué necesita internet» (WhatsApp lo abre el dispositivo), el `Caddyfile` y la
    arquitectura donde nombra `documents`. Depende de 2.
+
+**La tarea de lo que piden los demás diseños** (T164): `DocumentKind` con `group`, `name`, `idSchema`, `describe`, `render` que devuelve `undefined` y `linkDays` opcional; el QR; `documents.sheet` para el mapa de teclas (§ 10). Pruebas: un `render` sin dato contesta `404`; una clase sin `linkDays` no crea enlace.
+

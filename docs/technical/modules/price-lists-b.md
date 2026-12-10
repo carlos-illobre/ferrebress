@@ -154,7 +154,7 @@ Formas y errores en `src/shared/contracts/price-lists.ts`. Todas piden sesión.
   lector anterior sigue activo (E98, E106).
 - **De qué uso es cada vuelta** (R10.17, E176): de `price-lists.chat` la que sigue a un mensaje de una
   persona; de `price-lists.readers`, todas las demás (la primera, y las que corrigen errores sin
-  conversación). La pregunta para Carlos, § 13.
+  conversación). Lo decidió Carlos, § 15.
 
 ### Lo que no hay
 
@@ -252,13 +252,18 @@ La lógica en `src/app/modules/price-lists/`, la vista en `src/app/views/v15/pri
 - **El ajuste** `price-lists.ai-attempts` («Intentos de la IA para corregir un lector», de 1 a 10, de
   arranque 3, lo cambia `settings.change`), en el grupo de los ajustes de las listas (06 · R13.5).
 
+**Lo que me piden los demás diseños** (juntado en la 3d, T164):
+- **El avance de una lista** en `mobile-data.md` (`waitingFor: 'ai'`, `ai`, `asking`), en
+  [offline-b.md](offline-b.md), § 12.
+- **El ajuste de los intentos** está en el grupo `ai` ([ai.md](ai.md), § 10).
+
 ## 11. Lo que pido a otros módulos
 
-- **A `ai` (G2):** que `ai.run` diga `no-credit` y `unavailable` aparte (R10.12), acepte un `AbortSignal`
-  (R10.15), y anote el cambio del modelo de un uso con el anterior y el nuevo (E126).
-- **A `mobile-data.md` (G7):** los campos nuevos del avance de una lista (`waitingFor: 'ai'`, `ai`,
-  `asking`).
-- **A `administration` (G2):** el ajuste de los intentos en su lugar entre los de las listas.
+- **A `ai`:** `no-credit`, `unavailable`, `AbortSignal` y el cambio del modelo anotado: resuelto en
+  [ai.md](ai.md), § 10.
+- **A `mobile-data.md`:** los campos del avance: resuelto en [offline-b.md](offline-b.md), § 12.
+- **A `administration`:** el ajuste de los intentos: resuelto en [ai.md](ai.md), § 10: va en el grupo `ai`, porque la
+  regla es 06 · R13.5, de la IA.
 
 ## 12. Escenarios y pruebas
 
@@ -300,13 +305,10 @@ listas reales en la tarea 5.
 6. El chat y «Probar de nuevo con la IA» (R10.7 a R10.13, R10.17). Depende de 4.
 7. La aplicación: el chat, lo que suma a las pantallas 1, 2, 3 y 5, en la 1.5. Depende de 6.
 
-## 15. Preguntas para Carlos
+**La tarea de lo que piden los demás diseños** (T164): Mostrar el ajuste de los intentos desde la pantalla IA (grupo `ai`, § 10).
 
-1. **Lo que gasta la vuelta que hace la primera pregunta** (R10.17, E176): esa vuelta se pidió para
-   escribir el lector y contestó con una pregunta. **a.** Cuenta para «Lectores de listas», y desde el
-   primer mensaje de una persona, para «Chat con la IA» (recomendada: se sabe de qué uso es antes de
-   pedirla, y con el chat apagado la lista igual llega a preguntar, como dice E174). **b.** Cuenta para
-   «Chat con la IA» toda vuelta que termina en una pregunta.
-2. **«Probar de nuevo con la IA»** (R10.13) lo toca quien tiene «Cargar listas»; R17.3 dice que sin
-   «Lectores generados por IA» no se piden lectores nuevos. **a.** Hacen falta los dos (recomendada).
-   **b.** Alcanza con «Cargar listas», y la vuelta corre a nombre de quien subió la lista.
+## 15. Lo que decidió Carlos
+
+1. **Lo que gasta la vuelta que hace la primera pregunta** (R10.17, E176) cuenta para «Lectores de listas»;
+   desde el primer mensaje de una persona, para «Chat con la IA».
+2. **«Probar de nuevo con la IA»** (R10.13) pide «Cargar listas» y «Lectores generados por IA».
