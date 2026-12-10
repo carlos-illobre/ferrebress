@@ -145,15 +145,11 @@ describe('los cambios de roles', () => {
     expect((await roleOf(other)).permissions).toEqual(['users.view']);
   });
 
-  it('catalog-E28, 02-R7.1: un rol con «Ver quién hizo qué» recibe solo «Ver costos», aunque sea de antes', async () => {
-    const { db } = kit.server.platform;
+  it('audit-log-R3.1: un rol con «Ver quién hizo qué» no recibe «Ver costos», tampoco al sumar los permisos nuevos', async () => {
     const auditor = await kit.role('Auditor', ['audit-log.view']);
-    expect((await roleOf(auditor)).permissions).toContain('price-lists.costs');
-    // Un rol guardado antes de que la inclusión existiera.
-    await sql`delete from users.role_permissions where role_id = ${auditor}
-      and permission = 'price-lists.costs'`.execute(db);
+    expect((await roleOf(auditor)).permissions).toEqual(['audit-log.view', 'users.view']);
     await createAccess(kit.server.platform).addNewPermissions();
-    expect((await roleOf(auditor)).permissions).toContain('price-lists.costs');
+    expect((await roleOf(auditor)).permissions).not.toContain('price-lists.costs');
   });
 
   it('users-E30: con una versión vieja trae que cambió; lo que no existe, 404', async () => {

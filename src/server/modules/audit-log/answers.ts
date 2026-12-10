@@ -1,6 +1,9 @@
 // Las respuestas de Quién hizo qué (diseño de 05, § 5): las preguntas al hilo de la auditoría y cómo
-// se arma cada respuesta con ellas. Las rutas (routes.ts) validan y deciden qué se pide.
+// se arma cada respuesta con ellas. Las rutas (routes.ts) validan y deciden qué se pide. Cada acción sale
+// como la puede ver quien pide: un importe sin su permiso, tapado (05 · R3.1, R3.2; § 14.4).
+import { hiddenFor } from '@ferrebress/shared/audit-log/index';
 import type { AuditDay, AuditPage, AuditQuery } from '@ferrebress/shared/contracts/audit-log';
+import type { Need } from '@ferrebress/shared/contracts/can';
 import type { PersonUpdate } from '../../platform/storage/audit/event.ts';
 import type { Span } from '../../platform/storage/audit/query.ts';
 import type { AuditReader } from '../../platform/storage/audit/reader.ts';
@@ -48,11 +51,21 @@ export function asking(reader: AuditReader) {
 }
 export type Ask = ReturnType<typeof asking>;
 
+// Si quien pide tiene lo que muestra un importe.
+export type Can = (need: Need) => boolean;
+
+// Las acciones como las ve quien pide: con los nombres de hoy y cada importe que no puede ver, tapado.
+async function viewsOf(ask: Ask, events: Stored[], can: Can) {
+  const names = new Map((await ask.people()).map((person) => [person.userId, person.name]));
+  return events.map((event) => hiddenFor(viewOf(event, names), can));
+}
+
 // Una página de la lista (R4.2 a R4.5, R4.9), o el campo que no sirve.
 export async function pageOf(
   ask: Ask,
   query: AuditQuery,
   today: string,
+  can: Can,
 ): Promise<AuditPage | string> {
   const period = periodOf(query, today);
   if (typeof period === 'string') return period;
@@ -67,7 +80,6 @@ export async function pageOf(
   const page = Number(query.page ?? 1);
   if (page > pages) return 'page';
   const events = await ask.rows(filter, (page - 1) * size, size);
-  const names = new Map((await ask.people()).map((person) => [person.userId, person.name]));
   const summaryPeriod = period ?? { from: today, until: today };
   return {
     today,
@@ -77,7 +89,7 @@ export async function pageOf(
     page,
     pages,
     days: await daysWith(ask, filter, daysOf(events)),
-    events: events.map((event) => viewOf(event, names)),
+    events: await viewsOf(ask, events, can),
     ...(query.summary && { summary: await summaryOf(ask, summaryPeriod, latest) }),
     ...(query.strip &&
       summaryPeriod.from === summaryPeriod.until && {
@@ -116,7 +128,7 @@ async function stripFor(ask: Ask, period: Period, upTo: Latest) {
 }
 
 // El día de la cinta (R4.11): entero, sin filtros, con los siete días que terminan en él.
-export async function dayOf(ask: Ask, date: string, today: string): Promise<AuditDay> {
+export async function dayOf(ask: Ask, date: string, today: string, can: Can): Promise<AuditDay> {
   const days = weekEndingOn(date);
   const spans = days.map((one): Span => {
     const { from, until } = instantsOf({ from: one, until: one });
@@ -127,7 +139,6 @@ export async function dayOf(ask: Ask, date: string, today: string): Promise<Audi
   const range = instantsOf({ from: date, until: date });
   const total = await ask.count(range);
   if (total > auditLogSettings.dayLimit) return { date, today, week, tooMany: total };
-  const names = new Map((await ask.people()).map((person) => [person.userId, person.name]));
   const events = (await ask.rows(range, 0, auditLogSettings.dayLimit)).toReversed();
-  return { date, today, week, events: events.map((event) => viewOf(event, names)) };
+  return { date, today, week, events: await viewsOf(ask, events, can) };
 }

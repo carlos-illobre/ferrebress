@@ -133,7 +133,7 @@ describe('un proveedor en Quién hizo qué', () => {
     );
 
   it('price-lists-R9.1: el alta, un dato, cómo cobra, la baja y la reactivación', () => {
-    expect(entryOf('suppliers.created').group).toBe('price-lists');
+    expect(entryOf('suppliers.created').group).toBe('catalog');
     expect(says('suppliers.created')).toBe('Dio de alta al proveedor Bulonera Centro');
     expect(says('suppliers.changed', { field: 'phone' })).toBe(
       'Cambió el teléfono de Bulonera Centro',

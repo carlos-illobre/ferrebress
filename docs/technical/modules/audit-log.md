@@ -800,7 +800,9 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   `sales.other-days`. Puede ser una función del evento: una venta de hoy no se tapa y una de otro día sí;
   un `settings.changed` se tapa con el `see` de ese ajuste ([diseño de 06](administration.md), § 13.4).
   Cada camino llega hasta el valor que se tapa: un cambio de costo declara `changes.cost.before` y
-  `changes.cost.after`; un camino que la acción no trae no se tapa. La prueba del catálogo
+  `changes.cost.after`; un camino que la acción no trae no se tapa. Un importe que se ve con la sola sesión
+  (el precio de venta de un producto, 07 · R4.1) se declara igual, con la condición vacía (`{}`), que no
+  pide nada. La prueba del catálogo
   (`src/server/audit-catalog.test.ts`) encuentra los campos con importe dándole a cada campo que lee el
   texto, solo, un número y buscando «$» en lo que escribe; un margen, que se escribe en %, no lo
   encuentra, y su módulo lo declara igual.
@@ -812,7 +814,10 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   personales no los pone: lo revisa la prueba del catálogo (abajo).
 - **Los grupos** suman los de Ferrebress (Catálogo, Vender, Depósito, Compras, Clientes, Caja, Negocio) y
   los genéricos nuevos (Administración, Mejoras y errores, La IA, Documentos van en el de su capítulo):
-  cada módulo trae su grupo en su archivo. Un tipo de un módulo que ya no está sigue con su grupo, porque el
+  cada módulo trae su grupo en su archivo. Cada grupo de la ferretería usa el identificador de su grupo de
+  permisos (`catalog`, `sales`, `stock`, `purchases`, `customers`, `cash`, `business`); las listas y los
+  proveedores (`price-lists`) van en «Catálogo» (05 · R2.1), y el filtro muestra todos los grupos, también
+  los que todavía no tienen tipos. Un tipo de un módulo que ya no está sigue con su grupo, porque el
   catálogo no depende de que el módulo esté (Zócalo 05 · E65).
 
 ### 14.4 API: el tapado y el filtro
@@ -826,14 +831,17 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   (Alt I), como en la maqueta; no es una opción de «Tipo». Lo ve todo el que ve Quién hizo qué, pero solo
   si está `mcp` (05 · R7.4, E69): `audit-log` da en su `index.ts` `offerViaAiFilter()`, que `mcp` llama al
   arrancar, y sin esa llamada el modelo no da `viaAi` y la vista no dibuja el botón.
-- **`audit-log.view` ya no incluye `price-lists.costs`** (05 · R3.1; arquitectura, «Los permisos de rol»):
-  se saca la inclusión (el `extends` de `src/shared/assembly/permissions.ts`) en la misma tarea que pone el `shownWith`
-  de `catalog` y `price-lists`, así nunca hay un momento en que un costo se vea sin el permiso.
+- **`audit-log.view` no incluye `price-lists.costs`** (05 · R3.1; arquitectura, «Los permisos de rol»): los
+  costos de `catalog` y `price-lists` (el margen de un producto, los costos de una lista) llevan su `shownWith`.
+  La lista y `/day` arman cada acción con `hiddenFor` y los permisos que dejó la sesión del pedido; la tira
+  y «n nuevas» no traen importes.
 
 ### 14.5 La aplicación y la vista 1.5
 
 - **El texto** (`says`) recibe la marca de tapado y dibuja «$ •••» en su lugar, con la pieza común de `ui/`
-  (`Hidden`), la misma de las anomalías; el detalle muestra «Se ve con «Ver costos»» en el «?».
+  (`Hidden`), la misma de las anomalías; el detalle muestra «Se ve con «Ver costos»» en el «?». La marca es
+  también un trozo del texto (`Piece` incluye `Hidden`): `changeOf` de `kinds.ts` la pone en lugar de un
+  cambio con un valor tapado, y el detalle escribe «$ •••» en su antes y su después.
 - **«vía IA»:** una marca junto a quien lo hizo, con el nombre de la IA (05 · E67), y el botón del filtro
   aparte, solo con `mcp` (05 · R7.4).
 - **La vista 1.5** (`views/v15/audit-log/` y la cinta en `views/v15/audit-log/tape/`), con el modelo de

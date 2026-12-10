@@ -1,4 +1,5 @@
-// Los tipos de acción de las listas de precios (capítulo 08, R9.1) en Quién hizo qué.
+// Los tipos de acción de las listas de precios (capítulo 08, R9.1) en Quién hizo qué, en el grupo
+// «Catálogo» (05 · R2.1). Los costos de cada producto se ven solo con «Ver costos» (05 · R3.1).
 import { privateSupplierFields, type SupplierField } from '../contracts/price-lists.ts';
 import { type Entry, named, text } from './kinds.ts';
 
@@ -26,7 +27,7 @@ const readerOf = (data: Record<string, unknown>) => {
 
 export const priceListsTypes = {
   'suppliers.created': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'plain',
     icon: 'store',
     name: 'Dio de alta a un proveedor',
@@ -35,7 +36,7 @@ export const priceListsTypes = {
   },
   // Del vendedor, el teléfono y el correo, solo qué cambió (R9.1, E11).
   'suppliers.changed': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'plain',
     icon: 'notebook-pen',
     name: 'Cambió un dato de un proveedor',
@@ -45,7 +46,7 @@ export const priceListsTypes = {
     says: (e) => [text(`Cambió ${fieldOf(e.data.field)} de `), supplier(e)],
   },
   'suppliers.terms-changed': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'plain',
     icon: 'tags',
     name: 'Cambió cómo cobra un proveedor',
@@ -60,7 +61,7 @@ export const priceListsTypes = {
     },
   },
   'suppliers.deactivated': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'amber',
     icon: 'archive',
     name: 'Dio de baja a un proveedor',
@@ -74,7 +75,7 @@ export const priceListsTypes = {
     ],
   },
   'suppliers.reactivated': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'plain',
     icon: 'archive-restore',
     name: 'Reactivó a un proveedor',
@@ -82,7 +83,7 @@ export const priceListsTypes = {
     says: (e) => [text('Reactivó a '), supplier(e)],
   },
   'lists.uploaded': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'plain',
     icon: 'file-up',
     name: 'Subió una lista',
@@ -94,7 +95,7 @@ export const priceListsTypes = {
     ],
   },
   'lists.discarded': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'plain',
     icon: 'file-x',
     name: 'Descartó una lista',
@@ -106,7 +107,7 @@ export const priceListsTypes = {
   },
   // Con sus números (E80).
   'lists.applied': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'plain',
     icon: 'file-check',
     name: 'Aplicó una lista',
@@ -123,18 +124,19 @@ export const priceListsTypes = {
   },
   // Los costos de cada producto, de a tandas: el anterior y el nuevo (R9.1).
   'lists.costs': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'plain',
     icon: 'circle-dollar-sign',
     name: 'Cambiaron costos por una lista',
     shows: ['costs'],
+    shownWith: { 'data.costs': 'price-lists.costs' },
     says: (e) => [
       text(`Cambió el costo de ${thousands(e.targets.length)} productos con una lista`),
     ],
   },
   // Los lectores (R5.8, E50): de dónde salió y de qué proveedor.
   'readers.activated': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'plain',
     icon: 'play',
     name: 'Activó un lector',
@@ -142,7 +144,7 @@ export const priceListsTypes = {
     says: (e) => [text(`Activó ${readerOf(e.data)}`)],
   },
   'readers.deactivated': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'amber',
     icon: 'pause',
     name: 'Desactivó un lector',
@@ -150,7 +152,7 @@ export const priceListsTypes = {
     says: (e) => [text(`Desactivó ${readerOf(e.data)}`)],
   },
   'readers.assigned': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'plain',
     icon: 'link-2',
     name: 'Asoció un lector a un proveedor',
@@ -159,7 +161,7 @@ export const priceListsTypes = {
   },
   // Los archivos de las listas (06 · R10.2).
   'files.deleted': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'amber',
     icon: 'trash-2',
     name: 'Borró el archivo de una lista',
@@ -167,7 +169,7 @@ export const priceListsTypes = {
     says: () => [text('Borró el archivo de una lista')],
   },
   'files.restored': {
-    group: 'price-lists',
+    group: 'catalog',
     tone: 'plain',
     icon: 'undo-2',
     name: 'Deshizo el borrado de un archivo',

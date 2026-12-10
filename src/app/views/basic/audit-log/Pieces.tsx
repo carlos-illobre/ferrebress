@@ -1,7 +1,7 @@
 // Lo que muestran la lista, el detalle y la cinta de cada acción: su ícono (R4.10), quién la hizo y
-// su texto en trozos, con los nombres de las personas (R4.7). Todo como texto: un nombre
-// con algo que parece código de página se ve tal cual (E38). Los datos de personas llevan
-// privateProps: «Algo salió mal» no se los lleva.
+// su texto en trozos, con los nombres de las personas (R4.7) y «$ •••» en lugar de un importe tapado
+// (R3.1). Todo como texto: un nombre con algo que parece código de página se ve tal cual (E38). Los
+// datos de personas llevan privateProps: «Algo salió mal» no se los lleva.
 import type { Piece } from '@ferrebress/shared/audit-log/index';
 import type { ActorView, AuditView, TargetView } from '@ferrebress/shared/contracts/audit-log';
 import { texts } from '../../../modules/audit-log/model.ts';
@@ -55,6 +55,10 @@ export function Said({ said, note }: { said: Piece[]; note?: string | undefined 
           <span key={index}>{piece.text}</span>
         ) : 'thing' in piece ? (
           <b key={index}>{piece.thing}</b>
+        ) : 'hidden' in piece ? (
+          <b key={index} role="img" aria-label={texts.hiddenLabel}>
+            {texts.hidden}
+          </b>
         ) : (
           <PersonName key={index} person={piece.person} />
         ),

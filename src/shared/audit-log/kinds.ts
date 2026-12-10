@@ -3,7 +3,7 @@
 // el servidor (el color al anotar, qué sale) y la aplicación (lo demás).
 import type { AuditView, Change, TargetView, ToneName } from '../contracts/audit-log.ts';
 import type { Need } from '../contracts/can.ts';
-import type { ShownWith } from '../visibility/hide.ts';
+import { type Hidden, hidden, isHidden, type ShownWith } from '../visibility/hide.ts';
 
 export const groups = {
   'sign-in': 'Entrar',
@@ -13,8 +13,15 @@ export const groups = {
   'device-link': 'Celular y computadora',
   'device-settings': 'Configuración',
   administration: 'Administración',
-  'price-lists': 'Listas de precios',
+  // Los de la ferretería, uno por cada parte suya, con el identificador de su grupo de permisos
+  // (05 · R2.1). Las listas y los proveedores van en «Catálogo».
   catalog: 'Catálogo',
+  sales: 'Vender',
+  stock: 'Depósito',
+  purchases: 'Compras',
+  customers: 'Clientes',
+  cash: 'Caja',
+  business: 'Negocio',
   refused: 'Rechazos',
   other: 'Otros',
 } as const;
@@ -28,8 +35,9 @@ export type ToneInput = {
   data?: Record<string, unknown>;
 };
 
-// Un trozo del texto: palabras, una persona (que se toca para filtrar) o una cosa por su nombre.
-export type Piece = { text: string } | { person: TargetView } | { thing: string };
+// Un trozo del texto: palabras, una persona (que se toca para filtrar), una cosa por su nombre o un
+// importe tapado, que la vista dibuja «$ •••» (05 · R3.1; diseño de 05, § 14.5).
+export type Piece = { text: string } | { person: TargetView } | { thing: string } | Hidden;
 
 export type Entry = {
   group: Group;
@@ -48,6 +56,14 @@ export type Entry = {
 
 export const text = (value: string): Piece => ({ text: value });
 export const thing = (value: string): Piece => ({ thing: value });
+// El valor de antes y el de después de un cambio, o la marca si alguno llegó tapado.
+export const changeOf = (
+  change: { before?: unknown; after?: unknown } | undefined,
+  shown: (raw: unknown) => string,
+): Piece =>
+  isHidden(change?.before) || isHidden(change?.after)
+    ? hidden
+    : thing(`${shown(change?.before)} → ${shown(change?.after)}`);
 
 // La primera persona a quien se le hizo la acción; si no se sabe, «alguien».
 export function whom(event: AuditView): Piece {

@@ -947,8 +947,9 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
   todas» y «Se me perdió»): R5.4 vale para los dos lugares (E102, E103).
 - **«Salir» avisa** con `onSignOut(listener)` del módulo `sign-in` de la aplicación: cada oyente corre
   al tocar «Salir», con la sesión todavía guardada, también sin conexión.
-- **`audit-log.view` ya no incluye `price-lists.costs`** («Ver quién hizo qué» no suma «Ver costos»): cambio
-  de código de la E1a en el `extends` de `src/shared/assembly/permissions.ts`.
+- **`audit-log.view` no incluye `price-lists.costs`** («Ver quién hizo qué» no suma «Ver costos»): los costos
+  se tapan en Quién hizo qué con `shownWith` ([audit-log.md](audit-log.md), § 14.3). Un rol guardado que
+  recibió «Ver costos» por la inclusión de antes lo conserva, como cualquier permiso tildado.
 - **`tickets.handle`** en el grupo «Mejoras y errores», sumado al Administrador (R1.3); **`ai.key`** del
   Superadministrador, que no se suma al Administrador, y E119.
 

@@ -1,8 +1,9 @@
 // Los tipos de acción del catálogo (capítulo 07, R5.1) en Quién hizo qué: el margen, la unidad, el IVA
 // y el código de barras de un producto, con el valor de antes y el de después; su foto, con las dos
-// huellas guardadas y sin mostrarlas (R8.2, E69); y una foto rechazada, con el motivo.
+// huellas guardadas y sin mostrarlas (R8.2, E69); y una foto rechazada, con el motivo. El margen se ve
+// solo con «Ver costos» (05 · R3.1).
 import { centsText } from '../money/money.ts';
-import { type Entry, named, text, thing } from './kinds.ts';
+import { changeOf, type Entry, named, text } from './kinds.ts';
 
 const percent = (raw: unknown) => (typeof raw === 'number' ? `${raw} %` : 'sin margen');
 const vat = (raw: unknown) => `${(Number(raw) / 10).toLocaleString('es-AR')} %`;
@@ -23,7 +24,14 @@ const photoReasons: Record<string, string> = {
 
 type Shown = { changes: Record<string, { before?: unknown; after?: unknown } | undefined> };
 const change = (e: Shown, field: string, shown: (raw: unknown) => string) =>
-  thing(`${shown(e.changes[field]?.before)} → ${shown(e.changes[field]?.after)}`);
+  changeOf(e.changes[field], shown);
+// El margen, como el costo, solo con «Ver costos»: con él y el precio se saca el costo (07 · R4.1).
+const margin = {
+  'changes.margin.before': 'price-lists.costs',
+  'changes.margin.after': 'price-lists.costs',
+} as const;
+// El precio de venta lo ve cualquiera con sesión (07 · R4.1): no pide nada.
+const salePrice = { 'changes.price.before': {}, 'changes.price.after': {} } as const;
 // El precio, si cambió.
 const withPrice = (e: Shown) =>
   e.changes.price ? [text(' (precio '), change(e, 'price', price), text(')')] : [];
@@ -35,6 +43,7 @@ export const productsTypes = {
     icon: 'badge-percent',
     name: 'Cambió el margen de un producto',
     shows: [],
+    shownWith: { ...margin, ...salePrice },
     says: (e) => [
       text('Cambió el margen de '),
       named(e, 'product', 'un producto'),
@@ -62,6 +71,7 @@ export const productsTypes = {
     icon: 'receipt',
     name: 'Cambió el IVA de un producto',
     shows: [],
+    shownWith: salePrice,
     says: (e) => [
       text('Cambió el IVA de '),
       named(e, 'product', 'un producto'),

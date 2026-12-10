@@ -99,9 +99,6 @@ export const catalog = createPermissionCatalog(
         'sales.arca-certificate',
       ],
     },
-    // Quién hizo qué todavía muestra los costos sin taparlos: hasta que E1a.23 ponga `shownWith` en sus
-    // grupos, quien lo ve tiene que tener «Ver costos» (05 · R3.1).
-    extends: { 'audit-log.view': ['price-lists.costs'] },
   },
 );
 

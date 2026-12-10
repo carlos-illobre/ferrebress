@@ -47,7 +47,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.20 | Lo privado en la captura | 3 | E1a.12 | Hecho | medio |
 | E1a.21 | Los roles fijos y el armado compartido | 4 | E1a.01, E1a.07, E1a.13 | En curso | alto |
 | E1a.22 | Los permisos nuevos de las rutas de Usuarios y el filtro por rol | 4 | E1a.13 | En curso | medio |
-| E1a.23 | «Ver quién hizo qué» sin «Ver costos», y los grupos | 4 | E1a.07, E1a.10, E1a.13 | En curso | alto |
+| E1a.23 | «Ver quién hizo qué» sin «Ver costos», y los grupos | 4 | E1a.07, E1a.10, E1a.13 | Hecho | alto |
 | E1a.24 | El servidor de los ajustes de todos | 4 | E1a.14, E1a.42 | En curso | medio |
 | E1a.25 | La vista del marco: el menú, la cabecera y Más | 4 | E1a.04, E1a.08, E1a.09, E1a.11, E1a.12, E1a.15 | En curso | medio |
 | E1a.26 | La vista del marco: la conexión, los avisos y «Sin permiso» | 4 | E1a.08, E1a.09, E1a.11, E1a.16 | En curso | medio |
@@ -715,8 +715,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `users.md` tarea 17, `audit-log.view` sin `price-lists.costs` (es el mismo cambio).
 - **Depende de:** E1a.07, E1a.10 y E1a.13.
 - **Ola:** 4 (va a la vez que E1a.21, E1a.22 y E1a.24 a E1a.29).
-- **Código común:** toma `src/shared/audit-log/` (sin `platform.ts`) y el archivo de permisos que declara
-  `audit-log.view` en `src/shared/contracts/permissions/`.
+- **Código común:** toma `src/shared/audit-log/` (sin `platform.ts`), el archivo de permisos que declara
+  `audit-log.view` en `src/shared/contracts/permissions/` y `src/shared/assembly/permissions.ts` (la inclusión
+  se saca de su `extends`; ningún otro paquete de la ola lo toma).
 - **Esfuerzo:** alto: que un costo nunca se vea sin «Ver costos».
 - **Leer:**
   1. `docs/chapters/05-audit-log/rules.md` R2.1, R3.1 y R3.2.
@@ -724,6 +725,11 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   3. Arquitectura, «El catálogo» (el párrafo de «Ver quién hizo qué»).
   4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   5. Reutiliza: `hideFields` de E1a.10, `src/shared/audit-log/products.ts` y `price-lists.ts`.
+  6. Zócalo 05 · R2.1, E61 y E65; `docs/chapters/13-customers/rules.md` R12.3 (la lista de los datos
+     personales); `audit-log.md` § 14.5 (el texto recibe la marca) y § 14.6 (la prueba del catálogo).
+  7. Reutiliza: `src/server/modules/audit-log/answers.ts` y `routes.ts` (donde se arma cada acción),
+     `permissionsOf` de `src/server/platform/permissions.ts`, y en la aplicación `detail-lines.ts` y la vista
+     básica `views/basic/audit-log/Pieces.tsx` (donde se escribe cada trozo).
 - **Entrega:** quien tiene «Ver quién hizo qué» y no «Ver costos» ve el cambio de un costo con «$ •••»; el
   filtro de grupos trae los de la ferretería.
 - **Terminado cuando:** 05 · R3.1 (sin «Ver costos», un cambio de costo sale tapado, y la prueba busca el

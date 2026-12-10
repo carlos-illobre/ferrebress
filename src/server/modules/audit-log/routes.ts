@@ -12,14 +12,16 @@ import {
   dayQuery,
   newOnesQuery,
 } from '@ferrebress/shared/contracts/audit-log';
+import { can } from '@ferrebress/shared/contracts/can';
 import { businessDateOf } from '@ferrebress/shared/time/business';
 import type { Context, MiddlewareHandler } from 'hono';
 import { createGuards } from '../../platform/guards.ts';
 import { fail, isAutomatic } from '../../platform/http.ts';
 import type { Platform } from '../../platform/modules.ts';
+import { permissionsOf } from '../../platform/permissions.ts';
 import { sessionOf } from '../../platform/session.ts';
 import type { AuditReader } from '../../platform/storage/audit/reader.ts';
-import { type Ask, asking, dayOf, pageOf } from './answers.ts';
+import { type Ask, asking, type Can, dayOf, pageOf } from './answers.ts';
 import { filterOf, firstDate, periodOf, sinceOf } from './rules.ts';
 import { auditLogSettings } from './settings.ts';
 
@@ -67,7 +69,7 @@ function registerList({ ask, path, today, opened }: Routes) {
     if (!query.success) return fail(c, 400, 'bad-request', { field: fieldOf(query.error) });
     const day = today();
     opened(c, day);
-    const answer = await pageOf(ask, query.data, day);
+    const answer = await pageOf(ask, query.data, day, canOf(c));
     return typeof answer === 'string'
       ? fail(c, 400, 'bad-request', { field: answer })
       : c.json<AuditPage>(answer);
@@ -110,9 +112,15 @@ function registerPeopleAndDay({ ask, path, today, opened }: Routes) {
     if (!date || date > day || date < firstDate)
       return fail(c, 400, 'bad-request', { field: 'date' });
     opened(c, day);
-    return c.json<AuditDay>(await dayOf(ask, date, day));
+    return c.json<AuditDay>(await dayOf(ask, date, day, canOf(c)));
   });
 }
+
+// Lo que puede ver quien pide, con los permisos que dejó su sesión: lo demás sale tapado (05 · R3.1).
+const canOf =
+  (c: Context): Can =>
+  (need) =>
+    can({ permissions: permissionsOf(c) }, need);
 
 // Solo la lista y «n nuevas» se piden solas (diseño de 05, § 7.1): en las demás rutas la cabecera no
 // cambia nada.

@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import type { AuditView } from '../contracts/audit-log.ts';
-import { catalog, entryOf, isGroup, type Piece, shownData, toneOf, typesOf } from './index.ts';
+import {
+  catalog,
+  entryOf,
+  groups,
+  isGroup,
+  type Piece,
+  shownData,
+  toneOf,
+  typesOf,
+} from './index.ts';
 import { difference, listOf } from './kinds.ts';
 
 const lucia = { kind: 'person', id: 'u-lucia', name: 'Lucía' };
@@ -19,7 +28,13 @@ const view = (type: string, more: Partial<AuditView> = {}): AuditView => ({
 const read = (pieces: Piece[]) =>
   pieces
     .map((piece) =>
-      'text' in piece ? piece.text : 'thing' in piece ? piece.thing : piece.person.name,
+      'text' in piece
+        ? piece.text
+        : 'thing' in piece
+          ? piece.thing
+          : 'person' in piece
+            ? piece.person.name
+            : '$ •••',
     )
     .join('');
 const says = (type: string, more: Partial<AuditView> = {}) =>
@@ -44,6 +59,22 @@ describe('el catálogo de Quién hizo qué', () => {
     ]);
     expect(entryOf('venta.cobrada')).toMatchObject({ group: 'other', name: 'Otra acción' });
     expect(says('venta.cobrada')).toBe('Hizo una acción que esta versión no conoce');
+  });
+
+  it('audit-log-R2.1: los grupos de la ferretería; las listas y los proveedores van en «Catálogo»', () => {
+    expect(groups).toMatchObject({
+      catalog: 'Catálogo',
+      sales: 'Vender',
+      stock: 'Depósito',
+      purchases: 'Compras',
+      customers: 'Clientes',
+      cash: 'Caja',
+      business: 'Negocio',
+    });
+    expect(isGroup('price-lists')).toBe(false);
+    expect(typesOf('catalog')).toEqual(
+      expect.arrayContaining(['products.margin-changed', 'lists.applied', 'suppliers.created']),
+    );
   });
 
   it('audit-log-E21: el color, fijo o según lo que hizo', () => {

@@ -4,12 +4,14 @@
 
 import { catalog } from '@ferrebress/shared/assembly/permissions';
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
+import { isHidden } from '@ferrebress/shared/visibility/hide';
 import { browserOf, businessDay, dayTitle, timeOf } from './logic.ts';
 import { iconOf, saidOf, viaOf } from './row-lines.ts';
 import { texts } from './texts.ts';
 
-// Un valor de antes o de después, en palabras: los permisos, por su nombre.
+// Un valor de antes o de después, en palabras: los permisos, por su nombre; uno tapado, «$ •••».
 function shown(field: string, value: unknown): string {
+  if (isHidden(value)) return texts.hidden;
   if (value === null || value === undefined || (Array.isArray(value) && value.length === 0))
     return texts.nothing;
   if (!Array.isArray(value)) return String(value);

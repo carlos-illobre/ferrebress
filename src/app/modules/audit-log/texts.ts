@@ -56,6 +56,10 @@ export const texts = {
   who: 'Quién',
   whom: 'A quién o a qué',
   changed: 'Qué cambió',
+  // Un importe que la persona no tiene permiso de ver (05 · R3.1, R3.2), y lo que oye quien no ve la
+  // pantalla.
+  hidden: '$ •••',
+  hiddenLabel: 'Importe tapado: hace falta otro permiso para verlo',
   fields: {
     name: 'Nombre',
     email: 'Correo',

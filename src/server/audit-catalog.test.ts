@@ -59,11 +59,26 @@ function amountFields(entry: Entry): string[] {
 const declared = (entry: Entry, path: string) =>
   Object.keys(entry.shownWith ?? {}).some((one) => one === path || one.startsWith(`${path}.`));
 
-// Lo que pone E1a.23, en el mismo commit que saca «Ver costos» de «Ver quién hizo qué».
-const pendingInE1a23 = [
-  'products.margin-changed changes.price',
-  'products.vat-changed changes.price',
-];
+// Los datos personales de alguien de afuera (13 · R12.3), como los nombra el código: de un cliente, el
+// nombre, el teléfono, el DNI o CUIT, la razón social, el domicilio, el correo y la nota; de un
+// proveedor, además, el contacto de su vendedor.
+const outsiderData = ['name', 'phone', 'taxId', 'legalName', 'address', 'email', 'note', 'seller'];
+// Los campos de `data` que un tipo guarda para mostrar o para escribir su texto.
+function dataFields(entry: Entry): string[] {
+  const read = new Set<string>();
+  for (const sample of samples) sayWith(entry, read, () => sample);
+  const said = [...read].filter((path) => path.startsWith('data.')).map((path) => path.slice(5));
+  return [...new Set([...entry.shows, ...said])];
+}
+// Los tipos de Clientes y Compras que guardan en `data` un dato personal (diseño de 05, § 14.6).
+const personalInData = (entries: Record<string, Entry>) =>
+  Object.entries(entries).flatMap(([type, entry]) =>
+    ['customers', 'purchases'].includes(entry.group)
+      ? dataFields(entry)
+          .filter((field) => outsiderData.includes(field))
+          .map((field) => `${type} data.${field}`)
+      : [],
+  );
 
 describe('el catálogo y lo que anota el servidor', () => {
   it('cada tipo que se anota está en el catálogo', () => {
@@ -102,6 +117,21 @@ describe('el catálogo y lo que anota el servidor', () => {
         .filter((path) => !declared(entry, path))
         .map((path) => `${type} ${path}`),
     );
-    expect(missing).toEqual(pendingInE1a23);
+    expect(missing).toEqual([]);
+  });
+
+  it('05 · R2.5, 13 · R12.3: ningún tipo de Clientes ni de Compras guarda en `data` un dato personal', () => {
+    expect(personalInData(catalog)).toEqual([]);
+    const probe: Entry = {
+      group: 'customers',
+      tone: 'plain',
+      icon: 'probe',
+      name: 'Prueba',
+      shows: ['phone'],
+      says: (e) => [{ text: `Cambió ${String(e.data.address)} y ${String(e.data.total)}` }],
+    };
+    expect(
+      personalInData({ 'customer.probe': probe, 'role.probe': { ...probe, group: 'roles' } }),
+    ).toEqual(['customer.probe data.phone', 'customer.probe data.address']);
   });
 });

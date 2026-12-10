@@ -500,9 +500,7 @@ tapar importes en Quién hizo qué, para todos los módulos: el grupo de la audi
 margen, un precio de compra, la caja, un cobro o un pago, una cuenta corriente, una venta de otro día),
 el permiso que lo deja ver en la pantalla de donde viene la acción (`shownWith`). `audit-log` no manda
 ese valor a quien no tiene el permiso, sino la marca de tapado, y la vista dibuja la acción igual, con
-«$ •••» en su lugar. El código de hoy todavía tiene la inclusión de «Ver costos» en el
-`extends` de `src/shared/assembly/permissions.ts`: se saca en E1a, con `shownWith` en los grupos de `catalog` y
-`price-lists`.
+«$ •••» en su lugar.
 
 ### Cuándo se ve el ojo
 

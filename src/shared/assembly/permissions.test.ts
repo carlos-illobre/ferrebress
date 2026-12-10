@@ -10,8 +10,7 @@ const closedCatalog = {
     'users.manage': 'users.view',
     'users.cut': 'users.view',
     'roles.manage': 'users.view',
-    // Hasta E1a.23, que pone `shownWith` en Quién hizo qué y saca «Ver costos».
-    'audit-log.view': 'price-lists.costs users.view',
+    'audit-log.view': 'users.view',
   },
   sales: {
     'sales.sell': '',
