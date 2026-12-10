@@ -148,7 +148,8 @@ const exists = (c: Context, other: { id: string; inactive: boolean }) =>
   );
 
 // Un dato (R1.7): solo si sigue siendo el que se vio; si no, 409 con el de ahora. Del vendedor, el
-// teléfono y el correo, Quién hizo qué guarda solo qué cambió (R9.1, E11).
+// teléfono y el correo, Quién hizo qué guarda solo qué cambió (R9.1, E11): los saca la auditoría al
+// anotar, por los `privateFields` de `suppliers.changed`.
 async function change(
   ctx: PriceListsContext,
   c: Context,
@@ -169,9 +170,7 @@ async function change(
   ctx.record(c, 'suppliers.changed', {
     targets: [supplierTarget(after)],
     data: { field },
-    ...(!privateSupplierFields.includes(field) && {
-      changes: { [field]: { before: now[field], after: value } },
-    }),
+    changes: { [field]: { before: now[field], after: value } },
   });
   return c.json<SupplierResponse>(responseOf(after, seesCosts(c)));
 }

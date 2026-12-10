@@ -379,7 +379,7 @@ programador, el automático y los de la etapa b:
 | Evento | Texto | Con |
 |---|---|---|
 | `suppliers.created` | «Dio de alta al proveedor <nombre>» | El nombre; de los datos del vendedor, solo cuáles se cargaron |
-| `suppliers.changed` | «Cambió <dato> de <proveedor>» | Lo anterior y lo nuevo, salvo el vendedor, el teléfono y el correo: de esos solo qué cambió (R9.1, E11) |
+| `suppliers.changed` | «Cambió <dato> de <proveedor>» | Lo anterior y lo nuevo, salvo el vendedor, el teléfono y el correo: de esos solo qué cambió, que la auditoría saca al anotar por `privateFields` (R9.1, E11) |
 | `suppliers.terms-changed` | «Cambió cómo cobra <proveedor>» | Lo anterior, lo nuevo y cuántos costos cambiaron (E22) |
 | `suppliers.deactivated`, `suppliers.reactivated` | «Dio de baja a…», «Reactivó a…» | Cuántos perdieron su costo y cuántos quedaron dados de baja |
 | `lists.uploaded` | «Subió la lista <archivo>» | El archivo y su alcance; el proveedor, si se sabe |

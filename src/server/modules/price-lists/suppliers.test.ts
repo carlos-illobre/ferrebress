@@ -162,7 +162,7 @@ describe('los proveedores', () => {
     expect(saved.body.phone).toBe('11 2222-2222');
     const event = kit.audited('suppliers.changed').at(-1);
     expect(event?.data).toEqual({ field: 'phone' });
-    expect(event?.changes).toBeUndefined();
+    expect(event?.changes).toEqual({ phone: { changed: true } });
     expect(JSON.stringify(event)).not.toContain('1111');
     expect(kit.audited('suppliers.created').at(-1)?.data).toEqual({ filled: ['phone'] });
   });

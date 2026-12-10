@@ -1,5 +1,5 @@
 // Los tipos de acción de las listas de precios (capítulo 08, R9.1) en Quién hizo qué.
-import type { SupplierField } from '../contracts/price-lists.ts';
+import { privateSupplierFields, type SupplierField } from '../contracts/price-lists.ts';
 import { type Entry, named, text } from './kinds.ts';
 
 const fieldNames: Record<SupplierField, string> = {
@@ -40,6 +40,8 @@ export const priceListsTypes = {
     icon: 'notebook-pen',
     name: 'Cambió un dato de un proveedor',
     shows: ['field'],
+    // Del vendedor, el teléfono y el correo queda solo que cambiaron (R9.1, E11).
+    privateFields: privateSupplierFields,
     says: (e) => [text(`Cambió ${fieldOf(e.data.field)} de `), supplier(e)],
   },
   'suppliers.terms-changed': {
