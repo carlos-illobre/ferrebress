@@ -35,6 +35,11 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
   | Negocio | Ver cómo va el negocio · Ver la ganancia · Cargar gastos · Cómo va el negocio completo | 14 · R9.2; «Cómo va el negocio completo», R9.2 |
   | Administración | Cargar el certificado de ARCA, que se suma a los de Zócalo | 10 · R10.13 |
 
+  **Al armar un rol se ven todos los permisos de esta tabla,** también los de una parte de la
+  aplicación que todavía no está hecha, como «Vender» o «Cerrar la caja»: así los roles quedan
+  listos para cuando llegue cada parte, y tildar uno de esos no deja hacer nada hasta entonces. El
+  Administrador los tiene todos, salvo los del Superadministrador (Zócalo 02 · R7.4).
+
   «Ver quién hizo qué» (Zócalo 05 · R3.1) no incluye ningún permiso de ver de Ferrebress: en sus
   acciones, los costos y los importes se tapan a quien no tiene el permiso que los muestra (05 · R3.1
   y R3.2).

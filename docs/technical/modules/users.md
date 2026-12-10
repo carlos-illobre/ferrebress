@@ -824,8 +824,10 @@ En una instalación nueva, el comando del primer Administrador (R1.2) le da los 
   sus opciones) piden la sesión dentro de la ruta, porque miran además que se haya pasado por Google hace
   poco: la prueba las nombra aparte.
 - **El ícono de cada permiso y de cada grupo** (`frame/permission-icons.ts`) cubre el catálogo entero: el
-  de la maqueta si la vista ya lo dibuja y, si no, uno parecido de los que dibuja; una prueba exige uno por
-  permiso y por grupo.
+  de la maqueta elegida (`docs/design/mockups/v15/desktop/users/people.js`) y, para los que la maqueta no
+  tiene, uno de los que dibujan las vistas. Una prueba exige uno por permiso y por grupo, y otra los
+  compara con la maqueta por el nombre. Los que no dibuja otro juego de íconos están en
+  `ui/icon/permission-shapes.tsx`, que suman Roles y «Sin permiso».
 - **Lo incluido se cierra en el catálogo** (`includes` y `extends`, ADR-027), y la pantalla del rol
   tilda lo incluido con candado (E70, E94). «Vender sobre el límite» y «Ajustar la caja» no los incluye
   nadie (E66): lo prueba el catálogo.
@@ -908,6 +910,8 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
 - **El teclado** de las dos pestañas (§ 20) pasa a `modules/users/shortcuts/keys.ts`
   (keyboard-shortcuts.md § 7.3), con el nombre de cada acción; la O sigue siendo del modo.
 - **Los textos** que nombran permisos usan el nombre del catálogo, nunca uno escrito a mano.
+- **Roles lista el catálogo entero** (02 · R7.1), también los permisos de las partes que todavía no
+  existen; el arranque se los da al Administrador, salvo los del Superadministrador (§ 25.3).
 
 ### 25.8. Seguridad (suma a § 21)
 

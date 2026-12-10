@@ -52,7 +52,9 @@ export function createAccess(platform: Platform) {
 // transacción (§ 16); queda anotado. Los del Superadministrador no (Zócalo 02 · R7.4): los recibe él
 // cuando el arranque lo conozca (users.md § 25.3).
 // Y cada rol recibe lo que incluyen sus permisos, aunque la inclusión sea más nueva (R7.1).
-const permissionIds = catalog.permissions.filter((one) => !one.superadmin).map((one) => one.id);
+export const adminPermissionIds = catalog.permissions
+  .filter((one) => !one.superadmin)
+  .map((one) => one.id);
 const inclusions = catalog.permissions.flatMap((one) =>
   one.includes.map((included) => [one.id, included] as const),
 );
@@ -61,7 +63,7 @@ async function addNewPermissions(platform: Platform, memory: { forget: (keys: 'a
   const [added, included] = await platform.db.transaction().execute(async (trx) => {
     const data = rolesData(trx as Kysely<RolesTables>);
     return [
-      await data.addNewPermissions(permissionIds),
+      await data.addNewPermissions(adminPermissionIds),
       await data.addIncluded(inclusions),
     ] as const;
   });

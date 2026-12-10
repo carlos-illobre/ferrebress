@@ -12,11 +12,14 @@ import {
 } from '../../../../modules/frame/model.ts';
 import { useShortcutHints } from '../../../../platform/view/shortcut-hints.ts';
 import { Button } from '../../ui/button/Button.tsx';
-import { Icon } from '../../ui/icon/Icon.tsx';
+import { addShapes, Icon } from '../../ui/icon/Icon.tsx';
+import { permissionShapes } from '../../ui/icon/permission-shapes.tsx';
 import { Say } from '../../ui/say/Say.tsx';
 import { useFrame } from '../context.ts';
 import './NoPermission.css';
 import { privateProps } from '../../../../platform/view/private.ts';
+
+addShapes(permissionShapes);
 
 // `first`: la primera opción que sí puede usar, y cómo ir (las da el marco).
 export function NoPermission({

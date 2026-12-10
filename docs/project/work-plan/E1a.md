@@ -65,7 +65,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.38 | Las teclas en los textos | 5 | E1a.27 | Libre | medio |
 | E1a.39 | Usuarios y Roles en la 1.5 | 6 | E1a.22, E1a.25, E1a.29, E1a.30 | Libre | medio |
 | E1a.40 | Configuración → Atajos de teclado en la 1.5 | 6 | E1a.08, E1a.09, E1a.16, E1a.36 | Libre | medio |
-| E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | Libre | medio |
+| E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | Libre | alto |
 | E1a.42 | El paso de ruta `reauth` | 1 | — | Hecho | alto |
 | E1a.43 | Cierre de la entrega | 7 | Todos los anteriores | Libre | alto |
 
@@ -1116,7 +1116,11 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   con su permiso; la tarjeta muestra sesiones y celulares solo con «Cortar sesiones y huellas».
 - **Terminado cuando:** Zócalo 02 · E81, E86 y E87 (leídos con 02 · R9.3); las pruebas de los escenarios
   de hoy de Usuarios y Roles con los conductores de la 1.5; las capturas en claro y oscuro, en el celular
-  y la computadora; la pestaña Roles se baja al abrirse (users.md § 22); `pnpm check`.
+  y la computadora; la pestaña Roles se baja al abrirse (users.md § 22); cada permiso y cada grupo lleva el
+  ícono de la maqueta (`people.js`; los de `frame/permission-icons.ts`, que compara
+  `permission-icons.test.ts`), y Roles y «Sin permiso» de la 1.5 dibujan todos los de
+  `permission-icons.ts`, también los que hoy llegan solo con otras pantallas (`calculator`, `calendar`,
+  `history` y los demás de los juegos que se bajan a pedido), con una prueba que lo mira; `pnpm check`.
 - **Ojo:** los textos que nombran permisos usan el nombre del catálogo. Lo que se ve según el permiso lo
   decide el modelo con `can()`; la vista solo dibuja.
 
@@ -1147,16 +1151,20 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Diseño:** `assembly.md`, tarea 4.
 - **Depende de:** E1a.31 y E1a.35.
 - **Ola:** 6 (va a la vez que E1a.39 y E1a.40).
-- **Código común:** ninguno (cambia la configuración de `pnpm imports` en `tools/`).
-- **Esfuerzo:** medio.
+- **Código común:** toma `src/shared/contracts/` (`can.ts`, `roles.ts`, `sign-in.ts` y
+  `administration.ts` importan el armado), `src/shared/audit-log/platform.ts`, `src/shared/assembly/`, el
+  `main.ts` de cada lado (`src/app/main.ts`, `src/server/main.ts`) y la configuración de `pnpm imports`.
+- **Esfuerzo:** alto.
 - **Leer:**
   1. `assembly.md` § 6.
   2. Arquitectura, «Lo genérico y lo de la ferretería» y «Controles en `pnpm check`».
   3. ADR-025.
   4. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   5. Reutiliza: el control de importaciones de hoy en `tools/checks/`.
-- **Entrega:** `pnpm imports` rechaza que un módulo genérico importe `assembly/` o un módulo de la
-  ferretería, y que algo que no sea un `main.ts` o una prueba importe `assembly/`.
+- **Entrega:** el catálogo de permisos y el registro de los ajustes les llegan a los módulos de los dos
+  lados y a los contratos compartidos desde el `main.ts` de cada lado (unos 35 archivos), y `pnpm imports`
+  rechaza que un módulo genérico importe `assembly/` o un módulo de la ferretería, y que algo que no sea un
+  `main.ts` o una prueba importe `assembly/`.
 - **Terminado cuando:** una prueba del control con un import prohibido de cada clase; `pnpm check` en
   verde sobre todo el código.
 - **Ojo:** si algo de lo hecho rompe la regla, se arregla moviéndolo a su registro, no con una excepción.
