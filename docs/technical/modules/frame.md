@@ -568,3 +568,14 @@ constitución, «Trabajo en paralelo»; la 14 y la 15 no dependen de nada):
     - `icon/` es una copia de la de `basic/` (una vista no importa otra), fuera de `pnpm repeated` hasta
       que se borre `basic/`.
     - Lo que se mueve, se queda quieto con `html[data-motion="off"]` (que también pone el sistema).
+    - `button/`: `primary` es la acción principal (el color de la acción y `data-primary`); los demás
+      aspectos van en `look`. La espera de 300 ms es la de `platform/view/waiting.ts`; lo que se dice a
+      partir del segundo es `progress-wait/` (`doing`, `measured` con lo hecho, el total y su texto, y
+      `done` con «Listo»). `row-action/` es un `Button` con `primary` solo si `index === 0`.
+    - `key-hint/` lee la tecla de `shortcut-hints` y se ve solo con `.show-keys`, que pone la capa del
+      teclado; el botón la recibe como `shortcut: { screen, command }`.
+    - `payment-method/` recibe el nombre del medio y toma `--<medio>` y `--<medio>-soft` con variables en
+      línea; apagado, `off: { short, long }`. `palette-pick/` son radios de verdad, con los colores de cada
+      paleta escritos en su CSS por el id (`lavender`, `clay`, `steel`, `forest`).
+    - Los textos de las piezas (el «Entendido» de la ayuda, los de `offline-pill/`, el de `empty/`) los
+      da el modelo.

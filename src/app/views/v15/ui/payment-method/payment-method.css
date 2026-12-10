@@ -1,0 +1,61 @@
+/* El medio de pago (maqueta, index.html «.sw» de los medios): el punto y el fondo suave en el color del
+   medio, que llega por --pay y --pay-soft; elegido, el borde en su color. Apagado, gris, con el motivo
+   corto debajo. */
+.pay-method {
+  display: grid;
+  gap: 4px;
+}
+.pay-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: 52px;
+  padding: 0 var(--s4);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: var(--pay-soft);
+  color: var(--ink);
+  font: 600 16px / 1 var(--font-display);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--time-micro) var(--ease);
+}
+.pay-pick:active {
+  transform: translateY(1px);
+}
+.pay-dot {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pay);
+}
+.pay-name {
+  flex: 1;
+}
+.pay-amount {
+  font-weight: 600;
+}
+.pay-pick:disabled {
+  background: var(--sunken);
+  color: var(--disabled-text);
+  cursor: default;
+}
+.pay-pick:disabled .pay-dot {
+  background: var(--border-strong);
+}
+.pay-method.is-selected .pay-pick {
+  border-color: var(--pay);
+}
+.pay-off {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--s2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+html[data-motion="off"] .pay-method .pay-pick {
+  transition: none;
+}

@@ -1,0 +1,32 @@
+/* La tecla (maqueta, v15.css «La tecla»): chiquita, con el borde de abajo más grueso, en Kanit y lila.
+   La cambiada, violeta llena; la que espera, latiendo suave (quieta con las animaciones apagadas). */
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--pine);
+  font: 600 13px / 1 var(--font-display);
+}
+.key-changed {
+  border-color: var(--pine);
+  background: var(--pine);
+  color: var(--on-pine);
+}
+.key-waiting {
+  animation: key-wait 1.2s var(--ease) infinite alternate;
+}
+@keyframes key-wait {
+  to {
+    opacity: 0.45;
+  }
+}
+html[data-motion="off"] .key-waiting {
+  animation: none;
+}

@@ -1,0 +1,218 @@
+/* La muestra de colores (maqueta, v15.css «La muestra de colores» y phone.css): cada paleta con sus
+   colores escritos acá (--s-*), no con los de la puesta, en claro y en oscuro. La elegida lleva el anillo
+   violeta y el tilde; al apuntar sube 2 px. */
+.palette-pick {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.pal-sw {
+  display: grid;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--text-2);
+  font: 700 13px / 16px var(--font);
+  text-align: center;
+  cursor: pointer;
+  transition: transform var(--time-micro) var(--ease);
+}
+.pal-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.pal-sw:hover {
+  transform: translateY(-2px);
+  color: var(--ink);
+}
+.pal-sw.is-selected {
+  color: var(--ink);
+  font-weight: 800;
+}
+.pal-mini {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 66px;
+  padding: 9px;
+  border-radius: 14px;
+  background: var(--s-bg);
+  box-shadow: inset 0 0 0 1px var(--s-border);
+}
+.pal-sw.is-selected .pal-mini {
+  box-shadow:
+    0 0 0 2px var(--pine),
+    inset 0 0 0 1px var(--s-border);
+}
+.pal-sw:has(.pal-input:focus-visible) .pal-mini {
+  outline: 2px solid var(--pine);
+  outline-offset: 3px;
+}
+.pal-card {
+  flex: 1;
+  display: grid;
+  gap: 5px;
+  padding: 7px 8px 8px;
+  border-radius: 9px;
+  background: var(--s-card);
+  box-shadow:
+    0 0 0 1px var(--s-border),
+    0 1px 3px rgb(0 0 0 / 0.08);
+}
+.pal-card i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+}
+.pal-card .l1 {
+  width: 74%;
+  background: var(--s-ink);
+}
+.pal-card .l2 {
+  width: 48%;
+  background: var(--s-text);
+}
+.pal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3px;
+}
+.pal-card .pal-sel {
+  width: 16px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--s-pine);
+}
+.pal-card .pal-act {
+  width: 32px;
+  height: 11px;
+  border-radius: 6px;
+  background: var(--s-act);
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.14);
+}
+.pal-check {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--pine);
+  box-shadow: 0 0 0 2px var(--surface);
+  color: var(--on-pine);
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity var(--time-micro) var(--ease),
+    transform var(--time-micro) var(--ease);
+}
+.pal-check .icon {
+  width: 13px;
+  height: 13px;
+}
+.pal-sw.is-selected .pal-check {
+  opacity: 1;
+  transform: none;
+}
+.pal-sw[data-v="lavender"] {
+  --s-bg: #f5f2fc;
+  --s-card: #fff;
+  --s-border: #e7e3eb;
+  --s-ink: #280d5f;
+  --s-text: #6e629f;
+  --s-pine: #7645d9;
+  --s-act: #1fc7d4;
+}
+.pal-sw[data-v="clay"] {
+  --s-bg: #fbf5ee;
+  --s-card: #fff;
+  --s-border: #ede3d9;
+  --s-ink: #2e1b10;
+  --s-text: #83614c;
+  --s-pine: #1d6f8c;
+  --s-act: #f47b20;
+}
+.pal-sw[data-v="steel"] {
+  --s-bg: #f0f3f7;
+  --s-card: #fff;
+  --s-border: #e1e6ed;
+  --s-ink: #13233a;
+  --s-text: #56667d;
+  --s-pine: #2d5bd8;
+  --s-act: #ffc21a;
+}
+.pal-sw[data-v="forest"] {
+  --s-bg: #f1f4ec;
+  --s-card: #fff;
+  --s-border: #e2e7db;
+  --s-ink: #1b2b1f;
+  --s-text: #596b5c;
+  --s-pine: #2e6b4a;
+  --s-act: #8bc53f;
+}
+html[data-theme="dark"] .pal-sw[data-v="lavender"] {
+  --s-bg: #08060b;
+  --s-card: #27262c;
+  --s-border: #383241;
+  --s-ink: #f4eeff;
+  --s-text: #b8add2;
+  --s-pine: #ab85fc;
+  --s-act: #1fc7d4;
+}
+html[data-theme="dark"] .pal-sw[data-v="clay"] {
+  --s-bg: #0c0907;
+  --s-card: #2a2420;
+  --s-border: #3d342e;
+  --s-ink: #fbf1e8;
+  --s-text: #cdb4a2;
+  --s-pine: #55b6d6;
+  --s-act: #f7892f;
+}
+html[data-theme="dark"] .pal-sw[data-v="steel"] {
+  --s-bg: #07090d;
+  --s-card: #1f242c;
+  --s-border: #2f3642;
+  --s-ink: #eef3fa;
+  --s-text: #a9b6c9;
+  --s-pine: #7a9cff;
+  --s-act: #ffc21a;
+}
+html[data-theme="dark"] .pal-sw[data-v="forest"] {
+  --s-bg: #070a08;
+  --s-card: #222823;
+  --s-border: #313931;
+  --s-ink: #eef5ec;
+  --s-text: #adbdae;
+  --s-pine: #6cc497;
+  --s-act: #9ad14b;
+}
+@media (max-width: 899px) {
+  .palette-pick {
+    gap: 8px;
+  }
+  .pal-mini {
+    height: 56px;
+    padding: 7px;
+  }
+}
+html[data-motion="off"] :is(.pal-sw, .pal-check) {
+  transition: none;
+}
+html[data-motion="off"] .pal-input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.pal-sw:hover {
+  transform: none;
+}

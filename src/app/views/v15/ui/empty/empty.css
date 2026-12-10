@@ -1,0 +1,38 @@
+/* La lista vacía (maqueta, v15.css «Estado vacío»): el ícono en una tarjetita al centro, el título y la
+   acción debajo, sin texto que explique a la vista. */
+.empty {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--s3);
+  padding: var(--s10) var(--s6);
+  text-align: center;
+  color: var(--text-2);
+}
+.empty-badge {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  color: var(--pine-text);
+}
+.empty-title {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  font: 600 18px / 24px var(--font-display);
+  color: var(--ink);
+}
+.empty-line {
+  margin: 0;
+  max-width: 420px;
+}
+@media (max-width: 899px) {
+  .empty {
+    padding: var(--s8) var(--s4);
+  }
+}

@@ -33,7 +33,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.06 | Las sesiones cortadas, `isActive` y «Salir» que avisa | 1 | — | Hecho | alto |
 | E1a.07 | El catálogo de permisos con `Need` | 2 | E1a.01 | Hecho | alto |
 | E1a.08 | Las piezas del kit, primera parte (ayuda, pestañas, «…», hojas) | 2 | E1a.04 | Hecho | medio |
-| E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | En curso | medio |
+| E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | Hecho | medio |
 | E1a.10 | El tapado por permiso y lo personal en Quién hizo qué | 2 | E1a.01, E1a.04 | Hecho | alto |
 | E1a.11 | El registro del menú y qué ve cada persona | 2 | E1a.01 | Hecho | medio |
 | E1a.12 | El ojo y la pieza del importe | 2 | E1a.01, E1a.04 | Hecho | medio |
@@ -365,7 +365,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   4. Maqueta: `docs/design/mockups/v15/common/index.html` y `phone.html`; `design-notes.md`, «Piezas».
   5. ADR-026.
-  6. Reutiliza: `src/app/platform/view/shortcut-hints.ts` (las teclas a la vista).
+  6. Reutiliza: `src/app/platform/view/shortcut-hints.ts` (las teclas a la vista), `waiting.ts` (la espera
+     del botón) y las piezas de E1a.08 (`help/` para cada «?»).
 - **Entrega:** las filas de ajustes y de ir a otra pantalla, el número grande, el encabezado de grupo, la
   lista vacía, el botón principal, el medio de pago con su color, las marcas de lo hecho sin conexión, la
   muestra de colores, la espera con avance y las teclas.

@@ -1,0 +1,51 @@
+/* La espera con avance (maqueta, v15.css «.progress-note» y «.spinner»): qué hace, en lila, con la barra
+   en el color de la acción o la ruedita que gira. La ruedita sigue girando con las animaciones apagadas:
+   es lo que dice que sigue trabajando. */
+.progress-wait {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text-2);
+}
+.progress-wait.is-done {
+  color: var(--success-text);
+}
+.progress-wait progress {
+  width: 160px;
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--sunken);
+  appearance: none;
+}
+.progress-wait progress::-webkit-progress-bar {
+  border-radius: 3px;
+  background: var(--sunken);
+}
+.progress-wait progress::-webkit-progress-value {
+  border-radius: 3px;
+  background: var(--action);
+}
+.progress-wait progress::-moz-progress-bar {
+  border-radius: 3px;
+  background: var(--action);
+}
+.progress-text {
+  color: var(--text-3);
+}
+.progress-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2.5px solid var(--pine);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: progress-spin 0.8s linear infinite;
+}
+@keyframes progress-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

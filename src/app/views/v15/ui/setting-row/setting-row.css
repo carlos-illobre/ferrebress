@@ -1,0 +1,39 @@
+/* La fila de un ajuste (maqueta, block.css «.setting»): el nombre arriba a la izquierda, el rango chico
+   debajo y el control a la derecha, ocupando las dos líneas; una raya fina entre filas. */
+.setting {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px var(--s5);
+  padding: 14px var(--s5);
+  border-bottom: 1px solid var(--border);
+}
+.setting:last-child {
+  border-bottom: 0;
+}
+.s-name {
+  display: flex;
+  align-items: center;
+  font-weight: 750;
+  color: var(--ink);
+}
+.s-range {
+  grid-column: 1;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.s-ctl {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s2);
+}
+@media (max-width: 899px) {
+  .setting {
+    padding: 12px var(--s4);
+  }
+}
