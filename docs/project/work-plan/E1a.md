@@ -618,14 +618,17 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   6. Reutiliza: `guards.record` y `proven` (el mismo camino para un parámetro que solo arma un módulo).
      Dónde están: `src/server/platform/guards.ts` (`guards.record`, `proven`).
-  7. Zócalo 05 · R2.2, R7.3, R7.4, E57 y E59; Zócalo 08 · R12.1 y E48 (el «05 · E48» de «Terminado
-     cuando» es este: la marca sin conexión es del capítulo 08).
+  7. Zócalo 05 · R2.2, R7.3, R7.4, E57 y E59; Zócalo 08 · R12.1 y E48 (la marca sin conexión es del
+     capítulo 08); `docs/chapters/05-audit-log/rules.md` R7.4 y E69.
   8. Para las rutas de prueba de `mcp` y `offline`: `testRoutes` de `src/server/testing/sign-in/sign-in-server.ts`.
 - **Entrega:** el autor que reciben las fachadas que escriben; en Quién hizo qué, la marca «vía IA» con
-  el nombre de la IA, el filtro «vía IA» en «Tipo» y «Hecho sin conexión» con las dos horas.
+  el nombre de la IA, el filtro «Vía IA» como un botón aparte (Alt I) que aparece solo cuando `mcp` lo
+  ofrece con `offerViaAiFilter()`, y «Hecho sin conexión» con las dos horas y, si la hora es la del
+  celular, también esa marca.
 - **Terminado cuando:** Zócalo 05 · E66 a E68 y 05 · E66, E67, con una función de prueba registrada como
-  lo hará `mcp`; 05 · E48 (la marca sin conexión); el filtro usa el índice parcial (se mira el plan),
-  dentro de la meta de `GET /api/audit-log`; `pnpm check`.
+  lo hará `mcp`; 05 · R7.4 y E69, con el filtro ofrecido como lo hará `mcp`; Zócalo 05 · E59; Zócalo
+  08 · E48 (la marca sin conexión); el filtro usa el índice parcial (se mira el plan) y `via=ai` está en
+  el peor caso de `query-perf.test.ts`, que pasa con `AUDIT_PERF=1`; `pnpm check`.
 - **Ojo:** `via` no lo puede poner un módulo ni el dispositivo: solo el parámetro que arma `mcp`. La hora
   de lo hecho sin conexión llega solo por `Actor.offline`; una ruta con conexión nunca acepta una hora en
   el cuerpo. El registro de `mcp` llega después de E9: acá se prueba con uno de mentira.

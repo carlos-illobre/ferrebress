@@ -1,5 +1,6 @@
 // Los filtros de la lista (R4.5): hecho por, hecho a, fecha y tipo, que se combinan; cada uno abre su
-// lista encima, con su tecla en la computadora. «Sacar los filtros» vuelve a mostrar todo.
+// lista encima, con su tecla en la computadora. «Vía IA», aparte y solo con la parte de conectar una
+// IA, se prende y se apaga (R7.4). «Sacar los filtros» vuelve a mostrar todo.
 import type { AuditPage } from '@ferrebress/shared/contracts/audit-log';
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
@@ -128,6 +129,19 @@ export function Filters() {
       <Chip which="to">{texts.to}</Chip>
       <Chip which="dates">{texts.dates}</Chip>
       <Chip which="kind">{texts.kind}</Chip>
+      {log.viaAi && (
+        <button
+          type="button"
+          class={log.viaAi.on ? 'audit-chip on' : 'audit-chip'}
+          aria-pressed={log.viaAi.on}
+          data-mark=""
+          onClick={log.viaAi.toggle}
+        >
+          <Icon name="sparkles" size="small" />
+          {texts.viaAi}
+          {keys.viaAi && <kbd>{keys.viaAi}</kbd>}
+        </button>
+      )}
       {hasFilters(log.filters) && (
         <Button
           look="plain"

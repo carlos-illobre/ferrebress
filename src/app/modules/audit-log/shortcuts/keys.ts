@@ -5,6 +5,7 @@ export const keys: Record<string, string> = {
   'audit-log.to': 'Alt+A',
   'audit-log.dates': 'Alt+F',
   'audit-log.kind': 'Alt+T',
+  'audit-log.viaAi': 'Alt+I',
   'audit-log.clearFilters': 'Alt+X',
   'audit-log.live': 'Alt+R',
   'audit-log.newOnes': 'Alt+N',

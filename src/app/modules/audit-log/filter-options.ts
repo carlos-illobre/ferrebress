@@ -1,6 +1,6 @@
 // Lo que ofrece cada filtro de Quién hizo qué (R4.5) y lo que dice cuando está puesto: las personas
 // (también las dadas de baja y las borradas, E30), el sistema y alguien sin entrar, los atajos de
-// fecha, y los colores, lo hecho vía IA, los grupos y los tipos del catálogo.
+// fecha, y los colores, los grupos y los tipos del catálogo. «Vía IA» va aparte (R7.4).
 import { catalog, type Group, groups } from '@ferrebress/shared/audit-log/index';
 import type { AuditPerson } from '@ferrebress/shared/contracts/audit-log';
 import { type Filters as Chosen, sortedPeople } from './logic.ts';
@@ -27,7 +27,6 @@ function nameOf(people: AuditPerson[], id: string | undefined): string | undefin
 function kindName(kind: Chosen['kind']): string | undefined {
   if (!kind) return undefined;
   if ('tone' in kind) return kind.tone === 'amber' ? texts.amberKind : texts.redKind;
-  if ('via' in kind) return texts.viaAiKind;
   if ('group' in kind) return groups[kind.group as Group];
   return catalog[kind.type]?.name;
 }
@@ -84,7 +83,6 @@ function kindOptions(chosen: Chosen): Option[] {
     option(texts.all, undefined),
     option(texts.amberKind, { tone: 'amber' }),
     option(texts.redKind, { tone: 'red' }),
-    option(texts.viaAiKind, { via: 'ai' }),
     ...(Object.keys(groups) as Group[])
       .filter((group) => group !== 'other')
       .flatMap((group) => [option(groups[group], { group }), ...types(group)]),

@@ -38,6 +38,13 @@ entero (Zócalo 05).
 
 - **R4.4** **En rojo, además de lo de Zócalo,** una venta anulada.
 
+## 7. Con otras extensiones
+
+- **R7.4** **Zócalo 05 · R7.4 se lee así en Ferrebress:** el filtro «Vía IA» lo ve todo el que ve Quién
+  hizo qué, sin otro permiso, pero recién cuando existe la parte de conectar una IA (19); sin ella no
+  aparece. Es un botón aparte, al lado de «Tipo», que se prende y se apaga y se combina con los demás
+  filtros.
+
 ## Escenarios
 
 - **E57** **Dado** una venta hecha sin conexión a las 10:15 que llegó al servidor a las 12:40,
@@ -53,3 +60,7 @@ entero (Zócalo 05).
   **entonces** la unión está en el grupo «Catálogo» y la venta, en «Vender».
 - **E66** **Dado** una IA conectada por una persona, **cuando** consulta las ventas de la semana, **entonces** queda anotado que esa persona, vía IA, consultó las ventas de la semana, sin los importes de la respuesta.
 - **E67** **Dado** una IA conectada que arma un presupuesto que la persona confirma, **cuando** se mira Quién hizo qué, **entonces** está el presupuesto, de esa persona, marcado «vía IA» con el nombre de la IA.
+- **E69** **Dado** una persona que ve Quién hizo qué y no tiene «Conectar una IA», **cuando** abre la
+  pestaña sin la parte de conectar una IA, **entonces** no hay filtro «Vía IA»; **y cuando** esa parte
+  existe, ve el botón «Vía IA» y, al prenderlo junto con «Tipo: Rechazos y sin confirmar», ve solo los
+  rechazos y lo no confirmado que hicieron las IA conectadas.

@@ -49,7 +49,7 @@ export const texts = {
   apply: 'Aplicar',
   amberKind: 'Rechazos y sin confirmar',
   redKind: 'Lo que borra o saca',
-  viaAiKind: 'Vía IA',
+  viaAi: 'Vía IA',
   // El detalle (R4.7).
   red: 'Borra o saca',
   amber: 'Revisar',

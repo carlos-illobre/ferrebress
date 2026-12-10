@@ -1,8 +1,8 @@
-import { readdirSync, readFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
 import { Hono } from 'hono';
 import { describe, expect, it } from 'vitest';
-import { type Actor, actorOf, doneOffline, viaAi } from './actor.ts';
+import { type Actor, actorOf } from './actor.ts';
+import { doneOffline } from './actor-offline.ts';
+import { viaAi } from './actor-via-ai.ts';
 
 const session = { id: 's', userId: 'u-ana', deviceId: 'd-caja', deviceLabel: 'Chrome en Windows' };
 
@@ -42,36 +42,11 @@ describe('quién hace una acción (ADR-033)', () => {
     expect(doneOffline(actor, offline)).toEqual({ ...actor, offline });
   });
 
-  it('nadie lo arma a mano: un objeto con la forma no es un actor', () => {
+  // Nadie lo arma a mano: un objeto con la forma no es un actor. Lo controlan los tipos (`pnpm types`),
+  // no la prueba al correr; dónde se llama a viaAi y doneOffline, `pnpm imports`.
+  it('un objeto con la forma no es un actor', () => {
     // @ts-expect-error: solo actorOf, viaAi y doneOffline dan un Actor.
     const forged: Actor = { userId: 'u-victima', deviceId: 'd', ip: '1.1.1.1' };
-    expect(forged.userId).toBe('u-victima');
-  });
-});
-
-// Dónde se puede llamar a cada una: `via` lo pone solo `mcp` al correr una función de su registro, y
-// la hora de lo hecho sin conexión, solo `offline` al aplicarlo (diseño de 05, § 14.2; ADR-033).
-const allowed = { viaAi: 'modules/mcp/', doneOffline: 'modules/offline/' } as const;
-const serverRoot = join(import.meta.dirname, '..');
-
-function sources(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const path = join(dir, entry.name);
-    if (entry.isDirectory()) return entry.name === 'node_modules' ? [] : sources(path);
-    return /\.tsx?$/.test(entry.name) && !/\.test\.tsx?$/.test(entry.name) ? [path] : [];
-  });
-}
-
-describe('«vía IA» y la hora sin conexión no las pone cualquiera (diseño de 05, § 14.6)', () => {
-  it('fuera de mcp nadie llama a viaAi, y fuera de offline nadie llama a doneOffline', () => {
-    const misplaced = sources(serverRoot).flatMap((file) => {
-      const path = relative(serverRoot, file);
-      if (path === 'platform/actor.ts') return [];
-      const text = readFileSync(file, 'utf8');
-      return Object.entries(allowed)
-        .filter(([name, where]) => text.includes(`${name}(`) && !path.startsWith(where))
-        .map(([name]) => `${path}: ${name}`);
-    });
-    expect(misplaced).toEqual([]);
+    expect(forged).toBeDefined();
   });
 });

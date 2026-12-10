@@ -1,10 +1,12 @@
-// El autor de lo anotado en Quién hizo qué (05 · E66, E67; Zócalo 05 · E57, E66 a E68): lo que pide
-// una IA conectada queda de la persona, marcado «vía IA» con el nombre de la IA, y se filtra; mirar sin
-// IA no se anota; lo hecho sin conexión lleva sus dos horas.
+// El autor de lo anotado en Quién hizo qué (05 · E66, E67; Zócalo 05 · E57, E66 a E68; Zócalo 08 · E48):
+// lo que pide una IA conectada queda de la persona, marcado «vía IA» con el nombre de la IA, y se
+// filtra; mirar sin IA no se anota; lo hecho sin conexión lleva sus dos horas.
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
 import type { Context } from 'hono';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { type Actor, actorOf, doneOffline, viaAi } from '../../platform/actor.ts';
+import { type Actor, actorOf } from '../../platform/actor.ts';
+import { doneOffline } from '../../platform/actor-offline.ts';
+import { viaAi } from '../../platform/actor-via-ai.ts';
 import { createGuards } from '../../platform/guards.ts';
 import type { Platform } from '../../platform/modules.ts';
 import { createRolesKit, minutes, type RolesKit } from '../../testing/users/roles-kit.ts';
@@ -100,7 +102,7 @@ describe('Quién hizo qué: el autor, «vía IA» y lo hecho sin conexión', () 
     expect(kit.server.platform.audit.read(2026)).toHaveLength(before);
   });
 
-  it('Zócalo 05 · E57: lo hecho sin conexión 2 h 25 min antes de llegar se ve con las dos horas, sin «vía IA»', async () => {
+  it('Zócalo 05 · E57 y Zócalo 08 · E48 (lo de Quién hizo qué): lo hecho sin conexión 2 h 25 min antes de llegar se ve con las dos horas, sin «vía IA»', async () => {
     expect((await seller.device.request('/api/test-offline', {})).status).toBe(200);
     // La más vieja: va en la hora en que se hizo, no en la de llegada.
     const shown = (await byType('quotes.created')).at(-1);

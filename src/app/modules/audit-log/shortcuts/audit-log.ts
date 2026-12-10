@@ -1,5 +1,5 @@
-// Los atajos de Quién hizo qué (05 · R4.5, R4.6): cada filtro, sacar los filtros, «Actualizar solo» y
-// «3 nuevas». Las teclas de arranque están en keys.ts.
+// Los atajos de Quién hizo qué (05 · R4.5, R4.6): cada filtro, «Vía IA» si está (R7.4), sacar los
+// filtros, «Actualizar solo» y «3 nuevas». Las teclas de arranque están en keys.ts.
 import { defineShortcuts } from '@ferrebress/keyboard';
 import type { Which } from '../filter-options.ts';
 import { hasFilters } from '../logic.ts';
@@ -17,6 +17,7 @@ export const shortcuts = defineShortcuts<AuditLogState>('audit-log', {
   to: filter('to'),
   dates: filter('dates'),
   kind: filter('kind'),
+  viaAi: { run: (log) => !!log.page && !!log.viaAi && log.viaAi.toggle(), name: texts.viaAi },
   clearFilters: {
     run: (log) => !!log.page && hasFilters(log.filters) && void log.clear(),
     name: texts.clearFilters,

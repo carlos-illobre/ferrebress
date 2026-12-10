@@ -42,6 +42,20 @@ module.exports = {
         ],
       },
     },
+    // «Vía IA» lo pone solo `mcp` y la hora de lo hecho sin conexión solo `offline` (diseño de 05,
+    // § 14.6; ADR-033): nadie más importa lo que los suma al actor.
+    {
+      name: 'via-ia-solo-desde-mcp',
+      severity: 'error',
+      from: { pathNot: '^src/server/modules/mcp/' },
+      to: { path: '^src/server/platform/actor-via-ai\\.ts$' },
+    },
+    {
+      name: 'sin-conexion-solo-desde-offline',
+      severity: 'error',
+      from: { pathNot: '^src/server/modules/offline/' },
+      to: { path: '^src/server/platform/actor-offline\\.ts$' },
+    },
     {
       name: 'platform-sin-negocio',
       severity: 'error',

@@ -12,19 +12,22 @@ import { formatTime } from '../../platform/time.ts';
 
 export type Who = string | 'system' | 'outsider' | undefined;
 export type Dates = { range: Range } | { from: string; until: string } | undefined;
-export type Kind =
-  | { group: string }
-  | { type: string }
-  | { tone: 'amber' | 'red' }
-  | { via: 'ai' }
-  | undefined;
-export type Filters = { by: Who; to: string | undefined; dates: Dates; kind: Kind };
+export type Kind = { group: string } | { type: string } | { tone: 'amber' | 'red' } | undefined;
+// `via`: solo lo que hizo una IA (R7.4), aparte del tipo y combinable con él.
+export type Filters = {
+  by: Who;
+  to: string | undefined;
+  dates: Dates;
+  kind: Kind;
+  via: 'ai' | undefined;
+};
 
 export const noFilters: Filters = {
   by: undefined,
   to: undefined,
   dates: undefined,
   kind: undefined,
+  via: undefined,
 };
 
 export const hasFilters = (filters: Filters) =>
@@ -50,7 +53,7 @@ export function paramsOf(
     group: pick(kind, 'group'),
     type: pick(kind, 'type'),
     tone: pick(kind, 'tone'),
-    via: pick(kind, 'via'),
+    via: filters.via,
     summary: extra.summary ? '1' : undefined,
     strip: extra.strip ? '1' : undefined,
   };

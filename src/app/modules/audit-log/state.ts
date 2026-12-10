@@ -35,6 +35,7 @@ import {
 } from './loading.ts';
 import { type Dates, type Filters, noFilters, paramsOf } from './logic.ts';
 import { ledgerDays, pagerOf } from './row-lines.ts';
+import { useViaAiOffered } from './via-ai.ts';
 
 // Lo que trajo el servidor, de este dispositivo: la página, el resumen y la tira, y «3 nuevas».
 function useShown() {
@@ -170,6 +171,36 @@ const shownOf = (page: AuditPage | undefined, chosen: AuditView | undefined) => 
   chosenDetail: chosen && page ? detailLines(chosen, page.today) : undefined,
 });
 
+// Filtrar, sacar los filtros y moverse de página. Cambiar un filtro vuelve a la página 1 (E31); el
+// resumen y la tira se piden de nuevo solo si cambió la fecha.
+function useFilterActions(
+  filters: Filters,
+  ask: (f: Filters, page: number, dates: boolean) => void,
+) {
+  const datesChanged = (next: Filters) =>
+    JSON.stringify(next.dates) !== JSON.stringify(filters.dates);
+  const filter = (change: Partial<Filters>) => {
+    const next = { ...filters, ...change };
+    return ask(next, 1, datesChanged(next));
+  };
+  return {
+    filter,
+    // «Vía IA», solo con la parte de conectar una IA (R7.4): prende y apaga, junto con los demás.
+    viaAi: useViaAiOffered() && {
+      on: filters.via === 'ai',
+      toggle: () => filter({ via: filters.via ? undefined : 'ai' }),
+    },
+    clear: () => ask(noFilters, 1, filters.dates !== undefined),
+    goTo: (number: number) => ask(filters, number, false),
+    retry: () => ask(filters, 1, true),
+    // Un número del resumen: su período como fecha, y ese color como tipo (R4.9, E35c).
+    byTone: (tone: 'amber' | 'red' | undefined) => {
+      const dates: Dates = filters.dates ?? { range: 'today' };
+      return filter({ dates, kind: tone && { tone } });
+    },
+  };
+}
+
 function useAuditLogModel() {
   const [wide] = useState(() => !isNarrow()); // local: el ancho de este dispositivo, al abrir
   const people = usePeople();
@@ -186,8 +217,6 @@ function useAuditLogModel() {
   });
   const online = useStore(onlineStore);
   const chosen = useChosen(page, loaded.selected);
-  const datesChanged = (next: Filters) =>
-    JSON.stringify(next.dates) !== JSON.stringify(filters.dates);
   return {
     ...loaded,
     ...shownOf(page, chosen),
@@ -197,20 +226,7 @@ function useAuditLogModel() {
     people,
     online,
     tape: tape ? { date: tape.date, ...(tape.at && { at: tape.at }) } : undefined,
-    // Cambiar un filtro vuelve a la página 1 (E31).
-    filter: (change: Partial<Filters>) => {
-      const next = { ...filters, ...change };
-      return ask(next, 1, datesChanged(next));
-    },
-    clear: () => ask(noFilters, 1, filters.dates !== undefined),
-    goTo: (number: number) => ask(filters, number, false),
-    retry: () => ask(filters, 1, true),
-    // Un número del resumen: su período como fecha, y ese color como tipo (R4.9, E35c).
-    byTone: (tone: 'amber' | 'red' | undefined) => {
-      const dates: Dates = filters.dates ?? { range: 'today' };
-      const next = { ...filters, dates, kind: tone && { tone } };
-      return ask(next, 1, datesChanged(next));
-    },
+    ...useFilterActions(filters, ask),
     openTape: (date: string, at?: string) => setTape({ date, at: at ?? null }),
     closeTape: () => setTape(null),
   };

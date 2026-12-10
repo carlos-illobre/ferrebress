@@ -758,11 +758,12 @@ Lo de las secciones 1 a 13 sigue, salvo donde esta lo cambia.
 - Lo pone solo `mcp` (G7), al correr una función de su registro, con `guards.record` por un parámetro que
   solo arma `mcp` (como `proven`, § 2.1): un módulo no lo puede poner libre.
 - **El actor** (`src/server/platform/actor.ts`, ADR-033) es un tipo sellado: sale de la sesión del pedido
-  con `actorOf(c)`; `viaAi(actor, { name, connectionId })` le suma la IA y `doneOffline(actor, { madeAt,
-  sentAt, timeUnconfirmed })` la hora sin conexión. La fachada lo pasa como `guards.record(c, tipo, {
-  actor, … })`, que pone la persona, la dirección y el nombre del dispositivo del actor, `via` y las horas.
-  `viaAi` se llama solo desde `modules/mcp/` y `doneOffline` solo desde `modules/offline/`: lo controla
-  `actor.test.ts` recorriendo el código del servidor. Ninguna hora sale del cuerpo del pedido.
+  con `actorOf(c)`; `viaAi(actor, { name, connectionId })` (`actor-via-ai.ts`) le suma la IA y
+  `doneOffline(actor, { madeAt, sentAt, timeUnconfirmed })` (`actor-offline.ts`) la hora sin conexión. La
+  fachada lo pasa como `guards.record(c, tipo, { actor, … })`, que pone la persona, la dirección y el
+  nombre del dispositivo del actor, `via` y las horas. `actor-via-ai.ts` lo importa solo `modules/mcp/` y
+  `actor-offline.ts` solo `modules/offline/`: lo controla una regla de `pnpm imports`, que ve el import
+  aunque cambie de nombre. Ninguna hora sale del cuerpo del pedido.
 - **Las horas de lo hecho sin conexión:** `at` es `madeAt` (nunca posterior a `sentAt`) y `arrivedAt` es
   `sentAt`, la hora en que llegó; con `timeUnconfirmed`, la acción va en `sentAt`, con `arrivedAt` y
   `deviceTime` (la del dispositivo, marcada «hora no confirmada»). `arrivedAt` lo tiene solo lo hecho sin
@@ -821,7 +822,10 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   valor que no puede ver sale como la marca de tapado, nunca el número. La acción sale igual, con su
   texto (05 · R3.1).
 - **El filtro «vía IA»:** el parámetro `via=ai`, que se combina con los demás (Zócalo 05 · E66, E67); usa el
-  índice parcial. En la pantalla es una opción de «Tipo», «Vía IA», después de los colores.
+  índice parcial. En la pantalla es un botón aparte, «Vía IA», al lado de «Tipo», que se prende y se apaga
+  (Alt I), como en la maqueta; no es una opción de «Tipo». Lo ve todo el que ve Quién hizo qué, pero solo
+  si está `mcp` (05 · R7.4, E69): `audit-log` da en su `index.ts` `offerViaAiFilter()`, que `mcp` llama al
+  arrancar, y sin esa llamada el modelo no da `viaAi` y la vista no dibuja el botón.
 - **`audit-log.view` ya no incluye `price-lists.costs`** (05 · R3.1; arquitectura, «Los permisos de rol»):
   se saca la inclusión (el `extends` de `src/shared/assembly/permissions.ts`) en la misma tarea que pone el `shownWith`
   de `catalog` y `price-lists`, así nunca hay un momento en que un costo se vea sin el permiso.
@@ -830,7 +834,8 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
 
 - **El texto** (`says`) recibe la marca de tapado y dibuja «$ •••» en su lugar, con la pieza común de `ui/`
   (`Hidden`), la misma de las anomalías; el detalle muestra «Se ve con «Ver costos»» en el «?».
-- **«vía IA»:** una marca junto a quien lo hizo, con el nombre de la IA (05 · E67), y el filtro en «Tipo».
+- **«vía IA»:** una marca junto a quien lo hizo, con el nombre de la IA (05 · E67), y el botón del filtro
+  aparte, solo con `mcp` (05 · R7.4).
 - **La vista 1.5** (`views/v15/audit-log/` y la cinta en `views/v15/audit-log/tape/`), con el modelo de
   hoy: el resumen con los números, la tira, los filtros, el libro y el detalle, como la maqueta; «Actualizar
   solo» con el medidor, como hoy. El cambio de vista sigue «Pasar un módulo hecho a la 1.5» de la
@@ -879,7 +884,8 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
 - **A la base:** `hideFields`, `via` y `privateFields`: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) y [la arquitectura](../architecture.md), «Los registros».
 - **A cada módulo que anota:** su grupo con `shownWith` y `privateFields`; el rojo de la venta anulada y E57,
   E61: resuelto en la tarea de los registros de cada uno ([assembly.md](assembly.md), § 3.1).
-- **A `mcp`:** `via` en lo que anota una IA conectada: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) (el `Actor`).
+- **A `mcp`:** `via` en lo que anota una IA conectada: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) (el `Actor`);
+  y llamar a `offerViaAiFilter()` al arrancar, para que aparezca el filtro (05 · R7.4; § 14.4).
 - **A `users`:** sacar `price-lists.costs` de `audit-log.view`: resuelto en [users.md](users.md), § 25.9.
 
 ### 14.10 Tareas
@@ -894,7 +900,8 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
 3. **El autor y `via`:** `Actor` (`src/server/platform/actor.ts`, ADR-033) con `via` y `offline`, que reciben
    todas las fachadas que escriben; la columna, el índice, el parámetro solo de `mcp`, el filtro y la marca, y
    «Hecho sin conexión» con las dos horas. Pruebas: Zócalo 05 · E66 a E68 con una función de prueba
-   registrada como lo hará `mcp` (su registro llega con 19); 05 · E48. Depende de 1 y de la tarea 14 de
+   registrada como lo hará `mcp` (su registro llega con 19); 05 · R7.4 y E69, con el filtro ofrecido como lo
+   hará `mcp`; Zócalo 08 · E48 (la parte de Quién hizo qué). Depende de 1 y de la tarea 14 de
    [frame.md](frame.md).
 4. **Los grupos de Ferrebress:** cada módulo con su trabajo (§ 14.9); `audit-log` prueba Zócalo 05 · E65
    con un tipo de un grupo de un módulo que no se registró. Depende de 1.

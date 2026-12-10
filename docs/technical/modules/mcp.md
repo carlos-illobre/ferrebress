@@ -294,7 +294,9 @@ el registro ya nazca con su forma:
 
 ## 10. Pantallas
 
-Los modelos, en `src/app/modules/mcp/`; las vistas, en `views/v15/mcp/`.
+Los modelos, en `src/app/modules/mcp/`; las vistas, en `views/v15/mcp/`. Al arrancar, el `index.ts` de
+`mcp` llama a `offerViaAiFilter()` de `audit-log`: así aparece el filtro «Vía IA» de Quién hizo qué, que
+sin `mcp` no está (05 · R7.4; [audit-log.md](audit-log.md), § 14.4).
 
 ### 10.1 Autorizar una IA (`useAuthorizeAi`, ruta `/connect-ai`, sin el marco)
 

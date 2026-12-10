@@ -16,6 +16,8 @@ Lo que Ferrebress pone en Quién hizo qué de Zócalo. El registro y su pantalla
 - **Quién lo ve:** en las acciones, los costos y los importes de otras pantallas se ven solo con el
   permiso que los muestra en su pantalla; sin él, tapados (R3.1, R3.2).
 - **En rojo:** una venta anulada (R4.4).
+- **«Vía IA»:** el filtro, un botón aparte, lo ve todo el que ve Quién hizo qué, solo cuando existe la
+  parte de conectar una IA (R7.4).
 
 ## Lo que falta decidir
 

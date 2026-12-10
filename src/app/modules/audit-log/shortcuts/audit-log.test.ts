@@ -44,6 +44,15 @@ describe('los atajos de Quién hizo qué', () => {
     expect(run('newOnes', model({ newOnes: 0 }).fake)).toBe(false);
   });
 
+  it('R7.4: «Vía IA» se prende y se apaga solo con la parte de conectar una IA', () => {
+    const calls: string[] = [];
+    const offered = { page: {}, viaAi: { toggle: () => calls.push('viaAi') } };
+    run('viaAi', offered as unknown as AuditLogState);
+    expect(calls).toEqual(['viaAi']);
+    expect(run('viaAi', { page: {}, viaAi: false } as unknown as AuditLogState)).toBe(false);
+    expect(run('viaAi', { viaAi: offered.viaAi } as unknown as AuditLogState)).toBe(false);
+  });
+
   it('la cinta: reproducir, solo con acciones', () => {
     const calls: string[] = [];
     const with_ = {
