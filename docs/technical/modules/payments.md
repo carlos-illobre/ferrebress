@@ -176,7 +176,7 @@ Cada una con sus pruebas primero, que nombran sus escenarios.
 | # | Tarea | Depende de | Pruebas |
 |---|---|---|---|
 | P0 | `src/shared/payments/bill.ts`, `prorate.ts` y `allocate.ts`: la `Bill`, el reparto proporcional (ADR-080) e imputar un crédito a lo más viejo (ADR-081, ADR-091), sin la venta. Va en **E4** | — | 10 · E284 a E286 (el reparto), las propiedades de la `Bill` y de `allocate` (lo imputado nunca pasa lo que falta; las elegidas primero) |
-| P1 | `src/shared/payments/`: medios, `settle`, `changeFor`, tipos. Va en **E4** (Cobrar llega con la cuenta corriente de 13) | P0 | 10 · E284 a E286, E316, E325 a E331 (la cuenta), E066, E067, E068, E070 (lo que falta, «Paga con», el vuelto, el recargo) y las propiedades de § 2.1 |
+| P1 | `src/shared/payments/`: medios, `settle`, `changeFor`, tipos; y `parseCents` en `src/shared/money/` (lo tipeado a enteros de centavos, § 8), que todavía no existe. Va en **E4** (Cobrar llega con la cuenta corriente de 13) | P0 | 10 · E284 a E286, E316, E325 a E331 (la cuenta), E066, E067, E068, E070 (lo que falta, «Paga con», el vuelto, el recargo) y las propiedades de § 2.1 |
 | P2 | Módulo de la aplicación: `state.ts`, `useCharge`, `texts.ts`, `shortcuts/charge.ts`; las formas venta, seña, diferencia y cuenta | P1 | 10 · E063 a E065, E069, E071 a E075, E077, E078 (con un `MethodState` de mentira); 13 · E44, E45, E47 (la forma cuenta) |
 | P3 | Vista 1.5: Cobrar, celular y computadora, claro y oscuro, con el lugar `extra` | P2 | Capturas del diálogo en sus cuatro formas; 10 · E350 (sin atajos, «Cobrar» se toca) |
 | P4 | El espejo: lo cargado en un dispositivo se ve en el otro; cobra el que tocó | P2 | 10 · E083 (la parte del cobro), con la prueba del espejo de cualquier valor con nombre |

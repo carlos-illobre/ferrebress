@@ -123,7 +123,7 @@ Todas piden sesión. Formas y errores en `src/shared/contracts/ai.ts`.
 
 ```ts
 run<T>(use: AiUseId, actor: Actor, request: AiRequest<T>, signal?: AbortSignal): Promise<AiResult<T>>
-// AiRequest: { system, messages (texto e imágenes ya leídas por el servidor), output (esquema zod) o texto, effort? }
+// AiRequest: { system, messages (texto, imágenes y PDF ya leídos por el servidor), output (esquema zod) o texto, effort? }
 // AiResult: { ok: true, value, microUsd } | { ok: false, why }
 // why: 'no-permission' | 'off' | 'no-key' | 'cap-reached' | 'person-cap-reached' | 'key-rejected' | 'no-credit' | 'unreachable' | 'refused' | 'invalid-output'
 ```
@@ -136,7 +136,8 @@ En este orden (ADR-031):
    termina (E88).
 3. **La clave:** sin fila, `no-key` (R2.9, E89).
 4. **Los dos topes, con la reserva:** `estimate` del adaptador da el gasto máximo del pedido (la entrada
-   contada de más, por caracteres y por el tamaño de cada imagen, y `maxTokens` del uso como salida, al
+   contada de más, por caracteres, por el tamaño de cada imagen y, en un PDF, por página, como texto y como
+   imagen, y `maxTokens` del uso como salida, al
    precio del modelo del uso). En una transacción corta, propia, que **no** es la de quien llama:
    - **la persona** (si el actor es una persona; lo que hace el sistema solo se lo saltea, R13.4):
      `insert into ai.person_days … on conflict do nothing`, y `update ai.person_days set
@@ -325,7 +326,8 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
    precios, `estimate`, los errores por tipo; y el proveedor de mentira para las pruebas
    (`adapters/fake-ai/`), que contesta, rechaza la clave, se queda sin crédito, no llega o tarda. Prueba
    del adaptador con respuestas grabadas: cada error se reconoce por su tipo. Depende de nada.
-3. **El servidor de `ai`:** la migración, la clave con `secrets`, las rutas, `ai.run` con la reserva y el
+3. **El servidor de `ai`:** la migración, la clave con `seal`, `open` y `last4` de `platform/secrets.ts` (los usa:
+   los hace la base, [frame.md](frame.md), tarea 14), las rutas, `ai.run` con la reserva y el
    ajuste, las anomalías, lo que escucha y la auditoría. Pruebas (con la base del compose y el proveedor de
    mentira): E62, E86, E118 (sin el permiso, `403` y qué falta); E63, E116, E117, E125 (cargar, cambiar,
    quitar, nunca vuelve; sin confirmación, `403 confirm-needed`); E120 (los cuatro resultados de
@@ -338,7 +340,7 @@ pone en `administration.screens` con `need: 'ai.use'` (E104, E105).
    ajuste lo cambia quien tiene `settings.change` (`change: 'settings.change'` en su `SettingDef`); con solo
    `ai.use`, `403`); E126 (el próximo pedido sale con el modelo nuevo); una clave
    rechazada abre `ai.key-failing` y un pedido que anda la cierra; un reinicio deja la reserva en 0.
-   Depende de 1 y 2.
+   Depende de 1, 2 y de la tarea 14 de [frame.md](frame.md).
 4. **La aplicación y la vista 1.5:** el modelo, las reglas, los textos, la pantalla en
    `administration.screens` y el diálogo de la clave. Pruebas del modelo con el servidor de mentira (E83,
    E84, E89, E90, E121; sin `settings.change`, nada se toca; sin `ai.key`, no está «Cambiar»); de captura en

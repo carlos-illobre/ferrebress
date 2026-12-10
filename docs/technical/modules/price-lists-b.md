@@ -32,7 +32,7 @@ la IA un lector ([ADR-064](../adr/ADR-064-ai-written-readers.md)).
 
 ## 2. Entidades
 
-### `price_lists.lists` (migración `005-ai-readers`)
+### `price_lists.lists` (migración `008-ai-readers`)
 
 | Columna | Cambio | Para qué |
 |---|---|---|
@@ -44,7 +44,7 @@ la IA un lector ([ADR-064](../adr/ADR-064-ai-written-readers.md)).
 - **El índice único parcial** de una lista viva por proveedor suma `asking`: subir otra del mismo
   proveedor descarta la que pregunta (R4.8, R10.15, E113).
 
-### `price_lists.reader_drafts` (migración `005-ai-readers`)
+### `price_lists.reader_drafts` (migración `008-ai-readers`)
 
 | Columna | Tipo | Para qué |
 |---|---|---|
@@ -58,7 +58,7 @@ la IA un lector ([ADR-064](../adr/ADR-064-ai-written-readers.md)).
 | `version` | `integer`, `not null` | Contestar manda la que vio: la segunda respuesta choca (R10.8, E112) |
 | `started_by` | `jsonb`, `not null` | Quién subió la lista o pidió «Probar de nuevo con la IA»: con sus permisos corre la vuelta de los lectores |
 
-### `price_lists.reader_messages` (migración `005-ai-readers`)
+### `price_lists.reader_messages` (migración `008-ai-readers`)
 
 | Columna | Tipo | Para qué |
 |---|---|---|
@@ -294,15 +294,15 @@ listas reales en la tarea 5.
 |---|---|
 | Armar la muestra | Menos de 200 ms con 10.000 filas, en el proceso lector |
 | Probar un lector | Lo que tarda leer la lista (menos de 3 s con 10.000 filas) |
-| Mandar un mensaje | 4 consultas, menos de 100 ms sin contar la IA |
-| Ver el chat | 2 consultas, menos de 50 ms y menos de 30 KB |
+| Mandar un mensaje | 4 consultas, menos de 100 ms sin contar la IA y menos de 2 KB |
+| Ver el chat | 2 consultas, menos de 50 ms y menos de 8 KB |
 | Una lista con 3 intentos | Unos 10 s más lo que tarde Claude; el servidor sigue atendiendo |
 
 ## 14. Tareas
 
-1. Los contratos: permisos, usos de la IA, el ajuste, las rutas y el grupo de la auditoría. Depende de la
+1. Los contratos: usos de la IA, el ajuste, las rutas y el grupo de la auditoría. Depende de la
    tarea de los permisos de E1a y de los usos de `ai` (G2).
-2. La migración `005-ai-readers` y los datos (`data/drafts.ts`). Depende de 1.
+2. La migración `008-ai-readers` y los datos (`data/drafts.ts`). Depende de 1.
 3. La muestra en el proceso lector y la prueba de un lector `draft`. Depende de la etapa a (tarea 6).
 4. Las vueltas, la cola, el corte, la pregunta y el paso a lector al aplicar (R10.1 a R10.6, R10.15,
    R10.16). Depende de 2 y 3 y del módulo `ai`.

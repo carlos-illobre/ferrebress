@@ -528,6 +528,6 @@ ya dieron su capítulo con su ícono.
    dependencias.
 10. **Resolver las teclas en la pantalla** (`keysInText`, `defaultKeys()`, el buscador sobre lo
     resuelto). Pruebas: Zócalo 13 · E44 a E46; 00 · E53. Depende de 9 y de keyboard-shortcuts.md, tarea 9.
-11. **La pantalla en la 1.5** (`views/v15/manual/`, la opción `over` de Más, los atajos en `keys.ts`),
+11. **La pantalla en la 1.5** (`views/v15/manual/`, la opción `over` de Más, con los atajos de `keys.ts`, que escribe la tarea 3 de [keyboard-shortcuts.md](keyboard-shortcuts.md)),
     con sus capturas de referencia con el manual de prueba. Depende del marco (frame.md, tarea 7).
 12. **La lista nueva de capítulos** en `docs/manual/README.md`, cuando Carlos pida el manual.

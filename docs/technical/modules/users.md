@@ -951,7 +951,10 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
 En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 25.1.
 
 12. **El catálogo por módulo** (`permissions/users.ts`, borrar la lista única, el orden de los grupos)
-    con `Need` y `can(person, need)`. Pruebas: 02 · E66, E70, E94. Depende del catálogo de la base
+    con `Need` y `can(person, need)`. Declara **el catálogo entero de una vez**: el archivo de permisos de
+    cada módulo, con la tabla de [la arquitectura](../architecture.md), «El catálogo», también los de los
+    módulos que se construyen después; la tarea de los contratos de cada módulo los usa y no los vuelve a
+    declarar. Pruebas: 02 · E66, E70, E94. Depende del catálogo de la base
     (E1a).
 13. **Migración `004-role-keys` y el arranque de los roles fijos** (`boot.ts`, `boot-rules.ts`,
     `registerFixedRole`, Vendedor desde el armado). Pruebas: 02 · E82, E84, E88, E101. Depende de 12 y de
@@ -960,9 +963,8 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 25.
     E83; Zócalo 02 · E83; y las que nombran R7.15 y R7.11 (el único Superadministrador). Depende de 13.
 15. **Los permisos nuevos en las rutas** (`holders`, `access`, la cuenta de sesiones) y el filtro por
     rol. Pruebas: 02 · E86, E87; Zócalo 02 · E85. Depende de 12.
-16. **Las pantallas de Usuarios en la 1.5** (`views/v15/users/`, la opción de Más, los atajos en
-    `keys.ts`), con sus pruebas de captura en claro y oscuro, en el celular y la computadora. Depende de
+16. **Las pantallas de Usuarios en la 1.5** (`views/v15/users/`, la opción de Más, con los atajos de `keys.ts`, que escribe la tarea 3 de [keyboard-shortcuts.md](keyboard-shortcuts.md)), con sus pruebas de captura en claro y oscuro, en el celular y la computadora. Depende de
     14, 15 y del marco (frame.md, tarea 7).
 
-**Tarea 17, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `user.sessions-cut` al «Cerrar todas» y al «Se perdió un celular» (02 · R5.4; la prueba de 02 · E102 la cierra `mcp` en 19, con su oyente); Los identificadores de Vendedor en `roles.ts`, `isActive`, «Salir» que avisa a la aplicación, `audit-log.view` sin `price-lists.costs`, `tickets.handle` y `ai.key` (§ 25.9).
+**Tarea 17, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `user.sessions-cut` al «Cerrar todas» y al «Se perdió un celular» (02 · R5.4; la prueba de 02 · E102 la cierra `mcp` en 19, con su oyente); Los identificadores de Vendedor en `roles.ts`, `isActive`, «Salir» que avisa a la aplicación, `tickets.handle` y `ai.key` (§ 25.9). `audit-log.view` sin `price-lists.costs` lo hace la tarea 2 de [audit-log.md](audit-log.md), § 14.10.
 

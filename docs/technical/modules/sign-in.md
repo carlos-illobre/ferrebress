@@ -900,5 +900,13 @@ cosa, manda esta.
 13. **Entrar sin conexión con el permiso**: la prueba de Zócalo 01 · E50 y E51 con y sin `offline.work`,
     cuando `offline` (G7) se lleve lo suyo. Depende de G7.
 
-**Tarea 14, lo que piden los demás diseños** (entrega: 15 b (el paso `reauth`, con E7); va después de las tareas de arriba que toca): `verifyGoogle`, `proofOf`, `wasCut`, `grant` y `pendingKey` en `/api/start`, el campo `h` en la computadora, la PRF y el paso `reauth` (§ 18.4).
+**Tarea 14, lo que piden los demás diseños** (entrega: E1a el paso `reauth`; 15 b lo demás; va después de las tareas de arriba que toca):
+
+- **El paso de ruta `reauth`** (E1a), con los ajustes de Administración, que son los primeros que lo usan
+  ([administration.md](administration.md), § 13.10, tarea 2); la carga del certificado de ARCA lo reutiliza
+  ([sales-invoicing.md](sales-invoicing.md), F13). Prueba: una ruta con `reauth` sin la confirmación reciente
+  da `confirm-first`, y pasa después de confirmar con Google o la huella.
+- **Lo de `offline`** (15 b): `verifyGoogle`, `proofOf`, `wasCut`, `grant` en `/api/start`, el campo `h` en la
+  computadora y la PRF (§ 18.4). `pendingKey` no va acá: lo programa `tickets` en su tarea 3
+  ([tickets.md](tickets.md), § 12).
 

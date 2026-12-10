@@ -1718,7 +1718,7 @@ del núcleo.
 15. **El permiso y la puerta del espejo** (`permissions/device-link.ts`, `enabled()` en `platform/mirror/`,
     descartar en `runtime.ts`, `mirrorByOwner` fuera de la puerta). Pruebas: 03 · E72 a E74; Zócalo 03 ·
     E72 a E75. Depende del catálogo con `Need` (E1a).
-16. **El indicador en la 1.5** (`views/v15/device-link/`, los atajos en `keys.ts`), con sus capturas en
+16. **El indicador en la 1.5** (`views/v15/device-link/`, con los atajos de `keys.ts`, que escribe la tarea 3 de [keyboard-shortcuts.md](keyboard-shortcuts.md)), con sus capturas en
     claro y oscuro. Depende de 15 y del marco (frame.md, tarea 7).
 17. **El comprobante de 2.000 px** lo prueba G6 en su pantalla (03 · E75); el lector de corrido y la foto de
     5 MB por el servidor (03 · E68, E61), los diseños del catálogo.

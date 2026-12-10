@@ -356,7 +356,7 @@ El ranking vuelve a sumar solo en la primera página.
 
 | # | Tarea | Depende de | Pruebas |
 |---|---|---|---|
-| N1 | Contratos, permisos con sus incluidos, el ajuste, el grupo de Quién hizo qué | C1 | E70 |
+| N1 | Contratos, el ajuste, el grupo de Quién hizo qué | C1 | E70 |
 | N2 | `periods.ts`, `sentences.ts`, `vat.ts`, `describeChange` | N1 | E76, E78, E79, E119, E125, E81, E108, E109 (las reglas puras) |
 | N3 | `rules/shape.ts` y la prueba de permisos de cada pestaña | N1 | E67 a E69, E124, E153, E155 (servidor) |
 | N4 | Gastos: migración, rutas, todos los meses | C2, N1 | E97 a E101, E104, E105, E138, E154 |
@@ -369,7 +369,7 @@ El ranking vuelve a sumar solo en la primera página.
 | N11 | Aplicación: modelos, textos, atajos, menú, sin conexión | N5 a N9 | E71 a E73, E133, E156 |
 | N12 | Vista 1.5, en el celular y en la computadora, claro y oscuro | N11 | Capturas: E80, E140, E134, E136, E149, E133; la captura de un aviso tapa Resumen (frame · E123) |
 
-**Tarea N13, lo que piden los demás diseños** (entrega: «Cómo va el negocio», después de E9; va después de las tareas de arriba que toca): La valuación con `stock.quantities()` y sus funciones para una IA conectada (§ 10).
+**Tarea N13, lo que piden los demás diseños** (entrega: «Cómo va el negocio», después de E9; va después de las tareas de arriba que toca): La valuación con `stock.quantities()` (§ 10). Su función para una IA conectada (`business-overview.summary`) se programa con `mcp` ([mcp.md](mcp.md), § 16, tarea 5; 19).
 
 ## Lo que decidió Carlos
 

@@ -383,7 +383,7 @@ etapa c ([catalog-c.md](catalog-c.md)) y las listas ([price-lists-c.md](price-li
 
 `products.kind`, `own`, `offer_ends_on`, `regular_sale_cents`, `bundle_discount`, `data_supplier_id`,
 `listed_with_stock` y las tablas `product_codes`, `bundle_components`, `pending_merges`, `product_equivalences`,
-`duplicate_suggestions` y `distinct_pairs` (migraciones `007` a `010`), descritas en
+`duplicate_suggestions` y `distinct_pairs` (migraciones `007` a `012`, en el orden en que se aplican), descritas en
 [catalog-c.md](catalog-c.md), § 2, y [price-lists-c.md](price-lists-c.md), § 2.
 
 ### La fachada
@@ -421,11 +421,15 @@ no tiene costo, margen, stock ni «Así se calcula» (07 · R9.7).
 
 ### Las tareas que suma
 
-1. Los permisos y la auditoría como registros, el menú y las rutas con `need`. Depende de la tarea de los
+1. La auditoría como registro (su `shownWith` lo pone la tarea 2 de [audit-log.md](audit-log.md), § 14.10), el
+   menú y las rutas con `need` (los permisos, del catálogo de la base). Depende de la tarea de los
    permisos de E1a.
-2. `forSale`, `namesOf`, `costOf` y `resolve` en la fachada. Depende de 1 y de la migración `008`.
+2. `forSale`, `namesOf`, `costOf` y `resolve` en la fachada (entrega E5, con Vender), con la migración
+   `008-for-sale` ([catalog-c.md](catalog-c.md), § 2). Lo que les suma la etapa c (la unidad, el lote, los
+   combos) está en la tarea 12 de [catalog-c.md](catalog-c.md). Depende de 1.
 3. `unit-changed` publicado al cambiar la unidad y al deshacerlo. Depende de 1.
-4. El lugar `catalog.product-sheet` y los puertos con su valor de reemplazo. Depende de 1.
+4. El lugar `catalog.product-sheet` y los puertos con su valor de reemplazo; `StockReader` se declara acá
+   una sola vez, y `stock` (E2) solo lo llena. Depende de 1.
 5. Lo de [catalog-c.md](catalog-c.md) y [price-lists-c.md](price-lists-c.md), § 14.
 
 ## 14. Lo que decidió Carlos

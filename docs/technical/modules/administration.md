@@ -487,7 +487,8 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
    `SettingConfirmations` en lugar de `PriceRecalculator`, el evento. Pruebas: Zócalo 06 · E100, E101, E107
    y 06 · E100, E101, E107 (lo que no se ve vale igual y vuelve a verse con el permiso); un ajuste `full`
    no viaja sin el permiso y su `POST` da `403` anotado; `reauth` sin confirmación; el evento sale solo
-   después de confirmar; E18 a E22 y E41 con el puerto de mentira. Depende de 1.
+   después de confirmar; E18 a E22 y E41 con el puerto de mentira. Depende de 1 y del paso `reauth`
+   ([sign-in.md](sign-in.md), § 18.5, tarea 14), que va en la misma entrega.
 3. **La vista 1.5,** los accesos directos y los dos lugares. Pruebas: E91, E92, E95, E96, E97, E103 a E106
    con el servidor de mentira; de captura en la computadora y el celular, claro y oscuro. Depende de 2 y del
    kit 1.5 (G1).

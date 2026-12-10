@@ -207,7 +207,7 @@ Todas piden sesión (E05); sin sesión no se manda nada (R4.4, E33). Formas en
 
 ## 5. Conexiones
 
-- **Los números del menú** (R7, E54 a E56, E69): un campo de la cabecera `X-Ferrebress`, `m`, en la forma
+- **Los números del menú** (R7, E54 a E56, E69): un campo de la cabecera `X-Ferrebress`, `n`, en la forma
   `piggyback`, de la memoria del servidor: `<míos>` o `<míos>-<todos>` para quien tiene el permiso, y sin
   campo si los dos son 0 (E55).
   - **míos** (R7.2): los avisos de la persona (y los unidos a uno suyo) con `changed_for_author_at >
@@ -331,7 +331,7 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
 ## 10. Lo que ofrezco
 
 - **Las rutas y las pantallas** de Mejoras y errores, con su lugar en Más y los números en la cabecera
-  (`m`), con su `need`.
+  (`n`; la `m` es de `mcp`), con su `need`.
 - **`reportCrash`** para el marco: «Algo salió mal» llama a `tickets` para mandar o guardar el aviso y el
   error sin aviso.
 - **`platform/view/capture.ts`** y **`platform/view/steps.ts`** (ADR-051), que puede usar cualquier
@@ -346,7 +346,8 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
 ## 11. Lo que pido a otros módulos
 
 - **A `users`:** `tickets.handle` y «Salir» que avisa antes: resuelto en [users.md](users.md), § 25.9.
-- **A `sign-in`:** `pendingKey` en `/api/start` y al entrar: resuelto en [sign-in.md](sign-in.md), § 18.4.
+- **A `sign-in`:** `pendingKey` en `/api/start` y al entrar: resuelto en [sign-in.md](sign-in.md), § 18.4; lo
+  programa la tarea 3 de este diseño, sobre `sign-in`.
 - **A la base:** la clave por persona: resuelto en el [ADR-033](../adr/ADR-033-shared-platform-pieces.md) como `secrets.derive('tickets.pending:v1',
   userId)`.
 - **A `frame`:** «Avisar», Mejoras y errores en Más, la luz y «Algo salió mal»: resuelto en [frame.md](frame.md), § 10.
@@ -358,8 +359,8 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
 
 ## 12. Tareas
 
-1. **El código común:** `src/shared/contracts/tickets.ts`, los ajustes, el permiso, el grupo de Quién hizo
-   qué; `platform/view/capture.ts` y `steps.ts` (ADR-051), con lo de `crash.ts` pasado ahí; el código del
+1. **El código común:** `src/shared/contracts/tickets.ts`, los ajustes, el grupo de Quién hizo qué (el
+   permiso `tickets.handle` ya está en el catálogo de la base, [users.md](users.md), § 25.11, tareas 12 y 17); `platform/view/capture.ts` y `steps.ts` (ADR-051), con lo de `crash.ts` pasado ahí; el código del
    error. Prueba: el mismo error da el mismo código; la captura de una pantalla de prueba con datos marcados
    no los tiene (E21, E22). Depende de nada.
 2. **El servidor:** la migración, las imágenes con `images`, mandar, ver, atender, unir, separar, mensajes,
@@ -368,11 +369,13 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
    base, otra lista), E11 a E15, E17, E18 (mandar, repetido, sin texto, tope de fotos), E24, E25 (lo que
    recibe el servidor; lo que no es imagen), E35 a E37 (juntar, pasar a aviso, volver a contar), E38 a E54,
    E66 (estados, reabrir, mensajes, unir, separar, dos a la vez, nada se cambia), E57 (el archivo y «En el
-   plan»), E59, E60 (la limpieza y volver a contar), E61 (el ajuste), E62 a E64 (Quién hizo qué), E69, E70
-   (los números). Depende de 1.
-3. **Lo guardado sin mandar:** `secrets.derive` (ADR-033), `pendingKey` en la entrada, `outbox.ts` cifrado, el envío con
-   `sendPending()` y el comando de `offline`. Pruebas: E28 a E31, E65, E67 (sin la clave no se lee; otra
-   persona no lo ve), E32, E33 (el error de la entrada). Depende de 2 y de lo pedido a G1 y G7.
+   plan»), E59, E60 (la limpieza y volver a contar), E61 (el ajuste), E62 a E64 (Quién hizo qué), E55, E56,
+   E69, E70 (los números: sin campo si los dos son 0; el cambio llega con el próximo pedido). Depende de 1.
+3. **Lo guardado sin mandar:** la clave con `secrets.derive` (la usa; la pieza es de la base, [frame.md](frame.md),
+   tarea 14), `pendingKey` en `/api/start` y en las respuestas de entrar (va en el código de `sign-in`, pero lo
+   programa esta tarea), `outbox.ts` cifrado y el envío con `sendPending()`. El comando `tickets.send` de `offline` se
+   registra con `offline` ([offline-b.md](offline-b.md), tarea 11). Pruebas: E28 a E31, E65, E67 (sin la clave no se lee; otra
+   persona no lo ve), E32, E33 (el error de la entrada). Depende de 2 y de la tarea 14 de [frame.md](frame.md).
 4. **La aplicación y la vista 1.5:** Mis avisos, un aviso, Todos, Errores sin aviso, «Avisar» y «Nuevo
    aviso», «Algo salió mal». Pruebas del modelo con el servidor de mentira: E06, E08 a E10, E16, E19, E20,
    E23, E26, E27, E34, E68, E71 a E73; de captura en la computadora y el celular, claro y oscuro. Depende de
@@ -384,5 +387,5 @@ aviso» (con `tickets.handle`) (R1.1, E01, E02, E72).
 7. **La documentación:** `mobile-data.md` (lo guardado sin mandar), la arquitectura donde nombra `tickets`,
    el manual cuando Carlos lo pida. Depende de 3.
 
-**Tarea 8, lo que piden los demás diseños** (entrega: E3; va después de las tareas de arriba que toca): La clave con `secrets.derive('tickets.pending:v1', userId)` (§ 10).
+**Tarea 8, lo que piden los demás diseños** (entrega: E3; va después de las tareas de arriba que toca): La clave con `secrets.derive('tickets.pending:v1', userId)`, que usa la pieza de la base (§ 10).
 

@@ -56,6 +56,12 @@ Para cada pieza, una sola en la plataforma frente a una por módulo. Una por mó
   a Quién hizo qué tal cual: «vía IA» y «Hecho sin conexión» salen de ahí, sin que cada módulo los anote.
 - **`realtime.listeners(topic)`** devuelve quiénes esperan un tema `temporary` (el dispositivo y su
   nombre) y **`realtime.sendTo(deviceId, topic, data)`** le manda a uno solo.
+- **`isUuidV7(id)`** en `platform/ids.ts`: el identificador que manda el dispositivo es un UUID v7 válido,
+  sin ventana de hora (lo usan las escrituras con «Deshacer», la venta y lo hecho sin conexión).
+- **Se hacen una sola vez, en la base:** `clock.onBusinessDay`, `secrets.ts` entero, `realtime.listeners` y
+  `sendTo` e `isUuidV7`, en la tarea 14 del [diseño del marco](../modules/frame.md); `Actor` con `via` y
+  `offline`, en la tarea 3 de [audit-log.md](../modules/audit-log.md), § 14.10; `hideFields`, en su tarea 1.
+  Los módulos los usan; ninguno los vuelve a crear.
 
 ## Consecuencias
 

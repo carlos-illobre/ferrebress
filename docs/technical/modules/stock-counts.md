@@ -388,7 +388,7 @@ modelo de las pantallas del conteo expone el stock de un producto (R4.2): la bú
 
 En orden, con su dependencia; cada una, primero sus pruebas.
 
-1. **El contrato y los registros** (permisos, los siete ajustes, anomalías, grupo de la auditoría,
+1. **El contrato y los registros** (los siete ajustes, anomalías, grupo de la auditoría,
    documento). E69, E88 de 02 (los permisos van al Administrador). (`stock` 2)
 2. **Las migraciones y `data.ts`.** (1)
 3. **Lo de los conteos en los sectores** (el puerto `SectorCounts`, el lugar `stock.sector-extra` y las dos lecturas; la ABM es de `stock`, tarea 11). E04, E07 a E13, E90 (el
@@ -403,7 +403,8 @@ En orden, con su dependencia; cada una, primero sus pruebas.
 8. **Las anomalías por fecha** (con el aviso del día del negocio). E40, E41. (4; pedido a la
    plataforma)
 9. **El historial y el PDF.** E30, E58. (5)
-10. **El comando sin conexión** y sus resultados. E71 a E74, E85, E86 (con 15b). (4; pedido a G7)
+10. **El comando sin conexión** y sus resultados, que se registran con `offline` en 15 b
+    ([offline-b.md](offline-b.md), § 14, tarea 11). E71 a E74, E85, E86. (4; pedido a G7)
 11. **La aplicación:** los modelos, la máquina del conteo, los textos, los atajos. E01, E06, E19 (con
     `purchases`), E75, E76, E81 (con `stock` 7), E87, E88. (3 a 9)
 12. **La vista 1.5** y la tarjeta en la ficha; capturas en celular y computadora, claro y oscuro. E01,

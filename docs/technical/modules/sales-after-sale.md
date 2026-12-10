@@ -236,8 +236,8 @@ de 19 · R4.1.
 | D4 | Corregir, con `RegisterClosings` de mentira | D1, S5 | E200 a E208 |
 | D5 | Cambios y devoluciones | D1, S6 | E211 a E225, E227, E230, E231, E304 |
 | D6 | El cambio sin la venta y su anomalía | D5 | E233 a E235, E237 |
-| D7 | Los reintegros electrónicos, el tilde y `pendingRefunds` | D3, D5, S9 | E218, E219 (contra la caja) |
-| D8 | Sin conexión: los tres comandos y lo que choca | D3 a D5, S14 | E185, E199, E209, E232 |
+| D7 | Los reintegros electrónicos, el tilde y `pendingRefunds`, en E5 sin la caja (con `CashSources` de mentira); E218 y E219 contra la caja, en E6 con S9 | D3, D5; S9 para E218 y E219 | La regla y `pendingRefunds` (E5); E218, E219 (contra la caja, E6) |
+| D8 | Sin conexión: los tres comandos y lo que choca; se registran con `offline` en 15 b ([offline-b.md](offline-b.md), § 14, tarea 11) | D3 a D5, S14 | E185, E199, E209, E232 |
 | D9 | Aplicación: `useTodaySales`, `useSaleDetail`, `useCorrectSale`, `useReturnExchange`, textos, atajos | D2 a D6 | E184, E188, E189, E190, E226, E236 (unitarias del modelo) |
 | D10 | Vista 1.5: Ventas del día, el detalle, anular, corregir, Cambiar o devolver | D9 | Capturas: E341, E183, E214 |
 

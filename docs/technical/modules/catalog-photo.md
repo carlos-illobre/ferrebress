@@ -420,3 +420,18 @@ justifican a Carlos antes de escribirlas.
   § 4 con un trabajo más: `search-copy`, una sola salida WebP de 1.024 píxeles sin datos del archivo, que
   se devuelve en memoria y no se guarda en el almacén. Mismos topes y misma cola.
 - **Unir:** la foto del que se descarta se borra con su producto (07 · R12.2), como al borrar una foto.
+
+### Las tareas que suma
+
+En la entrega que pasa el catálogo a la 1.5 (E1b), cada una con sus pruebas primero:
+
+5. **La vista 1.5** de la foto (`views/v15/catalog/`, con el kit), con sus capturas en claro y oscuro, en el
+   celular y la computadora. Depende del marco ([frame.md](frame.md), tarea 7).
+6. **La foto se guarda en el navegador** (revisión de performance, F5): `GET /api/catalog/photos/:sha` sale con
+   `Cache-Control: private, max-age=31536000, immutable` en vez del `no-store` de `/api` (la foto se nombra por
+   su huella y nunca cambia; sigue pidiendo la sesión), y `useImage` la pide con `fetch` normal. Pruebas: la
+   cabecera de la ruta; sin sesión sigue dando `401`; la segunda vez no viaja. Depende de 2.
+7. **La foto se achica antes de subir** (revisión de performance, M10): a 1.600 px en el dispositivo con
+   `platform/images/shrink.ts`, como `tickets` y `purchases`, también la que manda el celular vinculado
+   ([catalog-photo-request.md](catalog-photo-request.md)); el servidor sigue mirando el tipo y armando sus
+   WebP. Pruebas: una foto de 4.000 px sube de 1.600; una que ya es chica no se agranda. Depende de 3.

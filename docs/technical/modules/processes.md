@@ -176,8 +176,9 @@ Procesos necesita conexión (R1.5; Zócalo 08 · R4.2). No registra comandos ni 
   la pantalla lo muestra gris, con la hora en que llegó y «Reintentar» (E06, E48). **No se guarda en el
   dispositivo:** un dispositivo sin «Trabajar sin conexión» no guarda nada del negocio
   (Zócalo 08 · R4.5). Ver la pregunta 2 de § 13.
-- **Bajar anda sin conexión** (E47): el PNG y el PDF se arman en el dispositivo con lo que está en
-  memoria (§ 8.3). La vista lo deja encendido porque el modelo lo marca (`download.worksOffline`).
+- **Bajar el PNG anda sin conexión** (E47): se arma en el dispositivo con lo que está en memoria (§ 8.3). La
+  vista lo deja encendido porque el modelo lo marca (`download.worksOffline`). El PDF lo arma el servidor:
+  sin conexión se ve apagado con «Sin conexión».
 
 ## 8. Pantallas
 
@@ -229,9 +230,13 @@ marco.
   desplazamiento del contenedor.
 - **Bajar** (R5.8, E36, E37): `exportFlow(graph, { title, publishedAt, draft })` del paquete arma el SVG
   con `createElementNS` y `textContent` (lo escrito sigue siendo texto, E28), lo pasa a un `canvas` y
-  entrega el PNG; el PDF es una página con esa imagen, escrita por el paquete sin biblioteca (ADR-102).
-  Lleva el nombre, quién hace cada paso y la fecha de publicación; el borrador sale con «Borrador»
-  arriba. El archivo se llama con el nombre del proceso. Lo entrega `platform/server/download.ts`.
+  entrega el PNG (lo entrega `platform/server/download.ts`). **El PDF es la clase de documento
+  `processes.flow`** de [documents.md](documents.md) (`need: 'processes.view'`; el borrador, con
+  `processes.draw`; sin enlace): se arma en el proceso de los documentos del servidor (`platform/workers/`,
+  revisión de performance, F3) con pdfmake, que dibuja las cajas y las flechas de `layoutFlow` con sus figuras
+  y lo escrito como texto de pdfmake, nunca como un SVG armado con texto (ADR-102). Los dos llevan el nombre,
+  quién hace cada paso y la fecha de publicación; el borrador sale con «Borrador» arriba. El archivo se llama
+  con el nombre del proceso.
 
 ### 8.4 El editor (`useProcessEditor`, pantalla 3)
 
@@ -318,7 +323,8 @@ cajas, así un dibujo de 55 con el tope en 40 se sigue pudiendo cambiar y public
 - `GET /api/processes/:id` y `…/draft`: 1 consulta, menos de 10 ms, de 2 a 40 KB (el dibujo).
 - `PUT …/draft`: 1 consulta, menos de 15 ms; sube el dibujo entero, de 2 a 40 KB por cambio, solo
   mientras alguien dibuja (no es un pedido automático: lo provoca cada toque).
-- Acomodar y dibujar 300 cajas: menos de 30 ms en la notebook del local. Bajar el PDF: menos de 1 s.
+- Acomodar y dibujar 300 cajas: menos de 30 ms en la notebook del local. El PDF, con la meta de un PDF de
+  una página del proceso de los documentos ([documents.md](documents.md), § 9).
 - El código del editor se baja recién al abrir Procesos (`platform/lazy.ts`): no suma al arranque.
 
 La revisión de performance (3b) puede cambiar estas metas.
@@ -328,7 +334,8 @@ La revisión de performance (3b) puede cambiar estas metas.
 - **Fachada:** `processes.system.register(def)` para la ferretería. Nada más: nadie llama a
   `processes`.
 - **Registros que lleno:** permisos (`src/shared/contracts/permissions/processes.ts`:
-  `processes.view` y `processes.draw`, que incluye al primero, en el grupo «Procesos»); ajustes (§ 9);
+  `processes.view` y `processes.draw`, que incluye al primero, en el grupo «Procesos»); el documento
+  `processes.flow` (§ 8.3); ajustes (§ 9);
   grupo de la auditoría (§ 5); la opción Más → Procesos en el menú (la registra la ferretería).
 - **El paquete `packages/flow/`** (ADR-102), que cualquier otro proyecto puede usar.
 - **La pieza `views/v15/ui/flow/`**, genérica.
@@ -364,16 +371,16 @@ La revisión de performance (3b) puede cambiar estas metas.
 |---|---|
 | E01, E02, E04, E05, E09, E30, E54 (17), E52 y E53 (sin el permiso, como dice 02 · R9.3) | Rutas del servidor con cada permiso y sin sesión (`processes.test.ts`); `visibleProcesses` |
 | E03 | El catálogo de permisos cerrado (prueba de `src/shared/assembly/`) |
-| E06, E47, E48 | Modelo de la lista y del proceso sin conexión; captura con la pantalla gris |
+| E06, E47, E48; 17 · E57 | Modelo de la lista y del proceso sin conexión (lo último que se vio sigue y el PNG se baja; al recargar, la pantalla común de sin conexión); captura con la pantalla gris |
 | E07 | Modelo del editor con el espejo de prueba |
 | E08, E42 | Modelo de la lista; captura de la vacía, con y sin permiso |
 | E10 a E13, E43 | Rutas: nombre repetido (también dos a la vez), cambiar el nombre, borrar con su auditoría, el tope, bajar el tope |
 | E14 a E22, E44 a E46, E49 | Unitarias de `packages/flow/` (operaciones, colores, topes, validación) |
 | E23, E25, E26, E27, E35 | Modelo del editor (`useProcessEditor`) con la API de mentira; E25 también en captura del celular |
 | E24, E50 | Unitarias de `shortcuts/process-editor.ts` y una de punta a punta en la computadora |
-| E28 | La pieza `ui/flow/`, `exportFlow` (PNG y PDF) y la ruta, con `<script>` |
+| E28 | La pieza `ui/flow/`, `exportFlow` (el PNG), el `render` de `processes.flow` (el PDF) y la ruta, con `<script>` |
 | E29, E31 a E34, E36 a E38 | Rutas (borrador, publicar, descartar, auditoría) y `exportFlow` |
-| E39, E40, E41 (Zócalo y 17) | `syncSystemProcesses` con dos versiones del registro |
+| E39, E40, E41 (Zócalo y 17); 17 · E56 | `syncSystemProcesses` con dos versiones del registro; un proceso del sistema al que solo se le cambió el nombre deja de decir «Viene con la aplicación» y la versión nueva no lo pisa |
 | E55 | Modelo del zoom y captura; pellizcar, en la prueba de punta a punta del celular |
 | E51 | No aplica en esta etapa: no hay extensiones que desinstalar (02 · R9.6) |
 | Seguridad | Un dibujo con flechas a cajas que no existen, ids raros, campos de más o 70 KB se rechaza; un borrador viejo no pisa uno nuevo |
@@ -383,9 +390,11 @@ La revisión de performance (3b) puede cambiar estas metas.
 
 1. `packages/flow/`: el tipo del dibujo, las operaciones, `validateFlow`, `missingToPublish`, los
    colores de los roles, `layoutFlow`, `neighbors` y sus pruebas (E14 a E22, E44 a E46, E49).
-2. `packages/flow/export`: el SVG, el PNG y el PDF, con la prueba de E28. Depende de 1.
+2. `packages/flow/export`: el SVG y el PNG, con la prueba de E28. Depende de 1.
+   El PDF: la clase `processes.flow` con su `render` (pdfmake, con `layoutFlow`), en el servidor, con la
+   prueba de E28. Depende de 1, 3 y de `documents` ([documents.md](documents.md), tarea 1).
 3. `[P]` El servidor: la migración, `rules.ts` (`visibleProcesses`), `data.ts`, las rutas, la
-   auditoría, los permisos y los ajustes. Depende de 1.
+   auditoría y los ajustes (los permisos, del catálogo de la base). Depende de 1.
 4. El registro de los procesos del sistema y `syncSystemProcesses`. Depende de 3.
 5. `[P]` La aplicación: `api.ts`, `state.ts` del editor, los tres modelos, los textos y los atajos.
    Depende de 1 y de los contratos de 3.

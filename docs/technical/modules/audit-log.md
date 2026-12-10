@@ -866,12 +866,18 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
 
 ### 14.10 Tareas
 
-1. **El tapado y lo personal** (código común): `hideFields` con su marca, `shownWith` y `privateFields` en la
-   forma del catálogo, `audit.providePrivateFields`, la pieza `Hidden`. Pruebas: § 14.6. Depende de nada.
-2. **Sacar la inclusión de «Ver costos»** y poner `shownWith` en `catalog` y `price-lists`, en una sola
-   tarea. Prueba: sin «Ver costos», un cambio de costo se ve con «$ •••» (05 · R3.1). Depende de 1.
-3. **`via`:** la columna, el índice, el parámetro solo de `mcp`, el filtro y la marca. Pruebas: Zócalo 05 ·
-   E66 a E68 con una función de prueba en el registro de `mcp`. Depende de 1 y del registro de `mcp` (G7).
+1. **El tapado y lo personal** (código común): `hideFields` con su marca (`src/shared/visibility/hide.ts`, una
+   sola vez: la usan también `anomalies` y cualquier registro con `shownWith`), `shownWith` y `privateFields`
+   en la forma del catálogo, `audit.providePrivateFields`, la pieza `Hidden`. Pruebas: § 14.6; `hideFields`
+   tapa un campo anidado y deja los demás. Depende de nada.
+2. **Sacar la inclusión de «Ver costos»** (`audit-log.view` sin `price-lists.costs`) y poner `shownWith` en
+   `catalog` y `price-lists`, en una sola tarea: es la única que lo hace (ni `users` ni los diseños de
+   `catalog` y `price-lists` lo repiten). Prueba: sin «Ver costos», un cambio de costo se ve con «$ •••» (05 · R3.1). Depende de 1.
+3. **El autor y `via`:** `Actor` (`src/server/platform/actor.ts`, ADR-033) con `via` y `offline`, que reciben
+   todas las fachadas que escriben; la columna, el índice, el parámetro solo de `mcp`, el filtro y la marca, y
+   «Hecho sin conexión» con las dos horas. Pruebas: Zócalo 05 · E66 a E68 con una función de prueba
+   registrada como lo hará `mcp` (su registro llega con 19); 05 · E48. Depende de 1 y de la tarea 14 de
+   [frame.md](frame.md).
 4. **Los grupos de Ferrebress:** cada módulo con su trabajo (§ 14.9); `audit-log` prueba Zócalo 05 · E65
    con un tipo de un grupo de un módulo que no se registró. Depende de 1.
 5. **La vista 1.5** de la pestaña y la cinta. Pruebas de captura en la computadora y el celular, claro y

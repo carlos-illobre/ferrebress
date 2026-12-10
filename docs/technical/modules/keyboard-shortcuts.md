@@ -277,7 +277,8 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
    `enabled`). Pruebas: E01 a E04, E47 a E49; 00 · R12.2. Depende del catálogo con `Need` (E1a).
 2. **Lo reservado y `resolveKeymap`** en `packages/keyboard` (`reserved.ts`, «Sin tecla»). Pruebas: E26,
    E34, E35, E41, E42. Sin dependencias.
-3. **Los atajos de arranque por módulo** (`keys.ts` de cada módulo, `app-keys.ts`, el `name`, borrar
+3. **Los atajos de arranque por módulo** (`keys.ts` de todos los módulos que ya tienen pantallas, una sola
+   vez: los diseños de esos módulos lo usan y no lo repiten; `app-keys.ts`, el `name`, borrar
    `keymap.ts`, `keys.test.ts`). Pruebas: E22 a E25, E27 a E29. Depende de 2.
 4. **El servidor** (migración `001-choices`, `rules.ts`, `data.ts`, las rutas, el campo `k`). Pruebas:
    E39, E43, E50, E51; la capa de datos al 100 %. Depende de 1.

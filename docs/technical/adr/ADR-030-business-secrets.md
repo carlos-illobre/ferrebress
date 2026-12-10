@@ -52,3 +52,6 @@ servidor (T107): un secreto guardado tal cual en la base viaja con cada copia.
   la tiene. Un servicio de llaves no lo evitaría, porque el proceso igual le puede pedir que abra.
 - Una copia robada de la base no tiene ni la clave de la IA ni el certificado en claro.
 - Pasar a un servicio de claves más adelante cambia solo `platform/secrets.ts`.
+- `platform/secrets.ts` se hace entero una sola vez, en la base (la tarea 14 del [diseño del
+  marco](../modules/frame.md), con `SECRETS_KEY` y `SECRETS_KEY_OLD`): `ai`, la factura, `tickets` y sin
+  conexión lo usan.

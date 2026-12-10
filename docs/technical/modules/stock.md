@@ -26,7 +26,7 @@ producto). Las pantallas son las de la maqueta 1.5 (`docs/design/mockups/v15/`: 
 | R11 | Lo que ve cada rol | § 3, § 8 |
 | 16 · R2, R3 | Los sectores y el sector de cada producto (el dato; las pantallas de los sectores son de `stock-counts`) | § 2, § 3, § 10 |
 
-Los 117 escenarios de 09 y los de 16 que tocan el sector de un producto, en § 12 con su tarea.
+Los 119 escenarios de 09 y los de 16 que tocan el sector de un producto, en § 12 con su tarea.
 
 ## 2. Entidades
 
@@ -150,7 +150,8 @@ minuto por persona; escrituras, 60.
 piden «Conteos» (16 · R10.1). Crear se deshace borrándolo; renombrar y mover, con el de antes; borrar,
 reponiendo el sector en su lugar con sus productos (16 · R2.6, E10, E11), con el «Deshacer» de
 `stock.undo`. **El puerto `SectorCounts.openIn(sectorId)`** lo pide `stock` en su `context.ts` y lo llena
-`stock-counts`; mientras no está (E2), ningún sector tiene un conteo abierto.
+`stock-counts`; mientras no está (E2), ningún sector tiene un conteo abierto: es la excepción a «no se
+puede» de [la arquitectura](../architecture.md), «Los puertos», porque sin `stock-counts` no hay conteos.
 
 - **`id`** de cada escritura es un UUID v7 del dispositivo (`platform/ids.ts`): repetirlo no repite el
   ajuste (constitución, IV), y es la clave del «Deshacer».
@@ -478,7 +479,7 @@ escenario, contra la base de pruebas.
 
 1. **Las cantidades** (`src/shared/quantity/`, ADR-070): `decimalsOf`, `parseQuantity`,
    `quantityText`, `convert`. Pruebas: E16, E47, E82 (lo que no vale), E24 de 16.
-2. **El contrato y los registros** (`src/shared/contracts/stock.ts`, permisos, ajustes, anomalías,
+2. **El contrato y los registros** (`src/shared/contracts/stock.ts`, ajustes, anomalías,
    grupo de la auditoría y `stock-movements.ts`). E08 (el permiso va al Administrador, con `users`), E98
    (el ajuste vale desde el siguiente). (1)
 3. **Las migraciones y `data.ts`** (`001-stock`, `002-faulty`, `003-sectors`), con `move(lines)` sin
@@ -486,10 +487,11 @@ escenario, contra la base de pruebas.
 4. **El espejo** (`memory.ts`, ADR-071) y los dados de baja del catálogo. E14, E84, E106, E107, E78,
    E79 (el número, con el campo de la cabecera). (3; pedido 5 a `catalog`)
 5. **La fachada que mueve:** `take`, `giveBack`, `receive`, `unreceive`, `reserve`, `release`, con la
-   «no inventariado». E10, E11, E12, E15, E24 a E39, E70, E75, E76, E77, E100, E36. (3; pedidos a
+   «no inventariado». E10, E11, E12, E15, E24 a E39, E70, E74, E75, E76, E77, E100, E36. (3; pedidos a
    `anomalies`)
 6. **«Hay N», «Sacar N» y deshacer** (rutas, `rules/adjust.ts`, `rules/set.ts`, `rules/undo.ts`,
-   ADR-072). E02, E13, E40 a E58, E61, E71, E101, E56 (con el evento). (4, 5)
+   ADR-072). E02, E13, E40 a E58, E61, E71, E101, E56 (con el evento), E99 (el ajuste grande que se revisa,
+   con `anomalies`). (4, 5)
 7. **El mínimo y el sector de un producto** (rutas y reglas). E80, E81, E82, E115; de 16: E14, E15,
    E81. (4)
 8. **Los fallados** (rutas, `closeFaulty`, `reopenFaulty`, `addFaulty`). E32, E36, E60, E62 a E69,
@@ -498,16 +500,19 @@ escenario, contra la base de pruebas.
    E01, E03, E04, E09, E17, E20 a E23, E94, E95, E96, E97, E113, E114, E116, E117. (4; pedidos 1 a 3
    a `catalog` y 1 a `audit-log`)
 10. **Lo que escucha del catálogo** (unir, con el mínimo; separar; cambiar la unidad). E85, E86,
-    E87, E88, E89 a E93, E108, E109, E110. (5; pedido 4 a `catalog`)
+    E87, E88, E89 a E93, E108, E109, E110, E118 (el mínimo al unir), E119 (el stock «sin contar»; el pedido a
+    proveedor «en la unidad anterior» lo prueba `purchases`). (5; pedido 4 a `catalog`)
 11. **Los sectores, en E2** (las rutas de la ABM, la asignación, el puerto `SectorCounts`, las pantallas 2
     y 3 de 16 sin los conteos y la entrada desde el «…»). De 16: E04, E07 a E13, E90, E81. (3, 7)
 12. **`countSnapshot`, `levelAt`, `setCounted`, `sectors.of`, `countables`, `lowStock`, `quantities`**,
     lo que usan los de después. E72 (con 16), E83 (con 11). (5, 9)
 13. **La aplicación** (`src/app/modules/stock/`): los modelos, la máquina del ajuste, los textos y los
-    atajos. E05, E07, E18, E19, E40, E45 a E49, E57, E59, E112. (9)
+    atajos. E05, E07, E19 (en la ficha), E40, E45 a E49, E57, E59, E112. (9) E18 y E19 en la venta los prueba
+    `sales` (G5), con `levelsOf`.
 14. **La vista 1.5** (`views/v15/stock/`), la tarjeta en `catalog.product-sheet`, el diálogo
     compartido y el menú. Capturas en celular y computadora, claro y oscuro: E01, E06, E16, E17, E22,
-    E112, E113, E115. (12; lugares de G1 y G3)
+    E112, E113, E115; E73 (la tarjeta de la anomalía en `anomalies.action`, con «Hay N» a un toque). (13;
+    lugares de G1 y G3)
 15. **Las pruebas de performance** de § 9 (`pnpm perf`, con 200.000 productos). E23. (9)
 16. **De punta a punta,** justificada ante Carlos antes de escribirla: un ajuste con «Deshacer» y el
     celular y la computadora vinculados (E07, E42), que una unitaria no prueba porque pide los dos
@@ -515,19 +520,19 @@ escenario, contra la base de pruebas.
 
 | Escenarios de 09 | Tarea |
 |---|---|
-| E01 a E08 | 9 (E01, E03, E04), 6 (E02), 12 (E05), `offline-b` de G7 con lo de § 6 (E06), 12 y 15 (E07), 2 (E08) |
-| E09 a E15, E100 | 5, 6, 4 |
-| E16 a E23, E113, E114 | 1, 9, 12, 13, 14 |
-| E24 a E39 | 5; E18, E37 también en `sales` (G5), E38 en `offline-b` (G7) |
-| E40 a E59, E101, E112, E115 | 6, 7, 12, 13 |
-| E60 a E69, E102 a E105, E111 | 8 |
-| E70 a E77 | 5, 6, 11 (E72 con `stock-counts`) |
-| E78 a E84, E106, E107 | 4, 7; E83 en `purchases` (G6) |
-| E85 a E93, E108 a E110 | 10 |
-| E94 a E99 | 9, 6, 2 |
+| E01 a E08 | 9 (E01, E03, E04), 6 (E02), 13 (E05, E07), 14 (E01, E06: la captura), `offline-b` en 15 b (E06: el stock de la copia, con su fecha), 16 (E07, de punta a punta), 2 (E08) |
+| E09 a E15, E100 | 9 (E09), 5 (E10 a E12, E15, E100), 6 (E13), 4 (E14) |
+| E16 a E23, E113, E114 | 1 (E16), 9 (E17, E20 a E23, E113, E114), 13 (E19 en la ficha), 14 (E16, E17, E22, E113), 15 (E23); E18 y E19 en la venta, en `sales` (G5) |
+| E24 a E39 | 5; 3 (E39), 8 (E32, E36); E37 también en `sales` (G5), E38 en `offline-b` (G7) |
+| E40 a E59, E101, E112, E115 | 6 (E40 a E58, E101), 7 (E115), 13 (E40, E45 a E49, E57, E59, E112), 14 (E112, E115) |
+| E60 a E69, E102 a E105, E111 | 8; 6 (E61) |
+| E70 a E77 | 5 (E70, E74 a E77), 6 (E71), 12 (E72, con `stock-counts`), 14 (E73) |
+| E78 a E84, E106, E107 | 4 (E78, E79, E84, E106, E107), 7 (E80 a E82), 1 (E82), 12 (E83, con `purchases`, G6) |
+| E85 a E93, E108 a E110, E118, E119 | 10; E119 también en `purchases` (el pedido) |
+| E94 a E99 | 9 (E94 a E97), 2 (E98), 6 (E99) |
 | E116, E117 | 9 |
 
-**Tarea 17, lo que piden los demás diseños** (entrega: E2 (`take` con los combos abiertos, con 08 c); va después de las tareas de arriba que toca): `take` con los combos abiertos, `giveBack` con la «no inventariado», `addFaulty` con el proveedor, `levelsOf` con lo apartado, la reducción por rango, `setListedWithStock` y la parte `stock.levels` (§ 10). Pruebas: R13.3 y R18.7 de 10, E314.
+**Tarea 17, lo que piden los demás diseños** (entrega: E2; `take` con los combos abiertos, con 08 c; la parte `stock.levels` de la copia sin conexión, con `offline` en 15 b ([offline-b.md](offline-b.md), § 14, tarea 11); va después de las tareas de arriba que toca): `take` con los combos abiertos, `giveBack` con la «no inventariado», `addFaulty` con el proveedor, `levelsOf` con lo apartado, la reducción por rango, `setListedWithStock` y la parte `stock.levels` (§ 10). Pruebas: R13.3 y R18.7 de 10, E314.
 
 ## Lo que decidió Carlos
 

@@ -413,8 +413,9 @@ día:
     `below-cost-manual-price` y `offline-price-difference` (se marcan revisadas; el costo, con `shownWith:
     'price-lists.costs'`, E126); `invoice-not-issued`, `invoice-data-unverified` (en
     [sales-invoicing.md](sales-invoicing.md)); `exchange-without-sale` (en [sales-after-sale.md](sales-after-sale.md)).
-  - **Documentos y comandos sin conexión:** en cada diseño. **Funciones para una IA conectada** (los nombres de
-    [mcp.md](mcp.md), § 4.4, 19 · R4.1): `sales.summary` (las ventas de un período: cantidad, total, ticket
+  - **Documentos y comandos sin conexión:** en cada diseño; los comandos se programan con `offline` (15 b).
+    **Funciones para una IA conectada** (los nombres de [mcp.md](mcp.md), § 4.4, 19 · R4.1; se programan con
+    `mcp`, en 19): `sales.summary` (las ventas de un período: cantidad, total, ticket
     promedio; `sales.today`, otros días con `sales.other-days`) y `sales.pending-customer-orders`
     ([sales-quotes-orders.md](sales-quotes-orders.md)).
   - **Menú:** § 7.
@@ -460,7 +461,7 @@ Las de la factura (F), de después de cobrar (D) y de presupuestos, pedidos y «
 | # | Tarea | Depende de | Pruebas |
 |---|---|---|---|
 | S1 | `src/shared/sales/` (ADR-080): el renglón, el descuento del cliente y de la venta, la factura y lo devuelto (la `Bill` y el reparto son de `payments`, P0) | P0, P1 | E040, E041, E049, E051 a E054, E056, E284 a E286, E316, E101 (la cuenta); 13 · E25 a E27, E91, E92 |
-| S2 | Contratos (`contracts/sales.ts`), permisos, ajustes, tipos de anomalía, grupo de Quién hizo qué | E1 (base) | E005, E006, E289, E127 a E129 |
+| S2 | Contratos (`contracts/sales.ts`), ajustes, tipos de anomalía, grupo de Quién hizo qué | E1 (base) | E005, E006, E289, E127 a E129 |
 | S3 | Migración: `sales`, `lines`, `payments`, `held_sales`; `pnpm db:types` | S2 | — |
 | S4 | `POST /api/sales/products` y `GET /api/sales/start` | S3, `catalog.forSale`, `stock.levelsOf` | E014, E016 a E019, E096, E113 (sin conexión, la copia) |
 | S5 | Cobrar en el servidor: § 3.1 sin cuenta corriente | S1, S4, `stock.take` | E003, E004, E015, E022, E039, E044, E045, E046, E050, E063 a E072, E080 a E082, E095, E109, E123, E125, E126 |
@@ -468,12 +469,12 @@ Las de la factura (F), de después de cobrar (D) y de presupuestos, pedidos y «
 | S7 | Ventas en espera y «Pasar a la caja» (ADR-083) | S3 | E031 a E033, E036, E089 a E092, E290, E291, E124 |
 | S8 | Ítems libres: la lista y su revisión | S5 | E025 a E027, E334 |
 | S9 | `CashSources` de `sales`, `offline-cash-applied` | S5, la caja (C12) | E081, E120 (contra la caja), 14 · E09, E10, E12, E13 |
-| S10 | Aplicación: `state.ts` de la venta, `useSell`, `useInvoiceAsk`, `useFreeItems`, textos, atajos, menú | S1, P2, `useProductSearch`, `useCustomerPick` | E001, E002, E008, E009, E011 a E013, E020, E021, E023, E024, E028 a E030, E034, E035, E037, E038, E042, E043, E047, E048, E055, E057 a E062, E079, E086, E340, E351, E349, E350 |
+| S10 | Aplicación: `state.ts` de la venta, `useSell`, `useFreeItems`, textos, atajos, menú; deja en Cobrar el lugar con nombre de la factura, vacío (`useInvoiceAsk` es de F10) | S1, P2, `useProductSearch`, `useCustomerPick` | E001, E002, E008, E009, E011 a E013, E020, E021, E023, E024, E028 a E030, E034, E035, E037, E038, E042, E043, E047, E048, E055, E057 a E062, E079, E086, E340, E351, E349, E350 |
 | S11 | El espejo y los dos dispositivos | S10 | E007, E083 a E085, E087, E088 (con la prueba del espejo y la del lector) |
 | S12 | La foto desde Vender | S10, `catalog` (la foto) | E292, E293, E317 |
 | S13 | Combos en la venta, con el combo de `catalog` | S5, `catalog` | E093 a E100, E294 (el armado y su precio, con las pruebas de `catalog`); E095, E096 (acá) |
-| S14 | Sin conexión: `sales.charge`, `sales.hold`, la regla de llegada, el aviso | S5 a S7, `offline` 15b | E110 a E112, E114 a E119, E121, E122, E295 a E298, E344 |
-| S15 | Vista 1.5: Vender, Cobrar con la factura, Ítems libres; celular y computadora, claro y oscuro | S10 | Capturas: E001, E340, E347 (con F) |
+| S14 | Sin conexión: `sales.charge`, `sales.hold`, la regla de llegada, el aviso; se registra con `offline` en 15 b ([offline-b.md](offline-b.md), § 14, tarea 11) | S5 a S7, `offline` 15b | E110 a E112, E114 a E119, E121, E122, E295 a E298, E344 |
+| S15 | Vista 1.5: Vender, Cobrar (con el lugar de la factura, que llena F11), Ítems libres; celular y computadora, claro y oscuro | S10 | Capturas: E001, E340 (E347 la prueba F11) |
 | S16 | Performance | S10 | E010 (`pnpm perf`, 100.000 productos) |
 | S17 | Dólares: el precio en pesos que resulta | `price-lists` (08 · R15) | E102 a E108 (con las pruebas de `price-lists`), E109 |
 | S18 | Punta a punta, justificadas antes ante Carlos: cobrar con el celular y la computadora vinculados; «Pasar a la caja» entre dos dispositivos | S11, S7 | E083, E089 |
@@ -481,7 +482,19 @@ Las de la factura (F), de después de cobrar (D) y de presupuestos, pedidos y «
 E345 (sin «Productos propios y combos») y E346 (sin «Cómo va el negocio completo») se prueban en S10 con la
 búsqueda de `catalog` y en Q, respectivamente.
 
-**Tarea S19, lo que piden los demás diseños** (entrega: E5 (`report`, `ranking`, `lastSoldAt` y `unitsSold`, con «Cómo va el negocio» y 16; los comandos sin conexión, con 15 b); va después de las tareas de arriba que toca): `report` por día con `sales.day-changed`, `ranking` por sesión, `soldSince`, `lastSoldAt` por página, `unitsSold(since)` sin ids, `take` que devuelve lo reducido, `customer-erased` con el `buyer` de las ventas sin factura, `invoicesForAccountant`, E122, `CustomerActivity`, su `CashSource`, `sales.offline-cash-applied`, la acción de «Factura sin emitir» y los comandos con `accept`, `reject`, `describe` y `rejectSays` (§ 10). Pruebas: E122 de 14, E318.
+**Tarea S19, lo que piden los demás diseños** (va después de las tareas de arriba que toca), partida por entrega (§ 10):
+
+- **E5:** `CustomerActivity`; la ruta `GET /api/sales/customers/:id/activity` y su tarjeta en
+  `customers.customer-sheet` (las ventas, presupuestos y pedidos del cliente y lo que más compra, en 4 consultas); `customer-erased` con el `buyer` de las ventas sin factura; `take` que devuelve lo
+  reducido. Pruebas: 13 · E19, E25 a E27, E91, E92 (con CL16), E121 (la parte de las ventas sin factura) y
+  14 · E122.
+- **E7, con la factura:** `invoicesForAccountant` y la acción de «Factura sin emitir». Prueba: E318.
+- **E11, con «Cómo va el negocio»:** `report` por día con `sales.day-changed`, `ranking` por sesión,
+  `soldSince` y `lastSoldAt` por página.
+- **E12, con 16:** `unitsSold(since)` sin ids.
+- **No van acá:** su `CashSource` y `sales.offline-cash-applied` los hace S9 (E6, con la caja); los comandos
+  con `accept`, `reject`, `describe` y `rejectSays` se registran con `offline` ([offline-b.md](offline-b.md),
+  § 14, tarea 11; 15 b); las funciones para una IA conectada, con `mcp` ([mcp.md](mcp.md), tarea 5; 19).
 
 ## Lo que decidió Carlos
 

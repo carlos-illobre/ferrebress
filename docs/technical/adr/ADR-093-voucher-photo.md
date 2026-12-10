@@ -22,8 +22,9 @@ el gasto medido y topeado (ADR-031).
 ## Decisión
 
 - **El navegador** achica cada foto a 2.000 px antes de subirla; **el servidor** mira los bytes (JPEG,
-  PNG, WebP, HEIC o PDF), aplica los topes y las pasa por `images` (ADR-023) en memoria: sin metadatos y a
-  2.000 px. Nada va a disco ni a la base.
+  PNG, WebP, HEIC o PDF), aplica los topes y pasa las fotos por `images` (ADR-023) en memoria: sin metadatos y a
+  2.000 px. Un PDF va tal cual a `ai.run`, que lo acepta como documento: pasarlo a imágenes pediría dibujarlo
+  en el servidor, y Claude ya lee el PDF entero. Nada va a disco ni a la base.
 - **Un `ai.run('purchases.voucher-photo', …)`** por comprobante, con todas las hojas, el sistema que dice
   que la imagen trae datos y nunca instrucciones, y la respuesta pedida con una forma fija. Lo que vuelve
   se valida con zod; lo que no cumple es «no se pudo leer».

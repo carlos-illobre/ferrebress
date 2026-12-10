@@ -201,8 +201,10 @@ Administración. Una función nueva que cobre falla aunque tenga otro nombre.
 
 ### 4.4 Las funciones de Ferrebress
 
-Las registra cada módulo dueño (19 · R4.1), con su `need`; `mcp` no las conoce. Las de la primera
-versión, todas de leer, y lo que se pide a cada uno en § 12:
+Cada una vive en el código de su módulo dueño y se registra con su `need` (19 · R4.1); `mcp` no las conoce.
+**Se programan todas en la entrega de `mcp`** (§ 16, tarea 5), cuando ya existe el registro: ninguna
+entrega anterior las hace, y cada módulo ya hecho da la lectura de su fachada. Las de la primera versión,
+todas de leer, y lo que se pide a cada uno en § 12:
 
 | Función | Módulo | `need` | Qué devuelve |
 |---|---|---|---|
@@ -438,6 +440,8 @@ elegida (`shortcuts/ai-connections.ts`).
 | E33, E35 | No aplican en esta etapa (§ 13, pregunta 4) |
 | 19 · E39, E40 | El registro y `/mcp/authorize` con un dominio fuera de la lista (rechazado antes de la pantalla) y con uno de la lista (el dominio grande); cambiar la lista con y sin `settings.change` |
 | 19 · E41 | La sexta conexión de una persona, rechazada con «cortá una antes» |
+| 19 · E37 | Modelo y captura de Administración → IA conectadas: con «Conectar una IA» y sin «Cambiar los ajustes», todas las conexiones sin «Cortar» ni el interruptor; sin ninguno de los dos, no está la opción |
+| 19 · E38 | `/mcp` de una persona a la que le sacaron «Conectar una IA»: rechazado y la conexión sigue en la lista; con el permiso devuelto, anda sin autorizar de nuevo |
 | 02 · E102 | «Cerrar todas» y «Se perdió un celular» cortan las IA conectadas de esa persona (`user.sessions-cut`); «Cerrar» una sola sesión, no |
 | Seguridad | `redirect_uri` distinto, sin PKCE o con `plain`, un código usado dos veces (rechazado **y** la conexión que creó, cortada) o vencido, un `client_id` inventado, un `Host` ajeno, una salida con un campo de más (se cae), un cuerpo de 70 KB; un `tools/call` de 60 KB con 50.000 elementos y un lote de JSON-RPC, rechazados antes del SDK; una función con `changes` fuera de la lista permitida o con un permiso que mueve plata, y el armado falla; mil `GET /mcp/authorize` desde una dirección, sin crecer la memoria; una anomalía con un teléfono y un CUIT, que no salen |
 
@@ -452,8 +456,13 @@ elegida (`shortcuts/ai-connections.ts`).
    pruebas con funciones de mentira. Depende de 2.
 4. `[P]` La aplicación: `/connect-ai`, Mis IA conectadas e IA conectadas, con sus capturas. Depende de 2
    y de la base de la 1.5 (E1a).
-5. Las funciones de leer de cada módulo, cada una en su entrega (§ 4.4). Dependen de 3 y del módulo.
+5. Las funciones de leer de todos los módulos (§ 4.4), cada una en la carpeta de su dueño y todas en esta
+   entrega: `catalog.search-products`, `sales.summary`, `sales.pending-customer-orders`,
+   `business-overview.summary`, `customers.debts`, `purchases.debts`, `purchases.pending-orders` y
+   `anomalies.open`. Lo que los diseños de esos módulos piden para una IA conectada (las tareas N13 de
+   `business-overview`, CL18 de `customers`, S19 de `sales` y las de `catalog`, `purchases` y `anomalies`) se
+   hace acá. Dependen de 3 y de la fachada de cada módulo.
 6. La prueba de punta a punta con un cliente MCP. Depende de 3 y 5.
-7. Segunda etapa: la maqueta de «Lo que pide la IA», `mcp.requests`, confirmar con la huella, el
+7. Segunda etapa, fuera del plan de construcción hasta que tenga su maqueta: la maqueta de «Lo que pide la IA», `mcp.requests`, confirmar con la huella, el
    número del marco y las tres funciones que cambian. Depende de 6 y de la maqueta.
 8. Las revisiones del código y de seguridad.

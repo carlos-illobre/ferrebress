@@ -2,8 +2,8 @@
 
 Los presupuestos (R17), los pedidos de clientes (R18) y «No llevó» con «Lo que no se vendió» (R19), de las
 [reglas de presupuestos, pedidos y «No llevó»](../../chapters/10-sales/rules-quotes-orders.md), con las
-pantallas 6, 7 y 8. Es la entrega E8 del [plan](../design-plan.md) («No llevó» va con E5, porque se anota
-desde Vender). Es parte del módulo `sales`: lo común está en [sales.md](sales.md); la seña y el retiro en la
+pantallas 6, 7 y 8. Es la entrega E8 del [plan](../design-plan.md), también «No llevó»: se anota desde Vender, pero va con
+«Lo que no se vendió», que es su pantalla. Es parte del módulo `sales`: lo común está en [sales.md](sales.md); la seña y el retiro en la
 factura, en [sales-invoicing.md](sales-invoicing.md).
 
 Lo base, como está: la arquitectura (la fachada `stock.reserve(holder, …)` y `release(holder)`, el evento
@@ -238,8 +238,8 @@ Todo es `request`: las listas se calculan al abrir y con «Actualizar» (R19.6).
 - **El puerto que llena:** `ReservationHolders.describe(holders)` → `{ label: «Pedido de Rosa», rank }` (09; el
   rango ordena quién pierde primero, § 3.2).
 - **Lo que registra:** el documento `sales.quote` (`need: 'sales.sell'`, `render` de lo que hay hoy, con «No
-  válido como factura», `linkDays` el de la factura, E249); el comando sin conexión `sales.lost-sale`; la
-  función para una IA conectada `sales.pending-customer-orders` (solo leer, `sales.today`: los pedidos de
+  válido como factura», `linkDays` el de la factura, E249); el comando sin conexión `sales.lost-sale` (con `offline`, 15 b); la
+  función para una IA conectada `sales.pending-customer-orders` (con `mcp`, 19) (solo leer, `sales.today`: los pedidos de
   clientes pendientes con el nombre del cliente y sus renglones, 19 · R4.1). «Lo que no se vendió» no es una
   función: no está en 19 · R4.1.
 
@@ -262,15 +262,15 @@ Todo es `request`: las listas se calculan al abrir y con «Actualizar» (R19.6).
 
 | # | Tarea | Depende de | Pruebas |
 |---|---|---|---|
-| Q1 | «No llevó»: migración, anotar, el motivo, sin conexión | S3, S10 | E273 a E276, E295, E283, E346 |
+| Q1 | «No llevó»: migración, anotar, el motivo; el comando sin conexión `sales.lost-sale` se registra con `offline` en 15 b ([offline-b.md](offline-b.md), § 14, tarea 11) | S3, S10 | E273 a E276, E295, E283, E346 |
 | Q2 | «Lo que no se vendió»: grupos, período, motivo, juntar, pasar a comprar | Q1 | E277 a E282, E322, E323, E333, E336, E339 |
 | Q3 | Presupuestos: migración, contador, guardar, lista y selector, PDF y envío | S5, `documents` | E238 a E242, E249 a E253, E337, E342 |
 | Q4 | Editar, borrar y convertir un presupuesto | Q3 | E243 a E248, E305 a E308 |
 | Q5 | Pedidos: tomar, la lista, avisar, cancelar, «Sin retirar» | S5, `stock.reserve` | E254 a E256, E259, E267 a E272, E309, E338, E343 |
-| Q6 | La seña y el retiro (con la factura) | Q5, F3 | E257, E263 a E266, E311, E312, E319 a E321 |
+| Q6 | La seña y el retiro (con la factura, F7) | Q5, F3 | E257, E263 a E266, E311, E312, E319 a E321, E356 (la seña sin recargo ni redondeo) |
 | Q7 | Lo que llega y lo que se va: `arrived`, el evento, `pending` | Q5, `stock` | E258, E260 a E262, E310, E313 a E315, E324 (con `purchases`) |
 | Q8 | Aplicación: los modelos de las pantallas 6 a 8 y lo de Vender | Q1 a Q7 | Unitarias del modelo de cada pantalla |
 | Q9 | Vista 1.5: las pantallas 6 a 8, celular y computadora, claro y oscuro | Q8 | Capturas: E337, E342, E343, E333 |
 
-**Tarea Q10, lo que piden los demás diseños** (entrega: E8; va después de las tareas de arriba que toca): «Sin retirar» con `clock.onBusinessDay` (§ 10).
+**Tarea Q10, lo que piden los demás diseños** (entrega: E8; va después de las tareas de arriba que toca): «Sin retirar» con `clock.onBusinessDay`; en la fachada, `customerOrders.pendingByDescription`, `notSold.dismiss` y `notSold.restore` (§ 10); y lo que escucha (§ 4): `catalog.unit-changed` (lo que falta de los pedidos abiertos, marcado «en la unidad anterior», 09 · R9.1) y `customers.customer-erased` (el nombre y el teléfono de los presupuestos y los pedidos de ese cliente, 13 · R10.6). Pruebas: 13 · E121, la parte de presupuestos y pedidos; un pedido abierto con la unidad cambiada; las de la fachada con `purchases` de mentira.
 

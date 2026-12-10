@@ -44,7 +44,19 @@ catálogo ([ADR-061](../adr/ADR-061-price-history-from-audit.md)) y el proveedor
 
 ## 2. Entidades
 
-### `catalog.products` (migración `007-merge`)
+Las migraciones del catálogo van en el orden en que se aplican (una migración aplicada no se edita), porque
+algunas columnas de esta etapa y de 08 c nacen antes, con la entrega que las usa primero:
+
+| Migración | Entrega | Qué crea |
+|---|---|---|
+| `007-listed-with-stock` | E2 (Stock) | `products.listed_with_stock` |
+| `008-for-sale` | E5 (Vender) | `products.kind` (siempre `product` hasta los combos) y `product_equivalences` (para `resolve`) |
+| `009-own` | E9 (Compras) | `products.own` |
+| `010-merge` | 07 c | `products.data_supplier_id`, `product_codes` y `pending_merges` |
+| `011-duplicates` | 07 c | `duplicate_suggestions` y `distinct_pairs` |
+| `012-bundles` | 08 c | Lo demás de los combos y las ofertas ([price-lists-c.md](price-lists-c.md), § 2) |
+
+### `catalog.products` (migraciones `007-listed-with-stock` y `010-merge`)
 
 | Columna | Tipo | Para qué |
 |---|---|---|
@@ -56,7 +68,7 @@ catálogo ([ADR-061](../adr/ADR-061-price-history-from-audit.md)) y el proveedor
   catálogo no lee el esquema de las listas.
 - **El índice de búsqueda** suma los dados de baja con `listed_with_stock`, marcados (R9.2, E78, E153).
 
-### `catalog.product_codes` (migración `007-merge`)
+### `catalog.product_codes` (migración `010-merge`)
 
 | Columna | Tipo | Para qué |
 |---|---|---|
@@ -69,7 +81,7 @@ catálogo ([ADR-061](../adr/ADR-061-price-history-from-audit.md)) y el proveedor
   del proveedor separado). `products.supplier_code` queda como el código que se muestra: el del
   proveedor de los datos.
 
-### `catalog.pending_merges` (migración `008-merges`)
+### `catalog.pending_merges` (migración `010-merge`)
 
 | Columna | Tipo | Para qué |
 |---|---|---|
@@ -82,7 +94,7 @@ catálogo ([ADR-061](../adr/ADR-061-price-history-from-audit.md)) y el proveedor
   `check` con una función de la migración): un producto está en una sola unión pendiente a la vez
   (R12.13, E122).
 
-### `catalog.product_equivalences` (migración `008-merges`)
+### `catalog.product_equivalences` (migración `008-for-sale`)
 
 | Columna | Tipo | Para qué |
 |---|---|---|
@@ -95,7 +107,7 @@ catálogo ([ADR-061](../adr/ADR-061-price-history-from-audit.md)) y el proveedor
 - **Índice** `(kept_id)`, para la historia. Se borran las de más de 5 años, lo que guarda Quién hizo qué
   (05), en la limpieza de cada hora.
 
-### `catalog.duplicate_suggestions` (migración `009-duplicates`)
+### `catalog.duplicate_suggestions` (migración `011-duplicates`)
 
 | Columna | Tipo | Para qué |
 |---|---|---|
@@ -111,7 +123,7 @@ catálogo ([ADR-061](../adr/ADR-061-price-history-from-audit.md)) y el proveedor
   Índice `(rank, queued_at)` con `rank` calculado del motivo (0 a 3). El filtro por motivo usa el mismo.
 - **Índices** `(a_id)` y `(b_id)`, para cerrarlas al cambiar o unir un producto (R11.9).
 
-### `catalog.distinct_pairs` (migración `009-duplicates`)
+### `catalog.distinct_pairs` (migración `011-duplicates`)
 
 | Columna | Tipo | Para qué |
 |---|---|---|
@@ -545,26 +557,41 @@ La revisión de performance (3b) fija las metas finales de cada pantalla.
 
 ## 14. Tareas
 
-1. Los contratos: permisos, usos de la IA, rutas, el grupo de la auditoría con `shownWith`. Depende de la
+1. Los contratos: usos de la IA, rutas, el grupo de la auditoría con `shownWith`. Depende de la
    tarea de E1a de los permisos (T152).
-2. Las migraciones `007` a `009` y `linkSuppliers`; los códigos de todos los proveedores en el índice de
-   búsqueda y los dados de baja con stock (R3.2, R9.2). Depende de 1.
-3. Los puertos `StockReader` (con su valor de reemplazo) y `SupplierItems`; el stock y las marcas en la
-   lista y la ficha (R9.1 a R9.3). Depende de 2.
+2. Las migraciones `010-merge` y `011-duplicates` (§ 2) y `linkSuppliers`; los códigos de todos los
+   proveedores en el índice de búsqueda (R3.2). Los dados de baja con stock (R9.2) ya están desde E2.
+   Depende de 1.
+3. El puerto `SupplierItems` (`StockReader` ya lo declaró la base, [catalog.md](catalog.md), § 13, tarea 4,
+   y E2 le sumó `stockedDiscontinued`); las marcas en la lista y la ficha (R9.1 a R9.3). Depende de 2.
 4. Duplicados por reglas, la cola, las respuestas y el número del menú (R11 sin IA). Depende de 2.
 5. Unir: la vista previa, la unión pendiente, el temporizador, el evento y los combos (R12, ADR-060).
    Depende de 3.
 6. Separar (R13). Depende de 5.
 7. Los eventos `products.prices-changed` desde `setCosts` y el recálculo del redondeo (ADR-061). Depende
    de 1.
-8. La historia y su gráfico (R14). Depende de 7 y de la lectura por dato afectado de `audit-log` (G2).
+8. La historia y su gráfico (R14). Depende de 7 y de la lectura por dato afectado de `audit-log`
+   (`history`, [audit-log.md](audit-log.md), § 14.10, tarea 6; E1a).
 9. Duplicados con Claude y buscar con una foto, con `ai.run` y un `AiProvider` de mentira; elegir el
    modelo con datos reales (R11.3, R11.4, R15). Depende de 4 y del módulo `ai` (G2).
 10. La aplicación: los modelos de las pantallas 3 a 7, sus atajos y sus vistas en la 1.5; la ficha con
     «Historia», «Unir con…» y la cámara. Depende de 4 a 9 y de la 1.5 de la ficha ([catalog-app.md](catalog-app.md)).
 11. La prueba de performance de Duplicados y la historia (`pnpm perf`).
 
-**Tarea 12, lo que piden los demás diseños** (entrega: E2 lo que usa Stock (`search` con `stocked` y `withDiscontinued`, `cardsOf`, los eventos, el puerto `StockReader`); E5 `forSale` ampliado y `resolve`; lo demás con 07 c; va después de las tareas de arriba que toca): `forSale` ampliado, `search` con `stocked` y `withDiscontinued`, `cardsOf`, `namesOf` con la unidad, `costOf` en lote, los eventos de § 10, «Combo sin precio», `units.ts`, `catalog.search-products` y la parte `catalog.products` (§ 10). Pruebas: E345 de 10, E097 y E098.
+**Tarea 12, lo que piden los demás diseños** (va después de las tareas de arriba que toca), partida por entrega (§ 10):
+
+- **E2, lo que usa Stock:** `search` con `stocked` y `withDiscontinued`, `cardsOf`, `setListedWithStock` con la
+  migración `007-listed-with-stock` (§ 2) y los eventos `catalog.products-discontinued` y
+  `catalog.unit-changed`; al puerto `StockReader`, que ya declaró la base ([catalog.md](catalog.md), § 13,
+  tarea 4), le suma `stockedDiscontinued`.
+- **E5, lo que usa Vender:** **`useProductSearch`** con sus opciones y `visibleKinds(can)`. Prueba: E345 de 10.
+  `forSale` con `kind` y `resolve` con `product_equivalences`, con la migración `008-for-sale`, los hace la
+  tarea 2 de [catalog.md](catalog.md), § 13, una sola vez.
+- **07 c (con las tareas de arriba):** `namesOf` con la unidad, `costOf` en lote, `idsByBrand`,
+  `discontinuedAmong`, `units.ts`, `catalog.products-merged` y `catalog.product-split`, y la anomalía «Combo
+  sin precio» registrada (la abre el combo, con 08 c). Pruebas: E097 y E098, con 08 c.
+- **No va acá:** la función `catalog.search-products` para una IA conectada se programa con `mcp`
+  ([mcp.md](mcp.md), § 16, tarea 5; 19).
 
 ## 15. Lo que decidió Carlos
 

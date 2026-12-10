@@ -206,7 +206,7 @@ de 06); no es una opción de Más (E82).
   (lo usa `stock` para sumar y restar).
 - **`open(trx, { kind, subject, summary }, { overReviewed?, reviewed? })`:** `overReviewed: 'reopen'` (el
   de siempre) vuelve a abrir la revisada; `'new'` abre otra (`stock`, E74). `reviewed: true` la abre ya
-  revisada (`offline.impossible-time`, R7.6).
+  revisada (`offline.impossible-time`, Zócalo 08 · R7.6, E49).
 - **`AnomalyTypeDef`** con `group`, `schema`, `shownWith`, `privateFields` (los campos de `summary` con
   datos personales: teléfono, CUIT, DNI; la función para una IA arma el texto sin ellos con `hideFields`, y
   una prueba arma cada tipo con un teléfono y un CUIT de prueba y mira que no salgan), `decided` y
@@ -231,9 +231,10 @@ de 06); no es una opción de Más (E82).
 ## 12. Tareas
 
 1. **El registro y el tapado** (código común): `AnomalyTypeDef` con los campos de § 11, el armado
-   `src/shared/assembly/anomalies.ts`, `hideFields` con su marca, y la validación al arrancar. Prueba:
-   ids repetidos, sin prefijo de su módulo o con una acción sin tarjeta no dejan arrancar; `hideFields`
-   tapa un campo anidado y deja los demás. Depende de nada.
+   `src/shared/assembly/anomalies.ts` y la validación al arrancar; usa `hideFields`, que hace la base
+   ([audit-log.md](audit-log.md), § 14.10, tarea 1). Prueba: ids repetidos, sin prefijo de su módulo o con
+   una acción sin tarjeta no dejan arrancar; el resumen de un tipo con `shownWith` sale tapado. Depende de
+   la tarea 1 de § 14.10 de `audit-log`.
 2. **El servidor:** la migración `002-types`; `open` valida tipo y resumen; `closeKind`; la cuenta por
    tipo y el campo `a` por persona; las cuatro rutas con `see`, la versión simplificada, `version` y los
    `409`. Pruebas (del servidor, con la base del compose): E45, E46 (las rutas sin permiso, `403`
@@ -251,10 +252,15 @@ de 06); no es una opción de Más (E82).
    importe tapado; del marco, E45 (sin el permiso no está) y E97 (el acceso directo). Depende de 3 y del
    kit 1.5 (G1).
 5. **Los tipos de cada capítulo:** los registra cada módulo con su trabajo (§ 11); los de hoy de
-   `price-lists`, en esta entrega. Zócalo 06 · E74 a E76 y E81 los prueba `offline`; Zócalo 06 · E85, `ai`.
+   `price-lists` (`price-lists.unreadable` y `price-lists.skipped-rows`, con la tarjeta de las filas
+   salteadas), en esta entrega, y la tarea 12 de [price-lists-c.md](price-lists-c.md) ya no los hace. Zócalo 06 · E74 a E76 y E81 los prueba `offline`; Zócalo 06 · E85, `ai`.
    Depende de 1.
 6. **La documentación:** el diseño de 08 deja de describir el módulo y remite a este; `mobile-data.md` no
    cambia (nada baja al celular). Depende de 2.
 
-**Tarea 7, lo que piden los demás diseños** (entrega: E2 (la función para una IA, con 19); va después de las tareas de arriba que toca): `current`, `open` con `overReviewed` y `reviewed`, `action.need` y la función `anomalies.open` (§ 10). Pruebas: E74 de 09 (una nueva sobre la revisada) y R7.6 de 15 (abierta ya revisada).
+**Tarea 7, lo que piden los demás diseños** (entrega: E1b, con las tareas 1, 2 y 4, porque las usan la base y
+Clientes; va después de las tareas de arriba que toca): `current`, `open` con `overReviewed` y `reviewed` y
+`action.need` (§ 10). Pruebas: E74 de 09 (una nueva sobre la revisada) y Zócalo 08 · E49 (abierta ya revisada,
+R7.6). La función `anomalies.open` para una IA conectada se programa con `mcp` ([mcp.md](mcp.md), § 16,
+tarea 5).
 

@@ -37,12 +37,16 @@ el costo efectivo ([ADR-063](../adr/ADR-063-preferred-supplier-in-price-lists.md
 
 ## 2. Entidades
 
-### En `price_lists` (migración `006-offers-dollars`)
+### En `price_lists` (migración `009-offers-dollars`)
+
+Las migraciones de `price_lists` van en el orden en que se aplican (las anteriores: `006-supplier-tax-id` en
+E1b, `007-own` con compras en E9 y `008-ai-readers` en la etapa b). Dos columnas de esta etapa nacen antes,
+porque las usan antes, y esta migración no las vuelve a crear:
 
 | Tabla · columna | Tipo | Para qué |
 |---|---|---|
-| `suppliers.own` | `boolean`, `not null`, `false`; único parcial `where own` | La lista propia (R14.1). La crea la migración, con el nombre «Lista propia» |
-| `suppliers.tax_id` | `text`, `null` | El CUIT, 11 números (R2.1, E169; [price-lists.md](price-lists.md), cambios) |
+| `suppliers.own` | `boolean`, `not null`, `false`; único parcial `where own` | La lista propia (R14.1). **Migración `007-own`**, con compras (`ownProductIds`, 11 · E170, 08 · E168). La fila «Lista propia» la crea esta migración |
+| `suppliers.tax_id` | `text`, `null` | El CUIT, 11 números (R2.1, E169). **Migración `006-supplier-tax-id`** ([price-lists.md](price-lists.md), § 14, tarea 2) |
 | `suppliers.terms.currency` | `'ARS' \| 'USD'`, de arranque `ARS` | En qué moneda manda la lista (R15.1) |
 | `list_rows.currency`, `items.currency` | `text`, `not null`, `ARS` | La moneda de la fila: la de la columna de la planilla o la del proveedor (R15.1, E152) |
 | `list_rows.offer_percent`, `list_rows.offer_ends_on` | `integer`, `date` | La oferta que trae la fila (R13.2, E161) |
@@ -52,7 +56,7 @@ el costo efectivo ([ADR-063](../adr/ADR-063-preferred-supplier-in-price-lists.md
 | `items.offer_id` | `uuid`, `null` | La oferta que lo toca ahora |
 | `items.vat` | `integer`, `null` | El IVA de la fila de la lista propia (R14.5) |
 
-### `price_lists.offers` (migración `006-offers-dollars`)
+### `price_lists.offers` (migración `009-offers-dollars`)
 
 | Columna | Tipo | Para qué |
 |---|---|---|
@@ -72,7 +76,7 @@ el costo efectivo ([ADR-063](../adr/ADR-063-preferred-supplier-in-price-lists.md
 - **Índice único parcial** `(supplier_id, supplier_code) where ended_at is null and supplier_code is not
   null`, y el de la marca: una sola vigente por producto y una por marca, la última (R13.16).
 
-### `price_lists.preferred` (migración `006-offers-dollars`)
+### `price_lists.preferred` (migración `009-offers-dollars`)
 
 | Columna | Tipo | Para qué |
 |---|---|---|
@@ -82,18 +86,21 @@ el costo efectivo ([ADR-063](../adr/ADR-063-preferred-supplier-in-price-lists.md
 
 Se borra sola cuando ese artículo deja de traer el producto o su proveedor se da de baja (E88).
 
-### `price_lists.exchange_rate` y `price_lists.daily` (migración `006-offers-dollars`)
+### `price_lists.exchange_rate` y `price_lists.daily` (migración `009-offers-dollars`)
 
 - **`exchange_rate`:** una sola fila: `rate` (centavos de peso por dólar, mayor que 0, R15.3), `changed_at`,
   `changed_by`, `version`. Sin fila, no hay cotización (R15.4).
 - **`daily`:** una fila, `done_on date`: el último día del negocio que pasó la pasada (ADR-065).
 
-### En `catalog` (migración `010-bundles`)
+### En `catalog` (migración `012-bundles`)
+
+Como en `price_lists`, dos columnas nacen antes y esta migración no las vuelve a crear (el orden de las
+migraciones del catálogo está en [catalog-c.md](catalog-c.md), § 2):
 
 | Tabla · columna | Tipo | Para qué |
 |---|---|---|
-| `products.kind` | `text`, `not null`, `product` | `product`, `service` o `bundle` (07 · R9.6, R9.7) |
-| `products.own` | `boolean`, `not null`, `false` | Producto propio: de la lista propia (R14.4); no va a «Para comprar» (R14.7, E168) |
+| `products.kind` | `text`, `not null`, `product` | `product`, `service` o `bundle` (07 · R9.6, R9.7). **Migración `008-for-sale`**, con `forSale` (E5): vale siempre `product` hasta los combos |
+| `products.own` | `boolean`, `not null`, `false` | Producto propio: de la lista propia (R14.4); no va a «Para comprar» (R14.7, E168). **Migración `009-own`**, con compras (E9) |
 | `products.offer_ends_on` | `date`, `null` | Hasta cuándo dura la oferta de su costo en uso (07 · R9.8) |
 | `products.regular_sale_cents` | `bigint`, `null` | El precio sin la oferta: lo muestra la copia sin conexión pasada la fecha (R13.12, E143) |
 | `products.bundle_discount` | `integer`, `null` | El descuento de un combo, en centésimos, de 0 a 9.999 (10 · R7.3) |
@@ -427,9 +434,10 @@ Sin pruebas de punta a punta nuevas.
 
 ## 14. Tareas
 
-1. Los contratos: permisos, ajustes, anomalías, rutas y la auditoría. Depende de la tarea de los permisos
+1. Los contratos: ajustes, anomalías, rutas y la auditoría. Depende de la tarea de los permisos
    de E1a.
-2. Las migraciones `006-offers-dollars` y `010-bundles`; la lista propia creada. Depende de 1.
+2. Las migraciones `009-offers-dollars` y `012-bundles`, sin las columnas que nacieron antes (§ 2); la lista
+   propia creada. Depende de 1.
 3. `cost.ts` con la oferta y la cotización, `preferred.ts` y `bundle.ts`, puros, con sus pruebas.
 4. El costo efectivo, la elección y `setCosts` con la causa (ADR-063). Depende de 2 y 3 y de la tarea 7 de
    [catalog-c.md](catalog-c.md).
@@ -442,7 +450,20 @@ Sin pruebas de punta a punta nuevas.
 11. La aplicación: ofertas, la lista propia, la cotización, la tarjeta de proveedores y el combo, en la 1.5.
     Depende de 6 a 10.
 
-**Tarea 12, lo que piden los demás diseños** (entrega: E9 las funciones de proveedores; `SupplierItems.of` con 07 c; lo demás con 08 c; va después de las tareas de arriba que toca): Las funciones de proveedores de § 10 (con `create(trx, actor, { name })`), `SupplierItems.of`, los tipos de anomalía con su tarjeta, el panel de la cotización y los usos de la IA (§ 10). Pruebas: E32 y R2.5 de 03 con `sell` e `itemsByCode`.
+**Tarea 12, lo que piden los demás diseños** (va después de las tareas de arriba que toca), partida por entrega (§ 10):
+
+- **E2, porque los fallados de Stock las usan:** las funciones de proveedores de la fachada: `suppliers.namesOf`
+  con el teléfono, `suppliers.of(productIds)` en lote, `byName`, `setTaxIdIfMissing`, `sell`, `costsFrom`,
+  `itemsByCode`, `productIdsOf(supplierId)` y el proveedor en uso de `costSourceOf`. `create(trx, actor, { name
+  })` y `byTaxId` ya los hace la tarea 2 de [price-lists.md](price-lists.md), § 14 (E1b). Pruebas: 11 · E32 y
+  11 · R2.5 (E17) con `sell` e `itemsByCode`.
+- **E9, con compras:** `ownProductIds`, con las migraciones `007-own` (`suppliers.own`) y `009-own` del catálogo
+  (`products.own`). Prueba: 11 · E170 y 08 · E168 con un producto propio armado por la prueba.
+- **07 c:** `SupplierItems.of`.
+- **08 c:** el panel de la cotización.
+- **No van acá:** los tipos de anomalía `price-lists.unreadable` y `price-lists.skipped-rows` con su tarjeta
+  ([anomalies.md](anomalies.md), § 12, tarea 5) y los usos de la IA ([price-lists-b.md](price-lists-b.md), § 14,
+  tarea 1).
 
 ## 15. Lo que decidió Carlos
 

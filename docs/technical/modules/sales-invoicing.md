@@ -248,20 +248,20 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
 
 | # | Tarea | Depende de | Pruebas |
 |---|---|---|---|
-| F1 | `src/shared/sales/invoice.ts`: el contenido, las bonificaciones, el reparto entre tasas, el combo | S1 | E149 a E152 |
-| F2 | Migración `invoices` y `arca_credentials`; el certificado: pedido, carga, prueba, pantalla de Administración | S3, `platform/secrets.ts` | E157, E158 |
+| F1 | `src/shared/sales/invoice.ts`: el contenido, las bonificaciones, el reparto entre tasas, el combo | S1 | E149 a E152, E352 (el IVA de cada componente del combo, prorrateado) |
+| F2 | Migración `invoices` y `arca_credentials`; el certificado en el servidor: pedido, carga y prueba (su pantalla es F10 y F11) | S3; `seal` y `open` de `platform/secrets.ts`, que hace la base ([frame.md](frame.md), tarea 14) | E157, E158 |
 | F3 | La cola y el trabajador (ADR-082) con un `InvoiceIssuer` de mentira: orden, reintento, plazo, rechazo, la consulta del último; la fecha que ARCA ya no acepta, emitida sola con la del día | F1, F2 | E130, E131, E141 a E145, E148, E159, E318, E360 |
-| F4 | Lo que pide la factura al cobrar: DNI sobre el monto, A con CUIT y padrón, B con CUIT; la anomalía `buyer-id-threshold-missing` | F3, S5, CL5 | E132 a E137, E299; la anomalía se abre sin el monto y se cierra al cargarlo |
+| F4 | Lo que pide la factura al cobrar: DNI sobre el monto, A con CUIT y padrón, B con CUIT; la anomalía `buyer-id-threshold-missing` | F3, S5, CL5 | E132 a E137, E299, E357 (la anomalía se abre sin el monto y se cierra al cargarlo) |
 | F5 | Corregir los datos y reintentar; las dos anomalías | F3 | E145 a E147 |
 | F6 | Notas de crédito y facturas por diferencia | F3, D3 a D6 | E153 a E156 |
-| F7 | La seña y el retiro | F3, Q6 | E301, E302 |
-| F8 | Sin conexión: los datos tipeados, la fecha de la venta, lo aceptado después | F3, S14 | E111, E138 a E140, E160, E300, E348 |
+| F7 | La seña y el retiro; se hace en E8, con Q6 (el cierre de E7 no lo espera) | F3, Q6 | E301, E302 |
+| F8 | Sin conexión: los datos tipeados, la fecha de la venta, lo aceptado después; se hace con `offline` en 15 b ([offline-b.md](offline-b.md), § 14, tarea 11) | F3, S14 | E111, E138 a E140, E160, E300, E348 |
 | F9 | El documento y el envío: PDF del `snapshot` con QR, enlace, WhatsApp, varios comprobantes | F3, `documents` | E161 a E171 |
 | F10 | Aplicación: `useInvoiceAsk`, `useSendInvoice`, `useArcaCertificate`, textos, atajos | F4, F9 | E172, E332 (unitarias del modelo) |
 | F11 | Vista 1.5: la parte de la factura en Cobrar, Mandar la factura, el certificado | F10 | Capturas: E332, E347 |
 | F12 | El adaptador contra respuestas grabadas de homologación (ADR-032, T166) | F3 | La consulta del último ante un corte; los rechazos clasificados; el XML con entidades rechazado |
 
-**Tarea F13, lo que piden los demás diseños** (entrega: E7; va después de las tareas de arriba que toca): El panel del CUIT y el certificado con el paso `reauth`, y el QR de la factura (§ 10).
+**Tarea F13, lo que piden los demás diseños** (entrega: E7; va después de las tareas de arriba que toca): El panel del CUIT y el certificado, que reutiliza el paso `reauth` de la base ([sign-in.md](sign-in.md), § 18.5, tarea 14), y el QR de la factura (§ 10).
 
 ## Lo que decidió Carlos
 

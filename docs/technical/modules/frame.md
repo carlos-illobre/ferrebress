@@ -7,6 +7,9 @@ la cinta del ambiente de pruebas, los formatos y lo privado de la captura; y los
 [capítulo 00 de Ferrebress](../../chapters/00-app/rules.md) sobre el
 [capítulo 00 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/00-app/rules.md),
 con la maqueta 1.5 (el kit, `docs/design/mockups/v15/common/`, y `desktop/soon/` y `phone/soon/`).
+Además tiene las tareas del código común de la base que no son de ningún módulo (§ 12, tareas 14 a 16): las
+piezas comunes del servidor del [ADR-033](../adr/ADR-033-shared-platform-pieces.md), los estilos de la 1.5 y
+las piezas del kit.
 
 Lo que este diseño **no** cubre, y dónde está: el teclado (las dos capas, el mapa y los atajos de
 arranque del marco) en [keyboard-shortcuts.md](keyboard-shortcuts.md); el manual en
@@ -310,8 +313,8 @@ dd/mm/aaaa en fichas, planillas e impresos, en la zona del negocio (Zócalo 00 �
 ### 7.10. El sol y la luna, y el contraste del kit
 
 - **El sol y la luna** (Zócalo 00 · R11.2, E71): en el menú (también minimizado), en la cabecera del
-  celular y en un rincón de la entrada. Llama a `platform/theme.ts` (existe), con el fundido y en el
-  acto sin animaciones (R11.5, E70, E74). Su nombre dice a qué modo lleva.
+  celular y en un rincón de la entrada. Llama a `platform/theme.ts`, que todavía no existe: lo escribe la
+  tarea 15, genérico y sin negocio, con el fundido y en el acto sin animaciones (R11.5, E70, E74). Su nombre dice a qué modo lleva.
 - **El contraste** (00 · R11.10, E75, E85; Zócalo 00 · R11.10, R11.11): una prueba de captura del kit
   arma una página con los cuatro medios de pago (`ui/payment-method/`), las señales (bien, aviso,
   mal), la acción principal y textos sobre cada fondo, y la mide en las cuatro paletas y los dos modos:
@@ -440,11 +443,12 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
    `TestRibbon`, `ThemeToggle`, `Eye`, el logo), con sus pruebas de captura en claro y oscuro, en el
    celular y la computadora, y tocando en el navegador de verdad lo que se muestra encima (Más, la
    tarjeta, el «…»). Pruebas: Zócalo 00 · E01d, E03b, E12g, E18, E19, E20, E62, E64, E65, E67, E68,
-   E71, E78, E79, E80, E89; 00 · E127. Depende de 2, 3, 4 y de las piezas del kit (E1a).
+   E71, E78, E79, E80, E89; 00 · E127. Depende de 2, 3, 4, 15 y 16.
 8. **«Sin permiso» completo solo con «Ver las personas»** (con users.md § 25). Prueba: 02 · E86.
    Depende de 7.
 9. **El contraste del kit** en las cuatro paletas y los dos modos. Pruebas: 00 · E75, E85; Zócalo 00 ·
-   E75, E85, E86. Depende de 7 y de las paletas (device-settings.md § 13).
+   E75, E85, E86. Depende de 7 y de las hojas de las paletas (tarea 15; [device-settings.md](device-settings.md),
+   § 12).
 10. **El armado de la aplicación** con el menú de la ferretería (assembly.md, tarea 3) y `main.ts`
     montando la 1.5 con `?view=v15` (ADR-026). Depende de 7.
 11. **Lo privado de la captura y el ojo en cada pantalla**, cuando llega cada una: 00 · E121 y E128
@@ -456,3 +460,32 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
 
 **Tarea 13, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `MenuTab` con sus campos, `need: 'session'`, las letras `k` y `w`, `amount.ts`, el aviso de «Sin conexión» en cada paso, `ui/progress-wait/`, `frame.pinned-dialogs`, la luz con `useOfflineStatus` y los avisos de `tickets`, «Avisar» y «Algo salió mal» (§ 10). Pruebas: E148 de Zócalo 00; el arranque falla con una letra repetida.
 
+**Tareas 14 a 16, el código común de la base** (entrega: E1a; cada una es una tarea propia de código común,
+constitución, «Trabajo en paralelo»; la 14 y la 15 no dependen de nada):
+
+14. **Las piezas comunes del servidor** ([ADR-033](../adr/ADR-033-shared-platform-pieces.md),
+    [ADR-030](../adr/ADR-030-business-secrets.md)), en `src/server/platform/`, una sola vez para todos:
+    - `clock.onBusinessDay(fn)` en `clock.ts`, sobre `every`, sin un temporizador propio;
+    - `secrets.ts` entero: `derive(purpose, ...parts)` (cada parte con su largo delante y la versión en
+      `purpose`), `seal`, `open` y `last4`, con `SECRETS_KEY` nueva y obligatoria en el `.env` y
+      `SECRETS_KEY_OLD` para cambiarla (ADR-030);
+    - `realtime.listeners(topic)` y `realtime.sendTo(deviceId, topic, data)` en `realtime/`;
+    - `isUuidV7(id)` en `ids.ts`, sin ventana de hora.
+
+    `Actor` con `via` y `offline` (`actor.ts`) va en la tarea 3 de [audit-log.md](audit-log.md), § 14.10,
+    que lo lleva a Quién hizo qué. Los diseños que los usan (la caja, presupuestos y pedidos, conteos,
+    ofertas, compras, `ai`, `tickets`, la factura, «Pasar a la caja» y sin conexión) no los vuelven a hacer.
+    Pruebas: con el reloj de mentira, la medianoche en la zona del negocio, el cambio de mes y el arranque
+    después de un día apagado; `derive` da claves distintas para partes que concatenadas son iguales;
+    `open(seal(x))` devuelve `x` y un sellado tocado no abre; `listeners` solo de temas `temporary`; un id
+    que no es v7 no vale.
+15. **Los estilos de la 1.5 y el modo** (arquitectura, «El kit, en piezas», los tokens, y «Las paletas, el
+    modo oscuro y los «Para vos»»; ADR-026): `views/v15/styles/` con la letra local, el modo oscuro, las hojas
+    de Arcilla, Acero y Bosque ([device-settings.md](device-settings.md), § 12, solo las hojas), los colores
+    de los medios de pago y lo impreso en neutro; y `platform/theme.ts`, nuevo y genérico, con el guion de
+    antes de dibujar. Elegir la paleta (`platform/palette.ts`) es de `device-settings`. Pruebas: Zócalo 00 ·
+    E69, E70, E72 a E74 y E77; cada hoja de paleta solo redefine variables de color; el arranque bajo el
+    tope de `pnpm boot`.
+16. **Las piezas del kit** (arquitectura, «El kit, en piezas»): cada una en `views/v15/ui/<pieza>/`, sin
+    lógica, con su prueba de captura en claro y oscuro; los escenarios de § 7.6 los prueba la tarea 7, con el
+    marco. Depende de 15.

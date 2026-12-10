@@ -195,6 +195,11 @@ pantallas con los modelos del módulo.
 | `shortcuts/<screen>.ts` | Los atajos de una pantalla: sus comandos sobre el modelo, sin teclas (las pone `keyboard/shortcuts/keymap.ts`) |
 | `use<Screen>.ts` | El modelo de una pantalla: los datos listos para mostrar y las acciones con nombre. Todo el estado y los efectos de la pantalla están acá |
 
+**La aplicación depende del contrato, no del servidor:** `api.ts` habla con la forma de
+`src/shared/contracts/<module>.ts`, y los modelos y las vistas se programan y se prueban contra la API de
+mentira de las pruebas con esa forma. Por eso la tarea de los modelos de un módulo depende de la de su
+contrato, no de las de su servidor; la prueba contra el servidor de verdad va al final de la entrega.
+
 Y en cada vista (`views/<view>/<module>/`):
 
 | Archivo | Qué hace |
@@ -415,7 +420,9 @@ cierra: un identificador repetido, una inclusión a uno que no existe, un ciclo,
 `superadmin` que incluya, directo o encadenado, uno con `superadmin`**. Una prueba fija el catálogo
 cerrado entero (cada permiso con todo lo que incluye) contra la tabla de abajo, así una inclusión
 nueva se ve en el commit y en la revisión. Los identificadores son `<module>.<qué deja>` y el diseño
-de cada módulo usa estos:
+de cada módulo usa estos. **El catálogo entero se declara una sola vez, en la base**
+([users.md](modules/users.md), § 25.11, tarea 12), también los permisos de los módulos que se construyen
+después: la tarea de los contratos de cada módulo los usa y no los vuelve a declarar.
 
 | Grupo | Permiso | Identificador | Incluye | Marca |
 |---|---|---|---|---|
@@ -677,7 +684,11 @@ Se emiten dentro de la transacción y quien escucha decide si corre en ella o de
 Un puerto que no se llenó es un error de armado y el servidor no arranca: al arrancar, todo puerto
 cuyo módulo está registrado tiene que estar lleno. Mientras el módulo que lo llena todavía no se
 construyó, el puerto tiene un valor de reemplazo, y **el de un puerto que decide si se puede borrar o
-unir algo es «no se puede»**, nunca «no hay nada».
+unir algo es «no se puede»**, nunca «no hay nada». **La excepción es `SectorCounts`:** los conteos los crea
+solo `stock-counts`, el mismo módulo que llena el puerto, así que mientras no está no puede haber un conteo
+abierto: «ningún sector tiene un conteo abierto» es lo que pasa, no un supuesto. Con «no se puede», no se
+podría borrar ningún sector hasta que llegaran los conteos. La regla vale para los demás, donde el dato que
+impide borrar existe antes que el puerto (una venta antes de que `sales` llene `CustomerActivity`).
 
 | Puerto | Lo pide | Lo llena | Mientras no está quien lo llena |
 |---|---|---|---|
@@ -697,6 +708,11 @@ unir algo es «no se puede»**, nunca «no hay nada».
 Lo que un genérico necesita de la ferretería se registra (ADR-020, ADR-028): cada módulo deja lo suyo
 en un archivo propio y la ferretería lo junta en su `assembly/`. **Cada registro declara su `need` y, si
 hace algo, `changes`**, y su forma está fijada acá; el diseño de cada módulo solo dice qué registra.
+
+**Dos registros se llenan todos juntos, con el módulo que los usa:** las funciones para una IA conectada,
+con `mcp` ([mcp.md](modules/mcp.md), § 16, tarea 5), y lo que se hace sin conexión, con `offline` en su
+etapa b ([offline-b.md](modules/offline-b.md), § 14, tarea 11). El código de cada una vive en la carpeta
+de su dueño, pero ninguna entrega anterior las programa: así ninguna entrega espera a una posterior.
 
 | Registro | Forma | Cada módulo lo deja en | Lo junta |
 |---|---|---|---|

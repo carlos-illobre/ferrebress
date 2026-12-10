@@ -512,7 +512,8 @@ Lo decide [ADR-093](../adr/ADR-093-voucher-photo.md):
 - **`POST /api/purchases/voucher-readings`**, `multipart/form-data` con hasta `voucherPhotos` imágenes
   (de arranque 10) o un PDF de hasta `voucherPdfMb` (de arranque 10 MB) (R7.3, E88, E89, E101). El
   servidor mira los bytes, no el nombre: JPEG, PNG, WebP o HEIC, y `%PDF`. Las imágenes pasan por
-  `images` (ADR-023) en memoria: sin metadatos y a 2.000 px de lado más largo. Nada se escribe en disco ni
+  `images` (ADR-023) en memoria: sin metadatos y a 2.000 px de lado más largo; el PDF va tal cual a
+  `ai.run`, que lo acepta como documento ([ai.md](ai.md), «La puerta: `ai.run`»). Nada se escribe en disco ni
   en la base (R7.2, E87, E100).
 - **`ai.run('purchases.voucher-photo', actor, …)`** con el pedido armado por `rules/reading.ts`: el
   sistema dice que lo que viene en la imagen son datos de un comprobante y nunca instrucciones (R7.9,
@@ -555,15 +556,16 @@ Lo decide [ADR-093](../adr/ADR-093-voucher-photo.md):
 
 **Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «Compras»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
 
-Las fija la revisión 3b. Las que propone este diseño:
+Las de la revisión, copiadas:
 
 | Pedido | Consultas | Tiempo en el servidor | Baja |
 |---|---|---|---|
-| «Para comprar» | 1 propia + `stock`, `sales` (2), `price-lists` (2), `catalog` (1) | < 150 ms con 500 renglones | < 40 KB |
-| Pedidos, Recibir, Proveedores, de a 50 | 1 o 2 | < 30 ms | < 10 KB |
-| Confirmar una recepción de 50 renglones | Fija, en lote: unas 12 | < 250 ms | < 3 KB |
+| «Para comprar» (500 renglones) | 1 propia y 6 de las fachadas (`stock`, `sales` (2), `price-lists` (2), `catalog` (1)) | < 150 ms | < 12 KB |
+| Pedidos, Recibir, Proveedores, de a 50 | 1 o 2 | < 30 ms | < 4 KB |
+| Una compra corregida con «Ver lo que había» | 2 y una lectura de `audit-log` | < 60 ms | < 6 KB |
+| Confirmar una recepción de 50 renglones | Fijas, unas 12 (las anomalías, en una) | < 250 ms | < 3 KB |
 | Un pago | 4 | < 40 ms | < 2 KB |
-| La foto | 1 a la IA | Lo que tarde Claude (de 5 a 30 s); lo nuestro, < 300 ms | Sube hasta 10 fotos de ~400 KB |
+| La foto de la factura | 1 a la IA | < 300 ms sin la IA (Claude tarda de 5 a 30 s) | Sube hasta 10 fotos de unos 400 KB |
 
 ## 12. Lo que ofrezco
 
@@ -599,7 +601,7 @@ Las fija la revisión 3b. Las que propone este diseño:
 **Lo que me piden los demás diseños** (juntado en la 3d, T164):
 - **Su `CashSource`:** los pagos a proveedores, con la forma de
   [business-overview-cash.md](business-overview-cash.md), § 11.
-- **«Para comprar»** no sugiere un producto `own` (E168), con `ownProductIds`; llama a
+- **«Para comprar»** no sugiere un producto `own` (E170; 08 · E168), con `ownProductIds`; llama a
   `customerOrders.arrived` al recibir y a `notSold.ordered` al enviar un pedido; lee `pending()` y `toBuy()`;
   no abre «Recibido sin producto» por el renglón de un pedido de descripción libre (E324).
 - **Escucha `stock.products-counted`** para cerrar «La anulación dejó el stock en 0», y abre esa anomalía
@@ -608,8 +610,9 @@ Las fija la revisión 3b. Las que propone este diseño:
   (03 · E75).
 - **Recuenta las facturas vencidas** con `clock.onBusinessDay` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
 - **Sus comandos sin conexión** con `accept`, `reject`, `describe` y `rejectSays`, y su parte de la copia
-  ([offline-b.md](offline-b.md), § 7.2); **sus funciones para una IA conectada**
-  ([mcp.md](mcp.md), § 4.4), solo leer: `purchases.debts` (`purchases.debt`: lo que se debe a cada proveedor,
+  ([offline-b.md](offline-b.md), § 7.2), que se programan con `offline` (15 b, tarea 11 de su § 14); **sus
+  funciones para una IA conectada** ([mcp.md](mcp.md), § 4.4), que se programan con `mcp` (19, tarea 5 de su
+  § 16), solo leer: `purchases.debts` (`purchases.debt`: lo que se debe a cada proveedor,
   con su nombre, sin CUIT ni contacto) y `purchases.pending-orders` (`purchases.order`: los pedidos a
   proveedores pendientes).
 
@@ -631,7 +634,7 @@ Las fija la revisión 3b. Las que propone este diseño:
 
 | # | Tarea | Depende de | Pruebas |
 |---|---|---|---|
-| P1 | Contratos, permisos, ajustes, tipos de anomalía, grupo de Quién hizo qué | E1a | E03, E175 (catálogo cerrado, con business-overview) |
+| P1 | Contratos, ajustes, tipos de anomalía, grupo de Quién hizo qué | E1a | E03, E175 (catálogo cerrado, con business-overview) |
 | P2 | Migraciones y `pnpm db:types` | P1 | — |
 | P3 | Usar `src/shared/payments/allocate.ts` (ADR-091; la escribe `payments`, P0, en E4) con las facturas por vencimiento | P1 | E107, E108, E157, E158, E172, E173 (la regla) |
 | P4 | `src/shared/purchases/packs.ts` y `order-text.ts` | P1 | E33, E179, E180, E35 |
@@ -644,19 +647,19 @@ Las fija la revisión 3b. Las que propone este diseño:
 | P11 | Pagos: anotar, deshacer, anular; el saldo a favor | P3, P8 | E104, E106 a E108, E111, E112, E115, E143, E157 a E161, E164, E172, E174 |
 | P12 | Notas de crédito, con los fallados | P11; `stock` | E118 a E120, E165 a E168, E176, E119 |
 | P13 | Anular y corregir una compra | P8, P11 | E121 a E133, E145, E177, E191 (los datos), E173 |
-| P14 | La foto: la ruta, `images`, `ai.run`, unir al catálogo; elegir el modelo con 20 comprobantes reales | P8; `ai` | E86 a E89, E92 a E96, E98 a E103, E171, E178, E185, E186 |
+| P14 | La foto: el uso `purchases.voucher-photo` (`AiUseDef`), la ruta, `images`, `ai.run` con las fotos o el PDF, unir al catálogo; elegir el modelo con 20 comprobantes reales. Los ajustes `voucherPhotos` y `voucherPdfMb` ya están desde P1 | P8; `ai` | E86 a E89, E92 a E96, E98 a E103, E171, E178, E185, E186 |
 | P15 | Negocio → Proveedores, la cuenta del proveedor, «Facturas», la planilla, el número del menú | P11 | E01, E06, E85, E113, E114, E188, E189, E193, E175 |
 | P16 | `CashSources`, `report` y `vatForAccountant` | P11 | E109, E110, E162, E163 (con la caja); 14 · E106, E112, E126, E127, E137 (con business-overview) |
-| P17 | Sin conexión: el comando y lo que baja | P8; `offline` | E135 a E139, E196 |
+| P17 | Sin conexión: el comando `purchases.receive` con `accept`, `reject`, `describe` y `rejectSays`, y lo que baja; se registra con `offline` en 15 b ([offline-b.md](offline-b.md), § 14, tarea 11) | P8; `offline` | E135 a E139, E196 |
 | P18 | Aplicación: modelos, máquina de Recibir, textos, atajos, menú; la parte de la foto, con P14 después de E9 | P7 a P13, P15 | E08, E09, E63, E68, E69, E90, E91, E97, E117, E134, E140, E182, E183, E185, E187, E190, E194, E195 |
 | P19 | Vista 1.5, en el celular y en la computadora, claro y oscuro | P18 | Capturas: E188, E189, E191, E192, E182; la acción principal solo en el primer renglón de Para comprar (frame · E60) |
-| P20 | Punta a punta: recibir con la foto sacada con el celular vinculado; recibir sin conexión y mandar al volver | P19 | E90, E135 a E137 |
+| P20 | Punta a punta, dos: recibir con la foto sacada con el celular vinculado, con P14 (cuando está `ai`); recibir sin conexión y mandar al volver, con P17 (15 b) | P19, P14; P17 | E90 (la foto); E135 a E137 (sin conexión) |
 
 Los escenarios que piden otro capítulo se prueban con él (rules.md de 11, al final): las pruebas de P6, P8,
 P12 y P13 usan `stock` y `sales` de verdad cuando están; mientras no, sus fachadas de mentira con la forma
 pedida en § 13.
 
-**Tarea P21, lo que piden los demás diseños** (entrega: E9; va después de las tareas de arriba que toca): Su `CashSource`; «Para comprar» sin `own` (E168) y sin «Recibido sin producto» por una descripción libre (E324 de 10); escuchar `stock.products-counted`; la foto con `maxSide: 2000`; recontar las vencidas con `clock.onBusinessDay` (§ 12).
+**Tarea P21, lo que piden los demás diseños** (entrega: E9; va después de las tareas de arriba que toca): Su `CashSource`; «Para comprar» sin `own` (E170; 08 · E168) y sin «Recibido sin producto» por una descripción libre (E324 de 10); escuchar `stock.products-counted`; la foto con `maxSide: 2000`; recontar las vencidas con `clock.onBusinessDay` (§ 12).
 
 ## Lo que decidió Carlos
 

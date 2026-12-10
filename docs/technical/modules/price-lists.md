@@ -708,7 +708,7 @@ valiendo.
 
 ### Los proveedores
 
-- **El CUIT** (R2.1, E169): `suppliers.tax_id text null`, con índice para `byTaxId`; se guarda sin
+- **El CUIT** (R2.1, E169): `suppliers.tax_id text null` (migración `006-supplier-tax-id`), con índice para `byTaxId`; se guarda sin
   guiones ni espacios, con 11 números (`422 tax-id-invalid` en el lugar si tiene otra cantidad o letras).
   Se cambia como cualquier dato (R1.7), con `price-lists.suppliers`.
 - **Dar de alta al recibir mercadería** (R2.2, E164): la fachada ofrece `suppliers.create(trx, actor, {
@@ -751,11 +751,18 @@ al arrancar una sola vez, a `catalog.linkSuppliers` ([catalog-c.md](catalog-c.md
 
 ### Las tareas que suma
 
-1. Los registros (permisos, ajustes, anomalías, auditoría con `shownWith`, pantallas de Administración).
+1. Los registros (ajustes, anomalías, el grupo de la auditoría, pantallas de Administración). El `shownWith` de
+   la auditoría de hoy lo pone la tarea 2 de [audit-log.md](audit-log.md), § 14.10.
    Depende de la tarea de los permisos de E1a y de [anomalies.md](anomalies.md), tarea 1.
-2. El CUIT, `suppliers.create` y los descuentos sin orden. Depende de 1.
-3. La fachada, `list-applied`, el lugar `price-lists.supplier-sheet` y escuchar los eventos del catálogo.
-   Depende de 1.
+2. El CUIT, `suppliers.byTaxId`, `suppliers.create` y los descuentos sin orden (entrega E1b). Crea
+   `src/shared/tax-id/` (el CUIT con su dígito verificador y el DNI), que después usan `customers` y `sales`, y
+   la migración `006-supplier-tax-id` (`suppliers.tax_id` con su índice): la columna nace acá y
+   [price-lists-c.md](price-lists-c.md) no la vuelve a crear. Pruebas: E169, E193 y E164 (con «Recibir
+   mercadería» y sin «Administrar proveedores», `create` da de alta con solo el nombre y después no deja
+   cambiar los datos; `purchases` la llama en su P8). Depende de 1.
+3. `list-applied`, el lugar `price-lists.supplier-sheet` y escuchar los eventos del catálogo (entrega E1b).
+   Las demás funciones de proveedores de la fachada las hace la tarea 12 de
+   [price-lists-c.md](price-lists-c.md) (E2). Depende de 1.
 4. El lector sin proveedor en Lectores (E178). Depende de 1.
 5. Las vistas en la 1.5 (E180 a E182). Depende de 1 a 4.
 6. Las etapas b y c: [price-lists-b.md](price-lists-b.md), § 14, y [price-lists-c.md](price-lists-c.md),

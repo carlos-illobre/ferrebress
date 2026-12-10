@@ -468,7 +468,7 @@ quien tenga un «Para vos» con algo elegido (el espejo no lo usa; el teclado, s
 9. **El lugar de las secciones** y la mudanza de «Trabajar sin conexión» a `offline`. Prueba: Zócalo 04 ·
    E81. Depende de 8 y del registro de lugares (frame.md, tarea 6).
 10. **La pantalla en la 1.5**, simplificada y completa, con sus capturas en claro y oscuro, en el celular
-    y la computadora, y los atajos en `keys.ts`. Prueba: Zócalo 04 · E76. Depende de 8, 9 y del marco
+    y la computadora, con los atajos de `keys.ts`, que escribe la tarea 3 de [keyboard-shortcuts.md](keyboard-shortcuts.md). Prueba: Zócalo 04 · E76. Depende de 8, 9 y del marco
     (frame.md, tarea 7).
 
 **Tarea 11, lo que piden los demás diseños** (entrega: E1b; va después de las tareas de arriba que toca): El interruptor de «Lo tuyo» con `group: 'mine'` (§ 13.7).

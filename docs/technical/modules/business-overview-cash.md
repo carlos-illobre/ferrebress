@@ -464,7 +464,7 @@ Cada una con sus pruebas primero, que nombran sus escenarios (`business-overview
 
 | # | Tarea | Depende de | Pruebas |
 |---|---|---|---|
-| C1 | Contratos (`contracts/business-overview/cash.ts`), permisos, ajustes, tipos de anomalía y el grupo de Quién hizo qué con `shownWith` | E1a | E121 (catálogo cerrado) |
+| C1 | Contratos (`contracts/business-overview/cash.ts`), ajustes, tipos de anomalía y el grupo de Quién hizo qué con `shownWith` | E1a | E121 (catálogo cerrado) |
 | C2 | Migración: `closings`, `cash_movements`, `expense_categories` con las de arranque; `pnpm db:types` | C1 | E143, E14 |
 | C3 | `rules/windows.ts`: los puntos, las ventanas, lo esperado, los totales, «llegó después», la contrapartida de lo anulado | C1 | E07 a E13, E44, E46 a E48, E58, E59, E115, E116 (con fuentes de mentira) |
 | C4 | Categorías: memoria, rutas, pantalla de Administración | C2 | E102, E103, E143 |
@@ -473,10 +473,10 @@ Cada una con sus pruebas primero, que nombran sus escenarios (`business-overview
 | C7 | Cerrar: `preview`, guardar, la carrera, el fondo, el tope y sus anomalías, la caja sin cerrar al cambiar el día | C3, C6 | E05, E28 a E42, E61, E114, E53 |
 | C8 | El historial, el cierre, la comparación después y sus anomalías | C7 | E45, E49 a E52, E62 a E64, E141, E144, E147, E120 |
 | C9 | El PDF y el enlace del resumen | C8, `documents` | E65, E132, E66 (con C5 y C7) |
-| C10 | Lo que llega tarde: el evento y el comando sin conexión de los movimientos | C7, `offline` | E24, E58, E115, E116, E158 |
-| C11 | El cierre sin conexión: el comando, el choque, el rechazo | C7, `offline` | E43, E128, E129, E159 |
-| C12 | Los puertos: `CashSources` vacío de arranque y, al llegar cada módulo, su prueba contra él; `closedThrough` para `sales` y `customers` | C3; `sales`, `customers`, `purchases` | E26, E57, E113, E118 (con `purchases`), E09, E10, E12, E13 (con `sales`), E120 (con `customers`) |
-| C13 | Aplicación: modelos, máquina del cierre, textos, atajos, menú | C6 a C8 | E01, E06, E130, E131, E135, E157, E160 (unitarias del modelo) |
+| C10 | Lo que llega tarde: el evento y el comando sin conexión de los movimientos; el comando se registra con `offline` en 15 b ([offline-b.md](offline-b.md), § 14, tarea 11) | C7, `offline` | E24, E58, E115, E116, E158 |
+| C11 | El cierre sin conexión: el comando, el choque, el rechazo; se registra con `offline` en 15 b | C7, `offline` | E43, E128, E129, E159 |
+| C12 | Los puertos: `CashSources` vacío de arranque y, al llegar cada módulo, su prueba contra él; `closedThrough` para `sales` y `customers` | C3; `sales`, `customers`, `purchases` | E26, E113, E118 (con `purchases`), E09, E10, E12, E13 (con `sales`), E57, E120 (con `customers`) |
+| C13 | Aplicación: modelos, máquina del cierre, textos, atajos, menú, contra la API de mentira con la forma del contrato (la aplicación depende del contrato, no del servidor; contra el servidor de verdad se prueba en C15) | C1 | E01, E06, E130, E131, E135, E157, E160 (unitarias del modelo) |
 | C14 | Vista 1.5: las seis pantallas, en el celular y en la computadora, claro y oscuro | C13 | Capturas: E142, E146, E147, E148, E144; la captura de un aviso tapa un cierre (frame · E124) |
 | C15 | Punta a punta: cerrar con dos dispositivos vinculados; dos que cierran a la vez | C14 | E06, E42 |
 

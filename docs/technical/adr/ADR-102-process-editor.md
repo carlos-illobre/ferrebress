@@ -1,4 +1,4 @@
-# ADR-102: El editor de procesos, un paquete aparte, con su propio acomodo y lo que se baja armado en el dispositivo
+# ADR-102: El editor de procesos, un paquete aparte, con su propio acomodo; el PNG en el dispositivo y el PDF en el servidor
 
 **Estado:** propuesto (etapa 3, grupo G7)
 
@@ -7,7 +7,7 @@
 Procesos (Zócalo 12; 17) dibuja pasos, decisiones y flechas que **se acomodan solos**, de arriba hacia
 abajo e iguales en el celular y en la computadora (R3.3), con un color fijo por rol (R3.4). El editor
 **no sabe nada del negocio y se construye aparte para llevarlo a otros proyectos** (R4.8). El dibujo
-se baja como PNG o PDF **armado en el dispositivo**, también sin conexión (R1.5, R5.8), y lo escrito
+se baja como PNG o PDF (R5.8), con lo último que se vio también sin conexión (R1.5), y lo escrito
 nunca se ejecuta (R3.6). Un dibujo tiene como mucho 300 cajas (Zócalo 06 · R22.4).
 
 Hay que decidir dónde vive el editor, cómo se acomoda el dibujo y cómo se arman el PNG y el PDF.
@@ -33,9 +33,9 @@ Hay que decidir dónde vive el editor, cómo se acomoda el dibujo y cómo se arm
 
 | Opción | A favor | En contra |
 |---|---|---|
-| **El SVG armado con nodos (`createElementNS` y `textContent`), pasado a `canvas` para el PNG; el PDF, una página escrita por el paquete con esa imagen, sin compresión con pérdida (los píxeles comprimidos con `CompressionStream('deflate')`, que el PDF lee como `FlateDecode`)** | Sin bibliotecas; lo escrito es texto en todo el camino; anda sin conexión | El texto del PDF es imagen: no se puede seleccionar |
-| jsPDF o pdfmake en la aplicación | PDF con texto | Cientos de KB que se bajan para una función que se usa poco |
-| Pedir el PDF al servidor (ADR-029) | Una sola forma de PDF en el sistema | No anda sin conexión, y R1.5 pide bajarlo sin conexión |
+| **El PNG, del SVG armado con nodos (`createElementNS` y `textContent`) pasado a `canvas`, en el dispositivo; el PDF, un documento de `documents` (ADR-029) que se arma en el proceso de los documentos del servidor (`platform/workers/`) con pdfmake** | Una sola forma de PDF en el sistema, en el proceso que no frena al mostrador (revisión de performance, F3), con el texto seleccionable; el PNG anda sin conexión; lo escrito es texto en todo el camino | El PDF pide conexión |
+| Los dos en el dispositivo: el PDF, una página escrita por el paquete con la imagen del PNG | Sin bibliotecas; el PDF también sin conexión | Un segundo camino de PDF fuera del proceso de los documentos; el texto del PDF es imagen |
+| jsPDF o pdfmake en la aplicación | PDF con texto, sin conexión | Cientos de KB que se bajan para una función que se usa poco |
 
 ## Decisión
 
@@ -47,12 +47,15 @@ Hay que decidir dónde vive el editor, cómo se acomoda el dibujo y cómo se arm
 - **El color de cada rol se guarda en el dibujo,** asignado al primer uso del primer color libre de los
   cinco, y no se recalcula al mover o borrar pasos (R3.4).
 - **La pieza `views/v15/ui/flow/`** dibuja el resultado del acomodo en SVG, con JSX y sin HTML armado.
-- **El PNG y el PDF los arma `exportFlow` en el dispositivo,** como dice la tercera tabla.
+- **El PNG lo arma `exportFlow` en el dispositivo; el PDF, la clase de documento `processes.flow`** en el
+  proceso de los documentos: pdfmake dibuja las cajas y las flechas de `layoutFlow` con sus figuras (`canvas`) y
+  lo escrito como texto de pdfmake, nunca como un SVG armado con texto (R3.6).
 
 ## Consecuencias
 
 - `pnpm imports` suma `packages/flow/` a los genéricos: no importa nada de `src/`.
-- El servidor importa `packages/flow/` para validar: es TypeScript puro, sin el DOM (lo que lo usa,
-  `exportFlow`, va en un archivo aparte que el servidor no importa).
+- El servidor importa `packages/flow/` para validar y para acomodar el PDF (`layoutFlow`): es TypeScript puro,
+  sin el DOM (lo que lo usa, `exportFlow`, va en un archivo aparte que el servidor no importa).
+- Sin conexión, «Bajar» ofrece solo el PNG; el PDF se ve apagado con «Sin conexión».
 - Si un dibujo real se ve enredado con el acomodo propio, se cambia solo `layoutFlow`, sin tocar el
   editor ni los datos.

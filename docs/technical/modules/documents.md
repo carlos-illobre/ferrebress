@@ -195,7 +195,8 @@ No tiene pantalla. Tiene **la hoja para mandar** («Mandar la factura» en la ma
 - **El código QR** en `render`, con el nodo `qr` de pdfmake ([ADR-029](../adr/ADR-029-documents.md)).
 - **`documents.sheet`** imprime una lista de filas en claro: la usa el mapa de teclas.
 - **Las clases:** `sales.invoice`, `sales.credit-note`, `sales.quote`, `purchases.order`, `customers.receipt`,
-  `customers.statement`, `business-overview.closing` y `stock-counts.sector-sheet`.
+  `customers.statement`, `business-overview.closing`, `stock-counts.sector-sheet` y `processes.flow` (el dibujo
+  de un proceso, sin enlace; [processes.md](processes.md), § 8.3).
 - **El otro encabezado de seguridad** si un navegador no muestra el PDF con `sandbox`, en el
   [ADR-029](../adr/ADR-029-documents.md); `users.isActive(userId)` en [users.md](users.md), § 25.9.
 
@@ -235,5 +236,5 @@ No tiene pantalla. Tiene **la hoja para mandar** («Mandar la factura» en la ma
 5. **La documentación:** «Qué necesita internet» (WhatsApp lo abre el dispositivo), el `Caddyfile` y la
    arquitectura donde nombra `documents`. Depende de 2.
 
-**Tarea 6, lo que piden los demás diseños** (entrega: E7; va después de las tareas de arriba que toca): `DocumentKind` con `group`, `name`, `idSchema`, `describe`, `render` que devuelve `undefined` y `linkDays` opcional; el QR; `documents.sheet` para el mapa de teclas (§ 10). Pruebas: un `render` sin dato contesta `404`; una clase sin `linkDays` no crea enlace.
+**Tarea 6, lo que piden los demás diseños** (entrega: E1b, con las tareas 1, 2 y 3, antes de las entregas que usan los documentos: Clientes, la caja, la factura, presupuestos y pedidos, y Compras; va después de las tareas de arriba que toca): `DocumentKind` con `group`, `name`, `idSchema`, `describe`, `render` que devuelve `undefined` y `linkDays` opcional; el QR; `documents.sheet` para el mapa de teclas (§ 10). Pruebas: un `render` sin dato contesta `404`; una clase sin `linkDays` no crea enlace.
 

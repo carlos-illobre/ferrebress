@@ -395,25 +395,25 @@ Cada una con sus pruebas primero, que nombran sus escenarios (`customers-E44`).
 
 | # | Tarea | Depende de | Pruebas |
 |---|---|---|---|
-| CL1 | Contratos (`contracts/customers.ts`), permisos, ajuste, tipos de anomalía, grupo de Quién hizo qué | E1 (base) | E03 |
+| CL1 | Contratos (`contracts/customers.ts`), ajuste, tipos de anomalía, grupo de Quién hizo qué | E1 (base) | E03 |
 | CL2 | Migración: las seis tablas; `pnpm db:types` | CL1 | E14 (el índice único), E24 |
-| CL3 | `rules/account.ts` (ADR-081), sobre `allocate` de `src/shared/payments/`: débitos, créditos, aplicar lo más viejo, lo elegido primero, la reducción a su venta, el saldo solo a la deuda, atraso y antigüedad | CL1 | E34, E36 a E38, E42, E46, E47, E50, E96, E101 a E104, E110, E111, E114, y las propiedades (nunca deuda y saldo a la vez; lo aplicado nunca pasa lo que falta) |
-| CL4 | Clientes: lista, búsqueda, filtros, totales, ficha por permiso, alta completa, repetidos, CUIT, guardar al cambiar | CL2 | E01, E02, E04, E06, E07, E08, E10 a E18, E74, E90, E104, E113 |
+| CL3 | `rules/account.ts` (ADR-081), sobre `allocate` de `src/shared/payments/`: débitos, créditos, aplicar lo más viejo, lo elegido primero, la reducción a su venta, el saldo solo a la deuda, atraso y antigüedad | CL1 | E34, E36 a E38, E42, E46, E47, E50, E96, E101 a E103, E110, E111, E114, y las propiedades (nunca deuda y saldo a la vez; lo aplicado nunca pasa lo que falta) |
+| CL4 | Clientes: lista, búsqueda, filtros, totales, ficha por permiso, alta completa, repetidos, CUIT (con `src/shared/tax-id/`, que crea [price-lists.md](price-lists.md), § 14, tarea 2), guardar al cambiar | CL2 | E01, E02, E04, E06, E07, E08, E10 a E18, E74, E90, E104, E113 |
 | CL5 | Alta rápida y padrón (`TaxIdRegistry` de mentira) | CL4 | E20 a E24 |
 | CL6 | La cuenta: habilitar, límite, descuento, deuda anterior y su anulación | CL3, CL4 | E28 a E31, E39, E40, E41, E43, E94, E97, E98, E110, E111, E114 |
-| CL7 | Pagos: cobrar, deshacer, anular, el tilde, el recibo; la carrera | CL3, P1 | E05, E44 a E58, E99, E100, E112 |
+| CL7 | Pagos: cobrar, deshacer, anular, el tilde, el recibo; la carrera | CL3, P1 | E05, E44 a E58, E99, E100, E112, E120 (anular un pago con débito: «Anular en el posnet» y el tilde; lo listado en el cierre, con CL12) |
 | CL8 | Saldo a favor: devolverlo, de dónde sale | CL3 | E59 (con S6), E60 a E64, E122 (con `sales-after-sale`: el saldo de un cambio sin la venta devuelto en efectivo abre su anomalía) |
 | CL9 | Resumen, «Para recordar», «Recordar» | CL3, `documents` | E65 a E70, E95, E117 |
-| CL10 | Unir, dar de baja, reactivar, borrar; los dos eventos | CL4, CL7 | E71 a E79, E105 a E108, E88; borrar vacía también el `buyer` de las ventas sin factura emitida (con `sales`) y no toca las facturadas |
+| CL10 | Unir, dar de baja, reactivar, borrar; los dos eventos | CL4, CL7 | E71 a E79, E105 a E108, E88, E121 (borrar los datos: la parte de las ventas, con `sales` S19 en E5; la de presupuestos y pedidos, con `sales-quotes-orders` Q12 en E8); borrar vacía también el `buyer` de las ventas sin factura emitida (con `sales`) y no toca las facturadas |
 | CL11 | La fachada para `sales` y las anomalías de límite | CL3 | E32, E33, E93 (con S6), E86 |
-| CL12 | `CashSources` y `offline-cash-applied` | CL7, la caja (C12) | E45, E54, E55, E109, E112 (contra la caja) |
-| CL13 | Sin conexión: la copia y los dos comandos | CL5, CL7, `offline` 15b | E80 a E84, E119 |
-| CL14 | Aplicación: modelos, máquinas, textos, atajos, menú, `useCustomerPick` | CL4 a CL10 | E09 (espejo), E115, E116, E118, E85, E89 (unitarias del modelo y de la auditoría) |
+| CL12 | `CashSources` y `offline-cash-applied` (E6, con la caja) | CL7, la caja (C12) | E45, E54, E55, E109, E112, E120 (contra la caja) |
+| CL13 | Sin conexión: la copia y los dos comandos, que se registran con `offline` en 15 b ([offline-b.md](offline-b.md), § 14, tarea 11) | CL5, CL7, `offline` 15b | E80 a E84, E119 |
+| CL14 | Aplicación: modelos, máquinas, textos, atajos, menú, `useCustomerPick`; crea `src/app/platform/view/typed-search.ts` (150 ms quieto, desde 2 letras, cancela el pedido anterior; revisión de performance, M5), que después usan los demás buscadores | CL4 a CL10 | E09 (espejo), E115, E116, E118, E85, E89 (unitarias del modelo y de la auditoría) |
 | CL15 | Vista 1.5: las ocho pantallas, celular y computadora, claro y oscuro | CL14 | Capturas: E01, E116, E67, E71 |
 | CL16 | Lo que se prueba con la venta: el descuento del cliente y «Lo que más compra» (`CustomerActivity.mostBought`) | S3, S5 | E19, E25 a E27, E91, E92 |
 | CL17 | Quién hizo qué de todo el capítulo | CL4 a CL10 | E87 a E89, E16, E30, E72 |
 
-**Tarea CL18, lo que piden los demás diseños** (entrega: E4 (los comandos sin conexión, con 15 b); va después de las tareas de arriba que toca): `debtSummary()`, su `CashSource`, `customers.offline-cash-applied`, sus comandos con `accept`, `reject`, `describe` y `rejectSays`, y sus funciones para una IA conectada (§ 10). Pruebas: E150 de 14.
+**Tarea CL18, lo que piden los demás diseños** (entrega: E4; va después de las tareas de arriba que toca): `debtSummary()` (§ 10). Pruebas: E150 de 14. **No van acá:** su `CashSource` y `customers.offline-cash-applied` los hace CL12 (E6, con la caja); sus comandos con `accept`, `reject`, `describe` y `rejectSays` se registran con `offline` ([offline-b.md](offline-b.md), § 14, tarea 11; 15 b); su función para una IA conectada, con `mcp` ([mcp.md](mcp.md), § 16, tarea 5; 19).
 
 ## Lo que decidió Carlos
 

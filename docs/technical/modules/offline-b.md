@@ -301,7 +301,8 @@ type OfflineCommand<P> = {
   las listas y en la luz.
 - **El `id`:** UUID v7 válido y que no existe; **sin ventana de hora** para los comandos sin conexión:
   el reloj del dispositivo puede estar mal (E86) y el servidor nunca saca la hora del `id`
-  (arquitectura). `platform/ids.ts` suma `isUuidV7(id)`.
+  (arquitectura). Lo controla `isUuidV7(id)` de `platform/ids.ts`, que hace la base ([frame.md](frame.md),
+  tarea 14).
 
 ### 7.4 La hora
 
@@ -586,15 +587,16 @@ E91 se prueban como quitar y dar ese permiso.
 
 1. **La página de prueba del cifrado con la huella** (PRF) en el celular de Carlos, como la de la etapa
    a (offline.md, tarea 1). Si su celular no la tiene, se para y se le pregunta.
-2. **La base:** `derive` en `secrets.ts`, `isUuidV7`, el `Actor` con `offline`, lo de `sign-in` y
-   `anomalies` de § 12; mudar `sign-in/offline/` a `offline` con sus pruebas (offline.md, § 13). Depende
-   de nada.
+2. **Lo que pide a la base y a los genéricos:** lo de `sign-in` y `anomalies` de § 12, y mudar
+   `sign-in/offline/` a `offline` con sus pruebas (offline.md, § 13). `derive`, `isUuidV7` y el `Actor` con
+   `offline` ya están: los hace la base ([frame.md](frame.md), tarea 14, y [audit-log.md](audit-log.md),
+   § 14.10, tarea 3), y esta etapa los usa. Depende de nada.
 3. **El servidor de `offline`:** las tablas, los registros con su prueba, la ruta de los comandos con un
    módulo de prueba (pasa, anomalía, revisión, perdido, inválido), la hora, la prueba, el permiso
    firmado y la auditoría. Depende de 2.
 4. **La revisión:** las rutas de decidir, los avisos, el tipo de anomalía y su tarjeta. Depende de 3.
 5. **La copia en el servidor:** las cubetas en la memoria, la ruta con `dryRun` y el flujo, la versión en
-   la cabecera, la prueba de privacidad. Depende de 2.
+   la cabecera, la prueba de privacidad. Depende de 3 (los registros de las partes de la copia).
 6. `[P]` **Lo guardado en la aplicación:** `sealed-store` con los dos modos de abrir. Depende de 1.
 7. **La cola en la aplicación:** `useOfflineCommand`, `useOfflineWindow`, `sendPending` con la cola,
    salir con cosas sin mandar, apagarse sola. Depende de 3 y 6.
@@ -603,9 +605,12 @@ E91 se prueban como quitar y dar ese permiso.
 9. **Las pantallas:** la sección de Configuración, la luz, las marcas, el aviso, la tarjeta. Depende de
    4, 7 y 8.
 10. **El vínculo:** `offline.enqueue` por `peer`. Depende de 7.
-11. **Los comandos y las partes de cada módulo** los programa cada uno en su entrega, sobre esta:
-    `sales` (también anular, corregir, cambiar y «No llevó»), `customers`, `stock-counts`,
-    `business-overview`, `purchases`, `stock` y la parte de `catalog`, todos diseñados.
+11. **Los comandos y las partes de la copia de cada módulo** se programan y se registran en esta entrega,
+    cada uno en la carpeta de su dueño, y ninguna entrega anterior los hace: `sales` (S14: cobrar y dejar en
+    espera; D8: anular, corregir y cambiar; Q1: «No llevó»; F8: la factura de lo hecho sin conexión),
+    `customers` (CL13), `business-overview` (C10 y C11), `purchases` (P17), `stock-counts` (tarea 10),
+    `tickets` (`tickets.send`), y las partes de la copia de `stock` (`stock.levels`) y de `catalog`, con
+    sus `accept`, `reject`, `describe` y `rejectSays`. Depende de 3 y 5.
 12. La prueba de punta a punta, `what-needs-internet.md` y `mobile-data.md` con lo medido; las
     revisiones del código y de seguridad. Depende de 9 a 11.
 

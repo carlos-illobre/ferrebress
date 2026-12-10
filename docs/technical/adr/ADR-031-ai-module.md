@@ -41,7 +41,7 @@ llamara a la IA por su cuenta, el tope, los interruptores y lo gastado estarían
     diez veces; al volver, ajusta la reserva a lo que contestó el proveedor;
   - llama al adaptador y, al cruzar el 80 % o el tope, abre la anomalía (Zócalo 10 · R3);
   - anota el uso en Quién hizo qué: quién, qué uso y cuánto gastó, sin lo que se mandó;
-  - el pedido puede llevar imágenes y pedir un JSON con su esquema (`output: { schema }`), y recibe un
+  - el pedido puede llevar imágenes y PDF (el adaptador los manda como documento, sin convertirlos) y pedir un JSON con su esquema (`output: { schema }`), y recibe un
     `AbortSignal` para cortarlo; el cambio del modelo de un uso se anota con el anterior y el nuevo
     ([ai.md](../modules/ai.md)).
 - **El adaptador** (`src/server/adapters/anthropic/`) cumple la interfaz `AiProvider` que define `ai`:
