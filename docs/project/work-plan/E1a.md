@@ -66,7 +66,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.39 | Usuarios y Roles en la 1.5 | 6 | E1a.22, E1a.25, E1a.29, E1a.30 | Libre | medio |
 | E1a.40 | Configuración → Atajos de teclado en la 1.5 | 6 | E1a.08, E1a.09, E1a.16, E1a.36 | Libre | medio |
 | E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | Libre | medio |
-| E1a.42 | El paso de ruta `reauth` | 1 | — | Libre | alto |
+| E1a.42 | El paso de ruta `reauth` | 1 | — | En curso | alto |
 | E1a.43 | Cierre de la entrega | 7 | Todos los anteriores | Libre | alto |
 
 La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.43.
