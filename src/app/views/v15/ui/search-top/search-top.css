@@ -1,0 +1,73 @@
+/* El buscador grande con «Escanear» (maqueta, v15.css «.search-top» y «.search.lg»): la caja hundida de
+   60 px con el foco violeta, y el botón suave al lado. */
+.search-top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.search-box {
+  flex: 1 1 480px;
+  min-width: 0;
+  max-width: 720px;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  height: 60px;
+  padding: 0 var(--s3) 0 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: var(--sunken);
+  box-shadow: var(--shadow-field);
+  color: var(--text-2);
+}
+.search-box:focus-within {
+  border-color: var(--pine);
+  box-shadow: var(--ring);
+}
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 18px / 1 var(--font);
+  outline: none;
+}
+.search-box input::placeholder {
+  color: var(--text-3);
+}
+.scan-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  height: 60px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--sunken);
+  color: var(--pine);
+  font: 600 15px / 1 var(--font-display);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.scan-btn:hover {
+  background: var(--sunken-2);
+}
+.scan-btn:disabled {
+  color: var(--disabled-text);
+  cursor: default;
+}
+html[data-theme="dark"] .search-box {
+  box-shadow: none;
+}
+@media (max-width: 899px) {
+  .search-box {
+    height: 52px;
+    flex-basis: auto;
+  }
+  .scan-btn {
+    height: 52px;
+    padding: 0 14px;
+  }
+}

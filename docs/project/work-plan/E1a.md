@@ -32,7 +32,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.05 | Las teclas reservadas y `resolveKeymap` | 1 | — | Hecho | medio |
 | E1a.06 | Las sesiones cortadas, `isActive` y «Salir» que avisa | 1 | — | Hecho | alto |
 | E1a.07 | El catálogo de permisos con `Need` | 2 | E1a.01 | Hecho | alto |
-| E1a.08 | Las piezas del kit, primera parte (ayuda, pestañas, «…», hojas) | 2 | E1a.04 | En curso | medio |
+| E1a.08 | Las piezas del kit, primera parte (ayuda, pestañas, «…», hojas) | 2 | E1a.04 | Hecho | medio |
 | E1a.09 | Las piezas del kit, segunda parte (filas, botones, medios de pago, espera) | 2 | E1a.04 | En curso | medio |
 | E1a.10 | El tapado por permiso y lo personal en Quién hizo qué | 2 | E1a.01, E1a.04 | En curso | alto |
 | E1a.11 | El registro del menú y qué ve cada persona | 2 | E1a.01 | En curso | medio |
@@ -335,7 +335,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
      «Movimiento».
   5. ADR-026 y ADR-019 (sin `fetch`, sin temporizadores, sin `document`).
   6. Reutiliza: `src/app/platform/view/icon-name.ts`, `src/app/platform/screens.ts` (lo abierto encima),
-     `src/app/views/basic/ui/` como referencia de cómo se prueba una pieza (no se importa).
+     `src/app/views/basic/ui/` como referencia de cómo se prueba una pieza (no se importa);
+     `src/app/platform/view/page.ts` (`useOutside`, `useModal`) y `device.ts` (`isPhone`): de la plataforma,
+     la vista solo importa `platform/view/` (`.dependency-cruiser.cjs`).
 - **Entrega:** las piezas que usan todas las pantallas, cada una con su CSS al lado, sin lógica: reciben
   datos y avisan lo que se toca.
 - **Terminado cuando:** Zócalo 00 · E12g, E18, E19, E62, E64, E65, E79 y E89, con la prueba de cada pieza

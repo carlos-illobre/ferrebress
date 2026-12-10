@@ -295,6 +295,10 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
 - [ ] T171 [agente] Sacar la transición de la hora en la cabecera (ADR-033): subir `minContractVersion`
   a `timeApartSince` y dejar de sumarle `t=` a `X-Ferrebress` para las aplicaciones viejas. Cuando
   ninguna aplicación de antes de la hora aparte pueda seguir abierta; cuándo, lo decide Carlos.
+- [ ] T172 [agente] Las capturas de las piezas del kit de la 1.5 (E1a.08 y E1a.09), en claro y oscuro,
+  en la computadora y el celular, en `tests/screens/` con la imagen de Playwright de Docker. Los
+  paquetes dejaron las pruebas de cada pieza, pero no las capturas: la 1.5 todavía no se monta (lo
+  cablea E1a.35) y la sesión no tenía Docker para sacar las de referencia. Depende de E1a.35.
 
 ## Separar Zócalo (etapa 2c)
 

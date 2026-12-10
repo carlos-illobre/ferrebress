@@ -1,0 +1,36 @@
+/* La pantalla dividida (maqueta, design-notes «La pantalla dividida»): la lista ocupa lo que queda y la
+   ficha va en una tarjeta de 420 a 468 px al costado. En el celular solo se ve la lista. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(420px, 34vw, 468px);
+  gap: var(--s5);
+  align-items: start;
+  min-height: 0;
+}
+.split-list {
+  min-width: 0;
+}
+.split-card {
+  position: sticky;
+  top: 0;
+  padding: var(--s5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.split-card.is-empty {
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+@media (max-width: 899px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .split-card {
+    display: none;
+  }
+}

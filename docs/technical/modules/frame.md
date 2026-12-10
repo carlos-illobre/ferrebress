@@ -532,3 +532,17 @@ constitución, «Trabajo en paralelo»; la 14 y la 15 no dependen de nada):
 16. **Las piezas del kit** (arquitectura, «El kit, en piezas»): cada una en `views/v15/ui/<pieza>/`, sin
     lógica, con su prueba de captura en claro y oscuro; los escenarios de § 7.6 los prueba la tarea 7, con el
     marco. Depende de 15.
+
+    Lo que el código precisó:
+    - De la plataforma, las piezas usan solo el contrato de las vistas (`platform/view/`: `device`, `page`,
+      `notify`, `words`, `icon-name`, `private`). Lo abierto encima (`sheet/`, `dialog/`) lo anuncia el
+      modelo con `useScreen` (`platform/screens.ts`), que la vista no puede importar.
+    - `help/`: `Help({ label, text, ok })` no dibuja nada sin `text`; `Said({ words, ok })` muestra la forma
+      corta y pone la larga en su «?» solo si es distinta. El «Entendido» de la hoja lo da el modelo.
+    - `dots/`: el modelo da `NamedAction` (`id`, `label`, `run`, `group`, `disabled`, `danger`, `alsoShown`
+      y, en un filtro de un toque, `on`). Con más de un grupo y más de tres opciones van por grupo, en el
+      orden en que aparecen. `DotsShown` dibuja lo que tiene `alsoShown` (un botón suave o un interruptor)
+      y `FlipCard`, la ficha cuyo «…» es su dorso. Esc y las flechas son de la capa del teclado.
+    - `icon/` es una copia de la de `basic/` (una vista no importa otra), fuera de `pnpm repeated` hasta
+      que se borre `basic/`.
+    - Lo que se mueve, se queda quieto con `html[data-motion="off"]` (que también pone el sistema).

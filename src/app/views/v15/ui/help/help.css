@@ -1,0 +1,77 @@
+/* La ayuda «?» (maqueta, v15.css «1.5 · La ayuda»): un círculo chico y lila al lado de lo que explica;
+   el globo aparece al lado, con un fundido corto. En el celular la «?» tiene 44 px de zona de toque. */
+.help {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.help-q {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sunken);
+  color: var(--text-2);
+  font: 600 13px / 1 var(--font-display);
+  cursor: pointer;
+  transition: transform var(--time-micro) var(--ease);
+}
+.help-q:hover,
+.help-q.is-open {
+  background: var(--pine-soft);
+  color: var(--pine);
+}
+.help-q:active {
+  transform: scale(0.9);
+}
+.help-pop {
+  position: absolute;
+  z-index: 400;
+  top: calc(100% + 8px);
+  left: -12px;
+  width: 300px;
+  padding: 14px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-3);
+  color: var(--text-2);
+  font: 500 14px / 21px var(--font);
+  animation: help-in var(--time) var(--ease);
+}
+.help-body {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 22px;
+}
+.help-ok {
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--action);
+  color: var(--on-action);
+  font: 600 17px / 1 var(--font-display);
+  box-shadow: var(--shadow-action);
+}
+@media (max-width: 899px) {
+  .help-q::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+  }
+}
+@keyframes help-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+html[data-motion="off"] :is(.help-pop, .help-q) {
+  animation: none;
+  transition: none;
+}

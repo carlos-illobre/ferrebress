@@ -1,0 +1,70 @@
+/* Las pestañas (maqueta, v15.css «Las pestañas»): un interruptor segmentado sobre lo hundido; la
+   elegida, una píldora llena que se desliza con transform en 320 ms. */
+.tabs {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--sunken);
+}
+.tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--pine);
+  font: 500 15px / 1 var(--font-display);
+  cursor: pointer;
+}
+.tab[aria-selected="true"] {
+  color: var(--on-selected);
+}
+.tab-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-round);
+  background: var(--urgent-soft);
+  color: var(--urgent-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.tab[aria-selected="true"] .tab-count {
+  background: rgb(255 255 255 / 0.25);
+  color: var(--on-selected);
+}
+.tab-ink {
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  border-radius: 12px;
+  background: var(--selected);
+  box-shadow: var(--shadow-press);
+  transition: transform var(--time-nav) var(--ease);
+}
+html[data-theme="dark"] .tab-ink {
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.3);
+}
+html[data-motion="off"] .tab-ink {
+  transition: none;
+}
+@media (max-width: 899px) {
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
