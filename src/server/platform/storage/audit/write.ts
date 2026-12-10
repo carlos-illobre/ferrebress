@@ -13,7 +13,7 @@ import type {
   ToneOf,
 } from './event.ts';
 import { withoutPrivate } from './private-fields.ts';
-import { openPeopleForWriting, openYearForWriting } from './schema.ts';
+import { existingYears, openPeopleForWriting, openYearForWriting } from './schema.ts';
 
 export type { AuditEvent, StoredEvent } from './event.ts';
 export { inMemoryAudit } from './schema.ts';
@@ -57,6 +57,9 @@ function writingFiles(path: string) {
     years.set(year, file);
     return file;
   };
+  // Los años que ya tienen archivo se abren al arrancar: así uno de antes de «vía IA» suma su columna
+  // antes de que se lo consulte con ese filtro.
+  for (const year of existingYears(path)) yearFile(year);
   return { years, people, known, upsertPerson, yearFile };
 }
 type Files = ReturnType<typeof writingFiles>;
@@ -65,7 +68,7 @@ type Files = ReturnType<typeof writingFiles>;
 function writeAll(files: Files, year: number, events: AuditEvent[], toneOf: ToneOf) {
   const file = files.yearFile(year);
   const insert = file.prepare(
-    'insert into events (at, type, tone, actor_kind, user_id, payload) values (?, ?, ?, ?, ?, ?)',
+    'insert into events (at, type, tone, actor_kind, user_id, payload, via) values (?, ?, ?, ?, ?, ?, ?)',
   );
   const target = file.prepare('insert into targets (event_id, kind, target_id) values (?, ?, ?)');
   file.exec('begin');
@@ -80,6 +83,7 @@ function writeAll(files: Files, year: number, events: AuditEvent[], toneOf: Tone
       row.actorKind,
       row.userId,
       row.payload,
+      row.via,
     );
     for (const one of named.targets ?? []) target.run(lastInsertRowid, one.kind, one.id);
     rememberPeople(files.upsertPerson, files.known, named);

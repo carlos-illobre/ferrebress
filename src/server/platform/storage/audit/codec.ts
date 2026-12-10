@@ -1,7 +1,7 @@
 // Cómo va una acción a su fila y vuelve (ADR-004): lo que se busca, en columnas; lo demás, en el
 // `payload` comprimido. Lo usan quien escribe y quien lee, así las dos puntas no se desencuentran.
 import { deflateRawSync, inflateRawSync } from 'node:zlib';
-import type { Actor, AuditEvent, StoredEvent, Target, Tone } from './event.ts';
+import type { Actor, AuditEvent, StoredEvent, Target, Tone, Via } from './event.ts';
 import { actorCodes, toneCodes } from './schema.ts';
 
 // Una acción nunca se deja de anotar: si pesa más que esto, se cortan primero los valores de `data`
@@ -19,9 +19,14 @@ export type EventRow = {
   actor_kind: number;
   user_id: string | null;
   payload: Uint8Array;
+  // En su columna, con su índice: el filtro «vía IA» (diseño de 05, § 14.2).
+  via: string | null;
 };
 
-type Payload = Omit<AuditEvent, 'type' | 'at' | 'actor' | 'people' | 'arrivedAt' | 'deviceTime'> & {
+type Payload = Omit<
+  AuditEvent,
+  'type' | 'at' | 'actor' | 'via' | 'people' | 'arrivedAt' | 'deviceTime'
+> & {
   name?: string;
   email?: string;
   arrivedAt?: number;
@@ -32,7 +37,7 @@ type Payload = Omit<AuditEvent, 'type' | 'at' | 'actor' | 'people' | 'arrivedAt'
 export const shortName = (name: string): string => name.slice(0, maxNameLength);
 
 export function encode(event: AuditEvent, tone: Tone) {
-  const { type, at, actor, people: _people, arrivedAt, deviceTime, targets, ...rest } = event;
+  const { type, at, actor, via, people: _people, arrivedAt, deviceTime, targets, ...rest } = event;
   const payload: Payload = {
     ...rest,
     ...(targets && { targets: targets.map(shortTarget) }),
@@ -49,6 +54,7 @@ export function encode(event: AuditEvent, tone: Tone) {
     actorKind: actorCodes[actor.kind],
     userId: actor.kind === 'person' ? actor.userId : null,
     payload: deflateRawSync(JSON.stringify(fitted(payload))),
+    via: via ? JSON.stringify(via) : null,
   };
 }
 
@@ -62,6 +68,7 @@ export function decode(row: EventRow, year: number): StoredEvent {
     at: new Date(row.at),
     tone: toneNames[row.tone] as Tone,
     actor: actorOf(row, name, email),
+    ...(row.via && { via: JSON.parse(row.via) as Via }),
     ...(arrivedAt !== undefined && { arrivedAt: new Date(arrivedAt) }),
     ...(deviceTime !== undefined && { deviceTime: new Date(deviceTime) }),
     ...rest,

@@ -10,6 +10,7 @@ import { addFirstAdministrator } from '../../modules/users/first.ts';
 import { type RolesTables, rolesData } from '../../modules/users/roles/data.ts';
 import { createModules } from '../../modules.ts';
 import type { Clock } from '../../platform/clock.ts';
+import type { Platform } from '../../platform/modules.ts';
 import { appHeaders, testConfig } from '../config.ts';
 import { createTestGoogle } from './google.ts';
 
@@ -27,6 +28,8 @@ export type SignInServerOptions = {
   priceLists?: PriceListsOptions;
   // Achicar la imagen de prueba al arrancar, como el servidor de verdad: solo las pruebas de las fotos.
   checkImages?: boolean;
+  // Rutas que suma la prueba (lo que harán módulos que todavía no están), antes del primer pedido.
+  testRoutes?: (platform: Platform) => void;
 };
 
 // Da de baja a alguien como lo hace Usuarios, desde otra persona activa que se suma para eso, es
@@ -52,7 +55,7 @@ type Modules = ReturnType<typeof createModules>;
 
 export async function createSignInServer(clock?: Clock, options: SignInServerOptions = {}) {
   const google = await createTestGoogle(testConfig.GOOGLE_CLIENT_ID);
-  const { filesPath, imagesUrl, ...moduleOptions } = options;
+  const { filesPath, imagesUrl, testRoutes, ...moduleOptions } = options;
   const { modules, users, people, administration, anomalies, catalog, priceLists } = createModules({
     googleKeys: google.keys,
     checkImages: false,
@@ -75,6 +78,7 @@ export async function createSignInServer(clock?: Clock, options: SignInServerOpt
     schedule,
     onQuery: () => void queries.count++,
   });
+  testRoutes?.(server.platform);
   // La primera persona, como la carga la instalación (02 · R1.2).
   await addFirstAdministrator(server.platform.db, server.platform.clock, 'admin@example.com');
   const deactivate = deactivator(server, users, people);

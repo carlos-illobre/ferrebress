@@ -43,7 +43,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.16 | Los lugares con nombre | 3 | E1a.11 | Hecho | medio |
 | E1a.17 | La puerta del teclado y los atajos de arranque de cada módulo | 3 | E1a.05, E1a.07, E1a.11 | En curso | medio |
 | E1a.18 | El servidor de los atajos elegidos | 3 | E1a.01, E1a.07 | En curso | medio |
-| E1a.19 | El autor con «vía IA» y «Hecho sin conexión» | 3 | E1a.03, E1a.10, E1a.42 | En curso | alto |
+| E1a.19 | El autor con «vía IA» y «Hecho sin conexión» | 3 | E1a.03, E1a.10, E1a.42 | Hecho | alto |
 | E1a.20 | Lo privado en la captura | 3 | E1a.12 | Hecho | medio |
 | E1a.21 | Los roles fijos y el armado compartido | 4 | E1a.01, E1a.07, E1a.13 | Libre | alto |
 | E1a.22 | Los permisos nuevos de las rutas de Usuarios y el filtro por rol | 4 | E1a.13 | Libre | medio |
@@ -617,6 +617,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   5. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   6. Reutiliza: `guards.record` y `proven` (el mismo camino para un parámetro que solo arma un módulo).
      Dónde están: `src/server/platform/guards.ts` (`guards.record`, `proven`).
+  7. Zócalo 05 · R2.2, R7.3, R7.4, E57 y E59; Zócalo 08 · R12.1 y E48 (el «05 · E48» de «Terminado
+     cuando» es este: la marca sin conexión es del capítulo 08).
+  8. Para las rutas de prueba de `mcp` y `offline`: `testRoutes` de `src/server/testing/sign-in/sign-in-server.ts`.
 - **Entrega:** el autor que reciben las fachadas que escriben; en Quién hizo qué, la marca «vía IA» con
   el nombre de la IA, el filtro «vía IA» en «Tipo» y «Hecho sin conexión» con las dos horas.
 - **Terminado cuando:** Zócalo 05 · E66 a E68 y 05 · E66, E67, con una función de prueba registrada como

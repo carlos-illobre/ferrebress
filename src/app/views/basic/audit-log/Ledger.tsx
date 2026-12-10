@@ -35,7 +35,7 @@ function Row({ row }: { row: RowLines }) {
         {row.date && <small>{row.date}</small>}
       </span>
       <span class="audit-by">
-        <Actor actor={event.actor} />
+        <Actor actor={event.actor} via={row.via} />
       </span>
       <Said said={row.said} note={row.note} />
       {row.device && (

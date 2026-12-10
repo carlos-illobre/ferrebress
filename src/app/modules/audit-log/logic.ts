@@ -12,7 +12,12 @@ import { formatTime } from '../../platform/time.ts';
 
 export type Who = string | 'system' | 'outsider' | undefined;
 export type Dates = { range: Range } | { from: string; until: string } | undefined;
-export type Kind = { group: string } | { type: string } | { tone: 'amber' | 'red' } | undefined;
+export type Kind =
+  | { group: string }
+  | { type: string }
+  | { tone: 'amber' | 'red' }
+  | { via: 'ai' }
+  | undefined;
 export type Filters = { by: Who; to: string | undefined; dates: Dates; kind: Kind };
 
 export const noFilters: Filters = {
@@ -45,6 +50,7 @@ export function paramsOf(
     group: pick(kind, 'group'),
     type: pick(kind, 'type'),
     tone: pick(kind, 'tone'),
+    via: pick(kind, 'via'),
     summary: extra.summary ? '1' : undefined,
     strip: extra.strip ? '1' : undefined,
   };

@@ -14,7 +14,7 @@ export function DetailBody({ lines }: { lines: DetailLines }) {
         {lines.pill && <span class={`audit-pill audit-${event.tone}`}>{lines.pill}</span>}
       </div>
       <p class="audit-sentence">
-        <Actor actor={event.actor} /> <Said said={lines.said} />
+        <Actor actor={event.actor} via={lines.via} /> <Said said={lines.said} />
       </p>
       <p class="audit-when">
         <Icon name="clock" size="small" />

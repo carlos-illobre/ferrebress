@@ -49,6 +49,7 @@ export const texts = {
   apply: 'Aplicar',
   amberKind: 'Rechazos y sin confirmar',
   redKind: 'Lo que borra o saca',
+  viaAiKind: 'Vía IA',
   // El detalle (R4.7).
   red: 'Borra o saca',
   amber: 'Revisar',
@@ -73,6 +74,8 @@ export const texts = {
   serverTime: 'hora del servidor',
   deviceTime: 'hora del celular, sin confirmar',
   arrived: (time: string) => `llegó a las ${time}`,
+  doneOffline: 'Hecho sin conexión',
+  byAi: (name: string) => `vía IA · ${name}`,
   truncated: 'Esta acción era muy grande: se guardó recortada.',
   today: (name: string) => `(hoy: ${name})`,
   nothing: 'nada',

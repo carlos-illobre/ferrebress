@@ -21,6 +21,10 @@ export type Change =
   | { before: unknown; after: unknown }
   | { changed: true; before?: never; after?: never };
 
+// La IA conectada que lo pidió en nombre de la persona: la marca «vía IA» con su nombre (Zócalo 05 · E67).
+export type ViaView = { kind: 'ai'; name: string };
+
+// `arrivedAt`, solo lo hecho sin conexión: `at` es cuándo se hizo (Zócalo 05 · R2.2, E57).
 export type AuditView = {
   id: string;
   at: string;
@@ -29,6 +33,7 @@ export type AuditView = {
   type: string;
   tone: ToneName;
   actor: ActorView;
+  via?: ViaView;
   targets: TargetView[];
   changes: Record<string, Change>;
   data: Record<string, unknown>;
@@ -92,6 +97,7 @@ export const auditQuery = z.strictObject({
   group: z.optional(z.string().check(z.maxLength(40))),
   type: z.optional(z.string().check(z.maxLength(60))),
   tone: z.optional(z.enum(['amber', 'red'])),
+  via: z.optional(z.literal('ai')),
   summary: z.optional(z.literal('1')),
   strip: z.optional(z.literal('1')),
 });

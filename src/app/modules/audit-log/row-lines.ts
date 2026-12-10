@@ -1,5 +1,6 @@
 // Cada acción de Quién hizo qué (05 · R4.7, R4.10), resuelta para cualquier vista: su ícono, su texto
-// en trozos (con los nombres de las personas), la hora y, si no es de hoy, la fecha; los días de la
+// en trozos (con los nombres de las personas), «vía IA» con el nombre de la IA, la hora y, si no es de
+// hoy, la fecha, con la marca de lo hecho sin conexión o de la hora sin confirmar; los días de la
 // lista con cuántas acciones tiene cada uno; y la paginación.
 import { entryOf, type Piece } from '@ferrebress/shared/audit-log/index';
 import type { AuditPage, AuditView } from '@ferrebress/shared/contracts/audit-log';
@@ -20,6 +21,9 @@ export function saidOf(event: AuditView, afterName = false): Piece[] {
 
 export const iconOf = (event: AuditView) => entryOf(event.type).icon;
 
+// Lo que pidió una IA conectada, con su nombre (Zócalo 05 · E67).
+export const viaOf = (event: AuditView) => event.via && texts.byAi(event.via.name);
+
 export function rowLines(event: AuditView, today: string) {
   return {
     event,
@@ -28,8 +32,9 @@ export function rowLines(event: AuditView, today: string) {
     time: timeOf(event.deviceTime ?? event.at),
     // De otro día, la fecha al lado de la hora.
     date: businessDay(event.at) !== today ? shortDateOf(event.at) : undefined,
-    // La hora del celular, marcada (E09).
-    note: event.deviceTime ? texts.deviceTime : undefined,
+    // La hora del celular, marcada (E09); si no, lo hecho sin conexión (Zócalo 05 · E57).
+    note: event.deviceTime ? texts.deviceTime : event.arrivedAt ? texts.doneOffline : undefined,
+    via: viaOf(event),
     device: event.device && {
       phone: event.device.phone,
       title: event.device.phone ? texts.phone : texts.computer,

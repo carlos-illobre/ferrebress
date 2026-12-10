@@ -1,18 +1,20 @@
 // Los pasos que una ruta declara antes de lo suyo, iguales para cualquier módulo: leer y validar
 // el cuerpo, frenar por límite de pedidos (anotándolo en la auditoría una vez por ventana) y anotar
-// en la auditoría con lo que trae cada pedido (diseño de 05, § 2): quién (la persona de la sesión o
-// la recién probada; si no, alguien sin entrar), el dispositivo y la dirección, y pedir haberse
+// en la auditoría con lo que trae cada pedido (diseño de 05, § 2): quién (el actor que recibió la
+// fachada, la persona de la sesión o la recién probada; si no, alguien sin entrar), «vía IA», la hora
+// de lo hecho sin conexión, el dispositivo y la dirección, y pedir haberse
 // identificado hace poco (`reauth`, diseño de 01, § 18.4). Así la ruta queda solo con su regla:
 //
 //   http.post('/api/x', body.step, guards.limit(keys, window), (c) => hacer(body.of(c)))
 import type { Context, MiddlewareHandler } from 'hono';
+import { type Actor, timesOf } from './actor.ts';
 import { deviceCodes } from './device.ts';
 import { fail } from './http.ts';
 import type { Window } from './limits/rate-limit.ts';
 import type { Platform } from './modules.ts';
 import { type RequestSession, sessionOf } from './session.ts';
 import { platformSettings } from './settings.ts';
-import type { Actor, AuditEvent } from './storage/audit/event.ts';
+import type { AuditEvent, Actor as Author } from './storage/audit/event.ts';
 
 // El tema que se anota cuando un pedido se frena, y cada cuánto como mucho por clave.
 export type ThrottledAudit = { topic: string; window: Window };
@@ -40,9 +42,12 @@ export type RecordFields = Pick<
   proven?: Proven;
   // El correo que usó alguien sin entrar.
   email?: string;
+  // Quién la hizo, como lo recibió la fachada (ADR-033): con «vía IA» o la hora sin conexión.
+  actor?: Actor;
 };
 
-function actorOf(c: Context, { proven, email }: RecordFields): Actor {
+function authorOf(c: Context, { proven, email, actor }: RecordFields): Author {
+  if (actor) return { kind: 'person', userId: actor.userId };
   const session = c.get('session') as RequestSession | undefined;
   if (session) return { kind: 'person', userId: session.userId };
   if (proven)
@@ -56,21 +61,25 @@ const provenNow = (proven: Proven | undefined) =>
     ? [{ userId: proven.userId, name: proven.name, email: proven.email, state: 'active' as const }]
     : [];
 
-// Anotar con lo que trae el pedido: quién, el dispositivo y la dirección.
-// El nombre, el del dispositivo de la sesión, no el que diga la cabecera: sin sesión no hay nombre.
+// Anotar con lo que trae el pedido: quién, cuándo, el dispositivo y la dirección. La hora, la del
+// servidor, salvo la de lo hecho sin conexión, que llega solo en el actor; nunca del cuerpo.
+// El nombre, el del dispositivo del actor o de la sesión, no el que diga la cabecera: sin sesión no hay
+// nombre.
 const recorder =
   ({ audit, clock, devices }: Pick<Platform, 'audit' | 'clock' | 'devices'>) =>
   (c: Context, type: string, fields: RecordFields = {}) => {
-    const { proven, email: _email, ...rest } = fields;
+    const { proven, email: _email, actor, ...rest } = fields;
     const people = [...provenNow(proven), ...(rest.people ?? [])];
     const session = c.get('session') as RequestSession | undefined;
-    const name = session && devices.nameOf(session.deviceId);
+    const deviceId = actor?.deviceId ?? session?.deviceId;
+    const name = deviceId && devices.nameOf(deviceId);
     audit.record({
       type,
-      at: clock.now(),
-      actor: actorOf(c, fields),
+      ...timesOf(actor, clock.now()),
+      actor: authorOf(c, fields),
+      ...(actor?.via && { via: actor.via }),
       device: { ...deviceCodes((header) => c.req.header(header)), ...(name && { name }) },
-      ipAddress: c.get('ipAddress') as string,
+      ipAddress: actor?.ip ?? (c.get('ipAddress') as string),
       ...rest,
       ...(people.length > 0 && { people }),
     });

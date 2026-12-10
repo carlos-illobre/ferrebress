@@ -1,10 +1,11 @@
 // El detalle de una acción (05 · R4.7, R2.6), resuelto para cualquier vista: su marca, cuándo pasó
-// (con la hora del dispositivo si la trajo), a quiénes, qué cambió en palabras y desde dónde.
+// (con la hora del dispositivo si la trajo, o las dos horas de lo hecho sin conexión), «vía IA», a
+// quiénes, qué cambió en palabras y desde dónde.
 
 import { catalog } from '@ferrebress/shared/assembly/permissions';
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
 import { browserOf, businessDay, dayTitle, timeOf } from './logic.ts';
-import { iconOf, saidOf } from './row-lines.ts';
+import { iconOf, saidOf, viaOf } from './row-lines.ts';
 import { texts } from './texts.ts';
 
 // Un valor de antes o de después, en palabras: los permisos, por su nombre.
@@ -22,6 +23,8 @@ function shown(field: string, value: unknown): string {
 function whenOf(event: AuditView, today: string) {
   if (event.deviceTime)
     return `${dayTitle(businessDay(event.deviceTime), today)} · ${timeOf(event.deviceTime)} · ${texts.deviceTime} · ${texts.arrived(timeOf(event.at))}`;
+  if (event.arrivedAt)
+    return `${dayTitle(businessDay(event.at), today)} · ${timeOf(event.at)} · ${texts.doneOffline} · ${texts.arrived(timeOf(event.arrivedAt))}`;
   return `${dayTitle(businessDay(event.at), today)} · ${timeOf(event.at)} · ${texts.serverTime}`;
 }
 
@@ -41,6 +44,7 @@ export function detailLines(event: AuditView, today: string) {
     event,
     icon: iconOf(event),
     said: saidOf(event, true),
+    via: viaOf(event),
     pill: event.tone === 'plain' ? undefined : event.tone === 'red' ? texts.red : texts.amber,
     when: whenOf(event, today),
     targets: event.targets,

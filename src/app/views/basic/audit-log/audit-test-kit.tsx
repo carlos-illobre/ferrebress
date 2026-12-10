@@ -169,6 +169,7 @@ const parts = {
   dayTitle: '.audit-day h2',
   icon: '.audit-icon',
   note: '.audit-note',
+  via: '.audit-via',
   nestedBold: '.audit-row b b',
   person: '.audit-person',
   outsider: '.audit-outsider',

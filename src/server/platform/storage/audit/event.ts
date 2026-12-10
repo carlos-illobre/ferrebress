@@ -7,6 +7,10 @@ export type Actor =
   | { kind: 'system' }
   | { kind: 'outsider'; email?: string };
 
+// La IA conectada que pidió la acción en nombre de la persona (diseño de 05, § 14.2): solo la pone
+// `mcp`, por el actor (platform/actor.ts).
+export type Via = { kind: 'ai'; name: string; connectionId: string };
+
 // A quién o a qué: una persona, un rol, una sesión, un celular… con el nombre de ese momento.
 export type Target = { kind: string; id: string; name?: string };
 
@@ -30,6 +34,7 @@ export type AuditEvent = {
   type: string;
   at: Date;
   actor: Actor;
+  via?: Via;
   // La hora en que llegó, si `at` es otra (lo hecho sin conexión); la del dispositivo, si el servidor
   // no la pudo confirmar.
   arrivedAt?: Date;

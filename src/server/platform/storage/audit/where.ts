@@ -4,7 +4,8 @@ import type { SQLInputValue } from 'node:sqlite';
 import type { Tone } from './event.ts';
 import { actorCodes, toneCodes } from './schema.ts';
 
-// Lo que filtra: instantes en milisegundos (`until`, sin incluir), quién, a quién, tipos y color.
+// Lo que filtra: instantes en milisegundos (`until`, sin incluir), quién, a quién, tipos, color y si
+// fue vía IA.
 export type Filter = {
   from?: number;
   until?: number;
@@ -12,6 +13,8 @@ export type Filter = {
   target?: string;
   types?: string[];
   tone?: Exclude<Tone, 'plain'>;
+  // Solo lo que pidió una IA conectada (diseño de 05, § 14.4), por su índice parcial.
+  via?: 'ai';
   // La foto del pedido: de cada archivo vivo, hasta qué fila; lo escrito después no entra, y un año
   // posterior a todos estos tampoco (diseño de 05, § 5).
   upTo?: Latest;
@@ -41,6 +44,7 @@ export function where(filter: Filter, year: number): { sql: string; params: SQLI
   if (filter.types)
     parts.push([`type in (${filter.types.map(() => '?').join(', ') || 'null'})`, filter.types]);
   if (filter.tone) parts.push(['tone = ?', [toneCodes[filter.tone]]]);
+  if (filter.via) parts.push(['via is not null', []]);
   return {
     sql: parts.map(([sql]) => sql).join(' and '),
     params: parts.flatMap(([, params]) => params),

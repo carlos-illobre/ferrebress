@@ -36,6 +36,7 @@ export type Filter = {
   target?: string;
   types?: string[];
   tone?: 'amber' | 'red';
+  via?: 'ai';
   upTo?: Latest;
 };
 export type Period = { from: BusinessDate; until: BusinessDate };
@@ -48,6 +49,7 @@ export type Stored = {
     | { kind: 'person'; userId: string; name?: string }
     | { kind: 'system' }
     | { kind: 'outsider'; email?: string };
+  via?: { kind: 'ai'; name: string; connectionId: string };
   targets?: { kind: string; id: string; name?: string }[];
   changes?: AuditView['changes'];
   data?: Record<string, unknown>;
@@ -113,6 +115,7 @@ export function filterOf(query: AuditQuery, period: Period | undefined): Filter 
       ...(query.to && { target: query.to }),
       ...typesFor(query),
       ...(query.tone && { tone: query.tone }),
+      ...(query.via && { via: query.via }),
     }
   );
 }
@@ -154,6 +157,8 @@ export function viewOf(event: Stored, namesToday: Map<string, string>): AuditVie
     type: event.type,
     tone: event.tone,
     actor: actorView,
+    // De la IA, solo su nombre: la conexión no se muestra.
+    ...(event.via && { via: { kind: 'ai', name: event.via.name } }),
     targets: (event.targets ?? []).map(target),
     changes: event.changes ?? {},
     data: shownData(event.type, event.data),

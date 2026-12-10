@@ -757,8 +757,21 @@ Lo de las secciones 1 a 13 sigue, salvo donde esta lo cambia.
 
 - Lo pone solo `mcp` (G7), al correr una función de su registro, con `guards.record` por un parámetro que
   solo arma `mcp` (como `proven`, § 2.1): un módulo no lo puede poner libre.
-- En SQLite: `alter table events add column via text` (JSON) en los archivos `v1` (una columna que falta
-  vale nada), y un índice parcial `(id) where via is not null` para el filtro.
+- **El actor** (`src/server/platform/actor.ts`, ADR-033) es un tipo sellado: sale de la sesión del pedido
+  con `actorOf(c)`; `viaAi(actor, { name, connectionId })` le suma la IA y `doneOffline(actor, { madeAt,
+  sentAt, timeUnconfirmed })` la hora sin conexión. La fachada lo pasa como `guards.record(c, tipo, {
+  actor, … })`, que pone la persona, la dirección y el nombre del dispositivo del actor, `via` y las horas.
+  `viaAi` se llama solo desde `modules/mcp/` y `doneOffline` solo desde `modules/offline/`: lo controla
+  `actor.test.ts` recorriendo el código del servidor. Ninguna hora sale del cuerpo del pedido.
+- **Las horas de lo hecho sin conexión:** `at` es `madeAt` (nunca posterior a `sentAt`) y `arrivedAt` es
+  `sentAt`, la hora en que llegó; con `timeUnconfirmed`, la acción va en `sentAt`, con `arrivedAt` y
+  `deviceTime` (la del dispositivo, marcada «hora no confirmada»). `arrivedAt` lo tiene solo lo hecho sin
+  conexión: es la marca «Hecho sin conexión» de la pantalla, con «llegó a las …».
+- En SQLite: la columna `via text` (JSON, fuera del `payload`) en los archivos `v1`, y un índice parcial
+  `(at, id) where via is not null`, en el orden de la lista, para el filtro. Un archivo de un año anterior
+  a la columna la suma al abrir la auditoría (se abren todos los años que tienen archivo al arrancar): en
+  lo ya anotado vale nada.
+- La respuesta lleva `via: { kind: 'ai', name }`: el identificador de la conexión no viaja.
 - Lo que consulta una IA se anota (E66) sin lo que contestó: lo anota `mcp` con `data` sin importes. Lo
   que mira una persona sin IA no se anota (E68), como hoy.
 
@@ -808,7 +821,7 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   valor que no puede ver sale como la marca de tapado, nunca el número. La acción sale igual, con su
   texto (05 · R3.1).
 - **El filtro «vía IA»:** el parámetro `via=ai`, que se combina con los demás (Zócalo 05 · E66, E67); usa el
-  índice parcial.
+  índice parcial. En la pantalla es una opción de «Tipo», «Vía IA», después de los colores.
 - **`audit-log.view` ya no incluye `price-lists.costs`** (05 · R3.1; arquitectura, «Los permisos de rol»):
   se saca la inclusión (el `extends` de `src/shared/assembly/permissions.ts`) en la misma tarea que pone el `shownWith`
   de `catalog` y `price-lists`, así nunca hay un momento en que un costo se vea sin el permiso.

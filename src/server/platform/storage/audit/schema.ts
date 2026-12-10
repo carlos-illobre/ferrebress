@@ -20,7 +20,7 @@ export const actorCodes = { person: 0, system: 1, outsider: 2 } as const;
 const eventsTables = `
   create table if not exists events (
     id integer primary key, at integer not null, type text not null, tone integer not null,
-    actor_kind integer not null, user_id text, payload blob not null);
+    actor_kind integer not null, user_id text, payload blob not null, via text);
   create table if not exists targets (
     event_id integer not null, kind text not null, target_id text not null);
   create index if not exists events_at on events (at, id);
@@ -30,6 +30,18 @@ const eventsTables = `
   create index if not exists events_tone on events (tone, at, id);
   create index if not exists targets_target on targets (target_id, event_id);`;
 
+// Lo hecho vía IA es poco: su índice tiene solo esas filas, en el orden de la lista (diseño de 05,
+// § 14.2). Va aparte porque un archivo de antes de «vía IA» primero suma la columna.
+const viaIndex = 'create index if not exists events_via on events (at, id) where via is not null';
+
+// Un archivo de antes de «vía IA» suma la columna, que en lo ya anotado vale nada.
+function withVia(file: DatabaseSync) {
+  const columns = file.prepare('pragma table_info(events)').all() as { name: string }[];
+  if (!columns.some((column) => column.name === 'via'))
+    file.exec('alter table events add column via text');
+  file.exec(viaIndex);
+}
+
 const peopleTable = `create table if not exists people (
   user_id text primary key, name text not null, email text, state text not null)`;
 
@@ -38,6 +50,7 @@ export function openYearForWriting(path: string, year: number): DatabaseSync {
   const file = new DatabaseSync(path === inMemoryAudit ? path : yearFileName(path, year));
   if (path !== inMemoryAudit) file.exec('pragma journal_mode = wal');
   file.exec(eventsTables);
+  withVia(file);
   file.exec('pragma optimize');
   return file;
 }

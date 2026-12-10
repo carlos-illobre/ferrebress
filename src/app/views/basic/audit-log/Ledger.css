@@ -43,6 +43,12 @@
     font-weight: 650;
     color: var(--urgent-text);
   }
+  .audit-via {
+    margin-left: var(--s2);
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--text-3);
+  }
   .audit-row:hover {
     background: #faf9f5;
   }
