@@ -759,7 +759,10 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   anota con cada clave real y no encuentra el valor de un ajuste de «Administración completa» para quien
   no lo ve; el evento sale solo
   después de confirmar; `GET /api/administration` con 60 ajustes en 0 consultas, menos de 5 ms y unos
-  3 KB (§ 13.7); `pnpm check`.
+  3 KB (§ 13.7); la ruta del logo de los datos del negocio: un PNG o un JPG de hasta 1 MB (otro formato o
+  uno más grande se rechaza, con su prueba), que el servidor achica con `platform/images/` al tamaño de la
+  factura y guarda, y devuelve el identificador que guarda el ajuste `business` (06 · R16.2;
+  administration.md, tarea 5); `pnpm check`.
 - **Ojo:** un ajuste que la persona no ve da `404`, igual que uno que no existe. Lo que no se ve vale
   igual (quien lo usa lo lee de la fachada sin mirar quién lo ve). Sin el dueño de un ajuste con
   `confirm`, no se puede cambiar. **Lo que decidió Carlos** (§ 12): sin precios, «Todavía no hay
@@ -944,7 +947,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `count`, el lugar `administration.panels`, la opción de Más con `need: { any }` y `admin-jump`.
 - **Depende de:** E1a.08, E1a.09, E1a.11, E1a.16 y E1a.24.
 - **Ola:** 5 (va a la vez que E1a.30, E1a.31 y E1a.33 a E1a.38).
-- **Código común:** ninguno.
+- **Código común:** toma `src/shared/contracts/settings/` (solo el `name` y el `help` de cada ajuste).
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/06-administration/summary.md`; `rules.md` R1, R2.1 y R23; `screens.md`.
@@ -961,8 +964,12 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   accesos directos arriba, cada uno solo con su permiso.
 - **Terminado cuando:** Zócalo 06 · E91, E92, E95, E97, E103 a E105; 06 · E91, E96, E97, E103 y E106, con
   el servidor de mentira; las capturas en la computadora y el celular, claro y oscuro (con el panel de
-  cada ajuste, la confirmación y sin permiso); la pantalla, unos 12 KB (administration.md § 9);
-  `pnpm check`.
+  cada ajuste, la confirmación y sin permiso); la pantalla, unos 12 KB (administration.md § 9); el `name` y
+  el `help` de cada ajuste del registro son los de la maqueta (`administration.js`: «Tiempo sin uso», «Tope
+  desde que se entró», «Tamaño máximo de una foto» y los demás), con una prueba que los compara, y la vista
+  de hoy los muestra igual (administration.md § 13.2), con sus pruebas al día; el panel de los datos del
+  negocio, con la condición frente al IVA de la lista, «Elegir el logo» y «Falta cargarlo» mientras no
+  están (06 · R16.2, E67); `pnpm check`.
 - **Ojo:** el arranque rechaza una pantalla o un panel con un `need` que no existe (tarea 5). El acceso a
   Anomalías se ve solo con `anomalies.review`. Las pantallas que ponen los demás (IA, IA conectadas,
   Archivos de listas) llegan con su módulo: acá se prueban con una de muestra.

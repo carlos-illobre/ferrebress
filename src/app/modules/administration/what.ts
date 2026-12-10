@@ -25,6 +25,7 @@ const short: Record<SettingKey, string> = {
   filesMb: 'Al pasarlo, se borran los viejos',
   unappliedFileDays: 'Se borran pasados los días',
   photoMaxMb: 'El archivo más grande',
+  business: 'Van en la factura',
 };
 
 export const what: Record<SettingKey | 'zone', Words> = {

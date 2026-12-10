@@ -117,8 +117,9 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Cola de facturas | Las facturas y notas de crédito que esperan salir a ARCA, en el orden en que se cobraron | `invoiceQueue` |
 | CAE | El código con el que ARCA autoriza una factura | `cae` |
 | Comprador | Los datos de quien compra que van en la factura (CUIT o DNI, nombre, condición frente al IVA), con o sin cliente | `buyer` |
-| Condición frente al IVA | Responsable inscripto, monotributo, exento o consumidor final; decide si la factura es A o B | `vatCondition` |
+| Condición frente al IVA | Responsable inscripto, monotributo, exento o consumidor final; decide si la factura es A o B | `vatCondition`; las del negocio: `registered`, `simplified` (Monotributista) y `exempt` |
 | Razón social | El nombre fiscal de un CUIT | `legalName` |
+| Datos del negocio | La razón social, el domicilio, la condición frente al IVA, el punto de venta, el teléfono y el logo que llevan la factura y su PDF (06 · R16.2) | `business` (`legalName`, `address`, `vatCondition`, `pointOfSale`, `phone`, `logo`) |
 | Día prometido | El día en que se le dijo al cliente que llega su pedido | `promisedOn` |
 | Avisar | Mandarle al cliente que su pedido llegó | `notify` |
 | Motivo de No llevó | No había, el precio, no lo tenemos, lo piensa | `reason` (`noStock`, `price`, `notCarried`, `thinking`) |

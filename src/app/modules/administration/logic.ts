@@ -3,6 +3,7 @@
 // sin pedidos.
 import {
   attemptsPerMinuteRange,
+  businessShown,
   confirmRowsRange,
   failedPerHourRange,
   filesMbRange,
@@ -45,6 +46,7 @@ const formats: Record<SettingKey, (value: never) => string> = {
   filesMb: (value: number) => texts.units.mb(thousands(value)),
   unappliedFileDays: (value: number) => texts.units.days(value),
   photoMaxMb: (value: number) => texts.units.mb(thousands(value)),
+  business: businessShown,
 };
 
 export const shown = <K extends SettingKey>(key: K, value: Settings[K]): string =>

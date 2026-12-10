@@ -60,6 +60,13 @@ describe('un ajuste para todos en Quién hizo qué', () => {
     );
   });
 
+  it('administration-E09, R16.2: los datos del negocio, por su razón social; antes de cargarlos, «sin cargar»', () => {
+    const business = { legalName: 'Ferretería Del Barrio SRL', phone: '11 5555-0100' };
+    expect(says('business', undefined, business)).toBe(
+      'Cambió los datos del negocio: sin cargar → Ferretería Del Barrio SRL',
+    );
+  });
+
   it('administration-R12: los de las fotos', () => {
     expect(says('photoMaxMb', 20, 10)).toBe('Cambió el tamaño máximo de una foto: 20 MB → 10 MB');
   });

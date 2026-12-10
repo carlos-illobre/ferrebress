@@ -371,6 +371,10 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
   junta los `SettingDef` de cada módulo y falla al arrancar con una clave o un grupo repetidos, un grupo
   que no existe, un `initial` que no cumple su `schema` o un `schema` de objeto que no es estricto. El
   `name` y el `help` de cada ajuste son los que muestra la pantalla: no se escriben otra vez en sus textos.
+  El texto corto del celular no es del registro: vive en la aplicación (`modules/administration/what.ts`),
+  uno por clave, y el tipo obliga a escribirlo cuando un módulo declara un ajuste nuevo. Lo escribe quien
+  suma el ajuste, en el mismo cambio. Un `schema` de objetos es estricto también adentro: en los elementos
+  de una lista, en los campos de otro objeto, en lo opcional y en cada opción de una unión.
 - **Los grupos** (`SettingGroupDef { id, name, letter, listed? }`; `letter` es la tecla del grupo en la
   maqueta y el orden es el de la lista) están en `src/shared/assembly/settings.ts`:
   los ocho de Ferrebress (los precios, las listas de precios, vender, la factura, el depósito, las
@@ -499,5 +503,17 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
    kit 1.5 (G1).
 4. **Los ajustes de cada capítulo:** cada dueño, con su trabajo (§ 13.9). Depende de 1.
 
-**Tarea 5, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `SettingDef` con `confirm`, `reauth` e `initial` opcional, `setting-changed`, `administration.panels`, `jump` y `count`, la opción de Más con `{ any }`, `admin-jump` y `business.get()` (§ 13.8). Pruebas: el arranque rechaza un panel o una pantalla con un `need` que no existe; un ajuste sin `initial` lee `undefined`.
+**Tarea 5, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `SettingDef` con `confirm`, `reauth` e `initial` opcional, `setting-changed`, `administration.panels`, `jump` y `count`, la opción de Más con `{ any }`, `admin-jump`, los datos del negocio como ajuste y `business.get()` (§ 13.8). Pruebas: el arranque rechaza un panel o una pantalla con un `need` que no existe; un ajuste sin `initial` lee `undefined`; los largos, las condiciones frente al IVA y el punto de venta de los datos del negocio (06 · R16.2).
+
+- **Los datos del negocio** son un solo ajuste, `business`, en `settings/administration.ts`, del grupo
+  «El negocio», de la versión simplificada, con `settings.change` y sin `initial` (06 · R16.2, E67): un
+  objeto estricto `{ legalName, address, vatCondition, pointOfSale, phone, logo }`. `legalName` y
+  `address`, textos de 1 a 120 letras (sin contar solo espacios); `phone`, de 1 a 30 (`businessTextMax`);
+  `vatCondition`, `registered` (Responsable inscripto), `simplified` (Monotributista) o `exempt` (Exento)
+  (`vatConditions`); `pointOfSale`, un entero de 1 a 99.999; `logo`, el identificador de la imagen
+  guardada. En Quién hizo qué y en la pantalla se nombran por la razón social, o «sin cargar»
+  (`businessShown`).
+- **El logo** se sube aparte, como PNG o JPG de hasta 1 MB; el servidor lo achica con
+  `platform/images/` al tamaño de la factura, lo guarda y devuelve su identificador, que es lo que guarda
+  el ajuste.
 

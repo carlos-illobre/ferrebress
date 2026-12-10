@@ -32,6 +32,7 @@ export const initial: AdministrationResponse = {
     filesMb: { value: 100, version: 0 },
     unappliedFileDays: { value: 30, version: 0 },
     photoMaxMb: { value: 20, version: 0 },
+    business: { value: undefined as never, version: 0 },
   },
   businessTimeZone: 'America/Argentina/Buenos_Aires',
 };

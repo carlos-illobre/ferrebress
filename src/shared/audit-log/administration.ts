@@ -1,5 +1,10 @@
 // Los tipos de acción de Administración (capítulo 06) en Quién hizo qué.
-import { noRounding, type SettingKey, settingKeyOf } from '../contracts/administration.ts';
+import {
+  businessShown,
+  noRounding,
+  type SettingKey,
+  settingKeyOf,
+} from '../contracts/administration.ts';
 import { stepText } from '../money/money.ts';
 import { type Entry, text, thing } from './kinds.ts';
 
@@ -51,6 +56,7 @@ const shown: Record<
     value: (raw) => `${thousands(Number(raw))} días`,
   },
   photoMaxMb: { name: 'el tamaño máximo de una foto', value: (raw) => `${raw} MB` },
+  business: { name: 'los datos del negocio', value: businessShown },
 };
 
 export const administrationTypes = {

@@ -38,10 +38,27 @@ const fail = (problem: string): never => {
   throw new Error(`Los ajustes no cierran: ${problem}`);
 };
 
-// Un objeto con `strictObject` rechaza las claves que no conoce: lo guardado no lleva nada de más.
-const acceptsExtra = (schema: z.ZodMiniType) => {
-  const def = schema._zod.def as { type: string; catchall?: z.ZodMiniType };
-  return def.type === 'object' && def.catchall?._zod.def.type !== 'never';
+// Un objeto con `strictObject` rechaza las claves que no conoce: lo guardado no lleva nada de más. Se
+// mira también lo que hay adentro: los elementos de una lista, los campos de un objeto, lo opcional y
+// cada opción de una unión.
+type Def = {
+  type: string;
+  catchall?: z.ZodMiniType;
+  element?: z.ZodMiniType;
+  shape?: Record<string, z.ZodMiniType>;
+  innerType?: z.ZodMiniType;
+  options?: z.ZodMiniType[];
+};
+const insideOf = ({ element, shape, innerType, options }: Def) => [
+  ...(element ? [element] : []),
+  ...Object.values(shape ?? {}),
+  ...(innerType ? [innerType] : []),
+  ...(options ?? []),
+];
+const acceptsExtra = (schema: z.ZodMiniType): boolean => {
+  const def = schema._zod.def as Def;
+  if (def.type === 'object' && def.catchall?._zod.def.type !== 'never') return true;
+  return insideOf(def).some(acceptsExtra);
 };
 
 // Los identificadores, sin repetir: falla con el primero repetido.

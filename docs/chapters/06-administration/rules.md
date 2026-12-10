@@ -161,6 +161,9 @@ Van en el grupo de los precios (R1.3).
   ajustes»: la razón social, el domicilio, la condición frente al IVA, el número del punto de venta
   (un entero de 1 a 99.999), el logo y el teléfono (10 · R10.1, R11.6). No tienen valor de
   arranque.
+  - La razón social y el domicilio, de hasta 120 letras; el teléfono, de hasta 30. Ninguno vacío.
+  - La condición frente al IVA se elige entre Responsable inscripto, Monotributista y Exento.
+  - El logo es un PNG o un JPG de hasta 1 MB; el sistema lo achica para la factura.
 - **R16.3** **El CUIT del negocio y el certificado de ARCA** los carga y los cambia solo quien tiene
   «Cargar el certificado de ARCA», del rol Superadministrador (10 · R10.13; 02 · R7.4). El
   certificado no se vuelve a mostrar: se ve si está cargado y hasta cuándo vale, con «Cambiar» y

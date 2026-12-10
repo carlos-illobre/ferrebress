@@ -57,6 +57,22 @@ describe('el registro de los ajustes (diseño de 06, § 13.2)', () => {
     );
   });
 
+  it('un objeto que acepta claves de más tampoco deja arrancar dentro de una lista o de otro objeto (las cuotas de Crédito) ni como opción de una unión', () => {
+    const loose = z.object({ count: z.int() });
+    const inList = { ...card, schema: z.array(loose) };
+    const inObject = { ...card, schema: z.strictObject({ plan: z.optional(loose) }) };
+    const inUnion = { ...card, schema: z.union([z.int(), loose]) };
+    for (const one of [inList, inObject, inUnion])
+      expect(() => createSettingRegistry([one], groups)).toThrow(
+        'Los ajustes no cierran: la forma de «card» acepta claves de más',
+      );
+    const strict = {
+      ...card,
+      schema: z.array(z.strictObject({ count: z.int(), surcharge: z.int() })),
+    };
+    expect(() => createSettingRegistry([strict], groups)).not.toThrow();
+  });
+
   it('un ajuste sin valor de arranque lee `undefined` (lo que pide 06 · E67); los demás, el suyo', () => {
     const registry = createSettingRegistry([days, label], groups);
     expect(registry.initialOf('label')).toBeUndefined();

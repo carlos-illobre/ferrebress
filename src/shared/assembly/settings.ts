@@ -2,6 +2,7 @@
 // módulo y fija los grupos, con su tecla, en el orden de la pantalla: los ocho de la ferretería antes de
 // los cuatro de Zócalo (06 · R1.3). El de la IA no se lista: lo muestra la pantalla IA. Si algo no
 // cierra, falla al arrancar.
+import { administrationSettings } from '../contracts/settings/administration.ts';
 import { catalogSettings } from '../contracts/settings/catalog.ts';
 import { deviceLinkSettings } from '../contracts/settings/device-link.ts';
 import { priceListsSettings } from '../contracts/settings/price-lists.ts';
@@ -9,7 +10,13 @@ import { createSettingRegistry } from '../contracts/settings/setting-registry/cr
 import { signInSettings } from '../contracts/settings/sign-in.ts';
 
 export const settings = createSettingRegistry(
-  [...catalogSettings, ...priceListsSettings, ...signInSettings, ...deviceLinkSettings],
+  [
+    ...catalogSettings,
+    ...priceListsSettings,
+    ...signInSettings,
+    ...deviceLinkSettings,
+    ...administrationSettings,
+  ],
   [
     { id: 'prices', name: 'Precios', letter: 'R' },
     { id: 'lists', name: 'Listas de precios', letter: 'L' },

@@ -6,6 +6,7 @@ import * as z from 'zod/mini';
 import { type SettingKey, settings } from '../assembly/settings.ts';
 import { sessionMaxOptions } from './settings/sign-in.ts';
 
+export { businessShown, businessTextMax, vatConditions } from './settings/administration.ts';
 export {
   noRounding,
   photoMaxMbRange,

@@ -38,6 +38,8 @@ describe('los ajustes para todos', () => {
         filesMb: { value: 100, version: 0 },
         unappliedFileDays: { value: 30, version: 0 },
         photoMaxMb: { value: 20, version: 0 },
+        // 06 · E67: los datos del negocio, sin cargar todavía.
+        business: { version: 0 },
       },
       businessTimeZone: 'America/Argentina/Buenos_Aires',
     });

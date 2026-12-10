@@ -21,6 +21,7 @@ describe('los ajustes para todos de la ferretería (06 · R1.3; diseño de 06, �
         'filesMb',
         'unappliedFileDays',
         'photoMaxMb',
+        'business',
       ].sort(),
     );
   });
