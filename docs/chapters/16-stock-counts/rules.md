@@ -54,8 +54,8 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **R2.1** **Un sector es un lugar del local con un nombre libre** («Pasillo 2 · Estante 4»,
   «Depósito del fondo»). El nombre es obligatorio y único, sin distinguir acentos ni mayúsculas.
 - **R2.2** **Están en una sola lista, que se ordena a mano** como se recorre el local. Un sector
-  nuevo va al final. En la computadora, un sector se cambia de lugar arrastrándolo (con «Atajos de teclado»,
-  también con Alt + ↑ ↓, Zócalo 13);
+  nuevo va al final. En la computadora, un sector se cambia de lugar arrastrándolo o con sus botones
+  «Subir» y «Bajar»;
   en el celular no se arrastra: cada sector tiene «Más adelante» y «Más atrás», que lo mueven un
   lugar.
 - **R2.3** **De cada sector se ve:** cuántos productos tiene, cuándo se cerró su último conteo y

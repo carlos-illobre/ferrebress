@@ -66,7 +66,7 @@ cuántos productos no tienen.
 
 **Vacía:** dice para qué sirve un sector y ofrece crear el primero.
 
-**Atajos de arranque (computadora, con «Atajos de teclado»):** una letra fija para crear; ↑ ↓ recorren; ↑ ↓ con Alt cambian el orden;
+**Atajos de arranque (computadora, con «Atajos de teclado»):** una letra fija para crear; ↑ ↓ recorren (el orden se cambia con «Subir» y «Bajar», como en Listas);
 Enter abre el elegido. En «Otras cosas» de cada sector, renombrarlo y borrarlo.
 
 ## 3. El sector

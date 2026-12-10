@@ -10,7 +10,7 @@
   var tpl = document.createElement("template"); tpl.id = "header-actions";
   tpl.innerHTML = '<span data-head style="display:contents"></span>';
   var main = document.createElement("main"); main.id = "screen";
-  main.innerHTML = '<div class="dp-list sc"><div data-new></div><div class="quiet sc-help" data-sch>En el orden en que se recorre el local <button class="help-q" data-help="Para cambiar el orden, arrastralo o marcá un sector y usá Alt ↑ ↓. Se guarda al hacerlo, con «Deshacer»." data-help-title="El orden">?</button></div><div class="table-wrap"><table class="table"><thead><tr><th style="width:40px"></th><th>Sector</th><th class="r">Productos</th><th>Último conteo</th><th>Conteo</th><th></th></tr></thead><tbody data-body></tbody></table></div></div>';
+  main.innerHTML = '<div class="dp-list sc"><div data-new></div><div class="quiet sc-help" data-sch>En el orden en que se recorre el local <button class="help-q" data-help="Para cambiar el orden, arrastralo o usá sus botones «Subir» y «Bajar». Se guarda al hacerlo, con «Deshacer»." data-help-title="El orden">?</button></div><div class="table-wrap"><table class="table"><thead><tr><th style="width:40px"></th><th>Sector</th><th class="r">Productos</th><th>Último conteo</th><th>Conteo</th><th></th></tr></thead><tbody data-body></tbody></table></div></div>';
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(tpl, document.body.firstChild);
 
@@ -143,13 +143,6 @@
     FB = window.FB; $ = FB.$; $$ = FB.$$;
     listCtx = FB.list($("[data-body]"), { rows: "tr[data-sec]", onEnter: open });
     render();
-    /* Alt ↑ ↓ cambia el orden del sector marcado (el marco no le pasa Alt + flecha a FB.onKey) */
-    window.addEventListener("keydown", function (e) {
-      if (!e.altKey || (e.key !== "ArrowUp" && e.key !== "ArrowDown") || !can() || FB.top()) return;
-      var m = FB.marked(); if (!m || !m.dataset.sec || m.dataset.sec === "none") return;
-      e.preventDefault(); e.stopPropagation();
-      var i = LIST.findIndex(function (s) { return s.id === m.dataset.sec; }); move(i, e.key === "ArrowUp" ? -1 : 1);
-    }, true);
     if (D.q.get("open")) openSector(D.q.get("open"));
     D.urlState("sectors", "La lista", "sectors", [["list", "Con sectores"], ["empty", "Sin sectores"]]);
   });
