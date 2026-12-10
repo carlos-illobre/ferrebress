@@ -1,8 +1,10 @@
 // El teclado de una aplicación web, en dos capas independientes: la navegación y los atajos. Ver
 // README.md.
 export { startNavigation } from './navigation/navigation.ts';
-export { comboOf, shownKey } from './shortcuts/combo.ts';
+export { comboOf, normalizeCombo, shownKey } from './shortcuts/combo.ts';
 export { type Command, defineShortcuts, type ScreenShortcuts } from './shortcuts/define.ts';
+export { type Choice, type ResolvedKeymap, resolveKeymap } from './shortcuts/keymap.ts';
+export { type ReservedKind, reservedKind } from './shortcuts/reserved.ts';
 export {
   hintsOf,
   type ShortcutHints,
