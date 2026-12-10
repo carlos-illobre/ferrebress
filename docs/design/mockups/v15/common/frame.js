@@ -1181,6 +1181,8 @@
         });
         return;
       }
+      if (b.dataset.key === "D") { p.close(); state.link = "disconnected"; saveState(); paintStatus(); emit(); toast("Desconectaste el celular: cada uno sigue por su lado", { icon: "unlink" }); return; }   // 03 · R5.1
+      if (b.dataset.key === "R") { p.close(); state.link = "direct"; saveState(); paintStatus(); emit(); toast("Reconectaste el celular", { ok: true }); return; }   // 03 · R5.2
       p.close(); toast("En la maqueta, «" + b.textContent.replace(/\s*[A-Z]$/, "") + "» no hace nada más", { icon: "info" });
     }); });
   }
@@ -1296,7 +1298,8 @@
     o = o || {};
     var st = state.link;
     var visual = st === "none" ? '<div class="notice info">' + icon("smartphone", "icon") + '<div class="grow">El lector es la cámara del celular. Vinculalo una vez y escaneás desde acá.<div class="actions"><button class="btn sm" data-key="V">' + icon("qr-code", "icon-s") + "Vincular el celular</button></div></div></div>"
-      : st === "waiting" || st === "disconnected" ? '<div class="notice urgent">' + icon("smartphone", "icon") + '<div class="grow">Abrí Ferrebress en el celular y apuntá al código.</div></div>'
+      : st === "disconnected" ? '<div class="notice urgent scan-off">' + icon("unlink", "icon") + '<div class="grow">Están desconectados: reconectá para usar el celular<div class="actions"><button class="btn sm" data-act="reconnect">' + icon("link", "icon-s") + "Reconectar</button></div></div></div>"
+      : st === "waiting" ? '<div class="notice urgent">' + icon("smartphone", "icon") + '<div class="grow">Abrí Ferrebress en el celular y apuntá al código.</div></div>'
       : '<div style="display:flex;gap:16px;align-items:center;padding:14px;border-radius:14px;background:var(--pine);color:var(--on-pine)"><div style="position:relative;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center">' + icon("scan-barcode", "icon-l") +
         '<span class="scan-line" style="position:absolute;left:10px;right:10px;height:2px;background:var(--action);top:28px;border-radius:2px;animation:scan 1.4s var(--ease) infinite alternate"></span></div><div><b style="font-size:16px">Leyendo con el celular…</b><div style="opacity:.8;font-size:14px">' +
         (o.continuous ? "Cada código que lea va a la venta. Sigue leyendo hasta que cierres." : "Apuntá la cámara del Moto G54 al código.") + "</div></div></div>";
@@ -1318,6 +1321,17 @@
       if (!o.continuous) d.close();
     });
     var v = $('[data-key="V"]', d.el); if (v) v.addEventListener("click", function () { toast("En la maqueta, vincular abre el código del capítulo 03", { icon: "info" }); });
+    // 03 · R9.6, E56: desconectados (R5.1), «Reconectar» (R5.2) los vuelve a conectar y el celular recibe el pedido
+    var rs = $('[data-act="reconnect"]', d.el);
+    if (rs) rs.addEventListener("click", function () {
+      state.link = "direct"; saveState(); paintStatus(); emit();
+      var box = $(".scan-off", d.el), live = h('<div class="fade-in" style="display:flex;gap:16px;align-items:center;padding:14px;border-radius:14px;background:var(--pine);color:var(--on-pine)"><div style="position:relative;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center">' + icon("scan-barcode", "icon-l") +
+        '<span class="scan-line" style="position:absolute;left:10px;right:10px;height:2px;background:var(--action);top:28px;border-radius:2px;animation:scan 1.4s var(--ease) infinite alternate"></span></div><div><b style="font-size:16px">Leyendo con el celular…</b><div style="opacity:.8;font-size:14px">' +
+        (o.continuous ? "Cada código que lea va a la venta. Sigue leyendo hasta que cierres." : "Apuntá la cámara del Moto G54 al código.") + "</div></div></div>");
+      box.parentNode.replaceChild(live, box);
+      toast("Reconectaste el celular: abre la cámara", { ok: true });
+      input.focus();
+    });
     return d;
   }
 
@@ -1372,11 +1386,13 @@
       return;
     }
     var waiting = st === "waiting" || st === "disconnected" || st === "nointernet";
-    var body = waiting ? '<div class="notice urgent">' + icon("smartphone", "icon") + '<div class="grow">Abrí Ferrebress en el celular para sacar la foto.</div></div>'
+    var body = st === "disconnected" ? '<div class="notice urgent">' + icon("unlink", "icon") + '<div class="grow">Están desconectados: reconectá para usar el celular<div class="actions"><button class="btn sm" data-act="reconnect">' + icon("link", "icon-s") + "Reconectar</button></div></div></div>"
+      : waiting ? '<div class="notice urgent">' + icon("smartphone", "icon") + '<div class="grow">Abrí Ferrebress en el celular para sacar la foto.</div></div>'
       : '<div style="display:flex;gap:16px;align-items:center;padding:14px;border-radius:14px;background:var(--pine);color:var(--on-pine)"><div style="width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center">' + icon("camera", "icon-l") +
         '</div><div><b style="font-size:16px">Sacale la foto con el celular</b><div style="opacity:.8;font-size:14px">Apuntá la cámara del Moto G54 a la pieza.</div></div></div>';
     var d = dialog({ size: "sm", icon: "camera", title: "Buscar con una foto", body: body,
       foot: '<span class="spacer"></span><button class="btn" data-close>Cancelar <span class="hint">Esc</span></button>' });
+    if (st === "disconnected") { $('[data-act="reconnect"]', d.el).addEventListener("click", function () { state.link = "direct"; saveState(); paintStatus(); emit(); d.close(); toast("Reconectaste el celular", { ok: true }); photoSearch(slot); }); return; }   // 03 · R10.6
     if (waiting) return;
     var timer = setTimeout(function () { d.close("ok"); photoWait(input, slot.dataset.photoWords || "martillo carpintero"); }, 2200);
     var c = $("[data-close]", d.el); if (c) c.addEventListener("click", function () { clearTimeout(timer); });
@@ -1550,7 +1566,7 @@
   /* ---------------- Arranque ---------------- */
   var FB = window.FB = {
     $: $, $$: $$, h: h, esc: esc, icon: icon, money: money, moneyHtml: moneyHtml, qty: qty, thousands: thousands,
-    state: state, can: can, on: function (fn) { listeners.push(fn); }, go: go, titleOf: titleOf,
+    state: state, setLink: function (v) { state.link = v; saveState(); paintStatus(); emit(); }, can: can, on: function (fn) { listeners.push(fn); }, go: go, titleOf: titleOf,
     dialog: dialog, drawer: drawer, popover: popover, closePopovers: closePopovers, toast: toast, explain: explain, busy: busy,
     dots: openDots, screenDots: function (fn) { extraDots.screen = fn; queueDots(); }, cardDots: function (card, fn) { card._dots = fn; queueDots(); }, refreshDots: queueDots,
     list: registerList, mark: setMark, clearMark: clearMark, marked: function () { return mark.el; }, top: topLayer,

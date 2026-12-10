@@ -60,7 +60,8 @@
     "customer-edit": { name: "Cambió los datos de un cliente", group: "Clientes", icon: "user-round" },
     "cash-out": { name: "Retiró de la caja", group: "Caja", icon: "banknote" },
     "ticket": { name: "Mandó un aviso", group: "Mejoras y errores", icon: "message-circle" },
-    "process-publish": { name: "Publicó un proceso", group: "Procesos", icon: "workflow" }
+    "process-publish": { name: "Publicó un proceso", group: "Procesos", icon: "workflow" },
+    "ai-query": { name: "Consultó", group: "Negocio", icon: "search" }
   };
   var GROUPS = ["Entrar", "Usuarios", "Roles", "Sin conexión", "Rechazos", "Administración", "Catálogo", "Vender", "Depósito", "Compras", "Clientes", "Caja", "Negocio", "Mejoras y errores", "Procesos"];
 
@@ -72,7 +73,7 @@
 
   function T(hm) { var p = hm.split(":"); return +p[0] * 60 + +p[1]; }
 
-  /* Hoy, a mano: 47 acciones, de la más vieja a la más nueva. */
+  /* Hoy, a mano: 50 acciones (tres vía IA, 05 · R7.3), de la más vieja a la más nueva. */
   var today = [
     ["8:02", "sign-in", "lucia", null, "Entró con Google", PC],
     ["8:05", "open-audit", "lucia", null, "Abrió Quién hizo qué", PC],
@@ -104,6 +105,8 @@
     ["10:31", "sale", "tomas", null, "Cobró una venta de $ 7.000 en efectivo", PC, { obj: "Venta 0003-00012455" }],
     ["10:36", "merge-products", "marcos", null, "Unió «Cinta métrica 5 m» con «Cinta metrica 5mts Stanley»", OFFICE, { obj: "Cinta métrica 5 m", changes: [["Productos", "2", "1"], ["Stock", "3 un. + 2 un.", "5 un."]] }],
     ["10:44", "offline-sign-in", "martin", null, "Entró sin conexión y el servidor no pudo confirmarlo", PHONE2, { why: "La huella del celular no figura en la última copia de permisos", offline: { done: "10:12", arrived: "11:40" } }],
+    ["10:41", "ai-query", "lucia", null, "Consultó las ventas de la semana, por medio de pago", OFFICE, { obj: "Ventas del 1 al 7 de diciembre", ai: "Claude" }],
+    ["10:46", "quote", "lucia", null, "Guardó un presupuesto de $ 96.000 para Taller Los Hornos", OFFICE, { obj: "Presupuesto 411", ai: "Claude" }],
     ["10:49", "quote", "tomas", null, "Guardó un presupuesto de $ 238.000 para Obras del Oeste SRL", PC, { obj: "Presupuesto 412" }],
     ["10:55", "sale-void", "lucia", null, "Anuló la venta de las 9:24 ($ 18.000)", PC, { obj: "Venta 0003-00012452", changes: [["Estado", "Cobrada", "Anulada"], ["Motivo", "—", "Se cobró dos veces"]] }],
     ["10:58", "cash-out", "lucia", null, "Retiró $ 20.000 de la caja: pago del flete", PC, { obj: "Caja del mostrador", changes: [["Efectivo en la caja", "$ 154.000", "$ 134.000"]] }],
@@ -117,6 +120,7 @@
     ["11:28", "session-expired", "system", "tomas", "Venció la sesión de Tomás Rivas por 60 minutos sin uso", PHONE, { obj: "Sesión del Moto G54" }],
     ["11:31", "process-publish", "lucia", null, "Publicó el proceso «Cerrar la caja»", PC, { obj: "Proceso «Cerrar la caja»", changes: [["Pasos", "9", "11"]] }],
     ["11:34", "sale", "tomas", null, "Cobró una venta de $ 56.000 con Transferencia", PC, { obj: "Venta 0003-00012458" }],
+    ["11:36", "reject-perm", "tomas", null, "Quiso consultar los costos de Bulonera Centro sin «Ver costos»", PC, { why: "Le falta «Ver costos»", ai: "Claude" }],
     ["11:38", "reject-perm", "martin", null, "Quiso ver los costos de una lista sin «Ver costos»", PHONE2, { why: "Le falta «Ver costos»" }],
     ["11:40", "sale", "martin", null, "Cobró una venta de $ 4.000 en efectivo", PHONE2, { obj: "Venta 0007-00000219", offline: { done: "10:31", arrived: "11:40", unconfirmed: true } }],
     ["11:43", "sale", "tomas", null, "Cobró una venta de $ 15.000 con Débito", PC, { obj: "Venta 0003-00012459" }],
@@ -136,7 +140,7 @@
   function make(row, off) {
     var x = row[6] || {};
     var a = { id: "a" + (++seq), off: off, t: T(row[0]), hm: row[0], type: row[1], by: row[2], to: row[3], text: row[4], dev: row[5],
-      obj: x.obj || null, changes: x.changes || null, personal: x.personal || null, email: x.email || null, why: x.why || null, offline: x.offline || null };
+      obj: x.obj || null, changes: x.changes || null, personal: x.personal || null, email: x.email || null, why: x.why || null, offline: x.offline || null, ai: x.ai || null };
     a.tone = TYPES[a.type].tone || null;
     return a;
   }

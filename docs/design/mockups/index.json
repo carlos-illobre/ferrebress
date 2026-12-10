@@ -1936,7 +1936,7 @@
   {
    "id": "v15-tickets",
    "title": "Más → Mejoras y errores → Mis avisos",
-   "module": "Versión 1.5 · 12 · Mejoras y errores",
+   "module": "Versión 1.5 · Zócalo 09 · Mejoras y errores",
    "variants": [
     {
      "device": "desktop",
@@ -1953,7 +1953,7 @@
   {
    "id": "v15-ticket",
    "title": "El aviso",
-   "module": "Versión 1.5 · 12 · Mejoras y errores",
+   "module": "Versión 1.5 · Zócalo 09 · Mejoras y errores",
    "variants": [
     {
      "device": "desktop",
@@ -1970,7 +1970,7 @@
   {
    "id": "v15-all-tickets",
    "title": "Todos",
-   "module": "Versión 1.5 · 12 · Mejoras y errores",
+   "module": "Versión 1.5 · Zócalo 09 · Mejoras y errores",
    "variants": [
     {
      "device": "desktop",
@@ -1987,7 +1987,7 @@
   {
    "id": "v15-unreported-errors",
    "title": "Errores sin aviso",
-   "module": "Versión 1.5 · 12 · Mejoras y errores",
+   "module": "Versión 1.5 · Zócalo 09 · Mejoras y errores",
    "variants": [
     {
      "device": "desktop",
@@ -2378,7 +2378,7 @@
   {
    "id": "v15-device-settings",
    "title": "Más → Configuración",
-   "module": "Versión 1.5 · 04 · Configuración del dispositivo",
+   "module": "Versión 1.5 · Zócalo 04 · Configuración del dispositivo",
    "variants": [
     {
      "device": "desktop",
@@ -2780,6 +2780,23 @@
      "device": "phone",
      "name": "Versión 1.5",
      "path": "mockups/v15/phone/manual/index.html"
+    }
+   ]
+  },
+  {
+   "id": "v15-soon",
+   "title": "Próximamente: el marco vacío de lo que todavía no está",
+   "module": "Versión 1.5 · 00 · La aplicación",
+   "variants": [
+    {
+     "device": "desktop",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/desktop/soon/index.html"
+    },
+    {
+     "device": "phone",
+     "name": "Versión 1.5",
+     "path": "mockups/v15/phone/soon/index.html"
     }
    ]
   },

@@ -307,7 +307,7 @@
     if (pr.length) { missingSheet(); return; }
     var d = FB.sheet({ title: "¿Publicar «" + esc(P.name) + "»?", subtitle: "Pasa a ser la versión que vale, en el momento y para todos", icon: "send",
       body: '<p class="t-body" style="margin:0">' + (P.published ? "La vigente de ahora queda en Quién hizo qué, con el dibujo que había y el que queda." : "Desde ahora lo ve todo el que tiene «Ver procesos».") + "</p>",
-      foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-primary" data-a="ok">Publicar</button>' });
+      foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-primary" data-a="ok">Publicar: lo van a ver todos</button>' });
     $('[data-a="ok"]', d.el).addEventListener("click", function () { FB.busy(this, 800, "Publicando…", function () { d.close("ok"); FB.toast("Publicaste «" + esc(P.name) + "»: ya lo ven todos", { ok: true }); setTimeout(function () { FB.go("process", "pop", "p=" + (isNew ? "warranty" : P.id)); }, 1000); }); });
   }
   function discard() {

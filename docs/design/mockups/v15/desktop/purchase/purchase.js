@@ -107,7 +107,7 @@
       (PU.paid ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow">Tiene ' + FB.money(PU.paid, { decimals: 2 }) + " pagados: el pago queda a favor en la cuenta de " + D.sup(PU.sup).name + ".</div></div>" : "") +
       '<div class="field"><label for="pu-why">Motivo <span class="optional">opcional</span></label><input id="pu-why" class="input" placeholder="Por ejemplo: se cargó dos veces"></div></div>');
     var d = FB.dialog({ size: "", icon: "ban", tone: "error", title: "Anular la compra N.º " + PU.id, subtitle: D.sup(PU.sup).name + " · " + D.docLabel(PU), body: body, focus: "#pu-why",
-      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Volver <span class="hint">Esc</span></button><button class="btn btn-danger" data-act="ok" data-key="A">' + FB.icon("ban", "icon-s") + "Anular: resta " + FB.thousands(u) + " un. del stock" + (debt && debtOk() ? " y " + FB.money(debt, { decimals: 2 }) + " de la deuda" : "") + "</button>" });
+      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Volver <span class="hint">Esc</span></button><button class="btn btn-danger" data-act="ok" data-key="A">' + FB.icon("ban", "icon-s") + "Anular y restar " + FB.thousands(u) + (u === 1 ? " unidad" : " unidades") + " del stock" + (debt && debtOk() ? " y " + FB.money(debt, { decimals: 2 }) + " de la deuda" : "") + "</button>" });
     $('[data-act="ok"]', d.el).addEventListener("click", function () {
       var b = this;
       FB.busy(b, 600, null, function () {

@@ -141,7 +141,7 @@
   /* ---------------- Los renglones ---------------- */
   function lineMarks(l, p) {
     var m = [];
-    if (l.pick) m.push('<span class="pill error">' + FB.icon("circle-help", "icon-s") + "elegí el producto</span>");
+    if (l.pick) m.push('<span class="pill error">' + FB.icon("circle-help", "icon-s") + "Elegí el producto o dejalo sin producto</span>");
     if (l.noProduct) m.push('<span class="pill outline">sin producto</span>');
     if (l.review) m.push('<span class="pill urgent">' + FB.icon("eye", "icon-s") + "revisalo</span>");
     if (l.notOrdered || (ORDER && !l.ordered)) m.push('<span class="pill outline">no pedido</span>');
@@ -208,7 +208,7 @@
     if (ORDER) rows.push(["clipboard-list", m.missing.length ? "Falta" + (m.missing.length === 1 ? " 1 renglón" : "n " + m.missing.length + " renglones") + " del pedido" : "Llega todo el pedido", m.missing.length ? "el pedido queda «Recibido en parte»" : "el pedido queda «Recibido»"]);
     var fixDiff = FIX ? '<div class="notice info">' + FB.icon("info", "icon") + '<div class="grow"><b>Lo que cambia:</b><br>' + S.lines.filter(function (l) { return l.was != null && num(l.got) !== l.was; }).map(function (l) { var p = P(l), d = num(l.got) - l.was; return FB.esc(p.desc) + ": stock " + (d > 0 ? "+" : "") + fmtQ(d) + " " + p.unit; }).join("<br>") + (S.lines.every(function (l) { return l.was == null || num(l.got) === l.was; }) ? "Nada todavía en el stock." : "") + (costs() ? "<br>Deuda: " + FB.money(computed(), { decimals: 2 }) + " (era " + FB.money(FIX.total, { decimals: 2 }) + ")" : "") + "</div></div>" : "";
     var label = FIX ? "Corregir la compra" : off() ? "Guardar en este dispositivo" : debt && costs() ? "Recibir · suma " + FB.money(total, { decimals: 2 }) + " a la deuda" : "Recibir " + m.recv.length + (m.recv.length === 1 ? " producto" : " productos");
-    var block = m.pick.length ? "Falta elegir el producto de " + (m.pick.length === 1 ? "un renglón" : m.pick.length + " renglones") + " (o dejarlo sin producto)." : !S.lines.length ? "Sumá al menos un renglón." : S.lines.some(function (l) { return l.err; }) ? "Hay una cantidad mal escrita." : null;
+    var block = m.pick.length ? (m.pick.length === 1 ? "Un renglón" : m.pick.length + " renglones") + ": elegí el producto o dejalo sin producto" : !S.lines.length ? "Sumá al menos un renglón." : S.lines.some(function (l) { return l.err; }) ? "Hay una cantidad mal escrita." : null;
     s.innerHTML = '<div class="card"><div class="card-body"><ul class="rg-sum">' + rows.filter(function (r) { return !/^Nada roto|^0 renglones/.test(r[1]); }).map(function (r) { return '<li title="' + r[2] + '">' + FB.icon(r[0], "icon-s") + '<span class="t-row">' + r[1] + "</span></li>"; }).join("") + "</ul>" +
       (debt && costs() && !FIX ? '<span class="rg-debt">Suma a la deuda <b class="num">' + FB.money(total, { decimals: 2 }) + "</b></span>" : "") +
       (S.typedTotal != null && Math.abs(S.typedTotal - computed()) >= 1 && costs() ? '<div class="t-detail" style="color:var(--urgent-text)">' + FB.icon("triangle-alert", "icon-s") + " El total no da por " + FB.money(Math.abs(S.typedTotal - computed()), { decimals: 2 }) + ": se guarda la diferencia.</div>" : "") +

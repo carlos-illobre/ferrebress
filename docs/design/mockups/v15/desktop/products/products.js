@@ -2,7 +2,7 @@
    y otros capítulos (pantalla 8): stock, sector, mínimo, «Viene de a N», combos, servicios, ofertas,
    dólares y el proveedor en uso. Adentro viven Separar (5), Historia (6), «Hay N» y «Sacar N» (09 · 3),
    la franja de la foto del celular (03 · 3) y «Armar un combo» (10 · R7.2). Unir (4) es ../duplicates/merge.js.
-   Estados por la dirección: ?p=<id> (la ficha abierta), ?catalog=empty, ?save=ok|other|applying|fail|lost, ?phone=ok|lost|paused. */
+   Estados por la dirección: ?p=<id> (la ficha abierta), ?catalog=empty, ?save=ok|other|applying|fail|lost, ?phone=ok|lost. */
 (function () {
   "use strict";
   var CAT = window.CAT, PH = CAT.PH;
@@ -20,6 +20,7 @@
   if (emptyCat) { CAT.PRODUCTS.length = 0; S.sel = null; S.q = ""; }
   var saveMode = Q.get("save") || "ok";
   var phoneMode = Q.get("phone") || "ok";
+  var uploadMode = Q.get("upload") || "ok";   // 07 · R8.4: lo que contesta el servidor al subir una foto
   var lastToast = null;
 
   /* ---------------- El marcado ---------------- */
@@ -412,12 +413,19 @@
     if (mb > 20) return "Una foto JPEG, PNG o WebP de hasta 20 MB. Esta pesa " + String(Math.round(mb * 10) / 10).replace(".", ",") + " MB.";
     return "";
   }
+  // 07 · R8.4: lo que rechaza el servidor (no se puede leer, sin lugar, muchos pedidos): no cambia nada y lo dice
+  var UPLOAD_ERR = { unreadable: "No se pudo leer la foto", nospace: "No hay lugar para más fotos: avisale al administrador", many: "Muchos pedidos seguidos: esperá un momento." };
+  function serverRefuses(p) {
+    if (!UPLOAD_ERR[uploadMode]) return false;
+    S.photoErr = { pid: p.id, text: UPLOAD_ERR[uploadMode] }; if (S.sel === p.id) renderFicha(); return true;
+  }
   function useFile(f) {
     var p = S.sel && P(S.sel); if (!p || !canEdit("editProducts")) return;
     if (S.uploading) { FB.toast("Esperá a que termine de subir la otra foto", { icon: "hourglass" }); return; }
     if (S.req) closeRequest(true); // elegir un archivo cierra el pedido al celular (R8.12)
     var err = checkFile(f);
     if (err) { S.photoErr = { pid: p.id, text: err }; renderFicha(); return; }
+    if (serverRefuses(p)) return;
     S.photoErr = null;
     upload(p, { url: URL.createObjectURL(f) });
   }
@@ -456,7 +464,7 @@
   /* «Sacar con el celular»: la franja de 03 · pantalla 3 */
   function requestPhoto(p) {
     var link = FB.state.link;
-    S.req = { pid: p.id, phase: link === "none" ? "nolink" : (link === "waiting" || link === "disconnected") ? "open" : phoneMode === "paused" ? "paused" : "waiting", pct: 0 };
+    S.req = { pid: p.id, phase: link === "none" ? "nolink" : link === "waiting" ? "open" : link === "disconnected" ? "disconnected" : "waiting", pct: 0 };
     renderFicha();
     if (S.req.phase === "waiting") runRequest();
   }
@@ -473,6 +481,7 @@
         if (r.pct >= 100) {
           clearInterval(r.t2);
           var p = P(r.pid); S.req = null; renderStrip();
+          if (serverRefuses(p)) return;
           upload(p, { photo: p.phonePhoto || "screws" }, "Llegó la foto del celular");
         }
       }, 160);
@@ -491,7 +500,7 @@
     var p = P(r.pid), html;
     if (r.phase === "nolink") html = '<span class="phone">' + FB.icon("smartphone", "icon") + '</span><span class="grow">La foto se saca con el celular<small>Vinculalo una vez y la pedís desde acá. Mientras, podés elegir un archivo.</small></span><button class="btn sm" data-act="req-link">Vincular el celular</button><button class="btn sm" data-act="req-cancel">Cancelar <span class="hint" style="background:rgba(255,255,255,.18);color:#fff">Esc</span></button>';
     else if (r.phase === "open") html = '<span class="phone">' + FB.icon("smartphone", "icon") + '</span><span class="grow">Abrí Ferrebress en el celular<small>Le aparece el pedido de la foto de «' + FB.esc(p.desc) + '».</small></span><button class="btn sm" data-act="req-cancel">Cancelar <span class="hint" style="background:rgba(255,255,255,.18);color:#fff">Esc</span></button>';
-    else if (r.phase === "paused") html = '<span class="phone">' + FB.icon("pause", "icon") + '</span><span class="grow">El espejo está en pausa<small>Reanudalo para que el celular reciba el pedido.</small></span><button class="btn sm" data-act="req-resume">Reanudar</button><button class="btn sm" data-act="req-cancel">Cancelar <span class="hint" style="background:rgba(255,255,255,.18);color:#fff">Esc</span></button>';
+    else if (r.phase === "disconnected") html = '<span class="phone">' + FB.icon("unlink", "icon") + '</span><span class="grow">Están desconectados: reconectá para usar el celular</span><button class="btn sm" data-act="req-reconnect">Reconectar</button><button class="btn sm" data-act="req-cancel">Cancelar <span class="hint" style="background:rgba(255,255,255,.18);color:#fff">Esc</span></button>';
     else if (r.phase === "lost") html = '<span class="phone">' + FB.icon("circle-alert", "icon") + '</span><span class="grow">No llegó la foto. Probá de nuevo.<small>El pedido sigue abierto en el celular.</small></span><button class="btn sm" data-act="req-retry">Probar de nuevo</button><button class="btn sm" data-act="req-cancel">Cancelar <span class="hint" style="background:rgba(255,255,255,.18);color:#fff">Esc</span></button>';
     else if (r.phase === "sending") html = '<span class="phone">' + FB.icon("smartphone", "icon") + '</span><span class="grow">Mandando la foto… ' + r.pct + ' %<span class="meter"><b style="width:' + r.pct + '%"></b></span></span>';
     else html = '<span class="phone"><span class="spinner" style="width:18px;height:18px"></span></span><span class="grow">Esperando la foto del celular…<small>En el Moto G54 dice «La computadora quiere una foto de ' + FB.esc(p.desc) + '».</small></span><button class="btn sm" data-act="req-cancel">Cancelar <span class="hint" style="background:rgba(255,255,255,.18);color:#fff">Esc</span></button>';
@@ -850,7 +859,7 @@
         case "photo-phone": requestPhoto(p); break;
         case "req-cancel": closeRequest(); break;
         case "req-link": closeRequest(); FB.toast("En la maqueta, vincular abre el código del capítulo 03", { icon: "info" }); break;
-        case "req-resume": S.req.phase = "waiting"; renderStrip(); runRequest(); break;
+        case "req-reconnect": FB.setLink("direct"); S.req.phase = "waiting"; renderStrip(); runRequest(); break;
         case "req-retry": S.req.phase = "waiting"; phoneMode = "ok"; renderStrip(); runRequest(); break;
         case "alert-x": S.alert = null; renderFicha(); break;
         case "assign": S.assign = S.scanMsg.code; S.scanMsg = null; input.value = ""; S.q = ""; renderList(); renderScan(); input.focus(); break;
@@ -873,7 +882,8 @@
       onChange: function (v) { var u = new URL(location.href); if (v === "empty") { u.searchParams.set("catalog", "empty"); u.searchParams.set("p", "none"); } else { u.searchParams.delete("catalog"); u.searchParams.delete("p"); } location.href = u.toString(); } });
     FB.addState({ id: "save", label: "Al guardar un cambio", value: saveMode, options: [["ok", "Se guarda bien"], ["other", "Otra persona lo cambió recién"], ["applying", "Se está aplicando una lista"], ["fail", "No se pudo guardar"], ["lost", "Te quitaron el permiso"]],
       onChange: function (v) { saveMode = v; FB.toast("El próximo cambio: " + { ok: "se guarda", other: "otra persona lo cambió recién", applying: "se está aplicando una lista", fail: "no se pudo guardar", lost: "te quitaron el permiso" }[v], { icon: "info" }); } });
-    FB.addState({ id: "phone", label: "La foto del celular", value: phoneMode, options: [["ok", "Llega bien"], ["lost", "No llega: se corta en el camino"], ["paused", "El espejo está en pausa"]], onChange: function (v) { phoneMode = v; } });
+    FB.addState({ id: "upload", label: "Al subir una foto", value: uploadMode, options: [["ok", "Se sube bien"], ["unreadable", "No se puede leer"], ["nospace", "No hay lugar en el servidor"], ["many", "Muchos pedidos seguidos"]], onChange: function (v) { uploadMode = v; S.photoErr = null; renderFicha(); } });
+    FB.addState({ id: "phone", label: "La foto del celular", value: phoneMode, options: [["ok", "Llega bien"], ["lost", "No llega: se corta en el camino"]], onChange: function (v) { phoneMode = v; } });
     FB.addState({ id: "pick", label: "La ficha", value: S.sel || "none", options: [["none", "Ninguno elegido"], ["plugs", "Unido, con 3 proveedores"], ["paint", "En oferta, con apartados"], ["drill", "Costo en dólares"], ["holesaw", "Dado de baja con stock"], ["tape", "Sin contar"], ["teflon", "Sin precio"], ["kit", "Un combo"], ["key", "Un servicio"], ["wrench2", "Nuevo: sin historia"]],
       onChange: function (v) { var u = new URL(location.href); u.searchParams.set("p", v); u.searchParams.delete("q"); location.href = u.toString(); } });
     FB.addState({ id: "rate", label: "La cotización del dólar", value: CAT.RATE ? "set" : "none", options: [["set", "Cargada: $ 1.180,00"], ["none", "Sin cargar"]], onChange: function (v) { var u = new URL(location.href); if (v === "none") u.searchParams.set("rate", "none"); else u.searchParams.delete("rate"); location.href = u.toString(); } });

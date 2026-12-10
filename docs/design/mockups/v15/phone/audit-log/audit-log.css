@@ -71,3 +71,5 @@
 /* 05 · R4.12: lo que gasta, arriba de la lista y solo con «Actualizar solo» prendido */
 .au-kb { display: flex; align-items: center; gap: 6px; margin: 0 2px 8px; font-size: 12.5px; font-weight: 600; color: var(--text-3); }
 .au-kb[hidden] { display: none; }
+/* 05 · R7.3: la marca «vía IA» */
+.via-ai { gap: 4px; white-space: nowrap; }

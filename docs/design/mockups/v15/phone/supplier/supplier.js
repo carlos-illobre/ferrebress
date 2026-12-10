@@ -178,7 +178,7 @@
       "<div><b>" + FB.thousands(only) + "</b> quedan dados de baja, porque solo los trae él: conservan su stock y dejan de aparecer al buscar. " + FB.thousands(lose.length - only) + " siguen con el costo de otro proveedor.</div>" +
       (pend ? "<div>Su lista del " + CAT.short(pend.date) + " que está " + (pend.status === "waiting" ? "en espera" : "pendiente") + " se descarta.</div>" : "") +
       '<div class="t-detail">No se recupera con «Deshacer»: se puede reactivar y sus productos vuelven con su próxima lista.</div></div>',
-      foot: '<button class="btn btn-danger lg block" data-a="ok">Dar de baja: ' + FB.thousands(lose.length) + " pierden el costo</button>", footClass: "stack-foot" });
+      foot: '<button class="btn btn-danger lg block" data-a="ok" style="white-space:normal;height:auto;min-height:52px;padding-block:10px">Dar de baja: ' + FB.thousands(lose.length) + " pierden el costo, " + FB.thousands(only) + " quedan dados de baja</button>", footClass: "stack-foot" });
     FB.$('[data-a="ok"]', d.el).addEventListener("click", function () { d.close("ok"); SP.inactive = true; SP.inactiveSince = "2026-12-08"; if (pend) pend.status = "discarded"; FB.toast(FB.esc(SP.name) + " quedó dado de baja", { icon: "ban" }); render(); });
   }
 

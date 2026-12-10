@@ -38,7 +38,7 @@
     var m = $("[data-main]");
     var who = {}; counted.forEach(function (p) { who[p.who] = 1; });
     var html = '<div class="rv-head"><div><div class="quiet">Contaron ' + Object.keys(who).map(function (k) { return D.person(k).name; }).join(" y ") + " · " + counted.length + " de " + ITEMS.length + ' productos contados</div></div>' + (costs() ? '<span class="spacer"></span><span class="rv-total"><span class="t-label">Diferencia al costo</span><b class="num' + (diffTotal() < 0 ? " neg" : "") + '">' + money(diffTotal()) + "</b></span>" : "") + "</div>";
-    html += section("Diferencias", diffs.length, "De la más grande a la más chica. Enter en una vuelve a contarla.",
+    html += section("Diferencias", diffs.length, "De la más grande a la más chica. {{Enter en una vuelve a contarla.||Tocá una para volver a contarla.}}",
       '<table class="table dense"><thead><tr><th>Producto</th><th class="r">Contado</th><th class="r">Esperado</th><th class="r">Diferencia</th>' + (costs() ? '<th class="r">En pesos</th>' : "") + '<th></th></tr></thead><tbody data-diffs>' + diffs.map(function (p) {
         var d = p.counted - p.expected;
         return '<tr data-row data-pid="' + p.id + '"><td>' + prod(p) + '</td><td class="r num">' + FB.qty(p.counted, p.unit) + '</td><td class="r num t-detail">' + FB.qty(p.expected, p.unit) + '</td><td class="r"><span class="num rv-d' + (d < 0 ? " neg" : " pos") + '">' + (d > 0 ? "+" : "−") + FB.qty(Math.abs(d), p.unit) + "</span></td>" +

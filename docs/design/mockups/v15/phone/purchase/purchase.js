@@ -89,11 +89,11 @@
   function voidIt() {
     if (FB.offline()) return;
     var u = units(), debt = PU.doc === "factura" ? owed() : 0;
-    var s = FB.sheet({ icon: "ban", tone: "error", title: "Anular la compra N.º " + PU.id, subtitle: D.sup(PU.sup).name + " · " + D.docLabel(PU),
+    var s = FB.sheet({ icon: "ban", tone: "error", title: "Anular la compra N.º " + PU.id, subtitle: D.sup(PU.sup).name + " · " + D.docLabel(PU), footClass: "stack-foot",
       body: '<div class="stack-lg"><p class="t-body" style="margin:0">La deja sin efecto: resta del stock lo que sumó' + (PU.doc === "factura" ? " y saca su factura de la deuda" : "") + ". Queda en la lista, marcada «Anulada».</p>" +
         (PU.paid ? '<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow">Tiene ' + FB.money(PU.paid, { decimals: 2 }) + " pagados: quedan a favor en la cuenta de " + D.sup(PU.sup).name + ".</div></div>" : "") +
         '<div class="field"><label for="pu-why">Motivo <span class="optional">opcional</span></label><input id="pu-why" class="input" placeholder="Ej.: se cargó dos veces"></div></div>',
-      foot: '<button class="btn btn-plain" data-close>Volver</button><button class="btn btn-danger" data-a="ok">' + FB.icon("ban", "icon-s") + "Anular: resta " + FB.thousands(u) + " un." + (debt && debtOk() ? " y " + FB.money(debt, { decimals: 2 }) : "") + "</button>" });
+      foot: '<button class="btn btn-plain" data-close>Volver</button><button class="btn btn-danger" data-a="ok" style="white-space:normal;height:auto;min-height:52px;padding-block:10px">' + FB.icon("ban", "icon-s") + "Anular y restar " + FB.thousands(u) + (u === 1 ? " unidad" : " unidades") + " del stock" + (debt && debtOk() ? " y " + FB.money(debt, { decimals: 2 }) + " de la deuda" : "") + "</button>" });
     FB.decorate(s.el);
     $('[data-a="ok"]', s.el).addEventListener("click", function () {
       FB.busy(this, 600, null, function () {

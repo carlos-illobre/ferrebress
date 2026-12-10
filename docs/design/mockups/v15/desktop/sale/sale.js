@@ -254,10 +254,11 @@
       return;
     }
     var pills = [];
-    if (c.debt) pills.push('<span class="pill urgent">Debe ' + FB.money(c.debt) + "</span>");
+    // 13 · R5.6: atrasado, una sola marca con la deuda y lo más viejo
+    if (c.debt && c.late) pills.push('<span class="pill error">Atrasado: debe ' + FB.money(c.debt) + ", lo más viejo es de hace " + c.late + " días</span>");
+    else if (c.debt) pills.push('<span class="pill urgent">Debe ' + FB.money(c.debt) + "</span>");
     if (c.credit) pills.push('<span class="pill success">A favor ' + FB.money(c.credit) + "</span>");
     if (!c.debt && !c.credit) pills.push('<span class="pill">Al día</span>');
-    if (c.late) pills.push('<span class="pill error">Cuenta atrasada · ' + c.late + " días</span>");
     if (c.account && c.limit) pills.push('<span class="pill">Le quedan ' + FB.money(c.limit - (c.debt || 0)) + " hasta el límite</span>");
     if (c.discount) pills.push('<span class="pill pine">Su descuento: ' + c.discount + " %</span>");
     box.innerHTML = '<div class="client-card fade-in"><div class="top"><span class="avatar pine">' + c.name.split(" ").map(function (w) { return w[0]; }).slice(0, 2).join("") + '</span><div class="grow"><div class="t-row">' + FB.esc(c.name) + '</div><div class="t-detail">' + c.phone + "</div></div>" +
@@ -495,8 +496,8 @@
     function ok(force) {
       var n = FB.$("#qc-name", d.el), ph = FB.$("#qc-phone", d.el);
       if (!n.value.trim()) { n.classList.add("is-invalid"); n.focus(); return; }
-      if (ph.value.replace(/\D/g, "").length < 8) { ph.classList.add("is-invalid"); var e = FB.$(".error-text", d.el); e.innerHTML = FB.icon("circle-alert", "icon-s") + "Falta el teléfono, o no parece un teléfono"; e.hidden = false; return; }
-      var dup = CLIENTS.filter(function (c) { return c.phone.replace(/\D/g, "") === ph.value.replace(/\D/g, "") || norm(c.name) === norm(n.value); })[0];
+      if (ph.value.trim() && ph.value.replace(/\D/g, "").length < 8) { ph.classList.add("is-invalid"); var e = FB.$(".error-text", d.el); e.innerHTML = FB.icon("circle-alert", "icon-s") + "No parece un teléfono"; e.hidden = false; return; }
+      var dup = CLIENTS.filter(function (c) { return (ph.value.replace(/\D/g, "") && c.phone.replace(/\D/g, "") === ph.value.replace(/\D/g, "")) || norm(c.name).replace(/\s+/g, "") === norm(n.value).replace(/\s+/g, ""); })[0];
       if (dup && !force && !dupShown) {
         dupShown = true;
         var box = FB.$("[data-dup]", d.el);
@@ -505,7 +506,7 @@
         FB.$('[data-a="other"]', d.el).addEventListener("click", function () { ok(true); });
         return;
       }
-      var c = { id: "new", name: n.value.trim(), phone: ph.value.trim() }; CLIENTS.push(c); S.client = c; d.close(); renderAll(); FB.toast("Diste de alta a " + c.name, { ok: true });
+      var c = { id: "new", name: n.value.trim(), phone: ph.value.trim() || "sin teléfono" }; CLIENTS.push(c); S.client = c; d.close(); renderAll(); FB.toast("Diste de alta a " + c.name, { ok: true });
     }
     FB.$('[data-a="ok"]', d.el).addEventListener("click", function () { ok(false); });
     d.el.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ok(false); } });

@@ -42,3 +42,9 @@
 .summary .stat .label { color: var(--text-2); font-size: 13px; }
 .strip-cta { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; color: var(--pine); }
 .notice .help-q { vertical-align: middle; }
+/* 05 · R7.3, R7.4: la marca «vía IA» y su filtro */
+.audit .via-ai { height: 22px; padding: 0 8px; gap: 4px; font-size: 12px; white-space: nowrap; }
+.audit .f-ai.is-on { background: var(--pine); color: var(--on-pine); border-color: transparent; }
+/* Con «Vía IA» en la fila, los filtros se angostan para que entre «Sacar los filtros» */
+.audit .filters:has(.f-ai) #f-by, .audit .filters:has(.f-ai) #f-to { width: 140px; }
+.audit .filters:has(.f-ai) #f-type { width: 165px; }

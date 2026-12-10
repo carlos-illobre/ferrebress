@@ -317,7 +317,82 @@ En los dos: el aviso de copia vieja (15 · R6.6).
 
 - **El oficial es la F de cintas (Mejorada A)**, en `common/brand/` (y en `docs/design/common/brand/`), con sus `.png` vueltos a sacar del vector. Va en el menú lateral (40 px; minimizado, el isotipo, con su versión oscura), en la entrada y la portada (96 px en la computadora), en el favicon (`isotype-small.svg`) y en el ícono de la aplicación (`isotype.svg`). La hoja `logo/` marca la A como la elegida.
 
-### Lo que contestó Carlos (extensiones y logo)
+#### El cierre: la revisión independiente
+
+Lo que encontró una revisión independiente contra las reglas. Capturas nuevas en `shots/`, claras y
+oscuras (`-light.png` y `-dark.png`).
+
+**Faltas**
+- **El lector y la foto con el vínculo desconectado (Zócalo 03 · pantallas 2 y 3, R9.6, R10.6, E56).**
+  No hay un estado «en pausa»: es el vínculo «Desconectado» del panel «El celular», el de «Desconectar»
+  (R5.1). Con él, «Escanear», «Buscar con una foto» y «Sacar con el celular» de la ficha dicen «Están
+  desconectados: reconectá para usar el celular», con «Reconectar» (R5.2), y siguen la caja para tipear
+  o «Archivo». «Reconectar» vuelve a «Directo»: el lector pasa a «Leyendo con el celular…» y la foto, a
+  esperarla. Con el celular cerrado («Esperando al celular») sigue «Abrí Ferrebress en el celular»: la
+  regla de Zócalo dice «la aplicación» y cada aplicación pone su nombre. «Desconectar» y «Reconectar» del
+  indicador ahora cambian el vínculo de verdad. Ya no están «Reanudar», «El espejo está en pausa» ni el
+  estado «El espejo está en pausa» de la ficha. Capturas: `desktop-sale-scanner-disconnected`,
+  `desktop-products-photo-disconnected`.
+- **El alta rápida del cliente (13 · pantallas 3 y 8, R3.1, R3.2).** En el celular, el botón se llama
+  «Cliente nuevo» (antes, «Dar de alta rápido»; la hoja también) y avisa del repetido por nombre o
+  teléfono, sin acentos, mayúsculas ni espacios, con «Usar este» y «Es otro», como la computadora. En la
+  computadora ya se llamaba «Cliente nuevo»; el teléfono deja de ser obligatorio (R3.1: solo el nombre lo
+  es) y, si se escribe, tiene que parecer un teléfono. Captura: `phone-sale-new-customer-repeated`.
+- **«vía IA» en Quién hizo qué (Zócalo 05 · R7.3, R7.4), en los dos.** Tres acciones de hoy las hizo
+  Claude conectada por una persona (una consulta de ventas, un presupuesto y un pedido rechazado sin
+  permiso): llevan la marca «vía IA · Claude» en el renglón y en el detalle. El filtro «Vía IA» (un
+  interruptor al lado de «Tipo»; en el celular, un chip) está solo con «Conectar una IA» instalada; la
+  marca se ve igual sin ella (R7.2). Capturas: `desktop-audit-log-via-ai`, `phone-audit-log-via-ai`.
+- **Los errores de la foto.** En la foto que pide la computadora (`phone-frame.js`, panel «La computadora
+  pide»), además de la HEIC: «Una foto JPEG, PNG o WebP», «La foto es demasiado grande», «No se pudo leer
+  la foto» y «No se pudo achicar la foto» (Zócalo 03 · R10.4), con el pedido abierto para elegir otra. En
+  la ficha del producto, «No se pudo leer la foto», «No hay lugar para más fotos: avisale al
+  administrador» y «Muchos pedidos seguidos: esperá un momento.» (07 · R8.4): en la computadora, estado
+  «Al subir una foto» (vale para el archivo y para la foto del celular); en el celular, en «La foto».
+  Capturas: `phone-photo-request-too-big`, `desktop-products-photo-no-space`,
+  `phone-products-photo-unreadable`.
+
+**Textos, como dice la regla y en los dos**
+- Cliente atrasado: «Atrasado: debe $ 85.000, lo más viejo es de hace 47 días» (13 · R5.6), una sola
+  marca en vez de «Debe…» y «Cuenta atrasada · 47 días»; también en el aviso al elegirlo en el celular y
+  en la cuenta corriente al cobrar (`charge`). Capturas: `desktop-sale-late-customer`,
+  `phone-sale-late-customer`.
+- Anular una compra: «Anular y restar 166 unidades del stock», más «y $ … de la deuda» si es una factura
+  (11 · R10.1); en el celular el botón baja de renglón. Capturas: `desktop-purchase-void`,
+  `phone-purchase-void`.
+- Ficha del producto, celular: «Sacar otra foto» y «Elegir de la galería» (07 · R8.3; antes, «Otra foto»
+  y «Galería»).
+- Publicar un proceso, celular: «Publicar: lo van a ver todos» (Zócalo 12 · R5.4).
+- Dar de baja un proveedor, celular: «Dar de baja: 1.231 pierden el costo, 1.230 quedan dados de baja»
+  (08 · R2.4). Captura: `phone-supplier-drop`.
+- Vender, celular: «Dado de baja: último precio» (10 · R2.6).
+- Recibir mercadería, computadora: el renglón sin elegir dice «Elegí el producto o dejalo sin producto»
+  (11 · R7.4), y el motivo de no confirmar, lo mismo.
+- Configuración, celular: «Instalar en este dispositivo», «Tocá Compartir y después Agregar a inicio» y,
+  a la vista, «Ya está instalada: abrila desde su ícono» (Zócalo 04 · R4.1 a R4.3). Captura:
+  `phone-device-settings-install-iphone`.
+- El aviso del único Superadministrador (Zócalo 02 · R7.11; 02 · R7.4), igual en los dos: nombra solo los
+  permisos propios que hay según lo instalado: «la clave de la IA», con la extensión «IA», y «el
+  certificado de ARCA», siempre (es del núcleo de Ferrebress: no depende de ninguna extensión). Con «IA»,
+  «Es el único que puede cargar la clave de la IA y el certificado de ARCA»; sin ella, «Es el único que
+  puede cargar el certificado de ARCA». Sin ninguno, el aviso no aparecería (en Ferrebress no pasa, porque
+  ARCA siempre está).
+- Revisado: no queda «Sin conexión no se puede entrar» (Zócalo 01) ni «Lo mío» (Zócalo 04; quedaba en
+  `screens.md`, ahora «Lo tuyo»).
+
+**Teclas y etiquetas**
+- La ayuda «Diferencias» de `count-review`: «Enter en una vuelve a contarla» solo con «Atajos de
+  teclado»; sin la extensión, «Tocá una para volver a contarla».
+- `screens.md`: `Alt L`, `Alt R/G/I` y `Alt T`, marcadas «con la extensión «Atajos de teclado»»; «Mejoras y
+  errores» es Zócalo 09 y Configuración, Zócalo 04; Archivos de listas, 06 · 3; IA, Zócalo 10 · 1; las
+  teclas a la vista y la marca, Zócalo 13 · pantallas 3 y 4.
+- `../index.json`: «Mejoras y errores» pasa a «Zócalo 09» y «Configuración del dispositivo» a «Zócalo
+  04». Suma `v15-soon` («Próximamente: el marco vacío…», en «00 · La aplicación»): el visor lo muestra
+  como cualquier pantalla.
+- `phone/audit-tape`: con panel «Estados» (modo, paleta y «La cinta»), aunque no tiene marco. Captura:
+  `phone-audit-tape-states`.
+
+## Lo que contestó Carlos (extensiones y logo)
 
 - **El número de Más suma las anomalías y los pedidos de extensiones sin contestar** (estos, solo para quien tiene «Instalar extensiones»: el Vendedor no los ve). Los pedidos viven en la sesión del navegador; el panel tiene «Pedidos de extensiones sin contestar» (uno o ninguno). Instalar la pedida o decir «Ahora no» los contesta y el número baja en todo el menú.
 - **«Desinstalar» queda en rosa suave**, y los tres avisos de autorizar una IA, como renglones cortos con su «?».
@@ -442,8 +517,8 @@ las de `products` (computadora), `sale` y `accountant` (los dos), rehechas en su
 **El inventario (`screens.md`)**
 - `photo-search` dejó de ser «Solo celular».
 - La cuenta de las carpetas: 64 con página en `desktop/` y 63 en `phone/` (las mismas, menos
-  `keyboard-shortcuts`), más `soon/`. `soon/` no va en `index.json` (no es una pantalla de
-  `v1/screens.md`: toma el id que le pidan) y `send-invoice/` es solo el módulo de «Mandar la factura»,
+  `keyboard-shortcuts`), más `soon/`. `soon/` no es una pantalla de `v1/screens.md` (toma el id
+  que le pidan); en `index.json` va como `v15-soon` (ver «La revisión independiente»), y `send-invoice/` es solo el módulo de «Mandar la factura»,
   sin página ni capturas propias.
 
 ## Lo que contestó Carlos

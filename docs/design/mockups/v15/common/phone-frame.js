@@ -1108,7 +1108,9 @@
     var st = $("[data-state]", s.el), tries = 0;
     function send() {
       tries++;
-      if (o.fail === "heic" && tries === 1) { st.innerHTML = '<div class="notice error fade-in">' + icon("circle-alert", "icon") + '<div class="grow">Ese formato no se puede usar: sacala con la cámara.</div></div>'; paint(st); return; }
+      // 03 · R10.4: la foto que no sirve no se manda y el pedido sigue abierto para elegir otra
+      var FAIL = { heic: "Ese formato no se puede usar: sacala con la cámara", format: "Una foto JPEG, PNG o WebP", big: "La foto es demasiado grande", unreadable: "No se pudo leer la foto", shrink: "No se pudo achicar la foto" };
+      if (FAIL[o.fail] && tries === 1) { st.innerHTML = '<div class="notice error fade-in">' + icon("circle-alert", "icon") + '<div class="grow">' + FAIL[o.fail] + '</div></div>'; paint(st); return; }
       $$(".sheet-foot .btn", s.el).forEach(function (b) { b.disabled = true; });
       st.innerHTML = '<div class="fade-in"><div class="row-flex" style="justify-content:space-between;margin-bottom:8px"><b>Mandando la foto…</b><span class="num t-detail" data-p>0 %</span></div><div class="meter"><b data-m style="transform:scaleX(0)"></b></div></div>';
       var p = 0, timer = setInterval(function () {
@@ -1167,7 +1169,7 @@
   function applyAsk() {
     if (state.ask === "scan") scanner({ fromComputer: true, title: "Escanear para la computadora", onCode: function (c) { return { name: "Lo leído quedó en la computadora", sub: c }; } });
     else if (state.ask === "photo") photoRequest({});
-    else if (state.ask === "photo-heic") photoRequest({ fail: "heic" });
+    else if (/^photo-(heic|format|big|unreadable|shrink)$/.test(state.ask)) photoRequest({ fail: state.ask.slice(6) });
     else if (state.ask === "photo-cut") photoRequest({ fail: "cut" });
   }
 
@@ -1184,7 +1186,7 @@
         { id: "conn", label: "Conexión", options: [["online", "En línea · todo enviado"], ["sending", "Enviando…"], ["offline", "Sin conexión · trabaja sin conexión"], ["red", "Sin mandar hace 4 horas (rojo)"], ["limit", "Pasaron 24 horas sin conexión (tope)"], ["nowork", "Sin conexión · sin «Trabajar sin conexión»"]] },
         { id: "link", label: "La computadora (vínculo)", options: [["direct", "Directo"], ["server", "Por el servidor"], ["disconnected", "Desconectado"], ["waiting", "Esperando a la computadora"], ["nointernet", "Sin internet"], ["none", "Sin vincular"]] },
         { id: "probe", label: "Al probar la conexión directa", options: [["fail", "No se pudo"], ["ok", "Anda"]] },
-        { id: "ask", label: "La computadora pide", options: [["none", "Nada"], ["scan", "Escanear"], ["photo", "Una foto"], ["photo-heic", "Una foto (elige una HEIC)"], ["photo-cut", "Una foto (se corta)"]] },
+        { id: "ask", label: "La computadora pide", options: [["none", "Nada"], ["scan", "Escanear"], ["photo", "Una foto"], ["photo-heic", "Una foto (elige una HEIC)"], ["photo-format", "Una foto (elige otro formato, un PDF)"], ["photo-big", "Una foto (de más de 50 megapíxeles)"], ["photo-unreadable", "Una foto (el celular no la puede abrir)"], ["photo-shrink", "Una foto (no se puede achicar)"], ["photo-cut", "Una foto (se corta)"]] },
         { id: "camera", label: "La cámara", options: [["ok", "Con permiso"], ["denied", "Sin permiso del navegador"]] },
         { id: "notice", label: "Avisos del marco", options: [["none", "Ninguno"], ["new-version", "Hay una versión nueva"], ["must-update", "Hay que actualizar"], ["something-wrong", "Algo salió mal"], ["rejected", "Algo sin conexión no pasó"], ["relinked", "Ahora vinculado a otra computadora"], ["reconnecting", "Reconectando… (se reinicia el servidor)"]] },
         { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] },

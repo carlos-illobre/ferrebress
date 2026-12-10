@@ -21,6 +21,15 @@
   document.body.insertBefore(tpl, document.body.firstChild);
 
   /* ---------------- Quién puede qué (R7.11; R3.3) ---------------- */
+  // 02 · R7.11 (Zócalo): el aviso nombra solo los permisos propios del Superadministrador que hay según lo instalado:
+  // la clave de la IA, con la extensión «IA»; el certificado de ARCA, siempre (es del núcleo de Ferrebress, 02 · R7.4).
+  // Sin ninguno, el aviso no aparece (la protección sigue igual).
+  function soleWhy() {
+    var own = [];
+    if (FB.ext.installed("ai")) own.push("la clave de la IA");
+    own.push("el certificado de ARCA");
+    return own.length ? "Es el único que puede cargar " + own.join(" y ") : "";
+  }
   function soleSuper(p) { return p.roles.indexOf("superadmin") >= 0 && p.status !== "off" && D.PEOPLE.filter(function (x) { return x.status !== "off" && x.roles.indexOf("superadmin") >= 0; }).length === 1; }
   function mayCut(p) { return D.viewerCan("cutSessions") && !D.hasMoreThanViewer(p) && !soleSuper(p); }
   function mayManage(p) { return D.viewerCan("managePeople") && !D.hasMoreThanViewer(p); }
@@ -138,7 +147,7 @@
     var notes = [];
     function hq(t, txt) { return '<button class="help-q" data-help="' + FB.esc(txt) + '" data-help-title="' + t + '" aria-label="Por qué">?</button>'; }
     if (more) notes.push('<div class="notice info">' + FB.icon("shield-check", "icon") + '<span class="grow">Tiene permisos que vos no tenés</span>' + hq("Permisos", "No le cambiás el nombre, el correo ni las sesiones.") + "</div>");
-    if (soleSuper(p) && !more) notes.push('<div class="notice info">' + FB.icon("shield-check", "icon") + '<span class="grow">Único Superadministrador</span>' + hq("El único Superadministrador", "No se le cortan las sesiones ni se da de baja. Primero dale el rol a otra persona.") + "</div>");
+    if (soleSuper(p) && !more && soleWhy()) notes.push('<div class="notice info">' + FB.icon("shield-check", "icon") + '<span class="grow">Único Superadministrador: no se corta ni se da de baja</span>' + hq("El único Superadministrador", soleWhy() + ". Para cortarle las sesiones, quitarle el celular o darlo de baja, primero dale el rol a otra persona.") + "</div>");
     if (off) notes.push('<div class="notice">' + FB.icon("user-x", "icon") + '<span class="grow">De baja desde el ' + p.offSince + "</span>" + hq("De baja", "Conserva sus roles; sus celulares con huella, no.") + "</div>");
     if (never && !off) notes.push('<div class="notice urgent">' + FB.icon("clock", "icon") + '<span class="grow">Todavía no entró · avisale vos</span>' + hq("Todavía no entró", "No le llega ningún correo. Mientras tanto se le puede cambiar el correo o borrarla.") + "</div>");
     var roles = p.roles.map(function (r) { var R = D.role(r); return '<div class="item role-line"><span class="tile sm">' + FB.icon(R.icon, "icon-s") + '</span><div class="main"><div class="t-row">' + R.name + "</div>" + (R.short || R.desc ? D.descFold(R, "t-detail") : "") + "</div></div>"; }).join("");

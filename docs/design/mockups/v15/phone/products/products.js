@@ -211,7 +211,7 @@
     // La foto
     var src = D.photoSrc(p);
     html += '<button class="fc-photo' + (src ? "" : " is-empty") + '" data-act="viewer" aria-label="' + (src ? "Ver la foto grande" : "Sin foto") + '">' + (src ? '<img src="' + src + '" alt="">' : FB.icon("image-off", "icon-xl") + "<span>Sin foto</span>") + "</button>";
-    if (canData && p.kind !== "service") html += '<div class="fc-photo-acts"><button class="btn sm btn-plain" data-act="cam" data-net>' + FB.icon("camera", "icon-s") + (src ? "Otra foto" : "Sacar la foto") + '</button><button class="btn sm btn-plain" data-act="gallery" data-net>' + FB.icon("images", "icon-s") + "Galería</button></div><div data-upload></div>";
+    if (canData && p.kind !== "service") html += '<div class="fc-photo-acts"><button class="btn sm btn-plain" data-act="cam" data-net>' + FB.icon("camera", "icon-s") + (src ? "Sacar otra foto" : "Sacar la foto") + '</button><button class="btn sm btn-plain" data-act="gallery" data-net>' + FB.icon("images", "icon-s") + "Elegir de la galería</button></div><div data-upload></div>";
     // El nombre
     html += '<div><h1 class="fc-name">' + FB.esc(p.desc) + '</h1><div class="quieter" style="margin-top:2px">' + FB.esc(p.brand) + " · " + p.code + "</div>" + (marks(p) ? '<div class="pills" style="margin-top:8px">' + marks(p) + "</div>" : "") + "</div>";
     if (p.discontinued) html += '<div class="notice">' + FB.icon("archive", "icon") + '<div class="grow"><b>Dado de baja</b>' + (costs ? '<div class="t-detail">' + (p.discontinued.gone ? "Su proveedor se dio de baja." : "Desde la lista del " + p.discontinued.since + ".") + " " + (p.stock > 0 ? "Se vende hasta que se termine." : "No aparece al buscar.") + "</div>" : "") + "</div></div>";
@@ -384,7 +384,9 @@
     setTimeout(function () {
       var up = $("[data-upload]", ficha.page.el); if (!up) return;
       $$(".fc-photo-acts .btn", ficha.page.el).forEach(function (b) { b.disabled = true; });
-      if (q0.get("photo") === "heic") { up.innerHTML = '<div class="notice error fade-in">' + FB.icon("circle-alert", "icon") + '<div class="grow">Ese formato no se puede usar: sacala con la cámara.</div></div>'; FB.decorate(up); $$(".fc-photo-acts .btn", ficha.page.el).forEach(function (b) { b.disabled = false; }); return; }
+      // 07 · R8.4: la foto que no se acepta no cambia nada y lo dice
+      var bad = { heic: "Ese formato no se puede usar: sacala con la cámara", unreadable: "No se pudo leer la foto", nospace: "No hay lugar para más fotos: avisale al administrador", many: "Muchos pedidos seguidos: esperá un momento." }[q0.get("photo")];
+      if (bad) { up.innerHTML = '<div class="notice error fade-in">' + FB.icon("circle-alert", "icon") + '<div class="grow">' + bad + '</div></div>'; FB.decorate(up); $$(".fc-photo-acts .btn", ficha.page.el).forEach(function (b) { b.disabled = false; }); return; }
       up.innerHTML = '<div class="fade-in"><div class="row-flex" style="justify-content:space-between;margin-bottom:6px"><b>Subiendo la foto…</b><span class="num t-detail" data-pc>0 %</span></div><div class="meter"><b data-mt style="transform:scaleX(0)"></b></div></div>';
       var n = 0, t = setInterval(function () {
         n += 25; $("[data-pc]", up).textContent = n + " %"; $("[data-mt]", up).style.transform = "scaleX(" + n / 100 + ")";
@@ -562,7 +564,7 @@
     FB.addState({ id: "catalog", label: "El catálogo", value: S.catalog, options: [["full", "Con productos"], ["empty", "Vacío: todavía no hay listas"]], onChange: function (v) { FB.reloadWith("catalog", v); } });
     FB.addState({ id: "open", label: "Abrir la ficha de", value: q0.get("p") || "hammer", options: [["none", "Ninguno: la lista"], ["hammer", "Martillo · dos proveedores"], ["teflon", "Cinta de teflón · sin precio"], ["holesaw", "Sierra copa · dado de baja"], ["kit", "Kit canilla · combo"], ["key", "Copia de llave · servicio"]], onChange: function (v) { FB.reloadWith("p", v); } });
     if (FB.ext.installed("duplicates-history") && FB.ext.installed("ai")) FB.addState({ id: "ia", label: "Buscar con una foto (IA)", value: S.ai, options: [["on", "Prendida"], ["off", "Apagada en Administración"]], onChange: function (v) { FB.reloadWith("ia", v); } });
-    FB.addState({ id: "photo", label: "La foto", value: q0.get("photo") || "", options: [["", "Sale bien"], ["heic", "Formato que no sirve"], ["unknown", "Claude no la reconoce"]], onChange: function (v) { FB.reloadWith("photo", v); } });
+    FB.addState({ id: "photo", label: "La foto", value: q0.get("photo") || "", options: [["", "Sale bien"], ["heic", "Formato que no sirve (HEIC)"], ["unreadable", "No se puede leer"], ["nospace", "No hay lugar en el servidor"], ["many", "Muchos pedidos seguidos"], ["unknown", "Claude no la reconoce (al buscar)"]], onChange: function (v) { FB.reloadWith("photo", v); } });
     FB.addState({ id: "save", label: "Al guardar un cambio", value: S.race ? "race" : S.applying ? "applying" : S.fail ? "fail" : "", options: [["", "Se guarda"], ["race", "Otra persona lo cambia (Martillo, a los 2,5 s)"], ["applying", "Se está aplicando una lista"], ["fail", "Falla una vez"]], onChange: function (v) {
       var u = new URL(location.href); ["race", "applying", "fail"].forEach(function (k) { u.searchParams.delete(k); }); if (v) u.searchParams.set(v, "1"); location.href = u.toString(); } });
     // 1.5: de entrada, un producto buscado y su ficha abierta (la tarea de la pantalla); «Ninguno» en Estados

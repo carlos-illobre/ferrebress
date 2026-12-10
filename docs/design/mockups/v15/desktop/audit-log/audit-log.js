@@ -10,6 +10,7 @@
 
   var S = {
     by: "", to: "", period: "today", from: "", until: "", type: "", only: "",   // only: "rejected" | "removed"
+    ai: false,   // 05 · R7.4: solo lo que hicieron las IA conectadas
     page: 1, selected: null, auto: true, fresh: 0, all: mode === "empty" ? [] : A.all.slice()
   };
   if (mode === "nomatch") { S.by = "sofia"; S.period = "today"; }
@@ -36,6 +37,7 @@
     if (!inPeriod(a)) return false;
     if (S.by && a.by !== S.by) return false;
     if (S.to && a.to !== S.to) return false;
+    if (S.ai && !a.ai) return false;
     if (S.only === "rejected" && !isRejected(a)) return false;
     if (S.only === "removed" && !isRemoved(a)) return false;
     if (!S.only && S.type) {
@@ -46,7 +48,7 @@
   }
   function sorted(list) { return list.slice().sort(function (x, y) { return (y.off - x.off) || (y.t - x.t) || (y.id > x.id ? 1 : -1); }); }
   function filtered() { return sorted(S.all.filter(matches)); }
-  function anyFilter() { return !!(S.by || S.to || S.type || S.only || S.period !== "today"); }
+  function anyFilter() { return !!(S.by || S.to || S.type || S.only || S.ai || S.period !== "today"); }
 
   /* ---------- Pintar ---------- */
   function when(a) {
@@ -54,6 +56,8 @@
     var d = A.dayInfo(a.off);
     return '<span class="num">' + a.hm + '</span><span class="t-detail">' + (a.off === -1 ? "Ayer" : d.d + "/" + d.m) + "</span>";
   }
+  // 05 · R7.3: lo que hizo una IA conectada, de la persona, marcado «vía IA» con el nombre de la IA
+  function viaAi(a) { return a.ai ? ' <span class="pill pine via-ai" title="Lo hizo ' + esc(a.ai) + ', conectada por esta persona">' + FB.icon("sparkles", "icon-s") + "vía IA · " + esc(a.ai) + "</span>" : ""; }
   function devIcon(a) { return FB.icon(a.dev.kind === "Celular" ? "smartphone" : "monitor", "icon-s"); }
   function rowHtml(a, isNew) {
     var t = A.TYPES[a.type];
@@ -61,7 +65,7 @@
     return '<tr data-row data-id="' + a.id + '" class="' + (a.tone ? "tone-" + a.tone : "") + (isNew ? " is-new" : "") + (S.selected === a.id ? " is-open" : "") + '">' +
       '<td class="min"><span class="type-ico ' + (a.tone || "") + '" title="' + esc(t.name) + '">' + FB.icon(t.icon, "icon-s") + "</span></td>" +
       '<td class="min">' + when(a) + "</td>" +
-      '<td class="min"><span class="t-row">' + nameOf(a.by, a.byWas) + "</span></td>" +
+      '<td class="min"><span class="t-row">' + nameOf(a.by, a.byWas) + "</span>" + (a.ai ? '<span class="t-detail" style="display:block">' + viaAi(a) + "</span>" : "") + "</td>" +
       '<td><span class="what ellipsis" style="font-weight:600">' + esc(a.text) + "</span>" +
       (to ? '<span class="t-detail ellipsis">' + to + "</span>" : "") + "</td>" +
       '<td class="min" title="' + a.dev.kind + '" style="color:var(--text-2)">' + devIcon(a) +
@@ -105,7 +109,7 @@
     if (!a) { pane.innerHTML = '<div class="empty" style="height:100%"><div class="badge">' + FB.icon("mouse-pointer-click", "icon-l") + '</div><p>Elegí una acción</p></div>'; return; }
     var t = A.TYPES[a.type], d = A.dayInfo(a.off);
     var facts = '<dt>Cuándo</dt><dd>' + (a.off === 0 ? "Hoy" : a.off === -1 ? "Ayer" : d.long.replace(/^./, function (c) { return c.toUpperCase(); })) + ", " + a.hm + "</dd>" +
-      "<dt>Quién</dt><dd>" + nameOf(a.by, a.byWas) + (A.PEOPLE[a.by] && A.PEOPLE[a.by].off ? ' <span class="pill">Dada de baja</span>' : "") + "</dd>" +
+      "<dt>Quién</dt><dd>" + nameOf(a.by, a.byWas) + (A.PEOPLE[a.by] && A.PEOPLE[a.by].off ? ' <span class="pill">Dada de baja</span>' : "") + viaAi(a) + "</dd>" +
       (a.to ? "<dt>A quién</dt><dd>" + nameOf(a.to, a.toWas) + "</dd>" : "") +
       (a.obj ? "<dt>A qué</dt><dd>" + esc(a.obj) + "</dd>" : "") +
       (a.email ? "<dt>Correo que usó</dt><dd>" + esc(a.email) + "</dd>" : "") +
@@ -160,6 +164,7 @@
     if (S.to) chips.push(["to", "Hecho a: " + opt("#f-to", S.to)]);
     if (S.only) chips.push(["only", S.only === "rejected" ? "Solo los rechazos" : "Solo lo que borró o sacó"]);
     else if (S.type) chips.push(["type", "Tipo: " + opt("#f-type", S.type)]);
+    var ai = $(".f-ai"); if (ai) { ai.classList.toggle("is-on", S.ai); ai.setAttribute("aria-pressed", S.ai ? "true" : "false"); }
     $(".filter-reset").hidden = !anyFilter();
     $("#f-by").value = S.by; $("#f-to").value = S.to; $("#f-type").value = S.only ? "" : S.type;
     $$(".period button").forEach(function (b) { b.classList.toggle("is-selected", b.dataset.p === S.period); });
@@ -206,7 +211,7 @@
 
   /* ---------- Acciones ---------- */
   function changed() { S.page = 1; S.fresh = 0; $(".new-banner").classList.remove("is-in"); renderList(); }
-  function clearFilters() { S.by = S.to = S.type = S.only = ""; S.period = "today"; changed(); }
+  function clearFilters() { S.by = S.to = S.type = S.only = ""; S.ai = false; S.period = "today"; changed(); }
   function select(id, fromMouse) {
     S.selected = id;
     $$(".log-body tr").forEach(function (r) { r.classList.toggle("is-open", r.dataset.id === id); });
@@ -245,6 +250,7 @@
         '<div class="field"><span class="label" style="font-size:13px">Fecha</span><div class="segmented period" role="radiogroup" data-key="F"><button data-p="today">Hoy</button><button data-p="yesterday">Ayer</button><button data-p="week">Esta semana</button><button data-p="month">Este mes</button><button data-p="custom">' + FB.icon("calendar", "icon-s") + "Elegir</button></div></div>" +
         '<div class="custom-dates" hidden style="display:flex;gap:8px"><div class="field"><label for="f-from">Desde</label><select id="f-from" class="select" style="min-width:140px">' + days + '</select></div><div class="field"><label for="f-until">Hasta</label><select id="f-until" class="select" style="min-width:140px">' + days + "</select></div></div>" +
         '<div class="field"><label for="f-type">Tipo</label><select id="f-type" class="select" data-key="T" style="min-width:190px"><option value="">Todos los tipos</option>' + groups + "</select></div>" +
+        (FB.ext.installed("connect-ai") ? '<div class="field"><span class="label" style="font-size:13px">&nbsp;</span><button class="btn sm f-ai" data-act="ai" data-key="I" aria-pressed="false">' + FB.icon("sparkles", "icon-s") + "Vía IA</button></div>" : "") +
         '<button class="btn btn-plain sm filter-reset" data-act="clear" data-key="X" hidden>' + FB.icon("x", "icon-s") + "Sacar los filtros</button>" +
       "</div>" +
       '<div class="split"><div class="list-col"><div class="table-wrap log-wrap"></div>' +
@@ -275,6 +281,7 @@
     $('[data-act="rejected"]').addEventListener("click", function () { S.only = S.only === "rejected" ? "" : "rejected"; if (S.only) S.type = ""; changed(); });
     $('[data-act="removed"]').addEventListener("click", function () { S.only = S.only === "removed" ? "" : "removed"; if (S.only) S.type = ""; changed(); });
     $('[data-act="fresh"]').addEventListener("click", showFresh);
+    var fai = $('[data-act="ai"]'); if (fai) fai.addEventListener("click", function () { S.ai = !S.ai; changed(); });
     $(".log-wrap").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-id]"); if (tr) select(tr.dataset.id, true); });
     $(".log-wrap").addEventListener("scroll", function () { if (atTop() && S.fresh) { /* sigue el aviso: lo toca quien quiera */ } }, { passive: true });
     var strip = $(".strip");

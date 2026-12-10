@@ -9,8 +9,8 @@ oscuro); las reglas son las mismas.
 kit. Las 64 carpetas con página de `desktop/` y las 63 de `phone/` (todas las de la computadora menos
 `keyboard-shortcuts`, que es solo de la computadora) están hechas y se abrieron todas en claro y en oscuro sin
 errores en la consola. Aparte: `soon/` («Próximamente», en los dos) no es una pantalla de `v1/screens.md` sino la
-página que toma cualquier id que todavía no está en `ready.js`, así que tiene sus capturas pero no va en
-`index.json`; `send-invoice/` es solo el módulo `FB.openSendInvoice` (sin página ni capturas propias: se ve en
+página que toma cualquier id que todavía no está en `ready.js`, y tiene sus capturas; en `index.json` va como
+`v15-soon`; `send-invoice/` es solo el módulo `FB.openSendInvoice` (sin página ni capturas propias: se ve en
 `sale` y en `today-sales`). Las capturas de los estados que no se ven al abrir una pantalla están en `shots/`.
 «Fuera de la etapa 2» y «No» se copian de la versión 1.
 
@@ -36,8 +36,8 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `manual` | El manual: el marco de referencia, sin contenido (dispositivo, índice, buscador, paso a paso, todos los pasos, sus estados) | Tabla, «El manual» | `desktop/manual/` y `phone/manual/`, sin marco; Más → Manual y «Ver el manual» de la entrada siguen con «Pronto» hasta conectarlos | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `waiting` | La espera | Tabla, «La espera» | Kit (`FB.busy`) | Hecha (kit) | Sí · hecha (kit) |
 | `something-wrong` | Algo salió mal | Tabla, «Algo salió mal» | Kit | Hecha (kit) | Sí · hecha (kit) |
-| `shortcuts` | Las teclas a la vista | Tabla, «Las teclas a la vista» | Kit | Hecha (kit) | No: en el celular no hay teclas (00 · R2) |
-| `keyboard-mark` | La marca del teclado | Tabla, «La marca del teclado» | Kit | Hecha (kit) | No: en el celular no hay marca (00 · R2) |
+| `shortcuts` | Las teclas a la vista | Zócalo 13 · pantalla 3 | Kit | Hecha (kit) | No: en el celular no hay teclas (00 · R2) |
+| `keyboard-mark` | La marca del teclado | Zócalo 13 · pantalla 4 | Kit | Hecha (kit) | No: en el celular no hay marca (00 · R2) |
 
 ## 02 · Personas
 
@@ -45,7 +45,7 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 |---|---|---|---|---|---|
 | `users` | Más → Usuarios → Usuarios | Fila 1 | `desktop/users/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `roles` | Más → Usuarios → Roles | Fila 2 | `desktop/roles/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
-| `person-roles` | Los roles de una persona | Fila 3 | Diálogo en `users` (`Alt L`) | Hecha (vive en `users`) | Sí · hecha (vive en `users`) |
+| `person-roles` | Los roles de una persona | Fila 3 | Diálogo en `users` (`Alt L`, con la extensión «Atajos de teclado») | Hecha (vive en `users`) | Sí · hecha (vive en `users`) |
 | `no-permission` | Sin permiso | Fila 4 | Kit (`FB.noPermission`, `data-perm`) | Hecha (kit) | Sí · hecha (kit) |
 
 ## 03 · Celular y computadora
@@ -56,12 +56,12 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `barcode-reader` | El lector de códigos | 2 | Kit (`FB.scanner`) | Hecha (kit) | Sí · hecha (kit) |
 | `photo-request` | La foto para la computadora (lo que se ve en la computadora) | 3 | Diálogo en la ficha del producto (`products`) | Hecha (vive en una pantalla hecha) | Sí · hecha (vive en una pantalla hecha) |
 
-## 04 · Configuración del dispositivo
+## Zócalo 04 · Configuración del dispositivo
 
 | Id | Pantalla | Sección | Dónde vive | Estado | Celular |
 |---|---|---|---|---|---|
 | `device-settings` | Más → Configuración | Fila 1 | `desktop/device-settings/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
-| `my-devices` | Lo mío, en Configuración | Fila 3 | Dentro de `device-settings` | Hecha (vive en `device-settings`) | Sí · hecha (vive en `device-settings`) |
+| `my-devices` | Lo tuyo, en Configuración | Fila 3 | Dentro de `device-settings` | Hecha (vive en `device-settings`) | Sí · hecha (vive en `device-settings`) |
 | `install-prompt` | El aviso para instalar | Fila 2 | Solo celular: no va en la computadora | — | Sí, solo en el celular · hecha, en `phone/device-settings/` (`?prompt=install`) |
 
 ## 05 · Quién hizo qué
@@ -77,8 +77,8 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 |---|---|---|---|---|---|
 | `administration` | Más → Administración | Fila 1 | `desktop/administration/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `anomalies` | Administración → Anomalías (con «Hecho sin conexión», 15 · 10) | Fila 2 | `desktop/anomalies/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
-| `list-files` | Administración → Archivos de listas | Fila 3 | `desktop/list-files/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
-| `ai-settings` | Administración → IA | Fila 4 | `desktop/ai-settings/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
+| `list-files` | Administración → Archivos de listas | 06 · 3 | `desktop/list-files/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
+| `ai-settings` | Administración → IA | Zócalo 10 · 1 | `desktop/ai-settings/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `readers` | Administración → Lectores (08 · 5) | 08 · 5 | `desktop/readers/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 
 ## 07 · Catálogo
@@ -141,7 +141,7 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `suppliers-debt` | Negocio → Proveedores | 7 | `desktop/suppliers-debt/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `supplier-account` | El proveedor: deuda, facturas y pagos | 8 | `desktop/supplier-account/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 
-## 12 · Mejoras y errores
+## Zócalo 09 · Mejoras y errores
 
 | Id | Pantalla | Sección | Dónde vive | Estado | Celular |
 |---|---|---|---|---|---|
@@ -169,7 +169,7 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | Id | Pantalla | Sección | Dónde vive | Estado | Celular |
 |---|---|---|---|---|---|
 | `cash-register` | Caja → Caja: la caja abierta | 1 | `desktop/cash-register/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
-| `cash-movement` | Retiro, gasto e ingreso | 2 | Diálogo en `cash-register` (`Alt R`, `Alt G`, `Alt I`) | Hecha (vive en `cash-register`) | Sí · hecha (vive en `cash-register`) |
+| `cash-movement` | Retiro, gasto e ingreso | 2 | Diálogo en `cash-register` (`Alt R`, `Alt G`, `Alt I`, con la extensión «Atajos de teclado») | Hecha (vive en `cash-register`) | Sí · hecha (vive en `cash-register`) |
 | `close-register` | Cerrar la caja | 3 | `desktop/close-register/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `register-closings` | Caja → Cierres | 4 | `desktop/register-closings/` | Hecha (carpeta propia) | Sí · hecha (carpeta propia) |
 | `register-closing` | El cierre | 5 | Hoja en `register-closings` | Hecha (vive en `register-closings`) | Sí · hecha (vive en `register-closings`) |
@@ -186,7 +186,7 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | Id | Pantalla | Sección | Dónde vive | Estado | Celular |
 |---|---|---|---|---|---|
 | `offline-sign-in` | La entrada del celular sin conexión | Fila 1 | Es la entrada del celular (01) | — | Sí · hecha, en `phone/sign-in/` (estados «Sin conexión, con la huella» y «No se pudo confirmar») |
-| `offline-settings` | «Trabajar sin conexión» en Configuración | Filas 2 y 3 | Dentro de `device-settings` (`Alt T`) | Hecha (vive en `device-settings`) | Sí · hecha (vive en `device-settings`) |
+| `offline-settings` | «Trabajar sin conexión» en Configuración | Filas 2 y 3 | Dentro de `device-settings` (`Alt T`, con la extensión «Atajos de teclado») | Hecha (vive en `device-settings`) | Sí · hecha (vive en `device-settings`) |
 | `pending` | La luz y lo que está por enviar | Fila 4 | Kit (ver 00) | Hecha (kit) | Sí · hecha (kit) |
 | `catalog-copy` | La copia en las pantallas que la usan | Fila 5 | En cada pantalla que la usa (`sale`, `products`, `stock`…) | Hecha (vive en una pantalla hecha) | Sí · hecha (vive en una pantalla hecha) |
 | `offline-marks` | «Sin mandar» y «En revisión» en las listas | Fila 6 | Pastillas del kit, en cada lista (`today-sales`, `customers`, `cash-register`, `receive`, `purchase`, `tickets`…) | Hecha (vive en cada lista) | Sí · hecha (vive en cada lista) |

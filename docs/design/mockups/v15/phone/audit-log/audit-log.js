@@ -9,10 +9,10 @@
   var PAGE = 10, KEY = "fb-ph-audit-log";
   var q0 = new URLSearchParams(location.search);
   var mode = q0.get("log") || "normal";
-  var S = { by: "", to: "", period: "today", from: "-6", until: "0", type: "", only: "", page: 1, auto: false, fresh: 0, all: mode === "empty" ? [] : A.all.slice() };
+  var S = { by: "", to: "", period: "today", from: "-6", until: "0", type: "", only: "", ai: false, page: 1, auto: false, fresh: 0, all: mode === "empty" ? [] : A.all.slice() };
   if (mode === "nomatch") { S.by = "sofia"; }
   // Volver de la cinta: la lista como estaba (E42)
-  try { var saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (saved && !q0.get("log")) { ["by", "to", "period", "from", "until", "type", "only", "page"].forEach(function (k) { S[k] = saved[k]; }); } sessionStorage.removeItem(KEY); } catch (e) { /* nada */ }
+  try { var saved = JSON.parse(sessionStorage.getItem(KEY) || "null"); if (saved && !q0.get("log")) { ["by", "to", "period", "from", "until", "type", "only", "ai", "page"].forEach(function (k) { S[k] = saved[k]; }); } sessionStorage.removeItem(KEY); } catch (e) { /* nada */ }
 
   /* ---------------- El marcado ---------------- */
   var tpl = document.createElement("template"); tpl.id = "header-actions";
@@ -48,6 +48,7 @@
     if (!inPeriod(a)) return false;
     if (S.by && a.by !== S.by) return false;
     if (S.to && a.to !== S.to) return false;
+    if (S.ai && !a.ai) return false;   // 05 · R7.4
     if (S.only === "rejected" && !isRejected(a)) return false;
     if (S.only === "removed" && !isRemoved(a)) return false;
     if (!S.only && S.type) {
@@ -57,7 +58,7 @@
     return true;
   }
   function filtered() { return S.all.filter(matches).sort(function (x, y) { return (y.off - x.off) || (y.t - x.t) || (y.id > x.id ? 1 : -1); }); }
-  function anyFilter() { return !!(S.by || S.to || S.type || S.only || S.period !== "today"); }
+  function anyFilter() { return !!(S.by || S.to || S.type || S.only || S.ai || S.period !== "today"); }
   var PERIODS = { today: "Hoy", yesterday: "Ayer", week: "Esta semana", month: "Este mes", custom: "Elegir" };
   function periodLabel() {
     if (S.period !== "custom") return PERIODS[S.period];
@@ -67,13 +68,15 @@
   function personLabel(id) { var p = A.PEOPLE[id]; return p ? p.name + (p.off ? " (de baja)" : p.deleted ? " (borrada)" : "") : id; }
 
   /* ---------------- Pintar ---------------- */
+  // 05 · R7.3: lo que hizo una IA conectada, de la persona, marcado «vía IA» con el nombre de la IA
+  function viaAi(a) { return a.ai ? '<span class="pill sm pine via-ai">' + FB.icon("sparkles", "icon-s") + "vía IA · " + esc(a.ai) + "</span>" : ""; }
   function rowHtml(a, isNew) {
     var t = A.TYPES[a.type], d = A.dayInfo(a.off);
     var to = a.to ? "a " + nameOf(a.to, a.toWas) : "";
     return '<button class="item act ' + (a.tone || "") + (isNew ? " is-new" : "") + '" data-id="' + a.id + '"><span class="type-ico" aria-label="' + esc(t.name) + '">' + FB.icon(t.icon, "icon-s") + "</span>" +
       '<div class="main"><div class="what">' + esc(a.text) + "</div>" +
       '<div class="meta"><span class="hm num">' + FB.time(a.hm) + "</span>" + (a.off ? "<span>" + (a.off === -1 ? "ayer" : d.d + "/" + d.m) + "</span>" : "") + "<span>· " + nameOf(a.by, a.byWas) + (to ? " " + to : "") + "</span>" +
-      FB.icon(a.dev.kind === "Celular" ? "smartphone" : "monitor", "icon-s") + (a.offline ? '<span class="pill urgent">' + FB.icon("cloud-off", "icon-s") + "</span>" : "") + "</div></div></button>";
+      FB.icon(a.dev.kind === "Celular" ? "smartphone" : "monitor", "icon-s") + viaAi(a) + (a.offline ? '<span class="pill urgent">' + FB.icon("cloud-off", "icon-s") + "</span>" : "") + "</div></div></button>";
   }
   function renderList(opts) {
     opts = opts || {};
@@ -110,6 +113,7 @@
       chip("f-by", !!S.by, S.by ? "Por " + esc(A.PEOPLE[S.by].name.split(" ")[0]) : "Hecho por") +
       chip("f-to", !!S.to, S.to ? "A " + esc(A.PEOPLE[S.to].name.split(" ")[0]) : "Hecho a") +
       chip("f-type", !!(S.type || S.only), esc(typeLabel)) +
+      (FB.ext.installed("connect-ai") ? '<button class="chip' + (S.ai ? " is-selected" : "") + '" data-act="f-ai" aria-pressed="' + S.ai + '">' + FB.icon("sparkles", "icon-s") + " Vía IA</button>" : "") +
       (anyFilter() ? '<button class="chip" data-act="clear">' + FB.icon("filter-x", "icon-s") + " Sacar los filtros</button>" : "");
     FB.decorate($("[data-filters]"));
   }
@@ -119,7 +123,7 @@
     var a = S.all.filter(function (x) { return x.id === id; })[0]; if (!a) return;
     var t = A.TYPES[a.type], d = A.dayInfo(a.off);
     var facts = "<dt>Cuándo</dt><dd>" + (a.off === 0 ? "Hoy" : a.off === -1 ? "Ayer" : d.d + "/" + d.m) + ", " + FB.time(a.hm) + "</dd>" +
-      "<dt>Quién</dt><dd>" + nameOf(a.by, a.byWas) + (A.PEOPLE[a.by] && A.PEOPLE[a.by].off ? " (de baja)" : "") + "</dd>" +
+      "<dt>Quién</dt><dd>" + nameOf(a.by, a.byWas) + (A.PEOPLE[a.by] && A.PEOPLE[a.by].off ? " (de baja)" : "") + (a.ai ? " " + viaAi(a) : "") + "</dd>" +
       (a.to ? "<dt>A quién</dt><dd>" + nameOf(a.to, a.toWas) + "</dd>" : "") +
       (a.obj ? "<dt>A qué</dt><dd>" + esc(a.obj) + "</dd>" : "") +
       (a.email ? "<dt>Correo</dt><dd>" + esc(a.email) + "</dd>" : "") +
@@ -235,7 +239,8 @@
         case "total": S.only = ""; S.type = ""; changed(); break;
         case "rejected": S.only = S.only === "rejected" ? "" : "rejected"; if (S.only) S.type = ""; changed(); break;
         case "removed": S.only = S.only === "removed" ? "" : "removed"; if (S.only) S.type = ""; changed(); break;
-        case "clear": S.by = S.to = S.type = S.only = ""; S.period = "today"; changed(); break;
+        case "f-ai": S.ai = !S.ai; changed(); break;
+        case "clear": S.by = S.to = S.type = S.only = ""; S.ai = false; S.period = "today"; changed(); break;
         case "fresh": S.fresh = 0; $(".new-banner").classList.remove("is-in"); S.page = 1; renderList(); break;
         case "f-date": dateSheet(); break;
         case "f-by": pickSheet("Hecho por", "user-round", peopleItems("Cualquiera"), S.by, function (v) { S.by = v; changed(); }); break;
@@ -244,7 +249,7 @@
         case "tape": {
           // E41: el día del resumen; con varios días, hoy
           var r2 = periodRange(), day = r2[0] === r2[1] ? r2[0] : 0;
-          try { sessionStorage.setItem(KEY, JSON.stringify({ by: S.by, to: S.to, period: S.period, from: S.from, until: S.until, type: S.type, only: S.only, page: S.page })); } catch (x) { /* nada */ }
+          try { sessionStorage.setItem(KEY, JSON.stringify({ by: S.by, to: S.to, period: S.period, from: S.from, until: S.until, type: S.type, only: S.only, ai: S.ai, page: S.page })); } catch (x) { /* nada */ }
           FB.go("audit-tape?day=" + day, "push");
           break;
         }

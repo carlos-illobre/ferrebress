@@ -88,7 +88,7 @@
     else if (p.low) out.push('<span class="pill sm urgent">' + FB.icon("triangle-alert", "icon-s") + "Hay " + FB.qty(p.stock, p.unit) + "</span>");
     if (p.reserved) out.push('<span class="pill sm urgent">' + p.reserved + " apartados</span>");
     if (p.stock === null && !p.kind) out.push('<span class="pill sm outline">sin contar</span>');
-    if (p.discontinued) out.push('<span class="pill sm error">Dado de baja</span>');
+    if (p.discontinued) out.push('<span class="pill sm urgent">Dado de baja: último precio</span>');   // 10 · R2.6
     if (p.noPrice && l.manual == null) out.push('<span class="pill sm error">Sin precio</span>');
     if (l.manual != null) out.push('<span class="pill sm action">A mano</span>');
     if (l.was) out.push('<span class="pill sm urgent">Era ' + FB.money(l.was) + "</span>");
@@ -156,8 +156,9 @@
       box.innerHTML = '<div class="sl-client-row"><button class="sl-client" data-act="client">' + FB.icon("user-plus", "icon") + '<span style="flex:1">Elegir un cliente</span></button><button class="help-q" data-help="Es opcional. Hace falta para la cuenta corriente, para su descuento o para una factura A." data-help-title="El cliente" aria-label="Para qué el cliente">?</button></div>';
     } else {
       var pills = [];
-      if (c.debt) pills.push('<span class="pill sm ' + (c.late ? "error" : "urgent") + '">Debe ' + FB.money(c.debt) + "</span>");
-      if (c.late) pills.push('<span class="pill sm error">Cuenta atrasada · ' + c.late + " días</span>");
+      // 13 · R5.6: atrasado, una sola marca con la deuda y lo más viejo
+      if (c.debt && c.late) pills.push('<span class="pill sm error" style="white-space:normal;text-align:left">Atrasado: debe ' + FB.money(c.debt) + ", lo más viejo es de hace " + c.late + " días</span>");
+      else if (c.debt) pills.push('<span class="pill sm urgent">Debe ' + FB.money(c.debt) + "</span>");
       if (c.credit) pills.push('<span class="pill sm success">A favor ' + FB.money(c.credit) + "</span>");
       if (c.discount) pills.push('<span class="pill sm action">' + c.discount + " % de descuento</span>");
       if (c.id === "gb") pills.push('<span class="pill sm pine">Tiene un pedido</span>');
@@ -336,24 +337,38 @@
   /* ---------------- El cliente (R4) ---------------- */
   function pickClient() {
     var s = FB.sheet({ title: "Elegir un cliente", icon: "user-round", size: "tall", body: '<label class="search" for="pc-q">' + FB.icon("search", "icon") + '<input id="pc-q" placeholder="Nombre, teléfono o CUIT" autocomplete="off"></label><div class="list" style="margin-top:12px" data-l></div>',
-      foot: '<button class="btn" data-a="new">' + FB.icon("user-plus", "icon-s") + "Dar de alta rápido</button>" });
+      foot: '<button class="btn" data-a="new">' + FB.icon("user-plus", "icon-s") + "Cliente nuevo</button>" });
     function draw(t) {
       var list = D.CLIENTS.filter(function (c) { return !t || D.norm(c.name + c.phone).indexOf(D.norm(t)) >= 0; });
       $("[data-l]", s.el).innerHTML = list.length ? list.map(function (c) { return '<button class="item" data-c="' + c.id + '"><span class="avatar pine">' + c.name.split(" ").map(function (w) { return w[0]; }).slice(0, 2).join("") + '</span><span class="main"><span class="t-row">' + FB.esc(c.name) + '</span><span class="t-detail">' + c.phone + (c.note ? " · " + c.note : "") + "</span></span>" + (c.debt ? '<span class="pill sm ' + (c.late ? "error" : "urgent") + '">Debe ' + FB.money(c.debt) + "</span>" : "") + "</button>"; }).join("") : '<div class="empty"><p>Nadie con «' + FB.esc(t) + '». Dalo de alta abajo.</p></div>';
-      $$("[data-c]", s.el).forEach(function (b) { b.addEventListener("click", function () { S.client = D.CLIENTS.filter(function (c) { return c.id === b.dataset.c; })[0]; s.close("ok"); renderAll(); if (S.client.late) FB.toast("Cuenta atrasada: debe desde hace " + S.client.late + " días", { icon: "triangle-alert" }); }); });
+      $$("[data-c]", s.el).forEach(function (b) { b.addEventListener("click", function () { S.client = D.CLIENTS.filter(function (c) { return c.id === b.dataset.c; })[0]; s.close("ok"); renderAll(); if (S.client.late) FB.toast("Atrasado: debe " + FB.money(S.client.debt) + ", lo más viejo es de hace " + S.client.late + " días", { icon: "triangle-alert" }); }); });
     }
     $("#pc-q", s.el).addEventListener("input", function () { draw(this.value); });
     $('[data-a="new"]', s.el).addEventListener("click", function () { s.close("pick"); setTimeout(newClient, 200); });
     draw("");
   }
   function newClient() {
-    var s = FB.sheet({ title: "Alta rápida", subtitle: "Después se completa en Clientes", icon: "user-plus", body: '<div class="stack-lg"><div class="field"><label for="nc-n">Nombre</label><input id="nc-n" class="input" autocomplete="off" placeholder="Por ejemplo: Hugo Medina"><div class="error-text" hidden></div></div><div class="field"><label for="nc-t">Teléfono</label><input id="nc-t" class="input" inputmode="tel" placeholder="11 5555-0000"></div></div>',
+    var s = FB.sheet({ title: "Cliente nuevo", subtitle: "Después se completa en Clientes", icon: "user-plus", body: '<div class="stack-lg"><div class="field"><label for="nc-n">Nombre</label><input id="nc-n" class="input" autocomplete="off" placeholder="Por ejemplo: Hugo Medina"><div class="error-text" hidden></div></div><div class="field"><label for="nc-t">Teléfono</label><input id="nc-t" class="input" inputmode="tel" placeholder="11 5555-0000"></div><div data-dup></div></div>',
       foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-dark" data-a="ok">Guardar y elegir</button>' });
-    $('[data-a="ok"]', s.el).addEventListener("click", function () {
-      var n = $("#nc-n", s.el).value.trim();
+    // 13 · R3.2 (R2.2): un posible repetido, por nombre o teléfono, sin acentos, mayúsculas ni espacios
+    function key(t) { return D.norm(t).replace(/\s+/g, ""); }
+    var dupShown = false;
+    function save(force) {
+      var n = $("#nc-n", s.el).value.trim(), t = $("#nc-t", s.el).value.trim();
       if (!n) { var e = $(".error-text", s.el); e.innerHTML = FB.icon("circle-alert", "icon-s") + "Falta el nombre."; e.hidden = false; $("#nc-n", s.el).classList.add("is-invalid"); return; }
-      var c = { id: "new", name: n, phone: $("#nc-t", s.el).value.trim() || "sin teléfono" }; D.CLIENTS.push(c); S.client = c; s.close("ok"); renderAll(); FB.toast("Diste de alta a " + FB.esc(n) + " y quedó elegido", { ok: true });
-    });
+      var digits = t.replace(/\D/g, "");
+      var dup = D.CLIENTS.filter(function (c) { return key(c.name) === key(n) || (digits && c.phone.replace(/\D/g, "") === digits); })[0];
+      if (dup && !force && !dupShown) {
+        dupShown = true;
+        $("[data-dup]", s.el).innerHTML = '<div class="notice urgent fade-in">' + FB.icon("users", "icon") + '<div class="grow">Ya hay un cliente con ese ' + (key(dup.name) === key(n) ? "nombre" : "teléfono") + ": <b>" + FB.esc(dup.name) + "</b> · " + dup.phone +
+          '<div class="actions" style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" data-a="use">Usar este</button><button class="btn sm btn-plain" data-a="other">Es otro</button></div></div></div>';
+        $('[data-a="use"]', s.el).addEventListener("click", function () { S.client = dup; s.close("ok"); renderAll(); FB.toast("Elegiste a " + FB.esc(dup.name), { ok: true }); });
+        $('[data-a="other"]', s.el).addEventListener("click", function () { save(true); });
+        return;
+      }
+      var c = { id: "new", name: n, phone: t || "sin teléfono" }; D.CLIENTS.push(c); S.client = c; s.close("ok"); renderAll(); FB.toast("Diste de alta a " + FB.esc(n) + " y quedó elegido", { ok: true });
+    }
+    $('[data-a="ok"]', s.el).addEventListener("click", function () { save(false); });
   }
   function collectAccount() {
     var c = S.client;

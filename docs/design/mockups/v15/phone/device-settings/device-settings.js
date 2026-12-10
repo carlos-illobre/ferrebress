@@ -104,9 +104,9 @@
       '<div class="segmented" role="radiogroup" aria-label="Formato de la hora"><button role="radio" class="' + (P.hour === "24" ? "is-selected" : "") + '" aria-checked="' + (P.hour === "24") + '" data-act="hour" data-v="24">24 horas <span class="ex">14:30</span></button><button role="radio" class="' + (P.hour === "12" ? "is-selected" : "") + '" aria-checked="' + (P.hour === "12") + '" data-act="hour" data-v="12">a. m./p. m. <span class="ex">2:30 p. m.</span></button></div>'));
     }
     // Instalar (R4)
-    if (install === "can") rows.push(prefRow("install", "app-window", "Instalar", "Abrila desde un ícono, como otra aplicación.", '<button class="btn sm" data-act="install">' + FB.icon("download", "icon-s") + "Instalar</button>"));
-    if (install === "iphone") rows.push(prefRow("install", "app-window", "Instalar", "!Compartir → Agregar a inicio"));
-    if (install === "installed") rows.push(prefRow("install", "app-window", "Instalar", "Ya está instalada: abrila desde su ícono.", '<span class="pill success">' + FB.icon("circle-check", "icon-s") + "Instalada</span>"));
+    if (install === "can") rows.push(prefRow("install", "app-window", "Instalar en este dispositivo", "Abrila desde un ícono, como otra aplicación.", '<button class="btn sm" data-act="install">' + FB.icon("download", "icon-s") + "Instalar</button>"));
+    if (install === "iphone") rows.push(prefRow("install", "app-window", "Instalar en este dispositivo", "!Tocá Compartir y después Agregar a inicio"));   // 04 · R4.3
+    if (install === "installed") rows.push(prefRow("install", "app-window", "Instalar en este dispositivo", "!Ya está instalada: abrila desde su ícono", '<span class="pill success">' + FB.icon("circle-check", "icon-s") + "Instalada</span>"));
     // La huella de este celular (R6.1, R6.3)
     rows.push(printRow(off));
     // Trabajar sin conexión (R5; 15 · R5, R6, R10.6): sin el permiso, no aparece

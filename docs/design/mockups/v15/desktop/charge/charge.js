@@ -255,7 +255,7 @@
         var left = client.limit - (client.debt || 0), over = acc.amount - left;
         var parts = ["Debe " + FB.money(client.debt || 0) + " · límite " + FB.money(client.limit)];
         var tone = "info";
-        if (client.late) { parts.push("Cuenta atrasada: debe desde hace " + client.late + " días"); tone = "urgent"; }
+        if (client.late) { parts[0] = "Atrasado: debe " + FB.money(client.debt || 0) + ", lo más viejo es de hace " + client.late + " días · límite " + FB.money(client.limit); tone = "urgent"; }   // 13 · R5.6
         if (over > 0) { parts.push(FB.can("salesOverLimit") ? "Con esto se pasa " + FB.money(over) + " del límite. Se cobra igual y queda anotado." : "Le quedan " + FB.money(left) + " hasta el límite: lo demás, con otro medio."); tone = "urgent"; }
         cc.innerHTML = '<div class="notice ' + tone + '" style="margin-top:10px">' + FB.icon("notebook-pen", "icon") + '<span class="grow">' + parts.join(". ") + "</span></div>";
       } else cc.innerHTML = "";
