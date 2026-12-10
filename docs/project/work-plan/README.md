@@ -81,6 +81,13 @@ otra entrega.
 Dos paquetes que toman el mismo código común nunca van a la vez: uno depende del otro, y el paquete
 dice cuál va primero y por qué. Lo comprueba el script del plan con el «Código común» de cada paquete.
 
+**Los índices y los kits de prueba también son código común,** aunque ningún paquete los nombre: el
+`index.ts` y el `model.ts` de cada módulo, los kits de prueba (`*-kit.ts`, `*-kit.tsx`) y
+`src/server/testing/` y `src/app/testing/`. Dos paquetes de la misma ola que necesitan tocar uno se lo
+reparten así: cada uno solo **suma** sus líneas (una exportación, una ruta de prueba, un dato del kit),
+sin mover ni cambiar las que ya están, y lo dice en su informe. Si tiene que cambiar algo que ya
+estaba, para y se lo dice a quien coordina, que se lo da a uno solo de los dos y hace esperar al otro.
+
 ### La ruta crítica
 
 La cadena de paquetes más larga de punta a punta tiene **47 pasos** (cada paso es un paquete que
