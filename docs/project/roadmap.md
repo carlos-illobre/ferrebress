@@ -288,7 +288,7 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
 - [ ] T168 [carlos] Juntar unas 20 fotos de remitos y facturas de proveedores de la ferretería, para
   elegir el modelo de la IA que lee los comprobantes ([purchases.md](../technical/modules/purchases.md)).
   Antes de la entrega de la IA y la foto de la factura de compra (después de E9).
-- [ ] T169 [agente] El plan de trabajo de la construcción (etapa 3e): cada entrega en paquetes, con
+- [x] T169 [agente] El plan de trabajo de la construcción (etapa 3e): cada entrega en paquetes, con
   sus dependencias, olas, hitos y el índice de lo que lee cada paquete
   ([plan de trabajo](work-plan/README.md)). Depende de T165.
 - [ ] T170 [carlos] Aprobar el plan de trabajo. Depende de T169.
