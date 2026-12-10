@@ -96,6 +96,9 @@ importers:
 
   src/server:
     dependencies:
+      '@ferrebress/keyboard':
+        specifier: workspace:*
+        version: link:../../packages/keyboard
       '@ferrebress/shared':
         specifier: workspace:*
         version: link:../shared

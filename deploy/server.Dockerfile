@@ -11,6 +11,8 @@ RUN --mount=type=secret,id=ca,required=false npm install --global pnpm@10.15.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc ./
 COPY src/shared/package.json src/shared/
 COPY src/server/package.json src/server/
+# Lo que comparte con la aplicación: las teclas reservadas y cómo se escribe una (keyboard-shortcuts, § 3).
+COPY packages/keyboard/package.json packages/keyboard/
 # SheetJS va en el repositorio, con su suma en el lockfile (ADR-021).
 COPY src/server/vendor src/server/vendor
 RUN --mount=type=secret,id=ca,required=false \
@@ -19,6 +21,7 @@ RUN --mount=type=secret,id=ca,required=false \
 FROM node:24-alpine@sha256:06d7adf3e0ef61a13f1d28682726366f97a15aa1888c934d3ecec86c33918b53
 WORKDIR /repo
 COPY --from=dependencies /repo ./
+COPY packages/keyboard packages/keyboard
 COPY src/shared src/shared
 COPY src/server src/server
 ARG VERSION

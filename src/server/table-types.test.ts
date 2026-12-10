@@ -20,6 +20,7 @@ describe('los tipos de las tablas (ADR-018)', () => {
         'anomalies',
         'catalog',
         'device-link',
+        'keyboard-shortcuts',
         'price-lists',
         'sign-in',
         'users',
@@ -44,7 +45,7 @@ describe('los tipos de las tablas (ADR-018)', () => {
 
   it('avisa los que faltan o no coinciden, y escribirlos los pone al día', async () => {
     const root = mkdtempSync(join(tmpdir(), 'ferrebress-table-types-'));
-    expect(await findStaleTableTypes(root)).toHaveLength(7);
+    expect(await findStaleTableTypes(root)).toHaveLength(8);
     await writeTableTypes(root);
     expect(await findStaleTableTypes(root)).toEqual([]);
     const path = join(root, tableTypesPath('users'));

@@ -6,6 +6,7 @@
     "start": "node main.ts"
   },
   "dependencies": {
+    "@ferrebress/keyboard": "workspace:*",
     "@ferrebress/shared": "workspace:*",
     "@hono/node-server": "2.1.8",
     "@jitl/quickjs-wasmfile-release-sync": "0.32.0",

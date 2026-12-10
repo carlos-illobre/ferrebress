@@ -3,5 +3,5 @@
   "compilerOptions": { "outDir": "../../dist/types/server", "rootDir": ".", "types": ["node"] },
   "include": ["**/*.ts"],
   "exclude": ["node_modules"],
-  "references": [{ "path": "../shared" }]
+  "references": [{ "path": "../shared" }, { "path": "../../packages/keyboard" }]
 }

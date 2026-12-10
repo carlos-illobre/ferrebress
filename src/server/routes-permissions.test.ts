@@ -117,6 +117,9 @@ const routes: Record<string, Needs> = {
   'GET /api/audit-log/new': 'audit-log.view',
   'GET /api/audit-log/people': 'audit-log.view',
   'GET /api/audit-log/day': 'audit-log.view',
+  // Los atajos elegidos (Zócalo 13 · R5): solo los de la persona de la sesión, con su permiso.
+  'GET /api/me/shortcuts': 'keyboard-shortcuts.use',
+  'PUT /api/me/shortcuts': 'keyboard-shortcuts.use',
 };
 
 const anyId = '00000000-0000-7000-8000-000000000999';
@@ -199,8 +202,9 @@ describe('lo que pide cada ruta de /api', () => {
       const method = route.split(' ')[0];
       const reply = await stranger.request(
         pathOf(route),
-        method === 'POST' ? {} : undefined,
+        method === 'GET' ? undefined : {},
         as(route),
+        method,
       );
       expect([route, reply.status]).toEqual([route, 401]);
     }
@@ -214,8 +218,9 @@ describe('lo que pide cada ruta de /api', () => {
       const method = route.split(' ')[0];
       const reply = await nobody.device.request(
         pathOf(route),
-        method === 'POST' ? {} : undefined,
+        method === 'GET' ? undefined : {},
         as(route),
+        method,
       );
       expect([route, reply.status, reply.body]).toEqual([
         route,

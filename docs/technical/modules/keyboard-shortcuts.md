@@ -44,9 +44,9 @@ Los atajos que eligió cada persona; solo lo que se apartó del arranque.
 
 | Columna | Tipo | Qué es |
 |---|---|---|
-| `user_id` | `uuid` | La persona; `references users.people(id) on delete cascade` |
+| `user_id` | `uuid` | La persona; `references users.users(id) on delete cascade` |
 | `command` | `text` | La acción: `'<screen>.<command>'` o `'app.<command>'`, como en el mapa; hasta 100 caracteres |
-| `combo` | `text` nulo | La tecla elegida, normalizada por `combo.ts` («Alt+Shift+O»); **nulo es «Sin tecla»** (R5.9) |
+| `combo` | `text` nulo | La tecla elegida, normalizada por `combo.ts` («Alt+Shift+O»), hasta 40 caracteres; **nulo es «Sin tecla»** (R5.9) |
 | `updated_at` | `timestamptz` | Cuándo; da la huella de la cabecera |
 
 - **Clave primaria `(user_id, command)`.** Un índice único parcial no hace falta: dos acciones de la
@@ -81,16 +81,28 @@ Las dos rutas actúan siempre sobre la persona de la sesión: no reciben un iden
   de un identificador (`^[a-z0-9-]+(\.[a-zA-Z0-9-]+)+$`); cada `combo` normalizado por `combo.ts` del
   paquete y **fuera de las reservadas** (las del navegador, las de editar y las de moverse, R3.4, R5.2,
   R5.5, con las que Chrome se guarda aunque R5.5 no las nombre: Ctrl + Mayús + W, Ctrl + Mayús + Tab, Ctrl + RePág, Ctrl + AvPág y Ctrl + Mayús + Q; la misma lista que usa la aplicación, en `packages/keyboard/src/shortcuts/reserved.ts`; `reservedKind(combo)` dice si es del navegador o de moverse, y `normalizeCombo` da la forma única de la combinación; `resolveKeymap` compara las teclas tal como llegan, así que lo elegido llega normalizado del servidor y cada tecla de arranque de un `keys.ts` se escribe ya normalizada, lo que controla una prueba de E1a.17); sin
-  `command` repetido; como mucho 500. Lo que no cumple, 400 con el renglón.
+  `command` repetido; como mucho 500. Lo que no cumple, 400 con el renglón (`{ error: 'bad-request',
+  row }`, desde 0); lo que no tiene la forma del esquema, 400 sin renglón. Una tecla que no llega escrita
+  como la deja `normalizeCombo` se rechaza, no se corrige: la aplicación la manda ya normalizada.
 - **No se controla en el servidor** que dos acciones de una pantalla no compartan tecla: es comodidad
   de la persona, y la regla depende del mapa de la versión (§ 7.5). Si llegara, la aplicación lo trata
   como R5.9 (gana la primera, la otra «Sin tecla»).
 - **Idempotente:** mandar la misma lista dos veces deja lo mismo. Con el límite de pedidos por sesión
-  que ya tiene el servidor.
+  que ya tiene el servidor, en el `PUT`: 60 por minuto.
+- **El reemplazo es una sola sentencia** (`data.ts`): borra las filas que no están en la lista y pone
+  al día las demás (`insert … on conflict do update`), atómica sin abrir una transacción; una fila que
+  no cambió conserva su `updated_at`. La respuesta de los dos lleva las filas ordenadas por acción.
+- **La forma** (el cuerpo, los topes y la respuesta) está en `src/shared/contracts/keyboard-shortcuts.ts`,
+  que usan el servidor y la aplicación. El servidor importa `reservedKind` y `normalizeCombo` de
+  `packages/keyboard`, así que su imagen lleva ese paquete.
 
 **La cabecera:** el campo `k` (`need: 'keyboard-shortcuts.use'`) lleva la huella de lo elegido
 (FNV-1a de las filas ordenadas, como `p`). Cuando cambia, la aplicación pide `GET /api/me/shortcuts`
-(R5.7, E39). Así, otra computadora de la persona se entera con su próximo pedido, sin recargar.
+(R5.7, E39). Así, otra computadora de la persona se entera con su próximo pedido, sin recargar. Va a
+todos los que tienen el permiso, también a quien no eligió nada (la huella de la lista vacía): así
+volver todo a como viene en una computadora llega igual a las otras. La huella de cada persona vive en
+la memoria del servidor: se calcula al arrancar, con una consulta, y con cada `PUT`; la cabecera no
+consulta la base.
 
 ## 4. Eventos
 
@@ -245,7 +257,8 @@ con el permiso, en la computadora, haya o no «Configuración completa» (R5.1).
 
 **Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «El marco, el arranque y los atajos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
 
-- `GET /api/me/shortcuts` en menos de 20 ms (p95) con 500 filas; `PUT`, en menos de 50 ms.
+- `GET /api/me/shortcuts` en menos de 20 ms (p95) con 500 filas; `PUT`, en menos de 50 ms, con una
+  sola consulta (la meta pedía como mucho dos).
 - `resolveKeymap` con 1.000 acciones en menos de 2 ms, en caliente y con la mediana (la primera llamada
   de un proceso es más lenta, unos 8 ms); buscar en la lista, menos de 5 ms por tecla.
 - La capa de atajos y la pantalla se bajan aparte: con la puerta cerrada no se bajan (no suman al

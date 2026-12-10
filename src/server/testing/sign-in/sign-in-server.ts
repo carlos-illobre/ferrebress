@@ -117,6 +117,7 @@ async function request(
   path: string,
   body?: unknown,
   extra: Record<string, string> = {},
+  method = 'POST',
 ) {
   // Lo que abre una sesión lleva la prueba del dispositivo (diseño de 01, § 6), como la aplicación.
   const proof = (body as { proofPublicKey?: string } | undefined)?.proofPublicKey;
@@ -130,7 +131,7 @@ async function request(
     ...(device.cookie && { Cookie: device.cookie }),
   };
   const post = {
-    method: 'POST',
+    method,
     body: body instanceof Uint8Array ? (body as Uint8Array<ArrayBuffer>) : JSON.stringify(body),
     headers: {
       ...headers,
@@ -171,8 +172,9 @@ export function createDevice(
       sign('sha256', Buffer.from(message), { key: privateKey, dsaEncoding: 'ieee-p1363' }).toString(
         'base64url',
       ),
-    request: (path: string, body?: unknown, extra?: Record<string, string>) =>
-      request(server, device, { userAgent, ip }, path, body, extra),
+    // Con cuerpo es un POST, salvo que se pida otro método (el PUT de los atajos).
+    request: (path: string, body?: unknown, extra?: Record<string, string>, method?: string) =>
+      request(server, device, { userAgent, ip }, path, body, extra, method),
     // La cabecera que prueba ser este dispositivo para la sesión que se abre con esa llave de prueba.
     async proveDevice(proofPublicKey: string) {
       const { nonce } = (await device.request('/api/sign-in/device-nonce')).body as {
