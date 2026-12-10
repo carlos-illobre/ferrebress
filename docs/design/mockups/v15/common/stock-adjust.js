@@ -69,7 +69,7 @@
       '<div class="adj-qty"><div class="field"><label for="adj-n" data-lab></label><div class="input-group lg"><input id="adj-n" class="input num" inputmode="decimal" autocomplete="off"><span class="affix end">' + p.unit + '</span></div><div class="error-text" data-err hidden></div></div>' +
       '<div style="padding-top:2px;text-align:right" data-now><div class="t-label" style="margin-bottom:10px">Figura</div>' + qtyHtml(FB, p) + "</div></div>" +
       '<div class="adj-calc" data-calc></div>' +
-      '<div class="field"><div class="label">Motivo' + t(' <span class="optional">↑ ↓ o su número</span>', "") + '</div><div class="adj-motives" data-motives></div><div class="error-text" data-merr hidden></div></div>' +
+      '<div class="field"><div class="label">Motivo' + t(' <span class="optional key-only">↑ ↓ o su número</span>', "") + '</div><div class="adj-motives" data-motives></div><div class="error-text" data-merr hidden></div></div>' +
       '<div class="field"><label for="adj-note">Nota <span class="optional" data-optional>opcional</span></label><input id="adj-note" class="input" placeholder="' + t("Por ejemplo: se cayó del estante al reponer", "Qué pasó") + '" autocomplete="off"><div class="error-text" data-nerr hidden></div></div>' +
       '<div data-warns style="display:grid;gap:8px"></div>' +
       "</div>");

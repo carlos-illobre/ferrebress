@@ -99,7 +99,7 @@
     }
     if (mine && w.failed) return '<div class="notice error">' + FB.icon("circle-x", "icon") + '<span class="grow">No se pudo instalar ' + q(e) + '</span><button class="help-q" data-help="Quedó todo como estaba, sin nada a medias. Puede ser la conexión o el catálogo de Ferrebress." data-help-title="No se pudo" aria-label="Qué pasó">?</button></div><button class="btn btn-primary lg" data-a="install" data-key="I">' + FB.icon("rotate-cw", "icon-s") + "Probar de nuevo</button>";
     if (inst(e.id)) {
-      if (!canInstall(e)) return '<div class="quiet">' + FB.icon("circle-check", "icon-s") + " Instalada para toda la ferretería</div>";
+      if (!canInstall(e)) return '<div class="quiet">' + FB.icon("circle-check", "icon-s") + " Instalada</div>";   // R11.2: el Vendedor la ve instalada, sin botón
       var by = C.neededBy(e, inst);
       if (by.length) return '<div class="notice info">' + FB.icon("link", "icon") + '<span class="grow">La necesita ' + by.map(q).join(" y ") + ": desinstalá esa primero.</span></div>" +
         '<button class="btn" data-a="open" data-x="' + by[0].id + '">Ver ' + q(by[0]) + "</button>";

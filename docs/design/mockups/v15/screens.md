@@ -6,9 +6,13 @@ oscuro); las reglas son las mismas.
 
 **Estado (computadora) y Celular:** «Hecha» quiere decir que la carpeta tiene su `index.html`, su
 `screenshot.png` (claro) y su `screenshot-dark.png` (oscuro), o que vive dentro de una pantalla hecha o del
-kit. Las 58 carpetas de `desktop/` y las 58 de `phone/` (más `soon/` en cada uno) están hechas y se
-abrieron todas en claro y en oscuro sin errores en la consola. «Fuera de la etapa 2» y «No» se copian de
-la versión 1.
+kit. Las 64 carpetas con página de `desktop/` y las 63 de `phone/` (todas las de la computadora menos
+`keyboard-shortcuts`, que es solo de la computadora) están hechas y se abrieron todas en claro y en oscuro sin
+errores en la consola. Aparte: `soon/` («Próximamente», en los dos) no es una pantalla de `v1/screens.md` sino la
+página que toma cualquier id que todavía no está en `ready.js`, así que tiene sus capturas pero no va en
+`index.json`; `send-invoice/` es solo el módulo `FB.openSendInvoice` (sin página ni capturas propias: se ve en
+`sale` y en `today-sales`). Las capturas de los estados que no se ven al abrir una pantalla están en `shots/`.
+«Fuera de la etapa 2» y «No» se copian de la versión 1.
 
 `ready.js` lista las pantallas con marco a las que lleva el menú; la entrada no está ahí porque no tiene
 marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/` o `phone/sign-in/`.
@@ -87,7 +91,7 @@ marco: se llega con «Salir» (`FB.go("sign-in")`) o abriendo `desktop/sign-in/`
 | `merge-products` | Unir | 4 | Diálogo en `duplicates` | Hecha (vive en `duplicates`) | Sí · hecha (vive en `duplicates`) |
 | `unmerge-product` | Separar | 5 | Diálogo en la ficha, en `products` | Hecha (vive en `products`) | Sí · hecha (vive en `products`) |
 | `product-history` | Historia | 6 | Hoja en la ficha, en `products` | Hecha (vive en `products`) | Sí · hecha (vive en `products`) |
-| `photo-search` | Buscar con una foto | 7 | Solo celular: no va en la computadora | — | Sí, solo en el celular · hecha, en `phone/products/` y `phone/sale/` |
+| `photo-search` | Buscar con una foto | 7 | La cámara al lado de la búsqueda de `products` y de `sale`. En la computadora, la foto la saca el celular vinculado (el kit pone el botón en `[data-photo-slot]`); sin celular vinculado, «Vinculá el celular». Solo con «Duplicados e historia» e «IA» | Hecha (vive en `products` y `sale`) | Sí · hecha (vive en `products` y `sale`) |
 
 ## 08 · Listas de precios
 

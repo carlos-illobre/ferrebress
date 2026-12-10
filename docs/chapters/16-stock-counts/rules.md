@@ -309,7 +309,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   nombre, **entonces** no se guarda y se dice que ya existe; sin nombre, tampoco.
 - **E09** **Dado** tres sectores, **cuando** se sube el tercero al primer lugar, **entonces** la
   lista queda en ese orden para todos, y queda en Quién hizo qué.
-- **E90** **Dado** tres sectores en el celular, **cuando** se toca «Más adelante» en el tercero dos
+- **E90** **Dado** tres sectores en el celular, **cuando** se toca «Subir» en el tercero dos
   veces, **entonces** queda primero; en el celular no se puede arrastrar un sector, y en la
   computadora sí.
 - **E10** **Dado** un sector con 14 productos y sin conteo abierto, **cuando** se lo borra,

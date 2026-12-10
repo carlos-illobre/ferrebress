@@ -113,7 +113,7 @@
     '<div class="sale">' +
     '<div class="sale-left">' +
     '  <div class="sale-search">' +
-    '    <label class="search lg" for="sale-q"><i class="icon" data-icon="search"></i><input id="sale-q" data-key="B" placeholder="Buscá o escaneá un producto" autocomplete="off" spellcheck="false"><span class="copy-note" hidden></span><span class="hint">Enter</span></label>' +
+    '    <label class="search lg" for="sale-q"><i class="icon" data-icon="search"></i><input id="sale-q" data-key="B" placeholder="Buscá o escaneá un producto" autocomplete="off" spellcheck="false"><span class="copy-note" hidden></span><span class="hint">Enter</span><span data-photo-slot="#sale-q" data-photo-words="martillo carpintero"></span></label>' +   // 10 · R2.16: la foto la saca el celular vinculado
     '    <div class="results" role="listbox" aria-label="Resultados"></div>' +
     "  </div>" +
     '  <div class="sale-toolbar">' +
@@ -144,7 +144,7 @@
     "  </div>" +
     "</aside>" +
     "</div>" +
-    '<template id="help-search"><p>Escribí parte del nombre, la marca o el código, o pasá el lector. <b>↑ ↓</b> eligen y <b>Enter</b> agrega.</p><p>Con el buscador vacío, <b>↑ ↓</b> recorren lo que lleva y <b>Enter</b> cobra.</p><p><b>Ítem libre:</b> algo sin código, con su precio y su IVA; no mueve stock.</p></template>' +
+    '<template id="help-search"><p>Escribí parte del nombre, la marca o el código, o pasá el lector. <span class="key-only"><b>↑ ↓</b> eligen y <b>Enter</b> agrega.</span><span class="mouse-only">Tocá uno para agregarlo.</span></p><p class="key-only">Con el buscador vacío, <b>↑ ↓</b> recorren lo que lleva y <b>Enter</b> cobra.</p><p><b>Ítem libre:</b> algo sin código, con su precio y su IVA; no mueve stock.</p></template>' +
     '<template id="help-total"><p>La suma de los renglones, menos el descuento sobre el total, más el redondeo al paso de $ 1.000.</p><p>El recargo o el descuento por medio de pago se ve al cobrar. Tocá cada número para ver su cuenta.</p></template>' +
     '<template id="help-charge"><p>Sin elegir nada más, se cobra <b>en efectivo</b> por todo el total.</p><p>Para otro medio, para repartir entre varios o para la factura A, se elige al cobrar.</p></template>' +
     '<template id="help-costs"><p>El costo y el margen de cada renglón. Los ve quien tiene «Ver costos»; quedan guardados hasta que los muestres.</p></template>';
@@ -312,7 +312,7 @@
         '<div style="min-width:0"><div class="name">' + FB.esc(p.desc) + '</div><div class="meta">' + p.brand + " · " + p.code + (p.sector ? " · " + p.sector : "") + "</div></div>" +
         '<div class="marks">' + marks.join("") + '</div><div class="price">' + (p.noPrice ? '<span class="pill error">Sin precio</span>' : FB.money(p.price)) + (p.unit === "kg" ? '<div class="t-detail" style="font-weight:600">el kg</div>' : "") + "</div></div>";
     }).join("") : '<div class="results-empty">' + FB.icon("search", "icon") + "<span>No hay productos con «" + FB.esc(q) + "». Probá con otra palabra, o vendelo como <button class='link' data-act='free'>ítem libre</button>.</span></div>") +
-      '<div class="results-foot"><span><span class="hint">↑ ↓</span> elegir</span><span><span class="hint">Enter</span> agregar</span><span><span class="hint">Alt T</span> tomar un pedido del elegido</span><span><span class="hint">Esc</span> cerrar</span></div>';
+      '<div class="results-foot key-only"><span><span class="hint">↑ ↓</span> elegir</span><span><span class="hint">Enter</span> agregar</span><span><span class="hint">Alt T</span> tomar un pedido del elegido</span><span><span class="hint">Esc</span> cerrar</span></div>';
     box.classList.add("is-open");
     var first = $(".result", box);
     if (first) FB.mark(first, resultsList);

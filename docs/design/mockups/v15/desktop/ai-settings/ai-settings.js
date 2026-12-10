@@ -93,7 +93,7 @@
   function render() {
     var keep = document.activeElement && document.activeElement.dataset && (document.activeElement.dataset.id || document.activeElement.dataset.act);
     $(".ai").innerHTML = '<div class="col">' + generalHtml() + noticeHtml() + featsHtml() +
-      (canEdit() ? '<div class="quieter" style="display:flex;align-items:center;gap:6px">Se guarda al tocarlo <button class="help-q" data-help="Cada cambio se guarda al tocarlo, con «Deshacer», y va a Quién hizo qué. Con el teclado: ↑ ↓ recorren, Espacio prende o apaga el marcado y Alt G la IA entera." data-help-title="Cómo se cambia" aria-label="Más">?</button></div>'
+      (canEdit() ? '<div class="quieter" style="display:flex;align-items:center;gap:6px">Se guarda al tocarlo <button class="help-q" data-help="Cada cambio se guarda al tocarlo, con «Deshacer», y va a Quién hizo qué.{{ Con el teclado: ↑ ↓ recorren, Espacio prende o apaga el marcado y Alt G la IA entera.}}" data-help-title="Cómo se cambia" aria-label="Más">?</button></div>'
         : '<div class="notice">' + FB.icon("eye", "icon") + "<span>Solo para ver: falta «Cambiar los ajustes»</span></div>") +
       '</div><div class="col">' + keyHtml() + limitsHtml() + "</div>";
     FB.list($(".feat-table tbody"), { rows: "tr[data-feat]", onEnter: function (tr) { var s = $(".switch", tr); if (s && !s.disabled) s.click(); } });

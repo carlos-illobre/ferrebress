@@ -16,6 +16,7 @@
   ];
   var BUYS = [
     { label: "Facturas A", n21: 9820000, n105: 1150000, n27: 64000, other: 312400, docs: 38 },
+    { label: "Facturas B", n0: 236500, n21: 0, n105: 0, n27: 0, other: 0, docs: 3, noVat: true },   // R16.3: B y C, su total como neto, «IVA incluido»
     { label: "Facturas C", n0: 420000, n21: 0, n105: 0, n27: 0, other: 0, docs: 6, noVat: true },
     { label: "Notas de crédito A", n21: -96000, n105: 0, n27: 0, other: -2900, docs: 2 }
   ];
@@ -46,7 +47,7 @@
   var M = function (v) { return v ? B.money2(v) : "—"; };
   function docs(rows, tot, withOther) {
     var one = function (r, isTotal) {
-      return '<div class="bz-doc' + (isTotal ? " total" : "") + '"><div class="hd"><b>' + r.label + "</b><small>" + FB.thousands(r.docs) + " comprobantes" + (r.noVat ? " · sin IVA" : "") + "</small></div><dl>" +
+      return '<div class="bz-doc' + (isTotal ? " total" : "") + '"><div class="hd"><b>' + r.label + "</b><small>" + FB.thousands(r.docs) + " comprobantes" + (r.noVat ? ' · <span class="pill sm outline">IVA incluido</span>' : "") + "</small></div><dl>" +
         "<dt>Neto</dt><dd>" + M(r.net) + "</dd>" +
         "<dt>IVA</dt><dd>" + (r.noVat ? "—" : M(r.vat)) + "</dd>" + // 14 · R16.6: el IVA por tasa, en la planilla
         (withOther ? '<dt>Otros impuestos y percepciones</dt><dd class="other">' + M(r.other) + "</dd>" : "") +

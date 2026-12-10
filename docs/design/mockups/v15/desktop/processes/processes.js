@@ -55,7 +55,7 @@
     FB = window.FB; $ = FB.$; $$ = FB.$$; esc = FB.esc;
     if (!FB.can("processes")) return;
     if (!canDraw()) $$("[data-draw]").forEach(function (b) { b.hidden = true; });
-    $(".procs").innerHTML = '<div class="top"><label class="search"><i class="icon" data-icon="search"></i><input id="pr-q" data-key="B" placeholder="Buscá un proceso" autocomplete="off" spellcheck="false"></label><span class="quiet">' + (canDraw() ? total + " de " + CAP + " procesos" : P.filter(function (p) { return p.published; }).length + " procesos") + '</span><button class="help-q" data-help="' + (canDraw() ? "Puede haber hasta " + CAP + " procesos; el tope lo fija Administración. " : "") + '↑ ↓ recorren sin salir del buscador y Enter abre." data-help-title="Procesos" aria-label="Cómo se usa">?</button></div><div class="pl"></div>';
+    $(".procs").innerHTML = '<div class="top"><label class="search"><i class="icon" data-icon="search"></i><input id="pr-q" data-key="B" placeholder="Buscá un proceso" autocomplete="off" spellcheck="false"></label><span class="quiet">' + (canDraw() ? total + " de " + CAP + " procesos" : P.filter(function (p) { return p.published; }).length + " procesos") + '</span><button class="help-q" data-help="' + (canDraw() ? "Puede haber hasta " + CAP + " procesos; el tope lo fija Administración. " : "") + '{{↑ ↓ recorren sin salir del buscador y Enter abre.||Tocá uno para abrirlo.}}" data-help-title="Procesos" aria-label="Cómo se usa">?</button></div><div class="pl"></div>';
     FB.decorate($(".procs"));
     render();
     $("#pr-q").addEventListener("input", render);

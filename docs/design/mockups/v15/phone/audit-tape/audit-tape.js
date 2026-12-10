@@ -158,6 +158,8 @@
     var light = $("[data-light]");
     function paintLight() { var off = FB.offline(); light.className = "light" + (off ? " off" : ""); light.innerHTML = '<span class="dot ' + (off ? "urgent" : "success") + '"></span>' + (off ? "Sin conexión" : "En línea"); }
     paintLight(); FB.on(paintLight);
+    // Como en la computadora (Quién hizo qué, «La cinta con demasiadas acciones»)
+    FB.addState({ id: "many", label: "La cinta", value: q0.get("many") === "1" ? "1" : "", options: [["", "Con acciones"], ["1", "Con demasiadas acciones (más de 2.000)"]], onChange: function (v) { FB.reloadWith("many", v); } });
     renderDays(); render();
     var last = acts[acts.length - 1]; if (last) goTo(last.id, false);
     window.addEventListener("resize", function () { var k = cur; cur = null; render(); if (k) goTo(k, false); });

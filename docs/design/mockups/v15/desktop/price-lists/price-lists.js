@@ -21,7 +21,7 @@
     '  <span class="spacer"></span><div class="stats"></div><button class="chip" data-act="inactive" data-key="J">Dados de baja <span class="n"></span></button></div>' +
     '  <div class="pl-count quiet"></div>' +
     '  <div class="table-wrap pl-table"><table class="table"><thead></thead><tbody></tbody></table></div>' +
-    '  <template id="help-pl"><p>Busca sin distinguir acentos ni mayúsculas.</p><p><b>↑ ↓</b> eligen sin salir de la búsqueda y <b>Enter</b> abre.</p><p class="drop-tip"></p><p>«En espera», «No se pudo leer» y «Con una pregunta» filtran la lista; otro toque saca el filtro.</p></template>' +
+    '  <template id="help-pl"><p>Busca sin distinguir acentos ni mayúsculas.</p><p class="key-only"><b>↑ ↓</b> eligen sin salir de la búsqueda y <b>Enter</b> abre.</p><p class="drop-tip"></p><p>«En espera», «No se pudo leer» y «Con una pregunta» filtran la lista; otro toque saca el filtro.</p></template>' +
     "</div>";
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(tpl, document.body.firstChild);

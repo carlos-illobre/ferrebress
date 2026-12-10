@@ -73,27 +73,46 @@
   function preds(id) { var out = []; G.forEach(function (n) { F.outs(n).forEach(function (o) { if (o.to === id) out.push({ n: n, i: o.i }); }); }); return out; }
   function point(p, to) { if (p.n.kind === "decision") p.n.answers[p.i].to = to; else p.n.next = to; }
   function canAdd() { if (G.length >= CAP) { FB.toast("Llegó al tope de " + CAP + " pasos y decisiones: no se puede agregar más", { icon: "ban" }); return false; } return true; }
+  /* Después de una decisión, «¿Después de qué respuesta?» (Zócalo 12 · pantalla 3, R4.1): se elige la salida
+     de la que cuelga lo nuevo. Con una sola respuesta, no se pregunta. */
+  function whichAnswer(then) {
+    var s = byId(sel);
+    if (!s || s.kind !== "decision" || s.answers.length < 2) { then(s && s.kind === "decision" ? 0 : -1); return; }
+    var d = FB.dialog({ size: "sm", icon: "split", title: "¿Después de qué respuesta?", subtitle: "«" + esc(s.text || "sin texto") + "»",
+      body: '<div class="stack" style="display:grid;gap:8px">' + s.answers.map(function (a, i) {
+        var to = a.to && byId(a.to);
+        return '<button class="btn block" data-ans="' + i + '" style="height:auto;min-height:52px;padding:8px 16px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;text-align:left;white-space:normal">' + esc(a.label || "Sin texto") + '<span class="quiet" style="font-weight:500;font-size:13px">' + (to ? "Antes de «" + esc(to.text || "sin texto") + "»" : "Sin salida todavía") + "</span></button>";
+      }).join("") + "</div>",
+      foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar</button>' });
+    d.el.addEventListener("click", function (e) { var b = e.target.closest("[data-ans]"); if (!b) return; d.close("ok"); then(+b.dataset.ans); });
+  }
   function addStep() {
     if (!canAdd()) return;
+    whichAnswer(addStepAt);
+  }
+  function addStepAt(ai) {
     var id = newId();
     change(function () {
       var n = { id: id, kind: "step", text: "", who: "", next: null }, s = byId(sel);
       if (!G.length) { G.push(n); }
       else if (!s) { var end = G.filter(function (x) { return x.kind === "step" && !x.next; }).pop() || G[G.length - 1]; if (end.kind === "step") end.next = id; G.push(n); }
       else if (s.kind === "step") { n.next = s.next; s.next = id; G.splice(G.indexOf(s) + 1, 0, n); }
-      else { var a = s.answers.filter(function (x) { return !x.to; })[0] || s.answers[0]; n.next = a.to; a.to = id; G.splice(G.indexOf(s) + 1, 0, n); }
+      else { var a = s.answers[ai] || s.answers[0]; n.next = a.to; a.to = id; G.splice(G.indexOf(s) + 1, 0, n); }
       sel = id;
     }, { fresh: id });
     setTimeout(function () { var i = $("#ed-text"); if (i) i.focus(); }, 30);
   }
   function addDecision() {
     if (!canAdd()) return;
+    whichAnswer(addDecisionAt);
+  }
+  function addDecisionAt(ai) {
     var id = newId();
     change(function () {
       var d = { id: id, kind: "decision", text: "", answers: [{ label: "Sí", to: null }, { label: "No", to: null }] }, s = byId(sel);
       if (!G.length) G.push(d);
       else if (!s || s.kind === "step") { var base = s || G[G.length - 1]; d.answers[0].to = base.next || null; if (base.kind === "step") base.next = id; G.splice(G.indexOf(base) + 1, 0, d); }
-      else { var a = s.answers[0]; d.answers[0].to = a.to; a.to = id; G.splice(G.indexOf(s) + 1, 0, d); }
+      else { var a = s.answers[ai] || s.answers[0]; d.answers[0].to = a.to; a.to = id; G.splice(G.indexOf(s) + 1, 0, d); }
       sel = id;
     }, { fresh: id });
     setTimeout(function () { var i = $("#ed-text"); if (i) i.focus(); }, 30);
@@ -256,7 +275,7 @@
       '<button class="btn btn-plain sm" data-act="del" data-key="B" data-needs-sel title="Borrar (Supr)">' + FB.icon("trash-2", "icon-s") + 'Borrar</button>' +
       '</div><div class="flow-legend"></div>' +
       '<div class="flow-wrap"><div class="flow-zoom"><button class="btn btn-plain btn-icon sm" data-act="zout" aria-label="Achicar (−)" title="Achicar (−)">' + '<span class="zsign">−</span>' + '</button><span class="pct">100 %</span><button class="btn btn-plain btn-icon sm" data-act="zin" aria-label="Agrandar (+)" title="Agrandar (+)">' + '<span class="zsign">+</span>' + "</button></div></div>" +
-      '<div class="pe-help"><button class="help-q" data-help="Las flechas siguen el dibujo; Enter cambia lo elegido; Ctrl Z deshace, Ctrl Y rehace y Alt U publica. Cada respuesta de una decisión, hasta 30 letras." data-help-title="Dibujar" aria-label="Las teclas">?</button></div></div>' +
+      '<div class="pe-help"><button class="help-q" data-help="{{Las flechas siguen el dibujo; Enter cambia lo elegido; Ctrl Z deshace, Ctrl Y rehace y Alt U publica.||Tocá un paso para cambiarlo. Arrastrá para recorrer el dibujo; la rueda o − y + lo achican y agrandan.}} Cada respuesta de una decisión, hasta 30 letras." data-help-title="Dibujar" aria-label="Cómo se dibuja">?</button></div></div>' +
       '<aside class="pe-side"></aside>';
     draw();
     var view = $(".flow-view");

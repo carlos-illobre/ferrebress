@@ -1,6 +1,6 @@
 /* El dibujo de un proceso en el celular (17 · R3, R4.5, R4.6): el mismo de ../../desktop/processes/flow.js, con
    las cajas más angostas. Recibe pasos y decisiones con sus flechas, los acomoda solos de arriba hacia
-   abajo y los dibuja; se recorre para los cuatro lados con el dedo y se achica o agranda con − y +.
+   abajo y los dibuja; se recorre para los cuatro lados con el dedo y se achica o agranda con − y + o pellizcando.
    window.FLOW = { PROCS, proc, layout, render(host, g, opts), validate, roles, clone, outs, byId } */
 (function () {
   "use strict";
@@ -112,6 +112,21 @@
         if (!b) return;
         e.preventDefault(); b.click();
       }, { passive: false });
+      // 12 · R4.6: en el celular, pellizcar achica y agranda; cada 12 % de cambio entre los dos dedos es un toque de «−» o «+»
+      var pinch = null;
+      function gap(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
+      host.addEventListener("touchstart", function (e) { if (e.touches.length === 2) pinch = gap(e.touches); }, { passive: true });
+      host.addEventListener("touchmove", function (e) {
+        if (!pinch || e.touches.length !== 2) return;
+        e.preventDefault();
+        var r = gap(e.touches) / pinch;
+        if (r > 1.12 || r < 0.89) {
+          var b = host.querySelector('[data-act="' + (r > 1 ? "zin" : "zout") + '"]');
+          if (b) b.click();
+          pinch = gap(e.touches);
+        }
+      }, { passive: false });
+      host.addEventListener("touchend", function (e) { if (e.touches.length < 2) pinch = null; }, { passive: true });
     }
     opts = opts || {};
     var L = layout(g), m = byId(g), rs = roles(g), rmap = {};

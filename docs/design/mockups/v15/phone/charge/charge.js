@@ -281,7 +281,7 @@
       FB.busy(btn, 700, "Cobrando…", function () {
         s.close("charged");
         if (sale) FB.toast("Cobraste " + FB.money(x.final) + (x.change > 0 ? " · vuelto " + FB.money(x.change) : ""), { ok: true });
-        else FB.toast("Cobraste " + FB.money(T0) + " a " + FB.esc(client.name), { ok: true, undo: function () { FB.toast("Deshiciste el pago"); }, action: { label: "Recibo", fn: function () { FB.openWhatsApp({ title: "Mandar el recibo", what: "Recibo de " + FB.money(T0), whatSub: client.name + " · no es factura", icon: "receipt-text", phone: client.phone, who: client.name, message: "¡Hola! Ferretería El Tornillo te manda el recibo de tu pago de " + FB.money(T0) + ": https://f.ferrebress.ar/r/8Qm2" , pdf: "recibo.pdf" }); } } });
+        else FB.toast("Cobraste " + FB.money(T0) + " a " + FB.esc(client.name), { ok: true, undo: function () { FB.toast("Deshiciste el pago"); }, action: { label: "Enviar recibo", fn: function () { FB.openWhatsApp({ title: "Enviar el recibo", what: "Recibo de " + FB.money(T0), whatSub: client.name + " · no es factura", icon: "receipt-text", phone: client.phone, who: client.name, message: "¡Hola! Ferretería El Tornillo te manda el recibo de tu pago de " + FB.money(T0) + ": https://f.ferrebress.ar/r/8Qm2" , pdf: "recibo.pdf" }); } } });
         if (o.onCharged) o.onCharged({ final: x.final, paid: T0, change: x.change > 0 ? x.change : 0, invoiceA: inv.a });
       });
     });

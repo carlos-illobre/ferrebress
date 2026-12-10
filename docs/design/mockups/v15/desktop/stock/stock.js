@@ -28,7 +28,7 @@
     "  </div>" +
     '  <div class="dp-bar"><span class="dp-chipsel"><i class="icon-s" data-icon="layout-grid"></i><select id="st-sector" class="select" data-key="R" aria-label="Sector"></select></span><div class="chips" data-chips></div>' +
     '    <button class="help-q" data-help="#help-stock" data-help-title="Stock" aria-label="Cómo se usa">?</button><span class="spacer"></span><span class="quiet" data-total></span></div>' +
-    '  <template id="help-stock"><p>Busca por descripción, marca o código, y filtra mientras escribís. <b>↑ ↓</b> recorren y <b>Enter</b> abre el stock del producto.</p><p>Los filtros se suman; tocar uno de nuevo lo saca.</p><p>Van agrupados por sector, en el orden en que se recorre el local; los «Sin sector», al final.</p><p data-help-sel>Con «Contar stock»: <b>Espacio</b> tilda varios para ponerles un sector.</p></template>' +
+    '  <template id="help-stock"><p>Busca por descripción, marca o código, y filtra mientras escribís. <span class="key-only"><b>↑ ↓</b> recorren y <b>Enter</b> abre el stock del producto.</span><span class="mouse-only">Tocá uno para ver su stock.</span></p><p>Los filtros se suman; tocar uno de nuevo lo saca.</p><p>Van agrupados por sector, en el orden en que se recorre el local; los «Sin sector», al final.</p><p data-help-sel>Con «Contar stock»: <span class="key-only"><b>Espacio</b> tilda</span><span class="mouse-only">tildá</span> varios para ponerles un sector.</p></template>' +
     '  <div class="table-wrap" data-wrap><table class="table dense"><thead><tr data-head></tr></thead><tbody data-body></tbody></table><div data-foot></div></div>' +
     '  <div data-selbar></div>' +
     "</div>" +

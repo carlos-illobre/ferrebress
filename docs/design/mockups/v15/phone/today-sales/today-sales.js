@@ -316,10 +316,19 @@
     FB.menu({ title: "Ventas del día", items: items });
   }
   function pickDay() {
-    var days = [["today", "Hoy", "08/12"], ["yesterday", "Ayer", "07/12"], ["d6", "06/12", "El local estuvo cerrado"], ["d5", "05/12", ""], ["d4", "04/12", ""]];
+    var days = [["today", "Hoy", "08/12"], ["yesterday", "Ayer", "07/12"], ["d6", "06/12", "El local estuvo cerrado"], ["d5", "05/12", ""], ["d4", "04/12", ""], ["d3", "03/12", ""], ["d2", "02/12", ""]];   // los últimos 7 días (R12.1)
     FB.menu({ title: "Otro día", subtitle: "Las ventas de ese día", items: days.map(function (x) {
       return { icon: "calendar", label: x[1], sub: x[2], disabled: x[0] === "d6", end: DAY === x[0] ? FB.icon("check", "icon-s") : "", onClick: function () { if (x[0] === "today" || x[0] === "yesterday") FB.reloadWith("day", x[0]); else FB.toast("En la maqueta solo están hoy y ayer", { icon: "info" }); } };
-    }) });
+    }).concat(["sep", { icon: "calendar", label: "Elegir fecha", onClick: pickDate }]) });
+  }
+  // «Elegir fecha» (R12.1): cualquier día de antes, con el calendario del teléfono
+  function pickDate() {
+    var s = FB.sheet({ title: "Elegir fecha", icon: "calendar", body: '<div class="field"><label for="ts-date">El día</label><input id="ts-date" class="input" type="date" value="2026-12-08" max="2026-12-08"></div>',
+      foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-primary" data-a="ok">Ver ese día</button>' });
+    $('[data-a="ok"]', s.el).addEventListener("click", function () {
+      var v = $("#ts-date", s.el).value; s.close("ok");
+      if (v === "2026-12-08") FB.reloadWith("day", "today"); else if (v === "2026-12-07") FB.reloadWith("day", "yesterday"); else FB.toast("En la maqueta solo están hoy y ayer", { icon: "info" });
+    });
   }
 
   document.addEventListener("fb:ready", function () {

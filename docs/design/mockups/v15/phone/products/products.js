@@ -214,7 +214,7 @@
     if (canData && p.kind !== "service") html += '<div class="fc-photo-acts"><button class="btn sm btn-plain" data-act="cam" data-net>' + FB.icon("camera", "icon-s") + (src ? "Otra foto" : "Sacar la foto") + '</button><button class="btn sm btn-plain" data-act="gallery" data-net>' + FB.icon("images", "icon-s") + "Galería</button></div><div data-upload></div>";
     // El nombre
     html += '<div><h1 class="fc-name">' + FB.esc(p.desc) + '</h1><div class="quieter" style="margin-top:2px">' + FB.esc(p.brand) + " · " + p.code + "</div>" + (marks(p) ? '<div class="pills" style="margin-top:8px">' + marks(p) + "</div>" : "") + "</div>";
-    if (p.discontinued) html += '<div class="notice">' + FB.icon("archive", "icon") + '<div class="grow"><b>Dado de baja</b>' + (costs ? '<div class="t-detail">Dado de baja desde la lista del 04/11/2026. Se vende hasta que se termine.</div>' : "") + "</div></div>";
+    if (p.discontinued) html += '<div class="notice">' + FB.icon("archive", "icon") + '<div class="grow"><b>Dado de baja</b>' + (costs ? '<div class="t-detail">' + (p.discontinued.gone ? "Su proveedor se dio de baja." : "Desde la lista del " + p.discontinued.since + ".") + " " + (p.stock > 0 ? "Se vende hasta que se termine." : "No aparece al buscar.") + "</div>" : "") + "</div></div>";
     // El precio
     var c = D.calc(p), priceTxt = p.noPrice ? '<span class="t-muted">sin precio</span>' : FB.moneyHtml(p.p);
     var pr = '<div class="fc-price"><div><div class="t-label">Precio</div><div class="big">' + priceTxt + "</div></div>" +
@@ -255,10 +255,10 @@
       html += card('<details class="disclosure fc-disc" data-disc="sup"' + (ficha.open.sup ? " open" : "") + '><summary>' + (p.s.length > 1 ? p.s.length + " proveedores" : "Proveedor") + '<span class="sum-val">' + D.SUPPLIERS[p.s[0].sid].name + "</span></summary><div class=\"disclosure-body\">" + p.s.map(function (x, i) {
         var su = D.SUPPLIERS[x.sid];
         return '<div class="sup' + (i === 0 && p.s.length > 1 ? " in-use" : "") + '"><div class="r1"><span class="t-row">' + su.name + "</span>" + (i === 0 && p.s.length > 1 ? '<span class="pill pine">' + (x.manual ? "Elegido a mano" : "En uso") + "</span>" : "") +
-          (FB.can("mergeProducts") && p.s.length > 1 ? '<button class="btn btn-icon sm btn-plain" data-sup="' + i + '" aria-label="Más acciones de ' + su.name + '">' + FB.icon("ellipsis", "icon") + "</button>" : "") + "</div>" +
+          ((FB.can("mergeProducts") || FB.can("margins")) && p.s.length > 1 ? '<button class="btn btn-icon sm btn-plain" data-sup="' + i + '" aria-label="Más acciones de ' + su.name + '">' + FB.icon("ellipsis", "icon") + "</button>" : "") + "</div>" +
           '<div class="t-detail">' + x.code + " · costo " + (x.cost == null ? "falta la cotización" : D.cents(x.cost)) + (x.offer ? " · oferta " + x.offer.pct + " %" : "") + " · lista del " + su.list + (su.days > 30 ? ' · <span style="color:var(--urgent-text)">lista de hace ' + su.days + " días</span>" : "") + "</div>" +
           (i > 0 && x.cost > p.s[0].cost ? "" : "") + "</div>";
-      }).join("") + "</div></details>");
+      }).join("") + manualTip(p) + "</div></details>");
     }
     // Lo demás
     html += '<div class="list">' + (FB.ext.installed("duplicates-history") ? '<button class="item" data-act="history">' + FB.icon("history", "icon") + '<div class="main"><div class="t-row">Historia</div></div>' + FB.icon("chevron-right", "icon chev") + "</button>" : "") +
@@ -306,6 +306,11 @@
     $$("[data-m]", el).forEach(function (b) { b.addEventListener("click", function () { setMargin(p, +b.dataset.m); }); });
     $$("[data-row]", el).forEach(function (b) { b.addEventListener("click", function () { editRow(p, b.dataset.row); }); });
     $$("[data-sup]", el).forEach(function (b) { b.addEventListener("click", function () { supMenu(p, +b.dataset.sup); }); });
+    $$("[data-tip-act]", el).forEach(function (b) { b.addEventListener("click", function () {
+      var ch = cheapestIdx(p), name = D.SUPPLIERS[p.s[ch].sid].name;
+      if (b.dataset.tipAct === "pass") useSup(p, +b.dataset.i, "Ahora está en uso " + name);
+      else useSup(p, ch, "Volvió al más barato: " + name);
+    }); });
   }
   function setMargin(p, m) {
     var was = { m: p.m, p: p.p, noPrice: p.noPrice }, box = $("[data-margins]", ficha.page.el);
@@ -399,10 +404,29 @@
       onUndo: function () { p.stock = was; paintFicha(); }
     });
   }
+  /* El proveedor elegido a mano (07 · R10.4): si hay uno más barato que cuenta, «Pasar a <proveedor>»; y siempre
+     «Volver al más barato», que saca la elección a mano. Pide «Cambiar márgenes»; se guarda al tocarlo, con «Deshacer». */
+  function cheapestIdx(p) { var b = -1; p.s.forEach(function (x, i) { if (x.cost != null && (b < 0 || x.cost < p.s[b].cost)) b = i; }); return b; }
+  function useSup(p, i, text) {
+    var before = p.s.slice(), was = p.s.map(function (x) { return x.manual; }), c = p.c, price = p.p, ch = cheapestIdx(p);
+    var a = p.s.splice(i, 1)[0]; p.s.forEach(function (x) { x.manual = false; }); a.manual = i !== ch; p.s.unshift(a);
+    p.c = a.cost; p.p = D.calc(p).price; paintFicha();
+    undoToast(text + ": sale " + FB.money(p.p), function () { p.s = before; before.forEach(function (x, k) { x.manual = was[k]; }); p.c = c; p.p = price; paintFicha(); });
+  }
+  function manualTip(p) {
+    if (!p.s[0] || !p.s[0].manual) return "";
+    var ch = cheapestIdx(p), can = FB.can("margins");
+    if (ch > 0 && p.s[ch].cost < p.s[0].cost) {
+      var name = D.SUPPLIERS[p.s[ch].sid].name, less = Math.round((1 - p.s[ch].cost / p.s[0].cost) * 100);
+      return '<div class="notice urgent" style="margin-top:10px">' + FB.icon("trending-down", "icon") + '<div class="grow">' + name + " lo tiene a <b>" + D.cents(p.s[ch].cost) + "</b>, un " + less + " % menos." +
+        (can ? '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-soft sm" data-tip-act="pass" data-i="' + ch + '">Pasar a ' + name + '</button><button class="btn btn-plain sm" data-tip-act="cheapest">Volver al más barato</button></div>' : "") + "</div></div>";
+    }
+    return can ? '<div class="t-detail" style="margin-top:8px">Elegido a mano. <button class="link" data-tip-act="cheapest">Volver al más barato</button></div>' : "";
+  }
   function supMenu(p, i) {
     var su = D.SUPPLIERS[p.s[i].sid];
     FB.menu({ title: su.name, subtitle: p.s[i].code + " · " + D.cents(p.s[i].cost), items: [
-      FB.can("margins") && i > 0 ? { icon: "circle-check", label: "Ponerlo en uso", sub: "El precio sale de su costo", onClick: function () { var a = p.s.splice(i, 1)[0]; p.s.unshift(a); p.c = a.cost; p.p = D.calc(p).price; undoToast("Ahora está en uso " + su.name + ": sale " + FB.money(p.p), function () { var b = p.s.shift(); p.s.splice(i, 0, b); p.c = p.s[0].cost; p.p = D.calc(p).price; paintFicha(); }); paintFicha(); } } : null,
+      FB.can("margins") && i > 0 ? { icon: "circle-check", label: "Ponerlo en uso", sub: "El precio sale de su costo", onClick: function () { useSup(p, i, "Ahora está en uso " + su.name); } } : null,
       { icon: "truck", label: "Ver el proveedor", onClick: function () { FB.go("supplier"); } },
       FB.can("mergeProducts") ? { icon: "split", label: "Separar", sub: "Hace otro producto con lo de " + su.name, net: true, onClick: function () { split(p, i); } } : null
     ] });
@@ -529,13 +553,15 @@
     inp.addEventListener("input", function () { clr.hidden = !inp.value; clearTimeout(t); t = setTimeout(function () { S.q = inp.value; S.changed = {}; render(); }, 180); });
     inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { var v = inp.value.trim(), c = list.filter(function (p) { return p.barcode === v && !p.discontinued; }); if (c.length === 1) { inp.blur(); openFicha(c[0]); } } });
     clr.addEventListener("click", function (e) { e.preventDefault(); setQuery(""); });
-    $('[data-act="photo"]').addEventListener("click", function (e) { e.preventDefault(); if (S.ai === "off") FB.toast("La IA está apagada: buscá tipeando o escaneá", { icon: "sparkles" }); else photoSearch(); });
+    var pb = $('[data-act="photo"]');
+    if (!(FB.ext.installed("duplicates-history") && FB.ext.installed("ai"))) pb.parentNode.removeChild(pb);   // 07 · R17.2, R17.3: sin las dos, no está
+    else pb.addEventListener("click", function (e) { e.preventDefault(); if (S.ai === "off") FB.toast("La IA está apagada: buscá tipeando o escaneá", { icon: "sparkles" }); else photoSearch(); });
     $('[data-act="scan"]').addEventListener("click", scan);
     $('[data-act="screen-more"]').addEventListener("click", screenMenu);
     FB.on(function () { render(); paintFicha(); });
     FB.addState({ id: "catalog", label: "El catálogo", value: S.catalog, options: [["full", "Con productos"], ["empty", "Vacío: todavía no hay listas"]], onChange: function (v) { FB.reloadWith("catalog", v); } });
     FB.addState({ id: "open", label: "Abrir la ficha de", value: q0.get("p") || "hammer", options: [["none", "Ninguno: la lista"], ["hammer", "Martillo · dos proveedores"], ["teflon", "Cinta de teflón · sin precio"], ["holesaw", "Sierra copa · dado de baja"], ["kit", "Kit canilla · combo"], ["key", "Copia de llave · servicio"]], onChange: function (v) { FB.reloadWith("p", v); } });
-    FB.addState({ id: "ia", label: "Buscar con una foto (IA)", value: S.ai, options: [["on", "Prendida"], ["off", "Apagada en Administración"]], onChange: function (v) { FB.reloadWith("ia", v); } });
+    if (FB.ext.installed("duplicates-history") && FB.ext.installed("ai")) FB.addState({ id: "ia", label: "Buscar con una foto (IA)", value: S.ai, options: [["on", "Prendida"], ["off", "Apagada en Administración"]], onChange: function (v) { FB.reloadWith("ia", v); } });
     FB.addState({ id: "photo", label: "La foto", value: q0.get("photo") || "", options: [["", "Sale bien"], ["heic", "Formato que no sirve"], ["unknown", "Claude no la reconoce"]], onChange: function (v) { FB.reloadWith("photo", v); } });
     FB.addState({ id: "save", label: "Al guardar un cambio", value: S.race ? "race" : S.applying ? "applying" : S.fail ? "fail" : "", options: [["", "Se guarda"], ["race", "Otra persona lo cambia (Martillo, a los 2,5 s)"], ["applying", "Se está aplicando una lista"], ["fail", "Falla una vez"]], onChange: function (v) {
       var u = new URL(location.href); ["race", "applying", "fail"].forEach(function (k) { u.searchParams.delete(k); }); if (v) u.searchParams.set(v, "1"); location.href = u.toString(); } });

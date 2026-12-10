@@ -324,7 +324,8 @@
       stock: stock, entered: cp.uncounted ? cp.uncounted.entered : null, min: cp.min || null,
       low: !cp.kind && stock != null && !!cp.min && stock < cp.min, reserved: x.reserved || cp.reserved || 0, reservedFor: x.reservedFor || null,
       pack: cp.boxOf || null, sector: cp.sector ? sectorId(cp.sector) : null, photo: cp.photo || cp.phonePhoto || null,
-      s: s, discontinued: !!cp.discontinued, offer: C.offerOf(cp), kind: cp.kind || null };
+      s: s, discontinued: cp.discontinued ? (function () { var L = C.list(cp.discontinued.from), sup = L && C.SUP[L.sid];   // 07 · pantalla 2: por qué se dio de baja
+        return { gone: !!(sup && sup.inactive), since: L ? C.long(L.date) : "" }; })() : false, offer: C.offerOf(cp), kind: cp.kind || null };
     if (cp.kind === "combo") p.components = cp.comps.map(function (c) { var q = C.PROD[c.pid]; return { pid: c.pid, desc: q.desc, brand: q.brand, qty: c.qty, price: C.price(q).value }; });
     return p;
   }

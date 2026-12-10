@@ -34,7 +34,7 @@
       (noSale ? '<div class="notice urgent">' + FB.icon("shield-alert", "icon") + '<span class="grow"><b>Cambio sin la venta.</b> Lo que vuelve vale su precio de hoy y nunca se devuelve dinero: solo cambio o saldo a favor. Queda en las anomalías con tu nombre.</span></div>' : "") +
       (late && !expired ? '<div class="notice urgent">' + FB.icon("clock", "icon") + '<span class="grow">Pasaron ' + sale.daysAgo + " días: el plazo es " + PLAZO + ". Solo se acepta lo fallado, dentro de la garantía (6 meses). Tildá «Fallado» en lo que vuelve.</span></div>" : "") +
       '<div class="rx">' +
-      '<div class="rx-col"><div class="sec-title"><span class="steps"><span class="st on"><b>1</b>Qué vuelve</span></span><span class="grow"></span><span class="t-detail" style="font-weight:600">↑ ↓ y + −</span></div>' +
+      '<div class="rx-col"><div class="sec-title"><span class="steps"><span class="st on"><b>1</b>Qué vuelve</span></span><span class="grow"></span><span class="t-detail key-only" style="font-weight:600">↑ ↓ y + −</span></div>' +
       (noSale ? '<div class="rx-search"><label class="search" for="rx-back-q"><i class="icon" data-icon="search"></i><input id="rx-back-q" data-key="V" placeholder="Buscá lo que trae, en el catálogo" autocomplete="off"><span class="hint">Enter</span></label><div class="rx-results" data-res="back"></div></div>' : "") +
       '<div class="rx-list" data-back></div></div>' +
       '<div class="rx-col"><div class="sec-title"><span class="steps"><span class="st"><b>2</b>Qué se lleva</span></span><span class="grow"></span><span class="t-detail" style="font-weight:600">si es un cambio</span></div>' +

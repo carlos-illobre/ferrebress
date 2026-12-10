@@ -65,6 +65,7 @@
   bar.innerHTML = '<div class="sb">' +
     '<div class="sb-find"><label class="search" for="sl-q"><i class="icon" data-icon="search"></i><input id="sl-q" placeholder="Buscá o escaneá" autocomplete="off" spellcheck="false" enterkeyhint="search">' +
     '<button class="clear" data-act="clear-q" hidden aria-label="Borrar"><i class="icon-s" data-icon="x"></i></button>' +
+    '<button class="in-btn" data-act="photo" data-net aria-label="Buscar con una foto"><i class="icon" data-icon="camera"></i></button>' +
     '</label>' +
     '<button class="btn btn-dark scan" data-act="scan" aria-label="Escanear"><i class="icon-l" data-icon="scan-barcode"></i></button></div>' +
     '<div class="sb-pay"><button class="sb-total" data-act="explain"><span class="t-label" data-count></span><span class="big" data-total></span></button>' +
@@ -448,7 +449,6 @@
       { icon: "circle-pause", label: "Dejar en espera", disabled: !has, onClick: hold },
       { icon: "circle-play", label: "Retomar", sub: nh ? nh + (nh === 1 ? " en espera o pasada" : " en espera o pasadas") : "No hay ninguna en espera", disabled: !nh, end: nh ? '<span class="count">' + nh + "</span>" : "", onClick: holdsSheet },
       { icon: "monitor-up", label: "Pasar a la caja", disabled: !has, net: true, onClick: toRegister },
-      { icon: "camera", label: "Buscar con una foto", sub: S.ai === "off" ? "La IA está apagada" : "", disabled: S.ai === "off", net: true, onClick: photoSearch },
       "sep",
       { icon: "pencil", label: "Ítem libre", onClick: function () { freeItem(""); } },
       { icon: "percent", label: S.totalDisc ? "Cambiar el descuento del total" : "Descuento sobre el total", disabled: !has, onClick: function () { discount(null); } },
@@ -483,6 +483,12 @@
     clr.addEventListener("click", function (e) { e.preventDefault(); inp.value = ""; clr.hidden = true; closeResults(); });
     document.addEventListener("click", function (e) { if (!e.target.closest(".sb-results") && !e.target.closest(".sb-find")) closeResults(); });
     $('[data-act="scan"]').addEventListener("click", scan);
+    var pb = $('[data-act="photo"]');
+    if (!(FB.ext.installed("duplicates-history") && FB.ext.installed("ai"))) pb.parentNode.removeChild(pb);   // 07 · R17.2, R17.3: sin las dos, no está
+    else {
+      if (S.ai === "off") { pb.classList.add("is-off"); pb.setAttribute("aria-label", "Buscar con una foto: la IA está apagada"); }
+      pb.addEventListener("click", function (e) { e.preventDefault(); photoSearch(); });
+    }
     $('[data-act="charge"]').addEventListener("click", charge);
     $('[data-act="explain"]').addEventListener("click", function () { if (S.lines.length) explainTotal("total"); });
     $('[data-act="more"]').addEventListener("click", moreMenu);

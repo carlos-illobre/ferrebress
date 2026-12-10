@@ -3,7 +3,7 @@
 La versión 1.5 es la maqueta final (constitución, etapa 2b). Se revisó pantalla por pantalla contra
 las reglas aprobadas de cada capítulo y se corrigió en su lugar. Acá está en qué se aparta hoy de lo
 que había hecho el diseñador, y por qué. Lo que vale para todas las pantallas está en «El kit» y en
-«En todas las pantallas»; lo que queda para Carlos, al final.
+«En todas las pantallas»; lo que contestó Carlos, al final.
 
 ## El kit (`common/`)
 
@@ -336,23 +336,132 @@ En los dos: el aviso de copia vieja (15 · R6.6).
 
 ### Atajos de teclado (extensión), el ojo y la captura tapada
 
-- **El núcleo no tiene teclado (00 · R12, Zócalo 13).** «Atajos de teclado» es una extensión más (`shortcuts`, «Para vos», en la tienda). Sin ella no aparecen la letra de Alt en las esquinas, las teclas dentro de los botones (Enter, Esc, /) ni el mapa de atajos, y las teclas de las pantallas no hacen nada: el marco deja pasar solo Tab, Espacio, Enter y Esc, y los campos se siguen escribiendo. Estado del panel: «Atajos de teclado» (instalada o no); de arranque, instalada. Las ayudas «?» que nombran una tecla no se cambiaron.
+- **El núcleo no tiene teclado (00 · R12, Zócalo 13).** «Atajos de teclado» es una extensión más (`shortcuts`, «Para vos», en la tienda). Sin ella no aparecen la letra de Alt en las esquinas, las teclas dentro de los botones (Enter, Esc, /) ni el mapa de atajos, y las teclas de las pantallas no hacen nada: el marco deja pasar solo Tab, Espacio, Enter y Esc, y los campos se siguen escribiendo. Estado del panel: «Atajos de teclado» (instalada o no); de arranque, instalada. Las ayudas «?» que nombran una tecla, sin la extensión, explican solo con el mouse (ver «El cierre»).
 - **`keyboard-shortcuts`, nueva (solo en la computadora):** Configuración → Atajos de teclado (el renglón aparece en Configuración solo con la extensión). Las acciones por parte, cada una con su tecla: se toca, se aprieta la tecla nueva y queda. Si la usa otra acción de la misma pantalla o de toda la aplicación, el aviso «Alt + S ya es «En espera»» con «Cambiarlas de lugar» y «Cancelar»; las teclas del navegador (Ctrl + W, Ctrl + T, F5…) y las de moverse (flechas, Tab) se rechazan con su porqué. «Volver a como viene» en cada atajo cambiado y para todos (con «Deshacer»), «Sin tecla», el buscador e «Imprimir» (el mapa). Estados: con atajos cambiados o ninguno, sin tecla, esperando la tecla, el choque, una del navegador y una de moverse. Las teclas que elige la persona no se reflejan en las demás pantallas de la maqueta.
 - **El ojo, en la barra de arriba de todas las pantallas (Zócalo 00 · R1.13 a R1.16; 00 · R1.13).** Al tocarlo, los importes sensibles pasan a «$ ••••»: costos, márgenes (y los precios de los márgenes rápidos), la ganancia, la caja y los cierres, las ventas del día, la deuda con proveedores, las cuentas corrientes y «Cómo va el negocio». Los precios de venta y el total de la venta en curso siguen a la vista. Queda cerrado o abierto en el dispositivo (`FB.eye`). No se ve para quien no puede ver ningún importe sensible; el panel tiene «El ojo» (abierto, cerrado o sin ojo). En la computadora, con la extensión, Alt + Mayús + O.
 - **Vender ya no tiene ojo propio** (10 · R2.3): ni el botón de la computadora ni «Ver costos» en el menú del celular; los costos se tapan con el ojo de arriba.
 - **Cerrar la caja (14 · R4.1):** cada paso tiene «Siguiente» y el último, «Guardar», en los dos dispositivos (antes, «Ver la diferencia», «Seguir con el fondo»… y «Guardar el cierre»).
 - **El chat con la IA (08 · R10.18):** un campo de un solo renglón que se manda con «Mandar» o con Enter, con o sin la extensión (antes, un texto de varios renglones con Mayús + Enter).
-- **El dibujo de un proceso (Zócalo 12 · R4.6):** los botones dicen «−» y «+» (antes, lupas), siempre a la vista, y la rueda del mouse achica y agranda, en el editor y al mirarlo; con la extensión, también + y −. Pellizcar en el celular no se dibujó.
+- **El dibujo de un proceso (Zócalo 12 · R4.6):** los botones dicen «−» y «+» (antes, lupas), siempre a la vista, y la rueda del mouse achica y agranda, en el editor y al mirarlo; con la extensión, también + y −. En el celular, también pellizcando (ver «El cierre»).
 - **Listas:** el orden de los descuentos ya no se cambia con Alt y las flechas (quedaba una variable sin uso en el proveedor; se sacó).
 - **La captura de «Algo salió mal» y de un aviso (00 · R9.4):** al agrandarla en el aviso (`ticket`, los dos dispositivos) se ve una ficha con el producto y su precio a la vista, y tapados el costo, el margen, el proveedor, el cliente, el CUIT y el saldo, con «Se tapan los datos personales y todo lo que pide un permiso, aunque quien avisa lo vea». El «?» de «Algo salió mal» y el de «Avisar» dicen lo mismo (antes, «sin datos de clientes ni costos»).
 
+### El cierre: lo que faltaba de la auditoría
+
+Lo último que faltaba contra las reglas, para cerrar el diseño. Las capturas de los estados que no se ven
+al abrir la pantalla están en `shots/` (claras y oscuras, `<pantalla>-<caso>-light.png` y `-dark.png`);
+las de `products` (computadora), `sale` y `accountant` (los dos), rehechas en su carpeta.
+
+**El kit**
+- **Buscar con una foto, también en la computadora (07 · R15.1; 10 · R2.16).** Antes, «Solo celular». Ahora
+  la cámara está al lado de la búsqueda de Productos y de Vender, y la foto la saca el celular vinculado,
+  como los códigos del lector: «Sacale la foto con el celular», después «Claude está mirando la foto…» en
+  la caja (tipear lo cancela) y las palabras quedan escritas y buscadas; si no la reconoce, «No pude
+  reconocerla: escribí qué es». Sin celular vinculado, la cámara dice «Vinculá el celular» y al tocarla
+  ofrece vincularlo; con el celular esperando o desconectado, «Abrí Ferrebress en el celular». Apagada,
+  diciendo por qué, sin conexión, sin clave, con el tope o con la IA apagada. Es una pieza del kit
+  (`[data-photo-slot]` en `frame.js`), con dos estados nuevos del panel: «Buscar con una foto» y «La
+  foto, al mirarla Claude». Capturas: `desktop-products-photo-search`, `desktop-sale-photo-search-result`,
+  `desktop-sale-photo-search-no-phone`.
+- **Sin «Duplicados e historia» o sin «IA», no hay cámara (07 · R17.2, R17.3)**, en los dos dispositivos
+  (antes, el celular la mostraba igual).
+- **«Para vos» es de cada persona (Zócalo 07 · R11.1, R11.2).** Antes lo instalado era uno solo para
+  todos. Ahora lo «Para toda la ferretería» se guarda una vez (`fb-v15-ext`) y lo «Para vos»
+  (Configuración completa, Espejo, Atajos de teclado), por persona (`fb-v15-ext-me-<persona>`): si el
+  Administrador desinstala Espejo, el Vendedor la sigue teniendo. Los valores del panel «Extensiones
+  instaladas» valen para las dos personas. El Vendedor ve una «Para toda la ferretería» instalada como
+  «Instalada», sin botón (antes, «Instalada para toda la ferretería»). Captura:
+  `desktop-extension-store-seller-installed` y `phone-…`.
+- **Las ayudas «?» que nombran teclas (18; Zócalo 13 · R1.3).** Lo que habla del teclado va marcado una
+  vez y el marco lo muestra solo con «Atajos de teclado»: `.key-only` en las ayudas de `<template>` y
+  `{{…}}` en las de texto, con `{{con teclas||con el mouse}}` cuando hace falta decirlo de otro modo
+  (`.mouse-only`). Sin la extensión, la ayuda explica solo con el mouse. Se marcaron las 17 de la
+  auditoría (`ai-settings`, `anomalies` —esa ayuda es solo del teclado: sin la extensión no está—,
+  `process-editor`, `sale`, `ticket`, `all-tickets`, `counts`, `duplicates`, `manual`,
+  `price-list-review`, `price-lists`, `processes`, `products`, `stock`, `to-buy`, `unreported-errors`),
+  más el pie de teclas de los resultados de Vender, el «↑ ↓ y + −» de Cambiar o devolver y el «↑ ↓ o su
+  número» de los motivos de stock. Ctrl + V para pegar la foto queda: es del navegador. Capturas:
+  `desktop-sale-help-no-shortcuts`, `desktop-sale-help-shortcuts`, `desktop-process-editor-help-no-shortcuts`.
+
+**07 · Catálogo**
+- **`products`, celular: el proveedor elegido a mano (07 · R10.4).** Antes solo estaba «Ponerlo en uso».
+  Ahora, si hay uno más barato que cuenta, el aviso «Distribuidora Norte lo tiene a $ 3.362,00, un 21 %
+  menos» con «Pasar a Distribuidora Norte» y «Volver al más barato»; sin uno más barato, «Elegido a mano ·
+  Volver al más barato». Con «Cambiar márgenes», con «Deshacer». El «…» de cada proveedor está también
+  para quien solo tiene «Cambiar márgenes». Captura: `phone-products-cheaper-supplier`.
+- **`products`, celular: «Su proveedor se dio de baja»**, como en la computadora (antes, todos decían «desde
+  la lista del 04/11/2026»). Captura: `phone-products-supplier-gone`.
+- **`products`, computadora: el catálogo vacío**, como estado del panel («El catálogo»), con «Todavía no
+  hay productos» y su «?». Captura: `desktop-products-empty-catalog`.
+
+**10 · Vender**
+- **`sale`, celular: la cámara al lado de la búsqueda (10 · R2.16)**, como en Productos; antes estaba en el
+  «…».
+- **`free-items`, los dos: «Volver a revisar» (10 · R2.9).** Cada revisado lo tiene; vuelve a «Por revisar»
+  con «Deshacer». En la computadora, con el teclado, en «Otras cosas» del ítem (no es letra fija). Capturas:
+  `desktop-free-items-back-to-review`, `phone-free-items-back-to-review`.
+- **`today-sales`, los dos: «Elegir fecha» (10 · pantalla 4).** Antes, «Otro día» también en el campo de
+  la fecha; el botón sigue siendo «Otro día» y abre los últimos 7 días (antes, 5) y «Elegir fecha». En el
+  celular, «Elegir fecha» es nueva: una hoja con el calendario. Capturas: `desktop-today-sales-pick-date`,
+  `phone-today-sales-pick-date`.
+
+**13 · Clientes**
+- **`charge`, celular:** después de cobrar una cuenta, el aviso dice «Enviar recibo» (antes, «Recibo») y
+  abre «Enviar el recibo», como en la computadora (13 · pantalla 4).
+
+**14 · Negocio**
+- **`accountant`, los dos: «IVA incluido» (14 · pantalla 12, R16.3).** Las compras con factura B y C llevan
+  su total como neto con la marca «IVA incluido» (antes, la C decía «sin IVA discriminado» y no había
+  ninguna B). Capturas: `desktop-accountant-vat-included`, `phone-accountant-vat-included`.
+
+**05 · Quién hizo qué**
+- **`audit-tape`, celular:** el panel «Estados» suma «La cinta: con demasiadas acciones», como la
+  computadora. Captura: `phone-audit-tape-too-many`.
+
+**16 · Conteos**
+- **`count`, celular:** el panel suma «Recién empezado» (nada contado, «Abierto por vos», el aviso de que
+  no se ve el stock) y «Al escanear: un código que no es de ningún producto» (el aviso con «Encontrado sin
+  producto» y «Ahora no»), como la computadora. Capturas: `phone-count-just-started`,
+  `phone-count-unknown-code`.
+- **`sectors`, celular:** los botones dicen «Subir» y «Bajar» con su texto (antes, solo flechas con ese
+  nombre para el lector de pantalla), como en la computadora y en Listas (16 · R2.2). La barra lo
+  dice («Subir» y «Bajar» lo mueven un lugar) y el «?» nombra «Cambiar el orden», que es como se llama en el
+  «…». En la computadora ya no hay Alt y las flechas: solo «Subir», «Bajar» y arrastrar. Captura:
+  `phone-sectors-up-down`.
+- **`supplier-account`, celular:** el panel ya dejaba elegir el proveedor («El proveedor»); se revisó y
+  anda igual que en la computadora.
+
+**17 · Procesos**
+- **`process-editor`, los dos: «¿Después de qué respuesta?» (Zócalo 12 · pantalla 3, R4.1).** Al agregar un
+  paso o una decisión después de una decisión con más de una respuesta, se elige de cuál cuelga, con lo que
+  hoy sigue a cada una; antes colgaba de la primera libre. Capturas:
+  `desktop-process-editor-which-answer`, `phone-process-editor-which-answer`.
+- **`process` y `process-editor`, celular: pellizcar achica y agranda (Zócalo 12 · R4.6)**, además de «−» y
+  «+»; cada 12 % de cambio entre los dedos es un paso.
+
+**El inventario (`screens.md`)**
+- `photo-search` dejó de ser «Solo celular».
+- La cuenta de las carpetas: 64 con página en `desktop/` y 63 en `phone/` (las mismas, menos
+  `keyboard-shortcuts`), más `soon/`. `soon/` no va en `index.json` (no es una pantalla de
+  `v1/screens.md`: toma el id que le pidan) y `send-invoice/` es solo el módulo de «Mandar la factura»,
+  sin página ni capturas propias.
+
+## Lo que contestó Carlos
+
+- **«Para vos» es por persona**: cada persona tiene las suyas; lo «Para toda la ferretería» es igual para
+  todos. Hecho (ver «El cierre»).
+- **El Vendedor ve «Instalada», sin botón**, en una «Para toda la ferretería» ya instalada. Hecho.
+- **Los lectores que ya escribió la IA siguen leyendo** sin «Lectores generados por IA» instalada; se
+  esconde solo lo conversado (08 · R17.8). Queda como estaba.
+- **La tecla del ojo es Alt + Mayús + O.** Queda.
+- **«Avisar» va en Alt + Mayús + A.** Queda.
+- **La rueda del mouse achica y agranda el dibujo de un proceso**; para recorrerlo se arrastra o se usan las
+  barras. Queda.
+- **Los sectores del depósito se ordenan solo con «Subir» y «Bajar»**, sin Alt y las flechas (ya sacado de
+  `desktop/sectors/sectors.js`), en los dos dispositivos.
+- **«Buscar con una foto» va también en la computadora**, con la foto del celular vinculado. Hecho.
+- **Las ayudas que nombran teclas**, solo con «Atajos de teclado». Hecho.
+
 ## Lo que queda para Carlos
 
-- Nada del kit queda pendiente: lo que estaba en esta lista está corregido (ver «El kit»).
-- **¿Las «Para vos» son por persona?** En la maqueta, lo instalado es uno solo para todos: «Configuración completa» y «Espejo» dicen «Instalada para vos», pero el Vendedor y el Administrador ven lo mismo.
-- **¿Qué ve el Vendedor de una «Para toda la ferretería» ya instalada?** Se puso «Instalada», sin botón.
-- **Los lectores que ya escribió la IA siguen leyendo sin la extensión instalada** (se esconde solo lo conversado). ¿Está bien, o dejan de usarse?
-- **La tecla del ojo es Alt + Mayús + O,** porque ninguna letra sola con Alt estaba libre en todas las pantallas. ¿Va esa, u otra?
-- **«Avisar» queda en Alt + Mayús + A**, por lo mismo. ¿Está bien?
-- **La rueda del mouse en el dibujo de un proceso achica y agranda;** para recorrerlo se arrastra o se usan las barras. ¿O la rueda recorre y achica solo con Ctrl, como en otros programas?
-- **Los sectores del depósito** se ordenan con «Subir» y «Bajar» y, con la extensión, también con Alt y las flechas. ¿Queda así, o se saca también lo de las flechas?
+Nada: lo que estaba acá está contestado y pasó a «Lo que contestó Carlos».

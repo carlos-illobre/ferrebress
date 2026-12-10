@@ -2,7 +2,8 @@
    Arriba, cuánto va y quiénes cuentan; la lista, primero lo que falta y después lo contado;
    abajo, a mano del pulgar: el buscador y «Escanear»; «Contar escaneando» es una forma de «Escanear», que se elige
    al abrir la cámara (R4.4). «Revisar y cerrar» siempre a la vista: uno más mientras falta contar; con todo contado, la acción principal (R6.1).
-   Estados: ?sector=open|empty|done · ?lost=1 (renglones perdidos al volver la conexión, R8.5) */
+   Estados: ?sector=open|empty|done · ?new=1 (recién empezado) · ?offer=1 (se leyó un código que no es de ningún
+   producto, R4.6) · ?lost=1 (renglones perdidos al volver la conexión, R8.5). Los mismos que la computadora. */
 (function () {
   "use strict";
   var FB, $, $$, D = window.PDATA;
@@ -45,8 +46,11 @@
     { id: "gloves", desc: "Guantes de trabajo moteados talle 9", brand: "Segurtec", code: "SG-GM9", unit: "un.", from: "Mostrador", barcode: "7790001000932" }
   ];
   var FOUND = [{ desc: "Llave de paso 1\" sin marca, sin código", qty: 2, who: "ag" }];
-  var S = { q: "", fresh: null, discarded: false, empty: q0.get("sector") === "empty", lost: q0.get("lost") === "1" };
+  var S = { q: "", fresh: null, discarded: false, empty: q0.get("sector") === "empty", lost: q0.get("lost") === "1",
+    fresh0: q0.get("new") === "1", offer: q0.get("offer") === "1" ? "0779123400019" : null };
   if (S.empty) { ROWS = []; FOUND = []; }
+  // ?new=1: recién empezado, nada contado todavía (como la computadora)
+  if (S.fresh0) { ROWS.forEach(function (r) { r.counted = null; r.who = null; r.when = null; r.pending = false; }); FOUND = []; }
   // ?sector=done: todo contado, «Revisar y cerrar» queda a la vista (E88)
   if (q0.get("sector") === "done") ROWS.forEach(function (r) { if (r.counted == null) { r.counted = 4; r.who = "ag"; r.when = "11:40"; } });
 
@@ -59,7 +63,7 @@
     '<button class="btn btn-dark scan" data-act="scan" aria-label="Escanear"><i class="icon-l" data-icon="scan-barcode"></i></button></div>' +
     '<div class="cb-acts" data-review-row hidden><button class="btn lg btn-primary" data-act="review" data-net data-perm-btn="adjustStock"><i class="icon" data-icon="list-checks"></i>Revisar y cerrar</button></div></div>';
   var main = document.createElement("main"); main.id = "screen";
-  main.innerHTML = '<div data-copy></div><div data-lost></div><div data-head></div><div data-list></div>';
+  main.innerHTML = '<div data-copy></div><div data-lost></div><div data-offer></div><div data-head></div><div data-list></div>';
   document.body.insertBefore(main, document.body.firstChild);
   document.body.insertBefore(bar, document.body.firstChild);
   document.body.insertBefore(tpl, document.body.firstChild);
@@ -81,12 +85,21 @@
     FB.decorate(el);
     var b = $('[data-act="lost-ok"]', el); if (b) b.addEventListener("click", function () { S.lost = false; renderLost(); });
   }
+  // 16 · R4.6: «Encontrado sin producto» se ofrece después de leer un código que no es de ningún producto
+  function renderOffer() {
+    var el = $("[data-offer]");
+    el.innerHTML = S.offer ? '<div class="notice fade-in" style="margin-bottom:12px;flex-wrap:wrap">' + FB.icon("scan-barcode", "icon") + '<div class="grow">El código <b class="num">' + S.offer + '</b> no es de ningún producto</div>' +
+      '<div style="display:flex;gap:8px;flex-basis:100%"><button class="btn btn-dark sm" data-act="found-offer">' + FB.icon("plus", "icon-s") + 'Encontrado sin producto</button><button class="btn btn-plain sm" data-act="no-offer">Ahora no</button></div></div>' : "";
+    FB.decorate(el);
+    var b = $('[data-act="found-offer"]', el); if (b) b.addEventListener("click", function () { var c = S.offer; S.offer = null; renderOffer(); found(c); });
+    b = $('[data-act="no-offer"]', el); if (b) b.addEventListener("click", function () { S.offer = null; renderOffer(); });
+  }
   function renderHead() {
     var el = $("[data-head]"), done = counted().length, all = ROWS.length;
-    var people = [WHO.ag, me()];
-    el.innerHTML = '<div class="card cn-head"><div class="r1"><span class="big num">' + done + " de " + all + '</span><span class="t-detail">contados</span><span class="pill outline">Abierto por Ana · hoy 9:10</span></div>' +
+    var people = S.fresh0 ? [me()] : [WHO.ag, me()];
+    el.innerHTML = '<div class="card cn-head"><div class="r1"><span class="big num">' + done + " de " + all + '</span><span class="t-detail">contados</span><span class="pill outline">' + (S.fresh0 ? "Abierto por vos · hoy 11:40" : "Abierto por Ana · hoy 9:10") + '</span></div>' +
       '<div class="meter"><b style="transform:scaleX(' + (all ? done / all : 0) + ')"></b></div>' +
-      '<div class="cn-who"><span class="live" aria-hidden="true"></span><span class="faces">' + people.map(function (p, i) { return '<span class="avatar xs' + (i ? " pine" : "") + '">' + p.ini + "</span>"; }).join("") + "</span>Contando ahora: Ana y vos</div></div>";
+      '<div class="cn-who"><span class="live" aria-hidden="true"></span><span class="faces">' + people.map(function (p, i) { return '<span class="avatar xs' + (i ? " pine" : "") + '">' + p.ini + "</span>"; }).join("") + "</span>Contando ahora: " + (S.fresh0 ? "vos" : "Ana y vos") + "</div></div>";
     FB.decorate(el);
   }
   function rowTodo(r) {
@@ -140,7 +153,7 @@
     rv.disabled = off;
     $('[data-act="scan"]').disabled = $("#cn-q").disabled = S.discarded;
   }
-  function render() { renderLost(); renderHead(); renderList(); paintBar(); }
+  function render() { renderLost(); renderOffer(); renderHead(); renderList(); paintBar(); }
   function row(id) { return ROWS.filter(function (r) { return r.id === id; })[0]; }
 
   /* ---------------- El renglón: la cantidad (R4.3, R4.5, R4.9) ---------------- */
@@ -337,6 +350,9 @@
     }
     FB.on(function () { render(); });
     FB.addState({ id: "sector", label: "El sector", value: S.empty ? "empty" : "open", options: [["open", "Sanitarios · 18 de 26"], ["empty", "Sin productos todavía"]], onChange: function (v) { FB.reloadWith("sector", v); } });
+    FB.addState({ id: "new", label: "El conteo", value: S.fresh0 ? "1" : "", options: [["", "Sanitarios, abierto: 18 de 26"], ["1", "Recién empezado"]], onChange: function (v) { FB.reloadWith("new", v); } });
+    FB.addState({ id: "offer", label: "Al escanear", value: S.offer ? "1" : "", options: [["", "Un código de un producto"], ["1", "Un código que no es de ningún producto"]], onChange: function (v) { FB.reloadWith("offer", v); } });
+    if (S.fresh0) FB.toast("Empezaste el conteo de " + SEC.name + ": no se ve el stock mientras contás");
     FB.addState({ id: "lost", label: "Al volver la conexión", value: S.lost ? "1" : "0", options: [["0", "Todo se mandó"], ["1", "Se perdieron 3 renglones"]], onChange: function (v) { FB.reloadWith("lost", v); } });
   });
 })();

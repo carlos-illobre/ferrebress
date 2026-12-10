@@ -28,7 +28,7 @@
     }).join("") + "</div></section>";
     var due = D.sectors.filter(function (s) { return scenario !== "uptodate" && D.due[s.id] && D.due[s.id][0] > 0; }).sort(function (a, c) { return D.due[c.id][0] - D.due[a.id][0]; });
     if (due.length) {
-      html += '<section class="ct-block"><div class="dp-group-head"><span class="t-section">Para contar</span><button class="help-q" data-help="#help-abc" data-help-title="Para contar">?</button></div><template id="help-abc"><p>Primero, los sectores con más productos de conteo vencido.</p><p>Los <b>A</b> se cuentan cada mes; los <b>B</b>, cada 3; los <b>C</b>, cada 6.</p><p><b>↑ ↓</b> recorren y <b>Enter</b> abre el conteo del elegido.</p></template>' +
+      html += '<section class="ct-block"><div class="dp-group-head"><span class="t-section">Para contar</span><button class="help-q" data-help="#help-abc" data-help-title="Para contar">?</button></div><template id="help-abc"><p>Primero, los sectores con más productos de conteo vencido.</p><p>Los <b>A</b> se cuentan cada mes; los <b>B</b>, cada 3; los <b>C</b>, cada 6.</p><p class="key-only"><b>↑ ↓</b> recorren y <b>Enter</b> abre el conteo del elegido.</p></template>' +
         '<div class="table-wrap"><table class="table"><thead><tr><th>Sector</th><th class="r">Vencidos</th><th>Por letra</th><th>Último conteo</th><th></th></tr></thead><tbody data-list>' + due.map(function (s) {
           var d = D.due[s.id];
           return '<tr data-row data-sec="' + s.id + '"><td><span class="t-row">' + s.name + '</span><small class="quieter" style="display:block">' + s.count + " productos</small></td>" +

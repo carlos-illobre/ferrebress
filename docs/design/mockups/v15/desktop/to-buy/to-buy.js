@@ -54,7 +54,7 @@
     '    <div class="chips" data-chips></div>' +
     "  </div>" +
     '  <div class="tb-scroll" data-wrap></div>' +
-    '  <template id="help-tobuy"><p>Lo que hay que pedir, por proveedor: lo que bajó de su mínimo, lo que pidió un cliente y lo que se pasó desde «No llevó».</p><p>La cantidad sugerida ya descuenta lo que está pedido y se redondea a cajas enteras si el producto «viene de a N».</p><p>Vienen tildados los que tienen cantidad. «Armar pedido» lleva al borrador del proveedor.</p><p><b>↑ ↓</b> recorren, <b>Espacio</b> tilda, <b>Enter</b> va a la cantidad.</p></template>' +
+    '  <template id="help-tobuy"><p>Lo que hay que pedir, por proveedor: lo que bajó de su mínimo, lo que pidió un cliente y lo que se pasó desde «No llevó».</p><p>La cantidad sugerida ya descuenta lo que está pedido y se redondea a cajas enteras si el producto «viene de a N».</p><p>Vienen tildados los que tienen cantidad. «Armar pedido» lleva al borrador del proveedor.</p><p class="key-only"><b>↑ ↓</b> recorren, <b>Espacio</b> tilda, <b>Enter</b> va a la cantidad.</p></template>' +
     '  <div data-bar></div>' +
     "</div>";
   document.body.insertBefore(main, document.body.firstChild);

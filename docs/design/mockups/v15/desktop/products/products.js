@@ -2,7 +2,7 @@
    y otros capítulos (pantalla 8): stock, sector, mínimo, «Viene de a N», combos, servicios, ofertas,
    dólares y el proveedor en uso. Adentro viven Separar (5), Historia (6), «Hay N» y «Sacar N» (09 · 3),
    la franja de la foto del celular (03 · 3) y «Armar un combo» (10 · R7.2). Unir (4) es ../duplicates/merge.js.
-   Estados por la dirección: ?p=<id> (la ficha abierta), ?save=ok|other|applying|fail|lost, ?phone=ok|lost|paused. */
+   Estados por la dirección: ?p=<id> (la ficha abierta), ?catalog=empty, ?save=ok|other|applying|fail|lost, ?phone=ok|lost|paused. */
 (function () {
   "use strict";
   var CAT = window.CAT, PH = CAT.PH;
@@ -15,6 +15,9 @@
     alert: null, uploading: null, req: null, photoErr: null, saving: false, mErr: null, bcErr: null
   };
   S.q = Q.has("q") ? Q.get("q") : (Q.has("p") ? "" : "tarugos");
+  // ?catalog=empty: el catálogo vacío, todavía sin listas (07 · pantalla 1), como en el celular
+  var emptyCat = Q.get("catalog") === "empty";
+  if (emptyCat) { CAT.PRODUCTS.length = 0; S.sel = null; S.q = ""; }
   var saveMode = Q.get("save") || "ok";
   var phoneMode = Q.get("phone") || "ok";
   var lastToast = null;
@@ -27,6 +30,7 @@
     '<div class="cat">' +
     '<div class="cat-left">' +
     '  <div class="cat-top"><label class="search lg" for="cat-q"><i class="icon" data-icon="search"></i><input id="cat-q" placeholder="Buscá un producto" autocomplete="off" spellcheck="false"><span class="hint">/</span></label>' +
+    '  <span data-photo-slot="#cat-q" data-photo-words="martillo carpintero"></span>' +   // 07 · R15.1: la foto la saca el celular vinculado
     '  <button class="btn btn-dark scan-btn" data-act="scan" data-key="E"><i class="icon" data-icon="scan-barcode"></i>Escanear</button></div>' +
     '  <div class="cat-filters">' +
     '    <div class="brand-box"><label class="search" for="cat-brand"><i class="icon-s" data-icon="tags"></i><input id="cat-brand" data-key="7" placeholder="Marca" autocomplete="off"><button class="clear" data-act="brand-clear" hidden aria-label="Sacar la marca"><i class="icon-s" data-icon="x"></i></button></label><div class="brand-sugg"></div></div>' +
@@ -36,7 +40,7 @@
     '    <button class="help-q" data-help="#help-cat-search" data-help-title="Buscar" aria-label="Cómo se busca">?</button>' +
     '    <span class="spacer"></span><span class="cat-counts"></span>' +
         "  </div>" +
-    '<template id="help-cat-search"><p>Por descripción, marca o código: el del proveedor o el de barras. Perdona un error de tipeo.</p><p><b>/</b> va a la búsqueda, <b>↑ ↓</b> eligen y <b>Esc</b> la vacía.</p><p>La marca y los filtros se suman a lo escrito.</p></template>' +
+    '<template id="help-cat-search"><p>Por descripción, marca o código: el del proveedor o el de barras. Perdona un error de tipeo.</p><p class="key-only"><b>/</b> va a la búsqueda, <b>↑ ↓</b> eligen y <b>Esc</b> la vacía.</p><p>La marca y los filtros se suman a lo escrito.</p></template>' +
     '  <div class="scan-slot"></div>' +
     '  <div class="card plist"><div class="plist-head"><span></span><span>Producto</span><span class="r">Stock</span><span class="r col-margin">Margen</span><span class="r">Precio</span></div><div class="plist-body"></div>' +
     '  </div>' +
@@ -865,6 +869,8 @@
       e.preventDefault(); useFile(items[0]);
     });
 
+    FB.addState({ id: "catalog", label: "El catálogo", value: emptyCat ? "empty" : "full", options: [["full", "Con productos"], ["empty", "Vacío: todavía no hay listas"]],
+      onChange: function (v) { var u = new URL(location.href); if (v === "empty") { u.searchParams.set("catalog", "empty"); u.searchParams.set("p", "none"); } else { u.searchParams.delete("catalog"); u.searchParams.delete("p"); } location.href = u.toString(); } });
     FB.addState({ id: "save", label: "Al guardar un cambio", value: saveMode, options: [["ok", "Se guarda bien"], ["other", "Otra persona lo cambió recién"], ["applying", "Se está aplicando una lista"], ["fail", "No se pudo guardar"], ["lost", "Te quitaron el permiso"]],
       onChange: function (v) { saveMode = v; FB.toast("El próximo cambio: " + { ok: "se guarda", other: "otra persona lo cambió recién", applying: "se está aplicando una lista", fail: "no se pudo guardar", lost: "te quitaron el permiso" }[v], { icon: "info" }); } });
     FB.addState({ id: "phone", label: "La foto del celular", value: phoneMode, options: [["ok", "Llega bien"], ["lost", "No llega: se corta en el camino"], ["paused", "El espejo está en pausa"]], onChange: function (v) { phoneMode = v; } });

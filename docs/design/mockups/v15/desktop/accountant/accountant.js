@@ -15,6 +15,7 @@
   ];
   var BUYS = [
     { label: "Facturas A", n21: 9820000, n105: 1150000, n27: 64000, other: 312400, docs: 38 },
+    { label: "Facturas B", n0: 236500, n21: 0, n105: 0, n27: 0, other: 0, docs: 3, noVat: true },   // R16.3: B y C, su total como neto, «IVA incluido»
     { label: "Facturas C", n0: 420000, n21: 0, n105: 0, n27: 0, other: 0, docs: 6, noVat: true },
     { label: "Notas de crédito A", n21: -96000, n105: 0, n27: 0, other: -2900, docs: 2 }
   ];
@@ -41,7 +42,7 @@
   function table(rows, tot, withOther) {
     var head = "<tr><th>Comprobante</th><th class=\"r\">Neto</th><th class=\"r\">IVA 21 %</th><th class=\"r\">IVA 10,5 %</th><th class=\"r\">IVA 27 %</th>" + (withOther ? '<th class="r">Otros impuestos y percepciones</th>' : "") + '<th class="r">Total</th></tr>';
     var tr = function (r, foot) {
-      return (foot ? "<tr>" : "<tr data-row>") + "<td>" + (foot ? "Total" : "<b style=\"font-weight:700\">" + r.label + '</b><span class="t-detail">' + FB.thousands(r.docs) + " comprobantes" + (r.noVat ? " · sin IVA discriminado" : "") + "</span>") + "</td>" +
+      return (foot ? "<tr>" : "<tr data-row>") + "<td>" + (foot ? "Total" : "<b style=\"font-weight:700\">" + r.label + '</b><span class="t-detail">' + FB.thousands(r.docs) + " comprobantes" + (r.noVat ? ' <span class="pill sm outline">IVA incluido</span>' : "") + "</span>") + "</td>" +
         '<td class="r num">' + M(r.net) + '</td><td class="r num">' + M(r.v21) + '</td><td class="r num">' + M(r.v105) + '</td><td class="r num">' + M(r.v27) + "</td>" +
         (withOther ? '<td class="r num other-col">' + M(r.other) + "</td>" : "") + '<td class="r num"><b>' + B.money2(r.total) + "</b></td></tr>";
     };

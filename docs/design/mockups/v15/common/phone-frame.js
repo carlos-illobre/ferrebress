@@ -112,7 +112,7 @@
   })();
 
   /* ---------------- Las extensiones instaladas (18; 00 · R12) ----------------
-     Las 16 de 18 · R7.2. Lo instalado se guarda en sessionStorage «fb-v15-ext» (lo cambia la tienda,
+     Las 16 de 18 · R7.2. Lo instalado se guarda en sessionStorage «fb-v15-ext» y, lo «Para vos», por persona (lo cambia la tienda,
      ../desktop/extension-store/, y el panel «Estados»); sin nada guardado, todas menos «Lectores generados por IA». ?ext=all|core|noai
      o ?ext=-processes,-counts (todas menos esas) lo fijan desde la dirección. Lo de una extensión que no
      está no aparece en el menú, en Más, en las pestañas ni en los permisos (00 · R12.2; 18 · R6.2). */
@@ -137,20 +137,38 @@
     if (v) return v.split(",").filter(function (x) { return EXT_IDS.indexOf(x) >= 0; });
     return null;
   }
+  /* «Para vos» (18 · R11.1, R11.2): cada persona tiene las suyas, en «fb-v15-ext-me-<persona>»; las «Para toda
+     la ferretería» son las mismas para todos, en «fb-v15-ext». Cambiar «Quién entró» recarga, así se leen de nuevo. */
+  var ME_EXT = ["settings-full", "mirror", "shortcuts"];
+  function isMe(x) { return ME_EXT.indexOf(x) >= 0; }
+  var EXT_PERSONA = (function () {
+    var p = null; try { p = new URLSearchParams(location.search).get("persona"); } catch (e) { p = null; }
+    if (!p) { try { p = JSON.parse(sessionStorage.getItem("fb-v15-phone-state") || "{}").persona; } catch (e) { p = null; } }
+    return p === "seller" ? "seller" : "admin";
+  })();
+  function readList(k) { try { var s = JSON.parse(sessionStorage.getItem(k) || "null"); return Array.isArray(s) ? s : null; } catch (e) { return null; } }
+  function writeList(k, l) { try { sessionStorage.setItem(k, JSON.stringify(l)); } catch (e) { /* sin almacenamiento */ } }
+  function meKey(p) { return EXT_KEY + "-me-" + p; }
+  // Las presetas del panel valen para las dos personas; instalar o desinstalar en la tienda, solo para quien entró
+  function extSaveAll(list) { writeList(EXT_KEY, list.filter(function (x) { return !isMe(x); })); ["admin", "seller"].forEach(function (p) { writeList(meKey(p), list.filter(isMe)); }); }
   var extSet = (function () {
     var q = null; try { q = extPreset(new URLSearchParams(location.search).get("ext")); } catch (e) { q = null; }
-    if (q) { try { sessionStorage.setItem(EXT_KEY, JSON.stringify(q)); } catch (e) { /* sin almacenamiento */ } return q; }
-    try { var s = JSON.parse(sessionStorage.getItem(EXT_KEY) || "null"); if (Array.isArray(s)) return s; } catch (e) { /* nada */ }
-    return EXT_IDS.filter(function (x) { return x !== "ai-readers"; });   // de arranque, la maqueta tiene una sin instalar, la pedida (18 · R12)
+    if (q) { extSaveAll(q); return EXT_IDS.filter(function (x) { return q.indexOf(x) >= 0; }); }
+    var def = EXT_IDS.filter(function (x) { return x !== "ai-readers"; });   // de arranque, la maqueta tiene una sin instalar, la pedida (18 · R12)
+    var shared = readList(EXT_KEY) || def, mine = readList(meKey(EXT_PERSONA)) || def.filter(isMe);
+    return EXT_IDS.filter(function (x) { return isMe(x) ? mine.indexOf(x) >= 0 : shared.indexOf(x) >= 0; });
   })();
   function installed(id) { return !id || extSet.indexOf(id) >= 0; }
-  function extSave(list) { extSet = EXT_IDS.filter(function (x) { return list.indexOf(x) >= 0; }); try { sessionStorage.setItem(EXT_KEY, JSON.stringify(extSet)); } catch (e) { /* sin almacenamiento */ } }
+  function extSave(list) {
+    extSet = EXT_IDS.filter(function (x) { return list.indexOf(x) >= 0; });
+    writeList(EXT_KEY, extSet.filter(function (x) { return !isMe(x); })); writeList(meKey(EXT_PERSONA), extSet.filter(isMe));
+  }
   function extValue() { return extSet.length === EXT_IDS.length ? "all" : !extSet.length ? "core" : extSet.join() === extPreset("noai").join() ? "noai" : "custom"; }
   // Una pestaña o una opción se ve con su permiso y con su extensión instalada
   function avail(t) { return can(t.perm) && installed(SCREEN_EXT[t.id]); }
   var EXT_STATE = { id: "ext", label: "Extensiones instaladas", value: function () { return extValue(); },
-    options: [["all", "Todas (las 17)"], ["core", "Ninguna: solo el núcleo"], ["noai", "Todas menos «IA» y «Lectores generados por IA»"], ["custom", "Como quedaron en la tienda (de arranque, todas menos «Lectores generados por IA»)"]],
-    onChange: function (v) { if (v !== "custom") extSave(extPreset(v)); var u = new URL(location.href); u.searchParams.delete("ext"); location.href = u.toString(); } };
+    options: [["all", "Todas (las 17)"], ["core", "Ninguna: solo el núcleo"], ["noai", "Todas menos «IA» y «Lectores generados por IA»"], ["custom", "Como quedaron en la tienda (las «Para vos», de cada persona; de arranque, todas menos «Lectores generados por IA»)"]],
+    onChange: function (v) { if (v !== "custom") { extSaveAll(extPreset(v)); } var u = new URL(location.href); u.searchParams.delete("ext"); location.href = u.toString(); } };
 
   /* 18 · R12.2: los pedidos sin contestar (cuentan en Más para quien instala) y el punto de lo nuevo en Extensiones,
      hasta que la persona abre la tienda. Viven en la sesión del navegador, como lo instalado. */

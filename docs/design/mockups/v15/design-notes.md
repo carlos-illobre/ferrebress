@@ -416,6 +416,13 @@ Lo que Carlos pidió de un logo:
 - **La pantalla dividida** (Productos, Stock): la lista a la izquierda y la ficha al costado, en una
   tarjeta de 420 a 468 px que se cambia al elegir otra fila; sin nada elegido, «Elegí un producto».
   Las demás pantallas abren la misma ficha en la hoja lateral.
+- **Buscar con una foto en la computadora** (07 · R15.1; 10 · R2.16): la pantalla pone
+  `<span data-photo-slot="#caja" data-photo-words="…">` al lado de su búsqueda y el marco pone la cámara.
+  La foto la saca el celular vinculado, como los códigos del lector: «Sacale la foto con el celular»,
+  después «Claude está mirando la foto…» en la caja (tipear lo cancela) y las palabras quedan escritas y
+  buscadas. Sin celular vinculado, la cámara dice «Vinculá el celular» y ofrece vincularlo. Apagada,
+  diciendo por qué, sin conexión, sin clave, con el tope o con la IA apagada. Sin «Duplicados e
+  historia» o sin «IA», no está. Estados del panel: «Buscar con una foto» y «La foto, al mirarla Claude».
 - **«Próximamente»** (`desktop/soon/`, `phone/soon/`): toda pantalla que no está en `ready.js`
   lleva ahí, con el menú y la pestaña marcados en su lugar. Hoy no queda ninguna, pero la página
   sigue en el kit.
@@ -444,6 +451,8 @@ del kit.
 
 - **El ojo** va en la barra de arriba, a la izquierda de los botones de la pantalla (en el celular, al lado del modo oscuro), como un botón redondo suave. Cerrado, se pinta violeta y los importes sensibles pasan a «$ ••••» en la misma letra, sin mover nada: el marco los busca en el texto de la pantalla (`FB.eye`) y una pantalla marca con `data-sens` lo que el texto no delata. No está para quien no puede ver ningún importe sensible.
 - **El teclado es una extensión.** Sin «Atajos de teclado», la pantalla queda más limpia: sin letras en las esquinas ni teclas en los botones. Con ella, todo sigue como estaba, y Configuración → Atajos de teclado muestra cada acción con su tecla en una pastilla; la cambiada, violeta y con «Volver a como viene» al lado en chico; la que espera la tecla, latiendo suave.
+- **Las ayudas que nombran teclas** las resuelve el kit: lo que habla del teclado va marcado con `.key-only` (en un `<template>` de ayuda o en la pantalla) o, en un `data-help` de texto, entre `{{…}}`; `{{con teclas||con el mouse}}` pone además lo que se dice sin la extensión (`.mouse-only`). Sin «Atajos de teclado», el marco esconde lo marcado y la ayuda explica solo con el mouse; con ella, se ve como antes. Ctrl + V para pegar es del navegador y queda siempre.
+- **«Para vos» es de cada persona** (Zócalo 07 · R11): lo instalado «Para toda la ferretería» vive en `fb-v15-ext`, igual para todos; lo «Para vos» (Configuración completa, Espejo y Atajos de teclado), en `fb-v15-ext-me-<persona>`, y al cambiar «Quién entró» en el panel cada uno ve lo suyo. Los valores del panel «Extensiones instaladas» valen para las dos personas.
 
 ### Movimiento
 

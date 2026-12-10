@@ -85,27 +85,43 @@
   function preds(id) { var out = []; G.forEach(function (n) { F.outs(n).forEach(function (o) { if (o.to === id) out.push({ n: n, i: o.i }); }); }); return out; }
   function point(p, to) { if (p.n.kind === "decision") p.n.answers[p.i].to = to; else p.n.next = to; }
   function canAdd() { if (G.length >= CAP) { FB.toast("Llegó al tope de " + CAP + " pasos y decisiones: no se puede agregar más", { icon: "ban" }); return false; } return true; }
+  /* Después de una decisión, «¿Después de qué respuesta?» (Zócalo 12 · pantalla 3, R4.1): una hoja con sus
+     respuestas; lo nuevo cuelga de la elegida. Con una sola respuesta, no se pregunta. */
+  function whichAnswer(then) {
+    var s = byId(sel);
+    if (!s || s.kind !== "decision" || s.answers.length < 2) { then(s && s.kind === "decision" ? 0 : -1); return; }
+    FB.menu({ title: "¿Después de qué respuesta?", subtitle: "«" + esc(s.text || "sin texto") + "»", items: s.answers.map(function (a, i) {
+      var to = a.to && byId(a.to);
+      return { icon: "split", label: esc(a.label || "Sin texto"), sub: to ? "Antes de «" + esc(to.text || "sin texto") + "»" : "Sin salida todavía", onClick: function () { then(i); } };
+    }) });
+  }
   function addStep() {
     if (!canAdd()) return;
+    whichAnswer(addStepAt);
+  }
+  function addStepAt(ai) {
     var id = newId();
     change(function () {
       var n = { id: id, kind: "step", text: "", who: "", next: null }, s = byId(sel);
       if (!G.length) { G.push(n); }
       else if (!s) { var end = G.filter(function (x) { return x.kind === "step" && !x.next; }).pop() || G[G.length - 1]; if (end.kind === "step") end.next = id; G.push(n); }
       else if (s.kind === "step") { n.next = s.next; s.next = id; G.splice(G.indexOf(s) + 1, 0, n); }
-      else { var a = s.answers.filter(function (x) { return !x.to; })[0] || s.answers[0]; n.next = a.to; a.to = id; G.splice(G.indexOf(s) + 1, 0, n); }
+      else { var a = s.answers[ai] || s.answers[0]; n.next = a.to; a.to = id; G.splice(G.indexOf(s) + 1, 0, n); }
       sel = id;
     }, { fresh: id });
     setTimeout(editSheet, 360);
   }
   function addDecision() {
     if (!canAdd()) return;
+    whichAnswer(addDecisionAt);
+  }
+  function addDecisionAt(ai) {
     var id = newId();
     change(function () {
       var d = { id: id, kind: "decision", text: "", answers: [{ label: "Sí", to: null }, { label: "No", to: null }] }, s = byId(sel);
       if (!G.length) G.push(d);
       else if (!s || s.kind === "step") { var base = s || G[G.length - 1]; d.answers[0].to = base.next || null; if (base.kind === "step") base.next = id; G.splice(G.indexOf(base) + 1, 0, d); }
-      else { var a = s.answers[0]; d.answers[0].to = a.to; a.to = id; G.splice(G.indexOf(s) + 1, 0, d); }
+      else { var a = s.answers[ai] || s.answers[0]; d.answers[0].to = a.to; a.to = id; G.splice(G.indexOf(s) + 1, 0, d); }
       sel = id;
     }, { fresh: id });
     setTimeout(editSheet, 360);

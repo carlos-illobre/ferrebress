@@ -889,3 +889,8 @@ body.show-keys .screen .btn > .key[data-scope="screen"] { position: absolute; to
 
 /* El ojo de los importes (00 · R1.13), primero en la barra de arriba */
 .header .eye-btn[aria-pressed="true"] { background: var(--pine-soft); color: var(--pine-text); }
+
+/* Buscar con una foto (07 · R15.1; 10 · R2.16): el botón que pone el marco en [data-photo-slot] */
+[data-photo-slot] { display: contents; }
+.photo-search { gap: 6px; white-space: nowrap; }
+.search .photo-search { height: 38px; min-height: 0; padding: 0 12px; border-radius: 12px; margin-right: -6px; }

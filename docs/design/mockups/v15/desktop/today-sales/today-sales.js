@@ -364,10 +364,10 @@
   /* ---------------- Día, actualizar, buscar ---------------- */
   function dayLabel() { return DAY === "yesterday" ? "Ayer, 07/12" : "Hoy, 08/12"; }
   function openDay(anchor) {
-    var days = [["today", "Hoy", "08/12"], ["yesterday", "Ayer", "07/12"], ["d6", "06/12", "cerrado"], ["d5", "05/12", ""], ["d4", "04/12", ""]];
+    var days = [["today", "Hoy", "08/12"], ["yesterday", "Ayer", "07/12"], ["d6", "06/12", "cerrado"], ["d5", "05/12", ""], ["d4", "04/12", ""], ["d3", "03/12", ""], ["d2", "02/12", ""]];   // los últimos 7 días (R12.1)
     var html = '<div style="width:300px"><div class="menu-list">' + days.map(function (x, i) {
       return '<button class="menu-item' + (x[2] === "cerrado" ? " is-disabled" : "") + '" data-d="' + x[0] + '" data-menu-key="' + (i + 1) + '">' + FB.icon("calendar", "icon") + '<span class="grow">' + x[1] + (x[2] ? '<span class="t-detail" style="display:block">' + (x[2] === "cerrado" ? "El local estuvo cerrado: no hay ventas" : x[2]) + "</span>" : "") + "</span>" + ((DAY === x[0]) ? FB.icon("check", "icon-s") : "") + "</button>";
-    }).join("") + '</div><div class="menu-sep"></div><div class="pad"><div class="field"><label for="ts-date">Otro día</label><input id="ts-date" class="input" type="date" value="2026-12-08" max="2026-12-08"></div></div></div>';
+    }).join("") + '</div><div class="menu-sep"></div><div class="pad"><div class="field"><label for="ts-date">Elegir fecha</label><input id="ts-date" class="input" type="date" value="2026-12-08" max="2026-12-08"></div></div></div>';
     var p = FB.popover(anchor, html, { menuKeys: true, alignRight: false });
     FB.$$("[data-d]", p.el).forEach(function (b) {
       b.addEventListener("click", function () {

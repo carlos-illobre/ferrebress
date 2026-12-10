@@ -1,5 +1,5 @@
 /* Catálogo → Ítems libres en el celular (10 · pantalla 9, R2.9). Lo vendido que no estaba en el catálogo,
-   para anotar a qué producto corresponde o marcarlo «Revisado». No cambia la venta ni mueve stock.
+   para anotar a qué producto corresponde o marcarlo «Revisado»; un revisado vuelve con «Volver a revisar». No cambia la venta ni mueve stock.
    Los mismos datos que desktop/free-items. Estados: ?items=list|empty · ?open=pick */
 (function () {
   "use strict";
@@ -39,7 +39,8 @@
     box.innerHTML = '<div class="sc-count">' + l.length + (S.view === "todo" ? " por revisar" : " revisados") + ' <button class="help-q" data-help="Anotar el producto no cambia la venta ni mueve stock: sirve para saber qué falta en las listas." data-help-title="Para qué sirve">?</button></div><div class="list">' + l.map(function (i, n) { // n: 00 · R1.12, se destaca solo la acción del primer renglón
       var bottom = S.view === "todo" ?
         '<div class="acts"><button class="btn ' + (n === 0 ? "btn-primary" : "btn-soft") + '" data-a="pick">' + FB.icon("search", "icon-s") + 'Es este producto…</button><button class="btn btn-plain" data-a="done" style="flex:0 0 auto">' + FB.icon("check", "icon-s") + "Revisado</button></div>" :
-        (i.done.product ? '<div class="fi-done">' + FB.icon("link", "icon-s") + "<span>" + FB.esc(i.done.product) + "</span></div>" : '<div class="pills"><span class="pill outline">Revisado, sin producto</span></div>') + '<div class="t-detail" style="margin-top:2px">' + (i.done.code ? i.done.code + " · " : "") + i.done.by.split(" ")[0] + " el " + i.done.at + "</div>";
+        (i.done.product ? '<div class="fi-done">' + FB.icon("link", "icon-s") + "<span>" + FB.esc(i.done.product) + "</span></div>" : '<div class="pills"><span class="pill outline">Revisado, sin producto</span></div>') + '<div class="t-detail" style="margin-top:2px">' + (i.done.code ? i.done.code + " · " : "") + i.done.by.split(" ")[0] + " el " + i.done.at + "</div>" +
+        '<div class="acts" style="margin-top:8px"><button class="btn btn-plain sm" data-a="back" style="flex:0 0 auto">' + FB.icon("rotate-ccw", "icon-s") + "Volver a revisar</button></div>";
       var todo = S.view === "todo";
       return '<div class="item sc-row fi-row" data-id="' + i.id + '"><div class="main"><div class="t-row">' + FB.esc(i.desc) + '</div><div class="t-detail">' + i.who.split(" ")[0] + " · " + i.when + " · venta N.º " + i.sale + "</div>" + (todo ? "" : bottom) + '</div><div class="end"><b class="num">' + FB.qty(i.qty, i.unit) + '</b><span class="t-detail">' + FB.money(i.price) + "</span></div>" + (todo ? bottom : "") + "</div>";
     }).join("") + "</div>";
@@ -51,6 +52,8 @@
     if (FB.offline()) { FB.toast("Los ítems libres necesitan conexión", { icon: "wifi-off" }); return; }
     if (a === "done") { i.done = { by: FB.person().name, at: "08/12" }; render(); FB.toast("«" + i.desc + "» quedó revisado", { ok: true, undo: function () { undoDone(i); } }); }
     if (a === "pick") pick(i);
+    // R2.9: un revisado vuelve a «Por revisar»; «Deshacer» lo deja como estaba
+    if (a === "back") { var was = i.done; i.done = null; render(); FB.toast("«" + i.desc + "» volvió a «Por revisar»", { undo: function () { i.done = was; render(); } }); }
   }
   function pick(i) {
     var body = FB.h('<div class="sc-stack"><div class="card sc-box" style="gap:4px"><span class="t-label">Se vendió como</span><b>' + FB.esc(i.desc) + '</b><span class="t-detail">' + FB.qty(i.qty, i.unit) + " a " + FB.money(i.price) + " · venta N.º " + i.sale + "</span></div>" +

@@ -75,7 +75,7 @@
     return '<div class="r-head">' + FB.icon("messages-square", "icon") + '<span class="t-row">Mensajes y cambios</span><span class="grow"></span><span class="t-detail">' + thread.filter(function (x) { return x[0] === "msg"; }).length + " mensajes</span></div>" +
       '<div class="thread">' + thread.map(function (x) { return threadItem(x); }).join("") + "</div>" +
       (t.mergedInto ? '<div class="composer"><div class="t-detail">' + FB.icon("info", "icon-s") + " Está unido al " + t.mergedInto + ": lo nuevo se escribe ahí.</div></div>" :
-        canWrite ? '<div class="composer"><textarea class="textarea" id="tk-msg" maxlength="2000" placeholder="Escribí un mensaje para ' + (author() ? "quien atiende" : "quien lo mandó") + '"></textarea><div class="err"></div><div class="row"><span class="grow"><button class="help-q" data-help="Un mensaje mandado no se cambia ni se borra. Ctrl + Enter lo manda." data-help-title="Mensajes" aria-label="Cómo se manda">?</button></span><button class="btn btn-primary sm" data-act="send">' + FB.icon("send-horizontal", "icon-s") + "Mandar</button></div></div>" : "");
+        canWrite ? '<div class="composer"><textarea class="textarea" id="tk-msg" maxlength="2000" placeholder="Escribí un mensaje para ' + (author() ? "quien atiende" : "quien lo mandó") + '"></textarea><div class="err"></div><div class="row"><span class="grow"><button class="help-q" data-help="Un mensaje mandado no se cambia ni se borra.{{ Ctrl + Enter lo manda.}}" data-help-title="Mensajes" aria-label="Cómo se manda">?</button></span><button class="btn btn-primary sm" data-act="send">' + FB.icon("send-horizontal", "icon-s") + "Mandar</button></div></div>" : "");
   }
   function actionsHtml() {
     var a = "", st = effState();

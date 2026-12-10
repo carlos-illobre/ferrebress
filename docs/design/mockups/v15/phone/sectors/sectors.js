@@ -1,5 +1,5 @@
 /* Los sectores en el celular (16 · pantalla 2, R2) y El sector (pantalla 3), que se abre como página encima.
-   El orden se cambia con «Cambiar el orden» (flechas grandes, sin arrastrar). Abajo, «Crear un sector».
+   El orden se cambia con «Cambiar el orden» («Subir» y «Bajar» en cada uno, sin arrastrar; 16 · R2.2). Abajo, «Crear un sector».
    Estados: ?sectors=list|empty · ?open=san (abre un sector) · ?new=1 (abre crear). */
 (function () {
   "use strict";
@@ -15,7 +15,7 @@
   function can() { return D.can("countStock"); }
   function renderBar() {
     var bar = $("[data-bar]");
-    bar.innerHTML = !can() ? "" : S.order ? '<div class="dp-ab-sel"><span class="grow">Tocá las flechas para moverlos</span><button class="btn btn-primary" data-act="done">' + FB.icon("check", "icon-s") + "Listo</button></div>"
+    bar.innerHTML = !can() ? "" : S.order ? '<div class="dp-ab-sel"><span class="grow">«Subir» y «Bajar» lo mueven un lugar</span><button class="btn btn-primary" data-act="done">' + FB.icon("check", "icon-s") + "Listo</button></div>"
       : '<div class="dp-ab-acts"><button class="btn btn-dark" data-act="new">' + FB.icon("plus", "icon-s") + "Crear un sector</button></div>";
     bar.hidden = !can(); FB.decorate(bar);
     var b;
@@ -26,7 +26,7 @@
     renderBar();
     var el = $("[data-list]"), help = $("[data-sch]");
     help.hidden = !LIST.length;
-    help.innerHTML = S.order ? "Se guarda en cada movida, con «Deshacer»." : LIST.length + ' sectores <button class="help-q" data-help="Van en el orden en que se recorre el local: así se cuenta y así se agrupa el stock. «Ordenar», en el «…», los mueve." data-help-title="Los sectores">?</button>';
+    help.innerHTML = S.order ? "Se guarda en cada movida, con «Deshacer»." : LIST.length + ' sectores <button class="help-q" data-help="Van en el orden en que se recorre el local: así se cuenta y así se agrupa el stock. «Cambiar el orden», en el «…», los mueve." data-help-title="Los sectores">?</button>';
     if (!LIST.length) {
       el.innerHTML = PD.empty("layers", "Todavía no hay sectores", "Un pasillo, una estantería, el depósito del fondo.", can() ? '<button class="btn btn-dark" data-act="new2">' + FB.icon("plus", "icon-s") + "Crear el primer sector</button>" : "");
       FB.decorate(el); var b = $('[data-act="new2"]', el); if (b) b.addEventListener("click", create); return;
@@ -35,7 +35,7 @@
       var tag = S.order ? "div" : "button";
       return "<" + tag + ' class="item sc-row' + (s.fresh || s.id === markId ? " dp-row is-fresh" : "") + '" data-sec="' + s.id + '"><span class="sc-n num">' + (i + 1) + '</span><span class="main"><span class="t-row">' + FB.esc(s.name) + '</span><span class="t-detail">' + s.count + " productos · " + (s.last ? "cerró " + D.person(s.last.by).short + " el " + s.last.date : "nunca se contó") + "</span>" +
         (s.open && !S.order ? '<span class="pills"><span class="pill sm ' + (s.open.days > 7 ? "error" : "pine") + '">' + FB.icon("play", "icon-s") + "Abierto · " + s.open.done + " de " + s.open.of + "</span></span>" : "") + "</span>" +
-        (S.order ? '<span class="sc-ord"><button class="btn btn-soft btn-icon" data-up="' + i + '" aria-label="Subir"' + (i === 0 ? " disabled" : "") + ">" + FB.icon("chevron-up", "icon") + '</button><button class="btn btn-soft btn-icon" data-down="' + i + '" aria-label="Bajar"' + (i === LIST.length - 1 ? " disabled" : "") + ">" + FB.icon("chevron-down", "icon") + "</button></span>" : FB.icon("chevron-right", "icon chev")) + "</" + tag + ">";
+        (S.order ? '<span class="sc-ord"><button class="btn btn-soft sm" data-up="' + i + '"' + (i === 0 ? " disabled" : "") + ">" + FB.icon("chevron-up", "icon-s") + 'Subir</button><button class="btn btn-soft sm" data-down="' + i + '"' + (i === LIST.length - 1 ? " disabled" : "") + ">" + FB.icon("chevron-down", "icon-s") + "Bajar</button></span>" : FB.icon("chevron-right", "icon chev")) + "</" + tag + ">";
     }).join("") + "</div>" +
       (S.order ? "" : '<div class="list sc-none-list"><button class="item" data-sec="none"><span class="sc-n">' + FB.icon("ban", "icon-s") + '</span><span class="main"><span class="t-row">Sin sector</span><span class="t-detail">' + NOSEC + " productos · no se cuentan hasta tener sector</span></span>" + FB.icon("chevron-right", "icon chev") + "</button></div>");
     LIST.forEach(function (s) { delete s.fresh; });

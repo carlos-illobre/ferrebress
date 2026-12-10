@@ -34,7 +34,7 @@
     TK.tabCounts(FB);
     // 1.5: la explicación de qué es esta lista, en «?»; arriba, solo cuántos hay
     $(".tk").innerHTML = '<div class="ue-top"><span class="quiet ue-sum"></span><button class="help-q" data-help="#help-ue" data-help-title="Errores sin aviso" aria-label="Qué es esta lista">?</button></div><div class="table-wrap tk-wrap"></div>' +
-      '<template id="help-ue"><p>Los errores que nadie avisó, juntando los iguales: el mismo código en la misma pantalla y versión.</p><p>No dicen quién fue ni tienen estados ni mensajes: se miran o se pasan a aviso. Se guardan 90 días desde la última vez que pasaron.</p><p><b>↑ ↓</b> recorren y <b>Enter</b> pasa a aviso el marcado.</p></template>';
+      '<template id="help-ue"><p>Los errores que nadie avisó, juntando los iguales: el mismo código en la misma pantalla y versión.</p><p>No dicen quién fue ni tienen estados ni mensajes: se miran o se pasan a aviso. Se guardan 90 días desde la última vez que pasaron.</p><p class="key-only"><b>↑ ↓</b> recorren y <b>Enter</b> pasa a aviso el marcado.</p></template>';
     render();
     document.addEventListener("click", function (e) { var b = e.target.closest('[data-act="pass"]'); if (b && !b.disabled) pass(+b.dataset.i, b); });
     FB.addState({ id: "errors", label: "Errores sin aviso", value: q0.get("errors") || "some", options: [["some", "Cinco, uno en la entrada"], ["empty", "Ninguno"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("errors", v); location.href = u.toString(); } });

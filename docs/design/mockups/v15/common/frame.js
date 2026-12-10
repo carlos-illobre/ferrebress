@@ -84,7 +84,7 @@
   })();
 
   /* ---------------- Las extensiones instaladas (18; 00 · R12) ----------------
-     Las 16 de 18 · R7.2. Lo instalado se guarda en sessionStorage «fb-v15-ext» (lo cambia la tienda,
+     Las 16 de 18 · R7.2. Lo instalado se guarda en sessionStorage «fb-v15-ext» y, lo «Para vos», por persona (lo cambia la tienda,
      ../desktop/extension-store/, y el panel «Estados»); sin nada guardado, todas menos «Lectores generados por IA». ?ext=all|core|noai
      o ?ext=-processes,-counts (todas menos esas) lo fijan desde la dirección. Lo de una extensión que no
      está no aparece en el menú, en Más, en las pestañas ni en los permisos (00 · R12.2; 18 · R6.2). */
@@ -109,20 +109,38 @@
     if (v) return v.split(",").filter(function (x) { return EXT_IDS.indexOf(x) >= 0; });
     return null;
   }
+  /* «Para vos» (18 · R11.1, R11.2): cada persona tiene las suyas, en «fb-v15-ext-me-<persona>»; las «Para toda
+     la ferretería» son las mismas para todos, en «fb-v15-ext». Cambiar «Quién entró» recarga, así se leen de nuevo. */
+  var ME_EXT = ["settings-full", "mirror", "shortcuts"];
+  function isMe(x) { return ME_EXT.indexOf(x) >= 0; }
+  var EXT_PERSONA = (function () {
+    var p = null; try { p = new URLSearchParams(location.search).get("persona"); } catch (e) { p = null; }
+    if (!p) { try { p = JSON.parse(sessionStorage.getItem("fb-v15-state") || "{}").persona; } catch (e) { p = null; } }
+    return p === "seller" ? "seller" : "admin";
+  })();
+  function readList(k) { try { var s = JSON.parse(sessionStorage.getItem(k) || "null"); return Array.isArray(s) ? s : null; } catch (e) { return null; } }
+  function writeList(k, l) { try { sessionStorage.setItem(k, JSON.stringify(l)); } catch (e) { /* sin almacenamiento */ } }
+  function meKey(p) { return EXT_KEY + "-me-" + p; }
+  // Las presetas del panel valen para las dos personas; instalar o desinstalar en la tienda, solo para quien entró
+  function extSaveAll(list) { writeList(EXT_KEY, list.filter(function (x) { return !isMe(x); })); ["admin", "seller"].forEach(function (p) { writeList(meKey(p), list.filter(isMe)); }); }
   var extSet = (function () {
     var q = null; try { q = extPreset(new URLSearchParams(location.search).get("ext")); } catch (e) { q = null; }
-    if (q) { try { sessionStorage.setItem(EXT_KEY, JSON.stringify(q)); } catch (e) { /* sin almacenamiento */ } return q; }
-    try { var s = JSON.parse(sessionStorage.getItem(EXT_KEY) || "null"); if (Array.isArray(s)) return s; } catch (e) { /* nada */ }
-    return EXT_IDS.filter(function (x) { return x !== "ai-readers"; });   // de arranque, la maqueta tiene una sin instalar, la pedida (18 · R12)
+    if (q) { extSaveAll(q); return EXT_IDS.filter(function (x) { return q.indexOf(x) >= 0; }); }
+    var def = EXT_IDS.filter(function (x) { return x !== "ai-readers"; });   // de arranque, la maqueta tiene una sin instalar, la pedida (18 · R12)
+    var shared = readList(EXT_KEY) || def, mine = readList(meKey(EXT_PERSONA)) || def.filter(isMe);
+    return EXT_IDS.filter(function (x) { return isMe(x) ? mine.indexOf(x) >= 0 : shared.indexOf(x) >= 0; });
   })();
   function installed(id) { return !id || extSet.indexOf(id) >= 0; }
-  function extSave(list) { extSet = EXT_IDS.filter(function (x) { return list.indexOf(x) >= 0; }); try { sessionStorage.setItem(EXT_KEY, JSON.stringify(extSet)); } catch (e) { /* sin almacenamiento */ } }
+  function extSave(list) {
+    extSet = EXT_IDS.filter(function (x) { return list.indexOf(x) >= 0; });
+    writeList(EXT_KEY, extSet.filter(function (x) { return !isMe(x); })); writeList(meKey(EXT_PERSONA), extSet.filter(isMe));
+  }
   function extValue() { return extSet.length === EXT_IDS.length ? "all" : !extSet.length ? "core" : extSet.join() === extPreset("noai").join() ? "noai" : "custom"; }
   // Una pestaña o una opción se ve con su permiso y con su extensión instalada
   function avail(t) { return can(t.perm) && installed(SCREEN_EXT[t.id]); }
   var EXT_STATE = { id: "ext", label: "Extensiones instaladas", value: function () { return extValue(); },
-    options: [["all", "Todas (las 17)"], ["core", "Ninguna: solo el núcleo"], ["noai", "Todas menos «IA» y «Lectores generados por IA»"], ["custom", "Como quedaron en la tienda (de arranque, todas menos «Lectores generados por IA»)"]],
-    onChange: function (v) { if (v !== "custom") extSave(extPreset(v)); var u = new URL(location.href); u.searchParams.delete("ext"); location.href = u.toString(); } };
+    options: [["all", "Todas (las 17)"], ["core", "Ninguna: solo el núcleo"], ["noai", "Todas menos «IA» y «Lectores generados por IA»"], ["custom", "Como quedaron en la tienda (las «Para vos», de cada persona; de arranque, todas menos «Lectores generados por IA»)"]],
+    onChange: function (v) { if (v !== "custom") { extSaveAll(extPreset(v)); } var u = new URL(location.href); u.searchParams.delete("ext"); location.href = u.toString(); } };
 
   /* 18 · R12.2: los pedidos sin contestar (cuentan en Más para quien instala) y el punto de lo nuevo en Extensiones,
      hasta que la persona abre la tienda. Viven en la sesión del navegador, como lo instalado. */
@@ -201,6 +219,9 @@
   var KEYS_STATE = { id: "shortcuts", label: "Atajos de teclado (extensión)", value: function () { return installed("shortcuts") ? "on" : "off"; },
     options: [["on", "Instalada: letras con Alt, flechas y teclas"], ["off", "Sin instalar: solo Tab, Enter, Espacio y Esc"]],
     onChange: function (v) { var l = extSet.filter(function (x) { return x !== "shortcuts"; }); if (v === "on") l.push("shortcuts"); extSave(l); var u = new URL(location.href); u.searchParams.delete("ext"); location.href = u.toString(); } };
+  /* Las ayudas «?» y lo que nombra teclas: lo marcado con .key-only se ve solo con la extensión; lo marcado con
+     .mouse-only, solo sin ella (cómo se hace con el mouse). En un data-help de texto, {{teclas}} o {{teclas||mouse}}. */
+  document.head.insertAdjacentHTML("beforeend", '<style id="fb-key-parts">.mouse-only { display: none !important; } html.no-shortcuts .mouse-only { display: revert !important; }</style>');
   if (!installed("shortcuts")) {
     document.documentElement.classList.add("no-shortcuts");
     document.head.insertAdjacentHTML("beforeend", '<style id="fb-no-shortcuts">html.no-shortcuts .key, html.no-shortcuts .hint, html.no-shortcuts .key-only { display: none !important; }</style>');
@@ -1300,6 +1321,77 @@
     return d;
   }
 
+  /* ---------------- Buscar con una foto (07 · R15; 10 · R2.16) ----------------
+     En la computadora, la foto la saca el celular vinculado, como los códigos del lector. Sin celular vinculado,
+     la cámara se ve igual, con «Vinculá el celular», y al tocarla ofrece vincularlo (07 · R15.1). Pide «Duplicados
+     e historia» e «IA» (07 · R17.2, R17.3): sin las dos, no está. La pantalla pone
+     <span data-photo-slot="#id-de-la-caja" data-photo-words="palabras"></span> al lado de su caja de búsqueda; el
+     marco pone el botón, lo repinta al cambiar la conexión o el vínculo, y escribe las palabras en la caja
+     (con un evento «input», así la pantalla busca como con cualquier búsqueda). Tipear cancela la espera (R15.3). */
+  function photoOk() { return installed("duplicates-history") && installed("ai"); }
+  function photoMode() { var q = null; try { q = new URLSearchParams(location.search).get("photosearch"); } catch (e) { q = null; } return q || ss("fb-v15-photosearch", "on"); }
+  function photoResult() { return ss("fb-v15-photosearch-res", "ok"); }
+  function photoWhy() {
+    if (FB.offline()) return "Sin conexión: buscá tipeando";
+    return { off: "La IA está apagada: buscá tipeando", nokey: "Falta la clave de la IA: buscá tipeando", limit: "Se llegó al tope de la IA de este mes: buscá tipeando" }[photoMode()] || "";
+  }
+  function paintPhotoSlots() {
+    $$("[data-photo-slot]").forEach(function (slot) {
+      if (!photoOk()) { slot.innerHTML = ""; return; }
+      var why = photoWhy(), none = state.link === "none";
+      var label = why ? "Buscar con una foto: " + why.split(":")[0].replace(/^[A-Z]/, function (c) { return c.toLowerCase(); }) : none ? "Buscar con una foto: vinculá el celular" : "Buscar con una foto";
+      slot.innerHTML = '<button type="button" class="btn btn-soft photo-search' + (why ? " is-off" : "") + '" data-offline="works" aria-label="' + label + '" data-tip="' + label + '" title="' + label + '"' + (why ? ' aria-disabled="true" style="opacity:.45"' : "") + ">" +
+        icon("camera", "icon") + (none && !why ? '<span style="font-size:13px">Vinculá el celular</span>' : "") + "</button>";
+    });
+  }
+  function photoWait(input, words) {
+    var lab = input.closest(".search") || input.parentNode, was = input.placeholder;
+    input.value = ""; input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.placeholder = "Claude está mirando la foto…";
+    var sp = h('<span class="spinner" style="width:16px;height:16px;border-width:2px;color:var(--pine);flex:none"></span>'); lab.insertBefore(sp, input);
+    var t, cancel = function () { clearTimeout(t); if (sp.parentNode) sp.parentNode.removeChild(sp); input.placeholder = was; input.removeEventListener("input", onType); };
+    function onType() { cancel(); }
+    setTimeout(function () { input.addEventListener("input", onType); }, 0);
+    input.focus();
+    t = setTimeout(function () {
+      cancel();
+      if (photoResult() === "unknown") { toast("No pude reconocerla: escribí qué es", { icon: "camera" }); input.focus(); return; }
+      input.value = words; input.dispatchEvent(new Event("input", { bubbles: true })); input.focus();
+    }, 1800);
+  }
+  function photoSearch(slot) {
+    var input = document.querySelector(slot.dataset.photoSlot); if (!input) return;
+    var why = photoWhy();
+    if (why) { toast(why, { icon: FB.offline() ? "wifi-off" : "sparkles" }); return; }
+    var st = state.link;
+    if (st === "none") {
+      var v = dialog({ size: "sm", icon: "smartphone", title: "Vinculá el celular", subtitle: "La foto la saca su cámara",
+        body: '<p class="t-body" style="margin:0">Vinculalo una vez y le sacás la foto a la pieza desde el mostrador. <button class="help-q" data-help="Como el lector de códigos: el celular vinculado saca la foto, Claude la describe y las palabras quedan en la búsqueda. La foto no se guarda." data-help-title="Buscar con una foto">?</button></p>',
+        foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Ahora no</button><button class="btn btn-primary" data-act="link">' + icon("qr-code", "icon-s") + "Vincular el celular</button>" });
+      $('[data-act="link"]', v.el).addEventListener("click", function () { v.close(); toast("En la maqueta, vincular abre el código del capítulo 03", { icon: "info" }); });
+      return;
+    }
+    var waiting = st === "waiting" || st === "disconnected" || st === "nointernet";
+    var body = waiting ? '<div class="notice urgent">' + icon("smartphone", "icon") + '<div class="grow">Abrí Ferrebress en el celular para sacar la foto.</div></div>'
+      : '<div style="display:flex;gap:16px;align-items:center;padding:14px;border-radius:14px;background:var(--pine);color:var(--on-pine)"><div style="width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.12);display:grid;place-items:center">' + icon("camera", "icon-l") +
+        '</div><div><b style="font-size:16px">Sacale la foto con el celular</b><div style="opacity:.8;font-size:14px">Apuntá la cámara del Moto G54 a la pieza.</div></div></div>';
+    var d = dialog({ size: "sm", icon: "camera", title: "Buscar con una foto", body: body,
+      foot: '<span class="spacer"></span><button class="btn" data-close>Cancelar <span class="hint">Esc</span></button>' });
+    if (waiting) return;
+    var timer = setTimeout(function () { d.close("ok"); photoWait(input, slot.dataset.photoWords || "martillo carpintero"); }, 2200);
+    var c = $("[data-close]", d.el); if (c) c.addEventListener("click", function () { clearTimeout(timer); });
+    d.el.addEventListener("keydown", function (e) { if (e.key === "Escape") clearTimeout(timer); });
+  }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".photo-search"); if (!b) return; var slot = b.closest("[data-photo-slot]"); if (slot) { e.preventDefault(); photoSearch(slot); } });
+  var PHOTO_STATES = [
+    { id: "photosearch", label: "Buscar con una foto", value: function () { return photoMode(); },
+      options: [["on", "Anda (la foto la saca el celular vinculado)"], ["off", "La IA está apagada en Administración"], ["nokey", "Sin clave de la IA"], ["limit", "Se llegó al tope de la IA"]],
+      onChange: function (v) { ssSet("fb-v15-photosearch", v); var u = new URL(location.href); u.searchParams.delete("photosearch"); location.href = u.toString(); } },
+    { id: "photosearch-res", label: "La foto, al mirarla Claude", value: function () { return photoResult(); },
+      options: [["ok", "La reconoce: las palabras van a la búsqueda"], ["unknown", "«No pude reconocerla: escribí qué es»"]],
+      onChange: function (v) { ssSet("fb-v15-photosearch-res", v); } }
+  ];
+
   /* ---------------- Los estados de la maqueta ---------------- */
   var extraStates = [];
   function addState(o) { extraStates.push(o); }
@@ -1421,7 +1513,14 @@
     anchor.classList.add("is-open");
     return popover(anchor, html, { width: o.width || 300, onClose: function () { anchor.classList.remove("is-open"); } });
   }
-  function helpBody(v) { if (v && v.charAt(0) === "#") { var t = document.querySelector(v); return t ? t.innerHTML : ""; } return esc(v || ""); }
+  // {{con teclas}} o {{con teclas||con el mouse}}: la parte de las teclas va solo con «Atajos de teclado» (18; Zócalo 13 · R1.3)
+  function keyParts(html) {
+    return String(html).replace(/\{\{([\s\S]*?)\}\}/g, function (m, inner) {
+      var parts = inner.split("||");
+      return '<span class="key-only">' + parts[0] + "</span>" + (parts.length > 1 ? '<span class="mouse-only">' + parts[1] + "</span>" : "");
+    });
+  }
+  function helpBody(v) { if (v && v.charAt(0) === "#") { var t = document.querySelector(v); return t ? keyParts(t.innerHTML) : ""; } return keyParts(esc(v || "")); }
   document.addEventListener("mousedown", function (e) { var q = e.target.closest && e.target.closest("[data-help]"); if (q) e.stopPropagation(); }, true);
   document.addEventListener("click", function (e) {
     var q = e.target.closest && e.target.closest("[data-help]"); if (!q) return;
@@ -1481,6 +1580,7 @@
     new MutationObserver(function (muts) { var any = false; muts.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { any = true; decorate(n.parentNode || n); if (hour12) applyHour(n); } }); }); if (any) queueDots(); }).observe(document.body, { childList: true, subtree: true });
     // Sin permiso, la pantalla no se arma: solo queda el aviso del marco (fb:ready no sale).
     FB.denied = denied;
+    if ($("[data-photo-slot]")) { paintPhotoSlots(); FB.on(paintPhotoSlots); if (photoOk()) PHOTO_STATES.forEach(addState); }
     if (!denied) { if (FB.ready) FB.ready(); document.dispatchEvent(new CustomEvent("fb:ready")); }
     // Lo que la pantalla armó al arrancar también se pone gris (o sigue andando, con data-offline="works")
     applyConn(); FB.on(function () { applyConn(); });

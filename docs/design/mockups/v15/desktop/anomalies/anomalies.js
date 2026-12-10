@@ -219,7 +219,7 @@
       delete ra.dataset.keyPlaced; delete aa.dataset.keyPlaced; FB.decorate(d.el);
       ra.disabled = aa.disabled = !n || b.items.some(function (i) { return i.mine && !i.decided; }) && n === 0;
       ra.hidden = aa.hidden = n < 2;
-      $(".ob-left", d.el).innerHTML = '<button class="help-q" data-help="↑ ↓ recorren las cosas del envío. Alt + A acepta y Alt + R rechaza la marcada; rechazar pide confirmación." data-help-title="Con el teclado" aria-label="Con el teclado">?</button>';
+      $(".ob-left", d.el).innerHTML = '<button class="help-q key-only" data-help="↑ ↓ recorren las cosas del envío. Alt + A acepta y Alt + R rechaza la marcada; rechazar pide confirmación." data-help-title="Con el teclado" aria-label="Con el teclado">?</button>';
       FB.decorate($(".ob-list", d.el));
       if (typeof keysOnMarked === "function") keysOnMarked();
       var mine = b.items.some(function (i) { return i.mine && !i.decided; });

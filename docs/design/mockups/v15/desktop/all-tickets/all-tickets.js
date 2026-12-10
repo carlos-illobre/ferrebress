@@ -87,7 +87,7 @@
     FB = window.FB; $ = FB.$; $$ = FB.$$; esc = FB.esc;
     if (!FB.can("tickets")) return;
     TK.tabCounts(FB);
-    $(".tk").innerHTML = '<div class="stats at-stats"></div>' + filtersHtml() + '<div class="table-wrap tk-wrap"></div><template id="help-at"><p>Primero los que frenan el trabajo. Los números de arriba filtran; otro toque saca el filtro.</p><p><b>↑ ↓</b> recorren, <b>Espacio</b> elige para bajar, <b>Enter</b> abre y <b>1 2 3</b> son los números de arriba.</p></template>';
+    $(".tk").innerHTML = '<div class="stats at-stats"></div>' + filtersHtml() + '<div class="table-wrap tk-wrap"></div><template id="help-at"><p>Primero los que frenan el trabajo. Los números de arriba filtran; otro toque saca el filtro.</p><p class="key-only"><b>↑ ↓</b> recorren, <b>Espacio</b> elige para bajar, <b>Enter</b> abre y <b>1 2 3</b> son los números de arriba.</p></template>';
     FB.decorate($(".tk"));
     render();
     $(".tk").addEventListener("change", function (e) {
