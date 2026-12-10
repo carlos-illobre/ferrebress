@@ -14,12 +14,12 @@ import {
 } from '@ferrebress/shared/contracts/roles';
 import type { Context, MiddlewareHandler } from 'hono';
 import type { Kysely } from 'kysely';
-import { bySchema, type Guards, readBody } from '../../../platform/guards.ts';
+import { bySchema, confirmedRecently, type Guards, readBody } from '../../../platform/guards.ts';
 import { fail, uuidParams } from '../../../platform/http.ts';
 import type { Platform } from '../../../platform/modules.ts';
 import { sessionOf } from '../../../platform/session.ts';
 import { type UsersTables, usersData } from '../data.ts';
-import { confirmed, statusOf, usersGuards } from '../guards.ts';
+import { statusOf, usersGuards } from '../guards.ts';
 import type { Access } from './access.ts';
 import type { RoleChanges, RoleOutcome } from './changes.ts';
 import { type RolesTables, rolesData } from './data.ts';
@@ -122,7 +122,7 @@ function registerRoleEdits({ platform, changes, refused, done, manage }: RoleRou
   const creating = readBody(bySchema(createRoleBody));
   http.post('/api/roles', sessions.require, ...manage, creating.step, async (c) => {
     const body = creating.of(c);
-    const outcome = await changes.create(sessionOf(c).userId, confirmed(platform, c), body);
+    const outcome = await changes.create(sessionOf(c).userId, confirmedRecently(platform, c), body);
     if ('refused' in outcome) return refused(c, outcome, body.name);
     done(c, 'role.created', outcome.result.name, outcome);
     return c.json({ role: outcome.result });
@@ -132,7 +132,13 @@ function registerRoleEdits({ platform, changes, refused, done, manage }: RoleRou
     const { version, ...fields } = changing.of(c);
     const roleId = c.req.param('id') as string;
     const asking = sessionOf(c).userId;
-    const outcome = await changes.change(asking, confirmed(platform, c), roleId, version, fields);
+    const outcome = await changes.change(
+      asking,
+      confirmedRecently(platform, c),
+      roleId,
+      version,
+      fields,
+    );
     if ('refused' in outcome) return refused(c, outcome, roleId);
     done(c, 'role.changed', outcome.result.name, outcome);
     return c.json({ role: await rowOf(platform, roleId) });
@@ -164,7 +170,7 @@ function registerHolding({ platform, changes, refused, done, manage }: RoleRoute
       const userId = c.req.param('id') as string;
       const asking = sessionOf(c).userId;
       const outcome = await changes.setUserRoles(
-        { asking, confirmed: confirmed(platform, c), userId, version },
+        { asking, confirmed: confirmedRecently(platform, c), userId, version },
         roles,
       );
       if ('refused' in outcome) return refused(c, outcome, userId);

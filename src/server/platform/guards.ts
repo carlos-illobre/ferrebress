@@ -116,10 +116,11 @@ export function createGuards(platform: Platform, throttled: ThrottledAudit) {
     async (c, next) =>
       throttle(c, keysOf(c), window) ?? (await next());
 
-  // El paso de una ruta que pide haberse identificado hace poco, después de `sessions.require`: sin
-  // eso, `confirm-first`, anotado como los rechazos de Usuarios (`<tema>.rejected` con el motivo),
-  // una vez por ventana y por persona.
+  // El paso de una ruta que pide haberse identificado hace poco, después de `sessions.require` (sin
+  // sesión, contesta como él): si no, `confirm-first`, anotado como los rechazos de Usuarios
+  // (`<tema>.rejected` con el motivo), una vez por ventana y por persona.
   const reauth: MiddlewareHandler = async (c, next) => {
+    if (!c.get('session')) return fail(c, 401, 'session-closed', { reason: 'unknown' });
     if (confirmedRecently(platform, c)) return await next();
     const { topic } = throttled;
     recordOnce(c, `${topic}:confirm-first:${sessionOf(c).userId}`, `${topic}.rejected`, {

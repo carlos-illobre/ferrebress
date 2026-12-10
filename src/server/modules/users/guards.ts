@@ -1,8 +1,7 @@
 // Lo que comparten las rutas de las personas y las de los roles: el límite de cambios por sesión, el
-// estado HTTP de cada rechazo, en una sola tabla completa, y si se confirmó quién es hace poco.
+// estado HTTP de cada rechazo, en una sola tabla completa.
 import type { UsersErrorCode } from '@ferrebress/shared/contracts/errors';
-import type { Context } from 'hono';
-import { confirmedRecently, createGuards } from '../../platform/guards.ts';
+import { createGuards } from '../../platform/guards.ts';
 import type { Platform } from '../../platform/modules.ts';
 import { sessionOf } from '../../platform/session.ts';
 import { usersSettings } from './settings.ts';
@@ -37,6 +36,3 @@ export function usersGuards(platform: Platform) {
   const limited = guards.limit((c) => [`users:session:${sessionOf(c).id}`], usersSettings.changes);
   return { guards, limited };
 }
-
-// R3.8: con Google o la huella de los últimos minutos; la regla es la del paso `reauth`.
-export const confirmed = (platform: Platform, c: Context) => confirmedRecently(platform, c);

@@ -18,7 +18,9 @@ const sources = (dir: string): string[] =>
   );
 
 // Un campo con importe es uno que el texto escribe con «$»: se le da a cada campo que lee el texto,
-// solo, un número como los que anotan los módulos (en número o en texto, como un `bigint`).
+// solo, un número como los que anotan los módulos (en número o en texto, como un `bigint`). No cubre
+// los tipos cuyo texto depende de una clave (`settings.changed` escribe el valor según `data.key`, y un
+// número como clave no es ninguna): esos los prueba quien los tapa (E1a.24, con cada clave real).
 const samples = [123_456, '123456'];
 const fieldsRead = (read: Set<string>, part: string, value: (key: string) => unknown) =>
   new Proxy({} as Record<string, never>, {
@@ -76,6 +78,22 @@ describe('el catálogo y lo que anota el servidor', () => {
     }
     expect(recorded.size).toBeGreaterThan(28);
     expect([...recorded].filter((type) => !(type in catalog))).toEqual([]);
+  });
+
+  // El paso `reauth` anota `<tema>.rejected` con un texto armado, que la búsqueda de arriba no ve: el
+  // tema es el de las marcas (`createGuards`) del módulo que usa el paso.
+  it('el rechazo del paso `reauth` de cada módulo que lo usa está en el catálogo', () => {
+    const modules = join(import.meta.dirname, 'modules');
+    const reauthTypes = readdirSync(modules).flatMap((module) => {
+      const code = sources(join(modules, module)).map((file) => readFileSync(file, 'utf8'));
+      if (!code.some((one) => /\.reauth\b/.test(one))) return [];
+      return code.flatMap((one) =>
+        [...one.matchAll(/createGuards\([^;]*?topic: '([a-z-]+)'/g)].map(
+          (match) => `${match[1]}.rejected`,
+        ),
+      );
+    });
+    expect(reauthTypes.filter((type) => !(type in catalog))).toEqual([]);
   });
 
   it('05 · R3.1, R3.2: todo campo con importe declara su `shownWith`', () => {

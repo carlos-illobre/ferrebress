@@ -889,7 +889,11 @@ cosa, manda esta.
   ajuste. Es de la plataforma (`guards.reauth`, después de `sessions.require`) y usa la misma regla que
   Usuarios (`confirmedRecently`: Google o la huella de hace menos de 5 minutos, 02 · R3.8, con el tope en los
   ajustes de la plataforma). Sin eso contesta `403 confirm-first` y lo anota como Usuarios: `<tema>.rejected`
-  con el motivo, una vez por ventana y por persona; el tema es el de las marcas de la ruta.
+  con el motivo, una vez por ventana y por persona; el tema es el de las marcas de la ruta. Sin sesión (una
+  ruta que no puso `sessions.require` antes) contesta lo mismo que `sessions.require`: `401 session-closed`.
+  Usuarios no usa el paso: llama a `confirmedRecently` dentro de la ruta, porque su rechazo anota a la persona
+  sobre la que se pedía el cambio (`users.rejected` con su `target`) y porque el cambio de correo la pide
+  según el cuerpo; la regla es la misma, una sola vez.
 
 **Pido:**
 

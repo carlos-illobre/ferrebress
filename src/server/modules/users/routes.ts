@@ -11,12 +11,12 @@ import {
   versionBody,
 } from '@ferrebress/shared/contracts/users';
 import type { Context, MiddlewareHandler } from 'hono';
-import { bySchema, type Guards, readBody } from '../../platform/guards.ts';
+import { bySchema, confirmedRecently, type Guards, readBody } from '../../platform/guards.ts';
 import { fail, uuidParams } from '../../platform/http.ts';
 import type { Platform } from '../../platform/modules.ts';
 import { sessionOf } from '../../platform/session.ts';
 import { personRecord } from './audit.ts';
-import { confirmed, type Rejection, statusOf, usersGuards } from './guards.ts';
+import { type Rejection, statusOf, usersGuards } from './guards.ts';
 import type { Outcome, People } from './people.ts';
 import type { Access } from './roles/access.ts';
 import { rowOf } from './row.ts';
@@ -104,7 +104,7 @@ function answer(route: Route, c: Context, outcome: Outcome, type: string) {
 
 // El correo, como autorizar, pide confirmar (R3.8) y no se le cambia a quien tiene más (R7.11).
 async function emailRefused(platform: Platform, access: Access, c: Context) {
-  if (!confirmed(platform, c)) return 'confirm-first';
+  if (!confirmedRecently(platform, c)) return 'confirm-first';
   if (await access.outranks(sessionOf(c).userId, c.req.param('id') as string)) return 'outranked';
   return undefined;
 }
@@ -118,7 +118,7 @@ function registerChanges(route: Route) {
   // Autorizar da roles: pide también «Administrar roles» (R3.3).
   const authorize = [manage, permissions.require('roles.manage')];
   http.post('/api/users', sessions.require, ...authorize, limited, authorizing.step, async (c) => {
-    if (!confirmed(platform, c)) return rejected(route, c, 'confirm-first');
+    if (!confirmedRecently(platform, c)) return rejected(route, c, 'confirm-first');
     const { email, name, roles } = authorizing.of(c);
     if (roles.length === 0) return rejected(route, c, 'no-roles');
     const outcome = await people.authorize(sessionOf(c).userId, email, name, roles);
@@ -179,7 +179,7 @@ function registerStatus(route: Route) {
     return answer(route, c, outcome, 'user.deactivated');
   });
   http.post('/api/users/:id/activate', sessions.require, ...status, versioned.step, async (c) => {
-    if (!confirmed(platform, c)) return rejected(route, c, 'confirm-first');
+    if (!confirmedRecently(platform, c)) return rejected(route, c, 'confirm-first');
     const asking = sessionOf(c).userId;
     const outcome = await people.activate(asking, c.req.param('id'), versioned.of(c).version);
     return answer(route, c, outcome, 'user.activated');

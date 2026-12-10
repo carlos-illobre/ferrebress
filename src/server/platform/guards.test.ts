@@ -61,12 +61,14 @@ describe('la dirección en un límite', () => {
   });
 });
 
-// Una ruta de prueba con el paso `reauth`, con una sesión que se confirmó `confirmedAgoMs` antes.
-function reauthServer(confirmedAgoMs: number | null) {
+// Una ruta de prueba con el paso `reauth`, con una sesión que se confirmó `confirmedAgoMs` antes, o
+// sin sesión.
+function reauthServer(confirmedAgoMs: number | null | 'no-session') {
   const events: AuditEvent[] = [];
   const now = new Date(10 * 60_000);
   const clock = { now: () => now };
-  const confirmedAt = confirmedAgoMs === null ? null : new Date(now.getTime() - confirmedAgoMs);
+  const confirmedAt =
+    typeof confirmedAgoMs === 'number' ? new Date(now.getTime() - confirmedAgoMs) : null;
   const platform = {
     audit: { record: (event: AuditEvent) => void events.push(event) },
     clock,
@@ -77,7 +79,8 @@ function reauthServer(confirmedAgoMs: number | null) {
   const http = new Hono();
   http.use(async (c, next) => {
     c.set('ipAddress' as never, '1.2.3.4' as never);
-    c.set('session' as never, { ...session, confirmedAt } as never);
+    if (confirmedAgoMs !== 'no-session')
+      c.set('session' as never, { ...session, confirmedAt } as never);
     await next();
   });
   http.post('/x', guards.reauth, (c) => c.body(null, 204));
@@ -118,5 +121,13 @@ describe('el paso de ruta reauth', () => {
     await send();
     expect((await send()).status).toBe(403);
     expect(events).toHaveLength(1);
+  });
+
+  it('sin sesión (la ruta no puso `sessions.require` antes) contesta como `sessions.require`: 401', async () => {
+    const { send, events } = reauthServer('no-session');
+    const response = await send();
+    expect(response.status).toBe(401);
+    expect(await response.json()).toEqual({ error: 'session-closed', reason: 'unknown' });
+    expect(events).toEqual([]);
   });
 });
