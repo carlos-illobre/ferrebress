@@ -344,7 +344,8 @@ impresos, `fullDateOf` (dd/mm/aaaa) (Zócalo 00 · E47, E66, E87).
 - **Qué se marca privado,** con una sola regla para todos los modelos: los datos personales de 13 ·
   R12.3 (también la razón social) y **todo lo que pide un permiso para verse**, tenga o no el permiso
   quien manda (00 · R9.4). Para los importes, `ui/amount/` recibe además `private` y lo marca solo;
-  para lo demás (un proveedor, un nombre de cliente), el modelo lo marca.
+  para lo demás (un proveedor, un nombre de cliente), el modelo lo marca. `private` marca la pieza
+  entera, con su «$ ••••»: la captura no muestra ni el importe ni que estaba tapado por el ojo.
 - **La prueba de cada escenario** (E121 a E124) saca la captura de la pantalla de verdad con datos de
   muestra y comprueba que cada valor de la lista quedó tapado: E121 con la ficha del producto (G3),
   E122 con la ficha del cliente (G5), E123 con Negocio → Resumen y E124 con un cierre de caja (G6). La
