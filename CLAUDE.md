@@ -15,6 +15,10 @@ secundario.**
    `rules.md`, solo en la parte que vas a cambiar.
 5. [docs/technical/architecture.md](docs/technical/architecture.md), los ADR y el diseño del
    módulo en `docs/technical/modules/`.
+6. En la construcción, [docs/project/work-plan/](docs/project/work-plan/README.md): el paquete que
+   tomás, con lo que tenés que leer, lo que entrega y cuándo está terminado. **Quien ejecuta un
+   paquete no lee lo de arriba entero:** lee solo el «Leer» de su paquete, «Cómo se escribe el
+   código» de la constitución y «Lo que revisa cada paquete» del plan.
 
 ## Reglas que no se olvidan
 

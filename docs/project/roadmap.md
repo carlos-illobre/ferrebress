@@ -12,8 +12,8 @@ de GitHub no se usan.
 | 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás. Además, la tienda de extensiones (18, fuera de esta etapa), conectar una IA (19) y las versiones simplificadas de Usuarios (02), Configuración (04), Administración (06) y «Cómo va el negocio» (14), para quien no tiene el permiso que las completa («Las extensiones son permisos», abajo) | Aprobado |
 | 2. Diseño gráfico | Las versiones de todas las pantallas, también la entrada; la maqueta final. | Versiones aprobadas: Carlos eligió la 1.5, con el logo actual. Las otras (1, 2 y 3) y las propuestas de logo quedan en `docs/design/mockups/` como consulta. La maqueta final es la 1.5, en su carpeta (`docs/design/mockups/v15/`). Hecha la 2b: su revisión pantalla por pantalla contra las reglas, con dos revisiones independientes de cobertura, corregida ahí mismo y anotada en su `changes.md`. Aprobada: el análisis y el diseño UI/UX están cerrados |
 | 2c. Separar Zócalo | Las reglas genéricas están en Zócalo (ADR-025), reescritas sin palabras de ferretería, y Ferrebress las cita. El código no se separa: Ferrebress se construye entero como un monolito, y un módulo pasa a Zócalo recién cuando otra aplicación lo necesite. Las tareas, en «Separar Zócalo», abajo | **En pausa, con Zócalo, hasta que otra aplicación necesite un módulo.** La documentación está hecha (T146) y las reglas genéricas quedan congeladas como están en el `main` de Zócalo; lo que quedó a medio hacer está en la rama `pausa-librerias` de los dos repositorios |
-| 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas. Los diseños de los módulos ya hechos pasan de las maquetas viejas a la 1.5. Cómo se reparte, en el [plan del diseño técnico](../technical/design-plan.md); las tareas, en «Diseño técnico (etapa 3)», abajo | En curso: escrita la base (la arquitectura y los ADR 026 a 031) |
-| 4. Construcción | Las entregas, en el orden que fije Carlos. Ferrebress entero, como un monolito, también lo que dicen los capítulos de Zócalo (con el MCP, 19, como cualquier módulo); sin extensiones: cada una es un permiso de rol (02 · R9). La interfaz nueva de lo que ya está hecho | Pendiente |
+| 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas. Los diseños de los módulos ya hechos pasan de las maquetas viejas a la 1.5. Cómo se reparte, en el [plan del diseño técnico](../technical/design-plan.md); las tareas, en «Diseño técnico (etapa 3)», abajo | Aprobado. Falta aprobar el [plan de trabajo](work-plan/README.md) (3e) |
+| 4. Construcción | Las entregas, en el orden que fije Carlos, de a un paquete del [plan de trabajo](work-plan/README.md). Ferrebress entero, como un monolito, también lo que dicen los capítulos de Zócalo (con el MCP, 19, como cualquier módulo); sin extensiones: cada una es un permiso de rol (02 · R9). La interfaz nueva de lo que ya está hecho | Pendiente |
 | 5. Manual y despliegue | El manual de toda la aplicación y las instrucciones de despliegue | Pendiente |
 
 ## Etapas del producto
@@ -266,13 +266,13 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
 - [x] T154 [agente] La 3c de la base: `design-reviewer` y `security-reviewer` sobre la arquitectura y
   los ADR 026 a 031; el arquitecto corrige, con lo que contestó Carlos en T153 (ADR-030 aceptado y
   ADR-032, ARCA). Depende de T153.
-- [ ] T155 [agente] G1, el marco y los permisos. Depende de T154.
-- [ ] T156 [agente] G2, Administración y servicios genéricos. Depende de T154.
-- [ ] T157 [agente] G3, catálogo y listas. Depende de T154.
-- [ ] T158 [agente] G4, depósito. Depende de T154.
-- [ ] T159 [agente] G5, vender y clientes. Depende de T154.
-- [ ] T160 [agente] G6, compras y la caja; primero `business-overview-cash.md`. Depende de T154.
-- [ ] T161 [agente] G7, sin conexión, procesos y MCP; `offline-b.md` con los comandos de T158 a T160.
+- [x] T155 [agente] G1, el marco y los permisos. Depende de T154.
+- [x] T156 [agente] G2, Administración y servicios genéricos. Depende de T154.
+- [x] T157 [agente] G3, catálogo y listas. Depende de T154.
+- [x] T158 [agente] G4, depósito. Depende de T154.
+- [x] T159 [agente] G5, vender y clientes. Depende de T154.
+- [x] T160 [agente] G6, compras y la caja; primero `business-overview-cash.md`. Depende de T154.
+- [x] T161 [agente] G7, sin conexión, procesos y MCP; `offline-b.md` con los comandos de T158 a T160.
   Depende de T154.
 - [x] T162 [agente] La 3b, performance del diseño entero, con las metas de cada pantalla. Depende de
   T155 a T161.
@@ -288,6 +288,10 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
 - [ ] T168 [carlos] Juntar unas 20 fotos de remitos y facturas de proveedores de la ferretería, para
   elegir el modelo de la IA que lee los comprobantes ([purchases.md](../technical/modules/purchases.md)).
   Antes de la entrega de la IA y la foto de la factura de compra (después de E9).
+- [ ] T169 [agente] El plan de trabajo de la construcción (etapa 3e): cada entrega en paquetes, con
+  sus dependencias, olas, hitos y el índice de lo que lee cada paquete
+  ([plan de trabajo](work-plan/README.md)). Depende de T165.
+- [ ] T170 [carlos] Aprobar el plan de trabajo. Depende de T169.
 
 ## Separar Zócalo (etapa 2c)
 

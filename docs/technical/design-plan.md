@@ -133,21 +133,31 @@ que le siguen.
 | Entrega | Qué trae | Depende de |
 |---|---|---|
 | E1a. La base de la 1.5 | El marco, las piezas, las paletas, los registros y el armado (con T152), el catálogo de permisos con `Need`, los roles fijos, y «Ver quién hizo qué» sin «Ver costos», con `shownWith` | — |
-| E1b. Lo hecho, en la 1.5 | 01 a 06, 07a y b, 08a y 15a en `views/v15/`, con lo que piden sus permisos; al final se borra `views/basic/` | E1a |
-| E2. Stock (09) | Cuánto hay, el mínimo, ajustes, fallados, sectores y sus anomalías; en la ficha del producto | E1b |
+| E1b. Lo hecho, en la 1.5 | 01 a 06, 07a y b, 08a y 15a en `views/v15/`, con lo que piden sus permisos; Anomalías (06 b) con su registro de tipos; los documentos (el PDF, el enlace y la hoja para mandar); el CUIT del proveedor; al final se borra `views/basic/` | E1a |
+| E2. Stock (09) | Cuánto hay, el mínimo, ajustes, fallados y sectores; en la ficha del producto; las funciones de proveedores de `price-lists` que piden los fallados | E1b |
 | E3. Mejoras y errores (12) | Avisar y atender; puede ir a la vez que E2 | E1b |
 | E4. Clientes (13) | Los clientes y su cuenta corriente, sin vender todavía; Cobrar (`payments`) llega acá, con el pago de una cuenta | E1b |
 | E5. Vender (10, primera parte) | Vender, Cobrar con todos los medios, en cuenta corriente, ventas del día, anular, cambios y devoluciones | E2, E4 |
-| E6. La caja (14, primera parte) | Abrir la caja, mover dinero y cerrarla, con sus cierres y ajustes; lo de Compras se suma cuando llega | E5 |
-| E7. La factura (10, segunda parte) | ARCA, la factura y la nota de crédito, el PDF y mandarla por WhatsApp | E5 |
-| E8. Presupuestos y pedidos (10, tercera parte) | Presupuestos, pedidos de clientes con sus reservas y «No llevó» | E5 |
-| E9. Compras (11, sin IA) | Pedidos, recepción con el sector, facturas, pagos y deuda con los proveedores; el pago en efectivo entra en la caja | E2, E6, E8 (los pedidos de clientes y «No llevó» que usa «Para comprar») |
+| E6. La caja (14, primera parte) | Abrir la caja, mover dinero y cerrarla, con sus cierres y ajustes; lo de Compras se suma cuando llega | E5; de E8, E8.07 (los dos llenan puertos en el armado del servidor) |
+| E7. La factura (10, segunda parte) | ARCA, la factura y la nota de crédito, el PDF de la factura y mandarla (con los documentos de E1b) | E5; E4 (el padrón) |
+| E8. Presupuestos y pedidos (10, tercera parte) | Presupuestos, pedidos de clientes con sus reservas, la seña y el retiro facturados, y «No llevó» | E5; de E7, E7.05 (los contratos de `sales`), E7.07 (la cola de facturas) y E7.08b |
+| E9. Compras (11, sin IA) | Pedidos, recepción con el sector, facturas, pagos y deuda con los proveedores; el pago en efectivo entra en la caja; los productos propios | E2, E6, E8 (los pedidos de clientes y «No llevó» que usa «Para comprar»); su cierre espera a los de E1a a E8 |
+| E10. La IA y la foto de la factura de compra (11 con `ai`) | La clave de Claude con sus topes y sus usos; la foto del remito o la factura llena la recepción | E9 |
+| E11. Cómo va el negocio (14) | Las seis pestañas de Negocio y los gastos | E9; E14.01 (`namesOf` y `costOf`) |
+| E12. Los conteos (16) | Contar por sector, revisar y cerrar; la hoja para contar en papel | E9; E13 (el comando sin conexión) y E14 (E14.01 y E14.07) |
+| E13. Trabajar sin conexión (15 b) | La copia cifrada y los comandos de cada módulo: vender, cobrar, clientes, recibir y la caja sin internet; «Hecho sin conexión» | E9 |
+| E14. Duplicados e historia (07 c) | Duplicados, unir y separar, la historia del precio, buscar con una foto | E10 |
+| E15. Los lectores con IA (08 b) | La IA escribe el lector de una planilla nueva | E10 |
+| E16. Otros formatos, propios, combos y dólares (08 c) | Listas en PDF, ofertas, la lista propia con sus servicios, combos y dólares; el proveedor en uso | E13, E14 y E15 |
+| E17. Los procesos (17) | Los procesos dibujados y su editor | E9 |
+| E18. Conectar una IA (19) | Una IA conectada que lee con los permisos de la persona | E9; E13.03 (`verifyGoogle`) |
 
 Con E1 a E9 está lo necesario para empezar a usarlo en la ferretería (roadmap, «Etapas del
 producto»). Después, en este orden: la IA y la foto de la factura de compra (11 con `ai`), «Cómo va el
 negocio» y lo demás de 14, los conteos (16), trabajar sin conexión (15 b), duplicados e historia
 (07 c), los lectores con IA (08 b), otros formatos, propios, combos y dólares (08 c, con lo suyo en
-10), los procesos (17) y conectar una IA (19).
+10), los procesos (17) y conectar una IA (19): de E10 a E18, que empiezan cuando cerró E9. El [plan de
+trabajo](../project/work-plan/README.md) parte cada entrega en paquetes, con sus hitos.
 
 ### Cada tarea, en su entrega
 
@@ -156,15 +166,23 @@ La tarea «Lo que piden los demás diseños» de cada diseño dice la suya al la
 
 | Entrega | Tareas que van en ella aunque su diseño sea de otra |
 |---|---|
-| E1a | `frame` 1 a 13; `keyboard-shortcuts`; `administration` 1 a 5 (el registro de ajustes); `audit-log` 1 a 6 sin `stockMovements`; `users` 1 a 17 |
-| E1b | `catalog.md` § 13 lo que ya existe; `device-settings`; `sign-in` 1 a 13 |
-| E2 | Todo `stock`, con sus sectores (tarea 11: la ABM y la asignación sin «Conteos»), salvo `take` con los combos abiertos (08 c); de `catalog-c`: `search` con `stocked` y `withDiscontinued`, `cardsOf`, `catalog.products-discontinued`, `setListedWithStock` con la columna `listed_with_stock` (de la migración `007-merge`, que se adelanta solo con esa columna) y el puerto `StockReader`; `audit-log` con `stockMovements`; `anomalies` 1 a 7 sin la función para una IA |
-| E3 | `tickets` |
-| E4 | `customers` CL1 a CL11, CL13 a CL15 y CL17, CL18 sin los comandos; `payments` P0 a P5 (la `Bill`, el reparto y `allocate` primero) |
-| E5 | `sales` S1 a S8, S10, S11, S15, S16, S18, S19; de `catalog.md` § 13, `forSale` ampliado (con su migración `008`); de `catalog-c`, la tabla `product_equivalences` y `resolve` (sin uniones todavía, devuelve el mismo `id`); `customers` CL16; `sales-after-sale` D1 a D10 |
+| E1a | `frame` 1 a 16 (14: las piezas comunes del servidor; 15: los estilos y `platform/theme.ts`; 16: las piezas del kit); `keyboard-shortcuts`; `administration` 1 a 5 (el registro de ajustes); `audit-log` 1 a 6 sin `stockMovements`; `users` 1 a 17 (la 12 declara el catálogo de permisos entero); de `sign-in` 14, solo el paso `reauth` |
+| E1b | `catalog.md` § 13 lo que ya existe; `catalog-photo` 5 a 7 (la vista 1.5, la caché `immutable` y achicar antes de subir); `device-settings`; `sign-in` 1 a 13; `anomalies` 1 a 7 sin la función para una IA; `documents` 1 a 3, 5 y lo de la 6 que no es de una clase; de `price-lists` 2, el CUIT del proveedor (`006-supplier-tax-id`) y `src/shared/tax-id/` |
+| E2 | Todo `stock`, con sus sectores (tarea 11: la ABM y la asignación sin «Conteos»), salvo `take` con los combos abiertos (08 c); de `catalog-c`: `search` con `stocked` y `withDiscontinued`, `cardsOf`, `catalog.products-discontinued`, `setListedWithStock` con la migración `007-listed-with-stock` y el puerto `StockReader`; `audit-log` con `stockMovements`; de `price-lists-c` 12, las funciones de proveedores (las piden los fallados) |
+| E3 | `tickets`; de `sign-in` 14, `pendingKey` |
+| E4 | `customers` CL1 a CL11, CL14, CL15 y CL17, CL18 sin los comandos (CL13 va en E13); `payments` P0 a P5 (la `Bill`, el reparto y `allocate` primero) |
+| E5 | `sales` S1 a S8, S10, S11, S15, S16, S18 y la parte de S19 que es de vender; de `catalog.md` § 13, `forSale` ampliado (con la migración `008-for-sale`, que crea también `products.kind`); de `catalog-c`, la tabla `product_equivalences` y `resolve` (sin uniones todavía, devuelve el mismo `id`); `customers` CL16; `sales-after-sale` D1 a D10 |
 | E6 | `business-overview-cash` C1 a C11 y C13 a C16; C12 con `sales` y `customers`; `sales` S9; `customers` CL12 |
-| E7 | `sales-invoicing`; `documents`; el paso `reauth` de `sign-in` 14 |
-| E8 | `sales-quotes-orders` |
-| E9 | `purchases` P1 a P13, P15, P16, P18 (sin la foto) y P19 a P21; C12 con `purchases`; de `price-lists-c`, las funciones de proveedores |
-| Después de E9 | La IA y la foto: `ai`, `purchases` P14 y la parte de P18 de la foto. «Cómo va el negocio»: `business-overview`; `sales` `report`, `ranking`, `lastSoldAt`. 16: `stock-counts` y `unitsSold`. 15 b: `offline-b`, `device-link` 18, `sign-in` 14, `sales` S14, `sales-after-sale` D11, `customers` (los comandos), `purchases` P17. 07 c: lo demás de `catalog-c`, `catalog-photo`, `sales` S12. 08 b: `price-lists-b`. 08 c: `price-lists-c`, `sales` S13 y S17, `take` con los combos abiertos. 17: `processes`. 19: `mcp` y la función de `anomalies` |
+| E7 | `sales-invoicing` sin F7; de `documents`, las clases de la factura y la nota de crédito |
+| E8 | `sales-quotes-orders`; de `sales-invoicing`, F7 (la seña y el retiro facturados, con Q6) |
+| E9 | `purchases` P1 a P13, P15, P16, P18 (sin la foto) y P19 a P21; C12 con `purchases`; de `price-lists-c` 12, `ownProductIds` con las migraciones `009-own` del catálogo y `007-own` de las listas |
+| E10 | `ai`; `purchases` P14 y la parte de P18 de la foto |
+| E11 | `business-overview`; de `sales` S19, `report`, `ranking`, `soldSince` y `lastSoldAt`; lo que quedaba de `business-overview-cash` (`cashExpensesBetween`) |
+| E12 | `stock-counts`; de `sales` S19, `unitsSold` |
+| E13 | `offline-b` (la 11: todos los comandos sin conexión de cada módulo); `sign-in` 14 sin `reauth` ni `pendingKey`; `device-link` 18; `sales` S14 y los comandos de S19; `sales-after-sale` D8 y D11; `customers` CL13 y los comandos de CL18; `purchases` P17; los comandos de `tickets` y de la caja |
+| E14 | Lo demás de `catalog-c` (las migraciones `010-merge` y `011-duplicates`); `catalog-photo` § 14 (unir y buscar con una foto); `sales` S12 |
+| E15 | `price-lists-b` (la migración `008-ai-readers`) |
+| E16 | `price-lists-c` (las migraciones `009-offers-dollars` y `012-bundles`); `sales` S13 y S17; `stock` 17, `take` con los combos abiertos |
+| E17 | `processes` |
+| E18 | `mcp` (la 5: todas las funciones para una IA, con la de `anomalies` 7 y la de `business-overview` N13) |
 

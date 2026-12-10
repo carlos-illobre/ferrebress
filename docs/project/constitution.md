@@ -207,6 +207,15 @@ Además:
 - **Lo genérico no conoce a la ferretería:** el código de los módulos que vienen de capítulos de
   Zócalo no importa nada de los módulos propios de la ferretería, así uno pasa a Zócalo sin rehacerlo
   el día que otra aplicación lo necesite (ADR-025).
+- **La batería del celular se cuida:** nada consulta la red con un temporizador (lo que cambia
+  llega por el tiempo real); con la aplicación oculta no corre nada; la cámara, el lector y el
+  tiempo real se apagan al salir de la pantalla que los usa; las animaciones son solo de transformar
+  y de transparencia, nunca cuadro por cuadro con código; el trabajo pesado va en un proceso aparte
+  y una vez, no repetido en cada cambio.
+- **Viajan los menos datos posibles:** cada respuesta trae solo lo que muestra la pantalla, en
+  páginas y comprimida; lo que ya se bajó no se vuelve a bajar si no cambió; las imágenes viajan
+  achicadas al tamaño en que se ven. Todo pedido que la aplicación hace sola está anotado en [los datos
+  del celular](../technical/mobile-data.md).
 - **Los límites se controlan con herramientas** en `pnpm check`, no con la buena voluntad.
 
 ### XIII. Los números del negocio los fija el Administrador
@@ -294,7 +303,8 @@ entra.
 | 3b | Revisor de performance | Busca cómo bajar al mínimo los datos que viajan y el tiempo de respuesta: consultas por pedido, bytes, milisegundos. Fija las **metas de performance** de cada pantalla | `docs/technical/performance-review.md` | — |
 | 3c | Revisor del diseño (agente `design-reviewer`) y revisor de seguridad (agente `security-reviewer`) | El primero busca puntos débiles y mejoras al diseño, contra esta constitución. El segundo lo mira como un atacante: entrar sin permiso, ver o cambiar lo ajeno, lo que entra de afuera, datos personales, abuso, despliegue y dependencias | `docs/technical/design-review.md` y `security-review.md` | — |
 | 3d | Arquitecto | Corrige el diseño con lo que encontraron los revisores y se lo presenta a Carlos | El diseño final | Sí |
-| 4. Construcción, por entregas | Desarrollador | Cada entrega, en el orden que fijó Carlos. Ferrebress se construye entero como un monolito, también lo que dicen los capítulos de Zócalo, sin extensiones: cada una es un permiso de rol (02 · R9; ADR-025). Primero las pruebas: una por escenario y las que miden las metas de performance, todas fallando; después el código que las hace pasar, con cobertura total y sin diferencias entre desarrollo, pruebas y producción: lo que cambia de un ambiente a otro va en el `.env`. `pnpm check` en verde. Una entrega no cambia reglas: si hace falta, vuelve a la etapa 1 solo en eso | Pruebas y código | — |
+| 3e. Plan de trabajo | Jefe de proyecto | Parte cada entrega en paquetes que un agente hace en una sesión, con sus dependencias, las olas de lo que va a la vez, los hitos y, por paquete, el índice de lo que se lee, lo que entrega y cuándo está terminado | [`docs/project/work-plan/`](work-plan/README.md) | Sí |
+| 4. Construcción, por entregas | Desarrollador | Cada entrega, en el orden que fijó Carlos, de a un paquete del plan de trabajo por sesión, como dice el plan. Ferrebress se construye entero como un monolito, también lo que dicen los capítulos de Zócalo, sin extensiones: cada una es un permiso de rol (02 · R9; ADR-025). Primero las pruebas: una por escenario y las que miden las metas de performance, todas fallando; después el código que las hace pasar, con cobertura total y sin diferencias entre desarrollo, pruebas y producción: lo que cambia de un ambiente a otro va en el `.env`. `pnpm check` en verde. Una entrega no cambia reglas: si hace falta, vuelve a la etapa 1 solo en eso | Pruebas y código | — |
 | 4b | Revisor del código (agente `code-reviewer`) y revisor de seguridad (agente `security-reviewer`) | Al final de cada entrega. El primero compara el código con las reglas, la maqueta final (la versión 1.5) y el diseño, y mira que la vista no tenga lógica. El segundo busca cómo atacarlo y que cada riesgo cubierto tenga una prueba que lo intente. Lo que encuentran lo arregla el desarrollador; lo que es una mejora y no un error ni un riesgo, va al plan como tarea | `docs/technical/reviews/<entrega>-code-review.md` y `-security-review.md` | — |
 | 4c | Carlos | Prueba la entrega en el ambiente de pruebas; lo que no anda vuelve al desarrollador | — | Sí: cierra la entrega |
 | 5. Manual y despliegue | Redactor | El manual para quien atiende la ferretería sin saber de informática, con capturas y, solo si la funcionalidad es lo bastante grande, un clip; los procesos del negocio dibujados (capítulo 17, sobre Zócalo 12); y las instrucciones de despliegue | `docs/manual/` y `docs/operations/` | Sí |
@@ -332,7 +342,8 @@ Varias sesiones pueden trabajar a la vez en módulos distintos. Para que no haga
 mismo ni se pisen:
 
 - **Se toma la tarea antes de empezar.** La sesión cambia el estado del módulo en el
-  [plan](roadmap.md) a «En curso: paso N», hace commit y sube, **antes de tocar nada
+  [plan](roadmap.md) a «En curso: paso N» (en la construcción, el del paquete en el [plan de
+  trabajo](work-plan/README.md) a «En curso»), hace commit y sube, **antes de tocar nada
   más**. Si al subir otra sesión ya lo había tomado, el push falla: se trae `main` y se elige otro.
   Al cerrar el módulo, el estado pasa a «Cerrado».
 - **Solo se toma un módulo libre cuyos módulos previos estén cerrados** (columna «Depende de» del
