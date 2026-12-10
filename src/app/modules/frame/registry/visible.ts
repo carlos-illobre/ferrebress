@@ -3,12 +3,15 @@
 // «Pronto»; una parte o una opción de Más se ve si le queda alguna pestaña; lo que no tiene dirección
 // todavía no existe y dice «Pronto».
 import { can, type Need } from '@ferrebress/shared/contracts/can';
-import type { Menu, MenuPart, MenuTab } from './types.ts';
+import type { Menu, MenuPart, MenuTab, TabNeed } from './types.ts';
 
-type Person = { permissions: readonly string[] } | undefined;
+export type Person = { permissions: readonly string[] } | undefined;
 
-const allows = (person: Person, tab: MenuTab) =>
-  tab.need === 'session' ? person !== undefined : can(person, tab.need as Need);
+// Si la persona cumple un `need`: el del menú y el de los lugares con nombre (slots/).
+export const meets = (person: Person, need: TabNeed) =>
+  need === 'session' ? person !== undefined : can(person, need as Need);
+
+const allows = (person: Person, tab: MenuTab) => meets(person, tab.need);
 
 export const isSoon = (tab: MenuTab) => tab.path === undefined;
 

@@ -25,4 +25,5 @@ export {
   type TabNeed,
 } from './registry/registry.ts';
 export { firstTab, isSoon, menuFor, tabAt } from './registry/visible.ts';
+export { forgetSlots, registerSlot } from './slots/registry.ts';
 export { discardWork, halfDone, registerWork, type Work } from './work.ts';

@@ -402,6 +402,20 @@ Lo que un módulo pone en la pantalla de otro (ADR-026; arquitectura, «Los luga
 - **El arranque falla** si un módulo registra en un lugar que nadie ofrece (la lista de lugares es la
   de la arquitectura, en `slots/names.ts`).
 
+**Lo que el código precisó** (E1a.16):
+
+- **Dónde vive:** el registro, en `src/app/modules/frame/slots/registry.ts`: `registerSlot(entry)` (lo
+  exporta `index.ts`), `slotEntries(slot, person)` (lo de un lugar que la persona puede ver, en el orden
+  del registro; lo exporta `model.ts`) y `checkSlots(offered)`. El `need` se mira con `meets(person,
+  need)` de `registry/visible.ts`, el mismo del menú. En lugar de `useSlotCards(name)`, `<Slot>` lee la
+  persona de la sesión y llama a `slotEntries`: el marco no importa la sesión.
+- **Las formas** son las de la arquitectura («Los registros»): `CardEntry` (`{ slot, need, card }`),
+  `AdministrationScreen` (`count` es `{ field }`, como en el menú), `AdministrationPanel` y
+  `SettingsSection`, todas con `slot` y `need`.
+- **La vista:** `views/v15/slots/names.ts` tiene `slotNames` (una prueba lo compara con la tabla de la
+  arquitectura) y `checkOfferedSlots()`, que llama el armado al arrancar, después de que cada módulo
+  registró lo suyo (tarea 10). `<Slot name props>` recibe solo identificadores (`Record<string, string>`).
+
 ## 8. Seguridad
 
 - **Qué datos toca:** ninguno del negocio. Lee la persona (nombre, roles y permisos) y números de la

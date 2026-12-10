@@ -38,5 +38,14 @@ export {
 } from './photo-request/use-photo-request.ts';
 export { type ScannerModel, useScanner } from './scanner/use-scanner.ts';
 export { frameSettings } from './settings.ts';
+export {
+  type AdministrationPanel,
+  type AdministrationScreen,
+  type CardEntry,
+  checkSlots,
+  type SettingsSection,
+  type SlotEntry,
+  slotEntries,
+} from './slots/registry.ts';
 export { texts } from './texts.ts';
 export { useWaitNotice } from './wait.ts';
