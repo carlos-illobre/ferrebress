@@ -27,17 +27,42 @@ Para las planillas: **SheetJS** ya está en el servidor para leer las listas (AD
 ## Decisión
 
 - **Un módulo genérico, `documents`,** que no sabe de qué es cada documento:
-  - cada módulo registra sus clases de documento (`documents.register(kind, { permission, render })`),
-    donde `render` devuelve la definición de pdfmake a partir de los datos de su fachada;
-  - el PDF se arma cada vez que se pide, desde los datos de hoy: no se guarda (constitución, V). La
-    factura no cambia una vez emitida, así que se arma igual;
-  - `GET /api/documents/<kind>/<id>` lo baja quien tiene el permiso de esa clase, con sesión;
-  - **el enlace para mandar** es `GET /d/<token>`, sin sesión: el token tiene 128 bits al azar, la base
-    guarda solo su SHA-256 (`documents.links`: `token_hash`, `kind`, `subject`, `expires_at`,
-    `created_by`), vence a los días del ajuste de su clase y tiene un límite de pedidos por dirección.
-    Un enlace vencido dice que se pida de nuevo, sin decir de qué era;
+  - cada módulo registra sus clases de documento con
+    `documents.register(kind, { need, canRead(person, can, id), render(id), linkDays })`: `need` es el
+    permiso de la clase; `canRead` decide con el dato, con la misma regla que usa la pantalla del
+    módulo («la venta es de hoy o tengo `sales.other-days`»; el cierre que estoy haciendo o tengo «Ver
+    los cierres de caja», 14 · R1.2); `render` devuelve la definición de pdfmake;
+  - `GET /api/documents/<kind>/<id>`, con sesión, mira `need` y después `canRead`, y recién entonces
+    llama a `render`. **Un `id` que no existe y uno que no se puede ver contestan igual, 404**, para no
+    confirmar que existe. Una prueba por clase pide el `id` de otro día o de otro dueño y recibe el 404;
+  - el PDF se arma cada vez que se pide: no se guarda (constitución, V). **La factura y la nota de
+    crédito se arman solo con lo que mostraron al emitirse,** que `sales` guarda con ellas (el
+    receptor, los renglones, los importes y los datos del negocio de ese momento): son parte de la
+    factura, no una copia del cliente, y no cambian si después cambia el cliente o se borra. Lo demás
+    (el presupuesto, el resumen de cuenta) sale de los datos de hoy;
+  - **el enlace para mandar** es `GET /d/<token>`, sin sesión:
+    - crearlo pide lo mismo que bajar el documento (`need` y `canRead`), y queda anotado con quién, qué
+      clase y qué dato;
+    - el token tiene 128 bits al azar y la base guarda solo su SHA-256 (`documents.links`:
+      `token_hash`, `kind`, `subject`, `expires_at`, `created_by`); vence a los días del ajuste de su
+      clase, se puede cortar antes desde donde se creó, y los de una persona dada de baja se cortan;
+    - como corre sin sesión, `render` no depende de quién abre: arma lo mismo que vio quien lo creó;
+    - tiene un límite de pedidos por dirección y otro por token; uno que no existe contesta igual y
+      tan rápido como uno vencido, que dice que se pida de nuevo sin decir de qué era;
+    - responde con `Cache-Control: no-store`, `Referrer-Policy: no-referrer`, `X-Robots-Tag: noindex`,
+      `Content-Security-Policy: sandbox` y un `Content-Disposition` sin datos personales en el nombre;
+    - Caddy no anota la ruta `/d/*` en sus registros, así el token no queda escrito;
+    - cada apertura queda en Quién hizo qué de quien lo creó, con la dirección; los rechazos, una vez
+      por ventana (`recordOnce`);
   - las planillas: `documents.sheet(rows, columns)` con SheetJS, con el mismo permiso con que se ve la
-    tabla (14 · R16; Zócalo 00 · R1.15: sale completa aunque el ojo esté cerrado).
+    tabla (14 · R16; Zócalo 00 · R1.15: sale completa aunque el ojo esté cerrado). Cada celda lleva su
+    tipo y el texto va como texto: nunca una fórmula armada con lo que escribió alguien, y nunca CSV.
+- **pdfmake, cerrado a lo de afuera:** la última 0.3.x, nunca menos de 0.3.12 (CVE-2026-26801 y la
+  lectura de archivos por un SVG); `setUrlAccessPolicy` y `setLocalAccessPolicy` en «nada», puestos una
+  vez en `documents`; las imágenes y las letras van siempre como bytes ya leídos por el servidor, nunca
+  como un texto que venga de la base. El logo del negocio se guarda en PNG o WebP, pasado por `images`
+  (ADR-023): sin SVG. Una prueba arma un documento con un SVG que apunta a un archivo y comprueba que
+  no sale.
 - **Una sola letra, Manrope, embebida,** y los colores neutros de la impresión; el logo y los datos del
   negocio, de Administración (06).
 - **WhatsApp no es un servicio:** la aplicación abre `https://wa.me/<número>?text=<mensaje>` en el
@@ -48,9 +73,12 @@ Para las planillas: **SheetJS** ya está en el servidor para leer las listas (AD
 ## Consecuencias
 
 - Una dependencia nueva del servidor, pdfmake, con la versión fija y bajo el control de fallas
-  conocidas (ADR-016). Su peso no llega a la aplicación.
-- Armar un PDF de una página tarda unos milisegundos; la meta de cada documento la fija la revisión de
-  performance (3b).
+  conocidas (ADR-016). Su peso no llega a la aplicación. SheetJS está copiado al repositorio
+  (`src/server/vendor/`) y `pnpm audit` no lo ve: en cada entrega se miran a mano los avisos de
+  SheetJS.
+- Armar un PDF de una página tarda unos milisegundos, en el proceso del servidor; la meta de cada
+  documento la fija la revisión de performance (3b), y si no se cumple, se arma en el grupo de procesos
+  (`platform/workers/`).
 - `/d/<token>` es la única ruta que sirve datos del negocio sin sesión: su revisión de seguridad
   (3c) mira el token, el límite de pedidos, que no se pueda listar y lo que dice un enlace vencido.
 - Los PDF los arma el servidor también para lo que se imprime (el sector de 16): sin conexión no se

@@ -25,26 +25,39 @@ llamara a la IA por su cuenta, el tope, los interruptores y lo gastado estarían
   interruptor general, el de cada uso, el modelo de cada uso y el tope), la clave cifrada y lo gastado
   por mes y por uso (`ai.spend`: `month`, `use`, `micro_usd`, `calls`). Su pantalla es Más →
   Administración → IA (Zócalo 10).
-- **Cada módulo registra sus usos** (`ai.uses.register({ id, name, withoutAi })`):
+- **Cada módulo registra sus usos** (`ai.uses.register({ id, name, withoutAi, need })`, donde `need`
+  es el permiso del uso, que incluye «IA»):
   `price-lists.readers`, `price-lists.chat`, `catalog.duplicates`, `catalog.photo-search` y
   `purchases.voucher-photo`.
-- **Una sola puerta:** `ai.run(use, person, request)` mira, en este orden, el permiso «IA» de quien
+- **Una sola puerta:** `ai.run(use, actor, request)` mira, en este orden, el `need` del uso para quien
   pide, el interruptor general y el del uso, la clave y el tope del mes. Si algo no deja, contesta por
   qué (`off`, `no-key`, `cap-reached`, `no-permission`) y el módulo sigue por su camino sin IA, que no
-  es un error (Zócalo 10 · R1). Si deja, llama al adaptador, suma lo gastado con lo que contesta el
-  proveedor y, al cruzar el 80 % o el tope, abre la anomalía (Zócalo 10 · R3).
+  es un error (Zócalo 10 · R1). Si deja:
+  - **reserva antes** el gasto máximo del pedido (los tokens de entrada más `max_tokens`, por el precio
+    del modelo) en la misma transacción que mira el tope, así diez pedidos a la vez no pasan el tope
+    diez veces; al volver, ajusta la reserva a lo que contestó el proveedor;
+  - llama al adaptador y, al cruzar el 80 % o el tope, abre la anomalía (Zócalo 10 · R3);
+  - anota el uso en Quién hizo qué: quién, qué uso y cuánto gastó, sin lo que se mandó.
 - **El adaptador** (`src/server/adapters/anthropic/`) cumple la interfaz `AiProvider` que define `ai`:
   manda el pedido con el SDK oficial de Anthropic para TypeScript y devuelve el texto o los datos y los
   tokens usados. Lo que cuesta cada modelo por token está en el `settings.ts` del adaptador, con la
   fuente; el modelo de cada uso, el más barato que alcance, lo fija el diseño de cada uso probando con
   documentos reales (06 · R13).
 - **Lo que sale hacia la IA** lo arma el módulo que la usa, con lo justo para su tarea: nunca datos
-  personales que no hagan falta (13 · R12.3) ni la clave de nada.
+  personales que no hagan falta (13 · R12.3) ni la clave de nada. El diseño de cada uso dice qué datos
+  personales lleva (la foto de un comprobante trae el CUIT y el nombre del proveedor, que puede ser una
+  persona) y cómo lo sabe quien la usa.
+- **Lo que vuelve de la IA es texto de afuera:** se valida con el mismo esquema que lo que escribe una
+  persona y nunca decide un permiso ni un importe sin que alguien lo confirme. Los lectores que escribe
+  corren encerrados (ADR-021).
 
 ## Consecuencias
 
 - Los grupos que diseñan 07c, 08b y 11 usan `ai.run` y no diseñan otra puerta.
-- El SDK de Anthropic es una dependencia nueva del servidor, con la versión fija; no llega a la
-  aplicación.
+- El SDK de Anthropic (`@anthropic-ai/sdk`, no paquetes de nombre parecido) es una dependencia nueva
+  del servidor, con la versión fija, nunca menos de 0.91.1, y sin la herramienta de memoria en
+  archivos; no llega a la aplicación.
+- No hay un tope por persona, porque Zócalo 10 no lo pide: una persona con el permiso puede gastar el
+  tope del mes de todos, y la IA se apaga para la ferretería entera hasta el mes siguiente.
 - Las pruebas usan un `AiProvider` de mentira: no llaman a la IA ni gastan.
 - Que la IA ande sin conexión no se pide: sin conexión, cada uso va por su camino sin IA.

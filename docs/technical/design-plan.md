@@ -1,141 +1,150 @@
 # Plan del diseño técnico
 
 Cómo se escribe el diseño técnico de toda la aplicación (constitución, «Las etapas del proyecto»,
-etapa 3) sobre la base común: la [arquitectura](architecture.md) y los ADR 026 a 031. La base fija lo
-que cruza; cada diseño de módulo fija lo suyo y no cambia lo de la base: si necesita otra cosa, lo
-pide (abajo, «Cómo no se pisan»).
+etapa 3) sobre la base común: la [arquitectura](architecture.md) y los ADR 026 a 032. La base fija lo
+que cruza (el orden de los módulos, los dueños de los datos, las fachadas, los eventos, los puertos, la
+forma de cada registro, los lugares con nombre y los diálogos compartidos); cada diseño de módulo fija
+lo suyo y no cambia lo de la base: si necesita otra cosa, lo pide (abajo, «Cómo no se pisan»).
+
+**Lo que ya está decidido y cada grupo toma como dado:** ARCA se habla directo, con un adaptador propio
+([ADR-032](adr/ADR-032-arca.md)); los secretos se cifran con la llave del `.env`
+([ADR-030](adr/ADR-030-business-secrets.md)); las ventas, las compras y los pagos se guardan todos
+(arquitectura, «Los datos»); `customers` va antes que `sales`; la 1.5 va detrás de `?view=v15` hasta
+que pasen todos los módulos hechos ([ADR-026](adr/ADR-026-view-v15.md)); los sectores existen siempre y
+los asigna quien recibe mercadería; «Ver quién hizo qué» no incluye ningún permiso de ver, y cada importe
+de una acción se tapa según el permiso de la pantalla de donde viene (05 · R3.1, R3.2).
 
 ## Los diseños que faltan
 
-**Nuevos**, uno por módulo o por etapa de un módulo, en `docs/technical/modules/`:
+**Nuevos**, uno por módulo o por etapa de un módulo, en `docs/technical/modules/`, con la plantilla de
+su [README](modules/README.md):
 
 | Diseño | Capítulo | Qué cubre |
 |---|---|---|
-| `frame.md` | 00, Zócalo 00 | El marco de la 1.5: el menú, la barra de abajo, «Más», los números, el ojo, la tarjeta de la conexión, el registro del menú |
-| `keyboard-shortcuts.md` | Zócalo 13 | Los atajos de arranque y los de cada pantalla, detrás del permiso |
-| `anomalies.md` | 06 b, Zócalo 06 | Hoy dentro de `administration.md` y `price-lists.md`: el registro de tipos de anomalía, sus números y su pantalla en la 1.5 |
-| `tickets.md` | 12, Zócalo 09 | Mejoras y errores, con la captura pedida al celular |
-| `ai.md` | Zócalo 10 | El módulo de la IA: la clave, el tope, los usos y el gasto (ADR-031) |
-| `documents.md` | 10, 11, 13 | Los PDF, las planillas, los enlaces para mandar y WhatsApp (ADR-029) |
-| `stock.md` | 09 | Cuánto hay, reservas, fallados, sectores, ajustes y sus anomalías |
+| `frame.md` | 00; Zócalo 00 | El marco de la 1.5: el menú, la barra de abajo, «Más», los números, el ojo, la tarjeta de la conexión, el registro del menú y los lugares con nombre (`slots/`) |
+| `keyboard-shortcuts.md` | Zócalo 13 | La capa del teclado, su mapa y los atajos de arranque; los de cada pantalla los pone el diseño de su módulo |
+| `anomalies.md` | 06 b; Zócalo 06 | Hoy dentro de `administration.md` y `price-lists.md`: el registro de tipos de anomalía, su acción a un toque, sus números y su pantalla en la 1.5 |
+| `tickets.md` | Zócalo 09 (módulo 12) | Mejoras y errores, con la captura pedida al celular |
+| `ai.md` | Zócalo 10 | El módulo de la IA: la clave, el tope con su reserva, los usos y el gasto (ADR-031) |
+| `documents.md` | 10, 11, 13, 14 | Los PDF, las planillas, los enlaces para mandar y WhatsApp (ADR-029) |
+| `stock.md` | 09 | Cuánto hay, el mínimo, reservas, fallados, sectores, ajustes, «Hay N» y sus anomalías |
 | `stock-counts.md` | 16 | Los conteos por sector, su revisión y las clases de productos |
-| `customers.md` | 13 | Los clientes, su cuenta corriente, los cobros y el padrón de ARCA |
-| `sales.md` | 10, `rules.md` | Vender y cobrar, las ventas del día, corregir y anular |
-| `sales-invoicing.md` | 10, `rules-invoicing.md` | La factura electrónica de ARCA y el adaptador |
+| `payments.md` | 10, 13 | El diálogo Cobrar y la regla de `src/shared/payments/`: medios, recargos, lo que falta y el vuelto |
+| `customers.md` | 13 | Los clientes, su cuenta corriente, los cobros, «Para recordar» y el padrón de ARCA |
+| `sales.md` | 10, `rules.md` | Vender y cobrar (también un combo y en dólares, con la regla de precio de G3), las ventas del día, corregir, anular y los ítems libres |
+| `sales-invoicing.md` | 10, `rules-invoicing.md` | La factura electrónica de ARCA, lo que guarda al emitirse y el adaptador (ADR-032) |
 | `sales-after-sale.md` | 10, `rules-after-sale.md` | Cambios, devoluciones, reintegros y notas de crédito |
 | `sales-quotes-orders.md` | 10, `rules-quotes-orders.md` | Presupuestos, pedidos de clientes y «No llevó» |
-| `purchases.md` | 11 | Pedidos, recepción, facturas, pagos y saldos con los proveedores |
-| `business-overview.md` | 14 | La caja, sus cierres, los gastos y «Cómo va el negocio» |
+| `purchases.md` | 11 | Pedidos, recepción con el sector, facturas, pagos, «viene de a N» y el plazo de pago |
+| `business-overview-cash.md` | 14, la caja | Abrir la caja, mover dinero, cerrarla, sus cierres y ajustes, leyendo lo cobrado y lo pagado por `CashSources` |
+| `business-overview.md` | 14, lo demás | «Cómo va el negocio», los gastos y lo que no rota |
 | `catalog-c.md` | 07 c | Duplicados, uniones, la historia del precio y buscar por foto |
 | `price-lists-b.md` | 08 b | Los lectores generados por IA y el chat |
-| `price-lists-c.md` | 08 c | Otros formatos, ofertas, productos propios, combos y dólares |
-| `offline-b.md` | 15 b | Trabajar sin conexión: lo que se baja, la cola y la revisión al volver |
-| `processes.md` | 17 | Ver y dibujar los procesos |
-| `mcp.md` | 19 | Conectar una IA por MCP |
+| `price-lists-c.md` | 08 c; 10 · R7 | Otros formatos, ofertas, la lista propia con los servicios, los combos (sus datos y su precio, en `catalog`) y los dólares (la cotización y el precio, en `src/shared/pricing/`) |
+| `offline-b.md` | 15 b; Zócalo 08 | Trabajar sin conexión: lo que se baja, la cola y la revisión al volver |
+| `processes.md` | 17; Zócalo 12 | Ver y dibujar los procesos |
+| `mcp.md` | 19; Zócalo 11 | Conectar una IA por MCP, con el registro de funciones |
 
 **Cambios en los que existen**, para la 1.5 y los permisos de rol:
 
 | Diseño | Qué cambia |
 |---|---|
 | `sign-in.md` | La entrada de la 1.5; entrar sin conexión pide «Trabajar sin conexión» |
-| `users.md` | Los roles fijos Superadministrador y Vendedor, los permisos `superadmin` y el catálogo nuevo (ADR-027); Roles y la tarjeta de sesiones y huellas detrás de su permiso |
+| `users.md` | El catálogo con `Need`, los roles fijos por su clave, el arranque que anota y limpia los `superadmin`, R7.14 sobre lo cerrado (ADR-027); Roles y la tarjeta de sesiones y huellas detrás de su permiso |
 | `device-link.md` | El indicador en la 1.5; el espejo pide «Espejo» |
-| `device-settings.md`, `device-settings-b.md` | La pantalla simplificada y la completa; las paletas detrás de «Configuración completa» |
-| `audit-log.md` | La pantalla en la 1.5; el filtro «vía IA» con «Conectar una IA» |
-| `administration.md` | Simplificada y completa; los ajustes desde el registro; la pantalla IA pasa a `ai.md` |
+| `device-settings.md`, `device-settings-b.md` | La pantalla simplificada y la completa; las paletas detrás de «Configuración completa»; el lugar `device-settings.sections` |
+| `audit-log.md` | La pantalla en la 1.5; `shownWith` y el «$ •••» en cada importe; el filtro «vía IA» con «Conectar una IA» |
+| `administration.md` | Simplificada y completa; los ajustes desde `SettingDef`; el lugar `administration.screens`; la pantalla IA pasa a `ai.md` |
 | `offline.md` | La 1.5; el permiso «Trabajar sin conexión» |
 | `manual.md` | Los capítulos nuevos y el marco de la 1.5 |
-| `catalog.md`, `catalog-app.md`, `catalog-barcode.md`, `catalog-photo.md`, `catalog-photo-request.md` | La 1.5; el lugar `catalog.product-sheet`; el puerto `StockReader`; los eventos de unir y separar; las fachadas para vender |
-| `price-lists.md` | La 1.5; `suppliers.namesOf` y `of`; el evento `list-applied`; los permisos de 08 b y c |
+| `catalog.md`, `catalog-app.md`, `catalog-barcode.md`, `catalog-photo.md`, `catalog-photo-request.md` | La 1.5; el lugar `catalog.product-sheet`; el puerto `StockReader`; los eventos de unir, separar y cambiar la unidad; `forSale` con los componentes de un combo; `shownWith` en su grupo de la auditoría |
+| `price-lists.md` | La 1.5; el CUIT del proveedor; `suppliers.namesOf`, `of` y `byTaxId`; el lugar `price-lists.supplier-sheet`; el evento `list-applied`; los permisos de 08 b y c; `shownWith` en su grupo de la auditoría |
 | `mobile-data.md` | Lo que baja cada módulo nuevo al celular |
 
 ## Los grupos
 
 Siete grupos, cada uno a cargo de un arquitecto, que pueden ir a la vez. Cada uno lee la
-constitución, el glosario, la arquitectura, los ADR, la maqueta 1.5 de sus pantallas y el `summary.md`
-de los capítulos que toca (el `rules.md`, en lo que diseña), y escribe solo en sus archivos.
+constitución, el glosario, la arquitectura, los ADR, la maqueta 1.5 de sus pantallas y, de los
+capítulos que toca, el `summary.md` (el `rules.md` y el `screens.md`, en lo que diseña). **Las reglas
+de los módulos genéricos están en Zócalo:** se leen en `docs/chapters/` del `main` de Zócalo
+(repositorio `carlos-illobre/zocalo`), congelado mientras Zócalo esté en pausa (ADR-025); Ferrebress
+guarda solo lo que pone la ferretería.
 
-| Grupo | Diseños | Lee además | ADR |
-|---|---|---|---|
-| G1. El marco y los permisos | `frame.md`, `keyboard-shortcuts.md`; cambios en `users.md`, `device-settings.md`, `device-settings-b.md`, `device-link.md`, `sign-in.md`, `manual.md` | 00, 01, 02, 03, `common/` de la 1.5 | 040 a 049 |
-| G2. Administración y servicios genéricos | `anomalies.md`, `tickets.md`, `ai.md`, `documents.md`; cambios en `administration.md`, `audit-log.md`, `offline.md` | 05, 06, 15 a, y lo que piden los demás de la IA y los documentos | 050 a 059 |
-| G3. Catálogo y listas | `catalog-c.md`, `price-lists-b.md`, `price-lists-c.md`; cambios en `catalog*.md` y `price-lists.md` | 07, 08, 10 (combos y dólares) | 060 a 069 |
-| G4. Depósito | `stock.md`, `stock-counts.md` | 07, 09, 11 (recibir), 16 | 070 a 079 |
-| G5. Vender y clientes | `customers.md`, `sales.md`, `sales-invoicing.md`, `sales-after-sale.md`, `sales-quotes-orders.md` | 09, 10, 13 | 080 a 089 |
-| G6. Compras y números | `purchases.md`, `business-overview.md` | 09, 10, 11, 13, 14 | 090 a 099 |
-| G7. Procesos, MCP y sin conexión | `processes.md`, `mcp.md`, `offline-b.md`; `mobile-data.md` | 15, 17, 19 y los diseños de G4 a G6 en lo que se hace sin conexión | 100 a 109 |
+| Grupo | Diseños | Lee además, de Ferrebress | Lee de Zócalo | ADR |
+|---|---|---|---|---|
+| G1. El marco y los permisos | `frame.md`, `keyboard-shortcuts.md`; cambios en `users.md`, `device-settings.md`, `device-settings-b.md`, `device-link.md`, `sign-in.md`, `manual.md` | 00, 01, 02, 03, `common/` de la 1.5 | 00, 01, 02, 03, 04 y 13 | 040 a 049 |
+| G2. Administración y servicios genéricos | `anomalies.md`, `tickets.md`, `ai.md`, `documents.md`; cambios en `administration.md`, `audit-log.md` | 05, 06, y lo que piden los demás de la IA y los documentos | 05, 06, 09 y 10 | 050 a 059 |
+| G3. Catálogo y listas | `catalog-c.md`, `price-lists-b.md`, `price-lists-c.md`; cambios en `catalog*.md` y `price-lists.md` | 07, 08, 10 · R7 (combos, servicios y dólares) | 10 | 060 a 069 |
+| G4. Depósito | `stock.md`, `stock-counts.md` | 07, 09, 11 (recibir), 16 | — | 070 a 079 |
+| G5. Vender y clientes | `payments.md`, `customers.md`, `sales.md`, `sales-invoicing.md`, `sales-after-sale.md`, `sales-quotes-orders.md` | 09, 10, 13 | — | 080 a 089 |
+| G6. Compras y la caja | `business-overview-cash.md`, `purchases.md`, `business-overview.md` | 09, 10, 11, 13, 14 | — | 090 a 099 |
+| G7. Sin conexión, procesos y MCP | `offline-b.md`, `processes.md`, `mcp.md`; cambios en `offline.md` y `mobile-data.md` | 15, 17, 19, y los diseños de G4 a G6 en lo que se hace sin conexión | 08, 11 y 12 | 100 a 109 |
 
-G7 empieza con procesos y MCP; `offline-b.md` lo termina cuando G4, G5 y G6 tienen sus comandos.
+G6 empieza por `business-overview-cash.md`, que va en una entrega temprana. G7 empieza con procesos y
+MCP; `offline-b.md` lo termina cuando G4, G5 y G6 tienen sus comandos.
+
+### Lo que reparte la base entre grupos
+
+- **Combos y dólares:** G3 diseña sus datos (los combos en `catalog`, la cotización en `price-lists`) y
+  la regla del precio (`src/shared/pricing/`); G5 diseña venderlos (tomar el stock de los componentes,
+  cobrar en dólares) con la fachada de G3.
+- **Los atajos:** G1 diseña la capa, el mapa y los atajos de arranque; cada grupo, las teclas de sus
+  pantallas en su propio diseño.
+- **Sin conexión:** todo el módulo `offline` es de G7 (`offline.md` y `offline-b.md`); cada grupo dice en
+  su diseño qué comandos acepta sin conexión, con la forma de la base.
+- **Los ítems libres** son de G5 (`sales.md`), aunque su pantalla esté en la parte Catálogo.
+- **Cobrar** es de G5 (`payments.md`); **«Hay N»**, de G4 (`stock.md`).
+- **Los archivos de armado** (`src/*/assembly/`) los diseña G1 en su forma; cada grupo lista en su
+  diseño lo que registra, y la 3d lo junta.
 
 ### Cómo no se pisan
 
 - **Cada grupo escribe solo sus archivos,** sus filas en el [índice de ADR](adr/README.md) (en su
   rango) y sus palabras en el [glosario](../project/glossary.md), en su sección: G1, G2 y G7 en «Lo
-  que viene de Zócalo»; G3 en «Catálogo»; G4 en «Compras y stock», en lo de stock y conteos; G5 en
-  «Ventas» y «Clientes»; G6 en «Compras y stock», en lo de compras, y en «Números del negocio».
-- **Lo que cambia en otro módulo** (una función más en una fachada, un evento, un permiso, un dato en
-  una pantalla de otro) no se escribe en el diseño ajeno: va en una sección «Lo que pido a otros
-  módulos» del propio diseño, y el arquitecto de la base lo junta en 3d.
-- **La base no se toca:** si un grupo encuentra que la arquitectura o un ADR de la base no le
-  alcanza, lo dice en esa misma sección; la corrección usa los ADR 032 a 039.
+  que viene de Zócalo»; G3 en «Catálogo»; G5 en «Ventas» y «Clientes»; G6 en «Números del negocio» y,
+  en «Compras y stock», las de compras; G4, en «Compras y stock», las de stock y conteos. Dos grupos en
+  la misma sección suman sus palabras sin cambiar las del otro.
+- **Cada diseño tiene dos secciones para lo que cruza** (la plantilla de `modules/README.md`): «Lo que
+  ofrezco» (su fachada, sus eventos, los puertos que llena, sus lugares y lo que registra) y «Lo que
+  pido a otros módulos» (una función más, un evento, un permiso, un dato en una pantalla de otro). Lo
+  que pide no se escribe en el diseño ajeno: el arquitecto de la base lo junta en la 3d.
+- **La base no se toca:** si un grupo encuentra que la arquitectura o un ADR de la base no le alcanza,
+  lo dice en «Lo que pido a otros módulos»; la corrección usa los ADR 033 a 039.
 - **Los capítulos no se tocan.** Una regla que no alcanza para diseñar, o dos que no cierran, se
   listan para Carlos; el diseño sigue con lo demás.
 
 ## Las revisiones
 
-1. **Antes de los grupos, una 3c chica de la base:** `design-reviewer` y `security-reviewer` leen la
-   arquitectura y los ADR 026 a 031, para que un error de la base no se copie en siete diseños. Lo que
-   encuentran lo corrige el arquitecto de la base.
+1. **La 3c de la base** está hecha ([diseño](base-design-review.md) y
+   [seguridad](base-security-review.md)) y corregida en la arquitectura y los ADR 026 a 032.
 2. **Con todos los grupos terminados, las tres revisiones del diseño entero:** 3b, performance
-   (`performance-review.md`, con las metas de cada pantalla, que los diseños copian en su sección 9);
-   y 3c, diseño y seguridad (`design-review.md` y `security-review.md`), que miran además lo que cruza
-   entre grupos: las fachadas pedidas y las ofrecidas, los eventos con quien los escuche, los permisos
-   del catálogo usados por alguien.
+   (`performance-review.md`, con las metas de cada pantalla, que los diseños copian en su sección de
+   metas); y 3c, diseño y seguridad (`design-review.md` y `security-review.md`), que miran además lo que
+   cruza entre grupos: lo pedido con lo ofrecido, los eventos con quien los escuche, los lugares con
+   quien los ofrezca, los permisos del catálogo usados por alguien y que cada registro declare su `need`.
 3. **3d:** el arquitecto de la base junta los pedidos entre módulos, corrige con lo que encontraron
-   los revisores y se lo presenta a Carlos con el orden de las entregas.
+   los revisores y se lo presenta a Carlos.
 
 ## Las entregas
 
-Lo que se propone a Carlos para la etapa 4; el orden lo fija él. Cada entrega deja algo que se puede
-probar en la ferretería y no necesita las que le siguen.
+El orden de la etapa 4. Cada entrega deja algo que se puede probar en la ferretería y no necesita las
+que le siguen.
 
 | Entrega | Qué trae | Depende de |
 |---|---|---|
-| E1a. La base de la 1.5 | El marco, las piezas, las paletas, los registros (con T152), el catálogo de permisos y los roles fijos | — |
-| E1b. Lo hecho, en la 1.5 | 01 a 08 a en `views/v15/`, con lo que piden sus permisos; al final se borra `views/basic/` | E1a |
-| E2. Stock (09) | Cuánto hay, ajustes, fallados, sectores y sus anomalías; en la ficha del producto | E1b |
+| E1a. La base de la 1.5 | El marco, las piezas, las paletas, los registros y el armado (con T152), el catálogo de permisos con `Need`, los roles fijos, y «Ver quién hizo qué» sin «Ver costos», con `shownWith` | — |
+| E1b. Lo hecho, en la 1.5 | 01 a 06, 07a y b, 08a y 15a en `views/v15/`, con lo que piden sus permisos; al final se borra `views/basic/` | E1a |
+| E2. Stock (09) | Cuánto hay, el mínimo, ajustes, fallados, sectores y sus anomalías; en la ficha del producto | E1b |
 | E3. Mejoras y errores (12) | Avisar y atender; puede ir a la vez que E2 | E1b |
 | E4. Clientes (13) | Los clientes y su cuenta corriente, sin vender todavía | E1b |
-| E5. Vender (10, primera parte) | Vender, cobrar con todos los medios, en cuenta corriente, ventas del día, anular, cambios y devoluciones | E2, E4 |
-| E6. La factura (10, segunda parte) | ARCA, la factura y la nota de crédito, el PDF y mandarla por WhatsApp | E5 |
-| E7. Presupuestos y pedidos (10, tercera parte) | Presupuestos, pedidos de clientes con sus reservas y «No llevó» | E5 |
-| E8. Compras (11, sin IA) | Pedidos, recepción, facturas, pagos y deuda con los proveedores | E2 |
+| E5. Vender (10, primera parte) | Vender, Cobrar con todos los medios, en cuenta corriente, ventas del día, anular, cambios y devoluciones | E2, E4 |
+| E6. La caja (14, primera parte) | Abrir la caja, mover dinero y cerrarla, con sus cierres y ajustes; lo de Compras se suma cuando llega | E5 |
+| E7. La factura (10, segunda parte) | ARCA, la factura y la nota de crédito, el PDF y mandarla por WhatsApp | E5 |
+| E8. Presupuestos y pedidos (10, tercera parte) | Presupuestos, pedidos de clientes con sus reservas y «No llevó» | E5 |
+| E9. Compras (11, sin IA) | Pedidos, recepción con el sector, facturas, pagos y deuda con los proveedores; el pago en efectivo entra en la caja | E2, E6 |
 
-Con E1 a E8 está el juego para empezar a usarlo en la ferretería (roadmap, «Etapas del producto»).
-Después, en este orden: la IA y la foto de la factura de compra (11 con `ai`), «Cómo va el negocio» y
-la caja con sus cierres (14), los conteos (16), trabajar sin conexión (15 b), duplicados e historia
+Con E1 a E9 está lo necesario para empezar a usarlo en la ferretería (roadmap, «Etapas del
+producto»). Después, en este orden: la IA y la foto de la factura de compra (11 con `ai`), «Cómo va el
+negocio» y lo demás de 14, los conteos (16), trabajar sin conexión (15 b), duplicados e historia
 (07 c), los lectores con IA (08 b), otros formatos, propios, combos y dólares (08 c, con lo suyo en
 10), los procesos (17) y conectar una IA (19).
-
-Mientras no está 14, la caja de Vender muestra lo cobrado del día leído de las fachadas, sin cierre;
-el cierre llega con 14.
-
-## Lo que falta decidir
-
-Lo que el diseño necesita de Carlos para seguir, cada pregunta con sus opciones (la recomendada,
-primero):
-
-1. **ARCA.** a) Hablar directo con los servicios de ARCA (WSAA, WSFEv1 y el padrón): gratis y sin
-   terceros, con un adaptador propio que hay que mantener cuando ARCA cambie. b) Un servicio
-   intermediario: más rápido de programar, pero se paga por mes y otra empresa ve cada factura.
-2. **La llave de los secretos** ([ADR-030](adr/ADR-030-business-secrets.md)). a) En el `.env` del
-   servidor, fuera de la base y de las copias. b) En un servicio de llaves de la nube: más seguro si
-   alguien se lleva el servidor, pero cuesta y suma un servicio externo por ferretería.
-3. **Cuánto se guardan las ventas, las compras y los pagos en la base.** 14 compara con el año
-   anterior. a) Todo, y se revisa junto con T116. b) Dos años, y lo más viejo solo en la auditoría.
-4. **Clientes antes de Vender.** El plan dice que 13 depende de 10; el diseño los invierte porque la
-   venta en cuenta corriente carga la cuenta en la misma transacción. a) Primero lo central de 13
-   (E4) y después vender. b) Vender sin cuenta corriente, y 13 la suma después, con un cambio en 10.
-5. **La 1.5 en el ambiente de pruebas.** a) Detrás de `?view=v15` hasta que pasen todos los módulos,
-   y entonces reemplaza a la de hoy de una vez. b) Módulo por módulo, con las dos interfaces mezcladas
-   en la misma aplicación mientras dura.

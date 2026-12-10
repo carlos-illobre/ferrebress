@@ -42,11 +42,11 @@ El mismo nombre se usa en el capítulo (`docs/chapters/NN-<module>/`), en el dis
 | 07 | `catalog` | En tres etapas. **a. Catálogo base**, en dos partes: **a1. El servidor y buscar:** el producto con su unidad, su IVA y su margen, el precio de venta con su cuenta y el redondeo nuevo (T136), los permisos y la búsqueda; **a2. Las pantallas:** la lista, la ficha con «Así se calcula» y el teclado. **b. Código y foto,** junto con 03b, que usa la misma cámara del celular, en dos partes: **b1. El código de barras:** leerlo con la cámara del celular, el celular como lector de la computadora y cargárselo a un producto desde la ficha; **b2. La foto**, en dos: **b2a. Desde el mismo dispositivo:** sacarle la foto a un producto con el celular o ponérsela desde un archivo, guardarla achicada, verla en la lista y en la ficha, y el filtro «Sin foto»; **b2b. Pedírsela al celular:** que la computadora le pida la foto al celular vinculado, un servicio que después usan Compras (la factura) y Tickets (la captura). **c. Duplicados e historia:** unir en uno el mismo artículo de varios proveedores (sugeridos o a mano) y volver a separarlos, con el proveedor en uso (el más barato, sin contar un costo de más de 90 días), y la historia del precio de un producto (T115) | La base de vender. La a, después de las listas, porque los productos salen solo de ellas; la c, también después de las listas, porque los duplicados aparecen al comparar listas de varios proveedores | a: 08a; b: 07a, 03a; c: 07a, 08a | a1: hecha: Carlos la probó; a2: hecha: Carlos la probó; b1: hecha: Carlos la probó; b2a: hecha: Carlos la probó; b2b: hecha: Carlos la probó; c: libre |
 | 08 | `price-lists` | En tres etapas. **a. La lista a mano:** los proveedores (datos de contacto y cómo cobran: IVA y descuentos), subir el Excel o el CSV de un proveedor, reconocer de quién es, leerlo con el lector de ese formato o con el lector automático, ver qué cambia, aplicarlo o descartarlo, y el archivo original; aplicar una lista da de alta los productos, les pone o cambia el costo y da de baja los que ya no trae ningún proveedor, que es la única forma de crear productos; los productos de cada proveedor se ven en una lista simple hasta que exista el catálogo; Administración → Lectores. **b. Los lectores generados por IA:** cuando ningún lector entiende una planilla, una IA escribe el lector, que queda guardado; la clave y el modelo, en Administración, con el rol «Superadministrador». **c. Otros formatos y ofertas:** listas en PDF y las ofertas de un proveedor, que bajan el costo mientras duran. No se reciben listas solas (por correo o por portal) ni hay aviso de qué remarcar: si cambian los precios, se sube la lista nueva | Sin listas no hay productos: va antes del catálogo | a: 06a; b: 08a; c: 08a | a: hecha: Carlos la probó y la aprobó (el manual, en pausa); b: libre; c: libre |
 | 09 | `stock` | Cuánto hay de cada producto, correcciones a mano y las anomalías de stock | Vender lo descuenta | 07, 08a | Libre |
-| 10 | `sales` | Vender, cobrar, ventas del día, corregir, anular, cambio de producto, consultas no satisfechas | El corazón del mostrador | 07, 09 | Libre |
+| 10 | `sales` | Vender, cobrar, ventas del día, corregir, anular, cambio de producto, consultas no satisfechas | El corazón del mostrador | 07, 09, 13 | Libre |
 | 11 | `purchases` | Ingreso de mercadería y pedidos a proveedores. De la foto de un remito o una factura se guardan solo los datos leídos, nunca la foto (cómo leerla: T142) | Atender proveedores | 07, 09 | Libre |
 | 12 | `tickets` | Avisar de un error o pedir una mejora | Listo para la etapa de pruebas reales | 01 | Libre |
-| 13 | `customers` | Clientes importantes y su cuenta corriente | | 10 | Libre |
-| 14 | `business-overview` | Los números del negocio y el cierre de caja | | 10, 11 | Libre |
+| 13 | `customers` | Clientes importantes y su cuenta corriente | Va antes que vender: la venta en cuenta corriente carga la cuenta del cliente en la misma transacción | 02b | Libre |
+| 14 | `business-overview` | Los números del negocio y el cierre de caja | La caja (abrirla, mover dinero y cerrarla) va antes, para empezar a usarlo; lo demás, después | La caja: 10, 13; lo demás: 10, 11 | Libre |
 | 15 | `offline` | En dos etapas. **a. Entrar sin conexión** con la huella del celular (T109). **b. Trabajar sin conexión** al atender clientes y proveedores: lo hecho se guarda en el dispositivo, cifrado, y al volver la conexión el servidor lo revisa; lo que pasa se aplica y lo que no, va a anomalías (T110) | La etapa a, ahora, por pedido de Carlos; la b, desde el módulo 10 todo se programa para poder sumarla sin rehacer nada | a: 01; b: 10, 11 | a: hecha, con su manual en el capítulo «Entrar»; b: libre |
 | 16 | `stock-counts` | Contar por sector | | 09 | Libre |
 | 17 | `processes` | Los procesos del negocio, dibujados | Muy importante, pero puede ir al final | 02b | Libre |
@@ -260,18 +260,19 @@ paralelo»).
 
 Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical/design-plan.md).
 
-- [ ] T153 [carlos] Leer la base (la arquitectura y los ADR 026 a 031) y contestar las preguntas del
+- [x] T153 [carlos] Leer la base (la arquitectura y los ADR 026 a 031) y contestar las preguntas del
   plan, «Lo que falta decidir»: ARCA, la llave de los secretos (ADR-030, propuesto), cuánto se
   guardan las ventas, clientes antes de vender y cómo se prueba la 1.5.
-- [ ] T154 [agente] La 3c de la base: `design-reviewer` y `security-reviewer` sobre la arquitectura y
-  los ADR 026 a 031; el arquitecto corrige. Depende de T153.
+- [x] T154 [agente] La 3c de la base: `design-reviewer` y `security-reviewer` sobre la arquitectura y
+  los ADR 026 a 031; el arquitecto corrige, con lo que contestó Carlos en T153 (ADR-030 aceptado y
+  ADR-032, ARCA). Depende de T153.
 - [ ] T155 [agente] G1, el marco y los permisos. Depende de T154.
 - [ ] T156 [agente] G2, Administración y servicios genéricos. Depende de T154.
 - [ ] T157 [agente] G3, catálogo y listas. Depende de T154.
 - [ ] T158 [agente] G4, depósito. Depende de T154.
 - [ ] T159 [agente] G5, vender y clientes. Depende de T154.
-- [ ] T160 [agente] G6, compras y números. Depende de T154.
-- [ ] T161 [agente] G7, procesos, MCP y sin conexión; `offline-b.md` con los comandos de T158 a T160.
+- [ ] T160 [agente] G6, compras y la caja; primero `business-overview-cash.md`. Depende de T154.
+- [ ] T161 [agente] G7, sin conexión, procesos y MCP; `offline-b.md` con los comandos de T158 a T160.
   Depende de T154.
 - [ ] T162 [agente] La 3b, performance del diseño entero, con las metas de cada pantalla. Depende de
   T155 a T161.
@@ -279,9 +280,9 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   Depende de T155 a T161.
 - [ ] T164 [agente] La 3d: juntar lo que cada diseño pide a otros módulos, corregir con las
   revisiones y presentarle a Carlos el diseño y las entregas. Depende de T162 y T163.
-- [ ] T165 [carlos] Aprobar el diseño final y fijar el orden de las entregas. Depende de T164.
+- [ ] T165 [carlos] Aprobar el diseño final, con las entregas en el orden del plan. Depende de T164.
 - [ ] T166 [carlos] Sacar el certificado de homologación de ARCA para probar la factura en el ambiente
-  de pruebas, si en T153 elige hablar directo con ARCA. Antes de la entrega de la factura.
+  de pruebas (ADR-032). Antes de la entrega de la factura (E7).
 - [ ] T167 [agente] Al borrar `views/basic/`, pasar las rutas del código común («Partes compartidas»,
   arriba, y la constitución) a `views/v15/`. Con la entrega E1b.
 
@@ -390,12 +391,14 @@ No se construyen ahora; el diseño no les cierra la puerta.
   de la base, la auditoría y las fotos, cifrada, en un servicio de almacenamiento de otra empresa
   (lo elige el diseño técnico, con su ADR); se guardan las 7 últimas diarias, 4 semanales y 12
   mensuales; si una falla, llega un correo al Administrador; una vez por mes se prueba que una copia
-  se recupera.
+  se recupera. El `.env` (con `SECRETS_KEY`) se respalda en otro lugar que la copia de la base: si
+  viajaran juntos, el cifrado de los secretos no protegería nada (ADR-030).
 - [x] T115 [agente] La historia de un dato (05, con el módulo 07): todo lo que le pasó a una cosa,
   como el precio o el stock de un producto, leído de la auditoría. La auditoría ya guarda el dato
   afectado con su índice; falta la pantalla y su consulta, que se diseñan con un producto real. Hecho: analizada en Catálogo (07), como parte de «Duplicados e historia».
 - [ ] T116 [carlos] Cuánto se guarda la auditoría (05, con T107): entera, 5 años; lo más viejo se
-  archiva fuera de la base.
+  archiva fuera de la base. Con ella se revisa cuánto se guardan las ventas, las compras y los pagos,
+  que hoy se guardan todos.
 - [ ] T111 [carlos] Probar en el ambiente de pruebas que la sesión vence (Zócalo 01 · R3.1, R3.5). Ya
   probado: vence a los 60 minutos sin usarla. Falta: que vence a las 8 horas desde que se entró, y
   que al volver a entrar se sigue donde se estaba.

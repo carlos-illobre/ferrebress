@@ -58,8 +58,12 @@ views/v15/
   `screens.md`), y la vista decide si una va a la vista o al «…» según el ancho.
 - **Un módulo que suma algo a la pantalla de otro lo pone en un lugar con nombre** (`slots/`): la ficha
   del producto ofrece `catalog.product-sheet` y el stock, las compras y los conteos ponen ahí su
-  tarjeta, registrándola en el `index.ts` de su carpeta en la vista. Así una pantalla de un módulo no
-  importa la de otro y el módulo que llega después no toca al de antes.
+  tarjeta, registrándola en el `index.ts` de su carpeta en la vista con su `need` (`{ slot, need,
+  card }`); lo que muestra la tarjeta lo trae su propia ruta, con su permiso. Así una pantalla de un
+  módulo no importa la de otro y el módulo que llega después no toca al de antes. La lista de los
+  lugares (las fichas del producto, del proveedor y del cliente, las pantallas de Administración y de
+  Configuración, la acción de una anomalía) y los diálogos compartidos (Cobrar, de `payments`; «Hay N»,
+  de `stock`) están en la arquitectura, «Lo que cruza entre módulos».
 - **Las paletas y el modo oscuro** son los de la arquitectura («Un módulo de la aplicación»): un juego
   de variables de color, la marca del modo y la de la paleta en la raíz, fijadas antes de dibujar. Los
   colores de los medios de pago (00 · R11.10) son de la ferretería: van en una hoja aparte de
@@ -71,7 +75,8 @@ views/v15/
   `?view=v15` (la elección se guarda en el dispositivo y `?view=basic` la borra). La elección se lee
   solo en el ambiente de pruebas; en producción va siempre la vista vigente.
 - Cada módulo hecho se pasa entero: sus pantallas en `views/v15/<module>/`, sus conductores de prueba
-  nuevos y sus capturas nuevas. Las pruebas de los escenarios no cambian (ADR-019, «Las pruebas»).
+  nuevos y sus capturas nuevas, en claro y oscuro; las de punta a punta corren una vez, porque el modo
+  es solo CSS. Las pruebas de los escenarios no cambian (ADR-019, «Las pruebas»).
 - Cuando el último módulo hecho está en la 1.5, `main.ts` monta solo la 1.5 y se borra
   `views/basic/` con sus conductores y sus capturas, en el mismo commit.
 - Los módulos nuevos (09 en adelante) nacen solo en la 1.5.

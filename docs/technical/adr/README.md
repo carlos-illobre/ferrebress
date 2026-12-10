@@ -42,8 +42,9 @@ ferretería (021 a 023) y del 025 en adelante son de Ferrebress.
 | [ADR-027](ADR-027-role-permissions.md) | Los permisos de rol en el código, en lugar de las extensiones | Aceptado |
 | [ADR-028](ADR-028-module-contract.md) | Entre módulos: fachada hacia atrás, puertos y eventos hacia adelante, y los registros | Aceptado |
 | [ADR-029](ADR-029-documents.md) | Los documentos que salen: PDF con pdfmake, planillas con SheetJS y enlaces que vencen | Aceptado |
-| [ADR-030](ADR-030-business-secrets.md) | Los secretos que carga el negocio, cifrados en la base | Propuesto |
+| [ADR-030](ADR-030-business-secrets.md) | Los secretos que carga el negocio, cifrados en la base | Aceptado |
 | [ADR-031](ADR-031-ai-module.md) | La IA, un módulo genérico con el gasto medido y topeado | Aceptado |
+| [ADR-032](ADR-032-arca.md) | ARCA directo, con un adaptador propio | Aceptado |
 
 **Los números que siguen están repartidos** para que los grupos del diseño técnico trabajen en
 paralelo sin chocar ([plan de la etapa 3](../design-plan.md)): del 032 al 039, la base; y diez por
