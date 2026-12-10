@@ -123,6 +123,11 @@ antes de empezar y se anota en el plan.
    «Cómo se escribe el código» de la constitución y «Lo que revisa cada paquete», abajo. Leer de más
    gasta contexto y empeora el trabajo. Si al trabajar falta algo que el índice no nombra, el agente
    lo busca, lo lee y lo suma al «Leer» del paquete, así el siguiente no lo tiene que buscar.
+   **Lo que dice «Zócalo NN» está en otro repositorio:** `carlos-illobre/zocalo`, en su `main`
+   (congelado mientras Zócalo está en pausa). «Zócalo 00 · E47» es el escenario E47 de
+   `docs/chapters/00-app/rules.md` de ese repositorio; el número del capítulo es el de su carpeta.
+   Si no está a mano, se clona al lado: `git clone https://github.com/carlos-illobre/zocalo
+   ../zocalo`. Nunca se escribe una prueba sin haber leído el escenario que prueba.
 3. **Primero las pruebas:** una por escenario de «Terminado cuando» y las que miden sus metas de
    performance, todas fallando. Después el código que las hace pasar.
 4. **Se revisa contra «Lo que revisa cada paquete»** y se corre `pnpm check`.
