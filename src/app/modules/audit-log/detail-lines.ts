@@ -22,7 +22,7 @@ function shown(field: string, value: unknown): string {
 
 function whenOf(event: AuditView, today: string) {
   if (event.deviceTime)
-    return `${dayTitle(businessDay(event.deviceTime), today)} · ${timeOf(event.deviceTime)} · ${texts.deviceTime} · ${texts.arrived(timeOf(event.at))}`;
+    return `${dayTitle(businessDay(event.deviceTime), today)} · ${timeOf(event.deviceTime)} · ${texts.doneOffline} · ${texts.deviceTime} · ${texts.arrived(timeOf(event.at))}`;
   if (event.arrivedAt)
     return `${dayTitle(businessDay(event.at), today)} · ${timeOf(event.at)} · ${texts.doneOffline} · ${texts.arrived(timeOf(event.arrivedAt))}`;
   return `${dayTitle(businessDay(event.at), today)} · ${timeOf(event.at)} · ${texts.serverTime}`;

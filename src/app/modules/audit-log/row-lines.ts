@@ -1,7 +1,7 @@
 // Cada acción de Quién hizo qué (05 · R4.7, R4.10), resuelta para cualquier vista: su ícono, su texto
 // en trozos (con los nombres de las personas), «vía IA» con el nombre de la IA, la hora y, si no es de
-// hoy, la fecha, con la marca de lo hecho sin conexión o de la hora sin confirmar; los días de la
-// lista con cuántas acciones tiene cada uno; y la paginación.
+// hoy, la fecha, con la marca de lo hecho sin conexión y, si la tiene, la de la hora sin confirmar;
+// los días de la lista con cuántas acciones tiene cada uno; y la paginación.
 import { entryOf, type Piece } from '@ferrebress/shared/audit-log/index';
 import type { AuditPage, AuditView } from '@ferrebress/shared/contracts/audit-log';
 import { businessDay, byDay, dayTitle, shortDateOf, timeOf } from './logic.ts';
@@ -32,8 +32,13 @@ export function rowLines(event: AuditView, today: string) {
     time: timeOf(event.deviceTime ?? event.at),
     // De otro día, la fecha al lado de la hora.
     date: businessDay(event.at) !== today ? shortDateOf(event.at) : undefined,
-    // La hora del celular, marcada (E09); si no, lo hecho sin conexión (Zócalo 05 · E57).
-    note: event.deviceTime ? texts.deviceTime : event.arrivedAt ? texts.doneOffline : undefined,
+    // Lo hecho sin conexión (Zócalo 05 · E57) y, si su hora es la del celular, además esa marca (E09;
+    // Zócalo 05 · R2.2, E59).
+    note: event.deviceTime
+      ? `${texts.doneOffline} · ${texts.deviceTime}`
+      : event.arrivedAt
+        ? texts.doneOffline
+        : undefined,
     via: viaOf(event),
     device: event.device && {
       phone: event.device.phone,
