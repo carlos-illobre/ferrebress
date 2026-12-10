@@ -1,115 +1,54 @@
-// Los ajustes para todos (06 · R1 a R12; diseño de 06, § 2 y § 3): la lista fija, con el valor de
-// arranque, las opciones o el rango de cada uno, y la forma de lo que entra y sale de sus rutas. La
-// comparten el servidor, que valida y guarda, y la aplicación, que muestra y valida antes de mandar.
-// Un capítulo nuevo que trae un ajuste para todos suma su fila (R1.3).
+// Los ajustes para todos (06 · R1 a R12; diseño de 06, § 2 y § 3): lo que entra y sale de sus rutas, y
+// la lista de hoy sacada del registro, donde cada módulo declara los suyos (settings/<module>.ts), con su
+// valor de arranque, sus opciones o su rango. La comparten el servidor, que valida y guarda, y la
+// aplicación, que muestra y valida antes de mandar.
 import * as z from 'zod/mini';
+import { type SettingKey, settings } from '../assembly/settings.ts';
+import { sessionMaxOptions } from './settings/sign-in.ts';
 
-// Los pasos del redondeo, en centavos: un 1 o un 5 seguido de ceros, de un centavo («sin redondeo») a
-// $ 10.000 (R3.2).
-export const roundingSteps = [
-  1, 5, 10, 50, 100, 500, 1000, 5000, 10_000, 50_000, 100_000, 500_000, 1_000_000,
-] as const;
-export const noRounding = 1;
-export const sessionIdleOptions = [15, 30, 60, 120] as const;
-export const sessionMaxOptions = [4, 8, 12, 24] as const;
-export const quickMarginRange = { min: 1, max: 10_000, count: 5 } as const;
-export const pairingDaysRange = { min: 1, max: 365 } as const;
-// Las listas de precios (R8).
-export const reviewPercentRange = { min: 1, max: 1000 } as const;
-export const goneWarnPercentRange = { min: 1, max: 100 } as const;
-export const maxFileMbRange = { min: 1, max: 100 } as const;
-export const confirmRowsRange = { min: 1000, max: 10_000_000 } as const;
-// Los MB de los ajustes son de 1.048.576 bytes, como los cuenta el sistema operativo.
-export const megabyte = 2 ** 20;
-export const filesMbRange = { min: 10, max: 100_000 } as const;
-export const unappliedFileDaysRange = { min: 1, max: 3650 } as const;
-// La entrada (R11).
-export const offlineHoursOptions = [4, 8, 12, 24, 48, 72] as const;
-export const attemptsPerMinuteRange = { min: 3, max: 60 } as const;
-export const failedPerHourRange = { min: 5, max: 100 } as const;
-// La foto del producto (R12): el archivo que se sube.
-export const photoMaxMbRange = { min: 1, max: 30 } as const;
+export {
+  noRounding,
+  photoMaxMbRange,
+  quickMarginRange,
+  roundingSteps,
+} from './settings/catalog.ts';
+export { pairingDaysRange } from './settings/device-link.ts';
+export {
+  confirmRowsRange,
+  filesMbRange,
+  goneWarnPercentRange,
+  maxFileMbRange,
+  megabyte,
+  reviewPercentRange,
+  unappliedFileDaysRange,
+} from './settings/price-lists.ts';
+export {
+  attemptsPerMinuteRange,
+  failedPerHourRange,
+  offlineHoursOptions,
+  sessionIdleOptions,
+  sessionMaxOptions,
+} from './settings/sign-in.ts';
+export type { SettingKey };
 
-const oneOf = (options: readonly number[]) => z.int().check(z.refine((n) => options.includes(n)));
-const between = (range: { min: number; max: number }) =>
-  z.int().check(z.minimum(range.min), z.maximum(range.max));
-const distinct = (list: number[]) => new Set(list).size === list.length;
+type Def = (typeof settings.settings)[number];
 
-export type SettingGroup = 'prices' | 'lists' | 'photos' | 'business' | 'access';
-
-// Cada ajuste: su grupo en la pantalla, su valor de arranque y cómo se valida.
-export const settingList = {
-  roundingStep: { group: 'prices', initial: 100_000, schema: oneOf(roundingSteps) },
-  quickMargins: {
-    group: 'prices',
-    initial: [300, 200, 100, 50, 25],
-    schema: z
-      .array(between(quickMarginRange))
-      .check(z.length(quickMarginRange.count), z.refine(distinct)),
-  },
-  sessionIdle: { group: 'access', initial: 60, schema: oneOf(sessionIdleOptions) },
-  sessionMax: { group: 'access', initial: 8, schema: oneOf(sessionMaxOptions) },
-  pairingDays: { group: 'access', initial: 30, schema: between(pairingDaysRange) },
-  offlineHours: { group: 'access', initial: 24, schema: oneOf(offlineHoursOptions) },
-  googleAttempts: { group: 'access', initial: 10, schema: between(attemptsPerMinuteRange) },
-  passkeyAttempts: { group: 'access', initial: 20, schema: between(attemptsPerMinuteRange) },
-  failedAttempts: { group: 'access', initial: 20, schema: between(failedPerHourRange) },
-  reviewPercent: { group: 'lists', initial: 50, schema: between(reviewPercentRange) },
-  goneWarnPercent: { group: 'lists', initial: 20, schema: between(goneWarnPercentRange) },
-  maxFileMb: { group: 'lists', initial: 30, schema: between(maxFileMbRange) },
-  confirmRows: { group: 'lists', initial: 200_000, schema: between(confirmRowsRange) },
-  filesMb: { group: 'lists', initial: 100, schema: between(filesMbRange) },
-  unappliedFileDays: { group: 'lists', initial: 30, schema: between(unappliedFileDaysRange) },
-  photoMaxMb: { group: 'photos', initial: 20, schema: between(photoMaxMbRange) },
-} as const satisfies Record<
-  string,
-  { group: SettingGroup; initial: number | readonly number[]; schema: z.ZodMiniType }
->;
-
-export type SettingKey = keyof typeof settingList;
-export type Settings = {
-  roundingStep: number;
-  quickMargins: number[];
-  sessionIdle: number;
-  sessionMax: number;
-  pairingDays: number;
-  offlineHours: number;
-  googleAttempts: number;
-  passkeyAttempts: number;
-  failedAttempts: number;
-  reviewPercent: number;
-  goneWarnPercent: number;
-  maxFileMb: number;
-  confirmRows: number;
-  filesMb: number;
-  unappliedFileDays: number;
-  photoMaxMb: number;
+// Cada ajuste por su clave, como lo declaró su módulo.
+export const settingList = Object.fromEntries(settings.settings.map((one) => [one.id, one])) as {
+  [D in Def as D['id']]: D;
 };
 
-export const settingKeys = Object.keys(settingList) as SettingKey[];
+export type Settings = { -readonly [D in Def as D['id']]: z.output<D['schema']> };
 
-// Buscada en un Map: una clave como `constructor` o `__proto__` no es un ajuste (diseño de 06, § 3).
-const known = new Map(settingKeys.map((key) => [key, key]));
-export const settingKeyOf = (raw: string): SettingKey | undefined => known.get(raw as SettingKey);
+export const settingKeys = settings.settings.map((one) => one.id) as SettingKey[];
 
-export const initialSettings = (): Settings => ({
-  roundingStep: settingList.roundingStep.initial,
-  quickMargins: [...settingList.quickMargins.initial],
-  sessionIdle: settingList.sessionIdle.initial,
-  sessionMax: settingList.sessionMax.initial,
-  pairingDays: settingList.pairingDays.initial,
-  offlineHours: settingList.offlineHours.initial,
-  googleAttempts: settingList.googleAttempts.initial,
-  passkeyAttempts: settingList.passkeyAttempts.initial,
-  failedAttempts: settingList.failedAttempts.initial,
-  reviewPercent: settingList.reviewPercent.initial,
-  goneWarnPercent: settingList.goneWarnPercent.initial,
-  maxFileMb: settingList.maxFileMb.initial,
-  confirmRows: settingList.confirmRows.initial,
-  filesMb: settingList.filesMb.initial,
-  unappliedFileDays: settingList.unappliedFileDays.initial,
-  photoMaxMb: settingList.photoMaxMb.initial,
-});
+export const settingKeyOf = (raw: string): SettingKey | undefined => settings.keyOf(raw);
+
+// Una copia de los valores de arranque: quien la cambia no cambia el registro.
+export const initialSettings = (): Settings =>
+  Object.fromEntries(
+    settingKeys.map((key) => [key, structuredClone(settings.initialOf(key))]),
+  ) as Settings;
 
 // Solo los valores, sin las versiones.
 export const valuesOf = (settings: AdministrationResponse['settings']): Settings =>
@@ -117,9 +56,9 @@ export const valuesOf = (settings: AdministrationResponse['settings']): Settings
 
 // El valor tal cual se guarda: los márgenes, de mayor a menor (R4.2). `undefined` si no vale.
 export function settingValue<K extends SettingKey>(key: K, raw: unknown): Settings[K] | undefined {
-  const parsed = settingList[key].schema.safeParse(raw);
-  if (!parsed.success) return undefined;
-  const value = parsed.data as Settings[K];
+  const parsed = settings.valueOf(key, raw);
+  if (!parsed) return undefined;
+  const value = parsed.value as Settings[K];
   return (Array.isArray(value) ? [...value].sort((a, b) => b - a) : value) as Settings[K];
 }
 

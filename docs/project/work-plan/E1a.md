@@ -38,7 +38,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.11 | El registro del menú y qué ve cada persona | 2 | E1a.01 | Hecho | medio |
 | E1a.12 | El ojo y la pieza del importe | 2 | E1a.01, E1a.04 | Hecho | medio |
 | E1a.13 | El código usa el catálogo; se borra la lista única | 3 | E1a.07 | Hecho | medio |
-| E1a.14 | El registro de los ajustes | 3 | E1a.07 | En curso | medio |
+| E1a.14 | El registro de los ajustes | 3 | E1a.07 | Hecho | medio |
 | E1a.15 | Los números del menú, desde el registro | 3 | E1a.11 | Hecho | medio |
 | E1a.16 | Los lugares con nombre | 3 | E1a.11 | Hecho | medio |
 | E1a.17 | La puerta del teclado y los atajos de arranque de cada módulo | 3 | E1a.05, E1a.07, E1a.11 | En curso | medio |
@@ -1158,8 +1158,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   verde sobre todo el código.
 - **Ojo:** si algo de lo hecho rompe la regla, se arregla moviéndolo a su registro, no con una excepción.
   Desde E1a.13, los módulos de los dos lados (y `can.ts`, `roles.ts`, `sign-in.ts` y
-  `audit-log/platform.ts`) importan el catálogo de `src/shared/assembly/permissions.ts`: el catálogo les
-  tiene que llegar desde el `main.ts` de cada lado.
+  `audit-log/platform.ts`) importan el catálogo de `src/shared/assembly/permissions.ts`, y desde E1a.14
+  `src/shared/contracts/administration.ts` importa el registro de `src/shared/assembly/settings.ts`: les
+  tienen que llegar desde el `main.ts` de cada lado.
 
 ## Ola 7
 

@@ -1,6 +1,10 @@
 // Los textos de Administración (capítulo 06): largos en la computadora, que explican, y cortos en el
 // celular, que dicen lo mismo (00 · R1.5).
-import type { SettingKey } from '@ferrebress/shared/contracts/administration';
+import {
+  type SettingKey,
+  settingKeys,
+  settingList,
+} from '@ferrebress/shared/contracts/administration';
 
 type Words = { long: string; short: string };
 
@@ -36,24 +40,13 @@ export const groupOf: Record<Panel, string> = {
   photos: 'Catálogo',
 };
 
-export const names: Record<SettingKey | 'zone', string> = {
-  roundingStep: 'Redondeo',
-  quickMargins: 'Márgenes rápidos',
+// El nombre de cada ajuste es el que declara su módulo (settings/<module>.ts).
+export const names = {
+  ...(Object.fromEntries(settingKeys.map((key) => [key, settingList[key].name])) as Record<
+    SettingKey,
+    string
+  >),
   zone: 'Zona horaria',
-  sessionIdle: 'Sin uso',
-  sessionMax: 'Tope de la sesión',
-  pairingDays: 'Días del vínculo',
-  offlineHours: 'Horas sin conexión',
-  googleAttempts: 'Intentos con Google',
-  passkeyAttempts: 'Intentos con la huella',
-  failedAttempts: 'Intentos fallidos',
-  reviewPercent: 'Para revisar',
-  goneWarnPercent: 'Aviso de bajas',
-  maxFileMb: 'Tamaño de una lista',
-  confirmRows: 'Aviso de filas',
-  filesMb: 'Espacio de los archivos',
-  unappliedFileDays: 'Listas sin aplicar',
-  photoMaxMb: 'Tamaño de una foto',
 };
 
 export { what } from './what.ts';

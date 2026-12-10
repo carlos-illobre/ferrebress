@@ -367,11 +367,16 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
   `pairingDays` a `settings/device-link.ts`; los de las listas a `settings/price-lists.ts`; `photoMaxMb` a
   `settings/catalog.ts`. `settings/administration.ts` queda con lo genérico propio (la hora de actualizar
   el servidor, Zócalo 06 · E108, si la diseña G7 con los procesos).
-- **Los grupos** (`SettingGroupDef { id, name, letter, order }`) están en `src/shared/assembly/settings.ts`:
+- **El registro es genérico** (`createSettingRegistry`, en `src/shared/contracts/settings/setting-registry/`):
+  junta los `SettingDef` de cada módulo y falla al arrancar con una clave o un grupo repetidos, un grupo
+  que no existe, un `initial` que no cumple su `schema` o un `schema` de objeto que no es estricto. El
+  `name` y el `help` de cada ajuste son los que muestra la pantalla: no se escriben otra vez en sus textos.
+- **Los grupos** (`SettingGroupDef { id, name, letter, listed? }`; `letter` es la tecla del grupo en la
+  maqueta y el orden es el de la lista) están en `src/shared/assembly/settings.ts`:
   los ocho de Ferrebress (los precios, las listas de precios, vender, la factura, el depósito, las
   compras, los clientes, y la caja y el negocio) antes de los cuatro de Zócalo (el negocio, el acceso, sin
   conexión, y mejoras y errores y procesos) (06 · R1.3). El grupo `ai` no se lista: lo muestra la pantalla
-  IA ([diseño de `ai`](ai.md), ADR-050). Al arrancar se valida que cada clave es única, que cada grupo
+  IA ([diseño de `ai`](ai.md), ADR-050): su grupo lleva `listed: false`. Al arrancar se valida que cada clave es única, que cada grupo
   existe y que cada valor guardado cumple su `schema` (§ 2).
 
 ### 13.3 API

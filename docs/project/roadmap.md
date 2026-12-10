@@ -299,6 +299,11 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   oscuro, en la computadora y el celular, en `tests/screens/` con la imagen de Playwright de Docker: van en
   el «Terminado cuando» de E1a.34. Los paquetes dejaron las pruebas de cada pieza, pero no las capturas:
   la 1.5 todavía no se monta y la sesión no tenía Docker para sacar las de referencia.
+- [ ] T173 [carlos] Los datos del negocio como ajustes (06 · R16.2; administration.md, tarea 5): E1a.14
+  dejó el registro con `initial` opcional, pero no los declaró porque falta fijar sus claves (y sumarlas
+  al glosario), el largo máximo de la razón social, el domicilio y el teléfono, las condiciones frente al
+  IVA que se ofrecen, la forma del logo, y qué son `name` y `countryCode` en `business.get()`. Con eso, se
+  declaran en `settings/administration.ts`, en el grupo «El negocio», sin valor de arranque (06 · E67).
 
 ## Separar Zócalo (etapa 2c)
 
