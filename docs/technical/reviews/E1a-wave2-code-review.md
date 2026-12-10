@@ -18,7 +18,7 @@ Los commits: E1a.42 `7a20cc2`; E1a.07 `31171eb`; E1a.08 `df981b9`; E1a.09 `2a9f5
 E1a.11 `c686568`; E1a.12 `c293ccc`.
 
 **`pnpm check` está en rojo en `main`** por dos cosas de esta ola (E1a.07 y E1a.11), las dos chicas.
-Hasta que se arreglen, ningún paquete de la ola 3 puede cumplir su «`pnpm check`».
+Hasta que se arreglen, ningún paquete de la ola 3 puede cumplir su «`pnpm check`». **Corregido** en `d639dce`: `pnpm check` vuelve a pasar, salvo `pnpm screens`, que no se corrió (necesita Docker).
 
 ---
 
@@ -46,6 +46,7 @@ común» en el mismo commit y ningún otro paquete de la ola los toca.
    texto de `confirm-first`, como `users.rejected`), y que la prueba del catálogo sume
    `<tema>.rejected` por cada tema de `createGuards` (o que `reauth` lea el tipo de una lista que la
    prueba recorra).
+   **Corregido** en `2cf39a6` (la prueba del catálogo pide `<tema>.rejected` de cada módulo que usa `reauth`) y `d5ab822` (la entrada, en el «Terminado cuando» de E1a.24).
 2. **Mejora · Dos caminos para el mismo rechazo en Usuarios.** `users/routes.ts:121` y `:182` siguen
    comprobando la confirmación adentro y anotan con `rejected` (con la persona como `target`); `reauth`
    anota sin `target`. No es una regla copiada (las dos llaman a `confirmedRecently`), pero son dos formas
@@ -54,10 +55,12 @@ común» en el mismo commit y ningún otro paquete de la ola los toca.
    o pasar `POST /api/users` y `/activate` a `guards.reauth` (perdiendo el `target`, o dejando que
    `reauth` reciba los campos), o escribir en `sign-in.md` § 18.4 por qué Usuarios lo sigue haciendo
    adentro; y exportar `confirmedRecently` directo.
+   **Corregido** en `2cf39a6`: Usuarios sigue comprobando adentro, con el porqué en `sign-in.md` § 18.4, y llama a `confirmedRecently` directo.
 3. **Mejora · `reauth` sin sesión da 500.** `guards.ts:81-83`: `sessionOf(c)` devuelve `undefined` si la
    ruta no puso `sessions.require` antes, y `.confirmedAt` lanza. El diseño dice «después de
    `sessions.require`», pero nada lo controla. **Qué hacer:** que sin sesión conteste como
    `sessions.require` (401) y sumar la prueba.
+   **Corregido** en `2cf39a6`: sin sesión contesta `401 session-closed`, con su prueba.
 
 ## E1a.07 · El catálogo de permisos con `Need` (alto)
 
@@ -76,6 +79,7 @@ código precisó.
    identificadores, nombres y explicaciones salen de un solo lugar hasta que E1a.13 la borre), en lugar
    de una excepción en `.jscpd.json`. Si se elige la excepción, anotarla en el «Terminado cuando» de
    E1a.13 para que la saque.
+   **Corregido** en `d639dce`: la lista de hoy toma todo del catálogo; `pnpm repeated`, sin clones y sin excepción.
 2. **Corregir · El orden dentro de Catálogo y de Administración no es el de la regla ni el de la maqueta.**
    `src/shared/assembly/permissions.ts:40-59` concatena por módulo, así que Catálogo queda Ver costos ·
    Administrar proveedores · Cargar listas · Chatear con la IA · Lectores · Otros formatos · Productos
@@ -91,6 +95,7 @@ código precisó.
    armado pueda dar el orden de cada grupo (por ejemplo, `order: PermissionId[]` que el catálogo controla
    completo y sin repetidos, o permisos sueltos en la lista del armado), y que la prueba compare listas
    ordenadas por grupo.
+   **Corregido** en `1712cf5`: `order` por grupo en el catálogo (falla si no nombra una vez a cada permiso) y la prueba compara listas ordenadas.
 3. **Corregir · `detail` en 4 grupos y con textos que no son los de la maqueta.** Los toma de la lista de
    hoy (`permissions/users.ts:10`, `catalog.ts:11`, `offline.ts:10`, `administration.ts:11`), y
    `assembly.md:58` lo deja escrito como decisión. La maqueta elegida pone una línea en cada grupo
@@ -99,6 +104,7 @@ código precisó.
    manda sobre el diseño. Lo informó el desarrollador; es un hallazgo. **Qué hacer:** los textos de la
    maqueta en los doce grupos que tiene, corregir `assembly.md:57-58`; para Configuración y Conectar una IA,
    que la maqueta no tiene, ver «Lo que decide Carlos», punto 3.
+   **Corregido** en `1712cf5`: los doce textos de la maqueta y `assembly.md` corregido; Configuración y Conectar una IA, con lo que decidió Carlos.
 4. **Corregir · Explicaciones que no dicen lo que dice la regla.** El «Leer» (punto 7) manda tomarlas de la
    tabla «Qué deja hacer» de cada capítulo.
    - `catalog.products` (`permissions/catalog.ts:27`): «Cambiar la unidad y el IVA de un producto.»; 07 ·
@@ -113,9 +119,11 @@ código precisó.
    Lo informó el desarrollador para las dos primeras de 07 y 08; es un hallazgo. **Qué hacer:** copiar el
    texto de 07 · R4.3; y sumar al «Terminado cuando» de E1a.22 que la explicación de `users.view` deje de
    nombrar las sesiones.
+   **Corregido** en `1712cf5` (07 · R4.3 y «Cargar listas», con lo que decidió Carlos) y `d5ab822` (`users.view`, en E1a.22).
 5. **Mejora · E71 se prueba solo en su parte del catálogo.** `permissions.test.ts`: «Ver costos» no trae
    «Ver la ganancia». E71 habla de lo que se ve en Vender; esa parte la tiene que probar Vender. **Qué
    hacer:** que la prueba diga «(la parte del catálogo)», y que el paquete de Vender la nombre.
+   **Corregido** en `1712cf5`: la prueba dice «(la parte del catálogo)» y E5.07 y E5.13 nombran la parte de Vender.
 
 ## E1a.08 · Las piezas del kit, primera parte (medio)
 
@@ -146,21 +154,26 @@ Lo que informó el desarrollador y **no es un hallazgo**:
    de jsdom no ven (el contraste, la píldora, el «$ ••••» en su lugar). **Qué hacer:** sumarlas al
    «Terminado cuando» de E1a.34 (el contraste del kit, que ya depende de E1a.09 y del marco) o de E1a.35,
    y que T172 apunte ahí.
+   **Corregido** en `d5ab822`: en el «Terminado cuando» de E1a.34, y T172 apunta ahí.
 2. **Mejora · El «Ojo» de E1a.08 dice lo contrario del «Leer».** `E1a.md:347-348`. **Qué hacer:** «Ninguna
    pieza importa de `platform/` más que `platform/view/`, ni reglas».
+   **Corregido** en `d5ab822`.
 3. **Mejora · Reglas de Zócalo dentro del kit.** `stat-pill/StatPills.tsx:24` decide qué pastilla se ve
    (R3.7, «la que vale 0 no, salvo la elegida») y `dots/action.ts:24-33` cuándo el «…» lleva títulos. Son
    decisiones, no dibujo: otra vista las tendría que repetir (constitución, «La vista es
    intercambiable»). El plan las puso en las piezas («con la prueba de cada pieza»), por eso no es más que
    una mejora. **Qué hacer:** que el modelo entregue ya filtradas las pastillas y ya agrupadas las acciones
    (una función pura en el marco que usen todas las pantallas), y que la pieza solo dibuje.
+   **Corregido** en `a02f002`: `shownFilters` y `groupActions` en `frame/kit/`; las piezas dibujan lo que reciben.
 4. **Mejora · La hoja no deja inerte lo de atrás y no se dibuja arriba de todo.** `sheet/Sheet.tsx`:
    `aria-modal="true"` pero, a diferencia de `dialog/Dialog.tsx:22-23`, no usa `useModal` ni
    `createPortal(…, pageTop())`. Con Tab se sale de la hoja, y la hoja de una «?» que esté dentro de algo
    con `transform` (la ficha con dorso) queda posicionada contra eso y no contra la pantalla. No lo pude
    comprobar en un navegador. **Qué hacer:** que la hoja haga lo mismo que el diálogo, con su prueba.
+   **Corregido** en `a02f002`: `useModal` y `createPortal(…, pageTop())`, con su prueba.
 5. **Mejora · La excepción de `icon/` en `.jscpd.json` no tiene quien la saque.** El «Terminado cuando» de
    E1b.22 nombra solo la de `tokens.css` (`E1b.md:682`). **Qué hacer:** sumar `views/v15/ui/icon/**`.
+   **Corregido** en `d5ab822`: en el «Terminado cuando» de E1b.22.
 
 ## E1a.09 · Las piezas del kit, segunda parte (medio)
 
@@ -176,6 +189,7 @@ Zócalo 00 · R2.16. Las capturas, en E1a.08, punto 1.
    00 · E60 («Para comprar en el celular») con tres renglones de prueba. Para la pieza está bien (lo pide el
    «Terminado cuando»), pero E60 es de una pantalla que todavía no existe. **Qué hacer:** que el paquete de
    Para comprar (en E9) nombre otra vez 00 · E60 con la pantalla de verdad.
+   **Corregido** en `d5ab822`: E9.21 nombra 00 · E60 y Zócalo 00 · E60 con la pantalla de verdad.
 
 ## E1a.10 · El tapado por permiso y lo personal en Quién hizo qué (alto)
 
@@ -199,14 +213,17 @@ común» no chocó con nadie en la ola, pero el plan no lo dice (punto 2).
    sumarlo a E1a.24 (que hace `see`), con una prueba que pruebe `settings.changed` con cada clave real; y
    que el comentario de la prueba del catálogo diga que no cubre los tipos cuyo texto depende de una
    clave.
+   **Corregido** en `d5ab822` (en E1a.24, con una prueba por clave real) y `2cf39a6` (el comentario de la prueba del catálogo).
 2. **Mejora · Archivos fuera del «Código común».** `src/shared/contracts/audit-log.ts:18-22` (`Change`) y
    `src/server/modules/audit-log/index.ts:22`. El primero lo toma E1a.19 en la ola 3; no hubo choque, pero
    el plan tiene que decir lo que toca cada paquete. **Qué hacer:** sumarlos al «Código común» de E1a.10.
+   **Corregido** en `d5ab822`.
 3. **Mejora · Dos formas de no guardar un dato personal.** `src/server/modules/price-lists/routes/suppliers.ts:169-174`
    ya no anota `changes` del teléfono y el correo del vendedor, por su cuenta; ahora la plataforma tiene
    `privateFields`, que los anota como `{ changed: true }`. E68 se prueba con un tipo de prueba, no con
    `suppliers.changed`. **Qué hacer:** cuando se toque `price-lists`, declarar `privateFields` en
    `suppliers.changed` y anotar el cambio entero, así queda una sola forma.
+   **Corregido** en `5703558`: `suppliers.changed` declara `privateFields` y la ruta anota el cambio entero.
 
 ## E1a.11 · El registro del menú y qué ve cada persona (medio)
 
@@ -222,12 +239,14 @@ hallazgo. `frame.md` § 7.1 anota lo que precisó.
    test` falla con el umbral. Lo informó el desarrollador; es un hallazgo, porque deja `pnpm check` en
    rojo. **Qué hacer:** una prueba que abra la pantalla de una pestaña (`await tab.lazy()`), o que la de
    prueba sea algo que ya se ejecuta.
+   **Corregido** en `d639dce`: una prueba abre la pantalla de una pestaña; la cobertura vuelve al 100 %.
 2. **Corregir · La fija sin su parte, decidido sin regla, y con una prueba que nombra un escenario que no
    lo dice.** `src/app/modules/frame/registry/phone.ts:4-5` y `:13`: si la persona no ve la parte que
    nombra `pinnedBeside`, la fijada vuelve a ser una parte del celular. `zocalo.test.ts:154` lo prueba como
    «Zócalo 00 · E61», que no habla de ese caso. Ni Zócalo 00 · R1.1 ni 00 · R1.1 lo dicen, y en Ferrebress
    pasa: quien tiene Caja y no Vender. **Qué hacer:** preguntarle a Carlos («Lo que decide Carlos», punto
    1), escribir la respuesta en 00 · R1.1 con su escenario, y que la prueba nombre ese escenario.
+   **Corregido** en `6cc90d5`: lo decidió Carlos; 00 · R1.1 con el escenario E133, y la prueba lo nombra (no E61).
 
 ## E1a.12 · El ojo y la pieza del importe (medio)
 
@@ -244,19 +263,23 @@ importa `sign-in` (`watchEye` lo engancha E1a.25, y así quedó en su paquete y 
    prueba diga lo que prueba («lo impreso sale completo»), y que E104 lo nombre el paquete que arme la
    primera planilla o el primer PDF con importes sensibles; o una regla de `pnpm imports` que impida que
    los documentos importen `frame/eye.ts`, con su prueba.
+   **Corregido** en `a02f002` (la prueba dice lo que prueba) y `d5ab822` (E104, en E1b.24, que arma las planillas).
 2. **Mejora · E99 se prueba leyendo el texto del CSS.** `amount.test.tsx:39-51` compara cadenas del
    archivo (`':root[data-eye="hidden"] … { visibility: hidden; }'`): cualquier cambio de forma la rompe y
    no prueba lo que se ve. Lo informó el desarrollador; es una mejora, porque jsdom no aplica las hojas
    con `@media`. **Qué hacer:** que la captura del kit (E1a.08, punto 1) saque el importe sensible con el
    ojo abierto y cerrado, y dejar esta prueba como control previo.
+   **Corregido** en `d5ab822` (la captura del importe con el ojo abierto y cerrado, en E1a.34) y `a02f002` (la prueba queda como control previo).
 3. **Mejora · Archivos fuera del «Código común».** El paquete tomaba solo `ui/amount/`, y creó
    `src/app/modules/frame/eye.ts` y cambió `src/app/modules/frame/settings.ts`. No chocó con E1a.11 (que
    tocó `frame/index.ts` y `frame/registry/`), pero el plan no lo dice. **Qué hacer:** sumarlos a su
    «Código común».
+   **Corregido** en `d5ab822`.
 4. **Mejora · El modelo pinta `<html>`.** `eye.ts:31-35` pone `data-eye` en `document.documentElement`
    desde `modules/frame/`. Es tecnología sin negocio, como `data-theme` en
    `platform/appearance/theme.ts`. **Qué hacer:** una función de `platform/` que ponga o saque el atributo,
    y que `eye.ts` la llame.
+   **Corregido** en `a02f002`: `markPage` en `platform/appearance/`, que usan el ojo y el modo.
 
 ---
 
@@ -266,15 +289,18 @@ importa `sign-in` (`watchEye` lo engancha E1a.25, y así quedó en su paquete y 
    pestaña de Vender. ¿Qué ve en el celular quien puede abrir Caja pero no Vender? **Recomiendo** lo que
    hace hoy el código: Caja vuelve a ser una parte del menú de abajo, en el lugar de Vender. Así no pasa de
    cinco partes y no se pierde Caja. La alternativa, mandarla a Más, la esconde a quien más la usa.
+   **Decidió la recomendada**; escrito y probado en `6cc90d5` (00 · R1.1, E133).
 2. **La explicación de «Cargar listas» y las ofertas** (08 · R1.2 contra R17.4). 08 · R1.2 dice que
    «Cargar listas» carga, cambia y anula ofertas; R17.2 y R17.4 dicen que las ofertas son de «Otros
    formatos y ofertas», y 02 · R9.3, que lo que pedía dos extensiones pide los dos permisos. **Recomiendo**
    «Subir una lista, aplicarla y descartarla; con «Otros formatos y ofertas», también cargar, cambiar y
    anular ofertas», y corregir con eso la tabla de 08 · R1.2.
+   **Decidió la recomendada**; en `1712cf5` (08 · R1.2, el código, la prueba y la maqueta).
 3. **La línea de los grupos Configuración y Conectar una IA en la pantalla del rol.** La maqueta pone una
    línea debajo de cada grupo, pero no tiene esos dos. **Recomiendo** «Lo que cada uno prende para sí»
    (Configuración) y «Una IA propia que hace lo que puede la persona» (Conectar una IA); la alternativa es
    dejarlos sin línea, distintos de los demás.
+   **Decidió la recomendada**; en `1712cf5` (`02-users/screens.md`, el código y la prueba).
 
 ---
 
