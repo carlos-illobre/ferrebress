@@ -6,7 +6,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo, con presupuestos, pedidos de clientes, la factura de ARCA, cambios y devoluciones. Extensiones: «Productos propios y combos», «Productos en dólares» y «Sin conexión»; sin esta, vender necesita conexión (R20).
+**Entrega:** Núcleo, con presupuestos, pedidos de clientes, la factura de ARCA, cambios y devoluciones. Extensiones: «Productos propios y combos», «Productos en dólares» y «Sin conexión»; sin esta, vender necesita conexión. Sin «Atajos de teclado» (Zócalo 13), todo se hace con el mouse, también cobrar, y el lector de mostrador sigue andando (R6.8, R20).
 
 ## Lo decidido hasta ahora
 
@@ -90,8 +90,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Quien vende sin «Ver las ventas del día»** ve solo sus propias ventas de hoy, sin totales.
 - **Otro día,** con «Ver ventas de otros días»: de una lista de los últimos 7 días, o con «Elegir
   fecha».
-- **En la computadora,** tres letras fijas: B (buscar), F (factura) y C (cambiar o devolver); el
-  resto, en «Otras cosas» de la venta.
+- **En la computadora,** lo que no está a la vista va en «Otras cosas» de la venta; con «Atajos de
+  teclado» (Zócalo 13), tres atajos de arranque: B (buscar), F (factura) y C (cambiar o devolver).
 - **Cada venta muestra** la hora, quién cobró, el cliente, los medios de pago con sus importes, los
   renglones, el estado de la factura (emitida, pendiente, rechazada) y sus cambios, devoluciones y
   correcciones.
@@ -106,6 +106,8 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   «Cobrada» y queda vacío.
 - **El celular como lector en la venta:** la cámara sigue leyendo hasta que se la cierra, y cada
   código va a la venta y suena o vibra. En el resto de la aplicación lee uno y se cierra (Zócalo 03 · R9).
+- **El lector de mostrador (por USB):** escribe el código en el buscador y aprieta Enter; agrega el
+  producto con o sin «Atajos de teclado», porque el buscador es un formulario (R6.8).
 - **«Pasar a la caja»:** una venta armada en un celular se manda a la computadora del mostrador,
   donde queda en espera aunque la use otra persona, sin contar para el tope de ventas en espera. Si
   hay más de una computadora, se elige a cuál.
@@ -125,8 +127,9 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Lo que no está en el catálogo** se vende como ítem libre, con descripción y precio tipeados: no
   mueve stock y queda en una lista para revisar; uno ya revisado vuelve a la lista con «Volver a
   revisar». No se da de alta un producto desde la venta (07).
-- **El costo y el margen de cada renglón,** con «Ver costos», arrancan ocultos y se muestran u
-  ocultan con un control, para que no los vea el cliente.
+- **El costo y el margen de cada renglón,** con «Ver costos», se muestran u ocultan con el ojo de
+  arriba, el de toda la aplicación, para que no los vea el cliente; el precio y el total, siempre a
+  la vista (R2.3).
 - **El margen se cambia desde la venta** solo con «Cambiar márgenes» (07) y queda guardado en el
   producto; sin ese permiso, solo el precio a mano.
 - **El precio a mano** lo pone quien tiene «Poner precio a mano», sin tope; si queda por debajo del
@@ -145,7 +148,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Cantidades:** en kg, hasta dos decimales; en m y L, hasta uno; por unidad, enteras. Cambia lo
   que dice 07 de los kg.
 - **Ventas en espera:** una venta a medio armar se deja en espera para atender a otro cliente y se
-  retoma con un toque o una tecla; cuántas a la vez lo fija Administración (06), de arranque 5 por
+  retoma con un toque (o una tecla, con «Atajos de teclado»); cuántas a la vez lo fija Administración (06), de arranque 5 por
   dispositivo. No son ventas: el cierre de caja no las cuenta y siguen en espera hasta que se cobran
   o se vacían. Al retomarlas, si cambió algún precio se ve la diferencia antes de cobrar.
 - **El ítem libre** lo vende cualquiera con «Vender», sin «Poner precio a mano»; su IVA es 21 % de
@@ -285,7 +288,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   (en el celular, Hoy, Semana y Mes y la pastilla «Motivo»; el rango, en «Otras cosas»). «Juntar con…» une solo descripciones
   libres. Desde ahí un producto se pasa a mano
   a «para comprar» (11), y sale de esa lista cuando entra en un pedido enviado. En la computadora,
-  Alt + C lo pasa, Alt + 5 a 8 eligen el motivo y Alt + P el período.
+  con «Atajos de teclado», Alt + C lo pasa, Alt + 5 a 8 eligen el motivo y Alt + P el período.
 
 ### Sin conexión (15b)
 
@@ -321,7 +324,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   cuenta corriente», «Vender sobre el límite», «Ver las ventas del día», «Ver ventas de otros días»,
   «Anular ventas del día», «Anular ventas de cualquier día» (anular incluye corregir y cambiar),
   «Registrar devoluciones», «Aceptar cambios sin la venta» y «Ver lo que no se vendió». Al instalar,
-  todos van al Administrador (02 · R7.4); «Aceptar cambios sin la venta» no se suma solo a ningún
+  todos van al Administrador (Zócalo 02 · R7.4); «Aceptar cambios sin la venta» no se suma solo a ningún
   otro rol.
 
 Lo que Vender usa de otros capítulos está en sus reglas: la cuenta corriente (13), el

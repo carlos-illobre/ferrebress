@@ -285,7 +285,7 @@ No las vi funcionando: lo que sigue sale de comparar el código con las capturas
 - **La lista** (variante 1, computadora y celular): la maqueta lleva el círculo con las iniciales de
   quién lo hizo en cada fila; el código pone el ícono del tipo (lo que agregó Carlos) pero no el
   círculo (`Ledger.tsx:27` a `:34`, `Pieces.tsx:264`). La ayuda del pie de la maqueta («↑ ↓ recorrer ·
-  RePág AvPág página») no va: las teclas se ven con Alt y en la ayuda, sin fila al pie (Zócalo 00 · R2.9).
+  RePág AvPág página») no va: las teclas se ven con Alt y en la ayuda, sin fila al pie (Zócalo 13 · R3.2).
   **Mejora** (es la maqueta «tal cual»).
 - **El detalle**: la maqueta tiene la pastilla «grupo · tipo» (p. ej. «Roles · Sacó un rol»), los
   bloques «Quién» y «A quién o a qué» con la persona en tarjeta («Ver todo lo que hizo», «Ver lo que
@@ -298,7 +298,7 @@ No las vi funcionando: lo que sigue sale de comparar el código con las capturas
   el eje de horas abajo con la hora del cabezal, el punto hueco en la fila de
   quien lo recibió y «hizo 8 · recibió 3» (el código pone «8 · 3»). Los días de arriba dicen
   «28/10» y no «mié 28». La ayuda de teclas de la maqueta no va a la vista: las teclas se ven con Alt
-  y en la ayuda (Zócalo 00 · R2.9). El subtítulo es el detalle entero, no la franja de la maqueta (hora grande
+  y en la ayuda (Zócalo 13 · R3.2). El subtítulo es el detalle entero, no la franja de la maqueta (hora grande
   a la izquierda, oración, pastillas y el dispositivo a la derecha). **Mejora.**
 - No pude comprobar el celular de la cinta (vertical) ni los colores y separaciones.
 

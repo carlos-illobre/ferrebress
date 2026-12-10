@@ -13,16 +13,16 @@ Los números de las reglas son los mismos que en Zócalo.
   aplicación, después de Usuarios. Qué deja hacer cada permiso y cuáles incluyen a otros lo dice el
   capítulo que lo define:
 
-  | Grupo | Permisos | Dónde se definen |
-  |---|---|---|
-  | Vender | Vender · Poner precio a mano · Hacer descuentos sobre el tope · Vender en cuenta corriente · Vender sobre el límite · Ver las ventas del día · Ver ventas de otros días · Anular ventas del día · Anular ventas de cualquier día · Registrar devoluciones · Aceptar cambios sin la venta · Ver lo que no se vendió | 10 · R1.2, R1.3 |
-  | Catálogo | Ver costos · Administrar proveedores · Cargar listas · Cambiar márgenes · Cambiar los datos de un producto · Unir productos · Chatear con la IA | 08 · R1.2, R10.14; 07 · R4.3, R16.1 |
-  | Depósito | Ajustar stock · Contar stock | 09 · R1.3; 16 · R1.2 |
-  | Compras | Encargar compras · Recibir mercadería · Anular compras · Registrar pagos a proveedores · Ver la deuda con proveedores | 11 · R1.2 |
-  | Clientes | Ver clientes · Administrar clientes · Cobrar cuentas corrientes · Devolver saldo a favor | 13 · R1.2 |
-  | Caja | Cerrar la caja · Mover dinero de la caja · Ver los cierres de caja · Ajustar la caja | 14 · R1.2, R7.2 |
-  | Negocio | Ver cómo va el negocio · Ver la ganancia · Cargar gastos | 14 · R9.2 |
-  | Administración | Cargar el certificado de ARCA, que se suma a los de Zócalo | 10 · R10.13 |
+  | Grupo | Permisos | Llega con | Dónde se definen |
+  |---|---|---|---|
+  | Vender | Vender · Poner precio a mano · Hacer descuentos sobre el tope · Vender en cuenta corriente · Vender sobre el límite · Ver las ventas del día · Ver ventas de otros días · Anular ventas del día · Anular ventas de cualquier día · Registrar devoluciones · Aceptar cambios sin la venta · Ver lo que no se vendió | «Ver lo que no se vendió»: Cómo va el negocio completo; los demás, el núcleo | 10 · R1.2, R1.3 |
+  | Catálogo | Ver costos · Administrar proveedores · Cargar listas · Cambiar márgenes · Cambiar los datos de un producto · Unir productos · Chatear con la IA | «Unir productos»: Duplicados e historia; «Chatear con la IA»: Lectores generados por IA; los demás, el núcleo | 08 · R1.2, R10.14; 07 · R4.3, R16.1 |
+  | Depósito | Ajustar stock · Contar stock | «Contar stock»: Conteos; «Ajustar stock», el núcleo | 09 · R1.3; 16 · R1.2 |
+  | Compras | Encargar compras · Recibir mercadería · Anular compras · Registrar pagos a proveedores · Ver la deuda con proveedores | El núcleo | 11 · R1.2 |
+  | Clientes | Ver clientes · Administrar clientes · Cobrar cuentas corrientes · Devolver saldo a favor | El núcleo | 13 · R1.2 |
+  | Caja | Cerrar la caja · Mover dinero de la caja · Ver los cierres de caja · Ajustar la caja | El núcleo | 14 · R1.2, R7.2 |
+  | Negocio | Ver cómo va el negocio · Ver la ganancia · Cargar gastos | El núcleo | 14 · R9.2 |
+  | Administración | Cargar el certificado de ARCA, que se suma a los de Zócalo | El núcleo | 10 · R10.13 |
 
   «Ver quién hizo qué» (Zócalo 05 · R3.1) incluye además «Ver costos»: las acciones de las listas y
   del catálogo muestran costos, márgenes y precios (05 · R3.1).
@@ -61,7 +61,7 @@ Los números de las reglas son los mismos que en Zócalo.
 
 - **E66** **Dado** la pantalla de un rol, **cuando** se miran los permisos, **entonces** están en
   sus grupos (Usuarios, Vender, Catálogo, Depósito, Compras, Clientes, Caja, Negocio, Mejoras y
-  errores, Procesos, Sin conexión y Administración), y «Vender sobre el límite» y «Ajustar la caja»
+  errores, Procesos, Sin conexión, Administración, Extensiones y Conectar una IA), y «Vender sobre el límite» y «Ajustar la caja»
   no se tildan solos al tildar ningún otro; al tildar «Ajustar la caja», «Ver los cierres de caja»
   se tilda solo.
 
@@ -75,7 +75,7 @@ Los números de las reglas son los mismos que en Zócalo.
 
 - **E82** **Dado** «Usuarios completo» sin instalar, **cuando** un Superadministrador autoriza a alguien, **entonces** elige entre Superadministrador, Administrador y Vendedor, uno o más.
 
-- **E83** **Dado** «Usuarios completo» sin instalar, **cuando** un Administrador sin los permisos del Superadministrador autoriza a alguien, **entonces** elige entre Administrador y Vendedor (R7.14).
+- **E83** **Dado** «Usuarios completo» sin instalar, **cuando** un Administrador sin los permisos del Superadministrador autoriza a alguien, **entonces** elige entre Administrador y Vendedor (Zócalo 02 · R7.14).
 
 - **E84** **Dado** una persona con solo el rol Vendedor, **cuando** entra, **entonces** puede vender, también en cuenta corriente, ver las ventas del día, registrar devoluciones, cobrar cuentas corrientes, anotar retiros, gastos e ingresos y cerrar la caja; no puede anular ventas, no ve costos ni la ganancia y no puede cambiar ajustes.
 

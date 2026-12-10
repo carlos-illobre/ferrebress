@@ -9,10 +9,10 @@ reglas están en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con la extensión «Atajos de teclado» (Zócalo 13), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando, con su avance si tarda (Zócalo 00 · R7); sin conexión (gris con lo
-  último que se vio, su hora y «Reintentar», R9.6); sin permiso (Zócalo 00 · R2, Zócalo 02 · R7.7); y vacía (su título y la acción;
+  último que se vio, su hora y «Reintentar», R9.6); sin permiso (Zócalo 00 · R1.8; Zócalo 02 · R7.7); y vacía (su título y la acción;
   la explicación en «?», Zócalo 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.5, R9.9).
 - **Lo que no se puede usar no se ve:** cada pestaña, cada número y cada acción aparecen solo para
@@ -57,7 +57,7 @@ ingresos, que quedan «Sin mandar»; lo de los demás se ve como estaba en el ú
 hora (15). «Cerrar la caja» anda, sin lo esperado ni la diferencia (R4.10); anular y «Ajuste de
 caja» se ven grises (R3.7).
 
-**Teclado (computadora):** una letra fija para cada una de «Retiro», «Gasto», «Ingreso» y «Cerrar
+**Atajos de arranque (computadora, con «Atajos de teclado»):** una letra fija para cada una de «Retiro», «Gasto», «Ingreso» y «Cerrar
 la caja»; ← → cambian entre la caja abierta y «Cierres»; ↑ ↓ recorren los movimientos; Enter abre el
 elegido. En «Otras cosas» de cada movimiento, anularlo; en «Otras cosas» de la pantalla, «Ajuste de caja» y los
 filtros por tipo y por persona.
@@ -75,7 +75,7 @@ Se abren desde la pantalla 1, sin salir de ella. Las tres piden lo mínimo:
 Un importe que no vale o una nota que falta se dicen en el lugar. Al guardar, el movimiento aparece
 en la lista, con «Deshacer» durante 5 segundos (R3.7). Funcionan sin conexión (R3.4).
 
-**Teclado (computadora):** el cursor arranca en el importe; Enter guarda; Esc cierra sin guardar. En
+**Atajos de arranque (computadora, con «Atajos de teclado»):** el cursor arranca en el importe; Enter guarda; Esc cierra sin guardar. En
 el celular, el cursor no arranca en la caja de texto (Zócalo 00 · R2.12).
 
 ## 3. Cerrar la caja
@@ -107,7 +107,7 @@ que lo esperado y la diferencia se ven cuando vuelva la conexión.
 **Se puede:** salir en cualquier paso sin guardar: no hubo cierre (R4.1). Si otra persona cerró
 mientras tanto, dice quién y a qué hora (R4.8).
 
-**Teclado (computadora):** Enter pasa al paso siguiente y, en el último, guarda; Esc vuelve al paso
+**Atajos de arranque (computadora, con «Atajos de teclado»):** Enter pasa al paso siguiente y, en el último, guarda; Esc vuelve al paso
 anterior y, en el primero, sale; Tab recorre los billetes de la ayuda.
 
 ## 4. Caja → Cierres
@@ -122,7 +122,7 @@ ajuste».
 
 **Vacía:** dice que todavía no se cerró ninguna caja.
 
-**Teclado (computadora):** ↑ ↓ recorren los cierres; Enter abre el elegido. Los filtros (por
+**Atajos de arranque (computadora, con «Atajos de teclado»):** ↑ ↓ recorren los cierres; Enter abre el elegido. Los filtros (por
 persona, por fechas y «con diferencia»), en «Otras cosas» de la pantalla.
 
 ## 5. El cierre
@@ -164,7 +164,7 @@ R10.1), que vale para todas, salvo «Para el contador», que elige el mes, y Gas
 tiene «Cargar gastos», que es siempre «este mes» (R14.7); «Actualizar» y de qué hora son los números (R9.5); y, en cada tabla,
 «Bajar planilla» (R9.8).
 
-**Teclado (computadora), en las seis:** ← → cambian de pestaña; Alt + P y después la letra del período (la primera de su nombre);
+**Atajos de arranque (computadora, con «Atajos de teclado»), en las seis:** ← → cambian de pestaña; Alt + P y después la letra del período (la primera de su nombre);
 ↑ ↓ recorren las tablas; Enter abre el detalle. «Bajar planilla», a la vista en cada tabla, sin letra, y en su «Otras cosas»
 (Zócalo 00 · R2.14);
 «Actualizar», en «Otras cosas» de la pantalla.
@@ -266,7 +266,7 @@ Con «Ver la ganancia» o «Cargar gastos».
 **Vacía:** dice que acá van los gastos que no salen de la caja, y que los de la caja aparecen
 solos.
 
-**Teclado (computadora):** una letra fija para «Nuevo gasto»; Enter guarda; Esc cierra sin guardar.
+**Atajos de arranque (computadora, con «Atajos de teclado»):** una letra fija para «Nuevo gasto»; Enter guarda; Esc cierra sin guardar.
 En «Otras cosas» de cada gasto, cambiarlo y anularlo, y en el de un gasto propuesto, confirmarlo y «Este
 mes no»; el filtro por categoría, en «Otras cosas» de la pantalla.
 

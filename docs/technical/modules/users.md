@@ -624,7 +624,7 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   - **Sin conexión** (R2.2): la pestaña se ve gris como el resto de Usuarios; un borrador abierto se
     conserva y «Guardar rol» espera la conexión, diciéndolo al lado. Si no se pudieron traer los
     roles, lo dice con «Reintentar».
-  - **Teclado** (constitución II, maqueta, Zócalo 00 · R2.8): el menú no usa letras con Alt (Zócalo 00 · R2.13,
+  - **Teclado** (constitución II, maqueta, Zócalo 13 · R3.1): el menú no usa letras con Alt (Zócalo 13 · R2.7,
     ADR-019) y la O es del modo en toda la aplicación (Zócalo 00 · R11.2). Alt N nuevo rol, Alt G guardar, Alt U duplicar, Alt B borrar, Alt R «Darle este
     rol a…», Alt L el camino «Roles» y, en «¿Descartar…?», Alt T descartar (Esc es «Seguir
     editando»). En la lista, el cursor arranca en el buscador, / lleva a él, Esc lo vacía y Enter abre

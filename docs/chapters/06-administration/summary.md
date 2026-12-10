@@ -13,7 +13,7 @@ capítulo 08.
 ## Cada regla en una línea
 
 - **Los grupos:** precios (con las fotos de los productos), listas, vender, factura, depósito,
-  compras, clientes, y caja y negocio; con los de Zócalo, 13 grupos (R1.3). El CUIT y el certificado
+  compras, clientes, y caja y negocio: ocho; con los cuatro de Zócalo, 12 grupos (R1.3). El CUIT y el certificado
   de ARCA, solo del Superadministrador (R1.4). Archivos de listas y Lectores, con acceso directo
   (R1.10). Piden confirmación el redondeo y la cotización del dólar (R2.1).
 - **El redondeo:** siempre para arriba al múltiplo del paso (un 1 o un 5 seguido de ceros, de
@@ -21,7 +21,7 @@ capítulo 08.
   los decimales del paso, y los costos y su cuenta, con centavos; el precio a mano no se redondea; cambiarlo recalcula en ese
   momento todos los precios, después de ver cuántos cambian y confirmar con «Cambiar N precios»; todo o nada (R3).
 - **Los márgenes rápidos:** siempre cinco, enteros de 1 a 10.000 %, sin repetirse, ordenados de mayor
-  a menor para las teclas 1 a 5; de arranque 300, 200, 100, 50 y 25; cambiarlos no toca ningún
+  a menor, del primero al quinto; de arranque 300, 200, 100, 50 y 25; cambiarlos no toca ningún
   producto (R4).
 - **Las listas de precios:** cuánto cambia un costo para marcarlo «para revisar» (50 % de arranque),
   cuántas bajas avisa una lista antes de aplicar (20 %), el tamaño máximo del archivo (30 MB), desde
@@ -55,15 +55,15 @@ capítulo 08.
 - **Las compras:** pedido «Atrasado» a los 7 días, $ 1.000 de diferencia en el total de un
   comprobante, 10 fotos y 10 MB por comprobante; cada uno con su rango (R18).
 - **Los clientes:** deuda «Atrasada» a los 30 días (de 1 a 365) (R19).
-- **La caja y el negocio:** $ 1.000 de diferencia de caja, fondo de $ 0, 2 días sin cerrar la caja,
+- **La caja y el negocio:** $ 1.000 de diferencia de caja, el fondo para el cambio (se carga al instalar), 2 días sin cerrar la caja,
   90 días para «no rota», cada uno con su rango, y las categorías de gastos, una sola lista para la caja y
   Negocio (de arranque, Sueldos, Alquiler, Servicios, Impuestos, Flete, Mantenimiento, Limpieza, Librería, Comida y Otros), que con gastos se dan de baja y no se borran
   (R20).
 
 ## El núcleo y la extensión
 
-- En el núcleo, el redondeo, los márgenes rápidos, la factura y los datos del negocio, las categorías
-  de gastos y Lectores; con «Administración completa», los demás ajustes y Archivos de listas; la
+- En el núcleo, el redondeo, los márgenes rápidos, los datos del negocio y el monto para pedir el DNI,
+  las categorías de gastos, el fondo para el cambio y Lectores; con «Administración completa», los demás ajustes y Archivos de listas; la
   cotización, con «Productos en dólares» (R23).
 
 ## Lo que falta decidir

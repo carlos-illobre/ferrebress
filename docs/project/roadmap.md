@@ -32,7 +32,7 @@ El mismo nombre se usa en el capítulo (`docs/chapters/NN-<module>/`), en el dis
 
 | # | Módulo | Qué cubre | Por qué en este lugar | Depende de | Estado |
 |---|---|---|---|---|---|
-| 00 | `app` | Las reglas generales de la aplicación: el marco, el menú, el teclado, la conexión, la versión nueva, el manual, las esperas, los formatos | No se construye solo: cada regla se construye con el primer módulo que la necesita | — | Reglas aprobadas |
+| 00 | `app` | Las reglas generales de la aplicación: el marco, el menú, el foco y «Otras cosas», el ojo, la conexión, la versión nueva, el manual, las esperas, los formatos | No se construye solo: cada regla se construye con el primer módulo que la necesita | — | Reglas aprobadas |
 | 01 | `sign-in` | Entrar (Google en la computadora y en el celular, huella en el celular, entrar a la computadora con el celular) y salir. Con él nace la base: el servidor, la aplicación, el marco vacío al que se llega al entrar y el despliegue al ambiente de pruebas. El primer Administrador sale del `.env` | Sin entrar no hay nada que probar: es lo primero | 00 | Hecho: Carlos lo probó y lo aprobó, con su manual |
 | 02 | `users` | En dos etapas. **a. Personas y sesiones:** autorizar, cambiar y dar de baja personas, y cerrar a distancia sus sesiones y quitar sus celulares con huella, todavía con el único rol Administrador. **b. Roles y permisos:** permisos fijos que define cada módulo, roles armados por el negocio, la aplicación y el servidor que respetan los permisos, y las protecciones para no quedarse sin quien administre | La a, para que entre alguien más que el primer Administrador y para resolver un celular perdido; la b, justo después, porque la usan todos los módulos que siguen | a: 01; b: 02a | a: hecha, con su manual en el capítulo «Usuarios»; b: hecha, con su manual en el capítulo «Roles» |
 | 03 | `device-link` | En dos etapas. **a. Vínculo y espejo:** vincular el celular y la computadora, la conexión entre los dos (directa por el Wi-Fi, con el servidor de respaldo), el indicador del vínculo, el espejo, desconectar, reconectar y desvincular, cuánto dura y qué lo termina. El vínculo dura 30 días fijos hasta que exista 06, que lo vuelve un ajuste. El mecanismo de conexión es reutilizable: lo usa cualquier funcionalidad futura que reciba datos del servidor sin pedirlos, con el menor consumo de datos posible. **b. Lector de códigos y fotos:** la cámara del celular lee códigos para la computadora y saca fotos que ella pide; la foto de la factura de compra se suma con 11. Las fotos de remitos, facturas y códigos de barras no se guardan: solo lo que se lee de ellas | La a, para tener el mecanismo de conexión antes de los módulos que lo usan; la b, con el catálogo, que es donde caen los códigos y las fotos | a: 01, 02b; b: 03a, 07a | a: hecha: Carlos la probó y la aprobó, con su manual en el capítulo «Celular y computadora»; b: hecha con 07b1 y 07b2b: Carlos la probó (la foto de la factura, con 11) |
@@ -79,7 +79,7 @@ extensiones tiene instaladas es de cada una (ADR-024; la [arquitectura](../techn
 
 | # | Módulo | Núcleo | Extensión |
 |---|---|---|---|
-| 00 | `app` | Entero | — |
+| 00 | `app` | Entero | Los atajos de teclado, con Atajos de teclado (Zócalo 13): las flechas, las letras con Alt y las teclas de cada pantalla |
 | 01 | `sign-in` | Entero, salvo entrar sin conexión | — |
 | 02 | `users` | Simplificado: personas, con los roles fijos Superadministrador, Administrador y Vendedor | Usuarios completo |
 | 03 | `device-link` | El vínculo, el lector de códigos y las fotos para la computadora | Espejo |
@@ -99,6 +99,7 @@ extensiones tiene instaladas es de cada una (ADR-024; la [arquitectura](../techn
 | 17 | `processes` | — | Procesos |
 | 18 | `extension-store` | Entero | — |
 | 19 | `mcp` | — | Conectar una IA |
+| — | `keyboard-shortcuts` (Zócalo 13) | — (sin ella, todo con el mouse y el teclado del navegador) | Atajos de teclado, «Para vos»; los atajos de arranque, en las pantallas de cada capítulo |
 
 Cada capítulo lo dice en sus reglas («El núcleo y las extensiones»), con cómo andan sus pantallas sin
 cada extensión; la lista de las extensiones, en 18 · R7.2.
@@ -215,9 +216,10 @@ paralelo»).
 - [x] T136 [agente] El redondeo nuevo (06 · R3.2 y R3.6, 00 · R8.2): los pasos de $ 0,05 a
   $ 10.000 con un 1 o un 5, «sin redondeo» como un centavo y los precios con los decimales del
   paso. Hoy la lista es la vieja. Con 07a, que es donde se ven los precios.
-- [ ] T137 [carlos] Las reglas de navegación con el teclado (Zócalo 00 · R2.1 a R2.7), iguales para toda
-  la aplicación: Carlos las va pasando a medida que usa la aplicación, hasta llegar al juego que le
-  sirve. Cada una es un cambio de regla en 00 y un archivo de `keyboard/navigation/rules/`. Con
+- [ ] T137 [carlos] Las reglas de navegación con el teclado (Zócalo 13 · R2.1 a R2.7), de la extensión
+  «Atajos de teclado» (Zócalo 13), iguales para toda la aplicación: Carlos las va pasando a medida que
+  usa la aplicación, hasta llegar al juego que le sirve. Cada una es un cambio de regla en Zócalo 13 y
+  un archivo de `keyboard/navigation/rules/`, que pasa a ser parte de la extensión. Con
   ellas, la navegación pasa a trabajar sobre los roles de accesibilidad (ADR-019) en vez de las
   marcas de hoy (`data-mark`, `data-layer`): cambia qué recorren las flechas, así que va con sus
   reglas.

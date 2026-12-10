@@ -45,7 +45,7 @@ una línea, en el [resumen](summary.md).
 
   «Administrar proveedores» y «Cargar listas» incluyen «Ver costos»: al tildar cualquiera de los dos
   en un rol, se tilda solo (02 · R7.1). Como todo permiso nuevo, se le suman solos al rol
-  Administrador (02 · R7.4).
+  Administrador (Zócalo 02 · R7.4).
 - **R1.3** **Sin ningún permiso se ven** los proveedores con sus datos de contacto (R2.1): a quien
   atiende le sirve el teléfono del proveedor. No se ven costos, descuentos, listas ni productos.
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
@@ -57,7 +57,7 @@ una línea, en el [resumen](summary.md).
   · R6). El archivo de una lista se elige en el dispositivo que lo tiene; el otro ve el avance y el
   resultado.
 - **R1.7** **Cada dato se guarda al cambiarlo,** sin botón «Guardar», con «Deshacer» durante 5
-  segundos, como los ajustes de Administración (06 · R2.1). Un valor que no vale no se guarda y se
+  segundos, como los ajustes de Administración (Zócalo 06 · R2.1). Un valor que no vale no se guarda y se
   dice en el lugar por qué. Lo que cambia costos no lleva «Deshacer»: se confirma antes (R2.6, R3.5,
   R6.5).
 
@@ -223,7 +223,7 @@ una línea, en el [resumen](summary.md).
   el lector se descarta con ella.
 - **R5.8** **Más → Administración → Lectores** muestra los lectores de cada proveedor: de dónde
   salió cada uno (escrito por un programador, automático o generado por IA), desde cuándo existe y
-  qué lista leyó por última vez. Quien tiene «Cambiar los ajustes» (06 · R1.4) puede desactivar uno
+  qué lista leyó por última vez. Quien tiene «Cambiar los ajustes» (Zócalo 06 · R1.4) puede desactivar uno
   que lee mal, y volver a activarlo; uno desactivado no se usa desde la planilla siguiente. También
   elige, en «Otras cosas» del lector, el proveedor de uno que vino con la aplicación y todavía no tiene
   (R5.1).
@@ -305,8 +305,8 @@ una línea, en el [resumen](summary.md).
 ## 9. Quién hizo qué y las anomalías
 
 - **R9.1** **A Quién hizo qué** (Zócalo 05 · R1.1) va, con quién y cuándo: dar de alta, cambiar, dar de baja
-  o reactivar un proveedor, con lo anterior y lo nuevo, salvo los datos de contacto del vendedor
-  (nombre, teléfono, correo), que son datos personales de alguien de afuera: de esos queda qué dato
+  o reactivar un proveedor, con lo anterior y lo nuevo, salvo sus datos personales (la lista de
+  13 · R12.3: su CUIT, su razón social, su nota y el contacto de su vendedor): de esos queda qué dato
   cambió, sin sus valores; cambiar cómo cobra, con cuántos costos
   cambiaron; subir, aplicar o descartar una lista, con sus números; y de cada producto que una lista
   crea, cambia o da de baja, su costo anterior y el nuevo, para poder leer después la historia de su
@@ -386,7 +386,7 @@ una línea, en el [resumen](summary.md).
   sola.
 - **R10.14** **Un permiso nuevo, «Chatear con la IA»,** en el grupo «Catálogo»: deja contestarle a la
   IA y escribirle. Hace falta además «Cargar listas». Como todo permiso nuevo, se le suma solo al rol
-  Administrador (02 · R7.4). El servidor rechaza un mensaje de quien no tiene los dos (R1.4).
+  Administrador (Zócalo 02 · R7.4). El servidor rechaza un mensaje de quien no tiene los dos (R1.4).
 - **R10.15** **Descartar la lista, o subir otra del mismo proveedor** (R4.8), cierra la pregunta
   abierta y corta lo que la IA estuviera haciendo.
 - **R10.16** **Con «Lectores de listas» apagado en Administración,** o con toda la IA apagada
@@ -560,10 +560,13 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/
 - **R17.4** **Sin «Otros formatos y ofertas»:** se suben solo planillas Excel o CSV: un PDF no se acepta y dice que no es una planilla; los proveedores no tienen ofertas.
 - **R17.5** **Sin «Productos en dólares»:** la moneda del proveedor no se elige: todas las listas son en pesos.
 - **R17.6** **Sin «Productos propios y combos»:** no está la lista propia.
-- **R17.7** **Desinstalar «Productos en dólares»:** no deja mientras algún proveedor tenga su lista en dólares, y «Otros formatos y ofertas», mientras haya una oferta vigente (18 · R4.3).
+- **R17.7** **Desinstalar «Productos en dólares»:** no deja mientras algún proveedor tenga su lista en dólares, y «Otros formatos y ofertas», mientras haya una oferta vigente (18 · R4.3). **«Productos propios y combos»** no deja mientras haya un producto propio, un servicio o un combo activo, o un presupuesto, un pedido de cliente o una venta abiertos que tengan alguno: dice cuántos hay de cada cosa y dónde, para darlos de baja o terminarlos antes (18 · R4.3; Zócalo 07 · R4.3).
 - **R17.8** **Desinstalar «Lectores generados por IA»:** los lectores que ya escribió la IA siguen
   leyendo las planillas de sus proveedores, como cualquier lector; solo deja de verse lo conversado con
   la IA y no se pueden escribir lectores nuevos. Vuelve todo al instalarla de nuevo.
+- **R17.9** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse. Con ella, las
+  teclas de cada pantalla son sus atajos de arranque ([pantallas](screens.md)), que cada persona
+  puede cambiar.
 
 ## Escenarios
 
@@ -1073,4 +1076,12 @@ catálogo.
 - **E185** **Dado** «Productos en dólares» sin instalar, **cuando** se mira cómo cobra un proveedor, **entonces** no hay moneda para elegir.
 - **E186** **Dado** un proveedor con su lista en dólares, **cuando** se quiere desinstalar «Productos en dólares», **entonces** no deja y dice qué proveedor la tiene.
 - **E188** **Dado** un proveedor con un lector escrito por la IA, **cuando** se desinstala «Lectores generados por IA» y se sube una lista de ese proveedor, **entonces** el lector la lee igual y no se ve lo conversado con la IA.
+- **E189** **Dado** un combo activo, **cuando** se quiere desinstalar «Productos propios y combos»,
+  **entonces** no deja y dice que hay un combo activo y dónde está.
+- **E190** **Dado** ningún producto propio, servicio ni combo activo y un presupuesto abierto con un
+  servicio, **cuando** se quiere desinstalar «Productos propios y combos», **entonces** no deja y dice
+  que hay que terminar o borrar ese presupuesto antes.
+- **E191** **Dado** los productos propios, los servicios y los combos dados de baja y nada abierto que
+  los tenga, **cuando** se desinstala «Productos propios y combos», **entonces** se desinstala y sus
+  datos se conservan (Zócalo 07 · R4.5).
 - **E187** **Dado** «Lectores generados por IA» y «IA» sin instalar, **cuando** se instala «Lectores generados por IA», **entonces** ofrece instalar también «IA» y se instalan las dos juntas.

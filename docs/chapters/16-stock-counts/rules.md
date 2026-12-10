@@ -37,7 +37,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 
   **Cerrar un conteo** pide «Ajustar stock» (09 · R1.3), porque cambia el stock. **Ponerle el
   sector a un producto que no tiene, al recibirlo,** alcanza con «Recibir mercadería» (R3.3). Como
-  todo permiso nuevo, «Contar stock» se le suma solo al rol Administrador (02 · R7.4).
+  todo permiso nuevo, «Contar stock» se le suma solo al rol Administrador (Zócalo 02 · R7.4).
 - **R1.3** **Conteos la ve quien tiene «Contar stock» o «Ajustar stock».** El sector de cada
   producto lo ve cualquiera con sesión, en la ficha y al vender (09 · R3.5).
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
@@ -46,7 +46,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   (Zócalo 03 · R6): el sector abierto, lo contado y «Revisar». La computadora escanea con el celular
   (Zócalo 03 · R9.5).
 - **R1.6** **Los cambios de un sector se guardan al hacerlos,** sin botón «Guardar», con «Deshacer»
-  durante 5 segundos (como 06 · R2.1). Lo contado se guarda renglón por renglón, al confirmarlo.
+  durante 5 segundos (como Zócalo 06 · R2.1). Lo contado se guarda renglón por renglón, al confirmarlo.
   Cerrar un conteo se confirma antes, porque no se deshace (R6.5).
 
 ## 2. Los sectores
@@ -54,7 +54,8 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **R2.1** **Un sector es un lugar del local con un nombre libre** («Pasillo 2 · Estante 4»,
   «Depósito del fondo»). El nombre es obligatorio y único, sin distinguir acentos ni mayúsculas.
 - **R2.2** **Están en una sola lista, que se ordena a mano** como se recorre el local. Un sector
-  nuevo va al final. En la computadora, un sector se cambia de lugar arrastrándolo o con Alt + ↑ ↓;
+  nuevo va al final. En la computadora, un sector se cambia de lugar arrastrándolo (con «Atajos de teclado»,
+  también con Alt + ↑ ↓, Zócalo 13);
   en el celular no se arrastra: cada sector tiene «Más adelante» y «Más atrás», que lo mueven un
   lugar.
 - **R2.3** **De cada sector se ve:** cuántos productos tiene, cuándo se cerró su último conteo y
@@ -157,7 +158,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **R6.1** **«Revisar y cerrar»** se abre desde el conteo, con «Ajustar stock». Es el único lugar
   donde se ve lo contado contra lo esperado. En el celular es un botón siempre a la vista; mientras
   quedan productos del sector sin contar, es uno más, y con todo contado pasa a ser la acción
-  principal de la pantalla (00 · R1.12). Se puede abrir igual en los dos casos, con las mismas
+  principal de la pantalla (Zócalo 00 · R1.12). Se puede abrir igual en los dos casos, con las mismas
   reglas.
 - **R6.2** **Las diferencias:** de cada producto contado, lo contado, lo esperado (R5.3) y la
   diferencia, con las diferencias primero, de la más grande a la más chica; los que coinciden,
@@ -277,6 +278,9 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 
 - **R10.1** **Este capítulo es la extensión «Conteos»:** entera, con los sectores. Sin ella no está la pestaña Conteos, ni el sector en la ficha y al vender, y el stock se corrige a mano (09 · R11.2).
 - **R10.2** **Desinstalarla:** no deja mientras haya un conteo abierto (18 · R4.3).
+- **R10.3** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse, y el lector por USB
+  sigue andando en el buscador (07 · R7.6). Con ella, las teclas de cada pantalla son sus atajos de
+  arranque ([pantallas](screens.md)).
 
 ## Escenarios
 

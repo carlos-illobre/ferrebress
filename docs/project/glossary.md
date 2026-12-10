@@ -99,8 +99,8 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Punto de venta | El número con el que el negocio factura en ARCA | `pointOfSale` |
 | Padrón | El registro de ARCA del que se traen los datos de un CUIT | `taxRegistry` |
 | No llevó / lo que no se vendió | Lo que un cliente pidió y no se vendió (no estaba en ninguna lista, no había, el precio), con el motivo | `lostSale` |
-| Ventas del día | Las ventas del día del local | `todaySales` |
-| Día del local | El día calendario en la hora del local | `businessDay` |
+| Ventas del día | Las ventas del día del negocio | `todaySales` |
+| Día del negocio | El día calendario en la hora del negocio | `businessDay` |
 
 ## Clientes
 
@@ -203,13 +203,13 @@ están en el [glosario de Zócalo](https://github.com/carlos-illobre/zocalo/blob
 
 | Castellano | Qué es | En el código |
 |---|---|---|
-| Parte del menú | Vender, Catálogo, Depósito, Negocio o Más | `part` (`sell`, `catalog`, `warehouse`, `business`, `more`) |
+| Parte del menú | Vender, Caja, Catálogo, Depósito, Negocio o Más | `part` (`sell`, `cashRegister`, `catalog`, `warehouse`, `business`, `more`) |
 | Instalación (de Ferrebress) | El servidor de una ferretería: una por ferretería | `installation` |
 | Superadministrador | Tiene además los permisos que suma Ferrebress: cargar el certificado de ARCA | `superAdministrator` |
 | Vendedor | El rol fijo de quien atiende: vende (también en cuenta corriente), ve las ventas del día, registra devoluciones, cobra cuentas corrientes, mueve el dinero de la caja y la cierra; no anula ventas | `seller` |
 | Redondeo | Llevar el precio calculado para arriba, al múltiplo siguiente del paso | `rounding` |
 | Paso del redondeo | El múltiplo al que se redondea: $ 1.000, $ 500… o sin redondeo | `roundingStep` |
-| Margen rápido | Uno de los cinco atajos para elegir el margen de un producto | `quickMargin` |
+| Margen rápido | Uno de los cinco márgenes que se eligen de un toque para un producto | `quickMargin` |
 | Usos de la IA de Ferrebress | Los lectores, el chat con la IA, los comprobantes de compra, los duplicados y buscar con una foto | `aiUse` |
 | Catálogo de Ferrebress | El catálogo de extensiones de Ferrebress, con las de Zócalo y las suyas, firmadas por Ferrebress | `extensionCatalog` |
 | Para toda la ferretería | Lo que Zócalo llama «Para todo el negocio» | `storeWide`, hasta que el código se mude a Zócalo (`businessWide`) |

@@ -5,7 +5,7 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo, entero; sin «Conteos», el stock se corrige a mano y no hay sectores (R11).
+**Entrega:** Núcleo, entero; sin «Conteos», el stock se corrige a mano y no hay sectores; sin «Atajos de teclado» (Zócalo 13), todo se hace con el mouse (R11).
 
 ## Lo decidido hasta ahora
 
@@ -51,7 +51,7 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
 - **El motivo** se elige de una lista: «Conté y hay otra cantidad» (solo en «Hay N»), «Rotura», «Robo
   o pérdida», «Uso del local», «Regalo», «Fallado» y «Devolución al proveedor» (los dos, solo en
   «Sacar N») y «Otro». La nota es opcional, y obligatoria solo con «Otro».
-- **Ajusta quien tiene «Ajustar stock»;** al instalar, el Administrador (02 · R7.4).
+- **Ajusta quien tiene «Ajustar stock»;** al instalar, el Administrador (Zócalo 02 · R7.4).
 - **Un ajuste grande** (más del porcentaje y de la cantidad que fija Administración, 06; de arranque,
   más del 50 % y más de 10 unidades, las dos a la vez) se guarda igual y además va a las anomalías.
 - **«Hay N» no cuenta como conteo** para «Para contar» (16).

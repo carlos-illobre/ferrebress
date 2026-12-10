@@ -49,7 +49,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
   «Ajustar la caja» incluye «Ver los cierres de caja»: al tildarlo en un rol, el otro se tilda solo
   (02 · R7.1), porque para corregir un cierre hay que ver su diferencia. Como todo permiso nuevo,
-  se le suman solos al rol Administrador (02 · R7.4).
+  se le suman solos al rol Administrador (Zócalo 02 · R7.4).
 - **R1.3** **Caja aparece solo para quien puede hacer algo en ella,** como cada pestaña de Negocio
   (R9.3, Zócalo 02 · R7.7): quien tiene «Mover dinero de la caja», «Ver los cierres de caja» (que viene con
   «Ajustar la caja») o «Cerrar la caja». Vale igual para la parte Caja del menú en la computadora y
@@ -217,6 +217,11 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   que estaba abierta a su hora, el cierre conserva sus números, queda con la misma marca, los
   muestra aparte con cómo queda la diferencia con ellos, y esa diferencia va a las anomalías
   (R17.2). No entran en la caja abierta.
+- **R7.9** **Lo hecho sin conexión que se rechaza** (15 · R11.5) queda sin efecto en los números, pero
+  el dinero igual entró o salió del cajón, así que queda como diferencia de caja: una venta o un
+  cobro de cuenta corriente rechazados (10; 13 · R11.6), y un retiro, un gasto o un ingreso
+  rechazados, que no cuentan en lo esperado. Un cierre de caja rechazado no cuenta como cierre, y lo
+  que se sacó del cajón al cerrarlo queda igual como diferencia de caja.
 - **R7.8** **Un pago en efectivo a un proveedor que se anula** (11) deja de contar en lo esperado
   si su caja sigue abierta. Si esa caja ya se cerró, el cierre no cambia: la anulación deja un
   «Ajuste de caja» en la caja abierta, que suma ese efectivo, con la referencia al pago. Lo hace
@@ -265,7 +270,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
   «Ver la ganancia» incluye «Ver cómo va el negocio», «Ver costos» (08 · R1.2) y «Ver la deuda con
   proveedores» (11 · R1.2): al tildarlo en un rol, los otros tres se tildan solos (02 · R7.1). Como
-  todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4).
+  todo permiso nuevo, se le suman solos al rol Administrador (Zócalo 02 · R7.4).
 - **R9.3** **Cada pestaña aparece solo para quien puede ver algo de ella** (Zócalo 02 · R7.7): Resumen y
   Ventas, con «Ver cómo va el negocio»; Inventario, con ese permiso, mostrando solo lo que no rota,
   o con «Ver la ganancia», entero; Compras, con «Ver la deuda con proveedores» (R9.10); «Para el
@@ -480,6 +485,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R18.2** **«Cómo va el negocio», en el núcleo:** Negocio → Resumen y Gastos, además de Clientes (13) y Proveedores (11). **Resumen:** el período (hoy, esta semana, este mes o este año, sin rango); de las ventas, el total, la cantidad, el promedio por venta y el reparto por medio de pago; con «Ver la ganancia», la ganancia bruta, los gastos y el resultado (R12); cada número comparado con el período anterior (R10), sin el año pasado; y un toque para ir a lo que deben los clientes (13) y, con «Ver la deuda con proveedores», a la deuda con proveedores (11). Se calcula al abrir y con «Actualizar», y cada número abre de dónde sale (R9). **Gastos:** cargar los que no salen de la caja y ver los cargados (R14), sin «todos los meses». Los permisos son los de R9.2.
 - **R18.3** **La extensión «Cómo va el negocio completo»:** las pestañas Ventas, Compras, Inventario, Para el contador y Lo que no se vendió (R11, R13, R15, R16; 10 · R19.4); el rango de fechas y la comparación con el mismo período del año pasado (R10); el gráfico y el resumen en palabras (R9, R10); los gastos «todos los meses» (R14); y bajar las planillas (R9.8).
 - **R18.4** **Al desinstalarla:** los gastos «todos los meses» dejan de proponerse y vuelven a proponerse al instalarla de nuevo (Zócalo 07 · R4.5).
+- **R18.5** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse, también pasar de un paso
+  al otro del cierre de caja. Con ella, las teclas de cada pantalla son sus atajos de arranque
+  ([pantallas](screens.md)).
 
 ## Escenarios
 
@@ -602,6 +610,12 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   caja, **entonces** se tipea lo contado y lo que queda, no se ven lo esperado ni la diferencia, y el
   cierre queda «Sin mandar»; al volver la conexión llega, el servidor calcula la diferencia y quien
   cerró ve el resumen.
+- **E158** **Dado** un retiro de $ 5.000 anotado sin conexión que va a «Hecho sin conexión»,
+  **cuando** se lo rechaza, **entonces** no cuenta en lo esperado y los $ 5.000 quedan como
+  diferencia de caja.
+- **E159** **Dado** un cierre de caja hecho sin conexión que va a «Hecho sin conexión», **cuando** se
+  lo rechaza, **entonces** no cuenta como cierre, y lo que se sacó del cajón al cerrarlo queda como
+  diferencia de caja.
 - **E128** **Dado** un cierre hecho sin conexión que todavía no llegó, **cuando** al día siguiente se
   abre la caja en otro dispositivo, **entonces** no dice «La caja no se cerró».
 - **E129** **Dado** un cierre hecho sin conexión, **cuando** llega después de que otra persona cerró
@@ -656,7 +670,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   **entonces** no se guarda.
 - **E142** **Dado** quien tiene «Ajustar la caja», **cuando** toca «Ajuste de caja» en la caja
   abierta o en un cierre, **entonces** se abre una hoja encima, sin salir de la pantalla; desde el
-  cierre, ese cierre ya está elegido, y al cerrar la hoja con Esc la pantalla queda como estaba.
+  cierre, ese cierre ya está elegido, y al cerrar la hoja (con la ×, o con Esc si está «Atajos de
+  teclado») la pantalla queda como estaba.
 - **E56** **Dado** una persona con «Mover dinero de la caja» y «Ver los cierres de caja», y sin
   «Ajustar la caja», **cuando** quiere anotar un ajuste de caja, **entonces** no ve la acción; por fuera de la
   pantalla, el servidor lo rechaza.

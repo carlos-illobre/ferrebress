@@ -8,7 +8,7 @@ Reglas completas en [rules.md](rules.md); sus pantallas, por su funcionalidad, e
 **Estado:** etapa a, reglas, pantallas y diseño técnico aprobados; se está programando; etapas b y c,
 reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo: la etapa a. Extensiones: «Lectores generados por IA» (con «IA»), «Otros formatos y ofertas», «Productos propios y combos» (la lista propia) y «Productos en dólares» (R17).
+**Entrega:** Núcleo: la etapa a. Extensiones: «Lectores generados por IA» (con «IA»), «Otros formatos y ofertas», «Productos propios y combos» (la lista propia) y «Productos en dólares» (R17). No se desinstalan con algo suyo en curso: un proveedor en dólares, una oferta vigente, o productos propios, servicios o combos activos o algo abierto que los tenga (R17.7). Sin «Atajos de teclado» (Zócalo 13), todo se hace con el mouse.
 
 ## Cada regla en una línea (etapa a)
 
@@ -46,7 +46,8 @@ reglas y pantallas aprobadas (etapa 1).
 - **Los productos de un proveedor:** una lista simple con código, descripción, marca y costo, hasta
   que exista el catálogo (R8).
 - **El registro:** cada cambio a Quién hizo qué, con el costo anterior y el nuevo de cada producto, y
-  de los datos de contacto del vendedor solo qué cambió; las listas que no se pudieron leer y las
+  de los datos personales del proveedor (su CUIT, su razón social, su nota y el contacto del
+  vendedor) solo qué cambió; las listas que no se pudieron leer y las
   filas salteadas, a las anomalías, con el detalle de las filas solo para quien ve costos (R9).
 - **Afuera:** alta y baja de productos a mano, listas escritas en la aplicación, listas que llegan
   solas, el aviso para remarcar, los bultos, el precio sugerido, marcar las columnas a mano, los PDF

@@ -41,7 +41,7 @@ renglón por renglón y se confirma.
   «Registrar pagos a proveedores» incluye «Ver la deuda con proveedores»: al tildarlo en un rol, se
   tilda solo (02 · R7.1). También lo incluye «Ver la ganancia» (14 · R9.2). «Ver la deuda con
   proveedores» es el permiso para ver la deuda, los vencimientos y la planilla en todos lados,
-  también en «Cómo va el negocio». Como todo permiso nuevo, se le suman solos al rol Administrador (02 ·
+  también en «Cómo va el negocio». Como todo permiso nuevo, se le suman solos al rol Administrador (Zócalo 02 ·
   R7.4).
 - **R1.3** **Qué ve cada uno:**
   - «Para comprar» y «Pedidos a proveedores», quien tiene «Encargar compras». Quien tiene solo «Recibir
@@ -66,7 +66,7 @@ renglón por renglón y se confirma.
   (Zócalo 03 · R6). La foto se saca con el celular, o en la computadora se sube como archivo (R7.3), y el
   WhatsApp se abre en el dispositivo donde se tocó el botón.
 - **R1.7** **Un pedido en borrador y los datos de un proveedor se guardan al cambiarlos,** sin botón
-  «Guardar», con «Deshacer» durante 5 segundos (06 · R2.1). Lo que mueve el stock o la deuda (recibir,
+  «Guardar», con «Deshacer» durante 5 segundos (Zócalo 06 · R2.1). Lo que mueve el stock o la deuda (recibir,
   corregir, anular, pagar) se confirma con un botón que dice lo que va a pasar. Un pago y una nota de
   crédito llevan además «Deshacer» (R8.11).
 
@@ -283,8 +283,9 @@ renglón por renglón y se confirma.
   leídos.
 - **R7.3** **Qué se acepta:** una o varias fotos del mismo comprobante, sacadas con la cámara o
   elegidas de la galería, o el PDF que manda el proveedor. En la computadora, la foto se le pide al
-  celular vinculado (Zócalo 03 · R10), una por pedido, o se sube como archivo, sin hacer falta tener el
-  celular vinculado. Cuántas fotos por comprobante y el tamaño máximo del PDF los fija un
+  celular vinculado (Zócalo 03 · R10), una por pedido, de 2.000 píxeles de lado más largo (03 ·
+  R10.3; a confirmar en el diseño técnico con remitos reales), o se sube como archivo, sin hacer falta
+  tener el celular vinculado. Cuántas fotos por comprobante y el tamaño máximo del PDF los fija un
   Administrador (06 · R18.1; de arranque, 10 fotos y 10 MB).
 - **R7.4** **Lo leído se une al catálogo:** el proveedor, por su CUIT si lo tiene cargado en su
   ficha (08 · R2.1) y, si no, por su nombre; si no lo tenía, el CUIT leído queda en su ficha al
@@ -410,6 +411,9 @@ renglón por renglón y se confirma.
 - **R11.3** **El stock, la comparación con la lista (R2.3), el número repetido (R6.2) y lo apartado
   para clientes** los resuelve el servidor cuando llega. Lo que el servidor rechaza (un comprobante
   que ya estaba, un proveedor dado de baja) va a las anomalías como «Hecho sin conexión» (15).
+- **R11.5** **Una recepción hecha sin conexión que se rechaza** (15 · R11.5) no suma stock: la
+  mercadería igual llegó al local, así que el stock se corrige con un «Hay N» (09) o con un conteo
+  (16). No cambia la deuda con el proveedor ni el costo de ningún producto.
 - **R11.4** **Necesitan conexión** la foto, «Para comprar», los pedidos, recibir contra un pedido,
   dar de alta un proveedor, unir una factura a sus remitos, corregir, anular, los pagos, las notas de
   crédito, sus anulaciones y la deuda (R1.5).
@@ -451,6 +455,8 @@ renglón por renglón y se confirma.
 - **R13.1** **Este capítulo es del núcleo:** entero, salvo lo hecho sin conexión (R11), que es de la extensión «Sin conexión» (15), y la foto leída con IA (R7), que es uno de los usos de la extensión «IA».
 - **R13.2** **Sin «IA»:** el comprobante se carga a mano y no se ofrece sacarle una foto.
 - **R13.3** **Sin «Sin conexión»:** recibir mercadería necesita conexión: sin ella se ve gris con «Sin conexión», y lo cargado sigue en la pantalla sin guardarse en el dispositivo.
+- **R13.4** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse. Con ella, las teclas de
+  cada pantalla son sus atajos de arranque ([pantallas](screens.md)).
 
 ## Escenarios
 
@@ -930,6 +936,9 @@ renglón por renglón y se confirma.
 - **E139** **Dado** una recepción hecha sin conexión con un renglón a un precio que pasa el
   porcentaje para revisar, **cuando** llega, **entonces** se aplica y hay una anomalía «Precio
   distinto al de la lista».
+- **E196** **Dado** E138, **cuando** quien tiene «Revisar las anomalías» la rechaza, **entonces** el
+  stock de los productos no suma, la deuda con el proveedor no cambia y la recepción se ve como
+  rechazada; el stock se corrige después con un «Hay N» o con un conteo.
 - **E140** **Dado** un dispositivo sin «Trabajar sin conexión» y sin conexión, **cuando** se abre
   «Recibir», **entonces** se ve gris y no deja recibir.
 

@@ -239,7 +239,7 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
 - **E302** **Dado** un pedido con una seña de $ 10.000 ya facturada, **cuando** se lo cancela,
   **entonces** se emite la nota de crédito de esa factura y los $ 10.000 quedan como saldo a favor
   del cliente.
-- **E317** **Dado** una anomalía «Factura sin emitir» porque ARCA ya no acepta la fecha de la venta,
+- **E348** **Dado** una anomalía «Factura sin emitir» porque ARCA ya no acepta la fecha de la venta,
   y quien puede anular esa venta, **cuando** toca «Emitir con la fecha de hoy», **entonces** la
   factura se emite con la fecha del día, la venta conserva su fecha, la anomalía se cierra sola y
   queda en Quién hizo qué.

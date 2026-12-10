@@ -105,7 +105,7 @@ es la del capítulo.
 - **R14.8** **Si dos personas corrigen la misma venta a la vez,** la segunda no pisa a la primera:
   ve cómo quedó y decide de nuevo. **Sin conexión** se corrige una venta que el dispositivo tiene
   (R8.1); si dos dispositivos corrigen la misma sin conexión, se aplica la primera, por su hora
-  (R8.11), y la segunda va a «Hecho sin conexión» mostrando los dos lados (15 · R8.3). Las dos
+  (R8.11), y la segunda va a «Hecho sin conexión» mostrando los dos lados (Zócalo 08 · R8.3). Las dos
   quedan en Quién hizo qué.
 
 ## 15. Cambios y devoluciones

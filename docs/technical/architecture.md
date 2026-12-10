@@ -190,7 +190,7 @@ miden el contraste de cada paleta en los dos modos. Un halo o una sombra que sal
 escribe con `color-mix()` sobre su variable, así sigue a cualquier paleta. El sol y la luna pasa de un
 modo al otro, y en la computadora también Alt O, desde cualquier pantalla y desde la entrada: es un
 atajo del contexto `app` del mapa de teclas (ADR-019), que ninguna pantalla puede usar para otra cosa
-(Zócalo 00 · R2.8, R11.2). Volver a seguir al sistema es borrar la elección, y lo hace solo «Volver a como
+(Zócalo 13 · R3.1; Zócalo 00 · R11.2). Volver a seguir al sistema es borrar la elección, y lo hace solo «Volver a como
 viene» de Configuración (Zócalo 04 · R1.11, Zócalo 00 · R11.7). Lo impreso sale siempre en claro y con colores neutros:
 con `@media print` valen los valores neutros de la impresión, esté como esté la marca del modo y la
 de la paleta (Zócalo 00 · R11.8). Lo que cualquier vista

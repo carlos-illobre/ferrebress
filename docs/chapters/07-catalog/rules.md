@@ -5,7 +5,7 @@ listas de precios** (capítulo 08): el catálogo no da de alta ni de baja nada; 
 no trae (la unidad, el IVA si se cambia a mano y el margen) y calcula el precio.
 
 Se construye en tres etapas (roadmap): **a. Catálogo base**, en dos partes, **a1. el servidor y
-buscar** (este documento) y **a2. las pantallas** (la lista, la ficha y el teclado, en
+buscar** (este documento) y **a2. las pantallas** (la lista y la ficha, con sus atajos de arranque, en
 `screens.md`); **b. Código y foto**, en dos partes, **b1. el código de barras** (sección 7) y **b2. la
 foto**, a su vez en dos: **b2a. la foto desde el mismo dispositivo** (sección 8) y **b2b. que la
 computadora se la pida al celular** (con las fotos de 03); y **c. Duplicados e historia** (secciones
@@ -38,7 +38,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R1.3** **El IVA:** 21 %, 10,5 % o 27 %, el que dice la lista o el de arranque del proveedor
   (08 · R3.6). No hay productos exentos. Cambiado a mano, ninguna lista lo vuelve a tocar (08 · R7.3).
 - **R1.4** **Cambiar la unidad o el IVA** pide «Cambiar los datos de un producto». Se guarda al
-  cambiarlo, sin botón «Guardar», con «Deshacer» durante 5 segundos (como 06 · R2.1). «Deshacer» lo
+  cambiarlo, sin botón «Guardar», con «Deshacer» durante 5 segundos (como Zócalo 06 · R2.1). «Deshacer» lo
   deja como estaba: un IVA que ponía la lista vuelve a ser de la lista, que lo sigue poniendo. Hay un
   solo aviso a la vez en toda la aplicación: un cambio nuevo, de este dato o de otro, reemplaza el
   «Deshacer» anterior aunque no hayan pasado los 5 segundos. Vale también para el margen (R2.7).
@@ -72,7 +72,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R2.6** **«Así se calcula»** muestra la cuenta del precio, paso a paso: el costo con su propia
   cuenta (08 · R3.4), el margen, el IVA y el redondeo. Arranca plegado en la computadora y en el
   celular, con el precio final siempre a la vista: desplegado, en el celular ocupa media ficha y
-  deja el stock fuera de la vista. Se despliega y se vuelve a plegar con un toque o una tecla.
+  deja el stock fuera de la vista. Se despliega y se vuelve a plegar con un toque; con «Atajos de teclado» (Zócalo 13), también con
+  una tecla.
 - **R2.7** **Cambiar el margen** pide «Cambiar márgenes», que incluye «Ver costos» (08 · R1.2): quien
   elige un margen ve el costo sobre el que lo pone. Se guarda al cambiarlo, con «Deshacer» durante 5
   segundos, y el precio nuevo se ve en menos de 100 ms. Mientras uno se guarda, no se elige otro: así
@@ -111,7 +112,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   deja también elegir el proveedor en uso, R10.4)
   y «Cambiar los datos de un producto» (la unidad, el IVA, el código de barras, la foto, el mínimo y
   «Viene de a N», R9.5; y armar combos, 10). Como todo permiso nuevo, se le suman solos al rol
-  Administrador (02 · R7.4).
+  Administrador (Zócalo 02 · R7.4).
 
 ## 5. Quién hizo qué
 
@@ -152,7 +153,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   - si ninguno activo pero sí uno dado de baja, dice «Lo tiene <descripción>, dado de baja», con un
     acceso a su ficha, en vez de ofrecer cargarlo.
 - **R7.6** **Enter en la búsqueda,** con un código escrito entero que tiene un solo producto, abre su
-  ficha. Así anda también un lector por USB, que escribe el código y aprieta Enter.
+  ficha. Así anda también un lector por USB, que escribe el código y aprieta Enter: la búsqueda es un
+  formulario que se manda con Enter, como cualquiera del navegador, y anda sin «Atajos de teclado»
+  (Zócalo 03 · R9.9).
 - **R7.7** **Sin conexión,** lo leído queda escrito en la búsqueda, en gris como todo (R6.2), y se
   busca solo cuando vuelve. Cargar un código no se puede (R6.2).
 
@@ -187,7 +190,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   píxeles, recortada al centro, para la lista. De lo que trae el archivo se guarda solo la imagen: ni
   el lugar donde se sacó, ni el modelo del celular, ni la fecha.
 - **R8.6** **Dónde se ve,** con solo la sesión (R4.1): la miniatura en cada renglón de la lista y la
-  foto en la ficha; tocarla la abre a pantalla completa, y Esc o «atrás» la cierra. Sin foto, la ficha
+  foto en la ficha; tocarla la abre a pantalla completa, y la × o «atrás» la cierra (con «Atajos de teclado», también
+  Esc). Sin foto, la ficha
   dice «Sin foto» y el renglón deja su lugar vacío, así los renglones quedan alineados.
 - **R8.7** **El filtro «Sin foto»** se combina con todos: con la marca, con «Sin precio» y con
   «Dados de baja». Arriba se suma cuántos están sin foto: «30 productos · 4 sin precio · 12 sin
@@ -205,10 +209,11 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   Mientras la aplicación está abierta, una imagen ya vista no se vuelve a bajar; no se guardan en el
   dispositivo.
 - **R8.10** **Un producto dado de baja** se puede fotografiar igual (R1.6).
-- **R8.11** **Con el teclado (computadora):** «Foto», en «Otras cosas» de la ficha (Zócalo 00 · R2.14), lleva a la
-  foto, Enter elige un archivo, y con un producto elegido Ctrl + V pega como su foto una imagen
-  copiada (un texto copiado se pega como siempre, donde está el cursor). «Sacar con el celular» está
-  al lado de «Elegir un archivo»: se llega con «Foto» y Tab, sin opción propia.
+- **R8.11** **En la computadora:** «Foto», en «Otras cosas» de la ficha (Zócalo 00 · R2.14), lleva a la
+  foto, con «Elegir un archivo» y, al lado, «Sacar con el celular». Con un producto elegido, pegar
+  (Ctrl + V, lo que hace el navegador al pegar) pone como su foto una imagen copiada; un texto copiado
+  se pega como siempre, donde está el cursor. Con «Atajos de teclado» (Zócalo 13), Enter sobre la
+  foto elige un archivo, y Tab lleva a «Sacar con el celular».
 - **R8.12** **«Sacar con el celular»** (b2b), en la ficha de la computadora, le pide la foto al celular
   vinculado, con el servicio de Zócalo 03 · R10. Lo ve quien tiene «Cambiar los datos de un producto», y está
   apagado sin conexión con el servidor (R8.9: aunque el celular y la computadora se hablen por el
@@ -333,7 +338,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R11.5** **Cuándo se buscan:**
   - **al aplicar una lista** (08 · R6), solo con sus productos nuevos, cada uno contra todo el
     catálogo. Se hace después de aplicar, sin demorarlo;
-  - **a pedido,** con «Buscar duplicados», en todo el catálogo, con el avance a la vista (00 ·
+  - **a pedido,** con «Buscar duplicados», en todo el catálogo, con el avance a la vista (Zócalo 00 ·
     R7.3) y «Cancelar». Hay una sola búsqueda a la vez: si otra persona ya la pidió, se ve su
     avance.
 - **R11.6** **Nada se une solo:** una sugerencia, también la de «Mismo código de barras», espera a
@@ -347,7 +352,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R11.8** **El orden y el filtro:** primero las más seguras («Mismo código de barras», «Misma
   descripción», «Claude: es el mismo», «Claude: puede ser»). Se filtra por motivo con un
   desplegable que dice la cantidad de cada motivo.
-- **R11.11** **La acción principal depende de qué tan segura es la sugerencia** (00 · R1.12). En las
+- **R11.11** **La acción principal depende de qué tan segura es la sugerencia** (Zócalo 00 · R1.12). En las
   seguras («Mismo código de barras», «Misma descripción» y «Claude: es el mismo»), **«Es el mismo» es
   el botón principal**. Las dudosas, «Claude: puede ser», van al final de la cola, también detrás de
   las que se dejaron para «Después», y en ellas **«Después» es el botón principal**, el destacado:
@@ -472,7 +477,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R16.1** **Un permiso nuevo, «Unir productos»,** en el grupo «Catálogo»: deja ver Duplicados,
   pedir «Buscar duplicados», contestar una sugerencia, unir y separar. Incluye «Ver costos» (08 ·
   R1.2): al tildarlo, se tilda solo (02 · R7.1). Como todo permiso nuevo, se le suma solo al rol
-  Administrador (02 · R7.4). Sin él, «Duplicados» no está en el menú (Zócalo 02 · R7.7).
+  Administrador (Zócalo 02 · R7.4). Sin él, «Duplicados» no está en el menú (Zócalo 02 · R7.7).
 - **R16.2** **El servidor controla cada pedido** (R4.2): sin el permiso lo rechaza sin cambiar nada y
   queda como intento rechazado.
 - **R16.3** **A Quién hizo qué** (Zócalo 05 · R1.1), en el grupo «Catálogo»:
@@ -494,6 +499,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R17.2** **La etapa c es la extensión «Duplicados e historia»:** el proveedor en uso, encontrar duplicados, unir, separar, la historia y buscar con una foto (R10 a R16). Sin ella: no está la pestaña Duplicados, la ficha no tiene la historia ni los proveedores de un producto unido, y la búsqueda no tiene el botón de la foto. Cada producto toma el costo de su proveedor.
 - **R17.3** **Buscar con una foto y las sugerencias de duplicados con IA:** necesitan además la extensión «IA»: sin ella, la búsqueda no tiene el botón de la foto y las sugerencias salen solo de las reglas.
 - **R17.4** **Desinstalar «Duplicados e historia»:** no deja mientras haya productos unidos: primero se separan (18 · R4.3).
+- **R17.5** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse, y la búsqueda sigue
+  andando con un lector por USB (R7.6). Con ella, las teclas de la lista y de la ficha son sus atajos
+  de arranque ([pantallas](screens.md)), que cada persona puede cambiar.
 
 ## Escenarios
 
@@ -596,8 +604,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   se escanea un código que ningún producto tiene, **entonces** dice «Ningún producto tiene el código
   …» con «Cargarlo a un producto»; **y cuando** se busca «martillo» y se elige uno, el código queda
   guardado en él. Sin el permiso, solo lo dice.
-- **E47** **Dado** la computadora con un lector por USB, **cuando** lee el código de un producto (lo
-  escribe en la búsqueda y aprieta Enter), **entonces** se abre su ficha.
+- **E47** **Dado** la computadora con un lector por USB, con o sin «Atajos de teclado», **cuando** lee
+  el código de un producto (lo escribe en la búsqueda y aprieta Enter), **entonces** se abre su ficha.
 - **E48** **Dado** el celular sin conexión, **cuando** escanea en la búsqueda, **entonces** el código
   queda escrito en gris; **y cuando** vuelve la conexión, se busca solo.
 - **E49** **Dado** quien no tiene «Cambiar los datos de un producto», **cuando** le manda al servidor
@@ -654,9 +662,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   producto que muestran, **entonces** la computadora la ve sin hacer nada.
 - **E69** **Dado** un cambio de foto, **cuando** se abre Quién hizo qué, **entonces** dice quién, qué
   producto y si la puso, la cambió o la sacó.
-- **E70** **Dado** la ficha en la computadora, **cuando** se elige «Foto» en su menú «Otras cosas» y se aprieta
-  Enter, **entonces** se abre para elegir un archivo; **y cuando** se toca la foto, se ve a pantalla completa y Esc la
-  cierra.
+- **E70** **Dado** la ficha en la computadora, **cuando** se elige «Foto» en su menú «Otras cosas» y se toca
+  «Elegir un archivo», **entonces** se abre para elegir un archivo; **y cuando** se toca la foto, se ve a pantalla
+  completa y la × la cierra; con «Atajos de teclado», también Esc.
 
 ### Pedírsela al celular (b2b)
 
@@ -684,21 +692,21 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **E30** **Dado** más de 50 productos, **cuando** se llega al final de la lista, **entonces** llegan
   los 50 siguientes solos.
 - **E31** **Dado** el filtro «Sin precio» y quien tiene «Cambiar márgenes», **cuando** le pone margen
-  100 % al primero, **entonces** ese producto se queda en su lugar con su precio nuevo y ↓ lleva al
-  siguiente.
+  100 % al primero, **entonces** ese producto se queda en su lugar con su precio nuevo y se puede
+  elegir el siguiente de un toque (con «Atajos de teclado», ↓).
 - **E32** **Dado** la ficha de un producto con costo $ 1.500 y los márgenes rápidos de arranque,
   **cuando** la mira quien tiene «Cambiar márgenes», **entonces** cada margen rápido dice el precio
   que daría, con el paso de ahora.
 - **E33** **Dado** un producto que la lista del 14/8 dejó de traer, **cuando** se abre su ficha,
   **entonces** dice «Dado de baja desde la lista del 14/8» a quien tiene «Ver costos», y solo «Dado
   de baja» a quien no; y se le puede cambiar el margen.
-- **E34** **Dado** la computadora con el cursor en cualquier lugar de Catálogo → Productos, **cuando**
+- **E34** **Dado** la computadora con «Atajos de teclado» y el cursor en cualquier lugar de Catálogo → Productos, **cuando**
   se aprieta «/», **entonces** el cursor va a la búsqueda; con Esc, la búsqueda se vacía.
 - **E35** **Dado** la computadora, **cuando** se abre Catálogo, **entonces** se ve Productos, la ficha
-  dice «Elegí un producto» y ↓ elige el primero.
+  dice «Elegí un producto»; con «Atajos de teclado», ↓ elige el primero.
 - **E36** **Dado** el filtro «Sin precio», **cuando** se elige «Dados de baja», **entonces** «Sin
   precio» se saca; la marca elegida sigue.
-- **E37** **Dado** la búsqueda con «caño 1/2"», **cuando** se escribe la comilla (Mayús + 2),
+- **E37** **Dado** «Atajos de teclado» y la búsqueda con «caño 1/2"», **cuando** se escribe la comilla (Mayús + 2),
   **entonces** el margen del producto elegido no cambia; con Alt + 2, sí.
 - **E38** **Dado** el filtro «Dados de baja» y 12 productos dados de baja, **cuando** se lo mira,
   **entonces** arriba dice «12 dados de baja».
@@ -946,4 +954,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **E162** **Dado** «Duplicados e historia» sin instalar, **cuando** se abre Catálogo, **entonces** las pestañas son Productos · Listas · Ítems libres.
 - **E163** **Dado** «Duplicados e historia» sin instalar, **cuando** se abre la ficha de un producto, **entonces** no tiene la historia.
 - **E164** **Dado** «Duplicados e historia» instalada y «IA» sin instalar, **cuando** se busca en el celular, **entonces** no hay botón de la foto y se tipea.
+- **E166** **Dado** «Atajos de teclado» sin instalar, **cuando** se abre Catálogo → Productos en la
+  computadora, **entonces** las letras con Alt no hacen nada, ningún renglón muestra la marca de las
+  flechas, y todo se hace con el mouse: elegir un producto, el margen rápido, «Otras cosas» y la foto.
 - **E165** **Dado** dos productos unidos, **cuando** se quiere desinstalar «Duplicados e historia», **entonces** no deja y dice que hay productos unidos para separar.

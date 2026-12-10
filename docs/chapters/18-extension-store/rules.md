@@ -9,10 +9,11 @@ en Zócalo.
 
 ## 1. La tienda y el permiso
 
-- **R1.2** **«Para todo el negocio» se dice «Para toda la ferretería».** «Instalar extensiones» no lo
-  tiene Vendedor (02 · R8.2).
-- **R1.3** **Si el catálogo no contesta,** la tienda dice «La tienda de Ferrebress no contesta; lo
-  instalado sigue andando».
+- **R1.2** **«Instalar extensiones» no lo tiene Vendedor** (02 · R8.2).
+- **R1.5** **Cómo se llama el negocio** (punto «Cómo se llama el negocio»; Zócalo 07 · R1.5): «la
+  ferretería». Así, «Para todo el negocio» se dice «Para toda la ferretería», y si el catálogo no
+  contesta, la tienda dice «La tienda de Ferrebress no contesta; lo instalado sigue andando»
+  (Zócalo 07 · R1.3).
 
 ## 3. Instalar
 
@@ -23,14 +24,15 @@ en Zócalo.
 
 - **R4.3** **Lo que está en curso en Ferrebress** (punto «Lo que está en curso»): un conteo abierto
   (16 · R10.2), productos unidos (07 · R17.4), un proveedor con su lista en dólares o una oferta
-  vigente (08 · R17.7).
+  vigente, y un producto propio, un servicio o un combo activo, o un presupuesto, un pedido de cliente
+  o una venta abiertos que tengan alguno (08 · R17.7).
 
 ## 7. Las extensiones de Ferrebress (punto «Las extensiones de la aplicación»)
 
 - **R7.1** **El catálogo de Ferrebress:** un servicio de Ferrebress en la nube que guarda cada
   extensión, las de Zócalo y las de Ferrebress, como un paquete firmado por Ferrebress.
-- **R7.2** **Las extensiones de Ferrebress,** además de las nueve de Zócalo (Zócalo 07 · R7.2), que
-  suman 16:
+- **R7.2** **Las extensiones de Ferrebress,** además de las diez de Zócalo (Zócalo 07 · R7.2), que
+  suman 17:
 
   | Extensión | Qué agrega | Necesita |
   |---|---|---|
@@ -50,7 +52,7 @@ en Zócalo.
 
 - **E02** **Dado** una persona con solo el rol Vendedor, **cuando** abre Más → Extensiones,
   **entonces** ve la tienda: «Espejo» con «Instalar» y «Conteos» con «Pedírsela al administrador».
-- **E05** **Dado** la tienda, **cuando** se abre, **entonces** están las 16 extensiones de R7.2, cada
+- **E05** **Dado** la tienda, **cuando** se abre, **entonces** están las 17 extensiones de R7.2, cada
   una con su ícono, su nombre, su descripción corta, «Gratis» y si está instalada.
 - **E06** **Dado** la ficha de «Lectores generados por IA», **cuando** se abre, **entonces** dice que
   agrega el lector que escribe la IA y el chat con la IA, que necesita «IA» e internet, y tiene

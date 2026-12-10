@@ -6,14 +6,15 @@ al final.
 
 **Ferrebress se arma sobre Zócalo,** la plataforma genérica ([sus capítulos](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/README.md)):
 el marco, entrar, las personas, el vínculo, la configuración, Quién hizo qué, Administración, la tienda,
-sin conexión, mejoras y errores, la IA, conectar una IA y procesos son de Zócalo. Los capítulos 00 a 03,
+sin conexión, mejoras y errores, la IA, conectar una IA, procesos y los atajos de teclado son de Zócalo. Los capítulos 00 a 03,
 05, 06, 15, 17, 18 y 19 de Ferrebress tienen solo lo que la ferretería pone en el capítulo de Zócalo que
 les corresponde, con sus mismos números de regla, y nombran las reglas de Zócalo como «Zócalo 02 ·
-R7.4». **No hay capítulo 04 de Zócalo ni 12:** todo lo de Configuración del dispositivo (Zócalo 04) y de Mejoras
-y errores (Zócalo 09) es de Zócalo; lo privado de la ferretería que tapa la captura de un aviso está en
-00 · R9.4. Los números de Zócalo que cambian: Mejoras y errores es Zócalo 09; Sin conexión, Zócalo 08;
-Procesos, Zócalo 12; la tienda, Zócalo 07; Conectar una IA, Zócalo 11; y la IA (la clave, los modelos,
-el tope y los interruptores), Zócalo 10.
+R7.4». **No hay capítulo 04 de Zócalo ni 12, ni uno de atajos de teclado:** todo lo de Configuración del
+dispositivo (Zócalo 04), de Mejoras y errores (Zócalo 09) y de Atajos de teclado (Zócalo 13) es de
+Zócalo; lo privado de la ferretería que tapa la captura de un aviso está en 00 · R9.4, y los atajos
+de arranque de Ferrebress, en las pantallas de cada capítulo (00 · R12.2). Los números de Zócalo que cambian: Mejoras y errores es Zócalo 09; Sin conexión, Zócalo 08;
+Procesos, Zócalo 12; la tienda, Zócalo 07; Conectar una IA, Zócalo 11; la IA (la clave, los modelos,
+el tope y los interruptores), Zócalo 10; y Atajos de teclado, Zócalo 13.
 
 Cada uno tiene `summary.md` (se lee primero), `rules.md` (las reglas vigentes, con sus
 escenarios) y `screens.md` (qué se tiene que poder hacer en cada pantalla y qué maqueta de
@@ -25,7 +26,7 @@ todo lo que falte (constitución, paso 1).
 
 | Capítulo | Qué cubre | Estado |
 |---|---|---|
-| 00 · La aplicación ([`00-app`](00-app/summary.md)) | Lo que pone en el marco de Zócalo 00: las partes del menú (con «Pedidos de clientes» en Vender y «Pedidos a proveedores» en Depósito), los formatos, lo privado y los colores de los medios de pago | Reglas aprobadas; sus pantallas se diseñan con el módulo que las necesita |
+| 00 · La aplicación ([`00-app`](00-app/summary.md)) | Lo que pone en el marco de Zócalo 00: las partes del menú (con «Pedidos de clientes» en Vender y «Pedidos a proveedores» en Depósito), los formatos, lo privado, el ojo, la marca y los colores de los medios de pago | Reglas aprobadas; sus pantallas se diseñan con el módulo que las necesita |
 | 01 · Entrar ([`01-sign-in`](01-sign-in/summary.md)) | Los textos de la entrada (Zócalo 01) | Programado; Carlos lo probó y lo aprobó; paso 9: el manual |
 | 02 · Personas ([`02-users`](02-users/summary.md)) | Sus permisos y el rol fijo Vendedor (Zócalo 02) | Etapa a: reglas, pantallas y diseño aprobados; se programa |
 | 03 · Celular y computadora ([`03-device-link`](03-device-link/summary.md)) | Qué pantallas leen códigos de corrido y piden fotos (Zócalo 03) | Etapa a: reglas y pantallas aprobadas; diseño técnico; etapa b: por escribir |
@@ -41,8 +42,8 @@ todo lo que falte (constitución, paso 1).
 | 15 · Sin conexión ([`15-offline`](15-offline/summary.md)) | Qué se hace sin conexión en la ferretería, la copia y lo que revisa el servidor de cada cosa (Zócalo 08) | Etapa a (entrar sin conexión): Carlos la probó y anda, falta el manual; etapa b: reglas y pantallas aprobadas (etapa 1) |
 | 16 · Conteos ([`16-stock-counts`](16-stock-counts/summary.md)) | Contar por sector | Reglas y pantallas aprobadas (etapa 1) |
 | 17 · Procesos ([`17-processes`](17-processes/summary.md)) | Los procesos del sistema que trae Ferrebress (Zócalo 12) | Reglas y pantallas aprobadas (etapa 1) |
-| 18 · Tienda de extensiones ([`18-extension-store`](18-extension-store/summary.md)) | El catálogo de Ferrebress y sus extensiones (Zócalo 07) | Reglas y pantallas por aprobar (etapa 1) |
-| 19 · Conectar una IA ([`19-mcp`](19-mcp/summary.md)) | Qué funciones de la ferretería ve una IA conectada (Zócalo 11) | Reglas y pantallas por aprobar (etapa 1) |
+| 18 · Tienda de extensiones ([`18-extension-store`](18-extension-store/summary.md)) | El catálogo de Ferrebress y sus extensiones (Zócalo 07) | Reglas y maqueta 1.5 aprobadas |
+| 19 · Conectar una IA ([`19-mcp`](19-mcp/summary.md)) | Qué funciones de la ferretería ve una IA conectada (Zócalo 11) | Reglas y maqueta 1.5 aprobadas |
 
 Qué es del núcleo y qué es una extensión, por capítulo: la sección «El núcleo y las extensiones» de
 las reglas de cada uno y la línea «Entrega» de su resumen; la lista de las extensiones de Ferrebress,
@@ -52,35 +53,3 @@ Qué funciona sin internet y qué no, en lo que suma Ferrebress: [what-needs-int
 
 Los requerimientos no funcionales generales (disponibilidad, seguridad, ambientes, performance)
 están en la [constitución](../project/constitution.md) y en [docs/technical](../technical/architecture.md).
-
-## Reglas ya confirmadas de los capítulos que faltan
-
-Carlos ya las confirmó. El analista de negocio de cada capítulo parte de acá y las pasa a su
-`rules.md`.
-
-- **02 · Personas:** se arranca con dos roles: Administrador y Superadministrador, que además
-  cambia la clave de la IA y carga el certificado de ARCA, no se borra y siempre lo tiene alguna
-  persona activa. La pantalla para crear roles, darles
-  permisos y asignarlos a las personas existe desde el principio; cada módulo define solo los
-  permisos que justifica.
-- **06 · Administración:** la pantalla de anomalías, a la que cada módulo le suma las suyas (etapa b;
-  los ajustes de la etapa a ya están en su capítulo). Se abre solo desde Más → Administración →
-  Anomalías: no es una opción de Más. Cada ajuste que es un número tiene su rango y su valor de
-  arranque.
-- **07 · Catálogo:** todo producto viene de la lista de precios de un proveedor; no se dan de alta
-  productos a mano. El proveedor en uso es el más barato según la última lista de cada proveedor,
-  sin contar los costos viejos (los de una lista de más días que los que fija Administración), y se
-  puede cambiar a mano. El precio de venta se guarda junto al producto y
-  se recalcula cuando cambia su costo o su margen. Con el catálogo se suma a Configuración (04) si cada persona ve los
-  importes con decimales (por omisión, no). Unir duplicados es experimental y chico: una
-  sola tabla de equivalencias, que no toca otras tablas.
-- **09 · Stock:** ya pasaron a su [resumen](09-stock/summary.md), que las reemplaza.
-- **10 · Vender:** ya pasaron a su [resumen](10-sales/summary.md), que las reemplaza.
-- **13 · Clientes:** ya pasaron a su [resumen](13-customers/summary.md), que las reemplaza.
-- **15 · Sin conexión:** vale solo para atender clientes y proveedores (ADR-007), en el celular y
-  en la computadora que tienen prendido «Trabajar sin conexión»; entrar sin conexión, solo en el
-  celular, con la huella. Si dos dispositivos corrigen la misma venta sin conexión, se aplica la
-  primera, por su hora, y la segunda va a la anomalía «Hecho sin conexión» con los dos lados a la
-  vista; las dos quedan en Quién hizo qué. Lo que llega de una persona dada de baja queda sin
-  aplicar, en esa misma anomalía, hasta que lo acepta o lo rechaza quien tiene «Revisar las
-  anomalías», nunca quien lo hizo. Lo demás, en su [resumen](15-offline/summary.md).

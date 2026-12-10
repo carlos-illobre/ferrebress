@@ -4,7 +4,8 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo, entero, salvo sin conexión («Sin conexión») (R13).
+**Entrega:** Núcleo, entero, salvo sin conexión («Sin conexión»); sin «Atajos de teclado» (Zócalo 13),
+todo se hace con el mouse (R13).
 
 ## Lo decidido hasta ahora
 
@@ -90,7 +91,7 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 ### Permisos (02)
 
 - **Clientes trae:** «Administrar clientes», «Ver clientes», «Cobrar cuentas corrientes» y «Devolver
-  saldo a favor». Al instalar, todos van al Administrador (02 · R7.4). «Vender en cuenta corriente»
+  saldo a favor». Al instalar, todos van al Administrador (Zócalo 02 · R7.4). «Vender en cuenta corriente»
   y «Vender sobre el límite» son de Vender (10).
 - **Resumen y recordatorio** los manda quien tiene «Cobrar cuentas corrientes» o «Administrar
   clientes».
@@ -107,9 +108,11 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 - **Se anotan** las altas, los cambios de datos, habilitar o quitar la cuenta, el límite, el
   descuento, la «Deuda anterior» y su anulación, los pagos y sus anulaciones, el saldo devuelto, las
   uniones, las bajas, las reactivaciones y los borrados.
-- **Los datos personales no se copian ahí:** de un cambio se guarda qué dato cambió, sin los
-  valores, para que el borrado a pedido sirva. Son el nombre, el teléfono, el DNI o CUIT, la razón
-  social, el domicilio, el correo y la nota; la captura de un aviso (12) los tapa, con el saldo.
+- **Los datos personales, una sola lista** (R12.3): del cliente, el nombre, el teléfono, el DNI o
+  CUIT, la razón social, el domicilio, el correo y la nota; del proveedor, su CUIT, su razón social,
+  su nota y el contacto de su vendedor. Quién hizo qué guarda qué dato cambió, sin los valores; la
+  captura los tapa, con el saldo; la copia sin conexión lleva solo el nombre, el teléfono y el CUIT
+  (excepción, por la factura A); a una IA conectada sale solo el nombre.
 - **Van a las anomalías:** pasarse del límite, la venta sin conexión sobre el límite y el posible
   duplicado.
 
@@ -120,7 +123,7 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
   en saldo a favor; y «Para recordar».
 - **La ficha:** los datos; el saldo con su cuenta; las ventas, los pagos, los presupuestos y los
   pedidos; lo que más compra; y «Cobrar», a la vista, y «Resumen» y «Recordar», en el «…» de la ficha. En
-  la computadora, Alt + D, U, F, P y M van a Datos, Cuenta, Saldo a favor, Pagos y Compras, y Alt + C cobra. En el celular, lo secundario
+  la computadora, con «Atajos de teclado», Alt + D, U, F, P y M van a Datos, Cuenta, Saldo a favor, Pagos y Compras, y Alt + C cobra. En el celular, lo secundario
   (configurar la cuenta, Unir, Dar de baja y Borrar) va en «Otras cosas» de la ficha.
 - **Desde Vender:** elegir el cliente, el alta rápida y «Cobrar cuenta».
 

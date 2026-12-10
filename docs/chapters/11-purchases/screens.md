@@ -9,10 +9,10 @@ en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con la extensión «Atajos de teclado» (Zócalo 13), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (Zócalo 00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R1.5; salvo recibir a mano, R11.1), sin permiso (Zócalo 00 · R2, Zócalo 02 · R7.7) y vacía (su título y la acción;
+  «Reintentar», R1.5; salvo recibir a mano, R11.1), sin permiso (Zócalo 00 · R1.8; Zócalo 02 · R7.7) y vacía (su título y la acción;
   la explicación en «?», Zócalo 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.6).
 - **Lo que no se puede usar no se ve:** cada pantalla y cada acción aparecen solo para quien tiene
@@ -49,7 +49,7 @@ Lo que hay que pedir, por proveedor (sección 3). La ve quien tiene «Encargar c
 **Vacía:** dice que no hay nada para comprar, y que un producto aparece acá cuando baja de su
 mínimo, cuando lo pide un cliente o cuando se lo pasa desde «No llevó».
 
-**Teclado (computadora):** letras fijas para el buscador y para «Armar pedido»; ↑ ↓ recorren los
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para el buscador y para «Armar pedido»; ↑ ↓ recorren los
 renglones, la barra tilda, Enter lleva a la cantidad. En «Otras cosas» de cada renglón, pasarlo a otro
 proveedor, quitarlo (el que vino de «No llevó») y abrir la ficha del producto; en «Otras cosas» de la
 pantalla, «Actualizar» y los filtros por motivo.
@@ -72,7 +72,7 @@ mercadería» llega a los que esperan mercadería desde «Recibir» (pantalla 4)
 
 **Vacía:** dice que no hay pedidos, con «Armar pedido» y un acceso a «Para comprar».
 
-**Teclado (computadora):** letras fijas para armar un pedido y para el buscador; ↑ ↓ recorren los
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para armar un pedido y para el buscador; ↑ ↓ recorren los
 pedidos; Enter abre el elegido. Los filtros, en «Otras cosas» de la pantalla.
 
 ## 3. El pedido
@@ -102,7 +102,7 @@ uno de cero.
 
 **Se puede, con «Recibir mercadería»:** «Recibir» contra él, si espera mercadería (pantalla 5).
 
-**Teclado (computadora):** letras fijas para sumar un producto, para mandar por WhatsApp y para
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para sumar un producto, para mandar por WhatsApp y para
 recibir; ↑ ↓ recorren los renglones; Enter lleva a la cantidad. En «Otras cosas» de cada renglón,
 quitarlo; en «Otras cosas» del pedido, el PDF, borrar el borrador, cancelarlo y cerrarlo como incompleto.
 
@@ -131,7 +131,7 @@ pedido y a mano, y las recepciones propias sin mandar; lo demás, gris (sección
 
 **Vacía:** dice que todavía no se recibió nada, con «Recibir mercadería».
 
-**Teclado (computadora):** letras fijas para recibir y para el buscador; ↑ ↓ recorren; Enter abre.
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para recibir y para el buscador; ↑ ↓ recorren; Enter abre.
 En «Otras cosas» de una recepción a medio cargar, descartarla.
 
 ## 5. Recibir mercadería
@@ -186,7 +186,7 @@ una compra (R10.5), con lo que había ya cargado.
 **Sin conexión:** sin la foto y sin pedido; al confirmar dice que quedó guardada en el dispositivo
 y que sale sola al volver la conexión (R11.2).
 
-**Teclado (computadora):** letras fijas para la foto, para sumar un renglón, para sumar uno «sin
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para la foto, para sumar un renglón, para sumar uno «sin
 producto», para escanear (Alt + E) y para confirmar; ↑ ↓ recorren los renglones; Enter pasa de la
 cantidad al renglón siguiente. En «Otras cosas» de cada renglón, quitarlo, elegir el producto o dejarlo
 «sin producto», el pedido de cliente al que va y el sector; en «Otras cosas» de la pantalla,
@@ -242,7 +242,7 @@ proveedores» se ven los proveedores con sus datos de contacto y los importes ta
 
 **Vacía:** dice que no se le debe nada a nadie.
 
-**Teclado (computadora):** letras fijas para el buscador y para «Facturas»; ↑ ↓ recorren; Enter
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para el buscador y para «Facturas»; ↑ ↓ recorren; Enter
 abre. La planilla para el contador, en «Otras cosas» de la pantalla.
 
 ## 8. El proveedor: deuda, facturas y pagos
@@ -278,7 +278,7 @@ Lo que se le debe y se le pagó a un proveedor. Sus datos, cómo cobra y sus lis
   factura (R8.13).
 - **Cambiar el plazo de pago,** con «Administrar proveedores», con «Deshacer» (R8.2).
 
-**Teclado (computadora):** letras fijas para anotar un pago, para la nota de crédito y para cada
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para anotar un pago, para la nota de crédito y para cada
 parte; ↑ ↓ recorren; Enter abre la compra de la factura elegida. En «Otras cosas» de cada pago o nota de
 crédito, anularlo; en «Otras cosas» de la ficha, cambiar el plazo de pago.
 

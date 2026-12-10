@@ -12,7 +12,7 @@ a 8), aprobadas (etapa 1).
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con la extensión «Atajos de teclado» (Zócalo 13), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (Zócalo 00 · R7), sin conexión (gris con lo último que se vio y
   «Reintentar», R6.2: todo a la vista y apagado, sin poder cambiar nada) y vacía (su título y la acción; la explicación en «?», Zócalo 00 · R3.6).
@@ -74,8 +74,8 @@ que es de Vender (10); cada una se ve con su permiso, y el orden lo fija el men�
   a Listas.
 - Sin resultados para lo buscado o los filtros: lo dice y ofrece sacar los filtros.
 
-**Teclado (computadora):** la lista y la ficha (pantalla 2) son una sola pantalla, así que sus
-letras fijas se cuentan juntas: estas dos y las seis de la ficha, ocho en total (Zócalo 00 · R2.8).
+**Atajos de arranque (computadora, con «Atajos de teclado»):** la lista y la ficha (pantalla 2) son una sola pantalla, así que sus
+letras fijas se cuentan juntas: estas dos y las seis de la ficha, ocho en total (Zócalo 13 · R3.1).
 
 - «/» lleva a la búsqueda desde cualquier lugar de la pantalla; Esc la vacía.
 - Alt + E escanea con el celular para buscar (Zócalo 03 · R9.5).
@@ -141,7 +141,7 @@ letras fijas se cuentan juntas: estas dos y las seis de la ficha, ocho en total 
   no se guarda y dice qué permiso falta (R4.2).
 - Una descripción larga se parte en renglones: nunca se corta.
 
-**Teclado (computadora):** las letras fijas son las de lo que más se hace en la ficha, cambiar el
+**Atajos de arranque (computadora, con «Atajos de teclado»):** las letras fijas son las de lo que más se hace en la ficha, cambiar el
 margen; todo lo demás está en «Otras cosas» de la ficha.
 
 - Alt + 1 a 5 eligen el margen rápido de esa tecla (con Alt, porque se pueden apretar mientras se
@@ -196,7 +196,7 @@ pueden ser el mismo (R11). La ve quien tiene «Unir productos»; sin él, no est
 **Vacía:** sin sugerencias, dice que no hay duplicados para mirar y ofrece «Buscar duplicados». Con
 un filtro que no deja ninguna, ofrece sacarlo.
 
-**Teclado (computadora):** ↑ ↓ recorren las sugerencias; una letra fija para cada respuesta («Es
+**Atajos de arranque (computadora, con «Atajos de teclado»):** ↑ ↓ recorren las sugerencias; una letra fija para cada respuesta («Es
 el mismo», «Son distintos», «Después»). En «Otras cosas» de cada sugerencia, abrir la ficha de uno o del
 otro producto; en «Otras cosas» de la pantalla, «Buscar duplicados» y el filtro por motivo.
 
@@ -222,7 +222,7 @@ deja buscar el otro producto como en Productos. **Maqueta:** la de la versión 1
 distinta unidad, con un acceso a cada ficha para igualarla. Con una lista de alguno de sus
 proveedores aplicándose: «probá en un momento» (R12.13).
 
-**Teclado (computadora):** ← → eligen el principal, Enter une y Esc vuelve sin unir.
+**Atajos de arranque (computadora, con «Atajos de teclado»):** ← → eligen el principal, Enter une y Esc vuelve sin unir.
 
 ## 5. Separar
 
@@ -260,7 +260,7 @@ causó un cambio de costo.
 **Vacía:** dice desde qué lista existe el producto y que todavía no cambió nada. **Sin conexión:**
 dice que la historia necesita conexión, con «Reintentar» (R14.7).
 
-**Teclado (computadora):** «Historia», en «Otras cosas» de la ficha, la abre; ↑ ↓ recorren los renglones
+**Atajos de arranque (computadora, con «Atajos de teclado»):** «Historia», en «Otras cosas» de la ficha, la abre; ↑ ↓ recorren los renglones
 y Esc vuelve a la ficha.
 
 ## 7. Buscar con una foto
@@ -326,7 +326,7 @@ recorrido, en Vender, 10).
   (pantalla 5).
 - Abrir «Historia» (pantalla 6).
 
-**Teclado (computadora):** sin letras fijas nuevas: las ocho de la pantalla ya están usadas
+**Atajos de arranque (computadora, con «Atajos de teclado»):** sin letras fijas nuevas: las ocho de la pantalla ya están usadas
 (pantallas 1 y 2). Lo de esta etapa va a «Otras cosas» de la ficha, debajo de lo de la pantalla 2:
 «Proveedores», que lleva a la lista de proveedores, donde ↑ ↓ los recorren y Enter pone en uso el
 elegido; «Hay N» y «Sacar N» (09); «Mínimo» y «Viene de a N»; «Sector» (16); «Volver al más

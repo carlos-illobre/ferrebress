@@ -55,8 +55,12 @@ conexión ya se cobró y la mercadería ya salió.
   proveedor es cada producto,** tenga o no «Ver costos» la persona. Dice siempre de
   cuándo es, en cada pantalla que la usa sin conexión (10, 09).
 - **R6.3** **La copia de los clientes** trae, de los clientes activos: el nombre, el teléfono, el
-  CUIT y la condición frente al IVA, el saldo, el límite, el descuento y la marca «atrasado». **No
-  trae** el domicilio, el correo, las notas ni las compras.
+  CUIT y la condición frente al IVA, el saldo, el límite, el descuento y la marca «atrasado». De los
+  datos personales (la lista de 13 · R12.3; Zócalo 08 · R6.3) **deja pasar solo** el nombre y el
+  teléfono, para buscar y elegir al cliente al vender y al cobrar, y el CUIT. **El CUIT es una
+  excepción** (punto «Las excepciones de la copia»): sin él no se puede hacer una factura A sin
+  conexión, que se tipea y se verifica al volver (10 · R10.5). **No trae** el DNI, la razón social,
+  el domicilio, el correo, las notas ni las compras; de los proveedores, solo el nombre (R6.1).
 - **R6.4** **Las fotos de los productos no se guardan:** sin conexión se ven solo las que ese
   dispositivo ya había mostrado; las demás, sin foto.
 
@@ -101,8 +105,17 @@ conexión ya se cobró y la mercadería ya salió.
   un ingreso de mercadería.
 - **R11.5** **Rechazar** deja la cosa sin efecto en los números, pero no esconde lo que pasó en el
   mostrador: de una venta rechazada, la mercadería igual salió y el dinero igual entró, así que el
-  stock se ajusta por lo que salió y el dinero queda como diferencia de caja (14). Qué hace el
-  rechazo con cada cosa lo dice su capítulo. Quien la hizo recibe el aviso de R10.4.
+  stock se ajusta por lo que salió y el dinero queda como diferencia de caja (14 · R7.9). Lo demás,
+  igual que la venta, cada cosa en su capítulo:
+
+  | Qué se rechaza | Qué pasa |
+  |---|---|
+  | Un cobro de cuenta corriente | No baja la deuda, y el dinero queda como diferencia de caja (13 · R11.6) |
+  | Una recepción de mercadería | No suma stock, que se corrige con un «Hay N» o con un conteo (11 · R11.5) |
+  | Un retiro, un gasto o un ingreso | Queda como diferencia de caja (14 · R7.9) |
+  | Un cierre de caja | No cuenta como cierre, y lo que se sacó del cajón queda como diferencia de caja (14 · R7.9) |
+
+  Quien la hizo recibe el aviso de R10.4.
 - **R11.8** **Lo aceptado** se corrige después como cualquier venta (10).
 
 ## Escenarios
@@ -144,10 +157,10 @@ conexión ya se cobró y la mercadería ya salió.
   va a «no inventariado» (09).
 - **E61** **Dado** un envío con una venta con cantidad negativa o un producto que no existe,
   **cuando** llega, **entonces** el servidor la rechaza como la de cualquier pedido.
-- **E64** **Dado** E63, **cuando** quien revisa toca «Aceptar las 5», **entonces** las 5 se
+- **E64** **Dado** Zócalo 08 · E63, **cuando** quien revisa toca «Aceptar las 5», **entonces** las 5 se
   aplican con la hora en que se hicieron, se facturan en ese momento con la fecha de cada venta y
   la anomalía se cierra.
-- **E65** **Dado** E63, **cuando** quien revisa rechaza una venta y confirma, **entonces** la venta
+- **E65** **Dado** Zócalo 08 · E63, **cuando** quien revisa rechaza una venta y confirma, **entonces** la venta
   no cuenta, el stock se ajusta por lo que salió, el dinero queda como diferencia de caja, y la
   anomalía sigue abierta con las otras 4.
 - **E70** **Dado** «Ventas del día» sin conexión, **cuando** se la mira, **entonces** las ventas
@@ -164,6 +177,8 @@ conexión ya se cobró y la mercadería ya salió.
 - **E84** **Dado** un cobro de cuenta corriente en efectivo hecho sin conexión el lunes y la caja
   del lunes ya cerrada, **cuando** llega el martes, **entonces** cuenta en la caja del lunes, ese
   cierre queda marcado «con ventas que llegaron después» y hay una anomalía (14).
+- **E89** **Dado** la copia de los clientes, **cuando** se mira lo guardado, **entonces** está el CUIT
+  de cada cliente activo, y no están su DNI, su razón social, su domicilio, su correo ni su nota.
 - **E85** **Dado** E22 y una venta armada que el cliente no lleva, **cuando** se toca «No llevó»,
   **entonces** queda anotado con «Sin mandar» y sale solo al volver la conexión.
 - **E88** **Dado** el celular con la opción prendida y la computadora sin ella, vinculados y sin

@@ -5,7 +5,8 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo, entero, salvo sin conexión («Sin conexión») y la foto leída con IA («IA») (R13).
+**Entrega:** Núcleo, entero, salvo sin conexión («Sin conexión») y la foto leída con IA («IA»); sin «Atajos de teclado»
+(Zócalo 13), todo se hace con el mouse (R13).
 
 ## Lo decidido hasta ahora
 
@@ -135,7 +136,7 @@ Pedirle a un proveedor, recibir la mercadería, y lo que se le debe y se le paga
 - **Compras trae:** «Encargar compras» (armar, mandar, cancelar y cerrar pedidos), «Recibir
   mercadería» (recibir y corregir), «Anular compras», «Registrar pagos a proveedores» (pagos y notas
   de crédito, y anularlos; incluye ver la deuda) y «Ver la deuda con proveedores». Al instalar, todos
-  van al Administrador (02 · R7.4). Los costos se ven solo con «Ver costos» (08).
+  van al Administrador (Zócalo 02 · R7.4). Los costos se ven solo con «Ver costos» (08).
 
 ### Sin conexión (15)
 

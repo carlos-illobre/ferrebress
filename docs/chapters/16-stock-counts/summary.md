@@ -4,7 +4,8 @@ Los sectores del local y contar lo que hay en cada uno. Reglas completas en [rul
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Extensión «Conteos», entera, con los sectores (R10).
+**Entrega:** Extensión «Conteos», entera, con los sectores (R10). Sin «Atajos de teclado» (Zócalo 13),
+todo se hace con el mouse.
 
 ## Lo decidido hasta ahora
 
@@ -75,7 +76,7 @@ Los sectores del local y contar lo que hay en cada uno. Reglas completas en [rul
 
 - **«Contar stock»** deja crear, renombrar y ordenar sectores, asignar productos, contar y descartar
   un conteo abierto. **Cerrar un conteo** pide «Ajustar stock» (09). Al instalar, los dos van al
-  Administrador (02 · R7.4). Conteos lo ve quien tiene cualquiera de los dos.
+  Administrador (Zócalo 02 · R7.4). Conteos lo ve quien tiene cualquiera de los dos.
 
 ### Sin conexión (15)
 

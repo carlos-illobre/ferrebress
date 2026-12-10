@@ -12,8 +12,9 @@ fotos para la computadora son de Zócalo (Zócalo 03). Reglas completas en [rule
 - **Las fotos de los productos:** al espejar, las pide cada dispositivo (R6.2).
 - **El lector:** lee los códigos de los artículos; en Vender y en «Contar escaneando» queda abierto y
   lee de corrido (R9).
-- **Las fotos para la computadora:** las piden la ficha de un producto, «Buscar con una foto» y,
-  cuando se escriban, Compras; un producto la pide de 1.200 px (R10).
+- **Las fotos para la computadora:** las piden la ficha de un producto, «Buscar con una foto», el
+  comprobante de compra y la captura de un aviso; un producto la pide de 1.200 px, y el comprobante,
+  de 2.000, a confirmar con remitos reales (R10).
 
 ## Lo que falta decidir
 

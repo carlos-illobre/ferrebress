@@ -9,10 +9,10 @@ reglas están en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con la extensión «Atajos de teclado» (Zócalo 13), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (Zócalo 00 · R7); sin conexión (lo último que se supo, con su hora;
-  lo que necesita conexión, gris, R11.5); sin permiso (Zócalo 00 · R2, Zócalo 02 · R7.7); y vacía (su título y la acción; la
+  lo que necesita conexión, gris, R11.5); sin permiso (Zócalo 00 · R1.8; Zócalo 02 · R7.7); y vacía (su título y la acción; la
   explicación en «?», Zócalo 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.7).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso (R1.2).
@@ -47,7 +47,7 @@ según los permisos de quien mira. Un filtro sin resultados dice cuál es y ofre
 **Sin conexión:** la lista del dispositivo que tiene «Trabajar sin conexión», con el saldo y su hora
 (R11.1); en los demás, gris con lo último que se vio y «Reintentar».
 
-**Teclado (computadora):** letras fijas para ir al buscador y para cobrarle al cliente elegido;
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para ir al buscador y para cobrarle al cliente elegido;
 ↑ ↓ recorren los clientes sin sacar el cursor del buscador; Enter abre el elegido. En «Otras cosas» de la
 pantalla, dar de alta, «Para recordar» y los filtros («Con deuda», «Atrasados», «Con saldo a favor»
 y «Dados de baja»).
@@ -98,7 +98,7 @@ repetido o que no vale (R2.3, R2.4); límite o descuento que no vale (E28, E31).
 **Sin conexión:** se ven el nombre, el teléfono, el CUIT, el saldo con su hora, el límite y el
 descuento; se puede cobrar; todo lo demás, gris (R11).
 
-**Teclado (computadora):** seis letras fijas: una para cada parte, Alt + D (Datos), Alt + U
+**Atajos de arranque (computadora, con «Atajos de teclado»):** seis letras fijas: una para cada parte, Alt + D (Datos), Alt + U
 (Cuenta), Alt + F (Saldo a favor), Alt + P (Pagos) y Alt + M (Compras), y Alt + C para «Cobrar». Lo demás está en «Otras cosas» de la ficha (Zócalo 00 · R2.14): «Resumen»,
 «Recordar», «Devolver saldo a favor» y, con «Administrar clientes», habilitar o quitar la cuenta
 corriente, poner el límite, poner el descuento, cargar la «Deuda anterior», «Unir con…», «Dar de
@@ -127,7 +127,7 @@ Dos entradas, con la misma lógica y distinto largo.
 En la venta, tipear un CUIT para una factura A trae los datos del padrón y guarda al cliente sin
 pasar por ninguna de las dos (R3.3); esa parte de la pantalla es de Vender (10).
 
-**Teclado (computadora):** Enter guarda; Esc cierra sin guardar.
+**Atajos de arranque (computadora, con «Atajos de teclado»):** Enter guarda; Esc cierra sin guardar.
 
 ## 4. Cobrar una cuenta
 
@@ -150,7 +150,7 @@ lugar de los renglones.
 **Sin conexión:** se cobra igual; el pago queda «Sin mandar» y el recibo se manda cuando llegó
 (R11.2).
 
-**Teclado (computadora):** el mismo de cobrar una venta (10): Enter cobra, Esc cierra.
+**Atajos de arranque (computadora, con «Atajos de teclado»):** el mismo de cobrar una venta (10): Enter cobra, Esc cierra.
 
 ## 5. El resumen de cuenta
 
@@ -175,7 +175,7 @@ sin teléfono, dice que falta. Abrir la ficha. Cobrarle, con «Cobrar cuentas co
 
 **Vacía:** dice que no hay nadie atrasado.
 
-**Teclado (computadora):** ↑ ↓ recorren la lista; Enter abre la ficha; letras fijas para «Recordar»
+**Atajos de arranque (computadora, con «Atajos de teclado»):** ↑ ↓ recorren la lista; Enter abre la ficha; letras fijas para «Recordar»
 y para «Cobrar» en el renglón elegido.
 
 ## 7. Unir dos clientes

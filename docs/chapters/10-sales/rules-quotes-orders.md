@@ -158,9 +158,10 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   libres: un grupo de un producto del catálogo no lo ofrece, ni se lo puede elegir para juntar. El
   período y el filtro por motivo se ven arriba, en el celular y en la computadora, y se repiten en
   «Otras cosas» de la pantalla. En el celular, hoy, esta semana y este mes quedan a la vista arriba, con la
-  pastilla «Motivo»; el rango de fechas, en «Otras cosas». En la computadora, las letras fijas son tres: Alt + C
-  pasa el grupo elegido a «Para comprar» (R19.5), Alt + 5 a Alt + 8 eligen el motivo del filtro, en
-  el orden de R19.2, y Alt + P y después la letra del período lo cambia, como en Negocio (14).
+  pastilla «Motivo»; el rango de fechas, en «Otras cosas». En la computadora, con «Atajos de teclado»
+  (Zócalo 13), los atajos de arranque son tres: Alt + C pasa el grupo elegido a «Para comprar»
+  (R19.5), Alt + 5 a Alt + 8 eligen el motivo del filtro, en el orden de R19.2, y Alt + P y después
+  la letra del período lo cambia, como en Negocio (14). Sin ella, todo se toca.
 - **R19.5** **Desde ahí un producto se pasa a «para comprar»** (11), con un toque, quien además
   tiene «Encargar compras»: nada de «No llevó» aparece ahí solo. Lo pasado queda marcado «En para
   comprar» en su grupo, no se puede pasar dos veces, y sale de «Para comprar» cuando entra en un
@@ -297,7 +298,7 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **E336** **Dado** un grupo de la descripción libre «tarugo nylon 12» y otro del producto «Tarugo
   Fischer 8», **cuando** se abre «Otras cosas» de cada uno, **entonces** el primero ofrece «Juntar con…» y
   el segundo no; al juntar el primero, el del producto no se ofrece para elegir.
-- **E339** **Dado** «Lo que no se vendió» en la computadora, con quien tiene «Encargar compras» y un
+- **E339** **Dado** «Lo que no se vendió» en la computadora, con «Atajos de teclado», con quien tiene «Encargar compras» y un
   grupo de producto elegido, **cuando** toca Alt + C, **entonces** el producto pasa a «Para comprar»;
   **cuando** toca Alt + 5, **entonces** se filtra por «No había», y con Alt + 8, por «Lo va a
   pensar»; **cuando** toca Alt + P y la letra de «esta semana», **entonces** se ve lo de esta semana.

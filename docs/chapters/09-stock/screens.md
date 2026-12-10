@@ -7,7 +7,7 @@ en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con la extensión «Atajos de teclado» (Zócalo 13), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (Zócalo 00 · R7), sin conexión (gris con lo último que se vio, su
   hora y «Reintentar», R1.5), sin permiso (Zócalo 02 · R7.7) y vacía (su título y la acción; la explicación en «?», Zócalo 00 · R3.6).
@@ -44,7 +44,7 @@ La lista de los productos con cuánto hay de cada uno (R3.6).
 **Vacía:** sin productos, dice que los productos salen de las listas de precios (08). Con un filtro
 o una búsqueda sin resultados, dice cuál y ofrece sacarlo.
 
-**Teclado (computadora):** letras fijas para el buscador y para escanear (Alt + E); ↑ ↓ recorren los
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para el buscador y para escanear (Alt + E); ↑ ↓ recorren los
 productos sin sacar el cursor del buscador; Enter abre el elegido. En «Otras cosas» de la pantalla, los
 filtros («Stock bajo», «Sin contar», «Con apartados», «Dados de baja con stock» y el del sector) y,
 con «Contar stock», elegir varios para ponerles un sector.
@@ -77,7 +77,7 @@ una anomalía.
 **Sin conexión:** «Hay N», «Sacar N», el mínimo y el sector están apagados, y se dice que necesitan
 conexión (R1.5).
 
-**Teclado (computadora):** las letras fijas de la ficha son las de 07; «Hay N», «Sacar N», el
+**Atajos de arranque (computadora, con «Atajos de teclado»):** las letras fijas de la ficha son las de 07; «Hay N», «Sacar N», el
 mínimo, el sector y la historia están en «Otras cosas» de la ficha (07 · pantalla 8).
 
 ## 3. «Hay N» y «Sacar N»
@@ -103,7 +103,7 @@ inventariado» se abre «Hay N» de ese producto con un toque (R7.4).
 **Si no se pudo guardar:** si otra persona lo ajustó recién, se dice cuánto hay ahora y se decide
 de nuevo (R5.11); si falló, se dice por qué, con «Reintentar», y lo escrito no se pierde.
 
-**Teclado (computadora):** Enter confirma, Esc cierra sin guardar, ↑ ↓ recorren los motivos y cada
+**Atajos de arranque (computadora, con «Atajos de teclado»):** Enter confirma, Esc cierra sin guardar, ↑ ↓ recorren los motivos y cada
 motivo tiene su tecla.
 
 ## 4. La historia del stock
@@ -147,7 +147,7 @@ Lo fallado que espera al proveedor (R6).
 **Vacía:** «No hay nada fallado», y cómo llega algo acá: al devolverlo un cliente, al recibirlo roto
 o con «Sacar N» y el motivo «Fallado».
 
-**Teclado (computadora):** una letra fija para el buscador; ↑ ↓ recorren los fallados. En «Otras cosas» de
+**Atajos de arranque (computadora, con «Atajos de teclado»):** una letra fija para el buscador; ↑ ↓ recorren los fallados. En «Otras cosas» de
 cada fallado, las tres formas de cerrarlo («Lo cambió el proveedor», «Lo pagó el proveedor», «Se
 descartó») y cambiarle el proveedor; en «Otras cosas» de la pantalla, el filtro de los cerrados.
 

@@ -25,23 +25,27 @@ Los números de las reglas son los mismos que en Zócalo.
 ## 10. Las fotos para la computadora (punto «Las fotos»)
 
 - **R10.1** **Las pantallas que le piden una foto al celular:** la ficha de un producto (07 · R8.12),
-  «Buscar con una foto» en Productos y en Vender (07 · R15.1) y, cuando se escriban, Compras (la
-  factura) y Tickets de Zócalo (la captura). Para qué la pide lo dice la pantalla: «de Martillo
+  «Buscar con una foto» en Productos y en Vender (07 · R15.1), el comprobante de compra (11 · R7.3) y
+  la captura de Mejoras y errores (Zócalo 09). Para qué la pide lo dice la pantalla: «de Martillo
   carpintero». La cámara es la misma con la que se le saca la foto a un producto desde el celular
   (07 · R8.3).
-- **R10.3** **El tamaño:** para un producto, 1.200 píxeles de lado más largo; las fotos aceptadas
-  son las de 07 · R8.4.
+- **R10.3** **El tamaño:** para un producto, 1.200 píxeles de lado más largo; para el comprobante de
+  compra, 2.000, para que la IA lea la letra chica de un remito (11 · R7.3), a confirmar en el diseño
+  técnico con remitos reales. Las fotos aceptadas son las de 07 · R8.4.
 - **R10.7** **Una foto que llega después de cancelar** la decide la pantalla que la pidió (07 · R8.12).
 - **R10.9** **Lo que se hace con la foto va a la auditoría si su capítulo lo dice,** como ponérsela a
   un producto (07 · R5.1).
 
 ## Escenarios
 
-- **E61** **Dado** E59 por el servidor (sin conexión directa), **cuando** se manda una foto de 5 MB,
+- **E61** **Dado** Zócalo 03 · E59 por el servidor (sin conexión directa), **cuando** se manda una foto de 5 MB,
   **entonces** llega entera, achicada a 1.200 píxeles de lado más largo, y el servidor no la guarda.
 - **E68** **Dado** el lector abierto en Vender o en «Contar escaneando», **cuando** lee un código,
   **entonces** la cámara sigue abierta y lee el siguiente sin volver a tocar «Escanear»; se cierra
   cuando la persona la cierra, o sola a los 2 minutos sin leer nada.
 - **E72** **Dado** «Espejo» sin instalar y el celular y la computadora vinculados, **cuando** en la computadora se abre Catálogo, **entonces** el celular sigue en su pantalla.
 - **E73** **Dado** «Espejo» sin instalar y el celular y la computadora vinculados, **cuando** en Vender de la computadora se pide leer un código, **entonces** el celular abre la cámara, lo lee y el código llega a la venta de la computadora.
+- **E75** **Dado** la computadora recibiendo un comprobante de compra, **cuando** le pide la foto al
+  celular vinculado, **entonces** la foto llega con 2.000 píxeles de lado más largo; la de un producto,
+  con 1.200.
 - **E74** **Dado** «Espejo» sin instalar y el celular y la computadora vinculados, **cuando** la computadora le pide la foto de un producto al celular, **entonces** el celular la saca y la manda, como dice R10.

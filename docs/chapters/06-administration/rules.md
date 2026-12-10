@@ -5,7 +5,7 @@ de anomalía y lo que las resuelve, sus pantallas de Administración y los usos 
 cómo se guarda un ajuste, los ajustes de Zócalo, las anomalías y la pantalla de la IA son de Zócalo
 ([capítulo 06 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/06-administration/rules.md) y
 [capítulo 10](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/rules.md)). Los números de las reglas son los mismos que en
-Zócalo; R3, R4, R8, R10, R12 y R14 a R20 son solo de Ferrebress.
+Zócalo; R3, R4, R8, R10, R12 y R14 a R20 son solo de Ferrebress, y R13 pone lo de Zócalo 10 · R1.
 
 **Estado:** aprobado y programado; R8 y los tipos de anomalía, con el capítulo 08; R12 (las fotos de
 los productos), aprobada.
@@ -16,8 +16,9 @@ los productos), aprobada.
   precios (el redondeo, los márgenes rápidos, los días de un costo viejo, R14.4, y las fotos de los
   productos, R12), las listas de precios (R8, con la cotización del dólar y los días sin cambiarla,
   R14.1 a R14.3), vender (R15), la factura (R16), el depósito (R17), las compras (R18), los clientes
-  (R19) y la caja y los números del negocio, con las categorías de gastos (R20). Con los de Zócalo
-  son 13 grupos y unos 60 ajustes. Los datos del negocio (R16.2) van en el grupo «El negocio» de
+  (R19) y la caja y los números del negocio, con las categorías de gastos (R20): ocho grupos. Con los
+  cuatro de Zócalo (el negocio; el acceso; sin conexión; y mejoras y errores y procesos) son 12 grupos
+  y unos 60 ajustes. Los datos del negocio (R16.2) van en el grupo «El negocio» de
   Zócalo.
 - **R1.4** **Lo que solo cambia el Superadministrador** (punto «Los permisos del
   Superadministrador»), además de la clave de la IA: el CUIT y el certificado de ARCA (R16.3).
@@ -61,12 +62,13 @@ los productos), aprobada.
 
 ## 4. Los márgenes rápidos
 
-- **R4.1** **Son los cinco atajos para elegir el margen de un producto** (capítulo 07), con las
-  teclas 1 a 5. De arranque: 300, 200, 100, 50 y 25 %.
+- **R4.1** **Son los cinco márgenes que se eligen de un toque para un producto** (capítulo 07), del
+  primero al quinto; con «Atajos de teclado» (Zócalo 13), sus atajos de arranque son Alt + 1 a Alt + 5
+  (07, pantallas). De arranque: 300, 200, 100, 50 y 25 %.
 - **R4.2** **Siempre son cinco,** enteros de 1 a 10.000 %, sin repetirse. Se ordenan solos de mayor
-  a menor: la tecla 1 es siempre el más alto.
+  a menor: el primero es siempre el más alto.
 - **R4.3** **Cambiar un margen rápido no cambia ningún producto:** el margen de cada producto queda
-  guardado en el producto, y los atajos solo sirven para elegirlo. Cambiar el margen de muchos
+  guardado en el producto, y los márgenes rápidos solo sirven para elegirlo. Cambiar el margen de muchos
   productos a la vez no se hace desde acá.
 
 ## 8. Las listas de precios
@@ -142,7 +144,7 @@ Van en el grupo de los precios (R1.3).
   | Diferencia de precio sin conexión | El porcentaje desde el que una venta hecha sin conexión va a las anomalías (10 · R8.4) | Un entero de 1 a 100 % | 10 % |
 
 - **R15.2** **Las horas para vender sin conexión** no son un ajuste aparte: son las de la entrada
-  (R11.1; Zócalo 08 · R4.3). **La cotización del dólar y sus días** tampoco son de Vender: son de Listas
+  (Zócalo 06 · R11.1; Zócalo 08 · R4.3). **La cotización del dólar y sus días** tampoco son de Vender: son de Listas
   de precios (R14.1, R14.3).
 
 ## 16. La factura
@@ -226,7 +228,8 @@ Van en el grupo de los precios (R1.3).
 
 ## 9. Las anomalías
 
-- **R9.8** **Los tipos de anomalía,** cada uno con lo que muestra y cómo se cierra en su capítulo:
+- **R9.8** **Los tipos de anomalía** (punto «Los tipos de anomalía»; Zócalo 06 · R9.8), cada uno con lo
+  que muestra y cómo se cierra en su capítulo:
 
   | Capítulo | Tipos |
   |---|---|
@@ -238,12 +241,13 @@ Van en el grupo de los precios (R1.3).
   | Números del negocio (14 · R17.2) | «Diferencia de caja» · «Diferencia con el posnet o el banco» · «Ventas que llegaron después del cierre», que conserva ese nombre aunque junta también los cobros de cuenta corriente y los movimientos de caja que llegaron después · «La caja no se cerró» |
     | Conteos (16 · R9.3) | «Diferencia grande en un conteo» · «Conteo abierto hace mucho» · «Encontrado sin producto» |
 
-  Mejoras y errores (12) y Procesos (17) no suman anomalías. **Una «hora no confirmada» que es
+  Mejoras y errores (Zócalo 09) y Procesos (17) no suman anomalías. **Una «hora no confirmada» que es
   posible no es una anomalía:** queda solo como marca en Quién hizo qué (Zócalo 05 · R2.2); va a las
-  anomalías solo la imposible, como «Hora imposible» (15 · R7.6). **Un renglón recibido «sin producto» que
+  anomalías solo la imposible, como «Hora imposible» (Zócalo 08 · R7.6). **Un renglón recibido «sin producto» que
   corresponde a un pedido de cliente hecho por descripción** no suma «Recibido sin producto»
   (11 · R5.15).
-- **R9.10** **Una anomalía puede ofrecer lo que la resuelve,** para quien tiene el permiso de eso:
+- **R9.10** **Una anomalía puede ofrecer lo que la resuelve** (punto «Lo que resuelve una anomalía»;
+  Zócalo 06 · R9.10), para quien tiene el permiso de eso:
   desde «No inventariado» se abre el «Hay N» de ese producto, con «Ajustar stock» (09 · R7.4); desde
   «Posible cliente duplicado», unir los dos clientes (13 · R12.2); desde «Factura sin emitir», cuando
   ARCA ya no acepta la fecha de la factura, quien puede anular esa venta la emite con la fecha del
@@ -252,17 +256,11 @@ Van en el grupo de los precios (R1.3).
 ## 13. La IA (punto «Los usos de la IA»)
 
 - **R13.3** **El modelo de cada uso** (los lectores, el chat con la IA, los comprobantes de compra, los
-  duplicados y buscar con una foto) se elige de la lista de modelos de Claude, con «Cambiar los ajustes»
-  (Zócalo 10 · R1.3). **Estas reglas no le escriben un valor de arranque:** para cada uso va el modelo
-  más barato que alcance, y cuál es lo fija el diseño técnico, probándolo con listas reales. El
-  modelo se elige en el renglón de su funcionalidad (R13.7).
+  duplicados y buscar con una foto), como dice Zócalo 10 · R1.3.
 - **R13.5** **Los intentos de la IA para corregir un lector** (08 · R10.4): de 1 a 10; de arranque,
   3.
-- **R13.7** **La aplicación funciona entera sin IA, y la IA se prende y se apaga acá**
-  (constitución, XIV). Arriba hay un **interruptor general,** «Usar la IA», con lo gastado en el mes
-  entre todas las funcionalidades frente al tope (Zócalo 10 · R1.4). Debajo, un renglón por cada funcionalidad
-  que usa IA, cada uno con su interruptor, lo que lleva gastado en el mes, en dólares, y el modelo
-  con que trabaja (R13.3):
+- **R13.7** **Los usos de la IA de Ferrebress** (Zócalo 10 · R1.7), cada uno con su renglón, su
+  interruptor y su modelo:
 
   | Funcionalidad | Qué hace la IA | Apagada |
   |---|---|---|
@@ -272,15 +270,14 @@ Van en el grupo de los precios (R1.3).
   | Buscar con una foto | Describe la pieza de la foto, en Catálogo y en Vender (07 · R15; 10 · R2.16) | Se busca tipeando (07 · R15.3) |
   | Comprobantes de compra | Lee la foto o el PDF de un remito o una factura (11 · R7) | El comprobante se carga a mano (11 · R7.8) |
 
-  Son las cinco funcionalidades que usan IA. **De arranque están todos prendidos,** el general y
-  los cinco: sin clave cargada no gastan nada, y al cargarla ya andan. Una funcionalidad nueva que la use suma acá su
-  renglón, con su camino sin IA escrito en su capítulo.
+  Son las cinco funcionalidades que usan IA. Una funcionalidad nueva que la use suma acá su renglón,
+  con su camino sin IA escrito en su capítulo.
 
 ## 23. El núcleo y las extensiones
 
-- **R23.1** **Lo de Ferrebress en el núcleo de Administración:** el redondeo (R3), los márgenes rápidos (R4), los datos del negocio, el CUIT y el certificado de ARCA y el monto para pedir el DNI (R16), y las categorías de gastos (R20.2, R20.3); y el acceso a Lectores (08).
-- **R23.4** **Con «Administración completa»:** los demás ajustes de Ferrebress (R8, R12, R14, R15, R17 a R20) y Archivos de listas (R10). Sin ella, cada archivo de una lista se borra solo, como dice R8.
-- **R23.6** **La cotización del dólar y los días sin cambiarla (R14):** son de la extensión «Productos en dólares».
+- **R23.1** **Lo de Ferrebress en el núcleo de Administración:** el redondeo (R3), los márgenes rápidos (R4), los datos del negocio, el CUIT y el certificado de ARCA y el monto para pedir el DNI (R16.1), las categorías de gastos (R20.2, R20.3) y el fondo para el cambio (R20.1), que cada cierre de caja propone (14 · R5.1); y el acceso a Lectores (08).
+- **R23.4** **Con «Administración completa»:** los demás ajustes de Ferrebress (R8, R12, R14.4, R15, R17 a R19, R20.1 salvo el fondo para el cambio, y los demás de R16.1: el plazo de una factura pendiente y los días del enlace a la factura) y Archivos de listas (R10). Sin ella, cada archivo de una lista se borra solo, como dice R8.
+- **R23.6** **La cotización del dólar y los días sin cambiarla (R14.1 a R14.3):** son de la extensión «Productos en dólares».
 
 ## Escenarios
 
@@ -324,9 +321,9 @@ Van en el grupo de los precios (R1.3).
   cambiar otros precios, **entonces** no se aplica y se vuelve a ver cuántos cambian ahora, para
   confirmar de nuevo.
 - **E25** **Dado** los márgenes de arranque, **cuando** se cambia el 100 por 150, **entonces** quedan
-  300, 200, 150, 50 y 25, y la tecla 3 elige 150.
+  300, 200, 150, 50 y 25, y el tercero elige 150.
 - **E26** **Dado** los márgenes de arranque, **cuando** se cambia el 25 por 400, **entonces** se
-  ordenan solos: 400, 300, 200, 100 y 50, y la tecla 1 elige 400.
+  ordenan solos: 400, 300, 200, 100 y 50, y el primero elige 400.
 - **E27** **Dado** los márgenes de arranque, **cuando** se cambia el 50 por 200, **entonces** no se
   guarda y se dice que ya hay un margen rápido de 200 %.
 - **E28** **Dado** un margen rápido, **cuando** se escribe 0, 10.001, un número con decimales o se
@@ -422,7 +419,7 @@ Van en el grupo de los precios (R1.3).
   clave, las cinco andan sin tocar ningún interruptor.
 - **E90** **Dado** «Lectores de listas» prendido y «Chat con la IA» apagado, **cuando** se mira la
   pantalla, **entonces** cada uno muestra su gasto del mes y su modelo por separado.
-- **E100** **Dado** «Administración completa» sin instalar, **cuando** un Administrador abre Más → Administración, **entonces** ve el redondeo, los márgenes rápidos, la zona horaria, los datos del negocio y la factura, las categorías de gastos, Anomalías y Lectores, y nada más.
+- **E100** **Dado** «Administración completa» sin instalar, **cuando** un Administrador abre Más → Administración, **entonces** ve el redondeo, los márgenes rápidos, la zona horaria, los datos del negocio y la factura (el monto para pedir el DNI), las categorías de gastos, el fondo para el cambio, Anomalías y Lectores, y nada más.
 - **E101** **Dado** «Administración completa» sin instalar, **cuando** se vende con un descuento del 12 %, **entonces** vale el tope de arranque, 10 %, aunque nadie lo pueda ver ni cambiar.
 - **E103** **Dado** «Administración completa» instalada y «Conteos» instalada, **cuando** se abre Administración, **entonces** está el grupo del depósito con los ajustes de los conteos.
 - **E106** **Dado** «Administración completa» sin instalar, **cuando** se busca Archivos de listas, **entonces** no está, y un archivo de una lista que nunca se aplicó se borra solo a los 30 días.

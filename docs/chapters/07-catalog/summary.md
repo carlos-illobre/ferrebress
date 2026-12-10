@@ -11,7 +11,7 @@ aprobadas; **b2**, la foto, en dos: **b2a**, desde el mismo dispositivo, con sus
 aprobadas; **b2b**, que la computadora se la pida al celular, con su regla (R8.12) aprobada. Etapa
 c: reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** Núcleo: las etapas a y b. La etapa c es la extensión «Duplicados e historia»; buscar con una foto pide además «IA» (R17).
+**Entrega:** Núcleo: las etapas a y b. La etapa c es la extensión «Duplicados e historia»; buscar con una foto pide además «IA» (R17). Sin «Atajos de teclado» (Zócalo 13), todo se hace con el mouse, y la búsqueda sigue andando con un lector por USB (R17.5).
 
 ## Lo confirmado
 
@@ -54,11 +54,12 @@ c: reglas y pantallas aprobadas (etapa 1).
 - **Permisos:** «Cambiar márgenes» y «Cambiar los datos de un producto» (la unidad y el IVA); con
   «Ver costos» (08 · R1.2) se ven el margen, los proveedores, los costos y «Así se calcula», y sin
   él, solo el precio de venta (R4.1). Ver el catálogo y los precios de venta pide solo la sesión.
-- **Teclado en la computadora:** ↑ ↓ cambian de producto sin salir de la búsqueda; ocho letras
-  fijas para la lista y la ficha juntas: «/» vuelve a la búsqueda, Alt + E escanea con el celular,
-  Alt + 1 a 5 eligen el margen y Alt + M lleva a otro margen. Lo demás de la ficha (la unidad, el
-  IVA, «Así se calcula», el código de barras, la foto, el stock, los proveedores, unir, la historia)
-  está en su menú «Otras cosas», que abre Alt + . (Zócalo 00 · R2.14).
+- **«Otras cosas» de la ficha:** la unidad, el IVA, «Así se calcula», el código de barras, la foto,
+  el stock, los proveedores, unir y la historia (Zócalo 00 · R2.14). Todo se hace con el mouse.
+- **Atajos de arranque (con «Atajos de teclado», Zócalo 13):** ↑ ↓ cambian de producto sin salir de
+  la búsqueda; ocho letras fijas para la lista y la ficha juntas: «/» vuelve a la búsqueda, Alt + E
+  escanea con el celular, Alt + 1 a 5 eligen el margen y Alt + M lleva a otro margen; Alt + . abre
+  «Otras cosas» (R17.5).
 - **El código de barras (b1):** uno por producto; lo pone la lista, como viene, o se carga a mano
   (de 4 a 32 letras y números, sin los signos) desde la ficha, escaneado o tipeado, con «Cambiar los datos de un producto». Cargado
   o sacado a mano, ninguna lista lo vuelve a tocar. Si otro producto lo tiene, se guarda igual y se
@@ -101,7 +102,7 @@ Sus reglas están en las secciones 9 a 16 de [rules.md](rules.md).
   distintos», que no vuelve a aparecer, y «Después». En las seguras, «Es el mismo» es el botón
   principal; las «Claude: puede ser» van al final de la cola, con «Después» como botón principal.
 - **Une y separa** quien tiene «Unir productos», que necesita también «Ver costos» (08); al instalar,
-  el Administrador (02 · R7.4).
+  el Administrador (Zócalo 02 · R7.4).
 
 ### Unir
 

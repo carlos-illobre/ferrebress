@@ -39,7 +39,7 @@ aunque el sistema diga que no hay.
   |---|---|
   | Ajustar stock | Corregir el stock a mano con «Hay N» y «Sacar N», deshacerlo, cerrar un fallado, entero o en parte, o cambiarle el proveedor, y cerrar un conteo (16) |
 
-  Como todo permiso nuevo, se le suma solo al rol Administrador (02 · R7.4).
+  Como todo permiso nuevo, se le suma solo al rol Administrador (Zócalo 02 · R7.4).
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
   qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (Zócalo 05 · R1.2).
   Lo que no se puede usar no aparece (Zócalo 02 · R7.7).
@@ -135,7 +135,7 @@ aunque el sistema diga que no hay.
 ## 5. Corregir el stock a mano
 
 - **R5.1** **«Hay N»,** en la ficha del producto, es la acción principal de su parte de stock
-  (00 · R1.12): se dice cuántas hay y el sistema calcula la
+  (Zócalo 00 · R1.12): se dice cuántas hay y el sistema calcula la
   diferencia. Antes de confirmar se ve la cuenta («Había 12, hay 9: se restan 3»). Vale para un
   producto «sin contar», que pasa a tener ese número (R2.2), y vale 0. No cuenta como un conteo
   para «Para contar» (16 · R7.3).
@@ -317,6 +317,8 @@ aunque el sistema diga que no hay.
 - **R11.1** **Este capítulo es del núcleo:** entero (Zócalo 07 · R1.1).
 - **R11.2** **Sin la extensión «Conteos» (16):** un producto «sin contar» pasa a tener un número solo con una corrección a mano (R5), y no se ven los sectores.
 - **R11.3** **Sin la extensión «Productos propios y combos»:** no hay combos que descuenten sus componentes.
+- **R11.4** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse. Con ella, las teclas de
+  cada pantalla son sus atajos de arranque ([pantallas](screens.md)).
 
 ## Escenarios
 
@@ -385,7 +387,7 @@ aunque el sistema diga que no hay.
   de «Pasillo 2», cada grupo en orden alfabético, y al final el que no tiene sector, en «Sin
   sector».
 - **E113** **Dado** la lista de Stock en la computadora, **cuando** se abre un producto, **entonces**
-  su tarjeta de stock se ve al costado, con la pantalla dividida, y la lista sigue a la vista; ↑ ↓ eligen otro y la tarjeta cambia a ese.
+  su tarjeta de stock se ve al costado, con la pantalla dividida, y la lista sigue a la vista; tocar otro, o con «Atajos de teclado» ↑ ↓, lo elige y la tarjeta cambia a ese.
 
 ### Lo que mueve el stock
 

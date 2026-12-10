@@ -17,11 +17,10 @@ entero (Zócalo 05).
   Depósito, Compras, Clientes, Caja y Negocio. En «Catálogo», por ejemplo, van los cambios de un
   producto, las listas, unir y separar productos, «Son distintos», cada sugerencia de Claude, «Buscar
   duplicados», elegir el proveedor en uso y buscar con una foto (07 · R5.1, R16.3; 08 · R9.1, R16.1).
-- **R2.5** **Los datos personales de alguien de afuera** (punto «Lo privado»): el teléfono, el DNI o
-  CUIT, la razón social, el domicilio, el correo y la nota de un cliente (13 · R12.1), y el contacto
-  del vendedor de un proveedor (08 · R9.1). El CUIT de un proveedor es el de un negocio, no un dato
-  personal: se guarda con su valor (08 · R2.1). Así borrar los datos de un cliente a pedido (13 ·
-  R10.6) sirve.
+- **R2.5** **Los datos personales de alguien de afuera** (punto «Lo privado»; Zócalo 05 · R2.5) son
+  los de la lista de 13 · R12.3, de clientes y de proveedores: de un cambio se anota qué dato cambió,
+  sin sus valores, y no deja pasar ninguno. Así borrar los datos de un cliente a pedido (13 · R10.6)
+  sirve.
 
 ## 3. Quién lo ve
 
@@ -40,6 +39,9 @@ entero (Zócalo 05).
 - **E60** **Dado** un cliente al que le cambian el teléfono y el domicilio, **cuando** se mira el
   detalle de la acción, **entonces** dice que cambiaron el teléfono y el domicilio, sin el valor de
   antes ni el de después.
+- **E68** **Dado** un proveedor al que le cambian el CUIT, la razón social y el teléfono del vendedor,
+  **cuando** se mira el cambio, **entonces** dice qué datos cambiaron, quién y cuándo, sin los valores
+  de antes ni los nuevos (13 · R12.3).
 - **E61** **Dado** dos productos unidos y una venta cobrada, **cuando** se filtra por tipo,
   **entonces** la unión está en el grupo «Catálogo» y la venta, en «Vender».
 - **E66** **Dado** una IA conectada por una persona, **cuando** consulta las ventas de la semana, **entonces** queda anotado que esa persona, vía IA, consultó las ventas de la semana, sin los importes de la respuesta.

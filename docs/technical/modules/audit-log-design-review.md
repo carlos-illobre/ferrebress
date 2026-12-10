@@ -763,7 +763,7 @@ Carlos.
 ### T.16 Alt N para «3 nuevas» — Mejora
 
 - **Dónde:** § 8 (`NewOnes`, «Las teclas»).
-- **Qué veo:** la maqueta da Alt N y Zócalo 00 · R2.8 pide un atajo por botón; el diseño no lo nombra.
+- **Qué veo:** la maqueta da Alt N y Zócalo 13 · R3.1 pide un atajo por botón; el diseño no lo nombra.
 
 ### T.17 `mobile-data.md` y § 7.3 — Mejora
 

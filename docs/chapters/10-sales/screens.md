@@ -11,7 +11,7 @@ Las reglas están en [rules.md](rules.md) y sus partes
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con la extensión «Atajos de teclado» (Zócalo 13), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado. En el celular el cursor no arranca en una caja
   de texto (Zócalo 00 · R2.12).
 - **Los estados de siempre:** cargando (Zócalo 00 · R7); sin conexión (lo que anda sin conexión sigue
@@ -21,9 +21,11 @@ Valen para todas, salvo que se diga otra cosa:
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso (R1.2).
 - **Los errores van en el lugar** y dicen qué hacer; nada pide confirmación, salvo anular y los
   reintegros (R1.9).
-- **Teclado (computadora):** cada pantalla dice qué acciones llevan letra fija (como mucho ocho,
-  Zócalo 00 · R2.8) y qué opciones tiene cada menú «Otras cosas» (Zócalo 00 · R2.14); qué letra lleva cada una se define con la
-  maqueta, con las reglas de Zócalo 00 · R2.
+- **«Otras cosas»:** cada pantalla dice qué opciones tiene cada menú «Otras cosas» (Zócalo 00 · R2.14).
+- **Atajos de arranque (computadora, con «Atajos de teclado»):** cada pantalla dice qué acciones llevan
+  letra fija (como mucho ocho, Zócalo 13 · R3.1); qué letra lleva cada una se define con la maqueta,
+  con las reglas de Zócalo 13. Sin la extensión, todo se hace con el mouse, también «Cobrar», y el
+  lector de mostrador sigue andando en el buscador (R6.8, R20.5).
 
 ## 1. Vender
 
@@ -37,7 +39,7 @@ La venta en curso. Es lo primero que se abre (R1.1).
   unidad, precio de una unidad e importe (R2.3), con lo que cada uno avise: no alcanza el stock, hay
   apartados, dado de baja, sin precio, precio a mano, por debajo del costo, precio que cambió
   (R2.5 a R2.7, R2.12, R3.2). Debajo de un renglón, su descuento (R3.5). Con «Ver costos», el costo y
-  el margen, ocultos al entrar hasta que se piden con su control de mostrar u ocultar (R2.3).
+  el margen, que se ven u ocultan con el ojo de arriba, sin un control propio de Vender (R2.3).
 - **El cliente,** si se eligió, con su teléfono, su saldo y sus avisos (R4.3).
 - **La cuenta del total:** la suma, el descuento sobre el total, el recargo o descuento por medio de
   pago, el redondeo y el total, cada uno en su renglón (R3.7). Cada número deja ver su cuenta.
@@ -72,7 +74,7 @@ La venta en curso. Es lo primero que se abre (R1.1).
 
 **Vacía:** dice que se busque o se lea un producto para empezar; el buscador ya está listo.
 
-**Teclado (computadora):** todo sin sacar las manos del teclado. ↑ ↓ recorren los resultados sin
+**Atajos de arranque (computadora, con «Atajos de teclado»):** todo se puede hacer sin sacar las manos del teclado. ↑ ↓ recorren los resultados sin
 sacar el cursor del buscador y Enter agrega el elegido; con el buscador vacío, ↑ ↓ recorren los
 renglones.
 
@@ -128,8 +130,8 @@ un renglón sin precio (R2.7, R2.14).
 (R5.10). Vinculados, el otro dispositivo muestra «Cobrada» (R6.2). Si otra persona ya la había
 cobrado, dice quién y cuándo (R6.6).
 
-**Teclado (computadora):** Enter cobra; Esc vuelve a la venta. Es una hoja encima de la venta, con
-su propio tope (Zócalo 00 · R2.8): una letra fija por cada medio de pago (Efectivo, Débito, Crédito,
+**Atajos de arranque (computadora, con «Atajos de teclado»):** Enter cobra; Esc vuelve a la venta. Es una hoja encima de la venta, con
+su propio tope (Zócalo 13 · R3.1): una letra fija por cada medio de pago (Efectivo, Débito, Crédito,
 Transferencia o QR, Cuenta corriente y, si lo hay, Saldo a favor), otra para «Paga con» y otra para
 «Factura A», ocho en total. Quitar un medio cargado, en su menú «Otras cosas».
 
@@ -186,7 +188,7 @@ Las ventas ya cobradas (R12).
 **Vacía:** «Todavía no hay ventas hoy»; al buscar sin resultados, que se pruebe con otro dato o,
 con el permiso, «Cambio sin la venta».
 
-**Teclado (computadora):** las letras fijas son tres: Alt + B, el buscador; y en la venta abierta,
+**Atajos de arranque (computadora, con «Atajos de teclado»):** las letras fijas son tres: Alt + B, el buscador; y en la venta abierta,
 Alt + F, mandar la factura, y Alt + C, cambiar o devolver, lo que más se hace con una venta ya
 cobrada. ↑ ↓ recorren las ventas y Enter abre la elegida. El resto (anular, corregir, marcar
 «hecho» un reintegro, reintentar la factura rechazada o emitirla con la fecha de hoy) va en «Otras cosas»
@@ -222,7 +224,7 @@ devoluciones»; sin la venta, «Aceptar cambios sin la venta» (R15.1, R16.1).
 **Sin conexión:** el cambio anda; la devolución sin llevarse nada y el cambio sin la venta, en gris
 (R15.14, R16.5).
 
-**Teclado (computadora):** ↑ ↓ recorren los renglones, una letra fija marca «Fallado», otra pasa a
+**Atajos de arranque (computadora, con «Atajos de teclado»):** ↑ ↓ recorren los renglones, una letra fija marca «Fallado», otra pasa a
 lo que se lleva y Enter en el último paso confirma.
 
 ## 6. Vender → Presupuestos
@@ -243,7 +245,7 @@ nuevo, que lleva a Vender.
 
 **Vacía:** dice que un presupuesto se arma en Vender y se guarda con «Guardar como presupuesto».
 
-**Teclado (computadora):** una letra fija para el buscador; ↑ ↓ recorren y Enter abre; en el
+**Atajos de arranque (computadora, con «Atajos de teclado»):** una letra fija para el buscador; ↑ ↓ recorren y Enter abre; en el
 presupuesto abierto, letras fijas para convertir y para mandar. En «Otras cosas» del presupuesto, editarlo,
 bajar el PDF y borrarlo; en «Otras cosas» de la pantalla, el filtro por estado y empezar uno nuevo.
 
@@ -271,7 +273,7 @@ cancelados.
 
 **Vacía:** «No hay pedidos de clientes», con cómo tomar uno.
 
-**Teclado (computadora):** letras fijas para tomar un pedido y para el buscador; ↑ ↓ recorren y
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para tomar un pedido y para el buscador; ↑ ↓ recorren y
 Enter abre; en el pedido abierto, letras fijas para avisar y para convertir. Cancelarlo, en «Otras cosas»
 del pedido; los filtros, en «Otras cosas» de la pantalla.
 
@@ -291,7 +293,7 @@ compras»; lo ya pasado dice «En para comprar» (R19.5).
 
 **Vacía:** «En este período no se anotó nada», con cómo se anota desde la venta.
 
-**Teclado (computadora):** ↑ ↓ recorren y Enter abre un grupo; Alt + C pasa el elegido a «para
+**Atajos de arranque (computadora, con «Atajos de teclado»):** ↑ ↓ recorren y Enter abre un grupo; Alt + C pasa el elegido a «para
 comprar», Alt + 5 a Alt + 8 eligen el motivo y Alt + P, con la letra del período, lo cambia
 (R19.4). En «Otras cosas» de la pantalla, el período y el filtro por motivo, repetidos, y
 actualizar; en «Otras cosas» de un grupo de descripción libre, «Juntar con…».
@@ -312,7 +314,7 @@ con «Deshacer»; y devolver uno ya revisado a la lista con «Volver a revisar»
 
 **Vacía:** «No hay ítems libres para revisar».
 
-**Teclado (computadora):** ↑ ↓ recorren, una letra fija busca el producto del elegido y otra lo
+**Atajos de arranque (computadora, con «Atajos de teclado»):** ↑ ↓ recorren, una letra fija busca el producto del elegido y otra lo
 marca revisado. El filtro de los ya revisados, en «Otras cosas» de la pantalla; «Volver a revisar», en
 «Otras cosas» de un ítem ya revisado.
 

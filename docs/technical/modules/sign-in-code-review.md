@@ -433,7 +433,7 @@ de dispositivo), falta escribirlo.
 ### 9.3 Google sin tecla ni marca — Mejora
 
 La maqueta tiene «Continuar con Google» con `data-mark` y Alt G (`sign-in/adapted/index.html:86-88`) y
-Zócalo 00 · R2.8 pide una tecla para todo botón. En el código, el botón vive en un marco de otra página (la
+Zócalo 13 · R3.1 pide una tecla para todo botón. En el código, el botón vive en un marco de otra página (la
 excepción de la política de contenido) y no tiene tecla ni lo recorren las flechas. Puede ser una
 excepción razonable, pero no está escrita en ningún documento.
 

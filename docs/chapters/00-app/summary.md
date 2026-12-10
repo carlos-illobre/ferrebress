@@ -16,13 +16,20 @@ completas en [rules.md](rules.md).
   · Ítems libres; Depósito: Stock · Fallados · Para comprar · Pedidos a proveedores · Recibir ·
   Conteos; Negocio: Resumen · Ventas · Compras · Inventario · Gastos · Para el contador · Clientes ·
   Proveedores · Lo que no se vendió) (R1.1, R1.2).
+- **El ojo:** oculta los costos, los márgenes, la ganancia, la caja y sus cierres, las ventas del
+  día, la deuda con proveedores, las cuentas corrientes y «Cómo va el negocio»; los precios de venta
+  y el total de la venta en curso, siempre a la vista; Vender no tiene ojo propio (R1.13).
 - **Números del menú:** Duplicados, stock bajo en Depósito, facturas vencidas en Negocio y en
   Proveedores (R1.9).
 - **Formatos:** «$ 45.500», los precios con los decimales del paso de redondeo (los costos y los
   importes de un comprobante de compra, con centavos); las deudas y los totales, en pesos enteros si
   el paso es de $ 1 o más, y si no, con los decimales del paso; el total que se cobra y la deuda con
   proveedores, siempre exactos; cantidades con su unidad («3 un.», «1,5 kg», «2 m», «0,5 L») (R8).
-- **Lo privado:** la captura tapa los datos de clientes y todo lo que pide «Ver costos» (R9.4).
+- **Lo privado:** la captura tapa todos los datos personales de 13 · R12.3 (también la razón social)
+  y todo lo que pide un permiso para verse: costos, ganancia, deuda con proveedores, cierres de caja y
+  datos de clientes (R9.4).
+- **La marca:** el nombre «Ferrebress», el logo oficial (la F de cintas) y «Ferrebress pruebas» en el
+  ambiente de pruebas; las paletas son de Zócalo (R13).
 - **Medios de pago:** cada uno con su color, en las cuatro paletas (R11.10).
 
 ## Lo que falta decidir

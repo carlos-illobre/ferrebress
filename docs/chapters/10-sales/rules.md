@@ -41,9 +41,10 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   de Números del negocio (14); **cuánto hay y los fallados,** de Stock (09); **«Para comprar» y
   recibir la mercadería,** de Compras (11); **lo que se guarda en el dispositivo y cómo se manda,** de
   Sin conexión (15). Acá se dice solo lo que hace la venta con cada uno.
-- **Qué acciones llevan letra fija y qué va en cada menú «Otras cosas»** lo dicen las pantallas
-  ([screens.md](screens.md)); qué letra lleva cada una se define con la maqueta (etapa 2), con las
-  reglas del teclado de siempre (Zócalo 00 · R2).
+- **Qué va en cada menú «Otras cosas»** (Zócalo 00 · R2.14) y **qué acciones llevan atajo de
+  arranque** lo dicen las pantallas ([screens.md](screens.md)); los atajos son de la extensión
+  «Atajos de teclado» (Zócalo 13), y qué letra lleva cada uno se define con la maqueta. Sin ella, todo
+  se hace con el mouse (R20.5).
 
 ## 1. La pantalla y los permisos
 
@@ -68,7 +69,7 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   | Aceptar cambios sin la venta | Aceptar un cambio o una devolución sin encontrar la venta (R16) |
   | Ver lo que no se vendió | Ver Negocio → Lo que no se vendió (R19) |
 
-  Como todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4). «Aceptar cambios sin
+  Como todo permiso nuevo, se le suman solos al rol Administrador (Zócalo 02 · R7.4). «Aceptar cambios sin
   la venta» no se suma solo a ningún otro rol.
 - **R1.3** **Unos incluyen a otros** (02 · R7.1): todos incluyen «Vender», menos «Ver lo que no se
   vendió»; «Vender sobre el límite» incluye «Vender en cuenta corriente»; «Ver ventas de otros días»
@@ -84,9 +85,9 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
 - **R1.5** **Sin «Vender»,** la parte Vender no está en el menú (Zócalo 02 · R7.7). Los precios y el stock
   se siguen viendo en el Catálogo, con solo la sesión (07 · R4.1).
 - **R1.6** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada,
-  diciendo qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (05
+  diciendo qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (Zócalo 05
   · R1.2). Lo que llega hecho sin conexión se controla al llegar: lo de quien nunca tuvo el permiso
-  se rechaza, y lo de quien lo perdió después de hacerlo queda sin aplicar, para revisar (15 ·
+  se rechaza, y lo de quien lo perdió después de hacerlo queda sin aplicar, para revisar (Zócalo 08 ·
   R8.4).
 - **R1.7** **Lo que anda sin conexión,** en un dispositivo con «Trabajar sin conexión» (15): vender,
   cobrar, dejar en espera, anotar «No llevó», anular, corregir, cambiar y vender en cuenta corriente
@@ -113,10 +114,10 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   para el siguiente. Agregar un producto que ya está en la venta suma 1 a su renglón; no crea otro.
 - **R2.3** **Un renglón muestra** la descripción, la cantidad con su unidad, el precio de una unidad
   y el importe (R3.1), más lo que avise (R2.5 a R2.7). Con «Ver costos», el costo y el margen de
-  cada renglón quedan ocultos hasta que la persona los pide, con un control que los muestra y los
-  vuelve a ocultar: al entrar a Vender arrancan ocultos, para que no los vea el cliente del otro
-  lado del mostrador. Sin «Ver costos», el control no está. La cantidad y el precio se cambian en el renglón; un renglón se quita con un toque o una
-  tecla, con «Deshacer».
+  cada renglón se ven u ocultan con el ojo de arriba, el mismo de toda la aplicación (Zócalo 00 ·
+  R1.13; 00 · R1.13), para que no los vea el cliente del otro lado del mostrador: Vender no tiene un
+  control propio. El precio, los renglones y el total de la venta en curso se ven siempre. La cantidad y el precio se cambian en el renglón; un renglón se quita con un toque (con
+  «Atajos de teclado», también con una tecla), con «Deshacer».
 - **R2.4** **Las cantidades:** mayores que cero. Por unidad («un.»), enteras; en kg, hasta dos
   decimales; en m y en L, hasta uno. Una cantidad que no vale no se guarda y se dice en el lugar por
   qué.
@@ -148,7 +149,7 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   producto», «Cargárselo a un producto» (07 · R7.5), que lo busca, le guarda el código y lo agrega a
   la venta. Sin hacer nada, el aviso se cierra y se sigue leyendo.
 - **R2.11** **Ventas en espera:** una venta a medio armar se deja en espera, para atender a otro
-  cliente, y se retoma con un toque o una tecla. Cuántas a la vez por dispositivo lo fija
+  cliente, y se retoma con un toque (con «Atajos de teclado», también con una tecla). Cuántas a la vez por dispositivo lo fija
   Administración (R9.5); de arranque, 5. Llegado el tope, no se puede dejar otra en espera y se dice
   por qué. Cada una muestra cuándo se dejó, quién la dejó, su cliente si tiene, cuántos renglones y
   su total. Son del dispositivo: las ve y las retoma quien lo usa con «Vender».
@@ -300,13 +301,13 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   resumen (R5.10) y queda vacío.
 - **R6.3** **El celular como lector en la venta:** la cámara sigue leyendo hasta que se la cierra.
   Cada código leído va a la venta (agrega el producto o suma 1 a su renglón, R2.2) y el celular suena
-  o vibra. En el resto de la aplicación lee uno y se cierra (03 · R9.2). La caja para tipear el
-  código sigue estando (Zócalo 03 · R9.3), y la cámara se apaga sola como siempre (03 · R9.2).
+  o vibra. En el resto de la aplicación lee uno y se cierra (Zócalo 03 · R9.2). La caja para tipear el
+  código sigue estando (Zócalo 03 · R9.3), y la cámara se apaga sola como siempre (Zócalo 03 · R9.2).
 - **R6.4** **La computadora lee con el celular vinculado** (Zócalo 03 · R9.5), también de corrido: cada
   código que lee el celular cae en la venta de los dos.
 - **R6.5** **«Pasar a la caja»:** una venta armada en un celular se manda a la computadora del
   mostrador, donde queda en espera aunque la esté usando otra persona. Si hay más de una computadora
-  con Vender abierto, se elige a cuál, por su nombre (04); si hay una sola, va a esa sin preguntar.
+  con Vender abierto, se elige a cuál, por su nombre (Zócalo 04 · R9); si hay una sola, va a esa sin preguntar.
   En el celular la venta queda vacía. En la computadora aparece entre las ventas en espera, con
   quién la pasó y cuándo, y no cuenta para el tope de R2.11. La cobra quien esté en la computadora,
   con sus propios permisos. Necesita conexión.
@@ -315,6 +316,10 @@ Las pantallas, por su funcionalidad, están en [screens.md](screens.md).
   mientras la otra la cobra: vale lo primero que llega.
 - **R6.7** **Una venta pasada a la caja que nadie cobra** sigue en espera hasta que se cobra o se
   vacía (R2.12). Quien la pasó la ve como «Pasada a la caja» hasta entonces.
+- **R6.8** **El lector de mostrador (por USB):** escribe el código en la búsqueda de la venta y aprieta
+  Enter; la búsqueda es un formulario que se manda con Enter, como cualquiera del navegador, así que
+  agrega el producto (o suma 1 a su renglón, R2.2) con o sin «Atajos de teclado», y el cursor vuelve
+  a la búsqueda para la lectura siguiente (Zócalo 03 · R9.9; 07 · R7.6).
 
 ## 7. Combos, productos propios, servicios y dólares
 
@@ -436,7 +441,7 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   límite de cuenta corriente y el posible cliente duplicado (13), el cierre «con ventas que llegaron
   después» (14) y «Hecho sin conexión» (15).
 - **R9.5** **Los números que este capítulo suma a Administración** (constitución, XIII), en un grupo
-  «Vender» y otro «Factura». Los cambia quien tiene «Cambiar los ajustes» (06 · R1.4), con las reglas
+  «Vender» y otro «Factura». Los cambia quien tiene «Cambiar los ajustes» (Zócalo 06 · R1.4), con las reglas
   de cualquier ajuste (Zócalo 06 · R2). El rango de cada uno está en Administración (06 · R15.1, R16.1):
 
   | Ajuste | Qué fija | De arranque |
@@ -456,8 +461,8 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   | Datos del negocio | Razón social, domicilio, condición frente al IVA, punto de venta, logo y teléfono (R10.1, R11.6) | Se cargan |
   | CUIT y certificado de ARCA | Solo con «Cargar el certificado de ARCA», del Superadministrador (R10.13) | Se cargan |
 
-  No son ajustes de este capítulo, que solo los usa: las horas para vender sin conexión (Zócalo 06 · R11.1,
-  R8.5), y la cotización del dólar y los días sin cambiarla (08 · R15, R7.10).
+  No son ajustes de este capítulo, que solo los usa: las horas para vender sin conexión (Zócalo 06 · R11.1;
+  R8.5), y la cotización del dólar y los días sin cambiarla (08 · R15; R7.10).
   Cambiar un ajuste vale desde la venta siguiente: una venta ya cobrada no cambia.
 
 ## 20. El núcleo y las extensiones
@@ -466,6 +471,9 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **R20.2** **Las extensiones de este capítulo:** «Productos propios y combos» (los combos, los productos propios y los servicios de R7) y «Productos en dólares» (lo que se vende en dólares, R7); «Sin conexión» (R8, con el capítulo 15). La pantalla «Lo que no se vendió» (R19.4) es de «Cómo va el negocio completo» (14); anotar «No llevó» es del núcleo.
 - **R20.3** **Sin «Sin conexión»:** vender necesita conexión: sin ella, Vender se ve gris con «Sin conexión», no se cobra y la venta en curso sigue en la pantalla, sin guardarse en el dispositivo, hasta que vuelve la conexión (Zócalo 00 · R12.5).
 - **R20.4** **Sin «Productos propios y combos»:** la búsqueda de la venta no trae combos, productos propios ni servicios; un ítem libre se vende igual.
+- **R20.5** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse, también cobrar («Cobrar»
+  se toca), y el lector de mostrador sigue andando (R6.8). Con ella, las teclas de cada pantalla, Enter
+  para «Cobrar» incluido, son sus atajos de arranque ([pantallas](screens.md)).
 
 ## Escenarios
 
@@ -590,9 +598,13 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
   ese margen.
 - **E048** **Dado** una persona sin «Cambiar márgenes», **cuando** mira un renglón, **entonces** no ve
   el margen ni cómo cambiarlo.
-- **E340** **Dado** una persona con «Ver costos», **cuando** entra a Vender con renglones en la venta,
-  **entonces** el costo y el margen están ocultos; **cuando** los pide, se ven en cada renglón, y
-  **cuando** los vuelve a ocultar, desaparecen. Sin «Ver costos», no hay cómo pedirlos.
+- **E340** **Dado** una persona con «Ver costos» y el ojo de arriba en «ocultar», **cuando** entra a
+  Vender con renglones en la venta, **entonces** el costo y el margen de cada renglón se ven como
+  «$ ••••», y el precio de cada renglón y el total, a la vista; **cuando** toca el ojo, el costo y el
+  margen se ven, y **cuando** lo vuelve a tocar, se ocultan. Sin «Ver costos», el costo y el margen
+  no están, con o sin el ojo.
+- **E351** **Dado** E340 con los importes a la vista, **cuando** sale de Vender, cierra la aplicación
+  y vuelve a entrar en ese dispositivo, **entonces** siguen a la vista: no se ocultan solos.
 - **E049** **Dado** el tope de descuento en 10 % y una persona con «Vender» y nada más, **cuando**
   hace un descuento de 10 % sobre un total de $ 20.000, **entonces** se ve un renglón «Descuento
   10 %  − $ 2.000» y el total es $ 18.000.
@@ -700,10 +712,13 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **E086** **Dado** lo mismo, **cuando** se lee dos veces el código del mismo producto, **entonces**
   su renglón queda en 2.
 - **E087** **Dado** el celular en el Catálogo, **cuando** se lee un código, **entonces** la cámara se
-  cierra sola (03 · R9.2).
+  cierra sola (Zócalo 03 · R9.2).
 - **E088** **Dado** la computadora en Vender con el celular vinculado, **cuando** se toca «Escanear»
   y el celular lee dos códigos, **entonces** los dos productos quedan en la venta, en los dos
   dispositivos, sin volver a tocar «Escanear».
+- **E349** **Dado** la computadora en Vender sin «Atajos de teclado» y un lector de mostrador por USB,
+  **cuando** lee dos veces el código de un producto, **entonces** el producto queda en la venta con
+  2 y el cursor sigue en la búsqueda.
 - **E089** **Dado** una venta armada en un celular, **cuando** se toca «Pasar a la caja»,
   **entonces** el celular queda vacío y en la computadora del mostrador, que usa otra persona, la
   venta aparece en espera con quién la pasó.
@@ -894,4 +909,6 @@ dispositivo, cómo va cifrado y cómo se manda es de ese capítulo; acá, lo que
 - **E344** **Dado** «Sin conexión» sin instalar y una venta de 3 renglones armada, **cuando** se corta internet, **entonces** «Cobrar» se ve gris con «Sin conexión», los 3 renglones siguen y al volver la conexión se cobra.
 - **E345** **Dado** «Productos propios y combos» sin instalar, **cuando** se busca «copia de llave» en la venta, **entonces** no aparece ningún servicio, y se puede vender como ítem libre.
 - **E346** **Dado** «Cómo va el negocio completo» sin instalar, **cuando** se anota «No llevó» en una venta, **entonces** queda anotado, y se ve en «Lo que no se vendió» cuando la extensión se instala.
+- **E350** **Dado** «Atajos de teclado» sin instalar y una venta armada en la computadora, **cuando**
+  se aprieta Alt + B, **entonces** no pasa nada; **y cuando** se toca «Cobrar», se abre el cobro.
 - **E347** **Dado** un cliente que pide factura A, **cuando** se cobra, **entonces** se emite como dice R10, sin ninguna extensión instalada.

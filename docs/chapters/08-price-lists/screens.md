@@ -7,10 +7,10 @@ Las reglas están en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con la extensión «Atajos de teclado» (Zócalo 13), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
 - **Los estados de siempre:** cargando (Zócalo 00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R1.5), sin permiso (Zócalo 00 · R2, Zócalo 02 · R7.7) y vacía (su título y la acción; la explicación en «?», Zócalo 00 · R3.6).
+  «Reintentar», R1.5), sin permiso (Zócalo 00 · R1.8; Zócalo 02 · R7.7) y vacía (su título y la acción; la explicación en «?», Zócalo 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.6).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso
   (R1.2).
@@ -50,7 +50,7 @@ Los proveedores y la entrada para subir una lista.
 **Vacía:** sin proveedores, dice que el primer paso es subir la primera lista (o dar de alta un
 proveedor, según los permisos de quien mira).
 
-**Teclado (computadora):** letras fijas para subir una lista y para ir al buscador; ↑ ↓ recorren los
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para subir una lista y para ir al buscador; ↑ ↓ recorren los
 proveedores sin sacar el cursor del buscador; Enter abre el elegido. En «Otras cosas» de cada proveedor,
 «Subir lista» de ese proveedor y, en los dados de baja, «Reactivar»; en «Otras cosas» de la pantalla, dar
 de alta un proveedor y los filtros («En espera», «No se pudo leer», «Dados de baja»).
@@ -117,7 +117,7 @@ espera» de un proveedor.
 - Bajar el archivo original, mientras se guarde; si no, «Ya no se guarda el archivo» (R4.4).
 - Mientras se aplica, cancelar: se deshace todo y la lista sigue en espera (R4.11).
 
-**Teclado (computadora):** letras fijas para aplicar y, mientras se aplica, para cancelar; ↑ ↓
+**Atajos de arranque (computadora, con «Atajos de teclado»):** letras fijas para aplicar y, mientras se aplica, para cancelar; ↑ ↓
 recorren el detalle; Enter abre la cuenta del costo elegido. En «Otras cosas» de la pantalla, «Descartar» y
 bajar el archivo original.
 
@@ -149,7 +149,7 @@ Todo lo de un proveedor. Se llega desde la pantalla 1.
   su costo y cuántos quedan dados de baja, y confirmando; no tiene «Deshacer» (R2.4). Se vuelve
   atrás con «Reactivar», si está dado de baja (R2.5).
 
-**Teclado (computadora):** una letra fija para cada parte y otra para subir una lista. En «Otras cosas»
+**Atajos de arranque (computadora, con «Atajos de teclado»):** una letra fija para cada parte y otra para subir una lista. En «Otras cosas»
 de la ficha, agregar un descuento y dar de baja o reactivar el proveedor; en «Otras cosas» de cada
 descuento, quitarlo; ↑ ↓ con Alt cambian el orden de los descuentos.
 
@@ -161,12 +161,12 @@ Los lectores de todos los proveedores (R5.8). Se llega desde Administración.
 programador, automático o generado por IA), desde cuándo existe, qué lista leyó por última vez y si
 está activo. Se busca por proveedor.
 
-**Se puede:** desactivar un lector y volver a activarlo, con «Cambiar los ajustes» (06 · R1.4),
+**Se puede:** desactivar un lector y volver a activarlo, con «Cambiar los ajustes» (Zócalo 06 · R1.4),
 con «Deshacer». Con el mismo permiso, elegir el proveedor de un lector que vino con la aplicación y
 todavía no tiene uno, en «Otras cosas» del lector (R5.1, R5.8). La ve cualquiera con sesión, como
 Administración.
 
-**Teclado (computadora):** ↑ ↓ recorren los lectores; activar o desactivar y elegir el proveedor,
+**Atajos de arranque (computadora, con «Atajos de teclado»):** ↑ ↓ recorren los lectores; activar o desactivar y elegir el proveedor,
 en «Otras cosas» de cada lector (Zócalo 00 · R2.14).
 
 ## Lo que se agrega a Administración
@@ -198,7 +198,7 @@ Se abre dentro de «Subir una lista» (pantalla 2) cuando la IA pregunta, y desd
 - Con «Cargar listas», «Probar de nuevo con la IA» en una lista que quedó sin leer por falta de IA
   (R10.13).
 
-**Teclado (computadora):** Enter manda el mensaje, Mayús + Enter baja de renglón y Esc cierra.
+**Atajos de arranque (computadora, con «Atajos de teclado»):** Enter manda el mensaje, Mayús + Enter baja de renglón y Esc cierra.
 
 ## 7. Las ofertas
 
@@ -259,7 +259,7 @@ empieza bajando la planilla modelo.
   «Sin clave»; el interruptor, lo gastado y el modelo de cada uno de los cinco usos, con el interruptor general (Zócalo 10 · R2.5, Zócalo 10 · R2.12; 06 · R13.7); el tope mensual en dólares; y lo gastado en
   el mes, en total y por uso, con el aviso al llegar al 80 % y al alcanzarlo. **Se puede:** con
   «Cambiar la clave de la IA», «Cambiar», «Quitar» y «Probar», que dice el resultado en el lugar
-  (Zócalo 10 · R2.3, R11.4); con «Cambiar los ajustes», elegir el modelo de cada uso y cambiar el tope, que se
+  (Zócalo 10 · R2.3; R11.4); con «Cambiar los ajustes», elegir el modelo de cada uso y cambiar el tope, que se
   guardan al cambiarlos, con «Deshacer» (Zócalo 10 · R2.5, Zócalo 10 · R2.6). La ve cualquiera con sesión, sin la clave.
 - **La cotización del dólar,** entre los ajustes de precios (R15.3): el valor de ahora y desde
   cuándo. Con «Cambiar los ajustes», se escribe la nueva; antes de guardar se ve cuántos precios

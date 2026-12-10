@@ -58,6 +58,8 @@ la anterior, [`mockups/manual/final/`](mockups/manual/final/), con su diseño t�
 
 ## Cómo se trabaja con las maquetas
 
+- **Las referencias a reglas dentro de las maquetas** (sus notas, sus `changes.md` y sus
+  comentarios) usan la numeración de cuando se hicieron; la vigente es la de los capítulos.
 - **Las maquetas no llevan pruebas:** se abre cada una, en claro y en oscuro, y se mira que la
   consola no tenga errores.
 - Las rutas son relativas al kit de la versión; cada pantalla usa solo las variables del kit, nunca

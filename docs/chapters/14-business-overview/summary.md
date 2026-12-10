@@ -4,7 +4,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Entrega:** La caja es del núcleo, entera; «Cómo va el negocio», en su versión simplificada; «Cómo va el negocio completo» es una extensión (R18).
+**Entrega:** La caja es del núcleo, entera; «Cómo va el negocio», en su versión simplificada; «Cómo va el negocio completo» es una extensión. Sin «Atajos de teclado» (Zócalo 13), todo se hace con el mouse (R18).
 
 ## Lo decidido hasta ahora: la caja
 
@@ -20,7 +20,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 
 ### Contar y cerrar
 
-- **Cierra quien tiene «Cerrar la caja»;** al instalar, el Administrador (02 · R7.4). Se puede
+- **Cierra quien tiene «Cerrar la caja»;** al instalar, el Administrador (Zócalo 02 · R7.4). Se puede
   sin conexión: se cuenta con el aviso de sin conexión a la vista en cada paso, en los dos
   dispositivos, y el cierre se manda al volver, y lo esperado y la diferencia se ven recién
   entonces. El corte es el momento en que se toca «Cerrar la caja»: lo cobrado mientras se
@@ -167,7 +167,7 @@ La caja del día y su cierre, y «Cómo va el negocio»: ventas, compras, invent
 - **«Ver cómo va el negocio»:** ventas, rankings y lo que no rota, sin costos. **«Ver la ganancia»:**
   toda ganancia, también la del día en «Ventas del día» (10), gastos, resultado, dinero invertido,
   lo que deben los clientes e IVA; incluye «Ver costos» (08) y «Ver la deuda con proveedores» (11).
-  **«Cargar gastos».** Al instalar, todos van al Administrador (02 · R7.4).
+  **«Cargar gastos».** Al instalar, todos van al Administrador (Zócalo 02 · R7.4).
 
 ### Cómo se usa
 

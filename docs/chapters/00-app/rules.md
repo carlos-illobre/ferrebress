@@ -1,6 +1,6 @@
 # 00 · La aplicación: reglas
 
-Lo que Ferrebress pone en el marco de Zócalo. El marco, el teclado, los textos, la conexión, la
+Lo que Ferrebress pone en el marco de Zócalo. El marco, el foco y «Otras cosas», los textos, la conexión, la
 versión nueva, el manual, las esperas, los formatos, los errores, el ambiente de pruebas y el modo
 claro y oscuro son de Zócalo ([capítulo 00 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/00-app/rules.md));
 acá está lo de la ferretería, cada cosa en el punto de Zócalo donde se engancha. Los números de las
@@ -10,7 +10,7 @@ reglas son los mismos que en Zócalo.
 
 ## 1. El menú (punto «El menú» y «Los números del menú»)
 
-- **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra. En el celular el menú de abajo tiene cinco partes, como piden las guías de los teléfonos: Caja va como pestaña de Vender, fija al lado de la pestaña Vender (Vender · Caja · Ventas del día · Presupuestos · Pedidos de clientes), y Cierres está dentro de Caja. Caja no va nunca a «Más» (R1.11), aunque no entren las demás pestañas: es la que más se usa después de vender.
+- **R1.1** El menú tiene seis partes, en este orden: Vender · Caja · Catálogo · Depósito · Negocio · Más. Caja es una parte propia porque es la pantalla de números que más se usa y la única de quien no administra. En el celular el menú de abajo tiene cinco partes, como piden las guías de los teléfonos: Caja va como pestaña de Vender, fija al lado de la pestaña Vender (Vender · Caja · Ventas del día · Presupuestos · Pedidos de clientes), y Cierres está dentro de Caja. Caja no va nunca a «Más» (Zócalo 00 · R1.11), aunque no entren las demás pestañas: es la que más se usa después de vender.
   En la computadora va a la izquierda; en el celular, abajo. Dónde va el menú no es una regla que
   limite al director de arte: es la elección de hoy.
 
@@ -29,12 +29,19 @@ reglas son los mismos que en Zócalo.
   vencidas en Negocio y en Proveedores (11 · R8.9).
 - **R1.12** La lista con una acción por renglón de Zócalo 00 · R1.12 es, por ejemplo, Para comprar en
   el celular (11): se destaca solo la acción del primer renglón.
+- **R1.13** **Los importes sensibles de la ferretería** (punto «Los importes sensibles»; Zócalo 00 ·
+  R1.13), los que el ojo de arriba oculta como «$ ••••» en todas las pantallas: los costos y los
+  márgenes (07, 08, 10), la ganancia (14), la caja y sus cierres (14), las ventas del día (10), la
+  deuda con proveedores (11), las cuentas corrientes, con los saldos de los clientes (13), y todo
+  «Cómo va el negocio» (14). **Se ven siempre,** con el ojo cerrado, los precios de venta y el total
+  de la venta en curso, con su cobro, porque son lo que el cliente va a pagar. Cada capítulo cita esta
+  regla; Vender no tiene un ojo propio (10 · R2.3).
 
 ## 8. Los formatos (punto «Los formatos»)
 
 - **R8.2** Los importes van con «$» y punto de miles: «$ 45.500». Los precios, con los decimales del
   paso de redondeo de Administración (06 · R3.6). Los costos, los importes de un comprobante de compra
-  (11 · R6.3) y la cuenta de un número («Así se calcula», R8.1) llevan siempre centavos. Las deudas y los totales van en pesos enteros cuando el paso de redondeo
+  (11 · R6.3) y la cuenta de un número («Así se calcula», Zócalo 00 · R8.1) llevan siempre centavos. Las deudas y los totales van en pesos enteros cuando el paso de redondeo
   es de $ 1 o más, y con los decimales del paso cuando es menor. Dos se muestran siempre exactos,
   con los centavos que tengan: el total que se cobra (10) y la deuda con proveedores (11), que sale
   de comprobantes con centavos. La excepción son las tablas de totales (los números del
@@ -49,9 +56,15 @@ reglas son los mismos que en Zócalo.
 ## 9. Lo privado (punto «Lo privado»)
 
 - **R9.4** **La captura de «Algo salió mal» y de un aviso** (Zócalo 00 · R9.4; Zócalo 09 · R3.1) tapa
-  los datos de clientes (nombre, teléfono, CUIT, DNI, domicilio, correo, nota y saldo) y todo lo que
-  pide «Ver costos»: los importes (costos, y los precios que dejan sacarlos, como los de los márgenes
-  rápidos), los márgenes y los proveedores.
+  todos los datos personales de la lista de 13 · R12.3, de clientes y de proveedores (la razón
+  social incluida), sin dejar pasar ninguno, y además todo lo que pide un permiso para verse, tenga
+  o no ese permiso quien manda la captura:
+  - lo de «Ver costos»: los importes (costos, y los precios que dejan sacarlos, como los de los
+    márgenes rápidos), los márgenes y los proveedores;
+  - la ganancia («Ver la ganancia»);
+  - la deuda con proveedores («Ver la deuda con proveedores»);
+  - los cierres de caja («Ver los cierres de caja»);
+  - los datos de clientes, con su saldo («Ver clientes»).
 
 ## 11. Los colores con significado (punto «Los colores con significado»)
 
@@ -63,6 +76,21 @@ reglas son los mismos que en Zócalo.
 
 - **R12.1** **Este capítulo es del núcleo,** entero, como el de Zócalo. Las pestañas de R1.2 que da
   una extensión se ven solo con ella instalada (Zócalo 00 · R12.2).
+- **R12.2** **Sin «Atajos de teclado»** (Zócalo 13), todo se hace con el mouse, y el teclado hace solo
+  lo del navegador (Zócalo 00 · R2.16). Ferrebress no tiene un capítulo propio de atajos: cada
+  capítulo dice los suyos de arranque en sus pantallas (punto «Los atajos de arranque»;
+  Zócalo 13 · R4.1).
+
+## 13. La marca (punto «La marca»)
+
+- **R13.1** **El nombre es «Ferrebress».** Es el de la aplicación instalada y el que dicen los textos
+  que nombran a la aplicación (Zócalo 04 · R4.5).
+- **R13.2** **El logo oficial es la F de cintas,** con sus versiones para fondo claro y oscuro, la F
+  sola y la de una tinta, en `docs/design/common/brand/`. Va a color en todas partes, y sus colores
+  son fijos: no cambian con la paleta ni con el modo.
+- **R13.3** **En el ambiente de pruebas,** la aplicación instalada se llama «Ferrebress pruebas»
+  (Zócalo 04 · R4.7).
+- **R13.4** **Las paletas son de Zócalo** (Zócalo 04 · R11): Ferrebress no pone las suyas.
 
 ## Escenarios
 
@@ -99,7 +127,22 @@ reglas son los mismos que en Zócalo.
 
 - **E63** **Dado** un diseño en el que las vistas de una parte son cajones en lugar de pestañas,
   **cuando** se abre Negocio, **entonces** cada cajón muestra su nombre y su número de lo que hay para
-  mirar, en el orden de R1.2, y ← y → pasan de uno a otro como entre pestañas.
+  mirar, en el orden de R1.2, y se pasa de uno a otro tocándolo; con «Atajos de teclado», también
+  con ← y →, como entre pestañas.
+
+### El ojo
+
+- **E128** **Dado** una persona con «Ver costos» y «Ver la ganancia» y el ojo cerrado, **cuando** mira
+  la ficha de un producto, **entonces** el costo y el margen se ven como «$ ••••» y el precio de venta
+  se ve; **y cuando** abre Negocio → Resumen, la ganancia y las ventas también se ven como «$ ••••».
+- **E129** **Dado** el ojo cerrado y una venta en curso de $ 45.500, **cuando** se cobra,
+  **entonces** los precios de los renglones, el total y el cobro se ven; el costo y el margen de cada
+  renglón, no.
+- **E130** **Dado** el ojo cerrado, **cuando** se abre la caja, la ficha de un cliente o Negocio →
+  Proveedores, **entonces** lo esperado, los cierres, el saldo del cliente y la deuda con los
+  proveedores se ven como «$ ••••».
+- **E131** **Dado** una persona con solo el rol Vendedor, que ve las ventas del día (02 · R8.2),
+  **cuando** mira la barra de arriba, **entonces** está el ojo.
 
 ### Los formatos
 
@@ -134,11 +177,24 @@ reglas son los mismos que en Zócalo.
 
 - **E92** **Dado** «Cómo va el negocio completo» sin instalar, **cuando** quien tiene «Ver la ganancia» abre Negocio, **entonces** ve Resumen · Gastos · Clientes · Proveedores, en ese orden.
 
+### La marca
+
+- **E125** **Dado** el celular en producción, **cuando** se instala la aplicación, **entonces** su
+  ícono es la F de cintas y se llama «Ferrebress».
+- **E126** **Dado** el ambiente de pruebas, **cuando** se instala la aplicación, **entonces** se llama
+  «Ferrebress pruebas».
+- **E127** **Dado** el modo oscuro y la paleta Bosque, **cuando** se mira el logo del menú, **entonces**
+  es la versión para fondo oscuro, con sus colores de marca, sin cambiar con la paleta.
+
 ### Lo privado en la captura de un aviso (Zócalo 09 · R3.1)
 
 - **E121** **Dado** una persona con «Ver costos» mirando la ficha de un producto con su costo y su
   margen, **cuando** toca «Avisar», **entonces** la captura que ve tiene tapados el costo, el
   margen, el proveedor y los precios que dejan sacarlos.
-- **E122** **Dado** una pantalla con el nombre, el teléfono, el CUIT, el DNI, el domicilio, el
-  correo, la nota y el saldo de un cliente, **cuando** se toca «Avisar», **entonces** la captura
-  que se ve los tiene tapados a todos.
+- **E122** **Dado** una pantalla con el nombre, el teléfono, el CUIT, el DNI, la razón social, el
+  domicilio, el correo, la nota y el saldo de un cliente, **cuando** se toca «Avisar», **entonces**
+  la captura que se ve los tiene tapados a todos.
+- **E123** **Dado** quien tiene «Ver la ganancia» mirando Negocio → Resumen, con la ganancia y la
+  deuda con proveedores, **cuando** toca «Avisar», **entonces** la captura las tiene tapadas.
+- **E124** **Dado** quien tiene «Ver los cierres de caja» mirando un cierre, **cuando** algo sale mal y
+  se ve «Algo salió mal», **entonces** la captura tiene tapados los importes del cierre.

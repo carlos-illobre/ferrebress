@@ -334,7 +334,7 @@ buscador y las capturas. Cambiarlo cierra «Todos los pasos» y vuelve al princi
 Como la maqueta, salvo «Volver», que lleva la R porque la O es del modo en toda la aplicación
 (Zócalo 00 · R11.2), y los segmentos del avance, que no llevan Alt 1 a 9: Alt C Computadora, Alt L Celular, Alt R Volver, Alt V Ver el clip (y «Ver cómo se
 hace», que vuelve a pasarlo), Alt T Todos los pasos, Alt A anterior, Alt S siguiente y `/` para el buscador: ocho, el tope
-de Zócalo 00 · R2.8. Los segmentos del avance no llevan letra: se tocan, y ← → pasan de paso con el buscador vacío; ↑ ↓ y Enter recorren
+de Zócalo 13 · R3.1. Los segmentos del avance no llevan letra: se tocan, y ← → pasan de paso con el buscador vacío; ↑ ↓ y Enter recorren
 los resultados; Esc cierra «Todos los pasos» o borra lo buscado. En la
 computadora el cursor arranca en el buscador (R2.2); en el celular, en ningún lado (R2.12).
 

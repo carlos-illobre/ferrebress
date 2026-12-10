@@ -47,7 +47,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   | Devolver saldo a favor | Devolverle a un cliente su saldo a favor en efectivo |
 
   «Administrar clientes» incluye «Ver clientes»: al tildarlo en un rol, «Ver clientes» se tilda solo
-  (02 · R7.1). Como todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4). «Vender
+  (02 · R7.1). Como todo permiso nuevo, se le suman solos al rol Administrador (Zócalo 02 · R7.4). «Vender
   en cuenta corriente» y «Vender sobre el límite» son de Vender (10 · R1.2).
 - **R1.3** **Sin ninguno de estos permisos, cualquiera con sesión ve** la lista de clientes con el
   nombre, el teléfono y el saldo de cada uno (lo que debe o lo que tiene a favor, y si está
@@ -63,7 +63,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R1.7** **Con el celular y la computadora vinculados,** las pantallas se espejan como cualquiera
   (Zócalo 03 · R6). WhatsApp se abre en el dispositivo donde se tocó el botón.
 - **R1.8** **Cada dato de la ficha se guarda al cambiarlo,** sin botón «Guardar», con «Deshacer»
-  durante 5 segundos, como los ajustes de Administración (06 · R2.1). Un valor que no vale no se
+  durante 5 segundos, como los ajustes de Administración (Zócalo 06 · R2.1). Un valor que no vale no se
   guarda y se dice en el lugar por qué. Lo que no se deshace se confirma antes (R10.1, R10.6).
 - **R1.9** **La lista se busca mientras se escribe,** por nombre, teléfono o CUIT, sin distinguir
   acentos ni mayúsculas (Zócalo 00 · R7.4), y se baja de a partes. Los clientes dados de baja no aparecen,
@@ -285,10 +285,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R10.8** **Un cliente dado de baja se reactiva,** con «Administrar clientes», desde su ficha en
   el filtro «Dados de baja»: vuelve a la lista y a la venta con todo lo suyo, como estaba. Un
   «Cliente borrado» (R10.6) no se reactiva.
-- **R10.9** **Los datos personales de un cliente** son el nombre, el teléfono, el DNI o CUIT, la
-  razón social, el domicilio, el correo y la nota. Son los que se borran a pedido (R10.6) y los que
-  no se copian en Quién hizo qué (R12.3). En la captura de un aviso de mejora o error (12) se tapan
-  el nombre, el teléfono, el DNI o CUIT, el domicilio, el correo y la nota, además del saldo.
+- **R10.9** **Los datos personales de un cliente** son los de la lista de R12.3: se borran a pedido
+  (R10.6), no se copian en Quién hizo qué y la captura de un aviso los tapa, con el saldo (00 · R9.4).
 
 ## 11. Sin conexión
 
@@ -302,6 +300,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   el que llega después del cierre de su caja cuenta en esa caja (14 · R7.7).
 - **R11.3** **Un pago cobrado sin conexión que al llegar supera la deuda** (porque mientras tanto
   entró otro pago) deja la diferencia como saldo a favor (R7.6).
+- **R11.6** **Un pago cobrado sin conexión que se rechaza** (15 · R11.5) no baja la deuda del
+  cliente: el dinero igual entró al cajón, así que queda como diferencia de caja (14 · R7.9). No se
+  manda el recibo.
 - **R11.4** **El alta rápida funciona sin conexión.** Si al volver ya existía un cliente con ese
   teléfono, el cliente nuevo se guarda igual y va a las anomalías como posible duplicado (R12.2).
 - **R11.5** **Necesitan conexión:** cambiar datos, habilitar o quitar la cuenta, el límite, el
@@ -317,12 +318,24 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   fecha y su importe, y su anulación, con su motivo; cada pago, con su importe, sus medios y a qué
   ventas se aplicó; cada anulación de un pago, con su motivo; el saldo a favor devuelto, con su
   importe; cada unión, con cuál quedó y qué pasó del otro; cada baja y cada reactivación; y cada
-  borrado de datos, sin los datos borrados. Mirar una ficha o mandar un resumen no se anota (05 ·
+  borrado de datos, sin los datos borrados. Mirar una ficha o mandar un resumen no se anota (Zócalo 05 ·
   R1.3).
-- **R12.3** **Los datos personales no se copian en Quién hizo qué:** de un cambio en el nombre, el
-  teléfono, el DNI o CUIT, la razón social, el domicilio, el correo o la nota se guarda qué dato
-  cambió, quién y cuándo, sin el valor anterior ni el nuevo; un alta tampoco guarda esos valores.
-  Así el borrado a pedido (R10.6) no deja copias de los datos en otro lado.
+- **R12.3** **Los datos personales: la única lista de Ferrebress** (punto «Lo privado»):
+  - **de un cliente:** el nombre, el teléfono, el DNI o CUIT, la razón social, el domicilio, el
+    correo y la nota;
+  - **de un proveedor:** su CUIT, su razón social, su nota y el contacto de su vendedor (nombre,
+    teléfono y correo).
+
+  Cada uso cita esta lista y dice qué deja pasar:
+
+  | Uso | Qué deja pasar |
+  |---|---|
+  | Quién hizo qué (05 · R2.5; 08 · R9.1) | Nada: de un cambio se guarda qué dato cambió, quién y cuándo, sin el valor anterior ni el nuevo; un alta tampoco guarda esos valores. Así el borrado a pedido (R10.6) no deja copias en otro lado |
+  | La captura de «Algo salió mal» y de un aviso (00 · R9.4) | Nada: todos se tapan |
+  | La copia sin conexión (15 · R6.3) | El nombre y el teléfono del cliente, y su CUIT, como excepción, para la factura A sin conexión |
+  | Una IA conectada (19 · R4.2) | El nombre del cliente |
+
+  El borrado a pedido (R10.6) borra los de un cliente.
 - **R12.2** **Las anomalías de este capítulo** (Zócalo 06 · R9):
   - **«Se pasó del límite de cuenta corriente»:** una venta con conexión que dejó la deuda sobre el
     límite, hecha con «Vender sobre el límite» (R5.3), con el cliente, el límite, la deuda y quién
@@ -339,6 +352,8 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 
 - **R13.1** **Este capítulo es del núcleo:** entero, salvo lo hecho sin conexión (R11), que es de la extensión «Sin conexión» (15).
 - **R13.2** **Sin «Sin conexión»:** cobrar una cuenta corriente necesita conexión, como vender (10 · R20.3).
+- **R13.3** **Sin «Atajos de teclado»** (Zócalo 13): todo se hace con el mouse. Con ella, las teclas de
+  cada pantalla son sus atajos de arranque ([pantallas](screens.md)).
 
 ## Escenarios
 
@@ -368,7 +383,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   a favor; al tocar el primero quedan los dos que deben.
 - **E09** **Dado** el celular y la computadora vinculados, **cuando** en la computadora se abre una
   ficha, **entonces** el celular muestra la misma ficha.
-- **E115** **Dado** la ficha de un cliente en la computadora, **cuando** se toca Alt + D, Alt + U,
+- **E115** **Dado** la ficha de un cliente en la computadora, con «Atajos de teclado», **cuando** se toca Alt + D, Alt + U,
   Alt + F, Alt + P o Alt + M, **entonces** se va a Datos, Cuenta, Saldo a favor, Pagos o Compras; y
   Alt + C abre «Cobrar».
 - **E116** **Dado** la ficha de un cliente, en el celular o en la computadora, **cuando** se la mira,
@@ -653,6 +668,9 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   **cuando** llega al servidor, **entonces** el cliente nuevo queda guardado y hay una anomalía
   «Posible cliente duplicado» con los dos.
 - **E84** **Dado** E83, **cuando** se unen los dos clientes, **entonces** la anomalía se cierra sola.
+- **E119** **Dado** un pago de $ 10.000 en efectivo cobrado sin conexión que va a «Hecho sin
+  conexión», **cuando** se lo rechaza, **entonces** la deuda del cliente no baja, no se manda el
+  recibo y los $ 10.000 quedan como diferencia de caja.
 - **E85** **Dado** un dispositivo sin conexión, **cuando** se abre una ficha, **entonces** cambiar
   datos, habilitar la cuenta, anular un pago, devolver saldo, «Resumen» y «Recordar» se ven grises.
 - **E86** **Dado** una venta en cuenta corriente hecha sin conexión que al llegar deja la deuda sobre

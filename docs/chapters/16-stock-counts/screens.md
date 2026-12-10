@@ -7,7 +7,7 @@ en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el teclado. En el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con la extensión «Atajos de teclado» (Zócalo 13), también con el teclado. En el
   celular, con una mano, el pulgar y sin desplazarse al costado: se cuenta parado frente al estante,
   con la otra mano en la mercadería.
 - **Los estados de siempre:** cargando (Zócalo 00 · R7), sin conexión (gris con lo último que se vio y
@@ -43,7 +43,7 @@ Lo primero que se ve: qué conviene contar hoy (R7).
 **Vacía:** si no hay sectores, dice que el primer paso es crear uno y ponerle productos. Si no hay
 nada vencido, «Está todo al día», con cuándo vence lo próximo.
 
-**Teclado (computadora):** ↑ ↓ recorren los sectores, Enter abre el conteo del elegido. Ir a los
+**Atajos de arranque (computadora, con «Atajos de teclado»):** ↑ ↓ recorren los sectores, Enter abre el conteo del elegido. Ir a los
 sectores y al historial, en «Otras cosas» de la pantalla y, además, a la vista sin letra: «Los
 sectores» e «Historial» (Zócalo 00 · R2.14).
 
@@ -66,7 +66,7 @@ cuántos productos no tienen.
 
 **Vacía:** dice para qué sirve un sector y ofrece crear el primero.
 
-**Teclado (computadora):** una letra fija para crear; ↑ ↓ recorren; ↑ ↓ con Alt cambian el orden;
+**Atajos de arranque (computadora, con «Atajos de teclado»):** una letra fija para crear; ↑ ↓ recorren; ↑ ↓ con Alt cambian el orden;
 Enter abre el elegido. En «Otras cosas» de cada sector, renombrarlo y borrarlo.
 
 ## 3. El sector
@@ -140,7 +140,7 @@ y por qué (R8.5).
 **Vacía:** un sector sin productos dice que se empieza escaneando o buscando lo que hay en el
 estante: lo que se cuenta queda en este sector.
 
-**Teclado (computadora):** el cursor arranca en el buscador; ↑ ↓ recorren la lista sin sacarlo de
+**Atajos de arranque (computadora, con «Atajos de teclado»):** el cursor arranca en el buscador; ↑ ↓ recorren la lista sin sacarlo de
 ahí; Enter elige el producto y, en la cantidad, confirma; Esc vuelve al buscador. Letras fijas para
 escanear con el celular (Alt + E), «Contar escaneando» y «Revisar y cerrar». «Encontrado sin
 producto» tiene letra solo mientras se ofrece, después de leer un código que no es de ningún producto. En «Otras cosas» de cada renglón, corregirlo y quitarlo; «Descartar» el conteo, en «Otras cosas» de la
@@ -170,7 +170,7 @@ Lo contado contra lo esperado, antes de cerrar (R6). Solo con «Ajustar stock».
   se aplica se ve el avance; al terminar, cuántos stocks cambiaron y cuántas anomalías se sumaron.
   Si falla, dice por qué y el conteo sigue abierto, con «Reintentar» (R6.5, R6.6).
 
-**Teclado (computadora):** ↑ ↓ recorren los renglones; Enter en una diferencia vuelve a contar ese
+**Atajos de arranque (computadora, con «Atajos de teclado»):** ↑ ↓ recorren los renglones; Enter en una diferencia vuelve a contar ese
 producto; ← → eligen «No se contó» o «No hay ninguno»; una letra fija para cerrar. Elegir lo mismo
 para todos los no contados, en «Otras cosas» de la pantalla.
 
