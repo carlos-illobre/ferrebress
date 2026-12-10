@@ -357,7 +357,10 @@ una línea, en el [resumen](summary.md).
   (R5.8): las planillas siguientes con ese formato no pasan por la IA ni gastan nada.
 - **R10.6** **La primera lista de un lector generado espera a que alguien la revise:** se marca
   «Lector nuevo: revisala» y el lector queda activo recién si esa lista se aplica (R5.7). Las
-  siguientes entran como cualquiera.
+  siguientes entran como cualquiera, salvo una: **si cambia el costo de más del 20 % de los productos
+  del proveedor,** la lista leída por un lector generado espera revisión aunque ningún costo pase el
+  porcentaje de R6.4, y se marca «Muchos cambios: revisala». Así, un lector que empezó a leer mal no
+  cambia mil costos de a poco.
 - **R10.7** **Si la IA tiene una duda, la pregunta,** como en un chat, y pregunta todo lo que
   necesite («Hay dos columnas de precio, "Lista" y "Público": ¿cuál es lo que te cobra el
   proveedor?»). La lista queda «Con una pregunta» hasta que alguien contesta; con la respuesta, la IA
@@ -1097,6 +1100,7 @@ catálogo.
 - **E196** **Dado** una persona sin «Productos propios y combos», **cuando** abre Catálogo → Listas,
   busca en el Catálogo o busca al vender, **entonces** no ve la lista propia, ni ningún producto
   propio, servicio o combo (R14.6, R17.6).
+- **E197** **Dado** un lector generado que ya leyó bien una lista, **cuando** la siguiente cambia el costo de 300 de sus 1.000 productos, cada uno menos del porcentaje de R6.4, **entonces** la lista espera revisión marcada «Muchos cambios: revisala» y no se aplica sola (R10.6).
 - **E188** **Dado** un proveedor con un lector escrito por la IA, **cuando** una persona sin «Lectores generados por IA» sube una lista de ese proveedor, **entonces** el lector la lee igual y no ve lo conversado con la IA.
 
 #### Fuera de esta etapa (con la tienda, 18)

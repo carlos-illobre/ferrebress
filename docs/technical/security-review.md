@@ -495,7 +495,7 @@ Los 18 hallazgos están llevados a los capítulos (las cinco reglas nuevas), a l
 diseños. Lo que queda:
 
 - **10, segunda mitad:** que una lista leída por un lector de la IA con más de N cambios fuera de lo normal
-  espere revisión es una regla de 08. Se le pregunta a Carlos. La primera mitad (el código y el precio,
+  espere revisión es una regla de 08: Carlos la aprobó, con más del 20 % de los productos (08 · R10.6, E197). La primera mitad (el código y el precio,
   de la misma fila) está en ADR-021 y ADR-064.
 - **13, pedir la clave de la computadora en cada apertura:** quedó escrito en ADR-103 como riesgo aceptado,
   con la versión en `derive`. Lo otro, si Carlos lo pide.

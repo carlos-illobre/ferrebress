@@ -129,7 +129,9 @@ Formas y errores en `src/shared/contracts/price-lists.ts`. Todas piden sesión.
 2. `ai.run(use, actor, request)`; la respuesta se valida con su esquema: `reader` (el código) o
    `question` (la pregunta y sus celdas, que tienen que estar en la muestra).
 3. **Un código** se prueba en el proceso lector como lector `draft`. Si pasa, la lista se lee entera con
-   él y queda `pending` con «Lector nuevo: revisala» (R10.6, E96). Si no, cuenta un intento y, mientras
+   él y queda `pending` con «Lector nuevo: revisala» (R10.6, E96). Con un lector ya revisado, la lista
+   espera revisión igual si cambia el costo de más del 20 % de los productos del proveedor, con «Muchos
+   cambios: revisala» (R10.6, E197). Si no, cuenta un intento y, mientras
    queden (el ajuste, 06 · R13.5; de arranque 3), vuelve a 1 con los errores (E99). Agotados, `unreadable`
    con `ai-attempts` (E99).
 4. **Una pregunta** deja la lista `asking` con el mensaje de la IA, y espera (R10.7).
