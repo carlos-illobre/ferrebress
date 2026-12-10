@@ -129,6 +129,9 @@ antes de empezar y se anota en el plan.
 5. **Se cierra.** El estado pasa a «Hecho», con el commit; si quedó algo afuera, va como paquete nuevo
    o como tarea del [plan del proyecto](../roadmap.md), nunca en silencio. Si hizo falta cambiar una
    regla o el diseño, se para y se le pregunta a Carlos (una entrega no cambia reglas).
+   Al mudar, partir o cerrar un paquete, `pnpm plan` tiene que dar verde (la tabla y los paquetes
+   coinciden, las dependencias existen y van hacia atrás, sin ciclos); `pnpm plan --route` muestra la
+   ruta crítica y cuántos pasos hay hasta el cierre de cada entrega.
 
 Cuando están hechos todos los paquetes de una entrega, se cierra la entrega: las revisiones de código
 y de seguridad (4b), las pruebas de punta a punta que Carlos aprobó, y Carlos la prueba en el ambiente

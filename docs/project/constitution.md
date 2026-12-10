@@ -367,18 +367,20 @@ mismo ni se pisen:
 ### Antes de subir
 
 `pnpm check` corre los tipos, los límites de tamaño y complejidad, qué puede importar a qué,
-las pruebas unitarias con su cobertura, las dependencias con fallas conocidas y que los enlaces de
-la documentación funcionen (ADR-016). No se sube nada que no pase los controles que le tocan:
+las pruebas unitarias con su cobertura, las dependencias con fallas conocidas, que los enlaces de
+la documentación funcionen (ADR-016) y que el plan de trabajo de la construcción sea coherente (`pnpm
+plan`). No se sube nada que no pase los controles que le tocan:
 
 | Qué cambia | Qué se corre |
 |---|---|
-| Solo archivos `.md` | `pnpm links && pnpm secrets` |
+| Solo archivos `.md`, ninguno del plan de trabajo | `pnpm links && pnpm secrets` |
+| Solo archivos `.md`, con alguno del [plan de trabajo](work-plan/README.md) | `pnpm links && pnpm secrets && pnpm plan` |
 | Cualquier otro archivo (código, configuración, `package.json`, `.github/`, imágenes) | `pnpm check` entero |
 
 El manual es de la etapa 5: hasta entonces `pnpm check` no lo arma ni compara sus capturas (`pnpm
-manual`, `pnpm manual:check`), y ningún agente saca capturas del manual hasta que Carlos lo pida. El resto de
-`pnpm check` no lee la documentación. GitHub corre `pnpm check` entero en cada subida
-igual. Las pruebas de punta a punta corren antes de cerrar un módulo.
+manual`, `pnpm manual:check`), y ningún agente saca capturas del manual hasta que Carlos lo pida.
+Fuera de los enlaces y del plan de trabajo, `pnpm check` no lee la documentación. GitHub corre `pnpm
+check` entero en cada subida igual. Las pruebas de punta a punta corren antes de cerrar un módulo.
 
 ## Cómo se cambia
 

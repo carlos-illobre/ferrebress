@@ -1,7 +1,7 @@
 // Punto de entrada de los controles propios de pnpm check. Queda fuera de la cobertura
 // (vitest.config.ts): solo elige el control y sale con su resultado; los controles se prueban.
-// El del arranque arma antes la aplicación con Vite, en una carpeta temporal; el del manual arma
-// docs/manual/ en la memoria.
+// El del plan de trabajo, con --route, imprime además la ruta crítica. El del arranque arma antes la
+// aplicación con Vite, en una carpeta temporal; el del manual arma docs/manual/ en la memoria.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -18,11 +18,18 @@ import { findLooseManual } from './checks/manual-code.ts';
 import { findRawHtml } from './checks/raw-html.ts';
 import { findHtmlInTests, pendingTests } from './checks/test-selectors.ts';
 import { findLogicInViews, pendingViews } from './checks/view-logic.ts';
+import { workPlanRoute } from './checks/work-plan/route.ts';
+import { findWorkPlanProblems } from './checks/work-plan/rules.ts';
 import { buildManual } from './manual/build.ts';
 
 const root = process.cwd();
 const checks: Record<string, () => string[]> = {
   links: () => findBrokenLinks(root, ['.']),
+  plan: () => {
+    // Con --route, además, la ruta crítica; no cuenta como problema.
+    if (process.argv.includes('--route')) for (const line of workPlanRoute(root)) console.log(line);
+    return findWorkPlanProblems(root);
+  },
   sizes: () => [...findLongFiles(root), ...findCrowdedFolders(root)],
   headers: () => findFilesWithoutHeader(root),
   html: () => [...findRawHtml(root), ...findLooseTimes(root)],
