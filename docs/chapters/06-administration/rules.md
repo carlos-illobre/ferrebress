@@ -257,6 +257,12 @@ Van en el grupo de los precios (R1.3).
 
 - **R13.3** **El modelo de cada uso** (los lectores, el chat con la IA, los comprobantes de compra, los
   duplicados y buscar con una foto), como dice Zócalo 10 · R1.3.
+- **R13.4** **Además del tope del mes (Zócalo 10 · R1.4), un tope por persona y por día,** en
+  dólares, para todos sus usos juntos: un entero de US$ 1 a US$ 100; de arranque, US$ 2. Lo fija quien
+  tiene «IA» (02 · R9.2), en la misma pantalla, debajo del tope del mes. Una persona que lo alcanza deja
+  de usar la IA hasta el día siguiente, con lo mismo que pasa con el tope del mes alcanzado (Zócalo
+  10 · R2.8) pero solo para ella; los demás siguen. Lo que la IA hace sola, sin que nadie la pida, no
+  cuenta para ninguna persona.
 - **R13.5** **Los intentos de la IA para corregir un lector** (08 · R10.4): de 1 a 10; de arranque,
   3.
 - **R13.7** **Los usos de la IA de Ferrebress** (Zócalo 10 · R1.7), cada uno con su renglón, su
@@ -424,3 +430,4 @@ Van en el grupo de los precios (R1.3).
 - **E103** **Dado** una persona con «Administración completa» y «Conteos», **cuando** abre Administración, **entonces** está el grupo del depósito con los ajustes de los conteos.
 - **E106** **Dado** una persona sin «Administración completa» y el ajuste sin cambiar, **cuando** busca Archivos de listas, **entonces** no está, y un archivo de una lista que nunca se aplicó se borra solo a los 30 días.
 - **E107** **Dado** el tope de descuento cambiado a 15 % y un rol al que se le sacó «Administración completa», **cuando** alguien con ese rol vende con 12 % de descuento, **entonces** vale el 15 %; **y cuando** se le da de nuevo el permiso, **entonces** ve el ajuste en 15 %.
+- **E108** **Dado** el tope por persona en US$ 2 y una persona que gastó US$ 2 hoy, **cuando** busca con una foto, **entonces** se busca como con la IA apagada, y otra persona que no llegó a su tope sí usa la IA; **y al** día siguiente la primera vuelve a usarla.
