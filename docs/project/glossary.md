@@ -128,7 +128,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Castellano | Qué es | En el código |
 |---|---|---|
 | Cliente | Quien compra; los importantes tienen cuenta corriente | `customer` |
-| Pago | Lo que un cliente paga de su cuenta corriente | `payment` |
+| Pago | Lo que un cliente paga de su cuenta corriente | `accountPayment` (en `customers.account_payments`; `payment` es el movimiento de dinero de una venta) |
 | Recibo de pago | El PDF que se le da al cliente por un pago; no es factura | `paymentReceipt` |
 | Saldo | Lo que un cliente debe o lo que tiene a favor: un solo número, nunca los dos a la vez | `balance` |
 | Saldo a favor | Lo que el negocio le debe a un cliente (pagó de más, devolvió algo, canceló un pedido con seña); se usa como medio de pago o se le devuelve | `storeCredit` |
