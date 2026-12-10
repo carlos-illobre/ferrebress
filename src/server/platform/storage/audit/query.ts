@@ -1,7 +1,8 @@
 // Leer Quién hizo qué (diseño de 05, § 5): las piezas con que el módulo arma cada pedido, sobre los
 // archivos de cada año, con los índices de schema.ts. Solo lee, y nunca abre un archivo que no existe.
 // Corre igual en el hilo de lectura (thread.ts) y, con la auditoría en memoria, en el mismo hilo.
-import type { DatabaseSync, SQLInputValue } from 'node:sqlite';
+import type { DatabaseSync } from 'node:sqlite';
+import { type ByTarget, byTarget } from './by-target.ts';
 import { decode, type EventRow } from './codec.ts';
 import type { PersonUpdate, StoredEvent, Tone } from './event.ts';
 import { toneCodes } from './schema.ts';
@@ -24,7 +25,8 @@ export type Request =
   | { op: 'marks'; filter: Filter; limit: number }
   | { op: 'latest' }
   | { op: 'newer'; filter: Filter; since: Latest; limit: number }
-  | { op: 'people' };
+  | { op: 'people' }
+  | ({ op: 'history' } & ByTarget);
 
 // Un tramo [desde, hasta) en milisegundos: un día de una página o de la semana de la cinta.
 export type Span = [number, number];
@@ -210,6 +212,8 @@ export function createQuery(source: Source, currentYear: () => number) {
         return marks(reading, request.filter, request.limit);
       case 'latest':
         return latest(reading);
+      case 'history':
+        return byTarget(reading.source, request);
       case 'newer':
         return newer(reading, request.filter, request.since, request.limit);
       default:

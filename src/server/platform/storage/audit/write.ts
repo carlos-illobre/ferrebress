@@ -4,16 +4,11 @@
 // personas de hoy, que la consulta usa para «(hoy: …)» y los filtros.
 import type { DatabaseSync, StatementSync } from 'node:sqlite';
 import { decode, type EventRow, encode, shortName } from './codec.ts';
-import type {
-  AuditEvent,
-  PersonUpdate,
-  PrivateFieldsOf,
-  StoredEvent,
-  Target,
-  ToneOf,
-} from './event.ts';
+import type { AuditEvent, PersonUpdate, PrivateFieldsOf, StoredEvent, ToneOf } from './event.ts';
+import { type Known, withNames } from './names.ts';
 import { withoutPrivate } from './private-fields.ts';
 import { existingYears, openPeopleForWriting, openYearForWriting } from './schema.ts';
+import { type Unwritten, unwrittenOf } from './unwritten.ts';
 
 export type { AuditEvent, StoredEvent } from './event.ts';
 export { inMemoryAudit } from './schema.ts';
@@ -28,6 +23,9 @@ export type AuditLog = {
   knowPeople(people: PersonUpdate[]): void;
   // Escribe lo que está esperando: antes de leer, para que se vea lo recién hecho.
   flush(): void;
+  // Lo de la tanda que cumple `matches`, como va a quedar escrito, y hasta dónde llega lo escrito:
+  // para leerlo sin escribirlo, así la escritura sigue siendo una por segundo (diseño de 05, § 10).
+  unwritten(matches: (event: AuditEvent) => boolean): Unwritten;
   // Avisa después de escribir una tanda con algo (diseño de 05, § 7.1); devuelve cómo dejar de avisar.
   onWritten(listener: () => void): () => void;
   // Todo lo de un año, en orden; solo lo usan las pruebas.
@@ -141,6 +139,7 @@ export function openAuditLog(path: string): AuditLog {
     },
     knowPeople: (list) => knowPeople(files, list),
     flush,
+    unwritten: (matches) => unwrittenOf(files, pending, toneOf, matches),
     onWritten(listener) {
       listeners.add(listener);
       return () => void listeners.delete(listener);
@@ -162,8 +161,6 @@ export function openAuditLog(path: string): AuditLog {
   };
 }
 
-type Known = Map<string, PersonUpdate>;
-
 function loadPeople(people: DatabaseSync): Known {
   const rows = people.prepare('select * from people').all() as {
     user_id: string;
@@ -182,23 +179,6 @@ function loadPeople(people: DatabaseSync): Known {
       },
     ]),
   );
-}
-
-// El nombre de ese momento de quien la hizo y de las personas que tocó, si el módulo no lo dio: el
-// de hoy, que en este punto de la tanda es el de ese momento.
-function withNames(event: AuditEvent, known: Known): AuditEvent {
-  const { actor } = event;
-  const nameOf = (userId: string) => known.get(userId)?.name;
-  const named = (target: Target): Target => {
-    const name = target.kind === 'person' && target.name === undefined && nameOf(target.id);
-    return name ? { ...target, name } : target;
-  };
-  const actorName = actor.kind === 'person' ? (actor.name ?? nameOf(actor.userId)) : undefined;
-  return {
-    ...event,
-    ...(actor.kind === 'person' && { actor: { ...actor, ...(actorName && { name: actorName }) } }),
-    ...(event.targets && { targets: event.targets.map(named) }),
-  };
 }
 
 // Las personas de hoy: las que la acción cambia y las que aparecen con nombre y todavía no estaban

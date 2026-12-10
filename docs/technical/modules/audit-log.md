@@ -870,7 +870,18 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   e **incluida la tanda que todavía no se escribió**. Con `can`, cada renglón sale armado con `shownWith`
   (la historia del producto de `catalog`, la de `stock`); sin `can`, sin tapar, para lo que calcula el
   servidor (`stock.levelAt`, ADR-073). Junta lo que pedían `catalog` (`byTargets`) y `stock` (`history`).
-- **`latest({ module, action, subject })`**, con un índice por sujeto, para «Ver lo que había» de
+  Vive en `platform/storage/audit/history.ts` (`auditHistory(reader, audit, shownWithOf)`): el orden es el
+  de escritura (el año más nuevo primero y, adentro, `id desc`), y `after` es el `id` de la última acción
+  de la página anterior. La tanda pendiente se suma sin escribirla, con el número que le va a tocar en su
+  año (la auditoría solo agrega filas, así que SQLite le da la siguiente a la última), y lo escrito se lee
+  con la foto `upTo` tomada en ese momento: leer la historia no agrega transacciones (§ 10). `shownWithOf`
+  da el `shownWith` de cada tipo, sobre la acción guardada (`StoredEvent`), como `provideTone` da el color.
+  La conecta con el lector el primer módulo que la usa (`catalog` o `stock`), en la fachada de
+  `audit-log`: el `shownWith` del catálogo está escrito sobre la acción como se ve (`AuditView`), así que
+  ahí se adapta (los caminos `data.…` y `changes.…` son los mismos).
+- **`latest({ module, action, subject }, can?)`**, con `subject` = `{ kind, id }`: la misma lectura con el
+  tipo `module.action` y una sola acción, así usa el mismo índice por sujeto; `can` tapa los importes como
+  pide el ADR-092. Para «Ver lo que había» de
   `purchases` ([ADR-092](../adr/ADR-092-previous-version-from-audit-log.md)).
 - **`stockMovements`** en el `payload` de las acciones que mueven stock, con el tipo de
   `src/shared/audit-log/stock-movements.ts`, y `movesStock: true` en los grupos que lo llevan.
