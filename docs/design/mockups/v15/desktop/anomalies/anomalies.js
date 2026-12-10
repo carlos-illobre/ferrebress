@@ -83,7 +83,7 @@
     { id: "n9", type: "impossible-time", state: "open", when: "Hoy 8:02", about: "Un retiro de la caja con hora anterior al último contacto de la PC del mostrador", cause: ["El movimiento de caja", "cash-register"] },
     { id: "n8", type: "offline", state: "open", when: "Hoy 8:02", about: "Un retiro de la caja tuyo, de ayer 19:05", cause: ["PC del mostrador", null], batch: "b3" },
     { id: "n7", type: "skipped-rows", state: "open", when: "Ayer 17:10", about: "La lista de Bulonera Centro salteó 14 filas", cause: ["La lista", "price-list-review"] },
-    { id: "n6", type: "unissued", state: "open", when: "Ayer 12:30", about: "Venta 0003-00012381 de $ 54.000: ARCA ya no acepta su fecha", cause: ["La venta", "today-sales"] },
+    { id: "n6", type: "unissued", state: "open", when: "Ayer 12:30", about: "Venta 0003-00012381 de $ 54.000: ARCA rechazó el DNI del comprador", cause: ["La venta", "today-sales"] },
     { id: "n5", type: "dup-customer", state: "open", when: "Sáb 5 16:48", about: "«Julián Sosa» y «Julian Sosa» tienen el mismo teléfono", cause: ["Los clientes", "customers"] },
     { id: "n4", type: "ai-80", state: "open", when: "Vie 4 10:02", about: "Se gastó US$ 16,10 de US$ 20 este mes", cause: ["IA", "ai-settings"] },
     { id: "n3", type: "cash-diff", state: "reviewed", when: "03/12 20:15", about: "El cierre del jueves dio $ 3.500 de menos", cause: ["El cierre", "register-closings"], note: "Era un vuelto mal dado: lo habló Lucía con Tomás.", by: "Lucía Ferreyra, el 03/12 a las 20:40" },
@@ -149,8 +149,7 @@
         [["212", "BC-1180", "Bulón cabeza hexagonal 3/8 × 2\"", ""], ["213", "BC-1181", "Bulón cabeza hexagonal 3/8 × 2 1/2\"", ""], ["480", "BC-2210", "Arandela plana 1/2\"", "1.250,00"], ["481", "BC-2210", "Arandela plana 1/2\" zincada", "1.310,00"], ["902", "BC-7001", "Varilla roscada 1/4 × 1 m", "€ 3,20"]].map(function (r) { return "<tr><td class=\"num\">" + r[0] + '</td><td class="num">' + r[1] + "</td><td>" + esc(r[2]) + "</td>" + (cost ? '<td class="r num">' + (r[3] || "—") + "</td>" : "") + "</tr>"; }).join("") +
         "</tbody></table></div>" + (cost ? "" : '<div class="quieter">Los precios, con «Ver costos».</div>') + "</div>";
     } else if (a.type === "unissued") {
-      body += '<div class="notice urgent">' + FB.icon("receipt", "icon") + '<span class="grow">Una venta hecha con conexión: se reintentó 5 días y ARCA ya no acepta facturas con la fecha de la venta (02/12/2026). Se puede emitir con la fecha de hoy.</span><button class="help-q" data-help="La de una venta hecha sin conexión no llega acá: si ARCA ya no acepta su fecha, sale sola con la del día." data-help-title="Con la fecha de hoy" aria-label="Y las hechas sin conexión">?</button></div>';
-      if (a.state === "open" && FB.can("voidSales")) foot = '<button class="btn" data-act="issue-today" data-key="F">' + FB.icon("file-check", "icon-s") + "Emitir con la fecha de hoy</button>";
+      body += '<div class="notice urgent">' + FB.icon("receipt", "icon") + '<span class="grow">ARCA rechazó la factura: «El DNI del comprador no es válido» (DNI 2.345.678). Reintentar no lo arregla: se corrige el DNI o el CUIT desde la venta y se reintenta. Se cierra sola cuando la factura se emite.</span><button class="help-q" data-help="Si la única traba es que ARCA ya no acepta su fecha, la factura no llega acá: sale sola con la fecha del día, la venta se haya hecho con conexión o sin ella, y la venta conserva la suya." data-help-title="Y si ARCA ya no acepta la fecha" aria-label="Y si ARCA ya no acepta la fecha">?</button></div>';
     } else if (a.type === "dup-customer") {
       body += '<div class="mini-list"><div class="mini-row"><span class="grow"><b>Julián Sosa</b> · 3 ventas · al día</span></div><div class="mini-row"><span class="grow"><b>Julian Sosa</b> · alta rápida en el celular · 1 venta</span></div></div>';
       if (a.state === "open") foot = '<button class="btn" data-go="customer" data-key="U">' + FB.icon("git-merge", "icon-s") + "Unir los dos clientes</button>";
@@ -195,12 +194,6 @@
     if (ro) ro.addEventListener("click", function () { a.state = "open"; S.state = "open"; S.selected = a.id; render(); FB.toast("Volviste a abrir «" + esc(TYPES[a.type].name) + "»", { icon: "rotate-ccw" }); });
     var ob = $('[data-act="open-batch"]', pane); if (ob) ob.addEventListener("click", function () { openBatch(a); });
     var hn = $('[data-act="hay-n"]', pane); if (hn) hn.addEventListener("click", function () { hayN(a); });
-    var it = $('[data-act="issue-today"]', pane); if (it) it.addEventListener("click", function () {
-      var d = FB.dialog({ size: "sm", icon: "receipt", title: "Emitir con la fecha de hoy", subtitle: "Venta 0003-00012381 · $ 54.000",
-        body: '<p class="t-body" style="margin:0">La factura sale con fecha <b>08/12/2026</b>, no con la de la venta (02/12/2026), porque ARCA ya no acepta esa. La venta no cambia.</p>',
-        foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary" data-act="ok">Emitir la factura</button>' });
-      $('[data-act="ok"]', d.el).addEventListener("click", function () { FB.busy(this, 1400, "Pidiendo la factura a ARCA…", function () { d.close("ok"); a.state = "closed"; a.closed = "Se cerró sola: la factura B 0003-00012502 se emitió hoy con la fecha del día."; render(); FB.toast("ARCA emitió la factura B 0003-00012502", { ok: true }); }); });
-    });
   }
 
   /* «Hay N»: el diálogo del kit (common/stock-adjust.js), el mismo de Depósito y de la ficha */

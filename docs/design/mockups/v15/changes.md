@@ -72,7 +72,7 @@ Lo corregido en el marco y las piezas comunes vale para todas las pantallas, en 
   - Tres envíos nuevos, cada uno con su estado en el panel: una venta con el motivo «Sesión cortada», una con «Pasado el tope de horas» y un cierre de caja que chocó con otro. El motivo va a la vista, entre comillas, en «Por qué no pasó».
   - El cierre que chocó no tiene «Aceptar»: tiene «Rechazar» y «Visto», con el porqué a la vista. «Visto» lo deja como recuento del cierre que valió (en la computadora, Alt + V sobre el marcado); «Aceptar las N» no lo toma. Al rechazarlo, la confirmación dice lo de un cierre: no cuenta como cierre y lo que se sacó del cajón queda como diferencia de caja (R11.5).
   - Lo decide quien tiene «Revisar las anomalías», sin otro permiso (R11.4): ya era así.
-- **`anomalies`, los dos, «Factura sin emitir» (10 · R10.7, R10.8):** el ejemplo es una venta hecha con conexión cuya factura ARCA no contestó y ya no acepta por la fecha; conserva «Emitir con la fecha de hoy». Lo dice el aviso, y un «?» explica que la de una venta hecha sin conexión no llega acá porque sale sola.
+- **`anomalies`, los dos, «Factura sin emitir» (10 · R10.7, R10.8):** no hay un botón para emitir con otra fecha. El ejemplo es una factura que ARCA rechazó por el DNI del comprador, que se corrige desde la venta y se cierra sola al emitirse. La factura que solo esperaba por la fecha no llega a la anomalía: sale emitida sola con la fecha del día, de una venta con conexión o sin ella, como en `today-sales`; lo explica el «?» del aviso.
 - **`ai-settings`, los dos (06 · R13.4):** faltaba el tope por persona y por día. Está debajo del tope del mes, en «Topes e intentos»: en dólares, entero de 1 a 100, de arranque US$ 2, con su «?». Lo cambia solo quien tiene «Cambiar los ajustes»; quien tiene «IA» y no ese permiso lo ve sin poder cambiarlo (estado «Permisos de quien entró»).
 - **`administration`, los dos (19 · R3.6):** «IA conectadas», en la lista y en el acceso directo, solo para quien tiene «Conectar una IA» o «Cambiar los ajustes».
 - **`list-files`:** nada más que el acceso directo.
@@ -128,7 +128,7 @@ Lo comparé con «De consulta, la maqueta anterior y lo que Carlos pidió de ell
 - Vacíos: la explicación va en el «?» (00 · R3.6).
 - La venta que llegó de un dispositivo sin conexión y espera que la acepten lleva «En revisión», con su aviso y su «?», y no se puede cambiar ni devolver mientras tanto (15 · R10.5). Se ve con el estado «Lo hecho sin conexión».
 - El selector de días dice «Hoy, 08/12», «Ayer, 07/12» y «06/12» (00 · R8.5).
-- **La venta hecha sin conexión que llegó cuando ARCA ya no aceptaba su fecha (R10.8, E300)** no tiene «Emitir con la fecha de hoy», ni en el aviso ni en el «…» del celular: la factura salió sola, con la fecha del día. La venta conserva la suya; la factura dice «del 07/12», un aviso tranquilo lo cuenta con su «?», y «Lo que le pasó» dice que se emitió sola. Se ve con «Lo hecho sin conexión» → «Una que llegó tarde para ARCA». La factura rechazada de una venta con conexión conserva «Cambiar los datos y reintentar» (R10.7).
+- **La venta hecha sin conexión que llegó cuando ARCA ya no aceptaba su fecha (R10.8, E300)** no tiene un botón para emitirla, ni en el aviso ni en el «…» del celular: la factura salió sola, con la fecha del día. La venta conserva la suya; la factura dice «del 07/12», un aviso tranquilo lo cuenta con su «?», y «Lo que le pasó» dice que se emitió sola. Se ve con «Lo hecho sin conexión» → «Una que llegó tarde para ARCA». La factura rechazada de una venta con conexión conserva «Cambiar los datos y reintentar» (R10.7).
 
 #### `quotes`
 - Las cinco pastillas de estado pasaron a **un solo selector**, a la vista, que arranca en «Sin convertir» (**10 · R17.7**). Sus opciones son las de la regla: Sin convertir, Vigente, Vencido, Convertido y Todos. En la computadora también está en el «…» (lo pone el kit). El celular no tenía «…»: se le sumó uno, con el filtro y «Presupuesto nuevo».
@@ -558,11 +558,13 @@ las de `products` (computadora), `sale` y `accountant` (los dos), rehechas en su
 - **Las ayudas que nombran teclas**, solo con «Atajos de teclado». Hecho.
 - **El aviso del proveedor elegido a mano lleva un solo botón, «Volver al más barato»**: el que avisa
   es el más barato, así que «Pasar a…» hacía lo mismo (07 · R10.4). Hecho en los dos dispositivos.
+- **La factura que ARCA ya no acepta por su fecha sale sola con la del día**, también la de una venta con
+  conexión que esperó a ARCA (10 · R10.7): se sacó «Emitir con la fecha de hoy» de «Factura sin emitir» en
+  los dos dispositivos.
 - **La cámara de «Buscar con una foto» en la computadora no tiene letra fija**: las 8 de Productos ya
   están usadas; se llega con Tab y cada persona le puede poner una en Configuración → Atajos de teclado.
 
 ## Lo que queda para Carlos
 
 - **Quién arma los sectores sin la extensión Conteos.** Crear, renombrar, ordenar y borrar un sector pide «Contar stock» (16 · R1.2), que es de Conteos; los sectores existen sin ella (R10.1). Sin Conteos instalada, la maqueta los muestra y nadie los puede cambiar.
-- **«Emitir con la fecha de hoy» en una factura de una venta con conexión.** Se dejó en «Factura sin emitir», como se pidió, pero 10 · R10.7 solo nombra cambiar los datos y reintentar: falta la regla que lo ofrezca y diga quién lo puede tocar (la maqueta usa el permiso de anular).
 - **Qué cambia quien tiene «IA» sin «Cambiar los ajustes».** 06 · R13.4 dice que ve los topes sin cambiarlos; de los interruptores y los modelos no dice nada. La maqueta deja toda la pantalla solo para ver, como ya estaba.

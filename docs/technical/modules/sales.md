@@ -429,8 +429,6 @@ día:
   cada renglón sus `movements`, llena `ReservationHolders.describe` (solo el nombre), resuelve lo que devuelve `take` y escucha `stock.reservation-reduced` y
   `stock.reservation-restored`, y pone los `movements` en `stockMovements` (E96); la venta rechazada en la
   revisión de lo hecho sin conexión también llama a `take` (15 · R11.5).
-- **«Emitir con la fecha de hoy»** es la acción de «Factura sin emitir» en `anomalies.action`, con el permiso
-  de anular esa venta (E318).
 - **Los permisos de Vendedor** de `sales`, con sus identificadores, para `users`.
 - **Sus comandos sin conexión** (anular, corregir, cambiar, «No llevó» incluidos) con `accept`, `reject`,
   `describe` y `rejectSays`; **sus funciones para una IA conectada** ([mcp.md](mcp.md), § 4.4) y, en la

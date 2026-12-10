@@ -252,6 +252,7 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   del cliente.
 - **E348** **Dado** E300, **cuando** se miran la caja y los números del negocio, **entonces** la venta
   cuenta en el día en que se hizo, no en el de su factura.
+- **E360** **Dado** una venta cobrada con conexión el 05/12 cuya factura esperó a ARCA hasta el 09/12, y ARCA ya no acepta el 05/12, **cuando** ARCA vuelve, **entonces** la factura se emite sola con fecha 09/12, sin anomalía, y la venta sigue en la caja y en los números del 05/12 (R10.7).
 - **E318** **Dado** tres ventas cobradas una tras otra y ARCA que rechaza la factura de la primera por
   el documento del comprador, **cuando** ARCA contesta las otras dos, **entonces** sus facturas se
   emiten y la primera queda rechazada, con su anomalía (R10.15).

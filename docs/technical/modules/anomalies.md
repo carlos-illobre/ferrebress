@@ -211,7 +211,7 @@ de 06); no es una opción de Más (E82).
   datos personales: teléfono, CUIT, DNI; la función para una IA arma el texto sin ellos con `hideFields`, y
   una prueba arma cada tipo con un teléfono y un CUIT de prueba y mira que no salgan), `decided` y
   `action: { id, need? }`: la acción
-  puede pedir un permiso distinto del de verla (`sales`, «Emitir con la fecha de hoy», E318); `stock` pone
+  puede pedir un permiso distinto del de verla: `stock` pone
   `stock.adjust` ([la arquitectura](../architecture.md), «Los registros»).
 - **`hideFields`** es la pieza común de `src/shared/visibility/hide.ts` ([ADR-033](../adr/ADR-033-shared-platform-pieces.md)).
 - **La función `anomalies.open` para una IA conectada** ([mcp.md](mcp.md), § 4.4), con el `need` de ver

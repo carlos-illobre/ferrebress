@@ -217,7 +217,7 @@ que dicen «las fija la 3b» no tienen número aprobado.
 | C9 | Arquitectura, «Las paletas, el modo oscuro y los «Para vos»» | El nombre del dispositivo sigue `effective(elegido, tiene el permiso, de arranque)` | Contra la respuesta 2 y [device-settings-b.md](modules/device-settings-b.md) § 13.5: el nombre se ve siempre; solo ponerlo pide el permiso |
 | C10 | [purchases.md](modules/purchases.md) § 12; [price-lists-b.md](modules/price-lists-b.md) § 10; [ai.md](modules/ai.md) § 12 | Los usos de la IA | `purchases` lo escribe como llamada `ai.uses.register({…})`, sin `group`, `model` ni `maxTokens`, en lugar del archivo de `ai-uses/`; `price-lists.readers` pide `price-lists.ai-readers` sin `ai.use` escrito, y `ai.md` dice que un uso «sin `ai.use` en su `need`» no deja arrancar: decir que se mira sobre lo cerrado |
 | C11 | [stock.md](modules/stock.md) § 2, § 3 y § 10 | Quién pierde primero lo apartado | El índice y el paso 4 de «Hay N» dicen «el más nuevo» por `created_at`; § 10, «el de rango más alto» de `ReservationHolders`. Uno solo |
-| C12 | [sales-invoicing.md](modules/sales-invoicing.md) § 3.1, paso 4, y «Lo que decidió Carlos», 1 | La fecha que ARCA ya no acepta | El paso 4 siempre la rechaza con anomalía y «Emitir con la fecha de hoy»; la respuesta 26 dice que la venta sin conexión se factura sola con la de hoy. Falta decir cuándo es sola y cuándo con la acción (¿una venta con conexión que quedó pendiente días por ARCA caída?) |
+| C12 | [sales-invoicing.md](modules/sales-invoicing.md) § 3.1, paso 4, y «Lo que decidió Carlos», 1 | La fecha que ARCA ya no acepta | El paso 4 y la respuesta 26 no dicen lo mismo de cuándo la factura sale sola con la fecha del día. Falta decirlo también para una venta con conexión que quedó pendiente días por ARCA caída |
 | C13 | [sales-invoicing.md](modules/sales-invoicing.md), «Lo que decidió Carlos», 2 | Sin el monto para pedir el DNI | La anomalía que avisa hasta cargarlo (respuesta 27) no está entre los tipos registrados (§ 10) ni en una tarea |
 | C14 | [customers.md](modules/customers.md) § 10 | `possible-duplicate` con la acción «Unir» | La acción no lleva `need: 'customers.manage'`: quien solo revisa anomalías vería una acción que el servidor le rechaza |
 | C15 | [mobile-data.md](mobile-data.md) | Los pedidos que la aplicación hace sola | Faltan los temas `sales.counter` y `sales.invoice:<id>` (los dos `temporary`) y las letras `s`, `d`, `o`, `n` y `k` de la cabecera; la sección de Mejoras y errores dice que no tiene diseño, y `tickets.md` existe. La página pide que Carlos apruebe cada fila nueva |
@@ -290,8 +290,8 @@ Lo demás de esta revisión quedó corregido en la base y en los diseños.
   la tiene que ver Carlos. Queda en sus preguntas.
 - **F6:** no hizo falta preguntar: Carlos ya lo había decidido (`sales.not-sold` incluye
   `business-overview.full`). Se corrigió `business-overview.md`.
-- **C12, la factura con conexión que ARCA ya no acepta por la fecha:** sigue con la acción «Emitir con la
-  fecha de hoy», como dice 10 · R10.8. Solo la venta sin conexión se emite sola (respuesta 26). No se
-  inventó otra regla.
+- **C12, la factura que ARCA ya no acepta por la fecha:** se emite sola con la fecha del día, sin anomalía
+  ni botón, tanto la de una venta sin conexión como la de una con conexión que esperó a ARCA (10 · R10.7 y
+  R10.8).
 - **C18, `sales.find` y `sales.lost-sales` para una IA:** se sacaron, porque 19 · R4.1 no las nombra. Si
   Carlos las quiere, es un cambio de regla de 19.

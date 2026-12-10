@@ -40,16 +40,15 @@ Cada factura y cada nota de crédito, desde que se pide hasta que ARCA la autori
 | `letter` | enum | `A` o `B`; la nota de crédito, la de su factura (R10.10) |
 | `purpose` | enum | `sale`, `deposit` (adelanto, R10.14), `pickup` (el resto al retirar), `difference` (lo que sube), `return` (lo que baja), `void` (la anulación entera) |
 | `associated_id` | `uuid`, `null` | La factura de una nota de crédito |
-| `voucher_date` | `date` | La fecha del comprobante: el día del negocio de la venta (R10.8), o el de hoy con «Emitir con la fecha de hoy» |
+| `voucher_date` | `date` | La fecha del comprobante: el día del negocio de la venta (R10.8), o el del día en que se emite cuando ARCA ya no acepta esa fecha (R10.7, R10.8) |
 | `status` | enum | `pending`, `sending`, `issued`, `rejected` o `cancelled` (la de una venta anulada antes de emitirse, R10.9) |
-| `failure` | enum, `null` | `unreachable`, `rejected`, `date-not-accepted`, `data-unverified`, `no-certificate`, `buyer-id-missing` |
+| `failure` | enum, `null` | `unreachable`, `rejected`, `data-unverified`, `no-certificate`, `buyer-id-missing` |
 | `last_error` | `jsonb`, `null` | El código y el mensaje de ARCA, armados a mano (ADR-032) |
 | `attempts`, `next_attempt_at`, `first_attempt_at` | | El reintento y el plazo de la anomalía (R10.7) |
 | `content` | `jsonb` | Lo que factura, fijado al pedirla: los renglones (descripción, cantidad, precio, bonificación, IVA), los importes por tasa y el total (§ 2.1). Su forma es `InvoiceContent` del contrato |
 | `buyer` | `jsonb`, `null` | El comprobante del comprador: CUIT, DNI o consumidor final, razón social, domicilio y condición frente al IVA |
 | `number`, `cae`, `cae_due`, `issued_at` | `null` | Lo que devuelve ARCA |
 | `snapshot` | `jsonb`, `null` | **Lo que mostró al emitirse:** `content`, el comprador, los datos del negocio de ese momento, el tipo, el número, la fecha y la autorización. El PDF se arma solo de acá (arquitectura, «Los datos») |
-| `issue_today_by`, `issue_today_at` | `null` | Quién tocó «Emitir con la fecha de hoy» (R10.8, E348) |
 
 - **Índices:** `(seq) where status in ('pending','sending')` para la cola; `(sale_id)`, `(order_id)`; `unique
   (kind, letter, number) where number is not null`, que también sirve para buscar una venta por el número de
@@ -79,7 +78,6 @@ Cada factura y cada nota de crédito, desde que se pide hasta que ARCA la autori
 |---|---|---|---|
 | `GET /api/sales/:id/invoices` | Los comprobantes de una venta, con su estado y su motivo (R10.6, R11.7) | Poder ver esa venta (R12.1) | 2 |
 | `POST /api/sales/:id/invoice-data` | `{ buyerId?, letter?, customerId? }`: corrige los datos de la factura rechazada o sin verificar y la vuelve a la cola (R10.7, E146) | Poder anular esa venta (R14.1) | 4 + el padrón |
-| `POST /api/sales/invoices/:id/issue-today` | La emite con la fecha de hoy (R10.8, E348); solo con `failure = date-not-accepted` | Poder anular esa venta (R13.1); sin él, `403` aunque vea la anomalía (E318) | 3 |
 | `POST /api/sales/invoices/:id/send` | `{ phone }`: crea el enlace (por `documents`), anota el envío sin el teléfono (05 · R2.5) y devuelve el enlace y el mensaje para WhatsApp (R11.3, R11.9, E161 a E164) | Poder ver esa venta (E171) | 3 |
 | `GET /api/sales/arca` | Si el certificado está cargado, hasta cuándo vale y el CUIT (R10.13, E157) | `settings.change` (lo ve el Administrador, sin cambiarlo) | 1 |
 | `POST /api/sales/arca/request` | `{ cuit }`: crea la clave en el servidor y devuelve el pedido de certificado (CSR) para pegar en la página de ARCA (ADR-085) | `sales.arca-certificate`, con reautenticación | 2 |
@@ -90,7 +88,7 @@ El PDF y el enlace son de `documents`: la clase `sales.invoice` (§ 10). Bajar e
 no se anota (R11.9).
 
 **Los errores:** `409 not-issued { status, failure? }` al mandar una pendiente o rechazada (R11.5, E168);
-`422 invalid-phone` (E164); `409 not-retryable` al emitir con la fecha de hoy algo que no es por la fecha;
+`422 invalid-phone` (E164);
 `422 certificate-mismatch` (el certificado no es de la clave o del CUIT); `502 arca { code, message }` al
 probar.
 
@@ -116,11 +114,12 @@ probar.
      «Factura sin emitir» con el motivo (R10.7, E143, E159);
    - un rechazo que reintentar no arregla (el documento del comprador, por ejemplo): `rejected`, con el motivo,
      y la anomalía enseguida (E145);
-   - la fecha anterior a la que ARCA acepta: **si la venta se hizo sin conexión** (`actor.offline` al cobrar),
-     se emite sola con la fecha de hoy, una sola vez, y Quién hizo qué lo dice (`invoice.issued-today`, sin
-     quién: «Lo que decidió Carlos», 1); **si se hizo con conexión** (quedó pendiente días por ARCA caída o
-     sin certificado), `rejected` con `date-not-accepted` y la anomalía con «Emitir con la fecha de hoy», que
-     decide una persona (R10.8, E300).
+   - la fecha anterior a la que ARCA acepta (`date-not-accepted` del adaptador), cuando es la única traba: se
+     emite sola con la fecha del día, una sola vez, sin anomalía y sin que nadie lo pida, y Quién hizo qué lo
+     dice (`invoice.issued-today`, sin quién). Vale igual para una venta hecha sin conexión que llega tarde
+     (R10.8, E300) y para una hecha con conexión cuya factura esperó días a ARCA caída o sin certificado
+     (R10.7): el trabajador no mira cómo se cobró. La venta conserva su día en la caja y en los números
+     (E348); solo `voucher_date` cambia.
 5. **Lo que queda trabado no frena a los demás:** lo `rejected` sale de la cola; lo `pending` por ARCA caída
    frena a todos, porque ninguno puede salir (el orden se conserva, R10.15).
 6. **Anular** una venta con la factura `pending` la pasa a `cancelled` (R10.9, E154); con la factura `sending`,
@@ -145,7 +144,7 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
 | `invoice.issued` | «ARCA autorizó la factura B 0003-00001234» | Tipo, número, fecha; del comprador, el CUIT o el DNI y la razón social (R10.16) |
 | `invoice.rejected` | «ARCA rechazó la factura: “El documento del comprador no es válido”» | El código y el mensaje |
 | `invoice.retried` | «Cambió los datos de la factura y la reintentó» | Qué dato cambió (sin el valor, 13 · R12.3) |
-| `invoice.issued-today` | «Emitió la factura con la fecha de hoy» | La fecha de la venta y la de la factura |
+| `invoice.issued-today` | «Se emitió la factura con la fecha del día» | La fecha de la venta y la de la factura |
 | `credit-note.issued` | «ARCA autorizó la nota de crédito B 0003-00000045» | Su factura |
 | `invoice.sent` | «Mandó la factura 0001-00000123 a <cliente> por WhatsApp» | El comprobante y el cliente, sin el teléfono (R11.9, 05 · R2.5, E162) |
 | `arca.certificate-loaded` / `.tested` | «Cargó el certificado de ARCA, vale hasta el 10/12/2027» | Sin el certificado (06 · R16.3) |
@@ -224,8 +223,8 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
     E170), `linkDays` el ajuste `invoiceLinkDays`. Sin `snapshot` (pendiente o rechazada) no hay documento.
   - **Tipos de anomalía:** `buyer-id-threshold-missing` («Falta el monto para pedir el DNI», abierta mientras
     `buyerIdThreshold` no tiene valor, con `action` que lleva al ajuste, `need: 'settings.change'`; se cierra
-    sola al cargarlo; «Lo que decidió Carlos», 2); `invoice-not-issued` (con el motivo; `action: 'sales.issue-today'` cuando es por la
-    fecha, que pide poder anular esa venta, E318; se cierra sola al emitirse, E144, E348) e
+    sola al cargarlo; «Lo que decidió Carlos», 2); `invoice-not-issued` (con el motivo, sin acción: se corrige desde la venta, R10.7; se
+    cierra sola al emitirse, E144; la fecha que ARCA ya no acepta no la abre, R10.7, R10.8) e
     `invoice-data-unverified` (se cierra sola al emitirse, R10.5).
   - **Panel de Administración** «Factura: CUIT y certificado» (`administration.panels`, `need:
     'settings.change'` para verla, `sales.arca-certificate` para cambiarla).
@@ -244,7 +243,6 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
 - **A `documents`:** el QR y `canRead` con la sesión: resuelto en [documents.md](documents.md), § 10.
 - **A `administration`:** los datos del negocio: resuelto en [administration.md](administration.md), § 13.8; la reautenticación en una
   ruta que no es un ajuste: resuelto en [sign-in.md](sign-in.md), § 18.4.
-- **A `anomalies`:** la acción con su propio permiso: resuelto en [anomalies.md](anomalies.md), § 10.
 
 ## 12. Tareas
 
@@ -252,12 +250,12 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
 |---|---|---|---|
 | F1 | `src/shared/sales/invoice.ts`: el contenido, las bonificaciones, el reparto entre tasas, el combo | S1 | E149 a E152 |
 | F2 | Migración `invoices` y `arca_credentials`; el certificado: pedido, carga, prueba, pantalla de Administración | S3, `platform/secrets.ts` | E157, E158 |
-| F3 | La cola y el trabajador (ADR-082) con un `InvoiceIssuer` de mentira: orden, reintento, plazo, rechazo, la consulta del último | F1, F2 | E130, E131, E141 a E145, E148, E159 |
+| F3 | La cola y el trabajador (ADR-082) con un `InvoiceIssuer` de mentira: orden, reintento, plazo, rechazo, la consulta del último; la fecha que ARCA ya no acepta, emitida sola con la del día | F1, F2 | E130, E131, E141 a E145, E148, E159, E318, E360 |
 | F4 | Lo que pide la factura al cobrar: DNI sobre el monto, A con CUIT y padrón, B con CUIT; la anomalía `buyer-id-threshold-missing` | F3, S5, CL5 | E132 a E137, E299; la anomalía se abre sin el monto y se cierra al cargarlo |
-| F5 | Corregir los datos y reintentar; emitir con la fecha de hoy; las dos anomalías | F3 | E145 a E147, E300, E318, E348 |
+| F5 | Corregir los datos y reintentar; las dos anomalías | F3 | E145 a E147 |
 | F6 | Notas de crédito y facturas por diferencia | F3, D3 a D6 | E153 a E156 |
 | F7 | La seña y el retiro | F3, Q6 | E301, E302 |
-| F8 | Sin conexión: los datos tipeados, la fecha de la venta, lo aceptado después | F3, S14 | E111, E138 a E140, E160 |
+| F8 | Sin conexión: los datos tipeados, la fecha de la venta, lo aceptado después | F3, S14 | E111, E138 a E140, E160, E300, E348 |
 | F9 | El documento y el envío: PDF del `snapshot` con QR, enlace, WhatsApp, varios comprobantes | F3, `documents` | E161 a E171 |
 | F10 | Aplicación: `useInvoiceAsk`, `useSendInvoice`, `useArcaCertificate`, textos, atajos | F4, F9 | E172, E332 (unitarias del modelo) |
 | F11 | Vista 1.5: la parte de la factura en Cobrar, Mandar la factura, el certificado | F10 | Capturas: E332, E347 |
@@ -267,8 +265,9 @@ No publica eventos de dominio. **Quién hizo qué** (grupo «Vender»), cada cos
 
 ## Lo que decidió Carlos
 
-1. **Una venta sin conexión que llega cuando ARCA ya no acepta su fecha** se factura sola con la fecha de hoy;
-   la venta conserva su día (en la caja y en los números) y Quién hizo qué lo dice.
+1. **Una factura que ARCA ya no acepta por su fecha** se emite sola con la fecha del día, sin anomalía ni
+   botón, tanto si la venta se hizo sin conexión como si se hizo con conexión y la factura esperó a ARCA; la
+   venta conserva su día (en la caja y en los números) y Quién hizo qué lo dice.
 2. **Sin el monto para pedir el DNI cargado** no se pide, y Administración avisa con una anomalía hasta
    cargarlo.
 3. **Una factura rechazada por sus datos** sale del orden y no frena las siguientes.
