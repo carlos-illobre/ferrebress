@@ -412,8 +412,9 @@ toque es ver otros colores en la entrada.
 
 ### 13.4. Las secciones de otros módulos (`device-settings.sections`)
 
-- **Un lugar con nombre** (frame.md § 7.12) de la forma `{ id, need, title, screen, desktopOnly?,
-  offline }`. Lo registran:
+- **Un lugar con nombre** (frame.md § 7.12) de la forma `{ id, need, title, section, group,
+  desktopOnly?, offline? }` (`group: 'mine'`, lo de «Lo tuyo»), la de la arquitectura («Los
+  registros»). Lo registran:
   - `offline` (G7): «Trabajar sin conexión», con `offline.work` (Zócalo 04 · R12.4, E81). El renglón de
     hoy (`OfflineRow`, por la fachada de `sign-in`) se muda a `offline` y se registra acá: la
     pantalla deja de nombrarlo.

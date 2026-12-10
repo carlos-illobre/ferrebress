@@ -45,7 +45,7 @@ export {
   checkSlots,
   type SettingsSection,
   type SlotEntry,
-  slotEntries,
 } from './slots/registry.ts';
+export { useSlotCards } from './slots/use-slot-cards.ts';
 export { texts } from './texts.ts';
 export { useWaitNotice } from './wait.ts';

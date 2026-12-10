@@ -1026,7 +1026,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `?view=basic` vuelve. Producción sigue con la vista de hoy.
 - **Terminado cuando:** las pruebas de 00 del registro del menú (`frame/registry/hardware-store.test.ts`,
   de E1a.11, que hoy usan un menú de prueba) corren contra el menú registrado, y `checkMenu` corre con el
-  catálogo de permisos al armar; `assembleApp()` no baja ninguna pantalla, solo sus `import()` (assembly.md § 7);
+  catálogo de permisos al armar; `checkOfferedSlots()` (`views/v15/slots/names.ts`) corre al armar, después
+  de que cada módulo registró lo suyo, y una prueba del armado mira que un lugar que nadie ofrece hace
+  fallar el arranque (frame.md § 7.12); `assembleApp()` no baja ninguna pantalla, solo sus `import()` (assembly.md § 7);
   el arranque bajo 256 KB (`pnpm boot`), ya con `views/v15/styles/index.css` cargada: es la medición de
   verdad de la meta de las hojas de E1a.04, que hasta acá solo tenían un control previo en
   `styles.test.ts`; la elección de vista no se lee en producción; `pnpm check`.

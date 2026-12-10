@@ -397,8 +397,10 @@ Lo que un módulo pone en la pantalla de otro (ADR-026; arquitectura, «Los luga
   persona (`useSlotCards(name)`, del modelo del marco). Quien ofrece el lugar no sabe quién pone algo.
 - **Las tarjetas se bajan con su módulo** (`lazy`) y traen lo suyo con su propia ruta y su permiso: el
   lugar no pasa datos, solo el identificador de lo que se ve (el producto, el proveedor, el cliente).
-- **Las pantallas de Administración y de Configuración** son un lugar más, con la forma `{ id, need,
-  title, screen }` (`administration.screens`, `device-settings.sections`).
+- **Las pantallas de Administración y de Configuración** son un lugar más, con las formas de la
+  arquitectura («Los registros»): `{ id, need, title, screen, jump?, count? }` en `administration.screens`,
+  `{ id, group, need, panel }` en `administration.panels` y `{ id, need, title, section, group,
+  desktopOnly?, offline? }` en `device-settings.sections`.
 - **El arranque falla** si un módulo registra en un lugar que nadie ofrece (la lista de lugares es la
   de la arquitectura, en `slots/names.ts`).
 
@@ -406,9 +408,10 @@ Lo que un módulo pone en la pantalla de otro (ADR-026; arquitectura, «Los luga
 
 - **Dónde vive:** el registro, en `src/app/modules/frame/slots/registry.ts`: `registerSlot(entry)` (lo
   exporta `index.ts`), `slotEntries(slot, person)` (lo de un lugar que la persona puede ver, en el orden
-  del registro; lo exporta `model.ts`) y `checkSlots(offered)`. El `need` se mira con `meets(person,
-  need)` de `registry/visible.ts`, el mismo del menú. En lugar de `useSlotCards(name)`, `<Slot>` lee la
-  persona de la sesión y llama a `slotEntries`: el marco no importa la sesión.
+  del registro) y `checkSlots(offered)`. El `need` se mira con `meets(person, need)` de
+  `registry/visible.ts`, el mismo del menú. `useSlotCards(name)` (`slots/use-slot-cards.ts`, lo exporta
+  `model.ts`) lee la persona por la fachada de `sign-in` y llama a `slotEntries`; `<Slot>` solo lo llama
+  y dibuja lo que recibe, porque la vista no lee la sesión.
 - **Las formas** son las de la arquitectura («Los registros»): `CardEntry` (`{ slot, need, card }`),
   `AdministrationScreen` (`count` es `{ field }`, como en el menú), `AdministrationPanel` y
   `SettingsSection`, todas con `slot` y `need`.

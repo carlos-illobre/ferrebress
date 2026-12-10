@@ -421,7 +421,7 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
   (Archivos de listas y Lectores) y `offline`.
 - **Los paneles de otros dentro de un grupo:** lo que no es un valor con un rango (las categorías de
   gastos, que se dan de baja, 06 · R20.2; el CUIT y el certificado de ARCA, 06 · R16.3) lo pone su dueño en
-  el lugar nuevo `administration.panels` (`{ slot, group, need, card }`), con su propia ruta.
+  el lugar nuevo `administration.panels` (`{ id, group, need, panel }`), con su propia ruta.
 - **Sin permiso de cambiar** (E02, E05) y **sin conexión** (E06, E07): como hoy.
 
 ### 13.6 Seguridad
