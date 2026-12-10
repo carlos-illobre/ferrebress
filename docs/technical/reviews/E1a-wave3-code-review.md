@@ -20,7 +20,11 @@ diferencia con la documentación que hay que arreglar, sin frenar la ola siguien
 Los commits: E1a.13 `4cfa1ab`; E1a.14 `c84d3dc`; E1a.15 `55cce4c`; E1a.16 `75f11ce`; E1a.17 `6894837`;
 E1a.18 `6ab52e6`; E1a.19 `c37ba96`; E1a.20 `c3db748`.
 
-**`pnpm check` está en rojo en `main`** por tres cosas de esta ola, las tres chicas: `pnpm imports`
+**Estado de las correcciones:** todos los hallazgos están corregidos, cada uno con su commit, y los tres de
+«Lo que decide Carlos» también, con la opción recomendada. El nombre y la ayuda de los ajustes (E1a.14,
+punto 1) se corrigen en E1a.32, como dice su «Terminado cuando».
+
+**`pnpm check` estaba en rojo en `main`** por tres cosas de esta ola, las tres chicas: `pnpm imports`
 (E1a.16), `pnpm lint` (E1a.20) y la cobertura de ramas (la bajó E1a.17, no E1a.13 ni E1a.14: ver E1a.17,
 punto 1).
 
@@ -46,13 +50,13 @@ Lo que informó el desarrollador y **no es un hallazgo**:
   es que E1a.30 se cierre antes que cualquier paquete que los use, y eso lo asegura el orden de las
   entregas.
 
-1. **Corregir · La «Entrega» dice «nada visible», y Roles cambió a la vista.** Con el catálogo entero, la
+1. **Corregido en `43243a7`.** **Corregir · La «Entrega» dice «nada visible», y Roles cambió a la vista.** Con el catálogo entero, la
    pestaña Roles de la vista de hoy (`role-lines.ts`, `RolePermissions.tsx`) lista los 77 permisos en 14
    grupos, la mayoría de partes que todavía no existen («Vender», «Encargar compras», «Cerrar la caja»), y
    el arranque le suma al Administrador del ambiente de pruebas los 75 que no son del Superadministrador.
    Ninguna regla dice qué muestra Roles mientras faltan módulos: el código lo decidió. **Qué hacer:** lo
    que decida Carlos («Lo que decide Carlos», punto 1), escrito en `users.md` § 25.
-2. **Corregir · Los íconos de los permisos no son los de la maqueta elegida.** `frame/permission-icons.ts`
+2. **Corregido en `43243a7`.** **Corregir · Los íconos de los permisos no son los de la maqueta elegida.** `frame/permission-icons.ts`
    dice que toma los de la maqueta «cuando la vista ya sabe dibujarlos»; la maqueta 1.5
    (`docs/design/mockups/v15/desktop/users/people.js:21-82`) tiene otro en unos 25 permisos y 2 grupos:
    `users.manage` `user-cog` (maqueta `user-check`), `users.cut` `scissors` (`fingerprint`), `roles.manage`
@@ -66,7 +70,7 @@ Lo que informó el desarrollador y **no es un hallazgo**:
    ve: lo informó el desarrollador y es un hallazgo. **Qué hacer:** tomar los de `people.js` (sumando al
    juego de íconos los que falten) y anotarlo en el «Terminado cuando» de E1a.39; elegir solo los que la
    maqueta no tiene.
-3. **Corregir · El plan de E1a.41 no alcanza para lo que dejó E1a.13.** Lo informado (los módulos,
+3. **Corregido en `43243a7`.** **Corregir · El plan de E1a.41 no alcanza para lo que dejó E1a.13.** Lo informado (los módulos,
    `can.ts`, `roles.ts`, `sign-in.ts`, `audit-log/platform.ts` y, desde E1a.14, `contracts/administration.ts`
    importan `src/shared/assembly/`) choca con ADR-025 y T152, y está anotado en el «Ojo» de E1a.41
    (`E1a.md:1159-1163`). Pero el mismo paquete dice «Código común: ninguno (cambia la configuración de
@@ -74,7 +78,7 @@ Lo que informó el desarrollador y **no es un hallazgo**:
    ajustes a cada `main.ts` en unos 35 archivos, contratos compartidos incluidos. **Qué hacer:** que E1a.41
    tome `src/shared/contracts/` y los archivos que nombra su «Ojo», o partirlo en un paquete que haga ese
    cambio antes que el control.
-4. **Mejora · El mismo filtro, dos veces y con un nombre que no lo dice.** `users/roles/access.ts:55`
+4. **Corregido en `43243a7`.** **Mejora · El mismo filtro, dos veces y con un nombre que no lo dice.** `users/roles/access.ts:55`
    llama `permissionIds` a «los que no son del Superadministrador», y
    `src/server/testing/users/administrator.ts:5-8` copia el filtro. **Qué hacer:** un solo
    `adminPermissionIds` exportado, que use la prueba.
@@ -92,7 +96,7 @@ declarar (T173).** 06 · R16.2 no fija el largo de la razón social, del domicil
 condiciones frente al IVA se ofrecen ni la forma del logo; sin eso, el agente tenía que inventarlos. Está
 en el plan del proyecto con `[carlos]`; la pregunta va en «Lo que decide Carlos», punto 2.
 
-1. **Corregir · El nombre y la ayuda de cada ajuste son los de la vista de hoy, no los de la maqueta.**
+1. **Corregido en `3bab778`: anotado en el «Terminado cuando» de E1a.32.** **Corregir · El nombre y la ayuda de cada ajuste son los de la vista de hoy, no los de la maqueta.**
    `administration.md` § 13.2 dice que el `name` y el `help` del registro son los que muestra la pantalla,
    así que la 1.5 (E1a.32) va a mostrar estos. Los de la maqueta elegida (`administration.js:22-112`) son
    otros: «Tiempo sin uso» (código «Sin uso», `settings/sign-in.ts:18`), «Tope desde que se entró» («Tope de
@@ -100,11 +104,11 @@ en el plan del proyecto con `[carlos]`; la pregunta va en «Lo que decide Carlos
    entrar y trabajar sin conexión» («Horas sin conexión»), «Intentos por minuto con Google» («Intentos con
    Google»), y las ayudas de casi todos. **Qué hacer:** copiar los de la maqueta al registro (y que la vista
    de hoy los tome igual), o anotar en el «Terminado cuando» de E1a.32 que se cambian ahí.
-2. **Mejora · «Un `schema` de objetos es estricto» se mira solo en el primer nivel.**
+2. **Corregido en `3bab778`.** **Mejora · «Un `schema` de objetos es estricto» se mira solo en el primer nivel.**
    `create-setting-registry.ts:42-45` ve un objeto suelto, pero no uno dentro de una lista (las cuotas de
    Crédito con su recargo, que nombra § 13.2) ni uno dentro de otro. **Qué hacer:** recorrer los elementos
    de las listas y las formas de los objetos.
-3. **Mejora · Los textos cortos del celular siguen en una lista aparte, por clave.**
+3. **Corregido en `3bab778`.** **Mejora · Los textos cortos del celular siguen en una lista aparte, por clave.**
    `administration/what.ts:11-28`: un ajuste nuevo es una línea en su módulo y otra en la aplicación (el
    tipo obliga a escribirla). **Qué hacer:** si no se quiere un `short` en `SettingDef`, decir en § 13.2
    que el texto corto vive en la aplicación.
@@ -117,7 +121,7 @@ el campo llegue; Más suma solo lo que va a la parte (las anomalías). Las prueb
 00 · E01c, E59, sus pares de Zócalo y las dos metas de frame.md § 9 (cero pedidos propios, menos de 1 ms
 con 60 pestañas). Ningún temporizador.
 
-1. **Corregir · frame.md § 7.3 se contradice.** El primer punto (`frame.md:240`) sigue diciendo «Sin el
+1. **Corregido en `9de6178`.** **Corregir · frame.md § 7.3 se contradice.** El primer punto (`frame.md:240`) sigue diciendo «Sin el
    campo en la respuesta, el número queda como estaba», y lo que el código precisó, unas líneas abajo, dice
    que con la cabecera y sin el campo el número se saca (porque el servidor no manda un campo en 0). El
    código hace lo segundo y está bien. **Qué hacer:** reescribir el primer punto con la regla que quedó.
@@ -129,19 +133,19 @@ registró, con la misma regla del menú (`meets`), y falla con un lugar que nadi
 `<Slot>` pasa solo identificadores; una prueba mantiene `slotNames` igual a la tabla de la arquitectura. Las
 pruebas cubren el «Terminado cuando».
 
-1. **Bloquea · `pnpm imports` falla.** `src/app/views/v15/slots/Slot.tsx:6` importa
+1. **Corregido en `3e0052d`.** **Bloquea · `pnpm imports` falla.** `src/app/views/v15/slots/Slot.tsx:6` importa
    `src/app/platform/store.ts` para leer la persona de la sesión (`useStore(person)`), y la vista solo puede
    usar el contrato. El diseño ya lo resolvía: `frame.md` § 7.12 pide `useSlotCards(name)` del modelo del
    marco; el código lo cambió por «la vista lee la persona y llama a `slotEntries`», y con eso la vista
    arma lo que tendría que darle el modelo. **Qué hacer:** `useSlotCards(name)` en el modelo (que lea la
    persona por la fachada de `sign-in`, o la reciba), y que `Slot.tsx` solo lo llame; corregir lo que
    anotó § 7.12.
-2. **Corregir · `checkOfferedSlots()` no lo llama nadie, y no está en el plan.** Lo informó el
+2. **Corregido en `3e0052d`.** **Corregir · `checkOfferedSlots()` no lo llama nadie, y no está en el plan.** Lo informó el
    desarrollador como «queda para el armado, E1a.35», pero el «Terminado cuando» de E1a.35
    (`E1a.md:1027-1033`) no lo nombra. Hasta que se llame, «el arranque falla con un lugar que nadie ofrece»
    no pasa en la aplicación. **Qué hacer:** sumarlo al «Terminado cuando» de E1a.35, con una prueba del
    armado.
-3. **Corregir · Las formas de los lugares no son las mismas en cada documento.** Lo informó el
+3. **Corregido en `3e0052d`.** **Corregir · Las formas de los lugares no son las mismas en cada documento.** Lo informó el
    desarrollador y es un hallazgo: `administration.md:424` (§ 13.5) dice `administration.panels` `{ slot,
    group, need, card }` y `:459` (§ 13.8), `{ id, group, need, panel }`; `device-settings.md:415` (§ 13.4)
    dice `{ id, need, title, screen, desktopOnly?, offline }`, sin `group` y con `screen`, y la arquitectura
@@ -165,32 +169,32 @@ cumplían Zócalo 13 · R3.1 (Alt O, que vale en toda la aplicación, no la usa 
 cambio de regla. La maqueta elegida ya había movido las mismas (`design-notes.md:94-96`, `:605-607`) y
 coincide en «Nuevo rol» (N) y «Volver a como viene» (V). Lo que sí falta está en los puntos 2 y 3.
 
-1. **Bloquea · La cobertura de ramas baja a 99,98 %, y la bajó este paquete.** Borró los atajos de la
+1. **Corregido en `a7e502a`.** **Bloquea · La cobertura de ramas baja a 99,98 %, y la bajó este paquete.** Borró los atajos de la
    entrada (`sign-in/shortcuts/sign-in.ts`) y sus pruebas, pero
    `views/basic/sign-in/Entrance/google/GoogleButton.tsx:40` y `…/Entrance/scene/Scene.tsx:85` siguen
    leyendo `useShortcutHints('sign-in')` y dibujando la tecla en un `<kbd>`: es código muerto, y su rama no
    la cubre nadie. **Qué hacer:** sacar `useShortcutHints` y la tecla de las dos piezas (en la entrada no
    hay atajos, Zócalo 13 · R1.5).
-2. **Corregir · La foto quedó en Alt F; la maqueta elegida la puso en Alt H.** `catalog/shortcuts/keys.ts:17`;
+2. **Corregido en `a7e502a`.** **Corregir · La foto quedó en Alt F; la maqueta elegida la puso en Alt H.** `catalog/shortcuts/keys.ts:17`;
    la maqueta resolvió el mismo choque con H (`products/products.js:233`, `design-notes.md:94-96`), y la
    maqueta manda sobre el código. **Qué hacer:** Alt H.
-3. **Corregir · Quedaron textos con las teclas de antes.** El manual: `docs/manual/roles.md:25` («Nuevo
+3. **Corregido en `a7e502a`.** **Corregir · Quedaron textos con las teclas de antes.** El manual: `docs/manual/roles.md:25` («Nuevo
    rol… También con Alt O») y `docs/manual/device-settings.md:14` («Volver a como viene… o Alt O»). Los
    comentarios: `catalog/photos/photo.ts:16`, `views/basic/catalog/Photo.tsx:3, 33 y 36`,
    `views/basic/device-link/Code/Code.tsx:3` y `catalog/photos/photo-ways.test.tsx:2` dicen Alt + O.
    El «Ojo» de E1a.17 (`E1a.md:575-576`) sigue diciendo «no cambia ninguna tecla», y
    `keyboard-shortcuts.md:142` nombra `platform/gated.ts`, que está en `platform/layers/gated.ts`.
    **Qué hacer:** corregirlos.
-4. **Mejora · `keys.test.ts` dice que controla R3.1 y deja pasar una tecla de función.** R3.1 dice «sin
+4. **Corregido en `a7e502a`.** **Mejora · `keys.test.ts` dice que controla R3.1 y deja pasar una tecla de función.** R3.1 dice «sin
    teclas de función», y `catalog/shortcuts/keys.ts:15` tiene F1 para «Así se calcula». La tecla es de antes
    (como las letras fijas de la unidad, el IVA, el código y la foto, que 07 · pantalla 2 pone en «Otras
    cosas»), pero la prueba nueva no la ve. **Qué hacer:** que la prueba rechace las teclas de función, y
    anotar en el plan de catálogo de la 1.5 llevar esas acciones a «Otras cosas».
-5. **Mejora · E47 se prueba cambiando la persona a mano, no con la huella `p`.** `keyboard/gate.test.ts:114-139`
+5. **Corregido en `a7e502a`.** **Mejora · E47 se prueba cambiando la persona a mano, no con la huella `p`.** `keyboard/gate.test.ts:114-139`
    usa `person.set`; el «Ojo» pide que la puerta se vuelva a mirar con la huella `p`, y «E47: las demás
    personas siguen sin él» prueba otra persona en la misma computadora, no lo que dice E47. **Qué hacer:**
    una prueba que llegue por una respuesta con la `p` nueva.
-6. **Mejora · La maqueta de la entrada contradice a la regla.** `docs/design/mockups/v15/desktop/sign-in/sign-in.js:301`
+6. **Corregido en `a7e502a`.** **Mejora · La maqueta de la entrada contradice a la regla.** `docs/design/mockups/v15/desktop/sign-in/sign-in.js:301`
    y `design-notes.md:101` dan Alt O en la entrada; Zócalo 13 · R1.5 y E49 dicen que ahí no hay atajos. El
    código sigue a la regla, que manda. **Qué hacer:** anotarlo en las notas de la maqueta, para que E1b no lo
    copie.
@@ -208,14 +212,14 @@ Lo que informó el desarrollador y **no es un hallazgo**: **el servidor depende 
 el «Reutiliza» del paquete (`reserved.ts` y `combo.ts`), y está escrito en `keyboard-shortcuts.md` § 3. Que
 la imagen del servidor se arme con ese cambio **no lo pude comprobar** (no hay Docker en esta sesión).
 
-1. **Mejora · `GET` y `PUT` ordenan distinto.** `data.ts:21` ordena en la base (con su intercalación) y
+1. **Corregido en `9de6178`.** **Mejora · `GET` y `PUT` ordenan distinto.** `data.ts:21` ordena en la base (con su intercalación) y
    `routes.ts:51` en JavaScript (`<`); con una intercalación de idioma, `-` y `.` pueden quedar en otro
    orden, y la prueba «ordenada… como la de GET» pasa porque PGlite compara como `C`. **Qué hacer:**
    ordenar igual en los dos (`collate "C"`, o los dos en JavaScript).
-2. **Mejora · El servidor carga todo el paquete del teclado por dos funciones.** `rules.ts:5` importa
+2. **Corregido en `9de6178`.** **Mejora · El servidor carga todo el paquete del teclado por dos funciones.** `rules.ts:5` importa
    `@ferrebress/keyboard`, cuyo índice trae también la navegación y el motor del navegador. **Qué hacer:**
    una entrada aparte del paquete con `combo.ts` y `reserved.ts`.
-3. **Mejora · Un `PUT` frenado se anota sin decir dónde.** El tema `keyboard-shortcuts` no está en
+3. **Corregido en `9de6178`.** **Mejora · Un `PUT` frenado se anota sin decir dónde.** El tema `keyboard-shortcuts` no está en
    `topics` de `src/shared/audit-log/platform.ts:6-10`: Quién hizo qué dice «Llegó al límite de intentos»
    a secas. **Qué hacer:** sumar « en los atajos de teclado».
 
@@ -233,7 +237,7 @@ Lo que informó el desarrollador y **no es un hallazgo**: **tocó `modules/audit
 `testRoutes` lo nombra el «Leer» (punto 8). Que E1a.18 tocara el mismo archivo de prueba en la misma ola va
 en «Para toda la ola».
 
-1. **Corregir · El filtro «vía IA» lo ve todo el mundo, y no donde lo pone la maqueta.** Zócalo 05 · R7.4
+1. **Corregido en `94ce4d5`.** **Corregir · El filtro «vía IA» lo ve todo el mundo, y no donde lo pone la maqueta.** Zócalo 05 · R7.4
    lo da «con la extensión “Conectar una IA” instalada», y 02 · R9.2 dice que esa extensión es el permiso
    «Conectar una IA», «con el filtro “vía IA” de Quién hizo qué». El código lo pone siempre, como una opción
    más de «Tipo» (`audit-log/filter-options.ts:87`), y `audit-log.md:824` lo escribió así; la maqueta
@@ -241,22 +245,22 @@ en «Para toda la ola».
    (`docs/design/mockups/v15/desktop/audit-log/audit-log.js:253`). Lo informó el desarrollador; es un
    hallazgo. **Qué hacer:** quién lo ve, lo que decida Carlos («Lo que decide Carlos», punto 3); dónde va,
    el de la maqueta, y corregir `audit-log.md:824`.
-2. **Corregir · No se midió la meta de `GET /api/audit-log` con el filtro.** El «Terminado cuando» pide
+2. **Corregido en `94ce4d5`.** **Corregir · No se midió la meta de `GET /api/audit-log` con el filtro.** El «Terminado cuando» pide
    «dentro de la meta», y `audit-log.md` § 9 la mide «en el peor caso que se prueba (todos los filtros)» con
    `query-perf.test.ts` y `AUDIT_PERF=1`; esa prueba no tiene `via`. Mirar el plan prueba que usa el índice,
    no el tiempo. **Qué hacer:** sumar `via=ai` al peor caso de `query-perf.test.ts` y correrla antes del
    cierre (E1a.43), o en E1a.29.
-3. **Corregir · Lo hecho sin conexión con la hora no confirmada pierde «Hecho sin conexión».** Zócalo
+3. **Corregido en `41904c0`.** **Corregir · Lo hecho sin conexión con la hora no confirmada pierde «Hecho sin conexión».** Zócalo
    05 · R2.2: lo hecho sin conexión lleva la marca «Hecho sin conexión» y, si la hora no se sabe, además
    «hora no confirmada». `audit-log/row-lines.ts:36` muestra una o la otra (con `deviceTime`, solo la de
    la hora), y `detail-lines.ts:24-25`, igual. **Qué hacer:** las dos marcas cuando están las dos, con su
    prueba (Zócalo 05 · E59).
-4. **Mejora · Pruebas que nombran otro escenario.** `audit-log/author.test.tsx`: «Zócalo 05 · E66, E67:
+4. **Corregido en `94ce4d5`.** **Mejora · Pruebas que nombran otro escenario.** `audit-log/author.test.tsx`: «Zócalo 05 · E66, E67:
    «Vía IA» en «Tipo»…» prueba el filtro, que es R7.4; ninguna prueba nombra Zócalo 08 · E48, que el
    «Terminado cuando» pide (como «05 · E48», el error que informó el desarrollador y que el «Leer» ya
    aclara): la parte de Quién hizo qué la cubre la de E57 de `author.test.ts`. **Qué hacer:** nombrar E48
    en esa prueba y corregir el «Terminado cuando» de E1a.19.
-5. **Mejora · El control de quién llama a `viaAi` busca el texto.** `platform/actor.test.ts:66-77` busca
+5. **Corregido en `94ce4d5`.** **Mejora · El control de quién llama a `viaAi` busca el texto.** `platform/actor.test.ts:66-77` busca
    `viaAi(` en los archivos: un import con otro nombre lo esquiva; y «nadie lo arma a mano» (`:45-49`) no
    comprueba nada al correr (lo que vale es el `@ts-expect-error`). **Qué hacer:** `viaAi` y
    `doneOffline` en archivos propios y una regla de `pnpm imports` que solo deje importarlos desde
@@ -273,17 +277,17 @@ Lo que informó el desarrollador y **no es un hallazgo**: **la captura sigue sac
 `filter` de `crash.ts`, y el bloque gris de ADR-051 queda para E3.** La captura única con el bloque gris
 es de E3.01 (`capture.ts`), que ya la tiene en su paquete.
 
-1. **Bloquea · `pnpm lint` falla.** La segunda prueba de `modules/frame/notices/crash/private.test.tsx:70-82`
+1. **Corregido en `696c3a6`.** **Bloquea · `pnpm lint` falla.** La segunda prueba de `modules/frame/notices/crash/private.test.tsx:70-82`
    busca `.amount` y `data-private` en el HTML; las pruebas de un módulo usan el kit de la vista
    (ADR-019). **Qué hacer:** sacarla (la primera ya prueba lo mismo a través de la captura) o mirar lo
    mismo con el kit.
-2. **Mejora · E3.01 no dice qué pasa con esta prueba.** Cuando la captura pase a `platform/view/capture.ts`
+2. **Corregido en `696c3a6`.** **Mejora · E3.01 no dice qué pasa con esta prueba.** Cuando la captura pase a `platform/view/capture.ts`
    con el bloque gris, `private.test.tsx` sigue mirando `crash.ts`. **Qué hacer:** sumar al «Terminado
    cuando» de E3.01 que esta prueba pase a la captura nueva y mire el bloque gris.
 
 ## Para toda la ola
 
-1. **Mejora · Cinco archivos los tocaron dos paquetes de la ola, de agentes distintos, sin que ningún
+1. **Corregido en `c3568c6`.** **Mejora · Cinco archivos los tocaron dos paquetes de la ola, de agentes distintos, sin que ningún
    «Código común» los nombrara:** `src/app/modules/frame/index.ts` (E1a.13 y E1a.15/16),
    `src/server/routes-permissions.test.ts` (E1a.13 y E1a.18), `src/app/modules/users/users-roles-keys.test.tsx`
    (E1a.13 y E1a.17), `src/app/modules/audit-log/detail-lines.ts` (E1a.13 y E1a.19) y
@@ -295,21 +299,21 @@ es de E3.01 (`capture.ts`), que ya la tiene en su paquete.
 
 ## Lo que decide Carlos
 
-1. **Qué permisos se ven en Roles mientras faltan partes de la aplicación.** Hoy, en el ambiente de
+1. **Carlos eligió la recomendada; corregido en `43243a7`.** **Qué permisos se ven en Roles mientras faltan partes de la aplicación.** Hoy, en el ambiente de
    pruebas, la pestaña Roles muestra todos los permisos que va a tener Ferrebress (77), también los de
    partes que todavía no existen, como «Vender» o «Cerrar la caja», y el Administrador los tiene todos.
    **Recomiendo** dejarlo así: es la lista final, y los roles que se arman ahora ya quedan listos para cuando
    llegue cada parte. **La desventaja:** se pueden tildar permisos que todavía no hacen nada, y eso puede
    confundir al probar. La alternativa, mostrar solo los de las partes que ya existen, obliga a llevar la
    cuenta de qué parte existe y a sacarla después.
-2. **Los datos del negocio que van en la factura** (razón social, domicilio, teléfono, condición frente al
+2. **Carlos eligió la recomendada; corregido en `3bab778`.** **Los datos del negocio que van en la factura** (razón social, domicilio, teléfono, condición frente al
    IVA, logo). La regla no dice cuánto puede medir cada texto, qué condiciones se ofrecen ni cómo es el
    logo, y sin eso no se pueden cargar. **Recomiendo:** razón social y domicilio de hasta 120 letras,
    teléfono de hasta 30; las condiciones que puede tener quien factura: Responsable inscripto,
    Monotributista y Exento; el logo en PNG o JPG de hasta 1 MB, que el sistema achica para la factura.
    **La desventaja:** un domicilio o una razón social muy largos tendrían que abreviarse, y si un día el
    negocio cambia a una condición que no está en la lista, hay que sumarla.
-3. **Quién ve el filtro «vía IA» en Quién hizo qué.** La regla lo ata a «Conectar una IA»: lo vería solo
+3. **Carlos eligió la recomendada; corregido en `94ce4d5`.** **Quién ve el filtro «vía IA» en Quién hizo qué.** La regla lo ata a «Conectar una IA»: lo vería solo
    quien tiene ese permiso. El código lo muestra a todos. **Recomiendo** mostrarlo a todos los que ven Quién
    hizo qué, pero recién cuando la aplicación tenga la parte de conectar una IA: quien revisa lo que pasó
    necesita ver lo que hicieron las IA de los demás aunque él no conecte ninguna. **La desventaja:** se
