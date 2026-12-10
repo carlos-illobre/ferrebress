@@ -80,7 +80,7 @@ Las dos rutas actúan siempre sobre la persona de la sesión: no reciben un iden
 - **Lo que controla el servidor** (`rules.ts`, puro): la forma (`schema.ts`); cada `command` con la forma
   de un identificador (`^[a-z0-9-]+(\.[a-zA-Z0-9-]+)+$`); cada `combo` normalizado por `combo.ts` del
   paquete y **fuera de las reservadas** (las del navegador, las de editar y las de moverse, R3.4, R5.2,
-  R5.5, la misma lista que usa la aplicación, en `packages/keyboard/src/shortcuts/reserved.ts`); sin
+  R5.5, la misma lista que usa la aplicación, en `packages/keyboard/src/shortcuts/reserved.ts`; `reservedKind(combo)` dice si es del navegador o de moverse, y `normalizeCombo` da la forma única de la combinación); sin
   `command` repetido; como mucho 500. Lo que no cumple, 400 con el renglón.
 - **No se controla en el servidor** que dos acciones de una pantalla no compartan tecla: es comodidad
   de la persona, y la regla depende del mapa de la versión (§ 7.5). Si llegara, la aplicación lo trata
