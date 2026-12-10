@@ -808,6 +808,13 @@ es una tarea por módulo, que no toca las reglas ni el servidor:
 3. Las pruebas de captura pasan con `?view=v15` en el celular y la computadora, en claro y oscuro; las
    de punta a punta, una vez, en claro (el modo es solo CSS).
 4. Lo que la maqueta pone en otra pantalla va por un lugar con nombre.
+5. Las pruebas de los escenarios del módulo corren también con la 1.5: el proyecto `app-v15` de Vitest
+   (`src/app/vitest.v15.config.ts`) cambia el kit de pruebas de `views/basic/<module>/` por el de
+   `views/v15/<module>/`, que busca las mismas partes con las clases de la 1.5. Lo que no depende de la
+   vista (los datos de prueba y cómo se monta) va en `modules/<module>/scenario-kit.tsx`; cada módulo que
+   pasa se agrega a la lista de ese proyecto.
+6. Lo que las dos vistas harían igual (los atributos de un control, lo que muestra un componente según el
+   estado, los gestos) va al modelo del módulo y no se copia: el control de repetidos compara las dos.
 
 Mientras dura el paso, la aplicación de pruebas abre la 1.5 con `?view=v15`; producción sigue con la
 de hoy. Cuando pasan todos, la 1.5 queda como la única y `views/basic/` se borra (ADR-026). Un permiso

@@ -1,0 +1,203 @@
+/* La cinta en la 1.5 (maquetas desktop/audit-tape y phone/audit-tape): a pantalla completa, encima del
+   menú. Cada punto se ubica con --at (la hora, de 0 a 1) y --lane (la fila, de 0 a 1); en el celular el
+   tiempo va hacia abajo y cada persona es una columna (board.css, el tablero; vertical.css, el celular).
+   Se mueve solo con transform y opacity. */
+.tape-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: var(--background);
+  color: var(--ink);
+  animation: tape-in var(--time-nav) var(--ease) both;
+}
+.tape-top {
+  display: flex;
+  align-items: center;
+  gap: var(--s6);
+  padding: 16px var(--s8);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.tape-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 300px;
+}
+.tape-title h1 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 800;
+}
+.tape-layer .t-section {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--text-2);
+}
+
+/* Los siete días */
+.week {
+  display: flex;
+  gap: 6px;
+  margin: 0 auto;
+}
+.wday {
+  display: grid;
+  gap: 3px;
+  justify-items: start;
+  width: 86px;
+  padding: 7px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+  transition: transform var(--time-micro) var(--ease);
+}
+.wday:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+.wday:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.wday:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.wday.is-current {
+  border-color: var(--pine);
+  box-shadow: inset 0 0 0 1px var(--pine);
+  background: var(--pine-soft);
+}
+.wday .wd {
+  font-size: 13px;
+  font-weight: 750;
+}
+.wday .wn {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 18px;
+}
+.tape-layer .mix {
+  display: flex;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  gap: 1px;
+  background: var(--sunken);
+}
+.tape-layer .mix b {
+  background: var(--text-3);
+  opacity: 0.5;
+}
+.tape-layer .mix b.amber {
+  background: var(--urgent);
+  opacity: 1;
+}
+.tape-layer .mix b.red {
+  background: var(--error);
+  opacity: 1;
+}
+
+/* Abajo: los botones y el subtítulo */
+.tape-foot {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s6);
+  align-items: center;
+  padding: 14px var(--s8) 18px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-up);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.controls .play .btn {
+  min-width: 196px;
+  justify-content: center;
+}
+.controls .pos {
+  min-width: 70px;
+  text-align: center;
+}
+.subtitle {
+  min-height: 84px;
+  min-width: 0;
+}
+.subtitle .dp-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.subtitle .dp-says {
+  flex: 1;
+  margin: 0;
+  font-size: 18px;
+  line-height: 25px;
+  font-weight: 750;
+}
+.subtitle .dp-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding-left: 54px;
+  font-size: 14px;
+}
+.subtitle .dp-when,
+.subtitle .dp-section {
+  margin: 0;
+}
+.subtitle .facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+}
+.subtitle .fact {
+  display: flex;
+  gap: 6px;
+}
+.subtitle .fact dt {
+  color: var(--text-2);
+  font-weight: 600;
+}
+.subtitle .fact dd {
+  margin: 0;
+  font-weight: 650;
+}
+.subtitle .dp-whom {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tape-empty {
+  align-self: center;
+  justify-self: center;
+  margin: 0;
+  padding: var(--s8);
+  font-weight: 650;
+  color: var(--text-2);
+}
+
+@keyframes tape-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tape-layer {
+    --time-micro: 0s;
+    --time: 0s;
+    --time-nav: 0s;
+  }
+}

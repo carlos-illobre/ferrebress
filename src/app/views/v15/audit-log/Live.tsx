@@ -1,0 +1,48 @@
+// «Actualizar solo» (R4.6, R4.12; maqueta 1.5, desktop/audit-log «auto-box»): el ícono de actualizar y
+// la llave en una caja, con lo que gasta esta pantalla debajo en letra chica; y «3 nuevas», el botón
+// oscuro arriba de la lista, que lleva a la página 1 con lo nuevo marcado.
+import {
+  liveSwitchProps,
+  newOnesWaiting,
+  texts,
+  useAuditLogContext,
+} from '../../../modules/audit-log/model.ts';
+import { kbPerMinute } from '../../../platform/view/meter.ts';
+import { Icon } from '../ui/icon/Icon.tsx';
+import { KeyHint } from '../ui/key-hint/KeyHint.tsx';
+
+export function NewOnes() {
+  const { live, newOnes, showNew } = useAuditLogContext();
+  const waiting = newOnesWaiting(live, newOnes);
+  if (!waiting) return null;
+  return (
+    <button
+      type="button"
+      class="btn btn-small new-banner"
+      title={texts.newOnesHint}
+      data-mark=""
+      onClick={showNew}
+    >
+      <Icon name="arrow-up" size="small" />
+      <span>{texts.newOnes(waiting)}</span>
+      <KeyHint screen="audit-log" command="newOnes" />
+    </button>
+  );
+}
+
+export function LiveSwitch() {
+  const { live, online } = useAuditLogContext();
+  if (!live.shown) return null;
+  return (
+    <div class="auto-box">
+      <button class={`auto-toggle${live.on ? ' is-on' : ''}`} {...liveSwitchProps(live, online)}>
+        <Icon name="refresh-cw" />
+        <span class={`switch${live.on ? ' is-on' : ''}`} aria-hidden="true" />
+        <KeyHint screen="audit-log" command="live" />
+      </button>
+      <p class="kb-meter" id="audit-live-rate" title={texts.liveRate}>
+        {kbPerMinute(live.rate)}
+      </p>
+    </div>
+  );
+}

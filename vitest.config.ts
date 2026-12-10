@@ -22,6 +22,8 @@ export default defineConfig({
         },
       },
       'src/app',
+      // Las mismas pruebas de los módulos que pasaron a la 1.5, con sus conductores (ADR-026).
+      'src/app/vitest.v15.config.ts',
       'packages/*',
     ],
     coverage: {

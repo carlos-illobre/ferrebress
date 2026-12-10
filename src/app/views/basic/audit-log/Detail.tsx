@@ -6,6 +6,16 @@ import { Icon } from '../ui/icon/Icon.tsx';
 import { Actor, PersonName, Said } from './Pieces.tsx';
 import './Detail.css';
 
+// Un valor, o el importe que no puede ver (05 · R3.1, R3.2).
+function Value({ value }: { value: DetailLines['changes'][number]['before'] }) {
+  if (typeof value === 'string') return <>{value}</>;
+  return (
+    <span class="audit-hidden" role="img" aria-label={value.hidden}>
+      {texts.hidden}
+    </span>
+  );
+}
+
 export function DetailBody({ lines }: { lines: DetailLines }) {
   const { event } = lines;
   return (
@@ -40,9 +50,13 @@ export function DetailBody({ lines }: { lines: DetailLines }) {
               <div key={change.field}>
                 <dt>{change.label}</dt>
                 <dd>
-                  <s>{change.before}</s>
+                  <s>
+                    <Value value={change.before} />
+                  </s>
                   <Icon name="arrow-right" size="small" />
-                  <b>{change.after}</b>
+                  <b>
+                    <Value value={change.after} />
+                  </b>
                 </dd>
               </div>
             ))}

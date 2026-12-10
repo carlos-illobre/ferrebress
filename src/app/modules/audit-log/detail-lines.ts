@@ -3,15 +3,36 @@
 // quiénes, qué cambió en palabras y desde dónde.
 
 import { catalog } from '@ferrebress/shared/assembly/permissions';
+import { entryOf } from '@ferrebress/shared/audit-log/index';
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
-import { isHidden } from '@ferrebress/shared/visibility/hide';
+import type { Need } from '@ferrebress/shared/contracts/can';
+import { isHidden, type ShownWith } from '@ferrebress/shared/visibility/hide';
 import { browserOf, businessDay, dayTitle, timeOf } from './logic.ts';
 import { iconOf, saidOf, viaOf } from './row-lines.ts';
 import { texts } from './texts.ts';
 
-// Un valor de antes o de después, en palabras: los permisos, por su nombre; uno tapado, «$ •••».
+// Un importe que la persona no puede ver (05 · R3.1, R3.2): la vista dibuja «$ •••» y quien no ve la
+// pantalla oye con qué permiso se ve.
+export type HiddenValue = { hidden: string };
+
+const nameOf = (need: Need<string> | undefined) => {
+  const id = typeof need === 'string' ? need : (need?.all?.[0] ?? need?.any?.[0]);
+  return id && catalog.isPermission(id) ? catalog.permissionOf(id).name : undefined;
+};
+
+// El permiso del campo, por su camino en `shownWith` («changes.cost.after»).
+export function hiddenLabel(
+  shownWith: ShownWith<AuditView, string> | undefined,
+  event: AuditView,
+  path: string,
+): string {
+  const rule = shownWith?.[path];
+  const name = nameOf(typeof rule === 'function' ? rule(event) : rule);
+  return name ? texts.hiddenWith(name) : texts.hiddenLabel;
+}
+
+// Un valor de antes o de después, en palabras: los permisos, por su nombre.
 function shown(field: string, value: unknown): string {
-  if (isHidden(value)) return texts.hidden;
   if (value === null || value === undefined || (Array.isArray(value) && value.length === 0))
     return texts.nothing;
   if (!Array.isArray(value)) return String(value);
@@ -41,6 +62,11 @@ function whereOf(event: AuditView) {
   ].filter((row): row is [string, string] => !!row);
 }
 
+const sideValue = (event: AuditView, field: string, side: 'before' | 'after', value: unknown) =>
+  isHidden(value)
+    ? { hidden: hiddenLabel(entryOf(event.type).shownWith, event, `changes.${field}.${side}`) }
+    : shown(field, value);
+
 export function detailLines(event: AuditView, today: string) {
   return {
     event,
@@ -53,8 +79,8 @@ export function detailLines(event: AuditView, today: string) {
     changes: Object.entries(event.changes).map(([field, change]) => ({
       field,
       label: texts.fields[field] ?? field,
-      before: shown(field, change.before),
-      after: shown(field, change.after),
+      before: sideValue(event, field, 'before', change.before),
+      after: sideValue(event, field, 'after', change.after),
     })),
     where: whereOf(event),
     browserNote: !!event.device,

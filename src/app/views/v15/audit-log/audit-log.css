@@ -1,0 +1,140 @@
+/* Quién hizo qué en la 1.5 (maqueta desktop/audit-log y phone/audit-log). Todo bajo .audit: lo común del
+   kit (el botón, la hoja, la lista vacía, el importe tapado) está en sus piezas, y cada parte de la
+   pantalla trae su hoja (summary, filters, ledger, detail, pieces; phone.css, lo del celular, al final).
+   Se mueve solo con transform y opacity, y nada con las animaciones apagadas. */
+.audit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-height: 0;
+  position: relative;
+}
+.audit-content {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.audit[data-off] .audit-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.audit-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s3);
+}
+.audit-offline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--urgent-soft);
+  color: var(--urgent-text);
+  font-weight: 650;
+}
+.audit-wait {
+  display: grid;
+  justify-items: center;
+  gap: var(--s3);
+  padding: var(--s8);
+  color: var(--text-2);
+  font-weight: 650;
+}
+.audit .t-label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--text-2);
+}
+
+/* La pantalla dividida: la lista y el detalle fijo al costado (R4.7) */
+.audit-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--s4);
+  min-height: 0;
+  flex: 1;
+}
+.audit .list-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* «Actualizar solo» (R4.6, R4.12): el ícono y la llave, con lo que gasta debajo */
+.auto-box {
+  display: grid;
+  gap: 2px;
+  justify-items: end;
+}
+.auto-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 6px 0 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  box-shadow: var(--shadow-1);
+}
+.auto-toggle.is-on {
+  color: var(--pine-text);
+}
+.auto-toggle:disabled {
+  opacity: 0.5;
+}
+.auto-toggle .switch {
+  position: relative;
+  width: 42px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--sunken-2);
+  transition: background-color var(--time-micro);
+}
+.auto-toggle .switch::after {
+  content: "";
+  position: absolute;
+  inset: 3px auto auto 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  transition: transform var(--time) var(--ease);
+}
+.auto-toggle .switch.is-on {
+  background: var(--success);
+}
+.auto-toggle .switch.is-on::after {
+  transform: translateX(16px);
+}
+.kb-meter {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+@keyframes audit-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .audit {
+    --time-micro: 0s;
+    --time: 0s;
+    --time-nav: 0s;
+  }
+}

@@ -3,14 +3,13 @@
 // cabezal, que se arrastra, se pasa con ← → o los botones, o recorre solo con «Reproducir el día»;
 // tocar una fila aísla a esa persona. La acción del cabezal se lee abajo, como un subtítulo.
 import type { AuditDay } from '@ferrebress/shared/contracts/audit-log';
-import { useRef } from 'preact/hooks';
 import {
-  lanesOf,
   shortDateOf,
-  swipeOf,
   type TapeState,
+  tapeShows,
   texts,
   useAuditLogContext,
+  useTapeLayer,
   useTapeScreen,
 } from '../../../modules/audit-log/model.ts';
 import { useBackStep } from '../../../platform/view/back-step.ts';
@@ -89,21 +88,12 @@ function Controls({ tape }: { tape: TapeState }) {
 }
 
 function Recording({ tape, wide }: { tape: TapeState; wide: boolean }) {
-  const { day, events, current } = tape;
-  if (day?.tooMany !== undefined) return <p class="tape-message">{texts.tooMany(day.tooMany)}</p>;
-  if (day?.events && events.length === 0) return <p class="tape-message">{texts.noActions}</p>;
-  if (!day || events.length === 0) return null;
+  const shows = tapeShows(tape, wide);
+  if (typeof shows === 'string') return <p class="tape-message">{shows}</p>;
+  if (!shows) return null;
   return (
     <>
-      <TapeBoard
-        events={events}
-        lanes={lanesOf(events)}
-        current={current}
-        isolated={tape.isolated}
-        move={tape.move}
-        isolate={tape.isolate}
-        vertical={!wide}
-      />
+      <TapeBoard {...shows} />
       <Controls tape={tape} />
       {tape.currentDetail && (
         <div class="tape-subtitle" aria-live="polite">
@@ -114,41 +104,13 @@ function Recording({ tape, wide }: { tape: TapeState; wide: boolean }) {
   );
 }
 
-// Deslizar de lado en el celular pasa de a una (R4.11).
-function useSwipe(tape: TapeState) {
-  // vista: dónde se apoyó el dedo, para el deslizar de la cinta.
-  const start = useRef<{ x: number; y: number }>(undefined);
-  return {
-    onPointerDown: (event: PointerEvent) => {
-      start.current = { x: event.clientX, y: event.clientY };
-    },
-    onPointerUp: (event: PointerEvent) => {
-      if (!start.current) return;
-      const step = swipeOf(event.clientX - start.current.x, event.clientY - start.current.y);
-      start.current = undefined;
-      if (step) tape.go(step);
-    },
-  };
-}
-
 export function Tape() {
   const log = useAuditLogContext();
   const tape = useTapeScreen(log.wide, log.tape as { date: string; at?: string });
-  const swipe = useSwipe(tape);
+  const layer = useTapeLayer(log.wide, tape);
   useBackStep(log.closeTape);
   return (
-    <section
-      class={log.wide ? 'tape' : 'tape vertical'}
-      role="dialog"
-      aria-modal="true"
-      aria-label={texts.tapeTitle}
-      data-layer=""
-      data-arrows=""
-      onPointerDownCapture={(event) => {
-        if (!(event.target as HTMLElement).closest('[data-play]')) tape.play.stop();
-      }}
-      {...(!log.wide && swipe)}
-    >
+    <section class={log.wide ? 'tape' : 'tape vertical'} {...layer}>
       <header class="tape-top">
         <Button
           look="plain"

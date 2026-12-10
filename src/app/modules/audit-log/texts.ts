@@ -50,6 +50,9 @@ export const texts = {
   amberKind: 'Rechazos y sin confirmar',
   redKind: 'Lo que borra o saca',
   viaAi: 'Vía IA',
+  // Las columnas de la lista.
+  time: 'Hora',
+  what: 'Qué pasó',
   // El detalle (R4.7).
   red: 'Borra o saca',
   amber: 'Revisar',
@@ -83,6 +86,8 @@ export const texts = {
   truncated: 'Esta acción era muy grande: se guardó recortada.',
   today: (name: string) => `(hoy: ${name})`,
   nothing: 'nada',
+  // Un importe tapado cuyo permiso se conoce (R3.1, R3.2), para quien no ve la pantalla.
+  hiddenWith: (name: string) => `Importe tapado: se ve con «${name}»`,
   pickOne: 'Elegí una acción de la lista para ver todo lo que se guardó de ella.',
   close: 'Cerrar',
   // La cinta (R4.11).
@@ -96,5 +101,7 @@ export const texts = {
   tooMany: (n: number) =>
     `Ese día tiene ${n.toLocaleString('es-AR')} acciones: son demasiadas para verlas así. Usá la lista con filtros.`,
   noActions: 'Ese día no hubo acciones.',
+  tapeLine: (n: number) => `${texts.actions(n)} · sin los filtros de la lista`,
+  position: (n: number, of: number) => `${n} de ${of}`,
   offline: 'Sin conexión: Quién hizo qué vuelve sola cuando vuelva la conexión.',
 };

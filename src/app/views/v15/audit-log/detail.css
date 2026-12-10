@@ -1,0 +1,64 @@
+/* El detalle (R4.7) */
+.detail-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.dp-none {
+  display: grid;
+  place-items: center;
+  gap: var(--s3);
+  height: 100%;
+  margin: 0;
+  padding: var(--s8);
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.dp-head {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-start;
+  padding: var(--s4) var(--s5) var(--s3);
+  border-bottom: 1px solid var(--border);
+}
+.dp-says {
+  flex: 1;
+  margin: 0;
+  font-size: 16px;
+  line-height: 23px;
+  font-weight: 650;
+}
+.dp-says.tone-red {
+  color: var(--error-text);
+}
+.dp-says.tone-amber {
+  color: var(--urgent-text);
+}
+.dp-body {
+  display: grid;
+  gap: var(--s4);
+  align-content: start;
+  padding: var(--s4) var(--s5);
+}
+.dp-when {
+  margin: 0;
+  font-weight: 650;
+}
+.dp-section {
+  display: grid;
+  gap: 6px;
+}
+.dp-whom {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 650;
+}

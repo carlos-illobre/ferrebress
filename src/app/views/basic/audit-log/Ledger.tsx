@@ -1,13 +1,12 @@
 // La lista (R4.2 a R4.4): de la más nueva a la más vieja, agrupada por día con su cantidad; cada
 // acción con el ícono de su tipo, la hora (y la fecha si no es de hoy), quién, qué pasó y el
 // dispositivo, con su color; la hora del celular, con su marca (E09). En la computadora, recorrerla con el teclado cambia el detalle (E35d).
-import { useEffect, useRef } from 'preact/hooks';
+import { useRef } from 'preact/hooks';
 import {
-  auditLogSettings,
-  ledgerScroll,
   type RowLines,
   texts,
   useAuditLogContext,
+  useLedgerScroll,
 } from '../../../modules/audit-log/model.ts';
 import { useMarkedId } from '../../../platform/view/page.ts';
 import { Icon } from '../ui/icon/Icon.tsx';
@@ -53,30 +52,12 @@ function useMarkSelects() {
   useMarkedId(log.select);
 }
 
-// Qué se desplaza: la lista y todo lo que la contiene (en Usuarios se desplaza todo su contenido). Le
-// dice a la lógica si está arriba de todo y cómo volver (R4.6).
-function useScroll(list: { current: HTMLElement | null }) {
-  useEffect(() => {
-    const scrollers = () => {
-      const found: HTMLElement[] = [];
-      for (let el = list.current; el; el = el.parentElement) found.push(el);
-      return found;
-    };
-    return ledgerScroll.set({
-      atTop: () => scrollers().every((el) => el.scrollTop < auditLogSettings.live.topPx),
-      toTop: () => {
-        for (const el of scrollers()) el.scrollTop = 0;
-      },
-    });
-  }, []);
-}
-
 export function Ledger() {
   const log = useAuditLogContext();
   useMarkSelects();
   // vista: la lista, para saber si está arriba de todo.
   const list = useRef<HTMLDivElement>(null);
-  useScroll(list);
+  useLedgerScroll(list);
   return (
     <div class="audit-ledger" role="listbox" aria-label={texts.title} ref={list}>
       {log.days.map((day) => (

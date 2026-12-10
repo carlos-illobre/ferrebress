@@ -17,6 +17,22 @@ export {
   timeOf,
 } from './logic.ts';
 export type { RowLines } from './row-lines.ts';
+export {
+  stripPick,
+  tapeDragging,
+  tapeGeometry,
+  useLedgerScroll,
+  useTapeSwipe,
+} from './screen-hooks.ts';
+export {
+  liveSwitchProps,
+  newOnesWaiting,
+  personLabel,
+  type TapeBoardProps,
+  tapeLinks,
+  tapeShows,
+  useTapeLayer,
+} from './screen-props.ts';
 export { auditLogSettings } from './settings.ts';
 export { AuditLogContext, useAuditLog, useAuditLogContext } from './state.ts';
 export { type Lane, lanesFor, lanesOf, nearest, swipeOf, timeline, visibleOf } from './tape.ts';

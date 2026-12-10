@@ -848,6 +848,19 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   hoy: el resumen con los números, la tira, los filtros, el libro y el detalle, como la maqueta; «Actualizar
   solo» con el medidor, como hoy. El cambio de vista sigue «Pasar un módulo hecho a la 1.5» de la
   arquitectura.
+- **El valor tapado en el detalle:** `detailLines` da cada lado de un cambio como texto o como
+  `{ hidden }`, con el texto del «?»: «Tapado: se ve con «Ver costos»» si el campo lo nombra en `shownWith`
+  (también si sale de una cuenta), o el genérico «se ve con el permiso de su pantalla»; cada vista lo dibuja
+  con su `Hidden` (05 · R3.1, R3.2).
+- **Lo que las dos vistas hacen igual** está en el modelo: `screen-hooks.ts` (el desplazamiento de la
+  lista, el toque en la tira, la geometría de la cinta, el cabezal que se arrastra y el deslizar) y
+  `screen-props.ts` (la llave de «Actualizar solo», cuántas nuevas esperan, el nombre de una persona, lo
+  que muestra la cinta, sus líneas y su capa).
+- **Las pruebas:** los escenarios de `modules/audit-log/` corren con las dos vistas (arquitectura, «Pasar
+  un módulo hecho a la 1.5»); los datos y el montaje, en `scenario-kit.tsx`.
+- **Lo que no tiene la 1.5 todavía:** los filtros siguen siendo listas que se abren (la maqueta pone las
+  fechas como botones juntos); los textos son los del modelo («Rechazos», «Sacó o borró»), no los de la
+  maqueta; la cinta del celular muestra todas las personas, sin «Otras N», que el modelo no da.
 
 ### 14.6 Seguridad
 

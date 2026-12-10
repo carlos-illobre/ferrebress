@@ -4,7 +4,7 @@
 // datos de personas llevan privateProps: «Algo salió mal» no se los lleva.
 import type { Piece } from '@ferrebress/shared/audit-log/index';
 import type { ActorView, AuditView, TargetView } from '@ferrebress/shared/contracts/audit-log';
-import { texts } from '../../../modules/audit-log/model.ts';
+import { personLabel, texts } from '../../../modules/audit-log/model.ts';
 import { privateProps } from '../../../platform/view/private.ts';
 import { Icon, type IconName } from '../ui/icon/Icon.tsx';
 
@@ -19,10 +19,11 @@ export function ActionIcon({ event, icon }: { event: AuditView; icon: string }) 
 // El nombre de una persona, con el de hoy al lado si cambió. Es solo texto: tocarlo es tocar la
 // acción, no filtra (para eso están «Hecho por» y «Hecho a»).
 export function PersonName({ person }: { person: TargetView }) {
+  const label = personLabel(person);
   return (
     <span class="audit-person" {...privateProps()}>
-      {person.name ?? person.today ?? ''}
-      {person.today && person.name && <small> {texts.today(person.today)}</small>}
+      {label.name}
+      {label.now && <small> {label.now}</small>}
     </span>
   );
 }

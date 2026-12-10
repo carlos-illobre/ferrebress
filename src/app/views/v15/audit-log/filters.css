@@ -1,0 +1,146 @@
+/* Los filtros (R4.5): el rótulo arriba y la caja con lo elegido, que abre su lista */
+.audit .filters {
+  display: flex;
+  gap: var(--s2) var(--s3);
+  align-items: flex-end;
+  flex-wrap: nowrap;
+}
+.audit .field {
+  position: relative;
+  display: grid;
+  gap: 4px;
+}
+.audit .field .label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.audit .select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 34px 0 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--sunken);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+}
+.audit .f-by .select,
+.audit .f-to .select {
+  width: 170px;
+}
+.audit .f-dates .select {
+  width: 150px;
+}
+.audit .f-kind .select {
+  width: 200px;
+}
+.audit .filters:has(.f-ai) .f-by .select,
+.audit .filters:has(.f-ai) .f-to .select {
+  width: 140px;
+}
+.audit .select span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.audit .select::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--text-2);
+  border-bottom: 2px solid var(--text-2);
+  transform: rotate(45deg);
+}
+.audit .select.is-set {
+  background: var(--pine-soft);
+  color: var(--pine-text);
+}
+.audit .f-ai.is-on {
+  background: var(--pine);
+  color: var(--on-pine);
+  border-color: transparent;
+}
+.f-pop-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+}
+.f-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 21;
+  display: grid;
+  gap: 4px;
+  min-width: 240px;
+  max-height: 420px;
+  overflow: auto;
+  padding: 8px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-3);
+  animation: audit-in var(--time) var(--ease) both;
+}
+.f-pop-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: end;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+.f-pop-list {
+  display: grid;
+  gap: 2px;
+}
+.f-option {
+  display: grid;
+  gap: 1px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.f-option:hover {
+  background: var(--surface-hover);
+}
+.f-option.is-inner {
+  padding-left: 24px;
+  font-weight: 600;
+}
+.f-option[aria-selected="true"] {
+  background: var(--pine-soft);
+  color: var(--pine-text);
+}
+.custom-dates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.custom-dates .input {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--sunken);
+  color: var(--ink);
+  font: inherit;
+}

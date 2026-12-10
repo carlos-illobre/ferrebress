@@ -330,6 +330,15 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   `403` anotado y también que lo que no se ve dé `404` (administration.md § 13.3 y § 13.10). E1a.24 contesta
   `404` sin anotarlo, como una clave que no existe, y da `403` anotado a quien lo ve sin «Cambiar los
   ajustes». Confirmar que así queda, o anotar también el intento.
+- [ ] T181 [agente] Quién hizo qué y la cinta en la 1.5 (E1a.29), en un navegador de verdad: las capturas en
+  claro y oscuro, en la computadora y el celular, con una acción tapada y una «vía IA», van con las de T172
+  y T176, en E1a.34, cuando E1a.35 monte la 1.5; que la pantalla, la cinta y sus íconos se bajen al abrir la
+  pestaña (audit-log.md § 10) va con E1a.39, que pone la pestaña en Usuarios de la 1.5. El paquete dejó las
+  pruebas de los escenarios con la 1.5, pero la 1.5 todavía no se abre y la sesión no tenía navegador.
+- [ ] T182 [carlos] Lo que la maqueta de Quién hizo qué en la 1.5 muestra y el modelo no da (audit-log.md
+  § 14.5): «Otras N» en la cinta del celular (seis columnas como mucho), las fechas como botones juntos en
+  vez de una lista y los textos «Intentos rechazados» y «Borró o sacó algo» (hoy «Rechazos» y «Sacó o
+  borró»). Decidir cuáles se hacen: cada uno es un cambio del diseño de 05, con su prueba.
 
 ## Separar Zócalo (etapa 2c)
 

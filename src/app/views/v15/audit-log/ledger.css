@@ -1,0 +1,139 @@
+/* La lista: las columnas de la maqueta, de a un renglón por acción */
+.log-card {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+}
+.log-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+.log-head,
+.log-row {
+  display: grid;
+  grid-template-columns: 52px 66px 150px minmax(0, 1fr) 70px;
+  align-items: center;
+  column-gap: 0;
+}
+.log-head {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+.log-days {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+}
+.log-day h2 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--wash);
+  border-bottom: 1px solid var(--border);
+}
+.log-row {
+  position: relative;
+  min-height: 52px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background-color var(--time-micro);
+}
+.log-row:hover {
+  background: var(--surface-hover);
+}
+.log-row[aria-selected="true"] {
+  background: var(--pine-soft);
+}
+.log-row.audit-red::before,
+.log-row.audit-amber::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+.log-row.audit-red::before {
+  background: var(--error);
+}
+.log-row.audit-amber::before {
+  background: var(--urgent);
+}
+.log-row[data-new] {
+  animation: audit-in var(--time) var(--ease) both;
+}
+.log-row > * {
+  min-width: 0;
+}
+.log-row .type-ico {
+  justify-self: center;
+}
+.log-row .when {
+  display: grid;
+  font-weight: 650;
+}
+.log-row .by {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  font-weight: 700;
+  overflow: hidden;
+}
+.log-row .what {
+  display: block;
+  padding-right: 12px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.log-row.audit-amber .what {
+  color: var(--urgent-text);
+}
+.log-row .dev {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-2);
+}
+
+/* «3 nuevas»: el botón oscuro arriba de la lista */
+.new-banner {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  background: var(--pine);
+  color: var(--on-pine);
+  box-shadow: var(--shadow-2);
+  animation: audit-in var(--time) var(--ease) both;
+}
+
+/* Las páginas */
+.audit .pager {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.pg-total {
+  flex: 1;
+}

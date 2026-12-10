@@ -4,7 +4,7 @@
 
 import type { StripMark } from '@ferrebress/shared/contracts/audit-log';
 import {
-  nearestMark,
+  stripPick,
   stripScale,
   summaryDay,
   texts,
@@ -70,11 +70,7 @@ function Strip({ strip, today }: { strip: StripMark[]; today: string }) {
   // en la más nueva.
   const open = (event: MouseEvent) => {
     const rail = (event.currentTarget as HTMLElement).querySelector('.audit-rail') as HTMLElement;
-    const box = rail.getBoundingClientRect();
-    const mark = event.detail
-      ? nearestMark(strip, scale.place, (event.clientX - box.left) / box.width)
-      : (strip.at(-1) as StripMark);
-    log.openTape(day, mark.id);
+    log.openTape(day, stripPick(strip, event, rail).id);
   };
   return (
     <button type="button" class="audit-strip" aria-label={texts.stripOpen} onClick={open}>
