@@ -3,14 +3,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { workPlanRoute } from './checks/work-plan/route.ts';
-import { findWorkPlanProblems } from './checks/work-plan/rules.ts';
+import { findWorkPlanProblems, requiredFields } from './checks/work-plan/rules.ts';
 
 type Spec = {
   id: string;
   deps: string;
   wave: number | string;
   title?: string;
-  row?: { wave?: string; deps?: string } | null;
+  model?: string;
+  row?: { wave?: string; deps?: string; model?: string } | null;
   omit?: string[];
 };
 type Plan = Record<string, Spec[]>;
@@ -20,6 +21,7 @@ const close = (id: string, deps: string, wave: number): Spec => ({
   deps,
   wave,
   title: 'Cierre de la entrega',
+  model: 'Opus: el cierre.',
   row: { deps: 'Todos los anteriores' },
 });
 
@@ -48,16 +50,6 @@ const healthy = (): Plan => ({
   ],
 });
 
-const fields = [
-  'Diseño',
-  'Depende de',
-  'Ola',
-  'Código común',
-  'Leer',
-  'Entrega',
-  'Terminado cuando',
-];
-
 function packageText(spec: Spec): string {
   const text: Record<string, string> = {
     Diseño: '`x.md`, tarea 1.',
@@ -65,11 +57,12 @@ function packageText(spec: Spec): string {
     'Depende de': spec.deps.replace(/ /, '\n  '),
     Ola: String(spec.wave),
     'Código común': 'ninguno.',
+    Modelo: spec.model ?? 'Sonnet.',
     Leer: '\n  1. La constitución.\n  2. El glosario.',
     Entrega: 'lo suyo.',
     'Terminado cuando': '09 · E01 y E02.',
   };
-  const lines = fields
+  const lines = requiredFields
     .filter((name) => !spec.omit?.includes(name))
     .map((name) => `- **${name}:** ${text[name]}`);
   return `### ${spec.id} · ${spec.title ?? 'Algo'}\n\n${lines.join('\n')}\n\n  suelto\n`;
@@ -77,7 +70,8 @@ function packageText(spec: Spec): string {
 
 function rowText(spec: Spec): string {
   const wave = spec.row?.wave ?? /^\d+/.exec(String(spec.wave))?.[0];
-  return `| ${spec.id} | Lo que hace, con \`a|b\` | ${wave} | ${spec.row?.deps ?? spec.deps} | Libre |`;
+  const model = spec.row?.model ?? /^\w+/.exec(spec.model ?? 'Sonnet')?.[0];
+  return `| ${spec.id} | Lo que hace, con \`a|b\` | ${wave} | ${spec.row?.deps ?? spec.deps} | Libre | ${model} |`;
 }
 
 function project(plan: Plan): string {
@@ -87,7 +81,10 @@ function project(plan: Plan): string {
   writeFileSync(join(dir, 'README.md'), '| E1a.01 | no cuenta | 1 | — | Libre |');
   for (const [id, specs] of Object.entries(plan)) {
     const rows = specs.filter((s) => s.row !== null).map(rowText);
-    const table = ['| Paquete | Qué hace | Ola | Depende de | Estado |', '|---|---|---|---|---|'];
+    const table = [
+      '| Paquete | Qué hace | Ola | Depende de | Estado | Modelo |',
+      '|---|---|---|---|---|---|',
+    ];
     writeFileSync(
       join(dir, `${id}.md`),
       [`# ${id} · Algo`, '', ...table, ...rows, '', '## Ola 1', '', ...specs.map(packageText)].join(
@@ -107,6 +104,8 @@ function broken(id: string, change: Partial<Spec>): string {
   return project(plan);
 }
 
+const found = (id: string, change: Partial<Spec>) => findWorkPlanProblems(broken(id, change));
+
 describe('findWorkPlanProblems', () => {
   it('no avisa nada en un plan sano', () => {
     expect(findWorkPlanProblems(project(healthy()))).toEqual([]);
@@ -119,7 +118,7 @@ describe('findWorkPlanProblems', () => {
     const root = project(plan);
     writeFileSync(
       join(root, 'docs/project/work-plan/E3.md'),
-      `| E3.07 | Sin paquete | 1 | E3.01 | Libre |\n`,
+      `| E3.07 | Sin paquete | 1 | E3.01 | Libre | Sonnet |\n`,
       { flag: 'a' },
     );
     expect(findWorkPlanProblems(root)).toEqual([
@@ -129,16 +128,18 @@ describe('findWorkPlanProblems', () => {
     ]);
   });
 
-  it('avisa la ola y las dependencias de la tabla que no son las del paquete', () => {
-    expect(findWorkPlanProblems(broken('E2.03', { row: { wave: '5', deps: 'E2.01' } }))).toEqual([
+  it('avisa la ola, el modelo y las dependencias de la tabla que no son las del paquete', () => {
+    const row = { wave: '5', deps: 'E2.01', model: 'Opus' };
+    expect(findWorkPlanProblems(broken('E2.03', { row }))).toEqual([
       'E2.03: la tabla dice ola 5 y el paquete, 3',
+      'E2.03: la tabla dice modelo Opus y el paquete, Sonnet',
       'E2.03: la tabla dice que depende de E2.01 y el paquete, de E2.01, E2.02a, E2.02b',
     ]);
   });
 
   it('avisa los campos que faltan', () => {
-    const root = broken('E2.01', { omit: ['Depende de', 'Ola', 'Leer'], row: { deps: '—' } });
-    expect(findWorkPlanProblems(root)).toEqual([
+    const omit = ['Depende de', 'Ola', 'Leer'];
+    expect(found('E2.01', { omit, row: { deps: '—' } })).toEqual([
       'E2.01: falta «Depende de»',
       'E2.01: falta «Ola»',
       'E2.01: falta «Leer»',
@@ -147,10 +148,22 @@ describe('findWorkPlanProblems', () => {
     ]);
   });
 
-  it('pide un solo cierre por entrega, que dependa de todos los de su entrega', () => {
-    expect(findWorkPlanProblems(broken('E3.02', { deps: 'E3.01.' }))).toEqual([
-      'E3.02: el cierre depende de «todos los paquetes de E3»',
+  it('pide el modelo de cada paquete, Opus en el cierre, y que la tabla diga el mismo', () => {
+    expect(found('E2.01', { omit: ['Modelo'] })).toEqual(['E2.01: falta «Modelo»']);
+    expect(found('E2.01', { model: 'Haiku.' })).toEqual([
+      'E2.01: el modelo empieza con «Sonnet» u «Opus»',
     ]);
+    expect(found('E2.04', { model: 'Sonnet.' })).toEqual([
+      'E2.04: el cierre de la entrega va con Opus',
+    ]);
+    expect(found('E2.01', { model: 'Opus: el contrato.', row: { model: '' } })).toEqual([
+      'E2.01: la tabla dice modelo — y el paquete, Opus',
+    ]);
+  });
+
+  it('pide un solo cierre por entrega, que dependa de todos los de su entrega', () => {
+    const says = ['E3.02: el cierre depende de «todos los paquetes de E3»'];
+    expect(found('E3.02', { deps: 'E3.01.' })).toEqual(says);
     const plan = healthy();
     plan.E3?.push(close('E3.03', 'todos los paquetes de E3.', 3));
     expect(findWorkPlanProblems(project(plan))).toEqual([
@@ -158,9 +171,7 @@ describe('findWorkPlanProblems', () => {
       'E3.02 (ola 2) depende de E3.03 (ola 3): tiene que ir en una ola mayor',
       'ciclo: E3.02 → E3.03 → E3.02',
     ]);
-    expect(
-      findWorkPlanProblems(broken('E3.02', { title: 'Lo último', deps: 'E3.01.', row: null })),
-    ).toEqual([
+    expect(found('E3.02', { title: 'Lo último', deps: 'E3.01.', row: null })).toEqual([
       'E3.02: no está en la tabla de E3',
       'E3: tiene que tener un cierre de la entrega y tiene 0',
     ]);

@@ -50,7 +50,7 @@ secundario.**
   dice a Carlos qué va a probar y por qué no alcanza con una unitaria o una de captura, y se espera
   su respuesta.
 - **Antes de subir, `pnpm check`.** Si solo cambian archivos `.md`, alcanza con `pnpm links && pnpm
-  secrets` (constitución, «Antes de subir»). El manual no se arma ni se le sacan capturas hasta que
+  secrets`, y `pnpm plan` si cambia el plan de trabajo (constitución, «Antes de subir»). El manual no se arma ni se le sacan capturas hasta que
   Carlos lo pida. Todo directo a `main`, sin ramas ni pull requests. En una
   sesión en la nube que arranca en una rama `claude/…`, se sube igual a `main`
   (`git push origin HEAD:main`).

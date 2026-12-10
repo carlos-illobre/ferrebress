@@ -21,38 +21,38 @@ la construcción de la etapa a de esos módulos y están en el código; de los d
 (`audit-log` tarea 5), Administración (`administration` tarea 3) y los atajos (`keyboard-shortcuts`
 tareas 3, 7 y 8) están en E1a; Anomalías (`anomalies` tareas 1 a 7, sin la función para una IA), acá.
 
-| Paquete | Qué hace | Ola | Depende de | Estado |
-|---|---|---|---|---|
-| E1b.01 | Los permisos de lo hecho: catálogo, listas, «Espejo» y «Configuración completa» | 1 | E1a.07, E1a.13 | Libre |
-| E1b.02 | Lo que vende la entrada, desde el armado | 1 | E1a.08, E1a.09, E1a.35 | Libre |
-| E1b.03 | El lector y la foto para la computadora en el marco 1.5 | 1 | E1a.08, E1a.09, E1a.25, E1a.26 | Libre |
-| E1b.04 | Las paletas | 1 | E1a.04, E1a.25 | Libre |
-| E1b.05 | Las teclas en el texto del manual | 1 | E1a.38 | Libre |
-| E1b.06 | La entrada en la 1.5, con entrar sin conexión | 2 | E1b.02; E1a.08, E1a.09, E1a.25 | Libre |
-| E1b.07 | La puerta del espejo | 2 | E1b.01 | Libre |
-| E1b.08 | «Configuración completa»: lo que vale, el recibo y el nombre | 2 | E1b.01, E1b.04 | Libre |
-| E1b.09 | El catálogo: cambiar la unidad avisa y la ficha ofrece su lugar | 2 | E1b.01; E1a.16, E1a.31 | Libre |
-| E1b.10 | Los proveedores: el CUIT, el alta al recibir y los descuentos sin orden | 2 | E1b.01 | Libre |
-| E1b.11 | Un lector sin proveedor, en Lectores | 2 | E1b.01 | Libre |
-| E1b.12 | El manual en la 1.5 | 2 | E1b.05; E1a.17, E1a.25 | Libre |
-| E1b.13 | El indicador del vínculo en la 1.5 | 3 | E1b.07; E1a.17, E1a.26 | Libre |
-| E1b.14 | Las secciones de Configuración y «Trabajar sin conexión» | 3 | E1b.08; E1a.16 | Libre |
-| E1b.15 | La fachada de las listas y el lugar del proveedor | 3 | E1b.10 | Libre |
-| E1b.16 | Productos en la 1.5 | 2 | E1b.01, E1b.03; E1a.08, E1a.09, E1a.25 | Libre |
-| E1b.17 | La ficha del producto en la 1.5 | 3 | E1b.03, E1b.09, E1b.16 | Libre |
-| E1b.18 | Configuración en la 1.5 | 4 | E1b.06, E1b.14; E1a.17, E1a.25 | Libre |
-| E1b.19 | Listas y subir una lista en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.08, E1a.09, E1a.25 | Libre |
-| E1b.20 | Ver qué cambia y aplicar, en la 1.5 | 4 | E1b.10, E1b.11, E1b.15 | Libre |
-| E1b.21 | El proveedor, Archivos de listas y Lectores en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.32 | Libre |
-| E1b.22 | Una sola vista: se borra `views/basic/` | 5 | E1b.06, E1b.12, E1b.13, E1b.17 a E1b.21, E1b.29; E1a.20, E1a.25, E1a.26, E1a.29, E1a.32, E1a.33, E1a.37, E1a.39, E1a.40 | Libre |
-| E1b.23 | Los documentos: el registro y el PDF cerrado | 1 | E1a.24, E1a.31 | Libre |
-| E1b.24 | Los documentos en el servidor: el enlace, las rutas y las planillas | 3 | E1b.09, E1b.23; E1a.06, E1a.24, E1a.40 | Libre |
-| E1b.25 | La hoja para mandar por WhatsApp | 4 | E1b.24; E1a.08, E1a.09 | Libre |
-| E1b.26 | El registro de los tipos de anomalía | 1 | E1a.10, E1a.21 | Libre |
-| E1b.27 | Anomalías: el servidor | 2 | E1b.26 | Libre |
-| E1b.28 | Anomalías: la aplicación | 3 | E1b.26, E1b.27 | Libre |
-| E1b.29 | Anomalías: la vista 1.5 | 4 | E1b.28; E1a.08, E1a.09, E1a.12, E1a.16, E1a.17 | Libre |
-| E1b.30 | El cierre de la entrega | 6 | Todos los anteriores | Libre |
+| Paquete | Qué hace | Ola | Depende de | Estado | Modelo |
+|---|---|---|---|---|---|
+| E1b.01 | Los permisos de lo hecho: catálogo, listas, «Espejo» y «Configuración completa» | 1 | E1a.07, E1a.13 | Libre | Sonnet |
+| E1b.02 | Lo que vende la entrada, desde el armado | 1 | E1a.08, E1a.09, E1a.35 | Libre | Sonnet |
+| E1b.03 | El lector y la foto para la computadora en el marco 1.5 | 1 | E1a.08, E1a.09, E1a.25, E1a.26 | Libre | Sonnet |
+| E1b.04 | Las paletas | 1 | E1a.04, E1a.25 | Libre | Sonnet |
+| E1b.05 | Las teclas en el texto del manual | 1 | E1a.38 | Libre | Sonnet |
+| E1b.06 | La entrada en la 1.5, con entrar sin conexión | 2 | E1b.02; E1a.08, E1a.09, E1a.25 | Libre | Sonnet |
+| E1b.07 | La puerta del espejo | 2 | E1b.01 | Libre | Opus |
+| E1b.08 | «Configuración completa»: lo que vale, el recibo y el nombre | 2 | E1b.01, E1b.04 | Libre | Sonnet |
+| E1b.09 | El catálogo: cambiar la unidad avisa y la ficha ofrece su lugar | 2 | E1b.01; E1a.16, E1a.31 | Libre | Sonnet |
+| E1b.10 | Los proveedores: el CUIT, el alta al recibir y los descuentos sin orden | 2 | E1b.01 | Libre | Sonnet |
+| E1b.11 | Un lector sin proveedor, en Lectores | 2 | E1b.01 | Libre | Sonnet |
+| E1b.12 | El manual en la 1.5 | 2 | E1b.05; E1a.17, E1a.25 | Libre | Sonnet |
+| E1b.13 | El indicador del vínculo en la 1.5 | 3 | E1b.07; E1a.17, E1a.26 | Libre | Sonnet |
+| E1b.14 | Las secciones de Configuración y «Trabajar sin conexión» | 3 | E1b.08; E1a.16 | Libre | Sonnet |
+| E1b.15 | La fachada de las listas y el lugar del proveedor | 3 | E1b.10 | Libre | Sonnet |
+| E1b.16 | Productos en la 1.5 | 2 | E1b.01, E1b.03; E1a.08, E1a.09, E1a.25 | Libre | Sonnet |
+| E1b.17 | La ficha del producto en la 1.5 | 3 | E1b.03, E1b.09, E1b.16 | Libre | Sonnet |
+| E1b.18 | Configuración en la 1.5 | 4 | E1b.06, E1b.14; E1a.17, E1a.25 | Libre | Sonnet |
+| E1b.19 | Listas y subir una lista en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.08, E1a.09, E1a.25 | Libre | Sonnet |
+| E1b.20 | Ver qué cambia y aplicar, en la 1.5 | 4 | E1b.10, E1b.11, E1b.15 | Libre | Sonnet |
+| E1b.21 | El proveedor, Archivos de listas y Lectores en la 1.5 | 4 | E1b.10, E1b.11, E1b.15; E1a.32 | Libre | Sonnet |
+| E1b.22 | Una sola vista: se borra `views/basic/` | 5 | E1b.06, E1b.12, E1b.13, E1b.17 a E1b.21, E1b.29; E1a.20, E1a.25, E1a.26, E1a.29, E1a.32, E1a.33, E1a.37, E1a.39, E1a.40 | Libre | Sonnet |
+| E1b.23 | Los documentos: el registro y el PDF cerrado | 1 | E1a.24, E1a.31 | Libre | Opus |
+| E1b.24 | Los documentos en el servidor: el enlace, las rutas y las planillas | 3 | E1b.09, E1b.23; E1a.06, E1a.24, E1a.40 | Libre | Opus |
+| E1b.25 | La hoja para mandar por WhatsApp | 4 | E1b.24; E1a.08, E1a.09 | Libre | Sonnet |
+| E1b.26 | El registro de los tipos de anomalía | 1 | E1a.10, E1a.21 | Libre | Sonnet |
+| E1b.27 | Anomalías: el servidor | 2 | E1b.26 | Libre | Sonnet |
+| E1b.28 | Anomalías: la aplicación | 3 | E1b.26, E1b.27 | Libre | Sonnet |
+| E1b.29 | Anomalías: la vista 1.5 | 4 | E1b.28; E1a.08, E1a.09, E1a.12, E1a.16, E1a.17 | Libre | Sonnet |
+| E1b.30 | El cierre de la entrega | 6 | Todos los anteriores | Libre | Opus |
 
 La ruta más larga dentro de la entrega (6 olas): E1b.01 → E1b.08 → E1b.14 → E1b.18 → E1b.22 → E1b.30.
 
@@ -75,6 +75,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** toma, en `src/app/assembly/menu.ts`, la parte Catálogo, y nadie más la toca mientras dure.
   Los archivos de `src/shared/contracts/permissions/` son de E1a.07: si falta un permiso, se para y se corrige
   allá.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/07-catalog/summary.md`; `rules.md` § 4 y § 17, y E162.
      `docs/chapters/08-price-lists/summary.md`; `rules.md` R1.2. `docs/chapters/02-users/rules.md` R9.2 y
@@ -110,6 +111,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** de otras entregas, E1a.35 (`src/app/assembly/`) y E1a.08 y E1a.09 (las piezas del kit).
 - **Ola:** 1 (va a la vez que E1b.01, E1b.03 a E1b.05, E1b.23 y E1b.26).
 - **Código común:** toma `src/app/assembly/landing.ts`.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/01-sign-in/summary.md`; `rules.md` R7.1 y E38; `screens.md`, pantalla 1.
   2. `docs/technical/modules/sign-in.md` § 18.2 y § 18.4 («Ofrezco»); `assembly.md` § 3.3.
@@ -141,6 +143,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Ola:** 1 (va a la vez que E1b.01, E1b.02, E1b.04, E1b.05, E1b.23 y E1b.26).
 - **Código común:** toma `src/app/views/v15/ui/camera/` y `src/app/views/v15/ui/photo-pick/`, y en
   `views/v15/frame/` los archivos `Scanner.tsx` y `PhotoRequest.tsx`.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/03-device-link/rules.md` R9.1, R9.2, R10.3, E61 y E68.
   2. `docs/technical/architecture.md`, «Un módulo de la aplicación», los párrafos del lector y de la foto
@@ -170,6 +173,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Ola:** 1 (va a la vez que E1b.01 a E1b.03, E1b.05, E1b.23 y E1b.26).
 - **Código común:** toma `src/app/platform/palette.ts`, `src/app/views/v15/styles/palettes/`, la hoja de
   impresión neutra y el guion que pone las marcas antes de dibujar.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. Zócalo 04 · R11 y Zócalo 00 · R11.5, R11.8, R11.9 (repositorio de Zócalo, `docs/chapters/`); 00 ·
      R11.10.
@@ -198,6 +202,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** de otras entregas, E1a.38 (`keysInText` y `defaultKeys()`).
 - **Ola:** 1 (va a la vez que E1b.01 a E1b.04, E1b.23 y E1b.26).
 - **Código común:** ninguno (toca `tools/manual/` y `src/app/modules/manual/`).
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/00-app/rules.md` E53; Zócalo 13 · R6.2, E44 a E46.
   2. `docs/technical/modules/manual.md` § 2 («Un capítulo», «Cómo se arma»), § 5 («El buscador») y § 12.3.
@@ -220,6 +225,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.02; de otras entregas, E1a.08 y E1a.09 (las piezas del kit) y E1a.25 (el sol y la luna).
 - **Ola:** 2 (va a la vez que E1b.07 a E1b.12, E1b.16 y E1b.27).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/01-sign-in/summary.md`; `screens.md`, pantallas 1, 1b y 1c. Zócalo 01 · R8.2, E50 y E51.
      `docs/chapters/15-offline/summary.md`; `screens.md`, fila 1.
@@ -250,6 +256,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.01.
 - **Ola:** 2 (va a la vez que E1b.06, E1b.08 a E1b.12, E1b.16 y E1b.27).
 - **Código común:** toma `src/app/platform/mirror/`.
+- **Modelo:** Opus: la puerta del espejo: sacar un permiso corta lo que llega.
 - **Leer:**
   1. `docs/chapters/03-device-link/summary.md`; `rules.md` E72 a E74. Zócalo 03 · R11.1 a R11.3, E72 a E75.
   2. `docs/technical/architecture.md`, «Un módulo de la aplicación», el párrafo de los valores con nombre
@@ -277,6 +284,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Ola:** 2 (va a la vez que E1b.06, E1b.07, E1b.09 a E1b.12, E1b.16 y E1b.27).
 - **Código común:** ninguno nuevo: escribe `palette-on`, que lee el guion que dejó E1b.04 (un renglón en
   ese guion, sin tocar `platform/palette.ts`).
+- **Modelo:** Sonnet.
 - **Leer:**
   1. Zócalo 04 · R12.1 a R12.5, E77 a E80; `docs/chapters/02-users/rules.md` R9.2 y R9.5.
   2. `docs/technical/architecture.md`, «Las paletas, el modo oscuro y los «Para vos»».
@@ -304,6 +312,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   (`src/server/assembly/modules.ts`).
 - **Ola:** 2 (va a la vez que E1b.06 a E1b.08, E1b.10 a E1b.12, E1b.16 y E1b.27).
 - **Código común:** toma, en `src/server/assembly/modules.ts`, los puertos del catálogo.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/07-catalog/rules.md` R1.4 y § 9; `docs/chapters/09-stock/rules.md` R9.1 y E86 (lo que
      toca al catálogo).
@@ -336,6 +345,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** crea y toma `src/shared/tax-id/` (el CUIT con su dígito verificador y el DNI, que nombra
   la arquitectura en «El código»), y nadie más lo toca mientras dure. Clientes (E4.01) y la factura lo
   reutilizan.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/08-price-lists/summary.md`; `rules.md` R1.7, R2.1, R2.2, R3.2, E164, E169 y E193.
   2. `docs/technical/modules/price-lists.md` § 2 (`price_lists.suppliers`), § 3 («Los proveedores»), § 10 y
@@ -359,6 +369,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.01.
 - **Ola:** 2 (va a la vez que E1b.06 a E1b.10, E1b.12, E1b.16 y E1b.27).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/08-price-lists/rules.md` E178 y lo de Lectores (`screens.md`, pantalla 5).
   2. `docs/technical/modules/price-lists.md` § 3 («Los lectores»), § 4 y § 14, «Los proveedores» (el último
@@ -383,6 +394,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   `keys.ts`).
 - **Ola:** 2 (va a la vez que E1b.06 a E1b.11, E1b.16 y E1b.27).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/00-app/rules.md` R6 y R12.2.
   2. `docs/technical/modules/manual.md` § 5 y § 12.4.
@@ -406,6 +418,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Ola:** 3 (va a la vez que E1b.14, E1b.15, E1b.17, E1b.24 y E1b.28).
 - **Código común:** ninguno (dibuja en `views/v15/device-link/` y se pone por `views/v15/index.tsx`, sin
   tocar el marco).
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/03-device-link/summary.md`; `screens.md`, fila 1.
   2. `docs/technical/modules/device-link.md` § 8.1, § 13 y § 23.3.
@@ -430,6 +443,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.08; de otras entregas, E1a.16 (los lugares con nombre).
 - **Ola:** 3 (va a la vez que E1b.13, E1b.15, E1b.17, E1b.24 y E1b.28).
 - **Código común:** ninguno (registra en un lugar que ya existe).
+- **Modelo:** Sonnet.
 - **Leer:**
   1. Zócalo 04 · R12.4, E81. `docs/chapters/15-offline/screens.md`, filas 2 y 3.
   2. `docs/technical/architecture.md`, «Los registros», la fila «Secciones de Configuración».
@@ -451,6 +465,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.10.
 - **Ola:** 3 (va a la vez que E1b.13, E1b.14, E1b.17, E1b.24 y E1b.28).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/08-price-lists/rules.md` R2.2 y lo que dice de las listas aplicadas.
   2. `docs/technical/architecture.md`, «Las fachadas» (la fila `price-lists`), «Los eventos»
@@ -479,6 +494,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   marco).
 - **Ola:** 2 (va a la vez que E1b.06 a E1b.12 y E1b.27).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/07-catalog/summary.md`; `screens.md` § 1.
   2. `docs/technical/modules/catalog-app.md` § 3 (la lista), § 4 y § 11; `catalog-barcode.md` § 4;
@@ -507,6 +523,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.03, E1b.09 y E1b.16.
 - **Ola:** 3 (va a la vez que E1b.13 a E1b.15, E1b.24 y E1b.28).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/07-catalog/screens.md` § 2; `rules.md` E160. `docs/chapters/00-app/rules.md` R1.13,
      R9.4, E121 y E128.
@@ -537,6 +554,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.06 y E1b.14; de otras entregas, E1a.25 (el marco) y E1a.17 (los atajos).
 - **Ola:** 4 (va a la vez que E1b.19 a E1b.21, E1b.25 y E1b.29).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. Zócalo 04 · R12.1, R12.3 y E76. `docs/chapters/15-offline/screens.md`, filas 1 a 3.
   2. `docs/technical/modules/device-settings.md` § 6, § 13.2 («Las versiones de la pantalla»), § 13.5 y §
@@ -567,6 +585,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   (el marco).
 - **Ola:** 4 (va a la vez que E1b.18, E1b.20, E1b.21, E1b.25 y E1b.29).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/08-price-lists/summary.md`; `screens.md` § 1 y § 2; `rules.md` E180.
   2. `docs/technical/modules/price-lists.md` § 9 y § 14, «La 1.5».
@@ -590,6 +609,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.10, E1b.11 y E1b.15.
 - **Ola:** 4 (va a la vez que E1b.18, E1b.19, E1b.21, E1b.25 y E1b.29).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/08-price-lists/screens.md` § 3; `rules.md` E182.
   2. `docs/technical/modules/price-lists.md` § 9 y § 14, «La 1.5».
@@ -613,6 +633,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   `administration.screens`).
 - **Ola:** 4 (va a la vez que E1b.18 a E1b.20, E1b.25 y E1b.29).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/08-price-lists/screens.md` § 4 y § 5, «Lo que se agrega a Administración»; `rules.md`
      E181.
@@ -647,6 +668,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** toma `src/app/views/`, `src/app/main.ts`, `tests/screens/` y, con la tarea
   «Documentos del proyecto», la constitución («Trabajo en paralelo») y `roadmap.md`; nadie más los toca
   mientras dure.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. ADR-026 entero; ADR-019, «Las pruebas».
   2. `docs/technical/architecture.md`, «Pasar un módulo hecho a la 1.5».
@@ -670,6 +692,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Ola:** 1 (va a la vez que E1b.01 a E1b.05 y E1b.26).
 - **Código común:** toma `src/server/platform/workers/` (el proceso de los documentos) y las dependencias
   del servidor (`pdfmake`).
+- **Modelo:** Opus: el proceso de los documentos en la plataforma del servidor.
 - **Leer:**
   1. `docs/technical/modules/documents.md` § 8 («pdfmake cerrado»), § 9 (el proceso aparte), § 10 («El
      registro», «Las piezas del PDF», «Lo que me piden»).
@@ -699,6 +722,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Código común:** toma `src/server/assembly/modules.ts` (registrar `documents`), `deploy/` (el
   `Caddyfile`: no anotar `/d/*`) y, como «Documentos del proyecto», sus filas en
   `docs/chapters/what-needs-internet.md` y donde la arquitectura nombra `documents`.
+- **Modelo:** Opus: el enlace de los documentos que se abre sin sesión.
 - **Leer:**
   1. `docs/chapters/10-sales/rules-invoicing.md` R11.2, R11.4, R11.8, R11.9.
   2. `docs/technical/modules/documents.md` § 2, § 3 entero (también «Las planillas»), § 4, § 8.
@@ -730,6 +754,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.24; de otras entregas, E1a.08 y E1a.09 (las piezas `sheet/`, `dialog/` y `help/`).
 - **Ola:** 4 (va a la vez que E1b.18 a E1b.21 y E1b.29).
 - **Código común:** toma `src/shared/phone/` y `src/app/platform/whatsapp.ts`.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/chapters/10-sales/rules-invoicing.md` R11.3, R11.8, R11.10; `screens.md`, pantalla 3.
   2. `docs/technical/modules/documents.md` § 6, § 7 entero, § 8 («El número de teléfono»).
@@ -757,6 +782,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Ola:** 1 (va a la vez que E1b.01 a E1b.05 y E1b.23).
 - **Código común:** toma `src/shared/contracts/anomalies/` y `src/shared/assembly/anomalies.ts`, y nadie
   más los toca mientras dure.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. Zócalo `docs/chapters/06-administration/summary.md`; `rules.md` R9.8 y R9.10. De Ferrebress,
      `docs/chapters/06-administration/rules.md` R9.8 a R9.10 (la tabla de tipos).
@@ -783,6 +809,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.26.
 - **Ola:** 2 (va a la vez que E1b.06 a E1b.12 y E1b.16).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. Zócalo `docs/chapters/06-administration/summary.md`; `rules.md` R9.1 a R9.7, R9.11, R23.3 y R23.4.
   2. `docs/technical/modules/anomalies.md` § 2, § 3, § 4, § 5, § 8 y § 10 («Lo que me piden los demás
@@ -815,6 +842,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   cierre).
 - **Ola:** 3 (va a la vez que E1b.13 a E1b.15, E1b.17 y E1b.24).
 - **Código común:** ninguno.
+- **Modelo:** Sonnet.
 - **Leer:**
   1. Zócalo `docs/chapters/06-administration/rules.md` R9.5, R9.6, R9.10, R9.11 y R23.3; `screens.md`, la
      pantalla de Anomalías.
@@ -838,6 +866,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   E1a.17 (los atajos).
 - **Ola:** 4 (va a la vez que E1b.18 a E1b.21 y E1b.25).
 - **Código común:** ninguno (usa las piezas del kit sin cambiarlas).
+- **Modelo:** Sonnet.
 - **Leer:**
   1. Zócalo `docs/chapters/06-administration/screens.md`, Anomalías.
   2. `docs/technical/modules/anomalies.md` § 7 (la vista, el detalle, el lugar `anomalies.action`).
@@ -863,6 +892,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Ola:** 6.
 - **Código común:** ninguno (lo que encuentren las revisiones lo arregla un paquete nuevo, que toma lo
   suyo).
+- **Modelo:** Opus: el cierre de la entrega, con las revisiones 4b y lo que haya que arreglar.
 - **Leer:**
   1. `docs/project/constitution.md`, «Las etapas del proyecto» (4b y 4c).
   2. Las secciones «Seguridad» de los diseños de esta entrega: `device-link.md` § 23.6, `device-settings.md`

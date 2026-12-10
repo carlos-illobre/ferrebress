@@ -170,10 +170,26 @@ check`; los demás, el agente y después la revisión 4b.
 9. **La documentación sigue cierta.** Si el código obligó a precisar algo del diseño, se escribe en el
    diseño del módulo; el comentario de cada archivo dice para qué existe.
 
+## Con qué modelo
+
+Cada paquete dice en «Modelo» con qué modelo se programa, y su fila de la tabla dice lo mismo. Quien
+lanza la sesión de un paquete usa ese modelo. Va con Opus lo que es difícil de hacer bien o caro de
+hacer mal: el código común que usan muchos paquetes (los contratos base, el catálogo de permisos, los
+registros, las plataformas, `packages/` y el armado), la seguridad (permisos, sesiones, claves y
+cifrado, lo que entra de afuera con riesgo, el MCP y su OAuth), la plata con reglas delicadas (Cobrar,
+la caja, la factura, las notas de crédito, la cuenta corriente) y los estados difíciles o a la vez (sin
+conexión, los conteos a ciegas, unir y separar productos, las reservas de stock). Lo demás, Sonnet. El
+cierre de cada entrega va con Opus, y sus revisiones 4b (`code-reviewer` y `security-reviewer`), también.
+
+La primera ola de E1a sirve para calibrar: si la revisión encuentra muchos problemas en lo que hizo
+Sonnet, se pasan más paquetes a Opus, y el cambio se anota en el paquete y en su fila. `pnpm plan`
+controla que cada paquete diga su modelo, que empiece con «Sonnet» u «Opus», que el cierre sea Opus y
+que la tabla diga lo mismo.
+
 ## Cómo está escrito cada paquete
 
-Cada entrega tiene su archivo (`E1a.md`, `E2.md`…), con la tabla de sus paquetes y su estado arriba, y
-después cada paquete así:
+Cada entrega tiene su archivo (`E1a.md`, `E2.md`…), con la tabla de sus paquetes, su estado y su modelo
+arriba, y después cada paquete así:
 
 ```markdown
 ### E2.03 · El mínimo y los avisos de reposición
@@ -182,6 +198,7 @@ después cada paquete así:
 - **Depende de:** E2.01 y E2.02; de otras entregas, E1a.05.
 - **Ola:** 2 (va a la vez que E2.04 y E2.05).
 - **Código común:** ninguno. (O: toma `src/server/platform/`, y nadie más lo toca mientras dure.)
+- **Modelo:** Sonnet. (O: Opus: el motivo corto, como «la cuenta corriente y su límite al vender».)
 - **Leer:**
   1. `docs/chapters/09-stock/summary.md`; `rules.md` R3 a R5.
   2. `docs/technical/modules/stock.md` § 2, 3, 4 y 9.
