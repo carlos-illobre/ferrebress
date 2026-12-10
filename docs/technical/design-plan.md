@@ -166,7 +166,7 @@ La tarea «Lo que piden los demás diseños» de cada diseño dice la suya al la
 
 | Entrega | Tareas que van en ella aunque su diseño sea de otra |
 |---|---|
-| E1a | `frame` 1 a 16 (14: las piezas comunes del servidor; 15: los estilos y `platform/theme.ts`; 16: las piezas del kit); `keyboard-shortcuts`; `administration` 1 a 5 (el registro de ajustes); `audit-log` 1 a 6 sin `stockMovements`; `users` 1 a 17 (la 12 declara el catálogo de permisos entero); de `sign-in` 14, solo el paso `reauth` |
+| E1a | `frame` 1 a 16 (14: las piezas comunes del servidor; 15: los estilos y `platform/appearance/theme.ts`; 16: las piezas del kit); `keyboard-shortcuts`; `administration` 1 a 5 (el registro de ajustes); `audit-log` 1 a 6 sin `stockMovements`; `users` 1 a 17 (la 12 declara el catálogo de permisos entero); de `sign-in` 14, solo el paso `reauth` |
 | E1b | `catalog.md` § 13 lo que ya existe; `catalog-photo` 5 a 7 (la vista 1.5, la caché `immutable` y achicar antes de subir); `device-settings`; `sign-in` 1 a 13; `anomalies` 1 a 7 sin la función para una IA; `documents` 1 a 3, 5 y lo de la 6 que no es de una clase; de `price-lists` 2, el CUIT del proveedor (`006-supplier-tax-id`) y `src/shared/tax-id/` |
 | E2 | Todo `stock`, con sus sectores (tarea 11: la ABM y la asignación sin «Conteos»), salvo `take` con los combos abiertos (08 c); de `catalog-c`: `search` con `stocked` y `withDiscontinued`, `cardsOf`, `catalog.products-discontinued`, `setListedWithStock` con la migración `007-listed-with-stock` y el puerto `StockReader`; `audit-log` con `stockMovements`; de `price-lists-c` 12, las funciones de proveedores (las piden los fallados) |
 | E3 | `tickets`; de `sign-in` 14, `pendingKey` |

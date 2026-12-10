@@ -1,0 +1,161 @@
+/* =========================================================================
+   Los tokens de la 1.5: la paleta Lavanda en modo claro, la letra y las formas. Una sola hoja para la
+   computadora y el celular. Lo que cambia con el modo está en dark.css; con la paleta, en palettes/;
+   los medios de pago, en payment-methods.css. Las piezas usan solo estas variables, por nombre.
+   ========================================================================= */
+
+@font-face {
+  font-family: "Kanit";
+  src: url("fonts/kanit-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Kanit";
+  src: url("fonts/kanit-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Kanit";
+  src: url("fonts/kanit-600.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191-2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope-latin-ext.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: block;
+  unicode-range: U+0100-024F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Fondo lavanda casi blanco, tarjetas blancas */
+  --background: #f5f2fc;
+  --wash: linear-gradient(139.73deg, #eefcfe 0%, #f4f0fd 55%, #f7f4fd 100%);
+  --sunken: #eeeaf4; /* campos, botones suaves (input de PancakeSwap) */
+  --sunken-2: #e3dcf1;
+  --surface: #ffffff;
+  --surface-hover: #faf8fe;
+  --pressed: #f1edf8;
+  --border: #e7e3eb; /* cardBorder */
+  --border-strong: #d7caec; /* inputSecondary */
+
+  /* Textos: violeta muy oscuro y lila apagado */
+  --ink: #280d5f;
+  --text-2: #6e629f; /* Lavanda va por defecto: 4,9:1 sobre el fondo, 5,4:1 sobre la tarjeta, 4,5:1 sobre un campo */
+  --text-3: #6e61a2; /* 4,5:1 también sobre un campo (00 · R11.11): el tono del secundario; lo separa el tamaño */
+  --on-dark: #ffffff;
+
+  /* Violeta: lo secundario, los enlaces, dónde estoy, lo elegido, la marca del teclado.
+     (Se llama «pine» como en la versión 1 para no rehacer las pantallas.) */
+  --pine: #7645d9;
+  --pine-2: #6534c8;
+  --pine-soft: #efe8fd;
+  --pine-text: #6a3bcb;
+
+  /* Turquesa: la única acción fuerte de cada pantalla (Cobrar, Guardar) */
+  --action: #1fc7d4;
+  --action-strong: #0098a1;
+  --action-soft: #e5fbfd;
+  --action-text: #00767e;
+  --on-action: #280d5f; /* letra sobre turquesa: violeta oscuro, contraste 8:1 */
+
+  /* Lo elegido en un interruptor (la pestaña, el segmento, el filtro): lila lleno con letra blanca */
+  --selected: #6e629f;
+  --on-selected: #ffffff;
+  /* Lo que flota encima con letra clara (la tostada, el globo del menú minimizado) */
+  --float: #280d5f;
+  --on-float: #ffffff;
+  /* Las rayas entre renglones de una lista o tabla */
+  --rule: #f1eef5;
+  /* La letra sobre el violeta lleno (una marca, un paso, un mensaje propio) */
+  --on-pine: #ffffff;
+  /* La letra de un aviso sobre su fondo suave (un paso más oscura que el color de la señal) */
+  --notice-urgent: #5e3d00;
+  --notice-error: #7d1d15;
+  --notice-success: #0b5434;
+
+  /* Lo que tapa la pantalla detrás de una capa; la sombra hundida de un campo */
+  --backdrop: rgba(69, 42, 122, 0.32);
+  /* Lo apagado; lo que va sobre un color suave; el vidrio de la cabecera y de la barra de acciones del celular */
+  --disabled-text: #bdb6d4;
+  --on-soft: rgba(255, 255, 255, 0.6);
+  --glass-bg: rgba(247, 244, 253, 0.92);
+  --glass-surface: rgba(255, 255, 255, 0.94);
+  --shadow-field: inset 0 2px 2px -1px rgba(74, 74, 104, 0.1);
+  /* Lo de afuera del teléfono, si la ventana es más ancha que él */
+  --stage: #1e0a47;
+  /* La serie «el año pasado» de los gráficos de Negocio y las flechas de Procesos */
+  --series-prev: #cec8ba;
+  --flow-edge: #9aa09a;
+  /* El QR de la entrada va siempre sobre blanco: su tinta y lo que se le encima, en los dos modos */
+  --qr-ink: #280d5f;
+  --qr-accent: #7645d9;
+  --qr-muted: #6e629f;
+
+  /* Señales: menta, amarillo, rosa fuerte. Siempre con texto, nunca solo color */
+  --success: #31d0aa;
+  --success-soft: #e4f9f3;
+  --success-text: #0d795c;
+  --urgent: #ffb237;
+  --urgent-soft: #fff4df;
+  --urgent-text: #9a5e00;
+  --error: #ed4b9e;
+  --error-soft: #fdeaf3;
+  --error-text: #c0246f;
+
+  /* Letra: Kanit (redondeada) en títulos, números, botones y pestañas; Manrope en el texto corrido */
+  --font-display: "Kanit", "Manrope", system-ui, sans-serif;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Espacios: múltiplos de 4 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+
+  /* Radios: grandes y amables */
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-card: 24px;
+  --radius-sheet: 32px;
+  --radius-round: 999px;
+
+  /* Relieve: muy suave. Los botones llevan una línea oscura abajo (el «leve relieve») */
+  --shadow-1: 0 2px 12px -8px rgba(25, 19, 38, 0.1), 0 1px 1px rgba(25, 19, 38, 0.05);
+  --shadow-2: 0 10px 28px -14px rgba(40, 13, 95, 0.22), 0 1px 2px rgba(25, 19, 38, 0.05);
+  --shadow-3: 0 28px 60px -20px rgba(40, 13, 95, 0.35), 0 4px 14px rgba(40, 13, 95, 0.08);
+  --shadow-up: 0 -12px 30px -16px rgba(40, 13, 95, 0.25), 0 -1px 0 rgba(40, 13, 95, 0.05);
+  --shadow-action: inset 0 -2px 0 rgba(14, 14, 44, 0.28);
+  --shadow-press: inset 0 -1px 0 rgba(14, 14, 44, 0.18);
+  --ring: 0 0 0 1px #7645d9, 0 0 0 4px rgba(118, 69, 217, 0.28);
+  --ring-error: 0 0 0 1px #ed4b9e, 0 0 0 4px rgba(237, 75, 158, 0.2);
+
+  /* Movimiento: solo transform y opacity */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.4, 0, 1, 1);
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --time-micro: 120ms;
+  --time: 200ms;
+  --time-nav: 320ms;
+}

@@ -169,13 +169,13 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 
 ### E1a.04 · Los estilos de la 1.5, las cuatro paletas y el modo claro u oscuro
 
-- **Diseño:** `frame.md` § 12, tarea 15 (los estilos de la 1.5, el modo y `platform/theme.ts`): arquitectura,
+- **Diseño:** `frame.md` § 12, tarea 15 (los estilos de la 1.5, el modo y `platform/appearance/theme.ts`): arquitectura,
   «El kit, en piezas» (los tokens) y «Las paletas, el modo oscuro y los «Para vos»»; ADR-026
   (`views/v15/styles/`); `frame.md` § 7.10 (el modo); de `device-settings.md` § 12 (tarea 7), solo las hojas
   de `styles/palettes/` y la impresión neutra.
 - **Depende de:** nada.
 - **Ola:** 1 (va a la vez que E1a.01 a E1a.03, E1a.05, E1a.06 y E1a.42).
-- **Código común:** toma `src/app/views/v15/styles/` y `src/app/platform/theme.ts` (nuevo).
+- **Código común:** toma `src/app/views/v15/styles/` y `src/app/platform/appearance/theme.ts` (nuevo).
 - **Modelo:** Sonnet.
 - **Leer:**
   1. `docs/design/mockups/v15/design-notes.md`, «Paleta», «Letra», «Forma», «El modo oscuro», «Las paletas:
@@ -195,8 +195,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   animaciones); una prueba que mira que cada hoja de paleta solo redefine variables de color con los
   nombres de los tokens; el peso del arranque con las tres hojas bajo los 256 KB de `pnpm boot` (meta
   «El arranque la primera vez»); `pnpm check`.
-- **Ojo:** `frame.md` dice que `platform/theme.ts` ya existe y no existe: se escribe acá, genérico y sin
-  negocio. `platform/palette.ts` (elegir la paleta y quién puede, con «Configuración completa») es de
+- **Ojo:** `frame.md` dice que `platform/appearance/theme.ts` ya existe y no existe: se escribe acá, genérico y sin
+  negocio. `platform/appearance/palette.ts` (elegir la paleta y quién puede, con «Configuración completa») es de
   `device-settings` en E1b: acá la paleta se prueba poniendo `data-palette` a mano. Ninguna pieza
   genérica nombra `payment-methods.css`. Movimiento solo con `transform` y `opacity`.
 
@@ -743,7 +743,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
      aplicación».
   5. ADR-026 y ADR-019.
   6. Reutiliza: las piezas `tabs/`, `dots/`, `sheet/`, `icon/`, `amount/` y `help/`; `useFrame()` y el
-     modelo de E1a.11 y E1a.15; `src/app/platform/theme.ts` de E1a.04.
+     modelo de E1a.11 y E1a.15; `src/app/platform/appearance/theme.ts` de E1a.04.
 - **Entrega:** con `?view=v15`, el menú de la computadora (que se minimiza), la barra de abajo del
   celular con la pestaña fija, la cabecera con la tira, el ojo y el «…», Más, el menú de la persona, el
   sol y la luna, el logo y «Pronto».

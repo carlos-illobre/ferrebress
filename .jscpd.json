@@ -7,7 +7,8 @@
     "**/*.test.tsx",
     "**/node_modules/**",
     "**/dist/**",
-    "**/*.generated.ts"
+    "**/*.generated.ts",
+    "src/app/views/v15/styles/tokens.css"
   ],
   "absolute": false,
   "exitCode": 1

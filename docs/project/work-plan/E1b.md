@@ -171,7 +171,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** de otras entregas, E1a.04 (los tokens de `views/v15/styles/` y las hojas de las paletas) y
   E1a.25 (el sol y la luna).
 - **Ola:** 1 (va a la vez que E1b.01 a E1b.03, E1b.05, E1b.23 y E1b.26).
-- **Código común:** toma `src/app/platform/palette.ts`, `src/app/views/v15/styles/palettes/`, la hoja de
+- **Código común:** toma `src/app/platform/appearance/palette.ts`, `src/app/views/v15/styles/palettes/`, la hoja de
   impresión neutra y el guion que pone las marcas antes de dibujar.
 - **Modelo:** Sonnet.
 - **Leer:**
@@ -188,7 +188,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   7. Reutiliza: la pieza `palette-pick/`; el fundido del modo (`platform/motion.ts`); `platform/store.ts`.
 - **Entrega:** se puede elegir entre Lavanda, Arcilla, Acero y Bosque, en claro y en oscuro; la entrada
   abre con la paleta elegida sin parpadear y sin red; lo impreso sale siempre neutro.
-- **Terminado cuando:** las pruebas de `platform/palette.ts` (un valor que no es de la lista vale como
+- **Terminado cuando:** las pruebas de `platform/appearance/palette.ts` (un valor que no es de la lista vale como
   Lavanda; la marca solo con otra paleta); la prueba de captura del renglón «Colores» y de la entrada con
   cada paleta en claro y en oscuro; la impresión igual con las cuatro; cero pedidos, el cambio dentro de
   un cuadro y las tres hojas dentro del tope de `pnpm boot`; `pnpm check`.
@@ -283,7 +283,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** E1b.01 y E1b.04.
 - **Ola:** 2 (va a la vez que E1b.06, E1b.07, E1b.09 a E1b.12, E1b.16 y E1b.27).
 - **Código común:** ninguno nuevo: escribe `palette-on`, que lee el guion que dejó E1b.04 (un renglón en
-  ese guion, sin tocar `platform/palette.ts`).
+  ese guion, sin tocar `platform/appearance/palette.ts`).
 - **Modelo:** Sonnet.
 - **Leer:**
   1. Zócalo 04 · R12.1 a R12.5, E77 a E80; `docs/chapters/02-users/rules.md` R9.2 y R9.5.

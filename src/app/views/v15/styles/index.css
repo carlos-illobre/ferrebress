@@ -1,0 +1,11 @@
+/* La hoja de arranque de la 1.5: los tokens, el modo oscuro, los medios de pago, las tres paletas y lo
+   impreso, en este orden (cada una pisa a la anterior; payment-methods antes que las paletas, que
+   redefinen sus colores). Van todas de entrada: son chicas y así la entrada y Configuración abren sin
+   red y sin parpadeo. */
+@import "./tokens.css";
+@import "./dark.css";
+@import "./payment-methods.css";
+@import "./palettes/clay.css";
+@import "./palettes/steel.css";
+@import "./palettes/forest.css";
+@import "./print.css";

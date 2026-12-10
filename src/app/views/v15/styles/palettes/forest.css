@@ -1,0 +1,174 @@
+/* =========================================================================
+   Ferrebress · 1.5 · paleta «Bosque»
+   De tierra: verde salvia de fondo, verde brote para la acción y verde bosque para lo elegido.
+   Redefine solo colores, con los nombres de los tokens de tokens.css, dark.css y
+   payment-methods.css. La letra, los radios, los espacios y las piezas son los de siempre.
+   La carga platform/palette.ts al elegirla (pone html[data-palette]); Lavanda no tiene hoja: es tokens.css.
+   Contraste (WCAG), claro:
+     Texto sobre la tarjeta: 14.9:1
+     Texto sobre el fondo: 13.4:1
+     Texto sobre un campo: 12.5:1
+     Secundario sobre la tarjeta: 5.7:1
+     Secundario sobre el fondo: 5.1:1
+     Letra sobre la acción: 7.2:1
+   Oscuro:
+     Texto sobre la tarjeta: 13.6:1
+     Texto sobre el fondo: 17.9:1
+     Texto sobre un campo: 11.4:1
+     Secundario sobre la tarjeta: 7.6:1
+     Secundario sobre el fondo: 10.1:1
+     Letra sobre la acción: 9.1:1
+   ========================================================================= */
+
+html[data-palette="forest"] {
+  /* Fondo y tarjetas */
+  --background: #f1f4ec;
+  --wash: linear-gradient(139.73deg, #ecf5e3 0%, #f1f4ec 55%, #f5f5ef 100%);
+  --sunken: #e8ede2;
+  --sunken-2: #dce4d3;
+  --surface: #ffffff;
+  --surface-hover: #f8faf5;
+  --pressed: #eef2e9;
+  --border: #e2e7db;
+  --border-strong: #c9d4be;
+  /* Textos */
+  --ink: #1b2b1f;
+  --text-2: #596b5c;
+  --text-3: #606e61;
+  --on-dark: #ffffff;
+  /* El secundario: lo elegido, los enlaces, dónde estoy */
+  --pine: #2e6b4a;
+  --pine-2: #245a3d;
+  --pine-soft: #e3efe6;
+  --pine-text: #2a6345;
+  /* La única acción fuerte */
+  --action: #8bc53f;
+  --action-strong: #74a82b;
+  --action-soft: #f0f8e3;
+  --action-text: #4a7312;
+  --on-action: #1b2b1f;
+  --selected: #596b5c;
+  --on-selected: #ffffff;
+  --float: #1b2b1f;
+  --on-float: #ffffff;
+  --rule: #eef1ea;
+  --on-pine: #ffffff;
+  --notice-urgent: #5e3d00;
+  --notice-error: #7a1820;
+  --notice-success: #0b4f44;
+  /* Señales */
+  --success: #1fae95;
+  --success-soft: #e0f6f1;
+  --success-text: #0b7464;
+  --urgent: #f2b01e;
+  --urgent-soft: #fff4da;
+  --urgent-text: #8a5700;
+  --error: #d9434f;
+  --error-soft: #fce8ea;
+  --error-text: #b8262f;
+  /* Medios de pago */
+  --cash: #18936f;
+  --cash-soft: #e1f3ec;
+  --transfer: #2f7fd0;
+  --transfer-soft: #e5effa;
+  --card: #8d5cd9;
+  --card-soft: #f1e9fc;
+  --account: #b8702e;
+  --account-soft: #f9eee2;
+  --credit-balance: #0b7464;
+  --credit-balance-soft: #e0f6f1;
+  /* Lo apagado y lo que va sobre un color suave */
+  --disabled-text: #b3beb0;
+  --on-soft: rgba(255, 255, 255, 0.6);
+  --glass-bg: rgba(241, 244, 236, 0.92);
+  --glass-surface: rgba(255, 255, 255, 0.94);
+  /* Lo que tapa detrás de una capa; afuera del teléfono; el año pasado en los gráficos; las flechas de Procesos */
+  --backdrop: rgba(27, 43, 31, 0.32);
+  --stage: #0f1a12;
+  --series-prev: #c8d0c0;
+  --flow-edge: #9aa49a;
+  /* El QR de la entrada, siempre sobre blanco (vale también en oscuro) */
+  --qr-ink: #1b2b1f;
+  --qr-accent: #2e6b4a;
+  --qr-muted: #596b5c;
+  /* Sombras: el color, nada más (la forma es la de siempre) */
+  --shadow-1: 0 2px 12px -8px rgba(27, 43, 31, 0.1), 0 1px 1px rgba(27, 43, 31, 0.05);
+  --shadow-2: 0 10px 28px -14px rgba(27, 43, 31, 0.22), 0 1px 2px rgba(27, 43, 31, 0.05);
+  --shadow-3: 0 28px 60px -20px rgba(27, 43, 31, 0.35), 0 4px 14px rgba(27, 43, 31, 0.08);
+  --shadow-up: 0 -12px 30px -16px rgba(27, 43, 31, 0.25), 0 -1px 0 rgba(27, 43, 31, 0.05);
+  --shadow-action: inset 0 -2px 0 rgba(27, 43, 31, 0.28);
+  --shadow-press: inset 0 -1px 0 rgba(27, 43, 31, 0.18);
+  --shadow-field: inset 0 2px 2px -1px rgba(27, 43, 31, 0.1);
+  --ring: 0 0 0 1px #2e6b4a, 0 0 0 4px rgba(46, 107, 74, 0.28);
+  --ring-error: 0 0 0 1px #d9434f, 0 0 0 4px rgba(217, 67, 79, 0.2);
+}
+
+html[data-palette="forest"][data-theme="dark"] {
+  /* Fondo y tarjetas */
+  --background: #070a08;
+  --wash: linear-gradient(139.73deg, #0b120d 0%, #0c110d 55%, #080a08 100%);
+  --sunken: #2c352d;
+  --sunken-2: #364137;
+  --surface: #222823;
+  --surface-hover: #29302a;
+  --pressed: #303830;
+  --border: #313931;
+  --border-strong: #4b584c;
+  /* Textos */
+  --ink: #eef5ec;
+  --text-2: #adbdae;
+  --text-3: #8f9e90;
+  --on-dark: #ffffff;
+  /* El secundario: lo elegido, los enlaces, dónde estoy */
+  --pine: #6cc497;
+  --pine-2: #58b385;
+  --pine-soft: #1e3a2b;
+  --pine-text: #8fd9b1;
+  /* La única acción fuerte */
+  --action: #9ad14b;
+  --action-strong: #74a82b;
+  --action-soft: #29361a;
+  --action-text: #b5e275;
+  --on-action: #16230f;
+  --selected: #4d6b55;
+  --on-selected: #ffffff;
+  --float: #343d35;
+  --on-float: #eef5ec;
+  --rule: #2b322c;
+  --on-pine: #0e1f15;
+  --notice-urgent: #ffd58f;
+  --notice-error: #ffb0b6;
+  --notice-success: #9febda;
+  /* Señales */
+  --success: #2fc4a8;
+  --success-soft: #14342f;
+  --success-text: #5eddc5;
+  --urgent: #f2b01e;
+  --urgent-soft: #3a2f17;
+  --urgent-text: #ffc95c;
+  --error: #ef5a66;
+  --error-soft: #3f1e22;
+  --error-text: #ff8f98;
+  /* Medios de pago */
+  /* Efectivo, transferencia, tarjeta y cuenta: los de Lavanda oscuro (payment-methods.css) */
+  --credit-balance: #5eddc5;
+  --credit-balance-soft: #14342f;
+  /* Lo apagado y lo que va sobre un color suave */
+  --disabled-text: #728274;
+  --on-soft: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(17, 18, 16, 0.92);
+  --glass-surface: rgba(34, 40, 35, 0.95);
+  /* Lo que tapa detrás de una capa; el año pasado en los gráficos; las flechas de Procesos */
+  --backdrop: rgba(0, 0, 0, 0.6);
+  --series-prev: #4b584c;
+  --flow-edge: #6a776b;
+  /* Sombras: el color, nada más (la forma es la de siempre) */
+  --shadow-1: 0 2px 12px -6px rgba(0, 0, 0, 0.55), 0 1px 1px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 12px 30px -14px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-3: 0 28px 60px -20px rgba(0, 0, 0, 0.85), 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-up: 0 -12px 30px -16px rgba(0, 0, 0, 0.7), 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-action: inset 0 -2px 0 rgba(0, 0, 0, 0.32);
+  --shadow-press: inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  --ring: 0 0 0 1px #6cc497, 0 0 0 4px rgba(108, 196, 151, 0.35);
+  --ring-error: 0 0 0 1px #ef5a66, 0 0 0 4px rgba(239, 90, 102, 0.3);
+}

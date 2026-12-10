@@ -315,7 +315,7 @@ navegador sin pantalla: el evento del navegador se simula.
 | E25 a E27, E36 | Unitarias de `install-offer.ts` y de la hoja (trabada mientras contesta; con otra hoja abierta, espera); captura del aviso sobre Vender en el celular |
 | E28 a E31 | Unitarias del renglón en sus tres estados y de que Más ya no lo muestra; capturas |
 | E32 a E34 | Unitarias de `rules.ts` y de la pantalla |
-| E66 a E74 | Unitarias de `platform/palette.ts` (leer, validar, poner la marca, sin poder guardar) y de la pantalla (las muestras, las flechas, Alt C, «Así la tenés», «Volver a como viene» y que la clave no pasa por el canal del espejo); captura del fundido apagado |
+| E66 a E74 | Unitarias de `platform/appearance/palette.ts` (leer, validar, poner la marca, sin poder guardar) y de la pantalla (las muestras, las flechas, Alt C, «Así la tenés», «Volver a como viene» y que la clave no pasa por el canal del espejo); captura del fundido apagado |
 | Zócalo 00 · E84 a E86 | Capturas de Cobrar con los cuatro medios de pago, las señales y la acción en las cuatro paletas y los dos modos, que miden el contraste de cada texto (4,5:1, salvo el botón apagado) y que cada medio de pago no se confunda con otro ni con la acción; una captura impresa en Bosque oscuro, igual que en Lavanda |
 | E65 | Unitarias de `rules.ts` y de la pantalla: con un modo elegido está «Volver a como viene»; al tocarlo, se borra la elección, el modo sigue al sistema y el botón desaparece |
 | Sin conexión | Configuración abre sin red después de una versión nueva, y «Trabajar sin conexión» se apaga |
@@ -336,13 +336,13 @@ navegador sin pantalla: el evento del navegador se simula.
 5. Las pantallas: Configuración (en el arranque) y el aviso para instalar, con sus capturas. Depende de
    3 y 4.
 6. Las revisiones del código y de seguridad (paso 7), y el manual (paso 9).
-7. Los colores (§ 12): primero el código común (`platform/palette.ts`, las hojas de
+7. Los colores (§ 12): primero el código común (`platform/appearance/palette.ts`, las hojas de
    `styles/palettes/` y la impresión neutra); después el renglón «Colores», con sus capturas.
    Depende de la maqueta aprobada del renglón y de la del modo oscuro de cada paleta.
 
 ## 12. Los colores (R11)
 
-- **Lo que sirve a cualquier aplicación,** en `platform/palette.ts`, junto al modo: la lista de
+- **Lo que sirve a cualquier aplicación,** en `platform/appearance/palette.ts`, junto al modo: la lista de
   paletas, leer y validar lo guardado (`palette`, § 2), poner `data-palette` en `<html>` y avisar el
   cambio. No sabe nada del negocio ni de la persona. Lavanda no pone la marca: es la de `:root`.
 - **Las hojas,** una por paleta en `styles/palettes/`, redefinen solo variables de color, con los

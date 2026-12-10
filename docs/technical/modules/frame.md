@@ -59,7 +59,7 @@ secreto; arquitectura, «Los datos»), validado al leer con `platform/schema.ts`
 | `eye` | `{ order: userId[], hidden: userId[] }`: las personas que dejaron el ojo cerrado en este dispositivo, la última primero; como mucho 20 (las demás salen) | De cada persona en ese dispositivo (Zócalo 00 · R1.14) |
 
 - **El menú minimizado no se guarda** (Zócalo 00 · R1.6): vive en memoria y arranca agrandado.
-- **El modo y la paleta** son del dispositivo y los guarda `platform/theme.ts` y `platform/palette.ts`
+- **El modo y la paleta** son del dispositivo y los guarda `platform/appearance/theme.ts` y `platform/appearance/palette.ts`
   (device-settings.md); el marco solo pone el sol y la luna.
 - **Nada de esto va al servidor, a la auditoría ni al espejo.**
 
@@ -313,7 +313,7 @@ dd/mm/aaaa en fichas, planillas e impresos, en la zona del negocio (Zócalo 00 �
 ### 7.10. El sol y la luna, y el contraste del kit
 
 - **El sol y la luna** (Zócalo 00 · R11.2, E71): en el menú (también minimizado), en la cabecera del
-  celular y en un rincón de la entrada. Llama a `platform/theme.ts`, que todavía no existe: lo escribe la
+  celular y en un rincón de la entrada. Llama a `platform/appearance/theme.ts`, que todavía no existe: lo escribe la
   tarea 15, genérico y sin negocio, con el fundido y en el acto sin animaciones (R11.5, E70, E74). Su nombre dice a qué modo lleva.
 - **El contraste** (00 · R11.10, E75, E85; Zócalo 00 · R11.10, R11.11): una prueba de captura del kit
   arma una página con los cuatro medios de pago (`ui/payment-method/`), las señales (bien, aviso,
@@ -501,10 +501,15 @@ constitución, «Trabajo en paralelo»; la 14 y la 15 no dependen de nada):
 15. **Los estilos de la 1.5 y el modo** (arquitectura, «El kit, en piezas», los tokens, y «Las paletas, el
     modo oscuro y los «Para vos»»; ADR-026): `views/v15/styles/` con la letra local, el modo oscuro, las hojas
     de Arcilla, Acero y Bosque ([device-settings.md](device-settings.md), § 12, solo las hojas), los colores
-    de los medios de pago y lo impreso en neutro; y `platform/theme.ts`, nuevo y genérico, con el guion de
-    antes de dibujar. Elegir la paleta (`platform/palette.ts`) es de `device-settings`. Pruebas: Zócalo 00 ·
+    de los medios de pago y lo impreso en neutro; y `platform/appearance/theme.ts`, nuevo y genérico, con el guion de
+    antes de dibujar. Elegir la paleta (`platform/appearance/palette.ts`) es de `device-settings`. Pruebas: Zócalo 00 ·
     E69, E70, E72 a E74 y E77; cada hoja de paleta solo redefine variables de color; el arranque bajo el
-    tope de `pnpm boot`.
+    tope de `pnpm boot`. En el código: `styles/index.css` junta, en este orden, `tokens.css` (Lavanda
+    clara, la letra y las formas), `dark.css`, `payment-methods.css`, las tres paletas y `print.css`;
+    el modo es `platform/appearance/theme.ts` (`bootTheme`, `setMode`, `toggleMode`, `followDevice`,
+    `nextMode` y el `Store` `mode`), que vive en una carpeta porque `platform/` ya tiene 20 archivos y
+    ahí va también `palette.ts`. Llamar a `bootTheme()` antes de montar, y en la página antes del primer
+    dibujo, lo cablea el armado (E1a.35): la política de seguridad no deja un guion en la página.
 16. **Las piezas del kit** (arquitectura, «El kit, en piezas»): cada una en `views/v15/ui/<pieza>/`, sin
     lógica, con su prueba de captura en claro y oscuro; los escenarios de § 7.6 los prueba la tarea 7, con el
     marco. Depende de 15.

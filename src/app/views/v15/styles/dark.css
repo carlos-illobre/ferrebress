@@ -1,0 +1,86 @@
+/* =========================================================================
+   El modo oscuro: las mismas variables de tokens.css con los valores del tema oscuro. Se activa con
+   html[data-theme="dark"] (lo pone platform/appearance/theme.ts) y pisa solo colores y sombras; la letra, los
+   espacios, los radios y el movimiento son los mismos. Se carga después de tokens.css.
+   ========================================================================= */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Fondo casi negro; tarjetas gris violáceo; campos violeta hondo */
+  --background: #08060b; /* background */
+  --wash: linear-gradient(
+    139.73deg,
+    #0d1118 0%,
+    #120d1b 55%,
+    #09070d 100%
+  ); /* bubblegum (#313D5C → #3D2A54), apagado */
+  --sunken: #372f47; /* input */
+  --sunken-2: #433a57; /* input, un paso más claro (hover) */
+  --surface: #27262c; /* backgroundAlt */
+  --surface-hover: #2f2d36;
+  --pressed: #353240;
+  --border: #383241; /* cardBorder */
+  --border-strong: #524b63; /* disabled: inputSecondary (#262130) no se ve sobre la tarjeta */
+
+  /* Textos: lila casi blanco y lila apagado */
+  --ink: #f4eeff; /* text */
+  --text-2: #b8add2; /* textSubtle */
+  --text-3: #9d97b1; /* 4,5:1 sobre un campo, 5,4:1 sobre la tarjeta (00 · R11.11) */
+  --on-dark: #ffffff;
+
+  /* Violeta: más claro para que se lea sobre lo oscuro */
+  --pine: #ab85fc; /* secondary del sitio de hoy (#A881FC), un punto más claro: 4,5:1 sobre un campo (00 · R11.11) */
+  --pine-2: #9a6aff; /* secondary de uikit 0.64: el hover */
+  --pine-soft: #33294d; /* el violeta al 20 % sobre la tarjeta: lo elegido, la ayuda abierta */
+  --pine-text: #c2a6ff; /* violeta sobre pine-soft */
+
+  /* Turquesa: el mismo, la única acción fuerte */
+  --action: #1fc7d4; /* primary */
+  --action-strong: #0098a1; /* primaryDark */
+  --action-soft: #15363f; /* el turquesa al 15 % sobre la tarjeta */
+  --action-text: #53dee9; /* primaryBright: turquesa como texto */
+  --on-action: #191326; /* invertedContrast: la letra sobre turquesa sigue oscura (decisión del piloto) */
+
+  /* Lo elegido: el lila de claro (#6E629F) sobre lo oscuro se confunde con el texto; un violeta medio, letra blanca 5,6:1 */
+  --selected: #6b55b5;
+  --on-selected: #ffffff;
+  /* Lo que flota: un paso más claro que la tarjeta, con borde, y la letra clara */
+  --float: #3a3349;
+  --on-float: #f4eeff;
+  --rule: #322d3a;
+  /* Sobre el violeta claro de oscuro, la letra va oscura (7:1) */
+  --on-pine: #1a1030;
+  --notice-urgent: #ffd58f;
+  --notice-error: #ffb0d6;
+  --notice-success: #9febd5;
+
+  --backdrop: rgba(0, 0, 0, 0.6);
+  --disabled-text: #7d7596;
+  --on-soft: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(18, 14, 26, 0.92);
+  --glass-surface: rgba(39, 38, 44, 0.95);
+  --series-prev: #5a5368;
+  --flow-edge: #6e6880;
+
+  /* Señales: las mismas, con su fondo hondo y su texto claro */
+  --success: #31d0aa;
+  --success-soft: #16352f;
+  --success-text: #5ee0bf;
+  --urgent: #ffb237;
+  --urgent-soft: #3a2e1a;
+  --urgent-text: #ffc867;
+  --error: #ed4b9e;
+  --error-soft: #3e1f34;
+  --error-text: #ff7dbf;
+
+  /* Relieve: sobre lo oscuro la sombra casi no se ve; manda el borde */
+  --shadow-1: 0 2px 12px -6px rgba(0, 0, 0, 0.55), 0 1px 1px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 12px 30px -14px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-3: 0 28px 60px -20px rgba(0, 0, 0, 0.85), 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-up: 0 -12px 30px -16px rgba(0, 0, 0, 0.7), 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-action: inset 0 -2px 0 rgba(0, 0, 0, 0.32);
+  --shadow-press: inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  --ring: 0 0 0 1px #ab85fc, 0 0 0 4px rgba(171, 133, 252, 0.35);
+  --ring-error: 0 0 0 1px #ed4b9e, 0 0 0 4px rgba(237, 75, 158, 0.3);
+}
