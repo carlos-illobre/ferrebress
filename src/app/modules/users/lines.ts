@@ -30,9 +30,9 @@ export function personLines(person: PersonRow, roles: readonly RoleSummary[], no
       person.lastSignInAt === null
         ? { never: true, text: texts.neverSignedIn }
         : { never: false, text: texts.signedIn(sinceOf(person.lastSignInAt, now)) },
-    // Solo si tiene alguna.
-    sessions: person.sessions > 0 ? person.sessions : undefined,
-    phones: person.phones > 0 ? person.phones : undefined,
+    // Solo si tiene alguna (y si vienen: con «Cortar sesiones y huellas»).
+    sessions: person.sessions || undefined,
+    phones: person.phones || undefined,
   };
 }
 

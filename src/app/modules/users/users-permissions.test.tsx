@@ -131,11 +131,10 @@ describe('Usuarios según los permisos', () => {
     expect(server.bodies('/api/users')).toHaveLength(1);
   });
 
-  it('users-E41, E46: con «Ver las personas» solo, se ve todo y no se cambia nada', async () => {
+  it('users-E41: con «Ver las personas» solo, se ve todo lo suyo y no se cambia nada', async () => {
     as(['users.view']);
-    openUsers({ '/api/users/graciela/access': { body: access } });
+    openUsers();
     await choose(/Graciela/);
-    await inCard().findByText('Chrome en Windows');
     expect(screen.queryByRole('button', { name: /Autorizar a alguien/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /Se perdió un celular/ })).toBeNull();
     expect(screen.queryByRole('button', { name: /^Roles$/ })).toBeNull();

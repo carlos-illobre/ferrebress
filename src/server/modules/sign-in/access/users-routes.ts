@@ -1,7 +1,8 @@
 // Lo que Usuarios ve y corta de las sesiones y las huellas de cada persona (02 · R5; diseño de 02,
 // § 4): la tarjeta, «Cerrar», «Cerrar todas», «Quitar» y «Se perdió un celular», que es la misma
-// operación que «Quitar». Todo con sesión, con el permiso, con los identificadores de la dirección en
-// forma de UUID y con el límite de cambios por sesión. La lógica es la de lo mío (cutting.ts).
+// operación que «Quitar». Todo con sesión, con «Cortar sesiones y huellas» (también verlas: 02 · R9.2),
+// con los identificadores de la dirección en forma de UUID y con el límite de cambios por sesión. La
+// lógica es la de lo mío (cutting.ts).
 import {
   type AccessResponse,
   cutBody,
@@ -39,12 +40,8 @@ export function registerUsersAccessRoutes(ctx: SignInContext) {
   http.get('/api/lost-phones', sessions.require, cuts, async (c) =>
     c.json<LostPhonesResponse>(await lostPhones(ctx, data, sessionOf(c), ctx.platform.clock.now())),
   );
-  http.get(
-    '/api/users/:id/access',
-    sessions.require,
-    permissions.require('users.view'),
-    ids(),
-    async (c) => c.json<AccessResponse>(await accessCard(ctx, person(c), sessionOf(c))),
+  http.get('/api/users/:id/access', sessions.require, cuts, ids(), async (c) =>
+    c.json<AccessResponse>(await accessCard(ctx, person(c), sessionOf(c))),
   );
 }
 

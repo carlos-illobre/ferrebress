@@ -313,6 +313,13 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   y el celular, y tocando en el navegador de verdad Más, el «…» y la tarjeta de la conexión, en
   `tests/screens/` con la imagen de Playwright de Docker: van con las de T172, en E1a.34, cuando E1a.35 monte
   la 1.5. Los paquetes dejaron las pruebas del marco, pero la sesión no tenía Docker ni navegador.
+- [ ] T177 [carlos] «Quién lo tiene» fuera de «Sin permiso», ahora que `holders` pide «Ver las personas»
+  (02 · R9.2; E1a.22). Administración, a quien no tiene «Cambiar ajustes», le muestra qué roles lo tienen
+  (Zócalo 06 · R1.2, E02) con esa ruta: sin `users.view` recibe `403` y queda un rechazo anotado. Quién
+  hizo qué, al perder su permiso, la pide como ruta de solo sesión para traer la huella nueva
+  (audit-log.md, «Si le sacan el permiso»): ahora anota un rechazo que la persona no hizo. Decidir si
+  Administración muestra esos roles sin `users.view` (otra ruta, solo nombres de roles) o no los muestra;
+  y que Quién hizo qué pida otra ruta de solo sesión (`/api/start`).
 
 ## Separar Zócalo (etapa 2c)
 

@@ -2,13 +2,7 @@
 // en la computadora, cuántas no entraron todavía; y el buscador con los filtros, que en el celular
 // van en el diálogo de «Buscar usuario» (pedido de Carlos).
 import type { PersonRow } from '@ferrebress/shared/contracts/users';
-import {
-  counts,
-  type Filter,
-  holdersOf,
-  texts,
-  useUsersContext,
-} from '../../../../modules/users/model.ts';
+import { counts, type Filter, texts, useUsersContext } from '../../../../modules/users/model.ts';
 import { Icon, type IconName } from '../../ui/icon/Icon.tsx';
 import { Search } from '../../ui/search/Search.tsx';
 import './Summary.css';
@@ -43,8 +37,12 @@ export function Stats() {
   return (
     <div class="users-stats">
       <Stat icon="users" n={n.active} label={texts.stats.active} tone="green" />
-      <Stat icon="monitor" n={n.sessions} label={texts.stats.sessions} tone="amber" />
-      <Stat icon="fingerprint" n={n.phones} label={texts.stats.phones} tone="orange" />
+      {users.may.cut && (
+        <>
+          <Stat icon="monitor" n={n.sessions} label={texts.stats.sessions} tone="amber" />
+          <Stat icon="fingerprint" n={n.phones} label={texts.stats.phones} tone="orange" />
+        </>
+      )}
       <Stat icon="hourglass" n={n.never} label={texts.stats.never} tone="urgent desktop-only" />
     </div>
   );
@@ -94,10 +92,11 @@ export function Chips() {
   );
 }
 
-// El filtro por rol (E54): todos, o los que tienen cada uno, con cuántas personas.
+// El filtro por rol (E54): todos, o los que tienen cada uno, con cuántas personas. Solo si el modelo
+// lo arma (con «Administrar roles»).
 export function RoleChips() {
   const users = useUsersContext();
-  const people = users.people as PersonRow[];
+  if (!users.roleFilter) return null;
   return (
     <fieldset class="users-chips users-role-chips">
       <legend class="visually-hidden">{texts.rolesLabel}</legend>
@@ -109,7 +108,7 @@ export function RoleChips() {
       >
         {texts.allRoles}
       </button>
-      {users.roles.map((role) => (
+      {users.roleFilter.map((role) => (
         <button
           key={role.id}
           type="button"
@@ -117,7 +116,7 @@ export function RoleChips() {
           aria-pressed={users.role === role.id}
           onClick={() => users.setRole(role.id)}
         >
-          {role.name} <span>{holdersOf(people, role.id)}</span>
+          {role.name} <span>{role.count}</span>
         </button>
       ))}
     </fieldset>

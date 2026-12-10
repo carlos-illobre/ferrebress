@@ -46,7 +46,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.19 | El autor con «vía IA» y «Hecho sin conexión» | 3 | E1a.03, E1a.10, E1a.42 | Hecho | alto |
 | E1a.20 | Lo privado en la captura | 3 | E1a.12 | Hecho | medio |
 | E1a.21 | Los roles fijos y el armado compartido | 4 | E1a.01, E1a.07, E1a.13 | En curso | alto |
-| E1a.22 | Los permisos nuevos de las rutas de Usuarios y el filtro por rol | 4 | E1a.13 | En curso | medio |
+| E1a.22 | Los permisos nuevos de las rutas de Usuarios y el filtro por rol | 4 | E1a.13 | Hecho | medio |
 | E1a.23 | «Ver quién hizo qué» sin «Ver costos», y los grupos | 4 | E1a.07, E1a.10, E1a.13 | Hecho | alto |
 | E1a.24 | El servidor de los ajustes de todos | 4 | E1a.14, E1a.42 | En curso | medio |
 | E1a.25 | La vista del marco: el menú, la cabecera y Más | 4 | E1a.04, E1a.08, E1a.09, E1a.11, E1a.12, E1a.15 | Hecho | medio |
@@ -700,7 +700,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   2. `users.md` § 25.4 y § 25.8.
   3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
   4. Reutiliza: las rutas de `src/server/modules/users/` (`holders`, `access`, la lista) y el modelo de
-     `src/app/modules/users/`.
+     `src/app/modules/users/`. La ruta `access` está en `src/server/modules/sign-in/access/users-routes.ts`.
 - **Entrega:** «Quién tiene este permiso» pide «Ver las personas»; las sesiones y los celulares de otra
   persona, «Cortar sesiones y huellas»; el filtro por rol solo con «Administrar roles».
 - **Terminado cuando:** 02 · E86 y E87; Zócalo 02 · E85; la lista no trae la cuenta de sesiones sin

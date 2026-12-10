@@ -16,7 +16,7 @@ export const usersPermissions = [
     group: 'users',
     name: 'Ver las personas',
     explanation:
-      'Abrir Usuarios: la lista y la tarjeta de cada persona, con sus sesiones y sus celulares con huella.',
+      'Abrir Usuarios: la lista y la tarjeta de cada persona. En «Sin permiso», quién tiene cada permiso y quién lo da.',
     includes: [],
   },
   {
@@ -32,7 +32,7 @@ export const usersPermissions = [
     group: 'users',
     name: 'Cortar sesiones y huellas',
     explanation:
-      'Cerrar una sesión o todas, quitar un celular con huella y «Se perdió un celular» de cualquier persona.',
+      'Ver las sesiones y los celulares con huella en la tarjeta de cada persona, cerrar una sesión o todas, quitar un celular y «Se perdió un celular».',
     includes: ['users.view'],
   },
   {
@@ -40,7 +40,7 @@ export const usersPermissions = [
     group: 'users',
     name: 'Administrar roles',
     explanation:
-      'Abrir la pestaña Roles, armar los roles y darles o quitarles roles a las personas.',
+      'Abrir la pestaña Roles, armar los roles, darles o quitarles roles a las personas y filtrar la lista por rol.',
     includes: ['users.view'],
   },
 ] as const satisfies readonly PermissionDef[];

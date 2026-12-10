@@ -59,8 +59,13 @@ export function ConfirmDeactivate({ person }: { person: PersonRow }) {
       title={t.deactivateTitle(person.displayName)}
       lead={t.deactivateLead}
       lines={[
-        { icon: 'log-out', text: t.deactivateSessions(person.sessions) },
-        { icon: 'fingerprint', text: t.deactivatePhones(person.phones) },
+        // Sus sesiones y celulares, solo si vienen (con «Cortar sesiones y huellas»).
+        ...(person.sessions === undefined
+          ? []
+          : [{ icon: 'log-out' as const, text: t.deactivateSessions(person.sessions) }]),
+        ...(person.phones === undefined
+          ? []
+          : [{ icon: 'fingerprint' as const, text: t.deactivatePhones(person.phones) }]),
         { icon: 'ban', text: t.deactivateEntry },
       ]}
       yes={cardTexts.deactivate}

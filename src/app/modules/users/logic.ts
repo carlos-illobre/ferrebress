@@ -1,6 +1,7 @@
 // Lo que la pantalla de Usuarios decide sobre la lista que trae del servidor (diseño de 02, § 8): el
 // orden de R3.1, el buscador, los filtros, las cuentas de arriba y cómo se dice cuándo pasó algo,
 // con la hora del servidor. Sin pantallas: lo prueban las pruebas de la lógica.
+import type { RoleSummary } from '@ferrebress/shared/contracts/roles';
 import type { PersonRow, Way } from '@ferrebress/shared/contracts/users';
 import { initials, plain } from '../../platform/text.ts';
 
@@ -43,10 +44,16 @@ export function visible(
 export const holdersOf = (people: PersonRow[], role: string) =>
   people.filter((person) => person.roleIds.includes(role)).length;
 
-// Las cuentas de arriba y de los filtros: las sesiones y los celulares, de las activas.
+// El filtro por rol (E54): cada rol con cuántas personas lo tienen.
+export const roleFilterOf = (people: PersonRow[], roles: readonly RoleSummary[]) =>
+  roles.map((role) => ({ id: role.id, name: role.name, count: holdersOf(people, role.id) }));
+
+// Las cuentas de arriba y de los filtros: las sesiones y los celulares, de las activas (sin «Cortar
+// sesiones y huellas» no vienen, y no se muestran).
 export function counts(people: PersonRow[]) {
   const active = people.filter((person) => person.active);
-  const sum = (key: 'sessions' | 'phones') => active.reduce((n, person) => n + person[key], 0);
+  const sum = (key: 'sessions' | 'phones') =>
+    active.reduce((n, person) => n + (person[key] ?? 0), 0);
   return {
     all: people.length,
     active: active.length,

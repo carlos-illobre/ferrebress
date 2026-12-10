@@ -43,8 +43,10 @@ export type PersonRow = {
   lastSignInAt: number | null;
   neverSignedIn: boolean;
   version: number;
-  sessions: number;
-  phones: number;
+  // Sus sesiones abiertas y sus celulares con huella: solo para quien tiene «Cortar sesiones y
+  // huellas» (02 · R9.2); sin el permiso no viajan.
+  sessions?: number;
+  phones?: number;
   // Sus roles (R3.1), también los de una persona dada de baja (R4.3).
   roleIds: string[];
   // Tiene algún permiso que quien mira no tiene (R7.11): sus botones no aparecen. Lo trae la lista;

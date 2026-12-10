@@ -87,6 +87,7 @@ function Pills({ person, card }: { person: PersonLines; card: CardLines }) {
 }
 
 function Middle({ person, card }: { person: PersonRow; card: CardLines }) {
+  const users = useUsersContext();
   if (card.middle === 'off')
     return (
       <p class="users-notice pine">
@@ -101,10 +102,11 @@ function Middle({ person, card }: { person: PersonRow; card: CardLines }) {
         <span>{card.neverHint}</span>
       </p>
     );
+  // Las sesiones y los celulares, solo con «Cortar sesiones y huellas» (Zócalo 02 · E85).
   return (
     <>
       <Tiles person={person} />
-      <Access person={person} />
+      {users.may.cut && <Access person={person} />}
       <Rows />
     </>
   );

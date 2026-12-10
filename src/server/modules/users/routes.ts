@@ -3,6 +3,7 @@
 // autorizar, cambiar el correo y dar de alta, con Google o la huella de los últimos 5 minutos (R3.8). Cada cambio queda
 // en la auditoría, y cada rechazo, una vez por minuto por motivo y persona (R6.1).
 
+import { can } from '@ferrebress/shared/contracts/can';
 import {
   authorizeBody,
   changeBody,
@@ -14,6 +15,7 @@ import type { Context, MiddlewareHandler } from 'hono';
 import { bySchema, confirmedRecently, type Guards, readBody } from '../../platform/guards.ts';
 import { fail, uuidParams } from '../../platform/http.ts';
 import type { Platform } from '../../platform/modules.ts';
+import { permissionsOf } from '../../platform/permissions.ts';
 import { sessionOf } from '../../platform/session.ts';
 import { personRecord } from './audit.ts';
 import { type Rejection, statusOf, usersGuards } from './guards.ts';
@@ -23,7 +25,8 @@ import { rowOf } from './row.ts';
 import type { User } from './rules.ts';
 
 // Cuántas sesiones abiertas y celulares con huella tiene cada persona, sin lo que no se le muestra a
-// quien pregunta (R5.2, R5.5). Lo da sign-in.
+// quien pregunta (R5.2, R5.5). Lo da sign-in, y solo se pide con «Cortar sesiones y huellas» (02 ·
+// R9.2): sin el permiso, la lista no las trae.
 export type AccessCounts = (
   userIds: string[],
   asking: ReturnType<typeof sessionOf>,
@@ -74,8 +77,9 @@ export function registerPeopleRoutes(
     const asking = sessionOf(c);
     const all = await findAll();
     const ids = all.map((user) => user.id);
+    const cuts = can({ permissions: permissionsOf(c) }, 'users.cut');
     const [counts, above, roles] = await Promise.all([
-      accessCounts(ids, asking),
+      cuts ? accessCounts(ids, asking) : new Map<string, never>(),
       access.outranking(asking.userId, ids),
       access.rolesForList(),
     ]);

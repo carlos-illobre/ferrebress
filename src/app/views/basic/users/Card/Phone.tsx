@@ -96,12 +96,16 @@ export function Rows() {
   const phones = users.access?.phones.length ?? 0;
   return (
     <div class="surface users-link-rows phone-only">
-      <Row icon="fingerprint" name={t.passkeyRow} act={() => showPart('users-phones')}>
-        {t.passkeys(phones)}
-      </Row>
-      <Row icon="monitor" name={t.devicesRow} act={() => showPart('users-sessions')}>
-        {t.devices(sessions)}
-      </Row>
+      {users.may.cut && (
+        <>
+          <Row icon="fingerprint" name={t.passkeyRow} act={() => showPart('users-phones')}>
+            {t.passkeys(phones)}
+          </Row>
+          <Row icon="monitor" name={t.devicesRow} act={() => showPart('users-sessions')}>
+            {t.devices(sessions)}
+          </Row>
+        </>
+      )}
       <Row icon="clock" name={t.historyRow} act={() => notify(t.soon(t.historyRow))}>
         {t.soonShort}
       </Row>

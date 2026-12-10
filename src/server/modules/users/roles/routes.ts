@@ -96,8 +96,9 @@ export function registerRoleRoutes(platform: Platform, changes: RoleChanges, acc
   );
   registerRoleEdits(route);
   registerHolding(route);
-  // «Sin permiso» (R7.7): con cualquier sesión, solo nombres de personas activas.
-  http.get('/api/permissions/:permission/holders', sessions.require, async (c) => {
+  // «Sin permiso» completo (R7.7): con «Ver las personas» (02 · R9.2), solo nombres de personas activas.
+  const view = permissions.require('users.view');
+  http.get('/api/permissions/:permission/holders', sessions.require, view, async (c) => {
     const permission = c.req.param('permission');
     if (!catalog.isPermission(permission)) return fail(c, 404, 'not-found');
     const users = await usersData(platform.db as Kysely<UsersTables>).findAll();

@@ -1,5 +1,5 @@
-// Las sesiones y los celulares de Usuarios con sus permisos (02 · R5, R7.1, R7.11; diseño de 02,
-// § 18): verlas pide «Ver las personas»; cerrar, cortar y «Se perdió un celular», «Cortar sesiones y
+// Las sesiones y los celulares de Usuarios con sus permisos (02 · R5, R7.1, R7.11, R9.2; diseño de
+// 02, §§ 18 y 25.4): verlas, cerrar, cortar y «Se perdió un celular» piden «Cortar sesiones y
 // huellas», y nunca sobre quien tiene más. La persona de /api/start trae lo nuevo desde el próximo
 // pedido (R7.6).
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -16,12 +16,12 @@ describe('las sesiones y los celulares, con permisos', () => {
   });
   afterAll(() => kit.server.close());
 
-  it('users-E46, E47: sin «Cortar sesiones y huellas» se ven, pero no se cierran ni se cortan', async () => {
+  it('users-E47: sin «Cortar sesiones y huellas» no se ven, no se cierran ni se cortan', async () => {
     // Todavía sin celulares.
     expect((await kit.admin.request('/api/lost-phones')).body).toEqual({ people: [] });
     const viewer = await kit.person([await kit.role('Solo mira', ['users.view'])]);
-    expect((await viewer.device.request(`/api/users/${kit.adminId}/access`)).status).toBe(200);
     for (const [path, body] of [
+      [`/api/users/${kit.adminId}/access`, undefined],
       [`/api/users/${kit.adminId}/sessions/close`, {}],
       [`/api/users/${kit.adminId}/sessions/${anyId}/close`, {}],
       [`/api/users/${kit.adminId}/phones/${anyId}/cut`, { from: 'card' }],
@@ -34,7 +34,7 @@ describe('las sesiones y los celulares, con permisos', () => {
     const none = await kit.person([await kit.role('Nada de Usuarios', ['offline.work'])]);
     expect((await none.device.request(`/api/users/${kit.adminId}/access`)).body).toEqual({
       error: 'forbidden',
-      permission: 'users.view',
+      permission: 'users.cut',
     });
   });
 

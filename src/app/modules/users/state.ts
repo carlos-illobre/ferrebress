@@ -29,13 +29,13 @@ import { useStore } from '../../platform/store.ts';
 import { usersApi } from './api.ts';
 import { shownOf } from './lines.ts';
 import { useLoad } from './load.ts';
-import { type Filter, visible } from './logic.ts';
+import { type Filter, roleFilterOf, visible } from './logic.ts';
 import { useMay } from './may.ts';
 import { listPath } from './roles/paths.ts';
 
 // Lo que trae el servidor lo pide cada dispositivo, con su sesión y su permiso; los roles, para las
-// pastillas y el filtro por rol (R3.1).
-function useList() {
+// pastillas y el filtro por rol (R3.1), que se arma solo con «Administrar roles» (02 · R9.2).
+function useList(filtersByRole: boolean) {
   const [people, setPeople] = useState<PersonRow[]>(); // local: del servidor
   const [roles, setRoles] = useState<RoleSummary[]>([]); // local: del servidor
   const [failed, setFailed] = useState(false); // local: el pedido de este dispositivo
@@ -51,37 +51,36 @@ function useList() {
   const put = (row: PersonRow) =>
     setPeople((all = []) =>
       all.some((one) => one.id === row.id)
-        ? all.map((one) =>
-            one.id === row.id
-              ? { ...row, sessions: one.sessions, phones: one.phones, outranks: one.outranks }
-              : one,
-          )
+        ? all.map((one) => (one.id === row.id ? { ...one, ...row, outranks: one.outranks } : one))
         : [...all, row],
     );
   const drop = (id: string) => setPeople((all = []) => all.filter((one) => one.id !== id));
   const patch = (id: string, change: Partial<PersonRow>) =>
     setPeople((all = []) => all.map((one) => (one.id === id ? { ...one, ...change } : one)));
-  // Lo que cerró o quitó un cambio en sus sesiones y celulares.
+  // Lo que cerró o quitó un cambio en sus sesiones y celulares: solo se corta con «Cortar sesiones y
+  // huellas», y con él la lista trae las cuentas.
   const recount = (id: string, sessions: number, phones: number) =>
     setPeople((all = []) =>
       all.map((one) =>
         one.id === id
           ? {
               ...one,
-              sessions: Math.max(0, one.sessions - sessions),
-              phones: Math.max(0, one.phones - phones),
+              sessions: Math.max(0, (one.sessions as number) - sessions),
+              phones: Math.max(0, (one.phones as number) - phones),
             }
           : one,
       ),
     );
-  return { people, roles, failed, load, put, drop, patch, recount };
+  const roleFilter = filtersByRole && people ? roleFilterOf(people, roles) : undefined;
+  return { people, roles, roleFilter, failed, load, put, drop, patch, recount };
 }
 
 // La tarjeta muestra solo lo de quien está elegido: si se elige a otra persona mientras se pedía lo de
 // la anterior, lo de la anterior no llega a la tarjeta.
 // La persona elegida viaja al otro dispositivo (diseño de 03, § 5.1); la que la computadora abre
-// sola, por su ancho, no (`auto`). Cada uno pide su tarjeta.
-function useCard() {
+// sola, por su ancho, no (`auto`). Cada uno pide su tarjeta. Sus sesiones y celulares, solo con
+// «Cortar sesiones y huellas» (02 · R9.2; Zócalo 02 · E85): sin el permiso no se piden.
+function useCard(cut: boolean) {
   const [chosen, choose] = useMirrored('users.list.selected', null, z.nullable(personId));
   const selected = chosen ?? undefined;
   // local: lo que trae el servidor de la persona elegida lo pide cada dispositivo.
@@ -89,7 +88,7 @@ function useCard() {
   const shown = useRef<string | undefined>(undefined);
   const latest = useLatest();
   const loadAccess = async (id: string) => {
-    if (id !== shown.current) return;
+    if (!cut || id !== shown.current) return;
     const result = await latest(usersApi.access(id));
     if (result?.ok) setAccess(result.data);
   };
@@ -114,12 +113,13 @@ function useCard() {
 const auditPath = '/users/audit-log';
 export type Tab = 'people' | 'roles' | 'audit';
 
-// Qué se ve de la lista: el filtro y lo buscado.
-function useView() {
+// Qué se ve de la lista: el filtro y lo buscado; el rol elegido, solo con «Administrar roles» (02 ·
+// R9.2).
+function useView(filtersByRole: boolean) {
   const [filter, setFilter] = useMirrored<Filter>('users.list.filter', 'all', oneOf(filters));
   const [search, setSearch] = useMirrored('users.list.search', '', searchText);
   const [chosenRole, chooseRole] = useMirrored('users.list.role', null, z.nullable(personId));
-  const role = chosenRole ?? undefined;
+  const role = (filtersByRole && chosenRole) || undefined;
   const setRole = (id: string | undefined) => chooseRole(id ?? null);
   // La pestaña sale de la dirección: /users/roles y lo de adentro son de Roles (R7.13).
   const path = useStore(route).path;
@@ -189,14 +189,14 @@ function useFirstOnWide(first: string | undefined, card: ReturnType<typeof useCa
 }
 
 export function useUsers() {
-  const list = useList();
   const may = useMay();
+  const list = useList(may.roles);
   const roleRows = useRoleRows(may.roles);
-  const card = useCard();
+  const card = useCard(may.cut);
   const online = useLoad({ list, roleRows }, may.roles);
   const { overlay, setOverlay } = useOverlay(list.people);
   const retrying = useRetry();
-  const view = useView();
+  const view = useView(may.roles);
   useTabClosing(view.tab, may);
   const shown = list.people ? visible(list.people, view.filter, view.search, view.role) : [];
   useFirstOnWide(shown[0]?.id, card);

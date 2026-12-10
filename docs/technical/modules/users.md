@@ -682,8 +682,11 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   activas, bajo el bloqueo de § 19, con los mismos controles que cambiar los roles de una persona
   (quedar sin quien administre, sacarse a sí mismo, confirmar al dar). La búsqueda de personas para
   «Darle este rol a…» usa la lista de Usuarios que ya se ve con `users.view`: no expone nada nuevo.
-- **Lo que ve cualquiera con sesión:** `GET /api/permissions/:id/holders` da solo nombres de personas
-  activas, nunca correos. El id del permiso se valida contra la lista.
+- **Quién tiene un permiso:** `GET /api/permissions/:id/holders` pide `users.view` (§ 25.4) y da solo
+  nombres de personas activas, nunca correos. El id del permiso se valida contra la lista.
+- **Las sesiones y los celulares de otra persona** piden `users.cut` (§ 25.4): `GET /api/users/:id/access`
+  y la cuenta de cada persona en `GET /api/users`, que sin el permiso no trae `sessions` ni `phones` (en
+  el contrato son opcionales) ni las cuenta: la lista hace 3 consultas en lugar de 5.
 - **La auditoría** (R6.1): `role.created`, `role.changed` y `role.deleted`, con el id del rol y cómo
   era antes y cómo quedó (nombre, descripción y permisos), así se lee aunque se renombre o se borre;
   `user.roles-changed` (antes y después, con nombres), `role.permissions-added` (el arranque) y
