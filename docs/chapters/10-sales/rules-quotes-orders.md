@@ -275,6 +275,9 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
 - **E338** **Dado** un pedido «Llegó» del 01/12, uno «Pendiente» del 05/12 y otro «Pendiente» del
   02/12, **cuando** se abre «Pedidos de clientes», **entonces** se ven primero los «Pendiente», el
   del 02/12 antes que el del 05/12, y después, en su grupo, el «Llegó».
+- **E361** **Dado** un pedido de cliente pendiente por 6 un. de un producto, **cuando** se le cambia la
+  unidad a kg, **entonces** el pedido sigue con 6, marcado «en la unidad anterior» para que alguien lo
+  corrija, y nada se convierte solo (09 · R9.1).
 
 ### «No llevó»
 

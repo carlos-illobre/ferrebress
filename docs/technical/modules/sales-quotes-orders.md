@@ -168,7 +168,7 @@ catálogo no se puede pasar a «para comprar» (R19.5).
 
 Escucha `stock.reservation-reduced`, `catalog.products-merged` (pasa los renglones de pedidos abiertos, los
 presupuestos vigentes y «No llevó» al que queda), `catalog.unit-changed` (lo que falta de los pedidos abiertos conserva
-su número, sin convertir, marcada «en la unidad anterior» para que alguien la corrija (09 · R9.1, E119)) y los de `customers` ([sales.md](sales.md) § 4).
+su número, sin convertir, marcada «en la unidad anterior» para que alguien la corrija (09 · R9.1, 10 · E361)) y los de `customers` ([sales.md](sales.md) § 4).
 
 **Quién hizo qué** (grupo «Vender»):
 
@@ -272,5 +272,5 @@ Todo es `request`: las listas se calculan al abrir y con «Actualizar» (R19.6).
 | Q8 | Aplicación: los modelos de las pantallas 6 a 8 y lo de Vender | Q1 a Q7 | Unitarias del modelo de cada pantalla |
 | Q9 | Vista 1.5: las pantallas 6 a 8, celular y computadora, claro y oscuro | Q8 | Capturas: E337, E342, E343, E333 |
 
-**Tarea Q10, lo que piden los demás diseños** (entrega: E8; va después de las tareas de arriba que toca): «Sin retirar» con `clock.onBusinessDay`; en la fachada, `customerOrders.pendingByDescription`, `notSold.dismiss` y `notSold.restore` (§ 10); y lo que escucha (§ 4): `catalog.unit-changed` (lo que falta de los pedidos abiertos, marcado «en la unidad anterior», 09 · R9.1) y `customers.customer-erased` (el nombre y el teléfono de los presupuestos y los pedidos de ese cliente, 13 · R10.6). Pruebas: 13 · E121, la parte de presupuestos y pedidos; un pedido abierto con la unidad cambiada; las de la fachada con `purchases` de mentira.
+**Tarea Q10, lo que piden los demás diseños** (entrega: E8; va después de las tareas de arriba que toca): «Sin retirar» con `clock.onBusinessDay`; en la fachada, `customerOrders.pendingByDescription`, `notSold.dismiss` y `notSold.restore` (§ 10); y lo que escucha (§ 4): `catalog.unit-changed` (lo que falta de los pedidos abiertos, marcado «en la unidad anterior», 09 · R9.1) y `customers.customer-erased` (el nombre y el teléfono de los presupuestos y los pedidos de ese cliente, 13 · R10.6). Pruebas: 13 · E121, la parte de presupuestos y pedidos; 10 · E361; las de la fachada con `purchases` de mentira.
 

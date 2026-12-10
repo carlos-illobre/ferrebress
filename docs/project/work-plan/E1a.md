@@ -231,9 +231,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Terminado cuando:** el evento sale una vez, después de confirmar, en los dos casos; `isActive` sin
   consultas con la persona en memoria; «Salir» avisa antes de borrar; `pnpm check`. La prueba de 02 ·
   E102 la cierra `mcp`, con su oyente, después de E9.
-- **Ojo:** el evento sale con `AfterCommit`, nunca dentro de la transacción. Que cortar sesiones corte
-  también las IA conectadas es una pregunta abierta para Carlos (hallazgo 12 de la revisión de
-  seguridad): no se programa.
+- **Ojo:** el evento sale con `AfterCommit`, nunca dentro de la transacción. Cortar sesiones corta también
+  las IA conectadas (02 · R5.4, E102): el evento lo escucha `mcp`, que llega después de E9.
 
 ### E1a.42 · El paso de ruta `reauth`
 

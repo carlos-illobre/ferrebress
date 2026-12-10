@@ -11,7 +11,8 @@ Los números de las reglas son los mismos que en Zócalo.
 - **R1.5** **Lo último que se vio de un proceso, sin conexión** (Zócalo 12 · R1.5 se lee así en
   Ferrebress): queda solo mientras la aplicación siga abierta, sin guardarse en el dispositivo
   (Zócalo 08 · R4.5). Al recargar o al abrir la aplicación sin conexión, Procesos se ve como la
-  pantalla común de sin conexión (Zócalo 00 · R4.4), sin lo último que se vio.
+  pantalla común de sin conexión (Zócalo 00 · R4.4), sin lo último que se vio. Sin conexión, lo que
+  se ve se baja como imagen; el PDF lo arma el servidor y necesita conexión.
 
 ## 6. Los procesos del sistema (punto «Los procesos que trae»)
 
@@ -29,7 +30,8 @@ Los números de las reglas son los mismos que en Zócalo.
   tocar el dibujo, **entonces** deja de decir «Viene con la aplicación», y una versión nueva con otro
   dibujo de «Cobrar» no lo pisa (R6.2).
 - **E57** **Dado** un proceso abierto con conexión, **cuando** se corta la conexión con la aplicación
-  abierta, **entonces** se sigue viendo lo último que se vio y se puede bajar; **y cuando** se recarga
+  abierta, **entonces** se sigue viendo lo último que se vio y se puede bajar como imagen, con «PDF» en
+  gris porque necesita conexión; **y cuando** se recarga
   sin conexión, se ve la pantalla común de sin conexión (R1.5).
 
 - **E39** **Dado** una instalación con los procesos del sistema cargados, **cuando** quien tiene
