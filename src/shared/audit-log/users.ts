@@ -1,7 +1,8 @@
 // Los tipos de acción de Usuarios (capítulo 02, etapa a) en Quién hizo qué.
 import { type Entry, listOf, text, whom } from './kinds.ts';
 
-const refusals: Record<string, string> = {
+// Por qué no se hizo un cambio; los demás módulos que piden confirmar usan el mismo texto.
+export const refusals: Record<string, string> = {
   self: 'no se puede sobre uno mismo',
   'last-administrator': 'es la última persona que administra',
   changed: 'otra persona lo cambió antes',

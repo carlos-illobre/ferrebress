@@ -60,12 +60,16 @@ export type DeviceLinkErrorCode =
   | 'pairing-ended';
 
 // Administración (capítulo 06): un valor fuera de su rango o sus opciones, otro lo cambió antes, el
-// redondeo cambia precios y hay que confirmar cuántos, y el recálculo falló.
+// ajuste cambia precios y hay que confirmar cuántos, el recálculo falló, el dueño de la confirmación no
+// está, y el logo no es un PNG ni un JPG que se pueda leer o el proceso de las imágenes está lleno.
 export type AdministrationErrorCode =
   | 'invalid-setting'
   | 'setting-changed'
   | 'confirm-prices'
-  | 'recalc-failed';
+  | 'recalc-failed'
+  | 'setting-unavailable'
+  | 'logo-unreadable'
+  | 'logo-busy';
 
 // Las anomalías (06 · R9): otro la cambió antes.
 export type AnomaliesErrorCode = 'anomaly-changed';

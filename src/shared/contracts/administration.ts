@@ -4,9 +4,18 @@
 // aplicación, que muestra y valida antes de mandar.
 import * as z from 'zod/mini';
 import { type SettingKey, settings } from '../assembly/settings.ts';
+import type { Need } from './can.ts';
+import type { SettingDef } from './settings/setting-registry/create-setting-registry.ts';
 import { sessionMaxOptions } from './settings/sign-in.ts';
 
-export { businessShown, businessTextMax, vatConditions } from './settings/administration.ts';
+export {
+  type Business,
+  businessNameMax,
+  businessOf,
+  businessShown,
+  businessTextMax,
+  vatConditions,
+} from './settings/administration.ts';
 export {
   noRounding,
   photoMaxMbRange,
@@ -44,6 +53,21 @@ export type Settings = { -readonly [D in Def as D['id']]: z.output<D['schema']> 
 export const settingKeys = settings.settings.map((one) => one.id) as SettingKey[];
 
 export const settingKeyOf = (raw: string): SettingKey | undefined => settings.keyOf(raw);
+
+// Lo de la versión completa pide además «Administración completa», para verlo y para cambiarlo
+// (06 · R23.4; Zócalo 06 · R23.2).
+const withEdition = (need: Need<string>, edition: SettingDef['edition']): Need => {
+  if (edition === 'simple') return need as Need;
+  const { all = [], any } = typeof need === 'string' ? { all: [need] } : need;
+  return { all: [...all, 'administration.full'], ...(any && { any }) } as Need;
+};
+// Quién ve un ajuste y quién lo cambia (diseño de 06, § 13.3): los usan la ruta, Quién hizo qué y la
+// pantalla, así deciden igual.
+export const seeNeedOf = (key: SettingKey): Need =>
+  withEdition(settingList[key].see, settingList[key].edition);
+export const changeNeed = (def: Pick<SettingDef, 'change' | 'edition'>): Need =>
+  withEdition(def.change, def.edition);
+export const changeNeedOf = (key: SettingKey): Need => changeNeed(settingList[key]);
 
 // Una copia de los valores de arranque: quien la cambia no cambia el registro.
 export const initialSettings = (): Settings =>

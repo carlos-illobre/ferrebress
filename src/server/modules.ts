@@ -5,7 +5,7 @@
 import type { JWTVerifyGetKey } from 'jose';
 import {
   createAdministrationModule,
-  type PriceRecalculator,
+  type SettingConfirmations,
 } from './modules/administration/index.ts';
 import { createAnomaliesModule } from './modules/anomalies/index.ts';
 import { createAuditLogModule } from './modules/audit-log/index.ts';
@@ -21,8 +21,9 @@ export type ModulesOptions = {
   // Las llaves de Google y cómo esperar el próximo código: las pruebas pasan las suyas.
   googleKeys?: JWTVerifyGetKey;
   wait?: (ms: number) => Promise<void>;
-  // Quien recalcula los precios al cambiar el redondeo: hasta el catálogo, las pruebas pasan el suyo.
-  recalculator?: PriceRecalculator;
+  // Los dueños de los ajustes que piden confirmar (el catálogo, el redondeo): las pruebas de
+  // Administración pasan los suyos.
+  confirmations?: SettingConfirmations;
   // Dónde están los lectores de un programador y los procesos lectores: las pruebas pasan los suyos.
   priceLists?: PriceListsOptions;
   // Si el catálogo achica la imagen de prueba al arrancar (ADR-023); sin decirlo, sí.
@@ -33,8 +34,8 @@ export function createModules(options: ModulesOptions = {}) {
   const users = createUsersModule({
     accessCounts: (userIds, asking) => signIn.accessCounts(userIds, asking),
   });
-  // El catálogo recalcula los precios cuando cambia el redondeo; las pruebas de Administración pasan
-  // uno de mentira. La cuenta del costo de un producto se la dan las listas.
+  // El catálogo recalcula los precios cuando cambia el redondeo y achica el logo del negocio con el
+  // proceso de sus fotos; las pruebas de Administración pasan un recálculo de mentira. La cuenta del costo de un producto se la dan las listas.
   const catalog = createCatalogModule({
     costSourceOf: (productId) => priceLists.priceLists.costSourceOf(productId),
     settings: () => admin.administration.settings(),
@@ -42,7 +43,8 @@ export function createModules(options: ModulesOptions = {}) {
   });
   const admin = createAdministrationModule({
     nameOf: (id) => users.users.nameOf(id),
-    recalculator: options.recalculator ?? catalog.recalculator,
+    confirmations: options.confirmations ?? { roundingStep: catalog.recalculator },
+    images: catalog.images,
   });
   const signIn = createSignInModule({
     users: users.users,

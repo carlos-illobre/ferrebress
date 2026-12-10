@@ -1,30 +1,33 @@
-// Cambiar el redondeo (06 · R3.4, R3.5; diseño de 06, § 3), con un recalculador de mentira en lugar
-// del catálogo: pide confirmar cuántos precios cambian, recalcula en la misma transacción y es todo o
-// nada.
+// Cambiar el redondeo (06 · R3.4, R3.5; diseño de 06, § 3 y § 13.3), con un dueño de mentira en el
+// puerto `SettingConfirmations` en lugar del catálogo: pide confirmar cuántos precios cambian,
+// recalcula en la misma transacción y es todo o nada.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createRolesKit, type RolesKit } from '../../testing/users/roles-kit.ts';
-import type { PriceRecalculator } from './recalculator.ts';
+import type { SettingConfirmation } from './confirmations.ts';
 
 describe('cambiar el redondeo', () => {
   let kit: RolesKit;
   // Cuántos precios cambian con cada paso; `fail` hace fallar el próximo recálculo.
   const fake = { changes: new Map([[50_000, 1650]]), applied: [] as number[], fail: false };
-  const recalculator: PriceRecalculator = {
-    preview: async () => ({
+  const recalculator: SettingConfirmation = {
+    // Los ejemplos de verdad, solo para quien ve los costos (R3.7): lo decide el dueño con `can`.
+    preview: async (can) => ({
       total: 3486,
       changes: Object.fromEntries(fake.changes),
-      examples: [{ name: 'Martillo carpintero', calculated: '1500100' }],
+      examples: can('price-lists.costs')
+        ? [{ name: 'Martillo carpintero', calculated: '1500100' }]
+        : [],
     }),
-    changesWith: async (step) => fake.changes.get(step) ?? 0,
+    changesWith: async (step) => fake.changes.get(Number(step)) ?? 0,
     apply: async (step) => {
       if (fake.fail) throw new Error('la base se cayó');
-      fake.applied.push(step);
-      return fake.changes.get(step) ?? 0;
+      fake.applied.push(Number(step));
+      return fake.changes.get(Number(step)) ?? 0;
     },
   };
 
   beforeAll(async () => {
-    kit = await createRolesKit({ recalculator });
+    kit = await createRolesKit({ confirmations: { roundingStep: recalculator } });
   });
   afterAll(() => kit.server.close());
 
@@ -114,6 +117,20 @@ describe('cambiar el redondeo', () => {
     const applied = fake.applied.length;
     expect((await save({ value: 1000, version: 1 })).status).toBe(409);
     expect(fake.applied).toHaveLength(applied);
+  });
+});
+
+describe('sin el dueño de la confirmación', () => {
+  it('arquitectura, «Los puertos»: el ajuste no se puede cambiar ni mirar lo que cambia', async () => {
+    const kit = await createRolesKit({ confirmations: {} });
+    const saved = await kit.admin.request('/api/administration/settings/roundingStep', {
+      value: 50_000,
+      version: 0,
+    });
+    expect(saved).toMatchObject({ status: 503, body: { error: 'setting-unavailable' } });
+    expect(kit.server.administration.settings().roundingStep).toBe(100_000);
+    expect((await kit.admin.request('/api/administration/rounding')).status).toBe(503);
+    await kit.server.close();
   });
 });
 

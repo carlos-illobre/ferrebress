@@ -48,7 +48,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.21 | Los roles fijos y el armado compartido | 4 | E1a.01, E1a.07, E1a.13 | En curso | alto |
 | E1a.22 | Los permisos nuevos de las rutas de Usuarios y el filtro por rol | 4 | E1a.13 | Hecho | medio |
 | E1a.23 | «Ver quién hizo qué» sin «Ver costos», y los grupos | 4 | E1a.07, E1a.10, E1a.13 | Hecho | alto |
-| E1a.24 | El servidor de los ajustes de todos | 4 | E1a.14, E1a.42 | En curso | medio |
+| E1a.24 | El servidor de los ajustes de todos | 4 | E1a.14, E1a.42 | Hecho | medio |
 | E1a.25 | La vista del marco: el menú, la cabecera y Más | 4 | E1a.04, E1a.08, E1a.09, E1a.11, E1a.12, E1a.15 | Hecho | medio |
 | E1a.26 | La vista del marco: la conexión, los avisos y «Sin permiso» | 4 | E1a.08, E1a.09, E1a.11, E1a.16 | En curso | medio |
 | E1a.27 | Los atajos elegidos, en la aplicación | 4 | E1a.05, E1a.17, E1a.18 | Hecho | medio |
@@ -758,6 +758,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   6. Reutiliza: `src/server/modules/administration/` (`memory.ts`, `data.ts`, `rules.ts`, `routes.ts`),
      `src/server/modules/catalog/recalculator.ts` (pasa a llenar `SettingConfirmations`), el volver a
      confirmar de Usuarios para `reauth`.
+  7. `audit-log.md` § 14.3 (`shownWith`) y `sign-in.md` § 18.4 (el paso `reauth`, `guards.reauth`).
+  8. Para el logo: `src/server/modules/catalog/routes/photo.ts` (recibir, mirar los primeros bytes y
+     achicar), `src/server/platform/images/` y `src/server/platform/storage/` (`files.ts`, `receive.ts`).
 - **Entrega:** cada persona recibe solo los ajustes que puede ver; los de «Administración completa» no
   viajan sin el permiso; cambiar el redondeo sigue pidiendo confirmar cuántos precios cambian.
 - **Terminado cuando:** Zócalo 06 · E100, E101 y E107; 06 · E100, E101 y E107; 06 · E18 a E22 y E41 con el

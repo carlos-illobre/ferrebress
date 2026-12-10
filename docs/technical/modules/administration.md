@@ -389,12 +389,19 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
 |---|---|
 | `GET /api/administration` | Devuelve solo los ajustes que la persona ve: `can(person, def.see)` y, si `edition` es `full`, también `administration.full` (06 · R23.4). Sigue sin pedir un permiso para entrar (Zócalo 06 · R1.2): sin ningún ajuste visible, devuelve la zona horaria y los grupos vacíos no van |
 | `POST /api/administration/settings/:key` | Pide `def.change` y, si `edition` es `full`, `administration.full`; si `reauth`, además la confirmación reciente (`confirmed`, como Usuarios); `403` con el permiso que falta, anotado. Un ajuste que la persona no ve da `404`, igual que uno que no existe |
-| Confirmar | Un ajuste con `confirm` sin `confirmed` da `409 confirm-needed` con lo que dice el dueño (cuántos precios cambian); con el número visto, el dueño aplica dentro de la misma transacción; si ya no es el de ahora, vuelve a preguntar (como el redondeo hoy, E41) |
+| Confirmar | Un ajuste con `confirm` sin `confirmed` da `409 confirm-prices` con cuántos precios cambian (los dos que confirman, el redondeo y la cotización, cambian precios); con el número visto, el dueño aplica dentro de la misma transacción; si ya no es el de ahora, vuelve a preguntar (E41). Sin su dueño, `503 setting-unavailable` |
+| `POST /api/administration/business/logo` | Sube el logo de los datos del negocio (abajo, § 13.10); pide lo que pide cambiar `business` |
 
+- **El orden del `POST`:** sesión; la clave, en la lista y visible para la persona (si no, `404`); lo que
+  pide cambiarla, armado una vez por clave (`steps.ts`: el permiso y, si pide `reauth`, la confirmación
+  reciente); los límites; el cuerpo. Quién ve y quién cambia cada ajuste (`seeNeedOf`, `changeNeedOf`,
+  en `contracts/administration.ts`) lo usan la ruta, Quién hizo qué y la pantalla.
 - **Lo que no se ve vale igual** (06 · R23.4, E101, E107): quien usa un ajuste lo lee de la fachada sin
   mirar quién lo ve. Sacar o dar «Administración completa» no toca ningún valor.
-- **El puerto `SettingConfirmations`** (reemplaza a `PriceRecalculator`): `{ key, preview(value, can) →
-  { count, examples }, apply(trx, value) }`. Lo llenan `catalog` (el redondeo) y `price-lists` (la
+- **El puerto `SettingConfirmations`** (reemplaza a `PriceRecalculator`): un dueño por clave, `{ preview(can),
+  changesWith(value), apply(value, trx) }`: `preview` es lo que muestra su panel (en el redondeo, cuántos
+  cambian con cada paso y unos ejemplos, según lo que `can` deja ver), `changesWith` cuántos cambian con
+  ese valor y `apply` los cambia y dice cuántos cambiaron. Lo llenan `catalog` (el redondeo) y `price-lists` (la
   cotización del dólar). Mientras el dueño no está, el ajuste no se puede cambiar (el valor de reemplazo
   de un puerto que decide es «no se puede», arquitectura, «Los puertos»).
 
@@ -469,9 +476,11 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
   paneles: aparece si la persona puede ver alguno.
 - **El acceso directo a Anomalías (`admin-jump`)** con el número `a`, y la tarjeta de Anomalías solo con
   `anomalies.review` (E45, E97).
-- **Los datos del negocio en la fachada:** `business.get()` → `{ legalName, name, phone, taxId, address,
-  vatCondition, pointOfSale, countryCode, logo }`, ajustes que guarda `administration`; el logo es una
-  imagen chica de `images`. Lo leen los documentos de `sales`, `customers` y `business-overview`.
+- **Los datos del negocio en la fachada:** `business.get()` → `{ legalName, name, address, vatCondition,
+  pointOfSale, phone, logo }` o `undefined` sin cargar (06 · E67), el ajuste `business`; `name` es el nombre
+  de fantasía o, si está vacío, la razón social (06 · R16.2, E112). El país no es un dato: Ferrebress es de
+  Argentina. El CUIT no está: lo carga y lo guarda `sales` (06 · R16.3). `business.logo(id)` da la WebP del
+  logo. Lo leen los documentos de `sales`, `customers` y `business-overview`.
 - **La reautenticación en una ruta que no es un ajuste** (cargar el certificado) es el paso de ruta de
   `sign-in` ([sign-in.md](sign-in.md), § 18.4); `administration` lo usa para los `SettingDef` con `reauth`.
 
@@ -503,17 +512,23 @@ hace al cambiar) los prueba el módulo dueño del ajuste.
    kit 1.5 (G1).
 4. **Los ajustes de cada capítulo:** cada dueño, con su trabajo (§ 13.9). Depende de 1.
 
-**Tarea 5, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `SettingDef` con `confirm`, `reauth` e `initial` opcional, `setting-changed`, `administration.panels`, `jump` y `count`, la opción de Más con `{ any }`, `admin-jump`, los datos del negocio como ajuste y `business.get()` (§ 13.8). Pruebas: el arranque rechaza un panel o una pantalla con un `need` que no existe; un ajuste sin `initial` lee `undefined`; los largos, las condiciones frente al IVA y el punto de venta de los datos del negocio (06 · R16.2).
+**Tarea 5, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `SettingDef` con `confirm`, `reauth` e `initial` opcional, `setting-changed`, `administration.panels`, `jump` y `count`, la opción de Más con `{ any }`, `admin-jump`, los datos del negocio como ajuste y `business.get()` (§ 13.8). Pruebas: el arranque rechaza un panel o una pantalla con un `need` que no existe; un ajuste sin `initial` lee `undefined`; los largos, las condiciones frente al IVA, el punto de venta y el nombre de fantasía de los datos del negocio (06 · R16.2, E112).
 
 - **Los datos del negocio** son un solo ajuste, `business`, en `settings/administration.ts`, del grupo
   «El negocio», de la versión simplificada, con `settings.change` y sin `initial` (06 · R16.2, E67): un
-  objeto estricto `{ legalName, address, vatCondition, pointOfSale, phone, logo }`. `legalName` y
-  `address`, textos de 1 a 120 letras (sin contar solo espacios); `phone`, de 1 a 30 (`businessTextMax`);
+  objeto estricto `{ legalName, name, address, vatCondition, pointOfSale, phone, logo }`. `legalName` y
+  `address`, textos de 1 a 120 letras (sin contar solo espacios); `name`, el nombre de fantasía, de 0 a
+  120 (`businessNameMax`; sin decirlo, vacío); `phone`, de 1 a 30 (`businessTextMax`);
   `vatCondition`, `registered` (Responsable inscripto), `simplified` (Monotributista) o `exempt` (Exento)
-  (`vatConditions`); `pointOfSale`, un entero de 1 a 99.999; `logo`, el identificador de la imagen
+  (`vatConditions`); `pointOfSale`, un entero de 1 a 99.999; `logo`, la huella (SHA-256) de la imagen
   guardada. En Quién hizo qué y en la pantalla se nombran por la razón social, o «sin cargar»
   (`businessShown`).
-- **El logo** se sube aparte, como PNG o JPG de hasta 1 MB; el servidor lo achica con
-  `platform/images/` al tamaño de la factura, lo guarda y devuelve su identificador, que es lo que guarda
-  el ajuste.
+- **El logo** se sube aparte (`POST /api/administration/business/logo`), como PNG o JPG de hasta 1 MB
+  (más grande, `413 file-too-large`; otro formato o uno que no se abre, `400 logo-unreadable`; con el
+  proceso lleno, `503 logo-busy`); el servidor lo achica con `platform/images/`, en el mismo proceso que
+  las fotos (lo pasa el catálogo al armarse), a una WebP de 600 px de lado más largo y 100 KB como mucho
+  (`settings.ts`), la guarda en la carpeta `logos` del almacén y devuelve su huella, que es lo que guarda
+  el ajuste. El original no se guarda.
+- **En Quién hizo qué,** un `settings.changed` de un ajuste que la persona no ve sale con el antes y el
+  después tapados, con la marca de tapado en el texto (`changeOf`).
 

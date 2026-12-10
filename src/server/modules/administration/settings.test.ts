@@ -19,8 +19,8 @@ describe('los ajustes para todos', () => {
   const save = (key: string, body: object, device = kit.admin) =>
     device.request(`/api/administration/settings/${key}`, body);
 
-  it('administration-E01: cualquiera con sesión ve los ajustes con su valor y la zona', async () => {
-    expect(await read(seller.device)).toEqual({
+  it('administration-E01: los ajustes con su valor y la zona; quien tiene todo, los ve todos', async () => {
+    expect(await read()).toEqual({
       settings: {
         roundingStep: { value: 100_000, version: 0 },
         quickMargins: { value: [300, 200, 100, 50, 25], version: 0 },
@@ -56,12 +56,12 @@ describe('los ajustes para todos', () => {
   });
 
   it('administration-E03: sin el permiso, el servidor rechaza, nada cambia y queda el intento', async () => {
-    const refused = await save('pairingDays', { value: 15, version: 0 }, seller.device);
+    const refused = await save('roundingStep', { value: 50_000, version: 0 }, seller.device);
     expect(refused).toMatchObject({
       status: 403,
       body: { error: 'forbidden', permission: 'settings.change' },
     });
-    expect((await read()).settings.pairingDays).toEqual({ value: 30, version: 0 });
+    expect((await read()).settings.roundingStep).toEqual({ value: 100_000, version: 0 });
     expect(kit.audited('permission.denied').at(-1)).toMatchObject({
       actor: { userId: seller.id },
       data: { permission: 'settings.change' },

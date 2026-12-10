@@ -1,7 +1,10 @@
 // Cómo se lee en Quién hizo qué un cambio de los ajustes para todos (capítulo 06, R2.5).
 import { describe, expect, it } from 'vitest';
+import { settingKeys, settingList } from '../contracts/administration.ts';
 import type { AuditView } from '../contracts/audit-log.ts';
-import { entryOf, type Piece } from './index.ts';
+import { can, type Need } from '../contracts/can.ts';
+import { hidden } from '../visibility/hide.ts';
+import { entryOf, hiddenFor, type Piece } from './index.ts';
 
 const read = (pieces: Piece[]) =>
   pieces
@@ -198,5 +201,45 @@ describe('los lectores y los archivos en Quién hizo qué', () => {
     );
     expect(says('files.deleted')).toBe('Borró el archivo de una lista');
     expect(says('files.restored')).toBe('Deshizo el borrado del archivo de una lista');
+  });
+});
+
+describe('un ajuste en Quién hizo qué, para quien no lo ve (06 · R23.4; diseño de 05, § 14.3)', () => {
+  const marker = 987_654_321;
+  const view = (key: string): AuditView => ({
+    ...{ id: '2026:9', at: '2026-11-07T13:00:00.000Z', type: 'settings.changed', tone: 'plain' },
+    actor: { kind: 'person', id: 'u-ana', name: 'Ana' },
+    targets: [],
+    changes: { value: { before: marker, after: marker + 1 } },
+    data: { key },
+  });
+  const simple = (need: Need) => can({ permissions: ['settings.change'] }, need);
+  const full = (need: Need) =>
+    can({ permissions: ['settings.change', 'administration.full'] }, need);
+  const shows = (key: string, see: (need: Need) => boolean) =>
+    JSON.stringify(hiddenFor(view(key), see)).includes(String(marker));
+
+  it('06 · R23.4: con cada clave real, el valor de un ajuste de «Administración completa» no viaja a quien no lo ve', () => {
+    for (const key of settingKeys) {
+      expect(shows(key, simple), key).toBe(settingList[key].edition === 'simple');
+      expect(shows(key, full), key).toBe(true);
+    }
+  });
+
+  it('el texto del cambio tapado no dice el valor: lleva la marca de tapado', () => {
+    expect(entryOf('settings.changed').says(hiddenFor(view('sessionIdle'), simple))).toEqual([
+      { text: 'Cambió el tiempo sin uso de la sesión: ' },
+      hidden,
+    ]);
+  });
+
+  it('un cambio sin la confirmación reciente que pide su ajuste queda rechazado, como en Usuarios', () => {
+    const rejected = entryOf('administration.rejected');
+    expect(rejected.group).toBe('refused');
+    const event = { ...view('business'), type: 'administration.rejected' };
+    expect(read(rejected.says({ ...event, data: { reason: 'confirm-first' } }))).toBe(
+      'No se pudo cambiar un ajuste: faltaba confirmar con Google o la huella',
+    );
+    expect(read(rejected.says({ ...event, data: {} }))).toBe('No se pudo cambiar un ajuste');
   });
 });

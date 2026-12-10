@@ -6,6 +6,8 @@ import type { SettingDef } from './setting-registry/create-setting-registry.ts';
 
 // El largo máximo de cada texto, en letras (06 · R16.2).
 export const businessTextMax = { legalName: 120, address: 120, phone: 30 } as const;
+// El nombre de fantasía, lo que dice el cartel: opcional; vacío, va la razón social (06 · R16.2).
+export const businessNameMax = 120;
 
 // Las condiciones frente al IVA que puede tener quien factura (06 · R16.2), con su nombre.
 export const vatConditions = {
@@ -35,12 +37,22 @@ export const administrationSettings = [
     change: 'settings.change',
     schema: z.strictObject({
       legalName: text(businessTextMax.legalName),
+      // Sin decirlo, vacío.
+      name: z._default(z.string().check(z.maxLength(businessNameMax)), ''),
       address: text(businessTextMax.address),
       vatCondition: z.enum(Object.keys(vatConditions) as [keyof typeof vatConditions]),
       pointOfSale: z.int().check(z.minimum(1), z.maximum(99_999)),
       phone: text(businessTextMax.phone),
-      // La imagen guardada (el PNG o el JPG que se subió, achicado para la factura).
-      logo: z.uuid(),
+      // La imagen guardada (el PNG o el JPG que se subió, achicado para la factura), por su huella.
+      logo: z.string().check(z.regex(/^[0-9a-f]{64}$/)),
     }),
   },
 ] as const satisfies readonly SettingDef[];
+
+type Stored = z.output<(typeof administrationSettings)[0]['schema']>;
+// Los datos del negocio como los lee quien los usa (los documentos): con el nombre que va, el de
+// fantasía o, si está vacío, la razón social (06 · R16.2, E112). Sin cargar, ninguno (06 · E67). El
+// país no es un dato: Ferrebress es de Argentina.
+export type Business = Stored;
+export const businessOf = (stored: Stored | undefined): Business | undefined =>
+  stored && { ...stored, name: stored.name.trim() || stored.legalName };

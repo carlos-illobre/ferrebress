@@ -70,10 +70,12 @@ const routes: Record<string, Needs> = {
   'POST /api/roles/:id/delete': 'roles.manage',
   'POST /api/users/:id/roles': 'roles.manage',
   'GET /api/audit-log': 'audit-log.view',
-  // Administración (capítulo 06): los ajustes se ven con sesión y se cambian con su permiso (R1.2).
+  // Administración (capítulo 06): los ajustes se ven con sesión (R1.2); cada uno pide lo suyo para
+  // cambiarlo, y lo mira la ruta con la clave (diseño de 06, § 13.3). El logo, lo de los datos del negocio.
   'GET /api/administration': 'session',
   'GET /api/administration/rounding': 'session',
-  'POST /api/administration/settings/:key': 'settings.change',
+  'POST /api/administration/settings/:key': 'session',
+  'POST /api/administration/business/logo': 'settings.change',
   'GET /api/anomalies': 'anomalies.review',
   'POST /api/anomalies/:id/review': 'anomalies.review',
   'POST /api/anomalies/:id/reopen': 'anomalies.review',
@@ -189,9 +191,13 @@ describe('lo que pide cada ruta de /api', () => {
     }
   });
 
-  // La subida de una lista y la de una foto son los únicos caminos que reciben un archivo (diseño de
-  // 08, § 3, y de 07b2a, § 3).
-  const uploads = ['POST /api/price-lists/lists', 'POST /api/catalog/products/:id/photo'];
+  // La subida de una lista, la de una foto y la del logo del negocio son los únicos caminos que reciben
+  // un archivo (diseño de 08, § 3, de 07b2a, § 3, y de 06, § 13.10).
+  const uploads = [
+    'POST /api/price-lists/lists',
+    'POST /api/catalog/products/:id/photo',
+    'POST /api/administration/business/logo',
+  ];
   const as = (route: string) =>
     uploads.includes(route) ? { 'Content-Type': 'application/octet-stream' } : {};
 

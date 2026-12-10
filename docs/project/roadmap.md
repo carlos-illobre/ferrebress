@@ -303,7 +303,7 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   `business` en `settings/administration.ts`, en el grupo «El negocio», sin valor de arranque (06 · E67),
   con los largos, las condiciones frente al IVA y el logo de 06 · R16.2, y sus claves en el glosario. Subir
   y achicar el logo es de E1a.24.
-- [ ] T174 [carlos] Qué son `name` y `countryCode` en `business.get()` (administration.md § 13.8): los datos
+- [x] T174 [carlos] Qué son `name` y `countryCode` en `business.get()` (administration.md § 13.8): los datos
   del negocio de 06 · R16.2 no tienen un nombre aparte de la razón social ni un país. Hace falta antes de
   E1a.24, que arma `business.get()`.
 - [ ] T175 [agente] Que lo que eligió cada persona en Configuración (`modules/device-settings/preferences.ts`)
@@ -320,6 +320,16 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   (audit-log.md, «Si le sacan el permiso»): ahora anota un rechazo que la persona no hizo. Decidir si
   Administración muestra esos roles sin `users.view` (otra ruta, solo nombres de roles) o no los muestra;
   y que Quién hizo qué pida otra ruta de solo sesión (`/api/start`).
+- [ ] T178 [agente] 06 · E101 y E107 con el tope de descuento de verdad, cuando `sales` lo declare: E1a.24
+  los prueba con los ajustes de la versión completa de hoy (el tiempo sin uso), porque el tope todavía no
+  existe; la regla es la misma (lo que no se ve vale igual), pero el escenario nombra el tope.
+- [ ] T179 [agente] El PDF de la factura con el logo en WebP: E1a.24 guarda el logo como lo achica el
+  proceso de las imágenes, una WebP de 600 px. Quien arme el PDF (sales-invoicing.md) mira que su biblioteca
+  lea WebP o lo convierte al armarlo; si no, se agrega a `platform/images/` una salida PNG.
+- [ ] T180 [carlos] Un ajuste de «Administración completa» pedido por quien no la tiene: el paquete pide
+  `403` anotado y también que lo que no se ve dé `404` (administration.md § 13.3 y § 13.10). E1a.24 contesta
+  `404` sin anotarlo, como una clave que no existe, y da `403` anotado a quien lo ve sin «Cambiar los
+  ajustes». Confirmar que así queda, o anotar también el intento.
 
 ## Separar Zócalo (etapa 2c)
 

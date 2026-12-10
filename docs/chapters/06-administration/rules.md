@@ -158,10 +158,13 @@ Van en el grupo de los precios (R1.3).
   | Días del enlace a la factura | A los cuántos días vence el enlace al PDF (10 · R11.4) | De 1 a 365 días | 30 días |
 
 - **R16.2** **Los datos del negocio** que llevan la factura y su PDF se cargan acá, con «Cambiar los
-  ajustes»: la razón social, el domicilio, la condición frente al IVA, el número del punto de venta
-  (un entero de 1 a 99.999), el logo y el teléfono (10 · R10.1, R11.6). No tienen valor de
-  arranque.
+  ajustes»: la razón social, el nombre de fantasía, el domicilio, la condición frente al IVA, el
+  número del punto de venta (un entero de 1 a 99.999), el logo y el teléfono (10 · R10.1, R11.6). No
+  tienen valor de arranque.
   - La razón social y el domicilio, de hasta 120 letras; el teléfono, de hasta 30. Ninguno vacío.
+  - El nombre de fantasía, lo que dice el cartel del negocio («Ferretería El Tornillo»), es opcional,
+    de hasta 120 letras; si está vacío, en su lugar va la razón social.
+  - El país no es un dato que se carga: Ferrebress es de Argentina.
   - La condición frente al IVA se elige entre Responsable inscripto, Monotributista y Exento.
   - El logo es un PNG o un JPG de hasta 1 MB; el sistema lo achica para la factura.
 - **R16.3** **El CUIT del negocio y el certificado de ARCA** los carga y los cambia solo quien tiene
@@ -432,6 +435,9 @@ Van en el grupo de los precios (R1.3).
 - **E103** **Dado** una persona con «Administración completa» y «Conteos», **cuando** abre Administración, **entonces** está el grupo del depósito con los ajustes de los conteos.
 - **E106** **Dado** una persona sin «Administración completa» y el ajuste sin cambiar, **cuando** busca Archivos de listas, **entonces** no está, y un archivo de una lista que nunca se aplicó se borra solo a los 30 días.
 - **E107** **Dado** el tope de descuento cambiado a 15 % y un rol al que se le sacó «Administración completa», **cuando** alguien con ese rol vende con 12 % de descuento, **entonces** vale el 15 %; **y cuando** se le da de nuevo el permiso, **entonces** ve el ajuste en 15 %.
+- **E112** **Dado** los datos del negocio cargados sin nombre de fantasía, **cuando** se lee el nombre
+  del negocio para la factura, **entonces** es la razón social; **y con** «Ferretería El Tornillo»
+  cargado, es ese.
 - **E111** **Dado** una persona con «IA» y sin «Cambiar los ajustes», **cuando** abre la pantalla
   de la IA, **entonces** ve el tope por persona sin poder cambiarlo; por fuera de la pantalla, el
   servidor lo rechaza (R13.4).

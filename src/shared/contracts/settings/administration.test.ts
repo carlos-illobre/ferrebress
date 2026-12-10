@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { settings } from '../../assembly/settings.ts';
-import { businessTextMax, vatConditions } from './administration.ts';
+import { businessNameMax, businessTextMax, vatConditions } from './administration.ts';
 
 const valid = {
   legalName: 'Ferretería Del Barrio SRL',
@@ -8,7 +8,7 @@ const valid = {
   vatCondition: 'registered',
   pointOfSale: 3,
   phone: '11 5555-0100',
-  logo: '0190a000-0000-7000-8000-0000000000a1',
+  logo: 'a'.repeat(64),
 };
 const accepts = (value: unknown) => settings.valueOf('business', value) !== undefined;
 
@@ -33,6 +33,17 @@ describe('los datos del negocio (06 · R16.2)', () => {
     }
   });
 
+  it('06 · R16.2: el nombre de fantasía es opcional, de hasta 120 letras, y puede quedar vacío', () => {
+    expect(businessNameMax).toBe(120);
+    for (const name of ['Ferretería El Tornillo', '', '  ', 'a'.repeat(120)])
+      expect(accepts({ ...valid, name })).toBe(true);
+    expect(accepts({ ...valid, name: 'a'.repeat(121) })).toBe(false);
+  });
+
+  it('06 · R16.2: el país no es un dato que se carga', () => {
+    expect(accepts({ ...valid, countryCode: 'AR' })).toBe(false);
+  });
+
   it('06 · R16.2: la condición frente al IVA es Responsable inscripto, Monotributista o Exento', () => {
     expect(Object.values(vatConditions)).toEqual([
       'Responsable inscripto',
@@ -49,6 +60,7 @@ describe('los datos del negocio (06 · R16.2)', () => {
     for (const pointOfSale of [0, 100_000, 2.5])
       expect(accepts({ ...valid, pointOfSale })).toBe(false);
     expect(accepts({ ...valid, logo: 'logo.png' })).toBe(false);
+    expect(accepts({ ...valid, logo: 'A'.repeat(64) })).toBe(false);
   });
 
   it('no acepta un dato de más ni uno que falta', () => {

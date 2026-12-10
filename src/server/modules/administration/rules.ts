@@ -1,5 +1,6 @@
-// La regla de un cambio de ajuste (06 · R2.2, R3.4): si el valor vale y, en el redondeo, si hace
-// falta confirmar cuántos precios cambian. Sin tecnología: recibe lo que necesita.
+// La regla de un cambio de ajuste (06 · R2.2, R3.4): si el valor vale y, en uno que pide confirmar, si
+// hace falta confirmar cuántos precios cambian; y qué ajustes se le muestran a cada uno (06 · R23).
+// Sin tecnología: recibe lo que necesita.
 import {
   type SettingKey,
   type Settings,
@@ -28,3 +29,11 @@ export function checkChange<K extends SettingKey>(
   if (prices > 0 && confirmed !== prices) return { kind: 'confirm', prices };
   return { kind: 'save', value, prices };
 }
+
+// Solo los que la persona ve (06 · R23.4, R23.6): el resto no viaja, no es solo que la pantalla lo
+// esconda. Sin consultas: los ajustes están en memoria (diseño de 06, § 13.7).
+export const shownTo = <S extends Record<string, unknown>>(
+  states: S,
+  sees: (key: keyof S & string) => boolean,
+): Partial<S> =>
+  Object.fromEntries(Object.entries(states).filter(([key]) => sees(key))) as Partial<S>;

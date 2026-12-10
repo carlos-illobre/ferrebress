@@ -1,5 +1,6 @@
-// Quien recalcula los precios cuando cambia el redondeo, para Administración (06 · R3.4, R3.5, R3.7;
-// diseño de 07, § 4): cuántos precios hay, cuántos cambian con cada paso (una consulta) y unos
+// Quien recalcula los precios cuando cambia el redondeo: llena para Administración el puerto
+// `SettingConfirmations` del redondeo (06 · R3.4, R3.5, R3.7; diseño de 07, § 4; diseño de 06, § 13.3):
+// cuántos precios hay, cuántos cambian con cada paso (una consulta) y unos
 // ejemplos; y el recálculo, en una sola sentencia dentro de la transacción del cambio. Sin «Ver
 // costos», los ejemplos son inventados: con el precio calculado y el margen se sacaría el costo.
 import {
@@ -8,7 +9,7 @@ import {
   roundingSteps,
 } from '@ferrebress/shared/contracts/administration';
 import { type Kysely, sql } from 'kysely';
-import type { PriceRecalculator } from '../administration/index.ts';
+import type { SettingConfirmation } from '../administration/index.ts';
 import { pricingData } from './data/pricing.ts';
 import type { CatalogTables } from './data/products.ts';
 
@@ -40,16 +41,17 @@ async function realExamples(db: Db) {
   return rows.map((row) => ({ name: row.name, calculated: row.raw }));
 }
 
-export function createRecalculator(dbOf: () => Kysely<unknown>): PriceRecalculator {
+export function createRecalculator(dbOf: () => Kysely<unknown>): SettingConfirmation {
   const db = () => dbOf() as Db;
   return {
-    async preview(seesCosts) {
+    async preview(can): Promise<RoundingResponse> {
       const { total, changes } = await counts(db());
       if (total === 0) return { total, changes: {}, examples: [] };
-      const examples = seesCosts ? await realExamples(db()) : inventedExamples;
+      const examples = can('price-lists.costs') ? await realExamples(db()) : inventedExamples;
       return { total, changes, examples };
     },
-    changesWith: (step) => pricingData(db()).changesWith(step),
-    apply: (step, trx) => pricingData(trx as Db).applyStep(step),
+    // El paso ya está validado por Administración: es uno de la lista.
+    changesWith: (step) => pricingData(db()).changesWith(step as number),
+    apply: (step, trx) => pricingData(trx as Db).applyStep(step as number),
   };
 }

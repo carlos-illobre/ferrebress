@@ -4,7 +4,7 @@ import { generateKeyPairSync, randomUUID, sign } from 'node:crypto';
 import { deviceProofHeaderName, deviceProofMessage } from '@ferrebress/shared/contracts/sign-in';
 import type { Kysely } from 'kysely';
 import { createServer } from '../../app.ts';
-import type { PriceRecalculator } from '../../modules/administration/index.ts';
+import type { SettingConfirmations } from '../../modules/administration/index.ts';
 import type { PriceListsOptions } from '../../modules/price-lists/index.ts';
 import { addFirstAdministrator } from '../../modules/users/first.ts';
 import { type RolesTables, rolesData } from '../../modules/users/roles/data.ts';
@@ -19,7 +19,7 @@ export const chromeWindows =
 
 export type SignInServerOptions = {
   wait?: (ms: number) => Promise<void>;
-  recalculator?: PriceRecalculator;
+  confirmations?: SettingConfirmations;
   // Las listas de precios: dónde se guardan los archivos (el proceso lector los lee del disco), dónde
   // están los lectores de un programador y los procesos lectores.
   filesPath?: string;

@@ -12,7 +12,7 @@ import type { AfterCommit } from '../../platform/events.ts';
 import { checkImages, createImages, type Shrinker } from '../../platform/images/images.ts';
 import { createRemoteImages } from '../../platform/images/remote.ts';
 import type { Platform, ServerModule } from '../../platform/modules.ts';
-import type { PriceRecalculator } from '../administration/index.ts';
+import type { SettingConfirmation } from '../administration/index.ts';
 import { pagesData } from './data/pages.ts';
 import { pricingData } from './data/pricing.ts';
 import {
@@ -108,6 +108,7 @@ export function createCatalogModule(options: CatalogOptions) {
   let db: Kysely<CatalogTables>;
   const refresh = refresher(index, () => pagesData(db));
   const writes = createWrites({ refresh });
+  let photos: Photos;
   const module: ServerModule = {
     name: 'catalog',
     schema: {
@@ -125,7 +126,7 @@ export function createCatalogModule(options: CatalogOptions) {
       db = dbOf(platform.db);
       await pricingData(db).start(options.settings().roundingStep);
       index.replace(await pagesData(db).docs(), []);
-      const photos = await startPhotos(platform, options.checkImages);
+      photos = await startPhotos(platform, options.checkImages);
       registerRoutes({ platform, db, index, changed: writes.queue, photos, ...options });
     },
   };
@@ -133,6 +134,8 @@ export function createCatalogModule(options: CatalogOptions) {
     ...writes,
     read: (on, ids) => catalogData(dbOf(on)).read(ids),
   };
-  const recalculator: PriceRecalculator = createRecalculator(() => db as Kysely<unknown>);
-  return { module, catalog, recalculator };
+  const recalculator: SettingConfirmation = createRecalculator(() => db as Kysely<unknown>);
+  // El proceso que achica las fotos achica también el logo del negocio: uno solo para el servidor.
+  const images = () => photos.images();
+  return { module, catalog, recalculator, images };
 }
