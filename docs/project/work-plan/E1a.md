@@ -572,8 +572,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   permiso a un rol de la persona, sin recargar); `keys.test.ts` reemplaza a `keymap.test.ts` (como mucho 8
   letras con Alt por pantalla, y cada tecla de arranque ya escrita como la deja `normalizeCombo`, porque
   `resolveKeymap` compara las teclas tal como llegan); con la puerta cerrada la capa no se baja; `pnpm check`.
-- **Ojo:** toca el `shortcuts/` de cada módulo de la aplicación (unos 10 archivos chicos): no cambia
-  ninguna tecla, solo dónde está. La puerta se vuelve a mirar con la huella `p`. En la entrada no hay
+- **Ojo:** toca el `shortcuts/` de cada módulo de la aplicación (unos 10 archivos chicos). Mueve solo las
+  teclas que no cumplen Zócalo 13 · R3.1 y R3.5 (Alt O y Alt E son de toda la aplicación), a las de la
+  maqueta elegida (`design-notes.md`); las demás no cambian, solo dónde están. La puerta se vuelve a mirar con la huella `p`. En la entrada no hay
   atajos.
 
 ### E1a.18 · El servidor de los atajos elegidos

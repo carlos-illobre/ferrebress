@@ -139,7 +139,7 @@ consulta la base.
   existen y no hay letras a la vista.
 - **En la entrada no hay atajos** (R1.5, E49): sin persona, la puerta está cerrada.
 - **Cómo se engancha sin tocar `main.ts`:** el `index.ts` de cada capa es chico y solo mira la puerta
-  (`keyboardGate`, que sigue a la persona de la sesión) con `whileOpen` de `platform/gated.ts`; recién con
+  (`keyboardGate`, que sigue a la persona de la sesión) con `whileOpen` de `platform/layers/gated.ts`; recién con
   la puerta abierta baja su `layer.ts` (el motor, los atajos y las teclas) con un `import()` y lo prende,
   y lo apaga al cerrarse. `main.ts` sigue prendiendo las capas con su glob, como cualquier capa.
 

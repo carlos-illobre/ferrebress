@@ -13,7 +13,7 @@ import { catalogTexts as texts } from '../texts.ts';
 const startMb = initialSettings().photoMaxMb;
 
 // Un botón que abre la elección de una foto: con `camera`, la cámara del teléfono (R8.3); con `keyed`,
-// el primero, al que lleva Alt + O.
+// el primero, al que lleva Alt + H.
 export type PhotoPick = { label: string; camera: boolean; keyed: boolean };
 
 // Lo que se ofrece: en el celular, la cámara («Sacar otra foto» con una puesta) y la galería; en la

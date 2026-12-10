@@ -1,6 +1,6 @@
 // El código para vincular, en la computadora (R1.3): el QR de /pair#<código>, que se renueva cada 60
 // segundos y sirve una vez. Escucha el tema `device-link.code` solo mientras está en pantalla; cuando
-// el celular lo lee, el servidor avisa por ahí con el vínculo nuevo. Alt O vuelve al detalle.
+// el celular lo lee, el servidor avisa por ahí con el vínculo nuevo. Alt V vuelve al detalle.
 import type { PairingView } from '@ferrebress/shared/contracts/pairing';
 import { detailTexts, usePairCode } from '../../../../modules/device-link/model.ts';
 import { useShortcutHints } from '../../../../platform/view/shortcut-hints.ts';

@@ -11,7 +11,7 @@
 
 1. En Más, abrí «Configuración». Tocá la llave de «Animaciones», o Alt D. Apagadas, las ventanas y los avisos aparecen de golpe, sin moverse; la espera sigue girando.
    Captura: desktop-settings · animations · Animaciones
-2. Arriba, «Así la tenés» resume lo que elegiste. Para dejar todo como al principio, tocá «Volver a como viene», o Alt O.
+2. Arriba, «Así la tenés» resume lo que elegiste. Para dejar todo como al principio, tocá «Volver a como viene», o Alt V.
    Captura: desktop-settings-changed · reset · Volver a como viene
 
 > Si la computadora ya pide no animar (en sus ajustes de accesibilidad), manda ella: Ferrebress no se mueve aunque la llave esté prendida.

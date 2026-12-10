@@ -9,7 +9,6 @@ import {
   texts,
   useEntranceModelContext,
 } from '../../../../../modules/sign-in/model.ts';
-import { useShortcutHints } from '../../../../../platform/view/shortcut-hints.ts';
 import { Icon } from '../../../ui/icon/Icon.tsx';
 import { GoogleG } from './GoogleG.tsx';
 import './google-slot.css';
@@ -18,7 +17,6 @@ const t = texts.googleSlot;
 
 // Lo que se ve en el lugar mientras no está el botón: el hilo, «Reintentar» o que falta internet.
 function Waiting({ phase, again }: { phase: GooglePhase; again: () => void }) {
-  const keys = useShortcutHints('sign-in');
   return (
     <>
       <div class="g-thread" aria-hidden="true">
@@ -37,7 +35,6 @@ function Waiting({ phase, again }: { phase: GooglePhase; again: () => void }) {
             <Icon name="refresh-cw" size="small" />
             <span>{t.failed}</span>
             <b>{t.retry}</b>
-            {keys.retryGoogle && <kbd>{keys.retryGoogle}</kbd>}
           </span>
           <span class="g-track" />
         </button>

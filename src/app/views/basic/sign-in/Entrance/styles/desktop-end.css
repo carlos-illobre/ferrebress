@@ -37,15 +37,6 @@
       font-size: 13px;
       font-weight: 700;
     }
-    .manual kbd {
-      background: rgb(255 255 255 / 0.18);
-      border-color: rgb(255 255 255 / 0.4);
-      color: var(--on-dark);
-    }
-    /* Con Alt, la tecla ocupa el lugar de «Pronto». */
-    .show-keys .manual-soon {
-      display: none;
-    }
     .or {
       display: flex;
       align-items: center;

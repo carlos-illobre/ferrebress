@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { online } from '../../platform/server/api.ts';
 import { platformSettings } from '../../platform/settings.ts';
+import { shortcutHints } from '../../platform/view/shortcut-hints.ts';
 import { fakeServer } from '../../testing/fake-server.ts';
 import { later } from '../../testing/later.ts';
 import { Entrance } from '../../views/basic/sign-in/index.ts';
@@ -28,6 +29,7 @@ describe('el lugar del botón de Google mientras carga («El hilo»)', () => {
     vi.useRealTimers();
     vi.restoreAllMocks();
     online.set(true);
+    shortcutHints.set({});
   });
 
   it('sign-in R2.1, 00 · R7: nada antes de 300 ms, después el hilo, pasado 1 s qué hace, y el botón sin saltos', async () => {
@@ -53,6 +55,15 @@ describe('el lugar del botón de Google mientras carga («El hilo»)', () => {
     expect(arrivedLate(place)).toBe(false);
     await later(signInSettings.google.failAfterMs);
     expect(place.dataset.phase).toBe('ready');
+  });
+
+  it('Zócalo 13 · R1.5, E49: en la entrada no hay atajos; aunque lleguen teclas de «sign-in», «Reintentar» y «Ver el manual» no las muestran', async () => {
+    shortcutHints.set({ 'sign-in': { retryGoogle: 'R', manual: 'M' } });
+    googleFrame();
+    open();
+    await later(signInSettings.google.failAfterMs);
+    expect(screen.getByRole('button', { name: /Reintentar$/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Ver el manual' })).toBeTruthy();
   });
 
   it('a los 8 s sin el botón, «Google no responde · Reintentar», que carga Google de nuevo', async () => {

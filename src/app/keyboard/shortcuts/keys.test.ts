@@ -22,6 +22,10 @@ const neverTogether = [
   ['users.remove', 'users.deactivate'],
 ];
 
+// Teclas de función de antes de la 1.5: la ficha del producto de la 1.5 (E1b.17) lleva su acción a
+// «Otras cosas» (07 · pantalla 2) y la saca de acá.
+const functionKeysBefore = ['catalog-products.how'];
+
 describe('los atajos de arranque de cada módulo', () => {
   it('cada tecla es de un comando que existe, y cada comando declarado tiene tecla', () => {
     const appCommands = Object.keys(appKeys).filter((key) => !navigationCommands.includes(key));
@@ -55,6 +59,14 @@ describe('los atajos de arranque de cada módulo', () => {
       letters.set(screen, (letters.get(screen) ?? new Set()).add(combo.replace(/\d$/, '#')));
     }
     expect([...letters].filter(([, used]) => used.size > 8).map(([screen]) => screen)).toEqual([]);
+  });
+
+  it('R3.1: sin teclas de función', () => {
+    expect(
+      screenKeys
+        .filter(([, combo]) => /^F\d+$/.test(combo.split('+').at(-1) ?? ''))
+        .map(([command]) => command),
+    ).toEqual(functionKeysBefore);
   });
 
   it('R3.1, R3.5: ninguna pantalla usa una tecla de toda la aplicación para otra cosa', () => {

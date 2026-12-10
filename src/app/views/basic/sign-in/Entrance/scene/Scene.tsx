@@ -9,7 +9,6 @@ import {
   useEntranceModelContext,
 } from '../../../../../modules/sign-in/model.ts';
 import { isPhone } from '../../../../../platform/view/device.ts';
-import { useShortcutHints } from '../../../../../platform/view/shortcut-hints.ts';
 import logoDark from '../../../styles/brand/logo-on-dark-large.webp';
 import logoLight from '../../../styles/brand/logo-on-light-large.webp';
 import type { IconName } from '../../../ui/icon/Icon.tsx';
@@ -75,14 +74,12 @@ export function Brand({ phone }: { phone: boolean }) {
 function ManualButton() {
   const { state, openManual } = useEntranceModelContext();
   const { online } = state;
-  const keys = useShortcutHints('sign-in');
   if (isPhone()) return null;
   return (
     <button type="button" class="manual" data-mark="" disabled={!online} onClick={openManual}>
       <Icon name="book-open" />
       {texts.manual}
       {!online && <span class="manual-soon">{texts.offline}</span>}
-      {keys.manual && <kbd>{keys.manual}</kbd>}
     </button>
   );
 }

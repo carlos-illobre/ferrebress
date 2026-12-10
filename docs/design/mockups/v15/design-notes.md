@@ -98,8 +98,9 @@ sin sumar variables.
     la pantalla y del «…»: de 44 px en la cabecera grande y de 36 px en la chica que aparece al
     desplazarse y en la de las fichas que entran desde la derecha (`FB.page`: la ficha de un
     producto, la de stock y las demás). Lo pone el kit; ninguna pantalla lo agrega.
-  - **En la entrada,** en un rincón, de 40 o 44 px, con Alt O en la computadora (ahí no choca con
-    nada).
+  - **En la entrada,** en un rincón, de 40 o 44 px. Se toca con el mouse o se alcanza con Tab: la
+    entrada no tiene atajos, tampoco Alt O (Zócalo 13 · R1.5, E49), aunque esta maqueta lo responda
+    (`desktop/sign-in/sign-in.js`); el código sigue a la regla.
   - En los muestrarios del kit (`common/index.html`, `common/phone.html`), al lado del título.
 - **Al tocarlo,** pasa al otro modo y lo recuerda en `localStorage` «v15-theme» (`light` o
   `dark`), envuelto en `try/catch`: sin almacenamiento, vale mientras la página esté abierta. Es

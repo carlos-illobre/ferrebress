@@ -543,7 +543,10 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
   (E02, E04, E09, E17, E23, E32, E33) y los de la foto y el código siguen en verde con los conductores
   nuevos; las capturas en claro y en oscuro, en la computadora y el celular (`catalog.spec.ts`,
   `catalog-photo.spec.ts`, `photo-request.spec.ts`); las metas de Catálogo «La ficha» (1 consulta, 2
-  con «Ver costos», < 2 KB) y «Un cambio de margen» (< 100 ms); `pnpm check`.
+  con «Ver costos», < 2 KB) y «Un cambio de margen» (< 100 ms); la unidad, el IVA, el código de barras,
+  la foto y «Así se calcula» dejan su tecla de arranque (Alt U, Alt I, Alt K, Alt H y F1, en
+  `catalog/shortcuts/keys.ts`) y van a «Otras cosas» de la ficha, cada una con su letra sola (07 ·
+  pantalla 2; Zócalo 13 · R3.1), y `keys.test.ts` deja de exceptuar F1 (`functionKeysBefore`); `pnpm check`.
 - **Ojo:** el costo y el margen son sensibles y van por `ui/amount/`; lo privado de la captura de «Algo
   salió mal» se tapa (00 · R9.4). La foto se pide cuando la ficha se queda quieta 150 ms (con ↓
   apretada no se piden fotos una tras otra).

@@ -1,5 +1,5 @@
 // Las otras maneras de poner la foto y de verla (07 · R8.3, R8.6, R8.8, R8.11): pegarla con Ctrl + V,
-// arrastrarla a la ficha, Alt + O, la foto a pantalla completa con Esc, y una subida que sigue en su
+// arrastrarla a la ficha, Alt + H, la foto a pantalla completa con Esc, y una subida que sigue en su
 // producto aunque se elija otro.
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -87,10 +87,10 @@ describe('pegar, arrastrar, el teclado y verla entera', () => {
   });
 
   // Enter sobre la foto es apretar su botón: lo cubre tocarla.
-  it('catalog-E70: Alt + F lleva al botón de la foto; tocar la foto la abre entera y Esc la cierra', async () => {
+  it('catalog-E70: Alt + H lleva al botón de la foto; tocar la foto la abre entera y Esc la cierra', async () => {
     openPhoto(photo('a', 'b'), { [imagePath('a')]: image });
     await ready();
-    fireEvent.keyDown(search(), { key: 'f', code: 'KeyF', altKey: true });
+    fireEvent.keyDown(search(), { key: 'h', code: 'KeyH', altKey: true });
     expect(document.activeElement).toBe(sheetButton(/Elegir un archivo/));
     act(() => sheetButton('Ver la foto de Martillo carpintero entera').click());
     expect(enlarged()).toBeTruthy();

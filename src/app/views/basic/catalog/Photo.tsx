@@ -1,6 +1,6 @@
 // La foto en la ficha (07 · R8.2 a R8.8, R8.11; pantalla 2): la foto, que se toca para verla entera, o
 // «Sin foto»; con «Cambiar los datos de un producto», en el celular la cámara y la galería, en la
-// computadora elegir un archivo (Alt + O lleva ahí), y «Quitar la foto»; el avance mientras sube y lo
+// computadora elegir un archivo (Alt + H lleva ahí), y «Quitar la foto»; el avance mientras sube y lo
 // que no se guardó. La foto deja su lugar con su tamaño, así la ficha no salta al llegar.
 import { useEffect, useRef } from 'preact/hooks';
 import {
@@ -30,10 +30,10 @@ function Image(props: { photo: Shown; url: string | undefined; alt: string; look
   );
 }
 
-// Un botón que abre la elección de una foto; Alt + O lleva al de elegir.
+// Un botón que abre la elección de una foto; Alt + H lleva al de elegir.
 function Pick({ view, pick }: { view: View; pick: PhotoPick }) {
   const keys = useShortcutHints('catalog-products');
-  // vista: el botón al que lleva Alt + O
+  // vista: el botón al que lleva Alt + H
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (pick.keyed && view.place.n > 0 && view.place.to === 'photo') button.current?.focus();

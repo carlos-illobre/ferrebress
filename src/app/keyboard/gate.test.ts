@@ -1,8 +1,11 @@
+import { permissionsHash as hashOf } from '@ferrebress/shared/contracts/can';
 import type { Person } from '@ferrebress/shared/contracts/sign-in';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { keyboardOn } from '../modules/keyboard-shortcuts/index.ts';
-import { person } from '../modules/sign-in/index.ts';
+import { person, watchPermissions } from '../modules/sign-in/index.ts';
 import { mode } from '../platform/appearance/theme.ts';
+import { permissionsHash, readServerHeader } from '../platform/server/api.ts';
+import { fakeServer } from '../testing/fake-server.ts';
 import { keysShown, markedId } from '../testing/keyboard/marks.ts';
 import { start as startNavigation } from './navigation/index.ts';
 import { start as startShortcuts } from './shortcuts/index.ts';
@@ -60,6 +63,8 @@ describe('la puerta del teclado', () => {
     for (const stop of stops) stop();
     stops = [];
     person.set(undefined);
+    permissionsHash.set(undefined);
+    vi.unstubAllGlobals();
     document.body.className = '';
   });
   const start = () => {
@@ -124,6 +129,19 @@ describe('la puerta del teclado', () => {
     person.set(withKeyboard);
     await vi.waitFor(async () => expect(await keyboardWorks()).toBe(true));
     expect(loaded).toEqual(['navigation', 'shortcuts']);
+  });
+
+  it('E47: le dan el permiso a un rol de la persona; con el próximo pedido, que trae la huella `p` nueva, el teclado se prende sin recargar', async () => {
+    person.set(withoutKeyboard);
+    start();
+    fakeServer({ '/api/start': { body: { person: withKeyboard } } });
+    stops.push(watchPermissions());
+    expect(await keyboardWorks()).toBe(false);
+    const p = hashOf(withKeyboard.permissions);
+    await readServerHeader(
+      new Response('{}', { headers: { 'X-Ferrebress': `v=app-test; e=testing; p=${p}` } }),
+    );
+    await vi.waitFor(async () => expect(await keyboardWorks()).toBe(true));
   });
 
   it('E47: las demás personas siguen sin él', async () => {

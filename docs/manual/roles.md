@@ -22,7 +22,7 @@
 - Dispositivo: computadora
 - Ícono: list-checks
 
-1. En la pestaña «Roles», tocá «Nuevo rol». También con Alt O.
+1. En la pestaña «Roles», tocá «Nuevo rol». También con Alt N.
    Captura: desktop-roles · new · Nuevo rol
 2. Escribí su nombre y, si querés, para quién es.
    Captura: desktop-role-new · name · Nombre del rol
