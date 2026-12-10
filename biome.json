@@ -8,6 +8,7 @@
       "*.json",
       "*.ts",
       "!**/dist",
+      "!.claude",
       "!**/coverage",
       "!**/*.svg",
       "!**/*.generated.ts"
