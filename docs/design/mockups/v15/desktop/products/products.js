@@ -204,7 +204,7 @@
     if (u && u.manual && ch && ch.e !== u.e && ch.c.value < u.c.value) {
       var less = Math.round((1 - ch.c.value / u.c.value) * 100);
       tip = '<div class="notice urgent">' + FB.icon("trending-down", "icon") + '<div class="grow">' + FB.esc(CAT.SUP[ch.e.sid].name) + " lo tiene a <b>" + CAT.money2(ch.c.value) + "</b>, un " + less + " % menos." +
-        (canM ? '<div class="actions"><button class="btn sm" data-act="use-sup" data-sid="' + ch.e.sid + '" data-key="P">Pasar a ' + FB.esc(CAT.SUP[ch.e.sid].name) + '</button><button class="btn sm btn-plain" data-act="cheapest" data-key="L">Volver al más barato</button></div>' : "") + "</div></div>";
+        (canM ? '<div class="actions"><button class="btn sm" data-act="cheapest" data-key="L">Volver al más barato</button></div>' : "") + "</div></div>";
     } else if (u && u.manual && canM) tip = '<div class="t-detail">Lo eligió alguien a mano. <button class="link" data-act="cheapest" data-key="L">Volver al más barato</button></div>';
     return '<div class="sup-rows">' + rows + "</div>" + tip;
   }

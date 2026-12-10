@@ -404,7 +404,7 @@
       onUndo: function () { p.stock = was; paintFicha(); }
     });
   }
-  /* El proveedor elegido a mano (07 · R10.4): si hay uno más barato que cuenta, «Pasar a <proveedor>»; y siempre
+  /* El proveedor elegido a mano (07 · R10.4): si hay uno más barato que cuenta, lo avisa; y siempre
      «Volver al más barato», que saca la elección a mano. Pide «Cambiar márgenes»; se guarda al tocarlo, con «Deshacer». */
   function cheapestIdx(p) { var b = -1; p.s.forEach(function (x, i) { if (x.cost != null && (b < 0 || x.cost < p.s[b].cost)) b = i; }); return b; }
   function useSup(p, i, text) {
@@ -419,7 +419,7 @@
     if (ch > 0 && p.s[ch].cost < p.s[0].cost) {
       var name = D.SUPPLIERS[p.s[ch].sid].name, less = Math.round((1 - p.s[ch].cost / p.s[0].cost) * 100);
       return '<div class="notice urgent" style="margin-top:10px">' + FB.icon("trending-down", "icon") + '<div class="grow">' + name + " lo tiene a <b>" + D.cents(p.s[ch].cost) + "</b>, un " + less + " % menos." +
-        (can ? '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-soft sm" data-tip-act="pass" data-i="' + ch + '">Pasar a ' + name + '</button><button class="btn btn-plain sm" data-tip-act="cheapest">Volver al más barato</button></div>' : "") + "</div></div>";
+        (can ? '<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-soft sm" data-tip-act="cheapest">Volver al más barato</button></div>' : "") + "</div></div>";
     }
     return can ? '<div class="t-detail" style="margin-top:8px">Elegido a mano. <button class="link" data-tip-act="cheapest">Volver al más barato</button></div>' : "";
   }

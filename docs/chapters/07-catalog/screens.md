@@ -308,7 +308,7 @@ recorrido, en Vender, 10).
 - Con «Ver costos», en lugar del proveedor único, **la lista de proveedores** (R10.1): cada uno con
   su código, su costo con su cuenta, la fecha de su lista («Lista de hace N días» si es viejo,
   R10.3) y su oferta si la tiene; cuál está en uso y si fue «Elegido a mano»; y, si hay uno más
-  barato que el elegido, el aviso con «Pasar a <proveedor>» (R10.4).
+  barato que el elegido, el aviso con «Volver al más barato» (R10.4).
 - Con «Ver costos», en «Así se calcula»: de qué proveedor sale el costo (R10.6) y, si está en
   dólares, el costo en dólares y la cotización (R9.9).
 - En un combo: sus componentes con sus cantidades, su descuento y su precio (R9.6). En un servicio:

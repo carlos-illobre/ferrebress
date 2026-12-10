@@ -386,7 +386,7 @@ las de `products` (computadora), `sale` y `accountant` (los dos), rehechas en su
 **07 · Catálogo**
 - **`products`, celular: el proveedor elegido a mano (07 · R10.4).** Antes solo estaba «Ponerlo en uso».
   Ahora, si hay uno más barato que cuenta, el aviso «Distribuidora Norte lo tiene a $ 3.362,00, un 21 %
-  menos» con «Pasar a Distribuidora Norte» y «Volver al más barato»; sin uno más barato, «Elegido a mano ·
+  menos» con «Volver al más barato» (un solo botón: el que avisa es el más barato, Carlos); sin uno más barato, «Elegido a mano ·
   Volver al más barato». Con «Cambiar márgenes», con «Deshacer». El «…» de cada proveedor está también
   para quien solo tiene «Cambiar márgenes». Captura: `phone-products-cheaper-supplier`.
 - **`products`, celular: «Su proveedor se dio de baja»**, como en la computadora (antes, todos decían «desde
@@ -461,6 +461,10 @@ las de `products` (computadora), `sale` y `accountant` (los dos), rehechas en su
   `desktop/sectors/sectors.js`), en los dos dispositivos.
 - **«Buscar con una foto» va también en la computadora**, con la foto del celular vinculado. Hecho.
 - **Las ayudas que nombran teclas**, solo con «Atajos de teclado». Hecho.
+- **El aviso del proveedor elegido a mano lleva un solo botón, «Volver al más barato»**: el que avisa
+  es el más barato, así que «Pasar a…» hacía lo mismo (07 · R10.4). Hecho en los dos dispositivos.
+- **La cámara de «Buscar con una foto» en la computadora no tiene letra fija**: las 8 de Productos ya
+  están usadas; se llega con Tab y cada persona le puede poner una en Configuración → Atajos de teclado.
 
 ## Lo que queda para Carlos
 

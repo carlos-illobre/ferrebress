@@ -293,8 +293,8 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   viejo con «Lista de hace N días».
 - **R10.4** **Si alguien elige otro proveedor a mano, se respeta,** aunque no sea el más barato. La
   ficha dice «Elegido a mano» y, si hay uno más barato que cuenta, lo avisa: «Bulonera Centro lo
-  tiene a $ 1.420,00, un 8 % menos», con «Pasar a Bulonera Centro». «Volver al más barato» saca la
-  elección a mano. Elegir el proveedor, pasarse o volver al más barato pide «Cambiar márgenes»
+  tiene a $ 1.420,00, un 8 % menos», con «Volver al más barato», que saca la elección a mano (el que
+  avisa es el más barato: un solo botón). Elegir el proveedor o volver al más barato pide «Cambiar márgenes»
   (R4.3), porque cambia el precio; se guarda al hacerlo, con «Deshacer» (R1.4).
 - **R10.5** **El proveedor en uso se vuelve a elegir solo** cada vez que cambia algo que lo decide:
   una lista aplicada, una oferta que empieza o termina, la cotización, o un costo que pasa a ser
@@ -742,7 +742,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   su ficha, **entonces** el proveedor en uso es el más barato de los dos.
 - **E86** **Dado** E83, **cuando** quien tiene «Cambiar márgenes» elige a mano Aceros Litoral, **entonces** el
   costo pasa a $ 1.540, la ficha dice «Elegido a mano» y avisa que Bulonera Centro lo tiene más
-  barato, con «Pasar a Bulonera Centro»; y aparece «Deshacer».
+  barato, con «Volver al más barato»; y aparece «Deshacer».
 - **E87** **Dado** E86, **cuando** una lista nueva de Bulonera Centro lo baja todavía más,
   **entonces** el proveedor en uso sigue siendo Aceros Litoral.
 - **E88** **Dado** E86, **cuando** una lista completa de Aceros Litoral deja de traer el producto,
