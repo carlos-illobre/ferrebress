@@ -240,6 +240,20 @@ R1.14) y la medida de la tira (sale del ancho de cada dispositivo, 03 · R6.2).
 - Sin el campo en la respuesta, el número queda como estaba; un campo vacío o `0` lo saca. Llegan con
   los pedidos que ya se hacen (R4.3): ningún temporizador.
 
+**Lo que el código precisó** (E1a.15):
+
+- **Dónde vive:** en `src/app/modules/frame/registry/counts.ts`. `provideMenu` escucha con `onField` los
+  campos que declara el menú registrado (y deja de escuchar los del anterior); `countsFor(menu, valores)`
+  arma los números sobre el menú de `menuFor`, y `useMenuCounts(menu)` es lo que lee la vista: `{ tabs,
+  groups, more }`, por `id` de pestaña y de parte u opción de Más, sin las que no tienen nada. El
+  `counts.ts` de hoy (`setMenuCount`) queda para la vista `basic` hasta que se borre con ella.
+- **«Sin el campo»** es una respuesta sin la cabecera (sin conexión, un error): ahí no se lee nada y el
+  número queda como estaba. Con la cabecera y sin el campo, el servidor no tenía nada que contar (lo
+  omite en 0, `header-fields.ts`): el número se saca. Un valor que no es un entero también lo saca.
+- **`toPart` en Más:** una opción de Más es una entrada de Más, que hace de parte. La opción muestra lo de
+  todas sus pestañas visibles; Más suma solo las pestañas con `toPart` (Mejoras y errores lleva
+  `toPart: false`: su número está en su opción y no en Más, E59).
+
 ### 7.4. El ojo (Zócalo 00 · R1.13 a R1.16; 00 · R1.13)
 
 - **El estado** vive en `modules/frame/eye.ts`: `hidden` de la persona que entró, leído de `eye` (§ 2) al

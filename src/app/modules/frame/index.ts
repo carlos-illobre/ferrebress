@@ -12,6 +12,7 @@ export {
 } from './notices/update/update.ts';
 export { groupIcons, permissionIcons } from './permission-icons.ts';
 export { checkMenu } from './registry/check.ts';
+export { countsFor, type MenuCounts, useMenuCounts } from './registry/counts.ts';
 export { type Fitted, fitTabs } from './registry/fit-tabs.ts';
 export { type PhonePart, phoneParts, type StripTab } from './registry/phone.ts';
 export {

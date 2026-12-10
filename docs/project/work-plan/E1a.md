@@ -39,7 +39,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.12 | El ojo y la pieza del importe | 2 | E1a.01, E1a.04 | Hecho | medio |
 | E1a.13 | El código usa el catálogo; se borra la lista única | 3 | E1a.07 | En curso | medio |
 | E1a.14 | El registro de los ajustes | 3 | E1a.07 | En curso | medio |
-| E1a.15 | Los números del menú, desde el registro | 3 | E1a.11 | En curso | medio |
+| E1a.15 | Los números del menú, desde el registro | 3 | E1a.11 | Hecho | medio |
 | E1a.16 | Los lugares con nombre | 3 | E1a.11 | En curso | medio |
 | E1a.17 | La puerta del teclado y los atajos de arranque de cada módulo | 3 | E1a.05, E1a.07, E1a.11 | En curso | medio |
 | E1a.18 | El servidor de los atajos elegidos | 3 | E1a.01, E1a.07 | En curso | medio |
