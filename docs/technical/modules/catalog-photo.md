@@ -406,3 +406,12 @@ justifican a Carlos antes de escribirlas.
 5. **Con menos de 2 GB libres no se aceptan fotos,** y quien hace caer el proceso 3 veces en 10
    minutos espera 10 minutos.
 6. **Los números de arriba cuentan como hoy,** todo el catálogo o la marca, sin los filtros (R8.7).
+
+## 14. Lo que cambia con la 1.5 y la etapa c
+
+- **Las vistas pasan a la 1.5** ([ADR-026](../adr/ADR-026-view-v15.md)): `Photo.tsx` a
+  `views/v15/catalog/`, con el kit; los modelos no cambian.
+- **Buscar con una foto** (07 · R15, [catalog-c.md](catalog-c.md), § 4) usa el proceso de las imágenes de
+  § 4 con un trabajo más: `search-copy`, una sola salida WebP de 1.024 píxeles sin datos del archivo, que
+  se devuelve en memoria y no se guarda en el almacén. Mismos topes y misma cola.
+- **Unir:** la foto del que se descarta se borra con su producto (07 · R12.2), como al borrar una foto.

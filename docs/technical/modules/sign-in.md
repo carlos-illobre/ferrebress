@@ -816,3 +816,69 @@ En orden; cada una empieza por sus pruebas. `[P]` se puede hacer en paralelo con
 - **DuckDNS:** crear `ferrebress-pruebas` apuntando a la IP pública de la VM.
 - **ntfy:** nada; el agente crea el canal con un nombre al azar y lo guarda como secreto de GitHub
   y en la máquina.
+
+## 18. La 1.5 y los permisos de rol
+
+Lo que suma el diseño técnico de toda la aplicación: la entrada en la vista 1.5 sin nombrar a la
+ferretería desde lo genérico (ADR-026, ADR-028) y entrar sin conexión con el permiso «Trabajar sin
+conexión» (Zócalo 01 · R8.2; 02 · R9.2). Lo de las secciones 1 a 17 sigue; donde esta sección dice otra
+cosa, manda esta.
+
+### 18.1. Qué resuelve
+
+| Reglas | Escenarios | Dónde |
+|---|---|---|
+| 01 · R7.1; Zócalo 01 · R7.1, R7.2 | 01 · E38 | § 18.2 |
+| Zócalo 01 · R8.2 | Zócalo 01 · E50, E51 | § 18.3 |
+| Zócalo 01 · R8.3; Zócalo 13 · R1.5 | Zócalo 13 · E49 | keyboard-shortcuts.md § 7.1 |
+
+### 18.2. La entrada en la 1.5
+
+- **El módulo `sign-in` es genérico y no nombra a la ferretería.** Lo que vende la aplicación (la
+  promesa, las tres funcionalidades, las tres características técnicas con su «?», la foto del local, el
+  subtítulo del celular y la muestra) lo registra la ferretería en `src/app/assembly/landing.ts`
+  ([assembly.md](assembly.md)) con la forma `{ promise, features, technical, scene, phoneSubtitle,
+  showcase }`. `showcase` es un componente de la vista que arma la ferretería con las piezas del kit:
+  Vender en un celular con una venta armada de muestra, los medios de pago, el total y «Cobrar» (01 ·
+  E38). La muestra no pide nada al servidor ni lee el negocio: sus datos son fijos, de la ferretería.
+- **El modelo de la entrada no cambia** (el dispositivo elige qué se ofrece, «Entrando», el QR, Google,
+  la huella). **La vista** pasa a `views/v15/sign-in/`, con la maqueta `docs/design/mockups/v15/desktop|phone/sign-in/`
+  y `sign-in-landing/`. El sol y la luna van en un rincón (frame.md § 7.10).
+- **Sin atajos en la entrada** (Zócalo 13 · R1.5, E49): la puerta del teclado está cerrada sin persona.
+  Alt O tampoco cambia el modo en la entrada: el sol y la luna sí.
+- **El peso:** la entrada sigue en el arranque (256 KB); la foto del local y la muestra se bajan después
+  del primer dibujo, sin mover nada (su lugar ya está reservado).
+- **La prueba de captura** de la entrada en la computadora nombra 01 · E38 y comprueba la promesa y la
+  muestra.
+
+### 18.3. Entrar sin conexión pide «Trabajar sin conexión»
+
+- Ya lo hace la etapa b de Personas (users.md § 17): los cinco lugares de `canWorkOffline` piden
+  `offline.work`, y la persona guardada en el celular para entrar sin conexión guarda sus permisos.
+  **Sin el permiso**, sin conexión el celular dice «Para entrar hace falta internet» y la entrada vuelve
+  sola al volver la conexión (Zócalo 01 · E50); **con el permiso y la opción prendida**, entra como dice
+  el capítulo de Sin conexión (E51).
+- **El permiso pasa a ser de `offline`** (`permissions/offline.ts`, G7), y lo de entrar sin conexión
+  (`sign-in/offline/`) se muda a ese módulo, que lo diseña G7. `sign-in` solo ofrece por su fachada lo
+  que `offline` necesita (la huella del celular, la persona guardada).
+
+### 18.4. Lo que ofrezco y lo que pido
+
+**Ofrezco:** el lugar de lo que vende la entrada (`provideLanding`), que llama el armado.
+
+**Pido:**
+
+- **A `offline` (G7):** llevarse `sign-in/offline/` y el permiso `offline.work`, con las pruebas de
+  Zócalo 01 · E50 y E51.
+- **A `sales` (G5):** nada: la muestra de Vender es de la ferretería, armada con las piezas del kit y datos
+  fijos en el armado; si G5 prefiere que la muestra use su propia vista de Vender con datos de mentira,
+  la registra en `landing.ts`.
+
+### 18.5. Tareas
+
+11. **Lo que vende la entrada, desde el armado** (`provideLanding`, `assembly/landing.ts`, la muestra).
+    Prueba: 01 · E38. Depende del armado (assembly.md, tarea 3).
+12. **La entrada en la 1.5** (`views/v15/sign-in/`), con sus capturas en claro y oscuro, en el celular y la
+    computadora. Depende de 11 y de las piezas del kit (E1a).
+13. **Entrar sin conexión con el permiso**: la prueba de Zócalo 01 · E50 y E51 con y sin `offline.work`,
+    cuando `offline` (G7) se lleve lo suyo. Depende de G7.

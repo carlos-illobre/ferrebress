@@ -345,3 +345,80 @@ volver a armarse y por las palabras distintas de cada uno.
 8. El producto con «Así se calcula» (`costBasisOf` de 08) y `views.ts` (R4.1). Depende de 4.
 9. La prueba de performance: buscar, armar el índice, el recálculo y la memoria.
 10. Los documentos: la arquitectura («Escala»: el índice en memoria) y el resumen de 07.
+
+## 13. Lo que cambia con la base, la 1.5 y las etapas b y c
+
+Lo que el catálogo suma por la [arquitectura](../architecture.md) (el contrato de un módulo, los permisos
+como condición, los lugares con nombre), por la vista 1.5 ([ADR-026](../adr/ADR-026-view-v15.md)) y por la
+etapa c ([catalog-c.md](catalog-c.md)) y las listas ([price-lists-c.md](price-lists-c.md)). Lo de § 1 a
+§ 12 sigue valiendo.
+
+### Los permisos y los registros
+
+- **Los permisos** van a `src/shared/contracts/permissions/catalog.ts` como `PermissionDef` (ADR-027):
+  `catalog.margins` (incluye `price-lists.costs`), `catalog.products`, `catalog.merge` (incluye
+  `catalog.duplicates` y `price-lists.costs`) y `catalog.duplicates`. Cada ruta declara su `need`; las de
+  los combos, `{ all: ['catalog.products', 'price-lists.own'] }` (07 · R9.6 con 10 · R20.2).
+- **La auditoría** (`src/shared/audit-log/catalog.ts`) declara `shownWith` en cada tipo: en
+  `products.margin-changed`, el margen va con `price-lists.costs` y los precios se ven; los de la etapa c,
+  en [catalog-c.md](catalog-c.md), § 5.
+- **El menú** (`MenuPart` de la parte Catálogo): Productos (sesión), Listas (de `price-lists`) y
+  Duplicados (`catalog.merge`, con su número). La pestaña de los ítems libres es de `sales`.
+- **Las anomalías:** `catalog.bundle-no-price` ([price-lists-c.md](price-lists-c.md), § 5).
+
+### Los datos que suma
+
+`products.kind`, `own`, `offer_ends_on`, `regular_sale_cents`, `bundle_discount`, `data_supplier_id`,
+`listed_with_stock` y las tablas `product_codes`, `bundle_components`, `pending_merges`, `product_equivalences`,
+`duplicate_suggestions` y `distinct_pairs` (migraciones `007` a `010`), descritas en
+[catalog-c.md](catalog-c.md), § 2, y [price-lists-c.md](price-lists-c.md), § 2.
+
+### La fachada
+
+| Función | Para quién | Qué |
+|---|---|---|
+| `forSale(ids)` | `sales`, `customers` | Nombre, precio, unidad, IVA, `kind`, si se vende y, si es un combo, sus componentes con su cantidad (arquitectura) |
+| `namesOf(ids)` | Todos | La descripción y la marca, también de un dado de baja o unido (por `resolve`) |
+| `costOf(ids)` | `stock`, `business-overview` | El costo en uso de cada uno; lo llama quien ya miró `price-lists.costs` |
+| `resolve(ids)` | `sales`, `purchases`, `stock-counts` | El producto de ahora de cada uno, siguiendo las uniones (07 · R12.14) |
+| `setCosts(trx, rows)` | `price-lists` | Suma, por producto, la fecha de fin de la oferta, el costo sin la oferta y la causa ([ADR-061](../adr/ADR-061-price-history-from-audit.md)); al terminar, rehace los combos tocados y anota `products.prices-changed` |
+| `create(trx, rows)` | `price-lists` | Suma `kind` (`service` de la lista propia), `own`, el IVA y el precio de un servicio |
+| `linkSuppliers`, `setListedWithStock`, `duplicates.findFor` | `price-lists`, `stock` | [catalog-c.md](catalog-c.md), § 10 |
+
+### Los eventos, los puertos y los lugares
+
+- **Publica** `catalog.products-merged`, `catalog.product-split` (con `supplierId`) y `catalog.unit-changed
+  { productId, from, to, factor }` al cambiar la unidad (arquitectura, «Los eventos»), con su «Deshacer»
+  como el mismo evento al revés. La pregunta de § 14.
+- **Pide** `StockReader.levelsOf(ids)` (lo llena `stock`) y `SupplierItems.of(ids)` (lo llena
+  `price-lists`), con su valor de reemplazo: sin stock, la columna no está; sin proveedores, la ficha no
+  los muestra y unir no se ofrece.
+- **Ofrece el lugar** `catalog.product-sheet`: `stock` (el stock, el mínimo, el sector, «Hay N»),
+  `purchases` («viene de a N» y los pedidos), `stock-counts` (el último conteo) y `price-lists` (los
+  proveedores, las ofertas y el costo en dólares) ponen ahí su tarjeta, cada una con su `need`.
+
+### La lista y la ficha
+
+`ProductRow` suma `kind`, `own`, `stock` (de `StockReader`: la cantidad con su unidad, «sin contar», o
+nada en un servicio o un combo), `discontinuedListed` (el dado de baja que sigue apareciendo, 07 · R9.2),
+`offerEndsOn` y, en la ficha, los componentes de un combo con su precio. «Así se calcula» suma los pasos
+de la oferta y de la cotización (07 · R9.8, R9.9) y, en un combo, la suma de sus componentes. Un servicio
+no tiene costo, margen, stock ni «Así se calcula» (07 · R9.7).
+
+### Las tareas que suma
+
+1. Los permisos y la auditoría como registros, el menú y las rutas con `need`. Depende de la tarea de los
+   permisos de E1a.
+2. `forSale`, `namesOf`, `costOf` y `resolve` en la fachada. Depende de 1 y de la migración `008`.
+3. `unit-changed` publicado al cambiar la unidad y al deshacerlo. Depende de 1.
+4. El lugar `catalog.product-sheet` y los puertos con su valor de reemplazo. Depende de 1.
+5. Lo de [catalog-c.md](catalog-c.md) y [price-lists-c.md](price-lists-c.md), § 14.
+
+## 14. Preguntas para Carlos
+
+1. **Cambiar la unidad de un producto con stock** (07 · R1.4): la arquitectura publica `unit-changed` con un
+   factor para que cada módulo pase sus cantidades; 09 · R9.1 dice que el stock queda «sin contar». Y los
+   pedidos de compra y de clientes abiertos, y los conteos abiertos, tienen cantidades en la unidad vieja.
+   **a.** El stock queda «sin contar» (como 09) y lo abierto conserva su número, marcado «en la unidad
+   anterior» para que alguien lo corrija (recomendada: no se inventa un factor que nadie dijo). **b.** No
+   se deja cambiar la unidad mientras haya algo abierto con ese producto.

@@ -678,3 +678,83 @@ Las tareas, en orden:
   (R4.11, E86, E87).
 - **Una lista que llega mientras otra del mismo proveedor se aplica** espera su turno (R4.8, E85).
 - **Los descuentos** llevan hasta dos decimales; lo único que se redondea es el precio final (R3.2, E92).
+
+## 14. Lo que cambia con la base, la 1.5 y las etapas b y c
+
+Lo que las listas suman por la [arquitectura](../architecture.md), por la vista 1.5
+([ADR-026](../adr/ADR-026-view-v15.md)), por el módulo [anomalies.md](anomalies.md) y por las etapas b
+([price-lists-b.md](price-lists-b.md)) y c ([price-lists-c.md](price-lists-c.md)). Lo de § 1 a § 13 sigue
+valiendo.
+
+### Los registros
+
+- **Los permisos** (`src/shared/contracts/permissions/price-lists.ts`, `PermissionDef`, ADR-027):
+  `price-lists.costs`, `.suppliers` y `.load` (los dos incluyen `.costs`), `.ai-chat` (incluye
+  `.ai-readers`), `.ai-readers` (incluye `ai.use`), `.formats`, `.own` y `.dollars`. Cada ruta declara su
+  `need`.
+- **Los ajustes** (`SettingDef`, grupo de las listas): los seis de § 2 y los de las etapas b y c
+  (`ai-attempts`, `staleCostDays`, `exchangeRateDays`).
+- **Las anomalías** (`AnomalyTypeDef`): `price-lists.unreadable` y `price-lists.skipped-rows`, como pide
+  [anomalies.md](anomalies.md), § 11, con su `shownWith` (los precios de las filas salteadas con
+  `price-lists.costs`) y el detalle de las salteadas como tarjeta en `anomalies.action`; más
+  `price-lists.big-offer` y `price-lists.stale-exchange-rate`. **La pantalla de Anomalías es de
+  `anomalies`** desde ese diseño: sale de `src/app/modules/anomalies/` de acá.
+- **La auditoría** declara `shownWith` en cada tipo: los costos, los descuentos, cómo cobra y lo conversado
+  con la IA, con `price-lists.costs`; la cotización, con `price-lists.dollars`.
+- **Las pantallas de Administración** (Archivos de listas y Lectores) van al lugar `administration.screens`
+  con su `need`; el menú de Catálogo suma la pestaña Listas (`MenuPart`).
+
+### Los proveedores
+
+- **El CUIT** (R2.1, E169): `suppliers.tax_id text null`, con índice para `byTaxId`; se guarda sin
+  guiones ni espacios, con 11 números (`422 tax-id-invalid` en el lugar si tiene otra cantidad o letras).
+  Se cambia como cualquier dato (R1.7), con `price-lists.suppliers`.
+- **Dar de alta al recibir mercadería** (R2.2, E164): la fachada ofrece `suppliers.create(trx, actor, {
+  name })`, que `purchases` llama con «Recibir mercadería»; los demás datos se siguen cambiando con
+  `price-lists.suppliers`.
+- **Los descuentos no tienen orden** (R3.2, E193): el costo multiplica `(1 − d)` de cada uno, que da lo
+  mismo en cualquier orden. Se sacan el orden guardado y mover con Alt ↑ ↓ de § 9: la vista los muestra
+  en el orden en que se cargaron.
+- **La lista propia** (`suppliers.own`) es la primera, sin datos de contacto, cómo cobra ni «Dar de baja»
+  ([price-lists-c.md](price-lists-c.md)).
+- **Un lector de la aplicación sin proveedor** (E178): en Lectores, su «Otras cosas» ofrece elegir el
+  proveedor, con `settings.change`: `POST /api/price-lists/readers/:id/supplier { supplierId }`, que lo
+  asocia y lo prueba con sus planillas.
+
+### La fachada, los eventos y los lugares
+
+| Qué | Para quién |
+|---|---|
+| `costSourceOf(productId)` (existe), `suppliers.namesOf(ids)`, `suppliers.of(productId)`, `suppliers.byTaxId(cuit)`, `suppliers.create`, `dollarRate()` | `catalog`, `purchases`, `business-overview`, `sales` |
+| El puerto `SupplierItems` del catálogo ([catalog-c.md](catalog-c.md), § 11) | `catalog` |
+| Publica `price-lists.list-applied { supplierId, listId, created }` al confirmar una lista | `purchases` |
+| Escucha `catalog.products-merged` y `catalog.product-split` | Mueve los artículos y vuelve a elegir el proveedor en uso |
+| Ofrece el lugar `price-lists.supplier-sheet` | `purchases` pone el plazo de pago, la deuda y el saldo a favor |
+| Pone su tarjeta en `catalog.product-sheet` | Los proveedores, las ofertas y el costo en dólares |
+
+Al confirmar una lista llama también a `catalog.duplicates.findFor(createdIds, actor)` (07 · R11.5) y,
+al arrancar una sola vez, a `catalog.linkSuppliers` ([catalog-c.md](catalog-c.md), § 10).
+
+### La 1.5
+
+- **Las vistas pasan a `src/app/views/v15/price-lists/`**, con el kit: la búsqueda arriba, los números de
+  arriba (`stat-pill/`) y cada proveedor como un renglón (`go-row/`). Los modelos de § 7 no cambian de
+  forma.
+- **Lo que pide la maqueta** (E180 a E182): en Listas, el vendedor y el teléfono en una línea y el correo y
+  la nota más apagados; el motivo de una lista que no se pudo leer en una línea, entero al pasar el mouse
+  o al tocarlo. En el proveedor, «Dar de baja el proveedor» en su «Otras cosas» (`dots/`). En ver qué
+  cambia, el archivo y quién la subió en una línea apagada, y la variación promedio, con por qué no cuenta
+  los «Para revisar», en la «?» del resumen (`help/`). El modelo da cada texto ya armado; la vista elige
+  cómo mostrarlo.
+
+### Las tareas que suma
+
+1. Los registros (permisos, ajustes, anomalías, auditoría con `shownWith`, pantallas de Administración).
+   Depende de la tarea de los permisos de E1a y de [anomalies.md](anomalies.md), tarea 1.
+2. El CUIT, `suppliers.create` y los descuentos sin orden. Depende de 1.
+3. La fachada, `list-applied`, el lugar `price-lists.supplier-sheet` y escuchar los eventos del catálogo.
+   Depende de 1.
+4. El lector sin proveedor en Lectores (E178). Depende de 1.
+5. Las vistas en la 1.5 (E180 a E182). Depende de 1 a 4.
+6. Las etapas b y c: [price-lists-b.md](price-lists-b.md), § 14, y [price-lists-c.md](price-lists-c.md),
+   § 14.

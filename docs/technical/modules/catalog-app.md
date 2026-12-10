@@ -245,3 +245,21 @@ El contrato (`src/shared/contracts/catalog.ts`) suma los campos, `brandsQuery` (
    Depende de 5 y 6.
 8. **Las vistas y las capturas.** Depende de 5 y 6.
 9. **Los documentos:** el resumen de 07, la arquitectura (la pieza de guardar y el combobox) y el plan.
+
+## 11. Lo que cambia con la 1.5 y la etapa c
+
+- **Las vistas pasan a `src/app/views/v15/catalog/`** ([ADR-026](../adr/ADR-026-view-v15.md)), con las
+  piezas del kit (`ui/`): la búsqueda arriba (`search-top/`), cada renglón con el precio
+  (`amount/`), el stock y las marcas («Combo», «Servicio», «Dado de baja», «En oferta hasta»), la ficha
+  en partes (`group-head/`, `disclosure/`) y «Otras cosas» (`dots/`). La de `views/basic/catalog/` se
+  borra con el paso de lo hecho a la 1.5. Los modelos de § 3 no cambian de forma: la vista solo dibuja.
+- **«Así se calcula», plegado en el celular** (07 · E160): el modelo de la ficha da `calcOpen` y
+  `toggleCalc()`; el precio final y el stock quedan a la vista. En la computadora va desplegado.
+- **La ficha es un lugar con nombre,** `catalog.product-sheet` (arquitectura): el modelo da sus tarjetas
+  (`slots.cards('catalog.product-sheet', productId)`) y la vista las pone en el orden del registro.
+- **Lo que suma la etapa c a los modelos,** en [catalog-c.md](catalog-c.md), § 8: Duplicados, Unir,
+  Separar, Historia y Buscar con una foto, y en la ficha `canHistory`, `canMerge` e `isMergeable`; los
+  combos (`useBundleEditor`) y la tarjeta de proveedores, en [price-lists-c.md](price-lists-c.md), § 8.
+- **Las pestañas de Catálogo** salen del menú (`MenuPart`), cada una con su `need` (07 · E162).
+- **Tareas:** pasar Productos y la ficha a la 1.5, con sus pruebas de captura (E160); después, lo de la
+  etapa c (catalog-c, tarea 10).

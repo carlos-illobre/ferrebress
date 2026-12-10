@@ -12,9 +12,10 @@ Corregido con sus dos revisiones ([diseño](administration-design-review.md),
   su número de versión. Cambiar uno manda la versión que se vio, y la base lo escribe solo si sigue
   siendo esa, en una sola sentencia: si otro lo cambió antes, no se pisa (R2.3), y dos ajustes distintos
   se guardan sin chocar (E13).
-- **La lista de ajustes es fija y la comparten el servidor y la aplicación,** como los permisos:
-  `src/shared/contracts/administration.ts` dice de cada ajuste su clave, su grupo, su valor de arranque y
-  sus opciones o su rango. Un capítulo nuevo suma sus filas (R1.3).
+- **Cada módulo declara sus ajustes y los comparten el servidor y la aplicación,** como los permisos:
+  un `SettingDef` por ajuste, con su clave, su grupo, su valor de arranque, sus opciones o su rango y
+  quién lo ve y lo cambia, en `src/shared/contracts/settings/<module>.ts`, juntos en
+  `src/shared/assembly/settings.ts` (§ 13). Un capítulo nuevo suma su archivo (R1.3).
 - **Los ajustes están en la memoria del servidor.** Se cargan y se validan al arrancar, y se actualizan
   en el mismo pedido que los cambia, apenas confirma. Quien los usa los lee de la fachada sin consultar la
   base: `sign-in` en cada pedido y en cada latido, y `device-link` en cada contacto. Así un cambio vale en
@@ -323,3 +324,148 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
 5. **La zona en la configuración queda así:** se fija al instalar y nadie la toca; cambiarla editando la
    configuración no queda en Quién hizo qué. Hoy es una sola ferretería, y quien puede editar el `.env` ya puede todo
    en el servidor.
+
+## 13. Los ajustes de toda la aplicación, las dos versiones y la 1.5
+
+Lo que suma el diseño técnico de toda la aplicación (G2) a lo de arriba: los ajustes de cada capítulo en un
+registro, lo que ve cada uno según «Administración completa» y los permisos, las pantallas que suman otros
+módulos y la vista 1.5 ([computadora](../../design/mockups/v15/desktop/administration/),
+[celular](../../design/mockups/v15/phone/administration/)). Lo de las secciones 1 a 12 sigue, salvo
+donde esta lo cambia.
+
+### 13.1 Qué resuelve
+
+| Reglas | Escenarios |
+|---|---|
+| Los grupos de Ferrebress antes de los de Zócalo, unos 60 ajustes en 12 grupos (06 · R1.3) | 06 · E96, E103 |
+| La versión simplificada y «Administración completa» (Zócalo 06 · R23.1 a R23.4, R23.9; 06 · R23.1, R23.4, R23.6) | Zócalo 06 · E100, E101, E103, E107; 06 · E100, E101, E106, E107 |
+| Lo que solo cambia el Superadministrador (06 · R1.4) | 06 · E68 (lo prueba `sales`, dueño del certificado) |
+| Los que piden confirmación: el redondeo y la cotización del dólar (06 · R2.1) | 06 · E18 a E22, E41, E64 a E66 |
+| Los ajustes sin valor hasta que se cargan (06 · E67) | 06 · E67 |
+| Las pantallas que suman otros, con su acceso directo (06 · R1.10; Zócalo 06 · R23.5, R23.7) | Zócalo 06 · E97, E104, E105; 06 · E97 |
+| El celular, las letras y los rangos cortos (Zócalo 06 · R1) | Zócalo 06 · E91, E92, E95; 06 · E91 |
+
+Los escenarios de cada ajuste (sus rangos, como 06 · E42 a E44, E60, E61, E69 a E72, E78 a E80, y lo que
+hace al cambiar) los prueba el módulo dueño del ajuste.
+
+### 13.2 Entidades
+
+- **`administration.settings` no cambia:** una fila por clave con su versión. Las claves de hoy no cambian
+  de nombre, así lo guardado sigue valiendo.
+- **El registro** (`SettingDef`, arquitectura, «Los registros»): `{ id, group, name, help, edition, see,
+  change, initial, schema, reauth? }`. Lo que suma este diseño a esa forma:
+  - `initial` puede ser `undefined`: el ajuste está «sin cargar» y lo dice (la cotización del dólar, el
+    monto para pedir el DNI, los datos del negocio, 06 · E67); quien lo usa decide qué hacer sin valor;
+  - `schema` acepta booleanos, textos, listas y objetos (las cuotas de Crédito con su recargo, los datos
+    del negocio), no solo números;
+  - `confirm?: true` para los que piden confirmación antes de guardar (06 · R2.1): el cambio pasa por el
+    puerto `SettingConfirmations` (abajo).
+- **Los ajustes de hoy se mudan a su dueño,** con la misma clave: `roundingStep` y `quickMargins` a
+  `settings/catalog.ts`; `sessionIdle`, `sessionMax`, `offlineHours` y los intentos a `settings/sign-in.ts`;
+  `pairingDays` a `settings/device-link.ts`; los de las listas a `settings/price-lists.ts`; `photoMaxMb` a
+  `settings/catalog.ts`. `settings/administration.ts` queda con lo genérico propio (la hora de actualizar
+  el servidor, Zócalo 06 · E108, si la diseña G7 con los procesos).
+- **Los grupos** (`SettingGroupDef { id, name, letter, order }`) están en `src/shared/assembly/settings.ts`:
+  los ocho de Ferrebress (los precios, las listas de precios, vender, la factura, el depósito, las
+  compras, los clientes, y la caja y el negocio) antes de los cuatro de Zócalo (el negocio, el acceso, sin
+  conexión, y mejoras y errores y procesos) (06 · R1.3). El grupo `ai` no se lista: lo muestra la pantalla
+  IA ([diseño de `ai`](ai.md), ADR-050). Al arrancar se valida que cada clave es única, que cada grupo
+  existe y que cada valor guardado cumple su `schema` (§ 2).
+
+### 13.3 API
+
+| Ruta | Cambia |
+|---|---|
+| `GET /api/administration` | Devuelve solo los ajustes que la persona ve: `can(person, def.see)` y, si `edition` es `full`, también `administration.full` (06 · R23.4). Sigue sin pedir un permiso para entrar (Zócalo 06 · R1.2): sin ningún ajuste visible, devuelve la zona horaria y los grupos vacíos no van |
+| `POST /api/administration/settings/:key` | Pide `def.change` y, si `edition` es `full`, `administration.full`; si `reauth`, además la confirmación reciente (`confirmed`, como Usuarios); `403` con el permiso que falta, anotado. Un ajuste que la persona no ve da `404`, igual que uno que no existe |
+| Confirmar | Un ajuste con `confirm` sin `confirmed` da `409 confirm-needed` con lo que dice el dueño (cuántos precios cambian); con el número visto, el dueño aplica dentro de la misma transacción; si ya no es el de ahora, vuelve a preguntar (como el redondeo hoy, E41) |
+
+- **Lo que no se ve vale igual** (06 · R23.4, E101, E107): quien usa un ajuste lo lee de la fachada sin
+  mirar quién lo ve. Sacar o dar «Administración completa» no toca ningún valor.
+- **El puerto `SettingConfirmations`** (reemplaza a `PriceRecalculator`): `{ key, preview(value, can) →
+  { count, examples }, apply(trx, value) }`. Lo llenan `catalog` (el redondeo) y `price-lists` (la
+  cotización del dólar). Mientras el dueño no está, el ajuste no se puede cambiar (el valor de reemplazo
+  de un puerto que decide es «no se puede», arquitectura, «Los puertos»).
+
+### 13.4 Eventos
+
+- **Publica `administration.setting-changed { key, before, after }`** después de confirmar cada cambio
+  (`AfterCommit`), con el tipo en `ServerEvents`. Lo escucha `ai` (cerrar las anomalías del tope al
+  subirlo); cualquier módulo que necesite enterarse de un cambio sin mirar en cada pedido lo escucha.
+- **Quién hizo qué:** `settings.changed` sigue igual, con el nombre del ajuste de su registro; el antes y el
+  después se tapan para quien no ve ese ajuste (`shownWith` con el `see` del ajuste, [diseño de 05](audit-log.md),
+  § 14).
+
+### 13.5 Pantallas
+
+- **La vista 1.5** (`views/v15/administration/`), con el modelo de hoy, que no cambia de reglas:
+  - en la computadora, la lista de los grupos a la izquierda y los ajustes del elegido a la derecha, cada
+    uno con su rango corto («1 a 365», Zócalo 06 · E95); Alt + G y la letra del grupo, sola, lleva a ese
+    grupo y ↑ ↓ recorren sus ajustes (E92);
+  - en el celular, la lista de los grupos; tocar uno abre una página con solo sus ajustes y «‹ Atrás»
+    (Zócalo y 06 · E91);
+  - arriba, **los accesos directos** (`admin-jump`, la pieza de la maqueta): Anomalías con su número (solo
+    con `anomalies.review`), IA, IA conectadas, Archivos de listas y Lectores, cada uno solo con su `need`
+    (06 · E97, E100, E106; Zócalo 06 · E104, E105). Desde cualquiera de esas pantallas se vuelve igual a
+    los ajustes y a las demás (E97).
+- **Las pantallas de otros** se registran en el lugar `administration.screens` (`{ id, need, title,
+  screen, jump?, count? }`: `jump` la pone entre los accesos directos y `count` dice qué campo de la
+  cabecera muestra su número): `anomalies` (Anomalías), `ai` (IA), `mcp` (IA conectadas), `price-lists`
+  (Archivos de listas y Lectores) y `offline`.
+- **Los paneles de otros dentro de un grupo:** lo que no es un valor con un rango (las categorías de
+  gastos, que se dan de baja, 06 · R20.2; el CUIT y el certificado de ARCA, 06 · R16.3) lo pone su dueño en
+  el lugar nuevo `administration.panels` (`{ slot, group, need, card }`), con su propia ruta.
+- **Sin permiso de cambiar** (E02, E05) y **sin conexión** (E06, E07): como hoy.
+
+### 13.6 Seguridad
+
+- **Quién ve un ajuste:** lo dice su `see`, controlado en el servidor: `GET` no manda lo que no se ve
+  (06 · R23.4, R23.6); no es solo que la pantalla lo esconda. Una prueba pide sin `administration.full` y
+  mira que no viajan los ajustes `full`.
+- **Quién cambia:** su `change`, `administration.full` si es `full`, y la confirmación reciente si es
+  `reauth` (06 · R1.4).
+- **El valor de un ajuste nuevo** se valida con su `schema` antes de llegar a la base y al arrancar, como
+  hoy; un `schema` de objetos es estricto (sin campos de más).
+
+### 13.7 Metas de performance
+
+- `GET /api/administration` con unos 60 ajustes: 0 consultas, menos de 5 ms, unos 3 KB comprimido.
+- `POST`: como hoy; uno con `confirm`, lo del dueño dentro de la transacción.
+
+### 13.8 Lo que ofrezco
+
+- **El registro de ajustes** y su validación al arrancar; la fachada `settings()` con los de todos.
+- **El evento** `administration.setting-changed`.
+- **El puerto** `SettingConfirmations`.
+- **Los lugares** `administration.screens` (con `jump` y `count`) y `administration.panels`, y la pieza
+  `admin-jump`.
+
+### 13.9 Lo que pido a otros módulos
+
+- **A la base (arquitectura, «Los registros» y «Los lugares con nombre»):** sumar a `SettingDef` `confirm`
+  y que `initial` pueda faltar; sumar `jump` y `count` a las pantallas de Administración; el lugar nuevo
+  `administration.panels`; el evento `administration.setting-changed` en la tabla de eventos.
+- **A cada módulo con ajustes** (`catalog`, `price-lists`, `sign-in`, `device-link`, `sales`, `stock`,
+  `stock-counts`, `purchases`, `customers`, `business-overview`, `tickets`, `processes`, `mcp`, `offline`,
+  `ai`): su archivo en `settings/`, con `group`, `edition`, `see` y `change` según 06 · R23 (lo de la
+  versión simplificada, `simple`; lo demás, `full`; la cotización del dólar, `see: 'price-lists.dollars'`;
+  los de los conteos, `see: { all: ['stock-counts.use'] }` además de `full`, 06 · E103).
+- **A `catalog` y `price-lists`:** llenar `SettingConfirmations` para el redondeo y la cotización.
+- **A `business-overview` y `sales`:** sus paneles en `administration.panels` (las categorías de gastos; el
+  CUIT y el certificado de ARCA).
+
+### 13.10 Tareas
+
+1. **El registro** (código común): `SettingDef` con lo de § 13.2, los grupos, el armado y la validación;
+   mudar las claves de hoy a su dueño sin cambiar su nombre. Prueba: una clave repetida, un grupo que no
+   existe o un valor guardado inválido no dejan arrancar; los valores guardados de hoy siguen. Depende de
+   nada.
+2. **El servidor:** `GET` filtrado por `see` y la edición, `POST` con `change`, `full` y `reauth`,
+   `SettingConfirmations` en lugar de `PriceRecalculator`, el evento. Pruebas: Zócalo 06 · E100, E101, E107
+   y 06 · E100, E101, E107 (lo que no se ve vale igual y vuelve a verse con el permiso); un ajuste `full`
+   no viaja sin el permiso y su `POST` da `403` anotado; `reauth` sin confirmación; el evento sale solo
+   después de confirmar; E18 a E22 y E41 con el puerto de mentira. Depende de 1.
+3. **La vista 1.5,** los accesos directos y los dos lugares. Pruebas: E91, E92, E95, E96, E97, E103 a E106
+   con el servidor de mentira; de captura en la computadora y el celular, claro y oscuro. Depende de 2 y del
+   kit 1.5 (G1).
+4. **Los ajustes de cada capítulo:** cada dueño, con su trabajo (§ 13.9). Depende de 1.

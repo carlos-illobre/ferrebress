@@ -1,8 +1,10 @@
 # Diseño técnico · 15 · Sin conexión (`offline`), etapa a: entrar sin conexión
 
-Implementa la etapa a del [capítulo 15](../../chapters/15-offline/rules.md): entrar con la huella
-del celular sin conexión, y que el servidor lo confirme al volver la conexión. La etapa b
-(trabajar sin conexión) tiene su propio diseño cuando le toque. Todo lo que no se cambia acá sigue
+Implementa la etapa a de [Zócalo 08](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/08-offline/rules.md)
+(Ferrebress la toma tal cual: el [capítulo 15](../../chapters/15-offline/rules.md) guarda solo lo que pone
+la ferretería en la etapa b): entrar con la huella del celular sin conexión, y que el servidor lo
+confirme al volver la conexión. La etapa b (trabajar sin conexión) está en
+[offline-b.md](offline-b.md). Todo lo que no se cambia acá sigue
 como dice el [diseño de 01](sign-in.md). Corregido con sus dos revisiones
 ([diseño](offline-design-review.md), [seguridad](offline-security-review.md)).
 
@@ -16,7 +18,7 @@ mismo resultado.
 
 ## 1. Qué resuelve
 
-Las reglas R1 a R3 del capítulo 15 y sus escenarios E01 a E21, y la excepción de Zócalo 01 · R2.8.
+Las reglas R1 a R3 de Zócalo 08 y sus escenarios E01 a E21, y la excepción de Zócalo 01 · R2.8.
 
 **La idea técnica:** sin conexión, el celular hace con la huella lo mismo que con conexión
 (`navigator.credentials.get()`), pero con un desafío que arma él y que ata la firma a esa entrada.
@@ -58,10 +60,13 @@ fila ya se borró (revisión de seguridad, 9).
 **Índice nuevo** en `sign_in.sessions` sobre `(device_id, last_used_at)`: para el último contacto
 de un celular y su última sesión, sin recorrer la tabla.
 
-**El permiso** «Trabajar sin conexión» no tiene columna: hasta el módulo 02 lo tienen todos los
-Administradores, que son todos. La regla está una sola vez, en `canWorkOffline(person)` de
-`sign-in/offline/rules.ts`; el módulo 02 la cambia por el permiso del rol, que viaja con la
-persona.
+**El permiso** es «Trabajar sin conexión» (`offline.work`, Zócalo 08 · R1.2; 02 · R9.2), del catálogo
+de permisos (arquitectura, «Los permisos de rol»). La regla está una sola vez, en
+`canWorkOffline(person)` de `sign-in/offline/rules.ts`, que pregunta `can(person, 'offline.work')`
+con los permisos que viajan con la persona. Su declaración pasa a
+`src/shared/contracts/permissions/offline.ts` con E1a (T152), en el grupo «Sin conexión», y su
+explicación dice lo que deja hacer en las dos etapas («Entrar con la huella sin internet y trabajar sin
+conexión, en los dispositivos donde lo prendas»).
 
 ## 4. API
 
@@ -174,7 +179,10 @@ puede abrir la sesión con él (§ 4). En la etapa b, cada entrada tendrá la su
 
 ### Prender la opción (R1)
 
-- El renglón de Más aparece solo en el celular, con sesión, si la persona trae `offline: true`
+- La opción vive en Configuración, en la sección «Trabajar sin conexión» (Zócalo 04 · R5; maqueta 1.5,
+  `device-settings`), que `offline` registra en el lugar `device-settings.sections` con
+  `need: 'offline.work'` (§ 7). En esta etapa aparece solo en el celular, con sesión, si la persona
+  trae `offline: true`
   (E02, E03, E04): eso ya dice que tiene el permiso y su propia huella en este celular, aunque
   otra persona haya vinculado la suya antes (revisión de diseño, 1.5).
 - Prenderla exige conexión: sin conexión, «Para prenderla hace falta internet.», como la maqueta
@@ -271,14 +279,17 @@ Nada nuevo de `realtime`.
 
 ## 7. Pantallas
 
-- **La entrada** (`screens/Entrance/`): con `useOfflineEntry`, `FingerButton` se prende sin conexión
+- **La entrada** (hoy `views/basic/`, `screens/Entrance/`): con `useOfflineEntry`, `FingerButton` se prende sin conexión
   si se puede; el aviso nuevo (`OfflineFingerNotice`, en verde, desde la maqueta) reemplaza a
   «Para entrar hace falta internet». Sin conexión, el logo baja para que la pastilla no lo tape (ya
   está así). Al volver sin confirmar, el aviso de arriba `not-confirmed`, como el de sesión vencida.
-- **Más** (`frame/screens/Phone/`): el renglón «Trabajar sin conexión» con su interruptor, debajo de
-  Configuración (mientras Configuración no existe, después de Usuarios), desde
-  `mockups/app-frame/final/`. Más es una sola lista, sin grupos (00 · R1.2). El marco no conoce las reglas: `views/basic/index.tsx` le pasa el
-  renglón (qué dice, si está prendido y qué hace al tocarlo), como le pasa hoy `onSignOut`.
+- **Configuración, en la 1.5:** la sección «Trabajar sin conexión» de la maqueta (`device-settings`, con
+  `Alt T` con «Atajos de teclado») la registra la capa sin conexión en `device-settings.sections`, con
+  `need: 'offline.work'`; su modelo es el de hoy (`sign-in/offline/setting.ts`), que ya no depende del
+  marco. En la etapa b suma lo de la copia (diseño de [offline-b](offline-b.md), § 8). La entrada del
+  celular sin conexión en la 1.5 son los estados «Sin conexión, con la huella» y «No se pudo
+  confirmar» de `phone/sign-in/`: los dibuja `views/v15/sign-in/` (diseño de 01, cambios de la 1.5) con
+  `useOfflineEntry`, que no cambia.
 - Los textos, en `sign-in/texts.ts`.
 
 ## 8. Seguridad
@@ -332,14 +343,14 @@ Nada nuevo de `realtime`.
 
 | Escenarios | Prueba |
 |---|---|
-| E01 a E05 | Unitarias del renglón de Más y de lo guardado; el servidor con `offline` en la persona |
+| E01 a E05 | Unitarias de la sección de Configuración y de lo guardado; con `offline.work` sacado del rol, la opción se apaga (E05); el servidor con `offline` en la persona |
 | E06, E08, E09, E12, E14 | Unitarias de `useOfflineEntry` con el reloj falso; captura de la entrada sin conexión (`tests/screens/`) |
 | E07, E11, E15 | De punta a punta (`tests/e2e/offline.spec.ts`), con el autenticador virtual de Chrome y la red cortada: vincular, prender la opción, salir, entrar con la huella y confirmarse al volver la red |
 | E13, E21 | Unitarias de la entrada sin conexión y de salir de ella |
 | E10, E16, E17 | Unitarias de `sendPending` y de la ruta |
 | E18 a E20 | La ruta del servidor, con firmas de verdad hechas en la prueba: repetida, de otra huella, con un dato cambiado, de otra cuenta |
 | Seguridad | El plazo no se mueve con `/api/start` sin sesión ni con la sesión de otra cuenta (revisión de seguridad, 1 y 10); sin sesión no sale nada de la huella (2); el límite por cuenta (3); la firma mala no deja fila (4); copiar la entrada no abre la sesión (8); a los 31 días no se repite (9); repetir no llena ni falsea la auditoría (11); dos confirmaciones a la vez abren una sola (12) |
-| Pantallas | Capturas de la entrada sin conexión con la huella, de «No se pudo confirmar» encima del marco (también al recargar) y del renglón de Más (`tests/screens/`) |
+| Pantallas | Capturas de la entrada sin conexión con la huella, de «No se pudo confirmar» encima del marco (también al recargar) y de la sección de Configuración en la 1.5, en claro y oscuro (`tests/screens/`) |
 
 ## 12. Tareas
 
@@ -348,6 +359,35 @@ Nada nuevo de `realtime`.
    confirmación con sus límites y rechazos, y la auditoría.
 3. `[P]` La aplicación, sin pantallas: lo guardado, el desafío compartido, `useOfflineEntry`,
    `sendPending` con su reintento, salir de una sesión sin conexión.
-4. Las pantallas: la entrada sin conexión y el renglón de Más.
+4. Las pantallas: la entrada sin conexión y la opción en Configuración.
 5. Las pruebas de punta a punta y `what-needs-internet.md`.
 6. Las revisiones del código y de seguridad (paso 7).
+
+## 13. Los cambios de la etapa 3: la 1.5 y el permiso
+
+Lo que esta etapa cambia de lo hecho, sin tocar la regla ni el servidor de la confirmación:
+
+- **El permiso** es el del catálogo (§ 3). En el código ya se pregunta `offline.work`; lo que falta es
+  partir la declaración por módulo (E1a, T152).
+- **Las pantallas** pasan a la 1.5 (§ 7): la sección de Configuración y los dos estados de la entrada
+  del celular. El modelo no cambia; cambian los conductores de prueba y las capturas.
+- **Dónde vive el código:** el módulo `offline`, con ese nombre en el servidor y en la aplicación,
+  nace con la etapa b ([offline-b.md](offline-b.md)) y se lleva lo de `sign-in/offline/` (lo pide
+  [sign-in.md](sign-in.md), § 18.4): la tabla `sign_in.offline_sign_ins` queda en el esquema de
+  `sign-in`, y `offline` la usa por la fachada de `sign-in` (la huella del celular, la persona guardada,
+  confirmar una entrada); la ruta `POST /api/sign-in/offline` no cambia de dirección. Las pruebas de
+  Zócalo 01 · E50 y E51 se mudan con el código. `sendPending()` (§ 5) manda, en este orden: la salida
+  pendiente, las entradas sin conexión, lo hecho sin conexión de la etapa b y los avisos de Mejoras y
+  errores guardados (`tickets`): una cosa hecha en una entrada sin conexión necesita que su entrada
+  llegue antes.
+- **La llave de prueba de cada entrada** (§ 5, «Lo guardado en el celular») firma también lo que se hace
+  en esa entrada: el servidor la guarda en `offline_sign_ins.proof_public_key`, también si la entrada
+  se rechazó, y la etapa b la usa para atar cada cosa a esa entrada (Zócalo 08 · R7.5).
+
+### Tareas de este cambio
+
+7. La declaración de `offline.work` en `src/shared/contracts/permissions/offline.ts`, con su
+    explicación nueva. Con E1a.
+8. La sección «Trabajar sin conexión» registrada en `device-settings.sections` y su vista en la 1.5;
+    los estados sin conexión de la entrada del celular en la 1.5 (con el diseño de 01). Con E1b.
+9. Las capturas de la 1.5 en claro y oscuro, y la prueba de punta a punta una vez. Depende de 8.

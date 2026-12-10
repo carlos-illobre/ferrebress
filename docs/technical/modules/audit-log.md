@@ -725,3 +725,140 @@ del vínculo.
 13. **La documentación** (T118): el manual (`docs/manual/audit-log.md`) deja de decir «tocá
     «Actualizar»» y explica el selector y el medidor, con sus capturas; el de `device-link`, el medidor;
     `architecture.md` suma `platform/meter.ts`; `mobile-data.md`, con los números de § 7.3. Depende de 12.
+
+## 14. Los grupos de Ferrebress, los importes tapados, lo privado, «vía IA» y la 1.5
+
+Lo que suma el diseño técnico de toda la aplicación (G2) a lo de arriba: 05 · R2.1, R2.5, R3.1, R3.2 y R4.4
+de Ferrebress, Zócalo 05 · E60, E61 y E65 a E68, y la vista 1.5 de la pestaña y de la cinta
+([computadora](../../design/mockups/v15/desktop/audit-log/), [cinta](../../design/mockups/v15/desktop/audit-tape/)).
+Lo de las secciones 1 a 13 sigue, salvo donde esta lo cambia.
+
+### 14.1 Qué resuelve
+
+| Reglas | Escenarios | Quién los prueba |
+|---|---|---|
+| Los grupos de Ferrebress: Catálogo, Vender, Depósito, Compras, Clientes, Caja y Negocio, además de los genéricos (05 · R2.1) | 05 · E61; Zócalo 05 · E61 | Cada módulo, con su archivo del catálogo; `audit-log`, el filtro |
+| Los datos personales de alguien de afuera: qué dato cambió, sin sus valores (05 · R2.5) | 05 · E60, E68; Zócalo 05 · E60 | `audit-log` (la regla) y `customers` y `price-lists` (sus campos) |
+| «Ver quién hizo qué» no incluye «Ver costos» ni los demás permisos de ver: el importe, tapado con «$ •••» (05 · R3.1, R3.2) | 05 · R3.1, R3.2 (sin escenario propio: § 14.6) | `audit-log` (la regla) y cada módulo (su `shownWith`) |
+| Una venta anulada, en rojo (05 · R4.4) | — | `sales`, con su `tone` |
+| Lo hecho sin conexión, con las dos horas (05 · E57) | 05 · E57 | `sales` (ya lo da la forma común, § 2) |
+| Lo que hace una IA conectada, «vía IA», con su nombre; mirar sin IA no se anota (Zócalo 05 · E66 a E68; 05 · E66, E67) | Zócalo 05 · E66 a E68; 05 · E66, E67 | `audit-log` (la marca y el filtro) y `mcp` (anotarla) |
+| Un grupo sigue aunque su módulo ya no esté (Zócalo 05 · E65) | Zócalo 05 · E65 | `audit-log` |
+
+### 14.2 La forma común: `via`
+
+`AuditEvent` suma un campo:
+
+| Campo | Qué | Regla |
+|---|---|---|
+| `via` | `{ kind: 'ai', name, connectionId }` si la acción la pidió una IA conectada en nombre de la persona; si no, nada | Zócalo 05 · E66, E67 |
+
+- Lo pone solo `mcp` (G7), al correr una función de su registro, con `guards.record` por un parámetro que
+  solo arma `mcp` (como `proven`, § 2.1): un módulo no lo puede poner libre.
+- En SQLite: `alter table events add column via text` (JSON) en los archivos `v1` (una columna que falta
+  vale nada), y un índice parcial `(id) where via is not null` para el filtro.
+- Lo que consulta una IA se anota (E66) sin lo que contestó: lo anota `mcp` con `data` sin importes. Lo
+  que mira una persona sin IA no se anota (E68), como hoy.
+
+### 14.3 El catálogo: los grupos de Ferrebress, `shownWith` y `privateFields`
+
+Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada tipo que lo necesita:
+
+```ts
+'sales.charged': {
+  group: 'sales',
+  …,
+  shownWith: { 'data.total': 'sales.other-days' },        // o una función del evento que devuelve el Need
+},
+'customers.changed': {
+  group: 'customers',
+  …,
+  privateFields: ['phone', 'address', 'email', 'taxId', 'name'], // los campos de `changes` sin valores (05 · R2.5)
+},
+```
+
+- **`shownWith`:** el camino de cada campo con un importe (en `data` o en `changes`) y el permiso que lo
+  muestra en la pantalla de donde viene la acción (05 · R3.1, R3.2): un costo, un margen o un precio de
+  compra con `price-lists.costs`; la caja con su permiso de 14; una cuenta corriente con
+  `customers.view`; lo que se les debe a los proveedores con `purchases.debt`; una venta de otro día con
+  `sales.other-days`. Puede ser una función del evento: una venta de hoy no se tapa y una de otro día sí;
+  un `settings.changed` se tapa con el `see` de ese ajuste ([diseño de 06](administration.md), § 13.4).
+- **`privateFields`:** los campos de `changes` que son datos personales de alguien de afuera (la lista de 13 ·
+  R12.3). **Se sacan al anotar, no al leer:** `audit.record` los guarda como `{ changed: true }`, sin el
+  antes ni el después, así borrar los datos de un cliente a pedido (13 · R10.6) no deja copias en el
+  registro (05 · R2.5, E60, E68). Como el color, la plataforma no importa el catálogo: `audit-log` le da al
+  arrancar cómo se sacan (`audit.providePrivateFields`), igual que `provideTone`. En `data`, un tipo con datos
+  personales no los pone: lo revisa la prueba del catálogo (abajo).
+- **Los grupos** suman los de Ferrebress (Catálogo, Vender, Depósito, Compras, Clientes, Caja, Negocio) y
+  los genéricos nuevos (Administración, Mejoras y errores, La IA, Documentos van en el de su capítulo):
+  cada módulo trae su grupo en su archivo. Un tipo de un módulo que ya no está sigue con su grupo, porque el
+  catálogo no depende de que el módulo esté (Zócalo 05 · E65).
+
+### 14.4 API: el tapado y el filtro
+
+- **`GET /api/audit-log`, `/day` y la tira** pasan cada acción por `hideFields` (`src/shared/visibility/hide.ts`,
+  la misma función que usa `anomalies`) con el `shownWith` de su tipo y los permisos de quien pide: el
+  valor que no puede ver sale como la marca de tapado, nunca el número. La acción sale igual, con su
+  texto (05 · R3.1).
+- **El filtro «vía IA»:** el parámetro `via=ai`, que se combina con los demás (Zócalo 05 · E66, E67); usa el
+  índice parcial.
+- **`audit-log.view` ya no incluye `price-lists.costs`** (05 · R3.1; arquitectura, «Los permisos de rol»):
+  se saca la inclusión de `src/shared/contracts/permissions.ts` en la misma tarea que pone el `shownWith`
+  de `catalog` y `price-lists`, así nunca hay un momento en que un costo se vea sin el permiso.
+
+### 14.5 La aplicación y la vista 1.5
+
+- **El texto** (`says`) recibe la marca de tapado y dibuja «$ •••» en su lugar, con la pieza común de `ui/`
+  (`Hidden`), la misma de las anomalías; el detalle muestra «Se ve con «Ver costos»» en el «?».
+- **«vía IA»:** una marca junto a quien lo hizo, con el nombre de la IA (05 · E67), y el filtro en «Tipo».
+- **La vista 1.5** (`views/v15/audit-log/` y la cinta en `views/v15/audit-log/tape/`), con el modelo de
+  hoy: el resumen con los números, la tira, los filtros, el libro y el detalle, como la maqueta; «Actualizar
+  solo» con el medidor, como hoy. El cambio de vista sigue «Pasar un módulo hecho a la 1.5» de la
+  arquitectura.
+
+### 14.6 Seguridad
+
+- **Un importe tapado no viaja:** el servidor lo reemplaza antes de mandar; la prueba de cada tipo con
+  `shownWith` pide sin el permiso y busca el número en la respuesta, también en `/day`.
+- **Lo personal no se guarda:** la prueba anota un cambio de teléfono y de domicilio de un cliente de
+  prueba y mira el archivo SQLite, no solo la respuesta (05 · E60, E68).
+- **La prueba del catálogo** suma: cada tipo con un campo de importe en `data` o `changes` declara su
+  `shownWith`; ningún tipo de los grupos Clientes y Compras guarda en `data` un campo de la lista de 13 ·
+  R12.3.
+- **`via`** no lo puede poner un módulo ni el dispositivo (§ 14.2).
+
+### 14.7 Metas de performance
+
+- Tapar: recorrer los campos de `shownWith` de cada acción de la página, sin consultas; menos de 1 ms por
+  página de 20.
+- El filtro «vía IA»: por el índice parcial, dentro de la meta de § 10.
+
+### 14.8 Lo que ofrezco
+
+- **`hideFields`** y la marca de tapado, para `anomalies` (pedidos a la base como código común).
+- **El campo `via`** y el parámetro con que `mcp` lo pone.
+- **`privateFields` y `shownWith`** en la forma del catálogo, para cada módulo.
+
+### 14.9 Lo que pido a otros módulos
+
+- **A la base:** `hideFields` en `src/shared/visibility/hide.ts`; `via` en la forma común de la arquitectura
+  («La forma común de una acción»); `privateFields` en la forma de los grupos («Los registros»).
+- **A cada módulo que anota** (`catalog`, `price-lists`, `stock`, `sales`, `purchases`, `customers`,
+  `business-overview`, `stock-counts`): su grupo con `shownWith` en cada campo con importe y `privateFields` en
+  los datos de las personas de afuera; `sales`, el rojo de la venta anulada (05 · R4.4) y E57, E61.
+- **A `mcp` (G7):** poner `via` en lo que anota una IA conectada, sin los importes de la respuesta (05 ·
+  E66).
+- **A `users` (G1):** sacar la inclusión de `price-lists.costs` en `audit-log.view`.
+
+### 14.10 Tareas
+
+1. **El tapado y lo personal** (código común): `hideFields` con su marca, `shownWith` y `privateFields` en la
+   forma del catálogo, `audit.providePrivateFields`, la pieza `Hidden`. Pruebas: § 14.6. Depende de nada.
+2. **Sacar la inclusión de «Ver costos»** y poner `shownWith` en `catalog` y `price-lists`, en una sola
+   tarea. Prueba: sin «Ver costos», un cambio de costo se ve con «$ •••» (05 · R3.1). Depende de 1.
+3. **`via`:** la columna, el índice, el parámetro solo de `mcp`, el filtro y la marca. Pruebas: Zócalo 05 ·
+   E66 a E68 con una función de prueba en el registro de `mcp`. Depende de 1 y del registro de `mcp` (G7).
+4. **Los grupos de Ferrebress:** cada módulo con su trabajo (§ 14.9); `audit-log` prueba Zócalo 05 · E65
+   con un tipo de un grupo de un módulo que no se registró. Depende de 1.
+5. **La vista 1.5** de la pestaña y la cinta. Pruebas de captura en la computadora y el celular, claro y
+   oscuro, con una acción tapada y una «vía IA». Depende de 1 y del kit 1.5 (G1).

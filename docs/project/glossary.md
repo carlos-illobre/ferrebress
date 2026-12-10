@@ -20,6 +20,7 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Lector automático | El que arma el sistema solo, cuando ningún lector reconoce una planilla | `autoReader` |
 | Lector generado | El que escribe la IA cuando ningún lector reconoce una planilla y el automático no alcanza | `generatedReader` |
 | Chat con la IA | La conversación con la IA sobre un lector: sus preguntas y lo que se le pide corregir | `readerChat` |
+| Borrador del lector | Lo que la IA va escribiendo para una lista: sus intentos, lo conversado y el código; si la lista se aplica, pasa a ser un lector | `readerDraft` |
 | Comprobación | La revisión de lo que devuelve un lector, antes de darlo por bueno | `check` |
 | Fila salteada | Una fila de la planilla que no se pudo leer como producto, con su motivo | `skippedRow` |
 | Lista completa / solo cambios | Si la lista trae todo lo que vende el proveedor o solo una parte | `scope` (`full`, `partial`) |
@@ -34,22 +35,33 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Descuento | Lo que el proveedor resta al precio de lista | `discount` |
 | Costo | Lo que le cuesta una unidad del producto a la ferretería, con los descuentos y sin IVA | `cost` |
 | Costo viejo | El que sale de una lista de más días que los que fija Administración; no cuenta para elegir el proveedor más barato | `staleCost` |
+| Costo efectivo | El costo de un proveedor con su oferta vigente y, si está en dólares, pasado a pesos: el que se compara para elegir el proveedor en uso | `effectiveCost` |
 | Oferta | Un descuento por porcentaje con fecha de fin, de un proveedor, que baja el costo mientras dura | `offer` |
+| Oferta grande | La anomalía de una oferta que baja el costo más que el porcentaje «para revisar» | `bigOffer` |
+| Precio normal | El precio de venta sin la oferta, el que vuelve cuando termina | `regularSalePrice` |
 | Moneda | En qué viene la lista de un proveedor: pesos o dólares | `currency` |
 | Cotización (del dólar) | Cuántos pesos vale un dólar: una sola para todo el negocio, con la que un costo en dólares se pasa a pesos | `exchangeRate` |
+| Cotización sin actualizar | La anomalía de una cotización que no se cambió en los días que fija Administración | `staleExchangeRate` |
+| Pasada del día | Lo que corre al cambiar el día del negocio: termina las ofertas vencidas y vuelve a elegir el proveedor en uso por los costos que se pusieron viejos | `dailyPass` |
 | Lista propia | La lista de la ferretería, de donde salen sus productos propios y sus servicios | `ownList` |
 | Producto propio | Lo que hace la ferretería y vende como un producto más, con costo, margen y stock | `ownProduct` |
 | Servicio | Lo que la ferretería hace y cobra (copiar una llave): sin stock, costo ni margen; su precio es el de la lista propia | `service` |
 | Planilla modelo | La planilla vacía, con sus columnas, que se baja para cargar la lista propia | `listTemplate` |
 | Combo / componente | Varios productos que se venden juntos a un precio, y cada producto que lo forma | `bundle` / `component` |
+| Combo sin precio | La anomalía de un combo con un componente sin precio o dado de baja | `bundleNoPrice` |
 | Margen | El porcentaje que se suma al costo | `margin` |
 | Precio de venta | Costo más margen, redondeado | `salePrice` |
 | Proveedor en uso | El proveedor del que sale el costo de un producto: el más barato, o el que se eligió a mano | `preferredSupplier` |
+| Elegido a mano | El proveedor en uso que eligió una persona en lugar del más barato | `manualPreferred` |
+| Proveedor de los datos | De un producto unido, el proveedor cuya lista pone la descripción, la marca y el código de barras | `dataSupplier` |
+| Causa (de un cambio de precio) | Qué cambió el precio de un producto: una lista, una oferta, la cotización, el redondeo, el proveedor elegido, unir, separar o un costo viejo | `priceChangeCause` |
 | Duplicados | Dos productos que son el mismo, vendidos por distintos proveedores | `duplicates` |
 | Sugerencia de duplicado | Un par de productos que puede ser el mismo, encontrado por reglas o por Claude, a la espera de que una persona decida | `duplicateSuggestion` |
+| Son distintos | Un par de productos que una persona o Claude dijo que no son el mismo: no se vuelve a sugerir | `distinctPair` |
 | Principal | De dos productos que se unen, el que queda, con sus datos | `primaryProduct` |
 | Equivalencia | Que un producto es el mismo que otro; se anota al unir duplicados | `productEquivalence` |
 | Unir / separar | Juntar dos duplicados en uno (dos productos, o dos clientes), o sacar un proveedor de un producto unido | `merge` / `unmerge` |
+| Unión pendiente | Una unión durante sus 5 segundos de «Deshacer»: se hace recién cuando vencen | `pendingMerge` |
 | Código de barras | El código impreso en el producto | `barcode` |
 | Cargado a mano | Un código de barras, una unidad o un IVA puesto por alguien, que las listas ya no tocan | `barcodeManual`, `vatManual` |
 | Cargarle un código a un producto | Guardar en un producto un código leído que ningún producto tenía | `assign` |
@@ -101,6 +113,15 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | No llevó / lo que no se vendió | Lo que un cliente pidió y no se vendió (no estaba en ninguna lista, no había, el precio), con el motivo | `lostSale` |
 | Ventas del día | Las ventas del día del negocio | `todaySales` |
 | Día del negocio | El día calendario en la hora del negocio | `businessDay` |
+| Movimiento de dinero | Cada cobro (de la venta, la seña o una diferencia) y cada reintegro de una venta, con su medio; no se cambia, se anula | `payment` (en `sales.payments`) |
+| Cola de facturas | Las facturas y notas de crédito que esperan salir a ARCA, en el orden en que se cobraron | `invoiceQueue` |
+| CAE | El código con el que ARCA autoriza una factura | `cae` |
+| Comprador | Los datos de quien compra que van en la factura (CUIT o DNI, nombre, condición frente al IVA), con o sin cliente | `buyer` |
+| Condición frente al IVA | Responsable inscripto, monotributo, exento o consumidor final; decide si la factura es A o B | `vatCondition` |
+| Razón social | El nombre fiscal de un CUIT | `legalName` |
+| Día prometido | El día en que se le dijo al cliente que llega su pedido | `promisedOn` |
+| Avisar | Mandarle al cliente que su pedido llegó | `notify` |
+| Motivo de No llevó | No había, el precio, no lo tenemos, lo piensa | `reason` (`noStock`, `price`, `notCarried`, `thinking`) |
 
 ## Clientes
 
@@ -119,6 +140,8 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Resumen de cuenta | Lo que se le manda a un cliente con su deuda y sus movimientos | `accountStatement` |
 | Para recordar | La lista de clientes atrasados, para reclamarles | `reminders` |
 | Cliente borrado | El cliente al que se le borraron los datos personales a su pedido; sus ventas y pagos quedan | `erasedCustomer` |
+| Movimiento de la cuenta | Cada cosa que cambia la cuenta de un cliente: un débito (venta, deuda anterior, uso o reintegro del saldo) o un crédito (pago, reducción de una venta, saldo a favor) | `accountEntry` |
+| Imputación | Cuánto de un crédito de la cuenta cancela cada débito | `allocation` |
 
 ## Compras y stock
 
@@ -145,6 +168,13 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Descuento por pronto pago | Lo que descuenta un proveedor por pagar antes | `earlyPaymentDiscount` |
 | Saldo a favor con el proveedor | Lo que un proveedor le debe al negocio, por un pago o una nota de crédito mayor que la deuda | `supplierCredit` |
 | Deuda con proveedores | Lo que el negocio les debe a sus proveedores | `payables` |
+| Imputación | Lo que un pago, una nota de crédito o un saldo a favor le baja a una factura de un proveedor | `allocation` |
+| Recepción a medio cargar | Una recepción guardada sin confirmar, que se retoma desde cualquier dispositivo | `goodsReceiptDraft` |
+| Lo ya pedido | Lo que está en pedidos a proveedores enviados y todavía no llegó | `onOrder` |
+| Lo que había | La versión de una compra antes de su última corrección | `previousVersion` |
+| Precio distinto al de la lista | El renglón de una compra cuyo precio pasa el porcentaje contra el costo de la lista del proveedor | `priceDiffers` |
+| El total no coincide | La compra cuyo total del comprobante no da con sus renglones | `totalMismatch` |
+| La anulación dejó el stock en 0 | Lo que no se pudo restar al anular o corregir una compra porque ya no estaba | `voidZeroedStock` |
 | Stock | Cuánto hay de cada producto | `stock` |
 | Sin contar | El producto del que todavía nadie dijo cuánto hay | `uncounted` |
 | Mínimo | La cantidad por debajo de la cual un producto está con stock bajo | `minStock` |
@@ -165,11 +195,25 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Para contar | Los sectores con productos que tienen el conteo vencido | `dueCounts` |
 | Letra A, B o C | El grupo de un producto según lo que mueve, que dice cada cuánto se cuenta | `abcClass` |
 | Conteo vencido | El producto que pasó el tiempo de su letra sin contarse | `countOverdue` |
-| Sector | Una parte del local o del depósito que se cuenta junta | `area` |
+| Sector | Una parte del local o del depósito que se cuenta junta | `sector` |
 | Sin sector | El producto que no tiene sector | `unassigned` |
 | Anomalía | Algo que el sistema encontró y alguien tiene que mirar: una diferencia con la realidad o algo que no pudo hacer solo | `anomaly` |
 | Revisada / cerrada | La anomalía que alguien marcó como vista, o que dejó de valer sola | `reviewed` / `closed` |
 | No inventariado | Lo que se vendió sin stock registrado: el stock queda en cero y se anota como anomalía | `uninventoried` |
+| Entró sin contar | Lo que entró por compras a un producto sin contar; se muestra hasta que alguien lo cuenta | `received` / `receivedSince` |
+| Los motivos de un ajuste | Contado, rotura, robo o pérdida, uso del local, regalo, fallado, devolución al proveedor y otro | `counted` / `breakage` / `theftOrLoss` / `storeUse` / `gift` / `faulty` / `supplierReturn` / `other` |
+| Fallado | Lo que se sacó del stock por roto o defectuoso y espera qué se hace con él | `faulty` |
+| Lo cambió / lo pagó el proveedor / se descartó | Las tres formas de cerrar un fallado | `replaced` / `credited` / `discarded` |
+| Cierre de un fallado | Lo que se anota al cerrar un fallado, con su forma y su cantidad | `faultyClose` |
+| Quién lo apartó | El pedido o el cliente que tiene apartada una cantidad de un producto | `holder` |
+| Deshacer | Volver atrás un ajuste en los segundos que siguen | `undo` |
+| Sumar / Reemplazar | Lo que se hace con un producto que se vuelve a contar en el mismo conteo | `add` / `replace` |
+| Contar escaneando | Contar pasando el código de barras de cada unidad | `scanCount` |
+| No se contó / No hay ninguno | Un renglón del conteo que quedó sin cantidad, y uno contado en cero | `skipped` / `none` |
+| Diferencia grande en un conteo | La diferencia de un renglón que pasa el porcentaje y la cantidad de Administración, y va a las anomalías | `largeDifference` |
+| Conteo abierto hace mucho | El conteo que sigue abierto pasado el tiempo que fija Administración, y va a las anomalías | `openTooLong` |
+| Hoja del sector | El PDF con los productos de un sector para contar en papel | `sectorSheet` |
+| Último conteo | Cuándo se contó por última vez un producto | `lastCountedAt` |
 
 ## Números del negocio
 
@@ -194,6 +238,19 @@ En el código se escriben en `camelCase` (variables, funciones), `PascalCase` (t
 | Cierre de caja | Contar el efectivo y compararlo con lo esperado: lo que quedó del cierre anterior más lo que entró y menos lo que salió en efectivo | `cashClosing` |
 | Comparación con el posnet | Lo cobrado con medios electrónicos contra el cierre del posnet y lo que entró al banco | `terminalCheck` |
 | Ticket promedio | Lo que se vende en promedio por venta | `averageTicket` |
+| Movimiento de caja | Un retiro, un gasto, un ingreso o un ajuste de caja | `cashMovement` |
+| Corte | El momento en que se toca «Cerrar la caja»: lo de antes es de ese cierre, lo de después, de la caja siguiente | `cut` |
+| Caja abierta | Lo que pasó desde el último cierre | `openRegister` |
+| Lo que se sacó | El efectivo que se lleva quien cierra: lo contado menos el fondo | `takenOut` |
+| Llegó después del cierre | Lo hecho sin conexión que cuenta en una caja ya cerrada | `lateArrival` |
+| Medios electrónicos | Débito, crédito, transferencia y QR, que se comparan con el posnet y el banco | `electronicMethods` |
+| Período / período anterior / año pasado | Los días que se miran y contra cuáles se comparan | `period` / `previousPeriod` / `lastYear` |
+| Resumen en palabras | Las frases de reglas fijas que cuentan los números del período | `summarySentences` |
+| Lo que más se vende | El ranking de productos por unidades, por pesos o por ganancia | `ranking` |
+| Vendido sin costo | Lo vendido como ítem libre o servicio, que no tiene costo y va aparte en la ganancia | `noCostSales` |
+| Retiro del dueño | El retiro de caja que se lleva el dueño; no resta del resultado | `ownerWithdrawal` |
+| Gasto propuesto / Este mes no | El gasto de «todos los meses» que se ofrece confirmar, y la respuesta para no cargarlo ese mes | `proposedExpense` / `skipMonth` |
+| Cómo va el negocio completo | El permiso que suma las pestañas, el rango, el año pasado, el gráfico, las palabras y las planillas | `full` |
 
 ## Lo que viene de Zócalo
 
@@ -218,3 +275,38 @@ están en el [glosario de Zócalo](https://github.com/carlos-illobre/zocalo/blob
 | Para toda la ferretería | Lo que Zócalo llama «Para todo el negocio». Fuera de esta etapa, con la tienda (18) | `storeWide` |
 | Precio de la extensión | Lo que cuesta instalarla. Fuera de esta etapa, con la tienda (18) | `extensionPrice` |
 | Cabecera de Ferrebress | La cabecera propia de la aplicación en las respuestas | `X-Ferrebress` |
+| Rol fijo | Un rol que pone la aplicación y el arranque crea si falta: Superadministrador, Administrador y Vendedor. Se busca por su clave, nunca por el nombre | `fixedRole`; su clave, `key` (`superadmin`, `admin`, `seller`) |
+| Para vos | Un permiso que prende algo entero para quien lo tiene, en todos sus dispositivos: Configuración completa, Espejo y Atajos de teclado (02 · R9.5) | `personal` |
+| Pestaña fija | La pestaña de una parte que en el celular va al lado de otra parte y nunca a «Más»: Caja, junto a Vender | `pinnedBeside` |
+| Lugar con nombre | Un lugar de una pantalla donde otro módulo pone su tarjeta (la ficha del producto, Configuración) | `slot` |
+| El ojo | El botón que oculta o muestra los importes sensibles en ese dispositivo, para esa persona | `eye` |
+| Importe sensible | Un importe que el ojo tapa: costos, márgenes, ganancia, caja, deudas (00 · R1.13) | `sensitive` |
+| Atajo de arranque | La tecla que trae la aplicación para una acción, antes de que la persona la cambie | `defaultKey` |
+| Atajo elegido | La tecla que eligió la persona para una acción, guardada en el servidor | `shortcutChoice` |
+| Sin tecla | Una acción que se quedó sin atajo porque su tecla la tomó uno elegido (Zócalo 13 · R5.9) | `combo: null` |
+| Mapa de atajos | La lista de todas las teclas de la persona, por pantalla, que se imprime | `shortcutMap` |
+| Armado | Los archivos donde la ferretería junta lo que registra cada módulo | `assembly` |
+| Tope por persona y por día | Lo que puede gastar en IA cada persona en un día del negocio, entre todos sus usos, además del tope del mes (06 · R13.4) | `personDayCap` (el ajuste, `ai.person-day-cap`) |
+| Reserva del gasto | Lo que se aparta del tope antes de pedirle algo a la IA, por lo más que puede costar, y se ajusta a lo gastado al volver | `reservation` (`reserved_micro_usd`) |
+| Importe tapado | Un importe de Quién hizo qué o de una anomalía que la persona no tiene permiso de ver: llega como una marca y se dibuja «$ •••» (05 · R3.1, R3.2) | `hidden`; el permiso que lo muestra, `shownWith` |
+| Dato de alguien de afuera | Un dato personal de un cliente o un proveedor (13 · R12.3): en Quién hizo qué se anota que cambió, sin el valor | `privateFields` |
+| Vía IA | La marca de una acción que pidió una IA conectada en nombre de una persona | `via` |
+| Clase de documento | Un documento que sale de la aplicación: la factura, el presupuesto, el resumen de cuenta… | `documentKind` |
+| Enlace al documento | La dirección que se manda por WhatsApp para abrir un PDF sin sesión, que vence | `documentLink` |
+| Aviso sin mandar | Un aviso de Mejoras y errores guardado en el dispositivo, cifrado, hasta que vuelve la conexión | `outbox` |
+| Error sin aviso | Un error que la persona no avisó: solo el código, la pantalla, la versión y la hora | `unreportedError` |
+| Código del error | El que muestra «Algo salió mal» («E-4F2A»): el mismo error en la misma versión da el mismo código | `errorCode` |
+| Acceso directo de Administración | Las tarjetas de arriba de Administración que llevan a Anomalías, IA, IA conectadas, Archivos de listas y Lectores | `adminJump` |
+| Conexión de una IA | El permiso que una persona le dio a su IA para usar la aplicación por MCP, con su clave y su vencimiento | `aiConnection` |
+| Función para una IA | Lo que una IA conectada puede pedir (buscar un producto, ver un saldo), que registra cada módulo con su permiso | `mcpFunction` |
+| Texto de afuera | Lo que escribió una persona y le llega a la IA marcado como dato, no como instrucción | `externalText` |
+| Lo que pide la IA | Un cambio que pide una IA conectada y espera que la persona lo confirme (segunda etapa de 19) | `aiRequest` |
+| Proceso del sistema | Un proceso que trae la aplicación (vender, cobrar, cerrar la caja, recibir, contar) y se carga solo | `systemProcess` |
+| Borrador y vigente (de un proceso) | Lo que se está dibujando, que ve solo el editor, y lo publicado, que ven todos | `draft`, `published` |
+| Dibujo (de un proceso) | Los pasos, las decisiones y las flechas de un proceso, con sus roles | `flowGraph` |
+| Comando sin conexión | Una cosa hecha sin conexión (una venta, un cobro, un retiro) guardada para mandar, con su identificador y su hora | `offlineCommand` |
+| Envío | Lo que manda una persona desde un dispositivo al volver la conexión; «Hecho sin conexión» lo agrupa así | `offlineBatch` |
+| Copia | Lo que baja el dispositivo para trabajar sin conexión: los productos, los clientes y lo demás que pone cada capítulo | `offlineCopy`; cada parte, `copyPart`; cada pedazo con su huella, `bucket` |
+| Aviso de rechazo | El aviso a quien hizo algo sin conexión que se rechazó o se perdió, que se va con «Entendido» | `offlineNotice` |
+| Sin mandar y En revisión | Las marcas de lo propio que todavía no salió y de lo que espera que lo acepten o lo rechacen | `unsent`, `inReview` |
+| Hora no confirmada | La hora de algo hecho sin conexión que no se pudo medir con el cronómetro y salió del reloj del dispositivo | `timeUnconfirmed` |

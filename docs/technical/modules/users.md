@@ -3,6 +3,7 @@
 Cómo se construye el capítulo [02 · Personas](../../chapters/02-users/rules.md). Las secciones 1 a 13
 son la etapa a (personas y sesiones), **aprobada por Carlos**; las 14 a 24, la etapa b (roles y
 permisos), corregida con sus dos revisiones y **aprobada por Carlos**, con la prueba de punta a punta. Las
+sección 25, la 1.5 y los permisos de rol (los tres roles fijos, el catálogo que declara cada módulo y lo que cambia con «Usuarios completo» hecho permisos), es del diseño técnico de toda la aplicación y está **por aprobar**. Las
 revisiones independientes están en [users-design-review.md](users-design-review.md) y
 [users-security-review.md](users-security-review.md); este diseño ya las incorpora.
 
@@ -377,24 +378,24 @@ Migración `003-roles` del esquema `users`, con claves foráneas:
 
 | Tabla | Columnas | Para qué |
 |---|---|---|
-| `users.roles` | `id` uuid, `name` (hasta 40 letras, NFC), `description` (hasta 200, nula), `system` boolean, `version` integer, `created_at` | Los roles (R7.3). `system` marca al Administrador: no se borra y recibe los permisos nuevos (R7.4). Índice único sobre `lower(name)` y otro, parcial, que deja un solo `system` |
+| `users.roles` | `id` uuid, `name` (hasta 40 letras, NFC), `description` (hasta 200, nula), `key` texto nulo (migración `004-role-keys`, § 25), `version` integer, `created_at` | Los roles (R7.3). `key` marca los roles fijos (`superadmin`, `admin` y los que registra la ferretería): por ella los busca el arranque, nunca por el nombre (§ 25). Índice único sobre `lower(name)` y otro sobre `key` |
 | `users.role_permissions` | `role_id` → `roles` (`on delete cascade`), `permission`; clave de los dos | Qué permisos da cada rol |
 | `users.user_roles` | `user_id` → `users` (`on delete cascade`), `role_id` → `roles` (`on delete restrict`); clave de los dos; índice por `role_id` | Qué roles tiene cada persona (R7.5). Borrar a quien nunca entró se lleva sus roles; un rol que alguien tiene no se puede borrar ni por error (R7.3, R4.3) |
 | `users.known_permissions` | `permission`, clave | Los permisos que el sistema ya conoce, para saber cuáles son nuevos (§ 16) |
 | `users.users` | `roles_changed_by` uuid nulo, `roles_changed_at` nulo | Quién le cambió los roles por última vez, para «Ya no tenés permiso» (R7.8). Lo que tenía antes lo sabe la aplicación, que compara la persona de antes con la nueva |
 
-- **El traspaso** (R7.10): crea el rol Administrador (`system = true`), sin permisos, y se lo da a
+- **El traspaso** (R7.10): crea el rol Administrador (hoy con `key = 'admin'`, § 25), sin permisos, y se lo da a
   todas las personas que ya existen. Los permisos se los suma el arranque, como a cualquier permiso
   nuevo (§ 16): un solo camino.
-- **El primer Administrador** (R1.2): el comando y la carga de las pruebas de punta a punta le dan el
-  rol `system`.
+- **El primer Administrador** (R1.2): el comando y la carga de las pruebas de punta a punta le dan los roles
+  `superadmin` y `admin` (§ 25).
 - **La baja conserva los roles** (R4.3): no se tocan; las consultas que cuentan quién tiene un rol o
   un permiso miran solo a las personas activas.
 
 ## 16. Los permisos
 
-- **Una lista fija en el código,** compartida por el servidor y la aplicación:
-  `src/shared/contracts/permissions.ts`. Cada permiso tiene su id en inglés, la parte a la que
+- **El catálogo que declara cada módulo** (ADR-027), compartido por el servidor y la aplicación:
+  `src/shared/contracts/permissions/<module>.ts`, armado en `src/shared/assembly/permissions.ts` (§ 25). Cada permiso tiene su id en inglés, la parte a la que
   pertenece, su nombre y su explicación en castellano (los de R7.1 y Zócalo 08 · R1.2) y los que incluye:
 
   | Id | Nombre | Parte | Incluye |
@@ -405,10 +406,10 @@ Migración `003-roles` del esquema `users`, con claves foráneas:
   | `roles.manage` | Administrar roles | Usuarios | `users.view` |
   | `offline.work` | Trabajar sin conexión | Sin conexión | |
 
-  Cada capítulo que llega suma sus filas ahí, con la parte nueva. `can(person, id)` también vive en
+  Cada módulo suma su archivo, con su grupo (§ 25). `can(person, id)` también vive en
   `shared/`: la usan el marco y los módulos de la aplicación sin depender de `sign-in`.
 - **Un permiso nuevo** (R7.4): al arrancar, el servidor compara la lista con `known_permissions`; los
-  que faltan se anotan y se le suman al rol `system`, en una transacción, con su línea en la auditoría
+  que faltan se anotan y se suman a los roles fijos como dice § 25, en una transacción, con su línea en la auditoría
   (`role.permissions-added`, hecha por el sistema). Un permiso que alguien le sacó al Administrador
   no vuelve solo: solo se suman los nuevos de verdad.
 - **Un permiso que ya no está en la lista** (por ejemplo, al volver a una versión anterior) se ignora
@@ -448,22 +449,22 @@ Migración `003-roles` del esquema `users`, con claves foráneas:
 
 Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a. Las formas, en
 `src/shared/contracts/users.ts` y `roles.ts`, estrictas: un campo que no está en el contrato
-(`system`, por ejemplo) da `400`.
+(`key`, por ejemplo) da `400`.
 
 | Ruta | Permiso | Qué hace | Consultas |
 |---|---|---|---|
 | `GET /api/roles` | `roles.manage` | Los roles con descripción, permisos y versión. Quiénes los tienen sale de `GET /api/users`, que ya trae los roles de cada persona, activas y dadas de baja (E60) | 2 |
 | `POST /api/roles` | `roles.manage` | Crear (también duplicar, que arma el cuerpo en la aplicación): `{ name, description?, permissions, give? }`. `409 role-name-taken`, `400` sin permisos, `409 too-many-roles` con 100 roles | 8 + 4 con personas, con § 19 |
 | `POST /api/roles/:id` | `roles.manage` | Guardar todo junto (R7.13): `{ version, name?, description?, permissions?, give?, take? }`; un nombre que ya tiene otro, `409 role-name-taken` | 11 + 4 con personas, con § 19 |
-| `POST /api/roles/:id/delete` | `roles.manage` | `{ version }`. `409 role-in-use` si alguien lo tiene (también una persona dada de baja), `409 system-role` si es el Administrador | 7, con § 19 |
+| `POST /api/roles/:id/delete` | `roles.manage` | `{ version }`. `409 role-in-use` si alguien lo tiene (también una persona dada de baja), `409 system-role` si es el Administrador o el Superadministrador (§ 25) | 7, con § 19 |
 | `POST /api/users/:id/roles` | `roles.manage` | Los roles de una persona: `{ version, roles }`, al menos uno (`400 no-roles`). La usan la tarjeta de la persona y el diálogo de autorizar; la pestaña Roles no (sus personas van con el rol) | 12, con § 19 |
-| `GET /api/permissions/:id/holders` | sesión | Para «Sin permiso» (R7.7): los roles que tienen ese permiso y, de las personas activas que lo tienen, solo el nombre (nunca el correo: sin nombre, «Sin nombre»); quiénes tienen `roles.manage` | 4 |
+| `GET /api/permissions/:id/holders` | `users.view` (§ 25) | Para «Sin permiso» (R7.7): los roles que tienen ese permiso y, de las personas activas que lo tienen, solo el nombre (nunca el correo: sin nombre, «Sin nombre»); quiénes tienen `roles.manage` | 4 |
 | `GET /api/start` | ninguno | Ya estaba; la persona suma roles, permisos y quién le cambió los roles | 0 con la persona en memoria; 2 si no |
 
 - **Cambian las de la etapa a:**
   - `GET /api/users` pide `users.view` y suma, una sola vez, la lista de roles (id, nombre y
-    descripción) y los ids de los roles de cada persona: con eso salen las pastillas y el filtro por
-    rol (R3.1, E54) sin pedir `roles.manage`; y de cada persona, si tiene algún permiso que quien
+    descripción) y los ids de los roles de cada persona: con eso salen las pastillas (R3.1, E54); el filtro por rol se ve con `roles.manage` (02 · R9.2,
+    § 25); y de cada persona, si tiene algún permiso que quien
     mira no tiene (`outranks`, R7.11), así sus botones no aparecen. Dos consultas más (5).
   - Autorizar pide `users.manage` y `roles.manage` y suma `roles` (al menos uno), en la misma
     sentencia que guarda a la persona: un rol que no existe la frena por la clave foránea (`400`).
@@ -474,7 +475,7 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   - Cambiar el correo, dar de baja y de alta piden `users.manage` y que la persona no tenga más
     permisos que quien lo hace (R7.11, `403 outranked`): una consulta más cada una (2, 8 y 2). La
     baja pasa a § 19, con el bloqueo y el primer conteo en una sola consulta.
-  - Ver las sesiones y los celulares pide `users.view`; cerrar, cerrar todas, cortar y «Se perdió un
+  - Ver las sesiones y los celulares pide `users.cut` (02 · R9.2, § 25); cerrar, cerrar todas, cortar y «Se perdió un
     celular», `users.cut` y R7.11 (un celular de alguien con más permisos no aparece en «Se perdió un
     celular»): una consulta más cada una, los permisos de esas personas en una sola.
   - Entrar con Google o con la huella y `/api/start` sin la persona en memoria suman sus roles, sus
@@ -525,7 +526,7 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
 
 - **Nunca sin quien administre** (R1.3, E04, E05, E56, E59): todo cambio de roles (crear, cambiar,
   borrar, cambiar los roles de alguien) y la baja corren en una transacción que primero bloquea la fila del
-  rol `system` (`select … for update`; hay uno solo, § 15): todos esos cambios pasan de a uno. Bajo
+  rol `superadmin` (`select … for update`; hay uno solo, § 25): todos esos cambios pasan de a uno. Bajo
   el bloqueo, quien lo pide tiene que seguir activo y con el permiso que hace falta (`roles.manage`, o
   `users.manage` para la baja): un pedido que estaba en camino cuando se lo sacaron da `403
   forbidden` y no guarda nada (revisión de seguridad, 32). Dentro,
@@ -550,8 +551,8 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   `rolesChangedBy` / `rolesChangedAt`. `can()` (de `shared/`) la usan el marco y las pantallas. La
   persona guardada en el dispositivo para entrar sin conexión (`offline/option.ts`) guarda también
   roles y permisos (R7.9, E52).
-- **El menú** (Zócalo 00 · R1.8): cada opción y pestaña puede decir el permiso que pide (`permission` en
-  `menu.ts`); sin él, no aparece. Usuarios aparece con `users.view`, que tienen los cuatro permisos de
+- **El menú** (Zócalo 00 · R1.8): cada opción y pestaña puede decir el permiso que pide (`need` en el registro del menú,
+  frame.md § 7.1); sin él, no aparece. Usuarios aparece con `users.view`, que tienen los cuatro permisos de
   R7.1. Al abrir se elige la primera permitida (Zócalo 00 · R1.4).
 - **Saber que cambió** (R7.8) sin pedidos extra: la cabecera `X-Ferrebress` de cada respuesta suma
   `p=<huella de los permisos de la sesión>` (8 caracteres). Si cambia, la aplicación vuelve a pedir
@@ -713,9 +714,9 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
 | E47 | La prueba que recorre las rutas y una por ruta: sin el permiso, `403 forbidden` y la sesión sigue |
 | E48, E49 | Del servidor (las dos memorias se borran al cambiar, también si un pedido lee a la vez) y de la aplicación (la cabecera cambia, se vuelve a pedir la persona, «Ya no tenés permiso», también cuando cambian los permisos de un rol) |
 | E50 | De las rutas: dar acceso con una sesión vieja da `confirm-first`, también sacar un rol y poner otro; quitar, no |
-| E51 | Del arranque: un permiso nuevo se le suma solo al rol `system`, una vez y con su línea; uno que no está en la lista no se borra |
+| E51 | Del arranque: un permiso nuevo se le suma solo a los roles fijos de § 25, una vez y con su línea; uno que no está en la lista no se borra |
 | E52 | De la aplicación: sin conexión usa los permisos guardados; de las rutas, confirmar una entrada sin conexión pide `offline.work` |
-| E54 | De la pantalla: las pastillas y el filtro por rol, con solo `users.view` |
+| E54 | De la pantalla: las pastillas con solo `users.view`; el filtro por rol, con `roles.manage` (§ 25) |
 | E55 | Cada cambio de roles deja su línea con antes y después, con los nombres |
 | E56, E59, E04, E05 | De la regla: sacarse a sí mismo y dejar sin quien administre, por cada camino (también borrar), contando solo a quien ya entró; el bloqueo, a mano |
 | E58 | De las rutas: cambiar el correo, dar de baja o de alta y cortar a alguien con más permisos dan `outranked`; de la pantalla, los botones no aparecen |
@@ -761,3 +762,189 @@ cabecera; una unitaria no lo cubre entero.
     Depende de 7, 8 y 9.
 11. **Las capturas** (pruebas de captura de la pestaña y del manual) **y el manual** (tareas de roles).
     Depende de 10.
+
+## 25. La 1.5 y los permisos de rol
+
+Lo que suma el diseño técnico de toda la aplicación sobre la etapa b: los tres roles fijos
+(Superadministrador, Administrador y Vendedor), el catálogo de permisos que declara cada módulo
+([ADR-027](../adr/ADR-027-role-permissions.md)), «Usuarios completo» hecho dos permisos (02 · R9.2) y
+las pantallas en la vista 1.5 ([ADR-026](../adr/ADR-026-view-v15.md)). Lo de las secciones 14 a 24
+sigue; donde esta sección dice otra cosa, manda esta.
+
+### 25.1. Qué resuelve
+
+| Reglas | Escenarios | Dónde |
+|---|---|---|
+| 02 · R7.1, R9.2 a R9.4; Zócalo 02 · R7.1 | 02 · E66, E70, E71, E94 | § 25.3 |
+| 02 · R7.4, R8.2, R8.3; Zócalo 02 · R7.4 | 02 · E82, E84, E88, E92 | § 25.2, § 25.4 |
+| Zócalo 02 · R7.14 | 02 · E83 | § 25.5 |
+| Zócalo 02 · R7.15, R7.11 (el único Superadministrador) | Ninguno escrito: las pruebas nombran la regla (§ 25.10) | § 25.5 |
+| 02 · R9.2 («Administrar roles», «Cortar sesiones y huellas», el «Sin permiso» completo) | 02 · E86, E87; Zócalo 02 · E81, E85, E86, E87, leídos con 02 · R9.3 | § 25.6, § 25.7 |
+| 02 · R9.5 a R9.7 | — (los prueba cada «Para vos» en su diseño) | § 25.3 |
+
+- **Zócalo 02 · E88** («se instala Procesos») se lee como «llega un permiso nuevo»: es 02 · E88.
+- **Zócalo 02 · E89 a E91 y 02 · E91** son de instalar y desinstalar «Usuarios completo»: quedan fuera
+  de esta etapa, con la tienda (02 · R8.9, R9.6).
+
+### 25.2. Entidades
+
+**Migración `004-role-keys`** del esquema `users`:
+
+- `users.roles` suma `key` (`text` nulo, índice único): la clave de un rol fijo. Los roles que arma
+  el negocio la tienen nula. **El arranque busca los fijos por la clave, nunca por el nombre**, que el
+  negocio puede cambiar (Zócalo 02 · R7.4, R7.15).
+- El rol que tenía `system = true` pasa a `key = 'admin'`, y la columna `system` y su índice se
+  borran.
+- Se crea el rol Superadministrador (`key = 'superadmin'`). **A quién se le da al pasar de la
+  instalación de hoy** es una pregunta para Carlos (§ 25.10); mientras no conteste, la migración no se
+  escribe.
+- `users.known_permissions` sigue.
+
+En una instalación nueva, el comando del primer Administrador (R1.2) le da los roles `superadmin` y
+`admin` (Zócalo 02 · R7.4).
+
+### 25.3. El catálogo de permisos y los roles fijos
+
+- **`users` declara sus cuatro permisos** en `src/shared/contracts/permissions/users.ts`
+  (`users.view`, `users.manage`, `users.cut`, `roles.manage`, grupo Usuarios); `offline.work` pasa a
+  `permissions/offline.ts`, del módulo `offline`. La lista única de hoy (`permissions.ts`, con
+  `permissionGroups`) se borra: el catálogo lo arma `src/shared/assembly/permissions.ts`
+  ([assembly.md](assembly.md)), con **el orden de los grupos** de 02 · E66 (Usuarios, Vender,
+  Catálogo, Depósito, Compras, Clientes, Caja, Negocio, Mejoras y errores, Procesos, Sin conexión,
+  Administración, Configuración y Conectar una IA).
+- **Lo incluido se cierra en el catálogo** (`includes` y `extends`, ADR-027), y la pantalla del rol
+  tilda lo incluido con candado (E70, E94). «Vender sobre el límite» y «Ajustar la caja» no los incluye
+  nadie (E66): lo prueba el catálogo.
+- **Los roles fijos** los registra cada lado en el armado:
+  - `superadmin` y `admin` son de `users` (genéricos);
+  - `seller` (Vendedor) lo registra la ferretería en `src/shared/assembly/roles.ts`: `{ key: 'seller',
+    name: 'Vendedor', description, permissions }`, con los siete de 02 · R8.2 por su identificador
+    (los fija el diseño de cada uno: `sales`, `customers`, `cash`). Ninguno de los que reemplazan a
+    las extensiones (R8.3).
+  - El mismo archivo trae **el texto del único Superadministrador** (`soleSuperadminNote`: «Es el
+    único que puede cargar la clave de la IA y el certificado de ARCA», 02 · R7.4), porque nombra lo
+    de la ferretería.
+- **El arranque** (`users/roles/boot.ts`, reglas puras en `boot-rules.ts`), en una transacción, bajo el
+  bloqueo de la fila de `superadmin` (§ 19), con su línea en la auditoría hecha por el sistema:
+  1. **Crea los fijos que faltan,** por la clave: `superadmin` con todos los permisos, `admin` con
+     todos menos los `superadmin`, y cada uno de la ferretería con los suyos.
+  2. **Los permisos nuevos** (los que no están en `known_permissions`): al Superadministrador y, salvo
+     los `superadmin`, al Administrador; a ningún otro rol, tampoco a Vendedor (Zócalo 02 · R7.4;
+     02 · E88). Se anotan en `known_permissions`.
+  3. **Lo incluido:** cada rol recibe lo que incluyen los suyos (una versión nueva puede sumar una
+     inclusión) (`role.permissions-added`).
+  4. **Lo cerrado:** se sacan los permisos `superadmin` de todo rol que no sea el Superadministrador, y
+     el Superadministrador recibe los que le falten (Zócalo 02 · R7.15) (`role.permissions-removed`,
+     `role.permissions-added`).
+  Correrlo dos veces no cambia nada. Su prueba nombra 02 · E82, E84 y E88.
+
+### 25.4. Lo que pide cada ruta (cambia sobre § 18)
+
+| Ruta | Antes | Ahora | Por qué |
+|---|---|---|---|
+| `GET /api/permissions/:id/holders` | sesión | `users.view` | El «Sin permiso» completo lo ve quien tiene «Ver las personas» (02 · R9.2, E86) |
+| `GET /api/users/:id/access` (sesiones y celulares) | `users.view` | `users.cut` | Las sesiones y los celulares en la tarjeta son de «Cortar sesiones y huellas» (02 · R9.2; Zócalo 02 · E85) |
+| La cuenta de sesiones de cada persona en `GET /api/users` | con la lista | solo con `users.cut` | Lo mismo: sin el permiso, la lista no la trae |
+| `POST /api/roles/:id/delete` | `409 system-role` con el Administrador | también con el Superadministrador | Zócalo 02 · R7.4, R7.15 |
+
+- **El filtro por rol** de Usuarios (R3.1) se ve con `roles.manage` (02 · R9.2). Los datos ya llegan con
+  `GET /api/users`: el filtro lo arma el modelo solo si `can(person, 'roles.manage')`.
+- **La pestaña Roles** se ve con `roles.manage` (E87), y en ella se cambian también los permisos de los
+  roles fijos (E87): `admin` y `seller` se pueden renombrar y cambiar, no borrar; `superadmin`, renombrar
+  y sumar permisos, sin sacarle los `superadmin` (§ 25.5).
+
+### 25.5. Lo cerrado y el Superadministrador (Zócalo 02 · R7.14, R7.15, R7.11)
+
+Todo en la transacción de § 19 (el bloqueo pasa a la fila de `superadmin`), en `roles/rules.ts`, puro:
+
+- **Lo cerrado lo da solo quien lo tiene** (R7.14, 02 · E83): crear o guardar un rol que suma un permiso
+  `superadmin`, duplicar uno que los tiene, darle a una persona un rol que los tiene (en la tarjeta, al
+  autorizar y con `give`) pide tener ese permiso, además de `roles.manage`: si no, `403 { error:
+  'forbidden', permission }` y no se guarda nada. En la aplicación, esas casillas y esos roles se ven
+  sin poder tocarse, con el porqué en «?» (Zócalo 02 · R7.14); al autorizar, el selector ofrece los que
+  se pueden dar (E83).
+- **El Superadministrador no se borra y no pierde lo suyo** (R7.15): borrarlo, `409 system-role`;
+  destildarle un permiso `superadmin`, `409 superadmin-permissions`.
+- **Siempre lo tiene alguien activo que ya entró** (R7.15): el conteo de § 19 suma el rol
+  `superadmin`; si queda en cero (dar de baja a la última, sacárselo, borrarla), `409
+  last-superadmin`; sacárselo a sí mismo, `self`.
+- **Nadie actúa sobre quien tiene más** (R7.11, § 18) ya cubre al Superadministrador: tiene permisos que
+  nadie más tiene. **Al único Superadministrador activo**, en su propia tarjeta, los botones que no
+  aparecen (sacarse el rol, darse de baja) los reemplaza una línea con `soleSuperadminNote` (02 · R7.4).
+  La lista de Usuarios trae, de cada persona, `soleSuperadmin` (un booleano, en la misma consulta del
+  conteo).
+- **Los errores nuevos,** con su texto: `last-superadmin`, `superadmin-permissions`.
+
+### 25.6. «Sin permiso» completo, solo con «Ver las personas»
+
+El marco (frame.md § 7.7) arma el desplegable (para qué sirve el permiso, los roles que lo tienen, quién
+lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la vista solo qué falta,
+«Ir a <primera opción>» y «Copiar el pedido» (02 · E86). La ruta lo controla igual (§ 25.4).
+
+### 25.7. Pantallas en la 1.5
+
+- **Más → Usuarios** es una opción de Más que exporta `users` (`moreOption`, frame.md § 7.1), con tres
+  pestañas: Usuarios (`users.view`), Roles (`roles.manage`) y Quién hizo qué (`audit-log.view`, que
+  pone `audit-log`). Sin `roles.manage`, Usuarios y Quién hizo qué (Zócalo 02 · E81).
+- **Los modelos no cambian:** `modules/users/` (la lista, la tarjeta, autorizar, `roles/draft.ts`,
+  `roles/search.ts`) y lo que muestran. **La vista** pasa a `views/v15/users/`, con las maquetas
+  `docs/design/mockups/v15/desktop|phone/users/` y `…/roles/`, desde las piezas del kit (`ui/`). Lo que
+  la tarjeta muestra según el permiso (sesiones y celulares solo con `users.cut`, E85; el filtro por rol
+  solo con `roles.manage`) lo decide el modelo con `can()`; la vista solo dibuja.
+- **El teclado** de las dos pestañas (§ 20) pasa a `modules/users/shortcuts/keys.ts`
+  (keyboard-shortcuts.md § 7.3), con el nombre de cada acción; la O sigue siendo del modo.
+- **Los textos** que nombran permisos usan el nombre del catálogo, nunca uno escrito a mano.
+
+### 25.8. Seguridad (suma a § 21)
+
+- **Lo cerrado lo controla el servidor siempre,** en la misma transacción que guarda, contra lo que hay
+  en la base: la aplicación solo lo muestra apagado.
+- **El bloqueo único** pasa a la fila de `superadmin`, que existe siempre (el arranque la crea).
+- **`holders` y `access` piden su permiso:** sin `users.view` no se sabe quién tiene un permiso; sin
+  `users.cut`, no se ven las sesiones ni los celulares de otra persona.
+- **El arranque** corre con el sistema como autor y deja cada cambio en la auditoría.
+
+### 25.9. Lo que ofrezco y lo que pido
+
+**Ofrezco:** el arranque de los roles fijos, `registerFixedRole` para la ferretería (por
+`src/shared/assembly/roles.ts`), `moreOption` de Usuarios, y los cuatro permisos del grupo Usuarios.
+
+**Pido:**
+
+- **A `offline` (G7):** declarar `offline.work` en `permissions/offline.ts`.
+- **A `sales`, `customers` y `cash` (G5, G6):** los identificadores de los siete permisos de Vendedor
+  (02 · R8.2).
+- **A `audit-log` (G2):** la pestaña Quién hizo qué, con su `need`, en la opción Usuarios.
+- **A `ai` y a `invoicing` (G2, G6):** marcar `superadmin` en «Cambiar la clave de la IA» y «Cargar el
+  certificado de ARCA».
+
+### 25.10. Lo que decide Carlos
+
+- **R7.15 y el único Superadministrador de R7.11 no tienen escenario** en Zócalo ni en Ferrebress.
+  Las pruebas nombran la regla; si Carlos quiere, se escriben los escenarios en el capítulo 02.
+
+- **A quién se le da el Superadministrador al pasar de la instalación de hoy** (Zócalo 02 · R7.4 lo
+  dice para una instalación nueva, no para una que ya tiene personas):
+  - **(a, recomendada)** A las personas activas que ya entraron y tienen hoy el rol Administrador y
+    figuran como primer Administrador en el comando de la instalación; si no queda ninguna, a todas las
+    activas que ya entraron con el rol Administrador. Así la persona que instaló sigue pudiendo todo.
+  - **(b)** A todas las personas activas que tienen hoy el rol Administrador. Más simple, pero da la
+    clave de la IA y el certificado a quien hoy solo administra.
+
+### 25.11. Tareas
+
+En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 25.1.
+
+12. **El catálogo por módulo** (`permissions/users.ts`, borrar la lista única, el orden de los grupos)
+    con `Need` y `can(person, need)`. Pruebas: 02 · E66, E70, E94. Depende del catálogo de la base
+    (E1a).
+13. **Migración `004-role-keys` y el arranque de los roles fijos** (`boot.ts`, `boot-rules.ts`,
+    `registerFixedRole`, Vendedor desde el armado). Pruebas: 02 · E82, E84, E88, E92. Depende de 12 y de
+    la respuesta de § 25.10.
+14. **Lo cerrado y el Superadministrador** en las rutas de roles y de personas (§ 25.5). Pruebas: 02 ·
+    E83; Zócalo 02 · E83; y las que nombran R7.15 y R7.11 (el único Superadministrador). Depende de 13.
+15. **Los permisos nuevos en las rutas** (`holders`, `access`, la cuenta de sesiones) y el filtro por
+    rol. Pruebas: 02 · E86, E87; Zócalo 02 · E85. Depende de 12.
+16. **Las pantallas de Usuarios en la 1.5** (`views/v15/users/`, la opción de Más, los atajos en
+    `keys.ts`), con sus pruebas de captura en claro y oscuro, en el celular y la computadora. Depende de
+    14, 15 y del marco (frame.md, tarea 7).

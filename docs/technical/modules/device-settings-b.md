@@ -246,3 +246,54 @@ cambiar su lógica ni sus piezas (`AnimationsRow`, `TimeRow`, `InstallRow`, `Off
    `/api/me/passkey/remove` no avisa a `device-link`.
 6. **En la tarjeta propia de Usuarios, el celular en la mano** se puede quitar como en Configuración, con
    la misma lógica (R6.2).
+
+## 13. La 1.5 y los permisos de rol
+
+Lo que cambia en lo mío con «Configuración completa» hecho permiso (Zócalo 04 · R12; 02 · R9.2). La
+regla de qué vale y la pantalla en la 1.5 están en [device-settings.md](device-settings.md) § 13.
+
+### 13.1. Qué resuelve
+
+| Reglas | Escenarios | Dónde |
+|---|---|---|
+| Zócalo 04 · R12.1 (el corte con una línea) | Zócalo 04 · E77 | § 13.2 |
+| Zócalo 04 · R12.2, R12.3 (el nombre del dispositivo) | Zócalo 04 · E79 | § 13.3 |
+
+### 13.2. El recibo, solo con «Configuración completa»
+
+- **Sin el permiso,** «Se me perdió» corta lo mismo (la misma ruta, la misma lógica) y la tarjeta
+  muestra **una línea** con lo que cortó («Cortaste la sesión y la huella de Moto G»), sin el recibo
+  con un tilde por cosa (E77). **Con el permiso,** el recibo de § 7.
+- Lo decide el modelo de la pantalla con `can(person, 'device-settings.full')`; la ruta no cambia: es
+  lo propio, sin permiso (§ 3).
+
+### 13.3. El nombre del dispositivo
+
+- **Ponerlo, cambiarlo o borrarlo pide `device-settings.full`:** `POST /api/me/device-name` suma
+  `permissions.require('device-settings.full')` (403 «Sin permiso» sin él). Sin el permiso, el renglón
+  no está.
+- **Qué nombre se muestra sin el permiso** (Zócalo 04 · R12.2, E79: «el que arma el sistema con su
+  navegador») choca con que el nombre es del dispositivo y el permiso es de la persona: un dispositivo
+  que nombró alguien con el permiso, ¿cómo se ve en las sesiones de quien no lo tiene? Lo decide
+  Carlos (§ 13.5). Mientras tanto, este diseño sigue la opción recomendada.
+- **Con la opción (a):** el nombre se ve siempre (en la entrada, en Quién hizo qué, en Usuarios y en el
+  vínculo): no cambia nada de § 3 a § 5. E79 se cumple para un dispositivo que nunca nombró nadie con el
+  permiso.
+
+### 13.4. Tareas
+
+7. **El recibo de una línea** sin el permiso. Prueba: Zócalo 04 · E77. Depende de device-settings.md
+   § 13.8, tarea 8.
+8. **La ruta del nombre con el permiso** y el renglón solo con él. Prueba: Zócalo 04 · E79 (con la
+   opción que elija Carlos). Depende de 7.
+
+### 13.5. Lo que decide Carlos
+
+- **El nombre de un dispositivo que nombró alguien con «Configuración completa», en las sesiones de
+  quien no lo tiene:**
+  - **(a, recomendada)** Se ve siempre; ponerlo y cambiarlo pide el permiso. Es lo más simple, y el
+    nombre sirve a todos (al revisar Quién hizo qué, al cortar un celular). E79 vale solo para un
+    dispositivo sin nombre.
+  - **(b)** Quien no tiene el permiso ve, en lo suyo, el nombre que arma el sistema; los demás (Quién hizo
+    qué, Usuarios) ven el nombre. Cumple E79 al pie de la letra, pero el mismo dispositivo se llama
+    distinto según quién mira.

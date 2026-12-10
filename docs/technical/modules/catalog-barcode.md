@@ -440,3 +440,14 @@ Carlos antes de escribirlas.
 11. **La sección del código va debajo de la descripción,** antes del precio (§ 4).
 12. **La caja del código empieza vacía y no se espeja,** y **«Escanear» no está mientras se elige a qué
     producto cargarle un código** (§ 4).
+
+## 13. Lo que cambia con la 1.5 y la etapa c
+
+- **Las vistas pasan a la 1.5** ([ADR-026](../adr/ADR-026-view-v15.md)): `Camera.tsx` y `Scanner.tsx` a
+  `views/v15/ui/` y `views/v15/frame/`; el botón «Escanear» y el renglón del código, a
+  `views/v15/catalog/`. Los modelos y el lector (`platform/scanner/`) no cambian.
+- **Buscar por cualquier código** (07 · R3.2): el índice suma los códigos de todos los proveedores de un
+  producto unido (`catalog.product_codes`, [catalog-c.md](catalog-c.md), § 2); el código de barras sigue
+  siendo uno por producto, el del proveedor de los datos (07 · R12.2).
+- **Duplicados por código de barras** usan `barcodeKey` de § 2 (07 · R11.2, E92).
+- **Un combo** puede tener su código de barras (10 · R7.2): las mismas rutas.

@@ -1617,3 +1617,99 @@ Se pueden hacer a la vez, cada una con su dueño: 3, 6 y 9; después 7, 8 y 10.
 ## 22. Lo que tiene que decidir Carlos
 
 Nada: lo decidido está en § 1 y en las reglas.
+
+## 23. La 1.5 y los permisos de rol
+
+Lo que suma el diseño técnico de toda la aplicación: el espejo hecho permiso «Para vos» (Zócalo 03 ·
+R11.2; 02 · R9.2, R9.5) y el indicador en el marco de la 1.5 (ADR-026). Lo de las secciones 1 a 22
+sigue; donde esta sección dice otra cosa, manda esta.
+
+### 23.1. Qué resuelve
+
+| Reglas | Escenarios | Dónde |
+|---|---|---|
+| Zócalo 03 · R11.1 a R11.3; 02 · R9.2, R9.5 | 03 · E72 a E74; Zócalo 03 · E72 a E75 | § 23.2 |
+| Zócalo 03 · R11.4 | — (lo prueba keyboard-shortcuts.md) | § 23.4 |
+| 03 · R6.2, R9.1, R9.2, R9.8, R10.1, R10.3, R10.7, R10.9 | 03 · E61, E68, E75 | § 23.5 |
+
+### 23.2. El espejo, con el permiso «Espejo»
+
+- **El permiso** `device-link.mirror` («Espejo», grupo Configuración, `personal`) en
+  `src/shared/contracts/permissions/device-link.ts`. Vincular, el indicador, la conexión, el lector y
+  las fotos son de todos (Zócalo 03 · R11.1): no piden permiso.
+- **Una sola puerta:** el espejo (`platform/mirror/`) recibe `enabled()` desde el arranque (ADR-020,
+  ADR-027), que es `can(person, 'device-link.mirror')` de la persona de la sesión (los dos dispositivos
+  del vínculo son de la misma persona). Con la puerta cerrada:
+  - **no se manda ni se adopta nada:** `use-mirrored` se porta como `useState` y `mirror-query` pide
+    solo, como sin vínculo; la dirección no se espeja (E72);
+  - **el vínculo, el transporte, el indicador y lo que le pide algo al otro dispositivo siguen:** el
+    lector y la foto usan `mirrorByOwner` (§ 14.1), un valor por lado que **no pasa por la puerta**,
+    porque es del núcleo (E73, E74). Lo prueba una unitaria con la puerta cerrada.
+- **Al cambiar el permiso** (la huella `p`, users.md § 20), la puerta se vuelve a mirar en cada
+  dispositivo con su próximo pedido: al cerrarse, cada uno se queda en la pantalla que tenía y deja de
+  mandar (Zócalo 03 · R11.3, E75); al abrirse, el que tocó último manda su foto (`snapshot`), como al
+  vincular. **El protocolo no cambia:** un dispositivo con la puerta cerrada ignora lo que le llega del
+  espejo (lo descarta `runtime.ts`), así un dispositivo que todavía no se enteró no le cambia la
+  pantalla al otro.
+- **Sin el permiso no se ofrece:** el detalle del vínculo no muestra lo del espejo (el botón que lleva
+  a la pantalla del otro), y la tostada «Vinculados: fuiste a la pantalla de la compu» no sale.
+
+### 23.3. El indicador en la 1.5
+
+- **Las piezas no cambian de lógica:** `Indicator`, `Detail`, `Code`, `Read` y `Confirm` siguen
+  saliendo de la máquina de estados (§ 8). **La vista** pasa a `views/v15/device-link/` y se pone en el
+  marco 1.5 por la composición de la vista (`views/v15/index.tsx`), como hoy en `basic`: en la tarjeta
+  de la conexión de la computadora y debajo del título en el celular (frame.md § 7.5). `wantsCard`
+  sigue igual.
+- **El teclado** (Alt D, R, P, V, X, C del detalle; Alt R del código; Alt C, Alt X de desvincular) pasa a
+  `modules/device-link/shortcuts/keys.ts`, con el nombre de cada acción (keyboard-shortcuts.md § 7.3).
+- **El campo `l` de la cabecera** sigue; está en la lista única de letras (frame.md § 5).
+
+### 23.4. Con «Atajos de teclado»
+
+Lo hace la puerta del teclado (keyboard-shortcuts.md § 7.1): sin el permiso, todo con el mouse o con el
+dedo (Zócalo 03 · R11.4). Con «Espejo», cada dispositivo usa sus teclas y lo que hace una tecla se espeja
+como su botón (Zócalo 13 · R7.4): la tecla llama al mismo comando.
+
+### 23.5. Lo de la ferretería en el lector y en las fotos
+
+Lo construyen, sobre lo de este diseño, [catalog-barcode.md](catalog-barcode.md) (el lector: los formatos
+de 03 · R9.1, la cámara abierta en Vender y al contar, 03 · R9.2, E68) y
+[catalog-photo-request.md](catalog-photo-request.md) (la foto para la computadora: `maxSide` de 320 a
+2.048, el respaldo por el servidor sin guardar, 03 · E61). Este diseño solo fija:
+
+- **El tamaño lo pide cada pantalla** con `photoRequest.open({ what, maxSide })`: 1.200 el catálogo y
+  2.000 el comprobante de compra (03 · R10.3, E75), que pide `purchases` (G6). Con 2.000 px, el tope del
+  respaldo por el servidor (`relayKb`) tiene que alcanzar una foto de unos 600 KB: lo mide G6 con
+  remitos reales (03 · R10.3 dice «a confirmar en el diseño técnico»).
+- **Lo que se hace con lo leído o con la foto,** también lo que llega después de cancelar y su línea en
+  la auditoría, lo decide la pantalla que lo pidió (03 · R9.8, R10.7, R10.9).
+
+### 23.6. Seguridad
+
+- **El permiso del espejo no protege datos:** lo que se ve en espejo es lo que la persona ya puede ver
+  (es ella misma en otro dispositivo); la confirmación de § 7 sigue igual.
+- **Un dispositivo con la puerta cerrada descarta lo que llega del espejo,** así quitarle el permiso no
+  depende de que el otro se entere primero.
+
+### 23.7. Lo que ofrezco y lo que pido
+
+**Ofrezco:** el permiso `device-link.mirror`; la puerta del espejo; `mirrorByOwner` para los servicios
+del núcleo.
+
+**Pido:**
+
+- **A `purchases` (G6):** pedir la foto del comprobante con `maxSide: 2000` y medir el tope del respaldo
+  con remitos reales (03 · E75).
+- **A la base (3d):** que `enabled()` del espejo quede en la arquitectura como dice § 23.2 (el espejo,
+  no el vínculo).
+
+### 23.8. Tareas
+
+15. **El permiso y la puerta del espejo** (`permissions/device-link.ts`, `enabled()` en `platform/mirror/`,
+    descartar en `runtime.ts`, `mirrorByOwner` fuera de la puerta). Pruebas: 03 · E72 a E74; Zócalo 03 ·
+    E72 a E75. Depende del catálogo con `Need` (E1a).
+16. **El indicador en la 1.5** (`views/v15/device-link/`, los atajos en `keys.ts`), con sus capturas en
+    claro y oscuro. Depende de 15 y del marco (frame.md, tarea 7).
+17. **El comprobante de 2.000 px** lo prueba G6 en su pantalla (03 · E75); el lector de corrido y la foto de
+    5 MB por el servidor (03 · E68, E61), los diseños del catálogo.

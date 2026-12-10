@@ -1,0 +1,288 @@
+# Diseño técnico · Atajos de teclado (`keyboard-shortcuts`)
+
+Cómo se construyen los atajos de teclado de la 1.5: la navegación con las flechas, las letras con Alt,
+los atajos de arranque de cada pantalla, los que elige cada persona y se guardan en el servidor, el
+mapa que se imprime, y las teclas en las ayudas y en el manual. Implementa el
+[capítulo 13 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/13-keyboard-shortcuts/rules.md)
+con el permiso «Atajos de teclado» que reemplaza a la extensión (02 · R9.2, R9.5; 00 · R12.2), y la
+maqueta `docs/design/mockups/v15/desktop/keyboard-shortcuts/`.
+
+Las decisiones de fondo: [ADR-040](../adr/ADR-040-keyboard-shortcuts-per-person.md) (los atajos de
+arranque, en cada módulo; los elegidos, de la persona en el servidor) y
+[ADR-041](../adr/ADR-041-keys-in-texts-and-layer-gate.md) (las teclas en los textos, y una sola puerta
+que prende o apaga el teclado por el permiso).
+
+**Lo que ya existe y se conserva:** el motor genérico `packages/keyboard` (las dos capas, `startShortcuts`,
+`startNavigation`, `defineShortcuts`, `combo.ts`), los atajos que declaran las pantallas en
+`modules/<module>/shortcuts/<screen>.ts` y las teclas a la vista de `platform/view/shortcut-hints.ts`.
+**Cambia:** el mapa fijo de `src/app/keyboard/shortcuts/keymap.ts` se reparte por módulo; las capas se
+prenden por el permiso; se suman lo elegido por la persona, la pantalla de Configuración, el mapa y las
+teclas en los textos.
+
+## 1. Qué resuelve
+
+| Reglas | Escenarios (Zócalo 13) | Dónde |
+|---|---|---|
+| R1.1 a R1.5; 00 · R12.2; 02 · R9.5 | E01 a E04, E47 a E49 | § 7.1 (la puerta) |
+| R2 (la navegación) | E05 a E16 | § 7.2 (ya construida; se prueba en la 1.5) |
+| R2.8, R2.9 («Otras cosas») | E17 a E21 | § 7.2 |
+| R3, R4 (las letras y las teclas de cada pantalla) | E22 a E29 | § 7.3 |
+| R5 (cambiar los atajos) | E30 a E43 | § 2, § 3, § 7.5 |
+| R6 (el mapa, el manual y las ayudas) | E44 a E46 | § 7.4, § 7.6 |
+| R7.4 (con el espejo) | — (lo prueba el espejo) | § 5 |
+| Seguridad | E50, E51 | § 3, § 8 |
+
+**Zócalo 13 · E47 y E48** («la instala desde la tienda», «la desinstala y la vuelve a instalar») se
+leen con el permiso, como dice 02 · R9.5: darle o sacarle «Atajos de teclado» a un rol de la persona.
+Se prueban así.
+
+## 2. Entidades
+
+### `keyboard_shortcuts.choices` (nueva, migración `001-choices`)
+
+Los atajos que eligió cada persona; solo lo que se apartó del arranque.
+
+| Columna | Tipo | Qué es |
+|---|---|---|
+| `user_id` | `uuid` | La persona; `references users.people(id) on delete cascade` |
+| `command` | `text` | La acción: `'<screen>.<command>'` o `'app.<command>'`, como en el mapa; hasta 100 caracteres |
+| `combo` | `text` nulo | La tecla elegida, normalizada por `combo.ts` («Alt+Shift+O»); **nulo es «Sin tecla»** (R5.9) |
+| `updated_at` | `timestamptz` | Cuándo; da la huella de la cabecera |
+
+- **Clave primaria `(user_id, command)`.** Un índice único parcial no hace falta: dos acciones de la
+  misma pantalla con la misma tecla las controla la regla (§ 7.5), porque el arranque puede cambiar con
+  una versión nueva y la base no sabe qué pantalla es cada acción.
+- **Lo que no se guarda:** las teclas de arranque (están en el código, R5.9) y las acciones que la
+  persona dejó como vienen (volver a como viene borra la fila).
+- **Al sacarle el permiso no se borra nada** (02 · R9.5): las filas quedan y vuelven con el permiso.
+- **Una acción que ya no existe** (una versión nueva la sacó) queda en la tabla y la aplicación la
+  ignora; la limpia la tarea de mantenimiento de `users` al borrar una persona (la cascada).
+- **El tamaño:** cientos de acciones por persona como mucho; la tabla no necesita más índices.
+
+En el dispositivo, `localStorage` `shortcuts` (por persona): `{ [userId]: { hash, choices } }`, la
+última copia bajada, para que anden sin conexión (R5.8, E40). Como mucho 20 personas; se valida al
+leer.
+
+## 3. API
+
+Las dos rutas actúan siempre sobre la persona de la sesión: no reciben un identificador de persona
+(E51). Las dos piden `keyboard-shortcuts.use`; sin él, 403 «Sin permiso» (E50, por la ruta).
+
+| Ruta | Qué hace | Cuerpo | Respuesta |
+|---|---|---|---|
+| `GET /api/me/shortcuts` | Lo que eligió la persona | — | `{ hash, choices: { command, combo \| null }[] }` |
+| `PUT /api/me/shortcuts` | Reemplaza lo que eligió, entero | `{ choices: { command, combo \| null }[] }`, hasta 500 | La misma que `GET` |
+
+- **Un solo `PUT` con la lista entera** cubre poner una tecla, cambiarlas de lugar (dos filas a la vez,
+  R5.4), volver a como viene una (sacar su fila) y todas (lista vacía): la regla de qué choca la corre
+  la aplicación, que tiene el mapa de arranque; el servidor no conoce las pantallas. Así, cada cambio es
+  atómico y no queda un estado a medias.
+- **Lo que controla el servidor** (`rules.ts`, puro): la forma (`schema.ts`); cada `command` con la forma
+  de un identificador (`^[a-z0-9-]+(\.[a-zA-Z0-9-]+)+$`); cada `combo` normalizado por `combo.ts` del
+  paquete y **fuera de las reservadas** (las del navegador, las de editar y las de moverse, R3.4, R5.2,
+  R5.5, la misma lista que usa la aplicación, en `packages/keyboard/src/shortcuts/reserved.ts`); sin
+  `command` repetido; como mucho 500. Lo que no cumple, 400 con el renglón.
+- **No se controla en el servidor** que dos acciones de una pantalla no compartan tecla: es comodidad
+  de la persona, y la regla depende del mapa de la versión (§ 7.5). Si llegara, la aplicación lo trata
+  como R5.9 (gana la primera, la otra «Sin tecla»).
+- **Idempotente:** mandar la misma lista dos veces deja lo mismo. Con el límite de pedidos por sesión
+  que ya tiene el servidor.
+
+**La cabecera:** el campo `k` (`need: 'keyboard-shortcuts.use'`) lleva la huella de lo elegido
+(FNV-1a de las filas ordenadas, como `p`). Cuando cambia, la aplicación pide `GET /api/me/shortcuts`
+(R5.7, E39). Así, otra computadora de la persona se entera con su próximo pedido, sin recargar.
+
+## 4. Eventos
+
+- **No publica eventos ni va a Quién hizo qué** (R5.10, E43).
+- **Escucha** `users.permissions-changed` (existe, por la huella `p`): no hace nada en el servidor; en la
+  aplicación, la puerta (§ 7.1) vuelve a mirar el permiso.
+
+## 5. Conexiones
+
+- **Por `piggyback`:** el campo `k`. Ningún tema del canal.
+- **Con el espejo** (R7.4): cada dispositivo usa sus teclas; lo que hace una tecla se espeja como si se
+  hubiera tocado su botón, porque la tecla llama al mismo comando del modelo (como hoy). El celular no
+  tiene teclas (`touchOnly`).
+
+## 6. Sin conexión
+
+- **Los atajos andan sin conexión** (R5.8, E40) con la copia de `localStorage` `shortcuts`.
+- **Cambiarlos necesita conexión:** sin ella, la lista de Configuración se ve gris con «Sin conexión»
+  (00 · R4.4); el `PUT` no se encola.
+- **Entrar sin conexión** con «Trabajar sin conexión» (sign-in.md): la puerta mira el permiso de la
+  sesión que quedó guardada.
+
+## 7. Pantallas
+
+### 7.1. La puerta: el teclado se prende con el permiso
+
+- **Una sola puerta** en `src/app/modules/keyboard-shortcuts/gate.ts`: `keyboardOn(person, device)` es
+  verdadero con la persona entrada, `can(person, 'keyboard-shortcuts.use')` y la computadora. Las dos
+  capas de `src/app/keyboard/` (`shortcuts/` y `navigation/`) reciben `enabled: keyboardOn` (ADR-020,
+  ADR-027) y el paquete deja de escuchar las teclas cuando es falso; vuelve a mirar al cambiar la
+  persona o la huella `p` (E47, E48), sin recargar (R7.2, R7.3).
+- **Sin la puerta abierta** el teclado hace solo lo del navegador (Tab, Enter y Espacio sobre el
+  botón, el lector de mostrador que escribe y aprieta Enter; E01 a E04; 00 · R12.2): las capas no
+  existen y no hay letras a la vista.
+- **En la entrada no hay atajos** (R1.5, E49): sin persona, la puerta está cerrada.
+- `main.ts` deja de prender las capas sin permiso: las pasa por la puerta (assembly.md).
+
+### 7.2. La navegación y «Otras cosas»
+
+Ya construidas en `packages/keyboard/src/navigation/` y `src/app/keyboard/navigation/`: dos focos,
+←→ por las pestañas y hasta el menú, ↑↓ por el menú y los renglones, Enter, Esc, Alt 0, Alt + . con las
+letras sin Alt adentro, la ficha con dorso (R2, E05 a E21). Lo que cambia con la 1.5:
+
+- **Las pestañas y el menú salen del registro del marco** (frame.md § 7.1), no de la lista de hoy: la
+  capa recibe `toMenu` y las pestañas visibles del modelo del marco.
+- **«Otras cosas»** es la pieza `ui/dots/` (frame.md § 7.6), que recibe las acciones con nombre; la capa
+  abre la del renglón marcado, la de la ficha o la de la pantalla (E17, E20, E21).
+- **Si una parte usa cajones en lugar de pestañas** (E16), ←→ los recorren igual: la capa lee el
+  modelo, no la vista.
+
+### 7.3. Los atajos de arranque, en cada módulo
+
+- **Cada módulo trae los suyos:** `src/app/modules/<module>/shortcuts/keys.ts` exporta
+  `keys: Record<command, combo>` con las teclas de arranque de sus pantallas, las que dice su capítulo
+  (punto «Los atajos de arranque», R4.1). El mapa de hoy (`keyboard/shortcuts/keymap.ts`) se reparte en
+  esos archivos y se borra. Las de toda la aplicación (Alt 0, Alt + ., Alt O, Alt + Mayús + O,
+  Alt + Mayús + A, Alt + E; R3.5) están en `src/app/modules/keyboard-shortcuts/app-keys.ts`, y la de
+  «Avisar» solo vale con `tickets.report` (o lo que fije tickets.md).
+- **Cada acción lleva su nombre,** para el mapa y la lista: `defineShortcuts(screen, { command:
+  { run, name } })`, donde `name` es el mismo texto del botón (de `texts/`). El nombre de la pantalla y
+  la parte salen del registro del menú (frame.md § 7.1) por el prefijo de la pantalla
+  (`screens: string[]` en cada pestaña, assembly.md).
+- **La capa junta los mapas** con un glob (`modules/*/shortcuts/keys.ts`, ADR-020), los resuelve con lo
+  elegido (§ 7.5) y se los pasa a `startShortcuts` como hoy.
+- **Lo que se controla en la prueba** (`keys.test.ts`, que reemplaza a `keymap.test.ts`):
+  - cada `command` existe en una pantalla declarada, y cada atajo declarado tiene tecla;
+  - **como mucho 8 letras con Alt fijas por pantalla** (R3.1, E24) sin contar las de toda la
+    aplicación;
+  - ninguna choca con una de toda la aplicación ni con otra de su pantalla (salvo las que nunca se usan
+    a la vez, como hoy), y ninguna es reservada (R3.4, E26);
+  - las de toda la aplicación son las de R3.5 (E27).
+- **Las teclas a la vista** (R3.2, E22, E23) siguen saliendo por `shortcut-hints`; las pinta `ui/key-hint/`
+  sobre el botón mientras se aprieta Alt.
+
+### 7.4. Las teclas en los textos (R6.2)
+
+- **Las ayudas y el manual escriben las teclas con una marca, nunca la tecla:** `[[sales.charge]]` dice
+  la tecla de esa acción; `{{con teclas||con el mouse}}` elige un texto según haya teclado (como en la
+  maqueta). La marca se resuelve en `platform/view/keys-in-text.ts` (genérico, sin negocio):
+  `keysInText(text, resolve)` donde `resolve(command)` devuelve la tecla o nada.
+- **Quién llena `resolve`:** la capa de atajos, al prenderse, con las teclas de la persona (las
+  elegidas o las de arranque). Sin la capa (sin el permiso, en el celular), `resolve` no devuelve nada y
+  se usa la forma «con el mouse» (E46). **En el manual abierto sin haber entrado** (R6.2, E45), el
+  manual pide las de arranque a `keyboard-shortcuts` por su fachada (`defaultKeys()`), que no lee la
+  sesión.
+- **En el capítulo del manual que explica los atajos** se ven siempre las de arranque (R6.2, excepción).
+- Lo usan el modelo de `help/` (frame.md § 7.6) y el del manual (manual.md § 12).
+
+### 7.5. Configuración → Atajos de teclado
+
+Una sección de Configuración que este módulo pone por el lugar `device-settings.sections`
+(`{ id: 'keyboard-shortcuts', need: 'keyboard-shortcuts.use', title, screen, desktopOnly: true }`):
+con el permiso, en la computadora, haya o no «Configuración completa» (R5.1). En el celular no está
+(E46).
+
+**El modelo** (`modules/keyboard-shortcuts/model.ts`, sin la vista) y **las reglas** (`rules.ts`, puras):
+
+| Regla | Función | Escenarios |
+|---|---|---|
+| La lista: primero las de toda la aplicación y después cada «Parte · Pantalla», en el orden del menú, con el nombre de la acción y su tecla; buscador por nombre o por tecla | `shortcutMap(defaults, names, choices)` | R5.1, R6.1 |
+| Apretar una tecla: «Apretá la tecla nueva»; Esc la deja como estaba | `capture(state, key)` | E30 |
+| Una tecla reservada del navegador o de editar: «Esa tecla la usa el navegador; elegí otra» | `check(combo)` → `'browser'` | E34 |
+| Una de moverse: «Esa tecla es para moverse» | `check(combo)` → `'navigation'` | E35 |
+| Una que ya usa otra acción de la misma pantalla o de toda la aplicación: «Alt + B ya es “Buscar”», con «Cambiarlas de lugar» o «Cancelar»; de otra pantalla no choca | `clash(map, command, combo)` y `swap(...)` | E31, E32, E33, R3.3, E25 |
+| «Volver a como viene» de una y de todas, con «Deshacer» 5 s; si la de arranque ya la usa otra, como en R5.4 | `restore(map, command)`, `restoreAll(map)` | E36 a E38 |
+| Lo resuelto: las de arranque, con lo elegido encima; una de arranque nueva que choca con una elegida queda «Sin tecla» (R5.9) | `resolveKeymap(defaults, choices)` en `packages/keyboard` | E41, E42 |
+
+- **Se aplica en el momento** (R5.7): el modelo cambia el mapa en memoria, prende la tecla nueva y manda
+  el `PUT`; si falla, vuelve a como estaba y avisa (la forma de 06 · R2.1). Sin «Guardar».
+- **Sin conexión, gris** con «Sin conexión» (R5.8).
+- **Imprimir el mapa** (R6.1): `documents` arma el PDF con la lista resuelta, en claro (ADR-029); el
+  modelo le pasa las filas.
+- **La vista:** `views/v15/keyboard-shortcuts/`, según la maqueta (la tira de búsqueda, los grupos
+  «Parte · Pantalla», la tecla como `ui/key/`, «Sin tecla» en gris, «Volver a como viene» arriba).
+
+### 7.6. Las acciones sin permiso y el espejo
+
+- **Una tecla hace lo mismo que su botón** (R1.4): llama al mismo comando del modelo, que mira el
+  permiso, si anda sin conexión y si confirma. Sin el permiso de la acción, la tecla no hace nada y el
+  servidor lo rechaza igual (E50).
+- **«Avisar» (Alt + Mayús + A)** se registra solo con el permiso de tickets.
+
+## 8. Seguridad
+
+- **Qué datos toca:** las teclas elegidas por cada persona. No son secretas ni personales; igual, solo
+  las ve y las cambia su dueño.
+- **Quién puede hacer cada cosa:** las rutas piden `keyboard-shortcuts.use` y actúan sobre
+  `session.userId`; no existe una ruta para otra persona (E51). Un `PUT` con un `userId` en el cuerpo lo
+  rechaza el esquema (no admite campos de más).
+- **Qué entra de afuera:** el cuerpo, validado con `schema.ts` (tope de 500, tope de largo, la forma
+  del comando, la tecla normalizada y fuera de las reservadas); lo de `localStorage`, validado al leer
+  y descartado si está roto. Las marcas `[[…]]` y `{{…||…}}` de los textos son del repositorio, no de la
+  persona; `keysInText` no evalúa nada y escapa lo que inserta.
+- **Una tecla no saltea un control:** corre el comando del modelo, con sus reglas, y el servidor
+  controla todo de nuevo.
+- **Secretos:** ninguno. **Auditoría:** ninguna (R5.10). **Límites:** los de la sesión.
+
+## 9. Metas de performance
+
+- `GET /api/me/shortcuts` en menos de 20 ms (p95) con 500 filas; `PUT`, en menos de 50 ms.
+- `resolveKeymap` con 1.000 acciones en menos de 2 ms; buscar en la lista, menos de 5 ms por tecla.
+- La capa de atajos y la pantalla se bajan aparte: con la puerta cerrada no se bajan (no suman al
+  arranque).
+- Las metas finales las fija la revisión de performance (3b).
+
+## 10. Lo que ofrezco
+
+- **El permiso** `keyboard-shortcuts.use` en `src/shared/contracts/permissions/keyboard-shortcuts.ts`
+  (grupo Configuración, `personal: true`).
+- **La puerta** `keyboardOn` para las dos capas del teclado.
+- **A los módulos con pantallas:** el archivo `shortcuts/keys.ts` y el `name` de cada atajo; la
+  prueba que controla las 8 letras.
+- **A las ayudas y al manual:** `keysInText` y la fachada `defaultKeys()` (las de arranque, sin
+  sesión).
+- **A `device-settings`:** la sección «Atajos de teclado» por `device-settings.sections`.
+- **A `documents`:** las filas del mapa para imprimirlo.
+- **Lo que registra en los genéricos:** su permiso; su campo `k` de la cabecera; su sección de
+  Configuración; nada en Quién hizo qué, Administración ni anomalías.
+
+## 11. Lo que pido a otros módulos
+
+- **A la base (3d):** que `defineShortcuts` sume `name` a cada comando y que cada `MenuTab` diga qué
+  pantallas tiene (`screens`), para armar «Parte · Pantalla»; que la letra `k` quede reservada en la
+  lista de la cabecera.
+- **A cada módulo con pantallas** (G1 a G7): su `shortcuts/keys.ts` con los atajos de arranque de su
+  capítulo (como mucho 8 letras con Alt por pantalla), y en sus ayudas las teclas con `[[…]]`, nunca
+  escritas.
+- **A `tickets` (G2):** el permiso con el que vale Alt + Mayús + A.
+- **A `documents` (G2):** imprimir una lista de filas en claro (el mapa).
+- **A `offline` (G7), en `mobile-data.md`:** nada; los atajos no se usan en el celular.
+
+## 12. Tareas
+
+En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
+
+1. **El permiso y la puerta** (`permissions/keyboard-shortcuts.ts`, `gate.ts`, las capas con
+   `enabled`). Pruebas: E01 a E04, E47 a E49; 00 · R12.2. Depende del catálogo con `Need` (E1a).
+2. **Lo reservado y `resolveKeymap`** en `packages/keyboard` (`reserved.ts`, «Sin tecla»). Pruebas: E26,
+   E34, E35, E41, E42. Sin dependencias.
+3. **Los atajos de arranque por módulo** (`keys.ts` de cada módulo, `app-keys.ts`, el `name`, borrar
+   `keymap.ts`, `keys.test.ts`). Pruebas: E22 a E25, E27 a E29. Depende de 2.
+4. **El servidor** (migración `001-choices`, `rules.ts`, `data.ts`, las rutas, el campo `k`). Pruebas:
+   E39, E43, E50, E51; la capa de datos al 100 %. Depende de 1.
+5. **Lo elegido en la aplicación** (bajar con `k`, la copia en `localStorage`, resolver). Pruebas: E39,
+   E40. Depende de 2, 3 y 4.
+6. **Las reglas de la lista y el modelo de Configuración** (`rules.ts`, `model.ts`). Pruebas: E30 a
+   E38; R5.8. Depende de 5.
+7. **La vista de Configuración → Atajos de teclado** en la 1.5, con su captura en claro y oscuro, y el
+   mapa impreso. Pruebas: E46; R6.1. Depende de 6, de `device-settings.sections` y de `documents`.
+8. **La navegación y «Otras cosas» en la 1.5** (las pestañas del registro, `ui/dots/`). Pruebas: E05 a
+   E21. Depende del marco (frame.md, tarea 7).
+9. **Las teclas en los textos** (`keys-in-text.ts`, `defaultKeys()`). Pruebas: E44 a E46. Depende de 5;
+   la usa manual.md (tarea de la 1.5).
+10. **La prueba de punta a punta** de cambiar un atajo en una computadora y usarlo en otra (E39): se le
+    justifica a Carlos antes de escribirla (CLAUDE.md).

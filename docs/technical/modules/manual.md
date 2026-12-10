@@ -431,3 +431,98 @@ con su prueba, y R7.2 de 01 pierde la frase de «mientras el manual no exista».
    Dockerfile; retirar 01 · E39 (depende de 5).
 7. Las capturas de referencia con el manual de prueba y la prueba de las cabeceras del manual.
 8. Las revisiones del código y de seguridad (paso 7).
+
+## 12. La 1.5 y los permisos de rol
+
+Lo que suma el diseño técnico de toda la aplicación: los capítulos de todos los módulos en el orden del
+menú de la 1.5, la pantalla en la vista 1.5 (ADR-026), las teclas de la persona en el texto (Zócalo 13 ·
+R6.2; keyboard-shortcuts.md § 7.4) y lo que cambia con los permisos de rol. Lo de las secciones 1 a 11
+sigue; donde esta sección dice otra cosa, manda esta.
+
+### 12.1. Qué resuelve
+
+| Reglas | Escenarios | Dónde |
+|---|---|---|
+| Zócalo 00 · R6.4 (el orden del menú) | Zócalo 00 · E35 | § 12.2 |
+| Zócalo 00 · R6.9, R6.10 | Zócalo 00 · los de la parte 6 que los nombran | Ya construidos; § 12.4 |
+| Zócalo 13 · R6.2 | Zócalo 13 · E44 a E46 | § 12.3 |
+| Zócalo 00 · R6.2 (sin datos del negocio) | 00 · E53 | § 12.3 (el manual sigue sin leer la sesión) |
+
+### 12.2. Los capítulos, en el orden del menú de la 1.5
+
+**La lista de `docs/manual/README.md` cambia de orden y suma los capítulos que faltan** (Zócalo 00 ·
+R6.4: de arranque, el del menú; después, lo que no está en el menú). El orden propuesto, que escribe el
+redactor cuando Carlos pida el manual (CLAUDE.md: el manual no se arma hasta que lo pida):
+
+1. Entrar (`sign-in`).
+2. Vender (`sales`), Caja (`cash-register`), Productos (`catalog`), Listas de precios (`price-lists`),
+   Stock (`stock`), Contar (`stock-counts`), Compras (`purchases`), Clientes (`customers`), Números del
+   negocio (`business-overview`): en el orden de las partes y sus pestañas del registro del menú
+   (frame.md § 7.1).
+3. Procesos, Mejoras y errores, Usuarios, Roles, Quién hizo qué, Configuración, Administración: el orden
+   de Más.
+4. Celular y computadora (`device-link`), Atajos de teclado (`keyboard-shortcuts`), IA conectadas
+   (`mcp`) y Trabajar sin conexión (`offline`, que lleva a «Entrar»).
+
+Los identificadores y los íconos de los capítulos nuevos los fija cada grupo en su diseño (§ 12.6). El
+lector (`tools/manual/`) no cambia: la lista es de datos.
+
+### 12.3. Las teclas en el texto
+
+- **El texto del manual no escribe teclas:** las nombra con una marca, `[[<pantalla>.<comando>]]`, o
+  elige un texto con `{{con teclas||con el mouse}}` (keyboard-shortcuts.md § 7.4). El lector suma las
+  dos marcas a lo que acepta y **frena el armado** si una marca nombra un comando que no existe en los
+  `keys.ts` de los módulos (lo lee del mismo glob que la capa) o si está mal cerrada. Lo demás de «solo
+  texto» sigue.
+- **La pantalla resuelve las marcas al dibujar** con `keysInText(text, resolve)`:
+  - **con sesión, la capa de atajos prendida y el dispositivo Computadora:** `resolve` es el de la capa,
+    con las teclas de la persona (E44). **El manual no lee la sesión ni pide nada a `/api`** (00 · E53):
+    recibe la función que ya llenó la capa en memoria;
+  - **sin haber entrado:** las teclas de arranque, con `defaultKeys()` de la fachada de
+    `keyboard-shortcuts` (E45);
+  - **con la capa cerrada** (sin el permiso) **o con el manual en «Celular»:** ninguna tecla; se usa la
+    forma «con el mouse» (E46; R6.2). **En el capítulo de Atajos de teclado** se ven siempre las de
+    arranque (Zócalo 13 · R6.2).
+- **El buscador** busca en el texto ya resuelto del dispositivo elegido, sin las marcas: se resuelve una
+  vez al cargar el capítulo y al cambiar la persona o el dispositivo.
+- **Las capturas** salen sin la persona (Ana Gómez de mentira, § 3) y **sin la capa de atajos**: así
+  no muestran letras que la persona puede haber cambiado.
+
+### 12.4. La pantalla en la 1.5
+
+- **El modelo no cambia** (`state.ts`, `search.ts`, `useManual.ts`, la dirección, «Volver»). **La vista**
+  pasa a `views/v15/manual/`, con la maqueta `docs/design/mockups/v15/desktop|phone/manual/`, desde las
+  piezas del kit. El aro, la línea y el rótulo siguen en `--marker`, fijo en las cuatro paletas (R6.5).
+- **Más → Manual** es la opción `over: true` de Más (frame.md § 7.1): no cuenta para la primera opción y
+  se abre encima del marco, como hoy.
+- **El teclado** (Alt C, L, R, V, T, A, S y `/` de § 5) pasa a `modules/manual/shortcuts/keys.ts`, con el
+  nombre de cada acción (keyboard-shortcuts.md § 7.3). Sin el permiso «Atajos de teclado», el manual se
+  usa con el mouse o con el dedo (00 · R12.2).
+
+### 12.5. Seguridad
+
+- **Las marcas son del repositorio:** `keysInText` no evalúa nada, escapa lo que inserta y solo acepta
+  comandos que existen; el lector frena una marca rota.
+- **Nada de la persona sale del dispositivo:** las teclas elegidas se resuelven en memoria, como el
+  resto de la pantalla.
+
+### 12.6. Lo que ofrezco y lo que pido
+
+**Ofrezco:** la marca `[[…]]` y `{{…||…}}` en el texto del manual; la lista de capítulos en el orden del
+menú.
+
+**Pido:**
+
+- **A cada grupo** (G2 a G7): el identificador, el nombre y el ícono del capítulo de cada módulo suyo para
+  la lista, y sus tareas escritas con las marcas de teclas cuando Carlos pida el manual.
+- **A `keyboard-shortcuts`:** `defaultKeys()` sin sesión y `keysInText` (keyboard-shortcuts.md § 7.4).
+
+### 12.7. Tareas
+
+9. **Las marcas de teclas en el lector** (`tools/manual/`: aceptarlas y frenar las rotas). Sin
+   dependencias.
+10. **Resolver las teclas en la pantalla** (`keysInText`, `defaultKeys()`, el buscador sobre lo
+    resuelto). Pruebas: Zócalo 13 · E44 a E46; 00 · E53. Depende de 9 y de keyboard-shortcuts.md, tarea 9.
+11. **La pantalla en la 1.5** (`views/v15/manual/`, la opción `over` de Más, los atajos en `keys.ts`),
+    con sus capturas de referencia con el manual de prueba. Depende del marco (frame.md, tarea 7).
+12. **La lista nueva de capítulos** en `docs/manual/README.md`, cuando Carlos pida el manual.

@@ -470,3 +470,13 @@ seguridad](catalog-photo-request-code-security-review.md)):
 | Seguridad 10 | El diario sin `data` ni `nonce`; la prueba sin EXIF (§ 4, § 11) |
 | Seguridad 11 | Que la auditoría diga «desde el celular»: Carlos eligió dejarla como R10.9 |
 | Seguridad 12 | Las pruebas de ataque, en § 11 |
+
+## 15. Lo que cambia con la 1.5 y la etapa c
+
+- **Las vistas pasan a la 1.5** ([ADR-026](../adr/ADR-026-view-v15.md)): `PhotoRequest.tsx` a
+  `views/v15/frame/` y `PhotoPick.tsx` a `views/v15/ui/`.
+- **Un uso más del pedido de foto:** buscar con una foto en la computadora (07 · R15.1, E151):
+  `photoRequest.open({ what: texts.photoSearchWhat, maxSide: 1200 }, onPhoto)` desde `usePhotoSearch`
+  ([catalog-c.md](catalog-c.md), § 8), que manda la foto a `POST /api/catalog/photo-search` en lugar de
+  subirla al producto. Sin celular vinculado, el modelo da `link-phone` y la vista dice «Vinculá el
+  celular». El viaje y sus topes son los de siempre.

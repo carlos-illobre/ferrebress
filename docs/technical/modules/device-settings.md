@@ -361,3 +361,104 @@ navegador sin pantalla: el evento del navegador se simula.
   toque es cambiar los colores de ese dispositivo. No pasa por el servidor ni va a Quién hizo qué.
 - **Performance:** cero pedidos; cambiar de paleta es poner un atributo en `<html>`, dentro de un
   cuadro. El arranque suma las tres hojas, dentro del tope de `pnpm boot`.
+
+## 13. La 1.5 y los permisos de rol
+
+Lo que suma el diseño técnico de toda la aplicación: la versión simplificada y «Configuración
+completa» (Zócalo 04 · R12; 02 · R9.2, R9.5), el lugar donde otros módulos ponen sus secciones
+(`device-settings.sections`) y la pantalla en la vista 1.5 (ADR-026). Lo de las etapas a y b sigue;
+donde esta sección dice otra cosa, manda esta. Lo que cambia en lo mío (el nombre, el recibo) está en
+[device-settings-b.md](device-settings-b.md) § 13.
+
+### 13.1. Qué resuelve
+
+| Reglas | Escenarios | Dónde |
+|---|---|---|
+| Zócalo 04 · R12.1 a R12.3, R12.5; 02 · R9.2, R9.5 | Zócalo 04 · E76, E78, E80 | § 13.2, § 13.3 |
+| Zócalo 04 · R12.4 | Zócalo 04 · E81 | § 13.4 |
+| Zócalo 04 · R12.6 | — (lo prueba keyboard-shortcuts.md) | § 13.4 |
+| Zócalo 04 · R12.1 (el recibo de una línea), R12.2 (el nombre del sistema) | Zócalo 04 · E77, E79 | device-settings-b.md § 13 |
+| La paleta antes de dibujar (frame.md § 8) | Zócalo 04 · E80 | § 13.3 |
+
+### 13.2. El permiso y lo que se ve
+
+- **El permiso** `device-settings.full` («Configuración completa», grupo Configuración, `personal`) en
+  `src/shared/contracts/permissions/device-settings.ts`.
+- **Lo que vale para la persona** sale de una sola regla pura, `effective(chosen, granted, initial)`
+  (ADR-027), en `rules.ts`: con el permiso, lo que eligió; sin él, lo de arranque de Zócalo 04 · R12.2
+  (Lavanda, las animaciones como pide el sistema, 24 horas). **Lo elegido no se borra** (02 · R9.5;
+  Zócalo 04 · R12.5): queda en `preferences` y en `palette`, y vuelve con el permiso (E80).
+- **Se aplica con la persona:** `watchPreferences()` (§ 5) ya pone `motionOff` y `timeFormat` al
+  cambiar la persona; ahora además mira el permiso, y vuelve a mirar cuando cambia la huella `p`
+  (users.md § 20), sin recargar.
+- **Las versiones de la pantalla** (Zócalo 04 · R12.1, R12.3), armadas por el modelo
+  (`screens-model.ts`, sin la vista):
+  - **Simplificada,** para cualquiera con sesión: «Instalar en este dispositivo» y «Lo tuyo» (mis
+    celulares con huella, mis sesiones con «Cerrar» y «Cerrar todas», y «Se me perdió», con una línea
+    al cortar) (E76). Después, las secciones registradas (§ 13.4) que la persona puede ver.
+  - **Completa,** con `device-settings.full`: suma los colores, las animaciones, el formato de la hora,
+    el nombre del dispositivo, «Así la tenés», «Volver a como viene» y el recibo.
+
+### 13.3. La paleta antes de dibujar
+
+La paleta es del dispositivo (§ 12) y el permiso, de la persona. Antes de saber quién es (la entrada,
+el primer dibujo), el guion que pone la paleta no tiene el permiso. **Regla:** el dispositivo guarda,
+junto a `palette`, `palette-on` (`true` o nada): lo escribe `watchPreferences()` con
+`can(person, 'device-settings.full')` de la última persona que entró. El guion pone la paleta solo con
+`palette-on`; si no, Lavanda. Es estético (no protege nada; frame.md § 8): lo peor que logra quien lo
+toque es ver otros colores en la entrada.
+
+### 13.4. Las secciones de otros módulos (`device-settings.sections`)
+
+- **Un lugar con nombre** (frame.md § 7.12) de la forma `{ id, need, title, screen, desktopOnly?,
+  offline }`. Lo registran:
+  - `offline` (G7): «Trabajar sin conexión», con `offline.work` (Zócalo 04 · R12.4, E81). El renglón de
+    hoy (`OfflineRow`, por la fachada de `sign-in`) se muda a `offline` y se registra acá: la
+    pantalla deja de nombrarlo.
+  - `mcp` (G2): «Mis IA conectadas», con `mcp.connect`.
+  - `keyboard-shortcuts`: «Atajos de teclado», con `keyboard-shortcuts.use`, solo en la computadora
+    (keyboard-shortcuts.md § 7.5).
+- **El orden** es el del registro en el armado de la aplicación ([assembly.md](assembly.md)).
+- **Sin el `need`, la sección no está** (E81); sin conexión, cada sección dice si anda (`offline`).
+
+### 13.5. Pantallas en la 1.5
+
+- **El modelo no cambia** salvo por § 13.2 y § 13.4. **La vista** pasa a `views/v15/device-settings/`,
+  según la maqueta `docs/design/mockups/v15/desktop|phone/device-settings/` (la versión simplificada y
+  la completa), desde las piezas del kit.
+- **El teclado** (Alt C/D/H/I/V de § 6 y Alt K, Alt X de la etapa b) pasa a
+  `modules/device-settings/shortcuts/keys.ts`, con el nombre de cada acción (keyboard-shortcuts.md
+  § 7.3). Las letras que dependen de «Configuración completa» solo valen con ella (su comando mira el
+  permiso).
+- **Configuración no pide permiso** y es la primera opción de quien no tiene ninguna pestaña (frame.md
+  § 7.1). Exporta su opción de Más (`moreOption`).
+
+### 13.6. Seguridad
+
+- **El permiso solo decide qué se ve y qué vale en el dispositivo:** no protege datos del negocio.
+  Lo guardado sigue validándose al leer (§ 2).
+- **La ruta del nombre del dispositivo** pide el permiso (device-settings-b.md § 13).
+
+### 13.7. Lo que ofrezco y lo que pido
+
+**Ofrezco:** el lugar `device-settings.sections`; el permiso `device-settings.full`; `effective` para
+quien tenga un «Para vos» con algo elegido (el espejo no lo usa; el teclado, sí, por lo que eligió).
+
+**Pido:**
+
+- **A `offline` (G7):** registrar «Trabajar sin conexión» como sección, con su renglón de tres
+  estados (§ 5).
+- **A `mcp` (G2):** registrar «Mis IA conectadas».
+- **A la base (3d):** que `effective` y la forma de `device-settings.sections` queden en la
+  arquitectura como dice este diseño (`desktopOnly`, `offline`).
+
+### 13.8. Tareas
+
+8. **El permiso y lo que vale** (`permissions/device-settings.ts`, `effective` en `rules.ts`,
+   `watchPreferences` con el permiso, `palette-on`). Pruebas: Zócalo 04 · E78, E80. Depende del
+   catálogo con `Need` (E1a).
+9. **El lugar de las secciones** y la mudanza de «Trabajar sin conexión» a `offline`. Prueba: Zócalo 04 ·
+   E81. Depende de 8 y del registro de lugares (frame.md, tarea 6).
+10. **La pantalla en la 1.5**, simplificada y completa, con sus capturas en claro y oscuro, en el celular
+    y la computadora, y los atajos en `keys.ts`. Prueba: Zócalo 04 · E76. Depende de 8, 9 y del marco
+    (frame.md, tarea 7).

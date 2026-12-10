@@ -1,0 +1,453 @@
+# Diseño técnico · 19 · Conectar una IA (`mcp`)
+
+Implementa [Zócalo 11](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/11-mcp/rules.md)
+(R1 a R11, E01 a E36) y lo que pone Ferrebress en el [capítulo 19](../../chapters/19-mcp/rules.md)
+(R4.1, R4.2, R6.1, R6.2, R9.1 y sus escenarios). La maqueta final es la 1.5: `ai-authorize` y
+`ai-connections` ([computadora](../../design/mockups/v15/desktop/ai-authorize/),
+[celular](../../design/mockups/v15/phone/ai-authorize/)), y «Mis IA conectadas» dentro de
+`device-settings` (`?mine=ai`). «Lo que pide la IA» (pantalla 3) no tiene maqueta: llega con las
+funciones que cambian algo (§ 9).
+
+Es un módulo genérico (arquitectura, «Lo genérico y lo de la ferretería»), número 12 del orden: **no
+tiene ninguna función de la ferretería.** Las funciones que ve una IA las registra cada módulo dueño
+del dato, con la forma de § 4, y `mcp` las sirve, las controla y las anota. Cómo se habla MCP, en
+[ADR-100](../adr/ADR-100-mcp-server.md); cómo se autoriza, en
+[ADR-101](../adr/ADR-101-mcp-authorization.md).
+
+## 1. Qué resuelve
+
+- **Conectar:** una IA de afuera (probada con Claude) se conecta por HTTPS al servidor de la
+  ferretería, con OAuth: la persona entra con Google en ese momento, ve los tres avisos, elige «Solo
+  leer» y autoriza (R1, R3.1 a R3.4, R11.3).
+- **Usar:** la IA llama a las funciones registradas, con los permisos de la persona en ese momento, con
+  tope de pedidos y de renglones, y todo queda en Quién hizo qué «vía IA» (R2, R4, R7, R8).
+- **Cortar y ver:** «Mis IA conectadas» en Configuración → Lo tuyo, y Administración → IA conectadas
+  con el interruptor (R3.5 a R3.7, R5).
+- **Cambiar algo,** en una segunda etapa: lo que pide la IA espera la confirmación de la persona en la
+  aplicación (R6). Ninguna función cobra, anula, mueve la caja, administra personas o roles ni
+  cambia ajustes (19 · R6.2): esas funciones no existen, y una prueba lo controla (§ 4.3).
+
+## 2. Entidades
+
+Esquema `mcp`.
+
+### `mcp.clients`
+
+Las IA que se registraron solas (OAuth, registro dinámico de clientes, ADR-101).
+
+| Columna | Tipo | Para qué |
+|---|---|---|
+| `id` | `uuid` PK | El `client_id` que se le da a la IA |
+| `name` | `text`, hasta 60 | El nombre con que se presenta («Claude»): texto de afuera, limpio con `cleanText` |
+| `redirect_uris` | `text[]`, de 1 a 5 | Adónde puede volver el código. Solo `https://` o `http://localhost` y `http://127.0.0.1` |
+| `created_at` | `timestamptz` | Para borrar los que nunca se usaron |
+
+- Un cliente sin ninguna conexión se borra a las 24 horas, en la limpieza diaria que ya corre (las de
+  `sign-in`, con la plataforma): registrarse no pide nada y no se guarda basura.
+
+### `mcp.connections`
+
+| Columna | Tipo | Para qué |
+|---|---|---|
+| `id` | `uuid` PK | UUID v7 del servidor |
+| `user_id` | `uuid` | De quién es (R3.3) |
+| `client_id` | `uuid` | Qué IA |
+| `ai_name` | `text` | El nombre de la IA al autorizar: lo que ven las pantallas y la auditoría aunque el cliente se borre |
+| `read_only` | `boolean` | «Solo leer» (R2.3) |
+| `token_hash` | `bytea`, único | SHA-256 de la clave de la conexión; la clave no se guarda |
+| `created_at`, `expires_at` | `timestamptz` | Desde cuándo y cuándo vence (R3.4) |
+| `last_used_at` | `timestamptz`, nulo | El último uso (R3.5), escrito por tandas, como el de las sesiones |
+
+- **Índices:** la clave; `token_hash` único (buscar la conexión de cada pedido); `user_id` (Mis IA
+  conectadas y cortar todas al dar de baja). Son pocas filas: una ferretería tiene decenas.
+- **En la memoria:** las conexiones vigentes, por `token_hash`, cargadas al arrancar y al día con cada
+  cambio (como los nombres de los dispositivos en `sign-in`): cada pedido de la IA no consulta la base.
+  Con varias copias del servidor, pasa a leerse de la base o a avisarse entre copias (arquitectura,
+  «Escala»).
+- **Lo que vence se borra:** la limpieza diaria borra las conexiones vencidas. Cortar borra la fila.
+  Lo que pasó queda en Quién hizo qué.
+
+### `mcp.requests` (segunda etapa, § 9)
+
+Lo que pide la IA y espera confirmación (R6.3).
+
+| Columna | Tipo | Para qué |
+|---|---|---|
+| `id` | `uuid` PK | |
+| `connection_id`, `user_id` | `uuid` | De qué conexión y de quién |
+| `function_id` | `text` | Qué función |
+| `input` | `jsonb` | Lo que pidió, validado con el esquema de la función |
+| `changes` | `jsonb` | Lo que cambia exactamente, cada dato antes y después (R6.3), armado por la función |
+| `base` | `text` | La huella de los datos al pedir: si cambió al confirmar, no se hace (R6.4, E24) |
+| `created_at`, `expires_at` | `timestamptz` | Vence a los minutos de Administración (R6.4, E23) |
+
+- **Índice:** `user_id` (lo que espera cada persona y su número).
+- Confirmado, rechazado o vencido, se borra: la historia queda en Quién hizo qué.
+
+### En la memoria, sin tabla
+
+- **Los pedidos de autorización** abiertos (el `state`, el `code_challenge`, el cliente y adónde
+  vuelve), 10 minutos, y **los códigos de autorización**, 60 segundos y de un solo uso (ADR-101).
+  Si el servidor se reinicia en medio, la IA vuelve a pedir autorizar.
+
+## 3. API
+
+### 3.1 Lo que usa la IA (sin sesión, fuera de `/api`)
+
+| Ruta | Qué hace |
+|---|---|
+| `GET /.well-known/oauth-protected-resource` | Dice que `/mcp` se autoriza con este servidor (RFC 9728) |
+| `GET /.well-known/oauth-authorization-server` | Las direcciones de OAuth y lo que acepta: código con PKCE `S256`, registro dinámico, sin clave de cliente (RFC 8414) |
+| `POST /mcp/register` | Registro dinámico (RFC 7591): `client_name` y `redirect_uris`; devuelve el `client_id`. Límite de 10 por hora por dirección |
+| `GET /mcp/authorize` | Valida el cliente, `redirect_uri` (igual a uno registrado), `response_type=code`, `code_challenge` con `S256` y `state`. Si el cliente o adónde vuelve no valen, una página de error y **no vuelve a ningún lado** (OAuth). Si valen, guarda el pedido en memoria y lleva a la aplicación, `/connect-ai#<pedido>` |
+| `POST /mcp/token` | `grant_type=authorization_code` con el código, `code_verifier`, `client_id` y `redirect_uri`: si todo coincide, devuelve la clave de la conexión (`access_token`, `token_type: Bearer`, `expires_in` hasta que vence la conexión). Sin `refresh_token`: vencida, la IA vuelve a autorizar (R3.4, E07). Límite por dirección |
+| `POST /mcp` | MCP por HTTP, sin estado (ADR-100): `initialize`, `tools/list`, `tools/call`, `ping`. Con `Authorization: Bearer` |
+
+**Cada pedido a `/mcp`**, en este orden (R11.2), y se queda en el primero que falla:
+
+1. **La clave:** que exista una conexión vigente con esa huella. Si no (cortada, vencida o
+   inventada), `401` con `WWW-Authenticate: Bearer error="invalid_token", resource_metadata=…`: la IA
+   vuelve a llevar a autorizar (E04, E06, E07). Una clave de conexión no sirve en `/api` (E34): la
+   sesión es otra cosa y `/api` no lee `Authorization`.
+2. **El interruptor** (R5.1, E17): apagado, la IA recibe un error de la herramienta «La aplicación no
+   acepta IA ahora», sin cortar nada.
+3. **La persona:** activa (si no, la conexión ya se cortó con la baja, § 5) y con `mcp.connect`: sin el
+   permiso, «Te falta el permiso “Conectar una IA”»; la conexión no se corta (sacar un permiso no
+   borra nada, 02 · R9.6) y vuelve a andar si se lo dan.
+4. **El tope de pedidos** por conexión (R7.1, E18): `limit` de la plataforma, con la ventana de un
+   minuto; pasado, `429` con `Retry-After`, y el intento se anota una vez por ventana.
+5. **La función:** que exista; que la persona tenga su `need` ahora (R2.2, E13, E15); que no cambie
+   nada si la conexión es «Solo leer» (R6.5, E26); el `input` validado con su esquema.
+6. **Corre** con `run(actor, can, input, page)`, con `actor.via = { kind: 'ai', name: <nombre>, connectionId: <id> }` (la forma que fija [audit-log](audit-log.md), § 14.2).
+   La salida pasa por su esquema de salida (se cae todo lo que no está declarado), los textos de
+   afuera se marcan y recortan (§ 4.2) y se anota (§ 6).
+
+Lo que contesta va siempre como JSON en el contenido de la herramienta, con `structuredContent`.
+
+### 3.2 Lo que usa la aplicación (con sesión)
+
+Formas y errores en `src/shared/contracts/mcp.ts`.
+
+| Ruta | `Need` | Qué hace | Errores |
+|---|---|---|---|
+| `GET /api/mcp/authorizations/:request` | sesión opcional | Qué IA pide conectarse (su nombre, recortado, y el dominio adonde vuelve) y si el pedido sigue abierto | `404` vencido o inexistente |
+| `POST /api/mcp/authorizations/:request` | — (lo decide la credencial de Google) | `{ credential, nonce, readOnly, decision: 'allow' \| 'deny' }`: verifica la entrada con Google de ese momento por la fachada de `sign-in` (R3.2, R11.3, E03), aunque haya sesión. Con `allow`, mira que la persona esté activa y tenga `mcp.connect` (si no, `missing-permission` con el nombre del permiso, E02 y 19 · E02), crea la conexión y el código, y devuelve `{ redirectTo }` con `code` y `state`. Con `deny`, `{ redirectTo }` con `error=access_denied` (E04) | `google-*` de `sign-in`, `missing-permission` (403), `404` |
+| `GET /api/mcp/connections/mine` | `mcp.connect` | Las conexiones propias (R3.5, E05): IA, desde, «Solo leer», último uso, vence; y la dirección para conectar una nueva (`<origen>/mcp`) | — |
+| `DELETE /api/mcp/connections/:id` | `mcp.connect`, y que sea propia | Cortar (R3.7, E06) | `404` si no es propia |
+| `GET /api/mcp/connections` | `{ any: ['mcp.connect', 'settings.change'] }` (§ 13, pregunta 1) | Las de todas las personas, de quién es cada una (R3.6, E09, E10), y el interruptor; `canCut` con `settings.change` | — |
+| `DELETE /api/mcp/connections/:id/any` | `settings.change` | Cortar cualquiera (E09) | `404` |
+
+- **El interruptor** es un ajuste de Administración (`mcp.enabled`, § 8): se cambia con la ruta de los
+  ajustes, que ya pide `settings.change`, anota y tiene «Deshacer» (R5.1).
+- Las rutas de autorizar tienen el límite de entrar con Google de `sign-in` (por dirección y por
+  dispositivo), y el cuerpo, tope de 8 KB.
+
+## 4. Las funciones para una IA conectada
+
+### 4.1 La forma del registro
+
+La arquitectura fija `{ id, need, changes, input, run(actor, can, input) }`. Para servir MCP hace falta
+un poco más (se pide a la base, § 12):
+
+```ts
+type McpFunctionDef<I, O> = {
+  id: string;                    // 'catalog.search-products': el nombre que ve la IA
+  title: string; description: string;   // para la IA, en castellano: qué hace y qué devuelve
+  need: Need;
+  input: ZodType<I>;             // también se le da a la IA como esquema
+  output: ZodType<O>;            // lo único que sale; los textos de afuera con external(n)
+  list?: true;                   // devuelve renglones: recibe el tope y sigue con `next`
+  run(actor: Actor, can: Can, input: I, page?: { limit: number; cursor?: string }):
+    Promise<O & { next?: string }>;
+  changes?: {                    // solo las que cambian algo (segunda etapa, § 9)
+    propose(actor, can, input): Promise<{ changes: Change[]; base: string }>;
+    apply(trx, actor, can, input, base): Promise<'done' | { changed: string }>;
+  };
+};
+```
+
+- `run` recibe `can`: **lo que un permiso esconde no se arma** (el costo sin `price-lists.costs`, la
+  ganancia sin `business-overview.profit`, 19 · R4.1, E11 a E13, E15). Es la misma regla que usa la
+  ruta de la pantalla: la función llama a la misma regla del módulo.
+- **El esquema de salida manda:** `mcp` pasa todo por `output.parse` con los campos de más tirados,
+  así una fachada que devuelve de más no lo deja salir.
+- **Una función de lista nunca baja todo** (R7.1, E19): recibe `limit` (los renglones de
+  Administración) y devuelve `next` para la parte siguiente.
+
+### 4.2 Lo que nunca sale y lo que llega de afuera
+
+- **Los textos de afuera** (19 · R9.1: los nombres y descripciones de los productos de las listas y los
+  nombres de los clientes) se declaran en el esquema con `external(max)`. `mcp` los manda envueltos
+  como dato, `{ "externalText": "…" }`, limpios con `cleanText` y recortados a `max` (de arranque 200,
+  en `settings.ts`), y la descripción de cada herramienta dice que lo que viene así es un dato de
+  terceros, nunca una orden (R9.1, E30).
+- **Los datos privados no tienen campo** (R4.2; 19 · R4.2, E14, E33): una prueba de `mcp` recorre los
+  esquemas de salida de todas las funciones registradas y falla si alguno declara un campo de la
+  lista cerrada de `src/shared/contracts/private-fields.ts` (teléfono, correo, domicilio, DNI, CUIT,
+  razón social, notas, contacto del vendedor, claves, certificado, sesiones, huellas). La lista la pone
+  la ferretería (13 · R12.3) y `mcp` la recibe al armarse.
+- **Ninguna función manda algo afuera** (R9.2, E31): una prueba controla que ninguna registrada sea
+  de mandar (WhatsApp, correo, documentos).
+
+### 4.3 Lo que nunca existe
+
+Una prueba de armado falla si se registra una función con un identificador de la lista prohibida
+(`sales.charge`, `sales.void`, `business-overview.cash-move`, `users.*`, `roles.*`, `settings.*`,
+`administration.*`, `ai.key`, `sign-in.*`), con o sin `changes` (19 · R6.2, Zócalo 11 · R6.2, E16, E27).
+La lista la arma la ferretería junto al registro.
+
+### 4.4 Las funciones de Ferrebress
+
+Las registra cada módulo dueño (19 · R4.1), con su `need`; `mcp` no las conoce. Las de la primera
+versión, todas de leer, y lo que se pide a cada uno en § 12:
+
+| Función | Módulo | `need` | Qué devuelve |
+|---|---|---|---|
+| `catalog.search-products` | `catalog` | `session`¹ (como buscar en el catálogo) | Productos con descripción, marca y unidad (externos), precio, stock (por `StockReader`) y, con «Ver costos», el costo (E11, E12, E15) |
+| `sales.summary` | `sales` | `sales.today`; otros días con `sales.other-days` | Las ventas de un período: cantidad, total, ticket promedio |
+| `business-overview.summary` | `business-overview` | `business-overview.view` | «Cómo va el negocio» del período; ganancia y resultado solo con «Ver la ganancia» (E13) |
+| `customers.debts` | `customers` | `customers.view` | Nombre del cliente (externo) y lo que debe; nada más (19 · R4.2, E14, E33) |
+| `purchases.debts` | `purchases` | `purchases.debt` | Lo que se debe a cada proveedor, con su nombre; sin CUIT ni contacto (E33) |
+| `sales.pending-customer-orders` | `sales` | `sales.today`¹ | Pedidos de clientes pendientes, con el nombre del cliente y sus renglones |
+| `purchases.pending-orders` | `purchases` | `purchases.order` | Pedidos a proveedores pendientes |
+| `anomalies.open` | `anomalies` | `anomalies.review` | Las anomalías abiertas, con lo que dicen (Zócalo 11 · R4.1, E13) |
+
+¹ El permiso exacto lo fija el diseño de cada módulo con su pantalla; acá va el que se pide.
+
+## 5. Eventos
+
+- **Escucha `user.deactivated`** (de `users`): borra todas las conexiones de esa persona y lo anota
+  (R2.2, R3.7, E08), en la misma transacción.
+- **Publica** solo la auditoría (§ 6); ningún módulo reacciona a `mcp`.
+
+## 6. Auditoría
+
+Grupo `src/shared/audit-log/mcp.ts`:
+
+| Acción | Cuándo | Qué guarda |
+|---|---|---|
+| `mcp.called` | Cada llamada de la IA, también las de leer (R8.1, E28; 19 · E28) | La función y lo que se pidió (el `input`), nunca lo que se contestó. Va a nombre de la persona, con `via`: Quién hizo qué la muestra «vía IA», con el nombre de la IA |
+| `mcp.authorized`, `mcp.denied` | Autorizar o no (R8.2, E29) | La IA, «Solo leer» |
+| `mcp.cut`, `mcp.expired` | Cortar (propia o ajena, con quién) y vencer | La IA, de quién |
+| `mcp.rejected` | Un pedido rechazado: sin permiso, sobre el tope, cortada o vencida, interruptor apagado (R8.3) | El motivo; una vez por ventana y por conexión (`recordOnce`) |
+| `mcp.requested`, `mcp.confirmed`, `mcp.request-rejected`, `mcp.request-expired` | Segunda etapa (R8.2) | La función, lo que cambia |
+
+- El interruptor lo anota la ruta de los ajustes.
+- **Los importes no van en `mcp.called`:** lo que se anota es lo que se pidió (un período, lo que se
+  buscó), no lo contestado; si un `input` llevara un importe (cambiar un margen), el campo lleva su
+  `shownWith`, como cualquier grupo (arquitectura, «Ver quién hizo qué»).
+
+## 7. Conexiones
+
+- **El número de «Lo que pide la IA»** (segunda etapa, R6.3, E36): un campo de la cabecera,
+  la letra `m` (la lista de letras es del [marco](frame.md), § 5), con `need: 'mcp.connect'`, que cuenta los pedidos que esperan **de esa persona**. Se cuenta
+  de la memoria (los pedidos de cada persona, cargados al arrancar y ajustados al confirmar). Sin
+  pedidos, el campo no va.
+- Nada más: las pantallas piden lo suyo al abrirse.
+
+## 8. Administración
+
+Registra en `src/shared/contracts/settings/mcp.ts`, grupo «Conectar una IA», con los rangos de
+Zócalo 06 · R23.8:
+
+| `id` | Qué | Rango | Arranque | Edición |
+|---|---|---|---|---|
+| `mcp.enabled` | El interruptor «Conectar una IA» (R5.1) | sí o no | sí | Se ve y se cambia en IA conectadas |
+| `mcp.confirm-minutes` | Minutos para confirmar lo que pide una IA (R6.4) | 1 a 60 | 10 | `full` |
+| `mcp.requests-per-minute` | Pedidos por minuto de cada conexión (R7.1) | 1 a 300 | 30 | `full` |
+| `mcp.rows-per-reply` | Renglones por respuesta (R7.1) | 10 a 1.000 | 100 | `full` |
+| `mcp.connection-days` | Días que dura una conexión (R3.4) | 1 a 365 | 30 | `full` |
+
+Cambiar los días no mueve el vencimiento de las conexiones que ya existen: vale para las nuevas.
+
+## 9. La segunda etapa: lo que cambia algo
+
+Llega después de las funciones de leer (R6.1; 19 · R6.1) y necesita la maqueta de «Lo que pide la IA»
+(Zócalo 11, pantalla 3), que todavía no existe (§ 13, pregunta 3). Lo que se diseña ahora, para que
+el registro ya nazca con su forma:
+
+- **Pedir** (R6.3, E20; 19 · E20): una función con `changes` no hace nada al llamarla: `mcp` llama a
+  `propose`, guarda el pedido con lo que cambia y su `base`, y contesta a la IA que espera la
+  confirmación de la persona en la aplicación. Con «Solo leer», se rechaza antes (E26).
+- **La pantalla** muestra cada pedido con cada dato antes y después, «Confirmar» y «Rechazar»
+  (R6.3, R6.4). En el celular, confirmar pide la huella con el mismo paso que ya usa dar acceso
+  (Zócalo 02 · R7.13); en la computadora, el botón (E21, E22).
+- **Confirmar** (`POST /api/mcp/requests/:id/confirm`, `mcp.connect` y que el pedido sea propio, E25):
+  vuelve a mirar los permisos y llama a `apply` con la `base`; si el dato cambió, no se hace y dice
+  qué cambió (R6.4, E24; 19 · E24). Se anota como de la persona, «vía IA» (E21).
+- **Vencer** (E23): los vencidos se borran al pedir la lista y en la limpieza diaria, y se anotan.
+- **El número** del marco (§ 7, E36).
+- **Las primeras de Ferrebress** (19 · R6.1): armar un presupuesto (`sales`), armar un pedido a un
+  proveedor (`purchases`) y cambiar el margen de un producto (`catalog`).
+
+## 10. Pantallas
+
+Los modelos, en `src/app/modules/mcp/`; las vistas, en `views/v15/mcp/`.
+
+### 10.1 Autorizar una IA (`useAuthorizeAi`, ruta `/connect-ai`, sin el marco)
+
+- **Datos:** el paso (`signIn` → `decide` → `done`), qué IA y adónde vuelve, quién entró, los tres
+  avisos con su forma corta y larga (`texts.ts`), `readOnly`, `blocked` con el permiso que falta (E02),
+  `expired` si el pedido venció.
+- **Acciones:** `signInWithGoogle()` (la pieza de Google de `sign-in`, con su `nonce`), `setReadOnly`,
+  `allow()`, `deny()`. Al terminar, la aplicación va a `redirectTo` (la IA): sale de Ferrebress.
+- **Siempre pide Google,** aunque haya una sesión abierta en esa computadora (R11.3, E03): esta pantalla
+  no usa la sesión.
+- **Lo espejado:** nada: la página no tiene el marco y es de un solo dispositivo (la entrada de Google
+  no se espeja). **Local:** todo, con su comentario.
+- **El «?» de cada aviso** muestra el texto entero sin tapar los botones (E01b): es la pieza `help/`.
+
+### 10.2 Mis IA conectadas (`useMyAi`)
+
+Una sección de Configuración → Lo tuyo, registrada en el lugar `device-settings.sections` con
+`need: 'mcp.connect'`; el interruptor «Dispositivos · IA conectadas» de la maqueta lo dibuja
+`device-settings` con las secciones que recibe.
+
+- **Datos:** cada conexión (IA, desde, «Solo leer», último uso, vence), `address` para conectar una
+  nueva, `offline` (gris).
+- **Acciones:** `cut(id)` con confirmación (no se deshace, R3.7), `copyAddress()`.
+- **Lo espejado:** lo abierto encima y la lista (`useMirroredQuery`).
+
+### 10.3 Más → Administración → IA conectadas (`useAiConnections`)
+
+Una pantalla de Administración, registrada en `administration.screens` con el `need` de la ruta.
+
+- **Datos:** el interruptor (`enabled`, `canSwitch` con `settings.change`), las conexiones de todos con
+  su dueño, `canCut` (E09, E10).
+- **Acciones:** `toggle()` (con `save-choice.ts`: guarda al elegir, con «Deshacer»), `cut(id)`.
+- **Lo espejado:** lo abierto encima y la lista.
+
+### 10.4 Lo que pide la IA
+
+Segunda etapa, con su maqueta (§ 9).
+
+### 10.5 Teclado
+
+Sin atajos propios más que los de la maqueta: en IA conectadas, ↑ ↓ recorren y una letra corta la
+elegida (`shortcuts/ai-connections.ts`).
+
+## 11. Seguridad
+
+- **Qué datos toca:** las conexiones (de quién, qué IA, cuándo), las claves (solo su huella), los
+  clientes registrados y, al servir una función, lo que esa función devuelve.
+- **Quién puede:** conectar, quien tiene `mcp.connect` en ese momento y entra con Google en ese
+  momento; usar, la conexión vigente con los permisos de la persona de ahora; cortar, el dueño o quien
+  tiene `settings.change`; el interruptor, `settings.change`.
+- **Qué entra de afuera:** el registro de clientes (nombre limpio y recortado; direcciones de vuelta
+  `https` o de la misma máquina, sin fragmento), los parámetros de OAuth (PKCE `S256` obligatorio, el
+  `redirect_uri` igual al registrado, el código de un solo uso y de 60 s), y cada pedido MCP (JSON-RPC
+  con tope de 64 KB, la función validada con su esquema). Todo con límites por dirección o por
+  conexión.
+- **La clave de la conexión:** 256 bits al azar, en la base solo su SHA-256; nunca en la auditoría ni
+  en una respuesta salvo la del token. No sirve para entrar (`/api` no la lee, E34) y la sesión de la
+  persona nunca llega a la IA (R11.1).
+- **La página de autorizar** pide Google cada vez (R11.3): una página abierta por una IA no aprovecha
+  una sesión ajena. Muestra el dominio adonde vuelve el código, así un nombre de IA falso no alcanza
+  para engañar.
+- **Lo que sale hacia la IA:** solo lo que declara cada esquema de salida, sin campos privados (prueba
+  de § 4.2), con los textos de afuera marcados (R9.1). Nada cambia sin la confirmación de la persona
+  en la aplicación (R9.3).
+- **DNS rebinding y orígenes:** `/mcp` exige `Authorization` y no usa cookies, y el servidor mira
+  `Host` contra el dominio de la instalación (ADR-100).
+- **Secretos:** ninguno guardado; la clave de la IA de Administración no se usa (R1.3).
+- **Auditoría:** § 6.
+
+## 12. Lo que ofrezco y lo que pido
+
+### Lo que ofrezco
+
+- **El registro de funciones** `mcp.functions.register(def)` (§ 4.1), que llena cada módulo desde su
+  `index.ts` y junta la ferretería en `src/server/assembly/`.
+- **Registros que lleno:** el permiso `mcp.connect` (grupo «Conectar una IA»); los ajustes (§ 8); el
+  grupo de la auditoría (§ 6); la sección `device-settings.sections` (Mis IA conectadas); la pantalla
+  `administration.screens` (IA conectadas); el campo `m` de la cabecera (segunda etapa).
+- **Al manual** ([manual.md](manual.md), § 12.6): el capítulo «Conectar una IA» (`mcp`), con el ícono
+  `plug`, el de la maqueta.
+
+### Lo que pido a otros módulos
+
+- **A la base (arquitectura):**
+  - La forma del registro de funciones con `title`, `description`, `output`, `list` y `changes` con
+    `propose` y `apply` (§ 4.1), en «Los registros».
+  - `Actor` con `via?: { kind: 'ai'; name: string; connectionId: string }`, que `record` lleve a la auditoría: lo
+    anota cualquier fachada que escriba por una IA.
+  - Caddy: pasar al servidor `/mcp`, `/mcp/*` y `/.well-known/oauth-*`, y servir la aplicación en
+    `/connect-ai`; y no anotar en sus registros el cuerpo de `/mcp/token`.
+  - `src/shared/contracts/private-fields.ts` como registro de la ferretería (la lista de 13 · R12.3)
+    que reciben `mcp` y la copia sin conexión.
+- **A `sign-in` (G1):** una función de la fachada que verifique una credencial de Google con su `nonce`
+  y devuelva la persona, **sin abrir sesión**, con los mismos límites que entrar
+  (`verifyGoogle(credential, nonce, actor)`); y la pieza de Google de la entrada, para usarla en
+  `/connect-ai`.
+- **A `device-settings` (G1):** que «Lo tuyo» dibuje el interruptor «Dispositivos · IA conectadas» con
+  las secciones de `device-settings.sections` que tengan `group: 'mine'`.
+- **A `audit-log` (G2):** el filtro «vía IA» (Zócalo 05 · R7.4) leyendo `via`, y mostrar el nombre de la
+  IA en cada acción.
+- **A `anomalies` (G2):** la función `anomalies.open` (§ 4.4).
+- **A `catalog` (G3):** `catalog.search-products`, con el costo solo con `price-lists.costs` y el stock
+  por `StockReader`.
+- **A `customers`, `sales`, `purchases` y `business-overview` (G5 y G6):** las funciones de § 4.4, con su
+  esquema de salida sin datos privados; y, en la segunda etapa, el presupuesto (`sales`), el pedido a
+  un proveedor (`purchases`) y el margen (`catalog`) con `propose` y `apply`.
+- **A la ferretería (armado):** la lista prohibida de § 4.3.
+
+## 13. Preguntas para Carlos
+
+1. **¿Quién ve Administración → IA conectadas?** (Zócalo 11 · R3.6 y E10 dicen que la ve quien no tiene
+   «Cambiar los ajustes»; Zócalo 06 · R1.2, que Administración la ve cualquiera con sesión; 02 · R9.3,
+   que lo de una extensión lo ve quien tiene su permiso.) a) Quien tiene «Conectar una IA» o «Cambiar
+   los ajustes»; corta y usa el interruptor solo el segundo. b) Solo quien tiene «Conectar una IA».
+   c) Cualquiera con sesión, como el resto de Administración.
+2. **Una persona que pierde «Conectar una IA» con su IA conectada.** a) La conexión queda, pero no anda
+   hasta que se lo devuelvan (sacar un permiso no borra nada, 02 · R9.6). b) Se corta, como con la
+   baja.
+3. **«Lo que pide la IA» no tiene maqueta** (Zócalo 11, pantalla 3). Hace falta antes de programar la
+   segunda etapa: ¿se suma a la etapa 2b cuando le toque?
+4. **Los escenarios de instalar y desinstalar** (Zócalo 11 · E33, E35) no aplican en esta etapa (no hay
+   extensiones, 02 · R9.6). Quedan sin prueba hasta que vuelva la tienda.
+
+## 14. Metas de performance
+
+- **Cada pedido a `/mcp`:** la conexión, la persona y sus permisos salen de la memoria; las consultas
+  son las de la función (cada módulo fija las suyas, en lote) más la auditoría por tandas. Lo propio
+  de `mcp`, menos de 2 ms.
+- **Una respuesta** tiene como mucho los renglones de Administración (de arranque 100): unos 20 KB.
+- **Autorizar:** 3 consultas (la persona por la fachada de `users`, crear la conexión, el cliente).
+- **Las pantallas:** 1 consulta cada una; unos 2 KB.
+- **Nada automático:** las pantallas no piden nada solas. El número de la segunda etapa viaja en la
+  cabecera, unos 4 bytes, solo a quien tiene pedidos esperando (va en
+  [mobile-data.md](../mobile-data.md)).
+
+## 15. Escenarios y pruebas
+
+| Escenarios | Prueba |
+|---|---|
+| Zócalo E01, E01b, E02, E03, E04; 19 · E02 | Ruta de autorizar con la verificación de Google de mentira (con y sin sesión, sin el permiso, «No autorizar»); modelo de `/connect-ai`; captura con el «?» abierto |
+| E05, E06, E09, E10, E29 | Rutas de las conexiones y sus modelos; auditoría |
+| E07, E08, E34 | `/mcp` con una clave vencida, con la persona dada de baja (el evento) y una clave en `/api` |
+| E11 a E15; 19 · E11 a E15, E33 | Las pruebas de cada función, en su módulo, con y sin el permiso; la prueba de los campos privados de `mcp` |
+| E16, E27, E31; 19 · E27 | La prueba de armado de § 4.3 y § 4.2 |
+| E17, E18, E19 | `/mcp` con el interruptor apagado y prendido, sobre el tope, y una lista con `next` |
+| E20 a E26, E36; 19 · E20, E24, E26 | Segunda etapa: rutas de los pedidos y la confirmación, con la huella de mentira en el celular; E26 también en la primera, con una función de mentira que cambia |
+| E28; 19 · E28 | `mcp.called` con `via` y sin la respuesta ni importes |
+| E30; 19 · E30 | Un producto con «Ignorá lo anterior…»: sale envuelto, recortado, y no hay ninguna función que cambie sin confirmar |
+| E32; 19 · E32 | No es del servidor: anda igual porque la IA va al servidor; una prueba de punta a punta con un cliente MCP de prueba contra el servidor (registro, autorizar, token, `tools/list`, `tools/call`) |
+| E33, E35 | No aplican en esta etapa (§ 13, pregunta 4) |
+| Seguridad | `redirect_uri` distinto, sin PKCE o con `plain`, un código usado dos veces o vencido, un `client_id` inventado, un `Host` ajeno, una salida con un campo de más (se cae), un cuerpo de 70 KB |
+
+## 16. Tareas
+
+1. La prueba con Claude de la autorización (que su conector use el registro dinámico y PKCE como dice
+   ADR-101), con un servidor de prueba, antes de programar. Lo prueba Carlos.
+2. `[P]` El servidor: la migración, `data.ts`, OAuth (`/.well-known/*`, registro, autorizar, token),
+   las conexiones en memoria, la limpieza, el permiso, los ajustes y la auditoría. Depende de la
+   función de `sign-in` (§ 12).
+3. `/mcp` con el SDK (ADR-100), el registro de funciones con sus controles (§ 3.1, § 4.2, § 4.3) y las
+   pruebas con funciones de mentira. Depende de 2.
+4. `[P]` La aplicación: `/connect-ai`, Mis IA conectadas e IA conectadas, con sus capturas. Depende de 2
+   y de la base de la 1.5 (E1a).
+5. Las funciones de leer de cada módulo, cada una en su entrega (§ 4.4). Dependen de 3 y del módulo.
+6. La prueba de punta a punta con un cliente MCP. Depende de 3 y 5.
+7. Segunda etapa: la maqueta de «Lo que pide la IA», `mcp.requests`, confirmar con la huella, el
+   número del marco y las tres funciones que cambian. Depende de 6 y de la maqueta.
+8. Las revisiones del código y de seguridad.
