@@ -19,4 +19,22 @@ export const layoutTexts = {
   screenDots: 'Otras cosas',
   soonTitle: 'Próximamente',
   soonLine: 'Esta pantalla todavía no está en la versión 1.5.',
+  // La luz (Zócalo 00 · R4.1): a la vista, lo corto; en la tarjeta y en su nombre, lo largo.
+  light: {
+    online: (): Words => ({ long: 'En línea · todo enviado', short: 'En línea' }),
+    sending: (): Words => ({ long: 'Enviando…', short: 'Enviando…' }),
+    offline: (count: number): Words => ({
+      long: `Sin conexión · ${count} por enviar`,
+      short: 'Sin conexión',
+    }),
+  },
+  connection: (said: string) => `La conexión: ${said}`,
+  // «Sin permiso» (Zócalo 02 · R7.7): qué falta, con su porqué en la «?».
+  missing: (permission: string) => `Falta «${permission}».`,
+  why: 'Para qué sirve',
+  understood: 'Entendido',
+  // «Ya no tenés permiso» (R7.8): la cuenta hasta la primera opción.
+  leavingIn: (seconds: number, first: string) => `En ${seconds} s vas a ${first}`,
+  // El ambiente de pruebas (00 · R10; maqueta, `.test-frame`).
+  testing: 'Ambiente de prueba · nada de esto es real',
 } as const;

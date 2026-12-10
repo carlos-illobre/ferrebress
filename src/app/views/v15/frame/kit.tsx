@@ -8,16 +8,9 @@ import { provideMenu } from '../../../modules/frame/registry/registry.ts';
 import type { MenuPart, MoreOption } from '../../../modules/frame/registry/types.ts';
 import { person as signedIn } from '../../../modules/sign-in/model.ts';
 import { navigate } from '../../../platform/router.ts';
-import { useNotice } from '../../../platform/view/notify.ts';
 import { stubMedia } from '../../../testing/media.ts';
 import { genericMore, hardwareStoreParts } from '../../../testing/menu-registry/menus.ts';
-import { Toast } from '../ui/toast/Toast.tsx';
-import { Frame } from './Frame/Frame.tsx';
-
-function Notices() {
-  const { notice, act: onAct } = useNotice();
-  return <Toast notice={notice} onAct={onAct} />;
-}
+import { Frame, type FrameProps } from './Frame/Frame.tsx';
 
 export type OpenFrame = {
   who: Person;
@@ -27,6 +20,8 @@ export type OpenFrame = {
   more?: MoreOption[];
   // La dirección con la que se abre.
   path?: string;
+  testing?: boolean;
+  link?: FrameProps['link'];
 };
 
 export function openFrame({
@@ -36,21 +31,32 @@ export function openFrame({
   parts = hardwareStoreParts,
   more = genericMore,
   path = '/',
-}: OpenFrame): { onSignOut: Mock; unmount: () => void } {
+  testing = false,
+  link,
+}: OpenFrame): { onSignOut: Mock; unmount: () => void; change: (other: Person) => void } {
   navigate(path, { replace: true });
   signedIn.set(who);
   stubMedia((query) => query.includes('max-width') && phone);
   provideMenu(parts, more);
   const onSignOut = vi.fn();
-  const view = render(
+  const shown = (person: Person) => (
     <div id="app">
-      <Frame person={who} worksOffline={worksOffline} onSignOut={onSignOut} />
-      <section aria-label="Avisos">
-        <Notices />
-      </section>
-    </div>,
+      <Frame
+        person={person}
+        worksOffline={worksOffline}
+        onSignOut={onSignOut}
+        testing={testing}
+        {...(link && { link })}
+      />
+    </div>
   );
-  return { onSignOut, unmount: view.unmount };
+  const view = render(shown(who));
+  // Le cambian los roles con la aplicación abierta (Zócalo 02 · R7.8).
+  const change = (other: Person) => {
+    signedIn.set(other);
+    view.rerender(shown(other));
+  };
+  return { onSignOut, unmount: view.unmount, change };
 }
 
 const button = (name: string | RegExp, root: HTMLElement = document.body) =>
@@ -71,11 +77,8 @@ export const frameKit = {
   title: () => screen.getByRole('heading', { level: 1 }).textContent,
   workArea: () => screen.getByRole('main', { name: 'Área de trabajo' }),
   workIsGrey: () => frameKit.workArea().inert,
-  // Los avisos de abajo van aparte: el de «Sin conexión» es el estado que no está entre ellos.
-  notices: () => screen.getByRole('region', { name: 'Avisos' }),
-  offlineNotice: () =>
-    screen.queryAllByRole('status').find((one) => !frameKit.notices().contains(one))?.textContent ??
-    '',
+  // El aviso de «Sin conexión» lleva su nombre; la tostada, ninguno.
+  offlineNotice: () => screen.queryByRole('status', { name: 'Sin conexión' })?.textContent ?? '',
   // El menú minimizado: solo íconos (E03b).
   minimizeButton: () => button(/el menú$/, frameKit.menu()),
   toggleMinimized: () => fireEvent.click(frameKit.minimizeButton()),
@@ -111,7 +114,7 @@ export const frameKit = {
     within(screen.getByRole('menu', { name: 'Más' }))
       .getAllByRole('menuitem')
       .map((one) => one.textContent),
-  toast: () => within(frameKit.notices()).queryByRole('status')?.textContent ?? '',
+  toast: () => screen.queryByRole('status', { name: '' })?.textContent ?? '',
   // Se espera a que baje la pantalla de la pestaña.
   settle: () => act(async () => {}),
 };

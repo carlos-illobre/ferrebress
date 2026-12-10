@@ -4,6 +4,14 @@
 export { useMenuCount, useMoreCount } from './counts.ts';
 export { type ActionGroup, groupActions } from './kit/actions.ts';
 export { shownFilters } from './kit/filters.ts';
+export {
+  type NoLongerAllowed,
+  type NoPermission,
+  useNoLongerAllowed,
+  useNoPermission as useNoPermissionHere,
+  useOffline,
+} from './layout/access.ts';
+export { type Connection, cardOpen, type LightState, useConnection } from './layout/connection.ts';
 export type { ShownOption, ShownPart, ShownTab } from './layout/shown.ts';
 export { layoutTexts } from './layout/texts.ts';
 export { useEye, useThemeToggle } from './layout/use-appearance.ts';

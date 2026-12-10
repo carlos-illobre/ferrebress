@@ -1,0 +1,111 @@
+/* La luz y la tarjeta de la conexión (maqueta, v15.css «.conn-light», «.status-card», «.dot»). */
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: currentColor;
+}
+.dot.success {
+  background: var(--success);
+}
+.dot.urgent {
+  background: var(--urgent);
+}
+.dot.off {
+  background: var(--border-strong);
+}
+.conn-spinner {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--urgent);
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 900ms linear infinite;
+}
+.conn-light {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 8px 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-3);
+  font: 500 12px / 1 var(--font-display);
+  cursor: pointer;
+}
+.conn-light:hover,
+.conn-light.is-open {
+  background: var(--sunken);
+  color: var(--text-2);
+}
+.conn-light .dot {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 3px var(--surface);
+}
+.conn-light .light-txt {
+  display: none;
+}
+.status-card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  animation: card-in var(--time) var(--ease);
+}
+.status-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: left;
+}
+.status-line + .status-line {
+  border-top: 1px solid var(--border);
+}
+.status-line .txt {
+  flex: 1;
+  min-width: 0;
+}
+.app.is-collapsed .status-card {
+  border: 0;
+}
+.app.is-collapsed .status-line {
+  justify-content: center;
+  width: 44px;
+  height: 40px;
+  padding: 0;
+}
+.app.is-collapsed .status-line .txt {
+  display: none;
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .status-card {
+    animation: none;
+  }
+}

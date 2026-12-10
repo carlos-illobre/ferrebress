@@ -1,0 +1,37 @@
+/* «Ya no tenés permiso»: los roles de antes y de ahora, y la cuenta. */
+.lost-body {
+  display: grid;
+  gap: var(--s3);
+}
+.lost-body p {
+  margin: 0;
+}
+.lost-roles {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px var(--s3);
+  margin: 0;
+}
+.lost-roles dt {
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 650;
+}
+.lost-roles dd {
+  margin: 0;
+}
+.pill-gone {
+  text-decoration: line-through;
+  color: var(--text-3);
+}
+.lost-kept {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-2);
+}
+.lost-count {
+  flex: 1;
+  color: var(--text-2);
+  font-weight: 650;
+}

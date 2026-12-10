@@ -303,6 +303,13 @@ Como hoy (`frame/screens/Side`, `Phone`, `Pending`), en la 1.5:
   `connection-card.ts`, pura: `cardOpen(prev, light, link, closedAt)`.
 - **En el celular,** en la cabecera, debajo del título: el indicador del vínculo y, solo si no está
   todo en línea, la luz (E20).
+- **En la 1.5** la regla y su estado están en `modules/frame/layout/connection.ts`: `cardOpen(prev, light,
+  link, closedAt)`, donde `prev` es si la abrió la persona y `closedAt` el estado en que la cerró a mano
+  (se olvida al cambiar el estado), y `useConnection(wantsCard)` da la luz (`online`, `sending` u
+  `offline`), su texto corto y largo («En línea · todo enviado», «Enviando…», «Sin conexión · N por
+  enviar»), su color y la tarjeta. Cuánto hay por enviar lo da `offline` con `providePending(store)`
+  (`index.ts`); hasta entonces, 0. El indicador del vínculo de la 1.5 lo pone el armado en el `link` del
+  marco (`{ wantsCard, desk, phone }`).
 - **Lo pendiente** (qué es, de cuándo, quién; la luz en rojo pasadas las horas de Administración, E22,
   E22b) lo da `offline` (§ 6). Cada persona ve solo lo suyo (R4.2).
 - **Sin conexión,** lo que no anda se pone gris (§ 6; E21, E24 a E26). Sin «Trabajar sin conexión»,
@@ -343,6 +350,13 @@ llevan adentro, para que todas las pantallas las cumplan igual:
 - **La versión nueva, «Hay que actualizar» y «Algo salió mal»** (R5, R9): los modelos de hoy, en la
   1.5 (los textos cortos a la vista, el porqué en «?», como dice la maqueta, «Lo de muestra del
   marco»).
+- **En la 1.5** «Sin permiso» y «Ya no tenés permiso» son de `modules/frame/layout/access.ts`, sobre el
+  registro (`useNoPermissionHere`, `useNoLongerAllowed`): la dirección de una pestaña que la persona no
+  ve da «Sin permiso» con el título de esa pantalla, y quitarle la pestaña abierta da el diálogo con la
+  cuenta, que se detiene mientras el mouse o el dedo están sobre el aviso (Zócalo 02 · E77). `Notices/`
+  dibuja la espera, la versión nueva (con la cruz «Ahora no»), el bloqueo, «Algo salió mal» (lo que se
+  manda, en su «?») y las tostadas, y exporta `OfflineStep`, el aviso de «Sin conexión» que pone cada
+  paso de lo que se abre encima (14 · E148). El marco pone `TestRibbon/` con `testing`.
 
 ### 7.8. Los formatos (00 · R8; Zócalo 00 · R8)
 

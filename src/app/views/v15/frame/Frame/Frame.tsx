@@ -2,25 +2,43 @@
 // cabecera con la pantalla abierta; en el celular (menos de 900 px), la cabecera, la pantalla y la barra
 // de abajo. La pantalla es la de la pestaña abierta, que se baja al abrirla; una pestaña que todavía no
 // está dice «Próximamente». Sin conexión, lo que la necesita se pone gris, se lee y no se toca, y vuelve
-// solo con la conexión (R4.4 a R4.6).
-import type { ComponentType } from 'preact';
+// solo con la conexión (R4.4 a R4.6). Una dirección de una pestaña que la persona no ve dice «Sin
+// permiso»; si se lo sacan con la pantalla abierta, «Ya no tenés permiso» (Zócalo 02 · R7.7, R7.8). Abajo
+// van los avisos y, en el ambiente de pruebas, su marco (00 · R5, R9, R10).
+import type { ComponentChildren, ComponentType } from 'preact';
 import {
+  type NoPermission as Blocked,
+  type Connection,
   type FrameInput,
   type FrameModel,
   type ShownTab,
   texts,
+  useConnection,
   useFrame,
+  useNoLongerAllowed,
+  useNoPermissionHere,
 } from '../../../../modules/frame/model.ts';
 import { useLazy } from '../../../../platform/view/lazy.ts';
 import { useNarrow } from '../../../../platform/view/space/narrow.ts';
 import { Icon } from '../../ui/icon/Icon.tsx';
 import { BottomBar } from '../BottomBar/BottomBar.tsx';
+import { ConnectionCard, Light } from '../ConnectionCard/ConnectionCard.tsx';
 import { Header } from '../Header/Header.tsx';
+import { NoLongerAllowed } from '../NoLongerAllowed/NoLongerAllowed.tsx';
+import { NoPermission } from '../NoPermission/NoPermission.tsx';
+import { Notices } from '../Notices/Notices.tsx';
+import { PhoneStatus } from '../PhoneStatus/PhoneStatus.tsx';
 import { Side } from '../Side/Side.tsx';
 import { Soon } from '../Soon/Soon.tsx';
+import { TestRibbon } from '../TestRibbon/TestRibbon.tsx';
 import './frame.css';
 
-export type FrameProps = FrameInput;
+// `testing`: el ambiente de pruebas. `link`: el indicador del vínculo, que pone el armado, en la tarjeta
+// de la computadora y debajo del título en el celular, y si pide abrir la tarjeta (device-link.md § 13).
+export type FrameProps = FrameInput & {
+  testing?: boolean;
+  link?: { wantsCard: boolean; desk: ComponentChildren; phone: ComponentChildren };
+};
 
 function Loaded({ tab, frame }: { tab: ShownTab; frame: FrameModel }) {
   const Screen = useLazy<ComponentType>(tab.lazy);
@@ -28,13 +46,13 @@ function Loaded({ tab, frame }: { tab: ShownTab; frame: FrameModel }) {
   return Screen ? <Screen /> : null;
 }
 
-function Work({ frame }: { frame: FrameModel }) {
+function Work({ frame, blocked }: { frame: FrameModel; blocked: Blocked | undefined }) {
   const tab = frame.current;
-  const off = !!tab?.off;
+  const off = !blocked && !!tab?.off;
   return (
     <>
       {off && (
-        <div class="offline-banner" role="status">
+        <div class="offline-banner" role="status" aria-label={texts.offlineOption}>
           <Icon name="wifi-off" />
           {texts.offlineOption}
         </div>
@@ -44,7 +62,9 @@ function Work({ frame }: { frame: FrameModel }) {
         aria-label={texts.workArea}
         inert={off}
       >
-        {tab && !tab.soon ? (
+        {blocked ? (
+          <NoPermission blocked={blocked} />
+        ) : tab && !tab.soon ? (
           <Loaded key={tab.id} tab={tab} frame={frame} />
         ) : (
           <Soon frame={frame} />
@@ -54,27 +74,60 @@ function Work({ frame }: { frame: FrameModel }) {
   );
 }
 
-export function Frame(props: FrameProps) {
-  const frame = useFrame(props);
+function Layout({
+  frame,
+  connection,
+  blocked,
+  link,
+}: {
+  frame: FrameModel;
+  connection: Connection;
+  blocked: Blocked | undefined;
+  link: FrameProps['link'];
+}) {
   const phone = useNarrow();
-  const title = frame.current?.name.short ?? '';
+  const title = blocked?.screen ?? frame.current?.name.short ?? '';
   if (phone)
     return (
       <div class="ph-app">
         <div class="ph-scroll">
-          <Header frame={frame} phone title={title} />
-          <Work frame={frame} />
+          <Header
+            frame={frame}
+            phone
+            title={title}
+            status={<PhoneStatus connection={connection} link={link?.phone} />}
+          />
+          <Work frame={frame} blocked={blocked} />
         </div>
         <BottomBar frame={frame} />
       </div>
     );
   return (
     <div class={frame.minimized ? 'app is-collapsed' : 'app'}>
-      <Side frame={frame} />
+      <Side
+        frame={frame}
+        card={<ConnectionCard connection={connection} link={link?.desk} />}
+        light={<Light connection={connection} />}
+      />
       <div class="main">
         <Header frame={frame} phone={false} title={title} />
-        <Work frame={frame} />
+        <Work frame={frame} blocked={blocked} />
       </div>
     </div>
+  );
+}
+
+export function Frame(props: FrameProps) {
+  const frame = useFrame(props);
+  const connection = useConnection(props.link?.wantsCard);
+  const blocked = useNoPermissionHere(props.person);
+  const lost = useNoLongerAllowed(props.person);
+  return (
+    <>
+      <Layout frame={frame} connection={connection} blocked={blocked} link={props.link} />
+      {lost && <NoLongerAllowed lost={lost} />}
+      <Notices />
+      {props.testing && <TestRibbon />}
+    </>
   );
 }

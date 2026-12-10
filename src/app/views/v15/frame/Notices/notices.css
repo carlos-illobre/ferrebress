@@ -1,0 +1,77 @@
+/* Los avisos del marco (maqueta, v15.css «.toast», «.close-x», «.blocker» y la versión nueva arriba a la
+   derecha). */
+.version-notice {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 48px;
+  padding: 6px 8px 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 650;
+  box-shadow: var(--shadow-3);
+}
+.close-x {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.close-x:hover {
+  background: var(--sunken);
+  color: var(--ink);
+}
+.update-block {
+  display: grid;
+  justify-items: center;
+  gap: var(--s3);
+  text-align: center;
+}
+.update-block .head-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--action-soft);
+  color: var(--action-text);
+}
+.crash-detail,
+.quiet {
+  margin: 0;
+}
+.quiet {
+  color: var(--text-2);
+}
+.spacer {
+  flex: 1;
+}
+.wait-float {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 80;
+  transform: translateX(-50%);
+}
+.offline-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--urgent-soft);
+  color: var(--urgent-text);
+  font-weight: 650;
+}
