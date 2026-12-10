@@ -26,7 +26,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | Paquete | Qué hace | Ola | Depende de | Estado | Modelo |
 |---|---|---|---|---|---|
 | E1a.01 | `Need`, `can`, los importes y las letras de la cabecera | 1 | — | En curso | Opus |
-| E1a.02 | Los formatos de precios, costos, deudas y cantidades | 1 | — | En curso | Sonnet |
+| E1a.02 | Los formatos de precios, costos, deudas y cantidades | 1 | — | Hecho | Sonnet |
 | E1a.03 | Las piezas comunes del servidor: el día del negocio, las claves derivadas y a quién mandarle | 1 | — | En curso | Opus |
 | E1a.04 | Los estilos de la 1.5, las cuatro paletas y el modo claro u oscuro | 1 | — | Libre | Sonnet |
 | E1a.05 | Las teclas reservadas y `resolveKeymap` | 1 | — | Hecho | Sonnet |
