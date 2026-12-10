@@ -227,8 +227,8 @@ paralelo»).
   paso. Hoy la lista es la vieja. Con 07a, que es donde se ven los precios.
 - [ ] T137 [carlos] Las reglas de navegación con el teclado (Zócalo 13 · R2.1 a R2.7), del permiso
   «Atajos de teclado» (Zócalo 13; 02 · R9.2), iguales para toda la aplicación: Carlos las va pasando a medida que
-  usa la aplicación, hasta llegar al juego que le sirve. Cada una es un cambio de regla en Zócalo 13 y
-  un archivo de `keyboard/navigation/rules/`, que es parte de los atajos de teclado. Con
+  usa la aplicación, hasta llegar al juego que le sirve. Cada una se escribe en las reglas de Ferrebress con el
+  número de Zócalo 13, que está congelado (ADR-025), y es un archivo de `keyboard/navigation/rules/`, que es parte de los atajos de teclado. Con
   ellas, la navegación pasa a trabajar sobre los roles de accesibilidad (ADR-019) en vez de las
   marcas de hoy (`data-mark`, `data-layer`): cambia qué recorren las flechas, así que va con sus
   reglas.
