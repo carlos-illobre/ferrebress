@@ -33,7 +33,10 @@ las extensiones genéricas se instalen en cualquiera de ellos.
   instalación y las extensiones en su ADR-021) y su lenguaje visual. Ferrebress nombra la regla de
   Zócalo cuando la necesita («Zócalo 02 · R7.4»), en vez de repetirla, y cada uno de sus capítulos que
   tiene par en Zócalo guarda solo lo que pone la ferretería en él. El kit visual, las maquetas genéricas
-  y el código siguen en Ferrebress hasta que se muden (plan, etapa 2c).
+  y el código siguen en Ferrebress hasta que se muden (plan, etapa 2c), con el diseño técnico de la
+  separación aprobado antes. **El kit visual viaja en el paquete de Zócalo,** con su versión (Zócalo
+  ADR-022): las maquetas de Ferrebress lo toman de ahí, y el visor publicado, al armarse. Los diseños
+  técnicos de los módulos genéricos se rehacen en Zócalo con la etapa 3, sin mudarse tal cual.
 - **La división:**
   - **Zócalo, en el núcleo:** el marco, entrar, Usuarios simplificado, la configuración del dispositivo
     simplificada, Quién hizo qué, la administración simplificada (lo genérico), el vínculo del celular

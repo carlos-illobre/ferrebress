@@ -20,3 +20,14 @@ Si se borra `src/`, con este diseño y el capítulo se reconstruye el módulo ig
    valida, qué secretos usa y qué queda en la auditoría.
 9. **Metas de performance:** consultas por pedido, milisegundos, bytes que baja.
 10. **Tareas:** en orden, con sus dependencias.
+
+## Lo que va a Zócalo
+
+Los diseños de los módulos genéricos no se mudan tal cual: se rehacen sin palabras de ferretería en
+Zócalo, con el diseño técnico de cada módulo (etapa 3; plan, T148). Van a Zócalo: `sign-in`, `users`,
+`device-link`, `device-settings` (con `device-settings-b`), `audit-log`, `administration` (lo
+genérico; los ajustes de la ferretería quedan acá), `offline` y `manual` (el marco), con sus
+revisiones, lo genérico de [`mobile-data.md`](../mobile-data.md) y la
+[revisión de la separación de la vista](../ui-separation-review.md). Los del catálogo (`catalog*`) y
+de las listas de precios (`price-lists`) quedan en Ferrebress; del lector y de la foto que pide la
+computadora (`catalog-barcode`, `catalog-photo-request`), lo del vínculo va a Zócalo (03).
