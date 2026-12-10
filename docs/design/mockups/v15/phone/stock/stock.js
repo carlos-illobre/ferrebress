@@ -126,6 +126,8 @@
   function screenMenu() {
     FB.menu({ title: "Stock", items: [
       { icon: "layout-grid", label: "Filtrar por sector", onClick: pickSectorFilter },
+      // 09 · R11.2, 16 · R10.1: los sectores, para cualquiera, sin «Conteos»
+      { icon: "layers", label: "Los sectores", sub: "En el orden en que se recorre el local", onClick: function () { FB.go("sectors", null, "from=stock"); } },
       canSector() ? { icon: "list-checks", label: "Elegir varios", sub: "Para ponerles un sector", onClick: function () { S.picking = true; S.picked = {}; render(); } } : null,
       anyFilter() ? { icon: "filter-x", label: "Sacar los filtros", onClick: function () { S.filters = {}; S.sector = "all"; render(); } } : null
     ] });

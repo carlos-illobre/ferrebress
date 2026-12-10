@@ -24,6 +24,9 @@ Lo corregido en el marco y las piezas comunes vale para todas las pantallas, en 
 - **Lo que anda sin conexión.** Sin conexión, el marco pone gris la pantalla y los botones de la cabecera, salvo lo marcado con `data-offline="works"`. Se sacaron los arreglos de cada pantalla (`process`).
 - **La letra con Alt** sobre un botón de la pantalla va en su esquina, encima: ya no ensancha el botón ni corta en dos renglones la barra del editor de procesos.
 - **Los pagos de la ficha del cliente** pueden llevar «Sin mandar» (13 · R11.2): el cobro hecho sin conexión aparece primero, con la marca y sin «Recibo» ni «Anular» hasta que salga.
+- **Un permiso que pide dos (14 · R9.3).** `FB.can("a+b")` pide los dos; `"a,b"`, alcanza con uno. Se suma el permiso «Cómo va el negocio completo» (`businessFull`, de la extensión del mismo nombre) y, en «Quién entró», la persona «Compras» (Marcos Paz: «Ver la deuda con proveedores», «Encargar compras» y «Recibir mercadería», sin «Cómo va el negocio»), para ver 14 · E123.
+- **El aviso de lo que fue a revisión (15 · R10.4).** «Avisos del marco» suma «Algo sin conexión quedó para revisar»: qué fue, el motivo («Sesión cortada») y que quedó en «Hecho sin conexión» para quien tiene «Revisar las anomalías», mientras se ve «En revisión». El de «Algo sin conexión no pasó» ahora es el de algo rechazado de verdad (lo rechazaron al revisarlo, y qué pasó con el stock y la caja): antes decía que lo habían dejado para revisar, que es el otro aviso.
+- **Los sectores no son de la extensión Conteos (16 · R10.1).** `sectors` salió de las pantallas de «Conteos»: se abre aunque no esté instalada.
 - **Los mismos datos de muestra en los dos dispositivos.** En el depósito de la computadora, los proveedores son los del catálogo y del celular (Sanitarios del Parque, no «Hidráulica Oeste»; sus códigos son «SP-…»), y el pedido 0141 es el mismo en los dos, con los mismos renglones y cantidades. Herrajes Oeste y la distribuidora tienen 60 días de plazo en los dos.
 
 ## En todas las pantallas
@@ -65,7 +68,14 @@ Lo corregido en el marco y las piezas comunes vale para todas las pantallas, en 
   - En el envío de «Hecho sin conexión», se aceptaba y rechazaba con A y R sin Alt. Ahora es con Alt + A y Alt + R sobre la cosa marcada, y las dos letras se ven con Alt sobre los botones de esa cosa (06 · pantalla 2).
   - Al pie del envío había una fila fija con las teclas («↑ ↓ recorren · A acepta · R rechaza»). Ahora está en un «?» (00 · R2.9).
 - **`readers`, los dos:** no se podía elegir el proveedor de un lector de un programador que todavía no tiene uno. Ahora el lector «Sin proveedor todavía» tiene «Elegir el proveedor», para quien tiene «Cambiar los ajustes»: en la computadora también está en el «…», y en el celular es una hoja con los proveedores. Se puede deshacer (08 · R5.1, R5.8; 08 · pantalla 5).
-- **`list-files` y `ai-settings`:** nada más que el acceso directo.
+- **`anomalies`, los dos, «Hecho sin conexión» (15 · R8.2, R11.3, R11.4):**
+  - Tres envíos nuevos, cada uno con su estado en el panel: una venta con el motivo «Sesión cortada», una con «Pasado el tope de horas» y un cierre de caja que chocó con otro. El motivo va a la vista, entre comillas, en «Por qué no pasó».
+  - El cierre que chocó no tiene «Aceptar»: tiene «Rechazar» y «Visto», con el porqué a la vista. «Visto» lo deja como recuento del cierre que valió (en la computadora, Alt + V sobre el marcado); «Aceptar las N» no lo toma. Al rechazarlo, la confirmación dice lo de un cierre: no cuenta como cierre y lo que se sacó del cajón queda como diferencia de caja (R11.5).
+  - Lo decide quien tiene «Revisar las anomalías», sin otro permiso (R11.4): ya era así.
+- **`anomalies`, los dos, «Factura sin emitir» (10 · R10.7, R10.8):** el ejemplo es una venta hecha con conexión cuya factura ARCA no contestó y ya no acepta por la fecha; conserva «Emitir con la fecha de hoy». Lo dice el aviso, y un «?» explica que la de una venta hecha sin conexión no llega acá porque sale sola.
+- **`ai-settings`, los dos (06 · R13.4):** faltaba el tope por persona y por día. Está debajo del tope del mes, en «Topes e intentos»: en dólares, entero de 1 a 100, de arranque US$ 2, con su «?». Lo cambia solo quien tiene «Cambiar los ajustes»; quien tiene «IA» y no ese permiso lo ve sin poder cambiarlo (estado «Permisos de quien entró»).
+- **`administration`, los dos (19 · R3.6):** «IA conectadas», en la lista y en el acceso directo, solo para quien tiene «Conectar una IA» o «Cambiar los ajustes».
+- **`list-files`:** nada más que el acceso directo.
 
 ### 07 · Catálogo
 - **`products`, computadora:** con una búsqueda escrita, el resumen se cambiaba por «1 de 37» y se perdían «sin precio» y «sin foto». Sin búsqueda, el resumen entero no entraba al lado de los filtros y se cortaba. Ahora dice siempre «37 productos · 6 sin precio · 27 sin foto», como el celular, chico y en su renglón debajo de los filtros (07 · pantalla 1).
@@ -74,6 +84,7 @@ Lo corregido en el marco y las piezas comunes vale para todas las pantallas, en 
 ### 09 · Stock
 - **`stock`, celular:** en la ficha de stock, el sector y el mínimo se veían como dos renglones abiertos. Ahora están en «Sector y mínimo», plegado, con los dos valores en su resumen («Pasillo 2 · Herramientas · mín. 4 un.»), como en la computadora. Adentro siguen los dos renglones, que se tocan para cambiar cada uno. El cambio está en `phone/stock/depot-phone.js` y `depot-phone.css`, que también usan otras pantallas del depósito para abrir esta ficha (09 · pantalla 2).
 - **`stock`, computadora:** la ficha de stock se abría en una hoja lateral que tapaba la lista. Ahora la pantalla está dividida, como Productos: la lista a la izquierda, que sigue a la vista, y la ficha al costado; sin nada elegido, «Elegí un producto». Para que entre, los nombres largos se cortan con «…» y las marcas se apilan. «Hay N» (Y), «Sacar N» (S) y la historia (T) pasaron a letras fijas, y «Ponerles un sector» pasó a la P para no chocar con «Sacar N» (pedido de Carlos). Las demás pantallas (Para comprar) siguen abriendo la ficha en la hoja lateral.
+- **`stock`, los dos (09 · R11.2; 16 · R10.1):** «Los sectores» está en «Otras cosas» (el «…») de Stock, para cualquiera, sin «Conteos». Abre la pantalla de los sectores con Stock como pestaña y para volver.
 - **`faulty`:** sin cambios.
 
 ### Lo que pidió Carlos de las maquetas anteriores (02 a 05), en funcionamiento
@@ -117,6 +128,7 @@ Lo comparé con «De consulta, la maqueta anterior y lo que Carlos pidió de ell
 - Vacíos: la explicación va en el «?» (00 · R3.6).
 - La venta que llegó de un dispositivo sin conexión y espera que la acepten lleva «En revisión», con su aviso y su «?», y no se puede cambiar ni devolver mientras tanto (15 · R10.5). Se ve con el estado «Lo hecho sin conexión».
 - El selector de días dice «Hoy, 08/12», «Ayer, 07/12» y «06/12» (00 · R8.5).
+- **La venta hecha sin conexión que llegó cuando ARCA ya no aceptaba su fecha (R10.8, E300)** no tiene «Emitir con la fecha de hoy», ni en el aviso ni en el «…» del celular: la factura salió sola, con la fecha del día. La venta conserva la suya; la factura dice «del 07/12», un aviso tranquilo lo cuenta con su «?», y «Lo que le pasó» dice que se emitió sola. Se ve con «Lo hecho sin conexión» → «Una que llegó tarde para ARCA». La factura rechazada de una venta con conexión conserva «Cambiar los datos y reintentar» (R10.7).
 
 #### `quotes`
 - Las cinco pastillas de estado pasaron a **un solo selector**, a la vista, que arranca en «Sin convertir» (**10 · R17.7**). Sus opciones son las de la regla: Sin convertir, Vigente, Vencido, Convertido y Todos. En la computadora también está en el «…» (lo pone el kit). El celular no tenía «…»: se le sumó uno, con el filtro y «Presupuesto nuevo».
@@ -240,6 +252,7 @@ En los dos: un cobro hecho sin conexión aparece primero en los pagos, «hoy 12:
 - En la computadora saqué la letra «B» y el Alt+B de «Bajar planilla»: no estaba entre las letras fijas (00 · R2.8).
 - Los estados vacíos llevan su explicación en un «?», y los textos del celular quedaron iguales a los de la computadora (00 · R3.6; textos iguales, 00).
 - En `business-purchases`, el subtítulo «Incluye los 7» pasó a «Con las de 7» (14 · R15.1).
+- **La pestaña Compras pide «Ver la deuda con proveedores» y «Cómo va el negocio completo», los dos** (R9.3, R9.10, R15.1, R16.5), en los dos dispositivos; antes alcanzaba con la deuda. Quien tiene solo la deuda no ve Compras y ve la deuda en Negocio → Proveedores (E123): «Quién entró» → «Compras».
 - En `inventory`, el celular dice lo mismo que la computadora: el subtítulo del número, «Quedan afuera», «Lo que no rota», cómo se calcula y «Total parado en…» (pedido de Carlos).
 
 **`accountant`**, en los dos:
@@ -252,6 +265,7 @@ En los dos: un cobro hecho sin conexión aparece primero en los pagos, «hoy 12:
 - Lo que no anda sin conexión se ve gris: «Dar de alta» y «Anular» en clientes, y «Dibujar» y «Borrar» en procesos (00 · R4.4).
 - En `process`, en los dos, «Bajar» sigue andando sin conexión (17 · R1.5): lleva `data-offline="works"` y el marco no lo pone gris. Lo demás que necesita conexión, sí.
 - El aviso de copia vieja (15 · R6.6) está en `customers` y en `count`, en los dos, con el estado «La copia del dispositivo».
+- Los motivos «Sesión cortada» y «Pasado el tope de horas» (R8.2, R4.3), el cierre de caja que chocó con «Rechazar» y «Visto» (R11.3) y quién lo revisa (R11.4) están en `anomalies` (ver 06). El aviso de lo que fue a revisión (R10.4) está en el kit.
 - **`sign-in`, solo mirada:** sin conexión y sin la opción, dice «Para entrar hace falta internet» y apaga todo (15 · R2.4). Con la huella, deja solo la huella y dice hasta cuándo (15 · R2.1). No encontré nada que rompa una regla.
 
 ### 16 · Conteos
@@ -265,7 +279,12 @@ En el celular:
 En la computadora:
 - «Descartar» pasó al «…», como «Descartar el conteo» (00 · R2.14).
 
-En los dos: el aviso de copia vieja (15 · R6.6).
+En los dos:
+- El aviso de copia vieja (15 · R6.6).
+- **«Encontrado sin producto» también en «Otras cosas» del conteo** (R4.8), para lo que no tiene código: en la computadora, en el «…» de la cabecera; en el celular, en el «…» del conteo. Sin código, el diálogo explica para qué es. Después de leer un código que no es de ningún producto se sigue ofreciendo con su letra (R4.6).
+- El aviso de que el producto está en otro sector y ya se contó ahí no dice con cuánto (R4.12, E83): ya era así.
+
+**`sectors`**, en los dos (16 · R10.1; 09 · R11.2): se ve sin permiso y sin la extensión Conteos, y se llega desde Stock. Crear, renombrar, ordenar, borrar y mover productos siguen pidiendo «Contar stock» (R1.2). «Contar», el PDF para contar y los conteos cerrados aparecen solo para quien ve Conteos.
 
 ### 17 · Procesos
 
@@ -310,7 +329,8 @@ En los dos: el aviso de copia vieja (15 · R6.6).
 
 - **`ai-authorize`**, sin el marco: «Entrar con Google» en ese momento (R11.3, con el porqué en «?»), y después la tarjeta con qué IA pide conectarse, quién entró, «Actúa con tus permisos», «Lo que lea sale hacia <IA>» y «El costo de la IA es tuyo» (cada uno con su «?»), el interruptor «Solo leer», «No autorizar» y «Autorizar». Estados: el paso, qué IA, el Vendedor (dice qué permiso falta y no deja) y sin la extensión. El marco suma `data-states="on"` para que una página sin marco tenga su panel.
 - **Mis IA conectadas**, en Configuración → Lo tuyo, con el interruptor «Dispositivos · IA conectadas»: cada conexión con desde cuándo, último uso, cuándo vence y «Solo leer»; «Cortar» con confirmación; la dirección para una IA nueva, con «Copiar».
-- **`ai-connections`**, en Más → Administración: el interruptor «Conectar una IA», con «Deshacer» (apagado: «ninguna IA anda; las conexiones siguen»), y las conexiones de todos, con su dueño y «Cortar». Sin «Cambiar los ajustes» se ve sin interruptor activo ni «Cortar».
+- **`ai-authorize`, el dominio (R3.2, R3.3):** arriba de todo y grande, «Vuelve a claude.ai». Si el dominio no está en la lista, no se llega a autorizar: el dominio en rojo, «Ese dominio no está permitido» y a quién pedírselo. Con 5 IA vigentes, «Autorizar» dice «Ya tenés 5 IA conectadas: cortá una antes», con «Mis IA conectadas», y no conecta. Estados «Adónde vuelve» y «Sus IA conectadas».
+- **`ai-connections`**, en Más → Administración: el interruptor «Conectar una IA», con «Deshacer» (apagado: «ninguna IA anda; las conexiones siguen»), las conexiones de todos, con su dueño y «Cortar», y **los dominios permitidos** (R3.2): de arranque los de Claude, con «Sumar» (rechaza el repetido o lo que no es un dominio, en el lugar) y «Sacar», al tocarlos y con «Deshacer». La ve quien tiene «Conectar una IA» o «Cambiar los ajustes» (R3.6); cortar, el interruptor y los dominios, solo el segundo: sin él, se ven sin poder cambiarlos.
 - **«Lo que pide la IA» (pantalla 3) no se hizo:** llega con las funciones que cambian algo.
 
 ### El logo
@@ -543,4 +563,6 @@ las de `products` (computadora), `sale` y `accountant` (los dos), rehechas en su
 
 ## Lo que queda para Carlos
 
-Nada: lo que estaba acá está contestado y pasó a «Lo que contestó Carlos».
+- **Quién arma los sectores sin la extensión Conteos.** Crear, renombrar, ordenar y borrar un sector pide «Contar stock» (16 · R1.2), que es de Conteos; los sectores existen sin ella (R10.1). Sin Conteos instalada, la maqueta los muestra y nadie los puede cambiar.
+- **«Emitir con la fecha de hoy» en una factura de una venta con conexión.** Se dejó en «Factura sin emitir», como se pidió, pero 10 · R10.7 solo nombra cambiar los datos y reintentar: falta la regla que lo ofrezca y diga quién lo puede tocar (la maqueta usa el permiso de anular).
+- **Qué cambia quien tiene «IA» sin «Cambiar los ajustes».** 06 · R13.4 dice que ve los topes sin cambiarlos; de los interruptores y los modelos no dice nada. La maqueta deja toda la pantalla solo para ver, como ya estaba.

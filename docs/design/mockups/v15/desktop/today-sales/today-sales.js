@@ -35,7 +35,9 @@
     ];
     var older = [
       { id: "o1", daysAgo: 3, date: "05/12", time: "17:05", who: "Lucía Ferreyra", client: C("rq"), lines: [L("Martillo carpintero 27 mm mango de fibra", "Bahco · BAH-428", 1, 24000), L("Pinza universal 8\"", "Bahco · BAH-2678", 1, 19000)], adj: [["Descuento 10 %", -4300], ["Redondeo", 300]], methods: [{ m: "cash", amount: 39000 }], inv: { type: "B", number: "0003-00012377", status: "emitida" } },
-      { id: "o2", daysAgo: 13, date: "25/11", time: "19:20", who: "Tomás Rivas", client: C("hm"), lines: [L("Látex interior blanco mate 4 L", "Alba · AL-LI4", 1, 38000)], adj: [], methods: [{ m: "cash", amount: 38000 }], inv: { type: "B", number: "", status: "pendiente", tooOld: true }, offlineMade: true },
+      { id: "o2", daysAgo: 13, date: "25/11", time: "19:20", who: "Tomás Rivas", client: C("hm"), lines: [L("Látex interior blanco mate 4 L", "Alba · AL-LI4", 1, 38000)], adj: [], methods: [{ m: "cash", amount: 38000 }], inv: { type: "B", number: "0003-00012405", status: "emitida", date: "07/12" }, offlineMade: true,
+        // 10 · R10.8: ARCA ya no aceptaba la fecha de la venta y era la única traba: la factura salió sola con la del día
+        events: [{ icon: "file-check", text: "<b>Factura B 0003-00012405 emitida sola con la fecha del día</b> (07/12): ARCA ya no aceptaba la de la venta, 25/11. La venta conserva la suya.", who: "Sola, al llegar", when: "07/12 09:02" }] },
       { id: "o3", daysAgo: 18, date: "20/11", time: "12:30", who: "Tomás Rivas", client: C("dp"), lines: [L("Pinza universal 8\"", "Bahco · BAH-2678", 1, 19000), L("Puntas Phillips PH2 × 10", "Tramontina · TR-PH2", 1, 5000)], adj: [["Recargo Débito 5 %", 1200], ["Redondeo", 800]], methods: [{ m: "debit", amount: 26000 }], inv: { type: "B", number: "0003-00012102", status: "emitida" } }
     ];
     [today, yesterday, older].forEach(function (list, k) { list.forEach(function (s) { s.day = ["today", "yesterday", "older"][k]; s.returned = s.returned || s.lines.map(function () { return 0; }); s.events = s.events || []; s.refunds = s.refunds || []; s.total = sumLines(s) + s.adj.reduce(function (a, x) { return a + x[1]; }, 0); }); });
@@ -194,8 +196,9 @@
     var notices = [];
     if (s.voided) notices.push('<div class="notice error">' + FB.icon("ban", "icon") + '<span class="grow"><b>Anulada</b> por ' + s.voided.who + " · " + s.voided.when + (s.voided.reason ? " · «" + FB.esc(s.voided.reason) + "»" : "") + ".</span></div>");
     if (s.inv.status === "rechazada") notices.push('<div class="notice error">' + FB.icon("circle-x", "icon") + '<div class="grow"><b>ARCA rechazó la factura ' + s.inv.type + "</b>: " + s.inv.reason + "." + (canVoid(s) ? '<div class="actions"><button class="btn sm" data-act="retry" data-key="T">' + FB.icon("refresh-cw", "icon-s") + "Cambiar los datos y reintentar</button></div>" : "") + "</div></div>");
-    if (s.inv.status === "pendiente" && !s.inv.tooOld) notices.push('<div class="notice urgent">' + FB.icon("clock", "icon") + '<span class="grow"><b>Factura pendiente</b>: ARCA no contestó.</span><button class="help-q" data-help="Se reintenta sola. Si pasan 5 días, va a las anomalías." data-help-title="Factura pendiente" aria-label="Qué pasa ahora">?</button></div>');
-    if (s.inv.tooOld) notices.push('<div class="notice urgent">' + FB.icon("clock", "icon") + '<div class="grow"><b>ARCA ya no acepta la fecha de esta venta</b> (' + s.date + ")." + ' <button class="help-q" data-help="Se hizo sin conexión y llegó tarde: la factura no sale sola. Se puede emitir con la fecha de hoy." data-help-title="Fecha vencida para ARCA">?</button>' + (canVoid(s) ? '<div class="actions"><button class="btn sm" data-act="today-date" data-key="T">' + FB.icon("file-check", "icon-s") + "Emitir con la fecha de hoy</button></div>" : "") + "</div></div>");
+    if (s.inv.status === "pendiente") notices.push('<div class="notice urgent">' + FB.icon("clock", "icon") + '<span class="grow"><b>Factura pendiente</b>: ARCA no contestó.</span><button class="help-q" data-help="Se reintenta sola. Si pasan 5 días, va a las anomalías." data-help-title="Factura pendiente" aria-label="Qué pasa ahora">?</button></div>');
+    // 10 · R10.8: la de una venta hecha sin conexión que ARCA ya no acepta por la fecha sale sola con la del día; no hay botón
+    if (s.inv.date && s.inv.date !== s.date) notices.push('<div class="notice">' + FB.icon("file-check", "icon") + '<span class="grow">La factura tiene fecha <b>' + s.inv.date + '</b>; la venta, ' + s.date + '.</span><button class="help-q" data-help="Se hizo sin conexión y, cuando llegó, ARCA ya no aceptaba su fecha: la factura salió sola con la del día. En la caja y en los números del negocio cuenta el día de la venta." data-help-title="La fecha de la factura" aria-label="Por qué">?</button></div>');
     s.refunds.forEach(function (r, i) {
       if (r.done) return;
       notices.push('<div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<div class="grow"><b>Reintegro de ' + FB.money(r.amount) + " por " + METHOD[r.m][0] + "</b>: falta hacerlo afuera." + ' <button class="help-q" data-help="' + (r.m === "transfer" ? "Hacé la transferencia" : "Anulá en el posnet") + ' y marcalo hecho. Mientras no tenga el tilde, sale en el cierre de caja." data-help-title="El reintegro">?</button><div class="actions"><button class="btn sm" data-act="refund-done" data-i="' + i + '" data-key="M">' + FB.icon("check", "icon-s") + "Marcar hecho</button></div></div></div>");
@@ -213,7 +216,7 @@
       s.adj.map(function (a) { return '<div class="ln"><span>' + a[0] + '</span><span class="v num">' + (a[1] < 0 ? "− " + FB.money(-a[1]).slice(2) : FB.money(a[1])) + "</span></div>"; }).join("") +
       '<div class="ln tot"><span>Total</span><span class="v num">' + FB.money(s.total) + "</span></div></div>";
     var pays = '<div class="kv">' + s.methods.map(function (m) { return '<div class="ln"><span class="mp ' + METHOD[m.m][1] + '" style="color:var(--ink)">' + METHOD[m.m][0] + (m.cuotas ? " · " + m.cuotas + (m.cuotas === 1 ? " cuota" : " cuotas") : "") + '</span><span class="v num">' + FB.money(m.amount) + "</span></div>"; }).join("") + "</div>";
-    var docs = '<div class="kv"><div class="ln"><span>Factura ' + s.inv.type + (s.inv.number ? " " + s.inv.number : "") + "</span><span>" + invPill(s.inv) + "</span></div>" +
+    var docs = '<div class="kv"><div class="ln"><span>Factura ' + s.inv.type + (s.inv.number ? " " + s.inv.number : "") + (s.inv.date ? " · del " + s.inv.date : "") + "</span><span>" + invPill(s.inv) + "</span></div>" +
       (s.inv.nc ? '<div class="ln"><span>Nota de crédito ' + s.inv.type + " " + s.inv.nc + '</span><span><span class="pill success">' + FB.icon("circle-check", "icon-s") + "Emitida</span></span></div>" : "") + "</div>";
     var hist = '<ul class="history"><li><span class="ic success">' + FB.icon("check", "icon-s") + "</span><span><b>Cobrada</b> por " + s.who + '<span class="t-detail">' + (s.day === "today" ? "Hoy " : s.date + " ") + s.time + (s.offlineMade ? " · hecha sin conexión, llegó el 07/12" : "") + "</span></span></li>" +
       s.events.map(function (e) { return '<li><span class="ic">' + FB.icon(e.icon, "icon-s") + "</span><span>" + e.text + '<span class="t-detail">' + e.who + " · " + e.when + "</span></span></li>"; }).join("") +
@@ -258,7 +261,6 @@
         if (a === "return") window.RETURNS.open({ sale: s, onDone: function () { renderAll(); } });
         if (a === "refund-done") { var r = s.refunds[+b.dataset.i]; r.done = true; s.events.push({ icon: "check", text: "<b>Reintegro hecho</b>: " + FB.money(r.amount) + " por " + METHOD[r.m][0] + ".", who: FB.person().name, when: "Hoy 12:46" }); renderAll(); FB.toast("Marcaste hecho el reintegro de " + FB.money(r.amount), { ok: true, undo: function () { r.done = false; s.events.pop(); renderAll(); } }); }
         if (a === "retry") retryInvoice(s);
-        if (a === "today-date") FB.busy(b, 1200, "Emitiendo en ARCA…", function () { s.inv.status = "emitida"; s.inv.number = "0003-00012460"; s.inv.tooOld = false; s.events.push({ icon: "file-check", text: "<b>Factura emitida con la fecha de hoy</b> (08/12). La venta conserva la suya, " + s.date + ".", who: FB.person().name, when: "Hoy 12:46" }); renderAll(); FB.toast("ARCA emitió la factura B 0003-00012460 con fecha de hoy", { ok: true }); });
       });
     });
   }
@@ -406,9 +408,10 @@
       if (b.dataset.act === "nosale" && !b.disabled) window.RETURNS.open({ noSale: true, onDone: renderAll });
     });
     FB.addState({ id: "day", label: "Ventas del día", value: DAY, options: [["today", "Hoy, con ventas"], ["yesterday", "Ayer (caja cerrada)"], ["empty", "Todavía no hay ventas"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("day", v); location.href = u.toString(); } });
-    FB.addState({ id: "review", label: "Lo hecho sin conexión", value: Q.get("review") || "no", options: [["no", "Todo aceptado"], ["yes", "Una venta «En revisión»"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("review", v); location.href = u.toString(); } });
+    FB.addState({ id: "review", label: "Lo hecho sin conexión", value: Q.get("review") || "no", options: [["no", "Todo aceptado"], ["yes", "Una venta «En revisión»"], ["late", "Una que llegó tarde para ARCA (factura con la fecha del día)"]], onChange: function (v) { var u = new URL(location.href); u.searchParams.set("review", v); location.href = u.toString(); } });
     FB.on(function () { location.reload(); });
     renderAll();
+    if (Q.get("review") === "late") setTimeout(function () { openSale("o2"); }, 200);
     if (Q.get("open") === "return") setTimeout(function () { window.RETURNS.open({ sale: find("s4"), onDone: renderAll }); }, 300);
     if (Q.get("open") === "nosale") setTimeout(function () { window.RETURNS.open({ noSale: true, onDone: renderAll }); }, 300);
   });

@@ -12,6 +12,14 @@
 .ac-ai { display: inline-flex; gap: 6px; align-items: center; color: var(--text-2); font-weight: 650; font-size: 13.5px; }
 .ac-dt { display: flex; gap: 18px; font-size: 13.5px; font-weight: 650; color: var(--text-2); }
 .ac-dt small { display: block; font-size: 11.5px; color: var(--text-3); text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+.ac-domains { padding: 14px 18px; display: grid; gap: 12px; }
+.ac-dom-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.ac-dom-list li { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding: 8px 12px; border-radius: 12px; background: var(--sunken); }
+.ac-dom { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: 15px; color: var(--ink); }
+.ac-dom .icon-s { color: var(--pine-text); }
+.ac-dom-row { display: flex; gap: 8px; }
+.ac-dom-row .input { flex: 1; min-width: 0; }
+.ac-head .pill { margin-left: auto; }
 @media (max-width: 600px) {
   .ac { padding-bottom: 16px; }
   .ac-switch { padding: 16px; }
@@ -19,4 +27,5 @@
   .ac-row .ac-dt { grid-column: 1 / -1; justify-content: space-between; }
   .ac-row > .btn { grid-column: 1 / -1; justify-content: center; }
   .ac-switch .pill { display: none; }
+  .ac-head { flex-wrap: wrap; }
 }

@@ -185,7 +185,7 @@
     var doors = [
       FB.can("anomalies") ? ["anomalies", "triangle-alert", "Anomalías", "Para mirar", '<span class="count strong">' + (FB.count("administration") || 9) + "</span>", "amber"] : null,
       FB.ext.installed("ai") ? ["ai-settings", "bot", "IA", "US$ 6,40 de 20", "", ""] : null,
-      FB.ext.installed("connect-ai") ? ["ai-connections", "plug", "IA conectadas", "3 conexiones", "", ""] : null,
+      FB.ext.installed("connect-ai") && FB.can("connectAi,settings") ? ["ai-connections", "plug", "IA conectadas", "3 conexiones", "", ""] : null,
       FB.can("viewCosts") && FB.ext.installed("admin-full") ? ["list-files", "hard-drive", "Archivos", "80 de 100 MB", "", ""] : null,
       ["readers", "scan-text", "Lectores", "Por proveedor", "", ""]
     ].filter(Boolean);

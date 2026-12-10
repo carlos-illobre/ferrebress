@@ -295,6 +295,8 @@
   function moreMenu() {
     var off = FB.offline();
     FB.menu({ title: "Conteo de " + SEC.name, subtitle: counted().length + " de " + ROWS.length + " contados", items: [
+      // 16 · R4.8: también desde «Otras cosas», para lo que no tiene código
+      { icon: "circle-help", label: "Encontrado sin producto", sub: "Lo que no está en el catálogo, aunque no tenga código", onClick: function () { found(null); } },
       { icon: "history", label: "Historial de conteos", onClick: function () { FB.go("count-history"); } },
       "sep",
       { icon: "trash-2", label: "Descartar el conteo", danger: true, disabled: off, why: off ? "Necesita conexión" : "Se pierde lo contado; el stock no cambia", onClick: discard }

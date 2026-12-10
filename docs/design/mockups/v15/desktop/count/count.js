@@ -34,12 +34,15 @@
   function renderHead() {
     var h = $("[data-head]"), o = off();
     // 16 · pantalla 4, teclado: «Descartar» el conteo va en «Otras cosas» de la pantalla (el «…» de la cabecera)
-    h.innerHTML = (can() ? '<button hidden data-dots-item data-dots-label="Descartar el conteo" class="btn sm btn-plain' + (o ? " is-disabled" : "") + '" data-act="discard"' + (o ? ' title="Necesita conexión"' : "") + '><i class="icon-s" data-icon="trash-2"></i>Descartar</button>' : "") +
+    // 16 · R4.8: «Encontrado sin producto» también en «Otras cosas», para lo que no tiene código
+    h.innerHTML = (can() ? '<button hidden data-dots-item data-dots-label="Encontrado sin producto" class="btn sm btn-plain" data-act="found-any"><i class="icon-s" data-icon="circle-help"></i>Encontrado sin producto</button>' : "") +
+      (can() ? '<button hidden data-dots-item data-dots-label="Descartar el conteo" class="btn sm btn-plain' + (o ? " is-disabled" : "") + '" data-act="discard"' + (o ? ' title="Necesita conexión"' : "") + '><i class="icon-s" data-icon="trash-2"></i>Descartar</button>' : "") +
       (D.can("adjustStock") ? '<button class="btn sm btn-dark' + (o ? " is-disabled" : "") + '" data-act="review" data-key="R"><i class="icon-s" data-icon="list-checks"></i>Revisar y cerrar</button>' : "");
     FB.decorate(h); FB.refreshDots();
     var b;
     if ((b = $('[data-act="review"]', h))) b.addEventListener("click", function () { if (off()) { FB.toast("«Revisar y cerrar» necesita conexión", { icon: "wifi-off" }); return; } D.goWith("count-review", "sector=" + sec.id); });
     if ((b = $('[data-act="discard"]', h))) b.addEventListener("click", discard);
+    if ((b = $('[data-act="found-any"]', h))) b.addEventListener("click", function () { found(null); });
   }
   function progHtml() {
     var n = done(), all = ITEMS.length;
@@ -52,7 +55,7 @@
       (D.q.get("lost") ? '<div class="notice error">' + FB.icon("circle-alert", "icon") + '<div class="grow"><b>Se perdieron 3 renglones contados sin conexión:</b> mientras no había internet, Lucía Ferreyra cerró este conteo a las 10:48. Lo que contaste después no entró. Si hace falta, empezá otro conteo.</div></div>' : "") +
       (can() ? '<div class="cn-bar"><label class="search lg" for="cn-q"><i class="icon" data-icon="search"></i><input id="cn-q" placeholder="Buscá lo que vas a contar" autocomplete="off" spellcheck="false"><span class="hint">↑ ↓ · Enter</span></label>' +
         '<button class="btn btn-dark cn-scan" data-act="scan" data-key="E">' + FB.icon("scan-barcode", "icon") + 'Escanear</button><button class="btn cn-scan" data-act="burst" data-key="K">' + FB.icon("zap", "icon") + 'Contar escaneando</button></div>' +
-        // 16 · R4.6: «Encontrado sin producto» se ofrece solo después de leer un código que no es de ningún producto
+        // 16 · R4.6: al leer un código que no es de ningún producto, se ofrece con letra; sin código, está en «Otras cosas» (R4.8)
         (S.offer ? '<div class="notice cn-offer fade-in">' + FB.icon("scan-barcode", "icon") + '<div class="grow">El código <b class="num">' + S.offer + '</b> no es de ningún producto</div><button class="btn sm btn-dark" data-act="found" data-key="N">' + FB.icon("plus", "icon-s") + 'Encontrado sin producto</button><button class="btn sm btn-plain" data-act="nooffer">Ahora no</button></div>' : "") : "");
     FB.decorate(t);
     var b, q = $("#cn-q", t);
@@ -154,7 +157,7 @@
     });
   }
   function found(code) {
-    var body = FB.h('<div style="display:grid;gap:12px">' + (code ? '<div class="notice">' + FB.icon("scan-barcode", "icon") + '<div class="grow">El código <b class="num">' + code + "</b> no es de ningún producto.</div></div>" : "") +
+    var body = FB.h('<div style="display:grid;gap:12px">' + (code ? '<div class="notice">' + FB.icon("scan-barcode", "icon") + '<div class="grow">El código <b class="num">' + code + "</b> no es de ningún producto.</div></div>" : '<p class="t-detail" style="margin:0">Lo que está en el estante y no está en el catálogo, aunque no tenga código.</p>') +
       '<div class="field"><label for="fd-d">Qué es</label><input id="fd-d" class="input" placeholder="Por ejemplo: llave de paso 1&quot; sin marca"><div class="error-text" data-e1 hidden></div></div><div class="field"><label for="fd-q">Cuántos hay</label><input id="fd-q" class="input num" style="max-width:140px" inputmode="decimal" placeholder="0"><div class="error-text" data-e2 hidden></div></div><div class="t-detail">No suma stock. Al cerrar el conteo va a las anomalías, para darlo de alta o resolverlo.</div></div>');
     var d = FB.dialog({ size: "sm", icon: "circle-help", title: "Encontrado sin producto", subtitle: sec.name, body: body, focus: "#fd-d", foot: '<span class="spacer"></span><button class="btn btn-plain" data-close>Cancelar <span class="hint">Esc</span></button><button class="btn btn-primary" data-act="ok">Anotarlo</button>' });
     $('[data-act="ok"]', d.el).addEventListener("click", function () {

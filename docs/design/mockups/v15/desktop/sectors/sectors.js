@@ -2,6 +2,8 @@
    Estados: ?sectors=list|empty · ?open=san (abre la hoja de un sector). */
 (function () {
   "use strict";
+  // 09 · R11.2, 16 · R10.1: se entra también desde el «…» de Depósito → Stock, sin «Conteos»; entonces vuelve a Stock
+  if (new URLSearchParams(location.search).get("from") === "stock") { document.body.dataset.tab = "stock"; document.body.dataset.crumb = "Stock|stock"; }
   var D = window.DEPOT;
   var empty = D.q.get("sectors") === "empty";
   var LIST = empty ? [] : D.sectors.map(function (s) { return Object.assign({}, s); });
@@ -16,6 +18,8 @@
 
   var FB, $, $$, listCtx, creating = false;
   function can() { return D.can("countStock"); }
+  // 16 · R1.3: los conteos (contar, el PDF para contar y los conteos cerrados) son de quien ve Conteos
+  function counts() { return FB.ext.installed("counts") && FB.can("countStock,adjustStock"); }
   function render(markId) {
     var h = $("[data-head]");
     h.innerHTML = can() ? '<button class="btn sm btn-dark" data-act="new" data-key="N"><i class="icon-s" data-icon="plus"></i>Crear un sector</button>' : "";
@@ -79,7 +83,7 @@
     var s = LIST.filter(function (x) { return x.id === id; })[0]; if (!s) return;
     var prods = productsOf(s), sel = {};
     var d = FB.drawer({ title: FB.esc(s.name), subtitle: "El sector", size: "lg",
-      foot: '<button class="btn btn-plain" data-act="pdf" data-key="F">' + FB.icon("file-down", "icon-s") + 'PDF para contar en papel</button><span class="spacer"></span>' + (can() ? '<button class="btn btn-primary" data-act="count" data-key="C">' + FB.icon(s.open ? "play" : "list-checks", "icon-s") + (s.open ? "Retomar el conteo" : "Contar") + "</button>" : "") });
+      foot: (can() ? '<button class="btn btn-plain" data-act="pdf" data-key="F">' + FB.icon("file-down", "icon-s") + 'PDF para contar en papel</button>' : "") + '<span class="spacer"></span>' + (can() ? '<button class="btn btn-primary" data-act="count" data-key="C">' + FB.icon(s.open ? "play" : "list-checks", "icon-s") + (s.open ? "Retomar el conteo" : "Contar") + "</button>" : "") });
     function paint() {
       var n = Object.keys(sel).filter(function (k) { return sel[k]; }).length;
       var closed = D.closedCounts.filter(function (k) { return k.sector === s.id; });
@@ -94,7 +98,7 @@
         }).join("") + "</tbody></table></div>"
           : '<div class="empty" style="padding:24px"><div class="badge">' + FB.icon("package", "icon-xl") + '</div><div class="t-section">Sin productos <button class="help-q" data-help="Se le ponen desde la ficha, desde Stock o contándolos acá." aria-label="Por qué está vacía">?</button></div></div>') +
         (n ? '<div class="dp-selbar sc-selbar"><span><b>' + n + "</b> elegidos</span><span class=\"spacer\"></span><button class=\"btn sm\" data-act=\"move\" data-key=\"P\">" + FB.icon("move-horizontal", "icon-s") + 'Pasarlos a otro</button><button class="btn sm" data-act="out" data-key="S">' + FB.icon("x", "icon-s") + "Sacarlos</button></div>" : "") +
-        (closed.length ? '<div class="dp-group-head"><span class="t-section">Sus conteos cerrados</span></div>' + closed.map(function (k) { return '<a class="sc-closed" href="../count-history/index.html?k=' + k.id + '">' + FB.icon("history", "icon-s") + '<span style="flex:1">' + k.closed + " · " + k.counted + " contados · " + k.diffs + " con diferencia</span>" + FB.icon("chevron-right", "icon-s") + "</a>"; }).join("") : "") + "</div>";
+        (closed.length && counts() ? '<div class="dp-group-head"><span class="t-section">Sus conteos cerrados</span></div>' + closed.map(function (k) { return '<a class="sc-closed" href="../count-history/index.html?k=' + k.id + '">' + FB.icon("history", "icon-s") + '<span style="flex:1">' + k.closed + " · " + k.counted + " contados · " + k.diffs + " con diferencia</span>" + FB.icon("chevron-right", "icon-s") + "</a>"; }).join("") : "") + "</div>";
       FB.decorate(d.body);
       $$("[data-sel]", d.body).forEach(function (c) { c.addEventListener("change", function () { sel[c.dataset.sel] = c.checked; paint(); }); });
       var b;
@@ -115,7 +119,7 @@
     }
     paint();
     var cb = $('[data-act="count"]', d.el); if (cb) cb.addEventListener("click", function () { D.goWith("count", "sector=" + s.id); });
-    $('[data-act="pdf"]', d.el).addEventListener("click", function () { FB.toast("Bajaste conteo_" + D.norm(s.name).replace(/[^a-z0-9]+/g, "-") + ".pdf: código, descripción, unidad y un lugar para anotar", { ok: true }); });
+    if ($('[data-act="pdf"]', d.el)) $('[data-act="pdf"]', d.el).addEventListener("click", function () { FB.toast("Bajaste conteo_" + D.norm(s.name).replace(/[^a-z0-9]+/g, "-") + ".pdf: código, descripción, unidad y un lugar para anotar", { ok: true }); });
   }
   function rename(s, after) {
     var body = FB.h('<div class="field"><label for="rn-i">Nombre</label><input id="rn-i" class="input" value="' + FB.esc(s.name) + '"><div class="error-text" data-err hidden></div></div>');

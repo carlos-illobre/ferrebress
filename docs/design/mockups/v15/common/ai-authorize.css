@@ -6,6 +6,12 @@ body[data-screen="ai-authorize"] { min-height: 100vh; margin: 0; background: var
 html[data-theme="dark"] .aa-brand .logo-light { display: none; }
 html[data-theme="dark"] .aa-brand .logo-dark { display: block; }
 .aa-card { width: 100%; max-width: 440px; padding: 28px; display: grid; gap: 18px; justify-items: stretch; text-align: center; box-sizing: border-box; }
+/* 19 · R3.2: el dominio al que vuelve, arriba y bien grande */
+.aa-domain { display: grid; gap: 2px; justify-items: center; padding: 12px 14px; border-radius: 16px; background: var(--sunken); }
+.aa-domain small { color: var(--text-3); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.aa-domain b { font: 700 30px/36px var(--font-display); color: var(--ink); overflow-wrap: anywhere; }
+.aa-domain.is-bad { background: var(--error-soft); }
+.aa-domain.is-bad b { color: var(--error-text); }
 .aa-ai { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .aa-ai-ico { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; background: var(--sunken); color: var(--pine-text); }
 .aa-ai-ico.mine { background: var(--surface); border: 1px solid var(--border); }

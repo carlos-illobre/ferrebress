@@ -35,7 +35,9 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   |---|---|
   | Contar stock | Crear, renombrar, ordenar y borrar sectores; ponerle el sector a un producto; empezar un conteo, contar y descartar un conteo abierto |
 
-  **Cerrar un conteo** pide «Ajustar stock» (09 · R1.3), porque cambia el stock. **Ponerle el
+  **Los sectores** (crear, renombrar, ordenar, borrar y ponérselos a los productos) los arma quien
+  tiene «Contar stock» o «Ajustar stock», con o sin el permiso «Conteos» (R10.1): se entra desde el
+  «…» de Stock. **Cerrar un conteo** pide «Ajustar stock» (09 · R1.3), porque cambia el stock. **Ponerle el
   sector a un producto que no tiene, al recibirlo,** alcanza con «Recibir mercadería» (R3.3). Como
   todo permiso nuevo, «Contar stock» se le suma solo al rol Administrador (Zócalo 02 · R7.4).
 - **R1.3** **Conteos la ve quien tiene «Contar stock» o «Ajustar stock».** El sector de cada

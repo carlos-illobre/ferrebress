@@ -10,7 +10,7 @@
       ["administration", "sliders-horizontal", "Ajustes", true],
       ["anomalies", "triangle-alert", "Anomalías", FB.can("anomalies")],
       ["ai-settings", "bot", "IA", FB.ext.installed("ai")],                                   // 06 · R23.5: con la extensión «IA»
-      ["ai-connections", "plug", "IA conectadas", FB.ext.installed("connect-ai")],             // 19 · R3.6: con «Conectar una IA»
+      ["ai-connections", "plug", "IA conectadas", FB.ext.installed("connect-ai") && FB.can("connectAi,settings")],   // 19 · R3.6: con «Conectar una IA» o «Cambiar los ajustes»
       ["list-files", "hard-drive", "Archivos", FB.can("viewCosts") && FB.ext.installed("admin-full")], // 06 · R23.4
       ["readers", "scan-text", "Lectores", true]
     ].filter(function (d) { return d[3] && d[0] !== here; });

@@ -3,6 +3,8 @@
    Estados: ?sectors=list|empty · ?open=san (abre un sector) · ?new=1 (abre crear). */
 (function () {
   "use strict";
+  // 09 · R11.2, 16 · R10.1: se entra también desde el «…» de Depósito → Stock, sin «Conteos»; entonces vuelve a Stock
+  if (new URLSearchParams(location.search).get("from") === "stock") { document.body.dataset.tab = "stock"; document.body.dataset.back = "Stock|stock"; }
   var D = window.DEPOT, PD = window.PD;
   var empty = D.q.get("sectors") === "empty";
   var LIST = empty ? [] : D.sectors.map(function (s) { return Object.assign({}, s); });
@@ -13,6 +15,8 @@
 
   var FB, $, $$;
   function can() { return D.can("countStock"); }
+  // 16 · R1.3: los conteos (contar, el PDF para contar y los conteos cerrados) son de quien ve Conteos
+  function counts() { return FB.ext.installed("counts") && FB.can("countStock,adjustStock"); }
   function renderBar() {
     var bar = $("[data-bar]");
     bar.innerHTML = !can() ? "" : S.order ? '<div class="dp-ab-sel"><span class="grow">«Subir» y «Bajar» lo mueven un lugar</span><button class="btn btn-primary" data-act="done">' + FB.icon("check", "icon-s") + "Listo</button></div>"
@@ -89,7 +93,7 @@
     function paintFoot() {
       var n = Object.keys(sel).filter(function (k) { return sel[k]; }).length, foot = pg.el.querySelector(".page-foot");
       foot.innerHTML = picking ? '<div class="sc-foot"><span class="grow"><b>' + n + "</b> elegidos</span>" + '<button class="btn" data-a="out" data-net' + (n ? "" : " disabled") + ">" + FB.icon("x", "icon-s") + 'Sacarlos</button><button class="btn btn-dark" data-a="move" data-net' + (n ? "" : " disabled") + ">" + FB.icon("move-horizontal", "icon-s") + "Pasarlos</button></div>"
-        : '<div class="sc-foot"><button class="btn" data-a="pdf">' + FB.icon("file-down", "icon-s") + "PDF</button>" + (can() ? '<button class="btn btn-primary" data-a="count" style="flex:2">' + FB.icon(s.open ? "play" : "list-checks", "icon-s") + (s.open ? "Retomar el conteo" : "Contar") + "</button>" : "") + "</div>";
+        : '<div class="sc-foot">' + (can() ? '<button class="btn" data-a="pdf">' + FB.icon("file-down", "icon-s") + "PDF</button>" : "") + (can() ? '<button class="btn btn-primary" data-a="count" style="flex:2">' + FB.icon(s.open ? "play" : "list-checks", "icon-s") + (s.open ? "Retomar el conteo" : "Contar") + "</button>" : "") + "</div>";
       FB.decorate(foot);
       var b;
       if ((b = foot.querySelector('[data-a="count"]'))) b.addEventListener("click", function () { PD.go("count", s.id === "san" ? "" : s.open ? "sector=" + s.id : "sector=empty"); });
@@ -106,7 +110,7 @@
           var due = isDue(p.abc, p.last), on = !!sel[p.id];
           return '<' + (picking ? "button" : "div") + ' class="item sc-prod' + (on ? " dp-row is-picked" : "") + '" data-pid="' + p.id + '">' + (picking ? '<span class="sc-pick' + (on ? " is-on" : "") + '">' + (on ? FB.icon("check", "icon-s") : "") + "</span>" : "") + '<span class="abc ' + p.abc.toLowerCase() + '">' + p.abc + '</span><span class="main"><span class="t-row clamp-2">' + FB.esc(p.desc) + '</span><span class="t-detail">' + p.code + " · " + (p.last ? "contado " + p.last : "sin contar") + "</span></span>" + (due ? '<span class="pill sm urgent">vencido</span>' : "") + "</" + (picking ? "button" : "div") + ">";
         }).join("") + "</div>" : '<div class="card">' + PD.empty("package", "Sin productos", "Se le ponen desde la ficha, desde la lista de stock o contándolos acá: lo que se cuenta queda en este sector.") + "</div>") +
-        (closed.length ? '<div class="po-lh"><span class="t-section">Sus conteos cerrados</span></div><div class="list">' + closed.map(function (k) { return '<button class="item" data-k="' + k.id + '"><span class="tile muted">' + FB.icon("history", "icon") + '</span><span class="main"><span class="t-row">' + k.closed + '</span><span class="t-detail">' + k.counted + " contados · " + k.diffs + " con diferencia</span></span>" + FB.icon("chevron-right", "icon chev") + "</button>"; }).join("") + "</div>" : "") + "</div>";
+        (closed.length && counts() ? '<div class="po-lh"><span class="t-section">Sus conteos cerrados</span></div><div class="list">' + closed.map(function (k) { return '<button class="item" data-k="' + k.id + '"><span class="tile muted">' + FB.icon("history", "icon") + '</span><span class="main"><span class="t-row">' + k.closed + '</span><span class="t-detail">' + k.counted + " contados · " + k.diffs + " con diferencia</span></span>" + FB.icon("chevron-right", "icon chev") + "</button>"; }).join("") + "</div>" : "") + "</div>";
       FB.decorate(pg.body);
       var b;
       if ((b = $('[data-a="pick"]', pg.body))) b.addEventListener("click", function () { picking = !picking; sel = {}; paint(); paintFoot(); });
@@ -151,8 +155,8 @@
     FB.menu({ title: "Los sectores", items: [
       { icon: "plus", label: "Crear un sector", disabled: !can(), why: can() ? null : "Pide «Contar stock»", net: true, onClick: create },
       { icon: "arrow-up-down", label: S.order ? "Terminar de ordenar" : "Cambiar el orden", sub: "El orden en que se recorre el local", disabled: !can() || LIST.length < 2, why: can() ? null : "Pide «Contar stock»", net: true, onClick: function () { S.order = !S.order; render(); } },
-      "sep",
-      { icon: "history", label: "Historial de conteos", onClick: function () { PD.go("count-history"); } }
+      counts() ? "sep" : null,
+      counts() ? { icon: "history", label: "Historial de conteos", onClick: function () { PD.go("count-history"); } } : null
     ] });
   }
 

@@ -45,7 +45,9 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   pendiente y se reintenta sola. Pasado el plazo que fija Administración (R9.5), o con un rechazo que
   reintentar no arregla, va a las anomalías como «Factura sin emitir», con el motivo. Desde la venta,
   quien puede corregirla (R14.1) cambia los datos de la factura (el CUIT o el DNI) y la reintenta. La
-  anomalía se cierra sola cuando la factura se emite.
+  anomalía se cierra sola cuando la factura se emite. **Si la única traba es que ARCA ya no acepta su
+  fecha** (una factura que esperó varios días a ARCA), se emite sola con la fecha del día, como en R10.8:
+  no hay un botón para eso.
 - **R10.8** **Una venta hecha sin conexión** se factura sola al volver la conexión, cuando el
   servidor la acepta (R8.7), con la fecha de la venta (R8.11). Lo que queda sin aplicar hasta que
   alguien lo acepta (15) se factura en ese momento, también con la fecha de la venta. **Si ARCA ya no

@@ -15,7 +15,7 @@
     general: mode !== "off",
     key: mode === "nokey" ? null : "x7Qf",
     keyBad: mode === "badkey",
-    cap: 20, tries: 3,
+    cap: 20, perDay: 2, tries: 3,   // 06 · R13.4: el tope por persona y por día, de arranque US$ 2
     feats: [
       { id: "readers", name: "Lectores de listas", what: "Escribe el lector de una planilla o de un PDF que ningún lector reconoce.", without: "Las listas se leen con los lectores que ya hay y con el automático; la que ninguno lee espera un lector de una versión nueva.", on: true, spent: 3.10, model: "Claude Sonnet" },
       { id: "chat", name: "Chat con la IA", what: "Pregunta sus dudas al escribir un lector y recibe lo que se le pide corregir.", without: "No se chatea: la lista «Con una pregunta» espera.", on: true, spent: 1.25, model: "Claude Sonnet" },
@@ -32,7 +32,8 @@
   function usd(n) { var p = (Math.round(n * 100) / 100).toFixed(2).split("."); return "US$ " + FB.thousands(+p[0]) + (p[1] === "00" && n >= 1 && n === Math.round(n) ? "" : "," + p[1]); }
   function usd(n) { var p = (Math.round(n * 100) / 100).toFixed(2).split("."); return "US$ " + FB.thousands(+p[0]) + (p[1] === "00" && n >= 1 && n === Math.round(n) ? "" : "," + p[1]); }
   function spent() { return S.feats.reduce(function (s, f) { return s + f.spent; }, 0); }
-  function canEdit() { return FB.can("settings"); }
+  // 06 · R13.4: quien tiene «IA» y no «Cambiar los ajustes» ve los topes sin poder cambiarlos (estado «Permisos de quien entró»)
+  function canEdit() { return FB.can("settings") && q0.get("perm") !== "ai"; }
   function blocked() {
     if (!S.general) return null;
     if (!S.key) return "Falta cargar la clave de la IA";
@@ -86,8 +87,9 @@
   }
   function limitsHtml() {
     var ro = canEdit() ? "" : " readonly";
-    return '<div><div class="section-title" style="margin-top:0">Tope y intentos</div><div class="card">' +
+    return '<div><div class="section-title" style="margin-top:0">Topes e intentos</div><div class="card">' +
       '<div class="set" data-setting="cap"><div class="nm">Tope por mes <button class="help-q" data-help="Para las cinco juntas. Al 80 % avisa; alcanzado, deja de usarse." data-help-title="Tope por mes" aria-label="Más">?</button></div><div class="ctl"><div class="input-group"><span class="affix">US$</span><input class="input" data-num="cap" value="' + S.cap + '" inputmode="numeric" enterkeyhint="done" aria-label="Tope por mes en dólares"' + ro + '></div><span class="rng">Entero de 1 a 500</span></div><div class="msg"></div></div>' +
+      '<div class="set" data-setting="perDay"><div class="nm">Tope por persona y por día <button class="help-q" data-help="Para todos los usos de cada persona juntos. Quien lo alcanza deja de usar la IA hasta mañana; los demás siguen. Lo que la IA hace sola no cuenta." data-help-title="Tope por persona" aria-label="Más">?</button></div><div class="ctl"><div class="input-group"><span class="affix">US$</span><input class="input" data-num="perDay" value="' + S.perDay + '" inputmode="numeric" enterkeyhint="done" aria-label="Tope por persona y por día en dólares"' + ro + '></div><span class="rng">Entero de 1 a 100</span></div><div class="msg"></div></div>' +
       '<div class="set" data-setting="tries"><div class="nm">Intentos para corregir un lector <button class="help-q" data-help="Cuántas veces la IA corrige un lector que no pasa la comprobación." data-help-title="Intentos" aria-label="Más">?</button></div><div class="ctl"><div class="input-group"><input class="input" data-num="tries" value="' + S.tries + '" inputmode="numeric" enterkeyhint="done" aria-label="Intentos para corregir un lector"' + ro + '><span class="affix end">veces</span></div><span class="rng">De 1 a 10</span></div><div class="msg"></div></div></div></div>';
   }
   function render() {
@@ -110,15 +112,15 @@
       onPick: function (m) { var was = f.model; f.model = m; render(); FB.toast("«" + esc(f.name) + "» usa " + m, { undo: function () { f.model = was; render(); } }); } });
   }
   function saveNum(input) {
-    var id = input.dataset.num, max = id === "cap" ? 500 : 10, raw = input.value.trim(), v = Number(raw), set = input.closest(".set"), msg = $(".msg", set);
+    var id = input.dataset.num, max = { cap: 500, perDay: 100 }[id] || 10, raw = input.value.trim(), v = Number(raw), set = input.closest(".set"), msg = $(".msg", set);
     var ok = /^\d+$/.test(raw) && v >= 1 && v <= max;
     input.parentNode.classList.toggle("is-invalid", !ok);
-    if (!ok) { msg.innerHTML = '<div class="error-text">' + FB.icon("circle-alert", "icon-s") + "<span>No se guardó: " + (id === "cap" ? "el tope va en dólares enteros, de 1 a 500." : "los intentos van de 1 a 10.") + "</span></div>"; return; }
+    if (!ok) { msg.innerHTML = '<div class="error-text">' + FB.icon("circle-alert", "icon-s") + "<span>No se guardó: " + ({ cap: "el tope va en dólares enteros, de 1 a 500.", perDay: "el tope por persona va en dólares enteros, de 1 a 100." }[id] || "los intentos van de 1 a 10.") + "</span></div>"; return; }
     msg.innerHTML = "";
     var was = S[id]; if (was === v) return;
     S[id] = v; render();
     var s2 = $('[data-setting="' + id + '"]'); if (s2) s2.classList.add("saved");
-    FB.toast((id === "cap" ? "Tope: " + usd(was) + " → <b>" + usd(v) + "</b>" : "Intentos: " + was + " → <b>" + v + "</b>"), { ok: true, undo: function () { S[id] = was; render(); } });
+    FB.toast((id === "cap" ? "Tope: " + usd(was) + " → <b>" + usd(v) + "</b>" : id === "perDay" ? "Tope por persona: " + usd(was) + " → <b>" + usd(v) + "</b>" : "Intentos: " + was + " → <b>" + v + "</b>"), { ok: true, undo: function () { S[id] = was; render(); } });
   }
   function keySheet() {
     var d = FB.sheet({ title: S.key ? "Cambiar la clave" : "Cargar la clave", subtitle: "Se guarda cifrada y no se vuelve a mostrar", icon: "key-round",
@@ -160,6 +162,7 @@
     main.addEventListener("change", function (e) { var n = e.target.closest("[data-num]"); if (n) saveNum(n); });
     main.addEventListener("keydown", function (e) { if (e.target.matches("[data-num]") && e.key === "Enter") { e.preventDefault(); e.target.blur(); } });
     FB.addState({ id: "ai", label: "La IA", value: mode, options: [["normal", "En uso: US$ 6,40 de US$ 20"], ["warn", "Pasó el 80 % del tope"], ["cap", "Se alcanzó el tope"], ["off", "Apagada entera"], ["nokey", "Instalación nueva: sin clave"], ["badkey", "Claude rechazó la clave"]], onChange: function (v) { FB.reloadWith("ai", v); } });
+    FB.addState({ id: "perm", label: "Permisos de quien entró", value: q0.get("perm") || "all", options: [["all", "Con «Cambiar los ajustes»"], ["ai", "Solo «IA»: ve los topes sin cambiarlos"]], onChange: function (v) { FB.reloadWith("perm", v); } });
     FB.addState({ id: "super", label: "Superadministrador", value: isSuper ? "1" : "0", options: [["0", "No: ve solo los 4 últimos"], ["1", "Sí: Cambiar, Quitar y Probar"]], onChange: function (v) { FB.reloadWith("super", v); } });
     FB.addState({ id: "test", label: "Resultado de «Probar»", value: q0.get("test") || "ok", options: [["ok", "La clave anda"], ["bad", "La clave no vale"], ["credit", "La cuenta no tiene crédito"], ["net", "No se pudo llegar a Claude"]], onChange: function (v) { FB.reloadWith("test", v); } });
   });

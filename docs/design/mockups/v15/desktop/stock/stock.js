@@ -16,7 +16,8 @@
   if (D.q.get("filter")) S.filters[D.q.get("filter")] = true;
 
   var tpl = document.createElement("template"); tpl.id = "header-actions";
-  tpl.innerHTML = "";
+  // 09 · R11.2, 16 · R10.1: «Los sectores» en «Otras cosas» de Stock, para cualquiera, sin «Conteos»
+  tpl.innerHTML = '<button hidden data-dots-item data-dots-label="Los sectores" class="btn sm btn-plain" data-act="sectors"><i class="icon-s" data-icon="layers"></i>Los sectores</button>';
   var main = document.createElement("main"); main.id = "screen";
   // 09 · pantalla 2: la pantalla dividida, la lista a la izquierda y la ficha del producto al costado
   main.innerHTML =
@@ -162,6 +163,7 @@
     input.addEventListener("input", function () { S.text = input.value; renderAll(); var first = $("tr[data-pid]"); if (first && S.text) FB.mark(first, listCtx); });
     listCtx = FB.list($("[data-body]"), { rows: "tr[data-row]", input: input, onEnter: open });
     renderHead(); renderAll();
+    var sb = $('[data-act="sectors"]'); if (sb) sb.addEventListener("click", function () { D.goWith("sectors", "from=stock"); });
     $('[data-act="scan"]').addEventListener("click", function () {
       FB.scanner({ onCode: function (code) {
         var p = D.products.filter(function (x) { return x.code.toLowerCase() === code.toLowerCase(); })[0] || (code === "7790001000017" ? D.prod("hammer") : null);

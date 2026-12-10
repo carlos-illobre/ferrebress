@@ -119,7 +119,7 @@
   var EXT_IDS = ["users-full", "settings-full", "admin-full", "business-full", "mirror", "duplicates-history", "ai-readers",
     "formats-offers", "own-products", "dollar-products", "ai", "offline", "tickets", "counts", "processes", "connect-ai", "shortcuts"];
   // La pantalla (o la pestaña, o la opción de Más) que trae cada extensión
-  var SCREEN_EXT = { "keyboard-shortcuts": "shortcuts", "ai-connections": "connect-ai", "ai-authorize": "connect-ai", roles: "users-full", duplicates: "duplicates-history", counts: "counts", sectors: "counts", count: "counts",
+  var SCREEN_EXT = { "keyboard-shortcuts": "shortcuts", "ai-connections": "connect-ai", "ai-authorize": "connect-ai", roles: "users-full", duplicates: "duplicates-history", counts: "counts", count: "counts",
     "count-review": "counts", "count-history": "counts", "business-sales": "business-full", "business-purchases": "business-full",
     inventory: "business-full", accountant: "business-full", "not-sold": "business-full", processes: "processes", process: "processes",
     "process-editor": "processes", tickets: "tickets", ticket: "tickets", "all-tickets": "tickets", "unreported-errors": "tickets",
@@ -127,7 +127,7 @@
   // El permiso que trae cada extensión (02 · R8.3): sin ella, no vale para nadie
   var PERM_EXT = { cutSessions: "users-full", countStock: "counts", viewProcesses: "processes", drawProcesses: "processes",
     tickets: "tickets", workOffline: "offline", mergeProducts: "duplicates-history", aiChat: "ai", aiKey: "ai",
-    connectAi: "connect-ai", notSold: "business-full" };
+    connectAi: "connect-ai", notSold: "business-full", businessFull: "business-full" };
   var EXT_KEY = "fb-v15-ext";
   function extPreset(v) {
     if (v === "all") return EXT_IDS.slice();
@@ -277,7 +277,7 @@
     { id: "business", name: "Negocio", icon: "chart-column", countOf: ["suppliers-debt"], tabs: [
       { id: "overview", name: "Resumen", perm: "business" },
       { id: "business-sales", name: "Ventas", perm: "business" },
-      { id: "business-purchases", name: "Compras", perm: "supplierDebt" },
+      { id: "business-purchases", name: "Compras", perm: "supplierDebt+businessFull" },   // 14 · R9.3, R9.10: los dos
       { id: "inventory", name: "Inventario", perm: "business" },
       { id: "expenses", name: "Gastos", perm: ["profit", "expenses"] },
       { id: "accountant", name: "Para el contador", perm: "profit" },
@@ -336,7 +336,7 @@
     ["Compras", [["orderPurchases", "Encargar compras"], ["receiveGoods", "Recibir mercadería"], ["voidPurchases", "Anular compras"], ["supplierPayments", "Registrar pagos a proveedores", ["supplierDebt"]], ["supplierDebt", "Ver la deuda con proveedores"]]],
     ["Clientes", [["viewCustomers", "Ver clientes"], ["manageCustomers", "Administrar clientes"], ["collectAccounts", "Cobrar cuentas corrientes"], ["refundCredit", "Devolver saldo a favor"]]],
     ["Caja", [["closeRegister", "Cerrar la caja"], ["moveCash", "Mover dinero de la caja"], ["viewClosings", "Ver los cierres de caja"], ["adjustRegister", "Ajustar la caja", ["viewClosings"]]]],
-    ["Negocio", [["business", "Ver cómo va el negocio"], ["profit", "Ver la ganancia", ["business", "viewCosts", "supplierDebt"]], ["expenses", "Cargar gastos"]]],
+    ["Negocio", [["business", "Ver cómo va el negocio"], ["businessFull", "Cómo va el negocio completo"], ["profit", "Ver la ganancia", ["business", "viewCosts", "supplierDebt"]], ["expenses", "Cargar gastos"]]],
     ["Mejoras y errores", [["tickets", "Atender mejoras y errores"]]],
     ["Procesos", [["viewProcesses", "Ver procesos"], ["drawProcesses", "Dibujar procesos"]]],
     ["Sin conexión", [["workOffline", "Trabajar sin conexión"]]],
@@ -362,7 +362,9 @@
   /* Las personas de la maqueta: las mismas que en la computadora */
   var PEOPLE = {
     admin: { name: "Lucía Ferreyra", short: "Lucía", initials: "LF", roles: ["Administrador"], perms: "*" },
-    seller: { name: "Tomás Rivas", short: "Tomás", initials: "TR", roles: ["Vendedor"], perms: ["sell", "sellOnAccount", "viewCustomers", "collectAccounts", "workOffline"] }
+    seller: { name: "Tomás Rivas", short: "Tomás", initials: "TR", roles: ["Vendedor"], perms: ["sell", "sellOnAccount", "viewCustomers", "collectAccounts", "workOffline"] },
+    // 14 · E123: ve la deuda con proveedores, sin «Cómo va el negocio» ni «Cómo va el negocio completo»
+    buyer: { name: "Marcos Paz", short: "Marcos", initials: "MP", roles: ["Compras"], perms: ["orderPurchases", "receiveGoods", "supplierDebt"] }
   };
   Object.keys(PEOPLE).forEach(function (k) { var p = PEOPLE[k]; p.has = p.perms === "*" ? null : closure(p.perms); });
 
@@ -409,7 +411,8 @@
     if (!perm) return true;
     var list = Array.isArray(perm) ? perm : String(perm).split(",");
     var p = PEOPLE[state.persona] || PEOPLE.admin;
-    return list.some(function (x) { x = permId(x.trim()); if (PERM_EXT[x] && !installed(PERM_EXT[x])) return false; if (p.perms === "*") return SUPER_ONLY.indexOf(x) < 0; return !!p.has[x]; });
+    // «a,b»: alcanza con uno; «a+b»: hacen falta los dos (14 · R9.3)
+    return list.some(function (all) { return String(all).split("+").every(function (x) { x = permId(x.trim()); if (PERM_EXT[x] && !installed(PERM_EXT[x])) return false; if (p.perms === "*") return SUPER_ONLY.indexOf(x) < 0; return !!p.has[x]; }); });
   }
   function vibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p || 10); } catch (e) { /* nada */ } }
   function offline() { return state.conn === "offline" || state.conn === "red" || state.conn === "limit" || state.conn === "nowork"; }
@@ -978,9 +981,15 @@
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("is-in"); }); });
     setTimeout(function () { el.classList.remove("is-in"); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 320); }, ms || 6000);
   }
+  /* 15 · R10.4: el aviso de algo rechazado y, aparte, el de lo que fue a revisión («Hecho sin conexión») */
   function rejectedNotice() {
     sheet({ icon: "circle-x", tone: "error", title: "Una venta sin conexión no pasó", dismissable: false,
-      body: '<dl class="facts stacked"><dt>Qué fue</dt><dd>Venta de ayer 18:40 · $ 32.000</dd><dt>Por qué</dt><dd>La misma venta ya la había corregido otra computadora.</dd><dt>Qué hizo el sistema</dt><dd>La dejó para revisar, en Anomalías.</dd></dl>',
+      body: '<dl class="facts stacked"><dt>Qué fue</dt><dd>Venta de ayer 18:40 · $ 32.000</dd><dt>Por qué</dt><dd>La revisaron en «Hecho sin conexión» y la rechazaron.</dd><dt>Qué hizo el sistema</dt><dd>No cuenta en los números: lo que salió del stock se descontó y el dinero quedó como diferencia de caja.</dd></dl>',
+      foot: '<button class="btn btn-primary" data-close>Entendido</button>' });
+  }
+  function reviewNotice() {
+    sheet({ icon: "hourglass", tone: "urgent", title: "Una venta sin conexión quedó para revisar", dismissable: false,
+      body: '<dl class="facts stacked"><dt>Qué fue</dt><dd>Venta de ayer 18:40 · $ 32.000</dd><dt>Por qué</dt><dd>Sesión cortada: te cortaron las sesiones mientras no había conexión.</dd><dt>Qué pasa ahora</dt><dd>Quedó en «Hecho sin conexión», para que la revise quien tiene «Revisar las anomalías». Mientras tanto la ves «En revisión».</dd></dl>',
       foot: '<button class="btn btn-primary" data-close>Entendido</button>' });
   }
   function newVersion() {
@@ -1163,6 +1172,7 @@
     else if (state.notice === "must-update") mustUpdate();
     else if (state.notice === "something-wrong") somethingWrong();
     else if (state.notice === "rejected") rejectedNotice();
+    else if (state.notice === "review") reviewNotice();
     else if (state.notice === "reconnecting") reconnecting();
     else if (state.notice === "relinked") relinked();
   }
@@ -1182,13 +1192,13 @@
     tab.addEventListener("click", function () {
       var old = $(".mock-states"); if (old) { old.remove(); return; }
       var groups = [
-        { id: "persona", label: "Quién entró", options: [["admin", "Administrador · puede todo"], ["seller", "Vendedor · vender y cobrar"]] },
+        { id: "persona", label: "Quién entró", options: [["admin", "Administrador · puede todo"], ["seller", "Vendedor · vender y cobrar"], ["buyer", "Compras · la deuda, sin «Cómo va el negocio»"]] },
         { id: "conn", label: "Conexión", options: [["online", "En línea · todo enviado"], ["sending", "Enviando…"], ["offline", "Sin conexión · trabaja sin conexión"], ["red", "Sin mandar hace 4 horas (rojo)"], ["limit", "Pasaron 24 horas sin conexión (tope)"], ["nowork", "Sin conexión · sin «Trabajar sin conexión»"]] },
         { id: "link", label: "La computadora (vínculo)", options: [["direct", "Directo"], ["server", "Por el servidor"], ["disconnected", "Desconectado"], ["waiting", "Esperando a la computadora"], ["nointernet", "Sin internet"], ["none", "Sin vincular"]] },
         { id: "probe", label: "Al probar la conexión directa", options: [["fail", "No se pudo"], ["ok", "Anda"]] },
         { id: "ask", label: "La computadora pide", options: [["none", "Nada"], ["scan", "Escanear"], ["photo", "Una foto"], ["photo-heic", "Una foto (elige una HEIC)"], ["photo-format", "Una foto (elige otro formato, un PDF)"], ["photo-big", "Una foto (de más de 50 megapíxeles)"], ["photo-unreadable", "Una foto (el celular no la puede abrir)"], ["photo-shrink", "Una foto (no se puede achicar)"], ["photo-cut", "Una foto (se corta)"]] },
         { id: "camera", label: "La cámara", options: [["ok", "Con permiso"], ["denied", "Sin permiso del navegador"]] },
-        { id: "notice", label: "Avisos del marco", options: [["none", "Ninguno"], ["new-version", "Hay una versión nueva"], ["must-update", "Hay que actualizar"], ["something-wrong", "Algo salió mal"], ["rejected", "Algo sin conexión no pasó"], ["relinked", "Ahora vinculado a otra computadora"], ["reconnecting", "Reconectando… (se reinicia el servidor)"]] },
+        { id: "notice", label: "Avisos del marco", options: [["none", "Ninguno"], ["new-version", "Hay una versión nueva"], ["must-update", "Hay que actualizar"], ["something-wrong", "Algo salió mal"], ["rejected", "Algo sin conexión no pasó"], ["review", "Algo sin conexión quedó para revisar"], ["relinked", "Ahora vinculado a otra computadora"], ["reconnecting", "Reconectando… (se reinicia el servidor)"]] },
         { id: "env", label: "Ambiente", options: [["prod", "Producción"], ["test", "Ambiente de prueba"]] },
         { id: "theme", label: "Modo", value: themeValue, options: [["device", "Como el dispositivo"], ["light", "Claro"], ["dark", "Oscuro"]], onChange: function (v) { window.FBTheme.set(v); } },
         { id: "palette", label: "Paleta", value: function () { return window.FBPalette.get(); }, options: window.FBPalette.list, onChange: function (v) { window.FBPalette.set(v); } },

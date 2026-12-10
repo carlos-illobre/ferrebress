@@ -55,10 +55,28 @@
     b3: { device: "Computadora · PC del mostrador", person: ME, done: "ayer 19:05", arrived: "hoy 8:02",
       items: [
         { id: "i6", what: { kind: "Retiro de la caja", time: "19:05", total: 20000, lines: [["Caja del mostrador", "Retiro: pago del flete", 20000]] }, why: "Llegó después de que otra persona cerró esa caja, y la caja de ese día ya estaba controlada.", mine: true }
+      ] },
+    // 15 · R8.2: los dos motivos nuevos, a la vista
+    b4: { device: "Celular · Moto G32 de Tomás", person: "Tomás Rivas", done: "ayer 17:30", arrived: "hoy 9:15",
+      items: [
+        { id: "i7", what: sale("17:30", 14000, [["Llave combinada 13 mm", "2 un.", 14000]]), reason: "Sesión cortada", why: "A Tomás le cortaron las sesiones con «Cortar sesiones y huellas» a las 17:10, mientras el celular estaba sin conexión: no se sabe si la hizo él o quien tenía el celular." }
+      ] },
+    b5: { device: "Celular · Moto E13 de Marcos", person: "Marcos Paz", done: "hoy 7:50", arrived: "hoy 10:02",
+      items: [
+        { id: "i8", what: sale("7:50", 19000, [["Pinza universal 8\"", "1 un.", 19000]]), reason: "Pasado el tope de horas", why: "Se hizo 26 horas después del último contacto del celular con el servidor, y el tope es de 24 horas." }
+      ] },
+    // 15 · R11.3: el cierre que chocó con otro no tiene «Aceptar»: «Rechazar» y «Visto»
+    b6: { device: "Computadora · PC del fondo", person: "Tomás Rivas", done: "ayer 20:10", arrived: "hoy 8:40",
+      items: [
+        { id: "i9", what: { kind: "Cierre de caja", time: "20:10", total: 85000, lines: [["Caja del mostrador", "Contado en el cajón", 85000]] }, closing: true,
+          why: "Chocó con otro cierre: Lucía Ferreyra ya había cerrado esta caja a las 20:02. Aceptarlo dejaría dos cierres de la misma caja. «Visto» lo deja como recuento del cierre de las 20:02, y la diferencia aparece en el cierre siguiente." }
       ] }
   };
 
   var LIST = [
+    { id: "n15", type: "offline", state: "open", when: "Hoy 10:02", about: "Una venta de Marcos Paz: pasado el tope de horas", cause: ["Moto E13 de Marcos", null], batch: "b5" },
+    { id: "n14", type: "offline", state: "open", when: "Hoy 9:15", about: "Una venta de Tomás Rivas: sesión cortada", cause: ["Moto G32 de Tomás", null], batch: "b4" },
+    { id: "n13", type: "offline", state: "open", when: "Hoy 8:40", about: "Un cierre de caja de Tomás Rivas que chocó con otro", cause: ["PC del fondo", null], batch: "b6" },
     { id: "n12", type: "offline", state: "open", when: "Hoy 11:40", about: "2 cosas del celular de Martín Ledesma, con hora no confirmada", cause: ["Samsung A15 de Martín", null], batch: "b2" },
     { id: "n11", type: "offline", state: "open", when: "Hoy 10:21", about: "3 ventas de Carla Gómez, dada de baja", cause: ["Redmi 12 de Carla", null], batch: "b1" },
     { id: "n10", type: "not-counted", state: "open", when: "Hoy 9:24", about: "«Tarugos nylon S8 con tope × 100» quedó en 0 con una venta de 5 un.", cause: ["El producto", "products"], product: "Tarugos nylon S8 con tope × 100" },
@@ -140,7 +158,7 @@
       var b = BATCHES[a.batch], open = b.items.filter(function (i) { return !i.decided; }).length;
       body += '<div class="section-title" style="margin-top:0">El envío</div><div class="card card-body">' + batchFacts(b) + "</div>" +
         '<div class="section-title" style="margin-top:0">' + b.items.length + (b.items.length === 1 ? " cosa" : " cosas") + " · " + open + " sin decidir</div>" +
-        '<div class="rows" style="margin:0">' + b.items.map(function (i) { return '<div class="r" style="padding-right:12px"><span class="grow">' + i.what.kind + ' <span class="t-detail">' + i.what.time + "</span><br>" + FB.money(i.what.total) + "</span>" + (i.decided ? '<span class="pill ' + (i.decided === "ok" ? "success" : "error") + '">' + (i.decided === "ok" ? "Aceptada" : "Rechazada") + "</span>" : i.mine ? '<span class="pill">Tuya</span>' : '<span class="pill urgent">Sin decidir</span>') + "</div>"; }).join("") + "</div>" +
+        '<div class="rows" style="margin:0">' + b.items.map(function (i) { return '<div class="r" style="padding-right:12px"><span class="grow">' + i.what.kind + ' <span class="t-detail">' + i.what.time + "</span><br>" + FB.money(i.what.total) + "</span>" + (i.decided ? '<span class="pill ' + (i.decided === "no" ? "error" : "success") + '">' + ({ ok: "Aceptada", seen: "Visto", no: "Rechazada" })[i.decided] + "</span>" : i.mine ? '<span class="pill">Tuya</span>' : '<span class="pill urgent">Sin decidir</span>') + "</div>"; }).join("") + "</div>" +
         '<div class="quieter" style="display:flex;align-items:center;gap:6px">Se cierra sola al decidir todo <button class="help-q" data-help="No se marca revisada: cada cosa se acepta o se rechaza, y se cierra sola cuando todo quedó decidido." data-help-title="Hecho sin conexión" aria-label="Cómo se cierra">?</button></div>';
       if (a.state === "open") foot = '<button class="btn btn-primary btn-block lg" style="width:100%" data-a="open-batch">' + FB.icon("list-checks", "icon-s") + "Abrir el envío</button>";
     } else if (a.type === "not-counted") {
@@ -154,7 +172,7 @@
           return '<div class="r"><span class="k">Fila ' + r[0] + " · " + r[1] + '</span><span class="v">' + esc(r[2]) + (cost ? '<span class="t-detail" style="margin-left:auto">' + (r[3] || "sin precio") + "</span>" : "") + "</span></div>";
         }).join("") + "</div>" + (cost ? "" : '<div class="t-detail">El precio lo ve quien tiene «Ver costos».</div>');
     } else if (a.type === "unissued") {
-      body += '<div class="notice urgent">' + FB.icon("receipt", "icon") + '<span class="grow">Se reintentó 5 días. ARCA ya no acepta la fecha de la venta (02/12/2026): se puede emitir con la de hoy.</span></div>';
+      body += '<div class="notice urgent">' + FB.icon("receipt", "icon") + '<span class="grow">Venta hecha con conexión: se reintentó 5 días y ARCA ya no acepta su fecha (02/12/2026). Se puede emitir con la de hoy.</span><button class="help-q" data-help="La de una venta hecha sin conexión no llega acá: si ARCA ya no acepta su fecha, sale sola con la del día." data-help-title="Con la fecha de hoy" aria-label="Y las hechas sin conexión">?</button></div>';
       if (a.state === "open" && FB.can("voidSales")) body += '<button class="btn btn-soft" data-a="issue-today" data-net>' + FB.icon("file-check", "icon-s") + "Emitir con la fecha de hoy</button>";
     } else if (a.type === "dup-customer") {
       body += '<div class="rows" style="margin:0"><div class="r"><span class="grow">Julián Sosa <span class="t-detail">· 3 ventas · al día</span></span></div><div class="r"><span class="grow">Julian Sosa <span class="t-detail">· alta rápida en el celular · 1 venta</span></span></div></div>';
@@ -213,12 +231,12 @@
   /* ---------- «Hecho sin conexión»: el envío (15 · pantalla 10) ---------- */
   function itemHtml(i) {
     var w = i.what;
-    var status = i.decided === "ok" ? '<span class="pill success">' + FB.icon("circle-check", "icon-s") + "Aceptada · se aplicó</span>" : i.decided === "no" ? '<span class="pill error">' + FB.icon("circle-x", "icon-s") + "Rechazada</span>" : "";
+    var status = i.decided === "seen" ? '<span class="pill success">' + FB.icon("eye", "icon-s") + "Visto · recuento del cierre que valió</span>" : i.decided === "ok" ? '<span class="pill success">' + FB.icon("circle-check", "icon-s") + "Aceptada · se aplicó</span>" : i.decided === "no" ? '<span class="pill error">' + FB.icon("circle-x", "icon-s") + "Rechazada</span>" : "";
     var actions = i.decided ? status : i.mine ? '<span class="t-detail">Lo hiciste vos: lo decide otra persona con «Revisar las anomalías».</span>'
-      : '<button class="btn btn-soft" data-reject="' + i.id + '">' + FB.icon("x", "icon-s") + 'Rechazar</button><button class="btn btn-dark" data-accept="' + i.id + '">' + FB.icon("check", "icon-s") + "Aceptar</button>";
+      : '<button class="btn btn-soft" data-reject="' + i.id + '">' + FB.icon("x", "icon-s") + 'Rechazar</button>' + (i.closing ? '<button class="btn btn-dark" data-seen="' + i.id + '">' + FB.icon("eye", "icon-s") + "Visto</button>" : '<button class="btn btn-dark" data-accept="' + i.id + '">' + FB.icon("check", "icon-s") + "Aceptar</button>");
     return '<div class="card ob-item' + (i.decided ? " is-decided" : "") + '" data-item="' + i.id + '"><div class="ob-title"><b>' + w.kind + '</b><span class="t-detail num">' + w.time + '</span><b class="num" style="margin-left:auto">' + FB.money(w.total) + "</b></div>" +
       '<div class="ob-lines">' + w.lines.map(function (l) { return "<span>" + esc(l[0]) + ' <span class="t-detail">· ' + esc(l[1]) + "</span></span>"; }).join("") + (i.note ? '<span class="t-detail">' + esc(i.note) + "</span>" : "") + "</div>" +
-      '<div class="ob-why">' + FB.icon("circle-alert", "icon-s") + "<span><b>Por qué no pasó:</b> " + esc(i.why) + "</span></div>" +
+      '<div class="ob-why">' + FB.icon("circle-alert", "icon-s") + "<span><b>Por qué no pasó:</b> " + (i.reason ? "«" + esc(i.reason) + "». " : "") + esc(i.why) + "</span></div>" +
       (i.sides ? '<div class="ob-sides">' + i.sides.map(function (s, k) { return '<div class="side' + (k ? " other" : "") + '"><div class="t-label">' + esc(s[0]) + '</div><div class="t-body">' + esc(s[1]) + "</div></div>"; }).join("") + "</div>" : "") +
       (i.failMsg ? '<div class="error-text">' + FB.icon("circle-alert", "icon-s") + "<span>" + esc(i.failMsg) + "</span></div>" : "") +
       '<div class="ob-act">' + actions + "</div></div>";
@@ -236,7 +254,7 @@
       ra.innerHTML = "Rechazar las " + n; aa.innerHTML = FB.icon("check", "icon-s") + "Aceptar las " + n;
       d.foot.hidden = n < 2;
       if (!n && !b.items.some(function (i) { return i.mine && !i.decided; })) {
-        a.state = "closed"; a.closed = "Se cerró sola: todo el envío quedó decidido (" + b.items.filter(function (i) { return i.decided === "ok"; }).length + " aceptadas, " + b.items.filter(function (i) { return i.decided === "no"; }).length + " rechazadas).";
+        a.state = "closed"; a.closed = "Se cerró sola: todo el envío quedó decidido (" + b.items.filter(function (i) { return i.decided === "ok"; }).length + " aceptadas, " + b.items.filter(function (i) { return i.decided === "no"; }).length + " rechazadas" + (b.items.some(function (i) { return i.decided === "seen"; }) ? ", 1 vista" : "") + ").";
         setTimeout(function () { d.close("done"); render(); if (S.page) openDetail(a.id); FB.toast("«Hecho sin conexión» de " + esc(b.person) + " quedó decidido y se cerró", { ok: true }); }, 700);
       }
     }
@@ -254,16 +272,17 @@
       var items = b.items.filter(function (i) { return ids.indexOf(i.id) >= 0; });
       var total = items.reduce(function (s, i) { return s + i.what.total; }, 0), one = items.length === 1;
       var c = FB.sheet({ icon: "circle-x", tone: "error", title: one ? "Rechazar " + items[0].what.kind.toLowerCase() + " de las " + items[0].what.time : "Rechazar las " + items.length,
-        body: '<div class="stack"><p class="t-body" style="margin:0">' + (one ? "Queda" : "Quedan") + " sin efecto en los números, por " + FB.money(total) + ". La mercadería que salió se descuenta del stock y el dinero que entró queda como diferencia de caja. " + esc(b.person) + ' lo ve la próxima vez que abra la aplicación.</p><div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<span class="grow">No se deshace: lo rechazado se vuelve a cargar a mano.</span></div></div>',
+        body: '<div class="stack"><p class="t-body" style="margin:0">' + (one ? "Queda" : "Quedan") + " sin efecto en los números, por " + FB.money(total) + ". " + (items.some(function (i) { return i.closing; }) ? "No cuenta como cierre, y lo que se sacó del cajón queda como diferencia de caja. " : "La mercadería que salió se descuenta del stock y el dinero que entró queda como diferencia de caja. ") + esc(b.person) + ' lo ve la próxima vez que abra la aplicación.</p><div class="notice urgent">' + FB.icon("triangle-alert", "icon") + '<span class="grow">No se deshace: lo rechazado se vuelve a cargar a mano.</span></div></div>',
         foot: '<button class="btn btn-plain" data-close>Cancelar</button><button class="btn btn-danger" data-ok>' + (one ? "Rechazar" : "Rechazar las " + items.length) + "</button>" });
       $("[data-ok]", c.el).addEventListener("click", function () { c.close("ok"); decide(ids, "no"); });
     }
     d.el.addEventListener("click", function (e) {
-      var ac = e.target.closest("[data-accept]"), rj = e.target.closest("[data-reject]");
+      var ac = e.target.closest("[data-accept]"), rj = e.target.closest("[data-reject]"), sn = e.target.closest("[data-seen]");
+      if (sn) decide([sn.dataset.seen], "seen");
       if (ac) decide([ac.dataset.accept], "ok");
       if (rj) confirmReject([rj.dataset.reject]);
     });
-    $('[data-all="ok"]', d.el).addEventListener("click", function () { decide(undecided().map(function (i) { return i.id; }), "ok"); });
+    $('[data-all="ok"]', d.el).addEventListener("click", function () { decide(undecided().filter(function (i) { return !i.closing; }).map(function (i) { return i.id; }), "ok"); });
     $('[data-all="no"]', d.el).addEventListener("click", function () { confirmReject(undecided().map(function (i) { return i.id; })); });
     paint();
   }
@@ -279,7 +298,7 @@
     render();
     if (q0.get("batch")) { var a = LIST.filter(function (x) { return x.batch === q0.get("batch"); })[0]; if (a) { openDetail(a.id); setTimeout(function () { openBatch(a); }, 350); } }
     else if (q0.get("an")) openDetail(q0.get("an"));
-    FB.addState({ id: "anom", label: "Anomalías", value: q0.get("batch") ? "batch-" + q0.get("batch") : mode, options: [["normal", "Con anomalías abiertas"], ["empty", "Nada para revisar"], ["batch-b1", "«Hecho sin conexión»: ventas de una baja"], ["batch-b2", "«Hecho sin conexión»: un choque"]],
+    FB.addState({ id: "anom", label: "Anomalías", value: q0.get("batch") ? "batch-" + q0.get("batch") : mode, options: [["normal", "Con anomalías abiertas"], ["empty", "Nada para revisar"], ["batch-b1", "«Hecho sin conexión»: ventas de una baja"], ["batch-b2", "«Hecho sin conexión»: un choque"], ["batch-b4", "«Hecho sin conexión»: sesión cortada"], ["batch-b5", "«Hecho sin conexión»: pasado el tope de horas"], ["batch-b6", "«Hecho sin conexión»: un cierre de caja que chocó"]],
       onChange: function (v) { var u = new URL(location.href); u.searchParams.delete("batch"); u.searchParams.delete("anom"); if (v.indexOf("batch-") === 0) u.searchParams.set("batch", v.slice(6)); else u.searchParams.set("anom", v); location.href = u.toString(); } });
   });
 })();
