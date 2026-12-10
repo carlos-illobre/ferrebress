@@ -276,7 +276,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 
 ## 10. Lo que ve cada rol
 
-- **R10.1** **Este capítulo es el permiso «Conteos»** (02 · R9.2): entero, con los sectores. Quien no lo tiene no ve la pestaña Conteos ni el sector en la ficha y al vender, y corrige el stock a mano (09 · R11.2).
+- **R10.1** **Contar es el permiso «Conteos»** (02 · R9.2). Quien no lo tiene no ve la pestaña Conteos y corrige el stock a mano (09 · R11.2). Los sectores no dependen de ese permiso: existen siempre, se ven en la ficha y al vender, y quien recibe mercadería se los asigna a un producto que no tiene (R3.3).
 - **R10.2** **Fuera de esta etapa, con la tienda (18):** desinstalarla no deja mientras haya un conteo abierto (18 · R4.3).
 - **R10.3** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse, y el lector por USB
   sigue andando en el buscador (07 · R7.6). Con ella, las teclas de cada pantalla son sus atajos de

@@ -20,7 +20,7 @@ de GitHub no se usan.
 
 | Etapa | Qué pasa | Termina cuando |
 |---|---|---|
-| a. Desarrollo | Se construyen los módulos, en el orden de abajo. Hay un solo ambiente: pruebas | Están los módulos para empezar a usarlo en la ferretería: entrar (01), usuarios con personas y roles (02), la auditoría (05), los ajustes para todos (06a), el catálogo (07a), las listas a mano (08a), stock (09), vender (10), compras (11), mejoras y errores (12) y clientes con su cuenta corriente (13) |
+| a. Desarrollo | Se construyen los módulos, en el orden de abajo. Hay un solo ambiente: pruebas | Están los módulos para empezar a usarlo en la ferretería: entrar (01), usuarios con personas y roles (02), la auditoría (05), los ajustes para todos (06a), el catálogo (07a), las listas a mano (08a), stock (09), vender (10), compras (11), mejoras y errores (12), clientes con su cuenta corriente (13) y la caja (de 14: abrirla, mover dinero y cerrarla) |
 | b. Pruebas reales | El empleado de la ferretería usa el sistema y se corrige lo que reporta. Se diseña el plan de copias de la base | No queda nada reportado sin resolver |
 | c. Producción | Primera versión en producción. Empiezan las copias de la base | — |
 

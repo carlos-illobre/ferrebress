@@ -315,7 +315,7 @@ aunque el sistema diga que no hay.
 ## 11. Lo que ve cada rol
 
 - **R11.1** **Este capítulo lo tiene cualquiera que use Stock,** entero, con sus permisos.
-- **R11.2** **Quien no tiene el permiso «Conteos» (16; 02 · R9.2)** no ve los sectores, y un producto «sin contar» le pasa a tener un número solo con una corrección a mano (R5).
+- **R11.2** **Quien no tiene el permiso «Conteos» (16; 02 · R9.2)** no cuenta: un producto «sin contar» le pasa a tener un número solo con una corrección a mano (R5). Los sectores existen igual y los ve cualquiera (16 · R3.3).
 - **R11.3** **Un combo vendido descuenta sus componentes siempre,** lo venda quien lo venda (02 · R9.3); quien no tiene «Productos propios y combos» no ve los combos (10 · R20.4).
 - **R11.4** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse. Con ella, las teclas de
   cada pantalla son sus atajos de arranque ([pantallas](screens.md)).
@@ -611,4 +611,4 @@ aunque el sistema diga que no hay.
 ### Lo que ve cada rol
 
 - **E116** **Dado** una persona sin «Conteos» y un producto «sin contar», **cuando** lo corrige a mano a 12, **entonces** pasa a tener 12.
-- **E117** **Dado** una persona sin «Conteos», **cuando** abre la ficha de stock de un producto, **entonces** no tiene sector.
+- **E117** **Dado** una persona sin «Conteos», **cuando** abre la ficha de stock de un producto, **entonces** ve el sector del producto, como cualquiera (R11.2).
