@@ -66,7 +66,12 @@ export const parseServerTime = (value: string | null): number | undefined =>
 
 // Sube cuando un contrato de la API cambia de forma incompatible. La aplicación la manda en
 // X-App-Version y el servidor rechaza las menores que la mínima que entiende (00 · R5.5). En 3, el
-// paso del redondeo pasó a centavos (06 · R3.2).
-export const contractVersion = 3;
+// paso del redondeo pasó a centavos (06 · R3.2); en 4, la hora pasó a X-Ferrebress-Time.
+export const contractVersion = 4;
+
+// Desde qué versión del contrato la aplicación lee la hora aparte (ADR-033). A una anterior, todavía
+// abierta desde antes del despliegue, el servidor le suma `t=` a X-Ferrebress: su lector la pedía y,
+// sin ella, descartaba toda la cabecera (la versión nueva, los permisos, los campos de los módulos).
+export const timeApartSince = 4;
 export const appVersionHeaderName = 'X-App-Version';
 export const deviceIdHeaderName = 'X-Device-Id';

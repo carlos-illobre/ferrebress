@@ -29,7 +29,7 @@ const palettes = readdirSync(join(here, 'palettes')).filter((f) => f.endsWith('.
 const colorValue = /#[0-9a-fA-F]{3,8}|rgba?\(|gradient/;
 
 describe('los estilos de la 1.5', () => {
-  it('Zócalo 00 · E75: hay una hoja por cada paleta que no es Lavanda', () => {
+  it('hay una hoja por cada paleta que no es Lavanda', () => {
     expect(palettes.sort()).toEqual(['clay.css', 'forest.css', 'steel.css']);
   });
 
@@ -56,6 +56,23 @@ describe('los estilos de la 1.5', () => {
     const clay = [...of('clay.css')].sort();
     expect([...of('steel.css')].sort()).toEqual(clay);
     expect([...of('forest.css')].sort()).toEqual(clay);
+  });
+
+  // El bloque claro de una paleta pesa lo mismo que el oscuro de `dark.css` y `payment-methods.css`, y
+  // se carga después: lo que el modo oscuro cambia, el bloque oscuro de la paleta lo tiene que repetir.
+  it.each(palettes)('en oscuro, %s no deja ningún color del modo claro', (file) => {
+    const [light, dark] = rules(read(`palettes/${file}`));
+    const darkened = new Set(
+      ['dark.css', 'payment-methods.css'].flatMap((f) =>
+        rules(read(f))
+          .filter((r) => r.selector.includes('data-theme="dark"'))
+          .flatMap((r) => [...r.declarations.keys()]),
+      ),
+    );
+    const missing = [...(light?.declarations.keys() ?? [])].filter(
+      (name) => darkened.has(name) && !dark?.declarations.has(name),
+    );
+    expect(missing).toEqual([]);
   });
 
   it('el modo oscuro solo redefine tokens que existen en claro', () => {
@@ -103,6 +120,8 @@ describe('los estilos de la 1.5', () => {
     }
   });
 
+  // Un control previo: ninguna página carga todavía esta hoja, así que `pnpm boot` no la mide. La
+  // medición de verdad la hace `pnpm boot` cuando el armado la cargue (E1a.35).
   it('el arranque con las hojas de estilo bajo los 256 KB de pnpm boot, con mucho margen', () => {
     const all = readFileSync(join(here, 'index.css'), 'utf8');
     const imported = [...all.matchAll(/@import "\.\/([^"]+)"/g)].map((m) => m[1] as string);

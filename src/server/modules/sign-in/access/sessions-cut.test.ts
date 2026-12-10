@@ -7,7 +7,7 @@ import { createDevice } from '../../../testing/sign-in/sign-in-server.ts';
 type Kit = Awaited<ReturnType<typeof createOfflineKit>>;
 type Cut = ServerEvents['user.sessions-cut'];
 
-describe('02 · R5.4: «Cerrar todas» y «Se perdió un celular» avisan que se cortaron las sesiones', () => {
+describe('02 · R5.4: «Cerrar todas» y «Se perdió un celular» avisan que se cortaron las sesiones, desde Usuarios y desde Configuración', () => {
   let kit: Kit;
   let admin: ReturnType<typeof createDevice>;
   // Lo que vio quien escucha: dentro de la transacción y, aparte, después de confirmarla.
@@ -86,11 +86,33 @@ describe('02 · R5.4: «Cerrar todas» y «Se perdió un celular» avisan que se
     expect(heard).toEqual([]);
   });
 
-  it('lo mío en Configuración no lo publica: R5.4 es de Usuarios', async () => {
+  it('users-E103: «Cerrar todas» desde la propia Configuración también lo publica', async () => {
     const linked = await kit.linkedPhone();
     const computer = createDevice(kit.server, { ip: '181.7.7.3' });
     await computer.signInWithGoogle(linked.claims);
     expect((await computer.request('/api/me/sessions/close', {})).body).toEqual({ closed: 1 });
+    await settle();
+    expect(heard).toEqual([{ userId: linked.userId, how: 'all-sessions' }]);
+    expect(confirmed).toEqual([
+      { cut: { userId: linked.userId, how: 'all-sessions' }, openAfter: 1 },
+    ]);
+  });
+
+  it('users-E103: «Se me perdió» desde la propia Configuración también lo publica; «Quitar», no', async () => {
+    const linked = await kit.linkedPhone();
+    const computer = createDevice(kit.server, { ip: '181.7.7.4' });
+    await computer.signInWithGoogle(linked.claims);
+    const [phone] = (await computer.request('/api/me/devices')).body.others;
+    const cut = await computer.request(`/api/me/devices/${phone.key}/cut`, { how: 'lost' });
+    expect(cut.body).toEqual({ sessions: 1, passkey: true });
+    await settle();
+    expect(heard).toEqual([{ userId: linked.userId, how: 'lost-phone' }]);
+    heard.length = 0;
+    const again = await kit.linkedPhone();
+    const office = createDevice(kit.server, { ip: '181.7.7.5' });
+    await office.signInWithGoogle(again.claims);
+    const [other] = (await office.request('/api/me/devices')).body.others;
+    await office.request(`/api/me/devices/${other.key}/cut`, { how: 'remove' });
     expect(heard).toEqual([]);
   });
 

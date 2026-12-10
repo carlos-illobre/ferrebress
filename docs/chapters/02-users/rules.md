@@ -13,7 +13,10 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
 - **R5.4** **Cortar también corta las IA conectadas** (Zócalo 02 · R5.4 y R5.7 se leen así en
   Ferrebress): «Cerrar todas» y «Se perdió un celular» cortan, además de las sesiones, todas las IA
   conectadas de esa persona (19), como cuando se la da de baja; muestran cuántas cortó. Para volver a
-  usar una, la persona la autoriza de nuevo.
+  usar una, la persona la autoriza de nuevo. Vale igual cuando la persona lo hace con lo suyo, desde
+  Configuración: «Cerrar todas» y «Se me perdió» (Zócalo 04 · R7.2 y R8.1 se leen así en Ferrebress)
+  también cortan todas sus IA conectadas, así a quien le roban el celular no le queda una IA andando
+  a su nombre.
 
 ## 7. Los permisos de la ferretería (punto «Los permisos»)
 
@@ -204,6 +207,11 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
   huellas» toca «Cerrar todas» en su tarjeta, **entonces** se cierran sus sesiones y se cortan sus dos
   conexiones; la próxima vez que una de esas IA pide algo, se rechaza y la lleva a autorizar de nuevo
   (R5.4).
+
+- **E103** **Dado** una persona con una IA conectada y un celular que perdió, **cuando** toca «Se me
+  perdió» sobre ese celular en su Configuración, **entonces** se corta el celular y también la
+  conexión de la IA; **y cuando** toca «Cerrar todas» en su Configuración, pasa lo mismo con sus
+  sesiones (R5.4).
 
 ### Fuera de esta etapa (con la tienda, 18)
 

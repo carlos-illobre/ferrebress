@@ -292,6 +292,9 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   sus dependencias, olas, hitos y el índice de lo que lee cada paquete
   ([plan de trabajo](work-plan/README.md)). Depende de T165.
 - [x] T170 [carlos] Aprobar el plan de trabajo. Depende de T169.
+- [ ] T171 [agente] Sacar la transición de la hora en la cabecera (ADR-033): subir `minContractVersion`
+  a `timeApartSince` y dejar de sumarle `t=` a `X-Ferrebress` para las aplicaciones viejas. Cuando
+  ninguna aplicación de antes de la hora aparte pueda seguir abierta; cuándo, lo decide Carlos.
 
 ## Separar Zócalo (etapa 2c)
 

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { type BusinessDay, onBusinessDay } from './clock.ts';
 import { platformSettings } from './settings.ts';
 
@@ -77,5 +77,26 @@ describe('el aviso al empezar cada día del negocio', () => {
     fail = false;
     await tick('2026-03-31T03:01:00Z');
     expect(seen).toEqual([{ day: '2026-03-31', month: '2026-03', monthChanged: false }]);
+  });
+
+  it('si falla al arrancar, el servidor arranca igual y vuelve a probar en la vuelta siguiente', async () => {
+    const { deps, seen, tick } = setup('2026-05-04T13:00:00Z');
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
+    let fail = true;
+    const started = onBusinessDay(
+      deps,
+      async (day) => {
+        if (fail) throw new Error('la base no contesta');
+        seen.push(day);
+      },
+      { lastDay: async () => '2026-04-30' },
+    );
+    await expect(started).resolves.toBeUndefined();
+    expect(logged).toHaveBeenCalledOnce();
+    fail = false;
+    await tick('2026-05-04T13:01:00Z');
+    await tick('2026-05-04T13:02:00Z');
+    expect(seen).toEqual([{ day: '2026-05-04', month: '2026-05', monthChanged: true }]);
+    logged.mockRestore();
   });
 });

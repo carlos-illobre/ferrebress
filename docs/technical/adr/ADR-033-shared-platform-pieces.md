@@ -49,7 +49,13 @@ Para cada pieza, una sola en la plataforma frente a una por módulo. Una por mó
   vencidas). Una letra, nunca un nombre de módulo; el arranque falla con una repetida. La tabla de
   cada letra está en el diseño del marco ([frame.md](../modules/frame.md), § 5). Los campos van siempre en
   el mismo orden, y **la hora del servidor va aparte, en `X-Ferrebress-Time`**: así `X-Ferrebress` queda
-  igual mientras no cambia nada y HTTP/2 la guarda en su tabla (HPACK).
+  igual mientras no cambia nada y HTTP/2 la guarda en su tabla (HPACK). **La transición:** el lector
+  de antes pedía `t=` en `X-Ferrebress` y, sin ella, descartaba toda la cabecera (la versión nueva, los
+  permisos, los campos). Por eso la hora aparte subió el contrato a 4 (`timeApartSince`) y, a una
+  aplicación que manda una versión anterior, el servidor le sigue sumando `t=` a `X-Ferrebress`, sin
+  rechazarla: sigue andando hasta que se recarga. Se descartó subir `minContractVersion`, que rechazaba
+  todo pedido de la vieja hasta recargar. Cuando ninguna vieja pueda seguir abierta, se sube
+  `minContractVersion` y se saca la suma (plan del proyecto, T171).
 - **`Actor`** (`src/server/platform/actor.ts`): `{ userId, deviceId, ip, via?: { kind: 'ai'; name;
   connectionId }, offline?: { madeAt, sentAt, timeUnconfirmed } }`. La hora de lo hecho sin conexión llega solo por acá
   (la pasa `offline` a `apply`): las rutas con conexión no reciben hora en el cuerpo. Toda fachada que escribe lo recibe y `record` lo lleva

@@ -556,6 +556,8 @@ como a quién, nunca como quien lo hizo (diseño de 05, § 2.1).
 | `GOOGLE_SCRIPT_URL` | El script del botón de Google; en las pruebas de punta a punta, uno de prueba |
 | `TRUSTED_PROXY` | La dirección de Caddy, la única de la que se acepta la dirección de internet |
 | `BUSINESS_TIME_ZONE` | La zona horaria del negocio, fija en el compose (diseño de 06, § 5) |
+| `SECRETS_KEY` | La llave de los secretos guardados y de las claves derivadas (ADR-030, ADR-033): 32 bytes en base64; `install.sh` la genera si falta |
+| `SECRETS_KEY_OLD` | Optativa: la llave anterior, solo mientras se cambia (ADR-030) |
 
 - **Si falta una variable,** el servidor no arranca y dice su nombre, nunca un valor.
 - **Con `testing` o `production`,** el servidor no arranca si `GOOGLE_ISSUER` no es

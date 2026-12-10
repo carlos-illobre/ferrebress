@@ -7,6 +7,8 @@ import { normalizeCombo } from './combo.ts';
 export type ReservedKind = 'browser' | 'navigation';
 
 // Las que una página no puede cambiar (R5.5) y las de editar texto (R3.4); en Mac, con Meta en vez de Ctrl.
+// Además de las que nombra R5.5, las que Chrome se guarda y nunca le pasa a la página: cerrar la ventana,
+// la pestaña anterior y la siguiente, y salir.
 const browserBase = [
   'Ctrl+W',
   'Ctrl+T',
@@ -16,6 +18,11 @@ const browserBase = [
   'Ctrl+Tab',
   'Ctrl+Shift+T',
   'Ctrl+Shift+N',
+  'Ctrl+Shift+W',
+  'Ctrl+Shift+Tab',
+  'Ctrl+PageUp',
+  'Ctrl+PageDown',
+  'Ctrl+Shift+Q',
   'Ctrl+C',
   'Ctrl+V',
   'Ctrl+X',

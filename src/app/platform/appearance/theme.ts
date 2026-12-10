@@ -19,9 +19,13 @@ const isMode = (value: unknown): value is Mode => value === 'light' || value ===
 const deviceQuery = '(prefers-color-scheme: dark)';
 const deviceMode = (): Mode => (matchMedia(deviceQuery).matches ? 'dark' : 'light');
 
-// Lo que eligió la persona, si algo (y si el navegador no deja guardar, nada).
+// Lo elegido en esta apertura: si el navegador no deja guardar (ventana privada), vale igual mientras
+// la aplicación siga abierta (E77).
+let chosenNow: Mode | undefined;
+
+// Lo que eligió la persona, si algo.
 function chosen(): Mode | undefined {
-  const value = readStored<unknown>(themeKey);
+  const value = chosenNow ?? readStored<unknown>(themeKey);
   return isMode(value) ? value : undefined;
 }
 
@@ -62,6 +66,7 @@ export function bootTheme(): () => void {
 export const nextMode = (current: Mode): Mode => (current === 'dark' ? 'light' : 'dark');
 
 export function setMode(next: Mode): void {
+  chosenNow = next;
   store(themeKey, next);
   swap(next);
 }
@@ -70,6 +75,7 @@ export const toggleMode = (): void => setMode(nextMode(mode.get()));
 
 // «Volver a como viene»: se olvida lo elegido y sigue lo que diga el sistema (R11.7).
 export function followDevice(): void {
+  chosenNow = undefined;
   forget(themeKey);
   swap(deviceMode());
 }

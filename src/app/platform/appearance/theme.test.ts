@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { stubMedia } from '../../testing/media.ts';
+import { mirror, type Patch } from '../mirror/registry.ts';
 import { motionOff } from '../motion.ts';
 import { bootTheme, followDevice, mode, nextMode, setMode, themeKey, toggleMode } from './theme.ts';
 
@@ -23,6 +24,8 @@ describe('el modo claro u oscuro de la aplicación', () => {
   beforeEach(() => {
     systemDark = false;
     media = stubMedia((query) => query.includes('prefers-color-scheme') && systemDark);
+    // Lo elegido en la prueba anterior también queda en memoria: se olvida.
+    followDevice();
     localStorage.clear();
     delete document.documentElement.dataset.theme;
     mode.set('light');
@@ -107,6 +110,39 @@ describe('el modo claro u oscuro de la aplicación', () => {
     expect(() => toggleMode()).not.toThrow();
     expect(marked()).toBe('dark');
     expect(mode.get()).toBe('dark');
+  });
+
+  it('Zócalo 00 · E77: en una ventana privada, lo elegido gana al sistema mientras siga abierta', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('sin lugar');
+    });
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('sin permiso');
+    });
+    systemDark = true;
+    stop = bootTheme();
+    toggleMode();
+    expect(marked()).toBe('light');
+    systemDark = false;
+    media.changed();
+    systemDark = true;
+    media.changed();
+    expect(marked()).toBe('light');
+  });
+
+  it('Zócalo 00 · E73: en espejo, pasar un dispositivo a oscuro no cambia el otro', () => {
+    const sent: Patch[] = [];
+    mirror.attach({ leader: true, over: 'direct', send: (patches) => sent.push(...patches) });
+    try {
+      stop = bootTheme();
+      toggleMode();
+      expect(marked()).toBe('dark');
+      // Nada viaja al otro dispositivo ni queda en el espejo: el otro sigue en claro.
+      expect(sent).toEqual([]);
+      expect(JSON.stringify(mirror.snapshot(0, true))).not.toContain('dark');
+    } finally {
+      mirror.detach();
+    }
   });
 
   it('Zócalo 00 · E82: «Volver a como viene» deja el modo siguiendo al sistema', () => {

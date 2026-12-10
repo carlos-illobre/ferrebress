@@ -108,7 +108,13 @@ describe('cambiar SECRETS_KEY con SECRETS_KEY_OLD', () => {
 describe('los últimos cuatro', () => {
   it('no devuelve más que los últimos cuatro caracteres', () => {
     expect(last4('sk-ant-api03-abcdefWXYZ')).toBe('WXYZ');
-    expect(last4('abc')).toBe('abc');
+    expect(last4('abcdefghWXYZ')).toBe('WXYZ');
+  });
+
+  it('de un secreto corto no muestra nada: cuatro serían todo o buena parte', () => {
+    expect(last4('abcdefgWXYZ')).toBe('');
+    expect(last4('abcdWXYZ')).toBe('');
+    expect(last4('abc')).toBe('');
     expect(last4('')).toBe('');
   });
 });

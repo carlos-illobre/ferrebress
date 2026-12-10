@@ -24,8 +24,8 @@ completas en [rules.md](rules.md).
   Proveedores (R1.9).
 - **Formatos:** «$ 45.500», los precios con los decimales del paso de redondeo (los costos y los
   importes de un comprobante de compra, con centavos); las deudas y los totales, en pesos enteros si
-  el paso es de $ 1 o más, y si no, con los decimales del paso; el total que se cobra y la deuda con
-  proveedores, siempre exactos; cantidades con su unidad («3 un.», «1,5 kg», «2 m», «0,5 L») (R8).
+  el paso es de $ 1 o más, y si no, con los decimales del paso, redondeados la mitad para arriba,
+  nunca cortados; el total que se cobra y la deuda con proveedores, siempre exactos; cantidades con su unidad («3 un.», «1,5 kg», «2 m», «0,5 L») (R8).
 - **Lo privado:** la captura tapa todos los datos personales de 13 · R12.3 (también la razón social)
   y todo lo que pide un permiso para verse: costos, ganancia, deuda con proveedores, cierres de caja y
   datos de clientes (R9.4).

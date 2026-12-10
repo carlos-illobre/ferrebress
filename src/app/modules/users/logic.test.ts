@@ -82,7 +82,7 @@ describe('cuándo pasó (users-R3.2)', () => {
     expect(sinceOf(at(2026, 9, 30, 8, 2), now)).toBe('ayer 08:02');
     expect(sinceOf(at(2026, 9, 28, 9), now)).toBe('hace 3 días');
     expect(sinceOf(at(2026, 9, 12, 9), now)).toBe('el 12/10');
-    expect(dateOf(at(2025, 7, 3), now)).toBe('03/08/2025');
+    expect(dateOf(at(2025, 7, 3), now)).toBe('03/08/25');
   });
 });
 

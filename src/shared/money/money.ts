@@ -35,10 +35,19 @@ export const decimalsOf = (stepCents: number): 0 | 1 | 2 => {
   return stepCents % 10 === 0 ? 1 : 2;
 };
 
+// Centavos llevados a lo que se muestra con esos decimales, la mitad para arriba (lejos del cero, igual
+// que `centsOf`): con ninguno, $ 45.500,70 da $ 45.501 (00 · R8.2, E132).
+function shownCents(cents: bigint, decimals: 0 | 1 | 2): bigint {
+  const unit = 10n ** BigInt(2 - decimals);
+  const half = cents < 0n ? -unit / 2n : unit / 2n;
+  return ((cents + half) / unit) * unit;
+}
+
 // Un precio de venta en centavos, con los decimales del paso: «$ 16.000», «$ 1.201,4», «$ 10,15».
 export function priceText(cents: bigint, stepCents: number): string {
-  const { sign, whole, decimals } = parts(cents);
-  const shown = decimals.slice(0, decimalsOf(stepCents));
+  const places = decimalsOf(stepCents);
+  const { sign, whole, decimals } = parts(shownCents(cents, places));
+  const shown = decimals.slice(0, places);
   return `${sign}$ ${whole}${shown ? `,${shown}` : ''}`;
 }
 

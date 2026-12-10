@@ -231,6 +231,9 @@ Todas piden sesión (E05); sin sesión no se manda nada (R4.4, E33). Formas en
     el `id` es del dispositivo, un reintento no lo duplica.
 - **«Salir» o la sesión vencida** no lo borran: queda cifrado y sale cuando esa persona vuelve a entrar en
   ese dispositivo; otra persona no lo ve ni lo manda, porque no tiene su clave (R4.3, E31).
+- **La clave de la pestaña se borra** (ADR-052) al tocar «Salir», con `onSignOut` de `sign-in` (que avisa
+  con la sesión todavía guardada), y en los demás casos, cuando la sesión vence o se cierra y al entrar
+  otra persona, escuchando `person` de `sign-in`: si pasa a vacío o a otra persona, se borra.
 - **El error en la entrada** (R4.4, E32, E33) se guarda sin cifrar, en `localStorage`, uno por código y
   pantalla con cuántas veces pasó, y sale como `POST /api/tickets/errors` con `atSignIn` la primera vez que
   alguien entra en ese dispositivo, sin decir quién.

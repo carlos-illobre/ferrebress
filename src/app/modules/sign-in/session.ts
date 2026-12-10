@@ -91,7 +91,8 @@ export function confirmed(who: Person | undefined): void {
 }
 
 // Lo que otro módulo hace al tocar «Salir», con la sesión todavía guardada: los avisos sin mandar
-// borran la clave de la pestaña (ADR-052). Devuelve cómo dejar de escuchar.
+// borran la clave de la pestaña (ADR-052). Un oyente que falla no frena la salida: su error se avisa
+// como uno que nadie atrapó, y lo toma «Algo salió mal». Devuelve cómo dejar de escuchar.
 const leaving = new Set<() => void>();
 export function onSignOut(listener: () => void): () => void {
   leaving.add(listener);
@@ -99,7 +100,13 @@ export function onSignOut(listener: () => void): () => void {
 }
 
 export async function signOut(): Promise<void> {
-  for (const listener of leaving) listener();
+  for (const listener of leaving) {
+    try {
+      listener();
+    } catch (error) {
+      dispatchEvent(new ErrorEvent('error', { error, message: String(error) }));
+    }
+  }
   const saved = readStored<Saved>(sessionKey);
   forget(sessionKey);
   person.set(undefined);

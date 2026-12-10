@@ -1,5 +1,9 @@
 // Los campos que suman los módulos a la cabecera (diseño de 03, § 3.5).
 import { headerLetters } from '@ferrebress/shared/contracts/header/header-fields';
+import {
+  appVersionHeaderName,
+  timeApartSince,
+} from '@ferrebress/shared/contracts/header/server-header';
 import { describe, expect, it } from 'vitest';
 import { appHeaders, testConfig } from '../testing/config.ts';
 import { createHeaderFields } from './header-fields.ts';
@@ -30,6 +34,20 @@ describe('los campos de la cabecera', () => {
     expect(withField.headers.get('X-Ferrebress-Time')).toBe('5');
     const without = await http.request('/api/x', { headers: appHeaders() });
     expect(without.headers.get('X-Ferrebress')).toBe('v=v1; e=testing');
+  });
+
+  it('a una aplicación abierta desde antes de que la hora fuera aparte, le sigue mandando la hora en la cabecera', async () => {
+    const fields = createHeaderFields();
+    fields.contribute('l', () => '0a1b2c3d');
+    const http = serverWith(fields);
+    const before = String(timeApartSince - 1);
+    const old = await http.request('/api/x', {
+      headers: { ...appHeaders(), [appVersionHeaderName]: before },
+    });
+    // El lector viejo pedía `t=` y, sin ella, descartaba toda la cabecera.
+    expect(old.headers.get('X-Ferrebress')).toBe('v=v1; e=testing; l=0a1b2c3d; t=5');
+    const now = await http.request('/api/x', { headers: appHeaders() });
+    expect(now.headers.get('X-Ferrebress')).toBe('v=v1; e=testing; l=0a1b2c3d');
   });
 
   it('el arranque falla con una letra de la cabecera, repetida o que no es una letra', () => {

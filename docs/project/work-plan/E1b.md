@@ -679,7 +679,8 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Terminado cuando:** `main.ts` monta solo `views/v15/` y `?view=` ya no se lee; no queda nada de
   `views/basic/` ni de sus capturas y conductores; todas las pruebas de captura y de punta a punta
   pasan sin `?view=v15`; la constitución nombra `src/app/views/v15/ui/` y `views/v15/styles/` como
-  código común; el arranque dentro de `pnpm boot`; `pnpm check`.
+  código común; `.jscpd.json` ya no ignora `views/v15/styles/tokens.css` (se ignoraba por parecerse a la
+  hoja de `views/basic/`); el arranque dentro de `pnpm boot`; `pnpm check`.
 - **Ojo:** Anomalías es la última pantalla que vive en `views/basic/`: este paquete espera su vista 1.5
   (E1b.29). Las demás pantallas de la 1.5 que llegan después (Stock, Clientes…) nacen en `views/v15/`.
 

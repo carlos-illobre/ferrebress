@@ -4,25 +4,25 @@
 import type { Unit } from '../contracts/catalog.ts';
 import { centsText, formatPesos, priceText } from './money.ts';
 
-// Un precio de venta, con los decimales del paso: «$ 45.500», o «$ 45.500,00» sin redondeo.
+// Un precio de venta, con los decimales del paso: «$ 45.500», o «$ 45.500,00» sin redondeo. Lo que no es
+// múltiplo de esos decimales se redondea, la mitad para arriba, como las tablas de totales (E132).
 export const formatPrice = (cents: bigint, stepCents: number): string =>
   priceText(cents, stepCents);
 
-// Un costo o un importe de comprobante de compra: siempre centavos, y nunca se redondea de más.
+// Un costo o un importe de comprobante de compra: siempre con centavos, los millonésimos llevados
+// al centavo, la mitad para arriba (08 · R3.4, como `formatPesos` de `money.ts`).
 export const formatCost = (micros: bigint): string => formatPesos(micros);
 
-// Una deuda o un total: pesos enteros con paso de $ 1 o más; si no, los decimales del paso.
-export const formatDebt = (cents: bigint, stepCents: number): string => priceText(cents, stepCents);
+// Una deuda o un total: pesos enteros con paso de $ 1 o más; si no, los decimales del paso, redondeado
+// como un precio (E132). Hoy la regla es la del precio; tiene nombre propio porque R8.2 los trata como
+// dos clases de importe, y así cada pantalla dice cuál muestra.
+export const formatDebt = formatPrice;
 
 // El total que se cobra y la deuda con proveedores: los centavos que tengan.
 export const formatExact = (cents: bigint): string => centsText(cents);
 
 // Las tablas de totales en pantalla: pesos enteros (la mitad para arriba); la planilla lleva centavos.
-export function formatTableTotal(cents: bigint): string {
-  const absolute = cents < 0n ? -cents : cents;
-  const rounded = ((absolute + 50n) / 100n) * 100n;
-  return priceText(cents < 0n ? -rounded : rounded, 100);
-}
+export const formatTableTotal = (cents: bigint): string => priceText(cents, 100);
 
 // «1,5 kg», «3 un.»: hasta tres decimales, sin ceros de más, con la abreviatura que da `catalog`.
 export function formatQuantity(quantity: number, unit: Unit): string {

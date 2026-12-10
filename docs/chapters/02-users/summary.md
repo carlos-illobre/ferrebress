@@ -10,8 +10,8 @@ sesiones son de Zócalo (Zócalo 02). Reglas completas en [rules.md](rules.md).
 
 ## Cada regla en una línea
 
-- **Cortar:** «Cerrar todas» y «Se perdió un celular» cortan también las IA conectadas de esa persona
-  (R5.4).
+- **Cortar:** «Cerrar todas» y «Se perdió un celular» cortan también las IA conectadas de esa persona,
+  desde Usuarios y desde la propia Configuración («Cerrar todas» y «Se me perdió») (R5.4).
 - **Los permisos:** los grupos Vender, Catálogo, Depósito, Compras, Clientes, Caja y Negocio, y
   «Cargar el certificado de ARCA» en Administración; «Ver quién hizo qué» no incluye «Ver costos» (los
   tapa, 05 · R3.1); «Ver

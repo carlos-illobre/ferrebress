@@ -31,7 +31,8 @@ servidor (T107): un secreto guardado tal cual en la base viaja con cada copia.
 - **La clave es `SECRETS_KEY` del `.env`** (32 bytes en base64), distinta en cada ambiente y en cada
   ferretería; `SECRETS_KEY_OLD` deja cambiarla: lo que se abre con la vieja se vuelve a cifrar con la
   nueva al arrancar. Sin `SECRETS_KEY`, el servidor no arranca.
-- **Qué se ve de un secreto:** solo que está cargado, sus últimos 4 caracteres (la clave de la IA) o
+- **Qué se ve de un secreto:** solo que está cargado, sus últimos 4 caracteres (la clave de la IA; de
+  un secreto de menos de 12, ninguno, porque serían todo o buena parte de él) o
   su vencimiento y su CUIT (el certificado), y quién lo cargó y cuándo.
 - **Se descifra solo para usarlo,** en la memoria del proceso que llama a la IA o a ARCA, y no se
   escribe en ningún registro. El pase que devuelve ARCA al identificarse (WSAA: `token` y `sign`, 12

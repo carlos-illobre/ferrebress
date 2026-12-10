@@ -29,21 +29,26 @@ const dayAfter = (previous: BusinessDate | undefined, day: BusinessDate): Busine
 // al arrancar lo llama una vez si el día cambió con el servidor apagado; la promesa termina después,
 // así el módulo puede esperarla antes de atender. Lo que hace `fn` tiene que poder repetirse sin
 // efecto: con varias copias del servidor corre en cada una (arquitectura, «Escala»). Si falla, se
-// vuelve a probar en la vuelta siguiente.
+// vuelve a probar en la vuelta siguiente, también al arrancar: `seen` es el último día hecho, y solo
+// avanza cuando `fn` termina bien. Un fallo al arrancar se anota y no frena el arranque.
 export async function onBusinessDay(
   { clock, every }: { clock: Clock; every: Every },
   fn: (day: BusinessDay) => Promise<void>,
   { lastDay }: { lastDay?: () => Promise<BusinessDate | undefined> } = {},
 ): Promise<void> {
   const today = () => businessDateOf(clock.now());
-  let seen = today();
-  every(platformSettings.businessDayCheckMs, async () => {
+  const started = today();
+  let seen: BusinessDate | undefined = started;
+  const check = async () => {
     const day = today();
     if (day === seen) return;
     await fn(dayAfter(seen, day));
     seen = day;
-  });
+  };
+  every(platformSettings.businessDayCheckMs, check);
   if (!lastDay) return;
   const last = await lastDay();
-  if (last === undefined || last < seen) await fn(dayAfter(last, seen));
+  if (last !== undefined && last >= started) return;
+  seen = last;
+  await check().catch((error: unknown) => console.error(error));
 }

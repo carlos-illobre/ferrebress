@@ -12,4 +12,6 @@ export const platformSettings = {
   // Cada cuánto se mira si empezó otro día del negocio (ADR-033): el aviso llega, a más tardar, un
   // minuto después de la medianoche, con una cuenta en memoria y sin consultas.
   businessDayCheckMs: 60_000,
+  // Un secreto más corto no muestra sus últimos cuatro (ADR-030): serían todo o buena parte de él.
+  secretShownFromLength: 12,
 };

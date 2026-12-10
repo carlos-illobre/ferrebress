@@ -21,7 +21,8 @@ GOOGLE_CLIENT_ID=<el cliente OAuth web> ADMIN_EMAIL=<el primer Administrador> \
 ```
 
 `install.sh` crea el usuario `ferrebress` con su Docker sin privilegios, copia los scripts y el
-compose, arma el `.env` (genera la contraseña de la base sin mostrarla), arranca el servicio que
+compose, arma el `.env` (genera la contraseña de la base y la llave de los secretos, `SECRETS_KEY`, sin
+mostrarlas ni pisar las que ya están), arranca el servicio que
 escucha los avisos, instala `machine-proxy/ferrebress.caddy` en el proxy de la máquina y comprueba
 que `https://ferrebress-pruebas.duckdns.org/api/health` responda con las cabeceras de seguridad. Se
 puede volver a correr: no pisa lo que ya está configurado en el `.env`. Los datos van como

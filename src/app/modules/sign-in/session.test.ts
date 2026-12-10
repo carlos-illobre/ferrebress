@@ -104,6 +104,34 @@ describe('la sesión en la aplicación', () => {
     expect(seen).toHaveLength(1);
   });
 
+  it('ADR-052: un oyente que falla no deja a nadie sin salir, y su error va a «Algo salió mal»', async () => {
+    fakeServer({ '/api/sign-out': { body: { ok: true } } });
+    signedIn({ person: ana, sessionId, offerPasskey: false });
+    const reported: unknown[] = [];
+    const report = (event: ErrorEvent) => {
+      event.preventDefault();
+      reported.push(event.error);
+    };
+    addEventListener('error', report);
+    const broken = new Error('la pestaña no contesta');
+    const stopBroken = onSignOut(() => {
+      throw broken;
+    });
+    const seen: unknown[] = [];
+    const stop = onSignOut(() => seen.push('after'));
+    try {
+      await signOut();
+      expect(person.get()).toBeUndefined();
+      expect(readStored('session')).toBeUndefined();
+      expect(seen).toEqual(['after']);
+      expect(reported).toEqual([broken]);
+    } finally {
+      stopBroken();
+      stop();
+      removeEventListener('error', report);
+    }
+  });
+
   it('sign-in-E36: sin conexión sale al instante y deja la salida firmada, que se manda al volver', async () => {
     await createProofKey();
     fakeServer({ '/api/sign-out': 'offline' });

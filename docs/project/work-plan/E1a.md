@@ -131,8 +131,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
      `src/shared/pricing/rounding.ts` (el paso), `src/app/platform/time.ts` para las fechas.
 - **Entrega:** `formatPrice`, `formatCost`, `formatDebt`, `formatExact`, `formatTableTotal` y
   `formatQuantity`, puras, en `src/shared/money/format.ts`.
-- **Terminado cuando:** 00 · E45, E46, E88, E90; Zócalo 00 · E45, E46, y la prueba que confirma E47,
-  E48, E66 y E87 (las fechas de `platform/time.ts`, que ya existen); `pnpm check`.
+- **Terminado cuando:** 00 · E45, E46, E88, E90, E132; Zócalo 00 · E45, E46, y las fechas de
+  `platform/time.ts`: Zócalo 00 · E47, E66 y E87, cada una con lo que dice su escenario; `pnpm check`.
 - **Ojo:** un costo nunca se redondea (`formatCost` en millonésimos, siempre con centavos). La lista de
   unidades y sus abreviaturas es de `catalog` (`src/shared/contracts/units.ts`): si todavía no existe,
   `formatQuantity` recibe la abreviatura, no la inventa.
@@ -250,8 +250,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Terminado cuando:** el evento sale una vez, después de confirmar, en los dos casos; `isActive` sin
   consultas con la persona en memoria; «Salir» avisa antes de borrar; `pnpm check`. La prueba de 02 ·
   E102 la cierra `mcp`, con su oyente, después de E9.
-- **Ojo:** el evento sale con `AfterCommit`, nunca dentro de la transacción. Cortar sesiones corta también
-  las IA conectadas (02 · R5.4, E102): el evento lo escucha `mcp`, que llega después de E9.
+- **Ojo:** el evento se publica dentro de la transacción del corte (`src/server/platform/events.ts`); lo
+  que tiene que pasar después de confirmar, quien escucha lo devuelve como `AfterCommit`. Cortar sesiones
+  corta también las IA conectadas (02 · R5.4, E102): el evento lo escucha `mcp`, que llega después de E9.
 
 ### E1a.42 · El paso de ruta `reauth`
 
@@ -552,7 +553,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   computadora, las mismas teclas de hoy, ahora declaradas por cada módulo con el nombre de su acción.
 - **Terminado cuando:** Zócalo 13 · E01 a E04, E22 a E25, E27 a E29 y E47 a E49 (darle o sacarle el
   permiso a un rol de la persona, sin recargar); `keys.test.ts` reemplaza a `keymap.test.ts` (como mucho 8
-  letras con Alt por pantalla); con la puerta cerrada la capa no se baja; `pnpm check`.
+  letras con Alt por pantalla, y cada tecla de arranque ya escrita como la deja `normalizeCombo`, porque
+  `resolveKeymap` compara las teclas tal como llegan); con la puerta cerrada la capa no se baja; `pnpm check`.
 - **Ojo:** toca el `shortcuts/` de cada módulo de la aplicación (unos 10 archivos chicos): no cambia
   ninguna tecla, solo dónde está. La puerta se vuelve a mirar con la huella `p`. En la entrada no hay
   atajos.
@@ -989,7 +991,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   ferretería (Caja como pestaña fija de Vender en el celular) y lo recuerda en el dispositivo;
   `?view=basic` vuelve. Producción sigue con la vista de hoy.
 - **Terminado cuando:** `assembleApp()` no baja ninguna pantalla, solo sus `import()` (assembly.md § 7);
-  el arranque bajo 256 KB (`pnpm boot`); la elección de vista no se lee en producción; `pnpm check`.
+  el arranque bajo 256 KB (`pnpm boot`), ya con `views/v15/styles/index.css` cargada: es la medición de
+  verdad de la meta de las hojas de E1a.04, que hasta acá solo tenían un control previo en
+  `styles.test.ts`; la elección de vista no se lee en producción; `pnpm check`.
 - **Ojo:** las pestañas de lo que todavía no existe van sin dirección («Pronto»), con su `need`. Lo que
   vende la entrada (`landing.ts`) tiene la forma de `sign-in.md` § 18.2, pero `provideLanding` llega con
   `sign-in` en E1b: acá queda el archivo y se conecta allá.

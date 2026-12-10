@@ -225,8 +225,8 @@ leer fuera de 19 · R4.1, falla).
 
 - **Escucha `user.deactivated`** (de `users`): borra todas las conexiones de esa persona y lo anota
   (R2.2, R3.7, E08), en la misma transacción.
-- **Escucha `user.sessions-cut { userId, how }`** («Cerrar todas» o «Se perdió un celular», 02 · R5.4,
-  E102): borra todas las conexiones de esa persona y lo anota (`mcp.cut`, «Se cortó con las sesiones»).
+- **Escucha `user.sessions-cut { userId, how }`** («Cerrar todas» o «Se perdió un celular» desde Usuarios,
+  y «Cerrar todas» o «Se me perdió» desde la propia Configuración; 02 · R5.4, E102, E103): borra todas las conexiones de esa persona y lo anota (`mcp.cut`, «Se cortó con las sesiones»).
   Cerrar una sola sesión no la publica.
 - **Publica** solo la auditoría (§ 6); ningún módulo reacciona a `mcp`.
 
@@ -443,6 +443,7 @@ elegida (`shortcuts/ai-connections.ts`).
 | 19 · E37 | Modelo y captura de Administración → IA conectadas: con «Conectar una IA» y sin «Cambiar los ajustes», todas las conexiones sin «Cortar» ni el interruptor; sin ninguno de los dos, no está la opción |
 | 19 · E38 | `/mcp` de una persona a la que le sacaron «Conectar una IA»: rechazado y la conexión sigue en la lista; con el permiso devuelto, anda sin autorizar de nuevo |
 | 02 · E102 | «Cerrar todas» y «Se perdió un celular» cortan las IA conectadas de esa persona (`user.sessions-cut`); «Cerrar» una sola sesión, no |
+| 02 · E103 | Lo mismo desde la propia Configuración: «Cerrar todas» y «Se me perdió» |
 | Seguridad | `redirect_uri` distinto, sin PKCE o con `plain`, un código usado dos veces (rechazado **y** la conexión que creó, cortada) o vencido, un `client_id` inventado, un `Host` ajeno, una salida con un campo de más (se cae), un cuerpo de 70 KB; un `tools/call` de 60 KB con 50.000 elementos y un lote de JSON-RPC, rechazados antes del SDK; una función con `changes` fuera de la lista permitida o con un permiso que mueve plata, y el armado falla; mil `GET /mcp/authorize` desde una dirección, sin crecer la memoria; una anomalía con un teléfono y un CUIT, que no salen |
 
 ## 16. Tareas

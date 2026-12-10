@@ -50,6 +50,9 @@ reglas son los mismos que en Zócalo.
   de comprobantes con centavos. La excepción son las tablas de totales (los números del
   negocio, 14, y «Para el contador»): en pantalla van en pesos enteros, para que entren, y la
   planilla que se baja lleva los centavos. Un costo de un producto nunca se redondea en pantalla.
+  Un precio o una deuda que tiene más decimales de los que se muestran se redondea, la mitad para
+  arriba, igual que las tablas de totales: nunca se cortan los decimales («$ 45.500,70» con pesos
+  enteros se ve «$ 45.501»).
 
 - **R8.3** Las cantidades van siempre con su unidad, abreviada igual en todas partes: «3 un.»,
   «1,5 kg», «2 m», «0,5 L».
@@ -165,6 +168,10 @@ reglas son los mismos que en Zócalo.
 - **E90** **Dado** el paso de redondeo de $ 1.000 y un cliente que debe 45500, **cuando** se mira su
   deuda, **entonces** dice «$ 45.500»; **dado** el paso de $ 0,05 y una deuda de 1201,35, dice
   «$ 1.201,35»; **y dado** un total a cobrar de 1201,37 con cualquier paso, dice «$ 1.201,37».
+
+- **E132** **Dado** el paso de redondeo de $ 1.000 y un cliente que debe 45500,70 (un pago parcial con
+  centavos), **cuando** se mira su deuda, **entonces** dice «$ 45.501»; **y dado** el paso de $ 0,10 y
+  un precio de 1201,45, dice «$ 1.201,5» (R8.2).
 
 ### Los colores con significado
 

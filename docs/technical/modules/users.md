@@ -169,8 +169,8 @@ una sola vez para el servidor y la aplicación.
   `sign-in` olvida a esa persona de su memoria, así `/api/start` devuelve el nombre nuevo.
 - **Cerrar todas y «Se perdió un celular»** (`from: 'lost'`) publican también
   `user.sessions-cut { userId, how: 'all-sessions' | 'lost-phone' }` en la misma transacción: `mcp` corta
-  todas las IA conectadas de esa persona (02 · R5.4, E102). «Cerrar» una sola sesión y «Quitar» desde la
-  tarjeta no lo publican.
+  todas las IA conectadas de esa persona (02 · R5.4, E102). Lo mismo lo propio desde Configuración,
+  «Cerrar todas» y «Se me perdió» (02 · R5.4, E103). «Cerrar» una sola sesión y «Quitar» no lo publican.
 - **Cerrar, Cerrar todas y Cortar** cierran con el motivo `revoked`, el que ya hace que el
   dispositivo vuelva a la entrada con «Tu sesión se cerró desde otro dispositivo» en su próximo
   pedido (Zócalo 01 · R3.5). Nada en tiempo real: se entera con su próximo pedido, sin consultas propias.
@@ -931,8 +931,8 @@ lo da) y pide `holders` **solo si la persona tiene `users.view`**; sin él, a la
   la base. Borrar no avisa, pero solo se borra a quien nunca entró, que no dejó enlaces.
 - **`user.sessions-cut`** lo publica `sign-in`, que tiene las rutas de cortar, dentro de la transacción
   del corte: «Cerrar todas» siempre, aunque no quede ninguna sesión abierta (las IA conectadas se cortan
-  igual, R5.4), y «Cortar» con `from: 'lost'`. Solo desde Usuarios: lo mío de Configuración («Cerrar
-  todas» y «Se me perdió») no lo publica, porque R5.4 nombra las acciones de Usuarios.
+  igual, R5.4), y «Cortar» con `from: 'lost'`. Desde Usuarios y desde lo mío de Configuración («Cerrar
+  todas» y «Se me perdió»): R5.4 vale para los dos lugares (E102, E103).
 - **«Salir» avisa** con `onSignOut(listener)` del módulo `sign-in` de la aplicación: cada oyente corre
   al tocar «Salir», con la sesión todavía guardada, también sin conexión.
 - **`audit-log.view` ya no incluye `price-lists.costs`** («Ver quién hizo qué» no suma «Ver costos»): cambio
@@ -978,5 +978,5 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 25.
 16. **Las pantallas de Usuarios en la 1.5** (`views/v15/users/`, la opción de Más, con los atajos de `keys.ts`, que escribe la tarea 3 de [keyboard-shortcuts.md](keyboard-shortcuts.md)), con sus pruebas de captura en claro y oscuro, en el celular y la computadora. Depende de
     14, 15 y del marco (frame.md, tarea 7).
 
-**Tarea 17, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `user.sessions-cut` al «Cerrar todas» y al «Se perdió un celular» (02 · R5.4; la prueba de 02 · E102 la cierra `mcp` en 19, con su oyente); Los identificadores de Vendedor en `roles.ts`, `isActive`, «Salir» que avisa a la aplicación, `tickets.handle` y `ai.key` (§ 25.9). `audit-log.view` sin `price-lists.costs` lo hace la tarea 2 de [audit-log.md](audit-log.md), § 14.10.
+**Tarea 17, lo que piden los demás diseños** (entrega: E1a; va después de las tareas de arriba que toca): `user.sessions-cut` al «Cerrar todas» y al «Se perdió un celular», desde Usuarios y desde la propia Configuración (02 · R5.4, E103; la prueba de 02 · E102 la cierra `mcp` en 19, con su oyente); Los identificadores de Vendedor en `roles.ts`, `isActive`, «Salir» que avisa a la aplicación, `tickets.handle` y `ai.key` (§ 25.9). `audit-log.view` sin `price-lists.costs` lo hace la tarea 2 de [audit-log.md](audit-log.md), § 14.10.
 

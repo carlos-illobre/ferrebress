@@ -4,7 +4,8 @@
 // cada letra y con qué permiso lo fija el diseño de su dueño (diseño del marco, § 5).
 export const headerLetters = {
   // Las de la cabecera misma. La hora va aparte, en X-Ferrebress-Time, pero su letra no se le da a
-  // nadie: una aplicación vieja la seguiría leyendo como la hora.
+  // nadie: a una aplicación de antes de la hora aparte, el servidor se la sigue mandando con la hora
+  // (`timeApartSince`).
   version: 'v',
   time: 't',
   environment: 'e',

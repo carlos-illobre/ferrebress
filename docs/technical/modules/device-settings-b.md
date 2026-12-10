@@ -56,8 +56,8 @@ una vez por ventana, como en Usuarios. Las formas y los errores, en
 |---|---|---|
 | `GET /api/me/devices` | Este dispositivo (su nombre, su etiqueta, si es celular y qué huella tiene: `mine`, `other` o `none`), los otros dispositivos propios (cada uno con su sesión abierta, su huella y las computadoras que hizo entrar con su código) y los nombres de los otros dispositivos de la ferretería, para avisar mientras se escribe si se repite (E54) | 2: sesiones y huellas; los nombres salen de la memoria |
 | `POST /api/me/sessions/:sessionId/close` | «Cerrar» (R7.2). La del pedido no | 2 |
-| `POST /api/me/sessions/close` | «Cerrar todas» (R7.2), salvo la del pedido | 1 |
-| `POST /api/me/devices/:deviceKey/cut` | `{ how: 'remove' \| 'lost' }`: «Quitar» la huella de otro celular o «Se me perdió» (R6.2, R8.1). La misma operación que Usuarios (Zócalo 02 · R5.6, R5.7), y en la auditoría `passkey.removed` o `phone.cut`, como allá. El dispositivo del pedido no | 3 a 4 |
+| `POST /api/me/sessions/close` | «Cerrar todas» (R7.2), salvo la del pedido; corta también las IA conectadas, con `user.sessions-cut` como Usuarios (02 · R5.4, E103) | 1 |
+| `POST /api/me/devices/:deviceKey/cut` | `{ how: 'remove' \| 'lost' }`: «Quitar» la huella de otro celular o «Se me perdió» (R6.2, R8.1). La misma operación que Usuarios (Zócalo 02 · R5.6, R5.7), y en la auditoría `passkey.removed` o `phone.cut`, como allá; «Se me perdió» publica también `user.sessions-cut` y corta las IA conectadas (02 · R5.4, E103). El dispositivo del pedido no | 3 a 4 |
 | `POST /api/me/passkey/remove` | Quitar la huella del celular del pedido (R6.2, E42): borra la huella y lo que el servidor recuerda de ella (`phoneOwners`, que apaga `offline` en `/api/start`) y no cierra ninguna sesión. El vínculo: § 12, 5 | 2 |
 | `POST /api/me/device-name` | `{ name }`: poner, cambiar o borrar (vacío) el nombre del dispositivo **de la sesión** (R9.2, R9.3). Devuelve `{ name, repeated }` | 1 |
 

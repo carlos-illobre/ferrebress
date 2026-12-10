@@ -150,7 +150,19 @@ html[data-palette="forest"][data-theme="dark"] {
   --error-soft: #3f1e22;
   --error-text: #ff8f98;
   /* Medios de pago */
-  /* Efectivo, transferencia, tarjeta y cuenta: los de Lavanda oscuro (payment-methods.css) */
+  /* Los de Lavanda oscuro: el bloque claro de Bosque los cambia, y pesa lo mismo que el oscuro de
+     payment-methods.css, así que se repiten acá, como en la maqueta (jscpd no los cuenta: repetirlos
+     es lo que hace falta) */
+  /* jscpd:ignore-start */
+  --cash: #2dbe93;
+  --cash-soft: #16362d;
+  --transfer: #5a9cf0;
+  --transfer-soft: #1a2b42;
+  --card: #b48af7;
+  --card-soft: #31274a;
+  --account: #e0954a;
+  --account-soft: #3a2a1b;
+  /* jscpd:ignore-end */
   --credit-balance: #5eddc5;
   --credit-balance-soft: #14342f;
   /* Lo apagado y lo que va sobre un color suave */

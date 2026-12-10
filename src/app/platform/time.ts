@@ -56,11 +56,20 @@ const dayOf = (at: number) => businessDateOf(new Date(at)).split('-');
 const daysBetween = (from: number, to: number) =>
   (Date.parse(businessDateOf(new Date(to))) - Date.parse(businessDateOf(new Date(from)))) / day;
 
-// La fecha corta: «12/10», o con el año si no es el de ahora.
+// La fecha corta, para las listas: «07/12», o con el año en dos cifras si no es el de ahora,
+// «28/11/25» (00 · R8.5).
 export function dateOf(at: number, now: number): string {
-  const [year, month, date] = dayOf(at);
-  return `${date}/${month}${year === dayOf(now)[0] ? '' : `/${year}`}`;
+  const [year = '', month, date] = dayOf(at);
+  return `${date}/${month}${year === dayOf(now)[0] ? '' : `/${year.slice(-2)}`}`;
 }
+
+// La fecha de un renglón de una lista: «hoy», «ayer» o la fecha corta (00 · R8.5).
+export function listDateOf(at: number, now: number): string {
+  return ['hoy', 'ayer'][daysBetween(at, now)] ?? dateOf(at, now);
+}
+
+// La fecha entera, para las fichas, las planillas y lo impreso: «09/12/2026» (00 · R8.5).
+export const fullDateOf = (at: number) => dayOf(at).reverse().join('/');
 
 const months = [
   'ene.',

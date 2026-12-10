@@ -4,6 +4,7 @@
 import type { IncomingMessage } from 'node:http';
 import { isIP } from 'node:net';
 import type { ErrorCode } from '@ferrebress/shared/contracts/errors';
+import { headerLetters } from '@ferrebress/shared/contracts/header/header-fields';
 import {
   appVersionHeaderName,
   automaticHeaderName,
@@ -13,6 +14,7 @@ import {
   formatServerTime,
   serverHeaderName,
   serverTimeHeaderName,
+  timeApartSince,
 } from '@ferrebress/shared/contracts/header/server-header';
 import { type Context, Hono, type MiddlewareHandler } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
@@ -141,17 +143,25 @@ function identify({
   };
 }
 
+// La aplicación de antes de la hora aparte (ADR-033, la transición).
+const readsTimeInHeader = (c: Context) =>
+  Number(c.req.header(appVersionHeaderName)) < timeApartSince;
+
 function stamp({ version, environment, clock, fields }: HttpOptions): MiddlewareHandler {
   return async (c, next) => {
     await next();
     const permissions = c.get('permissionsHash') as string | undefined;
     const extra = fields?.collect(c) ?? {};
     const header = { version, environment, ...(permissions && { permissions }) };
+    const sent = formatServerHeader(
+      Object.keys(extra).length > 0 ? { ...header, fields: extra } : header,
+    );
+    const time = formatServerTime(clock.now().getTime());
     c.header(
       serverHeaderName,
-      formatServerHeader(Object.keys(extra).length > 0 ? { ...header, fields: extra } : header),
+      readsTimeInHeader(c) ? `${sent}; ${headerLetters.time}=${time}` : sent,
     );
-    c.header(serverTimeHeaderName, formatServerTime(clock.now().getTime()));
+    c.header(serverTimeHeaderName, time);
     c.header('Cache-Control', 'no-store');
   };
 }

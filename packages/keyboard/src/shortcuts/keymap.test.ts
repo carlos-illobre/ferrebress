@@ -13,14 +13,14 @@ describe('resolveKeymap: los atajos de arranque con lo elegido encima', () => {
     expect(resolveKeymap(defaults, [])).toEqual(defaults);
   });
 
-  it('E41: lo que no se tocó sigue al arranque nuevo, y lo elegido se mantiene', () => {
+  it('Zócalo 13 · E41: lo que no se tocó sigue al arranque nuevo, y lo elegido se mantiene', () => {
     const next = { ...defaults, 'sales.search': 'Alt+M' };
     expect(resolveKeymap(next, [])['sales.search']).toBe('Alt+M');
     const chosen = [{ command: 'sales.search', combo: 'Alt+K' }];
     expect(resolveKeymap(next, chosen)['sales.search']).toBe('Alt+K');
   });
 
-  it('E42: si la de arranque nueva choca con una elegida, gana la elegida y la otra queda «Sin tecla»', () => {
+  it('Zócalo 13 · E42: si la de arranque nueva choca con una elegida, gana la elegida y la otra queda «Sin tecla»', () => {
     const next = { ...defaults, 'sales.search': 'Alt+N' };
     const map = resolveKeymap(next, [{ command: 'sales.note', combo: 'Alt+N' }]);
     expect(map['sales.note']).toBe('Alt+N');
@@ -63,12 +63,14 @@ describe('resolveKeymap: los atajos de arranque con lo elegido encima', () => {
       command: `screen${i % 50}.cmd${i}`,
       combo: `Ctrl+${i}`,
     }));
-    // El mejor de varios intentos: un pico de la máquina ocupada no es lo que se mide.
-    const times = Array.from({ length: 30 }, () => {
+    // En caliente, como la ve cada pedido después del primero (la primera llamada es más lenta), y
+    // con la mediana: un pico de la máquina ocupada no cuenta, pero la mitad de las corridas sí.
+    resolveKeymap(big, choices);
+    const times = Array.from({ length: 31 }, () => {
       const start = performance.now();
       resolveKeymap(big, choices);
       return performance.now() - start;
-    });
-    expect(Math.min(...times)).toBeLessThan(2);
+    }).sort((a, b) => a - b);
+    expect(times[15]).toBeLessThan(2);
   });
 });

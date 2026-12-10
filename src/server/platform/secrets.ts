@@ -4,6 +4,7 @@
 // Así una copia de la base no sirve sin el .env, y pasar a un servicio de claves cambia solo este
 // archivo.
 import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from 'node:crypto';
+import { platformSettings } from './settings.ts';
 
 // Las llaves del .env, en base64: la de ahora y, mientras se cambia, la anterior.
 export type SecretKeys = { SECRETS_KEY: string; SECRETS_KEY_OLD?: string | undefined };
@@ -89,5 +90,6 @@ export function createSecrets({ SECRETS_KEY, SECRETS_KEY_OLD }: SecretKeys) {
 
 export type Secrets = ReturnType<typeof createSecrets>;
 
-// Lo único que se muestra de un secreto cargado: sus últimos cuatro caracteres.
-export const last4 = (text: string): string => text.slice(-4);
+// Lo único que se muestra de un secreto cargado: sus últimos cuatro caracteres; de uno corto, nada.
+export const last4 = (text: string): string =>
+  text.length < platformSettings.secretShownFromLength ? '' : text.slice(-4);

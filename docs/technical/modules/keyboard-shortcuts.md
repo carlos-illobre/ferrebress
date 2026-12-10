@@ -80,7 +80,7 @@ Las dos rutas actúan siempre sobre la persona de la sesión: no reciben un iden
 - **Lo que controla el servidor** (`rules.ts`, puro): la forma (`schema.ts`); cada `command` con la forma
   de un identificador (`^[a-z0-9-]+(\.[a-zA-Z0-9-]+)+$`); cada `combo` normalizado por `combo.ts` del
   paquete y **fuera de las reservadas** (las del navegador, las de editar y las de moverse, R3.4, R5.2,
-  R5.5, la misma lista que usa la aplicación, en `packages/keyboard/src/shortcuts/reserved.ts`; `reservedKind(combo)` dice si es del navegador o de moverse, y `normalizeCombo` da la forma única de la combinación); sin
+  R5.5, con las que Chrome se guarda aunque R5.5 no las nombre: Ctrl + Mayús + W, Ctrl + Mayús + Tab, Ctrl + RePág, Ctrl + AvPág y Ctrl + Mayús + Q; la misma lista que usa la aplicación, en `packages/keyboard/src/shortcuts/reserved.ts`; `reservedKind(combo)` dice si es del navegador o de moverse, y `normalizeCombo` da la forma única de la combinación; `resolveKeymap` compara las teclas tal como llegan, así que lo elegido llega normalizado del servidor y cada tecla de arranque de un `keys.ts` se escribe ya normalizada, lo que controla una prueba de E1a.17); sin
   `command` repetido; como mucho 500. Lo que no cumple, 400 con el renglón.
 - **No se controla en el servidor** que dos acciones de una pantalla no compartan tecla: es comodidad
   de la persona, y la regla depende del mapa de la versión (§ 7.5). Si llegara, la aplicación lo trata
@@ -233,7 +233,8 @@ con el permiso, en la computadora, haya o no «Configuración completa» (R5.1).
 **Valen las metas de [la revisión de performance](../performance-review.md), «Las metas de cada pantalla», tabla «El marco, el arranque y los atajos»:** donde este diseño dice otra cosa, vale esa. Los documentos y las planillas se arman en el proceso de los documentos (`platform/workers/`), y lo largo de fondo corre en tandas de 20 ms (`platform/yielding.ts`).
 
 - `GET /api/me/shortcuts` en menos de 20 ms (p95) con 500 filas; `PUT`, en menos de 50 ms.
-- `resolveKeymap` con 1.000 acciones en menos de 2 ms; buscar en la lista, menos de 5 ms por tecla.
+- `resolveKeymap` con 1.000 acciones en menos de 2 ms, en caliente y con la mediana (la primera llamada
+  de un proceso es más lenta, unos 8 ms); buscar en la lista, menos de 5 ms por tecla.
 - La capa de atajos y la pantalla se bajan aparte: con la puerta cerrada no se bajan (no suman al
   arranque).
 - Las metas finales las fija la revisión de performance (3b).

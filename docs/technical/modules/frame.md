@@ -35,7 +35,7 @@ de la 1.5 y se dibuja en `views/v15/frame/` ([ADR-026](../adr/ADR-026-view-v15.m
 | Zócalo 00 · R3 | Zócalo 00 · E18, E19, E62, E67, E78, E79 | § 7.6 (`help/`, `stat-pill/`) |
 | Zócalo 00 · R4.1 a R4.6 | Zócalo 00 · E20 a E26, E68, E80 | § 7.5 |
 | Zócalo 00 · R5, R7, R9, R10 | Zócalo 00 · E27 a E31, E40 a E44, E49 a E52, E54, E56, E76 | Ya construidos; § 7.7 dice qué cambia con la 1.5 |
-| 00 · R8; Zócalo 00 · R8 | 00 · E45, E46, E88, E90; Zócalo 00 · E45 a E48, E66, E87 | § 7.8 |
+| 00 · R8; Zócalo 00 · R8 | 00 · E45, E46, E88, E90, E132; Zócalo 00 · E45 a E48, E66, E87 | § 7.8 |
 | 00 · R9.4; Zócalo 00 · R9.4 | 00 · E121 a E124; Zócalo 00 · E54 | § 7.9 |
 | 00 · R11.10; Zócalo 00 · R11 | 00 · E75, E85; Zócalo 00 · E69 a E75, E77, E83 a E86 | § 7.10 (el sol y la luna y el contraste del kit); la paleta, en device-settings.md |
 | 00 · R12; Zócalo 00 · R12.2, R12.7 | 00 · E91, E92 | § 7.1 |
@@ -93,8 +93,11 @@ header-fields.ts` las de la ferretería), y el arranque del servidor falla si do
 (una prueba lo controla). Las genéricas son `headerLetters`, por lo que cuentan (`headerLetters.anomalies`
 es `a`); `joinLetters(generic, ferreteria)` junta las dos listas y falla con una repetida, y
 `createHeaderFields().contribute` falla con una letra de la cabecera misma (`v`, `t`, `e`, `p`) o una ya
-sumada. La `t` no la usa nadie aunque la hora vaya en `X-Ferrebress-Time`: una aplicación vieja la leería
-como la hora. Los campos se escriben ordenados por su letra, así la cabecera es igual mientras no cambia
+sumada. La `t` no se le da a ningún módulo aunque la hora vaya en `X-Ferrebress-Time`: es la de la hora para
+el lector viejo. Una aplicación abierta desde antes de la hora aparte (manda en `X-App-Version` una
+versión menor que `timeApartSince`) recibe además `t=` con la hora en `X-Ferrebress`, porque su lector la
+pedía y sin ella descartaba toda la cabecera; las demás no, y su cabecera queda igual mientras no
+cambia nada (ADR-033, la transición). Los campos se escriben ordenados por su letra, así la cabecera es igual mientras no cambia
 nada, sumen los módulos en el orden que sea:
 
 | Letra | Número | Dueño | `need` | Dónde se ve | Suma a la parte |
@@ -223,7 +226,9 @@ R1.14) y la medida de la tira (sale del ancho de cada dispositivo, 03 · R6.2).
 - **Está siempre para quien entró** (00 · E131): no depende de los permisos (arquitectura, «Cuándo se
   ve el ojo»).
 - **Qué tapa lo marca el modelo de cada pantalla:** cada importe llega como `{ cents, sensitive }`
-  (`src/shared/contracts/amount.ts`), y lo dibuja `ui/amount/`, que lee `eye.hidden` y pone «$ ••••»
+  (`src/shared/contracts/amount.ts`; `cents` es `bigint`, como toda la plata y como lo reciben los
+  formatos de § 7.8; un costo, que se guarda en millonésimos, llega llevado al centavo con `centsOf`,
+  que redondea igual que `formatCost`), y lo dibuja `ui/amount/`, que lee `eye.hidden` y pone «$ ••••»
   en la misma letra, sin mover nada. La lista de lo sensible es la de 00 · R1.13 (los costos, los
   márgenes, la ganancia, la caja y sus cierres, las ventas del día, la deuda con proveedores, las
   cuentas corrientes y «Cómo va el negocio»); los precios de venta y el total de la venta en curso, con
@@ -293,13 +298,19 @@ redondeo; las funciones que ya existen se conservan), puras y con su prueba:
 |---|---|---|
 | `formatPrice(cents, step)` | Un precio de venta | Los del paso de redondeo (06 · R3.6): «$ 45.500», o «$ 45.500,00» sin redondeo (E45) |
 | `formatCost(micros)` | Un costo, un importe de comprobante de compra, la cuenta de «Así se calcula» | Siempre centavos (E88); un costo nunca se redondea |
-| `formatDebt(cents, step)` | Las deudas y los totales | Pesos enteros con paso de $ 1 o más; si no, los del paso (E90) |
+| `formatDebt(cents, step)` | Las deudas y los totales | Pesos enteros con paso de $ 1 o más; si no, los del paso (E90). Hoy es la misma regla que `formatPrice` (la llama), con nombre propio porque R8.2 son dos clases de importe |
 | `formatExact(cents)` | El total que se cobra y la deuda con proveedores | Los centavos que tenga (E88, E90) |
 | `formatTableTotal(cents)` | Las tablas de totales (14, «Para el contador») en pantalla | Pesos enteros; la planilla lleva centavos |
 | `formatQuantity(qty, unit)` | Una cantidad con su unidad | «3 un.», «1,5 kg», «2 m», «0,5 L» (E46); la lista de unidades y sus abreviaturas es de `catalog` |
 
-Las fechas y la hora son de `platform/time.ts` (diseño de 04, § 4): «hoy», «ayer», dd/mm, dd/mm/aa y
-dd/mm/aaaa en fichas, planillas e impresos, en la zona del negocio (Zócalo 00 · E47, E66, E87).
+**Lo que sobra de decimales se redondea, nunca se corta** (00 · R8.2, E132): un precio o una deuda que
+tiene más decimales de los que se muestran va la mitad para arriba (lejos del cero si es negativo),
+igual que `formatTableTotal` y que `centsOf`: $ 45.500,70 con pesos enteros se ve «$ 45.501». Lo hace
+`priceText` de `money.ts`, que usan las tres.
+
+Las fechas y la hora son de `platform/time.ts` (diseño de 04, § 4), en la zona del negocio: en las
+listas, `listDateOf` («hoy», «ayer», dd/mm y dd/mm/aa de otro año, con `dateOf`); en fichas, planillas e
+impresos, `fullDateOf` (dd/mm/aaaa) (Zócalo 00 · E47, E66, E87).
 
 ### 7.9. Lo privado en la captura (00 · R9.4; Zócalo 00 · R9.4)
 
@@ -318,8 +329,8 @@ dd/mm/aaaa en fichas, planillas e impresos, en la zona del negocio (Zócalo 00 �
 ### 7.10. El sol y la luna, y el contraste del kit
 
 - **El sol y la luna** (Zócalo 00 · R11.2, E71): en el menú (también minimizado), en la cabecera del
-  celular y en un rincón de la entrada. Llama a `platform/appearance/theme.ts`, que todavía no existe: lo escribe la
-  tarea 15, genérico y sin negocio, con el fundido y en el acto sin animaciones (R11.5, E70, E74). Su nombre dice a qué modo lleva.
+  celular y en un rincón de la entrada. Llama a `platform/appearance/theme.ts` (tarea 15), genérico y sin negocio, con el
+  fundido y en el acto sin animaciones (R11.5, E70, E74). Su nombre dice a qué modo lleva.
 - **El contraste** (00 · R11.10, E75, E85; Zócalo 00 · R11.10, R11.11): una prueba de captura del kit
   arma una página con los cuatro medios de pago (`ui/payment-method/`), las señales (bien, aviso,
   mal), la acción principal y textos sobre cada fondo, y la mide en las cuatro paletas y los dos modos:
@@ -440,7 +451,7 @@ En orden; cada una empieza por sus pruebas, que nombran los escenarios de § 1.
 3. **Los números** (`counts.ts` desde el registro, `toPart`). Pruebas: 00 · E01c, E59. Depende de 2.
 4. **El ojo** (`eye.ts`, lo guardado, `ui/amount/`). Pruebas: Zócalo 00 · E99 a E101, E103, E104;
    00 · E131. Depende de 1.
-5. **Los formatos** (`format.ts`). Pruebas: 00 · E45, E46, E88, E90; Zócalo 00 · E45, E46. Sin
+5. **Los formatos** (`format.ts`). Pruebas: 00 · E45, E46, E88, E90, E132; Zócalo 00 · E45, E46. Sin
    dependencias.
 6. **Los lugares con nombre** (`slots.ts`, `Slot.tsx`, `names.ts`, el control). Depende de 2.
 7. **La vista del marco 1.5** (`views/v15/frame/`: `Side`, `BottomBar`, `Header`, `TabStrip`, `More`,
@@ -484,7 +495,8 @@ constitución, «Trabajo en paralelo»; la 14 y la 15 no dependen de nada):
       en su tabla (como `price_lists.daily.done_on`, ADR-065) y lo da en `lastDay`; al arrancar, si ese día
       es anterior al de hoy o no hay, llama a `fn` una vez y la promesa termina después, así el módulo la
       puede esperar antes de atender. Sin `lastDay` no corre al arrancar. Si `fn` falla, se vuelve a probar
-      en la vuelta siguiente.
+      en la vuelta siguiente, también si falla al arrancar: el fallo se anota, la promesa termina igual
+      (el servidor arranca) y la vuelta siguiente lo vuelve a llamar con el mismo día.
     - Los secretos se arman con `createSecrets(platform.config)`, que da `seal`, `open`, `derive` y
       `reseal`; `last4` va suelta. `reseal(sellado, dueño)` es lo que el módulo dueño corre al arrancar
       por cada secreto: devuelve el sellado con la llave nueva si se abrió con `SECRETS_KEY_OLD`, o
