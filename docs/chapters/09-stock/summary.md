@@ -5,7 +5,7 @@ sin estar inventariado. Reglas completas en [rules.md](rules.md).
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Lo que ve cada rol:** el capítulo entero, cualquiera que use Stock, con sus permisos; quien no tiene «Conteos» corrige el stock a mano y no ve los sectores; quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse (R11; 02 · R9.2).
+**Lo que ve cada rol:** el capítulo entero, cualquiera que use Stock, con sus permisos; quien no tiene «Conteos» no cuenta y corrige el stock a mano, y ve los sectores igual (R11.2); quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse (R11; 02 · R9.2).
 
 ## Lo decidido hasta ahora
 

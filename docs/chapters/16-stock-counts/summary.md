@@ -4,8 +4,8 @@ Los sectores del local y contar lo que hay en cada uno. Reglas completas en [rul
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Lo que ve cada rol:** el capítulo entero, con los sectores, quien tiene el permiso «Conteos»
-(R10; 02 · R9.2). Quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse.
+**Lo que ve cada rol:** contar, quien tiene el permiso «Conteos» (R10; 02 · R9.2). Los sectores
+existen siempre y los ve cualquiera; quien recibe mercadería se los asigna (R3.3). Quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse.
 
 ## Lo decidido hasta ahora
 
