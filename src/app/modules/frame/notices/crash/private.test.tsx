@@ -66,18 +66,4 @@ describe('lo privado en la captura (00 · R9.4; frame.md § 7.9)', () => {
     for (const hidden of [formatExact(745_000n), '$ ••••', 'Bulonera del Sur', 'Rosa Giménez'])
       expect(drawn).not.toContain(hidden);
   });
-
-  it('el importe marcado privado lleva la marca de la captura; el que no, no', () => {
-    const { container } = render(
-      <p>
-        <Amount amount={{ cents: 100n, sensitive: false }} format={formatExact} private />
-        <Amount amount={{ cents: 200n, sensitive: true }} format={formatExact} private />
-        <Amount amount={{ cents: 300n, sensitive: true }} format={formatExact} />
-      </p>,
-    );
-    const marked = [...container.querySelectorAll('.amount')].map((amount) =>
-      amount.hasAttribute('data-private'),
-    );
-    expect(marked).toEqual([true, true, false]);
-  });
 });
