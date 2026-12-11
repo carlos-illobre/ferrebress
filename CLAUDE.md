@@ -63,6 +63,12 @@ secundario.**
   (`git push origin HEAD:main`).
 - **Internet:** los sitios externos se consultan directamente, sin pedir permiso.
 
+## La guía del proceso
+
+[docs/project/development-process.md](docs/project/development-process.md) junta el proceso que mejor
+funcionó (etapas, roles, agentes, skills, olas y los errores que costaron tiempo) para el agente de
+otro proyecto. **Se completa al final de cada etapa o cuando Carlos corrige el proceso.**
+
 ## Qué no decide el agente
 
 El alcance, las fechas y las prioridades. Un requerimiento nuevo, o uno que cambia, se le
