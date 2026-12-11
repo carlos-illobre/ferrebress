@@ -1,7 +1,10 @@
 # 19 · Conectar una IA: pantallas
 
-Las pantallas de este capítulo son las de Zócalo 11
-([pantallas de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/11-mcp/screens.md)), con lo que pone Ferrebress
-([reglas](rules.md)). Sus maquetas siguen en Ferrebress hasta que se muden a Zócalo (plan, etapa
-2c). **Maqueta:** hecha en la 1.5 y aprobada: [`ai-authorize`](../../design/mockups/v15/desktop/ai-authorize/index.html) y [`ai-connections`](../../design/mockups/v15/desktop/ai-connections/index.html), con sus versiones del celular en `v15/phone/`; «Mis IA conectadas» vive en `device-settings`, y «Lo que pide la IA» llega con las funciones que cambian algo: su maqueta se dibuja cuando le
-toque a esa etapa, antes de programarla.
+Las maquetas de las pantallas 1, 2 y 4 están hechas en la versión 1.5 y aprobadas: [`ai-authorize`](../../design/mockups/v15/desktop/ai-authorize/index.html) y [`ai-connections`](../../design/mockups/v15/desktop/ai-connections/index.html), con sus versiones del celular en `v15/phone/`; «Mis IA conectadas» vive en `device-settings`. La 3, «Lo que pide la IA», llega con las funciones que cambian algo: su maqueta se dibuja cuando le toque a esa etapa, antes de programarla.
+
+| # | Pantalla | Qué se tiene que poder hacer | Maqueta |
+|---|---|---|---|
+| 1 | Autorizar una IA (la página a la que lleva la IA) | Entrar con Google en ese momento (R11.3); ver arriba y bien grande el dominio al que vuelve la IA, y qué IA pide conectarse y los tres avisos, cada uno en un renglón corto con su «?» que muestra el texto completo: que actúa con los permisos de la persona, que lo que lea sale hacia esa IA y que su costo es de la persona (R3.2); elegir «Solo leer» (R2.3); «Autorizar» o «No autorizar». Sin «Conectar una IA», qué permiso falta, sin poder autorizar. Con un dominio que no está en la lista, no se llega a esta pantalla: dice que no está permitido y a quién pedírselo (R3.2); con 5 IA conectadas, que corte una antes (R3.3) | Hecha en la 1.5 (`ai-authorize`) |
+| 2 | Mis IA conectadas, en Configuración → Lo tuyo (celular y computadora) | Ver cada conexión propia, con la IA, desde cuándo, si es «Solo leer», el último uso y cuándo vence; «Cortar»; ver la dirección para conectar una IA nueva (R3.5) | Hecha en la 1.5 (en Configuración, `device-settings`) |
+| 3 | Lo que pide la IA (celular y computadora), cuando lleguen las funciones que cambian algo; se llega por el número del marco (R6.3) | Ver cada pedido de la IA con lo que cambia exactamente, antes y después (R6.3); «Confirmar» (en el celular, con la huella) o «Rechazar» (R6.4); ver los vencidos y los que no se hicieron porque el dato cambió | Por hacer (cuando lleguen las funciones que cambian algo) |
+| 4 | Más → Administración → IA conectadas (celular y computadora) | Con «Conectar una IA» o «Cambiar los ajustes», ver las conexiones de todas las personas y de quién es cada una; con «Cambiar los ajustes», cortar cualquiera (R3.6), el interruptor «Conectar una IA» (R5.1) y la lista de dominios permitidos (R3.2) | Hecha en la 1.5 (`ai-connections`) |
