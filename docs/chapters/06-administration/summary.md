@@ -1,22 +1,33 @@
 # 06 · Administración: resumen
 
-Lo que Ferrebress pone en Administración de Zócalo (Zócalo 06), y la IA: sus ajustes para
-todos, sus tipos de anomalía, sus pantallas y los usos de la IA. Reglas completas en
-[rules.md](rules.md).
+Lo que un Administrador fija para todos y cumplen todos los dispositivos, en Más → Administración, en
+dos etapas: a. ajustes para todos; b. anomalías. También la IA, los archivos de las listas y el acceso
+a Lectores. Reglas completas en [rules.md](rules.md).
 
 **Estado:** aprobado y programado; los ajustes de las listas (R8) y los tipos de anomalía, con el
 capítulo 08.
 
-**Lo que ve cada rol:** la versión simplificada de Zócalo, quien entra a Administración; lo demás,
+**Lo que ve cada rol:** la versión simplificada, quien entra a Administración; lo demás,
 quien tiene además «Administración completa» (R23; 02 · R9.2). La pantalla IA y todo lo que usa IA, quien
 tiene «IA» (R13.20).
 
 ## Cada regla en una línea
 
-- **Los grupos:** precios (con las fotos de los productos), listas, vender, factura, depósito,
-  compras, clientes, y caja y negocio: ocho; con los cuatro de Zócalo, 12 grupos (R1.3). El CUIT y el certificado
-  de ARCA, solo del Superadministrador (R1.4). Archivos de listas y Lectores, con acceso directo
-  (R1.10). Piden confirmación el redondeo y la cotización del dólar (R2.1).
+- **La pantalla:** en el celular y en la computadora; la ve cualquiera con sesión, y la cambia solo
+  quien tiene «Cambiar los ajustes», que tiene el rol Administrador, salvo la clave de la IA, el CUIT y
+  el certificado de ARCA, solo del Superadministrador; sin el permiso, dice qué roles lo tienen;
+  12 grupos: precios (con las fotos de los productos), listas, vender, factura, depósito, compras,
+  clientes, y caja y negocio, y después el negocio, el acceso, sin conexión, y mejoras y errores y
+  procesos; a la vista, cada ajuste con su rango corto, y la línea que explica qué cambia, en su ayuda
+  «?»; sin conexión, gris; en la computadora, con «Atajos de teclado», Alt + G lleva a los grupos,
+  cada grupo con su letra sola, sin Alt, ↑ ↓ para sus ajustes y ← → para sus opciones; en el celular,
+  una página por grupo; los ajustes, Anomalías, IA, Archivos de listas y Lectores tienen un acceso
+  directo de una a otra (R1).
+- **Guardar:** al cambiarlo, con «Deshacer» 5 segundos y sin confirmación, salvo el redondeo y la
+  cotización del dólar; un número fuera de su rango no se guarda y se dice el rango; si dos cambian lo
+  mismo a la vez, el segundo ve el valor nuevo y decide de nuevo; los dispositivos lo reciben con su
+  próximo pedido, sin aviso en vivo; cada cambio, con el valor anterior y el nuevo, a Quién hizo qué
+  (R2).
 - **El redondeo:** siempre para arriba al múltiplo del paso (un 1 o un 5 seguido de ceros, de
   $ 0,05 a $ 10.000; «sin redondeo» es un centavo; $ 1.000 de arranque); los precios se muestran con
   los decimales del paso, y los costos y su cuenta, con centavos; el precio a mano no se redondea; cambiarlo recalcula en ese
@@ -32,9 +43,21 @@ tiene «IA» (R13.20).
   para las fotos nuevas. En qué tamaño se guarda la foto lo fija el sistema (R12).
 - **Los archivos de las listas:** en Más → Administración → Archivos de listas, cuánto ocupan y
   cada uno, el más nuevo adelante; quien tiene «Cambiar los ajustes» borra uno a mano (R10).
-- **Las anomalías:** los tipos de la ferretería (R9.8); «Ventas que llegaron después del cierre»
-  junta también cobros y movimientos; lo que las resuelve, como «Hay N» o unir dos clientes
-  (R9.10).
+- **La zona horaria:** se fija al instalar; acá solo se ve, con la hora actual del negocio (R5).
+- **Los tiempos de la sesión:** sin uso, 15, 30, 60 (de arranque) o 120 minutos; tope, 4, 8 (de
+  arranque), 12 o 24 horas; valen en el momento para todas las sesiones y para todos los roles (R6).
+- **Los días del vínculo:** de 1 a 365, 30 de arranque; valen en el momento para todos los vínculos
+  (R7).
+- **Las anomalías:** lo que el sistema encontró y alguien tiene que mirar, en Más → Administración →
+  Anomalías, con el permiso «Revisar las anomalías»; abiertas, revisadas (con una nota opcional, en
+  una hoja corta con «Listo», Alt + M en la computadora con «Atajos de teclado») o cerradas solas;
+  cuántas hay abiertas se ve en el menú, en Más y en Administración (no es una opción de Más); cada
+  capítulo suma las suyas (R9.8); «Ventas que llegaron después del cierre» junta también cobros y
+  movimientos; «Hecho sin conexión» no se marca revisada: cada cosa se acepta o se rechaza, nunca por
+  quien la hizo, y no se deshace; una «hora no confirmada» posible es solo una marca, y la imposible
+  sí es anomalía, «Hora imposible»; lo que las resuelve, como «Hay N» o unir dos clientes (R9).
+- **La entrada:** las horas para entrar sin conexión (24 de arranque), los intentos por minuto con
+  Google y con la huella (10 y 20) y los fallidos por hora (20) (R11).
 - **La IA:** Más → Administración → IA, con «IA»: un interruptor general, con lo gastado frente al
   tope, y uno por uso, con lo gastado en el mes y su modelo, todos prendidos de arranque; con el
   general apagado quedan todos apagados sin perder cómo estaba cada uno; apagado, cada uso sigue por
@@ -72,12 +95,21 @@ tiene «IA» (R13.20).
   90 días para «no rota», cada uno con su rango, y las categorías de gastos, una sola lista para la caja y
   Negocio (de arranque, Sueldos, Alquiler, Servicios, Impuestos, Flete, Mantenimiento, Limpieza, Librería, Comida y Otros), que con gastos se dan de baja y no se borran
   (R20).
+- **Sin conexión:** las horas para trabajar y vender son las de entrar; copia vieja a los 3 días;
+  luz roja a las 4 horas sin mandar (R21).
+- **Mejoras y errores, y procesos:** 3 fotos por aviso, 90 días para borrar capturas, 50 procesos y
+  60 pasos por dibujo (R22).
+- **Afuera:** cambiar la zona horaria desde la aplicación, un tiempo por rol y «Volver a los valores
+  de arranque».
 
 ## Lo que ve cada rol
 
 - Sin permisos extra, el redondeo, los márgenes rápidos, los datos del negocio y el monto para pedir el DNI,
   las categorías de gastos, el fondo para el cambio y Lectores; con «Administración completa», los demás ajustes y Archivos de listas; la
-  cotización, con «Productos en dólares» (R23). Lo que no ve quien no tiene el permiso vale igual,
+  cotización, con «Productos en dólares»; la pantalla IA, con «IA» (R13.20); las anomalías, con
+  «Revisar las anomalías», sin filtros ni las revisadas salvo con «Administración completa»; la hora
+  de actualizar (3 de arranque) y los ajustes de conectar una IA, con «Administración completa» (R23).
+  Lo que no ve quien no tiene el permiso vale igual,
   para todos.
 
 ## Lo que falta decidir
