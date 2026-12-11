@@ -1,8 +1,7 @@
-// Las opciones de Más (Zócalo 00 · R1.2; frame.md § 7.1). Las pone cada módulo genérico con su
-// `moreOption` cuando su pantalla pasa a la 1.5 (Administración en E1a.32, Usuarios y Roles en E1a.39,
-// Configuración en E1b): hasta entonces van acá, sin dirección («Pronto»), con el permiso y el texto de
-// hoy (`modules/frame/menu.ts`). El marco las ordena. Quién hizo qué ya está en la 1.5 y se baja al
-// abrirla (audit-log.md § 10).
+// Las opciones de Más (Zócalo 00 · R1.2; frame.md § 7.1), con el permiso y el texto de hoy
+// (`modules/frame/menu.ts`). Una pestaña sin pantalla en la 1.5 va sin dirección («Pronto»: Usuarios y
+// Roles hasta E1a.39, Configuración hasta E1b); la que ya la tiene lleva su dirección y su `import()`, y
+// se baja al abrirla: Quién hizo qué (audit-log.md § 10) y Administración (E1a.32). El marco las ordena.
 import type { MenuTab, MoreOption } from '../modules/frame/registry/registry.ts';
 import { soon } from './menu.ts';
 
@@ -22,6 +21,19 @@ const option = (
   ...extra,
   tabs,
 });
+
+const administration: MenuTab = {
+  id: 'administration',
+  name: { short: 'Administración', long: 'Administración' },
+  path: '/administration',
+  need: 'session',
+  screens: ['administration', 'anomalies'],
+  // Las anomalías abiertas: lo único que suma a Más (Zócalo 00 · R1.9, E59).
+  count: { field: 'a' },
+  offline: 'needs-internet',
+  lazy: () =>
+    import('../views/v15/administration/Administration.tsx').then((loaded) => loaded.Administration),
+};
 
 const auditLog: MenuTab = {
   id: 'auditLog',
@@ -54,12 +66,7 @@ export const more: MoreOption[] = [
     }),
   ]),
   option('administration', 'Administración', 'sliders-horizontal', 'Ajustes para todos', [
-    soon('administration', 'Administración', {
-      need: 'session',
-      screens: ['administration', 'anomalies'],
-      // Las anomalías abiertas: lo único que suma a Más (Zócalo 00 · R1.9, E59).
-      count: { field: 'a' },
-    }),
+    administration,
   ]),
   option(
     'manual',

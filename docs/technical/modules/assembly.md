@@ -126,10 +126,10 @@ de crear al otro.
   lugares). `provideLanding` todavía no existe: `landing.ts` tiene los textos de la maqueta (la promesa, las
   tres funcionalidades y las tres características, cada una con su «?») y E1b.02 le suma la foto y la
   muestra y lo conecta.
-- **Más va en `more.ts`** mientras los módulos genéricos no exportan su `moreOption`: cada uno lo trae
-  cuando su pantalla pasa a la 1.5 (Administración en E1a.32, Usuarios en E1a.39, Configuración en E1b) y
-  se borra su renglón. Las pestañas que todavía no tienen pantalla en la 1.5 van sin dirección, con su
-  `need` y su `lazy` que falla si alguien la llama; la única con pantalla es Quién hizo qué.
+- **Más va en `more.ts`,** con todas sus pestañas. Las que todavía no tienen pantalla en la 1.5 van sin
+  dirección, con su `need` y su `lazy` que falla si alguien la llama (Usuarios y Roles hasta E1a.39,
+  Configuración hasta E1b); al pasar a la 1.5, la pestaña recibe su `path` y su `import()` de la vista.
+  Hoy tienen pantalla Quién hizo qué y Administración (`/administration`).
 - **La vista que se monta** (`view.ts`, ADR-026): `chooseView(location.search)` guarda `?view=v15` en el
   dispositivo y `?view=basic` lo borra; `viewFor(conSesión)` da la 1.5 solo con sesión, con la elección y
   con el ambiente que guardó el último arranque distinto de producción (sin ninguno guardado, como

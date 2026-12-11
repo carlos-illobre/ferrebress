@@ -13,6 +13,13 @@ vi.mock('../views/v15/audit-log/AuditLog.tsx', () => {
   return { AuditLog: () => null };
 });
 
+// La de Administración, igual.
+const adminLoaded = vi.hoisted(() => vi.fn());
+vi.mock('../views/v15/administration/Administration.tsx', () => {
+  adminLoaded();
+  return { Administration: () => null };
+});
+
 const card = () => null;
 
 describe('el armado de la aplicación (assembly.md § 3.3 y § 4)', () => {
@@ -71,5 +78,16 @@ describe('el armado de la aplicación (assembly.md § 3.3 y § 4)', () => {
       .find((one) => one.id === 'auditLog');
     await auditLog?.lazy();
     expect(loaded).toHaveBeenCalledOnce();
+  });
+
+  it('E1a.32: Administración de la 1.5 se abre desde Más, en /administration, y se baja recién al abrirla', async () => {
+    assembleApp();
+    const tab = registeredMenu()
+      .more.flatMap((one) => one.tabs)
+      .find((one) => one.id === 'administration');
+    expect(tab?.path).toBe('/administration');
+    expect(adminLoaded).not.toHaveBeenCalled();
+    expect(typeof (await tab?.lazy())).toBe('function');
+    expect(adminLoaded).toHaveBeenCalledOnce();
   });
 });
