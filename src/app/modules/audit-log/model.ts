@@ -16,7 +16,7 @@ export {
   summaryDay,
   timeOf,
 } from './logic.ts';
-export type { RowLines } from './row-lines.ts';
+export type { RowLines, SaidPiece } from './row-lines.ts';
 export {
   stripPick,
   tapeDragging,

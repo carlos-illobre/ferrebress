@@ -4,18 +4,36 @@
 // los días de la lista con cuántas acciones tiene cada uno; y la paginación.
 import { entryOf, type Piece } from '@ferrebress/shared/audit-log/index';
 import type { AuditPage, AuditView } from '@ferrebress/shared/contracts/audit-log';
+import { type Hidden, isHidden } from '@ferrebress/shared/visibility/hide';
+import { type HiddenValue, hiddenLabel } from './hidden-label.ts';
 import { businessDay, byDay, dayTitle, shortDateOf, timeOf } from './logic.ts';
 import { texts } from './texts.ts';
 
+// Un trozo del texto; el tapado, con el permiso con que se ve.
+export type SaidPiece = Exclude<Piece, Hidden> | HiddenValue;
+
+// El valor de un camino («changes.cost.after»).
+const valueAt = (event: AuditView, path: string): unknown =>
+  path.split('.').reduce<unknown>((value, key) => (value as Record<string, unknown>)?.[key], event);
+
+// Lo tapado de la acción dice con qué permiso se ve: el del primer campo tapado de su `shownWith`.
+function hiddenOf(event: AuditView): HiddenValue {
+  const { shownWith } = entryOf(event.type);
+  const path = Object.keys(shownWith ?? {}).find((one) => isHidden(valueAt(event, one)));
+  return { hidden: hiddenLabel(shownWith, event, path as string) };
+}
+
 // El texto en trozos; `afterName`: va después de quién lo hizo, así que empieza en minúscula («Ana le
 // sacó…»).
-export function saidOf(event: AuditView, afterName = false): Piece[] {
+export function saidOf(event: AuditView, afterName = false): SaidPiece[] {
   return entryOf(event.type)
     .says(event)
     .map((piece, index) =>
-      afterName && index === 0 && 'text' in piece
-        ? { text: piece.text.charAt(0).toLowerCase() + piece.text.slice(1) }
-        : piece,
+      isHidden(piece)
+        ? hiddenOf(event)
+        : afterName && index === 0 && 'text' in piece
+          ? { text: piece.text.charAt(0).toLowerCase() + piece.text.slice(1) }
+          : piece,
     );
 }
 

@@ -3,12 +3,13 @@
 // muestra para quien no ve la pantalla. Corre con las dos vistas (proyecto app-v15).
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
 import { hidden } from '@ferrebress/shared/visibility/hide';
-import { fireEvent, screen } from '@testing-library/preact';
+import { fireEvent, screen, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   detail,
   events,
   first,
+  one,
   openAuditLog,
   page,
   rows,
@@ -47,8 +48,22 @@ describe('Quién hizo qué: un importe tapado', () => {
     openAuditLog({ [first]: { body: page({ events: [marginHidden, ...events] }) } });
     await screen.findByText('25 acciones');
     fireEvent.click(rows()[0] as HTMLElement);
-    const shown = await screen.findAllByRole('img', { name: /se ve con «Ver costos»/ });
-    expect(shown.map((one) => one.textContent)).toEqual(['$ •••', '$ •••']);
+    await screen.findAllByRole('img', { name: /se ve con «Ver costos»/ });
+    // En el detalle: el texto de la acción y, en lo que cambió, el antes y el después.
+    const shown = within(one('detail') as HTMLElement).getAllByRole('img', {
+      name: /se ve con «Ver costos»/,
+    });
+    expect(shown.map((mark) => mark.textContent)).toEqual(['$ •••', '$ •••', '$ •••']);
+  });
+
+  it('05 · R3.1, R3.2; diseño de 05, § 14.5: en la lista, el «$ •••» también dice con qué permiso se ve', async () => {
+    openAuditLog({ [first]: { body: page({ events: [marginHidden, ...events] }) } });
+    await screen.findByText('25 acciones');
+    const [row] = rows() as [HTMLElement];
+    const shown = within(row).getAllByRole('img', { name: /tapado/i });
+    expect(shown.map((one) => one.getAttribute('aria-label'))).toEqual([
+      'Importe tapado: se ve con «Ver costos»',
+    ]);
   });
 
   it('si el servidor no manda el resumen, la lista se ve igual, sin los números del día', async () => {

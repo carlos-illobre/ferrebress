@@ -2,9 +2,8 @@
 // su texto en trozos, con los nombres de las personas (R4.7) y «$ •••» en lugar de un importe tapado
 // (R3.1). Todo como texto: un nombre con algo que parece código de página se ve tal cual (E38). Los
 // datos de personas llevan privateProps: «Algo salió mal» no se los lleva.
-import type { Piece } from '@ferrebress/shared/audit-log/index';
 import type { ActorView, AuditView, TargetView } from '@ferrebress/shared/contracts/audit-log';
-import { personLabel, texts } from '../../../modules/audit-log/model.ts';
+import { personLabel, type SaidPiece, texts } from '../../../modules/audit-log/model.ts';
 import { privateProps } from '../../../platform/view/private.ts';
 import { Icon, type IconName } from '../ui/icon/Icon.tsx';
 
@@ -48,7 +47,7 @@ export function Actor({ actor, via }: { actor: ActorView; via?: string | undefin
 
 // Los trozos del texto (row-lines.ts); `note`: lo que se agrega al final, como la marca de la hora
 // del celular en la lista (E09).
-export function Said({ said, note }: { said: Piece[]; note?: string | undefined }) {
+export function Said({ said, note }: { said: SaidPiece[]; note?: string | undefined }) {
   return (
     <span class="audit-said">
       {said.map((piece, index) =>
@@ -57,7 +56,7 @@ export function Said({ said, note }: { said: Piece[]; note?: string | undefined 
         ) : 'thing' in piece ? (
           <b key={index}>{piece.thing}</b>
         ) : 'hidden' in piece ? (
-          <b key={index} role="img" aria-label={texts.hiddenLabel}>
+          <b key={index} role="img" aria-label={piece.hidden}>
             {texts.hidden}
           </b>
         ) : (
