@@ -21,7 +21,7 @@ function Button({ item, on, onPress }: { item: Item; on: boolean; onPress: () =>
       onClick={onPress}
     >
       <span class="pip">
-        <Icon name={item.icon} size="large" />
+        <Icon name={item.icon} size="l" />
         <Marks mark={item.mark} />
       </span>
       {item.name}

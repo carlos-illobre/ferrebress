@@ -27,7 +27,7 @@ export function Confirm({ model }: { model: AdministrationGroups }) {
             {failed ? t.later : t.cancel}
           </Button>
           <Button
-            primary
+            look="primary"
             doing={t.confirm(lines.prices)}
             onPress={model.confirmStep}
             shortcut={{ screen, command: failed ? 'retry' : 'confirm' }}

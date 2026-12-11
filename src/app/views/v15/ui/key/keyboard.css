@@ -1,0 +1,30 @@
+/* Lo que muestra el teclado y la maqueta prende de otra forma (ADR-034, «Lo que una regla pide y la
+   maqueta no dibuja»). La maqueta muestra las letras con una clase en <body> (show-keys, show-menu-keys)
+   y marca con .is-marked; acá la capa de los atajos pone show-keys en la capa de arriba (la pantalla o
+   lo que se abrió encima, 21 · R3.3) y la navegación marca con .marked (21 · R2.4). Las reglas son las de
+   v15.css «La tecla», «La letra con Alt no cambia el ancho» y «La marca del teclado», con esos nombres. */
+.show-keys .key[data-scope="screen"],
+[data-letters]:has(.marked) .key[data-scope="menu"] {
+  display: inline-flex;
+  animation: key-in var(--time-micro) var(--ease);
+}
+.show-keys .screen .btn > .key[data-scope="screen"] {
+  position: absolute;
+  top: -9px;
+  right: -7px;
+  z-index: 2;
+  box-shadow: var(--shadow-1);
+}
+html[data-motion="off"] .key {
+  animation: none;
+}
+.marked {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--pine);
+  outline-offset: -2px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--pine) 14%, transparent);
+}
+tr.marked td {
+  background: var(--pine-soft);
+}

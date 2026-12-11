@@ -16,7 +16,7 @@ export const layers: Record<KitLayer, () => ComponentChildren> = {
       line="Juan Pérez"
       onClose={none}
       foot={
-        <Button doing="Cobrando" onPress={none} primary>
+        <Button doing="Cobrando" onPress={none} look="primary">
           Cobrar
         </Button>
       }
@@ -30,7 +30,7 @@ export const layers: Record<KitLayer, () => ComponentChildren> = {
       line="No se deshace"
       size="small"
       foot={
-        <Button doing="Borrando" onPress={none} look="strong-danger">
+        <Button doing="Borrando" onPress={none} look="danger-strong">
           Borrar
         </Button>
       }

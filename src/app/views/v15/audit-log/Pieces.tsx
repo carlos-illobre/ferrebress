@@ -5,15 +5,19 @@
 import type { ActorView, AuditView, TargetView } from '@ferrebress/shared/contracts/audit-log';
 import { personLabel, type SaidPiece, texts } from '../../../modules/audit-log/model.ts';
 import { privateProps } from '../../../platform/view/private.ts';
+import { TypeIco } from '../ui/figure/TypeIco.tsx';
 import { Hidden } from '../ui/hidden/Hidden.tsx';
 import { Icon, type IconName } from '../ui/icon/Icon.tsx';
 import './pieces.css';
 
 export function TypeIcon({ event, icon, large }: { event: AuditView; icon: string; large?: true }) {
   return (
-    <span class={`type-ico ${event.tone}${large ? ' lg' : ''}`} aria-hidden="true">
-      <Icon name={icon as IconName} {...(!large && { size: 'small' as const })} />
-    </span>
+    <TypeIco
+      icon={icon as IconName}
+      iconSize={large ? 'm' : 's'}
+      large={large}
+      tone={event.tone === 'plain' ? undefined : event.tone}
+    />
   );
 }
 
@@ -44,7 +48,7 @@ export function Author({ actor, via }: { actor: ActorView; via?: string | undefi
       <Person person={actor} />
       {via && (
         <span class="pill pine via-ai">
-          <Icon name="sparkles" size="small" />
+          <Icon name="sparkles" size="s" />
           {via}
         </span>
       )}

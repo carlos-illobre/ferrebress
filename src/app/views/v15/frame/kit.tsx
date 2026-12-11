@@ -12,6 +12,19 @@ import { stubMedia } from '../../../testing/media.ts';
 import { genericMore, hardwareStoreParts } from '../../../testing/menu-registry/menus.ts';
 import { Frame, type FrameProps } from './Frame/Frame.tsx';
 
+// Lo que se lee de una opción: su texto sin lo que el lector de pantalla saltea (la letra del menú, los
+// íconos), como la nombra quien la usa.
+export const shownText = (element: Node): string =>
+  [...element.childNodes]
+    .map((child) =>
+      child instanceof Element
+        ? child.getAttribute('aria-hidden') === 'true'
+          ? ''
+          : shownText(child)
+        : (child.textContent ?? ''),
+    )
+    .join('');
+
 export type OpenFrame = {
   who: Person;
   phone?: boolean;
@@ -66,11 +79,7 @@ export const frameKit = {
   menu: () => screen.getByRole('navigation', { name: 'Menú' }),
   // Lo que dice cada botón del menú (o de la barra de abajo) que tiene texto: las partes con su marca, Más
   // y la persona.
-  partNames: () =>
-    within(frameKit.menu())
-      .getAllByRole('button')
-      .map((one) => one.textContent)
-      .filter(Boolean),
+  partNames: () => within(frameKit.menu()).getAllByRole('button').map(shownText).filter(Boolean),
   part: (name: string) => button(new RegExp(`^${name}`), frameKit.menu()),
   tapPart: (name: string) => fireEvent.click(frameKit.part(name)),
   isGrey: (name: string) => frameKit.part(name).getAttribute('aria-disabled') === 'true',
@@ -89,10 +98,7 @@ export const frameKit = {
   noPermissionWho: () => {
     const who = screen.queryByText(/^Te lo da/)?.closest('details');
     if (!who) return undefined;
-    const said = (role: string) =>
-      within(who)
-        .getAllByRole(role)
-        .map((one) => one.textContent);
+    const said = (role: string) => within(who).getAllByRole(role).map(shownText);
     const values = said('definition');
     return {
       summary: (who.firstElementChild as HTMLElement).textContent,
@@ -104,7 +110,7 @@ export const frameKit = {
   moreOptions: () =>
     within(screen.getByRole('menu', { name: 'Más' }))
       .getAllByRole('menuitem')
-      .map((one) => one.textContent),
+      .map(shownText),
   chooseInMore: (name: string) =>
     fireEvent.click(
       within(screen.getByRole('menu', { name: 'Más' })).getByRole('menuitem', {
@@ -116,18 +122,18 @@ export const frameKit = {
   personOptions: () =>
     within(screen.getByRole('menu', { name: 'Tu sesión' }))
       .getAllByRole('menuitem')
-      .map((one) => one.textContent),
+      .map(shownText),
   personOption: (name: string) =>
     within(screen.getByRole('menu', { name: 'Tu sesión' })).getByRole('menuitem', {
       name: new RegExp(`^${name}`),
     }),
-  tabs: () => screen.queryAllByRole('tab').map((one) => one.textContent),
+  tabs: () => screen.queryAllByRole('tab').map(shownText),
   tapTab: (name: string | RegExp) => fireEvent.click(screen.getByRole('tab', { name })),
   selectedTab: () => screen.getByRole('tab', { selected: true }).textContent,
   tabsInMore: () =>
     within(screen.getByRole('menu', { name: 'Más' }))
       .getAllByRole('menuitem')
-      .map((one) => one.textContent),
+      .map(shownText),
   toast: () => screen.queryByRole('status', { name: '' })?.textContent ?? '',
   // El ambiente de pruebas: el cartel, que se lee, y la cinta de obra alrededor (00 · R10.1).
   testSign: () => screen.queryByRole('note')?.textContent ?? '',

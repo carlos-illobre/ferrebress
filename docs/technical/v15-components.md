@@ -227,6 +227,32 @@ a § 5.
 - **El ojo:** la maqueta tapa los importes cambiando el texto por «$ ••••» (`FB.eye`). La aplicación ya lo
   resuelve con `Amount` (§ 6); su hoja (`amount.css`) es de las que piden las reglas y la maqueta no dibuja.
 
+#### Lo que precisó el código de la base
+
+- **`Icon`:** `size` es `s`, `m`, `l` o `xl`; `m` (o nada) es `icon`. La clase va sola, como la deja `icons.js`:
+  `svg.icon-s`, no `svg.icon.icon-s`.
+- **`Button`:** `look` es `primary`, `dark`, `soft`, `plain`, `danger` o `danger-strong` (`btn-danger strong`); sin
+  `look`, el `btn` de siempre. Sin texto es `btn-icon` y `label` es su nombre. La letra con Alt llega como
+  `shortcut` (la pantalla y el comando) y la pone la capa de los atajos (`ShortcutKey`), no como una letra
+  fija. El ícono es `icon-s` en la computadora, `icon` si es solo el ícono o en el celular, `icon-s` en uno
+  `sm`; `iconSize` lo cambia donde la maqueta pide otro. Con espera dibuja la ruedita adentro a los 300 ms; lo
+  que se está haciendo, pasado el segundo, lo sigue mostrando el marco (la espera de `frame/Notices`), no un
+  `span.progress-note` al lado del botón como `FB.busy`. El `<a class="btn">` lo suma la pantalla que lo dibuja
+  (`faulty`).
+- **`Key` y `Hint`:** llevan `aria-hidden`: no son parte del nombre de lo que marcan, que es su texto (ADR-019,
+  contrato 5). `Key` tiene tres alcances: `screen`, `menu` y `groups` (la lista de grupos de Administración,
+  que muestra la hoja de esa pantalla). La maqueta prende las letras con una clase en `<body>` y marca con
+  `.is-marked`; la aplicación pone `show-keys` en la capa de arriba y marca con `.marked`: esas reglas, con los
+  valores de la maqueta, van en `ui/key/keyboard.css`. Configuración → Atajos de teclado no usa `Key`: dibuja
+  su `.kcap`, como la maqueta.
+- **`Pill`:** suma `className` (`unsent`, `in-review`); `Pills` con `inline` es el `span.pills` de un renglón.
+- **`TypeIco`:** su hoja, `block.css`, está copiada en `views/v15/mockup/common/` (sin `mock-shot`); la carga la
+  página de muestra, y cada pantalla que la usa, en el paquete que la rehace.
+- **`Money`:** recibe lo mismo que `Amount` (`amount`, `format`) más `big` y `private`: si es sensible lo dice
+  el importe del modelo. Lo tapa con `amount.css`, con `span.num.amount` y el «$» chico también en «$ ••••».
+- **Decorativos:** `Avatar`, `Tile`, `TypeIco`, `Dot`, `Meter`, `Skeleton` y `Spinner` llevan `aria-hidden`: lo
+  que significan lo dice el texto de al lado.
+
 ### 4.2 La ayuda y el desplegable
 
 #### `HelpQ`
@@ -759,11 +785,9 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 
 | Hoy | Qué dibuja hoy | Contra la maqueta | Qué pasa |
 |---|---|---|---|
-| `ui/icon/Icon` | `svg.icon.icon-small|large|huge` | `icon-s`, `icon-l`, `icon-xl` | **Se ajusta** (el tamaño) |
-| `ui/button/Button` | `btn btn-secondary|outline|soft|plain|danger|strong-danger`, `btn-small|large`, `span` del texto, `btn-spinner`, `KeyHint` | `btn`, `btn-dark`, `sm`, `lg`, el texto suelto, `spinner`, `span.key` | **Se ajusta**: se queda con `useWaiting` y la tecla |
-| `ui/key/Key` | `kbd.key[.key-changed|.key-waiting]` | `span.key` (Configuración → Atajos dibuja la pastilla de otra forma) | **Se ajusta** |
-| `ui/key-hint/KeyHint` | `kbd.key-hint` | `span.key[data-scope]` | **Se reemplaza** por `Key` dentro de `Button` |
-| `ui/mark/MenuKey` | `key menu-key` | `span.key[data-scope=menu]` | **Se reemplaza** por `Key` |
+| `ui/icon/Icon` | `svg.icon`, `svg.icon-s|l|xl` | igual | **Hecho** (C1) |
+| `ui/button/Button` | `btn`, `btn-dark`, `sm`, `lg`, el texto suelto, `spinner`, `span.key`, `span.hint` | igual | **Hecho** (C1): se quedó con `useWaiting` y la tecla |
+| `ui/key/Key`, `Hint`, `ShortcutKey` | `span.key[data-scope]`, `span.hint` | igual (Configuración → Atajos dibuja su `.kcap`) | **Hecho** (C1) |
 | `ui/help/Help` | `span.help > button.help-q` + `span.help-pop` | `button.help-q` + `div.popover > div.help-pop > div.help-title + div.help-body` (c) o `Sheet` (p) | **Se ajusta** (la capa va en `LayerRoot`) |
 | `ui/help/Said` | la forma corta con su «?» | — | **Se queda** (no dibuja clases propias) |
 | `ui/disclosure/Disclosure` | `details.disclosure[.in-card]` | igual | **Se queda** (suma `className`) |
@@ -784,8 +808,7 @@ el comportamiento; el HTML pasa a ser el de la maqueta, y su hoja propia se borr
 | `ui/split/Split` | `div.split > div.split-list + aside.split-card` | `div.split > div.list-col + aside.detail-pane` o `aside.card.detail` (I4) | **Se ajusta** |
 | `ui/amount/Amount`, `ui/hidden/Hidden` | `span.amount` con `amount-value` y `amount-mask` | la maqueta cambia el texto | **Se quedan**: es lo que la regla pide (R1.13) y la maqueta resuelve con JS |
 | `ui/payment-method/PaymentMethod` | `div.pay-method > button.pay-pick > pay-dot, pay-name, pay-amount` | los medios de `charge.css` | **Se reemplaza** por la pieza de la familia Cobrar |
-| `ui/offline-pill/OfflinePill` | `span.offline-pill.pill-unsent` | `span.pill.outline.unsent`, `span.pill.urgent.in-review` | **Se reemplaza** por `Pill` |
-| `ui/progress-wait/ProgressWait` | `div.progress-wait > progress` | `span.progress-note > span.spinner` (la maqueta no dibuja la barra de avance) | **Se ajusta**; la barra con avance va en hoja propia (R7.3) |
+| `ui/progress-wait/ProgressWait` | sin medida, `ProgressNote`; con medida, `div.progress-wait > progress` | `span.progress-note > span.spinner` (la maqueta no dibuja la barra de avance) | **Hecho** (C1); la barra con avance y «Listo» van en su hoja (R7.3) |
 | `ui/palette-pick/PalettePick` | `palette-pick`, `pal-*` | igual | **Se queda** |
 | `ui/row-action/RowAction` | un `Button` | — | **Se queda** |
 | `frame/Frame` | `main`, `ph-app`, `ph-scroll`, `offline-banner` | `div.app > nav.sidebar + div.main`; `div.ph-device > div.ph-app …` | **Se ajusta** |

@@ -21,6 +21,7 @@ describe('findHtmlInTests', () => {
       'src/app/modules/a/a.test.tsx': "document.querySelector('.x');",
       'src/app/modules/a/b.test.tsx': "screen.getByRole('button');",
       'src/app/views/basic/ui/x/x.test.tsx': "el.classList.contains('on');",
+      'src/app/views/v15/ui/base.test.tsx': "container.querySelector('.thumb');",
       'src/app/views/basic/a/kit.tsx': "document.querySelector('.x');",
     });
     expect(findHtmlInTests(root, [])).toEqual([

@@ -70,3 +70,19 @@ body {
   margin: 0;
   border: 0;
 }
+/* Las variantes de una muestra, en filas que bajan de renglón, como `.row` en la vitrina de la maqueta; la
+   barra de un renglón, del ancho que le da su pantalla. */
+.kit-showcase-rows {
+  display: grid;
+  gap: 14px;
+}
+.kit-showcase-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.kit-showcase-meter {
+  display: grid;
+  width: 160px;
+}

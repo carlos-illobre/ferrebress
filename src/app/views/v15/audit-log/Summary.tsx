@@ -58,7 +58,7 @@ function Strip({ strip, today }: { strip: StripMark[]; today: string }) {
         <b>{log.period}</b>
         <span class="t-detail">{texts.stripTitle}</span>
         <span class="strip-cta">
-          <Icon name="play" size="small" />
+          <Icon name="play" size="s" />
           {texts.seeDay}
         </span>
       </span>

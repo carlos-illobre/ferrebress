@@ -13,7 +13,7 @@ import { administrator } from '../../../testing/person.ts';
 import { Dots } from '../ui/dots/Dots.tsx';
 import { FlipCard } from '../ui/dots/FlipCard.tsx';
 import { Sheet } from '../ui/sheet/Sheet.tsx';
-import { frameKit, openFrame } from './kit.tsx';
+import { frameKit, openFrame, shownText } from './kit.tsx';
 
 const who: Person = {
   userId: '0190a000-0000-7000-8000-000000000301',
@@ -142,7 +142,7 @@ export async function openKeyboardFrame(shape: Shape = {}): Promise<Done> {
 const box = () => screen.getByRole('searchbox', { name: 'Buscar' }) as HTMLInputElement;
 const marked = () => document.querySelector<HTMLElement>('.marked');
 const nameOf = (element: HTMLElement) =>
-  element.getAttribute('aria-label') ?? (element.textContent as string).trim();
+  element.getAttribute('aria-label') ?? shownText(element).trim();
 // Lo que se abre después de una tecla (una capa, la marca adentro) se dibuja en la vuelta siguiente.
 const after = () => act(() => new Promise((resolve) => setTimeout(resolve)));
 
@@ -171,11 +171,11 @@ export const keys = {
   },
   markedIsTab: () => marked()?.getAttribute('role') === 'tab',
   markedInMenu: () => Boolean(marked() && frameKit.menu().contains(marked())),
-  // Las letras que se ven: las del menú o lo abierto donde está la marca (mark.css).
+  // Las letras que se ven: las del menú o lo abierto donde está la marca (ui/key/keyboard.css).
   lettersShown: () => {
     const region = marked()?.closest('[data-letters]');
     return region
-      ? [...region.querySelectorAll('.menu-key')].map((key) => key.getAttribute('data-letter'))
+      ? [...region.querySelectorAll('.key[data-scope="menu"]')].map((key) => key.textContent)
       : [];
   },
   moveMouse: () => fireEvent.mouseMove(document),
@@ -183,10 +183,7 @@ export const keys = {
   sheetOpen: () => screen.queryByRole('dialog', { name: 'La hoja' }) !== null,
   // «Otras cosas» abierto: su nombre y sus opciones, o nada.
   dotsOpen: () => screen.queryByRole('menu')?.getAttribute('aria-label') ?? undefined,
-  dotsOptions: () =>
-    within(screen.getByRole('menu'))
-      .getAllByRole('menuitem')
-      .map((one) => one.textContent),
+  dotsOptions: () => within(screen.getByRole('menu')).getAllByRole('menuitem').map(shownText),
   cardFront: () => screen.queryByRole('heading', { name: 'Martillo' }) !== null,
   moreOpen: () => screen.queryByRole('menu', { name: 'Más' }) !== null,
 };

@@ -3,7 +3,7 @@
 // Con el teclado, las flechas las recorren y cada una se elige con su letra sola, que se ve mientras
 // hay una marcada (21 · R2.9). `onClose`: lo que hace Esc, que la navegación toca.
 import { Icon } from '../icon/Icon.tsx';
-import { MenuKey } from '../mark/MenuKey.tsx';
+import { Key } from '../key/Key.tsx';
 import type { NamedAction, NamedActionGroup } from './action.ts';
 
 export function MenuItems({
@@ -38,10 +38,10 @@ export function MenuItems({
               data-key={action.letter}
               onClick={() => onChosen(action)}
             >
-              {action.icon && <Icon name={action.icon} size="small" />}
+              {action.icon && <Icon name={action.icon} size="s" />}
               <span class="grow">{action.label}</span>
-              {action.on && <Icon name="check" size="small" />}
-              <MenuKey letter={action.letter} />
+              {action.on && <Icon name="check" size="s" />}
+              <Key letter={action.letter} scope="menu" />
             </button>
           ))}
         </fieldset>

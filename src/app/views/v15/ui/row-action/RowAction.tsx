@@ -2,6 +2,6 @@
 // destaca solo la del primer renglón; las de los demás se ven como cualquier otra acción.
 import { Button, type ButtonProps } from '../button/Button.tsx';
 
-export function RowAction({ index, ...button }: Omit<ButtonProps, 'primary'> & { index: number }) {
-  return <Button {...button} primary={index === 0} />;
+export function RowAction({ index, ...button }: Omit<ButtonProps, 'look'> & { index: number }) {
+  return <Button {...button} {...(index === 0 && { look: 'primary' as const })} />;
 }

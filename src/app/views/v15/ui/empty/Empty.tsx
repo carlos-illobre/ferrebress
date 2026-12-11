@@ -21,7 +21,7 @@ export function Empty({ title, icon, why, ok, action, line }: EmptyProps) {
   return (
     <section class="empty" aria-label={title}>
       <span class="empty-badge" aria-hidden="true">
-        <Icon name={icon} size="huge" />
+        <Icon name={icon} size="xl" />
       </span>
       <h2 class="empty-title">
         {title}

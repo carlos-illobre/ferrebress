@@ -53,7 +53,7 @@ export function Business({ model, row: name }: { model: AdministrationGroups; ro
   return (
     <div class="panel">
       <div class="panel-title">
-        <Icon name="store" size="small" />
+        <Icon name="store" size="s" />
         {name.name}
         {business.missing && <span class="missing">{words.missing}</span>}
         <Help label={name.name} text={name.help} ok={groupTexts.ok} />
@@ -86,7 +86,7 @@ export function Business({ model, row: name }: { model: AdministrationGroups; ro
               <Icon name="image" />
             </span>
             {editable && (
-              <span class="btn btn-small">
+              <span class="btn sm">
                 {business.hasLogo ? words.changeLogo : words.chooseLogo}
                 <input
                   type="file"

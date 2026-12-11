@@ -87,7 +87,7 @@ export const forgetSamples = () => {
 
 // Las partes de Administración que las pruebas miran (ADR-019).
 const parts = {
-  letters: '.group-nav kbd',
+  letters: '.group-nav .key',
   marked: '.marked',
   focused: ':focus',
   // Lo que haría cada opción, plegado (Previews.tsx): el desplegable, sus semanas y la tira del día.

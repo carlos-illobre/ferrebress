@@ -5,7 +5,7 @@
 import type { ComponentChildren } from 'preact';
 import type { Connection } from '../../../../modules/frame/model.ts';
 import { Icon } from '../../ui/icon/Icon.tsx';
-import { MenuKey } from '../../ui/mark/MenuKey.tsx';
+import { Key } from '../../ui/key/Key.tsx';
 import './connection-card.css';
 
 export function Dot({ connection }: { connection: Connection }) {
@@ -30,8 +30,8 @@ export function Light({ connection, letter }: { connection: Connection; letter?:
     >
       <Dot connection={connection} />
       <span class="light-txt">{connection.words.short}</span>
-      <Icon name={connection.open ? 'chevron-down' : 'chevron-up'} size="small" />
-      <MenuKey letter={letter} />
+      <Icon name={connection.open ? 'chevron-down' : 'chevron-up'} size="s" />
+      <Key letter={letter} scope="menu" />
     </button>
   );
 }

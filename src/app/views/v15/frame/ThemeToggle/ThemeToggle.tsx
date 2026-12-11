@@ -3,7 +3,7 @@
 // y la luna giran al cambiar, solo con transform y opacidad; los dibujos son los de la maqueta. En el
 // menú de la computadora lleva su letra sola para el teclado (`letter`, 21 · R2.7).
 import { useThemeToggle } from '../../../../modules/frame/model.ts';
-import { MenuKey } from '../../ui/mark/MenuKey.tsx';
+import { Key } from '../../ui/key/Key.tsx';
 import './theme-toggle.css';
 
 const draw = {
@@ -56,7 +56,7 @@ export function ThemeToggle({ letter }: { letter?: string }) {
     >
       <Glyph name="sun" />
       <Glyph name="moon" />
-      <MenuKey letter={letter} />
+      <Key letter={letter} scope="menu" />
     </button>
   );
 }

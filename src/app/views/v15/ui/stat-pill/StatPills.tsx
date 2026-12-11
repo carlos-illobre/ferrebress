@@ -31,7 +31,7 @@ export function StatPills({ label, filters, selected, onPick }: StatPillsProps) 
           aria-pressed={filter.id === selected}
           onClick={() => onPick(filter.id)}
         >
-          {filter.icon && <Icon name={filter.icon} size="small" />}
+          {filter.icon && <Icon name={filter.icon} size="s" />}
           {filter.label}
           <b class="n">{filter.count}</b>
         </button>

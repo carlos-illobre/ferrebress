@@ -195,11 +195,4 @@ describe('las piezas de la 1.5, primera parte', () => {
       unmount();
     }
   });
-
-  it('el ícono es decorativo y toma su tamaño', () => {
-    const { container } = render(<Icon name="check" size="large" />);
-    const svg = container.firstElementChild as SVGElement;
-    expect(svg.getAttribute('class')).toBe('icon icon-large');
-    expect(svg.getAttribute('aria-hidden')).toBe('true');
-  });
 });

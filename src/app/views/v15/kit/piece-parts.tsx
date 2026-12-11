@@ -9,19 +9,8 @@ import { GoRow } from '../ui/go-row/GoRow.tsx';
 import { GroupHead } from '../ui/group-head/GroupHead.tsx';
 import { Help } from '../ui/help/Help.tsx';
 import { Hero } from '../ui/hero/Hero.tsx';
-import { administrationShapes } from '../ui/icon/administration-shapes.tsx';
-import { auditLogShapes } from '../ui/icon/audit-log-shapes.tsx';
-import { catalogShapes } from '../ui/icon/catalog-shapes.tsx';
-import { deviceSettingsShapes } from '../ui/icon/device-settings-shapes.tsx';
-import { addShapes, Icon, type IconName } from '../ui/icon/Icon.tsx';
-import { linkShapes } from '../ui/icon/link-shapes.tsx';
-import { menuShapes } from '../ui/icon/menu-shapes.tsx';
-import { peopleShapes } from '../ui/icon/people-shapes.tsx';
-import { permissionShapes } from '../ui/icon/permission-shapes.tsx';
-import { priceListsShapes } from '../ui/icon/price-lists-shapes.tsx';
-import { rolesShapes } from '../ui/icon/roles-shapes.tsx';
-import { shapes } from '../ui/icon/shapes.tsx';
-import { Key } from '../ui/key/Key.tsx';
+import { Icon } from '../ui/icon/Icon.tsx';
+import { Hint } from '../ui/key/Hint.tsx';
 import { PalettePick } from '../ui/palette-pick/PalettePick.tsx';
 import { ProgressWait } from '../ui/progress-wait/ProgressWait.tsx';
 import { RowAction } from '../ui/row-action/RowAction.tsx';
@@ -29,6 +18,7 @@ import { SearchTop } from '../ui/search-top/SearchTop.tsx';
 import { SettingRow } from '../ui/setting-row/SettingRow.tsx';
 import { Split } from '../ui/split/Split.tsx';
 import { Tabs } from '../ui/tabs/Tabs.tsx';
+import { everyIcon } from './every-icon.ts';
 import { Part } from './Part.tsx';
 import { none, ok } from './sample.ts';
 
@@ -44,40 +34,23 @@ const dotsGroups = [
   { title: 'Filtros', actions: [{ id: 'mine', label: 'Solo los míos', run: none, on: true }] },
 ] as const;
 
-// Los íconos que llegan con cada pantalla, todos de entrada: la página los muestra a todos juntos.
-const later = [
-  administrationShapes,
-  auditLogShapes,
-  catalogShapes,
-  deviceSettingsShapes,
-  linkShapes,
-  peopleShapes,
-  permissionShapes,
-  priceListsShapes,
-  rolesShapes,
-];
-for (const more of later) addShapes(more);
-const icons = [
-  ...new Set([shapes, menuShapes, ...later].flatMap((drawn) => Object.keys(drawn))),
-] as IconName[];
-
 export function ButtonsPart() {
   return (
     <Part name="Botones y teclas">
       <div class="kit-row">
-        <Button doing="Guardando" onPress={none} primary icon="save">
+        <Button doing="Guardando" onPress={none} look="primary" icon="save">
           Guardar
         </Button>
         <Button doing="Copiando" onPress={none} icon="copy">
           Copiar
         </Button>
-        <Button doing="Mirando" onPress={none} look="outline">
+        <Button doing="Mirando" onPress={none} look="dark">
           Ver
         </Button>
         <Button doing="Sumando" onPress={none} look="soft" icon="plus">
           Sumar
         </Button>
-        <Button doing="Cerrando" onPress={none} look="plain" size="small" icon="x" closes>
+        <Button doing="Cerrando" onPress={none} look="plain" size="sm" icon="x" closes>
           Cancelar
         </Button>
         <Button doing="Borrando" onPress={none} disabled>
@@ -85,9 +58,8 @@ export function ButtonsPart() {
         </Button>
       </div>
       <div class="kit-row">
-        <Key>Enter</Key>
-        <Key state="changed">R</Key>
-        <Key state="waiting">…</Key>
+        <Hint>Enter</Hint>
+        <Hint>Esc</Hint>
         <RowAction index={1} doing="Abriendo" onPress={none} icon="eye">
           Abrir
         </RowAction>
@@ -204,7 +176,7 @@ export function IconsPart() {
   return (
     <Part name="Íconos">
       <div class="kit-icons">
-        {icons.map((name) => (
+        {everyIcon.map((name) => (
           <Icon key={name} name={name} />
         ))}
       </div>

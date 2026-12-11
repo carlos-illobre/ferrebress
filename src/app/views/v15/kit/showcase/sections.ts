@@ -3,6 +3,14 @@
 // en el celular: la vitrina del kit (`common/index.html`, `common/phone.html`) o la pantalla donde
 // aparece. Cada paquete de la biblioteca le pone a su sección la muestra (`sample`) y ajusta el lugar.
 import type { ComponentChildren } from 'preact';
+import { ButtonSample, IconSample, KeySample } from './samples/buttons.tsx';
+import {
+  CountSample,
+  FigureSample,
+  LoadingSample,
+  MoneySample,
+  PillSample,
+} from './samples/pieces.tsx';
 
 // Una página de la maqueta (relativa a su carpeta), la pieza que se compara (un selector de su HTML) y,
 // si hay que abrirla, lo que la abre, que es adonde se corre el marco.
@@ -43,24 +51,56 @@ const c9a = 'C9a (E1a.68)';
 const c9b = 'C9b (E1a.69)';
 
 export const sections: readonly ShowcasePiece[] = [
-  { name: 'Icon', pack: c1, desktop: kit('.icon'), phone: phoneKit('.icon') },
-  { name: 'Button', pack: c1, desktop: kit('.btn'), phone: phoneKit('.btn') },
-  { name: 'Key, Hint', pack: c1, desktop: kit('.key') },
-  { name: 'Pill, Pills', pack: c1, desktop: kit('.pill'), phone: phoneKit('.pills') },
-  { name: 'Count, Dot, Soon', pack: c1, desktop: kit('.count'), phone: phone('sale', '.count') },
+  {
+    name: 'Icon',
+    pack: c1,
+    desktop: kit('svg.icon'),
+    phone: phoneKit('svg.icon'),
+    sample: IconSample,
+  },
+  {
+    name: 'Button',
+    pack: c1,
+    desktop: kit('.btn.btn-primary'),
+    phone: phoneKit('.btn.btn-primary'),
+    sample: ButtonSample,
+  },
+  { name: 'Key, Hint', pack: c1, desktop: kit('.key'), sample: KeySample },
+  {
+    name: 'Pill, Pills',
+    pack: c1,
+    desktop: kit('.pill'),
+    phone: phoneKit('.pills'),
+    sample: PillSample,
+  },
+  {
+    name: 'Count, Dot, Soon',
+    pack: c1,
+    desktop: kit('.count'),
+    phone: phone('sale', '.count'),
+    sample: CountSample,
+  },
   {
     name: 'Thumb, Avatar, Tile, TypeIco, Meter',
     pack: c1,
     desktop: kit('.thumb'),
-    phone: phoneKit('.thumb'),
+    phone: phone('users', '.tile'),
+    sample: FigureSample,
   },
   {
     name: 'Skeleton, Spinner, ProgressNote',
     pack: c1,
     desktop: kit('.skeleton'),
     phone: phoneKit('.skeleton'),
+    sample: LoadingSample,
   },
-  { name: 'Money', pack: c1, desktop: kit('.num'), phone: phoneKit('.num') },
+  {
+    name: 'Money',
+    pack: c1,
+    desktop: desktop('sale', '.num:has(> .peso)'),
+    phone: phone('sale', '.num:has(> .peso)'),
+    sample: MoneySample,
+  },
   { name: 'HelpQ', pack: c2, desktop: kit('.help-q'), phone: phoneKit('.help-q') },
   {
     name: 'LayerRoot',

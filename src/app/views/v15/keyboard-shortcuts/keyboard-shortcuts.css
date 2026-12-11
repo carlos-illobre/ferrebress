@@ -127,31 +127,45 @@
 .ks-reset:hover {
   background: var(--pine-soft);
 }
-.ks-row .key {
+.kcap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   min-width: 44px;
+  justify-content: center;
   height: 30px;
   padding: 0 10px;
   border-radius: 9px;
-  border-color: var(--border);
   background: var(--sunken);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  font: 600 13.5px / 1 var(--font-display);
   color: var(--ink);
-  font-size: 13.5px;
   white-space: nowrap;
 }
-.ks-row .key-changed {
+.kcap.changed {
   background: var(--pine-soft);
   border-color: color-mix(in srgb, var(--pine) 35%, var(--border));
   color: var(--pine-text);
 }
-.ks-none .key {
+.kcap.none {
   background: transparent;
   border-style: dashed;
   color: var(--urgent-text);
 }
-.ks-row .key-waiting {
+.ks-row.is-wait .kcap {
   background: var(--surface);
   border-color: var(--action);
   color: var(--action-text);
+  animation: ks-blink 1.2s ease-in-out infinite;
+}
+@keyframes ks-blink {
+  50% {
+    opacity: 0.55;
+  }
+}
+html[data-motion="off"] .ks-row.is-wait .kcap {
+  animation: none;
 }
 .ks-msg {
   grid-column: 1 / -1;

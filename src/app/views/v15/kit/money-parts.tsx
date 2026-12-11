@@ -4,8 +4,8 @@
 import { formatExact } from '@ferrebress/shared/money/format';
 import { Amount } from '../ui/amount/Amount.tsx';
 import { Button } from '../ui/button/Button.tsx';
-import { OfflinePill } from '../ui/offline-pill/OfflinePill.tsx';
 import { PaymentMethod } from '../ui/payment-method/PaymentMethod.tsx';
+import { Pill } from '../ui/pill/Pill.tsx';
 import { StatPills } from '../ui/stat-pill/StatPills.tsx';
 import { Part } from './Part.tsx';
 import { none, ok } from './sample.ts';
@@ -46,13 +46,13 @@ export function ChargePart() {
         ))}
       </div>
       <div class="kit-row">
-        <Button doing="Cobrando" onPress={none} primary icon="check" size="large">
+        <Button doing="Cobrando" onPress={none} look="primary" icon="check" size="lg">
           Cobrar
         </Button>
         <Button doing="Anulando" onPress={none} look="danger">
           Anular
         </Button>
-        <Button doing="Borrando" onPress={none} look="strong-danger" icon="trash-2">
+        <Button doing="Borrando" onPress={none} look="danger-strong" icon="trash-2">
           Borrar
         </Button>
       </div>
@@ -75,8 +75,12 @@ export function SignalsPart() {
         onPick={none}
       />
       <div class="kit-row">
-        <OfflinePill state="unsent" label="Sin mandar" />
-        <OfflinePill state="inReview" label="En revisión" small />
+        <Pill tone="outline" icon="cloud-off" className="unsent">
+          Sin mandar
+        </Pill>
+        <Pill tone="urgent" size="sm" icon="hourglass" className="in-review">
+          En revisión
+        </Pill>
       </div>
     </Part>
   );

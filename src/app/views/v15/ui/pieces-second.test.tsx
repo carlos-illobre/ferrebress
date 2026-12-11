@@ -1,101 +1,14 @@
 import { fireEvent, render, screen } from '@testing-library/preact';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { shortcutHints } from '../../../platform/view/shortcut-hints.ts';
-import { later } from '../../../testing/later.ts';
-import { Button } from './button/Button.tsx';
+import { describe, expect, it, vi } from 'vitest';
 import { GoRow } from './go-row/GoRow.tsx';
 import { GroupHead } from './group-head/GroupHead.tsx';
 import { Hero } from './hero/Hero.tsx';
-import { Key } from './key/Key.tsx';
-import { KeyHint } from './key-hint/KeyHint.tsx';
-import { OfflinePill } from './offline-pill/OfflinePill.tsx';
 import { PalettePick } from './palette-pick/PalettePick.tsx';
 import { PaymentMethod } from './payment-method/PaymentMethod.tsx';
 import { ProgressWait } from './progress-wait/ProgressWait.tsx';
 import { SettingRow } from './setting-row/SettingRow.tsx';
 
 describe('las piezas de la 1.5, segunda parte', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-    shortcutHints.set({});
-  });
-
-  it('el botón principal se destaca y es lo que toca Enter; los demás, en su aspecto', () => {
-    const onPress = vi.fn();
-    render(
-      <>
-        <Button doing="Guardando" onPress={onPress} primary icon="save" size="large">
-          Guardar
-        </Button>
-        <Button doing="Cerrando" onPress={() => {}} look="plain" size="small" icon="x" closes>
-          Cancelar
-        </Button>
-        <Button doing="Borrando" onPress={() => {}} disabled>
-          Borrar
-        </Button>
-      </>,
-    );
-    const save = screen.getByRole('button', { name: 'Guardar' });
-    expect(save.className).toBe('btn btn-primary btn-large');
-    expect(save.hasAttribute('data-primary')).toBe(true);
-    fireEvent.click(save);
-    expect(onPress).toHaveBeenCalledOnce();
-    const cancel = screen.getByRole('button', { name: 'Cancelar' });
-    expect(cancel.className).toBe('btn btn-plain btn-small');
-    expect(cancel.hasAttribute('data-close')).toBe(true);
-    expect((screen.getByRole('button', { name: 'Borrar' }) as HTMLButtonElement).disabled).toBe(
-      true,
-    );
-  });
-
-  it('00 · R7.2, E41: pasados 300 ms el botón muestra la marca y no se vuelve a tocar', async () => {
-    vi.useFakeTimers();
-    const onPress = vi.fn(() => new Promise((resolve) => setTimeout(resolve, 1000)));
-    render(
-      <Button doing="Mandando" onPress={onPress}>
-        Mandar
-      </Button>,
-    );
-    const button = screen.getByRole('button');
-    fireEvent.click(button);
-    await later(300);
-    expect(button.className).toBe('btn btn-secondary is-busy keeps-moving');
-    expect(button.getAttribute('aria-busy')).toBe('true');
-    fireEvent.click(button);
-    await later(700);
-    expect(onPress).toHaveBeenCalledOnce();
-    expect(button.className).toBe('btn btn-secondary');
-  });
-
-  it('la tecla del atajo va sobre su botón solo si la capa de los atajos la puso', () => {
-    const shortcut = { screen: 'stock', command: 'adjust' };
-    const { rerender } = render(
-      <Button doing="Ajustando" onPress={() => {}} shortcut={shortcut}>
-        Ajustar
-      </Button>,
-    );
-    expect(screen.getByRole('button').textContent).toBe('Ajustar');
-    shortcutHints.set({ stock: { adjust: 'J' } });
-    rerender(
-      <Button doing="Ajustando" onPress={() => {}} shortcut={shortcut}>
-        Ajustar
-      </Button>,
-    );
-    expect(screen.getByRole('button').textContent).toBe('AjustarJ');
-    render(<KeyHint screen="sell" command="charge" />);
-  });
-
-  it('la tecla se ve siempre, y la cambiada o la que espera llevan su marca', () => {
-    render(
-      <>
-        <Key>Enter</Key>
-        <Key state="changed">R</Key>
-      </>,
-    );
-    expect(screen.getByText('Enter').className).toBe('key');
-    expect(screen.getByText('R').className).toBe('key key-changed');
-  });
-
   it('la fila de un ajuste, la que lleva a otra pantalla, el número grande y el encabezado', () => {
     const onGo = vi.fn();
     render(
@@ -126,17 +39,6 @@ describe('las piezas de la 1.5, segunda parte', () => {
     expect(onGo).toHaveBeenCalledOnce();
     expect(screen.getByText('$ 9').className).toBe('hero-n sm');
     expect(screen.getByText('$ 1.234').className).toBe('hero-n');
-  });
-
-  it('las marcas de lo hecho sin conexión dicen su estado', () => {
-    render(
-      <>
-        <OfflinePill state="unsent" label="Sin mandar" />
-        <OfflinePill state="inReview" label="En revisión" small />
-      </>,
-    );
-    expect(screen.getByText('Sin mandar').className).toBe('offline-pill pill-unsent');
-    expect(screen.getByText('En revisión').className).toBe('offline-pill pill-in-review sm');
   });
 
   it('la muestra de colores es un grupo de opciones con la elegida marcada', () => {

@@ -9,7 +9,7 @@ import {
 } from '../../../modules/audit-log/model.ts';
 import { kbPerMinute } from '../../../platform/view/meter.ts';
 import { Icon } from '../ui/icon/Icon.tsx';
-import { KeyHint } from '../ui/key-hint/KeyHint.tsx';
+import { ShortcutKey } from '../ui/key/ShortcutKey.tsx';
 
 export function NewOnes() {
   const { live, newOnes, showNew } = useAuditLogContext();
@@ -18,14 +18,14 @@ export function NewOnes() {
   return (
     <button
       type="button"
-      class="btn btn-small new-banner"
+      class="btn sm new-banner"
       title={texts.newOnesHint}
       data-mark=""
       onClick={showNew}
     >
-      <Icon name="arrow-up" size="small" />
+      <Icon name="arrow-up" size="s" />
       <span>{texts.newOnes(waiting)}</span>
-      <KeyHint screen="audit-log" command="newOnes" />
+      <ShortcutKey screen="audit-log" command="newOnes" />
     </button>
   );
 }
@@ -38,7 +38,7 @@ export function LiveSwitch() {
       <button class={`auto-toggle${live.on ? ' is-on' : ''}`} {...liveSwitchProps(live, online)}>
         <Icon name="refresh-cw" />
         <span class={`switch${live.on ? ' is-on' : ''}`} aria-hidden="true" />
-        <KeyHint screen="audit-log" command="live" />
+        <ShortcutKey screen="audit-log" command="live" />
       </button>
       <p class="kb-meter" id="audit-live-rate" title={texts.liveRate}>
         {kbPerMinute(live.rate)}

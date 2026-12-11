@@ -14,7 +14,7 @@ export function GoRow({ icon, title, line, onGo }: GoRowProps) {
         <span class="go-title">{title}</span>
         {line && <small>{line}</small>}
       </span>
-      <Icon name="chevron-right" size="small" />
+      <Icon name="chevron-right" size="s" />
     </button>
   );
 }

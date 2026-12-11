@@ -20,7 +20,7 @@ export function NoLongerAllowed({ lost }: { lost: Model }) {
           <span class="lost-count" aria-live="polite">
             {lost.leaving}
           </span>
-          <Button doing={noPermissionWords.going} primary onPress={lost.go}>
+          <Button doing={noPermissionWords.going} look="primary" onPress={lost.go}>
             {lost.goLabel}
           </Button>
         </>
@@ -47,7 +47,7 @@ export function NoLongerAllowed({ lost }: { lost: Model }) {
           </dd>
         </dl>
         <p class="lost-kept">
-          <Icon name="check" size="small" />
+          <Icon name="check" size="s" />
           {noPermissionWords.kept}
         </p>
       </div>

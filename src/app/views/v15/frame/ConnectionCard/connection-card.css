@@ -109,9 +109,3 @@
     animation: none;
   }
 }
-/* Su letra sola en el menú (maqueta, v15.css «.conn-light .key»; 21 · R2.7). */
-.conn-light .menu-key {
-  position: absolute;
-  top: -6px;
-  right: -4px;
-}

@@ -8,7 +8,7 @@ import type { FrameModel, ShownPart } from '../../../../modules/frame/model.ts';
 import { texts } from '../../../../modules/frame/model.ts';
 import { useOutside } from '../../../../platform/view/page.ts';
 import { Icon } from '../../ui/icon/Icon.tsx';
-import { MenuKey } from '../../ui/mark/MenuKey.tsx';
+import { Key } from '../../ui/key/Key.tsx';
 import { Sheet } from '../../ui/sheet/Sheet.tsx';
 import { Avatar, PersonActions, Roles } from '../PersonMenu/PersonMenu.tsx';
 import { Marks } from '../Side/Marks.tsx';
@@ -35,8 +35,8 @@ function Option({
       <Icon name={option.icon} />
       <span class="grow">{option.name.short}</span>
       <Marks mark={option.mark} />
-      {phone && !option.closed && <Icon name="chevron-right" size="small" />}
-      {!phone && <MenuKey letter={frame.letters.options[option.id]} />}
+      {phone && !option.closed && <Icon name="chevron-right" size="s" />}
+      {!phone && <Key letter={frame.letters.options[option.id]} scope="menu" />}
     </button>
   );
 }

@@ -57,7 +57,7 @@ function Controls({ tape }: { tape: TapeState }) {
   const step = (way: 'previous' | 'next') => (
     <button
       type="button"
-      class="btn btn-secondary btn-icon"
+      class="btn btn-icon"
       data-arrow={way}
       aria-label={way === 'next' ? texts.nextAction : texts.previousAction}
       disabled={way === 'next' ? index >= steps.length - 1 : index <= 0}
@@ -71,7 +71,7 @@ function Controls({ tape }: { tape: TapeState }) {
       {step('previous')}
       <span class="play" data-play="">
         <Button
-          primary
+          look="primary"
           icon={play.playing ? 'pause' : 'play'}
           shortcut={{ screen: 'audit-tape', command: 'play' }}
           doing={texts.play}

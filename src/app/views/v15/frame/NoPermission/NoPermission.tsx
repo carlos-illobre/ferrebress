@@ -14,7 +14,7 @@ export function NoPermission({ blocked }: { blocked: Model }) {
   return (
     <div class="card no-permission">
       <div class="door">
-        <Icon name="lock" size="huge" />
+        <Icon name="lock" size="xl" />
       </div>
       <div class="np-body">
         <h2>{blocked.title}</h2>
@@ -24,7 +24,7 @@ export function NoPermission({ blocked }: { blocked: Model }) {
         </p>
         <div class="np-acts">
           {blocked.goTo && (
-            <Button doing={noPermissionWords.going} primary onPress={blocked.goTo.go}>
+            <Button doing={noPermissionWords.going} look="primary" onPress={blocked.goTo.go}>
               {blocked.goTo.label}
             </Button>
           )}

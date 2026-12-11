@@ -41,7 +41,7 @@ function Jumps({ model }: Props) {
           {jump.count > 0 ? (
             <span class="count">{jump.count}</span>
           ) : (
-            <Icon name="chevron-right" size="small" />
+            <Icon name="chevron-right" size="s" />
           )}
         </button>
       ))}
@@ -54,7 +54,7 @@ function Intro({ model }: Props) {
   if (!model.canChange)
     return (
       <p class="notice">
-        <Icon name="lock" size="small" />
+        <Icon name="lock" size="s" />
         {groupTexts.readOnly}
         <Help
           label={groupTexts.readOnly}
@@ -66,7 +66,7 @@ function Intro({ model }: Props) {
   const { forAll } = groupTexts;
   return (
     <p class="admin-note">
-      {isPhone() ? forAll.short : [<Icon key="icon" name="users" size="small" />, forAll.long]}
+      {isPhone() ? forAll.short : [<Icon key="icon" name="users" size="s" />, forAll.long]}
       <Help label={forAll.long} text={forAll.help} ok={groupTexts.ok} />
     </p>
   );
@@ -104,7 +104,7 @@ function GroupList({ model, shown }: Props & { shown: SettingGroup }) {
   return (
     <fieldset class="group-nav" data-letters="">
       <legend>
-        <Icon name="list" size="small" />
+        <Icon name="list" size="s" />
         {groupTexts.groups}
       </legend>
       {model.groups.map((group) => (
@@ -117,9 +117,9 @@ function GroupList({ model, shown }: Props & { shown: SettingGroup }) {
             checked={group.id === shown.id}
             onClick={() => model.choose(group.id)}
           />
-          <Icon name={groupIcon(group.id)} size="small" />
+          <Icon name={groupIcon(group.id)} size="s" />
           <span class="grow">{group.name}</span>
-          <Key>{group.letter}</Key>
+          <Key letter={group.letter} scope="groups" />
         </label>
       ))}
     </fieldset>
@@ -146,7 +146,7 @@ function Phone({ model }: Props) {
     return (
       <div class="settings-page">
         <button type="button" class="admin-back" onClick={model.back}>
-          <Icon name="chevron-left" size="small" />
+          <Icon name="chevron-left" size="s" />
           {groupTexts.back}
         </button>
         <Group model={model} group={page} />

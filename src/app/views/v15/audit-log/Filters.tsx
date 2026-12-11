@@ -16,7 +16,7 @@ import {
 import { privateProps } from '../../../platform/view/private.ts';
 import { Button } from '../ui/button/Button.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
-import { KeyHint } from '../ui/key-hint/KeyHint.tsx';
+import { ShortcutKey } from '../ui/key/ShortcutKey.tsx';
 import './filters.css';
 
 // Los días a mano, desde y hasta, que viajan al aplicarlos.
@@ -49,7 +49,7 @@ function Days({ done }: { done: () => void }) {
     >
       {day('from')}
       {day('until')}
-      <button type="submit" class="btn btn-secondary" disabled={wrong}>
+      <button type="submit" class="btn" disabled={wrong}>
         {texts.apply}
       </button>
     </form>
@@ -61,7 +61,7 @@ function Choices({ which }: { which: Which }) {
   return (
     <div class="f-pop card" data-layer="" role="listbox" aria-label={texts[which]}>
       <button type="button" class="f-pop-close" data-close="" onClick={log.closeFilter}>
-        <Icon name="x" size="small" />
+        <Icon name="x" size="s" />
         {texts.close}
       </button>
       <div class="f-pop-list" {...privateProps()}>
@@ -108,7 +108,7 @@ function Field({ which }: { which: Which }) {
         <span id={`f-${which}-value`} {...privateProps()}>
           {value ?? (which === 'dates' ? texts.allDates : texts.all)}
         </span>
-        <KeyHint screen="audit-log" command={which} />
+        <ShortcutKey screen="audit-log" command={which} />
       </button>
       {open && (
         <>
@@ -131,20 +131,20 @@ export function Filters() {
       {log.viaAi && (
         <button
           type="button"
-          class={`btn btn-small f-ai${log.viaAi.on ? ' is-on' : ''}`}
+          class={`btn sm f-ai${log.viaAi.on ? ' is-on' : ''}`}
           aria-pressed={log.viaAi.on}
           data-mark=""
           onClick={log.viaAi.toggle}
         >
-          <Icon name="sparkles" size="small" />
+          <Icon name="sparkles" size="s" />
           {texts.viaAi}
-          <KeyHint screen="audit-log" command="viaAi" />
+          <ShortcutKey screen="audit-log" command="viaAi" />
         </button>
       )}
       {hasFilters(log.filters) && (
         <Button
           look="plain"
-          size="small"
+          size="sm"
           icon="x"
           shortcut={{ screen: 'audit-log', command: 'clearFilters' }}
           doing={texts.clearFilters}

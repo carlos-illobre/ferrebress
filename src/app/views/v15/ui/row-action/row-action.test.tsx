@@ -28,7 +28,7 @@ describe('la acción de un renglón de la 1.5', () => {
     const looks = screen
       .getAllByRole('button', { name: 'Pedir' })
       .map((button) => button.className);
-    expect(looks).toEqual(['btn btn-primary', 'btn btn-secondary', 'btn btn-secondary']);
+    expect(looks).toEqual(['btn btn-primary', 'btn', 'btn']);
     expect(
       screen.getAllByRole('button').filter((b) => b.className.includes('btn-primary')),
     ).toHaveLength(1);

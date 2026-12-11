@@ -124,8 +124,8 @@ function Tools() {
     <div class="audit-tools">
       {!log.wide && page && (
         <Button
-          look="outline"
-          size="small"
+          look="dark"
+          size="sm"
           icon="play"
           doing={texts.seeDay}
           onPress={() => log.openTape(summaryDay(log.filters.dates, page.today))}

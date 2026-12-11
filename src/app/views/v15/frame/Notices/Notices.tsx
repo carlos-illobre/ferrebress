@@ -39,11 +39,11 @@ function VersionNotice() {
     <section class="version-notice" role="status" aria-label={t.title}>
       <Icon name="sparkles" />
       <span class="grow">{t.title}</span>
-      <Button doing={t.updating} size="small" primary onPress={notice.update}>
+      <Button doing={t.updating} size="sm" look="primary" onPress={notice.update}>
         {t.now}
       </Button>
       <button type="button" class="close-x" aria-label={t.notNow} onClick={notice.later}>
-        <Icon name="x" size="small" />
+        <Icon name="x" size="s" />
       </button>
     </section>
   );
@@ -57,10 +57,10 @@ function UpdateBlock() {
     <Dialog title={t.requiredTitle} size="small">
       <div class="update-block">
         <span class="head-icon">
-          <Icon name="refresh-cw" size="large" />
+          <Icon name="refresh-cw" size="l" />
         </span>
         <Help label={t.requiredTitle} text={t.requiredDetail.long} ok={layoutTexts.understood} />
-        <Button doing={t.updating} size="large" primary onPress={update}>
+        <Button doing={t.updating} size="lg" look="primary" onPress={update}>
           {t.now}
         </Button>
       </div>
@@ -83,7 +83,7 @@ function CrashDialog() {
           <Button doing={t.goOn} look="plain" closes onPress={close}>
             {t.goOn}
           </Button>
-          <Button doing={t.reported} primary onPress={report}>
+          <Button doing={t.reported} look="primary" onPress={report}>
             {t.report}
           </Button>
         </>

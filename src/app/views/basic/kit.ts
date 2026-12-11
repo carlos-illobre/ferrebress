@@ -3,7 +3,8 @@
 // es cambiar estos conductores.
 
 // La tecla que muestra un botón (21 · R3.2).
-export const keyShown = (element: Element) => element.querySelector('kbd')?.textContent;
+export const keyShown = (element: Element) =>
+  element.querySelector('kbd, .key[data-scope="screen"]')?.textContent;
 
 // Lo que dice la tostada de abajo.
 export const toastText = () => document.querySelector('.toast')?.textContent;

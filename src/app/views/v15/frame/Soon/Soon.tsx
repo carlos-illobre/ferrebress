@@ -11,7 +11,7 @@ export function Soon({ frame }: { frame: FrameModel }) {
     <div class="soon-page">
       <div class="soon-card">
         <div class="badge">
-          <Icon name="hourglass" size="huge" />
+          <Icon name="hourglass" size="xl" />
         </div>
         <h2>{layoutTexts.soonTitle}</h2>
         <p>{layoutTexts.soonLine}</p>

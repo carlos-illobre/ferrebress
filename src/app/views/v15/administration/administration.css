@@ -92,8 +92,8 @@
   flex: 1;
 }
 /* Las letras de los grupos, solo con el cursor del teclado en la lista (Alt + G), como en la maqueta. */
-.group-nav:not(:has(:focus-visible)) .key {
-  display: none;
+.group-nav:has(:focus-visible) .key {
+  display: inline-flex;
 }
 .group-nav legend {
   display: flex;

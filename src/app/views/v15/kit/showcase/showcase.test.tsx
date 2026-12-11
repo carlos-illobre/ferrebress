@@ -35,13 +35,41 @@ describe('la página de muestra de la biblioteca de la 1.5 (diseño de los compo
     render(<Showcase mockup={mockup} look={light} onLook={vi.fn()} />);
     for (const piece of sections) {
       const section = within(screen.getByRole('region', { name: piece.name }));
-      expect(section.getByText(`Todavía no está: lo hace ${piece.pack}.`)).toBeTruthy();
+      if (!piece.sample)
+        expect(section.getByText(`Todavía no está: lo hace ${piece.pack}.`)).toBeTruthy();
       if (!piece.desktop) continue;
       const frame = frameOf(piece.name);
       expect(frame.getAttribute('src')).toBe(
         `${mockup}${piece.desktop.page}?theme=light&palette=lavender`,
       );
       expect(frame.getAttribute('width')).toBe('1366');
+    }
+  });
+
+  it('E1a.60: las secciones de la base tienen su muestra, en la computadora y en el celular', () => {
+    for (const answer of [() => false, narrowOnly]) {
+      stubMedia(answer);
+      const { unmount } = render(<Showcase mockup={mockup} look={light} onLook={vi.fn()} />);
+      const base = sections.filter((piece) => piece.pack === 'C1 (E1a.60)');
+      expect(base.map((piece) => piece.name)).toEqual([
+        'Icon',
+        'Button',
+        'Key, Hint',
+        'Pill, Pills',
+        'Count, Dot, Soon',
+        'Thumb, Avatar, Tile, TypeIco, Meter',
+        'Skeleton, Spinner, ProgressNote',
+        'Money',
+      ]);
+      for (const piece of base) {
+        const section = within(screen.getByRole('region', { name: piece.name }));
+        expect(section.queryByText(/^Todavía no está/)).toBeNull();
+      }
+      // La muestra de la espera queda esperando: es la que deja ver la ruedita.
+      const waits = screen.getByRole('button', { name: 'Esperar (no termina)' });
+      fireEvent.click(waits);
+      expect(waits.getAttribute('aria-busy')).toBe('true');
+      unmount();
     }
   });
 

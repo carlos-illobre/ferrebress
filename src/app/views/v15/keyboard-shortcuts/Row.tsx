@@ -5,7 +5,6 @@ import type { ShortcutRow } from '../../../modules/keyboard-shortcuts/model.ts';
 import { listTexts } from '../../../modules/keyboard-shortcuts/model.ts';
 import { Button } from '../ui/button/Button.tsx';
 import { Icon } from '../ui/icon/Icon.tsx';
-import { Key } from '../ui/key/Key.tsx';
 
 export type RowActions = {
   wait: (command: string) => void;
@@ -14,26 +13,23 @@ export type RowActions = {
   cancel: () => void;
 };
 
+// La tecla como la dibuja la maqueta en esta pantalla (shortcuts.css «.kcap»): cambiada, en violeta; sin
+// tecla, punteada; la que espera la nueva, latiendo (lo da el renglón con `is-wait`).
 function Shown({ row }: { row: ShortcutRow }) {
-  if (row.waiting) return <Key state="waiting">{listTexts.waiting}</Key>;
-  if (row.key === null)
-    return (
-      <span class="ks-none">
-        <Key>{listTexts.noKey}</Key>
-      </span>
-    );
-  return <Key state={row.changed ? 'changed' : undefined}>{row.key}</Key>;
+  if (row.waiting) return <span class="kcap">{listTexts.waiting}</span>;
+  if (row.key === null) return <span class="kcap none">{listTexts.noKey}</span>;
+  return <span class={row.changed ? 'kcap changed' : 'kcap'}>{row.key}</span>;
 }
 
 function Clash({ text, actions }: { text: string; actions: RowActions }) {
   return (
     <div class="ks-msg warn" role="alert">
-      <Icon name="triangle-alert" size="small" />
+      <Icon name="triangle-alert" size="s" />
       <span class="grow">{text}</span>
-      <Button doing={listTexts.swap} size="small" look="outline" onPress={actions.swap}>
+      <Button doing={listTexts.swap} size="sm" look="dark" onPress={actions.swap}>
         {listTexts.swap}
       </Button>
-      <Button doing={listTexts.cancel} size="small" look="plain" onPress={actions.cancel}>
+      <Button doing={listTexts.cancel} size="sm" look="plain" onPress={actions.cancel}>
         {listTexts.cancel}
       </Button>
     </div>
@@ -57,7 +53,7 @@ export function Row({ row, actions }: { row: ShortcutRow; actions: RowActions })
       )}
       {row.note && (
         <p class="ks-msg bad" role="alert">
-          <Icon name="ban" size="small" />
+          <Icon name="ban" size="s" />
           <span class="grow">{row.note}</span>
         </p>
       )}

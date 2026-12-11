@@ -40,10 +40,10 @@ function Row({ row }: { row: RowLines }) {
       </span>
       <Words said={row.said} />
       <span class="dev">
-        {device && <Icon name={device.phone ? 'smartphone' : 'monitor'} size="small" />}
+        {device && <Icon name={device.phone ? 'smartphone' : 'monitor'} size="s" />}
         {note && (
           <span class="pill urgent offline-note">
-            <Icon name="cloud-off" size="small" />
+            <Icon name="cloud-off" size="s" />
             {note}
           </span>
         )}
@@ -89,15 +89,15 @@ function Turn({ to, disabled }: { to: 'previous' | 'next'; disabled: boolean }) 
   return (
     <button
       type="button"
-      class="btn btn-secondary btn-small"
+      class="btn sm"
       aria-label={texts[to]}
       data-page={to}
       disabled={disabled}
       onClick={() => log.goTo(to === 'next' ? page + 1 : page - 1)}
     >
-      {to === 'previous' && <Icon name="chevron-left" size="small" />}
+      {to === 'previous' && <Icon name="chevron-left" size="s" />}
       <span class="pg-word">{texts[to]}</span>
-      {to === 'next' && <Icon name="chevron-right" size="small" />}
+      {to === 'next' && <Icon name="chevron-right" size="s" />}
     </button>
   );
 }

@@ -10,7 +10,7 @@ import type { FrameModel, ShownPart } from '../../../../modules/frame/model.ts';
 import { texts } from '../../../../modules/frame/model.ts';
 import { useOutside } from '../../../../platform/view/page.ts';
 import { Icon } from '../../ui/icon/Icon.tsx';
-import { MenuKey } from '../../ui/mark/MenuKey.tsx';
+import { Key } from '../../ui/key/Key.tsx';
 import { Logo } from '../brand/Logo.tsx';
 import { MorePop } from '../More/More.tsx';
 import { Avatar, PersonMenu } from '../PersonMenu/PersonMenu.tsx';
@@ -33,7 +33,7 @@ function Part({ part, frame }: { part: ShownPart; frame: FrameModel }) {
       <Icon name={part.icon} />
       <span class="label">{part.name.short}</span>
       <Marks mark={part.mark} />
-      <MenuKey letter={frame.letters.parts[part.id]} />
+      <Key letter={frame.letters.parts[part.id]} scope="menu" />
     </button>
   );
 }
@@ -54,7 +54,7 @@ function MoreButton({ frame }: { frame: FrameModel }) {
         <Icon name="ellipsis" />
         <span class="label">{texts.more}</span>
         <Marks mark={frame.moreMark} />
-        <MenuKey letter={frame.letters.more} />
+        <Key letter={frame.letters.more} scope="menu" />
       </button>
       <MorePop frame={frame} />
     </div>
@@ -80,7 +80,7 @@ function Person({ frame }: { frame: FrameModel }) {
           <span class="name">{frame.person.name}</span>
           <span class="roles">{frame.person.roles.join(' · ')}</span>
         </span>
-        <MenuKey letter={frame.letters.person} />
+        <Key letter={frame.letters.person} scope="menu" />
       </button>
       {open && <PersonMenu frame={frame} onDone={() => setOpen(false)} />}
     </div>
@@ -114,7 +114,7 @@ export function Side({
           onClick={frame.minimize}
         >
           <Icon name={frame.minimized ? 'panel-left-open' : 'panel-left-close'} />
-          <MenuKey letter={frame.letters.collapse} />
+          <Key letter={frame.letters.collapse} scope="menu" />
         </button>
       </div>
       {frame.parts.map((part) => (

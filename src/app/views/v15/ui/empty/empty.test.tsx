@@ -15,7 +15,7 @@ describe('la lista vacía de la 1.5', () => {
         why={why}
         ok="Entendido"
         action={
-          <Button doing="Agregando" onPress={add} primary>
+          <Button doing="Agregando" onPress={add} look="primary">
             Agregar un producto
           </Button>
         }
