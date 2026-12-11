@@ -1,9 +1,23 @@
 # 00 · La aplicación: pantallas
 
-Las pantallas del marco son las de Zócalo 00. Lo que Ferrebress pone en ellas:
+Qué tiene que poder hacer cada persona en cada pantalla de este capítulo. La maqueta es la de la
+versión 1.5: casi todo lo de este capítulo vive en su kit y se ve en el marco de cualquier pantalla
+([computadora](../../design/mockups/v15/desktop/soon/), [celular](../../design/mockups/v15/phone/soon/));
+el panel «Estados» de cada una muestra los avisos y los estados del marco.
 
 | Pantalla | Qué se tiene que poder hacer | Maqueta |
 |---|---|---|
-| El marco (computadora) | Ver el menú a la izquierda con sus seis partes (R1.1) y las pestañas de la parte abierta (R1.2), cada una con su número (R1.9) | **Versión 1.5**, en su kit: el marco de cualquier pantalla de la [computadora](../../design/mockups/v15/desktop/soon/) |
-| El marco (celular) | Ver el menú abajo con sus cinco partes, con Caja fija al lado de Vender (R1.1) | **Versión 1.5**, en su kit: el marco de cualquier pantalla del [celular](../../design/mockups/v15/phone/soon/) |
-| Los colores con significado | Ver los cuatro medios de pago con su color, en las cuatro paletas y en los dos modos (R11.10) | **Versión 1.5**, en Cobrar |
+| El marco (computadora) | Ver el menú a la izquierda con sus seis partes (R1.1) y las pestañas de la parte abierta, en la forma que elija el diseño (pestañas, cajones u objetos), cada una con su número (R1.2, R1.9); ver la luz de conexión, sola en el menú, y su tarjeta con el detalle y el indicador del vínculo al tocarla, mientras hay algo pendiente o con el vínculo caído, y cerrarla a mano hasta que cambie el estado (R4.1); cambiar de modo con el sol y la luna (R11.2); abrir el menú de la persona, con «Avisar» y «Salir» (R1.10); minimizar el menú a sus íconos (R1.6); hacer todo con el mouse, y con Tab, Enter y Espacio (R2.16) | **Versión 1.5**, en su kit: el marco de cualquier pantalla de la [computadora](../../design/mockups/v15/desktop/soon/) |
+| El marco (celular) | Ver el menú abajo con sus cinco partes, con Caja fija al lado de Vender (R1.1); las pestañas arriba, en la forma que elija el diseño y cada una con su número (R1.2), con las que no entran en un «Más» al final de la tira, salvo Caja (R1.11); la luz de conexión, el indicador del vínculo y el sol y la luna, en la cabecera de la pantalla (R4.1, R11.2) | **Versión 1.5**, en su kit: el marco de cualquier pantalla del [celular](../../design/mockups/v15/phone/soon/) |
+| Más | Ver las opciones de Más, con «Pronto» en lo que falta y el número de lo que hay para mirar (R1.2, R1.9); en el celular, el menú de la persona, con «Avisar» y «Salir» (R1.10) | **Versión 1.5**, en su kit: el marco de cualquier pantalla |
+| El detalle de lo pendiente | Al tocar la luz, ver cada cosa propia por enviar; ver la luz en rojo cuando algo lleva demasiado sin mandarse (R4.1, R4.2) | **Versión 1.5**, en su kit: el marco de cualquier pantalla |
+| Sin conexión | Ver lo gris con «Sin conexión», salir y avisar un error o pedir una mejora (R4.4) | **Versión 1.5**, en su kit: el marco de cualquier pantalla |
+| La versión nueva | Ver el aviso, actualizar o cerrarlo; ver el bloqueo de «Hay que actualizar» (R5) | **Versión 1.5**, en su kit: el marco de cualquier pantalla |
+| El manual | Elegir el dispositivo, recorrer el índice, buscar, leer un capítulo, volver (R6). Empieza por «¿Qué querés hacer?» y cada tarea se sigue de a un paso; los segmentos del avance se tocan; con «Atajos de teclado», como mucho 8 letras fijas (21 · R3.1), y ← → pasan de paso. En el celular, un título largo se corta con «…» en un renglón | **Versión 1.5:** `manual`, [computadora](../../design/mockups/v15/desktop/manual/) y [celular](../../design/mockups/v15/phone/manual/), solo el marco de referencia: el contenido se arma cuando se pida |
+| La espera | Ver que algo tarda: la marca del botón y, pasado 1 segundo, qué se hace y su avance (R7) | **Versión 1.5**, en su kit: el marco de cualquier pantalla |
+| Algo salió mal | Ver qué pasó, el código y la hora, y elegir «Avisar y seguir» o «Seguir sin avisar» (R9.5); el aviso va a Mejoras y errores, con la captura tapada (R9.2, R9.4) | **Versión 1.5**, en su kit: el marco de cualquier pantalla |
+| El ojo | En la barra de arriba, en la computadora y en el celular, tocar el ojo para ver los importes sensibles como «$ ••••» en todas las pantallas, y tocarlo de nuevo para que vuelvan; su nombre dice qué hace; está siempre para quien entró (R1.13 a R1.15) | **Versión 1.5**, en su kit: el marco de cualquier pantalla; en el panel «Estados», «El ojo» |
+| «Otras cosas» | Abrir tocándolo «Otras cosas» del renglón, de la ficha o de la pantalla, elegir una opción y cerrarlo tocando afuera (R2.14, R2.15); en una ficha, puede ser su dorso, que se da vuelta; un filtro que se toca de una vez puede estar además a la vista (R2.14) | **Versión 1.5**, en su kit: el «…» de cada pantalla |
+| El modo oscuro y los colores con significado | Ver cada pantalla, la entrada incluida, en el modo claro y en el oscuro de cada paleta, con los colores con significado reconocibles (los cuatro medios de pago, las señales, la acción principal); pasar de uno a otro con un fundido (R11) | **Versión 1.5**, en su kit, en claro y en oscuro y con todas las paletas; los medios de pago, en Cobrar |
+
+Las teclas a la vista y la marca del teclado son de «Atajos de teclado» (capítulo 21).
