@@ -59,7 +59,12 @@ export function googleFrame(): {
   drawn: () => void;
   credential: (credential: string) => void;
 } {
-  const inside = { postMessage: vi.fn() };
+  // Lo que le pidió dibujar, sin la pregunta de si ya está (`hello`).
+  const shown = vi.fn();
+  const inside = {
+    postMessage: (message: { type: string }, origin: string) =>
+      message.type === 'show' && shown(message, origin),
+  };
   vi.spyOn(HTMLIFrameElement.prototype, 'contentWindow', 'get').mockReturnValue(
     inside as unknown as Window,
   );
@@ -70,7 +75,7 @@ export function googleFrame(): {
       );
     });
   return {
-    shown: inside.postMessage,
+    shown,
     ready: () => say({ type: 'ready' }),
     drawn: () => say({ type: 'drawn' }),
     credential: (credential: string) => say({ type: 'credential', credential }),
