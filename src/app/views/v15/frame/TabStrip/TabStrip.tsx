@@ -1,7 +1,8 @@
 // La tira de pestañas de la parte abierta (00 · R1.2, R1.11; frame.md § 7.2), con la pieza
 // `tabs/`: mide cuánto entra (una fila escondida con cada pestaña y «Más» al final, `useFit`) y el modelo
 // decide qué se ve, qué va a «Más», cómo se llama y su número, cuál va marcada y si hay tira
-// (`frame.strip`); la fija nunca va a «Más».
+// (`frame.strip`); la fija nunca va a «Más». Para el teclado son las pestañas de la parte (data-tabs):
+// ← y → las recorren y, desde la primera, llegan al menú (21 · R2.2).
 import { useState } from 'preact/hooks';
 import type { FrameModel, ShownTab } from '../../../../modules/frame/model.ts';
 import { layoutTexts } from '../../../../modules/frame/model.ts';
@@ -62,7 +63,7 @@ export function TabStrip({ frame, phone }: { frame: FrameModel; phone: boolean }
     />
   );
   return (
-    <div class={phone ? 'tab-strip is-phone' : 'tab-strip'} data-tab-strip="">
+    <div class={phone ? 'tab-strip is-phone' : 'tab-strip'} data-tab-strip="" data-tabs="">
       <div class="tabs tab-measure" ref={measure.ref} aria-hidden="true">
         {tabs.map((tab) => (
           <span key={tab.id} class="tab">

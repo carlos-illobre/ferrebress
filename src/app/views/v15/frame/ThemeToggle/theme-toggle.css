@@ -56,3 +56,9 @@ html[data-motion="off"] .theme-ico {
     height: 44px;
   }
 }
+/* Su letra sola en el menú (maqueta, v15.css «.theme-btn .key»; 21 · R2.7). */
+.theme-btn .menu-key {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+}

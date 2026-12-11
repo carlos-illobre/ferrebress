@@ -32,6 +32,8 @@ export type MenuPart = {
   icon: IconName;
   // En el celular, su primera pestaña va al lado de la primera de esta parte (00 · R1.1).
   pinnedBeside?: string;
+  // Su letra sola en el menú, para el teclado (21 · R2.7); sin ella, la elige el marco de su nombre.
+  letter?: string;
   tabs: readonly MenuTab[];
 };
 

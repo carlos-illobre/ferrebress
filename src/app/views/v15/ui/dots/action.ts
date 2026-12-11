@@ -16,6 +16,8 @@ export type NamedAction = {
   alsoShown?: boolean;
   // Un filtro de un toque: si está puesto. Sin `on`, es una acción.
   on?: boolean;
+  // Su letra sola para el teclado (21 · R2.9), que elige `groupActions`.
+  letter?: string;
 };
 
 // Un grupo de opciones, con su título o sin él: cómo se agrupan lo decide el modelo con `groupActions`

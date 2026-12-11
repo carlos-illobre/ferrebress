@@ -17,6 +17,7 @@ import { registeredMenu } from '../registry/registry.ts';
 import { firstTab, menuFor, tabAt } from '../registry/visible.ts';
 import type { NoPermission } from './access.ts';
 import { areaOf } from './area.ts';
+import { menuLetters } from './letters.ts';
 import { report } from './report.ts';
 import { markOf, moreActive, openerOf, type ShownPart, type ShownTab, shownPart } from './shown.ts';
 import { stripOf } from './strip.ts';
@@ -107,6 +108,8 @@ export function useFrame(input: FrameInput) {
     parts,
     phoneParts: phone,
     more,
+    // Las letras solas del menú, para el teclado (21 · R2.7).
+    letters: menuLetters(parts, more),
     ...marking(opening, moreOpen, more, counts.more),
     currentId,
     offline: !reach.online,

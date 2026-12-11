@@ -146,7 +146,7 @@ type MenuTab = {
   offline: 'works' | 'needs-internet';
   lazy: () => Promise<Screen>;                   // la pantalla, que se baja al abrirla (platform/lazy.ts)
 };
-type MenuPart = { id: string; name: Text; icon: IconName; pinnedBeside?: string; tabs: MenuTab[] };
+type MenuPart = { id: string; name: Text; icon: IconName; pinnedBeside?: string; letter?: string; tabs: MenuTab[] };
 type MoreOption = MenuPart & { detail: Text; tone: 'urgent' | 'neutral'; over?: boolean };
 ```
 
@@ -156,6 +156,9 @@ type MoreOption = MenuPart & { detail: Text; tone: 'urgent' | 'neutral'; over?: 
   Configuración · Administración · Manual): el marco tiene esa lista de identificadores y cada módulo
   genérico exporta su `moreOption` desde su `index.ts`. Una opción de Más puede tener pestañas
   (Usuarios: Usuarios · Roles · Quién hizo qué).
+- **La letra de cada parte** (`letter`, 21 · R2.7): la letra sola con que se abre desde el menú con el
+  teclado, la de la maqueta (Vender V, Caja J, Catálogo C, Depósito D, Negocio N). Sin ella, el marco la
+  saca del nombre (keyboard-shortcuts.md § 7.2).
 - **Qué ve cada persona** (`menu.ts`, reglas puras, con `can(person, need)` de
   `src/shared/contracts/can.ts`):
   1. Una pestaña sin el permiso no está, sin hueco ni «Pronto» (00 · R1.8, R12.1,

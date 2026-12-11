@@ -5,6 +5,7 @@
 import type { ComponentChildren } from 'preact';
 import type { Connection } from '../../../../modules/frame/model.ts';
 import { Icon } from '../../ui/icon/Icon.tsx';
+import { MenuKey } from '../../ui/mark/MenuKey.tsx';
 import './connection-card.css';
 
 export function Dot({ connection }: { connection: Connection }) {
@@ -15,7 +16,8 @@ export function Dot({ connection }: { connection: Connection }) {
   );
 }
 
-export function Light({ connection }: { connection: Connection }) {
+// `letter`: su letra sola en el menú de la computadora, para el teclado (21 · R2.7).
+export function Light({ connection, letter }: { connection: Connection; letter?: string }) {
   return (
     <button
       type="button"
@@ -23,11 +25,13 @@ export function Light({ connection }: { connection: Connection }) {
       aria-expanded={connection.open}
       aria-label={connection.label}
       title={connection.words.long}
+      {...(letter && { 'data-mark': '', 'data-key': letter })}
       onClick={connection.toggle}
     >
       <Dot connection={connection} />
       <span class="light-txt">{connection.words.short}</span>
       <Icon name={connection.open ? 'chevron-down' : 'chevron-up'} size="small" />
+      <MenuKey letter={letter} />
     </button>
   );
 }

@@ -195,3 +195,27 @@
 .app.is-collapsed .person .txt {
   display: none;
 }
+/* La letra sola de cada opción del menú, con la marca en él (maqueta, v15.css «.nav-part .key»,
+   «.person .key»; 21 · R2.7): a la derecha, sin mover lo demás. Minimizado, no se ve. */
+.collapse {
+  position: relative;
+}
+.collapse .menu-key {
+  position: absolute;
+  left: calc(100% + 2px);
+}
+.nav-part .menu-key {
+  position: absolute;
+  right: 8px;
+}
+.person {
+  position: relative;
+}
+.person .menu-key {
+  position: absolute;
+  top: 14px;
+  right: 8px;
+}
+.app.is-collapsed [data-letters] .key.menu-key {
+  display: none;
+}

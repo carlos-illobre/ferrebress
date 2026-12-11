@@ -1,7 +1,9 @@
 // El sol y la luna (00 · R11.2; frame.md § 7.10): un toque pasa al otro modo, y su nombre dice a
 // cuál lleva. Está en el menú de la computadora (también minimizado) y en la cabecera del celular. El sol
-// y la luna giran al cambiar, solo con transform y opacidad; los dibujos son los de la maqueta.
+// y la luna giran al cambiar, solo con transform y opacidad; los dibujos son los de la maqueta. En el
+// menú de la computadora lleva su letra sola para el teclado (`letter`, 21 · R2.7).
 import { useThemeToggle } from '../../../../modules/frame/model.ts';
+import { MenuKey } from '../../ui/mark/MenuKey.tsx';
 import './theme-toggle.css';
 
 const draw = {
@@ -40,7 +42,7 @@ function Glyph({ name }: { name: keyof typeof draw }) {
   );
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ letter }: { letter?: string }) {
   const theme = useThemeToggle();
   return (
     <button
@@ -49,10 +51,12 @@ export function ThemeToggle() {
       aria-pressed={theme.dark}
       aria-label={theme.label}
       title={theme.label}
+      {...(letter && { 'data-mark': '', 'data-key': letter })}
       onClick={theme.toggle}
     >
       <Glyph name="sun" />
       <Glyph name="moon" />
+      <MenuKey letter={letter} />
     </button>
   );
 }

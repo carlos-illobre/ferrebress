@@ -19,10 +19,18 @@ export const soon = (id: string, name: string, more: Soon): MenuTab => ({
   lazy: pending,
 });
 
-const part = (id: string, name: string, icon: MenuPart['icon'], tabs: MenuTab[]): MenuPart => ({
+// `letter`: su letra sola en el menú (21 · R2.7), la de la maqueta.
+const part = (
+  id: string,
+  name: string,
+  icon: MenuPart['icon'],
+  letter: string,
+  tabs: MenuTab[],
+): MenuPart => ({
   id,
   name: { short: name, long: name },
   icon,
+  letter,
   tabs,
 });
 
@@ -34,7 +42,7 @@ const order = 'purchases.order';
 
 export const parts: MenuPart[] = [
   // sales.md § 7: Ventas del día con «Vender» muestra solo las propias (10 · R12.1).
-  part('sell', 'Vender', 'shopping-cart', [
+  part('sell', 'Vender', 'shopping-cart', 'v', [
     soon('sell', 'Vender', { need: sell, works: true }),
     soon('salesToday', 'Ventas del día', { need: sell, screens: ['sales-today'] }),
     soon('quotes', 'Presupuestos', { need: sell }),
@@ -42,7 +50,7 @@ export const parts: MenuPart[] = [
   ]),
   // business-overview-cash.md § 7: en el celular, pestaña fija al lado de Vender (00 · R1.1).
   {
-    ...part('cashRegister', 'Caja', 'banknote', [
+    ...part('cashRegister', 'Caja', 'banknote', 'j', [
       soon('cashRegister', 'Caja', {
         need: {
           any: [
@@ -59,14 +67,14 @@ export const parts: MenuPart[] = [
     pinnedBeside: 'sell',
   },
   // catalog.md § 7, price-lists.md y sales.md § 7 (Ítems libres).
-  part('catalog', 'Catálogo', 'tags', [
+  part('catalog', 'Catálogo', 'tags', 'c', [
     soon('products', 'Productos', { need: 'session', screens: ['catalog-products'] }),
     soon('priceLists', 'Listas', { need: 'session', screens: ['price-lists'] }),
     soon('duplicates', 'Duplicados', { need: 'catalog.merge', count: { field: 'd' } }),
     soon('looseItems', 'Ítems libres', { need: 'price-lists.load', screens: ['free-items'] }),
   ]),
   // stock.md § 7, purchases.md § 9 y stock-counts.md § 7 (`SEE`).
-  part('warehouse', 'Depósito', 'package', [
+  part('warehouse', 'Depósito', 'package', 'd', [
     soon('stock', 'Stock', { need: 'session', count: { field: 's' }, works: true }),
     soon('faulty', 'Fallados', { need: 'session' }),
     soon('toBuy', 'Para comprar', { need: order, screens: ['to-buy'] }),
@@ -82,7 +90,7 @@ export const parts: MenuPart[] = [
     }),
   ]),
   // business-overview.md § 4 y § 7, y los de customers, purchases y sales, en ese orden (E156).
-  part('business', 'Negocio', 'chart-column', [
+  part('business', 'Negocio', 'chart-column', 'n', [
     soon('overview', 'Resumen', { need: view }),
     soon('sales', 'Ventas', { need: { all: [view, full] }, screens: ['business-sales'] }),
     soon('purchases', 'Compras', {

@@ -91,7 +91,7 @@ function Layout({
   const { title } = area;
   if (phone)
     return (
-      <div class="ph-app">
+      <div class="ph-app" data-layer="">
         <div class="ph-scroll">
           <Header
             frame={frame}
@@ -105,11 +105,11 @@ function Layout({
       </div>
     );
   return (
-    <div class={frame.minimized ? 'app is-collapsed' : 'app'}>
+    <div class={frame.minimized ? 'app is-collapsed' : 'app'} data-layer="">
       <Side
         frame={frame}
         card={<ConnectionCard connection={connection} link={link?.desk} />}
-        light={<Light connection={connection} />}
+        light={<Light connection={connection} letter={frame.letters.light} />}
       />
       <div class="main">
         <Header frame={frame} phone={false} title={title} />

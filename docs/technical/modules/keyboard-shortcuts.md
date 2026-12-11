@@ -158,17 +158,27 @@ consulta la base.
 
 ### 7.2. La navegación y «Otras cosas»
 
-Ya construidas en `packages/keyboard/src/navigation/` y `src/app/keyboard/navigation/`: dos focos,
-←→ por las pestañas y hasta el menú, ↑↓ por el menú y los renglones, Enter, Esc, Alt 0 y la ficha con
-dorso (R2, E05 a E16). Falta construir Alt + . y las letras sin Alt dentro de «Otras cosas» (R2.8, R2.9,
-E17 a E21): hoy `app.dots` solo está en `app-keys.ts`. Lo que cambia con la 1.5:
+La navegación es la de `packages/keyboard/src/navigation/`, que prende `src/app/keyboard/navigation/` con
+las dos teclas de toda la aplicación que son suyas (`app.menu`, Alt 0, y `app.dots`, Alt + .). Las vistas
+no escuchan teclas: marcan su HTML (la lista está al principio de `navigation.ts`), y lo que marcan lo
+decide el modelo. Así un diseño con cajones en lugar de pestañas (E16) anda igual: marca sus cajones como
+pestañas.
 
-- **Las pestañas y el menú salen del registro del marco** (frame.md § 7.1), no de la lista de hoy: la
-  capa recibe `toMenu` y las pestañas visibles del modelo del marco.
-- **«Otras cosas»** es la pieza `ui/dots/` (frame.md § 7.6), que recibe las acciones con nombre; la capa
-  abre la del renglón marcado, la de la ficha o la de la pantalla (E17, E20, E21).
-- **Si una parte usa cajones en lugar de pestañas** (E16), ←→ los recorren igual: la capa lee el
-  modelo, no la vista.
+- **Las flechas, por zonas** (R2.2, R2.3; `zones.ts`): el menú (la región con letras propias), las
+  pestañas de la parte (`data-tabs`, que pone la tira del marco) y los renglones de la pantalla. ↑ ↓
+  recorren el menú o los renglones (desde la caja principal también, sin sacar el cursor); ← → recorren
+  las pestañas y, desde la primera, llegan al menú; desde la caja van a las pestañas, y desde una fila de
+  una grilla o una tabla, al menú. Con algo abierto encima, las flechas recorren lo de encima.
+- **Las letras del menú** (R2.7): las de las partes las trae el registro (`letter`, la de la maqueta;
+  sin ella, salen del nombre), y las del sol y la luna, minimizar, la persona, la luz y Más son fijas
+  (`frameLetters`). Alt 0 saca el cursor de la caja, así la letra sola es del menú. Las letras se ven
+  mientras la marca está en el menú.
+- **«Otras cosas»** (R2.8, R2.9; `dots.ts`) es la pieza `ui/dots/` (frame.md § 7.6): su botón es el que
+  abre Alt + . (`data-dots`) y el menú, una capa con letras propias. Alt + . abre el del renglón marcado;
+  si no hay, el de la ficha que se ve (`data-card`; la ficha con dorso se da vuelta) y si no, el de la
+  pantalla. Se abre con la primera opción marcada; Esc lo cierra y la marca vuelve a donde estaba. Cada
+  opción lleva su letra, que elige `groupActions` del marco. Si se abrió con el cursor en el buscador, el
+  cursor se queda ahí y las teclas son de «Otras cosas» mientras está abierto.
 
 ### 7.3. Los atajos de arranque, en cada módulo
 
