@@ -10,20 +10,10 @@ import {
   texts,
   useAuditLogContext,
 } from '../../../modules/audit-log/model.ts';
+import { placeOn } from '../../../platform/view/pointer.ts';
 import { formatHourOfDay } from '../../../platform/view/time.ts';
 import { Icon, type IconName } from '../ui/icon/Icon.tsx';
 import './summary.css';
-
-type Log = ReturnType<typeof useAuditLogContext>;
-type Tone = 'amber' | 'red';
-
-const periodOf = (dates: Log['filters']['dates']) =>
-  !dates ? texts.total.today : 'range' in dates ? texts.total[dates.range] : texts.total.days;
-
-const toneOn = (log: Log, tone: Tone) => {
-  const kind = log.filters.kind;
-  return !!kind && 'tone' in kind && kind.tone === tone;
-};
 
 type StatProps = {
   look: string;
@@ -60,12 +50,12 @@ function Strip({ strip, today }: { strip: StripMark[]; today: string }) {
   const { place, hours } = stripScale(strip.map((mark) => mark.at));
   const open = (event: MouseEvent) => {
     const track = (event.currentTarget as HTMLElement).querySelector('.strip-track') as Element;
-    log.openTape(summaryDay(log.filters.dates, today), stripPick(strip, event, track).id);
+    log.openTape(summaryDay(log.filters.dates, today), stripPick(strip, placeOn(event, track)).id);
   };
   return (
     <button type="button" class="strip card" aria-label={texts.stripOpen} onClick={open}>
       <span class="strip-head">
-        <b>{periodOf(log.filters.dates)}</b>
+        <b>{log.period}</b>
         <span class="t-detail">{texts.stripTitle}</span>
         <span class="strip-cta">
           <Icon name="play" size="small" />
@@ -95,13 +85,12 @@ export function Summary({ today }: { today: string }) {
   const log = useAuditLogContext();
   const { summary, strip } = log.summary;
   if (!summary) return null;
-  const byTone = (tone: Tone) => () => log.byTone(toneOn(log, tone) ? undefined : tone);
   return (
     <div class="summary">
       <Stat
         look="stat-total"
         icon="history"
-        label={periodOf(log.filters.dates)}
+        label={log.period}
         value={summary.total}
         onPress={() => log.byTone(undefined)}
       />
@@ -110,16 +99,16 @@ export function Summary({ today }: { today: string }) {
         icon="shield-alert"
         label={texts.refused}
         value={summary.amber}
-        pressed={toneOn(log, 'amber')}
-        onPress={byTone('amber')}
+        pressed={log.toneOn('amber')}
+        onPress={() => log.byTone('amber')}
       />
       <Stat
         look="error"
         icon="trash-2"
         label={texts.removed}
         value={summary.red}
-        pressed={toneOn(log, 'red')}
-        onPress={byTone('red')}
+        pressed={log.toneOn('red')}
+        onPress={() => log.byTone('red')}
       />
       {log.wide && strip && <Strip strip={strip} today={today} />}
     </div>

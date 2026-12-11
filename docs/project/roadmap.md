@@ -332,10 +332,10 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   y T176, en E1a.34, cuando E1a.35 monte la 1.5; que la pantalla, la cinta y sus íconos se bajen al abrir la
   pestaña (audit-log.md § 10) va con E1a.39, que pone la pestaña en Usuarios de la 1.5. El paquete dejó las
   pruebas de los escenarios con la 1.5, pero la 1.5 todavía no se abre y la sesión no tenía navegador.
-- [ ] T182 [carlos] Lo que la maqueta de Quién hizo qué en la 1.5 muestra y el modelo no da (audit-log.md
-  § 14.5): «Otras N» en la cinta del celular (seis columnas como mucho), las fechas como botones juntos en
-  vez de una lista y los textos «Intentos rechazados» y «Borró o sacó algo» (hoy «Rechazos» y «Sacó o
-  borró»). Decidir cuáles se hacen: cada uno es un cambio del diseño de 05, con su prueba.
+- [ ] T182 [agente] Lo que la maqueta de Quién hizo qué en la 1.5 muestra y el modelo no da (audit-log.md
+  § 14.5), con E1a.39: «Otras N» en la cinta del celular, que pide la regla (Zócalo 05 · R4.11, E63), y las
+  fechas como botones juntos, cada uno con el cambio del diseño de 05 y su prueba. El texto «Borró o sacó
+  algo» ya es el de la maqueta; «Rechazos» queda, porque es la palabra de la regla (Zócalo 05 · E35c).
 - [ ] T183 [agente] Los textos que quedaron de cuando había un solo rol fijo (E1a.21): en Quién hizo qué,
   `role.permissions-added` dice «Le sumó al rol Administrador los permisos nuevos», y ahora los recibe
   también el Superadministrador; y en Usuarios, `system-role` dice «El Administrador no se borra», y ahora

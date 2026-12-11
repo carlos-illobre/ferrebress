@@ -852,15 +852,20 @@ Cada archivo del catálogo (`src/shared/audit-log/<module>.ts`) suma, en cada ti
   `{ hidden }`, con el texto del «?»: «Tapado: se ve con «Ver costos»» si el campo lo nombra en `shownWith`
   (también si sale de una cuenta), o el genérico «se ve con el permiso de su pantalla»; cada vista lo dibuja
   con su `Hidden` (05 · R3.1, R3.2).
-- **Lo que las dos vistas hacen igual** está en el modelo: `screen-hooks.ts` (el desplazamiento de la
-  lista, el toque en la tira, la geometría de la cinta, el cabezal que se arrastra y el deslizar) y
-  `screen-props.ts` (la llave de «Actualizar solo», cuántas nuevas esperan, el nombre de una persona, lo
-  que muestra la cinta, sus líneas y su capa).
+- **Lo que las dos vistas hacen igual** está en el modelo: `screen-hooks.ts` (qué hace cada gesto: a qué
+  acción lleva un toque en la tira, la geometría de la cinta, adónde va el cabezal que se arrastra y qué
+  hace deslizar, sobre lo que miden las piezas genéricas de `platform/view/`, `pointer.ts` y
+  `scroll-chain.ts`, porque el modelo no toca la página); `screen-props.ts` (la llave de «Actualizar
+  solo», cuántas nuevas esperan, el nombre de una persona, lo que muestra la cinta, sus líneas y su
+  capa); y, resueltos, el período del resumen y qué número va marcado (`period`, `toneOn`), el nombre de
+  cada día de la semana de la cinta (`week`) y si los días elegidos a mano valen (`datesChosen`).
 - **Las pruebas:** los escenarios de `modules/audit-log/` corren con las dos vistas (arquitectura, «Pasar
   un módulo hecho a la 1.5»); los datos y el montaje, en `scenario-kit.tsx`.
-- **Lo que no tiene la 1.5 todavía:** los filtros siguen siendo listas que se abren (la maqueta pone las
-  fechas como botones juntos); los textos son los del modelo («Rechazos», «Sacó o borró»), no los de la
-  maqueta; la cinta del celular muestra todas las personas, sin «Otras N», que el modelo no da.
+- **Lo que no tiene la 1.5 todavía** (E1a.39, T182): los filtros de fecha siguen siendo una lista que se
+  abre (la maqueta pone las fechas como botones juntos), y la cinta del celular muestra todas las
+  personas, sin las seis con más acciones y «Otras N», que pide la regla (Zócalo 05 · R4.11, E63). Los
+  números del resumen dicen «Rechazos», la palabra de la regla (Zócalo 05 · E35c), y «Borró o sacó algo»,
+  como la maqueta.
 
 ### 14.6 Seguridad
 

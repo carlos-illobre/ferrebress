@@ -7,6 +7,7 @@ export {
   browserOf,
   businessDay,
   byDay,
+  datesChosen,
   dayTitle,
   hasFilters,
   initials,

@@ -6,7 +6,7 @@ import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { entryOf } from '@ferrebress/shared/audit-log/index';
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
 import { isHidden } from '@ferrebress/shared/visibility/hide';
-import { type HiddenValue, hiddenLabel } from './hidden-label.ts';
+import { hiddenLabel } from './hidden-label.ts';
 import { browserOf, businessDay, dayTitle, timeOf } from './logic.ts';
 import { iconOf, saidOf, viaOf } from './row-lines.ts';
 import { texts } from './texts.ts';

@@ -8,6 +8,7 @@ import { useLatest } from '../../platform/latest.ts';
 import { useScreen } from '../../platform/screens.ts';
 import { auditApi } from './api.ts';
 import { detailLines } from './detail-lines.ts';
+import { weekDayLabel } from './logic.ts';
 import { stepMs, visibleOf } from './tape.ts';
 
 function useDay(first: { date: string; at?: string }) {
@@ -72,6 +73,8 @@ function useTape(wide: boolean, first: { date: string; at?: string }) {
   const index = steps.findIndex((event) => event.id === at);
   return {
     day,
+    // La semana de la cinta, con el nombre de cada día y el que se ve (R4.11).
+    week: day ? weekOf(day) : [],
     load,
     events,
     steps,
@@ -96,6 +99,14 @@ function useTape(wide: boolean, first: { date: string; at?: string }) {
     },
   };
 }
+
+// Los días de la semana con su nombre y cuál se ve.
+const weekOf = (day: AuditDay) =>
+  day.week.map((one) => ({
+    ...one,
+    label: weekDayLabel(one.date, day.today),
+    current: one.date === day.date,
+  }));
 
 // La cinta como pantalla: se anuncia mientras está abierta.
 // La del cabezal, con lo que se dice de ella.

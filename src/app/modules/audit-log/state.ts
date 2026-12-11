@@ -33,7 +33,7 @@ import {
   toTop,
   useFresh,
 } from './loading.ts';
-import { type Dates, type Filters, noFilters, paramsOf } from './logic.ts';
+import { type Dates, type Filters, noFilters, paramsOf, periodLabel, toneOf } from './logic.ts';
 import { ledgerDays, pagerOf } from './row-lines.ts';
 import { useViaAiOffered } from './via-ai.ts';
 
@@ -193,11 +193,16 @@ function useFilterActions(
     clear: () => ask(noFilters, 1, filters.dates !== undefined),
     goTo: (number: number) => ask(filters, number, false),
     retry: () => ask(filters, 1, true),
-    // Un número del resumen: su período como fecha, y ese color como tipo (R4.9, E35c).
+    // Un número del resumen: su período como fecha, y ese color como tipo (R4.9, E35c); tocar el marcado
+    // lo saca.
     byTone: (tone: 'amber' | 'red' | undefined) => {
       const dates: Dates = filters.dates ?? { range: 'today' };
-      return filter({ dates, kind: tone && { tone } });
+      const off = !tone || toneOf(filters.kind) === tone;
+      return filter({ dates, kind: off ? undefined : { tone } });
     },
+    // El período del resumen y qué número va marcado, resueltos para las dos vistas.
+    period: periodLabel(filters.dates),
+    toneOn: (tone: 'amber' | 'red') => toneOf(filters.kind) === tone,
   };
 }
 

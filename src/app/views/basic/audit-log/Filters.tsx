@@ -5,6 +5,7 @@ import type { AuditPage } from '@ferrebress/shared/contracts/audit-log';
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import {
+  datesChosen,
   hasFilters,
   optionsOf,
   shownValue,
@@ -54,7 +55,7 @@ function PickDates({ close }: { close: () => void }) {
           onInput={(e) => setUntil(e.currentTarget.value)}
         />
       </label>
-      <button type="submit" class="button button-common" disabled={!from || !until || from > until}>
+      <button type="submit" class="button button-common" disabled={!datesChosen(from, until)}>
         {texts.apply}
       </button>
     </form>

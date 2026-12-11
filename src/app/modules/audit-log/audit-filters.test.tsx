@@ -116,7 +116,7 @@ describe('los filtros de Quién hizo qué', () => {
     expect(chip(/Fecha/).textContent).toContain('Hoy');
     fireEvent.click(refused);
     await screen.findByText('4 acciones');
-    fireEvent.click(screen.getByRole('button', { name: /Sacó o borró/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Borró o sacó algo/ }));
     await screen.findByText('1 acción');
     fireEvent.click(one('number') as HTMLElement);
     await waitFor(() => expect(server.sent.at(-1)?.path).toBe(today));

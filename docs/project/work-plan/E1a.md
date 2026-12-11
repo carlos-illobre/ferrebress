@@ -1139,7 +1139,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Diseño:** `users.md`, tarea 16; de la tarea 17, la opción de Más de Usuarios (`moreOption`).
 - **Depende de:** E1a.22, E1a.25, E1a.29 y E1a.30.
 - **Ola:** 6 (va a la vez que E1a.40 y E1a.41).
-- **Código común:** ninguno.
+- **Código común:** toma `src/app/modules/audit-log/` (la cinta y los filtros de fecha), sus vistas
+  (`src/app/views/v15/audit-log/` y `views/basic/audit-log/`) y sus conductores de pruebas.
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/02-users/summary.md`; `rules.md` R9.2 y R9.3; `screens.md`.
@@ -1152,6 +1153,10 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
      cambian; las piezas del kit; `shortcuts/keys.ts` de E1a.17.
 - **Entrega:** con `?view=v15`, Más → Usuarios con sus pestañas Usuarios, Roles y Quién hizo qué, cada una
   con su permiso; la tarjeta muestra sesiones y celulares solo con «Cortar sesiones y huellas».
+  Y lo que la maqueta de Quién hizo qué muestra y el modelo no daba, con el cambio del diseño de 05
+  (audit-log.md § 14.5): en el celular, la cinta con las seis personas con más acciones y «Otras N», que
+  se abre y se vuelve a juntar (Zócalo 05 · R4.11, E63); y las fechas como botones juntos (Hoy, Ayer, Esta
+  semana, Este mes y Elegir), en la computadora y en la hoja del celular, en las dos vistas.
 - **Terminado cuando:** Zócalo 02 · E81, E86 y E87 (leídos con 02 · R9.3); las pruebas de los escenarios
   de hoy de Usuarios y Roles con los conductores de la 1.5; las capturas en claro y oscuro, en el celular
   y la computadora; la pestaña Roles se baja al abrirse (users.md § 22); cada permiso y cada grupo lleva el
@@ -1159,7 +1164,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `permission-icons.test.ts`), y Roles y «Sin permiso» de la 1.5 dibujan todos los de
   `permission-icons.ts`, también los que hoy llegan solo con otras pantallas (`calculator`, `calendar`,
   `history` y los demás de los juegos que se bajan a pedido), con una prueba que lo mira; Quién hizo qué,
-  su cinta y sus íconos se bajan al abrir su pestaña (audit-log.md § 10; T181), por debajo de 40 KB
+  su cinta y sus íconos se bajan al abrir su pestaña (audit-log.md § 10; T181), por debajo de 40 KB;
+  Zócalo 05 · E63, con su prueba en las dos vistas, y los escenarios de los filtros de fecha con los
+  botones
   (meta «Abrir una pantalla»); `pnpm check`.
 - **Ojo:** los textos que nombran permisos usan el nombre del catálogo. Lo que se ve según el permiso lo
   decide el modelo con `can()`; la vista solo dibuja.

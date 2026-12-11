@@ -9,6 +9,7 @@ import type {
 } from '@ferrebress/shared/contracts/audit-log';
 import { addDays, businessFormat } from '@ferrebress/shared/time/business';
 import { formatTime } from '../../platform/time.ts';
+import { texts } from './texts.ts';
 
 export type Who = string | 'system' | 'outsider' | undefined;
 export type Dates = { range: Range } | { from: string; until: string } | undefined;
@@ -65,6 +66,19 @@ const dayOf = () => businessFormat('en-CA', { year: 'numeric', month: '2-digit',
 
 export const timeOf = (iso: string) => formatTime(new Date(iso));
 export const shortDateOf = (iso: string) => dateFormat().format(new Date(iso));
+
+// Lo que las dos vistas reciben resuelto. El período del resumen (R4.9): hoy sin fecha, el rango o los
+// días a mano.
+export const periodLabel = (dates: Dates) =>
+  !dates ? texts.total.today : 'range' in dates ? texts.total[dates.range] : texts.total.days;
+// El número del resumen que va marcado: el del color elegido como tipo (R4.9, E35c).
+export const toneOf = (kind: Kind) => (kind && 'tone' in kind ? kind.tone : undefined);
+// Un día de la semana de la cinta (R4.11): «Hoy» o su fecha corta; al mediodía del negocio, así la zona
+// no lo cambia de día.
+export const weekDayLabel = (date: string, today: string) =>
+  date === today ? texts.total.today : shortDateOf(`${date}T15:00:00Z`);
+// Los días elegidos a mano valen con los dos y «desde» no después de «hasta» (R4.5).
+export const datesChosen = (from: string, until: string) => !!from && !!until && from <= until;
 export const businessDay = (iso: string) => dayOf().format(new Date(iso));
 
 // «Hoy, miércoles 4 de noviembre», «Ayer, …» o la fecha sola.

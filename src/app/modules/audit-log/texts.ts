@@ -27,7 +27,7 @@ export const texts = {
     days: 'En esos días',
   },
   refused: 'Rechazos',
-  removed: 'Sacó o borró',
+  removed: 'Borró o sacó algo',
   stripTitle: 'El día, acción por acción',
   stripHint: 'Tocala para ver el día como una grabación',
   stripOpen: 'Ver el día como una grabación',

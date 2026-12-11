@@ -1,12 +1,5 @@
-// La cinta de la 1.5 (R4.11; maqueta desktop/audit-tape y phone/audit-tape): el día como una grabación,
-// a pantalla completa y encima del menú. Arriba el día, cuántas acciones tiene y los siete días de su
-// semana con sus colores; en el medio el tablero; abajo los controles y, como un subtítulo, la acción
-// del cabezal. Se pasa con ← →, los botones, arrastrando o deslizando en el celular, y «Reproducir el
-// día» la recorre sola.
-import type { AuditDay } from '@ferrebress/shared/contracts/audit-log';
 import {
   dayTitle,
-  shortDateOf,
   type TapeState,
   tapeShows,
   texts,
@@ -34,20 +27,18 @@ function Mix({ total, amber, red }: { total: number; amber: number; red: number 
   );
 }
 
-function Week({ day, load }: { day: AuditDay; load: (date: string) => unknown }) {
+function Week({ week, load }: { week: TapeState['week']; load: (date: string) => unknown }) {
   return (
     <div class="week">
-      {day.week.map((one) => (
+      {week.map((one) => (
         <button
           key={one.date}
           type="button"
-          class={`wday${one.date === day.date ? ' is-current' : ''}`}
-          aria-pressed={one.date === day.date}
+          class={`wday${one.current ? ' is-current' : ''}`}
+          aria-pressed={one.current}
           onClick={() => load(one.date)}
         >
-          <span class="wd">
-            {one.date === day.today ? texts.total.today : shortDateOf(`${one.date}T15:00:00Z`)}
-          </span>
+          <span class="wd">{one.label}</span>
           <b class="wn num">{one.total}</b>
           <Mix {...one} />
         </button>
@@ -127,7 +118,7 @@ export function Tape() {
             <span class="t-detail">{texts.tapeLine(tape.events.length)}</span>
           </span>
         </div>
-        {day && <Week day={day} load={(date) => tape.load(date)} />}
+        {day && <Week week={tape.week} load={(date) => tape.load(date)} />}
         <Button
           look="plain"
           icon="x"

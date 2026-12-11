@@ -10,28 +10,23 @@ import {
   texts,
   useAuditLogContext,
 } from '../../../modules/audit-log/model.ts';
+import { placeOn } from '../../../platform/view/pointer.ts';
 import { formatHourOfDay } from '../../../platform/view/time.ts';
 import { Icon } from '../ui/icon/Icon.tsx';
 import './Summary.css';
-
-function totalLabel(dates: ReturnType<typeof useAuditLogContext>['filters']['dates']) {
-  if (!dates) return texts.total.today;
-  return 'range' in dates ? texts.total[dates.range] : texts.total.days;
-}
 
 export function Summary({ today }: { today: string }) {
   const log = useAuditLogContext();
   const { summary, strip } = log.summary;
   if (!summary) return null;
-  const kind = log.filters.kind;
-  const on = (tone: 'amber' | 'red') => !!kind && 'tone' in kind && kind.tone === tone;
+  const on = log.toneOn;
   const number = (tone: 'amber' | 'red', count: number, label: string, icon: 'ban' | 'trash-2') => (
     <button
       type="button"
       class={`surface audit-number audit-${tone}`}
       aria-pressed={on(tone)}
       data-mark=""
-      onClick={() => log.byTone(on(tone) ? undefined : tone)}
+      onClick={() => log.byTone(tone)}
     >
       <Icon name={icon} />
       <span>
@@ -51,7 +46,7 @@ export function Summary({ today }: { today: string }) {
         <Icon name="history" />
         <span>
           <b>{summary.total}</b>
-          {totalLabel(log.filters.dates)}
+          {log.period}
         </span>
       </button>
       {number('amber', summary.amber, texts.refused, 'ban')}
@@ -70,7 +65,7 @@ function Strip({ strip, today }: { strip: StripMark[]; today: string }) {
   // en la más nueva.
   const open = (event: MouseEvent) => {
     const rail = (event.currentTarget as HTMLElement).querySelector('.audit-rail') as HTMLElement;
-    log.openTape(day, stripPick(strip, event, rail).id);
+    log.openTape(day, stripPick(strip, placeOn(event, rail)).id);
   };
   return (
     <button type="button" class="audit-strip" aria-label={texts.stripOpen} onClick={open}>

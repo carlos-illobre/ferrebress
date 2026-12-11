@@ -12,7 +12,7 @@
 1. En Usuarios, tocá la pestaña «Quién hizo qué».
    Captura: desktop-audit-log · tab · Quién hizo qué
 2. Arriba, cuántas acciones hubo hoy, cuántos intentos rechazados y cuántas veces se sacó o se borró algo. Tocá un número para ver solo esas.
-   Captura: desktop-audit-log · numbers · Sacó o borró
+   Captura: desktop-audit-log · numbers · Borró o sacó algo
 3. La lista va de la más nueva a la más vieja, por días. El rojo es lo que saca o borra; el amarillo, lo rechazado. Recorrela con las flechas ↑ ↓.
    Captura: desktop-audit-log · row · Una acción
 4. A la derecha, todo de la acción elegida: qué cambió, a quién y desde qué dispositivo.

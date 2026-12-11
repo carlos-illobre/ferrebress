@@ -1,10 +1,4 @@
-// La cinta (R4.11; maqueta users-who-did-what, variante 3, «La cinta»): un día como una grabación, a
-// pantalla completa. Una fila por persona, un punto por acción y la línea de quién a quién; el
-// cabezal, que se arrastra, se pasa con ← → o los botones, o recorre solo con «Reproducir el día»;
-// tocar una fila aísla a esa persona. La acción del cabezal se lee abajo, como un subtítulo.
-import type { AuditDay } from '@ferrebress/shared/contracts/audit-log';
 import {
-  shortDateOf,
   type TapeState,
   tapeShows,
   texts,
@@ -20,20 +14,18 @@ import { DetailBody } from './Detail.tsx';
 import { TapeBoard } from './TapeBoard.tsx';
 import './Tape.css';
 
-function Week({ day, load }: { day: AuditDay; load: (date: string) => unknown }) {
+function Week({ week, load }: { week: TapeState['week']; load: (date: string) => unknown }) {
   return (
     <div class="tape-week">
-      {day.week.map((one) => (
+      {week.map((one) => (
         <button
           key={one.date}
           type="button"
           class="tape-day"
-          aria-pressed={one.date === day.date}
+          aria-pressed={one.current}
           onClick={() => load(one.date)}
         >
-          <span>
-            {one.date === day.today ? texts.total.today : shortDateOf(`${one.date}T15:00:00Z`)}
-          </span>
+          <span>{one.label}</span>
           <b>{one.total}</b>
           {one.red + one.amber > 0 && (
             <small class="tape-day-marks">
@@ -122,7 +114,7 @@ export function Tape() {
           {texts.close}
         </Button>
         <h1>{texts.title}</h1>
-        {tape.day && <Week day={tape.day} load={(date) => tape.load(date)} />}
+        {tape.day && <Week week={tape.week} load={(date) => tape.load(date)} />}
       </header>
       <Recording tape={tape} wide={log.wide} />
     </section>

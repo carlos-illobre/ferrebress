@@ -5,6 +5,7 @@
 import type { AuditPage } from '@ferrebress/shared/contracts/audit-log';
 import { useState } from 'preact/hooks';
 import {
+  datesChosen,
   hasFilters,
   optionsOf,
   shownValue,
@@ -36,7 +37,7 @@ function Days({ done }: { done: () => void }) {
       />
     </label>
   );
-  const wrong = !days.from || !days.until || days.from > days.until;
+  const wrong = !datesChosen(days.from, days.until);
   return (
     <form
       class="custom-dates"
