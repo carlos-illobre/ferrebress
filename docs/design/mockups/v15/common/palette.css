@@ -80,8 +80,8 @@
 
   /* Señales: menta, amarillo, rosa fuerte. Siempre con texto, nunca solo color */
   --success: #31D0AA; --success-soft: #E4F9F3; --success-text: #0D795C;
-  --urgent: #FFB237;  --urgent-soft: #FFF4DF;  --urgent-text: #9A5E00;
-  --error: #ED4B9E;   --error-soft: #FDEAF3;   --error-text: #C0246F;
+  --urgent: #FFB237;  --urgent-soft: #FFF4DF;  --urgent-text: #975C00;
+  --error: #C94086;   --error-soft: #FDEAF3;   --error-text: #C0246F;
 
   /* Medios de pago: el mismo color en todas partes */
   --cash: #1F9E78;     --cash-soft: #E3F6EF;

@@ -77,6 +77,13 @@ reglas son los mismos que en Zócalo.
 - **R11.10** **Cada medio de pago tiene siempre su color** (efectivo, transferencia, tarjeta y cuenta
   corriente), en las cuatro paletas y en los dos modos (Zócalo 00 · R11.10). El tono puede variar de
   una paleta a otra, pero un medio de pago nunca se confunde con otro ni con la acción principal.
+- **R11.12** **Dos colores con significado no se confunden por un número:** cada medio de pago y cada
+  señal están a una distancia de color (ΔE de 1976) de 20 o más entre sí y de la acción principal, en las
+  cuatro paletas y los dos modos.
+- **R11.13** **El color de error deja leer la letra blanca encima:** en las cuatro paletas y los dos
+  modos, el botón de borrar y todo lo que lleva letra blanca sobre el color de error llega a 4,5:1 de
+  contraste; por eso ese color es más oscuro que el de la maqueta de origen. Lo mismo vale para el número
+  de la pestaña elegida, que va sin fondo propio para leerse sobre la píldora.
 
 ## 12. Lo que ve cada rol
 

@@ -43,7 +43,7 @@ html[data-palette="steel"] {
   /* Señales */
   --success: #22B07D; --success-soft: #E2F6EE; --success-text: #0B7A55;
   --urgent: #F2851E; --urgent-soft: #FFF0E0; --urgent-text: #A34D00;
-  --error: #E5484D; --error-soft: #FDE8E8; --error-text: #C1272D;
+  --error: #D24246; --error-soft: #FDE8E8; --error-text: #C1272D;
   /* Medios de pago */
   --cash: #1F9E78; --cash-soft: #E3F6EF;
   --transfer: #0F86C2; --transfer-soft: #E2F2FB;
@@ -92,7 +92,7 @@ html[data-palette="steel"][data-theme="dark"] {
   /* Señales */
   --success: #2FC48E; --success-soft: #14342A; --success-text: #5EDDB0;
   --urgent: #F59A3C; --urgent-soft: #3B2A17; --urgent-text: #FFB46B;
-  --error: #F0646A; --error-soft: #3F1E22; --error-text: #FF9095;
+  --error: #C25156; --error-soft: #3F1E22; --error-text: #FF9095;
   /* Medios de pago */
   --cash: #2DBE93; --cash-soft: #16362D;
   --transfer: #3FAEE8; --transfer-soft: #15303F;

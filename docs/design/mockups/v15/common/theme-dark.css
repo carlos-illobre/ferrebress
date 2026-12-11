@@ -61,7 +61,7 @@ html[data-theme="dark"] {
   /* Señales: las mismas, con su fondo hondo y su texto claro */
   --success: #31D0AA; --success-soft: #16352F; --success-text: #5EE0BF;
   --urgent: #FFB237;  --urgent-soft: #3A2E1A;  --urgent-text: #FFC867;
-  --error: #ED4B9E;   --error-soft: #3E1F34;   --error-text: #FF7DBF;
+  --error: #C94086;   --error-soft: #3E1F34;   --error-text: #FF7DBF;
 
   /* Medios de pago: el mismo tono, un paso más claro para que se lea sobre lo oscuro */
   --cash: #2DBE93;     --cash-soft: #16362D;

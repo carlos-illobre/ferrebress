@@ -658,7 +658,7 @@ a, .link { color: var(--pine); }
 .tab.is-active { color: var(--on-selected); font-weight: 500; }
 .tab.is-active:hover { background: transparent; color: var(--on-selected); }
 .tab .count { min-width: 20px; height: 20px; font-size: 12px; }
-.tab.is-active .count { background: rgba(255, 255, 255, .25); color: var(--on-selected); }
+.tab.is-active .count { border: 1px solid color-mix(in srgb, var(--on-selected) 45%, transparent); background: none; color: var(--on-selected); }
 .tab-ink { z-index: 0; top: 4px; bottom: 4px; left: 0; height: auto; border-radius: 12px; background: var(--selected); box-shadow: var(--shadow-press); }
 .screen { padding: var(--s5) var(--s8) var(--s5); }
 .offline-banner { border-radius: var(--radius); background: var(--sunken-2); margin: 12px var(--s8) 0; }

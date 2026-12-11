@@ -31,7 +31,7 @@ completas en [rules.md](rules.md).
   datos de clientes (R9.4).
 - **La marca:** el nombre «Ferrebress», el logo oficial (la F de cintas) y «Ferrebress pruebas» en el
   ambiente de pruebas; las paletas son de Zócalo (R13).
-- **Medios de pago:** cada uno con su color, en las cuatro paletas (R11.10).
+- **Medios de pago:** cada uno con su color, en las cuatro paletas (R11.10), a una distancia de color de 20 o más de los otros, de las señales y de la acción (R11.12); el color de error deja leer la letra blanca encima (R11.13).
 
 ## Lo que falta decidir
 

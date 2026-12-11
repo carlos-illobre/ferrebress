@@ -701,7 +701,7 @@ a, .link { color: var(--pine); }
 .ph-tabs .strip { gap: 2px; padding: 3px; border-radius: var(--radius); background: var(--sunken); border: 1px solid var(--border-strong); }
 .ph-tab { z-index: 1; height: 38px; padding: 0 14px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--pine); transition: color var(--time) var(--ease); }
 .ph-tab.is-active { color: var(--on-selected); font-weight: 500; }
-.ph-tab.is-active .count { background: rgba(255, 255, 255, .25); color: var(--on-selected); }
+.ph-tab.is-active .count { border: 1px solid color-mix(in srgb, var(--on-selected) 45%, transparent); background: none; color: var(--on-selected); }
 .ph-tab .count { min-width: 20px; height: 20px; font-size: 12px; }
 .ph-tabs .ink { z-index: 0; top: 3px; bottom: 3px; height: auto; border-radius: 12px; background: var(--selected); box-shadow: var(--shadow-press); }
 .ph-actionbar { background: var(--glass-surface); border-radius: 28px 28px 0 0; padding: 12px var(--pad); }

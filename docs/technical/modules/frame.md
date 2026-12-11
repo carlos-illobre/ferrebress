@@ -419,7 +419,7 @@ impresos, `fullDateOf` (dd/mm/aaaa) (Zócalo 00 · E47, E66, E87).
   servidor de las capturas (`KIT_PAGE`); se abre con `palette`, `theme`, `eye`, `motion` y `layer` en la
   dirección (`tests/screens/kit.spec.ts`). Cada texto se mide contra lo que se pinta debajo de él, también un
   hermano (la píldora de la pestaña elegida), en reposo (`motion=off`). La distancia entre dos colores con
-  significado, y con la acción, es el ΔE de 1976 y pide 20 o más: las reglas no dan un número. La medida
+  significado, y con la acción, es el ΔE de 1976 y pide 20 o más (00 · R11.12). La medida
   obligó a oscurecer `--error` en las cuatro paletas y los dos modos (la letra blanca del botón de borrar no
   llegaba a 4,5:1), el `--urgent-text` de Lavanda claro (4,46:1 sobre lo hundido) y a sacarle el fondo
   blanco translúcido al número de la pestaña elegida.

@@ -30,11 +30,11 @@ Los nombres de los tokens son los de la versión 1, así cada pantalla copiada t
 | La acción principal (Cobrar, Guardar) | `--action` | `#1FC7D4`, hundido `#0098A1` | `primary`, `primaryDark` |
 | Bien | `--success` | `#31D0AA` | `success` |
 | Atención | `--urgent` | `#FFB237` | `warning` |
-| Error | `--error` | `#ED4B9E` | `failure` |
+| Error | `--error` | `#C94086` | `failure` (`#ED4B9E`) más oscuro: la letra blanca del botón de borrar pasa 4,5:1 |
 | Medios de pago | — | efectivo `#1F9E78`, transferencia `#2F7FE0`, tarjeta `#9A5CF0`, cuenta `#C0762A` | Propios: un color fijo por medio, el mismo en todas partes |
 
 Los textos de color sobre blanco usan una variante más oscura de cada señal (`--success-text`
-`#0D795C`, `--urgent-text` `#9A5E00`, `--error-text` `#C0246F`, `--action-text` `#00767E`). En
+`#0D795C`, `--urgent-text` `#975C00`, `--error-text` `#C0246F`, `--action-text` `#00767E`). En
 Lavanda, el verde y el turquesa como texto se oscurecieron un punto para pasar 4,5:1 también sobre
 su fondo suave y sobre el fondo lavanda (00 · R11.11; antes daban 4,2:1).
 
@@ -159,7 +159,7 @@ se usa el del sitio, que se lee mejor sobre la tarjeta.
 | `--pine` / `--pine-2` / `--pine-soft` / `--pine-text` | `#AB85FC` (el `#A881FC` del sitio, un punto más claro: 4,5:1 sobre un campo) / `#9A6AFF` / `#33294D` / `#C2A6FF` | El violeta claro (5,5:1 sobre la tarjeta), su hover, lo elegido y el violeta como texto |
 | `--action` / `--action-strong` / `--action-soft` / `--action-text` | `#1FC7D4` / `#0098A1` / `#15363F` / `#53DEE9` | El mismo turquesa, la única acción fuerte; como texto, `primaryBright` |
 | `--on-action` | `#191326` | `invertedContrast`: la letra sobre turquesa sigue oscura, como decidió Carlos en el piloto |
-| `--success`, `--urgent`, `--error` | Los mismos, con su fondo hondo (`#16352F`, `#3A2E1A`, `#3E1F34`) y su texto un paso más claro (`#5EE0BF`, `#FFC867`, `#FF7DBF`) | Se reconocen igual que en claro (00 · R11.6) |
+| `--success`, `--urgent`, `--error` | Los mismos (el error, `#C94086`, como en claro), con su fondo hondo (`#16352F`, `#3A2E1A`, `#3E1F34`) y su texto un paso más claro (`#5EE0BF`, `#FFC867`, `#FF7DBF`) | Se reconocen igual que en claro (00 · R11.6) |
 | Medios de pago | efectivo `#2DBE93`, transferencia `#5A9CF0`, tarjeta `#B48AF7`, cuenta `#E0954A`, con sus fondos hondos | El mismo tono de cada medio, un paso más claro |
 | Sombras | Negro al 35–85 % | Sobre lo oscuro la sombra violeta no se ve; la separación la dan el borde y la tarjeta más clara que el fondo |
 | `--ring` | `#AB85FC` con halo al 35 % | El foco con el violeta claro |
@@ -218,7 +218,7 @@ capturas de Vender y Catálogo (computadora) y de Vender y Stock (celular) en cl
 | La acción (Cobrar, Guardar) | Naranja herramienta `#F47B20`, letra café | Amarillo de herramienta eléctrica `#FFC21A`, letra marino | Verde brote `#8BC53F`, letra verde oscuro |
 | Lo elegido y los enlaces | Azul petróleo `#1D6F8C` | Azul cobalto `#2D5BD8` | Verde bosque `#2E6B4A` |
 | La pestaña elegida | Café con leche `#83614C` | Gris pizarra `#56667D` | Verde gris `#596B5C` |
-| Bien · aviso · mal | Menta `#2EBD8A` · amarillo `#F5B21E` · frambuesa `#E0405F` | Menta `#22B07D` · **naranja** `#F2851E` · rojo `#E5484D` | **Verde agua** `#1FAE95` · amarillo `#F2B01E` · rojo `#D9434F` |
+| Bien · aviso · mal | Menta `#2EBD8A` · amarillo `#F5B21E` · frambuesa `#D43C5A` | Menta `#22B07D` · **naranja** `#F2851E` · rojo `#D24246` | **Verde agua** `#1FAE95` · amarillo `#F2B01E` · rojo `#D2414D` |
 | Medios de pago | efectivo `#1F9E6E`, transferencia `#2E78D2`, tarjeta `#8E58D6`, cuenta corriente **marrón** `#8F5428` | efectivo `#1F9E78`, transferencia **celeste** `#0F86C2`, tarjeta `#8B5CF6`, cuenta corriente `#B8692A` | efectivo `#18936F`, transferencia `#2F7FD0`, tarjeta `#8D5CD9`, cuenta corriente `#B8702E` |
 | Oscuro | Fondo `#0C0907`, tarjeta `#2A2420`, naranja `#F7892F`, petróleo claro `#55B6D6` | Fondo `#07090D`, tarjeta `#1F242C`, el mismo amarillo, cobalto claro `#7A9CFF` | Fondo `#070A08`, tarjeta `#222823`, brote `#9AD14B`, bosque claro `#6CC497` |
 
@@ -256,6 +256,16 @@ apretar.
 | Lavanda | oscuro | 13,2 | 17,8 | 7,1 | 9,6 | 4,5 (`#9D97B1`) | 8,8 | 5,2 | 5,8 | 7,3 |
 
 Los textos de las señales sobre la tarjeta y sobre su fondo suave también pasan 4,5:1 en las tres.
+
+**Lo que corrigió la medida en un navegador** (la regla manda sobre la maqueta; 00 · R11.13): el color de
+error (`--error`) es más oscuro en las cuatro paletas y los dos modos, para que la letra blanca del botón
+de borrar pase 4,5:1 (Lavanda `#C94086` en los dos modos; Arcilla `#D43C5A` y `#C64B61`; Acero `#D24246` y
+`#C25156`; Bosque `#D2414D` y `#C84B55`, claro y oscuro); el `--urgent-text` de Lavanda claro es `#975C00`
+(4,5:1 sobre lo hundido); y el número de la pestaña elegida va sin fondo propio, con un borde del color de
+su letra, porque el blanco translúcido debajo lo dejaba por debajo de 4,5:1. El anillo del campo con error
+(`--ring-error`) sigue con el tono de antes: es un borde, no un fondo de letra. Dos colores con significado
+(cada medio de pago, cada señal y la acción) se distinguen cuando su distancia (ΔE de 1976) es de 20 o más
+(00 · R11.12).
 Lavanda va por defecto: su secundario (`--text-2`) pasó de `#7A6EAA` (4,1:1 sobre el fondo) a
 `#6E629F` (4,8:1 sobre el fondo, 5,3:1 sobre la tarjeta, 4,5:1 sobre un campo; se había propuesto
 `#6F63A0`, que sobre un campo da 4,46:1). Lo elegido en un interruptor (`--selected`) lo sigue:

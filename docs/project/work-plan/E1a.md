@@ -1052,8 +1052,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Ojo:** un valor que no da se corrige en la hoja de tokens, igual en el celular y la computadora; si
   cambia un color de la maqueta, se para y se le muestra a Carlos (es un cambio de interfaz). **No se
   cumplió:** el paquete oscureció `--error` en las cuatro paletas y los dos modos, `--urgent-text` de
-  Lavanda claro y el número de la pestaña elegida sin mostrárselo; está en «Lo que decide Carlos» de la
-  revisión de la ola 5, y hasta que decida la maqueta sigue con los valores de antes.
+  Lavanda claro y el número de la pestaña elegida sin mostrárselo. Carlos los aprobó después, con el umbral
+  de ΔE 20 (00 · R11.12 y R11.13), y la maqueta tiene los mismos valores.
 
 ### E1a.35 · El armado de la aplicación y `?view=v15`
 
