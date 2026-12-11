@@ -72,6 +72,8 @@
     --urgent: #555555;
     --urgent-soft: #f0f0f0;
     --urgent-text: #222222;
+    --wa-bg: #f0f0f0;
+    --wa-border: #bbbbbb;
     --wash: none;
     color-scheme: light;
   }

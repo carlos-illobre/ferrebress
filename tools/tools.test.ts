@@ -36,7 +36,13 @@ describe('findBrokenLinks', () => {
 describe('findLongFiles', () => {
   it('avisa los archivos de código que pasan el máximo de líneas', () => {
     const long = 'x\n'.repeat(maxLinesPerFile);
-    const root = project({ 'src/long.ts': long, 'src/short.ts': 'x', 'tools/a.css': 'x' });
+    const root = project({
+      'src/long.ts': long,
+      'src/short.ts': 'x',
+      'tools/a.css': 'x',
+      // Las hojas de la maqueta se copian tal cual (ADR-034).
+      'src/app/views/v15/mockup/common/v15.css': long,
+    });
     expect(findLongFiles(root)).toEqual([
       `src/long.ts: ${maxLinesPerFile + 1} líneas (máximo ${maxLinesPerFile})`,
     ]);
@@ -46,7 +52,10 @@ describe('findLongFiles', () => {
 describe('findCrowdedFolders', () => {
   it('avisa las carpetas de código con más archivos que el máximo, sin contar las pruebas', () => {
     const files: Record<string, string> = { 'docs/a.md': '' };
-    for (let i = 0; i <= maxFilesPerFolder; i++) files[`src/big/f${i}.ts`] = '';
+    for (let i = 0; i <= maxFilesPerFolder; i++) {
+      files[`src/big/f${i}.ts`] = '';
+      files[`src/app/views/v15/mockup/common/f${i}.css`] = '';
+    }
     for (let i = 0; i < maxFilesPerFolder; i++) {
       files[`src/ok/f${i}.ts`] = '';
       files[`src/ok/f${i}.test.ts`] = '';

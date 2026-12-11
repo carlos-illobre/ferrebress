@@ -1,0 +1,118 @@
+/* =========================================================================
+   Ferrebress · maqueta versión 1.5 · la paleta, la letra y las formas
+   Una sola para la computadora (v15.css) y el celular (phone.css): las dos la
+   importan. El espíritu de PancakeSwap (@pancakeswap/uikit, tema claro), no su
+   marca: fondo lavanda casi blanco, tarjetas blancas de radio 24, un solo
+   color de acción (turquesa), violeta para lo secundario, textos en violeta
+   muy oscuro y lila apagado, letra redondeada (Kanit) en títulos y números.
+   Los nombres de los tokens son los de la versión 1, para que las pantallas
+   de la 1 se puedan rehacer sin cambiar el CSS que ya usa esos nombres.
+   ========================================================================= */
+
+@font-face { font-family: "Kanit"; src: url("fonts/kanit-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Kanit"; src: url("fonts/kanit-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "Kanit"; src: url("fonts/kanit-600.woff2") format("woff2"); font-weight: 600 800; font-style: normal; font-display: block; }
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191-2193, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/manrope-latin-ext.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: block;
+  unicode-range: U+0100-024F, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  /* Fondo lavanda casi blanco, tarjetas blancas */
+  --background: #F5F2FC;
+  --wash: linear-gradient(139.73deg, #EEFCFE 0%, #F4F0FD 55%, #F7F4FD 100%);
+  --sunken: #EEEAF4;          /* campos, botones suaves (input de PancakeSwap) */
+  --sunken-2: #E3DCF1;
+  --surface: #FFFFFF;
+  --surface-hover: #FAF8FE;
+  --pressed: #F1EDF8;
+  --border: #E7E3EB;          /* cardBorder */
+  --border-strong: #D7CAEC;   /* inputSecondary */
+
+  /* Textos: violeta muy oscuro y lila apagado */
+  --ink: #280D5F;
+  --text-2: #6E629F;          /* Lavanda va por defecto: 4,9:1 sobre el fondo, 5,4:1 sobre la tarjeta, 4,5:1 sobre un campo */
+  --text-3: #6E61A2;          /* 4,5:1 también sobre un campo (00 · R11.11): el tono del secundario; lo separa el tamaño */
+  --on-dark: #FFFFFF;
+
+  /* Violeta: lo secundario, los enlaces, dónde estoy, lo elegido, la marca del teclado.
+     (Se llama «pine» como en la versión 1 para no rehacer las pantallas.) */
+  --pine: #7645D9;
+  --pine-2: #6534C8;
+  --pine-soft: #EFE8FD;
+  --pine-text: #6A3BCB;
+
+  /* Turquesa: la única acción fuerte de cada pantalla (Cobrar, Guardar) */
+  --action: #1FC7D4;
+  --action-strong: #0098A1;
+  --action-soft: #E5FBFD;
+  --action-text: #00767E;
+  --on-action: #280D5F; /* letra sobre turquesa: violeta oscuro, contraste 8:1 */
+
+  /* Lo elegido en un interruptor (la pestaña, el segmento, el filtro): lila lleno con letra blanca */
+  --selected: #6E629F; --on-selected: #FFFFFF;
+  /* Lo que flota encima con letra clara (la tostada, el globo del menú minimizado) */
+  --float: #280D5F; --on-float: #FFFFFF;
+  /* Las rayas entre renglones de una lista o tabla */
+  --rule: #F1EEF5;
+  /* La letra sobre el violeta lleno (una marca, un paso, un mensaje propio) */
+  --on-pine: #FFFFFF;
+  /* La letra de un aviso sobre su fondo suave (un paso más oscura que el color de la señal) */
+  --notice-urgent: #5E3D00; --notice-error: #7D1D15; --notice-success: #0B5434;
+
+  /* Lo que tapa la pantalla detrás de una capa; la sombra hundida de un campo */
+  --backdrop: rgba(69, 42, 122, .32);
+  --shadow-field: inset 0 2px 2px -1px rgba(74, 74, 104, .1);
+  /* Lo de afuera del teléfono, si la ventana es más ancha que él */
+  --stage: #1E0A47;
+  /* La serie «el año pasado» de los gráficos de Negocio y las flechas de Procesos */
+  --series-prev: #CEC8BA; --flow-edge: #9AA09A;
+  /* El QR de la entrada va siempre sobre blanco: su tinta y lo que se le encima, en los dos modos */
+  --qr-ink: #280D5F; --qr-accent: #7645D9; --qr-muted: #6E629F;
+
+  /* Señales: menta, amarillo, rosa fuerte. Siempre con texto, nunca solo color */
+  --success: #31D0AA; --success-soft: #E4F9F3; --success-text: #0D795C;
+  --urgent: #FFB237;  --urgent-soft: #FFF4DF;  --urgent-text: #975C00;
+  --error: #C94086;   --error-soft: #FDEAF3;   --error-text: #C0246F;
+
+  /* Medios de pago: el mismo color en todas partes */
+  --cash: #1F9E78;     --cash-soft: #E3F6EF;
+  --transfer: #2F7FE0; --transfer-soft: #E6F0FC;
+  --card: #9A5CF0;     --card-soft: #F1E9FE;
+  --account: #C0762A;  --account-soft: #FBEFE2;
+  --credit-balance: #0D795C; --credit-balance-soft: #E4F9F3;
+
+  /* Letra: Kanit (redondeada) en títulos, números, botones y pestañas; Manrope en el texto corrido */
+  --font-display: "Kanit", "Manrope", system-ui, sans-serif;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Espacios: múltiplos de 4 */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px;
+
+  /* Radios: grandes y amables */
+  --radius-sm: 12px; --radius: 16px; --radius-card: 24px; --radius-sheet: 32px; --radius-round: 999px;
+
+  /* Relieve: muy suave. Los botones llevan una línea oscura abajo (el «leve relieve») */
+  --shadow-1: 0 2px 12px -8px rgba(25, 19, 38, .10), 0 1px 1px rgba(25, 19, 38, .05);
+  --shadow-2: 0 10px 28px -14px rgba(40, 13, 95, .22), 0 1px 2px rgba(25, 19, 38, .05);
+  --shadow-3: 0 28px 60px -20px rgba(40, 13, 95, .35), 0 4px 14px rgba(40, 13, 95, .08);
+  --shadow-up: 0 -12px 30px -16px rgba(40, 13, 95, .25), 0 -1px 0 rgba(40, 13, 95, .05);
+  --shadow-action: inset 0 -2px 0 rgba(14, 14, 44, .28);
+  --shadow-press: inset 0 -1px 0 rgba(14, 14, 44, .18);
+  --ring: 0 0 0 1px #7645D9, 0 0 0 4px rgba(118, 69, 217, .28);
+  --ring-error: 0 0 0 1px #ED4B9E, 0 0 0 4px rgba(237, 75, 158, .2);
+
+  /* Movimiento: solo transform y opacity */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --ease-out: cubic-bezier(.4, 0, 1, 1);
+  --spring: cubic-bezier(.34, 1.4, .64, 1);
+  --time-micro: 120ms; --time: 200ms; --time-nav: 320ms;
+}

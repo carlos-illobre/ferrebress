@@ -8,7 +8,7 @@
     "**/node_modules/**",
     "**/dist/**",
     "**/*.generated.ts",
-    "src/app/views/v15/styles/tokens.css",
+    "src/app/views/v15/mockup/**",
     "src/app/views/v15/ui/icon/**"
   ],
   "absolute": false,

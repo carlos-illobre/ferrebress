@@ -632,8 +632,9 @@ constitución, «Trabajo en paralelo»; la 14 y la 15 no dependen de nada):
     de los medios de pago y lo impreso en neutro; y `platform/appearance/theme.ts`, nuevo y genérico, con el guion de
     antes de dibujar. Elegir la paleta (`platform/appearance/palette.ts`) es de `device-settings`. Pruebas: 00 ·
     E69, E70, E72 a E74 y E77; cada hoja de paleta solo redefine variables de color; el arranque bajo el
-    tope de `pnpm boot`. En el código: `styles/index.css` junta, en este orden, `tokens.css` (Lavanda
-    clara, la letra y las formas), `dark.css`, `payment-methods.css`, las tres paletas y `print.css`;
+    tope de `pnpm boot`. En el código: `styles/index.css` junta, en este orden, la copia de la maqueta
+    en `mockup/common/` (`palette.css`: Lavanda clara, la letra, las formas y los medios de pago;
+    `theme-dark.css`; `v15.css` desde 900 px y `phone.css` por debajo; las tres paletas) y `print.css` (ADR-034);
     el modo es `platform/appearance/theme.ts` (`bootTheme`, `setMode`, `toggleMode`, `followDevice`,
     `nextMode` y el `Store` `mode`), que vive en una carpeta porque `platform/` ya tiene 20 archivos y
     ahí va también `palette.ts`. Llamar a `bootTheme()` antes de montar, y en la página antes del primer

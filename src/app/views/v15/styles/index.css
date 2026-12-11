@@ -1,12 +1,13 @@
-/* La hoja de arranque de la 1.5: los tokens, la letra de la raíz, el modo oscuro, los medios de pago,
-   las tres paletas y lo impreso, en este orden (cada una pisa a la anterior; payment-methods antes que
-   las paletas, que redefinen sus colores). Van todas de entrada: son chicas y así la entrada y
-   Configuración abren sin red y sin parpadeo. */
-@import "./tokens.css";
-@import "./base.css";
-@import "./dark.css";
-@import "./payment-methods.css";
-@import "./palettes/clay.css";
-@import "./palettes/steel.css";
-@import "./palettes/forest.css";
+/* La hoja de arranque de la 1.5 (ADR-034): la base de la copia de la maqueta, tomada una vez en mockup/common/ (la
+   paleta y la letra, el modo oscuro, el kit de la computadora desde 900 px y el del celular por debajo, y
+   las tres paletas), y lo propio que la maqueta no dibuja: lo impreso. El orden es el de la maqueta: cada
+   hoja pisa a la anterior. Van todas de entrada: son chicas y así la entrada y Configuración abren sin red
+   y sin parpadeo. */
+@import "../mockup/common/palette.css";
+@import "../mockup/common/theme-dark.css";
+@import "../mockup/common/v15.css" (min-width: 900px);
+@import "../mockup/common/phone.css" (max-width: 899px);
+@import "../mockup/common/palettes/clay.css";
+@import "../mockup/common/palettes/steel.css";
+@import "../mockup/common/palettes/forest.css";
 @import "./print.css";

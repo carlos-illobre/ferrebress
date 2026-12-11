@@ -214,7 +214,7 @@ usan solo la variable, y el modo lo pone una marca en la raíz del documento, fi
 para que no parpadee al abrir. La elección se guarda en el dispositivo (`localStorage`, sin persona,
 sin servidor y sin espejo); sin elección, manda `prefers-color-scheme`. **Las paletas** (04 · R11:
 `lavender`, la de arranque, `clay`, `steel` y `forest`) son otro juego de valores de las mismas
-variables de color, con su claro y su oscuro: cada una, una hoja de `styles/palettes/` que redefine
+variables de color, con su claro y su oscuro: cada una, una hoja de la copia de la maqueta (`mockup/common/palettes/`) que redefine
 solo colores bajo una segunda marca en la raíz (`data-palette`), sola y combinada con la del modo
 (`[data-palette="clay"]` y `[data-palette="clay"][data-theme="dark"]`), con más especificidad que
 `:root` y que el modo para no depender del orden de carga. Lavanda es la de `:root` y no lleva hoja.

@@ -1,5 +1,5 @@
 // El modo claro u oscuro, para cualquier aplicación: lo que se ve lo decide el atributo `data-theme`
-// de <html>, que las hojas de estilo leen (views/v15/styles/dark.css). De entrada manda el sistema;
+// de <html>, que las hojas de estilo leen (views/v15/mockup/common/theme-dark.css). De entrada manda el sistema;
 // una vez que la persona elige, manda lo elegido, guardado en el dispositivo y no en el servidor ni
 // en el espejo (00 · R11.3, R11.4). Cambiar es un fundido de opacidad, y en el acto si las
 // animaciones están apagadas (R11.5). Sin nada del negocio: ni qué dibuja el botón ni sus textos.

@@ -1,0 +1,118 @@
+/* =========================================================================
+   Ferrebress · maqueta versión 1.5 · paleta en prueba «Arcilla»
+   Cálida: crema de mostrador, naranja de herramienta para la acción y azul petróleo para lo elegido.
+   Redefine solo los colores de palette.css y theme-dark.css (y los pocos tokens de
+   color de v15.css y phone.css), con los mismos nombres. La letra, los radios, las
+   formas de las sombras, los espacios y las piezas son los de siempre.
+   La carga el kit cuando se elige con ?palette=clay o en el panel «Estados»
+   (localStorage «v15-palette»); pone html[data-palette="clay"].
+   Contraste (WCAG), claro:
+     Texto sobre la tarjeta: 16.4:1
+     Texto sobre el fondo: 15.2:1
+     Texto sobre un campo: 13.9:1
+     Secundario sobre la tarjeta: 5.6:1
+     Secundario sobre el fondo: 5.1:1
+     Letra sobre la acción: 6.0:1
+   Oscuro:
+     Texto sobre la tarjeta: 13.7:1
+     Texto sobre el fondo: 17.8:1
+     Texto sobre un campo: 11.5:1
+     Secundario sobre la tarjeta: 7.8:1
+     Secundario sobre el fondo: 10.1:1
+     Letra sobre la acción: 7.2:1
+   ========================================================================= */
+
+html[data-palette="clay"] {
+  /* Fondo y tarjetas */
+  --background: #FBF5EE;
+  --wash: linear-gradient(139.73deg, #FFF3E6 0%, #FBF4EC 55%, #F9F5F0 100%);
+  --sunken: #F3EBE2; --sunken-2: #EADDCF;
+  --surface: #FFFFFF; --surface-hover: #FFFAF5; --pressed: #F6EEE5;
+  --border: #EDE3D9; --border-strong: #E0CDBA;
+  /* Textos */
+  --ink: #2E1B10; --text-2: #83614C; --text-3: #7F6656; --on-dark: #FFFFFF;
+  /* El secundario: lo elegido, los enlaces, dónde estoy */
+  --pine: #1D6F8C; --pine-2: #165A73; --pine-soft: #E3F0F4; --pine-text: #17617B;
+  /* La única acción fuerte */
+  --action: #F47B20; --action-strong: #E0691A; --action-soft: #FFF0E3; --action-text: #A84B06;
+  --on-action: #2E1B10;
+  --selected: #83614C; --on-selected: #FFFFFF;
+  --float: #2E1B10; --on-float: #FFFFFF;
+  --rule: #F4EDE6; --on-pine: #FFFFFF;
+  --notice-urgent: #5E3D00; --notice-error: #7D1A24; --notice-success: #0B5434;
+  /* Señales */
+  --success: #2EBD8A; --success-soft: #E3F7EF; --success-text: #0F7A56;
+  --urgent: #F5B21E; --urgent-soft: #FFF5DC; --urgent-text: #8A5700;
+  --error: #D43C5A; --error-soft: #FDE8EC; --error-text: #BB2445;
+  /* Medios de pago */
+  --cash: #1F9E6E; --cash-soft: #E2F5EC;
+  --transfer: #2E78D2; --transfer-soft: #E6EFFB;
+  --card: #8E58D6; --card-soft: #F1E9FC;
+  --account: #8F5428; --account-soft: #F5EAE0;
+  --credit-balance: #0F7A56; --credit-balance-soft: #E3F7EF;
+  /* Lo apagado y lo que va sobre un color suave */
+  --disabled-text: #C9B8AA;
+  --on-soft: rgba(255, 255, 255, .6);
+  --glass-bg: rgba(251, 245, 238, .92); --glass-surface: rgba(255, 255, 255, .94);
+  /* Lo que tapa detrás de una capa; afuera del teléfono; el año pasado en los gráficos; las flechas de Procesos */
+  --backdrop: rgba(74, 42, 20, .32); --stage: #1F120A;
+  --series-prev: #D8CBBE; --flow-edge: #A8998C;
+  /* El QR de la entrada, siempre sobre blanco (vale también en oscuro) */
+  --qr-ink: #2E1B10; --qr-accent: #1D6F8C; --qr-muted: #83614C;
+  /* Sombras: el color, nada más (la forma es la de siempre) */
+  --shadow-1: 0 2px 12px -8px rgba(74, 42, 20, .10), 0 1px 1px rgba(74, 42, 20, .05);
+  --shadow-2: 0 10px 28px -14px rgba(74, 42, 20, .22), 0 1px 2px rgba(74, 42, 20, .05);
+  --shadow-3: 0 28px 60px -20px rgba(74, 42, 20, .35), 0 4px 14px rgba(74, 42, 20, .08);
+  --shadow-up: 0 -12px 30px -16px rgba(74, 42, 20, .25), 0 -1px 0 rgba(74, 42, 20, .05);
+  --shadow-action: inset 0 -2px 0 rgba(74, 42, 20, .28);
+  --shadow-press: inset 0 -1px 0 rgba(74, 42, 20, .18);
+  --shadow-field: inset 0 2px 2px -1px rgba(74, 42, 20, .1);
+  --ring: 0 0 0 1px #1D6F8C, 0 0 0 4px rgba(29, 111, 140, .28);
+  --ring-error: 0 0 0 1px #E0405F, 0 0 0 4px rgba(224, 64, 95, .2);
+}
+
+html[data-palette="clay"][data-theme="dark"] {
+  /* Fondo y tarjetas */
+  --background: #0C0907;
+  --wash: linear-gradient(139.73deg, #140E0A 0%, #130E0B 55%, #0A0806 100%);
+  --sunken: #3A302A; --sunken-2: #463A32;
+  --surface: #2A2420; --surface-hover: #322B26; --pressed: #3A322C;
+  --border: #3D342E; --border-strong: #5A4C42;
+  /* Textos */
+  --ink: #FBF1E8; --text-2: #CDB4A2; --text-3: #A99687; --on-dark: #FFFFFF;
+  /* El secundario: lo elegido, los enlaces, dónde estoy */
+  --pine: #55B6D6; --pine-2: #3FA4C6; --pine-soft: #1C3540; --pine-text: #86CDE5;
+  /* La única acción fuerte */
+  --action: #F7892F; --action-strong: #DC7420; --action-soft: #3D2716; --action-text: #FFA563;
+  --on-action: #24150B;
+  --selected: #8E5E42; --on-selected: #FFFFFF;
+  --float: #3E352F; --on-float: #FBF1E8;
+  --rule: #362E29; --on-pine: #0C1D24;
+  --notice-urgent: #FFD58F; --notice-error: #FFB3BF; --notice-success: #9FEBD5;
+  /* Señales */
+  --success: #34C892; --success-soft: #17342A; --success-text: #62DDAF;
+  --urgent: #F5B21E; --urgent-soft: #3A2F17; --urgent-text: #FFC95C;
+  --error: #C64B61; --error-soft: #40202A; --error-text: #FF8FA4;
+  /* Medios de pago */
+  --cash: #2DBE88; --cash-soft: #16352A;
+  --transfer: #5A9AF0; --transfer-soft: #1A2B42;
+  --card: #B48AF7; --card-soft: #31274A;
+  --account: #C98A55; --account-soft: #3A2A1B;
+  --credit-balance: #62DDAF; --credit-balance-soft: #17342A;
+  /* Lo apagado y lo que va sobre un color suave */
+  --disabled-text: #857467;
+  --on-soft: rgba(255, 255, 255, .1);
+  --glass-bg: rgba(22, 17, 15, .92); --glass-surface: rgba(42, 36, 32, .95);
+  /* Lo que tapa detrás de una capa; el año pasado en los gráficos; las flechas de Procesos */
+  --backdrop: rgba(0, 0, 0, .6);
+  --series-prev: #5A4C42; --flow-edge: #75665B;
+  /* Sombras: el color, nada más (la forma es la de siempre) */
+  --shadow-1: 0 2px 12px -6px rgba(0, 0, 0, .55), 0 1px 1px rgba(0, 0, 0, .35);
+  --shadow-2: 0 12px 30px -14px rgba(0, 0, 0, .75), 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-3: 0 28px 60px -20px rgba(0, 0, 0, .85), 0 4px 14px rgba(0, 0, 0, .45);
+  --shadow-up: 0 -12px 30px -16px rgba(0, 0, 0, .7), 0 -1px 0 rgba(255, 255, 255, .04);
+  --shadow-action: inset 0 -2px 0 rgba(0, 0, 0, .32);
+  --shadow-press: inset 0 -1px 0 rgba(0, 0, 0, .3);
+  --ring: 0 0 0 1px #55B6D6, 0 0 0 4px rgba(85, 182, 214, .35);
+  --ring-error: 0 0 0 1px #EF5A75, 0 0 0 4px rgba(239, 90, 117, .3);
+}

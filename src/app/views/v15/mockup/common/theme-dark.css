@@ -1,0 +1,82 @@
+/* =========================================================================
+   Ferrebress · maqueta versión 1.5 · el modo oscuro
+   Las mismas variables que palette.css, con los valores del tema oscuro de
+   @pancakeswap/uikit (darkColors). Se activa con html[data-theme="dark"]:
+   se carga DESPUÉS de palette.css (o de v15.css / phone.css) y pisa solo los
+   colores y las sombras; la letra, los espacios, los radios y el movimiento
+   son los mismos. El porqué de cada valor: ../design-notes.md, «El modo oscuro».
+
+   Cómo se elige el modo: theme.js (la entrada) y el marco (frame.js,
+   phone-frame.js). De entrada, como el dispositivo (prefers-color-scheme);
+   si se tocó el sol y la luna, lo elegido (localStorage «v15-theme»).
+   v15.css y phone.css lo importan, y al final tienen lo que cada pieza del
+   kit necesita en oscuro (html[data-theme="dark"] …).
+   ========================================================================= */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Fondo casi negro; tarjetas gris violáceo; campos violeta hondo */
+  --background: #08060B;          /* background */
+  --wash: linear-gradient(139.73deg, #0D1118 0%, #120D1B 55%, #09070D 100%); /* bubblegum (#313D5C → #3D2A54), apagado */
+  --sunken: #372F47;              /* input */
+  --sunken-2: #433A57;            /* input, un paso más claro (hover) */
+  --surface: #27262C;             /* backgroundAlt */
+  --surface-hover: #2F2D36;
+  --pressed: #353240;
+  --border: #383241;              /* cardBorder */
+  --border-strong: #524B63;       /* disabled: inputSecondary (#262130) no se ve sobre la tarjeta */
+
+  /* Textos: lila casi blanco y lila apagado */
+  --ink: #F4EEFF;                 /* text */
+  --text-2: #B8ADD2;              /* textSubtle */
+  --text-3: #9D97B1;              /* 4,5:1 sobre un campo, 5,4:1 sobre la tarjeta (00 · R11.11) */
+  --on-dark: #FFFFFF;
+
+  /* Violeta: más claro para que se lea sobre lo oscuro */
+  --pine: #AB85FC;                /* secondary del sitio de hoy (#A881FC), un punto más claro: 4,5:1 sobre un campo (00 · R11.11) */
+  --pine-2: #9A6AFF;              /* secondary de uikit 0.64: el hover */
+  --pine-soft: #33294D;           /* el violeta al 20 % sobre la tarjeta: lo elegido, la ayuda abierta */
+  --pine-text: #C2A6FF;           /* violeta sobre pine-soft */
+
+  /* Turquesa: el mismo, la única acción fuerte */
+  --action: #1FC7D4;              /* primary */
+  --action-strong: #0098A1;       /* primaryDark */
+  --action-soft: #15363F;         /* el turquesa al 15 % sobre la tarjeta */
+  --action-text: #53DEE9;         /* primaryBright: turquesa como texto */
+  --on-action: #191326;           /* invertedContrast: la letra sobre turquesa sigue oscura (decisión del piloto) */
+
+  /* Lo elegido: el lila de claro (#6E629F) sobre lo oscuro se confunde con el texto; un violeta medio, letra blanca 5,6:1 */
+  --selected: #6B55B5; --on-selected: #FFFFFF;
+  /* Lo que flota: un paso más claro que la tarjeta, con borde, y la letra clara */
+  --float: #3A3349; --on-float: #F4EEFF;
+  --rule: #322D3A;
+  /* Sobre el violeta claro de oscuro, la letra va oscura (7:1) */
+  --on-pine: #1A1030;
+  --notice-urgent: #FFD58F; --notice-error: #FFB0D6; --notice-success: #9FEBD5;
+
+  --backdrop: rgba(0, 0, 0, .6);
+  --series-prev: #5A5368; --flow-edge: #6E6880;
+
+  /* Señales: las mismas, con su fondo hondo y su texto claro */
+  --success: #31D0AA; --success-soft: #16352F; --success-text: #5EE0BF;
+  --urgent: #FFB237;  --urgent-soft: #3A2E1A;  --urgent-text: #FFC867;
+  --error: #C94086;   --error-soft: #3E1F34;   --error-text: #FF7DBF;
+
+  /* Medios de pago: el mismo tono, un paso más claro para que se lea sobre lo oscuro */
+  --cash: #2DBE93;     --cash-soft: #16362D;
+  --transfer: #5A9CF0; --transfer-soft: #1A2B42;
+  --card: #B48AF7;     --card-soft: #31274A;
+  --account: #E0954A;  --account-soft: #3A2A1B;
+  --credit-balance: #5EE0BF; --credit-balance-soft: #16352F;
+
+  /* Relieve: sobre lo oscuro la sombra casi no se ve; manda el borde */
+  --shadow-1: 0 2px 12px -6px rgba(0, 0, 0, .55), 0 1px 1px rgba(0, 0, 0, .35);
+  --shadow-2: 0 12px 30px -14px rgba(0, 0, 0, .75), 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow-3: 0 28px 60px -20px rgba(0, 0, 0, .85), 0 4px 14px rgba(0, 0, 0, .45);
+  --shadow-up: 0 -12px 30px -16px rgba(0, 0, 0, .7), 0 -1px 0 rgba(255, 255, 255, .04);
+  --shadow-action: inset 0 -2px 0 rgba(0, 0, 0, .32);
+  --shadow-press: inset 0 -1px 0 rgba(0, 0, 0, .3);
+  --ring: 0 0 0 1px #AB85FC, 0 0 0 4px rgba(171, 133, 252, .35);
+  --ring-error: 0 0 0 1px #ED4B9E, 0 0 0 4px rgba(237, 75, 158, .3);
+}

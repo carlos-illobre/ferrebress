@@ -172,7 +172,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Depende de:** de otras entregas, E1a.04 (los tokens de `views/v15/styles/` y las hojas de las paletas) y
   E1a.25 (el sol y la luna).
 - **Ola:** 1 (va a la vez que E1b.01 a E1b.03, E1b.05, E1b.23 y E1b.26).
-- **Código común:** toma `src/app/platform/appearance/palette.ts`, `src/app/views/v15/styles/palettes/`, la hoja de
+- **Código común:** toma `src/app/platform/appearance/palette.ts`, `src/app/views/v15/mockup/common/palettes/`, la hoja de
   impresión neutra y el guion que pone las marcas antes de dibujar.
 - **Esfuerzo:** medio.
 - **Leer:**
@@ -700,7 +700,7 @@ de E2.01, E2.03, E2.06 y E2.08; el cierre es E1b.30.
 - **Terminado cuando:** `main.ts` monta solo `views/v15/` y `?view=` ya no se lee; no queda nada de
   `views/basic/` ni de sus capturas y conductores; todas las pruebas de captura y de punta a punta
   pasan sin `?view=v15`; la constitución nombra `src/app/views/v15/ui/` y `views/v15/styles/` como
-  código común; `.jscpd.json` ya no ignora `views/v15/styles/tokens.css` ni `views/v15/ui/icon/**` (se
+  código común; `.jscpd.json` ya no ignora `views/v15/mockup/**` ni `views/v15/ui/icon/**` (se
   ignoraban por parecerse a la hoja y a los íconos de `views/basic/`); el arranque dentro de `pnpm boot`; `pnpm check`.
 - **Ojo:** Anomalías es la última pantalla que vive en `views/basic/`: este paquete espera su vista 1.5
   (E1b.29). Las demás pantallas de la 1.5 que llegan después (Stock, Clientes…) nacen en `views/v15/`.

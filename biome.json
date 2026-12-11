@@ -11,7 +11,8 @@
       "!.claude",
       "!**/coverage",
       "!**/*.svg",
-      "!**/*.generated.ts"
+      "!**/*.generated.ts",
+      "!src/app/views/v15/mockup"
     ]
   },
   "formatter": {

@@ -337,7 +337,7 @@ navegador sin pantalla: el evento del navegador se simula.
    3 y 4.
 6. Las revisiones del código y de seguridad (paso 7), y el manual (paso 9).
 7. Los colores (§ 12): primero el código común (`platform/appearance/palette.ts`, las hojas de
-   `styles/palettes/` y la impresión neutra); después el renglón «Colores», con sus capturas.
+   `mockup/common/palettes/`, copiadas de la maqueta, y la impresión neutra); después el renglón «Colores», con sus capturas.
    Depende de la maqueta aprobada del renglón y de la del modo oscuro de cada paleta.
 
 ## 12. Los colores (R11)
@@ -345,8 +345,8 @@ navegador sin pantalla: el evento del navegador se simula.
 - **Lo que sirve a cualquier aplicación,** en `platform/appearance/palette.ts`, junto al modo: la lista de
   paletas, leer y validar lo guardado (`palette`, § 2), poner `data-palette` en `<html>` y avisar el
   cambio. No sabe nada del negocio ni de la persona. Lavanda no pone la marca: es la de `:root`.
-- **Las hojas,** una por paleta en `styles/palettes/`, redefinen solo variables de color, con los
-  mismos nombres de `tokens.css`, bajo `[data-palette="<id>"]` y
+- **Las hojas,** una por paleta en `mockup/common/palettes/` (la copia de la maqueta), redefinen solo variables de color, con los
+  mismos nombres de `palette.css`, bajo `[data-palette="<id>"]` y
   `[data-palette="<id>"][data-theme="dark"]` (architecture.md, «Un módulo de la aplicación»). Van en
   el arranque: son chicas (unos 2 KB cada una) y así Configuración y la entrada abren sin red y sin
   parpadeo. Los valores, los de la maqueta (`mockups/v15/design-notes.md`, «Las paletas en prueba»).

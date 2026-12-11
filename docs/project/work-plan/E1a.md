@@ -74,7 +74,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.47 | Usuarios en la 1.5: la lista y la tarjeta | 9 | E1a.39, E1a.52, E1a.53 | Libre | alto |
 | E1a.48 | Usuarios en la 1.5: lo que se abre encima | 9 | E1a.39, E1a.52, E1a.53 | Libre | alto |
 | E1a.49 | Roles en la 1.5: la pantalla de un rol | 9 | E1a.39, E1a.52, E1a.53 | Libre | alto |
-| E1a.50 | La base: el kit común de la maqueta, copiado y cargado en la 1.5 | 7 | E1a.34, E1a.35 | En curso | medio |
+| E1a.50 | La base: el kit común de la maqueta, copiado y cargado en la 1.5 | 7 | E1a.34, E1a.35 | Hecho | medio |
 | E1a.51 | El catálogo de los componentes de la 1.5 | 7 | E1a.35 | En curso | alto |
 | E1a.52 | La biblioteca: el marco y lo que se abre encima | 8 | E1a.50, E1a.51 | Libre | alto |
 | E1a.53 | La biblioteca: las piezas de las pantallas | 8 | E1a.50, E1a.51 | Libre | alto |
@@ -1537,7 +1537,9 @@ marco y Más, E1a.54; Quién hizo qué, E1a.55; Administración, E1a.56; Atajos,
 - **Terminado cuando:** las pruebas de los escenarios de 05 con la 1.5 siguen pasando; las capturas de
   referencia se sacan de nuevo; `pnpm check`.
 - **Ojo:** los ⚠ del inventario de la 1.5 (la fecha «Hoy» por defecto, la nota del navegador, el orden de la
-  cinta) son de Carlos: se preguntan, no se deciden. El vacío lo hace E1a.58.
+  cinta) son de Carlos: se preguntan, no se deciden. El vacío lo hace E1a.58. Con la base cargada (E1a.50),
+  la pantalla vieja se corre unos 8 px y su `.facts` de `audit-log/pieces.css` fija una columna para que no
+  la pise la de la copia: ese renglón se va con la hoja vieja.
 
 ### E1a.56 · Administración, armada con la biblioteca
 
