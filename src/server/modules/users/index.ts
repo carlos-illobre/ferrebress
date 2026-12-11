@@ -162,6 +162,8 @@ function facade(
     outranks: (asking: string, target: string) => access().outranks(asking, target),
     outranking: (asking: string, userIds: readonly string[]) =>
       access().outranking(asking, userIds),
+    // Si es el único Superadministrador activo (R7.11, R7.15).
+    soleSuperadmin: (id: string) => data().isSoleSuperadmin(id),
 
     profileOf: (user: User) => profileOf(platform(), user),
   };

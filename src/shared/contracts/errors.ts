@@ -38,6 +38,9 @@ export type UsersErrorCode =
   | 'last-superadmin'
   | 'superadmin-permissions'
   | 'superadmin-only'
+  // Desde su tarjeta nadie le cierra las sesiones ni le quita la huella al único Superadministrador
+  // activo, tampoco él mismo (02 · R7.11).
+  | 'sole-superadmin'
   // Otra persona la cambió antes: la respuesta trae cómo está ahora.
   | 'changed'
   // Hace falta pasar por Google o la huella de los últimos 5 minutos (R3.8).

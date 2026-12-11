@@ -8,6 +8,7 @@ export const refusals: Record<string, string> = {
   'last-superadmin': 'es la última persona con el rol Superadministrador',
   'superadmin-permissions': 'el Superadministrador conserva siempre sus permisos propios',
   'superadmin-only': 'los permisos propios del Superadministrador son solo de su rol',
+  'sole-superadmin': 'es el único Superadministrador activo',
   changed: 'otra persona lo cambió antes',
   'confirm-first': 'faltaba confirmar con Google o la huella',
   outranked: 'esa persona tiene permisos que no tiene quien lo pidió',

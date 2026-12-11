@@ -23,6 +23,7 @@ export const statusOf: Record<Rejection, 400 | 403 | 404 | 409> = {
   'last-superadmin': 409,
   'superadmin-permissions': 409,
   'superadmin-only': 409,
+  'sole-superadmin': 409,
   changed: 409,
   'role-name-taken': 409,
   'role-in-use': 409,

@@ -930,6 +930,12 @@ Todo en la transacción de § 19 (el bloqueo pasa a la fila de `superadmin`), en
   cerrar sus sesiones y quitarle el celular no aparecen. La lista de Usuarios trae, de cada persona,
   `soleSuperadmin` (un booleano, en la misma consulta de la lista; como `outranks`, la respuesta de un
   cambio no lo trae y la aplicación conserva el de la lista).
+- **El servidor rechaza cortarle desde la tarjeta** (02 · R7.11, E105): cerrar una o todas sus sesiones
+  y «Quitar» la huella (`from: 'card'`) dan `409 sole-superadmin`, también cuando lo pide él mismo, con
+  el motivo en Quién hizo qué. Cortar con «Se perdió un celular» (`from: 'lost'`) no se rechaza. Lo
+  mira `sign-in` (`access/cutting.ts`) con `users.soleSuperadmin(id)`, la misma cuenta de la lista
+  para una persona, y solo cuando lo pide él mismo: a cualquier otro lo frena antes `outranked`, porque
+  sus permisos propios no los tiene otro rol (02 · R7.16), así cortar a otro no suma una consulta.
 - **Cómo está hecho:** el control vive en `roles/closed.ts` (`refuseClosed`, `refuseClosedRoles`, `refuseClosedElsewhere`), con
   las reglas puras en `roles/rules.ts` (`closedMissing`, `losesOwn`). **Autorizar corre bajo el mismo
   bloqueo** que los cambios de roles: lee los permisos de los roles que da y, si dan lo cerrado, los de

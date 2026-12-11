@@ -286,10 +286,12 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   sesiones o quitarle celulares con huella (tampoco con «Se perdió un celular»): esos botones no
   aparecen y el servidor lo rechaza. Tampoco se le cambia el nombre: pide lo mismo que cambiarle los
   roles. Así nadie se da acceso cambiando el correo de alguien con más permisos ni saca a quien
-  tiene más. **Al único Superadministrador activo** (R7.15) nadie le cierra las sesiones, le quita
-  el celular con huella ni lo da de baja, tampoco él mismo: los botones no aparecen y el servidor lo
-  rechaza. Un aviso dice por qué: «Es el único que puede cargar la clave de la IA y el certificado
-  de ARCA» (R7.4). Para hacerlo, primero se le da el rol a otra persona.
+  tiene más. **Al único Superadministrador activo** (R7.15) nadie lo da de baja ni, desde su
+  tarjeta, le cierra las sesiones o le quita el celular con huella, tampoco él mismo: los botones no
+  aparecen y el servidor lo rechaza. Un aviso dice por qué: «Es el único que puede cargar la clave de
+  la IA y el certificado de ARCA» (R7.4). Para hacerlo, primero se le da el rol a otra persona. **Un
+  celular robado siempre se corta:** «Se perdió un celular» (R5.7) no tiene esa excepción, y el único
+  Superadministrador corta con él su propio celular, aunque no haya nadie más con el rol.
 - **R7.16** **Los permisos propios del Superadministrador son solo del rol Superadministrador** (R7.4):
   ningún otro rol los tiene. La pantalla de un rol no los ofrece en otro rol, y el servidor rechaza
   sumárselos, al crear, duplicar o cambiar un rol, también a quien los tiene: «Los permisos propios del
@@ -629,6 +631,11 @@ El capítulo va en dos etapas. **Etapa a:** personas y sesiones. **Etapa b:** ro
   **entonces** no están dar de baja, cerrar sesiones ni quitar el celular con huella, y un aviso
   dice «Es el único que puede cargar la clave de la IA y el certificado de ARCA» (R7.11); el
   servidor también rechaza darlo de baja.
+- **E105** **Dado** un único Superadministrador activo con su celular con huella y una sesión en una
+  computadora, **cuando** desde su propia tarjeta de Usuarios pide cerrar sus sesiones o quitar la
+  huella de ese celular, **entonces** el servidor no lo hace y dice «Es el único que puede cargar la
+  clave de la IA y el certificado de ARCA»; **cuando** corta ese celular con «Se perdió un celular»,
+  **entonces** se corta (R7.11, R5.7).
 - **E96** **Dado** el rol Superadministrador, **cuando** se lo mira en la pestaña Roles, **entonces**
   «Cargar el certificado de ARCA» está tildado y no se puede destildar (R7.4, R7.15).
 - **E97** **Dado** una instalación con personas y sin roles fijos, cuyo primer Administrador sigue

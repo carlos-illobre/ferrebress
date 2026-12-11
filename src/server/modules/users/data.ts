@@ -55,6 +55,10 @@ function finding(db: Db) {
 
     // La lista de Usuarios, con quién es el único Superadministrador.
     findAll: (): Promise<User[]> => users().select(soleSuperadmin).execute(),
+    // Si es el único Superadministrador activo, con la cuenta de la lista.
+    isSoleSuperadmin: async (id: string): Promise<boolean> =>
+      (await users().select(soleSuperadmin).where('id', '=', id).executeTakeFirst())
+        ?.soleSuperadmin === true,
 
     findByIds: (ids: string[]): Promise<User[]> =>
       ids.length === 0 ? Promise.resolve([]) : users().where('id', 'in', ids).execute(),

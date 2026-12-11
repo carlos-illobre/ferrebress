@@ -341,16 +341,10 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   marco sus botones y lo que va a su «…» (la arquitectura muestra un `<Screen title actions>` que no
   existe). Hay que fijarlo en frame.md antes de la primera pantalla de la 1.5 que los ponga arriba (hoy
   Quién hizo qué dibuja «Actualizar solo» en su cuerpo). Lo dejó anotado E1a.35.
-- [ ] T185 [agente] El único Superadministrador activo y sus propias sesiones (02 · R7.11, «tampoco él
-  mismo»): la aplicación ya no muestra cerrar sus sesiones ni quitar su celular en Usuarios, pero el servidor
-  (`sign-in/access/users-routes.ts`) solo lo rechaza a quien tiene menos (`outranked`); que lo rechace
-  también cuando lo pide él mismo, con su texto, y su prueba. Quedó fuera de E1a.30, que no toca `sign-in`.
-  **Antes, Carlos:** así escrita, la regla tampoco le deja cortar su propio celular perdido («Se perdió un
-  celular» es quitarle el celular con huella), y las pruebas de 02 · R5.6 (`sign-in/codes/codes.test.ts`,
-  `sign-in/access/access.test.ts`) hacen justo eso con el único Superadministrador: con un celular robado,
-  la única cuenta con todo no lo podría cortar. Opciones: que «tampoco él mismo» valga solo para cerrar
-  sesiones y quitar la huella desde la tarjeta, no para el celular perdido; o que valga para todo, y esas
-  pruebas cambien.
+- [x] T185 [agente] El único Superadministrador activo y sus propias sesiones (02 · R7.11, E105):
+  decidido, «tampoco él mismo» vale para cerrar sus sesiones y quitarse la huella desde la tarjeta de
+  Usuarios, no para «Se perdió un celular» (un celular robado siempre se corta). El servidor lo rechaza
+  con `409 sole-superadmin`, con su texto y su motivo en Quién hizo qué.
 - [x] T186 [carlos] Lo cerrado en otro rol: el arranque de los roles se lo saca a todo rol que no sea el
   Superadministrador, y se podía sumar a otro rol. Decidido: los permisos propios del Superadministrador son
   solo de su rol (02 · R7.16); la pantalla del rol no los ofrece en otro (T187) y el servidor rechaza

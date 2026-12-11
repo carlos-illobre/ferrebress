@@ -33,6 +33,13 @@ export function refuse(
   return fail(c, status, code);
 }
 
+// Al único Superadministrador activo nadie le corta desde su tarjeta de Usuarios, tampoco él mismo;
+// «Se perdió un celular» y lo mío, sí (02 · R7.11, E105). Solo puede pedirlo él: a cualquier otro lo
+// frena antes «Nadie actúa sobre quien tiene más», porque sus permisos propios no los tiene otro rol
+// (02 · R7.16). Así cortar a otra persona no suma una consulta.
+const soleSelf = async (ctx: SignInContext, c: Context, userId: string, place: Place) =>
+  place === 'users' && userId === sessionOf(c).userId && (await ctx.users.soleSuperadmin(userId));
+
 // «Cerrar» una (`id`) o «Cerrar todas» (nulo), nunca la del pedido (R5.3, R5.4). Una que ya estaba
 // cerrada no es un error; una que no es de esa persona, o que no existe, da 404 (02, § 4).
 export async function closeSessions(
@@ -45,6 +52,7 @@ export async function closeSessions(
   const asking = sessionOf(c);
   if (id && (await ctx.store.findById(id))?.userId !== userId)
     return refuse(ctx, c, userId, 404, 'not-found');
+  if (await soleSelf(ctx, c, userId, place)) return refuse(ctx, c, userId, 409, 'sole-superadmin');
   ctx.store.beginClose();
   const { events, db, clock } = ctx.platform;
   // En una transacción con el aviso: quien escucha (el vínculo) termina lo suyo junto o nada.
@@ -77,6 +85,8 @@ export async function cutPhone(
   const asking = sessionOf(c);
   const phone = await accessData(ctx.platform.db as never).phoneOf(userId, key);
   if (!phone) return refuse(ctx, c, userId, 404, 'not-found');
+  if (how === 'remove' && (await soleSelf(ctx, c, userId, place)))
+    return refuse(ctx, c, userId, 409, 'sole-superadmin');
   if (phone.deviceId === asking.deviceId) {
     const own = userId === asking.userId && how === 'remove' && phone.id !== null;
     return own ? removeHere(ctx, c, place) : refuse(ctx, c, userId, 409, 'self');
