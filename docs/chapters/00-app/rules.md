@@ -106,6 +106,17 @@ reglas son los mismos que en Zócalo.
   (Zócalo 04 · R4.7).
 - **R13.4** **Las paletas son de Zócalo** (Zócalo 04 · R11): Ferrebress no pone las suyas.
 
+## 14. Los atajos de teclado
+
+- **R14.1** **La lista de Configuración → Atajos de teclado agrupa cada acción por dónde está:** las que
+  valen en toda la aplicación, en «En toda la aplicación»; las de una pantalla del menú, con el título
+  «Parte · Pantalla»; las de una pestaña de Más, con «Más · <pestaña>»; y las de una pantalla que no
+  está en el menú (un aviso del marco, una hoja suelta), al final, en «Otras pantallas».
+- **R14.2** **Esc mientras la lista espera la tecla nueva** deja la acción como estaba y avisa «Esa
+  tecla es para moverse», como cualquier otra tecla de moverse.
+- **R14.3** **Una acción sin tecla dice «Sin tecla»,** en la lista y en las ayudas que nombran su tecla.
+  Sin teclado (sin «Atajos de teclado» o en el celular), la marca de la tecla en una ayuda no dice nada.
+
 ## Escenarios
 
 ### El menú
