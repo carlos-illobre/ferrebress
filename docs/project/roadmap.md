@@ -11,9 +11,8 @@ de GitHub no se usan.
 |---|---|---|
 | 1. Análisis | Las reglas y las pantallas de todo lo que no tiene reglas aprobadas: 07c, 08b, 08c, 09 a 14, 15b, 16 y 17, y las ideas T100 a T108, T113, T119 y T120, cada una en el capítulo que le toque o en uno nuevo. Empieza por Vender (10), que es el que más toca a los demás. Además, la tienda de extensiones (18, fuera de esta etapa), conectar una IA (19) y las versiones simplificadas de Usuarios (02), Configuración (04), Administración (06) y «Cómo va el negocio» (14), para quien no tiene el permiso que las completa («Las extensiones son permisos», abajo) | Aprobado |
 | 2. Diseño gráfico | Las versiones de todas las pantallas, también la entrada; la maqueta final. | Versiones aprobadas: Carlos eligió la 1.5, con el logo actual. Las otras (1, 2 y 3) y las propuestas de logo quedan en `docs/design/mockups/` como consulta. La maqueta final es la 1.5, en su carpeta (`docs/design/mockups/v15/`). Hecha la 2b: su revisión pantalla por pantalla contra las reglas, con dos revisiones independientes de cobertura, corregida ahí mismo y anotada en su `changes.md`. Aprobada: el análisis y el diseño UI/UX están cerrados |
-| 2c. Separar Zócalo | Las reglas genéricas están en Zócalo (ADR-025), reescritas sin palabras de ferretería, y Ferrebress las cita. El código no se separa: Ferrebress se construye entero como un monolito, y un módulo pasa a Zócalo recién cuando otra aplicación lo necesite. Las tareas, en «Separar Zócalo», abajo | **En pausa, con Zócalo, hasta que otra aplicación necesite un módulo.** La documentación está hecha (T146) y las reglas genéricas quedan congeladas como están en el `main` de Zócalo; lo que quedó a medio hacer está en la rama `pausa-librerias` de los dos repositorios |
 | 3. Diseño técnico | El diseño de toda la aplicación, con sus revisiones de performance, de diseño y de seguridad, y las entregas. Los diseños de los módulos ya hechos pasan de las maquetas viejas a la 1.5. Cómo se reparte, en el [plan del diseño técnico](../technical/design-plan.md); las tareas, en «Diseño técnico (etapa 3)», abajo | Aprobado, con el [plan de trabajo](work-plan/README.md) (3e) |
-| 4. Construcción | Las entregas, en el orden que fije Carlos, de a un paquete del [plan de trabajo](work-plan/README.md). Ferrebress entero, como un monolito, también lo que dicen los capítulos de Zócalo (con el MCP, 19, como cualquier módulo); sin extensiones: cada una es un permiso de rol (02 · R9). La interfaz nueva de lo que ya está hecho | Pendiente |
+| 4. Construcción | Las entregas, en el orden que fije Carlos, de a un paquete del [plan de trabajo](work-plan/README.md). Ferrebress entero, como un monolito (ADR-025), con el MCP (19) como cualquier módulo; sin extensiones: cada una es un permiso de rol (02 · R9). La interfaz nueva de lo que ya está hecho | Pendiente |
 | 5. Manual y despliegue | El manual de toda la aplicación y las instrucciones de despliegue | Pendiente |
 
 ## Etapas del producto
@@ -51,13 +50,7 @@ El mismo nombre se usa en el capítulo (`docs/chapters/NN-<module>/`), en el dis
 | 16 | `stock-counts` | Contar por sector | | 09 | Libre |
 | 17 | `processes` | Los procesos del negocio, dibujados | Muy importante, pero puede ir al final | 02b | Libre |
 | 18 | `extension-store` | La tienda de extensiones: ver las extensiones, instalarlas y desinstalarlas en esta ferretería; cada una preparada para tener un precio | Fuera de esta etapa: no hay extensiones; cada una es un permiso de rol (02 · R9) | 02b, 06a | Fuera de esta etapa: reglas y maqueta 1.5 aprobadas |
-| 19 | `mcp` | Conectar una IA: una IA de afuera se conecta a Ferrebress por MCP y usa sus funciones como la persona que la conectó, primero solo para leer. Se programa acá, como cualquier módulo, con lo de Zócalo 11 | Lo usa quien tiene el permiso «Conectar una IA» (02 · R9.2) | 02b, 05 | Libre: reglas y maqueta 1.5 aprobadas |
-
-**Las reglas de los capítulos 00 a 06, 12, 15, 17, 18 y 19 están en Zócalo** (en Zócalo, 00 a 06, 09,
-08, 12, 07 y 11; la IA de 06, 08 y 18, en su capítulo 10), congeladas como están en su `main` mientras
-Zócalo esté en pausa (ADR-025). Ferrebress guarda de cada uno, con su número, lo que pone la
-ferretería, y 04 y 12 no tienen nada propio, así que no tienen capítulo acá. **Su código se programa
-acá,** como el de cualquier módulo, y su estado se lleva en este plan.
+| 19 | `mcp` | Conectar una IA: una IA de afuera se conecta a Ferrebress por MCP y usa sus funciones como la persona que la conectó, primero solo para leer. Se programa acá, como cualquier módulo, con lo de 19 | Lo usa quien tiene el permiso «Conectar una IA» (02 · R9.2) | 02b, 05 | Libre: reglas y maqueta 1.5 aprobadas |
 
 Se pueden hacer a la vez dos módulos cuando ninguno depende del otro, ni directa ni
 indirectamente, y los dos tienen terminados los módulos de los que dependen. Por ejemplo, con 01 cerrado,
@@ -67,9 +60,9 @@ constitución, «Trabajo en paralelo».
 ## Las extensiones son permisos
 
 **En esta etapa no hay extensiones ni tienda de extensiones.** En el servidor está todo instalado, y el
-Administrador, al armar los roles, decide qué puede ver y usar cada uno. Cada extensión de Zócalo y de
-Ferrebress es un permiso de rol, o un grupo de permisos; la equivalencia está una sola vez, en
-[02 · R9](../chapters/02-users/rules.md), y donde Zócalo o un capítulo dice «la extensión X», vale «el
+Administrador, al armar los roles, decide qué puede ver y usar cada uno. Cada extensión es un permiso de
+rol, o un grupo de permisos; la equivalencia está una sola vez, en
+[02 · R9](../chapters/02-users/rules.md), y donde un capítulo dice «la extensión X», vale «el
 permiso X». La tienda (18), el catálogo firmado y el precio de las extensiones quedan fuera de esta
 etapa.
 
@@ -78,7 +71,7 @@ Cada ferretería tiene su propio servidor, que Ferrebress aloja en la nube a nom
 
 | # | Módulo | Para cualquiera que use la pantalla, con sus permisos | Con su permiso (02 · R9.2) |
 |---|---|---|---|
-| 00 | `app` | Entero | Los atajos de teclado, con «Atajos de teclado» (Zócalo 13): las flechas, las letras con Alt y las teclas de cada pantalla |
+| 00 | `app` | Entero | Los atajos de teclado, con «Atajos de teclado» (21): las flechas, las letras con Alt y las teclas de cada pantalla |
 | 01 | `sign-in` | Entero, salvo entrar sin conexión | Entrar sin conexión, con «Trabajar sin conexión» |
 | 02 | `users` | Simplificado: personas, con los roles fijos Superadministrador, Administrador y Vendedor | Armar roles, con «Administrar roles»; las sesiones y huellas de cada persona, con «Cortar sesiones y huellas» |
 | 03 | `device-link` | El vínculo, el lector de códigos y las fotos para la computadora | «Espejo» |
@@ -98,7 +91,7 @@ Cada ferretería tiene su propio servidor, que Ferrebress aloja en la nube a nom
 | 17 | `processes` | — | «Ver procesos» y «Dibujar procesos» |
 | 18 | `extension-store` | Fuera de esta etapa | Fuera de esta etapa |
 | 19 | `mcp` | — | «Conectar una IA» |
-| — | `keyboard-shortcuts` (Zócalo 13) | — (sin el permiso, todo con el mouse y el teclado del navegador) | «Atajos de teclado»; los atajos de arranque, en las pantallas de cada capítulo |
+| — | `keyboard-shortcuts` (21) | — (sin el permiso, todo con el mouse y el teclado del navegador) | «Atajos de teclado»; los atajos de arranque, en las pantallas de cada capítulo |
 
 Cada capítulo lo dice en sus reglas («Lo que ve cada rol»), con cómo andan sus pantallas para quien no
 tiene cada permiso.
@@ -147,8 +140,8 @@ paralelo»).
   consultas de más; en la aplicación, las piezas repetidas (cargar bajo demanda, cargando y
   reintentar, lo angosto, el buscador, la tarjeta, las pastillas) y los valores fuera de los tokens.
 
-- [ ] T152 [agente] El control de lo genérico, en `pnpm check`: el código de los módulos que vienen
-  de capítulos de Zócalo (00 a 06, 12, 15, 17 y 19, en el servidor y en la aplicación, y `platform/`)
+- [ ] T152 [agente] El control de lo genérico, en `pnpm check`: el código de los módulos genéricos
+  (00 a 06, 12, 15, 17 y 19, en el servidor y en la aplicación, y `platform/`)
   no importa nada de los módulos propios de la ferretería (catálogo, listas de precios, stock, ventas,
   compras, clientes, números del negocio y conteos). Va en `pnpm imports` (dependency-cruiser), como una
   regla más junto a «`platform/` sin negocio», con la lista de los módulos genéricos en un solo lugar;
@@ -210,8 +203,8 @@ paralelo»).
   Administración (constitución, XIII): por ejemplo, las 24 horas sin conexión (15) y los topes de
   entradas (01). Primero, la lista completa para que Carlos la vea; cada uno es un cambio de regla
   en su capítulo.
-- [x] T133 [agente] El avance a la vista pasado 1 segundo, en toda la aplicación (Zócalo 00 · R7.3), también
-  en la entrada con Google (Zócalo 01 · R2.1) y con las animaciones apagadas (Zócalo 04 · E14).
+- [x] T133 [agente] El avance a la vista pasado 1 segundo, en toda la aplicación (00 · R7.3), también
+  en la entrada con Google (01 · R2.1) y con las animaciones apagadas (04 · E14).
 - [x] T134 [agente] **Antes de programar 08a.** Que la interfaz se pueda rehacer entera sin tocar nada más: en la aplicación, lo
   gráfico (las pantallas, sus estilos, las piezas de `ui/` y los tokens) queda separado de todo lo
   demás (las reglas, los datos, la sesión, sin conexión, el espejo, el teclado), que se usa sin
@@ -225,10 +218,10 @@ paralelo»).
 - [x] T136 [agente] El redondeo nuevo (06 · R3.2 y R3.6, 00 · R8.2): los pasos de $ 0,05 a
   $ 10.000 con un 1 o un 5, «sin redondeo» como un centavo y los precios con los decimales del
   paso. Hoy la lista es la vieja. Con 07a, que es donde se ven los precios.
-- [ ] T137 [carlos] Las reglas de navegación con el teclado (Zócalo 13 · R2.1 a R2.7), del permiso
-  «Atajos de teclado» (Zócalo 13; 02 · R9.2), iguales para toda la aplicación: Carlos las va pasando a medida que
+- [ ] T137 [carlos] Las reglas de navegación con el teclado (21 · R2.1 a R2.7), del permiso
+  «Atajos de teclado» (21; 02 · R9.2), iguales para toda la aplicación: Carlos las va pasando a medida que
   usa la aplicación, hasta llegar al juego que le sirve. Cada una se escribe en las reglas de Ferrebress con el
-  número de Zócalo 13, que está congelado (ADR-025), y es un archivo de `keyboard/navigation/rules/`, que es parte de los atajos de teclado. Con
+  número de 21, que está congelado (ADR-025), y es un archivo de `keyboard/navigation/rules/`, que es parte de los atajos de teclado. Con
   ellas, la navegación pasa a trabajar sobre los roles de accesibilidad (ADR-019) en vez de las
   marcas de hoy (`data-mark`, `data-layer`): cambia qué recorren las flechas, así que va con sus
   reglas.
@@ -255,6 +248,8 @@ paralelo»).
   hoy no se puede descifrar mañana. El de pruebas lo hace (Caddy 2.11.4 con Go 1.26.3, sin nada que
   lo apague; Chrome muestra TLS 1.3 con X25519MLKEM768). Producción, cuando nazca en la tercera
   etapa, va en la misma máquina y detrás del mismo proxy (ADR-014): lo hereda.
+- [ ] T192 [carlos] Aprobar 05 · E71 (el alta de una persona va al grupo «Usuarios» y el cambio de un
+  rol, a «Roles»), escrito a partir de la prueba que ya lo comprueba.
 
 ## Diseño técnico (etapa 3)
 
@@ -333,9 +328,9 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   pestaña (audit-log.md § 10) va con E1a.39, que pone la pestaña en Usuarios de la 1.5. El paquete dejó las
   pruebas de los escenarios con la 1.5, pero la 1.5 todavía no se abre y la sesión no tenía navegador.
 - [ ] T182 [agente] Lo que la maqueta de Quién hizo qué en la 1.5 muestra y el modelo no da (audit-log.md
-  § 14.5), con E1a.39: «Otras N» en la cinta del celular, que pide la regla (Zócalo 05 · R4.11, E63), y las
+  § 14.5), con E1a.39: «Otras N» en la cinta del celular, que pide la regla (05 · R4.11, E63), y las
   fechas como botones juntos, cada uno con el cambio del diseño de 05 y su prueba. El texto «Borró o sacó
-  algo» ya es el de la maqueta; «Rechazos» queda, porque es la palabra de la regla (Zócalo 05 · E35c).
+  algo» ya es el de la maqueta; «Rechazos» queda, porque es la palabra de la regla (05 · E35c).
 - [ ] T183 [agente] Los textos que quedaron de cuando había un solo rol fijo (E1a.21): en Quién hizo qué,
   `role.permissions-added` dice «Le sumó al rol Administrador los permisos nuevos», y ahora los recibe
   también el Superadministrador; y en Usuarios, `system-role` dice «El Administrador no se borra», y ahora
@@ -347,7 +342,7 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   marco sus botones y lo que va a su «…» (la arquitectura muestra un `<Screen title actions>` que no
   existe). Hay que fijarlo en frame.md antes de la primera pantalla de la 1.5 que los ponga arriba (hoy
   Quién hizo qué dibuja «Actualizar solo» en su cuerpo). Lo dejó anotado E1a.35.
-- [ ] T185 [agente] El único Superadministrador activo y sus propias sesiones (Zócalo 02 · R7.11, «tampoco él
+- [ ] T185 [agente] El único Superadministrador activo y sus propias sesiones (02 · R7.11, «tampoco él
   mismo»): la aplicación ya no muestra cerrar sus sesiones ni quitar su celular en Usuarios, pero el servidor
   (`sign-in/access/users-routes.ts`) solo lo rechaza a quien tiene menos (`outranked`); que lo rechace
   también cuando lo pide él mismo, con su texto, y su prueba. Quedó fuera de E1a.30, que no toca `sign-in`.
@@ -361,7 +356,7 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   Superadministrador, y se podía sumar a otro rol. Decidido: los permisos propios del Superadministrador son
   solo de su rol (02 · R7.16); la pantalla del rol no los ofrece en otro (T187) y el servidor rechaza
   sumárselos (`superadmin-only`); el arranque sigue como está.
-- [ ] T187 [agente] La pantalla de un rol y lo cerrado (02 · E96; Zócalo 02 · R7.14, R7.15), con E1a.39: en el
+- [ ] T187 [agente] La pantalla de un rol y lo cerrado (02 · E96, R7.14, R7.15), con E1a.39: en el
   rol Superadministrador, sus permisos propios tildados y sin poder destildarse; para quien no los tiene, esas
   casillas sin poder tocarse, con el porqué en «?», también en el selector de roles. El servidor ya lo
   rechaza (`superadmin-permissions`, `forbidden`) y el selector ya apaga los roles cerrados (E1a.30); a
@@ -385,45 +380,9 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   (06 · E96 lo prueba sin ellos); y, de la maqueta, el ícono de cada grupo y la línea de cada grupo en el
   celular («Redondeo $ 1.000 · márgenes…»), que hoy muestra los valores de sus dos primeros ajustes.
 - [ ] T191 [agente] La ayuda «?» (frame.md § 7.6) escribe la tecla de cada acción con la marca de las teclas
-  (`keysInText` y `keyResolver`, keyboard-shortcuts.md § 7.4; Zócalo 13 · E44 a E46): E1a.38 dejó la pieza y
+  (`keysInText` y `keyResolver`, keyboard-shortcuts.md § 7.4; 21 · E44 a E46): E1a.38 dejó la pieza y
   la prueba con un texto armado en la prueba, pero ninguna ayuda la usa y ningún paquete la conecta. El
   manual la toma en E1b.05; la ayuda va con la entrega de la pieza de ayuda de cada pantalla.
-## Separar Zócalo (etapa 2c)
-
-**En pausa, con Zócalo** (ADR-025). Las tareas que faltan (T147, T148, T149 y T151) se retoman cuando
-otra aplicación necesite un módulo, y entonces se mudan de a un módulo por vez; T150 queda decidida
-para ese día. Lo que quedó a medio hacer está en la rama `pausa-librerias` de Ferrebress y de Zócalo.
-Mientras tanto, las reglas genéricas quedan congeladas como están en el `main` de Zócalo, Ferrebress
-las cita sin copiarlas, y su código se programa acá; T152 cuida que mudarlo después sea barato.
-
-- [x] T146 [agente] La documentación: los capítulos genéricos (00 a 06, 12, 15, 17, 18 y 19, y la IA
-  de 06, 08 y 18) pasaron a Zócalo reescritos sin palabras de ferretería, con la constitución, el
-  glosario, la arquitectura, los ADR 001 a 020, la instalación y las extensiones (ADR-024) y el
-  lenguaje visual. Acá quedan, con su número, lo que pone la ferretería y las referencias «Zócalo NN ·
-  Rx»; los ADR genéricos apuntan al de Zócalo.
-- [ ] T151 [agente] En pausa: cuando otra aplicación necesite un módulo. El diseño técnico de la separación, primera pieza de la etapa 3, con sus revisiones
-  de diseño y de seguridad, que aprueba Carlos: qué va en Zócalo y qué queda en
-  Ferrebress, el kit visual con Zócalo (Zócalo ADR-022) y cómo lo toman las maquetas y el
-  visor publicado, la aplicación de ejemplo de Zócalo, cómo se fija la versión, que al servidor vaya
-  solo el núcleo y qué controles
-  corren en cada repositorio. T147 y T149 dependen de esta.
-- [ ] T147 [agente] En pausa: cuando otra aplicación necesite un módulo. Mudar a Zócalo el kit visual y las maquetas genéricas de `docs/design/` (el kit de
-  la 1.5, sus muestrarios, sus notas y las maquetas de las pantallas de los capítulos de Zócalo); acá
-  quedan el logo, la escena de la entrada, los colores de los medios de pago y las maquetas de la
-  ferretería. El kit viaja con Zócalo y las maquetas de Ferrebress lo toman de ahí
-  (ADR-025). Depende de T151.
-- [ ] T148 [agente] En pausa: cuando otra aplicación necesite un módulo. Los diseños técnicos de los módulos genéricos (`docs/technical/modules/`, con sus
-  revisiones), lo genérico de `mobile-data.md` y la revisión de la separación de la vista: no se mudan
-  tal cual, se rehacen sin palabras de ferretería en Zócalo con el diseño técnico de cada módulo
-  (etapa 3). Cuáles van, en el índice de `docs/technical/modules/`.
-- [ ] T149 [agente] En pausa: cuando otra aplicación necesite un módulo, y de a un módulo. Mudar el código a Zócalo: la plataforma, las piezas de la vista, los
-  módulos de sus capítulos, `packages/` y los controles; Ferrebress pasa a usar Zócalo como submódulo sin cambiar
-  lo que hace. Depende de T150 y T151.
-- [x] T150 [carlos] Dónde se publica el paquete de Zócalo y cómo se prueba un cambio en Zócalo y en
-  Ferrebress a la vez: Zócalo adentro de Ferrebress como submódulo de git, fijado en una etiqueta de
-  versión, sin publicar un paquete (ADR-022 de Zócalo). En pausa, con Zócalo: vale para cuando se
-  retome.
-
 ## Tareas futuras
 
 No se construyen ahora; el diseño no les cierra la puerta.
@@ -476,13 +435,13 @@ No se construyen ahora; el diseño no les cierra la puerta.
   para buscar en lo bajado. Zustand queda descartado: es estado en memoria, como
   `platform/store.ts`; su `persist` guarda todo el estado como un solo JSON en cada cambio, sin
   índices ni cifrado, rompe lo que no es JSON (la llave de prueba, los bytes cifrados), no es una
-  cola y con Preact necesita la capa de compatibilidad de React. Hecho: analizada en Sin conexión (15 y Zócalo 08).
+  cola y con Preact necesita la capa de compatibilidad de React. Hecho: analizada en Sin conexión (15 y 15).
 - [ ] T113 [agente] Quién está en línea, en vivo: un punto de color junto a las iniciales de cada
   persona, en la lista y en la tarjeta de Usuarios, en el celular y en la computadora, que cambia
   solo cuando la persona abre o deja la aplicación (el servidor sabe quién la tiene abierta). Fuera
   de esta versión.
 
-- [x] T118 [agente] La auditoría que se actualiza sola (Zócalo 05 · R4.6, R4.12; Zócalo 03 · R4.5): «Actualizar
+- [x] T118 [agente] La auditoría que se actualiza sola (05 · R4.6, R4.12; 03 · R4.5): «Actualizar
   solo», «3 nuevas», la marca de lo que entra y los medidores de lo que manda el servidor por los
   canales. Carlos la probó y anda; los detalles gráficos de la pantalla quedan para T128.
 - [ ] T119 [carlos] Avisarle al celular vinculado con la aplicación cerrada (03). Fuera de esta versión.
@@ -501,6 +460,6 @@ No se construyen ahora; el diseño no les cierra la puerta.
 - [ ] T116 [carlos] Cuánto se guarda la auditoría (05, con T107): entera, 5 años; lo más viejo se
   archiva fuera de la base. Con ella se revisa cuánto se guardan las ventas, las compras y los pagos,
   que hoy se guardan todos.
-- [ ] T111 [carlos] Probar en el ambiente de pruebas que la sesión vence (Zócalo 01 · R3.1, R3.5). Ya
+- [ ] T111 [carlos] Probar en el ambiente de pruebas que la sesión vence (01 · R3.1, R3.5). Ya
   probado: vence a los 60 minutos sin usarla. Falta: que vence a las 8 horas desde que se entró, y
   que al volver a entrar se sigue donde se estaba.

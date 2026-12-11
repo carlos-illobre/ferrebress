@@ -6,14 +6,13 @@ la aplicación hace sola y lo que gastan de los datos del celular, en
 [mobile-data.md](mobile-data.md). Esta página no tiene reglas del negocio: esas están en los
 [capítulos](../chapters/README.md).
 
-**La arquitectura genérica es la de Zócalo** ([su arquitectura](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/architecture.md)), como está en su `main`:
-Zócalo está en pausa (ADR-025). **Ferrebress es un monolito:** todo el código, también el de la
-plataforma y los módulos de los capítulos de Zócalo (00 a 06, y los módulos 12, 15, 17 y 19 de Ferrebress, que en Zócalo son los capítulos 09, 08, 12 y 11),
-vive y se programa acá, y esta página lo describe entero. Lo propio de Ferrebress es lo que nombra a
+**Ferrebress es un monolito** (ADR-025): todo el código, también el de la plataforma y los módulos
+que sirven para cualquier negocio (los de los capítulos 00 a 06, 12, 15, 17 y 19), vive y se programa
+acá, y esta página lo describe entero. Lo propio de Ferrebress es lo que nombra a
 la ferretería: los precios en `src/shared/`, sus módulos, las fotos de los productos, el índice para
 buscar productos y sus ADR (021 a 023). Un control mantiene lo genérico sin nada de la ferretería
-(«Lo genérico y lo de la ferretería», abajo), para que un módulo pase a Zócalo sin rehacerlo el día
-que otra aplicación lo necesite.
+(«Lo genérico y lo de la ferretería», abajo), para que un módulo se pueda llevar a otro proyecto sin
+rehacerlo.
 
 ## Las piezas
 
@@ -54,7 +53,7 @@ son. Todas corren la misma imagen, que se actualiza sola fuera del horario del l
 atrás; un control central sabe que cada una está viva y con qué versión, y las copias son
 automáticas. **Cada servidor tiene todo instalado:** no hay extensiones ni catálogo en esta etapa, y lo
 que era una extensión es un permiso de rol (02 · R9), que el servidor controla en cada pedido como
-cualquier otro (Zócalo 02 · R7.6). El porqué, en ADR-024.
+cualquier otro (02 · R7.6). El porqué, en ADR-024.
 
 ## El código
 
@@ -192,7 +191,7 @@ pantallas con los modelos del módulo.
 | `api.ts` | Las llamadas al servidor del módulo, una sola vez |
 | `state.ts` | La máquina de estados del proceso (la venta en curso, el ingreso): acciones con nombre y un reductor puro |
 | `rules.ts` | Las reglas puras de la aplicación, si las hay |
-| `texts.ts` | Los textos en castellano, con su forma corta, la que se ve, y la larga, la de su ayuda «?», iguales en la computadora y en el celular (Zócalo 00 · R3.1, R3.2) |
+| `texts.ts` | Los textos en castellano, con su forma corta, la que se ve, y la larga, la de su ayuda «?», iguales en la computadora y en el celular (00 · R3.1, R3.2) |
 | `shortcuts/<screen>.ts`, `shortcuts/keys.ts` | Los atajos de una pantalla: sus comandos sobre el modelo, con el nombre de cada acción y sin teclas; las teclas de arranque del módulo, en `keys.ts` |
 | `use<Screen>.ts` | El modelo de una pantalla: los datos listos para mostrar y las acciones con nombre. Todo el estado y los efectos de la pantalla están acá |
 
@@ -210,28 +209,28 @@ Y en cada vista (`views/<view>/<module>/`):
 | `index.ts` | La carga diferida de las pantallas del módulo en esa vista |
 
 Una vista usa solo los tokens de sus `styles/` y las piezas de sus `ui/`. **El modo claro y el oscuro**
-(Zócalo 00 · R11) son el mismo juego de variables de color con un valor por modo: las piezas y las pantallas
+(00 · R11) son el mismo juego de variables de color con un valor por modo: las piezas y las pantallas
 usan solo la variable, y el modo lo pone una marca en la raíz del documento, fijada antes de dibujar
 para que no parpadee al abrir. La elección se guarda en el dispositivo (`localStorage`, sin persona,
-sin servidor y sin espejo); sin elección, manda `prefers-color-scheme`. **Las paletas** (Zócalo 04 · R11:
+sin servidor y sin espejo); sin elección, manda `prefers-color-scheme`. **Las paletas** (04 · R11:
 `lavender`, la de arranque, `clay`, `steel` y `forest`) son otro juego de valores de las mismas
 variables de color, con su claro y su oscuro: cada una, una hoja de `styles/palettes/` que redefine
 solo colores bajo una segunda marca en la raíz (`data-palette`), sola y combinada con la del modo
 (`[data-palette="clay"]` y `[data-palette="clay"][data-theme="dark"]`), con más especificidad que
 `:root` y que el modo para no depender del orden de carga. Lavanda es la de `:root` y no lleva hoja.
-Modo y paleta se combinan sin saber uno del otro (Zócalo 00 · R11.9), y la paleta se guarda igual que el
+Modo y paleta se combinan sin saber uno del otro (00 · R11.9), y la paleta se guarda igual que el
 modo: en el dispositivo, sin persona, sin servidor y sin espejo; un valor que no es de la lista vale
 como Lavanda. Las dos marcas las fija el mismo guion antes de dibujar; la hoja de una paleta va en
 el arranque, para que se vea sin red y sin parpadeo. Lo que no cambia entre paletas (los medios de
-pago, las señales, el contraste, 00 · R11.10 y Zócalo 00 · R11.11) se controla en las pruebas de captura, que
+pago, las señales, el contraste, 00 · R11.10 y R11.11) se controla en las pruebas de captura, que
 miden el contraste de cada paleta en los dos modos. Un halo o una sombra que sale de un color se
 escribe con `color-mix()` sobre su variable, así sigue a cualquier paleta. El sol y la luna pasa de un
 modo al otro, y en la computadora también Alt O, desde cualquier pantalla y desde la entrada: es un
 atajo del contexto `app` del mapa de teclas (ADR-019), que ninguna pantalla puede usar para otra cosa
-(Zócalo 13 · R3.1; Zócalo 00 · R11.2). Volver a seguir al sistema es borrar la elección, y lo hace solo «Volver a como
-viene» de Configuración (Zócalo 04 · R1.11, Zócalo 00 · R11.7). Lo impreso sale siempre en claro y con colores neutros:
+(21 · R3.1; 00 · R11.2). Volver a seguir al sistema es borrar la elección, y lo hace solo «Volver a como
+viene» de Configuración (04 · R1.11, 00 · R11.7). Lo impreso sale siempre en claro y con colores neutros:
 con `@media print` valen los valores neutros de la impresión, esté como esté la marca del modo y la
-de la paleta (Zócalo 00 · R11.8). Lo que cualquier vista
+de la paleta (00 · R11.8). Lo que cualquier vista
 tiene que cumplir (el teclado, lo privado, los avisos, los textos, la accesibilidad) está en
 `platform/view/` (ADR-019, «El contrato de la vista»). Cada módulo se baja recién cuando se abre
 (`platform/lazy.ts`). Lo que repiten varios modelos está una sola vez en `platform/`: si la pantalla
@@ -258,7 +257,7 @@ otro. El módulo solo dice qué comparte y qué hace con lo que llega; la pieza 
 ni cuáles son los lados, y sirve igual en otro proyecto. El teclado son
 dos capas aparte (`keyboard/`, ADR-019) y la cola sin conexión guarda comandos (ADR-007).
 
-**El lector de códigos es un servicio de la plataforma** (`platform/scanner/`, Zócalo 03 · R9): una pantalla
+**El lector de códigos es un servicio de la plataforma** (`platform/scanner/`, 03 · R9): una pantalla
 le pide un código para un lugar suyo (`scanner.open(place, onCode)`) y lo recibe una vez, leído con la
 cámara o tipeado, de este lado o del otro dispositivo. Se espeja con `mirrorByOwner` (lo que cada lado
 pide, contesta y cierra, con el número del pedido); el pedido abierto vive en la memoria de quien
@@ -272,7 +271,7 @@ el vínculo (`modules/device-link/other/fill.ts`); sin el vínculo, el lector es
 cámara de este dispositivo. La hoja del lector es del marco (`modules/frame/scanner/`) y se monta una
 vez, en él.
 
-**La foto para la computadora es otro servicio igual** (`platform/photo-request/`, Zócalo 03 · R10): la
+**La foto para la computadora es otro servicio igual** (`platform/photo-request/`, 03 · R10): la
 computadora pide una foto (`photoRequest.open({ what, maxSide }, onPhoto)`) y el celular vinculado la
 saca o la elige, la achica en su navegador (`platform/images/`) y la manda. Se espeja con
 `mirrorByOwner`, con una sola forma para los dos lados; la imagen no va por el espejo sino por el
@@ -303,14 +302,14 @@ toca. Las que usan todas las pantallas:
 | `stat-pill/` | La pastilla con número que filtra | Cada filtro con su número y su tono; la que vale 0 no se dibuja salvo que esté puesta |
 | `search-top/` | El buscador grande con «Escanear» | Lo escrito, el lugar del lector (`scanner.open`) y si anda la foto |
 | `setting-row/`, `go-row/`, `hero/`, `group-head/` | La fila de un ajuste, la que lleva a otra pantalla, el número grande, el encabezado de grupo | Nombre, valor, ayuda y acción |
-| `dots/` | El «…» de la pantalla («Otras cosas», Zócalo 00 · R2.14) | Las acciones con nombre del modelo, agrupadas en «Filtros» y «Acciones» |
+| `dots/` | El «…» de la pantalla («Otras cosas», 00 · R2.14) | Las acciones con nombre del modelo, agrupadas en «Filtros» y «Acciones» |
 | `split/` | La pantalla dividida: la lista y la ficha al costado (Productos, Stock) | La lista, lo elegido y la ficha |
 | `sheet/`, `dialog/`, `toast/` | La hoja, el diálogo, la tostada | Lo abierto encima, que es otra pantalla con su nombre (`platform/screens.ts`) |
 | `amount/` | Un importe, que el ojo tapa con «$ ••••» | `{ cents, sensitive }`: el modelo marca lo sensible (00 · R1.13) |
 | `offline-pill/` | «Sin mandar» y «En revisión» | El estado de lo hecho sin conexión |
 | `palette-pick/` | La muestra de colores | Las paletas y la elegida |
 | `payment-method/` | El medio de pago con su color (00 · R11.10) | El medio, su importe y si se puede usar; apagado, el motivo corto y la ayuda larga (payments.md, R5.7) |
-| `progress-wait/` | La espera con avance de lo que tarda (Zócalo 00 · R7.3) | Lo hecho, el total y qué está haciendo |
+| `progress-wait/` | La espera con avance de lo que tarda (00 · R7.3) | Lo hecho, el total y qué está haciendo |
 | `icon/` | Los íconos | Su nombre (`platform/view/icon-name.ts`) |
 
 Los tokens (`common/palette.css`, `theme-dark.css`, `palettes/`) pasan a `views/v15/styles/` con los
@@ -338,25 +337,25 @@ export const menu: MenuPart[] = [
 ];
 ```
 
-- **En la computadora:** el menú de 232 px a la izquierda, que se minimiza a íconos (Zócalo 00 ·
+- **En la computadora:** el menú de 232 px a la izquierda, que se minimiza a íconos (00 ·
   R1.6), con la marca, el sol y la luna arriba, las seis partes (00 · R1.1) con su número, y abajo la
   persona y la luz de la conexión, que abre su tarjeta (el estado, el vínculo con el teléfono de
   latas, lo que gasta y lo pendiente). Arriba de cada pantalla, su título, sus pestañas (las que no
-  entran van a «Más» al final de la tira, Zócalo 00 · R1.11), sus botones, el ojo y el «…».
+  entran van a «Más» al final de la tira, 00 · R1.11), sus botones, el ojo y el «…».
 - **En el celular:** la barra de abajo con cinco partes (Vender, Catálogo, Depósito, Negocio y Más);
   la parte con `pinnedBeside` va como pestaña fija al lado de la primera de la otra y nunca va a «Más»
   (00 · R1.1). La cabecera tiene el título, el sol y la luna, los botones, el ojo y el «…»; debajo, el
   indicador del vínculo y, si no está todo en línea, la luz.
-- **Más** (Zócalo 00 · R1.2) es del marco: Procesos, Mejoras y errores, Usuarios, Configuración,
+- **Más** (00 · R1.2) es del marco: Procesos, Mejoras y errores, Usuarios, Configuración,
   Administración y Manual, cada una con su permiso; en la computadora, un menú flotante; en el
   celular, una hoja, con el menú de la persona («Avisar» y «Salir»). Su número suma solo lo que pide
-  hacer algo (las anomalías abiertas, Zócalo 00 · R1.9).
+  hacer algo (las anomalías abiertas, 00 · R1.9).
 - **Los números** de las partes y las opciones llegan en la cabecera de las respuestas (`piggyback`),
   un campo por módulo, solo para quien puede abrir esa opción: las anomalías abiertas (`anomalies`),
   los duplicados (`catalog`), el stock bajo (`stock`), las facturas vencidas de proveedores
   (`purchases`) y lo nuevo en Mejoras y errores (`tickets`). Cómo se cuentan, en «Lo que cruza entre
   módulos», «Los números del menú».
-- **El ojo** (Zócalo 00 · R1.13 a R1.16) es del marco: su estado vive en el dispositivo
+- **El ojo** (00 · R1.13 a R1.16) es del marco: su estado vive en el dispositivo
   (`localStorage`, por persona), está siempre para quien entró («Los permisos de rol», «Cuándo se ve
   el ojo»), y cada importe que el modelo marca sensible lo tapa `ui/amount/`. Lo que se manda o se
   imprime sale completo.
@@ -382,7 +381,7 @@ export function StockList() {
 }
 ```
 
-- **Los textos** salen del modelo: la forma corta a la vista y la larga en `help/` (Zócalo 00 · R3.2).
+- **Los textos** salen del modelo: la forma corta a la vista y la larga en `help/` (00 · R3.2).
 - **Lo que pide un permiso** llega del modelo como un dato (`m.showsCosts`, `m.canAdjust`).
 - **Lo que se usa poco** son acciones con nombre del modelo; la vista decide cuáles van al «…» según
   el ancho y la maqueta.
@@ -395,8 +394,8 @@ export function StockList() {
 ### Las paletas, el modo oscuro y los «Para vos»
 
 Valen las reglas de «Un módulo de la aplicación» (arriba): las dos marcas en la raíz, fijadas por el
-guion de antes de dibujar. **El modo claro u oscuro lo elige cualquiera** (Zócalo 00 · R11); **la
-paleta, quien tiene «Configuración completa»** (Zócalo 04 · R12): sin el permiso se ve Lavanda y la
+guion de antes de dibujar. **El modo claro u oscuro lo elige cualquiera** (00 · R11); **la
+paleta, quien tiene «Configuración completa»** (04 · R12): sin el permiso se ve Lavanda y la
 elección guardada no se borra (02 · R9.5). Como el guion corre antes de saber quién entró, lee del
 dispositivo la elección y si la última persona que entró tenía el permiso, que la aplicación anota al
 entrar y cada vez que cambian sus permisos. Es solo estético, no un control: lo que se esconde de
@@ -488,7 +487,7 @@ después: la tarea de los contratos de cada módulo los usa y no los vuelve a de
 | Configuración | Configuración completa · Espejo · Atajos de teclado | `device-settings.full` · `device-link.mirror` · `keyboard-shortcuts.use` | | `personal` |
 | Conectar una IA | Conectar una IA | `mcp.connect` | | |
 
-Las inclusiones son las de 02 · R7.1, 02 · R9.2, 07 · R2.7, R4.3 y R16.1, 08 · R1.2, R10.14 y R17.2,
+Las inclusiones son las de 02 · R7.1, R9.2, 07 · R2.7, R4.3 y R16.1, 08 · R1.2, R10.14 y R17.2,
 10 · R1.3, 11 · R1.2, 13 · R1.2, 14 · R1.2 y R9.2, y 16 · R1.2; si un capítulo dice otra cosa, manda
 el capítulo y se corrige esta tabla y su prueba. Los que ya existen en el código (`users.*`,
 `roles.manage`, `audit-log.view`, `offline.work`, `settings.change`, `anomalies.review` y los de 07 y 08)
@@ -504,7 +503,7 @@ ese valor a quien no tiene el permiso, sino la marca de tapado, y la vista dibuj
 
 ### Cuándo se ve el ojo
 
-**El ojo está siempre para quien entró** (Zócalo 00 · R1.15): todos ven algún importe sensible (los
+**El ojo está siempre para quien entró** (00 · R1.15): todos ven algún importe sensible (los
 saldos de la lista de clientes los ve cualquiera con sesión, 13 · R1.3). Por eso los permisos no llevan
 una marca para el ojo: lo sensible lo marca el modelo en cada importe (`{ cents, sensitive: true }`,
 00 · R1.13) y lo tapa `ui/amount/`.
@@ -547,19 +546,19 @@ declara su `need` (cerrado por defecto, como `routes-permissions.test.ts`).
 Al arrancar, `users` pone al día los roles en una transacción ([ADR-027](adr/ADR-027-role-permissions.md)),
 **buscándolos por su clave** (`superadmin`, `admin`, `seller`), no por la marca `system`:
 
-1. Los permisos nuevos van al Superadministrador y, salvo los `superadmin`, al Administrador (Zócalo
-   02 · R7.4). A Vendedor y a los demás roles, nada.
+1. Los permisos nuevos van al Superadministrador y, salvo los `superadmin`, al Administrador
+   (02 · R7.4). A Vendedor y a los demás roles, nada.
 2. Cada rol recibe lo que incluyen los suyos; lo que suma a cada rol queda anotado en Quién hizo qué,
    como lo del paso 1.
 3. **Saca de todo rol que no sea el Superadministrador los permisos `superadmin`**, y lo anota: es el
-   único que los tiene (Zócalo 02 · R7.4), y así un error de una versión se corrige solo en la
+   único que los tiene (02 · R7.4), y así un error de una versión se corrige solo en la
    siguiente. Es la única vez que el arranque saca un permiso.
 4. Crea los roles fijos que faltan: `superadmin` y `admin` son de `users`; `seller` (Vendedor, con los
    permisos de 02 · R8.2 y ninguno de los de 02 · R9.2) lo registra la ferretería en
    `src/shared/assembly/roles.ts`. Un rol fijo ya creado no se vuelve a sembrar: lo cambia quien tiene
    «Administrar roles».
 
-**Los permisos `superadmin` se controlan sobre lo cerrado** (Zócalo 02 · R7.14): al guardar un rol, el
+**Los permisos `superadmin` se controlan sobre lo cerrado** (02 · R7.14): al guardar un rol, el
 servidor mira lo tildado más lo que incluye, y también al duplicar el Superadministrador y al darle a
 alguien un rol que, cerrado, tiene uno de esos permisos. El primer Administrador, el que carga el
 comando de arranque (`first-administrator.ts`) cuando no hay nadie, recibe el Superadministrador.
@@ -725,7 +724,7 @@ de su dueño, pero ninguna entrega anterior las programa: así ninguna entrega e
 | Números del menú | Una letra de la cabecera con su `need`, en una sola lista por lado ([ADR-033](adr/ADR-033-shared-platform-pieces.md)) | `<module>/realtime.ts` | `src/shared/contracts/header/header-fields.ts` y `src/shared/assembly/header-fields.ts` |
 | Usos de la IA | `AiUseDef { id, name, group, withoutAi, need, model, maxTokens }` ([ADR-050](adr/ADR-050-ai-settings-and-uses.md)) | `src/shared/contracts/ai-uses/<module>.ts` | `src/shared/assembly/ai-uses.ts` |
 | Documentos | `DocumentKind { kind, name, group, need, idSchema, canRead(person, can, id), describe(id), render(id), linkDays? }`: `kind` es `<module>.<cosa>`; `render` devuelve `undefined` si el dato ya no existe (404); sin `linkDays`, se baja y no se manda por enlace | El `index.ts` del módulo | `documents.register` (ADR-029) |
-| Funciones para una IA conectada | `{ id, title, description, input, output, list?, need, changes?: { propose, apply } }`: `mcp` mira el `need` en ese momento, rechaza lo que cambia en «Solo leer» y manda lo que cambia a «Lo que pide la IA» (Zócalo 11 · R2; [mcp.md](modules/mcp.md), § 4.1) | El `index.ts` del módulo | `mcp` |
+| Funciones para una IA conectada | `{ id, title, description, input, output, list?, need, changes?: { propose, apply } }`: `mcp` mira el `need` en ese momento, rechaza lo que cambia en «Solo leer» y manda lo que cambia a «Lo que pide la IA» (19 · R2; [mcp.md](modules/mcp.md), § 4.1) | El `index.ts` del módulo | `mcp` |
 | Datos privados | La lista de campos de las personas de afuera (13 · R12.3), que reciben `mcp` y la copia sin conexión | — | `src/shared/contracts/private-fields.ts` |
 | Lo que se hace sin conexión | El comando con su esquema, `accept`, `reject`, `describe` y `rejectSays`; y su parte de la copia con su esquema y sus `exceptions` ([ADR-104](adr/ADR-104-offline-commands.md), [ADR-105](adr/ADR-105-offline-copy-buckets.md)) | La carpeta `offline/` del módulo | `offline` |
 | Lugares en otra pantalla | `{ slot, need, card }`; lo que muestra la tarjeta lo trae su propia ruta, con su permiso | `views/v15/<module>/index.ts` | `views/v15/slots/` (ADR-026) |
@@ -959,7 +958,7 @@ configuración de `pnpm imports` (ADR-025):
 
 | Clase | Módulos (servidor y aplicación) |
 |---|---|
-| **Genéricos:** vienen de capítulos de Zócalo | `sign-in`, `users`, `device-link`, `device-settings`, `audit-log`, `administration`, `anomalies`, `frame`, `manual`, `tickets`, `offline`, `processes`, `mcp`, `ai` (Zócalo 10, ADR-031), `documents` (ADR-029) y `keyboard-shortcuts` (Zócalo 13); y `platform/`, `keyboard/`, `packages/` (`keyboard/`, `flow/`) y, en la vista, `ui/`, `styles/` (salvo los colores de los medios de pago), `frame/` y `slots/` |
+| **Genéricos:** sirven para cualquier negocio | `sign-in`, `users`, `device-link`, `device-settings`, `audit-log`, `administration`, `anomalies`, `frame`, `manual`, `tickets`, `offline`, `processes`, `mcp`, `ai` (06 · R13, ADR-031), `documents` (ADR-029) y `keyboard-shortcuts` (21); y `platform/`, `keyboard/`, `packages/` (`keyboard/`, `flow/`) y, en la vista, `ui/`, `styles/` (salvo los colores de los medios de pago), `frame/` y `slots/` |
 | **De la ferretería** | `catalog`, `price-lists`, `stock`, `sales`, `purchases`, `customers`, `business-overview`, `stock-counts`; en la aplicación, además, `payments` (el diálogo Cobrar); lo de la ferretería en `src/shared/` (`pricing/`, `payments/`, `assembly/` y los contratos y registros de estos módulos); `src/server/assembly/` y `src/app/assembly/`; y los adaptadores que nombran a un proveedor del negocio (ARCA, [ADR-032](adr/ADR-032-arca.md)) |
 
 **Lo genérico no importa nada de la ferretería;** la ferretería sí importa lo genérico, por su
@@ -967,7 +966,7 @@ fachada. Lo que un módulo genérico necesita de la ferretería (sus permisos, s
 anomalía, lo que muestra en el menú, las funciones que le ofrece a una IA conectada, lo que se guarda
 sin conexión) se lo da la ferretería registrándolo en los puntos con nombre del módulo genérico
 (ADR-020), al armar el servidor y la aplicación en `main.ts`. Es la misma regla que «`platform/` sin
-negocio», un escalón más arriba: así un módulo genérico pasa a Zócalo moviendo sus carpetas.
+negocio», un escalón más arriba: así un módulo genérico se lleva a otro proyecto moviendo sus carpetas.
 
 Los permisos que reemplazan a las extensiones (02 · R9.2) son permisos como cualquier otro: los define
 el módulo que los usa, y la vista y el servidor los miran igual que «Ver costos».

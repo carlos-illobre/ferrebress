@@ -35,9 +35,8 @@ Si se borra `src/`, con este diseño y el capítulo se reconstruye el módulo ig
 
 ## Los módulos genéricos
 
-Zócalo está en pausa (ADR-025): los diseños de todos los módulos, también los genéricos, se escriben y
-se siguen acá, como el código. El día que otra aplicación necesite un módulo, su diseño no se muda tal
-cual: se rehace sin palabras de ferretería en Zócalo (plan, T148, en pausa). Son genéricos: `sign-in`, `users`,
+Los diseños de todos los módulos, también los que sirven para cualquier negocio, se escriben y se
+siguen acá, como el código (ADR-025). Son genéricos: `sign-in`, `users`,
 `device-link`, `device-settings` (con `device-settings-b`), `audit-log`, `administration` (lo
 genérico; los ajustes de la ferretería quedan acá), `offline`, `manual`, `frame`, `keyboard-shortcuts`,
 `anomalies`, `tickets`, `ai`, `documents`, `processes` y `mcp` (arquitectura, «Lo genérico y lo de la
@@ -45,4 +44,4 @@ ferretería»), con sus
 revisiones, lo genérico de [`mobile-data.md`](../mobile-data.md) y la
 [revisión de la separación de la vista](../ui-separation-review.md). Los del catálogo (`catalog*`) y
 de las listas de precios (`price-lists`) quedan en Ferrebress; del lector y de la foto que pide la
-computadora (`catalog-barcode`, `catalog-photo-request`), lo del vínculo va a Zócalo (03).
+computadora (`catalog-barcode`, `catalog-photo-request`), lo del vínculo es genérico (03).

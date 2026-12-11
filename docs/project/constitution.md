@@ -4,14 +4,10 @@ Lo que no se negocia. Todo capítulo, diseño, tarea y línea de código se revi
 documento; si algo lo contradice, se cambia ese algo o se cambia la constitución con la
 aprobación de Carlos.
 
-**Las reglas genéricas están en Zócalo, que está en pausa** (ADR-025): Ferrebress se construye entero
-como un monolito, con todo su código acá, y cita esas reglas como están en el `main` de Zócalo
-(«Zócalo 02 · R7.4»). La [constitución de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/project/constitution.md) vale también
-acá. Esta repite sus principios con las palabras de la ferretería y suma lo propio: el mostrador
-(II, IV), los números del negocio de la ferretería (XIII) y la excepción de la IA (XIV). Si las dos
-dicen distinto sobre algo que no es de la ferretería, manda la de Zócalo y se corrige esta, con una
-excepción: en esta etapa no hay extensiones ni tienda, y donde Zócalo dice «la extensión X», vale «el
-permiso X» (02 · R9).
+**Ferrebress es un monolito** (ADR-025): todas sus reglas están en sus capítulos y todo su código,
+en este repositorio. En esta etapa no hay extensiones ni tienda: lo que ve y usa cada rol lo deciden
+los roles y los permisos que habilita el Administrador, y donde un capítulo dice «la extensión X»,
+vale «el permiso X» (02 · R9).
 
 ## Principios
 
@@ -204,9 +200,9 @@ Además:
   donde hay variantes, comando para lo que se manda y se puede repetir, máquina de estados para
   cada proceso con pasos, y eventos dentro del proceso para que un módulo reaccione a otro sin
   conocerlo. Un patrón fuera de la lista necesita un ADR.
-- **Lo genérico no conoce a la ferretería:** el código de los módulos que vienen de capítulos de
-  Zócalo no importa nada de los módulos propios de la ferretería, así uno pasa a Zócalo sin rehacerlo
-  el día que otra aplicación lo necesite (ADR-025).
+- **Lo genérico no conoce a la ferretería:** el código de los módulos que sirven para cualquier
+  negocio (los de los capítulos 00 a 06, 12, 15, 17 y 19, y la plataforma) no importa nada de los
+  módulos propios de la ferretería, así uno se puede llevar a otro proyecto sin rehacerlo (ADR-025).
 - **La batería del celular se cuida:** nada consulta la red con un temporizador (lo que cambia
   llega por el tiempo real); con la aplicación oculta no corre nada; la cámara, el lector y el
   tiempo real se apagan al salir de la pantalla que los usa; las animaciones son solo de transformar
@@ -222,10 +218,10 @@ Además:
 
 Ningún número del negocio queda fijo en el código: umbrales, topes, tamaños, porcentajes, plazos,
 márgenes. Cada uno tiene un valor de arranque y lo cambia un Administrador en Administración
-(Zócalo, capítulo 06), con las reglas de cualquier ajuste para todos. Los que se cambian seguido (el
+(capítulo 06), con las reglas de cualquier ajuste para todos. Los que se cambian seguido (el
 redondeo, los márgenes rápidos) están en la versión simplificada de Administración; los demás los ve
 y los cambia quien tiene el permiso «Administración completa» (02 · R9.2), y valen para todos con el
-valor que tengan, el de arranque si nadie lo cambió (Zócalo 06 · R23). Vale para toda la aplicación y para
+valor que tengan, el de arranque si nadie lo cambió (06 · R23). Vale para toda la aplicación y para
 todo lo que venga: el capítulo que trae un número del negocio lo suma a Administración. Los tiempos
 técnicos (cuánto dura «Deshacer», cuánto se espera una respuesta, los reintentos) quedan fijos en el
 código, con nombre y en un solo lugar (XII).
@@ -240,7 +236,7 @@ hasta el mes siguiente.
 
 **La aplicación funciona entera sin IA:** la IA es una facilidad de uso, nunca el único camino. Todo
 lo que hace con IA se puede hacer también a mano, y nada del mostrador depende de ella para vender o
-cobrar (principio IV). Toda la IA es del permiso «IA» (Zócalo 10; 02 · R9.2): quien no lo tiene no usa nada con IA. Administración tiene un interruptor general, que prende o apaga toda la IA, y
+cobrar (principio IV). Toda la IA es del permiso «IA» (06 · R13; 02 · R9.2): quien no lo tiene no usa nada con IA. Administración tiene un interruptor general, que prende o apaga toda la IA, y
 uno por cada funcionalidad que la usa; cada uno muestra cuánto lleva gastado y deja elegir con qué
 modelo trabaja. Apagada, la funcionalidad sigue andando por su camino sin IA. La única excepción: una lista
 de precios en un formato que ningún lector lee espera, sin IA, un lector de una versión nueva.
@@ -279,10 +275,9 @@ de la 1.5, y lo elige Carlos.
 
 ### Los capítulos
 
-Cada módulo del negocio es un capítulo en `docs/chapters/`, con un número fijo. Lo que no depende
-del rubro está en los capítulos de Zócalo; el capítulo de Ferrebress con el mismo tema guarda solo lo
-que pone la ferretería en él y nombra la regla de Zócalo («Zócalo 02 · R7.4») en vez de repetirla
-(el [índice](../chapters/README.md) dice cuál es cuál):
+Cada módulo del negocio es un capítulo en `docs/chapters/`, con un número fijo (el
+[índice](../chapters/README.md) dice cuál es cuál). Una regla se escribe una sola vez, en el capítulo
+de su tema, y los demás la nombran por su número («02 · R7.4») en vez de repetirla:
 
 | Archivo | Qué tiene |
 |---|---|
@@ -318,10 +313,10 @@ entra.
 | 3c | Revisor del diseño (agente `design-reviewer`) y revisor de seguridad (agente `security-reviewer`) | El primero busca puntos débiles y mejoras al diseño, contra esta constitución. El segundo lo mira como un atacante: entrar sin permiso, ver o cambiar lo ajeno, lo que entra de afuera, datos personales, abuso, despliegue y dependencias | `docs/technical/design-review.md` y `security-review.md` | — |
 | 3d | Arquitecto | Corrige el diseño con lo que encontraron los revisores y se lo presenta a Carlos | El diseño final | Sí |
 | 3e. Plan de trabajo | Jefe de proyecto | Parte cada entrega en paquetes que un agente hace en una sesión, con sus dependencias, las olas de lo que va a la vez, los hitos y, por paquete, el índice de lo que se lee, lo que entrega y cuándo está terminado | [`docs/project/work-plan/`](work-plan/README.md) | Sí |
-| 4. Construcción, por entregas | Desarrollador | Cada entrega, en el orden que fijó Carlos, de a un paquete del plan de trabajo por sesión, como dice el plan (quien coordina puede darle a un agente varios de la misma ola que leen los mismos documentos, uno tras otro, con un commit por paquete), siempre con Opus y con el esfuerzo que dice el paquete (`medio` o `alto`). Ferrebress se construye entero como un monolito, también lo que dicen los capítulos de Zócalo, sin extensiones: cada una es un permiso de rol (02 · R9; ADR-025). Primero las pruebas: una por escenario y las que miden las metas de performance, todas fallando; después el código que las hace pasar, con cobertura total y sin diferencias entre desarrollo, pruebas y producción: lo que cambia de un ambiente a otro va en el `.env`. En cada paquete, las pruebas de lo que se tocó, los tipos y el lint en verde; `pnpm check` en verde al final de cada ola, lo corre quien coordina antes de la revisión de la ola. Una entrega no cambia reglas: si hace falta, vuelve a la etapa 1 solo en eso | Pruebas y código | — |
+| 4. Construcción, por entregas | Desarrollador | Cada entrega, en el orden que fijó Carlos, de a un paquete del plan de trabajo por sesión, como dice el plan (quien coordina puede darle a un agente varios de la misma ola que leen los mismos documentos, uno tras otro, con un commit por paquete), siempre con Opus y con el esfuerzo que dice el paquete (`medio` o `alto`). Ferrebress se construye entero como un monolito, sin extensiones: cada una es un permiso de rol (02 · R9; ADR-025). Primero las pruebas: una por escenario y las que miden las metas de performance, todas fallando; después el código que las hace pasar, con cobertura total y sin diferencias entre desarrollo, pruebas y producción: lo que cambia de un ambiente a otro va en el `.env`. En cada paquete, las pruebas de lo que se tocó, los tipos y el lint en verde; `pnpm check` en verde al final de cada ola, lo corre quien coordina antes de la revisión de la ola. Una entrega no cambia reglas: si hace falta, vuelve a la etapa 1 solo en eso | Pruebas y código | — |
 | 4b | Revisor del código (agente `code-reviewer`) y revisor de seguridad (agente `security-reviewer`) | Al final de cada entrega, siempre con Opus y esfuerzo `alto`. El primero compara el código con las reglas, la maqueta final (la versión 1.5) y el diseño, y mira que la vista no tenga lógica. El segundo busca cómo atacarlo y que cada riesgo cubierto tenga una prueba que lo intente. Lo que encuentran lo arregla el desarrollador; lo que es una mejora y no un error ni un riesgo, va al plan como tarea | `docs/technical/reviews/<entrega>-code-review.md` y `-security-review.md` | — |
 | 4c | Carlos | Prueba la entrega en el ambiente de pruebas; lo que no anda vuelve al desarrollador | — | Sí: cierra la entrega |
-| 5. Manual y despliegue | Redactor | El manual para quien atiende la ferretería sin saber de informática, con capturas y, solo si la funcionalidad es lo bastante grande, un clip; los procesos del negocio dibujados (capítulo 17, sobre Zócalo 12); y las instrucciones de despliegue | `docs/manual/` y `docs/operations/` | Sí |
+| 5. Manual y despliegue | Redactor | El manual para quien atiende la ferretería sin saber de informática, con capturas y, solo si la funcionalidad es lo bastante grande, un clip; los procesos del negocio dibujados (capítulo 17, sobre 17); y las instrucciones de despliegue | `docs/manual/` y `docs/operations/` | Sí |
 
 **Lo que ya está hecho** (los módulos cerrados del plan) no vuelve a la etapa 1: sus reglas
 aprobadas valen. Sí pasa por la etapa 2, porque se rehace su interfaz, y por la 4, para ponérsela.

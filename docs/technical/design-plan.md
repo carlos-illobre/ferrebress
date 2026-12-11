@@ -21,11 +21,11 @@ su [README](modules/README.md):
 
 | Diseño | Capítulo | Qué cubre |
 |---|---|---|
-| `frame.md` | 00; Zócalo 00 | El marco de la 1.5: el menú, la barra de abajo, «Más», los números, el ojo, la tarjeta de la conexión, el registro del menú y los lugares con nombre (`slots/`) |
-| `keyboard-shortcuts.md` | Zócalo 13 | La capa del teclado, su mapa y los atajos de arranque; los de cada pantalla los pone el diseño de su módulo |
-| `anomalies.md` | 06 b; Zócalo 06 | Hoy dentro de `administration.md` y `price-lists.md`: el registro de tipos de anomalía, su acción a un toque, sus números y su pantalla en la 1.5 |
-| `tickets.md` | Zócalo 09 (módulo 12) | Mejoras y errores, con la captura pedida al celular |
-| `ai.md` | Zócalo 10 | El módulo de la IA: la clave, el tope con su reserva, los usos y el gasto (ADR-031) |
+| `frame.md` | 00; 00 | El marco de la 1.5: el menú, la barra de abajo, «Más», los números, el ojo, la tarjeta de la conexión, el registro del menú y los lugares con nombre (`slots/`) |
+| `keyboard-shortcuts.md` | 21 | La capa del teclado, su mapa y los atajos de arranque; los de cada pantalla los pone el diseño de su módulo |
+| `anomalies.md` | 06 b; 06 | Hoy dentro de `administration.md` y `price-lists.md`: el registro de tipos de anomalía, su acción a un toque, sus números y su pantalla en la 1.5 |
+| `tickets.md` | 12 (módulo 12) | Mejoras y errores, con la captura pedida al celular |
+| `ai.md` | 06 · R13 | El módulo de la IA: la clave, el tope con su reserva, los usos y el gasto (ADR-031) |
 | `documents.md` | 10, 11, 13, 14 | Los PDF, las planillas, los enlaces para mandar y WhatsApp (ADR-029) |
 | `stock.md` | 09 | Cuánto hay, el mínimo, reservas, fallados, sectores, ajustes, «Hay N» y sus anomalías |
 | `stock-counts.md` | 16 | Los conteos por sector, su revisión y las clases de productos |
@@ -41,9 +41,9 @@ su [README](modules/README.md):
 | `catalog-c.md` | 07 c | Duplicados, uniones, la historia del precio y buscar por foto |
 | `price-lists-b.md` | 08 b | Los lectores generados por IA y el chat |
 | `price-lists-c.md` | 08 c; 10 · R7 | Otros formatos, ofertas, la lista propia con los servicios, los combos (sus datos y su precio, en `catalog`) y los dólares (la cotización y el precio, en `src/shared/pricing/`) |
-| `offline-b.md` | 15 b; Zócalo 08 | Trabajar sin conexión: lo que se baja, la cola y la revisión al volver |
-| `processes.md` | 17; Zócalo 12 | Ver y dibujar los procesos |
-| `mcp.md` | 19; Zócalo 11 | Conectar una IA por MCP, con el registro de funciones |
+| `offline-b.md` | 15 b; 15 | Trabajar sin conexión: lo que se baja, la cola y la revisión al volver |
+| `processes.md` | 17; 17 | Ver y dibujar los procesos |
+| `mcp.md` | 19; 19 | Conectar una IA por MCP, con el registro de funciones |
 
 **Cambios en los que existen**, para la 1.5 y los permisos de rol:
 
@@ -65,20 +65,17 @@ su [README](modules/README.md):
 
 Siete grupos, cada uno a cargo de un arquitecto, que pueden ir a la vez. Cada uno lee la
 constitución, el glosario, la arquitectura, los ADR, la maqueta 1.5 de sus pantallas y, de los
-capítulos que toca, el `summary.md` (el `rules.md` y el `screens.md`, en lo que diseña). **Las reglas
-de los módulos genéricos están en Zócalo:** se leen en `docs/chapters/` del `main` de Zócalo
-(repositorio `carlos-illobre/zocalo`), congelado mientras Zócalo esté en pausa (ADR-025); Ferrebress
-guarda solo lo que pone la ferretería.
+capítulos que toca, el `summary.md` (el `rules.md` y el `screens.md`, en lo que diseña).
 
-| Grupo | Diseños | Lee además, de Ferrebress | Lee de Zócalo | ADR |
-|---|---|---|---|---|
-| G1. El marco y los permisos | `frame.md`, `keyboard-shortcuts.md`; cambios en `users.md`, `device-settings.md`, `device-settings-b.md`, `device-link.md`, `sign-in.md`, `manual.md` | 00, 01, 02, 03, `common/` de la 1.5 | 00, 01, 02, 03, 04 y 13 | 040 a 049 |
-| G2. Administración y servicios genéricos | `anomalies.md`, `tickets.md`, `ai.md`, `documents.md`; cambios en `administration.md`, `audit-log.md` | 05, 06, y lo que piden los demás de la IA y los documentos | 05, 06, 09 y 10 | 050 a 059 |
-| G3. Catálogo y listas | `catalog-c.md`, `price-lists-b.md`, `price-lists-c.md`; cambios en `catalog*.md` y `price-lists.md` | 07, 08, 10 · R7 (combos, servicios y dólares) | 10 | 060 a 069 |
-| G4. Depósito | `stock.md`, `stock-counts.md` | 07, 09, 11 (recibir), 16 | — | 070 a 079 |
-| G5. Vender y clientes | `payments.md`, `customers.md`, `sales.md`, `sales-invoicing.md`, `sales-after-sale.md`, `sales-quotes-orders.md` | 09, 10, 13 | — | 080 a 089 |
-| G6. Compras y la caja | `business-overview-cash.md`, `purchases.md`, `business-overview.md` | 09, 10, 11, 13, 14 | — | 090 a 099 |
-| G7. Sin conexión, procesos y MCP | `offline-b.md`, `processes.md`, `mcp.md`; cambios en `offline.md` y `mobile-data.md` | 15, 17, 19, y los diseños de G4 a G6 en lo que se hace sin conexión | 08, 11 y 12 | 100 a 109 |
+| Grupo | Diseños | Lee además | ADR |
+|---|---|---|---|
+| G1. El marco y los permisos | `frame.md`, `keyboard-shortcuts.md`; cambios en `users.md`, `device-settings.md`, `device-settings-b.md`, `device-link.md`, `sign-in.md`, `manual.md` | 00, 01, 02, 03, 04, 21, `common/` de la 1.5 | 040 a 049 |
+| G2. Administración y servicios genéricos | `anomalies.md`, `tickets.md`, `ai.md`, `documents.md`; cambios en `administration.md`, `audit-log.md` | 05, 06, 12, y lo que piden los demás de la IA y los documentos | 050 a 059 |
+| G3. Catálogo y listas | `catalog-c.md`, `price-lists-b.md`, `price-lists-c.md`; cambios en `catalog*.md` y `price-lists.md` | 07, 08, 10 · R7 (combos, servicios y dólares), 06 · R13 (la IA) | 060 a 069 |
+| G4. Depósito | `stock.md`, `stock-counts.md` | 07, 09, 11 (recibir), 16 | 070 a 079 |
+| G5. Vender y clientes | `payments.md`, `customers.md`, `sales.md`, `sales-invoicing.md`, `sales-after-sale.md`, `sales-quotes-orders.md` | 09, 10, 13 | 080 a 089 |
+| G6. Compras y la caja | `business-overview-cash.md`, `purchases.md`, `business-overview.md` | 09, 10, 11, 13, 14 | 090 a 099 |
+| G7. Sin conexión, procesos y MCP | `offline-b.md`, `processes.md`, `mcp.md`; cambios en `offline.md` y `mobile-data.md` | 15, 17, 19, y los diseños de G4 a G6 en lo que se hace sin conexión | 100 a 109 |
 
 G6 empieza por `business-overview-cash.md`, que va en una entrega temprana. G7 empieza con procesos y
 MCP; `offline-b.md` lo termina cuando G4, G5 y G6 tienen sus comandos.
@@ -100,8 +97,8 @@ MCP; `offline-b.md` lo termina cuando G4, G5 y G6 tienen sus comandos.
 ### Cómo no se pisan
 
 - **Cada grupo escribe solo sus archivos,** sus filas en el [índice de ADR](adr/README.md) (en su
-  rango) y sus palabras en el [glosario](../project/glossary.md), en su sección: G1, G2 y G7 en «Lo
-  que viene de Zócalo»; G3 en «Catálogo»; G5 en «Ventas» y «Clientes»; G6 en «Números del negocio» y,
+  rango) y sus palabras en el [glosario](../project/glossary.md), en su sección: G1, G2 y G7 en las
+  de la aplicación («La aplicación» a «Más de la aplicación»); G3 en «Catálogo»; G5 en «Ventas» y «Clientes»; G6 en «Números del negocio» y,
   en «Compras y stock», las de compras; G4, en «Compras y stock», las de stock y conteos. Dos grupos en
   la misma sección suman sus palabras sin cambiar las del otro.
 - **Cada diseño tiene dos secciones para lo que cruza** (la plantilla de `modules/README.md`): «Lo que
