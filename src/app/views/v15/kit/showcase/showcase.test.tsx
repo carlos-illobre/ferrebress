@@ -1,0 +1,144 @@
+import nodeConsole from 'node:console';
+import { fireEvent, render, screen, within } from '@testing-library/preact';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { narrowOnly, stubMedia } from '../../../../testing/media.ts';
+import { type Look, Showcase } from './Showcase.tsx';
+import { type ShowcasePiece, sections } from './sections.ts';
+
+const mockup = '/__mockup/';
+const light: Look = { theme: 'light', palette: 'lavender' };
+
+// El navegador de las pruebas no carga páginas en un marco y lo dice en cada uno por la consola de Node.
+beforeEach(() => {
+  vi.spyOn(nodeConsole, 'error').mockImplementation(() => {});
+});
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+const frameOf = (name: string) => screen.getByTitle(`La maqueta: ${name}`) as HTMLIFrameElement;
+
+// La maqueta, ya cargada en su marco (el navegador de las pruebas no carga páginas en un marco).
+function loaded(frame: HTMLIFrameElement, body: string) {
+  const page = document.implementation.createHTMLDocument('maqueta');
+  page.body.innerHTML = body;
+  Object.defineProperty(frame, 'contentDocument', { value: page });
+  Object.defineProperty(frame, 'contentWindow', { value: { scrollTo: vi.fn(), scrollY: 0 } });
+  fireEvent.load(frame);
+  return frame.contentWindow as unknown as { scrollTo: ReturnType<typeof vi.fn> };
+}
+
+describe('la página de muestra de la biblioteca de la 1.5 (diseño de los componentes, § 8)', () => {
+  it('E1a.59: una sección por componente del catálogo, vacía, con la maqueta de la computadora al lado', () => {
+    stubMedia(() => false);
+    render(<Showcase mockup={mockup} look={light} onLook={vi.fn()} />);
+    for (const piece of sections) {
+      const section = within(screen.getByRole('region', { name: piece.name }));
+      expect(section.getByText(`Todavía no está: lo hace ${piece.pack}.`)).toBeTruthy();
+      if (!piece.desktop) continue;
+      const frame = frameOf(piece.name);
+      expect(frame.getAttribute('src')).toBe(
+        `${mockup}${piece.desktop.page}?theme=light&palette=lavender`,
+      );
+      expect(frame.getAttribute('width')).toBe('1366');
+    }
+  });
+
+  it('E1a.59: el modo cambia en los dos lados a la vez', () => {
+    stubMedia(() => false);
+    const onLook = vi.fn();
+    render(<Showcase mockup={mockup} look={light} onLook={onLook} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Oscuro' }));
+    expect(onLook).toHaveBeenLastCalledWith({ theme: 'dark', palette: 'lavender' });
+    expect(screen.getByRole('button', { name: 'Oscuro', pressed: true })).toBeTruthy();
+    expect(frameOf('Button').getAttribute('src')).toContain('?theme=dark&palette=lavender');
+    fireEvent.click(screen.getByRole('button', { name: 'Claro' }));
+    expect(frameOf('Button').getAttribute('src')).toContain('?theme=light&palette=lavender');
+  });
+
+  it.each([
+    ['Lavanda', 'lavender'],
+    ['Arcilla', 'clay'],
+    ['Acero', 'steel'],
+    ['Bosque', 'forest'],
+  ])('E1a.59: la paleta %s cambia en los dos lados a la vez', (name, palette) => {
+    stubMedia(() => false);
+    const onLook = vi.fn();
+    render(<Showcase mockup={mockup} look={{ theme: 'dark', palette: 'clay' }} onLook={onLook} />);
+    fireEvent.click(screen.getByRole('button', { name }));
+    expect(onLook).toHaveBeenLastCalledWith({ theme: 'dark', palette });
+    expect(frameOf('Card').getAttribute('src')).toContain(`?theme=dark&palette=${palette}`);
+  });
+
+  it('E1a.59: angosta, la maqueta es la del celular, a 390, y dice lo que el celular no dibuja', () => {
+    stubMedia(narrowOnly);
+    render(<Showcase mockup={mockup} look={light} onLook={vi.fn()} />);
+    const sheet = sections.find((piece) => piece.name === 'Sheet') as ShowcasePiece;
+    expect(frameOf('Sheet').getAttribute('src')).toBe(
+      `${mockup}${sheet.phone?.page}?theme=light&palette=lavender`,
+    );
+    expect(frameOf('Sheet').getAttribute('width')).toBe('390');
+    const key = within(screen.getByRole('region', { name: 'Key, Hint' }));
+    expect(key.getByText('La maqueta no lo dibuja en el celular.')).toBeTruthy();
+  });
+
+  it('sin el servidor de desarrollo no hay maqueta: lo dice en lugar del marco', () => {
+    stubMedia(() => false);
+    render(<Showcase mockup={undefined} look={light} onLook={vi.fn()} />);
+    expect(screen.queryByTitle('La maqueta: Button')).toBeNull();
+    expect(screen.getAllByText('La maqueta se ve solo con el servidor de desarrollo.').length).toBe(
+      sections.filter((piece) => piece.desktop).length,
+    );
+    expect(screen.queryByRole('button', { name: 'Ver el HTML' })).toBeNull();
+  });
+});
+
+describe('«Ver el HTML» en una sección de ejemplo', () => {
+  const example: ShowcasePiece = {
+    name: 'Ejemplo',
+    pack: 'C1 (E1a.60)',
+    desktop: { page: 'common/index.html', piece: '.btn', near: '.row' },
+    sample: () => (
+      <button type="button" class="btn">
+        Guardar
+      </button>
+    ),
+  };
+
+  it('E1a.59: muestra el HTML del componente y el de la maqueta, uno al lado del otro', () => {
+    stubMedia(() => false);
+    render(<Showcase mockup={mockup} look={light} onLook={vi.fn()} pieces={[example]} />);
+    const view = loaded(
+      frameOf('Ejemplo'),
+      '<div class="row"><button class="btn" data-key-placed="1" data-tip="x">Guardar <svg class="icon-s"><path d="M0"/></svg></button></div>',
+    );
+    // Al cargar, la maqueta se corre hasta la pieza (o lo que la abre).
+    expect(view.scrollTo).toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Guardar' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver el HTML' }));
+    const ours = screen.getByRole('figure', { name: 'El componente' });
+    const theirs = screen.getByRole('figure', { name: 'La maqueta' });
+    expect(ours.textContent).toContain('<button type="button" class="btn">');
+    expect(theirs.textContent).toBe(
+      'La maqueta<button class="btn">\n  Guardar\n  <svg class="icon-s"></svg>\n</button>',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Ver el HTML', pressed: true }));
+    expect(screen.queryByRole('figure', { name: 'El componente' })).toBeNull();
+  });
+
+  it('si la pieza no está a la vista en la maqueta, lo dice', () => {
+    stubMedia(() => false);
+    const empty = { ...example, sample: undefined, desktop: { page: 'common/index.html' } };
+    render(<Showcase mockup={mockup} look={light} onLook={vi.fn()} pieces={[empty]} />);
+    const view = loaded(frameOf('Ejemplo'), '<p>Nada</p>');
+    expect(view.scrollTo).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Ver el HTML' }));
+    expect(screen.getByRole('figure', { name: 'El componente' }).textContent).toContain(
+      'Todavía no hay componente.',
+    );
+    expect(screen.getByRole('figure', { name: 'La maqueta' }).textContent).toContain(
+      'La pieza no está a la vista en la maqueta: abrila en el marco y volvé a tocar «Ver el HTML».',
+    );
+  });
+});

@@ -417,7 +417,8 @@ impresos, `fullDateOf` (dd/mm/aaaa) (00 · E47, E66, E87).
   todo texto 4,5:1 o más, cada medio de pago a una distancia de color mínima de los otros y de la
   acción. Lo impreso, neutro (E83, E86).
   Lo que precisó el código: la página es `src/app/kit.html` con `views/v15/kit/`, y solo la arma el
-  servidor de las capturas (`KIT_PAGE`); se abre con `palette`, `theme`, `eye`, `motion` y `layer` en la
+  servidor de las capturas (`KIT_PAGE`; en el servidor de desarrollo, la misma dirección es la página de
+  muestra de la biblioteca, [v15-components.md](../v15-components.md) § 8); se abre con `palette`, `theme`, `eye`, `motion` y `layer` en la
   dirección (`tests/screens/kit.spec.ts`). Cada texto se mide contra lo que se pinta debajo de él, también un
   hermano (la píldora de la pestaña elegida), en reposo (`motion=off`). La distancia entre dos colores con
   significado, y con la acción, es el ΔE de 1976 y pide 20 o más (00 · R11.12). La medida

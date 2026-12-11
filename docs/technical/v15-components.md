@@ -841,8 +841,22 @@ Sin prueba de fidelidad automática: se mira, en el momento.
    (`common/index.html`, `common/phone.html`) o la pantalla y el estado donde aparece
    (`desktop/customers/index.html`, con el estado elegido en su panel). El marco tiene el ancho del
    dispositivo (1366 o 390), y la página cambia el modo y la paleta en los dos lados a la vez. La maqueta la
-   sirve solo el servidor de desarrollo (`server.fs.allow` de Vite sobre `docs/design/mockups/v15/`); la
-   aplicación armada no la incluye, así `src/` sigue sin depender de `docs/`.
+   sirve solo el servidor de desarrollo; la aplicación armada no la incluye, así `src/` sigue sin depender de
+   `docs/`.
+
+   Lo que precisó el código: en el servidor de desarrollo, `/kit.html` es la página de muestra
+   (`views/v15/kit/showcase/`, que `kit.ts` baja aparte, así el armado no la trae); armada con `KIT_PAGE`,
+   la misma dirección sigue siendo la página que miden las capturas del kit (frame.md § 7.10). La maqueta
+   no la sirve Vite (`server.fs.allow`): Vite transforma lo que sirve, no deja pasar el HTML y vuelve JS
+   cada hoja. La sirve tal cual, en `/__mockup/`, un paso del servidor de desarrollo
+   (`tools/mockup/serve.ts`), que la página encuentra en `VITE_MOCKUP`. El ancho es el de la ventana:
+   desde 900 px la página y el marco son de la computadora (la vitrina `common/index.html` o la pantalla, a
+   1366 × 768); por debajo, del celular (`common/phone.html` o la pantalla, a 390 × 844), así el
+   componente y la maqueta usan siempre el mismo kit. El modo y la paleta llegan al marco en su dirección
+   (`?theme=…&palette=…`, que la maqueta ya entiende). Cada sección dice dónde está su pieza en la maqueta
+   (`sections.ts`: la página, el selector de la pieza y, en una capa, lo que la abre), el marco se corre
+   hasta ahí, y el paquete que la llena ajusta ese lugar si hace falta. `pnpm boot` arma la aplicación con
+   la página del kit y mira que no traiga nada de la maqueta ni de la página de muestra.
 2. **«Ver el HTML».** Un botón de cada sección muestra, uno al lado del otro, el HTML del componente y el de
    la pieza de la maqueta, sin el interior de los íconos y sin los atributos de la maqueta (`data-key-placed`,
    `data-tip`). Es para quien revisa: una diferencia se ve de un vistazo. No es una prueba y no corre en

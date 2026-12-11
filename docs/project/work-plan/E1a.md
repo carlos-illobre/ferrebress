@@ -81,7 +81,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.56 | Administración, armada con la biblioteca | 14 | E1a.45, E1a.62, E1a.63, E1a.67 | Libre | medio |
 | E1a.57 | Configuración → Atajos de teclado, armada con la biblioteca | 12 | E1a.40, E1a.62, E1a.64, E1a.65 | Libre | medio |
 | E1a.58 | «Sin permiso», el vacío y «Algo salió mal», armados con la biblioteca | 15 | E1a.33, E1a.54, E1a.55, E1a.65 | Libre | medio |
-| E1a.59 | La biblioteca C0: la página de muestra | 8 | E1a.50, E1a.51 | En curso | alto |
+| E1a.59 | La biblioteca C0: la página de muestra | 8 | E1a.50, E1a.51 | Hecho | alto |
 | E1a.60 | La biblioteca C1: la base | 9 | E1a.59 | Libre | alto |
 | E1a.61 | La biblioteca C2: las capas | 10 | E1a.60 | Libre | alto |
 | E1a.62 | La biblioteca C3: el marco de la computadora | 11 | E1a.60, E1a.61 | Libre | alto |
@@ -1390,7 +1390,7 @@ Roles (E1a.47 a E1a.49) nacen así.
 - **Diseño:** ADR-034 (paso 2, «La biblioteca»); `docs/technical/v15-components.md` § 7 (C0) y § 8.
 - **Depende de:** E1a.50 (la copia de la base) y E1a.51 (el catálogo).
 - **Ola:** 8.
-- **Código común:** toma `src/app/views/v15/kit/` y la configuración de Vite (`server.fs.allow` sobre
+- **Código común:** toma `src/app/views/v15/kit/` y la configuración de Vite (la maqueta de
   `docs/design/mockups/v15/`, solo en el servidor de desarrollo).
 - **Esfuerzo:** alto: de ella cuelgan todos los paquetes de la biblioteca.
 - **Leer:**
@@ -1399,6 +1399,8 @@ Roles (E1a.47 a E1a.49) nacen así.
   3. Maqueta: `docs/design/mockups/v15/common/index.html` y `common/phone.html` (la vitrina que va al lado).
   4. Reutiliza: la página del kit de hoy (`src/app/views/v15/kit/`, `/kit.html`) y la hoja de arranque
      (`views/v15/styles/index.css`).
+  5. `docs/technical/modules/frame.md` § 7.10 («El contraste») y `tests/screens/kit.spec.ts`: la página del
+     kit armada es la que miden las capturas, y tiene que seguir igual.
 - **Entrega:** la página del kit rehecha como catálogo (§ 8): una sección por componente, vacía, con al lado
   el marco (`iframe`) de la maqueta al ancho del dispositivo (1366 o 390), el modo y la paleta cambiando en
   los dos lados a la vez, y el botón «Ver el HTML» que muestra el HTML del componente y el de la maqueta uno

@@ -1,0 +1,72 @@
+/* Cómo se acomoda la página de muestra (diseño de los componentes, § 8): la barra de arriba con el modo y
+   la paleta, y en cada sección el componente al lado del marco de la maqueta, o abajo si no entra. Las
+   piezas no tienen reglas acá: las dibujan las hojas copiadas de la maqueta, como en la aplicación. Solo
+   usa los tokens, así cada paleta y cada modo la cambian entera. */
+/* El kit pone la página quieta (la aplicación se mueve adentro de su marco); esta se lee de arriba abajo,
+   como la vitrina de la maqueta. */
+body {
+  overflow: auto;
+}
+.kit-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  padding: 0 var(--s4) var(--s6);
+}
+.kit-showcase-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: center;
+  padding: var(--s3) 0;
+  background: var(--background);
+}
+.kit-showcase-bar h1 {
+  margin: 0;
+}
+.kit-showcase-sides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+  align-items: flex-start;
+}
+.kit-showcase-sample {
+  flex: 1 1 320px;
+  min-width: 0;
+  margin: 0;
+}
+.kit-showcase-frame {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.kit-showcase-frame iframe {
+  display: block;
+  border: 0;
+}
+.kit-showcase-html {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--s4);
+}
+.kit-showcase-code {
+  min-width: 0;
+  margin: 0;
+}
+.kit-showcase-code pre {
+  margin: var(--s2) 0 0;
+  padding: var(--s3);
+  overflow: auto;
+  border-radius: var(--radius);
+  background: var(--sunken);
+  font-size: 13px;
+}
+/* La elección del modo y de la paleta es un grupo de verdad, sin el marco que el navegador le pone. */
+.kit-showcase-bar fieldset {
+  margin: 0;
+  border: 0;
+}

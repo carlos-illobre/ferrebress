@@ -8,6 +8,7 @@ import preact from '@preact/preset-vite';
 import { defineConfig, type Plugin } from 'vite';
 import { buildManual } from '../../tools/manual/build.ts';
 import { serveManual } from '../../tools/manual/serve.ts';
+import { mockupPrefix, serveMockup } from '../../tools/mockup/serve.ts';
 import { manualIcons } from './modules/manual/icons.ts';
 
 const version = process.env.VERSION ?? 'dev';
@@ -58,6 +59,22 @@ function testingManifest(): Plugin {
   };
 }
 
+// La maqueta de la 1.5, al lado de la biblioteca en la página de muestra (`/kit.html`; diseño de los
+// componentes, § 8): solo el servidor de desarrollo la sirve, en /__mockup/, y la página la encuentra
+// en `VITE_MOCKUP`. El armado no la conoce, así `src/` no depende de `docs/` (ADR-034).
+export const mockupFolder = join(import.meta.dirname, '../../docs/design/mockups/v15');
+
+function mockupInDev(): Plugin {
+  return {
+    name: 'ferrebress-mockup',
+    apply: 'serve',
+    config: () => ({ define: { 'import.meta.env.VITE_MOCKUP': JSON.stringify(mockupPrefix) } }),
+    configureServer(server) {
+      server.middlewares.use(serveMockup(mockupFolder));
+    },
+  };
+}
+
 // El orden de las capas de CSS (views/basic/styles/base.css), al principio de cada hoja armada. Vite parte el
 // CSS en archivos por pedazo, y la página puede cargar primero uno compartido (el de los botones y
 // las hojas) que nombra una capa antes que base.css: esa capa quedaría primera y perdería contra
@@ -76,7 +93,7 @@ function layersFirst(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [preact(), manual(), testingManifest(), layersFirst()],
+  plugins: [preact(), manual(), testingManifest(), layersFirst(), mockupInDev()],
   define: { 'import.meta.env.VITE_APP_VERSION': JSON.stringify(version) },
   // Dos páginas: la aplicación y el marco del botón de Google. El service worker se arma aparte, como
   // /sw.js: su dirección no puede cambiar con cada versión. Con KIT_PAGE, también la página de prueba

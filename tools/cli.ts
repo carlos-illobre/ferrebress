@@ -1,7 +1,8 @@
 // Punto de entrada de los controles propios de pnpm check. Queda fuera de la cobertura
 // (vitest.config.ts): solo elige el control y sale con su resultado; los controles se prueban.
 // El del plan de trabajo, con --route, imprime además la ruta crítica. El del arranque arma antes la
-// aplicación con Vite, en una carpeta temporal; el del manual arma docs/manual/ en la memoria.
+// aplicación con Vite, en una carpeta temporal (con la página del kit), y mira además que no traiga la
+// maqueta; el del manual arma docs/manual/ en la memoria.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -15,6 +16,7 @@ import { findFilesWithoutHeader } from './checks/header-comments.ts';
 import { findUnmarkedState } from './checks/local-state.ts';
 import { findLooseTimes } from './checks/loose-times.ts';
 import { findLooseManual } from './checks/manual-code.ts';
+import { findMockupInBuild } from './checks/mockup-in-build.ts';
 import { findRawHtml } from './checks/raw-html.ts';
 import { findHtmlInTests, pendingTests } from './checks/test-selectors.ts';
 import { findLogicInViews, pendingViews } from './checks/view-logic.ts';
@@ -40,11 +42,13 @@ const checks: Record<string, () => string[]> = {
   boot: () => {
     const dist = join(mkdtempSync(join(tmpdir(), 'ferrebress-boot-')), 'app');
     const vite = join(root, 'src/app/node_modules/vite/bin/vite.js');
+    // Con la página del kit, para mirar que tampoco ella traiga la maqueta.
     execFileSync(process.execPath, [vite, 'build', '--manifest', '--outDir', dist], {
       cwd: join(root, 'src/app'),
+      env: { ...process.env, KIT_PAGE: '1' },
       stdio: 'ignore',
     });
-    return [...findHeavyBoot(dist), ...findLooseManual(dist)];
+    return [...findHeavyBoot(dist), ...findLooseManual(dist), ...findMockupInBuild(dist)];
   },
 };
 
