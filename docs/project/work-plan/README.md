@@ -191,11 +191,12 @@ check`; los demás, el agente y después la revisión 4b.
    lo que entra de afuera se valida con su esquema, lo ajeno no se ve ni se cambia, y queda en la
    auditoría lo que la regla pide. Cada riesgo cubierto tiene una prueba que lo intenta.
 8. **Probado.** Una prueba por escenario, escrita antes que el código, y cobertura del 100 %.
-9. **Igual a la maqueta.** Cada pantalla que toca el paquete es igual a su maqueta final, de manera
-   exacta (constitución, principio XV): se sacan las capturas de la aplicación y de la maqueta con los
-   mismos datos, en computadora y celular, en claro y oscuro, y se ponen lado a lado; no queda ninguna
-   diferencia de piezas, orden, textos, letra, tamaños, colores, íconos ni espacios. Si algo choca con una
-   regla o una prueba, se frena y se le pregunta a Carlos.
+9. **El código de la maqueta, tal cual.** Cada pantalla que toca el paquete toma el HTML de su maqueta en
+   JSX, con la misma estructura, clases y textos, y sus hojas copiadas con `pnpm mockup:css`, sin editarlas
+   (constitución, principio XV; ADR-034). Los datos y las acciones son los del modelo; los componentes salen
+   después de conectar y dibujan el mismo HTML. Ninguna hoja propia redefine una regla de la maqueta: si algo
+   tiene que verse distinto, se cambia la maqueta. Si algo choca con una regla o una prueba, se frena y se le
+   pregunta a Carlos.
 10. **La documentación sigue cierta.** Si el código obligó a precisar algo del diseño, se escribe en el
    diseño del módulo; el comentario de cada archivo dice para qué existe.
 

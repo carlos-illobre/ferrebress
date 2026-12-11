@@ -30,12 +30,13 @@ módulos hechos.
 ```
 views/v15/
 ├── index.tsx        la composición: la entrada, el marco, el manual, los diálogos y las tostadas
-├── styles/          los tokens de common/palette.css, theme-dark.css y palettes/, la letra (Kanit y
-│                    Manrope, locales) y el CSS común (base, forma, movimiento)
+├── mockup/          las hojas de la maqueta, copiadas tal cual con la misma ruta (ADR-034)
+├── styles/          la hoja de arranque, que carga la base de la maqueta, y lo impreso
 ├── ui/              las piezas del kit, una carpeta por pieza
 ├── frame/           el marco: menú lateral, barra de abajo, Más, cabecera, tarjeta de la conexión
 ├── slots/           los lugares con nombre donde un módulo pone algo en la pantalla de otro
-└── <module>/        las pantallas de cada módulo: <Screen>.tsx y <Screen>.css
+└── <module>/        las pantallas de cada módulo: <Screen>.tsx, el HTML de la maqueta en JSX, y
+                     sheets.css, que importa sus hojas de la maqueta (ADR-034)
 ```
 
 - **Cada pieza del kit es un componente de `ui/`,** con el mismo nombre que su clase en la maqueta, en
@@ -66,8 +67,8 @@ views/v15/
   de `stock`) están en la arquitectura, «Lo que cruza entre módulos».
 - **Las paletas y el modo oscuro** son los de la arquitectura («Un módulo de la aplicación»): un juego
   de variables de color, la marca del modo y la de la paleta en la raíz, fijadas antes de dibujar. Los
-  colores de los medios de pago (00 · R11.10) son de la ferretería: van en una hoja aparte de
-  `styles/`, que las piezas genéricas no nombran.
+  colores de los medios de pago (00 · R11.10) son los de la maqueta. Las hojas, el HTML y cómo se pasa
+  cada pantalla, en ADR-034.
 
 **El paso de lo hecho, en una sola entrega, con las dos vistas a la vez solo mientras dura:**
 

@@ -1,0 +1,18 @@
+/* =========================================================================
+   Ferrebress · maqueta versión 1.5 · la pastilla «Estados» de la computadora
+   No es parte del diseño: es el panel con que se mira cada caso de la maqueta.
+   Va aparte del kit (v15.css) para que la aplicación tome el kit tal cual,
+   sin lo que es solo de la maqueta; la carga frame.js al armar el panel.
+   ========================================================================= */
+.mock-states-tab { position: fixed; right: 0; bottom: 64px; z-index: 300; writing-mode: vertical-rl; transform: rotate(180deg); background: #2B2F2D; color: #fff; font: 700 12px/1 var(--font); padding: 10px 6px; border-radius: 0 8px 8px 0; opacity: .7; }
+.mock-states-tab:hover { opacity: 1; }
+.mock-states { position: fixed; right: 12px; bottom: 12px; z-index: 301; width: 300px; max-height: calc(100vh - 24px); overflow: auto; background: #2B2F2D; color: #fff; border-radius: 14px; padding: 12px 14px 14px; font-size: 13px; box-shadow: 0 20px 40px -12px rgba(0,0,0,.45); }
+.mock-states h4 { margin: 0 0 8px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+.mock-states h4 button { color: #fff; opacity: .7; font-size: 18px; line-height: 1; }
+.mock-states label { display: block; margin: 8px 0 4px; font-weight: 700; opacity: .75; }
+.mock-states select { width: 100%; background: #3A3F3C; color: #fff; border: 0; border-radius: 8px; padding: 6px 8px; font: 600 13px var(--font); }
+.mock-states p { margin: 10px 0 0; opacity: .6; line-height: 1.4; }
+.mock-states-tab { background: #1E0A47; border-radius: 0 10px 10px 0; font-family: var(--font-display); font-weight: 500; }
+.mock-states { background: #1E0A47; border-radius: 18px; }
+.mock-states select { background: #34205F; }
+html[data-theme="dark"] .mock-states, html[data-theme="dark"] .mock-states-tab { border: 1px solid #4A3C6E; }

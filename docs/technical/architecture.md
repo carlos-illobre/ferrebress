@@ -288,11 +288,29 @@ kit en `common/`. En el código es la vista `views/v15/` ([ADR-026](adr/ADR-026-
 dibuja los mismos modelos que la de hoy (`views/basic/`) y la reemplaza entera al terminar el paso de
 lo hecho («Pasar un módulo hecho a la 1.5», abajo).
 
+### El código de la maqueta, tal cual
+
+La 1.5 toma el código de la maqueta tal cual ([ADR-034](adr/ADR-034-mockup-code-as-is.md)). Cada pantalla se
+hace en tres pasos: **se toma** el HTML de la maqueta y se pasa a JSX sin cambiar la estructura, las clases ni
+los textos (el que queda dibujado, si lo arma el JS de la maqueta, sin los datos de demostración); **se
+conecta** al modelo de la pantalla, que da los datos y las acciones; y **después se refactoriza**: lo que se
+repite pasa a un componente de `ui/` o del marco, que dibuja el mismo HTML con las mismas clases.
+
+Las hojas de la maqueta no se escriben: se copian sin tocar a `views/v15/mockup/`, con la misma ruta que en
+`docs/design/mockups/v15/`, con `pnpm mockup:css`, y `pnpm mockup` controla que sean iguales byte a byte. La
+base (`styles/index.css`) carga `palette.css` y `theme-dark.css`, el kit de la computadora (`v15.css`) desde
+900 px, el del celular (`phone.css`) por debajo, y las tres paletas; cada pantalla importa las suyas con la
+misma condición desde el `sheets.css` de su carpeta, y dibuja el HTML de la computadora o el del celular
+según `useNarrow`. Lo que una regla pide y la maqueta no dibuja va en una hoja propia y chica, con los tokens
+y las clases de la maqueta, que nunca redefine una regla de la maqueta; lo impreso, en `styles/print.css`.
+Para cambiar el aspecto se cambia la maqueta.
+
 ### El kit, en piezas
 
 Cada pieza del kit (`common/index.html`, `common/phone.html` y las notas de diseño, «Piezas») es un
-componente de `views/v15/ui/<pieza>/`, con su CSS al lado, sin lógica: recibe datos y avisa lo que se
-toca. Las que usan todas las pantallas:
+componente de `views/v15/ui/<pieza>/` que sale del refactor: dibuja el HTML de la maqueta con sus clases, sin
+lógica; recibe datos y avisa lo que se toca. Su aspecto lo dan las hojas de la maqueta. Las que usan todas las
+pantallas:
 
 | Pieza | En la maqueta | Qué recibe del modelo |
 |---|---|---|
@@ -312,11 +330,10 @@ toca. Las que usan todas las pantallas:
 | `progress-wait/` | La espera con avance de lo que tarda (00 · R7.3) | Lo hecho, el total y qué está haciendo |
 | `icon/` | Los íconos | Su nombre (`platform/view/icon-name.ts`) |
 
-Los tokens (`common/palette.css`, `theme-dark.css`, `palettes/`) pasan a `views/v15/styles/` con los
-mismos nombres; la letra (Kanit y Manrope) va local. Los colores de los medios de pago son de la
-ferretería y van en `styles/payment-methods.css`, que ninguna pieza genérica nombra. El movimiento
-es el de la maqueta: solo `transform` y `opacity`, de 160 a 320 ms, y nada con las animaciones
-apagadas o `prefers-reduced-motion`.
+Los tokens (`common/palette.css`, `theme-dark.css`, `palettes/`), la letra (Kanit y Manrope, locales) y los
+colores de los medios de pago son los de la maqueta, copiados en `views/v15/mockup/common/`. El movimiento es
+el de la maqueta: solo `transform` y `opacity`, de 160 a 320 ms, y nada con las animaciones apagadas o
+`prefers-reduced-motion`.
 
 ### El marco
 
@@ -803,9 +820,11 @@ es una tarea por módulo, que no toca las reglas ni el servidor:
 1. Se lee la pantalla de la 1.5 (`docs/design/mockups/v15/`) y su `screens.md`, y se lista lo que la
    maqueta muestra y el modelo no da. Si falta un dato o una acción, es un cambio de diseño de ese
    módulo, aparte, con su prueba.
-2. Se arma `views/v15/<module>/` con piezas de `ui/`, y la pantalla se registra en el menú.
-3. Las pruebas de captura pasan con `?view=v15` en el celular y la computadora, en claro y oscuro; las
-   de punta a punta, una vez, en claro (el modo es solo CSS).
+2. Se arma `views/v15/<module>/` en los tres pasos de «El código de la maqueta, tal cual» (arriba): el HTML y
+   las hojas de la maqueta tal cual, conectado al modelo, y después los componentes; la pantalla se registra
+   en el menú.
+3. Las capturas de referencia de `tests/screens/` se sacan de nuevo con `?view=v15` en el celular y la
+   computadora, en claro y oscuro; las de punta a punta, una vez, en claro (el modo es solo CSS).
 4. Lo que la maqueta pone en otra pantalla va por un lugar con nombre.
 5. Las pruebas de los escenarios del módulo corren también con la 1.5: el proyecto `app-v15` de Vitest
    (`src/app/vitest.v15.config.ts`) cambia el kit de pruebas de `views/basic/<module>/` por el de
@@ -987,5 +1006,7 @@ el módulo que los usa, y la vista y el servidor los miran igual que «Ver costo
 - Complejidad, tamaño de archivo y de función, y código repetido, con los límites del ADR-016.
 - Pruebas unitarias con cobertura del 100 % (ADR-005).
 - Los enlaces de `docs/` funcionan.
+- Que las hojas copiadas de la maqueta (`views/v15/mockup/`) sean iguales byte a byte a las de
+  `docs/design/mockups/v15/` y tengan todo lo que nombran (`pnpm mockup`, ADR-034).
 - El peso del arranque de la aplicación y que el código del manual vaya aparte (`pnpm boot`).
 - Que la aplicación no arme HTML con texto ni ponga estilos en el HTML (en `pnpm lint`).

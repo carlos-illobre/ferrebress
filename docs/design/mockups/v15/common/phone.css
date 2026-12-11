@@ -486,15 +486,6 @@ body.is-offline .net-why { display: inline; }
 .blocker { position: absolute; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px; background: color-mix(in srgb, var(--background) 96%, transparent); }
 .blocker .card { display: grid; gap: 12px; justify-items: center; text-align: center; padding: 28px 22px; }
 
-/* ---------------- La pastilla «Estados» de la maqueta: no es parte del diseño ---------------- */
-.mock-states-tab { position: absolute; right: 0; top: 46%; z-index: 95; writing-mode: vertical-rl; transform: rotate(180deg); padding: 10px 5px; border-radius: 0 8px 8px 0; background: #4A4F4B; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .04em; opacity: .8; }
-.mock-states { position: absolute; left: 10px; right: 10px; top: 10px; z-index: 96; max-height: calc(100% - 20px); overflow-y: auto; padding: 14px; border-radius: 16px; background: #2B302D; color: #fff; font-size: 13px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
-.mock-states h4 { display: flex; align-items: center; margin: 0 0 8px; font-size: 14px; }
-.mock-states h4 button { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; font-size: 18px; }
-.mock-states label { display: block; margin: 10px 0 4px; font-weight: 700; color: rgba(255,255,255,.75); }
-.mock-states select { width: 100%; height: 38px; border-radius: 9px; border: 0; padding: 0 8px; background: #fff; color: var(--ink); font-weight: 600; font-size: 14px; }
-.mock-states p { margin: 12px 0 0; color: rgba(255,255,255,.6); font-size: 12px; }
-
 /* ---------------- Las piezas compartidas con la computadora (stock-adjust.js, whatsapp.js) ---------------- */
 .adj-qty { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end; }
 .adj-now { font-size: 22px; font-weight: 800; }
@@ -790,15 +781,11 @@ a, .link { color: var(--pine); }
 .disclosure[open] > .disclosure-body { animation: disclose var(--time) var(--ease) both; }
 @keyframes disclose { from { opacity: 0; transform: translateY(-6px); } }
 
-/* Los estados de la maqueta */
-.mock-states-tab, .mock-states { background: #1E0A47; }
-
 /* «Próximamente» (phone/soon/) */
 .soon-card { margin-top: 40px; padding: 36px 24px 28px; text-align: center; display: grid; gap: 12px; justify-items: center; }
 .soon-card .badge { width: 64px; height: 64px; border-radius: 22px; display: grid; place-items: center; background: var(--pine-soft); color: var(--pine); }
 .soon-card h2 { margin: 6px 0 0; font: 600 22px/28px var(--font-display); }
 .soon-card p { margin: 0; color: var(--text-2); font-size: 15px; }
-
 
 /* =========================================================================
    1.5 · EL CIERRE DEL KIT (celular)
@@ -875,8 +862,6 @@ html[data-theme="dark"] .tab-ink, html[data-theme="dark"] .ph-tabs .ink { box-sh
 html[data-theme="dark"] .wa-preview { background: #12301F; border-color: #1E4A31; color: #CDEFD9; }
 html[data-theme="dark"] .opt.is-selected .radio { box-shadow: inset 0 0 0 4px var(--surface); }
 html[data-theme="dark"] .cam-read { background: rgba(39, 38, 44, .97); }
-html[data-theme="dark"] .mock-states { border: 1px solid #4A3C6E; }
-html[data-theme="dark"] .mock-states select { background: var(--surface); color: var(--ink); }
 html[data-theme="dark"] .pill > button:active { background: rgba(255, 255, 255, .08); }
 html[data-theme="dark"] .thumb img { filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45)); }
 

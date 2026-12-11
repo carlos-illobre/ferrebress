@@ -1187,6 +1187,9 @@
   var extraStates = [];
   function addState(o) { extraStates.push(o); }
   function statesPanel() {
+    /* Su hoja va aparte del kit, que la aplicación toma tal cual: la pastilla no es parte del diseño */
+    var own = document.querySelector("script[src$=\"phone-frame.js\"]"), sheet = document.createElement("link");
+    sheet.rel = "stylesheet"; sheet.href = (own ? own.src.replace(/[^\/]*$/, "") : "") + "phone-mock-states.css"; document.head.appendChild(sheet);
     var tab = h('<button class="mock-states-tab" title="Estados de la maqueta">Estados</button>');
     device.appendChild(tab);
     tab.addEventListener("click", function () {
