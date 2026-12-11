@@ -6,7 +6,7 @@
 // cada módulo al importarse; `checkOfferedSlots` los controla al armar.
 import './styles/index.css';
 import { useWorksOffline } from '../../modules/sign-in/model.ts';
-import { useApp } from '../../shell/app.ts';
+import { useApp } from '../../shell/model.ts';
 import { Frame } from './frame/index.ts';
 
 export { checkOfferedSlots } from './slots/names.ts';

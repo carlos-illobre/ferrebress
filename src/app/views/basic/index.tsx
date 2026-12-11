@@ -2,7 +2,7 @@
 // marco, el manual, la cámara), pone la pantalla de cada opción del menú y trae sus estilos.
 import './styles/tokens.css';
 import './styles/base.css';
-import { useApp } from '../../shell/app.ts';
+import { useApp } from '../../shell/model.ts';
 import { AdministrationSlot } from './administration/Slot.tsx';
 import { AnomaliesSlot } from './anomalies/Slot.tsx';
 import { CatalogSlot } from './catalog/Slot.tsx';

@@ -88,7 +88,10 @@ module.exports = {
       name: 'la-vista-solo-usa-el-modelo',
       severity: 'error',
       from: { path: '^src/app/views/', pathNot: 'kit\\.tsx$' },
-      to: { path: '^src/app/modules/', pathNot: '^src/app/modules/[^/]+/model\\.ts$' },
+      to: {
+        path: '^src/app/(modules|shell)/',
+        pathNot: ['^src/app/modules/[^/]+/model\\.ts$', '^src/app/shell/model\\.ts$'],
+      },
     },
     {
       // De la plataforma, la vista usa solo su contrato (platform/view).
