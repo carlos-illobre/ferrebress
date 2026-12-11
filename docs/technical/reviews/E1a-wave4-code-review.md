@@ -63,22 +63,27 @@ Lo que informó el desarrollador y **no es un hallazgo**:
    cerrado del Superadministrador sea «todo el catálogo» (no solo los `superadmin`), o que la migración le
    dé todos; y que `boot-existing.test.ts` llene `known_permissions` como lo deja el arranque de antes y mire
    los permisos del rol.
+   **Corregido** en `e194708`.
 2. **Corregir · `users.md` § 25.3 se contradice.** Los pasos 3 y 4 (`users.md:852-857`) dicen que lo
    incluido y lo cerrado se anotan como `role.permissions-added` y `role.permissions-removed`; unas líneas
    abajo, «Cómo está hecho» (`:868-871`) dice `role.changed` con los permisos de antes y de después, que es lo
    que hace el código. **Qué hacer:** reescribir los pasos 3 y 4 con lo que quedó.
+   **Corregido** en `e194708`.
 3. **Mejora · Lo mismo escrito dos veces.** El nombre y la descripción del Superadministrador están en la
    migración (`004-role-keys.ts:18-20`) y en `boot-rules.ts:59-60`; el «(anterior)», en la migración
    (`:16-17`) y en `boot-data.ts:55-56`. Si se arregla el punto 1 haciendo que el arranque cree el rol, la
    migración solo tiene que sumar la clave y borrar `system`, y el resto vive en un lugar (y el id sale de
    `newId`, como los demás, en lugar de `gen_random_uuid()`).
+   **Corregido** en `e194708`.
 4. **Mejora · T183 nombra un paquete que no es.** `roadmap.md` dice que los textos de Usuarios van con
    «E1a.30, E1a.34»; E1a.34 es el contraste del kit, Usuarios en la 1.5 es E1a.39.
+   **Corregido** en `e194708`.
 5. **Mejora · El Superadministrador se vuelve a dar en cualquier arranque en que nadie lo tiene, no solo
    al pasar.** `heirCandidates` (`boot-data.ts:320-334`) mira «nadie lo tiene», y 02 · R7.10 habla de pasar
    a los roles fijos. Hasta E1a.30 (que no deja sacarle el rol al último) alguien puede quedar sin ninguno y
    el próximo arranque se lo da solo al primer Administrador. Queda anotado, y con E1a.30 no pasa más; basta
    con decirlo en `users.md` § 25.3.
+   **Corregido** en `e194708`.
 
 ## E1a.22 · Los permisos nuevos de las rutas de Usuarios y el filtro por rol (medio)
 
@@ -94,22 +99,27 @@ Las explicaciones del catálogo cambiaron, con su prueba. Lo que no se ve no via
    `audit-log.md:463-466` dice que evita («no pide la lista, que anotaría un rechazo que la persona no
    hizo»), y ese texto quedó falso. No hace falta una regla: es un arreglo. **Qué hacer:** pedir una ruta
    que solo pide la sesión (`/api/start`, como propone el desarrollador, u otra liviana) y corregir el texto.
+   **Corregido** en `4d1431d`.
 2. **Corregir · Administración no puede decir quién cambia los ajustes a quien no tiene «Ver las
    personas».** `useAdministration.ts:78-88` pide `holders` de `settings.change` para la línea de arriba
    (Zócalo 06 · R1.2, E02: «dice qué permiso hace falta y quién lo tiene»); sin `users.view` recibe `403`,
    la línea queda vacía y se anota un rechazo. 02 · R9.2 y Zócalo 06 · R1.2 chocan: lo decide Carlos («Lo
    que decide Carlos», punto 2).
+   **Corregido** en `00157e9`: lo decidió Carlos (06 · R1.2, E113; T177).
 3. **Corregir · La prueba de 02 · E87 cambia los permisos del Superadministrador, no los de Vendedor.**
    `feature-permissions.test.ts:66-67` toma el primer rol con `system`; desde E1a.21 el primero es el
    Superadministrador, y la prueba le saca «Cortar sesiones y huellas» con una persona que solo tiene
    «Administrar roles». E87 dice Vendedor, y con E1a.30 (nadie actúa sobre quien tiene más) esta prueba va
    a fallar por otra cosa. **Qué hacer:** buscar el rol por su clave `seller`.
+   **Corregido** en `4d1431d`.
 4. **Mejora · «users-E86» prueba solo la ruta.** `feature-permissions.test.ts:11`: E86 es la pantalla «Sin
    permiso» sin desplegable, que llega con E1a.33. **Qué hacer:** nombrarla «E86 (la parte del servidor)».
+   **Corregido** en `4d1431d`.
 5. **Mejora · Una decisión en la vista.** `views/basic/users/Overlays/Confirm.tsx:62-68` decide si muestra
    las sesiones y los celulares mirando si el dato llegó (`person.sessions === undefined`), y la tarjeta y el
    resumen miran `users.may.cut`: dos criterios para lo mismo. **Qué hacer:** que el modelo dé las líneas de
    la confirmación ya resueltas.
+   **Corregido** en `4d1431d`.
 
 ## E1a.23 · «Ver quién hizo qué» sin «Ver costos», y los grupos (alto)
 
@@ -132,6 +142,7 @@ Lo que informó el desarrollador y **no es un hallazgo**:
   tildar «Ver quién hizo qué» se tilda solo «Ver costos»; 05 · R3.1 y 07 · R4.1 dicen lo contrario, y el
   código sigue a las reglas. No hace falta una decisión: el escenario quedó de antes. **Qué hacer:**
   reescribirlo con R3.1 (o borrarlo) y avisarle a Carlos al subir.
+   **No se corrigió:** es reescribir un escenario de 07, y en esta corrección las reglas no se cambian. Queda para Carlos.
 2. **Corregir · La nota de un proveedor va con su valor a Quién hizo qué.** `privateSupplierFields`
    (`src/shared/contracts/price-lists.ts:13`) es vendedor, teléfono y correo; 08 · R9.1 y 13 · R12.3
    suman la nota (y el CUIT y la razón social, que hoy no son campos del proveedor). `suppliers.changed`
@@ -139,10 +150,12 @@ Lo que informó el desarrollador y **no es un hallazgo**:
    de antes, pero la prueba nueva no lo ve: mira solo `data` y solo los grupos Clientes y Compras, y los
    proveedores van en Catálogo (`audit-catalog.test.ts:74-81`). **Qué hacer:** sumar `note` a la lista y
    que la prueba mire también `changes` y los tipos de proveedores.
+   **Corregido** en `c05b7a1`.
 3. **Mejora · El «$ •••» de la lista no dice con qué permiso se ve.** `views/basic/audit-log/Pieces.tsx:58-61`
    usa una etiqueta genérica («Importe tapado: hace falta otro permiso para verlo», elegida por el agente),
    y `audit-log.md` § 14.5 pide que diga el permiso; E1a.29 lo hizo solo en el detail (`hiddenWith`). **Qué
    hacer:** que el trozo tapado lleve el nombre del permiso, como el detalle.
+   **Corregido** en `fae79c4`.
 
 ## E1a.24 · El servidor de los ajustes de todos (medio)
 
@@ -164,6 +177,7 @@ Lo que informó el desarrollador y **no es un hallazgo**:
 1. **Bloquea · La cobertura de ramas baja a 99,99 %.** `src/shared/contracts/administration.ts:62`
    (`withEdition`): nadie llama con un `need` de objeto sin `all` (el `= []`) ni con `any`. **Qué hacer:**
    una prueba de `seeNeedOf` o `changeNeed` con `{ any: [...] }` en un ajuste completo.
+   **Corregido** en `209f606`.
 2. **Bloquea · Administración deja de abrir para quien no tiene «Administración completa».** El `GET` manda
    solo los ajustes visibles (`routes.ts:67-69`) pero lo disfraza con `as AdministrationResponse['settings']`,
    y el tipo (`contracts/administration.ts:107`) sigue diciendo «todos»; la aplicación llama a `valuesOf`
@@ -173,18 +187,22 @@ Lo que informó el desarrollador y **no es un hallazgo**:
    Ninguna prueba de la aplicación abre Administración con la respuesta nueva. **Qué hacer:** que el tipo
    diga que puede faltar una clave, que `valuesOf` y `settingGroups` usen solo lo que llega, y una prueba de
    la pantalla con una persona sin el permiso.
+   **Corregido** en `209f606`.
 3. **Corregir · El plan y el diseño no dicen lo mismo de un ajuste completo pedido por quien no lo ve.**
    El «Terminado cuando» pide «un ajuste `full` da `403` anotado» y el «Ojo» y `administration.md` § 13.3,
    «un ajuste que no ve da `404`, igual que uno que no existe». El código da `404` sin anotar (T180). Lo decide
    Carlos («Lo que decide Carlos», punto 3), y después se corrige el que quede mal. Además, la prueba
    `access.test.ts:51` dice «quien lo ve pero no tiene «Administración completa» recibe 403» y prueba a
    alguien que **sí** la tiene y no tiene «Cambiar los ajustes»: el nombre dice lo contrario.
+   **Corregido** en `efa21ca`: lo decidió Carlos (`404` anotado, 06 · R23.4, E114; T180), y la prueba mal nombrada se llama como lo que prueba.
 4. **Mejora · Los logos que se suben y no se guardan quedan para siempre.** `logo.ts` guarda la WebP y
    devuelve su huella; si la persona no guarda el ajuste, nadie la borra. **Qué hacer:** borrar los de la
    carpeta `logos` que ningún ajuste nombra (al arrancar, o al guardar uno nuevo).
+   **Corregido** en `209f606`.
 5. **Mejora · El nombre de fantasía no se recorta al guardarse.** `settings/administration.ts:41` valida solo
    el largo, mientras los demás textos usan `z.trim()`; `businessOf` lo recorta al leerlo, pero se guarda
    con los espacios.
+   **Corregido** en `209f606`.
 
 ## E1a.25 · La vista del marco: el menú, la cabecera y Más (medio)
 
@@ -202,9 +220,11 @@ toda la ola»). El favicon sí es un hallazgo (punto 2).
 1. **Corregir · Minimizado, el menú mide 64 px; en la maqueta, 72.** `views/v15/frame/Frame/frame.css:11`;
    la maqueta, `--sidebar-collapsed: 72px` (`common/v15.css:12`). Con las partes de 48 px y su margen, 64
    queda justo.
+   **Corregido** en `c2ac514`.
 2. **Corregir · El favicon no es el de la maqueta.** `design-notes.md:315`: «el favicon es la F simplificada
    (`isotype-small.svg`)»; `src/app/index.html:10` usa `icon-48.png`, el isotipo entero, que a 16 px no se
    lee igual. **Qué hacer:** el favicon desde `isotype-small.svg` (y el oscuro, si el navegador lo pide).
+   **Corregido** en `c2ac514`.
 3. **Corregir · Decisiones que quedaron en la vista.** `Side/Side.tsx:35` y `BottomBar/BottomBar.tsx:37-38`
    calculan cada uno si Más va marcado (la misma cuenta, dos veces); `Frame/Frame.tsx:52-71` decide qué va en
    el área (sin permiso, «Próximamente» o la pantalla) y `:89` el título; `TabStrip/TabStrip.tsx:19-20, 69-73`
@@ -212,18 +232,23 @@ toda la ola»). El favicon sí es un hallazgo (punto 2).
    `Side/Marks.tsx:12-24` decide qué marca gana y escribe el nombre con su marca; `More/More.tsx:26` decide
    qué no se abre. **Qué hacer:** que el modelo dé `moreActive`, lo que va en el área y su título, la
    pestaña «Más» de la tira con su número y su nombre, y la marca de cada cosa ya elegida.
+   **Corregido** en `c2ac514`.
 4. **Mejora · Dos pruebas leen el CSS.** `brand/brand.test.ts:27-31` (E127) y `layout/notices.test.tsx:134-139`
    (E51, E76) buscan textos dentro de las hojas: rompen con cualquier cambio de forma. Lo de verdad lo mira la
    captura (T176).
+   **Corregido** en `c2ac514`.
 5. **Mejora · Las pruebas dicen «Zócalo 00 · E125», «E126» y «E127», que son de Ferrebress.**
    `brand.test.ts:18, 26` y `tools/testing-manifest.test.ts:14`: Zócalo 00 no tiene esos escenarios; son
    `00 · E125` a `E127` de `docs/chapters/00-app/rules.md:199-204`.
+   **Corregido** en `c2ac514`.
 6. **Mejora · El menú de la persona no dice cómo ni cuándo entró.** La maqueta pone «Entró con Google · hoy
    8:10» debajo del nombre (`common/frame.js:1197`); el modelo no lo da y ninguna regla lo pide, así que no se
    paró. **Qué hacer:** decidir si se suma (es un cambio del diseño del marco) o anotarlo en las notas de la
    maqueta.
+   **Corregido** en `c2ac514`: anotado en las notas de la maqueta como dato de muestra.
 7. **Mejora · Minimizar anima `grid-template-columns`** (`Frame/frame.css:8`): «Lo que revisa cada
    paquete», punto 6, deja animar solo transformación y transparencia. Viene de la maqueta.
+   **Corregido** en `c2ac514`.
 
 ## E1a.26 · La vista del marco: la conexión, los avisos y «Sin permiso» (medio)
 
@@ -238,27 +263,33 @@ Lo que informó el desarrollador y **no es un hallazgo**: **lo pendiente y el v�
 
 1. **Bloquea · `pnpm lint`: un estado local sin su porqué.** `modules/frame/layout/access.ts:81` (`held`):
    el comentario «// local:» de la línea 79 vale para la de arriba. **Qué hacer:** su propio comentario.
+   **Corregido** en `74508cc`.
 2. **Bloquea · `pnpm lint`: lo privado marcado a mano.** `NoLongerAllowed/NoLongerAllowed.tsx:34` pone
    `data-private=""` en lugar de `privateProps()` (`platform/view/private.ts`).
+   **Corregido** en `74508cc`.
 3. **Corregir · La cinta del ambiente de pruebas no es la de la regla.** Zócalo 00 · R10.1 y E51 piden «una
    cinta de obra amarilla y negra»; el código copió la maqueta, un marco magenta (`TestRibbon/test-ribbon.css`),
    y la prueba que nombra E51 (`notices.test.tsx:128`) mira el cartel y no la cinta. Las reglas mandan sobre
    la maqueta, pero la maqueta la eligió Carlos: lo decide él («Lo que decide Carlos», punto 1). Además, el
    cartel lleva `aria-hidden` (`TestRibbon.tsx:9`): quien no ve la pantalla no se entera de que está en
    pruebas.
+   **Corregido** en `cf29718`: lo decidió Carlos (la cinta de obra, en la vista, su prueba y la maqueta; el cartel ya no se esconde del lector).
 4. **Corregir · La cuenta de «Ya no tenés permiso» se detiene solo sobre una parte del aviso.**
    `NoLongerAllowed.tsx:29-33` engancha el mouse y el dedo al cuerpo; el título, la cuenta y el botón «Ir a»
    quedan afuera. Zócalo 02 · R7.8: «mientras la persona tiene el mouse o el dedo sobre el aviso». **Qué
    hacer:** engancharlo al diálogo entero.
+   **Corregido** en `74508cc`.
 5. **Corregir · Parte de «las de hoy» no corre con la 1.5.** El «Terminado cuando» pide que Zócalo 00 · E27,
    E40, E41, E43 y E44 pasen con los conductores de la 1.5; ninguna prueba del marco de la 1.5 los nombra, y el
    proyecto `app-v15` solo cambia el conductor de `audit-log`. **Qué hacer:** correrlas con la 1.5 o decir en
    el plan dónde quedan (E40 y E41 son de la pieza del botón; E43 y E44, de la búsqueda).
+   **Corregido** en `74508cc`.
 6. **Mejora · Referencias que no son.** El «Terminado cuando» dice «Zócalo 00 · E148» (`E1a.md:840`), que no
    existe: es 14 · E148, como ya usan el código y la prueba; `TestRibbon.tsx:1` dice «00 · R10», que es Zócalo
    00 · R10 (el 00 de Ferrebress no tiene R10). Y dos decisiones chicas en la vista: `PhoneStatus.tsx:16`
    decide cuándo se ve la luz en el celular y `ConnectionCard.tsx:11` cuándo va la ruedita; el modelo ya
    tiene `light`, puede darlas resueltas.
+   **Corregido** en `74508cc`.
 
 ## E1a.27 · Los atajos elegidos, en la aplicación (medio)
 
@@ -275,6 +306,7 @@ la plataforma es donde va una pieza así, y que Configuración la use queda en T
    «Celular y computadora» a «Solo la computadora». Es menos datos y sigue a Zócalo 13 (en el celular no hay
    teclas), así que no es una regla nueva, pero la marca de aprobado ahora cubre un texto que Carlos no vio.
    **Qué hacer:** decírselo en el informe de la ola.
+   **Corregido:** dicho en el informe de las correcciones.
 
 ## E1a.28 · La historia de un dato y «lo que había» (medio)
 
@@ -291,6 +323,7 @@ entera, como dice el «Ojo».
    E2.12 (`E2.md:246-260`) la usa («Reutiliza: `audit-log.history`»), como si ya estuviera, y dice «Código
    común: ninguno», cuando tendría que tocar `modules/audit-log/index.ts`. **Qué hacer:** sumarlo a la
    «Entrega» de E2.12 (o del primer paquete que la use), con el índice de `audit-log` como código común.
+   **Corregido** en `571f010`.
 
 ## E1a.29 · Quién hizo qué y la cinta en la 1.5 (medio)
 
@@ -308,10 +341,12 @@ arquitectura («Pasar un módulo hecho a la 1.5», punto 5) y corre dentro de `p
    (`roadmap.md`, con `[carlos]`) lo tratan como una diferencia con la maqueta a decidir. No hace falta
    decidir: la regla ya lo dice. **Qué hacer:** pasar esa parte de T182 a `[agente]`, como un paquete con
    el cambio del diseño de 05 y la prueba de E63.
+   **Corregido** en `06f90a5`: T182 pasa a `[agente]` con E1a.39, con el cambio del diseño de 05 y la prueba de E63.
 2. **Mejora · El resto de T182 tampoco necesita a Carlos.** «Rechazos» es la palabra de la regla (Zócalo
    05 · E35c), así que el modelo está bien y la maqueta («Intentos rechazados») no; «Borró o sacó algo» y las
    fechas como botones son de la maqueta, que ninguna regla contradice, y la maqueta manda sobre el código.
    **Qué hacer:** dejar el primero, hacer los otros dos y sacar T182 de lo que espera a Carlos.
+   **Corregido** en `06f90a5`: «Borró o sacó algo» ya está; las fechas como botones van con E1a.39 (cambian el filtro que usan los escenarios de las dos vistas).
 3. **Corregir · El modelo ahora toca el DOM.** `modules/audit-log/screen-hooks.ts` mide con
    `getBoundingClientRect`, captura el puntero, recorre `parentElement` y escribe `scrollTop`: otra vista
    (sin HTML) no lo puede usar, y la constitución pide el modelo sin el navegador. El mismo paquete sumó a la
@@ -319,11 +354,13 @@ arquitectura («Pasar un módulo hecho a la 1.5», punto 5) y corre dentro de `p
    mide y toca el DOM, en `platform/view/` como pieza genérica (el punto más cercano a un toque, subir al
    principio); en el modelo, solo lo puro (`nearest`, `swipeOf`, `nearestMark`, que ya existen); y la
    arquitectura dice eso.
+   **Corregido** en `06f90a5` y `241372f`.
 4. **Corregir · Decisiones que quedaron en la vista 1.5.** `views/v15/audit-log/Summary.tsx:20-26` decide el
    texto del período y qué número va marcado según el filtro (lo mismo que `views/basic/audit-log/Summary.tsx:27`:
    repetido); `tape/Tape.tsx:49` pasa el día a fecha con `T15:00:00Z` y decide «hoy» (igual en la básica,
    `Tape.tsx:35`); `Filters.tsx:39` valida que «desde» no sea después de «hasta». **Qué hacer:** que el
    modelo los dé resueltos, una vez para las dos vistas.
+   **Corregido** en `06f90a5`.
 
 ## Para toda la ola
 
@@ -334,6 +371,7 @@ arquitectura («Pasar un módulo hecho a la 1.5», punto 5) y corre dentro de `p
    con E1a.34 y E1a.39, pero el «Terminado cuando» de E1a.34 (`E1a.md:1025-1029`) solo nombra T172 y el de
    E1a.39 (`:1140-1147`) no nombra Quién hizo qué. La meta de 40 KB no la mide nadie. **Qué hacer:** sumar
    T176 y T181 a esos «Terminado cuando», con la meta de 40 KB.
+   **Corregido** en `571f010`.
 2. **Mejora · Archivos que tocaron dos paquetes de la ola sin que el plan los repartiera.**
    `src/app/modules/audit-log/detail-lines.ts`, `texts.ts`, `hidden.test.tsx` y
    `views/basic/audit-log/Pieces.tsx` (E1a.23 y E1a.29, que decía «Código común: ninguno»);
@@ -345,6 +383,7 @@ arquitectura («Pasar un módulo hecho a la 1.5», punto 5) y corre dentro de `p
    `views/v15/frame/Frame/` y `Soon/` no los nombra ningún paquete. No se rompió nada (la suite pasa), pero el
    plan dice que eso lo reparte quien coordina. **Qué hacer:** que el plan de la ola 5 nombre los archivos de
    Quién hizo qué y de Administración que van a tocar E1a.30 a E1a.38.
+   **Corregido** en `571f010`.
 
 ---
 
@@ -356,6 +395,7 @@ arquitectura («Pasar un módulo hecho a la 1.5», punto 5) y corre dentro de `p
    amarilla y negra de la regla: se reconoce en cualquier pantalla como «esto no es de verdad», y el magenta
    se confunde con el color que usa el manual para marcar lo que explica. **La desventaja:** es más
    llamativa y no combina con ninguna de las paletas; si prefiere el magenta, hay que cambiar la regla.
+   **Decidido y hecho** en `cf29718`: la cinta amarilla y negra.
 2. **Quién puede ver qué roles cambian los ajustes, en Administración.** Hoy cualquiera que abre
    Administración sin poder cambiar los ajustes ve arriba qué permiso hace falta y qué roles lo tienen. Desde
    esta ola, saber quién tiene un permiso pide «Ver las personas», y quien no lo tiene ve la línea vacía.
@@ -363,11 +403,13 @@ arquitectura («Pasar un módulo hecho a la 1.5», punto 5) y corre dentro de `p
    «Administrador»), nunca los nombres de las personas, que siguen pidiendo «Ver las personas». **La
    desventaja:** cualquiera con sesión sabe qué roles pueden cambiar los ajustes, como hoy; la alternativa,
    no mostrarlos, le deja a un vendedor sin saber a quién pedírselo.
+   **Decidido y hecho** en `00157e9`: los nombres de los roles, sin las personas.
 3. **Qué pasa si alguien intenta cambiar un ajuste que no puede ver.** Pasa solo si alguien arma el pedido a
    mano, porque la pantalla no lo muestra. Hoy el sistema contesta como si el ajuste no existiera y no lo
    anota. **Recomiendo** contestar igual que hoy, pero anotar el intento en Quién hizo qué como un intento
    rechazado, como cualquier cambio sin permiso. **La desventaja:** una línea más en Quién hizo qué por cada
    intento; sin anotarlo, un intento a propósito no deja rastro.
+   **Decidido y hecho** en `efa21ca`: `404`, anotado como `administration.rejected`.
 
 ---
 
