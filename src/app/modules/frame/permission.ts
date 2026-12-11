@@ -2,6 +2,7 @@
 // permiso), «Sin permiso» al abrir por la dirección algo que no puede usar y «Ya no tenés permiso»
 // cuando se lo sacan con la pantalla abierta.
 import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
+import { can } from '@ferrebress/shared/contracts/can';
 import type { HoldersResponse } from '@ferrebress/shared/contracts/roles';
 import type { Person } from '@ferrebress/shared/contracts/sign-in';
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
@@ -101,19 +102,23 @@ function holdersLines(holders: HoldersResponse) {
   };
 }
 
-// «Sin permiso»: qué permiso falta, quiénes lo tienen (lo trae el servidor) y copiar el pedido.
+// «Sin permiso»: qué permiso falta, quiénes lo tienen (lo trae el servidor) y copiar el pedido. Quiénes
+// lo tienen, solo con «Ver las personas» (02 · R9.2, E86): sin él no se pide, porque la ruta lo niega y
+// dejaría un rechazo a su nombre.
 export function useNoPermission(person: Person, option: Option & { permission: PermissionId }) {
   const permission = catalog.permissionOf(option.permission);
+  const seesPeople = can(person, 'users.view');
   // local: lo que trae el servidor para este dispositivo.
   const [holders, setHolders] = useState<HoldersResponse>();
   useEffect(() => {
+    if (!seesPeople) return;
     void api<HoldersResponse>(`/api/permissions/${option.permission}/holders`).then(
       (reply) => reply.ok && setHolders(reply.data),
     );
-  }, [option.permission]);
+  }, [option.permission, seesPeople]);
   const model = {
     permission,
-    holders: holders && holdersLines(holders),
+    holders: seesPeople && holders ? holdersLines(holders) : undefined,
     // Por dónde entró, para que se entienda de qué pantalla se habla.
     address: `${location.host}${option.path as string}`,
     async copy() {

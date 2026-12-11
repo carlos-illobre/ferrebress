@@ -1,3 +1,4 @@
+import { catalog } from '@ferrebress/shared/assembly/permissions';
 import type { Person } from '@ferrebress/shared/contracts/sign-in';
 import { act, fireEvent, screen, within } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -127,6 +128,28 @@ describe('el marco de la 1.5: «Sin permiso» y «Ya no tenés permiso»', () =>
       },
     });
     expect(server.sent.map((sent) => sent.path)).toContain('/api/permissions/users.manage/holders');
+  });
+
+  it('Zócalo 02 · R7.14: uno del Superadministrador lo da quien lo tiene, no quien tiene «Administrar roles»', async () => {
+    const closed = catalog.permissions.find((one) => one.superadmin) as {
+      id: string;
+      name: string;
+    };
+    fakeServer({
+      [`/api/permissions/${closed.id}/holders`]: {
+        body: {
+          roles: [{ id: 'r0', name: 'Superadministrador', people: ['Lucía Ferreyra'] }],
+          grantedBy: ['Lucía Ferreyra'],
+        },
+      },
+    });
+    const own = [option('users', 'Usuarios', [tab('own', 'Lo propio', { need: closed.id })])];
+    const viewer: Person = { ...seller, permissions: ['users.view'] as Person['permissions'] };
+    openFrame({ who: viewer, parts: counter, more: own, path: '/own' });
+    await screen.findByText('Te lo da Lucía Ferreyra');
+    expect(kit.noPermissionWho()?.rows['Te lo puede dar']).toBe(
+      `Quien tiene «${closed.name}»: Lucía Ferreyra`,
+    );
   });
 
   it('02 · R9.2: con «Ver las personas», sin roles que lo tengan ni quien lo dé, lo dice; si el pedido falla, no hay desplegable', async () => {

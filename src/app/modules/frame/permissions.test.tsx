@@ -41,7 +41,7 @@ describe('el marco con permisos', () => {
     expect(screen.getByRole('main').textContent).not.toContain('La pantalla de Usuarios');
   });
 
-  it('users-E45: por la dirección, dice qué falta, quién lo tiene y quién lo da, y copia el pedido', async () => {
+  it('users-E45 y 02 · E86: por la dirección, dice qué falta y copia el pedido; sin «Ver las personas», ni quién lo tiene ni el pedido al servidor', async () => {
     media();
     const server = fakeServer({ '/api/permissions/users.view/holders': { body: holders } });
     const writeText = vi.fn(async () => {});
@@ -53,12 +53,8 @@ describe('el marco con permisos', () => {
       'No tenés permiso para Usuarios',
     );
     expect(main.textContent).toContain('«Ver las personas»');
-    expect(await within(main).findByText('Administrador')).toBeTruthy();
-    expect(main.textContent).toContain('1 rol · 2 personas');
-    expect(main.textContent).toContain('Graciela Benítez');
-    expect(main.textContent).toContain('Vendedor');
-    expect(main.textContent).not.toContain('@');
-    expect(server.sent.map((sent) => sent.path)).toEqual(['/api/permissions/users.view/holders']);
+    expect(main.textContent).not.toContain('Administrador');
+    expect(server.sent).toEqual([]);
     await act(async () => {
       fireEvent.click(within(main).getByRole('button', { name: /Copiar el pedido/ }));
     });
@@ -71,31 +67,18 @@ describe('el marco con permisos', () => {
     expect(route.get().path).toBe('/device-settings');
   });
 
-  it('users-E48: le sacan el permiso con Usuarios abierto: lo dice y a los 5 segundos va a la primera opción', async () => {
+  it('R7.7: con «Ver las personas», dice quién lo tiene y quién lo da, solo con nombres', async () => {
     media();
-    vi.useFakeTimers();
-    fakeServer({ '/api/permissions/users.view/holders': { body: holders } });
-    navigate('/users');
-    const frame = (who: Person) => (
-      <div id="app">
-        <Frame person={who} testing={false} onSignOut={() => {}} screens={{ users }} />
-        <Toasts />
-      </div>
-    );
-    const { rerender } = render(frame(person));
-    expect(screen.getByRole('main').textContent).toBe('La pantalla de Usuarios');
-    rerender(frame(seller));
-    await act(async () => {
-      await vi.dynamicImportSettled();
-    });
-    const dialog = screen.getByRole('alertdialog', { name: 'Ya no tenés permiso para Usuarios' });
-    expect(dialog.textContent).toContain('Graciela Benítez te sacó «Administrador» recién.');
-    expect(dialog.textContent).toContain('Te llevo a Configuración');
-    act(() => {
-      vi.advanceTimersByTime(5000);
-    });
-    expect(screen.queryByRole('alertdialog')).toBeNull();
-    expect(route.get().path).toBe('/device-settings');
+    const viewer: Person = { ...seller, permissions: ['users.view'] };
+    fakeServer({ '/api/permissions/audit-log.view/holders': { body: holders } });
+    navigate('/users/audit-log');
+    open({ who: viewer, screens: { users } });
+    const main = screen.getByRole('main');
+    expect(await within(main).findByText('Administrador')).toBeTruthy();
+    expect(main.textContent).toContain('1 rol · 2 personas');
+    expect(main.textContent).toContain('Graciela Benítez');
+    expect(main.textContent).toContain('Vendedor');
+    expect(main.textContent).not.toContain('@');
   });
 
   it('audit-log-E13: Quién hizo qué por la dirección sin su permiso: «Sin permiso», sin pedirle nada', async () => {
@@ -135,12 +118,12 @@ describe('el marco con permisos', () => {
   it('R7.7: sin ningún rol que lo tenga lo dice; con tres que lo dan, los separa con comas', async () => {
     media();
     fakeServer({
-      '/api/permissions/users.view/holders': {
+      '/api/permissions/audit-log.view/holders': {
         body: { roles: [], grantedBy: ['Ana', 'Beto', 'Ceci'] },
       },
     });
-    navigate('/users');
-    open({ who: seller, screens: { users } });
+    navigate('/users/audit-log');
+    open({ who: { ...seller, permissions: ['users.view'] }, screens: { users } });
     const main = screen.getByRole('main');
     expect(await within(main).findByText('Ningún rol lo tiene todavía.')).toBeTruthy();
     expect(main.textContent).toContain('0 roles · 0 personas');
@@ -170,12 +153,12 @@ describe('el marco con permisos', () => {
   it('R7.7: con un rol y una persona, en singular', async () => {
     media();
     fakeServer({
-      '/api/permissions/users.view/holders': {
+      '/api/permissions/audit-log.view/holders': {
         body: { roles: [{ id: 'r1', name: 'Administrador', people: ['Ana'] }], grantedBy: ['Ana'] },
       },
     });
-    navigate('/users');
-    open({ who: seller, screens: { users } });
+    navigate('/users/audit-log');
+    open({ who: { ...seller, permissions: ['users.view'] }, screens: { users } });
     const main = screen.getByRole('main');
     expect(await within(main).findByText('1 persona')).toBeTruthy();
     expect(main.textContent).toContain('1 rol · 1 persona');

@@ -1,7 +1,7 @@
 // Lo que users sabe de los permisos de cada persona (diseño de 02, §§ 16 y 17): los de una persona
 // activa (la unión de sus roles), guardados en memoria hasta que cambian; si una persona tiene más
-// que otra (R7.11); los roles de cada una para las pastillas (R3.1); quiénes tienen un permiso
-// («Sin permiso», R7.7). Lo que cambia los roles al arrancar está en boot.ts.
+// que otra (R7.11); los roles de cada una para las pastillas (R3.1); quiénes tienen un permiso y
+// quiénes lo dan («Sin permiso», R7.7; lo cerrado, Zócalo 02 · R7.14). Lo que cambia los roles al arrancar está en boot.ts.
 import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
 import type { HoldersResponse, RoleSummary } from '@ferrebress/shared/contracts/roles';
 import type { Kysely } from 'kysely';
@@ -84,7 +84,6 @@ async function holdersOf(data: Data, permission: string, names: Names): Promise<
   const rolesWith = (wanted: string) =>
     new Set(granting.filter((row) => row.permission === wanted).map((row) => row.roleId));
   const having = rolesWith(permission);
-  const grantors = rolesWith('roles.manage');
   return {
     roles: roles
       .filter((role) => having.has(role.id))
@@ -93,8 +92,33 @@ async function holdersOf(data: Data, permission: string, names: Names): Promise<
         name: role.name,
         people: peopleWith((id) => id === role.id),
       })),
-    grantedBy: peopleWith((id) => grantors.has(id)),
+    grantedBy: grantorsOf(
+      holders,
+      rolesWith('roles.manage'),
+      closed(permission) ? having : undefined,
+    ).map(nameOf),
   };
+}
+
+const closed = (permission: string) =>
+  catalog.permissions.some((one) => one.id === permission && one.superadmin);
+
+// Quiénes lo pueden dar: quien tiene «Administrar roles» y, si es del Superadministrador, también ese
+// permiso, aunque le venga de otro rol (Zócalo 02 · R7.14). Cada persona una vez.
+function grantorsOf(
+  holders: readonly { userId: string; roleId: string }[],
+  managing: ReadonlySet<string>,
+  closedBy: ReadonlySet<string> | undefined,
+): string[] {
+  const rolesOf = (userId: string) =>
+    holders.filter((row) => row.userId === userId).map((row) => row.roleId);
+  const gives = (userId: string) => {
+    const roles = rolesOf(userId);
+    return (
+      roles.some((id) => managing.has(id)) && (!closedBy || roles.some((id) => closedBy.has(id)))
+    );
+  };
+  return [...new Set(holders.map((row) => row.userId))].filter(gives);
 }
 
 export type Access = ReturnType<typeof createAccess>;

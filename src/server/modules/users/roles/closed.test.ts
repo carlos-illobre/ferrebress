@@ -109,6 +109,15 @@ describe('lo cerrado y el Superadministrador (users.md § 25.5)', () => {
     expect(back.status).toBe(200);
   });
 
+  it('Zócalo 02 · R7.14: un permiso del Superadministrador lo da solo quien lo tiene, no cualquiera con «Administrar roles»', async () => {
+    const boss = await kit.person([fixed.admin.id], { name: 'Benito' });
+    const path = (permission: string) => `/api/permissions/${permission}/holders`;
+    const closedOne = (await boss.device.request(path(superadminOnly[0] as string))).body;
+    expect(closedOne.grantedBy).not.toContain('Benito');
+    expect(closedOne.grantedBy.length).toBeGreaterThan(0);
+    expect((await boss.device.request(path('users.view'))).body.grantedBy).toContain('Benito');
+  });
+
   it('los errores nuevos tienen su texto en Quién hizo qué', () => {
     expect(refusals['last-superadmin']).toBe('es la última persona con el rol Superadministrador');
     expect(refusals['superadmin-permissions']).toBe(

@@ -55,9 +55,11 @@ function useHolders(permission: PermissionId | undefined, seesPeople: boolean) {
 const anyOf = new Intl.ListFormat('es', { type: 'disjunction' });
 
 // El desplegable: quién lo da en el resumen; adentro, los roles que lo tienen con sus personas, quién
-// lo puede dar y los roles propios (maqueta, common/frame.js, «Sin permiso»). Solo nombres.
-function whoLines(holders: HoldersResponse, person: Person) {
-  const granter = catalog.permissionOf('roles.manage').name;
+// lo puede dar y los roles propios (maqueta, common/frame.js, «Sin permiso»). Solo nombres. Lo da quien
+// tiene «Administrar roles»; uno del Superadministrador, solo quien lo tiene (Zócalo 02 · R7.14).
+function whoLines(holders: HoldersResponse, person: Person, missing: PermissionId) {
+  const closed = catalog.permissionOf(missing).superadmin;
+  const granter = catalog.permissionOf(closed ? missing : 'roles.manage').name;
   const givers = holders.grantedBy.length > 0 ? anyOf.format(holders.grantedBy) : undefined;
   return {
     summary: givers ? words.givenBy(givers) : words.givenByAnyone(granter),
@@ -90,7 +92,7 @@ export function useNoPermission(person: Person) {
     missing: layoutTexts.missing(permission.name),
     why: permission.explanation,
     goTo: first.name && { label: words.goTo(first.name), go: first.go },
-    who: holders && whoLines(holders, person),
+    who: holders && whoLines(holders, person, missing as PermissionId),
     async copy() {
       await navigator.clipboard.writeText(words.request(person.name, permission.name, screen));
       notify(words.copied, 'copy');
