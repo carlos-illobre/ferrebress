@@ -28,7 +28,7 @@ export const listTexts = {
   details: { 'app.scan': 'Donde la pantalla lo ofrece' } as Readonly<Record<string, string>>,
   browser: 'Esa tecla la usa el navegador; elegí otra',
   navigation: 'Esa tecla es para moverse',
-  clash: (key: string, name: string) => `${key} ya es “${name}”`,
+  clash: (key: string, name: string) => `${key} ya es «${name}»`,
   swap: 'Cambiarlas de lugar',
   cancel: 'Cancelar',
   restore: 'Volver a como viene',

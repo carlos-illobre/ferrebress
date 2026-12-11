@@ -55,7 +55,7 @@ describe('Configuración → Atajos de teclado: elegir una tecla', () => {
     expect(row(model, 'role.save').waiting).toBe(false);
   });
 
-  it('E31: con Alt + B, que ya es «Buscar», dice «Alt + B ya es “Buscar”»; «Cambiarlas de lugar» deja Guardar con Alt + B y Buscar con Alt + G', async () => {
+  it('E31: con Alt + B, que ya es «Buscar», dice «Alt + B ya es «Buscar»»; «Cambiarlas de lugar» deja Guardar con Alt + B y Buscar con Alt + G', async () => {
     const model = list.model();
     const server = fakeServer({
       [path]: saved([
@@ -65,7 +65,7 @@ describe('Configuración → Atajos de teclado: elegir una tecla', () => {
     });
     model.wait('role.save');
     alt('B');
-    expect(row(model, 'role.save').clash).toBe('Alt + B ya es “Buscar”');
+    expect(row(model, 'role.save').clash).toBe('Alt + B ya es «Buscar»');
     expect(server.sent).toEqual([]);
     model.swap();
     expect(keyOf(model, 'role.save')).toBe('Alt + B');
@@ -87,7 +87,7 @@ describe('Configuración → Atajos de teclado: elegir una tecla', () => {
     const model = list.model();
     model.wait('role.save');
     alt('O');
-    expect(row(model, 'role.save').clash).toBe('Alt + O ya es “Cambiar el modo claro u oscuro”');
+    expect(row(model, 'role.save').clash).toBe('Alt + O ya es «Cambiar el modo claro u oscuro»');
   });
 
   it('E32: «Cancelar» deja las dos como estaban, sin mandar nada', () => {

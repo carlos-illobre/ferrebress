@@ -54,7 +54,7 @@ describe('Configuración → Atajos de teclado: volver a como viene', () => {
     );
   });
 
-  it('E38: con «Buscar» en Alt + G y «Guardar» en Alt + Y, «Volver a como viene» en «Guardar» dice «Alt + G ya es “Buscar”»', () => {
+  it('E38: con «Buscar» en Alt + G y «Guardar» en Alt + Y, «Volver a como viene» en «Guardar» dice «Alt + G ya es «Buscar»»', () => {
     myChoices.set({
       hash: 'h',
       choices: [
@@ -65,7 +65,7 @@ describe('Configuración → Atajos de teclado: volver a como viene', () => {
     const model = list.model();
     const server = fakeServer({});
     model.restore('role.save');
-    expect(row(model, 'role.save').clash).toBe('Alt + G ya es “Buscar”');
+    expect(row(model, 'role.save').clash).toBe('Alt + G ya es «Buscar»');
     expect(server.sent).toEqual([]);
   });
 });

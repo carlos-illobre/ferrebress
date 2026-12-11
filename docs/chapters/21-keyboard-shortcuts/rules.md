@@ -138,7 +138,7 @@ las flechas no se cambia (R5.2).
 - **R5.3** **Qué tecla se puede elegir:** una combinación con Alt, con Ctrl, con Alt y Mayús o con
   Ctrl y Mayús; una tecla de función (F1 a F12); o una tecla sola, que vale como dice R4.2.
 - **R5.4** **Si la tecla ya la usa otra acción** de la misma pantalla, o una de las que valen en toda
-  la aplicación, dice cuál («Alt + B ya es “Buscar”») y ofrece **«Cambiarlas de lugar»**, que le da a
+  la aplicación, dice cuál («Alt + B ya es «Buscar»») y ofrece **«Cambiarlas de lugar»**, que le da a
   la otra acción la tecla que tenía esta, o **«Cancelar»**, que deja las dos como estaban. Una tecla
   usada en otra pantalla no choca (R3.3).
 - **R5.5** **Las teclas que toma el navegador o el sistema no se pueden elegir:** Ctrl + W, Ctrl + T,
@@ -269,7 +269,7 @@ las flechas no se cambia (R5.2).
   Alt + Y, **entonces** «Guardar» queda con Alt + Y, sin otro botón, y desde ese momento Alt + Y guarda
   y Alt + G ya no.
 - **E31** **Dado** «Guardar» con Alt + G y «Buscar» con Alt + B en la misma pantalla, **cuando** se
-  le elige Alt + B a «Guardar», **entonces** dice «Alt + B ya es “Buscar”» con «Cambiarlas de lugar»
+  le elige Alt + B a «Guardar», **entonces** dice «Alt + B ya es «Buscar»» con «Cambiarlas de lugar»
   y «Cancelar»; **cuando** se toca «Cambiarlas de lugar», **entonces** «Guardar» queda con Alt + B y
   «Buscar» con Alt + G.
 - **E32** **Dado** E31, **cuando** se toca «Cancelar», **entonces** las dos siguen como estaban.
@@ -286,7 +286,7 @@ las flechas no se cambia (R5.2).
   **entonces** los tres vuelven a los de arranque, con «Deshacer» 5 segundos; **cuando** se toca
   «Deshacer», **entonces** los tres quedan como los había elegido.
 - **E38** **Dado** «Buscar» cambiado a Alt + G y «Guardar» cambiado a Alt + Y, **cuando** se toca
-  «Volver a como viene» en «Guardar», **entonces** dice «Alt + G ya es “Buscar”» con «Cambiarlas de
+  «Volver a como viene» en «Guardar», **entonces** dice «Alt + G ya es «Buscar»» con «Cambiarlas de
   lugar» y «Cancelar».
 - **E39** **Dado** una persona que cambió «Guardar» a Alt + Y en una computadora, **cuando** entra en
   otra computadora, **entonces** Alt + Y guarda también ahí; **y cuando** otra persona entra en la

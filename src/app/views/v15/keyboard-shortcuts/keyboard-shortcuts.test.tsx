@@ -90,9 +90,9 @@ describe('Configuración → Atajos de teclado en la 1.5', () => {
     open();
     fireEvent.click(rowOf('Guardar'));
     act(() => alt('B'));
-    expect(screen.getByText('Alt + B ya es “Buscar”')).toBeTruthy();
+    expect(screen.getByText('Alt + B ya es «Buscar»')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
-    expect(screen.queryByText('Alt + B ya es “Buscar”')).toBeNull();
+    expect(screen.queryByText('Alt + B ya es «Buscar»')).toBeNull();
     fireEvent.click(rowOf('Guardar'));
     act(() => alt('B'));
     fakeServer({ [path]: saved([]) });

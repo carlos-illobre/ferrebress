@@ -263,6 +263,11 @@ arriba, sin mover lo que la maqueta dibuja. Si una regla, una prueba o el diseñ
 maqueta, se frena y se le pregunta a Carlos; nunca se aparta en silencio. Una pantalla no está terminada
 hasta que su captura, puesta al lado de la de la maqueta con los mismos datos, no muestra diferencias.
 
+**Las pruebas de una pantalla miran lo que pide la regla, no la forma de una vista.** Las pruebas que
+miran la forma de la vista básica (sus pestañas, clases, letras por ajuste o lugares) corren solo con la
+vista básica. La 1.5 sigue su maqueta de manera exacta y tiene sus propias pruebas, con su conductor. Lo
+que una regla pide y la maqueta de la 1.5 no dibuja se suma plegado o detrás de «?».
+
 ## Restricciones técnicas
 
 - **Cada tecnología elegida tiene su ADR**, con las opciones, sus pros y contras, y el porqué.

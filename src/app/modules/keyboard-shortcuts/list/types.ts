@@ -12,7 +12,7 @@ export type ShortcutRow = {
   waiting: boolean;
   // Por qué no se pudo elegir la tecla apretada (R5.5).
   note?: string;
-  // «Alt + B ya es “Buscar”», con «Cambiarlas de lugar» o «Cancelar» (R5.4).
+  // «Alt + B ya es «Buscar»», con «Cambiarlas de lugar» o «Cancelar» (R5.4).
   clash?: string;
 };
 export type ShortcutGroup = { title: string; rows: ShortcutRow[] };
