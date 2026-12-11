@@ -295,7 +295,7 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
 - [ ] T171 [agente] Sacar la transición de la hora en la cabecera (ADR-033): subir `minContractVersion`
   a `timeApartSince` y dejar de sumarle `t=` a `X-Ferrebress` para las aplicaciones viejas. Cuando
   ninguna aplicación de antes de la hora aparte pueda seguir abierta; cuándo, lo decide Carlos.
-- [ ] T172 [agente] Las capturas de las piezas del kit de la 1.5 (E1a.08, E1a.09 y E1a.12), en claro y
+- [x] T172 [agente] Las capturas de las piezas del kit de la 1.5 (E1a.08, E1a.09 y E1a.12), en claro y
   oscuro, en la computadora y el celular, en `tests/screens/` con la imagen de Playwright de Docker: van en
   el «Terminado cuando» de E1a.34. Los paquetes dejaron las pruebas de cada pieza, pero no las capturas:
   la 1.5 todavía no se monta y la sesión no tenía Docker para sacar las de referencia.
@@ -311,8 +311,8 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   de cada persona en el dispositivo, con tope de 20 y validado al leer, y hoy lo hacen cada una a su modo.
 - [ ] T176 [agente] Las capturas del marco de la 1.5 (E1a.25 y E1a.26), en claro y oscuro, en la computadora
   y el celular, y tocando en el navegador de verdad Más, el «…» y la tarjeta de la conexión, en
-  `tests/screens/` con la imagen de Playwright de Docker: van con las de T172, en E1a.34, cuando E1a.35 monte
-  la 1.5. Los paquetes dejaron las pruebas del marco, pero la sesión no tenía Docker ni navegador.
+  `tests/screens/` con la imagen de Playwright de Docker: van en E1a.44, cuando E1a.35 monte la 1.5. Los
+  paquetes dejaron las pruebas del marco, pero la sesión no tenía Docker ni navegador.
 - [x] T177 [carlos] «Quién lo tiene» fuera de «Sin permiso», ahora que `holders` pide «Ver las personas»
   (02 · R9.2; E1a.22). Administración dice a cualquiera los nombres de los roles que cambian los ajustes con
   una ruta de solo sesión que no da personas (06 · R1.2, E113), y Quién hizo qué trae la huella nueva con
@@ -328,8 +328,8 @@ Cómo se reparte y en qué orden, en el [plan del diseño técnico](../technical
   como una clave que no existe, y anota el intento como `administration.rejected` (06 · R23.4, E114;
   administration.md § 13.3); a quien lo ve sin «Cambiar los ajustes», `403` anotado.
 - [ ] T181 [agente] Quién hizo qué y la cinta en la 1.5 (E1a.29), en un navegador de verdad: las capturas en
-  claro y oscuro, en la computadora y el celular, con una acción tapada y una «vía IA», van con las de T172
-  y T176, en E1a.34, cuando E1a.35 monte la 1.5; que la pantalla, la cinta y sus íconos se bajen al abrir la
+  claro y oscuro, en la computadora y el celular, con una acción tapada y una «vía IA», van con las de T176,
+  en E1a.44, cuando E1a.35 monte la 1.5; que la pantalla, la cinta y sus íconos se bajen al abrir la
   pestaña (audit-log.md § 10) va con E1a.39, que pone la pestaña en Usuarios de la 1.5. El paquete dejó las
   pruebas de los escenarios con la 1.5, pero la 1.5 todavía no se abre y la sesión no tenía navegador.
 - [ ] T182 [agente] Lo que la maqueta de Quién hizo qué en la 1.5 muestra y el modelo no da (audit-log.md

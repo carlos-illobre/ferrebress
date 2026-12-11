@@ -1,0 +1,109 @@
+/* La página de prueba del kit: cada parte en su tarjeta, para sacarle la captura sola, y los fondos
+   con los textos y las señales encima (Zócalo 00 · R11.11). Solo usa los tokens: así cada paleta y
+   cada modo la cambian entera. */
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font);
+}
+.kit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s4);
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--s6);
+  color: var(--ink);
+  background: var(--background);
+  font-family: var(--font);
+}
+.kit-part {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s3);
+  padding: var(--s5);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.kit-part h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+.kit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+  margin: 0;
+}
+.kit-ground {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s4);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.on-background {
+  background: var(--background);
+}
+.on-surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.on-sunken {
+  background: var(--sunken);
+}
+.tone-ink {
+  color: var(--ink);
+}
+.tone-text-2 {
+  color: var(--text-2);
+}
+.tone-text-3 {
+  color: var(--text-3);
+}
+.tone-success {
+  color: var(--success-text);
+}
+.tone-urgent {
+  color: var(--urgent-text);
+}
+.tone-error {
+  color: var(--error-text);
+}
+.kit-soft {
+  padding: 6px 12px;
+  border-radius: var(--radius-round);
+  font-weight: 650;
+}
+.soft-success {
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+.soft-urgent {
+  background: var(--urgent-soft);
+  color: var(--urgent-text);
+}
+.soft-error {
+  background: var(--error-soft);
+  color: var(--error-text);
+}
+.soft-action {
+  background: var(--action-soft);
+  color: var(--action-text);
+}
+.kit-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  color: var(--text-2);
+}
+@media (max-width: 900px) {
+  .kit {
+    padding: var(--s4);
+  }
+}

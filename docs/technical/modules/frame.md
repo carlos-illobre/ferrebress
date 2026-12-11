@@ -415,6 +415,14 @@ impresos, `fullDateOf` (dd/mm/aaaa) (Zócalo 00 · E47, E66, E87).
   mal), la acción principal y textos sobre cada fondo, y la mide en las cuatro paletas y los dos modos:
   todo texto 4,5:1 o más, cada medio de pago a una distancia de color mínima de los otros y de la
   acción. Lo impreso, neutro (E83, E86).
+  Lo que precisó el código: la página es `src/app/kit.html` con `views/v15/kit/`, y solo la arma el
+  servidor de las capturas (`KIT_PAGE`); se abre con `palette`, `theme`, `eye`, `motion` y `layer` en la
+  dirección (`tests/screens/kit.spec.ts`). Cada texto se mide contra lo que se pinta debajo de él, también un
+  hermano (la píldora de la pestaña elegida), en reposo (`motion=off`). La distancia entre dos colores con
+  significado, y con la acción, es el ΔE de 1976 y pide 20 o más: las reglas no dan un número. La medida
+  obligó a oscurecer `--error` en las cuatro paletas y los dos modos (la letra blanca del botón de borrar no
+  llegaba a 4,5:1), el `--urgent-text` de Lavanda claro (4,46:1 sobre lo hundido) y a sacarle el fondo
+  blanco translúcido al número de la pestaña elegida.
 
 ### 7.11. La marca (00 · R13)
 

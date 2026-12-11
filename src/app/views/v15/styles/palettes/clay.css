@@ -63,7 +63,7 @@ html[data-palette="clay"] {
   --urgent: #f5b21e;
   --urgent-soft: #fff5dc;
   --urgent-text: #8a5700;
-  --error: #e0405f;
+  --error: #d43c5a;
   --error-soft: #fde8ec;
   --error-text: #bb2445;
   /* Medios de pago */
@@ -146,7 +146,7 @@ html[data-palette="clay"][data-theme="dark"] {
   --urgent: #f5b21e;
   --urgent-soft: #3a2f17;
   --urgent-text: #ffc95c;
-  --error: #ef5a75;
+  --error: #c64b61;
   --error-soft: #40202a;
   --error-text: #ff8fa4;
   /* Medios de pago */

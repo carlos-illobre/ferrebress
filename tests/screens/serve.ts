@@ -15,7 +15,8 @@ const app = join(mkdtempSync(join(tmpdir(), 'ferrebress-screens-')), 'app');
 const vite = join(root, 'src/app/node_modules/vite/bin/vite.js');
 execFileSync(process.execPath, [vite, 'build', '--outDir', app], {
   cwd: join(root, 'src/app'),
-  env: { ...process.env, VERSION: 'screens' },
+  // KIT_PAGE: también la página de prueba del kit de la 1.5 (kit.spec.ts).
+  env: { ...process.env, VERSION: 'screens', KIT_PAGE: '1' },
   stdio: 'ignore',
 });
 cpSync(join(import.meta.dirname, 'google-button.js'), join(app, 'google-button-screens.js'));

@@ -79,13 +79,19 @@ export default defineConfig({
   plugins: [preact(), manual(), testingManifest(), layersFirst()],
   define: { 'import.meta.env.VITE_APP_VERSION': JSON.stringify(version) },
   // Dos páginas: la aplicación y el marco del botón de Google. El service worker se arma aparte, como
-  // /sw.js: su dirección no puede cambiar con cada versión.
+  // /sw.js: su dirección no puede cambiar con cada versión. Con KIT_PAGE, también la página de prueba
+  // del kit de la 1.5, que solo usan las capturas (frame.md § 7.10).
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
     target: 'es2022',
     rollupOptions: {
-      input: { main: 'index.html', google: 'google-button.html', sw: 'sw.ts' },
+      input: {
+        main: 'index.html',
+        google: 'google-button.html',
+        sw: 'sw.ts',
+        ...(process.env.KIT_PAGE && { kit: 'kit.html' }),
+      },
       output: {
         entryFileNames: (chunk) => (chunk.name === 'sw' ? 'sw.js' : 'assets/[name]-[hash].js'),
         // El código del manual vive en /manual/, que el service worker no guarda (diseño del

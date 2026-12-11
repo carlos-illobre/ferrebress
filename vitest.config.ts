@@ -32,7 +32,7 @@ export default defineConfig({
       // Solo conectan lo que se prueba con el proceso o el navegador (ADR-016): tools/cli.ts elige
       // el control y sale con su resultado; src/server/main.ts lee el .env y abre el puerto;
       // src/app/main.ts monta la aplicación en la página y src/app/google-button.ts, el marco del
-      // botón de Google; src/app/sw.ts conecta los eventos del service worker con
+      // botón de Google; src/app/kit.ts, la página de prueba del kit, que prueban las capturas; src/app/sw.ts conecta los eventos del service worker con
       // platform/offline/worker.ts; src/server/testing/pglite-template.ts corre antes de las
       // pruebas, fuera de ellas; src/server/db-types.ts escribe o controla los tipos de las tablas con
       // table-types.ts; src/server/platform/storage/audit/thread.ts conecta el hilo de
@@ -54,6 +54,7 @@ export default defineConfig({
         'src/server/db-types.ts',
         'src/server/first-administrator.ts',
         'src/app/main.ts',
+        'src/app/kit.ts',
         'src/app/sw.ts',
         'src/app/google-button.ts',
         'src/server/testing/pglite-template.ts',

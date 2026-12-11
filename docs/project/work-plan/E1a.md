@@ -58,7 +58,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.31 | El armado del servidor | 5 | E1a.18, E1a.21, E1a.22, E1a.24 | En curso | alto |
 | E1a.32 | Administración en la 1.5 | 5 | E1a.08, E1a.09, E1a.11, E1a.16, E1a.24 | Hecho | medio |
 | E1a.33 | «Sin permiso» completo, solo con «Ver las personas» | 5 | E1a.22, E1a.26 | Hecho | medio |
-| E1a.34 | El contraste del kit en las cuatro paletas | 5 | E1a.09, E1a.25, E1a.26 | En curso | medio |
+| E1a.34 | El contraste del kit en las cuatro paletas | 5 | E1a.09, E1a.25, E1a.26 | Hecho | medio |
 | E1a.35 | El armado de la aplicación y `?view=v15` | 5 | E1a.11, E1a.21, E1a.25, E1a.26 | Hecho | medio |
 | E1a.36 | Las reglas y el modelo de Configuración → Atajos | 5 | E1a.27 | Hecho | medio |
 | E1a.37 | Las flechas y «Otras cosas» en la 1.5 | 6 | E1a.08, E1a.17, E1a.25 | Libre | medio |
@@ -68,6 +68,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.41 | Lo genérico no importa el armado (T152) | 6 | E1a.31, E1a.35 | Libre | alto |
 | E1a.42 | El paso de ruta `reauth` | 1 | — | Hecho | alto |
 | E1a.43 | Cierre de la entrega | 7 | Todos los anteriores | Libre | alto |
+| E1a.44 | Las capturas del marco y de Quién hizo qué en la 1.5 | 6 | E1a.34, E1a.35 | Libre | medio |
 
 La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 → E1a.21 → E1a.30 → E1a.39 → E1a.43.
 
@@ -1029,7 +1030,8 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Diseño:** `frame.md`, tarea 9.
 - **Depende de:** E1a.09, E1a.25 y E1a.26.
 - **Ola:** 5 (va a la vez que E1a.30 a E1a.33 y E1a.35 a E1a.38).
-- **Código común:** toma `src/app/views/v15/styles/` (por si una medida obliga a corregir un valor).
+- **Código común:** toma `src/app/views/v15/styles/` (por si una medida obliga a corregir un valor) y
+  `src/app/views/v15/ui/tabs/tabs.css` (el número de la pestaña elegida no llegaba a 4,5:1).
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/00-app/rules.md` R11; Zócalo 00 · R11.8, R11.10 y R11.11.
@@ -1040,17 +1042,13 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   5. Reutiliza: `ui/payment-method/`, `ui/button/` y las hojas de E1a.04.
 - **Entrega:** una página de prueba del kit medida en las cuatro paletas y los dos modos, y las capturas
   de las piezas.
-- **Terminado cuando:** 00 · E75 y E85; Zócalo 00 · E75 y E83 a E86 (todo texto 4,5:1 o más, cada medio de
-  pago lejos de los otros y de la acción, lo impreso neutro); la captura de cada pieza de E1a.08, E1a.09 y
-  E1a.12 en claro y oscuro, en la computadora y el celular (T172), con el importe sensible con el ojo
-  abierto y cerrado (Zócalo 00 · E99, que la unitaria solo controla leyendo el CSS); lo que E1a.25, E1a.26 y
-  E1a.29 dejaron para un navegador de verdad: las capturas del marco de la 1.5 en claro y oscuro, en la
-  computadora y el celular, tocando Más, el «…» y la tarjeta de la conexión, con la cinta de obra del
-  ambiente de pruebas (T176), y las de Quién hizo qué y su cinta, con una acción tapada y una «vía IA»
-  (T181); cada pantalla del marco y Quién hizo qué por debajo de 40 KB, medida (meta «Abrir una
-  pantalla»); `pnpm check`.
-- **Ojo:** un valor que no da se corrige en la hoja de tokens, igual en el celular y la computadora; si
-  cambia un color de la maqueta, se para y se le muestra a Carlos (es un cambio de interfaz).
+- **Terminado cuando:** 00 · E75 y E85; Zócalo 00 · E75, E83, E85 y E86 (todo texto 4,5:1 o más, cada medio de
+  pago y cada señal lejos de los otros y de la acción, lo impreso neutro), medidos en un navegador de verdad
+  sobre la página de prueba del kit; la captura de cada pieza de E1a.08, E1a.09 y E1a.12 en claro y oscuro,
+  en la computadora y el celular (T172), con el importe sensible con el ojo abierto y cerrado (Zócalo 00 ·
+  E99, que la unitaria solo controla leyendo el CSS); `pnpm check`. Zócalo 00 · E84 (elegir la paleta y que
+  se recuerde) va con E1b.04, que arma `platform/appearance/palette.ts`. Las capturas del marco (T176) y de
+  Quién hizo qué (T181) y los 40 KB de cada pantalla necesitan la 1.5 montada: van en E1a.44.
 
 ### E1a.35 · El armado de la aplicación y `?view=v15`
 
@@ -1234,6 +1232,28 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `audit-log/platform.ts`) importan el catálogo de `src/shared/assembly/permissions.ts`, y desde E1a.14
   `src/shared/contracts/administration.ts` importa el registro de `src/shared/assembly/settings.ts`: les
   tienen que llegar desde el `main.ts` de cada lado.
+
+### E1a.44 · Las capturas del marco y de Quién hizo qué en la 1.5
+
+- **Diseño:** `frame.md`, tarea 7 (las capturas tocando en el navegador de verdad lo que se muestra encima) y
+  § 9; `audit-log.md` § 10.
+- **Depende de:** E1a.34 (la medida y el servidor de las capturas con la 1.5) y E1a.35 (la 1.5 montada con
+  `?view=v15`).
+- **Ola:** 6 (va a la vez que E1a.37 y E1a.39 a E1a.41).
+- **Código común:** ninguno; sus archivos son las pruebas de `tests/screens/` y sus capturas.
+- **Esfuerzo:** medio.
+- **Leer:**
+  1. `frame.md` § 7.2, § 7.5, § 7.7 y § 9 («Abrir una pantalla»).
+  2. `audit-log.md` § 10.
+  3. Revisión de performance, «Las metas de cada pantalla».
+  4. Reutiliza: `tests/screens/kit.spec.ts` y `tests/screens/kit-measure.ts` (abrir con paleta, modo y
+     animaciones apagadas; medir el contraste), `tests/screens/serve.ts`.
+- **Entrega:** lo que E1a.25, E1a.26 y E1a.29 dejaron para un navegador de verdad, con la 1.5 montada.
+- **Terminado cuando:** las capturas del marco de la 1.5 en claro y oscuro, en la computadora y el celular,
+  tocando Más, el «…» y la tarjeta de la conexión, con la cinta de obra del ambiente de pruebas (T176); las
+  de Quién hizo qué y su cinta, con una acción tapada y una «vía IA» (T181); cada pantalla del marco y Quién
+  hizo qué por debajo de 40 KB, medida (meta «Abrir una pantalla»); `pnpm check`.
+- **Ojo:** salió de E1a.34, que no podía abrir la 1.5 porque E1a.35 iba en la misma ola.
 
 ## Ola 7
 
