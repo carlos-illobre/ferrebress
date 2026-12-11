@@ -2,6 +2,8 @@ import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { soleSuperadminNote } from '@ferrebress/shared/assembly/roles';
 import { fireEvent, screen, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { navigate } from '../../platform/router.ts';
+import { openGroups } from '../../views/basic/users/users-roles-kit.tsx';
 import {
   access,
   choose,
@@ -21,6 +23,7 @@ const role = (id: string, name: string, permissions: string[]) => ({
   name,
   description: null,
   system: true,
+  superadmin: id === 'r-super',
   version: 1,
   permissions,
 });
@@ -83,5 +86,50 @@ describe('el Superadministrador en Usuarios (users.md § 25.5)', () => {
       fireEvent.click(box(`^${name}`));
       expect((box(`^${name}`) as HTMLInputElement).checked).toBe(true);
     }
+  });
+
+  const openRole = async (id: string) => {
+    navigate(`/users/roles/${id}`, { replace: true, force: true });
+    openUsers({ ...withPeople(people), '/api/roles': { body: { roles: roleRows } } });
+    await screen.findByText('Información del rol');
+    openGroups();
+  };
+  const box = (name: string) =>
+    screen.queryByRole('checkbox', { name: new RegExp(`^${name}`) }) as HTMLInputElement | null;
+
+  it('02 · E96 (T187): en el rol Superadministrador, «Cargar el certificado de ARCA» está tildado y no se destilda, con el porqué', async () => {
+    await openRole('r-super');
+    const arca = box('Cargar el certificado de ARCA') as HTMLInputElement;
+    expect([arca.checked, arca.disabled]).toEqual([true, true]);
+    expect(screen.getAllByText(/su rol lo conserva siempre/).length).toBe(own.length);
+  });
+
+  it('02 · R7.14 (T187): para quien no los tiene, el porqué dice que los da solo quien los tiene', async () => {
+    me.set({ ...viewer, permissions: all.filter((id) => !own.includes(id)) as never });
+    await openRole('r-super');
+    expect((box('Cambiar la clave de la IA') as HTMLInputElement).disabled).toBe(true);
+    expect(screen.getAllByText(/lo da solo quien lo tiene/).length).toBe(own.length);
+  });
+
+  it('02 · R7.16 (T187): otro rol no ofrece los permisos propios del Superadministrador', async () => {
+    await openRole('r-admin');
+    expect(screen.getAllByRole('checkbox', { name: /^Vender/ }).length).toBeGreaterThan(0);
+    expect(box('Cargar el certificado de ARCA')).toBeNull();
+    expect(box('Cambiar la clave de la IA')).toBeNull();
+  });
+
+  it('02 · R7.14 (T187): al autorizar, el rol cerrado dice por qué no se puede elegir', async () => {
+    me.set({ ...viewer, permissions: all.filter((id) => !own.includes(id)) as never });
+    navigate('/users', { replace: true, force: true });
+    openUsers({ ...withPeople(people), '/api/roles': { body: { roles: roleRows } } });
+    await screen.findByText('Rubén Paredes');
+    fireEvent.click(
+      screen.getAllByRole('button', { name: /Autorizar a alguien/ })[0] as HTMLElement,
+    );
+    expect(
+      await within(screen.getByRole('alertdialog')).findByText(
+        /lo da o lo saca solo quien los tiene/,
+      ),
+    ).toBeTruthy();
   });
 });

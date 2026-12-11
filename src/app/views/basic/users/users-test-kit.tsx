@@ -21,6 +21,7 @@ export const roleRows = [
   {
     ...(roles[0] as (typeof roles)[number]),
     system: true,
+    superadmin: false,
     version: 1,
     permissions: [...administrator.permissions],
   },

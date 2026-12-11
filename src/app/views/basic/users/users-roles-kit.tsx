@@ -14,6 +14,7 @@ export const martin = person({ id: 'martin', displayName: 'Martín Sosa' });
 export const encRow = {
   ...shift,
   system: false,
+  superadmin: false,
   version: 3,
   permissions: ['users.cut', 'users.view'],
 };
@@ -40,3 +41,11 @@ export const phoneBar = () => within(document.querySelector('.role-phone-bar') a
 export const backToRoles = () => document.querySelector('.role-crumbs .role-back') as HTMLElement;
 // El renglón de quien tiene el rol, por su nombre.
 export const holder = (name: string) => within(role().getByText(name).closest('li') as HTMLElement);
+
+// Abre todos los grupos de permisos plegados del rol.
+export const openGroups = () => {
+  for (const group of document.querySelectorAll<HTMLElement>(
+    '.role-group-head[aria-expanded="false"]',
+  ))
+    fireEvent.click(group);
+};

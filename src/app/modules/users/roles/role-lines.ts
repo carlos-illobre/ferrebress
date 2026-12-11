@@ -6,7 +6,14 @@ import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissi
 import { maxRoleDescription, maxRoleName } from '@ferrebress/shared/contracts/roles';
 import type { PersonRow } from '@ferrebress/shared/contracts/users';
 import { initialsOf } from '../logic.ts';
-import { type Draft, type DraftErrors, holdersOf, type PersonError, tiedBy } from './draft.ts';
+import {
+  type Draft,
+  type DraftErrors,
+  holdersOf,
+  isOwnOfSuperadmin,
+  type PersonError,
+  tiedBy,
+} from './draft.ts';
 import { facesOf } from './lines.ts';
 import { rolesTexts as t } from './texts.ts';
 
@@ -86,14 +93,26 @@ export function holdersLines(
   };
 }
 
-// Cada grupo de permisos con cuántos da y cada permiso: tildado, atado a otro tildado (E36) o con el
-// motivo si quien guarda se lo sacaría (E56). El grupo de ese permiso se despliega solo.
-export function permissionLines(draft: Draft, errors: DraftErrors | undefined) {
+// Los propios del Superadministrador se ofrecen solo en su rol (02 · R7.16); ahí quedan fijos, y el
+// porqué va en su «?»: para quien no los tiene, que los da solo quien los tiene (R7.14); para quien los
+// tiene, que el rol los conserva siempre (R7.15).
+const offered = (draft: Draft) => (id: PermissionId) => draft.superadmin || !isOwnOfSuperadmin(id);
+const lockOf = (draft: Draft, id: PermissionId, has: (id: PermissionId) => boolean) =>
+  draft.superadmin && isOwnOfSuperadmin(id) ? (has(id) ? t.keptWhy : t.closedWhy) : undefined;
+
+// Cada grupo de permisos con cuántos da y cada permiso: tildado, atado a otro tildado (E36), fijo (lo
+// cerrado) o con el motivo si quien guarda se lo sacaría (E56). El grupo de ese permiso se despliega solo.
+export function permissionLines(
+  draft: Draft,
+  errors: DraftErrors | undefined,
+  has: (id: PermissionId) => boolean,
+) {
+  const shown = offered(draft);
   return {
     noPermissions: errors?.permissions ? t.noPermissionsError : undefined,
     selfGroup: errors?.self ? permissionOf(errors.self).group : undefined,
     groups: groups.map(({ id: group, name, detail }) => {
-      const items = permissions.filter((one) => one.group === group);
+      const items = permissions.filter((one) => one.group === group && shown(one.id));
       const count = items.filter((one) => draft.permissions.includes(one.id)).length;
       return {
         group,
@@ -116,6 +135,7 @@ export function permissionLines(draft: Draft, errors: DraftErrors | undefined) {
                     short: t.tiedShort(quoted(tied)),
                   }
                 : undefined,
+            locked: lockOf(draft, one.id, has),
             error: errors?.self === one.id && !on ? selfProblem(one.id) : undefined,
           };
         }),

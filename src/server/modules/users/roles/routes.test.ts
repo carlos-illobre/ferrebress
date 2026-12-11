@@ -15,13 +15,14 @@ describe('los roles, desde Usuarios', () => {
   });
   afterAll(() => kit.server.close());
 
-  it('users-E34, E53: recién instalado están los roles fijos, el Administrador con todo lo suyo, y el primero tiene el Superadministrador y el Administrador', async () => {
+  it('users-E34, E53 (T187): recién instalado están los roles fijos, solo el Superadministrador marcado como tal, el Administrador con todo lo suyo, y el primero tiene el Superadministrador y el Administrador', async () => {
     const { roles } = (await kit.admin.request('/api/roles')).body;
     const fixed = (name: string, permissions: string[]) => ({
       id: expect.any(String),
       name,
       description: expect.any(String),
       system: true,
+      superadmin: name === 'Superadministrador',
       version: 1,
       permissions,
     });
@@ -47,6 +48,7 @@ describe('los roles, desde Usuarios', () => {
           name: 'Encargado',
           description: 'Atiende el mostrador y cobra',
           system: false,
+          superadmin: false,
           permissions: ['users.cut', 'users.view'],
         },
       },

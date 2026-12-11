@@ -22,6 +22,7 @@ const role = (over: Partial<RoleRow> = {}): RoleRow => ({
   name: 'Encargado',
   description: 'Abre y cierra',
   system: false,
+  superadmin: false,
   version: 3,
   permissions: ['users.cut', 'users.view'],
   ...over,

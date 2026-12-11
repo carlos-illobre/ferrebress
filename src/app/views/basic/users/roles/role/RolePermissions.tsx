@@ -17,11 +17,11 @@ type GroupLines = Lines['groups'][number];
 
 function Item({ role, one }: { role: RoleScreenModel; one: GroupLines['items'][number] }) {
   return (
-    <label class={one.tied ? 'role-permission tied' : 'role-permission'}>
+    <label class={one.tied || one.locked ? 'role-permission tied' : 'role-permission'}>
       <input
         type="checkbox"
         checked={one.on}
-        disabled={!!one.tied}
+        disabled={!!one.tied || !!one.locked}
         onChange={() => role.change(toggle(role.draft, one.id))}
       />
       <span class="role-permission-icon">
@@ -35,6 +35,12 @@ function Item({ role, one }: { role: RoleScreenModel; one: GroupLines['items'][n
             <Icon name="lock" size="small" />
             <span class="desktop-only">{one.tied.long}</span>
             <span class="phone-only">{one.tied.short}</span>
+          </small>
+        )}
+        {one.locked && (
+          <small class="role-tied">
+            <Icon name="lock" size="small" />
+            <span>{one.locked}</span>
           </small>
         )}
         {one.error && <small class="role-error">{one.error}</small>}

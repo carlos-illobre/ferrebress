@@ -178,12 +178,12 @@ function usePicker(draft: Draft, change: (next: Draft) => void) {
 }
 
 // Todo lo que se dice en la pantalla, resuelto (role-lines.ts).
-const linesOf = (draft: Draft, people: PersonRow[], errors: DraftErrors | undefined) => ({
-  problems: problemsOf(errors, people),
-  holders: holdersLines(draft, people, errors),
-  permissionLines: permissionLines(draft, errors),
+const linesOf = (users: Users, draft: Draft, errors: DraftErrors | undefined) => ({
+  problems: problemsOf(errors, users.people as PersonRow[]),
+  holders: holdersLines(draft, users.people as PersonRow[], errors),
+  permissionLines: permissionLines(draft, errors, users.may.has),
   preview: previewLines(draft),
-  summary: summaryLines(draft, people),
+  summary: summaryLines(draft, users.people as PersonRow[]),
   info: infoLines(draft, errors),
 });
 
@@ -202,7 +202,7 @@ export function useRoleScreen(start: Draft) {
   const people = users.people as PersonRow[];
   const model = {
     draft,
-    ...linesOf(draft, people, saving.errors),
+    ...linesOf(users, draft, saving.errors),
     dirty,
     online: users.online,
     people,

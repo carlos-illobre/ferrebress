@@ -11,12 +11,14 @@ export type RolesTables = Pick<
   | 'users.known_permissions'
 >;
 
-// `system`: es un rol fijo (tiene clave, users.md § 25.2), que no se borra.
+// `system`: es un rol fijo (tiene clave, users.md § 25.2), que no se borra; `superadmin`: es el
+// Superadministrador, el único con sus permisos propios (02 · R7.15, R7.16).
 export type Role = {
   id: string;
   name: string;
   description: string | null;
   system: boolean;
+  superadmin: boolean;
   version: number;
 };
 
@@ -25,6 +27,7 @@ export const roleColumns = [
   'name',
   'description',
   sql<boolean>`key is not null`.as('system'),
+  sql<boolean>`coalesce(key = 'superadmin', false)`.as('superadmin'),
   'version',
 ] as const;
 

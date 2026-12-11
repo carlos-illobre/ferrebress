@@ -51,6 +51,11 @@ export const rolesTexts = {
   tiedLong: (names: string[], many: boolean) =>
     `Va incluido en ${names.join(' y ')}: se destilda solo si sacás ${many ? 'esos' : 'ese'}.`,
   tiedShort: (names: string[]) => `Lo incluye ${names.join(' y ')}.`,
+  // Lo cerrado (02 · R7.14, R7.15), en la «?» del permiso.
+  lockedLabel: 'Por qué no se puede cambiar',
+  keptWhy: 'Es un permiso propio del Superadministrador: su rol lo conserva siempre.',
+  closedWhy:
+    'Es un permiso propio del Superadministrador: lo da solo quien lo tiene, y su rol lo conserva siempre.',
   who: 'Quiénes lo tienen',
   whoLead: 'Dale este rol a las personas que lo necesiten, o sacáselo.',
   giveTo: 'Darle este rol a…',

@@ -57,6 +57,8 @@ export type RoleRow = {
   name: string;
   description: string | null;
   system: boolean;
+  // El Superadministrador: sus permisos propios no se le destildan ni se ofrecen en otro (02 · R7.15, R7.16).
+  superadmin: boolean;
   version: number;
   permissions: PermissionId[];
 };

@@ -12,6 +12,8 @@ export type Draft = Fields & {
   id: string | null;
   version: number;
   system: boolean;
+  // El Superadministrador: sus permisos propios quedan fijos (02 · R7.15).
+  superadmin: boolean;
   original: Fields & { holders: string[] };
   give: string[];
   take: string[];
@@ -29,6 +31,7 @@ export const emptyDraft = (name = ''): Draft => {
     id: null,
     version: 0,
     system: false,
+    superadmin: false,
     original: fresh({ name: '', description: '', permissions: [] }),
     give: [],
     take: [],
@@ -46,6 +49,7 @@ export const fromRole = (role: RoleRow, holders: string[]): Draft => {
     id: role.id,
     version: role.version,
     system: role.system,
+    superadmin: role.superadmin,
     original: fresh(fields, holders),
     give: [],
     take: [],
@@ -66,9 +70,13 @@ export const tiedBy = (draft: Draft, id: PermissionId): PermissionId[] =>
     (catalog.permissionOf(other).includes as readonly string[]).includes(id),
   );
 
+// Los propios del Superadministrador no se tocan: en su rol quedan tildados (R7.15) y en otro no se
+// ofrecen (R7.16).
+export const isOwnOfSuperadmin = (id: PermissionId) => catalog.permissionOf(id).superadmin === true;
+
 export function toggle(draft: Draft, id: PermissionId): Draft {
   const on = draft.permissions.includes(id);
-  if (on && tiedBy(draft, id).length > 0) return draft;
+  if (isOwnOfSuperadmin(id) || (on && tiedBy(draft, id).length > 0)) return draft;
   const permissions = on
     ? draft.permissions.filter((one) => one !== id)
     : catalog.withIncluded([...draft.permissions, id]);

@@ -19,4 +19,7 @@ export const personRoleTexts = {
   willDo: 'Va a poder',
   save: 'Guardar los roles',
   undo: 'Deshacer',
+  // Un rol cerrado (02 · R7.14), en su «?».
+  lockedLabel: 'Por qué no se puede cambiar',
+  lockedWhy: 'Tiene permisos propios del Superadministrador: lo da o lo saca solo quien los tiene.',
 };
