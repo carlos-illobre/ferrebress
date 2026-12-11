@@ -24,7 +24,7 @@ teclas en los textos.
 | Reglas | Escenarios (Zócalo 13) | Dónde |
 |---|---|---|
 | R1.1 a R1.5; 00 · R12.2; 02 · R9.5 | E01 a E04, E47 a E49 | § 7.1 (la puerta) |
-| R2 (la navegación) | E05 a E16 | § 7.2 (ya construida; se prueba en la 1.5) |
+| R2 (la navegación) | E05 a E16 | § 7.2 (ya construida, salvo Alt + .; se prueba en la 1.5) |
 | R2.8, R2.9 («Otras cosas») | E17 a E21 | § 7.2 |
 | R3, R4 (las letras y las teclas de cada pantalla) | E22 a E29 | § 7.3 |
 | R5 (cambiar los atajos) | E30 a E43 | § 2, § 3, § 7.5 |
@@ -158,8 +158,9 @@ consulta la base.
 ### 7.2. La navegación y «Otras cosas»
 
 Ya construidas en `packages/keyboard/src/navigation/` y `src/app/keyboard/navigation/`: dos focos,
-←→ por las pestañas y hasta el menú, ↑↓ por el menú y los renglones, Enter, Esc, Alt 0, Alt + . con las
-letras sin Alt adentro, la ficha con dorso (R2, E05 a E21). Lo que cambia con la 1.5:
+←→ por las pestañas y hasta el menú, ↑↓ por el menú y los renglones, Enter, Esc, Alt 0 y la ficha con
+dorso (R2, E05 a E16). Falta construir Alt + . y las letras sin Alt dentro de «Otras cosas» (R2.8, R2.9,
+E17 a E21): hoy `app.dots` solo está en `app-keys.ts`. Lo que cambia con la 1.5:
 
 - **Las pestañas y el menú salen del registro del marco** (frame.md § 7.1), no de la lista de hoy: la
   capa recibe `toMenu` y las pestañas visibles del modelo del marco.

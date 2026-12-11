@@ -61,7 +61,7 @@ catálogo de permisos, los registros, el armado, el kit de piezas y las piezas c
 | E1a.34 | El contraste del kit en las cuatro paletas | 5 | E1a.09, E1a.25, E1a.26 | En curso | medio |
 | E1a.35 | El armado de la aplicación y `?view=v15` | 5 | E1a.11, E1a.21, E1a.25, E1a.26 | En curso | medio |
 | E1a.36 | Las reglas y el modelo de Configuración → Atajos | 5 | E1a.27 | En curso | medio |
-| E1a.37 | Las flechas y «Otras cosas» en la 1.5 | 5 | E1a.08, E1a.17, E1a.25 | Libre | medio |
+| E1a.37 | Las flechas y «Otras cosas» en la 1.5 | 6 | E1a.08, E1a.17, E1a.25 | Libre | medio |
 | E1a.38 | Las teclas en los textos | 5 | E1a.27 | En curso | medio |
 | E1a.39 | Usuarios y Roles en la 1.5 | 6 | E1a.22, E1a.25, E1a.29, E1a.30 | Libre | medio |
 | E1a.40 | Configuración → Atajos de teclado en la 1.5 | 6 | E1a.08, E1a.09, E1a.16, E1a.36 | Libre | medio |
@@ -1079,7 +1079,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 
 - **Diseño:** `keyboard-shortcuts.md`, tarea 6.
 - **Depende de:** E1a.27.
-- **Ola:** 5 (va a la vez que E1a.30 a E1a.35, E1a.37 y E1a.38).
+- **Ola:** 5 (va a la vez que E1a.30 a E1a.35 y E1a.38).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
 - **Leer:**
@@ -1095,30 +1095,11 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   5 ms por tecla; `pnpm check`.
 - **Ojo:** de otra pantalla no choca. Sin «Guardar»: se aplica en el momento.
 
-### E1a.37 · Las flechas y «Otras cosas» en la 1.5
-
-- **Diseño:** `keyboard-shortcuts.md`, tarea 8.
-- **Depende de:** E1a.08 y E1a.25; E1a.17 (`src/app/keyboard/navigation/` vive dentro de `src/app/keyboard/`).
-- **Ola:** 5 (va a la vez que E1a.30 a E1a.36 y E1a.38).
-- **Código común:** toma `src/app/keyboard/navigation/`.
-- **Esfuerzo:** medio.
-- **Leer:**
-  1. Zócalo 13 · R2.
-  2. `keyboard-shortcuts.md` § 7.2.
-  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
-  4. Reutiliza: `packages/keyboard/src/navigation/` y `src/app/keyboard/navigation/`, ya construidas;
-     `ui/dots/`.
-- **Entrega:** en la 1.5, las flechas recorren las pestañas y el menú del registro del marco, y Alt + .
-  abre el «…» del renglón, la ficha o la pantalla.
-- **Terminado cuando:** Zócalo 13 · E05 a E21 con los conductores de la 1.5; `pnpm check`.
-- **Ojo:** la capa lee el modelo del marco, no la vista. `src/app/main.ts` es de E1a.35 en esta ola: lo
-  que la capa necesita del marco llega por su `index.ts`, no por `main.ts`.
-
 ### E1a.38 · Las teclas en los textos
 
 - **Diseño:** `keyboard-shortcuts.md`, tarea 9.
 - **Depende de:** E1a.27.
-- **Ola:** 5 (va a la vez que E1a.30 a E1a.37).
+- **Ola:** 5 (va a la vez que E1a.30 a E1a.36).
 - **Código común:** toma `src/app/platform/view/keys-in-text.ts` (nuevo).
 - **Esfuerzo:** medio.
 - **Leer:**
@@ -1134,11 +1115,35 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 
 ## Ola 6
 
+### E1a.37 · Las flechas y «Otras cosas» en la 1.5
+
+- **Diseño:** `keyboard-shortcuts.md`, tarea 8.
+- **Depende de:** E1a.08 y E1a.25; E1a.17 (`src/app/keyboard/navigation/` vive dentro de `src/app/keyboard/`).
+- **Ola:** 6 (va a la vez que E1a.39 a E1a.41). Pasó de la 5 a la 6 porque necesita el marco de la 1.5, que la ola 5 terminó de armar.
+- **Código común:** toma `src/app/keyboard/navigation/`, `packages/keyboard/src/navigation/` (Alt + . y las
+  letras dentro de «Otras cosas», que todavía no existen), las marcas que recorren las flechas en
+  `src/app/views/v15/frame/Side/`, `TabStrip/` y `Header/`, `src/app/views/v15/ui/dots/` (las opciones como
+  capa: marcas, Esc y letras) y, de `src/app/modules/frame/`, `kit/actions.ts` (`groupActions` decide la
+  letra de cada opción, R2.9) y lo que haga falta para leer el menú visible de la persona fuera de
+  `useFrame`.
+- **Esfuerzo:** medio.
+- **Leer:**
+  1. Zócalo 13 · R2.
+  2. `keyboard-shortcuts.md` § 7.2.
+  3. `docs/project/glossary.md`, «Lo que viene de Zócalo» (cómo se nombra cada palabra).
+  4. Reutiliza: `packages/keyboard/src/navigation/` y `src/app/keyboard/navigation/`, ya construidas;
+     `ui/dots/`.
+- **Entrega:** en la 1.5, las flechas recorren las pestañas y el menú del registro del marco, y Alt + .
+  abre el «…» del renglón, la ficha o la pantalla.
+- **Terminado cuando:** Zócalo 13 · E05 a E21 con los conductores de la 1.5; `pnpm check`.
+- **Ojo:** la capa lee el modelo del marco, no la vista. `src/app/main.ts` es de E1a.35 en esta ola: lo
+  que la capa necesita del marco llega por su `index.ts`, no por `main.ts`.
+
 ### E1a.39 · Usuarios y Roles en la 1.5
 
 - **Diseño:** `users.md`, tarea 16; de la tarea 17, la opción de Más de Usuarios (`moreOption`).
 - **Depende de:** E1a.22, E1a.25, E1a.29 y E1a.30.
-- **Ola:** 6 (va a la vez que E1a.40 y E1a.41).
+- **Ola:** 6 (va a la vez que E1a.37, E1a.40 y E1a.41).
 - **Código común:** toma `src/app/modules/audit-log/` (la cinta y los filtros de fecha), sus vistas
   (`src/app/views/v15/audit-log/` y `views/basic/audit-log/`) y sus conductores de pruebas.
 - **Esfuerzo:** medio.
@@ -1175,7 +1180,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 
 - **Diseño:** `keyboard-shortcuts.md`, tarea 7.
 - **Depende de:** E1a.08, E1a.09, E1a.16 y E1a.36.
-- **Ola:** 6 (va a la vez que E1a.39 y E1a.41).
+- **Ola:** 6 (va a la vez que E1a.37, E1a.39 y E1a.41).
 - **Código común:** ninguno.
 - **Esfuerzo:** medio.
 - **Leer:**
@@ -1197,7 +1202,7 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 
 - **Diseño:** `assembly.md`, tarea 4.
 - **Depende de:** E1a.31 y E1a.35.
-- **Ola:** 6 (va a la vez que E1a.39 y E1a.40).
+- **Ola:** 6 (va a la vez que E1a.37, E1a.39 y E1a.40).
 - **Código común:** toma `src/shared/contracts/` (`can.ts`, `roles.ts`, `sign-in.ts` y
   `administration.ts` importan el armado), `src/shared/audit-log/platform.ts`, `src/shared/assembly/`, el
   `main.ts` de cada lado (`src/app/main.ts`, `src/server/main.ts`) y la configuración de `pnpm imports`.
