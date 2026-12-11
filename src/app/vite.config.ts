@@ -93,6 +93,10 @@ export default defineConfig({
         ...(process.env.KIT_PAGE && { kit: 'kit.html' }),
       },
       output: {
+        // En el orden de los import aunque el código quede en pedazos compartidos: `main.ts` da primero
+        // lo que lo genérico recibe del armado (assembly.md § 6), y un pedazo que lo lee al cargarse
+        // (`settingList`) no puede correr antes.
+        strictExecutionOrder: true,
         entryFileNames: (chunk) => (chunk.name === 'sw' ? 'sw.js' : 'assets/[name]-[hash].js'),
         // El código del manual vive en /manual/, que el service worker no guarda (diseño del
         // manual, § 4).

@@ -8,6 +8,7 @@ import './assembly/provide.ts';
 import { h, render } from 'preact';
 import { assembleApp } from './assembly/index.ts';
 import { chooseView, viewFor } from './assembly/view.ts';
+import { keyboardLayers } from './layers.ts';
 import { watchAnomalies } from './modules/anomalies/index.ts';
 import { watchPreferences } from './modules/device-settings/index.ts';
 import { watchUploads } from './modules/price-lists/index.ts';
@@ -31,9 +32,8 @@ watchUploads();
 watchScanner();
 // El pedido de foto de la computadora al celular, espejado; otra persona lo cierra (03 · R10).
 watchPhotoRequest(person, (who) => who?.userId);
-// Las capas enchufables (ADR-020) se encuentran solas: cada carpeta con un index.ts que exporta start.
-const layers = import.meta.glob<{ start: () => unknown }>('./keyboard/*/index.ts', { eager: true });
-for (const layer of Object.values(layers)) layer.start();
+// Las capas enchufables (ADR-020), que se encuentran solas.
+for (const layer of keyboardLayers) layer.start();
 
 // La vista: `?view=v15` la elige en el ambiente de pruebas (assembly/view.ts). Entrar o salir puede
 // cambiar la que va: se recarga para montar la otra sin mezclar sus hojas.
