@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { catalog as permissionCatalog } from '@ferrebress/shared/assembly/permissions';
 import { catalog, type Entry, type Piece } from '@ferrebress/shared/audit-log/index';
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
+import { supplierFields } from '@ferrebress/shared/contracts/price-lists';
 import { describe, expect, it } from 'vitest';
 
 const sources = (dir: string): string[] =>
@@ -80,6 +81,12 @@ const personalInData = (entries: Record<string, Entry>) =>
       : [],
   );
 
+// Los datos personales de un proveedor que hoy son campos suyos (08 · R9.1): la nota y el contacto de
+// su vendedor. El nombre es el del negocio, no de una persona.
+const supplierPersonal = supplierFields.filter(
+  (field) => field !== 'name' && outsiderData.includes(field),
+);
+
 describe('el catálogo y lo que anota el servidor', () => {
   it('cada tipo que se anota está en el catálogo', () => {
     const recorded = new Set<string>();
@@ -118,6 +125,22 @@ describe('el catálogo y lo que anota el servidor', () => {
         .map((path) => `${type} ${path}`),
     );
     expect(missing).toEqual([]);
+  });
+
+  it('08 · R9.1, 13 · R12.3: ningún tipo de proveedores guarda un dato personal con su valor, ni en `data` ni en `changes`', () => {
+    expect(supplierPersonal).toEqual(['seller', 'phone', 'email', 'note']);
+    const suppliers = Object.entries(catalog).filter(([type]) => type.startsWith('suppliers.'));
+    expect(
+      suppliers.flatMap(([type, entry]) =>
+        dataFields(entry)
+          .filter((field) => outsiderData.includes(field))
+          .map((field) => `${type} data.${field}`),
+      ),
+    ).toEqual([]);
+    // Lo que cambió va en `changes`: de lo personal, `privateFields` deja solo que cambió.
+    expect(catalog['suppliers.changed']?.privateFields).toEqual(
+      expect.arrayContaining(supplierPersonal),
+    );
   });
 
   it('05 · R2.5, 13 · R12.3: ningún tipo de Clientes ni de Compras guarda en `data` un dato personal', () => {

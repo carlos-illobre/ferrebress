@@ -147,9 +147,9 @@ const exists = (c: Context, other: { id: string; inactive: boolean }) =>
     409,
   );
 
-// Un dato (R1.7): solo si sigue siendo el que se vio; si no, 409 con el de ahora. Del vendedor, el
-// teléfono y el correo, Quién hizo qué guarda solo qué cambió (R9.1, E11): los saca la auditoría al
-// anotar, por los `privateFields` de `suppliers.changed`.
+// Un dato (R1.7): solo si sigue siendo el que se vio; si no, 409 con el de ahora. De los datos
+// personales (el contacto del vendedor y la nota), Quién hizo qué guarda solo qué cambió (R9.1, E11): los
+// saca la auditoría al anotar, por los `privateFields` de `suppliers.changed`.
 async function change(
   ctx: PriceListsContext,
   c: Context,

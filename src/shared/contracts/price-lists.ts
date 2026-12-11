@@ -9,8 +9,9 @@ import type { ListReason, ListStatus } from './price-lists-reader.ts';
 export const supplierLimits = { name: 80, seller: 80, phone: 40, email: 120, note: 500 } as const;
 export const supplierFields = ['name', 'seller', 'phone', 'email', 'note'] as const;
 export type SupplierField = (typeof supplierFields)[number];
-// Los datos de contacto del vendedor: en Quién hizo qué, solo que cambiaron (R9.1, E11).
-export const privateSupplierFields: readonly SupplierField[] = ['seller', 'phone', 'email'];
+// Los datos personales de un proveedor (R9.1; la lista de 13 · R12.3): el contacto de su vendedor y su
+// nota. En Quién hizo qué, solo que cambiaron (E11).
+export const privateSupplierFields: readonly SupplierField[] = ['seller', 'phone', 'email', 'note'];
 
 // Un texto sin espacios de más; vacío, no hay dato.
 const trimmed = (max: number) => z.string().check(z.trim(), z.maxLength(max));

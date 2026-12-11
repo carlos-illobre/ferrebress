@@ -167,12 +167,16 @@ describe('los proveedores', () => {
     expect(kit.audited('suppliers.created').at(-1)?.data).toEqual({ filled: ['phone'] });
   });
 
-  it('price-lists-R9.1: el nombre y la nota van con lo anterior y lo nuevo', async () => {
+  it('price-lists-R9.1: el nombre va con lo anterior y lo nuevo; la nota, que es un dato personal, solo que cambió', async () => {
     const id = await kit.supplier('Maderera Uno');
-    await change(id, { field: 'note', before: null, value: 'Entrega los jueves' });
+    await change(id, { field: 'name', before: 'Maderera Uno', value: 'Maderera Una' });
     expect(kit.audited('suppliers.changed').at(-1)?.changes).toEqual({
-      note: { before: null, after: 'Entrega los jueves' },
+      name: { before: 'Maderera Uno', after: 'Maderera Una' },
     });
+    await change(id, { field: 'note', before: null, value: 'Entrega los jueves' });
+    const event = kit.audited('suppliers.changed').at(-1);
+    expect(event?.changes).toEqual({ note: { changed: true } });
+    expect(JSON.stringify(event)).not.toContain('jueves');
     const cleared = await change(id, { field: 'note', before: 'Entrega los jueves', value: '  ' });
     expect(cleared.body.note).toBeUndefined();
   });

@@ -34,14 +34,14 @@ export const priceListsTypes = {
     shows: [],
     says: (e) => [text('Dio de alta al proveedor '), supplier(e)],
   },
-  // Del vendedor, el teléfono y el correo, solo qué cambió (R9.1, E11).
+  // De los datos personales (el contacto del vendedor y la nota), solo qué cambió (R9.1, E11).
   'suppliers.changed': {
     group: 'catalog',
     tone: 'plain',
     icon: 'notebook-pen',
     name: 'Cambió un dato de un proveedor',
     shows: ['field'],
-    // Del vendedor, el teléfono y el correo queda solo que cambiaron (R9.1, E11).
+    // De los datos personales queda solo que cambiaron (R9.1, E11).
     privateFields: privateSupplierFields,
     says: (e) => [text(`Cambió ${fieldOf(e.data.field)} de `), supplier(e)],
   },
