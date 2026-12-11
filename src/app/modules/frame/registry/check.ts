@@ -5,7 +5,8 @@
 import { isMoreOption } from './more-order.ts';
 import type { Menu, MenuTab, TabNeed } from './types.ts';
 
-const permissionsIn = (need: TabNeed): readonly string[] =>
+// Los permisos que nombra un `need`; lo usa también el control de los lugares (slots/registry.ts).
+export const permissionsIn = (need: TabNeed): readonly string[] =>
   need === 'session'
     ? []
     : typeof need === 'string'

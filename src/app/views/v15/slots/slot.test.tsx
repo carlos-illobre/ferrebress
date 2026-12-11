@@ -66,8 +66,8 @@ describe('el lugar con nombre en la vista 1.5 (frame.md § 7.12)', () => {
 
   it('el arranque falla si un módulo pone algo en un lugar que nadie ofrece', () => {
     registerSlot({ slot: 'catalog.product-sheet', need: 'session', card: () => null });
-    expect(checkOfferedSlots).not.toThrow();
+    expect(() => checkOfferedSlots(new Set())).not.toThrow();
     registerSlot({ slot: 'catalog.sheet', need: 'session', card: () => null });
-    expect(checkOfferedSlots).toThrow('«catalog.sheet»');
+    expect(() => checkOfferedSlots(new Set())).toThrow('«catalog.sheet»');
   });
 });

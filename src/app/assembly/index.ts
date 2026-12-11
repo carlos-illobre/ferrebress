@@ -18,11 +18,11 @@ import { parts } from './menu.ts';
 import { more } from './more.ts';
 
 // `checkSlots`: el control de los lugares de la vista montada, después de que sus módulos registraron
-// lo suyo (frame.md § 7.12); la vista de hoy no tiene lugares.
+// lo suyo (frame.md § 7.12), con el catálogo para los `need`; la vista de hoy no tiene lugares.
 export type Assembly = {
   parts: readonly MenuPart[];
   more: readonly MoreOption[];
-  checkSlots?: () => void;
+  checkSlots?: (catalog: ReadonlySet<string>) => void;
   check?: boolean;
 };
 
@@ -30,8 +30,9 @@ export function assemble({ parts, more, checkSlots, check = import.meta.env.DEV 
   provideMenu(parts, more);
   if (!check) return;
   checkRegistries({ catalog, fixedRoles, headerFields });
-  checkMenu(registeredMenu(), new Set(catalog.permissions.map((one) => one.id)));
-  checkSlots?.();
+  const permissions = new Set<string>(catalog.permissions.map((one) => one.id));
+  checkMenu(registeredMenu(), permissions);
+  checkSlots?.(permissions);
 }
 
 // No baja ninguna pantalla: el menú guarda sus `import()` (assembly.md § 7).

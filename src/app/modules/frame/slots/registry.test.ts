@@ -42,11 +42,27 @@ describe('el registro de los lugares con nombre (frame.md § 7.12)', () => {
 
   it('el arranque falla con un lugar que nadie ofrece, y nombra cada uno', () => {
     registerSlot({ slot: 'catalog.product-sheet', need: 'session', card });
-    expect(() => checkSlots(['catalog.product-sheet'])).not.toThrow();
+    expect(() => checkSlots(['catalog.product-sheet'], new Set())).not.toThrow();
     registerSlot({ slot: 'catalog.product-shet', need: 'session', card });
     registerSlot({ slot: 'nowhere', need: 'session', card });
-    expect(() => checkSlots(['catalog.product-sheet'])).toThrow(
+    expect(() => checkSlots(['catalog.product-sheet'], new Set())).toThrow(
       'Nadie ofrece los lugares «catalog.product-shet», «nowhere»',
+    );
+  });
+
+  it('assembly.md § 4: el arranque falla con un `need` que nombra un permiso que no está en el catálogo, y dice el lugar', () => {
+    const offered = ['administration.screens', 'administration.panels'];
+    const catalog = new Set(['anomalies.review', 'users.view']);
+    registerSlot({ slot: 'administration.screens', need: 'anomalies.review', card });
+    registerSlot({ slot: 'administration.panels', need: { any: ['users.view'] }, card });
+    expect(() => checkSlots(offered, catalog)).not.toThrow();
+    registerSlot({
+      slot: 'administration.panels',
+      need: { all: ['users.view', 'users.fly'] },
+      card,
+    });
+    expect(() => checkSlots(offered, catalog)).toThrow(
+      'Permisos que no están en el catálogo: «administration.panels» pide «users.fly»',
     );
   });
 

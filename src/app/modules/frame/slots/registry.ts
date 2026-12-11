@@ -2,9 +2,11 @@
 // que una pantalla importe la otra. Quien pone algo lo registra con su `need`; quien ofrece el lugar pide
 // lo de ese lugar que la persona puede ver, en el orden del registro. El lugar no pasa datos: solo el
 // identificador de lo que se ve, y cada tarjeta trae lo suyo con su ruta y su permiso. Genérico: no
-// conoce ningún lugar; la lista de los que existen la da la vista al arrancar (`checkSlots`).
+// conoce ningún lugar; la lista de los que existen la da la vista al arrancar y el catálogo de permisos,
+// el armado (`checkSlots`).
 import type { ComponentType } from 'preact';
 import type { Words } from '../../../platform/view/words.ts';
+import { permissionsIn } from '../registry/check.ts';
 import type { TabNeed } from '../registry/types.ts';
 import { meets, type Person } from '../registry/visible.ts';
 
@@ -55,14 +57,22 @@ export function registerSlot<Entry extends SlotEntry>(entry: Entry): void {
 export const slotEntries = <Entry extends SlotEntry = CardEntry>(slot: string, person: Person) =>
   registered.filter((entry) => entry.slot === slot && meets(person, entry.need)) as Entry[];
 
-// El arranque falla si un módulo puso algo en un lugar que nadie ofrece (un nombre mal escrito).
-export function checkSlots(offered: readonly string[]): void {
+// El arranque falla si un módulo puso algo en un lugar que nadie ofrece (un nombre mal escrito) o con un
+// `need` que nombra un permiso que no está en el catálogo (assembly.md § 4).
+export function checkSlots(offered: readonly string[], catalog: ReadonlySet<string>): void {
   const known = new Set(offered);
   const unknown = [...new Set(registered.map((entry) => entry.slot))].filter(
     (slot) => !known.has(slot),
   );
   if (unknown.length > 0)
     throw new Error(`Nadie ofrece los lugares ${unknown.map((slot) => `«${slot}»`).join(', ')}`);
+  const missing = registered.flatMap((entry) =>
+    permissionsIn(entry.need)
+      .filter((id) => !catalog.has(id))
+      .map((id) => `«${entry.slot}» pide «${id}»`),
+  );
+  if (missing.length > 0)
+    throw new Error(`Permisos que no están en el catálogo: ${missing.join(', ')}`);
 }
 
 // Para las pruebas: olvida lo registrado.

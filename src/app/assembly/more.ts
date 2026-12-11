@@ -32,7 +32,9 @@ const administration: MenuTab = {
   count: { field: 'a' },
   offline: 'needs-internet',
   lazy: () =>
-    import('../views/v15/administration/Administration.tsx').then((loaded) => loaded.Administration),
+    import('../views/v15/administration/Administration.tsx').then(
+      (loaded) => loaded.Administration,
+    ),
 };
 
 const auditLog: MenuTab = {

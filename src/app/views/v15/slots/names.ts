@@ -1,6 +1,7 @@
 // Los lugares con nombre que ofrece la aplicación (arquitectura, «Los lugares con nombre»): uno por
 // renglón de esa tabla, y una prueba controla que sean los mismos. Al arrancar, `checkOfferedSlots`
-// hace fallar el arranque si un módulo pone algo en un lugar que no está acá.
+// hace fallar el arranque si un módulo pone algo en un lugar que no está acá o con un permiso que no está
+// en el catálogo que le pasa el armado.
 import { checkSlots } from '../../../modules/frame/model.ts';
 
 export const slotNames = [
@@ -19,4 +20,4 @@ export const slotNames = [
 
 export type SlotName = (typeof slotNames)[number];
 
-export const checkOfferedSlots = () => checkSlots(slotNames);
+export const checkOfferedSlots = (catalog: ReadonlySet<string>) => checkSlots(slotNames, catalog);
