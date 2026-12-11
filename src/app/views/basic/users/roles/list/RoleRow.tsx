@@ -35,7 +35,7 @@ export function RoleRow({
 }: {
   row: RoleRowLines;
   arriving: boolean;
-  // El primero de la lista: Enter en el buscador lo abre (00 · R2.6).
+  // El primero de la lista: Enter en el buscador lo abre (21 · R2.5).
   first: boolean;
   open: () => void;
 }) {

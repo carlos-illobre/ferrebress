@@ -1,6 +1,6 @@
 // El detalle del vínculo (R4.2): flota al lado del lateral en la computadora y es una hoja en el
 // celular. La ruta, la frase del estado (o «No se pudo», que la reemplaza), la tira del día, los
-// datos y los botones. Es una capa del teclado: Alt C o Esc lo cierran (00 · R2.7, R2.10).
+// datos y los botones. Es una capa del teclado: Alt C o Esc lo cierran (21 · R2.6, R3.3).
 
 import type { PairingView } from '@ferrebress/shared/contracts/pairing';
 import { detailTexts, type LinkView, onPhone } from '../../../../modules/device-link/model.ts';

@@ -296,7 +296,7 @@
         { id: "audit-log", name: "Quién hizo qué", perm: "viewAudit" }] },
       { id: "device-settings", name: "Configuración", icon: "settings" },
       { id: "administration", name: "Administración", icon: "sliders-horizontal" },
-      { id: "extension-store", name: "Extensiones", icon: "puzzle" },   // 00 · R12.3; 18 · R1.2: la ven todos; el número, los pedidos sin contestar (R12.2)
+      { id: "extension-store", name: "Extensiones", icon: "puzzle" },   // 18: fuera de esta etapa (00 · R1.1); el número, los pedidos sin contestar (R12.2)
       { id: "manual", name: "Manual", icon: "book-open" }] }
   ];
   /* Los números del menú (00 · R1.9): los mismos que la computadora */

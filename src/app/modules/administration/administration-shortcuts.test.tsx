@@ -1,4 +1,4 @@
-// Administración con los atajos (06 · R1.8, 00 · R2.8): la tecla de cada ajuste, «Reintentar» y la
+// Administración con los atajos (06 · R1.8; 21 · R3.1): la tecla de cada ajuste, «Reintentar» y la
 // confirmación del redondeo, con las teclas del mapa (los keys.ts de cada módulo).
 import { fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';

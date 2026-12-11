@@ -50,7 +50,7 @@ export const alt = (key: string) => {
 export const press = (key: string) => {
   window.dispatchEvent(new KeyboardEvent('keydown', { key }));
 };
-// Alt 0, que lleva la marca al menú, y la letra sola de una opción (00 · R2.13).
+// Alt 0, que lleva la marca al menú, y la letra sola de una opción (21 · R2.7).
 export const toMenu = () => {
   window.dispatchEvent(new KeyboardEvent('keydown', { key: '0', code: 'Digit0', altKey: true }));
 };

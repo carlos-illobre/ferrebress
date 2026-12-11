@@ -1,5 +1,5 @@
 // La hoja que sube desde abajo, sobre un fondo oscurecido: una capa nueva para el teclado
-// (00 · R2.10), así que mientras está abierta solo vale lo de adentro. Tocar afuera la cierra, igual
+// (21 · R3.3), así que mientras está abierta solo vale lo de adentro. Tocar afuera la cierra, igual
 // que deslizarla hacia abajo o el botón que lleva closes. Trabada (`locked`, mientras espera algo que
 // no se puede cortar, como la pregunta del navegador al instalar), no se cierra de esas formas.
 import type { ComponentChildren } from 'preact';

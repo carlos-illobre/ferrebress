@@ -15,7 +15,7 @@ export type ButtonProps = {
   size?: 'small' | 'large';
   icon?: IconName;
   // Su letra sola en una región con letras propias, como el menú y lo que se abre desde él
-  // (00 · R2.13). Los botones de las pantallas no dicen su tecla: está en el mapa de teclas.
+  // (21 · R2.7). Los botones de las pantallas no dicen su tecla: está en el mapa de teclas.
   shortcut?: string;
   // La tecla de su atajo, del mapa (platform/view/shortcut-hints.ts): solo se muestra.
   keyHint?: string | undefined;
@@ -23,7 +23,7 @@ export type ButtonProps = {
   closes?: boolean;
   // El principal de un diálogo: el cursor arranca ahí en la computadora y Enter lo toca.
   primary?: boolean;
-  // Lo que hace Enter con el cursor en una caja de la pantalla y nada marcado (00 · R2.6).
+  // Lo que hace Enter con el cursor en una caja de la pantalla y nada marcado (21 · R2.5).
   enterDoes?: boolean;
   disabled?: boolean;
 };

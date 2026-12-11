@@ -1,4 +1,4 @@
-// Los atajos de lo que abre el indicador del vínculo (03 · R4.2, 00 · R2.8): las acciones del detalle
+// Los atajos de lo que abre el indicador del vínculo (03 · R4.2; 21 · R3.1): las acciones del detalle
 // según su estado, cerrar, volver desde el código y la confirmación de desvincular. Las teclas de
 // arranque están en keys.ts.
 import { defineShortcuts } from '@ferrebress/keyboard';

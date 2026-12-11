@@ -71,7 +71,7 @@
   }
 
   /* La tecla de un atajo: se ve solo con Alt, y solo en la capa de arriba, que es la que lleva
-     .show-keys (00 · R2.9 y R2.10). */
+     .show-keys (21 · R3.2 y R3.3). */
   kbd {
     display: none;
     align-items: center;
@@ -89,7 +89,7 @@
   .show-keys kbd {
     display: inline-flex;
   }
-  /* El menú y las listas con números tienen sus teclas sin Alt (00 · R2.13): se ven mientras la
+  /* El menú y las listas con números tienen sus teclas sin Alt (21 · R2.7): se ven mientras la
      marca o el cursor están adentro, y con Alt no, porque con Alt las letras son de la pantalla. */
   .show-keys [data-letters]:not(:has(.marked, input:focus)) kbd {
     display: none;

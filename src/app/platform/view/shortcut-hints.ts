@@ -1,4 +1,4 @@
-// Qué tecla tiene cada atajo de una pantalla, para que la vista lo muestre con Alt (00 · R2.9). Lo
+// Qué tecla tiene cada atajo de una pantalla, para que la vista lo muestre con Alt (21 · R3.2). Lo
 // llena la capa de los atajos al prenderse (keyboard/shortcuts/); sin la capa, no hay ninguno y la
 // vista no muestra teclas (ADR-019).
 import { createStore, useStore } from '../store.ts';

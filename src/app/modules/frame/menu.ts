@@ -11,7 +11,7 @@ export type Option = {
   id: string;
   name: string;
   icon: IconName;
-  // Alt más esta tecla la abre en la computadora (00 · R2.8).
+  // Alt más esta tecla la abre en la computadora (21 · R3.1).
   shortcut: string;
   path?: string;
   // En Más del celular: qué es, y el color del ícono (ámbar lo que avisa, neutro lo propio).

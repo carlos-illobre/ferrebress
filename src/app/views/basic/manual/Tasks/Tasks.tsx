@@ -2,7 +2,7 @@
 // la lista (R6.4): cada capítulo escrito con sus tareas del dispositivo elegido y «Todos los pasos»;
 // los que llevan a otro, con la tarea a la que llevan; y, en el ambiente de pruebas, los que faltan,
 // con «Pronto». Con algo escrito, lo encontrado (R6.6). Las flechas recorren los renglones y Enter
-// abre el marcado (00 · R2.4, R2.6).
+// abre el marcado (21 · R2.5).
 import type { ChapterEntry } from '@ferrebress/shared/contracts/manual';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';

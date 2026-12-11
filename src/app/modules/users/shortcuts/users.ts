@@ -1,4 +1,4 @@
-// Los atajos de la lista de personas (02 · R2, 00 · R2.8): autorizar a alguien, «Se perdió un
+// Los atajos de la lista de personas (02 · R2; 21 · R3.1): autorizar a alguien, «Se perdió un
 // celular» y, en la tarjeta de la persona elegida, darla de alta, borrar el alta o darla de baja, y
 // cerrar todas sus sesiones. Las teclas de arranque están en keys.ts.
 import { defineShortcuts } from '@ferrebress/keyboard';

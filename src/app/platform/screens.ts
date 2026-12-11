@@ -1,4 +1,4 @@
-// Las pantallas abiertas y cuál está arriba (00 · R2.10, ADR-019 y ADR-020): cada modelo se anuncia
+// Las pantallas abiertas y cuál está arriba (21 · R3.3, ADR-019 y ADR-020): cada modelo se anuncia
 // con un nombre mientras su pantalla está abierta, y lo que se abre encima se anuncia después. Lo
 // leen las capas que trabajan sobre los modelos (los atajos del teclado), sin que el modelo sepa
 // de ellas. Sin ninguna capa, el registro existe igual y no molesta.

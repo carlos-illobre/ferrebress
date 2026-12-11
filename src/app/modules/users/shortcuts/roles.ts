@@ -1,4 +1,4 @@
-// Los atajos de la lista de roles (02 · R7.12, 00 · R2.8): un rol nuevo. La tecla de arranque está en
+// Los atajos de la lista de roles (02 · R7.12; 21 · R3.1): un rol nuevo. La tecla de arranque está en
 // keys.ts.
 import { defineShortcuts } from '@ferrebress/keyboard';
 import { rolesTexts } from '../roles/texts.ts';

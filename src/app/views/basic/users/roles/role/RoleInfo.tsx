@@ -16,7 +16,7 @@ export function RoleInfo({ role }: { role: RoleScreenModel }) {
         <span>{t.name}</span>
         <input
           // En la computadora el cursor arranca acá y Enter guarda: lo hace la navegación del
-          // teclado (00 · R2.2, R2.6).
+          // teclado (00 · R2.2; 21 · R2.5).
           data-autofocus=""
           value={draft.name}
           maxLength={info.limits.name}

@@ -41,7 +41,7 @@ function Existing({ role }: Props) {
 
 // «Guardar rol» («Crear el rol» en uno nuevo): apagado sin cambios o sin conexión.
 // `short`: en el celular, «Guardar» o «Crear», para que entre junto a «Borrar» y «Duplicar».
-// En la computadora, Enter en el nombre del rol lo toca (`enterDoes`, 00 · R2.6).
+// En la computadora, Enter en el nombre del rol lo toca (`enterDoes`, 21 · R2.5).
 function SaveButton({
   role,
   keyHint,

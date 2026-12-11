@@ -1,4 +1,4 @@
-// Las teclas de Usuarios en la computadora (00 · R2.8; diseño de 02, § 8).
+// Las teclas de Usuarios en la computadora (21 · R3.1; diseño de 02, § 8).
 import { act, fireEvent, screen, waitFor } from '@testing-library/preact';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { startKeyboard } from '../../testing/keyboard/start.ts';
@@ -22,7 +22,7 @@ const lost = (phones: object[]) => ({
   },
 });
 
-describe('las teclas de Usuarios en la computadora (00 · R2.8)', () => {
+describe('las teclas de Usuarios en la computadora (21 · R3.1)', () => {
   it('Alt Z autoriza, Alt I «Se perdió un celular» y / busca', async () => {
     const stop = startKeyboard();
     openUsers({ '/api/lost-phones': lost([]) });
@@ -48,7 +48,7 @@ describe('las teclas de Usuarios en la computadora (00 · R2.8)', () => {
 const altKey = (letter: string) =>
   fireEvent.keyDown(window, { key: letter, code: `Key${letter}`, altKey: true });
 
-describe('las teclas de la tarjeta de una persona (00 · R2.8)', () => {
+describe('las teclas de la tarjeta de una persona (21 · R3.1)', () => {
   let stop: () => void;
   beforeEach(() => {
     stop = startKeyboard();

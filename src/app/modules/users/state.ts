@@ -230,7 +230,7 @@ export function useUsers() {
     ...retrying,
     ...view,
   };
-  // La lista de personas, mientras no hay nada encima (R2; 00 · R2.10).
+  // La lista de personas, mientras no hay nada encima (R2; 21 · R3.3).
   useScreen('users', model, view.tab === 'people' && !overlay && !retrying.retry);
   return model;
 }

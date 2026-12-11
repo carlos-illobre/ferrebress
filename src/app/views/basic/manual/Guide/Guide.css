@@ -86,7 +86,7 @@
     position: relative;
     overflow: hidden;
   }
-  /* Con Alt, el número de cada paso encima de su segmento (R2.9). */
+  /* Con Alt, el número de cada paso encima de su segmento (21 · R3.2). */
   .show-keys .manual-progress-step {
     overflow: visible;
   }

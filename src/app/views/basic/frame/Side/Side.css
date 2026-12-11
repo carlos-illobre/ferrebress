@@ -210,7 +210,7 @@
       transform: translateY(-6px);
     }
   }
-  /* Con la marca en el menú, la tecla ocupa el lugar de «Pronto» (00 · R2.13). */
+  /* Con la marca en el menú, la tecla ocupa el lugar de «Pronto» (21 · R2.7). */
   [data-letters]:has(.marked) .part .coming-soon,
   .collapsed [data-letters]:has(.marked) .menu > li > .part .coming-soon-mini {
     display: none;

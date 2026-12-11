@@ -1,4 +1,4 @@
-// Usuarios según los permisos de quien mira (02 · R7.5, R7.7, R7.11; E41 a E43, E46, E54, E58): los
+// Usuarios según los permisos de quien mira (02 · R7.5, R7.7, R7.11; E41 a E43, E54, E58, E85): los
 // roles de una persona en su tarjeta, el filtro por rol, y lo que no aparece sin el permiso o sobre
 // quien tiene más.
 import type { Person } from '@ferrebress/shared/contracts/sign-in';

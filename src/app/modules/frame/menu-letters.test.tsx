@@ -1,4 +1,4 @@
-// Las letras del menú en el marco (00 · R2.13): Alt 0 lleva la marca a la parte abierta y la letra
+// Las letras del menú en el marco (21 · R2.7): Alt 0 lleva la marca a la parte abierta y la letra
 // sola elige; con Alt, las letras son de la pantalla.
 import { act, screen } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';

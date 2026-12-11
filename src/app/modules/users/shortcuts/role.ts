@@ -1,4 +1,4 @@
-// Los atajos de un rol (02 · R7.13, 00 · R2.8): volver a la lista, duplicar, borrar, guardar y
+// Los atajos de un rol (02 · R7.13; 21 · R3.1): volver a la lista, duplicar, borrar, guardar y
 // darle el rol a alguien. Las teclas de arranque están en keys.ts.
 import { defineShortcuts } from '@ferrebress/keyboard';
 import { rolesTexts } from '../roles/texts.ts';

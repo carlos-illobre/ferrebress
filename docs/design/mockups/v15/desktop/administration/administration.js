@@ -474,7 +474,7 @@
      Sin «Administración completa» quedan los del núcleo (R23.1): el redondeo, los márgenes rápidos, la zona
      horaria, los datos del negocio, el CUIT y el certificado, el monto para pedir el DNI y las categorías de
      gastos; los demás valen con su valor de arranque sin verse (R23.2). Con ella, los de cada extensión se
-     ven solo con esa extensión instalada (R23.4); la tarjeta de la IA llega con «IA» (R23.5). Lo instalado
+     ven solo con esa extensión instalada (R23.4); la tarjeta de la IA llega con «IA» (R13.20). Lo instalado
      sale del panel «Estados» («Extensiones instaladas») o de la tienda. */
   var CORE_ITEMS = ["rounding", "margins", "dni-amount"], CORE_KINDS = ["arca", "categories", "business"];
   var ITEM_EXT = { dollar: "dollar-products", "dollar-days": "dollar-products", "offline-diff": "offline", "offline-hours": "offline", "link-days": "mirror" };

@@ -23,7 +23,7 @@ function SearchBox({ query, setQuery }: { query: string; setQuery: (query: strin
       data-slash=""
       data-clear=""
       // En la computadora el cursor arranca acá (00 · R2.2), y Enter abre el primero de la lista o
-      // crea uno con lo escrito (00 · R2.6): lo hace la navegación del teclado.
+      // crea uno con lo escrito (21 · R2.5): lo hace la navegación del teclado.
       data-autofocus=""
     />
   );

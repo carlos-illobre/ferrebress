@@ -34,7 +34,7 @@ describe('el marco', () => {
     online.set(true);
   });
 
-  it('sign-in-E37, app-E01, app-E51: en pruebas, el menú con todo en «Pronto», la luz, la persona y el área en blanco', () => {
+  it('sign-in-E37, app-E01, app-E51: en pruebas, el menú con «Pronto» en lo que todavía no existe, la luz, la persona y la pantalla de la primera opción', () => {
     const { side } = open();
     const names = within(side).getAllByRole('button').map(partName).filter(Boolean);
     expect(names).toEqual(['Vender', 'Catálogo', 'Depósito', 'Negocio', 'Más']);
@@ -178,7 +178,7 @@ describe('el marco', () => {
     expect(screen.queryByRole('list', { name: 'Más' })).toBeNull();
   });
 
-  it('minimizado, las iniciales abren la tarjeta al costado, que solo deja usar sus teclas; lo pendiente se cierra con la C sola (00 · R2.13)', () => {
+  it('minimizado, las iniciales abren la tarjeta al costado, que solo deja usar sus teclas; lo pendiente se cierra con la C sola (21 · R2.7)', () => {
     media({ reduced: true });
     const stop = startKeyboard();
     open();
@@ -191,7 +191,7 @@ describe('el marco', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     act(() => press('Escape'));
     expect(isOpen(screen.getByRole('region', { name: 'Tu sesión' }))).toBe(false);
-    // La luz es del menú: con Alt Z no se abre; con Alt 0 y la Z sola, sí (00 · R2.13).
+    // La luz es del menú: con Alt Z no se abre; con Alt 0 y la Z sola, sí (21 · R2.7).
     act(() => alt('z'));
     expect(screen.queryByRole('dialog')).toBeNull();
     act(() => toMenu());

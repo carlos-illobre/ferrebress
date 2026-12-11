@@ -2,7 +2,7 @@
 // está armado el HTML y que no se busca por rol ni por texto. Las pruebas lo usan; cambiar de vista
 // es cambiar estos conductores.
 
-// La tecla que muestra un botón (00 · R2.9).
+// La tecla que muestra un botón (21 · R3.2).
 export const keyShown = (element: Element) => element.querySelector('kbd')?.textContent;
 
 // Lo que dice la tostada de abajo.
@@ -31,7 +31,7 @@ export const currentIn = (menu: Element) => menu.querySelector('[aria-current="p
 export const isMarked = (element: Element) => element.classList.contains('marked');
 export const markedIn = (region: Element) => region.querySelector<HTMLElement>('.marked');
 
-// Si una capa muestra las teclas, mientras Alt está apretado (00 · R2.9).
+// Si una capa muestra las teclas, mientras Alt está apretado (21 · R3.2).
 export const showsKeys = (layer: Element) => layer.classList.contains('show-keys');
 
 // Si algo dice «Pronto» (todavía no existe).
