@@ -923,7 +923,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Diseño:** `users.md`, tarea 14.
 - **Depende de:** E1a.21.
 - **Ola:** 5 (va a la vez que E1a.31 a E1a.38).
-- **Código común:** ninguno.
+- **Código común:** toma `src/shared/audit-log/users.ts` (el texto de `last-superadmin` y
+  `superadmin-permissions` en Quién hizo qué, `refusals`) y las pruebas de `src/server/modules/users/roles/`
+  (`changes.test.ts`) y `src/server/modules/users/feature-permissions.test.ts`.
 - **Esfuerzo:** alto: el Superadministrador y lo cerrado, controlados en la transacción.
 - **Leer:**
   1. `docs/chapters/02-users/rules.md` R7.4 y los escenarios «El Superadministrador»; Zócalo 02 · R7.11,
@@ -967,7 +969,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   `count`, el lugar `administration.panels`, la opción de Más con `need: { any }` y `admin-jump`.
 - **Depende de:** E1a.08, E1a.09, E1a.11, E1a.16 y E1a.24.
 - **Ola:** 5 (va a la vez que E1a.30, E1a.31 y E1a.33 a E1a.38).
-- **Código común:** toma `src/shared/contracts/settings/` (solo el `name` y el `help` de cada ajuste).
+- **Código común:** toma `src/shared/contracts/settings/` (solo el `name` y el `help` de cada ajuste),
+  `src/app/modules/administration/` (lo que la vista pida resuelto, para las dos vistas) y su kit,
+  `src/app/views/basic/administration/kit.tsx`.
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/06-administration/summary.md`; `rules.md` R1, R2.1 y R23; `screens.md`.
@@ -999,7 +1003,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Diseño:** `frame.md`, tarea 8 (con `users.md` § 25.6).
 - **Depende de:** E1a.22 y E1a.26.
 - **Ola:** 5 (va a la vez que E1a.30 a E1a.32 y E1a.34 a E1a.38).
-- **Código común:** toma `src/app/views/v15/frame/NoPermission/`.
+- **Código común:** toma `src/app/views/v15/frame/NoPermission/`, el modelo de «Sin permiso»
+  (`src/app/modules/frame/layout/access.ts` y `no-permission-texts.ts`) y el contrato de `holders`
+  (`src/shared/contracts/roles.ts`).
 - **Esfuerzo:** medio.
 - **Leer:**
   1. `docs/chapters/02-users/rules.md` R9.2.
@@ -1031,7 +1037,12 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
 - **Terminado cuando:** 00 · E75 y E85; Zócalo 00 · E75 y E83 a E86 (todo texto 4,5:1 o más, cada medio de
   pago lejos de los otros y de la acción, lo impreso neutro); la captura de cada pieza de E1a.08, E1a.09 y
   E1a.12 en claro y oscuro, en la computadora y el celular (T172), con el importe sensible con el ojo
-  abierto y cerrado (Zócalo 00 · E99, que la unitaria solo controla leyendo el CSS); `pnpm check`.
+  abierto y cerrado (Zócalo 00 · E99, que la unitaria solo controla leyendo el CSS); lo que E1a.25, E1a.26 y
+  E1a.29 dejaron para un navegador de verdad: las capturas del marco de la 1.5 en claro y oscuro, en la
+  computadora y el celular, tocando Más, el «…» y la tarjeta de la conexión, con la cinta de obra del
+  ambiente de pruebas (T176), y las de Quién hizo qué y su cinta, con una acción tapada y una «vía IA»
+  (T181); cada pantalla del marco y Quién hizo qué por debajo de 40 KB, medida (meta «Abrir una
+  pantalla»); `pnpm check`.
 - **Ojo:** un valor que no da se corrige en la hoja de tokens, igual en el celular y la computadora; si
   cambia un color de la maqueta, se para y se le muestra a Carlos (es un cambio de interfaz).
 
@@ -1147,7 +1158,9 @@ La ruta más larga dentro de la entrega (7 olas): E1a.01 → E1a.07 → E1a.13 �
   ícono de la maqueta (`people.js`; los de `frame/permission-icons.ts`, que compara
   `permission-icons.test.ts`), y Roles y «Sin permiso» de la 1.5 dibujan todos los de
   `permission-icons.ts`, también los que hoy llegan solo con otras pantallas (`calculator`, `calendar`,
-  `history` y los demás de los juegos que se bajan a pedido), con una prueba que lo mira; `pnpm check`.
+  `history` y los demás de los juegos que se bajan a pedido), con una prueba que lo mira; Quién hizo qué,
+  su cinta y sus íconos se bajan al abrir su pestaña (audit-log.md § 10; T181), por debajo de 40 KB
+  (meta «Abrir una pantalla»); `pnpm check`.
 - **Ojo:** los textos que nombran permisos usan el nombre del catálogo. Lo que se ve según el permiso lo
   decide el modelo con `can()`; la vista solo dibuja.
 
