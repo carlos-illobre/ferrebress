@@ -1,7 +1,7 @@
 // Las reglas de la navegación para las cajas de texto y los grupos, iguales en toda la aplicación,
 // para que ninguna vista escuche teclas (ADR-019). La vista solo marca su HTML:
 //   data-commit  Enter en esta caja la deja, y se guarda lo escrito como al salir de ella
-//   data-default lo que hace Enter con el cursor en una caja y nada marcado (00 · R2.6): la acción
+//   data-default lo que hace Enter con el cursor en una caja y nada marcado (21 · R2.5): la acción
 //                principal de la pantalla, o abrir lo primero de la lista
 //   data-close   dentro de un formulario, lo que hace Esc con el cursor en una de sus cajas
 //   un formulario: Enter en una de sus cajas lo manda, salvo con su botón de mandar apagado

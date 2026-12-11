@@ -60,7 +60,7 @@
     scroll-behavior: auto !important;
   }
 
-  /* La marca de las flechas (00 · R2.5): naranja, distinta del cursor, igual en todas partes. */
+  /* La marca de las flechas (21 · R2.4): naranja, distinta del cursor, igual en todas partes. */
   .marked {
     outline: 3px solid var(--action);
     outline-offset: 2px;

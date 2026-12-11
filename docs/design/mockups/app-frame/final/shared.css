@@ -22,7 +22,7 @@ body.alt.con-capa .capa-arriba .kbd { display: inline-flex; }
 @media (prefers-reduced-motion: no-preference) { body.alt .kbd { animation: f-kbd 120ms var(--curva); } }
 @keyframes f-kbd { from { opacity: 0; transform: scale(.8); } }
 
-/* ---------- La marca del teclado (00 · R2.5): distinta del cursor, igual en todas partes ---------- */
+/* ---------- La marca del teclado (21 · R2.4): distinta del cursor, igual en todas partes ---------- */
 .marca-tecla { outline: 3px solid var(--accion) !important; outline-offset: 2px; position: relative; z-index: 2; }
 :focus-visible { outline: 3px solid var(--pino-2); outline-offset: 2px; }
 .marca-tecla:focus-visible { outline-color: var(--accion); }

@@ -1,4 +1,4 @@
-// El menú con letras propias (00 · R2.13): Alt 0 lleva la marca ahí y la letra sola toca la opción;
+// El menú con letras propias (21 · R2.7): Alt 0 lleva la marca ahí y la letra sola toca la opción;
 // con Alt, las letras no lo alcanzan.
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { startKeyboard } from '../testing.ts';

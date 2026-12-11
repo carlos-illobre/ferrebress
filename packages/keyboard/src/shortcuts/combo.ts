@@ -10,7 +10,7 @@ export function comboOf(event: KeyboardEvent): string {
   return [...held, key.length === 1 ? key.toUpperCase() : key].join('+');
 }
 
-// Lo que se muestra de una combinación sobre el botón: sin Alt, que es la de todos (00 · R2.8).
+// Lo que se muestra de una combinación sobre el botón: sin Alt, que es la de todos (21 · R3.2).
 export const shownKey = (combo: string) => combo.replace(/^Alt\+/, '');
 
 // Las teclas de dos palabras, que no se arreglan solo con la primera letra en mayúscula.

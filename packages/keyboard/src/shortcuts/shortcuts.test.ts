@@ -1,4 +1,4 @@
-// El motor de los atajos (00 · R2.8 a R2.10): cada pantalla declara sus comandos, el mapa les pone la
+// El motor de los atajos (21 · R3): cada pantalla declara sus comandos, el mapa les pone la
 // tecla y vale solo la pantalla de arriba; un comando que hoy no se puede usar deja pasar la tecla.
 import { afterEach, describe, expect, it } from 'vitest';
 import { defineShortcuts } from './define.ts';

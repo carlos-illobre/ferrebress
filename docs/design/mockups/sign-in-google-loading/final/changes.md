@@ -44,7 +44,7 @@ la entrada («Sin conexión» muestra el lugar sin internet).
 
 ## Por las reglas
 
-- **00 · R2.8 (todo botón tiene atajo):** «Reintentar» es un botón de Ferrebress, no el de Google,
+- **21 · R3 (los botones tienen su tecla):** «Reintentar» es un botón de Ferrebress, no el de Google,
   así que lleva Alt R; la tecla se ve solo con Alt apretado (R2.9). En el celular no hay atajos. La
   variante no le ponía atajo.
 - **Con Tab se llega solo a lo que se ve:** al botón de Google cuando está (01 · R2.1, sin atajo), y a

@@ -27,7 +27,7 @@ export const formIn = (region: Element) => region.querySelector('form') as HTMLF
 // La parte abierta de un menú.
 export const currentIn = (menu: Element) => menu.querySelector('[aria-current="page"]');
 
-// Lo que marca el teclado (00 · R2.5): si un elemento está marcado, y lo marcado dentro de una región.
+// Lo que marca el teclado (21 · R2.4): si un elemento está marcado, y lo marcado dentro de una región.
 export const isMarked = (element: Element) => element.classList.contains('marked');
 export const markedIn = (region: Element) => region.querySelector<HTMLElement>('.marked');
 
