@@ -38,9 +38,7 @@ export const initial: AdministrationResponse = {
 };
 
 const empty = { body: { total: 0, changes: {}, examples: [] } };
-const holders = {
-  body: { roles: [{ id: 'r', name: 'Administrador', people: [] }], grantedBy: [] },
-};
+const holders = { body: { roles: ['Administrador'] } };
 
 export const seller = {
   userId: 'marta',
@@ -67,7 +65,7 @@ export function openAdministration(
   const server = fakeServer({
     '/api/administration': { body: initial },
     '/api/administration/rounding': empty,
-    '/api/permissions/settings.change/holders': holders,
+    '/api/permissions/settings.change/roles': holders,
     ...routes,
   });
   render(

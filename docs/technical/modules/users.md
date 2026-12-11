@@ -464,6 +464,7 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
 | `POST /api/roles/:id` | `roles.manage` | Guardar todo junto (R7.13): `{ version, name?, description?, permissions?, give?, take? }`; un nombre que ya tiene otro, `409 role-name-taken` | 11 + 4 con personas, con § 19 |
 | `POST /api/roles/:id/delete` | `roles.manage` | `{ version }`. `409 role-in-use` si alguien lo tiene (también una persona dada de baja), `409 system-role` si es el Administrador o el Superadministrador (§ 25) | 7, con § 19 |
 | `POST /api/users/:id/roles` | `roles.manage` | Los roles de una persona: `{ version, roles }`, al menos uno (`400 no-roles`). La usan la tarjeta de la persona y el diálogo de autorizar; la pestaña Roles no (sus personas van con el rol) | 12, con § 19 |
+| `GET /api/permissions/settings.change/roles` | sesión (§ 25.4) | Para Administración (06 · R1.2): solo los nombres de los roles que tienen «Cambiar los ajustes», `{ roles }`, sin personas | 2 |
 | `GET /api/permissions/:id/holders` | `users.view` (§ 25) | Para «Sin permiso» (R7.7): los roles que tienen ese permiso y, de las personas activas que lo tienen, solo el nombre (nunca el correo: sin nombre, «Sin nombre»); quiénes tienen `roles.manage` | 4 |
 | `GET /api/start` | ninguno | Ya estaba; la persona suma roles, permisos y quién le cambió los roles | 0 con la persona en memoria; 2 si no |
 
@@ -683,7 +684,9 @@ Todo con sesión, `GET` o `POST`, con `version` en los cambios, como la etapa a.
   (quedar sin quien administre, sacarse a sí mismo, confirmar al dar). La búsqueda de personas para
   «Darle este rol a…» usa la lista de Usuarios que ya se ve con `users.view`: no expone nada nuevo.
 - **Quién tiene un permiso:** `GET /api/permissions/:id/holders` pide `users.view` (§ 25.4) y da solo
-  nombres de personas activas, nunca correos. El id del permiso se valida contra la lista.
+  nombres de personas activas, nunca correos. El id del permiso se valida contra la lista. La única
+  excepción, `GET /api/permissions/settings.change/roles`, da con sesión solo los nombres de los roles que
+  cambian los ajustes (06 · R1.2).
 - **Las sesiones y los celulares de otra persona** piden `users.cut` (§ 25.4): `GET /api/users/:id/access`
   y la cuenta de cada persona en `GET /api/users`, que sin el permiso no trae `sessions` ni `phones` (en
   el contrato son opcionales) ni las cuenta: la lista hace 3 consultas en lugar de 5.
@@ -888,6 +891,7 @@ En una instalación nueva, el comando del primer Administrador (R1.2) le da los 
 | Ruta | Antes | Ahora | Por qué |
 |---|---|---|---|
 | `GET /api/permissions/:id/holders` | sesión | `users.view` | El «Sin permiso» completo lo ve quien tiene «Ver las personas» (02 · R9.2, E86) |
+| `GET /api/permissions/settings.change/roles` | — | sesión | La excepción a 02 · R9.2: los nombres de los roles que cambian los ajustes los ve cualquiera en Administración (06 · R1.2, E113); sin personas |
 | `GET /api/users/:id/access` (sesiones y celulares) | `users.view` | `users.cut` | Las sesiones y los celulares en la tarjeta son de «Cortar sesiones y huellas» (02 · R9.2; Zócalo 02 · E85) |
 | La cuenta de sesiones de cada persona en `GET /api/users` | con la lista | solo con `users.cut` | Lo mismo: sin el permiso, la lista no la trae |
 | `POST /api/roles/:id/delete` | `409 system-role` con el Administrador | también con el Superadministrador | Zócalo 02 · R7.4, R7.15 |

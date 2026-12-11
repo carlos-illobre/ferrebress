@@ -7,6 +7,7 @@ import { catalog } from '@ferrebress/shared/assembly/permissions';
 import {
   changeRoleBody,
   createRoleBody,
+  type RoleNamesResponse,
   type RoleRow,
   type RolesResponse,
   userRolesBody,
@@ -96,6 +97,11 @@ export function registerRoleRoutes(platform: Platform, changes: RoleChanges, acc
   );
   registerRoleEdits(route);
   registerHolding(route);
+  // Quién puede cambiar los ajustes, para Administración (06 · R1.2): los nombres de los roles, con sesión y
+  // sin permiso, la excepción a 02 · R9.2; sin personas, que siguen pidiendo «Ver las personas».
+  http.get('/api/permissions/settings.change/roles', sessions.require, async (c) =>
+    c.json<RoleNamesResponse>({ roles: await access.roleNamesWith('settings.change') }),
+  );
   // «Sin permiso» completo (R7.7): con «Ver las personas» (02 · R9.2), solo nombres de personas activas.
   const view = permissions.require('users.view');
   http.get('/api/permissions/:permission/holders', sessions.require, view, async (c) => {

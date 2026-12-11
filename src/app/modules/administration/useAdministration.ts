@@ -75,13 +75,13 @@ function useClock(): string {
   return formatTime(now);
 }
 
-// Sin el permiso: qué roles lo tienen (R1.2, E02). Lo pide cada dispositivo, con su sesión.
+// Sin el permiso: qué roles lo tienen (R1.2, E02), aunque no tenga «Ver las personas» (E113). Lo pide cada dispositivo, con su sesión.
 function useHolders(canChange: boolean): string {
   const [roles, setRoles] = useState(''); // local: lo pide cada dispositivo, con su sesión
   useEffect(() => {
     if (canChange) return;
     void administrationApi.holders().then((result) => {
-      if (result.ok) setRoles(result.data.roles.map((role) => role.name).join(', '));
+      if (result.ok) setRoles(result.data.roles.join(', '));
     });
   }, [canChange]);
   return roles;

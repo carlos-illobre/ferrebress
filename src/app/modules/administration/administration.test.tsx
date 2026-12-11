@@ -45,6 +45,14 @@ describe('Administración', () => {
     expect(server.bodies(saveOf('roundingStep'))).toEqual([]);
   });
 
+  it('06 · E113: sin «Ver las personas», igual dice qué roles cambian los ajustes, sin pedir quién los tiene', async () => {
+    const server = openAdministration({}, { ...seller, permissions: [] });
+    expect(
+      await screen.findByText(/hace falta «Cambiar los ajustes»: lo tiene Administrador/),
+    ).toBeTruthy();
+    expect(server.sent.some((one) => one.path.endsWith('/holders'))).toBe(false);
+  });
+
   it('06 · R23.4: sin «Administración completa» llegan solo los ajustes que ve, y la pantalla muestra esos', async () => {
     const { roundingStep, quickMargins, business } = initial.settings;
     const visible = { ...initial, settings: { roundingStep, quickMargins, business } };

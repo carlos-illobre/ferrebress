@@ -43,6 +43,14 @@ export function createAccess(platform: Platform) {
 
     rolesForList: () => rolesForList(data()),
     holders: (permission: string, names: Names) => holdersOf(data(), permission, names),
+    // Solo los nombres de los roles que tienen el permiso, sin personas (06 · R1.2).
+    roleNamesWith: async (permission: PermissionId): Promise<string[]> => {
+      const [roles, granting] = await Promise.all([data().roles(), data().rolePermissions()]);
+      const having = new Set(
+        granting.filter((row) => row.permission === permission).map((row) => row.roleId),
+      );
+      return roles.filter((role) => having.has(role.id)).map((role) => role.name);
+    },
   };
 }
 

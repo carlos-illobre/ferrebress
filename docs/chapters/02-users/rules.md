@@ -95,7 +95,7 @@ Los números de las reglas son los mismos que en Zócalo; la sección 9 es solo 
 
   | Extensión (Zócalo 07 · R7.2; 18 · R7.2) | Permiso en Ferrebress | Grupo |
   |---|---|---|
-  | Usuarios completo | «Administrar roles», que además de dar y quitar roles los arma, los cambia, los duplica y los borra, también los fijos, y suma el filtro por rol; y «Cortar sesiones y huellas», con las sesiones y los celulares con huella en la tarjeta de cada persona (Zócalo 02 · R7.1, R8.7). El «Sin permiso» completo, con quién tiene el permiso y quién lo da (Zócalo 02 · R7.7), lo ve quien tiene «Ver las personas» | Usuarios |
+  | Usuarios completo | «Administrar roles», que además de dar y quitar roles los arma, los cambia, los duplica y los borra, también los fijos, y suma el filtro por rol; y «Cortar sesiones y huellas», con las sesiones y los celulares con huella en la tarjeta de cada persona (Zócalo 02 · R7.1, R8.7). El «Sin permiso» completo, con quién tiene el permiso y quién lo da (Zócalo 02 · R7.7), lo ve quien tiene «Ver las personas»; la excepción son los nombres de los roles que pueden cambiar los ajustes, que Administración le dice a cualquiera (06 · R1.2) | Usuarios |
   | Configuración completa | «Configuración completa» (Zócalo 04 · R12.3) | Configuración |
   | Administración completa | «Administración completa» (Zócalo 06 · R23.4; en Ferrebress, también Archivos de listas, 06 · R23.4) | Administración |
   | Espejo | «Espejo» (Zócalo 03 · R11.2) | Configuración |

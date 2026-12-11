@@ -7,7 +7,7 @@ import type {
   SaveSettingResponse,
   SettingKey,
 } from '@ferrebress/shared/contracts/administration';
-import type { HoldersResponse } from '@ferrebress/shared/contracts/roles';
+import type { RoleNamesResponse } from '@ferrebress/shared/contracts/roles';
 import { api } from '../../platform/server/api.ts';
 
 export const administrationApi = {
@@ -15,6 +15,6 @@ export const administrationApi = {
   rounding: () => api<RoundingResponse>('/api/administration/rounding'),
   save: (key: SettingKey, body: SaveSettingBody) =>
     api<SaveSettingResponse>(`/api/administration/settings/${key}`, body),
-  // Quién tiene el permiso, para decirlo sin él (R1.2, E02).
-  holders: () => api<HoldersResponse>('/api/permissions/settings.change/holders'),
+  // Qué roles tienen el permiso, para decirlo sin él: solo sus nombres, con sesión (R1.2, E02, E113).
+  holders: () => api<RoleNamesResponse>('/api/permissions/settings.change/roles'),
 };

@@ -87,8 +87,10 @@ Formas y errores en `src/shared/contracts/administration.ts`. Todas piden sesió
   `version` entera de 0 a 2.147.483.647 y `value` con la forma de esa clave.
 - **Si puede cambiarlos** la pantalla lo sabe por los permisos de la sesión (`can`), que ya tiene y que se
   ponen al día solos cuando cambian (Zócalo 02 · R7.8). El `GET` no lo dice.
-- **Quién lo tiene** (R1.2, E02): la pantalla usa la ruta que ya existe, `GET
-  /api/permissions/:permission/holders` (diseño de 02).
+- **Quién lo tiene** (Zócalo 06 · R1.2, E02; 06 · R1.2, E113): la pantalla pide `GET
+  /api/permissions/settings.change/roles` (diseño de 02, § 25.4), con sesión y sin permiso, que da solo los
+  nombres de los roles (`{ roles: string[] }`). Sin «Ver las personas» no se rechaza ni se anota nada; los
+  nombres de las personas siguen en `holders`, que pide «Ver las personas».
 - **Errores del `POST`:**
   - `403 forbidden`, con el permiso, como cualquier ruta (R1.5, E03, E05).
   - `404`: una clave que no está en la lista.

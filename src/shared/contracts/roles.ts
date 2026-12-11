@@ -67,6 +67,9 @@ export type RoleResponse = { role: RoleRow };
 // Un rol como lo muestran la lista de Usuarios y las pastillas (R3.1).
 export type RoleSummary = { id: string; name: string; description: string | null };
 
+// Los nombres de los roles que pueden cambiar los ajustes, para Administración (06 · R1.2).
+export type RoleNamesResponse = { roles: string[] };
+
 // «Sin permiso» (R7.7): los roles que lo tienen, con los nombres de quienes los tienen, y quiénes
 // pueden darlo. Nunca correos.
 export type HoldersResponse = {

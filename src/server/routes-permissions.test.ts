@@ -53,6 +53,8 @@ const routes: Record<string, Needs> = {
   'POST /api/session/confirm/google': 'session',
   'POST /api/session/confirm/passkey/options': 'session',
   'POST /api/session/confirm/passkey': 'session',
+  // Los nombres de los roles que cambian los ajustes, para Administración: con sesión (06 · R1.2).
+  'GET /api/permissions/settings.change/roles': 'session',
   'GET /api/permissions/:permission/holders': 'users.view',
   'GET /api/users': 'users.view',
   'GET /api/users/:id/access': 'users.cut',

@@ -12,6 +12,11 @@ los productos), aprobada.
 
 ## 1. La pantalla
 
+- **R1.2** **Qué roles pueden cambiar los ajustes** (Zócalo 06 · R1.2): a quien no tiene «Cambiar los
+  ajustes», la pantalla le dice arriba los nombres de los roles que lo tienen (por ejemplo,
+  «Administrador»), aunque no tenga «Ver las personas»: es la excepción a 02 · R9.2, para que sepa a quién
+  pedírselo. Los nombres de las personas que tienen esos roles, y quién da el permiso, siguen pidiendo «Ver
+  las personas».
 - **R1.3** **Los grupos de Ferrebress** (punto «Los ajustes para todos»), antes de los de Zócalo: los
   precios (el redondeo, los márgenes rápidos, los días de un costo viejo, R14.4, y las fotos de los
   productos, R12), las listas de precios (R8, con la cotización del dólar y los días sin cambiarla,
@@ -442,3 +447,7 @@ Van en el grupo de los precios (R1.3).
   de la IA, **entonces** ve el tope por persona sin poder cambiarlo; por fuera de la pantalla, el
   servidor lo rechaza (R13.4).
 - **E110** **Dado** el tope por persona en US$ 2 y una persona que gastó US$ 2 hoy, **cuando** busca con una foto, **entonces** se busca como con la IA apagada, y otra persona que no llegó a su tope sí usa la IA; **y al** día siguiente la primera vuelve a usarla.
+- **E113** **Dado** una persona sin «Cambiar los ajustes» ni «Ver las personas», **cuando** abre
+  Administración, **entonces** arriba dice que hace falta «Cambiar los ajustes» y qué roles lo tienen
+  (por ejemplo, «Administrador»), sin los nombres de las personas, y no queda ningún intento rechazado en
+  Quién hizo qué (R1.2).

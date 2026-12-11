@@ -47,7 +47,7 @@ describe('Administración, los bordes', () => {
   it('sin poder decir quién tiene el permiso, igual dice cuál falta; y sin él, escribir no guarda', async () => {
     const server = openAdministration(
       {
-        '/api/permissions/settings.change/holders': { status: 500, body: { error: 'unexpected' } },
+        '/api/permissions/settings.change/roles': { status: 500, body: { error: 'unexpected' } },
       },
       seller,
     );
