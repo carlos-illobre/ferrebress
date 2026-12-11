@@ -121,4 +121,16 @@ describe('los límites de los roles', () => {
       changes.change(kit.adminId, true, id, 2 ** 40, { name: 'Otro' }),
     ).rejects.toThrow();
   });
+
+  it('una falla de la base al autorizar no se toma por un rol que no existe', async () => {
+    const { db } = kit.server.platform;
+    await sql`alter table users.users add constraint never_this check (email <> 'falla@example.com')`.execute(
+      db,
+    );
+    const people = createPeople(kit.server.platform);
+    await expect(
+      people.authorize(kit.adminId, 'falla@example.com', null, [await kit.systemRole()]),
+    ).rejects.toThrow();
+    await sql`alter table users.users drop constraint never_this`.execute(db);
+  });
 });

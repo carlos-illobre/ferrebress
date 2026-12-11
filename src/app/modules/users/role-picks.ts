@@ -8,7 +8,7 @@ import type { RoleRow, RoleSummary } from '@ferrebress/shared/contracts/roles';
 export const picksOf = (
   roles: readonly RoleSummary[],
   chosen: readonly string[],
-  locked: ReadonlySet<string> = new Set(),
+  locked: ReadonlySet<string>,
 ) =>
   roles.map((role) => ({
     id: role.id,
@@ -30,11 +30,7 @@ export function closedRoles(
 }
 
 // Tildar o destildar uno; uno cerrado queda como está.
-export const toggled = (
-  chosen: readonly string[],
-  id: string,
-  locked: ReadonlySet<string> = new Set(),
-) => {
+export const toggled = (chosen: readonly string[], id: string, locked: ReadonlySet<string>) => {
   if (locked.has(id)) return [...chosen];
   return chosen.includes(id) ? chosen.filter((one) => one !== id) : [...chosen, id];
 };
