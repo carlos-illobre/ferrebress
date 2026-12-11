@@ -47,7 +47,7 @@ describe('Quién hizo qué: cada acción en su grupo al filtrar por tipo', () =>
     expect(await typesIn('sales', onThe30th)).toEqual(['sale.charged']);
   });
 
-  it('Zócalo audit-log-E61: una persona dada de alta y un rol cambiado: el alta en «Usuarios» y el cambio en «Roles»', async () => {
+  it('audit-log-E71: una persona dada de alta y un rol cambiado: el alta en «Usuarios» y el cambio en «Roles»', async () => {
     const id = await kit.role('Temporal', ['users.view']);
     await kit.admin.request(`/api/roles/${id}`, { version: 1, description: 'Por un rato' });
     await kit.person([id]);
@@ -58,7 +58,7 @@ describe('Quién hizo qué: cada acción en su grupo al filtrar por tipo', () =>
     expect(await typesIn('roles')).not.toContain('user.authorized');
   });
 
-  it('Zócalo audit-log-E65: lo anotado por un módulo que no se registró sigue con su grupo', async () => {
+  it('audit-log-E65: lo anotado por un módulo que no se registró sigue con su grupo', async () => {
     expect(groups.stock).toBe('Depósito');
     expect(await typesIn('stock', onThe30th)).toEqual(['stock-counts.closed']);
   });

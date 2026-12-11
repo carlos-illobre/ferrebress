@@ -39,7 +39,7 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   o número, mientras se escribe, y se filtra por estado con un solo selector, a la vista en el
   celular y en la computadora: «Sin convertir» (los vigentes y los vencidos), «Vigente», «Vencido»,
   «Convertido» y «Todos», cada opción con cuántos tiene («Sin convertir 5»), también las que están en 0 («Vencido 0»):
-  es un selector, no una pastilla (Zócalo 00 · R3.7). Arranca en «Sin
+  es un selector, no una pastilla (00 · R3.7). Arranca en «Sin
   convertir», y el filtro se repite en «Otras cosas» de la pantalla. No hay pastillas por estado: el
   selector es el único filtro de estado a la vista. La ve quien tiene «Vender».
 - **R17.8** **Convertirlo en venta** se cobra ahí mismo, sin salir de la lista: se abre Cobrar
@@ -160,7 +160,7 @@ no hay (R18) y lo que no se vendió (R19). La numeración de reglas y de escenar
   período y el filtro por motivo se ven arriba, en el celular y en la computadora, y se repiten en
   «Otras cosas» de la pantalla. En el celular, hoy, esta semana y este mes quedan a la vista arriba, con la
   pastilla «Motivo»; el rango de fechas, en «Otras cosas». En la computadora, con «Atajos de teclado»
-  (Zócalo 13), los atajos de arranque son tres: Alt + C pasa el grupo elegido a «Para comprar»
+  (21), los atajos de arranque son tres: Alt + C pasa el grupo elegido a «Para comprar»
   (R19.5), Alt + 5 a Alt + 8 eligen el motivo del filtro, en el orden de R19.2, y Alt + P y después
   la letra del período lo cambia, como en Negocio (14). Sin ella, todo se toca.
 - **R19.5** **Desde ahí un producto se pasa a «para comprar»** (11), con un toque, quien además

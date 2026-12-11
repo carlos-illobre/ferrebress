@@ -16,7 +16,7 @@ viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
 ## 1. Qué se anota
 
 - **R1.1** Se anota **cada acción que cambia algo**, en cualquier capítulo: cada uno dice en sus
-  reglas qué anota (por ejemplo, Zócalo 01 · E44, Zócalo 02 · R6.1, Zócalo 08 · R3.3). Un capítulo
+  reglas qué anota (por ejemplo, 01 · E44, 02 · R6.1, 15 · R3.3). Un capítulo
   nuevo suma sus acciones sin cambiar este.
 - **R1.2** Se anotan también **los intentos rechazados**: un correo que no está autorizado, una
   huella que no se conoce, un código vencido, un pedido sin el permiso que hace falta, un límite de
@@ -41,14 +41,14 @@ viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
   08 · R9.1, R16.1).
 - **R2.2** **Cuándo:** la fecha y la hora del servidor (constitución, principio VI). **Lo hecho sin
   conexión** lleva la marca «Hecho sin conexión» y dos horas: **cuándo se hizo** y **cuándo llegó**
-  al servidor (Zócalo 08 · R12.1). La hora en que se hizo es la del servidor en el último contacto de
+  al servidor (15 · R12.1). La hora en que se hizo es la del servidor en el último contacto de
   ese dispositivo más el tiempo que pasó desde entonces, medido en el dispositivo sin usar el reloj
-  que la persona puede cambiar (Zócalo 08 · R7.6). Si esa hora no se puede saber, la acción lleva la
+  que la persona puede cambiar (15 · R7.6). Si esa hora no se puede saber, la acción lleva la
   del reloj del dispositivo, con la marca «hora no confirmada»: es solo una marca, no una anomalía.
   Si además esa hora es imposible (anterior al último contacto del dispositivo o posterior a la
   llegada), la acción lleva la hora de llegada, con la misma marca, y suma la anomalía «Hora
-  imposible» (06 · R9.8; Zócalo 08 · R7.6). La entrada sin conexión lleva su hora igual que todo lo
-  hecho sin conexión: con el tiempo medido, y no con el reloj del celular (Zócalo 08 · R2.3, Zócalo 08 · R3.3).
+  imposible» (06 · R9.8; 15 · R7.6). La entrada sin conexión lleva su hora igual que todo lo
+  hecho sin conexión: con el tiempo medido, y no con el reloj del celular (15 · R2.3, R3.3).
 - **R2.3** **Quién:** la persona que la hizo, con el nombre que tenía en ese momento. Si después le
   cambiaron el nombre, se muestra el de entonces y, al lado, «(hoy: <nombre de hoy>)».
   - Lo que hace el sistema solo figura como «El sistema».
@@ -67,17 +67,17 @@ viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
 
 ## 3. Quién lo ve
 
-- **R3.5** Lo ve quien tiene el permiso de este capítulo (Zócalo 02 · R7.1), en su grupo «Usuarios»:
+- **R3.5** Lo ve quien tiene el permiso de este capítulo (02 · R7.1), en su grupo «Usuarios»:
 
   | Permiso | Qué deja hacer |
   |---|---|
   | Ver quién hizo qué | Abrir Quién hizo qué y ver todas las acciones de todos, con su detalle |
 
-  Incluye «Ver las personas» (Zócalo 02 · R7.1): Quién hizo qué es una pestaña de Usuarios, y quien
+  Incluye «Ver las personas» (02 · R7.1): Quién hizo qué es una pestaña de Usuarios, y quien
   ve todas las acciones ya ve a todas las personas. No incluye «Ver costos» ni los permisos que
   muestran importes (R3.1, R3.2).
 
-  Al empezar lo tiene el rol Administrador, como todo permiso (Zócalo 02 · R7.4; 02 · R9.4).
+  Al empezar lo tiene el rol Administrador, como todo permiso (02 · R7.4, R9.4).
 - **R3.6** Quien tiene el permiso ve **todo**, también los datos de capítulos que no puede usar.
   Por eso se da solo a quien puede verlo todo. No se esconde parte de una acción: un registro con
   huecos no sirve para saber qué pasó. Lo único que se tapa son los costos y los importes, sin el
@@ -91,15 +91,15 @@ viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
   como los costos (R3.1), solo si la persona tiene el permiso que los muestra en la pantalla de donde viene la acción. Sin él,
   la acción se ve igual, con el importe tapado por «$ •••». «Ver quién hizo qué» no incluye esos
   permisos.
-- **R3.3** Sin el permiso, la pestaña no aparece y el servidor rechaza el pedido (Zócalo 02 · R7.6,
-  Zócalo 02 · R7.7). Nadie ve lo suyo sin el permiso: no hay una vista propia.
+- **R3.3** Sin el permiso, la pestaña no aparece y el servidor rechaza el pedido (02 · R7.6,
+  02 · R7.7). Nadie ve lo suyo sin el permiso: no hay una vista propia.
 - **R3.4** Los datos personales que guarda (el correo de un intento, la dirección de internet) los
   ve solo quien tiene el permiso, en el detalle de la acción (R4.7).
 
 ## 4. La pestaña
 
-- **R4.1** **Dónde:** Más → Usuarios → Quién hizo qué (Zócalo 00 · R1.2, Zócalo 02 · R2.1), en la
-  computadora y en el celular, con las mismas reglas (Zócalo 00 · R1.5).
+- **R4.1** **Dónde:** Más → Usuarios → Quién hizo qué (00 · R1.2, 02 · R2.1), en la
+  computadora y en el celular, con las mismas reglas (00 · R1.5).
 - **R4.2** **Al abrir** muestra todas las acciones, de la más nueva a la más vieja, sin filtros.
 - **R4.3** **De a cuántas:** de a 20 en la computadora y de a 10 en el celular, siempre con el
   total que coincide con los filtros y la página en la que se está («página 3 de 8»), con
@@ -111,7 +111,7 @@ viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
     perdido, quitar un celular con huella, cerrar las sesiones de otro y una venta anulada. Un
     capítulo nuevo suma los suyos.
   - **Ámbar:** los intentos rechazados (R1.2) y la entrada sin conexión que el servidor no pudo
-    confirmar (Zócalo 08 · R3.2).
+    confirmar (15 · R3.2).
   - **Sin color:** todo lo demás.
 - **R4.5** **Los filtros**, que se combinan entre sí:
   - **Hecho por:** una persona, o «El sistema», o «Alguien sin entrar».
@@ -123,18 +123,18 @@ viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
 
   Las listas de personas de los filtros incluyen a las dadas de baja y a las borradas, con el
   nombre que tenían; las borradas, con «(borrada)» y sin su correo, que desaparece con ellas
-  (Zócalo 02 · R3.7). Cambiar un filtro vuelve a la página 1. Si nada coincide, lo dice y ofrece
+  (02 · R3.7). Cambiar un filtro vuelve a la página 1. Si nada coincide, lo dice y ofrece
   sacar los filtros.
 - **R4.6** **«Actualizar solo»:** un selector, prendido o apagado, en el lugar donde iba «Actualizar».
   Para que ocupe poco, muestra solo el ícono de actualizar (dos flechas en círculo) y la llave; el
   nombre «Actualizar solo» aparece al pasar el mouse y es el que leen los lectores de pantalla.
   Se ve solo cuando lo que muestran las fechas incluye hoy (con otro día, lo nuevo no entraría).
   Al abrir la pestaña está prendido en la computadora y apagado en el celular, por los datos; no se
-  recuerda de una vez a la otra y no viaja por el espejo (Zócalo 03 · R6): cada dispositivo paga sus
+  recuerda de una vez a la otra y no viaja por el espejo (03 · R6): cada dispositivo paga sus
   datos. **En el celular** no compite con el título ni con el vínculo: va en «Otras cosas» de la
-  pantalla (Zócalo 00 · R2.14), como una opción que se prende y se apaga y dice si está prendida.
+  pantalla (00 · R2.14), como una opción que se prende y se apaga y dice si está prendida.
   - **Prendido**, mientras la pestaña está a la vista, el servidor avisa que hay acciones nuevas, por
-    el mecanismo común (Zócalo 03 · R7). El aviso no lleva ningún dato de las acciones: la lista se
+    el mecanismo común (03 · R7). El aviso no lleva ningún dato de las acciones: la lista se
     pide con sus filtros, como siempre. Como mucho una vez cada 5 segundos, aunque lleguen muchas
     juntas.
     - **Arriba de todo**, en la página 1 y sin haber bajado: la lista, el resumen (R4.9) y la tira
@@ -150,7 +150,7 @@ viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
   - **Oculta o sin conexión**, no hay canal abierto. Al volver a la vista, o al volver la conexión,
     si está prendido se pone al día una vez sola.
   - Si mientras mira le sacan el permiso, el canal se corta y ve «Ya no tenés permiso»
-    (Zócalo 02 · R7.8).
+    (02 · R7.8).
 - **R4.7** **El detalle:** en la computadora está siempre abierto al lado de la lista y muestra la
   acción elegida, que cambia al tocar otra (con «Atajos de teclado», también al recorrer la lista con
   las flechas); al abrir, la primera. En el celular se abre al tocar una acción. Se ve todo lo que
@@ -209,14 +209,14 @@ viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
   minuto que manda ahora el servidor por su cuenta para Quién hizo qué: lo que llega por el canal (sus
   avisos y el latido que lo mantiene abierto). No cuenta ningún pedido: ni lo que se pide al tocar algo
   ni la lista que se pide sola al llegar un aviso. Medidos sobre el último minuto, como el medidor de
-  la aplicación (Zócalo 03 · R4.5). No es un acumulado. Apagado, dice 0. Lo que gasta la aplicación
-  entera no va acá: está en el vínculo (Zócalo 03 · R4.5). **En el celular** se ve solo con
+  la aplicación (03 · R4.5). No es un acumulado. Apagado, dice 0. Lo que gasta la aplicación
+  entera no va acá: está en el vínculo (03 · R4.5). **En el celular** se ve solo con
   «Actualizar solo» prendido, arriba de la lista, en letra chica; apagado, no se ve.
 
 ## 5. La conexión
 
 - **R5.1** Quién hizo qué necesita conexión: sin conexión, se ve gris con «Sin conexión», como el
-  resto de Usuarios (Zócalo 02 · R2.2), y vuelve sola al volver la conexión (Zócalo 00 · R4.4): sale
+  resto de Usuarios (02 · R2.2), y vuelve sola al volver la conexión (00 · R4.4): sale
   del gris sin pedir nada, y la lista queda como estaba hasta que se toque algo.
 
 ## 6. Lo que no se hace, y por qué
@@ -236,13 +236,13 @@ viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
 - **R7.3** **Lo que hace una IA conectada (19):** se anota como de la persona que la conectó,
   marcado «vía IA», con el nombre de la IA. Es la única excepción a «mirar no se anota» (R1.3) además
   de abrir Quién hizo qué: también se anota lo que la IA solo leyó, con qué consultó y no lo que le
-  contestó la aplicación (Zócalo 11 · R8).
+  contestó la aplicación (19 · R8).
 - **R7.4** **El filtro «Vía IA»,** para ver solo lo que hicieron las IA conectadas, lo ve todo el
   que ve Quién hizo qué, sin otro permiso, pero recién cuando existe la parte de conectar una IA
   (19); sin ella no aparece. Es un botón aparte, al lado de «Tipo», que se prende y se apaga y se
   combina con los demás filtros.
 - **R7.5** **Quien no tiene «Atajos de teclado»** (21; 02 · R9.2) hace todo lo de este
-  capítulo con el mouse o con el dedo, y el teclado hace solo lo del navegador (Zócalo 00 · R2.16).
+  capítulo con el mouse o con el dedo, y el teclado hace solo lo del navegador (00 · R2.16).
   Las teclas que nombra son sus atajos de arranque, que cada persona puede cambiar (21 · R5).
 
 ## Escenarios
@@ -295,6 +295,8 @@ viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
   de antes ni los nuevos (13 · R12.3).
 - **E61** **Dado** dos productos unidos y una venta cobrada, **cuando** se filtra por tipo,
   **entonces** la unión está en el grupo «Catálogo» y la venta, en «Vender».
+- **E71** **Dado** una persona dada de alta y un rol cambiado, **cuando** se filtra por tipo,
+  **entonces** el alta está en el grupo «Usuarios» y el cambio del rol, en «Roles».
 
 ### Quién lo ve
 
@@ -304,7 +306,7 @@ viejo se archiva fuera de la base, y «Historia» llega hasta esos 5 años.
   pestaña.
 - **E13** **Dado** una persona sin el permiso, **cuando** abre Quién hizo qué por la dirección,
   **entonces** ve «No tenés permiso para Quién hizo qué: hace falta «Ver quién hizo qué»»
-  (Zócalo 02 · R7.7).
+  (02 · R7.7).
 - **E14** **Dado** una persona sin el permiso, **cuando** le pide las acciones al servidor sin pasar
   por la aplicación, **entonces** el servidor lo rechaza sin dar ningún dato, y queda anotado como
   pedido sin permiso.

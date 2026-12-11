@@ -11,20 +11,20 @@ Las reglas están en [rules.md](rules.md) y sus partes
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con el permiso «Atajos de teclado» (Zócalo 13; 02 · R9.2), también con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el mouse y, con el permiso «Atajos de teclado» (21; 02 · R9.2), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado. En el celular el cursor no arranca en una caja
-  de texto (Zócalo 00 · R2.12).
-- **Los estados de siempre:** cargando (Zócalo 00 · R7); sin conexión (lo que anda sin conexión sigue
+  de texto (00 · R2.12).
+- **Los estados de siempre:** cargando (00 · R7); sin conexión (lo que anda sin conexión sigue
   andando en un dispositivo con «Trabajar sin conexión», R8; lo demás, gris con lo último que se vio
-  y «Reintentar», R1.7); sin permiso (Zócalo 00 · R1.8, Zócalo 02 · R7.7); y vacía (su título y la acción; la explicación en «?», Zócalo 00 · R3.6).
+  y «Reintentar», R1.7); sin permiso (00 · R1.8, 02 · R7.7); y vacía (su título y la acción; la explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.8).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso (R1.2).
 - **Los errores van en el lugar** y dicen qué hacer; nada pide confirmación, salvo anular y los
   reintegros (R1.9).
-- **«Otras cosas»:** cada pantalla dice qué opciones tiene cada menú «Otras cosas» (Zócalo 00 · R2.14).
+- **«Otras cosas»:** cada pantalla dice qué opciones tiene cada menú «Otras cosas» (00 · R2.14).
 - **Atajos de arranque (computadora, con «Atajos de teclado»):** cada pantalla dice qué acciones llevan
-  letra fija (como mucho ocho, Zócalo 13 · R3.1); qué letra lleva cada una se define con la maqueta,
-  con las reglas de Zócalo 13. Sin el permiso, todo se hace con el mouse, también «Cobrar», y el
+  letra fija (como mucho ocho, 21 · R3.1); qué letra lleva cada una se define con la maqueta,
+  con las reglas de 21. Sin el permiso, todo se hace con el mouse, también «Cobrar», y el
   lector de mostrador sigue andando en el buscador (R6.8, R20.5).
 
 ## 1. Vender
@@ -33,7 +33,7 @@ La venta en curso. Es lo primero que se abre (R1.1).
 
 **Muestra:**
 
-- **El buscador,** con el cursor ahí en la computadora (Zócalo 00 · R2.2). Cada resultado: descripción,
+- **El buscador,** con el cursor ahí en la computadora (00 · R2.2). Cada resultado: descripción,
   marca, precio, stock con su unidad y sus marcas, y sector (R2.1).
 - **Los renglones de la venta,** en el orden en que se agregaron: descripción, cantidad con su
   unidad, precio de una unidad e importe (R2.3), con lo que cada uno avise: no alcanza el stock, hay
@@ -78,7 +78,7 @@ La venta en curso. Es lo primero que se abre (R1.1).
 sacar el cursor del buscador y Enter agrega el elegido; con el buscador vacío, ↑ ↓ recorren los
 renglones.
 
-- **Letras fijas, ocho:** cobrar; escanear (Alt + E, Zócalo 03 · R9.7); la cantidad, el precio y quitar,
+- **Letras fijas, ocho:** cobrar; escanear (Alt + E, 03 · R9.7); la cantidad, el precio y quitar,
   del renglón marcado; el descuento, del renglón marcado o, sin renglón marcado, del total; el
   cliente; y dejar en espera.
 - **«Otras cosas» de cada renglón de la venta:** volver al precio calculado, cambiar el margen, abrir el
@@ -93,7 +93,7 @@ pulgar. Todo lo demás de la venta (el ítem libre, dejar en espera y retomar, �
 el cliente, vaciar, «No llevó», guardar como presupuesto, «Pasar a la caja» y «Buscar con una
 foto») va en «Otras cosas» de la pantalla; lo de cada renglón (la cantidad, el precio, el descuento,
 quitar y lo de su menú «Otras cosas» en la computadora), en «Otras cosas» del renglón. Se puede lo mismo que en la
-computadora (Zócalo 00 · R1.5).
+computadora (00 · R1.5).
 
 ## 2. Cobrar
 
@@ -131,7 +131,7 @@ un renglón sin precio (R2.7, R2.14).
 cobrado, dice quién y cuándo (R6.6).
 
 **Atajos de arranque (computadora, con «Atajos de teclado»):** Enter cobra; Esc vuelve a la venta. Es una hoja encima de la venta, con
-su propio tope (Zócalo 13 · R3.1): una letra fija por cada medio de pago (Efectivo, Débito, Crédito,
+su propio tope (21 · R3.1): una letra fija por cada medio de pago (Efectivo, Débito, Crédito,
 Transferencia o QR, Cuenta corriente y, si lo hay, Saldo a favor), otra para «Paga con» y otra para
 «Factura A», ocho en total. Quitar un medio cargado, en su menú «Otras cosas».
 
@@ -325,7 +325,7 @@ marca revisado. El filtro de los ya revisados, en «Otras cosas» de la pantalla
 - **Listas de precios (08):** la «lista propia», con la marca de servicio y su precio de venta
   (R7.6, R7.7); y en «Cómo cobra», si la lista viene en dólares (R7.11).
 - **Administración (06):** los grupos «Vender» y «Factura» con los ajustes de R9.5 (las horas para
-  vender sin conexión son las de Zócalo 06 · R11.1; la cotización y sus días son de 08 · R15); el CUIT y el certificado, solo para el Superadministrador (R10.13); y
+  vender sin conexión son las de 06 · R11.1; la cotización y sus días son de 08 · R15); el CUIT y el certificado, solo para el Superadministrador (R10.13); y
   las anomalías de R9.4 en su pantalla.
 - **Clientes (13):** desde la ficha, las ventas, los presupuestos y los pedidos del cliente, y su
   saldo a favor.

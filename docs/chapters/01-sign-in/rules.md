@@ -11,7 +11,7 @@ reglas generales (el marco, el foco, la conexión, los formatos) están en el
 
 - **R1.1** Solo entran cuentas de Google autorizadas por un Administrador. Sin contraseñas.
 - **R1.2** El primer Administrador de cada ambiente se carga al instalar, con el comando del
-  capítulo 02 (Zócalo 02 · R1.2); entra como cualquier persona autorizada.
+  capítulo 02 (02 · R1.2); entra como cualquier persona autorizada.
 - **R1.3** Una cuenta que no está autorizada, o que fue dada de baja, ve: «Esta cuenta
   (nombre@gmail.com) no está autorizada. Pedile a un Administrador que agregue tu correo.» El mismo
   mensaje en los dos casos.
@@ -42,7 +42,7 @@ reglas generales (el marco, el foco, la conexión, los formatos) están en el
 - **R2.2 La huella en el celular.** La primera vez que alguien entra con Google en un celular, la
   aplicación le ofrece, una sola vez, «¿Entrar con la huella la próxima vez?». Si dice que sí, el
   celular queda vinculado a esa cuenta. Si dice que no, puede vincularlo después desde Configuración
-  (Zócalo 04).
+  (04).
 - **R2.3** Un celular se vincula a una sola cuenta. Para vincularlo a otra, primero se quita el
   vínculo anterior.
 - **R2.4** La computadora no tiene huella propia: su huella es siempre la del celular.
@@ -56,7 +56,7 @@ reglas generales (el marco, el foco, la conexión, los formatos) están en el
     entrar a la computadora, conectá este celular al mismo Wi-Fi»; la computadora sigue mostrando su
     código.
   - Antes de pedir la huella, el celular muestra qué computadora pide entrar: «¿Entrar en Chrome en
-    Windows?». Si la computadora tiene nombre (Zócalo 04 · R9), dice los dos: «¿Entrar en Compu de la
+    Windows?». Si la computadora tiene nombre (04 · R9), dice los dos: «¿Entrar en Compu de la
     entrada (Chrome en Windows)?», porque el nombre lo elige una persona y el navegador no.
   - Si al aprobar la cuenta no puede entrar (dada de baja) o hay demasiados intentos, el celular dice
     lo mismo que la entrada (R1.3, R2.9), con la cuenta regresiva.
@@ -69,7 +69,7 @@ reglas generales (el marco, el foco, la conexión, los formatos) están en el
 - **R2.6** La computadora entra con el celular solo leyendo el código QR de Ferrebress. No se usa la
   entrada entre dispositivos del navegador o del sistema (passkeys por Bluetooth): la computadora no
   guarda nada de la huella del celular, y el celular habla solo con el servidor de Ferrebress. Entrar
-  así deja vinculados al celular y la computadora (Zócalo 03 · R1.5).
+  así deja vinculados al celular y la computadora (03 · R1.5).
 - **R2.7** Si el celular no tiene la sesión abierta y lee el código de la computadora, primero entra
   el celular y con eso entran los dos:
   - Con la huella vinculada, una sola huella hace entrar al celular y a la computadora.
@@ -85,13 +85,13 @@ reglas generales (el marco, el foco, la conexión, los formatos) están en el
   huella (R8.2; 15). Cuando vuelve la conexión, los botones se prenden solos: si el navegador dice que
   hay red pero un pedido falló, la entrada a la vista vuelve a probar sola (a los 2, 4, 8, 16 y 32
   segundos, y después cada minuto) hasta que uno llegue.
-- **R2.9** Como mucho los intentos por minuto que fija Administración (Zócalo 06 · R11.2), por
+- **R2.9** Como mucho los intentos por minuto que fija Administración (06 · R11.2), por
   dispositivo: de arranque, 10 con Google y 20 con la huella. Por dirección de internet, un tope fijo
   más alto (60 por minuto), contra quien prueba desde afuera: en el local todos salen por la misma
   dirección, y el número de Administración frenaría a todos. Pasado cualquiera de los dos, la entrada
   dice cuánto falta para volver a intentar.
 - **R2.10** Además, como mucho los intentos fallidos por hora por cuenta que fija Administración
-  (Zócalo 06 · R11.3; de arranque, 20), desde cualquier dispositivo, contados aparte para Google y
+  (06 · R11.3; de arranque, 20), desde cualquier dispositivo, contados aparte para Google y
   para la huella. Pasado eso, esa cuenta espera hasta que se cumpla la hora solo con esa forma de
   entrar: si se pasó con la huella, igual puede entrar con Google. Queda anotado para la auditoría.
 - **R2.11 Los menos pasos para poner la huella.** El lector de la huella lo muestra el celular, y la
@@ -112,12 +112,12 @@ reglas generales (el marco, el foco, la conexión, los formatos) están en el
   - pasan **60 minutos sin pedidos al servidor**; cada pedido vuelve a contar desde cero;
   - pasan **8 horas desde que se entró**, aunque se esté usando;
   - alguien la cierra a distancia o la persona es dada de baja (capítulo 02).
-- **R3.2** Los dos tiempos los fija un Administrador desde Administración (Zócalo 06 · R6); de
+- **R3.2** Los dos tiempos los fija un Administrador desde Administración (06 · R6); de
   arranque, 60 minutos y 8 horas. Los cuenta el reloj del servidor.
 - **R3.3** Solo cuentan como uso los pedidos al servidor. Mirar una pantalla sin pedir nada no
   cuenta. Usar el celular y la computadora en espejo cuenta como uso de las dos sesiones
-  (Zócalo 03 · R2.5). Lo que una pantalla pide sola, sin que nadie la toque, no cuenta: por ejemplo,
-  Quién hizo qué poniéndose al día con «Actualizar solo» (Zócalo 05 · R4.6).
+  (03 · R2.5). Lo que una pantalla pide sola, sin que nadie la toque, no cuenta: por ejemplo,
+  Quién hizo qué poniéndose al día con «Actualizar solo» (05 · R4.6).
 - **R3.4** Cuando la sesión termina, la aplicación muestra la entrada encima de lo que había, sin
   borrarlo, salvo lo privado que pide un permiso para verse (00 · R9.4), que deja de estar en la
   pantalla en ese momento, así nadie lo lee debajo de la entrada; vuelve al entrar. Si vuelve a entrar
@@ -182,7 +182,7 @@ enviar es «Salir» (R5.2).
     - **La entrada:** en la computadora, el código QR con sus dos pasos y «Continuar con Google»; en
       el celular, «Continuar con Google», «Ingresar con huella» y «Escanear código QR».
     - **La escena:** la foto de un local de ferretería, con la escena oscura que toma el tono hondo de
-      la paleta elegida (Zócalo 04 · R11), en cualquiera de las paletas.
+      la paleta elegida (04 · R11), en cualquiera de las paletas.
   - **Lo que promete es lo que la aplicación hace:** cada funcionalidad y cada característica sale de
     las reglas de su capítulo, y su «?» no dice nada que la aplicación no haga. No muestra cifras de
     ventas ni de clientes ni testimonios mientras no existan.
@@ -197,7 +197,7 @@ enviar es «Salir» (R5.2).
       sus dos pasos al lado (apuntar el celular al código; poner la huella en el celular, y la
       computadora entra sola), «o», «Continuar con Google» y «Solo cuentas autorizadas», con su «?»
       que dice quién puede entrar. Debajo de la tarjeta, más chicas, las tres características
-      técnicas. Arriba a la derecha dice el nombre de la computadora (Zócalo 04 · R9), o «Esta
+      técnicas. Arriba a la derecha dice el nombre de la computadora (04 · R9), o «Esta
       computadora» si no tiene, y si llega al servidor.
     - Nunca muestra la huella ni «Escanear», aunque su ventana sea angosta; ahí la tarjeta de entrar
       va primero (el QR arriba, sus pasos debajo y después Google) y lo que vende, debajo.

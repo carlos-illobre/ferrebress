@@ -9,11 +9,11 @@ reglas están en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con el permiso «Atajos de teclado» (Zócalo 13; 02 · R9.2), también con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el mouse y, con el permiso «Atajos de teclado» (21; 02 · R9.2), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
-- **Los estados de siempre:** cargando (Zócalo 00 · R7); sin conexión (lo último que se supo, con su hora;
-  lo que necesita conexión, gris, R11.5); sin permiso (Zócalo 00 · R1.8; Zócalo 02 · R7.7); y vacía (su título y la acción; la
-  explicación en «?», Zócalo 00 · R3.6).
+- **Los estados de siempre:** cargando (00 · R7); sin conexión (lo último que se supo, con su hora;
+  lo que necesita conexión, gris, R11.5); sin permiso (00 · R1.8; 02 · R7.7); y vacía (su título y la acción; la
+  explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.7).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso (R1.2).
 - **Cada importe dice de dónde sale** al tocarlo (R5.8, R8.5).
@@ -38,7 +38,7 @@ La lista de clientes.
 
 - Abrir un cliente (pantalla 2).
 - Dar de alta un cliente, con «Administrar clientes» (pantalla 3). «Dar de alta» está a la vista,
-  sin letra, además de en «Otras cosas» de la pantalla (Zócalo 00 · R2.14).
+  sin letra, además de en «Otras cosas» de la pantalla (00 · R2.14).
 - Cobrarle a un cliente desde su renglón, con «Cobrar cuentas corrientes» (pantalla 4).
 
 **Vacía:** sin clientes, dice que un cliente se guarda al venderle (el alta rápida) o desde acá,
@@ -99,19 +99,19 @@ repetido o que no vale (R2.3, R2.4); límite o descuento que no vale (E28, E31).
 descuento; se puede cobrar; todo lo demás, gris (R11).
 
 **Atajos de arranque (computadora, con «Atajos de teclado»):** seis letras fijas: una para cada parte, Alt + D (Datos), Alt + U
-(Cuenta), Alt + F (Saldo a favor), Alt + P (Pagos) y Alt + M (Compras), y Alt + C para «Cobrar». Lo demás está en «Otras cosas» de la ficha (Zócalo 00 · R2.14): «Resumen»,
+(Cuenta), Alt + F (Saldo a favor), Alt + P (Pagos) y Alt + M (Compras), y Alt + C para «Cobrar». Lo demás está en «Otras cosas» de la ficha (00 · R2.14): «Resumen»,
 «Recordar», «Devolver saldo a favor» y, con «Administrar clientes», habilitar o quitar la cuenta
 corriente, poner el límite, poner el descuento, cargar la «Deuda anterior», «Unir con…», «Dar de
 baja» o «Reactivar», y «Borrar sus datos». En «Otras cosas» de cada pago, mandar de nuevo el recibo y
 anularlo; en el de la «Deuda anterior», anularla. Los datos se cambian llegando a cada uno con Tab,
 en la parte Datos. «Cargar deuda anterior» y «Devolver saldo a favor», cada uno con su permiso, están
-además a la vista en la ficha, sin letra (Zócalo 00 · R2.14).
+además a la vista en la ficha, sin letra (00 · R2.14).
 
 **Celular:** a la vista, lo de arriba (el nombre, el teléfono y el saldo), las partes y «Cobrar».
 Lo secundario va en «Otras cosas» de la ficha: configurar la cuenta corriente (habilitarla o quitarla, el
 límite, el descuento y la «Deuda anterior»), «Unir con…», «Dar de baja» o «Reactivar» y «Borrar sus
 datos», junto con «Resumen», «Recordar» y «Devolver saldo a favor». Se puede lo mismo que en la
-computadora, con los mismos permisos (Zócalo 00 · R1.5). Los datos se cambian en la parte Datos y se
+computadora, con los mismos permisos (00 · R1.5). Los datos se cambian en la parte Datos y se
 guardan al cambiarlos, con «Deshacer», igual que en la computadora (R1.8).
 
 ## 3. Dar de alta un cliente

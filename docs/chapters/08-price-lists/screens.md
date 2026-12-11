@@ -7,10 +7,10 @@ Las reglas están en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con el permiso «Atajos de teclado» (Zócalo 13; 02 · R9.2), también con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el mouse y, con el permiso «Atajos de teclado» (21; 02 · R9.2), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
-- **Los estados de siempre:** cargando (Zócalo 00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R1.5), sin permiso (Zócalo 00 · R1.8; Zócalo 02 · R7.7) y vacía (su título y la acción; la explicación en «?», Zócalo 00 · R3.6).
+- **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
+  «Reintentar», R1.5), sin permiso (00 · R1.8; 02 · R7.7) y vacía (su título y la acción; la explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.6).
 - **Lo que no se puede usar no se ve:** cada acción aparece solo para quien tiene su permiso
   (R1.2).
@@ -161,18 +161,18 @@ Los lectores de todos los proveedores (R5.8). Se llega desde Administración.
 programador, automático o generado por IA), desde cuándo existe, qué lista leyó por última vez y si
 está activo. Se busca por proveedor.
 
-**Se puede:** desactivar un lector y volver a activarlo, con «Cambiar los ajustes» (Zócalo 06 · R1.4),
+**Se puede:** desactivar un lector y volver a activarlo, con «Cambiar los ajustes» (06 · R1.4),
 con «Deshacer». Con el mismo permiso, elegir el proveedor de un lector que vino con la aplicación y
 todavía no tiene uno, en «Otras cosas» del lector (R5.1, R5.8). La ve cualquiera con sesión, como
 Administración.
 
 **Atajos de arranque (computadora, con «Atajos de teclado»):** ↑ ↓ recorren los lectores; activar o desactivar y elegir el proveedor,
-en «Otras cosas» de cada lector (Zócalo 00 · R2.14).
+en «Otras cosas» de cada lector (00 · R2.14).
 
 ## Lo que se agrega a Administración
 
 Las pantallas de Administración están en el [capítulo 06](../06-administration/screens.md): los
-tres ajustes de las listas (06 · R8) y la pantalla de anomalías (Zócalo 06 · R9).
+tres ajustes de las listas (06 · R8) y la pantalla de anomalías (06 · R9).
 
 ## 6. El chat con la IA
 
@@ -258,14 +258,14 @@ empieza bajando la planilla modelo.
 ## 10. Lo que las etapas b y c suman a Administración
 
 - **Más → Administración → IA** (R11). **Muestra:** la clave, con solo sus últimos 4 caracteres, o
-  «Sin clave»; el interruptor, lo gastado y el modelo de cada uno de los cinco usos, con el interruptor general (Zócalo 10 · R2.5, Zócalo 10 · R2.12; 06 · R13.7); el tope mensual en dólares; y lo gastado en
+  «Sin clave»; el interruptor, lo gastado y el modelo de cada uno de los cinco usos, con el interruptor general (06 · R13.3, R13.10, R13.7); el tope mensual en dólares; y lo gastado en
   el mes, en total y por uso, con el aviso al llegar al 80 % y al alcanzarlo. **Se puede:** con
   «Cambiar la clave de la IA», «Cambiar», «Quitar» y «Probar», que dice el resultado en el lugar
-  (Zócalo 10 · R2.3; R11.4); con «Cambiar los ajustes», elegir el modelo de cada uso y cambiar el tope, que se
-  guardan al cambiarlos, con «Deshacer» (Zócalo 10 · R2.5, Zócalo 10 · R2.6). La ve cualquiera con sesión, sin la clave.
+  (06 · R13.14; R11.4); con «Cambiar los ajustes», elegir el modelo de cada uso y cambiar el tope, que se
+  guardan al cambiarlos, con «Deshacer» (06 · R13.3, R13.12). La ve cualquiera con sesión, sin la clave.
 - **La cotización del dólar,** entre los ajustes de precios (R15.3): el valor de ahora y desde
   cuándo. Con «Cambiar los ajustes», se escribe la nueva; antes de guardar se ve cuántos precios
   cambian y se confirma con «Cambiar N precios», como el redondeo.
 - **Los números que se suman a los ajustes de las listas:** los intentos de la IA para corregir un
   lector (R10.4) y los días sin cambiar la cotización (R15.9).
-- **Las anomalías nuevas** (R16.2), en su pantalla (Zócalo 06 · R9).
+- **Las anomalías nuevas** (R16.2), en su pantalla (06 · R9).

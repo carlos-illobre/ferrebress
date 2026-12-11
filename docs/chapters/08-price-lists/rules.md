@@ -45,11 +45,11 @@ una línea, en el [resumen](summary.md).
 
   «Administrar proveedores» y «Cargar listas» incluyen «Ver costos»: al tildar cualquiera de los dos
   en un rol, se tilda solo (02 · R7.1). Como todo permiso nuevo, se le suman solos al rol
-  Administrador (Zócalo 02 · R7.4).
+  Administrador (02 · R7.4).
 - **R1.3** **Sin ningún permiso se ven** los proveedores con sus datos de contacto (R2.1): a quien
   atiende le sirve el teléfono del proveedor. No se ven costos, descuentos, listas ni productos.
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
-  qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (Zócalo 05 · R1.2).
+  qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
 - **R1.5** **Todo necesita conexión:** los proveedores, las listas y los productos están en el
   servidor. Sin conexión, la pantalla se ve gris con lo último que se vio, con «Reintentar», y no
   deja subir ni cambiar nada.
@@ -57,7 +57,7 @@ una línea, en el [resumen](summary.md).
   · R6). El archivo de una lista se elige en el dispositivo que lo tiene; el otro ve el avance y el
   resultado.
 - **R1.7** **Cada dato se guarda al cambiarlo,** sin botón «Guardar», con «Deshacer» durante 5
-  segundos, como los ajustes de Administración (Zócalo 06 · R2.1). Un valor que no vale no se guarda y se
+  segundos, como los ajustes de Administración (06 · R2.1). Un valor que no vale no se guarda y se
   dice en el lugar por qué. Lo que cambia costos no lleva «Deshacer»: se confirma antes (R2.6, R3.5,
   R6.5).
 
@@ -112,7 +112,7 @@ una línea, en el [resumen](summary.md).
   en que están. Con precio de lista $ 2.314, general 25 % y contado 5 %: $ 2.314 − 25 % = $ 1.735,50;
   − 5 % = $ 1.648,73.
 - **R3.4** **El costo no se redondea** y se muestra siempre con sus centavos. Cada costo deja ver su
-  cuenta paso a paso, con los números de origen y la fecha de la lista (Zócalo 00 · R8.1).
+  cuenta paso a paso, con los números de origen y la fecha de la lista (00 · R8.1).
 - **R3.5** **Cambiar cómo cobra un proveedor** (el IVA incluido o los descuentos), según lo elegido en
   ese proveedor:
   - «Recalcular con la última lista»: se vuelven a calcular los costos de sus productos con su
@@ -172,7 +172,7 @@ una línea, en el [resumen](summary.md).
 - **R4.11** **Se puede cancelar en cualquier momento:** mientras sube, no queda nada; mientras lee,
   la lista queda descartada y su archivo, guardado (R4.4); mientras se aplica, se deshace todo lo que
   llevaba aplicado y la lista sigue en espera (R6.6).
-- **R4.9** **El avance se ve siempre** (Zócalo 00 · R7.3): al subir, cuánto del archivo; al leer, cuántas
+- **R4.9** **El avance se ve siempre** (00 · R7.3): al subir, cuánto del archivo; al leer, cuántas
   filas de cuántas. Una lista de 10.000 filas muestra qué cambia en menos de 10 segundos.
 - **R4.12** **No hay tope de filas ni de hojas:** una planilla grande se lee y se aplica de a
   bloques. Si tiene más filas que las que fija un Administrador (06 · R8), antes de leerla se avisa
@@ -223,7 +223,7 @@ una línea, en el [resumen](summary.md).
   el lector se descarta con ella.
 - **R5.8** **Más → Administración → Lectores** muestra los lectores de cada proveedor: de dónde
   salió cada uno (escrito por un programador, automático o generado por IA), desde cuándo existe y
-  qué lista leyó por última vez. Quien tiene «Cambiar los ajustes» (Zócalo 06 · R1.4) puede desactivar uno
+  qué lista leyó por última vez. Quien tiene «Cambiar los ajustes» (06 · R1.4) puede desactivar uno
   que lee mal, y volver a activarlo; uno desactivado no se usa desde la planilla siguiente. También
   elige, en «Otras cosas» del lector, el proveedor de uno que vino con la aplicación y todavía no tiene
   (R5.1).
@@ -304,14 +304,14 @@ una línea, en el [resumen](summary.md).
 
 ## 9. Quién hizo qué y las anomalías
 
-- **R9.1** **A Quién hizo qué** (Zócalo 05 · R1.1) va, con quién y cuándo: dar de alta, cambiar, dar de baja
+- **R9.1** **A Quién hizo qué** (05 · R1.1) va, con quién y cuándo: dar de alta, cambiar, dar de baja
   o reactivar un proveedor, con lo anterior y lo nuevo, salvo sus datos personales (la lista de
   13 · R12.3: su CUIT, su razón social, su nota y el contacto de su vendedor): de esos queda qué dato
   cambió, sin sus valores; cambiar cómo cobra, con cuántos costos
   cambiaron; subir, aplicar o descartar una lista, con sus números; y de cada producto que una lista
   crea, cambia o da de baja, su costo anterior y el nuevo, para poder leer después la historia de su
   costo. También activar o desactivar un lector.
-- **R9.2** **Las anomalías de este capítulo** (Zócalo 06 · R9):
+- **R9.2** **Las anomalías de este capítulo** (06 · R9):
   - **«No se pudo leer la lista»:** con el proveedor si se sabe, el archivo y el motivo. Se cierra
     sola cuando esa lista se lee o cuando el proveedor sube otra que sí se lee.
   - **«Filas salteadas»:** una por cada lista aplicada que salteó filas, con cuántas y por qué
@@ -389,11 +389,11 @@ una línea, en el [resumen](summary.md).
   IA vuelve a estar. No se reintenta sola.
 - **R10.14** **Un permiso nuevo, «Chatear con la IA»,** en el grupo «Catálogo»: deja contestarle a la
   IA y escribirle. Hace falta además «Cargar listas». Como todo permiso nuevo, se le suma solo al rol
-  Administrador (Zócalo 02 · R7.4). El servidor rechaza un mensaje de quien no tiene los dos (R1.4).
+  Administrador (02 · R7.4). El servidor rechaza un mensaje de quien no tiene los dos (R1.4).
 - **R10.15** **Descartar la lista, o subir otra del mismo proveedor** (R4.8), cierra la pregunta
   abierta y corta lo que la IA estuviera haciendo.
 - **R10.16** **Con «Lectores de listas» apagado en Administración,** o con toda la IA apagada
-  (06 · R13.7, Zócalo 10 · R1.8), no se generan lectores, como en R10.12, y las listas se leen
+  (06 · R13.7, R13.8), no se generan lectores, como en R10.12, y las listas se leen
   por el camino sin IA: los lectores que ya tiene el proveedor, también los generados antes, y el
   lector automático (R5.3). Lo que ninguno de ellos lee queda «No se pudo leer», con su anomalía
   «No se pudo leer la lista», que dice «La IA está apagada»: es de la lista, no de la IA, y no se
@@ -419,15 +419,15 @@ una línea, en el [resumen](summary.md).
 
 ## 11. La IA (punto «Los usos de la IA»)
 
-La clave, los modelos, el tope y los interruptores de la IA son de Zócalo ([capítulo 10 de
-Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/rules.md)). Lo que pone Ferrebress:
+La clave, los modelos, el tope y los interruptores de la IA están en Administración
+([06 · R13](../06-administration/rules.md)). Los usos:
 
 - **R11.1** **Los usos son cinco:** los lectores (sección 10), el chat con la IA (R10.7 a R10.11,
   R10.17), los comprobantes de compra (11), los duplicados (07 · R11.3) y buscar con una foto
   (07 · R15). Cada uno, con qué hace la IA y cómo sigue sin ella, en 06 · R13.7.
 - **R11.4** **El Superadministrador** tiene, además de «Cambiar la clave de la IA», «Cargar el
   certificado de ARCA» (10 · R10.13).
-- **R11.8** **Alcanzado el tope** (Zócalo 10 · R2.8), no se generan lectores ni se chatea (R10.12),
+- **R11.8** **Alcanzado el tope** (06 · R13.16), no se generan lectores ni se chatea (R10.12),
   los duplicados se sugieren solo con reglas (07 · R11.4), buscar con una foto se apaga (07 · R15.3) y
   los comprobantes se cargan a mano (11). Nada del mostrador se frena.
 
@@ -545,17 +545,17 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/
 
 ## 16. Quién hizo qué y las anomalías de las etapas b y c
 
-- **R16.1** **A Quién hizo qué** (Zócalo 05 · R1.1), además de R9.1:
+- **R16.1** **A Quién hizo qué** (05 · R1.1), además de R9.1:
   - cada lector generado: para qué lista, cuántos intentos llevó y lo conversado, con quién escribió
     cada mensaje;
   - cada oferta cargada, cambiada o anulada, con su porcentaje, su fecha de fin y cuántos productos
     toca;
   - cada cambio de la cotización, con el valor anterior y el nuevo y cuántos precios cambiaron.
-- **R16.2** **Las anomalías que se suman** (Zócalo 06 · R9):
+- **R16.2** **Las anomalías que se suman** (06 · R9):
   - **«No se pudo leer la lista»** (R9.2) dice además si fue por falta de IA (sin clave, tope
     alcanzado, sin crédito, Claude no contesta, o la IA apagada, R10.16) o porque se agotaron los
     intentos.
-  - Las de la IA (el 80 % y el tope, y la clave que no anda) son de Zócalo (Zócalo 10 · R3.2).
+  - Las de la IA (el 80 % y el tope, y la clave que no anda) están en Administración (06 · R13.19).
   - **«Oferta grande»:** una oferta que baja el costo más que el porcentaje «para revisar», con el
     proveedor, el porcentaje y cuántos productos. Se cierra sola cuando la oferta termina o se
     anula.
@@ -571,11 +571,11 @@ Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/chapters/10-ai/
 - **R17.6** **Quien no tiene «Productos propios y combos»** no ve la lista propia ni, en ningún lado,
   los productos propios, los servicios y los combos (R14.6; 10 · R20.4). Armar un combo pide este
   permiso y «Cambiar los datos de un producto», los dos (10 · R7.2).
-- **R17.7** **Fuera de esta etapa, con la tienda (18).** Desinstalar «Productos en dólares» no deja mientras algún proveedor tenga su lista en dólares, y «Otros formatos y ofertas», mientras haya una oferta vigente (18 · R4.3). **«Productos propios y combos»** no deja mientras haya un producto propio, un servicio o un combo activo, o un presupuesto, un pedido de cliente o una venta abiertos que tengan alguno: dice cuántos hay de cada cosa y dónde, para darlos de baja o terminarlos antes (18 · R4.3; Zócalo 07 · R4.3).
+- **R17.7** **Fuera de esta etapa, con la tienda (18).** Desinstalar «Productos en dólares» no deja mientras algún proveedor tenga su lista en dólares, y «Otros formatos y ofertas», mientras haya una oferta vigente (18 · R4.3). **«Productos propios y combos»** no deja mientras haya un producto propio, un servicio o un combo activo, o un presupuesto, un pedido de cliente o una venta abiertos que tengan alguno: dice cuántos hay de cada cosa y dónde, para darlos de baja o terminarlos antes (18 · R4.3).
 - **R17.8** **A quien no tiene «Lectores generados por IA»,** los lectores que ya escribió la IA le
   siguen leyendo las planillas de sus proveedores, como cualquier lector; no ve lo conversado con la
   IA ni pide lectores nuevos. Lo vuelve a ver si se le da el permiso (02 · R9.6).
-- **R17.9** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse. Con ella, las
+- **R17.9** **Quien no tiene «Atajos de teclado»** (21; 02 · R9.2) hace todo con el mouse. Con ella, las
   teclas de cada pantalla son sus atajos de arranque ([pantallas](screens.md)), que cada persona
   puede cambiar.
 
@@ -1113,5 +1113,5 @@ catálogo.
   que hay que terminar o borrar ese presupuesto antes.
 - **E191** **Dado** los productos propios, los servicios y los combos dados de baja y nada abierto que
   los tenga, **cuando** se desinstala «Productos propios y combos», **entonces** se desinstala y sus
-  datos se conservan (Zócalo 07 · R4.5).
+  datos se conservan.
 - **E187** **Dado** «Lectores generados por IA» y «IA» sin instalar, **cuando** se instala «Lectores generados por IA», **entonces** ofrece instalar también «IA» y se instalan las dos juntas.

@@ -39,16 +39,16 @@ aunque el sistema diga que no hay.
   |---|---|
   | Ajustar stock | Corregir el stock a mano con «Hay N» y «Sacar N», deshacerlo, cerrar un fallado, entero o en parte, o cambiarle el proveedor, y cerrar un conteo (16) |
 
-  Como todo permiso nuevo, se le suma solo al rol Administrador (Zócalo 02 · R7.4).
+  Como todo permiso nuevo, se le suma solo al rol Administrador (02 · R7.4).
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
-  qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (Zócalo 05 · R1.2).
-  Lo que no se puede usar no aparece (Zócalo 02 · R7.7).
+  qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
+  Lo que no se puede usar no aparece (02 · R7.7).
 - **R1.5** **Ajustar necesita conexión,** como cerrar un fallado y cambiar un mínimo. Sin conexión
   se ve el último stock conocido, en gris, con la hora en que se vio y «Reintentar». En el
   dispositivo que habilitó trabajar sin conexión, la copia del catálogo trae el stock del momento en
   que se bajó y dice de cuándo es (15).
 - **R1.6** **Con el celular y la computadora vinculados,** las pantallas se espejan como cualquiera
-  (Zócalo 03 · R6): la lista, sus filtros, el producto abierto y lo que se está escribiendo en un ajuste.
+  (03 · R6): la lista, sus filtros, el producto abierto y lo que se está escribiendo en un ajuste.
 - **R1.7** **Un ajuste se guarda al confirmarlo,** sin ventana de confirmación, con «Deshacer»
   durante 5 segundos, como cualquier cambio de un dato del producto (07 · R1.4).
 
@@ -88,7 +88,7 @@ aunque el sistema diga que no hay.
   cantidad con las marcas y su sector, agrupados por sector, que es como se recorre el depósito: los
   sectores, en el orden de su lista (16 · R2.2), y dentro de cada uno, los productos en orden
   alfabético. Los productos sin sector van al final, en un grupo «Sin sector». Se busca mientras se escribe, con las
-  reglas de la búsqueda del catálogo (07 · R3), o escaneando el código (Zócalo 03 · R9). Se baja de a
+  reglas de la búsqueda del catálogo (07 · R3), o escaneando el código (03 · R9). Se baja de a
   partes. Al abrir un producto, en la computadora su tarjeta de stock (lo de la ficha que es del
   depósito: cantidad, sector, «Hay N», «Sacar N» e historia) se ve al costado de la lista, con
   la pantalla dividida como en Productos (07 · pantalla 1): la lista sigue a la vista, sin taparla, y
@@ -135,7 +135,7 @@ aunque el sistema diga que no hay.
 ## 5. Corregir el stock a mano
 
 - **R5.1** **«Hay N»,** en la ficha del producto, es la acción principal de su parte de stock
-  (Zócalo 00 · R1.12): se dice cuántas hay y el sistema calcula la
+  (00 · R1.12): se dice cuántas hay y el sistema calcula la
   diferencia. Antes de confirmar se ve la cuenta («Había 12, hay 9: se restan 3»). Vale para un
   producto «sin contar», que pasa a tener ese número (R2.2), y vale 0. No cuenta como un conteo
   para «Para contar» (16 · R7.3).
@@ -189,7 +189,7 @@ aunque el sistema diga que no hay.
   ajuste: «Hay N» dice cuántas hay en ese momento.
 - **R5.12** **«Hay N» y «Sacar N» son los mismos en toda la aplicación,** se abran desde donde se
   abran (la ficha del producto, una anomalía), y llevan textos cortos en la computadora y
-  en el celular, con lo que explica en su ayuda «?» (Zócalo 00 · R3.2).
+  en el celular, con lo que explica en su ayuda «?» (00 · R3.2).
 
 ## 6. Fallados
 
@@ -239,9 +239,9 @@ aunque el sistema diga que no hay.
   tres ventas sin stock del mismo producto son una anomalía con sus tres ventas, no tres.
 - **R7.3** **Se cierra sola** cuando el producto se cuenta (16) o se le hace un «Hay N» (R5.1): ya
   alguien miró cuánto hay.
-- **R7.4** **Desde la anomalía** (Zócalo 06 · R9) se abre el «Hay N» de ese producto con un toque, para
+- **R7.4** **Desde la anomalía** (06 · R9) se abre el «Hay N» de ese producto con un toque, para
   quien tiene «Ajustar stock»; o se la marca «Revisada» con una nota, con «Revisar las anomalías»
-  (Zócalo 06 · R9.3). Si después de revisada el producto se vuelve a vender sin stock, se abre una nueva.
+  (06 · R9.3). Si después de revisada el producto se vuelve a vender sin stock, se abre una nueva.
 - **R7.5** **Anular una venta que la había generado** devuelve al stock solo lo que la venta había
   descontado (R4.6), y la anomalía resta las unidades de esa venta. Si queda en cero, se cierra
   sola. Corregir la venta hace lo mismo por la diferencia.
@@ -291,7 +291,7 @@ aunque el sistema diga que no hay.
 
 ## 10. La historia, Quién hizo qué y las anomalías
 
-- **R10.1** **Cada cambio de stock va a Quién hizo qué** (Zócalo 05 · R1.1), con el producto, el antes y el
+- **R10.1** **Cada cambio de stock va a Quién hizo qué** (05 · R1.1), con el producto, el antes y el
   después, quién y cuándo, lo que lo causó (venta, compra, ajuste, devolución, anulación, conteo,
   fallado) y, si es un ajuste, su motivo y su nota. Lo de una venta, una compra o un conteo va dentro
   de la acción de esa venta, esa compra o ese conteo, no como una acción aparte por producto.
@@ -302,7 +302,7 @@ aunque el sistema diga que no hay.
 - **R10.3** **También van a Quién hizo qué:** deshacer un ajuste; anotar, cambiarle el proveedor y
   cerrar un fallado, con cuántas unidades y de qué forma; y cambiar el mínimo de un producto, con el
   valor anterior y el nuevo.
-- **R10.4** **Las anomalías de este capítulo** (Zócalo 06 · R9):
+- **R10.4** **Las anomalías de este capítulo** (06 · R9):
   - **«No inventariado»** (R7): una abierta por producto, con las unidades y las ventas. Se cierra
     sola al contar el producto o con un «Hay N», o cuando anular sus ventas la deja en cero.
   - **«Ajuste grande»** (R5.8): una por ajuste, con el producto, el antes y el después, el motivo,
@@ -321,7 +321,7 @@ aunque el sistema diga que no hay.
 - **R11.1** **Este capítulo lo tiene cualquiera que use Stock,** entero, con sus permisos.
 - **R11.2** **Quien no tiene el permiso «Conteos» (16; 02 · R9.2)** no cuenta: un producto «sin contar» le pasa a tener un número solo con una corrección a mano (R5). Los sectores existen igual y los ve cualquiera (16 · R3.3).
 - **R11.3** **Un combo vendido descuenta sus componentes siempre,** lo venda quien lo venda (02 · R9.3); quien no tiene «Productos propios y combos» no ve los combos (10 · R20.4).
-- **R11.4** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse. Con ella, las teclas de
+- **R11.4** **Quien no tiene «Atajos de teclado»** (21; 02 · R9.2) hace todo con el mouse. Con ella, las teclas de
   cada pantalla son sus atajos de arranque ([pantallas](screens.md)).
 
 ## Escenarios

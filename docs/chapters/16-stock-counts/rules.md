@@ -39,16 +39,16 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   tiene «Contar stock» o «Ajustar stock», con o sin el permiso «Conteos» (R10.1): se entra desde el
   «…» de Stock. **Cerrar un conteo** pide «Ajustar stock» (09 · R1.3), porque cambia el stock. **Ponerle el
   sector a un producto que no tiene, al recibirlo,** alcanza con «Recibir mercadería» (R3.3). Como
-  todo permiso nuevo, «Contar stock» se le suma solo al rol Administrador (Zócalo 02 · R7.4).
+  todo permiso nuevo, «Contar stock» se le suma solo al rol Administrador (02 · R7.4).
 - **R1.3** **Conteos la ve quien tiene «Contar stock» o «Ajustar stock».** El sector de cada
   producto lo ve cualquiera con sesión, en la ficha y al vender (09 · R3.5).
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
-  qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (Zócalo 05 · R1.2).
+  qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
 - **R1.5** **Con el celular y la computadora vinculados,** la pantalla se espeja como cualquiera
-  (Zócalo 03 · R6): el sector abierto, lo contado y «Revisar». La computadora escanea con el celular
-  (Zócalo 03 · R9.5).
+  (03 · R6): el sector abierto, lo contado y «Revisar». La computadora escanea con el celular
+  (03 · R9.5).
 - **R1.6** **Los cambios de un sector se guardan al hacerlos,** sin botón «Guardar», con «Deshacer»
-  durante 5 segundos (como Zócalo 06 · R2.1). Lo contado se guarda renglón por renglón, al confirmarlo.
+  durante 5 segundos (como 06 · R2.1). Lo contado se guarda renglón por renglón, al confirmarlo.
   Cerrar un conteo se confirma antes, porque no se deshace (R6.5).
 
 ## 2. Los sectores
@@ -98,7 +98,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **R4.2** **Se cuenta a ciegas:** mientras se cuenta no se ve el stock de ningún producto, ni si lo
   contado coincide. Tampoco en la búsqueda del conteo.
 - **R4.3** **El producto se elige** de tres formas:
-  - **escaneando** su código (Zócalo 03 · R9);
+  - **escaneando** su código (03 · R9);
   - **buscando** por texto, con las reglas de la búsqueda del catálogo (07 · R3);
   - **recorriendo la lista del sector,** que muestra sus productos en orden alfabético, primero los
     que falta contar y después los contados, con lo que se contó de cada uno.
@@ -164,7 +164,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 - **R6.1** **«Revisar y cerrar»** se abre desde el conteo, con «Ajustar stock». Es el único lugar
   donde se ve lo contado contra lo esperado. En el celular es un botón siempre a la vista; mientras
   quedan productos del sector sin contar, es uno más, y con todo contado pasa a ser la acción
-  principal de la pantalla (Zócalo 00 · R1.12). Se puede abrir igual en los dos casos, con las mismas
+  principal de la pantalla (00 · R1.12). Se puede abrir igual en los dos casos, con las mismas
   reglas.
 - **R6.2** **Las diferencias:** de cada producto contado, lo contado, lo esperado (R5.3) y la
   diferencia, con las diferencias primero, de la más grande a la más chica; los que coinciden,
@@ -263,7 +263,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 
 ## 9. Quién hizo qué y las anomalías
 
-- **R9.1** **El cierre de un conteo es una sola acción** en Quién hizo qué (Zócalo 05 · R1.1), con el
+- **R9.1** **El cierre de un conteo es una sola acción** en Quién hizo qué (05 · R1.1), con el
   sector, quién cerró y, adentro, cada renglón: el producto, lo contado, lo esperado, la diferencia,
   quién lo contó y cuándo; lo que se eligió para lo no contado; y lo encontrado sin producto. El
   cambio de stock de cada producto va dentro de esa acción (09 · R10.1).
@@ -271,7 +271,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
   crear, renombrar, ordenar y borrar un sector (con cuántos productos quedaron «Sin sector»); y
   ponerle o cambiarle el sector a un producto, con el anterior y el nuevo (los de una elección de
   varios, en una sola acción).
-- **R9.3** **Las anomalías de este capítulo** (Zócalo 06 · R9):
+- **R9.3** **Las anomalías de este capítulo** (06 · R9):
   - **«Diferencia grande en un conteo»:** una por conteo cerrado que tuvo diferencias sobre el tope
     del ajuste grande (09 · R5.8), con cada producto, lo contado, lo esperado y la diferencia. La
     cierra una persona, marcándola «Revisada».
@@ -284,7 +284,7 @@ hacerse de a poco, con el celular en una mano, entre cliente y cliente.
 
 - **R10.1** **Contar es el permiso «Conteos»** (02 · R9.2). Quien no lo tiene no ve la pestaña Conteos y corrige el stock a mano (09 · R11.2). Los sectores no dependen de ese permiso: existen siempre, se ven en la ficha y al vender, y quien recibe mercadería se los asigna a un producto que no tiene (R3.3).
 - **R10.2** **Fuera de esta etapa, con la tienda (18):** desinstalarla no deja mientras haya un conteo abierto (18 · R4.3).
-- **R10.3** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse, y el lector por USB
+- **R10.3** **Quien no tiene «Atajos de teclado»** (21; 02 · R9.2) hace todo con el mouse, y el lector por USB
   sigue andando en el buscador (07 · R7.6). Con ella, las teclas de cada pantalla son sus atajos de
   arranque ([pantallas](screens.md)).
 

@@ -36,7 +36,7 @@ paletas, los colores con significado, lo que ve cada rol, la marca y la lista de
     Proveedores · Lo que no se vendió (14 · R1.1, R9.1; 13 · R1.1; 11 · R1.1; 10 · R19.4). Negocio es
     para los números del negocio y para las cuentas con clientes y proveedores.
   - Más: Procesos · Mejoras y errores · Usuarios · Configuración · Administración · Manual. Las
-    anomalías no son una opción de Más: están dentro de Administración (Zócalo 06 · R9.2). Usuarios
+    anomalías no son una opción de Más: están dentro de Administración (06 · R9.2). Usuarios
     tiene sus pestañas: Usuarios · Roles · Quién hizo qué (la auditoría registra lo que hacen las
     personas; administrarlas y ver lo que hicieron no es parte del negocio). En el celular, Más es una
     sola lista, sin grupos, en este mismo orden. La tienda de extensiones (18) queda fuera de esta
@@ -55,16 +55,16 @@ paletas, los colores con significado, lo que ve cada rol, la marca y la lista de
   - las sugerencias pendientes en Duplicados (07 · R11.1);
   - los productos con stock bajo en Depósito (09 · R8.3);
   - las facturas vencidas en Negocio y en Proveedores (11 · R8.9);
-  - las anomalías abiertas en Más, en Administración y en su opción Anomalías (Zócalo 06 · R9.5);
-  - lo nuevo en Mejoras y errores (Zócalo 09 · R7);
-  - lo que pide una IA conectada, que lleva a «Lo que pide la IA» (Zócalo 11 · R6.3).
+  - las anomalías abiertas en Más, en Administración y en su opción Anomalías (06 · R9.5);
+  - lo nuevo en Mejoras y errores (12 · R7);
+  - lo que pide una IA conectada, que lleva a «Lo que pide la IA» (19 · R6.3).
 
   Lo ve solo quien puede abrir esa opción; sin nada, no hay número. **El número de Más cuenta solo lo
   que pide hacer algo:** las anomalías abiertas. Mejoras y errores tiene su propio número, en su
   opción dentro de Más, y no se suma al de Más. Llega con los pedidos que la aplicación ya hace, sin
   consultas propias (R4.3).
 - **R1.10** **El menú de la persona** (en la computadora, siempre a la vista en el marco; en el
-  celular, en Más) dice quién entró y con qué roles, y tiene «Avisar» (Zócalo 09 · R2.2) y «Salir».
+  celular, en Más) dice quién entró y con qué roles, y tiene «Avisar» (12 · R2.2) y «Salir».
   «Avisar» está en cualquier pantalla y no pide ningún permiso.
 - **R1.7** El nombre de cada parte, opción y pestaña tiene que tener sentido para lo que abre. Dos
   pantallas van dentro de una misma parte u opción solo si tienen algo en común, y el nombre de esa
@@ -72,7 +72,7 @@ paletas, los colores con significado, lo que ve cada rol, la marca y la lista de
 - **R1.3** Lo que todavía no existe aparece con la marca «Pronto» y no se puede abrir, en el ambiente
   de pruebas y en producción: en el menú, en Más y dentro de las pantallas.
 - **R1.8** Lo que la persona no puede usar por sus permisos no aparece en el menú, en Más ni en las
-  pestañas (Zócalo 02 · R7.7).
+  pestañas (02 · R7.7).
 - **R1.4** Al abrir la aplicación se abre siempre la primera opción del menú que exista y que la
   persona pueda usar (el manual no cuenta: se abre encima de lo demás). No se recuerda la última
   parte usada ni cómo quedó el menú.
@@ -139,7 +139,7 @@ con Alt y las teclas de cada pantalla, que cada persona puede cambiar (capítulo
   manda la búsqueda en la que se escribió (la búsqueda es un formulario) y Esc cierra lo que el
   navegador cierra solo. La aplicación no escucha ninguna otra tecla, y todo se puede hacer con el
   mouse o con el dedo. Así anda también el lector de códigos de mostrador, que escribe el código y
-  aprieta Enter (Zócalo 03 · R9.9).
+  aprieta Enter (03 · R9.9).
 
 ## 3. Los textos
 
@@ -156,7 +156,7 @@ con Alt y las teclas de cada pantalla, que cada persona puede cambiar (capítulo
   error, un estado, un bloqueo y su motivo. Si tiene más detalle, el detalle va en su ayuda.
 - **R3.6** **Una lista vacía muestra su título y la acción** que la llena, si la tiene; por qué está
   vacía o cómo se llena va en su «?». Un capítulo puede pedir además una línea corta, como Mis avisos
-  (Zócalo 09).
+  (12).
 - **R3.7** **Los números que filtran** (las pastillas, cada una con su cantidad) **muestran solo los
   que tienen algo:** un filtro en 0 no se ve. El que está elegido se sigue viendo aunque quede en 0,
   hasta que se lo suelte. No vale para un selector, que muestra todas sus opciones, también las que
@@ -167,33 +167,33 @@ con Alt y las teclas de cada pantalla, que cada persona puede cambiar (capítulo
 
 - **R4.1** Una luz de conexión dice uno de tres estados: «En línea · todo enviado», «Sin conexión · N
   por enviar» o «Enviando…». Se pone en rojo cuando algo lleva sin mandarse más horas que las que
-  fija Administración, y dice que hay que buscar internet (Zócalo 08 · R10.3). En la computadora, en
+  fija Administración, y dice que hay que buscar internet (15 · R10.3). En la computadora, en
   el menú se ve solo la luz, con el color de su estado; la tarjeta con el detalle (el estado en
-  palabras, el indicador del vínculo con el celular, Zócalo 03 · R4.1, y lo que gasta la aplicación,
-  Zócalo 03 · R4.5) aparece al tocarla, y sola mientras hay algo pendiente: sin conexión, algo por
+  palabras, el indicador del vínculo con el celular, 03 · R4.1, y lo que gasta la aplicación,
+  03 · R4.5) aparece al tocarla, y sola mientras hay algo pendiente: sin conexión, algo por
   enviar, enviando, la luz en rojo o el vínculo con el celular caído después de haberse usado en la
-  sesión (Zócalo 03 · R4.6). Cuando ya no queda nada de eso (todo enviado y el vínculo de vuelta), la
+  sesión (03 · R4.6). Cuando ya no queda nada de eso (todo enviado y el vínculo de vuelta), la
   tarjeta se vuelve a cerrar sola. Si alguien la cierra a mano mientras sigue algo pendiente o el
   vínculo sigue caído, queda cerrada hasta que cambie el estado (el de la luz o el del vínculo); con
   el estado nuevo, se abre sola si también es pendiente. «Desconectar» tocado a propósito en la
-  computadora no la abre (Zócalo 03 · R4.6).
+  computadora no la abre (03 · R4.6).
   En el celular va en la cabecera de cada pantalla (sin el logotipo ni la persona: la persona y
   «Salir» están en Más), al lado del indicador del vínculo, y **solo cuando no está todo en línea**:
   con todo enviado, ahí se ve solo el indicador del vínculo. Sin nada del vínculo que mostrar, la luz
   está sola, en su lugar.
 - **R4.2** Al tocarla, muestra el detalle de lo que está por enviar: qué es, de cuándo y quién lo
-  hizo (Zócalo 08 · R10.1). Cada persona ve solo lo suyo: lo que otra dejó sin mandar en ese
-  dispositivo no se ve ni se manda con otra sesión (Zócalo 08 · R7.8).
+  hizo (15 · R10.1). Cada persona ve solo lo suyo: lo que otra dejó sin mandar en ese
+  dispositivo no se ve ni se manda con otra sesión (15 · R7.8).
 - **R4.3** La luz no consulta nada por su cuenta: dice lo que muestran las respuestas del servidor y
   los avisos del navegador. Ningún temporizador consulta la red.
 - **R4.4** Sin conexión, lo que no puede andar se pone gris y dice «Sin conexión»: se puede leer lo
   que ya estaba en pantalla, pero no tocar nada. Se pone gris solo lo que no anda: lo que una pantalla
-  puede hacer sin conexión (por ejemplo, mandar un aviso en Mis avisos, Zócalo 09 · R1.6) sigue igual,
+  puede hacer sin conexión (por ejemplo, mandar un aviso en Mis avisos, 12 · R1.6) sigue igual,
   sin gris. Solo quedan disponibles salir de la aplicación y avisar un error o pedir una mejora, que
   se guarda, ya tapado y cifrado, también en un dispositivo sin «Trabajar sin conexión», y sale al
-  volver la conexión (Zócalo 09 · R4.1; Zócalo 09 · R4.5).
+  volver la conexión (12 · R4.1, R4.5).
 - **R4.5** Si el dispositivo tiene habilitado trabajar sin conexión, lo que la aplicación deja hacer
-  sin conexión sigue andando (Zócalo 08 · R4.1); lo demás se pone gris. Qué anda sin conexión está en
+  sin conexión sigue andando (15 · R4.1); lo demás se pone gris. Qué anda sin conexión está en
   [qué necesita internet](../what-needs-internet.md).
 - **R4.6** Cuando vuelve la conexión, lo gris vuelve a andar solo, sin recargar.
 
@@ -291,10 +291,10 @@ con Alt y las teclas de cada pantalla, que cada persona puede cambiar (capítulo
 - **R8.3** Las cantidades van siempre con su unidad, abreviada igual en todas partes: «3 un.»,
   «1,5 kg», «2 m», «0,5 L».
 - **R8.4** Las fechas y horas las pone el servidor y se muestran en la zona horaria del negocio, que se
-  fija al instalar el sistema y es la misma para todos (Zócalo 06 · R5). **El día del negocio** sale de
+  fija al instalar el sistema y es la misma para todos (06 · R5). **El día del negocio** sale de
   esa zona: es «hoy» para las ventas, el cierre de caja y todo lo que la aplicación cuenta por día.
 - **R8.5** Cada persona elige en Configuración solo el formato de la hora (24 horas o a. m./p. m.);
-  por omisión, 24 horas (Zócalo 04 · R3). La fecha no se elige. En las listas va corta, para que se lea
+  por omisión, 24 horas (04 · R3). La fecha no se elige. En las listas va corta, para que se lea
   de un vistazo: «hoy», «ayer» y, antes, el día y el mes con dos cifras («07/12»); si no es del año
   actual, también el año con dos cifras («28/11/25»). En las fichas, en las planillas que se bajan y en
   lo que se imprime va entera, dd/mm/aaaa, con dos cifras para el día y el mes y cuatro para el año
@@ -309,8 +309,8 @@ con Alt y las teclas de cada pantalla, que cada persona puede cambiar (capítulo
   si alguien pregunta.
 - **R9.4** **El aviso lleva una captura de la pantalla y los últimos pasos** que se hicieron (qué se
   tocó y en qué pantalla), sin lo que se escribió y sin la sesión de la persona. **La captura de «Algo
-  salió mal» y de un aviso** (Zócalo 09 · R3.1) tapa lo privado, siempre, y lo que se guarda y se manda
-  es la captura ya tapada (Zócalo 09 · R3). Tapa todos los datos personales de la lista de 13 · R12.3,
+  salió mal» y de un aviso** (12 · R3.1) tapa lo privado, siempre, y lo que se guarda y se manda
+  es la captura ya tapada (12 · R3). Tapa todos los datos personales de la lista de 13 · R12.3,
   de clientes y de proveedores (la razón social incluida), sin dejar pasar ninguno, y además todo lo
   que pide un permiso para verse, tenga o no ese permiso quien manda la captura:
   - lo de «Ver costos»: los importes (costos, y los precios que dejan sacarlos, como los de los
@@ -321,14 +321,14 @@ con Alt y las teclas de cada pantalla, que cada persona puede cambiar (capítulo
   - los datos de clientes, con su saldo («Ver clientes»).
 
   El aviso se guarda cifrado en el dispositivo hasta que se manda, también en uno sin «Trabajar sin
-  conexión» (Zócalo 09 · R4). Si antes se toca «Salir» o vence la sesión, no se borra: queda guardado
+  conexión» (12 · R4). Si antes se toca «Salir» o vence la sesión, no se borra: queda guardado
   y sale cuando esa persona vuelve a entrar en ese dispositivo; otra persona que entre ahí no lo ve ni
-  lo manda (Zócalo 09 · R4.3).
-- **R9.2** El aviso va a Mejoras y errores (Zócalo 09): «Avisar y seguir» entra como un aviso «Algo
+  lo manda (12 · R4.3).
+- **R9.2** El aviso va a Mejoras y errores (12): «Avisar y seguir» entra como un aviso «Algo
   anda mal» de quien lo tocó, con el código del error, y es el único que no pide texto
-  (Zócalo 09 · R2.9); «Seguir sin avisar» manda solo el código, la hora, la pantalla y la versión, sin
-  decir quién fue (Zócalo 09 · R5.1). Un error en la entrada, sin sesión, queda guardado y sale cuando
-  alguien entra en ese dispositivo (Zócalo 09 · R4.4).
+  (12 · R2.9); «Seguir sin avisar» manda solo el código, la hora, la pantalla y la versión, sin
+  decir quién fue (12 · R5.1). Un error en la entrada, sin sesión, queda guardado y sale cuando
+  alguien entra en ese dispositivo (12 · R4.4).
 - **R9.3** Lo que se estaba haciendo no se pierde por el error: lo que se estaba cargando, por
   ejemplo, sigue ahí al volver.
 
@@ -343,7 +343,7 @@ con Alt y las teclas de cada pantalla, que cada persona puede cambiar (capítulo
 
 - **R11.1** **La aplicación tiene un modo claro y un modo oscuro,** en la computadora y en el celular,
   con la misma funcionalidad, la misma disposición y los mismos textos: cambia solo el color. **Cada
-  paleta de colores** (Zócalo 04 · R11) **tiene su modo claro y su modo oscuro.**
+  paleta de colores** (04 · R11) **tiene su modo claro y su modo oscuro.**
 - **R11.2** **Se cambia con un botón de sol y luna, siempre a la vista:** en la computadora, en el menú
   lateral, también con el menú minimizado (R1.6); en el celular, en la cabecera de cada pantalla; en
   la entrada (01 · R7.3), en un rincón. Un toque pasa al otro modo. Su nombre dice a qué modo lleva, al
@@ -355,26 +355,26 @@ con Alt y las teclas de cada pantalla, que cada persona puede cambiar (capítulo
   ya no la cambia. Es del dispositivo, no de la persona: vale para cualquiera que entre en él y
   también en la entrada, antes de saber quién es, y no cambia otro dispositivo de la misma persona. Se
   guarda en el dispositivo: no pasa por el servidor, no va a Quién hizo qué y no se espeja al
-  dispositivo vinculado (Zócalo 03 · R6), igual que la paleta (Zócalo 04 · R11.3). No se elige en
+  dispositivo vinculado (03 · R6), igual que la paleta (04 · R11.3). No se elige en
   Configuración: se cambia a cada rato, y por eso va con el sol y la luna, siempre a la vista. Si el
   dispositivo no puede guardarla (una ventana privada, los datos bloqueados), vale mientras la
   aplicación esté abierta, sin error.
 - **R11.5** **Cambiar de modo es una transición suave:** la pantalla pasa de un modo al otro con un
   fundido, sin recargar y sin perder lo que se estaba haciendo. Con las animaciones apagadas o el
-  sistema pidiendo no animar, cambia en el acto (Zócalo 04 · R2.2; Zócalo 04 · R2.3).
+  sistema pidiendo no animar, cambia en el acto (04 · R2.2, R2.3).
 - **R11.6** **Todo lo que tiene color tiene su versión oscura, con el mismo significado:** los colores
   con significado (R11.10), las señales (lo urgente, el error, lo que salió bien, la luz de conexión,
   el indicador del vínculo) y la acción principal (R1.12) se reconocen igual en los dos modos y se
   distinguen entre sí, y todo texto se lee igual de bien. La cinta y el cartel del ambiente de pruebas
   son iguales en los dos modos (R10.2).
 - **R11.7** **Para volver a como está el dispositivo** después de haber tocado el sol y la luna, en
-  Configuración (Zócalo 04 · R1.11) «Volver a como viene» también deja el modo siguiendo al sistema
+  Configuración (04 · R1.11) «Volver a como viene» también deja el modo siguiendo al sistema
   (R11.3). Es la única forma: el botón solo pasa de un modo al otro.
 - **R11.8** **Lo impreso sale siempre en claro y con colores neutros:** todo lo que se imprime o se
   baja para imprimir, esté como esté la pantalla y sea cual sea la paleta. Sale igual con todas: no
   lleva los colores de la paleta elegida.
 - **R11.9** **El modo y la paleta se eligen por separado:** el sol y la luna cambian el modo y dejan la
-  paleta; «Colores», en Configuración (Zócalo 04 · R11), cambia la paleta y deja el modo. Cualquier
+  paleta; «Colores», en Configuración (04 · R11), cambia la paleta y deja el modo. Cualquier
   paleta va con cualquier modo, y los dos se recuerdan en el dispositivo cada uno por su lado.
 - **R11.10** **Los colores con significado se reconocen en todas las paletas,** en los dos modos:
   - **Cada medio de pago tiene siempre su color** (efectivo, transferencia, tarjeta y cuenta
@@ -415,13 +415,13 @@ con Alt y las teclas de cada pantalla, que cada persona puede cambiar (capítulo
 ## 13. La marca
 
 - **R13.1** **El nombre es «Ferrebress».** Es el de la aplicación instalada y el que dicen los textos
-  que nombran a la aplicación (Zócalo 04 · R4.5).
+  que nombran a la aplicación (04 · R4.5).
 - **R13.2** **El logo oficial es la F de cintas,** con sus versiones para fondo claro y oscuro, la F
   sola y la de una tinta, en `docs/design/common/brand/`. Va a color en todas partes, y sus colores son
   fijos: no cambian con la paleta ni con el modo.
 - **R13.3** **En el ambiente de pruebas,** la aplicación instalada se llama «Ferrebress pruebas»
-  (Zócalo 04 · R4.7).
-- **R13.4** **Las paletas son las cuatro de «Colores»** (Zócalo 04 · R11): la marca no suma paletas
+  (04 · R4.7).
+- **R13.4** **Las paletas son las cuatro de «Colores»** (04 · R11): la marca no suma paletas
   propias.
 
 ## 14. Los atajos de teclado
@@ -583,7 +583,7 @@ con Alt y las teclas de cada pantalla, que cada persona puede cambiar (capítulo
   de cuándo y quién la hizo.
 - **E22b** **Dado** algo sin mandar desde hace más horas que las que fija Administración, **cuando** se
   mira la luz, **entonces** está en rojo y dice que hay que buscar internet; se puede seguir trabajando
-  (Zócalo 08 · R10.3).
+  (15 · R10.3).
 - **E23** **Dado** la aplicación abierta sin usarse, **cuando** pasa cualquier tiempo, **entonces** no
   hace ningún pedido al servidor. Las excepciones, con lo que gasta cada una de los datos del celular,
   están anotadas aparte (las mantiene el diseño técnico); hoy, la entrada a la vista, que renueva lo
@@ -688,7 +688,7 @@ con Alt y las teclas de cada pantalla, que cada persona puede cambiar (capítulo
   «Algo salió mal», con qué hacer para seguir y un botón para avisarlo.
 - **E50** **Dado** «Algo salió mal», **cuando** se toca «Avisar y seguir», **entonces** el aviso queda
   en Mejoras y errores como «Algo anda mal», de quien lo tocó, con el código, la captura tapada y los
-  últimos pasos, sin haber escrito nada (Zócalo 09 · R2.9), y la persona vuelve a lo que estaba
+  últimos pasos, sin haber escrito nada (12 · R2.9), y la persona vuelve a lo que estaba
   haciendo.
 - **E50b** **Dado** un aviso de «Algo salió mal» guardado sin mandar, **cuando** se toca «Salir» y
   después entra otra persona en ese dispositivo, **entonces** el aviso sigue guardado, la otra persona

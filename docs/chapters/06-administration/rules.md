@@ -2,7 +2,7 @@
 
 Lo que un Administrador fija para todos y cumplen todos los dispositivos, sus anomalías, sus
 pantallas y los usos de la IA. Lo que cada persona elige para sí misma está en Configuración
-(Zócalo 04). Se construye en dos etapas: **a. Ajustes para todos** y **b. Anomalías** (R9), que se
+(04). Se construye en dos etapas: **a. Ajustes para todos** y **b. Anomalías** (R9), que se
 construye con el capítulo 08. Cada ajuste para todos tiene su rango y su valor de arranque en su
 regla, acá; el capítulo que lo usa dice para qué sirve.
 
@@ -29,7 +29,7 @@ los productos), aprobada.
 - **R1.3** **Cada ajuste dice qué cambia en su ayuda «?»**, al lado del ajuste, y la pantalla dice
   arriba que lo que se fija acá vale para todos. A la vista, cada ajuste muestra su nombre, su valor y
   su rango, corto («1 a 365»); la línea que explica qué cambia va en su «?», no a la vista
-  (Zócalo 00 · R3.2). Los ajustes se agrupan por tema, en 12 grupos y unos 60 ajustes:
+  (00 · R3.2). Los ajustes se agrupan por tema, en 12 grupos y unos 60 ajustes:
   - primero, los de la ferretería: los precios (el redondeo, R3; los márgenes rápidos, R4; los días
     de un costo viejo, R14.4; y las fotos de los productos, R12), las listas de precios (R8, con la
     cotización del dólar y los días sin cambiarla, R14.1 a R14.3), vender (R15), la factura (R16), el
@@ -43,15 +43,15 @@ los productos), aprobada.
   en su grupo, con las mismas reglas.
 - **R1.4** **El permiso es «Cambiar los ajustes»,** en el grupo «Administración», que deja cambiar
   cualquier ajuste de esta pantalla. Como todo permiso, al empezar lo tiene el rol Administrador
-  (Zócalo 02 · R7.4; 02 · R9.4). **No cambia** la clave de la IA (R13.2) ni el CUIT y el
+  (02 · R7.4, R9.4). **No cambia** la clave de la IA (R13.2) ni el CUIT y el
   certificado de ARCA (R16.3), que piden cada uno su permiso, solo del rol Superadministrador.
 - **R1.5** **El servidor controla cada cambio:** sin el permiso, lo rechaza sin cambiar nada,
-  diciendo qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo
+  diciendo qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo
   qué (05 · R1.2).
 - **R1.6** **Necesita conexión:** los ajustes están en el servidor. Sin conexión, la pantalla se ve
   gris con lo último que se vio, con «Reintentar», y no deja cambiar nada.
 - **R1.7** **Con el celular y la computadora vinculados,** ir a Administración se espeja como
-  cualquier pantalla (Zócalo 03 · R6). Un cambio hecho en uno se ve en los dos, porque es el mismo
+  cualquier pantalla (03 · R6). Un cambio hecho en uno se ve en los dos, porque es el mismo
   valor para todos.
 - **R1.8** **En la computadora, con el teclado se llega por grupo, no por ajuste,** con el permiso
   «Atajos de teclado» (21; 02 · R9.2): Alt + G, su atajo de arranque (21 · R3.1), lleva
@@ -69,7 +69,7 @@ los productos), aprobada.
 - **R1.10** **Las pantallas de Administración tienen un acceso directo de una a otra,** además del
   menú: los ajustes, Anomalías (R9), IA (R13), Archivos de listas (R10) y Lectores (08 · R5.8). Desde
   cualquiera de ellas se pasa a las demás de un toque, sin volver a Más. Cada acceso aparece solo
-  para quien puede abrir esa pantalla (Zócalo 00 · R1.8), con el número de las anomalías abiertas en
+  para quien puede abrir esa pantalla (00 · R1.8), con el número de las anomalías abiertas en
   el de Anomalías (R9.5).
 
 ## 2. Cómo se guarda un ajuste
@@ -136,28 +136,28 @@ los productos), aprobada.
 ## 5. La zona horaria del negocio
 
 - **R5.1** **Se ve, no se cambia:** se fija al instalar el sistema y es la misma para todos
-  (Zócalo 00 · R8.4). La pantalla la muestra con su nombre y la hora actual del negocio («Buenos
-  Aires · 14:32»), en el formato de la hora de cada persona (Zócalo 04 · R3).
+  (00 · R8.4). La pantalla la muestra con su nombre y la hora actual del negocio («Buenos
+  Aires · 14:32»), en el formato de la hora de cada persona (04 · R3).
 
 ## 6. Los tiempos de la sesión
 
-- **R6.1** **Son los dos que terminan una sesión** (Zócalo 01 · R3.1): sin uso y desde que se entró.
+- **R6.1** **Son los dos que terminan una sesión** (01 · R3.1): sin uso y desde que se entró.
 - **R6.2** **Se eligen de una lista:** sin uso, 15, 30, 60 o 120 minutos; desde que se entró, 4, 8,
   12 o 24 horas. De arranque, 60 minutos y 8 horas.
 - **R6.3** **Un cambio vale desde ese momento para todas las sesiones, también las abiertas.** Si se
   acorta y una sesión ya pasó el tiempo nuevo, se termina en su próximo pedido al servidor, y la
-  persona ve la entrada encima de lo que tenía, sin perder nada (Zócalo 01 · R3.4). Quien hizo el
+  persona ve la entrada encima de lo que tenía, sin perder nada (01 · R3.4). Quien hizo el
   cambio también, si su sesión ya pasó el tiempo nuevo.
 - **R6.4** **Valen igual para todas las personas,** cualquiera sea su rol.
 
 ## 7. Los días del vínculo
 
 - **R7.1** **Son los días que dura un vínculo entre celular y computadora** desde la última vez que
-  los dos estuvieron en espejo (Zócalo 03 · R2.2).
+  los dos estuvieron en espejo (03 · R2.2).
 - **R7.2** **De 1 a 365 días;** de arranque, 30.
 - **R7.3** **Un cambio vale desde ese momento para todos los vínculos, también los que ya existen.**
   Si se acorta y un vínculo ya pasó el plazo nuevo, se termina en su próximo contacto con el
-  servidor, como si hubiera vencido (Zócalo 03 · R2.3).
+  servidor, como si hubiera vencido (03 · R2.3).
 
 ## 8. Las listas de precios
 
@@ -187,7 +187,7 @@ los productos), aprobada.
   y después su tipo, y por estado.
 - **R9.3** **Un solo permiso:** «Revisar las anomalías», en el grupo «Administración», que deja
   verlas y marcarlas, y aceptar o rechazar lo de «Hecho sin conexión» (R9.9). Al empezar lo tiene el
-  rol Administrador (Zócalo 02 · R7.4). Sin él, la opción no está en el menú (Zócalo 02 · R7.7).
+  rol Administrador (02 · R7.4). Sin él, la opción no está en el menú (02 · R7.7).
 - **R9.4** **Los estados:** abierta; **revisada**, cuando alguien la marca «Revisada», con una nota
   si quiere (R9.11); y **cerrada**, cuando deja de valer sola, según lo que diga su capítulo. Una
   revisada se puede volver a abrir. Las revisadas y las cerradas se ven con el filtro.
@@ -205,7 +205,7 @@ los productos), aprobada.
 
   | Capítulo | Tipos |
   |---|---|
-  | Sin conexión (Zócalo 08 · R11, Zócalo 08 · R7.6) | «Hecho sin conexión» · «Hora imposible» |
+  | Sin conexión (15 · R11, R7.6) | «Hecho sin conexión» · «Hora imposible» |
   | La IA (R13.19) | «La IA llegó al 80 % del tope» · «Se alcanzó el tope de la IA» · «La clave de la IA no anda» |
   | Listas de precios (08 · R9.2, R16.2) | «No se pudo leer la lista» · «Filas salteadas» · «Oferta grande» · «Cotización sin actualizar» |
   | Stock (09 · R10.4) | «No inventariado» · «Ajuste grande» |
@@ -215,20 +215,20 @@ los productos), aprobada.
   | Números del negocio (14 · R17.2) | «Diferencia de caja» · «Diferencia con el posnet o el banco» · «Ventas que llegaron después del cierre», que conserva ese nombre aunque junta también los cobros de cuenta corriente y los movimientos de caja que llegaron después · «La caja no se cerró» |
   | Conteos (16 · R9.3) | «Diferencia grande en un conteo» · «Conteo abierto hace mucho» · «Encontrado sin producto» |
 
-  Mejoras y errores (Zócalo 09) y Procesos (17) no suman anomalías. **Una «hora no confirmada» que es
+  Mejoras y errores (12) y Procesos (17) no suman anomalías. **Una «hora no confirmada» que es
   posible no es una anomalía:** queda solo como marca en Quién hizo qué (05 · R2.2); va a las
-  anomalías solo la imposible, como «Hora imposible» (Zócalo 08 · R7.6). **Un renglón recibido «sin
+  anomalías solo la imposible, como «Hora imposible» (15 · R7.6). **Un renglón recibido «sin
   producto» que corresponde a un pedido de cliente hecho por descripción** no suma «Recibido sin
   producto» (11 · R5.15).
 - **R9.9** **«Hecho sin conexión» no se marca «Revisada»: se decide.** Junta, por envío, lo que
   llegó hecho sin conexión y el servidor no aplicó, con el dispositivo, la persona, la hora en que
   se hizo y la de llegada; cada cosa dice qué es y por qué no pasó y, si chocó con lo que hizo otro
-  dispositivo, muestra los dos lados (Zócalo 08 · R11.1, Zócalo 08 · R11.2). Cada cosa tiene **«Aceptar»** y
+  dispositivo, muestra los dos lados (15 · R11.1, R11.2). Cada cosa tiene **«Aceptar»** y
   **«Rechazar»,** y el envío entero también, a la vista en el envío («Aceptar las 5», «Rechazar las
-  5») además de en su «Otras cosas» (Zócalo 00 · R2.14); rechazar pide confirmación, con lo que va a
-  pasar, y una decisión no se deshace (Zócalo 08 · R11.3, Zócalo 08 · R11.8). Decide quien tiene «Revisar las
-  anomalías», y nadie acepta ni rechaza lo que hizo él mismo (Zócalo 08 · R11.4). La anomalía se
-  cierra sola cuando todo el envío quedó decidido (Zócalo 08 · R11.7).
+  5») además de en su «Otras cosas» (00 · R2.14); rechazar pide confirmación, con lo que va a
+  pasar, y una decisión no se deshace (15 · R11.3, R11.8). Decide quien tiene «Revisar las
+  anomalías», y nadie acepta ni rechaza lo que hizo él mismo (15 · R11.4). La anomalía se
+  cierra sola cuando todo el envío quedó decidido (15 · R11.7).
 - **R9.10** **Una anomalía puede ofrecer lo que la resuelve,** para quien tiene el permiso de eso:
   desde «No inventariado» se abre el «Hay N» de ese producto, con «Ajustar stock» (09 · R7.4); desde
   «Posible cliente duplicado», unir los dos clientes (13 · R12.2).
@@ -245,13 +245,13 @@ los productos), aprobada.
 
 ## 11. La entrada
 
-- **R11.1** **Las horas para entrar sin conexión** (Zócalo 08 · R2.2): cuánto tiempo después del
+- **R11.1** **Las horas para entrar sin conexión** (15 · R2.2): cuánto tiempo después del
   último contacto con el servidor se puede entrar con la huella sin internet. Se eligen de una lista:
   4, 8, 12, 24, 48 o 72 horas; de arranque, 24. Más horas es más tiempo en que un celular perdido se
   abre sin que el servidor se entere.
-- **R11.2** **Los intentos de entrar por minuto, por dispositivo** (Zócalo 01 · R2.9): uno para
+- **R11.2** **Los intentos de entrar por minuto, por dispositivo** (01 · R2.9): uno para
   Google y otro para la huella, enteros de 3 a 60; de arranque, 10 y 20.
-- **R11.3** **Los intentos fallidos por hora, por cuenta** (Zócalo 01 · R2.10): un entero de 5 a 100;
+- **R11.3** **Los intentos fallidos por hora, por cuenta** (01 · R2.10): un entero de 5 a 100;
   de arranque, 20.
 - **R11.4** **Valen desde el próximo intento,** sin cortar ninguna sesión abierta. Las horas sin
   conexión las recibe cada celular con su próximo pedido al servidor (R2.4): uno sin conexión sigue
@@ -395,7 +395,7 @@ pasa.
   | Diferencia de precio sin conexión | El porcentaje desde el que una venta hecha sin conexión va a las anomalías (10 · R8.4) | Un entero de 1 a 100 % | 10 % |
 
 - **R15.2** **Las horas para vender sin conexión** no son un ajuste aparte: son las de la entrada
-  (R11.1, R21.1; Zócalo 08 · R4.3). **La cotización del dólar y sus días** tampoco son de Vender: son de Listas
+  (R11.1, R21.1; 15 · R4.3). **La cotización del dólar y sus días** tampoco son de Vender: son de Listas
   de precios (R14.1, R14.3).
 
 ## 16. La factura
@@ -486,21 +486,21 @@ pasa.
 ## 21. Sin conexión
 
 - **R21.1** **Las horas para trabajar sin conexión** son las de entrar (R11.1): un solo ajuste para
-  las dos cosas (Zócalo 08 · R4.3); también para vender sin conexión.
-- **R21.2** **A los cuántos días una copia avisa que está vieja** (Zócalo 08 · R6.6): de 1 a 30; de
+  las dos cosas (15 · R4.3); también para vender sin conexión.
+- **R21.2** **A los cuántos días una copia avisa que está vieja** (15 · R6.6): de 1 a 30; de
   arranque, 3.
-- **R21.3** **A las cuántas horas de algo sin mandar la luz se pone en rojo** (Zócalo 08 · R10.3): de
+- **R21.3** **A las cuántas horas de algo sin mandar la luz se pone en rojo** (15 · R10.3): de
   1 a 24; de arranque, 4.
 - **R21.4** **Cada dispositivo los recibe con su próximo pedido al servidor;** uno sin conexión
   sigue con los que tenía (R11.4).
 
 ## 22. Mejoras y errores, y procesos
 
-- **R22.1** **Cuántas fotos puede llevar un aviso** (Zócalo 09 · R9.2): de 0 a 10; de arranque, 3.
+- **R22.1** **Cuántas fotos puede llevar un aviso** (12 · R9.2): de 0 a 10; de arranque, 3.
 - **R22.2** **A los cuántos días de terminado un aviso se borran su captura y sus fotos**
-  (Zócalo 09 · R9.1): de 1 a 365; de arranque, 90.
-- **R22.3** **Cuántos procesos puede haber** (Zócalo 12 · R2.5): de 1 a 500; de arranque, 50.
-- **R22.4** **Cuántos pasos y decisiones puede tener un dibujo** (Zócalo 12 · R7.3): de 10 a 300; de
+  (12 · R9.1): de 1 a 365; de arranque, 90.
+- **R22.3** **Cuántos procesos puede haber** (17 · R2.5): de 1 a 500; de arranque, 50.
+- **R22.4** **Cuántos pasos y decisiones puede tener un dibujo** (17 · R7.3): de 10 a 300; de
   arranque, 60.
 
 ## 23. Lo que ve cada rol
@@ -533,8 +533,8 @@ pasa.
   «Administración completa»; sus tipos de anomalía (R9.8) existen siempre, para todos, porque todo
   está instalado (02 · R9.3).
 - **R23.8** **Los ajustes de conectar una IA (19):** los minutos para confirmar lo que pide una IA
-  (Zócalo 11 · R6.4), cuántos pedidos por minuto acepta cada conexión y cuántos renglones trae cada
-  respuesta (Zócalo 11 · R7.1) y cuántos días dura una conexión (Zócalo 11 · R3.4): 10 minutos (de 1 a
+  (19 · R6.4), cuántos pedidos por minuto acepta cada conexión y cuántos renglones trae cada
+  respuesta (19 · R7.1) y cuántos días dura una conexión (19 · R3.4): 10 minutos (de 1 a
   60), 30 pedidos por minuto (de 1 a 300), 100 renglones (de 10 a 1.000) y 30 días (de 1 a 365) de
   arranque.
 - **R23.9** **Sacarle «Administración completa» a un rol no cambia ningún ajuste** (02 · R9.6): los
@@ -544,7 +544,7 @@ pasa.
   versión nueva, fuera del horario del local (ADR-024); de arranque, las 3, de 0 a 23. Con
   «Administración completa».
 - **R23.11** **Quien no tiene «Atajos de teclado»** (21; 02 · R9.2) hace todo lo de este
-  capítulo con el mouse o con el dedo, y el teclado hace solo lo del navegador (Zócalo 00 · R2.16).
+  capítulo con el mouse o con el dedo, y el teclado hace solo lo del navegador (00 · R2.16).
   Las teclas que nombra son sus atajos de arranque, que cada persona puede cambiar (21 · R5).
 
 ## Escenarios
@@ -563,7 +563,7 @@ pasa.
   Administrador, **entonces** tiene «Cambiar los ajustes» en el grupo «Administración».
 - **E05** **Dado** una persona a la que le quitan «Cambiar los ajustes» mientras tiene la pantalla
   abierta, **cuando** intenta cambiar un ajuste, **entonces** no se guarda, se le dice que ya no tiene
-  el permiso y la pantalla queda sin poder tocarse (Zócalo 02 · R7.8).
+  el permiso y la pantalla queda sin poder tocarse (02 · R7.8).
 - **E06** **Dado** un dispositivo sin conexión, **cuando** se abre Administración, **entonces** se ve
   gris lo último que se vio, con «Reintentar», y no se puede cambiar nada.
 - **E07** **Dado** un dispositivo sin conexión que nunca abrió Administración, **cuando** se abre,
@@ -755,7 +755,7 @@ pasa.
   101 en los fallidos por hora, **entonces** no se guarda y se dice el rango.
 - **E73** **Dado** las horas para entrar sin conexión en 24, **cuando** se las pasa a 8,
   **entonces** valen también para trabajar sin conexión: un dispositivo que las recibió deja de
-  poder trabajar sin conexión a las 8 horas de su último contacto con el servidor (Zócalo 08 · R4.4).
+  poder trabajar sin conexión a las 8 horas de su último contacto con el servidor (15 · R4.4).
 
 ### Las fotos de los productos
 
@@ -813,7 +813,7 @@ pasa.
   la hora en que se hizo y la de llegada, cada venta con por qué no pasó, y «Aceptar» y «Rechazar»
   en cada una y, a la vista, «Aceptar las 3» y «Rechazar las 3» del envío entero; no hay «Revisada».
 - **E75** **Dado** E74, **cuando** acepta dos y rechaza una, confirmando el rechazo, **entonces** la
-  anomalía se cierra sola y queda en Quién hizo qué quién decidió cada cosa (Zócalo 08 · R12.2).
+  anomalía se cierra sola y queda en Quién hizo qué quién decidió cada cosa (15 · R12.2).
 - **E76** **Dado** una persona con «Revisar las anomalías» y un envío con algo que hizo ella misma,
   **cuando** lo abre, **entonces** no puede aceptar ni rechazar lo suyo, y el servidor lo rechaza si
   se lo pide directo.

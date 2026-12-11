@@ -5,7 +5,7 @@ Los sectores del local y contar lo que hay en cada uno. Reglas completas en [rul
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
 **Lo que ve cada rol:** contar, quien tiene el permiso «Conteos» (R10; 02 · R9.2). Los sectores
-existen siempre y los ve cualquiera; quien recibe mercadería se los asigna (R3.3). Quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse.
+existen siempre y los ve cualquiera; quien recibe mercadería se los asigna (R3.3). Quien no tiene «Atajos de teclado» (21) hace todo con el mouse.
 
 ## Lo decidido hasta ahora
 
@@ -77,7 +77,7 @@ existen siempre y los ve cualquiera; quien recibe mercadería se los asigna (R3.
 
 - **«Contar stock»** deja crear, renombrar y ordenar sectores, asignar productos, contar y descartar
   un conteo abierto, e incluye «Conteos» (02 · R7.1). **Cerrar un conteo** pide «Ajustar stock» (09).
-  Al instalar, los dos van al Administrador (Zócalo 02 · R7.4). Conteos lo ve quien tiene «Conteos» y
+  Al instalar, los dos van al Administrador (02 · R7.4). Conteos lo ve quien tiene «Conteos» y
   cualquiera de los dos.
 
 ### Sin conexión (15)

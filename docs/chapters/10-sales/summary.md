@@ -6,7 +6,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
-**Lo que ve cada rol:** cualquiera que use Vender, con sus permisos, vende, con presupuestos, pedidos de clientes, la factura de ARCA, cambios y devoluciones. Con su permiso cada una (02 · R9.2): «Productos propios y combos», «Productos en dólares» y «Trabajar sin conexión»; sin este, vender necesita conexión. Quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse, también cobrar, y el lector de mostrador sigue andando (R6.8, R20).
+**Lo que ve cada rol:** cualquiera que use Vender, con sus permisos, vende, con presupuestos, pedidos de clientes, la factura de ARCA, cambios y devoluciones. Con su permiso cada una (02 · R9.2): «Productos propios y combos», «Productos en dólares» y «Trabajar sin conexión»; sin este, vender necesita conexión. Quien no tiene «Atajos de teclado» (21) hace todo con el mouse, también cobrar, y el lector de mostrador sigue andando (R6.8, R20).
 
 ## Lo decidido hasta ahora
 
@@ -94,7 +94,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Otro día,** con «Ver ventas de otros días»: de una lista de los últimos 7 días, o con «Elegir
   fecha».
 - **En la computadora,** lo que no está a la vista va en «Otras cosas» de la venta; con «Atajos de
-  teclado» (Zócalo 13), tres atajos de arranque: B (buscar), F (factura) y C (cambiar o devolver).
+  teclado» (21), tres atajos de arranque: B (buscar), F (factura) y C (cambiar o devolver).
 - **Cada venta muestra** la hora, quién cobró, el cliente, los medios de pago con sus importes, los
   renglones, el estado de la factura (emitida, pendiente, rechazada) y sus cambios, devoluciones y
   correcciones.
@@ -109,7 +109,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
 - **Vinculados,** la venta se cobra desde cualquiera de los dos, una sola vez; el otro muestra
   «Cobrada» y queda vacío.
 - **El celular como lector en la venta:** la cámara sigue leyendo hasta que se la cierra, y cada
-  código va a la venta y suena o vibra. En el resto de la aplicación lee uno y se cierra (Zócalo 03 · R9).
+  código va a la venta y suena o vibra. En el resto de la aplicación lee uno y se cierra (03 · R9).
 - **El lector de mostrador (por USB):** escribe el código en el buscador y aprieta Enter; agrega el
   producto con o sin «Atajos de teclado», porque el buscador es un formulario (R6.8).
 - **«Pasar a la caja»:** una venta armada en un celular se manda a la computadora del mostrador,
@@ -312,7 +312,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   una anomalía. Si dos dispositivos corrigen la misma venta, se aplica la primera y la segunda va a
   «Hecho sin conexión».
 - **Se puede vender sin conexión** hasta las horas desde el último contacto con el servidor que fija
-  Administración, con el mismo ajuste que para entrar sin conexión (Zócalo 06 · R11.1), de arranque 24;
+  Administración, con el mismo ajuste que para entrar sin conexión (06 · R11.1), de arranque 24;
   pasado eso, solo se ve. La copia del catálogo muestra de cuándo es. La hora de lo hecho es la del
   servidor en el último contacto más el tiempo que midió el dispositivo (15).
 - **Una venta sin conexión que el servidor no acepta al volver** va a las anomalías, y quien la hizo
@@ -333,7 +333,7 @@ cada venta: verla, anularla, corregirla, cambiarla, devolverla y facturarla. Reg
   cuenta corriente», «Vender sobre el límite», «Ver las ventas del día», «Ver ventas de otros días»,
   «Anular ventas del día», «Anular ventas de cualquier día» (anular incluye corregir y cambiar),
   «Registrar devoluciones», «Aceptar cambios sin la venta» y «Ver lo que no se vendió». Al instalar,
-  todos van al Administrador (Zócalo 02 · R7.4); «Aceptar cambios sin la venta» no se suma solo a ningún
+  todos van al Administrador (02 · R7.4); «Aceptar cambios sin la venta» no se suma solo a ningún
   otro rol.
 
 Lo que Vender usa de otros capítulos está en sus reglas: la cuenta corriente (13), el

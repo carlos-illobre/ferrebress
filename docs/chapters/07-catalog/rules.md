@@ -38,7 +38,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R1.3** **El IVA:** 21 %, 10,5 % o 27 %, el que dice la lista o el de arranque del proveedor
   (08 · R3.6). No hay productos exentos. Cambiado a mano, ninguna lista lo vuelve a tocar (08 · R7.3).
 - **R1.4** **Cambiar la unidad o el IVA** pide «Cambiar los datos de un producto». Se guarda al
-  cambiarlo, sin botón «Guardar», con «Deshacer» durante 5 segundos (como Zócalo 06 · R2.1). «Deshacer» lo
+  cambiarlo, sin botón «Guardar», con «Deshacer» durante 5 segundos (como 06 · R2.1). «Deshacer» lo
   deja como estaba: un IVA que ponía la lista vuelve a ser de la lista, que lo sigue poniendo. Hay un
   solo aviso a la vez en toda la aplicación: un cambio nuevo, de este dato o de otro, reemplaza el
   «Deshacer» anterior aunque no hayan pasado los 5 segundos. Vale también para el margen (R2.7).
@@ -47,7 +47,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R1.5** **Si dos personas cambian el mismo dato a la vez,** la segunda no pisa a la primera: su
   cambio no se guarda y se le dice «Lo cambió otra persona recién: ahora dice <valor>», con el valor
   nuevo ya en la pantalla, para que decida de nuevo (como los datos de un proveedor, 08, y los
-  ajustes, Zócalo 06 · R2.3). Si cambian datos distintos, se guardan los dos.
+  ajustes, 06 · R2.3). Si cambian datos distintos, se guardan los dos.
 - **R1.6** **Un producto dado de baja** (08 · R7.4) no aparece en la búsqueda, salvo mientras le
   queda stock (R9.2); se ve con el filtro
   «Dados de baja», con su margen guardado, que busca por palabras empezadas y por marca, sin el error
@@ -74,7 +74,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R2.6** **«Así se calcula»** muestra la cuenta del precio, paso a paso: el costo con su propia
   cuenta (08 · R3.4), el margen, el IVA y el redondeo. Arranca plegado en la computadora y en el
   celular, con el precio final siempre a la vista: desplegado, en el celular ocupa media ficha y
-  deja el stock fuera de la vista. Se despliega y se vuelve a plegar con un toque; con «Atajos de teclado» (Zócalo 13), también con
+  deja el stock fuera de la vista. Se despliega y se vuelve a plegar con un toque; con «Atajos de teclado» (21), también con
   una tecla.
 - **R2.7** **Cambiar el margen** pide «Cambiar márgenes», que incluye «Ver costos» (08 · R1.2): quien
   elige un margen ve el costo sobre el que lo pone. Se guarda al cambiarlo, con «Deshacer» durante 5
@@ -108,13 +108,13 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   margen y el precio a la vista se podría sacar el costo. Por lo mismo, en Quién hizo qué los costos
   se tapan a quien no tiene «Ver costos» (05 · R3.1).
 - **R4.2** **El servidor controla cada cambio:** sin el permiso, lo rechaza sin cambiar nada,
-  diciendo qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué
-  (Zócalo 05 · R1.2).
+  diciendo qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué
+  (05 · R1.2).
 - **R4.3** **Dos permisos nuevos,** en el grupo «Catálogo»: «Cambiar márgenes» (incluye «Ver costos»;
   deja también elegir el proveedor en uso, R10.4)
   y «Cambiar los datos de un producto» (la unidad, el IVA, el código de barras, la foto, el mínimo y
   «Viene de a N», R9.5; y armar combos, 10). Como todo permiso nuevo, se le suman solos al rol
-  Administrador (Zócalo 02 · R7.4).
+  Administrador (02 · R7.4).
 
 ## 5. Quién hizo qué
 
@@ -125,9 +125,9 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 ## 6. El espejo y sin conexión
 
 - **R6.1** **Con el celular y la computadora vinculados,** lo buscado, los filtros y el producto
-  elegido se espejan como en cualquier pantalla (Zócalo 03 · R6).
+  elegido se espejan como en cualquier pantalla (03 · R6).
 - **R6.2** **Sin conexión,** se ve en gris lo último que se vio, con «Reintentar», y no se puede
-  cambiar nada (como Zócalo 06 · R1.6).
+  cambiar nada (como 06 · R1.6).
 
 ## 7. El código de barras
 
@@ -136,7 +136,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   puntos) y, si lo que queda es otra cosa, no se guarda y se dice «Un código de 4 a 32 letras y
   números». El de la lista queda como viene.
 - **R7.2** **Cargarlo a mano** pide «Cambiar los datos de un producto»: en la ficha se lo escanea con
-  el lector (Zócalo 03 · R9) o se lo tipea, y reemplaza al que tenía. «Sacar el código» lo deja sin código.
+  el lector (03 · R9) o se lo tipea, y reemplaza al que tenía. «Sacar el código» lo deja sin código.
   Se guarda al cambiarlo, con «Deshacer» como R1.4, que lo deja como estaba. Dos personas a la vez:
   R1.5.
 - **R7.3** **Cargado o sacado a mano, ninguna lista lo vuelve a tocar** (08 · R7.3), como la unidad y
@@ -157,7 +157,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R7.6** **Enter en la búsqueda,** con un código escrito entero que tiene un solo producto, abre su
   ficha. Así anda también un lector por USB, que escribe el código y aprieta Enter: la búsqueda es un
   formulario que se manda con Enter, como cualquiera del navegador, y anda sin «Atajos de teclado»
-  (Zócalo 03 · R9.9).
+  (03 · R9.9).
 - **R7.7** **Sin conexión,** lo leído queda escrito en la búsqueda, en gris como todo (R6.2), y se
   busca solo cuando vuelve. Cargar un código no se puede (R6.2).
 
@@ -211,13 +211,13 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
   Mientras la aplicación está abierta, una imagen ya vista no se vuelve a bajar; no se guardan en el
   dispositivo.
 - **R8.10** **Un producto dado de baja** se puede fotografiar igual (R1.6).
-- **R8.11** **En la computadora:** «Foto», en «Otras cosas» de la ficha (Zócalo 00 · R2.14), lleva a la
+- **R8.11** **En la computadora:** «Foto», en «Otras cosas» de la ficha (00 · R2.14), lleva a la
   foto, con «Elegir un archivo» y, al lado, «Sacar con el celular». Con un producto elegido, pegar
   (Ctrl + V, lo que hace el navegador al pegar) pone como su foto una imagen copiada; un texto copiado
-  se pega como siempre, donde está el cursor. Con «Atajos de teclado» (Zócalo 13), Enter sobre la
+  se pega como siempre, donde está el cursor. Con «Atajos de teclado» (21), Enter sobre la
   foto elige un archivo, y Tab lleva a «Sacar con el celular».
 - **R8.12** **«Sacar con el celular»** (b2b), en la ficha de la computadora, le pide la foto al celular
-  vinculado, con el servicio de Zócalo 03 · R10. Lo ve quien tiene «Cambiar los datos de un producto», y está
+  vinculado, con el servicio de 03 · R10. Lo ve quien tiene «Cambiar los datos de un producto», y está
   apagado sin conexión con el servidor (R8.9: aunque el celular y la computadora se hablen por el
   Wi-Fi, la foto no se podría guardar) y mientras otra foto sube (R8.8). El celular dice «La computadora
   quiere una foto de <descripción>». La que llega, achicada a 1.200 píxeles, se sube como un archivo
@@ -345,7 +345,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
     catálogo. Se hace después de aplicar, sin demorarlo, con los permisos de quien la aplicó: si no
     tiene «IA» o «Unir productos», se buscan solo con reglas (R11.2), y lo que gasta la IA queda a su
     nombre;
-  - **a pedido,** con «Buscar duplicados», en todo el catálogo, con el avance a la vista (Zócalo 00 ·
+  - **a pedido,** con «Buscar duplicados», en todo el catálogo, con el avance a la vista (00 ·
     R7.3) y «Cancelar». Hay una sola búsqueda a la vez: si otra persona ya la pidió, se ve su
     avance.
 - **R11.6** **Nada se une solo:** una sugerencia, también la de «Mismo código de barras», espera a
@@ -359,7 +359,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R11.8** **El orden y el filtro:** primero las más seguras («Mismo código de barras», «Misma
   descripción», «Claude: es el mismo», «Claude: puede ser»). Se filtra por motivo con un
   desplegable que dice la cantidad de cada motivo.
-- **R11.11** **La acción principal depende de qué tan segura es la sugerencia** (Zócalo 00 · R1.12). En las
+- **R11.11** **La acción principal depende de qué tan segura es la sugerencia** (00 · R1.12). En las
   seguras («Mismo código de barras», «Misma descripción» y «Claude: es el mismo»), **«Es el mismo» es
   el botón principal**. Las dudosas, «Claude: puede ser», van al final de la cola, también detrás de
   las que se dejaron para «Después», y en ellas **«Después» es el botón principal**, el destacado:
@@ -463,13 +463,13 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R15.1** **En el celular, «Buscar con una foto»,** al lado de la caja de búsqueda de Catálogo y de
   la de Vender (10), abre la cámara del teléfono para sacarle una foto a la pieza que trae el
   cliente. En la computadora está solo con un celular vinculado: la foto se le pide a él, como la de
-  la mercadería que llega (Zócalo 03 · R10; 11 · R7.3). Sin celular vinculado, la cámara se ve igual, con
+  la mercadería que llega (03 · R10; 11 · R7.3). Sin celular vinculado, la cámara se ve igual, con
   «Vinculá el celular»: al tocarla, ofrece vincularlo (03), en lugar de no verse.
 - **R15.2** **Claude la describe con palabras de ferretería** (qué es, el material, la medida si se
   ve): esas palabras quedan escritas en la caja y se buscan como cualquier búsqueda (R3.1). Se pueden
   corregir tipeando.
 - **R15.3** **Nunca frena:** siempre se puede tipear, también mientras se espera la respuesta, y
-  tipear la cancela. Necesita conexión y entra en el tope de la IA (Zócalo 10 · R2): sin conexión, sin
+  tipear la cancela. Necesita conexión y entra en el tope de la IA (06 · R13): sin conexión, sin
   clave o con el tope alcanzado, el botón se ve apagado y dice por qué. Con «Buscar con una foto»
   apagado en Administración, o con toda la IA apagada (06 · R13.7), también: dice «La IA está
   apagada», se busca tipeando y no es un error.
@@ -485,10 +485,10 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R16.1** **Un permiso nuevo, «Unir productos»,** en el grupo «Catálogo»: deja ver Duplicados,
   pedir «Buscar duplicados», contestar una sugerencia, unir y separar. Incluye «Ver costos» (08 ·
   R1.2): al tildarlo, se tilda solo (02 · R7.1). Como todo permiso nuevo, se le suma solo al rol
-  Administrador (Zócalo 02 · R7.4). Sin él, «Duplicados» no está en el menú (Zócalo 02 · R7.7).
+  Administrador (02 · R7.4). Sin él, «Duplicados» no está en el menú (02 · R7.7).
 - **R16.2** **El servidor controla cada pedido** (R4.2): sin el permiso lo rechaza sin cambiar nada y
   queda como intento rechazado.
-- **R16.3** **A Quién hizo qué** (Zócalo 05 · R1.1), en el grupo «Catálogo»:
+- **R16.3** **A Quién hizo qué** (05 · R1.1), en el grupo «Catálogo»:
   - **unir:** cuál quedó, los datos descartados del otro y el stock que tenía cada uno;
   - **separar:** qué proveedor se separó y cuánto stock se llevó;
   - **«Son distintos»,** con los dos productos;
@@ -508,7 +508,7 @@ diseño técnico; b1, aprobada; b2a, aprobada; b2b, aprobada; c, reglas y pantal
 - **R17.2** **La etapa c es del permiso «Duplicados e historia»** (02 · R9.2): el proveedor en uso, encontrar duplicados, unir, separar, la historia y buscar con una foto (R10 a R16). Quien no lo tiene: no ve la pestaña Duplicados, la ficha no tiene la historia ni los proveedores de un producto unido, y la búsqueda no tiene el botón de la foto. El costo de un producto unido sale del proveedor en uso para todos (02 · R9.3).
 - **R17.3** **Buscar con una foto y las sugerencias de duplicados con IA:** piden además el permiso «IA» (02 · R9.3): quien no lo tiene no ve el botón de la foto, y las sugerencias que pide salen solo de las reglas.
 - **R17.4** **Fuera de esta etapa, con la tienda (18):** desinstalar «Duplicados e historia» no deja mientras haya productos unidos: primero se separan (18 · R4.3).
-- **R17.5** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse, y la búsqueda sigue
+- **R17.5** **Quien no tiene «Atajos de teclado»** (21; 02 · R9.2) hace todo con el mouse, y la búsqueda sigue
   andando con un lector por USB (R7.6). Con ella, las teclas de la lista y de la ficha son sus atajos
   de arranque ([pantallas](screens.md)), que cada persona puede cambiar.
 

@@ -49,9 +49,9 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
   «Ajustar la caja» incluye «Ver los cierres de caja»: al tildarlo en un rol, el otro se tilda solo
   (02 · R7.1), porque para corregir un cierre hay que ver su diferencia. Como todo permiso nuevo,
-  se le suman solos al rol Administrador (Zócalo 02 · R7.4).
+  se le suman solos al rol Administrador (02 · R7.4).
 - **R1.3** **Caja aparece solo para quien puede hacer algo en ella,** como cada pestaña de Negocio
-  (R9.3, Zócalo 02 · R7.7): quien tiene «Mover dinero de la caja», «Ver los cierres de caja» (que viene con
+  (R9.3, 02 · R7.7): quien tiene «Mover dinero de la caja», «Ver los cierres de caja» (que viene con
   «Ajustar la caja») o «Cerrar la caja». Vale igual para la parte Caja del menú en la computadora y
   para la pestaña Caja de Vender en el celular (00 · R1.1). «Cierres» aparece solo con «Ver los
   cierres de caja» (R8.2). Sin «Ver los cierres de caja» se ven solo los retiros, los gastos y los
@@ -60,10 +60,10 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   esperado. En el lugar de los totales, el cajón se ve tapado, con un texto que dice quién lo puede
   ver: quien tiene «Ver los cierres de caja».
 - **R1.4** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
-  qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (Zócalo 05 · R1.2).
+  qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
   Tampoco entrega lo esperado ni el historial a quien no tiene «Ver los cierres de caja».
 - **R1.5** **Con el celular y la computadora vinculados,** la caja se espeja como cualquier pantalla
-  (Zócalo 03 · R6), también lo que se va tipeando al contar.
+  (03 · R6), también lo que se va tipeando al contar.
 
 ## 2. Qué es una caja
 
@@ -159,10 +159,10 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   mandar» y se manda solo al volver la conexión. Al llegar, el servidor calcula lo esperado y la
   diferencia, aplica el tope (R4.6) y queda el resumen (pantalla 5), que quien cerró ve con un
   aviso. Mientras se cierra sin conexión, el aviso de que no hay conexión se ve en todos los pasos,
-  en el celular y en la computadora (Zócalo 00 · R3.5). Mientras está «Sin mandar», el dispositivo
+  en el celular y en la computadora (00 · R3.5). Mientras está «Sin mandar», el dispositivo
   que cerró no muestra «La caja no se cerró» (R7.5); los demás no saben de ese cierre y lo muestran,
   y otra persona puede cerrar esa caja. Si al llegar otra persona ya había cerrado esa caja, vale el
-  primero que llegó al servidor; el otro choca y va a «Hecho sin conexión» (Zócalo 06 · R9.9) con lo
+  primero que llegó al servidor; el otro choca y va a «Hecho sin conexión» (06 · R9.9) con lo
   que se contó, donde solo se puede rechazar o marcar «Visto» (15 · R11.3): con «Visto» queda como
   recuento del cierre que valió, a la vista en él, y la diferencia aparece en el cierre siguiente.
   Quien lo hizo recibe un aviso con quién cerró y a qué hora (R4.8).
@@ -246,7 +246,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   cuenta corriente, los reintegros, los retiros, los gastos, los ingresos, los pagos a proveedores,
   el saldo a favor devuelto, los ajustes y los anulados; los recuentos; el fondo que quedó y lo que
   se sacó; los medios electrónicos (R6.1); la comparación con el posnet y el banco; la nota; lo que
-  llegó después del cierre (R7.4, R7.7); y los ajustes posteriores que lo corrigen. Lo esperado se abre en su cuenta (Zócalo 00 · R8.1).
+  llegó después del cierre (R7.4, R7.7); y los ajustes posteriores que lo corrigen. Lo esperado se abre en su cuenta (00 · R8.1).
   Arriba, a la vista, van el título con la fecha y la hora, quién cerró y desde cuándo cubre, y lo
   contado, lo esperado y la diferencia. Lo demás va en desplegables, cerrados
   al abrir, salvo lo que pide algo, que se ve abierto: la comparación con el posnet y el banco
@@ -277,30 +277,30 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
   «Ver la ganancia» incluye «Ver cómo va el negocio», «Ver costos» (08 · R1.2) y «Ver la deuda con
   proveedores» (11 · R1.2): al tildarlo en un rol, los otros tres se tildan solos (02 · R7.1). Como
-  todo permiso nuevo, se le suman solos al rol Administrador (Zócalo 02 · R7.4).
-- **R9.3** **Cada pestaña aparece solo para quien puede ver algo de ella** (Zócalo 02 · R7.7): Resumen y
+  todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4).
+- **R9.3** **Cada pestaña aparece solo para quien puede ver algo de ella** (02 · R7.7): Resumen y
   Ventas, con «Ver cómo va el negocio»; Inventario, con ese permiso, mostrando solo lo que no rota,
   o con «Ver la ganancia», entero; Compras, con «Ver la deuda con proveedores» y «Cómo va el negocio
   completo», los dos (R9.10, R18.3); «Para el
   contador», con «Ver la ganancia»; Gastos, con «Ver la ganancia» o «Cargar gastos».
-- **R9.4** **El servidor controla cada pedido** (Zócalo 02 · R7.6): sin el permiso no entrega el número, y
-  queda el intento rechazado en Quién hizo qué (Zócalo 05 · R1.2). A quien no tiene «Ver la ganancia» no le
+- **R9.4** **El servidor controla cada pedido** (02 · R7.6): sin el permiso no entrega el número, y
+  queda el intento rechazado en Quién hizo qué (05 · R1.2). A quien no tiene «Ver la ganancia» no le
   llega ninguna ganancia, tampoco dentro de un ranking ni la del día (R9.11); y a quien no tiene
   «Ver costos», ningún costo.
 - **R9.5** **Los números se calculan al abrir una pestaña y al tocar «Actualizar»;** no se actualizan
   solos (constitución, III). Cada pestaña dice de qué hora son sus números. Lo que tarda muestra su
-  avance (Zócalo 00 · R7.3).
+  avance (00 · R7.3).
 - **R9.6** **Necesita conexión.** Sin ella se ve en gris lo último que se vio en ese dispositivo, con
-  su hora y «Reintentar» (Zócalo 00 · R4.4).
+  su hora y «Reintentar» (00 · R4.4).
 - **R9.7** **Todo va en números y tablas, con un solo gráfico por pantalla:** en «Cómo va el
   negocio», el de Resumen (R10.4). Las barras finas que muestran el reparto dentro de una tabla (por
   ejemplo, la parte de cada medio de pago) no cuentan como gráfico: son parte de la tabla, que
   sigue diciendo sus números. Un dibujo sin escala, como la balanza o los billetes del cajón,
-  tampoco cuenta como gráfico. Cada número se abre en su detalle y dice de dónde sale (Zócalo 00 · R8.1).
+  tampoco cuenta como gráfico. Cada número se abre en su detalle y dice de dónde sale (00 · R8.1).
 - **R9.8** **Cada tabla se baja como planilla,** con el mismo permiso con que se ve y con los mismos
   números que se están viendo: el período y los filtros elegidos. Se baja en el dispositivo que la
   pidió. «Bajar planilla» está a la vista en cada tabla, sin letra, además de en su «Otras cosas»
-  (Zócalo 00 · R2.14).
+  (00 · R2.14).
 - **R9.9** **Con el celular y la computadora vinculados,** se espejan como cualquier pantalla (03 ·
   R6).
 - **R9.10** **La deuda con proveedores se ve con un solo permiso en todos lados:** «Ver la deuda con
@@ -329,7 +329,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
   con el mismo día del año pasado hasta la misma hora, para que a media mañana no parezca una
   caída. Con «este año», el período anterior y el mismo del año pasado son el mismo, y va una sola
   comparación. La comparación dice contra qué días y hasta qué hora es. La del mismo período del año
-  pasado está en la explicación de cómo se calculó (Zócalo 00 · R8.1), que se abre al tocar el número.
+  pasado está en la explicación de cómo se calculó (00 · R8.1), que se abre al tocar el número.
 - **R10.3** **Una venta cuenta en el día en que se hizo,** también la hecha sin conexión que llega
   después (15). Una devolución o una anulación cuenta en el día en que se hace.
 - **R10.4** **El gráfico de Resumen** muestra las ventas por día del período, contra el período
@@ -383,7 +383,7 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R13.1** **El stock vale** su cantidad por el costo de la lista vigente, sin IVA: lo que cuesta
   reponerlo hoy (08). Es un número de hoy: no depende del período. Debajo del dinero invertido, el
   mismo texto en la computadora y en el celular: «Lo que cuesta reponerlo hoy: cantidad × costo de
-  la lista vigente, sin IVA», con cuántos productos suma (Zócalo 00 · R3.2).
+  la lista vigente, sin IVA», con cuántos productos suma (00 · R3.2).
 - **R13.2** **Lo «sin contar»** (09) no se suma, y se dice cuántos productos quedan afuera, con
   acceso a verlos. Los fallados no son stock (09).
 - **R13.3** **El dinero invertido** se ve en total, por proveedor y por marca, de mayor a menor.
@@ -474,14 +474,14 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 
 ## 17. Quién hizo qué y las anomalías
 
-- **R17.1** **A Quién hizo qué** (Zócalo 05 · R1.1) va, con quién, cuándo y sus importes: cada retiro, gasto
+- **R17.1** **A Quién hizo qué** (05 · R1.1) va, con quién, cuándo y sus importes: cada retiro, gasto
   e ingreso de la caja; cada anulación de un movimiento, con su motivo; cada recuento y cada cierre,
   con lo contado, lo esperado, la diferencia, el fondo y lo que se sacó; cada comparación con el
   posnet y el banco; cada ajuste de caja, con su motivo y el cierre o el pago que corrige; cada
   gasto cargado,
   cambiado (con el antes y el después) o anulado; cada cambio en las categorías; y cada planilla
-  bajada, con qué tabla y de qué período. Mirar no se anota (Zócalo 05 · R1.3).
-- **R17.2** **Las anomalías de este capítulo** (Zócalo 06 · R9):
+  bajada, con qué tabla y de qué período. Mirar no se anota (05 · R1.3).
+- **R17.2** **Las anomalías de este capítulo** (06 · R9):
   - **«Diferencia de caja»:** un cierre cuya diferencia pasa el tope (R4.6), con lo contado, lo
     esperado, los recuentos, la nota y quién cerró.
   - **«Diferencia con el posnet o el banco»:** una comparación que pasa el tope (R6.3).
@@ -496,8 +496,8 @@ resumen de lo decidido está en [summary.md](summary.md); las pantallas, en [scr
 - **R18.1** **Para cualquiera que los use, con sus permisos:** la caja, entera (R1 a R8), salvo lo que se hace sin conexión, que pide «Trabajar sin conexión» (15; 02 · R9.2); y «Cómo va el negocio» simplificado (R18.2).
 - **R18.2** **«Cómo va el negocio», simplificado,** para quien no tiene «Cómo va el negocio completo»: Negocio → Resumen y Gastos, además de Clientes (13) y Proveedores (11). **Resumen:** el período (hoy, esta semana, este mes o este año, sin rango); de las ventas, el total, la cantidad, el promedio por venta y el reparto por medio de pago; con «Ver la ganancia», la ganancia bruta, los gastos y el resultado (R12); cada número comparado con el período anterior (R10), sin el año pasado; y un toque para ir a lo que deben los clientes (13) y, con «Ver la deuda con proveedores», a la deuda con proveedores (11). Se calcula al abrir y con «Actualizar», y cada número abre de dónde sale (R9). **Gastos:** cargar los que no salen de la caja y ver los cargados (R14), sin «todos los meses». Los permisos son los de R9.2.
 - **R18.3** **El permiso «Cómo va el negocio completo»** (02 · R9.2) suma: las pestañas Ventas, Compras, Inventario, Para el contador y Lo que no se vendió (R11, R13, R15, R16; 10 · R19.4); el rango de fechas y la comparación con el mismo período del año pasado (R10); el gráfico y el resumen en palabras (R9, R10); los gastos «todos los meses» (R14); y bajar las planillas (R9.8).
-- **R18.4** **Fuera de esta etapa, con la tienda (18):** al desinstalarla, los gastos «todos los meses» dejan de proponerse y vuelven a proponerse al instalarla de nuevo (Zócalo 07 · R4.5).
-- **R18.5** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse, también pasar de un paso
+- **R18.4** **Fuera de esta etapa, con la tienda (18):** al desinstalarla, los gastos «todos los meses» dejan de proponerse y vuelven a proponerse al instalarla de nuevo.
+- **R18.5** **Quien no tiene «Atajos de teclado»** (21; 02 · R9.2) hace todo con el mouse, también pasar de un paso
   al otro del cierre de caja. Con ella, las teclas de cada pantalla son sus atajos de arranque
   ([pantallas](screens.md)).
 

@@ -5,7 +5,7 @@ Los clientes guardados, su cuenta corriente, su saldo a favor y lo que deben. Re
 **Estado:** reglas y pantallas aprobadas (etapa 1).
 
 **Lo que ve cada rol:** el capítulo entero, cualquiera que use Clientes, con sus permisos, salvo sin
-conexión («Trabajar sin conexión»); quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el
+conexión («Trabajar sin conexión»); quien no tiene «Atajos de teclado» (21) hace todo con el
 mouse (R13; 02 · R9.2).
 
 ## Lo decidido hasta ahora
@@ -93,7 +93,7 @@ mouse (R13; 02 · R9.2).
 ### Permisos (02)
 
 - **Clientes trae:** «Administrar clientes», «Ver clientes», «Cobrar cuentas corrientes» y «Devolver
-  saldo a favor». Al instalar, todos van al Administrador (Zócalo 02 · R7.4). «Vender en cuenta corriente»
+  saldo a favor». Al instalar, todos van al Administrador (02 · R7.4). «Vender en cuenta corriente»
   y «Vender sobre el límite» son de Vender (10).
 - **Resumen y recordatorio** los manda quien tiene «Cobrar cuentas corrientes» o «Administrar
   clientes».

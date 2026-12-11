@@ -8,7 +8,7 @@ Reglas completas en [rules.md](rules.md); sus pantallas, por su funcionalidad, e
 **Estado:** etapa a, reglas, pantallas y diseño técnico aprobados; se está programando; etapas b y c,
 reglas y pantallas aprobadas (etapa 1).
 
-**Lo que ve cada rol:** la etapa a, cualquiera que use Listas, con sus permisos. Con su permiso cada una (02 · R9.2): «Lectores generados por IA» (que incluye «IA»), «Otros formatos y ofertas», «Productos propios y combos» (la lista propia; sin él no se ven los productos propios, los servicios ni los combos en ningún lado, y armar un combo pide además «Cambiar los datos de un producto») y «Productos en dólares»; lo que dejan en los datos (una oferta, una lista en dólares) vale para todos (R17). Quien no tiene «Atajos de teclado» (Zócalo 13) hace todo con el mouse.
+**Lo que ve cada rol:** la etapa a, cualquiera que use Listas, con sus permisos. Con su permiso cada una (02 · R9.2): «Lectores generados por IA» (que incluye «IA»), «Otros formatos y ofertas», «Productos propios y combos» (la lista propia; sin él no se ven los productos propios, los servicios ni los combos en ningún lado, y armar un combo pide además «Cambiar los datos de un producto») y «Productos en dólares»; lo que dejan en los datos (una oferta, una lista en dólares) vale para todos (R17). Quien no tiene «Atajos de teclado» (21) hace todo con el mouse.
 
 ## Cada regla en una línea (etapa a)
 
@@ -81,7 +81,7 @@ reglas y pantallas aprobadas (etapa 1).
   entran en el tope: alcanzado, no se generan, la lista espera con su anomalía y las que ya tienen
   lector siguen andando. La que quedó sin leer se reintenta a mano, con «Probar de nuevo con la IA»,
   que pide «Cargar listas» y «Lectores generados por IA».
-- **La IA se apaga:** entera o por uso, en Administración (Zócalo 10 · R1). Con «Lectores de listas»
+- **La IA se apaga:** entera o por uso, en Administración (06 · R13). Con «Lectores de listas»
   apagado, las listas se leen con los lectores que ya hay y con el automático; la que ninguno lee
   espera como «No se pudo leer», con «La IA está apagada», sin anomalías de la IA, hasta que haya
   un lector de una versión nueva: es la única excepción a que todo se pueda hacer sin IA, y vale
@@ -89,7 +89,7 @@ reglas y pantallas aprobadas (etapa 1).
   modelo: apagado, la IA sigue escribiendo lectores y la lista «Con una pregunta» espera. La vuelta
   que termina en la primera pregunta de la IA es de los lectores; desde el primer mensaje de una
   persona, del chat. Los
-  cinco usos arrancan prendidos (R10.16, R10.17, Zócalo 10 · R2.12).
+  cinco usos arrancan prendidos (R10.16, R10.17, 06 · R13.10).
 - **La clave:** nunca se vuelve a mostrar (solo sus últimos 4 caracteres, con «Cambiar», «Quitar» y
   «Probar»), se guarda cifrada y no llega a la aplicación. La cambia solo quien tiene un permiso
   propio, «Cambiar la clave de la IA», que no se suma al rol Administrador: lo tiene el rol

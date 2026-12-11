@@ -47,7 +47,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   | Devolver saldo a favor | Devolverle a un cliente su saldo a favor en efectivo |
 
   «Administrar clientes» incluye «Ver clientes»: al tildarlo en un rol, «Ver clientes» se tilda solo
-  (02 · R7.1). Como todo permiso nuevo, se le suman solos al rol Administrador (Zócalo 02 · R7.4). «Vender
+  (02 · R7.1). Como todo permiso nuevo, se le suman solos al rol Administrador (02 · R7.4). «Vender
   en cuenta corriente» y «Vender sobre el límite» son de Vender (10 · R1.2).
 - **R1.3** **Sin ninguno de estos permisos, cualquiera con sesión ve** la lista de clientes con el
   nombre, el teléfono y el saldo de cada uno (lo que debe o lo que tiene a favor, y si está
@@ -56,17 +56,17 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R1.4** **El alta rápida** (R3.1) la hace cualquiera con «Vender» (10), sin «Administrar
   clientes».
 - **R1.5** **El servidor controla cada pedido:** sin el permiso lo rechaza sin cambiar nada, diciendo
-  qué permiso hace falta (Zócalo 02 · R7.6), y queda como intento rechazado en Quién hizo qué (Zócalo 05 · R1.2).
+  qué permiso hace falta (02 · R7.6), y queda como intento rechazado en Quién hizo qué (05 · R1.2).
   Tampoco entrega los datos que pide «Ver clientes» a quien no lo tiene.
-- **R1.6** **Lo que no se puede usar no aparece** (Zócalo 02 · R7.7): cada acción se ve solo para quien
+- **R1.6** **Lo que no se puede usar no aparece** (02 · R7.7): cada acción se ve solo para quien
   tiene su permiso.
 - **R1.7** **Con el celular y la computadora vinculados,** las pantallas se espejan como cualquiera
-  (Zócalo 03 · R6). WhatsApp se abre en el dispositivo donde se tocó el botón.
+  (03 · R6). WhatsApp se abre en el dispositivo donde se tocó el botón.
 - **R1.8** **Cada dato de la ficha se guarda al cambiarlo,** sin botón «Guardar», con «Deshacer»
-  durante 5 segundos, como los ajustes de Administración (Zócalo 06 · R2.1). Un valor que no vale no se
+  durante 5 segundos, como los ajustes de Administración (06 · R2.1). Un valor que no vale no se
   guarda y se dice en el lugar por qué. Lo que no se deshace se confirma antes (R10.1, R10.6).
 - **R1.9** **La lista se busca mientras se escribe,** por nombre, teléfono o CUIT, sin distinguir
-  acentos ni mayúsculas (Zócalo 00 · R7.4), y se baja de a partes. Los clientes dados de baja no aparecen,
+  acentos ni mayúsculas (00 · R7.4), y se baja de a partes. Los clientes dados de baja no aparecen,
   salvo con su filtro (R10.4).
 - **R1.10** **Los filtros de la lista:** «Con deuda», «Atrasados» (R5.5), «Con saldo a favor» y
   «Dados de baja», que además deja elegir «con deuda o saldo» (R10.4). Son excluyentes: hay uno por
@@ -89,7 +89,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   pide «Administrar clientes».
 - **R2.6** **La ficha muestra:** los datos; el saldo con su cuenta (R5.7); las ventas, los pagos, los
   presupuestos y los pedidos del cliente (10); lo que más compra; y «Cobrar» (R7), a la vista, y «Resumen» (R9.1)
-  y «Recordar» (R9.4), en el «…» («Otras cosas») de la ficha (Zócalo 00 · R2.14). Cada parte se ve según el permiso de quien mira (R1.2, R1.3): sin «Ver
+  y «Recordar» (R9.4), en el «…» («Otras cosas») de la ficha (00 · R2.14). Cada parte se ve según el permiso de quien mira (R1.2, R1.3): sin «Ver
   clientes» se ven el nombre, el teléfono, el saldo con su cuenta y los pagos.
 - **R2.7** **«Lo que más compra»** son los productos que más veces llevó el cliente, con las unidades
   y la última vez, de más a menos.
@@ -146,7 +146,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   y «más de 60» días. Los días de la «Deuda anterior» (R6) se cuentan desde que se cargó, no desde
   la fecha que se le puso. Esos tramos son fijos: no cambian con el ajuste del atraso (R5.5) ni se
   ajustan en Administración.
-- **R5.8** **Todo número de la cuenta dice de dónde sale** (Zócalo 00 · R8.1): el saldo se abre en las
+- **R5.8** **Todo número de la cuenta dice de dónde sale** (00 · R8.1): el saldo se abre en las
   ventas, los pagos y los demás movimientos que lo forman.
 - **R5.9** **Quitarle la cuenta corriente a un cliente que debe** se puede: avisa cuánto debe y deja
   hacerlo. Desde ese momento no se le vende en cuenta corriente, y sigue debiendo: la deuda se ve,
@@ -228,7 +228,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   «Deshacer». **Si el cliente tiene saldo a favor que salió de un cambio sin la venta** (10 · R16.2),
   devolverlo en efectivo abre la anomalía «Saldo de un cambio sin la venta devuelto» (R12.2): por ahí
   podría salir dinero del cajón por un producto que nunca entró.
-- **R8.5** **El saldo a favor dice de dónde sale** (Zócalo 00 · R8.1): cada suma y cada resta, con su fecha
+- **R8.5** **El saldo a favor dice de dónde sale** (00 · R8.1): cada suma y cada resta, con su fecha
   y lo que la causó.
 - **R8.6** **Un cliente no debe y tiene saldo a favor a la vez:** el saldo se aplica solo a la deuda
   y queda un único número, lo que debe o lo que tiene a favor. Si a un cliente que debe le aparece
@@ -312,17 +312,17 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 - **R11.5** **Necesitan conexión:** cambiar datos, habilitar o quitar la cuenta, el límite, el
   descuento, cargar o anular la «Deuda anterior», anular un pago, devolver saldo a favor, mandar un
   resumen o un recordatorio, unir, dar de baja, reactivar y borrar datos. Sin conexión esas
-  acciones se ven grises (Zócalo 00 · R4.4).
+  acciones se ven grises (00 · R4.4).
 
 ## 12. Quién hizo qué y las anomalías
 
-- **R12.1** **A Quién hizo qué** (Zócalo 05 · R1.1) va, con quién y cuándo: cada alta (y si fue rápida o por
+- **R12.1** **A Quién hizo qué** (05 · R1.1) va, con quién y cuándo: cada alta (y si fue rápida o por
   el padrón); cada cambio de datos, diciendo qué dato cambió; habilitar o quitar la cuenta
   corriente; el límite y el descuento, con el valor anterior y el nuevo; la «Deuda anterior», con su
   fecha y su importe, y su anulación, con su motivo; cada pago, con su importe, sus medios y a qué
   ventas se aplicó; cada anulación de un pago, con su motivo; el saldo a favor devuelto, con su
   importe; cada unión, con cuál quedó y qué pasó del otro; cada baja y cada reactivación; y cada
-  borrado de datos, sin los datos borrados. Mirar una ficha o mandar un resumen no se anota (Zócalo 05 ·
+  borrado de datos, sin los datos borrados. Mirar una ficha o mandar un resumen no se anota (05 ·
   R1.3).
 - **R12.3** **Los datos personales: la única lista de Ferrebress** (punto «Lo privado»):
   - **de un cliente:** el nombre, el teléfono, el DNI o CUIT, la razón social, el domicilio, el
@@ -340,7 +340,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
   | Una IA conectada (19 · R4.2) | El nombre del cliente |
 
   El borrado a pedido (R10.6) borra los de un cliente.
-- **R12.2** **Las anomalías de este capítulo** (Zócalo 06 · R9):
+- **R12.2** **Las anomalías de este capítulo** (06 · R9):
   - **«Se pasó del límite de cuenta corriente»:** una venta con conexión que dejó la deuda sobre el
     límite, hecha con «Vender sobre el límite» (R5.3), con el cliente, el límite, la deuda y quién
     la hizo.
@@ -359,7 +359,7 @@ saber cuánto debe alguien, más rápido que buscarlo en él. El resumen de lo d
 
 - **R13.1** **Este capítulo lo tiene cualquiera que use Clientes,** entero, con sus permisos, salvo lo hecho sin conexión (R11), que pide «Trabajar sin conexión» (15; 02 · R9.2).
 - **R13.2** **Quien no tiene «Trabajar sin conexión»** necesita conexión para cobrar una cuenta corriente, como para vender (10 · R20.3).
-- **R13.3** **Quien no tiene «Atajos de teclado»** (Zócalo 13; 02 · R9.2) hace todo con el mouse. Con ella, las teclas de
+- **R13.3** **Quien no tiene «Atajos de teclado»** (21; 02 · R9.2) hace todo con el mouse. Con ella, las teclas de
   cada pantalla son sus atajos de arranque ([pantallas](screens.md)).
 
 ## Escenarios

@@ -9,11 +9,11 @@ en [rules.md](rules.md); acá se nombran por su número.
 Valen para todas, salvo que se diga otra cosa:
 
 - **En el celular y en la computadora,** con las mismas reglas y los mismos textos, cortos en los
-  dos: lo que explica va en una ayuda «?» o en un desplegable (Zócalo 00 · R3.2). En la computadora todo se hace con el mouse y, con el permiso «Atajos de teclado» (Zócalo 13; 02 · R9.2), también con el teclado; en el
+  dos: lo que explica va en una ayuda «?» o en un desplegable (00 · R3.2). En la computadora todo se hace con el mouse y, con el permiso «Atajos de teclado» (21; 02 · R9.2), también con el teclado; en el
   celular, con una mano y sin desplazarse al costado.
-- **Los estados de siempre:** cargando (Zócalo 00 · R7), sin conexión (gris con lo último que se vio y
-  «Reintentar», R1.5; salvo recibir a mano, R11.1), sin permiso (Zócalo 00 · R1.8; Zócalo 02 · R7.7) y vacía (su título y la acción;
-  la explicación en «?», Zócalo 00 · R3.6).
+- **Los estados de siempre:** cargando (00 · R7), sin conexión (gris con lo último que se vio y
+  «Reintentar», R1.5; salvo recibir a mano, R11.1), sin permiso (00 · R1.8; 02 · R7.7) y vacía (su título y la acción;
+  la explicación en «?», 00 · R3.6).
 - **Se espejan** con el celular y la computadora vinculados (R1.6).
 - **Lo que no se puede usar no se ve:** cada pantalla y cada acción aparecen solo para quien tiene
   su permiso (R1.2, R1.3). Los precios y los costos, solo con «Ver costos».
@@ -62,7 +62,7 @@ mercadería» llega a los que esperan mercadería desde «Recibir» (pantalla 4)
 **Muestra:**
 
 - Arriba, dos filtros chicos, cada uno con su cantidad: «Esperan mercadería» y «Atrasados». Filtran
-  al tocarlos; tocar de nuevo saca el filtro. Se ven solo los que tienen algo (Zócalo 00 · R3.7).
+  al tocarlos; tocar de nuevo saca el filtro. Se ven solo los que tienen algo (00 · R3.7).
 - Los pedidos, del más nuevo al más viejo, cada uno con su proveedor, su estado (R4.6), su fecha,
   cuántos días lleva si espera mercadería, «Atrasado» si corresponde (R4.9), cuántos renglones
   tiene y cuántos llegaron.

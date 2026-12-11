@@ -176,7 +176,7 @@ las flechas no se cambia (R5.2).
 ## 7. Dar y sacar el permiso, y el espejo
 
 - **R7.2** **Al darle el permiso a un rol de la persona,** los atajos valen en todas sus computadoras
-  con su próximo pedido al servidor, sin recargar (00 · R12.6).
+  con su próximo pedido al servidor, sin recargar (02 · R7.8).
 - **R7.3** **Al sacárselo,** cada computadora de la persona vuelve a lo de R1.3 con su próximo
   pedido; lo que había elegido queda guardado y vuelve cuando se lo dan de nuevo (02 · R9.5).
 - **R7.4** **Con «Espejo»** (03 · R6), cada dispositivo usa sus teclas: el celular no tiene, y lo que

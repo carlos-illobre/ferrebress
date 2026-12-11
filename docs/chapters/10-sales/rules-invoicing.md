@@ -71,7 +71,7 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
   cambia la factura: la venta se factura entera.
 - **R10.13** **El CUIT del negocio y el certificado de ARCA** los carga solo quien tiene «Cargar el
   certificado de ARCA», un permiso del grupo «Administración» que no se le suma al rol
-  Administrador: lo tiene el rol Superadministrador, y lo da solo quien lo tiene (02 · R7.4, Zócalo 02 · R7.14).
+  Administrador: lo tiene el rol Superadministrador, y lo da solo quien lo tiene (02 · R7.4, R7.14).
   Se cargan en Administración (06 · R16.3). El certificado se guarda cifrado, no llega a la aplicación y no se vuelve
   a mostrar: se ve solo si está cargado y hasta cuándo vale, con «Cambiar» y «Probar». Sin
   certificado, o con uno vencido, se vende igual y las facturas quedan pendientes, con su anomalía
@@ -116,12 +116,12 @@ cliente (R11). La numeración de reglas y de escenarios es la del capítulo.
 - **R11.8** **Necesita conexión.** Sin ella, «Mandar la factura» está en gris (R8.6).
 - **R11.9** **Cada factura enviada o reenviada** va a Quién hizo qué, con la venta y el comprobante,
   sin el teléfono, que es un dato personal (05 · R2.5; 13 · R12.3). Bajar el PDF no se anota
-  (Zócalo 05 · R1.3).
+  (05 · R1.3).
 - **R11.10** **Mandar por WhatsApp es uno solo para toda la aplicación:** la factura, el presupuesto
   (R17), el aviso de un pedido (R18), el pedido a un proveedor (11), el recordatorio y el resumen de
   cuenta de un cliente (13) y el resumen del cierre (14) se mandan de la misma forma, y cada uno
   pone su número y su mensaje. Lo que se ve para mandarlo lleva textos cortos en la computadora y
-  en el celular, con lo que explica en su ayuda «?» (Zócalo 00 · R3.2). El mensaje que se manda es el
+  en el celular, con lo que explica en su ayuda «?» (00 · R3.2). El mensaje que se manda es el
   mismo desde los dos.
 
 ## Escenarios
