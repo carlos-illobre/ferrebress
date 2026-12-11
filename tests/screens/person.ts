@@ -8,6 +8,7 @@ export const administrator = {
     'roles.manage',
     'offline.work',
     'settings.change',
+    'keyboard-shortcuts.use',
   ],
   rolesChangedBy: null,
   rolesChangedAt: null,
