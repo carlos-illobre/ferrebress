@@ -1,6 +1,6 @@
 // Los tipos de acción que anota la plataforma, para cualquier módulo, en Quién hizo qué: los
 // pedidos frenados por un límite, los que no venían de la aplicación y los permisos que faltaron.
-import { catalog } from '../assembly/permissions.ts';
+import { catalog } from '../contracts/permissions/permission-catalog/provided-catalog.ts';
 import { type Entry, text } from './kinds.ts';
 
 const topics: Record<string, string> = {

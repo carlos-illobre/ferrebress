@@ -1,7 +1,7 @@
 // La forma de lo que entra y sale de las rutas de roles (02 · R7; diseño de 02, § 18). Estricta: un
 // campo que no está (`system`, por ejemplo) no se acepta. Las listas, sin repetidos y con tope.
 import * as z from 'zod/mini';
-import { catalog, type PermissionId } from '../assembly/permissions.ts';
+import { catalog, type PermissionId } from './permissions/permission-catalog/provided-catalog.ts';
 
 const version = z.int().check(z.minimum(1), z.maximum(2 ** 31 - 1));
 const distinct = <T>(list: T[]) => new Set(list).size === list.length;

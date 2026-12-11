@@ -5,8 +5,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { generate, Logger, PostgresDialect } from 'kysely-codegen';
-import { createModules } from './assembly/modules.ts';
-import { inMemoryUrl, migrate, openDatabase } from './platform/storage/db.ts';
+import { inMemoryUrl, migrate, openDatabase } from '../platform/storage/db.ts';
+import { createModules } from './modules.ts';
 
 // Lo que la base no sabe y el código sí: los valores que puede tener una columna de texto.
 const overrides = {

@@ -3,6 +3,8 @@
 // cuando los haya, solo se conectan acá. Queda fuera de la cobertura: lo que arma se prueba en
 // assembly/ y en cada módulo (vitest.config.ts).
 
+// Primero, lo que lo genérico recibe del armado: antes de que cargue cualquier módulo (assembly.md § 6).
+import '@ferrebress/shared/assembly/provide';
 import { setBusinessTimeZone } from '@ferrebress/shared/time/business';
 import { serve } from '@hono/node-server';
 import { boot } from './assembly/boot.ts';

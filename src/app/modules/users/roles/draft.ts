@@ -2,7 +2,10 @@
 // rol hasta «Guardar rol». Reglas sin pantalla: sale de un rol, de nada o de duplicar otro; cambia
 // con funciones puras; dice si hay algo para guardar, lo que ya se sabe que no se puede (R7.3,
 // R7.5, E56) y arma el pedido con solo lo que cambió, así no pisa lo que otro cambió mientras tanto.
-import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
+import {
+  catalog,
+  type PermissionId,
+} from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import type { RoleRow } from '@ferrebress/shared/contracts/roles';
 
 type Fields = { name: string; description: string; permissions: PermissionId[] };

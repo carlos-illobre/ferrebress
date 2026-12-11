@@ -68,6 +68,18 @@ export const catalog = createPermissionCatalog([...usersPermissions, ...salesPer
   `audit-log.view` sigue incluyendo `price-lists.costs` hasta que E1a.23 ponga `shownWith` en Quién hizo
   qué.
 
+**Cómo le llega a lo genérico** (E1a.41, T152): ningún módulo importa `src/shared/assembly/`. Lo genérico
+lee el catálogo de `contracts/permissions/permission-catalog/provided-catalog.ts` (`catalog`,
+`PermissionId`), los ajustes de `contracts/settings/setting-registry/provided-settings.ts` (`settings`,
+`SettingKey`) y, en la aplicación, Usuarios lee el texto del único Superadministrador de su
+`fixed-roles.ts`; cada uno es un `provided()` (`src/shared/provided/`) que falla con su nombre si se lee
+antes de que llegue. `src/shared/assembly/provide.ts` da los dos primeros y `src/app/assembly/provide.ts`
+le suma el texto; el `main.ts` de cada lado importa el suyo primero, sin nombres: así corre antes que
+cualquier módulo, también los que los leen al cargarse (los contratos de los roles y de los ajustes). Las
+pruebas lo importan desde su `testing/setup.ts`. Los tipos llegan igual: los
+identificadores de los permisos y los ajustes los suma `provide.ts` con `declare module` a
+`ProvidedPermissions` y `ProvidedSettings`; sin el armado, son cualquier texto.
+
 ### 3.2. `src/server/assembly/`
 
 | Archivo | Qué exporta | Qué hace |
@@ -75,6 +87,7 @@ export const catalog = createPermissionCatalog([...usersPermissions, ...salesPer
 | `modules.ts` | `createModules(options)` | Crea los módulos en el orden de la arquitectura (1 `users` … 12, después los de la ferretería), le pasa a cada uno las fachadas de los anteriores y llena los puertos hacia adelante cuando ya existe quien los llena. Devuelve los módulos en ese orden, los puertos, lo que junta lo compartido (`registries`: `catalog`, `fixedRoles`, `headerFields`) y las fachadas que usan las pruebas |
 | `ports.ts` | `createPorts()` | Cada puerto hacia adelante, con su nombre, el módulo que lo pide y el que lo llena; `unfilled()` dice los que quedaron sin llenar |
 | `check.ts` | `checkRegistries(...)` | El control del servidor (§ 4) |
+| `table-types.ts`, `db-types.ts` | `writeTableTypes`, `findStaleTableTypes` | Los tipos de las tablas desde las migraciones de todos los módulos (ADR-018): están acá porque recorren la lista de `createModules`; `db-types.ts` es su entrada (`pnpm db:types`) y, como un `main.ts`, importa primero `provide.ts` |
 | `boot.ts` | `boot(config, assembled, options)` | Lo que corre al arrancar, en orden: el control de los registros (§ 4), **antes de tocar la base**, así un registro mal escrito no llega a escribir nada; las migraciones y el `register` de cada módulo, en el orden de la lista (`createServer` de `app.ts`); el arranque de los roles fijos (users.md § 25.3) con `catalog` y `fixedRoles`; y, con `E2E_FIRST_ADMIN_EMAIL`, la primera persona de las pruebas de punta a punta. Lo usan `main.ts` y el servidor de las pruebas |
 
 **Cada módulo del servidor exporta, desde su `index.ts`:**
@@ -173,7 +186,10 @@ No aplican: el armado corre una vez, al arrancar, sin red.
 - **El control de § 4** impide que un registro quede con un `need` que no existe, que el servidor
   tomaría como «sin permiso»: arrancar falla antes.
 - **T152:** `pnpm imports` rechaza que un módulo genérico importe `assembly/` o un módulo de la
-  ferretería, y que algo que no sea un `main.ts` o una prueba importe `assembly/`.
+  ferretería, y que algo que no sea un `main.ts` o una prueba importe `assembly/`. Hoy rige la regla
+  `el-armado-solo-desde-main`: nada fuera de `assembly/`, los `main.ts` y `testing/` importa `assembly/`
+  (cubre también a lo genérico). La de lo genérico contra los módulos de la ferretería espera a que
+  se arregle lo que hoy la rompe (T152, en el plan del proyecto).
 
 ## 7. Metas de performance
 

@@ -1,7 +1,7 @@
 // El ícono de cada permiso y de cada grupo del catálogo (02 · R7.1): el mismo en «Sin permiso» y en la
 // pestaña Roles. Los de la maqueta elegida (la 1.5, people.js; una prueba los compara); los que la
 // maqueta no tiene, elegidos entre los que dibujan las vistas.
-import type { PermissionId } from '@ferrebress/shared/assembly/permissions';
+import type { PermissionId } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import type { IconName } from '../../platform/view/icon-name.ts';
 
 export const permissionIcons: Record<PermissionId, IconName> = {

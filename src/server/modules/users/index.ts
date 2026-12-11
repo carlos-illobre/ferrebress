@@ -3,7 +3,10 @@
 // olvida lo que recordaba sin que users lo conozca; y declara `user.sessions-cut`, que publica
 // sign-in desde las rutas de Usuarios. El arranque de los roles fijos y la primera persona de las pruebas
 // de punta a punta los corre el armado (server/assembly/boot.ts), después de registrar todos los módulos.
-import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
+import {
+  catalog,
+  type PermissionId,
+} from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import type { Kysely } from 'kysely';
 import type { Platform, ServerModule } from '../../platform/modules.ts';
 import { createActive } from './active.ts';

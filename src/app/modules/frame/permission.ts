@@ -1,8 +1,12 @@
 // Los permisos en el marco, sin HTML (02 · R7.7, R7.8): qué se mira (lo de adentro con su propio
 // permiso), «Sin permiso» al abrir por la dirección algo que no puede usar y «Ya no tenés permiso»
 // cuando se lo sacan con la pantalla abierta.
-import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
+
 import { can } from '@ferrebress/shared/contracts/can';
+import {
+  catalog,
+  type PermissionId,
+} from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import type { HoldersResponse } from '@ferrebress/shared/contracts/roles';
 import type { Person } from '@ferrebress/shared/contracts/sign-in';
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';

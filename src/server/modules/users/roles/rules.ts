@@ -1,7 +1,7 @@
 // Las reglas de los roles, sin tecnología (02 · R7, R1.3; diseño de 02, §§ 16, 19 y 25.5): cómo se
 // limpia un nombre o una descripción, quién tiene más permisos que quién, si un cambio da algo, si da
 // lo cerrado sin tenerlo, y si deja al sistema sin quien administre o sin Superadministrador.
-import { catalog } from '@ferrebress/shared/assembly/permissions';
+import { catalog } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import { cleanText } from '@ferrebress/shared/text/clean';
 
 // Los permisos del Superadministrador (02 · R7.4): lo cerrado.

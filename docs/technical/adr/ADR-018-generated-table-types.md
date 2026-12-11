@@ -27,7 +27,8 @@ del servidor), usando su API sobre un PGlite en memoria:
 1. **`pnpm db:types`** abre un PGlite, corre las migraciones de todos los módulos con el mismo
    `migrate` del servidor y escribe, por cada esquema, `src/server/modules/<module>/tables.generated.ts`,
    solo con las tablas de ese esquema y sin las de migraciones. Lo hacen
-   `src/server/table-types.ts` y su entrada, `src/server/db-types.ts`.
+   `src/server/assembly/table-types.ts` y su entrada, `src/server/assembly/db-types.ts`: están en el
+   armado porque recorren la lista de los módulos.
 2. **El `data.ts` de cada módulo** toma sus tipos de ahí y elige con `Pick` las tablas que usa.
 3. **Lo que la base no sabe** (como los valores de `device_link.pairings.paired_by`) se declara en
    `table-types.ts`, no en el archivo generado, que nunca se edita a mano. `bytea` se lee como

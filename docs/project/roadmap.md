@@ -148,7 +148,15 @@ paralelo»).
   qué carpeta de `src/shared/` es de cuál se decide ahí. Lo que hoy lo rompe se arregla en la misma
   tarea, sin cambiar lo que hace la aplicación (arquitectura, «Lo genérico y lo de la
   ferretería»; ADR-025). Toca código común: se toma «Código común» antes. Antes de seguir programando
-  módulos genéricos (etapa 4).
+  módulos genéricos (etapa 4). **Ya está** la mitad del armado (E1a.41): nadie fuera de `assembly/`, los
+  `main.ts` y las pruebas importa `assembly/` (regla `el-armado-solo-desde-main`). **Falta** la regla de lo
+  genérico contra la ferretería, con la lista de los módulos genéricos en `.dependency-cruiser.cjs`, y
+  arreglar lo que hoy la rompe, cada uno con su registro (hace falta diseñarlos): `shared/audit-log/index.ts`
+  junta los tipos de acción de `price-lists.ts` y `products.ts`; `contracts/administration.ts` reexporta
+  los rangos de `settings/catalog.ts` y `settings/price-lists.ts`, y la Administración de la aplicación
+  (`logic.ts`) usa `pricing/rounding`; Anomalías de la aplicación (`summary.ts`, `rows.ts`) importa
+  `price-lists` y su contrato (el registro de los tipos de anomalía es de G2, assembly.md § 3.1); y
+  `views/basic/administration/Slot.tsx` baja las pantallas de `price-lists`.
 
 - [ ] T121 [agente] Bajar el tiempo de despliegue de ~5 min a ~2 min (análisis del 2026-11-04, sobre 17
   corridas), sin desplegar nada que no pasó el control: (1) construir las imágenes en paralelo con el

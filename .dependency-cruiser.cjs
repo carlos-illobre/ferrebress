@@ -1,7 +1,19 @@
 // Qué puede importar a qué (ADR-016, arquitectura).
+
+// El armado (assembly.md): donde la ferretería junta lo que registra cada módulo.
+const assembly = '^src/(shared|server|app)/assembly/';
+
 /** @type {import('dependency-cruiser').IConfiguration} */
 module.exports = {
   forbidden: [
+    // Lo genérico no conoce el armado de la ferretería (ADR-025, T152): lo que necesita de él se lo da
+    // el `main.ts` de cada lado al arrancar, y las pruebas, desde su `testing/` (assembly.md § 6).
+    {
+      name: 'el-armado-solo-desde-main',
+      severity: 'error',
+      from: { pathNot: [assembly, '^src/(server|app)/main\\.ts$', '/testing/'] },
+      to: { path: assembly },
+    },
     { name: 'sin-ciclos', severity: 'error', from: {}, to: { circular: true } },
     {
       name: 'app-y-server-solo-comparten-shared',

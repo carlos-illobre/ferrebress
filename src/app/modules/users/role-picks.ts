@@ -1,7 +1,10 @@
 // Elegir roles (R3.3, R7.5), resuelto para cualquier vista: cada rol con si está elegido, tildar o
 // destildar uno, lo que va a poder con los elegidos (y de cuáles le viene cada permiso) y lo que
 // cambia contra los que tiene.
-import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
+import {
+  catalog,
+  type PermissionId,
+} from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import type { RoleRow, RoleSummary } from '@ferrebress/shared/contracts/roles';
 
 // `locked`: lo tiene o no, y no se puede cambiar (02 · R7.14).

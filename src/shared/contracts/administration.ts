@@ -3,9 +3,9 @@
 // valor de arranque, sus opciones o su rango. La comparten el servidor, que valida y guarda, y la
 // aplicación, que muestra y valida antes de mandar.
 import * as z from 'zod/mini';
-import { type SettingKey, settings } from '../assembly/settings.ts';
 import type { Need } from './can.ts';
 import type { SettingDef } from './settings/setting-registry/create-setting-registry.ts';
+import { type SettingKey, settings } from './settings/setting-registry/provided-settings.ts';
 import { sessionMaxOptions } from './settings/sign-in.ts';
 
 export {

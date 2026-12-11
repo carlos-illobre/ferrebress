@@ -2,7 +2,7 @@
 // R1.9): los grupos del registro en su orden, con su letra, y en cada uno sus ajustes que llegaron, cada
 // uno con su nombre, su ayuda «?», su rango corto («1 a 365 días», 06 · E95) y su control; más
 // los paneles que ponen otros módulos en ese grupo. Un grupo sin nada no va. Puro, sin pedidos.
-import { settings as registry } from '@ferrebress/shared/assembly/settings';
+
 import {
   offlineHoursOptions,
   pairingDaysRange,
@@ -14,6 +14,7 @@ import {
   sessionMaxOptions,
   settingList,
 } from '@ferrebress/shared/contracts/administration';
+import { settings as registry } from '@ferrebress/shared/contracts/settings/setting-registry/provided-settings';
 import { numberSettings, numberUnits, shown, thousands } from './logic.ts';
 import { zonePlace } from './panel-lines.ts';
 import { groupTexts } from './texts.ts';

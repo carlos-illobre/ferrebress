@@ -2,7 +2,10 @@
 // activa (la unión de sus roles), guardados en memoria hasta que cambian; si una persona tiene más
 // que otra (R7.11); los roles de cada una para las pastillas (R3.1); quiénes tienen un permiso y
 // quiénes lo dan («Sin permiso», R7.7; lo cerrado, 02 · R7.14). Lo que cambia los roles al arrancar está en boot.ts.
-import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
+import {
+  catalog,
+  type PermissionId,
+} from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import type { HoldersResponse, RoleSummary } from '@ferrebress/shared/contracts/roles';
 import type { Kysely } from 'kysely';
 import { createGuardedMemory } from '../../../platform/memory.ts';

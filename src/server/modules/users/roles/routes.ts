@@ -3,7 +3,7 @@
 // el límite de cambios de Usuarios; lo que da algo pide Google o la huella reciente (R3.8). Cada
 // cambio queda en la auditoría con lo de antes y lo de después, con nombres (así se lee aunque el
 // rol se borre); cada rechazo, una vez por minuto por motivo y por quien lo pide.
-import { catalog } from '@ferrebress/shared/assembly/permissions';
+import { catalog } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import {
   changeRoleBody,
   createRoleBody,

@@ -2,7 +2,10 @@
 // resuelto para cualquier vista: qué hay que corregir y el motivo de cada cosa, quiénes lo tienen y
 // qué les pasa al guardar, cada grupo de permisos con lo tildado y lo que queda atado, la vista previa
 // y el resumen del celular.
-import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
+import {
+  catalog,
+  type PermissionId,
+} from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import { maxRoleDescription, maxRoleName } from '@ferrebress/shared/contracts/roles';
 import type { PersonRow } from '@ferrebress/shared/contracts/users';
 import { initialsOf } from '../logic.ts';

@@ -4,7 +4,7 @@
 // (02 · R7.14), se deshace; el Superadministrador no pierde lo suyo (R7.15). Cada cambio deja en la
 // auditoría lo de antes y lo de después, con nombres e id, así se lee aunque el rol se renombre o se
 // borre.
-import { catalog } from '@ferrebress/shared/assembly/permissions';
+import { catalog } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import { maxRoleDescription, maxRoleName, maxRoles } from '@ferrebress/shared/contracts/roles';
 import { newId } from '../../../platform/ids.ts';
 import type { Platform } from '../../../platform/modules.ts';

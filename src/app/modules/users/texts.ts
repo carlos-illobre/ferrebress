@@ -1,8 +1,8 @@
 // Los textos de Usuarios (maquetas aprobadas de 02, users-a/final). Largos en la computadora, que
 // explican; cortos en el celular (00 · R3). Los del servidor no llegan a la pantalla: cada error
 // tiene su texto acá.
-import { soleSuperadminNote } from '@ferrebress/shared/assembly/roles';
 import type { Words } from '../../platform/view/words.ts';
+import { fixedRoleTexts } from './fixed-roles.ts';
 
 const words = (long: string, short: string): Words => ({ long, short });
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -96,7 +96,7 @@ export const cardTexts = {
   usedPhone: (since: string | undefined) => (since ? `Usado ${since}` : 'Todavía no se usó'),
   selfNote: 'No te podés dar de baja vos: lo tiene que hacer otro Administrador.',
   // El único Superadministrador activo (02 · R7.4, R7.11): lo pone la ferretería.
-  soleSuperadminNote,
+  soleSuperadminNote: fixedRoleTexts.soleSuperadminNote,
   activate: 'Dar de alta',
   deactivate: 'Dar de baja',
   delete: 'Borrar el alta',
@@ -127,7 +127,7 @@ export const refusalTexts: Record<string, string> = {
   'superadmin-permissions': 'El Superadministrador conserva siempre sus permisos propios.',
   'superadmin-only':
     'Los permisos propios del Superadministrador son solo de su rol: no se suman a otro.',
-  'sole-superadmin': `${soleSuperadminNote}: primero dale el rol Superadministrador a otra persona que ya haya entrado.`,
+  'sole-superadmin': `${fixedRoleTexts.soleSuperadminNote}: primero dale el rol Superadministrador a otra persona que ya haya entrado.`,
   'no-roles': 'Elegí al menos un rol. Para que no pueda nada, dala de baja.',
   outranked: 'Tiene permisos que vos no tenés: eso lo tiene que hacer alguien con más permisos.',
   forbidden: 'No tenés permiso para eso.',

@@ -2,8 +2,8 @@
 // en su dirección, adentro de la de Administración, así el menú la reconoce como suya y el espejo la
 // lleva al otro dispositivo. Cuál está abierta sale de la dirección.
 
-import type { PermissionId } from '@ferrebress/shared/assembly/permissions';
 import { can } from '@ferrebress/shared/contracts/can';
+import type { PermissionId } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import { navigate, route } from '../../platform/router.ts';
 import { useStore } from '../../platform/store.ts';
 import { person as me } from '../sign-in/index.ts';

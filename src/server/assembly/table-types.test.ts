@@ -9,7 +9,7 @@ import {
   writeTableTypes,
 } from './table-types.ts';
 
-const repository = new URL('../..', import.meta.url).pathname;
+const repository = new URL('../../..', import.meta.url).pathname;
 
 describe('los tipos de las tablas (ADR-018)', () => {
   it('genera un archivo por módulo con esquema, solo con sus tablas y sin las de migraciones', async () => {

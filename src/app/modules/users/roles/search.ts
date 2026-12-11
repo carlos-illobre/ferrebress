@@ -2,7 +2,7 @@
 // permisos o el nombre o el correo de alguien activo que lo tiene, sin mayúsculas ni tildes. Todo en
 // la aplicación, con lo que ya está cargado. El texto de cada rol se arma una vez por lista, no en
 // cada tecla.
-import { catalog } from '@ferrebress/shared/assembly/permissions';
+import { catalog } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import type { RoleRow } from '@ferrebress/shared/contracts/roles';
 import type { PersonRow } from '@ferrebress/shared/contracts/users';
 import { plain } from '../../../platform/text.ts';

@@ -1,7 +1,7 @@
 // Si la persona puede, y la huella de sus permisos (02 · R7.7, R7.8). Lo que pide permisos se escribe
 // siempre con la misma forma, `Need` (ADR-027): el menú, las rutas, los registros, los temas y los
 // modelos. Sin la lista de permisos: el marco y el arranque de la aplicación los usan sin bajarla.
-import type { PermissionId } from '../assembly/permissions.ts';
+import type { PermissionId } from './permissions/permission-catalog/provided-catalog.ts';
 
 // Un permiso, o una condición: todos los de `all` y, si hay `any`, alguno de ellos. Una lista vacía no
 // pide nada. El tipo de los identificadores es el de la ferretería; el catálogo de permisos (ADR-027)

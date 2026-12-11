@@ -2,6 +2,9 @@
 // enchufables, el armado (assembly/), la vista elegida y el service worker (platform/offline), que permite
 // instalarla y abrirla sin conexión. En desarrollo no hay sw.js. Cada vista se baja aparte, así nunca se
 // cargan las hojas de las dos: definen las mismas variables.
+
+// Primero, lo que lo genérico recibe del armado: antes de que cargue cualquier módulo (assembly.md § 6).
+import './assembly/provide.ts';
 import { h, render } from 'preact';
 import { assembleApp } from './assembly/index.ts';
 import { chooseView, viewFor } from './assembly/view.ts';

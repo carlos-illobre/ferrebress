@@ -2,8 +2,8 @@
 // pantalla todavía no existe: dice «Pronto» y no se abre, en pruebas y en producción (R1.3). Cada
 // módulo, cuando llegue, le pone su pantalla a la opción que le toca.
 
-import type { PermissionId } from '@ferrebress/shared/assembly/permissions';
 import { can } from '@ferrebress/shared/contracts/can';
+import type { PermissionId } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import { navigate } from '../../platform/router.ts';
 import type { IconName } from '../../platform/view/icon-name.ts';
 

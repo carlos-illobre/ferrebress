@@ -2,7 +2,7 @@
 // por la dirección algo que la persona no puede usar. Dice qué permiso falta y para qué sirve, qué
 // roles lo tienen y quiénes son, quién lo puede dar y los roles propios; lleva a la primera opción que
 // sí puede usar y copia el pedido. Es del marco: vale para cualquier opción.
-import type { PermissionId } from '@ferrebress/shared/assembly/permissions';
+import type { PermissionId } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import type { Option } from '../../../../modules/frame/model.ts';
 import {
   type NoPermissionModel,

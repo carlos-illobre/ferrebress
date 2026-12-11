@@ -5,7 +5,10 @@
 // tiene «Ver las personas» (02 · R9.2): sin él no se pide, porque la ruta lo niega. Si se lo sacan con
 // la pantalla abierta, «Ya no tenés permiso» cuenta 5 segundos, que se detienen con el mouse o el dedo
 // encima, y lleva a la primera opción.
-import { catalog, type PermissionId } from '@ferrebress/shared/assembly/permissions';
+import {
+  catalog,
+  type PermissionId,
+} from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import type { HoldersResponse } from '@ferrebress/shared/contracts/roles';
 import type { Person } from '@ferrebress/shared/contracts/sign-in';
 import { useEffect, useRef, useState } from 'preact/hooks';

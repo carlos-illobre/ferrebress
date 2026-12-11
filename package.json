@@ -27,8 +27,8 @@
     "manual": "node tools/cli.ts manual",
     "manual:media": "node tests/screens/run.ts --config tests/manual/playwright.config.ts",
     "manual:check": "MANUAL_CHECK=1 node tests/screens/run.ts --config tests/manual/playwright.config.ts",
-    "db:types": "node src/server/db-types.ts --write",
-    "db:types:check": "node src/server/db-types.ts"
+    "db:types": "node src/server/assembly/db-types.ts --write",
+    "db:types:check": "node src/server/assembly/db-types.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.3",

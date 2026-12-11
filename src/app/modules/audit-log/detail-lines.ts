@@ -2,9 +2,9 @@
 // (con la hora del dispositivo si la trajo, o las dos horas de lo hecho sin conexión), «vía IA», a
 // quiénes, qué cambió en palabras y desde dónde.
 
-import { catalog } from '@ferrebress/shared/assembly/permissions';
 import { entryOf } from '@ferrebress/shared/audit-log/index';
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
+import { catalog } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import { isHidden } from '@ferrebress/shared/visibility/hide';
 import { hiddenLabel } from './hidden-label.ts';
 import { browserOf, businessDay, dayTitle, timeOf } from './logic.ts';

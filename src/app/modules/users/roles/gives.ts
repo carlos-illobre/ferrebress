@@ -1,6 +1,6 @@
 // Lo que da acceso al guardar un rol, en palabras, para la hoja de confirmar quién es (R3.8; diseño
 // de 02, § 20): así no pasa escondido un cambio que da acceso entre otros.
-import { catalog } from '@ferrebress/shared/assembly/permissions';
+import { catalog } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import { type Draft, givesAccess } from './draft.ts';
 import { rolesTexts as t } from './texts.ts';
 

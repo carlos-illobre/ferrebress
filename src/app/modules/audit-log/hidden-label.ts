@@ -1,8 +1,9 @@
 // Un importe que la persona no puede ver (05 · R3.1, R3.2; diseño de 05, § 14.5): la vista dibuja
 // «$ •••» y quien no ve la pantalla oye con qué permiso se ve. Lo usan la lista y el detalle.
-import { catalog } from '@ferrebress/shared/assembly/permissions';
+
 import type { AuditView } from '@ferrebress/shared/contracts/audit-log';
 import type { Need } from '@ferrebress/shared/contracts/can';
+import { catalog } from '@ferrebress/shared/contracts/permissions/permission-catalog/provided-catalog';
 import type { ShownWith } from '@ferrebress/shared/visibility/hide';
 import { texts } from './texts.ts';
 
