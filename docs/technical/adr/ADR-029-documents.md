@@ -10,7 +10,7 @@ Varios capítulos mandan o bajan documentos: la factura de ARCA y su nota de cr�
 planilla de cada tabla de «Cómo va el negocio» y de las compras para el contador (11 · R6; 14 · R16).
 Por WhatsApp no se manda el archivo: se manda un enlace al PDF, imposible de adivinar, que vence a los
 días que fija Administración (10 · R11.4). Lo impreso sale siempre en claro y con colores neutros
-(Zócalo 00 · R11.8).
+(00 · R11.8).
 
 ## Opciones
 
@@ -65,7 +65,7 @@ Para las planillas: **SheetJS** ya está en el servidor para leer las listas (AD
     - cada apertura queda en Quién hizo qué de quien lo creó, con la dirección; los rechazos, una vez
       por ventana (`recordOnce`);
   - las planillas: `documents.sheet(rows, columns)` con SheetJS, con el mismo permiso con que se ve la
-    tabla (14 · R16; Zócalo 00 · R1.15: sale completa aunque el ojo esté cerrado). Cada celda lleva su
+    tabla (14 · R16; 00 · R1.15: sale completa aunque el ojo esté cerrado). Cada celda lleva su
     tipo y el texto va como texto: nunca una fórmula armada con lo que escribió alguien, y nunca CSV.
 - **pdfmake, cerrado a lo de afuera:** la última 0.3.x, nunca menos de 0.3.12 (CVE-2026-26801 y la
   lectura de archivos por un SVG); `setUrlAccessPolicy` y `setLocalAccessPolicy` en «nada», puestos una

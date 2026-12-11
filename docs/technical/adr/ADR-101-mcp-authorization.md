@@ -4,7 +4,7 @@
 
 ## Contexto
 
-Para conectar una IA (Zócalo 11 · R3), la IA lleva a la persona a una página de la aplicación, donde
+Para conectar una IA (19 · R3), la IA lleva a la persona a una página de la aplicación, donde
 entra con Google **en ese momento**, aunque tenga una sesión abierta (R11.3), ve tres avisos, elige
 «Solo leer» y autoriza (R3.2). La IA nunca recibe la sesión ni nada que sirva para entrar: solo una
 clave que sirve para el MCP, que vence a los días de Administración y se corta (R3.4, R3.7, R11.1). El

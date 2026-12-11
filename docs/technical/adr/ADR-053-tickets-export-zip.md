@@ -4,7 +4,7 @@
 
 ## Contexto
 
-Quien atiende baja uno o varios avisos en un archivo para pasárselos a quien programa (Zócalo 09 ·
+Quien atiende baja uno o varios avisos en un archivo para pasárselos a quien programa (12 ·
 R8.1): de cada uno, el número, el tipo, el texto, la captura, las fotos, los pasos, la versión, el
 dispositivo, la pantalla, «Me frena el trabajo» y los mensajes, con quien lo mandó por su nombre y sin su
 correo. Las capturas y las fotos son imágenes; un aviso puede llevar hasta diez fotos (R9.2), y se pueden

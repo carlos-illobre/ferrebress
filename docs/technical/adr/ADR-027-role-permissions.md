@@ -14,7 +14,7 @@ permisos como cualquier otro, pero traen tres cosas nuevas:
 - **Los «Para vos»** (Configuración completa, Espejo y Atajos de teclado, 02 · R9.5): prenden una capa
   entera de la aplicación (el teclado, el espejo, las paletas) para quien los tiene, y lo que la
   persona eligió vuelve si se los dan de nuevo.
-- **Tres roles fijos:** Superadministrador y Administrador (Zócalo 02 · R7.4) y Vendedor (02 · R8.2),
+- **Tres roles fijos:** Superadministrador y Administrador (02 · R7.4) y Vendedor (02 · R8.2),
   con permisos que solo tiene el Superadministrador («Cambiar la clave de la IA», «Cargar el
   certificado de ARCA»).
 
@@ -35,7 +35,7 @@ con los de la ferretería (rompe «Lo genérico y lo de la ferretería»); solo 
 
 - Cada módulo declara los suyos en `src/shared/contracts/permissions/<module>.ts`: identificador, grupo,
   nombre, explicación, los que incluye y dos marcas: `superadmin` (solo del Superadministrador,
-  Zócalo 02 · R7.4) y `personal` (un «Para vos», 02 · R9.5). El ojo no depende de los permisos: está
+  02 · R7.4) y `personal` (un «Para vos», 02 · R9.5). El ojo no depende de los permisos: está
   siempre para quien entró, porque todos ven algún importe sensible (13 · R1.3).
 - Una inclusión sobre un permiso de otro módulo la declara quien la necesita (`extends`). Hoy no hay
   ninguna: «Ver quién hizo qué» no incluye «Ver costos» ni otro permiso de ver (05 · R3.1, R3.2).
@@ -52,7 +52,7 @@ con los de la ferretería (rompe «Lo genérico y lo de la ferretería»); solo 
 - **Una prueba fija el catálogo cerrado** (cada permiso con todo lo que incluye) contra la tabla de la
   arquitectura: un `extends` o una inclusión nueva cambia la tabla y se ve en el commit y en la
   revisión, aunque el módulo dueño del permiso no se haya tocado.
-- **Los grupos y su orden** (Zócalo 02 · R7.1; 02 · R7.1 y E66) también se declaran: cada grupo con su
+- **Los grupos y su orden** (02 · R7.1, E66) también se declaran: cada grupo con su
   nombre y su lugar, y la ferretería pone los suyos antes de Mejoras y errores.
 
 **Lo que pide permisos se escribe con una sola forma, `Need`:** un identificador, o
@@ -68,7 +68,7 @@ que falta o, si están todos, el primero de `any`.
 | Una regla del servidor | Recibe `can` de la ruta; no importa la plataforma. Lo que no se puede ver no se arma en la respuesta (por ejemplo, el costo sin «Ver costos») |
 | Un tema del canal o un campo de la cabecera | Su `need` al registrarse: el canal lo mira al suscribirse y lo vuelve a mirar con cada `users.permissions-changed`, en todos los temas; un tema que solo pide la sesión lo dice (`need: 'session'`) |
 | Un registro que saca datos (documentos, funciones para una IA conectada, lugares de otra pantalla) | Su `need`; el genérico lo mira antes de usarlo |
-| Una opción del menú o una pestaña | `need` en su registro; sin él, no aparece (Zócalo 00 · R1.8) |
+| Una opción del menú o una pestaña | `need` en su registro; sin él, no aparece (00 · R1.8) |
 | Una parte de una pantalla | El modelo la expone como un dato (`showsCosts`, `canVoid`), calculado con `can(person, id)`; la vista nunca pregunta por un permiso |
 | Una capa entera (un «Para vos») | La capa recibe del arranque una función `enabled()` que mira el permiso: el teclado con «Atajos de teclado», el espejo con «Espejo», las paletas y las demás preferencias con «Configuración completa» |
 
@@ -79,17 +79,17 @@ mirar marcas y `addIncluded` no anota nada: los dos cambian así:
 
 1. Los permisos que el sistema todavía no conocía se le suman al Superadministrador, y al Administrador
    salvo los marcados `superadmin`; a Vendedor y a los demás, nada. Queda anotado en Quién hizo qué
-   (Zócalo 02 · R7.4).
+   (02 · R7.4).
 2. Cada rol recibe lo que incluyen sus permisos, aunque la inclusión sea más nueva que el rol; lo que
    suma a cada rol queda anotado igual que lo del paso 1.
 3. **Se sacan los permisos `superadmin` de todo rol que no sea el Superadministrador**, y se anota. Es
    la única vez que el arranque saca un permiso, y la pide la regla («es el único que los tiene»,
-   Zócalo 02 · R7.4): así un error de una versión se corrige solo en la siguiente.
+   02 · R7.4): así un error de una versión se corrige solo en la siguiente.
 4. **Los roles fijos** que faltan se crean una sola vez: `superadmin` y `admin` son de `users`; `seller`
    (Vendedor, con los permisos de 02 · R8.2) lo registra la ferretería en `src/shared/assembly/roles.ts`.
    Después, un rol fijo se cambia como cualquiera (02 · R9.2); el arranque no lo vuelve a sembrar.
 
-**Los permisos `superadmin` se controlan sobre lo cerrado** (Zócalo 02 · R7.14): al guardar un rol, el
+**Los permisos `superadmin` se controlan sobre lo cerrado** (02 · R7.14): al guardar un rol, el
 servidor mira lo tildado más lo que incluye, también al duplicar el Superadministrador y al darle a
 alguien un rol que, cerrado, tiene uno de esos permisos. Una prueba intenta cada camino: una inclusión,
 el arranque y un rol duplicado. El Superadministrador lo recibe el primer Administrador, el que carga
@@ -99,7 +99,7 @@ el comando de arranque cuando no hay nadie; nunca un correo del `.env`.
 ningún dato se borra ni se esconde en la base al sacarlo. Lo que es del negocio entero (lo que hace el
 servidor solo, los ajustes, los datos que quedaron) corre igual para todos (02 · R9.3). Lo que eligió
 una persona con un «Para vos» (sus colores, sus teclas, el nombre del dispositivo) queda guardado y no
-se usa: vale el de arranque (Zócalo 04 · R12.2) hasta que el permiso vuelve. La regla, en una función:
+se usa: vale el de arranque (04 · R12.2) hasta que el permiso vuelve. La regla, en una función:
 `effective(chosen, granted, initial)`.
 
 ## Consecuencias
@@ -108,7 +108,7 @@ se usa: vale el de arranque (Zócalo 04 · R12.2) hasta que el permiso vuelve. L
   `src/shared/assembly/` (T152). El tipo `PermissionId` de la ferretería sigue siendo cerrado; el
   código genérico usa el tipo abierto y el catálogo lo valida.
 - La aplicación recibe los permisos de la persona ya cerrados (con lo incluido), como hoy, y la huella
-  de la cabecera avisa cuando cambian (Zócalo 02 · R7.8).
+  de la cabecera avisa cuando cambian (02 · R7.8).
 - Una pantalla que se abre con cualquiera de varios permisos (Caja con «Mover dinero de la caja», «Ver
   los cierres de caja» o «Cerrar la caja», 14 · R1) es un `{ any }`; una parte que pedía dos
   extensiones (02 · R9.3), como buscar con una foto (07 · R17.3), un `{ all }`.

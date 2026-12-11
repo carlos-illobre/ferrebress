@@ -5,7 +5,7 @@
 ## Contexto
 
 ADR-007 dice que lo hecho sin conexión es un comando con un identificador del dispositivo, que se
-manda al volver y que repetirlo no lo duplica. Falta cómo llega: Zócalo 08 pide que salga solo, en
+manda al volver y que repetirlo no lo duplica. Falta cómo llega: 15 pide que salga solo, en
 orden, de a una cosa (R7.1, R7.2), que el servidor lo ate a una persona y a una sesión suya (R7.5),
 que revise quién, el permiso, la hora y la regla de su capítulo (R8), y que lo que no pasa espere a
 que alguien lo acepte o lo rechace (R9, R11). Los comandos son de muchos módulos (ventas, cobros,

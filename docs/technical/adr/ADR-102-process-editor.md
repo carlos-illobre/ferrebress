@@ -4,11 +4,11 @@
 
 ## Contexto
 
-Procesos (Zócalo 12; 17) dibuja pasos, decisiones y flechas que **se acomodan solos**, de arriba hacia
+Procesos (17; 17) dibuja pasos, decisiones y flechas que **se acomodan solos**, de arriba hacia
 abajo e iguales en el celular y en la computadora (R3.3), con un color fijo por rol (R3.4). El editor
 **no sabe nada del negocio y se construye aparte para llevarlo a otros proyectos** (R4.8). El dibujo
 se baja como PNG o PDF (R5.8), con lo último que se vio también sin conexión (R1.5), y lo escrito
-nunca se ejecuta (R3.6). Un dibujo tiene como mucho 300 cajas (Zócalo 06 · R22.4).
+nunca se ejecuta (R3.6). Un dibujo tiene como mucho 300 cajas (06 · R22.4).
 
 Hay que decidir dónde vive el editor, cómo se acomoda el dibujo y cómo se arman el PNG y el PDF.
 

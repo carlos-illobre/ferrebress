@@ -4,7 +4,7 @@
 
 ## Contexto
 
-Zócalo 13 deja que cada persona cambie sus atajos (R5): valen en todas sus computadoras (R5.7), andan
+21 deja que cada persona cambie sus atajos (R5): valen en todas sus computadoras (R5.7), andan
 sin conexión (R5.8), una versión nueva que cambia un atajo de arranque se lo cambia solo a quien no lo
 había tocado, y si choca con uno elegido gana el de la persona (R5.9). En Ferrebress es el permiso
 «Atajos de teclado», un «Para vos» (02 · R9.2, R9.5): lo elegido queda si se lo sacan y vuelve si se lo
@@ -26,7 +26,7 @@ persona.
 ## Decisión
 
 - **Cada módulo trae sus atajos de arranque** en `src/app/modules/<module>/shortcuts/keys.ts`, con el
-  nombre de cada acción en su declaración (`defineShortcuts`). Los de toda la aplicación (Zócalo 13 ·
+  nombre de cada acción en su declaración (`defineShortcuts`). Los de toda la aplicación (21 ·
   R3.5), en `keyboard-shortcuts`. La capa los junta con un glob (ADR-020). El mapa único se borra.
 - **Lo elegido se guarda en `keyboard_shortcuts.choices (user_id, command, combo)`**, solo lo que se
   aparta del arranque; `combo` nulo es «Sin tecla». Se cambia con un `PUT` de la lista entera, siempre de

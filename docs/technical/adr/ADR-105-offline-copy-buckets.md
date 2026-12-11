@@ -6,8 +6,8 @@
 
 La copia trae lo mínimo para trabajar sin conexión: los productos (unos 100.000), los clientes
 activos, y lo chico de la caja, las compras y los conteos (15 · R6). Se pone al día sola por Wi-Fi
-**trayendo solo lo que cambió** (Zócalo 08 · R6.5), sabe cuánto va a bajar antes de empezar (R5.5,
-R6.6) y no debe pedir nada sola sin que algo haya cambiado (Zócalo 00 · E23). Cada parte la arma un
+**trayendo solo lo que cambió** (15 · R6.5), sabe cuánto va a bajar antes de empezar (R5.5,
+R6.6) y no debe pedir nada sola sin que algo haya cambiado (00 · E23). Cada parte la arma un
 módulo distinto, que `offline` no conoce. Los borrados también tienen que llegar.
 
 ## Opciones

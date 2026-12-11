@@ -5,7 +5,7 @@
 ## Contexto
 
 Dos secretos los carga una persona desde la aplicación, no quien instala: la clave de la API de la IA
-(Zócalo 10 · R2.2, R2.3) y el certificado de ARCA con su clave privada (10 · R10.13). Las reglas piden
+(06 · R13.13, R13.14) y el certificado de ARCA con su clave privada (10 · R10.13). Las reglas piden
 que se guarden cifrados y que no se vuelvan a mostrar. Los secretos de quien instala (la clave de la
 base, las de Google) ya van en el `.env` (constitución, VIII). Las copias de la base salen del
 servidor (T107): un secreto guardado tal cual en la base viaja con cada copia.
@@ -16,7 +16,7 @@ servidor (T107): un secreto guardado tal cual en la base viaja con cada copia.
 |---|---|---|
 | **AES-256-GCM en el servidor, con una clave del `.env`** | Sin costo ni servicios; una copia de la base no sirve sin el `.env`; Node lo trae (`node:crypto`) | Si se pierde el `.env`, hay que volver a cargar la clave de la IA y el certificado; la clave vive en la misma máquina que la base |
 | Un servicio de claves en la nube (KMS) | La clave nunca está en la máquina; rotación y registro de uso | Costo por mes y por uso; una dependencia de afuera para facturar; cada ferretería, su cuenta |
-| Guardarlos en el `.env` en vez de la base | Sin cifrado propio | Los carga una persona desde la aplicación (Zócalo 10, 10 · R10.13): no puede escribir el `.env` |
+| Guardarlos en el `.env` en vez de la base | Sin cifrado propio | Los carga una persona desde la aplicación (06 · R13, 10 · R10.13): no puede escribir el `.env` |
 | Sin cifrar, solo con permisos | Lo más simple | Las reglas piden cifrado; una copia de la base alcanzaría para facturar a nombre del negocio |
 
 ## Decisión
@@ -38,7 +38,7 @@ servidor (T107): un secreto guardado tal cual en la base viaja con cada copia.
   escribe en ningún registro. El pase que devuelve ARCA al identificarse (WSAA: `token` y `sign`, 12
   horas) vive solo en memoria; si se pierde, se pide otro.
 - **Cargar o cambiar un secreto pide volver a identificarse** (Google en la computadora, la huella en
-  el celular), con el mismo paso que ya pide dar acceso (Zócalo 02 · R7.13): una sesión del
+  el celular), con el mismo paso que ya pide dar acceso (02 · R7.13): una sesión del
   Superadministrador abierta y sin nadie no alcanza.
 - **Los errores de un proveedor se anotan armados a mano** (el código y el mensaje), nunca el objeto
   entero del SDK de Anthropic o del cliente de ARCA, que puede traer la configuración del pedido. Una

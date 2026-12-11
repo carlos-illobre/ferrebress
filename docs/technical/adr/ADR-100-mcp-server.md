@@ -4,7 +4,7 @@
 
 ## Contexto
 
-«Conectar una IA» (Zócalo 11; 19) deja que la IA de una persona use funciones de la aplicación por
+«Conectar una IA» (19; 19) deja que la IA de una persona use funciones de la aplicación por
 MCP, el protocolo estándar para eso. La IA se conecta por internet al servidor de la ferretería (R3.1,
 R10.1). Lo que hace falta del protocolo es poco: presentarse (`initialize`), listar las herramientas
 (`tools/list`) y llamarlas (`tools/call`). Las funciones las registra cada módulo (arquitectura, «Los

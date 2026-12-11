@@ -5,7 +5,7 @@
 ## Contexto
 
 Con «Trabajar sin conexión», el dispositivo guarda la copia (productos, clientes) y lo hecho sin
-mandar (Zócalo 08 · R6.1). **Todo va cifrado** (R6.7): en el celular, con una clave que solo da la
+mandar (15 · R6.1). **Todo va cifrado** (R6.7): en el celular, con una clave que solo da la
 huella de esa persona; en la computadora, con una clave que le da el servidor cuando entra. Además,
 **lo hecho sale solo, sin que nadie toque nada** (R7.1), también cuando la persona fue dada de baja
 y el dispositivo ya no la deja entrar (R9.4), y **la copia se pone al día sola por Wi-Fi** (R6.5): ni

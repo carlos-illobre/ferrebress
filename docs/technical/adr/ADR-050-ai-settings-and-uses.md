@@ -4,8 +4,8 @@
 
 ## Contexto
 
-La pantalla IA (Zócalo 10 · R1) tiene el interruptor general, uno por uso, el modelo de cada uso y el
-tope del mes. Zócalo 10 · R1.11 dice que se cambian «con las reglas de cualquier ajuste»: se guardan al
+La pantalla IA (06 · R13) tiene el interruptor general, uno por uso, el modelo de cada uso y el
+tope del mes. 06 · R13.11 dice que se cambian «con las reglas de cualquier ajuste»: se guardan al
 tocarlos, con «Deshacer», sin pisar el cambio de otro (06 · R2.3) y con el antes y el después en Quién
 hizo qué. Administración ya resuelve todo eso para sus ajustes (`administration.settings`, con versión,
 `409 setting-changed` y el valor en memoria), y la arquitectura tiene el registro `SettingDef` para que
@@ -50,7 +50,7 @@ servidor y la aplicación.
 - **`ai` es dueño de lo demás:** la clave cifrada (ADR-030), lo gastado y la reserva del mes, y la
   lista de modelos con su precio, que es del adaptador.
 - **`ai` se entera de un cambio por la fachada de `administration`:** lee los valores de la memoria en
-  cada `ai.run`, sin evento; para cerrar las anomalías del tope al subirlo (Zócalo 10 · R3.2) escucha
+  cada `ai.run`, sin evento; para cerrar las anomalías del tope al subirlo (06 · R13.19) escucha
   `administration.setting-changed` después de confirmar.
 
 ## Consecuencias

@@ -6,11 +6,6 @@ historia está en los commits.
 
 Cada tecnología elegida tiene su ADR, con las opciones, los pros, los contras y el porqué.
 
-**Las decisiones genéricas son de Zócalo** ([sus ADR](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/adr/README.md)), en pausa y como están en su `main` (ADR-025): los ADR 001 a 020 de
-Ferrebress solo apuntan al de Zócalo con el mismo número, salvo el 011 y el 014, que además dicen cómo
-se despliega Ferrebress; el 024 apunta al ADR-021 de Zócalo y dice cómo lo toma Ferrebress. Los de la
-ferretería (021 a 023) y del 025 en adelante son de Ferrebress.
-
 | ADR | Decisión | Estado |
 |---|---|---|
 | [ADR-001](ADR-001-one-modular-server.md) | Un solo servidor partido en módulos | Aceptado |
@@ -37,7 +32,7 @@ ferretería (021 a 023) y del 025 en adelante son de Ferrebress.
 | [ADR-022](ADR-022-catalog-search.md) | Buscar en el catálogo con un índice en la memoria del servidor | Aceptado |
 | [ADR-023](ADR-023-product-photos.md) | Las fotos se achican en el servidor, con sharp en un proceso aparte | Aceptado |
 | [ADR-024](ADR-024-one-installation-per-store-and-extensions.md) | Una instalación por ferretería; las extensiones, fuera de esta etapa | Aceptado |
-| [ADR-025](ADR-025-zocalo-platform.md) | Zócalo en pausa; Ferrebress, un monolito con lo genérico separado | Aceptado |
+| [ADR-025](ADR-025-monolith.md) | Un monolito, en un solo repositorio, con lo genérico separado por un control | Aceptado |
 | [ADR-026](ADR-026-view-v15.md) | La vista 1.5: el marco y el kit como piezas, y el paso de lo hecho | Aceptado |
 | [ADR-027](ADR-027-role-permissions.md) | Los permisos de rol en el código, en lugar de las extensiones | Aceptado |
 | [ADR-028](ADR-028-module-contract.md) | Entre módulos: fachada hacia atrás, puertos y eventos hacia adelante, y los registros | Aceptado |

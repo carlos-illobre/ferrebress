@@ -1,7 +1,6 @@
 # ADR-014: Dónde corre y cómo se despliega
 
-**Estado:** aceptado. La decisión genérica, para cualquier aplicación hecha con Zócalo, es la
-[ADR-014 de Zócalo](https://github.com/carlos-illobre/zocalo/blob/main/docs/technical/adr/ADR-014-hosting-and-deployment.md); esta es la de Ferrebress, con sus dominios, sus puertos y su máquina.
+**Estado:** aceptado
 
 ## Contexto
 

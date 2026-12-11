@@ -6,8 +6,8 @@
 
 El manual y las ayudas tienen que mostrar las teclas de la persona: las que eligió o las de arranque;
 las de arranque sin haber entrado; ninguna sin el permiso «Atajos de teclado» ni con el manual en
-«Celular» (Zócalo 13 · R6.2). Sin el permiso, el teclado hace solo lo del navegador (00 · R12.2;
-Zócalo 13 · R1.3), y el permiso puede cambiar con la aplicación abierta (02 · R9.5).
+«Celular» (21 · R6.2). Sin el permiso, el teclado hace solo lo del navegador (00 · R12.2;
+21 · R1.3), y el permiso puede cambiar con la aplicación abierta (02 · R9.5).
 
 Hoy las capas del teclado se prenden siempre (`main.ts`, con un glob), las ayudas escriben las teclas a
 mano y el manual no las muestra. El manual no lee la sesión ni pide nada a `/api` (00 · E53).

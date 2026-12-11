@@ -4,9 +4,9 @@
 
 ## Contexto
 
-«Avisar» y «Algo salió mal» llevan una captura de la pantalla (Zócalo 09 · R2.2; 00 · R9.4) que tapa
+«Avisar» y «Algo salió mal» llevan una captura de la pantalla (12 · R2.2; 00 · R9.4) que tapa
 siempre lo privado: los datos de las personas de afuera y todo lo que pide un permiso de ver, también si
-quien avisa lo puede ver (Zócalo 09 · R3.1). La persona ve la captura tapada antes de mandarla, y la
+quien avisa lo puede ver (12 · R3.1). La persona ve la captura tapada antes de mandarla, y la
 captura sin tapar no sale del dispositivo (R3.2). La aplicación ya saca la de «Algo salió mal» con
 `html-to-image` (1.11.13), que saca del dibujo lo marcado `data-private` (`privateProps()`).
 

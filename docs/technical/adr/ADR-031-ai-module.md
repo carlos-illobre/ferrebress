@@ -6,7 +6,7 @@
 
 Usan la IA los lectores de listas y el chat (08b), los duplicados y buscar con una foto (07c) y los
 comprobantes de compra (11 · R7): cinco usos, cada uno con su camino sin IA (06 · R13; constitución,
-XIV). Las reglas generales son de Zócalo 10: un servicio, Claude, con una clave que solo usa el
+XIV). Las reglas generales son de 06 · R13: un servicio, Claude, con una clave que solo usa el
 servidor (ADR-030); un interruptor general y uno por uso; un modelo por uso; un tope mensual en
 dólares para todos juntos, con aviso al 80 %; y todo con el permiso «IA» (02 · R9.2). Si cada módulo
 llamara a la IA por su cuenta, el tope, los interruptores y lo gastado estarían repartidos.
@@ -24,7 +24,7 @@ llamara a la IA por su cuenta, el tope, los interruptores y lo gastado estarían
 - **El módulo `ai`** (servidor y aplicación, genérico) es dueño de su esquema: los ajustes (el
   interruptor general, el de cada uso, el modelo de cada uso y el tope), la clave cifrada y lo gastado
   por mes y por uso (`ai.spend`: `month`, `use`, `micro_usd`, `calls`). Su pantalla es Más →
-  Administración → IA (Zócalo 10).
+  Administración → IA (06 · R13).
 - **Cada módulo declara sus usos** como `AiUseDef { id, name, group, withoutAi, need, model, maxTokens }` en
   `src/shared/contracts/ai-uses/<module>.ts`, que junta `src/shared/assembly/ai-uses.ts`
   ([ADR-050](ADR-050-ai-settings-and-uses.md)); `need` es el permiso del uso, que incluye «IA», y `group`,
@@ -35,11 +35,11 @@ llamara a la IA por su cuenta, el tope, los interruptores y lo gastado estarían
   pide, el interruptor general y el del uso, la clave, el tope del mes y el tope de esa persona en el día (06 ·
   R13.4; lo cambia quien tiene «Cambiar los ajustes»). Si algo no deja, contesta por qué (`off`, `no-key`,
   `cap-reached`, `no-permission`; y, al llamar, `no-credit` o `unavailable` si el proveedor no atiende) y el módulo sigue por su camino sin IA, que no
-  es un error (Zócalo 10 · R1). Si deja:
+  es un error (06 · R13). Si deja:
   - **reserva antes** el gasto máximo del pedido (los tokens de entrada más `max_tokens`, por el precio
     del modelo) en la misma transacción que mira el tope del mes y el de la persona, así diez pedidos a la vez no pasan el tope
     diez veces; al volver, ajusta la reserva a lo que contestó el proveedor;
-  - llama al adaptador y, al cruzar el 80 % o el tope, abre la anomalía (Zócalo 10 · R3);
+  - llama al adaptador y, al cruzar el 80 % o el tope, abre la anomalía (06 · R13);
   - anota el uso en Quién hizo qué: quién, qué uso y cuánto gastó, sin lo que se mandó;
   - el pedido puede llevar imágenes y PDF (el adaptador los manda como documento, sin convertirlos) y pedir un JSON con su esquema (`output: { schema }`), y recibe un
     `AbortSignal` para cortarlo; el cambio del modelo de un uso se anota con el anterior y el nuevo

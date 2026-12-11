@@ -5,11 +5,11 @@
 ## Contexto
 
 Un aviso se puede escribir sin conexión en cualquier dispositivo, tenga o no prendido «Trabajar sin
-conexión», y sale solo al volver la conexión (Zócalo 09 · R4.1). Lo guardado en un dispositivo sin la
+conexión», y sale solo al volver la conexión (12 · R4.1). Lo guardado en un dispositivo sin la
 opción va cifrado «con una clave que el servidor le da a esa persona cuando entra, así que sin entrar
 como ella no se puede leer» (R4.5); si se toca «Salir», queda guardado y sale cuando esa persona vuelve a
 entrar ahí, y otra persona que entre no lo ve ni lo manda (R4.3). En un dispositivo con la opción, lo
-cifra lo de sin conexión (Zócalo 08 · R6.7), que es de `offline` ([diseño de 15](../modules/offline.md)).
+cifra lo de sin conexión (15 · R6.7), que es de `offline` ([diseño de 15](../modules/offline.md)).
 Lo guardado ya está tapado (R4.5): el cifrado cuida el texto, las fotos y lo que se ve en la captura.
 
 ## Opciones

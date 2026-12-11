@@ -27,7 +27,7 @@ romper, por una ventana de 5 segundos.
 
 - **«Unir en este» crea una unión pendiente** (`catalog.pending_merges`): el par, el principal, quién
   y cuándo vence (`apply_at`, a los 5 segundos de `settings.ts`, el tiempo técnico del «Deshacer»,
-  Zócalo 06 · R2.1). El servidor mira todas las reglas al crearla (R12.3, R12.13) y la contesta con lo que
+  06 · R2.1). El servidor mira todas las reglas al crearla (R12.3, R12.13) y la contesta con lo que
   va a quedar, así la aplicación muestra el aviso con «Ver la ficha» y «Deshacer».
 - **«Deshacer» la borra** si todavía no venció (`delete … where id = … and apply_at > now()`); si ya se
   hizo, contesta `409 merge-done` y la aplicación dice que ya se unieron.

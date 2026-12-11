@@ -91,5 +91,5 @@ views/v15/
   etapa 5.
 - Lo que la maqueta muestra «sin la extensión X» se dibuja «sin el permiso X» (02 · R9.3): el
   mismo estado, con el permiso en lugar de la extensión. «Ya no está instalada» es «Ya no tenés
-  permiso» (Zócalo 02 · R7.8). Lo de la tienda (`extension-store`, «Extensiones instaladas», los
+  permiso» (02 · R7.8). Lo de la tienda (`extension-store`, «Extensiones instaladas», los
   pedidos de extensiones, «Reconectando…») no se construye en esta etapa (ADR-024).
